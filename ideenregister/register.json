@@ -4439,7 +4439,8 @@
    "siehe": [
     "ENT-89",
     "NPC-13",
-    "NPC-15"
+    "NPC-15",
+    "ENT-136"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -4472,10 +4473,14 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung C3",
      "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c3"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "E3",
-   "beobachtung": "Belegprüfung der Anker modellabhängig (P3); Ankeränderung natürlich kaum belegt; Kompaktkopf B1 im Code vorhanden (.200), D12 siehe NPC-11, Beziehungswandel siehe NPC-04 Forschung C bestätigt D2/D3/D13; technischer Raumwechsel allein ist kein neuer Gewohnheitsbeleg. Neue Zielregeln ändern den umgesetzten E2/E3-Besitzstand noch nicht."
+   "beobachtung": "Belegprüfung der Anker modellabhängig (P3); Ankeränderung natürlich kaum belegt; Kompaktkopf B1 im Code vorhanden (.200), D12 siehe NPC-11, Beziehungswandel siehe NPC-04 Forschung C bestätigt D2/D3/D13; technischer Raumwechsel allein ist kein neuer Gewohnheitsbeleg. Neue Zielregeln ändern den umgesetzten E2/E3-Besitzstand noch nicht. S10-B in ENT-136 präzisiert: spätere bedeutsame gemeinsame Erfahrung auch ohne Trennung/Rast; tatsächlichen Pfad prüfen."
   },
   {
    "id": "NPC-04",
@@ -5286,7 +5291,7 @@
    },
    "besitzstand": ".281 (Fachplan C Stufe C-1, Etappe 11 5cfdca91): Gewaltgrenze: report.attitude bucht nur mit kind (hostile/ally/stand_down) und Beleg, sonst attitude_social; Kampfhaltung genau ±20 bzw. 0 (kleinster Wert an der Schwelle, ENT-143); Haltungsnotizen memory.regard (Variante R1) mit regard-Prüfung, Projektion regardOf ohne Summe, überwundene Notiz als „earlier“; soziale Spanne state.social (Raumwechsel keine Begegnung); Extractor-Zeile PEOPLE WITH HISTORY nur bei Bedarf; ein Absatz im Narratorvertrag (NPC CONTINUITY). Gegenreview 2 Nr. 13/14: Envelope „harm or hostility in deed“, Rast zählt mit Dauer.",
    "rest": "",
-   "beobachtung": "Korpus: persönliche Läufe 1 Haltungsbuchung in 447 Extraktionen, OpenRouter 8 eindeutige in 729 (gleiches Modell); User21: Erzählung zeigte Anerkennung, Extractor meldete nichts; 10/82 soziale Erinnerungen enthalten Haltungssprache. .281: Entscheidungsbedarf Dauerfeindschaft nur in Worten, Gewohnheitsbeleg ohne Rast, Kampfhaltung von Partymitgliedern, Mindestdauer einer Rast; Extractor-System +166 Tokens statt Planwert ≤ +80 (T-02); T-01 nicht natürlich gemessen.",
+   "beobachtung": "Korpus: persönliche Läufe 1 Haltungsbuchung in 447 Extraktionen, OpenRouter 8 eindeutige in 729 (gleiches Modell); User21: Erzählung zeigte Anerkennung, Extractor meldete nichts; 10/82 soziale Erinnerungen enthalten Haltungssprache. .281: Entscheidungsbedarf Dauerfeindschaft nur in Worten, Gewohnheitsbeleg ohne Rast, Kampfhaltung von Partymitgliedern, Mindestdauer einer Rast; Extractor-System +166 Tokens statt Planwert ≤ +80 (T-02); T-01 nicht natürlich gemessen. Die vorher offenen Fragen Dauerfeindschaft nur in Worten und Gewohnheitsbeleg ohne Rast sind durch S11-B/ENT-143 und S10-B/ENT-136 entschieden; Mindestdauer und Haltung von Partymitgliedern getrennt offen. Mechanischer Nachweis bleibt.",
    "bedingung": "Natürliche Bewährung und spätere Abnahme ausstehend; kein zusätzlicher Provideraufruf.",
    "leitplanke": "Keine Beziehungszahlen/Balken, kein automatisches Vertrauen aus Geschenk, Kampf, Höflichkeit oder Spielerzuschreibung. Nur tatsächliche eigene wahrgenommene Reaktion mit Ursache und Dauerrelevanz; höchstens eine Notiz je Figur/Antwort, Revision mit Quelle. Qualitative Notiz nie im Spieler-HUD und nie Einfluss auf sideOf/opensViolence/Envelope. Normale Gewalt- und Einwilligungsschutzfälle erhalten. Keine Kampfwirkung gewöhnlicher Sympathie oder Kränkung.",
    "einwaende": [],
@@ -5308,7 +5313,9 @@
     "ENT-89",
     "ENT-95",
     "ENT-96",
-    "NPC-14"
+    "NPC-14",
+    "ENT-143",
+    "ENT-136"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -5365,6 +5372,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -5703,7 +5714,8 @@
     "ENT-107",
     "ENT-108",
     "PARTY-07",
-    "ENT-355"
+    "ENT-355",
+    "ENT-371"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -5762,10 +5774,14 @@
     [
      "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "PSF §4/§10/§12, Party-Fachplan Z. 138/148",
-   "beobachtung": "Soziale Entwicklung nach PARTY-06 beschlossen, quantitative Optionen bleiben Forschung E. E-N1 plausible E-NPC-Erstausrüstung PARTY-07; E-N2 weitere mechanische Entwicklung nach C-/E-Erfahrung. Keine automatische Angleichung oder ungefragte Nutzung von Alarics Geld. I2 kurz korrigieren; I4 Signaturtechnik für gewachsene NPCs mit E7 und tatsächlicher Entwicklung, keine automatische Zusatzfähigkeit oder neue Balance."
+   "beobachtung": "Soziale Entwicklung nach PARTY-06 beschlossen, quantitative Optionen bleiben Forschung E. E-N1 plausible E-NPC-Erstausrüstung PARTY-07; E-N2 weitere mechanische Entwicklung nach C-/E-Erfahrung. Keine automatische Angleichung oder ungefragte Nutzung von Alarics Geld. I2 kurz korrigieren; I4 Signaturtechnik für gewachsene NPCs mit E7 und tatsächlicher Entwicklung, keine automatische Zusatzfähigkeit oder neue Balance. S3-A: kein Abfangen im Korrekturpatch; spätere Forschung unverändert."
   },
   {
    "id": "PARTY-06",
@@ -5779,7 +5795,7 @@
    },
    "besitzstand": ".281 (Fachplan C Stufe C-3, Schritte 3.1–3.3, Etappe 11 5cfdca91): der eine Einladungsaufruf erhält aus Sicht der Person history, regard, anchors, concern und last_invitation, dazu den Satz, dass frühere Erfahrung beides bewirken kann und nichts erzwingt; Wiederholungssperre löst nur eine eigene relevante Änderung (Gegenreview 2 Nr. 11: Schlüssel aus Status, Zielen, Bedingungen und eigener Änderung; Ort, Stufe und fremde Aufträge lösen nichts; Altschlüssel ohne Migration); eigenes Anliegen bleibt der Fakt agenda mit einer Lesart ownConcern in Kompaktkarte, Begleiterblock, Hinweisplatz und Einladung; kein Handels-, Lern-, Quest- oder Münzpfad liest es.",
    "rest": "C-3 Schritt 3.4 (Notizen zwischen Begleitern, erzählte Vorwarnung vor einem Bruch; eigene Entscheidung); Spieleransicht des ausgesprochenen Anliegens (ENT-147 erlaubt sie) nicht gebaut; quantitative Entwicklung mit E.",
-   "beobachtung": "Einladungsaufruf erhält heute Merkmale, Beruf, Kampftemperament, Ort, Bedingungen und Aufträge, keine Beziehungsgeschichte; Party-Abschnitt entfiel in User21 in jedem Dungeonzug. E-N2 stellt zusätzliche mechanische Entwicklung zurück; C11/C12 bleiben beschlossen und erzeugen keine automatischen Skill-, Ausrüstungs- oder Statänderungen. .281: Bei ausgeschaltetem Kontextplan v2 kann ein Anliegen doppelt erscheinen; der Prüfer kennt alte Array-Einladungsschlüssel nicht (Gegenreview 2, offen).",
+   "beobachtung": "Einladungsaufruf erhält heute Merkmale, Beruf, Kampftemperament, Ort, Bedingungen und Aufträge, keine Beziehungsgeschichte; Party-Abschnitt entfiel in User21 in jedem Dungeonzug. E-N2 stellt zusätzliche mechanische Entwicklung zurück; C11/C12 bleiben beschlossen und erzeugen keine automatischen Skill-, Ausrüstungs- oder Statänderungen. .281: Bei ausgeschaltetem Kontextplan v2 kann ein Anliegen doppelt erscheinen; der Prüfer kennt alte Array-Einladungsschlüssel nicht (Gegenreview 2, offen). S9-B ist in ENT-146 ausdrücklich bestätigt; GR2 Nr. 11 Orts-/Levelteil belegt. Relevanz tatsächlicher Meinungsänderung bleibt Prüfpunkt.",
    "bedingung": "Nach NPC-15; Zahlen und Ausrüstung mit Forschung E.",
    "leitplanke": "Individuelle Zustimmung, Besitz, Vergütung, XP und Autonomie unverändert (Kanon, ENT-32, ENT-70); kein Haltungsgrenzwert erzeugt allein einen Austritt; keine Begleiter-Privatquests (ENT-77). Keine ungefragte Ausgabe von Alarics Geld, keine automatische Ausrüstungs-/Skilländerung oder Zustimmung/Ablehnung aus Haltungsnotiz; geheime Informationen Dritter nicht in Entscheidungsprompt.",
    "einwaende": [],
@@ -5800,7 +5816,8 @@
     "NPC-16",
     "PARTY-01",
     "ENT-108",
-    "PARTY-07"
+    "PARTY-07",
+    "ENT-146"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -5849,6 +5866,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -5863,7 +5884,7 @@
     "hinweis": "E-N1; Zielrichtung, keine Implementierungsfreigabe"
    },
    "besitzstand": ".281 (E1-N1, Etappe 6 a0982660): eine Person mit Starterkit-Vorlage, eigenem Level im E-Band und keiner anderen etablierten Rolle als adventurer erhält beim ersten entity.sheet_set einmalig Waffe und Rüstung ihrer Klasse als E-Stücke; Qualität je Slot deterministisch nach 10/60/25/5/0 (gear.json instances.npc_starter_quality.E), Werte wie ein E-Angebot, Profil-Schnappschuss; eine gezeigte Waffe (armed) hat Vorrang; kein zweiter Satz, kein Aufwerten, kein PC-Scaling; D und höher ohne Gewichte gesperrt.",
-   "rest": "Gehaltene Objekte beim Materialisieren zählen noch nicht als etablierte Ausrüstung; ehemalige oder arme Abenteurer ohne typisierte Quelle und eine gezeigte Waffe ohne Rang (bleibt F) als Entscheidungsbedarf gemeldet; F-Kits ohne Profil-Schnappschuss.",
+   "rest": "Gehaltene Objekte beim Materialisieren als etablierte Ausrüstung prüfen; S7-B/S8-A: rangpassende unspezifizierte Erstwaffe und Erstausstattung ehemaliger Abenteurer abgleichen, konkrete abweichende Ausrüstung schützen; S6-B einheitliche Waffentabelle. F-Kits ohne Profil-Schnappschuss bleiben technischer Rest.",
    "bedingung": "Kleiner späterer Konsistenzpunkt nach .277, gesonderter Auftrag.",
    "leitplanke": "Kein PC-Scaling, kein automatisches Umrüsten bekannter NPCs, keine Erzeugung weiterer Gegenstände bei Wiederkehr/Partybeitritt/Reload. Vermögen, Herkunft und individuelle Zustimmung bleiben.",
    "einwaende": [],
@@ -5878,7 +5899,10 @@
     "PARTY-06",
     "PROG-03",
     "ENT-107",
-    "ENT-364"
+    "ENT-364",
+    "ENT-373",
+    "ENT-374",
+    "ENT-375"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -5915,10 +5939,14 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "rulesetTwoSheet materialisiert Ausrüstung aus Vorlage/Override, Statentwicklung separat; E-NPC-Vorlagen können F-Startausrüstung tragen. E1: B7/I1/I5/S3 gemeinsames Profil getragenes Stück ↔ konkreter Besitz; Rang/Qualität/Herkunft unabhängig vom Träger, keine Aufwertung bei Aufstieg oder Neuvergabe bei Rückkehr. ENT-107/170 bleiben maßgeblich; Tabellenauswahl gesonderte Balancefrage. .281: GPT-Gegenreview 1 B.6 (E6-01: Rang und Qualität einer etablierten Waffe im NPC-Blatt) für den Korrekturpatch nach .281."
+   "beobachtung": "rulesetTwoSheet materialisiert Ausrüstung aus Vorlage/Override, Statentwicklung separat; E-NPC-Vorlagen können F-Startausrüstung tragen. E1: B7/I1/I5/S3 gemeinsames Profil getragenes Stück ↔ konkreter Besitz; Rang/Qualität/Herkunft unabhängig vom Träger, keine Aufwertung bei Aufstieg oder Neuvergabe bei Rückkehr. ENT-107/170 bleiben maßgeblich; Tabellenauswahl gesonderte Balancefrage. .281: GPT-Gegenreview 1 B.6 (E6-01: Rang und Qualität einer etablierten Waffe im NPC-Blatt) für den Korrekturpatch nach .281. S6–S8 (ENT-373–375) entschieden; nicht als bereits vollständig umgesetzt werten."
   },
   {
    "id": "PARTY-08",
@@ -5984,7 +6012,8 @@
    "codebelege": [],
    "siehe": [
     "ENT-306",
-    "ENT-308"
+    "ENT-308",
+    "ENT-370"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6018,10 +6047,14 @@
     [
      "Unabhängiger GPT-Diffreview .280 und Restabgleich",
      "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "K1, .192-D, U06/U11",
-   "beobachtung": "Fable F17: Eröffnungsvorschau kann falsches Band versprechen; FV4 unterscheidet Gegnerziel und bewusstes räumliches Band. FV2 vereinbarte Führung kombinierbar, tatsächliche NPC-Aktion bleibt eigener Initiative zugeordnet. .280 (502b4c76): F17 nach FV4 und V3 nach FV2 behoben. GPT-280-05/06: bei einzelner Flächenattacke wird explizites Band nicht bis Ausführung gebunden (expected_band nur phase); Zielwahl nicht still auf anderes Band umdeuten. Gemischte taktische Führung mit erhaltenem Entwurf und eigener Initiative prüfen. ENT-306/308 unverändert; keine Geometrie-/Kiting-/Balanceänderung."
+   "beobachtung": "Fable F17: Eröffnungsvorschau kann falsches Band versprechen; FV4 unterscheidet Gegnerziel und bewusstes räumliches Band. FV2 vereinbarte Führung kombinierbar, tatsächliche NPC-Aktion bleibt eigener Initiative zugeordnet. .280 (502b4c76): F17 nach FV4 und V3 nach FV2 behoben. GPT-280-05/06: bei einzelner Flächenattacke wird explizites Band nicht bis Ausführung gebunden (expected_band nur phase); Zielwahl nicht still auf anderes Band umdeuten. Gemischte taktische Führung mit erhaltenem Entwurf und eigener Initiative prüfen. ENT-306/308 unverändert; keine Geometrie-/Kiting-/Balanceänderung. S2-C (ENT-370) ergänzt eine allgemeine Ganzzugoption; bestehende Main-/Minor-Regeln bleiben im bisherigen Umfang unverändert. Umsetzung noch zu prüfen."
   },
   {
    "id": "KAMPF-02",
@@ -6043,7 +6076,9 @@
    "codebelege": [
     "src/combat.js:1348–1351"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-372"
+   ],
    "klassifikation": "",
    "kennungen": [
     "S33.q4.c0",
@@ -6072,10 +6107,14 @@
     [
      "Bericht HIS §4 (IK-E08)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "Q4-Teil, Chase-Plan Z1–Z14",
-   "beobachtung": ""
+   "beobachtung": "S4-A (ENT-372) erhält die bestehenden Fluchtregeln und den Fluchtmalus."
   },
   {
    "id": "KAMPF-04",
@@ -6446,10 +6485,10 @@
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21-Fortsetzung R2-05, 30.11.2026)",
-    "hinweis": "First Strike für beide Seiten abgeschafft (ENT-116); umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); Monstertaktik nicht entschieden; .279 K3 reach umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend)"
+    "hinweis": "First Strike für beide Seiten abgeschafft (ENT-116); umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K3 reach umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend); S1–S4 für den Korrekturpatch entschieden (ENT-369–372)."
    },
    "besitzstand": ".208: Haupt-/Nebenaktion, echter Hinterhalt getrennt. .277 (R2-05): kein First Strike mehr; offene Angriffe in regulärer Initiative mit den Bändern des eigenen Zuges, erklärte Phase übertragen, unmögliche Eröffnung bucht nichts, Hinterhalt unverändert; auch zugesagte NPC-Angriffe warten auf ihren Zug. .279 (K3, User22 R5): Zielwahl nach tatsächlicher Reichweite (reach): ein unerreichbarer letzter Angreifer weicht einem in diesem Zug erreichbaren Gegner (Legalität des Produkts als Trockenlauf); Vergeltung in Reichweite, erklärte Ziele, Schutz, instinktive Ausnahme unverändert.",
-   "rest": "Tier- vs. Intelligenzverhalten darüber hinaus; Antwort auf Kiting in der Gruppe (Sprint, Nahkampfbindung, Abfangen: U2/U3 des User22-Gegenreviews, Nutzerentscheidung)",
+   "rest": "S1-B intelligente Gegnerverfolgung und S2-C allgemeiner Ganzzug-Sprint am .281-Endstand abgleichen und ggf. umsetzen. S3-A keine Nahkampfbindung, kein Abfangen, keine Gelegenheitsangriffe; S4-A Flucht unverändert.",
    "bedingung": "Spielgefühl/Balance ohne First Strike in User22 beobachten (langsamer F-Rang gegen viele schnellere Gegner); Forschung E",
    "leitplanke": "keine Gegner-KI-Simulation",
    "einwaende": [],
@@ -6466,7 +6505,11 @@
     "ENT-307",
     "ENT-308",
     "ENT-316",
-    "ENT-317"
+    "ENT-317",
+    "ENT-369",
+    "ENT-370",
+    "ENT-371",
+    "ENT-372"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6534,10 +6577,14 @@
     [
      "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
      "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "U02 Z7, U04 Z3, U18_04 Z5",
-   "beobachtung": "E simuliert engage ohne First Strike und ohne echten Ambush; kein A/B-Nachweis gleicher Ergebnisse mit beiden Eröffnungsregeln. K4 im separaten User21-Auftrag; endgültige Balance am abgenommenen .277+-Stand prüfen. K3.4-Simulation (.279): Chief-Duo nur Bewegung 120→0, Angriffe auf den Begleiter 60→207, Mage 0 % LP-Verlust; mit Mage bei 10 MP Begleitertod 0→53 %. E-V2-Kandidatenetagen (F_party, 72 Zellen) unverändert. Fable G1/G2 bestätigt einheitliche Linienrechnung und Angriffs-Trockenlauf; R3 Begleiterlast und R4 Deckung nach Zielwechsel beobachten. Keine Sprint-/Bindungs-/Abfangänderung; FV3/FV4. .280 (502b4c76): FV4 umgesetzt; FV3 (gemeinsame Geometrie) bleibt späterer Arbeit."
+   "beobachtung": "E simuliert engage ohne First Strike und ohne echten Ambush; kein A/B-Nachweis gleicher Ergebnisse mit beiden Eröffnungsregeln. K4 im separaten User21-Auftrag; endgültige Balance am abgenommenen .277+-Stand prüfen. K3.4-Simulation (.279): Chief-Duo nur Bewegung 120→0, Angriffe auf den Begleiter 60→207, Mage 0 % LP-Verlust; mit Mage bei 10 MP Begleitertod 0→53 %. E-V2-Kandidatenetagen (F_party, 72 Zellen) unverändert. Fable G1/G2 bestätigt einheitliche Linienrechnung und Angriffs-Trockenlauf; R3 Begleiterlast und R4 Deckung nach Zielwechsel beobachten. Keine Sprint-/Bindungs-/Abfangänderung; FV3/FV4. .280 (502b4c76): FV4 umgesetzt; FV3 (gemeinsame Geometrie) bleibt späterer Arbeit. U2/U3 jetzt mit S1–S4 entschieden; bestehender .279-Reach-Besitzstand und bisherige Simulation sind kein Nachweis der neuen Regeln."
   },
   {
    "id": "KAMPF-10",
@@ -6557,7 +6604,10 @@
    "spielerwunsch": "User05",
    "forschung": "E",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-369",
+    "ENT-370"
+   ],
    "klassifikation": "",
    "kennungen": [
     "SU05C.squishy"
@@ -6574,10 +6624,14 @@
     [
      "Bericht D §3 (KAMPF-10)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "U05C Z3",
-   "beobachtung": ""
+   "beobachtung": "S2-C (ENT-370) entscheidet allgemeinen Sprint; der ursprüngliche Wunsch nach spezifischen beweglichen Gegnertypen ist damit nicht zusätzlich beauftragt."
   },
   {
    "id": "KAMPF-11",
@@ -6746,7 +6800,9 @@
    "codebelege": [
     "src/combat.js:1350"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-372"
+   ],
    "klassifikation": "",
    "kennungen": [],
    "aliase": [
@@ -6760,10 +6816,14 @@
     [
      "Bericht D §3 (KAMPF-13)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "PATCH_KAMPFWERTE Schritt 3/4",
-   "beobachtung": ""
+   "beobachtung": "S4-A (ENT-372): historische Alternative jetzt ausdrücklich nicht im Korrekturpatch umsetzen."
   },
   {
    "id": "KAMPF-14",
@@ -7104,10 +7164,14 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "141#71–87",
-   "beobachtung": "Reset erzeugt keinen Tod, keine Lootberechtigung und keine XP. Historische Beute- und Kampfbelege erhalten; R4 (vor Waffenstillstand tatsächlich besiegte Gegner) weiter beobachten. B7/B8/B14: tatsächliches Ausrüstungsprofil, erreichbare Leiche mit vorhandenen Gegenständen, Stapel gruppiert darstellen; Einmaligkeit, Besitzer, Herkunft, Quest- und Erlösbindung schützen. Keine neue automatische Zusatzbeute. .281 (Etappen 3/5/6): Ablauf ist kein Loot (ENT-347); TAKE von einer Leiche in der Szene (B8); Beute im Rang des Stücks, nie des Trägers (B7); B14 zurückgestellt. GPT-Gegenreview 1 E6-04 (Erlösanspruch an übertragener Beute) offen."
+   "beobachtung": "Reset erzeugt keinen Tod, keine Lootberechtigung und keine XP. Historische Beute- und Kampfbelege erhalten; R4 (vor Waffenstillstand tatsächlich besiegte Gegner) weiter beobachten. B7/B8/B14: tatsächliches Ausrüstungsprofil, erreichbare Leiche mit vorhandenen Gegenständen, Stapel gruppiert darstellen; Einmaligkeit, Besitzer, Herkunft, Quest- und Erlösbindung schützen. Keine neue automatische Zusatzbeute. .281 (Etappen 3/5/6): Ablauf ist kein Loot (ENT-347); TAKE von einer Leiche in der Szene (B8); Beute im Rang des Stücks, nie des Trägers (B7); B14 zurückgestellt. GPT-Gegenreview 1 E6-04 (Erlösanspruch an übertragener Beute) offen. S5-A/ENT-363: zugänglicher gemeinsamer Ort außerhalb des Kampfes genügt für bewusstes TAKE von getöteten Gegnern; kein Autoloot und keine Hindernis-/Besitzlockerung. Produktabgleich ausstehend."
   },
   {
    "id": "MON-04",
@@ -7609,7 +7673,9 @@
     "PROG-02",
     "ENT-103",
     "PROG-13",
-    "ENT-364"
+    "ENT-364",
+    "ENT-373",
+    "ENT-374"
    ],
    "klassifikation": "REG „offen (F-exceptional 22 > E-exceptional 20)“, INV „teilweise“. Am Code entschieden: umgesetzt; der Rangbruch besteht seit .263 nicht mehr. Weiter reichende Variante „Umfassend“ gehört zu PROG-02.",
    "kennungen": [
@@ -7643,10 +7709,14 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "Analyse .195, Bossloot-Gegenreview Z. 71",
-   "beobachtung": "E hat explizite Waffentabelle, D braucht eigene vollständige Kalibrierung (PROG-13); bestehende F-/E-Werte unverändert. E1 B7/I1/I5/S3: konsistente Ausrüstungsprofile und alte Namensaliaspfade; keine pauschale NPC-Wertanhebung. D-Tabelle vor D-Freigabe bleibt eigener Auftrag. .281 (Etappe 6): S3, B7 und I5 behoben, I3 teilweise (Rest: equipment null mit Waffenwort), I1 nur protokolliert; ein Profilpfad (items.js) für alle sechs Stellen, Profil-Schnappschuss am getragenen Stück. GPT-Gegenreview 1 B.6 für den Korrekturpatch nach .281."
+   "beobachtung": "E hat explizite Waffentabelle, D braucht eigene vollständige Kalibrierung (PROG-13); bestehende F-/E-Werte unverändert. E1 B7/I1/I5/S3: konsistente Ausrüstungsprofile und alte Namensaliaspfade; keine pauschale NPC-Wertanhebung. D-Tabelle vor D-Freigabe bleibt eigener Auftrag. .281 (Etappe 6): S3, B7 und I5 behoben, I3 teilweise (Rest: equipment null mit Waffenwort), I1 nur protokolliert; ein Profilpfad (items.js) für alle sechs Stellen, Profil-Schnappschuss am getragenen Stück. GPT-Gegenreview 1 B.6 für den Korrekturpatch nach .281. S6-B (ENT-373) präzisiert Tabellenwahl; einheitliche Waffenwerte bei identischem Profil prüfen, keine pauschale Neubalance."
   },
   {
    "id": "PROG-04",
@@ -7740,10 +7810,14 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "K14, K15, S-B",
-   "beobachtung": "LP-/Lernraten nur falls Lernen unpraktisch Meisterschaft langsamer als Level; P5 bei 18 PP/Kampf und 50/75/100 PP je Stufe mindestens 12/17/23 qualifizierte Kämpfe pro Skill. User21-Fortsetzung zwei weitere PC-Beförderungen (Basic Attack P2/22 PP, Flame Lance P2/15 PP), zuvor User15. Keine natürliche Evolution, kein natürlicher E-Beleg. E-K2 PP unverändert beobachten; E-K1/K3 neue Klassenwirkung nicht jetzt. B1/B9–B12: konkrete bedingte Gegenstandsverwendung, tatsächliche Trainingsabschnitte, eindeutig gemeintes Fortsetzen, gleichwertige legitime Quelle und ausdrückliche Aufgabe (WP3-B); Attribute nur außerhalb Kampf (WP4-A). Lernen vor E4/E6, keine automatische neue Klassenwirkung oder LP-Verwertung. .281 (Etappe 7 e2de7f9d): B9–B12 behoben: Trainingsabschnitte für die Spielweise, Fortsetzung des einen offenen Ziels bzw. Rückfrage ohne Zeitverbrauch, gleichwertige Quelle (growth.bound), #abandon mit HUD-Knopf, Attributverteilung nicht im Kampf. Entscheidungsbedarf: Aufgabe im Freitext, Training ohne Lernbezug, Lehrerersatz, #abandon im Kampf, mehrere gleichwertige Handbücher. GPT-Gegenreview 1 B.7 für den Korrekturpatch nach .281."
+   "beobachtung": "LP-/Lernraten nur falls Lernen unpraktisch Meisterschaft langsamer als Level; P5 bei 18 PP/Kampf und 50/75/100 PP je Stufe mindestens 12/17/23 qualifizierte Kämpfe pro Skill. User21-Fortsetzung zwei weitere PC-Beförderungen (Basic Attack P2/22 PP, Flame Lance P2/15 PP), zuvor User15. Keine natürliche Evolution, kein natürlicher E-Beleg. E-K2 PP unverändert beobachten; E-K1/K3 neue Klassenwirkung nicht jetzt. B1/B9–B12: konkrete bedingte Gegenstandsverwendung, tatsächliche Trainingsabschnitte, eindeutig gemeintes Fortsetzen, gleichwertige legitime Quelle und ausdrückliche Aufgabe (WP3-B); Attribute nur außerhalb Kampf (WP4-A). Lernen vor E4/E6, keine automatische neue Klassenwirkung oder LP-Verwertung. .281 (Etappe 7 e2de7f9d): B9–B12 behoben: Trainingsabschnitte für die Spielweise, Fortsetzung des einen offenen Ziels bzw. Rückfrage ohne Zeitverbrauch, gleichwertige Quelle (growth.bound), #abandon mit HUD-Knopf, Attributverteilung nicht im Kampf. Entscheidungsbedarf: Aufgabe im Freitext, Training ohne Lernbezug, Lehrerersatz, #abandon im Kampf, mehrere gleichwertige Handbücher. GPT-Gegenreview 1 B.7 für den Korrekturpatch nach .281. S12-A/S15-A in ENT-356 entscheiden #abandon auch im Kampf und nur über HUD/Systembefehl, nicht Freitext. Lehrerersatz, Training ohne Lernbezug und mehrere Handbücher getrennt betrachten."
   },
   {
    "id": "PROG-05",
@@ -8991,14 +9065,14 @@
    "id": "QUEST-05",
    "domaene": "QUEST",
    "titel": "Boardzusammensetzung, Qualitätsfilter, Folgetag",
-   "status": "umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Forschung D, 30.11.2026)",
     "hinweis": "N1-B: ein variabler Platz als Einführungsregel; kein Implementierungsauftrag"
    },
    "besitzstand": "Boardvalidierung und Qualitätsfilter, Tagesboard mit Folgetag (.208), 4 Jagden + 1 Dungeonräumung; .281 (Fachplan D Stufe D1a, Etappe 12 87016676): variabler Platz statt einer Jagd (3 Jagden + 1 Räumung + 1 variabel bzw. 4 + 1), Einstiegsjagd bleibt unter den Jagden, Ersatzjagd aus derselben Antwort, sonst vier gültige Angebote, ohne zusätzlichen Aufruf; Schalter boardVariable (Standard an) nur für neue Bretter.",
-   "rest": "",
+   "rest": "S14-B/ENT-377: geeigneten Anfängerauftrag auf dem ersten Brett einer neuen Kampagne garantieren; bestehende Zusammensetzung und regional freie spätere Bretter erhalten. Produktabgleich/ggf. Korrektur ausstehend.",
    "bedingung": "Phase 1 mit QUEST-01; keine dauerhafte Quote.",
    "leitplanke": "Tagesboard-Stabilität, bestehende Erfüllbarkeits-/Qualitätsfilter und Ranggrenzen erhalten.",
    "einwaende": [],
@@ -9010,7 +9084,8 @@
     "ENT-73",
     "QUEST-01",
     "ENT-344",
-    "ENT-351"
+    "ENT-351",
+    "ENT-377"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9044,10 +9119,14 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "K08, U07 Z25–29",
-   "beobachtung": "D1a: Tagesablauf unverändert; stabile Auswahl auch bei fremder Räumung. Vorbereitete Angebote/Orte von tatsächlicher Anzeige und Wissen trennen. .281: Die Sandbox-Frage nach einem Pflicht-Einstiegsauftrag (L1) bleibt separat offen; eine freiere Boardzusammensetzung ist nicht freigegeben."
+   "beobachtung": "D1a: Tagesablauf unverändert; stabile Auswahl auch bei fremder Räumung. Vorbereitete Angebote/Orte von tatsächlicher Anzeige und Wissen trennen. .281: Die frühere Sandbox-Frage nach einem Pflicht-Einstiegsauftrag ist durch S14-B für das Startbrett entschieden; eine freiere Boardzusammensetzung ist nicht freigegeben. S14-B keine dauerhafte L1-Pflicht oder PC-Skalierung; keine weitere Boardfreigabe."
   },
   {
    "id": "QUEST-06",
@@ -9185,7 +9264,8 @@
     "ENT-344",
     "ENT-350",
     "ENT-351",
-    "ENT-365"
+    "ENT-365",
+    "ENT-377"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9248,9 +9328,13 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
-   "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg). Fachplan F F0: quest.created überschreibt vorhandene ID im Reducer; Anlage vor Buchung absichern, tatsächliche widersprüchliche Doppelanlage abweisen; legitime Wiederverwendung und Idempotenz schützen. Kein Statuswechsel. Dungeon B4/B6/R1/R2: stabile gewöhnliche Clear-Aufträge, dauerhafter Credit statt gekürztem clears-Log, konsistentes READY, Veröffentlichung/Wissen und Statusübergänge in D1a; B6 bei Umsetzung unmittelbar mit Gutschrift-Schutz. Kein Statuswechsel durch Dokumentation. U1/U2: echte Lohnübergabe und bereits mechanisch gebuchte Gilden-/Handelszahlung trennen. Keine zweite Auszahlung. .281 (Etappen 1, 3 und 12): Räumungsaufträge über Resets aktiv, Gutschrift aus Events (ENT-344/350); ein Weg mit Grund für verschwindende Angebote (listingsGone); doppelte Vertragsanlage diagnostiziert statt still überschrieben (F0); Brettwissen erst mit Lesen (R1), Statusübergänge im Reducer (R2), Auftragsobjekte überstehen den Reset (R5), Laufzeitleser und stabiler Vertragsschlüssel (V3). GPT-Gegenreview 1 E1-01 (destruktive Wiederanlage im Reducer) offen."
+   "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg). Fachplan F F0: quest.created überschreibt vorhandene ID im Reducer; Anlage vor Buchung absichern, tatsächliche widersprüchliche Doppelanlage abweisen; legitime Wiederverwendung und Idempotenz schützen. Kein Statuswechsel. Dungeon B4/B6/R1/R2: stabile gewöhnliche Clear-Aufträge, dauerhafter Credit statt gekürztem clears-Log, konsistentes READY, Veröffentlichung/Wissen und Statusübergänge in D1a; B6 bei Umsetzung unmittelbar mit Gutschrift-Schutz. Kein Statuswechsel durch Dokumentation. U1/U2: echte Lohnübergabe und bereits mechanisch gebuchte Gilden-/Handelszahlung trennen. Keine zweite Auszahlung. .281 (Etappen 1, 3 und 12): Räumungsaufträge über Resets aktiv, Gutschrift aus Events (ENT-344/350); ein Weg mit Grund für verschwindende Angebote (listingsGone); doppelte Vertragsanlage diagnostiziert statt still überschrieben (F0); Brettwissen erst mit Lesen (R1), Statusübergänge im Reducer (R2), Auftragsobjekte überstehen den Reset (R5), Laufzeitleser und stabiler Vertragsschlüssel (V3). GPT-Gegenreview 1 E1-01 (destruktive Wiederanlage im Reducer) offen. S14-B (ENT-377) gilt für das Startbrett; vorhandene Brettvalidierung und Ersatzjagd schützen."
   },
   {
    "id": "QUEST-09",
@@ -9940,7 +10024,8 @@
     "HANDEL-09",
     "ENT-354",
     "ENT-359",
-    "ENT-360"
+    "ENT-360",
+    "ENT-376"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -9971,10 +10056,14 @@
     [
      "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "U12 Z23–37, R263",
-   "beobachtung": "Verkaufspreise stark variabel (historisch etwa ×1,6 bis ×32 des Richtwerts); Richtwerttransparenz als mögliche Richtung, keine Preisdeckel- oder Buchungssperre beschlossen. Flexible tatsächliche Preise und Zustimmung bleiben. Wirtschaftsreview B2/S5: gemeinsamer Münzleser unterstützt exakt darstellbare Bruchteile/Tausender; einheitlicher verbindlicher Preis, keine stillen Rundungen."
+   "beobachtung": "Verkaufspreise stark variabel (historisch etwa ×1,6 bis ×32 des Richtwerts); Richtwerttransparenz als mögliche Richtung, keine Preisdeckel- oder Buchungssperre beschlossen. Flexible tatsächliche Preise und Zustimmung bleiben. Wirtschaftsreview B2/S5: gemeinsamer Münzleser unterstützt exakt darstellbare Bruchteile/Tausender; einheitlicher verbindlicher Preis, keine stillen Rundungen. S13-B (ENT-376) ist verbindliche Teilentscheidung zur Angebotsgültigkeit innerhalb einer Begegnung; weitergehende Transparenz/Erstgebotsgestaltung nicht automatisch beschlossen."
   },
   {
    "id": "HANDEL-05",
@@ -10001,7 +10090,8 @@
     "ENT-355",
     "ENT-360",
     "ENT-361",
-    "ENT-366"
+    "ENT-366",
+    "ENT-376"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10023,10 +10113,14 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
    "quellen_d": "Handels-HUD-Plan, U08H §6.2, GPT-04",
-   "beobachtung": "Wirtschaftsreview B3–B5/B16/U3/U4/U6: WP1-B und gemeinsame Handelsgrenze beschlossen. Unabhängige Positionen/echte Pakete trennen, Restbestand und Repricing, explizite Mengen/Preisgrenzen und bestätigten Vorrat schützen. B14 zunächst Gruppenanzeige, Identitäten/Ansprüche erhalten; I2 persönliche Gegenpartei. Kein automatischer Ablauf nach beliebiger Frist. Kurzfristiges Stabilisierungspaket nach .280-Abgleich, keine bestätigte Behebung. .281: GPT-Gegenreview 1 E5-03/07/08 (Positionswahl über spätere Verkäufe, Rest bei unverändertem Preis mit neuer Zeile) für den Korrekturpatch nach .281."
+   "beobachtung": "Wirtschaftsreview B3–B5/B16/U3/U4/U6: WP1-B und gemeinsame Handelsgrenze beschlossen. Unabhängige Positionen/echte Pakete trennen, Restbestand und Repricing, explizite Mengen/Preisgrenzen und bestätigten Vorrat schützen. B14 zunächst Gruppenanzeige, Identitäten/Ansprüche erhalten; I2 persönliche Gegenpartei. Kein automatischer Ablauf nach beliebiger Frist. Kurzfristiges Stabilisierungspaket nach .280-Abgleich, keine bestätigte Behebung. .281: GPT-Gegenreview 1 E5-03/07/08 (Positionswahl über spätere Verkäufe, Rest bei unverändertem Preis mit neuer Zeile) für den Korrekturpatch nach .281. S13-B (ENT-376) klärt Angebotsdauer: spätere Begegnung erlaubt neues Angebot, innerhalb der Begegnung verbindlich; Teilmengen und tatsächlich gebundener Preis erhalten."
   },
   {
    "id": "HANDEL-06",
@@ -13396,7 +13490,8 @@
     "ENT-171",
     "ENT-229",
     "ENT-246",
-    "ENT-248"
+    "ENT-248",
+    "ENT-371"
    ],
    "bedingung": "Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.",
    "belege": [
@@ -13407,9 +13502,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ],
+    [
+     "Nutzerentscheidungen S1–S15 (GR1)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ],
-   "besitzstand": ""
+   "besitzstand": "",
+   "beobachtung": "S3-A (ENT-371) stellt Abfangen/Linie halten im aktuellen Korrekturpaket zurück; die spätere Schutzrollenplanung bleibt erhalten."
   },
   {
    "id": "KAMPF-20",
@@ -16058,13 +16158,14 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Forschung D, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "N1-B: Zunächst ein variabler Platz für neue geeignete Abenteuerfamilien statt reiner Jagdbelegung (z. B. drei Jagden, eine geeignete Räumung, ein variables Angebot); bestehender sinnvoller F-Einstieg bleibt. Wenn kein sinnvoller neuer Auftrag vorliegt, Jagd als Ersatz, kein zusätzlicher Modellaufruf allein für die Quote. Kein dauerhafter Zwang zur Quote oder zur Füllung mit unplausiblen Aufgaben. Langfristig freiere ortsabhängige Zusammensetzung nur nach Bewährung und neuer Entscheidung. Board bei Ankunft und L1-Pflicht sind nicht mitentschieden. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Umgesetzt in .281 (Etappe 12: Profil count_hunt_clear_v, 3+1+1 bzw. 4+1, Schalter boardVariable; Kanon §6). GPT-Diffreview und natürliche Abnahme ausstehend.",
+   "grund": "N1-B: Zunächst ein variabler Platz für neue geeignete Abenteuerfamilien statt reiner Jagdbelegung (z. B. drei Jagden, eine geeignete Räumung, ein variables Angebot); bestehender sinnvoller F-Einstieg bleibt. Wenn kein sinnvoller neuer Auftrag vorliegt, Jagd als Ersatz, kein zusätzlicher Modellaufruf allein für die Quote. Kein dauerhafter Zwang zur Quote oder zur Füllung mit unplausiblen Aufgaben. Langfristig freiere ortsabhängige Zusammensetzung nur nach Bewährung und neuer Entscheidung. Board bei Ankunft und L1-Pflicht sind nicht mitentschieden. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Umgesetzt in .281 (Etappe 12: Profil count_hunt_clear_v, 3+1+1 bzw. 4+1, Schalter boardVariable; Kanon §6). GPT-Diffreview und natürliche Abnahme ausstehend. Präzisierung S14-B (01.12.2026): Die frühere offene Frage zum Anfängerauftrag ist jetzt entschieden; nur auf dem Startbrett einer neuen Kampagne garantieren (ENT-377). Spätere regionale Bretter bleiben frei von einer erzwungenen L1-Quote.",
    "aliase": [],
    "seit": "30.11.2026 (Forschung D)",
    "reaktivierung": "",
    "siehe": [
     "QUEST-05",
-    "QUEST-01"
+    "QUEST-01",
+    "ENT-377"
    ],
    "kennungen": [],
    "belege": [
@@ -16079,6 +16180,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -16523,14 +16628,15 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Forschung C, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "C3-A: D2/D3/D13 für dauerhafte Anker beibehalten; tatsächlich gezeigte Eigenschaften der Erstbegegnung als Beschreibung oder belegten persönlichen Moment bewahren, nicht als neue feste Charakterwerte. Dauerhafte Anker benötigen tragfähigen späteren Gewohnheitsbeleg; technischer Raumwechsel allein ist keine neue soziale Begegnung. Keine automatisch gewürfelte Persönlichkeit, kein vorläufiges Pflichtprofil, keine Interessen aus bloßer Wortwiederholung. Wendepunkte und spätere nachvollziehbare Veränderungen zulassen, ohne einzelne Stimmung als dauerhafte Eigenschaft festzuschreiben. Beruf/Rolle nicht durch situative Beschreibung überschreiben; tatsächlich gezeigte Berufswechsel bleiben möglich. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Teilweise in .281 (Etappe 11: ein Raumwechsel ist keine neue soziale Begegnung); Gewohnheitsbeleg ohne Rast als Entscheidungsbedarf. GPT-Diffreview und natürliche Abnahme ausstehend.",
+   "grund": "C3-A: D2/D3/D13 für dauerhafte Anker beibehalten; tatsächlich gezeigte Eigenschaften der Erstbegegnung als Beschreibung oder belegten persönlichen Moment bewahren, nicht als neue feste Charakterwerte. Dauerhafte Anker benötigen tragfähigen späteren Gewohnheitsbeleg; technischer Raumwechsel allein ist keine neue soziale Begegnung. Keine automatisch gewürfelte Persönlichkeit, kein vorläufiges Pflichtprofil, keine Interessen aus bloßer Wortwiederholung. Wendepunkte und spätere nachvollziehbare Veränderungen zulassen, ohne einzelne Stimmung als dauerhafte Eigenschaft festzuschreiben. Beruf/Rolle nicht durch situative Beschreibung überschreiben; tatsächlich gezeigte Berufswechsel bleiben möglich. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Teilweise in .281 (Etappe 11: ein Raumwechsel ist keine neue soziale Begegnung); Gewohnheitsbeleg ohne Rast als Entscheidungsbedarf. GPT-Diffreview und natürliche Abnahme ausstehend. Präzisierung S10-B: Belegte spätere gemeinsame Erfahrung kann bei durchgehender Anwesenheit genügen; keine künstliche Trennung/Rast. Siehe ENT-136.",
    "aliase": [],
    "seit": "30.11.2026 (Forschung C)",
    "reaktivierung": "",
    "siehe": [
     "NPC-03",
     "NPC-13",
-    "NPC-15"
+    "NPC-15",
+    "ENT-136"
    ],
    "kennungen": [],
    "belege": [
@@ -16545,6 +16651,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -17051,7 +17161,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Forschung E, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "E-N1-A: Kleiner späterer Konsistenzpunkt: neu materialisierte E-Abenteurer können zu Herkunft, Tätigkeit und Ausstattung passende E-Ausrüstung erhalten statt stets F-Vorlagenwerte. Kein Anspruch jedes E-NPC auf E-Gear; arme, ehemalige oder nicht aktiv kämpfende Personen können F-/gewöhnliche Gegenstände besitzen. Kampfstärke, Beruf, Vermögen und Besitz getrennt. Gültige konkrete Profile/IDs, bekannte NPC-Ausrüstung, Besitz, Einwilligung, Preise und Herkunft erhalten. Materialisierung, Partybeitritt, Wiederkehr, Reload und Revision dürfen keine wiederholte Beute-/Aufwertungserzeugung bewirken. Kein PC-Scaling. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe. Umgesetzt in .281 (Etappe 6, E1-N1: einmalig beim ersten Blatt, Rolle adventurer und E-Level; Kanon §5); offen: ehemalige oder arme Abenteurer ohne typisierte Quelle, gezeigte Waffe ohne Rang. GPT-Diffreview und natürliche Abnahme ausstehend.",
+   "grund": "E-N1-A: Kleiner späterer Konsistenzpunkt: neu materialisierte E-Abenteurer können zu Herkunft, Tätigkeit und Ausstattung passende E-Ausrüstung erhalten statt stets F-Vorlagenwerte. Kein Anspruch jedes E-NPC auf E-Gear; arme, ehemalige oder nicht aktiv kämpfende Personen können F-/gewöhnliche Gegenstände besitzen. Kampfstärke, Beruf, Vermögen und Besitz getrennt. Gültige konkrete Profile/IDs, bekannte NPC-Ausrüstung, Besitz, Einwilligung, Preise und Herkunft erhalten. Materialisierung, Partybeitritt, Wiederkehr, Reload und Revision dürfen keine wiederholte Beute-/Aufwertungserzeugung bewirken. Kein PC-Scaling. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe. Umgesetzt in .281 (Etappe 6, E1-N1: einmalig beim ersten Blatt, Rolle adventurer und E-Level; Kanon §5); offen: ehemalige oder arme Abenteurer ohne typisierte Quelle, gezeigte Waffe ohne Rang. GPT-Diffreview und natürliche Abnahme ausstehend. Präzisierung 01.12.2026: S7-B/S8-A (ENT-374/375) betreffen rangpassende erste Ausstattung auch bei nicht näher spezifizierter Waffe und ehemaligen Abenteurern; konkret etablierte andere Ausrüstung bleibt vorrangig.",
    "aliase": [],
    "seit": "30.11.2026 (Forschung E)",
    "reaktivierung": "",
@@ -17059,7 +17169,9 @@
     "PARTY-07",
     "PARTY-05",
     "PROG-10",
-    "PROG-03"
+    "PROG-03",
+    "ENT-374",
+    "ENT-375"
    ],
    "kennungen": [],
    "belege": [
@@ -17074,6 +17186,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -17364,7 +17480,8 @@
    "reaktivierung": "",
    "siehe": [
     "QUEST-05",
-    "ENT-73"
+    "ENT-73",
+    "ENT-377"
    ],
    "kennungen": [],
    "belege": [
@@ -17851,7 +17968,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Fachplan C, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "C-F1-C: Tatsächliche soziale Trennung oder belegte neue Entwicklung bei langfristiger Zusammenarbeit. 120 Spielminuten, Rast/Nacht und sechs Stunden sind anfängliche technische Orientierungen, keine universellen Spielregeln und kein alleiniger Ankerbeleg. Keine künstliche Trennung; D3/D13 und Gewohnheitsbeleg bleiben. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Umgesetzt in .281 (Etappe 11: soziale Spanne state.social, Raumwechsel keine Begegnung; Gegenreview 2 Nr. 14: Rast mit Dauer, Nacht immer; Kanon §3); Mindestdauer und Gewohnheitsbeleg ohne Rast als Entscheidungsbedarf. GPT-Diffreview und natürliche Abnahme ausstehend.",
+   "grund": "C-F1-C: Tatsächliche soziale Trennung oder belegte neue Entwicklung bei langfristiger Zusammenarbeit. 120 Spielminuten, Rast/Nacht und sechs Stunden sind anfängliche technische Orientierungen, keine universellen Spielregeln und kein alleiniger Ankerbeleg. Keine künstliche Trennung; D3/D13 und Gewohnheitsbeleg bleiben. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Umgesetzt in .281 (Etappe 11: soziale Spanne state.social, Raumwechsel keine Begegnung; Gegenreview 2 Nr. 14: Rast mit Dauer, Nacht immer; Kanon §3); Mindestdauer und Gewohnheitsbeleg ohne Rast als Entscheidungsbedarf. GPT-Diffreview und natürliche Abnahme ausstehend. Präzisierung S10-B (01.12.2026): Auch bei dauerhafter gemeinsamer Anwesenheit darf eine bedeutsame spätere gemeinsame Erfahrung einen Persönlichkeitsanker begründen. Keine erzwungene Trennung/Rast, kein Anker allein durch Zeitablauf oder erste Reaktion; D3/D13 bleiben. Rast-Mindestdauer ist eine getrennte offene Detailfrage. Umsetzung am .281-Endcode abgleichen.",
    "aliase": [],
    "seit": "30.11.2026 (Fachplan C)",
    "reaktivierung": "",
@@ -17870,6 +17987,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -18047,7 +18168,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Fachplan C, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "GPT-C-02: Qualitative soziale Haltung verändert keine Kampfmechanik. Dauerfeindschaft, Drohung, unmittelbare Angriffsabsicht und begonnener Kampf unterscheiden; keine automatische Gewaltfreigabe durch bloße Drohung oder mechanische Schwellenwertänderung. Vorgeschlagene ±40-Werte und alle Verbraucher von opensViolence, sideOf und Envelope erst am Produktpfad gezielt absichern; bestehende legitime Gewalt- und Bündnisfälle erhalten. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Umgesetzt in .281 (Etappe 11: Kampfhaltung nur mit kind und Beleg, genau ±20 bzw. 0; Gegenreview 2 Nr. 13: Envelope; Kanon §3); Dauerfeindschaft nur in Worten als Entscheidungsbedarf. GPT-Diffreview und natürliche Abnahme ausstehend.",
+   "grund": "GPT-C-02: Qualitative soziale Haltung verändert keine Kampfmechanik. Dauerfeindschaft, Drohung, unmittelbare Angriffsabsicht und begonnener Kampf unterscheiden; keine automatische Gewaltfreigabe durch bloße Drohung oder mechanische Schwellenwertänderung. Vorgeschlagene ±40-Werte und alle Verbraucher von opensViolence, sideOf und Envelope erst am Produktpfad gezielt absichern; bestehende legitime Gewalt- und Bündnisfälle erhalten. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Umgesetzt in .281 (Etappe 11: Kampfhaltung nur mit kind und Beleg, genau ±20 bzw. 0; Gegenreview 2 Nr. 13: Envelope; Kanon §3); Dauerfeindschaft nur in Worten als Entscheidungsbedarf. GPT-Diffreview und natürliche Abnahme ausstehend. Bestätigung S11-B (01.12.2026): Soziale Feindschaft und mechanische Kampfhaltung getrennt; nur ausreichend belegte tatsächliche Gewaltbereitschaft bzw. legitime Kampf-/Bündnisautorität. Abneigung oder Drohung allein nie automatische Gewaltfreigabe. GR2 Nr. 13 korrigiert den Wortlaut, GPT-GR2 C.2 bleibt als mechanischer Prüfpunkt offen.",
    "aliase": [],
    "seit": "30.11.2026 (Fachplan C)",
    "reaktivierung": "",
@@ -18064,6 +18185,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -18129,7 +18254,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Fachplan C, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "GPT-C-05: Neue Entscheidung nur bei tatsächlich relevanter Änderung der Bedingungen, des gemeinsamen Ziels, einem belegten Meinungswechsel oder wesentlich veränderter persönlicher Situation. Beliebige neue Kämpfe, Notizen oder Zähleränderungen entsperren identische abgelehnte Einladungen nicht. Keine automatische Zustimmung oder zusätzlicher Modellaufruf. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Umgesetzt in .281 (Etappe 11, C-3 3.2; Gegenreview 2 Nr. 11: Ort, Stufe und fremde Aufträge lösen die Sperre nicht; Kanon §3). GPT-Diffreview und natürliche Abnahme ausstehend.",
+   "grund": "GPT-C-05: Neue Entscheidung nur bei tatsächlich relevanter Änderung der Bedingungen, des gemeinsamen Ziels, einem belegten Meinungswechsel oder wesentlich veränderter persönlicher Situation. Beliebige neue Kämpfe, Notizen oder Zähleränderungen entsperren identische abgelehnte Einladungen nicht. Keine automatische Zustimmung oder zusätzlicher Modellaufruf. Beschlossene Zielrichtung, keine Implementierungsfreigabe. Umgesetzt in .281 (Etappe 11, C-3 3.2; Gegenreview 2 Nr. 11: Ort, Stufe und fremde Aufträge lösen die Sperre nicht; Kanon §3). GPT-Diffreview und natürliche Abnahme ausstehend. Bestätigung und Präzisierung S9-B (01.12.2026): Neue Entscheidung nur bei tatsächlich relevanter Änderung der Bedingungen, Beziehung, persönlichen Situation oder gemeinsamen Unternehmung. Ort oder Level ohne relevanten Bezug genügt nicht. GR2 Nr. 11 setzt den Orts-/Levelteil bereits um; Nachweis tatsächlicher Meinungsänderung und übrige Restpfade bleiben im Review. Keine neue Modellrunde allein wegen technischer Versionsänderung.",
    "aliase": [],
    "seit": "30.11.2026 (Fachplan C)",
    "reaktivierung": "",
@@ -18146,6 +18271,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -18815,7 +18944,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Fachplan E, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "O-D2-A: 10/60/25/5/0 (crude/common/fine/superior/exceptional) als erster kalibrierbarer Ausgangswert für neu materialisierte aktiv kämpfende E-Abenteurer. Etablierte Ausrüstung und glaubwürdige Weltinformationen haben Vorrang; arme, ehemalige und nicht kämpfende Personen nicht pauschal aufwerten, wohlhabende Veteranen mit belegter besserer Ausrüstung möglich. Keine automatische Aufwertung bestehender Begleiter beim Rangaufstieg, kein zweiter Satz bei Rückkehr, kein PC-Scaling. E1 separat beauftragen. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe. Umgesetzt in .281 (Etappe 6, E1-N1: Gewichte 10/60/25/5/0 in gear.json, deterministisch je Person und Slot; Kanon §5). GPT-Diffreview und natürliche Abnahme ausstehend.",
+   "grund": "O-D2-A: 10/60/25/5/0 (crude/common/fine/superior/exceptional) als erster kalibrierbarer Ausgangswert für neu materialisierte aktiv kämpfende E-Abenteurer. Etablierte Ausrüstung und glaubwürdige Weltinformationen haben Vorrang; arme, ehemalige und nicht kämpfende Personen nicht pauschal aufwerten, wohlhabende Veteranen mit belegter besserer Ausrüstung möglich. Keine automatische Aufwertung bestehender Begleiter beim Rangaufstieg, kein zweiter Satz bei Rückkehr, kein PC-Scaling. E1 separat beauftragen. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe. Umgesetzt in .281 (Etappe 6, E1-N1: Gewichte 10/60/25/5/0 in gear.json, deterministisch je Person und Slot; Kanon §5). GPT-Diffreview und natürliche Abnahme ausstehend. Präzisierung 01.12.2026: S7-B/S8-A (ENT-374/375) erlauben rangpassende Erstausstattung ehemaliger Abenteurer und nicht näher spezifizierter Waffen. Kein automatisches späteres Aufwerten; die E-Qualitätsgewichte bleiben unverändert.",
    "aliase": [],
    "seit": "30.11.2026 (Fachplan E)",
    "reaktivierung": "",
@@ -18823,7 +18952,9 @@
     "PARTY-07",
     "PROG-03",
     "ENT-107",
-    "ENT-108"
+    "ENT-108",
+    "ENT-374",
+    "ENT-375"
    ],
    "kennungen": [],
    "belege": [
@@ -18834,6 +18965,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -21282,14 +21417,18 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (.279-Auftrag K3, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "User22 R5 und Gegenreview §4: Der Chief verließ jede Runde den angrenzenden Dole, um dem Mage nachzugehen, und griff nicht an. Mindestkorrektur reach mit der Legalität des Produkts (Trockenlauf ohne Würfel und Ressourcen); Vergeltung in Reichweite, erklärte Ziele, Schutz, instinktive Ausnahme, neutrale Beziehungen, Flucht, Deckung, Initiative und Aktionsökonomie unverändert. Keine Aggrotabelle, kein Pflicht-Tank. Sprint, Nahkampfbindung, Gelegenheitsangriffe und Abfangen sind nicht Teil davon und bleiben Nutzerentscheidungen (U2/U3).",
+   "grund": "User22 R5 und Gegenreview §4: Der Chief verließ jede Runde den angrenzenden Dole, um dem Mage nachzugehen, und griff nicht an. Mindestkorrektur reach mit der Legalität des Produkts (Trockenlauf ohne Würfel und Ressourcen); Vergeltung in Reichweite, erklärte Ziele, Schutz, instinktive Ausnahme, neutrale Beziehungen, Flucht, Deckung, Initiative und Aktionsökonomie unverändert. Keine Aggrotabelle, kein Pflicht-Tank. Sprint, Nahkampfbindung, Gelegenheitsangriffe und Abfangen sind nicht Teil davon und bleiben Nutzerentscheidungen (U2/U3). Präzisierung 01.12.2026: S1-B/S2-C sind jetzt entschieden (ENT-369/370), S3-A/S4-A erhalten die übrigen Regeln (ENT-371/372). Der ursprüngliche .279-Besitzstand ist nicht der noch ausstehende neue Kampfauftrag.",
    "aliase": [],
    "seit": "30.11.2026 (.279)",
    "reaktivierung": "Sprint, Bindung oder Abfangen nur nach eigener Nutzerentscheidung (U2/U3)",
    "siehe": [
     "KAMPF-09",
     "KAMPF-17",
-    "PARTY-01"
+    "PARTY-01",
+    "ENT-369",
+    "ENT-370",
+    "ENT-371",
+    "ENT-372"
    ],
    "kennungen": [],
    "belege": [
@@ -21300,6 +21439,10 @@
     [
      "User22 Gegenreview §4",
      "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -22115,7 +22258,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "FV3: C – Solo- und Gruppenkampfgeometrie später vereinheitlichen, erst nach fachlicher Klärung der Bewegung und Grenzen. Keine sofortige Übertragung der Partyliniengrenzen auf Solokämpfe, kein neuer Sprint, Bindung oder Abfangen. Eine passive Solo-Übersicht darf schon vorher relative Bänder zeigen, ohne unbekannte paarweise Positionen vorzutäuschen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "grund": "FV3: C – Solo- und Gruppenkampfgeometrie später vereinheitlichen, erst nach fachlicher Klärung der Bewegung und Grenzen. Keine sofortige Übertragung der Partyliniengrenzen auf Solokämpfe, kein neuer Sprint, Bindung oder Abfangen. Eine passive Solo-Übersicht darf schon vorher relative Bänder zeigen, ohne unbekannte paarweise Positionen vorzutäuschen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit. Präzisierung 01.12.2026: S2-C erlaubt einen allgemeinen Sprint in der bestehenden Geometrie; die größere Geometrievereinheitlichung bleibt zurückgestellt. S3-A lässt Bindung/Abfangen/Gelegenheitsangriffe vorerst aus.",
    "aliase": [],
    "seit": "01.12.2026 (Fable-Code-Review)",
    "reaktivierung": "",
@@ -22125,13 +22268,19 @@
     "KAMPF-12",
     "UI-01",
     "ENT-273",
-    "ENT-275"
+    "ENT-275",
+    "ENT-370",
+    "ENT-371"
    ],
    "kennungen": [],
    "belege": [
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -23357,7 +23506,8 @@
    "siehe": [
     "HANDEL-05",
     "HANDEL-07",
-    "HANDEL-04"
+    "HANDEL-04",
+    "ENT-376"
    ],
    "kennungen": [],
    "belege": [
@@ -23406,7 +23556,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "WP3-B: Der Spieler kann ein aktives oder bereites Lernziel ausdrücklich aufgeben, den Platz freigeben und die historische Lernarbeit behalten, ohne automatischen Skillgewinn oder doppelte Wiederverwertung angesammelter Lernpunkte. Eine legitime tatsächlich gleichwertige Lernquelle kann die Bindung ersetzen: konkretes gehaltenes Handbuch mit gleicher Technik, Rang und erforderlichen Eigenschaften oder qualifizierter zustimmender Lehrer mit tatsächlicher Ausbildung. Namensgleichheit/Anwesenheit allein genügt nicht. Erneute Bindung und Abschluss in Events, normale Lernzeit, Voraussetzungen, Rang, LP-Grenzen, maximal drei aktive Ziele und Revisionsschutz erhalten. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit. Umgesetzt in .281 (Etappe 7: growth.bound für gleichwertiges Handbuch oder Lehrer mit gebuchter Lektion, #abandon und HUD-Knopf; Kanon §8); GPT-Gegenreview 1 B.7 offen. GPT-Diffreview und natürliche Abnahme ausstehend.",
+   "grund": "WP3-B: Der Spieler kann ein aktives oder bereites Lernziel ausdrücklich aufgeben, den Platz freigeben und die historische Lernarbeit behalten, ohne automatischen Skillgewinn oder doppelte Wiederverwertung angesammelter Lernpunkte. Eine legitime tatsächlich gleichwertige Lernquelle kann die Bindung ersetzen: konkretes gehaltenes Handbuch mit gleicher Technik, Rang und erforderlichen Eigenschaften oder qualifizierter zustimmender Lehrer mit tatsächlicher Ausbildung. Namensgleichheit/Anwesenheit allein genügt nicht. Erneute Bindung und Abschluss in Events, normale Lernzeit, Voraussetzungen, Rang, LP-Grenzen, maximal drei aktive Ziele und Revisionsschutz erhalten. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit. Umgesetzt in .281 (Etappe 7: growth.bound für gleichwertiges Handbuch oder Lehrer mit gebuchter Lektion, #abandon und HUD-Knopf; Kanon §8); GPT-Gegenreview 1 B.7 offen. GPT-Diffreview und natürliche Abnahme ausstehend. Präzisierungen S12-A und S15-A (01.12.2026): Lernzielaufgabe ausdrücklich auch im Kampf zulässig; ausschließlich über HUD und Systembefehl #abandon, kein zusätzlicher Freitext-/Planner-Pfad und keine automatische Aufgabe. Attributverteilung im Kampf bleibt gesperrt (ENT-357). Bestehende Umsetzung erhalten; keine neue Sperre und kein Ausbau.",
    "aliase": [],
    "seit": "01.12.2026 (Wirtschaftsgegenreview)",
    "reaktivierung": "",
@@ -23423,6 +23573,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -23522,7 +23676,8 @@
    "siehe": [
     "HANDEL-05",
     "HANDEL-07",
-    "HANDEL-04"
+    "HANDEL-04",
+    "ENT-376"
    ],
    "kennungen": [],
    "belege": [
@@ -23550,7 +23705,8 @@
     "HANDEL-07",
     "HANDEL-05",
     "HANDEL-03",
-    "ENT-309"
+    "ENT-309",
+    "ENT-376"
    ],
    "kennungen": [],
    "belege": [
@@ -23598,7 +23754,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "GPT-WP-06: B8: bestehende konkrete Gegenstände auf einer tatsächlich zugänglichen Leiche im belegten Ort über regulären TAKE zugänglich machen. Entfernung, Hindernis/Behälter, Questbindung, bereits erfolgte Plünderung und Besitz-/Objektidentität schützen; Tod allein macht fernes Objekt nicht frei erreichbar. Kein automatischer Zusatzloot, keine Neugenerierung oder zweite Gutschrift, keine Freigabe fremder lebender Besitzer. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit. Umgesetzt in .281 (Etappe 5: TAKE von einer Leiche in der Szene, ferne Leiche und lebende Halter gesperrt; Kanon §4); Bandgrenze für Leichen als Entscheidungsbedarf. GPT-Diffreview und natürliche Abnahme ausstehend.",
+   "grund": "GPT-WP-06: B8: bestehende konkrete Gegenstände auf einer tatsächlich zugänglichen Leiche im belegten Ort über regulären TAKE zugänglich machen. Entfernung, Hindernis/Behälter, Questbindung, bereits erfolgte Plünderung und Besitz-/Objektidentität schützen; Tod allein macht fernes Objekt nicht frei erreichbar. Kein automatischer Zusatzloot, keine Neugenerierung oder zweite Gutschrift, keine Freigabe fremder lebender Besitzer. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit. Umgesetzt in .281 (Etappe 5: TAKE von einer Leiche in der Szene, ferne Leiche und lebende Halter gesperrt; Kanon §4); Bandgrenze für Leichen als Entscheidungsbedarf. GPT-Diffreview und natürliche Abnahme ausstehend. Präzisierung S5-A (01.12.2026): Außerhalb des Kampfes genügt für bewusstes Aufheben von Gegenständen getöteter Gegner der tatsächlich zugängliche gemeinsame Ort. Kein zusätzlicher Annäherungszug und kein Autoloot. Besitz-, Hindernis- und Kampfgrenzen bleiben geschützt. Bandgrenze damit fachlich entschieden; .281-Endcode prüfen und nur bei Abweichung korrigieren.",
    "aliase": [],
    "seit": "01.12.2026 (Wirtschaftsgegenreview)",
    "reaktivierung": "",
@@ -23617,6 +23773,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -23626,7 +23786,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "GPT-WP-07: B7/I1/I3/I5/S3: gemeinsames Profil für konkretes getragenes Stück und Rücküberführung; Rang, Qualität, Werte, Identität, Herkunft und besondere Eigenschaften bei Materialisierung, An-/Ablegen, Tausch, Übergabe, Loot und Reload/Revision erhalten. Rang des Trägers nie als Ersatz für Gegenstandsrang; kein automatisches Aufwerten beim Aufstieg, keine Neuvergabe bei Wiederkehr. Mit E1/ENT-107/170 und vor G §5, I1-Tabellenwahl als gesonderte Balancefrage, keine pauschale NPC-Waffenanhebung; D+ bleibt unfreigegeben. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit. Umgesetzt in .281 (Etappe 6: ein Profilpfad für alle sechs Stellen, Beute im Rang des Stücks; I1 nur protokolliert; Kanon „Gemischte Rangwelt“); GPT-Gegenreview 1 B.6 offen. GPT-Diffreview und natürliche Abnahme ausstehend.",
+   "grund": "GPT-WP-07: B7/I1/I3/I5/S3: gemeinsames Profil für konkretes getragenes Stück und Rücküberführung; Rang, Qualität, Werte, Identität, Herkunft und besondere Eigenschaften bei Materialisierung, An-/Ablegen, Tausch, Übergabe, Loot und Reload/Revision erhalten. Rang des Trägers nie als Ersatz für Gegenstandsrang; kein automatisches Aufwerten beim Aufstieg, keine Neuvergabe bei Wiederkehr. Mit E1/ENT-107/170 und vor G §5, I1-Tabellenwahl als gesonderte Balancefrage, keine pauschale NPC-Waffenanhebung; D+ bleibt unfreigegeben. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit. Umgesetzt in .281 (Etappe 6: ein Profilpfad für alle sechs Stellen, Beute im Rang des Stücks; I1 nur protokolliert; Kanon „Gemischte Rangwelt“); GPT-Gegenreview 1 B.6 offen. GPT-Diffreview und natürliche Abnahme ausstehend. Präzisierung S6-B: dieselbe Waffenwertetabelle bei gleichem Rang, Qualität und Typ (ENT-373); die historische offene Tabellenfrage ist damit entschieden.",
    "aliase": [],
    "seit": "01.12.2026 (Wirtschaftsgegenreview)",
    "reaktivierung": "",
@@ -23636,7 +23796,9 @@
     "PROG-15",
     "MON-03",
     "ENT-107",
-    "ENT-170"
+    "ENT-170",
+    "ENT-373",
+    "ENT-374"
    ],
    "kennungen": [],
    "belege": [
@@ -23647,6 +23809,10 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung S1–S15 (GR1, 01.12.2026)",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
     ]
    ]
   },
@@ -23762,6 +23928,264 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-369",
+   "titel": "Intelligente Gegner dürfen gefährliche Fernkämpfer gezielt verfolgen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "S1-B: Intelligente Gegner dürfen einen gefährlichen Fernkämpfer gezielt verfolgen, auch wenn ein anderes Ziel erreichbar ist. Instinktive Tiere bevorzugen erreichbare Ziele. Keine Pflichtverfolgung aller Magier, kein Aggrosystem; bestehende legitime taktische Prioritäten, Legalität und Flucht erhalten. Präzisiert die Mindestkorrektur reach aus .279 (ENT-273) für intelligente Gegner. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "01.12.2026 (GR1, S1-B)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-09",
+    "KAMPF-10",
+    "ENT-273",
+    "ENT-370"
+   ],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung S1-B",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "Abnahme .281 – Entscheidungsbedarf",
+     "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-370",
+   "titel": "Sprint als allgemeine Ganzzugaktion über zwei legale Distanzbänder",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "S2-C: Spieler, Begleiter und Gegner können zwei legale Distanzbandschritte als Ganzzugaktion ausführen, ohne Angriff oder weitere Aktion. Keine freie Zusatzbewegung; bestehende Geometrie und Grenzen erhalten. Gemeinsam mit S1 gegen dominante Kiting-Strategien prüfen. Falls größere Aktions-/Geometriearchitektur nötig, Umfang gesondert entscheiden. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "01.12.2026 (GR1, S2-C)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-09",
+    "KAMPF-10",
+    "KAMPF-01",
+    "ENT-307",
+    "ENT-369",
+    "ENT-371",
+    "ENT-372"
+   ],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung S2-C",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "Abnahme .281 – Entscheidungsbedarf",
+     "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-371",
+   "titel": "Nahkampfbindung, Abfangen und Gelegenheitsangriffe vorerst nicht einführen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "S3-A: Zunächst S1/S2 beobachten; keine Nahkampfbindung, kein Abfangen und keine Gelegenheitsangriffe im Korrekturpatch. Spätere gesondert entschiedene Schutzrollen bleiben erhalten; keine dauerhafte Verwerfung dieser Forschung. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "01.12.2026 (GR1, S3-A)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-09",
+    "KAMPF-19",
+    "PARTY-05",
+    "ENT-307",
+    "ENT-370"
+   ],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung S3-A",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "Abnahme .281 – Entscheidungsbedarf",
+     "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-372",
+   "titel": "Bestehende Fluchtregel und Fluchtmalus unverändert lassen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "S4-A: Fluchtregel und Fluchtmalus aus dem bestehenden Produkt unverändert; keine gleichzeitige Balanceänderung im Sprint-/Zielwahlpaket. Historische Alternativen sind kein aktueller Auftrag. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "01.12.2026 (GR1, S4-A)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-02",
+    "KAMPF-13",
+    "KAMPF-09",
+    "ENT-370"
+   ],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung S4-A",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "Abnahme .281 – Entscheidungsbedarf",
+     "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-373",
+   "titel": "Gleiche Waffenwertetabelle für Spieler und NPCs",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "S6-B: Bei gleichem Rang, gleicher Qualität und gleichem Waffentyp gilt dieselbe Waffenwertetabelle. Kein künstlich schwächeres Profil nur aufgrund des Trägers. Konkrete bestehende Profilidentität erhalten; gezielte Balancegegenprobe, keine pauschale Neubalance. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "01.12.2026 (GR1, S6-B)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-03",
+    "PARTY-07",
+    "ENT-364"
+   ],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung S6-B",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "Abnahme .281 – Entscheidungsbedarf",
+     "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-374",
+   "titel": "Unspezifizierte Erstwaffe eines Abenteurers rangpassend ausstatten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "S7-B: Bei erster Ausstattung gilt eine nicht näher spezifizierte Waffe als rangpassende Standardausrüstung, sofern die Geschichte keine andere tatsächliche Ausrüstung etabliert. Kein Aufwerten bestehender Stücke bei Levelaufstieg, Wiederkehr oder Besitzwechsel. Nur vorhandene freigegebene Ränge. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "01.12.2026 (GR1, S7-B)",
+   "reaktivierung": "",
+   "siehe": [
+    "PARTY-07",
+    "PROG-03",
+    "ENT-107",
+    "ENT-170",
+    "ENT-364",
+    "ENT-375"
+   ],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung S7-B",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "Abnahme .281 – Entscheidungsbedarf",
+     "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-375",
+   "titel": "Auch ehemalige Abenteurer bei Erstausstattung rangpassend ausstatten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "S8-A: Kein Ausschluss von rangpassender Erstausstattung allein wegen ehemaligen Berufs. Konkret etablierte abweichende Ausrüstung bleibt maßgeblich; kein automatisches späteres Aufwerten und keine neue D+-Freigabe. Präzisiert ENT-107/170, ohne diese für konkrete arme oder anders ausgestattete Personen aufzuheben. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "01.12.2026 (GR1, S8-A)",
+   "reaktivierung": "",
+   "siehe": [
+    "PARTY-07",
+    "ENT-107",
+    "ENT-170",
+    "ENT-374"
+   ],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung S8-A",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "Abnahme .281 – Entscheidungsbedarf",
+     "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-376",
+   "titel": "Händlerangebote je Begegnung verbindlich halten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "S13-B: Während derselben Begegnung verbindliches Angebot; bei späterer Begegnung darf der Händler einen neuen Preis anbieten. Kein willkürlicher Preiswechsel im laufenden Gespräch, kein festes Zeitlimit, keine automatische Preis-/Lagerwirtschaft. Konkrete Annahmen, Restmengen und ausdrückliche Preisgrenzen schützen. Keine weitergehende Preistransparenz- oder Engine-Shop-Entscheidung. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "01.12.2026 (GR1, S13-B)",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-04",
+    "HANDEL-05",
+    "ENT-354",
+    "ENT-360",
+    "ENT-361"
+   ],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung S13-B",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "Abnahme .281 – Entscheidungsbedarf",
+     "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-377",
+   "titel": "Geeigneten Anfängerauftrag nur auf dem Startbrett garantieren",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "S14-B: Auf dem Startbrett einer neuen Kampagne einen geeigneten Anfängerauftrag garantieren; spätere Bretter spiegeln die regionale Auftragslage ohne erzwungenen L1-Auftrag oder PC-Skalierung. D1a, vorhandene Brettregeln und Einstiegsschutz gemeinsam prüfen; keine zusätzliche Modellanfrage oder Dauerquote. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "01.12.2026 (GR1, S14-B)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-05",
+    "QUEST-08",
+    "ENT-73",
+    "ENT-117"
+   ],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung S14-B",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "Abnahme .281 – Entscheidungsbedarf",
+     "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
     ]
    ]
   }

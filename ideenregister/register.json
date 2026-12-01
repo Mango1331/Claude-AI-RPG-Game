@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-11-30",
+  "stand": "2026-12-01",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe."
@@ -5362,7 +5362,9 @@
     "ENT-315",
     "ENT-345",
     "ENT-348",
-    "ENT-350"
+    "ENT-350",
+    "ENT-355",
+    "ENT-362"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -5417,10 +5419,14 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "U14, U18",
-   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-01 behoben. Ein nicht buchbarer Anteil bleibt Gespräch, gleich ob der Planner invite oder offer meldet; sein Gegenvorschlag zählt nach seinem eigenen Zitat. F7, F18/F19 und V3 offen. Dungeon B5/R7: Partyarbeitsschlüssel aus tatsächlicher Etageninstanz; Return Stone versetzt nur Alaric, tatsächliche Trennung vorab transparent und konsistent buchen."
+   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-01 behoben. Ein nicht buchbarer Anteil bleibt Gespräch, gleich ob der Planner invite oder offer meldet; sein Gegenvorschlag zählt nach seinem eigenen Zitat. F7, F18/F19 und V3 offen. Dungeon B5/R7: Partyarbeitsschlüssel aus tatsächlicher Etageninstanz; Return Stone versetzt nur Alaric, tatsächliche Trennung vorab transparent und konsistent buchen. Wirtschaftsreview I2: Begleiterhandel aus tatsächlich persönlicher Börse und konkretem Besitz beider Parteien, kein Münzerzeugen/-verlust. WP2-A kurzfristig, kein autonomes Shopping oder neue E7-Freigabe. B6 Munition pro Besitzer; B7 echte Ausrüstungsidentität."
   },
   {
    "id": "PARTY-02",
@@ -5564,7 +5570,8 @@
     "ENT-98",
     "ENT-107",
     "ENT-108",
-    "PARTY-07"
+    "PARTY-07",
+    "ENT-355"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -5619,10 +5626,14 @@
     [
      "Forschung E Beleg 4",
      "recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "PSF §4/§10/§12, Party-Fachplan Z. 138/148",
-   "beobachtung": "Soziale Entwicklung nach PARTY-06 beschlossen, quantitative Optionen bleiben Forschung E. E-N1 plausible E-NPC-Erstausrüstung PARTY-07; E-N2 weitere mechanische Entwicklung nach C-/E-Erfahrung. Keine automatische Angleichung oder ungefragte Nutzung von Alarics Geld."
+   "beobachtung": "Soziale Entwicklung nach PARTY-06 beschlossen, quantitative Optionen bleiben Forschung E. E-N1 plausible E-NPC-Erstausrüstung PARTY-07; E-N2 weitere mechanische Entwicklung nach C-/E-Erfahrung. Keine automatische Angleichung oder ungefragte Nutzung von Alarics Geld. I2 kurz korrigieren; I4 Signaturtechnik für gewachsene NPCs mit E7 und tatsächlicher Entwicklung, keine automatische Zusatzfähigkeit oder neue Balance."
   },
   {
    "id": "PARTY-06",
@@ -5730,7 +5741,8 @@
     "PARTY-05",
     "PARTY-06",
     "PROG-03",
-    "ENT-107"
+    "ENT-107",
+    "ENT-364"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -5759,10 +5771,14 @@
     [
      "GPT-Präzisierungen und Abnahmegrenzen",
      "recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "rulesetTwoSheet materialisiert Ausrüstung aus Vorlage/Override, Statentwicklung separat; E-NPC-Vorlagen können F-Startausrüstung tragen."
+   "beobachtung": "rulesetTwoSheet materialisiert Ausrüstung aus Vorlage/Override, Statentwicklung separat; E-NPC-Vorlagen können F-Startausrüstung tragen. E1: B7/I1/I5/S3 gemeinsames Profil getragenes Stück ↔ konkreter Besitz; Rang/Qualität/Herkunft unabhängig vom Träger, keine Aufwertung bei Aufstieg oder Neuvergabe bei Rückkehr. ENT-107/170 bleiben maßgeblich; Tabellenauswahl gesonderte Balancefrage."
   },
   {
    "id": "PARTY-08",
@@ -6771,7 +6787,9 @@
     "src/v4/loot.js:101",
     "src/engine.js:557"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-362"
+   ],
    "klassifikation": "",
    "kennungen": [
     "33.K2",
@@ -6802,10 +6820,14 @@
     [
      "Bericht HIS §4 (IK-G05)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "K2, A1/A2",
-   "beobachtung": ""
+   "beobachtung": "B6: echte Munition aus beiden Inventarformen pro Besitzer abfragen und konsumieren; keine pauschale neue Kreaturen-Fernkampfmechanik."
   },
   {
    "id": "MON-02",
@@ -6878,7 +6900,10 @@
    "forschung": "–",
    "codebelege": [],
    "siehe": [
-    "ENT-347"
+    "ENT-347",
+    "ENT-363",
+    "ENT-364",
+    "ENT-366"
    ],
    "klassifikation": "REG „teilweise“ (Blockebene), INV „umgesetzt“. Entschieden: umgesetzt (Qualitätsstufen, Autoloot, Gebotsverkauf mehrerer Teile im Handels-HUD .207).",
    "kennungen": [
@@ -6903,10 +6928,14 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "141#71–87",
-   "beobachtung": "Reset erzeugt keinen Tod, keine Lootberechtigung und keine XP. Historische Beute- und Kampfbelege erhalten; R4 (vor Waffenstillstand tatsächlich besiegte Gegner) weiter beobachten."
+   "beobachtung": "Reset erzeugt keinen Tod, keine Lootberechtigung und keine XP. Historische Beute- und Kampfbelege erhalten; R4 (vor Waffenstillstand tatsächlich besiegte Gegner) weiter beobachten. B7/B8/B14: tatsächliches Ausrüstungsprofil, erreichbare Leiche mit vorhandenen Gegenständen, Stapel gruppiert darstellen; Einmaligkeit, Besitzer, Herkunft, Quest- und Erlösbindung schützen. Keine neue automatische Zusatzbeute."
   },
   {
    "id": "MON-04",
@@ -7195,7 +7224,8 @@
     "ENT-110",
     "PROG-11",
     "PROG-12",
-    "QUEST-14"
+    "QUEST-14",
+    "ENT-357"
    ],
    "klassifikation": "REG „umgesetzt als Fachentscheidung“, INV/HIS „teilweise“. Entschieden: teilweise (Beobachtung offen).",
    "kennungen": [
@@ -7265,10 +7295,14 @@
     [
      "User21 Fortsetzung: Originalevents",
      "testrun_10b/user-20261130-143042-276/fortsetzung_2/originals/events_M49_M78.json"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "K8, U01 Z20, U04 Z13",
-   "beobachtung": "User21-Dungeonbalance in QUEST-04 erhalten; kein pauschaler Bossbuff, keine Änderung der PULSE-Chance, keine Neubalance in .277. Forschung D: Lohn-/XP-Spannen und Teilstufen, Nichtkampf-Faktoren, Gegenstandsbelohnungen und Kaufkraft mit E abstimmen; N14 kein Gildencredit bei Teilstufe, N9 neue Taten ohne Klassenwirkung. Keine Balancefreigabe. Forschung E: bei gleichstufigen gewöhnlichen Vergleichsgegnern rechnerisch 1,67 Kills/Level, nicht tatsächliches Spieltempo. Fünf natürliche Mage-Solo-F1-Räumungen ab L1/L2 bis L5; User21 L3→L7 durch Ghoul-Jagd, kein natürlicher E-Beleg. Tränke im betrachteten natürlichen Dungeonspiel ungenutzt. Neue Begegnungen erhöhen XP/Beute, kein XP-Nerf. F→E-Einkommensdelle siehe PROG-12."
+   "beobachtung": "User21-Dungeonbalance in QUEST-04 erhalten; kein pauschaler Bossbuff, keine Änderung der PULSE-Chance, keine Neubalance in .277. Forschung D: Lohn-/XP-Spannen und Teilstufen, Nichtkampf-Faktoren, Gegenstandsbelohnungen und Kaufkraft mit E abstimmen; N14 kein Gildencredit bei Teilstufe, N9 neue Taten ohne Klassenwirkung. Keine Balancefreigabe. Forschung E: bei gleichstufigen gewöhnlichen Vergleichsgegnern rechnerisch 1,67 Kills/Level, nicht tatsächliches Spieltempo. Fünf natürliche Mage-Solo-F1-Räumungen ab L1/L2 bis L5; User21 L3→L7 durch Ghoul-Jagd, kein natürlicher E-Beleg. Tränke im betrachteten natürlichen Dungeonspiel ungenutzt. Neue Begegnungen erhöhen XP/Beute, kein XP-Nerf. F→E-Einkommensdelle siehe PROG-12. WP4-A: Attributpunkte im aktiven Kampf nicht verteilen, danach unverändert freie Verteilung; keine Balance- oder XP-Anpassung. B6 tatsächliche Munition; B9 bestehende Lernbelege reparieren."
   },
   {
    "id": "PROG-02",
@@ -7398,7 +7432,8 @@
    "siehe": [
     "PROG-02",
     "ENT-103",
-    "PROG-13"
+    "PROG-13",
+    "ENT-364"
    ],
    "klassifikation": "REG „offen (F-exceptional 22 > E-exceptional 20)“, INV „teilweise“. Am Code entschieden: umgesetzt; der Rangbruch besteht seit .263 nicht mehr. Weiter reichende Variante „Umfassend“ gehört zu PROG-02.",
    "kennungen": [
@@ -7424,10 +7459,14 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung E-R2",
      "recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r2"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "Analyse .195, Bossloot-Gegenreview Z. 71",
-   "beobachtung": "E hat explizite Waffentabelle, D braucht eigene vollständige Kalibrierung (PROG-13); bestehende F-/E-Werte unverändert."
+   "beobachtung": "E hat explizite Waffentabelle, D braucht eigene vollständige Kalibrierung (PROG-13); bestehende F-/E-Werte unverändert. E1 B7/I1/I5/S3: konsistente Ausrüstungsprofile und alte Namensaliaspfade; keine pauschale NPC-Wertanhebung. D-Tabelle vor D-Freigabe bleibt eigener Auftrag."
   },
   {
    "id": "PROG-04",
@@ -7454,7 +7493,11 @@
     "ENT-105",
     "ENT-106",
     "PROG-07",
-    "PROG-08"
+    "PROG-08",
+    "ENT-356",
+    "ENT-357",
+    "ENT-358",
+    "ENT-362"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -7509,10 +7552,14 @@
     [
      "User21 Fortsetzung: Originalevents",
      "testrun_10b/user-20261130-143042-276/fortsetzung_2/originals/events_M49_M78.json"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "K14, K15, S-B",
-   "beobachtung": "LP-/Lernraten nur falls Lernen unpraktisch Meisterschaft langsamer als Level; P5 bei 18 PP/Kampf und 50/75/100 PP je Stufe mindestens 12/17/23 qualifizierte Kämpfe pro Skill. User21-Fortsetzung zwei weitere PC-Beförderungen (Basic Attack P2/22 PP, Flame Lance P2/15 PP), zuvor User15. Keine natürliche Evolution, kein natürlicher E-Beleg. E-K2 PP unverändert beobachten; E-K1/K3 neue Klassenwirkung nicht jetzt."
+   "beobachtung": "LP-/Lernraten nur falls Lernen unpraktisch Meisterschaft langsamer als Level; P5 bei 18 PP/Kampf und 50/75/100 PP je Stufe mindestens 12/17/23 qualifizierte Kämpfe pro Skill. User21-Fortsetzung zwei weitere PC-Beförderungen (Basic Attack P2/22 PP, Flame Lance P2/15 PP), zuvor User15. Keine natürliche Evolution, kein natürlicher E-Beleg. E-K2 PP unverändert beobachten; E-K1/K3 neue Klassenwirkung nicht jetzt. B1/B9–B12: konkrete bedingte Gegenstandsverwendung, tatsächliche Trainingsabschnitte, eindeutig gemeintes Fortsetzen, gleichwertige legitime Quelle und ausdrückliche Aufgabe (WP3-B); Attribute nur außerhalb Kampf (WP4-A). Lernen vor E4/E6, keine automatische neue Klassenwirkung oder LP-Verwertung."
   },
   {
    "id": "PROG-05",
@@ -7764,10 +7811,14 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "U04 Z13, 07 (292a4372), Bossloot-Plan",
-   "beobachtung": "Forschung G: Tatenkandidaten: Erstlokalisierung eines Weltankers, freiwillige Erschwernis ohne Bonus, Meisterprüfung (G-13/G-27). Forschung J: Modelle T-0–T-F für O-B1; T-B (Zugangsbeleg) und T-C (Lehrbedingung) als spätere Option, keine Punkte B4/B5/R6: Taten und echte Erst-/Räumungsleistung aus dauerhaften konkreten Belegen und stabiler Etageninstanz, keine doppelte Tat/Quest-XP und keine automatische Klassenwirkung."
+   "beobachtung": "Forschung G: Tatenkandidaten: Erstlokalisierung eines Weltankers, freiwillige Erschwernis ohne Bonus, Meisterprüfung (G-13/G-27). Forschung J: Modelle T-0–T-F für O-B1; T-B (Zugangsbeleg) und T-C (Lehrbedingung) als spätere Option, keine Punkte B4/B5/R6: Taten und echte Erst-/Räumungsleistung aus dauerhaften konkreten Belegen und stabiler Etageninstanz, keine doppelte Tat/Quest-XP und keine automatische Klassenwirkung. B9: bestehende career.style-Trainingsbelege aus growth.session.parts korrekt und einmalig auswerten, kein neuer Taten-/Rare-Automatismus; vor E4/E6/J."
   },
   {
    "id": "PROG-09",
@@ -7891,9 +7942,13 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
-   "beobachtung": "Forschung C: qualitative Begleiterentwicklung als Wendepunkte/Wünsche (PARTY-06); Zahlen bleiben Forschung E. F-Begleiter im simulierten Vergleich oft nahe PC, ab E strukturell schwächer; keine natürliche E-Abnahme. Rangpassende Erstausrüstung PARTY-07, weitere Entwicklung E-N2 erst nach C/E. Forschung J: Begleiterentwicklung über dieselben Belegregeln, Alaric als Lehrer (B-22)"
+   "beobachtung": "Forschung C: qualitative Begleiterentwicklung als Wendepunkte/Wünsche (PARTY-06); Zahlen bleiben Forschung E. F-Begleiter im simulierten Vergleich oft nahe PC, ab E strukturell schwächer; keine natürliche E-Abnahme. Rangpassende Erstausrüstung PARTY-07, weitere Entwicklung E-N2 erst nach C/E. Forschung J: Begleiterentwicklung über dieselben Belegregeln, Alaric als Lehrer (B-22) I4: Unterschied frischer/gewachsener NPCs bei Signaturtechnik mit E7 untersuchen, tatsächliche Entwicklung und Autonomie; nicht ungefragt bei Levelaufstieg ausrüsten/Skill gewähren."
   },
   {
    "id": "PROG-11",
@@ -8108,10 +8163,14 @@
     [
      "GPT-Präzisierungen und Abnahmegrenzen",
      "recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Generische D-Fortschreibung ergibt laut Beleg bei exceptional ATK 29 statt E 31 und niedrigeren Richtpreis; itemProfile besitzt eigene E-Tabelle."
+   "beobachtung": "Generische D-Fortschreibung ergibt laut Beleg bei exceptional ATK 29 statt E 31 und niedrigeren Richtpreis; itemProfile besitzt eigene E-Tabelle. Fables D/E-Fallbackabweichung bereits abgedeckt: vor D explizite vollständige Tabellen, keine F/E-Balanceänderung."
   },
   {
    "id": "PROG-14",
@@ -8189,7 +8248,7 @@
    },
    "besitzstand": "",
    "rest": "Erste F/E-Einführung: Ein Stück aus außergewöhnlicher Herkunft (Trophäen-Anfertigung, Weltanker, Hort) trägt höchstens ein Merkmal aus dem vorhandenen Effektvokabular (core_stat_bonus nur always, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen wie Passive) mit Budget ordinary bzw. rare; als weitere Quelle in effectSources neben Passiven und Klassenmerkmal unter den gemeinsamen Gesamtgrenzen; nur getragen wirksam. Trophäen-Unikate durch Weltinhalt begrenzt (heute höchstens fünf Erstsieg-Rollen). Höhere Ränge später gesondert entscheiden. Echte Ausrüstungspfade (An-/Ablegen, Tausch, Weitergabe, Kampf, Ressourcen, Caps) prüfen.",
-   "beobachtung": "G06: effectErrors validiert 4/4 sinnvolle und lehnt 4/4 falsche Merkmale ab; passiveTotals hält die Gesamtgrenze bei zusätzlichem Unikat. G06 simuliert Effektquelle über Passivenstruktur, keine vollständige Ausrüstungsintegration; sein Caps-Beispiel enthält zwei Effekte an einem simulierten Stück. Forschung J: wachsendes Erbstück widerspricht G5-B („fest bei Entstehung“); Alternative Umarbeitung = neue Entstehung",
+   "beobachtung": "G06: effectErrors validiert 4/4 sinnvolle und lehnt 4/4 falsche Merkmale ab; passiveTotals hält die Gesamtgrenze bei zusätzlichem Unikat. G06 simuliert Effektquelle über Passivenstruktur, keine vollständige Ausrüstungsintegration; sein Caps-Beispiel enthält zwei Effekte an einem simulierten Stück. Forschung J: wachsendes Erbstück widerspricht G5-B („fest bei Entstehung“); Alternative Umarbeitung = neue Entstehung G §5 vor Unikaten S3/B7 gemeinsame Ausrüstungstransformation mit vollständigem Profil, keine Neugenerierung/Verluste bei Loot/Tausch. B14 keine Verschmelzung verschiedener besonderer Merkmale.",
    "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. mit HANDEL-08/HANDEL-09 und E-Wirtschaftsfachplan.",
    "leitplanke": "Keine parallele Bonusengine (Kanon §8), keine freien Modellwirkungen, kein Neu-Würfeln, kein Lootbox-Mechanismus (ENT-22); Merkmal bei Entstehung fest.",
    "einwaende": [],
@@ -8208,7 +8267,9 @@
     "ENT-22",
     "ENT-152",
     "ENT-153",
-    "ENT-240"
+    "ENT-240",
+    "ENT-364",
+    "ENT-366"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -8237,6 +8298,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": ""
@@ -8253,7 +8318,7 @@
    },
    "besitzstand": "",
    "rest": "Wenige feste Lehrpersonen mit besonderer Technik (E-Rang oder seltene Disziplin) an festen Orten, mit eigener im Spiel ausgesprochener Bedingung; die Engine prüft nur Belegbares (Tat, P-Stufe, bezeugte Handlung, Lehrzusage) über bestehende Lehrerprüfung. Dazu Lehrstätten (Akademie, Tempel) und Lehrquellen als Fund eines Weltankers. Bedingungen individuell und optional; nicht jeder Meister verlangt Prüfung oder Auftrag.",
-   "beobachtung": "",
+   "beobachtung": "G §6/Lehrer: WP3-B legitimer Quellenwechsel, echte Technik/Rang/Lehrzusage und Arbeit, Aufgabe ohne automatischen Skill; Lernpaket vor Ausbau.",
    "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Tatenbuch (Fachplan D §12) und WELT-24.",
    "leitplanke": "NPC-Autonomie (darf ablehnen), keine Skriptquest, keine Lehrerpunkte/Ruf (ENT-09/ENT-20), Lernregeln (LP, Zeit, Affinität, E-Technik nur mit E-Lehrer) unverändert.",
    "einwaende": [],
@@ -8270,7 +8335,8 @@
     "PARTY-06",
     "ENT-09",
     "ENT-20",
-    "ENT-154"
+    "ENT-154",
+    "ENT-356"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -8287,6 +8353,10 @@
     [
      "Nutzerentscheidung und GPT-Gegenreview",
      "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g7"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": ""
@@ -8447,7 +8517,8 @@
     "QUEST-13",
     "PARTY-01",
     "WELT-02",
-    "ENT-353"
+    "ENT-353",
+    "ENT-368"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8496,10 +8567,14 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "Q7",
-   "beobachtung": "V1: ENT-80 und ENT-128 bleiben bindend. Altpfade erst nach D2a-Bewährung gesondert stilllegen; gemeinsam genutzte Mechanismen erhalten."
+   "beobachtung": "V1: ENT-80 und ENT-128 bleiben bindend. Altpfade erst nach D2a-Bewährung gesondert stilllegen; gemeinsam genutzte Mechanismen erhalten. S1/S7/S9: eindeutige Altpfade nur mit passendem Paket; ENT-80/128 alte Liefer-/Eskortepfade bis gesonderter Entscheidung nach D2a erhalten."
   },
   {
    "id": "QUEST-03",
@@ -8905,7 +8980,8 @@
     "ENT-340",
     "ENT-344",
     "ENT-350",
-    "ENT-351"
+    "ENT-351",
+    "ENT-365"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8960,9 +9036,13 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
-   "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg). Fachplan F F0: quest.created überschreibt vorhandene ID im Reducer; Anlage vor Buchung absichern, tatsächliche widersprüchliche Doppelanlage abweisen; legitime Wiederverwendung und Idempotenz schützen. Kein Statuswechsel. Dungeon B4/B6/R1/R2: stabile gewöhnliche Clear-Aufträge, dauerhafter Credit statt gekürztem clears-Log, konsistentes READY, Veröffentlichung/Wissen und Statusübergänge in D1a; B6 bei Umsetzung unmittelbar mit Gutschrift-Schutz. Kein Statuswechsel durch Dokumentation."
+   "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg). Fachplan F F0: quest.created überschreibt vorhandene ID im Reducer; Anlage vor Buchung absichern, tatsächliche widersprüchliche Doppelanlage abweisen; legitime Wiederverwendung und Idempotenz schützen. Kein Statuswechsel. Dungeon B4/B6/R1/R2: stabile gewöhnliche Clear-Aufträge, dauerhafter Credit statt gekürztem clears-Log, konsistentes READY, Veröffentlichung/Wissen und Statusübergänge in D1a; B6 bei Umsetzung unmittelbar mit Gutschrift-Schutz. Kein Statuswechsel durch Dokumentation. U1/U2: echte Lohnübergabe und bereits mechanisch gebuchte Gilden-/Handelszahlung trennen. Keine zweite Auszahlung."
   },
   {
    "id": "QUEST-09",
@@ -9000,7 +9080,8 @@
     "ENT-115",
     "ENT-348",
     "ENT-350",
-    "ENT-351"
+    "ENT-351",
+    "ENT-363"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9093,9 +9174,13 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
-   "beobachtung": "D1a: CLEAR-Beleg auf tatsächliche Etageninstanz und Eventposition beziehen, dauerhafte Gutschrift, Statusübergänge/Idempotenz, R1 und R5. D2: zyklusübergreifende Jagdkonflikte (stabile Zielbindung statt wechselnder slot.ref) fachlich präzisieren; Überlappungsregeln nicht ändern. DQ1: normale Verträge nicht wegen fremder Räumung unerfüllbar."
+   "beobachtung": "D1a: CLEAR-Beleg auf tatsächliche Etageninstanz und Eventposition beziehen, dauerhafte Gutschrift, Statusübergänge/Idempotenz, R1 und R5. D2: zyklusübergreifende Jagdkonflikte (stabile Zielbindung statt wechselnder slot.ref) fachlich präzisieren; Überlappungsregeln nicht ändern. DQ1: normale Verträge nicht wegen fremder Räumung unerfüllbar. D1a/D2: tatsächliche Identität und Menge bei TAKE/USE/HANDOVER, zugängliche Leiche, Anker-/Questbindung und Eigentum bei Handel/Verbrauch schützen; B15 und B13, kein Erfolg aus bloßer Prosa."
   },
   {
    "id": "QUEST-10",
@@ -9187,7 +9272,8 @@
     "ENT-348",
     "ENT-349",
     "ENT-352",
-    "ENT-353"
+    "ENT-353",
+    "ENT-358"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9224,9 +9310,13 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
-   "beobachtung": "User21 zeigt 1 statt 5; tatsächlicher Eintritt zulässig, Gegenprobe zeigt falsches OPEN bei Fremdbelegung 2. Fable Dungeon B1–B3/B5/R8 auf eddeb001 statisch gegengeprüft; Nutzer bestätigt ENT-346–ENT-349: erneute Begegnung mit vorhandenen Gegnern, Ablauf ohne Scheinsieg, konkrete Etageninstanz, Wegreihenfolge. DQ1/DQ2 (ENT-344/ENT-345): Fremdräumung lässt gewöhnliche Verträge bestehen, Return Stone persönlich mit sichtbarer Trennung. Vor persönlichem Dungeontest gezielt abnehmen; .280 läuft bereits laut Nutzer, Umfang erst mit deren tatsächlichem Stand abgleichen. Keine bestätigte Behebung."
+   "beobachtung": "User21 zeigt 1 statt 5; tatsächlicher Eintritt zulässig, Gegenprobe zeigt falsches OPEN bei Fremdbelegung 2. Fable Dungeon B1–B3/B5/R8 auf eddeb001 statisch gegengeprüft; Nutzer bestätigt ENT-346–ENT-349: erneute Begegnung mit vorhandenen Gegnern, Ablauf ohne Scheinsieg, konkrete Etageninstanz, Wegreihenfolge. DQ1/DQ2 (ENT-344/ENT-345): Fremdräumung lässt gewöhnliche Verträge bestehen, Return Stone persönlich mit sichtbarer Trennung. Vor persönlichem Dungeontest gezielt abnehmen; .280 läuft bereits laut Nutzer, Umfang erst mit deren tatsächlichem Stand abgleichen. Keine bestätigte Behebung. B1: bedingte Verwendung Return Stone muss persönliche Regel ENT-345 und tatsächliche Schritte/Halt erhalten; kein ungefragter Partytransport."
   },
   {
    "id": "QUEST-12",
@@ -9448,7 +9538,8 @@
    "codebelege": [],
    "siehe": [
     "ENT-36",
-    "HANDEL-06"
+    "HANDEL-06",
+    "ENT-368"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9491,10 +9582,14 @@
     [
      "33 Kandidaten §5 (Sol)",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md#5-sol-gegenreview-und-empfohlene-priorisierung"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "Q1, Board-/Offer-Plan B, U08 Z11",
-   "beobachtung": ""
+   "beobachtung": "Wirtschaftsreview: keine Engine-Shop-Neuarchitektur als Antwort auf Angebots-/Bestandsfehler; bestehende Ablehnung/Status unverändert."
   },
   {
    "id": "HANDEL-02",
@@ -9563,7 +9658,10 @@
    "forschung": "F",
    "codebelege": [],
    "siehe": [
-    "HANDEL-07"
+    "HANDEL-07",
+    "ENT-359",
+    "ENT-361",
+    "ENT-365"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9585,10 +9683,14 @@
     [
      "Bericht D §3 (HANDEL-03)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": ".200-Zielbild §3, A200 §4/§9",
-   "beobachtung": ""
+   "beobachtung": "Fable Wirtschaftsreview B2/B3/U1/U2/U4: Beträge exakt lesen, freie Zahlungskarte #pay unverändert, echte Löhne/Übergaben nicht als Verkauf behandeln. Keine Kleinzahlungsausnahme neu beschlossen."
   },
   {
    "id": "HANDEL-04",
@@ -9611,7 +9713,10 @@
    "siehe": [
     "ENT-109",
     "ENT-112",
-    "HANDEL-09"
+    "HANDEL-09",
+    "ENT-354",
+    "ENT-359",
+    "ENT-360"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -9638,10 +9743,14 @@
     [
      "Forschung E Beleg 5",
      "recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "U12 Z23–37, R263",
-   "beobachtung": "Verkaufspreise stark variabel (historisch etwa ×1,6 bis ×32 des Richtwerts); Richtwerttransparenz als mögliche Richtung, keine Preisdeckel- oder Buchungssperre beschlossen. Flexible tatsächliche Preise und Zustimmung bleiben."
+   "beobachtung": "Verkaufspreise stark variabel (historisch etwa ×1,6 bis ×32 des Richtwerts); Richtwerttransparenz als mögliche Richtung, keine Preisdeckel- oder Buchungssperre beschlossen. Flexible tatsächliche Preise und Zustimmung bleiben. Wirtschaftsreview B2/S5: gemeinsamer Münzleser unterstützt exakt darstellbare Bruchteile/Tausender; einheitlicher verbindlicher Preis, keine stillen Rundungen."
   },
   {
    "id": "HANDEL-05",
@@ -9663,7 +9772,13 @@
    "codebelege": [
     "src/ui_trade.js:49"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-354",
+    "ENT-355",
+    "ENT-360",
+    "ENT-361",
+    "ENT-366"
+   ],
    "klassifikation": "",
    "kennungen": [
     "FP207.mengen",
@@ -9676,10 +9791,14 @@
     [
      "Bericht D §3 (HANDEL-05)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "Handels-HUD-Plan, U08H §6.2, GPT-04",
-   "beobachtung": ""
+   "beobachtung": "Wirtschaftsreview B3–B5/B16/U3/U4/U6: WP1-B und gemeinsame Handelsgrenze beschlossen. Unabhängige Positionen/echte Pakete trennen, Restbestand und Repricing, explizite Mengen/Preisgrenzen und bestätigten Vorrat schützen. B14 zunächst Gruppenanzeige, Identitäten/Ansprüche erhalten; I2 persönliche Gegenpartei. Kein automatischer Ablauf nach beliebiger Frist. Kurzfristiges Stabilisierungspaket nach .280-Abgleich, keine bestätigte Behebung."
   },
   {
    "id": "HANDEL-06",
@@ -9736,7 +9855,13 @@
    "codebelege": [
     "src/v4/trade.js:123–124"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-354",
+    "ENT-359",
+    "ENT-360",
+    "ENT-361",
+    "ENT-365"
+   ],
    "klassifikation": "INV „ungeklärt“, HIS „zurückgestellt, nicht umgesetzt“. Quelle REVIEW_STABILIZATION_185 („bewusst zurückgestellten Z4/Z5“) und unveränderter Code (trade.js:123–124): Entscheidung zurückgestellt; da P1f als Reparaturanweisung in .187 umgesetzt ist, Umsetzung „teilweise“.",
    "kennungen": [
     "S2111.p1",
@@ -9767,9 +9892,13 @@
     [
      "Bericht HIS §4 (IK-E11)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
-   "beobachtung": ""
+   "beobachtung": "Wirtschaftsreview B2–B5/B16/U1–U4/U6: typisierte + konkrete Evidenz, ausdrückliche Preisgrenze nicht verlieren, Anrede/Rabattkommentar nur eng korrigieren. Erfundene oder doppelte Zahlungen, unbestätigte Preisänderungen weiterhin ablehnen. Keine neue Wortliste oder pauschale Felderfreigabe."
   },
   {
    "id": "HANDEL-08",
@@ -9830,9 +9959,13 @@
     [
      "Bestätigte Forschung-G-Entscheidung",
      "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g6"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
-   "beobachtung": "Forschung G: freiwillige Anfertigung bei Handwerkern bestätigt (G6-B); G05: Material je Räumung 8–55 cp, zwei bis drei Räumungen je Stück lediglich Simulationshypothese, keine Grindvorgabe; Trophäen-Unikate über PROG-15."
+   "beobachtung": "Forschung G: freiwillige Anfertigung bei Handwerkern bestätigt (G6-B); G05: Material je Räumung 8–55 cp, zwei bis drei Räumungen je Stück lediglich Simulationshypothese, keine Grindvorgabe; Trophäen-Unikate über PROG-15. G §5: vor Crafting/Anfertigung gemeinsame Ausrüstungsprofil- und Bestandspfade E1 prüfen; Herkunft und echte Materialmengen erhalten."
   },
   {
    "id": "HANDEL-09",
@@ -10238,7 +10371,8 @@
     "ENT-72",
     "ENT-275",
     "ENT-310",
-    "ENT-317"
+    "ENT-317",
+    "ENT-357"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10307,10 +10441,14 @@
     [
      "Abnahme .279 §9 (Korrekturpaket GPT-279, eddeb001)",
      "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#gpt-279"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
-   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten. Korrekturpaket GPT-279 (eddeb001): ENT-310 umgesetzt. Die Kampflinie ist eine passive Übersicht (Marken und Namen, keine Knöpfe, keine HP); die Auswahl in der Tabelle hebt die Marke hervor. F16 offen."
+   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten. Korrekturpaket GPT-279 (eddeb001): ENT-310 umgesetzt. Die Kampflinie ist eine passive Übersicht (Marken und Namen, keine Knöpfe, keine HP); die Auswahl in der Tabelle hebt die Marke hervor. F16 offen. WP4-A im HUD/Befehl konsistent anzeigen; U7 System-TAKE .276 bleibt bewusst strenger, I6 Skillname statt Roh-ID als kleiner Komfortpunkt."
   },
   {
    "id": "UI-02",
@@ -11451,7 +11589,9 @@
    "spielerwunsch": "",
    "forschung": "A",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-366"
+   ],
    "klassifikation": "",
    "kennungen": [
     "UI-I8"
@@ -11463,10 +11603,14 @@
     [
      "04 UI-Ideenvorrat (vor Umstellung)",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
    "nutzen": "Gegenstände auch in langen Kampagnen schnell finden, z. B. nach Kategorie, Name oder Auftragsbezug; baut auf E7 auf.",
-   "beobachtung": ""
+   "beobachtung": "B14: erst Gruppendarstellung mechanisch gleichwertiger Stapel mit tatsächlichen IDs/Quantitäten; keine Pflicht zu echter Verschmelzung."
   },
   {
    "id": "TECH-01",
@@ -12194,7 +12338,10 @@
     "TECH-21",
     "TECH-25",
     "ENT-262",
-    "ENT-264"
+    "ENT-264",
+    "ENT-362",
+    "ENT-367",
+    "ENT-368"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12220,9 +12367,13 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
-   "beobachtung": "Forschung F: mechanische Wahrheit bleibt Eventlog/Fold; Revisionsschutz erhalten."
+   "beobachtung": "Forschung F: mechanische Wahrheit bleibt Eventlog/Fold; Revisionsschutz erhalten. Wirtschaftsreview T2/T6: beide Inventarformen und echte Gegenstandsautorität; aktuelle Host-Revisionsprobe vor Folgecommit, keine stille Delta-/Absolutwertkorrektur. F4a/ENT-353."
   },
   {
    "id": "TECH-15",
@@ -12341,7 +12492,10 @@
    "spielerwunsch": "",
    "forschung": "F",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-358",
+    "ENT-363"
+   ],
    "klassifikation": "",
    "kennungen": [
     "FPFIX161.G2"
@@ -12362,9 +12516,13 @@
     [
      "Bericht HIS §4 (IK-F11)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ],
-   "beobachtung": ""
+   "beobachtung": "B1/B13/B15/U5: bedingter USE an tatsächlichen TAKE/ID/Menge, keine Nullmengen und keine gleichnamige Neugenerierung; Leichenzugang nur am belegten Ort. F5 legitime getrennte Identitäten, kein pauschales Gleichnamensverbot."
   },
   {
    "id": "TECH-18",
@@ -13089,7 +13247,7 @@
    },
    "besitzstand": "",
    "rest": "Ein inkrementeller Fingerabdruck je Nachricht, gemeinsamer Dienst für die vier Ganzchat-Pfade, kanonische Berechnung möglichst einmal. Unveränderten Präfix und Änderungen an beliebigen alten Nachrichten, Swipes und Records sicher erkennen.",
-   "beobachtung": "Ganzchat-Fingerabdrücke und wiederholte Voll-Folds als messbarer Engpass; 5.000-Nachrichten actionPrefix 567 ms (offline). Fachplan F: Prototyp 5,3 ms warme Abfrage statt 691 ms actionPrefix bei 5.000 Nachrichten, Vollabgleich 723 ms; fremde In-place-Mutation ohne Revisionswechsel nicht erkannt. Aktualitätsnachweis vor autoritativer Buchung, gleichwertiger Persistenzbeweis; actionPrefix mit F12-1 abstimmen.",
+   "beobachtung": "Ganzchat-Fingerabdrücke und wiederholte Voll-Folds als messbarer Engpass; 5.000-Nachrichten actionPrefix 567 ms (offline). Fachplan F: Prototyp 5,3 ms warme Abfrage statt 691 ms actionPrefix bei 5.000 Nachrichten, Vollabgleich 723 ms; fremde In-place-Mutation ohne Revisionswechsel nicht erkannt. Aktualitätsnachweis vor autoritativer Buchung, gleichwertiger Persistenzbeweis; actionPrefix mit F12-1 abstimmen. T6: Revisionsdienst mit aktueller Delete/Edit/Swipe/Regenerate-Gegenprobe, abhängige Geld-/XP-Buchungen prüfen; Cache darf still inkonsistenten Verlauf nicht als gültig erklären.",
    "bedingung": "Verify gegen bisherige Funktionen, In-place-Änderungen, asynchrone Antworten, parallele Schreiber, Hosttests; F1/F2 zusammen planen.",
    "leitplanke": "Keine schwächere Integritätsprüfung, kein Vertrauen allein in Revisionszähler oder Länge.",
    "einwaende": [],
@@ -13107,7 +13265,8 @@
     "ENT-329",
     "ENT-337",
     "ENT-338",
-    "ENT-339"
+    "ENT-339",
+    "ENT-367"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13124,6 +13283,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
      "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ]
   },
@@ -13139,7 +13302,7 @@
    },
    "besitzstand": "",
    "rest": "Weniger Klone und Signaturen je Speicherung, effizienter Integritätsnachweis bei unverändertem Schutz; alte abgeleitete Anzeigen kompakt speichern und bei Bedarf rekonstruieren.",
-   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen. Fachplan F: 143/143 historische Anzeigen auf .277 rekonstruierbar, 50–62 % Anzeigen inkl. Swipes; Offline-Entlastung −43 % Speicherzeit. Fünf Speicherungen je Zug aus Code abgeleitet; Hostwartezeit nicht gemessen. 20 Antworten als Richtwert; Diagnose-/Originaldaten erhalten, aktueller Renderer/Revisionspfad prüfen; weniger Saves nur mit Beweis. HTTP-Fallback ohne falsches Lock-Versprechen. Dungeon-Historie, Leistungs-/Erstsiegbelege und Revisionen sind mechanische Daten, keine kürzbaren alten Anzeigen; F12/F6 nicht zur Entfernung solcher Belege nutzen.",
+   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen. Fachplan F: 143/143 historische Anzeigen auf .277 rekonstruierbar, 50–62 % Anzeigen inkl. Swipes; Offline-Entlastung −43 % Speicherzeit. Fünf Speicherungen je Zug aus Code abgeleitet; Hostwartezeit nicht gemessen. 20 Antworten als Richtwert; Diagnose-/Originaldaten erhalten, aktueller Renderer/Revisionspfad prüfen; weniger Saves nur mit Beweis. HTTP-Fallback ohne falsches Lock-Versprechen. Dungeon-Historie, Leistungs-/Erstsiegbelege und Revisionen sind mechanische Daten, keine kürzbaren alten Anzeigen; F12/F6 nicht zur Entfernung solcher Belege nutzen. T5/T6: alte Angebote/PP-Schlüssel/career.seen mechanisch relevante Historie nicht blind kürzen; Revisionsbeweis/gleichwertige Einmaligkeit erhalten.",
    "bedingung": "F1/F2 gemeinsam planen; echte ST-Speicherrennen, Fehler und Reload/Swipe/Edit/Regenerate; Hostmessung bei 1.000/2.500/5.000 Nachrichten. Getrennte Ablage nur bei verbleibendem nachgewiesenem Bedarf und gesonderter Entscheidung.",
    "leitplanke": "Keine zweite Wahrheit, kein Verlust von Events, Prosa, Swipe-Records oder Belegen; Revisionsnummer/Dateigröße allein unzureichend.",
    "einwaende": [],
@@ -13167,7 +13330,8 @@
     "ENT-338",
     "ENT-339",
     "ENT-341",
-    "ENT-353"
+    "ENT-353",
+    "ENT-367"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13192,6 +13356,10 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ]
   },
@@ -13254,7 +13422,7 @@
    },
    "besitzstand": "",
    "rest": "Prüfer in geeignete reguläre Regressionen und optionale Langzeit-/Auditwerkzeuge integrieren; Generator als modellbasierter Test, D/G-Anker- und Tatschlüssel ergänzen.",
-   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest. Fachplan I: risikogerechte Contentabnahme; keine vollständige Mock-Kampagne für jedes kleine Lorepaket ohne konkreten Bedarf. Fable 153 gezielte Tests grün trotz 19 reproduzierter Defekte: Schutzfälle über tatsächliche Pfadvarianten statt Wiederholung aller Serien; Restauftrag mit gezielten Rot/Grün-Fällen. Fachplan F: schnelle lineare Prüfungen, echte Edit-/Swipe-Handler, paketbezogene Schutzfälle, optional #audit. Idempotente Schutzmechanismen nicht pauschal in Fold-Sperren umwandeln; keine vollständige Wiederholung aller Langläufe. F0 vor F4a. F4a: passende Invarianten für tatsächliche Etageninstanz, aktive vs. abgelaufene Roster, eindeutige Räumungs-/Arbeitsbelege, keine Scheinsiege und keine Creditverluste; gezielte Schutzfälle, keine pauschale historische Vollprüfung.",
+   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest. Fachplan I: risikogerechte Contentabnahme; keine vollständige Mock-Kampagne für jedes kleine Lorepaket ohne konkreten Bedarf. Fable 153 gezielte Tests grün trotz 19 reproduzierter Defekte: Schutzfälle über tatsächliche Pfadvarianten statt Wiederholung aller Serien; Restauftrag mit gezielten Rot/Grün-Fällen. Fachplan F: schnelle lineare Prüfungen, echte Edit-/Swipe-Handler, paketbezogene Schutzfälle, optional #audit. Idempotente Schutzmechanismen nicht pauschal in Fold-Sperren umwandeln; keine vollständige Wiederholung aller Langläufe. F0 vor F4a. F4a: passende Invarianten für tatsächliche Etageninstanz, aktive vs. abgelaufene Roster, eindeutige Räumungs-/Arbeitsbelege, keine Scheinsiege und keine Creditverluste; gezielte Schutzfälle, keine pauschale historische Vollprüfung. F0/F4a: positive ganzzahlige Objektmengen, tatsächliche Besitz- und Munitionstransfers, doppelte Zahlung/Bestand, Geldwert- und XP-Abhängigkeit bei aktueller Revision gezielt prüfen. T6 Fixturebefund .277 kein vollständiger aktueller Hostnachweis; kein Großaudit.",
    "bedingung": "Mutationstests und echte Revisionsschutzfälle ergänzen; schnelle Suite getrennt von vollständigen langen Läufen; keine Laufzeitabhängigkeit oder Langzeitprüfung pro Spielzug.",
    "leitplanke": "Evidenzklassen getrennt; echte Schutzfälle statt bloßer grüner Zähler.",
    "einwaende": [],
@@ -13275,7 +13443,9 @@
     "ENT-340",
     "ENT-341",
     "ENT-347",
-    "ENT-353"
+    "ENT-353",
+    "ENT-367",
+    "ENT-368"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13304,6 +13474,10 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ]
   },
@@ -13319,7 +13493,7 @@
    },
    "besitzstand": "",
    "rest": "Relevanzauswahl PLACES/ANCESTRY/OBJECTS, feste Anweisungstexte getrennt vom dynamischen Budget, mechanische Pflichtangaben und relevante aktuelle Szene schützen; bekannte Referenzen aus Gesamtzustand auflösen.",
-   "beobachtung": "Auf .277 in synthetischen Profilen bei kleiner Szene 67–80 % Begleiterblock-Verdrängung in den letzten 30 untersuchten Zügen; C-0 noch nicht langzeitgemessen. Fachplan I §10: Kontextabnahme umfasst auch World Info, nicht nur Enginebudget; Wissensgrenzen bei Elternpfaden und Routen berücksichtigen. Fable V6: npcContinuity baut teure Geschichte für alle abwesenden Personen vor Auswahl (synthetisch ca. 370 ms bei 300 Personen/4.000 Erinnerungen); erst Relevanz bewerten, dann benötigten Text bauen. W14 unnötige Felder; mit F5 prüfen. Fachplan F: Pflichtsockel 1.466–1.675 Tokens, Personenkontinuität nur 0–16 % der Züge mit Kandidaten, Begleitermechanik seit C-0 vollständig. npcContinuity auf .279 final ca. 0,55–0,59 s je Aufruf bei 5.000 Nachrichten. Quellenregister, Relevanz vor Textbau, legitime Identitätsauflösung vor Katalogkappen. Nach Featherless-Recherche F-P4 A+: 1.400 als Vergleich, 2.400 als erster flexibler Budgetkandidat, 3.200 bei belegtem Bedarf und gemessenem Gesamtkontext. Kein starres Sparbudget oder Profilwechsel. F5a/F5b: aktuell benötigtes Roster und legitime Encounter-/Ortsreferenzen als geschützte mechanische Information, keine Katalogkappe darf ihre Verwendung verhindern; keine Spoiler oder alten aktiven Gegner aus Archiv.",
+   "beobachtung": "Auf .277 in synthetischen Profilen bei kleiner Szene 67–80 % Begleiterblock-Verdrängung in den letzten 30 untersuchten Zügen; C-0 noch nicht langzeitgemessen. Fachplan I §10: Kontextabnahme umfasst auch World Info, nicht nur Enginebudget; Wissensgrenzen bei Elternpfaden und Routen berücksichtigen. Fable V6: npcContinuity baut teure Geschichte für alle abwesenden Personen vor Auswahl (synthetisch ca. 370 ms bei 300 Personen/4.000 Erinnerungen); erst Relevanz bewerten, dann benötigten Text bauen. W14 unnötige Felder; mit F5 prüfen. Fachplan F: Pflichtsockel 1.466–1.675 Tokens, Personenkontinuität nur 0–16 % der Züge mit Kandidaten, Begleitermechanik seit C-0 vollständig. npcContinuity auf .279 final ca. 0,55–0,59 s je Aufruf bei 5.000 Nachrichten. Quellenregister, Relevanz vor Textbau, legitime Identitätsauflösung vor Katalogkappen. Nach Featherless-Recherche F-P4 A+: 1.400 als Vergleich, 2.400 als erster flexibler Budgetkandidat, 3.200 bei belegtem Bedarf und gemessenem Gesamtkontext. Kein starres Sparbudget oder Profilwechsel. F5a/F5b: aktuell benötigtes Roster und legitime Encounter-/Ortsreferenzen als geschützte mechanische Information, keine Katalogkappe darf ihre Verwendung verhindern; keine Spoiler oder alten aktiven Gegner aus Archiv. F5a/F5b: relevante Handelsposition/Paket/Preisgrenze, Besitzreferenz und separate gleichnamige Objekte/Lehrquellen schützen; keine pauschale Katalogkürzung, T5 Wachstum nach Bedarf messen.",
    "bedingung": "Aktuelle C-0/.279-Basis messen, Langläufe 1.000/2.500 Nachrichten und geeignete 5.000-Stichproben; F5-Ziel ≤10 % verworfener relevanter Begleiter-/Kontinuitätsabschnitte als Planungsprüfmaß, keine Pflichtangabe verdrängt.",
    "leitplanke": "Keine Wissenslecks, kein Verlust erreichbarer Ziele/Objekte, keine Pflichtzüge; situationsrelevante Quest-/Populationsdaten behalten.",
    "einwaende": [],
@@ -13353,7 +13527,8 @@
     "ENT-341",
     "ENT-343",
     "ENT-346",
-    "ENT-352"
+    "ENT-352",
+    "ENT-368"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13382,6 +13557,10 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ]
   },
@@ -22530,6 +22709,371 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-354",
+   "titel": "Unabhängige Handelspositionen und ausdrücklich vereinbarte Pakete",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "WP1-B: Einzelangebote bzw. Alternativen einzeln auswählen und buchen; nur ein tatsächlich als Einheit vereinbartes Paket mit eindeutiger Gesamtpreisbindung darf durch eindeutige Paketannahme gemeinsam gekauft/verkauft werden. Unbestimmte Zustimmung zu einer Preisliste ohne eindeutige Auswahl klären, niemals als Kauf aller Positionen. Teilkauf und Neubepreisung lassen nicht betroffene Positionen und tatsächlich verbleibenden Bestand bestehen. Ein ausdrücklich gewähltes vollständiges Paket bleibt atomar; keine stillen Teilkäufe. Kein Engine-Shop. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-05",
+    "HANDEL-07",
+    "HANDEL-04"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-355",
+   "titel": "Handel mit Begleitern aus tatsächlich persönlichem Besitz",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "WP2-A: Freiwillig vereinbarter Handel mit Begleitern muss aus deren tatsächlicher persönlicher Börse und konkretem Besitz genauso wie aus Alarics gebuchten Mitteln erfolgen. Beide Seiten, Bestand, Preis, Einwilligung und Ortsanwesenheit vor Buchung prüfen; kein Münzerzeugen, keine verschwundenen Zahlungen oder erfundene Ware, kein Überziehen. Dies korrigiert I2 kurzfristig; autonomes Einkaufen, NPC-Wachstum und Ausrüstungsausbau E7 bleiben gesondert. Bereits erworbene Partyansprüche und NPC-Autonomie unverändert. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "PARTY-01",
+    "PARTY-05",
+    "HANDEL-05",
+    "ENT-305",
+    "ENT-315"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-356",
+   "titel": "Lernziele aufgeben und gleichwertige Quellen anerkennen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "WP3-B: Der Spieler kann ein aktives oder bereites Lernziel ausdrücklich aufgeben, den Platz freigeben und die historische Lernarbeit behalten, ohne automatischen Skillgewinn oder doppelte Wiederverwertung angesammelter Lernpunkte. Eine legitime tatsächlich gleichwertige Lernquelle kann die Bindung ersetzen: konkretes gehaltenes Handbuch mit gleicher Technik, Rang und erforderlichen Eigenschaften oder qualifizierter zustimmender Lehrer mit tatsächlicher Ausbildung. Namensgleichheit/Anwesenheit allein genügt nicht. Erneute Bindung und Abschluss in Events, normale Lernzeit, Voraussetzungen, Rang, LP-Grenzen, maximal drei aktive Ziele und Revisionsschutz erhalten. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-04",
+    "PROG-16"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-357",
+   "titel": "Attributpunkte nur außerhalb aktiven Kampfes verteilen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "WP4-A: Keine Attributverteilung im laufenden Kampf. #assign und gleichwertige UI-/Freitextwege lassen Punkte und aktuelle Werte bei Ablehnung unverändert und erklären, dass die Verteilung danach möglich ist. Außerhalb des Kampfes bestehende freie fünf Punkte pro Level, normale Verteilung und kein Ressourcenrefill; keine Änderung von Initiative, Kampfgeometrie oder Attributwerten. Pending-combat/Übergang gezielt prüfen, kein neues Pflichtturn-System. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-01",
+    "PROG-04",
+    "UI-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-358",
+   "titel": "Bedingte Gegenstandsbenutzung an tatsächlichen Erwerb binden",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-WP-01: B1/B15: konkreten vorausgehenden autorisierten TAKE-Schritt, bestätigte Gegenstands-ID und zulässige Menge statt Namensähnlichkeit binden. Wirkung und Verbrauch gemeinsam über vorhandene Fachhandler absichern; gewöhnliche Verbrauchsmittel, volle Ressourcen, Werkzeug, Skill Stone und Return Stone mit jeweiliger Autorität, Finalisierung und Reihenfolge. Keine Verwendung nach gescheitertem TAKE, hinter Halt oder als freie Kampfaktion. Keine automatische neue Modellabfrage. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-17",
+    "PROG-04",
+    "QUEST-11",
+    "ENT-345",
+    "ENT-349"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-359",
+   "titel": "Eindeutige Geldbeträge korrekt in ganze Kupfermünzen umrechnen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-WP-02: B2/S5: gemeinsamer Zahlen-/Münzleser für Angebot, Gebot, Geschenk und Spielerzahlung. Eindeutige exakt ganzzahlige Umrechnung (half a silver = 5 cp, half a gold = 50 cp, 1,200 copper = 1200 cp, 2.5 silver = 25 cp) unterstützen; unklare, unvollständige oder nicht exakt darstellbare Beträge nicht buchen. Keine Rundung, neue Währungsuntereinheit oder ungeprüfte Übernahme einer Modellzahl. Bestehende Gesamtpreis- und Quellenprüfung erhalten. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-04",
+    "HANDEL-07",
+    "HANDEL-03"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-360",
+   "titel": "Gemeinsame Handelsgrenze für Auswahl, Paket, Menge und Bestand",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-WP-03: B3–B5/B16: tatsächliche Auswahl, ausdrückliche Mengen, unabhängige Positionen vs. Gesamtpaket, gültige Gegenpartei, Ort, konkrete Ware, gebundener Preis, Bestand und Einwilligung für Text/HUD/Vorabzustimmung an einer abschließenden Buchungsgrenze prüfen. Pronomen darf ausdrückliche Teilmenge nicht überschreiben; echtes Gesamtgebot ohne Einzelpreise nicht willkürlich teilen. Einzelpositionen/Restbestände und gezielte Neubepreisung konsistent; Extraction-Gruppierung darf Ergebnis nicht ändern. Kein Erwerb über bestätigten Vorrat, kein stiller Teilkauf bei unteilbarem Paket. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-05",
+    "HANDEL-07",
+    "HANDEL-04"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-361",
+   "titel": "Ausdrückliche Preisgrenzen niemals still verlieren",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-WP-04: U4: belegte Preisgrenzen auch bei wiederholtem Betrag im Satzkontext eindeutig binden. Ungeklärte oder widersprüchliche Evidenz zu ausdrücklich gesetzter Preisgrenze bedeutet keine unbeschränkte Zustimmung; wenn nicht bestimmbar, gezielt klären oder nicht buchen. Explizites max_cp/min_cp bleibt auch neben any_price bindend. Kein ungefragter Preiswechsel, keine automatische Wiederholung. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-07",
+    "HANDEL-05",
+    "HANDEL-03",
+    "ENT-309"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-362",
+   "titel": "Munition pro tatsächlichem Besitzer einheitlich zählen und verbrauchen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-WP-05: B6: Vorlagenmunition und tatsächliche Weltobjektstapel gemeinsam korrekt abfragen, nicht doppelt zählen; tatsächlichen Besitzer (PC/NPC/Begleiter), Profil und verfügbare Menge prüfen. Kampf, Welt-Skillnutzung, HUD und Trockenlauf der Angriffslegalität müssen dieselbe Quelle lesen. Nur gültige Attacke verbraucht richtige Munition genau einmal; kein Verbrauch bei Ablehnung, kein doppelter Abzug aus Inventarspiegel und Objekt. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-04",
+    "PARTY-01",
+    "TECH-14",
+    "MON-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-363",
+   "titel": "Gegenstände auf erreichbaren Leichen regulär aufnehmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-WP-06: B8: bestehende konkrete Gegenstände auf einer tatsächlich zugänglichen Leiche im belegten Ort über regulären TAKE zugänglich machen. Entfernung, Hindernis/Behälter, Questbindung, bereits erfolgte Plünderung und Besitz-/Objektidentität schützen; Tod allein macht fernes Objekt nicht frei erreichbar. Kein automatischer Zusatzloot, keine Neugenerierung oder zweite Gutschrift, keine Freigabe fremder lebender Besitzer. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-03",
+    "QUEST-09",
+    "TECH-17",
+    "ENT-347"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-364",
+   "titel": "Ausrüstungsprofil über alle tatsächlichen Besitzpfade erhalten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-WP-07: B7/I1/I3/I5/S3: gemeinsames Profil für konkretes getragenes Stück und Rücküberführung; Rang, Qualität, Werte, Identität, Herkunft und besondere Eigenschaften bei Materialisierung, An-/Ablegen, Tausch, Übergabe, Loot und Reload/Revision erhalten. Rang des Trägers nie als Ersatz für Gegenstandsrang; kein automatisches Aufwerten beim Aufstieg, keine Neuvergabe bei Wiederkehr. Mit E1/ENT-107/170 und vor G §5, I1-Tabellenwahl als gesonderte Balancefrage, keine pauschale NPC-Waffenanhebung; D+ bleibt unfreigegeben. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-03",
+    "PARTY-07",
+    "PROG-15",
+    "MON-03",
+    "ENT-107",
+    "ENT-170"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-365",
+   "titel": "Typisierte Zahlungsevidenz und tatsächliche Quelle verbinden",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-WP-08: U1/U2/T1/S6: konkrete zeitliche Übergabeevidenz und typisierte Meldung für Zahlung, Lohn, Geschenk und Handel gemeinsam prüfen. Satzwörter zu früheren Versprechen oder Gegenstandsnamen allein bestimmen keine Ablehnung; ebenso beweist ein Feld allein keine legitime Buchung. Echte Zahlung von Versprechen, Erinnerung, Verkaufserlös, bereits gebuchtem Gildenlohn und fremder Börse unterscheiden. Kein doppelter oder erfundener Zahlungseingang, keine zusätzlichen regulären Modellaufrufe und keine neuen pauschalen Wortlisten. ENT-309/314 erhalten. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-07",
+    "HANDEL-03",
+    "QUEST-08",
+    "ENT-309",
+    "ENT-314"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-366",
+   "titel": "Stapelanzeige und Zusammenführung nur bei mechanischer Gleichwertigkeit",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-WP-09: B14: zuerst gleichwertige Stapel in Inventar/Handelsentwurf übersichtlich darstellen, einzelne IDs und tatsächliche Mengen auswählbar halten. Physisches Zusammenführen nur bei nachweislich übereinstimmenden mechanisch relevanten Eigenschaften einschließlich Rang, Profil, Herkunft soweit relevant, Questbindung, Erlösanspruch und Besitzer; keine Wert-/Mengenvermehrung, keine verlorene Herkunft oder Referenz. Komfort später, nicht als Voraussetzung für dringende Handelskorrektur. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-05",
+    "MON-03",
+    "UI-I8",
+    "PROG-15"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-367",
+   "titel": "Aktuellen Revisionspfad auf stille Absolutwertfehler prüfen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-WP-10: T6: gezielte aktuelle Build-Gegenprobe über reale Host-/ST-Revisionswege mit Entfernen/Ändern früherer mechanischer Buchung und späteren abhängigen Buchungen; F0/F4a. Vor autoritativem Weiterbuchen inkonsistenten Verlauf zuverlässig erkennen. Keine blinde Umstellung absoluter Werte auf Deltas, keine stille Neubuchung oder Reinterpretation späterer abhängiger Handlungen. Bei bestätigtem Fehler eng begrenzten Integritätsschutz mit Revision/Reload und legitimen Folgeaktionen prüfen; F12/F6 nicht als Umgehung. Historische .277-Fixtureprobe ist Hinweis, kein vollständiger aktueller Hostnachweis. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-14",
+    "TECH-20",
+    "TECH-23",
+    "TECH-21",
+    "ENT-337",
+    "ENT-353"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-368",
+   "titel": "Bestehende Systemaktionsgrenzen, Legacy-Schutz und Balance erhalten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaft-/Gegenstands-/Progressionsgegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-WP-11: U7: bewusst strengere System-TAKE-Grenzen .276 bleiben; Freitext kann Weltreaktion ermöglichen, keine Lockerung von Eigentum, Bedrohung oder Anwesenheit; ggf. klare Bedienhinweise. Reste nur paketbezogen vereinfachen, gemeinsame Mechanismen und sinnvolle Regressionen schützen, ENT-80/128 und Beta-Save-Regel erhalten. T5/T8 mit F nach gemessenem Bedarf und Erhalt mechanischer Historie; S1/S2/S3/S4/S5/S6/S7/S8/S9/S10 nicht als Großumbau. Keine unfreigegebene Balance, Engine-Shop, zweite Inventar-/Wirtschafts-Wahrheit, Kosten oder persönliche Freigabe. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Wirtschaftsgegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-14",
+    "TECH-23",
+    "TECH-24",
+    "HANDEL-01",
+    "QUEST-02",
+    "ENT-128",
+    "ENT-318",
+    "ENT-353"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
     ]
    ]
   }

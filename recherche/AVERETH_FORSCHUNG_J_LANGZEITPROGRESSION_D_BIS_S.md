@@ -775,3 +775,15 @@ Die ursprüngliche Prüfung des unveränderten Registers bleibt historischer Bel
 | [`ausgaben/`](AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/ausgaben) | Ergebnisse als Markdown und JSON |
 
 Reproduktion: [Beleg 10](AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/10_PROTOTYPEN.md#reproduktion).
+
+---
+
+<a name="wirtschaft-gegenstaende-progression-gegenreview-schnittstelle"></a>
+
+## Ergänzung 01.12.2026 – bestätigter Wirtschafts-, Gegenstands- und Progressionsgegenreview
+
+[Maßgeblicher Gegenreview und Nutzerentscheidungen](AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression) · [ENT-354](../ideenregister/REGISTER.md#ent-354)–[ENT-368](../ideenregister/REGISTER.md#ent-368). Die folgenden Schutzfälle und Paketzuordnungen sind bestätigte Planungspräzisierungen, keine zusätzliche Produktfreigabe. Die laufende .280-Arbeit zunächst am tatsächlichen Stand abgleichen; keine parallelen Produktwrites, keine Wiederholung bereits behobener Fälle. Vorherige Dungeon-/Quest-Präzisierungen ENT-344–353 gelten unverändert.
+
+**Planungsvoraussetzung für J0–J6, kein neuer Fachplan oder D+-Auftrag:** Fables B9 belegt, dass die im ursprünglichen Bericht als IST bezeichnete Auswertung von Training für `career.style` im .279-Pfad `growth.session` nicht wirksam ist (Feld `parts` statt `minutes/day`). Kampfstilbelege sind davon zu unterscheiden. E-Lernpaket vor E4/E6 muss die tatsächlich gebuchten Trainingsabschnitte mit bisheriger Gewichtung und Einmaligkeit reparieren. WP3-B: legitime gleichwertige Lernquelle und ausdrückliche Aufgabe, kein Skillgewinn aus Quelle allein oder wiederverwendeten LP; WP4-A: Attributverteilung außerhalb laufender Kämpfe. J übernimmt diese Grenzen, keine neue qualitative Rangentwicklung oder Klassenbedingung daraus ableiten. O-B1 und spätere Tatenwirkung bleiben ausdrücklich offen.
+
+**Technische Voraussetzungen:** E1/G §5 gemeinsamer vollständiger Ausrüstungsprofilpfad (B7/I1/I3/I5/S3) vor neuen Rang-/Unikatmerkmalen; Gegenstandsrang nicht Trägerlevel. Unterschiedliche vorhandene F-Waffentabellen I1 nicht ungefragt angleichen, keine Werteänderung an F/E; D-Tabelle gemäß PROG-13 vor D-Freigabe. I4 gewachsene NPC-Signaturen mit E7 und tatsächlicher Entwicklung, keine automatische Skillvergabe. S8 Progressionshelfer nur paketbezogen vereinheitlichen; vorhandene reine XP-/Teilungs-/Proficiency- und Lernbuchungsmechanik als Besitzstand erhalten. F4a/F12/F6 schützen `pp_keys`, `career.seen`, konkrete Trainings-/Leistungs-/Lootbelege und deren Einmaligkeit bei Revision. Höhere Ränge erst gemäß bisherigen Nutzerentscheidungen und natürlicher E-Bewährung. Keine zusätzlichen Provideraufrufe oder Wiederholung alter Simulationsserien, wenn Mechanik unverändert bleibt.

@@ -825,3 +825,15 @@ Die bestätigten Detailentscheidungen und GPT-Präzisierungen sind über §13 im
 - [Forschung C, Experimente 01–07](AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/README.md).
 - [.277 R2-07-Gegenreview](../testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md) (`momentsWith`).
 - Code: `d2a4ba58` und .277-Stand `27bd6846` (nur gelesen).
+
+---
+
+<a name="wirtschaft-gegenstaende-progression-gegenreview-schnittstelle"></a>
+
+## Ergänzung 01.12.2026 – bestätigter Wirtschafts-, Gegenstands- und Progressionsgegenreview
+
+[Maßgeblicher Gegenreview und Nutzerentscheidungen](AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression) · [ENT-354](../ideenregister/REGISTER.md#ent-354)–[ENT-368](../ideenregister/REGISTER.md#ent-368). Die folgenden Schutzfälle und Paketzuordnungen sind bestätigte Planungspräzisierungen, keine zusätzliche Produktfreigabe. Die laufende .280-Arbeit zunächst am tatsächlichen Stand abgleichen; keine parallelen Produktwrites, keine Wiederholung bereits behobener Fälle. Vorherige Dungeon-/Quest-Präzisierungen ENT-344–353 gelten unverändert.
+
+**Schnittstelle bestehender Partyautorität / E7 (WP2-A, I2/I4/I6):** Begleiterhandel ist eine kurzfristige Bestandskorrektur, keine Freigabe für autonome Shopping-Ausflüge, zusätzliche Ausrüstung oder selbständige Ausgabe von Alarics Geld. Ein tatsächlich freiwillig vereinbarter Handel prüft beide persönlichen Börsen, konkreten Besitz, Bestand, anwesende Gegenpartei, Preis und Einwilligung, bucht beide Seiten ohne Münzverlust oder -vermehrung. Kein freies Geschenk aus fremder Börse, keine neue Zustimmung durch reine Prosa, keine Veränderung bereits erworbener Partyansprüche (ENT-305/315). Eigene Anliegen/Absichten der Begleiter (C-3) sind keine automatische Handels- oder Lernvollmacht. Das konkrete Ausrüstungsprofil muss bei Besitzwechsel erhalten bleiben (E1/G §5); gewachsene NPC-Signaturen I4 erst im beauftragten E7-Wachstum behandeln. I6 nur Skillname statt Rohkennung im passenden UI-Paket; keine neue Mechanik. F5-Pflichtreferenzen umfassen bei relevantem Handel tatsächliche Gegenpartei/Positionen/Bestand, Perspektivgrenzen bleiben. C-1 bis C-3 werden durch diese Bestandskorrektur nicht zusätzlich beauftragt.
+
+**Abnahme:** beide Handelsrichtungen, zu wenig Geld oder Besitz, abgelehnte/fehlende Zustimmung, keine Ware allein aus Erzählbehauptung, keine Veränderung fremder Ansprüche, Reload/Revision. E/Handelspaket nutzt gemeinsame bestehende Handler statt zweiter Partywirtschaft.

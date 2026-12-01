@@ -723,3 +723,13 @@ Veröffentlicht wird ausschließlich diese Dokumentation mit Belegordner und ein
 **I-P4/P5 und I-P6/P10:** bestätigte Ortskenntnis von existierendem Weltbestand und bloßer Angebotsvorbereitung trennen (R1/D1a, GPT-DQ-06). Fundstätten/Legenden und besondere Ankerobjekte vor generischem Resetablauf schützen (R5; gemeinsam D/G); echte Zerstörung bleibt möglich. I-P7-Gründungsmerkmal nutzt G-M6-Einmaligkeitsbeleg statt begrenzter Historie. Kein paralleler Anker-, Reise- oder Räumungszustand. F5-Schnittstelle liefert notwendige aktuelle Referenzen und respektiert Perspektive; keine Spoiler, keine Kataloginflation.
 
 **Abnahme:** E2/G-M6-Mechaniktests wiederverwenden; neue Inhalte gegen Etageninstanz, tatsächlichen Abschnitt, Rangwarnung, individuelle Gegner, klare Fremd-/Eigenleistung, Ankerreset und Revision prüfen. Keine pauschale Wiederholung großer Balance- oder Hostserien ohne geänderte Mechanik.
+
+---
+
+<a name="wirtschaft-gegenstaende-progression-gegenreview-schnittstelle"></a>
+
+## Ergänzung 01.12.2026 – bestätigter Wirtschafts-, Gegenstands- und Progressionsgegenreview
+
+[Maßgeblicher Gegenreview und Nutzerentscheidungen](AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression) · [ENT-354](../ideenregister/REGISTER.md#ent-354)–[ENT-368](../ideenregister/REGISTER.md#ent-368). Die folgenden Schutzfälle und Paketzuordnungen sind bestätigte Planungspräzisierungen, keine zusätzliche Produktfreigabe. Die laufende .280-Arbeit zunächst am tatsächlichen Stand abgleichen; keine parallelen Produktwrites, keine Wiederholung bereits behobener Fälle. Vorherige Dungeon-/Quest-Präzisierungen ENT-344–353 gelten unverändert.
+
+**Content-Schnittstelle zu E1/G §5–7/F5:** Konkrete Ausrüstung, Alltagswerkzeuge, Waren und Lehrquellen nach tatsächlich etabliertem Profil/Identität statt Namenswörtern oder Trägerlevel führen (B7/I1/I3/I5). Keine Kampfwerte für eine bloße Namensähnlichkeit, keine automatische Rang-/Qualitätsaufwertung. Regionale Händler/Spezialisten nutzen bestehende Einzelangebots-/Paketlogik, tatsächlichen Vorrat, Preisgrenzen und Ort; kein paralleles Marktmodell. Lehrquellen bleiben konkrete legitime Quellen (WP3-B), keine automatisch gelernte Technik aus Lore oder Anker. Stabile Gegenstands-/Ankerreferenzen und Perspektive in F5 erhalten; Quest-/Ankerbindung und tatsächliche Besitzwechsel in D/G, keine zweite Datenbank. Die Ergänzung ist eine Schutzvoraussetzung für die späteren Contentpakete, kein Anlass, bestehende Regionen, Profile, Zahlen oder Rangfreigaben zu verändern.

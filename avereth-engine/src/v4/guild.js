@@ -18,7 +18,7 @@ import { slug, normText, hash32 } from '../util.js';
 import { itemProfile, pieceReturn } from './items.js';
 import { placeLabel } from './place_book.js';
 import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies } from './domain.js';
-import { isV2, VARIABLE_BOARD_PROFILE, FAMILIES, normalizeVariable, variableListingWhy, bookTerms, activeObjectiveConflict } from './contract_terms.js';
+import { isV2, VARIABLE_BOARD_PROFILE, FAMILIES, normalizeVariable, variableListingWhy, bookTerms, activeObjectiveConflict, recoverableWhy } from './contract_terms.js';
 import { goalState, perfBase } from './objectives.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
 import { KNOWN, boardPlaceEvents } from './known.js';
@@ -41,7 +41,7 @@ export const PLATE_ID = 'obj.guild_plate';
 // <name>, <role>, <exact place> instead of Fenwick, the toll clerk, Quarry Gate Toll Station, Gretha at Thornhollow and
 // the Receiving Shed; the form words (task, desired_end_state, delivery:{v:1,mode:"give",…}, "<role> at <place>",
 // "deposit at") and every rule are unchanged.
-export const BOARD_VERSION = 'board-5.6';
+export const BOARD_VERSION = 'board-5.7';
 export const HUNT_BOARD_PROFILE = 'hunt_clear'; // cached historical board answers
 export const COUNT_BOARD_PROFILE = 'count_hunt_clear';
 export { VARIABLE_BOARD_PROFILE };
@@ -195,6 +195,16 @@ export function acceptContract(s, content, q, emit, { step } = {}) {
     // .281 Etappe 12 Teil B (D1a; Fachplan D §9.1): one active contract of his per thing to recover (its exclusive key)
     const same = activeObjectiveConflict(s, q);
     if (same) return { ok: false, reason: `he already holds the active contract ${same.id} for the same thing` };
+    // .282 K3 (GPT-281-E12-02): the thing of a listed contract v2, handed to the Guild or gone for good since it was
+    // listed, cannot be recovered: the listing is withdrawn (the one way a listing leaves its board), nothing is taken
+    if (isV2(q) && q.status === 'listed') {
+        for (const id of Object.values(q.anchors || {})) {
+            const why = s.anchors?.[id]?.kind === 'object' ? recoverableWhy(s, s.anchors[id]) : null;
+            if (!why) continue;
+            listingsGone(s, [q.id], 'withdrawn', 'board', emit);
+            return { ok: false, reason: `${why}; the Guild withdraws the notice` };
+        }
+    }
     // .281 Gegenreview 2 (ENT-351 GPT-DQ-06; Fachplan D §4, §6.2): a listing he takes without a reading that showed it (the
     // reply that was to read the board never reached the hall; he names it at the desk) is the one the clerk hands him in
     // writing with its slip: read now, in event order before it becomes his, its places known by that written notice
@@ -639,9 +649,18 @@ export function slipMarks(s, content, emit) {
             : q.status === 'failed' && isV2(q) ? SLIP_UNFULFILLABLE(impossibleWhy(q))
             : g ? (g.ready ? SLIP_READY : g.impossible ? SLIP_UNFULFILLABLE(Object.values(g.objectives).find((x) => x.impossible)?.why || 'the goal can no longer be met') : g.partial ? SLIP_PARTIAL(q.tiers.partial.name) : null)
                 : q.status === 'active' && contractReady(s, content, q, { c: true }).ok ? SLIP_READY : null;
-        if (want && !(slip.marks || []).some((m) => m.by === 'guild' && m.text === want)) emit({ t: 'object.marked', d: { id: slip.id, mark: want, by: 'guild', turn: s.turn } });
+        // .282 K3 (GPT-281-E12-07): the seal shows the contract as it stands now. A READY or partial seal that no longer
+        // holds (the thing sold, lost or destroyed since) gets the current state after it; the earlier marks stay its history
+        const guildMarks = (slip.marks || []).filter((m) => m.by === 'guild');
+        const last = guildMarks.at(-1)?.text || null;
+        const stale = g && !want && (last === SLIP_READY || String(last || '').startsWith('PARTIAL TIER REACHED')) ? SLIP_OPEN : null;
+        const show = want || stale;
+        // an active contract v2's seal follows its state (READY again after OPEN AGAIN); any other seal is set once, as before
+        if (show && last !== show && (g || !guildMarks.some((m) => m.text === show)))
+            emit({ t: 'object.marked', d: { id: slip.id, mark: show, by: 'guild', turn: s.turn } });
     }
 }
+export const SLIP_OPEN = 'OPEN AGAIN — the goal is no longer met as it stands (the seal showed it before)';
 
 /**
  * Whether the Guild accepts a contract now: the one check behind every way to complete it (the turn-in at the desk,
@@ -748,7 +767,7 @@ export function contractSettlement(s, content, q, { partial = false } = {}) {
  * fact), no memory of another, nothing without a bearing on the contract; no document, no extra turn. (D1a's sites are
  * the Guild's own places, published by it: no new place record of the Guild arises from a report here.)
  */
-function reportEvents(s, q) {
+export function reportEvents(s, q) {
     const about = new Set();
     for (const id of Object.values(q.anchors || {})) {
         const a = s.anchors?.[id];
@@ -1120,7 +1139,9 @@ export function boardRequest(s, content, need, repair = null) {
                 '- Each delivery has exactly one DELIVER objective, concrete physical cargo, integer qty and a specific receiver and exact destination: where "<role> at <place>" or "<name> at <place>", or "deposit at <place>". Name a person or a recognizable job role (healer, quartermaster, clerk), never "Recipient", "someone", "staff" or other placeholder. Place must name the ACTUAL destination, not only its parent settlement. A previously unknown interior must be visited before delivery can be confirmed. No GET/GIVE/ESCORT or other objective, signature, return trip, returned container, deadline or additional duty. proof is []. The engine renders task and desired_end_state from this objective; keep its title and client consistent. Travel and obtaining the cargo happen naturally in play; no mandatory ambush.',
             ]),
             '- Hunts have one DEFEAT objective with an exact quantity and a clear location, plus only optional FIND/GO guidance. proof is []. The target must be an animal or Monster, not people; distinguish living hostile plants from ordinary gardening.',
+            // .282 K3 (S14, ENT-377/384): the first board of a new campaign asks for its introductory hunt in every profile
             ...(outdoorBoard?.introduction && !openDifficulty(content, need) ? [outdoorBoard.introduction] : []),
+            ...(outdoorBoard?.introduction && openDifficulty(content, need) && startBoard(s, need) ? ['- Start board: one hunt is an introductory single-foe job (qty 1, level 1, qtype minor, one weak ordinary animal or Monster).'] : []),
             '- Dungeon clearance has one DEFEAT objective with qty null, where naming the exact known Dungeon and level number. proof is []. Include a short explicit danger/risk warning in task; a rank-compatible floor is not automatically safe for a fresh solo adventurer.',
         ] : []),
         `- rank is "${need.rank}"; level is the quest level, an integer from ${lo} to ${hi}; qtype is minor, standard, dangerous or major.`,
@@ -1241,7 +1262,7 @@ function normalizeListing(l) {
 }
 
 /** Read the generator's answer: the listings that pass the hard checks, the rest refused with a reason. */
-export function parseBoard(answer, content, need, s = null) {
+export function parseBoard(answer, content, need, s = null, { intro = false } = {}) {
     const { value, error } = extractJsonObject(answer);
     if (!value) return { listings: null, errors: [error || 'no JSON object'] };
     // .281 Etappe 12 Teil B (board-5.6, D1a; Fachplan D §5.2): the variable slot and its fallback hunt are fields of the
@@ -1310,7 +1331,7 @@ export function parseBoard(answer, content, need, s = null) {
             if (excluded) {
                 const wireListing = {...excluded};
                 delete wireListing.dungeon; // derived above; not a generator field
-                const alone = parseBoard(JSON.stringify({listings:[wireListing]}), content, {...need, minimum:undefined}, s);
+                const alone = parseBoard(JSON.stringify({listings:[wireListing]}), content, {...need, minimum:undefined}, s, { intro: false });
                 if (alone.listings?.length)
                     return { listings:null, refused, errors:['conflicting listings or board composition'] };
             }
@@ -1339,19 +1360,39 @@ export function parseBoard(answer, content, need, s = null) {
             else refused.push({ title: fb?.title || 'fallback_hunt', why: fbWhy, slot: 'fallback_hunt' });
         }
     }
+    // .282 K3 (S14, GPT-282-04; ENT-377, ENT-384): the first board of a new campaign carries a suitable introductory hunt,
+    // also where the answer (its fallback hunt included) has none: the engine makes one from a hunting site of this very
+    // answer and a weak level-1 body plan, through every check of this board (habitat, conflict, board, knowledge). It
+    // takes the place of that site's hunt, or an open hunt place of a short board; no model call. Later boards unchanged.
+    // Only where the caller asks for it (runtime.js generateBoard: after the board's own replacements, the fallback hunt
+    // and the existing bounded repair, never before them)
+    const notes = [];
+    if (intro && s && startBoard(s, need) && profile && !(slot ? [...listings, slot] : listings).some((l) => introHunt(s, content, l))) {
+        // the hunts the board's listings may hold (a fallback hunt in the variable slot is the slot's, not theirs)
+        const quotaHunts = (quota?.hunt ?? profile.hunt) - (slot && !isV2(slot) ? 1 : 0);
+        const made = introSubstitute(s, content, need, { listings, answers: [...board.listings, ...(fallbackAnswer && typeof fallbackAnswer === 'object' ? [fallbackAnswer] : [])], check, ok, quotaHunts });
+        if (made) {
+            if (made.replaces) listings.splice(listings.indexOf(made.replaces), 1, made.listing);
+            else listings.push(made.listing);
+            notes.push(`the engine's introductory hunt of the start board: "${made.listing.title}"${made.replaces ? ` in place of "${made.replaces.title}"` : ''} (S14)`);
+        } else notes.push('the start board has no introductory hunt: no hunting site of this answer carries a weak level-1 individual under the board\'s checks (S14 limit)');
+    }
     const all = slot ? [...listings, slot] : listings;
     if (profile && all.length === need.missing
         && need.missing + (need.have || []).length === (content.rules.guild.board?.size ?? 5)) {
         const retained = retainedListings(s, need);
         const error = boardQuotaError(s, content, need, quota, [...retained, ...all]);
-        if (error) return { listings: null, refused, errors: [error] };
+        if (error) return { listings: null, refused, errors: [error], notes };
     }
-    return { listings: all, refused, errors: [] };
+    return { listings: all, refused, errors: [], notes };
 }
 
 function boardQuotaError(s, content, need, profile, all) {
     const count = kind => all.filter(l => boardFamily(s, content, l) === kind).length;
     if (['hunt', 'delivery', 'dungeon'].some(kind => count(kind) !== profile[kind]) || count('variable') !== (profile.variable || 0)) return `board requires ${profile.hunt} hunts, ${profile.delivery} deliveries and ${profile.dungeon} suitable Dungeon clearance${profile.variable ? ' and the variable contract' : ''}; include existing notices`;
+    // .282 K3 (S14, ENT-377): in the open profile only the first board of a new campaign needs its introductory hunt
+    // (the engine's own introductory hunt guarantees it, parseBoard introSubstitute; a board without one is no reason for a
+    // second call: in the open profile its absence is a diagnosed limit, never a refused board)
     if (openDifficulty(content, need)) return null;
     if (need.rank === 'Novice' && !all.some(l => introHunt(s, content, l))) return 'Novice board needs an introductory single-foe hunt (qty 1, level 1, qtype minor)';
     if (progressive(content, need) && content.rules.guild.outdoor_boards[need.rank].legacy_required_levels.some(([lo, hi]) =>
@@ -1365,14 +1406,17 @@ function strictBoardObject(answer) {
 }
 
 /** On the first draft only, retry the full validator locally for one independently known body plan. */
-export function parseInitialBoard(answer, content, need, s) {
+export function parseInitialBoard(answer, content, need, s, opts = {}) {
+    // .282 K3 (S14): the engine's introductory hunt only on the board this first draft finally is (after its own body-plan
+    // correction below), never in place of that correction
+    const final = (text, parsed) => opts.intro ? parseBoard(text, content, need, s, opts) : parsed;
     const parsed = parseBoard(answer, content, need, s);
     if (parsed.refused?.length !== 1 || parsed.refused[0].why !== ANCHOR_CONFLICT ||
-        parsed.listings?.length !== need.missing - 1 || parsed.errors.length) return parsed;
+        parsed.listings?.length !== need.missing - 1 || parsed.errors.length) return final(answer, parsed);
     const board = strictBoardObject(answer);
-    if (!Array.isArray(board?.listings) || board.listings.length !== need.missing) return parsed;
+    if (!Array.isArray(board?.listings) || board.listings.length !== need.missing) return final(answer, parsed);
     const slots = board.listings.filter(l => l.title === parsed.refused[0].title);
-    if (slots.length !== 1) return parsed;
+    if (slots.length !== 1) return final(answer, parsed);
     const listing = slots[0];
     const target = listing.objectives.find(o => o.verb === 'DEFEAT');
     // A body plan must be named by both head nouns. "Pike" in "pike-heron" cannot make a bird aquatic.
@@ -1380,13 +1424,13 @@ export function parseInitialBoard(answer, content, need, s) {
     const heads = kindHeads({what:listing.habitat.species});
     const targetHeads = kindHeads({what:target.what});
     const proof = matches.find(([alias]) => heads.includes(alias) && targetHeads.includes(alias));
-    if (!proof) return parsed;
+    if (!proof) return final(answer, parsed);
     const anchor = proof[1];
     const evidence = [...matches, ...speciesMatches(content, target.what), ...speciesMatches(content, target.unit)];
-    if (evidence.some(([, id]) => id !== anchor) || habitatPlace(s, need, target.where).some(p => p.population)) return parsed;
+    if (evidence.some(([, id]) => id !== anchor) || habitatPlace(s, need, target.where).some(p => p.population)) return final(answer, parsed);
     listing.habitat.anchor = anchor;
     const checked = parseBoard(JSON.stringify(board), content, need, s);
-    return checked.listings?.length === need.missing && !checked.refused.length ? checked : parsed;
+    return checked.listings?.length === need.missing && !checked.refused.length ? final(JSON.stringify(board), checked) : final(answer, parsed);
 }
 
 // Restrict the smaller second request to an independently invalid introductory habitat.
@@ -1404,7 +1448,7 @@ export function boardSlotRepair(answer, parsed, s, content, need) {
     const profile = boardProfile(s, content, need);
     if (!profile || activeHuntConflict(s, content, l, need.branch) ||
         huntConflict(s, content, l, parsed.listings, need.branch) || boardQuotaError(s, content, need, profile, original)) return null;
-    const isolated = parseBoard(JSON.stringify({listings:[l]}), content, need, s);
+    const isolated = parseBoard(JSON.stringify({listings:[l]}), content, need, s, { intro: false });
     if (isolated.refused?.[0]?.why !== why) return null;
     const retained = original.flatMap((item, i) => i === index ? [] : [{
         slot:i + 1, title:item.title, level:item.level, target:item.objectives.find(o => o.verb === 'DEFEAT'),
@@ -1412,17 +1456,70 @@ export function boardSlotRepair(answer, parsed, s, content, need) {
     return { original, slot:index + 1, title, why, retained, guidance:boardRepairGuidance(answer, content, need, true, parsed.refused) };
 }
 
+/** .282 K3 (S14, ENT-377): the first board of a new campaign: no board was ever filed (a later board stays as it is). */
+export function startBoard(s, need) {
+    return !!s && need?.rank === 'Novice' && !!need.c && !Object.keys(s.guild?.boards || {}).length;
+}
+/**
+ * .282 K3 (GPT-282-04, ENT-384): the engine's introductory hunt of a start board whose answer has none: one weak level-1
+ * individual of an intro body plan (content: HP <= 35, ATK <= 10), at a hunting site of this answer's own hunts (its
+ * place, a population there binding: only its own body plan, only at level 1), at the low end of the Guild's payout guide.
+ * Every check of the board applies (check: habitat, conflicts with the other notices and his active hunts). In place of
+ * that site's hunt; where the board is short of its hunts, beside them. null when none passes (the board then stays
+ * refused by its quota, never filled with a contract that breaks a rule).
+ */
+function introSubstitute(s, content, need, { listings, answers, check, ok, quotaHunts }) {
+    const guide = content.rules.guild.board?.payout_guide_cp?.[need.rank]?.[0] ?? 30;
+    // the body plans of the content's weak level-1 individuals (rats and bones last: not the standard low-rank answer)
+    const plans = introAnchors(content).map((id) => ({ id, species: String(content.anchors.get(id)?.name || id).split('/')[0].trim().toLowerCase() }))
+        .sort((a, b) => (['rat', 'skeleton'].includes(a.id) ? 1 : 0) - (['rat', 'skeleton'].includes(b.id) ? 1 : 0));
+    const hunts = listings.filter((l) => boardFamily(s, content, l) === 'hunt');
+    const room = hunts.length < quotaHunts;
+    const seen = new Set();
+    // where the board has room, a site of this answer no notice of the board takes first; otherwise the board's own hunts
+    const free = answers.filter((l) => l && Array.isArray(l.objectives) && !listings.includes(l));
+    const siteOf = (l, mode) => ({ l: listings.includes(l) ? l : null, where: l.objectives.find((o) => o?.verb === 'DEFEAT')?.where, client: l.client, own: l.habitat?.anchor, mode });
+    // replacing: the hunt of an intro kind first (the single wolf of a wolf pack's site), then the lowest level
+    const intros = new Set(plans.map((x) => x.id));
+    const order = [...hunts].sort((a, b) => (intros.has(b.habitat?.anchor) ? 1 : 0) - (intros.has(a.habitat?.anchor) ? 1 : 0) || a.level - b.level);
+    const sites = [...(room ? free.map((l) => siteOf(l, 'add')) : []), ...(room ? hunts.map((l) => siteOf(l, 'add')) : []), ...order.map((l) => siteOf(l, 'replace'))]
+        .filter((x) => typeof x.where === 'string' && x.where.trim() && !seen.has(`${x.mode}:${normText(x.where)}`) && seen.add(`${x.mode}:${normText(x.where)}`));
+    for (const site of sites) {
+        const replaces = site.mode === 'replace' ? site.l : null;
+        if (site.mode === 'replace' && !replaces) continue;
+        const known = habitatPlace(s, need, site.where)[0]?.population;
+        // the site's own kind first, where it is one of them
+        for (const plan of [...plans.filter((x) => x.id === site.own), ...plans.filter((x) => x.id !== site.own)]) {
+            if (known && (known.anchor !== plan.id || known.levels[0] !== 1 || known.levels[1] !== 1)) continue;
+            const species = known?.species || plan.species;
+            const l = { title: `Cull one ${species} at ${site.where}`, client: String(site.client || 'the Guild').slice(0, 80), rank: need.rank, level: 1, qtype: 'minor', payout_cp: guide,
+                task: `Cull one ${species} at ${site.where}.`, desired_end_state: `The ${species} at ${site.where} is defeated.`,
+                objectives: [{ verb: 'DEFEAT', what: species, qty: 1, unit: null, where: site.where }], proof: [], habitat: { species, anchor: plan.id, min_level: 1, max_level: 1, life_stage: null } };
+            normalizeListing(l);
+            if (validate({ listings: [l] }, listingSchema(content)).length) continue;
+            for (const o of l.objectives) if (o.delivery === null) delete o.delivery;
+            // checked against the board without the hunt it replaces
+            const at = replaces ? ok.indexOf(replaces) : -1;
+            if (at >= 0) ok.splice(at, 1);
+            const why = check(l).why;
+            if (at >= 0) ok.splice(at, 0, replaces);
+            if (!why && introHunt(s, content, l)) return { listing: l, replaces };
+        }
+    }
+    return null;
+}
+
 function introHunt(s, content, l) {
     return l?.level === 1 && l.qtype === 'minor' && Array.isArray(l.objectives) &&
         l.objectives.some(o => o?.verb === 'DEFEAT' && o.qty === 1) && boardFamily(s, content, l) === 'hunt';
 }
 
-export function parseBoardSlot(answer, repair, content, need, s) {
+export function parseBoardSlot(answer, repair, content, need, s, opts = {}) {
     const value = strictBoardObject(answer);
     if (value?.slot !== repair.slot || Object.keys(value).length !== 2 || !value.listing)
         return { listings:null, errors:['wrong replacement envelope or slot'] };
     const all = repair.original.with(repair.slot - 1, value.listing);
-    return parseBoard(JSON.stringify({listings:all}), content, need, s);
+    return parseBoard(JSON.stringify({listings:all}), content, need, s, opts);
 }
 
 const CULL_VERB = /^\s*(?:cull|thin)(?:\s+out)?\b/i;

@@ -26,3 +26,46 @@
 **Schutzfälle.** Betroffene Dateien (102 Testdateien mit Gilde, Räumung, Partyarbeit, Lernen, Level, Prüfer) grün bis auf die Replay-Fingerabdrücke (neue Felder `need`/`goal`; Einordnung in der Abschlussabnahme).
 
 **Grenzen.** Historische Records ohne `need`/`goal` werden wie bisher gelesen. Kein Vollscan je Zug, kein F12-Vorgriff.
+
+---
+
+## K2 – Besitzautorität und Gegenstandsidentität (E2-A)
+
+**Ausgangsursache.** Ein autorisierter TAKE wurde an drei Stellen verschieden gelesen: bedingtes USE (Fallback-Objekt ohne Halter-/Mengenprüfung, bei einem einzigen genommenen Ding ohne Namensbezug), `objectNew` (GR1-Lockerung `handedOn`: fehlender `object.move` genügte als Beleg eines zweiten Stücks; freie Behälterworte trennten Stücke; Meldungen derselben Antwort zählten nie als bekanntes Stück) und `bindReported` (irgendein TAKE der Antwort setzte die Ankersache in seine Hand, auch aus einer verschlossenen Truhe und unter fremdem Namen).
+
+**Änderungen (`v4/world.js`).**
+- Ein Leser `takeStepsFor(...namen)`: die TAKE-Schritte dieser Antwort, deren eigene Worte das Ding meinen. Kein neues Event, kein zweiter Resolver.
+- Bedingtes USE: Auswahl nach den Worten des eigenen TAKE-Schritts auch bei nur einem genommenen Ding; vor dem Verbrauch Halter `pc` und ausreichende Menge, sonst „NOT USED … no longer his“.
+- `objectNew` (E2-A): weiteres gleichnamiges Stück bei derselben Person bzw. am selben Fleck nur mit eigener Evidenz – anderer Halter, echtes Merkmal des Ortes (`featureKey`: Behälter/Weg als Feature) oder ein Auftrag, an den das bekannte nicht gebunden ist. Fehlender Move, andere Behälterworte oder eine höhere gemeldete Menge allein belegen kein neues Stück; eine zweite Meldung in derselben Antwort ist dasselbe Stück. TAKE-Pfad: gegen ein Stück in fremder Hand genügt eine genannte Ortsquelle, gegen ein Stück des Ortes nur ein anderes Feature.
+- `bindReported` (P1 C.4): nur der TAKE-Schritt, der die Ankersache meint, nimmt sie; ohne ihn gefunden, nicht genommen. Eine geschlossene Truhe verweigert Fund und Bindung (und den Fallback dieses TAKE). Eine Meldung eines anders benannten Dings unter dem Anker bindet nicht.
+- Geschenke: eine NPC-Übergabe (`object.new` beim Geber + `object.move`) bleibt neben einem unabhängigen TAKE möglich und gilt nie als dessen Erwerb oder USE-Ermächtigung.
+
+**Befunde erledigt:** GPT-281-E5-01/02, E9-03 (C.2), E12-01 (TAKE-Teil, P1), §9 Nr. 26/27 (E2-A); Claude-GR1 OBJEKT_ZWEITES_STUECK-Belegform (Rest). S5 erhalten (Leichen-TAKE unverändert).
+
+**Rot/Grün.** `tests/v4/r282_k2.test.js` (3 Tests): auf `8d49ec3a` 3/3 rot, jetzt grün (enthält Regenerate-Probe ohne Respawn).
+
+**Angepasste Tests (E2-A, begründet).** `r281_resolution` OBJEKTIDENTITAET_STAPEL (6): „shelf“/„saddlebag“ als freie Worte begründen kein zweites Stück mehr, ein Feature schon; `r281_gr1_context` OBJEKT_ZWEITES_STUECK (1): Hobs zweites gleichnamiges Messer ohne eigene Evidenz wird wieder abgelehnt (anders benanntes Stück bleibt möglich); `continuity210_objects` (Hämmer: Truhe als Feature); `patch_run14_world` (zweimal derselbe Name beim Geber = ein Stück, dessen Übergabe gebucht wird).
+
+**Grenzen.** Ein beschreibend gemeldetes zweites gleichnamiges Stück ohne eigene Quelle bleibt konservativ abgelehnt (Korrekturzeile nennt den Weg); E2-B (typisiertes Herkunftsfeld) ist nicht beauftragt. Der in C.2 genannte Fall „entfernter bekannter Gegenstand neu erzeugt“ ist nicht reproduziert (BP).
+
+---
+
+## K3 – Questanker, Zielerfüllung, Partyarbeit, Abrechnung und Startbrett
+
+**Ausgangsursache.** Verfügbarkeit, Identität und Zeitpunkt wurden jeweils an einem anderen Ort als der Buchung geprüft.
+
+**Änderungen.**
+- `contract_terms.js recoverableWhy` (ein Leser für Aushang und Annahme); `guild.js acceptContract`: Ist die Sache eines gelisteten Vertrags v2 inzwischen bei der Gilde oder endgültig fort, keine Annahme; der Aushang wird über `listingsGone` (withdrawn) zurückgezogen. Verkaufte/liegende Sache bleibt annehmbar.
+- `anchors.js sameAnchorThing/anchorAt`: explizite Identität vor Name+Art+Ort – Weltanker und Vertragsanker sowie abweichende Beschreibungen verschmelzen nicht (Fehler bzw. Brettablehnung → Ersatzjagd).
+- `world.js`: Partyarbeit eines REACH gehört den Mitgliedern, die bei der Zielbewegung mit ihm kamen (Schnappschuss je `scene.moved` bis zur nächsten Bewegung oder Partyänderung), nicht der Gruppe bei späterer Auswertung.
+- `world.js` Hallenankunft: Vertrag v2 nach `contractSettlement` (gewählte oder einzig verbliebene Teilstufe) am autorisierten Ankunftszeitpunkt; danach in der Halle Gezeigte hören den Bericht noch (`reportEvents`, ohne Dopplung).
+- `guild.js slipMarks`: Siegel eines aktiven Vertrags v2 folgt dem aktuellen Zustand (READY → nach Verkauf die noch erreichte Teilstufe bzw. „OPEN AGAIN“); frühere Marken bleiben Historie.
+- S14/GPT-282-04 (`guild.js startBoard/introSubstitute`, `runtime.js generateBoard`): Erstes Brett einer neuen Kampagne trägt eine Einstiegsjagd. Prompt des Startbretts nennt sie in einer Zeile (`board-5.7`). Fehlt sie in einer gültigen Antwort, setzt die Engine eine aus derselben Antwort (Jagdort + schwacher Level-1-Bauplan, Auszahlung am unteren Leitwert) über alle Brettprüfungen ein: in freien Platz, sonst anstelle einer Jagd (bevorzugt gleiche Art am gleichen Ort). Ungültige Antworten behalten zuerst die bestehende Reparatur; danach Einsatz ohne weiteren Aufruf. Spätere Bretter unverändert; im offenen Profil keine Brettablehnung wegen fehlender Einstiegsjagd (kein Zusatzaufruf).
+
+**Befunde erledigt:** GPT-281-E12-01 (Ankerteil), E12-02, E12-03, E12-04, E12-06 (C.5), E12-07; S14 mit GPT-282-04.
+
+**Rot/Grün.** `tests/v4/r282_k3.test.js` (6 Tests): auf `8d49ec3a` 6/6 rot, jetzt grün.
+
+**Angepasste Tests (S14, begründet).** `fix159_board` (Doppelfehler: jetzt Brett mit Engine-Einstiegsjagd statt keinem Brett), `user08_entry_board` (Wolfsrudel am Fährweg → einzelner Wolf; Problemfälle 4/5 Aushänge), `user09_10_daily` (5 statt 4 Aushänge), Versionsprüfungen `board-5.7` (`r281_contract_v2`, `r281_campaign`, `patch841`); `r281_hint_slot` „2F switch“: gemessene Interpreterzeit wie im Replay ignoriert (Flake).
+
+**Grenzen.** Findet sich in der Antwort kein Jagdort, an dem ein schwaches Level-1-Individuum alle Prüfungen besteht (etwa nur fest besiedelte Orte anderer Art), bleibt das Brett ohne Einstiegsjagd; das wird als Notiz (`notes`, „S14 limit“) ausgewiesen, nicht als Erfüllung ausgegeben. Bericht bei Abrechnung erreicht Personen, die bis zum Ende der Antwort in der Halle gezeigt werden; nach Verlassen der Halle nicht mehr.

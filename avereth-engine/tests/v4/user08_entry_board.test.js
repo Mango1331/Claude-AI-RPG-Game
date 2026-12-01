@@ -136,11 +136,22 @@ test('User08 first board answer books the original five contracts and ten events
     // publication, unknown to him until a confirmed reading or a legitimate report (guild.js bookBoard, known.js
     // boardPlaceEvents); the original .205 booking made it "reported" at once. Everything else of it is the original's
     const r1 = (e) => (e.t === 'place.created' && e.d.place.by === 'guild' && e.d.place.known === 'reported' ? { ...e, d: { ...e.d, place: { ...e.d.place, known: 'unknown' } } } : e);
+    // .282 K3 (S14, ENT-377/384): the first board of the campaign carries an introductory hunt. The original answer had
+    // none: the engine's single wolf at the ferry road takes the place of the wolf pack there (its own kind, its own site);
+    // every other event and contract is the original's
+    const PACK = 'quest.cull_the_ferry_road_wolf_pack', FERRY = 'realm.valedorn_crown.the_south_ferry_road_and_its_verges';
     const expected = boardEvents(original).map(r1).map((e) => (e.t === 'quest.created' ? { ...e, d: { ...e.d, quest: w3a(e.d.quest) } } : e));
     assert.equal(expected.filter((e) => e.t === 'quest.created' && e.d.quest.clear).length, 1, 'one clearance on the board');
-    assert.deepEqual(boardEvents(replay.chat), expected);
+    const now = boardEvents(replay.chat);
+    const other = (e) => !(e.t === 'quest.created' && /wolf/.test(e.d.quest.id)) && !(e.t === 'place.created' && e.d.place.id === FERRY) && e.t !== 'board.refreshed';
+    assert.deepEqual(now.filter(other), expected.filter(other));
+    const intro = now.find((e) => e.t === 'quest.created' && e.d.quest.level === 1).d.quest;
+    assert.deepEqual([intro.qtype, intro.objectives[0].what, intro.objectives[0].qty, intro.objectives[0].where, intro.payout_cp], ['minor', 'wolf', 1, 'the south ferry road and its verges', 30]);
+    assert.ok(!now.some((e) => e.t === 'quest.created' && e.d.quest.id === PACK));
+    assert.deepEqual(now.find((e) => e.t === 'place.created' && e.d.place.id === FERRY).d.place.population, { species: 'wolf', anchor: 'wolf', levels: [1, 1] });
     assert.equal(Object.keys(folded(replay.chat).quests).length, 5);
-    assert.deepEqual(folded(replay.chat).quests, Object.fromEntries(Object.entries(folded(original).quests).map(([id, q]) => [id, w3a(q)])));
+    const quests = folded(replay.chat).quests;
+    for (const [id, q] of Object.entries(folded(original).quests)) if (id !== PACK) assert.deepEqual(quests[id], w3a(q), id);
 });
 
 test('an ambiguous species is never auto-corrected; publish only independently valid notices', async () => {
@@ -182,7 +193,11 @@ test('an ambiguous species is never auto-corrected; publish only independently v
         const result = await generateBoard(async () => ++attempts === 1 ? JSON.stringify({listings}) : 'invalid', s, content, need);
         const ambiguousBoard = problem === 'duplicate title';
         assert.equal(attempts, ambiguousBoard || problem === 'second fault' ? 2 : 1, problem);
-        const expected = ambiguousBoard || problem === 'second fault' ? 0 : 4;
+        // .282 K3 (S14, ENT-377/384): the first board takes the engine's introductory hunt into its open place (until
+        // .281 four notices)
+        // (a second fault leaves three notices and the engine's hunt a fourth; where every site of the answer is taken by its
+        // notice, the engine's hunt takes the place of the one of an introductory kind)
+        const expected = ambiguousBoard ? 0 : ['second fault', 'population', 'quota'].includes(problem) ? 4 : 5;
         assert.equal(result.listings.length, expected, problem);
         assert.ok(result.listings.every(l => l.title !== hunt.title),problem);
     }

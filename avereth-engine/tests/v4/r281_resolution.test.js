@@ -161,14 +161,19 @@ test('OBJEKTIDENTITAET_STAPEL (U5, Fachplan F §3.4 2., ENT-333): a second thing
     g = await world([['npc.wren', 'Wren', { present: true }]], [['obj.satchel', 'leather satchel', 'npc.wren']]);
     await turn(g, 'Wren hands him her leather satchel.', [OBJ('leather satchel', 'npc.wren'), { seq: 2, type: 'object.move', object: { new: 'leather satchel' }, qty: null, to: 'pc' }], { text: '*I thank Wren.*' });
     assert.deepEqual(named(g.state(), 'leather satchel').map((o) => [o.id, o.holder.entity]), [['obj.satchel', 'pc']]);
-    // (6) a second lantern from another source (the shelf) is another piece; so is a spare satchel Wren takes from her
-    // saddlebag (a named source sets it apart from what she holds, as for his TAKE)
+    // (6) .282 K2 (E2-A, ENT-379): another piece needs its own real source. Other container words alone are none (until
+    // .281 "the shelf" made a second lantern, and "her saddlebag" a second satchel at Wren); a real container of the place
+    // (a feature) sets one apart
     g = await world([], [['obj.lantern', 'lantern', 'here']]);
     r = await turn(g, 'A second lantern stands on the shelf.', [OBJ('lantern', 'here', { in: 'shelf' })], { text: '*I look around.*' });
+    assert.deepEqual([r.refused, named(g.state(), 'lantern').length], [['object.new:object_identity'], 1]);
+    g = await world([], [['obj.lantern', 'lantern', 'here']]);
+    inject(g, [{ t: 'feature.set', d: { feature: { id: 'feat.cabinet', name: 'iron wall cabinet', at: g.state().scene.at, kind: 'obstacle', status: 'cleared', hidden: false } } }]);
+    r = await turn(g, 'A second lantern stands in the iron wall cabinet.', [OBJ('lantern', 'here', { in: 'iron wall cabinet' })], { text: '*I look around.*' });
     assert.deepEqual([r.refused, named(g.state(), 'lantern').length], [[], 2]);
     g = await world([['npc.wren', 'Wren', { present: true }]], [['obj.satchel', 'leather satchel', 'npc.wren']]);
     await turn(g, 'Wren pulls a spare leather satchel from her saddlebag and hands it to him.', [OBJ('leather satchel', 'npc.wren', { in: 'saddlebag' }), { seq: 2, type: 'object.move', object: { new: 'leather satchel' }, qty: null, to: 'pc' }], { text: '*I thank Wren.*' });
-    assert.deepEqual(named(g.state(), 'leather satchel').map((o) => o.holder.entity).sort(), ['npc.wren', 'pc']);
+    assert.deepEqual(named(g.state(), 'leather satchel').map((o) => o.holder.entity).sort(), ['pc'], 'her satchel is the one she hands on, no copy');
     // (7) his own key reported again as new under a TAKE of something else stays one key
     g = await world([], [['obj.key', 'room key', 'pc']]);
     r = await turn(g, 'Alaric takes the apple; his room key jingles.', [OBJ('room key', 'pc')], { text: '*I take the apple.*', commands: [TAKE('apple')], ...took });

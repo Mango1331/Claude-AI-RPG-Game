@@ -139,7 +139,7 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         // ---- 2. the board (board-5.6, the switch at its default): one generator call, the contract v2 from the same answer
         await only(g, ['plan', 'board'], () => say(g, 'I read the Guild board.', { type: 'board.read', rank: null }));
         await answer(g, 'The board hangs by the desk; Maren pins a fresh notice.');
-        assert.equal(BOARD_VERSION, 'board-5.6');
+        assert.equal(BOARD_VERSION, 'board-5.7'); // .282 K3 (S14)
         assert.match(g.seen.board[0].content, /THE VARIABLE CONTRACT \("variable"\)/, 'the variable profile: boardVariable is on by default');
         let s = g.state();
         const listed = Object.values(s.quests).filter((q) => q.kind === 'guild_contract' && q.status === 'listed');

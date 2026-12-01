@@ -26,9 +26,13 @@ for (const [i,pair] of f.attempts.entries()) test(`159 original board ${i+1}: gr
     JSON.stringify({slot:idx+1,listing:fixed[idx]}) : pair[1],s,content,need);
  assert.equal(result.calls.length,2);
  assert.equal(result.listings.length,5);
+ // .282 K3 (S14, GPT-282-04): the start board whose answers stay invalid after the bounded repair takes the engine's
+ // introductory hunt (no further call); until .281 it failed and no board went up
  const failed=await generateBoard(async()=>pair[1],s,content,need);
  assert.equal(failed.calls.length,2);
- assert.deepEqual(failed.listings,[]);
+ assert.equal(failed.listings.length,5);
+ assert.match(failed.notes[0],/the engine's introductory hunt of the start board/);
+ assert.equal(failed.listings.filter(l=>l.level===1&&l.qtype==='minor'&&l.objectives[0].qty===1).length,1);
 });
 function failed(){const s=before();return playerTurnV4(s,content,'I read the board',{c:true,commands:[{seq:1,type:'board.read',rank:null,quote:'I read the board'}],board:{...need,listings:[],failed:'invalid intro'}});}
 test('159 original post_schedule is refused after technical failure; unrelated Guild facts survive',()=>{

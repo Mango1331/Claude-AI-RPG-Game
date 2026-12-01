@@ -158,6 +158,8 @@ test('separately sourced hammers are not prebound to a namesake on a person or t
             const existing = start.objects[satchel];
             existing.name = 'hammer';
             existing.holder = oldHolder;
+            // .282 K2 (E2-A, ENT-379): the chest is a real container of the place (other words alone set no piece apart)
+            start.features = {...start.features, 'feat.open_chest':{id:'feat.open_chest',name:'open chest',at:start.scene.at,kind:'obstacle',status:'cleared',hidden:false}};
             const create = {seq:1,type:'object.new',name:'hammer',kind:'item',qty:1,in:'open chest',holder:sourceFirst?'here':'pc'};
             const deltas = [create];
             if (sourceFirst) deltas.push({seq:2,type:'object.move',object:{new:'hammer'},to:'pc',qty:1});

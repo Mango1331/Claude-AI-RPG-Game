@@ -15,7 +15,7 @@
 import { normText, slug } from '../util.js';
 import { lineage, realmOf, hallOfSettlement } from './domain.js';
 import { questXp } from '../progression.js';
-import { SITE, findAnchor, questAnchorId, establishAnchorEvents, goneForGood } from './anchors.js';
+import { SITE, findAnchor, anchorAt, questAnchorId, establishAnchorEvents, goneForGood } from './anchors.js';
 import { placeLabel } from './place_book.js';
 import { trueDungeonOf } from './dungeon.js';
 import { O, S, I, E, A, N, validate } from './schema.js';
@@ -122,6 +122,19 @@ function dangerSpan(s, place) {
  * the span is set to its nearest bound and noted; a dangerous type without an established danger is standard).
  * Returns {why} or {why: null, plan} (plan: the resolved sites, level, qtype and audit notes bookTerms books with).
  */
+/**
+ * .281 Gegenreview 2 / .282 K3 (GPT-281-E12-02): a thing the Guild already took at a turn-in, or one gone for good, cannot
+ * be recovered again: the one reader for a notice (variableListingWhy) and for taking a listed contract (guild.js
+ * acceptContract). A thing sold or lying somewhere can still be recovered. Returns why not, or null.
+ */
+export function recoverableWhy(s, anchor, name = anchor?.spec?.name) {
+    const ref = anchor?.bound?.self?.ref;
+    if (!ref) return null;
+    const thing = s.objects?.[ref];
+    if (thing && thing.holder?.consumed !== 'guild' && !goneForGood(thing)) return null;
+    return `${name} ${thing?.holder?.consumed === 'guild' ? 'was handed to the Guild already' : 'is gone for good'}: it cannot be recovered again`;
+}
+
 export function variableListingWhy(s, content, need, v, profile = null) {
     const errors = validate(v, variableSchema(content));
     if (errors.length) return { why: `variable: ${errors.slice(0, 3).join('; ')}` };
@@ -162,15 +175,17 @@ export function variableListingWhy(s, content, need, v, profile = null) {
         if (!Array.isArray(a.scope) || a.scope.length !== 1 || byKey.get(a.scope[0])?.kind !== SITE) return { why: `anchor ${a.key}: scope names the one site of the notice whose area it may be found in` };
         // an existing anchor of the same thing at that place is that anchor (N2), and one active contract per thing (§9.1)
         const at = sites[a.scope[0]].place;
-        const same = at ? findAnchor(s, { kind: 'object', place: at, name: a.name }) : null;
+        // .282 K3 (GPT-281-E12-03): an explicit identity goes before the name: another thing of the name there (a thing of
+        // the world, or another description) is no reference of this notice (the slot takes its fallback hunt)
+        const found = at ? anchorAt(s, { kind: 'object', place: at, name: a.name, spec: { owner: { kind: 'quest' }, desc: a.desc } }) : {};
+        if (found.conflict) return { why: `${a.name} at that place is another thing already (${found.conflict.id})` };
+        const same = found.same || null;
         if (same && activeKeyHolder(s, `object:${same.id}`)) return { why: `${a.name} is the thing of an active contract of his already` };
         // .281 Gegenreview 2 (Fachplan D §8.4, §5.3 2./3.; ENT-174 GPT-FG-02, ENT-117): a new notice of the same thing refers
         // to its anchor and its one identity; a thing the Guild already took at a turn-in, or one gone for good, cannot be
         // recovered again: no valid offer (the slot takes its fallback hunt), never a contract that cannot be met
-        const ref = same?.bound?.self?.ref;
-        const thing = ref ? s.objects?.[ref] : null;
-        if (ref && (!thing || thing.holder?.consumed === 'guild' || goneForGood(thing)))
-            return { why: `${a.name} ${thing?.holder?.consumed === 'guild' ? 'was handed to the Guild already' : 'is gone for good'}: it cannot be recovered again` };
+        const gone = recoverableWhy(s, same, a.name);
+        if (gone) return { why: gone };
     }
     if (v.partial) {
         const full = new Set(ids);

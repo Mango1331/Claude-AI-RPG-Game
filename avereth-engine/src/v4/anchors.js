@@ -108,6 +108,23 @@ export function findAnchor(s, { kind, place, name = null }) {
     return anchorsOf(s).find((a) => a.kind === kind && a.place === place
         && (kind === SITE || (!!name && normText(a.spec?.name) === normText(name)))) || null;
 }
+/**
+ * .282 K3 (GPT-281-E12-03): whether an anchor of the same kind, place and name is the same thing as this one. An explicit
+ * identity goes before the name: a thing of the world (owner world) and a contract's thing are not merged, nor two things
+ * whose own descriptions differ. Notices of the same matter from contracts (N2, GR2 Nr. 5) stay one identity.
+ */
+export function sameAnchorThing(a, spec) {
+    if (!a || !spec) return false;
+    if ((a.owner?.kind === 'world') !== (spec.owner?.kind === 'world')) return false;
+    const x = normText(a.spec?.desc || ''), y = normText(spec.spec?.desc ?? spec.desc ?? '');
+    return !x || !y || x === y;
+}
+/** The anchor of a notice's thing at a place: the same thing (above), a different thing of the name (conflict), or none. */
+export function anchorAt(s, { kind, place, name, spec }) {
+    const same = findAnchor(s, { kind, place, name });
+    if (!same || kind === SITE) return { same };
+    return sameAnchorThing(same, spec) ? { same } : { conflict: same };
+}
 
 /**
  * Whether a quest's own anchor may be bound now: its contract is his active one, or (.281 Etappe 12 Teil B; Fachplan D
@@ -211,7 +228,9 @@ export function anchorWhy(s, a) {
  */
 export function establishAnchorEvents(s, anchor, { by = 'engine', existing = null } = {}) {
     if (s.anchors?.[anchor?.id]) return { events: [], id: anchor.id, reused: true };
-    const same = anchor?.kind && findAnchor(s, { kind: anchor.kind, place: anchor.place, name: anchor.spec?.name });
+    const at = anchor?.kind ? anchorAt(s, { kind: anchor.kind, place: anchor.place, name: anchor.spec?.name, spec: anchor }) : {};
+    if (at.conflict) return { events: [], id: null, error: `${anchor.spec?.name} at this place is already another thing (${at.conflict.id}): one identity is never merged with another` };
+    const same = at.same;
     if (same) return { events: [], id: same.id, reused: true };
     const record = { ...clone(anchor) };
     delete record.established; delete record.bound; delete record.found;

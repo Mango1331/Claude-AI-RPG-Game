@@ -46,7 +46,7 @@ import {
     progressKey, sameKinds, kindOf, populationAt, validEncounterLevels, realmOf, encounterArea,
 } from './domain.js';
 import { creatureContract } from './population.js';
-import { completeContract, contractReady, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
+import { completeContract, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
 import { latchEvents, isHalt } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { isV2 } from './contract_terms.js';
@@ -345,6 +345,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     let step = { kind: 'engine' };
     // a gate the current delta passed (src/v4/ownership.js): only then may it reach the engine-owned kind behind it
     const grant = (gate) => step.granted?.add(gate);
+    const settledAt = []; // .282 K3: the contracts settled on arriving at a hall in this reply (their report, below)
+    const companyAt = new Map(); // .282 K3: who went with him at each move of this reply (emit below, latch)
+    let companyMove = null;
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
         const checked = OWNERSHIP_ASSERT && step.kind === 'delta';
@@ -364,6 +367,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!boundAtStart.has(e.d.id)) pulseArrivedNpcs.add(e.d.id);
         }
         events.push(e);
+        // .282 K3 (GPT-281-E12-04): who went with him at each move of this reply – the members following and present
+        // after it, as they come in with him, until the next move or the next change of the party (a member leaves, joins,
+        // dies): the work of an objective the move meets is theirs, never of a group that is with him later (latch)
+        if (e.t === 'scene.moved') companyMove = events.length - 1;
+        else if (['party.member', 'entity.status', 'scene.left'].includes(e.t)) companyMove = null;
+        if (companyMove !== null && s.party) companyAt.set(companyMove, following(s).map((m) => m.who));
     };
     const rejected = [];
     const corrections = [];
@@ -491,7 +500,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // .281 Etappe 12 Teil C (D1a; Fachplan D §10.1): a latched objective is work of Alaric and of the members of
             // his party actually with him (following, present, alive), its source its performance key (party_rewards.js)
             const q = s.quests[e.d.id];
-            if (s.party && q?.latched?.[e.d.objective]) recordWork(s, emit, q, e.d.perf, ['pc', ...following(s).map((m) => m.who)]);
+            if (s.party && q?.latched?.[e.d.objective]) recordWork(s, emit, q, e.d.perf, ['pc', ...(companyAt.get(e.d.seq) ?? following(s).map((m) => m.who))]);
         }
         step = prev;
     };
@@ -2648,13 +2657,25 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const others = new Set([...takenByStep].filter(([key]) => key !== own).map(([, id]) => id));
         const ids = takenByStep.has(own) ? [takenByStep.get(own)] : takenNow().filter((id) => !others.has(id));
         const name = (auth.takeNames || {})[own] || k.name;
-        const pick = ids.length === 1 && (ownTakes.length <= 1 || takenByStep.has(own)) ? ids
-            : ids.filter((id) => sameGoods(name, s.objects[id].name) && !ownTakes.some((x) => x !== own && sameGoods(auth.takeNames[x], s.objects[id].name)));
+        // .282 K2 (GPT-281-E5-01/02): the thing his own TAKE step got him, by that step's own words even where it is the only
+        // thing he took (a copper coin is no healing potion), and still his in the units this USE spends: a second USE of
+        // the same fallback object, or of one used up meanwhile, uses nothing
+        const pick = takenByStep.has(own) ? ids
+            : ids.filter((id) => (sameWant(name, s.objects[id].name) || sameWant(s.objects[id].name, name)) && (ids.length === 1 && ownTakes.length <= 1 ? true : sameGoods(name, s.objects[id].name))
+                && !ownTakes.some((x) => x !== own && sameGoods(auth.takeNames[x], s.objects[id].name)));
         if (!ids.length) continue;
         k.done = true;
         if (pick.length !== 1) {
             const line = `NOT USED — ${name}: it is not clear which of the things he took in the last reply his take (step ${own}) got him; nothing was used up, it all stays his.`;
             emit({ t: 'cmd.completed', d: { seq: k.seq, ok: false, reason: 'which taken thing' } });
+            system.push(line); corrections.push(line);
+            continue;
+        }
+        const held = s.objects[pick[0]];
+        const units = Number.isSafeInteger(k.qty) && k.qty >= 1 ? k.qty : 1;
+        if (held?.holder?.entity !== 'pc' || (held.qty ?? 1) < units) {
+            const line = `NOT USED — ${name}: what his take (step ${own}) got him is no longer his to use${held?.holder?.consumed ? ' (it was used up already)' : ''}; nothing more was used up.`;
+            emit({ t: 'cmd.completed', d: { seq: k.seq, ok: false, reason: 'not his any more' } });
             system.push(line); corrections.push(line);
             continue;
         }
@@ -2724,6 +2745,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (r.mode === 'not_delivered' && !corrections.includes(correction)) corrections.push(correction);
     }
 
+    // .282 K3: a contract v2 settled on his arrival at a hall is his report to the counter: whoever the reply shows at that
+    // counter while he is still there hears it too (guild.js reportEvents: what he knows, never twice)
+    step = { kind: 'engine' };
+    for (const x of settledAt) if (s.scene.at === x.hall && s.quests[x.quest]) reportEvents(s, s.quests[x.quest]).forEach(emit);
     latch(); // .281 D1a (GPT-D-01): before the deferred turn-in
     step = { kind: 'conditional' };
     // Deferred READY/proof checks now settled: retry only the player's still-current desk handover.
@@ -3829,7 +3854,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // Prototype C (4.3.0-c.5): a contract taken or a board read at its own hall waits for that hall
                 if (k.guild_candidate || (k.hall && k.hall !== hall)) continue;
                 const q = s.quests[k.quest];
-                if (k.kind === 'turn_in' && q?.status === 'active' && !contractReady(s, content, q, { c: cPath }).ok) continue;
+                // .282 K3 (GPT-281-E12-06/C.5): a contract v2 by the settlement it allows now, at this authorised arrival (a
+                // partial tier he chose, or the only one left), never by full readiness alone; a later deed of this reply does
+                // not settle a hand-over at an earlier arrival (the deferred retry below is for the hall he ends at)
+                if (k.kind === 'turn_in' && q?.status === 'active' && !(isV2(q) ? contractSettlement(s, content, q, { partial: k.partial === true }) : contractReady(s, content, q, { c: cPath })).ok) continue;
                 k.done = true;
                 grant('conditional');
                 if (k.kind === 'accept') {
@@ -3859,7 +3887,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     continue;
                 }
                 const r = q && q.status === 'active' ? completeContract(s, content, q, emit, { step: k.seq, c: cPath, partial: k.partial === true }) : { ok: false, reason: 'the contract is no longer active' };
-                if (r.ok) deskVisits.set(String(k.seq),sceneEpoch);
+                if (r.ok) { deskVisits.set(String(k.seq),sceneEpoch); settledAt.push({ quest: q.id, hall: s.scene.at }); }
                 emit({ t: 'cmd.completed', d: { seq: k.seq, ok: r.ok, reason: r.reason ?? null } });
                 if (!r.ok) system.push(`TURN-IN REFUSED — ${q?.title || k.quest}: ${r.reason}`);
             }
@@ -3876,6 +3904,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         return null;
     }
+
+    /**
+     * .282 K2 (GPT-281-E5-01/02, E12-01/C.4, ENT-379): the one reader of an authorised change of possession in this reply:
+     * the keys of his TAKE steps whose own words mean a thing of one of these names (a shared key word), never "any TAKE".
+     * The conditional USE, the anchor binding and the duplicate check read it; no new event, no second resolver.
+     */
+    function takeStepsFor(...names) {
+        const want = names.filter((x) => typeof x === 'string' && x.trim());
+        return Object.entries(auth.takeNames || {}).filter(([, n]) => want.some((x) => sameWant(n, x) || sameWant(x, n))).map(([k]) => k);
+    }
+    /** .282 K2 (ENT-379): a source that sets one piece apart from another of its name is a real container or way of the place (its feature), never free words. */
+    function featureKey(ref) { return ref ? wayFeature(ref, s.scene.at) || null : null; }
 
     function holderOf(h) {
         const t = String(h ?? '').trim();
@@ -3922,16 +3962,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // event, no halt before it in this reply, one identity. Refused, it stays an ordinary thing of the story and the
         // narrator hears why; a thing of the same name without the field is never the contract's thing
         if (cPath && rulesetOf(s) >= 2 && typeof d.anchor === 'string' && d.anchor.trim() && !settling && bindReported(d, holder)) return;
-        // A named source can distinguish another item from an NPC's or PC's possession.
+        // A real source (featureKey) can distinguish another item from an NPC's or PC's possession.
         // Two articles at the same source still need their own physical receipt.
-        const sourceKey = ref => ref && (wayFeature(ref, s.scene.at) || normText(ref));
         if (holder.entity === 'pc' && cPath && rulesetOf(s) >= 2 && auth.take?.length) {
             // .281 Etappe 9 (F5b, Wirtschaftsreview U5): the thing his TAKE of a new thing by this name took was not his
             // own; what he holds is no source of it (a second room key from the anvil beside his own is another key)
             const takesNew = Object.values(auth.takeNames || {}).some((n) => normText(n) === normText(d.name));
             const sameName = takesNew ? takeSources(s, d.name) : namedLocalObjects(s, d.name);
-            const from = sourceKey(d.in);
-            const separate = from && sameName.every(o => o.holder.entity || sourceKey(o.in || o.in_name) !== from);
+            // .282 K2 (ENT-379): another piece needs its own real source: against a piece in someone's hands, a source of the
+            // place he names (another holder); against a piece of the place, a container or way of the place other than its
+            // own (a feature) – other container words alone are none
+            const from = featureKey(d.in);
+            const separate = sameName.every(o => o.holder.entity ? !!String(d.in ?? '').trim() : !!from && featureKey(o.in || o.in_name) !== from);
             if (sameName.length && !separate) {
                 for (const [key, name] of Object.entries(auth.takeNames || {})) {
                     if (normText(name) === normText(d.name)) refusedDuplicateTake.add(key);
@@ -3965,22 +4007,30 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // (an object.move of {new: name}: Wren hands him her satchel, the one she holds; ENT-358 the actual possession,
         // never a copy); a report that only shows another piece at that person (Hob sets a second skinning knife beside
         // the first) is another piece. Until then the same name at the same person alone refused it
-        const handedOn = (answer.deltas || []).some((x) => x && x !== d && x.type === 'object.move' && typeof x.object?.new === 'string' && normText(x.object.new) === normText(d.name));
-        if (cPath && rulesetOf(s) >= 2 && holder.entity !== 'pc' && (holder.loc ? holder.loc === s.scene.at : s.scene.present.includes(holder.entity) && handedOn)) {
+        // .282 K2 (E2-A, ENT-379; GPT-281-E9-03/C.2): a further piece of the name at the same person or spot needs its own
+        // evidence: another holder, a real container or way of the place (its feature; free container words are stored for
+        // no person and set nothing apart), or a quest the known thing is not bound to. A missing object.move, other words or
+        // a higher reported number alone prove no new stock; a second report of it in this same reply is the first piece.
+        // Until .281 a person's piece needed a hand-over (handedOn) to count as the known one, and a piece of this reply
+        // was never the known one (the lantern "at his belt" twice, the table find twice)
+        if (cPath && rulesetOf(s) >= 2 && holder.entity !== 'pc' && (holder.loc ? holder.loc === s.scene.at : s.scene.present.includes(holder.entity))) {
             const label = normText(d.name);
-            const from = sourceKey(d.in) || null;
-            const known = Object.values(s.objects).filter((o) => state.objects[o.id] && !o.holder?.consumed && normText(o.name) === label
-                && (holder.entity ? o.holder?.entity === holder.entity && !from : o.holder?.loc === holder.loc && (sourceKey(o.in || o.in_name) || null) === from)
+            const from = featureKey(d.in);
+            const known = Object.values(s.objects).filter((o) => !o.holder?.consumed && normText(o.name) === label
+                && (holder.entity ? o.holder?.entity === holder.entity : o.holder?.loc === holder.loc && featureKey(o.in || o.in_name) === from)
                 && (!q || (o.for_quests || []).includes(q.id)));
             if (known.length) {
-                objectsNew.set(label, known.length === 1 && !objectsNew.has(label) ? known[0].id : null); // never last-wins
+                objectsNew.set(label, known.length === 1 && (!objectsNew.has(label) || objectsNew.get(label) === known[0].id) ? known[0].id : null); // never last-wins
                 reject(d, 'object_identity', `${String(d.name).slice(0, 60)} exists here already (${known.map((o) => o.id).join(', ')}); report its actual move by ID, or another piece by its own source (in)`);
                 return;
             }
         }
         // Patch 7: what lies in a container that is still shut (the locked chest) is not in his hands before it opens
         const box = d.in ? wayFeature(d.in, s.scene.at) : null;
-        if (holder.entity === 'pc' && box && s.features[box].status === 'active' && s.features[box].kind === 'obstacle') { reject(d, 'shut_in', `it lies in ${s.features[box].name} (${box}), which is not open yet`); return; }
+        if (holder.entity === 'pc' && box && s.features[box].status === 'active' && s.features[box].kind === 'obstacle') {
+            for (const k of takeStepsFor(d.name)) refusedDuplicateTake.add(k); // .282 K2: and no fallback piece of his TAKE
+            reject(d, 'shut_in', `it lies in ${s.features[box].name} (${box}), which is not open yet`); return;
+        }
         const id = uniqueObjectId(s, tag, d.name);
         if (holder.entity === 'pc' && ((auth.take || []).length || auth.gather)) grant('player.take');
         // .269 (User19 M8): a thing the reply establishes as a tool or instrument, not made to fight or protect
@@ -4019,7 +4069,25 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             reject(d, 'object_identity', `${anchorName(s, a)} was found before (${a.bound.self.ref}); report its actual move by ID`);
             return true;
         }
-        const takes = holder.entity === 'pc' && ((auth.take || []).length || auth.gather);
+        // .282 K2 (GPT-281-E12-01/C.4, P1): the thing he finds is his only by the TAKE step that means it (its own words name
+        // the contract's thing), never by another TAKE of the reply ("a copper coin"); in a container that is still shut it
+        // is neither found in his hands nor bound; the reported thing must be the contract's thing by its name. Without such
+        // a TAKE it is found where he is, not taken (a later TAKE of it, in this reply or another, takes it)
+        const box = d.in ? wayFeature(d.in, s.scene.at) : null;
+        if (box && s.features[box]?.status === 'active' && s.features[box]?.kind === 'obstacle') {
+            const fix = `"${label}" lies in ${s.features[box].name} (${box}), which is not open yet: ${anchorName(s, a)} is neither found nor taken.`;
+            if (!corrections.includes(fix)) corrections.push(fix);
+            for (const k of takeStepsFor(a.spec?.name, d.name)) refusedDuplicateTake.add(k); // no fallback piece of it either
+            reject(d, 'shut_in', `it lies in ${s.features[box].name} (${box}), which is not open yet`);
+            return true;
+        }
+        const named = [a.spec?.name, a.spec?.desc].filter(Boolean).join(' ');
+        if (named && !sameWant(d.name, named) && !sameWant(named, d.name)) {
+            const fix = `"${label}" is not ${anchorName(s, a)} of the contract (another thing by its name): it stays an ordinary thing of the story.`;
+            if (!corrections.includes(fix)) corrections.push(fix);
+            return false;
+        }
+        const takes = holder.entity === 'pc' && takeStepsFor(a.spec?.name, d.name).some((k) => takeStepsFor(a.spec?.name).includes(k));
         const where = holder.entity === 'pc' && !takes ? { loc: s.scene.at } : holder;
         const contract = Object.values(s.quests).find((q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc' && Object.values(q.anchors || {}).includes(id)) || null;
         const r = bindAnchorEvents(s, id, { how: 'object.new', at: s.scene.at, turn: s.turn, seq: events.length, evidence: d.name, halted: haltedNow(), holder: where, contract });

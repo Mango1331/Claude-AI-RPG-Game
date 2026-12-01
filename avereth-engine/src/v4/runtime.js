@@ -45,7 +45,7 @@ import { buildCatalog, extractorCatalog, guardContext } from './catalog.js';
 import { interpreterRequest, parseInterpretation, INTERPRETER_VERSION } from './interpret.js';
 import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION } from './extract.js';
-import { boardRequest, parseBoard, bookBoard, BOARD_VERSION, COUNT_BOARD_PROFILE, VARIABLE_BOARD_PROFILE } from './guild.js';
+import { boardRequest, parseBoard, bookBoard, startBoard, BOARD_VERSION, COUNT_BOARD_PROFILE, VARIABLE_BOARD_PROFILE } from './guild.js';
 import { extractionFailedEvents } from './world.js';
 import { hallOf, settlementOf, membership, boardKey, today, listingsOf, supportedRanks, placeName, approachingHere } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
@@ -794,6 +794,9 @@ export function boardFor(state, content, commands, { c = false, variable = true 
 /** The Board generator with its one retry; listings validated (plan §6.4). A failure books nothing. */
 export async function generateBoard(llm, state, content, need) {
     const req = boardRequest(state, content, need);
+    const start = startBoard(state, need);
+    const valid = (x) => !!x?.listings?.length && !(need.c && x.listings.length < (need.minimum ?? need.missing));
+    const answers = []; // .282 K3: the parses of this start board's refused answers, latest last
     let ms = 0;
     let last = null;
     const calls = [];
@@ -812,14 +815,27 @@ export async function generateBoard(llm, state, content, need) {
             continue;
         }
         const parseFull = attempt === 0 || need.minimum ? parseInitialBoard : parseBoard;
-        const p = repair ? parseBoardSlot(a.content, repair, content, need, state) : parseFull(a.content, content, need, state);
+        const slotRepair = repair;
+        const parse = (opts) => slotRepair ? parseBoardSlot(a.content, slotRepair, content, need, state, opts) : parseFull(a.content, content, need, state, opts);
+        let p = parse();
+        // .282 K3 (S14, GPT-282-04; ENT-377, ENT-384): the first board of a new campaign carries an introductory hunt. An
+        // answer valid without one gets the engine's own at once (guild.js introSubstitute); an answer the board's checks
+        // refuse keeps the existing bounded repair first, and gets it after the last attempt (below). Never a call more
+        if (start && valid(p)) { const q = parse({ intro: true }); if (valid(q)) p = q; }
+        else if (start) answers.push(parse);
         // Prototype C (4.3.0-c.6.1): fewer valid listings than the day's board asks for are no board (repaired once, else
         // failed: yesterday's stays up), never a smaller day
         const n = p.listings?.length;
         const short = need.c && p.listings && n < (need.minimum ?? need.missing) ? [`${n} valid listing${n === 1 ? '' : 's'} of the ${need.missing} asked for${p.refused.length ? `; refused: ${p.refused.map((r) => `"${r.title}" (${r.why})`).join(', ')}` : ''}; write all ${need.missing}`] : null;
-        if (p.listings && p.listings.length && !short) return { ...need, listings: p.listings, refused: p.refused, ms, calls, version: BOARD_VERSION };
+        if (p.listings && p.listings.length && !short) return { ...need, listings: p.listings, refused: p.refused, ...(p.notes?.length ? { notes: p.notes } : {}), ms, calls, version: BOARD_VERSION };
         if (!attempt && !need.minimum) repair = boardSlotRepair(a.content, p, state, content, need);
         last = { answer: a.content, hints: boardRepairGuidance(a.content, content, need, false, p.refused), errors: [...(short || (p.errors.length ? p.errors : ['no valid listing'])), ...(!short ? (p.refused || []).map(r => `${r.title}: ${r.why}`) : [])].slice(0, 12) };
+    }
+    // .282 K3 (S14, GPT-282-04): no answer was valid: the start board takes the engine's introductory hunt into the latest
+    // answer whose other notices stand (the board's checks decide), else it fails as before
+    for (const parse of answers.reverse()) {
+        const p = parse({ intro: true });
+        if (valid(p)) return { ...need, listings: p.listings, refused: p.refused, ...(p.notes?.length ? { notes: p.notes } : {}), ms, calls, version: BOARD_VERSION };
     }
     return { ...need, listings: [], failed: (last?.errors || ['failed']).join('; ').slice(0, 200), ms, calls, version: BOARD_VERSION };
 }

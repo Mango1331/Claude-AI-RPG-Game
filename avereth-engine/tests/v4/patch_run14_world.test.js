@@ -68,8 +68,13 @@ test('Run14: an unknown or forward new-name reference transfers nothing',()=>{
  for(const ds of [[move(1)],[move(1),item(2)]])assert.equal(gifts(call(scene(),ds)).length,0);
 });
 test('Run14: two same-name declarations cannot select the last object by accident',()=>{
- const r=call(scene(),[item(1),item(2),move(3)]);assert.equal(gifts(r).length,0);
- assert.ok(r.rejected.some(x=>x.rule==='object'&&/ambiguous/i.test(x.why)));
+ // .282 K2 (E2-A, ENT-379): the same name reported twice at the same giver in one reply is one piece (until .281 two
+ // pieces, and the move between them was ambiguous); that one piece is handed over, never a second one
+ const r=call(scene(),[item(1),item(2),move(3)]);assert.equal(gifts(r).length,1);
+ assert.equal(Object.values(r.state.objects).filter(o=>o.name==='gift bread').length,1);
+ assert.ok(r.rejected.some(x=>x.rule==='object_identity'));
+ // two different things of a giver stay two; a move by an ambiguous name still selects none
+ const two=call(scene(),[item(1),item(2,'gift bread loaf'),move(3,'gift')]);assert.equal(gifts(two).length,0);
 });
 test('Run14: an ordinary present giver can hand over a new or already known item',()=>{
  let r=call(scene(),[item(1),move(2)]);assert.equal(gifts(r).length,1);

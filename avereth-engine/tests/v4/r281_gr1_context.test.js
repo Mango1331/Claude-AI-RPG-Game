@@ -115,10 +115,16 @@ test('NAMENSWISSEN_AUS_AUFLOESUNG (Kanon §2, ENT-323): person.named of a person
 test('OBJEKT_ZWEITES_STUECK (Auftrag Etappe 9, U5, ENT-333): a second piece of a name at the same person stays possible; the piece the person hands on is hers', async () => {
     const OBJ = (name, holder) => ({ seq: 1, type: 'object.new', name, kind: 'item', qty: 1, unit: null, holder, for_quest: null, in: null, effect: null, equipment: null, teaches: null });
     const knives = (s) => Object.values(s.objects).filter((o) => o.name === 'skinning knife').map((o) => o.holder.entity);
-    // (1) until GR1: Hob sets a second skinning knife beside the first: two knives at Hob (refused as his one knife)
+    // (1) .282 K2 (E2-A, ENT-379, GPT-281-C.2): the same name reported again at the same person is that person's piece
+    // unless it has its own evidence (another holder, a real container of the place, a quest the known one is not bound to);
+    // a missing hand-over alone is none. GR1 had let it stand as a second knife at Hob (until .281); now refused again,
+    // with the correction naming its piece
     let g = await world([['npc.smith', 'Hob', { present: true, role: 'smith' }]], [['obj.hob_knife', 'skinning knife', 'npc.smith']]);
     let r = await turn(g, 'Hob grunted, reached under the counter and set a second skinning knife beside the first one in his hands.', [OBJ('skinning knife', 'npc.smith')], '*I ask Hob whether he has another skinning knife.*');
-    assert.deepEqual([knives(r.s), r.refused], [['npc.smith', 'npc.smith'], []], 'until GR1: one knife, object_identity');
+    assert.deepEqual([knives(r.s), r.refused], [['npc.smith'], ['object.new:object_identity']]);
+    // a piece of another name, or brought by another holder, stays possible
+    r = await turn(g, 'Hob sets a bone-handled skinning knife beside it.', [OBJ('bone-handled skinning knife', 'npc.smith')], '*I look at the knives.*');
+    assert.deepEqual(r.refused, []);
     // protection (r281_resolution OBJEKTIDENTITAET_STAPEL 5): what Wren holds, reported again as new and handed over, is
     // her satchel itself (no copy)
     g = await world([['npc.wren', 'Wren', { present: true }]], [['obj.satchel', 'leather satchel', 'npc.wren']]);

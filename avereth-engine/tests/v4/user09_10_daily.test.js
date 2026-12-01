@@ -32,7 +32,10 @@ test('User10 publishes the first four immediately; the next day rotates unaccept
     assert.deepEqual(await play(chat,11,[u10.boards[13]]),['plan','board']);
     const state=fold(JSON.parse(JSON.stringify(chat)));
     const listed=Object.values(state.quests).filter(q=>q.status==='listed');
-    assert.equal(listed.length,4);
+    // .282 K3 (S14, ENT-377/384): the first board of the campaign takes the engine's introductory hunt into its open place
+    // (until .281 four notices); the generator's four are the original ones
+    assert.equal(listed.length,5);
+    assert.equal(listed.filter(q=>q.level===1&&q.qtype==='minor'&&q.objectives.some(o=>o.verb==='DEFEAT'&&o.qty===1)).length>=1,true);
     assert.ok(listed.every(q=>!q.title.includes('Snappers')));
     assert.equal(boardFor(state,content,read,{c:true}),null);
     const take={seq:1,type:'quest.accept',quest:listed[0].id,quote:'I accept '+listed[0].title};

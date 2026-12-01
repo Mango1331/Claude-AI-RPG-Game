@@ -226,7 +226,9 @@ test('2F switch (settings.hintSlot): off takes out only the optional hint line; 
     assert.equal(outcomeOf(on).auth.hint?.key, `anchor:population:${WOOD}@0.0`, 'this seed and turn: the population is the evidence');
     assert.equal(outcomeOf(off).auth.hint, undefined, 'off: no hint chosen');
     // every event but the outcome's hint is the same: the window and its evidence (diagnosis) included
-    const strip = (events) => events.map((e) => (e.t !== 'outcome.recorded' ? e : { ...e, d: { ...e.d, outcome: { ...e.d.outcome, occasions: undefined, auth: { ...e.d.outcome.auth, hint: undefined, pulse: { ...e.d.outcome.auth.pulse, hint: undefined } } } } }));
+    // (.282: the interpreter's measured time, cmd.interpreted.ms, is a diagnostic the replay ignores too; a run of 1 ms
+    // against 0 ms made this comparison flaky)
+    const strip = (events) => events.map((e) => (e.t === 'cmd.interpreted' ? { ...e, d: { ...e.d, ms: undefined } } : e.t !== 'outcome.recorded' ? e : { ...e, d: { ...e.d, outcome: { ...e.d.outcome, occasions: undefined, auth: { ...e.d.outcome.auth, hint: undefined, pulse: { ...e.d.outcome.auth.pulse, hint: undefined } } } } }));
     assert.deepEqual(JSON.parse(JSON.stringify(strip(b.events))), JSON.parse(JSON.stringify(strip(a.events))));
     assert.deepEqual(rolled(a.events).map((e) => e.d), rolled(b.events).map((e) => e.d));
     // the narrator's block: the booked PULSE fact is mandatory in both; the hint is continuity, only with the switch on

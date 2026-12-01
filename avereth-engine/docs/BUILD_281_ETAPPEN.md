@@ -13,7 +13,7 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 0 | Übernahme, Befundmatrix, F-M0 (offline, Teil) | abgeschlossen | `5f31ed8f` |
 | 1 | Integritätsbasis F0, F4a, T6 | abgeschlossen | `6a0d62f4` |
 | 2 | Reise: eine autoritative Etappe | abgeschlossen | `508e6a3d` |
-| 3 | Dungeon-Lebenszyklus, Räumungsaufträge | abgeschlossen | dieser Commit |
+| 3 | Dungeon-Lebenszyklus, Räumungsaufträge | abgeschlossen | `8ac9d9df` |
 | 4 | Evidenz, Party, Kampfauswahl | offen (nächste) | |
 | 5 | Handel, Besitz, Benutzen | offen | |
 | 6 | Ausrüstungsprofil, E1 | offen | |
@@ -120,7 +120,6 @@ Kurzproben der Analysen (nicht ins Produkt übernommen): Dungeon `p_flucht_reset
 
 **Neue Tests:** keine (keine Produktänderung). **Entscheidungsbedarf:** keiner neu.
 
-
 ---
 
 ## Etappe 1 – Integritätsbasis F0, F4a, T6
@@ -169,7 +168,6 @@ Kurzproben der Analysen (nicht ins Produkt übernommen): Dungeon `p_flucht_reset
 - Historische S1-Doppelorte erscheinen in der Statuszeile (nur Anzeige).
 - T6-Grenze `guild.promoted`.
 - `replay:check` und die volle Suite laufen in Etappe 14.
-
 
 ---
 
@@ -254,7 +252,6 @@ Der Korpus aus Etappe 1 (44 Chats) läuft ohne Verstoß.
 - Die Escort-/Delivery-Bereitschaft liest denselben `travel`-Eintrag. Nur statisch geprüft.
 - Die Torzählung (`entryGroup`) zählt Folgende auch bei Alleingehen (Bestand).
 - Etappe 3: Wegreihenfolge, `go.stop`, `ctx.halt` und `viaStop` auf `leg`.
-
 
 ---
 
@@ -363,118 +360,5 @@ Unverändert: Resetdauer, Kampf, XP, Balance, Inhalte, Vertragsversionen, Narrat
 - Nur statisch aus A: Gang von außerhalb in einen Raum mit offener Begegnung.
 
 **Nachtrag Orchestrator (Etappe 3, zu Etappe 1):** `tests/v4/user09_10_daily.test.js` Test 1 war seit Etappe 1 rot. Ursache ist die S1-Korrektur `guild.js habitatPlace`: Die aufgezeichnete Brettantwort des zweiten User10-Tags nennt „the old quarry track east of Ashbridge“. Das ist der Jagdort des angenommenen Vertrags vom ersten Tag. Bis .280 entstand daraus ein zweiter gleichnamiger Ort mit eigener „grey wolf“-Population und damit eine fünfte, überlappende Wolfsjagd. Jetzt ist es kanongemäß derselbe Ort (E1-B, Kanon §6 keine zweite gezählte Jagd auf dieselbe Population): Die Zeile wird mit Reparaturhinweis abgelehnt, das Brett hat die vier gültigen Angebote seines Minimums, und es gibt nur einen Quarry-Ort. Der Test wurde mit dieser Begründung angepasst und prüft jetzt zusätzlich Ablehnungsgrund und Ortseinmaligkeit; 6/6 grün. `user10_phase208.test.js` (gleiche Fixture) ist grün.
-
-**Nächste offene Etappe:** 4.
-
-**Nächste offene Etappe:** 4.
-
-
----
-
-## Etappe 3 – Dungeon-Lebenszyklus und stabile Räumungsaufträge
-
-**Umfang.** Teile A–C nach Auftrag A Etappe 3 (Dungeonreview §2–§7; ENT-344–350; Kanon §6, §7, D9, R2-04).
-- A: Etageninstanz (B5, R8), Überlebende (B1, V5), Reset-Ablauf (B2, R8).
-- B: Wegreihenfolge (B3, V2), Return Stone (R7), Torzählung beim Alleingehen (offen aus Etappe 2).
-- C: Gutschrift (B4), Räumungsaufträge und Angebotswege (B6, V4), Partyarbeit auf der Instanz.
-
-Unverändert: Resetdauer, Kampf, XP, Balance, Inhalte, Vertragsversionen, Narratorvertrag, Speicherform, Speichervorgänge, Revisionsdienst. Nicht gebaut: zyklusgebundene Sonderverträge. Kein Schalter, keine Save-Migration, keine Wortliste, kein Zusatzzug.
-
-**Etageninstanz (ENT-348).**
-- `run.floors[n].instance` „l<n>c<cycle>“ samt `cycle`, festgelegt durch das bringende Event (established/reset). Die zurückgestellte Ebene behält ihre Instanz.
-- An der Instanz hängen: Stempel `entity.slot`, `dungeon.slot`/`part`/`cleared`, recordWork-Schlüssel, Sonderbelohnung, Gilden-slot-Schlüssel. `roleKey` bleibt getrennt.
-- Altläufe und Altevents liest der Reducer aus dem Zyklus; nichts wird umgeschrieben.
-
-**Überlebende (ENT-346).** `openEncountersAt`/`standsAt`: Eine offene Begegnung bleibt an ihrem tatsächlichen Ort (auch ein wandernder Minion). DUNGEON AHEAD und der Extractor-Katalog nennen ihr Roster. Annahme nach Art vor `dungeon_foe`. Keine Neuerzeugung, keine XP, kein Loot.
-
-**Reset-Ablauf (ENT-347).**
-- `expiryEvents` setzt genau einen Vermerk `entity.expired`, sonst nichts.
-- Abgelaufene sind keine Gefahr, kein Roster und keine Rückkehr nach Art.
-- R8: Anwesende bleiben sichtbar und laufen nach der Trennung ab. Wartende Begleiter bleiben unberührt.
-
-**Wegreihenfolge (ENT-349).**
-- `encounterOnWay` bestimmt im Pfad den ersten Abschnitt mit Begegnung: die eigene des Abschnitts (`slotOfSection`, eine Regel `sections.js slotSection`) oder eine dort stehende offene.
-- Dieser Abschnitt ist ein echter Halt wie eine treffende Falle (`go.stop`, `ctx.halt` by 'encounter', `viaStop`).
-- Dahinter wird keine Falle gewürfelt, nichts reserviert und kein Folgeschritt ausgeführt. Das gilt auch auf dem Rückweg.
-
-**Return Stone (ENT-345).** Er versetzt nur Alaric. Begleiter bleiben im Raum (`entity.at`, `party.member at`, Modus unverändert) und zählen in der Belegung innen. Der Hinweis steht vorab in der Optionszeile, im Inventar und in der USES-Zeile.
-
-**R2-04.** Beim ausdrücklichen Alleingehen (`travelsAlone`/`go.solo`) zählt das Tor nur ihn.
-
-**Gutschrift (ENT-350, B4).**
-- Wo: `dungeon.cleared` mit credit pc faltet im Reducer (`living.js creditContracts`) `quest.clear_credit {dungeon, floor, instance, cycle, turn, minute}` auf jeden zu diesem Zeitpunkt aktiven Auftrag Alarics für die Ebene.
-- Reihenfolge: Es gilt die Eventreihenfolge. Eine Räumung vor der Annahme bringt nichts; die erste Gutschrift bleibt.
-- Wer liest sie: `clearDone` liest nur diese Gutschrift; `x.clears` (letzte 24) ist reine Anzeige. Daraus folgen READY (`slipMarks`), `contractReady`, alle Abgabewege über `completeContract`, die quest.ready-Klärung, `vestOnLeave` und die Auszahlung.
-- Revision: Eine Revision, die die Räumung entfernt, entfernt auch die Gutschrift.
-- Text korrigiert: „cleared by him before he took this contract; once the level renews, his clear of it counts for this contract“.
-
-**Räumungsaufträge (ENT-344, B6/V4).**
-- `withdrawnEvents` ist entfernt (toter Altpfad).
-- Fremde Gruppen räumen weiter mit eigenem Credit; `activeClearConflict` bleibt.
-- Ein aktiver Auftrag bleibt über Resets aktiv; Alaric liest „cleared by another company; the contract stays his: once the level renews, …“. Ein gelistetes Angebot bleibt bis zum Tagesablauf.
-- Erworbene Gutschrift bleibt bei späterer Fremdräumung.
-- V4: `guild.js listingsGone(ids, why, by)` ist der eine Weg mit Grund (expired, taken_by_other, withdrawn; by board oder world) und führt das Brett nach. Genutzt in world.js `listing.gone`, im Tagesablauf (commands.js) und in `takenByOthers`; die Ereignisfolge ist bytegleich.
-
-**Partyarbeit.** Auf der zurückgestellten Ebene gilt der Schlüssel der Instanz (…/1/1/slot). Die erneuerte Instanz wird getrennt erfasst. Bei der Abgabe gibt es eine Auszahlung und einen Anteil.
-
-**Invarianten.**
-- `validate.js STATE_REGIONS.dungeons` (A): Roster gehört zur Instanz, Ablauf ist kein Kampfende.
-- `STATE_REGIONS.credits` (C):
-  - Gutschrift der eigenen Ebene, Instanz l<n>c<cycle>, nie auf einem Angebot;
-  - READY ⇒ Gutschrift.
-- `createLogScan`:
-  - Instanz einmal gezogen und einmal geräumt;
-  - Ablauf nur Vermerk;
-  - keine Buchung hinter `go.stop`;
-  - Auftrag einmal abgeschlossen.
-- Prüfer `checkEvent`: Ablaufregeln; `proof.checked dungeon_clear` nur mit Gutschrift.
-- Verworfen: eine Zustandsregel „completed ⇒ Gutschrift“. Gespeicherte Zustandsfixtures älterer Builds haben keine Gutschrift, die Fold der Events schon.
-
-**Rot/Grün** (am 502b4c76 rot, jetzt grün).
-- `tests/v4/r281_dungeon_instance.test.js` (6 Tests): B1, V5, B2, R8, B5, Logprüfung.
-- `tests/v4/r281_dungeon_way.test.js` (6 Tests): B3, V2, D9, R7, R2-04, Haltregel.
-- `tests/v4/r281_dungeon_lifecycle.test.js` (4 Tests, ca. 2,8 s). In einer basisverträglichen Variante rot:
-  - Test 1: „not_cleared — …before this contract; await …“ nach 25 späteren Clears;
-  - Test 2: listed→taken_by_other by others_cleared;
-  - Test 3: Schlüssel mit Kalenderzyklus 2.
-  - Test 4 ist neue Mechanik.
-- Angepasst mit Begründung am Test:
-  - `patch8 (3)` (ENT-344): 'active' statt 'failed', mit Text. Am Ausgangsstand rot.
-  - `fix157` (2 Tests, ENT-350): Gutschrift und Texte.
-  - `patch_batch3` (3 Tests): Das .19x-Zustandsfixture erhält die Gutschrift wie die Fold; eine neue Räumung wird als Event gebucht.
-- Gemeinsame §7-Szenarien:
-
-| Szenario | Test |
-|---|---|
-| Flucht/Rückkehr | A1 |
-| wandernde Minions | A2 |
-| zurückgestellter und erzwungener Reset | A4, A5 (mit Swipe) |
-| Hin- und Rückweg | B1, B3 |
-| Falle hinter Halt | B2 |
-| Return Stone | B4 |
-| Partyarbeit | C3 |
-| fremde Räumung vor und nach Annahme, Tageswechsel | C2 |
-| mehr als 24 spätere Clears und einmalige Abgabe | C1 |
-| repräsentative Revision | C1: Swipe der Siegelantwort, Prefix-Fold ohne Gutschrift |
-
-- Betroffene Dateien per grep (195, inkl. `tests/replay`): 2297/2298 grün.
-- Einziger Ausfall: `user09_10_daily` „User10 …“, seit Etappe 1 rot (Generator: habitat conflict). Nicht durch Etappe 3 verursacht.
-- r281_invariants (Korpus 44 Chats): ohne Verstoß.
-- `replay:check`: 6 nicht akzeptiert, dieselben b17-rogue-Records wie nach Teil A (Felder instance/cycle). Teil C fügt keine weitere Abweichung hinzu. `accepted_*.json` enthalten kein others_cleared; nicht geändert.
-
-**Neue Tests:** `r281_dungeon_instance`, `r281_dungeon_way`, `r281_dungeon_lifecycle`. **Schalter:** keiner. **Vertragsversionen:** unverändert (extract-5.30, delta-1.19, cmd-1.9, board-5.5, plan-c0.2; Narratorvertrag unverändert). Neue oder geänderte Zeilen erzeugt die Engine zur Laufzeit.
-
-**Entscheidungsbedarf.** R8 (klein): Darstellung anwesender Altgegner bei der erzwungenen Erneuerung. Gebaut ist nur der bestätigte Teil.
-
-**Offen.**
-- Partyarbeit vor der Annahme wird beim ersten Sync danach erfasst (Bestand, statisch). ENT-350 „seit Annahme“ ist für die Gutschrift gebaut, für die Partyarbeit nicht, weil der Auflösungszeitpunkt je Slot fehlt.
-- Altspielstand mit zurückgestellter Ebene: einmaliger doppelter party_work-Eintrag, harmlos (statisch).
-- Story-`quest.close` failed bleibt möglich; das ist nicht automatisch.
-- `party217.mjs` ist angepasst, aber nicht ausgeführt (externer Chat fehlt).
-- Fingerprints und Modern-Replay: Etappe 14.
-- Return-Stone-Hinweis vorab bei Freitext: Etappe 8/9.
-- Nur statisch aus A: Gang von außerhalb in einen Raum mit offener Begegnung.
-
-**Nächste offene Etappe:** 4.
 
 **Nächste offene Etappe:** 4.

@@ -1,0 +1,277 @@
+{
+ "stand": "Arbeitsbaum Etappe 9 (Teil A+B) auf 65286c80; Vergleich \"vor_teil_b\" = 65286c80 + Teil A (Verzeichnisse wie .280); CPU dieses Containers, keine Hostmessung, keine Providerrequests",
+ "m_n_go_ziele": {
+  "werkzeug": "go_ziele_rang.mjs (Fachplan F, unveraendert) --repo main-docs (testrun_10b)",
+  "zusammenfassung": {
+   "go_with_id": 56,
+   "listed": 56,
+   "max_rank": 13,
+   "rank_le_5": 49,
+   "rank_le_10": 53,
+   "relations": {
+    "Geschwister": 33,
+    "Elternort": 4,
+    "gleicher Vorfahr (weiter entfernt)": 19
+   },
+   "list_len_max": 18
+  },
+  "zeilen_gleich_go_ziele_280": true,
+  "gestuft": {
+   "zeilen": 56,
+   "gezeigt": 56,
+   "zuege_mit_kappe": 0,
+   "max_gezeigt": 18,
+   "probe": "je Zeile buildCatalog(c, Spielertext+letzte Antwort) -> directory.places.shown enthaelt das Ziel"
+  }
+ },
+ "m_w_kurzprobe": {
+  "methode": "Heron-Endzustand (tests/replay/modern) im Speicher auf die Zaehlgroessen von mixed_101 (.279-Basis) erweitert: 1000 = 79 Orte/12 Dinge/85 Personen, 5000 = 154/33/406; Orte als Geschwister (ungünstigster Fall); Nutzerteil von Planner- und Extractor-Anfrage in Zeichen",
+  "head_verzeichniskappen_an": {
+   "1000": {
+    "known_places": 79,
+    "held": 12,
+    "npcs": 85,
+    "p_user": 8387,
+    "x_user": 11132
+   },
+   "5000": {
+    "known_places": 154,
+    "held": 33,
+    "npcs": 406,
+    "p_user": 9079,
+    "x_user": 11824
+   },
+   "ratio": {
+    "p": 1.083,
+    "x": 1.062
+   }
+  },
+  "vor_teil_b_verzeichnisse_280": {
+   "1000": {
+    "known_places": 79,
+    "held": 12,
+    "npcs": 85,
+    "p_user": 12667,
+    "x_user": 17358
+   },
+   "5000": {
+    "known_places": 154,
+    "held": 33,
+    "npcs": 406,
+    "p_user": 19524,
+    "x_user": 28065
+   },
+   "ratio": {
+    "p": 1.541,
+    "x": 1.617
+   }
+  }
+ },
+ "skalenprobe_scaling262": {
+  "werkzeug": "tools/replay/scaling262.mjs (Produkt, unveraendert)",
+  "vor_teil_b": {
+   "original": {
+    "added": {
+     "items": 0,
+     "places": 0,
+     "people": 0,
+     "quests": 0
+    },
+    "pCatalog": 7411,
+    "xCatalog": 9755,
+    "p_request": 60984,
+    "x_request": 66960,
+    "build_median_ms": 8.89
+   },
+   "typical": {
+    "added": {
+     "items": 25,
+     "places": 50,
+     "people": 20,
+     "quests": 5
+    },
+    "pCatalog": 20182,
+    "xCatalog": 25254,
+    "p_request": 73755,
+    "x_request": 82459,
+    "build_median_ms": 20.282
+   },
+   "bag": {
+    "added": {
+     "items": 200,
+     "places": 0,
+     "people": 0,
+     "quests": 0
+    },
+    "pCatalog": 19391,
+    "xCatalog": 21735,
+    "p_request": 72964,
+    "x_request": 78940,
+    "build_median_ms": 8.15
+   },
+   "sites": {
+    "added": {
+     "items": 0,
+     "places": 1000,
+     "people": 0,
+     "quests": 0
+    },
+    "pCatalog": 97127,
+    "xCatalog": 156299,
+    "p_request": 150700,
+    "x_request": 213504,
+    "build_median_ms": 15.43
+   },
+   "people": {
+    "added": {
+     "items": 0,
+     "places": 0,
+     "people": 150,
+     "quests": 0
+    },
+    "pCatalog": 23281,
+    "xCatalog": 25625,
+    "p_request": 76854,
+    "x_request": 82830,
+    "build_median_ms": 32.789
+   },
+   "jobs": {
+    "added": {
+     "items": 0,
+     "places": 0,
+     "people": 0,
+     "quests": 30
+    },
+    "pCatalog": 37031,
+    "xCatalog": 39375,
+    "p_request": 90604,
+    "x_request": 96580,
+    "build_median_ms": 24.743
+   },
+   "large": {
+    "added": {
+     "items": 200,
+     "places": 1000,
+     "people": 150,
+     "quests": 30
+    },
+    "pCatalog": 154597,
+    "xCatalog": 213769,
+    "p_request": 208170,
+    "x_request": 270974,
+    "build_median_ms": 134.068
+   }
+  },
+  "etappe9_an": {
+   "original": {
+    "added": {
+     "items": 0,
+     "places": 0,
+     "people": 0,
+     "quests": 0
+    },
+    "pCatalog": 5787,
+    "xCatalog": 8657,
+    "p_request": 59360,
+    "x_request": 65862,
+    "build_median_ms": 6.472
+   },
+   "typical": {
+    "added": {
+     "items": 25,
+     "places": 50,
+     "people": 20,
+     "quests": 5
+    },
+    "pCatalog": 14565,
+    "xCatalog": 17435,
+    "p_request": 68139,
+    "x_request": 74641,
+    "build_median_ms": 20.973
+   },
+   "bag": {
+    "added": {
+     "items": 200,
+     "places": 0,
+     "people": 0,
+     "quests": 0
+    },
+    "pCatalog": 14567,
+    "xCatalog": 17437,
+    "p_request": 68141,
+    "x_request": 74643,
+    "build_median_ms": 7.601
+   },
+   "sites": {
+    "added": {
+     "items": 0,
+     "places": 1000,
+     "people": 0,
+     "quests": 0
+    },
+    "pCatalog": 7059,
+    "xCatalog": 9929,
+    "p_request": 60632,
+    "x_request": 67134,
+    "build_median_ms": 16.378
+   },
+   "people": {
+    "added": {
+     "items": 0,
+     "places": 0,
+     "people": 150,
+     "quests": 0
+    },
+    "pCatalog": 13267,
+    "xCatalog": 16137,
+    "p_request": 66840,
+    "x_request": 73342,
+    "build_median_ms": 41.158
+   },
+   "jobs": {
+    "added": {
+     "items": 0,
+     "places": 0,
+     "people": 0,
+     "quests": 30
+    },
+    "pCatalog": 12126,
+    "xCatalog": 14996,
+    "p_request": 65700,
+    "x_request": 72202,
+    "build_median_ms": 18.643
+   },
+   "large": {
+    "added": {
+     "items": 200,
+     "places": 1000,
+     "people": 150,
+     "quests": 30
+    },
+    "pCatalog": 29658,
+    "xCatalog": 32528,
+    "p_request": 83233,
+    "x_request": 89735,
+    "build_median_ms": 133.644
+   }
+  }
+ },
+ "modern_korpus_an_aus": {
+  "methode": "89 Zustaende (jeder 25. Zug und Endzustand der modernen Replay-Laeufe), Planner- und Extractor-Katalogtext",
+  "states": 89,
+  "p_off": 626708,
+  "p_on": 514790,
+  "x_off": 847421,
+  "x_on": 771254,
+  "gear_full_on": 20,
+  "cap_triggered": 0,
+  "triggered": [],
+  "max_places_all": 14,
+  "max_objects_all": 16
+ },
+ "schalter_aus_bytegleich": {
+  "methode": "58 Zustaende (jeder 25. Zug) der modernen Laeufe, Planner-Katalogtext und Extractor-Katalogtext: Schalter aus gegen vor_teil_b",
+  "zustaende": 58,
+  "abweichend": 0
+ }
+}

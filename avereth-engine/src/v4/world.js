@@ -53,7 +53,7 @@ import { reachedEvents, setIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
 import { freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock } from './items.js';
-import { groupMembers, groupWords as groupWordsOf, resolveRef } from './identity.js';
+import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
 import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
 import { entranceOf, sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
@@ -637,7 +637,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const local = Object.values(s.entities).filter((e) => e.kind === 'npc' && e.status !== 'dead' && (s.scene.present.includes(e.id) || (e.location === s.scene.location && (!e.at || e.at === s.scene.at)))
             && [...(e.descriptors || []), truth(s, e.id, 'occupation')[0]?.o].filter(Boolean).some((x) => head(x) === last));
         if (local.length === 1) return local[0].id;
-        return ownNamed(ref);
+        // .281 Etappe 9 (F5b Teil A; Fachplan F §3.4 1., ENT-323): the call name or surname of the one person Alaric has
+        // met who bears it, also while they are elsewhere (an actual return is enter "Dole" for Dole Merrow); several:
+        // no one. Identity only, never a name he learns (identity.js resolvePersonRef)
+        const own = ownNamed(ref);
+        if (own || !cPath || rulesetOf(s) < 2) return own;
+        const met = resolvePersonRef(s, ref);
+        return met.short ? met.existing : null;
     };
     // 4.3.0-c.6.6.48 (live 23.10.2026: the shopkeeper met without a name, stored by the story's handle
     // "npc.drossell_shopkeeper", sold nothing as "Drossell" and was then made a second person of that name): a proper
@@ -1008,7 +1014,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const numbered = own.length > 0 || count > 1;
             for (let n = count + 1; kind === 'creature' && n < count + 64 && (entries.some((x) => normText(x.ref) === normText(ref)) || (numbered ? takenRef(ref) : absentRef(ref))); n++) ref = `${d.ref} ${n}`;
             entries.push(kind === 'npc'
-                ? { ref, kind: 'npc', name: d.name || undefined, anonymous: !d.name, desc: [...(d.role ? [d.role] : []), ...(d.desc || [])], traits: (d.desc || []).join(', '), band: d.band || undefined }
+                ? { ref, kind: 'npc', name: d.name || undefined, anonymous: !d.name, desc: [...(d.role ? [d.role] : []), ...(d.desc || [])], traits: (d.desc || []).join(', '), band: d.band || undefined, ...(d.newcomer ? { newcomer: true } : {}) }
                 : { ref, present: d.present !== false, kind: 'creature', name: undefined, species: d.species, anchor: d.anchor, desc: sightAt ? [d.desc[i-1]] : spread && d.desc?.length === count ? [d.desc[i - 1]] : d.desc || [], band: bandOf(i) });
         }
         const joins = kind === 'creature' && d.present !== false && s.encounter && hostileRefs.has(normText(d.ref));
@@ -1616,14 +1622,23 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     reject(d, 'collective_person', 'a group of people is scene colour, not one person; when one of them acts, that one is a person.new of their own');
                     break;
                 }
+                // .281 Etappe 9 (F5b, ENT-323): a newcomer the report distinguishes from the one known person of this
+                // name (distinct_from) is a new person of their own; no later step binds them to that one by the name
+                let newcomer = false;
                 if (cPath && rulesetOf(s) >= 2) {
                     const name = normText(d.name || '');
                     const explicit = s.entities[d.ref]?.kind === 'npc' ? s.entities[d.ref] : null;
-                    const exact = Object.values(s.entities).filter(e => e.kind === 'npc' && name && normText(e.name || '') === name);
-                    const known = explicit || (exact.length === 1 ? exact[0] : null);
+                    // .281 Etappe 9 (F5b Teil A; Fachplan F §3.4, F-P5/ENT-323, ENT-333; Fable/Forschung F: "Dole" for Dole
+                    // Merrow became npc.dole_2 on her return): the one person the name means (identity.js resolvePersonRef):
+                    // the whole name, or the call name or surname of the one person Alaric has met who bears it; several
+                    // and none of them here is no one (a question, never a third person); never name knowledge
+                    const distinctId = typeof d.distinct_from === 'string' ? (s.entities[d.distinct_from] ? d.distinct_from : idOf(d.distinct_from)) : null;
+                    const named = !explicit && name ? resolvePersonRef(s, d.name, { distinctFrom: distinctId }) : null;
+                    const known = explicit || (named?.existing ? s.entities[named.existing] : null);
                     const extensions = Object.values(s.entities).filter(e => e.kind === 'npc' && e.name
                         && name.startsWith(`${normText(e.name)} `));
-                    const distinct = extensions.length === 1 && d.distinct_from === extensions[0].id;
+                    const distinct = extensions.length === 1 && distinctId === extensions[0].id;
+                    newcomer = !!named?.distinct || distinct;
                     // Build .107: only the refused reference is blocked, and the known person only while absent (a
                     // refused reintroduction must not make them here); a present person keeps their own claims of this reply
                     const here = (id) => !!s.entities[id] && s.scene.present.includes(id);
@@ -1632,12 +1647,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         reject(d, rule, why);
                         corrections.push(`${why}. Preserve the known person's recorded history. A fuller name uses person.named; an actual new return uses enter, without requiring Alaric to travel. Do not repeat an already resolved predicament.`);
                     };
+                    if (named?.ambiguous) {
+                        refusePerson('npc_identity', `The name ${d.name} may mean ${named.ambiguous.join(' or ')}; name the one meant by id (enter for an actual return), or distinguish a newcomer with distinct_from`, named.ambiguous);
+                        break;
+                    }
                     if (!known && extensions.length && !distinct) {
                         refusePerson('npc_identity', `The name ${d.name} may extend an existing identity; establish the same person with person.named or explicitly distinguish the newcomer with distinct_from`, extensions.map(e => e.id));
                         break;
                     }
                     if (known) {
-                        if (d.name && name !== normText(known.name || '')) {
+                        // a call name or surname of the known person is that person, never an expansion of their name
+                        if (d.name && name !== normText(known.name || '') && !named?.short) {
                             refusePerson('npc_identity', `${known.id} already exists; use person.named for a controlled name expansion`, [known.id]);
                             break;
                         }
@@ -1671,7 +1691,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // 4.3.0-c.6.6.48: the one person here known without a name whose handle holds this name is that person,
                 // now named (as person.named), never a second one of that name
                 const unnamed = cPath && d.name && d.present !== false ? ownNamed(String(d.name)) : null;
-                if (unnamed && !s.entities[unnamed].name) {
+                if (unnamed && !s.entities[unnamed].name && unnamed !== d.distinct_from) {
                     const name = String(d.name).trim().slice(0, 60);
                     emit({ t: 'entity.updated', d: { id: unnamed, set: { name, known_name: name } } });
                     refs.set(normText(d.ref), unnamed);
@@ -1680,7 +1700,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 }
                 if (d.present === false) {
                     // someone the reply mentions who is elsewhere: exists, not here, not met (P0/S3 E3, Ossler)
-                    const known = idOf(d.name || d.ref);
+                    const known = newcomer ? null : idOf(d.name || d.ref);
                     if (known && s.entities[known]) { refs.set(normText(d.ref), known); break; }
                     let where = null;
                     if (d.at) {
@@ -1688,7 +1708,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         if (!p.error) where = p.id;
                     }
                     // .190 place book: the known person of that place by a shorter name stays who he is
-                    const usual = cPath && d.name && where ? usualPersonNamed(s, String(d.name), where) : null;
+                    const usual = cPath && d.name && where && !newcomer ? usualPersonNamed(s, String(d.name), where) : null;
                     if (usual) { refs.set(normText(d.ref), usual); refs.set(normText(d.name), usual); break; }
                     const id = uniqueEntityId(s, d.name || d.role || d.ref);
                     bornHere.add(id);
@@ -1704,7 +1724,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     armedFact(id, d.armed);
                     break;
                 }
-                newEntity(d, 'npc');
+                newEntity(newcomer ? { ...d, newcomer: true } : d, 'npc');
                 break;
             }
             case 'person.named': {
@@ -2346,7 +2366,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const name = (auth.takeNames || {})[k];
             // A bare confirmation cannot override a refused duplicate declaration. A genuinely new find
             // with no catalog conflict still uses the established fallback (e.g. the boards from the woodpile).
-            if (name && cPath && rulesetOf(s) >= 2 && (refusedDuplicateTake.has(k) || (s.scene.at === state.scene.at && namedLocalObjects(state, name).length))) {
+            // .281 Etappe 9 (U5): what he already holds is no source of a TAKE of a new thing (takeSources)
+            if (name && cPath && rulesetOf(s) >= 2 && (refusedDuplicateTake.has(k) || (s.scene.at === state.scene.at && takeSources(state, name).length))) {
                 if (!refusedDuplicateTake.has(k)) reject({ seq: Number(k), type: 'expected' }, 'object_identity', 'TAKE needs the existing object ID; no second copy was established');
             } else if (name && !isLooseCoin(name)) {
                 // .281 Etappe 5 (B15, ENT-358): as many as his TAKE step took (commands.js take: auth.takeQty), and the
@@ -3728,11 +3749,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (camp && holder.entity === 'pc' && !(camp.gather || []).some(n => sameGoods(n, d.name))) {
             reject(d, 'pc_inventory', 'a look cannot take an item from the camp'); return;
         }
+        // A named source can distinguish another item from an NPC's or PC's possession.
+        // Two articles at the same source still need their own physical receipt.
+        const sourceKey = ref => ref && (wayFeature(ref, s.scene.at) || normText(ref));
         if (holder.entity === 'pc' && cPath && rulesetOf(s) >= 2 && auth.take?.length) {
-            const sameName = namedLocalObjects(s, d.name);
-            // A named source can distinguish another item from an NPC's or PC's possession.
-            // Two articles at the same source still need their own physical receipt.
-            const sourceKey = ref => ref && (wayFeature(ref, s.scene.at) || normText(ref));
+            // .281 Etappe 9 (F5b, Wirtschaftsreview U5): the thing his TAKE of a new thing by this name took was not his
+            // own; what he holds is no source of it (a second room key from the anvil beside his own is another key)
+            const takesNew = Object.values(auth.takeNames || {}).some((n) => normText(n) === normText(d.name));
+            const sameName = takesNew ? takeSources(s, d.name) : namedLocalObjects(s, d.name);
             const from = sourceKey(d.in);
             const separate = from && sameName.every(o => o.holder.entity || sourceKey(o.in || o.in_name) !== from);
             if (sameName.length && !separate) {
@@ -3757,6 +3781,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!settling && awaitsPurchase(d.name, holder.entity, units, d.seq)) { pendingSteps.add(d); deferred.push(d); return; }
         }
         const q = d.for_quest ? questRef(d.for_quest) : null;
+        // .281 Etappe 9 (F5b Teil A; Fachplan F §3.4 2., ENT-267, ENT-333): a new report of a thing that is already here at
+        // this very possession or spot (the same holder with Alaric, or the same place here in the same container) is
+        // that thing, never a second one by its name: refused, and its name means that thing for the rest of this reply.
+        // Another piece of the name stays possible from another source (in: as for his TAKE above, a named source sets
+        // it apart from what a person holds), at another holder, for a quest the known thing is not bound to, from this
+        // reply itself, or as his own TAKE of a new thing (U5, above)
+        if (cPath && rulesetOf(s) >= 2 && holder.entity !== 'pc' && (holder.loc ? holder.loc === s.scene.at : s.scene.present.includes(holder.entity))) {
+            const label = normText(d.name);
+            const from = sourceKey(d.in) || null;
+            const known = Object.values(s.objects).filter((o) => state.objects[o.id] && !o.holder?.consumed && normText(o.name) === label
+                && (holder.entity ? o.holder?.entity === holder.entity && !from : o.holder?.loc === holder.loc && (sourceKey(o.in || o.in_name) || null) === from)
+                && (!q || (o.for_quests || []).includes(q.id)));
+            if (known.length) {
+                objectsNew.set(label, known.length === 1 && !objectsNew.has(label) ? known[0].id : null); // never last-wins
+                reject(d, 'object_identity', `${String(d.name).slice(0, 60)} exists here already (${known.map((o) => o.id).join(', ')}); report its actual move by ID, or another piece by its own source (in)`);
+                return;
+            }
+        }
         // Patch 7: what lies in a container that is still shut (the locked chest) is not in his hands before it opens
         const box = d.in ? wayFeature(d.in, s.scene.at) : null;
         if (holder.entity === 'pc' && box && s.features[box].status === 'active' && s.features[box].kind === 'obstacle') { reject(d, 'shut_in', `it lies in ${s.features[box].name} (${box}), which is not open yet`); return; }
@@ -4408,6 +4450,14 @@ function namedLocalObjects(s, name) {
     const label = normText(name);
     return label ? Object.values(s.objects).filter(o => normText(o.name) === label
         && (o.holder?.loc === s.scene.at || s.scene.present.includes(o.holder?.entity))) : [];
+}
+/**
+ * .281 Etappe 9 (F5b, Wirtschaftsreview U5, ENT-333): the things here a TAKE of a new thing by this name could be: on the
+ * ground here or in the hands of someone here, never what he holds himself (he cannot take what he holds; a second room
+ * key from the anvil beside his own is another key, legitimately of the same name).
+ */
+function takeSources(s, name) {
+    return namedLocalObjects(s, name).filter((o) => o.holder?.entity !== 'pc');
 }
 
 /** The words that name a want or an offer's line ("a bed for the night" ~ "bed in the Guild dormitory"). */

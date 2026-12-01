@@ -207,6 +207,20 @@ export function gearMarketText(content, balance = false, audience = 'narrator') 
 }
 
 /**
+ * .281 Etappe 9 Teil B (F-P7/ENT-325, ENT-334): the compact GEAR MARKET of a catalog outside a trade. The planner names
+ * equipment only by OFFERS/BIDS/OBJECTS ids (a buy or an acceptance never needs the market's list): one line. The
+ * extractor still gets what a gear offer line mechanically needs in any reply, the BASES and QUALITY vocabulary (an
+ * unknown base grants no equipment); the market's prose, values and price guides come in full with a trade.
+ */
+export function gearMarketHint(content, role = 'planner') {
+    const marketRank = content.gear.instances.market_rank;
+    if (role !== 'extractor') return `GEAR MARKET — compact (no trade here now): the full equipment rules come with a trade or an equipment seller. OFFERS, BIDS and OBJECTS keep every position with its id, price and equipment values.`;
+    const bases = gearBases(content).map(({ id, name }) => (id === name ? id : `${id}=${name}`)).join('; ');
+    const categories = (content.gear?.instances?.gear_kinds || []).map((k) => `${k.words.slice(0, 2).join('/')} (${k.slot})`).join('; ');
+    return `GEAR MARKET — compact (no trade before this reply): a regular ${marketRank} equipment offer line needs one base and one quality. Supported categories: ${categories}. BASES (ID or ID=name): ${bases}. QUALITY: ${content.gear.instances.quality.map((q) => q.tier).join(', ')}. Names, material and price grant no stats; the engine sets every value; ordinary goods have none.`;
+}
+
+/**
  * The profile a thing gets when it is established, or null for an ordinary thing:
  *   attack  an offensive item of a kind the content knows (item_effects): its own power (standard × quality × Rank),
  *           reach, area and uses, and the Rank it needs

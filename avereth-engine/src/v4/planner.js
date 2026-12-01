@@ -43,6 +43,9 @@ import { CORE_STATS } from '../passives.js';
 import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
 
 // .281 (Fable review .279 V1): plan-c0.3 – rule 8b, the camp's watch and shelter as fields of the activity (cmd-1.10)
+// .281 Etappe 9 Teil B (F5b, within plan-c0.3): the CATALOG's directories are tiered (switch "Verzeichniskappen": PLACES
+// with a note of the known places not listed, OBJECTS and QUESTS beyond their caps short, PRESENT beyond twelve short);
+// GEAR MARKET in full only in a trade, else one line. The rules and the answer format are unchanged.
 export const PLANNER_VERSION = 'plan-c0.3';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];

@@ -82,7 +82,13 @@ test('T20/T21 archived world reports still need the right NPC evidence; explicit
         };
         const unchanged = simulate(raw), control = structuredClone(raw);
         if (i === 44) {
-            assert.ok(unchanged.entities['npc.marta'], 'archived person.new creates a duplicate on this input');
+            // .281 Etappe 9 (F5b Teil A; Fachplan F §3.4, F-P5/ENT-323): until .280 this archived person.new "Marta" made a
+            // duplicate npc.marta of Marta Halloran (the defect the plan measured as "Dole"/"Embla"). The call name of
+            // the one person Alaric has met who bears it is now her identity: the reintroduction of an absent person is
+            // refused (npc_continuity) as with her full name, no duplicate is made, and it still grants no presence; the
+            // right evidence (enter, the control below) brings her back
+            assert.ok(!unchanged.entities['npc.marta'], 'the archived person.new makes no duplicate of Marta Halloran');
+            assert.ok(!unchanged.scene.present.includes('npc.marta_halloran'), 'a refused reintroduction grants no presence');
             const d = control.deltas.find(d => d.type === 'person.new' && d.ref === 'npc.marta');
             control.deltas[control.deltas.indexOf(d)] = { seq: d.seq, scene: d.scene, type: 'enter',
                 who: 'npc.marta_halloran', evidence: 'Marta stood in it with a blanket still over her shoulders' };

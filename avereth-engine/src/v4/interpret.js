@@ -115,11 +115,21 @@ export function catalogText(catalog) {
     if (catalog.gear_market) L.push(catalog.gear_market);
     const here = catalog.here || {};
     L.push(`HERE: ${here.path || here.name} (${here.id})${catalog.time ? ` · ${catalog.time}` : ''}`);
-    L.push(`PRESENT: ${(catalog.present || []).map((p) => `${p.id}${p.handle ? ` [${p.handle}]` : ''} (${p.label})`).join(' · ') || 'nobody besides Alaric'}`);
+    // .281 Etappe 9 Teil B (F5b, Fachplan F §3.3.5): a tiered catalog (catalog.directory, switch "Verzeichniskappen") shows
+    // the protected and the first ranked entries of each directory in full and the rest short; every id stays listed
+    // or a valid reference (src/v4/catalog.js directoryOf)
+    const dir = catalog.directory || null;
+    const shortPresent = new Set(dir?.present?.short || []);
+    L.push(`PRESENT: ${(catalog.present || []).map((p) => `${p.id}${p.handle ? ` [${p.handle}]` : ''}${shortPresent.has(p.id) ? '' : ` (${p.label})`}`).join(' · ') || 'nobody besides Alaric'}`);
     if (catalog.alaric) L.push(`ALARIC: ${catalog.alaric}`);
-    const places = (catalog.places || []).filter((p) => p.id !== here.id);
-    if (places.length) L.push(`PLACES: ${places.map((p) => `${p.id} (${p.name})`).join(' · ')}`);
-    if ((catalog.quests || []).length) L.push(`QUESTS: ${catalog.quests.map((q) => `${q.id} (${q.title} · ${q.info})`).join(' · ')}`);
+    const shownPlaces = dir?.places ? new Set(dir.places.shown) : null;
+    const places = (catalog.places || []).filter((p) => p.id !== here.id && (!shownPlaces || shownPlaces.has(p.id)));
+    const morePlaces = dir?.places?.more ? ` · and ${dir.places.more} more places he knows, not listed here: name one in his words; the engine finds a known place by its name` : '';
+    if (places.length) L.push(`PLACES: ${places.map((p) => `${p.id} (${p.name})`).join(' · ')}${morePlaces}`);
+    const shortQuests = dir?.quests?.short || {};
+    const fullQuests = (catalog.quests || []).filter((q) => !shortQuests[q.id]);
+    if (fullQuests.length) L.push(`QUESTS: ${fullQuests.map((q) => `${q.id} (${q.title} · ${q.info})`).join(' · ')}`);
+    if (Object.keys(shortQuests).length) L.push(`QUESTS (more, short): ${(catalog.quests || []).filter((q) => shortQuests[q.id]).map((q) => shortQuests[q.id]).join(' · ')}`);
     if ((catalog.goals || []).length) L.push(`GOALS (Alaric's own; never a reason to act for him): ${catalog.goals.map((g) => `${g.id} (${g.text})`).join(' · ')}`);
     if (catalog.journey_ready) L.push(`JOURNEY READY: ${catalog.journey_ready}`);
     if ((catalog.completed || []).length) L.push(`COMPLETED TODAY: ${catalog.completed.map((q) => `${q.id} (${q.title} · ${q.info})`).join(' · ')}`);
@@ -130,7 +140,11 @@ export function catalogText(catalog) {
     if (sells.length) L.push(`OFFERS: ${sells.map((o) => `${o.id} (${o.seller}: ${o.lines.map((l) => `${`line_id=${JSON.stringify(l.id)}; item=${JSON.stringify(l.what)}; `}${l.qty > 1 ? `${l.qty} for ${l.price_cp} cp` : `${l.price_cp} cp`}${l.equipment ? `; ${l.equipment}` : ''}${l.source ? `; ${l.source}` : ''}`).join(', ')})`).join(' · ')}`);
     // 4.3.0-c.6.6.5: what a buyer would pay Alaric for his things (accepting it sells them)
     if (bids.length) L.push(`BIDS (someone would BUY these things of Alaric's; accepting sells them): ${bids.map((o) => `${o.id} (${o.seller} pays ${o.price_cp} cp for: ${o.lines.map((l) => `${l.id} ${l.object} ×${l.qty}${Number.isInteger(l.price_cp) ? ` ${l.price_cp} cp` : ''}`).join(', ')})`).join(' · ')}`);
-    if ((catalog.objects || []).length) L.push(`OBJECTS: ${catalog.objects.map((o) => `${o.id} (${o.name}${o.qty ? `, ${o.qty}${o.unit ? ` ${o.unit}` : ''}` : ''}, ${holderText(o)})`).join(' · ')}`);
+    const shortObjects = dir?.objects?.short || [];
+    const shortIds = new Set(dir?.objects?.ids || []);
+    const fullObjects = (catalog.objects || []).filter((o) => !shortIds.has(o.id));
+    if (fullObjects.length) L.push(`OBJECTS: ${fullObjects.map((o) => `${o.id} (${o.name}${o.qty ? `, ${o.qty}${o.unit ? ` ${o.unit}` : ''}` : ''}, ${holderText(o)})`).join(' · ')}`);
+    if (shortObjects.length) L.push(`OBJECTS (more held by Alaric, short): ${shortObjects.join(' · ')}`);
     // Patch 6: the obstacles and hazards of this place (src/v4/features.js)
     if ((catalog.features || []).length) L.push(`FEATURES (obstacles and dangers here): ${catalog.features.map((f) => f.text).join(' · ')}`);
     // Patch 7: the ways from this room of a dungeon (src/v4/dungeon.js)

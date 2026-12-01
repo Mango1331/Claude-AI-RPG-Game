@@ -384,11 +384,14 @@ function splitPartyDeparture(state, input, commands) {
     return [{type:'party', seq:1, act, who, quote:prefix}, {...commands[0], seq:2, quote:departure}];
 }
 
-async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previous = null, isCurrent = () => true }) {
+async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previous = null, isCurrent = () => true, settings = {} }) {
     const msg = chat[u];
     const p = lastReplyIndex(chat, u);
     const recent = p >= 0 ? recentText(chat[p].mes) : '';
-    const catalog = buildCatalog(before, content, { known: true, c: true });
+    // .281 Etappe 9 Teil B (F5b): the tiered directories (switch "Verzeichniskappen", settings.catalogCaps, on unless
+    // false); the known names of his message and of the last reply come into their protected tiers
+    const catalog = buildCatalog(before, content, { known: true, c: true, caps: settings.catalogCaps !== false,
+        mentions: [msg.mes, p >= 0 ? chat[p].mes : ''].join('\n'), player: msg.mes });
     const ctx = withContentSkills(planContext(before, content, catalog), content, before);
     if (p >= 0 && !chat.slice(p + 1,u).some(m => activeMessage(m) && !m.avereth_unplayed)) ctx.unbookedArrival = unbookedArrival(chat[p], before);
     const actionInput=actionInputOf(msg);
@@ -946,7 +949,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         } else
         if (isC && !control) {
             if (typeof llm !== 'function') throw new Error('Runtime V4 needs an LLM call for the planner');
-            r = await plannedTurn(chat, content, { u, before, ir, inputHash, llm, previous: retryBoard ? r : null, isCurrent: current });
+            r = await plannedTurn(chat, content, { u, before, ir, inputHash, llm, previous: retryBoard ? r : null, isCurrent: current, settings });
             if (!current()) return stale();
             r.perf = turnPerf(r, t0, f0, waited);
             if(r.action_error){commit();return {action:'not_executed',dirty:true,index:u,notice:r.action_error};}
@@ -1119,7 +1122,7 @@ export function processReplyAny(chat, id, content, opts = {}) {
 }
 
 /** The extractor's request for reply id, or null when there is nothing to read (not pending, changed, too late). */
-export function extractionRequest(chat, id, content) {
+export function extractionRequest(chat, id, content, { catalogCaps = true } = {}) {
     const msg = chat[id];
     const r = rec(msg);
     if (!activeMessage(msg) || !r || r.extraction?.status !== 'pending' || r.text_hash !== hash32(msg.mes) || laterTurns(chat, id)) return null;
@@ -1136,6 +1139,9 @@ export function extractionRequest(chat, id, content) {
     const cat = extractorCatalog(state, content, {
         extraPlaces: gos, known: !!(o.auth?.c || o.c), c: !!(o.auth?.c || o.c),
         input: [player, msg.mes].filter(Boolean).join('\n'),
+        // .281 Etappe 9 Teil B (F5b): the tiered directories (switch "Verzeichniskappen"); his own words and the booked
+        // outcome decide the full GEAR MARKET as for the narrator (K3, F-P7/ENT-325)
+        caps: catalogCaps !== false, player: player || '', outcome: o,
     });
     let actions = o.kind === 'v4' ? [...o.actions, ...(o.extra || [])].join('\n')
         : o.kind === 'combat' ? 'COMBAT — the engine resolved this round (attacks, damage, movement); report only what else the reply established.'
@@ -1168,7 +1174,7 @@ export function extractionRequest(chat, id, content) {
  * persistence we have. A reply that changed meanwhile, or a later turn already resolved, is left alone.
  * @returns {{changed: boolean, applied?: boolean, failed?: string, late?: boolean}}
  */
-export async function runExtraction(chat, id, content, llm, { hud = 'closed', compactOutput = false, isCurrent = () => true, commit = null } = {}) {
+export async function runExtraction(chat, id, content, llm, { hud = 'closed', compactOutput = false, isCurrent = () => true, commit = null, catalogCaps = true } = {}) {
     if (!isCurrent()) return { changed: false, cancelled: true };
     // .127: a broken record stops here, before any provider request; the pending record stays untouched (a plain
     // result, no exception: the host's failure path would book extract.failed)
@@ -1178,7 +1184,7 @@ export async function runExtraction(chat, id, content, llm, { hud = 'closed', co
     };
     const blocked = blockedAt();
     if (blocked) return { changed: false, foldBlocked: blocked };
-    const req = extractionRequest(chat, id, content);
+    const req = extractionRequest(chat, id, content, { catalogCaps });
     if (!req) return { changed: false };
     // A provider failure may be caused by a swipe, edit, or newer Engine turn.
     // Do not spend another LLM call when the original reply is no longer current.

@@ -182,6 +182,40 @@ export const SOURCES = Object.freeze([
 ].map(Object.freeze));
 
 export const REGISTER = new Map(SOURCES.map((s, i) => [s.id, { ...s, index: i, roles: s.roles || ['N'] }]));
+
+/**
+ * .281 Etappe 9 Teil B (F5b; Fachplan F §3.3.5, §3.7, §10.3 F5b; ENT-267, ENT-325, ENT-333, ENT-334): the directories of
+ * the planner's (P) and the extractor's (X) CATALOG, class V. Each has a protected tier (always shown in full: what the
+ * turn refers to or mechanically needs, and the known names of his message and of the last reply) and a ranked tier up
+ * to its cap; the cap (`kappe.entries`) is the plan's starting value (Richtkappe) behind the switch "Verzeichniskappen"
+ * (settings.catalogCaps, on unless false; off: the directories of .280). A cap only shortens what a prompt SHOWS: every
+ * id stays a valid reference (schema, validator, agency guard read the whole lists), and the `rest` says how the rest
+ * is reached. Perspective is filtered before the selection (only what Alaric knows can be named into a tier).
+ * Kept apart from SOURCES: these are no sections of the narrator's block and take no part in its packing or order.
+ */
+export const DIRECTORIES = Object.freeze([
+    { id: 'places', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 24 }, wachstum: 'bekannte Orte (Geschwister und Kinder)',
+        geschuetzt: 'aktueller Ort, Ausgänge, Dungeons der RECENT ROUTE, aktive Jagdorte, Ort vor dem Dungeon, Elternort, Dungeon des Raums, Siedlung und Halle, Ziele dieses Zuges, genannte bekannte Orte',
+        gereiht: 'zuletzt besuchte zuerst; dann neue Orte der Siedlung, Realmstädte und Hallen, Dungeons, berichtete Orte; nie besuchte Geschwister und Kinder zuletzt',
+        rest: 'über Namen auflösbar (Ortsbuch resolvePlaceRef); jede bekannte Orts-ID bleibt gültig (valid_places)' },
+    { id: 'ancestry', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 24 }, wachstum: 'gelistete Orte mit Population',
+        geschuetzt: 'Kette des aktuellen Ortes und der Ziele dieses Zuges', gereiht: 'gezeigte Orte mit Population, Gebietsstufen oder Jagdbezug', rest: 'PLACES ohne Populationsbezug' },
+    { id: 'objects', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 16 }, wachstum: 'Inventar',
+        geschuetzt: 'Ausgerüstetes, eben Erhaltenes oder Benutztes, Genanntes, Vertragsgegenstände, Dinge hier und bei Anwesenden',
+        gereiht: 'übrige gehaltene Dinge, neueste zuerst', rest: 'Kurzzeile id (Name, Menge); jede ID bleibt gültig' },
+    { id: 'quests', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 6 }, wachstum: 'aktive Verträge',
+        geschuetzt: 'angebotene, Reise-, genannte Verträge, Ziel oder Geber hier, in einer Gildenhalle jeder Gildenvertrag', gereiht: 'übrige aktive in Bestandsreihenfolge',
+        rest: 'Kurzzeile id (Titel · Status); jede ID bleibt gültig' },
+    // the plan names no cap ("Szenengröße bleibt sichtbar"): the register's cap of the narrator's ACTIVE SCENE cards
+    { id: 'present', roles: ['P', 'X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 12 }, wachstum: 'Szenengröße',
+        geschuetzt: 'Begleiter, Handelnde (Kampf, Angebot), Genannte', gereiht: 'übrige Anwesende in Szenenreihenfolge', rest: 'Kurzzeile id [Handle]; jede ID bleibt gültig' },
+    // F-P7/ENT-325: in full in a trade or where equipment is actually traded this turn (the narrator's K3 rule), else compact
+    { id: 'gear_market', roles: ['P', 'X'], klasse: 'V', perspektive: 'welt', kappe: { tokens: 460 }, wachstum: 'Inhalt je Build',
+        geschuetzt: 'vollständig bei Handel hier (offenes Angebot, Gebot, eigene Kauf-/Verkaufsentscheidung) oder Ausrüstungshandel dieses Zuges (K3)',
+        gereiht: '–', rest: 'P: eine Hinweiszeile; X: Hinweis mit BASES und QUALITY (Pflichtfelder einer Ausrüstungszeile)' },
+].map(Object.freeze));
+/** The starting caps of the directories (entries), by directory id. */
+export const DIRECTORY_CAPS = Object.freeze(Object.fromEntries(DIRECTORIES.filter((d) => d.kappe.entries).map((d) => [d.id, d.kappe.entries])));
 /** The person sources (Fachplan F §3.2 K6) the shared person selection of Teil B (§3.3.4) fills, one level each. */
 export const PERSON_SOURCES = Object.freeze(SOURCES.filter((s) => s.kanal === 'person').map((s) => s.id));
 /**

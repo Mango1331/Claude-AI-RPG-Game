@@ -34,7 +34,7 @@ import { objectiveText, proofText as guildProofText, defeatTally, tallyText, rea
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
 import { paidLodging, ammoStacks, offerLocationWhy, purchaseQuantityLimit, linePrice } from './v4/trade.js';
-import { settlementLife, tradeVenueRe } from './v4/settlement.js';
+import { settlementLife, gearTradeTurn } from './v4/settlement.js';
 import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, LEGACY_ORDER, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
 
@@ -1097,18 +1097,9 @@ export function buildContext(state, content, opts = {}) {
     // "armor" or "shield-sense") at a seller or a shop: a present person whose role a gear trade or the shop words of
     // rules.settlements name, or one with an open offer here, or the place he is at or goes to by such a name; or his
     // trade this turn (buy, sell, accepting an offer) together with such words. The first talk with a smith before any
-    // offer exists is such a turn.
-    const gearOfferHere = Object.values(state.offers || {}).some(o => o.status === 'open' && !o.bid && state.scene.present.includes(o.seller) && o.lines.some(l => l.profile?.kind === 'gear'));
-    const gearWords = /\b(?:shop|buy|sell|merchant|smith|blacksmith|gear|equipment|armou?r|weapon|shield|staff|staves|focus|sword|bow|robes?)\b/i.test(input || '');
-    const venueRe = gearWords ? tradeVenueRe(content) : null;
-    const roles = (id) => [state.entities[id]?.name, truth(state, id, 'occupation')[0]?.o, state.entities[id]?.role, ...(state.entities[id]?.descriptors || [])].filter((x) => typeof x === 'string');
-    const sellerHere = gearWords && state.scene.present.some((id) => state.entities[id]?.kind === 'npc'
-        && (Object.values(state.offers || {}).some((o) => o.status === 'open' && !o.bid && o.seller === id) || (venueRe && roles(id).some((t) => venueRe.test(normText(t))))));
-    const shopPlace = gearWords && venueRe && [state.scene.at, ...(opts.outcome?.auth?.gos || []).map((g) => g.to)].filter(Boolean)
-        .some((id) => venueRe.test(normText(state.places?.[id]?.name || '')));
-    const tradeTurn = gearWords && (opts.outcome?.resolutions || []).some((r) => ['buy', 'sell', 'offer.accept'].includes(r.type));
-    const gearTurn = v4 && rulesetOf(state) >= 2 && !state.encounter && !!(opts.outcome?.auth?.c || opts.outcome?.c)
-        && (gearOfferHere || sellerHere || shopPlace || tradeTurn);
+    // offer exists is such a turn. .281 Etappe 9: the one rule (src/v4/settlement.js gearTradeTurn), unchanged, which the
+    // planner's and the extractor's catalogs read too (F-P7/ENT-325)
+    const gearTurn = v4 && gearTradeTurn(state, content, { input, outcome: opts.outcome });
     if (gearTurn) {
         const offers = Object.values(state.offers || {}).filter(o => o.status === 'open' && !o.bid && state.scene.present.includes(o.seller))
             // .281 Teil B (U6/B16): what is left of a lot, never a lot bought up (the old packing's RECORDED GOODS)

@@ -9,7 +9,7 @@
 import { normText } from '../util.js';
 import { numbersIn } from '../economy.js';
 import { isGroup, GROUP_WORDS } from '../delta.js';
-import { statusOf } from '../knowledge.js';
+import { statusOf, knows, PC_LOOK_FACT } from '../knowledge.js';
 import { namesKind } from './domain.js';
 
 // words of a group reference that say how many or which, never who ("the", "all", "the rest of")
@@ -97,4 +97,40 @@ export function resolveRef(s, content, ref, { scope = null, evidence = null, pro
         if (said.length && !said.includes(members.length)) return { kind: 'unclear', ids: [], group: members, why: `the evidence "${evidence.slice(0, 60)}" counts ${said.join(' or ')}, the group is ${members.length}` };
     }
     return { kind: 'all', ids: members };
+}
+
+// ------------------------------------------------------------------------------------------------ .281 Etappe 9 (F5b)
+/**
+ * .281 Etappe 9 (F5b Teil A; Fachplan F §3.4 1., F-P5/ENT-323, ENT-267, ENT-333): the one known person a person's name
+ * means, by the place book's four outcomes (place_book.js resolvePlaceRef):
+ *   {existing: id, short?: true} · {ambiguous: [ids]} · {new: name, distinct?: true} · {invalid: reason}
+ * exact    the person whose whole name it is: the world's identity, as the engine binds references by name (as before);
+ *          of several, the one here, else none (no person is picked by order).
+ * short    a call name or surname: ONE word of the name of exactly one person Alaric has met (perspective before the
+ *          match: one who saw him, knowledge f.pc.appearance, one here or of his party; never a person only told of);
+ *          of several, the one here, else none. A name as written (a capital first letter), never a role word.
+ * distinctFrom  the existing person the report says this one is not (person.new distinct_from): when it is the only
+ *          candidate, the name is a new person of the same name (ENT-323: distinct_from and legitimate namesakes stay).
+ * Identity only (Kanon §2, ENT-323): nothing here writes a name, a known_name or any knowledge; which name Alaric knows
+ * stays the source model's. Pure: reads the state, emits nothing.
+ * @param {object} s state
+ * @param {string} name the reported name
+ * @param {{distinctFrom?: string|null}} [opts]
+ */
+export function resolvePersonRef(s, name, { distinctFrom = null } = {}) {
+    const q = normText(String(name ?? '').trim());
+    if (!q) return { invalid: 'a person needs a name' };
+    const people = Object.values(s.entities || {}).filter((e) => e.kind === 'npc' && e.name);
+    const here = (e) => (s.scene?.present || []).includes(e.id);
+    const pick = (hits, extra = {}) => {
+        if (hits.length === 1) return hits[0].id === distinctFrom ? { new: String(name).trim(), distinct: true } : { existing: hits[0].id, ...extra };
+        const present = hits.filter((e) => here(e) && e.id !== distinctFrom);
+        return present.length === 1 ? { existing: present[0].id, ...extra } : { ambiguous: hits.map((e) => e.id) };
+    };
+    const exact = people.filter((e) => normText(e.name) === q);
+    if (exact.length) return pick(exact);
+    if (!/^[a-z][a-z'’-]{2,}$/.test(q) || !/^\p{Lu}/u.test(String(name).trim())) return { new: String(name).trim() };
+    const met = (e) => here(e) || !!s.party?.members?.[e.id] || knows(s, e.id, PC_LOOK_FACT);
+    const short = people.filter((e) => { const w = normText(e.name).split(/[^a-z'’-]+/).filter(Boolean); return w.length > 1 && w.includes(q) && met(e); });
+    return short.length ? pick(short, { short: true }) : { new: String(name).trim() };
 }

@@ -18,9 +18,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 5 | Handel, Besitz, Benutzen | abgeschlossen | `ddd544fd` |
 | 6 | Ausrüstungsprofil, E1 | abgeschlossen | `a0982660` |
 | 7 | Lernen, Attributverteilung | abgeschlossen | `e2de7f9d` |
-| 8 | F5a Kontextarchitektur | abgeschlossen | dieser Commit |
-| 9 | F5b Auflösung, gestufte Verzeichnisse | offen (nächste) | |
-| GR1 | Gegenreview 1 | offen | |
+| 8 | F5a Kontextarchitektur | abgeschlossen | `65286c80` |
+| 9 | F5b Auflösung, gestufte Verzeichnisse | abgeschlossen | dieser Commit |
+| GR1 | Gegenreview 1 | offen (nächste) | |
 | 10 | B Paket 2, Hinweisplatz | offen | |
 | 11 | C-1, C-2, C-3 (3.1–3.3) | offen | |
 | 12 | Ankerkern G-M0, D1a, I-P0 | offen | |
@@ -32,7 +32,7 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 
 | Vertrag | Ausgang | aktuell | angehoben in |
 |---|---|---|---|
-| Extractor | extract-5.30 | extract-5.30 | – |
+| Extractor | extract-5.30 | extract-5.31 | Etappe 9 (gestufte Verzeichnisse, GEAR MARKET kompakt) |
 | Delta | delta-1.19 | delta-1.20 | Etappe 5 (object.new.qty min 1) |
 | Kommandos | cmd-1.9 | cmd-1.10 | Etappe 4 (activity.watch/shelter); Notiz erweitert Etappe 5 (offer.accept lines) |
 | Brett | board-5.5 | board-5.5 | – |
@@ -44,6 +44,7 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | Schalter | Etappe | Standard | Wirkung |
 |---|---|---|---|
 | Kontextplan v2 (`contextPlan`) | 8 | an | F5a-Packverfahren (Register, Pflichtfelder, Regelkontingent `rulesBudget` 800, flexibles Budget `contextBudget` 2.400); aus = Packverfahren .280 (Budget 1.400) ohne Verlust mechanisch notwendiger Angaben |
+| Verzeichniskappen (`catalogCaps`) | 9 | an | gestufte P/X-Verzeichnisse (PLACES 24, ANCESTRY 24, OBJECTS 16, QUESTS 6, PRESENT 12; GEAR MARKET voll nur bei Handel); aus = Verzeichnisse .280 (bytegleich geprüft) |
 
 ## Reviewtore
 
@@ -772,4 +773,95 @@ Engine-Shop, Preisdeckel, neue Währungseinheit, Preise und Sortimente: kein Cod
 - Beobachtung b16-rogue-sale#71: Kaufen und Lesen im selben Zug mit alter Planner-Antwort ergibt NOT LEARNING; außerhalb F5a, nicht untersucht.
 - `npm test` und Replay laufen in Etappe 14.
 
-**Nächste offene Etappe:** 9.
+---
+
+## Etappe 9 – F5b Auflösung und gestufte Verzeichnisse
+
+**Umfang.**
+- Teil A: Personen- und Gegenstandsauflösung vor den Kappen.
+- Teil B: gestufte Planner- und Extractor-Verzeichnisse, GEAR MARKET situativ, Abnahme.
+- Grundlage: Fachplan F §3.3.5, §3.4–§3.7, §10.3 F5b, §11; F-P5/F-P7; ENT-267, 323, 325, 333, 334; Wirtschaftsreview U5; Kanon §2/§3, E1-B.
+- Nicht vorhanden: Wortliste, Zusatzzug, Modellaufruf, Save-Migration, neue Invariante (reine Projektion).
+- Unverändert: Narratorvertrag, Balance, Speicherform, Revisionsdienst.
+
+**Teil A – Auflösung (immer an).**
+- Personen (`identity.js resolvePersonRef`, eingebaut in `world.js person.new` und `idOf`): Gilt für den exakten Namen oder einen eindeutigen Ruf- oder Nachnamen einer Person, der Alaric begegnet ist.
+  - Ist sie hier, wird daraus `enter`; ist sie anderswo, `npc_continuity` wie beim vollen Namen.
+  - Bei Mehrdeutigkeit gilt die Anwesende, sonst `npc_identity`; es entsteht keine Person.
+  - `distinct_from` erhält Namensvettern.
+  - Kein Namenswissen aus der Auflösung.
+- Gegenstände: U5 – eigenes Gepäck ist keine Quelle eines TAKE (`takeSources`). „Existiert bereits“ greift bei gleichem anwesendem Halter bzw. gleichem Ort und Behälter; eine eigene Quelle (`in`) erlaubt ein zweites Stück.
+- Orte: `place_book.js` unverändert.
+
+**Teil B – gestufte Verzeichnisse.**
+- Register `DIRECTORIES` (Klasse V, Rollen P/X) in `src/context_sources.js`, außerhalb der Erzählerquellen. Startkappen nach Plan: PLACES 24, PLACE ANCESTRY 24, OBJECTS 16 voll, QUESTS 6 ausführlich; PRESENT 12 voll (siehe Entscheidungsbedarf).
+- `buildCatalog`/`extractorCatalog` (`src/v4/catalog.js`, `directoryOf`), Rendern in `interpret.js catalogText`.
+- Geschützt:
+  - Orte: Ausgänge, Route-Dungeons, aktive Jagdorte, Eltern- und Außenort, Dungeon des Raums, Siedlung und Halle, Ziele des Zuges.
+  - Gegenstände: Ausgerüstetes, eben Erhaltenes oder Benutztes, Vertragsdinge, Dinge hier und bei Anwesenden.
+  - Verträge: angebotene, Reise, Ziel oder Geber hier; in der Halle jeder Gildenvertrag.
+  - Personen: Begleiter und Handelnde.
+  - Immer: bekannte Namen aus Spielertext und letzter Antwort bzw. gelesener Antwort (Stringabgleich wie NOT HERE, nur nach Perspektivfilter `knownPlaceIds` bzw. Katalogeinträge).
+- Gereiht: Orte zuletzt besucht zuerst, dann neue Orte der Siedlung, Realmstädte und Hallen, Dungeons, berichtete Orte; nie besuchte Geschwister und Kinder zuletzt.
+- Rest:
+  - Kurzzeile für Dinge, Verträge und Anwesende.
+  - Orte: Hinweis „and N more places he knows …“; sie werden per Name gefunden (Ortsbuch).
+- Gekappt wird nur die Darstellung: Jede ID bleibt gültige Referenz (Schema, Validator, Agency-Wächter lesen die vollen Listen).
+- PLACE ANCESTRY (X): Kette von hier und von den Zielen des Zuges, dazu gezeigte Orte mit Population, Gebietsstufen oder Jagdbezug.
+- Dungeon-, Roster- und Etagenzeilen (GPT-DQ-07) sind kein Verzeichnis und werden nie gekappt.
+
+**GEAR MARKET (F-P7/ENT-325).**
+- Voll bei Handel hier (offenes Angebot oder Gebot einer anwesenden Partei, eigene offene Kauf- oder Verkaufsentscheidung) oder bei Ausrüstungshandel dieses Zuges.
+- Für Letzteres gilt die K3-Regel des Erzählers. Sie ist bytegleich als `settlement.js gearTradeTurn` herausgelöst; `context.js` nutzt dieselbe Funktion.
+- Sonst kompakt: Planner eine Zeile (195 statt 1.817 Zeichen); Extractor Kategorien, BASES und QUALITY (1.147 Zeichen), weil jede Ausrüstungszeile `base` und `quality` braucht.
+
+**Messung** (Messblatt [`build281/e9_verzeichnisse/MESSBLATT_F5B.md`](build281/e9_verzeichnisse/MESSBLATT_F5B.md)). Nur vorhandene Werkzeuge und Fixtures plus Kurzproben im Speicher.
+
+| Prüfmaß | Ziel | Ergebnis |
+|---|---|---|
+| M-R Orte | 100 %, 0 Duplikate | 21/21 gekappte bekannte Orte per Name; GO `{new}` → bestehende ID, kein zweiter Ort (Test) |
+| M-R Personen/Dinge | 100 % | jede ID im Text, Schema-IDs mit/ohne Kappen gleich; abwesende Begegnete per Rufname (Teil A) |
+| M-N | ≥ 95 % | 56/56 (`go_ziele_rang.mjs` + Stufenprobe; höchstens 18 gezeigt, keine Kappe) |
+| M-W 5.000/1.000 | ≤ 1,2 | Planner ×1,08, Extractor ×1,06 (vor Teil B ×1,54 / ×1,62) – Kurzprobe auf .279-Zählgrößen |
+| Wissensleck | 0 | 0 (Test) |
+| Schalter aus | heutige Verzeichnisse | 58 Zustände bytegleich |
+
+- Modern-Korpus, 89 Zustände: keine Kappe greift. GEAR MARKET ist 20× voll; Katalogtext Planner −17,9 %, Extractor −9,0 %.
+- `scaling262.mjs`, 1.000 Orte: 97.127 / 156.299 → 7.059 / 9.929 Zeichen. Die Bauzeit ist im Rauschen gleich.
+- Linearer Rest: nur Kurzzeilen nach Inventar- und Szenengröße.
+- Ein echter 5.000er-Lauf ist nicht gemessen (keine Chats, Nutzeranweisung).
+
+**Rot/Grün.**
+- `tests/v4/r281_resolution.test.js` (Teil A, 5 Tests): rot an 502b4c76, jetzt grün.
+- `tests/v4/r281_directories.test.js` (Teil B, 5 Tests: Stufen/Kappen, Schalter, GEAR MARKET, M-R, Wissensleck): Sollnachweis der neuen Mechanik, an base280 rot (Modul fehlt), jetzt grün.
+- Angepasst mit Begründung:
+  - `npc209_reference_recall` (Teil A: kein Duplikat npc.marta mehr);
+  - `fixes_4_1_5` (extract-5.31).
+- Schutz grün: 182 betroffene Dateien per grep (Katalog, Planner, Extractor, GEAR MARKET, Kontextaufbau, alle r281_*), 2.252/2.252.
+- `replay.test.js` 31/33, die zwei roten wie an HEAD.
+
+**Neue Tests:** `r281_resolution`, `r281_directories`.
+
+**Schalter:** „Verzeichniskappen“ (`settings.catalogCaps`, Standard an; Oberfläche „Directory caps (planner/extractor)“). Aus = Verzeichnisse von .280. Die Auflösung aus Teil A hat keinen Schalter.
+
+**Vertragsversionen.**
+- Angehoben: **extract-5.30 → extract-5.31** (gestufter Extractor-Katalog; Format, Schema und Regeln unverändert; einzige Anhebung im Auftrag).
+- Nur Notiz erweitert, nicht angehoben: plan-c0.3 (Teil B) und delta-1.20 (Teil A).
+- Unverändert: cmd-1.10, board-5.5, interp-4.6, Narratorvertrag, ENGINE_VERSION, Manifest, package.json.
+
+**Entscheidungsbedarf.**
+1. **PRESENT-Startwert:** Gebaut sind 12 volle Einträge (Registerkappe present), darüber die Kurzzeile; der Plan nennt keine Zahl. Eine Kurzzeile für alle nicht Geschützten würde Rollen- und Aussehensbezüge der Bindung unzugänglich machen (ENT-334).
+2. **Kompakter Extractor-Markt:** Er enthält Kategorien, BASES und QUALITY. Offen: so belassen oder kleiner.
+3. **Ausrüstungsauskunft ohne Händler oder Laden:** Sie bleibt kompakt (wie K3). Mehr ginge nur über ein typisiertes Feld.
+4. **Aus Teil A:** Plausible Rückkehr per `person.new`; zweites gleichnamiges Stück ohne eigene Quelle bei derselben Person.
+
+**Offen.**
+- Modern-Replay-Prompt-Fingerabdrücke (GEAR MARKET kompakt, extract-5.31): Etappe 14.
+- Natürlicher Spieltest.
+- OBJECTS-Kurzzeile mit Menge.
+- Aus Teil A: Personen nur vom Hörensagen; Fakten zu abwesenden Begegneten per Rufname werden jetzt gebucht.
+- `npm test` und `replay:check`: Etappe 14.
+
+**Schnittpunkt nach Etappe 9 (Auftrag §1):** Stabilisierung plus Kontextarchitektur liegen vor. Als Nächstes folgt Gegenreview 1.
+
+**Nächste offene Etappe:** Gegenreview 1.

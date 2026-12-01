@@ -10,6 +10,8 @@
 //                 "the fishmonger", an area attack in the press of the market)
 import { normText, slug, formatClock } from '../util.js';
 import { settlementOf, placeName } from './domain.js';
+import { truth } from '../knowledge.js';
+import { rulesetOf } from '../content.js';
 
 const cfg = (content) => content.rules.settlements || null;
 
@@ -144,6 +146,30 @@ export function tradeVenueRe(content) {
     const c = cfg(content);
     if (!c) return null;
     return wordsRe([...c.trades.filter((tr) => GEAR_TRADES.includes(tr.key)).map((tr) => tr.words), c.shop_words].join('|'));
+}
+
+// K3 (pilot 01 B2, .176): the words of his own message that speak of buying, selling or equipment (never the reply's)
+const GEAR_WORDS = /\b(?:shop|buy|sell|merchant|smith|blacksmith|gear|equipment|armou?r|weapon|shield|staff|staves|focus|sword|bow|robes?)\b/i;
+/**
+ * K3 (pilot 01 B2, .176), the one rule of an equipment trade THIS turn (moved here unchanged from src/context.js for the
+ * catalogs of .281 Etappe 9; F-P7/ENT-325): a present seller's open equipment offer; or his own message speaks of buying
+ * or selling gear (never the last reply's "armor" or "shield-sense") at a seller or a shop: a present person whose role
+ * a gear trade or the shop words of rules.settlements name, or one with an open offer here, or the place he is at or
+ * goes to by such a name; or his trade this turn (buy, sell, accepting an offer) together with such words. The first
+ * talk with a smith before any offer exists is such a turn. Only on the semantic path (outcome c), ruleset 2, no fight.
+ */
+export function gearTradeTurn(state, content, { input = '', outcome = null } = {}) {
+    if (rulesetOf(state) < 2 || state.encounter || !(outcome?.auth?.c || outcome?.c)) return false;
+    const gearOfferHere = Object.values(state.offers || {}).some(o => o.status === 'open' && !o.bid && state.scene.present.includes(o.seller) && o.lines.some(l => l.profile?.kind === 'gear'));
+    const gearWords = GEAR_WORDS.test(input || '');
+    const venueRe = gearWords ? tradeVenueRe(content) : null;
+    const roles = (id) => [state.entities[id]?.name, truth(state, id, 'occupation')[0]?.o, state.entities[id]?.role, ...(state.entities[id]?.descriptors || [])].filter((x) => typeof x === 'string');
+    const sellerHere = gearWords && state.scene.present.some((id) => state.entities[id]?.kind === 'npc'
+        && (Object.values(state.offers || {}).some((o) => o.status === 'open' && !o.bid && o.seller === id) || (venueRe && roles(id).some((t) => venueRe.test(normText(t))))));
+    const shopPlace = gearWords && venueRe && [state.scene.at, ...(outcome?.auth?.gos || []).map((g) => g.to)].filter(Boolean)
+        .some((id) => venueRe.test(normText(state.places?.[id]?.name || '')));
+    const tradeTurn = gearWords && (outcome?.resolutions || []).some((r) => ['buy', 'sell', 'offer.accept'].includes(r.type));
+    return !!(gearOfferHere || sellerHere || shopPlace || tradeTurn);
 }
 
 /** The trades a want names ("a store to sell the monster parts to" → monster parts); all of them when it names none. */

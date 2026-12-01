@@ -1,0 +1,83 @@
+{
+ "chat": "originals/chat.jsonl",
+ "known": 12,
+ "listed": 8,
+ "unlisted": 4,
+ "probes": 4,
+ "resolved": 0,
+ "duplicates": 0,
+ "rows": [
+  {
+   "target": "loc.mossback_warrens.l1_s1",
+   "name": "part 1 of level 1",
+   "kind": "interior",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": false,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.mossback_warrens.l1_s2",
+   "name": "part 2 of level 1",
+   "kind": "interior",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": false,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.mossback_warrens.l1_s3",
+   "name": "part 3 of level 1",
+   "kind": "interior",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": false,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.mossback_warrens.l1_s4",
+   "name": "part 4 of level 1",
+   "kind": "interior",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": false,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  }
+ ]
+}

@@ -365,7 +365,9 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         // in a fight, a creature whose new ref this report commits is a newcomer: its name ("Cellar Rat") is its kind,
         // shared with the fighters, who are named by their labels; it neither merges it with one of them nor names it
         const joins = kind === 'creature' && !!state.encounter && committedRefs.has(refKey(n.ref));
-        const existing = resolve(n.ref) || (n.name && !joins ? resolve(n.name) : null);
+        // .281 Etappe 9 (F5b, ENT-323): a newcomer Runtime V4 established as distinct from the known person of this name
+        // (person.new distinct_from) is not bound to that one by the name
+        const existing = resolve(n.ref) || (n.name && !joins && !n.newcomer ? resolve(n.name) : null);
         if (existing && existing !== 'pc' && state.entities[existing]) {
             newRefs.set(normText(n.ref), existing);
             placed.add(existing);

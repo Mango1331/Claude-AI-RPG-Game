@@ -37,7 +37,12 @@ export function worldVocab(vocab, state) {
     };
 }
 
-export const EXTRACTOR_VERSION = 'extract-5.30';
+// .281 Etappe 9 Teil B (F5b; Fachplan F §3.3.5, F-P7/ENT-325, ENT-334): extract-5.31 – the CATALOG's directories are
+// tiered (switch "Verzeichniskappen"): PLACES with the protected and the first ranked places and a note of the others
+// (found by their names), PLACE ANCESTRY with the chain of here and this turn's destinations and the places with a
+// population, OBJECTS of his beyond the cap as a short line, QUESTS beyond six as a short line; GEAR MARKET in full in a
+// trade, else a compact line with BASES and QUALITY. The answer format, the schema and the rules are unchanged.
+export const EXTRACTOR_VERSION = 'extract-5.31';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 

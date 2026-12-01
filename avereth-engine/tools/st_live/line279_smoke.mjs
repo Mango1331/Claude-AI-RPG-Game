@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { actionPrefix } from '../../src/action_input.js';
 
 const CHIEF = 'mon.mossback_warrens_c1_l1_e3', DOLE = 'npc.dole';
 let replies = null;
@@ -31,10 +32,16 @@ export async function line279Smoke({ page, idle, calls, out, onReload }) {
     }
     // the fight as this build plays it: the chat to M42, then his HUD action of M43 (Flame Lance on the Chief, then a
     // step back) without its old record, played now (no planner: a HUD action), narrated and extracted by the mock
-    async function playM43() {
+    async function playM43({ lead = false } = {}) {
         const own = structuredClone(chat[43]);
         delete own.extra.avereth;
-        await seed([...chat.slice(0, 43), own]);
+        // .280 (FV2): Dole's accepted agreement (M19) giving Alaric the tactical lead ("follow your lead": terms.tactics)
+        const before = chat.slice(0, 43).map((m, i) => (lead && i === 19 ? (() => { const x = structuredClone(m);
+            for (const e of x.extra?.avereth?.events || []) if (e.t === 'party.agreement' && e.d?.who === DOLE) e.d.terms = { ...e.d.terms, tactics: true };
+            return x; })() : m));
+        // the changed record is a changed world for the stored HUD action: its base revision follows it
+        if (lead && own.extra?.avereth_action_input) own.extra.avereth_action_input.base_revision = actionPrefix([...before, own], 43);
+        await seed([...before, own]);
         replies = { narrator: chat[44].mes, extract: '{"scene":"here","expected":{},"deltas":[]}' };
         const from = calls.length;
         await page.evaluate(async () => { await SillyTavern.getContext().generate('normal'); });
@@ -136,7 +143,7 @@ export async function line279Smoke({ page, idle, calls, out, onReload }) {
         // K4.2: the dialog in the draft, his turn instead of the drafted attack
         v = await look();
         checks.askShown = !!v.ask && !v.ask.hidden && v.ask.inPanel && v.ask.summary === 'Taktik an Dole …' && v.ask.button === 'Statt der Aktion fragen'
-            && /die gewählte Aktion wird nicht ausgeführt/.test(v.ask.note) && v.ask.options.some(([val, text]) => val === 'npc.dole protect pc' && /fängt keine Angriffe ab/.test(text));
+            && /die gewählte Aktion wird nicht ausgeführt/.test(v.ask.note) && v.ask.options.some(([val]) => val === 'npc.dole protect pc') && /fängt keine Angriffe ab/.test(v.ask.note);
         checks.noClaimBefore = !/agreed|zugestimmt/i.test(v.status + (v.ask?.note || ''));
         replies = { party_decision: (req) => { const { invitation, who } = JSON.parse(req.messages.at(-1).content); return JSON.stringify({ invitation, who, decision: 'accept' }); },
             narrator: 'Dole shifts half a step to keep the Chief\'s spear off Alaric\'s side, axe ready.', extract: '{"scene":"here","expected":{},"deltas":[]}' };
@@ -168,6 +175,37 @@ export async function line279Smoke({ page, idle, calls, out, onReload }) {
         const loaded = await snap();
         v = await look();
         checks.reload = loaded.errors === 0 && loaded.failures === 0 && loaded.length === declined.length && v.cells === 7;
+        // .280 (FV2, ENT-306): with the tactical lead agreed, the draft's request is an instruction: it holds at once, no
+        // party_decision and no turn of his; the drafted attack stays for his own send
+        await playM43({ lead: true });
+        await panel().locator(`[class*="avereth-combat-table"] [data-avereth-select-target="${CHIEF}"]`).click();
+        await panel().locator('[data-avereth-select-skill="mage.flame_lance"]').click();
+        await page.waitForTimeout(200);
+        v = await look();
+        const roundBefore = (await snap()).round, c2 = calls.length;
+        notes.lead = { ask: v.ask, sendRow: v.sendRow };
+        checks.leadOffered = !!v.ask && !v.ask.hidden && v.ask.summary === 'Anweisung an Dole …' && v.ask.button === 'Anweisen' && /kostet keinen Zug/.test(v.ask.note) && v.sendRow;
+        await page.locator('#avereth-tactic-ask > summary').click();
+        await page.locator('#avereth-tactic-ask select').selectOption('npc.dole protect pc');
+        await page.locator('#avereth-tactic-send').click();
+        await idle();
+        const led = await snap();
+        v = await look();
+        notes.lead.after = { purposes: calls.slice(c2).map((c) => c.purpose), member: led.member, lastUser: led.lastUser, round: led.round, roundBefore, sendRow: v.sendRow };
+        checks.leadNoCallNoTurn = led.lastUser === '#party tactic npc.dole protect pc' && !calls.slice(c2).some((c) => c.purpose === 'party_decision')
+            && led.member?.priority?.kind === 'protect' && led.member.priority.target === 'pc' && led.round === roundBefore && !(led.outcome?.records || []).some((r) => r.actor === 'pc');
+        checks.leadKeepsDraft = v.sendRow && !/Die Welt hat sich geändert/.test(v.status);
+        notes.lead.status = v.status;
+        // the drafted attack is then his own turn, carried out with Dole's new priority (narrated and read by the mock)
+        replies = { narrator: 'Alaric looses the lance at the Chief while Dole keeps the spear off him.', extract: '{"scene":"here","expected":{},"deltas":[]}' };
+        const c3 = calls.length;
+        await page.locator('#avereth-action-send').click();
+        await idle();
+        const sent = await snap();
+        notes.lead.sent = { purposes: calls.slice(c3).map((c) => c.purpose), records: sent.outcome?.records, member: sent.member?.priority };
+        checks.leadThenOwnAction = (sent.outcome?.records || []).some((r) => r.actor === 'pc' && r.kind === 'attack') && sent.member?.priority?.kind === 'protect' && !calls.slice(c3).some((c) => c.purpose === 'party_decision');
+        // nothing of it left in the composer for the campaign that follows
+        if (!(await page.locator('#avereth-action-send-row').isHidden())) await page.locator('#avereth-action-clear').click().catch(() => {});
     } catch (error) {
         checks.error = String(error?.stack || error).slice(0, 600);
     } finally {

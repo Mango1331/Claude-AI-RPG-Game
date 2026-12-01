@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { campaign, lastUser, say, walk } from './patch8_lib.js';
 import { loadProductContent } from '../helpers.js';
 import { setRec } from '../../src/host.js';
+import { renderHud, hudMode } from '../../src/hud.js';
 
 test('native rest books the existing pause once with zero model calls when PULSE is closed', async () => {
     const content = await loadProductContent();
@@ -14,7 +15,11 @@ test('native rest books the existing pause once with zero model calls when PULSE
     assert.equal(result.action,'panels');
     assert.equal(game.state().clock.minute - before,120);
     assert.equal(lastUser(game).events.filter(e => e.t === 'pulse.rolled').length,1);
-    assert.match(result.hud, /Free Stat Points 0/);
+    // .280 (Fable U1): without "Altes Charakter- und Party-HUD" the old character panel is not built (the World panel is);
+    // with it, the same panel and its free points as before
+    assert.match(result.hud, /World — Day 1/);
+    assert.doesNotMatch(result.hud, /Free Stat Points/);
+    assert.match(renderHud(game.state(), content, hudMode({ hud: 'closed', legacyHud: true }), { showFreePoints: true }), /Free Stat Points 0/);
 });
 
 test('native rest routes an open, interrupting PULSE to narration with partial time booked', async () => {

@@ -31,7 +31,7 @@
 import { hash32, normText, formatClock } from '../util.js';
 import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION } from './domain.js';
 import { rulesetOf } from '../content.js';
-import { dayPart, townExposure } from './settlement.js';
+import { dayPart, townExposure, headNoun } from './settlement.js';
 import { trueDungeonOf } from './dungeon.js';
 import { livingOf, floorAt, wanderSlot, companiesHere, encounterRoster, slotSay } from './living.js';
 import { sceneHandle } from './scene_handles.js';
@@ -183,8 +183,9 @@ function roofed(s, content, at) {
     const R = content.rules.pulse.pause || {};
     const exact = new Set(R.roofed_words || []);
     const suffix = R.roofed_suffixes || [];
-    return normText(p.name || '').split(/[^a-z]+/).filter(Boolean).map((w) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w))
-        .some((w) => exact.has(w) || suffix.some((x) => w.length > x.length && w.endsWith(x)));
+    // .280 (Fable F6, W8): by the name's head noun (settlement.js headNoun): "Old Mill ruins" are ruins, no roof
+    const w0 = headNoun(p.name), w = w0.length > 3 && w0.endsWith('s') ? w0.slice(0, -1) : w0;
+    return !!w && (exact.has(w) || suffix.some((x) => w.length > x.length && w.endsWith(x)));
 }
 
 /** Before the handlers. Returns the turn's PULSE context (ctx.pulse), or null where PULSE does not run. */
@@ -521,8 +522,10 @@ export const eventCue = d => {
     const cues = CUES[d.kind];
     if (!cues) return '';
     const cue = cues[Math.round(d.roll * 100) % cues.length].toLowerCase();
-    // a passing event of a leg is noticed on the way and passed by; only a halt asks for a decision there
-    if (d.exposure === 'travel' && d.passing) return `Consider ${cue}. Avoid repeating a recent incident. It is passed on the way: tell it in passing, then carry the journey on; what he makes of it later is his choice.`;
+    // a passing event of a leg is noticed on the way and passed by (THE ROAD says how: once); .280 (Fable V5) a halt's
+    // obstacle blocks the way on: the choice is his, never an arrival past it
+    if (d.exposure === 'travel' && d.passing) return `Consider ${cue}. Avoid repeating a recent incident.`;
+    if (d.exposure === 'travel' && d.halt) return `Consider ${cue}. Avoid repeating a recent incident. The way on is blocked here: give the player a concrete choice (a detour, another way, turning back) without reaching the target in this reply.`;
     return `Consider ${cue}. Avoid repeating a recent incident. Give the player a concrete choice and allow ignoring a clue when the route is clear.`;
 };
 const FRAME_TEXT = { wild: 'out in the land', street: 'in the street', inside: 'indoors' };

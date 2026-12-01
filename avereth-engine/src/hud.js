@@ -357,9 +357,19 @@ export function targetChoices(state, content, candidates, sourceIndex) {
     ).join(' ') + '</div>';
 }
 
+/**
+ * .280 (Fable U1): the HUD mode a reply is drawn in. Without "Altes Charakter- und Party-HUD" (settings.legacyHud) the
+ * old character panel and party line are not built at all ("+world": the World panel and the fight's panel only);
+ * replies stored before keep theirs, hidden by the style as before, and turning the setting on draws them again from
+ * the next reply on.
+ */
+export const hudMode = (settings = {}) => (settings.legacyHud === true || settings.hud === 'off' ? settings.hud || 'closed' : `${settings.hud || 'closed'}+world`);
+
 export function renderHud(state, content, mode = 'closed', options = {}) {
+    const worldOnly = typeof mode === 'string' && mode.endsWith('+world');
+    if (worldOnly) mode = mode.slice(0, -'+world'.length);
     if (mode === 'off' || !state.meta?.started || !state.entities.pc?.sheet) return '';
-    const crew = partyView(state,content,true);
+    const crew = worldOnly ? [] : partyView(state,content,true);
     const party = crew.length ? '<div class="avereth-party">Party · '+crew.map(esc).join(' · ')+'</div>' : '';
     if (state.encounter) return combatHud(state, content)+party;
     const s = state.entities.pc.sheet;
@@ -373,10 +383,10 @@ export function renderHud(state, content, mode = 'closed', options = {}) {
     const previews = rows.find(([label]) => label === 'Skills')[1].split('\n');
     const worldSummary = `${formatClock(state.clock.minute).split(' (')[0]} · ${location.brief}${dungeonLevel(state) ? ` · ${dungeonLevel(state)}` : ''}${others ? ` · ${others} present` : ''}`;
     return [
-        panel(state.entities.pc.name || 'Alaric', charSummary, rows.filter(([label]) => label !== 'Skills'), open,
+        ...(worldOnly ? [] : [panel(state.entities.pc.name || 'Alaric', charSummary, rows.filter(([label]) => label !== 'Skills'), open,
             '<div><b>Skills</b>' + Object.keys(s.skills).map((id, index) =>
                 `<details class="avereth-skill-detail"><summary>${esc(previews[index])}</summary><pre>${esc(skillDetails(state,content,id))}</pre></details>`
-            ).join('') + previews.slice(Object.keys(s.skills).length).map(esc).join(' · ') + skillOfferLines(state,content).map(line=>`<div>${esc(line)}</div>`).join('') + '</div>'),
+            ).join('') + previews.slice(Object.keys(s.skills).length).map(esc).join(' · ') + skillOfferLines(state,content).map(line=>`<div>${esc(line)}</div>`).join('') + '</div>')]),
         panel('World', worldSummary, worldRows(state, content).filter(([label]) => label !== 'On the ground'), open, groundItems(state)),
     ].join('\n')+party;
 }

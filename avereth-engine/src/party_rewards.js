@@ -43,6 +43,17 @@ export function vestQuest(s, emit, quest) {
     }
 }
 
+/**
+ * .280 (Fable F19, FV1, ENT-305/315): the one booking of what is earned when a member leaves, for a narrated leave and
+ * the HUD's "remove" alike: every active contract with party work that is ready to turn in vests its special claims
+ * now (half, a fixed fee; idempotent, nothing twice), whichever agreement is the member's current one. A contract not
+ * ready yet leaves the special condition unfulfilled: settleQuest gives the work done its ordinary share.
+ */
+export function vestOnLeave(s, content, emit, contractReady) {
+    for (const q of Object.values(s.quests || {}).filter((x) => x.status === 'active' && x.party_work))
+        if (contractReady(s, content, q, { c: true }).ok) vestQuest(s, emit, q);
+}
+
 export function questEntitlement(rows) {
     return Math.max(0,...rows.map(r=>r.entitlement ?? r.amount),rows.reduce((n,r)=>n+r.paid,0));
 }
@@ -93,7 +104,11 @@ export function settleQuest(s, emit, q) {
     // Ordinary workers: the recorded standard workers, and every member who worked on it under an agreement for this
     // quest without pay of its own (before .277 such a partner was left out of the standard list: User21 R2-01).
     const partners=[...new Set(Object.values(q.party_work || {}).flat())].filter(id=>id!=='pc' && s.party?.members[id] && workAgreement(s,id,q.id));
-    const ordinary=[...new Set([...(q.standard_workers || []),...partners])].filter(id=>!reserved.has(id) && !feeAgreement(s,id,q.id));
+    // .280 (Fable F18, FV1): one rule for both kinds of share: a member who left before the contract was ready keeps the
+    // ordinary share of the work done (as an ordinary worker who left does); the special pay of a fee or half agreement
+    // was earned only where it vested (the contract ready when they left), never in full for a condition not met
+    const leftEarly=(id)=>s.party?.members[id]?.mode==='left';
+    const ordinary=[...new Set([...(q.standard_workers || []),...partners])].filter(id=>!reserved.has(id) && (!feeAgreement(s,id,q.id) || leftEarly(id)));
     const shares=splitPool(Math.max(0,(q.payout_cp || 0)-earned),['pc',...ordinary]);
     for(const who of ordinary) {
         const id=q.id+'/'+who;

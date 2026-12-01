@@ -1,6 +1,6 @@
 import { allyAssets, decisionOf } from './v4/surrender.js';
 import { profileOf, restoreOf, restoreEffect, rankRefusal, freeObjectId } from './v4/items.js';
-import { claim, payClaim, workAgreement, vestQuest, questEntitlement, questFee } from './party_rewards.js';
+import { claim, payClaim, workAgreement, vestQuest, vestOnLeave, questEntitlement, questFee } from './party_rewards.js';
 import { deriveCharacter, fullMana } from './derived.js';
 import { hash32 } from './util.js';
 import { coinEvidence, numberRuns } from './economy.js';
@@ -47,9 +47,20 @@ const UNSUPPORTED_SHARE = new RegExp([
     '\\b(?:two|three|four)[\\s-](?:thirds|quarters|fifths)\\b',
     '\\b(?:a|one)[\\s-](?:third|quarter|fifth)\\s+(?:of|share|cut)\\b',
 ].join('|'), 'i');
+// .280 (Fable F14, W3): a percentage, a fraction or a number pair is a share only where its clause speaks of the share
+// (the pay, the reward, a cut, a split, for me / for you); "I'm 100 percent with you", "a quarter of an hour", "odds
+// are 3:1", "around 6:30" are none. A written ratio ("sixty-forty") or a pair that cannot be a time ("60:40") is one
+const SHARE_CONTEXT = /\b(?:shares?|split|cut|take|takings|payout|pay|paid|reward|loot|spoils|purse|coins?|money|gold|silver|copper|proceeds|bounty|for (?:me|you|us)|to (?:me|you)|mine|yours|each|between us)\b/i;
+const ODDS = /\b(?:odds|chances?|against us|bet|likely)\b/i;
 export function unsupportedShare(words) {
-    const m = UNSUPPORTED_SHARE.exec(String(words || ''));
-    return m ? m[0] : null;
+    for (const clause of String(words || '').split(/[.!?;,\n]+|\s[—–]\s/)) {
+        const m = UNSUPPORTED_SHARE.exec(clause);
+        if (!m || ODDS.test(clause)) continue;
+        const pair = /^(\d{1,3})\s*[:/]\s*(\d{1,3})$/.exec(m[0].trim());
+        const ratio = new RegExp(`^${WORD_TENS}[\\s-]${WORD_TENS}$`, 'i').test(m[0].trim()) || (pair && (Number(pair[1]) > 24 || pair[2].length !== 2 || Number(pair[2]) > 59));
+        if (ratio || SHARE_CONTEXT.test(clause.replace(m[0], ' '))) return m[0];
+    }
+    return null;
 }
 export const shareTalk = (odd) => `PARTY DISCUSSION — "${odd}" is a share the engine cannot book (only ordinary equal shares, half the contract's payout or a fixed fee); nothing was agreed or booked, the talk stays open and they can agree other terms`;
 // .279 (K2.2): wordings of the ordinary equal share, never a special term with one partner
@@ -65,7 +76,9 @@ export function invitationShare(quote, message) {
         const odd = unsupportedShare(words), equal = EQUAL_SPLIT.test(words);
         if (odd && !equal) return { odd };
         if (equal && !odd) return { equal: true };
-        if (odd && equal) return null;
+        // .280 (GPT probe after .279): both in his words: an open question of the share, talk, never the ordinary
+        // invitation without terms
+        if (odd && equal) return { odd, mixed: true };
     }
     return null;
 }
@@ -454,8 +467,8 @@ export function partyDecision(s, content, command, source, actor, emit, contract
         const committed=personalExit || (travel[c.act] && new RegExp('^'+own+'(?:'+travel[c.act]+')\\b','i').test(decision));
         if (!committed || decision.includes('?') || negated.test(decision) || qualified.test(decision) || /\b(?:tomorrow|later)\b/i.test(decision))
             return failure('Quote the change of travel arrangement.');
-        const q=s.quests[s.party.agreements[member.agreement]?.terms.quest];
-        if (q?.status==='active' && q.party_work && contractReady(s,content,q,{c:true}).ok) vestQuest(s,emit,q);
+        // .280 (Fable F19): what is earned on leaving, the same booking as the HUD's "remove" (party_rewards.js)
+        if (c.act==='leave') vestOnLeave(s,content,emit,contractReady);
         memberEvent({wait:'wait',follow:'follow',leave:'left'}[c.act],member.request ? {request:null}:{});
     }
     const response = c.act === 'offer' && actor === 'pc'

@@ -147,7 +147,8 @@ const ARRIVE = { type: 'arrive', at: BG, with: null, forced_by: null };
 
 test('GPT-279-05 (1): a new clerk who speaks at the hall before he sets out stays there, though PULSE halts him on the road; the riders who bar his way are on the road', async () => {
     const g = await toBlackgate('danger');
-    const r = await g.reply('At the counter a young clerk with ink-stained fingers asks him to carry a letter. Then Alaric sets out. On the road two armed riders bar his way.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...CLERK }, { seq: 2, ...RIDER }] });
+    // .280 (Fable F5): the clerk's place is the report's (extractor rule 44), not read from the reply's words
+    const r = await g.reply('At the counter a young clerk with ink-stained fingers asks him to carry a letter. Then Alaric sets out. On the road two armed riders bar his way.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...CLERK, at: AHALL }, { seq: 2, ...RIDER }] });
     const [clerk, rider] = newNpcs(r);
     assert.equal(whereIs(g, clerk), AHALL, 'until fd1772a7: on the road (the halt took any newcomer as its own)');
     assert.equal(whereIs(g, rider), DUSK);
@@ -156,7 +157,8 @@ test('GPT-279-05 (1): a new clerk who speaks at the hall before he sets out stay
 
 test('GPT-279-05 (2): "Alaric reaches Blackgate. A road guard greets him at the gate." is met at Blackgate in either order of the report', async () => {
     const prose = 'Fresh tracks cross the road; he walks on. Alaric reaches Blackgate. A road guard in a dented helm greets him at the gate.';
-    for (const deltas of [[{ seq: 1, ...GUARD }, { seq: 2, ...ARRIVE }], [{ seq: 1, ...ARRIVE }, { seq: 2, ...GUARD }]]) {
+    // .280 (Fable F5): reported at Blackgate (extractor rule 44) in either order; with no place, after the arrival
+    for (const deltas of [[{ seq: 1, ...GUARD, at: BG }, { seq: 2, ...ARRIVE }], [{ seq: 1, ...ARRIVE }, { seq: 2, ...GUARD, at: BG }], [{ seq: 1, ...ARRIVE }, { seq: 2, ...GUARD }]]) {
         const g = await toBlackgate('trace');
         const r = await g.reply(prose, { expected: { 1: { arrived: true, at: BG, with: null } }, deltas });
         assert.equal(g.state().scene.at, BG);

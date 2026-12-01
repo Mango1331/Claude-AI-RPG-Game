@@ -3,9 +3,9 @@ import { applyEvent } from '../state.js';
 import { truth } from '../knowledge.js';
 import { Dice } from '../rng.js';
 import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment, invitationShare, shareTalk } from '../party.js';
-import { payClaim, vestQuest } from '../party_rewards.js';
+import { payClaim, vestOnLeave } from '../party_rewards.js';
 import { contractReady } from './guild.js';
-import {canFight} from '../party_line.js';
+import {canFight, lineBand} from '../party_line.js';
 import { sceneHandle, tacticalHere, sideOf, attackTargetHere } from './scene_handles.js';
 import { trueDungeonOf } from './dungeon.js';
 import { hash32, normText } from '../util.js';
@@ -33,11 +33,23 @@ export function tacticOptions(s,who,content) {
         if (!member.combat && !['watch','rest'].includes(kind)) return [];
         const targets=kind==='target' ? tacticalHere(s,{friendly:false}).filter(id=>sideOf(s,id)==='hostile' && attackTargetHere(s,id)) :
             kind==='protect' ? ['pc',...s.scene.present.filter(id=>id!==who && available(s,id) && sideOf(s,id)==='ally')] : [null];
-        // .279 (K4.2): protecting a person is going for whoever struck them, never stepping into the blows (no interception)
-        const means=kind==='protect' ? ' (greift an, wer diese Person trifft; fängt keine Angriffe ab)' : '';
-        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+(s.encounter?.combatants[target]?.label || sceneHandle(s,content,target)):'')+means}));
+        // .279 (K4.2): protecting a person is going for whoever struck them, never stepping into the blows (no interception);
+        // .280 (Fable §6.2): said once in the note under the choice (ui/model/tactic_ask.js), not in every option
+        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+(s.encounter?.combatants[target]?.label || sceneHandle(s,content,target)):'')}));
     });
 }
+
+/**
+ * .280 (Fable F15): the tactic as the narrator reads it, in English from its kind and target (the German label is the
+ * player's display only)
+ */
+export function tacticText(s, content, kind, target = null) {
+    const name = target === 'pc' ? 'Alaric' : target ? (s.encounter?.combatants[target]?.label || sceneHandle(s, content, target)) : '';
+    return { target: `focus on ${name}`, protect: `protect ${name} (strike whoever attacks them; no intercepting blows)`, independent: 'fight as they judge best',
+        front: 'keep to the front', rear: 'start at the rear', watch: 'keep watch at rest', rest: 'stand down from the watch' }[kind] || kind;
+}
+/** .280 (FV2, ENT-306): the member's accepted agreement gives Alaric the tactical lead (terms.tactics). */
+export const tacticalLead = (s, who) => { const a = s.party?.agreements[s.party?.members[who]?.agreement]; return a?.phase === 'accepted' && !!a.terms?.tactics; };
 
 function readDecision(answer) {
     const text=String(answer.content || '').trim();
@@ -90,10 +102,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
     const active=membersOf(s).filter(m=>m.mode!=='left');
     const memberEvent=(who,mode,extra={})=>{
         const m=s.party?.members[who];
-        if(mode==='left' && m) {
-            const quests=Object.values(s.quests).filter(q=>q.status==='active' && q.party_work);
-            for(const q of quests) if(contractReady(s,content,q,{c:true}).ok) vestQuest(s,emit,q);
-        }
+        if(mode==='left' && m) vestOnLeave(s,content,emit,contractReady);
         emit({t:'party.member',d:{...m,who,mode,at:available(s,who)?s.scene.at:m?.at,request:null,
             previous:m?.revision || 0,source:{actor:'pc',quote:source,turn:s.turn,at:s.scene.at},...extra}});
     };
@@ -107,15 +116,29 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
         if (!option) return result('Select an available companion and tactical request.');
         const id='tactic.'+hash32(revision+'|'+ref);
         const person=s.entities[who], member=s.party.members[who];
+        const told=tacticText(s,content,kind,target);
+        // .280 (FV2, ENT-306, Fable V3): within the tactical lead the companion accepted, an ordinary instruction holds at
+        // once: no model call, no turn of his (his own action of this turn stays his); what the companion then does is
+        // still their own turn in the initiative. A request outside such a lead stays the companion's own decision below
+        if (tacticalLead(s,who)) {
+            memberEvent(who,member.mode,{...tacticalChange(kind,target),source:{actor:'pc',decision:'lead',request:id,quote:source,at:s.scene.at,turn:s.turn}});
+            return result(person.name+' follows Alaric\'s lead: '+told);
+        }
+        // .280 (Fable V3): the decision is made knowing the fight as it stands (no new call: the same one)
+        const enc=s.encounter, me=enc?.combatants[who];
+        const situation=enc && me ? {hp:me.current.hp+'/'+me.fixed.max_hp,
+            ...(target && enc.line?.x && Number.isFinite(enc.line.x[target]) && Number.isFinite(enc.line.x[who]) ? {band_to_target:lineBand(enc.line,who,target)} : target && enc.combatants[target]?.current?.band ? {band_to_target:enc.combatants[target].current.band} : {}),
+            ...(kind==='protect' && target ? {target_struck_this_round:(enc.log || []).some(r=>r.round===enc.round && (r.strikes || []).some(k=>k.target===target))} : {})} : null;
         const messages=[{role:'system',content:'Decide for the named NPC alone whether to accept this specific tactical request. Return only {invitation,who,decision}, with decision accept or decline.'},
             {role:'user',content:JSON.stringify({invitation:id,who,name:person.name,request:{kind,target,person:target?s.entities[target]?.name:null},role:person.sheet?.class,
-                traits:person.descriptors,place:s.places[s.scene.at]?.name,priority:member.priority,formation:member.formation})}];
+                traits:person.descriptors,place:s.places[s.scene.at]?.name,priority:member.priority,formation:member.formation,...(situation?{situation}:{})})}];
         const answer=await ask(messages); call=answer.call;
         const d=readDecision(answer);
         if (!d || d.invitation!==id || d.who!==who || !['accept','decline'].includes(d.decision) ||
             Object.keys(d).some(k=>!['invitation','who','decision'].includes(k))) return result('Tactical decision unavailable.');
         if (d.decision==='accept') memberEvent(who,member.mode,{...tacticalChange(kind,target),source:{actor:who,decision:'accept',request:id,quote:source,at:s.scene.at,turn:s.turn}});
-        const answerLine=person.name+(d.decision==='accept'?' agreed: ':' declined: ')+option.label;
+        // .280 (Fable F15): the narrator's line in English from the tactic itself, never the German label of the choice
+        const answerLine=person.name+(d.decision==='accept'?' agreed to ':' declined to ')+told;
         return {...result(answerLine),...(s.encounter ? {combatRequest:answerLine} : {})};
     }
     const a=s.party?.agreements[ref];

@@ -499,7 +499,8 @@ export function attackAction(ctx, actorId, targetId, skillId, extra = {}) {
     if (retreat && !result.illegal) {
         enc.line.x[actorId]=retreat.to;
         actor.current.cover='none';projectBands(enc);
-        result.after_move={dir:'away',change:retreat.from+' → '+retreat.to};
+        // .280 (Fable F16): the step back as positions of the line (from, to), the text only for display
+        result.after_move={dir:'away',from:retreat.from,to:retreat.to,change:retreat.from+' → '+retreat.to};
     }
     if(from!==enc.line.x[actorId]) {actor.current.cover='none'; result.move={from,to:enc.line.x[actorId],bands:Math.abs(from-enc.line.x[actorId])};}
     result.band=distance(enc,actorId,targetId);

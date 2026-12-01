@@ -40,8 +40,9 @@ export function reportPlace(s, d, emit, { by = null, place }) {
     }
     // a place he has stood at (or one the world was built with) needs no report; a reported one collects its sources;
     // .277 (E1-B): a place of the world he had not learned of is known now, by this report
+    // .280 (Fable F13): the first report makes it known by report, once; a later, independent report adds its source
     if (p.known === KNOWN.unknown) emit({ t: 'place.updated', d: { id: r.id, set: { known: KNOWN.reported }, report } });
-    if (p.known === KNOWN.reported) emit({ t: 'place.updated', d: { id: r.id, set: {}, report } });
+    else if (p.known === KNOWN.reported) emit({ t: 'place.updated', d: { id: r.id, set: {}, report } });
     return { id: r.id };
 }
 

@@ -83,12 +83,14 @@ test('K4.2 "Taktik anfragen" in the draft: the party tab\'s options and command;
     assert.deepEqual(ask.options.map((o) => o.value), own, 'the same requests as the party tab');
     assert.equal(ask.summary, 'Taktik an Dole …');
     assert.equal(ask.button, 'Statt der Aktion fragen');
-    assert.match(ask.note, /^Fragen ist Alarics Zug: Er wartet ab, die gewählte Aktion wird nicht ausgeführt\. Ob Dole zustimmt, entscheidet Dole selbst; es gilt erst die Antwort im Kampfbericht\.$/);
+    assert.match(ask.note, /^Fragen ist Alarics Zug: Er wartet ab, die gewählte Aktion wird nicht ausgeführt\. Ob Dole zustimmt, entscheidet Dole selbst; es gilt erst die Antwort im Kampfbericht\.( „Person schützen“: .*)?$/);
     assert.equal(tacticAsk(s, content, { draft: false }).button, 'Fragen und Zug abwarten');
     assert.doesNotMatch(JSON.stringify(ask), /agreed|zugestimmt|stimmt zu\b|folgt/i);
     // protecting a person is going for who struck them, never stepping into the blows
     const protect = ask.options.find((o) => o.value === `${DOLE} protect pc`);
-    assert.equal(protect.label, 'Person schützen · Alaric (greift an, wer diese Person trifft; fängt keine Angriffe ab)');
+    // .280 (Fable §6.2): the explanation once in the note under the choice, the option itself short
+    assert.equal(protect.label, 'Person schützen · Alaric');
+    assert.match(ask.note, /„Person schützen“: greift an, wer diese Person trifft; fängt keine Angriffe ab\./);
     assert.doesNotMatch(ask.options.map((o) => o.label).join('\n'), /abfangen\b(?!.*kein)|interc/i);
     // only at his turn, only for a companion who follows; none without one
     const wait = at(44); wait.encounter.current = CHIEF;

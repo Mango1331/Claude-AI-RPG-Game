@@ -225,12 +225,16 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         },
     });
     // E3 (UI masterplan §6.4, Layout A): status bar, one tab row, one open pane; the panels above are its panes
-    const sendSystem=(text,why)=>{
-        const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || (draft() && 'Vorbereitete Aktion zuerst senden oder entfernen.')
+    // .280 (FV2): the one system command sent past a kept draft (an instruction within the agreed lead); it is never bound
+    // to the draft, which stays for his own turn
+    let passSystem=null;
+    const sendSystem=(text,why,{keepDraft=false}={})=>{
+        const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || (!keepDraft && draft() && 'Vorbereitete Aktion zuerst senden oder entfernen.')
             || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.') || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.')
             // review of .275: an open hint of "Kampf beginnen" holds back every send; say so before anything is written
             || choice.hint || why || null;
         if(busy){tell(busy);return false;}
+        passSystem=keepDraft && draft() ? text : null;
         field.value=text;field.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('send_but')?.click();return true;
     };
     /**
@@ -319,6 +323,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     }
     function refresh(){
         box.hidden=!enabled();controls.hidden=box.hidden;if(box.hidden)return;
+        // .280 (FV2): a draft kept across an instruction within the agreed lead takes the world after it as its base, once
+        // the instruction is booked and the drafted action is still valid there (else it is refused on sending, as ever)
+        rebaseKept();
         const owner=key();if(controlsOrigin!==owner){clearControls();controlsOrigin=owner;travelFilter='';hub?.reset();}
         const s=state(),projected=availableActions(s,content());options=projected.actions;targets=projected.targets;
         partyPanel.draw(s);
@@ -460,14 +467,16 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         if(a.area){
             const available=bands(selection);
-            const band=available.find(b=>b.band===choice.band);
+            const byFoe=choice.aim==='target' && choice.target ? available.find(b=>b.targets.includes(choice.target)) : null;
+            const band=byFoe || available.find(b=>b.band===choice.band);
             if (!band) {
                 const anchor=targets.find(t=>t.hostile && t.band===choice.band) || (!available.length && targets.find(t=>t.hostile));
                 const attempted=anchor && compose({...selection, target:anchor.id, band:anchor.band});
                 const reason=attempted && validateActionSelection(attempted,state(),content()).reason;
                 return explain(reason || (available.length?'Angriffsband wählen.':'Kein erreichbares Angriffsband.'));
             }
-            selection.target=band.target;selection.band=band.band;
+            // .280 (FV4): a foe he chose (in the table) stays his target; a band he chose stays his band
+            selection.target=byFoe?choice.target:band.target;selection.band=band.band;selection.aim=byFoe?'target':'band';
         }else if(a.needsTarget){if(!choice.target)return explain('Aktionsziel wählen.');selection.target=choice.target;}
         const main=selection;
         selection=compose(main);
@@ -491,6 +500,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             const resource=skillOf(content(),a.skill,state())?.cost?.resource;
             if(resource)label+=' · '+check.preview.cost+' '+resource.toUpperCase();
         }
+        // .280 (FV4): before the fight begins, who may act first (no promise: the order is drawn as it begins)
+        if(check.preview?.ahead?.length)label+=' · vor ihm am Zug möglich: '+check.preview.ahead.map(id=>actionLabel(state(),content(),id)).join(', ')+(main.aim==='band'?' (das gewählte Band bleibt)':'');
         drafts.set(key(),{selection,label,mode:settings().actionTextMode || 'hud_free',base_revision:stampNow()});refresh();
     }
     // the mode chosen for a fight or a board draft is the default of the next such draft; a pane's typed draft (F5,
@@ -515,10 +526,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
             || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.') || null;
         if(busy){tell(busy);return;}
-        if(!tacticAsk(state(),content(),{draft:!!draft()})?.options.some(o=>o.value===value)){refresh();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
-        if(draft()){drafts.delete(key());clearControls();}
+        const ask=tacticAsk(state(),content(),{draft:!!draft()});
+        if(!ask?.options.some(o=>o.value===value)){refresh();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
+        // .280 (FV2): within an agreed lead the instruction costs no turn: the drafted action stays for his own send (its
+        // base follows the booked instruction once it still holds there: rebase, see refresh)
+        if(draft() && !ask.lead){drafts.delete(key());clearControls();}
         box.open=false;
-        sendSystem('#party tactic '+value);
+        const kept=ask.lead ? draft() : null;
+        if(sendSystem('#party tactic '+value,null,{keepDraft:!!kept}) && kept) kept.rebase=true;
     };
     controls.querySelector('#avereth-action-send').onclick=()=>{if(draft() && !generating && !blocked())document.getElementById('send_but')?.click();};
     box.querySelector('#avereth-action-retry').onclick=async()=>{try{await retry();refresh();}catch(e){tell(e.message);}};
@@ -536,13 +551,19 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             await context().generate('regenerate');
         }catch(e){tell(e.message);}
     };
+    function rebaseKept(){
+        const kept=draft();
+        if(kept?.rebase && !generating && kept.base_revision!==stampNow() && validateActionSelection(kept.selection,state(),content()).ok){kept.base_revision=stampNow();kept.rebase=false;}
+    }
     function refusal(){
         // a slash command is SillyTavern's (no turn of the engine): the lock of a record that no longer applies lets it
         // pass, so /cut can delete what the lock names (review of .275)
         const block=blocked({slash:/^\s*\//.test(textarea().value)});if(block)return block;
+        if(passSystem && textarea().value.trim()===passSystem)return null;
         const d=draft();if(!d)return choice.hint || null;
         if(/^\s*[#/]/.test(textarea().value))return 'Systembefehl: Auswahl zuerst entfernen';
         if(d.expectedText !== undefined && d.expectedText !== textarea().value)return 'Handelstext geändert. Bitte Auswahl entfernen und neu bestätigen.';
+        rebaseKept();
         if(d.base_revision!==stampNow())return 'Die Welt hat sich geändert. Aktion erneut auswählen.';
         const valid=validateActionSelection(d.selection,state(),content());return valid.ok?null:valid.reason;
     }
@@ -597,8 +618,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             if(next!==choice.action){delete choice.quantities;delete choice.recipient;minor.value='';choice.minorFirst=false;direction.value='away';}
             choice.action=next;choice.band=null;
         }
-        if(aim || target){choice.target=aim?aim.dataset.averethSelectTarget:target.dataset.averethAim;}
-        if(band)choice.band=band.dataset.averethBand;
+        // .280 (FV4): what he chose last, a foe or a band, is what an area attack aims at
+        if(aim || target){choice.target=aim?aim.dataset.averethSelectTarget:target.dataset.averethAim;choice.aim='target';}
+        if(band){choice.band=band.dataset.averethBand;choice.aim='band';}
         selectChoice();
     });
     function started(type,params,dryRun){
@@ -611,6 +633,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         capture.blocked=refusal();if(capture.blocked){tell(capture.blocked);return;}
         // .277 (decision E3): the narrated turn has started: the open pane closes (not for a system action)
         if(!capture.system)hub?.closeForTurn?.();
+        if(capture.system && passSystem){passSystem=null;return;}
         const d=draft();if(!d)return;
         if(!textarea().value.trim()){textarea().value=d.label;capture.generatedLabel=d.label;}
         const c=context(),text=textarea().value;

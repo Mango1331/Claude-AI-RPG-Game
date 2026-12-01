@@ -75,9 +75,11 @@ const ACCEPTED = JSON.parse(fs.readFileSync(new URL('./accepted_stat195_vs_126.j
 // .278 (B1 Fachplan B package 1, C-0 Fachplan C stage C-0): the records of the quick runs these change, each reasoned
 // and fingerprinted against its .277 output (accepted_r278.json inherits accepted_r277.json)
 // .279 (User22 and GPT-278 corrections): accepted_r279.json inherits accepted_r278.json
-const CURRENT = readAccepted(new URL('./accepted_r279.json', import.meta.url).pathname);
+// .280 (technical corrections after the GPT and Fable reviews): accepted_r280.json inherits accepted_r279.json
+const CURRENT = readAccepted(new URL('./accepted_r280.json', import.meta.url).pathname);
 const R278 = JSON.parse(fs.readFileSync(new URL('./accepted_r278.json', import.meta.url), 'utf8'));
 const R279 = JSON.parse(fs.readFileSync(new URL('./accepted_r279.json', import.meta.url), 'utf8'));
+const R280 = JSON.parse(fs.readFileSync(new URL('./accepted_r280.json', import.meta.url), 'utf8'));
 const F144 = ['finance 144 payment card', 'finance 144 contract fields', 'finance 144 acceptance hint', 'finance 144 price open', 'finance 144 unit limit', 'finance 144 acceptance', 'finance 144 own coin'];
 const SUB = { ...baseline, runs: Object.fromEntries(QUICK.map((l) => [l, baseline.runs[l]])) };
 let quick = null; // the four quick runs, replayed once for this file
@@ -567,7 +569,7 @@ test('.277 R2-05/R2-06: the accepted list names every record First Strike and th
         assert.match(c.reason, /^(?:R2-05 \(\.277, user decision: no First Strike|delta-1\.16 \(\.277 R2-06, creature\.new bands\))/, id);
         // .278: a record the .278 list accepts anew (B1, C-0) names this acceptance as its previous one
         const later = R278.cases[id];
-        assert.equal(later ? later.previous : R279.cases[id] ? R279.cases[id].previous : CURRENT.cases[id].fingerprint, c.fingerprint, id);
+        assert.equal(later ? later.previous : R279.cases[id] ? R279.cases[id].previous : R280.cases[id] ? R280.cases[id].previous : CURRENT.cases[id].fingerprint, c.fingerprint, id);
         if (later) assert.match(later.reason, /^(?:\.278 (?:B1|C-0) |delta-1\.17 \(\.278 B1\))/, id);
     }
     assert.ok(!Object.hasOwn(list.cases, 'b19-warrior#354'), 'K1.2 keeps the Guild clerk\'s reading of the plate as accepted at .270');
@@ -607,5 +609,17 @@ test('.279: the accepted list names every record of the ten runs that differs fr
         assert.match(c.fingerprint, /^sha256:[0-9a-f]{64}$/, id);
         if (prior.cases[id]) assert.equal(c.previous, prior.cases[id].fingerprint, id);
         else assert.equal(c.previous, undefined, id);
+    }
+});
+
+test('.280: the accepted list names every record of the ten runs that differs from .279: only the new thread field said, each with its exact output', () => {
+    assert.equal(R280.inherits, 'accepted_r279.json');
+    const prior = readAccepted(new URL('./accepted_r279.json', import.meta.url).pathname);
+    assert.equal(Object.keys(R280.cases).length, 11);
+    for (const [id, c] of Object.entries(R280.cases)) {
+        assert.equal(c.category, 'protocol', id);
+        assert.match(c.reason, /^\.280 thread\.said \(delta-1\.19\)/, id);
+        assert.match(c.fingerprint, /^sha256:[0-9a-f]{64}$/, id);
+        assert.equal(c.previous, prior.cases[id]?.fingerprint, id);
     }
 });

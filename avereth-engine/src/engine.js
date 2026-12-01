@@ -28,7 +28,7 @@ import { parseIntent } from './intent.js';
 import { runCommands, creationPanel } from './commands.js';
 import { stealthEvents, resolveCheck } from './checks.js';
 import { extractReport, reportToEvents, isGroupCreature } from './delta.js';
-import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown, companionsHere, seenBy } from './knowledge.js';
+import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown, companionsHere, seenBy, pcSaysName } from './knowledge.js';
 import { buildContext } from './context.js';
 import { targetQuestion } from './display.js';
 import { parseCoin } from './economy.js';
@@ -1128,37 +1128,9 @@ function discloseName(s, emit, factId, nameFact, { naming = false } = {}) {
     const input = String(s.last.input || '').replace(/’/g, "'");
     const escape = name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     if (!nameFact) return;
-    // hidden, he is heard only by his own party here (.277, User21 R2-03)
-    const hidden = s.scene.concealed.includes('pc') ? new Set(companionsHere(s)) : null;
-    // A name fact grants its entire value. A shortened introduction cannot disclose an unspoken surname.
-    const intro = new RegExp("\\b(?:(?:my )?name(?:'s| is)|" + (naming ? '' : "i am|i'?m|") + "call me|they call me)\\s+" + escape(nameFact) + "(?![\\p{L}\\p{N}'-])", 'iu');
-    if (!intro.test(input)) return;
-    const listeners = perceivers(s).filter(id => s.entities[id].kind === 'npc' && s.scene.awareness[id] !== 'unaware' && (!hidden || hidden.has(id)));
-    const names = new Map();
-    for (const e of Object.values(s.entities)) {
-        if (e.kind !== 'npc') continue;
-        const label = e.known_name ?? e.name;
-        if (!label) continue;
-        for (const part of new Set([label, label.split(/\s+/)[0]].map(normText)))
-            names.set(part, [...(names.get(part) || []), e.id]);
-    }
-    // Match a direct declaration, or an affirmative speech action by the PC.
-    // A thought between roleplay markers or a quotation attributed to someone else grants nothing.
-    let told = null;
-    const spoken = input.split('*').some((part, index) => part.split(/[.!?;\n]/).some(clause => {
-        const match = intro.exec(clause);
-        if (!match) return false;
-        const lead = normText(clause.slice(0, match.index)).replace(/^["'\s]+|["',:\s]+$/g, '');
-        const speech = /^i (?:tell|say|whisper|reply|answer)(?: (?:to )?(.+?))?(?: that)?$/.exec(lead);
-        if (speech) {
-            const recipient = speech[1];
-            if (!recipient || /^(?:him|her|them|you)$/.test(recipient)) return true;
-            const role = recipient.replace(/^the /, '');
-            const ids = names.get(recipient) || listeners.filter(id => (s.entities[id].descriptors || []).some(d => normText(d) === role));
-            if (ids.length) { told = [recipient, ids]; return true; }
-        }
-        return index % 2 === 0 && lead.split(/,\s*/).every(w => !w || names.has(w) || /^(?:hello|hi|hey)$/.test(w));
-    }));
+    // .280 (Fable F8): one reading of his own introduction (knowledge.js pcSaysName), shared with the learn path; hidden,
+    // he is heard only by his own party here (.277, User21 R2-03)
+    const { spoken, told, listeners, names } = pcSaysName(s, input, nameFact, { naming });
     if (!spoken) return;
     // A direct address takes precedence over a third person mentioned elsewhere. A shared call
     // name cannot select one of two people by chance; absent and unaware listeners still cannot hear.

@@ -4,7 +4,7 @@ import { privateQuestsOf } from './content.js';
 // (kept in the audit log and fed back as a correction note). Engine-owned values (HP, XP, stats, levels, skills,
 // dice) can never enter through this channel.
 import { anchorFor, templateFor, locationByName, startPlace } from './content.js';
-import { setFactEvents, truth, normPredicate, FUNCTIONAL, statusOf, pcNamePart, pcNameSource, pcNameSourceCheck, pcNameEvents, heldDocument, seenBy } from './knowledge.js';
+import { setFactEvents, truth, normPredicate, FUNCTIONAL, statusOf, pcNamePart, pcNameSource, pcNameSourceCheck, pcNameEvents, heldDocument, seenBy, NAME_PREDICATE, NAMED_AS, writtenAsName, pcNameParts } from './knowledge.js';
 import { awardXp, questXp } from './progression.js';
 import { applyCoin, parseCoin, formatCoin } from './economy.js';
 import { deriveCharacter } from './derived.js';
@@ -631,7 +631,9 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         // a fact about Alaric whose value is his name ("registered_name Alaric Red", live run 26.09. 23:09: the clerk
         // watched him write it and still "did not know his name"): whoever knows it knows his name
         // .277: only as far as that name is his given name, surname or full name, and only with a source this turn
-        const part = s === 'pc' && p !== 'name' && stance === 'knows' ? pcNamePart(state, o) : null;
+        // .280 (Fable F9): only a fact that carries a name (knowledge.js NAMED_AS: registered or signed under it) and
+        // only a value written as a name; "scarf_colour red" is no surname "Red"
+        const part = s === 'pc' && p !== 'name' && stance === 'knows' && (NAME_PREDICATE.test(p) || NAMED_AS.test(p)) && writtenAsName(o) ? pcNamePart(state, o) : null;
         const given = part && pcNameSource(state, who, part, { from, input: state.last?.input || '', present: [...present], prose });
         if (given && given !== 'known') {
             const evs = pcNameEvents(state, who, part, given, at, events);
@@ -682,7 +684,12 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         const named = arr(m.witnesses).map(who_).filter(Boolean);
         const publicly = m.public === true ? [...present].filter((id) => (state.scene.awareness[id] || 'aware') !== 'unaware') : [];
         const witnesses = uniq(['pc', ...who, ...named, ...publicly].filter(alivePresent));
-        const text = String(m.text).slice(0, 300).replace(new RegExp(`\\b${escapeRe(pcName)}\\b`, 'g'), '{pc}');
+        // .280 (Fable F10): his full name first ("Alaric Red", "Red, Alaric"), then his given name: a viewer renders {pc}
+        // as the name they know, and no surname is left behind in the text for one who knows only "Alaric"
+        const { full: pcFull, surname: pcSurname } = pcNameParts(state);
+        const fullForms = [pcFull, pcSurname && pcName ? `${pcSurname}, ${pcName}` : null].filter(Boolean);
+        const text = fullForms.reduce((t, f) => t.replace(new RegExp(`\\b${escapeRe(f)}\\b`, 'g'), '{pc}'), String(m.text).slice(0, 300))
+            .replace(new RegExp(`\\b${escapeRe(pcName)}\\b`, 'g'), '{pc}');
         events.push({ t: 'memory.recorded', d: { memory: { id: mkId('m'), ...at, text, who, witnesses, seen: seenBy(state, witnesses, concealed), location: state.scene.location, place: state.scene.place, importance: clamp(Math.round(Number(m.imp) || 5), 1, 10), kind: 'narrated', msg } } });
         accepted.push(`memory: ${String(m.text).slice(0, 60)}`);
     }

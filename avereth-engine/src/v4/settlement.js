@@ -30,6 +30,18 @@ export function dayPart(state) {
 const atLeast = (content, size, min) => cfg(content).sizes.indexOf(size) >= cfg(content).sizes.indexOf(min);
 const wordsRe = (spec) => new RegExp(`\\b(?:${spec})\\b`, 'i');
 
+/**
+ * .280 (Fable F6, W8): the word a place's name is about, its head noun: the last word before a preposition ("Temple
+ * Square" is a square, "the weapon shop on the market square" a shop, "the alley behind the tavern" an alley). A word
+ * elsewhere in the name ("Chapel Street", "Bishop's Square") or inside a word decides nothing. Shared by the town's
+ * exposure here and the shelter of a place out in the land (pulse.js roofed).
+ */
+const PREPOSITION = /\s(?:on|of|by|at|in|near|behind|beside|under|above|below|over|across|past|along|outside|inside|off|before|beyond|upon|within|from|to|with)\s/;
+export function headNoun(name) {
+    const head = ` ${normText(String(name || '')).replace(/['’]s\b/g, ' ')} `.split(PREPOSITION)[0];
+    return head.split(/[^\p{L}\p{N}-]+/u).filter(Boolean).at(-1) || '';
+}
+
 const ownWords = (words) => (words?.length ? new RegExp(`\\b(?:${words.join('|')})s?\\b`, 'i') : null);
 // a building word at the end of a compound name is a building too (millhouse, gatehouse, boathouse, storeroom, workshop)
 const ownEndings = (words) => (words?.length ? new RegExp(`[a-z](?:${words.join('|')})s?\\b`, 'i') : null);
@@ -54,9 +66,10 @@ export function townExposure(state, content, at = state.scene?.at) {
     if ((state.services || []).some((x) => x.service === 'lodging' && x.at === at && (state.clock?.minute ?? 0) - (x.minute ?? 0) <= 1440)) return 'inside';
     if (p.open === true) return 'open';
     if (p.open === false) return 'inside';
-    const name = normText(p.name || '');
-    if (ownWords(c.building_words)?.test(name) || ownEndings(c.building_endings)?.test(name)) return 'inside';
-    if (ownWords(c.open_words)?.test(name)) return 'open';
+    // .280 (Fable F6): last, the name's head noun (a building's word wins only as what the place is)
+    const name = normText(p.name || ''), head = headNoun(p.name);
+    if (ownWords(c.building_words)?.test(head) || ownEndings(c.building_endings)?.test(head)) return 'inside';
+    if (ownWords(c.open_words)?.test(head) || (c.open_words || []).some((w) => w.includes(' ') && ` ${name} `.includes(` ${w} `))) return 'open';
     return null;
 }
 

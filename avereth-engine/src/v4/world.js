@@ -33,9 +33,8 @@ import { travelManaEvent } from './commands.js';
 import { deriveCharacter } from '../derived.js';
 import { reportToEvents, makeResolver, isGroup, GROUP_WORDS } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
-import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading } from '../knowledge.js';
-// .279 (K1.2): the predicates of a name
-const NAME_PREDICATE = /^(?:name|named|known[ _]?name|true[ _]?name|full[ _]?name|given[ _]?(?:full[ _]?)?name|surname|family[ _]?name|last[ _]?name)$/i;
+// .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
+import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName } from '../knowledge.js';
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
@@ -181,6 +180,19 @@ const EXPERIENCE = /\b(?:has|have|had)\s+(?:been|done|seen|fought|survived|lost|
 // a doing: what the person is at now (an -ing at the start that goes on to its object, "carrying crates to the wharf";
 // "a travelling merchant" is a role) or a time of the moment
 const DOING = /^(?:currently |now |just )?\w+ing\s+(?:\w+\s+)?(?:the|a|an|his|her|their|to|at|on|in|for|with|across|over|through|from|into|by)\b|\b(?:today|tonight|right now|at the moment|this (?:morning|evening|week)|for now|for the day|on (?:this|tonight's) (?:job|watch|shift))\b/i;
+/**
+ * .280 (Fable F11): the lasting role in a mixed description, the part that is neither experience nor the activity of the
+ * moment: "blacksmith, once a soldier" → blacksmith; "Guild clerk on the night desk tonight" → Guild clerk; "ferryman who
+ * has worked the weir for twenty years" → ferryman; none in "selling charms at the market" or "retired ferryman".
+ */
+export function rolePart(text) {
+    for (const part of String(text || '').split(/\s*[,;]\s*|\s+(?:who|which|that)\s+/i).map((x) => x.trim()).filter(Boolean)) {
+        if ((EXPERIENCE.test(part) && !ROLE_CHANGE.test(part)) || /^(?:currently |now |just )?\w+ing\b/i.test(part)) continue;
+        const head = part.split(/\s+(?:on|at|in|for|during|this|tonight|today|right now)\b/i)[0].trim();
+        if (head && head.split(/\s+/).length <= 5) return head;
+    }
+    return null;
+}
 export function roleReading(text) {
     const t = String(text || '').trim();
     if (!t || ROLE_CHANGE.test(t)) return 'occupation';
@@ -294,46 +306,6 @@ function noRoleWords(answer) {
     return { ...answer, deltas: answer.deltas.map((d) => (roleless(d) ? { ...d, role: null } : d)) };
 }
 
-// .279 (GPT-278-02): the reply's own order of a journey with a newcomer in it. On the way: the sentence that first names
-// the newcomer tells the road ("a drover falls in beside him on the road"), or the reply told him on the way before it
-// (setting out, the road, the miles) and has not told him arrive in between. Words in direct speech count for neither.
-const ON_THE_WAY = /\b(?:roads?|roadside|trail|track|highway|wayside|crossroads|on the way|along the way|sets? (?:out|off)|setting (?:out|off)|walks? on|walked on|rides? on|rode on|(?:a|the|another) mile|miles|journey|out (?:of|through) the (?:gate|town|city|village|hall|door)|(?:he|alaric) (?:leaves|left))\b/i;
-const ARRIVING = /\b(?:reach(?:es|ed)|arriv(?:es|ed)|walks? into|comes? in sight of|at the (?:gates?|mouth|edge|door) of)\b/i;
-const NEWCOMER_SKIP = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there', 'about', 'young', 'older', 'little', 'large', 'small', 'person', 'people', 'someone', 'alaric', 'stranger']);
-/**
- * .279 (GPT-278-02, GPT-279-05): where the reply's order puts a newcomer with no place of its own, read from the sentence
- * that first names it: whether that sentence tells the road, whether the reply told him on the way before it or tells it
- * after it, and whether it had him arrive before it. The newcomer's own words ("a road guard") are no cue.
- */
-function newcomerChronology(prose, d) {
-    const text = String(prose || '').replace(/["“”«»][^"“”«»]*["“”«»]/g, (m) => ' '.repeat(m.length));
-    const phrases = [d.name, d.role, d.species, ...(Array.isArray(d.desc) ? d.desc : []), typeof d.ref === 'string' ? d.ref : null].filter((x) => typeof x === 'string' && x.trim());
-    // it is found by its own words that are no word of the way ("guard" of "road guard"; "road" is the road's)
-    const words = [...new Set(phrases.flatMap((x) => normText(x).split(/[^\p{L}\p{N}]+/u)).filter((w) => w.length >= 4 && !NEWCOMER_SKIP.has(w) && !ON_THE_WAY.test(w) && !ARRIVING.test(w)))];
-    if (!words.length) return null;
-    const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const own = new RegExp(`(?<![\\p{L}\\p{N}])(?:${words.map(esc).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
-    const first = text.search(own);
-    if (first < 0) return null;
-    // its whole phrases and its own words are no cue ("a road guard greets him": no road told)
-    const phrase = new RegExp(`(?<![\\p{L}\\p{N}])(?:${phrases.map((x) => esc(normText(x).replace(/\s+/g, ' ').trim()).replace(/ /g, '\\s+')).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
-    const plain = text.replace(phrase, (m) => ' '.repeat(m.length)).replace(own, (m) => ' '.repeat(m.length));
-    const from = Math.max(...['.', '!', '?', '…', '\n'].map((c) => text.lastIndexOf(c, first))) + 1;
-    const stop = /[.!?…\n]/.exec(text.slice(first));
-    const to = stop ? first + stop.index + 1 : text.length;
-    const road = (a, b) => ON_THE_WAY.test(plain.slice(a, b));
-    return { inSentence: road(from, to), before: road(0, from), after: road(to, text.length), arrivedBefore: ARRIVING.test(plain.slice(0, first)) };
-}
-/** On the way: the sentence naming it tells the road, or the reply had him on the way before it and not yet arrived. */
-function toldOnTheWay(prose, d) {
-    const c = newcomerChronology(prose, d);
-    return !!c && !c.arrivedBefore && (c.inSentence || c.before);
-}
-/** At the start: named before the reply has him set out (the road comes only after it). */
-const toldBeforeSettingOut = (prose, d) => { const c = newcomerChronology(prose, d); return !!c && !c.inSentence && !c.before && c.after; };
-/** At the end of the way: named only after the reply has him arrive. */
-const toldAfterArrival = (prose, d) => !!newcomerChronology(prose, d)?.arrivedBefore;
-
 export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [] } = {}) {
     answer = noRoleWords(newPlaceScope(answer, state, invalid, content));
     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
@@ -429,21 +401,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     };
     const expected = answer.expected || {};
     const steps = sceneSteps(answer.deltas, s.scene.at, s, content, explicitTravel);
-    // .279 (GPT-279-05): a newcomer with no place the reply names only after it has him arrive ("Alaric reaches Blackgate.
-    // A road guard greets him at the gate") is met where he arrived, whatever order the report lists it in: its step
-    // follows that arrival (as sceneSteps orders one told at the arrival's place)
-    if (cPath && explicitTravel) {
-        const moved = new Set();
-        for (let i = 0; i < steps.length; i++) {
-            const d = steps[i].d;
-            if (moved.has(d) || !['person.new', 'creature.new'].includes(d.type) || d.present === false || (d.type === 'person.new' && d.at != null) || (d.scene != null && d.scene !== 'here')) continue;
-            const j = steps.findIndex((x, k) => k > i && x.d.type === 'arrive');
-            if (j < 0 || !toldAfterArrival(prose, d)) continue;
-            moved.add(d);
-            steps.splice(j, 0, steps.splice(i, 1)[0]);
-            i -= 1;
-        }
-    }
     const finalArrival = steps.findLast(x => x.d.type === 'arrive')?.d.seq ?? -Infinity;
     const sceneOf = d => cPath && rulesetOf(s) >= 2
         ? (d?.type === 'person.new' ? d.at : null) ?? d?.scene ?? (!explicitTravel || d?.seq >= finalArrival ? answer.scene : null) : null;
@@ -1231,16 +1188,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // no goal, delivery or turn-in at the stop (transit). A closed window, a scene or pause window, no authorized GO, a
     // fight, a reported arrive or a start on the realm's road itself keep .180's handling.
     // A pause on a local leg remains at its last confirmed place; a local lane never becomes the realm road.
-    const firstLeg = (auth.gos || []).length ? stepsOf(s, auth.gos)[0] : null;
-    const inside = dungeonOf(s, startAt);
-    const outsideLeg = firstLeg && !['local', 'within'].includes(firstLeg.mode) && !(inside && inside === firstLeg.enter?.dungeon);
+    // .280 (Fable F3, V4): the window belongs to its own leg: the step PULSE halted (go.halt), else the first step of the
+    // message out on the land; it begins where the step before it ended (a local step into the Guild hall first, then
+    // the leg). Window, start, stop and the point on the way are all read from that one leg
+    const goSteps = (auth.gos || []).length ? stepsOf(s, auth.gos) : [];
+    const startOf = (i) => (i > 0 && typeof auth.gos[i - 1]?.to === 'string' && s.places[auth.gos[i - 1].to] ? auth.gos[i - 1].to : startAt);
+    const outOnLand = (g, i) => !['local', 'within'].includes(g.mode) && !(dungeonOf(s, startOf(i)) && dungeonOf(s, startOf(i)) === g.enter?.dungeon);
+    const legAt = goSteps.findIndex((g) => g.halt === 'road') >= 0 ? goSteps.findIndex((g) => g.halt === 'road') : goSteps.findIndex(outOnLand);
+    const legStart = legAt >= 0 ? startOf(legAt) : startAt;
+    const outsideLeg = legAt >= 0 && outOnLand(goSteps[legAt], legAt);
+    // an arrival the reply reports at the leg's start, by a step before the leg, is not the leg's arrival
+    const legBefore = (seq) => legAt > 0 && (answer.deltas || []).some((x) => x?.type === 'arrive' && (x.seq ?? 0) === seq && typeof x.at === 'string' && samePlace(s, x.at, legStart, content));
     // .278 B1 (1A, U1, ENT-57/134, GPT-B-01/02): the window of the leg is a HALT (pulse.halt: a real danger or a blocking
     // obstacle) or a PASSING event (pulse.passing). A halt stops him on the road however the reply goes on: an arrival
     // beyond it is refused ('road_halt', as a trap's stop, D9). A passing event happens at a point on the way, booked
     // before the first step the reply tells there, and the arrival at the target stays his to make in the same reply. A
     // record from before .278 (no halt field) keeps .181: every open travel window is a stop when no arrival is reported.
-    const roadWindow = outsideLeg && explicitTravel && pulse?.exposure === 'travel' && pulse.open === true && (auth.gos || []).length ? realmOf(s, startAt) : null;
-    const usableRoad = !!roadWindow && roadWindow !== startAt && s.places[roadWindow]?.kind === 'realm' && !auth.gos.some((g) => g.to === roadWindow);
+    const roadWindow = outsideLeg && explicitTravel && pulse?.exposure === 'travel' && pulse.open === true && (auth.gos || []).length ? realmOf(s, legStart) : null;
+    const usableRoad = !!roadWindow && roadWindow !== legStart && s.places[roadWindow]?.kind === 'realm' && !auth.gos.some((g) => g.to === roadWindow);
     const haltNew = !!roadWindow && pulse.halt === true;
     const stopRoad = roadWindow && (haltNew || (pulse.halt === undefined && !invalid.some(x => x.delta?.type === 'arrive') && !(answer.deltas || []).some((d) => d?.type === 'arrive') && !arrivesAnyway)) ? roadWindow : null;
     let roadStop = !!stopRoad && usableRoad;
@@ -1248,7 +1213,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     let passBooked = null; // the point on the way the passing event of this reply happened at
     let stopBooked = null; // the place the halt stopped him at
     const presentAtStart = new Set(s.scene.present);
-    const atStart = (d) => { const at = d.scene ?? answer.scene; return at != null && at !== 'here' && samePlace(s, at, startAt, content); };
+    const atStart = (d) => { const at = (d.type === 'person.new' ? d.at : null) ?? d.scene ?? answer.scene; return at != null && at !== 'here' && (samePlace(s, at, startAt, content) || samePlace(s, at, legStart, content)); };
     // .270 (G2, main: recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md): the stop the engine reserved for an open
     // travel PULSE window (.181) is the place the first local step of the reply off the start names for it, when that
     // place is out on the land of the road: a known place the movement proof (.190 allowedArrival) lets this step end at
@@ -1258,7 +1223,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const stopPlaceFor = (ref, destination) => {
         if (!cPath || ref == null || ref === 'here') return roadWindow;
         const dest = destination.to || null;
-        const open = (id) => id && id !== dest && id !== startAt && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === roadWindow;
+        const open = (id) => id && id !== dest && id !== startAt && id !== legStart && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === roadWindow;
         let id = null;
         if (typeof ref === 'string') {
             id = s.places[ref] && open(ref) && !allowedArrival(s, stepsOf(s, auth.gos), ref) ? ref : null;
@@ -1283,7 +1248,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     };
     const bookRoadStop = (ref = null) => {
         roadStop = false;
-        if (s.encounter || s.scene.at !== startAt) return;
+        if (s.encounter || s.scene.at !== legStart) return;
         const previousStep = step;
         step = { kind: 'engine' };
         const destination = auth.gos.at(-1);
@@ -1305,16 +1270,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const at = sceneOf(d);
         // .279 (GPT-278-02): a step told at his target is there, not on the way
         if (at != null && at !== 'here') return !(typeof at === 'string' && auth.gos.at(-1)?.to && samePlace(s, at, auth.gos.at(-1).to, content));
-        // .279 (GPT-278-02): a newcomer with no place of its own is on the way only where the reply tells it there: after
-        // the reply has him on the way and before it has him arrive (a clerk he meets at the hall before he sets out stays
-        // at the hall); no word of the way, or no word of the newcomer, moves nobody
-        if (['person.new', 'creature.new'].includes(d.type)) return d.present !== false && !(d.type === 'person.new' && d.ref && presentAtStart.has(idOf(d.ref))) && toldOnTheWay(prose, d);
+        // .280 (Fable F5, ENT-309): a newcomer is placed by the report, not by words of the way: its own place (at,
+        // scene: the start, the target, the road; above) decides; with none it is the window's, met on the way while he
+        // has not arrived (its step comes before the leg's arrival: a step told after it is at the target). A clerk he
+        // meets at the hall before he sets out is reported there (extractor rule 44)
+        if (['person.new', 'creature.new'].includes(d.type)) return d.present !== false && !(d.type === 'person.new' && d.ref && presentAtStart.has(idOf(d.ref)));
         if (d.type === 'enter') { const id = idOf(d.who); return !!id && !presentAtStart.has(id); }
         return false;
     };
     const bookPassingPoint = (ref = null) => {
         passPoint = null;
-        if (s.encounter || s.scene.at !== startAt) return;
+        if (s.encounter || s.scene.at !== legStart) return;
         const previousStep = step;
         step = { kind: 'engine' };
         const destination = auth.gos.at(-1);
@@ -1352,10 +1318,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const nextScene = d.scene ?? answer.scene;
         // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
         // sighting told with another place names none)
-        // .279 (GPT-279-05): a newcomer the reply names before it has him set out is still at the start, halt or not
-        const before = ['person.new', 'creature.new'].includes(d.type) && (sceneOf(d) == null || sceneOf(d) === 'here') && toldBeforeSettingOut(prose, d);
-        if (roadStop && localSceneDelta(d) && !atStart(d) && !before) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
-        else if (passPoint && s.scene.at === startAt && passingEvidence(d)) bookPassingPoint(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
+        // .280 (Fable F5): whom the report places at the start (at, scene) is met there before he left, halt or not
+        if (roadStop && localSceneDelta(d) && !atStart(d)) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
+        else if (passPoint && s.scene.at === legStart && passingEvidence(d)) bookPassingPoint(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
         if (implicitArrivals.length && d.type !== 'arrive' && nextScene != null && nextScene !== 'here') {
             const next = implicitArrivals[0];
             const ref = next?.e.at || (auth.gos || []).find(g => String(g.seq) === String(next?.k))?.to;
@@ -1495,12 +1460,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const reachedBefore = haltedGo && (auth.gos || []).some((g) => (g.seq ?? 0) < (haltedGo.seq ?? 0) && g.to && typeof d.at === 'string' && samePlace(s, d.at, g.to, content));
                 // the road he already stands on is no step beyond the halt
                 const staying = typeof d.at === 'string' && samePlace(s, d.at, s.scene.at, content);
-                const halted = (haltNew && usableRoad) || (!!haltedGo && !staying);
+                // .280 (Fable F1): the halt's own report: the road of the window, or the point on it the halt booked, is
+                // where the halt stopped him (the extractor's rule: "report that actual stop"), no arrival beyond it
+                const onTheStop = (id) => typeof id === 'string' && !!roadWindow && (samePlace(s, id, roadWindow, content) || (!!stopBooked && samePlace(s, id, stopBooked, content)));
+                const halted = ((haltNew && usableRoad) || !!haltedGo) && !staying;
+                // the stop already booked (someone met there first), reported again: he is there
+                if ((haltNew || haltedGo) && staying && stopBooked && onTheStop(d.at) && !String(d.forced_by || '').trim()) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
                 if (halted && !reachedBefore && !String(d.forced_by || '').trim()) {
-                    if (roadStop) {
-                        bookRoadStop(d.at);
-                        if (stopBooked && stopBooked !== roadWindow) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
-                    }
+                    if (roadStop) bookRoadStop(d.at);
+                    if (stopBooked && (stopBooked !== roadWindow || onTheStop(d.at))) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
                     const dest = auth.gos.at(-1);
                     reject(d, 'road_halt', `the engine's halt on the road (PULSE) stopped him short of ${dest?.name || 'his target'}: no arrival beyond it in this reply`);
                     const fix = `Alaric did not reach ${dest?.name || 'his target'} in the last reply: what met him on the road stopped him there (the engine's PULSE halt). He is on the road (${placeName(s, s.scene.at)}); what he does next is his decision.`;
@@ -1912,7 +1880,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // now or have been through is kept as that (doing, experience), never as a change of their work. A change of
                 // work the story shows ("now works the ferry") replaces it as before; no rule of length decides it
                 const role = explicitTravel && s.entities[subject]?.kind === 'npc' && named === 'occupation' && typeof object === 'string' ? roleReading(object) : null;
-                v3({ facts: [{ s: subject, p: anchorP || (role && role !== 'occupation' ? role : d.p), o: object, ...(scoped ? { scope: { fight: enc.id } } : hurt ? { scope: hurt } : {}) }] }, d);
+                // .280 (Fable F11): what he is doing now lives with this scene, not for days; a mixed description keeps its
+                // role part as the person's occupation when they have none yet (no change of work by length or words)
+                const lasting = role && role !== 'occupation' && !anchorP && !truth(s, subject, 'occupation').length
+                    ? rolePart(object) || (role === 'experience' ? object : null) : null;
+                const momentScope = role === 'doing' && !anchorP ? { scope: { doing: { at: s.scene.at, minute: s.clock.minute } } } : null;
+                v3({ facts: [{ s: subject, p: anchorP || (role && role !== 'occupation' ? role : d.p), o: object, ...(scoped ? { scope: { fight: enc.id } } : hurt ? { scope: hurt } : momentScope || {}) },
+                    ...(lasting ? [{ s: subject, p: 'occupation', o: lasting }] : [])] }, d);
                 break;
             }
             case 'learn': {
@@ -1937,7 +1911,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // (read: how witnessed); whether this reply shows the telling or the reading is the source model's
                 // (knowledge.js pcNameSourceCheck, for his names)
                 // a name of his the learner already knows needs no source again (nothing is booked twice)
-                const part = subject === 'pc' && NAME_PREDICATE.test(String(d.p || '').trim()) && typeof d.o === 'string' ? pcNamePart(s, d.o) : null;
+                const part = subject === 'pc' && NAME_PREDICATE.test(String(d.p || '').trim()) && typeof d.o === 'string' && writtenAsName(d.o) ? pcNamePart(s, d.o) : null;
                 if (part && s.entities[who] && pcNamesKnown(s, who)[part]) break;
                 const document = from && from !== 'pc' && !s.entities[from] ? heldDocument(s, d.from) : null;
                 if (from && !document && (from===who || (from!=='pc' && s.entities[from]?.kind!=='npc') || statusOf(s,from)==='dead' || d.how!=='told' || !s.scene.present.includes(from) || !s.scene.present.includes(who))) {
@@ -2034,7 +2008,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // .279 (User22 M54, K5.2): a speaker here at the start of the reply who goes in it keeps what the reply
                 // has them say before going, whatever order the report lists it in; nothing they say after it, and no
                 // later presence is assumed
-                const wentAfterSpeaking = reporter && state.scene.present.includes(reporter) && !s.scene.present.includes(reporter) && spokeBeforeLeaving(state, reporter, prose, state.scene.present, text.text);
+                const wentAfterSpeaking = reporter && state.scene.present.includes(reporter) && !s.scene.present.includes(reporter) && spokeBeforeLeaving(state, reporter, prose, state.scene.present, text.text, d.said);
                 if (reporter && (s.entities[reporter]?.kind!=='npc' || (!s.scene.present.includes(reporter) && !wentAfterSpeaking))) {
                     reject(d,'thread_source','The named speaker must be present for this report.'); break;
                 }
@@ -2331,7 +2305,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     if (roadStop) bookRoadStop();
     // .278 B1 (1A, GPT-B-01): a passing event and no arrival reported: he set off and is on the way, not back at the
     // place he left (never at his target: no arrival is made up)
-    if (passPoint && s.scene.at === startAt && !travel.some((t) => t.ok)) bookPassingPoint();
+    if (passPoint && s.scene.at === legStart && !travel.some((t) => t.ok && t.seq !== undefined && !legBefore(t.seq))) bookPassingPoint();
+    // .280 (Fable F2): a passing event and he is still on the way at the end of the reply: the leg's known target stays
+    // his goal, to take up again or to leave for anything else (a halt sets it where its window is decided)
+    const legTo = legAt >= 0 ? auth.gos[legAt]?.to : null;
+    if (passBooked && s.scene.at === passBooked && !auth.journey && typeof legTo === 'string' && s.places[legTo] && s.places[legTo].kind !== 'realm') {
+        const previousStep = step;
+        step = { kind: 'engine' };
+        setIntentEvents(s, { goal: `reach ${placeName(s, legTo)}`, place: legTo, quote: auth.gos[legAt].quote || null, why: 'he set off for it' }).events.forEach(emit);
+        step = previousStep;
+    }
 
     // Resolve delayed acquisition before checking this reply's delivery claims.
     while (implicitArrivals.length) applyExpected();
@@ -2612,6 +2595,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const opened = openCommitted(s, content, dice, emit, { hold: false, c: cPath });
     if (opened) opened.from = fightFrom;
     if (cPath && !opened) openEquipmentStock(s, content, emit);
+    // .280 (Fable F4, ENT-312): the window's unseen lasts as long as the reply that tells it: a group that came on the
+    // camp unseen and did not attack in it (no fight began or waits) is no longer hidden from him afterwards. Concealment
+    // that is not the window's (his stealth, a check) is untouched; a later ambush needs its own cause
+    if (unseenGroup?.ambush && !s.encounter && !(s.pending_combat || []).some((p) => unseenGroup.ids.includes(p.by))) {
+        const still = (s.scene.concealed || []).filter((id) => !unseenGroup.ids.includes(id));
+        if (still.length !== (s.scene.concealed || []).length) emit({ t: 'scene.concealed', d: { ids: still } });
+    }
     // PULSE package A (plan §6 A5): what this reply did with the turn's window, separate from the engine's decision.
     // `narrated` is a booking-signal heuristic, not evidence of narrative quality or PULSE causality. Package B:
     // also for a Dungeon's window (its own foe rule governs there, so governs is false, yet the turn drew)

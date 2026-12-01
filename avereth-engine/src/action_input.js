@@ -58,6 +58,16 @@ export function lowerActionSelection(selection,state,content) {
     if(state.encounter && restoreOf(content,o))return {route:'v3',intent:{kind:'item',item:o.id}};
     return {route:'v4',commands:[{seq:1,type:'use',object:o.id,qty:1}]};
 }
+/**
+ * .280 (Fable F17, FV4): before a fight begins, who may act before him: the foes whose fixed initiative is above his,
+ * or equal (a tie is drawn). Only a hint: the order itself is drawn when the fight begins; nothing is promised.
+ */
+function firstUp(state,enc) {
+    const pc=enc?.combatants?.pc;
+    if(state.encounter || !pc)return {};
+    const ahead=Object.values(enc.combatants).filter(c=>c.id!=='pc' && c.side==='hostile' && (c.fixed?.init ?? 0)>=(pc.fixed?.init ?? 0)).map(c=>c.id);
+    return ahead.length?{ahead}:{};
+}
 function validatePhase(selection,state,content) {
     if (!selection.id || typeof selection.id !== 'string' || Object.keys(selection).some(k => !['id','kind','steps'].includes(k)) ||
         !Array.isArray(selection.steps) || selection.steps.length !== 2 ||
@@ -79,9 +89,11 @@ function validatePhase(selection,state,content) {
     if (checked.illegal) return refusal(checked.illegal);
     const lead = phase.find(a => a.kind === 'attack') || phase.find(a => combatSlot(a,content,state) === 'major') || phase[0];
     const attack = checked.records.find(r => r.kind === 'attack');
-    const aimed = selection.steps.findIndex(step=>step.kind==='attack' && step.band);
+    // .280 (Fable F17, FV4, ENT-308): a band he chose is his choice and is kept (no silent turn to another band); a foe he
+    // chose stays his target when it moves before his own turn (the attack is checked again there and must be legal)
+    const aimed = selection.steps.findIndex(step=>step.kind==='attack' && step.band && step.aim!=='target');
     if (aimed>=0 && attack?.area_band) phase[aimed].expected_band=attack.area_band;
-    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack && [...new Set(attack.strikes.map(s => s.target))], band:attack?.area_band, costs:checked.records.filter(r=>r.cost).map(r=>r.cost)}};
+    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack && [...new Set(attack.strikes.map(s => s.target))], band:attack?.area_band, costs:checked.records.filter(r=>r.cost).map(r=>r.cost),...firstUp(state,enc)}};
 }
 
 /**
@@ -255,7 +267,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('Der Charakter kann jetzt keine HUD-Aktion ausführen');
         return typed.check(selection, state, content);
     }
-    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band'],skill:['skill','target','dir'],move:['dir','target'],use:['object','target'],'quest.accept':['quest']};
+    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band','aim'],skill:['skill','target','dir'],move:['dir','target'],use:['object','target'],'quest.accept':['quest']};
     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
         if (typeof s.id !== 'string' || !s.id) return refusal('Auswahl-ID fehlt');
         const {id, ...choice} = s;
@@ -348,6 +360,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if(mapped.intent.kind==='skill')preview=skillAction(ctx,'pc',s.skill,{validateOnly:true,dir:s.dir,target:s.target});
         if(mapped.intent.kind==='item')preview=itemAction(ctx,'pc',mapped.intent,{validateOnly:true});
     }
+    if(s.aim!==undefined && !['target','band'].includes(s.aim))return refusal('Ungültige Zielart');
     if(s.band!==undefined) {
         const sk=skillOf(content,s.skill,state),band=enc?.combatants?.[s.target]?.current?.band;
         const line=enc?.line, step=line && s.approach && projectedStep(enc,'pc','closer',s.target);
@@ -355,7 +368,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
             : s.approach?BANDS[Math.max(0,BANDS.indexOf(band)-1)]:band;
         if(!sk?.effects?.some(e=>e.kind==='area' && e.shape==='target_band') || !BANDS.includes(s.band) || after!==s.band)return refusal('Das gewählte Flächenband hat sich geändert; erneut wählen');
     }
-    return preview.illegal ? refusal(preview.illegal) : {ok:true,mapped,preview};
+    return preview.illegal ? refusal(preview.illegal) : {ok:true,mapped,preview:s.kind==='attack' ? {...preview,...firstUp(state,enc)} : preview};
 }
 export const actionLabel = (state,content,id) => state.encounter?.combatants?.[id]?.label || sceneHandle(state,content,id);
 export function availableActions(state,content) {

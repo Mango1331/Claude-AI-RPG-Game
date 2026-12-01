@@ -47,7 +47,8 @@ export function anchorPredicate(p) {
 // appearance and voice (stable cues for a returning NPC) and agenda (what the NPC is working toward while it lasts;
 // o "none" ends it). All four hold one current value, so a new report replaces the old one.
 // guild_rank (Novice..Legend, only for registered members) and weather (of a location) are shown in the player HUD.
-export const FUNCTIONAL = new Set(['status', 'location', 'residence', 'ruler', 'leader', 'owner', 'allegiance', 'occupation', 'name', 'title', 'price', 'danger', 'appearance', 'voice', 'manner', 'interest', 'agenda', 'guild_rank', 'weather']);
+// .280 (Fable F11): doing, what a person is busy with now, is one at a time
+export const FUNCTIONAL = new Set(['status', 'location', 'residence', 'ruler', 'leader', 'owner', 'allegiance', 'occupation', 'name', 'title', 'price', 'danger', 'appearance', 'voice', 'manner', 'interest', 'agenda', 'guild_rank', 'weather', 'doing']);
 // A memory is meaningful (it enters an NPC's record and is recalled later) from this importance on; routine moments
 // ("Kest nodded", a first sighting, the player's own words) stay in the log but never become NPC canon.
 export const MEANINGFUL_IMPORTANCE = 6;
@@ -83,6 +84,8 @@ export function factLive(state, f) {
     // Patch 3: a wound of Alaric's (src/v4/world.js) lives while he is below the maximum HP he had then; healing to
     // that maximum ends it for good (src/state.js resource.changed): it never comes back with a later hurt
     if (f.scope?.hurt) return (state.entities?.pc?.sheet?.hp ?? 0) < f.scope.hurt;
+    // .280 (Fable F11): what someone is doing now lives with the scene it was told in: at that place, that half day
+    if (f.scope?.doing) return state.scene?.at === f.scope.doing.at && (state.clock?.minute ?? 0) - (f.scope.doing.minute ?? 0) <= 720;
     return true;
 }
 
@@ -193,6 +196,59 @@ export function pcNamesKnown(state, who) {
     return { given, surname, full: full || (given && surname && !!pcNameParts(state).surname) };
 }
 
+// .280 (Fable F9, W4): the predicates that carry a name, one list: the name itself, and the name he was registered or
+// signed under (a ledger line, a signature). Any other fact whose value happens to be a name part ("scarf_colour red")
+// says nothing of his name; a name is written as a name (capitals: "Red", never the colour "red")
+export const NAME_PREDICATE = /^(?:name|named|known[ _]?name|true[ _]?name|full[ _]?name|given[ _]?(?:full[ _]?)?name|surname|family[ _]?name|last[ _]?name)$/i;
+export const NAMED_AS = /^(?:registered(?:[ _](?:as|name|under))?|registration[ _]?name|signed(?:[ _](?:as|name|with))?|signature|written[ _]?name|name[ _](?:on|in)[ _]\w+|ledger[ _]?(?:name|entry))$/i;
+export const writtenAsName = (value) => String(value || '').split(/[\s,]+/).filter((w) => /\p{L}/u.test(w)).every((w) => /^\p{Lu}/u.test(w));
+
+/**
+ * .280 (Fable F8, ENT-314): does his own message say this name of his aloud, as his own? An introduction ("my name is
+ * …", "I'm …", "call me …", "they call me …"; for a surname only "my name is", "call me") in his spoken words, or after
+ * "I tell/say/whisper/reply/answer [someone] [that]". A thought between * marks, a third-person line ("Alaric waits by
+ * the counter"), a refusal ("I refuse to tell you my name is Alaric") or a quotation of someone else says nothing. One
+ * reading for the engine's own self-introduction (engine.js) and the reply's learn path (pcNameSourceCheck).
+ * @returns {{spoken: boolean, told: [string, string[]]|null, listeners: string[], names: Map<string, string[]>}}
+ */
+export function pcSaysName(s, input, nameValue, { naming = false } = {}) {
+    const text = String(input || '').replace(/’/g, "'");
+    const escape = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const hidden = s.scene?.concealed?.includes('pc') ? new Set(companionsHere(s)) : null;
+    const listeners = perceivers(s).filter((id) => s.entities[id].kind === 'npc' && s.scene.awareness[id] !== 'unaware' && (!hidden || hidden.has(id)));
+    const names = new Map();
+    for (const e of Object.values(s.entities)) {
+        if (e.kind !== 'npc') continue;
+        const label = e.known_name ?? e.name;
+        if (!label) continue;
+        for (const part of new Set([label, label.split(/\s+/)[0]].map(normText))) names.set(part, [...(names.get(part) || []), e.id]);
+    }
+    const none = { spoken: false, told: null, listeners, names };
+    if (!nameValue) return none;
+    // his own hand: he writes or signs this name where someone can read it ("*I write "Alaric Red" on the form*",
+    // "I sign the ledger as Alaric") – a disclosure as much as saying it; never a thought, never someone else writing it
+    const written = new RegExp("(?:^|[.!?;*\\n]\\s*)i (?:write|writes|wrote|sign|signs|signed|print|prints|scrawl|scrawls|fill in|put down)\\b[^.!?;*\\n]*?(?<![\\p{L}\\p{N}])" + escape(nameValue) + "(?![\\p{L}\\p{N}'-])", 'iu');
+    if (written.test(text)) return { spoken: true, told: null, listeners, names };
+    const intro = new RegExp("\\b(?:(?:my )?name(?:'s| is)|" + (naming ? '' : "i am|i'?m|") + "call me|they call me)\\s+" + escape(nameValue) + "(?![\\p{L}\\p{N}'-])", 'iu');
+    if (!intro.test(text)) return none;
+    let told = null;
+    const spokenNow = text.split('*').some((part, index) => part.split(/[.!?;\n]/).some((clause) => {
+        const match = intro.exec(clause);
+        if (!match) return false;
+        const lead = normText(clause.slice(0, match.index)).replace(/^["'\s]+|["',:\s]+$/g, '');
+        const speech = /^i (?:tell|say|whisper|reply|answer)(?: (?:to )?(.+?))?(?: that)?$/.exec(lead);
+        if (speech) {
+            const recipient = speech[1];
+            if (!recipient || /^(?:him|her|them|you)$/.test(recipient)) return true;
+            const role = recipient.replace(/^the /, '');
+            const ids = names.get(recipient) || listeners.filter((id) => (s.entities[id].descriptors || []).some((d) => normText(d) === role));
+            if (ids.length) { told = [recipient, ids]; return true; }
+        }
+        return index % 2 === 0 && lead.split(/,\s*/).every((w) => !w || names.has(w) || /^(?:hello|hi|hey)$/.test(w));
+    }));
+    return spokenNow ? { spoken: true, told, listeners, names } : none;
+}
+
 const NAME_FACT_OF = { full: PC_FULL_NAME_FACT, given: PC_NAME_FACT, surname: PC_SURNAME_FACT };
 const NAME_PREDICATE_OF = { full: 'given_full_name', given: 'name', surname: 'surname' };
 const escapeRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -218,6 +274,8 @@ const paragraphs = (prose) => String(prose || '').split(/\n\s*\n|\n/).map((p) =>
 const QUOTES = /["“”«»]([^"“”«»]+)["“”«»]/g;
 const READING = /\b(?:read|reads|reading|glances?|glanced|looks?|looked|peers?|peered|squints?|squinted|stares?|stared|stud(?:y|ies|ied)|examines?|examined|inspects?|inspected|checks?|checked|scans?|scanned|takes?|took|turns?|turned|holds? up|held up|shows?|showed|shown|hands?|handed)\b|\beyes? (?:went|go|goes|fell|falls|dropped|drops|moved|moves|flicked|flicks|settled|settles|ran|runs)\b/i;
 const PRONOUN = /^\W*(?:she|he|they|her|his|their)\b/i;
+// .280: a reading the sentence itself denies ("without reading it", "does not look at it", "never glances at it")
+const READING_DENIED = /\b(?:without|not|never|nor|n't)\s+(?:\w+\s+)?(?:read(?:s|ing)?|look(?:s|ing)?|glanc(?:e|es|ing)|check(?:s|ing)?|examin(?:e|es|ing)|stud(?:y|ies|ying)|inspect(?:s|ing)?)\b/i;
 const STOP = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there', 'about', 'behind', 'before', 'after', 'under', 'between', 'beside', 'through', 'person', 'people', 'someone', 'young', 'older', 'little', 'large', 'small', 'guild', 'alaric']);
 /** The words this reply could name a person by: their name, the name Alaric knows, their role and their look. */
 function personWords(state, id) {
@@ -242,7 +300,11 @@ const namedIn = (text, parts, part) => (part === 'full' ? spoken(text, parts.ful
 // passages of finance_evidence.js), a reading sentence as a narrated event (narration_evidence.js: not negated, planned,
 // remembered or hearsay), a document by what its own record carries.
 const lastSentence = (text) => String(text).split(/(?<=[.!?…])\s+/).at(-1) || '';
-const SPOKEN_AFTER = new RegExp(`^\\s*(?:\\S+\\s+){0,2}${SPEECH_TAG}\\b`, 'i');
+// .280 (GPT probes after .279): a tag names its speaker by a verb of speech (the shared SPEECH_TAG and the voices of a
+// quote: whispered, murmured, muttered, shouted, told, reads out); a beat after a quote ("Dole looked startled") is no tag
+const SPOKEN = `(?:${SPEECH_TAG}|whisper(?:s|ed)?|murmur(?:s|ed)?|mutter(?:s|ed)?|shout(?:s|ed)?|tells?|told|reads? (?:it )?(?:out|aloud))`;
+const SPOKEN_AFTER = new RegExp(`^\\s*(?:\\S+\\s+){0,2}${SPOKEN}\\b`, 'i');
+const SPOKEN_VERB = new RegExp(`\\b${SPOKEN}\\b`, 'gi');
 /**
  * The quotes of one paragraph and who speaks each: a tag before it (the sentence names its speaker and leads into the
  * quote with a comma or colon: Maren whispered, "…"); a tag after a quote left open ("…," Dole said; "…!" Dole
@@ -260,13 +322,17 @@ function quotesIn(state, people, para) {
         const lastNamed = (upto) => mentionsIn(state, people, plain.slice(0, upto)).at(-1)?.id || null;
         let by = null;
         if (/[,:]\s*$/.test(clause)) {
-            const m = mentionsIn(state, people, clause)[0];
+            // the speaker of the tag's verb: "Maren whispered," / "Dole turned to Maren and said," (the clause's first
+            // person); a relative clause "…, who whispered," is the person it hangs on (Dole looked at Maren, who whispered)
+            const v = [...clause.matchAll(SPOKEN_VERB)].at(-1);
+            const relative = !!v && /\bwho\s+(?:\w+ly\s+)?$/i.test(clause.slice(0, v.index));
+            const ms = mentionsIn(state, people, clause);
+            const m = relative ? ms.filter((x) => x.at < v.index).at(-1) : ms[0];
             by = m ? m.id : PRONOUN.test(clause) ? lastNamed(at - clause.length) : null;
         }
         if (!by && /[,?!—–…-]$/.test(text)) {
             const tag = /^\s*([^.!?;:]*)/.exec(plain.slice(end))[1];
-            const words = tag.trim().split(/\s+/).filter(Boolean);
-            if (words.length && (text.endsWith(',') || SPOKEN_AFTER.test(tag) || words.length <= 2)) {
+            if (SPOKEN_AFTER.test(tag)) {
                 const m = mentionsIn(state, people, tag)[0];
                 if (m && tag.slice(0, m.at).trim().split(/\s+/).filter(Boolean).length <= 1) by = m.id;
                 else if (!m && PRONOUN.test(tag)) by = lastNamed(at);
@@ -329,16 +395,30 @@ function readsDocument(state, id, doc, prose, people) {
             // planned or remembered); the document's own words (a letter, a message) are what is read, no hearsay
             const head = sentence.slice(0, Math.max(0, normText(sentence).indexOf(label.split(' ')[0]))).replace(QUOTES, ' ').trim();
             if (!narratedEvent(prose, head.split(/\s+/).length >= 2 ? head : sentence, { minWords: 2 }).ok) return false;
-            const own = mentionsIn(state, people, sentence.replace(QUOTES, ' '), skip);
-            // the reader is named in that sentence before the document (The clerk glances at …), or the sentence starts
-            // with a pronoun for the last person named before it (She took Alaric's Guild plate …; Her eyes went …)
-            const at = normText(sentence).indexOf(label.split(' ')[0]);
-            const actor = own.find((m) => m.at <= Math.max(at, 0)) || (PRONOUN.test(sentence) ? mentionsIn(state, people, before, skip).at(-1) : null) || (own[0]?.id === id && own.length === 1 ? own[0] : null);
+            // .280 (GPT probe after .279): a reading the sentence denies ("takes the Guild plate without reading it",
+            // "does not look at it") is none
+            const plainSentence = sentence.replace(QUOTES, ' ');
+            if (READING_DENIED.test(plainSentence.replace(/n't\b/g, " n't"))) return false;
+            // the reader is the one of the clause that has the document (Maren looks at Dole | as he reads the Guild
+            // plate: Dole reads it): named in it before the document (The clerk glances at …), else its pronoun for the
+            // last person named before that clause (She took Alaric's Guild plate …; Her eyes went …)
+            const at = normText(plainSentence).indexOf(label.split(' ')[0]);
+            const cut = Math.max(-1, ...[...normText(plainSentence).slice(0, Math.max(at, 0)).matchAll(/[,;]|\s(?:as|while|when|whereas|who|which|whom|and|but|then)\s/g)].map((m) => m.index + m[0].length - 1));
+            const clauseStart = cut + 1;
+            const own = mentionsIn(state, people, plainSentence, skip);
+            const inClause = own.filter((m) => m.at >= clauseStart && m.at <= Math.max(at, 0));
+            const clauseText = normText(plainSentence).slice(clauseStart, Math.max(at, 0));
+            const pronoun = PRONOUN.test(clauseText);
+            const actor = inClause[0]
+                || (pronoun ? (own.filter((m) => m.at < clauseStart).at(-1) || mentionsIn(state, people, before, skip).at(-1)) : null)
+                || (clauseStart === 0 && own[0]?.id === id && own.length === 1 ? own[0] : null);
             return actor?.id === id;
         });
     });
 }
 
+const flatWords = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+const NEGATIVE = /\s(?:not|never|no|nobody|nothing|cannot|wont|refuses?|refused|declines?|declined)\s/i;
 // .279 (User22 M54, K5.2): the sentence of a person's leaving ("The door swung shut behind him", "she walked out")
 const DEPARTURE = /\b(?:left|leaves|walked out|walks out|went out|goes out|stepped out|steps out|headed out|heads out|slipped out|was gone|is gone|disappeared|vanished)\b|\bdoor (?:swung|swings|closed|closes|shut|shuts|banged|bangs|clicked|clicks)(?: shut)? behind (?:him|her|them)\b/i;
 /**
@@ -348,12 +428,17 @@ const DEPARTURE = /\b(?:left|leaves|walked out|walks out|went out|goes out|stepp
  * its words; another remark before the leaving is no licence, and nothing said after it counts. Being here at the start
  * licenses nothing. Without a sentence of leaving, their saying it is enough.
  */
-export function spokeBeforeLeaving(state, id, prose, present = state.scene?.present || [], statement = null) {
+export function spokeBeforeLeaving(state, id, prose, present = state.scene?.present || [], statement = null, ownWords = null) {
     const people = [...new Set([...present, id])].filter((x) => x !== 'pc' && state.entities?.[x]);
     const stem = (w) => (w.length > 4 ? w.replace(/(?:ing|ed|es|s)$/, '') : w);
     const words = (t) => new Set(sig(t).map(stem));
     const told = statement ? words(statement) : null;
-    const means = (text) => !told || [...words(text)].filter((w) => told.has(w)).length >= 2;
+    // .280 (GPT probe after .279, FV5): the report's own copy of the words (thread.said) names the quote; else its
+    // words must match and say the same thing, not its opposite ("I will not join tomorrow" is no promise to join)
+    const verbatim = typeof ownWords === 'string' && ownWords.trim().length >= 3 ? flatWords(ownWords) : null;
+    const negative = (t) => NEGATIVE.test(` ${normText(t).replace(/n't\b/g, ' not')} `);
+    const means = (text) => (verbatim ? ` ${flatWords(text)} `.includes(` ${verbatim} `)
+        : !told || ([...words(text)].filter((w) => told.has(w)).length >= 2 && negative(text) === negative(statement)));
     let offset = 0, said = null, left = null;
     for (const para of paragraphs(prose)) {
         const at = String(prose).indexOf(para, offset);
@@ -381,8 +466,12 @@ export function pcNameSourceCheck(state, who, part, { from = null, input = '', p
     const here = new Set(present);
     // the people this reply can name as speaker or reader: everyone here and the learner
     const people = [...new Set([...present, who])].filter((id) => id !== 'pc' && state.entities[id]);
-    const said = namedIn(input, parts, part);
-    if (from === 'pc') return said ? { source: 'told:pc' } : { why: 'his own message does not say this name' };
+    // .280 (Fable F8): his own words are an introduction he speaks, heard by this person (a legitimate listener: here,
+    // aware, not shut out by his hiding)
+    const listener = here.has(who) && state.scene?.awareness?.[who] !== 'unaware' && (!state.scene?.concealed?.includes('pc') || companionsHere(state).includes(who));
+    const says = (value, naming) => listener && pcSaysName(state, input, value, { naming }).spoken;
+    const said = part === 'full' ? says(parts.full, false) || (says(parts.given, false) && says(parts.surname, true)) : says(parts[part], part === 'surname');
+    if (from === 'pc') return said ? { source: 'told:pc' } : { why: 'his own message does not introduce him by this name to this person' };
     const knower = (id) => id !== who && id !== 'pc' && here.has(id) && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead' && pcNamesKnown(state, id)[part];
     if (from && state.entities[from]?.kind === 'npc') {
         if (!knower(from)) return { why: `${from} is not here or does not know this name` };
@@ -603,7 +692,11 @@ export function memoryText(state, m, viewer = null) {
         const known = pcNamesKnown(state, viewer);
         label = !saw ? 'someone unseen' : known.given ? name : known.surname ? pcNameParts(state).surname : 'the stranger';
     }
-    return m.text.split('{pc}').join(label);
+    // .280 (Fable F10): a text stored before .280 may hold "{pc} Red" (his full name with only the given name replaced):
+    // that is {pc} too, so the surname reaches nobody who does not know it
+    const { surname } = pcNameParts(state);
+    const text = surname ? m.text.replace(new RegExp(`\\{pc\\} ${escapeRe(surname)}\\b`, 'g'), '{pc}') : m.text;
+    return text.split('{pc}').join(label);
 }
 
 /**

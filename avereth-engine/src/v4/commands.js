@@ -1,4 +1,11 @@
 import { knownRouteTarget } from './known_routes.js';
+
+/**
+ * .280 (Fable F2): a leg the road stopped short of its known target stays a journey he can take up again ("I continue"):
+ * its target is his goal, also where an ordinary step would set none (a known Dungeon from the town). A quest's journey
+ * keeps its own handling; he can choose anything else instead.
+ */
+const resumable = (s, ctx, known, to) => !!known && !ctx.auth.journey && !!s.places[to] && (goSetsGoal(s, to) || s.places[to].kind !== 'realm');
 import { following, partyDecision, hasPartyTerms } from '../party.js';
 import { applyEvent } from '../state.js';
 import { tradeDraft } from '../trade_input.js';
@@ -864,7 +871,9 @@ const HANDLERS = {
             if (section) go.section = section;
             Object.assign(go, stepFields(s, go));
             const followers = following(s).filter(m=>m.standard).map(m=>m.who);
-            if (go.mode==='local' && followers.length) {
+            // .280 (Fable F7, ENT-313, W12): one rule for every step he walks: who follows him and is here goes with him
+            // (a leg out of town as a step in it), unless he goes alone; who waits, left or is away is not following
+            if (['local','travel','continue'].includes(go.mode) && followers.length) {
                 go.followers=followers;
                 go.solo=travelsAlone(c);
             }
@@ -890,7 +899,7 @@ const HANDLERS = {
         // .278 B1 (1A, GPT-B-02): a halt on the road ends this step short of its target; nothing of the way past it is
         // booked (no gate, fee, reservation or trap), and every later step of the message is refused ('road halted')
         if (claim?.halt) {
-            if (known && !ctx.auth.journey && goSetsGoal(s, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
+            if (resumable(s, ctx, known, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
             return { status: 'authorized', line: `GOES — toward ${name}: on the way something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.` };
         }
         // §5.8: what this authorized GO seeks (a local hunt exploration, a habitat, a hunt's place)
@@ -936,7 +945,7 @@ const HANDLERS = {
         if (ctx.pulse && roadKind && outOfDungeon) {
             const out = ctx.halt ? (pulseLeg(ctx, c, go, s), null) : pulseClaimLeg(s, content, ctx, emit, c, go, ctx.env.commands);
             if (out?.halt) {
-                if (known && !ctx.auth.journey && goSetsGoal(s, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
+                if (resumable(s, ctx, known, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
                 return { status: 'authorized', line: `GOES — toward ${name}: he leaves ${placeName(s, trueDungeonOf(s, s.scene.at))} by the way he knows${passedTraps ? ' (the hidden danger told below springs on it)' : ''}; out on the land beyond its gate something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.` };
             }
         }

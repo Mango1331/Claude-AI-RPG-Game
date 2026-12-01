@@ -9,16 +9,24 @@ const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
 export const bandRank = (band) => BANDS.indexOf(band);
 const active = (c) => c && !c.current.defeated && !c.current.escaped && !c.current.surrendered;
 
-/** The positions a record moved its actor between (the line's x values), if it says so. */
-function moveOf(r) {
-    const out = [];
-    for (const m of [r, r.after_move, r.move]) {
-        if (!m) continue;
-        if (Number.isFinite(m.from) && Number.isFinite(m.to)) out.push([m.from, m.to]);
-        const c = typeof m.change === 'string' && /(-?\d+)\s*→\s*(-?\d+)/.exec(m.change);
-        if (c) out.push([Number(c[1]), Number(c[2])]);
-    }
-    return out;
+// .280 (Fable F16): a record's own positions (from, to) first; the text of an older record ("1 → 0") only where it has
+// no numbers
+const positions = (m) => (m && Number.isFinite(m.from) && Number.isFinite(m.to) ? [m.from, m.to]
+    : (() => { const c = typeof m?.change === 'string' && /(-?\d+)\s*→\s*(-?\d+)/.exec(m.change); return c ? [Number(c[1]), Number(c[2])] : null; })());
+/** Did this record move its actor on the line? */
+const movedBy = (r) => [r, r.move, r.after_move].some((m) => m && positions(m));
+/**
+ * Where the actor stood when this record began: a step's own from; an attack's net move (approach) from; with only a
+ * step back after it (closing in, striking, falling back to where it began: no net move), where it ended, which is
+ * where it began – never the point it struck from.
+ */
+function startOf(r) {
+    const own = Number.isFinite(r.from) && Number.isFinite(r.to) ? [r.from, r.to] : null;
+    if (own) return own[0];
+    const move = positions(r.move);
+    if (move) return move[0];
+    const back = positions(r.after_move);
+    return back ? back[1] : null;
 }
 
 /** Where Alaric's last action began in the log (the start of what the HUD shows as this round's movement). */
@@ -45,10 +53,12 @@ export function combatLine(state, label) {
     const since = log.slice(windowStart(log));
     const before = {}, turns = {};
     for (const r of since) {
-        for (const [from] of moveOf(r)) if (!(r.actor in before)) before[r.actor] = from;
+        // the first booked position of the window is where it stood before (no point passed on the way)
+        const start = movedBy(r) ? startOf(r) : null;
+        if (start !== null && !(r.actor in before)) before[r.actor] = start;
         const key = `${r.actor}|${r.round}`;
         const t = (turns[key] ||= { actor: r.actor, moved: false, struck: false, other: false });
-        if (moveOf(r).length) t.moved = true;
+        if (movedBy(r)) t.moved = true;
         if ((r.strikes || []).length || r.kind === 'attack') t.struck = true;
         if (!['move', 'attack'].includes(r.kind)) t.other = true;
     }

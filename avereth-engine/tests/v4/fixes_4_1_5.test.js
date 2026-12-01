@@ -213,7 +213,7 @@ test('the trophies in hand match their proof by what it names and the unit\'s fi
 test('the narrator contract carries its revision; the extractor is told about stronger individuals and engine-owned notes', () => {
     const contract = fs.readFileSync(path.join(ROOT, 'content/narrator/Avereth_Narrator_Contract_v4.txt'), 'utf8').replace(/\r\n/g, '\n');
     assert.equal(contract.split('\n')[1], NARRATOR_CONTRACT_REVISION, 'the line the engine looks for on the card');
-    assert.equal(EXTRACTOR_VERSION, 'extract-5.29'); // .146: bounded repair for missing merchant presence/identity; .186: creature.new armed; .277: name learning (User21 R2-02); .278 B1: arrive.open, creature.new/person.new unseen (delta-1.17); .279 K1: name sources (rule 11), a new person's echoed who and a name learned without p read as meant
+    assert.equal(EXTRACTOR_VERSION, 'extract-5.30'); // .280: rule 44 a newcomer's place on a GO, thread.said (delta-1.19); .146: bounded repair for missing merchant presence/identity; .186: creature.new armed; .277: name learning (User21 R2-02); .278 B1: arrive.open, creature.new/person.new unseen (delta-1.17); .279 K1: name sources (rule 11), a new person's echoed who and a name learned without p read as meant
     // 4.1.5 introduced delta-0.15; later rounds raise it (c.6.3+). The pin is "this vocabulary or a later one", not the old number
     assert.ok(Number(content.deltaVocab.version.replace('delta-', '')) >= 0.15, content.deltaVocab.version);
     assert.deepEqual(content.deltaVocab.deltas.find((d) => d.type === 'creature.new').fields.stronger, { type: 'boolean', nullable: true });

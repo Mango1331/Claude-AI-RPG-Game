@@ -110,16 +110,19 @@ async function fromHall(kind = 'meeting') {
     return g;
 }
 
+// .280 (Fable F5, ENT-309): where a newcomer was met is the report's place (person.new at, creature.new scene; extractor
+// rule 44), no longer the reply's words of the way; a newcomer with no place is the window's own, met on the way while
+// he has not arrived
 test('GPT-278-02: a new clerk who speaks to him at the hall before he sets out stays at the hall; the peddler met on the road is on the road; the arrival is his', async () => {
     const g = await fromHall();
-    const r = await g.reply('At the counter a young clerk with ink-stained fingers calls him over and asks him to bring back word of the Warrens. Then Alaric sets out. On the road a peddler with a handcart falls in beside him for a mile; later he reaches the Warrens.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...CLERK }, { seq: 2, ...PEDDLER }, { seq: 3, ...ARRIVE(WARRENS) }] });
+    const r = await g.reply('At the counter a young clerk with ink-stained fingers calls him over and asks him to bring back word of the Warrens. Then Alaric sets out. On the road a peddler with a handcart falls in beside him for a mile; later he reaches the Warrens.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...CLERK, at: AHALL }, { seq: 2, ...PEDDLER }, { seq: 3, ...ARRIVE(WARRENS) }] });
     const [clerk, peddler] = newNpc(r);
     assert.equal(whereIs(g, clerk), AHALL, 'until .278: moved onto the road (a newcomer was evidence by itself)');
     assert.equal(whereIs(g, peddler), DUSK);
     assert.equal(g.state().scene.at, WARRENS);
 });
 
-test('GPT-278-02: a newcomer told on the way is on the road; one at his target is at the target; one with no place and no word of the way stays where the reply began', async () => {
+test('GPT-278-02: a newcomer told on the way is on the road; one at his target is at the target; one reported at the start stays there, one with no place is the window\'s', async () => {
     // on the way (only the newcomer, no explicit place): the point on the way is his
     const a = await fromHall();
     const ra = await a.reply('On the road a peddler with a handcart falls in beside him for a mile; later he reaches the Warrens.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...PEDDLER }, { seq: 2, ...ARRIVE(WARRENS) }] });
@@ -133,12 +136,17 @@ test('GPT-278-02: a newcomer told on the way is on the road; one at his target i
     const c = await fromHall('trace');
     const rc = await c.reply('Fresh tracks cross the road; he walks on and reaches the Warrens, where a trapper in a moss-green hood waits by the mouth.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...ARRIVE(WARRENS) }, { seq: 2, ...SCOUT }] });
     assert.equal(whereIs(c, newNpc(rc)[0]), WARRENS);
-    // no place and the reply never tells the newcomer on the way: the newcomer stays where the reply began (that he
-    // himself is on the way at the end of a reply with no arrival is .278's rule, GPT-B-01, unchanged)
+    // reported at the place he set out from: there (that he himself is on the way at the end of a reply with no arrival
+    // is .278's rule, GPT-B-01, unchanged)
     const d = await fromHall();
-    const rd = await d.reply('A young clerk with ink-stained fingers calls his name from the stairs as the door swings shut.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...CLERK }] });
+    const rd = await d.reply('A young clerk with ink-stained fingers calls his name from the stairs as the door swings shut.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...CLERK, at: AHALL }] });
     assert.equal(whereIs(d, newNpc(rd)[0]), AHALL, 'until .278: on the road');
     assert.equal(d.state().scene.at, DUSK);
+    // .280 (Fable F5): with no place in a passing window, before any arrival: the window's own, on the way (no word of the
+    // way is read: "Halfway there, a peddler hails him" was at the hall in .279)
+    const e = await fromHall();
+    const re = await e.reply('The morning is cold and bright. Halfway there, a peddler with a handcart hails him.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...PEDDLER }] });
+    assert.equal(whereIs(e, newNpc(re)[0]), DUSK, 'in .279: at the hall');
 });
 
 // ------------------------------------------------------------------------------------------------ GPT-278-03

@@ -30,6 +30,7 @@ import { installDraftActions } from './src/ui_actions.js';
 import { createRequestControl, capacityError } from './src/v4/request_control.js';
 import { createChatPersistence, decodeSave, chatOrigin, originKey } from './src/v4/action_persistence.js';
 import { installActionComposer } from './src/action_composer.js';
+import { hudMode } from './src/hud.js';
 import { createProjection } from './src/ui/projection.js';
 import { decorateTurnCards } from './src/ui/view/turncard.js';
 import { applySceneBackground, backgroundFiles, sceneBackgroundState } from './src/ui/view/background_layer.js';
@@ -348,12 +349,12 @@ const worldJobs = createWorldJobs({
     },
     run: async (chat, id, { isCurrent, signal }) => {
         if (campaignSupport(chat)) return { changed: false, unsupported: true };
-        const result = await runExtraction(chat, id, content, (req) => v4Llm({ ...req, signal }), { hud: settings().hud, compactOutput: settings().compactOutput === true, isCurrent, commit:apply=>afterHostSaves(isCurrent,apply) });
+        const result = await runExtraction(chat, id, content, (req) => v4Llm({ ...req, signal }), { hud: hudMode(settings()), compactOutput: settings().compactOutput === true, isCurrent, commit:apply=>afterHostSaves(isCurrent,apply) });
         if (result?.foldBlocked && isCurrent()) { showFoldBlock(result.foldBlocked); renderDebug(); }
         return result;
     },
     failed: async ({chat, id, hash}, error, isCurrent) => {
-        const r = await afterHostSaves(isCurrent,()=>applyExtraction(chat,id,content,null,{hash,error:String(error?.message || error),errorKind:'engine',hud:settings().hud}));
+        const r = await afterHostSaves(isCurrent,()=>applyExtraction(chat,id,content,null,{hash,error:String(error?.message || error),errorKind:'engine',hud:hudMode(settings())}));
         // review of .275: the turn card says "fehlgeschlagen" now, not "läuft" until the next message
         if (isCurrent()) { scheduleTurnCards?.(); scheduleBackground(false); }
         return r;
@@ -652,7 +653,7 @@ async function onMessageReceived(messageId, type) {
         narrationStart = null;
         if (!hasCampaign(chat)) settleGreeting(c); // the greeting of a new chat starts the campaign here (hotfix .137)
         const r = processReplyAny(chat, Number(messageId), content, {
-            seed: newSeed(), swaps: parseSwaps(settings().wordSwaps), hud: settings().hud, stripTrackers: settings().stripTrackers,
+            seed: newSeed(), swaps: parseSwaps(settings().wordSwaps), hud: hudMode(settings()), stripTrackers: settings().stripTrackers,
             recover, runtime: newRuntime(), planner: newPlanner(),
             narrationMs: validSnapshot ? Date.now() - snapshot.t : null,
             narratorContext: validSnapshot ? snapshot.context : null,
@@ -701,7 +702,7 @@ function requestReport(id) {
         }
         const now = ctx();
         if (hostChatKey(now) !== chatId) return;
-        const res = applyReportAnswer(now.chat, id, content, answer, { hash: req.hash, ms: Date.now() - started, hud: settings().hud, stripTrackers: settings().stripTrackers });
+        const res = applyReportAnswer(now.chat, id, content, answer, { hash: req.hash, ms: Date.now() - started, hud: hudMode(settings()), stripTrackers: settings().stripTrackers });
         if (!res.changed) return;
         rerender(now, id);
         await saveAtOrigin(now);
@@ -739,7 +740,7 @@ async function onNativeEditRendered(messageId) {
     if (!msg || updatedEdits.get(msg) !== generationRequest) return;
     updatedEdits.delete(msg);
     const before = msg.extra?.display_text;
-    if (!before) restoreEditedView(c.chat,id,content,settings().hud);
+    if (!before) restoreEditedView(c.chat,id,content,hudMode(settings()));
     if (msg.extra?.display_text) rerender(c,id);
     if (msg.extra?.display_text !== before) await saveAtOrigin(c);
 }
@@ -753,7 +754,7 @@ async function onMessageEdited(messageId) {
     const c = ctx();
     try {
         if (unsupported(c.chat)) return;
-        const r = campaignRuntime(c.chat) === 'v4' ? onEditedV4(c.chat, Number(messageId), content, { hud: settings().hud, stripTrackers: settings().stripTrackers }) : onEdited(c.chat, Number(messageId), content);
+        const r = campaignRuntime(c.chat) === 'v4' ? onEditedV4(c.chat, Number(messageId), content, { hud: hudMode(settings()), stripTrackers: settings().stripTrackers }) : onEdited(c.chat, Number(messageId), content);
         if (!r.changed) {
             resumeReport(); // edits to a player message can also cancel a pending world job
             return;

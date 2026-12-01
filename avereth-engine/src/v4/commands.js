@@ -47,7 +47,7 @@ import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
 import { stepFields, GATE_WORDS } from './movement.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
-import { freeObjectId, useOf, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, wornPiece, pieceReturn } from './items.js';
+import { freeObjectId, useOf, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, gearProfile, wornPiece, pieceReturn } from './items.js';
 import { itemEffectOf, rulesetOf } from '../content.js';
 import { learningActivity, stoneActivation, openGoals, inFight } from './growth.js';
 import { effectiveStats } from '../passives.js';
@@ -55,7 +55,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines } from './trade.js';
+import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose } from './trade.js';
 import { approachedBy, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, aheadReserved } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
@@ -162,7 +162,14 @@ function tradeTarget(s, content, c, ordered = []) {
     const bids = Object.values(s.offers).filter((x) => x.status === 'open' && x.bid && present(s, x.seller) && (!c.to || x.seller === c.to) && x.lines.some((l) => l.object === o.id));
     if (bids.length !== 1) return null;
     const bid = bids[0], line = bid.lines.find((l) => l.object === o.id);
-    const sells = ordered.filter((x) => x.type === 'sell');
+    // .282 K6 (GPT-281-E5-03): only his sell steps to this buyer before he moves on (a GO or the next leg of a journey is a
+    // booking boundary) cover the bid; a later sale to someone else, or after leaving, is no part of this one
+    const at = ordered.indexOf(c);
+    const bound = (x) => x.type === 'go' || x.type === 'journey.continue';
+    const from = at < 0 ? 0 : ordered.slice(0, at).findLastIndex(bound) + 1;
+    const next = at < 0 ? -1 : ordered.slice(at + 1).findIndex(bound);
+    const segment = at < 0 ? ordered : ordered.slice(from, next < 0 ? ordered.length : at + 1 + next);
+    const sells = segment.filter((x) => x.type === 'sell' && (!x.to || x.to === bid.seller));
     const covered = bid.lines.every((l) => sells.some((x) => x.object === l.object && (!x.qty || x.qty === l.qty)));
     if (covered || (!c.qty && WHOLE_LOT.test(c.quote || ''))) return { offer: bid, lines: null };
     if (Number.isInteger(line.price_cp) && (!c.qty || c.qty === line.qty)) return { offer: bid, lines: [line.id] };
@@ -1805,7 +1812,9 @@ const HANDLERS = {
         // chooses none of its positions ("I pay the smith.", "Deal, I'll take it.") is a question, never a purchase of
         // all of them. Bought are the positions he chose (lines, the HUD's rows) or the one position there is (what the
         // seller priced as one total for one lot is one line); a buyer's bid is one lot at one price (acceptBid, above).
-        if (!c.hudTrade && !(Array.isArray(c.lines) && c.lines.length) && (o.lines || []).length > 1)
+        // .282 K6 (GPT-281-E5-08): several positions the planner picked count only where his words choose them (wordsChoose)
+        if (!c.hudTrade && (o.lines || []).length > 1 && (!(Array.isArray(c.lines) && c.lines.length)
+            || !wordsChoose(c.quote, o, o.lines.filter((l) => c.lines.includes(l.id)))))
             return { status: 'clarify', reason: 'which positions?', line: `CLARIFY — ${who(s, o.seller)}'s offer lists ${o.lines.length} positions (${o.lines.map((l) => `${unitsText(l.what, l.qty ?? 1)}${Number.isInteger(l.price_cp) ? ` for ${cpText(l.price_cp, content)}` : ''}`).join('; ')}); his words choose none of them. Which does he take? Nothing was bought and nothing changes hands.` };
         // the lines he takes, in the number he names (review of 4.1.0: "three flasks" became one flask for one price)
         const pick = c.hudTrade ? pricePositions(o, c.hudTrade.rows) : pickLines(o, c.lines, c.qty ?? null);
@@ -2100,11 +2109,16 @@ const HANDLERS = {
         // .281 Etappe 6 (S3, I3, I5; ENT-364): the one profile path (src/v4/items.js): the piece worn carries the thing's
         // whole snapshot; a template by its id (source.item), by a name only as items.js gearOf resolves it explicitly
         let own = !o.template ? profileOf(content, o) : null;
-        const tpl = own ? null : o.template || (content.items.has(o.source?.item) ? o.source.item : null) || gearOf(content, o.name)?.id;
+        // .282 K7 (GPT-281-E6-05): a thing typed as no equipment (use tool, food …) is never worn by the words of its name
+        const typed = !o.use || o.use === 'equipment';
+        const tpl = own ? null : o.template || (content.items.has(o.source?.item) ? o.source.item : null) || (typed ? gearOf(content, o.name)?.id : null);
         // a thing established before snapshots (an "iron sword" of the story): its values as its name gives them now,
         // unless it is typed as no equipment (I3: its use decides before a word of its name)
-        if (!own && !tpl && (!o.use || o.use === 'equipment')) own = itemProfile(content, o);
-        const item = own?.kind === 'gear' ? wornPiece(own, { id: o.id, object: o.id, name: o.name }) : tpl && content.items.get(tpl);
+        if (!own && !tpl && typed) own = itemProfile(content, o);
+        // .282 K7 (GPT-281-E6-02): a concrete thing made from a template (its own id, source, delivery) is worn as itself
+        // with the template's values; only a template entry of the sheet is worn as the template
+        if (!own && !o.template && tpl && typed) { own = gearProfile(content, tpl); }
+        const item = own?.kind === 'gear' ? wornPiece(own, { id: o.id, object: o.id, name: o.name }) : !typed ? null : tpl && content.items.get(tpl);
         if (!item?.slot || ['ammo', 'container'].includes(item.slot)) return { status: 'refused', reason: 'no gear values', line: `CANNOT EQUIP — the engine knows no gear values for ${o.name}.` };
         // Patch 7.1: ranked gear only up to his own Power-Rank (or the Rank the piece itself names)
         const compare = equipmentComparison(s, content, own || item);

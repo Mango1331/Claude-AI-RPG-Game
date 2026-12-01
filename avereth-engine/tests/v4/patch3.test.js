@@ -242,7 +242,9 @@ test('gear: "I take off everything I\'m wearing" takes off what he wears; the st
         { type: 'equip', object: 'item.starter_light_robes', slot: null, quote: 'put my robes back on' });
     s = g.state();
     assert.deepEqual(outcome(g).resolutions.map((x) => x.status), ['resolved', 'resolved', 'resolved']);
-    assert.equal(s.entities.pc.sheet.equipment.weapon, 'starter_arcane_staff_r2');
+    // .282 K7 (GPT-281-E6-02): the staff he took back is the thing it is (its own id), worn with its template's values
+    // (until .281 the slot held the template and the thing was used up)
+    assert.equal(s.entities.pc.sheet.equipment.weapon.object, staff.id);
     assert.equal(deriveCharacter(s.entities.pc.sheet, content).matk, matk);
 });
 

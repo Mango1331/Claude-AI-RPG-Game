@@ -4065,7 +4065,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // .269 (User19 M8): a thing the reply establishes as a tool or instrument, not made to fight or protect
         // (equipment:false), gets no gear values from a word of its name (the measuring "rod"); null keeps the name rule
         const traits = itemTraits(content, { ...d, balance: true }, s.clock.minute);
-        const toolOnly = d.equipment === false && traits.profile?.kind === 'gear';
+        // .282 K7 (§9 Nr. 12, I3-Rest): without a typed answer (equipment null) a word of a weapon or armor makes gear only
+        // as the thing's own head noun ("iron sword"), never as a word of another thing ("sword belt", "knife sharpener")
+        const named = ` ${normText(String(d.name || '')).replace(/[^a-z-]+/g, ' ').trim()}`;
+        const gearHead = (content.gear?.instances?.gear_kinds || []).some((k) => (k.words || []).some((w) => named.endsWith(` ${w}`) || named.endsWith(` ${w}s`)));
+        const toolOnly = (d.equipment === false || (d.equipment == null && !gearHead)) && traits.profile?.kind === 'gear';
         emit({ t: 'object.created', d: { object: { id, name: String(d.name).slice(0, 80), kind: d.kind, stack: d.kind === 'resource', qty: d.qty ?? 1, unit: d.unit || null, ...(toolOnly ? { use: 'tool', profile: null } : traits), holder, marks: [], for_quests: q ? [q.id] : [], ...(box ? { in: box } : d.in && holder.loc ? { in_name: String(d.in).slice(0, 80) } : {}), source: { turn: s.turn, how: holder.entity === 'pc' ? (((auth.take || []).length || auth.gather) ? 'taken' : 'world_gift') : 'story' } } } });
         if (campAt() && holder.loc === s.scene.at && !d.in) newlySeen.push(id);
         const key = normText(d.name);
@@ -4431,7 +4435,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // the engine's, fixed now with the offer. Ordinary F-balance gear also gets its retail price here;
         // historical and other goods keep flexible prices with an advisory audit.
         const correctedPrices = new Set();
-        const lines = priced.filter((l) => !unproven.includes(l)).map((l, i) => {
+        let lines = priced.filter((l) => !unproven.includes(l)).map((l, i) => {
             const line = { id: `l${i + 1}`, what: l.what, ...(l.engine_price ? {base:l.base,quality:l.quality,appearance:l.appearance} : {}), kind: l.kind, service: l.service ?? null, qty: l.qty ?? 1, price_cp: l.price_cp, ...(l.said !== undefined ? { said: l.said } : {}),
                 ...(l.terms ? { terms: l.terms, condition: l.condition ?? null, evidence: l.evidence, ...(Number.isInteger(l.raw_price) && l.raw_price !== l.price_cp ? { reported_cp: l.raw_price } : {}) } : {}) };
             // Patch 7.2: a restorative's kind as the extractor gave it (effect), checked by itemProfile (a consumable at all)
@@ -4468,10 +4472,36 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // time, as for a buyer's bid); an unchanged one stays and is not offered twice
         // Build .142: the same terms are part of "the same price"; an unconfirmed new report never closes a standing offer
         const same = openOffers(s).filter((o) => !o.bid && !o.canon && o.seller === seller && o.lines.some((x) => lines.some((l) => sameArticle(l,x))));
-        if (same.length && same.every((o) => lines.every((l) => o.lines.some((x) => sameArticle(l,x) && x.price_cp === l.price_cp && (x.qty ?? 1) === (l.qty ?? 1) && (x.terms ?? 'firm') === (l.terms ?? 'firm'))))) return;
+        const twin = (l, x) => normText(l.what) === normText(x.what) && x.price_cp === l.price_cp && (x.qty ?? 1) === (l.qty ?? 1) && (x.terms ?? 'firm') === (l.terms ?? 'firm');
+        const unchanged = (l) => same.some((o) => o.lines.some((x) => twin(l, x)));
+        if (same.length && lines.every(unchanged)) return;
+        // the standing positions a line reported again unchanged is: they stay, whatever other line of this report shares a word
+        const kept = new Set(same.flatMap((o) => o.lines.filter((x) => lines.some((l) => twin(l, x))).map((x) => `${o.id}|${x.id}`)));
+        // .282 K6 (GPT-281-E5-07): a position reported again unchanged stays the position it is (its id, what is sold of it);
+        // only the new or newly priced ones are offered (until .281 the water bottle reported beside the bread came back
+        // whole, its two sold units forgotten)
+        lines = lines.filter((l) => !unchanged(l));
+        // .282 K6 (S13, ENT-376; GPT-282-03, ENT-383): an offer binds through the encounter it was made in. A seller raising
+        // the price of an open position in the same encounter (the seller's social span with him: state.js socialMet; a
+        // shared deed or a new trait is none) is not booked, the old price stands; a lower price stays possible, and a
+        // later encounter (they met again after a real separation) may price anew. No time limit, no stock economy
+        const span = socialSince(s, seller);
+        // (a state folded before the social span index: the same visit, the seller here where the offer was made)
+        const binding = (o) => (span != null ? (o.turn ?? -1) >= span : s.scene.present.includes(seller) && o.at === s.scene.at);
+        const raised = lines.filter((l) => same.some((o) => binding(o) && o.lines.some((x) => sameArticle(l, x) && (l.terms ?? 'firm') !== 'unverified'
+            && Number.isInteger(x.price_cp) && Number.isInteger(l.price_cp) && l.price_cp / (l.qty ?? 1) > x.price_cp / (x.qty ?? 1))));
+        if (raised.length) {
+            for (const l of raised) {
+                const was = same.flatMap((o) => o.lines).find((x) => sameArticle(l, x));
+                system.push(`PRICE STANDS — ${l.what}: ${was.price_cp} cp for ${was.qty ?? 1}, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).`);
+                corrections.push(`${entityLabel(s, seller)} offered ${l.what} at ${was.price_cp} cp in this encounter: that offer stands until they meet again later; the higher price was not booked.`);
+            }
+            lines = lines.filter((l) => !raised.includes(l));
+            if (!lines.length) return;
+        }
         // .281 Etappe 5 (Wirtschaftsreview B5; ENT-354, ENT-360): a new price replaces exactly the positions it prices
         // anew; the seller's other positions stay on offer (until .281 the whole offer closed)
-        for (const o of same) closeLines(s, emit, o.id, o.lines.filter((x) => lines.some((l) => (l.terms ?? 'firm') !== 'unverified' && sameArticle(l, x))).map((x) => x.id), 'repriced');
+        for (const o of same) closeLines(s, emit, o.id, o.lines.filter((x) => !kept.has(`${o.id}|${x.id}`) && lines.some((l) => (l.terms ?? 'firm') !== 'unverified' && sameArticle(l, x))).map((x) => x.id), 'repriced');
         // K2 (.175): a line for a thing the story already shows here or in the seller's hands names that object
         const taken = new Set(); // .178 (P3): one displayed thing is named by one line of the offer
         for (const l of lines) { const shown = displayedWare(s, l, { seller, at: s.scene.at, taken }); if (shown) { l.object = shown; taken.add(shown); } }

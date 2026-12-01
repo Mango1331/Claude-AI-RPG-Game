@@ -1,5 +1,5 @@
 import { partySummary } from '../party.js';
-import { offerAvailability, paidLodging, leftText } from './trade.js';
+import { offerAvailability, paidLodging, leftText, purchaseQuantityLimit } from './trade.js';
 import { knownPlace, knownPlaceIds, placeWords } from './place_book.js';
 import { privateQuestsOf, questVisible } from '../content.js';
 // Runtime V4: the CATALOG (docs/RUNTIME_V4_PLAN.md §4.2) the interpreter and the extractor read, built from the state:
@@ -478,13 +478,15 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
     const offers = openOffers(state).filter((o) => !offerAvailability(state, o))
         .map((o) => (o.bid
             // 4.3.0-c.6.6.5: a buyer's bid for his things (he would be paid), by the ids of his things
-            ? { id: o.id, seller: personLabel(state, content, o.seller), bid: true, price_cp: o.price_cp, lines: o.lines.map((l) => ({ id: l.id, what: l.what, object: l.object, qty: l.qty, ...(Number.isInteger(l.price_cp) ? { price_cp: l.price_cp } : {}) })) }
+            // .282 K6 (GPT-281-E8-02): a line for a thing he no longer holds is marked gone; its lot is no package any more
+            ? { id: o.id, seller: personLabel(state, content, o.seller), bid: true, price_cp: o.price_cp, lines: o.lines.map((l) => ({ id: l.id, what: l.what, object: l.object, qty: l.qty, ...(Number.isInteger(l.price_cp) ? { price_cp: l.price_cp } : {}), ...(l.object && state.objects?.[l.object]?.holder?.entity !== 'pc' ? { gone: 'he no longer holds it' } : {}) })) }
             : { id: o.id, seller: o.gate ? 'the gate' : o.canon ? 'Guild' : personLabel(state, content, o.seller), lines: o.lines.map((l) => ({ id: l.id, what: l.what, price_cp: l.price_cp, ...(gearText(l.profile) ? { equipment: gearText(l.profile) } : {}), ...(sourceText(l.profile) ? { source: sourceText(l.profile) } : {}), ...(l.qty > 1 ? { qty: l.qty } : {}),
                 // .281 Gegenreview 2 Nr. 19 (ENT-354/360; Etappe 5): part of a lot bought before (line.sold; the Guild's
                 // stock of manuals is no lot) – the units bought, so that the planner's check of his acceptance prices
                 // the rest as the booking boundary does (trade.js pickLines, acceptanceWhy), and what is left with its
                 // price, read as TRADE HERE NOW reads it (trade.js leftText); the stored lot and price stay the truth
-                ...(o.stock !== 'manuals' && l.sold > 0 ? { sold: l.sold, left: leftText(state, o, l, null) || 'nothing of it left on offer' } : {}),
+                // .282 K6 (E9-06): also a lot gone otherwise (the thing shown sold to someone else, taken away)
+                ...(o.stock !== 'manuals' && (l.sold > 0 || purchaseQuantityLimit(state, o, l) < (l.qty ?? 1)) ? { ...(l.sold > 0 ? { sold: l.sold } : {}), left: leftText(state, o, l, null) || 'nothing of it left on offer' } : {}),
                 // Build .142: a line whose price does not bind is shown as such and cannot be accepted
                 ...((l.terms ?? 'firm') !== 'firm' ? { terms: l.terms, ...(l.condition ? { condition: l.condition } : {}), binding: false } : {}) })) }));
     const objects = [

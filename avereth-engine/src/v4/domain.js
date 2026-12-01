@@ -218,6 +218,8 @@ export function applyDomainEvent(state, e) {
             if (d.delivery_origin) {
                 for (const id of [d.id, d.split].filter(Boolean)) Object.assign(state.objects[id], { delivery_origin: d.delivery_origin, delivery_capacity: d.delivery_capacity });
             }
+            // .282 K7 (E6-04): a piece of loot moved under a proceeds agreement carries it in its source
+            if (d.proceeds) for (const id of [d.id, d.split].filter(Boolean)) state.objects[id].source = { ...(state.objects[id].source || {}), proceeds: d.proceeds };
             mirror(state, d.id);
             break;
         }

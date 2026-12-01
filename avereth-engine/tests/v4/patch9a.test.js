@@ -3,6 +3,7 @@
 // separate (untrained people, trained fighters with two starter Skills by role), the campaign's ruleset fixed at its
 // start (a legacy campaign keeps its five classes, its NPC templates and its texts) and the combat HUD's full actions.
 import test from 'node:test';
+import { itemProfile } from '../../src/v4/items.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -525,7 +526,9 @@ test('9A.1 A: an established bandit (the role word, a later occupation fact) fig
     assert.deepEqual([a.e.template, a.sh.class, a.sh.training], ['bandit', 'rogue', 'trained']);
     assert.ok(a.sh.skills['rogue.basic_attack']);
     assert.ok(fills(a.sh, ['attack', 'utility']), JSON.stringify(a.sh.skills));
-    assert.deepEqual([a.sh.equipment.weapon.name, a.sh.equipment.weapon.family, a.sh.equipment.weapon.atk, a.sh.generated.weapon], ['Short sword', 'melee', 6, 'established']);
+    // .282 K7 (S6, ENT-373): the weapon he holds has the values of its kind, rank and quality from the one table anyone's
+    // has (the market's f_weapon_values; until .281 the reference curve: ATK 6)
+    assert.deepEqual([a.sh.equipment.weapon.name, a.sh.equipment.weapon.family, a.sh.equipment.weapon.atk, a.sh.generated.weapon], ['Short sword', 'melee', content.gear.instances.f_weapon_values.common, 'established']);
     // created as a camp man, established as a bandit before he is fought: the bandit's sheet
     const b = await foe(content, { role: 'camp man', desc: ['by the fire'] }, [{ type: 'fact', p: 'occupation', o: 'bandit' }]);
     assert.equal(b.e.template, 'commoner', 'his creation is not rewritten');
@@ -552,7 +555,8 @@ test('9A.1 C-E: a camp leader with no established role stays untrained; an untra
     assert.deepEqual([c.e.template, c.sh.class, c.sh.training, starters(c.sh)], ['commoner', null, 'untrained', []]);
     const d = await foe(content, { role: 'farmer', desc: ['angry'], armed: 'rusty knife' });
     assert.deepEqual([d.sh.class, d.sh.training, starters(d.sh), Object.keys(d.sh.skills)], [null, 'untrained', [], []]);
-    assert.deepEqual([d.sh.equipment.weapon.name, d.sh.equipment.weapon.family, d.sh.equipment.weapon.atk], ['Rusty knife', 'melee', 4], 'a crude knife: the low end of the martial reference');
+    const rusty = itemProfile(content, { name: 'rusty knife', balance: true });
+    assert.deepEqual([d.sh.equipment.weapon.name, d.sh.equipment.weapon.family, d.sh.equipment.weapon.atk], ['Rusty knife', 'melee', rusty.atk], 'a crude knife: its quality of the one table (S6)');
     assert.deepEqual(d.actions, ['weapon.strike']);
     assert.ok(d.hits.every((x) => x === 'weapon.strike') && d.hits.length, JSON.stringify(d.hits));
     const e = await foe(content, { role: 'camp man', desc: ['sits on a log whetting a short sword'], armed: null });

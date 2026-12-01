@@ -90,3 +90,46 @@
 **Angepasste Tests (S9, begründet).** `r281_c1` Projektion und `r281_c3` Wiederholungssperre: die Dankesnotiz trägt jetzt denselben Sachbezug wie der Groll (geteiltes Sachwort); zusätzlich Gegenprobe „Kräuterwissen vs. Zahlungsehrlichkeit“ (stehen nebeneinander).
 
 **Grenzen.** E4-03 „The weather is fine“ als wörtliche Kopie für ein Führungsangebot ist ohne Klassifikator nicht von einer Paraphrase zu trennen (GPT-280-04 schützt Paraphrasen); umgesetzt ist nur die Zahlenbindung (Beobachtungspunkt). Ein gleichsinniger Meinungswechsel ohne geteiltes Sachwort bleibt konservativ nebeneinander stehen (Einladung bleibt gesperrt, bis eine andere relevante Änderung eintritt). Der PULSE-Halt als dritter S10-Kandidat ist nicht eigens erfasst (Kampf und Vertrag decken die häufigen Fälle).
+
+---
+
+## K6 – Handel: Positionen, Zahlen, Verbindlichkeit und eine Projektion (S13, GPT-282-03)
+
+**Ausgangsursache.** Buchungsgrenze und Projektion lasen Handelspositionen verschieden; die Auswahl wertete spätere oder fremde Verkäufe mit; eine Neubepreisung kannte weder Positionsidentität noch Begegnung.
+
+**Änderungen.**
+- `commands.js tradeTarget`: Eine Gebotsdeckung zählen nur seine Verkaufsschritte an diesen Käufer im selben Abschnitt (bis zum nächsten GO/Reiseschritt).
+- `trade.js wordsChoose` + Handler `offer.accept`: Mehrere separat bepreiste Positionen, die der Planner wählte, gelten nur, wenn seine Worte sie wählen (Name, gemeinsamer Name „both rooms“, „both/all/everything/the lot“ für alles Offene) oder als Paket mit Gesamtpreis; sonst Rückfrage. HUD-Kauf unverändert.
+- `trade.js bookPurchase`: Begleiterbestand wird über alle Positionen derselben Ware aggregiert.
+- `economy.js coinEvidence`: Tausender-/Millionenwort, Vorzeichen („minus“, „-5“) und Zahlen jenseits sicherer Ganzzahlen sind unklar, nie eine Teilzahl.
+- `world.js` Angebote: Unverändert erneut gemeldete Position (gleicher Name, Preis, Menge, Bedingung) bleibt dieselbe (ID, `sold`); nur Neues wird angeboten. S13/GPT-282-03: Eine Preiserhöhung offener Positionen durch denselben Verkäufer in derselben Begegnung (soziale Spanne, `socialSince`; Zustände ohne diesen Index: derselbe Besuch) wird nicht gebucht („PRICE STANDS“); Senkung möglich; spätere Begegnung darf neu bepreisen. Gemeinsame Tat/Persönlichkeitsentwicklung ändert die Begegnung nicht.
+- Projektion (`context.js tradeHere`, `catalog.js`): `max_cp` vor `any_price`; Bedingung einer nicht bindenden Position sichtbar; Gebot für nicht mehr Gehaltenes entfällt bzw. ist `gone` markiert; Paket nur ohne Einzelpreise; anderweitig verschwundenes Los mit Rest statt vollem Los.
+
+**Befunde erledigt:** GPT-281-E5-03/08, E5-04, E5-05, E5-07, E8-02 (Rest), E9-06 (Rest), GR2 Nr. 19 (anderweitig verschwundenes Los); S13 mit GPT-282-03 (Handelsseite).
+
+**Rot/Grün.** `tests/v4/r282_k6.test.js` (6 Tests): auf `8d49ec3a` 6/6 rot, jetzt grün.
+
+**Angepasste Tests (begründet).** `patch_run20_technical` Neubepreisung: in derselben Begegnung jetzt Senkung 10 → 8 (Erhöhung wird nicht gebucht, eigens geprüft).
+
+**Grenzen.** „Deal.“ ohne Positionsnamen bei mehreren Einzelpositionen ist jetzt eine Rückfrage, auch wenn der Planner die richtigen Positionen gewählt hätte (bewusst konservativ nach E5-08). Eine Senkung gilt ohne Prüfung, wer sie anstieß.
+
+---
+
+## K7 – Ausrüstungsprofile und konkrete Stücke (S6, S7, S8-Rest)
+
+**Änderungen.**
+- `engine.js heldWeapon` (S6, E6-01): gezeigte Waffe als vollständiges Stück (`wornPiece` mit Profil: Rang, Qualität, Wert) aus derselben Tabelle wie Markt/Fund (`balance`); „fine E-Rank long sword“ bleibt E/fine/ATK 20/350.
+- S7: Bei Erstausstattung eines Abenteurers über F wird eine nur nach Art benannte Waffe („a sword“) zum rangpassenden Stück dieser Art (`starterPiece`); ausdrücklich bestimmte Stücke (Qualität, Rang, Material, Besitzangabe) bleiben, kein Aufwerten.
+- S8-Rest: Ein beim ersten Bogen tatsächlich gehaltenes Waffen-/Rüstungsobjekt ist die etablierte Ausrüstung (Objekt steht hinter dem Stück).
+- `commands.js equip` (E6-02/05): Konkretes Objekt aus einer Vorlage wird als es selbst getragen (ID, Quelle, Lieferherkunft bleiben; Rückgabe über denselben Pfad); als Werkzeug typisierte Dinge sind nicht über einen Vorlagennamen tragbar.
+- `trade.js bookPurchase` (E6-03): Ein vom Verkäufer getragenes Stück wechselt den Besitzer erst nach dem Ablegen (keine ungefragte Entwaffnung).
+- `loot.js`/`domain.js` (E6-04): Bewegte Beute unter Erlösabsprache trägt `source.proceeds`.
+- `world.js` (I3-Rest): Ohne typisierte Antwort (`equipment: null`) macht ein Waffen-/Rüstungswort nur als Kopfnomen Ausrüstung („sword belt“ keine).
+
+**Befunde erledigt:** GPT-281-E6-01, E6-02/05, E6-03, E6-04, E6-W2 (Schutzfall über konkrete Identität), §9 Nr. 12; S6, S7, S8-Rest.
+
+**Rot/Grün.** `tests/v4/r282_k7.test.js` (6 Tests): auf `8d49ec3a` 6/6 rot, jetzt grün. Balancegegenprobe: F-Gegner mit „fine sword“ hat ATK 14 wie Marktware statt 8 (Test 1).
+
+**Angepasste Tests (S6/S7/E6-02, begründet).** `patch9a` (Bandit „short sword“ und Bauer „rusty knife“ nach der gemeinsamen Tabelle), `r281_e1` (gezeigte „fine longsword“ jetzt mit Profil F/fine; zusätzlich „a sword“ → E), `patch3` (aufgenommener Stab wird als Objekt getragen).
+
+**Grenzen.** Stärke neuer E-Abenteurer und F-Gegner mit Qualitätswaffen ist Beobachtungspunkt der natürlichen Abnahme (keine weitere Balanceänderung).

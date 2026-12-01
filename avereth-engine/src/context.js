@@ -896,12 +896,21 @@ function dungeonWork(state, quests) {
  */
 function tradeHere(state, content) {
     const who = (id) => (state.entities[id] ? `${sceneHandle(state, content, id)} [${id}]` : anyLabel(state, content, id));
-    const terms = (l) => ((l.terms ?? 'firm') !== 'firm' ? ' (price not binding yet)' : '');
+    // .282 K6 (GPT-281-E9-06): a price that does not bind says so, with its condition
+    const terms = (l) => ((l.terms ?? 'firm') !== 'firm' ? ` (price not binding yet${l.condition ? `: only ${String(l.condition).slice(0, 80)}` : ''})` : '');
+    // .282 K6 (GPT-281-E8-02): a bid names only what he still holds; separately priced positions are no package
+    const his = (l) => !l.object || state.objects?.[l.object]?.holder?.entity === 'pc';
     const goods = [], services = [], bids = [], decisions = [];
     for (const o of Object.values(state.offers || {})) {
         if (o.status !== 'open' || o.gate || offerLocationWhy(state, o)) continue;
         if (o.bid) {
-            bids.push(`${(o.lines || []).map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what}`).join(', ')} (his) · ${Number.isInteger(o.price_cp) ? `${o.price_cp} cp for all of it, one package` : 'no price named'}${(o.terms ?? 'firm') !== 'firm' ? ' (not binding yet)' : ''} — bid by ${who(o.seller)}`);
+            const lines = (o.lines || []).filter(his);
+            if (!lines.length) continue; // a bid for things he no longer holds is no bid here
+            const each = lines.every((l) => Number.isInteger(l.price_cp));
+            const whole = lines.length === (o.lines || []).length;
+            const price = each ? lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what} ${l.price_cp} cp`).join(', ')
+                : Number.isInteger(o.price_cp) && whole ? `${o.price_cp} cp for all of it, one package` : 'no price named';
+            bids.push(`${lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what}`).join(', ')} (his) · ${price}${(o.terms ?? 'firm') !== 'firm' ? ' (not binding yet)' : ''} — bid by ${who(o.seller)}`);
             continue;
         }
         const rows = [];
@@ -919,7 +928,8 @@ function tradeHere(state, content) {
     }
     for (const d of state.decisions || []) {
         if (!['purchase', 'sale'].includes(d.kind) || (d.at && d.at !== state.scene.at)) continue;
-        if (d.kind === 'purchase') decisions.push(`to buy ${d.qty ? `${d.qty} ` : ''}${d.what}${d.seller ? ` from ${who(d.seller)}` : ''} · ${d.any_price ? 'at any price (his own words)' : Number.isInteger(d.max_cp) ? `at most ${d.max_cp} cp (his own words)` : 'no price agreed'}`);
+        // .282 K6 (GPT-281-E8-02): a limit he named bounds "any price" (the booking boundary reads it first, too)
+        if (d.kind === 'purchase') decisions.push(`to buy ${d.qty ? `${d.qty} ` : ''}${d.what}${d.seller ? ` from ${who(d.seller)}` : ''} · ${Number.isInteger(d.max_cp) ? `at most ${d.max_cp} cp (his own words)` : d.any_price ? 'at any price (his own words)' : 'no price agreed'}`);
         else decisions.push(`to sell ${d.qty > 1 ? `${d.qty} ` : ''}${d.what}${d.object ? ` [${d.object}]` : ''}${d.seller ? ` to ${who(d.seller)}` : ''} · ${Number.isInteger(d.min_cp) ? `at least ${d.min_cp} cp (his own words)` : 'no price agreed'}`);
     }
     return [

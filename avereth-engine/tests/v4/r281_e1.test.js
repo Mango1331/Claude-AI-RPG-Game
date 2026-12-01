@@ -115,11 +115,16 @@ test('E1-N1 (ENT-107, ENT-170): a new E adventurer wears E weapon and armor of t
         const eq = other.s.entities[other.id].sheet.equipment;
         assert.ok(/^Starter /.test(eq.weapon.name) && !eq.weapon.profile && !eq.armor?.profile, `${role}: ${JSON.stringify(eq)}`);
     }
-    // the weapon they are shown holding comes first, as before (no snapshot, no E of its own); the armor is E
+    // the weapon they are shown holding comes first, as before; .282 K7 (S6/S7, E6-01): a weapon the story sets apart (its
+    // quality) stays the one it is, F fine, with its whole profile of the one table (no E of its own, never upgraded)
     const held = meet({ ...KAEL, armed: 'a fine longsword' });
     const hs = held.s.entities[held.id].sheet;
     assert.equal(hs.generated.weapon, 'established');
-    assert.deepEqual([hs.equipment.weapon.name, hs.equipment.weapon.profile, hs.equipment.weapon.rank], ['Fine longsword', undefined, undefined]);
+    assert.deepEqual([hs.equipment.weapon.name, hs.equipment.weapon.profile?.rank, hs.equipment.weapon.profile?.quality, hs.equipment.weapon.atk], ['Fine longsword', 'F', 'fine', content.gear.instances.f_weapon_values.fine]);
+    // .282 K7 (S7, ENT-374): one named only by the kind of weapon ("a sword") is the piece of that kind of their Rank
+    const plain = meet({ ...KAEL, armed: 'a sword' });
+    const ps = plain.s.entities[plain.id].sheet;
+    assert.deepEqual([ps.equipment.weapon.profile?.rank, ps.equipment.weapon.profile?.title], ['E', 'sword'], 'until .281: an F sword without rank');
     assert.equal(hs.equipment.armor.profile.rank, 'E');
 });
 

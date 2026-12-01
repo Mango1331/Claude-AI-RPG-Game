@@ -17,7 +17,7 @@ import { anchorFor, templateFor, locationByName, weaponFamily, startPlace, itemE
 import { checkProgress, restoration, defineSkill } from './skills.js';
 import { signatureSkill } from './skill_composer.js';
 import { skillCostAmount, passiveTotals, effectiveStats } from './passives.js';
-import { rankRefusal, itemProfile, starterPiece } from './v4/items.js';
+import { rankRefusal, itemProfile, starterPiece, wornPiece } from './v4/items.js';
 import { deriveCharacter, fullMana, actionsOf, rankOf } from './derived.js';
 import { selectClass, selectSkills } from './creation.js';
 import { scaleCreature, chooseCreatureLevel, humanSheet } from './npcgen.js';
@@ -556,7 +556,21 @@ function rulesetTwoPerson(s, content, e, words) {
     // with the values of its kind (src/v4/items.js itemProfile: gear references, its quality words), in place of the
     // template's or the kit's; it gives no class and no Skill. One only mentioned, stored or worked on is no armed fact
     const held = heldWeapon(s, content, e.id);
-    if (held) overrides.weapon = held;
+    // .282 K7 (S7, ENT-374): at the first equipment of an adventurer of a Rank above F, a weapon named only by its kind ("a
+    // sword") is the piece of that kind of their Rank (starterPiece, the kit's quality draw); a weapon the story sets apart
+    // (its rank, quality, material, "her grandfather's rusty sword") stays the one it is
+    const nowRank = rankOf(overrides.level || tpl.level?.default || 1, content);
+    const occupiedNow = role ? templateFor(content, role, 2) : null;
+    const adventurer = tpl.gear_from_starter_kit && nowRank !== 'F' && (!occupiedNow || occupiedNow.gear_from_starter_kit);
+    const ranked = held?.plain && adventurer ? starterPiece(content, { name: held.word, slot: 'weapon' }, nowRank, `${key}|gear|weapon`) : null;
+    if (held) overrides.weapon = ranked || held.piece;
+    // .282 K7 (S8-Rest, ENT-375): a weapon or armor they actually hold when their sheet is first set is theirs as it is
+    // (the object stands behind the piece); the armed fact names the weapon first
+    for (const slot of ['weapon', 'armor']) {
+        if (slot === 'weapon' && held) continue;
+        const own = Object.values(s.objects || {}).filter((o) => o.holder?.entity === e.id && o.profile?.kind === 'gear' && o.profile.slot === slot);
+        if (own.length === 1) overrides[slot] = wornPiece(own[0].profile, { id: slot === 'weapon' ? 'npc_weapon' : 'npc_armor', object: own[0].id, name: own[0].name });
+    }
     const sheet = humanSheet(tpl, overrides, content);
     sheet.generated.temperament = tpl.temperament;
     if (held) sheet.generated.weapon = 'established';
@@ -621,17 +635,25 @@ function weaponWord(content, text) {
 
 /** Patch 9A.1: the weapon a person holds ready by their armed fact, as a sheet weapon {name, family, atk, matk}, or null. */
 const WEAPON_STOP = new Set(['a', 'an', 'the', 'his', 'her', 'their', 'its', 'has', 'have', 'drawn', 'draws', 'drew', 'holds', 'holding', 'held', 'with', 'out', 'in', 'hand', 'of']);
+/**
+ * .282 K7 (S6, ENT-373; GPT-281-E6-01): the piece itself, with its whole profile (rank, quality, value) from the one
+ * table a weapon of that kind, rank and quality has for anyone (balance: the market's), never a weaker curve because a
+ * person holds it. plain: the words name only the kind of weapon (no rank, quality, material, owner or other word of
+ * its own: "a sword"), word: that kind (S7 reads it at a first equipment).
+ * @returns {{piece: object, plain: boolean, word: string}|null}
+ */
 function heldWeapon(s, content, id) {
     // the latest of them (a knife drawn, then a sword taken up)
     const text = truth(s, id, 'armed').sort((a, b) => (a.since?.turn ?? 0) - (b.since?.turn ?? 0) || (a.since?.minute ?? 0) - (b.since?.minute ?? 0)).at(-1)?.o;
-    const p = text ? itemProfile(content, { name: text }) : null;
+    const p = text ? itemProfile(content, { name: text, balance: true }) : null;
     if (p?.kind !== 'gear' || p.slot !== 'weapon') return null;
     // its name: the weapon word of the text with the word before it ("short sword", "belt knife")
-    const words = normText(text).split(/[^a-z-]+/).filter(Boolean);
+    const words = normText(text).split(/[^a-z'-]+/).filter(Boolean);
     const kinds = (content.gear?.instances?.gear_kinds || []).filter((k) => k.slot === 'weapon').flatMap((k) => k.words);
     const at = words.findIndex((w) => kinds.includes(w));
     const name = at < 0 ? text : [at > 0 && !WEAPON_STOP.has(words[at - 1]) ? words[at - 1] : null, words[at]].filter(Boolean).join(' ');
-    return { name: name.charAt(0).toUpperCase() + name.slice(1), family: p.family, atk: p.atk || 0, matk: p.matk || 0 };
+    const plain = at >= 0 && words.every((w) => WEAPON_STOP.has(w) || kinds.includes(w));
+    return { piece: wornPiece(p, { id: 'npc_weapon', name: name.charAt(0).toUpperCase() + name.slice(1) }), plain, word: at >= 0 ? words[at] : null };
 }
 
 /**

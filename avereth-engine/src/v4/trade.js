@@ -93,6 +93,22 @@ function selectionWhy(quote, offer, selected) {
         ? 'selected goods differ from his explicit order; clarify the offer positions' : null;
 }
 
+/**
+ * .282 K6 (GPT-281-E5-08): do his words choose these several positions of a price list? They name one of them (its words,
+ * a name they share: "both rooms"), or take all that is open with a word for all of it ("both", "all", "everything",
+ * "the lot"), or the seller priced them as one package (the offer's one total). "Deal, I'll take it" with several
+ * separately priced positions the planner picked is none of these: a question, never the model's choice.
+ */
+export function wordsChoose(quote, offer, selected) {
+    if (!selected?.length || selected.length < 2) return true;
+    const open = offer.lines || [];
+    if (Number.isInteger(offer.price_cp) && selected.length === open.length) return true;
+    const text = String(quote || '');
+    if (selected.length === open.length && /\b(?:both|all|everything|the lot|each of them)\b/i.test(text)) return true;
+    const words = new Set(requestWords(text));
+    return selected.some((l) => requestWords(l.what).some((w) => words.has(w)));
+}
+
 /** Explicit consent constraints, shared by the planner repair and the command handler. No inferred new party. */
 export function acceptanceWhy(c, offer, party, currency = null, units = null) {
     // Build .142 (§6.2, I4): his consent never makes the other side's open or unconfirmed price binding
@@ -549,6 +565,9 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
     const shownIds = new Set();
     for (const {line, units} of picks) {
         if (!line.object || line.kind !== 'goods') continue;
+        // .282 K7 (GPT-281-E6-03): a piece the seller wears changes hands only taken off first; never an unasked disarming
+        const worn = Object.values(s.entities?.[offer.seller]?.sheet?.equipment || {}).some((p) => p && typeof p === 'object' && p.object === line.object);
+        if (worn) return { error: `${s.entities[offer.seller]?.name || offer.seller} still wears ${line.what}: it changes hands only once taken off` };
         const shown = s.objects[line.object];
         if (shownIds.has(line.object) || !physical(s, shown, offer) || (shown.qty ?? 1) < units)
             return { error: 'the displayed goods are no longer available in that quantity' };
@@ -563,6 +582,14 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
         const template = companionTemplate(s, content, offer.seller, p.line, p.units);
         if (!template) return { error: `${s.entities[offer.seller]?.name || offer.seller} carries no ${p.line.what} to sell` };
         carried.set(p, template);
+    }
+    // .282 K6 (GPT-281-E5-04): what a companion carries is counted once for all positions of this purchase: two lines of
+    // the same goods (2 + 2 arrows) are never more than they carry (3); nothing is made up beyond it
+    const wanted = new Map();
+    for (const [p, template] of carried) wanted.set(template, (wanted.get(template) || 0) + p.units);
+    for (const [template, units] of wanted) {
+        const has = s.entities?.[offer.seller]?.sheet?.inventory?.[template] || 0;
+        if (units > has) return { error: `${s.entities[offer.seller]?.name || offer.seller} carries only ${has} of ${content?.items?.get(template)?.name || template}, not ${units}` };
     }
     const counted = picks.some((p) => p.units !== (Number(p.line.qty) || 1));
     emit({ t: 'transaction.completed', d: { offer: offer.id, lines: picks.map((p) => p.line.id), ...(counted ? { units: picks.map((p) => p.units) } : {}), cp, seller: offer.seller } });

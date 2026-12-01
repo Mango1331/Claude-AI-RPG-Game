@@ -187,6 +187,15 @@ export function coinEvidence(text, content) {
             // Build .107 (audit of .106: "five silver and not a copper less" read as two prices): "not a (single) copper"
             // names no sum of its own; it insists on the other one
             if (tokens[j - 1]?.word === 'not' || (tokens[j - 1]?.word === 'single' && tokens[j - 3]?.word === 'not')) continue;
+            // .282 K6 (GPT-281-E5-05): an amount the reader cannot hold whole is unclear, never a part of it: a magnitude it
+            // has no word for before the run ("two thousand five hundred" was 500), a sign ("minus five", "-5" was +5), a
+            // number past the exact integers ("9007199254740993" was …992)
+            const raw = String(text ?? '');
+            const rawStart = map[tokens[j].start];
+            const signed = tokens[j - 1]?.word === 'minus' || /[-−–]\s*$/.test(raw.slice(Math.max(0, rawStart - 2), rawStart));
+            const magnitude = /^(?:thousands?|millions?|billions?)$/.test(tokens[j - 1]?.word || '') || tokens.slice(j, i).some((t) => /^(?:thousands?|millions?|billions?)$/.test(t.word));
+            const huge = tokens.slice(j, i).some((t) => /^\d[\d,]*$/.test(t.word) && t.word.replace(/,/g, '').length > 15) || !Number.isSafeInteger(value[0]);
+            if (signed || magnitude || huge) { complete = false; continue; }
             // Build .281: a fraction before the number: "half a silver" (5), "three quarters of a silver" (7.5)
             let k = j - 1;
             const of = tokens[k]?.word === 'of' && tight(k, j);

@@ -237,6 +237,9 @@ export function lootEvents(s, content, enc) {
                 e.d.to = {entity:a.who};
                 lines.push(s.objects[e.d.id].name+' → '+s.entities[a.who].name);
             }
+            // .282 K7 (GPT-281-E6-04): the sale of a worn piece under a proceeds agreement is that agreement's, as for loot
+            // made anew (its source names it: trade.js reads source.proceeds)
+            if (a?.terms.loot.kind === 'proceeds') e.d.proceeds = a.id;
         }
     }
     for (const e of events.filter((x) => x.t === 'item.changed')) lines.push(`${content.items.get(e.d.item)?.name || e.d.item} ×${e.d.qty}`);

@@ -526,10 +526,11 @@ test('9C-1 review: two training lines bought together fund two goals with stable
     assert.equal(sheetOf(g).coin_cp, 38);
     assert.equal(lastUser(g).events.filter((e) => e.t === 'service.granted').length, 2);
     await reply(g);
-    const first = teachingCommitment(g.state(), 'npc.mira').key;
     await train(g, '*i train the bolt with Mira for an hour*', { minutes: 60, learn: 'bolt', teacher: 'npc.mira' });
     assert.equal(resolution(g).status, 'resolved');
-    assert.equal(goalOf(g).source.key, first);
+    // .282 K10 (E7-03): the bolt goal is funded by the bolt lesson (until .282: by the latest one, the ward lesson)
+    const first = goalOf(g).source.key;
+    assert.match(first, /:offer\.mira\.lessons:l1$/);
     await reply(g);
     const second = teachingCommitment(g.state(), 'npc.mira')?.key;
     // Shorten the services view from its front: an identity must not depend on a current list position.

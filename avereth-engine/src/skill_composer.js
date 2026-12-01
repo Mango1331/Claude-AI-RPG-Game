@@ -64,6 +64,12 @@ function freeName(content, state, base) {
 
 /** Technique identity ignores prose, source and ordering; the composer still preserves the primary scaling tag. */
 export const techniqueSignature = ({ fn, tags = [], aspects = [], rank = 'F' }) => JSON.stringify([rank, fn, [...new Set(tags)].sort(), [...new Set(aspects)].sort()]);
+/**
+ * .282 K10 (GPT-281-E7-01/03): the same technique for learning: its signature and its leading discipline, the one the
+ * composer scales it by (an Arcane/Control Ward scales by INT, a Control/Arcane Ward by WIL: two techniques). The
+ * signature alone stays the key of Skill deduplication (knownTechnique), unchanged.
+ */
+export const sameTechnique = (a, b) => !!a && !!b && techniqueSignature(a) === techniqueSignature(b) && ((a.tags || [])[0] ?? null) === ((b.tags || [])[0] ?? null);
 
 /** Older .42 acquisitions carry no function field. Recover it from the closed composer shapes, without rewriting. */
 export function acquiredTechnique(def) {

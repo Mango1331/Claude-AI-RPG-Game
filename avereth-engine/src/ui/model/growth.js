@@ -9,6 +9,14 @@ import { passiveText, passiveSlots, passivesOf } from '../../passives.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { profileOf } from '../../v4/items.js';
 import { openGoals, teachingCommitment } from '../../v4/growth.js';
+
+/** .282 K10 (E7-06): "Ward (Arcane, Control) · Rang F · Primer of Ward · 15/100 LP" */
+export const goalLabel = (g) => {
+    const t = g.target || {};
+    if (t.passive) return `${t.name || `Passiv ${t.stat}`} · ${g.lp ?? 0}/${g.need ?? '?'} LP`;
+    const head = t.name || [t.aspects?.length ? t.aspects.join('/') : null, t.fn ? t.fn.charAt(0).toUpperCase() + t.fn.slice(1) : g.id].filter(Boolean).join(' ');
+    return `${head}${t.tags?.length ? ` (${t.tags.join(', ')})` : ''} · Rang ${t.rank || 'F'}${g.source?.name ? ` · ${g.source.name}` : ''} · ${g.lp ?? 0}/${g.need ?? '?'} LP`;
+};
 import { skillOf } from '../../content.js';
 import { sceneHandle } from '../../v4/scene_handles.js';
 import { statusOf } from '../../knowledge.js';
@@ -46,6 +54,7 @@ export function growthModel(s, content) {
     const skills = Object.keys(sh.skills || {}).map((id) => ({ id, name: skillOf(content, id, s)?.name || id })).filter((x) => x.name && !/basic attack/i.test(x.name));
     const teachers = (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && teachingCommitment(s, id))
         .map((id) => ({ id, label: sceneHandle(s, content, id) }));
-    const goals = openGoals(s).map((g) => ({ id: g.id, label: g.target?.name || g.target?.fn || g.id }));
+    // .282 K10 (GPT-281-E7-06): two goals of one kind are told apart by technique, Rank, discipline, source and progress
+    const goals = openGoals(s).map((g) => ({ id: g.id, label: goalLabel(g) }));
     return { calm, free: sh.free_points || 0, stats, offers, learning: { manuals, skills, stats, teachers, goals }, durations: learnDurations(s, content) };
 }

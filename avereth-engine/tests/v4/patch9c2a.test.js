@@ -182,8 +182,13 @@ test('9C-2a: reordered open techniques resume one goal, and duplicate ready goal
     teacher(g);
     await say(g, '*i study the fire and ice bolt with Mira for one hour*', ACT('study', { minutes: 60, learn: 'bolt', teacher: 'npc.mira', tags: ['Arcane', 'Control'], aspects: ['Fire', 'Ice'] }));
     await reply(g);
-    await say(g, '*i study that bolt with Mira for one hour*', ACT('study', { minutes: 60, learn: 'bolt', teacher: 'npc.mira', tags: ['Control', 'Arcane'], aspects: ['Ice', 'Fire'] }));
-    assert.equal(Object.keys(g.state().growth.goals).length, 1);
+    await say(g, '*i study that bolt with Mira for one hour*', ACT('study', { minutes: 60, learn: 'bolt', teacher: 'npc.mira', tags: ['Arcane', 'Control'], aspects: ['Ice', 'Fire'] }));
+    assert.equal(Object.keys(g.state().growth.goals).length, 1, 'reordered aspects: the same goal');
+    await reply(g);
+    // .282 K10 (E7-01): another leading discipline is another technique (it scales by another stat): a goal of its own
+    // (until .282 the reordered disciplines resumed the Arcane/Control goal)
+    await say(g, '*i study a control bolt with Mira for one hour*', ACT('study', { minutes: 60, learn: 'bolt', teacher: 'npc.mira', tags: ['Control', 'Arcane'], aspects: ['Ice', 'Fire'] }));
+    assert.equal(Object.keys(g.state().growth.goals).length, 2);
     const h = await campaign(content);
     ready(h);
     ready(h, { id: 'learn.2', n: 2 });

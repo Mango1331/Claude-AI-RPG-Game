@@ -272,7 +272,8 @@ test('ENT-356 (B10): #abandon gives up an active or ready goal: its place is fre
     // the Charakter pane offers it per goal, asked again before the System command is sent (src/ui/view/hub.js)
     const pane = (ui = {}) => sheetHtml(sheetModel(g.state(), content), growthModel(g.state(), content), { learnOpen: true, ...ui });
     assert.match(pane(), /data-av-goal-abandon="learn\.2"/);
-    assert.match(pane({ confirm: { kind: 'goal-abandon', id: 'learn.2' } }), /Lernziel strike endgültig aufgeben\? Der Fortschritt verfällt, der Platz wird frei\..*data-av-goal-abandon-yes="learn\.2"/s);
+    // .282 K10 (E7-06): the goal by technique, discipline, Rank, source and LP (until .282: "Lernziel strike")
+    assert.match(pane({ confirm: { kind: 'goal-abandon', id: 'learn.2' } }), /Lernziel Strike \(Martial\) · Rang F · Primer of the Iron Strike · \d+\/100 LP endgültig aufgeben\? Der Fortschritt verfällt, der Platz wird frei\..*data-av-goal-abandon-yes="learn\.2"/s);
     // until .280: "Unknown command #abandon", the goal kept its place for good
     await say(g, '#abandon learn.2');
     assert.match(panel(g), new RegExp(`GIVEN UP — learn\\.2: strike \\(Martial\\) from Primer of the Iron Strike at ${strikeLp}/100 LP\\. Its place among his 3 learning goals is free`));

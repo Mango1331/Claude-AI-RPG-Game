@@ -206,3 +206,24 @@
 **Angepasste Tests (beabsichtigte Verhaltensänderung, begründet).** `scenarios/host` (Eber ENGAGED statt SHORT), `k279_reach` (Chief und Goblin B verfolgen den Magier mit Sprint statt Dole zu schlagen; ohne Endlosgehen; Dole sprintet), `unit/display` (Wolf sprintet MEDIUM → ENGAGED), `planner_c` (Skorpione sprinten vor seinem Schritt; Planner-Version), `r277_first_strike` (Ghul A sprintet und schlägt in Runde 2 zu), `r281_combat_choice` (Ghul steht ENGAGED statt SHORT), `r281_share_watch` (Planner-Version).
 
 **Grenzen / Beobachtung.** Gegner erreichen zurückweichende Fernkämpfer jetzt deutlich früher (beabsichtigtes Kiting-Gegenmittel). Fern-NPC-Charaktere (Bogenschützen) nutzen Sprint nur, wenn ihr Angriff nach einem Schritt nicht reicht. Bewertung der Kampfdauer/Schwierigkeit ist Beobachtungspunkt der natürlichen Abnahme. Banditenführer-Fall läuft über `model === 'character'` (taktisch) ohne eigenen Fixturelauf.
+
+---
+
+## K10 – Lernen und Quellenbindung (E7-01/03, E7-02 Rest, E7-06, Gegenprobe b16-rogue-sale#71)
+
+**Ursache.** `techniqueSignature` sortiert die Disziplinen; die Gleichwertigkeit einer Quelle (Handbuch, Ziel) übersah, dass der Composer nach der führenden Disziplin skaliert. `teachingCommitment` nahm jede ungenutzte Lektion desselben Lehrers, auch eine einer anderen Technik. Eine ausdrücklich gewählte andere Quelle bei gehaltenem Original wurde stillschweigend ignoriert. Der HUD-Abandon zeigte zwei verschiedene Ward-Ziele gleich. Kauf und Lesen im selben Zug scheiterten, weil der Planner das noch nicht vorhandene Handbuch nur als `{new}` nennen konnte.
+
+**Änderungen.**
+- `skill_composer.js sameTechnique` (E7-01): Signatur **und** führende Disziplin; eigene Vergleichsfunktion, die Dedup-Signatur (`knownTechnique`, `growthDrafts`) bleibt unverändert. Genutzt für gleichwertige Handbücher (`equalManual`), Zielzuordnung, Handbuchprüfung und die E-Lehrerqualifikation.
+- `v4/growth.js teachingCommitment(state, id, target, content)` (E7-03): Für ein Ziel zählt keine Lektion, deren Angebotsworte eine andere Technik nennen (Funktionswort des Composers oder Name eines Inhalts-Skills anderer Technik); Lektionen ohne benannte Technik bleiben freie Ausbildung. Damit entsteht auch kein Lehrerersatz (`grantSource`) aus fremder Lektion.
+- `learningActivity` (E7-02 Rest): Ein ausdrücklich gewähltes anderes, nicht gleichwertiges Handbuch bei gehaltenem Original → Klärung ohne Lernzeit; gleichwertige Kopie und eigenes Handbuch wie bisher.
+- `ui/model/growth.js goalLabel` (E7-06): „Ward (Arcane, Control) · Rang F · Primer … · 15/100 LP“ in Liste und Abandon-Bestätigung.
+- `materialFor` (Gegenprobe b16-rogue-sale#71, bestätigter Fehler): `{new: "<Name>"}` bindet genau das eine gehaltene Handbuch dieses Namens (im selben Zug gekauft); mehrere oder keines → wie bisher abgelehnt.
+
+**Befunde erledigt:** GPT-281-E7-01, E7-02 (Rest), E7-03, E7-06; §9 Nr. 17 (Lernteil); Gegenprobe b16-rogue-sale#71 (bestätigt und behoben: jetzt offene Dauerfrage statt falschem NOT LEARNING). Schutz S12/S15 (keine Pflichtdauer, keine erfundene Lernzeit).
+
+**Rot/Grün.** `tests/v4/r282_k10.test.js` (5 Tests): auf `8d49ec3a` 4/4 rot (mit Shims für die neuen Exporte; der Replayfall ist dort der dokumentierte NOT-LEARNING-Befund), jetzt grün.
+
+**Angepasste Tests (beabsichtigt).** `patch9c1` (die Bolt-Lektion finanziert das Bolt-Ziel; bisher die zuletzt gekaufte Ward-Lektion – genau E7-03), `patch9c2a` (andere führende Disziplin = eigenes Ziel; umgestellte Aspekte weiter dasselbe Ziel), `r281_learning` (Abandon-Beschriftung).
+
+**Grenzen.** Ein bereits gelerntes Arcane/Control-Ziel lässt ein Control/Arcane-Ziel derselben Signatur beim Gewähren weiterhin als Duplikat schließen (Dedup-Signatur bewusst unverändert).

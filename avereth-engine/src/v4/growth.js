@@ -28,7 +28,7 @@
 // Pure functions of the state; nothing here calls an LLM, and nothing is booked in a legacy campaign.
 import { rulesetOf, skillOf, npcTemplate } from '../content.js';
 import { calibration, affinityFor, defineSkill, learnSkill, fightQualifies, practiceProgress, skillDefErrors, disciplineTags } from '../skills.js';
-import { composeSkill, composeTags, composeAspects, composerFunctions, techniqueSignature, acquiredTechnique, techniqueOf } from '../skill_composer.js';
+import { composeSkill, composeTags, composeAspects, composerFunctions, techniqueSignature, sameTechnique, acquiredTechnique, techniqueOf } from '../skill_composer.js';
 import { applyEvent } from '../state.js';
 import { truth, entityLabel } from '../knowledge.js';
 import { clone, normText, hash32 } from '../util.js';
@@ -178,14 +178,31 @@ export function trainingOfferWhy(state, content, teacher, line) {
  * The evidence that a person committed to teaching him: a training service bought from them that no goal used yet,
  * or a current fact of theirs that they teach Alaric. {basis, key, turn, minute} or null.
  */
-export function teachingCommitment(state, id) {
+export function teachingCommitment(state, id, target = null, content = null) {
     const g = growthOf(state);
     const used = new Set([...(g.used_services || []), ...Object.values(g.goals).flatMap((x) => goalSources(x).map((s) => s.key)), ...g.done.flatMap((x) => x.keys || [x.key])].filter(Boolean));
-    const svc = [...(state.services || [])].reverse().find((x) => x.service === 'training' && x.by === id && !used.has(serviceKey(x)));
+    // .282 K10 (E7-01/03): for a technique, a lesson bought of another technique (its words name another one: a Fire Bolt
+    // lesson for a Ward) is no lesson of this one; a lesson of no named technique (training, a lesson) is free training
+    const other = (x) => !!target && !!content && lessonNamesOther(state, content, x, target);
+    const svc = [...(state.services || [])].reverse().find((x) => x.service === 'training' && x.by === id && !used.has(serviceKey(x)) && !other(x));
     if (svc) return { basis: 'service', key: serviceKey(svc), turn: svc.turn, minute: svc.minute };
     const fact = [...truth(state, id, 'teaches'), ...truth(state, id, 'trains')].find((f) => PC_WORDS.test(normText(String(f.o))));
     if (fact) return { basis: 'fact', key: `fact:${fact.id}`, turn: fact.since?.turn ?? null, minute: fact.since?.minute ?? null };
     return null;
+}
+
+/** .282 K10: the words a bought lesson was sold under (its offer line), and whether they name a technique other than this one. */
+function lessonNamesOther(state, content, svc, target) {
+    const o = svc.offer && state.offers?.[svc.offer];
+    const line = o && [...(o.lines || []), ...(o.settled || [])].find((l) => l.id === svc.line);
+    const words = new Set(normText(String(line?.what || svc.what || '')).split(/[^a-z]+/).filter(Boolean));
+    if (!words.size) return false;
+    const fns = composerFunctions(content).filter((f) => words.has(f) || words.has(`${f}s`));
+    if (fns.length && !fns.includes(target.fn)) return true;
+    // a Skill he could buy a lesson of by its name (a Fire Bolt lesson): its own technique decides
+    const named = [...content.skills.values()].find((k) => k.name && normText(k.name).split(/\s+/).length > 1 && normText(k.name).split(/\s+/).every((w) => words.has(w)));
+    const t = named ? techniqueOf(named) : null;
+    return !!t && !sameTechnique(t, target);
 }
 
 const here = (state, id) => typeof id === 'string' && (state.scene?.present || []).includes(id) && state.entities?.[id]?.status !== 'dead';
@@ -203,7 +220,7 @@ function teacherNow(state, content, id, target) {
         const qualified = sheet && !rankRefusal(content, sheet.level, target) &&
             Object.keys(sheet.skills).some(id => {
                 const technique = techniqueOf(skillOf(content, id, state));
-                return technique && techniqueSignature(technique) === techniqueSignature(target);
+                return technique && sameTechnique(technique, target);
             });
         if (!qualified) return {ok:false, why:`${name} does not know that E technique`};
     }
@@ -276,7 +293,15 @@ const holds = (o) => !!o && o.holder?.entity === 'pc' && (o.qty ?? 1) >= 1;
 /** The manual he names for his study: {object, profile} | {refuse} | null (none named). */
 function materialFor(s, content, ref) {
     if (ref === null || ref === undefined) return null;
-    if (typeof ref !== 'string') return { refuse: `he holds no "${String(ref?.new ?? '').replace(/[<>`]/g, '').slice(0, 40)}" the engine knows` };
+    if (typeof ref !== 'string') {
+        // .282 K10 (Gegenprobe b16-rogue-sale#71): bought and read in one message, the planner could only name the
+        // manual as {new} (it had no id yet); the one manual he holds now by exactly that name is it. Several, or none:
+        // refused as before (no guess)
+        const said = normText(String(ref?.new ?? '')).replace(/^(?:the|a|an|my|his) /, '');
+        const named = said ? Object.values(s.objects || {}).filter((o) => holds(o) && manualOf(content, o) && normText(o.name || '') === said) : [];
+        if (named.length === 1) return { object: named[0], profile: manualOf(content, named[0]) };
+        return { refuse: `he holds no "${String(ref?.new ?? '').replace(/[<>`]/g, '').slice(0, 40)}" the engine knows` };
+    }
     const o = s.objects?.[ref];
     if (!holds(o)) return { refuse: `he does not hold ${o?.name || 'that'}` };
     const p = manualOf(content, o);
@@ -314,7 +339,7 @@ export function stoneActivation(s, content, o) {
 function equalManual(content, o, target) {
     const p = holds(o) ? manualOf(content, o) : null;
     const t = p ? sourceTarget(content, p) : null;
-    return !!t?.target && techniqueSignature(t.target) === techniqueSignature(target);
+    return !!t?.target && sameTechnique(t.target, target); // .282 K10: by its leading discipline too
 }
 /** The equal manuals he holds, by id (one is as good as another: the first one is taken). */
 const equalManuals = (s, content, target) => Object.values(s.objects || {}).filter((o) => equalManual(content, o, target)).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -434,10 +459,10 @@ export function learningActivity(s, content, c, minutes, start) {
             const m = sourceTarget(content, material.profile);
             if (m.refuse) return { status: 'refused', reason: 'not this material', line: `NOT LEARNING — ${material.object.name}: ${m.refuse}; nothing is booked, no time passes for it.` };
             const asked = c.tags?.length || c.aspects?.length;
-            if (m.target.fn !== fresh || (asked && techniqueSignature(target) !== techniqueSignature(m.target))) return { status: 'refused', reason: 'not this material', line: `NOT LEARNING — ${material.object.name} teaches ${techniqueText(m.target)}, not ${techniqueText(target)}; nothing is booked, no time passes for it.` };
+            if (m.target.fn !== fresh || (asked && !sameTechnique(target, m.target))) return { status: 'refused', reason: 'not this material', line: `NOT LEARNING — ${material.object.name} teaches ${techniqueText(m.target)}, not ${techniqueText(target)}; nothing is booked, no time passes for it.` };
             target = m.target;
         }
-        const same = goals.find((x) => techniqueSignature(x.target) === techniqueSignature(target));
+        const same = goals.find((x) => sameTechnique(x.target, target));
         if (same) { goal = same; source = same.source; }
     }
     const rankWhy = rankRefusal(content, s.entities.pc.sheet.level, target);
@@ -452,7 +477,7 @@ export function learningActivity(s, content, c, minutes, start) {
     if (who) {
         const t = teacherNow(s, content, who, target);
         if (!t.ok) return { status: 'refused', reason: 'no teacher', line: `NOT LEARNING — ${t.why}; nothing is booked, no time passes for it.` };
-        const consent = goal?.teachers?.[who] || (who === source?.who ? source : teachingCommitment(s, who));
+        const consent = goal?.teachers?.[who] || (who === source?.who ? source : teachingCommitment(s, who, target, content));
         if (!consent) return { status: 'refused', reason: 'no teaching commitment', line: `NOT LEARNING — ${t.name} has not agreed to teach him (no training paid for, no promise to teach him on record); nothing is booked, no time passes for it. Asking is words: the story may let them answer.` };
         kind = 'teacher';
         if (!goal) source = { kind: 'teacher', who, name: t.name, basis: consent.basis, key: consent.key, turn: s.turn, minute: start };
@@ -477,6 +502,11 @@ export function learningActivity(s, content, c, minutes, start) {
             if (!copy) return { status: 'refused', reason: 'no material', line: `NOT LEARNING — he studies ${techniqueText(target)} from ${source.name}, and he does not hold it now; nothing is booked, no time passes for it. An equal copy of it in his hands, or a teacher of it, can take its place.` };
             source = materialSource(s, copy, start);
             events.push({ t: 'growth.bound', d: { goal: goal.id, source, why: 'equal manual' } });
+        } else if (named && named.object?.id !== source.object && !equalManual(content, named.object, target)) {
+            // .282 K10 (GPT-281-E7-02 rest): another manual he chose himself for this goal while he still holds its own:
+            // it is not taken on (no equal copy), so he is asked; he never goes on learning from the bound one unasked
+            const m = sourceTarget(content, named.profile);
+            return { status: 'clarify', reason: 'which source?', line: `CLARIFY — ${named.object.name} ${m.target ? `teaches ${techniqueText(m.target)}` : 'teaches nothing he can learn'}; his goal ${goal.id} (${techniqueText(target)}) is learned from ${source.name}. Study ${source.name} for it, or name the technique of ${named.object.name} to learn that instead. Nothing is booked, no time passes.` };
         }
     }
     if (!goal) {

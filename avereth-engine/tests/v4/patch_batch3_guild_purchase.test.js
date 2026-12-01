@@ -57,15 +57,28 @@ test('Batch3 conditional acceptance checks again after the authorized Guild arri
     replay(x.state, [...t.events, ...r.events], r.state);
 });
 
+// .281 (ENT-350, Dungeonreview B4): the credit of a clear is folded on the contracts that are his and active at it
+// (src/v4/living.js creditContracts, in event order), never read from the record of clears (a display of the last 24).
+// The fixture is a stored state of .19x, not a log the fold could read again: its one recorded clear (turn 161, his
+// credit) is folded here onto the contracts active then, as the fold of its events does now; a new clear is the event.
+function credited(state) {
+    for (const q of Object.values(state.quests).filter((y) => y.clear && y.status === 'active')) {
+        const since = q.history.find((h) => h.status === 'active').turn;
+        const c = state.dungeons[q.clear.dungeon].clears.find((y) => y.floor === q.clear.floor && y.credit === 'pc' && y.turn >= since);
+        if (c) q.clear_credit = { dungeon: c.id, floor: c.floor, instance: `l${c.floor}c${c.cycle}`, cycle: c.cycle, turn: c.turn, minute: c.minute };
+    }
+    return state;
+}
 for (const status of ['completed', 'abandoned']) test(`Batch3 a ${status} Clear does not prohibit a new contract; old Clear credit is not reused`, () => {
-    const s = structuredClone(f.payout.state); s.turn += 10;
+    const s = credited(structuredClone(f.payout.state)); s.turn += 10;
     for (const q of Object.values(s.quests).filter(q => q.clear)) q.status = status;
     const q = { ...structuredClone(s.quests[B]), id: 'quest.new_clear', status: 'listed', history: [], taker: null };
+    delete q.clear_credit; // a new listing of the Guild: the copy of B carries none of B's credit
     s.quests[q.id] = q;
     assert.notEqual(commit(s, q).result?.ok, false);
     assert.equal(clearDone(s, q).ok, false);
     const dungeon = s.dungeons[q.clear.dungeon];
-    dungeon.clears.push({ floor: 1, cycle: dungeon.cycle + 1, credit: 'pc', turn: s.turn + 1 });
+    applyEvent(s, { t: 'dungeon.cleared', d: { id: dungeon.id, cycle: dungeon.cycle + 1, floor: 1, credit: 'pc', pc: 3, others: 0, total: 3, turn: s.turn + 1, minute: s.clock.minute } });
     assert.equal(clearDone(s, q).ok, true);
 });
 
@@ -76,7 +89,8 @@ test('Batch3 Ruleset 1 acceptance is unchanged', () => {
 });
 
 test('Batch3 T196: legacy active duplicates remain payable once, with quest-specific coin and XP tags', () => {
-    const x = structuredClone(f.payout), t = begin(x), r = finish(x, t), events = [...t.events, ...r.events];
+    const x = structuredClone(f.payout); credited(x.state);
+    const t = begin(x), r = finish(x, t), events = [...t.events, ...r.events];
     assert.equal(r.state.quests[A].status, 'completed'); assert.equal(r.state.quests[B].status, 'completed');
     assert.deepEqual(events.filter(e => e.t === 'transaction.completed' && e.d.from === 'guild').map(e => [e.d.quest, e.d.cp]), [[A, 60], [B, 120]]);
     assert.deepEqual(events.filter(e => e.t === 'xp.changed' && e.d.reason.startsWith('Quest XP:')).map(e => [e.d.quest, e.d.amount]), [[A, 115], [B, 450]]);

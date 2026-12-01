@@ -61,6 +61,18 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
     if(e.t==='encounter.ended')assert.ok(s.encounter && s.encounter.id===d.id,id+' encounter ended twice or not running');
     if(e.t==='career.recorded')assert.ok(!s.career?.seen?.[d.source],id+' career source recorded twice');
     if(e.t==='scene.moved' && d.at)assert.ok(s.places[d.at],id+' destination');
+    // .281 Etappe 3 (ENT-347): an individual expires once, while it is up and apart from him, when its level instance no
+    // longer stands; afterwards it never dies, is looted or enters a scene again (an expiry is no end of a fight)
+    if(e.t==='entity.updated' && d.set?.expired){
+        const x=s.entities[d.id], run=x?.slot && s.dungeons?.[x.slot.dungeon]?.run?.floors?.[x.slot.floor];
+        assert.ok(x?.slot && !x.expired && x.status!=='dead' && !x.fled && !x.surrendered_to && !s.scene.present.includes(d.id)
+            && !(run?.slots||[]).some(sl=>sl.entities.includes(d.id)) && Object.keys(d.set).length===1,id+' expiry');
+    }
+    if((e.t==='entity.status' && d.status==='dead') || (e.t==='entity.updated' && d.set?.looted) || e.t==='scene.entered')
+        assert.ok(!s.entities[d.id]?.expired,id+' expired individual acts again');
+    // .281 Etappe 3 (ENT-350): a contract to clear a level is accepted as done only by the credit its clear folded on it
+    // (src/v4/living.js creditContracts), whatever the record of clears still holds
+    if(e.t==='proof.checked' && d.ok && d.mode==='dungeon_clear')assert.ok(s.quests[d.quest]?.clear_credit,id+' clear accepted without its credit');
     if(e.rng_to!=null)assert.ok(e.rng_to>=s.rng.n,id+' RNG');
     if(e.t==='party.member'){
         assert.ok(s.entities[d.who],id+' party identity');

@@ -43,9 +43,18 @@ test('User10 publishes the first four immediately; the next day rotates unaccept
     assert.equal(need.missing,5);
     assert.deepEqual(need.have,[]);
     const gen=await generateBoard(async()=>JSON.stringify(u10.boards[18]),next,content,need);
+    // .281 (Etappe 1, validateState S1 / Kanon E1-B: never a second place of the same name; Kanon §6: no second counted
+    // hunt on the same population): the recorded second board names "the old quarry track east of Ashbridge", the hunting
+    // site of the accepted first-day contract. Until .280 the article made a second place of that name with its own
+    // "grey wolf" population, so a fifth, overlapping wolf hunt was listed. Now it is the same place: the listing is
+    // refused with the repair instruction, the four valid listings meet the board's minimum, no second quarry place exists.
+    assert.equal(gen.listings.length,4);
+    assert.deepEqual(gen.refused.map(r=>r.title),['Quarry Track Wolves']);
+    assert.match(gen.refused[0].why,/^habitat conflicts with an established population; at old quarry track east of Ashbridge/);
     const renewed=playerTurnV4(next,content,'I read the board',{c:true,commands:read,board:gen}).state;
     assert.deepEqual(renewed.quests[take.quest],next.quests[take.quest]);
-    assert.equal(Object.values(renewed.quests).filter(q=>q.status==='listed').length,5);
+    assert.equal(Object.values(renewed.quests).filter(q=>q.status==='listed').length,4);
+    assert.equal(Object.values(renewed.places).filter(p=>/quarry track/i.test(p.name)).length,1);
     assert.ok(listed.slice(1).every(q=>renewed.quests[q.id].status==='expired'));
 });
 test('short readable board needs a new input; structural repair is bounded and can use the anchor correction',async()=>{

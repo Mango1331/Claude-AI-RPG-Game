@@ -90,13 +90,22 @@ test('157 compact board preserves canonical danger/reward and escapes text, with
  assert.equal(JSON.stringify(s),snapshot);
  q.title='<img onerror=bad>';assert.ok(!hud.renderBoardCards(s,content,board).includes('<img'));
 });
+// .281 (ENT-350, Dungeonreview B4): a contract's credit is folded on it by the clear that earned it while it was his
+// (src/v4/living.js creditContracts, event order), never read from the record of clears (the last 24). The level's state
+// is its standing instance's clear (run.floors[n].cleared); the record x.clears is a display. Both tests below keep their
+// protection (an old own clear fulfils no newer contract and is never told as another's; another company's clear is
+// never his) with the state the fold now holds, and the corrected texts ("before he took this contract"; ENT-344: the
+// contract stays his after another company's clear).
 test('157 old own clear does not fulfill newer contract or become credited to others',()=>{
  const s=base(),root=Object.keys(s.dungeons)[0];assert.ok(root);const x=s.dungeons[root];
- x.clears=[{floor:1,credit:'pc',turn:10}];x.run.floors[1].cleared=true;
+ x.clears=[{floor:1,credit:'pc',turn:10}];x.run.floors[1].cleared={credit:'pc',turn:10};
  const q={kind:'guild_contract',clear:{dungeon:root,floor:1},history:[{status:'active',turn:11}]};
- const r=clearDone(s,q);assert.equal(r.ok,false);assert.match(r.text,/before this contract/);
- x.clears[0].credit='npc';assert.equal(clearDone(s,q).text,'cleared by others');
- x.clears.push({floor:1,credit:'pc',turn:12});assert.equal(clearDone(s,q).ok,true);
+ const r=clearDone(s,q);assert.equal(r.ok,false);assert.match(r.text,/^cleared by him before he took this contract/);
+ x.run.floors[1].cleared.credit='others';assert.match(clearDone(s,q).text,/^cleared by another company; the contract stays his/);
+ x.clears.push({floor:1,credit:'pc',turn:12});assert.equal(clearDone(s,q).ok,false,'the record of clears grants nothing');
+ Object.assign(q,{id:'quest.t157',status:'active',taker:'pc'});s.quests[q.id]=q;
+ applyEvent(s,{t:'dungeon.cleared',d:{id:root,cycle:x.cycle+1,floor:1,credit:'pc',pc:3,others:0,total:3,turn:12,minute:0}});
+ assert.equal(clearDone(s,q).ok,true,'the clear he made while it was his credits it');
 });
 test('157 tactical display has one target snapshot and preserves action/refusal log',()=>{
  const s=mage(),r=playerTurn(s,content,'Wave',{c:true,intent:{kind:'attack',skill:'mage.arcane_wave',target:foes(s)[0]}}), msg={mes:'Story',extra:{}};
@@ -120,7 +129,7 @@ test('157 board rendering replaces only its canonical snapshot and keeps audit f
 test('157 current other-party clear is not attributed to an older own clear',()=>{
  const s=base(),root=Object.keys(s.dungeons)[0],x=s.dungeons[root];
  x.clears=[{floor:1,credit:'pc',turn:10}];x.run.floors[1].cleared={credit:'others',turn:20};
- assert.equal(clearDone(s,{kind:'guild_contract',clear:{dungeon:root,floor:1},history:[{status:'active',turn:30}]}).text,'cleared by others');
+ assert.match(clearDone(s,{kind:'guild_contract',clear:{dungeon:root,floor:1},history:[{status:'active',turn:30}]}).text,/^cleared by another company/);
 });
 
 test('157 User01 original four MEDIUM beetles accept a targetless Wave without altering the field',()=>{

@@ -10,9 +10,21 @@ import { following } from '../party.js';
 //     gate {names, text, requires, fee_cp, keeper, contract_free}, capacity, reset_min, seed, parties [the companies
 //                          that delve it]; contract_free (Patch 8.1): an active Guild contract for work in it waives the fee
 //     floors {n: {rank, spans {minion, guard, boss}: [lo, hi], slots [spec], manifest, sealed}}  per level, fixed
-//     cycle, cycle_start   the reset cycle (game minutes, never real time)
-//     run {floors {n: {parts, pace, slots [instance], cleared}}, resources {node: left}}   the current cycle
-//     clears [{cycle, floor, credit, pc, others, total, turn, minute}]   every clear, for the record and the Guild
+//     cycle, cycle_start   the reset calendar (game minutes, never real time): when the next renewal falls due
+//     run {floors {n: {parts, pace, slots [instance], cleared, cycle, instance}}, resources {node: left}}   the floor
+//                          instances that stand now. .281 (ENT-348, DQ-B5/R8): three things are kept apart: the reset
+//                          calendar (cycle, cycle_start), a level's fixed slot definition (floors[n]) and the concrete
+//                          instance of a level (run.floors[n]): its own draw cycle and its id instance "l<n>c<cycle>",
+//                          fixed by the event that brings it (dungeon.established, dungeon.reset: its cycle). A level he
+//                          stood on at a reset keeps its instance until it is really renewed (deferred), so two instances
+//                          of a level never share an id. Encounter, clear, special reward and party work keys hang on the
+//                          instance (or the event that proves the work); the first-reward claim per Dungeon, level and
+//                          role (special_rewards.js roleKey) is a separate one-time claim
+//     (an individual of an instance that was renewed carries entity.expired: its encounter is over, never a death, a
+//      flight, a surrender, a win, loot or credit; it is no danger, no foe reference and no scene of the new instance)
+//     clears [{cycle, floor, credit, pc, others, total, turn, minute}]   the last 24 clears, a display only. .281
+//                          (ENT-350): what a clear earns his contract is folded on the contract (quest.clear_credit,
+//                          creditContracts), never read from this record
 //     inside {party: {floor, until}}, booked_to   the companies inside now, and how far their days are booked
 //     ahead {turn, floor, ref, slot, cycle}   the encounter the engine placed ahead of his GO this turn
 //     pass {turn}   his paid entry while he is inside
@@ -28,6 +40,8 @@ import { following } from '../party.js';
 import { clone, hash32, normText, slug } from '../util.js';
 import { trueDungeonOf, dungeonOf, rankText, guildRecord, floorRefusal, roomKnown, goesFrom, blockerOf } from './dungeon.js';
 import { placeName, settlementOf, realmOf, approachingHere } from './domain.js';
+// sections.js reads this module's livingOf/floorAt/trackPace; both only at call time (no use at load), so the cycle is safe
+import { slotSection, sectionsOf } from './sections.js';
 
 const DAY = 1440;
 const roll = (key) => parseInt(hash32(String(key)), 16);
@@ -133,6 +147,9 @@ function partiesFor(content, root, levels, count, key) {
     return out;
 }
 
+/** .281 (ENT-348): the id of a level's instance drawn for this cycle ("l1c2"); unique within its Dungeon. */
+export const instanceId = (n, cycle) => `l${Number(n)}c${Number(cycle)}`;
+
 /** One cycle of a level: its slot instances (species, count and levels drawn for this cycle) and its pace. */
 function floorRun(floor, n, cycle, key, root) {
     const k = `${key}|c${cycle}|l${n}`;
@@ -150,7 +167,7 @@ function floorRun(floor, n, cycle, key, root) {
             ref: `${base}_c${cycle}_l${n}_e${i + 1}`, entities: [], at: null, taken: null,
         };
     });
-    return { parts: 0, pace, slots, cleared: null };
+    return { parts: 0, pace, slots, cleared: null, cycle, instance: instanceId(n, cycle) };
 }
 
 /** .190 (B5): a level's quiet parts before each encounter, fixed for the Dungeon (its first cycle's draw), or null. */
@@ -212,22 +229,36 @@ function runFor(d, cycle, only = null) {
 export function applyLivingEvent(state, e) {
     if (!state.dungeons) state.dungeons = {};
     const d = e.d || {};
-    if (e.t === 'dungeon.established') { state.dungeons[d.dungeon.id] = clone(d.dungeon); return; }
+    // .281 (ENT-348): a level's instance is fixed by the event that brings it, the same for a run of an older save
+    // (read from that event's cycle; no event is rewritten)
+    const instanced = (run, n, cycle) => ({ ...clone(run), cycle, instance: instanceId(n, cycle) });
+    if (e.t === 'dungeon.established') {
+        const x = clone(d.dungeon);
+        for (const [n, run] of Object.entries(x.run?.floors || {})) x.run.floors[n] = instanced(run, n, x.cycle ?? 1);
+        state.dungeons[d.dungeon.id] = x;
+        return;
+    }
     const x = state.dungeons[d.id];
     if (!x) throw new Error(`unknown dungeon ${d.id}`);
     const slotOf = () => x.run.floors[d.floor]?.slots.find((sl) => sl.id === d.slot);
+    // the event belongs to the instance that stands now: by its instance id; an older save's event (none) by the
+    // calendar cycle it was stamped with, as before
+    const current = () => !!x.run.floors[d.floor] && (d.instance != null ? instanceOf(x, d.floor).instance === d.instance : x.cycle === d.cycle);
     switch (e.t) {
         case 'dungeon.ahead': x.ahead = d.ahead ? clone(d.ahead) : null; break;
-        case 'dungeon.slot': { const sl = slotOf(); if (sl && x.cycle === d.cycle) Object.assign(sl, clone(d.set)); break; }
-        case 'dungeon.part': if (x.cycle === d.cycle && x.run.floors[d.floor]) x.run.floors[d.floor].parts += 1; break;
+        case 'dungeon.slot': { const sl = slotOf(); if (sl && current()) Object.assign(sl, clone(d.set)); break; }
+        case 'dungeon.part': if (current()) x.run.floors[d.floor].parts += 1; break;
         case 'dungeon.cleared':
-            if (x.cycle === d.cycle && x.run.floors[d.floor]) x.run.floors[d.floor].cleared = { turn: d.turn, minute: d.minute, credit: d.credit };
+            if (current()) x.run.floors[d.floor].cleared = { turn: d.turn, minute: d.minute, credit: d.credit };
+            // the record of clears is a display (the last 24); no right is read from it
             x.clears = [...(x.clears || []), clone(d)].slice(-24);
+            if (d.credit === 'pc') creditContracts(state, d);
             break;
         case 'dungeon.reset':
             x.cycle = d.cycle;
             x.cycle_start = d.cycle_start;
-            for (const [n, run] of Object.entries(d.floors)) x.run.floors[n] = clone(run);
+            // every run a reset brings is drawn for its cycle (the regular renewal and the deferred one alike)
+            for (const [n, run] of Object.entries(d.floors)) x.run.floors[n] = instanced(run, n, d.cycle);
             if (d.resources) x.run.resources = { ...x.run.resources, ...d.resources };
             x.deferred = d.deferred || [];
             x.ahead = null;
@@ -243,6 +274,26 @@ export function applyLivingEvent(state, e) {
         default: throw new Error(`unknown dungeon event ${e.t}`);
     }
 }
+/**
+ * .281 (ENT-350, Dungeonreview B4): the credit a clear with his credit earns, folded on the contract itself: every
+ * Guild contract of his (taker pc) that is active at this event, in the event order of the log, and names this
+ * Dungeon's level (its booked clear, or for a contract of an older campaign the level its objectives name) holds it from
+ * now on: {dungeon, floor, instance, cycle, turn, minute} of the clear that earned it. Only work done while it was his
+ * active contract counts (a clear before he took it earns it nothing); the first credit stays (a later clear of another
+ * instance, by him or by others, changes nothing). The READY seal, the turn-in on every path (guild.js completeContract)
+ * and the payout read it (clearDone), never the record of clears, which keeps only the last 24 (until .280 the credit
+ * was read from that record: after 24 later clears the earned credit was gone while the seal still showed READY). A
+ * revision that removes the clear removes the credit with it (the fold reads the event).
+ */
+function creditContracts(state, d) {
+    const instance = d.instance ?? instanceId(d.floor, d.cycle);
+    for (const q of Object.values(state.quests || {})) {
+        if (q.status !== 'active' || (q.taker || 'pc') !== 'pc' || q.clear_credit) continue;
+        const c = clearOf(state, q);
+        if (c?.dungeon !== d.id || Number(c.floor) !== Number(d.floor)) continue;
+        q.clear_credit = { dungeon: d.id, floor: Number(d.floor), instance, cycle: d.cycle, turn: d.turn ?? state.turn, minute: d.minute ?? state.clock?.minute ?? null };
+    }
+}
 export const LIVING_EVENTS = ['dungeon.established', 'dungeon.ahead', 'dungeon.slot', 'dungeon.part', 'dungeon.cleared', 'dungeon.reset', 'dungeon.party', 'dungeon.booked', 'dungeon.pass', 'dungeon.resource'];
 
 // ------------------------------------------------------------------------------------------------ slots
@@ -253,6 +304,36 @@ export const resolved = (s, sl) => !!sl.taken || (sl.entities.length > 0 && sl.e
 const byPc = (s, sl) => !sl.taken && sl.entities.length > 0 && sl.entities.every((id) => DONE(s, id));
 /** Identity reservation is not an encounter: old materialised slots already have at/met_turn. */
 export const slotMet = sl => !!sl.at || sl.met_turn != null;
+/** .281 (ENT-347): an individual whose level instance was renewed (entity.expired): no current encounter of any kind. */
+export const expiredOf = (s, id) => !!s.entities?.[id]?.expired;
+/**
+ * .281 (ENT-346, DQ-B1/V5): where an individual of an encounter stands now: with him, else where he left it (or it got
+ * away from him: entity.left), else where its encounter was met (slot.at: the room of its section, or the place a
+ * wandering minion came to him). Never the fixed section of its slot by itself.
+ */
+export function standsAt(s, id, sl = null) {
+    if (s.scene.present.includes(id)) return s.scene.at;
+    const e = s.entities[id];
+    return e?.left?.at || e?.at || sl?.at || null;
+}
+/**
+ * .281 (ENT-346, DQ-B1/V5): the met encounters of a Dungeon's standing instances that are not resolved and whose
+ * remaining individuals (not dead, fled, surrendered or expired) stand at this place, apart from him: [{root, floor,
+ * slot, ids}]. Nothing is placed or rolled; these are the same individuals with their HP, wherever he left them.
+ */
+export function openEncountersAt(s, root, place) {
+    const x = livingOf(s, root);
+    if (!x || !place) return [];
+    const out = [];
+    for (const [n, run] of Object.entries(x.run.floors)) {
+        for (const sl of run.slots) {
+            if (!slotMet(sl) || sl.taken || resolved(s, sl)) continue;
+            const ids = sl.entities.filter((id) => !DONE(s, id) && !expiredOf(s, id) && !s.scene.present.includes(id) && standsAt(s, id, sl) === place);
+            if (ids.length) out.push({ root, floor: Number(n), slot: sl, ids });
+        }
+    }
+    return out;
+}
 /** The next encounter of a level nobody has met (in order; a guard or boss only once the rest of its level is resolved). */
 function nextWaiting(s, run) {
     const waiting = run.slots.findIndex((sl) => !slotMet(sl) && !resolved(s, sl));
@@ -280,8 +361,10 @@ export const slotSay = (sl) => `${sl.count > 1 ? `${sl.count} ${sl.species}${/s$
 
 /** Once seen, the current cycle's individuals replace its design-time head count. */
 export function encounterRoster(s, slot) {
-    if (!slot.entities?.length) return null;
-    return slot.entities.map(id => {
+    // .281 (ENT-347): an expired individual (its instance was renewed) is no part of a current roster
+    const ids = (slot.entities || []).filter((id) => !expiredOf(s, id));
+    if (!ids.length) return null;
+    return ids.map(id => {
         const e = s.entities[id];
         if (!e) return id + ' (unavailable)';
         const status = e.status === 'dead' ? 'dead' : e.fled ? 'fled' : e.surrendered_to ? 'surrendered'
@@ -293,20 +376,61 @@ export function encounterRoster(s, slot) {
 }
 
 /**
+ * .281 (ENT-349, Dungeonreview B3/V2): the encounter that waits in section k of a level of the standing instance: the
+ * slot whose own section k is (sections.js slotSection), nobody has met it, it is not resolved (nor taken by a company);
+ * a guard or boss only once the minions before it are resolved (as nextWaiting). Else null. Nothing is placed.
+ */
+export function slotOfSection(s, x, floor, k) {
+    const run = x?.run?.floors?.[floor];
+    if (!run || !Number.isInteger(k)) return null;
+    const i = run.slots.findIndex((_, j) => slotSection(x, floor, j) === k);
+    const sl = i >= 0 ? run.slots[i] : null;
+    if (!sl || slotMet(sl) || resolved(s, sl)) return null;
+    if (sl.role !== 'minion' && run.slots.slice(0, i).some((y) => y.role === 'minion' && !resolved(s, y))) return null;
+    return sl;
+}
+
+/**
+ * .281 (ENT-349, Dungeonreview B3): where on a way he walks (path: the places in the order he enters them; path[0] is
+ * where he stands) a section of a Living Dungeon first holds an encounter: a met one that is not resolved whose
+ * individuals stand there (openEncountersAt, ENT-346), or the one that waits in that section of its level's track
+ * (slotOfSection; a level of an older save's story-made rooms keeps its own pacing). Returns its index in the path, or
+ * -1. Nothing is placed or rolled: the GO handler makes it the first real halt of the walk.
+ */
+export function encounterOnWay(s, path) {
+    for (let i = 1; i < (path?.length || 0); i++) {
+        const id = path[i];
+        const root = trueDungeonOf(s, id);
+        const x = livingOf(s, root);
+        if (!x || id === root) continue;
+        if (openEncountersAt(s, root, id).length) return i;
+        const level = floorAt(s, id);
+        const k = s.places[id]?.section;
+        const pure = !sectionsOf(s, root, level).some((p) => !Number.isInteger(s.places[p].section));
+        if (Number.isInteger(k) && pure && slotOfSection(s, x, level, k)) return i;
+    }
+    return -1;
+}
+
+/**
  * The next slot of a level the engine places ahead of him: its encounter, or a quiet part first (its pace). .190 (B5):
- * going into section k of the track, the encounter is the one whose section k is (the same section every cycle)
+ * going into section k of the track, the encounter is the one whose section k is (the same section every cycle).
+ * .281 (ENT-349, B3/V2): exactly that one (slotOfSection), else a quiet part while the level still has encounters
+ * waiting; until .280 the next waiting encounter came to any section at or beyond its own (">="), so a walk straight
+ * into a deeper known section met the encounter of an earlier one there.
  */
 export function nextSlot(s, d, floor, section = null) {
     const run = d.run.floors[floor];
     if (!run) return null;
+    if (Number.isInteger(section)) {
+        const own = slotOfSection(s, d, floor, section);
+        if (own) return own;
+        const w = nextWaiting(s, run);
+        return w ? { quiet: true, slot: w.sl } : null;
+    }
     const w = nextWaiting(s, run);
     if (!w) return null;
     const { sl, waiting } = w;
-    if (Number.isInteger(section)) {
-        const pace = trackPace(d, floor);
-        const at = pace.slice(0, waiting + 1).reduce((n, q) => n + q + 1, 0);
-        return section >= at ? sl : { quiet: true, slot: sl };
-    }
     // the quiet parts before it (pace): the k-th new part of the level holds it (what others dealt with takes no part)
     const due = run.pace.slice(0, waiting + 1).reduce((n, q, j) => n + (run.slots[j].taken ? 0 : q + 1), 0);
     return run.parts + 1 >= due ? sl : { quiet: true, slot: sl };
@@ -321,6 +445,17 @@ export function slotForNew(s, content, d, arrivedAt, prose = '') {
     const slots = x.run.floors[floor]?.slots || [];
     const known = slots.find((sl) => (normText(sl.ref) === normText(d.ref) || (sl.story_ref && normText(sl.story_ref) === normText(d.ref))) && sl.entities.length);
     if (known) return resolved(s, known) ? null : { root, floor, slot: known, existing: true };
+    // .281 (ENT-346, DQ-B1/V5): the met encounter here that is not resolved (the individuals he left here after a flight,
+    // a wandering minion where it met him): the story showing their kind here means them, the same individuals with their
+    // HP and status, by the roster alone; never new ones beside them (until .280 only the exact ref, which no catalog
+    // named, reached them; their kind was refused as dungeon_foe). Newcomers (more) and a creature shown as no foe are not them.
+    if (d.present !== false && d.more !== true && d.threat !== false) {
+        const open = openEncountersAt(s, root, arrivedAt || s.scene.at)
+            .filter((o) => o.floor === floor && (o.slot.anchor === d.anchor || (!!d.species && normText(o.slot.species) === normText(d.species))));
+        const named = open.filter((o) => normText(d.ref) === normText(o.slot.ref) || (o.slot.name && normText(d.ref) === normText(o.slot.name)));
+        const one = named.length === 1 ? named[0] : open.length === 1 ? open[0] : null;
+        if (one) return { root, floor, slot: one.slot, existing: true, ids: one.ids };
+    }
     if (d.present === false) {
         const exact = slots.find(sl => normText(sl.ref) === normText(d.ref) && !sl.taken && !sl.entities.length);
         return exact ? { root, floor, slot: exact } : null;
@@ -340,8 +475,9 @@ export function slotForNew(s, content, d, arrivedAt, prose = '') {
     // natural batch on .191 (Warrior T70): in a section of the track (B5) only the encounter of this section, never one
     // that waits in a later part of the level
     const section = s.places[arrivedAt || s.scene.at]?.section;
-    const pace = Number.isInteger(section) ? trackPace(x, floor) : null;
-    const ownSection = (sl) => !pace || pace.slice(0, slots.indexOf(sl) + 1).reduce((n, q) => n + q + 1, 0) === section;
+    // .281 (ENT-349, V2): by the one rule of an encounter's section (sections.js slotSection)
+    const tracked = Number.isInteger(section) && !!trackPace(x, floor);
+    const ownSection = (sl) => !tracked || slotSection(x, floor, slots.indexOf(sl)) === section;
     const compatible = free.filter((sl) => sl.anchor === d.anchor && sl.count === (d.count ?? 1) && (sl.role === 'minion' || (sl.role === 'guard' && guardScene)) && ownSection(sl));
     const named = compatible.find((sl) => normText(d.ref) === normText(sl.ref) || (sl.name && normText(d.ref) === normText(sl.name)));
     if (named) return hit(named);
@@ -364,40 +500,77 @@ export function slotEntityEvents(s, content, hit, ids, at) {
     const { root, floor, slot } = hit;
     const x = livingOf(s, root);
     const type = slot.type || content.rules.living.role_type[slot.role] || 'normal';
+    // .281 (ENT-348, DQ-B5): the individuals belong to the level's instance that stands (a deferred level keeps its own,
+    // until .280 they got the calendar's new cycle)
+    const own = instanceOf(x, floor);
     const ev = ids.map((id, i) => ({ t: 'entity.updated', d: { id, set: {
-        level: slot.levels[i] ?? slot.levels[0], type, slot: { dungeon: root, cycle: x.cycle, floor, id: slot.id, role: slot.role },
+        level: slot.levels[i] ?? slot.levels[0], type, slot: { dungeon: root, cycle: own.cycle, floor, id: slot.id, role: slot.role, instance: own.instance },
         ...(slot.name && ids.length === 1 ? { name: titled(slot.name.replace(/^the /i, '')), known_name: null } : {}),
     } } }));
-    ev.push({ t: 'dungeon.slot', d: { id: root, cycle: x.cycle, floor, slot: slot.id, set: { entities: ids, at, ...(at ? { met_turn: s.turn } : {}), ...(hit.story_ref && /^[a-z]+\.[a-z0-9_]+$/i.test(hit.story_ref) && hit.story_ref !== slot.ref ? { story_ref: hit.story_ref } : {}) } } });
+    ev.push({ t: 'dungeon.slot', d: { id: root, ...own, floor, slot: slot.id, set: { entities: ids, at, ...(at ? { met_turn: s.turn } : {}), ...(hit.story_ref && /^[a-z]+\.[a-z0-9_]+$/i.test(hit.story_ref) && hit.story_ref !== slot.ref ? { story_ref: hit.story_ref } : {}) } } });
     return ev;
+}
+
+/**
+ * .281 (ENT-348): the instance of a level that stands now, as an event stamps it: {cycle, instance}. A run of an older
+ * save folded before .281 got its instance from its event (applyLivingEvent); the calendar cycle stands in only where a
+ * level has no run.
+ */
+export function instanceOf(x, floor) {
+    const run = x?.run?.floors?.[floor];
+    const cycle = run?.cycle ?? x?.cycle ?? 1;
+    return { cycle, instance: run?.instance ?? instanceId(floor, cycle) };
 }
 
 // ------------------------------------------------------------------------------------------------ the engine's encounter ahead
 /**
  * At his GO in or into an established Dungeon, into a part not yet seen: what the next part holds (the engine's
- * encounter, a quiet part, or nothing left), stored (dungeon.ahead) and told. Back through rooms he knows holds nothing new.
+ * encounter, a quiet part, or nothing left), stored (dungeon.ahead) and told. Back through rooms he knows holds nothing new,
+ * except (.281, ENT-346) a part where a met encounter that is not resolved stands (at: the place he goes to): that one.
  * @returns {{events: object[], lines: string[]}|null}
  */
-export function aheadEvents(s, content, { into = false, root: dest = null, floor: to = null, section = null } = {}) {
+export function aheadEvents(s, content, { into = false, root: dest = null, floor: to = null, section = null, at = null } = {}) {
     const root = dest || trueDungeonOf(s, s.scene.at);
     const x = livingOf(s, root);
     if (!x || !into) return null;
     const here = s.scene.at === root || trueDungeonOf(s, s.scene.at) !== root ? 1 : floorAt(s, s.scene.at);
-    const floor = Math.max(1, to || here);
     const lines = [];
     const say = slot => encounterRoster(s,slot) || slotSay(slot);
+    // .281 (ENT-346, DQ-B1/V5): the place he goes to holds a met encounter that is not resolved (where he left its
+    // individuals, or where a wandering minion met him): the walk goes to that encounter, the same individuals with their
+    // HP and status (its roster), whichever way he walks; nothing is placed or rolled for it (until .280 the walk back
+    // into that room was told "holds no foe")
+    const standing = at ? openEncountersAt(s, root, at) : [];
+    if (standing.length) {
+        const o = standing[0];
+        const others = companiesOn(s, x, o.floor).map((p) => `${p.name} (${p.size}, led by ${p.leader}; ${p.affiliation}${p.npc ? `; ${p.npc}` : ''})`);
+        return { events: [{ t: 'dungeon.ahead', d: { id: root, ahead: { turn: s.turn, cycle: x.cycle, floor: o.floor, slot: o.slot.id, ref: o.slot.ref } } }], lines: [
+            `DUNGEON AHEAD (the engine's) — known encounter in this section: ${standing.map((y) => say(y.slot)).join(' | ')}. Preserve these identities and statuses. Only remaining opponents can appear. Do not add replacements.`,
+            ...(others.length ? [`OTHER ADVENTURERS on level ${o.floor} now: ${others.join(' · ')}. If the story brings them in, they are these people, not new ones.`] : []),
+        ] };
+    }
+    const floor = Math.max(1, to || here);
     const n = nextSlot(s, x, floor, section);
     let ahead = null;
     const atAccess = !insideOf(s,root);
+    // .281 (ENT-349, B3): a section he knows (a walk back into it, or on along the track to it) is told as that part, never
+    // as one he has not seen (until .280 the walk to a known deeper section was told so)
+    const knownPart = at && s.places[at]?.visited && Number.isInteger(s.places[at].section) && trueDungeonOf(s, at) === root ? placeName(s, at) : null;
     if (n && !n.quiet) {
         ahead = { turn: s.turn, cycle: x.cycle, floor, slot: n.id, ref: n.ref };
         if (n.entities?.length) lines.push(`DUNGEON AHEAD (the engine's) — known encounter in this section: ${say(n)}. Preserve these identities and statuses. Only remaining opponents can appear. Do not add replacements.`);
         else if (atAccess) lines.push(`DUNGEON AHEAD (the engine's) — inside level ${floor}: ${say(n)}${n.role === 'boss' ? ', the master of this Dungeon' : n.role === 'guard' ? `, the guardian of level ${floor}` : ''}. If the journey reaches this section, bring exactly this encounter and end the walk there.`);
-        else lines.push(`DUNGEON AHEAD (the engine's) — going on into a part of level ${floor} he has not seen: there he meets ${say(n)}${n.role === 'boss' ? ', the master of this Dungeon' : n.role === 'guard' ? `, the guardian of level ${floor}` : ''}. That is where this walk ends; bring exactly these, and the quiet way there is told in passing (a sound, a shadow or old tracks without consequence are no stop).`);
+        else lines.push(`DUNGEON AHEAD (the engine's) — ${knownPart ? `in ${knownPart}, a part of level ${floor} he knows,` : `going on into a part of level ${floor} he has not seen:`} there he meets ${say(n)}${n.role === 'boss' ? ', the master of this Dungeon' : n.role === 'guard' ? `, the guardian of level ${floor}` : ''}. That is where this walk ends; bring exactly these, and the quiet way there is told in passing (a sound, a shadow or old tracks without consequence are no stop).`);
     } else if (n?.quiet) {
-        lines.push(`DUNGEON AHEAD (the engine's) — the next part of level ${floor} he goes into holds no foe: shape this room with a find, tracks or other signs within it; no fight there. ${atAccess ? 'It is the furthest the journey can reach.' : 'Carry the walk to it, not further.'}`);
+        lines.push(knownPart ? `DUNGEON AHEAD (the engine's) — ${knownPart}, a part of level ${floor} he knows, holds no foe now: no fight there. ${atAccess ? 'It is the furthest the journey can reach.' : 'Carry the walk to it, not further.'}`
+            : `DUNGEON AHEAD (the engine's) — the next part of level ${floor} he goes into holds no foe: shape this room with a find, tracks or other signs within it; no fight there. ${atAccess ? 'It is the furthest the journey can reach.' : 'Carry the walk to it, not further.'}`);
     } else if (x.run.floors[floor]?.slots.some(sl => !resolved(s, sl))) {
-        lines.push(`DUNGEON AHEAD (the engine's) — previously met foes of level ${floor} still stand; no further encounter is placed until the remaining threats allow it. Invent no extra guardian or boss.`);
+        // .281 (ENT-346, DQ-B1): where they stand, as he left them (a part he knows)
+        const where = (x.run.floors[floor].slots || []).filter((sl) => slotMet(sl) && !sl.taken && !resolved(s, sl)).flatMap((sl) => {
+            const places = [...new Set(sl.entities.filter((id) => !DONE(s, id) && !expiredOf(s, id)).map((id) => standsAt(s, id, sl)).filter(Boolean))];
+            return places.map((p) => `${slotName({ ...sl, entities: sl.entities.filter((id) => !DONE(s, id) && !expiredOf(s, id) && standsAt(s, id, sl) === p) })} at ${placeName(s, p)}`);
+        });
+        lines.push(`DUNGEON AHEAD (the engine's) — previously met foes of level ${floor} still stand${where.length ? ` (${where.join('; ')})` : ''}; no further encounter is placed until the remaining threats allow it. Invent no extra guardian or boss.`);
     } else if (x.run.floors[floor]) {
         lines.push(`DUNGEON AHEAD (the engine's) — level ${floor} holds nothing more that stands against him this cycle${x.run.floors[floor].cleared ? ' (cleared)' : ''}; what he finds there is quiet. Invent no new guardian or boss.`);
     }
@@ -448,7 +621,11 @@ function leaderEvents(s, x) {
 // the finder when it loads, so no import cycle reaches the schema modules at load time.
 let journeyCompanion = () => null;
 export function useJourneyCompanion(fn) { journeyCompanion = fn; }
-export function entryCompany(s, { c = null, extra = [] } = {}) {
+export function entryCompany(s, { c = null, extra = [], alone = false } = {}) {
+    // .281 (Kanon R2-04, ENT-313): a step he takes explicitly alone (go.solo, commands.js travelsAlone) takes nobody in
+    // with him: who would be counted stays, so the step's entry check counts him only (until .280 his followers were
+    // counted for the gate while the arrival left them outside)
+    if (alone) return [];
     const cPath = c ?? (s.last?.outcome?.c === true || s.last?.outcome?.auth?.c === true);
     const here = (id) => id && id !== 'pc' && s.scene.present.includes(id) && s.entities[id] && s.entities[id].status !== 'dead'
         && !['wait', 'left'].includes(s.party?.members?.[id]?.mode);
@@ -655,6 +832,8 @@ export function syncEvents(s, content, emit, { touch = [] } = {}) {
         // Patch 8.1: at its gate, the gate's own fee is on offer as soon as it is due (and withdrawn once it is not)
         if (s.scene.at === x.id && !s.encounter) for (const e of gateOfferEvents(s, content, x.id)) emit(e);
     }
+    // .281 (ENT-347): the individuals of instances renewed by now, once they are apart from him
+    for (const e of expiryEvents(s)) emit(e);
 }
 
 /** A level he is on is renewed only once he has left it, at the latest when its next reset falls due as well. */
@@ -681,6 +860,30 @@ function cycleEvents(s, content, emit, root) {
         emit({ t: 'dungeon.reset', d: { id: root, cycle: x.cycle, from: x.cycle, cycle_start: x.cycle_start, floors: fresh.floors, resources: null, deferred: (x.deferred || []).filter((n) => n === mine), minute: s.clock.minute } });
         for (const e of decayEvents(s, root, waiting)) emit(e);
     }
+}
+
+/**
+ * .281 (ENT-347, DQ-B2/R8): a reset ends only the instances it renews and their old encounter references. Each
+ * individual of such an instance that was still up (not dead, fled or surrendered) gets one expiry note (entity.expired:
+ * the instance it belonged to), nothing else: no death, flight, surrender, win, loot, XP or quest credit; status, fled,
+ * surrendered_to, looted, party_resolution and where he left it stay as history. Read from the state, not from the reset
+ * event: an individual is expired once it stands on no roster of its Dungeon's standing instances (a deferred level keeps
+ * its own) and is not before his eyes. One in his scene when the level it stood on was renewed under him (the forced
+ * renewal, R8) keeps standing there while he sees it (nothing changes before his eyes; the reset is not delayed) and
+ * expires once he is apart from it. A member of his party is never an individual of an encounter (a waiting companion
+ * stays as he is). An older save's survivors of a renewed cycle are expired the same way at its next turn.
+ */
+function expiryEvents(s) {
+    const dungeons = Object.values(s.dungeons || {});
+    if (!dungeons.length) return [];
+    const rostered = new Set(dungeons.flatMap((x) => Object.values(x.run.floors).flatMap((run) => run.slots.flatMap((sl) => sl.entities || []))));
+    const out = [];
+    for (const e of Object.values(s.entities)) {
+        const x = e.slot && s.dungeons[e.slot.dungeon];
+        if (!x || e.expired || rostered.has(e.id) || DONE(s, e.id) || s.scene.present.includes(e.id) || s.party?.members?.[e.id]) continue;
+        out.push({ t: 'entity.updated', d: { id: e.id, set: { expired: { dungeon: x.id, instance: e.slot.instance ?? instanceId(e.slot.floor, e.slot.cycle), cycle: x.cycle, turn: s.turn, minute: s.clock.minute } } } });
+    }
+    return out;
 }
 
 /**
@@ -744,16 +947,21 @@ function partyEvents(s, content, emit, root, to) {
         if (insideOf(s, root) && floorAt(s, s.scene.at) === st.floor) continue; // not before his eyes
         // the next of the level's encounters nobody has met, in its order (a guardian or boss only after the rest)
         const w = nextWaiting(s, s.dungeons[root].run.floors[st.floor] || { slots: [] });
-        if (w) emit({ t: 'dungeon.slot', d: { id: root, cycle: s.dungeons[root].cycle, floor: st.floor, slot: w.sl.id, set: { taken: { party: st.p.id, minute: st.at } } } });
+        if (w) emit({ t: 'dungeon.slot', d: { id: root, ...instanceOf(s.dungeons[root], st.floor), floor: st.floor, slot: w.sl.id, set: { taken: { party: st.p.id, minute: st.at } } } });
         clearEvents(s, content, emit, root);
     }
     emit({ t: 'dungeon.booked', d: { id: root, to } });
 }
 
 /**
- * A level all of whose encounters are resolved is cleared, once per cycle. Credit: Alaric's when his side resolved at
- * least half of them, or its guardian or boss; else the companies'. A Guild contract to clear that level that he can no
- * longer earn this way (cleared by others first) is withdrawn by the Guild, without penalty.
+ * A level all of whose encounters are resolved is cleared, once per instance. Credit: Alaric's when his side resolved
+ * at least half of them, or its guardian or boss; else the companies' (they really clear it, with their own credit;
+ * Alaric gets none of it). .281 (ENT-344, Dungeonreview B6): a clear by others ends no contract of his and takes no
+ * offer off a board: an ordinary contract to clear the level stays active over resets (he can clear the level himself
+ * once it is renewed; clearDone says so), a listed offer stays until the day's turnover takes the board down
+ * (guild.js listingsGone); until .280 the active contract failed ("others_cleared") and the listed offer was taken
+ * off without its board. The credit a clear with his credit earns is folded on his active contracts with the event
+ * (creditContracts), and their party members' special claims vest now.
  */
 function clearEvents(s, content, emit, root) {
     const x = s.dungeons[root];
@@ -762,29 +970,20 @@ function clearEvents(s, content, emit, root) {
             const goal = clearOf(s,q);
             return q.status === 'active' && goal?.dungeon === root && goal.floor === Number(n);
         }) : [];
+        // .281 (ENT-348, DQ-B5): the level's own instance (a deferred level keeps its cycle; until .280 the calendar's new
+        // cycle was stamped on it, and a later instance of the same level then had the same key: its work was dropped)
+        const own = instanceOf(x, n);
         for (const sl of f.slots.filter(sl => byPc(s,sl))) {
             const work = sl.entities.flatMap(id => s.entities[id]?.party_resolution?.members || []);
-            for (const q of contracts) recordWork(s,emit,q,[root,x.cycle,n,sl.id].join('/'),work);
+            for (const q of contracts) recordWork(s,emit,q,[root,own.cycle,n,sl.id].join('/'),work);
         }
         if (f.cleared || !f.slots.length || !f.slots.every((sl) => resolved(s, sl))) continue;
         const pc = f.slots.filter((sl) => byPc(s, sl)).length;
         const head = f.slots.find((sl) => sl.role !== 'minion');
         const credit = pc * 2 >= f.slots.length || (head && byPc(s, head)) ? 'pc' : 'others';
-        emit({ t: 'dungeon.cleared', d: { id: root, cycle: x.cycle, floor: Number(n), credit, pc, others: f.slots.length - pc, total: f.slots.length, turn: s.turn, minute: s.clock.minute } });
+        emit({ t: 'dungeon.cleared', d: { id: root, ...own, floor: Number(n), credit, pc, others: f.slots.length - pc, total: f.slots.length, turn: s.turn, minute: s.clock.minute } });
         if (credit === 'pc') for (const q of contracts) vestQuest(s,emit,q);
-        if (credit === 'others') for (const e of withdrawnEvents(s, root, Number(n))) emit(e);
     }
-}
-
-/** The contracts to clear a level that others cleared first: active ones fail (no penalty), listed ones come down. */
-function withdrawnEvents(s, root, floor) {
-    const out = [];
-    for (const q of Object.values(s.quests || {}).filter((y) => clearOf(s, y)?.dungeon === root && clearOf(s, y).floor === floor && ['active', 'listed'].includes(y.status))) {
-        const since = (q.history || []).find((h) => h.status === (q.status === 'active' ? 'active' : 'listed'))?.turn ?? 0;
-        if ((s.dungeons[root].clears || []).some((c) => c.floor === floor && c.credit === 'pc' && c.turn >= since)) continue;
-        out.push({ t: 'quest.status', d: { id: q.id, from: q.status, to: q.status === 'active' ? 'failed' : 'taken_by_other', at: root, by: 'others_cleared' } });
-    }
-    return out;
 }
 
 /**
@@ -809,10 +1008,13 @@ export function runNow(s, content, root) {
 export function cullPopulation(s, content, root, counts, { levels = null } = {}) {
     const run = runNow(s, content, root);
     if (!run) return null;
+    const calendar = livingOf(s, root)?.cycle ?? 1;
     let n = 0;
     for (const [k, f] of Object.entries(run.floors)) {
         if (levels?.length && !levels.includes(Number(k))) continue;
-        for (const sl of f.slots) if (counts(sl)) n += sl.count || 1;
+        // .281 (ENT-348): with the level's instance (its own draw), for keys that name the encounter
+        const own = { floor: Number(k), cycle: f.cycle ?? calendar, instance: f.instance ?? instanceId(k, f.cycle ?? calendar) };
+        for (const sl of f.slots) if (counts(sl, own)) n += sl.count || 1;
     }
     return n;
 }
@@ -836,19 +1038,26 @@ export function clearTarget(s, q) {
 }
 /** The level a contract is to clear: booked with it, else read from its objectives (a contract of an older campaign). */
 export const clearOf = (s, q) => q?.clear || (q?.kind === 'guild_contract' ? clearTarget(s, q) : null);
-/** Whether he has cleared the level a contract names since he took it (his credit, any cycle). */
+/**
+ * Whether he has cleared the level a contract names while it was his: .281 (ENT-350, Dungeonreview B4) the credit
+ * folded on the contract by the clear that earned it (creditContracts; any instance, in event order), never the record
+ * of clears (a display of the last 24). credit: that clear ({instance, turn, …}). text: what the Guild and the story are
+ * told, from the contract's credit and the level instance that stands now (its own clear): not cleared yet; cleared by
+ * him before he took this contract; cleared by another company (ENT-344: the contract stays his, he can clear the
+ * level once it renews). Until .280 an own clear dropped from that record read "cleared by him before this contract",
+ * also when he cleared it after taking the contract.
+ */
 export function clearDone(s, q) {
     const c = clearOf(s, q);
     if (!c) return null;
     const x = livingOf(s, c.dungeon);
-    const since = (q.history || []).find((h) => h.status === 'active')?.turn ?? 0;
-    const mine = (x?.clears || []).find((y) => y.floor === c.floor && y.credit === 'pc' && y.turn >= since);
+    const mine = q.clear_credit || null;
     const name = x?.name || placeName(s, c.dungeon);
     const cleared = x?.run.floors[c.floor]?.cleared;
-    const credit = cleared?.credit ?? (x?.clears || []).findLast(y => y.floor === c.floor)?.credit;
-    const text = mine ? 'cleared by him' : !cleared ? 'not cleared yet' : credit === 'pc'
-        ? 'cleared by him before this contract; await Dungeon renewal and clear again' : 'cleared by others';
-    return { ok: !!mine, name, floor: c.floor, text };
+    const text = mine ? 'cleared by him' : !cleared ? 'not cleared yet' : cleared.credit === 'pc'
+        ? 'cleared by him before he took this contract; once the level renews, his clear of it counts for this contract'
+        : 'cleared by another company; the contract stays his: once the level renews, his clear of it counts for this contract';
+    return { ok: !!mine, name, floor: c.floor, text, ...(mine ? { credit: mine } : {}) };
 }
 
 // ------------------------------------------------------------------------------------------------ resources
@@ -877,19 +1086,36 @@ export function gatherEvents(s, root, what = '') {
 }
 
 // ------------------------------------------------------------------------------------------------ return stone
-/** A Return Stone: crushed inside a Dungeon, out of a fight, it carries him to that Dungeon's gate (the events, or why not). */
+/**
+ * A Return Stone: crushed inside a Dungeon, out of a fight, it carries him to that Dungeon's gate (the events, or why not).
+ * .281 (ENT-345, Dungeonreview R7): it carries only its holder, never his party. Whoever is with him stays where they
+ * are, as they are: a person stays in the room he leaves (entity.at, as when he walks on without them), a member of his
+ * party keeps its identity and its mode (no mode changes without a cause of its own) and is booked at that room
+ * (party.member at: the gate counts it inside, occupancy), and is no longer with him (scene.moved). behind: who would
+ * otherwise have gone with him (entryCompany), for the hint before the use (the option, the USES line); from: the room.
+ * Until .280 only he moved and a member's place stayed wherever it was booked last (its capacity unsure).
+ */
 export function returnStone(s, content, o) {
     if (!o?.return_stone) return null;
     const root = trueDungeonOf(s, s.scene.at);
     if (s.encounter || (s.pending_combat || []).length) return { refuse: 'not in a fight' };
     if (!root || s.scene.at === root) return { refuse: root ? `he stands at the gate of ${s.places[root].name} already` : 'it works only inside a Dungeon' };
+    const from = s.scene.at;
     const events = [];
     for (const who of s.scene.present.filter((id) => id !== 'pc' && s.entities[id]?.kind === 'creature' && s.entities[id].status !== 'dead')) {
-        events.push({ t: 'entity.updated', d: { id: who, set: { left: { at: s.scene.at, minute: s.clock.minute, turn: s.turn, leg: false } } } });
+        events.push({ t: 'entity.updated', d: { id: who, set: { left: { at: from, minute: s.clock.minute, turn: s.turn, leg: false } } } });
+    }
+    for (const who of s.scene.present.filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && s.entities[id].status !== 'dead')) {
+        if (s.entities[who].at !== from) events.push({ t: 'entity.updated', d: { id: who, set: { at: from } } });
+        const m = s.party?.members?.[who];
+        if (m && m.mode !== 'left' && m.at !== from) {
+            const { lastSeen: _seen, spans: _spans, revision: _rev, ...rest } = m;
+            events.push({ t: 'party.member', d: { ...rest, who, previous: m.revision || 0, at: from } });
+        }
     }
     events.push({ t: 'object.consumed', d: { id: o.id, by: 'pc', ...((o.qty ?? 1) > 1 ? { qty: 1 } : {}) } });
     events.push({ t: 'scene.moved', d: { at: root, location: settlementOf(s, root) || realmOf(s, root), place: placeName(s, root), reset_present: true, track_history: true } });
-    return { events, to: root };
+    return { events, to: root, from, behind: entryCompany(s, { c: true }) };
 }
 
 // ------------------------------------------------------------------------------------------------ views
@@ -1044,12 +1270,25 @@ export function catalogLines(s, { extractor = false } = {}) {
     } else {
         L.push('Entering the first chamber from the threshold or walking onward on this level is go with to:{new:"on"}. Descending to a LOWER level requires the actual stairs.');
     }
+    const listed = new Set();
     if (extractor && x.ahead?.turn === s.turn) {
         for (const a of [x.ahead, x.ahead.next].filter(Boolean)) {
             const sl = x.run.floors[a.floor]?.slots.find((y) => y.id === a.slot);
             // PULSE package B: a wandering minion comes to him where he is, it is not met where he arrives
-            if (sl?.entities.length) L.push('ENGINE ENCOUNTER '+sl.ref+': '+encounterRoster(s,sl)+'. Use existing IDs; no new group.');
+            if (sl?.entities.length && encounterRoster(s, sl)) { listed.add(sl.ref); L.push('ENGINE ENCOUNTER '+sl.ref+': '+encounterRoster(s,sl)+'. Use existing IDs; no new group.'); }
             else if (sl && !slotMet(sl) && !resolved(s, sl)) L.push(`ENGINE ENCOUNTER (level ${a.floor}): when the reply shows ${sl.name ? titled(sl.name) : `the ${sl.species}${sl.count > 1 ? 's' : ''}`} ${a.wander ? 'coming to him here' : 'where he arrives'}, report creature.new ref "${sl.ref}", species "${sl.species}", anchor "${sl.anchor}", count ${sl.count}`);
+        }
+    }
+    // .281 (ENT-346, DQ-B1/V5): a met encounter that is not resolved, whose individuals stand here (apart from him: where
+    // he left them) or where this turn's authorized walk goes, also without a placement of this turn: the same IDs
+    if (extractor) {
+        const goes = (s.last?.outcome?.auth?.gos || []).map((g) => g?.to).filter((to) => typeof to === 'string');
+        for (const place of new Set([s.scene.at, ...goes])) {
+            for (const o of openEncountersAt(s, root, place)) {
+                if (listed.has(o.slot.ref)) continue;
+                listed.add(o.slot.ref);
+                L.push('ENGINE ENCOUNTER '+o.slot.ref+': '+encounterRoster(s,o.slot)+'. Use existing IDs; no new group.');
+            }
         }
     }
     for (const p of companiesOn(s, x, mine).filter((y) => y.npc)) L.push(`${p.npc} leads ${p.name} (inside on this level)`);

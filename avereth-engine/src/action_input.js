@@ -371,6 +371,8 @@ export function validateActionSelection(selection,state,content,{ordered = false
     return preview.illegal ? refusal(preview.illegal) : {ok:true,mapped,preview:s.kind==='attack' ? {...preview,...firstUp(state,enc)} : preview};
 }
 export const actionLabel = (state,content,id) => state.encounter?.combatants?.[id]?.label || sceneHandle(state,content,id);
+/** .281 (ENT-345, R7): the hint before a Return Stone is used where someone is with him (living.js returnStone behind). */
+export const stoneAloneText = (state,content,behind) => `trägt nur Alaric zum Tor; ${behind.map(id=>actionLabel(state,content,id)).join(', ')} ${behind.length>1?'bleiben':'bleibt'} zurück`;
 export function availableActions(state,content) {
     if(!state?.entities?.pc?.sheet || state.mode==='creation')return {actions:[],targets:[],tactical:false};
     const ids=[...new Set([...tacticalHere(state),...Object.keys(state.encounter?.combatants || {})])];
@@ -401,7 +403,9 @@ export function availableActions(state,content) {
         const attack=itemEffectOf(content,o)?.attack,restore=restoreOf(content,o);
         // Generic USE accepts narrative tools/resources too; it is not an actionable item menu.
         if(!attack && !restore && (state.encounter || !returnStone(state,content,o) && !stoneActivation(state,content,o)))continue;
-        actions.push({key:`use:${o.id}`,kind:'use',object:o.id,label:o.name,needsTarget:!!attack});
+        // .281 (ENT-345, R7): before he uses it, the option says that a Return Stone carries only him
+        const behind=!state.encounter && returnStone(state,content,o)?.behind || [];
+        actions.push({key:`use:${o.id}`,kind:'use',object:o.id,label:behind.length?`${o.name} (${stoneAloneText(state,content,behind)})`:o.name,needsTarget:!!attack});
     }
     return {actions,targets,tactical};
 }

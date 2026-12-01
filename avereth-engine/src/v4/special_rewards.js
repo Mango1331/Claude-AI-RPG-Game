@@ -1,6 +1,7 @@
 // Bossloot V1 (.193): independent hash draws, existing item profiles and object events only.
 import { hash32, slug } from '../util.js';
 import { gearBases, itemProfile, itemTraits, profileOf, rankRefusal, sourceText, gearText } from './items.js';
+import { instanceOf } from './living.js';
 
 const roll = key => parseInt(hash32(key), 16) / 0x100000000;
 const pick = (key, entries) => {
@@ -14,10 +15,14 @@ export function rewardTier(e) {
     if (e.slot) return e.slot.role === 'guard' ? 'guardian' : e.slot.role === 'boss' ? 'boss' : null;
     return e.profile?.type === 'elite' ? 'elite' : null;
 }
+// .281 (ENT-348): the encounter of this very floor instance (a deferred level keeps its own); an individual stamped
+// before .281 carries no instance and is compared by the calendar cycle, as before
 const slotTaken = (s, e) => {
     const slot = e.slot;
     const dungeon = s.dungeons?.[slot?.dungeon];
-    return slot && dungeon?.cycle === slot.cycle && dungeon.run?.floors?.[slot.floor]?.slots?.some(x => x.id === slot.id && x.taken);
+    const run = dungeon?.run?.floors?.[slot?.floor];
+    const same = !!slot && !!run && (slot.instance != null ? instanceOf(dungeon, slot.floor).instance === slot.instance : dungeon.cycle === slot.cycle);
+    return same && run.slots?.some(x => x.id === slot.id && x.taken);
 };
 
 /** Prior looted markers are PC loot credit, including pre-.193 saves; taken slots are not. */

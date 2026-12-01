@@ -10,7 +10,8 @@ import { featuresAt } from '../../v4/features.js';
 import { travelOptions, travelById } from '../../v4/travel_options.js';
 
 /** The known creatures he left in a room (the danger he knows of on the way through it). */
-const leftIn = (s, id) => Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && e.status !== 'dead' && e.threat !== false && e.left?.at === id && !(s.scene.present || []).includes(e.id));
+// .281 (ENT-347): as dungeon.js dangerAt, never one of a renewed Dungeon level (entity.expired)
+const leftIn = (s, id) => Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && e.status !== 'dead' && !e.expired && e.threat !== false && e.left?.at === id && !(s.scene.present || []).includes(e.id));
 
 /** The map model of the Dungeon he is in (null outside one). */
 export function dungeonMapModel(s, content) {

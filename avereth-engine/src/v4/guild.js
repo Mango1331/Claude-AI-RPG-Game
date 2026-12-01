@@ -126,9 +126,10 @@ function huntTargets(s, content, q, branch = q.source?.branch) {
         return new Set([p ? `population:${p.id}` : `new:${realmOf(s, branch)}:${normText(where)}`]);
     }
     const targets = new Set();
-    if (q.dungeon) cullPopulation(s, content, q.dungeon, sl => {
+    // .281 (ENT-348): an encounter's key is its floor instance and its slot (until .280 its ref, a text that encodes them)
+    if (q.dungeon) cullPopulation(s, content, q.dungeon, (sl, own) => {
         if (objectives.some(o => cullKind(content, o, { species: sl.species, anchor: sl.anchor, role: sl.role, title: sl.name })))
-            targets.add(`slot:${q.dungeon}:${sl.ref}`);
+            targets.add(`slot:${q.dungeon}:${own.instance}:${sl.id}`);
         return false;
     }, { levels: Number.isInteger(q.floor) ? [q.floor] : levelsNamed(objectives.map(o => o.where || '').join('\n')) });
     return targets;
@@ -509,7 +510,9 @@ export function slipMarks(s, content, emit) {
 export function contractReady(s, content, q, { c = false } = {}) {
     // Patch 8: a contract to clear a level of a Dungeon is done when he cleared it (the engine's level state, his credit)
     const clear = c ? clearDone(s, q) : null;
-    if (clear) return clear.ok ? { ok: true, mode: 'dungeon_clear', reason: null, consume: [] } : { ok: false, mode: 'not_cleared', reason: `${clear.name}, level ${clear.floor}: ${clear.text}; the Guild pays for the level cleared`, consume: [] };
+    // .281 (ENT-350): from the credit folded on the contract (living.js clearDone), the same for the seal, every turn-in
+    // and the payout
+    if (clear) return clear.ok ? { ok: true, mode: 'dungeon_clear', reason: null, consume: [] } : { ok: false, mode: 'not_cleared', reason: `${clear.name}, level ${clear.floor}: ${clear.text}; the Guild pays for his own clear of the level after he took the contract`, consume: [] };
     if (c && q.count_rule) {
         const os = q.objectives || [];
         if (!['killed', 'killed_or_fled'].includes(q.count_rule) || os.length !== 1 || os[0].verb !== 'DEFEAT' || !Number.isInteger(os[0].qty) || os[0].qty <= 0)
@@ -1320,6 +1323,27 @@ export function bookBoard(s, content, need, listings, emit) {
 }
 
 /**
+ * .281 (ENT-344, Kanon §6, Dungeonreview V4): the one way a listed Guild offer leaves its board, always with its reason.
+ * why: 'expired' (the day's turnover: the first reading of a later day takes down what nobody took), 'taken_by_other'
+ * (a story's established world event on a later day, or the old board rate of path A/B) or 'withdrawn' (the Guild takes
+ * it back, as the story establishes); by: who decided it ('board' the engine's day, 'world' the story). Each listing
+ * gets its status with both, and every board that lists it no longer does (board.refreshed), unless the caller files
+ * that board itself right after (refile: false: the new day's board, the old rate's day). A clear by others is no
+ * reason (ENT-344): until .280 it took a listed offer for that level off (taken_by_other, without its board) and failed
+ * an active contract. Taking a listing is not this (acceptContract: it becomes his contract). Returns the ids gone.
+ */
+export const GONE_WHY = ['expired', 'taken_by_other', 'withdrawn'];
+export function listingsGone(s, ids, why, by, emit, { refile = true } = {}) {
+    if (!GONE_WHY.includes(why) || !['board', 'world'].includes(by)) throw new Error(`a listing leaves its board only for a reason: ${why} by ${by}`);
+    const gone = ids.filter((id) => s.quests[id]?.status === 'listed');
+    for (const id of gone) emit({ t: 'quest.status', d: { id, from: 'listed', to: why, by } });
+    if (refile) for (const [key, b] of Object.entries(s.guild.boards || {})) {
+        if (b.listings.some((id) => gone.includes(id))) emit({ t: 'board.refreshed', d: { key, ...b, listings: b.listings.filter((id) => !gone.includes(id)) } });
+    }
+    return gone;
+}
+
+/**
  * Other adventurers take work (plan §6.4, D9; PROPOSED rate): on the first look at a board on a later day, each listing
  * listed on an earlier day is gone with the configured chance, drawn with the engine's dice.
  */
@@ -1334,10 +1358,8 @@ export function takenByOthers(s, content, branch, rank, dice, emit) {
         const days = day - (q.source?.listed?.day ?? b.day);
         let taken = false;
         for (let i = 0; i < days && !taken; i++) taken = dice.d100(`board ${q.id}`) <= pct;
-        if (taken) {
-            emit({ t: 'quest.status', d: { id: q.id, from: 'listed', to: 'taken_by_other', by: 'board' } });
-            gone.push(q.id);
-        }
+        // .281 (V4): through the one way, at its draw as before; its board is filed below for the new day
+        if (taken) gone.push(...listingsGone(s, [q.id], 'taken_by_other', 'board', emit, { refile: false }));
     }
     emit({ t: 'board.refreshed', d: { key, branch, rank, day, listings: b.listings.filter((id) => !gone.includes(id) && s.quests[id]?.status === 'listed') } });
     return gone;

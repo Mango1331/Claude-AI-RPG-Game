@@ -67,7 +67,7 @@ export function travelTargetLines(state, content, outcome, narrator = false) {
             ? ` Its access (${gate.text || gate.names?.join(', ')}) is ${root}. Only a crossing reaches an interior section.` : ''));
         if (approachingHere(state) === go.to) lines.push('Continuation from the last stop: account only for the remaining walk.');
         if (!gate || go.section || go.to !== root || root === state.scene.at) continue;
-        const group = entryGroup(state, { c: !!(outcome.auth?.c || outcome.c), extra: go.with || [] });
+        const group = entryGroup(state, { c: !!(outcome.auth?.c || outcome.c), extra: go.with || [], alone: !!go.solo });
         const terms = gateCheck(state,content,root,{group});
         if (terms) lines.push(terms.refuse || `Entry requires the keeper's fee of ${terms.fee} cp.`);
         else if (!narrator && journeySection(state,go)) {

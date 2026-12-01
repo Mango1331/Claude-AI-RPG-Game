@@ -10,7 +10,7 @@ import { statusOf, truth } from '../../knowledge.js';
 import { groundAccess, featuresAt } from '../../v4/features.js';
 import { carriedObjects, heldUnits, wareOnSale } from '../../v4/trade.js';
 import { useOf, profileOf, equipmentComparison, restoreOf } from '../../v4/items.js';
-import { validateActionSelection } from '../../action_input.js';
+import { validateActionSelection, stoneAloneText } from '../../action_input.js';
 import { returnStone } from '../../v4/living.js';
 import { stoneActivation } from '../../v4/growth.js';
 import { characterRows } from '../../hud.js';
@@ -110,9 +110,12 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
         const plain = !!restoreOf(content, o) || use === 'food';
         // a turn of its own: a tool, a Return Stone, a Skill Stone that can teach (the existing check decides); gear is
         // worn (Ausrüsten) and loot parts are traded, both stay open to free text
-        const kind = use === 'tool' || (returnStone(s, content, o) && !returnStone(s, content, o).refuse) || (stoneActivation(s, content, o) && !stoneActivation(s, content, o).refuse);
+        const back = returnStone(s, content, o);
+        const kind = use === 'tool' || (back && !back.refuse) || (stoneActivation(s, content, o) && !stoneActivation(s, content, o).refuse);
         const turn = calm && (!plain || foes) && (!!kind || plain) && validateActionSelection({ id: 'probe', kind: 'use', object: o.id }, s, content).ok;
-        return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && !foes && use === 'equipment' && !!p,
+        // .281 (ENT-345, R7): before he uses it: a Return Stone carries only him, whoever is with him stays
+        const alone = turn && back?.behind?.length ? `${stoneAloneText(s, content, back.behind).replace(/^t/, 'T')}.` : null;
+        return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && !foes && use === 'equipment' && !!p, ...(alone ? { hint: alone } : {}),
             useAs: calm ? (plain && !foes ? 'system' : turn ? 'turn' : null) : null, drop: calm && !foes, give: calm && people.length > 0,
             compare: use === 'equipment' && p ? equipmentComparison(s, content, p) || null : null };
     }).filter((x) => x.units > 0);

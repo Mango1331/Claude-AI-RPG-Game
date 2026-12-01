@@ -151,7 +151,10 @@ test('patch 8 (2): a Dungeon play discovers (a D-Rank crypt) gets its own struct
 });
 
 // ------------------------------------------------------------------------------------------------ 3. other adventurers
-test('patch 8 (3): companies use the Glimmerdeep Grotto on their own days: they fill its places (a full Dungeon turns him back), deal with its encounters, its queen too, and leave him nothing of it; his contract for the level is withdrawn', async () => {
+// .281 (ENT-344, Dungeonreview B6): the companies still really clear the level, with their own credit; his ordinary
+// contract to clear it is no longer withdrawn (until .280: failed, "others_cleared"): it stays active over resets, is not
+// paid for their clear, and he is told so (he can clear the level himself once it renews)
+test('patch 8 (3): companies use the Glimmerdeep Grotto on their own days: they fill its places (a full Dungeon turns him back), deal with its encounters, its queen too, and leave him nothing of it; his contract for the level stays his', async () => {
     const g = await campaign(content, { greeting: 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Glassmere, Caelreth`' });
     register(g, 'loc.glassmere');
     await walk(g, GROTTO, { text: '*I go to the Glimmerdeep Grotto*', prose: 'The cleft in the hills.' });
@@ -177,8 +180,11 @@ test('patch 8 (3): companies use the Glimmerdeep Grotto on their own days: they 
     assert.ok(x.parties.some((p) => p.id === queen.taken.party));
     const cleared = x.clears.find((c) => c.floor === 1 && c.cycle === x.cycle);
     assert.equal(cleared.credit, 'others', 'the level cleared by the companies');
-    assert.equal(g.state().quests['quest.glimmer'].status, 'failed', 'the Guild withdraws a contract others fulfilled first');
+    // ENT-344: no automatic failure or removal because others cleared it (until .280: 'failed', by others_cleared)
+    assert.equal(g.state().quests['quest.glimmer'].status, 'active', 'the contract stays his after the companies\' clear');
+    assert.ok(!(g.state().quests['quest.glimmer'].history || []).some((h) => h.by === 'others_cleared'));
     assert.equal(contractReady(g.state(), content, g.state().quests['quest.glimmer'], { c: true }).ok, false, 'never paid to him');
+    assert.match(contractReady(g.state(), content, g.state().quests['quest.glimmer'], { c: true }).reason, /cleared by another company; the contract stays his: once the level renews/);
     assert.equal(Object.values(g.state().entities).filter((e) => /queen/i.test(e.species || '')).length, 0);
     // a full Dungeon turns him back at the gate
     const s = g.state();

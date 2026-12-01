@@ -134,7 +134,9 @@ for (const mode of ['present','absent','left-early','dead']) {
     if(mode==='dead') state.entities[who].status='dead';
     // Isolate the real turn-in reducer at its existing authoritative clear gate.
     state.dungeons=structuredClone(camp.dungeons);
-    state.dungeons[q.clear.dungeon].clears.push({floor:q.clear.floor,credit:'pc',turn:state.turn});
+    // .281 (ENT-350): the gate reads the credit the clear folds on the active contract (src/v4/living.js
+    // creditContracts), never the record of clears: the clear is applied as the event it is
+    applyEvent(state,{t:'dungeon.cleared',d:{id:q.clear.dungeon,cycle:state.dungeons[q.clear.dungeon].cycle,floor:q.clear.floor,credit:'pc',pc:1,others:0,total:1,turn:state.turn,minute:state.clock.minute}});
     const before=state.entities.pc.sheet.coin_cp;
     const events=[];
     const result=completeContract(state,content,q,e=>{events.push(e);emit(e);},{c:true});

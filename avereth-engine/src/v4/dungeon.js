@@ -186,9 +186,12 @@ export function roomKnown(s, id) {
     return linksAt(s, id).some((l) => { const o = otherEnd(l, id); return o === d || visited(s, o); });
 }
 
-/** The living creatures he left in a room (Patch 5 entity.left): a known danger on the way through it. */
+/**
+ * The living creatures he left in a room (Patch 5 entity.left): a known danger on the way through it. .281 (ENT-347,
+ * DQ-B2): never one of a Dungeon level renewed since (entity.expired): its encounter is over.
+ */
 function dangerAt(s, id) {
-    return Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && e.status !== 'dead' && e.threat !== false && e.left?.at === id && !s.scene.present.includes(e.id));
+    return Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && e.status !== 'dead' && !e.expired && e.threat !== false && e.left?.at === id && !s.scene.present.includes(e.id));
 }
 
 /**
@@ -300,21 +303,8 @@ export function knownRoomNamed(s, from, name) {
     return rooms.length > 1 ? { ambiguous: rooms.map((p) => p.id) } : null;
 }
 
-/**
- * Review of a5035f0: the first room on a way through several rooms where something he does not know of waits for him
- * (a hidden trap that springs as he enters, or across the way into it): there the walk stops, so it is never stepped
- * over. A trap made harmless or spent stops nothing.
- * @returns {{at: string, index: number}|null}
- */
-export function firstStop(s, path, ways) {
-    for (let i = 1; i < path.length - 1; i++) {
-        const into = ways[i - 1];
-        const trap = Object.values(s.features || {}).some((f) => f.hidden && f.kind === 'hazard' && f.status === 'active'
-            && ((f.trigger === 'enter' && f.at === path[i]) || (f.trigger === 'cross' && !!f.on && f.on === into?.feature)));
-        if (trap) return { at: path[i], index: i };
-    }
-    return null;
-}
+// .281 (ENT-349): firstStop (review of a5035f0: a walk ended at the first hidden trap on its way) is gone; it was no
+// longer read since D9 (UI-1). The way order of a walk is trapsOnWay below and living.js encounterOnWay (the GO handler).
 
 /**
  * D9 (UI-1, recherche/AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md §4.4, GPR1): every hidden, active trap on a way in

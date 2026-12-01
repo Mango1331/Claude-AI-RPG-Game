@@ -187,7 +187,7 @@ export function inventoryHtml(m, { pending = null, to = null, qty = null } = {})
         return acts;
     };
     const groups = m.groups.map((g) => heading(g.label, g.items.length) + `<ul class="av-list">${g.items.map((i) => `<li>${esc(i.name)}${i.units > 1 ? ` ×${i.units}` : ''}${i.quest ? ' <span class="av-tag av-tag-auftrag">Auftrag</span>' : ''}`
-        + ` ${row(i)}${i.compare ? disclosure('Vergleich', `<div class="av-dim">${esc(i.compare)}</div>`) : ''}</li>`).join('')}</ul>`).join('');
+        + ` ${row(i)}${i.hint ? ` <span class="av-dim">${esc(i.hint)}</span>` : ''}${i.compare ? disclosure('Vergleich', `<div class="av-dim">${esc(i.compare)}</div>`) : ''}</li>`).join('')}</ul>`).join('');
     return (toLabel ? note(`Geben an ${toLabel}: einen Gegenstand mit „Geben…“ wählen.`) : '')
         // .276 (review C4): with a foe at hand the silent system path is closed, with its reason
         + (m.foes ? note('Gegner in der Nähe: Ausrüsten, Ablegen und Fallenlassen jetzt nur im eigenen Text; Heilen und Essen als Spielzug („✎ Benutzen“).') : '')

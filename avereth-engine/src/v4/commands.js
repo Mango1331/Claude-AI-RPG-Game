@@ -61,10 +61,10 @@ import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, puls
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
 import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, trapsOnWay } from './dungeon.js';
-import { livingOf, establishEvents, gateCheck, entryGroup, entryCompany, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents } from './living.js';
+import { livingOf, establishEvents, gateCheck, entryGroup, entryCompany, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents, openEncountersAt, encounterOnWay } from './living.js';
 import {
     REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
-    promotion, takenByOthers, bookBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals,
+    promotion, takenByOthers, listingsGone, bookBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals,
 } from './guild.js';
 
 const VERBS = { rest: 'RESTS', sleep: 'SLEEPS', wait: 'WAITS', work: 'WORKS', train: 'TRAINS', study: 'STUDIES', craft: 'CRAFTS', search: 'SEARCHES', gather: 'GATHERS', errand: 'RUNS ERRANDS' };
@@ -557,11 +557,12 @@ function dungeonGo(s, c) {
 }
 
 /**
- * Patch 8: a GO at, into or inside a true Dungeon (src/v4/living.js). Its establishment at first contact, the gate he
- * passes going from its gate (or from outside) into its parts, and the engine's encounter ahead of a GO into a part he
- * has not seen. Returns {refuse} when the gate turns him back (or asks its fee first), else null.
+ * Patch 8: a GO at, into or inside a true Dungeon (src/v4/living.js): its establishment at first contact, the gate he
+ * passes going from its gate (or from outside) into its parts, and a sealed level. Returns {refuse} when the gate turns
+ * him back (or asks its fee first), else {dest} (the Dungeon he goes to) or null. .281 (ENT-349): the engine's
+ * encounter ahead is placed after the way's order is known (livingAhead, after the traps of the way).
  */
-function livingGo(s, content, c, ctx, emit, { known, nav, envx, section = null }) {
+function livingGo(s, content, c, ctx, emit, { known, envx, section = null }) {
     const here = trueDungeonOf(s, s.scene.at);
     const dest = known ? trueDungeonOf(s, c.to) : here;
     if (!dest) return null;
@@ -572,8 +573,9 @@ function livingGo(s, content, c, ctx, emit, { known, nav, envx, section = null }
     const crossing = section?.from === dest && !insideOf(s, dest);
     const passing = !insideOf(s, dest) && (crossing || (known ? c.to !== dest : s.scene.at === dest));
     if (passing) {
-        // he and whoever travels with him (an escort's charge) take places
-        const group = entryGroup(s, { c: !!envx?.c });
+        // he and whoever travels with him (an escort's charge) take places; .281 (Kanon R2-04, ENT-313): going in
+        // explicitly alone, only he (who is counted goes in with him; until .280 his followers were counted all the same)
+        const group = entryGroup(s, { c: !!envx?.c, alone: travelsAlone(c) });
         const g = gateCheck(s, content, dest, { group });
         // Patch 8.1 (§4): the gate's System card whenever it turns him back or waits for its fee
         if (g?.refuse || g?.fee) ctx.engineLines.push(...gateCard(s, content, dest, { group }));
@@ -587,28 +589,55 @@ function livingGo(s, content, c, ctx, emit, { known, nav, envx, section = null }
     // a sealed level stays sealed however he words it
     const sealed = known ? sealRefusal(s, c.to) : null;
     if (sealed) return { refuse: { status: 'refused', reason: 'sealed', line: `SEALED — ${sealed}. He stays where he is.` } };
-    // the engine's encounter ahead: a GO into a part he has not stood in (from the gate or inside): one nobody showed
-    // yet, or one he has only seen (the stair down he knows of)
+    return { dest };
+}
+
+/**
+ * Patch 8 and .281 (ENT-349, Dungeonreview B3): the engine's encounter ahead of a GO in or into a true Dungeon, once the
+ * way's order is known (living.js encounterOnWay; the trap loop of the GO). The walk halted short of where he goes
+ * (halt: its index in the path): only the encounter of that section, when it is the section that holds one (met), and
+ * nothing behind it; a trap that caught him before it: none. Else, as before, the part he goes to: a part he has not
+ * stood in (one nobody showed yet, or one he has only seen: the stair down he knows of), on along the track into a
+ * section he knows (a new cycle's encounter is met where it always is), where a met encounter stands (ENT-346), or a
+ * known section whose encounter waits there on the way back.
+ */
+function livingAhead(s, content, c, ctx, emit, { dest, known, nav, section = null, path = [], met = -1, halt = -1 }) {
+    const pure = (root, level) => !sectionsOf(s, root, level).some((id) => !Number.isInteger(s.places[id].section));
+    const place = (root, opts) => {
+        // PULSE package B: a turn holds one encounter reference; a wandering minion reserved earlier in it keeps it (in
+        // the normal flow unreachable: the danger that reserves it cut the pause short and stops this GO first)
+        if (aheadReserved(s, ctx, root)) { if (ctx.pulse) ctx.pulse.invariant = 'second encounter reference refused'; return; }
+        const a = aheadEvents(s, content, { into: true, root, ...opts });
+        if (!a) return;
+        a.events.forEach(emit);
+        ctx.extra.push(...a.lines);
+        if (ctx.pulse) ctx.pulse.dungeonAhead = true; // DUNGEON AHEAD is this turn's encounter source: no PULSE window
+    };
+    if (halt > 0) {
+        if (met !== halt) return;
+        const id = path[met];
+        const root = trueDungeonOf(s, id);
+        const level = floorAt(s, id);
+        place(root, { floor: level, section: Number.isInteger(s.places[id]?.section) && pure(root, level) ? s.places[id].section : null, at: id });
+        return;
+    }
+    if (!dest) return;
+    const crossing = section?.from === dest && !insideOf(s, dest);
     const fresh = known && c.to !== dest && !s.places[c.to]?.visited && trueDungeonOf(s, c.to) === dest;
     // .190 (B5): on along the track into a section he knows (a new cycle's encounter is met where it always is)
     const to = known ? positionOf(s, c.to) : null;
     const from = positionOf(s, s.scene.at);
     const forward = !!(to && from && to.root === dest && (to.level > from.level || (to.level === from.level && to.k > from.k)));
     const into = crossing || (s.scene.at === dest || insideOf(s, dest)) && (!known || !!nav?.explore || fresh || forward);
-    // PULSE package B: a turn holds one encounter reference; a wandering minion reserved earlier in it keeps it (in the
-    // normal flow unreachable: the danger that reserves it cut the pause short and stops this GO first)
-    const reserved = into && aheadReserved(s, ctx, dest);
-    if (reserved && ctx.pulse) ctx.pulse.invariant = 'second encounter reference refused';
+    // .281 (ENT-346, DQ-B1/V5): a walk to a part where a met encounter that is not resolved stands (where he left its
+    // individuals, or where a wandering minion met him) goes to that encounter, forward or back, from inside or outside
+    const meets = known && typeof c.to === 'string' && openEncountersAt(s, dest, c.to).length > 0;
+    // .281 (ENT-349): the section he goes to is the first on his way that holds an encounter (also on the way back)
+    const waits = known && met > 0 && met === path.length - 1 && path[met] === c.to;
+    if (!into && !meets && !waits) return;
     // an older save's level of story-made rooms keeps placing the next waiting encounter in the next new part
-    const pure = (level) => !sectionsOf(s, dest, level).some((id) => !Number.isInteger(s.places[id].section));
-    const at = section && pure(section.level) ? { level: section.level, k: section.k } : forward && pure(to.level) ? to : null;
-    const a = into && !reserved ? aheadEvents(s, content, { into: true, root: dest, floor: at ? at.level : section ? section.level : fresh || forward ? floorAt(s, c.to) : null, section: at ? at.k : null }) : null;
-    if (a) {
-        a.events.forEach(emit);
-        ctx.extra.push(...a.lines);
-        if (ctx.pulse) ctx.pulse.dungeonAhead = true; // DUNGEON AHEAD is this turn's encounter source: no PULSE window
-    }
-    return null;
+    const at = section && pure(dest, section.level) ? { level: section.level, k: section.k } : (forward || waits) && pure(dest, to.level) ? to : null;
+    place(dest, { floor: at ? at.level : section ? section.level : fresh || forward ? floorAt(s, c.to) : null, section: at ? at.k : null, at: known && typeof c.to === 'string' ? c.to : null });
 }
 
 /** Patch 8.1 (§11): the System card of a Guild board's official listings (canonical data only). */
@@ -788,7 +817,7 @@ const HANDLERS = {
             && trueDungeonOf(s, s.scene.at) !== roomRoot && entersThisDungeon(c.quote, placeName(s, roomRoot))) {
             // An explicit crossing from outside uses the same gate and first section as entry from the gate.
             for (const event of establishEvents(s, content, roomRoot)) emit(event);
-            const terms = gateCheck(s,content,roomRoot,{group:entryGroup(s,{c:!!envx?.c})});
+            const terms = gateCheck(s,content,roomRoot,{group:entryGroup(s,{c:!!envx?.c,alone:travelsAlone(c)})});
             // He can still travel to a closed or unpaid gate. Its own offer is
             // established there, once arrival is confirmed, never out on the road.
             if (terms) c = {...c,gateFirst:true};
@@ -887,7 +916,7 @@ const HANDLERS = {
         // Patch 8 (src/v4/living.js): a true Dungeon is established at its first contact; passing its gate is checked
         // (who may enter, its fee only with his consent, how many are inside); and going on into a part he has not seen,
         // the engine places what that part holds before the story tells it. .278 B1: never past a halt on the road
-        const lived = envx?.c && !claim?.halt ? livingGo(s, content, c, ctx, emit, { known, nav, envx, section }) : null;
+        const lived = envx?.c && !claim?.halt ? livingGo(s, content, c, ctx, emit, { known, envx, section }) : null;
         if (lived?.refuse) { if (claim) pulseReleaseLeg(ctx, go); return lived.refuse; }
         // .190 (A2): the step as decided once: its kind, the Dungeon it goes into, the scope of a new place of it; a
         // step whose words name a Dungeon's way in ends at its gate
@@ -929,11 +958,20 @@ const HANDLERS = {
         // that catches him is where the walk stops (go.stop), and the traps behind it are not rolled in this turn. A trap
         // an earlier GO of this message rolled is not rolled again. Each is booked only once the reply confirms he got
         // into its room (world.js): the authorization of a destination is no passage
-        let stopAt = null, passedTraps = 0;
-        if (envx?.c && known && envx.dice) {
-            const walk = nav.route?.path ? { path: nav.route.path, ways: nav.route.ways || [] } : { path: [s.scene.at, c.to], ways: [] };
+        // .281 (ENT-349, Dungeonreview B3/V2): the way in its order, one section after the other (living.js encounterOnWay):
+        // the first section of a Living Dungeon on it that holds an encounter (one that waits in its own section of the
+        // track, or a met one that stands there) is a real halt as a trap that catches him is: the walk ends there (go.stop,
+        // world.js viaStop), no trap behind it is rolled, no encounter behind it is placed (livingAhead), no later step of
+        // the message is done (ctx.halt). Until .280 only the destination counted: the encounter of an earlier section was
+        // placed in the one he went to, and the traps behind it were rolled first.
+        const walk = envx?.c && known ? (nav.route?.path ? { path: nav.route.path, ways: nav.route.ways || [] } : { path: [s.scene.at, c.to], ways: [] }) : null;
+        const met = walk ? encounterOnWay(s, walk.path) : -1;
+        let stopAt = null, passedTraps = 0, halt = -1;
+        if (walk && envx.dice) {
             const rolled = (ctx.trapsRolled ||= new Set());
             for (const t of trapsOnWay(s, walk.path, walk.ways)) {
+                // D9: a trap behind the first real halt is not rolled in this turn
+                if (met > 0 && t.index > met) break;
                 if (rolled.has(t.feature)) continue;
                 const passing = t.index < walk.path.length - 1;
                 const trap = wayTrap(s, content, envx.dice, { feature: t.feature, at: t.at, seq: c.seq, passing, room: placeName(s, t.at), path: walk.path, index: t.index });
@@ -944,10 +982,18 @@ const HANDLERS = {
                 if (trap.success) { if (passing) passedTraps++; continue; }
                 // GPR2: a trap that catches him is a fixed stop of this message; its later steps are not done
                 ctx.halt = { seq: c.seq, at: t.at };
-                if (passing) stopAt = t.at;
+                if (passing) { stopAt = t.at; halt = t.index; }
                 break;
             }
         }
+        // no trap caught him before it: the section of the encounter short of where he goes ends the walk
+        if (met > 0 && met < walk.path.length - 1 && !(ctx.halt?.seq === c.seq)) {
+            ctx.halt = { seq: c.seq, at: walk.path[met], by: 'encounter' };
+            stopAt = walk.path[met];
+            halt = met;
+        }
+        // Patch 8: the engine's encounter ahead, in the way's order (nothing behind the halt)
+        if (envx?.c && (lived?.dest || halt > 0)) livingAhead(s, content, c, ctx, emit, { dest: lived?.dest || null, known, nav, section, path: walk?.path || [], met, halt });
         if (stopAt) {
             go.stop = stopAt;
             // R3a: no line of this step drives on to the destination (THE ROAD of an older campaign included)
@@ -1328,8 +1374,11 @@ const HANDLERS = {
         const back = envx?.c ? returnStone(s, content, o) : null;
         if (back?.refuse) return { status: 'refused', reason: back.refuse, line: `CANNOT USE — ${o.name}: ${back.refuse}; it stays his, unused.` };
         if (back) {
+            // .281 (ENT-345, R7): it carries only him; who was with him stays in the room (the option said so before)
+            const room = placeName(s, back.from);
+            const behind = back.behind.map((id) => who(s, id));
             back.events.forEach(emit);
-            return { status: 'resolved', line: `USES — ${o.name}: crushed in his hand, it carries him out to the gate of ${placeName(s, back.to)}; the stone is spent. He stands at the gate now (the engine moved him).` };
+            return { status: 'resolved', line: `USES — ${o.name}: crushed in his hand, it carries him out to the gate of ${placeName(s, back.to)}; the stone is spent. He stands at the gate now (the engine moved him).${behind.length ? ` It carries only its holder: ${behind.join(', ')} ${behind.length > 1 ? 'stay' : 'stays'} behind in ${room}, as they are (his companions stay his companions there); nobody goes with him.` : ''}` };
         }
         // Patch 9C-2b: a Skill Stone he activates (ruleset 2, the planner path): checked here, booked by the shared
         // finalization after the turn (src/v4/growth.js finalizeGrowth) together with the one unit it spends; one that
@@ -1825,7 +1874,8 @@ const HANDLERS = {
         if (gen?.listings?.length) {
             // Prototype C (4.3.0-c.6): the first reading of a new day finds a new board; the notices nobody took came
             // down (expired: remembered, no longer to be taken). A board that could not be renewed is not taken down
-            if (envx.c) for (const q of listingsOf(s, branch, rank).filter((x) => !listedToday(s, x))) emit({ t: 'quest.status', d: { id: q.id, from: 'listed', to: 'expired', by: 'board' } });
+            // .281 (ENT-344, V4): through the one way a listing leaves its board; bookBoard files the new day's board
+            if (envx.c) listingsGone(s, listingsOf(s, branch, rank).filter((x) => !listedToday(s, x)).map((q) => q.id), 'expired', 'board', emit, { refile: false });
             bookBoard(s, content, gen, gen.listings, emit);
         } else if (gen?.failed) emit({ t: 'board.failed', d: { branch, rank, error: gen.failed } }); // on record for #audit
         const listed = listingsOf(s, branch, rank).filter((q) => !envx.c || listedToday(s, q));
@@ -2233,7 +2283,8 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             || (ctx.pulse?.haltedAt != null && (c.seq ?? 0) > ctx.pulse.haltedAt);
         const roadHalted = cutShort && ctx.pulse?.haltedAt != null && (c.seq ?? 0) > ctx.pulse.haltedAt;
         // GPR2 (UI-1): a hidden trap that caught him in an earlier step is a fixed stop of this message; no later step is
-        // done or booked (a payment, a handover, a turn-in, a further leg), as after a cut-short pause
+        // done or booked (a payment, a handover, a turn-in, a further leg), as after a cut-short pause; .281 (ENT-349): so
+        // is the section of a Dungeon's encounter that ended his walk short of where he went (ctx.halt.by 'encounter')
         const halted = !cutShort && ctx.halt != null && (c.seq ?? 0) > ctx.halt.seq;
         if (!cutShort && !halted && !afterTravel && !unmet && c.type === 'buy') expirePurchaseRequest(s, c, emit, trade?.offer.seller);
         let destinationBuy = null;
@@ -2250,7 +2301,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         }
         const r = roadHalted ? { status: 'refused', reason: 'road halted', line: `NOT DONE — ${quoted}: what stopped him on the road in step ${ctx.pulse.haltedAt} came first (THE ROAD); he decides again. Nothing of it was booked; do not tell it as done.` }
             : cutShort ? { status: 'refused', reason: 'rest interrupted', line: `NOT DONE — ${quoted}: what ended his pause in step ${ctx.pulse.interruptedAt} came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.` }
-            : halted ? { status: 'refused', reason: 'walk stopped', line: `NOT DONE — ${quoted}: the walk of step ${ctx.halt.seq} stops in ${placeName(s, ctx.halt.at)}, where the hidden danger told there catches him; he decides again. Nothing of it was booked, and it does not happen in this reply.` }
+            : halted ? { status: 'refused', reason: 'walk stopped', line: `NOT DONE — ${quoted}: the walk of step ${ctx.halt.seq} stops in ${placeName(s, ctx.halt.at)}, where ${ctx.halt.by === 'encounter' ? 'the encounter told there meets him' : 'the hidden danger told there catches him'}; he decides again. Nothing of it was booked, and it does not happen in this reply.` }
             : destinationBuy || (afterTravel ? { status: 'refused', reason: 'arrival pending', line: `NOT DONE — ${quoted}: the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.` }
             : waitingGive ? { status: 'refused', reason: 'handover still conditional', line: 'NOT DONE — the later journey waits for the handover at the first destination.' }
             : room ? { status: 'refused', reason: 'room not booked', line: `NOT DONE — ${quoted}: he would ${c.kind} in the room or bed of step ${room.seq}, and it is not his yet: ${roomWhy(ctx.resolutions.find((x) => x.seq === room.seq))}. He does not ${c.kind} in this reply; tell no ${c.kind === 'sleep' ? 'night' : 'rest'} in it.` }

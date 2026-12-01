@@ -45,7 +45,7 @@ import {
     progressKey, sameKinds, kindOf, populationAt, validEncounterLevels, realmOf, encounterArea,
 } from './domain.js';
 import { creatureContract } from './population.js';
-import { completeContract, contractReady, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks } from './guild.js';
+import { completeContract, contractReady, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone } from './guild.js';
 import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral } from './finance_evidence.js';
 import { reportPlace, knownByName, reportedTarget, visitEvents, boardPlaceEvents } from './known.js';
@@ -56,7 +56,7 @@ import { freeObjectId, itemTraits, useOf, itemProfile, priceAudit, gearRetailPri
 import { groupMembers, groupWords as groupWordsOf, resolveRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
 import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
-import { entranceOf, sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf } from './living.js';
+import { entranceOf, sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
 import { refusedCreatureInThread, unbookedDungeonThreat } from './run9_evidence.js';
 import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
 import { forcedRelocation, visualDetail, narratedEvent, narratedSummary } from './narration_evidence.js';
@@ -759,7 +759,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         .some((o) => namesKind(o.what, d.species, anchor, cPath ? sameKinds(content) : null));
     // Patch 5: a living creature he left at this very place a short while ago (entity.left; the wary span of Patch 4), or,
     // on the open road, in this very reply (the stretch he just walked on from); anywhere else it is gone from his way
-    const nearby = (e) => e.kind === 'creature' && statusOf(s, e.id) !== 'dead' && !s.scene.present.includes(e.id) && !!e.left && e.left.at === s.scene.at
+    // .281 (ENT-347): never an individual of a Dungeon level that has been renewed since (entity.expired)
+    const nearby = (e) => e.kind === 'creature' && statusOf(s, e.id) !== 'dead' && !e.expired && !s.scene.present.includes(e.id) && !!e.left && e.left.at === s.scene.at
         && (e.left.leg ? e.left.turn === s.turn : s.clock.minute - (e.left.minute ?? 0) <= (content.rules.combat?.wary_min ?? 360));
     const kindOk = (d) => !!String(d.name || d.feature || '').trim() && ['obstacle', 'hazard'].includes(d.kind);
     // a ref the V3 rules resolve to a creature that is not here (dead, or left elsewhere)
@@ -840,7 +841,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             hit = slotForNew(s, content, d, s.scene.at, prose);
         }
         if (hit?.existing) {
-            const ids = hit.slot.entities.filter(id => {
+            // .281 (ENT-346): by its roster at this place (hit.ids), else the whole encounter's
+            const ids = (hit.ids || hit.slot.entities).filter(id => {
                 const foe=s.entities[id];
                 return foe && foe.status !== 'dead' && !foe.fled && !foe.surrendered_to;
             });
@@ -867,7 +869,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (here.length) {
                 if (!sightAt && !hit.slot.at) {
                     grant('dungeon.slot');
-                    emit({ t:'dungeon.slot', d:{id:hit.root, cycle:s.dungeons[hit.root].cycle, floor:hit.floor, slot:hit.slot.id, set:{at:s.scene.at, met_turn:s.turn}} });
+                    emit({ t:'dungeon.slot', d:{id:hit.root, ...instanceOf(s.dungeons[hit.root], hit.floor), floor:hit.floor, slot:hit.slot.id, set:{at:s.scene.at, met_turn:s.turn}} });
                 }
                 for (const id of here) {
                     if (s.entities[id].sight_at && !sightAt) emit({ t:'entity.updated', d:{id, set:{sight_at:null,at:s.scene.at,left:null}} });
@@ -921,7 +923,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Patch 5 (review of c.6.6.13): "this area" is the very place it was left at (entity.left), never the settlement or
         // realm it shares with another place (the wolf of one cave is not the wolf of the next cave in Duskreach); at a
         // place of its own it is still there later (Patch 4: the quarry wolf after hours), on the open road only nearby
-        const leftHere = (e) => e.kind === 'creature' && statusOf(s, e.id) !== 'dead' && !s.scene.present.includes(e.id) && e.left?.at === s.scene.at
+        const leftHere = (e) => e.kind === 'creature' && statusOf(s, e.id) !== 'dead' && !e.expired && !s.scene.present.includes(e.id) && e.left?.at === s.scene.at
             && (s.places[s.scene.at]?.kind === 'realm' ? nearby(e) : true);
         // Patch 6 (the Patch 5 edge): "another one" (more true) is never the one he left here
         if (kind === 'creature' && (d.count || 1) === 1 && d.present !== false && d.more !== true) {
@@ -1197,8 +1199,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // and its PULSE window (the realm road; halt or passing event) with what is still to book (pending) and where it was
     // booked (booked). The group, the halt, the point on the way and its evidence, the arrival at the stop, the
     // correction, the diagnosis and the goal to go on with read this value, never the message's last step or the
-    // "with" of every step. A later stage adds the way order inside a Dungeon (its sections, encounters and traps, the
-    // first real stop) to this same value.
+    // "with" of every step. .281 Etappe 3 (ENT-349): the way order inside a Dungeon (its sections, encounters and traps)
+    // is decided once by the GO handler; its first real stop is carried on that step (go.stop, as a trap's since D9) and
+    // read here by viaStop, the same for a step inside the Dungeon and for the way out of it before this leg.
     const goSteps = (auth.gos || []).length ? stepsOf(s, auth.gos) : [];
     const startOf = (i) => (i > 0 && typeof auth.gos[i - 1]?.to === 'string' && s.places[auth.gos[i - 1].to] ? auth.gos[i - 1].to : startAt);
     const outOnLand = (g, i) => !['local', 'within'].includes(g.mode) && !(dungeonOf(s, startOf(i)) && dungeonOf(s, startOf(i)) === g.enter?.dungeon);
@@ -2274,8 +2277,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     break;
                 }
                 grant('world.taken');
-                emit({ t: 'quest.status', d: { id: q.id, from: 'listed', to: d.why, by: 'world' } });
-                if (key) emit({ t: 'board.refreshed', d: { key, ...s.guild.boards[key], listings: s.guild.boards[key].listings.filter((x) => x !== q.id) } });
+                // .281 (ENT-344, V4): the one way a listing leaves its board, with the story's reason
+                listingsGone(s, [q.id], d.why, 'world', emit);
                 break;
             }
             case 'overreach':
@@ -3308,7 +3311,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     function gateRefusal(to) {
         const root = trueDungeonOf(s, to);
         if (!root || to === root || insideOf(s, root) || !livingOf(s, root)) return null;
-        const g = gateCheck(s, content, root, { group: entryGroup(s, { c: !!auth.c, extra: (auth.gos || []).flatMap(g=>g.along ? g.with || [] : []) }) });
+        // .281 (Kanon R2-04): the step that goes in alone (go.solo) is checked for him only, as its arrival takes nobody in
+        const alone = (auth.gos || []).some((g) => g.solo && (g.to === to || g.section?.id === to));
+        const g = gateCheck(s, content, root, { group: entryGroup(s, { c: !!auth.c, extra: (auth.gos || []).flatMap(g=>g.along ? g.with || [] : []), alone }) });
         return g?.refuse || (g?.fee ? `${g.keeper} has not let him past the gate: the entry fee (${g.fee} cp) is not paid` : null);
     }
 
@@ -3515,14 +3520,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const ahead = aheadEvents(s,content,{into:true,root,floor:1,section:1});
                 for (const event of ahead?.events || []) emit(event);
             }
-            emit({ t: 'dungeon.part', d: { id: root, cycle: s.dungeons[root].cycle, floor: floorAt(s, id), at: id } });
+            emit({ t: 'dungeon.part', d: { id: root, ...instanceOf(s.dungeons[root], floorAt(s, id)), floor: floorAt(s, id), at: id } });
             freshPart = id;
         }
         // who travelled with him arrives with him
         for (const who of party) emit({ t: 'scene.entered', d: { id: who, band: 'SHORT' } });
         for (const member of Object.values(s.party?.members || {})) {
             const npc = s.entities[member.who];
-            if (!npc || npc.status === 'dead' || member.lastContact?.danger?.length ||
+            // .281 (ENT-347): a foe of a renewed Dungeon level (expired) is no danger he left a companion with any more
+            if (!npc || npc.status === 'dead' || member.lastContact?.danger?.some((foe) => !s.entities[foe]?.expired) ||
                 s.scene.present.includes(member.who)) continue;
             const waiting = member.mode === 'wait' && member.at === id;
             // A companion left in the public room is encountered there on the direct return.

@@ -31,6 +31,17 @@ export function trackOf(x, n) {
 }
 
 /**
+ * .281 (ENT-349, Dungeonreview V2/B3): the one rule which section of its level's track an encounter is met in: the
+ * section of its slot (index i in the level's slot order) by the track's positions, the same section every cycle; null
+ * where the level has no track or no such slot. nextSlot, slotForNew and the way order (living.js) read it; until .280
+ * nextSlot compared ">=" and slotForNew "===" on their own sums of the pace.
+ */
+export function slotSection(x, n, i) {
+    const positions = trackOf(x, n)?.positions;
+    return positions && Number.isInteger(i) && i >= 0 && i < positions.length ? positions[i] : null;
+}
+
+/**
  * The length of a level's track for this save: its fixed track, or – where an older save's story-made rooms already
  * fill it – those rooms and one section for each encounter of this cycle not met in one of them (the level stays
  * playable to its guardian; nothing more is added).

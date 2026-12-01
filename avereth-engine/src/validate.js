@@ -242,6 +242,59 @@ export const STATE_REGIONS = {
         }
         for (const id of Object.keys(enc.combatants || {})) if (!Object.hasOwn(line.x, id)) p.push(`combatant ${id} has no place on the combat line`);
     },
+    // .281 Etappe 3 (ENT-346–348; Fachplan F §7.3/§7.4): the roster belongs to the floor instance, and an expiry is no
+    // death, flight, surrender or loot. Every standing instance of a level has the id of its own draw ("l<n>c<cycle>",
+    // src/v4/living.js instanceId); every individual on its roster exists, is of that Dungeon, level and slot (and, stamped
+    // since .281, of that instance), stands on one roster only and is not expired. An expired individual belongs to an
+    // encounter whose instance no longer stands, and was up when it expired: never dead, fled, surrendered or looted.
+    dungeons(state, content, p) {
+        const on = new Map();
+        for (const [root, x] of Object.entries(state.dungeons || {})) {
+            for (const [n, run] of Object.entries(x.run?.floors || {})) {
+                // (a state stored before .281 and not folded since has no instance on its runs: read as src/v4/living.js
+                // instanceOf does, from the calendar cycle)
+                if (run.instance != null && run.instance !== `l${Number(n)}c${run.cycle}`) p.push(`dungeon ${root} level ${n}: instance ${run.instance} is not its own draw (cycle ${run.cycle})`);
+                const instance = run.instance ?? `l${Number(n)}c${run.cycle ?? x.cycle ?? 1}`;
+                for (const sl of run.slots || []) for (const id of sl.entities || []) {
+                    const where = `${root}/${instance}/${sl.id}`;
+                    if (on.has(id)) p.push(`${id} stands on two rosters: ${on.get(id)} and ${where}`);
+                    on.set(id, where);
+                    const e = state.entities[id];
+                    if (!e) { p.push(`roster ${where} names missing ${id}`); continue; }
+                    if (e.slot && (e.slot.dungeon !== root || Number(e.slot.floor) !== Number(n) || e.slot.id !== sl.id || (e.slot.instance != null && e.slot.instance !== instance)))
+                        p.push(`${id} on the roster of ${where} belongs to ${[e.slot.dungeon, e.slot.instance ?? `cycle ${e.slot.cycle}`, e.slot.id].join('/')}`);
+                    if (e.expired) p.push(`${id} on the standing roster ${where} is expired`);
+                }
+            }
+        }
+        for (const e of Object.values(state.entities)) {
+            if (!e.expired) continue;
+            if (!e.slot) { p.push(`${e.id} is expired but belongs to no encounter`); continue; }
+            if (state.dungeons?.[e.slot.dungeon]?.run?.floors?.[e.slot.floor]?.instance === e.expired.instance) p.push(`${e.id} expired while its instance ${e.expired.instance} stands`);
+            if (e.status === 'dead' || e.fled || e.surrendered_to || e.looted) p.push(`${e.id} is expired and also ${e.status === 'dead' ? 'dead' : e.fled ? 'fled' : e.surrendered_to ? 'surrendered' : 'looted'}: an expiry is no end of a fight`);
+        }
+    },
+    // .281 Etappe 3 (ENT-350; Fachplan F §7.3): the credit a clear earned survives a shortened history. It is folded on
+    // the contract (src/v4/living.js creditContracts), never read from the record of clears (the last 24): a credit names
+    // its contract's own level and the instance that earned it and was earned while the contract was his (it is never on
+    // an offer); an active contract to clear a level whose slip shows READY holds its credit (seal and turn-in agree).
+    // Turned in once: its payout and its completion are keys of the log scan, and the Prüfer accepts a turn-in by the
+    // clear only with the credit on the contract (tools/replay/mechanical_invariants.mjs). (A completed contract is not
+    // checked here: a state stored by an older build and never folded again holds no credit, the fold of its log does.)
+    credits(state, content, p) {
+        for (const q of Object.values(state.quests || {})) {
+            const c = q.clear_credit;
+            if (c) {
+                if (q.clear && (c.dungeon !== q.clear.dungeon || Number(c.floor) !== Number(q.clear.floor))) p.push(`quest ${q.id} holds the credit of ${c.dungeon} level ${c.floor}, not of its own level`);
+                if (c.instance !== `l${Number(c.floor)}c${c.cycle}`) p.push(`quest ${q.id} credit instance ${c.instance} is no instance of level ${c.floor} (cycle ${c.cycle})`);
+                // (earned while it was his: it can only be active or have ended since, never an offer)
+                if (!['active', 'completed', 'abandoned', 'failed'].includes(q.status)) p.push(`quest ${q.id} is ${q.status} and holds a clear credit`);
+            }
+            if (!q.clear || q.kind !== 'guild_contract' || c) continue;
+            const slip = state.objects?.[`obj.slip.${q.id.replace(/^quest\./, '')}`];
+            if (q.status === 'active' && (slip?.marks || []).some((m) => m.by === 'guild' && /^READY\b/.test(m.text))) p.push(`quest ${q.id} shows READY without the credit of its clear`);
+        }
+    },
     // S7: an offer's lines and a bid are whole, positive quantities at prices of zero or more (or no price yet)
     offers(state, content, p) {
         for (const o of Object.values(state.offers || {})) {
@@ -281,6 +334,9 @@ export function stateHints(state) {
  * .281 Etappe 2 (GPT-280-01, ENT-311): one window, one leg per message: at most one PULSE outcome, never a halt and the
  * point of a passing event at once, and at most one point on the way the engine booked for the leg (world.js
  * bookLegPoint, its "On the way to" move).
+ * .281 Etappe 3 (ENT-346–348): an individual expires once, and its expiry note books nothing else (no death, flight,
+ * surrender, loot or party work; in its message no clear of the instance it belonged to); a level's instance is drawn
+ * once (dungeon.established, dungeon.reset: "l<n>c<cycle>") and cleared once; a contract is completed once (ENT-350).
  */
 export const LOG_KEYS = {
     'quest.created': (d) => d.quest?.id && [`quest:${d.quest.id}`, `contract ${d.quest.id} created twice`],
@@ -288,11 +344,16 @@ export const LOG_KEYS = {
         : d.gift?.id ? [`gift:${d.gift.id}`, `gift ${d.gift.id} booked twice`] : null),
     'xp.changed': (d) => d.quest && [`questxp:${d.quest}/${d.id}`, `quest XP for ${d.quest} to ${d.id} twice`],
     'encounter.ended': (d) => d.id && [`ended:${d.id}`, `encounter ${d.id} ended twice`],
-    'entity.updated': (d) => d.set?.looted && [`looted:${d.id}`, `${d.id} looted twice`],
+    'entity.updated': (d) => (d.set?.looted ? [`looted:${d.id}`, `${d.id} looted twice`]
+        : d.set?.expired ? [`expired:${d.id}`, `${d.id} expired twice`] : null),
     'entity.created': (d) => d.entity?.id && [`entity:${d.entity.id}`, `person ${d.entity.id} created twice`],
     'object.created': (d) => d.object?.id && [`object:${d.object.id}`, `object ${d.object.id} created twice`],
     'place.created': (d) => d.place?.id && [`place:${d.place.id}`, `place ${d.place.id} created twice`],
     'career.recorded': (d) => d.source && [`career:${d.source}`, `career source ${d.source} recorded twice`],
+    // .281 Etappe 3 (ENT-348/350): a level instance is cleared once (an event of an older save names no instance), and a
+    // contract is turned in once (with its payout above)
+    'dungeon.cleared': (d) => d.instance != null && [`cleared:${d.id}/${d.instance}`, `level instance ${d.instance} of ${d.id} cleared twice`],
+    'quest.status': (d) => d.to === 'completed' && d.id && [`completed:${d.id}`, `contract ${d.id} completed twice`],
 };
 
 export function createLogScan() {
@@ -304,13 +365,24 @@ export function createLogScan() {
         /** The events of one active message, as the fold reads them. */
         events(events, where) {
             let outcomes = 0, points = 0;
+            const once = (key) => {
+                if (first.has(key[0])) problems.push(`${where}: ${key[1]} (first at ${first.get(key[0])})`);
+                else first.set(key[0], where);
+            };
+            const expired = new Set(), cleared = new Set();
             for (const e of events || []) {
                 const d = e?.d || {};
                 const key = LOG_KEYS[e?.t]?.(d);
-                if (key) {
-                    if (first.has(key[0])) problems.push(`${where}: ${key[1]} (first at ${first.get(key[0])})`);
-                    else first.set(key[0], where);
+                if (key) once(key);
+                // .281 Etappe 3: each level instance is drawn once; an expiry is a note and nothing else
+                if (e?.t === 'dungeon.established') for (const n of Object.keys(d.dungeon?.run?.floors || {})) once([`instance:${d.dungeon.id}:l${Number(n)}c${d.dungeon.cycle ?? 1}`, `level instance l${Number(n)}c${d.dungeon.cycle ?? 1} of ${d.dungeon.id} drawn twice`]);
+                if (e?.t === 'dungeon.reset') for (const n of Object.keys(d.floors || {})) once([`instance:${d.id}:l${Number(n)}c${d.cycle}`, `level instance l${Number(n)}c${d.cycle} of ${d.id} drawn twice`]);
+                if (e?.t === 'entity.updated' && d.set?.expired) {
+                    const more = Object.keys(d.set).filter((k) => k !== 'expired');
+                    if (more.length) problems.push(`${where}: the expiry of ${d.id} also sets ${more.join(', ')}`);
+                    expired.add(`${d.set.expired.dungeon}/${d.set.expired.instance}`);
                 }
+                if (e?.t === 'dungeon.cleared' && d.instance != null) cleared.add(`${d.id}/${d.instance}`);
                 if (e?.t === 'turn.begun') {
                     if (turn !== null && !(d.turn > turn)) problems.push(`${where}: turn ${d.turn} after turn ${turn}`);
                     turn = d.turn;
@@ -322,7 +394,21 @@ export function createLogScan() {
                     if (d.stop != null && d.passing_point != null) problems.push(`${where}: the window was a halt at ${d.stop} and a passing event at ${d.passing_point}`);
                 }
                 if (e?.t === 'scene.moved' && d.at === undefined && typeof d.place === 'string' && d.place.startsWith('On the way to ')) points++;
+                // .281 Etappe 3 (ENT-349, Kanon D9/GPR2): nothing is booked behind a real halt of a walk (go.stop: a trap that
+                // caught him, a Dungeon section that holds an encounter): no trap behind it rolled, no later step done
+                if (e?.t === 'outcome.recorded') {
+                    const o = d.outcome || {};
+                    for (const g of o.auth?.gos || []) {
+                        if (!g?.stop) continue;
+                        for (const k of o.conditionals || []) {
+                            const h = k?.kind === 'spring' && k.seq === g.seq && Array.isArray(k.path) ? k.path.indexOf(g.stop) : -1;
+                            if (h >= 0 && k.index > h) problems.push(`${where}: the trap ${k.feature} behind the halt of step ${g.seq} in ${g.stop} was rolled`);
+                        }
+                        for (const r of o.resolutions || []) if ((r?.seq ?? 0) > (g.seq ?? 0) && !['refused', 'clarify'].includes(r.status)) problems.push(`${where}: step ${r.seq} was done behind the halt of step ${g.seq} in ${g.stop}`);
+                    }
+                }
             }
+            for (const k of cleared) if (expired.has(k)) problems.push(`${where}: level instance ${k} cleared in the message its individuals expired`);
             if (outcomes > 1) problems.push(`${where}: ${outcomes} PULSE outcomes in one message`);
             if (points > 1) problems.push(`${where}: ${points} points on the way booked in one message (one leg, one window)`);
         },

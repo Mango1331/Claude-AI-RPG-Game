@@ -6,7 +6,7 @@ import { startLine, canFight, protectedPair, renewedTerms, lineTarget, lineBand,
 // The only roll left in an attack is the damage variance. Every step is written into the encounter snapshot (the
 // FIXED+CURRENT snapshot that Testrun-v1 lost), so the next turn copies it instead of re-guessing.
 import { Dice } from './rng.js';
-import { tradeObject } from './v4/trade.js';
+import { tradeObject, heldAmmo } from './v4/trade.js';
 import { opensViolence } from './policy.js';
 import { actorTraits } from './v4/envelope.js';
 import { deriveCharacter, rawPower, rawPowerText, actionsOf } from './derived.js';
@@ -48,15 +48,17 @@ export function characterCombatant(state, id, content, side) {
             sapient: true,
             ...(passive ? { passive } : {}),
         },
-        current: { hp: s.hp, mp: s.mp, sta: s.sta, ammo: ammoOf(s, content), band: null, cover: 'none', effects: [], defeated: false, escaped: false, surrendered: false },
+        current: { hp: s.hp, mp: s.mp, sta: s.sta, ammo: ammoOf(state, id, content), band: null, cover: 'none', effects: [], defeated: false, escaped: false, surrendered: false },
     };
 }
 
-/** Carried ammunition (from the sheet's inventory): every archer, PC or NPC, shoots only what it carries. */
-function ammoOf(sheet, content) {
-    const out = {};
-    for (const [item, qty] of Object.entries(sheet.inventory || {})) if (content.items.get(item)?.slot === 'ammo') out[item] = qty;
-    return out;
+/**
+ * Carried ammunition: every archer, PC or NPC, shoots only what it carries. .281 Etappe 5 (Wirtschaftsreview B6,
+ * ENT-362): what its holder actually carries, the sheet's template units and the stacks of arrows it holds as objects
+ * (bought, given, picked up), from the one query (src/v4/trade.js heldAmmo); until .281 only the sheet counted.
+ */
+function ammoOf(state, id, content) {
+    return state ? heldAmmo(state, content, id) : {};
 }
 
 /**
@@ -1542,7 +1544,7 @@ export function runCombat(ctx, pcAction) {
         if (!r.phase_slot) noteUse(ctx,r);
     };
     // snapshots saved before carried ammunition was tracked per combatant: take it from the sheet once
-    for (const c of Object.values(enc.combatants)) if (c.model === 'character' && !c.current.ammo) c.current.ammo = ammoOf(ctx.state?.entities[c.id]?.sheet || {}, ctx.content);
+    for (const c of Object.values(enc.combatants)) if (c.model === 'character' && !c.current.ammo) c.current.ammo = ammoOf(ctx.state, c.id, ctx.content);
     let pcActed = false;
     // Opening Action (true Ambush) before Round 1
     if (enc.round === 0 && enc.ambush && !enc.opening) {

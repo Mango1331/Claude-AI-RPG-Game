@@ -171,7 +171,16 @@ const buy = (extra) => ({ seq: 1, type: 'buy', what: 'water flask', from: 'npc.v
 const accept = (extra) => ({ seq: 1, type: 'offer.accept', offer: 'offer.w', lines: ['l1'], qty: null, quote: 'deal', ...extra });
 
 test('purchase: the number he names is bought and paid, by buy and by offer.accept; his limit holds for that total', () => {
-    const s = vendor([{ what: 'water flask', qty: 1, price_cp: 3 }]);
+    // .281 Etappe 5 (Wirtschaftsreview B16; ENT-360): a stored lot is the confirmed supply, at the booking boundary for
+    // every path (until .281 only the HUD held it): three of a line "one flask, 3 cp" are not for sale. The number he
+    // names is bought and paid where the seller offers that many: here a lot of three, sold per piece (9 cp for 3)
+    const single = vendor([{ what: 'water flask', qty: 1, price_cp: 3 }]);
+    for (const cmd of [buy({ qty: 3 }), accept({ qty: 3 })]) {
+        const r = play(single, [cmd]);
+        assert.deepEqual([r.ctx.resolutions[0].status, coin(r.s), held(r.s)], ['refused', coin(single), []], `${cmd.type}: one on offer`);
+        assert.match(r.ctx.actions[0], /only 1 of water flask is on offer/);
+    }
+    const s = vendor([{ what: 'water flask', qty: 3, price_cp: 9 }]);
     for (const cmd of [buy({ qty: 3 }), accept({ qty: 3 })]) {
         const r = play(s, [cmd]);
         assert.equal(r.ctx.resolutions[0].status, 'resolved', cmd.type);
@@ -179,8 +188,10 @@ test('purchase: the number he names is bought and paid, by buy and by offer.acce
         assert.deepEqual(held(r.s), [['water flask', 3]], `${cmd.type}: three flasks`);
         assert.match(r.ctx.actions[0], /3 water flask for 9 cp/);
     }
-    const one = play(s, [accept()]);
-    assert.deepEqual([coin(s) - coin(one.s), held(one.s)], [3, [['water flask', 1]]], 'no number: the line as offered');
+    const one = play(single, [accept()]);
+    assert.deepEqual([coin(single) - coin(one.s), held(one.s)], [3, [['water flask', 1]]], 'no number: the line as offered');
+    const two = play(s, [accept({ qty: 2 })]);
+    assert.deepEqual([coin(s) - coin(two.s), held(two.s), two.s.offers['offer.w'].status], [6, [['water flask', 2]], 'open'], 'part of the lot: the rest stays on offer');
     const limit = play(s, [buy({ qty: 3, max_cp: 8 })]);
     assert.deepEqual([limit.ctx.resolutions[0].status, coin(limit.s)], ['refused', coin(s)], 'the limit is checked against what he would pay');
     assert.match(limit.ctx.actions[0], /costs 9 cp, more than the 8 cp/);
@@ -214,9 +225,15 @@ test('purchase: a purchase agreed in advance (a limit, no price yet) books the n
     const s = person(structuredClone(base), 'npc.vendor', 'water vendor');
     const ask = play(s, [buy({ qty: 3, max_cp: 10 })]);
     assert.equal(ask.ctx.resolutions[0].status, 'conditional');
-    // Build .142 (§3): the vendor's reply says the price it reports (this one once came without any reply text)
-    const offer = { seq: 1, type: 'offer', seller: 'npc.vendor', lines: [{ what: 'water flask', kind: 'goods', service: null, qty: 1, price_cp: 3, said: 'three copper a flask' }] };
-    const prose = '"Water flasks, three copper a flask," the vendor says.';
+    // Build .142 (§3): the vendor's reply says the price it reports (this one once came without any reply text).
+    // .281 Etappe 5 (B16; ENT-360): his consent in advance buys no more than the seller offers: a price for one flask
+    // is not a promise of three (refused at the booking boundary); the reply names the three flasks and their total
+    const one = applyWorld(ask.after(), content, { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [{ seq: 1, type: 'offer', seller: 'npc.vendor', lines: [{ what: 'water flask', kind: 'goods', service: null, qty: 1, price_cp: 3, said: 'three copper a flask' }] }] },
+        { msg: 9, prose: '"Water flasks, three copper a flask," the vendor says.' });
+    assert.deepEqual([coin(one.state), held(one.state)], [coin(s), []], 'one flask on offer, three wanted');
+    assert.ok(one.system.some((x) => /NOT BOUGHT — only 1 of water flask is on offer/.test(x)));
+    const offer = { seq: 1, type: 'offer', seller: 'npc.vendor', lines: [{ what: 'water flask', kind: 'goods', service: null, qty: 3, price_cp: 9, said: 'three flasks for nine copper' }] };
+    const prose = '"Water flasks, three flasks for nine copper," the vendor says.';
     const r = applyWorld(ask.after(), content, { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [offer] }, { msg: 9, prose });
     assert.deepEqual([coin(s) - coin(r.state), held(r.state)], [9, [['water flask', 3]]]);
     const dear = play(s, [buy({ qty: 3, max_cp: 8 })]);

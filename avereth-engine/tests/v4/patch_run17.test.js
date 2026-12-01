@@ -157,7 +157,9 @@ test('Run17 qualified lessons and separately priced stones remain valid without 
     const quoted = quote(s, [lesson, stone]);
     const o = quoted.events.find(e => e.t === 'offer.created').d.offer;
     assert.equal(o.lines.length, 2);
-    const r = run(quoted.state, [{ seq: 1, type: 'offer.accept', offer: o.id, lines: null, qty: null, quote: 'I buy the lesson and stone' }]);
+    // .281 Etappe 5 (Wirtschaftsreview B3; ENT-354, cmd-1.10): the two positions he takes, by their ids (an acceptance
+    // naming none of several positions is clarified, never a purchase of the whole list)
+    const r = run(quoted.state, [{ seq: 1, type: 'offer.accept', offer: o.id, lines: o.lines.map((l) => l.id), qty: null, quote: 'I buy the lesson and stone' }]);
     assert.deepEqual(money(r).map(e => e.d.delta), [-50]);
     assert.equal(r.events.filter(e => e.t === 'service.granted').length, 1);
     assert.equal(r.events.filter(e => e.t === 'object.created').length, 1);

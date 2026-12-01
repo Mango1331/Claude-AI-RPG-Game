@@ -254,7 +254,8 @@ export const DELTA_WRITES = {
     'object.move': { writes: ['objects','quests'], gates: { 'pc.inventory': ['envelope.give', 'player.take', 'player.give'], 'quest.delivery': 'player.give',party:'player.give' } },
     'object.mark': { writes: ['objects'] },
     // Offers may describe NPC employment (an offered private quest), or a purchase within his agreed limit.
-    offer: { writes: ['trade', 'quests'], gates: { 'pc.coin': 'player.buy', 'pc.inventory': 'player.buy' } },
+    // .281 Etappe 5 (ENT-355): bought from a companion, the companion's purse and sheet change with it (as a bid's buyer)
+    offer: { writes: ['trade', 'quests', 'entities'], gates: { 'pc.coin': 'player.buy', 'pc.inventory': 'player.buy' } },
     // 4.3.0-c.6.6.5: a buyer's price for his things; nothing changes hands until his own acceptance
     bid: { writes: ['trade', 'objects', 'entities'], gates: { party:'player.sell', 'pc.coin': 'player.sell', 'pc.inventory': 'player.sell' } },
     'coin.gift': { writes: ['trade', 'quests'], gates: { 'pc.coin': 'envelope.give' } },

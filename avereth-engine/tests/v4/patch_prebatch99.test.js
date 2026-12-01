@@ -46,6 +46,13 @@ const offerState = () => {
     const s = world(f.purchase).state;
     s.entities.pc.sheet.coin_cp = 50;
     s.offers['offer.t112.4'].status = 'open';
+    // .281 Etappe 5 (ENT-354/360): the fixture's reply bought l2 (room and supper), which is settled now while its other
+    // position stays open. The stock re-opened here is fresh, as the engine opens stock (offer.created): both positions
+    // open, nothing of them bought yet (until .281 the whole offer had closed, and this helper only re-opened it)
+    const o = s.offers['offer.t112.4'];
+    o.lines = [...o.lines, ...(o.settled || []).map(({ status, turn, ...l }) => l)].sort((a, b) => a.id.localeCompare(b.id));
+    delete o.settled;
+    for (const l of o.lines) delete l.sold;
     return s;
 };
 // Build .142 (§3.1, "Währungen keine freie Erbschaft"): "Supper's two more if you want it" names no coin in its own
@@ -193,9 +200,12 @@ test('99 re-opened canonical stock can be bought again with fresh consent', () =
     // that takes in a paid bed again is clarified (.185 E-3, src/v4/trade.js paidAgainWhy – .185 missed it here only
     // because it looked for an "accepted" offer, and this one is forced open). The re-purchases are checked a day later
     s.clock.minute += 1441;
+    const stock = structuredClone(s.offers[accept.offer]);
     let r = command(s, [accept]);
     assert.equal(events(r, 'transaction.completed').length, 1);
-    r.state.offers[accept.offer].status = 'open';
+    // .281 Etappe 5 (ENT-354/360): the lot bought is no longer on offer (its units are counted at the line); stock is
+    // re-opened as the engine opens it, with fresh lines (offer.created), not by flipping the old offer's status
+    r.state.offers[accept.offer] = { ...structuredClone(stock), status: 'open' };
     r.state.clock.minute += 1441;
     r = command(r.state, [accept]);
     assert.equal(events(r, 'transaction.completed').length, 1);

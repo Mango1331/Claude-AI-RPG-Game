@@ -39,7 +39,7 @@ import { syncEvents, levelSpan, livingOf } from './v4/living.js';
 import { attackTargetHere, tacticalHere, areaCaught, areaBand, approachedBy, sideOf, burstCaught, skillAreaTarget } from './v4/scene_handles.js';
 import { lootEvents, speciesName } from './v4/loot.js';
 import { groupJoiners } from './v4/group_combat.js';
-import { tradeObject } from './v4/trade.js';
+import { tradeObject, heldAmmo, ammoSpent } from './v4/trade.js';
 import { featureEvent } from './v4/features.js';
 
 const HOLD_RE = /\b(?:i\s+)?(?:wait|hold (?:my )?(?:position|ground|fire)|do nothing|pass (?:my )?turn|end (?:my )?turn|stay put)\b/i;
@@ -294,10 +294,11 @@ function worldUse(s, content, act, dice, emit) {
     const amount = skillCostAmount(content, skill, known.prof, passiveTotals(sheet, content).cost, true); // Patch 9B-2: his Passives too
     const res = skill.cost?.resource;
     if (amount && Number(sheet[res] || 0) < amount) return { kind: 'note', text: `Alaric lacks ${res.toUpperCase()} for ${skill.name} (${sheet[res] || 0} < ${amount}). Nothing was spent or rolled.`, notice: `${skill.name}: not enough ${res.toUpperCase()} (${sheet[res] || 0} < ${amount}; nothing spent, nothing rolled)` };
-    // arrows as in a fight (src/combat.js): only a bow shoots them, only what he carries
+    // arrows as in a fight (src/combat.js): only a bow shoots them, only what he carries (.281 Etappe 5, B6/ENT-362: the
+    // one query of the fight, his sheet's arrows and the arrows he holds as objects)
     const weapon = Object.values(sheet.equipment || {}).map((r) => (typeof r === 'string' ? content.items.get(r) : r)).find((it) => it && it.slot === 'weapon');
     const shoots = !!skill.ammo && weapon?.family === 'bow';
-    const arrows = shoots ? Number(sheet.inventory?.[skill.ammo.item] || 0) : 0;
+    const arrows = shoots ? heldAmmo(s, content, 'pc')[skill.ammo.item] || 0 : 0;
     if (shoots && arrows < skill.ammo.qty) return { kind: 'note', text: `Alaric has ${arrows} arrow(s); ${skill.name} needs ${skill.ammo.qty}. Nothing was spent or rolled.`, notice: `${skill.name}: not enough arrows (nothing spent, nothing rolled)` };
     // Patch 6: a skill on an obstacle or hazard of this place (src/v4/features.js) is the engine's check, not the story's
     // die: the skill's own stat against the feature's difficulty, fixed before; one already made harmless or destroyed
@@ -306,7 +307,7 @@ function worldUse(s, content, act, dice, emit) {
     if (f && ['disabled', 'destroyed'].includes(f.status)) return { kind: 'note', text: `${f.name} is ${f.status === 'destroyed' ? 'destroyed' : 'harmless'} already: ${skill.name} has nothing left to do there. Nothing was spent or rolled.`, notice: `${f.name}: already ${f.status === 'destroyed' ? 'destroyed' : 'made harmless'} (nothing spent, nothing rolled)` };
     const cost = amount ? { resource: res, amount, before: sheet[res], after: sheet[res] - amount } : null;
     if (cost) emit({ t: 'resource.changed', d: { id: 'pc', resource: res, value: cost.after, why: `${skill.name} on ${act.target_text}` } });
-    if (shoots) emit({ t: 'item.changed', d: { id: 'pc', item: skill.ammo.item, qty: -skill.ammo.qty, why: skill.name } });
+    if (shoots) ammoSpent(s, content, 'pc', skill.ammo.item, skill.ammo.qty, skill.name).forEach(emit);
     let feature = null;
     if (f) {
         const scaling = [...(skill.attack?.scaling || [])].sort((a, b) => (b.coef ?? 0) - (a.coef ?? 0));
@@ -893,7 +894,8 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
         for(const resource of ['hp','mp','sta']) if(c.current[resource]!==sheet[resource])
             emit({t:'resource.changed',d:{id:c.id,resource,value:c.current[resource],...fullMana(sheet,resource,c.current[resource],c.fixed.max_mp)}});
     }
-    for (const r of records) if (r.ammo && s.entities[r.actor]?.sheet) emit({ t: 'item.changed', d: { id: r.actor, item: r.ammo.item, qty: -r.ammo.used, why: r.skill_name } });
+    // .281 Etappe 5 (B6, ENT-362): each arrow shot is used up once, in the form its archer carries it (sheet or object)
+    for (const r of records) if (r.ammo && s.entities[r.actor]?.sheet) ammoSpent(s, content, r.actor, r.ammo.item, r.ammo.used, r.skill_name).forEach(emit);
     // deaths are world truth (hard facts) witnessed by everyone present who noticed the fight (not the unaware)
     for (const c of Object.values(enc.combatants)) {
         if (c.current.hp === 0 && s.entities[c.id].status !== 'dead') {

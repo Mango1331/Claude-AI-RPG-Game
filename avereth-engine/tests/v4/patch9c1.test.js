@@ -517,7 +517,9 @@ test('9C-1 review: two training lines bought together fund two goals with stable
             { id: 'l2', what: 'ward lesson', kind: 'service', service: 'training', qty: 1, price_cp: 7 },
         ] } } },
     ]);
-    await say(g, '*i buy both lessons from Mira*', { type: 'offer.accept', offer: 'offer.mira.lessons', lines: null, qty: null });
+    // .281 Etappe 5 (Wirtschaftsreview B3; ENT-354, cmd-1.10): both positions he takes are named by their ids; an
+    // acceptance that names none of several positions is a question, never a purchase of the whole list
+    await say(g, '*i buy both lessons from Mira*', { type: 'offer.accept', offer: 'offer.mira.lessons', lines: ['l1', 'l2'], qty: null });
     assert.equal(sheetOf(g).coin_cp, 38);
     assert.equal(lastUser(g).events.filter((e) => e.t === 'service.granted').length, 2);
     await reply(g);

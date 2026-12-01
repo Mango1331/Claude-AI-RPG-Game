@@ -55,7 +55,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerAvailability, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText } from './trade.js';
+import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText } from './trade.js';
 import { approachedBy, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, aheadReserved } from './pulse.js';
 import { bookStealth } from '../checks.js';
@@ -104,14 +104,23 @@ const who = (s, id) => (id === 'guild' ? 'the Guild' : id && typeof id === 'obje
 const presentNames = (s) => (s.scene.present || []).filter((id) => id !== 'pc' && s.entities[id])
     .map((id) => ({ id, names: [entityLabel(s, id), s.entities[id].name, s.entities[id].known_name].filter(Boolean) }));
 /**
- * Build .142 (§4.1): a limit or agreed price of his command as far as his own words carry it (price_evidence); a
- * number the model gives without those words is unproven: no limit, no consent in advance (null).
+ * Build .142 (§4.1): a limit or agreed price of his command as far as his own words carry it (price_evidence).
+ * .281 Etappe 5 (Wirtschaftsreview U4; ENT-361): three answers, never "no limit" for one he set: proven {cp} (his words
+ * carry exactly this number; words standing twice in his message are read where his command's own quote holds them),
+ * none {none} (the command sets no such number) or unproven {unproven} (it sets one his words do not carry, or not
+ * unambiguously). An unproven limit gives no consent in advance: the caller asks him and books nothing.
  */
 function provenNumber(c, field, content, ctx, units = 1, goods = []) {
-    if (!Number.isInteger(c[field]) || !c.price_evidence) return null;
-    const r = playerPrice(env(ctx).text || c.quote || '', c.price_evidence, { content, units, goods: [c.what, ...goods].filter(Boolean) });
-    return r.state === 'verified' && r.cp === c[field] ? c[field] : null;
+    if (!Number.isInteger(c[field])) return { none: true };
+    if (!c.price_evidence) return { unproven: true };
+    const r = playerPrice(env(ctx).text || c.quote || '', c.price_evidence, { content, units, goods: [c.what, ...goods].filter(Boolean), anchor: c.quote });
+    return r.state === 'verified' && r.cp === c[field] ? { cp: c[field] } : { unproven: true };
 }
+/**
+ * .281 (U4): what an unproven limit tells him and the story: nothing is agreed in advance and nothing is booked (the
+ * step waits, as a want with no price did before); he names his limit again or accepts a named price.
+ */
+const limitAsk = (verb, what, n) => ({ status: 'pending', reason: 'limit not proven', line: `NOT AGREED IN ADVANCE — ${what}: the limit of ${n} cp is not carried by his own words in this message (or not unambiguously), so he has agreed to no price yet. Nothing changes hands; he may name his limit or accept a named price. ${verb}` });
 /**
  * Build .144 (S2, plan §7.3): a limit or agreed price his words give per unit for several units is no total. The booking
  * stops and the engine asks for his total limit or his acceptance of the stored offer – never null-and-buy, never a
@@ -119,8 +128,41 @@ function provenNumber(c, field, content, ctx, units = 1, goods = []) {
  */
 function unitOnly(c, field, content, ctx, units = 1, goods = []) {
     if (!Number.isInteger(c[field]) || !c.price_evidence) return false;
-    const r = playerPrice(env(ctx).text || c.quote || '', c.price_evidence, { content, units, goods: [c.what, ...goods].filter(Boolean) });
+    const r = playerPrice(env(ctx).text || c.quote || '', c.price_evidence, { content, units, goods: [c.what, ...goods].filter(Boolean), anchor: c.quote });
     return r.reason === 'total_required' || r.reason === 'unit_price_as_total';
+}
+// his words for all of a buyer's lot ("all", "the lot", "them"), read only when he names no number
+const WHOLE_LOT = /\b(?:all|every\w*|the lot|the whole|them)\b/i;
+/**
+ * .281 Etappe 5 (Wirtschaftsreview S4, B4; ENT-354, ENT-360): the one assignment of a trade step to an open offer, read
+ * by its handler and by the grouping of the message's trade steps (commandSequence), so both decide alike.
+ *  - buy: the one open offer here (a seller's, or the Guild's stock of manuals) whose positions name exactly his want
+ *    (purchaseLines); several such offers are a question.
+ *  - sell: the one open bid of a present buyer for this thing. He sells the whole lot when the sell steps of his message
+ *    cover it, or when his words say all of it and he names no number (a number he names goes first: "two of them" is
+ *    two); else exactly a line the buyer priced, in its units. Anything else is no sale under the bid.
+ * @returns {{offer: object, lines: string[]|null} | {several: true} | null}
+ */
+function tradeTarget(s, content, c, ordered = []) {
+    if (c.type === 'buy') {
+        // here and now (offerLocationWhy); an offer whose price does not bind yet is still the one he means, and its
+        // acceptance says why it cannot be bought (until .281 only the grouping found it, the handler did not)
+        const matches = Object.values(s.offers).filter((o) => o.status === 'open' && !o.bid && !offerLocationWhy(s, o)
+            && (!o.canon || o.stock === 'manuals') && (!c.from || o.seller === c.from))
+            .map((o) => ({ offer: o, lines: purchaseLines(c.what, o.lines).map((l) => l.id) })).filter((x) => x.lines.length);
+        return matches.length > 1 ? { several: true } : matches[0] || null;
+    }
+    if (c.type !== 'sell' || c.inquiry) return null;
+    const o = objectOf(s, content, c.object);
+    if (!o) return null;
+    const bids = Object.values(s.offers).filter((x) => x.status === 'open' && x.bid && present(s, x.seller) && (!c.to || x.seller === c.to) && x.lines.some((l) => l.object === o.id));
+    if (bids.length !== 1) return null;
+    const bid = bids[0], line = bid.lines.find((l) => l.object === o.id);
+    const sells = ordered.filter((x) => x.type === 'sell');
+    const covered = bid.lines.every((l) => sells.some((x) => x.object === l.object && (!x.qty || x.qty === l.qty)));
+    if (covered || (!c.qty && WHOLE_LOT.test(c.quote || ''))) return { offer: bid, lines: null };
+    if (Number.isInteger(line.price_cp) && (!c.qty || c.qty === line.qty)) return { offer: bid, lines: [line.id] };
+    return null;
 }
 const unitAsk = (verb, what, quote) => ({ status: 'clarify', reason: 'limit per unit', line: `NOT ${verb} — "${String(quote).slice(0, 60)}" is a price per unit, not his total for ${what}: name the total limit, or accept the other side's offer once it names its total. Nothing changed hands.` });
 /**
@@ -449,7 +491,8 @@ function acceptBid(s, content, c, ctx, emit, o) {
         return { status: 'refused', reason: sale.stale ? 'no longer held' : 'part of a lot', line: `NOT SOLD — ${sale.error}. Nothing changes hands; the buyer may name a new price.` };
     }
     const what = bidText(sale.lines);
-    const booked = bookSale(s, emit, { offer: o, items: sale.lines.map((l) => ({ ref: l.object, units: l.qty, splitId: `${l.object}_t${s.turn}` })), buyer: o.seller, cp: sale.cp, what });
+    const booked = bookSale(s, emit, { offer: o, items: sale.lines.map((l) => ({ ref: l.object, units: l.qty, splitId: `${l.object}_t${s.turn}` })), buyer: o.seller, cp: sale.cp, what,
+        floor: Number.isInteger(c.min_cp) ? c.min_cp : null });
     if (booked.error) return { status: 'refused', reason: booked.error, line: `NOT SOLD — ${booked.error}.` };
     ctx.soldInBid = new Set([...(ctx.soldInBid || []), ...sale.lines.map((l) => l.object)]);
     // the buyer paid him exactly the price: coin from her in the reply is this coin, never a gift (world.js coin.gift)
@@ -665,6 +708,103 @@ function deskStep(s, c, ctx, envx, q, kind) {
     if (!envx?.c || rulesetOf(s) < 2 || q?.kind !== 'guild_contract') return;
     ctx.desk[String(c.seq)] = { quest: q.id, kind };
     ctx.expectedKeys[String(c.seq)] = 'desk';
+}
+
+/**
+ * .281 Etappe 5 (Wirtschaftsreview B1, S2; ENT-358): what using one thing he holds does and uses up, in one place for
+ * both ways a USE reaches it: the planned USE of a thing he holds (HANDLERS.use) and the USE of what his own TAKE of
+ * the same message got him, once the reply has him take it (src/v4/world.js, condition 'taken'; until .281 that path
+ * only used the thing up: the potion was gone and healed nothing). Effect and consumption are booked together or not
+ * at all: a restorative restores what its own profile says (never in a fight, never one that would do nothing), a tool
+ * or a piece of gear stays his, a consumable or food is used up by the units he uses (at least one, at most what the
+ * object holds). A Return Stone and a Skill Stone keep their own authority: in his message the Return Stone moves him
+ * before the story is told and the stone's teaching is finalized with his turn (src/v4/runtime.js withGrowth). After a
+ * reply (`after`) neither can happen any more, so there they stay his, whole and unused, for a message of his own.
+ * @param {object} o the object he holds (an object of the world, or a sheet template as tradeObject builds it)
+ * @returns {{status: string, reason?: string, line: string}}
+ */
+export function useItem(s, content, o, { qty = null, seq = null, ctx = null, emit, c = false, after = false } = {}) {
+    const units = Number.isSafeInteger(qty) && qty >= 1 ? qty : 1;
+    const later = 'it stays his, whole and unused: he can use it in a message of his own';
+    // ENT-358: never a free action of a fight the reply brought (there it is his action on his Turn)
+    if (after && (s.encounter || (s.pending_combat || []).length)) return { status: 'refused', reason: 'in a fight', line: `NOT USED — ${o.name}: the reply brought a fight, where using a thing is his own action on his Turn, never a free one; ${later}.` };
+    // Patch 8: a Return Stone carries him to the gate of the Dungeon he is in, used up in the same step
+    const back = c ? returnStone(s, content, o) : null;
+    if (back && after) return { status: 'refused', reason: 'return stone after the reply', line: `NOT USED — ${o.name}: a Return Stone moves him before the story tells it, and only him; after the reply it cannot; ${later}.` };
+    if (back?.refuse) return { status: 'refused', reason: back.refuse, line: `CANNOT USE — ${o.name}: ${back.refuse}; it stays his, unused.` };
+    if (back) {
+        // .281 (ENT-345, R7): it carries only him; who was with him stays in the room (the option said so before)
+        const room = placeName(s, back.from);
+        const behind = back.behind.map((id) => who(s, id));
+        back.events.forEach(emit);
+        return { status: 'resolved', line: `USES — ${o.name}: crushed in his hand, it carries him out to the gate of ${placeName(s, back.to)}; the stone is spent. He stands at the gate now (the engine moved him).${behind.length ? ` It carries only its holder: ${behind.join(', ')} ${behind.length > 1 ? 'stay' : 'stays'} behind in ${room}, as they are (his companions stay his companions there); nobody goes with him.` : ''}` };
+    }
+    // Patch 9C-2b: a Skill Stone he activates (ruleset 2, the planner path): checked here, booked by the shared
+    // finalization after the turn (src/v4/growth.js finalizeGrowth) together with the one unit it spends; one that
+    // fails there books nothing and stays his
+    const stone = c ? stoneActivation(s, content, o) : null;
+    if (stone && after) return { status: 'refused', reason: 'stone after the reply', line: `NOT USED — ${o.name}: what a Skill Stone teaches the engine books with his own turn, not after a reply; ${later}. He learns nothing from it yet.` };
+    if (stone?.refuse) return { status: 'refused', reason: 'stone', line: `CANNOT USE — ${o.name}: ${stone.refuse}; it stays his, whole and unused, and he learns nothing from it.` };
+    if (stone) {
+        const key = `stone:${o.id}:t${s.turn}`;
+        if ((ctx.booked.activations || []).some((a) => a.object === o.id)) return { status: 'refused', reason: 'stone', line: `CANNOT USE — ${o.name} is activated once in this message already.` };
+        ctx.booked.activations = [...(ctx.booked.activations || []), { key, object: o.id, seq }];
+        return { status: 'resolved', line: `ACTIVATES — ${o.name} (it holds ${stone.target.aspects.length ? `${stone.target.aspects.join('/')} ` : ''}${stone.target.fn}): he wakes the stone and takes in what it holds. The engine books what he learns from it below (NEW SKILL), and the stone is spent then; if no NEW SKILL is named, the stone stays whole and he learns nothing.` };
+    }
+    // Review of 9C-2b (R1): a thing called a Skill Stone whose teaching was never established is no source: refused,
+    // never told as a tool that does something
+    const called = c && rulesetOf(s) >= 2 && profileOf(content, o)?.kind !== 'skill_source' ? namedSource(content, o) : null;
+    if (called === 'stone') return { status: 'refused', reason: 'stone', line: `CANNOT USE — ${o.name}: what it holds was never established, so it teaches nothing; it stays his, whole and unused, and he learns nothing from it.` };
+    // Patch 9C-2c: a Passive Stone's power only the engine establishes; one the story or a trader called so gives nothing
+    if (called === 'passive_stone') return { status: 'refused', reason: 'passive stone', line: `CANNOT USE — ${o.name}: no power of it was ever established by the engine, so it awakens nothing; it stays his, whole and unused, and nothing about him changes. Tell no new Passive or power.` };
+    // Patch 9C-2b: reading a manual teaches nothing by itself; studying it for a time is (activity study)
+    const manual = called === 'manual' || (c && rulesetOf(s) >= 2 && profileOf(content, o)?.kind === 'skill_source' && profileOf(content, o).source === 'manual');
+    if (manual) return { status: 'resolved', line: `READS — ${o.name}: he looks it over; it stays his. Reading teaches him nothing by itself: no Skill and no Learning Progress unless he studies it for a time (the engine books study).` };
+    // Hotfix c.6.6.18: an attack item (the scorchburst scroll) is resolved as an attack (src/v4/planner.js itemAttack),
+    // never used up here with its effect left to the story; where no attack is made of it, it stays his
+    if (itemEffectOf(content, o)?.attack) return { status: 'refused', reason: 'an attack item', line: `CANNOT USE — ${o.name} is an attack: thrown at a foe, the engine resolves it in a fight; nothing was used up, it stays his, nothing burns and nothing is struck.` };
+    // Patch 7.2: a restorative (a healing potion, a mana potion, a stamina tonic) restores what its own profile says,
+    // never more than his maximum and never what the story claims; outside a fight here, in one it is his main action
+    // on his Turn (src/combat.js itemAction). One that would do nothing is refused and stays his
+    const rp = restoreOf(content, o);
+    if (rp) {
+        if (s.encounter || (s.pending_combat || []).length) return { status: 'refused', reason: 'in a fight', line: `CANNOT USE — in a fight ${o.name} is his main action on his Turn; nothing was drunk or used up.` };
+        const sheet = s.entities.pc.sheet;
+        const dv = deriveCharacter(sheet, content);
+        const max = { hp: dv.maxHp, mp: dv.maxMp, sta: dv.maxSta };
+        const current = { hp: sheet.hp, mp: sheet.mp, sta: sheet.sta };
+        const n = Math.min(units, o.qty ?? 1);
+        const done = [];
+        for (let i = 0; i < n; i++) {
+            const x = restoreEffect(content, rp, { level: sheet.level, current, max });
+            if (x.refused) { if (!done.length) return { status: 'refused', reason: 'no effect', line: `CANNOT USE — ${x.refused}; nothing was drunk or used up, it stays his.` }; break; }
+            current[x.resource] = x.after;
+            done.push(x);
+        }
+        const R = rp.resource.toUpperCase();
+        emit({ t: 'resource.changed', d: { id: 'pc', resource: rp.resource, value: current[rp.resource], ...fullMana(sheet,rp.resource,current[rp.resource],max.mp), why: `${o.name} (${done.length > 1 ? `${done.length} × ` : ''}${rp.amount} ${R})` } });
+        const left = (o.qty ?? 1) - done.length;
+        if (o.template) emit({ t: 'item.changed', d: { id: 'pc', item: o.template, qty: -done.length, why: 'used' } });
+        else emit({ t: 'object.consumed', d: { id: o.id, by: 'pc', ...(left > 0 ? { qty: done.length } : {}) } });
+        const gained = done.reduce((a, x) => a + x.amount, 0);
+        const lost = done.length * rp.amount - gained;
+        return { status: 'resolved', line: `USES — ${o.name}${done.length > 1 ? ` (${done.length})` : ''}: ${R} ${done[0].before} → ${current[rp.resource]} (+${gained}${lost ? `; ${lost} beyond his maximum of ${max[rp.resource]} is lost` : ''}); ${left > 0 ? `${left} left` : 'it is used up'}. The engine booked it; no other effect.` };
+    }
+    const use = useOf(content, o);
+    // a tool, gear or a document is used, not used up (live 18.10.2026: the flint and steel). 4.3.0-c.6.6.48 (live
+    // 23.10.2026: the unprofiled "Lesser Spark Stone" used three times, each told as a power waking in him): what it
+    // achieves is the story's, in the world; a Skill, Learning Progress or a new ability only the engine books
+    const growth = c && rulesetOf(s) >= 2 ? ' Using it gives him no Skill, no Learning Progress and no new ability or power: the engine books those, and it booked none here.' : '';
+    if (use === 'tool' || use === 'equipment') return { status: 'resolved', line: `USES — ${o.name} (a tool: it stays with him, not used up; the story tells what it achieves).${growth}` };
+    const n = Math.min(units, o.qty ?? 1);
+    const left = (o.qty ?? 1) - n;
+    if (o.template) emit({ t: 'item.changed', d: { id: 'pc', item: o.template, qty: -n, why: 'used' } });
+    else emit({ t: 'object.consumed', d: { id: o.id, by: 'pc', ...(left > 0 ? { qty: n } : {}) } });
+    if (use === 'food') {
+        const off = spoiled(s, o) ? ' It has spoiled (kept too long): he eats it anyway, as he chose; the story tells how it sits.' : '';
+        return { status: 'resolved', line: `EATS — ${unitsOf(n, o.unit || 'portion')} of ${o.name}; ${left > 0 ? `${unitsOf(left, o.unit || 'portion')} left, still his` : 'none left'}.${off} No other meal is eaten or used up.` };
+    }
+    return { status: 'resolved', line: `USES — ${o.name}${n > 1 ? ` (${n})` : ''}; ${left > 0 ? `used up: ${n}, ${left} left` : 'it is used up'}.` };
 }
 
 const HANDLERS = {
@@ -1256,6 +1396,9 @@ const HANDLERS = {
         if (c.object && typeof c.object === 'object') {
             ctx.auth.take.push(c.seq);
             ctx.auth.takeNames = { ...(ctx.auth.takeNames || {}), [String(c.seq)]: String(c.object.new).slice(0, 80) };
+            // .281 Etappe 5 (B15, ENT-358): the units this step takes go with it (the world applier's fallback object of a
+            // bare confirmation is that many, never one of "three horseshoe nails"); a record without them is one
+            if (Number.isSafeInteger(c.qty) && c.qty > 1) ctx.auth.takeQty = { ...(ctx.auth.takeQty || {}), [String(c.seq)]: c.qty };
             ctx.expectedKeys[String(c.seq)] = 'take';
             // loose coin is his purse's number, never an item: what the engine booked already (a Guild payout) is his,
             // coin the story newly lets him take (loot, a found purse's contents) the extractor books as coin
@@ -1279,8 +1422,16 @@ const HANDLERS = {
             ctx.conditionals.push({seq:c.seq,kind:'receive',object:o.id,from:keeper,qty:c.qty ?? o.qty ?? 1});
             return { status: 'pending', reason: 'awaiting handover', line: `REQUESTS — ${who(s, keeper)} holds ${o.name} (${o.id}). They may hand it to Alaric as a gift or loan, or retain it. Continue their actual offer and his response. It changes hands only if they complete the handover.` };
         }
-        if (keeper) return { status: 'refused', reason: 'someone holds it', line: `CANNOT TAKE — ${who(s, keeper)} holds ${o.name}; ${who(s, keeper)} would have to give it.` };
-        const access = groundAccess(s, o);
+        // .281 Etappe 5 (Wirtschaftsreview B8, ENT-363): a dead holder holds nothing back. What a body lying here still
+        // has is within his reach like a thing on the ground of this place (a shut container, a ware on sale and the
+        // units as there): the same object, moved once, its quest binding with it; the engine's loot of the body is no
+        // part of it and is not credited again. A body elsewhere is out of reach; the living keep what they hold
+        const dead = keeper && envx?.c && s.entities[keeper]?.status === 'dead';
+        const body = dead && s.scene.present.includes(keeper);
+        if (dead && !body) return { status: 'refused', reason: 'it is not here', line: `CANNOT TAKE — ${o.name} is with ${who(s, keeper)}'s body, which is not here.` };
+        if (keeper && !body) return { status: 'refused', reason: 'someone holds it', line: `CANNOT TAKE — ${who(s, keeper)} holds ${o.name}; ${who(s, keeper)} would have to give it.` };
+        const box = body && o.in ? s.features?.[o.in] : null;
+        const access = body ? (box?.status === 'active' && box.kind === 'obstacle' ? { ok: false, shut: box } : { ok: true }) : groundAccess(s, o);
         if (!access.ok && !access.shut) return { status: 'refused', reason: 'it is not here', line: `CANNOT TAKE — ${o.name} is not here.` };
         // Patch 7: a thing in a container that is still shut (the locked chest): opened first, by his attempt
         const shut = access.shut;
@@ -1300,7 +1451,7 @@ const HANDLERS = {
         const part = c.qty && c.qty < (o.qty ?? 1) ? c.qty : null;
         if (s.places[s.scene.at]?.camp_stock?.includes(o.id)) (ctx.booked.campTakes ||= []).push({at:s.scene.at, id:o.id});
         emit({ t: 'object.moved', d: { id: o.id, to: { entity: 'pc' }, ...(part ? { qty: part, split: freeObjectId(s, `${o.id}_${s.turn}`) } : {}) } });
-        return { status: 'resolved', line: `TAKES — ${o.name}${(part || o.qty) && (o.stack || (o.qty ?? 1) > 1 || o.unit) ? ` (${part || o.qty}${o.unit ? ` ${o.unit}` : ''})` : ''} along.` };
+        return { status: 'resolved', line: `TAKES — ${o.name}${(part || o.qty) && (o.stack || (o.qty ?? 1) > 1 || o.unit) ? ` (${part || o.qty}${o.unit ? ` ${o.unit}` : ''})` : ''}${body ? ` from ${who(s, keeper)}'s body` : ' along'}.` };
     },
     drop(s, content, c, ctx, emit, envx) {
         // Patch 3 (live 18.10.2026: "he leaves the staff with them" while the staff stayed equipped): gear he wears or
@@ -1358,10 +1509,20 @@ const HANDLERS = {
         // Patch 3: a thing he takes in this very message ("cut some meat out ... cook it and eat it") is used once the
         // story has him take it (the world applier books it then); never before it is his
         if (c.object && typeof c.object === 'object' && typeof c.object.new === 'string') {
-            const take = Object.entries(ctx.auth.takeNames || {}).find(([seq, name]) => Number(seq) < (c.seq ?? 0) && sameWant(c.object.new, name));
+            // .281 Etappe 5 (B1, ENT-358): bound to exactly one earlier TAKE step of this message (its own goods where
+            // the words fit several); the world applier then uses what that very step got him, never a namesake
+            const earlier = Object.entries(ctx.auth.takeNames || {}).filter(([seq]) => Number(seq) < (c.seq ?? 0));
+            const near = earlier.filter(([, name]) => sameWant(c.object.new, name));
+            const exact = near.filter(([, name]) => sameGoods(c.object.new, name));
+            const steps = exact.length ? exact : near;
+            if (steps.length > 1) return { status: 'clarify', reason: 'which taken thing?', line: `CANNOT USE — ${String(c.object.new).slice(0, 60)} fits more than one thing he takes in this message (steps ${steps.map(([seq]) => seq).join(', ')}); name which. Nothing is used.` };
+            const take = steps[0];
             if (!take) return { status: 'refused', reason: 'he does not hold it', line: `CANNOT USE — he does not hold ${String(c.object.new).slice(0, 60)}.` };
             ctx.conditionals.push({ seq: c.seq, kind: 'use', name: take[1], take: Number(take[0]), qty: c.qty ?? null, condition: 'taken' });
-            return { status: 'conditional', condition: 'taken', line: `USES, once he has it — ${take[1]}${c.qty ? ` (${c.qty})` : ''}: only what the story lets him take (step ${take[0]}); if he gets none, he uses none.` };
+            // the stones' own authority (useItem): what the words of the content call a Skill or Passive Stone is said
+            // to stay whole now, so the story tells no learning the engine cannot book after the reply
+            const stone = envx?.c && ['stone', 'passive_stone'].includes(namedSource(content, { name: take[1] })) ? ' A stone that teaches is not woken in this message: it stays whole, and he wakes it in a message of his own once he holds it.' : '';
+            return { status: 'conditional', condition: 'taken', line: `USES, once he has it — ${take[1]}${c.qty ? ` (${c.qty})` : ''}: only what the story lets him take (step ${take[0]}); if he gets none, he uses none.${stone}` };
         }
         // gear he wears or wields is used, never used up (a staff, a cloak)
         const tpl = typeof c.object === 'string' && c.object.startsWith('item.') ? c.object.slice(5) : null;
@@ -1370,81 +1531,7 @@ const HANDLERS = {
         }
         const o = objectOf(s, content, c.object);
         if (!o || o.holder?.entity !== 'pc') return { status: 'refused', reason: 'he does not hold it', line: `CANNOT USE — he does not hold ${o ? o.name : 'that'}.` };
-        // Patch 8: a Return Stone carries him to the gate of the Dungeon he is in, used up in the same step
-        const back = envx?.c ? returnStone(s, content, o) : null;
-        if (back?.refuse) return { status: 'refused', reason: back.refuse, line: `CANNOT USE — ${o.name}: ${back.refuse}; it stays his, unused.` };
-        if (back) {
-            // .281 (ENT-345, R7): it carries only him; who was with him stays in the room (the option said so before)
-            const room = placeName(s, back.from);
-            const behind = back.behind.map((id) => who(s, id));
-            back.events.forEach(emit);
-            return { status: 'resolved', line: `USES — ${o.name}: crushed in his hand, it carries him out to the gate of ${placeName(s, back.to)}; the stone is spent. He stands at the gate now (the engine moved him).${behind.length ? ` It carries only its holder: ${behind.join(', ')} ${behind.length > 1 ? 'stay' : 'stays'} behind in ${room}, as they are (his companions stay his companions there); nobody goes with him.` : ''}` };
-        }
-        // Patch 9C-2b: a Skill Stone he activates (ruleset 2, the planner path): checked here, booked by the shared
-        // finalization after the turn (src/v4/growth.js finalizeGrowth) together with the one unit it spends; one that
-        // fails there books nothing and stays his
-        const stone = envx?.c ? stoneActivation(s, content, o) : null;
-        if (stone?.refuse) return { status: 'refused', reason: 'stone', line: `CANNOT USE — ${o.name}: ${stone.refuse}; it stays his, whole and unused, and he learns nothing from it.` };
-        if (stone) {
-            const key = `stone:${o.id}:t${s.turn}`;
-            if ((ctx.booked.activations || []).some((a) => a.object === o.id)) return { status: 'refused', reason: 'stone', line: `CANNOT USE — ${o.name} is activated once in this message already.` };
-            ctx.booked.activations = [...(ctx.booked.activations || []), { key, object: o.id, seq: c.seq }];
-            return { status: 'resolved', line: `ACTIVATES — ${o.name} (it holds ${stone.target.aspects.length ? `${stone.target.aspects.join('/')} ` : ''}${stone.target.fn}): he wakes the stone and takes in what it holds. The engine books what he learns from it below (NEW SKILL), and the stone is spent then; if no NEW SKILL is named, the stone stays whole and he learns nothing.` };
-        }
-        // Review of 9C-2b (R1): a thing called a Skill Stone whose teaching was never established is no source: refused,
-        // never told as a tool that does something
-        const called = envx?.c && rulesetOf(s) >= 2 && profileOf(content, o)?.kind !== 'skill_source' ? namedSource(content, o) : null;
-        if (called === 'stone') return { status: 'refused', reason: 'stone', line: `CANNOT USE — ${o.name}: what it holds was never established, so it teaches nothing; it stays his, whole and unused, and he learns nothing from it.` };
-        // Patch 9C-2c: a Passive Stone's power only the engine establishes; one the story or a trader called so gives nothing
-        if (called === 'passive_stone') return { status: 'refused', reason: 'passive stone', line: `CANNOT USE — ${o.name}: no power of it was ever established by the engine, so it awakens nothing; it stays his, whole and unused, and nothing about him changes. Tell no new Passive or power.` };
-        // Patch 9C-2b: reading a manual teaches nothing by itself; studying it for a time is (activity study)
-        const manual = called === 'manual' || (envx?.c && rulesetOf(s) >= 2 && profileOf(content, o)?.kind === 'skill_source' && profileOf(content, o).source === 'manual');
-        if (manual) return { status: 'resolved', line: `READS — ${o.name}: he looks it over; it stays his. Reading teaches him nothing by itself: no Skill and no Learning Progress unless he studies it for a time (the engine books study).` };
-        // Hotfix c.6.6.18: an attack item (the scorchburst scroll) is resolved as an attack (src/v4/planner.js itemAttack),
-        // never used up here with its effect left to the story; where no attack is made of it, it stays his
-        if (itemEffectOf(content, o)?.attack) return { status: 'refused', reason: 'an attack item', line: `CANNOT USE — ${o.name} is an attack: thrown at a foe, the engine resolves it in a fight; nothing was used up, it stays his, nothing burns and nothing is struck.` };
-        // Patch 7.2: a restorative (a healing potion, a mana potion, a stamina tonic) restores what its own profile says,
-        // never more than his maximum and never what the story claims; outside a fight here, in one it is his main action
-        // on his Turn (src/combat.js itemAction). One that would do nothing is refused and stays his
-        const rp = restoreOf(content, o);
-        if (rp) {
-            if (s.encounter || (s.pending_combat || []).length) return { status: 'refused', reason: 'in a fight', line: `CANNOT USE — in a fight ${o.name} is his main action on his Turn; nothing was drunk or used up.` };
-            const sheet = s.entities.pc.sheet;
-            const dv = deriveCharacter(sheet, content);
-            const max = { hp: dv.maxHp, mp: dv.maxMp, sta: dv.maxSta };
-            const current = { hp: sheet.hp, mp: sheet.mp, sta: sheet.sta };
-            const n = Math.min(c.qty || 1, o.qty ?? 1);
-            const done = [];
-            for (let i = 0; i < n; i++) {
-                const x = restoreEffect(content, rp, { level: sheet.level, current, max });
-                if (x.refused) { if (!done.length) return { status: 'refused', reason: 'no effect', line: `CANNOT USE — ${x.refused}; nothing was drunk or used up, it stays his.` }; break; }
-                current[x.resource] = x.after;
-                done.push(x);
-            }
-            const R = rp.resource.toUpperCase();
-            emit({ t: 'resource.changed', d: { id: 'pc', resource: rp.resource, value: current[rp.resource], ...fullMana(sheet,rp.resource,current[rp.resource],max.mp), why: `${o.name} (${done.length > 1 ? `${done.length} × ` : ''}${rp.amount} ${R})` } });
-            const left = (o.qty ?? 1) - done.length;
-            if (o.template) emit({ t: 'item.changed', d: { id: 'pc', item: o.template, qty: -done.length, why: 'used' } });
-            else emit({ t: 'object.consumed', d: { id: o.id, by: 'pc', ...(left > 0 ? { qty: done.length } : {}) } });
-            const gained = done.reduce((a, x) => a + x.amount, 0);
-            const lost = done.length * rp.amount - gained;
-            return { status: 'resolved', line: `USES — ${o.name}${done.length > 1 ? ` (${done.length})` : ''}: ${R} ${done[0].before} → ${current[rp.resource]} (+${gained}${lost ? `; ${lost} beyond his maximum of ${max[rp.resource]} is lost` : ''}); ${left > 0 ? `${left} left` : 'it is used up'}. The engine booked it; no other effect.` };
-        }
-        const use = useOf(content, o);
-        // a tool, gear or a document is used, not used up (live 18.10.2026: the flint and steel). 4.3.0-c.6.6.48 (live
-        // 23.10.2026: the unprofiled "Lesser Spark Stone" used three times, each told as a power waking in him): what it
-        // achieves is the story's, in the world; a Skill, Learning Progress or a new ability only the engine books
-        const growth = envx?.c && rulesetOf(s) >= 2 ? ' Using it gives him no Skill, no Learning Progress and no new ability or power: the engine books those, and it booked none here.' : '';
-        if (use === 'tool' || use === 'equipment') return { status: 'resolved', line: `USES — ${o.name} (a tool: it stays with him, not used up; the story tells what it achieves).${growth}` };
-        const qty = Math.min(c.qty || 1, o.qty ?? 1);
-        const left = (o.qty ?? 1) - qty;
-        if (o.template) emit({ t: 'item.changed', d: { id: 'pc', item: o.template, qty: -qty, why: 'used' } });
-        else emit({ t: 'object.consumed', d: { id: o.id, by: 'pc', ...(left > 0 ? { qty } : {}) } });
-        if (use === 'food') {
-            const off = spoiled(s, o) ? ' It has spoiled (kept too long): he eats it anyway, as he chose; the story tells how it sits.' : '';
-            return { status: 'resolved', line: `EATS — ${unitsOf(qty, o.unit || 'portion')} of ${o.name}; ${left > 0 ? `${unitsOf(left, o.unit || 'portion')} left, still his` : 'none left'}.${off} No other meal is eaten or used up.` };
-        }
-        return { status: 'resolved', line: `USES — ${o.name}${qty > 1 ? ` (${qty})` : ''}; ${left > 0 ? `used up: ${qty}, ${left} left` : 'it is used up'}.` };
+        return useItem(s, content, o, { qty: c.qty, seq: c.seq, ctx, emit, c: !!envx?.c });
     },
     pay(s, content, c, ctx, emit) {
         // Build .142 (finance consolidation §5): what his words prove of this payment – the coin of the act, its amount,
@@ -1534,19 +1621,22 @@ const HANDLERS = {
     },
     buy(s, content, c, ctx, emit) {
         if (ctx.auth.c && unitOnly(c, 'max_cp', content, ctx, c.qty || 1)) return unitAsk('BOUGHT', c.qty > 1 ? `${c.qty} ${c.what}` : c.what, c.price_evidence.quote);
-        const offers = Object.values(s.offers).filter((o) => o.status === 'open' && !o.bid
-            && !offerAvailability(s, o) && (!o.canon || o.stock === 'manuals') && (!c.from || o.seller === c.from));
-        const matches = offers.map((o) => ({ o, lines: purchaseLines(c.what, o.lines) })).filter((x) => x.lines.length);
-        if (matches.length > 1) return { status: 'clarify', reason: 'which offer?', line: 'CLARIFY — several sellers or offers match; select the seller and offer before buying.' };
-        const match = matches[0];
+        // .281 Etappe 5 (S4): the one assignment of a purchase to an open offer (tradeTarget), as the grouping reads it
+        const match = tradeTarget(s, content, c);
+        if (match?.several) return { status: 'clarify', reason: 'which offer?', line: 'CLARIFY — several sellers or offers match; select the seller and offer before buying.' };
         // an offer lists it: buying is accepting that line, in the number he names and within the limit he set
-        if (match) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: match.o.id, lines: match.lines.map((l) => l.id), qty: c.qty ?? null }, ctx, emit);
-        // Build .142 (§4.1, §6.3): his limit authorises a purchase in advance only as far as his own words carry it
-        const max = provenNumber(c, 'max_cp', content, ctx, c.qty || 1);
-        const limit = max !== null;
-        emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'purchase', what: c.what, seller: c.from || null, at: s.scene.at, turn: s.turn, max_cp: limit ? max : null, any_price: !!c.any_price, qty: c.qty || null, priced: false, seq: c.seq } } });
+        if (match) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: match.offer.id, lines: match.lines, qty: c.qty ?? null }, ctx, emit);
+        // Build .142 (§4.1, §6.3): his limit authorises a purchase in advance only as far as his own words carry it.
+        // .281 (U4; ENT-361): a limit he set that his words do not carry is no consent in advance and never "any price"
+        const proven = provenNumber(c, 'max_cp', content, ctx, c.qty || 1);
+        const limit = Number.isInteger(proven.cp);
+        const max = limit ? proven.cp : null;
+        const anyPrice = !!c.any_price && !proven.unproven;
+        emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'purchase', what: c.what, seller: c.from || null, at: s.scene.at, turn: s.turn, max_cp: max, any_price: anyPrice, qty: c.qty || null, priced: false, seq: c.seq } } });
         ctx.expectedKeys[String(c.seq)] = 'buy';
-        if (limit || c.any_price) {
+        if (proven.unproven) return { ...limitAsk('Let the seller name the price, then stop.', c.what, c.max_cp),
+            extra: [`OPEN DECISION — Alaric wants ${c.what}; he has NOT agreed to a price: the limit his plan named is not in his own words. Let the seller name the price, then stop.`] };
+        if (limit || anyPrice) {
             const rule = limit ? `if the price is at most ${max} cp` : 'at any price';
             return {
                 // .185 (Z2, E-1; natural batch 13.11.2026, Rogue T39 and Mage T24: "he pays it and takes it" had the coin
@@ -1566,15 +1656,9 @@ const HANDLERS = {
         if (!o || o.holder?.entity !== 'pc') return { status: 'refused', reason: 'he does not hold it', line: `CANNOT SELL — he does not hold ${o ? o.name : 'that'}.` };
         if (c.to && !present(s, c.to)) return { status: 'refused', reason: 'nobody to sell to', line: `CANNOT SELL — ${who(s, c.to)} is not here.` };
         // Prototype C (4.3.0-c.6.6.5): what a buyer here has bid for is sold by accepting that bid ("i accept and sell all
-        // parts to her"): the sell commands of the message cover the lot, or he sells exactly a line she priced
-        const bid = Object.values(s.offers).find((x) => x.status === 'open' && x.bid && present(s, x.seller) && (!c.to || x.seller === c.to) && x.lines.some((l) => l.object === o.id));
-        if (bid && !c.inquiry) {
-            const sells = (env(ctx).commands || []).filter((x) => x.type === 'sell');
-            const line = bid.lines.find((l) => l.object === o.id);
-            const whole = bid.lines.every((l) => sells.some((x) => x.object === l.object && (!x.qty || x.qty === l.qty))) || /\b(?:all|every\w*|the lot|the whole|them)\b/i.test(c.quote || '');
-            if (whole) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: bid.id, lines: null, qty: null }, ctx, emit);
-            if (Number.isInteger(line.price_cp) && (!c.qty || c.qty === line.qty)) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: bid.id, lines: [line.id], qty: null }, ctx, emit);
-        }
+        // parts to her"). .281 Etappe 5 (S4, B4): the one assignment (tradeTarget): a number he names goes first
+        const bid = tradeTarget(s, content, c, env(ctx).commands || []);
+        if (bid) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: bid.offer.id, lines: bid.lines, qty: null }, ctx, emit);
         if (ctx.soldInBid?.has(o.id)) return { status: 'resolved', done: true, line: `SOLD — ${o.name} went with the lot above.` };
         // exactly the units he offers, never more than he holds (review of 4.1.0: ten herbs offered while he held one)
         const n = saleUnits(s, o.id, c.qty ?? null);
@@ -1582,9 +1666,13 @@ const HANDLERS = {
         const what = (o.qty ?? 1) > 1 ? unitsText(o.name, n.units) : o.name;
         // Build .142 (§4.1, §6.3): his lowest price authorises a sale in advance only as far as his own words carry it
         if (ctx.auth.c && unitOnly(c, 'min_cp', content, ctx, n.units, [o.name])) return unitAsk('SOLD', what, c.price_evidence.quote);
-        const min = provenNumber(c, 'min_cp', content, ctx, n.units, [o.name]);
+        // .281 (U4; ENT-361): a lowest price he set that his words do not carry is no consent in advance
+        const proven = provenNumber(c, 'min_cp', content, ctx, n.units, [o.name]);
+        const min = Number.isInteger(proven.cp) ? proven.cp : null;
         emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'sale', what: o.name, object: o.id, seller: c.to || null, at: s.scene.at, turn: s.turn, min_cp: min, qty: n.units, seq: c.seq } } });
         ctx.expectedKeys[String(c.seq)] = 'sell';
+        if (proven.unproven) return { ...limitAsk('Let the buyer name a price, then stop: he has not agreed to sell.', what, c.min_cp),
+            extra: [`OPEN DECISION — Alaric offers ${what} for sale; no price is agreed (the lowest price his plan named is not in his own words). Let the buyer name a price, then stop.`] };
         if (min !== null) {
             return { status: 'conditional', condition: 'buyer_agrees', line: `SELLS — ${what}${c.to ? ` to ${who(s, c.to)}` : ''} if the buyer pays at least ${min} cp (the story decides whether the buyer agrees).` };
         }
@@ -1648,6 +1736,12 @@ const HANDLERS = {
             }
             return { status: 'clarify', reason: 'buy or sell?', line: `CLARIFY — ${who(s, o.seller)}'s open offer sells ${picksText(pickLines(o).picks || [])} to Alaric; he speaks of selling. Does he buy that, or sell his own things (which, and for what price)?` };
         }
+        // .281 Etappe 5 (Wirtschaftsreview B3; ENT-354, Kanon §2 Handel und Zustimmung): his consent to a price list that
+        // chooses none of its positions ("I pay the smith.", "Deal, I'll take it.") is a question, never a purchase of
+        // all of them. Bought are the positions he chose (lines, the HUD's rows) or the one position there is (what the
+        // seller priced as one total for one lot is one line); a buyer's bid is one lot at one price (acceptBid, above).
+        if (!c.hudTrade && !(Array.isArray(c.lines) && c.lines.length) && (o.lines || []).length > 1)
+            return { status: 'clarify', reason: 'which positions?', line: `CLARIFY — ${who(s, o.seller)}'s offer lists ${o.lines.length} positions (${o.lines.map((l) => `${unitsText(l.what, l.qty ?? 1)}${Number.isInteger(l.price_cp) ? ` for ${cpText(l.price_cp, content)}` : ''}`).join('; ')}); his words choose none of them. Which does he take? Nothing was bought and nothing changes hands.` };
         // the lines he takes, in the number he names (review of 4.1.0: "three flasks" became one flask for one price)
         const pick = c.hudTrade ? pricePositions(o, c.hudTrade.rows) : pickLines(o, c.lines, c.qty ?? null);
         if (pick.clarify) return { status: 'clarify', reason: 'which line?', line: `CLARIFY — ${c.qty} of which: ${pick.clarify.join(' or ')}?` };
@@ -2175,21 +2269,11 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     if (envx.c && rulesetOf(s) >= 2) for (const c of ordered.filter(c => ['offer.accept', 'buy', 'sell'].includes(c.type))) {
         if (c.inquiry) continue;
         let a = c;
-        if (c.type === 'buy') {
-            const matches = Object.values(s.offers).filter(o => o.status === 'open' && !o.bid && !o.canon && (!c.from || o.seller === c.from))
-                .map(o => ({ o, lines: purchaseLines(c.what, o.lines) })).filter(x => x.lines.length);
-            if (matches.length !== 1) continue;
-            a = { ...c, type: 'offer.accept', offer: matches[0].o.id, lines: matches[0].lines.map(l => l.id) };
-        } else if (c.type === 'sell') {
-            const matches = Object.values(s.offers).filter(o => o.status === 'open' && o.bid && (!c.to || o.seller === c.to)
-                && o.lines.some(l => l.object === c.object && (!c.qty || l.qty === c.qty)));
-            if (matches.length !== 1) continue;
-            const o = matches[0];
-            const priced = o.lines.every(l => Number.isInteger(l.price_cp));
-            const whole = o.lines.every(l => ordered.some(x => x.type === 'sell' && x.object === l.object && (!x.qty || x.qty === l.qty)))
-                || /\b(?:all|every\w*|the lot|the whole|them)\b/i.test(c.quote || '');
-            if (!priced && !whole) continue;
-            a = { ...c, type: 'offer.accept', offer: o.id, lines: priced ? o.lines.filter(l => l.object === c.object).map(l => l.id) : null };
+        // .281 Etappe 5 (S4): the same assignment as the buy and sell handlers (tradeTarget)
+        if (c.type === 'buy' || c.type === 'sell') {
+            const t = tradeTarget(s, content, c, ordered);
+            if (!t || t.several) continue;
+            a = { ...c, type: 'offer.accept', offer: t.offer.id, lines: t.lines, ...(c.type === 'sell' ? { qty: null } : {}) };
         }
         const o = s.offers[a.offer];
         if (!o || o.status !== 'open') continue;

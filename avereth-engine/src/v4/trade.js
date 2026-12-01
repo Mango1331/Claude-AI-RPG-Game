@@ -11,7 +11,7 @@ import { claim, payClaim } from '../party_rewards.js';
 // (review of 4.1.0: three flasks bought for the price of one, ten herbs sold while he held one, a partial sale that
 // handed over the whole stack). The command handlers (src/v4/commands.js) and the world applier (src/v4/world.js)
 // both book through here.
-import { itemTraits, equipmentSlotKnown } from './items.js';
+import { itemTraits, equipmentSlotKnown, gearOf, freeObjectId } from './items.js';
 import { normText } from '../util.js';
 import { hallOf } from './domain.js';
 import { rulesetOf } from '../content.js';
@@ -190,7 +190,8 @@ export function linePrice(line, units = null) {
 
 /**
  * The lines Alaric takes of an offer and how many units of each: a number of units belongs to one line (with several
- * lines it is a question), without one every line is taken as offered.
+ * lines it is a question), without one every line is taken as offered (.281: what is left of it, when part of its lot
+ * was bought before).
  * @returns {{picks: {line, units, cp}[], cp: number} | {clarify: string[]} | {error: string}}
  */
 export function pickLines(offer, lineIds = null, units = null) {
@@ -200,7 +201,9 @@ export function pickLines(offer, lineIds = null, units = null) {
     if (units && lines.length > 1) return { clarify: lines.map((l) => l.what) };
     const picks = [];
     for (const line of lines) {
-        const p = linePrice(line, units);
+        const left = lotLeft(offer, line);
+        if (left === 0) return { error: `nothing of ${line.what} is left on offer` };
+        const p = linePrice(line, units ?? left);
         if (p.error) return { error: p.error };
         picks.push({ line, units: p.units, cp: p.cp });
     }
@@ -332,16 +335,62 @@ export function purchaseDecisionMatches(d, offer, picks) {
 // buying it moves that object (or the bought part of its stack) to him instead of creating a second one.
 const physical = (s, o, { seller, at }) => !!o && o.holder?.entity !== 'pc' && !o.laid_by_pc && !(o.for_quests || []).length
     && ((seller && o.holder?.entity === seller) || (at && o.holder?.loc === at));
-/** Confirmed supply for a HUD purchase. A stored NPC lot by itself is no promise of restocking it. */
+/**
+ * .281 Etappe 5 (ENT-354/360): the units of a lot not yet bought (null when none of it was: the line as offered). The
+ * Guild's own stock of manuals is no lot.
+ */
+function lotLeft(offer, line) {
+    if (!(line.sold > 0) || offer?.stock === 'manuals') return null;
+    return Math.max(0, (line.qty ?? 1) - line.sold);
+}
+/**
+ * Confirmed supply of a position. A stored NPC lot by itself is no promise of restocking it. .281 Etappe 5
+ * (Wirtschaftsreview B16; ENT-360): the one limit of every purchase, read by the HUD and checked again at the booking
+ * boundary (bookPurchase) for the text path and his consent in advance: what is left of the lot, and of the thing shown.
+ */
 export function purchaseQuantityLimit(s, offer, line) {
     const lot = line.qty ?? 1;
-    let limit = offer.stock === 'manuals' ? Number.MAX_SAFE_INTEGER : lot;
+    let limit = offer.stock === 'manuals' ? Number.MAX_SAFE_INTEGER : (lotLeft(offer, line) ?? lot);
     if (line.object) {
         const obj = s.objects[line.object];
         limit = physical(s, obj, offer) ? Math.min(limit, obj.qty ?? 1) : 0;
     }
     return limit;
 }
+
+/**
+ * .281 Etappe 5 (Wirtschaftsreview I2; ENT-355): the purse of a companion (a person of his party: their own coin_cp, the
+ * purse a coin gift of theirs is refused for, world.js party_custody), or null for anyone else, whose coin the story
+ * keeps. Trade with a companion books both purses at the one boundary of each purchase and sale.
+ */
+export function companionPurse(s, id) {
+    return id && id !== 'pc' && s.party?.members?.[id] && Number.isSafeInteger(s.entities?.[id]?.sheet?.coin_cp) ? s.entities[id].sheet.coin_cp : null;
+}
+/**
+ * .281 Etappe 5 (I2; ENT-355): the template of a companion's own sheet that an offered line of theirs is (its exact
+ * name or id), with at least these units; null when they carry no such thing. What a companion sells is what they
+ * carry: a shown object of theirs (line.object) or this; never goods made up from a line's words.
+ */
+function companionTemplate(s, content, seller, line, units) {
+    if (!content || line.kind !== 'goods' || line.object) return null;
+    const names = [line.what, line.appearance].filter((x) => typeof x === 'string' && x.trim()).map(normText);
+    const fit = Object.entries(s.entities?.[seller]?.sheet?.inventory || {}).filter(([id, qty]) => !id.startsWith('obj.') && qty > 0
+        && (names.includes(normText(id)) || names.includes(normText(content.items.get(id)?.name || s.item_names?.[id] || ''))));
+    return fit.length === 1 && fit[0][1] >= units ? fit[0][0] : null;
+}
+
+/**
+ * .281 Etappe 5 (B5, S4; ENT-354): settle exactly these positions of an offer (bought up, priced anew); its other
+ * positions stay open. When they are all of its open positions the offer closes as a whole, as it always did.
+ */
+export function closeLines(s, emit, offerId, ids, status) {
+    const open = (s.offers[offerId]?.lines || []).map((l) => l.id);
+    const closing = open.filter((id) => ids.includes(id));
+    if (!closing.length) return;
+    emit({ t: 'offer.closed', d: closing.length === open.length ? { id: offerId, status } : { id: offerId, status, lines: closing } });
+}
+/** A position of an offer by its id, open or settled (what a granted service or a transaction was sold under). */
+export const offerLine = (o, id) => (o?.lines || []).find((l) => l.id === id) || (o?.settled || []).find((l) => l.id === id) || null;
 
 const sameGear = (a, b) => a?.kind === 'gear' && b?.kind === 'gear' && a.base === b.base && a.quality === b.quality && (a.slot ?? null) === (b.slot ?? null);
 /**
@@ -378,14 +427,16 @@ export function wareOnSale(s, o) {
     let found = null;
     for (const offer of Object.values(s.offers || {})) {
         if (offer.bid || !offer.seller || offer.seller === 'pc') continue;
-        const open = offer.status === 'open';
-        if (found && (found.open || !open)) continue;
-        for (const line of offer.lines || []) {
+        // .281 Etappe 5 (Wirtschaftsreview U6, gift part only; ENT-354): a position bought up or priced anew (settled) is
+        // read as a closed offer's: the rest lying in the shop stays the seller's, what the seller hands over is his to give
+        const rows = [...(offer.lines || []).map((line) => [line, offer.status === 'open']), ...(offer.settled || []).map((line) => [line, false])];
+        for (const [line, open] of rows) {
+            if (found && (found.open || !open)) continue;
             if (line.kind !== 'goods') continue;
             const lying = !!o.holder?.loc && o.holder.loc === offer.at;
             const where = lying || (open && o.holder?.entity === offer.seller);
             const linked = line.object === o.id && (open || !!o.holder?.loc);
-            if (linked || (!line.object && where && [line.what, line.appearance].filter(Boolean).map(normText).includes(normText(o.name || '')))) { found = { offer, line, open }; break; }
+            if (linked || (!line.object && where && [line.what, line.appearance].filter(Boolean).map(normText).includes(normText(o.name || '')))) found = { offer, line, open };
         }
     }
     return found;
@@ -417,7 +468,8 @@ export function paidLodging(s, at = s.scene?.at) {
     return (s.services || []).filter((x) => x.service === 'lodging' && x.by && x.at === at && now - (x.minute ?? 0) <= 1440).map((x) => {
         // .186 (GPT review of .185, R1): the service's own offer line (src/v4/domain.js), never the seller's last offer;
         // without it the bed is named as paid, with no price and no words of its own
-        const line = x.offer && x.line ? (s.offers?.[x.offer]?.lines || []).find((l) => l.id === x.line) : null;
+        // .281: the position may since be settled (bought up), its words and price stay with the offer
+        const line = x.offer && x.line ? offerLine(s.offers?.[x.offer], x.line) : null;
         return { by: x.by, what: line?.what ?? null, cp: Number.isInteger(line?.price_cp) ? line.price_cp : null, minute: x.minute ?? null, offer: line ? x.offer : null, line: line ? x.line : null };
     });
 }
@@ -452,6 +504,11 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
     if (terms) return { error: terms };
     if (consent?.kind === 'purchase' && rulesetOf(s) >= 2 && (consent.turn !== s.turn || !purchaseDecisionMatches(consent, offer, picks))) return { error: 'purchase consent is stale or mismatched' };
     if (consent && Number.isInteger(consent.max_cp) && cp > consent.max_cp) return { error: 'above his price limit' };
+    // .281 Etappe 5 (Wirtschaftsreview B16; ENT-360): the confirmed supply binds every path here (his words, the HUD,
+    // his consent in advance): never more units than are left of the lot or of the thing shown
+    const supply = picks.map((p) => purchaseQuantityLimit(s, offer, p.line));
+    const over = picks.findIndex((p, i) => p.units > supply[i]);
+    if (over >= 0) return { error: `only ${supply[over]} of ${picks[over].line.what} ${supply[over] === 1 ? 'is' : 'are'} on offer; nothing more of it is for sale` };
     if (content && picks.some(p => p.line.equipment === true && (p.line.profile?.kind !== 'gear' || !equipmentSlotKnown(content, p.line.profile.slot)))) return { error: 'equipment has no supported profile' };
     if (content && rulesetOf(s) >= 2) {
         const why = picks.map(p => trainingOfferWhy(s, content, offer.seller, p.line)).find(Boolean);
@@ -470,17 +527,31 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
             return { error: 'the displayed goods are no longer available in that quantity' };
         shownIds.add(line.object);
     }
+    // .281 Etappe 5 (I2; ENT-355): a companion sells what they carry, and the coin is theirs: their purse gains it
+    const purse = companionPurse(s, offer.seller);
+    const carried = new Map();
+    if (purse !== null) for (const p of picks.filter((x) => x.line.kind === 'goods' && !x.line.object)) {
+        const template = companionTemplate(s, content, offer.seller, p.line, p.units);
+        if (!template) return { error: `${s.entities[offer.seller]?.name || offer.seller} carries no ${p.line.what} to sell` };
+        carried.set(p, template);
+    }
     const counted = picks.some((p) => p.units !== (Number(p.line.qty) || 1));
     emit({ t: 'transaction.completed', d: { offer: offer.id, lines: picks.map((p) => p.line.id), ...(counted ? { units: picks.map((p) => p.units) } : {}), cp, seller: offer.seller } });
     emit({ t: 'coin.changed', d: { id: 'pc', value: coin - cp, delta: -cp, why: picksText(picks) } });
+    if (purse !== null && cp > 0) emit({ t: 'coin.changed', d: { id: offer.seller, value: purse + cp, delta: cp, why: `sold ${picksText(picks)}` } });
     for (const p of picks.filter((x) => x.line.kind === 'goods')) {
         // K2: the thing shown is the thing sold (all of it, or the bought units split off its stack); nothing is created
         const shown = p.line.object ? s.objects[p.line.object] : null;
         if (shown) {
             const part = p.units < (shown.qty ?? 1);
-            let split = null;
-            if (part) { split = `${shown.id}_${s.turn}`; for (let n = 2; s.objects[split]; n++) split = `${shown.id}_${s.turn}_${n}`; }
+            const split = part ? freeObjectId(s, `${shown.id}_${s.turn}`) : null;
             emit({ t: 'object.moved', d: { id: shown.id, to: { entity: 'pc' }, ...(part ? { qty: p.units, split } : {}) } });
+            continue;
+        }
+        // I2: what a companion carries on their sheet changes hands as it is, from their sheet to his
+        if (carried.has(p)) {
+            emit({ t: 'item.changed', d: { id: offer.seller, item: carried.get(p), qty: -p.units, why: 'sold' } });
+            emit({ t: 'item.changed', d: { id: 'pc', item: carried.get(p), qty: p.units, why: 'bought' } });
             continue;
         }
         // Patch 7.1: exactly the variant offered: the line's profile, fixed when the offer was made (never rolled again)
@@ -490,9 +561,7 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
             traits.profile = null;
             if (traits.use === 'equipment') traits.use = 'tool';
         }
-        const base = objectId(p.line.what);
-        let id = base;
-        for (let n = 2; s.objects[id]; n++) id = `${base}_${n}`;
+        const id = freeObjectId(s, objectId(p.line.what));
         emit({ t: 'object.created', d: { object: { id, name: p.line.what, ...(p.line.appearance ? {appearance:p.line.appearance} : {}), kind: 'item', stack: p.units > 1, qty: p.units, unit: null, ...traits, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'bought', from: offer.seller } } } });
     }
     for (const p of picks.filter((x) => x.line.kind === 'service' && x.line.service !== 'guild_registration')) {
@@ -505,7 +574,9 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
         const id = p.line.service === 'training' || patient ? `svc:${s.turn}:${s.clock.minute}:${offer.seller}:${offer.id}:${p.line.id}` : null;
         emit({ t: 'service.granted', d: { ...(id ? { id } : {}), ...(patient?{patient}:{}), service: p.line.service || 'other', what: p.line.what, by: offer.seller, at: s.scene.at, turn: s.turn } });
     }
-    emit({ t: 'offer.closed', d: { id: offer.id, status: 'accepted' } });
+    // .281 Etappe 5 (B5, S4; ENT-354): a position closes when nothing of it is left on offer; the other positions, and
+    // the rest of a lot, stay open. The offer closes with its last open position (one event, as before .281).
+    closeLines(s, emit, offer.id, picks.filter((p, i) => supply[i] - p.units <= 0).map((p) => p.line.id), 'accepted');
     return { picks, cp };
 }
 
@@ -548,6 +619,57 @@ export function heldUnits(s, ref) {
 }
 
 /**
+ * .281 Etappe 5 (Wirtschaftsreview B6, ENT-362): the stacks of world objects a holder actually carries that are an
+ * ammunition template (src/v4/items.js gearOf: a content item of slot ammo, by its id or its exact name; a thing with a
+ * profile of its own is no plain ammunition), in id order. Bought, given or picked-up arrows are such objects.
+ */
+function ammoStacks(s, content, holder) {
+    const out = [];
+    for (const o of Object.values(s.objects || {})) {
+        if (o.holder?.entity !== holder || !((o.qty ?? 1) > 0) || o.profile?.kind) continue;
+        const tpl = gearOf(content, o.template || o.name);
+        if (tpl?.slot === 'ammo') out.push({ id: o.id, item: tpl.id, units: o.qty ?? 1 });
+    }
+    return out.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+/**
+ * .281 Etappe 5 (B6, ENT-362): the ammunition one holder (Alaric, a companion, any person with a sheet) actually
+ * carries, per ammunition template: the template's units in their sheet and their stacks of world objects of it, each
+ * unit counted once (the sheet's object entries are a mirror, never ammunition of their own). The one source of a
+ * fight's snapshot (src/combat.js, which its HUD and the dry run of an attack read) and of a skill used on a thing
+ * (src/engine.js worldUse).
+ * @returns {Record<string, number>}
+ */
+export function heldAmmo(s, content, holder) {
+    const out = {};
+    for (const [item, qty] of Object.entries(s.entities?.[holder]?.sheet?.inventory || {}))
+        if (content.items.get(item)?.slot === 'ammo' && qty > 0) out[item] = (out[item] || 0) + qty;
+    for (const st of ammoStacks(s, content, holder)) out[st.item] = (out[st.item] || 0) + st.units;
+    return out;
+}
+
+/**
+ * .281 Etappe 5 (B6, ENT-362): the events that use up `n` units of one ammunition template a holder carries, each unit
+ * exactly once in the form it is carried: the sheet's units first (item.changed), then the stacks in id order
+ * (object.consumed), never both for one unit and never more than they carry.
+ */
+export function ammoSpent(s, content, holder, item, n, why) {
+    const events = [];
+    let left = Number.isSafeInteger(n) && n > 0 ? n : 0;
+    const own = Math.min(left, Math.max(0, s.entities?.[holder]?.sheet?.inventory?.[item] || 0));
+    if (own > 0) { events.push({ t: 'item.changed', d: { id: holder, item, qty: -own, why } }); left -= own; }
+    for (const st of ammoStacks(s, content, holder)) {
+        if (left <= 0) break;
+        if (st.item !== item) continue;
+        const used = Math.min(left, st.units);
+        events.push({ t: 'object.consumed', d: { id: st.id, by: holder, ...(used < st.units ? { qty: used } : {}) } });
+        left -= used;
+    }
+    return events;
+}
+
+/**
  * The units a sale is of: the number he names, never more than he holds; without a number an object goes whole and a
  * sheet item one at a time (as before).
  * @returns {{units: number} | {error: string}}
@@ -567,9 +689,14 @@ export function saleUnits(s, ref, qty = null) {
  * one thing. The coin is the engine's credit to him (transaction.completed to "pc"): coin the story shows him pick up
  * there afterwards is this coin, not new coin (src/v4/world.js coin.gift).
  */
-export function bookSale(s, emit, { items = null, ref, units, buyer, cp, what, splitId, offer = null }) {
+export function bookSale(s, emit, { items = null, ref, units, buyer, cp, what, splitId, offer = null, floor = null }) {
     if (!buyer || buyer === 'pc' || !s.scene.present.includes(buyer) || s.entities[buyer]?.status === 'dead') return { error: 'the buyer is not present' };
     if (!Number.isInteger(cp) || cp < 0) return { error: 'invalid sale price' };
+    // .281 Etappe 5 (ENT-360/361): his lowest price binds at this one boundary of every sale, whoever called
+    if (Number.isInteger(floor) && cp < floor) return { error: 'below his price limit' };
+    // .281 Etappe 5 (I2; ENT-355): a companion pays from their own purse, never beyond it
+    const purse = companionPurse(s, buyer);
+    if (purse !== null && purse < cp) return { error: `${s.entities[buyer]?.name || buyer} has only ${purse} cp, not the ${cp} cp of the price` };
     const lot = (items || [{ ref, units, splitId }]).map(it => ({ ...it, ref: objectRef(s, it.ref) }));
     if (!lot.length || new Set(lot.map(it => it.ref)).size !== lot.length) return { error: 'empty or duplicate sale lines' };
     for (const it of lot) {
@@ -612,9 +739,14 @@ export function bookSale(s, emit, { items = null, ref, units, buyer, cp, what, s
         if (o?.holder?.entity === 'pc') {
             const part = it.units < (o.qty ?? 1) ? it.units : null;
             emit({ t: 'object.moved', d: { id: o.id, to: buyer ? { entity: buyer } : { loc: s.scene.at }, ...(part ? { qty: part, split: it.splitId } : {}) } });
-        } else if (String(it.ref).startsWith('item.')) emit({ t: 'item.changed', d: { id: 'pc', item: String(it.ref).slice(5), qty: -it.units, why: 'sold' } });
+        } else if (String(it.ref).startsWith('item.')) {
+            emit({ t: 'item.changed', d: { id: 'pc', item: String(it.ref).slice(5), qty: -it.units, why: 'sold' } });
+            // I2: what a companion buys is theirs to carry, not gone
+            if (purse !== null) emit({ t: 'item.changed', d: { id: buyer, item: String(it.ref).slice(5), qty: it.units, why: 'bought' } });
+        }
     }
     emit({ t: 'coin.changed', d: { id: 'pc', value: s.entities.pc.sheet.coin_cp + cp, delta: cp, why: `sold ${what}` } });
+    if (purse !== null && cp > 0) emit({ t: 'coin.changed', d: { id: buyer, value: purse - cp, delta: -cp, why: `bought ${what}` } });
     emit({ t: 'transaction.completed', d: { to: 'pc', from: buyer, cp, for: what, at: s.scene.at, ...(offer ? { offer: offer.id } : {}) } });
     for (const [a,amount] of splits) if (amount) {
         const serial = Object.values(s.party.claims).filter(r=>r.agreement===a.id && r.source.startsWith('sale/')).length + 1;

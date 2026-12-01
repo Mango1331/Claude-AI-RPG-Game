@@ -28,7 +28,9 @@ export function routeTurn(state, content, text) {
 
 function serializableAuth(auth) {
     return {
-        go: auth.go, gos: auth.gos, ...(auth.approach ? { approach: auth.approach } : {}), roam: auth.roam, take: auth.take, takeNames: auth.takeNames || {}, gather: auth.gather,
+        go: auth.go, gos: auth.gos, ...(auth.approach ? { approach: auth.approach } : {}), roam: auth.roam, take: auth.take, takeNames: auth.takeNames || {},
+        // .281 Etappe 5 (B15, ENT-358): the units a TAKE step of more than one takes (commands.js take), only when there are
+        ...(auth.takeQty ? { takeQty: auth.takeQty } : {}), gather: auth.gather,
         rest: auth.rest, timeCap: auth.timeCap, ...(auth.journey ? { journey: auth.journey } : {}), ...(auth.road ? { road: auth.road } : {}), ...(auth.pulse ? { pulse: auth.pulse } : {}),
         // Prototype C (src/v4/planner.js): the engine's own time and recovery this turn
         ...(auth.c ? { c: true, booked_min: auth.booked_min || 0, recovered: !!auth.recovered } : {}),

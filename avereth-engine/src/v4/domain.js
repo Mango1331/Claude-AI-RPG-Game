@@ -12,7 +12,9 @@
 //              holder: {entity: id} | {loc: place id} | {consumed: by}; what Alaric holds is mirrored into his sheet's
 //              inventory (a derived view, so the V3 views and commands show it)
 //   offers     id -> {id, seller, at, status: open|accepted|declined|expired, canon, lines[{id, what, kind, service, qty,
-//              price_cp}], turn}
+//              price_cp, sold?}], settled?[{...line, status, turn}], turn}
+//              .281 Etappe 5 (ENT-354/360): lines are the positions still open; a position bought up or priced anew
+//              leaves them for settled (offer.closed with lines). sold: the units of a line bought so far.
 //   quests     the shared quest map; V4 quests carry kind guild_contract|private and the fields of plan §6.3
 //   guild      {membership: {rank, since, branch} | null, boards: {"<branch>|<rank>": {branch, rank, day, listings[]}}}
 //   decisions  [{id, kind: registration|purchase|payment|sale, what, offer, seller, at, turn, max_cp, any_price, priced}]
@@ -216,9 +218,20 @@ export function applyDomainEvent(state, e) {
         case 'offer.created':
             state.offers[d.offer.id] = clone(d.offer);
             break;
-        case 'offer.closed':
-            if (state.offers[d.id]) state.offers[d.id].status = d.status;
+        case 'offer.closed': {
+            const o = state.offers[d.id];
+            if (!o) break;
+            // .281 Etappe 5 (Wirtschaftsreview B5, S4; ENT-354, ENT-360): the status belongs to each position. An event
+            // that names lines settles exactly those (bought up, priced anew); the others stay open, and the offer closes
+            // with its last open line. Without lines (every event before .281, and a whole offer) the offer closes.
+            if (Array.isArray(d.lines) && d.lines.length) {
+                const closing = (o.lines || []).filter((l) => d.lines.includes(l.id));
+                o.lines = (o.lines || []).filter((l) => !d.lines.includes(l.id));
+                o.settled = [...(o.settled || []), ...closing.map((l) => ({ ...l, status: d.status, turn: state.turn }))];
+                if (!o.lines.length) o.status = d.status;
+            } else o.status = d.status;
             break;
+        }
         case 'service.fulfilled': {
             const service=state.services?.find(v=>v.id===d.id && v.patient===d.patient);
             if(!service || service.fulfilled) throw Error('Treatment receipt has already been used or replaced.');
@@ -341,7 +354,14 @@ export function applyDomainEvent(state, e) {
             }
             state.decisions = state.decisions.filter((x) => x.id !== d.id);
             break;
-        case 'transaction.completed':
+        case 'transaction.completed': {
+            // .281 Etappe 5 (ENT-354/360): the units bought of each position, so that what is left of a lot stays on
+            // offer and no more than it is ever bought (trade.js purchaseQuantityLimit)
+            const sold = typeof d.offer === 'string' && Array.isArray(d.lines) ? state.offers?.[d.offer] : null;
+            if (sold && !sold.bid) d.lines.forEach((id, i) => {
+                const l = (sold.lines || []).find((x) => x.id === id);
+                if (l) l.sold = (l.sold ?? 0) + (Array.isArray(d.units) && Number.isSafeInteger(d.units[i]) ? d.units[i] : (l.qty ?? 1));
+            });
             if (d.job && state.quests[d.job]?.kind === 'private' && !state.quests[d.job].payment) {
                 state.quests[d.job].payment = { cp: d.cp, by: d.from, turn: state.turn, minute: state.clock.minute };
             }
@@ -354,6 +374,7 @@ export function applyDomainEvent(state, e) {
                 ...(d.gift ? { gift: { ...clone(d.gift), from: d.from } } : {}),
             }].slice(-6);
             break;
+        }
         // audit only: the record of what was interpreted, resolved, applied or refused
         case 'proof.checked':
         case 'board.failed':

@@ -27,6 +27,20 @@ function recordContext(events, id) {
 function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
     const d=e.d||{}, sheet=s.entities[d.id]?.sheet;
     if(e.t==='coin.changed' && Number.isInteger(d.delta))assert.equal(d.value,sheet.coin_cp+d.delta,id+' money');
+    // .281 Etappe 5 (Wirtschaftsreview B2/U1/U2, ENT-359, ENT-365): money moves in whole Copper (no fraction, nothing
+    // rounded), and a handover the story tells is credited once
+    if(e.t==='coin.changed')assert.ok(Number.isInteger(d.value) && (d.delta==null || Number.isInteger(d.delta)),id+' whole Copper');
+    if(e.t==='transaction.completed'){
+        assert.ok(Number.isInteger(d.cp) && d.cp>=0,id+' transaction in whole Copper');
+        if(d.gift?.id)assert.ok(!(s.credits||[]).some(c=>c.gift?.id===d.gift.id),id+' handover credited twice');
+    }
+    // .281 Etappe 5 (Wirtschaftsreview B5, S4; ENT-354, ENT-360): what is bought, and what is settled of an offer, are
+    // open positions of an open offer: a position bought up or priced anew is never bought again. (An offer whose
+    // creation a revision removed is not judged here: a later canonical purchase, the Guild's registration, stands alone.)
+    const positions=e.t==='offer.closed' && Array.isArray(d.lines) ? [d.id,d.lines]
+        : e.t==='transaction.completed' && typeof d.offer==='string' && Array.isArray(d.lines) && !s.offers?.[d.offer]?.bid ? [d.offer,d.lines] : null;
+    const offer=positions && s.offers?.[positions[0]];
+    if(offer) assert.ok(offer.status==='open' && positions[1].every(l=>(offer.lines||[]).some(x=>x.id===l)),id+' open positions of an open offer');
     if(e.t==='xp.changed')assert.equal(d.xp,sheet.xp+d.amount,id+' XP');
     if(e.t === 'transaction.completed' && d.from === 'guild' && d.quest) {
         assert.ok(closures.has(d.quest) && !guildPaid.has(d.quest), id+' guild settlement');
@@ -52,6 +66,15 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
         assert.equal(d.xp_after,sheet.xp-sheet.level*E.content.rules.progression.xp_to_next_per_level,id+' XP carry');
     }
     if(e.t==='object.moved' && d.qty!=null)assert.ok(d.qty>0 && d.qty<=s.objects[d.id].qty,id+' ownership');
+    // .281 Etappe 5 (Wirtschaftsreview B13, B6; ENT-358, ENT-362): a thing comes into being in whole units, at least
+    // one; what is used up is used up once, never beyond the units it has or the units its holder carries
+    if(e.t==='object.created')assert.ok(d.object.qty===undefined || (Number.isInteger(d.object.qty) && d.object.qty>=1),id+' object quantity');
+    if(e.t==='object.consumed'){
+        const o=s.objects[d.id];
+        assert.ok(o && !o.holder?.consumed,id+' object used up twice');
+        assert.ok(d.qty==null || (Number.isInteger(d.qty) && d.qty>=1 && d.qty<=(o.qty??1)),id+' object used beyond its units');
+    }
+    if(e.t==='item.changed' && d.qty<0)assert.ok((s.entities[d.id]?.sheet?.inventory?.[d.item]||0)>=-d.qty,id+' item used beyond what is carried');
     if(e.t==='quest.status' && d.to==='completed')assert.notEqual(s.quests[d.id]?.status,'completed',id+' repeated settlement');
     if(e.t==='party.claim' && (d.paid||0)>(s.party?.claims?.[d.id]?.paid||0))assert.notEqual(s.entities[d.who]?.status,'dead',id+' deceased creditor');
     // .281 F4a (Fachplan F §7.2 Stufe 1, §7.4): a party claim is paid at most what it is owed; a body is looted once and

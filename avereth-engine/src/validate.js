@@ -17,6 +17,8 @@ import { placeLabel } from './v4/place_book.js';
 const AWARENESS = new Set(['unaware', 'suspicious', 'aware']);
 // V3: offered|active|completed|failed; Runtime V4 adds the listing states of a Guild board and giving up
 const QUEST_STATUS = new Set(['offered', 'active', 'completed', 'failed', 'listed', 'taken_by_other', 'withdrawn', 'abandoned', 'expired']);
+// the statuses of an offer, and (.281 Etappe 5) of each of its settled positions
+const OFFER_STATUS = ['open', 'accepted', 'declined', 'expired', 'repriced'];
 
 function isInt(x) {
     return Number.isInteger(x);
@@ -162,7 +164,7 @@ export function validateState(state, content) {
         }
         const onBoard = new Set(Object.values(state.guild?.boards || {}).flatMap((b) => b.listings || []));
         for (const q of Object.values(state.quests)) if (q.status === 'listed' && !onBoard.has(q.id)) p.push(`listed ${q.id} is on no board`);
-        for (const o of Object.values(state.offers || {})) if (!['open', 'accepted', 'declined', 'expired', 'repriced'].includes(o.status)) p.push(`offer ${o.id} status ${o.status}`);
+        for (const o of Object.values(state.offers || {})) if (!OFFER_STATUS.includes(o.status)) p.push(`offer ${o.id} status ${o.status}`);
         // Build .142: the binding terms of a bid, or of each offer line, are one of the known values when present
         const TERMS = ['firm', 'conditional', 'unverified'];
         for (const o of Object.values(state.offers || {})) {
@@ -217,6 +219,11 @@ export const STATE_REGIONS = {
         }
         for (const id of Object.keys(state.entities.pc?.sheet?.inventory || {}))
             if (id.startsWith('obj.') && !state.objects?.[id]) p.push(`inventory ${id} names no object`);
+        // .281 Etappe 5 (Wirtschaftsreview B6, B13; ENT-358, ENT-362): what a sheet carries it carries in whole units,
+        // at least one (a template's arrows as well as the mirror of an object): nothing used up twice, nothing at 0
+        for (const e of Object.values(state.entities || {}))
+            for (const [item, q] of Object.entries(e?.sheet?.inventory || {}))
+                if (!(isInt(q) && q >= 1)) p.push(`${e.id} carries ${item} ×${q}`);
     },
     // S3 (identity; the separation itself is a hint, stateHints) and S4: a member of his party is a person of the world,
     // never at two places at once (waiting elsewhere and present here); a party claim is paid at most what it is owed
@@ -282,6 +289,9 @@ export const STATE_REGIONS = {
     // clear only with the credit on the contract (tools/replay/mechanical_invariants.mjs). (A completed contract is not
     // checked here: a state stored by an older build and never folded again holds no credit, the fold of its log does.)
     credits(state, content, p) {
+        // .281 Etappe 5 (ENT-365): a handover the story tells is credited once (world.js giftFree)
+        const handovers = (state.credits || []).filter((c) => c.gift?.id).map((c) => c.gift.id);
+        for (const g of new Set(handovers.filter((x, i) => handovers.indexOf(x) !== i))) p.push(`handover ${g} credited twice`);
         for (const q of Object.values(state.quests || {})) {
             const c = q.clear_credit;
             if (c) {
@@ -295,7 +305,10 @@ export const STATE_REGIONS = {
             if (q.status === 'active' && (slip?.marks || []).some((m) => m.by === 'guild' && /^READY\b/.test(m.text))) p.push(`quest ${q.id} shows READY without the credit of its clear`);
         }
     },
-    // S7: an offer's lines and a bid are whole, positive quantities at prices of zero or more (or no price yet)
+    // S7: an offer's lines and a bid are whole, positive quantities at prices of zero or more (or no price yet).
+    // .281 Etappe 5 (Wirtschaftsreview B5, B16, S4; ENT-354, ENT-360): each position is open (lines) or settled with a
+    // status of its own, never both and never named twice; an open offer has an open position; what was bought of an
+    // open position is a whole number of units short of its lot (a lot bought up is settled; the Guild's manuals are no lot)
     offers(state, content, p) {
         for (const o of Object.values(state.offers || {})) {
             if (o.price_cp != null && !(isInt(o.price_cp) && o.price_cp >= 0)) p.push(`offer ${o.id} price ${o.price_cp}`);
@@ -303,6 +316,14 @@ export const STATE_REGIONS = {
                 if (l.qty != null && !(isInt(l.qty) && l.qty >= 1)) p.push(`offer ${o.id} line ${l.id} quantity ${l.qty}`);
                 if (l.price_cp != null && !(isInt(l.price_cp) && l.price_cp >= 0)) p.push(`offer ${o.id} line ${l.id} price ${l.price_cp}`);
             }
+            const ids = [...(o.lines || []), ...(o.settled || [])].map((l) => l.id);
+            if (new Set(ids).size !== ids.length) p.push(`offer ${o.id} names a position twice`);
+            for (const l of o.settled || []) if (!OFFER_STATUS.includes(l.status)) p.push(`offer ${o.id} line ${l.id} settled as ${l.status}`);
+            if (o.status !== 'open') continue;
+            if (!(o.lines || []).length) p.push(`open offer ${o.id} has no open position`);
+            if (o.bid || o.stock === 'manuals') continue;
+            for (const l of o.lines || []) if (l.sold != null && !(isInt(l.sold) && l.sold >= 0 && l.sold < (l.qty ?? 1)))
+                p.push(`offer ${o.id} line ${l.id}: ${l.sold} of a lot of ${l.qty ?? 1} bought and still open`);
         }
     },
 };
@@ -337,6 +358,7 @@ export function stateHints(state) {
  * .281 Etappe 3 (ENT-346–348): an individual expires once, and its expiry note books nothing else (no death, flight,
  * surrender, loot or party work; in its message no clear of the instance it belonged to); a level's instance is drawn
  * once (dungeon.established, dungeon.reset: "l<n>c<cycle>") and cleared once; a contract is completed once (ENT-350).
+ * .281 Etappe 5 (trade): behind a real halt of a walk no purchase, sale or payment is agreed in advance either.
  */
 export const LOG_KEYS = {
     'quest.created': (d) => d.quest?.id && [`quest:${d.quest.id}`, `contract ${d.quest.id} created twice`],
@@ -370,6 +392,7 @@ export function createLogScan() {
                 else first.set(key[0], where);
             };
             const expired = new Set(), cleared = new Set();
+            const halts = [], trades = [];
             for (const e of events || []) {
                 const d = e?.d || {};
                 const key = LOG_KEYS[e?.t]?.(d);
@@ -405,10 +428,15 @@ export function createLogScan() {
                             if (h >= 0 && k.index > h) problems.push(`${where}: the trap ${k.feature} behind the halt of step ${g.seq} in ${g.stop} was rolled`);
                         }
                         for (const r of o.resolutions || []) if ((r?.seq ?? 0) > (g.seq ?? 0) && !['refused', 'clarify'].includes(r.status)) problems.push(`${where}: step ${r.seq} was done behind the halt of step ${g.seq} in ${g.stop}`);
+                        halts.push(g);
                     }
                 }
+                // .281 Etappe 5 (trade, with the rule above): a purchase, sale or payment behind a real halt agrees to nothing
+                // in advance either (a decision the reply's booking would settle, world.js offerLines/sale)
+                if (e?.t === 'decision.opened' && ['purchase', 'sale', 'payment'].includes(d.decision?.kind) && Number.isInteger(d.decision?.seq)) trades.push(d.decision);
             }
             for (const k of cleared) if (expired.has(k)) problems.push(`${where}: level instance ${k} cleared in the message its individuals expired`);
+            for (const g of halts) for (const x of trades) if (x.seq > (g.seq ?? 0)) problems.push(`${where}: the ${x.kind} of step ${x.seq} was agreed behind the halt of step ${g.seq} in ${g.stop}`);
             if (outcomes > 1) problems.push(`${where}: ${outcomes} PULSE outcomes in one message`);
             if (points > 1) problems.push(`${where}: ${points} points on the way booked in one message (one leg, one window)`);
         },

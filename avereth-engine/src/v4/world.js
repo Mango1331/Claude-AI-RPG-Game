@@ -21,13 +21,13 @@ import { privateQuestsOf, questVisible } from '../content.js';
 // creation (names, templates, body-plan anchors), the same witness and fact rules, the same combat commitments; a fight
 // opens exactly as in V3 (engine.js openCommitted). Places, time, objects, offers, coin, coercion and quests are V4
 // handlers. Nothing here can change what the player's commands resolved.
-import { resolveCommands } from './commands.js';
+import { resolveCommands, useItem } from './commands.js';
 import { bookStealth } from '../checks.js';
 import { transferCargo, deliveryStatus, deliveryObjectives, confirmDelivery, additionalContainerReturn } from './delivery.js';
 import { Dice } from '../rng.js';
 import { applyEvent } from '../state.js';
 import { clone, normText, slug, hash32, formatClock } from '../util.js';
-import { coinFromWords, coinEvidence, coinMentions, numbersIn } from '../economy.js';
+import { coinFromWords, coinMentions, numbersIn } from '../economy.js';
 import { trainingOfferWhy } from './growth.js';
 import { travelManaEvent } from './commands.js';
 import { deriveCharacter } from '../derived.js';
@@ -46,13 +46,13 @@ import {
 } from './domain.js';
 import { creatureContract } from './population.js';
 import { completeContract, contractReady, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone } from './guild.js';
-import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor } from './trade.js';
-import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral } from './finance_evidence.js';
+import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
+import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
 import { reportPlace, knownByName, reportedTarget, visitEvents, boardPlaceEvents } from './known.js';
 import { reachedEvents, setIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
-import { freeObjectId, itemTraits, useOf, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock } from './items.js';
+import { freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
 import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
@@ -297,6 +297,10 @@ function anchorRefusal(s, id, p, value, anchored) {
 
 // K8 (pilot 01 B12, .177): a person's role the extractor wrote as the word "null" ("none", "n/a") is no role (T11: Widow
 // .190 (D3): the words of a room or bed he can pay for (commands.js ROOM_WORDS)
+// Build .142 (§4.3): a coin handover told as a promise or a recount ("he will give", "already paid"). Since .281 (U2/S6,
+// ENT-365) it is read only in the clause of the handover's own money words (finance_evidence.clauseOf), never over the
+// whole sentence the report quotes.
+const PROMISED_OR_PAST = /\b(?:promis(?:e|es|ed)\s+to\s+|(?:will|would|could|might)\s+|(?:i|he|she|they)['’]ll\s+)(?:give|pay|hand|pass|put|transfer)\b|\b(?:already|previously)\s+(?:gave|paid|handed|passed|put|transferred)\b/i;
 const LODGING_WORDS = /\b(?:rooms?|beds?|bunks?|cots?|berths?|lodgings?|quarters)\b/;
 // Hessa's occupation and first descriptor "null")
 const NO_ROLE = /^\s*(?:null|none|undefined|n\/a)?\s*$/i;
@@ -502,6 +506,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // decision books on an offer of this answer (offer below); a hand-over told before that offer waits for it
     const bought = cPath ? (outcome.booked?.goods || []).map((g) => ({ ...g, left: g.units })) : [];
     const refusedDuplicateTake = new Set();
+    const takenByStep = new Map(); // .281 Etappe 5 (B15): a TAKE step's fallback object of a bare confirmation
     const boughtNames = new Set(); // a refused object.new's name: its object.move {new: name} goes with it
     const deferred = []; // the hand-overs waiting for the offer of this answer that his purchase decision may take
     const purchaseOf = (name, from, units) => bought.find((g) => g.left > 0 && g.seller === from && g.left === units && sameGoods(name, g.what)) || null;
@@ -2155,21 +2160,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             case 'coin.gift': {
                 const from = idOf(d.from);
                 if(s.party?.members?.[from]) {reject(d,'party_custody','Member money must be transferred from their own balance.');break;}
-                const free = !privateQuestsOf(s);
-                if (free) { giftFree(d, from); break; }
-                const quote = normText(d.said || '').replace(/[^a-z0-9]+/g, ' ').trim();
-                const amount = free ? coinEvidence(d.said, content) : null;
-                const giftId = `gift.${tag}.${hash32(`${from || d.from}|${quote}`)}`;
-                if (free && (d.repeat_of != null || (s.credits || []).some(c => c.gift?.id === giftId))) {
-                    reject(d, 'coin_already_received', 'an existing handover or its recount never creates another payment');
-                    break;
-                }
-                if (free && (!quote || !normText(prose).replace(/[^a-z0-9]+/g, ' ').includes(quote)
-                    || amount.cp === null || !amount.complete
-                    || /\b(?:promis(?:e|es|ed)\s+to\s+|(?:will|would|could|might)\s+|(?:i|he|she|they)['’]ll\s+)(?:give|pay|hand|pass|put|transfer)\b|\b(?:already|previously)\s+(?:gave|paid|handed|passed|put|transferred)\b/i.test(d.said))) {
-                    reject(d, 'coin_evidence', 'a gift needs a quoted current handover with an explicit currency amount; promises, recounts and invented quotes do not pay');
-                    break;
-                }
+                // Build .142: a campaign without formal private quests (every new one) books a gift only through giftFree.
+                // Build .281 (Wirtschaftsreview S1): what follows is the legacy private-quest path of historical campaigns
+                // alone (the wages of a private job, ENT-368); the free-path conditions after this return were dead.
+                if (!privateQuestsOf(s)) { giftFree(d, from); break; }
                 if (from === 'pc') { reject(d, 'coin', 'Alaric does not gift himself coin'); break; }
                 const refusal = coinRefusal(d, from);
                 if (refusal) {
@@ -2179,8 +2173,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     break;
                 }
                 const coin = s.entities.pc.sheet.coin_cp;
-                const cp = free ? amount.cp : evidenced(d.cp, d.said, d);
-                if (free && cp !== d.cp) emit({ t: 'note', d: { kind: 'amount.corrected', seq: d.seq, type: d.type, reported_cp: d.cp, said: d.said, cp } });
+                const cp = evidenced(d.cp, d.said, d);
                 if (cp === null) {
                     reject(d, 'coin', `${d.cp} cp is no sum the reply names`);
                     const correction = `Alaric's purse did not change: the ${d.cp} cp from ${String(d.from).slice(0, 60)} in the last reply were not booked (the reply names no such sum).`;
@@ -2191,7 +2184,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (wage) { deferSettlement(d, () => finishPayment(d, wage, from, cp), wage.job?.id); break; }
                 grant('envelope.give');
                 emit({ t: 'coin.changed', d: { id: 'pc', value: coin + cp, delta: cp, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}` } });
-                if (free) emit({ t: 'transaction.completed', d: { to: 'pc', from: from || String(d.from), cp, at: s.scene.at, gift: { id: giftId, said: String(d.said).slice(0, 300), why: String(d.why || 'a gift').slice(0, 120) } } });
                 break;
             }
             case 'coerce':
@@ -2356,7 +2348,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // with no catalog conflict still uses the established fallback (e.g. the boards from the woodpile).
             if (name && cPath && rulesetOf(s) >= 2 && (refusedDuplicateTake.has(k) || (s.scene.at === state.scene.at && namedLocalObjects(state, name).length))) {
                 if (!refusedDuplicateTake.has(k)) reject({ seq: Number(k), type: 'expected' }, 'object_identity', 'TAKE needs the existing object ID; no second copy was established');
-            } else if (name && !isLooseCoin(name)) emit({ t: 'object.created', d: { object: { id: uniqueObjectId(s, tag, name), name, kind: 'item', stack: false, qty: 1, unit: null, ...itemTraits(content, { name, balance: true }, s.clock.minute), holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'taken' } } } });
+            } else if (name && !isLooseCoin(name)) {
+                // .281 Etappe 5 (B15, ENT-358): as many as his TAKE step took (commands.js take: auth.takeQty), and the
+                // object is that step's own (the USE that waits for it reads it, below)
+                const units = Number.isSafeInteger(auth.takeQty?.[k]) && auth.takeQty[k] > 1 ? auth.takeQty[k] : 1;
+                const id = uniqueObjectId(s, tag, name);
+                emit({ t: 'object.created', d: { object: { id, name, kind: 'item', stack: false, qty: units, unit: null, ...itemTraits(content, { name, balance: true }, s.clock.minute), holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'taken' } } } });
+                takenByStep.set(String(k), id);
+            }
         }
         if ((type === 'buy' || type === 'pay') && e.taken_anyway === true) overreach(type === 'buy' ? 'purchase' : 'payment', `the reply had Alaric ${type === 'buy' ? 'take or use what he had not bought' : 'pay'} although he had not agreed`);
         if ((type === 'buy' || type === 'pay') && e.priced === true) {
@@ -2448,19 +2447,46 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // 4. what waited for the reply and did not happen
     step = { kind: 'conditional' };
     // Patch 3: what he uses of a thing he took in this very reply (commands.js use, condition 'taken'): the thing the
-    // story let him take, in the amount he uses; a tool stays his. Nothing taken, nothing used
-    for (const k of conditionals.filter((x) => !x.done && x.kind === 'use')) {
-        const got = events.filter((e) => (e.t === 'object.created' && e.d.object.holder?.entity === 'pc') || (e.t === 'object.moved' && e.d.to?.entity === 'pc'))
-            .map((e) => s.objects[e.t === 'object.created' ? e.d.object.id : e.d.split || e.d.id])
-            .filter((o) => o && o.holder?.entity === 'pc' && sameWant(k.name, o.name));
-        const o = got.at(-1);
-        if (!o) continue;
-        k.done = true;
-        if (['food', 'consumable'].includes(useOf(content, o))) {
-            const n = Math.min(k.qty || 1, o.qty ?? 1);
-            emit({ t: 'object.consumed', d: { id: o.id, by: 'pc', ...(n < (o.qty ?? 1) ? { qty: n } : {}) } });
+    // story let him take, in the amount he uses; a tool stays his. Nothing taken, nothing used.
+    // .281 Etappe 5 (Wirtschaftsreview B1, S2; ENT-358): bound to its own TAKE step (k.take), which the reply must
+    // confirm (expected.<take>.taken), and to the one object that step got him: what came into his hands under his take
+    // in this reply (a thing the reply put in his hands, a thing of this place or of a body here moved to him; never a
+    // purchase or a hand-over of the living), or that step's fallback object. Where several things came so, the one of
+    // this step's own goods and no other step's; never a namesake among everything he got. The same handler as his
+    // own USE books effect and consumption together (commands.js useItem): a potion heals, a full resource or a fight
+    // the reply brought refuses it, a tool stays his; a Return Stone or a Skill Stone is not used after a reply
+    const ownTakes = Object.keys(auth.takeNames || {});
+    const takenNow = () => {
+        const ids = [];
+        for (const e of events) {
+            if (e.t === 'object.created' && e.d.object.holder?.entity === 'pc' && e.d.object.source?.how === 'taken') ids.push(e.d.object.id);
+            else if (e.t === 'object.moved' && e.d.to?.entity === 'pc') {
+                const from = state.objects[e.d.id]?.holder || events.find((x) => x.t === 'object.created' && x.d.object.id === e.d.id)?.d.object.holder;
+                if (from?.loc || (from?.entity && from.entity !== 'pc' && statusOf(s, from.entity) === 'dead')) ids.push(e.d.split || e.d.id);
+            }
         }
-        emit({ t: 'cmd.completed', d: { seq: k.seq, ok: true, reason: null } });
+        return [...new Set(ids)].filter((id) => s.objects[id]?.holder?.entity === 'pc');
+    };
+    for (const k of conditionals.filter((x) => !x.done && x.kind === 'use')) {
+        const own = String(k.take);
+        if (expected[own]?.taken !== true) continue; // his TAKE did not happen: nothing used (cmd.expired below)
+        const others = new Set([...takenByStep].filter(([key]) => key !== own).map(([, id]) => id));
+        const ids = takenByStep.has(own) ? [takenByStep.get(own)] : takenNow().filter((id) => !others.has(id));
+        const name = (auth.takeNames || {})[own] || k.name;
+        const pick = ids.length === 1 && (ownTakes.length <= 1 || takenByStep.has(own)) ? ids
+            : ids.filter((id) => sameGoods(name, s.objects[id].name) && !ownTakes.some((x) => x !== own && sameGoods(auth.takeNames[x], s.objects[id].name)));
+        if (!ids.length) continue;
+        k.done = true;
+        if (pick.length !== 1) {
+            const line = `NOT USED — ${name}: it is not clear which of the things he took in the last reply his take (step ${own}) got him; nothing was used up, it all stays his.`;
+            emit({ t: 'cmd.completed', d: { seq: k.seq, ok: false, reason: 'which taken thing' } });
+            system.push(line); corrections.push(line);
+            continue;
+        }
+        const r = useItem(s, content, s.objects[pick[0]], { qty: k.qty, seq: k.seq, emit, c: cPath, after: true });
+        const ok = r.status === 'resolved';
+        emit({ t: 'cmd.completed', d: { seq: k.seq, ok, reason: ok ? null : r.reason || r.status } });
+        if (!ok) { system.push(r.line); corrections.push(r.line); }
     }
     for (const k of conditionals.filter(x => x.kind === 'craft')) {
         const material = s.objects[k.material];
@@ -3012,7 +3038,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return refuse('engine_booked', 'proceeds or change of a trade come only through the trade itself (its accepted bid or offer), never as a gift', 'proceeds of a trade are paid only through its accepted bid or offer');
         if (d.relation !== 'independent')
             return refuse('coin_relation', 'the report does not say whether this coin is a gift or part of a trade', 'it is not known what this coin is for');
-        if (ev.state !== 'verified' || /\b(?:promis(?:e|es|ed)\s+to\s+|(?:will|would|could|might)\s+|(?:i|he|she|they)['’]ll\s+)(?:give|pay|hand|pass|put|transfer)\b|\b(?:already|previously)\s+(?:gave|paid|handed|passed|put|transferred)\b/i.test(`${d.said || ''} ${money?.quote || ''}`))
+        // Build .281 (Wirtschaftsreview U2/S6, ENT-365): the report's phase says the coin changes hands now; the reply's
+        // own words are checked at the handover itself, the clause of its money words. A promise or an earlier favour told
+        // elsewhere in the sentence ("'This will pay for your trouble,' Tam says, and presses five copper …") decides
+        // nothing; a handover clause that only promises or recounts ("he will give him five copper") still pays nothing.
+        const places = ev.source?.money?.length ? ev.source.money : at ? [at] : [];
+        const notNow = places.some((r) => { const c = clauseOf(prose, r.start, r.end); return PROMISED_OR_PAST.test(prose.slice(c.start, c.end)); });
+        if (ev.state !== 'verified' || notNow)
             return refuse('coin_evidence', ev.state === 'incomplete' ? 'the handed-over amount is not complete in the reply' : 'a gift needs the exact words of a current handover with its full amount; promises, recounts and invented quotes do not pay', 'the reply does not show this amount handed over now');
         if (from === 'pc') { reject(d, 'coin', 'Alaric does not gift himself coin'); return; }
         if (at && giftRanges.some(r => r.start < at.end && at.start < r.end)) return refuse('coin_already_received', 'the same handover is reported twice in this reply', 'it is the same handover as another report');
@@ -3046,10 +3078,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (paidSale) return { rule: 'engine_booked', why: `sale proceeds come only through an accepted bid; the sale credited here (${String(paidSale.for).slice(0, 80)}, ${paidSale.cp} cp) is not paid again`, fix: `only the sale of ${String(paidSale.for).slice(0, 80)} was credited (${paidSale.cp} cp); a recount is not another handover, and anything else is not sold until its bid is accepted` };
         // Build .142 (§4.3 "Quell-, Transaktions-… prüfungen bleiben nötig"; batch 20 T26): coin whose own why names it the
         // payment for goods Alaric still holds is the price of a sale that did not happen – whatever relation the report
-        // gives it; the sale pays only through its accepted bid, the goods stay his
+        // gives it; the sale pays only through its accepted bid, the goods stay his.
+        // Build .281 (Wirtschaftsreview U1, ENT-365): a word the why shares with something he carries decides nothing by
+        // itself ("payment for clearing the crystal beetle nest" while he carries beetle plates is a wage). That coin is
+        // the price of a sale only where a sale of exactly that thing to this giver is on record: his own sale decision
+        // for it (to this buyer or to anyone), an open bid of the giver covering it, or the giver's bid in this reply.
+        const forSale = (o) => s.decisions.some((x) => x.kind === 'sale' && x.object === o.id && (!x.seller || x.seller === from))
+            || openOffers(s).some((x) => x.bid && x.seller === from && (x.lines || []).some((l) => l.object === o.id))
+            || fw.accept.some((x) => x.type === 'bid' && idOf(x.buyer) === from && (x.lines || []).some((l) => objectRef(l.object)?.id === o.id));
         const unsold = !extra && /\b(?:payment|sale|price|proceeds|sold)\b/i.test(d.why || '') && from && s.entities[from]?.kind === 'npc'
             && Object.values(s.objects || {}).find((o) => o.holder?.entity === 'pc' && keyWords(o.name).length
-                && keyWords(o.name).filter((w) => purpose.includes(w)).length >= Math.min(2, keyWords(o.name).length));
+                && keyWords(o.name).filter((w) => purpose.includes(w)).length >= Math.min(2, keyWords(o.name).length) && forSale(o));
         if (unsold) return { rule: 'engine_booked', why: `coin for ${String(unsold.name).slice(0, 80)}, which Alaric still holds, is the price of a sale: it pays only through an accepted bid`, fix: `${String(unsold.name).slice(0, 80)} was not sold and stays his; a sale pays only when Alaric accepts a matching bid` };
         if (giver?.kind === 'npc' && statusOf(s, from) !== 'dead' && s.scene.present.includes(from)) {
             // … and does not say a trade was booked when only an offer or an open sale exists this turn
@@ -3674,6 +3713,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
 
     function objectNew(d, settling = false) {
+        // .281 Etappe 5 (B13, ENT-358): a thing exists at least once, in whole units (delta-1.20: object.new qty >= 1)
+        // Refused like a schema error (rejectThrough): no namesake fallback of his TAKE and no move of it by that name
+        if (d.qty != null && !(Number.isSafeInteger(d.qty) && d.qty >= 1)) {
+            if (typeof d.name === 'string') {
+                objectsNew.set(normText(d.name), null);
+                for (const [key, name] of Object.entries(auth.takeNames || {})) if (normText(name) === normText(d.name)) refusedDuplicateTake.add(key);
+            }
+            reject(d, 'object_quantity', 'an object exists at least once, in whole units');
+            return;
+        }
         const holder = holderOf(d.holder);
         if (!holder) { reject(d, 'object', `unknown holder ${String(d.holder).slice(0, 40)}`); return; }
         if (camp && holder.entity === 'pc' && !(camp.gather || []).some(n => sameGoods(n, d.name))) {
@@ -3766,6 +3815,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (giver && s.entities[giver]?.kind === 'npc' && (!s.scene.present.includes(giver)
                 || blockedPeople.has(normText(giver)) || blockedPeople.has(normText(s.entities[giver].name || '')))) {
                 reject(d, 'npc_presence', 'an NPC handover needs the giver present at this story step; use enter for an actual arrival');
+                return;
+            }
+            // .281 Etappe 5 (Wirtschaftsreview B8, ENT-363): the dead hand nothing over. What a body holds becomes his as
+            // a thing on the ground does (commands.js take): by his own take, where the body lies
+            if (giver && statusOf(s, giver) === 'dead' && (!s.scene.present.includes(giver) || !(auth.take || []).length)) {
+                reject(d, 'pc_inventory', 'what a body holds becomes his only by his own take, where the body lies');
                 return;
             }
         }
@@ -3970,7 +4025,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // the one its own words carry, never a coin amount found elsewhere in the reply. A line whose figures disagree,
         // or whose words carry no price at all, is not recorded (the story is told so); a line with a price that does
         // not bind (conditional, or unconfirmed) is recorded as information that cannot be bought.
-        const terms = true;
+        // Build .281 (Wirtschaftsreview S1): the constant switch "terms = true" and its three dead branches are gone.
         const quoted = (l) => { const at = typeof l.said === 'string' ? findQuote(prose, l.said) : { state: 'missing' };
             const q = priceEvidence(l.pricing, { source: prose, content, units: l.qty ?? 1, reported: l.price_cp, within: at.state === 'found' ? at : null, goods: [l.what], ownCurrency: true });
             return q.state === 'verified' ? q.cp : null; };
@@ -3978,7 +4033,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const named = l.kind === 'goods' ? itemProfile(content, {name:l.what, balance:true, effect:l.effect, teaches:l.teaches}) : null;
             const regular = l.kind === 'goods' && l.equipment !== false && (l.base != null || l.equipment === true || (named?.kind === 'gear' && content.gear.instances.market_factors[named.rank])) && (!named?.rank || content.gear.instances.market_factors[named.rank]);
             if (regular && !(named?.rank === 'E' && named.kind === 'gear' && !l.base && !l.quality)) {
-                const said = terms ? quoted(l) : evidenced(l.price_cp, l.said, d);
+                const said = quoted(l);
                 const existing = openOffers(s).filter(o=>!o.bid && o.seller===seller).flatMap(o=>o.lines).find(x=>normText(l.what) === normText(x.what) && (x.qty??1)===(l.qty??1) && x.price_cp===said);
                 if(existing) return {...existing,engine_price:true};
                 const profile = gearOfferProfile(content,l);
@@ -3989,11 +4044,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 }
                 const price_cp = gearRetailPrice(content,profile) * (l.qty ?? 1);
                 // the engine's price needs no words; whether the seller offers it now still does
-                const t = terms ? dealTerms(l, { units: l.qty ?? 1, reported: l.price_cp, enginePrice: price_cp }) : null;
+                const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_cp, enginePrice: price_cp });
                 return {...l, what:gearOfferName(profile), appearance:l.what, profile, price_cp, engine_price:true, price_changed: said !== price_cp,
-                    ...(t ? { terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why } : {})};
+                    terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why};
             }
-            if (!terms) return {...l,raw_line:l,raw_price:l.price_cp,price_cp:evidenced(l.price_cp,l.said,d)};
             const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_cp, note: { seq: d.seq, type: d.type } });
             if (t.contradicted) return { ...l, raw_line: l, raw_price: l.price_cp, price_cp: null, why: t.why };
             return { ...l, raw_line: l, raw_price: l.price_cp, price_cp: t.price, terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why };
@@ -4054,7 +4108,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Build .142: the same terms are part of "the same price"; an unconfirmed new report never closes a standing offer
         const same = openOffers(s).filter((o) => !o.bid && !o.canon && o.seller === seller && o.lines.some((x) => lines.some((l) => sameArticle(l,x))));
         if (same.length && same.every((o) => lines.every((l) => o.lines.some((x) => sameArticle(l,x) && x.price_cp === l.price_cp && (x.qty ?? 1) === (l.qty ?? 1) && (x.terms ?? 'firm') === (l.terms ?? 'firm'))))) return;
-        for (const o of same) if (lines.some((l) => (l.terms ?? 'firm') !== 'unverified' && o.lines.some((x) => sameArticle(l, x)))) emit({ t: 'offer.closed', d: { id: o.id, status: 'repriced' } });
+        // .281 Etappe 5 (Wirtschaftsreview B5; ENT-354, ENT-360): a new price replaces exactly the positions it prices
+        // anew; the seller's other positions stay on offer (until .281 the whole offer closed)
+        for (const o of same) closeLines(s, emit, o.id, o.lines.filter((x) => lines.some((l) => (l.terms ?? 'firm') !== 'unverified' && sameArticle(l, x))).map((x) => x.id), 'repriced');
         // K2 (.175): a line for a thing the story already shows here or in the seller's hands names that object
         const taken = new Set(); // .178 (P3): one displayed thing is named by one line of the offer
         for (const l of lines) { const shown = displayedWare(s, l, { seller, at: s.scene.at, taken }); if (shown) { l.object = shown; taken.add(shown); } }
@@ -4236,7 +4292,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 || price < consents.reduce((sum, x) => sum + x.min_cp, 0)) return;
             grant('player.sell');
             const result = bookSale(s, emit, { offer: s.offers[id], buyer, cp: price, what: goods,
-                items: lines.map(l => ({ ref: l.object, units: l.qty, splitId: `${l.object}_${tag}_${d.seq}` })) });
+                items: lines.map(l => ({ ref: l.object, units: l.qty, splitId: `${l.object}_${tag}_${d.seq}` })),
+                floor: consents.reduce((sum, x) => sum + x.min_cp, 0) });
             if (result.error) { reject(d, 'sale', result.error); return; }
             emit({ t: 'offer.closed', d: { id, status: 'accepted' } });
             for (const dec of consents) {
@@ -4338,7 +4395,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             emit({ t: 'decision.closed', d: { id: dec.id, status: 'not_held' } });
             return;
         }
-        const booked = bookSale(s, emit, { ref: dec.object, units: n.units, buyer, cp: price, what: unitsText(dec.what, n.units), splitId: `${dec.object}_${tag}` });
+        const booked = bookSale(s, emit, { ref: dec.object, units: n.units, buyer, cp: price, what: unitsText(dec.what, n.units), splitId: `${dec.object}_${tag}`, floor: dec.min_cp });
         if (booked.error) { system.push(`NOT SOLD — ${dec.what}: ${booked.error}`); return; }
         emit({ t: 'decision.closed', d: { id: dec.id, status: 'sold' } });
         emit({ t: 'cmd.completed', d: { seq: dec.seq, ok: true } });

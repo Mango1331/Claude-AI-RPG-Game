@@ -23,11 +23,17 @@ test('two quantities, one 21 cp purchase, exact physical stacks',()=>{
     const s=market(), quote=pricePositions(s.offers['offer.market'],rows);
     assert.equal(quote.cp,21);
     const {events,result}=buy(s,quote.picks,21); assert.equal(result.error,undefined,result.error);
-    assert.deepEqual(events.map(e=>e.t),['transaction.completed','coin.changed','object.moved','object.moved','offer.closed']);
+    // .281 Etappe 5 (Wirtschaftsreview B5; ENT-354): part of each lot bought, the rest of both stays on offer (until .281
+    // the offer closed with the first purchase); the same cart again is more than is left of the bandages
+    assert.deepEqual(events.map(e=>e.t),['transaction.completed','coin.changed','object.moved','object.moved']);
     assert.equal(s.entities.pc.sheet.coin_cp,29);
     assert.deepEqual(events.filter(e=>e.t==='object.moved').map(e=>[e.d.id,e.d.qty]),[['obj.r',2],['obj.b',3]]);
     assert.equal(s.objects['obj.r'].qty,3);assert.equal(s.objects['obj.b'].qty,2);
     assert.equal(buy(s,quote.picks,21).events.length,0);
+    assert.deepEqual([s.offers['offer.market'].status,s.offers['offer.market'].lines.map(l=>[l.id,l.sold])],['open',[['r',2],['b',3]]]);
+    const rest=pricePositions(s.offers['offer.market'],[{id:'r',units:3},{id:'b',units:2}]);
+    const last=buy(s,rest.picks,rest.cp);assert.equal(last.result.error,undefined,last.result.error);
+    assert.deepEqual([last.events.at(-1),s.offers['offer.market'].status],[{t:'offer.closed',d:{id:'offer.market',status:'accepted'}},'accepted']);
 });
 test('changes to an individual price, stock, terms or funds refuse before the first event',()=>{
     for(const change of ['same total','short stock','missing','wrong holder','low funds','conditional','duplicate object']) {

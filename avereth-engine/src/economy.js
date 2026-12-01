@@ -50,15 +50,29 @@ const SMALL = { a: 1, an: 1, one: 1, single: 1, two: 2, three: 3, four: 4, five:
 
 const ORDINAL = { second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10 };
 
-/** "two", "twenty-five", "a hundred", "3", "a dozen" -> number, or null. */
+/** Build .281 (S5): the number words every reader shares (finance_evidence builds its range words from them). */
+export const NUMBER_WORDS = Object.freeze(Object.keys(SMALL));
+
+// Build .281 (Wirtschaftsreview B2/S5, ENT-359): one reading of numbers for every money path (offer, bid, gift, his own
+// payment) and the plain number readers below. A digit group with thousands separators ("1,200") and a decimal ("2.5")
+// are one number each; two separate digit groups are never added up ("1,200" was read as 1 + 200, "5, 10" as 15).
+const DIGITS = String.raw`(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d+\.\d+)(?!\d|[.,]\d)`;
+const COIN_TOKEN = new RegExp(String.raw`${DIGITS}|[a-z0-9]+(?:'[a-z0-9]+)*`, 'g');
+const PLAIN_TOKEN = new RegExp(String.raw`${DIGITS}|[a-z0-9]+`, 'g');
+/** The value of a digit token ("3", "1,200", "2.5"), else null. */
+const digitValue = (w) => /^\d[\d,]*(?:\.\d+)?$/.test(String(w)) ? Number(String(w).replace(/,/g, '')) : null;
+
+/** "two", "twenty-five", "a hundred", "3", "1,200", "a dozen" -> number, or null. */
 function numberOf(words) {
     const w = words.filter((x, i) => x && x !== 'and' && !(['a', 'an'].includes(x) && words[i + 1] === 'single'));
     if (!w.length) return null;
-    if (w.length === 1 && /^\d+$/.test(w[0])) return Number(w[0]);
+    if (w.length === 1 && digitValue(w[0]) !== null) return digitValue(w[0]);
+    // two digit groups side by side are two numbers, never their sum
+    if (w.filter((x) => digitValue(x) !== null).length > 1) return null;
     let total = 0;
     let cur = 0;
     for (const x of w) {
-        if (/^\d+$/.test(x)) cur += Number(x);
+        if (digitValue(x) !== null) cur += digitValue(x);
         else if (x === 'hundred') cur = (cur || 1) * 100;
         else if (x === 'dozen') cur = (cur || 1) * 12;
         else if (SMALL[x] !== undefined) cur += SMALL[x];
@@ -66,6 +80,30 @@ function numberOf(words) {
     }
     total += cur;
     return total || null;
+}
+
+/** Build .281: a run of number words as an exact [numerator, denominator] ("2.5" = [25, 10]); a decimal stands alone. */
+function rational(words) {
+    const n = numberOf(words);
+    if (n === null) return null;
+    const decimal = words.find((w) => /^\d+\.\d+$/.test(w));
+    if (!decimal) return [n, 1];
+    if (words.filter((w) => w && w !== 'and').length !== 1) return null;
+    return [Number(decimal.replace('.', '')), 10 ** decimal.split('.')[1].length];
+}
+
+// Build .281 (ENT-359): a fraction of a coin is read exactly or not at all. "half" stands before its money ("half a
+// silver", "half a dozen copper") or after it ("a silver and a half"); a quarter or an ordinal part ("three quarters of a
+// silver", "a tenth of a gold") needs its "of". A result that is no whole Copper ("three quarters of a silver" = 7.5)
+// is incomplete; nothing is rounded, and no fraction is dropped from its money.
+const HALVES = new Set(['half', 'halves']);
+const QUARTERS = new Set(['quarter', 'quarters']);
+function denominator(w, of) {
+    if (HALVES.has(w)) return 2;
+    if (!of) return null;
+    if (QUARTERS.has(w)) return 4;
+    const n = ORDINAL[w] ?? ORDINAL[String(w).replace(/s$/, '')];
+    return n > 2 ? n : null;
 }
 
 /** Numeric/word amounts share one tokenizer; apostrophes inside words are never currency separators. */
@@ -101,42 +139,95 @@ function cleanView(raw) {
 
 export function coinEvidence(text, content) {
     const { clean, map } = cleanView(String(text ?? ''));
-    const tokens = [...clean.matchAll(/[a-z0-9]+(?:'[a-z0-9]+)*/g)].map(m => ({ word: m[0], start: m.index, end: m.index + m[0].length }));
+    const tokens = [...clean.matchAll(COIN_TOKEN)].map(m => ({ word: m[0], start: m.index, end: m.index + m[0].length }));
     const parts = [];
     let complete = true;
     const currency = content.rules.currency;
-    for (let i = 0; i < tokens.length; i++) {
-        if (!/^(?:gold|golds|g|silver|silvers|s|copper|coppers|cp|c)$/.test(tokens[i].word)) continue;
-        let j = i;
-        // Build .138 (corpus b17-warrior#134: "Ten and eighteen. Forty copper." read as 68): the amount's number words
-        // end at a sentence boundary; numbers of the sentence before are other prices
-        while (j > 0 && (/^\d+$/.test(tokens[j - 1].word) || SMALL[tokens[j - 1].word] !== undefined || ['hundred', 'and'].includes(tokens[j - 1].word))
+    const COIN = /^(?:gold|golds|g|silver|silvers|s|copper|coppers|cp|c)$/;
+    // Build .281: two tokens of one phrase stand with nothing but spaces between them
+    const tight = (a, b) => a >= 0 && b < tokens.length && clean.slice(tokens[a].end, tokens[b].start).trim() === '';
+    const fractionWord = (t) => !!t && (HALVES.has(t.word) || QUARTERS.has(t.word));
+    // Build .138 (corpus b17-warrior#134: "Ten and eighteen. Forty copper." read as 68): the amount's number words
+    // end at a sentence boundary; numbers of the sentence before are other prices
+    const runBefore = (k) => {
+        let j = k;
+        while (j > 0 && (digitValue(tokens[j - 1].word) !== null || SMALL[tokens[j - 1].word] !== undefined || ['hundred', 'and'].includes(tokens[j - 1].word))
             && !/[.;!?]/.test(clean.slice(tokens[j - 1].end, tokens[j].start))) j--;
-        while (j < i && tokens[j].word === 'and') j++;
-        const n = numberOf(tokens.slice(j, i).map(t => t.word));
-        if (n === null) {
-            // An unquantified currency is not zero: "eight copper and the silver" is only a partial sum.
-            if (/^(?:gold|golds|silver|silvers|copper|coppers|cp)$/.test(tokens[i].word)) complete = false;
-            continue; // a gold necklace or a person's initial names no price
-        }
-        // Build .107 (audit of .106: "five silver and not a copper less" read as two prices): "not a (single) copper"
-        // names no sum of its own; it insists on the other one
-        if (tokens[j - 1]?.word === 'not' || (tokens[j - 1]?.word === 'single' && tokens[j - 3]?.word === 'not')) continue;
+        while (j < k && tokens[j].word === 'and') j++;
+        return j;
+    };
+    for (let i = 0; i < tokens.length; i++) {
+        if (!COIN.test(tokens[i].word)) continue;
         const unit = tokens[i].word[0];
         const factor = unit === 'g' ? currency.copper_per_silver * currency.silver_per_gold : unit === 's' ? currency.copper_per_silver : 1;
-        let amount = n * factor, end = tokens[i].end;
+        // value: the number of coins as [numerator, denominator] (Build .281, ENT-359: exact, never rounded)
+        let j, value, fraction = false, unclear = false;
+        if (fractionWord(tokens[i - 1]) && tight(i - 1, i)) {
+            // Build .281: a fraction right before the coin: "a half silver", "two and a half silver", "three quarters silver"
+            const f = i - 1, den = HALVES.has(tokens[f].word) ? 2 : 4;
+            const num = tight(f - 1, f) ? numberOf([tokens[f - 1].word]) : null;
+            if (num === null) { complete = false; continue; } // "half silver" names no amount
+            j = f - 1; value = [num, den]; fraction = true;
+            if (tokens[f - 2]?.word === 'and' && tight(f - 2, f - 1)) {
+                const w = runBefore(f - 2);
+                const whole = w < f - 2 ? rational(tokens.slice(w, f - 2).map(t => t.word)) : null;
+                if (whole) { value = [whole[0] * den + num * whole[1], whole[1] * den]; j = w; }
+            }
+        } else {
+            j = runBefore(i);
+            value = rational(tokens.slice(j, i).map(t => t.word));
+            if (value === null) {
+                // An unquantified currency is not zero: "eight copper and the silver" is only a partial sum.
+                if (/^(?:gold|golds|silver|silvers|copper|coppers|cp)$/.test(tokens[i].word)) complete = false;
+                continue; // a gold necklace or a person's initial names no price
+            }
+            // Build .107 (audit of .106: "five silver and not a copper less" read as two prices): "not a (single) copper"
+            // names no sum of its own; it insists on the other one
+            if (tokens[j - 1]?.word === 'not' || (tokens[j - 1]?.word === 'single' && tokens[j - 3]?.word === 'not')) continue;
+            // Build .281: a fraction before the number: "half a silver" (5), "three quarters of a silver" (7.5)
+            let k = j - 1;
+            const of = tokens[k]?.word === 'of' && tight(k, j);
+            if (of) k--;
+            const den = k >= 0 && tight(k, of ? k + 1 : j) ? denominator(tokens[k].word, of) : null;
+            if (den) {
+                const num = tight(k - 1, k) ? numberOf([tokens[k - 1].word]) : null;
+                value = [value[0] * (num ?? 1), value[1] * den]; fraction = true; j = num !== null ? k - 1 : k;
+            } else {
+                // a half (or a quarter of) the words do not make exact ("half the forty copper", "a quarter of the forty
+                // copper") is no amount of its own; "the east quarters, two silver a night" names lodging, no fraction
+                let h = j - 1;
+                for (let skip = 0; skip < 2 && ['of', 'the'].includes(tokens[h]?.word) && tight(h, h + 1); skip++) h--;
+                const ofPart = tokens[h + 1]?.word === 'of';
+                if ((HALVES.has(tokens[h]?.word) || (ofPart && QUARTERS.has(tokens[h]?.word))) && tight(h, h + 1)) { unclear = true; fraction = true; j = h; }
+            }
+        }
+        let end = tokens[i].end;
+        // Build .281: a fraction after the coin: "a silver and a half" (15). A half joined to the next word ("a silver and
+        // a half-loaf") is that thing's, not the coin's; a half before another coin ("… and a half silver") is that coin's.
+        if (!fraction && tokens[i + 1]?.word === 'and' && fractionWord(tokens[i + 3]) && tight(i, i + 1) && tight(i + 1, i + 2) && tight(i + 2, i + 3)) {
+            const num = numberOf([tokens[i + 2].word]);
+            const after = tokens[i + 4];
+            const joined = /^-[a-z]/i.test(String(text ?? '').slice(map[tokens[i + 3].end - 1] + 1));
+            if (num !== null && !joined && !(after && COIN.test(after.word) && tight(i + 3, i + 4))) {
+                const den = HALVES.has(tokens[i + 3].word) ? 2 : 4;
+                value = [value[0] * den + num * value[1], value[1] * den]; fraction = true; end = tokens[i + 3].end;
+            }
+        }
+        const n = value[0] / value[1];
+        // whole Copper only: "three quarters of a silver" (7.5 cp) or "2.25 silver" is no amount of whole coin
+        let amount = (value[0] * factor) % value[1] === 0 ? (value[0] * factor) / value[1] : null;
         // Common silver shorthand: "one silver eight" = one silver + eight copper.
         // Never silently ignore a dangling numeric suffix or invent its unit elsewhere.
         const next = tokens[i + 1], after = tokens[i + 2];
         const small = (t) => !!t && (/^\d+$/.test(t.word) || (SMALL[t.word] !== undefined && !['a', 'an'].includes(t.word)));
-        if (small(next) && !/^(?:gold|golds|silver|silvers|copper|coppers|cp|c|s|g)$/.test(after?.word || '')) {
+        if (!fraction && small(next) && !/^(?:gold|golds|silver|silvers|copper|coppers|cp|c|s|g)$/.test(after?.word || '')) {
             const lower = numberOf([next.word]);
             // Build .107: "one silver five a night" is the same shorthand before a rate
             const boundary = !after || /[,;.!?]/.test(clean.slice(next.end, after.start)) || /^(?:for|each|yes|done|please|a|an|per|apiece)$/.test(after.word);
-            if (unit !== 's' || lower === null || lower >= currency.copper_per_silver || !boundary)
-                return { cp: null, mentions: [amount], compound: false, complete, sums: [] };
+            if (unit !== 's' || lower === null || lower >= currency.copper_per_silver || !boundary || amount === null)
+                return { cp: null, mentions: amount === null ? [] : [amount], compound: false, complete, sums: [] };
             amount += lower; end = next.end;
-        } else if (unit === 's' && next?.word === 'and' && small(after) && clean.slice(next.end, after.start).trim() === ''
+        } else if (!fraction && amount !== null && unit === 's' && next?.word === 'and' && small(after) && clean.slice(next.end, after.start).trim() === ''
             && (!tokens[i + 3] || /[,;.!?]/.test(clean.slice(after.end, tokens[i + 3].start)))) {
             // Build .138 (batch 20 #106: "eighty-four copper—eight silver and four"): the same shorthand with "and" at
             // the end of the phrase; "two silver and four plates" names no copper
@@ -146,20 +237,22 @@ export function coinEvidence(text, content) {
         // Build .138 (batch 20 #218: "Three coppers, then a fourth added after a moment's thought" was booked as 3): a
         // coin added to the same handover. "a fourth added" counts to four; "two more" adds two; any other addition
         // ("a few more") leaves the sum unresolved. A later unrelated number ("the fourth stall") adds nothing.
+        // Build .281: nothing is added to a fraction or to an amount of no whole Copper; it stays unresolved
         const tail = clean.slice(end).split(/[.;!?]/)[0];
         const ordinal = tail.match(/^[\s,]*(?:then|and|plus|with)\s+(?:a|an)\s+(second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)(?:\s+(?:one|coin|piece))?\s+(?:added|on top|more|besides|for good measure)\b/);
         const more = tail.match(/^[\s,]*(?:then|and|plus)\s+([a-z0-9]+(?: (?!more\b)[a-z]+)?|another)(?:\s+more)?(?:\s+(?:coins?|pieces?))?(?=\s*(?:,|$|added\b|on top\b|for good measure\b))/);
         const vague = /^[\s,]*(?:then|and|plus)\s+(?:a few|some|several|a couple)\s+more\b/.test(tail);
         if (ordinal) {
             const count = ORDINAL[ordinal[1]];
-            if (count === n + 1) amount += factor; else complete = false;
+            if (!fraction && amount !== null && count === n + 1) amount += factor; else complete = false;
         } else if (more && (more[1] === 'another' || /\bmore\b/.test(more[0]))) {
             const extra = more[1] === 'another' ? 1 : numberOf(more[1].split(' '));
-            if (extra === null) complete = false; else amount += extra * factor;
+            if (extra === null || fraction || amount === null || !Number.isInteger(extra)) complete = false; else amount += extra * factor;
         } else if (vague) complete = false;
-        parts.push({ cp: amount, unit, start: tokens[j].start, end });
+        if (unclear || amount === null) { complete = false; amount = null; }
+        parts.push({ cp: amount, unit, start: tokens[j].start, end, fraction });
     }
-    const cp = parts.length && !tokens.some(t => t.word === 'half') ? parts.reduce((n, p) => n + p.cp, 0) : null;
+    const cp = parts.length && parts.every((p) => p.cp !== null) ? parts.reduce((n, p) => n + p.cp, 0) : null;
     // "one silver and five copper" is one sum; two prices with intervening prose are not.
     // Build .138: one mixed sum runs from the higher unit to the lower ("eighty-four copper—eight silver" is two sums)
     const rank = { g: 3, s: 2, c: 1 };
@@ -167,17 +260,21 @@ export function coinEvidence(text, content) {
         && parts.every((p, i) => !i || (rank[p.unit] < rank[parts[i - 1].unit] && /^[\s,]*(?:and\s*)?$/.test(clean.slice(parts[i - 1].end, p.start))));
     // Build .138: the sums the text says, each mixed-currency sum ("one gold four silver") once, in falling units; the
     // trade reading compares them ("140 copper — that's 1 gold 4 silver" says one sum twice)
+    // Build .281 (ENT-359): a sum with no exact whole-Copper amount stays in the list with cp null, its place known, so a
+    // quote of a part of it ("a silver" of "half a silver") is never read as an amount; fraction marks a sum whose
+    // fraction words belong to it
     const sums = [];
     for (const [i, p] of parts.entries()) {
         const prev = parts[i - 1];
         if (prev && rank[p.unit] < rank[prev.unit] && /^[\s,]*(?:and\s*)?$/.test(clean.slice(prev.end, p.start))) {
             const last = sums.at(-1);
-            last.cp += p.cp; last.end = p.end;
-        } else sums.push({ cp: p.cp, start: p.start, end: p.end });
+            last.cp = last.cp === null || p.cp === null ? null : last.cp + p.cp; last.end = p.end;
+            if (p.fraction) last.fraction = true;
+        } else sums.push({ cp: p.cp, start: p.start, end: p.end, ...(p.fraction ? { fraction: true } : {}) });
     }
     // Build .142: each sum also as its range in the raw text (raw_start inclusive, raw_end exclusive)
     for (const x of sums) { x.raw_start = map[x.start]; x.raw_end = map[x.end - 1] + 1; }
-    return { cp, mentions: parts.map(p => p.cp), compound, complete, sums };
+    return { cp, mentions: parts.filter((p) => p.cp !== null).map(p => p.cp), compound, complete, sums };
 }
 
 /** "two silver" -> 20; "a silver and five coppers" -> 15; no stated whole-coin amount -> null. */
@@ -190,39 +287,45 @@ export function coinMentions(text, content) {
     return coinEvidence(text, content).mentions;
 }
 
+// Build .281 (S5): the plain number readers below are views of the same tokens and numbers as the coin reader: one
+// number per digit group ("1,200" is 1200, never 1 and 200 or their sum 201), and two digit groups side by side are two
+// numbers ("5 10" is 5 and 10, never 15).
+const plainWords = (text) => [...String(text ?? '').toLowerCase().replace(/[-–]/g, ' ').matchAll(PLAIN_TOKEN)].map((m) => m[0]);
+const runWord = (w) => digitValue(w) !== null || (SMALL[w] !== undefined && !['a', 'an', 'single'].includes(w)) || w === 'hundred';
+function numberRunsOf(text) {
+    const runs = [];
+    let run = [];
+    for (const w of plainWords(text)) {
+        if (runWord(w)) {
+            if (digitValue(w) !== null && run.some((x) => digitValue(x) !== null)) { runs.push(run); run = []; }
+            run.push(w);
+        } else if (run.length) { runs.push(run); run = []; }
+    }
+    if (run.length) runs.push(run);
+    return runs;
+}
+
 /** Every number a text says, in digits or words ("two", "twelve", "twenty five", "200"). */
 export function numbersIn(text) {
-    const tokens = String(text ?? '').toLowerCase().replace(/[-–]/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
     const out = new Set();
-    let run = [];
-    const flush = () => { if (run.length) { const n = numberOf(run); if (n !== null) out.add(n); for (const w of run) { const m = numberOf([w]); if (m !== null && !['a', 'an'].includes(w)) out.add(m); } } run = []; };
-    for (const w of tokens) {
-        if (/^\d+$/.test(w) || (SMALL[w] !== undefined && !['a', 'an', 'single'].includes(w)) || w === 'hundred') run.push(w);
-        else flush();
+    for (const run of numberRunsOf(text)) {
+        const n = numberOf(run);
+        if (n !== null) out.add(n);
+        for (const w of run) { const m = numberOf([w]); if (m !== null && !['a', 'an'].includes(w)) out.add(m); }
     }
-    flush();
     return out;
 }
 
 /** Build .142: the numbers a text names, one per run of number words ("twenty-four" is 24, not 20 and 4). */
 export function numberRuns(text) {
-    const tokens = String(text ?? '').toLowerCase().replace(/[-–]/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
-    const out = [];
-    let run = [];
-    const flush = () => { if (run.length) { const n = numberOf(run); if (n !== null) out.push(n); } run = []; };
-    for (const w of tokens) {
-        if (/^\d+$/.test(w) || (SMALL[w] !== undefined && !['a', 'an', 'single'].includes(w)) || w === 'hundred') run.push(w);
-        else flush();
-    }
-    flush();
-    return out;
+    return numberRunsOf(text).map((run) => numberOf(run)).filter((n) => n !== null);
 }
 
 /** Build .138: the number a text ends with, in digits or words ("…, fifty-six" -> 56), or null. */
 export function trailingNumber(text) {
-    const words = String(text ?? '').toLowerCase().replace(/[-–]/g, ' ').split(/[^a-z0-9]+/).filter(Boolean);
+    const words = plainWords(text);
     const run = [];
-    while (words.length && (/^\d+$/.test(words.at(-1)) || (SMALL[words.at(-1)] !== undefined && !['a', 'an', 'single'].includes(words.at(-1))) || ['hundred', 'and'].includes(words.at(-1)))) run.unshift(words.pop());
+    while (words.length && (runWord(words.at(-1)) || words.at(-1) === 'and') && !(digitValue(words.at(-1)) !== null && run.some((x) => digitValue(x) !== null))) run.unshift(words.pop());
     while (run[0] === 'and') run.shift();
     return run.length ? numberOf(run) : null;
 }

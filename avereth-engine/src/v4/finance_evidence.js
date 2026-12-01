@@ -9,7 +9,7 @@
 // Only verified can move money; the caller decides the rest (repair, clarification, nothing). Meaning – who pays whom,
 // whether an offer binds – is the model's; this file only says whether its words carry its numbers. A weaker or
 // missing result never falls back to a looser search of the whole text.
-import { coinEvidence, numberRuns } from '../economy.js';
+import { coinEvidence, numberRuns, NUMBER_WORDS } from '../economy.js';
 
 export const EVIDENCE = Object.freeze({ VERIFIED: 'verified', MISSING: 'missing', INCOMPLETE: 'incomplete', CONTRADICTED: 'contradicted' });
 const result = (state, extra = {}) => ({ state, cp: null, reported_cp: null, reported_mismatch: false, reason: null, source: null, calculation: null, ...extra });
@@ -137,10 +137,28 @@ export function sentenceOf(source, start, end = start) {
     return { start: a, end: b };
 }
 
+/**
+ * Build .281 (Wirtschaftsreview U2/S6, ENT-365): the clause of a handover around its money words (a raw range): from the
+ * last clause boundary before them (comma, semicolon, colon, dash, quotation mark, bracket) to the next one after, inside
+ * their sentence. Whether that coin changes hands now is read there, at the handover itself; a promise in speech or an
+ * earlier favour told elsewhere in the same sentence is another clause and decides nothing about it.
+ */
+export function clauseOf(source, start, end = start) {
+    const raw = String(source ?? '');
+    const sentence = sentenceOf(raw, start, end);
+    const boundary = /[,;:—–"“”«»()]/;
+    let a = start;
+    while (a > sentence.start && !boundary.test(raw[a - 1])) a--;
+    let b = end;
+    while (b < sentence.end && !boundary.test(raw[b])) b++;
+    return { start: a, end: b };
+}
+
 const KIND = { copper: 'copper', coppers: 'copper', cp: 'copper', silver: 'silver', silvers: 'silver', gold: 'gold', golds: 'gold' };
 const kindsIn = (text) => new Set([...String(text).toLowerCase().matchAll(/\b(copper|coppers|cp|silver|silvers|gold|golds)\b/g)].map((m) => KIND[m[1]]));
 // the money goes on right after the quoted words: "three copper and the silver", "…, then a fourth added"
-const NUMBER_WORD = String.raw`(?:\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|a\s+few|several)`;
+// Build .281 (S5): the number words are the coin reader's own (before, "thirteen", "fourteen" and "sixty" were missing here)
+const NUMBER_WORD = String.raw`(?:\d+|a\s+few|several|${NUMBER_WORDS.join('|')})`;
 const RANGE_AFTER = new RegExp(String.raw`^\s*(?:(?:or|to)\s+${NUMBER_WORD}\b|[-–]\s*\d|or\s+so\b|or\s+(?:more|less|thereabouts)\b)`, 'i');
 const RANGE_BEFORE = new RegExp(String.raw`(?:\b${NUMBER_WORD}\s+(?:or|to)\s+|\d\s*[-–]\s*)$`, 'i');
 const CONTINUES = /^\s*,?\s*(?:and|plus|with|then)\s+(?:(?:the|some|a|an|his|her|my|your|that|this|those|these|few|couple|another|more)\s+)*(?:gold|silver|copper|coins?|coppers|silvers|golds|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|more)\b/i;
@@ -166,10 +184,14 @@ export function moneyLiteral(source, quote, { content, currencyQuote = null, wit
     const sen = sentenceOf(raw, q.start, q.end);
     for (const sum of coinEvidence(raw.slice(sen.start, sen.end), content).sums || []) {
         let start = sen.start + sum.raw_start;
-        // A preceding goods count ("a fine one, forty copper") is not a coin constituent.
-        if (start < q.start && !kindsIn(raw.slice(start, q.start)).size) start = q.start;
         let end = Math.min(sen.end, sen.start + sum.raw_end);
         while (end > start && /[^a-z0-9]/i.test(raw[end - 1])) end--;
+        // Build .281 (ENT-359): money of no exact whole-Copper amount ("three quarters of a silver", "half the forty
+        // copper") is no amount in any part of it
+        if (sum.cp === null && start < q.end && q.start < end)
+            return result(EVIDENCE.INCOMPLETE, { reason: 'money_incomplete', source: { ranges: [{ start, end }] } });
+        // A preceding goods count ("a fine one, forty copper") is not a coin constituent; a fraction is ("half a silver")
+        if (start < q.start && !sum.fraction && !kindsIn(raw.slice(start, q.start)).size) start = q.start;
         if (start < q.end && q.start < end && (start < q.start || end > q.end))
             return result(EVIDENCE.INCOMPLETE, { reason: 'partial_money_group', source: { ranges: [{ start, end }] } });
     }
@@ -197,7 +219,13 @@ export function moneyLiteral(source, quote, { content, currencyQuote = null, wit
         const c = cq.state === 'ambiguous' ? cq.hits[0] : cq;
         const kinds = cq.state !== 'missing' ? kindsIn(raw.slice(c.start, c.end)) : new Set();
         if (kinds.size !== 1 || kindsIn(raw.slice(zone.start, zone.end)).size !== 1) return result(EVIDENCE.MISSING, { reason: 'currency_not_unique', source: { ranges: [range] } });
-        const cp = coinEvidence(`${numbers[0]} ${[...kinds][0]}`, content).cp;
+        // Build .281 (ENT-359): a fraction with the bare number ("two and a half", "three quarters") is read by the coin
+        // reader with that coin: exact whole Copper ("two and a half" silver = 25 cp) or incomplete, never the bare 2 or 3
+        const bare = coinEvidence(`${text} ${[...kinds][0]}`, content);
+        const fraction = bare.sums.find((x) => x.fraction);
+        if (fraction && (bare.sums.length !== 1 || !bare.complete || fraction.cp === null))
+            return result(EVIDENCE.INCOMPLETE, { reason: 'money_incomplete', source: { ranges: [range] } });
+        const cp = fraction ? fraction.cp : coinEvidence(`${numbers[0]} ${[...kinds][0]}`, content).cp;
         return result(EVIDENCE.VERIFIED, { cp, reason: 'coin_from_sentence', source: { ranges: [range, { start: c.start, end: c.end }], money: [range] }, calculation: { basis: 'literal', amounts: [cp] } });
     }
     const values = [...new Set(sums.map((x) => x.cp))];
@@ -414,7 +442,15 @@ export function payArgument(message, c, { content, present = [] } = {}) {
 }
 
 /** A player's own price words for a limit or an agreed price (§4.1): total or unit × the selected units. */
-export function playerPrice(message, evidence, { content, units = 1, goods = [] } = {}) {
+export function playerPrice(message, evidence, { content, units = 1, goods = [], anchor = null } = {}) {
     if (!evidence || typeof evidence !== 'object') return result(EVIDENCE.MISSING, { reason: 'no_price_evidence' });
-    return priceEvidence({ basis: evidence.basis, quote: evidence.quote, currency_quote: evidence.currency_quote ?? null }, { source: message, content, units, goods, within: findQuote(message, evidence.quote) });
+    // .281 Etappe 5 (Wirtschaftsreview U4; ENT-361): words that stand more than once in his message ("Five copper? Fine. I
+    // buy it for at most five copper.") are read where the command's own quote (anchor: his exact words of this step,
+    // the planner's typed source) holds them once; anywhere else, or twice there too, they stay ambiguous
+    let within = findQuote(message, evidence.quote);
+    if (within.state === 'ambiguous' && typeof anchor === 'string' && anchor.trim()) {
+        const clause = findQuote(message, anchor);
+        if (clause.state === 'found') within = findQuote(message, evidence.quote, clause);
+    }
+    return priceEvidence({ basis: evidence.basis, quote: evidence.quote, currency_quote: evidence.currency_quote ?? null }, { source: message, content, units, goods, within });
 }

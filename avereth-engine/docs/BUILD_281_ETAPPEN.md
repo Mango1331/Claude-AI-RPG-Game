@@ -14,9 +14,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 1 | Integritätsbasis F0, F4a, T6 | abgeschlossen | `6a0d62f4` |
 | 2 | Reise: eine autoritative Etappe | abgeschlossen | `508e6a3d` |
 | 3 | Dungeon-Lebenszyklus, Räumungsaufträge | abgeschlossen | `8ac9d9df` |
-| 4 | Evidenz, Party, Kampfauswahl | abgeschlossen | dieser Commit |
-| 5 | Handel, Besitz, Benutzen | offen (nächste) | |
-| 6 | Ausrüstungsprofil, E1 | offen | |
+| 4 | Evidenz, Party, Kampfauswahl | abgeschlossen | `a98e8fcc` |
+| 5 | Handel, Besitz, Benutzen | abgeschlossen | dieser Commit |
+| 6 | Ausrüstungsprofil, E1 | offen (nächste) | |
 | 7 | Lernen, Attributverteilung | offen | |
 | 8 | F5a Kontextarchitektur | offen | |
 | 9 | F5b Auflösung, gestufte Verzeichnisse | offen | |
@@ -33,8 +33,8 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | Vertrag | Ausgang | aktuell | angehoben in |
 |---|---|---|---|
 | Extractor | extract-5.30 | extract-5.30 | – |
-| Delta | delta-1.19 | delta-1.19 | – |
-| Kommandos | cmd-1.9 | cmd-1.10 | Etappe 4 (activity.watch/shelter) |
+| Delta | delta-1.19 | delta-1.20 | Etappe 5 (object.new.qty min 1) |
+| Kommandos | cmd-1.9 | cmd-1.10 | Etappe 4 (activity.watch/shelter); Notiz erweitert Etappe 5 (offer.accept lines) |
 | Brett | board-5.5 | board-5.5 | – |
 | Planner | plan-c0.2 | plan-c0.3 | Etappe 4 (Beispiele watch/shelter) |
 | Narrator (inhaltlich genau einmal, Etappe 11) | Revision .280 | unverändert | – |
@@ -405,4 +405,120 @@ Unverändert: Resetdauer, Kampf, XP, Balance, Inhalte, Vertragsversionen, Narrat
 - Composer ohne DOM-Test, Hostprobe mit zwei Begleitern ausstehend.
 - Modern-Replay in Etappe 14. Keine neue Invariante.
 
-**Nächste offene Etappe:** 5.
+---
+
+## Etappe 5 – Handel, Besitz, Benutzen
+
+**Umfang.** Teile A–C nach Auftrag A Etappe 5 (Wirtschaftsreview §3, §4, §8; ENT-354, 355, 358–363, 365, 368, 316; Kanon §2 Handel und Zustimmung).
+- A: Benutzen, Munition, Leichen (B1, B15, S2, B13, B6, B8).
+- B: Münzleser und Zahlungsevidenz (B2, S5, U1, U2, S6, S1).
+- C: Angebotszeilen und Buchungsgrenze (B3, B4, B5, B16, S4, U4, U6 Geschenkteil) sowie Begleiterhandel (I2).
+
+Nicht gebaut: Engine-Shop, Preisdeckel, neue Währungseinheit, Angebotsablauf, Zusammenführen von Stapeln, Preise und Sortimente, Lockerung von U7, autonomes Einkaufen. Kein Schalter, keine Save-Migration, kein Zusatzzug, keine neue Wortliste. Speicherform, Speichervorgänge und Revisionsdienst sind unverändert; neu sind nur die additiven Zustandsfelder `settled` und `sold`.
+
+**Teil A.**
+- `commands.js useItem` ist der eine Rumpf für den direkten und den bedingten Spieler-USE. Er ist an den TAKE-Schritt gebunden (`k.take`, `taken`, genau ein Objekt) und an dessen Menge (`auth.takeQty`).
+- `object.new.qty` min 1 (delta-1.20).
+- `trade.js heldAmmo`/`ammoSpent`: Munition je Besitzer aus Vorlage und Objektstapeln, jede Einheit wird einmal verbraucht.
+- TAKE von einer Leiche in der Szene; eine ferne Leiche und lebende Halter bleiben gesperrt.
+
+**Teil B.**
+- Ein exakter Münzleser (`economy.coinEvidence` mit Brüchen): half a silver 5, 1,200 copper 1200, 2.5 silver 25; alles andere ist unvollständig.
+- Ein Geschenk wird nur gebucht, wenn die Typfelder und die Worte an der Übergabestelle selbst zusammenpassen. Der Verkaufserlös-Schutz verlangt einen erfassten Verkauf.
+- Tote Zweige in `coin.gift` und `offer` sind entfernt.
+
+**Teil C.**
+- **Zeilenstatus (B5, S4).**
+  - `offer.closed` mit `lines` rechnet genau diese Positionen ab (nach `settled`, Status accepted oder repriced); das Angebot schließt mit seiner letzten offenen Position.
+  - `transaction.completed` zählt `sold` je Position.
+  - `bookPurchase` schließt nur aufgebrauchte Positionen (`trade.closeLines`). Eine Neubepreisung (`world.js`) ersetzt nur die neu bepreisten Positionen.
+  - Ein Event ohne `lines` (alle vor .281) schließt wie bisher das ganze Angebot.
+- **Eine Zuordnung (S4, B4).** `commands.js tradeTarget` gilt für die buy- und sell-Handler und für die Vorbelegung. Eine genannte Menge geht vor dem Muster für alles; das Muster gilt nur ohne qty.
+- **B3.** Eine Annahme, die bei mehreren Positionen keine wählt, wird geklärt, nie als Kauf aller Positionen gebucht. Ein Paket bleibt atomar: eine Zeile, ein Gebot mit Gesamtpreis oder alle ids ausdrücklich gewählt; bei zu wenig Geld wird nichts davon gekauft.
+- **B16.** Der bestätigte Vorrat (`purchaseQuantityLimit`: Rest des Loses, gezeigtes Objekt) gilt in `bookPurchase` für Text, HUD und Vorabzustimmung.
+- **U4.**
+  - `provenNumber` ist dreiwertig (belegt, fehlt, unbelegt).
+  - `playerPrice` löst eine doppelte Fundstelle über das quote des eigenen Befehls.
+  - Eine unbelegte Grenze bedeutet keine Vorabzustimmung (pending) und nie any_price; max_cp bindet neben any_price.
+  - Die Untergrenze min gilt als `floor` in `bookSale`.
+- **I2.** `companionPurse`/`companionTemplate`: Kauf und Verkauf mit einem Begleiter buchen beide Börsen mit Deckung. Ware nur aus konkretem Besitz (gezeigtes Objekt oder Blattvorlage), nie aus Zeilenworten. `ownership.js`: `offer` schreibt `entities` (wie `bid`).
+- **U6 (Geschenkteil).** `wareOnSale` liest abgerechnete Positionen wie ein geschlossenes Angebot.
+- **Review-S7 (freeObjectId).** In `bookPurchase` werden Objekt- und Split-Id jetzt über `freeObjectId` gebildet, verhaltensgleich.
+- **U3** ist nicht mitbehandelt: `acceptanceWhy` ist unverändert (p06 identisch).
+
+**Invarianten.**
+- Teil A: Blattmengen ganzzahlig ≥1; `object.created`, `object.consumed` und `item.changed` im Prüfer.
+- Teil B: ganzes Kupfer; eine Übergabe wird einmal gutgeschrieben.
+- Teil C:
+  - `validate.js` S7: Position offen oder einmal abgerechnet mit gültigem Status; ein offenes Angebot hat eine offene Position; ein offenes Los ist nicht aufgebraucht.
+  - `createLogScan`: Hinter einem echten Halt wird kein Kauf, Verkauf oder keine Zahlung vorab vereinbart.
+  - Prüfer: Kauf und Abrechnung nennen nur offene Positionen eines vorhandenen Angebots.
+- Korpus 44 Chats und Mutationen (M6) ohne Verstoß.
+
+**Rot/Grün** (rot an 502b4c76, jetzt grün).
+- `tests/v4/r281_use_ammo.test.js` (5 Tests, Teil A).
+- `tests/v4/r281_money.test.js` (3 Tests, Teil B).
+- `tests/v4/r281_trade.test.js` (6 Tests, Teil C), am Ausgangsstand 6/6 rot:
+  - Auswahl: −616 statt Klärung.
+  - Zeilenstatus: zweiter Kauf refused.
+  - Vorrat: 10 Flaschen für 30 cp.
+  - Preisgrenze: Grenze null statt 5.
+  - Begleiterbörse: Dole bleibt bei 85.
+  - Invarianten: TypeError.
+- Einzeln per Kurzprobe am Ausgangsstand rot: unbelegte Grenze mit any_price kauft für 50 cp; floor ignoriert; Wetzstein erfunden, 5 cp verschwunden.
+
+**Angepasst mit Begründung am Test.**
+- `review_4_1`, 2 Tests (B16): Ein Los von 1 ist kein Vorrat von 3.
+- `trade_cart_207` (B5): Der Rest bleibt offen, ein zweiter Kauf schließt.
+- `patch9c1` und `patch_run17` (B3, cmd-1.10): beide Positionen als ids.
+- `patch_prebatch99` (Helfer): wieder geöffneter Bestand mit frischen Zeilen.
+- Aus Teil A: `fix183_e3_v1` und `fix144_finance` (delta-1.20).
+
+**Schutz grün.** 175 betroffene Dateien 2051/2051, darunter fix142/143/144_finance, fix142/143/144_host, fix142_trade_host, trade_cart_207, trade_hud_207, patch_run15_trade, patch_run15_trade_review und alle r281_*. UI-Handelstests per grep: 81/81.
+
+**Abnahme und Nichtziele (Wirtschaftsreview §8).**
+
+| Prüfpunkt | Beleg |
+|---|---|
+| Text, HUD, Vorabzustimmung, kombinierte Züge | r281_trade 1–3; Gegenprobe p14 identisch |
+| Kauf, Vorrat, Teilmenge, Paket, Neubepreisung | r281_trade 1–3; Proben p02, p03, p05, p09, p12, p13 |
+| Preisgrenze trotz wiederholter Zahl | r281_trade 4; p07, p16 |
+| falsche Gegenpartei | `acceptanceWhy` unverändert, Schutztests grün (nur statisch geprüft, kein neuer Fall) |
+| Münzevidenz, doppelte oder versprochene Zahlung | r281_money 1–2; p01, p07, p15; p14 identisch |
+| beide Begleiterbörsen und Bestand | r281_trade 5; p11 |
+| TAKE/USE | r281_use_ammo 1; p_nehmen_und_trinken, p05_take_paths |
+| Munition je Besitzer | r281_use_ammo 3; p16_arrows |
+| erreichbare oder ferne Leiche | r281_use_ammo 4; p03_dead_holder |
+| positive Objektmengen | r281_use_ammo 2 und 5 |
+| Nichtziele: kein Ablauf | p08 und g/p12 unverändert |
+| Nichtziele: U7 | g/p14 identisch |
+| Nichtziele: kein Zusammenführen | g/p02 identisch; p13 ändert nur die Etappe-1-Invariantenzeile |
+
+Engine-Shop, Preisdeckel, neue Währungseinheit, Preise und Sortimente: kein Code dafür, statisch geprüft.
+
+**Neue Tests:** `r281_use_ammo`, `r281_money`, `r281_trade`.
+
+**Schalter:** keiner.
+
+**Vertragsversionen.**
+- Angehoben: delta-1.19 → **delta-1.20** (Teil A).
+- **cmd-1.10**: Versionsnotiz erweitert (offer.accept lines, Teil C), nicht erneut angehoben.
+- Unverändert: extract-5.30, board-5.5, plan-c0.3, interp-4.6, Narratorvertrag, ENGINE_VERSION, Manifest, package.json.
+
+**Entscheidungsbedarf.**
+- Munitionserkennung über ein typisiertes Feld (A).
+- Bandgrenze für Leichen (A).
+- 'a silver and a half' = 15 cp (B).
+- Angebotsablauf (U6, nicht beauftragt).
+
+**Offen.**
+- `replay.test.js` wie an HEAD 2 rot. A1/C nennt zusätzlich 5 akzeptierte b19-Records: Ein Kauf schließt nur seine Position, das Handbuchangebot bleibt offen. Für Etappe 14.
+- Ein Handbuch ist im selben Besuch erneut kaufbar (unbegrenzter Bestand wie im HUD).
+- Planner-Katalog und Erzählerkontext zeigen bei einem teilweise gekauften Los die ursprüngliche Losgröße.
+- Der Zielort-Vorabkauf übernimmt max_cp weiter ohne Wortbeleg (bindend, nie unbeschränkt). Die Umstellung hätte natürliche Fixtures geändert.
+- Ausrüstung, die ein Begleiter trägt, ist nicht über ein Angebot verkäuflich.
+- Legacy-Doppelbuchung privater Aufträge (B).
+- Stone im selben Zug, pcLine-Pfeile (A).
+- npm test und replay:check in Etappe 14.
+
+**Nächste offene Etappe:** 6.

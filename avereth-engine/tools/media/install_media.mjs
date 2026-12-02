@@ -179,7 +179,7 @@ function backupPath(backup, t, key) {
 
 /**
  * Install (step 3) or, without execute, the preview of it. Returns the plan and what was done.
- * opts: {source, sillytavern, user, execute, ogg, replace, backup, manifest, convert}
+ * opts: {source, sillytavern, user, execute, ogg, replace, backup, manifest, convert, copyFile (tests)}
  */
 export function install(opts) {
     const manifest = validManifest(opts.manifest || loadManifest());
@@ -221,15 +221,21 @@ export function install(opts) {
         targetDirs(t, manifest, { create: true });
         const at = () => new Date().toISOString();
         for (const c of plan.copy) {
+            let created = false;
             try {
                 if (lstat(c.target)) throw new Error('inzwischen vorhanden');
-                fs.copyFileSync(c.from, c.target, fs.constants.COPYFILE_EXCL);
+                (opts.copyFile || fs.copyFileSync)(c.from, c.target, fs.constants.COPYFILE_EXCL);
+                created = true;
                 const h = sha256(c.target), s = fs.statSync(c.target);
                 if (h !== (c.sha256 || sha256(c.from)) || s.size !== c.bytes) throw new Error('Prüfsumme nach dem Kopieren abweichend');
                 record.entries[c.key] = { target: c.target, action: 'copied', sha256: h, bytes: s.size, at: at() };
                 writeRecord(t, record);
                 done.copied.push(c.key);
-            } catch (err) { done.failed.push({ key: c.key, error: err.message }); }
+            } catch (err) {
+                // a copy this run made itself and could not confirm is taken away again (no half file left as a "conflict")
+                if (created && !record.entries[c.key]) { try { fs.unlinkSync(c.target); } catch { /* named in the report */ } }
+                done.failed.push({ key: c.key, error: err.message });
+            }
         }
         for (const c of plan.replace) {
             try {

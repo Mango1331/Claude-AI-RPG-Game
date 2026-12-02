@@ -93,7 +93,7 @@ export function assertSandbox(stDir) {
 }
 
 // what the setup and the smokes write: none of it may lead out of the sandbox (a symlink to another directory)
-const WRITTEN = ['', ST_SUBDIR, `${ST_SUBDIR}/data`, `${ST_SUBDIR}/data/default-user`, ...['characters', 'chats', 'worlds', 'OpenAI Settings', 'extensions', 'settings.json', 'secrets.json', 'backgrounds'].map((x) => `${ST_SUBDIR}/data/default-user/${x}`), `${ST_SUBDIR}/node_modules`, 'tools', 'out'];
+const WRITTEN = ['', ST_SUBDIR, `${ST_SUBDIR}/data`, `${ST_SUBDIR}/data/default-user`, ...['characters', 'chats', 'worlds', 'OpenAI Settings', 'extensions', 'settings.json', 'secrets.json', 'backgrounds', 'assets', 'assets/bgm', 'assets/ambient'].map((x) => `${ST_SUBDIR}/data/default-user/${x}`), `${ST_SUBDIR}/node_modules`, 'tools', 'out'];
 const inside = (root, p) => p === root || p.startsWith(root + path.sep);
 /**
  * GPT review 14.11.2026 S2: every path the setup or a smoke writes in the sandbox, as far as it exists, resolves inside

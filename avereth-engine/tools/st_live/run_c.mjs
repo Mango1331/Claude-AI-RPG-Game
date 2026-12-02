@@ -3,6 +3,7 @@ import { hostContractStart, hostContractFinish } from './host_contract_smoke.mjs
 import { travelSmoke, travelResponse, TRAVEL271_FORCE } from './travel271_smoke.mjs';
 import { hubSmoke } from './hub272_smoke.mjs';
 import { bgSmoke } from './bg272_smoke.mjs';
+import { atmosphereSmoke } from './atmosphere_smoke.mjs';
 import { opsSmoke } from './ops273_smoke.mjs';
 import { growthSmoke, growthResponse } from './growth274_smoke.mjs';
 import { peopleSmoke, peopleResponse } from './people275_smoke.mjs';
@@ -672,6 +673,13 @@ try {
         bgChecks=await bgSmoke({page,idle,calls,out:HERE,user:USER,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
         stealthProbeMode=false;
     }
+    // IMM (.283): pictures, music and ambient sound with artificial test media (tools/st_live/atmosphere_smoke.mjs)
+    let atmosphereChecks;
+    if (process.env.AVERETH_SMOKE_ATMOSPHERE==='1') {
+        stealthProbeMode=true;
+        atmosphereChecks=await atmosphereSmoke({page,idle,calls,out:HERE,user:USER,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
+        stealthProbeMode=false;
+    }
     // E6/E7 (M3, .273): contracts, board, rest, inventory and the ground (tools/st_live/ops273_smoke.mjs)
     let opsChecks;
     if (process.env.AVERETH_SMOKE_OPS273==='1') {
@@ -714,7 +722,7 @@ try {
         stealthProbeMode = false;
     }
     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
-    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaignCurrentChecks, line279Checks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, atmosphereChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaignCurrentChecks, line279Checks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
 } catch (error) {
     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
@@ -749,6 +757,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
     ...Object.fromEntries(Object.entries(result.travelChecks || {}).map(([k,v]) => [`travel271_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.hubChecks || {}).map(([k,v]) => [`hub272_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.bgChecks || {}).map(([k,v]) => [`bg272_${k}`,v])),
+    ...Object.fromEntries(Object.entries(result.atmosphereChecks || {}).map(([k,v]) => [`atmosphere_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.opsChecks || {}).map(([k,v]) => [`ops273_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.growthChecks || {}).map(([k,v]) => [`growth274_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.peopleChecks || {}).map(([k,v]) => [`people275_${k}`,v])),

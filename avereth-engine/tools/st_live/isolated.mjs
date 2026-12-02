@@ -40,6 +40,8 @@ const MODES = {
     hub272: { AVERETH_SMOKE_HUB272: '1' },
     // E5/M2 (.272): the scene background with artificial test images (tools/st_live/bg272_smoke.mjs)
     bg272: { AVERETH_SMOKE_BG272: '1' },
+    // IMM (.283): pictures, music, ambient sound, Dynamic Audio, off and chat change with artificial media (tools/st_live/atmosphere_smoke.mjs)
+    atmosphere: { AVERETH_SMOKE_ATMOSPHERE: '1' },
     // the board, combat and ground cards of .161 alone (also part of standard and failsoft)
     ui161: { AVERETH_SMOKE_UI161: '1' },
     // E6/E7 (M3, .273): contracts, board, rest, inventory, ground (tools/st_live/ops273_smoke.mjs)

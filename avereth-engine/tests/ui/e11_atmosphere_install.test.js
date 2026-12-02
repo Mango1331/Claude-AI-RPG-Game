@@ -118,6 +118,21 @@ test('T11 replace: only on request, only with a verified backup outside SillyTav
     assert.equal(sha(target(w, 'background', f.name)), e.sha256);
 });
 
+test('T11 a copy that cannot be confirmed (a broken write): the half file this run made is taken away, not recorded, reported', () => {
+    const w = world();
+    let n = 0;
+    const brokenOnce = (from, to, flags) => { fs.copyFileSync(from, to, flags); if (++n === 1) fs.writeFileSync(to, 'half'); };
+    const r = install({ ...w.opts, execute: true, copyFile: brokenOnce });
+    assert.equal(r.done.failed.length, 1);
+    assert.match(r.done.failed[0].error, /Prüfsumme/);
+    const key = r.done.failed[0].key, file = path.join(w.user, ...key.split('/'));
+    assert.ok(!fs.existsSync(file), 'the unconfirmed file is gone');
+    assert.ok(!readRecord({ userDir: fs.realpathSync(w.user) }).entries[key]);
+    assert.equal(r.done.copied.length, 122);
+    // the next run copies it (it is simply missing, no conflict)
+    assert.equal(install({ ...w.opts, execute: true }).done.copied.length, 1);
+});
+
 test('T11 OGG copies: only for the six large files, beside the original, recorded with the SHA256 written; an existing OGG is not touched', () => {
     const w = world();
     fs.mkdirSync(path.dirname(target(w, 'music', 'x')), { recursive: true });

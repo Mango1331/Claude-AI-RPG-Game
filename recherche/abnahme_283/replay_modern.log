@@ -1,0 +1,13 @@
+
+> avereth-engine@4.3.0-c.6.6.283 replay:modern
+> node tools/replay/modern.mjs
+
+reference 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 298 cases, 0 open {}, 0 accepted by a prompt rule, 0 accepted with their exact entry, 0 accepted but equal, known-error cases changed []
+Cases 298 incomplete physical paths [
+  'aa-234#43',
+  'ai-235#15',
+  'ember-241#15',
+  'quill-244#86',
+  'rook-250#7',
+  'rook-250#15'
+] unused recorded follow-ups 31

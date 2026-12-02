@@ -1,0 +1,2 @@
+engine 4.3.0-c.6.6.283 at /home/user/Claude-AI-RPG-Game/avereth-engine · 76.3 s
+baseline 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 2235 cases compared, 0 differing, 0 of them accepted with their exact output, 0 by a protocol rule, 0 not accepted {}, 0 accepted but equal

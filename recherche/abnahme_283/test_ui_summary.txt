@@ -1,0 +1,7 @@
+# [T10] {"messages":5041,"arrivals":2480,"projection_fold_ms":53.4,"reconstruction_ms":2343.9,"reconstruction_slices":60,"reconstruction_slice_max_ms":52.5,"refresh_median_ms":0.075,"refresh_max_ms":22.571,"refresh_with_projection_read_median_ms":1.032,"append_median_ms":4.33,"append_projection_fold_median_ms":4.44,"revision_median_ms":5.12}
+# tests 262
+# pass 262
+# fail 0
+# cancelled 0
+# skipped 0
+[test:ui] 35 Testdateien · 10.3 s · OK

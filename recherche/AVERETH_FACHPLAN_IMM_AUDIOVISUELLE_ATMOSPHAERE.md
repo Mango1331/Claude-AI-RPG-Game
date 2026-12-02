@@ -8,6 +8,8 @@
 
 **Verbindliche Fortschreibung:** O1-B, O2-B, O3-A, O4-B und GPT-IMM-01 bis GPT-IMM-05 sind ausdrücklich bestätigt. [§14](#bestaetigte-nutzerentscheidungen-imm) dokumentiert die Entscheidungen und hat Vorrang vor abweichenden ursprünglichen Varianten. Die ursprüngliche Fassung ist in [a4134364](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md) unverändert erhalten. M0 gleicht die gelesenen Produktpfade mit dem finalen .282-Stand ab; kein Eingriff in die laufende Implementierung.
 
+**Umsetzung (Nachtrag 02.12.2026):** Build .283, Etappen M0–M6, technischer Abschluss [`9fce9429`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9fce942990b09747224dad56b35086e321700da8); Abnahme, offene Prüfungen und Installation im [Abschlussbericht .283](AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md). Der Plantext unten bleibt unverändert.
+
 [Belege: Planungspaket, Assetkatalog, Inventarlisten, Prüfwerkzeuge, Proben](AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE/README.md) · [Register UI-19](../ideenregister/REGISTER.md#ui-19) · [Register UI-I7](../ideenregister/REGISTER.md#ui-i7) · [UI-Masterplan §6.7 (E5)](AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md#67-ui-4--automatische-hintergrundbilder) · [Entscheidungsvorlage F7](AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md#f7--hintergründe)
 
 **Kennzeichnung in diesem Plan:**

@@ -5,11 +5,11 @@ Ein Befehl für die bestehenden SillyTavern-Smokes (`tools/st_live/run_c.mjs`, M
 ```bash
 cd avereth-engine
 npm run smoke:st:check      # nur prüfen: Node, git, npm, Ports, Playwright/Chromium, Netz – installiert und startet nichts
-npm run smoke:st:isolated   # Sandbox bei Bedarf anlegen, dann Standard- und Failsoft-Smoke
+npm run smoke:st:isolated   # Sandbox bei Bedarf anlegen, dann die Standardkampagne campaign_current
 npm run smoke:st:clean      # Sandbox entfernen (nur eine markierte, nie während eines Laufs)
 ```
 
-Einzeln: `node tools/st_live/isolated.mjs --mode standard|failsoft|base`. Andere Sandbox: `AVERETH_ST_SANDBOX=/abs/neuer/ordner` (neu, leer oder schon markiert).
+Gezielt: `node tools/st_live/isolated.mjs --mode <Modus>[,<Modus>…]` (Modi in `isolated.mjs` `MODES`, z. B. `hub272,ops273`). Die 22 historischen Modul-Smokes in Standard **und** Failsoft (`--mode both`, einzeln `standard`/`failsoft`) laufen seit der Repository-Konsolidierung vom 02.12.2026 nur noch auf ausdrückliche Anforderung, etwa bei breiten Hoständerungen; bis dahin waren sie der Standard. Teststrategie: [TESTS.md](TESTS.md). Andere Sandbox: `AVERETH_ST_SANDBOX=/abs/neuer/ordner` (neu, leer oder schon markiert).
 
 ## Voraussetzungen
 

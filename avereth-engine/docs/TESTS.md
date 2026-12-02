@@ -1,0 +1,43 @@
+# Tests der Avereth Engine: Profile und Abnahmeumfang
+
+Stand: Repository-Konsolidierung 02.12.2026, Build 4.3.0-c.6.6.282. Verbindliche Regeln dazu, welche Prüfung zu welcher Änderung gehört, stehen in der Arbeitsweise auf `main` (`01_ARBEITSWEISE_GPT_CODEX.md`, Abschnitt „Abnahmestrategie“). Diese Datei beschreibt die Befehle.
+
+## Profile
+
+Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `tools` oder `legacy`. Die Zuordnung steht in `tools/test_profile.mjs`; `tests/unit/test_profiles.test.js` prüft sie. Ein Profil fasst Klassen zusammen und führt jede Datei genau einmal aus, in einem einzigen `node --test`-Aufruf.
+
+| Befehl | Inhalt | Dateien | Zweck |
+|---|---|---|---|
+| `npm run test:quick -- <Filter> …` | Dateien aus core, ui, replay und host, deren Pfad einen Filter enthält | nach Filter | gezielte Tests der geänderten Funktion, Rot/Grün |
+| `npm test` | core + ui + replay | 388 | aktueller Produktbestand, ohne Korpusvergleiche, Werkzeuge und Legacy |
+| `npm run test:core` | mechanische Produktregressionen, Node-Hostkampagnen | 353 | Mechanik, Zustand, Fold, Save, Revision |
+| `npm run test:ui` | HUD, Darstellung, Bedienung, Projektionen | 27 | kosmetische und UI-Änderungen |
+| `npm run test:replay` | Replay-Tests, dann Batch- und Modern-Korpus gegen die aktive Referenz | 8 + 2 Vergleiche | Modellvertrag, Fold, Extraktion, Planner |
+| `npm run test:host` | Sandbox-Schutztests | 1 | danach gezielt `npm run smoke:st:isolated` |
+| `npm run test:release` | core + ui + replay + host, danach beide Korpusvergleiche | 389 + 2 Vergleiche | vollständige aktuelle Abnahme am Abschlussstand |
+| `npm run test:tools` | Live-Runner, Simulator, P0-Werkzeuge, Berichts- und Benchmarkwerkzeuge | 37 | nur bei Änderungen an diesen Werkzeugen |
+| `npm run test:legacy` | historische V3-Testrun-Fixtures (Testruns 1–11, Runtime V3) | 12 | nur bei Änderungen am V3-Hostpfad (`src/host.js` `prepareGeneration`/`processReply`, `src/engine.js`, `src/intent.js`, `src/commands.js`) |
+| `npm run test:all` | alle Klassen | 438 | nur bei konkretem Bedarf |
+
+`npm run test:… -- --list` zeigt die Dateien eines Profils, ohne sie auszuführen. Der Ausgangsstand vor der Konsolidierung: `npm test` führte alle 437 Dateien mit 4.301 Einzeltests in rund 95 s Wandzeit aus (4 Kerne). Korpusvergleiche und Hostläufe kamen jeweils als eigene, oft wiederholte Läufe hinzu.
+
+## Replay
+
+- Aktive Referenz: `tests/replay/reference/` (Produkt .282, `920d1d7b`); Herkunft, Einordnung der Abweichungen (`state:mechanical`, `state:narrative`, `diagnostic`, `protocol`, `structure`), Regeln und `--rebase`: [README](../tests/replay/reference/README.md).
+- `npm run replay:check` vergleicht den Batch-Korpus (2.235 Fälle, rund 75 s); `npm run replay:modern` den Modern-Korpus (298 Fälle, rund 15 s).
+- Nach einem Patch mit beabsichtigten Änderungen schreibt `--rebase` am Abschlussstand die nächste Referenz. Das geht nur, wenn nichts offen oder veraltet ist. Danach beginnt die Abnahmeliste leer; es entsteht keine Kette.
+- Die historische Vollprüfung gegen .126 mit allen Abnahmelisten bleibt am Commit `920d1d7b` verfügbar (Befehl in der README) und ist keine reguläre Pflicht.
+
+## Hostintegration
+
+- `npm run smoke:st:isolated` (Sandbox, Mockprovider, kein API-Schlüssel, nie persönliche Daten) spielt standardmäßig die fortlaufend gepflegte Standardkampagne `campaign_current` (`tools/st_live/campaign_current_smoke.mjs` auf der Basis `campaign_base_smoke.mjs`). Abgedeckt sind Kampagnenstart und Charakter, Gilde, Startbrett, Vertrag, Party, Reise, Kampf über das Panel, Speichern, Neuladen, Fortsetzung, Swipe, Regenerate und Edit.
+- Eine neue Hostfunktion bekommt einen kurzen Haken in `campaign_current_smoke.mjs` oder einen gezielten Modus (`--mode <Modus>`), keine weitere Vollkampagne.
+- Die Node-Gegenstücke ohne SillyTavern: `tests/v4/campaign_current.test.js` (fortlaufend gepflegt) und `tests/v4/r281_campaign.test.js` laufen in `core`.
+- Historische Vollkampagnen `campaign276` (in `fix276_smoke.mjs`), `campaign277`, `campaign278` und die 22 Modul-Smokes (`--mode both`) bleiben als ausdrückliche Modi erhalten. Ihre einzigartigen Hostprüfanteile sind im Konsolidierungsbericht aufgeführt.
+- Nur `smoke:st:isolated`, `smoke:st:check` und `smoke:st:clean` sind für Abnahmen zugelassen. `smoke:st`, `smoke:st:v4` und `smoke:st:c` laufen gegen ein konfiguriertes SillyTavern und löschen dort Testchats.
+
+## Fixtures und Korpora
+
+- `tests/replay/corpus` (Batch16–19), `tests/replay/modern` (OpenRouter .232–.251), `tests/replay/{g23,location,user18,user19}` und `tests/v4/fixtures` sind Testquellen mit festen Pfaden.
+- `p0_out/` ist trotz `.gitignore` eingecheckt; `tests/unit/v4_agency.test.js`, `tests/unit/v4_firewall.test.js` und die P0-Werkzeugtests lesen daraus.
+- `tests/eval/` enthält Auswertungsdaten der P0-/S2-Messungen ohne eigene Tests.

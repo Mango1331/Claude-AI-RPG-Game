@@ -1,9 +1,0 @@
-npc_103/chat_100.jsonl msgs 101 failures 0 [] ms 15 entities 14
-npc_103/chat_300.jsonl msgs 301 failures 0 [] ms 21 entities 36
-npc_103/chat_1000.jsonl msgs 1000 failures 0 [] ms 68 entities 108
-mixed_101/chat_100.jsonl msgs 101 failures 0 [] ms 38 entities 14
-mixed_101/chat_1000.jsonl msgs 1000 failures 0 [] ms 94 entities 125
-quest_107/chat_1000.jsonl msgs 1001 failures 0 [] ms 192 entities 112
-party_105/chat_1000.jsonl msgs 1001 failures 0 [] ms 102 entities 160
-erinnerung_109/chat_1000.jsonl msgs 1001 failures 0 [] ms 36 entities 76
-originals/chat.jsonl msgs 63 failures 0 [] ms 9 entities 9

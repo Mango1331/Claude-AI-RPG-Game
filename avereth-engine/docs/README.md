@@ -1,0 +1,17 @@
+# Engine-Dokumentation
+
+| Datei | Inhalt |
+|---|---|
+| [TESTS.md](TESTS.md) | Testprofile, Replay-Referenz, Hostintegration: welche Befehle es gibt |
+| [ST_SMOKE_ISOLATED.md](ST_SMOKE_ISOLATED.md) | isolierte SillyTavern-Sandbox mit Mockprovider |
+| [LIVE_RUNNER.md](LIVE_RUNNER.md) | natürliche Läufe gegen einen echten Provider; nur nach ausdrücklicher Freigabe |
+| [BUILD_282_KORREKTUREN.md](BUILD_282_KORREKTUREN.md) | Paketprotokoll des aktuellen Builds .282 |
+| [DATENMODELL.md](DATENMODELL.md) | Ereignisse, Zustand, Fold |
+| [LOREBOOK.md](LOREBOOK.md) | Weltlore als SillyTavern-Lorebook |
+| [HUD_STYLE.md](HUD_STYLE.md) | Regeln für die HUD-Bedienelemente |
+
+Verbindliche Produktregeln, aktueller Projektstand, Arbeitsweise und das Ideen- und Entscheidungsregister liegen auf `main`. Der Code ist die Quelle des Ist-Stands.
+
+## Historische Engine-Dokumente
+
+Am 02.12.2026 (Repository-Konsolidierung) wurden 234 historische Dokumente aus dem aktiven Bestand entfernt. Dazu gehören Patch- und Build-Protokolle seit Testrun-v1, Architekturpläne V3/V4/Gen 3.5/Prototyp C, Balance- und P0-Berichte, das Etappenprotokoll .281 mit `build281/` und `ABSCHLUSSBERICHT.md`. Sie liegen unverändert am Commit [`920d1d7b`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/920d1d7b8e4e5bcf0927bbdf91431c52473b4310/avereth-engine/docs). Kommentare im Code, die `docs/<NAME>.md` nennen, meinen dieses Archiv. Die Liste steht im Inventar des Konsolidierungsberichts auf `main`.

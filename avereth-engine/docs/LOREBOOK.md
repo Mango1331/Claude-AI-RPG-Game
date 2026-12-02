@@ -66,7 +66,7 @@ Der Engine-Block sagt jetzt „Power Rank F“ statt „Rank F“. Das ist dasse
 
 ## Bestätigung im echten Lauf (Testrun 4)
 
-Der erste Lauf mit dem Lorebook ([TESTRUN_V4.md](TESTRUN_V4.md)):
+Der erste Lauf mit dem Lorebook ([TESTRUN_V4.md](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/920d1d7b8e4e5bcf0927bbdf91431c52473b4310/avereth-engine/docs/TESTRUN_V4.md)):
 - **Nachbau stimmt:** In 14 von 15 Zügen standen genau die Einträge im Prompt, die `tools/wi_sim.mjs` aus dem Chat berechnet. Einmal passte beim echten Tokenizer ein Eintrag mehr ins Budget.
 - **Bridge:** Realm Ilyrion und Lumenford waren in jedem Zug aktiv, auch in den kurzen Kampfantworten ohne Tracker-Box.
 - **Gilde:** Die Gildeneinträge waren nur in der Gilde aktiv. Am Aushang kamen Quest-Gerüste und Aushang-Eintrag dazu. GLM beschrieb fünf Aufträge des eigenen Rangs, ohne Level; die Engine prüfte die Rang-Bänder.

@@ -1,10 +1,10 @@
 # Avereth .283 – Fachplan IMM: audiovisuelle Atmosphäre · Abschlussbericht und Installation
 
-**Stand 02.12.2026 · Build `4.3.0-c.6.6.283` auf `experiment/211-openrouter-helper-single-runner` · Abschlusscommit [`9fce9429`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9fce942990b09747224dad56b35086e321700da8) · Ausgangsstand [`375a9c03`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/375a9c03530f62fe013950ba4bcfdc968c41169d) (Produkt .282 mit GPT-282-R1/R2 und Repository-Konsolidierung). Restkorrektur nach dem GPT-Diffreview (§12): Produkt [`e2f1db16`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e2f1db166b09afbd68944e19928af80bb6b90e26), **Installationsreferenz [`30186455`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/301864557f340e6f9664e99751de261c7650ebda)** (Produkt gleich `e2f1db16`, plus Paketprotokoll und Medienanleitung).**
+**Stand 02.12.2026 · Build `4.3.0-c.6.6.283` auf `experiment/211-openrouter-helper-single-runner` · Abschlusscommit [`9fce9429`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9fce942990b09747224dad56b35086e321700da8) · Ausgangsstand [`375a9c03`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/375a9c03530f62fe013950ba4bcfdc968c41169d) (Produkt .282 mit GPT-282-R1/R2 und Repository-Konsolidierung). Restkorrektur nach dem GPT-Diffreview (§12): Produkt [`e2f1db16`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e2f1db166b09afbd68944e19928af80bb6b90e26), Installationsreferenz bis R6/R7 `30186455`. Korrektur R6/R7 nach dem GPT-Restpatchreview (§13): Produkt [`9c25d4ea`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9c25d4ea267d18c3cf9b6cb9af86f95bc3bda514), **Installationsreferenz [`6699fb75`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6699fb756f4ba2a88cd7fd55f60c01a02a7bdeaf)** (Produkt gleich `9c25d4ea`, plus Paketprotokoll und Medienanleitung).**
 
-**Technisch umgesetzt und nach Fachplan §11.0 geprüft. [GPT-Diffreview](AVERETH_283_IMM_GPT_DIFFREVIEW.md) abgeschlossen (Architektur-GO); dessen Befunde GPT-283-R1–R5 und der Gasthausbefund §8.1 sind in der Restkorrektur §12 behoben, der gezielte GPT-Gegenreview des Restpatches steht aus. Keine persönliche Spielfreigabe, keine Beta, kein Produktmerge. Die manuellen Prüfungen A1–A12 mit echten Medien sind offen (§6).**
+**Technisch umgesetzt und nach Fachplan §11.0 geprüft. [GPT-Diffreview](AVERETH_283_IMM_GPT_DIFFREVIEW.md) abgeschlossen (Architektur-GO); dessen Befunde GPT-283-R1–R5 und der Gasthausbefund §8.1 sind in der Restkorrektur §12 behoben. Der [GPT-Restpatchreview](AVERETH_283_IMM_GPT_DIFFREVIEW.md#6-unabhängiger-gegenreview-der-restkorrektur-am-02122026) bestätigt R1–R5 und K3; seine Befunde R6 und R7 sind in §13 behoben. Ein begrenzter Gegenreview dieses Diffs steht aus. Keine persönliche Spielfreigabe, keine Beta, kein Produktmerge. Die manuellen Prüfungen A1–A12 mit echten Medien sind offen (§6).**
 
-[Fachplan IMM](AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md) (O1-B, O2-B, O3-A, O4-B, GPT-IMM-01–05 = [ENT-385–393](../ideenregister/REGISTER.md#ent-385); Gasthaus über den Wirt [ENT-399](../ideenregister/REGISTER.md#ent-399)) · [Belege](abnahme_283/README.md) · [Paketprotokoll](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/docs/BUILD_283_IMM.md) · [Installations- und Bedienanleitung im Engine-Ordner](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/docs/ATMOSPHAERE_MEDIEN.md) · [Register UI-19](../ideenregister/REGISTER.md#ui-19) · [Register UI-I7](../ideenregister/REGISTER.md#ui-i7)
+[Fachplan IMM](AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md) (O1-B, O2-B, O3-A, O4-B, GPT-IMM-01–05 = [ENT-385–393](../ideenregister/REGISTER.md#ent-385); Gasthaus über den Wirt [ENT-399](../ideenregister/REGISTER.md#ent-399)) · [Belege](abnahme_283/README.md) · [Paketprotokoll](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6699fb756f4ba2a88cd7fd55f60c01a02a7bdeaf/avereth-engine/docs/BUILD_283_IMM.md) · [Installations- und Bedienanleitung im Engine-Ordner](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6699fb756f4ba2a88cd7fd55f60c01a02a7bdeaf/avereth-engine/docs/ATMOSPHAERE_MEDIEN.md) · [Register UI-19](../ideenregister/REGISTER.md#ui-19) · [Register UI-I7](../ideenregister/REGISTER.md#ui-i7)
 
 ## 1. Auftrag und Abgrenzung
 
@@ -26,7 +26,8 @@ Nutzerauftrag vom 02.12.2026: den bestätigten Fachplan IMM mit den Etappen M0�
 | M4 | Audiokern `audio_engine.js` (A/B-Überblendung, Generations- und Besitzermarken GPT-IMM-03, Dynamic-Audio-Überwachung GPT-IMM-04, Autoplay, Fehlerfolge, Aus), Dateiprüfung `media_check.js`, Verdrahtung und Einstellungsabschnitt in `index.js` | [`41b73fb7`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/41b73fb7c281bcdf35499825005ca2c4ae00ac5e) | umgesetzt |
 | M5 | Audioleiste `atmosphere_bar.js` unter der Statusleiste (O3-A), Einhängepunkt in `hub.js`, `.av-atmo*`-CSS mit Container-Abfragen | [`aec05923`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/aec05923dbc601baf6ad12d177cfbec61aca125c) | umgesetzt |
 | M6 | Medien-Smoke `--mode atmosphere`, Korrekturen aus dem Eigenreview, Anleitungen, Abschlussprüfung; Paketprotokoll | [`36d37ba4`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/36d37ba42ddd9f693548422b0dec1f9fc762aabb), [`9fce9429`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9fce942990b09747224dad56b35086e321700da8), Doku [`b88e9476`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b88e947680436554502e0b95365354b4419ff2b2) | umgesetzt |
-| Rest | Korrektur nach dem GPT-Diffreview: K1 Audio-Lebenszyklus (GPT-283-R1–R3), K2 Installationsschutz (R4/R5), K3 Gasthaus über den Wirt (§8.1) – §12 | [`fd24d883`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fd24d883a2bf961916318be24c07b6e624eb029a), [`510223bc`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/510223bc8348cc5a55fafadb8a9902d403a12aed), [`e2f1db16`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e2f1db166b09afbd68944e19928af80bb6b90e26), Doku [`30186455`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/301864557f340e6f9664e99751de261c7650ebda) | umgesetzt; GPT-Gegenreview und A1–A12 offen |
+| Rest | Korrektur nach dem GPT-Diffreview: K1 Audio-Lebenszyklus (GPT-283-R1–R3), K2 Installationsschutz (R4/R5), K3 Gasthaus über den Wirt (§8.1) – §12 | [`fd24d883`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fd24d883a2bf961916318be24c07b6e624eb029a), [`510223bc`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/510223bc8348cc5a55fafadb8a9902d403a12aed), [`e2f1db16`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e2f1db166b09afbd68944e19928af80bb6b90e26), Doku [`30186455`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/301864557f340e6f9664e99751de261c7650ebda) | umgesetzt; GPT-Restpatchreview abgeschlossen (R6/R7 → §13) |
+| R6/R7 | Korrektur nach dem GPT-Restpatchreview: gewählter Titel nach automatischem Wechsel (R6), veränderte eigene Pflichtdatei ohne Quelle (R7) – §13 | [`9c25d4ea`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9c25d4ea267d18c3cf9b6cb9af86f95bc3bda514), Doku [`6699fb75`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6699fb756f4ba2a88cd7fd55f60c01a02a7bdeaf) | umgesetzt; begrenzter Gegenreview und A1–A12 offen |
 
 Jede Etappe wurde einzeln committet, gepusht und der Remote-HEAD geprüft.
 
@@ -101,7 +102,7 @@ Installation nur nach ausdrücklicher Freigabe. Das Medienpaket ist optional: Oh
 
 1. SillyTavern beenden.
 2. Den bisherigen Ordner `SillyTavern\data\default-user\extensions\avereth-engine\` vollständig löschen bzw. umbenennen (nicht darüberkopieren).
-3. Den Ordner `avereth-engine\` vom Entwicklungsbranch am Commit `30186455` (Restkorrektur §12; Produkt gleich `e2f1db16`) vollständig dorthin kopieren (GitHub: Branch `experiment/211-openrouter-helper-single-runner` → „Code“ → „Download ZIP“, daraus nur `avereth-engine`; vorher prüfen, dass der Branch-HEAD `30186455` ist, sonst den [Commit direkt](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/301864557f340e6f9664e99751de261c7650ebda) herunterladen).
+3. Den Ordner `avereth-engine\` vom Entwicklungsbranch am Commit `6699fb75` (Restkorrektur §12 und R6/R7 §13; Produkt gleich `9c25d4ea`) vollständig dorthin kopieren (GitHub: Branch `experiment/211-openrouter-helper-single-runner` → „Code“ → „Download ZIP“, daraus nur `avereth-engine`; vorher prüfen, dass der Branch-HEAD `6699fb75` ist, sonst den [Commit direkt](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/6699fb756f4ba2a88cd7fd55f60c01a02a7bdeaf) herunterladen).
 4. SillyTavern starten. Unter „Manage extensions“ steht `4.3.0-c.6.6.283`.
 5. Erzählerkarte, Preset und Lorebook bleiben die von .282 (Vertragsrevision unverändert `4.3.0-c.6.6.282`).
 6. Für Tests eine **neue Kampagne** beginnen.
@@ -122,11 +123,11 @@ Installation nur nach ausdrücklicher Freigabe. Das Medienpaket ist optional: Oh
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\Install-AverethMedia.ps1 -Quelle "D:\Avereth_Assets" -SillyTavern "C:\SillyTavern" -Ausfuehren
    ```
-   Optional mit `-OggKopien` (benötigt `ffmpeg`). Bericht: `D:\Avereth_Assets\Avereth_Media_Installbericht.txt`; Nachweis: `C:\SillyTavern\data\default-user\avereth_media_install.json`. Rückgabewert (seit §12): 0 = alle Pflichtdateien vollständig, 1 = unvollständig (der Bericht enthält dann die Zeile „UNVOLLSTÄNDIG: …“ mit den Dateien), 2 = Abbruch (Pfad, Benutzer, ffmpeg). Eine nicht erstellte OGG-Kopie ist optional und ändert den Rückgabewert nicht.
+   Optional mit `-OggKopien` (benötigt `ffmpeg`). Bericht: `D:\Avereth_Assets\Avereth_Media_Installbericht.txt`; Nachweis: `C:\SillyTavern\data\default-user\avereth_media_install.json`. Rückgabewert (seit §12, ergänzt in §13): 0 = alle Pflichtdateien vollständig, 1 = unvollständig, auch eine vom Installer angelegte und seither veränderte Pflichtdatei (der Bericht enthält dann die Zeile „UNVOLLSTÄNDIG: …“ mit den Dateien), 2 = Abbruch (Pfad, Benutzer, ffmpeg). Eine nicht erstellte OGG-Kopie ist optional und ändert den Rückgabewert nicht.
 5. In SillyTavern Seite neu laden, Erweiterungsmenü → Avereth Engine → Atmosphäre → „Mediendateien prüfen“: erwartet „Bilder 97/97, Musik 15/15, Umgebung 11/11“ und die fünf Hauptorte ohne eigenes Bild.
 6. Erster Ton nach einem Klick oder dem ersten Zug („▶ Atmosphäre starten“). Ist Dynamic Audio aktiv, pausiert die Avereth-Atmosphäre.
 
-**Ohne PowerShell** läuft derselbe Installer mit Node: `node install_media.mjs --source "D:\Avereth_Assets" --sillytavern "C:\SillyTavern"` (Vorschau), danach `--execute`. Entfernen: `-Entfernen` (Vorschau, dann Bestätigung mit `JA`); es entfernt nur nachweislich vom Installer angelegte, unveränderte Dateien. Ausführlich: [`docs/ATMOSPHAERE_MEDIEN.md`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/docs/ATMOSPHAERE_MEDIEN.md).
+**Ohne PowerShell** läuft derselbe Installer mit Node: `node install_media.mjs --source "D:\Avereth_Assets" --sillytavern "C:\SillyTavern"` (Vorschau), danach `--execute`. Entfernen: `-Entfernen` (Vorschau, dann Bestätigung mit `JA`); es entfernt nur nachweislich vom Installer angelegte, unveränderte Dateien. Ausführlich: [`docs/ATMOSPHAERE_MEDIEN.md`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6699fb756f4ba2a88cd7fd55f60c01a02a7bdeaf/avereth-engine/docs/ATMOSPHAERE_MEDIEN.md).
 
 ## 8. Bekannte Grenzen und offene Befunde
 
@@ -162,9 +163,10 @@ Installation nur nach ausdrücklicher Freigabe. Das Medienpaket ist optional: Oh
 ## 11. Nächste Schritte
 
 1. ~~Unabhängiger GPT-Diffreview `375a9c03..9fce9429`~~ – abgeschlossen ([Review](AVERETH_283_IMM_GPT_DIFFREVIEW.md): Architektur-GO, Befunde GPT-283-R1–R5), Restkorrektur umgesetzt (§12).
-2. **Gezielter GPT-Gegenreview des Restpatches** `b88e9476..30186455` (Schwerpunkte §12.7).
-3. Danach, nur nach ausdrücklicher Nutzerfreigabe: Installation mit Referenz `30186455` (§7) und manuelle Prüfungen A1–A12 mit echten Medien in neuer Kampagne; der E5-Vorbestand aus GPT-Review §4 (Handwahl während laufender Bildladeanfrage) bleibt Beobachtung für A6.
-4. ~~Nutzerentscheidung zu Befund 1 (Gasthaus über den Wirt)~~ – getroffen und umgesetzt (ENT-399, §12.6).
+2. ~~Gezielter GPT-Gegenreview des Restpatches `b88e9476..30186455`~~ – abgeschlossen ([Review §6](AVERETH_283_IMM_GPT_DIFFREVIEW.md#6-unabhängiger-gegenreview-der-restkorrektur-am-02122026): R1–R5 und K3 bestätigt, R6/R7), R6/R7 umgesetzt (§13).
+3. **Begrenzter Gegenreview des R6/R7-Diffs** `30186455..6699fb75` (Schwerpunkte §13.5).
+4. Danach, nur nach ausdrücklicher Nutzerfreigabe: Installation mit Referenz `6699fb75` (§7) und manuelle Prüfungen A1–A12 mit echten Medien in neuer Kampagne; der E5-Vorbestand aus GPT-Review §4 (Handwahl während laufender Bildladeanfrage) bleibt Beobachtung für A6.
+5. ~~Nutzerentscheidung zu Befund 1 (Gasthaus über den Wirt)~~ – getroffen und umgesetzt (ENT-399, §12.4).
 
 ## 12. Restkorrektur nach dem unabhängigen GPT-Diffreview (GPT-283-R1–R5, Befund §8.1)
 
@@ -297,4 +299,81 @@ Ergebnis der Rotproben am Ausgangsstand `b88e9476`: 5 von 6 R-Fällen rot, der s
   - PowerShell-Einstieg und Windows;
   - Medieninhalte;
   - die Grenzen in §8 (2–8) und oben je Befund.
+- **Keine persönliche Spielfreigabe.**
+
+## 13. Korrektur R6/R7 nach dem GPT-Gegenreview der Restkorrektur
+
+Auftrag vom 02.12.2026 nach dem [GPT-Restpatchreview §6](AVERETH_283_IMM_GPT_DIFFREVIEW.md#6-unabhängiger-gegenreview-der-restkorrektur-am-02122026) (main `de889205`, geprüfter Stand `30186455`). Gegenstand sind nur R6 und R7. Build bleibt `4.3.0-c.6.6.283`; keine neue Funktion, keine Mechanik-, Vertrags-, Prompt- oder Hostverdrahtungsänderung.
+
+### 13.1 Commits
+
+| Inhalt | Commit | Dateien |
+|---|---|---|
+| Produkt R6 und R7 mit Rot-/Grün-Fällen | [`9c25d4ea`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9c25d4ea267d18c3cf9b6cb9af86f95bc3bda514) | `src/ui/view/audio_engine.js`, `tools/media/install_media.mjs`; Tests `tests/ui/e11_atmosphere_r283.test.js`, `tests/ui/e11_atmosphere_install.test.js` |
+| Paketprotokoll, Medienanleitung (Rückgabewert) – **Installationsreferenz** | [`6699fb75`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6699fb756f4ba2a88cd7fd55f60c01a02a7bdeaf) | `docs/BUILD_283_IMM.md`, `docs/ATMOSPHAERE_MEDIEN.md` |
+
+Beide Commits wurden auf `experiment/211-openrouter-helper-single-runner` gepusht und der Remote-HEAD geprüft. `git diff 30186455 9c25d4ea` berührt im Produkt nur die beiden genannten Module.
+
+### 13.2 R6 – gewählter Titel nach automatischem Wechsel (P2)
+
+- *Ursache:* `syncChannel` setzte die gewählte Auswahl `want` bei jeder Auffrischung auf die Startauswahl der Kategorie (`choice.track`), auch wenn der Kanal danach unverändert weiterlief. Die Anzeige der Leiste, die Sperre und die Weiterwahl lesen `want`.
+  - Betroffen war jeder Fall, in dem der gespielte Titel nicht die Startauswahl ist: Titelende, vorgezogene Überblendung, Rückkehr nach einem Kampf an die Merkstelle, Rotation beim Wiedereintritt in eine Kategorie.
+  - Nach der nächsten gewöhnlichen Auffrischung nannten Leiste, Sperre und Weiterwahl dann den Starttitel. Die Sperre wechselte zu ihm, die Weiterwahl konnte auf dem schon spielenden Titel landen.
+  - Eingeführt mit dem R1-Auswahlspeicher in der Restkorrektur (§12.2).
+- *Korrektur (gemeinsame Ursache, im vorhandenen Audiokern):* Die Auswahl eines Kanals ist sein laufender bzw. pausierter Titel, solange der Kanal mit ihm weitergeht: gleiche Kategorie und kein anderer gehaltener Titel. Sonst ist es der Titel, den der nächste Start nimmt.
+  - Diesen berechnet die neue Funktion `startOf` ohne Seiteneffekt: gehaltener Titel (Sperre, Handwahl), Kampfrückkehr, Rotation nach dem letzten Titel der Kategorie, sonst die Startauswahl.
+  - Dieselbe Funktion bestimmt den tatsächlichen Start. Merkstelle und Rotationszeiger werden wie bisher erst beim Start gesetzt.
+  - Bei Stumm und Dynamic Audio wird dieselbe Auswahl bestimmt. Eine dabei getroffene neue Wahl wird wartend angezeigt und nach der Freigabe genau einmal gespielt (R1 bleibt).
+  - Die Abläufe sind unverändert: Weiterlaufen, Wiederaufnahme, Start, Überblendung, Kampfrückkehr, Sperren sowie Generations- und Besitzermarken gegen verspätete Medienvorgänge.
+- *Rot/Grün:* drei neue Fälle in `tests/ui/e11_atmosphere_r283.test.js`, am Stand `30186455` alle rot (angezeigt Bard's Tale, gespielt Town Theme RPG), am Stand `9c25d4ea` grün:
+  1. „R6 the automatic end of a title, then an unchanged refresh …“: Titelende, Auffrischung, Anzeige gleich Datei und klingendem Element, kein Neustart; Sperre des laufenden Titels ohne Neuladen; entsperrt, dann Weiterwahl genau einmal zum nächsten Titel nach dem laufenden.
+  2. „R6 the early cross-fade into the next title and the return after a fight …“: vorgezogene Überblendung und Auffrischung; Kampf und Rückkehr zum zuvor gespielten Titel, erneute Auffrischung, Sperre ohne Neuladen.
+  3. „R6 muted or paused for Dynamic Audio …“: Bei Stumm zeigt die Leiste den pausierten Titel. Eine Weiterwahl bei Stumm wird gehalten angezeigt, lädt nichts und spielt nach dem Entstummen genau einmal. Dynamic Audio: Der pausierte Titel wird angezeigt und unverändert ohne neue Anfrage fortgesetzt; eine dabei getroffene Weiterwahl wird angezeigt und danach genau einmal gespielt.
+- *Schutzfälle:* T7 (11 Fälle: kein Neustart gleicher Kategorie, Überblendzeiten, Titelende, Kampfrückkehr, Autoplay, Fehlerfolge, Dynamic Audio, schnelle Wechsel mit verspäteten `play()`-Ergebnissen) und die R1–R3- sowie K1-Fälle der Restkorrektur unverändert grün.
+- *Grenzen:* nur mit Attrappen geprüft; die Bedienung von Hand mit echten Medien (A8) ist offen.
+
+### 13.3 R7 – veränderte eigene Pflichtdatei ohne Quelle (P3)
+
+- *Ursache:* Ohne Quelldatei bewertete `checkTarget` eine vorhandene Pflichtdatei nur nach der Größe als vorhanden. Nur `--check-only` verglich zusätzlich den SHA256 des Installationsnachweises. Eine vom Installer angelegte, später gleich groß veränderte Datei galt so in Vorschau und Installation als vollständig (Rückgabewert 0).
+- *Korrektur:*
+  - `checkTarget` vergleicht eine eigene Pflichtdatei ohne Quelle mit dem SHA256 im Nachweis (neuer Status `changed`). `requiredProblems` meldet sie als „vom Installer angelegt, seither verändert“. So liefern Vorschau, Installation und Prüfung aus derselben Nachweisprüfung den Rückgabewert 1.
+  - Die Prüfung verwendet den dabei gelesenen Hash für ihre Liste geänderter eigener Dateien wieder.
+  - Unverändert bleibt:
+    - Ein unverändertes eigenes Ziel ohne Quelle ist vollständig.
+    - Eine nicht verbuchte Datei richtiger Größe ohne Quelle ist nicht prüfbar und gilt wie bisher als vorhanden, ohne vereinnahmt zu werden.
+    - Optionale OGG-Kopien werden wie bisher behandelt: Die Prüfung nennt eine geänderte, der Rückgabewert bleibt davon unberührt.
+    - Mit wieder vorhandener Quelle gelten die bestehenden Konfliktregeln; ersetzt wird nur auf ausdrücklichen Wunsch mit Sicherung.
+    - Die veränderte Datei und ihr Nachweis bleiben unangetastet.
+- *Rot/Grün:* neuer Fall „R7 an own required file changed …“ in `tests/ui/e11_atmosphere_install.test.js`, am Stand `30186455` rot (Vorschau 0), am Stand `9c25d4ea` grün. Der Fall prüft:
+  - unverändert ohne Quelle: Vorschau, Installation und Prüfung jeweils 0;
+  - gleich groß verändert: jeweils 1, mit genau dieser Datei und derselben Begründung; die Vorschau schreibt nichts;
+  - Datei und Nachweis unverändert; mit Quelle ein Konflikt ohne Ersetzen;
+  - nicht verbuchte Datei: 0, nicht vereinnahmt;
+  - veränderte eigene OGG: 0, in der Prüfung genannt.
+- *Grenzen:* Nach einer Installation wird jede eigene Pflichtdatei ohne Quelle einmal mehr gelesen (ein zusätzlicher SHA256-Durchlauf); beim vollständigen Paket von 825 MB sind das einige Sekunden. Nicht unter Windows und nicht über den PowerShell-Einstieg ausgeführt.
+
+### 13.4 Ausgeführte Prüfungen
+
+| Prüfung | Ergebnis |
+|---|---|
+| GPT-Gegenproben [`gpt_restpatch/probes.mjs`](abnahme_283/gpt_restpatch/probes.mjs) am geprüften Stand `30186455` (exportiert) | reproduziert: `titleAfterAutomaticEnd` und `modifiedOwnedFileWithoutSource` jeweils `pass: false` (wie [`probes_current.json`](abnahme_283/gpt_restpatch/probes_current.json)) |
+| dieselben Gegenproben am korrigierten Stand `9c25d4ea` | beide `pass: true`: Anzeige und Sperre Town Theme RPG gleich der gespielten Datei; Vorschau 1, Installation 1, Prüfung 1, Datei erhalten ([Beleg](abnahme_283/r6r7_gpt_probes_9c25d4ea.json)) |
+| neue Rot-/Grün-Fälle am Stand `30186455` | R6 3/3 rot, R7 rot |
+| zusätzliche Kurzprobe Rotation beim Wiedereintritt (Stadt → Gasthaus → Stadt, dann unveränderte Auffrischung; Attrappe aus `tests/ui/atmosphere_rig.js`, kein Testfall) | `30186455`: gespielt Town Theme RPG, angezeigt Bard's Tale; `9c25d4ea`: angezeigt Town Theme RPG |
+| `npm run test:quick -- e11_atmosphere_audio_engine e11_atmosphere_r283 e11_atmosphere_install` am Stand `9c25d4ea`, einmal | **37/37** (T7 11, R283 12, Installer 14 einschließlich echter ffmpeg-Konvertierung) |
+
+**Nicht ausgeführt, mit Begründung:**
+- weitere Node-Profile, Replays, Release-Lauf und ein neuer Medien-Smoke: Die Zuständigkeit ist unverändert (zwei Module, keine Hostverdrahtung, keine Mechanik), und es gab keinen neuen konkreten Befund. Der Smoke 50/50 am Stand `e2f1db16` (§12.5) bleibt berichtete Evidenz.
+- PowerShell, Windows, echte Medienwiedergabe;
+- Providerrequests.
+
+### 13.5 Gezieltes Eigenreview, weitere Funde und Schwerpunkte für den Gegenreview
+
+- **R6:** Der Kontrollfluss von `syncChannel` ist gleichwertig geblieben. Weiterlaufen, Wiederaufnahme und Start werden unter denselben Bedingungen gewählt wie zuvor; Merkstelle und Rotationszeiger ändern sich weiterhin nur beim Start. Neu ist allein die Bestimmung von `want`.
+- **R7:** Schreibende Pfade und Schutzregeln sind unverändert; nur Status, Problemliste und Rückgabewert lesen den Nachweis.
+- **Weitere Funde:** keine. Geprüft und verworfen: die Anzeige bei fehlender Datei. Die Leiste zeigt dort den Statustext „keine Datei gefunden“, nicht den Titel.
+- **Schwerpunkte für den begrenzten Gegenreview:**
+  - `startOf` und `syncChannel` in `audio_engine.js`;
+  - `checkTarget`, `requiredProblems` und `check` in `install_media.mjs`.
+- **Danach offen:** manuelle Medienprüfung A1–A12 mit echten Dateien (Installation nur nach ausdrücklicher Freigabe, Referenz `6699fb75`), PowerShell-Einstieg und Windows, Medieninhalte.
 - **Keine persönliche Spielfreigabe.**

@@ -1,0 +1,20 @@
+{
+  "titleAfterAutomaticEnd": {
+    "first": "avereth_music_settlement_bards_tale",
+    "advanced": "avereth_music_settlement_town_theme_rpg",
+    "actualFile": "avereth_music_settlement_town_theme_rpg.mp3",
+    "displayedAfterRefresh": "avereth_music_settlement_town_theme_rpg",
+    "expectedTrack": "avereth_music_settlement_town_theme_rpg",
+    "lock": "avereth_music_settlement_town_theme_rpg",
+    "pass": true
+  },
+  "modifiedOwnedFileWithoutSource": {
+    "unchangedWithoutSource": 0,
+    "preview": 1,
+    "install": 1,
+    "check": 1,
+    "expected": 1,
+    "preserved": true,
+    "pass": true
+  }
+}

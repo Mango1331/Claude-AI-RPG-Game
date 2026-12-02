@@ -17,6 +17,7 @@ Originalausgaben der Abschlussprüfung vom 02.12.2026 in der Cloud-Entwicklungsu
 | `r283_smoke_atmosphere_report.md`, `r283_smoke_atmosphere_report.json` | Restkorrektur (Bericht §12): isolierter Smoke `--mode atmosphere` am Produktstand `e2f1db16`: OK 50/50 |
 | `r283_smoke_atmosphere_checks.json` | Atmosphäre-Prüfungen des Restkorrektur-Smokes (24), Zeiten (Dynamic Audio: Pause 318 ms, Wiederaufnahme 308 ms; Autoplay vor dem Klick: `playing`), angefragte Testdateien, fehlschlagende Anfragen (keine) |
 | `r283_smoke_atmosphere_result_checks.json` | alle 50 Prüfungen des Restkorrektur-Smokes, Seitenfehler (keine), Zahl der Mockprovider-Aufrufe (18) |
+| `r6r7_gpt_probes_9c25d4ea.json` | R6/R7 (Bericht §13): Ausgabe der GPT-Gegenproben `gpt_restpatch/probes.mjs` am korrigierten Produktstand `9c25d4ea`, beide `pass: true` (am geprüften Stand `30186455`: siehe `gpt_restpatch/probes_current.json`) |
 
 **Restkorrektur:** Die Rot-/Grün-Proben und gezielten Testläufe der Restkorrektur (73/73, 13/13) sind im [Bericht §12](../AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#12-restkorrektur-nach-dem-unabhängigen-gpt-diffreview-gpt-283-r1r5-befund-81) und im Paketprotokoll beschrieben; als Originalausgabe liegt hier nur der Smoke (`r283_*`). Der Smoke-Bericht nennt den Checkout `e2f1db16` ohne lokale Änderungen; die Installationsreferenz `30186455` ändert gegenüber `e2f1db16` nur Dokumentation.
 
@@ -30,6 +31,7 @@ Originalausgaben der Abschlussprüfung vom 02.12.2026 in der Cloud-Entwicklungsu
 211aa943c872bcf4a07621f99e4a4123762695bef145a2411f2e8e09d5319508  r283_smoke_atmosphere_report.json
 059f18b8fabaff28a82ee4fee085b47b1f0ce91595c0ef0489c1037b3c785e53  r283_smoke_atmosphere_report.md
 c823b836c0a675a0ef7ba5722e8331e1dda98d72f8320268b4bfb10fbab15dcf  r283_smoke_atmosphere_result_checks.json
+cdc6d2035a27741d2651df9d15a373047b684b020f84e6852fde3fb7dbcaa4ec  r6r7_gpt_probes_9c25d4ea.json
 2fe26c27d11963ffcd9c6d728f0429d0743c80dfdfec9513ce72ab9a1c967423  replay_check_summary.txt
 fb6ceaca41721c009dc077d3536556c785869045886bda6ce9adda7c62dfb081  replay_modern.log
 36f89843b13233b79543f8d32c840d849829b249a59768bf24024dc5d9c608be  smoke_atmosphere_checks.json

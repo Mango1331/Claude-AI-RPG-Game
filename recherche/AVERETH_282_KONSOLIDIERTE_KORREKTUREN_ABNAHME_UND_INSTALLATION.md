@@ -6,6 +6,7 @@
 - **Ausgang:** Produkt .281 [`8d49ec3a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8d49ec3a641b91af00cadb2067ab9e6faa7044df) (4.3.0-c.6.6.281); Entwicklungsbranch vor Beginn `6fcf20f6` (nur Dokumentationscommits nach `8d49ec3a`).
 - **Ziel:** Produkt .282 [`c31c7847`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c31c78473a542deabe4ee7a60ae6d70b73dc3573), Abschlusscommit „Build 4.3.0-c.6.6.282: version and narrator contract revision; Gesamtabnahme“. Davor: interner Gegenreview [`f8044bb9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/f8044bb926c7398e17ad38646668da93f6b1198e), Gesamtabnahme [`b3c7b7aa`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b3c7b7aa13fc2a9c1b5a382eb8962f2ce900d4cd) (Hostkampagne, ST-Modus).
 - **Auftrag:** Implementierungsauftrag .282 des Nutzers auf Grundlage des [Patchplans .282](AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md) einschließlich §9 (E1-B, E2-A, E3-C, GPT-282-01–04) und der Registereinträge [ENT-369–384](../ideenregister/REGISTER.md#ent-369).
+- **Restkorrektur nach dem GPT-Diffreview:** GPT-282-R1/R2 in [`920d1d7b`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/920d1d7b8e4e5bcf0927bbdf91431c52473b4310) (§12), gezielt geprüft; die Gesamtabnahme in §5 gilt für `c31c7847`.
 - **Hauptquelle:** Paketprotokoll [`docs/BUILD_282_KORREKTUREN.md`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/c31c78473a542deabe4ee7a60ae6d70b73dc3573/avereth-engine/docs/BUILD_282_KORREKTUREN.md) (K1–K13, interner Gegenreview, Gesamtabnahme).
 - **Belege:** [Ordner abnahme_282](abnahme_282/README.md): Diffs .281 → .282, Notizen des ST-Laufs.
 
@@ -248,7 +249,7 @@ Seither setzt der Modus den Seed 11 als Vorbedingung vor dem ersten Story-Zug in
 ## 10. Installation (nur nach ausdrücklicher Freigabe)
 
 Gegenüber .281 werden **zwei Dinge ersetzt und eines neu importiert:**
-- **Extensionordner:** `avereth-engine` vollständig ersetzen durch den Stand [`c31c7847`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c31c78473a542deabe4ee7a60ae6d70b73dc3573) von `experiment/211-openrouter-helper-single-runner`; nicht darüberkopieren.
+- **Extensionordner:** `avereth-engine` vollständig ersetzen durch den Stand [`920d1d7b`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/920d1d7b8e4e5bcf0927bbdf91431c52473b4310) von `experiment/211-openrouter-helper-single-runner` (`c31c7847` plus Restkorrektur GPT-282-R1/R2, §12); nicht darüberkopieren.
 - **Description der Avereth-Karte:** durch `avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt` ersetzen. Inhaltlich unverändert gegenüber .281; neu ist nur die Revisionszeile `Contract revision: 4.3.0-c.6.6.282`.
 - **World Info (Lorebook):** `avereth-engine/lorebook/Avereth_World_Lore_v0.14.json` erneut importieren (ersetzt den bisherigen Import). Geändert sind nur die Einträge #47–49 (LOCATION SEED Alderwatch, Glassmere, Ashbridge): Spezialität, Wahrzeichen und Brauch stehen jetzt als SETTLEMENT-Zeile der Engine, die übrigen Details bleiben offen. Wer den Import nicht ersetzen will, kann die drei Inhalte einzeln übernehmen.
 
@@ -280,3 +281,42 @@ Gegenüber .281 werden **zwei Dinge ersetzt und eines neu importiert:**
 1. **Technisch GO für den unabhängigen GPT-Diffreview** `8d49ec3a → c31c7847`, belegt durch §5.
 2. Danach die **natürliche Abnahme** nur mit gesondert ausdrücklich freigegebenem Budget; keine persönliche Spielfreigabe durch diesen Bericht.
 3. Spätere Fachaufträge unverändert: E2 mit oberen F-Dungeons, D1b–D3 nach Bewährung von D1a, F12/F6 nach Hostmessung; IMM nach eigener Freigabe.
+
+## 12. Gezielte Restkorrektur nach dem GPT-Diffreview: GPT-282-R1 und GPT-282-R2
+
+Der unabhängige GPT-Diffreview von .282 war positiv und ließ zwei Befunde zur gezielten Prüfung offen. Beide wurden bestätigt und in [`920d1d7b`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/920d1d7b8e4e5bcf0927bbdf91431c52473b4310) korrigiert: eine Änderung in `src/v4/world.js`, keine neue Version, keine Vertragsänderung. Geprüft wurde nur gezielt; die Gesamtabnahme in §5 bleibt die Abnahme von `c31c7847` und ist für den Korrekturstand nicht wiederholt. Einzelheiten im [Paketprotokoll](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/920d1d7b8e4e5bcf0927bbdf91431c52473b4310/avereth-engine/docs/BUILD_282_KORREKTUREN.md), Abschnitt „Gezielte Restkorrektur“.
+
+### GPT-282-R1 – mechanische Kampfhaltung: bestätigt
+
+**Ursache.** `stanceShown` prüfte Urheber, Ziel und Verneinung, nicht aber, ob die Tat die gemeldete Haltung trägt. „Maren smiled at Alaric“, gemeldet als `hostile`, buchte −20 und gab ihr die Gewaltfreigabe (`mayOpenFight`). „Good morning, Alaric“, gemeldet als `ally`, machte sie zur Verbündeten.
+
+**Änderung** (`stanceRefusal`, nur mit vorhandenen Lesern):
+- `hostile` verlangt einen Angriff der Person (`attackCommitted`) im Satz des Belegs oder in den Nachbarsätzen.
+- `ally` verlangt einen Angriff der Person auf jemand anderen als Alaric oder eine Zusage in eigenen Worten in erster Person.
+- Sonst bleibt der Beleg sozial (`attitude_social`).
+- `stand_down`, `attackCommitted`, die S11-Trennung und die NPC-Autonomie sind unverändert.
+
+**Tests.** `tests/v4/r282_r1r2.test.js` 1–2: auf `c31c7847` rot, jetzt grün, mit Schutzfällen (Angriff; Angriff im Folgesatz; Zusage; Angriff auf einen Gegner Alarics). Angepasst ist `r281_c1`: Sein Beleg war eine gezogene Waffe, also die geschlossene Lücke.
+
+**Grenze.** Feindselige Gesten ohne Angriff (gezogene Waffe, Stoßen) bleiben sozial, bis die Geschichte angreift. Zusagen ohne Erstperson-Form bleiben ebenfalls sozial.
+
+### GPT-282-R2 – konkrete TAKE-Autorität und Herkunft: bestätigt (beide Teile)
+
+**Ursache.** `takeStepsFor` las die Besitzautorität über ein gemeinsames Wort (`sameWant`): Ein TAKE „brass buckle“ nahm das gleichzeitig gemeldete Messingsiegel des Vertrags in Alarics Hand. Außerdem zählte `takeArrival` jede nicht gekaufte Übergabe als Ankunft des TAKE: Ein Ausdauertrank, den Wren ihm während seines TAKE eines Heiltranks reicht, ersetzte dessen Erwerb, und der Heiltrank entstand nicht. Die Auswahl der bedingten USE las ebenfalls ein gemeinsames Wort.
+
+**Änderung.**
+- Besitzautorität und bedingte USE lesen `sameGoods`: Die Wörter des einen Namens müssen alle im anderen stehen („the brass seal“, „the seal“).
+- Ein Ding, das in dieser Antwort in der Hand einer lebenden Person entsteht und ihm übergeben wird, ist deren Geschenk. Es zählt nur als Ankunft des TAKE, wenn es dessen Ware ist.
+- Ein vorher bestehendes Ding, das per ID übergeben wird, bleibt der Erwerb seines TAKE von dieser Person.
+- Kein Herkunftsfeld; E2-A bleibt verbindlich.
+
+**Tests.** `tests/v4/r282_r1r2.test.js` 3–4: auf `c31c7847` rot, jetzt grün. Schutzfälle: „the brass seal“ nimmt das Siegel; das Geschenk bleibt seines, der genommene Trank wird getrunken; C19, die per ID übergebene Tasche, bleibt sein Erwerb.
+
+**Grenze.** Eine Namensvariante ohne Wortinklusion („the miller's seal“) gibt keine Besitzautorität: Das Ding bleibt gefunden, ein weiterer TAKE nimmt es. Ein ohne Geber direkt in seiner Hand gemeldetes Geschenk ist nicht von einem Fund unterscheidbar.
+
+### Ausgeführte Prüfungen
+
+`r282_r1r2` 4/4 und die unmittelbaren Schutzdateien (Haltung, Gewaltgrenze, alle `tests/v4`-Dateien mit TAKE-Befehlen, `continuity210_objects`, `r282_k2`, `r282_k3`): 374/374 grün.
+
+Nicht ausgeführt, wie beauftragt: Node-Suite, Replay, Hostkampagne, SillyTavern, Provider. GPT-282-R3 und die Beobachtungspunkte (§9) bleiben unverändert.
+

@@ -318,30 +318,48 @@ export function createAtmosphere(env = {}) {
         for (const name of CHANNELS) safe(`sync ${name}`, () => syncChannel(ch[name]));
         ensureTick();
     }
+    /**
+     * The title a (re)start of this choice takes, without changing anything: the return after a fight, else the title after
+     * the last one of the category, else the choice's own (a held title as it is).
+     */
+    function startOf(c, choice) {
+        let track = choice.track, at = 0, fadeMs = C.fade_ms[c.name];
+        const into = c.name === 'music' && FIGHT.has(choice.cat) && !FIGHT.has(c.cat);
+        if (c.name === 'music' && track) {
+            if (into) fadeMs = C.fade_ms.combat_in;
+            else if (!choice.held && FIGHT.has(c.cat) && c.memo?.cat === choice.cat && choice.tracks.includes(c.memo.track)) { track = c.memo.track; at = c.memo.at; }
+            else if (!choice.held && !FIGHT.has(choice.cat) && c.cursor[choice.cat] && choice.tracks.length > 1) track = choice.tracks[(choice.tracks.indexOf(c.cursor[choice.cat]) + 1) % choice.tracks.length];
+        }
+        return { track, at, fadeMs, into };
+    }
     function syncChannel(c) {
         if (!prefs.on || !enabled) { if (!['off', 'idle'].includes(c.status)) stop(c, 'off', C.fade_ms.off_out); return; }
         // the choice is made in every state: a hand choice or lock made while the channel is closed waits for it (R1)
         const choice = channelChoice(c.name, situation, listed(c.name), { campaign, lock: prefs[c.name].lock, hand: c.hand });
         if (c.hand && (choice.cat !== c.hand.cat || choice.held === 'lock')) c.hand = null;
-        c.choice = choice; c.want = choice.track;
+        c.choice = choice;
+        // the same category goes on with its current title (a change of street, a swipe, a rest; also the title the player
+        // went on to by itself: an end, a cross-fade, the return after a fight); a held title only if it is another
+        const goesOn = !!choice.track && c.cat === choice.cat && (!choice.held || choice.track === c.track);
+        const running = ['playing', 'loading', 'waiting'].includes(c.status);
+        const paused = ['muted', 'dynamic'].includes(c.status) && media.get(activeEl(c))?.track === c.track;
+        const start = goesOn && (running || paused) ? null : startOf(c, choice);
+        // GPT-283-R6: the chosen title is the one that plays or waits paused, else the one the next start takes (also shown
+        // while the channel is closed: it waits there, R1); the bar, the lock and the next title read it
+        c.want = start ? start.track : c.track;
         if (dynamic) { if (c.status !== 'dynamic') stop(c, 'dynamic', C.fade_ms.off_out, { keep: true }); return; }
         if (prefs[c.name].muted) { if (c.status !== 'muted') stop(c, 'muted', C.fade_ms.off_out, { keep: true }); return; }
         if (!choice.track) { const st = choice.cat ? 'missing' : 'silent'; if (c.status !== st) stop(c, st, C.fade_ms[c.name]); c.cat = choice.cat; return; }
-        const running = ['playing', 'loading', 'waiting'].includes(c.status);
-        // the same category goes on: no new start (a change of street, a swipe, a rest); a held title only if it is another
-        if (running && c.cat === choice.cat && (!choice.held || choice.track === c.track)) return;
+        if (!start && running) return;
         // muted or paused for Dynamic Audio before: the title waits where it stopped (unless another one was chosen meanwhile)
-        if (['muted', 'dynamic'].includes(c.status) && c.cat === choice.cat && (!choice.held || choice.track === c.track) && resume(c)) return;
-        let track = choice.track, at = 0, fadeMs = C.fade_ms[c.name];
+        if (!start && resume(c)) return;
+        const s = start || startOf(c, choice);
         if (c.name === 'music') {
-            const into = FIGHT.has(choice.cat) && !FIGHT.has(c.cat);
-            if (into) { fadeMs = C.fade_ms.combat_in; const el = activeEl(c); c.memo = c.status === 'playing' && c.track && !FIGHT.has(c.cat) ? { track: c.track, cat: c.cat, at: el?.currentTime || 0 } : null; }
-            else if (!choice.held && FIGHT.has(c.cat) && c.memo?.cat === choice.cat && choice.tracks.includes(c.memo.track)) { track = c.memo.track; at = c.memo.at; }
-            else if (!choice.held && !FIGHT.has(choice.cat) && c.cursor[choice.cat] && choice.tracks.length > 1) track = choice.tracks[(choice.tracks.indexOf(c.cursor[choice.cat]) + 1) % choice.tracks.length];
-            if (!FIGHT.has(choice.cat)) { c.memo = null; c.cursor[choice.cat] = track; }
+            if (s.into) { const el = activeEl(c); c.memo = c.status === 'playing' && c.track && !FIGHT.has(c.cat) ? { track: c.track, cat: c.cat, at: el?.currentTime || 0 } : null; }
+            if (!FIGHT.has(choice.cat)) { c.memo = null; c.cursor[choice.cat] = s.track; }
         }
         c.cat = choice.cat;
-        play(c, track, { fadeMs, at });
+        play(c, s.track, { fadeMs: s.fadeMs, at: s.at });
     }
 
     // ------------------------------------------------------------------------------------------- Dynamic Audio, clicks, time

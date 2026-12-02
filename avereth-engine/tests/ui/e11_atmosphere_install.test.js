@@ -326,3 +326,67 @@ test('R5 exit codes: an incomplete installation or a wrong target is not 0; a co
     assert.equal(r.problems.length, 0);
     assert.equal(r.done.failed.length, 6);
 });
+
+// GPT-283-R7 (review §6.4): an own required file changed afterwards to other content of the same size, its source file
+// gone: the record's SHA256 shows the change; preview and installation said complete (0), only --check-only saw it.
+test('R7 an own required file changed to other content of the same size, its source file gone: preview, installation and --check-only are not 0; unchanged it is complete; the optional OGG keeps its handling', () => {
+    const w = world();
+    const m = { manifest: w.manifest };
+    const args = ['--source', w.src, '--sillytavern', w.st];
+    assert.equal(quiet(() => main([...args, '--execute'], m)), 0);
+    const pic = w.manifest.files.find((f) => f.kind === 'background');
+    const key = `${w.manifest.target_dirs.background}/${pic.name}`;
+    const src = path.join(w.src, ...w.manifest.source_dirs.background.split('/'), pic.name), dest = target(w, 'background', pic.name);
+    const recorded = readRecord({ userDir: fs.realpathSync(w.user) }).entries[key];
+    assert.equal(recorded.sha256, sha(dest), 'the installer recorded what it wrote');
+    fs.unlinkSync(src);
+    // unchanged, without its source file: complete in all three
+    assert.equal(quiet(() => main(args, m)), 0, 'preview: unchanged own file without source');
+    assert.equal(quiet(() => main([...args, '--execute'], m)), 0, 'installation: unchanged own file without source');
+    assert.equal(quiet(() => main(['--sillytavern', w.st, '--check-only'], m)), 0, 'check: unchanged own file without source');
+    // changed afterwards, same size
+    const changed = Buffer.alloc(fs.statSync(dest).size, 0x42);
+    fs.writeFileSync(dest, changed);
+    const before = tree(w.st);
+    assert.equal(quiet(() => main(args, m)), 1, 'preview: the changed own file is not complete');
+    assert.deepEqual(tree(w.st), before, 'the preview writes nothing');
+    assert.equal(quiet(() => main([...args, '--execute'], m)), 1, 'installation: the changed own file is not complete');
+    assert.equal(quiet(() => main(['--sillytavern', w.st, '--check-only'], m)), 1, 'check: as before');
+    // the same reason in all three, named; the file and its record stay as they are (nothing replaced, nothing claimed)
+    const preview = install({ ...w.opts }), done = install({ ...w.opts, execute: true }), checked = check({ sillytavern: w.st, manifest: w.manifest });
+    for (const [what, r] of [['preview', preview], ['installation', done], ['check', checked]]) {
+        assert.deepEqual(r.problems.map((x) => x.key), [key], `${what}: exactly this file`);
+        assert.match(r.problems[0].why, /verändert/, `${what}: named as changed`);
+    }
+    assert.deepEqual(fs.readFileSync(dest), changed, 'the changed file is kept');
+    assert.equal(readRecord({ userDir: fs.realpathSync(w.user) }).entries[key].sha256, recorded.sha256, 'its record is unchanged');
+    // with the source file back the existing rules hold: different from the pack → a conflict, not replaced without request
+    fs.writeFileSync(src, body(pic));
+    const back = install({ ...w.opts, execute: true });
+    assert.deepEqual(back.plan.conflict.map((x) => x.key), [key]);
+    assert.deepEqual(fs.readFileSync(dest), changed);
+    assert.equal(quiet(() => main([...args, '--execute'], m)), 1);
+
+    // a file the installer did not write (no record), of the right size and without its source: cannot be verified, complete
+    const w2 = world();
+    const pic2 = w2.manifest.files.find((f) => f.kind === 'background');
+    fs.mkdirSync(path.dirname(target(w2, 'background', pic2.name)), { recursive: true });
+    fs.writeFileSync(target(w2, 'background', pic2.name), Buffer.alloc(pic2.bytes, 0x43));
+    fs.unlinkSync(path.join(w2.src, ...w2.manifest.source_dirs.background.split('/'), pic2.name));
+    assert.equal(quiet(() => main(['--source', w2.src, '--sillytavern', w2.st, '--execute'], { manifest: w2.manifest })), 0, 'not recorded: not claimed, not judged by a hash');
+    assert.ok(!readRecord({ userDir: fs.realpathSync(w2.user) }).entries[`${w2.manifest.target_dirs.background}/${pic2.name}`]);
+
+    // the optional OGG copies: an own OGG changed afterwards is reported by the check, never a reason for 1
+    const w3 = world();
+    assert.equal(install({ ...w3.opts, execute: true, ogg: true, convert: fakeOgg }).done.ogg.length, 6);
+    const ogg = w3.manifest.files.find((f) => f.ogg);
+    const oggPath = target(w3, ogg.kind, ogg.ogg);
+    fs.writeFileSync(oggPath, Buffer.alloc(fs.statSync(oggPath).size, 0x44));
+    const args3 = ['--source', w3.src, '--sillytavern', w3.st];
+    assert.equal(quiet(() => main(args3, { manifest: w3.manifest })), 0, 'preview: OGG optional');
+    assert.equal(quiet(() => main([...args3, '--execute'], { manifest: w3.manifest })), 0, 'installation: OGG optional');
+    assert.equal(quiet(() => main(['--sillytavern', w3.st, '--check-only'], { manifest: w3.manifest })), 0, 'check: OGG optional');
+    const c3 = check({ sillytavern: w3.st, manifest: w3.manifest });
+    assert.deepEqual(c3.changed.map((x) => x.key), [`${w3.manifest.target_dirs[ogg.kind]}/${ogg.ogg}`], 'the changed OGG is named in the check');
+    assert.equal(c3.problems.length, 0);
+});

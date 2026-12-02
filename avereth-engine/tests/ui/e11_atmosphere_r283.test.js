@@ -6,7 +6,8 @@
 // innkeeper (IMM report §8.1) in tests/ui/e11_atmosphere_background.test.js and e11_atmosphere_audio_select.test.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ALL, town, street2, inn, flush, rig } from './atmosphere_rig.js';
+import { ALL, town, street2, inn, fight, flush, rig } from './atmosphere_rig.js';
+import { availableTracks } from '../../src/ui/model/audio_select.js';
 import { MEDIA_CATALOG as C } from '../../src/ui/model/media_catalog.js';
 
 const bgm = (R) => R.requests.filter((x) => x.includes('/bgm/'));
@@ -187,6 +188,164 @@ test('K1 late events of an emptied element (end, error, metadata after a chat ch
     if (!first.src.includes(encodeURIComponent(sel.file))) { first.onerror?.(); await flush(); assert.equal(D.s().failed.length, 0, 'not the current title: no failure booked'); }
     assert.equal(D.s().music.status, 'playing');
     R.a.destroy(); D.a.destroy();
+});
+
+// ---------------------------------------------------------------------------------------------------------------- R6
+// GPT-283-R6 (review §6.3): after the player went on by itself to another title (its end, the early cross-fade, a return
+// after a fight), an unchanged refresh of the same situation named the first title of the category again: the bar, the
+// lock and the next title used another title than the one that plays.
+const trackOf = (file) => Object.keys(C.tracks).find((id) => C.tracks[id].files.includes(file)) || null;
+const settlementTitles = () => availableTracks('music', 'settlement', ALL.music);
+/** The playing music title ends (shorter than two cross-fades: its end event goes on). */
+async function endTitle(R) {
+    const el = elOf(R, R.s().music.file);
+    el.duration = 3; el.currentTime = 3;
+    el.onended();
+    await flush();
+    await R.clock.advance(3000);
+}
+/** What the bar shows and what sounds agree: one music element, its file is the shown title's. */
+function agrees(R, track, what) {
+    const s = R.s().music;
+    assert.equal(s.track, track, `${what}: the shown title`);
+    assert.equal(s.title, C.tracks[track].title, `${what}: its name`);
+    assert.equal(trackOf(s.file), track, `${what}: the loaded file is the shown title's`);
+    const sounding = soundingMusic(R);
+    assert.equal(sounding.length, 1, `${what}: one music element sounds`);
+    assert.ok(sounding[0].src.endsWith(encodeURIComponent(s.file)), `${what}: the sounding element holds that file`);
+}
+
+test('R6 the automatic end of a title, then an unchanged refresh: the shown title is the one that plays; locking keeps it; the next title goes on from it', async () => {
+    const R = rig();
+    await R.go(town);
+    await R.clock.advance(3000);
+    const first = R.s().music.track;
+    await endTitle(R);
+    const second = R.s().music.track;
+    assert.notEqual(second, first, 'the end went on with the next title');
+    const n = bgm(R).length;
+    await R.go(town); // an ordinary refresh of the host with the same situation
+    await R.clock.advance(1000);
+    agrees(R, second, 'after the refresh');
+    assert.equal(bgm(R).length, n, 'nothing restarts');
+    // the lock takes the title that plays: no restart, no switch
+    R.a.toggleLock('music');
+    await flush();
+    await R.clock.advance(1000);
+    assert.equal(R.s().music.lock, second, 'the lock holds the title that plays');
+    agrees(R, second, 'locked');
+    assert.equal(bgm(R).length, n, 'locking the running title loads nothing');
+    // unlocked again and refreshed: it goes on; the next title follows the one that plays (exactly one new start)
+    R.a.toggleLock('music');
+    await flush();
+    await R.go(town);
+    agrees(R, second, 'unlocked');
+    assert.equal(bgm(R).length, n);
+    const list = settlementTitles(), after = list[(list.indexOf(second) + 1) % list.length];
+    assert.notEqual(after, second);
+    R.a.next('music');
+    await flush();
+    await R.clock.advance(3000);
+    agrees(R, after, 'the next title');
+    assert.deepEqual(bgm(R).slice(n).map((x) => decodeURIComponent(x).split('/').pop()), [C.tracks[after].files.at(-1)], 'the next title exactly once');
+    R.a.destroy();
+});
+
+test('R6 the early cross-fade into the next title and the return after a fight, each with an unchanged refresh after it', async () => {
+    const R = rig();
+    await R.go(town);
+    await R.clock.advance(3000);
+    const first = R.s().music.track;
+    const el = elOf(R, R.s().music.file);
+    el.duration = 60; el.currentTime = 59; // longer than two cross-fades: the cross-fade begins before the end
+    await R.clock.advance(500);
+    await R.clock.advance(3000);
+    const second = R.s().music.track;
+    assert.notEqual(second, first, 'the cross-fade went on with the next title');
+    agrees(R, second, 'after the cross-fade');
+    let n = bgm(R).length;
+    await R.go(town);
+    await R.clock.advance(500);
+    agrees(R, second, 'cross-fade, then the refresh');
+    assert.equal(bgm(R).length, n, 'nothing restarts');
+    // a fight and back: the music returns to the title that played before it, and a refresh keeps naming it
+    await R.go(fight);
+    await R.clock.advance(3000);
+    assert.equal(R.s().music.cat, 'combat');
+    await R.go(town);
+    await R.clock.advance(3000);
+    agrees(R, second, 'back after the fight');
+    n = bgm(R).length;
+    await R.go(town);
+    await R.clock.advance(500);
+    agrees(R, second, 'back after the fight, then the refresh');
+    assert.equal(bgm(R).length, n);
+    R.a.toggleLock('music');
+    await flush();
+    assert.equal(R.s().music.lock, second);
+    assert.equal(bgm(R).length, n, 'the lock takes the title that plays');
+    R.a.destroy();
+});
+
+test('R6 muted or paused for Dynamic Audio: the paused title is shown; a title chosen meanwhile is shown waiting, nothing loads, it plays once after', async () => {
+    const R = rig();
+    const newFiles = (n) => bgm(R).slice(n).map((x) => decodeURIComponent(x).split('/').pop());
+    await R.go(town);
+    await R.clock.advance(3000);
+    await endTitle(R);
+    const second = R.s().music.track;
+    // muted: the paused title stays the shown one, also after a refresh
+    R.a.toggleMute('music');
+    await R.clock.advance(600);
+    await R.go(town);
+    assert.equal(R.s().music.status, 'muted');
+    assert.equal(R.s().music.track, second, 'muted: the paused title');
+    assert.equal(trackOf(R.s().music.file), second);
+    let n = bgm(R).length;
+    // the next title while muted: shown and held, nothing loads; after unmuting it plays once
+    R.a.next('music');
+    await flush();
+    await R.go(town);
+    const chosen = R.s().music.track;
+    assert.notEqual(chosen, second, 'the choice made while muted is shown');
+    assert.equal(R.s().music.held, 'hand');
+    assert.equal(R.s().music.status, 'muted');
+    assert.equal(bgm(R).length, n, 'nothing loads while muted');
+    assert.equal(soundingMusic(R).length, 0);
+    R.a.toggleMute('music');
+    await flush();
+    await R.clock.advance(3000);
+    assert.equal(R.s().music.status, 'playing');
+    agrees(R, chosen, 'after unmuting');
+    assert.deepEqual(newFiles(n), [C.tracks[chosen].files.at(-1)], 'the chosen title exactly once');
+    // Dynamic Audio: the paused title is shown; unchanged, it resumes (no new request)
+    n = bgm(R).length;
+    R.dyn = true;
+    await R.clock.advance(1600);
+    assert.equal(R.s().music.status, 'dynamic');
+    await R.go(town);
+    assert.equal(R.s().music.track, chosen, 'Dynamic Audio: the paused title');
+    R.dyn = false;
+    await R.clock.advance(1100); await flush(); await R.clock.advance(3000);
+    assert.equal(R.s().music.status, 'playing');
+    agrees(R, chosen, 'resumed after Dynamic Audio');
+    assert.equal(bgm(R).length, n, 'resumed, not loaded again');
+    // the next title while Dynamic Audio pauses the channel: shown, nothing loads; after it, played once
+    R.dyn = true;
+    await R.clock.advance(1600);
+    R.a.next('music');
+    await flush();
+    await R.go(town);
+    const chosen2 = R.s().music.track;
+    assert.notEqual(chosen2, chosen, 'the choice made during Dynamic Audio is shown');
+    assert.equal(R.s().music.status, 'dynamic');
+    assert.equal(bgm(R).length, n, 'nothing loads during Dynamic Audio');
+    R.dyn = false;
+    await R.clock.advance(1100); await flush(); await R.clock.advance(3000);
+    assert.equal(R.s().music.status, 'playing');
+    agrees(R, chosen2, 'after Dynamic Audio');
+    assert.deepEqual(newFiles(n), [C.tracks[chosen2].files.at(-1)], 'the chosen title exactly once');
+    R.a.destroy();
 });
 
 // ---------------------------------------------------------------------------------------------------------------- K3

@@ -175,14 +175,17 @@ export function checkTarget(t, manifest, source = null, record = readRecord(t)) 
         const s = lstat(target);
         const own = record?.entries?.[key] || null;
         const src = bySource.get(`${f.kind}/${f.name}`);
-        let status;
+        let status, hash = null;
         if (!s) status = 'missing';
         else if (s.isSymbolicLink() || !s.isFile()) status = 'foreign';
         else if (src) {
             if (s.size === src.bytes && sha256(target) === (src.sha256 ||= sha256(src.path))) status = 'identical';
             else status = 'conflict';
-        } else status = s.size === f.bytes ? 'present' : 'size_differs';
-        rows.push({ kind: f.kind, name: f.name, key, target, status, own: !!own });
+        } else if (s.size !== f.bytes) status = 'size_differs';
+        // GPT-283-R7: an own file has its recorded SHA256: changed since → not complete (also without the source file)
+        else if (own?.sha256 && (hash = sha256(target)) !== own.sha256) status = 'changed';
+        else status = 'present';
+        rows.push({ kind: f.kind, name: f.name, key, target, status, own: !!own, ...(hash ? { sha256: hash } : {}) });
         if (f.ogg) {
             const ot = path.join(dirs[f.kind], f.ogg), ok = rel(t.userDir, ot), os_ = lstat(ot);
             rows.push({ kind: f.kind, name: f.ogg, key: ok, target: ot, ogg: true, of: f.name, status: !os_ ? 'missing' : os_.isFile() && !os_.isSymbolicLink() ? 'present' : 'foreign', own: !!record?.entries?.[ok] });
@@ -193,8 +196,8 @@ export function checkTarget(t, manifest, source = null, record = readRecord(t)) 
 
 /**
  * GPT-283-R5: the required files (never the optional OGG copies) that are not complete at the target: missing without a
- * source file to copy, of another size, no ordinary file, or different and not replaced. A correct target counts even
- * when its source file is missing.
+ * source file to copy, of another size, no ordinary file, or different and not replaced; GPT-283-R7: an own file changed
+ * since the installer wrote it (its recorded SHA256). A correct target counts even when its source file is missing.
  */
 function requiredProblems(rows, copyable = new Set(), conflicts = []) {
     const out = [];
@@ -202,6 +205,7 @@ function requiredProblems(rows, copyable = new Set(), conflicts = []) {
         if (r.ogg) continue;
         if (r.status === 'missing' && !copyable.has(r.key)) out.push({ key: r.key, why: 'fehlt' });
         else if (r.status === 'size_differs') out.push({ key: r.key, why: 'abweichende Größe' });
+        else if (r.status === 'changed') out.push({ key: r.key, why: 'vom Installer angelegt, seither verändert' });
         else if (r.status === 'foreign') out.push({ key: r.key, why: 'keine gewöhnliche Datei' });
     }
     for (const c of conflicts) if (!out.some((x) => x.key === c.key)) out.push({ key: c.key, why: 'abweichend, nicht ersetzt' });
@@ -347,10 +351,11 @@ export function check(opts) {
     const record = readRecord(t);
     const state = checkTarget(t, manifest, null, record);
     const changed = [];
+    const hashed = new Map(state.rows.filter((r) => r.sha256).map((r) => [r.target, r.sha256])); // already read for the rows
     for (const [key, e] of Object.entries(record?.entries || {})) {
         const s = lstat(e.target);
         if (!s) changed.push({ key, status: 'fehlt' });
-        else if (!s.isFile() || s.isSymbolicLink() || sha256(e.target) !== e.sha256) changed.push({ key, status: 'geändert' });
+        else if (!s.isFile() || s.isSymbolicLink() || (hashed.get(e.target) ?? sha256(e.target)) !== e.sha256) changed.push({ key, status: 'geändert' });
     }
     const oggKeys = new Set(state.rows.filter((r) => r.ogg).map((r) => r.key));
     return { target: t, rows: state.rows, record: !!record, changed, problems: requiredProblems(state.rows), changedRequired: changed.filter((c) => !oggKeys.has(c.key)) };
@@ -417,7 +422,7 @@ export function reportText(kind, r, manifest = loadManifest()) {
     if (r.rows) {
         for (const kind of Object.keys(manifest.target_dirs)) {
             const n = manifest.files.filter((f) => f.kind === kind).length;
-            L.push(`${kind}: vorhanden ${countBy(r.rows, kind, ['present', 'identical', 'conflict', 'size_differs'])}/${n}, fehlt ${countBy(r.rows, kind, ['missing'])}, Größe abweichend ${countBy(r.rows, kind, ['size_differs'])}`);
+            L.push(`${kind}: vorhanden ${countBy(r.rows, kind, ['present', 'identical', 'conflict', 'size_differs', 'changed'])}/${n}, fehlt ${countBy(r.rows, kind, ['missing'])}, Größe abweichend ${countBy(r.rows, kind, ['size_differs'])}`);
         }
         if (r.changed?.length) L.push(`Vom Installer angelegte, seither geänderte oder fehlende Dateien: ${r.changed.map((c) => `${c.key} (${c.status})`).join(', ')}`);
         if (r.problems && !r.plan) L.push(r.problems.length ? `UNVOLLSTÄNDIG: ${r.problems.map((x) => `${x.key}: ${x.why}`).slice(0, 12).join('; ')}${r.problems.length > 12 ? ' …' : ''}` : 'Alle Pflichtdateien vollständig.');

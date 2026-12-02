@@ -26,7 +26,7 @@
 |---|---|---|
 | R1 READY-Systemzeile | P2-Pflichtkorrektur | **Bestätigt, im Umfang erweitert** (§1). Dieselbe Story-Fertigmeldung steht auch im **Erzählgedächtnis**: In M18 und M20 sah der Erzähler „REACH … not yet reached“ **und** „Outcome achieved: Alaric … stands at the boundary stone“ sowie „REACH …: done“. Eine Korrektur an den Erzähler gab es nicht. Ein formales READY ohne Story-Meldung bekäme heute gar keine Systemzeile. |
 | Entstehung der falschen Reise | anderer Zielort, irreführende Fertigmeldung | **Bestätigt, präzisiert** (§2). Zwei Aufträge des ersten Bretts liegen an fast gleich benannten Orten. Die Reiseliste kennzeichnet kein Auftragsziel. Der Erzähler beschrieb das nahe Ziel als halbtägigen Weg. Kein falscher Anker, keine Lockerung nötig. |
-| Performance | Mittel 57,7 s, Median 49,1 s, 7/19 über 60 s | **Zahlen reproduziert, Lesart korrigiert** (§3). Bis zur **sichtbaren** Antwort: Mittel 33,9 s, Median 23,5 s, **1/19** über 60 s. Die Extraktion läuft danach im Hintergrund und war in diesem Lauf vor jeder nächsten Eingabe fertig (0 Wartezeiten belegt). |
+| Performance | Mittel 57,7 s, Median 49,1 s, 7/19 über 60 s | **Zahlen reproduziert und bestätigt** (§3). Maßgeblich ist laut Nutzer die Zeit, bis er wieder antworten kann. Während des Weltabgleichs ist die Eingabe gesperrt, also gilt GPTs Kennzahl einschließlich Extraktion. Ergänzung: Die Extraktion macht 42 % dieser Zeit aus; 6 der 7 Züge über 60 s liegen nur ihretwegen darüber. *Erste Fassung dieses Gegenreviews irrtümlich mit der Zeit bis zur sichtbaren Erzählung, berichtigt.* |
 | Drei-Minuten-Ausreißer M12 | zwei Generatorantworten notwendig | **Widerspruch** (§3.2). Die erste Brettantwort war mit der Einstiegsjagd der Engine (S14) bereits ein gültiges Startbrett. Die zweite Anfrage (54,4 s) war vermeidbar, ohne die Garantie zu schwächen. |
 | Kampf und Tod | mechanisch nachvollziehbar | **Bestätigt**, alle Zahlen nachgerechnet. Ergänzung: Scout C ist Level 5 (HP 81, ATK 21), zulässig im F-Band 1–14 (§4). |
 | Abgelehnte Deltas, M26, Registrierung, PULSE | Beobachtung bzw. korrekt | **Zustimmung.** Ergänzung: M9 kostete eine Planner-Reparatur (§5). |
@@ -87,42 +87,53 @@ Beides ersetzt nicht R1.
 
 ## 3. Performance
 
-### 3.1 Was der Spieler tatsächlich wartet
+### 3.1 Wie lange der Spieler wartet, bis er antworten kann
 
-GPTs Komponentensumme ist reproduziert (Mittel 57,73 s, Median 49,09 s, Maximum 197,27 s). Sie enthält aber die Extraktion. Der Host zeigt die Erzählung bei `gen_finished` an; die Extraktion läuft danach im Hintergrund. Erst der nächste normale Zug wartet auf sie (`index.js`, Barriere vor `prepareGenerationAsync`; Telemetrie `perf.wait_ms`).
+**Maßstab nach Klarstellung des Nutzers:** unter 60 s, bis er wieder antworten kann, keine Ausreißer um 3 Minuten. Der Host zeigt die Erzählung bei `gen_finished` an. Danach läuft der Weltabgleich (Extraktion). Solange er läuft, ist die Eingabe gesperrt (`src/action_status.js`: „Weltabgleich läuft; Text bleibt als Entwurf erhalten“, `blocked`). Lesen und Tippen sind möglich, Senden nicht. Die Zeit bis zur nächsten möglichen Eingabe ist deshalb Planner + Brett + Erzähler + Extraktion, also GPTs Komponentensumme.
 
-| Zeit vom Senden bis zur sichtbaren Antwort (19 Antworten) | Wert |
+| Zeit bis zur nächsten möglichen Eingabe (19 Antworten) | Wert |
 |---|---:|
-| Mittel | **33,9 s** |
-| Median | **23,5 s** |
-| Maximum | 189,2 s (M12, erstes Brett) |
-| über 60 s | **1/19** |
-| Züge, die auf eine Extraktion warten mussten | **0** (kein `wait_ms` in den Records; jede Extraktion war vor der nächsten Eingabe fertig) |
+| Mittel | **58,0 s** (GPT 57,7 s; Abweichung aus Zeitstempeln statt Komponenten, unter 1,5 s je Zug) |
+| Median | **49,4 s** |
+| über 60 s | **7/19** |
+| über 180 s | **1/19** (M12, erstes Brett, 197,5 s) |
+| Anteil der Extraktion an dieser Zeit | **42 %** (Mittel 24,1 s, Median 20,5 s, Maximum 77,5 s) |
 
-- Der Wunsch „Durchschnitt unter einer Minute“ ist für die tatsächliche Wartezeit klar erfüllt. Selbst das frühere Ziel 30–40 s liegt im Mittel nahe.
-- Der einzige Ausreißer ist das erste Brett.
-- **Grenze:** Ein schneller Spieler würde auf lange Extraktionen treffen. Bei M8 (51,9 s Extraktion, nächste Eingabe nach 60,8 s), M26 (27,0 s / 33,5 s) und M32 (77,5 s / 86,6 s) war der Abstand knapp. Extraktor-Spitzen bleiben daher relevant, aber als mögliche Wartezeit, nicht als gemessene.
+Die Zeit bis zur sichtbaren Erzählung, also bis zum Lesebeginn, beträgt im Mittel 33,9 s (Median 23,5 s, 1/19 über 60 s). Für den Maßstab des Nutzers ist sie nicht die richtige Größe. *Die erste Fassung dieses Gegenreviews hatte sie als tatsächliche Wartezeit gelesen; das war falsch. „0 Wartezeiten an der Barriere“ heißt nur, dass jede Eingabe erst nach dem Ende des Weltabgleichs gesendet wurde, nicht, dass nicht gewartet wurde.*
+
+**Wo die Zeit über 60 s entsteht:**
+
+| Zug | bis antwortbar | davon sichtbar | davon Extraktion |
+|---|---:|---:|---:|
+| M12 | 197,5 s | 189,2 s | 8,3 s |
+| M32 | 97,5 s | 20,0 s | 77,5 s |
+| M8 | 83,5 s | 31,6 s | 51,9 s |
+| M16 | 81,3 s | 27,3 s | 54,0 s |
+| M18 | 63,9 s | 23,5 s | 40,4 s |
+| M10 | 62,5 s | 45,3 s | 17,2 s |
+| M38 | 62,2 s | 34,5 s | 27,7 s |
+
+Sechs dieser sieben Züge sind bis zur sichtbaren Erzählung unter 60 s und liegen nur wegen der anschließenden Extraktion darüber. Der Durchschnittsmaßstab ist knapp erfüllt, der Ausreißermaßstab einmal verletzt.
 
 ### 3.2 Der Drei-Minuten-Ausreißer ist teilweise vermeidbar
 
-M12 setzt sich zusammen aus Planner 3,7 s, Brett 58,4 s, Brettreparatur 54,4 s, Erzähler 72,6 s und Extractor 8,3 s (im Hintergrund).
+M12 setzt sich zusammen aus Planner 3,7 s, Brett 58,4 s, Brettreparatur 54,4 s, Erzähler 72,6 s und Extractor 8,3 s (nach der Erzählung; Eingabe bis dahin gesperrt).
 
 Die erste Brettantwort enthielt drei gültige Listings und „One Boar at the Verge“. Der Eber wurde **nur** wegen der Einstiegsanforderung abgelehnt (HP 41, ATK 11, Fenster 1–3). Mit der eigenen Einstiegsjagd der Engine (`parseInitialBoard(…, {intro:true})`, S14) wäre diese erste Antwort bereits ein gültiges Startbrett gewesen: 4 Listings (Minimum 4), darunter „Cull one wolf at the plots …“ (L1).
 
 Der Produktpfad (`runtime.js generateBoard`) versucht aber bei einer abgelehnten Antwort zuerst die Reparatur. Die Einstiegsjagd der Engine kommt erst nach dem letzten Versuch. Gegenprobe mit beiden aufgezeichneten Antworten: 2 Generatoraufrufe.
 
-**Bewertung:** Das ist kein Fehler gegen den Code-Kommentar, der die Reihenfolge bewusst so festlegt. Es widerspricht aber dem Geist von ENT-377 („keine zusätzliche Modellanfrage“): Hier löste allein die Einstiegsgarantie eine zweite, 54 s lange Anfrage aus. Ein gezielter, kleiner Performancepunkt zur Nutzerentscheidung: Ist die Einstiegsanforderung der einzige Ablehnungsgrund und macht die Einstiegsjagd der Engine die Antwort gültig, nimmt die Engine sie sofort, ohne Reparatur. Die Garantie bleibt gewahrt. Der Ausreißer wäre rund 54 s kürzer, etwa 135 s.
+**Bewertung:** Das ist kein Fehler gegen den Code-Kommentar, der die Reihenfolge bewusst so festlegt. Es widerspricht aber dem Geist von ENT-377 („keine zusätzliche Modellanfrage“): Hier löste allein die Einstiegsgarantie eine zweite, 54 s lange Anfrage aus. Ein gezielter, kleiner Performancepunkt zur Nutzerentscheidung: Ist die Einstiegsanforderung der einzige Ablehnungsgrund und macht die Einstiegsjagd der Engine die Antwort gültig, nimmt die Engine sie sofort, ohne Reparatur. Die Garantie bleibt gewahrt. Der Ausreißer wäre rund 54 s kürzer: etwa 135 s bis zur sichtbaren Erzählung, etwa 143 s bis zur nächsten möglichen Eingabe.
 
 Die 72,6 s des Erzählers bei M12 sind Providerstreuung. 480 Ausgabetokens dauerten bei M20 (516 Tokens) nur 33,6 s; der Erzähler läuft mit Reasoning `low`. Daraus folgt kein Prompt- oder Kontextbefund.
 
 ### 3.3 Folgerung für eine Performance-Nachprüfung
 
-- Zuerst die Messgröße festlegen: sichtbare Antwortzeit plus tatsächliche Wartezeit an der Barriere (`wait_ms`). Die Summe aller Aufrufe ist dafür nicht geeignet.
-- Danach gezielt drei Punkte prüfen:
-  1. Startbrett (§3.2);
-  2. Extraktor-Spitzen, nur soweit sie die Barriere treffen;
-  3. Providerstreuung des Erzählers.
-- Ein großer neuer Forschungsauftrag ist aus diesem Lauf nicht begründet.
+- **Messgröße:** Zeit bis zur nächsten möglichen Eingabe (Erzählung plus Weltabgleich), wie vom Nutzer definiert; zusätzlich getrennt die Zeit bis zur sichtbaren Erzählung.
+- **Größter Hebel ist die Extraktion:** Sie liegt auf dem kritischen Pfad, weil die Eingabe bis zu ihrem Ende gesperrt ist. Ihre Spitzen (77,5 s, 54,0 s, 51,9 s, 40,4 s) machen die meisten Züge über 60 s aus.
+- **Startbrett:** Die vermeidbare zweite Generatoranfrage (§3.2) senkt den einzigen Drei-Minuten-Ausreißer auf etwa 143 s. Unter 3 Minuten, aber weiter weit über 60 s, weil Brett und Erzähler bei M12 selbst lang sind.
+- **Providerstreuung des Erzählers:** 15–73 s bei ähnlicher Ausgabelänge, Ursache beim Provider.
+- **Abgrenzung:** Ob Teile des Weltabgleichs die Eingabe nicht sperren müssten oder die Extraktion schneller werden kann, ist eine Architekturfrage der vorhandenen Forschung F (F12/F6). Daraus folgt hier kein Patch, sondern der konkrete Untersuchungsschwerpunkt.
 
 ## 4. Kampf und Tod
 
@@ -157,6 +168,7 @@ Ergänzung: Goblin Scout C ist **Level 5** (HP 81, ATK 21), A Level 2, B Level 1
 
 1. **R1 (P2, Pflicht):** einheitliche Erfüllungsinformation aus der formalen Prüfung für Systemzeile, Erzählgedächtnis und Erzählerkorrektur, mit READY-Meldung bei formaler Erfüllung (§1).
 2. **Startbrett ohne vermeidbare Reparatur (P3, Nutzerentscheidung):** Einstiegsjagd der Engine sofort nehmen, wenn sie den einzigen Ablehnungsgrund heilt (§3.2).
-3. **Komfort, getrennt:** Auftragskennzeichen im Reise-HUD (§2). Klangmischung, Transparenz und früheres Brett nach eigener Entscheidung.
+3. **Performance-Nachprüfung, gezielt (Auftrag und ggf. Budget getrennt):** Extraktion auf dem kritischen Pfad (42 % der Zeit bis zur Antwortmöglichkeit, 6 von 7 Zügen über 60 s), gemessen als Zeit bis zur nächsten möglichen Eingabe (§3.3).
+4. **Komfort, getrennt:** Auftragskennzeichen im Reise-HUD (§2). Klangmischung, Transparenz und früheres Brett nach eigener Entscheidung.
 
 Alles Übrige bleibt Beobachtung. Für diese Schlüsse brauche ich keine weiteren Dateien. Nur eine Lautheits- oder Mischungsanalyse der Umgebungsgeräusche bräuchte die tatsächlich installierten Mediendateien (Musik und Umgebung für Startort, Gilde und Reise).

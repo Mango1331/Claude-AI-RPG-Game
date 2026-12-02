@@ -40,7 +40,7 @@ Die abschließende Core-Suite 3654/3654 und der Replaylauf für `8e94fc35` sind 
 1. **User23-Patchentscheidung:** [GPT-Review](testrun_10b/user-20261202-141141-283/REVIEW.md) und [Claude-Gegenreview](testrun_10b/user-20261202-141141-283/CODEX_GEGENREVIEW.md) liegen vor.
    - R1 (P2) ist bestätigt und erweitert: READY nur aus der formalen Prüfung, für Systemzeile, Erzählgedächtnis und Erzählerkorrektur, mit formaler READY-Meldung.
    - Zur Nutzerentscheidung: Das Startbrett nimmt die Einstiegsjagd der Engine ohne zweite Generatoranfrage, wenn sie den einzigen Ablehnungsgrund heilt (−54 s im Ausreißer). Optional ein Auftragskennzeichen im Reise-HUD.
-   - Performance gemessen als tatsächliche Wartezeit: sichtbare Antwort im Mittel 33,9 s, 1/19 über 60 s.
+   - Performance gemessen bis zur nächsten möglichen Eingabe (Maßstab des Nutzers): Mittel 58 s, 7/19 über 60 s, einmal 197 s. Die Extraktion sperrt die Eingabe und macht 42 % aus; 6 der 7 Züge über 60 s liegen nur ihretwegen darüber.
 
    Keine Implementierung ohne Auftrag.
 2. **IMM im Spiel praktisch prüfen:** Dateien/Installer, erster Ton, Bild-/Klangeindruck, Titelwechsel, Stumm/Sperre, Dynamic Audio, Reload/Revision. Funktionierende Bilder/Musik sind in User23 persönlich berichtet, die offenen [A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) bleiben bis zu tatsächlichen Nutzerbelegen offen.

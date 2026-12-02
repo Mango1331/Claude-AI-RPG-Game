@@ -187,3 +187,18 @@ Review: `recherche/AVERETH_283_IMM_GPT_DIFFREVIEW.md` auf `main` (`fae0d722`). B
 **Prüfungen:** Rot am Ausgangsstand für R1, R2 (Stumm und Dynamic Audio), R3 (Stumm und Dynamic Audio), R4 (fremde Arbeitsdatei, Benutzer `.`), R5 und K3; Grün danach. `npm run test:quick -- e11_atmosphere e5_background` 73/73; `tests/ui/projection` und T8 13/13. Keine Node-Vollsuite, keine Replay-Vergleiche (keine Änderung außerhalb von `src/ui`, `tools/media` und Tests; mechanische Pfade seit `9fce9429` unverändert).
 
 **Hostintegration:** isolierter Medien-Smoke `node tools/st_live/isolated.mjs --mode atmosphere` am Stand `e2f1db16`: OK 50/50, 0 Seitenfehler, 0 fehlschlagende Medienanfragen, kein Provideraufruf (Dynamic Audio: Pause nach 318 ms, Wiederaufnahme nach 308 ms; Autoplay vor dem Klick in Headless-Chromium `playing`). PowerShell-Einstieg und echte Medienwiedergabe weiterhin **nicht** ausgeführt (A1–A12 offen).
+
+## R6/R7 nach dem GPT-Gegenreview der Restkorrektur
+
+Review §6 in `recherche/AVERETH_283_IMM_GPT_DIFFREVIEW.md` auf `main` (`de889205`), geprüfter Stand `30186455`. Build bleibt `4.3.0-c.6.6.283`. Produktcommit `9c25d4ea`.
+
+**R6 – gewählter Titel nach automatischem Wechsel.** *Ursache:* `syncChannel` setzte die gewählte Auswahl (`want`) bei jeder Auffrischung auf die Startauswahl der Kategorie, auch wenn der Kanal unverändert weiterlief. Nach einem Titelende, einer vorgezogenen Überblendung, einer Rückkehr nach dem Kampf oder einer Rotation beim Wiedereintritt nannten Leiste, Sperre und Weiterwahl danach einen anderen Titel als den gespielten. *Korrektur:* Die Auswahl ist der laufende bzw. pausierte Titel, solange der Kanal mit ihm weitergeht; sonst der Titel, den der nächste Start nimmt. Den berechnet `startOf` ohne Seiteneffekt: Kampfrückkehr, Rotation nach dem letzten Titel der Kategorie, Sperre, Handwahl. Diese Auswahl gilt auch bei Stumm und Dynamic Audio, wo sie wartet. Ablauf, Überblendung, Kampfrückkehr, Sperren und Generationsmarken sind unverändert; nur die Bestimmung von `want` ist neu. *Rot/Grün:* drei neue Fälle „R6 …“ in `tests/ui/e11_atmosphere_r283.test.js`, am Stand `30186455` alle rot (angezeigt Bard's Tale, gespielt Town Theme RPG), danach grün.
+
+**R7 – veränderte eigene Pflichtdatei ohne Quelle.** *Ursache:* Ohne Quelldatei bewertete `checkTarget` eine Datei nur nach der Größe; nur `--check-only` verglich zusätzlich den SHA256 des Nachweises. *Korrektur:* `checkTarget` vergleicht eine eigene Pflichtdatei ohne Quelle mit dem SHA256 im Nachweis (Status `changed`). `requiredProblems` meldet sie als „vom Installer angelegt, seither verändert“, damit liefern Vorschau, Installation und Prüfung 1. Die Prüfung verwendet den dabei gelesenen Hash wieder. Nicht verbuchte Dateien und optionale OGG-Kopien behalten ihre bisherige Behandlung; die Datei bleibt unverändert, nichts wird ersetzt oder vereinnahmt. *Rot/Grün:* neuer Fall „R7 …“ in `tests/ui/e11_atmosphere_install.test.js`, am Stand `30186455` rot (Vorschau 0), danach grün.
+
+**Prüfungen:**
+- GPT-Gegenproben `recherche/abnahme_283/gpt_restpatch/probes.mjs`: am Stand `30186455` beide `pass: false` (reproduziert), am korrigierten Stand beide `pass: true`.
+- `npm run test:quick -- e11_atmosphere_audio_engine e11_atmosphere_r283 e11_atmosphere_install`: 37/37 (T7 11, R283 12, Installer 14 einschließlich echter ffmpeg-Konvertierung).
+- Keine weiteren Läufe: Zuständigkeit unverändert (`src/ui/view/audio_engine.js`, `tools/media/install_media.mjs`), keine Hostverdrahtung, keine Mechanik.
+- Der Medien-Smoke 50/50 am Stand `e2f1db16` bleibt berichtete Evidenz.
+- PowerShell und echte Medienwiedergabe sind nicht ausgeführt.

@@ -1,3 +1,8 @@
+// Repository-Konsolidierung 02.12.2026: the BASE of the standing mock campaign campaign_current
+// (tools/st_live/campaign_current_smoke.mjs). Until .282 this file was campaign279_smoke.mjs, the run of .279 that
+// .281 and .282 extended by hooks; it is no ISOLATED mode of its own any more. Later builds add short hooks to
+// campaign_current_smoke.mjs (ext: board, afterContract, inFight, afterRevision, opening), never a new campaign file.
+// The description of the run below is the original one of .279.
 // .279: a new mock campaign on this build (SillyTavern 1.19.1, isolated sandbox, mock provider), played as a player plays
 // one, through the .279 corrections and the .278 base (B1, C-0) in their natural order:
 //  - K1: at the Guild he gives his name himself ("I'm Alaric"): the clerk learns it from him (told:pc); a sellsword who
@@ -22,7 +27,7 @@ const ASK_HILD = 'I ask Hild whether she would walk the Catacombs with me.';
 const FIFTY = 'Split fifty-fifty and we team up.';
 const TO_CATA = 'Hild and I set off west for the Old Crown Catacombs.';
 // rules.pulse.force entries of the installed copy (run_c.mjs): exactly these messages get the window named here
-export const CAMPAIGN279_FORCE = [
+export const CAMPAIGN_BASE_FORCE = [
     { open: true, kind: 'trace', when: TO_CATA },
     { open: false, when: REGISTER },
     { open: false, when: ASK_HILD },
@@ -30,14 +35,14 @@ export const CAMPAIGN279_FORCE = [
 ];
 
 let replies = null;
-export const campaign279Response = (purpose, request) => (typeof replies?.[purpose] === 'function' ? replies[purpose](request) : replies?.[purpose]);
+export const campaignBaseResponse = (purpose, request) => (typeof replies?.[purpose] === 'function' ? replies[purpose](request) : replies?.[purpose]);
 
 // .281 (Etappe 14, 4b): `ext` lets a later campaign (tools/st_live/campaign281_smoke.mjs) play this very run on its build
 // with its own board answer (board), its own steps after the contract is taken (afterContract) and after the last
 // reload (afterRevision), and its own notes file (name); without it the run is the one of .279.
 // .282: and its own steps in the fight once it is opened through the panel (inFight), the skill of the opening attack
 // (opening, default Flame Lance); the hooks name the number of model calls before the run (startCalls).
-export async function campaign279Smoke({ page, idle, calls, send, getDriver, setDriver, out }, ext = {}) {
+export async function campaignBaseSmoke({ page, idle, calls, send, getDriver, setDriver, out }, ext = {}) {
     const base = '/scripts/extensions/third-party/avereth-engine/';
     const checks = {}, notes = {};
     const look = () => page.evaluate(async (base) => {
@@ -254,7 +259,7 @@ export async function campaign279Smoke({ page, idle, calls, send, getDriver, set
         checks.error = String(error?.stack || error).slice(0, 600);
     } finally {
         replies = null;
-        fs.writeFileSync(path.join(out, `${ext.name || 'campaign279'}_notes.json`), JSON.stringify({ checks, notes }, null, 2));
+        fs.writeFileSync(path.join(out, `${ext.name || 'campaign_base'}_notes.json`), JSON.stringify({ checks, notes }, null, 2));
         await page.evaluate(async (chat) => { const c = SillyTavern.getContext(); c.chat.splice(0, c.chat.length, ...chat); await c.saveChat(); await c.reloadCurrentChat(); }, created).catch(() => {});
         setDriver();
         await idle().catch(() => {});

@@ -1,3 +1,6 @@
+// The standing Node host campaign (Repository-Konsolidierung 02.12.2026; until then tests/v4/r282_campaign.test.js): the
+// offline counterpart of the isolated SillyTavern campaign campaign_current. A new build extends this campaign by a short
+// step or adds a targeted test; it does not add another complete campaign file. Its first content, unchanged:
 // .282 Gesamtabnahme – the integrating offline campaign: ONE new .282 campaign played through the product's Node host path
 // (tests/v4/patch8_lib.js: src/v4/runtime.js prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 and
 // onSwipedV4 as index.js calls them), with a scripted planner, extractor and Board generator (seed 7). No provider, no

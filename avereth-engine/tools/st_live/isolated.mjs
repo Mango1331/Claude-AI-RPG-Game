@@ -1,8 +1,12 @@
-// One command for the SillyTavern smokes in a fresh environment (docs/ST_SMOKE_ISOLATED.md):
-//   npm run smoke:st:isolated            prepare the sandbox if needed, then the standard and the failsoft smoke
+// One command for the SillyTavern smokes in a fresh environment (docs/ST_SMOKE_ISOLATED.md, docs/TESTS.md):
+//   npm run smoke:st:isolated            prepare the sandbox if needed, then the standing mock campaign campaign_current
 //   npm run smoke:st:check               only check what is needed (no install, no run)
 //   npm run smoke:st:clean               remove the sandbox (only a marked one, never while a run holds it)
-//   node tools/st_live/isolated.mjs --mode standard|failsoft|base
+//   node tools/st_live/isolated.mjs --mode <mode>[,<mode>…]   targeted modes (see MODES), e.g. --mode hub272,ops273
+//   node tools/st_live/isolated.mjs --mode both               the 22 historical module smokes in standard AND failsoft:
+//                                                             only on explicit request (wide host changes)
+// Repository-Konsolidierung 02.12.2026: the default was "both" (all historical modules twice); it is the one standing
+// campaign now, and targeted modes cover a new host feature.
 // The sandbox (tools/st_live/sandbox.mjs) is a marked directory of its own (default: <tmp>/avereth-st-sandbox,
 // AVERETH_ST_SANDBOX for another new or marked one) with the pinned SillyTavern (1.19.1 since E0; AVERETH_ST_VERSION
 // for another accepted pin) checked out and installed by npm. The
@@ -54,13 +58,9 @@ const MODES = {
     campaign278: { AVERETH_SMOKE_CAMPAIGN278: '1' },
     // .279 (K4): the combat line and "Taktik anfragen" in the action draft (tools/st_live/line279_smoke.mjs)
     line279: { AVERETH_SMOKE_LINE279: '1' },
-    // .279: a new mock campaign through the .279 corrections and the .278 base (tools/st_live/campaign279_smoke.mjs)
-    campaign279: { AVERETH_SMOKE_CAMPAIGN279: '1' },
-    // .281: campaign279 on this build with the board's contract v2, Regenerate and Edit (tools/st_live/campaign281_smoke.mjs)
-    campaign281: { AVERETH_SMOKE_CAMPAIGN281: '1' },
-    // .282: the .281 run with a start board without an introductory hunt, a sprint through the fight panel and the start
-    // city in the first narrator request (tools/st_live/campaign282_smoke.mjs)
-    campaign282: { AVERETH_SMOKE_CAMPAIGN282: '1' },
+    // the standing mock campaign (default): campaign279's run with the hooks of .281 and .282 and every later build
+    // (tools/st_live/campaign_current_smoke.mjs; replaces the modes campaign279, campaign281, campaign282)
+    campaign_current: { AVERETH_SMOKE_CAMPAIGN_CURRENT: '1' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },
@@ -243,8 +243,9 @@ async function main() {
         log(stop.length ? `not ready: ${stop.map((x) => x.name).join(', ')}` : `ready to set up and run: npm run smoke:st:isolated${items.some((x) => ['playwright', 'chromium'].includes(x.name) && !x.ok) ? ' (it installs the missing browser parts first)' : ''}`);
         return stop.length ? 2 : 0;
     }
-    const modes = (opt('--mode', 'both') === 'both' ? ['standard', 'failsoft'] : [opt('--mode')]);
-    for (const m of modes) if (!MODES[m]) throw new SandboxError('preflight', `unknown --mode ${m} (standard, failsoft, base, both)`);
+    const mode = opt('--mode', 'campaign_current');
+    const modes = mode === 'both' ? ['standard', 'failsoft'] : mode.split(',').filter(Boolean);
+    for (const m of modes) if (!MODES[m]) throw new SandboxError('preflight', `unknown --mode ${m} (campaign_current, a targeted mode of MODES, standard, failsoft, base, both)`);
     const installedBefore = fs.existsSync(path.join(root, ST_SUBDIR, 'node_modules'));
     const items = await preflight(root, { online: !installedBefore });
     const stop = blocking(items, installedBefore);

@@ -1,0 +1,23 @@
+{
+  "chromium": "158.0.8127.0",
+  "actual": {
+    "offer": "offer.t58.3",
+    "rows": 0,
+    "confirm": "Kaufen",
+    "disabled": true,
+    "why": "Zuerst Ware und Menge auswählen.",
+    "ask_enabled": true
+  },
+  "negotiation_callback": [
+    "trade.ask"
+  ],
+  "synthetic_one_meal_unit": {
+    "offer": "offer.t58.3",
+    "rows": 1,
+    "confirm": "Kaufen · 8 cp",
+    "disabled": false,
+    "why": "I buy 1 × private tub with hot water, clean linen and a private room at the back from bathhouse worker, broad woman with rolled sleeves and wet forearms for 8 cp in total.",
+    "ask_enabled": true
+  },
+  "notices": []
+}

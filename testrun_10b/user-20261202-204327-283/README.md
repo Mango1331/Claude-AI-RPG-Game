@@ -1,0 +1,22 @@
+# User24 · Glassmere und Glimmerdeep · Build .283
+
+Persönlicher Spieltest vom 02./03.12.2026. Beginn am 02.12. gegen 20:43 Uhr deutscher Zeit. Neue Kampagne in Glassmere, Seed `777704589`. Das Archiv reicht von M0 bis M62. User23 am selben Tag begann in Ashbridge mit Seed `1729107970`. Die beiden Kampagnen werden getrennt gezählt.
+
+**[Unabhängiger GPT-Runreview](REVIEW.md) · [Spielerfeedback und Idee](USER_FEEDBACK_REVIEW.md) · [Quellenmanifest mit SHA-256](manifest.json)**
+
+| Beleg | Was er belegt |
+|---|---|
+| [Chat-JSONL](originals/chat.jsonl) | 63 Nachrichten, davon 31 Spielereingaben. 17 tragen einen strukturierten HUD-Eingabebeleg. 25 Erzählerantworten mit abgeschlossener Extraktion. |
+| [Eventexport](originals/events.json) | 57 Nachrichten mit insgesamt 497 Events. Ihre geordneten Eventlisten stimmen je Nachrichtenindex mit dem Chat überein. Save-Revision 156. |
+| [Spielerfeedback im Wortlaut](originals/feedback.txt) | Vier spontane Beobachtungen zu Dungeon, Handels-Tab, Reisekarte und Ortswechsel. |
+| [ST-Log, gzip](originals/st_log_01.txt.gz) | 61 physische Modellantworten. Ein Windows-Profilbestandteil wurde vor der verlustfreien Komprimierung redigiert. Das Manifest enthält getrennte Prüfsummen für Upload, redigierten Log und Archiv. Die übrigen drei Dateien sind bytegleich. |
+
+Die Kampagne und die Nachrichten belegen Engine `4.3.0-c.6.6.283`. Der exakte lokal installierte Git-Commit ist unbekannt. Für die eigenen Codeproben wurde der technisch abgenommene Entwicklungsstand [606540fb](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/606540fb841791beb6498a2f0c5109d1f349f640) verwendet. Dort gelten Erzählervertrag `4.3.0-c.6.6.282` und Extraktionsvertrag `extract-5.31`. Der Log nennt SillyTavern 1.19.1, Release `82b64a45c`, Node 24.19.0 und `zai-org/GLM-5.3-Flash`. Die dokumentierte Installationsreferenz von User23 war `8e94fc35`. Aus User24 folgt keine neue persönliche Spielfreigabe.
+
+## Eigene Prüfungen nachvollziehen
+
+1. [Originalauswertung](analysis/originale.py) mit Python und dem Pfad zum main-Checkout ausführen. Die Ausgabe ergibt [originale.json](analysis/originale.json). Ein optionaler zweiter Parameter schreibt die archivierten Extractor-Antworten in eine temporäre JSON-Datei.
+2. [Fold und vier Wiederholungen](analysis/proben.mjs) mit Node ausführen. Argumente sind der Ordner `avereth-engine` aus dem genannten Produktcommit und die temporäre JSON-Datei aus Schritt 1. [Ergebnis](analysis/proben.json).
+3. [Handels-Tab im Browser](analysis/handel_browser.py) mit Python, Playwright und demselben Produktordner ausführen. Optional bezeichnet `CHROMIUM_BIN` eine lokale Chromium-Installation. Das Skript rendert das Produktpanel auf einem lokalen Testhost, wählt das Originalangebot und vergleicht es mit einer synthetischen Kontrollzeile. [Ergebnis](analysis/handel_browser.json).
+
+Die Auswertung umfasst die vorliegende Nachrichtenfassung. Ein Loghinweis auf einen anderen gelöschten Chat zählt nicht als Spielzug. Es liegen keine weiteren Swipe-Varianten und keine Bildschirmaufnahme der konkreten Bedienfolge vor. Der unabhängige technische Gegenreview und die gemeinsame Patchentscheidung stehen aus.

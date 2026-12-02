@@ -1,0 +1,303 @@
+{
+  "control": {
+    "4": {
+      "at": "loc.glassmere.verge",
+      "mode": "story",
+      "level": 1,
+      "hp": 80,
+      "mp": 72,
+      "coin_cp": 50,
+      "present": [
+        "pc"
+      ]
+    },
+    "16": {
+      "at": "loc.glassmere.verge.the_old_milestone_at_the_north_ford",
+      "mode": "story",
+      "level": 1,
+      "hp": 80,
+      "mp": 72,
+      "coin_cp": 30,
+      "present": [
+        "pc"
+      ]
+    },
+    "19": {
+      "at": "loc.glassmere.guild_hall",
+      "mode": "story",
+      "level": 2,
+      "hp": 80,
+      "mp": 72,
+      "coin_cp": 70,
+      "present": [
+        "pc"
+      ]
+    },
+    "27": {
+      "at": "loc.glassmere.guild_hall",
+      "mode": "story",
+      "level": 2,
+      "hp": 80,
+      "mp": 72,
+      "coin_cp": 70,
+      "present": [
+        "pc",
+        "npc.glassmereclerk"
+      ]
+    },
+    "28": {
+      "at": "loc.glimmerdeep_grotto",
+      "mode": "story",
+      "level": 2,
+      "hp": 80,
+      "mp": 82,
+      "coin_cp": 70,
+      "present": [
+        "pc",
+        "npc.watchpost_man"
+      ]
+    },
+    "34": {
+      "at": "loc.glimmerdeep_grotto.l1_s3",
+      "mode": "story",
+      "level": 2,
+      "hp": 80,
+      "mp": 86,
+      "coin_cp": 70,
+      "present": [
+        "pc",
+        "mon.glimmerdeep_grotto_c1_l1_e2_1",
+        "mon.glimmerdeep_grotto_c1_l1_e2_2"
+      ]
+    },
+    "37": {
+      "at": "loc.glimmerdeep_grotto.l1_s3",
+      "mode": "story",
+      "level": 3,
+      "hp": 80,
+      "mp": 72,
+      "coin_cp": 70,
+      "present": [
+        "pc",
+        "mon.glimmerdeep_grotto_c1_l1_e2_1",
+        "mon.glimmerdeep_grotto_c1_l1_e2_2"
+      ]
+    },
+    "42": {
+      "at": "loc.glimmerdeep_grotto.l1_s4",
+      "mode": "story",
+      "level": 3,
+      "hp": 80,
+      "mp": 74,
+      "coin_cp": 70,
+      "present": [
+        "pc",
+        "mon.glimmerdeep_grotto_c1_l1_e3"
+      ]
+    },
+    "45": {
+      "at": "loc.glimmerdeep_grotto.l1_s4",
+      "mode": "story",
+      "level": 5,
+      "hp": 65,
+      "mp": 42,
+      "coin_cp": 70,
+      "present": [
+        "pc",
+        "mon.glimmerdeep_grotto_c1_l1_e3"
+      ]
+    },
+    "46": {
+      "at": "loc.glimmerdeep_grotto.l1_s4",
+      "mode": "story",
+      "level": 5,
+      "hp": 65,
+      "mp": 42,
+      "coin_cp": 70,
+      "present": [
+        "pc",
+        "mon.glimmerdeep_grotto_c1_l1_e3"
+      ]
+    },
+    "50": {
+      "at": "loc.glassmere.guild_hall",
+      "mode": "story",
+      "level": 5,
+      "hp": 65,
+      "mp": 62,
+      "coin_cp": 70,
+      "present": [
+        "pc"
+      ]
+    },
+    "51": {
+      "at": "loc.glassmere.guild_hall",
+      "mode": "story",
+      "level": 6,
+      "hp": 65,
+      "mp": 62,
+      "coin_cp": 140,
+      "present": [
+        "pc"
+      ]
+    },
+    "58": {
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "mode": "story",
+      "level": 6,
+      "hp": 65,
+      "mp": 64,
+      "coin_cp": 140,
+      "present": [
+        "pc",
+        "npc.bathhouse_worker"
+      ]
+    },
+    "59": {
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "mode": "story",
+      "level": 6,
+      "hp": 65,
+      "mp": 64,
+      "coin_cp": 132,
+      "present": [
+        "pc",
+        "npc.bathhouse_worker"
+      ]
+    },
+    "60": {
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "mode": "story",
+      "level": 6,
+      "hp": 65,
+      "mp": 64,
+      "coin_cp": 132,
+      "present": [
+        "pc",
+        "npc.bathhouse_worker"
+      ]
+    },
+    "61": {
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "mode": "story",
+      "level": 6,
+      "hp": 65,
+      "mp": 64,
+      "coin_cp": 132,
+      "present": [
+        "pc",
+        "npc.bathhouse_worker"
+      ]
+    },
+    "62": {
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "mode": "story",
+      "level": 6,
+      "hp": 65,
+      "mp": 64,
+      "coin_cp": 132,
+      "present": [
+        "pc",
+        "npc.bathhouse_worker"
+      ]
+    }
+  },
+  "replay": {
+    "56": {
+      "applied": "applied",
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "ordered_events_match": true,
+      "corrections_match": true,
+      "rejections_match": true
+    },
+    "58": {
+      "applied": "applied",
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "ordered_events_match": true,
+      "corrections_match": true,
+      "rejections_match": true
+    },
+    "60": {
+      "applied": "applied",
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "ordered_events_match": true,
+      "corrections_match": true,
+      "rejections_match": true
+    },
+    "62": {
+      "applied": "applied",
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "ordered_events_match": true,
+      "corrections_match": true,
+      "rejections_match": true
+    }
+  },
+  "dungeon": {
+    "cycle": 1,
+    "instance": "l1c1",
+    "slots": [
+      {
+        "id": "beetles",
+        "species": "glass beetle",
+        "count": 2,
+        "levels": [
+          2,
+          3
+        ],
+        "taken": {
+          "party": "party.grey_pennants",
+          "minute": 778
+        }
+      },
+      {
+        "id": "slimes",
+        "species": "mineral slime",
+        "count": 2,
+        "levels": [
+          3,
+          2
+        ],
+        "taken": null
+      },
+      {
+        "id": "queen",
+        "species": "crystal beetle queen",
+        "count": 1,
+        "levels": [
+          5
+        ],
+        "taken": null
+      }
+    ],
+    "clear": {
+      "turn": 21,
+      "minute": 848,
+      "credit": "pc"
+    }
+  },
+  "shop": {
+    "hud_choice_after_M62": {
+      "tags": [
+        "gehört"
+      ],
+      "sub": "nur durch Bericht bekannt",
+      "rank": 4,
+      "key": "go:loc.glassmere.physikers_shop_on_tanners_row:",
+      "kind": "go",
+      "to": "loc.glassmere.physikers_shop_on_tanners_row",
+      "label": "physiker's shop on Tanner's Row",
+      "group": "here",
+      "scope": "action"
+    },
+    "source": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+    "reach": "loc.glassmere",
+    "focus": "out of the bathhouse, into Glassmere",
+    "target": "loc.glassmere.physikers_shop_on_tanners_row",
+    "label": "physiker's shop on Tanner's Row",
+    "reported_continuation": null,
+    "correction": [
+      "Alaric did not voluntarily travel in the last reply, and no external event moved him; he remains where he was. He is still at bathhouse by the old laundry weir; he has not reached physiker's shop on Tanner's Row, and what the last reply had happen to him there did not happen. The next reply continues at bathhouse by the old laundry weir, whatever the last one told; he gets anywhere else only by going there himself.",
+      "Alaric remains at bathhouse by the old laundry weir. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey."
+    ]
+  }
+}

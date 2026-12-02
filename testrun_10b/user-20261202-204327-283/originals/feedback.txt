@@ -1,0 +1,7 @@
+Gilde quest nehmen dungeon erkunden klappt mit den Buttons alles mittlerweile mit hoher success qoute. der dungeon is mechanicly fine aber etwas leer. wir hatten das mal aufgefasst und ich dachte das wurde mit 281 erledigt. vielleicht erinnere ich mich aber auch falsch aber es guing darum das dungeon zu einfach ist als solo beginner. hat das mittlerweile was mit den seeds oder cyclen zu tun? weil diesmal war sogar noch weniger als sonst. und ich weiß das der glimmer glaube ich lore mäßig der einfachste sein soll aber trotzdem
+
+Handel Tab funktioniert noch nicht wirklich. ich habe im Dropdown dinge ausgewählt die schon einen preis haben aber kann nicht auf kaufen klicken weil ich esrt was auswählen muss. Verhandeln ist nicht ausgegraut aber habe ich nicht getestet was dann aufpopt oder passiert.
+
+ich habe die Überlegung um mehr platz zu haben für wege die wir kennen die oberste ebene anzuzeigen und wenn man drauf klickt lffnet sich ne map vom den ort mit allen orten die man dort kennt wie beim dungeon.
+
+auch haben wir wieder einen reise fehler den wir seit 50 Versionen haben und anscheinend nicht wegbekommen.

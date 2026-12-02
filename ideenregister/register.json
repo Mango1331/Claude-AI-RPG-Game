@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-12-02",
+  "stand": "2026-12-03",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
@@ -3235,10 +3235,14 @@
     [
      "Unabhängiger OR282-Codegegenreview und Abschluss (§15–§17)",
      "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01"
+    ],
+    [
+     "User24: gewählter Ausgang und offene Händlersuche",
+     "testrun_10b/user-20261202-204327-283/REVIEW.md"
     ]
    ],
    "quellen_d": "K10, U05C–U20, O1/O2",
-   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt. .280 (502b4c76): F2, F3 und F7 behoben (Fortsetzung, Etappe nach lokalem Schritt, folgende Begleiter gehen auf jedem Schritt mit, ENT-313). GPT-280-01/02: bei mehrteiliger Reise, vorangehender nicht bestätigter Etappe, benanntem Halt, Fortsetzung und ausdrücklich alleingehen dieselbe tatsächliche Etappe für Ziel, Mitreise und Ankunft verwenden. Nur statisch geprüft; Host-/Rot-Grün-Gegenproben ausstehend. .281 (Etappen 2/3, ENT-313): Mitreise nach einer Regel für GO, Rückweg, Fortsetzung und Torgang; „allein weiter“ nimmt keine Folgenden mit; beim ausdrücklichen Alleingehen zählt das Tor nur Alaric; ob ein lokaler Ansatz zu nahen Orten außerhalb einer Siedlung führen darf, ist offene Fachfrage (OR282; heute Reise)"
+   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt. .280 (502b4c76): F2, F3 und F7 behoben (Fortsetzung, Etappe nach lokalem Schritt, folgende Begleiter gehen auf jedem Schritt mit, ENT-313). GPT-280-01/02: bei mehrteiliger Reise, vorangehender nicht bestätigter Etappe, benanntem Halt, Fortsetzung und ausdrücklich alleingehen dieselbe tatsächliche Etappe für Ziel, Mitreise und Ankunft verwenden. Nur statisch geprüft; Host-/Rot-Grün-Gegenproben ausstehend. .281 (Etappen 2/3, ENT-313): Mitreise nach einer Regel für GO, Rückweg, Fortsetzung und Torgang; „allein weiter“ nimmt keine Folgenden mit; beim ausdrücklichen Alleingehen zählt das Tor nur Alaric; ob ein lokaler Ansatz zu nahen Orten außerhalb einer Siedlung führen darf, ist offene Fachfrage (OR282; heute Reise) User24 (.283), M61/M62: ausdrücklich aus dem Bad hinausgehen und Händler suchen; Erzähler betritt den nur gemeldeten Laden, die Ortsprüfung verwirft den Eintritt und der Fold behält das Bad. Der gewählte Ausgang geht verloren. Mit Originalantwort reproduziert; Gegenreview offen."
   },
   {
    "id": "WELT-10",
@@ -9175,10 +9179,14 @@
     [
      "Abnahme .281 (konsolidierte Implementierung)",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "User24: Etageninstanz, NPC-Vorarbeit und Spielgefühl",
+     "testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md"
     ]
    ],
    "quellen_d": "Q9, 141#14–28",
-   "beobachtung": "User21-Nutzerziel: starker F-Rank soll solo mit Rast/Verbrauchsmitteln bewältigen, geeignete Gruppe aus 3–4 vergleichsweise leicht; mehr über Abschnitte verteilte Begegnungen als mögliche Richtung. Fünfergruppe im natürlichen Run bewältigte sechs Gegner in drei Kämpfen ohne Rast. Kein Balancebeschluss für .277. SIM M1 zeigt zusätzliche Abnutzung, aber auch zusätzliche XP/Beute. Hohe Gruppenräumquote ist keine Unverwundbarkeit. Empfohlenes oberes Profil mit einem Gefolgsmann nicht direkt getestet; Rogue-Ambush und K4 beeinflussen Kalibrierung. Forschung G: Gründungsmerkmal je Dungeon zuerst, neue Dungeons aus Weltankern, Zyklusmerkmal später (G04: kein natürlicher Reset im persönlichen Korpus; fest je Seed+Dungeon+Zyklus, nicht farmbar). Vor neuen Dungeonprofilen E2/G-M6/I-P7 vorhandene Lebenszyklusfehler B1–B3/B5 und R8 abnehmen; Wanderbegegnungen behalten ihren tatsächlich gebuchten Ort. .281 (Etappe 3): Lebenszyklusfehler B1–B3/B5 und R8 behoben (technisch geprüft, keine natürliche Bewährung); E2, G-M6 und I-P7 weiter zurückgestellt."
+   "beobachtung": "User21-Nutzerziel: starker F-Rank soll solo mit Rast/Verbrauchsmitteln bewältigen, geeignete Gruppe aus 3–4 vergleichsweise leicht; mehr über Abschnitte verteilte Begegnungen als mögliche Richtung. Fünfergruppe im natürlichen Run bewältigte sechs Gegner in drei Kämpfen ohne Rast. Kein Balancebeschluss für .277. SIM M1 zeigt zusätzliche Abnutzung, aber auch zusätzliche XP/Beute. Hohe Gruppenräumquote ist keine Unverwundbarkeit. Empfohlenes oberes Profil mit einem Gefolgsmann nicht direkt getestet; Rogue-Ambush und K4 beeinflussen Kalibrierung. Forschung G: Gründungsmerkmal je Dungeon zuerst, neue Dungeons aus Weltankern, Zyklusmerkmal später (G04: kein natürlicher Reset im persönlichen Korpus; fest je Seed+Dungeon+Zyklus, nicht farmbar). Vor neuen Dungeonprofilen E2/G-M6/I-P7 vorhandene Lebenszyklusfehler B1–B3/B5 und R8 abnehmen; Wanderbegegnungen behalten ihren tatsächlich gebuchten Ort. .281 (Etappe 3): Lebenszyklusfehler B1–B3/B5 und R8 behoben (technisch geprüft, keine natürliche Bewährung); E2, G-M6 und I-P7 weiter zurückgestellt. User24 (.283): In Glimmerdeep F1 belegten die Grey Pennants im ersten Zyklus das Käferpaar vor Eintritt. Für den Mage blieben zwei Kämpfe mit vier Aktionen. Wiederholtes Spielerfeedback zu Leere und geringer Anforderung; keine Balanceentscheidung."
   },
   {
    "id": "QUEST-05",
@@ -10111,10 +10119,14 @@
     [
      "Bericht HIS §4 (IK-F05)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "User24: bestehendes Angebot im Handels-Tab",
+     "testrun_10b/user-20261202-204327-283/REVIEW.md"
     ]
    ],
    "quellen_d": "Q2, K01, Board-Plan A",
-   "beobachtung": ""
+   "beobachtung": "User24 (.283): Fest bepreiste Bäder werden als Angebot angezeigt, haben aber im Panel keine wählbare Position. Der Hinweis fordert dennoch eine Auswahl. Freitextzahlung korrekt; UI-Befund mit den Originaldaten im Browser reproduziert."
   },
   {
    "id": "HANDEL-03",
@@ -11869,10 +11881,14 @@
     [
      "Forschung I, Beleg 02",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/02_KARTENENTWUERFE.md"
+    ],
+    [
+     "User24: spontaner Vorschlag zur hierarchischen Reisekarte",
+     "testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md"
     ]
    ],
    "nutzen": "Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte.",
-   "beobachtung": "Forschung I: schematische Kartenentwürfe als Autorenartefakt; im Spiel nur Projektion aus Spielerwissen."
+   "beobachtung": "Forschung I: schematische Kartenentwürfe als Autorenartefakt; im Spiel nur Projektion aus Spielerwissen. User24 (.283): Vorschlag des Spielers, im Reise-HUD zuerst übergeordnete Ziele zu zeigen und von dort wie im Dungeon eine Ortsansicht mit den jeweils bekannten Unterorten zu öffnen. Ziel ist mehr Platz bei vielen bekannten Wegen. Keine Umsetzungsentscheidung."
   },
   {
    "id": "UI-I2",

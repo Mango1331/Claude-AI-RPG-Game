@@ -1,0 +1,52 @@
+{
+  "run": "User24",
+  "campaign_seed": 777704589,
+  "messages": 63,
+  "engine": "4.3.0-c.6.6.283",
+  "installed_commit": null,
+  "comparison_commit": "606540fb841791beb6498a2f0c5109d1f349f640",
+  "st": "1.19.1 / 82b64a45c",
+  "files": [
+    {
+      "source": "Avereth Engine Test v4 - 2026-12-02@20h43m27s834ms.jsonl",
+      "path": "originals/chat.jsonl",
+      "source_bytes": 875271,
+      "source_sha256": "d774364bf7168daf7705da12014d5b90a41b37f4771be311e2158ae8c02c8e3b",
+      "archived_bytes": 875271,
+      "archived_sha256": "d774364bf7168daf7705da12014d5b90a41b37f4771be311e2158ae8c02c8e3b",
+      "uncompressed_sha256": "d774364bf7168daf7705da12014d5b90a41b37f4771be311e2158ae8c02c8e3b",
+      "redacted_windows_profile_components": 0
+    },
+    {
+      "source": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-02@20h43m27s834ms_].json",
+      "path": "originals/events.json",
+      "source_bytes": 272985,
+      "source_sha256": "98c1b89ca4346cc69d4bea8a11bca5b726e7e1518350ac65d17e17b99578288b",
+      "archived_bytes": 272985,
+      "archived_sha256": "98c1b89ca4346cc69d4bea8a11bca5b726e7e1518350ac65d17e17b99578288b",
+      "uncompressed_sha256": "98c1b89ca4346cc69d4bea8a11bca5b726e7e1518350ac65d17e17b99578288b",
+      "redacted_windows_profile_components": 0
+    },
+    {
+      "source": "Userfeedback Spielgefühl(20261202-231609).txt",
+      "path": "originals/feedback.txt",
+      "source_bytes": 1138,
+      "source_sha256": "344572ebc2c0f06f056830c6c5e0e7ffea3d641bc933e6050b3c4c0f02dfd0e1",
+      "archived_bytes": 1138,
+      "archived_sha256": "344572ebc2c0f06f056830c6c5e0e7ffea3d641bc933e6050b3c4c0f02dfd0e1",
+      "uncompressed_sha256": "344572ebc2c0f06f056830c6c5e0e7ffea3d641bc933e6050b3c4c0f02dfd0e1",
+      "redacted_windows_profile_components": 0
+    },
+    {
+      "source": "ST_2026-12-02_20-42-57.txt",
+      "path": "originals/st_log_01.txt.gz",
+      "source_bytes": 8423332,
+      "source_sha256": "4f342ad7f6b67425c51712112e879af6b1e93c5fcf7c1b6e6eb8d496d7b42b30",
+      "archived_bytes": 1735257,
+      "archived_sha256": "f23f1ee0cb1f6dfba2e36052df989b2ac6f5b41278c050788ffb915b952c4880",
+      "uncompressed_sha256": "710e6f0e86e1417d0024bee0714425fdcd797dfc5020bccceb45b7204b972502",
+      "redacted_windows_profile_components": 1
+    }
+  ],
+  "privacy": "Log: ein lokaler Windows-Profilname ersetzt, UTF-16LE/BOM und Zeilenenden erhalten, anschließend gzip. Weitere drei Quellen bytegleich. Geprüft auf gängige Token-, Bearer-, Credential- und Pfadmuster. Zeitstempel in ST-Dateinamen enthalten ein @."
+}

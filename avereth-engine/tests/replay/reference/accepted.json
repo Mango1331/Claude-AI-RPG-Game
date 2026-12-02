@@ -1,0 +1,7 @@
+{
+ "format": "avereth-replay-accepted-2",
+ "reference_sha": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again.",
+ "rules": [],
+ "cases": {}
+}

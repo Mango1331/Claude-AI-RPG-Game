@@ -9,10 +9,16 @@
 // a player turn). Only the named diagnostic fields in IGNORED are left out; nothing else is normalized.
 //
 //   node tools/replay/replay.mjs [--engine <root>] [--corpus <dir>] [--write-baseline <file> --sha <commit>]
-//                                [--check <baseline file>] [--original] [--show <n>]
+//                                [--check <reference file>] [--accepted <file>] [--rebase <file> --sha <commit>]
+//                                [--original] [--show <n>]
 //
 // --write-baseline  store the outputs of the engine at --engine (the chosen start commit) with its SHA
-// --check           compare the outputs of --engine with a stored baseline; exit 1 on any difference
+// --check           compare the outputs of --engine with a stored reference; exit 1 on any difference not accepted
+// --accepted        the reviewed differences: per record with its exact output (fingerprint), or, for differences
+//                   without any effect on the folded state (class "protocol"), a reasoned rule over named event types
+//                   or record fields (Repository-Konsolidierung 02.12.2026; tests/replay/reference/README.md)
+// --rebase          after a review: write the next active reference, only when nothing is open or stale (rolling
+//                   reference instead of an ever longer chain of accepted lists)
 // --original        additionally count differences to the events the original build stored (build drift, informative)
 import { recordedBoardSlot } from './contract_board_slot.mjs';
 import fs from 'node:fs';
@@ -27,7 +33,11 @@ import { hasContract, contractText } from './contract_c.mjs';
 import { hasFinanceContract, financeText } from './contract_f.mjs';
 
 export const DEFAULT_CORPUS = path.join(ROOT, 'tests/replay/corpus');
-export const DEFAULT_BASELINE = path.join(ROOT, 'tests/replay/baseline.json.gz');
+// The active reference (Repository-Konsolidierung 02.12.2026): the outputs of product .282 (920d1d7b), written after the
+// .126 baseline and its whole chain of accepted lists (accepted_r282.json) showed no open and no stale difference. The
+// .126 baseline and the chain are archived at 920d1d7b (tests/replay/reference/README.md).
+export const DEFAULT_BASELINE = path.join(ROOT, 'tests/replay/reference/batch.json.gz');
+export const DEFAULT_ACCEPTED = path.join(ROOT, 'tests/replay/reference/accepted.json');
 
 /** The only fields left out of a comparison: timing and version labels of diagnostic events (a replayed model answers
  * in 0–1 ms, so extract.failed's measured time differs between runs). */
@@ -289,6 +299,90 @@ export function compareToBaseline(baseline, result) {
     return { compared, diffs };
 }
 
+/** The state right before record i of a corpus run, as the replay processes it (the chat as saved, the record removed). */
+export function priorState(E, run, i) {
+    const copy = run.chat.slice(0, i + 1);
+    const own = structuredClone(copy[i]);
+    if (own.extra) delete own.extra.avereth;
+    copy[i] = own;
+    return E.host.foldChat(copy, i).state;
+}
+
+function applied(E, prior, events) {
+    const s = structuredClone(prior);
+    try { for (const e of events || []) E.state.applyEvent(s, e); } catch (err) { return { error: String(err.message).slice(0, 120) }; }
+    return s;
+}
+
+/** The differing paths (two levels deep) of two states, for the reviewer: where a difference changes the world. */
+export function statePaths(a, b, depth = 2, prefix = '') {
+    if (canonicalJson(a) === canonicalJson(b)) return [];
+    const objects = a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b);
+    if (!objects || depth === 0) return [prefix || '(state)'];
+    const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();
+    return keys.flatMap((k) => statePaths(a[k], b[k], depth - 1, prefix ? `${prefix}.${k}` : k));
+}
+
+// The parts of the folded state that record only the last turn for display and diagnosis (src/state.js: last, inputs);
+// a difference confined to them changes no saved fact of the world.
+export const DIAGNOSTIC_STATE = ['last', 'inputs'];
+// The mechanical parts of the state (possession, money, combat, quests, progression, place and time); every other
+// state path is narrative memory (facts, knowledge, memories, relations, threads, PULSE, …). Informative for the review.
+export const MECHANICAL_STATE = ['entities', 'objects', 'quests', 'encounter', 'offers', 'credits', 'claims', 'party', 'dungeons', 'guild', 'services', 'growth', 'clock', 'scene', 'places', 'rng', 'turn', 'skill_defs', 'passive_defs', 'career', 'pending_combat', 'anchors'];
+
+/**
+ * The class of one record difference, decided on the real prior state of the record: "state" when the record's events
+ * fold to another world than the reference's events (with its paths, and whether a mechanical part is among them),
+ * "diagnostic" when only the display/diagnosis record of the last turn differs (DIAGNOSTIC_STATE), "protocol" when the
+ * world after the record is the same (diagnostic events, record fields, wording of corrections). A case that is new,
+ * gone or failed is "structure". Only "protocol" and "diagnostic" differences may be accepted by a rule.
+ */
+export function classifyDiff(E, runs, reference, result, d) {
+    if (!d.id.includes('#')) return { class: 'structure' };
+    const label = d.id.split('#')[0];
+    const a = reference.runs[label]?.cases?.[d.id], b = result.runs[label]?.cases?.[d.id];
+    if (!a || !b || a.error || b.error) return { class: 'structure' };
+    const prior = priorState(E, runs[label], Number(d.id.split('#')[1]));
+    const x = applied(E, prior, a.events), y = applied(E, prior, b.events);
+    const paths = statePaths(x, y);
+    if (!paths.length) return { class: 'protocol' };
+    const top = (p) => p.split('.')[0];
+    if (paths.every((p) => DIAGNOSTIC_STATE.includes(top(p)))) return { class: 'diagnostic', paths: paths.slice(0, 12) };
+    return { class: 'state', mechanical: paths.some((p) => MECHANICAL_STATE.includes(top(p))), paths: paths.slice(0, 12) };
+}
+export const RULE_CLASSES = ['protocol', 'diagnostic'];
+
+/** Whether a reasoned rule covers a protocol difference: equal outputs once its event types and record fields are left out. */
+export function ruleCovers(rule, a, b) {
+    if (!rule?.reason || !((rule.events || []).length || (rule.fields || []).length)) return false;
+    const drop = new Set(rule.events || []);
+    const strip = (o) => {
+        const x = { ...o, events: (o?.events || []).filter((e) => !drop.has(e.t)).map(normalizeEvent) };
+        for (const f of rule.fields || []) delete x[f];
+        return canonicalJson(x);
+    };
+    return strip(a) === strip(b);
+}
+
+/**
+ * The open differences once the rules of an accepted list are applied: a rule accepts only a "protocol" difference
+ * (classified on the real prior state), never a change of the world, a new, gone or failed case or a run finding.
+ * @returns {{open: object[], byRule: {id: string, rule: number}[]}}
+ */
+export function applyRules(E, runs, reference, result, open, rules = []) {
+    const left = [];
+    const byRule = [];
+    for (const d of open) {
+        const c = rules.length ? classifyDiff(E, runs, reference, result, d) : null;
+        const label = d.id.split('#')[0];
+        const k = RULE_CLASSES.includes(c?.class) ? rules.findIndex((r) => ruleCovers(r, reference.runs[label].cases[d.id], result.runs[label].cases[d.id])) : -1;
+        if (k >= 0) byRule.push({ id: d.id, rule: k });
+        else left.push(c ? { ...d, ...c } : d);
+        // a rule covers equal outputs once its events/fields are left out; the state class guarantees the rest
+    }
+    return { open: left, byRule };
+}
+
 export function readAccepted(file) {
     const list = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (!list.inherits) return list;
@@ -344,8 +438,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             fs.writeFileSync(file, `${JSON.stringify(list, null, 1)}\n`);
             console.log(`fingerprints written: ${file} (${Object.keys(list.cases).length} records, ${result.engine})`);
         }
-        const { open, accepted, stale } = acceptedDiffs(all, list?.cases || {}, result);
-        console.log(`baseline ${baseline.sha} (${baseline.engine}): ${compared} cases compared, ${all.length} differing${file ? `, ${accepted.length} of them accepted with their exact output, ${open.length} not accepted, ${stale.length} accepted but equal` : ''}`);
+        const fingerprinted = acceptedDiffs(all, list?.cases || {}, result);
+        const { accepted, stale } = fingerprinted;
+        // every difference left open is classified on its real prior state (state or protocol); rules accept protocol ones
+        const E = await engineAt(root);
+        const runsByLabel = Object.fromEntries(loadCorpus(corpus).map((r) => [r.source.label, r]));
+        const { open: ruled, byRule } = applyRules(E, runsByLabel, baseline, result, fingerprinted.open, list?.rules || []);
+        const open = ruled.map((d) => (d.class ? d : { ...d, ...classifyDiff(E, runsByLabel, baseline, result, d) }));
+        const kinds = open.reduce((n, d) => { const k = d.class === 'state' ? (d.mechanical ? 'state:mechanical' : 'state:narrative') : d.class; return { ...n, [k]: (n[k] || 0) + 1 }; }, {});
+        console.log(`baseline ${baseline.sha} (${baseline.engine}): ${compared} cases compared, ${all.length} differing${file ? `, ${accepted.length} of them accepted with their exact output, ${byRule.length} by a protocol rule, ${open.length} not accepted ${JSON.stringify(kinds)}, ${stale.length} accepted but equal` : ` ${JSON.stringify(kinds)}`}`);
         if (args.includes('--categories')) {
             const categories = { semantic: [], protocol: [], mechanical: [], unexplained: [] };
             // The four categories describe this review against its direct predecessor.
@@ -363,5 +464,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         for (const d of open.slice(0, Number(opt('--show') || 50))) console.log(JSON.stringify(d));
         for (const id of stale) console.log(JSON.stringify({ id, accepted_but_equal: true }));
         if (open.length || stale.length) process.exitCode = 1;
+        // --rebase <file> --sha <commit>: the next active reference, only from a fully reviewed state
+        const next = opt('--rebase');
+        if (next) {
+            const sha = opt('--sha');
+            if (!sha) { console.error('--rebase needs --sha <commit of --engine>'); process.exit(2); }
+            if (open.length || stale.length) { console.error(`--rebase refused: ${open.length} open, ${stale.length} stale`); process.exit(2); }
+            const reference = { format: 'avereth-replay-baseline-1', sha, engine: result.engine, ignored: IGNORED,
+                previous: { sha: baseline.sha, engine: baseline.engine, differing: all.length, accepted: accepted.length, by_rule: byRule.length },
+                runs: Object.fromEntries(Object.entries(result.runs).map(([k, v]) => [k, { source: v.source, coverage: v.coverage, cases: v.cases }])) };
+            fs.writeFileSync(next, zlib.gzipSync(JSON.stringify(reference), { level: 9 }));
+            console.log(`reference written: ${next} (${sha}, previous ${baseline.sha})`);
+        }
     }
 }

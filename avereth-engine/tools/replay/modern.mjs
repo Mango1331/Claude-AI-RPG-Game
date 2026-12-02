@@ -1,5 +1,12 @@
-// Replay each original action on its own saved prefix. No historical schema converters.
-// Snapshot only on the immutable reference; classifications never waive comparison failures.
+// Replay each original action of the modern corpus (natural OpenRouter runs .232–.251) on its own saved prefix. No
+// historical schema converters. Every case asserts fold integrity, validateState, the persisted JSON state, the input
+// record and the mechanical invariants; its entry (output, world, prompt fingerprints) is compared with the active
+// reference (Repository-Konsolidierung 02.12.2026, tests/replay/reference/README.md).
+//   node tools/replay/modern.mjs                                  compare with the reference (exit 1 on any open change)
+//   node tools/replay/modern.mjs --write-review <file>            plus the changed fields of every open case, for a review
+//   node tools/replay/modern.mjs --rebase --sha <commit>          next reference, only when nothing is open
+// A change of prompt fingerprints alone (same output, same world) may be accepted by a reasoned rule per purpose in
+// tests/replay/reference/modern_accepted.json; every other change only with its exact new entry and a reason.
 import fs from 'node:fs';
 import path from 'node:path';
 import {gunzipSync} from 'node:zlib';
@@ -9,20 +16,17 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {checkEvents} from './mechanical_invariants.mjs';
 import {engineAt,recordOutput} from './replay.mjs';
+import {changedFields,changedPurposes,promptRuleCovers} from './modern_rules.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const dir=path.join(root,'tests/replay/modern');
-const sha='4b637c981459e1e5ff9f4bd480bc071723fe5bce';
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const gz=name=>JSON.parse(gunzipSync(fs.readFileSync(path.join(dir,name+'.json.gz'))));
 const sources=JSON.parse(fs.readFileSync(path.join(dir,'sources.json')));
-const reference=path.join(dir,'baseline.json');
-const record=process.argv.includes('--reference');
+const reference=path.join(root,'tests/replay/reference/modern.json');
+const acceptedFile=path.join(root,'tests/replay/reference/modern_accepted.json');
+const args=process.argv.slice(2), opt=f=>args.includes(f)?args[args.indexOf(f)+1]:null;
 const engine=path.resolve(process.env.AVERETH_COMPARE_ENGINE || root);
-if(record) {
-    assert.equal(execFileSync('git',['-C',engine,'rev-parse','HEAD']).toString().trim(),sha);
-    assert.equal(execFileSync('git',['-C',engine,'diff','HEAD','--','src','content','index.js']).length,0);
-}
 const E=await engineAt(engine);
 const {assertOwnership}=await import(pathToFileURL(path.join(engine,'src/v4/world.js')));
 assertOwnership(true);
@@ -76,43 +80,47 @@ for(const arm of Object.keys(sources)){
         results[id]=entry;
     }
 }
-const classes={'reed-251#22':'fachlich_bestätigt','vale-242#24':'bekannter_fehler_akzeptiert','vale-242#34':'bekannter_fehler_akzeptiert'};
-if(record) fs.writeFileSync(reference,JSON.stringify({sha,default_class:'beobachtet',classes,cases:results},null,1)+'\n');
-else{
-    const base=JSON.parse(fs.readFileSync(reference));
-    if (!process.argv.includes('--original-reference')) {
-        let parent = reference;
-        for (const file of ['rank263.json', 'location264.json', 'travel265.json', 'party266.json', 'user18_267.json', 'pulse269.json']) {
-            const next = path.join(dir,file);
-            const reviewed = JSON.parse(fs.readFileSync(next));
-            assert.equal(createHash('sha256').update(fs.readFileSync(parent)).digest('hex'),reviewed.base);
-            for (const [id, fields] of Object.entries(reviewed.cases)) {
-                assert.ok(base.cases[id],id);
-                Object.assign(base.cases[id],fields);
-            }
-            parent = next;
-        }
+{
+    const sha=opt('--sha');
+    const product=['src','content','index.js','lorebook','schemas','manifest.json'];
+    const ref=fs.existsSync(reference)?JSON.parse(fs.readFileSync(reference)):null;
+    const accepted=fs.existsSync(acceptedFile)?JSON.parse(fs.readFileSync(acceptedFile)):{cases:{},rules:[]};
+    const open=[], byRule=[], byCase=[], knownChanged=[];
+    if(ref) for(const id of new Set([...Object.keys(results),...Object.keys(ref.cases)])){
+        const a=ref.cases[id], b=results[id];
+        if(JSON.stringify(a)===JSON.stringify(b)) continue;
+        const fields=changedFields(a,b);
+        const k=(accepted.rules||[]).findIndex(r=>promptRuleCovers(r,a,b));
+        if(a && b && ref.classes?.[id]==='bekannter_fehler_akzeptiert') knownChanged.push({id,fields});
+        else if(a && b && k>=0) byRule.push({id,rule:k});
+        else if(a && b && accepted.cases?.[id]?.entry===hash(b) && accepted.cases[id].reason) byCase.push(id);
+        else open.push({id,fields,...(fields.includes('prompts')?{purposes:changedPurposes(a,b)}:{}),...(!a?{missing:'new case'}:!b?{missing:'case gone'}:{})});
     }
-    const knownChanges=[];
-    for(const id of new Set([...Object.keys(results),...Object.keys(base.cases)])){
-        if(JSON.stringify(results[id])===JSON.stringify(base.cases[id])) continue;
-        if(results[id] && base.cases[id] && base.classes[id]==='bekannter_fehler_akzeptiert') knownChanges.push(id);
-        else issues.push(id);
+    const stale=Object.keys(accepted.cases||{}).filter(id=>ref && JSON.stringify(ref.cases[id])===JSON.stringify(results[id]));
+    const reviewFile=opt('--write-review');
+    if(reviewFile){
+        const cases=Object.fromEntries([...open,...knownChanged].filter(d=>!d.missing).map(d=>[d.id,{entry:hash(results[d.id]),fields:Object.fromEntries(d.fields.map(f=>[f,results[d.id][f]])),reason:null}]));
+        fs.writeFileSync(reviewFile,JSON.stringify({cases},null,1)+'\n');
+        console.log('review draft written',reviewFile,Object.keys(cases).length);
     }
-    // --write-review <file>: the changed fields of every changed case against the reviewed chain, for an
-    // individually reasoned next review file (its reasons are added by the reviewer, never generated here)
-    const reviewFile = process.argv.includes('--write-review') ? process.argv[process.argv.indexOf('--write-review')+1] : null;
-    if (reviewFile) {
-        const cases = {};
-        for (const id of [...issues, ...knownChanges]) if (results[id] && base.cases[id])
-            cases[id] = Object.fromEntries(Object.entries(results[id]).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(base.cases[id][k])));
-        fs.writeFileSync(reviewFile, JSON.stringify({ cases }, null, 1) + '\n');
-        console.log('review draft written', reviewFile, Object.keys(cases).length);
+    if(ref){
+        const kinds=open.reduce((n,d)=>{const k=d.missing||(d.fields.some(f=>f!=='prompts')?d.fields.filter(f=>f!=='prompts').join('+'):'prompts only');return {...n,[k]:(n[k]||0)+1};},{});
+        console.log(`reference ${ref.sha} (${ref.engine}): ${Object.keys(results).length} cases, ${open.length} open ${JSON.stringify(kinds)}, ${byRule.length} accepted by a prompt rule, ${byCase.length} accepted with their exact entry, ${stale.length} accepted but equal, known-error cases changed ${JSON.stringify(knownChanged.map(d=>d.id))}`);
+        for(const d of open.slice(0,Number(opt('--show')||40)))console.log(JSON.stringify(d));
+        if(open.length||stale.length||knownChanged.length)process.exitCode=1;
     }
-    if(knownChanges.length) process.exitCode=1;
-    console.log('Known-error cases changed (review required):',JSON.stringify(knownChanges));
-    console.log('Changed cases:',JSON.stringify(issues));
+    if(args.includes('--rebase')){
+        if(!sha){console.error('--rebase needs --sha <product commit>');process.exit(2);}
+        if(ref && (open.length||stale.length||knownChanged.length)){console.error(`--rebase refused: ${open.length} open, ${stale.length} stale, ${knownChanged.length} known-error cases changed`);process.exit(2);}
+        // the reference is written only from a checkout whose product equals the named commit and has no local change
+        execFileSync('git',['-C',engine,'diff','--quiet',sha,'--',...product]);
+        assert.equal(execFileSync('git',['-C',engine,'status','--porcelain','--',...product]).length,0,'product files changed locally');
+        const next={format:'avereth-modern-reference-1',sha,engine:E.version,classes:ref?.classes||{},
+            ...(ref?{previous:{sha:ref.sha,engine:ref.engine,accepted_by_rule:byRule.length,accepted_by_case:byCase.length}}:{}),
+            notes:ref?.notes||{},cases:results};
+        fs.writeFileSync(reference,JSON.stringify(next,null,1)+'\n');
+        console.log('reference written',reference,sha);
+    }
+    if(process.env.AVERETH_MEASURES) fs.writeFileSync(process.env.AVERETH_MEASURES,JSON.stringify(lengths));
+    console.log('Cases',Object.keys(results).length,'incomplete physical paths',Object.entries(results).filter(([,v])=>v.unexpected.length).map(([id])=>id),'unused recorded follow-ups',Object.values(results).reduce((sum,v)=>sum+v.unused,0));
 }
-if(process.env.AVERETH_MEASURES) fs.writeFileSync(process.env.AVERETH_MEASURES,JSON.stringify(lengths));
-console.log('Cases',Object.keys(results).length,'incomplete physical paths',Object.entries(results).filter(([,v])=>v.unexpected.length).map(([id])=>id),'unused recorded follow-ups',Object.values(results).reduce((sum,v)=>sum+v.unused,0));
-if(issues.length)process.exitCode=1;

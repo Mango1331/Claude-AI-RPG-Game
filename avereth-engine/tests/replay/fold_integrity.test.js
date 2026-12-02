@@ -152,9 +152,9 @@ test('A2: the failure path of a world job books no extract.failed on a broken re
     }
 });
 
-// Package C (.132): the board turn's record now carries the hunt's age (tests/replay/accepted_c132_vs_126.json), so the
-// repaired run is compared with the same turn and reply processed on the undamaged chat by this build; the corpus check
-// (npm run replay:check) compares that build with the .126 baseline record by record
+// Package C (.132): the board turn's record carries the hunt's age since .132; the active reference (tests/replay/reference,
+// product .282) holds it, so the repaired run is compared with the same turn and reply processed on the undamaged chat
+// and with the reference (npm run replay:check compares the whole corpus record by record)
 test('A2: after loading a valid state the same turn and reply are processed exactly as on the undamaged chat', async () => {
     const control = withoutRecord(prefix(BOARD_TURN), BOARD_TURN);
     const c = await prepareGenerationAsync(control, content, { type: 'normal', settings: {}, llm: counting(run.answers[BOARD_TURN]).llm });
@@ -163,15 +163,17 @@ test('A2: after loading a valid state the same turn and reply are processed exac
     const r = await prepareGenerationAsync(turn, content, { type: 'normal', settings: {}, llm: m.llm });
     assert.equal(r.action, 'context');
     assert.deepEqual(recordOutput(rec(turn[BOARD_TURN]), { kind: 'player', action: r.action }), recordOutput(rec(control[BOARD_TURN]), { kind: 'player', action: c.action }));
-    const { events, ...rest } = baseline.runs['b19-mage'].cases[`b19-mage#${BOARD_TURN}`];
-    assert.deepEqual({ ...recordOutput(rec(turn[BOARD_TURN]), { kind: 'player', action: r.action }), events: 0 }, { ...rest, events: 0 }, 'apart from its events, as on .126');
+    // the reference holds this build's output, events included; unused_answers is the replay's own bookkeeping of the
+    // recorded model answers (the .282 board turn leaves one unasked), not part of the product's record
+    const { unused_answers, ...output } = baseline.runs['b19-mage'].cases[`b19-mage#${BOARD_TURN}`];
+    assert.deepEqual(recordOutput(rec(turn[BOARD_TURN]), { kind: 'player', action: r.action }), output, 'as in the reference, events included');
     const ctl = pending(prefix(BOARD_REPLY), BOARD_REPLY);
     await runExtraction(ctl, BOARD_REPLY, content, counting(run.answers[BOARD_REPLY]).llm);
     const reply = repair(damage(pending(prefix(BOARD_REPLY), BOARD_REPLY)));
     const x = await runExtraction(reply, BOARD_REPLY, content, counting(run.answers[BOARD_REPLY]).llm);
     assert.equal(x.applied, true);
     assert.deepEqual(recordOutput(rec(reply[BOARD_REPLY]), { kind: 'reply' }), recordOutput(rec(ctl[BOARD_REPLY]), { kind: 'reply' }));
-    assert.deepEqual(recordOutput(rec(reply[BOARD_REPLY]), { kind: 'reply' }), baseline.runs['b19-mage'].cases[`b19-mage#${BOARD_REPLY}`], 'the reply (no creature) as on .126');
+    assert.deepEqual(recordOutput(rec(reply[BOARD_REPLY]), { kind: 'reply' }), baseline.runs['b19-mage'].cases[`b19-mage#${BOARD_REPLY}`], 'the reply (no creature) as in the reference');
 });
 
 test('A2 review: a command panel not yet posted is neither posted nor marked on a broken record', async () => {

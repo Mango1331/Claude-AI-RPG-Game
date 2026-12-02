@@ -11350,9 +11350,9 @@
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (E5 und Fachplan IMM, 02.12.2026)",
-    "hinweis": "IMM1–IMM12 nach bestätigtem Inhalt; O1-B/O2-B, GPT-IMM-01/02/05; umgesetzt in Build .283 (technische Abnahme 9fce9429; GPT-Diffreview, manuelle Prüfung A1–A12 und Spielfreigabe offen)."
+    "hinweis": "IMM1–IMM12 nach bestätigtem Inhalt; O1-B/O2-B, GPT-IMM-01/02/05; Gasthaus über belegten Wirt ENT-399; umgesetzt in Build .283 (technische Abnahme 9fce9429; Restkorrektur nach GPT-Diffreview e2f1db16, Installationsreferenz 30186455; GPT-Gegenreview des Restpatches, manuelle Prüfung A1–A12 und Spielfreigabe offen)."
    },
-   "besitzstand": "E5: automatische Hintergrundprojektion des bestätigten Orts und der Tageszeit, manuelle Zuordnungen, ST-Sperre und Handwahl (seit .272). .283 IMM (9fce9429, M0–M6): Laufzeitkatalog src/ui/model/media_catalog.js (49 Motivfamilien, 23 Pools, 32 Aliase) über alle 97 IST-Bilder; rein lesendes Situationsmodell src/ui/model/atmosphere.js; Kette §5.1 in src/ui/model/background.js: feste Familien für Ashbridge/Alderwatch/Glassmere über exakte Orts-ID, stabile Familie für Crownheart/Asterhall/Blackgate/Thornheart/Cinder Throne, feste Dungeonfamilien bzw. stabil je Wurzel, Funktionspools (Gildenhalle, Gästezimmer, Gewerbe, Tempel, Bibliothek, Hütte), Bücherladen/Friedhof/Moor nur über den eigenen Ortsnamen (GPT-IMM-02), Dorf ∪ Kleinstadt für erzählte Siedlungen (O2-B), Rotation je bestätigter Ankunft und Pool auch beim Wiederbesuch ohne direkte Motivwiederholung (O1-B, GPT-IMM-01), Tageszeit als Variante derselben Familie; Szenenhistorie je Projektionskopf ohne neuen Zustand. Lokaler Installer tools/media (Manifest der 123 IST-Dateien, Nachweis mit SHA256, GPT-IMM-05).",
+   "besitzstand": "E5: automatische Hintergrundprojektion des bestätigten Orts und der Tageszeit, manuelle Zuordnungen, ST-Sperre und Handwahl (seit .272). .283 IMM (9fce9429, M0–M6): Laufzeitkatalog src/ui/model/media_catalog.js (49 Motivfamilien, 23 Pools, 32 Aliase) über alle 97 IST-Bilder; rein lesendes Situationsmodell src/ui/model/atmosphere.js; Kette §5.1 in src/ui/model/background.js: feste Familien für Ashbridge/Alderwatch/Glassmere über exakte Orts-ID, stabile Familie für Crownheart/Asterhall/Blackgate/Thornheart/Cinder Throne, feste Dungeonfamilien bzw. stabil je Wurzel, Funktionspools (Gildenhalle, Gästezimmer, Gewerbe, Tempel, Bibliothek, Hütte), Bücherladen/Friedhof/Moor nur über den eigenen Ortsnamen (GPT-IMM-02), Dorf ∪ Kleinstadt für erzählte Siedlungen (O2-B), Rotation je bestätigter Ankunft und Pool auch beim Wiederbesuch ohne direkte Motivwiederholung (O1-B, GPT-IMM-01), Tageszeit als Variante derselben Familie; Szenenhistorie je Projektionskopf ohne neuen Zustand. Lokaler Installer tools/media (Manifest der 123 IST-Dateien, Nachweis mit SHA256, GPT-IMM-05). Restkorrektur nach GPT-Diffreview (e2f1db16): Gasthaus über belegten Wirt rein kosmetisch im UI-Leser (innkeeperHere, Wortliste im Medienkatalog; placeTrade, Händlersuche und Content unverändert; ENT-399); Installer mit eindeutigen, exklusiv angelegten Arbeitsdateien, nur eigene Reste werden entfernt, Benutzer nur als echter Ordner direkt unter data/, Rückgabewert 1 bei unvollständigen Pflichtdateien (GPT-283-R4/R5).",
    "rest": "",
    "bedingung": "Installation und Spielfreigabe nur nach ausdrücklicher Nutzerfreigabe.",
    "leitplanke": "Kein neues mechanisches Orts-, Wetter- oder Weltmodell, keine zusätzlichen Events, Würfe, Prompts oder Modellaufrufe. Bildwahl bleibt kosmetisch; feste Städte und Dungeons bleiben stabil, Tageszeit innerhalb derselben Motivfamilie.",
@@ -11367,7 +11367,8 @@
     "ENT-389",
     "ENT-390",
     "ENT-393",
-    "UI-I7"
+    "UI-I7",
+    "ENT-399"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -11384,12 +11385,16 @@
      "recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm"
     ],
     [
-     "Abnahme und Installation .283 (IMM)",
+     "Abnahme und Installation .283 (IMM), Restkorrektur §12",
      "recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "GPT-Diffreview .283 (Architektur-GO, GPT-283-R1–R5)",
+     "recherche/AVERETH_283_IMM_GPT_DIFFREVIEW.md"
     ]
    ],
    "quellen_d": "ST-UI-Analyse",
-   "beobachtung": "Technisch abgenommen nach Fachplan §11.0 (T1–T11, test:ui 262/262, Medien-Smoke 50/50, replay:check 2235/2235 und replay:modern 298/298 ohne Abweichung). Offen: manuelle Prüfung A1–A12 mit echten Medien; Install-AverethMedia.ps1 selbst nicht ausgeführt (Node-Kern geprüft). Befund außerhalb IMM (nicht geändert, Nutzerentscheidung): placeTrade erkennt „innkeeper“ nicht als Gasthaus (Wortgrenze), ein Gasthaus ohne Gasthauswort im Namen zeigt Innenraum statt Taverne. Medieninhalte, Lizenzen und SHA256 der Medien nicht geprüft; große Medien bleiben lokal außerhalb der Engine, nicht in Git."
+   "beobachtung": "Technisch abgenommen nach Fachplan §11.0 (T1–T11, test:ui 262/262, Medien-Smoke 50/50, replay:check 2235/2235 und replay:modern 298/298 ohne Abweichung). Offen: manuelle Prüfung A1–A12 mit echten Medien; Install-AverethMedia.ps1 selbst nicht ausgeführt (Node-Kern geprüft). Gasthausbefund (placeTrade erkennt „innkeeper“ wegen der Wortgrenze nicht) in der Restkorrektur rein kosmetisch behoben (ENT-399); ohne belegten Wirt bleibt ein Gasthaus ohne Gasthauswort Innenraum. GPT-Diffreview: Architektur-GO; GPT-283-R4/R5 in der Restkorrektur behoben (Rot/Grün, gezielte Tests 73/73, Medien-Smoke 50/50); GPT-Gegenreview des Restpatches offen. Medieninhalte, Lizenzen und SHA256 der Medien nicht geprüft; große Medien bleiben lokal außerhalb der Engine, nicht in Git."
   },
   {
    "id": "UI-21",
@@ -12009,9 +12014,9 @@
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Fachplan IMM, 02.12.2026)",
-    "hinweis": "Bestätigte IMM1–IMM12 nach Inhalt, O3-A/O4-B und GPT-IMM-01–05; umgesetzt in Build .283 (technische Abnahme 9fce9429; GPT-Diffreview, A1–A12 und Spielfreigabe offen)."
+    "hinweis": "Bestätigte IMM1–IMM12 nach Inhalt, O3-A/O4-B und GPT-IMM-01–05; umgesetzt in Build .283 (technische Abnahme 9fce9429; Restkorrektur GPT-283-R1–R3 e2f1db16, Installationsreferenz 30186455; GPT-Gegenreview des Restpatches, A1–A12 und Spielfreigabe offen)."
    },
-   "besitzstand": ".283 IMM (9fce9429): zwei unabhängige lokale Kanäle Musik und Umgebung (src/ui/view/audio_engine.js) mit Vorrangtabellen (src/ui/model/audio_select.js): Kampf/Boss nur Musik und Boss nur bei Gegnertyp boss, Dungeon, Gilde, Taverne, Nacht, Markt, Dorf, Stadt, Reise/abends, Wildnis; Umgebung nach Ort, Nacht, Wasser über Ortsnamen, Lagerfeuer und Regen nur mit aktuellem strukturiertem Beleg (O4-B); A/B-Überblendung 2–3 s, kein Neustart bei gleicher Kategorie, Rückkehr nach Kampf an der Merkstelle, Autoplay-Warten, Fehlerfolge, Generations- und Besitzermarken gegen veraltete asynchrone Schritte (GPT-IMM-03), Dynamic Audio auch während eigener Wiedergabe erkannt (GPT-IMM-04); schwarz-goldene aufklappbare Leiste unter der Statusleiste mit Lautstärke, Stumm, Sperre, Titelwahl, Automatik, Aus (O3-A, src/ui/view/atmosphere_bar.js); Einstellungen pro Gerät (localStorage), „Mediendateien prüfen“.",
+   "besitzstand": ".283 IMM (9fce9429): zwei unabhängige lokale Kanäle Musik und Umgebung (src/ui/view/audio_engine.js) mit Vorrangtabellen (src/ui/model/audio_select.js): Kampf/Boss nur Musik und Boss nur bei Gegnertyp boss, Dungeon, Gilde, Taverne, Nacht, Markt, Dorf, Stadt, Reise/abends, Wildnis; Umgebung nach Ort, Nacht, Wasser über Ortsnamen, Lagerfeuer und Regen nur mit aktuellem strukturiertem Beleg (O4-B); A/B-Überblendung 2–3 s, kein Neustart bei gleicher Kategorie, Rückkehr nach Kampf an der Merkstelle, Autoplay-Warten, Fehlerfolge, Generations- und Besitzermarken gegen veraltete asynchrone Schritte (GPT-IMM-03), Dynamic Audio auch während eigener Wiedergabe erkannt (GPT-IMM-04); schwarz-goldene aufklappbare Leiste unter der Statusleiste mit Lautstärke, Stumm, Sperre, Titelwahl, Automatik, Aus (O3-A, src/ui/view/atmosphere_bar.js); Einstellungen pro Gerät (localStorage), „Mediendateien prüfen“. Restkorrektur nach GPT-Diffreview (e2f1db16, GPT-283-R1–R3): Medienbeleg je Element (Titelende, Ladefehler und Metadaten wirken auch nach Entstummen oder Dynamic Audio), Handwahl und Wiederaufnahme über einen gemeinsamen Auswahlweg mit Prüfung von Stumm/Aus/Dynamic Audio vor jeder Medienanfrage, Chat-/Kampagnenwechsel entwertet auch pausierte und ausstehende Kanäle (Rückkehrmerker, Handwahl verworfen; Lautstärke, Stumm und Sperren bleiben); Gasthaus über belegten Wirt → Tavernenmusik (ENT-399).",
    "rest": "",
    "bedingung": "Installation und Spielfreigabe nur nach ausdrücklicher Nutzerfreigabe; Sprachausgabe (TTS) bleibt verworfen.",
    "leitplanke": "Zwei unabhängige Kanäle, optionale lokal gespeicherte Einstellungen. Kampf ändert grundsätzlich nur die Musik. Kein Spielzug wartet auf Medien, keine Modellrequests oder Prompt-Tokens. Keine fremden ST-Einstellungen ändern, keine Mediendateien in Git.",
@@ -12026,7 +12031,8 @@
     "ENT-391",
     "ENT-392",
     "ENT-393",
-    "UI-19"
+    "UI-19",
+    "ENT-399"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -12049,12 +12055,16 @@
      "recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm"
     ],
     [
-     "Abnahme und Installation .283 (IMM)",
+     "Abnahme und Installation .283 (IMM), Restkorrektur §12",
      "recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "GPT-Diffreview .283 (Architektur-GO, GPT-283-R1–R5)",
+     "recherche/AVERETH_283_IMM_GPT_DIFFREVIEW.md"
     ]
    ],
    "nutzen": "Atmosphärische, abschaltbare lokale Audiowiedergabe, ggf. nach bestätigter Szene oder Kampf; getrennt vom bereits implementierten Hintergrundbildsystem.",
-   "beobachtung": "Technisch abgenommen (T5–T9, Medien-Smoke im echten SillyTavern 1.19.1 mit Kleinstdateien 50/50: Kampf und Rückkehr, Dynamic Audio Pause nach 157–311 ms und Wiederaufnahme nach 775–942 ms, Aus ohne geladenes Element). Headless-Chromium blockierte Autoplay nicht; Wartezustand nur mit Attrappen geprüft (A7 offen). Klang, Laufzeiten, Lautheit, Schleifen und Lizenzen nicht geprüft; keine absolute Nullüberlappung mit Dynamic Audio behauptet."
+   "beobachtung": "Technisch abgenommen (T5–T9, Medien-Smoke im echten SillyTavern 1.19.1 mit Kleinstdateien 50/50: Kampf und Rückkehr, Dynamic Audio Pause nach 157–311 ms und Wiederaufnahme nach 775–942 ms, Aus ohne geladenes Element). Headless-Chromium blockierte Autoplay nicht; Wartezustand nur mit Attrappen geprüft (A7 offen). Klang, Laufzeiten, Lautheit, Schleifen und Lizenzen nicht geprüft; keine absolute Nullüberlappung mit Dynamic Audio behauptet. GPT-Diffreview: Architektur-GO; GPT-283-R1–R3 in der Restkorrektur behoben (Rot/Grün je Befund, T7 unverändert grün, Medien-Smoke am Produktstand e2f1db16 50/50: Dynamic Audio Pause nach 318 ms, Wiederaufnahme nach 308 ms); echte Medienwiedergabe nicht ausgeführt; GPT-Gegenreview des Restpatches offen."
   },
   {
    "id": "UI-I8",
@@ -25042,6 +25052,32 @@
     [
      "Arbeitsweise, Abnahmestrategie",
      "01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-399",
+   "titel": "Gasthaus über belegten Wirt nur kosmetisch erkennen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Restkorrekturauftrag IMM .283 nach dem GPT-Diffreview, 02.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Ein Ort, an dem eine lebende Person mit bestätigter Tätigkeit innkeeper (bzw. innkeep, tavernkeeper, tavernkeep) ist, erhält auch ohne Gasthauswort im Namen die Tavernenatmosphäre (Bild, Musik). Die Erkennung liegt rein kosmetisch im lesenden UI-Pfad (src/ui/model/atmosphere.js, Wortliste im Medienkatalog). Mechanische Gewerbeerkennung (placeTrade), Händlersuche und gemeinsame Content-Wortlisten bleiben unverändert; eine bestätigte andere Funktion des Orts geht vor. Umgesetzt in .283 (e2f1db16); GPT-Gegenreview und manuelle Prüfung A3 offen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "02.12.2026 (IMM-Restkorrektur K3)",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-19",
+    "UI-I7"
+   ],
+   "belege": [
+    [
+     "Abnahmebericht .283, Befund §8.1 und Restkorrektur §12",
+     "recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "GPT-Diffreview .283 §4 (Empfehlung)",
+     "recherche/AVERETH_283_IMM_GPT_DIFFREVIEW.md"
     ]
    ]
   }

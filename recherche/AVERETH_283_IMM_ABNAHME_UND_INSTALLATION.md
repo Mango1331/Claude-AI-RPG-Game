@@ -1,10 +1,10 @@
 # Avereth .283 – Fachplan IMM: audiovisuelle Atmosphäre · Abschlussbericht und Installation
 
-**Stand 02.12.2026 · Build `4.3.0-c.6.6.283` auf `experiment/211-openrouter-helper-single-runner` · Abschlusscommit [`9fce9429`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9fce942990b09747224dad56b35086e321700da8) · Ausgangsstand [`375a9c03`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/375a9c03530f62fe013950ba4bcfdc968c41169d) (Produkt .282 mit GPT-282-R1/R2 und Repository-Konsolidierung).**
+**Stand 02.12.2026 · Build `4.3.0-c.6.6.283` auf `experiment/211-openrouter-helper-single-runner` · Abschlusscommit [`9fce9429`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9fce942990b09747224dad56b35086e321700da8) · Ausgangsstand [`375a9c03`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/375a9c03530f62fe013950ba4bcfdc968c41169d) (Produkt .282 mit GPT-282-R1/R2 und Repository-Konsolidierung). Restkorrektur nach dem GPT-Diffreview (§12): Produkt [`e2f1db16`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e2f1db166b09afbd68944e19928af80bb6b90e26), **Installationsreferenz [`30186455`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/301864557f340e6f9664e99751de261c7650ebda)** (Produkt gleich `e2f1db16`, plus Paketprotokoll und Medienanleitung).**
 
-**Technisch umgesetzt und nach Fachplan §11.0 geprüft. Keine persönliche Spielfreigabe, keine Beta, kein Produktmerge. Der unabhängige GPT-Diffreview steht aus; die manuellen Prüfungen A1–A12 mit echten Medien sind offen (§6).**
+**Technisch umgesetzt und nach Fachplan §11.0 geprüft. [GPT-Diffreview](AVERETH_283_IMM_GPT_DIFFREVIEW.md) abgeschlossen (Architektur-GO); dessen Befunde GPT-283-R1–R5 und der Gasthausbefund §8.1 sind in der Restkorrektur §12 behoben, der gezielte GPT-Gegenreview des Restpatches steht aus. Keine persönliche Spielfreigabe, keine Beta, kein Produktmerge. Die manuellen Prüfungen A1–A12 mit echten Medien sind offen (§6).**
 
-[Fachplan IMM](AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md) (O1-B, O2-B, O3-A, O4-B, GPT-IMM-01–05 = [ENT-385–393](../ideenregister/REGISTER.md#ent-385)) · [Belege](abnahme_283/README.md) · [Paketprotokoll](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b88e947680436554502e0b95365354b4419ff2b2/avereth-engine/docs/BUILD_283_IMM.md) · [Installations- und Bedienanleitung im Engine-Ordner](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/9fce942990b09747224dad56b35086e321700da8/avereth-engine/docs/ATMOSPHAERE_MEDIEN.md) · [Register UI-19](../ideenregister/REGISTER.md#ui-19) · [Register UI-I7](../ideenregister/REGISTER.md#ui-i7)
+[Fachplan IMM](AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md) (O1-B, O2-B, O3-A, O4-B, GPT-IMM-01–05 = [ENT-385–393](../ideenregister/REGISTER.md#ent-385); Gasthaus über den Wirt [ENT-399](../ideenregister/REGISTER.md#ent-399)) · [Belege](abnahme_283/README.md) · [Paketprotokoll](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/docs/BUILD_283_IMM.md) · [Installations- und Bedienanleitung im Engine-Ordner](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/docs/ATMOSPHAERE_MEDIEN.md) · [Register UI-19](../ideenregister/REGISTER.md#ui-19) · [Register UI-I7](../ideenregister/REGISTER.md#ui-i7)
 
 ## 1. Auftrag und Abgrenzung
 
@@ -25,7 +25,8 @@ Nutzerauftrag vom 02.12.2026: den bestätigten Fachplan IMM mit den Etappen M0�
 | M3 | Musik- und Umgebungsauswahl `audio_select.js` (§6.2/§6.5), Lagerfeuer und Regen nur mit Beleg (O4-B) | [`23c8fc7c`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/23c8fc7c6136a746e5a2bfdf1b19c0ea74b89d0a) | umgesetzt |
 | M4 | Audiokern `audio_engine.js` (A/B-Überblendung, Generations- und Besitzermarken GPT-IMM-03, Dynamic-Audio-Überwachung GPT-IMM-04, Autoplay, Fehlerfolge, Aus), Dateiprüfung `media_check.js`, Verdrahtung und Einstellungsabschnitt in `index.js` | [`41b73fb7`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/41b73fb7c281bcdf35499825005ca2c4ae00ac5e) | umgesetzt |
 | M5 | Audioleiste `atmosphere_bar.js` unter der Statusleiste (O3-A), Einhängepunkt in `hub.js`, `.av-atmo*`-CSS mit Container-Abfragen | [`aec05923`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/aec05923dbc601baf6ad12d177cfbec61aca125c) | umgesetzt |
-| M6 | Medien-Smoke `--mode atmosphere`, Korrekturen aus dem Eigenreview, Anleitungen, Abschlussprüfung; Paketprotokoll | [`36d37ba4`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/36d37ba42ddd9f693548422b0dec1f9fc762aabb), [`9fce9429`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9fce942990b09747224dad56b35086e321700da8), Doku [`b88e9476`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b88e947680436554502e0b95365354b4419ff2b2) | umgesetzt; GPT-Diffreview und A1–A12 offen |
+| M6 | Medien-Smoke `--mode atmosphere`, Korrekturen aus dem Eigenreview, Anleitungen, Abschlussprüfung; Paketprotokoll | [`36d37ba4`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/36d37ba42ddd9f693548422b0dec1f9fc762aabb), [`9fce9429`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9fce942990b09747224dad56b35086e321700da8), Doku [`b88e9476`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b88e947680436554502e0b95365354b4419ff2b2) | umgesetzt |
+| Rest | Korrektur nach dem GPT-Diffreview: K1 Audio-Lebenszyklus (GPT-283-R1–R3), K2 Installationsschutz (R4/R5), K3 Gasthaus über den Wirt (§8.1) – §12 | [`fd24d883`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fd24d883a2bf961916318be24c07b6e624eb029a), [`510223bc`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/510223bc8348cc5a55fafadb8a9902d403a12aed), [`e2f1db16`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e2f1db166b09afbd68944e19928af80bb6b90e26), Doku [`30186455`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/301864557f340e6f9664e99751de261c7650ebda) | umgesetzt; GPT-Gegenreview und A1–A12 offen |
 
 Jede Etappe wurde einzeln committet, gepusht und der Remote-HEAD geprüft.
 
@@ -81,7 +82,7 @@ Technisch vorgeprüft ist jeweils, was in Node oder im Smoke mit Kleinstdateien 
 |---|---|---|---|
 | A1 | Installation: Vorschau, `-Ausfuehren`, „Mediendateien prüfen“ | Node-Kern T11, Dateiprüfung T1, Smoke-Bericht „Bilder 8/97, Musik 8/15, Umgebung 6/11“ | PowerShell-Einstieg, echte 825 MB, Windows-Pfade |
 | A2 | Ashbridge 09:00, Rast bis 20:00 und 23:00 | T2/T3/T5/T6 auf Archivzuständen | Bild-/Klangeindruck |
-| A3 | Gasthaus, Schankraum, Zimmer, Schmiede, Gildenhalle | T2/T5/T6 (Gildenhalle im Smoke) | Gasthaus ohne Gasthauswort im Namen → Innenraum (§8 Befund 1) |
+| A3 | Gasthaus, Schankraum, Zimmer, Schmiede, Gildenhalle | T2/T5/T6 (Gildenhalle im Smoke); Gasthaus ohne Gasthauswort im Namen mit belegtem Wirt → Taverne (§12, K3) | Eindruck im Spiel; benanntes Gasthaus ohne belegten Wirt bleibt Innenraum |
 | A4 | Reise nach Mossback mit Etappen, Wiederbesuch | T4 (Etappen auf gleichem Reichsknoten, Wiederbesuch) | echter Reiseverlauf |
 | A5 | Kampf, dann Moss Shaman | T5/T7; Smoke Kampf und Rückkehr | echter Bosskampf mit Medien |
 | A6 | Swipe, Regenerate, Edit, Reload, Chatwechsel, zweite Kampagne | T4/T7; Smoke Chatwechsel | Eindruck beim Spielen |
@@ -100,7 +101,7 @@ Installation nur nach ausdrücklicher Freigabe. Das Medienpaket ist optional: Oh
 
 1. SillyTavern beenden.
 2. Den bisherigen Ordner `SillyTavern\data\default-user\extensions\avereth-engine\` vollständig löschen bzw. umbenennen (nicht darüberkopieren).
-3. Den Ordner `avereth-engine\` vom Entwicklungsbranch am Commit `9fce9429` vollständig dorthin kopieren (GitHub: Branch `experiment/211-openrouter-helper-single-runner` → „Code“ → „Download ZIP“, daraus nur `avereth-engine`).
+3. Den Ordner `avereth-engine\` vom Entwicklungsbranch am Commit `30186455` (Restkorrektur §12; Produkt gleich `e2f1db16`) vollständig dorthin kopieren (GitHub: Branch `experiment/211-openrouter-helper-single-runner` → „Code“ → „Download ZIP“, daraus nur `avereth-engine`; vorher prüfen, dass der Branch-HEAD `30186455` ist, sonst den [Commit direkt](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/301864557f340e6f9664e99751de261c7650ebda) herunterladen).
 4. SillyTavern starten. Unter „Manage extensions“ steht `4.3.0-c.6.6.283`.
 5. Erzählerkarte, Preset und Lorebook bleiben die von .282 (Vertragsrevision unverändert `4.3.0-c.6.6.282`).
 6. Für Tests eine **neue Kampagne** beginnen.
@@ -121,15 +122,15 @@ Installation nur nach ausdrücklicher Freigabe. Das Medienpaket ist optional: Oh
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\Install-AverethMedia.ps1 -Quelle "D:\Avereth_Assets" -SillyTavern "C:\SillyTavern" -Ausfuehren
    ```
-   Optional mit `-OggKopien` (benötigt `ffmpeg`). Bericht: `D:\Avereth_Assets\Avereth_Media_Installbericht.txt`; Nachweis: `C:\SillyTavern\data\default-user\avereth_media_install.json`.
+   Optional mit `-OggKopien` (benötigt `ffmpeg`). Bericht: `D:\Avereth_Assets\Avereth_Media_Installbericht.txt`; Nachweis: `C:\SillyTavern\data\default-user\avereth_media_install.json`. Rückgabewert (seit §12): 0 = alle Pflichtdateien vollständig, 1 = unvollständig (der Bericht enthält dann die Zeile „UNVOLLSTÄNDIG: …“ mit den Dateien), 2 = Abbruch (Pfad, Benutzer, ffmpeg). Eine nicht erstellte OGG-Kopie ist optional und ändert den Rückgabewert nicht.
 5. In SillyTavern Seite neu laden, Erweiterungsmenü → Avereth Engine → Atmosphäre → „Mediendateien prüfen“: erwartet „Bilder 97/97, Musik 15/15, Umgebung 11/11“ und die fünf Hauptorte ohne eigenes Bild.
 6. Erster Ton nach einem Klick oder dem ersten Zug („▶ Atmosphäre starten“). Ist Dynamic Audio aktiv, pausiert die Avereth-Atmosphäre.
 
-**Ohne PowerShell** läuft derselbe Installer mit Node: `node install_media.mjs --source "D:\Avereth_Assets" --sillytavern "C:\SillyTavern"` (Vorschau), danach `--execute`. Entfernen: `-Entfernen` (Vorschau, dann Bestätigung mit `JA`); es entfernt nur nachweislich vom Installer angelegte, unveränderte Dateien. Ausführlich: [`docs/ATMOSPHAERE_MEDIEN.md`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/9fce942990b09747224dad56b35086e321700da8/avereth-engine/docs/ATMOSPHAERE_MEDIEN.md).
+**Ohne PowerShell** läuft derselbe Installer mit Node: `node install_media.mjs --source "D:\Avereth_Assets" --sillytavern "C:\SillyTavern"` (Vorschau), danach `--execute`. Entfernen: `-Entfernen` (Vorschau, dann Bestätigung mit `JA`); es entfernt nur nachweislich vom Installer angelegte, unveränderte Dateien. Ausführlich: [`docs/ATMOSPHAERE_MEDIEN.md`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/docs/ATMOSPHAERE_MEDIEN.md).
 
 ## 8. Bekannte Grenzen und offene Befunde
 
-1. **Gasthaus über den Wirt (Befund außerhalb der IMM-Architektur, nicht geändert):** `placeTrade` (`src/v4/settlement.js:124`, nur von E5/IMM gelesen) erkennt die Tätigkeit „innkeeper“ wegen der Wortgrenze `\binn\b` nicht als Gasthaus. Ein Gasthaus ohne Gasthauswort im Namen (z. B. „The Copper Kettle“ mit Wirtin) erhält Innenraumbild, Innenraumklang und Stadtmusik statt Taverne; mit „Inn“/„Tavern“ im Namen funktioniert es. `settlement.js` ist laut Fachplan nur gelesen; eine Anpassung wäre eine gesonderte Nutzerentscheidung (rein kosmetische Wirkung, da nur E5/IMM `placeTrade` lesen).
+1. **Gasthaus über den Wirt – behoben in der Restkorrektur §12 (K3), ohne Änderung an `placeTrade`.** Ursprünglicher Befund: `placeTrade` (`src/v4/settlement.js:124`, nur von E5/IMM gelesen) erkennt die Tätigkeit „innkeeper“ wegen der Wortgrenze `\binn\b` nicht als Gasthaus. Ein Gasthaus ohne Gasthauswort im Namen (z. B. „The Copper Kettle“ mit Wirtin) erhält Innenraumbild, Innenraumklang und Stadtmusik statt Taverne; mit „Inn“/„Tavern“ im Namen funktioniert es. `settlement.js` ist laut Fachplan nur gelesen; eine Anpassung wäre eine gesonderte Nutzerentscheidung (rein kosmetische Wirkung, da nur E5/IMM `placeTrade` lesen). Der Nutzer hat sie mit dem Restkorrekturauftrag getroffen ([ENT-399](../ideenregister/REGISTER.md#ent-399)): Erkennung im UI-Leser, `placeTrade` und Content-Wortlisten unverändert.
 2. **PowerShell-Einstieg nicht ausgeführt:** geprüft sind der aufgerufene Node-Kern vollständig (T11) und die Parameter des Skripts statisch. Das Ausführen einer heruntergeladenen PowerShell in der Entwicklungsumgebung war nicht zugelassen.
 3. **Autoplay im Host:** Headless-Chromium blockierte Autoplay nicht; der Wartezustand und der Start per Klick sind nur in T7 geprüft (A7 offen).
 4. **Dynamic-Audio-Übergang:** Erkennung höchstens im Sekundentakt plus 0,5 s Ausblendung; eine absolute Nullüberlappung wird nicht behauptet (Fachplan §6.9).
@@ -160,6 +161,140 @@ Installation nur nach ausdrücklicher Freigabe. Das Medienpaket ist optional: Oh
 
 ## 11. Nächste Schritte
 
-1. Unabhängiger GPT-Diffreview `375a9c03..9fce9429` (Schwerpunkte §9).
-2. Nutzer: Installation nach Freigabe und manuelle Prüfungen A1–A12 mit echten Medien.
-3. Nutzerentscheidung zu Befund 1 (Gasthaus über den Wirt), falls gewünscht.
+1. ~~Unabhängiger GPT-Diffreview `375a9c03..9fce9429`~~ – abgeschlossen ([Review](AVERETH_283_IMM_GPT_DIFFREVIEW.md): Architektur-GO, Befunde GPT-283-R1–R5), Restkorrektur umgesetzt (§12).
+2. **Gezielter GPT-Gegenreview des Restpatches** `b88e9476..30186455` (Schwerpunkte §12.7).
+3. Danach, nur nach ausdrücklicher Nutzerfreigabe: Installation mit Referenz `30186455` (§7) und manuelle Prüfungen A1–A12 mit echten Medien in neuer Kampagne; der E5-Vorbestand aus GPT-Review §4 (Handwahl während laufender Bildladeanfrage) bleibt Beobachtung für A6.
+4. ~~Nutzerentscheidung zu Befund 1 (Gasthaus über den Wirt)~~ – getroffen und umgesetzt (ENT-399, §12.6).
+
+## 12. Restkorrektur nach dem unabhängigen GPT-Diffreview (GPT-283-R1–R5, Befund §8.1)
+
+Auftrag vom 02.12.2026 nach dem [GPT-Diffreview](AVERETH_283_IMM_GPT_DIFFREVIEW.md) (main `fae0d722`, geprüfter Entwicklungsstand `b88e9476`). Build bleibt `4.3.0-c.6.6.283`; keine neue Planung, keine neue Funktion, keine Mechanik-, Vertrags- oder Promptänderung, keine allgemeine E5-Überarbeitung, kein Performancefeinschliff. Die .282-OpenRouter-Läufe und ihre Reviews waren nicht Gegenstand.
+
+### 12.1 Commits und geänderte Produktdateien
+
+| Korrektur | Befunde | Commit | Produktdateien |
+|---|---|---|---|
+| K1 Audio-Lebenszyklus | GPT-283-R1, R2, R3 | [`fd24d883`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fd24d883a2bf961916318be24c07b6e624eb029a) | `src/ui/view/audio_engine.js` |
+| K2 Installationsschutz | GPT-283-R4, R5 | [`510223bc`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/510223bc8348cc5a55fafadb8a9902d403a12aed) | `tools/media/install_media.mjs` |
+| K3 Gasthaus über den Wirt | §8.1, GPT-Review §4 | [`e2f1db16`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e2f1db166b09afbd68944e19928af80bb6b90e26) | `src/ui/model/atmosphere.js`, `src/ui/model/media_catalog.js` |
+| Dokumentation | – | [`30186455`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/301864557f340e6f9664e99751de261c7650ebda) | `docs/BUILD_283_IMM.md`, `docs/ATMOSPHAERE_MEDIEN.md` |
+
+Rot-/Grün-Proben: `tests/ui/e11_atmosphere_r283.test.js` (K1, K3) und vier neue Fälle „R4 …“/„R5 …“ in `tests/ui/e11_atmosphere_install.test.js` (K2). Die Audio-Attrappe aus T7 liegt jetzt gemeinsam in `tests/ui/atmosphere_rig.js`; eine neue Quelle setzt dort wie bei einem echten Medienelement die Position auf 0 (vorher behielt die Attrappe die alte Position, wodurch R3 in der Attrappe nicht sichtbar wurde). Jeder Commit wurde gepusht und der Remote-HEAD geprüft.
+
+### 12.2 K1 – Audio-Lebenszyklus (R1–R3, eine gemeinsame Ursache)
+
+**Gemeinsame Ursache:** Die Medienereignisse eines geladenen Titels hingen an der Steuerungsgeneration des Kanals statt am Titel selbst; die Handwahl umging den gemeinsamen Auswahlweg; der Chatwechsel entwertete nur hörbare Kanäle. Korrigiert wurde dieser Lebenszyklus, nicht jeder Befund einzeln mit Sonderwachen.
+
+| | R1 – Stumm + nächster Titel | R2 – Ereignisse nach Wiederaufnahme | R3 – Chatwechsel bei pausiertem Kanal |
+|---|---|---|---|
+| **Ursache** | `next()` rief `play()` direkt auf; Stumm/Aus/Dynamic Audio wurde erst nach dem Start geprüft, `syncChannel` hielt den verworfenen Start derselben Kategorie für gültig → zusätzliche Medienanfrage, dauerhaft „loading“, nach dem Entstummen keine Wiedergabe | `onended`/`onerror`/`onloadedmetadata` waren an die Generation des Starts gebunden; `stop(keep)` und `resume()` erhöhten sie ohne Neubindung → nach Entstummen oder Dynamic Audio aus wirkten Titelende und Ladefehler nicht | `update()` leerte beim Chatwechsel nur spielende, ladende und wartende Kanäle; ein stummer oder durch Dynamic Audio pausierter Kanal behielt Element, Titel und Position |
+| **Korrektur** | `next()` setzt nur die Handwahl und geht über `sync`; `play()` prüft Stumm/Aus/Dynamic Audio **vor** jeder Medienanfrage – geschlossen lädt nichts, die Auswahl (`want`) wartet; ein Stopp verwirft einen laufenden Start und hält Titel und Datei des tatsächlich pausierten Elements; nach dem Entstummen startet die gewählte Auswahl genau einmal; Leiste und Sperre zeigen die gewählte Auswahl | Lebensdauer des geladenen Titels von der Steuerungsgeneration getrennt: Ereignisse werden einmal je Element gebunden und wirken über dessen Medienbeleg (Titel, Datei, Startstelle, erledigt), solange es das aktive oder startende Element des Kanals ist – auch nach Wiederaufnahme; ein entleertes Element verliert den Beleg, späte Ereignisse wirken nicht. Die Marken gegen verspätete `play()`-Ergebnisse (GPT-IMM-03) bleiben | `forget()` je Kanal beim Chat- oder Kampagnenwechsel: hörbare Kanäle 1 s ausblenden und leeren, pausierte und ausstehende Elemente sofort leeren; Kategorie, Rückkehrmerker, Handwahl und Titelcursor verworfen; Lautstärke, Stumm, Aus und ausdrückliche Sperren bleiben |
+| **Rot am Ausgangsstand** | „R1 muted → next title → unmute“: Anfrage im stummen Zustand, danach „loading“ ohne Wiedergabe | „R2 after unmuting“ (kurzer Titel endet ohne Folgetitel; Ladefehler ohne Folgedatei) und „R2 after Dynamic Audio was on and off“ | „R3 a chat change while muted“ (alter Titel ab 42 s statt neuem Start) und „R3 a chat change while Dynamic Audio pauses“ (mit verspätetem `play()` des alten Chats) |
+| **Grün danach** | ja | ja | ja |
+| **Schutzfälle** | „R1 a start still loading when the channel is muted“ (schon am Ausgangsstand grün, als Schutz behalten) | neu: „K1 late events of an emptied element“ (Ende, Fehler, Metadaten nach Chatwechsel oder ersetztem Start wirken nicht); T7 (11 Tests) unverändert grün | T7 Chatwechsel und schnelle Wechsel; Smoke „chatChangeSeen“, „backToChat“ |
+| **Grenzen** | Bedienung von Hand (A8) offen | echte Titelenden und Ladefehler im Browser (A10) offen | – |
+
+Ergebnis der Rotproben am Ausgangsstand `b88e9476`: 5 von 6 R-Fällen rot, der sechste ist der genannte Schutzfall.
+
+### 12.3 K2 – Installationsschutz (R4, R5)
+
+**R4 – fremde Arbeitsdatei, Nachweisdatei, Benutzerpfad.**
+
+- *Ursache:* Die OGG-Arbeitsdatei hatte den festen Namen `<ziel>.ogg.avereth-part`. Bei einer schon vorhandenen Datei entstand richtig ein Konflikt, der Aufräumzweig löschte aber genau diese fremde Datei. Der Nachweis wurde über den festen Namen `avereth_media_install.json.tmp` ohne Exklusivität geschrieben. `USER_RE` ließ `.` zu, womit `data/` selbst als Benutzerordner galt.
+- *Korrektur:*
+  - Arbeitsdateien heißen `…<Zufallskennung>.avereth-tmp` und werden exklusiv (`wx`) angelegt.
+  - Entfernt werden nur die eigene Arbeitsdatei und eine selbst gesetzte, noch nicht verbuchte OGG.
+  - Die fertige OGG kommt per Hardlink an ihren Platz (Fallback: exklusive Kopie) und ersetzt nie eine inzwischen erschienene Datei; der Bericht nennt sie dann „inzwischen vorhanden“.
+  - ffmpeg schreibt mit `-y` nur in die eigene Arbeitsdatei.
+  - Der Nachweis wird über eine exklusive Arbeitsdatei geschrieben und umbenannt; ein Nachweis, der keine gewöhnliche Datei ist oder eine Verknüpfung ist, wird verweigert.
+  - Beim Ersetzen wird das Ziel unmittelbar vorher erneut geprüft (gewöhnliche Datei, gleicher Hash).
+  - Als Benutzer gilt nur ein echter Ordner direkt unter `data/` (realer Pfad, gleicher Name); `.`, `..` und verknüpfte Benutzerordner werden verweigert.
+- *Rot am Ausgangsstand:*
+  - „R4 a file that only looks like the installer's temporary file“: fremde `.avereth-part` gelöscht.
+  - „R4 user names "." and ".."“: `.` angenommen.
+  - „R4 a conversion that fails, or whose target appears meanwhile“ war ebenfalls rot, dort aber teils wegen des alten festen Arbeitsdateinamens, den der Test nicht mehr erwartet. Er zählt deshalb vor allem als Schutzfall für eine fehlgeschlagene und eine überholte Konvertierung: nur die eigene Arbeitsdatei geht, fremde und Quelldateien bleiben.
+- *Grün danach:* ja.
+- *Schutzfälle:* T11 (9 Tests, einschließlich echter ffmpeg-Konvertierung, unbestätigter eigener Teilkopie, Entfernen nur mit Nachweis) unverändert grün; Quellmedien unverändert.
+- *Grenzen:*
+  - Nicht unter Windows ausgeführt. NTFS kennt Hardlinks; auf FAT/exFAT greift die exklusive Kopie.
+  - Bricht der Prozess zwischen Setzen und Verbuchen einer OGG ab (Absturz, Stromausfall), bleibt sie unverbucht liegen. Spätere Läufe rühren sie nicht an, `-Entfernen` löscht sie nicht.
+  - Eine bei einem solchen Abbruch zurückgebliebene eigene `.avereth-tmp`-Datei bleibt liegen, weil spätere Läufe nur ihre eigenen Arbeitsdateien entfernen.
+
+**R5 – Rückgabewert.**
+
+- *Ursache:* Der Rückgabewert hing nur an Abbruchfehlern; fehlende Pflichtdateien nach `--execute` und `size_differs` bei `--check-only` ergaben 0.
+- *Korrektur:*
+  - `requiredProblems` bewertet die Pflichtdateien (ohne OGG): fehlend ohne geplante Kopie, abweichende Größe, keine gewöhnliche Datei, abweichend und nicht ersetzt → **1**.
+  - `--check-only` meldet zusätzlich eine veränderte eigene Pflichtdatei.
+  - **2** bleibt Abbruch (Pfad, Benutzer, ffmpeg).
+  - Ein korrektes Ziel ohne Quelldatei zählt als vollständig.
+  - Die Vorschau bewertet ihren Plan und schreibt weiterhin nichts.
+  - Eine nicht erstellte OGG-Kopie steht im Bericht („OGG (optional) nicht erstellt“), ändert den Rückgabewert aber nicht.
+  - Bei 1 enthält der Bericht die Zeile „UNVOLLSTÄNDIG: …“ mit den betroffenen Dateien.
+- *Rot am Ausgangsstand:* „R5 exit codes“: Vorschau und Installation lieferten 0 bei fehlender Pflichtdatei (den Fall `--check-only` mit falscher Größe hatte der GPT-Review belegt; der Test prüft ihn mit).
+- *Grün danach:* ja.
+- *Grenzen:* `Install-AverethMedia.ps1` gibt den Rückgabewert von Node laut Code mit `exit $LASTEXITCODE` weiter. Das ist nur statisch geprüft, nicht ausgeführt.
+
+### 12.4 K3 – Gasthaus über den Wirt (Befund §8.1, Nutzerentscheidung ENT-399)
+
+- *Ursache:* §8.1. `placeTrade` erkennt die Tätigkeit „innkeeper“ wegen der Wortgrenze `\binn\b` nicht als Gasthaus.
+- *Vorgabe des Auftrags:* rein kosmetisch. Mechanische Gewerbeerkennung, Händlersuche und gemeinsame Content-Wortlisten bleiben unverändert.
+- *Korrektur:* `innkeeperHere(s, at)` im UI-Leser `src/ui/model/atmosphere.js`. Eine lebende Person mit der Tätigkeit `innkeeper`, `innkeep`, `tavernkeeper` oder `tavernkeep` (ganzes Wort, aktueller Tätigkeitsfakt oder erster Deskriptor) muss an genau diesem Ort sein, also in der Szene dort anwesend oder dort geführt. Dann wird ein sonst unmarkierter Innenraum zur Taverne:
+  - Bildpool `inn`;
+  - Tavernenmusik;
+  - Innenraumklang;
+  - ein Gästezimmer darin hört Tavernenmusik.
+
+  Eine bestätigte andere Funktion geht vor: Gildenhalle, Gästezimmer, Bücherladen, anderes Gewerbe, Tempel, Bibliothek, Hütte. Die Wortliste steht im Medienkatalog (`innkeeper_words`), nicht im Content.
+- *Rot am Ausgangsstand:* Positivfall „K3 an individually named inn with a confirmed innkeeper“ (User21: „The Copper Kettle“ bei Nachricht 73 und bei Nachricht 111 einen Tag später, „Room 3“ mit Tavernenmusik).
+- *Grün danach:* ja. Derselbe Test bestätigt, dass `placeTrade` unverändert kein Gewerbe liefert.
+- *Schutzfälle* („K3 no inn without a confirmed innkeeper at that very place“), vorher und nachher grün:
+  - Wirt an einem anderen Ort;
+  - toter Wirt;
+  - ähnliche Wörter;
+  - Schmiede, Tempel- und Hüttenname;
+  - Straße.
+- *Begründet angepasste Erwartungen:* „The Copper Kettle“ in `e5_background.test.js` (`inn, interior, avereth_default`, zusätzlich Meg's Supply als Innenraum-Schutzfall), T4 (Rotation jetzt im Pool `inn`) und T5 (`inn`/`interior`). Das waren die bisher dokumentierten Folgen des Befunds.
+- *Grenzen:*
+  - Ein Gasthaus ohne Gasthauswort im Namen und ohne belegten Wirt bleibt Innenraum.
+  - „barkeep“, „host“ und Ähnliches zählen nicht.
+  - Begleitet eine Wirtin die Gruppe und ist sie in der Szene an einem anderen, sonst unmarkierten Innenraum anwesend, wird auch dieser kosmetisch zur Taverne. Das ist selten und ohne Spielwirkung.
+
+### 12.5 Ausgeführte Prüfungen
+
+| Prüfung | Ergebnis |
+|---|---|
+| Rotproben am Ausgangsstand (alte Module `b88e9476` mit den neuen Tests) | rot: R1, R2 (2), R3 (2), R4 (fremde Arbeitsdatei, Benutzer `.`; Konvertierungsfall s. o.), R5, K3-Positivfall; grün als Schutz: R1 laufender Start, K3-Negativfälle |
+| `npm run test:quick -- e11_atmosphere e5_background` (Audio-Kern T7, Auswahl, Hintergrund, Leiste, Katalog, Installer T11 + R4/R5, Performance, Reinheit, R283-Fälle, E5) | **73/73** |
+| `tests/ui/projection` und T8 `e11_atmosphere_purity` (Lesegrenze) | **13/13** |
+| isolierter Medien-Smoke `node tools/st_live/isolated.mjs --mode atmosphere` am Produktstand `e2f1db16` (SillyTavern 1.19.1, Chromium 158, Mockprovider) | **OK 50/50**, 0 Seitenfehler, 0 fehlschlagende Medienanfragen, kein Provideraufruf; Dynamic Audio: Pause nach 318 ms, Wiederaufnahme nach 308 ms; Autoplay vor dem Klick in Headless-Chromium `playing` ([Belege `r283_*`](abnahme_283/README.md)) |
+
+**Nicht ausgeführt:**
+- `npm test`, `test:ui` als Ganzes, `replay:check`, `replay:modern`, `test:release`;
+- natürliche Provider-Runs;
+- der PowerShell-Einstieg;
+- echte Medienwiedergabe mit dem Medienpaket;
+- Windows.
+
+**Unverändertheit:** `git diff 9fce9429 e2f1db16` berührt im Produkt nur `src/ui/view/audio_engine.js`, `src/ui/model/atmosphere.js`, `src/ui/model/media_catalog.js` und `tools/media/install_media.mjs`. In `src` außerhalb von `src/ui`, `content`, `lorebook`, `schemas`, `presets`, `regex`, `index.js`, `style.css` und `manifest.json` sind es 0 Zeilen. Die Mechanik- und Hostgrenze ist damit unverändert, ein Replay-Lauf war nach 01 und GPT-Review §5 nicht nötig. Vertragsrevision weiter `4.3.0-c.6.6.282`.
+
+### 12.6 Eigenreview des Restpatches (gezielt)
+
+- **Gemeinsame Ursache statt Einzelwachen:** ein Medienbeleg je Element, ein Auswahlweg für Automatik, Handwahl und Wiederaufnahme, ein Chatwechselpfad für alle Kanalzustände. Es gibt keine Sonderbedingung je Befund. Die Generationsmarken gegen verspätete `play()`-Ergebnisse bleiben unverändert wirksam (T7, R3-Dynamic-Audio-Fall).
+- **Nebenwirkungen:** T7 (11 Fälle) und der Host-Smoke mit Kampf und Rückkehr, Dynamic Audio, schnellen Wechseln, Aus/Ein, Chatwechsel und fehlender Datei blieben grün. Die Leiste zeigt bei Stumm die gewählte Auswahl statt des pausierten Titels; so ist es gewollt (§8.3 des Fachplans: Auswahl darf sich ändern).
+- **Installer:** nur eigene Arbeitsdateien, exklusives Anlegen, kein Ersetzen inzwischen erschienener Ziele, Vorschau schreibt nichts, Rückgabewerte nach Pflichtdateien.
+- **K3-Grenze:** nur `src/ui` liest. `placeTrade`, Händlersuche und Content bleiben unverändert; Projektion und T8 sind grün.
+- **Gefunden und behoben:** Die Testattrappe behielt bei neuer Quelle die alte Position. Sie wurde realistisch gemacht (§12.1); dadurch wurde R3 erst in der Attrappe sichtbar. Sonst ergab das Eigenreview keine weiteren Befunde.
+
+### 12.7 Schwerpunkte für den GPT-Gegenreview und verbleibende Grenzen
+
+- **Schwerpunkte:**
+  - `audio_engine.js`: Medienbeleg je Element, `play`/`stop`/`resume`/`forget`/`failMedia`;
+  - `install_media.mjs`: `createWork`, `placeNew`, `writeRecord`, `requiredProblems`, `targetOf`;
+  - `atmosphere.js`: `innkeeperHere`, Vorrang in `placeClass`.
+- **Verbleibend offen:**
+  - A1–A12 mit echten Medien und echter Autoplay-Sperre;
+  - PowerShell-Einstieg und Windows;
+  - Medieninhalte;
+  - die Grenzen in §8 (2–8) und oben je Befund.
+- **Keine persönliche Spielfreigabe.**

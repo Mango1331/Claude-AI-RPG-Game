@@ -75,3 +75,10 @@ Das ist ein harter Soloausgang, aber kein belegter Rechen-, Besitz- oder Savefeh
 ## 6. Nächster Schritt
 
 Unabhängiger Claude-/Codex-Gegenreview der Originale, dieses Reviews, des Feedbacks und der Messdaten. Besonders R1 mit dem tatsächlichen D1a-Zielpfad und den Anzeigeverbrauchern bestätigen. Danach gemeinsam über eine gezielte Pflichtkorrektur und den Umfang einer Performance-Nachprüfung entscheiden. Medienmischung, Chattransparenz und frühere Brettgenerierung getrennt von R1 behandeln. Keine Produktänderung und kein neues Providerbudget durch diesen Upload.
+
+
+## 7. Nachtrag nach Claude-Gegenreview · 02.12.2026
+
+[Gegenreview und unabhängiger GPT-Abgleich](CODEX_GEGENREVIEW.md#gpt-abgleich) abgeschlossen. R1 umfasst auch falsche Fertigbehauptungen im Erzählgedächtnis, fehlende Erzählerkorrektur und eine READY-Meldung beim formalen Übergang ohne Story-`quest.ready`. Die sichere Abgabesperre bleibt richtig.
+
+Performancepräzisierung: Die ursprünglichen **57,7 s** einschließlich Extraktion sind für den Maßstab „bis zur nächsten möglichen Eingabe“ richtig; die Oberfläche sperrt das Senden während des Weltabgleichs. Zeitstempelgegenrechnung ungefähr 58,0 s, 7/19 über 60 s. 33,9 s betreffen nur die fertige Erzählung. Die zweite Startbrettanfrage war durch den bestehenden validierten Ersatz vermeidbar; frühere Bewertung entsprechend zurückgenommen. [Aktualisierte Messauswertung](PERFORMANCE.md). Jetzt gemeinsame Entscheidung über den begrenzten R1-Patch und die empfohlene P3-Abkürzung; Performance gezielt anhand vorhandener F-Forschung nachprüfen. Kein Implementierungsauftrag durch die Reviews.

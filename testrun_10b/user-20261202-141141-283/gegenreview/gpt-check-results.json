@@ -1,0 +1,79 @@
+{
+  "actualNarratorRequests": [
+    {
+      "m": 18,
+      "formalOpen": true,
+      "outcomeAchieved": true,
+      "reachDone": false,
+      "storedReachDone": true
+    },
+    {
+      "m": 20,
+      "formalOpen": true,
+      "outcomeAchieved": true,
+      "reachDone": false,
+      "storedReachDone": true
+    }
+  ],
+  "formalArrivalWithoutStoryReady": {
+    "before": false,
+    "after": true,
+    "objectiveEvents": 1,
+    "storyReadyEvents": 0,
+    "readyPanelLines": []
+  },
+  "recordedBoard": {
+    "calls": [
+      {
+        "ms": 58392,
+        "completion": 1065
+      },
+      {
+        "ms": 54391,
+        "completion": 1051
+      }
+    ],
+    "ms": 112783
+  },
+  "narratorTimes": [
+    {
+      "m": 12,
+      "ms": 72568
+    },
+    {
+      "m": 20,
+      "ms": 28637
+    }
+  ],
+  "inputStatus": {
+    "idle": {
+      "text": "Bereit",
+      "blocked": false,
+      "retry": false
+    },
+    "extracting": {
+      "text": "Weltabgleich läuft; Text bleibt als Entwurf erhalten",
+      "blocked": true,
+      "retry": false
+    },
+    "pending": {
+      "text": "Weltabgleich offen – Abschluss prüfen / fortsetzen",
+      "blocked": true,
+      "retry": true
+    },
+    "saving": {
+      "text": "Speichern läuft; Text bleibt als Entwurf erhalten",
+      "blocked": true,
+      "retry": false
+    }
+  },
+  "replyReadinessEstimate": {
+    "method": "send_date to gen_finished plus extraction.ms; excludes unmeasured persistence/UI release overhead",
+    "mean": 58.011842105263156,
+    "median": 49.4,
+    "max": 197.47400000000002,
+    "over60": 7,
+    "extractorShare": 0.41534713874208984,
+    "over60OnlyAfterExtractor": 6
+  }
+}

@@ -23,3 +23,14 @@ Die Assertions bestätigen die beobachteten Abweichungen. Exitcode 0 ist eine Re
 a570f7cf0aca6d46fef4a1beb62f9600ebd8c4724bb3c59e2615febb744b7dce  probes.mjs
 4ac5fccc23e133790d251dd84af28b5684800d3f9109a0c7d50720bac1dd6257  probe-results.json
 ```
+
+
+## Unabhängige GPT-Nachprüfung
+
+Claudes obige Probe selbst ausgeführt: veröffentlichte und neu erzeugte Ergebnisdatei bytegleich. Zusätzliche Probe auf demselben festen Produkt:
+
+```sh
+node gpt-check.mjs <avereth-engine> <Runordner> calls.json > gpt-check-results.json
+```
+
+[Quelle](gpt-check.mjs), [Ergebnis](gpt-check-results.json). Prüft die tatsächlichen Narratorrequests M18/M20 (offene formale Zeile plus falsches `Outcome achieved`; `REACH …: done` nur gespeichert) und M22 ohne `quest.ready` (formale Erfüllung ohne READY-Systemzeile). Liest die Brettzeiten aus dem tatsächlichen Feld `board.llm`. Prüft zusätzlich den sperrenden Status während Extraktion/Speichern und rekonstruiert die Zeit bis zum Extraktionsende (Mittel 58,01 s, 7/19 über 60 s; Freigabe-/Speicherrest nicht separat gemessen). Alle Assertions grün; Prüfung des aktuellen Stands, keine Fixabnahme. [Bewertung §7](../CODEX_GEGENREVIEW.md#gpt-abgleich).

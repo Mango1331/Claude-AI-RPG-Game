@@ -15,3 +15,5 @@ Originale: [Chat](originals/chat.jsonl), [Events](originals/events.json), [spont
 
 
 **GPT-Gegenreview der Implementierung abgeschlossen:** [Teilabnahme zu `63c3aaf9`](KORREKTUR_R1_S14.md#gpt-gegenreview). S14 und der User23-Originalfall bestätigt, 38 gezielte Tests grün. Ein belegter P2-Rest derselben R1-Ursache: nach erneutem Offen erscheint früherer formaler Fortschritt noch als aktuell `done` im Narratorgedächtnis. Kein Gesamt-GO und keine neue Installationsreferenz. [Eigene Belege](korrektur_gpt/README.md).
+
+**R1-Rest korrigiert:** [Restkorrektur](KORREKTUR_R1_S14.md#r1-rest), Produkt `606540fb`. Notizen eines Vertrags v2 folgen im Erzählgedächtnis und in `#quests` dem aktuellen Zielstand. GPTs Restprobe Exit 0. Begrenzte GPT-Bestätigung ausstehend.

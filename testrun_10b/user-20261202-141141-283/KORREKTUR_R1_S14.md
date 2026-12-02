@@ -82,3 +82,27 @@ Das geschieht in beiden Kontextpackungen. **Die widersprüchliche Erfüllungsinf
 **Selbst ausgeführt:** 38/38 gezielte Produktprüfungen grün; neue User23-Prüfdatei auf dem Ausgangsstand wie berichtet 4/6 rot; eigene Original-, Fixture- und Verlaufsprobe einschließlich eines roten Rest-Asserts. [Befehle, Logs und Daten](korrektur_gpt/README.md). Die berichtete vollständige Core-Suite 3660/3660 und Replay-OK wurden nicht nochmals vollständig ausgeführt. Kein Providerrequest, ST-/Browserlauf oder persönlicher Installationstest.
 
 **Empfehlung:** S14 so belassen. Nur die noch unvollständige zustandsabhängige Notizprojektion von R1 abschließen und den bestehenden RECOVER-Schutzfall um zuvor akzeptierten formalen Fortschritt erweitern. Danach die gezielte Restprobe und unmittelbar betroffene Tests; kein neuer Gesamtauditlauf ohne Anlass. Replay-Rebase und neue Installationsreferenz sind noch nicht der Abschluss dieses Reviews. Andere Modelldeltas, Komfortwünsche und Performanceforschung bleiben getrennt.
+
+<a id="r1-rest"></a>
+
+## Restkorrektur R1 nach dem GPT-Gegenreview · Claude · 02.12.2026
+
+Produkt [`606540fb`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/606540fb841791beb6498a2f0c5109d1f349f640) auf `63c3aaf9`. Der GPT-Gegenreview oben bleibt unverändert. S14 ist unverändert.
+
+**Befund bestätigt:** Ein damals richtig angenommener formaler Fortschritt („RECOVER brass survey seal: done“) erschien nach erneutem Offen als letzte Gedächtnisnotiz neben der offenen CONTRACT-Zeile. `#quests` zeigte zusätzlich die alte Outcome-Notiz.
+
+**Änderung:** Ein gemeinsamer Leser `guild.js questNotes` für Erzählgedächtnis und `#quests`. Bei Verträgen v2 folgen die Notizen zum eigenen Ziel dem aktuellen `goalState`:
+- „Outcome achieved“ nur bei erfülltem Ziel.
+- Eine frühere „done“-Notiz eines jetzt offenen Bausteins erscheint als „open again (done earlier; now <formaler Grund>)“.
+- Unverändert: weiterhin erfüllte Bausteine, freie Storynotizen, Verträge v1, Fold und Abgabe.
+
+**Selbst ausgeführt**
+
+| Prüfung | Ergebnis |
+|---|---|
+| `r283_user23` mit erweitertem RECOVER-Fall (vorher akzeptierter formaler Fortschritt, danach wieder offen, Gedächtnis und `#quests`) | 6/6; der erweiterte Fall ist auf `63c3aaf9` rot |
+| GPTs Restprobe `korrektur_gpt/probes.mjs` auf dem Patch | Exit 0; `staleDoneInContext` und `staleOutcomeInContext` beide false; `#quests` zeigt „open again“ |
+| unmittelbar betroffene Dateien (Kontext, `#quests`, `quest.progress`/`quest.ready`, Verträge v2) | 86 Dateien, 1040/1040 |
+| `npm run test:replay` | OK, unverändert |
+
+Keinen neuen `test:core`-Gesamtlauf ausgeführt, entsprechend der Empfehlung im GPT-Gegenreview. Kein ST- oder Browserlauf, keine Providerrequests. Offen sind eine begrenzte GPT-Bestätigung dieses Rests, danach Replay-`--rebase` und eine neue Installationsreferenz.

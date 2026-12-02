@@ -8732,7 +8732,7 @@
     "durch": "Nutzer (Forschung D, 30.11.2026)",
     "hinweis": "N1/N2/N4/N13: Zielbausteine und neue Familien gestaffelt; kein Implementierungsauftrag"
    },
-   "besitzstand": ".281 (Fachplan D Stufe D1a, Etappe 12 87016676): variabler Boardplatz (Profil count_hunt_clear_v: 3 Jagden + 1 Räumung + 1 variabel bzw. 4 + 1) mit Ersatzjagd aus derselben Antwort; Vertrag v2 am bestehenden Vertragsobjekt (contract_terms.js) mit den Zielbausteinen REACH und RECOVER und Adaptern DEFEAT/CLEAR (objectives.js); Orts- und Objektanker; Einrastprüfer in Eventreihenfolge, nie hinter einem Halt; Abgabe als Bericht; Teilstufe T1; Lohnorientierung R-A als kalibrierbare Inhaltswerte; board-5.6. User23 R1 (63c3aaf9, Implementiererprüfung und GPT-Teilabnahme; R1-Notizprojektion nach erneutem Offen noch unvollständig): READY eines Vertrags v2 aus goalState für Systemzeile (Siegel READY, auch ohne Story-Meldung, erneut nach OPEN AGAIN), Erzählgedächtnis (Outcome achieved nur bei erfülltem Ziel) und Erzählerkorrektur; Story-Fertigmeldung/„done“ zu offenem Baustein abgewiesen.",
+   "besitzstand": ".281 (Fachplan D Stufe D1a, Etappe 12 87016676): variabler Boardplatz (Profil count_hunt_clear_v: 3 Jagden + 1 Räumung + 1 variabel bzw. 4 + 1) mit Ersatzjagd aus derselben Antwort; Vertrag v2 am bestehenden Vertragsobjekt (contract_terms.js) mit den Zielbausteinen REACH und RECOVER und Adaptern DEFEAT/CLEAR (objectives.js); Orts- und Objektanker; Einrastprüfer in Eventreihenfolge, nie hinter einem Halt; Abgabe als Bericht; Teilstufe T1; Lohnorientierung R-A als kalibrierbare Inhaltswerte; board-5.6. User23 R1 (63c3aaf9, Implementiererprüfung und GPT-Teilabnahme; R1-Notizprojektion nach erneutem Offen noch unvollständig): READY eines Vertrags v2 aus goalState für Systemzeile (Siegel READY, auch ohne Story-Meldung, erneut nach OPEN AGAIN), Erzählgedächtnis (Outcome achieved nur bei erfülltem Ziel) und Erzählerkorrektur; Story-Fertigmeldung/„done“ zu offenem Baustein abgewiesen. R1-Rest (606540fb, nach GPT-Gegenreview): guild.js questNotes – Erzählgedächtnis und #quests zeigen bei v2 „Outcome achieved“ nur bei erfülltem Ziel und eine frühere „done“-Notiz eines wieder offenen Bausteins als „open again (done earlier; …)“.",
    "rest": "Phase 1 FIND (Suche, D1b); Phase 2 BRING/HANDOVER/DEFEAT_ONE (Rettung, Eskorte, Lieferung, Einzelziel), Folgeaufträge und Tatenbuch; Phase 3 GUARD/LEARN und gewaltfreie Lösungen; weitere Belohnungen mit E (N11). User23 R1: formale Fortschrittsnotizen nach erneutem Offen konsistent darstellen; keine aktuell falsche Fertigmeldung im Narratorgedächtnis.",
    "bedingung": "D1b–D3 nach natürlicher Bewährung von D1a (Auftrag .281 §2); keine Balancefreigabe.",
    "leitplanke": "Situation statt Skript, 1–3 gebundene Zielbedingungen; tatsächlicher Weltbeleg und freie Methoden, keine Privatquests, keine Beweistrophäen, keine zusätzlichen Pflichtschritte/Modellaufrufe. Rang folgt Schwierigkeit, nicht starr Familie. Keine feste Nichtkampf-XP-Quote, kein automatischer Mehrlohn je technischem Zielbaustein; Konditionen vor Annahme, nicht nachträglich willkürlich ändern. Keine D+-Freigabe.",
@@ -8865,6 +8865,10 @@
     [
      "User23: unabhängiger GPT-Gegenreview der Korrekturen 63c3aaf9",
      "testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md#gpt-gegenreview"
+    ],
+    [
+     "User23: R1-Restkorrektur",
+     "testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md#r1-rest"
     ]
    ],
    "quellen_d": "Q6, K07, 141#29–43, C261 §9",

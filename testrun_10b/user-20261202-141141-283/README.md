@@ -10,3 +10,5 @@ Originale: [Chat](originals/chat.jsonl), [Events](originals/events.json), [spont
 
 
 **Abgleich abgeschlossen:** [GPT-Prüfung der Claude-Gegenreview, §7](CODEX_GEGENREVIEW.md#gpt-abgleich). Claudes Proben selbst identisch reproduziert; zusätzlicher Test bestätigt die fehlende READY-Zeile bei formaler Erfüllung ohne Story-Meldung. Aktualisierte Fassung d4bf3b07 berücksichtigt: ungefähr 58 s bis zur nächsten möglichen Eingabe einschließlich sperrender Extraktion. Performance- und Feedbackdatei präzisiert; Prompt-/Speicherbeleg und Providerhypothese eingegrenzt. Empfehlung: R1 und optional vorhandener Startbrett-Ersatz vor Reparatur; gemeinsame Patchentscheidung weiterhin offen.
+
+**Korrektur umgesetzt:** [R1 (konsistentes READY) und S14 (Startbrett ohne vermeidbare Reparatur)](KORREKTUR_R1_S14.md), Produkt `63c3aaf9`; Reviews und Originale unverändert. Begrenzter GPT-Gegenreview ausstehend.

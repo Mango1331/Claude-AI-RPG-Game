@@ -8732,7 +8732,7 @@
     "durch": "Nutzer (Forschung D, 30.11.2026)",
     "hinweis": "N1/N2/N4/N13: Zielbausteine und neue Familien gestaffelt; kein Implementierungsauftrag"
    },
-   "besitzstand": ".281 (Fachplan D Stufe D1a, Etappe 12 87016676): variabler Boardplatz (Profil count_hunt_clear_v: 3 Jagden + 1 Räumung + 1 variabel bzw. 4 + 1) mit Ersatzjagd aus derselben Antwort; Vertrag v2 am bestehenden Vertragsobjekt (contract_terms.js) mit den Zielbausteinen REACH und RECOVER und Adaptern DEFEAT/CLEAR (objectives.js); Orts- und Objektanker; Einrastprüfer in Eventreihenfolge, nie hinter einem Halt; Abgabe als Bericht; Teilstufe T1; Lohnorientierung R-A als kalibrierbare Inhaltswerte; board-5.6.",
+   "besitzstand": ".281 (Fachplan D Stufe D1a, Etappe 12 87016676): variabler Boardplatz (Profil count_hunt_clear_v: 3 Jagden + 1 Räumung + 1 variabel bzw. 4 + 1) mit Ersatzjagd aus derselben Antwort; Vertrag v2 am bestehenden Vertragsobjekt (contract_terms.js) mit den Zielbausteinen REACH und RECOVER und Adaptern DEFEAT/CLEAR (objectives.js); Orts- und Objektanker; Einrastprüfer in Eventreihenfolge, nie hinter einem Halt; Abgabe als Bericht; Teilstufe T1; Lohnorientierung R-A als kalibrierbare Inhaltswerte; board-5.6. User23 R1 (63c3aaf9, technisch geprüft, GPT-Gegenreview ausstehend): READY eines Vertrags v2 aus goalState für Systemzeile (Siegel READY, auch ohne Story-Meldung, erneut nach OPEN AGAIN), Erzählgedächtnis (Outcome achieved nur bei erfülltem Ziel) und Erzählerkorrektur; Story-Fertigmeldung/„done“ zu offenem Baustein abgewiesen.",
    "rest": "Phase 1 FIND (Suche, D1b); Phase 2 BRING/HANDOVER/DEFEAT_ONE (Rettung, Eskorte, Lieferung, Einzelziel), Folgeaufträge und Tatenbuch; Phase 3 GUARD/LEARN und gewaltfreie Lösungen; weitere Belohnungen mit E (N11).",
    "bedingung": "D1b–D3 nach natürlicher Bewährung von D1a (Auftrag .281 §2); keine Balancefreigabe.",
    "leitplanke": "Situation statt Skript, 1–3 gebundene Zielbedingungen; tatsächlicher Weltbeleg und freie Methoden, keine Privatquests, keine Beweistrophäen, keine zusätzlichen Pflichtschritte/Modellaufrufe. Rang folgt Schwierigkeit, nicht starr Familie. Keine feste Nichtkampf-XP-Quote, kein automatischer Mehrlohn je technischem Zielbaustein; Konditionen vor Annahme, nicht nachträglich willkürlich ändern. Keine D+-Freigabe.",
@@ -8857,6 +8857,10 @@
     [
      "User23: Claude-Gegenreview",
      "testrun_10b/user-20261202-141141-283/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "User23: Korrektur R1/S14",
+     "testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md"
     ]
    ],
    "quellen_d": "Q6, K07, 141#29–43, C261 §9",
@@ -9174,7 +9178,7 @@
     "durch": "Nutzer (Forschung D, 30.11.2026)",
     "hinweis": "N1-B: ein variabler Platz als Einführungsregel; kein Implementierungsauftrag"
    },
-   "besitzstand": "Boardvalidierung und Qualitätsfilter, Tagesboard mit Folgetag (.208), 4 Jagden + 1 Dungeonräumung; .281 (Fachplan D Stufe D1a, Etappe 12 87016676): variabler Platz statt einer Jagd (3 Jagden + 1 Räumung + 1 variabel bzw. 4 + 1), Einstiegsjagd bleibt unter den Jagden, Ersatzjagd aus derselben Antwort, sonst vier gültige Angebote, ohne zusätzlichen Aufruf; Schalter boardVariable (Standard an) nur für neue Bretter. .282 (K3 addd9f5e, Gegenreview; S14/GPT-282-04, board-5.7): das erste Brett einer neuen Kampagne trägt tatsächlich eine Einstiegsjagd; fehlt sie in Antwort und Ersatzjagd, setzt die Engine ohne weiteren Aufruf unter allen Brettprüfungen eine ein (nie am Ort der Ersatzjagd im variablen Platz); ohne geeigneten Ort Notiz „S14 limit“; spätere Bretter unverändert.",
+   "besitzstand": "Boardvalidierung und Qualitätsfilter, Tagesboard mit Folgetag (.208), 4 Jagden + 1 Dungeonräumung; .281 (Fachplan D Stufe D1a, Etappe 12 87016676): variabler Platz statt einer Jagd (3 Jagden + 1 Räumung + 1 variabel bzw. 4 + 1), Einstiegsjagd bleibt unter den Jagden, Ersatzjagd aus derselben Antwort, sonst vier gültige Angebote, ohne zusätzlichen Aufruf; Schalter boardVariable (Standard an) nur für neue Bretter. .282 (K3 addd9f5e, Gegenreview; S14/GPT-282-04, board-5.7): das erste Brett einer neuen Kampagne trägt tatsächlich eine Einstiegsjagd; fehlt sie in Antwort und Ersatzjagd, setzt die Engine ohne weiteren Aufruf unter allen Brettprüfungen eine ein (nie am Ort der Ersatzjagd im variablen Platz); ohne geeigneten Ort Notiz „S14 limit“; spätere Bretter unverändert. User23 S14 (63c3aaf9, ENT-377): erste Startbrettantwort, die allein an der Einstiegsanforderung scheitert, nimmt die Engine-Einstiegsjagd ohne Reparaturaufruf, wenn das Brett unter allen Prüfungen gültig wird; andere Ablehnungen und spätere Bretter unverändert.",
    "rest": "Tageswechsel und Folgetag; Startbrettlänge in der natürlichen Abnahme beobachten.",
    "bedingung": "Phase 1 mit QUEST-01; keine dauerhafte Quote.",
    "leitplanke": "Tagesboard-Stabilität, bestehende Erfüllbarkeits-/Qualitätsfilter und Ranggrenzen erhalten.",
@@ -9239,6 +9243,10 @@
     [
      "User23: Claude-Gegenreview",
      "testrun_10b/user-20261202-141141-283/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "User23: Korrektur R1/S14",
+     "testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md"
     ]
    ],
    "quellen_d": "K08, U07 Z25–29",
@@ -9366,7 +9374,7 @@
     "durch": "Nutzer",
     "hinweis": ""
    },
-   "besitzstand": "Patch 8.x, .157, .208",
+   "besitzstand": "Patch 8.x, .157, .208 User23 R1 (63c3aaf9): READY-Anzeige v2 folgt dem formalen Siegel; Story-quest.ready allein zeigt bei v2 nichts mehr.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -9465,6 +9473,10 @@
     [
      "User23: Claude-Gegenreview",
      "testrun_10b/user-20261202-141141-283/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "User23: Korrektur R1/S14",
+     "testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md"
     ]
    ],
    "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg). Fachplan F F0: quest.created überschreibt vorhandene ID im Reducer; Anlage vor Buchung absichern, tatsächliche widersprüchliche Doppelanlage abweisen; legitime Wiederverwendung und Idempotenz schützen. Kein Statuswechsel. Dungeon B4/B6/R1/R2: stabile gewöhnliche Clear-Aufträge, dauerhafter Credit statt gekürztem clears-Log, konsistentes READY, Veröffentlichung/Wissen und Statusübergänge in D1a; B6 bei Umsetzung unmittelbar mit Gutschrift-Schutz. Kein Statuswechsel durch Dokumentation. U1/U2: echte Lohnübergabe und bereits mechanisch gebuchte Gilden-/Handelszahlung trennen. Keine zweite Auszahlung. .281 (Etappen 1, 3 und 12): Räumungsaufträge über Resets aktiv, Gutschrift aus Events (ENT-344/350); ein Weg mit Grund für verschwindende Angebote (listingsGone); doppelte Vertragsanlage diagnostiziert statt still überschrieben (F0); Brettwissen erst mit Lesen (R1), Statusübergänge im Reducer (R2), Auftragsobjekte überstehen den Reset (R5), Laufzeitleser und stabiler Vertragsschlüssel (V3). GPT-Gegenreview 1 E1-01 (destruktive Wiederanlage im Reducer) offen. S14-B (ENT-377) gilt für das Startbrett; vorhandene Brettvalidierung und Ersatzjagd schützen. GPT-282-04/ENT-384: tatsächlicher gültiger Ersatz für erstes Brett; kein Umgehen von Habitat-/Konflikt-/Wissensregeln. User23 .283: R1 bestätigt – quest.ready-Erinnerung an Gartenparzellen erzeugt eine falsche Systemzeile READY, während D1a-REACH am anderen Ankerort offen bleibt. Aufträge-Tab und Abgabesperre lesen den korrekten Stand; am richtigen Ort M22 schon vor zusätzlichem Anschauen erfüllt. Empfehlung: bestehende formale Erfüllungsinformation konsistent anzeigen, keine neue Untersuchungspflicht. Unabhängiger Gegenreview/Patchentscheidung offen; User23 Claude-Gegenreview: READY-Systemzeile und Erzählgedächtnis aus der formalen Prüfung (wie Siegel und Aufträge-Tab) empfohlen; kein Untersuchungszwang"

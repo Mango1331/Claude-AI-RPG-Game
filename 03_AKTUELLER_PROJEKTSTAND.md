@@ -1,6 +1,6 @@
 # Avereth Engine – aktueller Projektstand
 
-**02.12.2026 · Engine .283 auf `8e94fc35`, Erzählervertrag .282. IMM und OR282 einschließlich C01-Unterkunft technisch unabhängig geprüft. Kein offener Pflichtfix aus diesen Gegenreviews. User23 ist inzwischen auf .283 archiviert, von GPT ausgewertet und von Claude gegengeprüft: ein bestätigter READY-Fehler (Anzeige und Erzählgedächtnis), Patchentscheidung offen.**
+**02.12.2026 · Engine .283 auf `8e94fc35`, Erzählervertrag .282. IMM und OR282 einschließlich C01-Unterkunft technisch unabhängig geprüft. Kein offener Pflichtfix aus diesen Gegenreviews. User23 ist auf .283 archiviert, von GPT ausgewertet und von Claude gegengeprüft. Die beauftragten Korrekturen R1 (konsistentes READY) und S14 (Startbrett ohne vermeidbare Reparatur) sind auf dem Entwicklungsbranch in `63c3aaf9` umgesetzt; ein begrenzter GPT-Gegenreview steht aus.**
 
 [Neuinstallation und alle wesentlichen Änderungen seit User22](recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md) · [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](02_DESIGN_KANON.md) · [Register](ideenregister/REGISTER.md)
 
@@ -10,8 +10,8 @@ Remote-Abgleich für diese Übergabe: main `5c04795c0761f12088998de41096503c35a8
 
 | Zweck | Belegter Stand |
 |---|---|
-| Einziger fortlaufender Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` · [`8e94fc35`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8e94fc3576ddb5663ca11d08c24c693ff00998d9) |
-| Technisch geprüfter Gesamtstand / vorbereitete Installationsreferenz für User23 | derselbe Commit; Engine `4.3.0-c.6.6.283`, Narratorrevision `4.3.0-c.6.6.282` |
+| Einziger fortlaufender Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` · [`63c3aaf9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/63c3aaf922f03638149156bcb95edd6a9f4bd0f6) (User23-Korrekturen R1/S14 auf `8e94fc35`; Engine weiterhin `4.3.0-c.6.6.283`) |
+| Technisch geprüfter Gesamtstand / vorbereitete Installationsreferenz für User23 | `8e94fc35`; Engine `4.3.0-c.6.6.283`, Narratorrevision `4.3.0-c.6.6.282`. `63c3aaf9` ist bis zum GPT-Gegenreview keine neue Installationsreferenz |
 | Vorheriger reiner IMM-Korrekturstand | `6699fb75`, Produkt `9c25d4ea`; vollständig im neuen Gesamtstand enthalten |
 | Mechanische Basis vor IMM/OR282 | `.282` mit GPT-282-R1/R2 · `920d1d7b` |
 | Vorheriger persönlicher Test | **User22 auf .277**, Produkt `cd5a9536`, Werkzeug-HEAD `27bd6846`; [Originale/Manifest](testrun_10b/user-20261130-195255-277/README.md), [GPT-Review](testrun_10b/user-20261130-195255-277/REVIEW.md), [Claude-Gegenreview](testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md) |
@@ -37,12 +37,12 @@ Die abschließende Core-Suite 3654/3654 und der Replaylauf für `8e94fc35` sind 
 
 ## Nächste Schritte
 
-1. **User23-Patchentscheidung:** [GPT-Review](testrun_10b/user-20261202-141141-283/REVIEW.md) und [Claude-Gegenreview](testrun_10b/user-20261202-141141-283/CODEX_GEGENREVIEW.md) liegen vor.
-   - R1 (P2) ist bestätigt und erweitert: READY nur aus der formalen Prüfung, für Systemzeile, Erzählgedächtnis und Erzählerkorrektur, mit formaler READY-Meldung.
-   - Zur Nutzerentscheidung: Das Startbrett nimmt die Einstiegsjagd der Engine ohne zweite Generatoranfrage, wenn sie den einzigen Ablehnungsgrund heilt (−54 s im Ausreißer). Optional ein Auftragskennzeichen im Reise-HUD.
-   - Performance gemessen bis zur nächsten möglichen Eingabe (Maßstab des Nutzers): Mittel 58 s, 7/19 über 60 s, einmal 197 s. Die Extraktion sperrt die Eingabe und macht 42 % aus; 6 der 7 Züge über 60 s liegen nur ihretwegen darüber.
+1. **User23-Korrekturen umgesetzt, Gegenreview offen:** [Bericht](testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md), Produkt [`63c3aaf9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/63c3aaf922f03638149156bcb95edd6a9f4bd0f6).
+   - R1: READY eines Vertrags v2 aus `goalState` für Systemzeile (über das Siegel), Erzählgedächtnis und Erzählerkorrektur. Eine Story-Fertigmeldung zu offenen Bausteinen wird abgewiesen; READY erscheint auch ohne Story-Meldung und erneut nach OPEN AGAIN.
+   - S14: Die erste Startbrettantwort, die allein an der Einstiegsanforderung scheitert, nimmt die Engine-Einstiegsjagd ohne Reparaturaufruf, wenn das Brett dadurch gültig wird.
+   - Tests: `r283_user23` 6/6 (4 rot auf `8e94fc35`), test:core 3660/3660, test:replay OK.
 
-   Keine Implementierung ohne Auftrag.
+   Nächster Schritt: begrenzter unabhängiger GPT-Gegenreview, danach Replay-`--rebase` und eine neue Installationsreferenz. Performance (sperrende Extraktion, Ziel unter 60 s bis zur nächsten Eingabe) bleibt gesonderter Forschungsauftrag.
 2. **IMM im Spiel praktisch prüfen:** Dateien/Installer, erster Ton, Bild-/Klangeindruck, Titelwechsel, Stumm/Sperre, Dynamic Audio, Reload/Revision. Funktionierende Bilder/Musik sind in User23 persönlich berichtet, die offenen [A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) bleiben bis zu tatsächlichen Nutzerbelegen offen.
 3. **Beobachtung statt neuer Patchschleife:** natürliches Reise-/Spieltempo, lokale Bewegung vs. Reise, NPC-Kontinuität, Handel/Unterkunft und Partyabrechnung. §13/§17 trennt KI-Wachschleifen, erfundene Ausrüstung und fortsetzbare Prosaabweichungen von belegten Zustandsfehlern. Neue Wortlaute allein eröffnen keine weitere Korrekturrunde.
 4. **Technischer Dokumentationsrest:** Replay-Referenz-Rebase nach OR282 durch den Implementierer noch nicht veröffentlicht. Keine Spielstands-/Installationsvoraussetzung. Keine neue Vollabnahme nur dafür und keine kostenpflichtige Providerprobe ohne aktuellen Auftrag/Budget.

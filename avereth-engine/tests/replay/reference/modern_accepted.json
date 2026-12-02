@@ -1,1 +1,53 @@
-{"format":"avereth-modern-accepted-1","reference_sha":"920d1d7b8e4e5bcf0927bbdf91431c52473b4310","rules":[],"cases":{}}
+{
+ "format": "avereth-modern-accepted-1",
+ "reference_sha": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
+ "rules": [
+  {
+   "prompts": [
+    "plan",
+    "plan_repair"
+   ],
+   "reason": "OR282-B03/C05: planner context line \"LOCAL REACH\" (outside fights and dungeons: how far go.to {scene} reaches, movement.js localReach); OR282-C03: catalog line \"Already settled\" for a share the engine paid at a turn-in in the last three turns. Reviewed line by line in all 106 plan/plan_repair prompts of this patch: no other line changed."
+  },
+  {
+   "prompts": [
+    "extract"
+   ],
+   "reason": "OR282-C03: the shared catalog carries the \"Already settled\" line (party_rewards.js settledShares) for the extractor too; 11 prompts reviewed line by line, no other line changed."
+  }
+ ],
+ "cases": {
+  "cypress-250#69": {
+   "entry": "591c34315bcfd3e8550b6081ba94818c4ba777407a0fcb50b17c398ffe10f23e",
+   "reason": "OR282-C03: the conditional turn-in names the shares the engine pays on arrival (Ossen 35 cp, Alaric keeps 35 cp); narrator and plan prompts carry that line and LOCAL REACH; world differs only in last.outcome (the recorded action text)."
+  },
+  "cypress-250#70": {
+   "entry": "ee20bd906df57a5adb83dd675b2f36fff814855970b7a3a5b456bf8e4db268ce",
+   "reason": "OR282-C03: the arrival settlement reports \"TURNED IN … Paid now: Ossen 35 cp … No outstanding shares.\" as system line; events and world unchanged."
+  },
+  "hearth-243#57": {
+   "entry": "0bff1a114424d79e8e888b38a6356c2c88f65514dedd9d5754b3c7fd5cf9ce53",
+   "reason": "OR282-C03: the conditional turn-in names the shares (Ossen 45 cp, Alaric keeps 45 cp); world differs only in last.outcome."
+  },
+  "hearth-243#58": {
+   "entry": "25f7fb021d03acc70723312737bb1e938e96edc1320a40b761d8a2dffa989d48",
+   "reason": "OR282-C03: the arrival settlement reports \"Paid now: no transfers … Outstanding: Ossen 45 cp\" (Ossen not at the counter: the claim stays open, as before); system line only, events and world unchanged."
+  },
+  "hearth-243#81": {
+   "entry": "94e83eb5fcb4f11e7f4d1f29a338c25d6f6b70e0ea1a412d29b1ef4356856e09",
+   "reason": "OR282-B03/C05: LOCAL APPROACH line names the reach (a site of Alderwatch; he does not leave it); plan prompt LOCAL REACH; world differs only in last.outcome."
+  },
+  "moss-242#53": {
+   "entry": "eb6ef16e695ff853e8e314d9d4c002a2e958315bba08cba77a17fdf64e551a69",
+   "reason": "OR282-C03: the conditional turn-in names the shares (Ossen 45 cp, Alaric keeps 45 cp); world differs only in last.outcome."
+  },
+  "moss-242#54": {
+   "entry": "6e5c6965ae5b5b918286a19923d1ed2df5e12e26128743a74a1882c75fc3db27",
+   "reason": "OR282-C03: the arrival settlement reports \"TURNED IN … Paid now: Ossen 45 cp … No outstanding shares.\" as system line; events and world unchanged."
+  },
+  "rook-250#15": {
+   "entry": "18ee6ebec7dd6765b85a2618eedb53a82d6efa32aa79a528880fa6caf60ce7b8",
+   "reason": "OR282-B03/C05: approach to \"the market\" from the old bridge outside any settlement: the line now says he stays at old bridge (until now it promised an arrival the world refuses there); plan/plan_repair prompts LOCAL REACH; world differs only in last.outcome."
+  }
+ }
+}

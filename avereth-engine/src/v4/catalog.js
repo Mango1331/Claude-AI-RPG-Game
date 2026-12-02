@@ -1,4 +1,5 @@
 import { partySummary } from '../party.js';
+import { settledShares } from '../party_rewards.js';
 import { offerAvailability, paidLodging, leftText, purchaseQuantityLimit } from './trade.js';
 import { knownPlace, knownPlaceIds, placeWords } from './place_book.js';
 import { privateQuestsOf, questVisible } from '../content.js';
@@ -502,6 +503,9 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
         ...state.scene.present.filter((id) => id !== 'pc').flatMap((id) => heldBy(state, id)).map((o) => objectEntry(state, content, o)),
     ];
     const party = partySummary(state);
+    // OR282-C03: the shares a recent payout already paid (party_rewards.js settledShares): no payment is due for them
+    for (const x of settledShares(state).filter((x) => state.scene.present.includes(x.who)))
+        party.push(`Already settled: ${x.who}'s share of ${x.title} (${x.paid} cp) was paid by the engine at its turn-in; nothing of it is due. A payment to them now is a new, separate payment of his own.`);
     for (const row of Object.values(state.party?.claims || {})) {
         if (row.paid < row.amount && state.scene.present.includes(row.who))
             party.push('For an actual payment toward '+(state.quests[row.source]?.title || row.source)+

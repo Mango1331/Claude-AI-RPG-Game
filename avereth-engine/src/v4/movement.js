@@ -26,6 +26,18 @@ import { placeIdentity, samePlace } from './place_refs.js';
  */
 export const GATE_WORDS = /\b(?:mouth|entrance|entry|gate|gates|threshold|opening|cleft|portal|doorway)\b/i;
 
+/**
+ * OR282-B03/C05: how far a local approach (go.to {scene}) from this place can take him – one reading for the planner's
+ * context, the narrator's LOCAL APPROACH line and the world's take-over of a reported arrival (world.js: a continuation
+ * of an approach ends on a site of the same settlement, never in or out of a Dungeon or a population's land). Returns
+ * the settlement whose sites it may end at, or null: it stays at this place, a standpoint within it.
+ */
+export const localRestricted = (s, id) => !!trueDungeonOf(s, id) || lineage(s, id).some((p) => s.places[p]?.population);
+export function localReach(s, at) {
+    const town = settlementOf(s, at);
+    return town && realmOf(s, at) && !localRestricted(s, at) ? town : null;
+}
+
 export function stepFields(s, go) {
     const here = s.scene?.at;
     // a step to a place not known yet: the place its words already mean (an older plan's {new: "the Mossback Warrens"})

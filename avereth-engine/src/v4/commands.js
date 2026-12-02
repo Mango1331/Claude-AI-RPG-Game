@@ -32,7 +32,8 @@ import { payArgument, playerPrice } from './finance_evidence.js';
 import { spendsStatPoints, assignHint } from '../commands.js';
 import { resolveCheck } from '../checks.js';
 import { entityLabel, setFactEvents, truth } from '../knowledge.js';
-import { normText, slug, formatClock, hash32 } from '../util.js';
+import { normText, slug, formatClock, hash32, clone } from '../util.js';
+import { settledShares } from '../party_rewards.js';
 import { deriveCharacter, fullMana } from '../derived.js';
 import {
     lineage, placeName, hallOf, hallOfSettlement, guildDestination, guildJourney, settlementOf, sameSettlement, heldBy, membership, today, contracts, listingsOf, boardKey, isLooseCoin, listedToday,
@@ -45,7 +46,7 @@ import { journeyReady, knownAt, personLabel } from './catalog.js';
 import { continueOptions, setIntentEvents, endIntentEvents, activeIntents, goSetsGoal } from './intents.js';
 import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
-import { stepFields, GATE_WORDS } from './movement.js';
+import { stepFields, GATE_WORDS, localReach } from './movement.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
 import { freeObjectId, useOf, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, gearProfile, wornPiece, pieceReturn } from './items.js';
 import { itemEffectOf, rulesetOf } from '../content.js';
@@ -67,7 +68,7 @@ import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed
 import { livingOf, establishEvents, gateCheck, entryGroup, entryCompany, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents, openEncountersAt, encounterOnWay } from './living.js';
 import {
     REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
-    promotion, takenByOthers, listingsGone, bookBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement,
+    promotion, takenByOthers, listingsGone, bookBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement, settlementSplit,
 } from './guild.js';
 import { goalState } from './objectives.js';
 
@@ -224,11 +225,14 @@ function paymentProposal(s, content, c, ctx, emit, ev = null) {
     const after = coin - c.amount_cp;
     return {
         status: 'pending', reason: 'payment_unconfirmed',
-        line: `NOT PAID — payment card ${id}: pay ${who(s, c.to)} ${cpText(c.amount_cp, content)}${c.for ? ` for ${c.for}` : ''}. Wallet ${coin} cp → ${after < 0 ? 'not enough coin' : `${after} cp`}. Nothing changed hands. Only the player's own message "#pay ${id}", sent on its own, pays exactly this; words do not.`,
+        line: `NOT PAID — payment card ${id}: pay ${who(s, c.to)} ${cpText(c.amount_cp, content)}${c.for ? ` for ${c.for}` : ''}. Wallet ${coin} cp → ${after < 0 ? 'not enough coin' : `${after} cp`}.${settledNote(s, content, c.to)} Nothing changed hands. Only the player's own message "#pay ${id}", sent on its own, pays exactly this; words do not.`,
         extra: [`OPEN DECISION — Alaric has NOT paid ${who(s, c.to)}; he may offer or reach for the coin, but no coin changes hands in this reply. Narrate no handover of coin.`],
     };
 }
 const present = (s, id) => typeof id === 'string' && s.scene.present.includes(id) && s.entities[id]?.status !== 'dead';
+// OR282-C03: a share of a recent payout the engine already paid to this payee (party_rewards.js settledShares): the card says
+// so; a payment to them stays possible, as an additional one of his own
+const settledNote = (s, content, to) => settledShares(s, { who: to }).map((x) => ` ${who(s, x.who)}'s share of "${x.title}" (${cpText(x.paid, content)}) was already paid by the engine at its turn-in; this card would be an additional payment.`).join('');
 const cpText = (cp, content) => `${cp} cp${cp >= 10 ? ` (${formatCoin(cp, content)})` : ''}`;
 const feeWords = (fee) => (fee % 10 === 0 ? `${fee / 10} silver (${fee} cp)` : `${fee} cp`);
 
@@ -954,7 +958,11 @@ const HANDLERS = {
             ctx.auth.approach = {seq:c.seq, at:previous ? previous.to : s.scene.at,
                 focus, ...(following(s).some(m=>m.standard) ? {followers:following(s).filter(m=>m.standard).map(m=>m.who), solo:travelsAlone(c)} : {}), stealth:c.manner?.kind === 'stealth' || !!c.sneak};
             ctx.expectedKeys[String(c.seq)] = 'approach';
-            return {status:'authorized', line:`LOCAL APPROACH — ${focus}. Follow the chosen movement. A change of standpoint stays within the scene; if the route takes him out to the selected local site, show his actual arrival. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.${ctx.auth.approach.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}`};
+            // OR282-B03/C05: the line promises only what the world takes over (movement.js localReach): a site of this
+            // settlement, or no other place at all; a way beyond it is a journey of his own
+            const reach = localReach(s, ctx.auth.approach.at);
+            const bounds = reach ? `if the way takes him to a site of ${placeName(s, reach)}, show his actual arrival there; he does not leave ${placeName(s, reach)} in this reply` : `he stays at ${placeName(s, ctx.auth.approach.at)}: his standpoint changes within it, and no other place is reached in this reply`;
+            return {status:'authorized', line:`LOCAL APPROACH — ${focus}. Follow the chosen movement; ${bounds}. Going beyond is a journey of its own, not this approach. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.${ctx.auth.approach.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}`};
         }
         const wordsFor = typeof c.to?.new === 'string' ? c.to.new : ''; // his words for the place, before any resolution
         const guildTown = envx?.c && rulesetOf(s) >= 2 && guildJourney(s, c);
@@ -1982,11 +1990,7 @@ const HANDLERS = {
             if (!r.ok) return { status: 'refused', reason: r.reason, line: `TURNS IN — ${questLine(q)}: the desk refuses it, ${r.reason}.` };
             ctx.booked.turnIns.push(q.id);
             deskStep(s, c, ctx, envx, q, 'turn_in');
-            const shared = r.transfers.map(t => `${who(s,t.to)} ${cpText(t.cp,content)}`);
-            const unpaid = Object.values(s.party?.claims || {}).filter(a=>a.source===q.id && a.paid<a.amount);
-            const net = r.pay - r.transfers.reduce((sum,t)=>sum+t.cp,0);
-            const retained = net < 0 ? `Alaric contributes ${cpText(-net,content)} from his own funds` : `Alaric retains ${cpText(net,content)} from the payout`;
-            const split = shared.length || unpaid.length ? ` Paid now: ${shared.join(', ') || 'no transfers'}. ${retained}; wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}. ${unpaid.length ? 'Outstanding: '+unpaid.map(a=>who(s,a.who)+' '+cpText(a.amount-a.paid,content)+(s.entities[a.who]?.status==='dead'?' (payment blocked: deceased)':'')).join(', ')+'.'  : 'No outstanding shares.'}` : ` Wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}.`;
+            const split = settlementSplit(s, content, q, r);
             if (r.result === 'partial') return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the Guild settles its partial tier "${r.tier}" (${partial ? 'his explicit choice' : 'the full goal can no longer be met; his turn-in hands in what was reached'}) and pays ${cpText(r.pay,content)}, the amount fixed on its notice; the contract ends here as partially fulfilled: no full payout, no item, no promotion credit.${split}${hands}` };
             return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the world has established the contract outcome; the Guild accepts the turn-in and pays ${cpText(r.pay,content)}.${split}${hands}` };
         }
@@ -1994,12 +1998,20 @@ const HANDLERS = {
         if (go) {
             // the same check the desk makes on arrival (guild.js contractReady; a contract v2 by contractSettlement, Teil C)
             const ready = isV2(q) && cc ? contractSettlement(s, content, q, { partial }) : contractReady(s, content, q, { c: cc });
+            // OR282-C03: the shares the desk pays out of it on his arrival, told now from the same settlement run on a copy
+            // (the engine pays them; nobody splits the coin by hand afterwards)
+            const shares = ready.ok && s.party ? (() => {
+                const t = clone(s);
+                const dry = completeContract(t, content, t.quests[q.id], (e) => applyEvent(t, e), { step: c.seq, c: cc, partial });
+                const paid = (dry.transfers || []).map((x) => `${who(s, x.to)} ${cpText(x.cp, content)}`);
+                return dry.ok && paid.length ? ` From it the engine pays the shares at once on his arrival: ${paid.join(', ')}; Alaric keeps ${cpText(dry.pay - dry.transfers.reduce((n, x) => n + x.cp, 0), content)}. Nobody splits the coin by hand afterwards.` : '';
+            })() : '';
             ctx.conditionals.push({ seq: c.seq, kind: 'turn_in', quest: q.id, condition: 'arrive_guild_hall', hall: go.guild_candidate ? null : go.to, ...(go.guild_candidate ? { guild_candidate: true, go_seq: go.seq } : {}), ...(partial ? { partial: true } : {}) });
             ctx.booked.turnIns.push(q.id);
             deskStep(s, c, ctx, envx, q, 'turn_in');
             return {
                 status: 'conditional', condition: 'arrive_guild_hall',
-                line: `TURNS IN, when he reaches the Guild hall — ${questLine(q)}: ${ready.ok && ready.mode === 'v2_partial' ? `its partial tier "${ready.tier}" is ready for settlement (${partial ? 'his explicit choice' : 'the full goal can no longer be met'}); on actual arrival the Guild pays ${cpText(ready.amounts.pay_cp,content)} and the contract ends as partially fulfilled` : ready.ok ? `the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays ${cpText(q.payout_cp,content)}` : roundTrip && ready.mode === 'v2_open' ? `the desk checks it on his arrival there (now: ${ready.reason}); what this message's way shows before that counts, and the Guild pays ${cpText(q.payout_cp,content)} only if the goal is met then${partial ? ` (or its partial tier "${q.tiers?.partial?.name}" for ${cpText(q.settle?.partial?.pay_cp ?? 0,content)}, his choice, if only that is reached then)` : ''}` : ready.option ? `the desk will not settle it: ${ready.reason}. ${partialOption(ready.option, content)}` : ready.mode === 'count_short' || (cc && ready.mode !== 'not_ready') ? `the desk will refuse it: ${ready.reason}` : 'the story has not yet established the contract outcome as achieved'}.${ready.ok ? hands : ''} If the reply does not reach the hall, nothing is turned in.${go.guild_candidate ? " This destination is not yet a recognized branch: only a narrated operating, staffed Guild desk can establish it. A sign or rumor cannot. Do not add further proof or payment requirements." : ""}`,
+                line: `TURNS IN, when he reaches the Guild hall — ${questLine(q)}: ${ready.ok && ready.mode === 'v2_partial' ? `its partial tier "${ready.tier}" is ready for settlement (${partial ? 'his explicit choice' : 'the full goal can no longer be met'}); on actual arrival the Guild pays ${cpText(ready.amounts.pay_cp,content)} and the contract ends as partially fulfilled` : ready.ok ? `the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays ${cpText(q.payout_cp,content)}${shares ? '.' + shares.replace(/\.$/, '') : ''}` : roundTrip && ready.mode === 'v2_open' ? `the desk checks it on his arrival there (now: ${ready.reason}); what this message's way shows before that counts, and the Guild pays ${cpText(q.payout_cp,content)} only if the goal is met then${partial ? ` (or its partial tier "${q.tiers?.partial?.name}" for ${cpText(q.settle?.partial?.pay_cp ?? 0,content)}, his choice, if only that is reached then)` : ''}` : ready.option ? `the desk will not settle it: ${ready.reason}. ${partialOption(ready.option, content)}` : ready.mode === 'count_short' || (cc && ready.mode !== 'not_ready') ? `the desk will refuse it: ${ready.reason}` : 'the story has not yet established the contract outcome as achieved'}.${ready.ok ? hands : ''} If the reply does not reach the hall, nothing is turned in.${go.guild_candidate ? " This destination is not yet a recognized branch: only a narrated operating, staffed Guild desk can establish it. A sign or rumor cannot. Do not add further proof or payment requirements." : ""}`,
             };
         }
         return { status: 'refused', reason: 'not at a Guild hall', line: `CANNOT TURN IN — ${questLine(q)}: contracts are turned in at a Guild hall.` };

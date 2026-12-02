@@ -62,6 +62,17 @@ export function vestOnLeave(s, content, emit, contractReady) {
         if (contractReady(s, content, q, { c: true }).ok) vestQuest(s, emit, q);
 }
 
+/**
+ * OR282-C03: the shares the engine paid out of a recent Guild payout (its credit within the last turns), for every later
+ * reader of that same settlement – the planner's catalog, a payment card – so that a share already paid is never
+ * presented as still due. Read from the claims and credits as they stand; nothing new is booked.
+ */
+export function settledShares(s, { who = null, within = 3 } = {}) {
+    const recent = new Set((s.credits || []).filter((c) => c.quest && Number.isInteger(c.turn) && s.turn - c.turn <= within).map((c) => c.quest));
+    return Object.values(s.party?.claims || {}).filter((r) => recent.has(r.source) && r.paid > 0 && r.paid >= r.amount && (!who || r.who === who))
+        .map((r) => ({ who: r.who, source: r.source, title: s.quests?.[r.source]?.title || r.source, paid: r.paid }));
+}
+
 export function questEntitlement(rows) {
     return Math.max(0,...rows.map(r=>r.entitlement ?? r.amount),rows.reduce((n,r)=>n+r.paid,0));
 }

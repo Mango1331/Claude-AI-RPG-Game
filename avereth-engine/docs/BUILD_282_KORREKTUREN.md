@@ -498,3 +498,69 @@ Auftrag: nur diese beiden Befunde, auf Produkt `c31c7847`. Keine Versionsänderu
 ### Ausgeführt
 
 Nur die gezielten Tests: `r282_r1r2` (4/4) und die genannten Schutzdateien, zusammen 374/374 grün. Keine Node-Suite, kein Replay, keine Hostkampagne, kein ST-Lauf.
+
+---
+
+## OR282 – gezielte Korrektur nach der natürlichen OpenRouter-Serie .282 (Wirtschaft und Bewegung)
+
+Auftrag: die vier Pflichtpunkte aus Serienbericht §13 (GPT-Neubewertung) eigenständig prüfen und die bestätigten in einem gebündelten Paket korrigieren. Basis ist der Entwicklungsstand `6699fb75` (IMM .283; die IMM-Korrekturen bleiben unberührt). Keine Versionsänderung, keine Providerrequests. Eigene Bewertung je Befund im Serienbericht §14 auf main.
+
+Alle vier Punkte sind **bestätigt**. Ursachen an den unveränderten Originalchats A3/B3/C3 nachgestellt (Zustand `foldChat` vor der jeweiligen Nachricht, Originalbefehle bzw. Originalextraktion).
+
+### Wirtschaft
+
+**C01 – erweiterter Leistungsumfang als Preiserhöhung verworfen.**
+- **Ursache:** `offerLines` (`v4/world.js`) las die Identität einer Position über `sameWant` in beiden Richtungen, ein gemeinsames Wort genügte, auch für die Antwort auf seine eigene Bestellung eines anderen Loses. „loft …, and stew with bread for two“ für 4 cp galt deshalb als dieselbe Position wie das Loft für 2 cp. Folge: `PRICE STANDS`, kein Kauf, kein `delta.rejected`.
+- **Änderung:** Seine eigene offene Kaufanfrage am Ort (BUY mit Limit, dieselbe Entscheidung, die die Buchung danach beantwortet) nennt das Los, das der Verkäufer bepreisen soll. Eine gemeldete Zeile, die dieses Los ist (`trade.js purchaseLines`), während die stehende Position es nicht ist, beantwortet seine Bestellung. Sie bepreist die Position nicht neu und fällt nicht unter deren Preis. Jede andere Meldung derselben Position behält S13 unverändert (`sameArticle` wie bisher, beidseitig `sameWant`; Gear nach genauem Namen).
+  - Ein erster Ansatz über die Richtung der Schlüsselwörter („nennt die neue Meldung mehr, ist es ein Paket“) hätte im Modern-Replay `quill-244#86` den Preisschutz für eine Umschreibung gelöst („Mend manual“ 15 cp neben „Primer of Mend“ 10 cp). Er wurde deshalb verworfen. Der Fall ist jetzt unverändert, derselbe Mechanismus (Umschreibung mit eigenem Wort) ist Schutzfall im Test.
+- **Grenze:**
+  - Ein Paket, das der Verkäufer ohne seine vorherige Bestellung anbietet, fällt weiter unter den Preis der stehenden Position (`PRICE STANDS`). Bestellt er das Los danach ausdrücklich, wird es zu dessen Gesamtpreis gebucht.
+  - Die Leistungsart des Pakets kommt aus der Extraktion (C M236 `other`), das gekaufte Bett ist deshalb nicht als Unterkunft markiert.
+
+**C03 – ausgezahlte Partyanteile nach kombinierter Reise und Abgabe nicht mitgeteilt.**
+- **Ursache:** Die Abgabe bei Ankunft (`world.js`, Ankunftspfad und nachgelagerte Wiederholung) zahlte die Anteile ohne Rückmeldung aus. Die Zusage vor der Antwort nannte nur die Bruttobelohnung. Der Plannerkatalog kannte nur offene Ansprüche, die Zahlungskarte keinen Anspruchsbezug. Der Erzähler bereitete deshalb eine manuelle Teilung vor, und eine zweite Zahlung von 35 cp wurde bestätigt.
+- **Änderung:** Eine Abrechnungsdarstellung `guild.js settlementSplit` für Theke und Ankunft (die Thekenzeile ist unverändert).
+  - Die Ankunft meldet `TURNED IN — … Paid now: …; Alaric retains …; wallet …; Outstanding/No outstanding shares`.
+  - Die bedingte Zusage (`commands.js`) nennt vorab die Anteile aus einem Trockenlauf von `completeContract` auf einer Kopie: „From it the engine pays the shares at once on his arrival … Nobody splits the coin by hand afterwards.“
+  - `party_rewards.js settledShares` liest aus Ansprüchen und Gutschriften die in den letzten drei Zügen vollständig gezahlten Anteile. Der Katalog nennt sie als „Already settled“ für anwesende Empfänger, die Zahlungskarte vermerkt „was already paid by the engine at its turn-in; this card would be an additional payment“.
+  - Es wird nichts neu gebucht. Eine ausdrückliche zusätzliche Gabe bleibt über die Karte möglich.
+- **Grenze:** Keine Sperre gleicher Beträge. Ob eine spätere freie Zahlung trotz Hinweis eine Gabe ist, entscheidet weiterhin der Spieler mit `#pay`.
+
+**A01/B01 – kanonische Registrierungsgebühr: Beleg und Empfänger widersprüchlich zugeordnet.**
+- **Ursache:** `payArgument` (`v4/finance_evidence.js`) prüft hinter dem Geldausdruck eine positive Argumentgrenze. In A M7 „pay the two silver registration fee“ folgt der Zweck selbst, das ergab `unclear`. In B M27 stand die Empfängerquote „the clerk“ im zweiten Satz, gesucht wurde nur im Satz des Geldes, das ergab `other`. Beide Male 0 cp und erneute Zustimmungsfrage.
+- **Änderung:**
+  - Der vom Befehl genannte Zweck (`for`, ohne Artikel) darf unmittelbar hinter dem Geld stehen. Danach gilt dieselbe Grenze.
+  - Die Empfängerquote wird zuerst im Satz des Geldes gesucht, sonst in derselben Nachricht. Die Namensprüfung des Empfängers ist unverändert.
+- **Schutz (Test):** Frage, fremdes Zitat, falscher Betrag und eine Nachricht, die den Empfänger nicht nennt, zahlen weiterhin nichts.
+
+### Bewegung
+
+**B03/C05 – lokaler Ansatz versprach mehr, als die Welt übernimmt.**
+- **Ursache:** Für `go.to {scene}` (LOCAL APPROACH) sagte die Erzählanweisung „if the route takes him out to the selected local site, show his actual arrival“. Die Übernahme einer gemeldeten Ankunft (`reportedContinuation`, `world.js`) nimmt jedoch nur einen Ort derselben Siedlung, nie ein Dungeon- oder Populationsgebiet. Der Planner hatte keine Angabe, wie weit „this scene“ reicht.
+  - C M209/M211 („climb the shepherd's track … toward the gorse bank“) wurden lokale Ansätze aus der Gildenhalle. Der Erzähler zeigte die Weide, M210 wurde mit `no_go` verworfen, und die Szene blieb in der Halle.
+  - Dasselbe geschah bei C M285 und B M389 (Schachtkopf außerhalb jeder Siedlung).
+- **Änderung:** Eine gemeinsame Reichweite `movement.js localReach` mit `localRestricted`.
+  - **Erzähler:** Die LOCAL-APPROACH-Zeile nennt sie: „if the way takes him to a site of <Siedlung>, show his actual arrival there; he does not leave <Siedlung> in this reply“, sonst „he stays at <Ort>: his standpoint changes within it“, dazu „Going beyond is a journey of its own“.
+  - **Planner:** Eine Kontextzeile `LOCAL REACH` (außerhalb von Kampf und Dungeon) nennt dieselbe Grenze und den Weg darüber hinaus als GO mit bekannter ID oder `{new}`.
+  - **Welt:** `world.js` liest dieselbe Reichweite. Die Prüfung ist gleichwertig zur bisherigen, keine Lockerung.
+- **Schutz (Test):**
+  - Ein Ansatz zu einem neuen Ort der Stadt wird weiter übernommen. M210 bleibt verworfen.
+  - Das bekannte Gebiet über das Reise-HUD und ein neues Ziel per `{new}` sind Reisen. Bleiben ist keine Bewegung.
+  - Im Populationsgebiet gilt der Standpunkt.
+- **Grenze:**
+  - Ob der Planner natürliche Aufbrüche damit häufiger als GO liest, belegen vorgegebene Befehle nicht. Das kann nur eine natürliche Probe zeigen.
+  - Ein in die Siedlung eingebettetes Dungeon nennt die Zeile nicht eigens. Die Übernahme verweigert es weiterhin.
+  - Eine Ankunftsmeldung des Extractors bei bloßem Standpunktwechsel wird wie bisher verworfen.
+
+### Tests und Abnahme
+
+- `tests/v4/r282_or282.test.js` (6 Tests) mit `tests/v4/fixtures/or282_originals.json.gz`. Die Fixture enthält die Originalzustände A M7, B M27, B M389 sowie C M209, M210, M236 und M269–M271 aus den finalen Originalchats. Alle 6 Tests sind auf `6699fb75` rot und jetzt grün. Die reinen Schutzannahmen in Test 3 und 6 (Thekenzeile, HUD-Reise, `{new}`-Reise, Bleiben) gelten auch auf `6699fb75`. Rot sind diese beiden Tests dort nur wegen der neuen Ankunfts- bzw. Reichweitenzeile.
+- `npm run test:core`: 354 Dateien, 3654/3654 grün (vor der C01-Verfeinerung). Danach alle 48 Dateien mit Angebots-, Kauf- und Preisfällen erneut: 524/524 grün.
+- `npm run test:replay` (Modellvertrag: Planner-, Erzähler- und Katalogzeilen):
+  - **Batch:** 2.235 Fälle, 31 abweichend, alle `protocol`. Einzige Abweichung ist jeweils die neue Systemzeile `TURNED IN — …` der Abgabe bei Ankunft; Ereignisse und Welt sind gleich. Mit exaktem Fingerabdruck in `tests/replay/reference/accepted.json`.
+  - **Modern:** 298 Fälle, 121 geändert.
+    - 113 nur Promptfingerabdrücke (`plan`/`plan_repair` 106, `extract` 11 überlappend). Zeilenweise geprüft: Geändert sind ausschließlich die neuen Zeilen `LOCAL REACH` und `Already settled`. Abnahme über je eine begründete Regel in `modern_accepted.json`.
+    - 8 mit exaktem Eintrag: die Abgabezusage mit Anteilen (cypress-250#69, hearth-243#57, moss-242#53), die Systemzeile bei Ankunft (cypress-250#70, hearth-243#58 mit offenem Anteil Ossens, moss-242#54) und die LOCAL-APPROACH-Zeile (hearth-243#81 in Alderwatch, rook-250#15 an der alten Brücke außerhalb jeder Siedlung). Bei ihnen ändert sich die Welt nur in `last.outcome` (aus den Ereignissen abgeleitet: Einzige Ereignisdifferenz ist der aufgezeichnete Aktionstext).
+  - Auf `6699fb75` sind beide Korpusvergleiche ohne Abweichung; alle Änderungen stammen aus diesem Paket.
+- Kein Hostbezug (kein `host.js`, kein Einstellungs- oder Paketpfad): kein ST-Lauf. Keine Providerrequests.
+- `docs/TESTS.md`: Dateizahlen nachgeführt (core 354; ui 36 schon seit IMM .283).

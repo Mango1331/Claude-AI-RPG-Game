@@ -422,13 +422,20 @@ export function payArgument(message, c, { content, present = [] } = {}) {
         const thenLaid = new RegExp(String.raw`^\s*,?\s*(?:and\s+(?:then\s+)?|then\s+)(?:put|puts|place|places|lay|lays|set|sets|push|pushes|slide|slides)\s+(?:them|it)\s+${SURFACE}`).test(after);
         const laid = ((layBefore || countBefore) && onSurface) || (countBefore && thenLaid);
         let kind = CORE.test(before) || HANDING.test(before) || laid ? 'outgoing' : 'unclear';
-        // Positive argument boundary, not a blacklist of goods/material names.
-        if (!/^\s*(?:(?:coins?|pieces?|fee|payment)\b\s*)?(?:$|[,;.!?—–*]|(?:to|for|toward|towards|on|onto|across|over|as|and|then|i|we)\b)/i.test(after)) kind = 'unclear';
+        // Positive argument boundary, not a blacklist of goods/material names. OR282-A01: the payment's own purpose, as
+        // the command names it, may stand right after the money ("pay the two silver registration fee" for the
+        // registration fee): it is what the coin is for, no other goods
+        const purpose = String(c?.for || '').toLowerCase().replace(/[‘’]/g, "'").trim().replace(/^(?:the|a|an|my|his|her|their|this|that)\s+/, '');
+        const rest = purpose && after.trimStart().startsWith(purpose) ? after.trimStart().slice(purpose.length) : after;
+        if (!/^\s*(?:(?:coins?|pieces?|fee|payment)\b\s*)?(?:$|[,;.!?—–*]|(?:to|for|toward|towards|on|onto|across|over|as|and|then|i|we)\b)/i.test(rest)) kind = 'unclear';
         // into his own purse, or coin someone gave him: not his outgoing coin
         if (kind === 'outgoing' && (/^\s*(?:back\s+)?(?:in|into|to)\s+(?:my|myself|his own|her own)\b/.test(after) || /^\s*(?:that\s+|which\s+)?(?:he|she|they|you)\s+(?:gave|paid|handed)\s+(?:me|us)\b/.test(after))) kind = 'unclear';
         if (claimsMoney(act) && kind !== 'outgoing') kind = 'claim';
         if (c?.recipient_quote) {
-            const r = findQuote(raw, c.recipient_quote, sentence);
+            // OR282-B01: the payee may be named in another sentence of the same message ("Here is the two-silver fee." I
+            // hand the clerk two silver): found once there, it binds as in the money's own sentence; not found, as before
+            const inSentence = findQuote(raw, c.recipient_quote, sentence);
+            const r = inSentence.state === 'found' ? inSentence : findQuote(raw, c.recipient_quote);
             const words = r.state === 'found' ? label(raw.slice(r.start, r.end)) : null;
             if (!words || (payee.length && !payee.some((n) => words.includes(n) || n.includes(words)) && !/^(?:him|her|them|you)$/.test(words))) kind = kind === 'claim' ? 'claim' : 'other';
         }

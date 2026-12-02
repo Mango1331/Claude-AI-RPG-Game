@@ -1,0 +1,135 @@
+// OR282 – gezielte Korrektur nach der natürlichen OpenRouter-Spieltestserie .282 (Serienbericht §13/§14): Wirtschaft
+// (C01 Leistungsumfang, C03 Partyabrechnung, A01/B01 Registrierungsgebühr) und Bewegung (B03/C05 lokale Reichweite).
+// The fixture holds the original states of the final chats A3/B3/C3 (foldChat before that message) with the original
+// planner commands or extractor output. Scripted commands and deltas check the mechanics after the model; they prove
+// no better natural interpretation. "until 6699fb75" marks a case red on the development head before this correction.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import { loadProductContent } from '../helpers.js';
+import { playerTurnV4 } from '../../src/v4/turn.js';
+import { applyWorld } from '../../src/v4/world.js';
+import { buildCatalog } from '../../src/v4/catalog.js';
+import { catalogText } from '../../src/v4/interpret.js';
+import { planContext, plannerUser } from '../../src/v4/planner.js';
+import { travelOptions, travelCommands } from '../../src/v4/travel_options.js';
+import { payCard } from './pay_card.js';
+
+const content = await loadProductContent();
+const R = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/or282_originals.json.gz', import.meta.url)))).records;
+const at = (key) => structuredClone(R[key].state);
+const coin = (s) => s.entities.pc.sheet.coin_cp;
+const player = (s, msg, text, commands) => playerTurnV4(s, content, text, { msg, commands, c: true, skipPulse: true });
+const lines = (t) => (t.outcome.actions || []).join('\n');
+const catalogOf = (s) => catalogText(buildCatalog(s, content, { c: true }));
+
+// ------------------------------------------------------------------------------------------------ Wirtschaft
+test('C01: the package he ordered is bought once at its total; the same loft named dearer, shorter or reworded keeps its price; a meal alone is its own line', () => {
+    const c = R.c236; // M235 "I buy the lot — loft, stew and bread for two — for four coppers total"; M236 Whitlow names 4 cp the lot
+    const line = c.raw.deltas[0].lines[0];
+    const reply = (more) => { const said = more.said; return { raw: { ...c.raw, deltas: [{ ...c.raw.deltas[0], lines: [{ ...line, ...more, pricing: { basis: 'total', quote: said.split(' for ')[0], currency_quote: null } }] }] }, prose: `"${said}," Whitlow said.` }; };
+    const run = ({ raw, prose }) => { const s = at('c236'); const r = applyWorld(s, content, raw, { msg: 236, prose }); return { paid: coin(s) - coin(r.state), system: r.system.join('\n'), r }; };
+    const pkg = run({ raw: c.raw, prose: c.mes });
+    assert.equal(pkg.paid, 4, `until 6699fb75: PRICE STANDS on the old loft and nothing bought (${pkg.system})`);
+    assert.match(pkg.system, /^BOUGHT — 2 loft above the barn .* and stew with bread for two for 4 cp from Whitlow/m);
+    assert.equal(pkg.r.events.filter((e) => e.t === 'service.granted').length, 1);
+    assert.equal(pkg.r.state.offers['offer.t232.17'].status, 'open', 'the loft line of M232 stays its own offer');
+    const dearer = run(reply({ what: 'loft above the barn for the night, straw and blankets in', service: 'lodging', price_cp: 4, said: 'Four copper for the loft above the barn for the night, straw and blankets in' }));
+    const short = run(reply({ what: 'the loft', service: 'lodging', price_cp: 4, said: 'Four copper for the loft' }));
+    // a rewording with a word of its own is still the same loft (Mend manual / Primer of Mend, modern quill-244#86)
+    const reworded = run(reply({ what: 'warm loft above the barn for the night', service: 'lodging', price_cp: 4, said: 'Four copper for the warm loft above the barn for the night' }));
+    for (const x of [dearer, short, reworded]) { assert.equal(x.paid, 0); assert.match(x.system, /PRICE STANDS — .*2 cp for 2, as offered in this encounter/); }
+    const meal = run(reply({ what: 'stew with bread for two', service: 'meal', price_cp: 2, said: 'Two copper for the stew with bread for two' }));
+    assert.doesNotMatch(meal.system, /PRICE STANDS/);
+    assert.ok(meal.r.events.some((e) => e.t === 'offer.created' && e.d.offer.lines[0].what === 'stew with bread for two'), 'a meal alone is its own line');
+});
+
+test('C03: a turn-in on arrival names the shares the engine pays; the next turn knows the share is settled; a further payment is still his to make', () => {
+    // M269: back to the hall and turn the contract in there; M270: arrival, the Guild pays 70 cp, Corren's 35 cp at once;
+    // M271: "I slide half the stack … across to Corren" (the original planner's free pay card)
+    const t269 = player(at('c269'), 269, R.c269.mes, R.c269.commands);
+    assert.match(lines(t269), /on actual arrival the Guild pays 70 cp \(7 Silver\)\. From it the engine pays the shares at once on his arrival: Corren 35 cp \(3 Silver 5 Copper\); Alaric keeps 35 cp/, 'until 6699fb75: only the gross payout');
+    const w = applyWorld(at('c270'), content, R.c270.raw, { msg: 270, prose: R.c270.mes });
+    assert.deepEqual(w.system.filter((x) => x.startsWith('TURNED IN')), ['TURNED IN — Thin the Downs Wolves: the Guild paid 70 cp. Paid now: Corren 35 cp (3 Silver 5 Copper). Alaric retains 35 cp (3 Silver 5 Copper) from the payout; wallet 109 cp (1 Gold 9 Copper). No outstanding shares.']);
+    const s271 = at('c271');
+    assert.match(catalogOf(s271), /Already settled: npc\.corren's share of Thin the Downs Wolves \(35 cp\) was paid by the engine at its turn-in; nothing of it is due\./);
+    const t271 = player(s271, 271, R.c271.mes, R.c271.commands);
+    assert.match(lines(t271), /NOT PAID — payment card .* Corren's share of "Thin the Downs Wolves" \(35 cp \(3 Silver 5 Copper\)\) was already paid by the engine at its turn-in; this card would be an additional payment\./);
+    assert.equal(coin(t271.state), coin(s271), 'words pay nothing');
+    const card = Object.values(t271.state.decisions).find((d) => d.kind === 'payment' && d.state === 'needs_confirmation');
+    assert.equal(payCard(t271.state, content, card.id).paid, true, 'an explicit additional gift stays possible');
+    assert.equal(coin(t271.state), coin(s271) - 35);
+});
+
+test('C03 protection: the direct turn-in keeps its line; an absent member\'s share stays outstanding and is no settled share', () => {
+    const desk = at('c269'); desk.scene.at = 'loc.glassmere.guild_hall';
+    const direct = player(desk, 269, 'I turn in the wolf contract.', [{ seq: 1, type: 'quest.turn_in', quest: 'quest.thin_the_downs_wolves', quote: 'I turn in the wolf contract.' }]);
+    assert.match(lines(direct), /pays 70 cp \(7 Silver\)\. Paid now: Corren 35 cp \(3 Silver 5 Copper\)\. Alaric retains 35 cp \(3 Silver 5 Copper\) from the payout; wallet 109 cp \(1 Gold 9 Copper\)\. No outstanding shares\./);
+    const alone = at('c270'); alone.scene.present = alone.scene.present.filter((x) => x !== 'npc.corren');
+    const raw = structuredClone(R.c270.raw); for (const d of raw.deltas) if (d.type === 'arrive') d.with = [];
+    const w = applyWorld(alone, content, raw, { msg: 270, prose: R.c270.mes });
+    assert.match(w.system.find((x) => x.startsWith('TURNED IN')), /Paid now: no transfers\. .* Outstanding: Corren 35 cp/);
+    const back = structuredClone(w.state); back.scene.present.push('npc.corren'); back.turn += 1;
+    const cat = catalogOf(back);
+    assert.doesNotMatch(cat, /Already settled/);
+    assert.match(cat, /For an actual payment toward Thin the Downs Wolves use party act=pay, who=npc\.corren/);
+});
+
+test('A01/B01: his own canonical registration fee is paid once from his words; a question, a foreign quote, a wrong amount or an unnamed recipient pays nothing', () => {
+    for (const k of ['a7', 'b27']) { // "I sign the ledger and pay the two silver registration fee." / "Here is the two-silver registration fee." I hand the clerk …
+        const s = at(k); const t = player(s, R[k].msg, R[k].mes, R[k].commands);
+        assert.equal(coin(t.state) - coin(s), -20, `${k} until 6699fb75: 0 cp, consent asked again (${lines(t)})`);
+        assert.ok(t.state.guild?.membership, k);
+    }
+    const A = R.a7, reg = A.commands.find((c) => c.type === 'guild.register'), pay = A.commands.find((c) => c.type === 'pay');
+    const B = R.b27, bpay = B.commands.find((c) => c.type === 'pay');
+    const none = (s, msg, text, cmds) => { const t = player(s, msg, text, cmds); assert.equal(coin(t.state), coin(s), text); assert.ok(!t.state.guild?.membership, text); };
+    const q = 'Is the registration fee two silver?';
+    none(at('a7'), 7, q, [{ ...reg, quote: q }, { ...pay, quote: q }]);
+    const f = 'The clerk says, "That will be two silver for the registration fee." I sign the ledger.';
+    none(at('a7'), 7, f, [{ ...reg, quote: 'I sign the ledger.' }, { ...pay, quote: 'That will be two silver for the registration fee.' }]);
+    const w = 'I sign the ledger and pay one silver for the registration fee.';
+    none(at('a7'), 7, w, [{ ...reg, quote: 'I sign the ledger' }, { ...pay, amount_cp: 10, quote: w, money: { quote: 'one silver', currency_quote: null } }]);
+    const n = '"Here is the two-silver registration fee." I set the signed form on the counter.';
+    none(at('b27'), 27, n, [{ ...bpay, quote: 'Here is the two-silver registration fee.' }, { ...B.commands.find((c) => c.type === 'guild.register'), quote: 'I set the signed form on the counter' }]);
+});
+
+// ------------------------------------------------------------------------------------------------ Bewegung
+test('B03/C05: planner, narrator and world read one local reach: a site of the town, or a standpoint where he is; a way beyond is a journey', () => {
+    // C M209 (Guild hall, Glassmere): "climb the shepherd's track with Corren toward the gorse bank"; B M389 (overland track
+    // above the tailrace, no settlement): "up the long slope to the shaft head itself"
+    const c = player(at('c209'), 209, R.c209.mes, R.c209.commands);
+    assert.match(lines(c), /LOCAL APPROACH — up the shepherd's track toward the gorse bank\. Follow the chosen movement; if the way takes him to a site of Glassmere, show his actual arrival there; he does not leave Glassmere in this reply\. Going beyond is a journey of its own/, 'until 6699fb75: "if the route takes him out to the selected local site, show his actual arrival"');
+    const b = player(at('b389'), 389, R.b389.mes, R.b389.commands);
+    assert.match(lines(b), /LOCAL APPROACH — the shaft head\. Follow the chosen movement; he stays at overland track above the tailrace: his standpoint changes within it, and no other place is reached in this reply\./);
+    const reach = (k) => plannerUser(planContext(at(k), content, buildCatalog(at(k), content)), 'x').split('\n').find((l) => l.startsWith('LOCAL REACH'));
+    assert.equal(reach('c209'), 'LOCAL REACH: go.to {"scene": …} ends at most at a site of Glassmere. Setting out for a destination outside Glassmere is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.');
+    assert.equal(reach('b389'), 'LOCAL REACH: go.to {"scene": …} keeps him at overland track above the tailrace, a standpoint within it. Setting out for a destination beyond it is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.');
+    // the world's take-over is the one the lines name, unchanged: M210's gorse bank outside the town stays refused …
+    const m210 = applyWorld(at('c210'), content, R.c210.raw, { msg: 210, prose: R.c210.mes });
+    assert.equal(m210.state.scene.at, 'loc.glassmere.guild_hall');
+    assert.ok(m210.rejected.some((x) => x.type === 'arrive' && x.rule === 'no_go'));
+    // … a site of the town reached by an approach is taken over
+    const text = 'I walk over to the old well behind the hall with Corren.';
+    const t = player(at('c209'), 209, text, [{ seq: 1, type: 'go', to: { scene: 'the old well behind the hall' }, quote: text, within: null }]);
+    const s = structuredClone(t.state); s.last = { ...(s.last || {}), outcome: t.outcome, input: text };
+    const w = applyWorld(s, content, { expected: {}, deltas: [{ seq: 2, type: 'arrive', at: { new: { name: 'the old well behind the hall', kind: 'site', parent: 'loc.glassmere' } }, evidence: 'stood at the old well behind the hall', with: ['npc.corren'], forced_by: null, open: null }] }, { msg: 210, prose: 'Alaric and Corren walked over and stood at the old well behind the hall.' });
+    assert.deepEqual([w.state.scene.at, w.rejected], ['loc.glassmere.the_old_well_behind_the_hall', []]);
+});
+
+test('B03/C05 protection: the known area (travel HUD) and a new destination in it are journeys; staying is no movement; a population\'s land is a standpoint', () => {
+    const s = at('c209');
+    const option = travelOptions(s, content).options.find((o) => o.to === 'realm.caelreth.the_north_downs_sheep_pastures' && !o.disabled);
+    const hud = player(at('c209'), 209, option.label, travelCommands(option));
+    assert.match(lines(hud), /^1\. GOES — to the North Downs sheep pastures/m);
+    assert.equal(hud.outcome.auth.gos.length, 1);
+    const fresh = player(at('c209'), 209, 'I set out for the gorse bank.', [{ seq: 1, type: 'go', to: { new: 'the gorse bank above the wolf-road bowl' }, quote: 'I set out for the gorse bank.', within: null }]);
+    assert.match(lines(fresh), /^1\. GOES — to the gorse bank above the wolf-road bowl/m);
+    const stay = player(at('c209'), 209, 'I stay here and wait for Corren.', [{ seq: 1, type: 'activity', kind: 'wait', what: 'wait for Corren', minutes: null, until: null, learn: null, teacher: null, material: null, quote: 'I stay here and wait for Corren.', tags: null, aspects: null, watch: null, shelter: null }]);
+    assert.doesNotMatch(lines(stay), /LOCAL APPROACH|GOES/);
+    assert.equal(stay.outcome.auth.gos.length, 0);
+    // in a population's land (C M269, the wolves' hollow below the shelf pasture) an approach is a standpoint, as the world has it
+    const hollow = at('c269'); const lines269 = plannerUser(planContext(hollow, content, buildCatalog(hollow, content)), 'x').split('\n');
+    assert.ok(lines269.includes('LOCAL REACH: go.to {"scene": …} keeps him at furze-choked hollow below the shelf pasture, a standpoint within it. Setting out for a destination beyond it is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.'), lines269.find((l) => l.startsWith('LOCAL REACH')));
+});

@@ -6,7 +6,7 @@ import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, namedLevel, goesFrom, otherEnd, isRoom } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, samePlace } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, newPlaceScope, gateAlias } from './movement.js';
+import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, newPlaceScope, gateAlias, localReach, localRestricted } from './movement.js';
 import { reportedContinuation } from './travel_continuation.js';
 import { sectionsOf, sectionId } from './sections.js';
 import { sceneSteps, localSceneDelta } from './extract.js';
@@ -46,7 +46,7 @@ import {
     progressKey, sameKinds, kindOf, populationAt, validEncounterLevels, realmOf, encounterArea,
 } from './domain.js';
 import { creatureContract } from './population.js';
-import { completeContract, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
+import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
 import { latchEvents, isHalt } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { isV2 } from './contract_terms.js';
@@ -1655,11 +1655,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     pendingRoadTime = pendingRoadTime.filter((y) => y !== x);
                 }
                 if (continuation?.delta === d && at.id !== s.scene.at) {
-                    const restricted = id => trueDungeonOf(s, id) || lineage(s, id).some(p => s.places[p]?.population);
+                    // OR282-B03/C05: the same reach the LOCAL APPROACH line names (movement.js localReach)
+                    const restricted = id => localRestricted(s, id);
                     const chosenTarget = continuation.choice.to;
                     const nearby = lineage(s, at.id).some(id => ['site','interior'].includes(s.places[id]?.kind)
                         && lineage(s, s.scene.at).includes(id));
-                    if ((continuation.choice.approach && (!settlementOf(s,s.scene.at) || settlementOf(s,at.id)!==settlementOf(s,s.scene.at))) ||
+                    if ((continuation.choice.approach && (!localReach(s, s.scene.at) || settlementOf(s,at.id)!==localReach(s, s.scene.at))) ||
                         ((!chosenTarget || continuation.choice.lodging || continuation.choice.within) && !nearby) || restricted(s.scene.at) || restricted(at.id) || !realmOf(s, s.scene.at)
                         || realmOf(s, s.scene.at) !== realmOf(s, at.id) || ['realm','region','settlement'].includes(s.places[at.id]?.kind)
                         || (settlementOf(s, at.id) && settlementOf(s, at.id) !== settlementOf(s, s.scene.at))) {
@@ -2831,6 +2832,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const r = q?.status === 'active' ? completeContract(s, content, q, emit, { step: k.seq, c: cPath, partial: k.partial === true }) : { ok: false, reason: 'the contract is no longer active' };
         k.done = true;
         if (r.ok) deskVisits.set(String(k.seq),sceneEpoch);
+        // OR282-C03: the settlement on his arrival tells what the desk at once tells: the payout and its split
+        if (r.ok) system.push(`TURNED IN — ${q.title}: the Guild paid ${r.pay} cp.${settlementSplit(s, content, q, r)}`);
         emit({ t: 'cmd.completed', d: { seq: k.seq, ok: r.ok, reason: r.reason ?? null } });
         if (!r.ok) system.push(`TURN-IN REFUSED — ${q?.title || k.quest}: ${r.reason}`);
     }
@@ -3981,6 +3984,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 }
                 const r = q && q.status === 'active' ? completeContract(s, content, q, emit, { step: k.seq, c: cPath, partial: k.partial === true }) : { ok: false, reason: 'the contract is no longer active' };
                 if (r.ok) { deskVisits.set(String(k.seq),sceneEpoch); settledAt.push({ quest: q.id, hall: s.scene.at }); }
+                // OR282-C03: the settlement on his arrival tells what the desk at once tells: the payout and its split
+                if (r.ok) system.push(`TURNED IN — ${q.title}: the Guild paid ${r.pay} cp.${settlementSplit(s, content, q, r)}`);
                 emit({ t: 'cmd.completed', d: { seq: k.seq, ok: r.ok, reason: r.reason ?? null } });
                 if (!r.ok) system.push(`TURN-IN REFUSED — ${q?.title || k.quest}: ${r.reason}`);
             }
@@ -4454,9 +4459,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             d = { ...d, lines: d.lines.filter(l => !reversed.includes(l)) };
             if (!d.lines.length) return;
         }
+        // OR282-C01: his own open purchase here (a BUY with its limit, the decision the booking below answers) names the
+        // lot he asked this seller to price. A reported line that is that lot (trade.js purchaseLines), where a standing
+        // position is not, answers his order: it neither reprices that position nor falls under its price ("loft, stew
+        // and bread for two" against the loft alone). Any other report of the same position keeps S13 as before
+        const orders = s.decisions.filter((x) => x.kind === 'purchase' && (x.max_cp !== null || x.any_price) && x.at === s.scene.at && (!x.seller || x.seller === seller));
+        const ordered = (a, b) => orders.some((x) => purchaseLines(x.what, [a]).length > 0 && purchaseLines(x.what, [b]).length === 0);
+        // the position a newly reported line (a) is of a standing one (b)
         const sameArticle = (a,b) => a.profile?.kind === 'gear' || b.profile?.kind === 'gear'
             ? normText(a.what) === normText(b.what)
-            : sameWant(a.what,b.what) && sameWant(b.what,a.what);
+            : sameWant(a.what,b.what) && sameWant(b.what,a.what) && !ordered(a, b);
         // Build .142 (§3.3, §6.1): every line carries its terms (dealTerms) on the planner path; the price of a line is
         // the one its own words carry, never a coin amount found elsewhere in the reply. A line whose figures disagree,
         // or whose words carry no price at all, is not recorded (the story is told so); a line with a price that does

@@ -9,7 +9,8 @@ import { nearDungeons, dungeonText, rankText, guildRecord, trueDungeonOf } from 
 import { clearOf, clearDone, clearTarget, clearReference, cullPopulation, slotNameOf, floorAt } from './living.js';
 import { O, S, I, E, A, N, validate } from './schema.js';
 import { extractJsonObject } from './json.js';
-import { setFactEvents, perceivers, knows, truth, currentFacts, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
+import { setFactEvents, perceivers, knows, truth, currentFacts, entityLabel, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
+import { formatCoin } from '../economy.js';
 import { settleQuest } from '../party_rewards.js';
 import { awardXp, questXp, splitPool } from '../progression.js';
 import { lifeStageOf } from './population.js';
@@ -839,6 +840,22 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
     // Teil C (N4, §8.5): the turn-in of a contract v2 is his report to the people at the counter
     if (v2) reportEvents(s, q).forEach(emit);
     return { ok: true, pay, xp, transfers, ready: !!q.ready, verification: q.ready_note || null, ...(v2 ? { result: check.result, tier: check.tier } : {}) };
+}
+
+const coinText = (cp, content) => `${cp} cp${cp >= 10 ? ` (${formatCoin(cp, content)})` : ''}`;
+/**
+ * The split of one settled payout (completeContract's result): what was paid to whom now, what Alaric keeps, his wallet,
+ * what is still owed. One text for the turn-in at the desk and the turn-in on arrival (OR282-C03: until then only the
+ * desk said it; on arrival the shares were paid unannounced and a share was paid again by hand). '' without shares.
+ */
+export function settlementSplit(s, content, q, r) {
+    const label = (id) => (id === 'guild' ? 'the Guild' : entityLabel(s, id));
+    const shared = (r.transfers || []).map((t) => `${label(t.to)} ${coinText(t.cp, content)}`);
+    const unpaid = Object.values(s.party?.claims || {}).filter((a) => a.source === q.id && a.paid < a.amount);
+    if (!shared.length && !unpaid.length) return ` Wallet ${coinText(s.entities.pc.sheet.coin_cp, content)}.`;
+    const net = r.pay - (r.transfers || []).reduce((sum, t) => sum + t.cp, 0);
+    const retained = net < 0 ? `Alaric contributes ${coinText(-net, content)} from his own funds` : `Alaric retains ${coinText(net, content)} from the payout`;
+    return ` Paid now: ${shared.join(', ') || 'no transfers'}. ${retained}; wallet ${coinText(s.entities.pc.sheet.coin_cp, content)}. ${unpaid.length ? 'Outstanding: ' + unpaid.map((a) => label(a.who) + ' ' + coinText(a.amount - a.paid, content) + (s.entities[a.who]?.status === 'dead' ? ' (payment blocked: deceased)' : '')).join(', ') + '.' : 'No outstanding shares.'}`;
 }
 
 /**

@@ -3,5 +3,162 @@
  "reference_sha": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
  "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again.",
  "rules": [],
- "cases": {}
+ "cases": {
+  "b16-rogue-sale#22": {
+   "fingerprint": "sha256:5f1247bc687d563a8c12f9b42f25bb2adb894fbd3f71a54d614508b86cbbf55c",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b16-rogue-sale#68": {
+   "fingerprint": "sha256:c8faa305d6f186bfc6fa7bd84111d99a143c328167dc5123263f2c764e466fa0",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-mage#18": {
+   "fingerprint": "sha256:c8247e035397e1c296fb69f4d5d612db34e0837cb0fc565866d523cd5b284356",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-mage#68": {
+   "fingerprint": "sha256:e17f129bbe38ae03f519f596cebcdd6853f8f7ddb2e98b39c9cf51793dcc9eb5",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-mage#82": {
+   "fingerprint": "sha256:d52f2cf54091afdb760328e260710d41a34a5601fc52a0f2444fe47f8465ad5a",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-mage#138": {
+   "fingerprint": "sha256:9d24d878e4b4b4642a6104e7270011f7b1bd369b73ab1723a6433f6c793c7ef7",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-mage#212": {
+   "fingerprint": "sha256:2508170e4c31cc744a5faf587d525e476e09be20767f13a21acb5aafaa9bb222",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-rogue#22": {
+   "fingerprint": "sha256:388f95b6ea52f1752f25f18aa0d21c68ca5f80c6319b5655544f192dda7b5917",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-rogue#92": {
+   "fingerprint": "sha256:491d24c49c3187506f2d1395c89916bba97fbbb55707ed6b93eb3a3f35dc0061",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-rogue#116": {
+   "fingerprint": "sha256:ee6f517131d391a6694bf3162b145795b1464d7b7d37710cf708b84139bd6245",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-rogue#156": {
+   "fingerprint": "sha256:6652c9f9b2b9e887f83d8012b7c78bfa10aebcbc7e81992fd2b5fdc13532f930",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-rogue#218": {
+   "fingerprint": "sha256:e687048c1a5d1d11f2e65145a4013d7893ede94eed41a22a7cdd18b44170a8e8",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-warrior#114": {
+   "fingerprint": "sha256:268568e624c6e3f3fe4ccd07f2646f70084c9530c53caa8730bd41780535d1ea",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-warrior#158": {
+   "fingerprint": "sha256:f853c7db83d96eafafffcee080cb7e6837afb4199bab881c255ce5fa3ad91238",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-warrior#214": {
+   "fingerprint": "sha256:251c536868714139c31c799d503622942b67076c87e2fb65739f89c14af3a1fb",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-warrior#254": {
+   "fingerprint": "sha256:d96cb871499c471a177dc7ba2798aad9c8b48ea1c8013f9a8cb8cebc4ee45b25",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-warrior#296": {
+   "fingerprint": "sha256:049c2ebdc0d244ab2fc0f0cb083e774f988ed4b9811a5c9f84592a1fae4988a9",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b17-warrior#336": {
+   "fingerprint": "sha256:7df511d2ad9d49cb7ff33d07af04d49dc330cd80cf0bdb691e1423c4919094db",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b18-mage#20": {
+   "fingerprint": "sha256:5cf2c64efdcf515256f7dfc6ebc4f88dc5704b0ab50a6b0af9aab752ef0a4fbe",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b18-rogue#26": {
+   "fingerprint": "sha256:6f8e1914d136fb5f1c9ff765cf9e8eadf294a6dd2d671a725a3441831ea7b83f",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b18-warrior#32": {
+   "fingerprint": "sha256:ce59a459869e679ea98ae2f36957c95550168920601692766656050f9c5ffbbd",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b18-warrior#158": {
+   "fingerprint": "sha256:b11be3c859c2a3f6070bb448aa5570aa5e637d78d299578747ea8fe8be8a7736",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b18-warrior#254": {
+   "fingerprint": "sha256:1e8119cf2774b67642a0b940890c45f5040d15f01da7f8c2fe25368f875e4cdb",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b18-warrior#314": {
+   "fingerprint": "sha256:592622f6b4c44993e942eb1f9d17dec24b970c45e318174ac6558287a8ee0383",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b19-mage#36": {
+   "fingerprint": "sha256:d8f864ee0ad6911a2b94b1a5b0e33ef337f32803956d9fd600b9c4e53fdec683",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b19-mage#130": {
+   "fingerprint": "sha256:62aed16a9e82c8a125a143f2375f2319fb909f07b197b43e5ddf40dd07a3f74d",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b19-rogue#32": {
+   "fingerprint": "sha256:0964b5eaff609ad95879961293538df274145f18a691ff6c8ad387d33d7fe657",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b19-warrior#38": {
+   "fingerprint": "sha256:3809e5c5ccefbc7b7aae5e54e988ac77aeb14db74652f52ccbc298195b658302",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b19-warrior#158": {
+   "fingerprint": "sha256:c8a3b9624552fca39b49174ba90b22934c64150bb9bd551c7b7dcbc0155319f3",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b19-warrior#310": {
+   "fingerprint": "sha256:f4931fa690fbab267144c3d9e1a7ce6f928568317da754385773884771477208",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b19-warrior#400": {
+   "fingerprint": "sha256:47d3d71a46eed3387b3c36f310775671e011e6eca709cd9ff09586b13c79c819",
+   "category": "protocol",
+   "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  }
+ },
+ "engine": "4.3.0-c.6.6.283"
 }

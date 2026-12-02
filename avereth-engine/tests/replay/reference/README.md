@@ -29,7 +29,7 @@ Probe der Einordnung: Die 1.482 historischen Abweichungen .126 → .282 verteile
 
 ## Historische Vollprüfung (nur bei konkretem Bedarf)
 
-Die .126-Baseline (`b8d2af4b`), die 23 Abnahmelisten der Kette von `accepted_user07_a.json` bis `accepted_r282.json`, die 29 Listen `accepted_*_vs_126.json`, die 28 Einzeltests dieser Listen und die Modern-Kette (`baseline.json` mit `rank263` … `pulse269`) liegen unverändert am Commit `920d1d7b` (`avereth-engine/tests/replay/`). Ein Vergleich eines späteren Engine-Stands mit dieser Kette:
+Die .126-Baseline (`b8d2af4b`), die 23 Abnahmelisten der Kette von `accepted_user07_a.json` bis `accepted_r282.json`, die 29 Listen `accepted_*_vs_126.json`, die 29 Einzeltests dieser Listen und die Modern-Kette (`baseline.json` mit `rank263` … `pulse269`) liegen unverändert am Commit `920d1d7b` (`avereth-engine/tests/replay/`). Ein Vergleich eines späteren Engine-Stands mit dieser Kette:
 
 ```bash
 git worktree add ../avereth-replay-126 920d1d7b8e4e5bcf0927bbdf91431c52473b4310

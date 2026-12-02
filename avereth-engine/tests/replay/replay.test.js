@@ -2,7 +2,7 @@
 // Repository-Konsolidierung 02.12.2026: the reference is the output of product .282 (920d1d7b), written by --rebase after
 // the .126 baseline (b8d2af4b) with its whole chain of accepted lists showed 0 open and 0 stale differences (1,482
 // differing records, each accepted with its exact output). The .126 baseline, the 52 accepted lists (23 of the chain,
-// 29 *_vs_126) and the 28 tests of the lists are archived at 920d1d7b (tests/replay/reference/README.md). The full corpus (~75 s) is checked by
+// 29 *_vs_126) and the 29 tests of the lists are archived at 920d1d7b (tests/replay/reference/README.md). The full corpus (~75 s) is checked by
 // `npm run replay:check`; this suite replays four small runs: Batch19 Mage (the integration chain), Batch19 Rogue,
 // Batch18 Mage (with a failed extraction) and the Batch16 Rogue sale (record 78, a money case).
 import test from 'node:test';

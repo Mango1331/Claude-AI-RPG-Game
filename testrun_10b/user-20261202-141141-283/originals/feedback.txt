@@ -1,0 +1,14 @@
+Musik und Bilder klappen. bei der ersten aktion nach charactererstellung beim zur Gildenhalle gehen hat sich die Musik 2 mal geändert. war nicht störend aber checke nicht warum. weil wir 2 reisen haben? einmal Stadt und dann Gilde? vllt da nur den ankunftsort.
+Hintergrundgeräusche hört man quasie gar nicht die meisten da die Musik das übernimmt. vllt orte entscheiden wo es nur hintergrundgeräusche sind zb schmiede.
+
+
+haben wir die desing frage ob wir quests direkt beim gilden betreten generieren nicht umgesetzt? Das würde es besser mit Narrator Beschreibung machen damit der nicht fälschlicherweiße sagt es gibt gerade keine und falls ein PULSe Encounter kommt sich andere Abenteurer nicht quests ausdenken die am ende gar nicht auf dem board erscheinen.
+
+können wir den Hintergrund des chattes dunkel lassen aber minimal durchsichtig? also nicht ganz durchsichtig aber so dass man ein wenig der farbe durchsehen kann ohne es ganz zu erkennen? da können wir ja mal rumspielen was am besten aussieht mit den neuen hintergrundbildern.
+
+nach dem vielen technischen und UI dingen sollten wir vielleicht eine neue Performance Forschung machen oder noch schauen was von der letzten Performance Forschung noch da ist und wie wir optimieren können. es muss nicht super schnell sein dafür ist unsere Architektur zu groß aber ausreiser dürfen keine 3 Minuten dauern und durchschnitt sollte sich schon unterhalb von 1 Minute aufhalten auch wenn mein ursprüngliches ziel von 30/40 Sekunden unrealistisch scheint.
+
+Neue QUest ausprobiert. war sehr ereignislos aber ist ja okay wenn PULSE nicht anhaut und der Narrator nichts selber erfindet.
+aber engine sagt ist Ready für Turn in aber Auträge tab gibt mir nicht den button für zurücklaufen für abgabe an sondern immer noch "zum ziel gehen". Anscheinend ist der turn in ein wenig ungenau hier. es zeigt beim ankommen am ziel Ready für turn in aber ist nicht abgabebereit. Ist ja ansich gut das ich checken auch in eine extra Nachricht tun muss aber dann darf nicht fälschlicherweiße Ready für turn in kommen wenn es dann nicht Ready ist.
+
+bei der Reise hat man hintergrundgeräusche schon gehört da da die musik ruhiger und leiser ist. 

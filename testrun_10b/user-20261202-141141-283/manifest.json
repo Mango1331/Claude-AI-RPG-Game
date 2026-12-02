@@ -1,0 +1,69 @@
+{
+  "run": "User23",
+  "archive_date": "2026-12-02",
+  "source": "four user uploads in this conversation",
+  "chat_basename": "Avereth Engine Test v4 - 2026-12-02@14h11m41s110ms",
+  "message_indices": "M0–M44, active selected snapshot",
+  "messages": 45,
+  "event_records": 41,
+  "events": 335,
+  "events_match_chat_records": true,
+  "seed": 1729107970,
+  "engine_build_observed": "4.3.0-c.6.6.283",
+  "installation_commit": "not independently established",
+  "guided_reference_commit": "8e94fc3576ddb5663ca11d08c24c693ff00998d9",
+  "remote_main_before_archive": "baffbdec482f0cbbd92d550ce1f94cd64c0a5ee6",
+  "remote_development_head": "8e94fc3576ddb5663ca11d08c24c693ff00998d9",
+  "ST_version": "1.19.1, release 82b64a45c",
+  "Node_version": "24.19.0",
+  "model_observed": "zai-org/GLM-5.3-Flash",
+  "privacy": "One Windows user-directory component in the ST log replaced with [REDACTED]; no provider keys, bearer tokens or nonempty credential assignments found by the recorded patterns; no exhaustive secrecy guarantee. Original upload remains outside git.",
+  "files": [
+    {
+      "kind": "Chat-JSONL",
+      "uploaded_name": "Avereth Engine Test v4 - 2026-12-02@14h11m41s110ms.jsonl",
+      "source_bytes": 642473,
+      "source_sha256": "a34b571a5412383ad03ff1436975e05af9373c0964a8a1fa30522346bb2377e4",
+      "archive_path": "originals/chat.jsonl",
+      "archive_bytes": 642473,
+      "archive_sha256": "a34b571a5412383ad03ff1436975e05af9373c0964a8a1fa30522346bb2377e4",
+      "redactions": 0,
+      "byte_identical": true
+    },
+    {
+      "kind": "Eventexport",
+      "uploaded_name": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-02@14h11m41s110ms_].json",
+      "source_bytes": 210489,
+      "source_sha256": "c510fe6d0b4fa2dd40c3be3516082ba68d5a1c204ec5b754499172e39d349177",
+      "archive_path": "originals/events.json",
+      "archive_bytes": 210489,
+      "archive_sha256": "c510fe6d0b4fa2dd40c3be3516082ba68d5a1c204ec5b754499172e39d349177",
+      "redactions": 0,
+      "byte_identical": true
+    },
+    {
+      "kind": "spontanes Nutzerfeedback",
+      "uploaded_name": "Userfeedback Spielgefühl(20261202-144408).txt",
+      "source_bytes": 2218,
+      "source_sha256": "dc40563f29dbee38a32a9a16e12bb7e192fcaa481bb0fc62d85856d9ba4729af",
+      "archive_path": "originals/feedback.txt",
+      "archive_bytes": 2218,
+      "archive_sha256": "dc40563f29dbee38a32a9a16e12bb7e192fcaa481bb0fc62d85856d9ba4729af",
+      "redactions": 0,
+      "byte_identical": true
+    },
+    {
+      "kind": "ST-Log",
+      "uploaded_name": "ST_2026-12-02_14-11-08.txt",
+      "source_bytes": 6448662,
+      "source_sha256": "8b332dbffd5d19e6158b713c1b545207011156b78893db22902a388f83901415",
+      "archive_path": "originals/st_log_01.txt.gz",
+      "archive_bytes": 1328891,
+      "archive_sha256": "b435288d23a6e7485f98bd5361fe4ebc7cf82c46e77bf0b178d3d69004388808",
+      "redactions": 1,
+      "compression": "gzip, lossless after path redaction",
+      "uncompressed_archive_sha256": "82f1b3b83b04731fcfd5a5ee59439b73d58aad3d66ff96eb543b0f472ed12681",
+      "encoding": "UTF-16LE with BOM, original line endings retained"
+    }
+  ]
+}

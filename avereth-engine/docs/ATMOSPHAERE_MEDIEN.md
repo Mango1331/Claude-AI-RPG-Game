@@ -37,6 +37,10 @@ Weitere Schalter des Skripts:
 
 **Ohne PowerShell:** derselbe Installer läuft mit Node (gehört zu SillyTavern): `node install_media.mjs --source "D:\Avereth_Assets" --sillytavern "C:\SillyTavern"` (Vorschau), danach mit `--execute`. **Ganz von Hand:** `backgrounds\*` nach `data\default-user\backgrounds\`, `audio\music\*` nach `data\default-user\assets\bgm\`, `audio\ambience\*` nach `data\default-user\assets\ambient\` kopieren.
 
+**Rückgabewert:** 0 = alle Pflichtdateien vollständig (bzw. in der Vorschau: der Plan würde sie vervollständigen); 1 = mindestens eine Pflichtdatei fehlt, hat eine andere Größe, ist keine gewöhnliche Datei oder weicht ab und wurde nicht ersetzt (der Bericht nennt sie); 2 = Abbruch (falscher Pfad, falscher Benutzer, ffmpeg fehlt für `-OggKopien`). OGG-Kopien sind optional: eine nicht erstellte Kopie steht im Bericht, ändert den Rückgabewert aber nicht. Eine vorhandene korrekte Zieldatei zählt auch ohne ihre Quelldatei als vollständig.
+
+**Arbeitsdateien:** Während einer OGG-Konvertierung und beim Schreiben des Nachweises legt der Installer eigene Dateien mit eindeutigem Namen an (`…<Zufallskennung>.avereth-tmp`) und entfernt nur diese. Andere Dateien – auch solche mit ähnlichem Namen – rührt er nicht an. Benutzer ist nur ein echter Ordner direkt unter `data\` (nicht `.` oder `..`).
+
 **Installationsnachweis:** `SillyTavern\data\<Benutzer>\avereth_media_install.json` listet jede vom Installer geschriebene Datei mit SHA256. Nur diese Dateien kann `-Entfernen` löschen, und nur unverändert; ohne Nachweis wird nichts gelöscht. Die Medien liegen außerhalb des Engine-Ordners und bleiben bei jedem Engine-Update erhalten.
 
 ## 2. Bedienung
@@ -56,5 +60,5 @@ Weitere Schalter des Skripts:
 ## 4. Grenzen
 
 - Medieninhalte (Bild-/Klanginhalt, Laufzeiten, Lautheit, Schleifenpunkte, Lizenzen) sind nicht geprüft; es gibt keine Lautheitsangleichung.
-- Ein Gasthaus, dessen Name kein Gasthauswort enthält und dessen Wirt als „innkeeper“ geführt wird, gilt als allgemeiner Innenraum (Wortgrenze der vorhandenen Gewerbeerkennung, nicht Teil von IMM).
+- Ein Gasthaus ohne Gasthauswort im Namen erhält die Tavernenatmosphäre, wenn dort ein Wirt („innkeeper“) belegt ist (rein kosmetische Erkennung seit der Restkorrektur K3; die Gewerbeerkennung der Engine bleibt unverändert). Ohne belegten Wirt bleibt es ein allgemeiner Innenraum.
 - Mobilgeräte sind nicht optimiert; auf iOS lässt sich die Lautstärke per Skript nicht setzen.

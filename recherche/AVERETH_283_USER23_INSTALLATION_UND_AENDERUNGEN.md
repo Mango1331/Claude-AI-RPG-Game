@@ -2,7 +2,7 @@
 
 **02.12.2026 · Vorbereiteter persönlicher Teststand: `8e94fc3576ddb5663ca11d08c24c693ff00998d9` auf `experiment/211-openrouter-helper-single-runner`.** Engine `4.3.0-c.6.6.283`, Erzählervertrag `4.3.0-c.6.6.282`. Enthalten sind .278–.282, IMM einschließlich R1–R7 und das gesamte OR282-Korrekturpaket einschließlich C01-Unterkunft.
 
-Der Nutzer hat Dokumentationspflege und die Installationsanleitung für den nächsten persönlichen Usertest beauftragt. Der Code hat technisches GPT-GO ([OR282 §17](AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01), [IMM §7](AVERETH_283_IMM_GPT_DIFFREVIEW.md#7-abschlussreview-r6r7-am-02122026)). Installation und Start wurden hier nicht ausgeführt oder beobachtet. **Letzter archivierter persönlicher Test bleibt User22 auf .277.** User23 bekommt nach dem ersten Upload einen eigenen Runordner.
+Der Nutzer hat Dokumentationspflege und die Installationsanleitung für den nächsten persönlichen Usertest beauftragt. Der Code hat technisches GPT-GO ([OR282 §17](AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01), [IMM §7](AVERETH_283_IMM_GPT_DIFFREVIEW.md#7-abschlussreview-r6r7-am-02122026)). Diese Anleitung entstand vor User23. Inzwischen ist der [erste persönliche Run auf .283](../testrun_10b/user-20261202-141141-283/README.md) mit GPT-Review archiviert; der genaue installierte Git-Commit bleibt unbekannt. Die Anleitung bleibt auf `8e94fc35` gepinnt.
 
 ## 1. Was du für diese Installation brauchst
 

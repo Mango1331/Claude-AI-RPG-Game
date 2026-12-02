@@ -65,5 +65,11 @@
       "uncompressed_archive_sha256": "82f1b3b83b04731fcfd5a5ee59439b73d58aad3d66ff96eb543b0f472ed12681",
       "encoding": "UTF-16LE with BOM, original line endings retained"
     }
-  ]
+  ],
+  "narrator_contract_observed": "4.3.0-c.6.6.282 (first actual narrator request)",
+  "user_inputs": 22,
+  "assistant_messages": 23,
+  "engine_turns": 21,
+  "narrative_responses": 19,
+  "physical_requests_in_ST_log": 48
 }

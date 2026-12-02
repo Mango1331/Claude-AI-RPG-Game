@@ -1,0 +1,58 @@
+{
+  "narrator": {
+    "calls": 19,
+    "prompt_min": 11729,
+    "prompt_max": 13497,
+    "prompt_mean": 12862.894736842105,
+    "completion_min": 217,
+    "completion_max": 516,
+    "max_tokens": [
+      4096
+    ],
+    "stream": [
+      false
+    ]
+  },
+  "extractor": {
+    "calls": 20,
+    "prompt_min": 14370,
+    "prompt_max": 15942,
+    "prompt_mean": 15237.45,
+    "completion_min": 36,
+    "completion_max": 889,
+    "max_tokens": [
+      4000
+    ],
+    "stream": [
+      false
+    ]
+  },
+  "planner": {
+    "calls": 7,
+    "prompt_min": 13172,
+    "prompt_max": 14193,
+    "prompt_mean": 13585.142857142857,
+    "completion_min": 19,
+    "completion_max": 75,
+    "max_tokens": [
+      2000
+    ],
+    "stream": [
+      false
+    ]
+  },
+  "board": {
+    "calls": 2,
+    "prompt_min": 3471,
+    "prompt_max": 4739,
+    "prompt_mean": 4105,
+    "completion_min": 1051,
+    "completion_max": 1065,
+    "max_tokens": [
+      3000
+    ],
+    "stream": [
+      false
+    ]
+  }
+}

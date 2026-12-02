@@ -1,8 +1,8 @@
 # Avereth – aktuelle Testbasis
 
-**Nächster Test User23 ist vorbereitet:** [Neuinstallation .283 auf `8e94fc35`, Einstellungen und Änderungen seit User22](../recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md). Technisches GPT-GO; persönliche Installation/Start und reale Medientests noch nicht bestätigt. Kein leerer Runordner als vermeintlicher neuer Test angelegt.
+**User23 auf .283 ist archiviert und unabhängig von GPT ausgewertet:** [Originale/Manifest](user-20261202-141141-283/README.md), [Runreview](user-20261202-141141-283/REVIEW.md), [Feedback/Ideen](user-20261202-141141-283/USER_FEEDBACK_REVIEW.md), [Performance](user-20261202-141141-283/PERFORMANCE.md). M0–M44, 22 Eingaben, 41 Eventrecords/335 Events, Seed 1729107970; Snapshot endet mit PC-Tod. Exakter installierter Commit unbekannt, angeleitete Referenz `8e94fc35`. Ein bestätigter READY-Anzeigefehler; kein Produktpatch. Claude-/Codex-Gegenreview und gemeinsame Entscheidung stehen aus.
 
-**Letzter archivierter persönlicher Test bleibt User22 auf .277** (M0–62, T1–27). Originale gegen Manifest geprüft, ST-Log mit redigiertem Benutzerordner. Die User22-/Gegenreviewkorrekturen und nachfolgenden Entwicklungsstufen sind bis zum vorbereiteten .283-Gesamtstand enthalten. User21/.276 bleibt separat erhalten.
+User22 auf .277 und User21 auf .276 bleiben als frühere persönliche Tests vollständig erhalten. Die OpenRouter-Serie ist eine eigene KI-geführte Quelle.
 
 | Quelle | Zweck |
 |---|---|

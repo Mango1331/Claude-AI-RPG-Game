@@ -1,12 +1,12 @@
 # Avereth Engine – aktueller Projektstand
 
-**02.12.2026 · Engine .283 auf `8e94fc35`, Erzählervertrag .282. IMM und OR282 einschließlich C01-Unterkunft technisch unabhängig geprüft. Kein offener Pflichtfix aus diesen Gegenreviews. Als Nächstes ist die Neuinstallation für User23 vorbereitet; tatsächliche Installation und Testbeginn sind noch unbekannt.**
+**02.12.2026 · Engine .283 auf `8e94fc35`, Erzählervertrag .282. IMM und OR282 einschließlich C01-Unterkunft technisch unabhängig geprüft. Kein offener Pflichtfix aus diesen Gegenreviews. User23 ist inzwischen auf .283 archiviert und von GPT ausgewertet: ein bestätigter READY-Anzeigefehler, Gegenreview/Patchentscheidung noch offen.**
 
 [Neuinstallation und alle wesentlichen Änderungen seit User22](recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md) · [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](02_DESIGN_KANON.md) · [Register](ideenregister/REGISTER.md)
 
 ## Verifizierte Referenzen
 
-Remote-Abgleich für diese Übergabe: main `48905068a000f1920d2296b120106befb1903815`, Entwicklungsbranch `8e94fc3576ddb5663ca11d08c24c693ff00998d9`. Der neue Dokumentationscommit ändert den Produktstand nicht.
+Remote-Abgleich für diese Übergabe: main `5c04795c0761f12088998de41096503c35a8ebaa`, Entwicklungsbranch `8e94fc3576ddb5663ca11d08c24c693ff00998d9`. Der neue Dokumentationscommit ändert den Produktstand nicht.
 
 | Zweck | Belegter Stand |
 |---|---|
@@ -14,9 +14,10 @@ Remote-Abgleich für diese Übergabe: main `48905068a000f1920d2296b120106befb190
 | Technisch geprüfter Gesamtstand / vorbereitete Installationsreferenz für User23 | derselbe Commit; Engine `4.3.0-c.6.6.283`, Narratorrevision `4.3.0-c.6.6.282` |
 | Vorheriger reiner IMM-Korrekturstand | `6699fb75`, Produkt `9c25d4ea`; vollständig im neuen Gesamtstand enthalten |
 | Mechanische Basis vor IMM/OR282 | `.282` mit GPT-282-R1/R2 · `920d1d7b` |
-| Letzter archivierter persönlicher Test | **User22 auf .277**, Produkt `cd5a9536`, Werkzeug-HEAD `27bd6846`; [Originale/Manifest](testrun_10b/user-20261130-195255-277/README.md), [GPT-Review](testrun_10b/user-20261130-195255-277/REVIEW.md), [Claude-Gegenreview](testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md) |
+| Vorheriger persönlicher Test | **User22 auf .277**, Produkt `cd5a9536`, Werkzeug-HEAD `27bd6846`; [Originale/Manifest](testrun_10b/user-20261130-195255-277/README.md), [GPT-Review](testrun_10b/user-20261130-195255-277/REVIEW.md), [Claude-Gegenreview](testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md) |
+| Letzter archivierter persönlicher Test | **User23 .283**, M0–M44, Seed 1729107970, [Originale und GPT-Review](testrun_10b/user-20261202-141141-283/README.md); installierter Commit nicht eindeutig belegt |
 | Zuvor ausdrücklich freigegebener persönlicher Teststand | `.276`, `d2a4ba58`, User21; historisch, keine aktuelle Installationsempfehlung |
-| Tatsächlich aktuell im persönlichen SillyTavern installiert | **unbekannt**; der Nutzer hat jetzt Dokumentationspflege und Anleitung für den nächsten Test beauftragt, keine ausgeführte Installation berichtet |
+| Tatsächlich aktuell im persönlichen SillyTavern installiert | Build .283 im User23-Export belegt; exakter installierter Commit unbekannt, Anleitung `8e94fc35` |
 | Fester Kontinuitätsvergleich | `experiment/211-scene-continuity`, `c2ddc780`; keine fortlaufende Entwicklung |
 | main | Dokumentation und Originalarchive; Produktcode ausschließlich auf dem Entwicklungsbranch |
 
@@ -36,11 +37,11 @@ Die abschließende Core-Suite 3654/3654 und der Replaylauf für `8e94fc35` sind 
 
 ## Nächste Schritte
 
-1. **User23 vorbereiten und natürlich spielen:** [gepinnten Gesamtstand installieren](recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md). Seit .277 auch Kartenbeschreibung und Lorebook ersetzen; Preset unverändert. Neue Kampagne, bestehende persönliche Providerwerte beibehalten, Engine-Kontextplan v2 mit flexiblem Budget 2400 und Regelkontingent 800 prüfen. GPT hat das persönliche Profil nicht verändert.
-2. **IMM im Spiel praktisch prüfen:** Dateien/Installer, erster Ton, Bild-/Klangeindruck, Titelwechsel, Stumm/Sperre, Dynamic Audio, Reload/Revision. Die offenen [A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) bleiben bis zu tatsächlichen Nutzerbelegen offen.
+1. **User23-Gegenreview:** [GPT-Review](testrun_10b/user-20261202-141141-283/REVIEW.md), [Feedback/Ideen](testrun_10b/user-20261202-141141-283/USER_FEEDBACK_REVIEW.md) und [Performance](testrun_10b/user-20261202-141141-283/PERFORMANCE.md) anhand der Originale unabhängig durch Claude/Codex gegenprüfen. R1: Systemzeile READY trotz nicht erfülltem D1a-Anker; kein zusätzlicher Untersuchungszwang. Danach gemeinsame gezielte Patchentscheidung. Keine neue Implementierung oder bezahlte Performanceforschung durch den Upload.
+2. **IMM im Spiel praktisch prüfen:** Dateien/Installer, erster Ton, Bild-/Klangeindruck, Titelwechsel, Stumm/Sperre, Dynamic Audio, Reload/Revision. Funktionierende Bilder/Musik sind in User23 persönlich berichtet, die offenen [A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) bleiben bis zu tatsächlichen Nutzerbelegen offen.
 3. **Beobachtung statt neuer Patchschleife:** natürliches Reise-/Spieltempo, lokale Bewegung vs. Reise, NPC-Kontinuität, Handel/Unterkunft und Partyabrechnung. §13/§17 trennt KI-Wachschleifen, erfundene Ausrüstung und fortsetzbare Prosaabweichungen von belegten Zustandsfehlern. Neue Wortlaute allein eröffnen keine weitere Korrekturrunde.
 4. **Technischer Dokumentationsrest:** Replay-Referenz-Rebase nach OR282 durch den Implementierer noch nicht veröffentlicht. Keine Spielstands-/Installationsvoraussetzung. Keine neue Vollabnahme nur dafür und keine kostenpflichtige Providerprobe ohne aktuellen Auftrag/Budget.
-5. **Nächster Upload:** eigener Runordner für User23 nach [01](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf); tatsächlichen Commit, Originale und spontanes Feedback sichern, kumulative Zwischenstände nicht doppelt zählen.
+5. **Nächster Upload:** weitere User23-Zwischenstände im bestehenden Runordner nach [01](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf); tatsächlichen Commit, Originale und spontanes Feedback sichern, kumulative Zwischenstände nicht doppelt zählen.
 
 Keine allgemeine Produktfreigabe, keine Beta, kein Produktmerge. Spielstandskompatibilität/Migration über Builds hinweg bleibt vor Beta nicht erforderlich. Budget und etwaige neue Produktarbeiten werden nicht aus alten Chats fortgeschrieben.
 

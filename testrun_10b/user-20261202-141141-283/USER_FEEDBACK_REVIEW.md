@@ -1,0 +1,16 @@
+# User23 – spontanes Spielgefühl, Wünsche und Entscheidungslage
+
+[Unverändertes Original](originals/feedback.txt). Das Feedback sind unmittelbare Spielereindrücke; keine nachträgliche technische Beweisführung und kein vollständiges Pflichtenheft. [Technischer Review](REVIEW.md), [Messdaten](PERFORMANCE.md).
+
+| Nutzerfeedback | Einordnung und nächster Umgang | Register |
+|---|---|---|
+| Musik und Bilder funktionieren | Positiver persönlicher Nachweis. Keine pauschale Abnahme aller Dateien, Autoplay-/Revisions-/Handbedienfälle daraus ableiten. | UI-19, UI-I7 |
+| Bei erstem Gang in die Gilde zwei Musikstarts; nicht störend | Beobachten. Keine zwei Reisen gebucht. Siedlung → Gilde ist erklärbar; tatsächliche Titelabfolge nicht protokolliert. Ankunftsorientierte Beruhigung der Wechsel wäre Komfort, nicht automatisch ein Korrekturauftrag. | UI-I7 |
+| Umgebung geht unter der Musik unter, bei Reise besser hörbar | Gewünschte Klangabstimmung. Zuerst Aufnahmepegel und vorhandene Kanalregler betrachten. Nur Umgebungsgeräusch an bestimmten Orten, etwa Schmiede, ist ein erhaltener Vorschlag; genaue Orts-/Lautstärkeregel offen. | UI-I7 |
+| Brett bereits beim Betreten erzeugen | Gewünschte Richtung erneut konkretisiert. QUEST-06 war bisher nicht umgesetzt/vorgeschlagen. Kein Nachweis einer schon beschlossenen übersehenen Implementation. Erzeugung vor Narration kann Konsistenz helfen, verschiebt aber zunächst die Wartezeit zur Ankunft und senkt nicht automatisch die Zahl der Aufrufe. Spielerwissen und tatsächliches Lesen weiter trennen. | QUEST-06 |
+| Chat dunkel, geringfügig durchscheinend | Komfortwunsch. Zuerst vorhandene ST-Theme-Einstellungen prüfen, eigener Engine-CSS-Umbau nicht beauftragt. Transparenzgrad und konkrete Darstellung sind offen. Keine persönliche Einstellung geändert. | UI-28 (neu) |
+| Performance: Ausreißer nicht drei Minuten; Durchschnitt unter einer Minute; alte Forschung zuerst nutzen | Gewünschter Qualitätsrahmen. 19 gemessene narrative Antworten: Median 49,1 s, Mittel 57,7 s, Maximum 197,3 s; sieben über 60 s. Der Mittelwert erfüllt den Rahmen knapp, die Spitzen nicht. Vorhandene Forschung F mit diesen neuen Originaldaten gezielt abgleichen; kein neuer großer Forschungsauftrag/Budget allein durch die Anregung. | TECH-01, TECH-05, PROZ-04 |
+| Neuer Auftrag ereignisarm, ohne PULSE okay | Akzeptierter ruhiger Verlauf, kein Anlass zu zusätzlichen Pflichtbegegnungen oder Questmonster-Erzeugung. Ein Strange-Ereignis tritt auf der ersten Rückreise auf. | QUEST-01, WELT-01 |
+| READY und Aufträge-Tab widersprechen sich; extra Anschauen wäre grundsätzlich okay | Reales Anzeigeproblem R1 bestätigt. Die Frage einer zusätzlichen Untersuchung nicht still zur Regel machen: aktueller REACH-Vertrag ist schon mit der richtigen Ankunft M22 formal erfüllt, vor M23. | QUEST-01, QUEST-08 |
+
+**Entscheidungsstand:** Das gewünschte Spielgefühl und die neuen Wünsche werden erhalten. Daraus folgt kein eigenmächtiger Produktpatch, kein festgelegter Transparenzwert, keine neue Musikvorrangtabelle und keine neue REACH-Prüfpflicht. Nach Gegenreview gemeinsame Patch-/Komfort-/Forschungsentscheidung. Die technischen Empfehlungen stammen von GPT, nicht automatisch vom Nutzer.

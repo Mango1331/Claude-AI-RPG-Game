@@ -1,0 +1,697 @@
+{
+  "quest": [
+    {
+      "message": 14,
+      "at": "loc.ashbridge.guild_hall",
+      "anchor": [
+        {
+          "id": "anchor.q.check_the_verge_boundary_stone.a1",
+          "owner": {
+            "kind": "quest",
+            "quest": "quest.check_the_verge_boundary_stone",
+            "key": "a1"
+          },
+          "kind": "site",
+          "origin": "guild",
+          "place": "loc.ashbridge.verge",
+          "established": {
+            "turn": 6,
+            "minute": 555,
+            "by": "guild"
+          },
+          "bound": {},
+          "found": {}
+        }
+      ],
+      "latched": {},
+      "storyReady": false,
+      "formal": {
+        "ok": false,
+        "mode": "v2_open",
+        "reason": "he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+        "consume": []
+      },
+      "readyText": "NOT READY FOR TURN-IN: he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+      "ui": {
+        "id": "quest.check_the_verge_boundary_stone",
+        "title": "Check the Verge Boundary Stone",
+        "status": "active",
+        "rank": "Novice",
+        "guild": true,
+        "ready": false,
+        "goals": [
+          {
+            "text": "Aufsuchen: public roadside verge outside Ashbridge",
+            "done": false,
+            "impossible": false
+          }
+        ],
+        "partial": null,
+        "readyText": "NOT READY FOR TURN-IN: he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+        "goal": "REACH public roadside verge outside Ashbridge: open",
+        "reward": 45,
+        "target": "loc.ashbridge.verge",
+        "targetName": "public roadside verge outside Ashbridge",
+        "turnIn": {
+          "ok": false,
+          "reason": "Noch nicht abgabebereit."
+        },
+        "hall": null,
+        "hallName": null,
+        "abandon": {
+          "desk": true,
+          "guild": true
+        }
+      },
+      "recordReadyEvents": []
+    },
+    {
+      "message": 16,
+      "at": "realm.duskreach.the_plots_by_the_public_roadside_verge_outside_ashbridge",
+      "anchor": [
+        {
+          "id": "anchor.q.check_the_verge_boundary_stone.a1",
+          "owner": {
+            "kind": "quest",
+            "quest": "quest.check_the_verge_boundary_stone",
+            "key": "a1"
+          },
+          "kind": "site",
+          "origin": "guild",
+          "place": "loc.ashbridge.verge",
+          "established": {
+            "turn": 6,
+            "minute": 555,
+            "by": "guild"
+          },
+          "bound": {},
+          "found": {}
+        }
+      ],
+      "latched": {},
+      "storyReady": true,
+      "formal": {
+        "ok": false,
+        "mode": "v2_open",
+        "reason": "he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+        "consume": []
+      },
+      "readyText": "NOT READY FOR TURN-IN: he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+      "ui": {
+        "id": "quest.check_the_verge_boundary_stone",
+        "title": "Check the Verge Boundary Stone",
+        "status": "active",
+        "rank": "Novice",
+        "guild": true,
+        "ready": false,
+        "goals": [
+          {
+            "text": "Aufsuchen: public roadside verge outside Ashbridge",
+            "done": false,
+            "impossible": false
+          }
+        ],
+        "partial": null,
+        "readyText": "NOT READY FOR TURN-IN: he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+        "goal": "REACH public roadside verge outside Ashbridge: open",
+        "reward": 45,
+        "target": "loc.ashbridge.verge",
+        "targetName": "public roadside verge outside Ashbridge",
+        "turnIn": {
+          "ok": false,
+          "reason": "Abgeben nur in einer Gildenhalle."
+        },
+        "hall": null,
+        "hallName": null,
+        "abandon": {
+          "desk": false,
+          "guild": true
+        }
+      },
+      "recordReadyEvents": [
+        {
+          "t": "quest.ready",
+          "d": {
+            "id": "quest.check_the_verge_boundary_stone",
+            "note": "Alaric has arrived and stands at the boundary stone at the public roadside verge; the reeve can settle the grazing dispute."
+          }
+        }
+      ]
+    },
+    {
+      "message": 18,
+      "at": "loc.ashbridge.guild_hall",
+      "anchor": [
+        {
+          "id": "anchor.q.check_the_verge_boundary_stone.a1",
+          "owner": {
+            "kind": "quest",
+            "quest": "quest.check_the_verge_boundary_stone",
+            "key": "a1"
+          },
+          "kind": "site",
+          "origin": "guild",
+          "place": "loc.ashbridge.verge",
+          "established": {
+            "turn": 6,
+            "minute": 555,
+            "by": "guild"
+          },
+          "bound": {},
+          "found": {}
+        }
+      ],
+      "latched": {},
+      "storyReady": true,
+      "formal": {
+        "ok": false,
+        "mode": "v2_open",
+        "reason": "he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+        "consume": []
+      },
+      "readyText": "NOT READY FOR TURN-IN: he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+      "ui": {
+        "id": "quest.check_the_verge_boundary_stone",
+        "title": "Check the Verge Boundary Stone",
+        "status": "active",
+        "rank": "Novice",
+        "guild": true,
+        "ready": false,
+        "goals": [
+          {
+            "text": "Aufsuchen: public roadside verge outside Ashbridge",
+            "done": false,
+            "impossible": false
+          }
+        ],
+        "partial": null,
+        "readyText": "NOT READY FOR TURN-IN: he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+        "goal": "REACH public roadside verge outside Ashbridge: open",
+        "reward": 45,
+        "target": "loc.ashbridge.verge",
+        "targetName": "public roadside verge outside Ashbridge",
+        "turnIn": {
+          "ok": false,
+          "reason": "Noch nicht abgabebereit."
+        },
+        "hall": null,
+        "hallName": null,
+        "abandon": {
+          "desk": true,
+          "guild": true
+        }
+      },
+      "recordReadyEvents": []
+    },
+    {
+      "message": 20,
+      "at": "loc.ashbridge.guild_hall",
+      "anchor": [
+        {
+          "id": "anchor.q.check_the_verge_boundary_stone.a1",
+          "owner": {
+            "kind": "quest",
+            "quest": "quest.check_the_verge_boundary_stone",
+            "key": "a1"
+          },
+          "kind": "site",
+          "origin": "guild",
+          "place": "loc.ashbridge.verge",
+          "established": {
+            "turn": 6,
+            "minute": 555,
+            "by": "guild"
+          },
+          "bound": {},
+          "found": {}
+        }
+      ],
+      "latched": {},
+      "storyReady": true,
+      "formal": {
+        "ok": false,
+        "mode": "v2_open",
+        "reason": "he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+        "consume": []
+      },
+      "readyText": "NOT READY FOR TURN-IN: he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+      "ui": {
+        "id": "quest.check_the_verge_boundary_stone",
+        "title": "Check the Verge Boundary Stone",
+        "status": "active",
+        "rank": "Novice",
+        "guild": true,
+        "ready": false,
+        "goals": [
+          {
+            "text": "Aufsuchen: public roadside verge outside Ashbridge",
+            "done": false,
+            "impossible": false
+          }
+        ],
+        "partial": null,
+        "readyText": "NOT READY FOR TURN-IN: he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+        "goal": "REACH public roadside verge outside Ashbridge: open",
+        "reward": 45,
+        "target": "loc.ashbridge.verge",
+        "targetName": "public roadside verge outside Ashbridge",
+        "turnIn": {
+          "ok": false,
+          "reason": "Noch nicht abgabebereit."
+        },
+        "hall": null,
+        "hallName": null,
+        "abandon": {
+          "desk": true,
+          "guild": true
+        }
+      },
+      "recordReadyEvents": []
+    },
+    {
+      "message": 22,
+      "at": "loc.ashbridge.verge",
+      "anchor": [
+        {
+          "id": "anchor.q.check_the_verge_boundary_stone.a1",
+          "owner": {
+            "kind": "quest",
+            "quest": "quest.check_the_verge_boundary_stone",
+            "key": "a1"
+          },
+          "kind": "site",
+          "origin": "guild",
+          "place": "loc.ashbridge.verge",
+          "established": {
+            "turn": 6,
+            "minute": 555,
+            "by": "guild"
+          },
+          "bound": {},
+          "found": {}
+        }
+      ],
+      "latched": {
+        "o1": {
+          "turn": 11,
+          "minute": 705,
+          "seq": 1,
+          "at": "loc.ashbridge.verge",
+          "by": "scene.moved",
+          "perf": "reach:loc.ashbridge.verge:11.1"
+        }
+      },
+      "storyReady": true,
+      "formal": {
+        "ok": true,
+        "mode": "v2_full",
+        "reason": null,
+        "consume": [],
+        "perf": [
+          "reach:loc.ashbridge.verge:11.1"
+        ]
+      },
+      "readyText": "READY FOR TURN-IN: its goal is met (the engine's check)",
+      "ui": {
+        "id": "quest.check_the_verge_boundary_stone",
+        "title": "Check the Verge Boundary Stone",
+        "status": "active",
+        "rank": "Novice",
+        "guild": true,
+        "ready": true,
+        "goals": [
+          {
+            "text": "Aufsuchen: public roadside verge outside Ashbridge",
+            "done": true,
+            "impossible": false
+          }
+        ],
+        "partial": null,
+        "readyText": "READY FOR TURN-IN: its goal is met (the engine's check)",
+        "goal": "REACH public roadside verge outside Ashbridge: done ✓",
+        "reward": 45,
+        "target": "loc.ashbridge.verge",
+        "targetName": "public roadside verge outside Ashbridge",
+        "turnIn": {
+          "ok": false,
+          "reason": "Abgeben nur in einer Gildenhalle."
+        },
+        "hall": "loc.ashbridge.guild_hall",
+        "hallName": "Adventurers' Guild hall, Ashbridge",
+        "abandon": {
+          "desk": false,
+          "guild": true
+        }
+      },
+      "recordReadyEvents": [
+        {
+          "t": "quest.ready",
+          "d": {
+            "id": "quest.check_the_verge_boundary_stone",
+            "note": "Alaric has reached the verge and seen the boundary stone properly: chipped recently, trampled ground and hoofprints around it, enough for the reeve to settle the grazing dispute"
+          }
+        }
+      ]
+    },
+    {
+      "message": 24,
+      "at": "loc.ashbridge.verge",
+      "anchor": [
+        {
+          "id": "anchor.q.check_the_verge_boundary_stone.a1",
+          "owner": {
+            "kind": "quest",
+            "quest": "quest.check_the_verge_boundary_stone",
+            "key": "a1"
+          },
+          "kind": "site",
+          "origin": "guild",
+          "place": "loc.ashbridge.verge",
+          "established": {
+            "turn": 6,
+            "minute": 555,
+            "by": "guild"
+          },
+          "bound": {},
+          "found": {}
+        }
+      ],
+      "latched": {
+        "o1": {
+          "turn": 11,
+          "minute": 705,
+          "seq": 1,
+          "at": "loc.ashbridge.verge",
+          "by": "scene.moved",
+          "perf": "reach:loc.ashbridge.verge:11.1"
+        }
+      },
+      "storyReady": true,
+      "formal": {
+        "ok": true,
+        "mode": "v2_full",
+        "reason": null,
+        "consume": [],
+        "perf": [
+          "reach:loc.ashbridge.verge:11.1"
+        ]
+      },
+      "readyText": "READY FOR TURN-IN: its goal is met (the engine's check)",
+      "ui": {
+        "id": "quest.check_the_verge_boundary_stone",
+        "title": "Check the Verge Boundary Stone",
+        "status": "active",
+        "rank": "Novice",
+        "guild": true,
+        "ready": true,
+        "goals": [
+          {
+            "text": "Aufsuchen: public roadside verge outside Ashbridge",
+            "done": true,
+            "impossible": false
+          }
+        ],
+        "partial": null,
+        "readyText": "READY FOR TURN-IN: its goal is met (the engine's check)",
+        "goal": "REACH public roadside verge outside Ashbridge: done ✓",
+        "reward": 45,
+        "target": "loc.ashbridge.verge",
+        "targetName": "public roadside verge outside Ashbridge",
+        "turnIn": {
+          "ok": false,
+          "reason": "Abgeben nur in einer Gildenhalle."
+        },
+        "hall": "loc.ashbridge.guild_hall",
+        "hallName": "Adventurers' Guild hall, Ashbridge",
+        "abandon": {
+          "desk": false,
+          "guild": true
+        }
+      },
+      "recordReadyEvents": [
+        {
+          "t": "quest.ready",
+          "d": {
+            "id": "quest.check_the_verge_boundary_stone",
+            "note": "The stone has been visited and examined: deliberate recent damage to the carved mark, hoofprints of at least three shod horses, and a trampled bean row stand as evidence the reeve can use to settle the grazing dispute."
+          }
+        }
+      ]
+    },
+    {
+      "message": 26,
+      "at": "loc.ashbridge.guild_hall",
+      "anchor": [
+        {
+          "id": "anchor.q.check_the_verge_boundary_stone.a1",
+          "owner": {
+            "kind": "quest",
+            "quest": "quest.check_the_verge_boundary_stone",
+            "key": "a1"
+          },
+          "kind": "site",
+          "origin": "guild",
+          "place": "loc.ashbridge.verge",
+          "established": {
+            "turn": 6,
+            "minute": 555,
+            "by": "guild"
+          },
+          "bound": {},
+          "found": {}
+        }
+      ],
+      "latched": {
+        "o1": {
+          "turn": 11,
+          "minute": 705,
+          "seq": 1,
+          "at": "loc.ashbridge.verge",
+          "by": "scene.moved",
+          "perf": "reach:loc.ashbridge.verge:11.1"
+        }
+      },
+      "storyReady": true,
+      "formal": {
+        "ok": true,
+        "mode": "v2_full",
+        "reason": null,
+        "consume": [],
+        "perf": [
+          "reach:loc.ashbridge.verge:11.1"
+        ]
+      },
+      "readyText": "READY FOR TURN-IN: its goal is met (the engine's check)",
+      "ui": {
+        "id": "quest.check_the_verge_boundary_stone",
+        "title": "Check the Verge Boundary Stone",
+        "status": "active",
+        "rank": "Novice",
+        "guild": true,
+        "ready": true,
+        "goals": [
+          {
+            "text": "Aufsuchen: public roadside verge outside Ashbridge",
+            "done": true,
+            "impossible": false
+          }
+        ],
+        "partial": null,
+        "readyText": "READY FOR TURN-IN: its goal is met (the engine's check)",
+        "goal": "REACH public roadside verge outside Ashbridge: done ✓",
+        "reward": 45,
+        "target": "loc.ashbridge.verge",
+        "targetName": "public roadside verge outside Ashbridge",
+        "turnIn": {
+          "ok": true,
+          "pay": 45
+        },
+        "hall": null,
+        "hallName": null,
+        "abandon": {
+          "desk": true,
+          "guild": true
+        }
+      },
+      "recordReadyEvents": []
+    },
+    {
+      "message": 28,
+      "at": "loc.ashbridge.guild_hall",
+      "anchor": [
+        {
+          "id": "anchor.q.check_the_verge_boundary_stone.a1",
+          "owner": {
+            "kind": "quest",
+            "quest": "quest.check_the_verge_boundary_stone",
+            "key": "a1"
+          },
+          "kind": "site",
+          "origin": "guild",
+          "place": "loc.ashbridge.verge",
+          "established": {
+            "turn": 6,
+            "minute": 555,
+            "by": "guild"
+          },
+          "bound": {},
+          "found": {}
+        }
+      ],
+      "latched": {
+        "o1": {
+          "turn": 11,
+          "minute": 705,
+          "seq": 1,
+          "at": "loc.ashbridge.verge",
+          "by": "scene.moved",
+          "perf": "reach:loc.ashbridge.verge:11.1"
+        }
+      },
+      "storyReady": true,
+      "formal": {
+        "ok": true,
+        "mode": "v2_full",
+        "reason": null,
+        "consume": [],
+        "perf": [
+          "reach:loc.ashbridge.verge:11.1"
+        ]
+      },
+      "readyText": null,
+      "recordReadyEvents": []
+    }
+  ],
+  "audio": [
+    {
+      "message": 4,
+      "at": "loc.ashbridge.verge",
+      "situation": {
+        "place": "loc.ashbridge.verge",
+        "kind": "site",
+        "frame": "street",
+        "town": "loc.ashbridge",
+        "size": "city",
+        "story": false,
+        "fixed": "loc.ashbridge",
+        "stable": null,
+        "fn": null,
+        "own": null,
+        "motif": null,
+        "dungeon": null,
+        "part": "day",
+        "innRoom": false,
+        "combat": null,
+        "camp": false,
+        "rain": false
+      },
+      "music": {
+        "cat": "settlement",
+        "row": 10
+      },
+      "ambient": {
+        "cat": "settlement",
+        "row": 11
+      }
+    },
+    {
+      "message": 5,
+      "at": "loc.ashbridge.verge",
+      "situation": {
+        "place": "loc.ashbridge.verge",
+        "kind": "site",
+        "frame": "street",
+        "town": "loc.ashbridge",
+        "size": "city",
+        "story": false,
+        "fixed": "loc.ashbridge",
+        "stable": null,
+        "fn": null,
+        "own": null,
+        "motif": null,
+        "dungeon": null,
+        "part": "day",
+        "innRoom": false,
+        "combat": null,
+        "camp": false,
+        "rain": false
+      },
+      "music": {
+        "cat": "settlement",
+        "row": 10
+      },
+      "ambient": {
+        "cat": "settlement",
+        "row": 11
+      }
+    },
+    {
+      "message": 6,
+      "at": "loc.ashbridge.guild_hall",
+      "situation": {
+        "place": "loc.ashbridge.guild_hall",
+        "kind": "site",
+        "frame": "inside",
+        "town": "loc.ashbridge",
+        "size": "city",
+        "story": false,
+        "fixed": "loc.ashbridge",
+        "stable": null,
+        "fn": "guild_hall",
+        "own": null,
+        "motif": null,
+        "dungeon": null,
+        "part": "day",
+        "innRoom": false,
+        "combat": null,
+        "camp": false,
+        "rain": false
+      },
+      "music": {
+        "cat": "guild",
+        "row": 5
+      },
+      "ambient": {
+        "cat": "interior",
+        "row": 5
+      }
+    }
+  ],
+  "board": [
+    {
+      "afterMessage": 4,
+      "goOnly": null,
+      "read": null
+    },
+    {
+      "afterMessage": 6,
+      "goOnly": null,
+      "read": {
+        "branch": "loc.ashbridge",
+        "rank": "Novice",
+        "missing": 5,
+        "day": 1,
+        "have": [],
+        "c": true,
+        "profile": "count_hunt_clear_v",
+        "progression": true,
+        "minimum": 4
+      }
+    },
+    {
+      "afterMessage": 10,
+      "goOnly": null,
+      "read": {
+        "branch": "loc.ashbridge",
+        "rank": "Novice",
+        "missing": 5,
+        "day": 1,
+        "have": [],
+        "c": true,
+        "profile": "count_hunt_clear_v",
+        "progression": true,
+        "minimum": 4
+      }
+    }
+  ]
+}

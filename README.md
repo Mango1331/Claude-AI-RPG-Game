@@ -2,7 +2,7 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen.
 
-**Nächster persönlicher Test:** [User23 – Neuinstallation .283 auf `8e94fc35` und Änderungen seit User22](recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md). Technisches GO; tatsächliche persönliche Installation noch nicht bestätigt.
+**Aktueller persönlicher Test:** [User23 .283 – Originale, GPT-Review und Feedback](testrun_10b/user-20261202-141141-283/README.md). [Installationsanleitung und Änderungen seit User22](recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md). Genauer installierter Commit unbekannt; Gegenreview und Patchentscheidung stehen aus.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|

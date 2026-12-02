@@ -1,0 +1,203 @@
+{
+  "method": "Sum archived plan.ms + board.ms + narration.ms + extraction.ms; excludes player pauses and creation/instant commands. Not first-token time. Cross-checked against input timestamp to gen_finished plus extraction.ms.",
+  "rows": [
+    {
+      "message": 6,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 29386,
+      "extractor_ms": 14689,
+      "serial_sum_ms": 44075,
+      "input_to_finished_plus_extraction_ms": 44268,
+      "difference_ms": 193
+    },
+    {
+      "message": 8,
+      "plan_ms": 5255,
+      "board_ms": 0,
+      "narrator_ms": 26135,
+      "extractor_ms": 51904,
+      "serial_sum_ms": 83294,
+      "input_to_finished_plus_extraction_ms": 83469,
+      "difference_ms": 175
+    },
+    {
+      "message": 10,
+      "plan_ms": 11916,
+      "board_ms": 0,
+      "narrator_ms": 33200,
+      "extractor_ms": 17230,
+      "serial_sum_ms": 62346,
+      "input_to_finished_plus_extraction_ms": 62528,
+      "difference_ms": 182
+    },
+    {
+      "message": 12,
+      "plan_ms": 3665,
+      "board_ms": 112783,
+      "narrator_ms": 72568,
+      "extractor_ms": 8251,
+      "serial_sum_ms": 197267,
+      "input_to_finished_plus_extraction_ms": 197474,
+      "difference_ms": 207
+    },
+    {
+      "message": 14,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 20867,
+      "extractor_ms": 17710,
+      "serial_sum_ms": 38577,
+      "input_to_finished_plus_extraction_ms": 38812,
+      "difference_ms": 235
+    },
+    {
+      "message": 16,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 27058,
+      "extractor_ms": 54021,
+      "serial_sum_ms": 81079,
+      "input_to_finished_plus_extraction_ms": 81339,
+      "difference_ms": 260
+    },
+    {
+      "message": 18,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 23229,
+      "extractor_ms": 40415,
+      "serial_sum_ms": 63644,
+      "input_to_finished_plus_extraction_ms": 63916,
+      "difference_ms": 272
+    },
+    {
+      "message": 20,
+      "plan_ms": 4709,
+      "board_ms": 0,
+      "narrator_ms": 28637,
+      "extractor_ms": 9183,
+      "serial_sum_ms": 42529,
+      "input_to_finished_plus_extraction_ms": 42742,
+      "difference_ms": 213
+    },
+    {
+      "message": 22,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 26506,
+      "extractor_ms": 22580,
+      "serial_sum_ms": 49086,
+      "input_to_finished_plus_extraction_ms": 49400,
+      "difference_ms": 314
+    },
+    {
+      "message": 24,
+      "plan_ms": 2847,
+      "board_ms": 0,
+      "narrator_ms": 19105,
+      "extractor_ms": 27541,
+      "serial_sum_ms": 49493,
+      "input_to_finished_plus_extraction_ms": 49738,
+      "difference_ms": 245
+    },
+    {
+      "message": 26,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 15543,
+      "extractor_ms": 26977,
+      "serial_sum_ms": 42520,
+      "input_to_finished_plus_extraction_ms": 42824,
+      "difference_ms": 304
+    },
+    {
+      "message": 28,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 14649,
+      "extractor_ms": 6506,
+      "serial_sum_ms": 21155,
+      "input_to_finished_plus_extraction_ms": 21481,
+      "difference_ms": 326
+    },
+    {
+      "message": 30,
+      "plan_ms": 4183,
+      "board_ms": 0,
+      "narrator_ms": 17423,
+      "extractor_ms": 5250,
+      "serial_sum_ms": 26856,
+      "input_to_finished_plus_extraction_ms": 27103,
+      "difference_ms": 247
+    },
+    {
+      "message": 32,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 19695,
+      "extractor_ms": 77498,
+      "serial_sum_ms": 97193,
+      "input_to_finished_plus_extraction_ms": 97503,
+      "difference_ms": 310
+    },
+    {
+      "message": 36,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 27031,
+      "extractor_ms": 23526,
+      "serial_sum_ms": 50557,
+      "input_to_finished_plus_extraction_ms": 50888,
+      "difference_ms": 331
+    },
+    {
+      "message": 38,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 34185,
+      "extractor_ms": 27710,
+      "serial_sum_ms": 61895,
+      "input_to_finished_plus_extraction_ms": 62250,
+      "difference_ms": 355
+    },
+    {
+      "message": 40,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 18114,
+      "extractor_ms": 6311,
+      "serial_sum_ms": 24425,
+      "input_to_finished_plus_extraction_ms": 24831,
+      "difference_ms": 406
+    },
+    {
+      "message": 42,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 22743,
+      "extractor_ms": 20504,
+      "serial_sum_ms": 43247,
+      "input_to_finished_plus_extraction_ms": 43681,
+      "difference_ms": 434
+    },
+    {
+      "message": 44,
+      "plan_ms": 0,
+      "board_ms": 0,
+      "narrator_ms": 17585,
+      "extractor_ms": 0,
+      "serial_sum_ms": 17585,
+      "input_to_finished_plus_extraction_ms": 17978,
+      "difference_ms": 393
+    }
+  ],
+  "summary": {
+    "count": 19,
+    "mean_ms": 57727.52631578947,
+    "median_ms": 49086,
+    "max_ms": 197267,
+    "over60s": 7,
+    "over180s": 1
+  }
+}

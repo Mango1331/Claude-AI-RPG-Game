@@ -8,7 +8,7 @@
 
 ## 0. Kurzfassung
 
-**Hauptmaßstab** ist die Zeit von der Spielerhandlung bis zu dem Moment, an dem der nächste Zug sicher gesendet und verarbeitet werden kann. Ihr Ziel hat der Nutzer im User23-Feedback genannt: **Durchschnitt unter einer Minute, keine Ausreißer von drei Minuten.** User23 lag bei 57,7 s im Mittel, also knapp darunter (39 Nachrichten, Featherless).
+**Hauptmaßstab** ist die Zeit von der Spielerhandlung bis zu dem Moment, an dem der nächste Zug sicher gesendet und verarbeitet werden kann. Ihr Ziel hat der Nutzer im User23-Feedback genannt: **Durchschnitt unter einer Minute, keine Ausreißer von drei Minuten.** User23 lag im Mittel der 18 vollständig messbaren Züge bei 60,2 s (39 Nachrichten, Featherless). Meine ursprünglichen 57,7 s über 19 Züge sind nur eine Untergrenze, weil M44 keine Extraktionszeit hat (Korrektur nach GPT, §14). Das Ziel wird also schon bei kurzer Kampagne knapp verfehlt.
 
 ### Belastbare Hebel
 
@@ -25,7 +25,7 @@
    - Fünf vollständige, verifizierte Speicherungen je Zug erklären ≈ 95 % der Hostzeit. Engine, Fold, Kontextbau, Kataloge und Rendering kosten selbst bei 2.500 Nachrichten zusammen unter 1 s (CPU-Profil, §5.2).
    - Mit simulierter Modellzeit liegen auf der Featherless-artigen Route genau vier Speicherungen auf dem Pfad. Bei 1.000 Nachrichten ist das die Hälfte des Zugs. Auf einer schnellen Route sind es 71 % (§5.4).
    - Zwei davon liegen **vor** der Erzählung und verzögern den ersten Text. Das spürt auch ein menschlicher Spieler; keine Lesepause verdeckt es.
-   - Ohne Gegenmaßnahme überschreitet der Durchschnitt auf Featherless hochgerechnet bei ≈ 300 Nachrichten die Minute und liegt bei 1.000 Nachrichten bei ≈ 73 s (**H**).
+   - Ohne Gegenmaßnahme überschreitet der Durchschnitt auf Featherless hochgerechnet bei ≈ 300 Nachrichten die Minute weiter und liegt bei 1.000 Nachrichten bei ≈ 75 s (**H**).
 2. **Die natürliche OpenRouter-Serie .282 bestätigt das unabhängig (O).** Die Hostlücken zwischen den Modellaufrufen wachsen von 0,25–0,44 s auf 1,2–1,6 s je Lücke. Beim Chatende von 8,1 MB entspricht das genau der Sandbox-Erwartung (§5.3).
 3. **Die Speicherform halbiert bis drittelt die Kosten bei gleichem Spielzustand (P, im echten ST).**
    - Der .283-Chat ist je Nachricht 20–28 % größer als der .277-Chat. Ursache ist die Erzählerdiagnose aus F5a, die ST zusätzlich in Swipe-Kopien legt.
@@ -62,14 +62,14 @@
 
 1. **F12 jetzt als nächstes technisches Paket**, erweitert um drei neue kleine Bausteine:
    - Extractor-Start parallel zur Pending-Speicherung (K1);
-   - Textvergleich vor kanonischem Vergleich (K2);
+   - Textvergleich vor kanonischem Vergleich (K2; von GPT als Arm B gemessen, −24 % je Speicherung bei 1.001 Nachrichten; nach F12-1 auf dem verkleinerten Datenkörper nachmessen, §14.4);
    - kompakte Erzählerdiagnose (K3, Nutzerentscheidung E-1).
    
    Abnahme kostenlos mit dem neuen ST-Messwerkzeug.
 2. **Zwei Nutzerentscheidungen dazu:** E-1 (Diagnosetiefe) und E-2 (Dirty-Speicherung parallel zum Narrator als Prüfziel).
 3. **Nutzerhandlung ohne Produktänderung:** Streaming im Profil einschalten (ENT-256).
 4. **Getrennte Ablage (ENT-258/271) erst nach einer 5.000er-Messung auf dem F12-Stand entscheiden.** Mit heutiger Speicherform sind ihre Auslösekriterien weit überschritten. Nach F12 liegen sie hochgerechnet darunter.
-5. **Soll der Durchschnitt deutlich unter 60 s fallen:** Entscheidung E-3 zur Extractor-Route.
+5. **Soll der Durchschnitt deutlich unter 60 s fallen:** Entscheidung E-3 zur Extractor-Route. Erste Stufe wäre der kleine gepaarte Routenversuch nach dem GPT-Aufbau (Hartgrenze 0,20 USD, §14.2).
 
 Details: §12.
 
@@ -131,7 +131,7 @@ Grundlage: [PERFORMANCE.md](../testrun_10b/user-20261202-141141-283/PERFORMANCE.
 | Vollständige Erzählung (Eingabe → `gen_finished`) | Mittel 33,9 s, Median 23,5 s | Planner/Brett/Narrator |
 | Weltabgleich (Extraktion) | Mittel 24,1 s, Median 20,5 s, Max 77,5 s (M32) | sperrt das Senden, Text bleibt als Entwurf |
 | Persistenz/Eingabefreigabe | nicht getrennt protokolliert | `world_jobs`-Metriken nur in der Browserkonsole; Sandbox: 0,2–0,4 s bei dieser Chatgröße (§5) |
-| **bis zur nächsten sicheren Eingabe** | **Mittel 57,7 s, Median 49,1 s**, 7/19 > 60 s, Max 197,3 s (M12) | M12 enthält 54,4 s Startbrett-Reparatur, **mit S14 behoben**; ohne sie wäre M12 ≈ 143 s (rechnerisch) |
+| **bis zur nächsten sicheren Eingabe** | **18 vollständige Züge: Mittel 60,2 s, Median 49,6 s**, 7/18 > 60 s, Max 197,5 s (M12). Über 19 Züge 57,7 s, aber nur als Untergrenze: M44 ist `pending` ohne Extraktionszeit (am Chat nachgeprüft, Hinweis aus dem GPT-Bericht, §14) | M12 enthält 54,4 s Startbrett-Reparatur, **mit S14 behoben**; ohne sie wäre M12 ≈ 143 s (rechnerisch) |
 | Zusätzliche Wartezeit bei schneller Folgeeingabe | = Extraktion + Speichern nach Erzählende | 6 von 17 Übergängen: Senden 6,5–18 s nach Extraktionsende, also vermutlich auf die Freigabe gewartet; sonst 40–1.072 s Lese-/Denkpause |
 
 **Mensch und Runner getrennt:** Die Spielzeiten oben sind menschliches Spiel. Die Lese- und Tippzeit (40–1.072 s in 11 von 17 Übergängen) verdeckt die Extraktion meistens. In den übrigen 6 Übergängen hat die Extraktion den Spieler hörbar aufgehalten. Ein KI-Runner (.282: 1,2–1,7 s Entscheidung + 5 s Pause) wartet dagegen immer auf die volle Kette.
@@ -514,14 +514,14 @@ Ich übernehme diese Kennungen und markiere, was **neu** ist.
   - je Speicherung ≈ −0,6 s bei 1.000 Nachrichten und ≈ −1,6 s bei 2.500, also ≈ −16 %;
   - je Zug auf der langsamen Route ≈ −2,4 s (1.000) bzw. ≈ −6,5 s (2.500);
   - zusätzlich weniger Heap-Spitzen (ein 0,5-GB-Klon weniger bei 2.500).
-- **Evidenz:** Komponenten **M**, Roundtrip-Reihenfolge **M** (n=7 Chats, ein Build), Summe **H**.
+- **Evidenz:** Komponenten **M**, Roundtrip-Reihenfolge **M** (n=7 Chats, ein Build), Summe **H**. Nach meiner ersten Bewertung hat der GPT-Bericht dasselbe Prinzip (seinen Arm B) in der Sandbox gemessen: −0,92 s (−24 %) je Speicherung bei 1.001 Nachrichten. Das stützt meine Hochrechnung und liegt sogar darüber (§14.1).
 - **Aufwand:** klein.
 - **Risiken:** gering. Ändert ein späterer ST die Schlüsselreihenfolge, greift der kanonische Rückfall; es wird nur langsamer, nicht unsicherer.
 - **Qualitätsnachweis:**
   - bestehende Persistenztests;
   - neu: Paar mit vertauschter Schlüsselreihenfolge wird angenommen, inhaltlich abweichendes Paar abgelehnt (wie heute);
   - Sandbox-Messung.
-- **Wechselwirkungen:** Alles skaliert mit der Dateigröße. Nach A1/K3 sinkt der absolute Nutzen auf ≈ ein Drittel.
+- **Wechselwirkungen:** Alles skaliert mit der Dateigröße. Nach A1/K3 sinkt der absolute Nutzen auf ≈ ein Drittel. Deshalb, mit GPT: nach F12-1 auf dem verkleinerten Datenkörper nachmessen und bei kleinem Restgewinn weglassen (§14.4).
 
 #### K3 – Erzählerdiagnose nur für die jüngsten Antworten speichern (neu, Nutzerentscheidung)
 
@@ -534,7 +534,7 @@ Ich übernehme diese Kennungen und markiere, was **neu** ist.
   - Für ältere Antworten nur Kennzahlen (`narration.ms`, Größe, Budget), nicht die Auswahlliste.
   - In Swipe-Kopien keine Diagnose.
   - Wer eine vollständige Langzeitdiagnose braucht, bekommt einen Export-Schalter.
-- **Voraussetzungen:** Nutzerentscheidung. GPT-FF-05 hält die Diagnose vorerst voll. Die Diagnose ist keine Foldeingabe (P: Zustand gleich, §5.5).
+- **Voraussetzungen:** Nutzerentscheidung. GPT-FF-05 hält die Diagnose vorerst voll. Die Diagnose ist keine Foldeingabe (P: Zustand gleich, §5.5), geht aber in `actionPrefix` ein. Deshalb braucht K3 dieselbe neue Revisionsdefinition wie A1 (§8.3).
 - **Nutzen:**
   - zusammen mit A1 Datei −73 %, Speicherung −65 % (1.000) bzw. −70 % (2.500), Zug im Mock −63 % bzw. −66 % (**P**);
   - allein (ohne A1) nicht getrennt gemessen.
@@ -580,7 +580,10 @@ Ich übernehme diese Kennungen und markiere, was **neu** ist.
   - ältere Anzeigen nicht speichern, bei Bedarf neu rendern;
   - Verify gegen die Speicherform;
   - Schalter für Rücknahme.
-- **Voraussetzungen:** Gegenprobe F2 (Anzeigen rekonstruierbar) aus Fachplan F; Entscheidung F-P2 (Neurendern).
+- **Voraussetzungen:**
+  - Gegenprobe F2 (Anzeigen rekonstruierbar) aus Fachplan F;
+  - Entscheidung F-P2 (Neurendern);
+  - **neue Revisionsdefinition an derselben Buildgrenze.** `actionPrefix` (`action_input.js:28–30`) hasht den ganzen Record einschließlich `hud`, `panel` und `narration`. Das Entfernen älterer Anzeigen ändert ihn deshalb, obwohl der gefaltete Zustand gleich bleibt (Befund des GPT-Berichts, von mir am Code bestätigt, §14). Ein vorbereiteter HUD-Auftrag würde sonst als veraltet gelten. Die Revision muss sich auf die beweisrelevanten Daten beschränken (F12-3/TECH-20). Dasselbe gilt für K3.
 - **Nutzen** (gemessen, **P**):
   - Datei −50 %;
   - Speicherung −41 % (1.000) bzw. −44 % (2.500);
@@ -652,7 +655,7 @@ Ich übernehme diese Kennungen und markiere, was **neu** ist.
 | **Codepfad** | `v4Llm` (Rollen-Routing; der OpenRouter-Helper auf dem Experimentbranch existiert) | Profil/Route | Rollenmodell für X |
 | **Prinzip** | gleiches Modell (GLM-5.3-Flash), X über OpenRouter mit `provider.sort: throughput` bzw. `preferred_min_throughput`, `require_parameters` | wie .282 | z. B. Modell mit abschaltbarem Thinking oder `enable_thinking:false`, wo das Template es erlaubt |
 | **Voraussetzung** | Anbieterwahl (Datenschutz), Schlüssel, Budget | wie M2 | A/B mit Weltwirkungsvergleich (§9) |
-| **Nutzen** | X ≈ 20 s → ≈ 4 s (.282-Median 3,7 s): Hauptmaßstab ≈ 58 s → ≈ 38 s (H) | .282: Zug Median 11–18 s, p90 18–29 s, Max 65,7 s (O, n≈600) | ≈ −9 s je Zug (H) |
+| **Nutzen** | X ≈ 20 s → ≈ 4 s (.282-Median 3,7 s): Hauptmaßstab ≈ 60 s → ≈ 39 s (H) | .282: Zug Median 11–18 s, p90 18–29 s, Max 65,7 s (O, n≈600) | ≈ −9 s je Zug (H) |
 | **Kosten** | ≈ 0,0007–0,0008 USD je X-Aufruf (Wafer-Preise, 15k Ein-/≈ 600 Ausgabetokens; H) | ≈ 0,002 USD je Eingabe (O, .282 inkl. Runner) | unbekannt |
 | **Risiken** | andere Quantisierung (nvfp4), Anbieterwechsel bei Sticky Routing, zwei Routen im Fehlerfall | wie M2, plus Erzählqualität je Anbieter | Erfassungsqualität unbekannt |
 | **Evidenz** | O (.282), H | O | Y; Literatur indirekt (§6.3) |
@@ -678,7 +681,7 @@ Die Featherless-Flatrate bleibt dabei für den Narrator nutzbar. Ein Wechselzwan
 
 **Modellzeit (User23-Mittel ≈ 56 s) bleibt der größere Block, solange der Chat klein ist.**
 - Ziel des Nutzers ist ein Durchschnitt unter 60 s ohne 3-Minuten-Ausreißer.
-- Auf Featherless liegt der Durchschnitt schon heute bei ≈ 58 s. Ohne Speichermaßnahmen steigt er hochgerechnet auf ≈ 61 s bei 300 und ≈ 73 s bei 1.000 Nachrichten.
+- Auf Featherless liegt der Durchschnitt schon heute bei ≈ 60 s (18 vollständige User23-Züge). Ohne Speichermaßnahmen steigt er hochgerechnet auf ≈ 64 s bei 300 und ≈ 75 s bei 1.000 Nachrichten.
 - Mit den Speichermaßnahmen bleibt die Hostzeit unter 4 s bis 1.000 Nachrichten.
 - Ob der Durchschnitt deutlich unter 60 s fällt, entscheidet dann die Route des Extractors (M2) oder dessen Reasoning (M-1/M5).
 - Ausreißer jenseits von 2 Minuten erzeugen heute fast nur der Anbieter (Durchsatzschwankung) und das Brett (≈ 55–60 s). Dagegen hilft nur eine schnellere Route.
@@ -690,7 +693,7 @@ Nichts davon habe ich ausgeführt: keine Providerrequests, kein persönliches Pr
 | Kennung | Frage | Verfahren | Kosten | Arme / Stichprobe | Abbruch / Entscheidungsregel | Wer |
 |---|---|---|---|---|---|---|
 | **M-1** | Kommt `reasoning_effort: "low"` bei Featherless an? | Ein nicht generierender Aufruf des Featherless-Endpunkts `/models/<modell>/debug/chat-format` mit dem User23-X-Request. Steht im gerenderten Prompt `Reasoning Effort: low` oder `max`? Danach dieselbe Prüfung mit `chat_template_kwargs: {reasoning_effort: "low"}` | 0 (keine Generierung) | 2 Renderings | Zeigt beides `max`: Featherless verwirft das Feld. Dann folgt Entscheidung E-4 (§12) und ein Mini-A/B nach M-2 | **Nutzer** (eigener Schlüssel; einzelner manueller Aufruf) |
-| **M-2** | Erfasst ein schneller oder thinking-freier Extractor die Welt gleichwertig? | Replay aufgezeichneter X-Requests (User23 20, .282 40 nach Zugart geschichtet) auf OpenRouter; Auswertung über denselben Parser, dieselbe Firewall und denselben Fold | ≈ 0,0008 USD je Aufruf; 60 Aufrufe × 2–3 Arme ≈ 0,10–0,15 USD; **Deckel 0,50 USD** | A: vorhandene Originale (keine neuen Featherless-Aufrufe; dessen Chat-Plan verbietet Benchmarks); B: GLM-5.3-Flash schnell, `low`; C: wie B mit `high` (nur wenn B auffällt); D: Modell ohne Thinking (Auswahl nach Vorprüfung) | Nach 20 Aufrufen je Arm: Weltwirkung (angewandte Ereignisse nach Fold) < 85 % gleich A, oder eine firewallfeste Autoritätsverletzung → Arm stoppen. Unterschiede von Hand werten: besser, gleich, schlechter | **Nutzer** (Budget, ENT-326) |
+| **M-2** | Erfasst ein schneller oder thinking-freier Extractor die Welt gleichwertig? (Stufe 1 nach dem Abgleich: gepaarter GPT-Aufbau, 6 Situationen, Hartgrenze 0,20 USD, §14.2; die folgende Beschreibung ist Stufe 2) | Replay aufgezeichneter X-Requests (User23 20, .282 40 nach Zugart geschichtet) auf OpenRouter; Auswertung über denselben Parser, dieselbe Firewall und denselben Fold | ≈ 0,0008 USD je Aufruf; 60 Aufrufe × 2–3 Arme ≈ 0,10–0,15 USD; **Deckel 0,50 USD** | A: vorhandene Originale (keine neuen Featherless-Aufrufe; dessen Chat-Plan verbietet Benchmarks); B: GLM-5.3-Flash schnell, `low`; C: wie B mit `high` (nur wenn B auffällt); D: Modell ohne Thinking (Auswahl nach Vorprüfung) | Nach 20 Aufrufen je Arm: Weltwirkung (angewandte Ereignisse nach Fold) < 85 % gleich A, oder eine firewallfeste Autoritätsverletzung → Arm stoppen. Unterschiede von Hand werten: besser, gleich, schlechter | **Nutzer** (Budget, ENT-326) |
 | **M-3** | Zeit bis zum ersten Token mit Streaming auf Featherless | Streaming einschalten (K4), 5–10 normale Züge spielen, ST-Log-Zeitstempel auswerten | 0 (Flatrate, menschliches Spiel) | 5–10 Züge | keine | **Nutzer** |
 | **M-4** | Hostzeit auf dem Spielerrechner | Beim nächsten persönlichen Lauf die Konsolenzeilen `[Avereth] world completion` sichern; sie enthalten `save_readback_ms` der Speicherung `applied`. Optional `st_hostzeit.mjs` in einer Sandbox auf dem eigenen Rechner | 0 | alle Züge eines Laufs | Weicht der Wert um mehr als Faktor 2 von der Sandbox ab, alle Hochrechnungen neu skalieren | Nutzer |
 | **M-5** | 5.000 Nachrichten im echten ST | `st_hostzeit.mjs` auf dem 5.000er-Zustand (Sandbox) | 0 | 1 Zug, 2 Speicherungen | – | **erledigt** (§5.2, §5.5) |
@@ -771,7 +774,7 @@ Alle abgerufen am **02.12.2026**. Featherless-Seiten habe ich wegen eines Header
    - Beim nächsten persönlichen Lauf die Konsolenzeilen `[Avereth] world completion` sichern (M-4).
 2. **Nächstes technisches Paket „F12 jetzt“ (TECH-21, ENT-321/338):**
    - A1 F12-1 Speicherform;
-   - K2 Gruppe A + Textvergleich;
+   - K2 Gruppe A + Textvergleich, nach F12-1 auf dem verkleinerten Datenkörper nachmessen (§14.4);
    - K1 Extractor parallel zur Pending-Speicherung;
    - K3, wenn E-1 zustimmt.
    - Erwartet (H): Hostzeit auf dem Pfad bei 1.000 Nachrichten von 16–17 s auf ≈ 3,3 s, bei 2.500 von ≈ 42 s auf ≈ 7,5 s.
@@ -790,7 +793,7 @@ Alle abgerufen am **02.12.2026**. Featherless-Seiten habe ich wegen eines Header
 |---|---|---|---|
 | **E-1** | Diagnosetiefe der Erzählerauswahl (`narration.context`, F5a) | A: voll in jeder Antwort und jeder Swipe-Kopie (heute, GPT-FF-05) · B: voll für die letzten 20 Antworten, ältere nur Kennzahlen, Swipe-Kopien ohne · C: B plus Export-Schalter für volle Diagnose | **C** – halbiert zusammen mit F12-1 die Speicherzeit noch einmal; Kennzahlen bleiben |
 | **E-2** | Dirty-Speicherung parallel zum Narrator-Aufruf (A2 c) | A: als Prüfziel in F12-2 aufnehmen; Antwort und Streaming-Token erst nach bestätigter Speicherung zeigen · B: nicht verfolgen | **A** als Prüfziel, Umsetzung nur mit Rennen-Smokes |
-| **E-3** | Extractor-Route | A: alles auf Featherless · B: nur X über eine schnelle OpenRouter-Route (M2) · C: ganze Kette schnell (M3) · D: zuerst A/B M-2 (Deckel 0,50 USD), dann B oder A | **D**, wenn der Durchschnitt deutlich unter 60 s liegen soll; sonst A |
+| **E-3** | Extractor-Route | A: alles auf Featherless · B: nur X über eine schnelle OpenRouter-Route (M2) · C: ganze Kette schnell (M3) · D: zuerst M-2 in Stufen (Stufe 1 nach GPT-Aufbau mit Hartgrenze 0,20 USD; Stufe 2 nur bei Vorteil, Deckel 0,50 USD), dann B oder A | **D**, wenn der Durchschnitt deutlich unter 60 s liegen soll; sonst A |
 | **E-4** | Extractor ohne Thinking (M5) | nur nach M-2 Arm D | offen; Literatur stützt es nur indirekt |
 | **E-5** | QUEST-06 Brett bei Ankunft | Fachentscheidung; auf Featherless ohne Zeitgewinn | getrennt von Performance entscheiden |
 | **E-6** | Länge der Brett-Listings | heute ≈ 640–840 Zeichen je Listing | nur wenn ein kürzeres Listing fachlich gleichwertig ist; nicht als Performanceziel |
@@ -801,23 +804,98 @@ Nur Vorschlag. Ich ändere weder Register noch Fachplan; Übernahme gemeinsam na
 
 | Kennung | Vorschlag |
 |---|---|
-| **TECH-21** (F2 verifizierte Persistenz, rekonstruierbare Anzeigen) | Priorität erhöhen. Belege anhängen: ST-Hostmessung (Speicherung 3,8 s @1.000, 9,5–10,5 s @2.500; Zug im Mock 20 s / 50 s), Prototyp F12-1 (−41/−44 % je Speicherung), Zustandsgleichheit. Neue Teilmaßnahmen: K1 (X parallel zu #3), K2 (Textvergleich vor kanonischem Vergleich, gleiche Annahmemenge) |
+| **TECH-21** (F2 verifizierte Persistenz, rekonstruierbare Anzeigen) | Priorität erhöhen. Belege anhängen: ST-Hostmessung (Speicherung 3,8 s @1.000, 9,5–10,5 s @2.500; Zug im Mock 20 s / 50 s), Prototyp F12-1 (−41/−44 % je Speicherung), Zustandsgleichheit. Neue Teilmaßnahmen: K1 (X parallel zu #3), K2 (Textvergleich vor kanonischem Vergleich, gleiche Annahmemenge). Zusatzbedingung: neue Revisionsdefinition, weil `actionPrefix` den ganzen Record hasht (GPT-Befund, am Code bestätigt, §14.2) |
 | **TECH-20** (F1 Revisionsdienst) | Hinweis: `historyKey` und Fold kosten < 1 s je Zug @2.500; Revisionsdienst nicht vorziehen, außer als Teil von F12-3 |
 | **TECH-25** (F6 inkrementeller Fold) | bleibt zurückgestellt; Messwert 88–103 ms @2.500 im Browser |
 | **TECH-22** (F3 Extractor-Ausgabekürzung) | Gewichtung korrigieren: Reasoning 39 %, Zitate 14 %, Nullfelder 5 % (User23). Reparaturquote ≥ .263 1,8 %. Hauptoption ist die Route (M2), nicht die Formatkürzung |
 | **TECH-24** (F5 Kontextbudget) | Nebenwirkung von F5a festhalten: Chat +20–28 % je Nachricht durch `narration.context` in Antwort und Swipe-Kopie; Entscheidung E-1 |
 | **ENT-256** (Streaming) | unverändert; Status „beschlossen, im Profil nicht aktiv“ (48/48 `stream:false`) |
-| **ENT-257** (cachefähige Route) | Ergänzung: Featherless-Cache nur PAYG dokumentiert, 0/48 Treffer; .282 auf Wafer 80 % gecachte Eingabe – Cache wirkt dort auf Kosten, kaum auf Zeit |
+| **ENT-257** (cachefähige Route) | Ergänzung: Featherless-Cache nur PAYG dokumentiert, 0/48 Treffer; .282 auf Wafer 80 % gecachte Extractor-Eingabe – Cache wirkt dort auf Kosten, kaum auf Zeit. Präfixpermutation im Narrator (GPT: 3,7 → 68,9 %) nur auf cachefähiger Route prüfen |
 | **ENT-258 / ENT-271** (5.000 Nachrichten, getrennte Ablage) | Messbefund ergänzen: Mit heutiger Speicherform sind die Auslösekriterien weit überschritten (5.000: 105,4 MB, Speicherung 21 s, Mock-Zug 112,5 s, M). Nach F12/K1/K2/K3/A2 ≈ 10 s auf dem Pfad (H) und 27,9 MB (P, gemessen) → Entscheidung nach Messung M-6 auf dem F12-Stand |
 | **ENT-321** (F-P3) | Präzisierung: Mit Modellzeit schreiben alle fünf Speicherungen verschiedenen Inhalt; #4 überlappt X auf langsamer Route, verzögert die Anwendung auf schneller Route (≈ 0,8 s @1.000). Neue Ergänzung A2(c) zur Entscheidung (E-2) |
-| **ENT-326** (Extractor-A/B zurückgestellt) | Messplan M-2 als möglichen kleinen A/B vormerken (Deckel 0,50 USD), nur nach E-3 |
+| **ENT-326** (Extractor-A/B zurückgestellt) | Messplan M-2 als möglichen kleinen A/B vormerken, Stufe 1 nach GPT-Aufbau (Hartgrenze 0,20 USD), nur nach E-3 |
 | **ENT-338** (Persistenzbeweis) | K2 ist konform: Textgleichheit ⇒ Wertgleichheit, kanonischer Rückfall, kein Digest |
 | **QUEST-06** (Brett bei Ankunft) | Hinweis: auf Featherless wegen 4/4 Einheiten nicht parallelisierbar; Brettzeit ist Inhaltslänge |
 | **neu (Vorschlag) TECH-xx** | „ST-Hostmesswerkzeug `st_hostzeit.mjs`“ als Abnahmewerkzeug für Persistenzänderungen (Sandbox, Mock, optional Modellzeit) |
 
 ## 14. Abgleich mit dem parallelen GPT-Bericht
 
-Dieser Abschnitt folgt erst nach dem Lesen von [AVERETH_283_PERFORMANCE_VERTIEFUNG_GPT.md](AVERETH_283_PERFORMANCE_VERTIEFUNG_GPT.md). §0–§13 und §15 sind vorher abgeschlossen und gesichert worden (Commit vor dem Lesen).
+Gelesen nach Commit `a69e6a79`. Damit war meine erste vollständige Bewertung (§0–§13, §15) gesichert. Grundlage ist der [GPT-Bericht](AVERETH_283_PERFORMANCE_VERTIEFUNG_GPT.md) auf `main` `11a6816c`. Seine Belege habe ich nur dort nachgeprüft, wo sie meinen Bericht ändern.
+
+### 14.1 Übereinstimmung
+
+| Thema | GPT | Claude | Bewertung |
+|---|---|---|---|
+| Erster technischer Hebel für lange Kampagnen | F12-1 Speicherform, Rang 1 | A1 im Paket „F12 jetzt“ | **übereinstimmend**; unabhängig in zwei ST-Sandboxes gemessen |
+| Speicherungen je Zug im ST 1.19.1 | 5 `save` + 10 `get` | 5 + 10 in allen 22 gezählten Zügen | **übereinstimmend** |
+| Hostzeit bei 1.001 Nachrichten | sendebereit 23,0 s (X 300 ms) bzw. 20,3–21,7 s | 19,5–20,6 s (Mock 0 ms), 19,9 s ohne Last | **übereinstimmend** im Rahmen der unterschiedlichen Handlungen |
+| Wirkung von F12-1 | −29 bis −44 % (501), −32 bis −40 % (1.001) der Zugzeit, 2 Paare je Länge | −34 % (1.000), −40 % (2.500) der Mock-Zugzeit | **übereinstimmend** |
+| Textvergleich mit kanonischem Rückfall | Arm B, gemessen mit 12 bestehenden Persistenzfällen und 6 Gegenproben, −24 % je Speicherung bei 1.001 | K2 Punkt 3, hochgerechnet | **übereinstimmend**; GPTs Messung ist stärker als meine Hochrechnung |
+| Extractor | größter Modellblock; Reasoning nicht abschaltbar; Formatkürzung zurückgestellt | ebenso | **übereinstimmend** |
+| Route | eigener kleiner, bezahlter Versuch nur nach Freigabe | M2/E-3 und M-2 | **übereinstimmend** in der Richtung |
+| Streaming, Cache, Ergebniscache, F6, V3-Pfade | Nutzerhandlung; 0 Treffer; ungeeignet; zurückgestellt; nicht entfernen | ebenso | **übereinstimmend** |
+| 5 → 3 Speicherungen | Prüfziel nach F12-1 | A2 als zweites Paket | **übereinstimmend** |
+| Server-Endpunkt mit atomarer Revision | Alternative, nur außerhalb der Erweiterung möglich | A3 als ST-Server-Plugin | **übereinstimmend** |
+
+### 14.2 Was GPT gefunden hat und ich übernehme
+
+1. **User23-Mittelwert (Korrektur meines Berichts):** M44 ist `pending` ohne Extraktionszeit. Am Chat nachgeprüft: `status: pending`, `ms: None`.
+   - Meine 57,7 s über 19 Züge sind nur eine Untergrenze. Belastbar sind 60,2 s im Mittel der 18 vollständigen Züge.
+   - §0, §3.1 und §8.5 sind korrigiert. Das Ziel „unter einer Minute“ wird damit schon bei kurzer Kampagne knapp verfehlt, nicht knapp erreicht.
+2. **`actionPrefix` ändert sich durch F12-1 (Zusatzbedingung für A1 und K3):** Am Code bestätigt; `action_input.js:28–30` hasht den ganzen Record.
+   - Meine Zustandsgleichheitsprüfung (Fold) hätte das nicht gezeigt.
+   - F12-1 und K3 brauchen deshalb die neue Revisionsdefinition an derselben Buildgrenze. In §8.3 und §8.2 ergänzt.
+3. **Extractor-Replay der 19 User23-Jobs:**
+   - Nullfelder weglassen und minifizieren ergibt 19/19 gleiche Weltwirkung.
+   - Ein „leerer Extractor bei leerem `expected`“ verändert den Zustand aber in 5 von 8 Fällen.
+   - Das belegt meine Einordnung (§6.1, §10: kein Extractor-Skip, Formatkürzung ohne Vorrang) mit Originaldaten statt Argument.
+4. **Präfixpermutation im Narrator:** Karte vor World Info erhöht den gemeinsamen Präfix von 3,7 % auf 68,9 %. Das ist nur auf einer cachefähigen Route relevant. Ich ergänze es bei ENT-257 (§13) und lasse es auf Featherless ohne Wirkung.
+5. **Routenversuch:** GPTs Aufbau ist enger und besser kontrolliert als mein M-2:
+   - 6 eingefrorene Situationen;
+   - gepaart A/B mit gleichem Modell;
+   - Goldfolgen vorab festgelegt;
+   - Hartgrenze 0,20 USD, Erweiterung auf 24 Aufrufe nur bei ≥ 5 s oder ≥ 25 % Vorteil.
+
+   Ich empfehle ihn als **Stufe 1** von M-2. Mein breiteres Replay mit 60 Aufrufen gilt nur als Stufe 2, und auch das nur, wenn Stufe 1 einen Vorteil zeigt.
+
+### 14.3 Was mein Bericht zusätzlich liefert
+
+- **Längen 2.500 und 5.000 im echten ST:**
+  - 5.000 Nachrichten: 105,4 MB, Speicherung 20,5–21,4 s, Mock-Zug 112,5 s, Heap 2,8 GB.
+  - Prototypform: 27,9 MB, 6,0–6,3 s, Zustand gleich.
+
+  GPT misst bis 1.001. Für ENT-258/271 sind meine Werte die bisher einzigen gemessenen.
+- **Reihenfolge mit simulierter Modellzeit:**
+  - Auf der Featherless-artigen Route liegen genau vier Speicherungen auf dem Pfad, #4 überlappt X.
+  - Auf der schnellen Route ist der Host bei 1.000 Nachrichten 71 % des Zugs.
+  - GPT beschreibt die Überlappung qualitativ, ohne Zerlegung.
+- **CPU-Profil** eines ganzen Zugs (2.500): `action_persistence.js` 19,4 s, davon Signaturen 13,3 s; Engine < 1 s.
+- **.282-Hostlücken (O):** Die Speicherung erklärt das Wachstum der Zugzeit auch in der echten Serie.
+- **K3 (kompakte Erzählerdiagnose):** GPTs Arm C behält `narration.context`. Meine Stufe `f121t` zeigt zusätzlich −35 bis −40 % je Speicherung gegenüber F12-1 allein.
+- **K1 und A2(c)** (Extractor bzw. Narrator parallel zur jeweiligen Speicherung) fehlen bei GPT.
+  - GPT verwirft ausdrücklich den Extractor-Start **vor** der fertigen Prosa und die serielle Verrechnung aller Speicherzeiten. Beides tun K1 und A2(c) nicht: Sie starten erst nach fertiger Prosa bzw. fertiger Buchung, und die Anwendung wartet auf die Bestätigung.
+  - Sie bleiben trotzdem ungemessene Hochrechnungen und brauchen die Rennen-Smokes aus §8.
+- **Reasoning-Vergleich:** User23 ≈ 129 Reasoning-Tokens je Extraktion gegenüber .282 mit `low` ≈ 400. Das spricht gegen einen versteckten `max`-Modus auf Featherless.
+
+### 14.4 Unterschiede in der Bewertung
+
+| Punkt | GPT | Claude | Vorschlag zur Zusammenführung |
+|---|---|---|---|
+| Rang des billigeren Vergleichs (B/K2) | erst nach F12-1, auf dem verkleinerten Datenkörper messen, bei kleinem Restgewinn weglassen | im ersten Paket | **GPT folgen:** K2 als F12-2-Option nach F12-1 messen; der absolute Gewinn sinkt nach A1/K3 auf ≈ ein Drittel |
+| Rang der Route | Rang 2, vor Streaming | Nutzerentscheidung E-3 nach dem Speicherpaket | gleichwertig formulierbar: Für **kurze** persönliche Kampagnen zuerst X/Route, für **lange** zuerst F12. Genau diese Zweiteilung nennt GPT im Einleitungssatz; ich übernehme sie |
+| Getrennte Ablage | „fehlt fachlicher Anlass“ | Entscheidung nach 5.000er-Messung auf F12-Stand | kompatibel: Beide Berichte stellen sie zurück. Mein 5.000er-Befund liefert die Messgrundlage für die spätere Prüfung |
+| Kontextbudget | ENT-343: 32.768 als vorsichtige Annahme, ≈ 24.000 Eingabe | Eingaben ≤ 16K, kein Engpass | **übereinstimmend** in der Folgerung |
+
+### 14.5 Gemeinsame Empfehlung, wie ich sie nach dem Abgleich sehe
+
+1. **F12-1 einschließlich neuer Revisionsdefinition und historischer Darstellung** als ersten technischen Auftrag eingrenzen (beide Berichte). Dazu die Nutzerentscheidung E-1 (K3).
+2. Danach F12-2:
+   - K2/B auf dem verkleinerten Datenkörper messen;
+   - K1 und 5 → 3 als Prüfziele mit Rennen-Smokes;
+   - A2(c) nach E-2.
+3. Den kleinen gepaarten X-Routenversuch nach GPT-Aufbau (Hartgrenze 0,20 USD) zur Entscheidung stellen.
+4. Beim nächsten persönlichen Test die tatsächliche Freigabe beobachten (beide Berichte) und Streaming als Nutzerhandlung.
+5. ENT-258/271 nach einer 5.000er-Messung auf dem F12-Stand.
 
 ## 15. Messumfang, Grenzen und Stand
 
@@ -835,7 +913,8 @@ Dieser Abschnitt folgt erst nach dem Lesen von [AVERETH_283_PERFORMANCE_VERTIEFU
 - **Streuung:** Innerhalb einer Chatgröße schwankt die Zugzeit um ≤ 6 %, die einzelne Speicherung um ≤ 10 %. Bei User23 sind die Absolutwerte so klein, dass die Spanne relativ größer ist (Speicherung 0,21–0,37 s). Für p95-Aussagen reichen n=1–3 nicht; ich nenne Spannen.
 - **Synthetisch gegen echt:** Die synthetischen Chats haben ≈ 19–21 KB je Nachricht, die echten .282-Chats am Ende 17–19 KB (A3/B3/C3: 6,0/8,1/7,4 MB). Größe und Verhalten passen (§5.3).
 - **Mock gegen echte Antworten:** Gemessen ist der Host mit kurzen Antworten und ohne Deltas. Echte Züge erzeugen mehr Ereignisse und längere Prosa. Das verschiebt die Dateigröße je Zug, nicht die Struktur der Kosten.
-- **Hochgerechnet, nicht gemessen:** die Wirkung von K1, K2 und A2 im Produkt sowie alle Kombinationswerte in §8.5. Gemessen sind ihre Bausteine: Teilzeiten der Speicherungen, Komponentenkosten, Reihenfolge mit Modellzeit, Prototypform.
+- **Hochgerechnet, nicht gemessen:** die Wirkung von K1, K2 und A2 im Produkt sowie alle Kombinationswerte in §8.5. Gemessen sind ihre Bausteine: Teilzeiten der Speicherungen, Komponentenkosten, Reihenfolge mit Modellzeit, Prototypform. K2 hat der GPT-Bericht unabhängig je Speicherung gemessen (§14.1).
+- **Ablauf:** Die erste vollständige Bewertung ist mit Commit `a69e6a79` gesichert, bevor ich den GPT-Bericht gelesen habe. Was danach am Bericht geändert wurde, ist in §14 benannt: User23-Mittelwert, Revisionsdefinition, K2-Rang, Stufe 1 von M-2.
 - **Nicht gemessen:** Spielerrechner (Windows, anderer Browser, Virenscanner), Streaming auf Featherless, Qualität alternativer Extractor-Routen.
 - **Keine** Providerrequests, keine Änderung an Produkt oder persönlichem Profil, keine persönlichen Daten in den Messungen. Die User23-Kopie in der Sandbox enthält nur Spielinhalt.
 - **Prüfung der Dokumentation:** `python3 -I ideenregister/register.py` → OK. Die Warnungen zu `3f74ac91` sind älter und betreffen den flachen Klon.

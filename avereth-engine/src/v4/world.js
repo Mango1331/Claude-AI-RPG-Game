@@ -47,7 +47,7 @@ import {
 } from './domain.js';
 import { creatureContract } from './population.js';
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
-import { latchEvents, isHalt } from './objectives.js';
+import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { isV2 } from './contract_terms.js';
 import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
@@ -490,6 +490,26 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const deferSettlement = (d, finish, job = null) => {
         pendingSteps.add(d);
         settlements.push({ d, finish, job });
+    };
+    // User23 R1 (QUEST-01/08): a contract v2 is ready by its goal (objectives.js goalState), as its seal, the quests tab and
+    // the desk read it. The story's word that it is ready, or that one of its objectives is done, stands only where the goal
+    // holds; this reply's arrivals count first (latch, GPT-D-01). Otherwise the claim is refused and the next reply is told
+    // what is still open (the story keeps its progress; nothing of the contract changes)
+    const goalClaim = (d) => {
+        const q = ['quest.ready', 'quest.progress'].includes(d.type) ? questRef(d.quest) : null;
+        return !!q && q.kind === 'guild_contract' && isV2(q) && q.status === 'active' && (d.type === 'quest.ready' || d.status === 'done');
+    };
+    const goalOpen = (q, objective = null) => {
+        latch();
+        const g = goalState(s, content, q);
+        const open = (objective ? [g.objectives[objective]] : Object.values(g.objectives)).filter((x) => x && !x.met);
+        if (objective ? !open.length : g.ready) return null;
+        return open.map((x) => x.why).filter(Boolean).join('; ') || 'its goal is not met';
+    };
+    const goalRefused = (d, q, why) => {
+        reject(d, 'quest_goal', why);
+        const correction = `"${q.title}" is NOT READY for turn-in yet: ${why}. Do not tell it as done or ready; the contract and its goal stay as they are.`;
+        if (!corrections.includes(correction)) corrections.push(correction);
     };
     const acceptStep = d => {
         if (!pendingSteps.has(d) && !rejected.some(x => x.seq === d.seq && x.type === d.type)) acceptedSteps.add(String(d.seq));
@@ -2478,7 +2498,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             case 'quest.progress':
             case 'quest.ready':
             case 'quest.close':
-                if (cPath && rulesetOf(s) >= 2 && d.depends_on?.some(pendingSeq)) deferSettlement(d, () => questClaim(d, true));
+                // User23 R1: a contract v2's readiness, or an objective of it done, is read from its goal after this reply's
+                // arrivals (goalClaim): it waits with the other settlements
+                if (cPath && rulesetOf(s) >= 2 && (d.depends_on?.some(pendingSeq) || goalClaim(d))) deferSettlement(d, () => questClaim(d, true));
                 else questClaim(d);
                 break;
             case 'listing.gone': {
@@ -2996,6 +3018,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // Prototype C (4.3.0-c.6.6.6): the same word on the same objective again is no news (one entry each)
                 const said = String(d.objective).slice(0, 160);
                 if (cPath && (q.progress || []).some((p) => progressKey(q, p.objective) === progressKey(q, said) && p.status === d.status)) break;
+                // User23 R1: an objective of a contract v2 the story calls done (the objective its words name, progressKey) is
+                // done by its goal's reading only; other progress of the story stays as it is
+                if (settling && goalClaim(d)) {
+                    const o = (q.objectives || []).find((x) => progressKey(q, said) === `objective:${x.id ?? x.what}`);
+                    const why = o ? goalOpen(q, o.id) : null;
+                    if (why) { goalRefused(d, q, why); break; }
+                }
                 emit({ t: 'quest.progressed', d: { id: q.id, objective: said, status: d.status } });
                 break;
             }
@@ -3054,6 +3083,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         if (!q) { reject(d, 'quest', 'unknown quest'); return; }
         if (q.status !== 'active') { reject(d, 'quest', `the quest is ${q.status}`); return; }
+        // User23 R1: the story's readiness of a contract v2 stands only where its goal holds (goalOpen)
+        if (q.kind === 'guild_contract' && isV2(q)) { const why = goalOpen(q); if (why) { goalRefused(d, q, why); return; } }
         const clearance = cPath && rulesetOf(s) >= 2 && q.kind === 'guild_contract' && clearDone(s, q);
         if (clearance && !clearance.ok) {
             reject(d, 'dungeon_clear', clearance.name + ', level ' + clearance.floor + ': ' + clearance.text);

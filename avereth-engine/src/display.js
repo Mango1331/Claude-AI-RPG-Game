@@ -17,7 +17,8 @@ import { sceneHandle, tacticalHere, sideOf } from './v4/scene_handles.js';
 import { livingOf, gateCard, floorAt, entryGroup } from './v4/living.js';
 import { masteryChange } from './proficiency_display.js';
 import { skillOf } from './content.js';
-import { promotion } from './v4/guild.js';
+import { promotion, SLIP_READY, slipId } from './v4/guild.js';
+import { isV2 } from './v4/contract_terms.js';
 import { offerCard } from './v4/items.js';
 
 const sys = (text) => `\`${text}\``;
@@ -159,7 +160,8 @@ function changeLines(before, after, content, events) {
             }
             lvl = d.level;
             out.push(sys(`LEVEL UP → Level ${d.level} (+${d.free_points} free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2`));
-        } else if (e.t === 'quest.ready') {
+        } else if (e.t === 'quest.ready' && !isV2(after.quests[d.id])) {
+            // a contract v2's READY is told from its goal below (User23 R1)
             const q = after.quests[d.id];
             out.push(sys(`QUEST READY FOR TURN-IN — ${q?.title || d.id}${d.note ? ` · ${d.note}` : ''}`));
         } else if (e.t === 'quest.status' && QUEST[d.to] && d.to !== 'offered') {
@@ -186,6 +188,15 @@ function changeLines(before, after, content, events) {
         } else if (e.t === 'service.granted') {
             out.push(sys(`SERVICE — ${d.what || d.service}${d.by ? ` (${label(d.by)})` : ''}`));
         }
+    }
+    // User23 R1 (QUEST-01/08): a contract v2 is ready by its goal, and its Guild seal shows that state (guild.js slipMarks:
+    // READY, OPEN AGAIN, READY again): READY is told where the seal turns READY, with the story's words where it gave them;
+    // never the story's word alone (world.js), a fulfilment without it as well
+    for (const e of events.filter((x) => x.t === 'object.marked' && x.d?.by === 'guild' && x.d.mark === SLIP_READY)) {
+        const q = Object.values(after.quests || {}).find((x) => isV2(x) && x.kind === 'guild_contract' && x.status === 'active' && slipId(x) === e.d.id);
+        if (!q) continue;
+        const note = events.findLast((x) => x.t === 'quest.ready' && x.d?.id === q.id)?.d?.note;
+        out.push(sys(`QUEST READY FOR TURN-IN — ${q.title} · ${note || 'its goal is met (the engine\'s check)'}`));
     }
     return out;
 }

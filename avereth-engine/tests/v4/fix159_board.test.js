@@ -20,19 +20,32 @@ for (const [i,pair] of f.attempts.entries()) test(`159 original board ${i+1}: gr
  assert.equal(first.listings.length,5);
  const refused=parseBoard(pair[1],content,need,s);
  assert.match(refused.refused[0].why,/weak ordinary/);
+ const intro=b=>b.listings.filter(l=>l.level===1&&l.qtype==='minor'&&l.objectives[0].qty===1).length;
+ // User23 (ENT-377): on the start board an answer refused for its introductory hunt alone takes the engine's own
+ // introductory hunt at once, under all the board's checks: no repair call (until .283 the bounded slot repair below)
+ const once=await generateBoard(async()=>pair[1],s,content,need);
+ assert.equal(once.calls.length,1);
+ assert.equal(once.listings.length,5);
+ assert.match(once.notes[0],/the engine's introductory hunt of the start board/);
+ assert.equal(intro(once),1);
+ // a later board (no engine hunt there) keeps the bounded slot repair for the same refusal
+ const later=structuredClone(s);
+ later.guild.boards={'loc.ashbridge|Novice':{branch:'loc.ashbridge',rank:'Novice',day:0,listings:[]}};
  const fixed=JSON.parse(legal(pair[1])).listings;
  const idx=fixed.findIndex(l=>l.level===1);
  const result=await generateBoard(async req=>req.messages[0].content.includes('"slot":') ?
-    JSON.stringify({slot:idx+1,listing:fixed[idx]}) : pair[1],s,content,need);
+    JSON.stringify({slot:idx+1,listing:fixed[idx]}) : pair[1],later,content,need);
  assert.equal(result.calls.length,2);
  assert.equal(result.listings.length,5);
  // .282 K3 (S14, GPT-282-04): the start board whose answers stay invalid after the bounded repair takes the engine's
- // introductory hunt (no further call); until .281 it failed and no board went up
- const failed=await generateBoard(async()=>pair[1],s,content,need);
+ // introductory hunt (no further call); until .281 it failed and no board went up. A first answer with another defect
+ // keeps the repair; its intro-only second answer then gets the engine's hunt after the last attempt
+ let n=0;
+ const failed=await generateBoard(async()=>(n++?pair[1]:'{"listings":{}}'),s,content,need);
  assert.equal(failed.calls.length,2);
  assert.equal(failed.listings.length,5);
  assert.match(failed.notes[0],/the engine's introductory hunt of the start board/);
- assert.equal(failed.listings.filter(l=>l.level===1&&l.qtype==='minor'&&l.objectives[0].qty===1).length,1);
+ assert.equal(intro(failed),1);
 });
 function failed(){const s=before();return playerTurnV4(s,content,'I read the board',{c:true,commands:[{seq:1,type:'board.read',rank:null,quote:'I read the board'}],board:{...need,listings:[],failed:'invalid intro'}});}
 test('159 original post_schedule is refused after technical failure; unrelated Guild facts survive',()=>{

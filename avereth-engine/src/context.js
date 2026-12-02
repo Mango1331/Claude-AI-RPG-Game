@@ -30,10 +30,11 @@ import { dungeonOf, trueDungeonOf, dungeonText, nearDungeons, exitsFrom, exitTex
 import { sectionExits } from './v4/sections.js';
 import { travelTargetLines } from './v4/movement.js';
 import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt } from './v4/living.js';
-import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere } from './v4/domain.js';
+import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere, OUTCOME_NOTE } from './v4/domain.js';
 import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } from './util.js';
 import { objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory, contractShortLine, contractSceneLines, CONTRACT_V2_RULES } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
+import { goalState } from './v4/objectives.js';
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
 import { paidLodging, ammoStacks, offerLocationWhy, leftText } from './v4/trade.js';
@@ -690,8 +691,11 @@ function retrievalItems(state, content, pinnedIds, recentTurns) {
     }
     for (const q of Object.values(state.quests).filter(q => questVisible(state, q))) {
         if (q.status !== 'active' && q.status !== 'offered') continue;
+        // User23 R1: a contract v2 is ready by its goal (objectives.js goalState), as the CONTRACT line reads it: the story's
+        // "Outcome achieved" stays out of its memory while that goal does not hold (never reached, or open again since)
+        const notes = q.kind === 'guild_contract' && isV2(q) && !goalState(state, content, q).ready ? q.notes.filter((n) => !String(n).startsWith(OUTCOME_NOTE)) : q.notes;
         // a Guild contract says where it ends: its reward is the Guild's to pay at a front desk (delta.js)
-        items.push({ kind: 'quest', text: `${q.title} ${q.notes.join(' ')}`, entities: [q.giver].filter(Boolean), quests: [q.id], turn: q.history.at(-1)?.turn ?? 0, importance: 0.8, label: `Quest (${q.status}${q.rank ? `, ${q.rank} Guild contract` : ''}): ${q.title}${q.giver ? ` — from ${anyLabel(state, content, q.giver)}` : ''}${q.reward ? ` — reward: ${q.reward}` : ''}${q.rank && q.status === 'active' ? ' (paid by the Guild when turned in at a front desk, never by its client or other locals)' : ''}${q.notes.length ? ` — ${q.kind === 'guild_contract' && ['listed', 'offered'].includes(q.status) ? 'still available to Alaric; story note, not its status: ' : ''}${q.notes.at(-1)}` : ''}` });
+        items.push({ kind: 'quest', text: `${q.title} ${notes.join(' ')}`, entities: [q.giver].filter(Boolean), quests: [q.id], turn: q.history.at(-1)?.turn ?? 0, importance: 0.8, label: `Quest (${q.status}${q.rank ? `, ${q.rank} Guild contract` : ''}): ${q.title}${q.giver ? ` — from ${anyLabel(state, content, q.giver)}` : ''}${q.reward ? ` — reward: ${q.reward}` : ''}${q.rank && q.status === 'active' ? ' (paid by the Guild when turned in at a front desk, never by its client or other locals)' : ''}${notes.length ? ` — ${q.kind === 'guild_contract' && ['listed', 'offered'].includes(q.status) ? 'still available to Alaric; story note, not its status: ' : ''}${notes.at(-1)}` : ''}` });
     }
     // Patch 2 (src/threads.js): the open threads that matter now; a faded or resolved one is history, found only when this
     // turn's words are about it (low importance: the lexical match has to carry it)

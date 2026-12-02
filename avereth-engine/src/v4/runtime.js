@@ -5,7 +5,7 @@ import {negotiationExtraction,reactionError,describeTerms} from './surrender.js'
 import {extractJsonObject} from './json.js';
 import { activeMessage, bindGeneratedReply, previousRevision, reconcileRevisions, rememberRevision } from './revisions.js';
 import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, validateActionSelection, reconcileHudPlan, hostGuided } from '../action_input.js';
-import { boardRepairGuidance, boardSlotRepair, parseBoardSlot, parseInitialBoard } from './guild.js';
+import { boardRepairGuidance, boardSlotRepair, parseBoardSlot, parseInitialBoard, introOnly } from './guild.js';
 import { hasPartyTerms, ordinaryEqualSplit } from '../party.js';
 import { partyControl } from './party_actions.js';
 import { nativeAction } from './native_actions.js';
@@ -822,7 +822,13 @@ export async function generateBoard(llm, state, content, need) {
         // answer valid without one gets the engine's own at once (guild.js introSubstitute); an answer the board's checks
         // refuse keeps the existing bounded repair first, and gets it after the last attempt (below). Never a call more
         if (start && valid(p)) { const q = parse({ intro: true }); if (valid(q)) p = q; }
-        else if (start) answers.push(parse);
+        else if (start) {
+            answers.push(parse);
+            // User23 (ENT-377): a first answer refused for the introductory requirement alone (guild.js introOnly) is a
+            // board with the engine's own introductory hunt where that makes it whole under all its checks: no repair
+            // call for it. Any other refusal keeps the bounded repair as before
+            if (!attempt && introOnly(p)) { const q = parse({ intro: true }); if (valid(q)) p = q; }
+        }
         // Prototype C (4.3.0-c.6.1): fewer valid listings than the day's board asks for are no board (repaired once, else
         // failed: yesterday's stays up), never a smaller day
         const n = p.listings?.length;

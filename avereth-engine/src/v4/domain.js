@@ -415,7 +415,7 @@ export function applyDomainEvent(state, e) {
             q.ready_note = d.note || null;
             // how the story reached the outcome with fewer kills than a DEFEAT objective names (src/v4/guild.js contractReady)
             if (d.alternative) q.ready_alternative = String(d.alternative);
-            q.notes = [...(q.notes || []), `Outcome achieved: ${d.note || q.desired_end_state || 'ready for turn-in'}`].slice(-6);
+            q.notes = [...(q.notes || []), `${OUTCOME_NOTE}${d.note || q.desired_end_state || 'ready for turn-in'}`].slice(-6);
             break;
         }
         case 'quest.journey': {
@@ -676,6 +676,9 @@ export function namesKind(what, species, anchor, same = null) {
     const kinds = new Set((anchor?.kinds || []).map(stem));
     return (!!g.head && all(t.phrase).has(one(g.head))) || (!!t.head && all(g.words).has(one(t.head))) || [...t.phrase].some((w) => kinds.has(w));
 }
+
+/** The note the story's readiness (quest.ready) leaves on a quest; a contract v2 shows it only while its goal holds (context.js). */
+export const OUTCOME_NOTE = 'Outcome achieved: ';
 
 /**
  * Which of a quest's objectives a progress note is about (4.3.0-c.6.6.6): the objective whose verb and object it

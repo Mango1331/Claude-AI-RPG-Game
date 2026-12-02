@@ -126,7 +126,7 @@ function deskStaff(s) {
 }
 
 // ------------------------------------------------------------------------------------------------ contracts
-const slipId = (q) => `obj.slip.${q.id.replace(/^quest\./, '')}`;
+export const slipId = (q) => `obj.slip.${q.id.replace(/^quest\./, '')}`;
 
 /**
  * .281 Etappe 12 (Fachplan D §3.3, §9.1; Ergänzung 01.12.2026 zum Dungeon-/Quest-Gegenreview): the stable exclusive key of
@@ -960,6 +960,16 @@ export function boardRepairGuidance(answer, content, need, slotOnly = false, ref
 }
 
 const ANCHOR_CONFLICT = 'habitat.anchor contradicts the named species body plan';
+// the start board's introductory requirement: of one hunt (habitatWhy) and of the whole board (boardQuotaError)
+const INTRO_HABITAT = 'introductory habitat needs a weak ordinary level-1 individual (max HP 35, ATK 10)';
+const INTRO_MISSING = 'Novice board needs an introductory single-foe hunt (qty 1, level 1, qtype minor)';
+/**
+ * User23 (ENT-377): whether a parsed board fails only for the introductory requirement – each refused notice and each
+ * board error is that requirement and nothing else (runtime.js generateBoard then takes the engine's own introductory
+ * hunt, parseBoard intro, before a repair call; every other check of the board stays as it is)
+ */
+export const introOnly = (p) => [...(p?.refused || []).map((r) => r.why), ...(p?.errors || [])].length > 0
+    && (p?.refused || []).every((r) => r.why === INTRO_HABITAT) && (p?.errors || []).every((e) => e === INTRO_MISSING);
 
 function habitatWhy(s, content, need, l) {
     const h = l.habitat;
@@ -980,7 +990,7 @@ function habitatWhy(s, content, need, l) {
     const named = speciesAnchor(content, h.species, h.anchor);
     if (named && named.id !== h.anchor) return ANCHOR_CONFLICT;
     if (l.level === 1 && o.qty === 1 && l.qtype === 'minor' && (h.max_level !== 1 || !introAnchor(anchor)))
-        return 'introductory habitat needs a weak ordinary level-1 individual (max HP 35, ATK 10)';
+        return INTRO_HABITAT;
     const places = habitatPlace(s, need, o.where);
     if (places.length > 1) return 'habitat.place is ambiguous in this land';
     const p = places[0];
@@ -1414,7 +1424,7 @@ function boardQuotaError(s, content, need, profile, all) {
     // (the engine's own introductory hunt guarantees it, parseBoard introSubstitute; a board without one is no reason for a
     // second call: in the open profile its absence is a diagnosed limit, never a refused board)
     if (openDifficulty(content, need)) return null;
-    if (need.rank === 'Novice' && !all.some(l => introHunt(s, content, l))) return 'Novice board needs an introductory single-foe hunt (qty 1, level 1, qtype minor)';
+    if (need.rank === 'Novice' && !all.some(l => introHunt(s, content, l))) return INTRO_MISSING;
     if (progressive(content, need) && content.rules.guild.outdoor_boards[need.rank].legacy_required_levels.some(([lo, hi]) =>
         !all.some(l => boardFamily(s, content, l) === 'hunt' && l.level >= lo && l.level <= hi))) return 'F board needs voluntary mid-F (4-7) and upper-F (8-14) hunts as well as its introductory hunt; preserve the 4+1/5 family';
     return null;

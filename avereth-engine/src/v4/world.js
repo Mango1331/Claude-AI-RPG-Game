@@ -1693,7 +1693,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // .282 K8 (GPT-281-E2-04): the charge of the step this arrival ends (or of the leg on the way), never of every
                 // step of the message: a stretch together, then alone, takes nobody along on the second
                 const ends = !forcedHere ? goStepAt(at.id) : null;
-                const party = companions(d.with, d, ends != null ? (auth.gos || []).filter((g) => String(g.seq) === String(ends)) : leg.go ? [leg.go] : []);
+                // .282 Gegenreview (area 3, no. 3): an escort charge that sets out with him (a later step's along) comes along
+                // from the first arrival on ("we walk to the guild hall and set off with Mira")
+                const along = (auth.gos || []).filter((g) => g.along && ends != null && Number(g.seq) > Number(ends));
+                const party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go ? [leg.go] : []);
                 perceiveAll(s, emit, seeing());
                 arriveThrough(at.id, party, !forcedHere);
                 if (camp) {
@@ -1813,7 +1816,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // 4.3.0-c.6.6.48: the one person here known without a name whose handle holds this name is that person,
                 // now named (as person.named), never a second one of that name
                 const unnamed = cPath && d.name && d.present !== false ? ownNamed(String(d.name)) : null;
-                if (unnamed && !s.entities[unnamed].name && unnamed !== d.distinct_from) {
+                // .282 Gegenreview (area 2, no. 1): distinct_from as one id or a list (delta-1.21) on every path
+                if (unnamed && !s.entities[unnamed].name && !excludedBy(d).includes(unnamed)) {
                     const name = String(d.name).trim().slice(0, 60);
                     emit({ t: 'entity.updated', d: { id: unnamed, set: { name, known_name: name } } });
                     refs.set(normText(d.ref), unnamed);
@@ -2222,7 +2226,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     // possibility, never a firm intention that stands without end
                     const window = planWindow(d.window, s.clock.minute);
                     const told = ['concrete', 'habit', 'possibility'].includes(d.mode) ? d.mode : 'possibility';
-                    const mode = told === 'concrete' && (!window || (reporter && !people.includes(reporter))) ? 'possibility' : told;
+                    // .282 Gegenreview (area 2, no. 7): hearsay is a possibility whatever mode it was told in (a habit too)
+                    const hearsay = !!reporter && !people.includes(reporter);
+                    const mode = hearsay || (told === 'concrete' && !window) ? 'possibility' : told;
                     planned = { who: people, mode, ...(mode !== 'habit' && window ? { window } : {}), quote: d.said };
                 }
                 // Fable .279 F12 (ENT-309): a change of a listed request's or plan's place, time or terms is the typed changed
@@ -3163,13 +3169,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
     }
 
+    /** .282 (delta-1.21): the known people a person.new says it is not – one id or a list, by id or by a reference. */
+    function excludedBy(d) {
+        return (Array.isArray(d?.distinct_from) ? d.distinct_from : [d?.distinct_from]).filter((x) => typeof x === 'string' && x.trim())
+            .map((x) => (s.entities[x] ? x : idOf(x))).filter(Boolean);
+    }
+
     function keptHere(d) {
         const headOf = (x) => { const w = normText(x).split(' '); const end = w.findIndex((y) => RELATION_WORDS.has(y)); return (end < 0 ? w : w.slice(0, end)).at(-1); };
         const want = headOf(d.role);
         if (!want) return null;
         // NPC E2-A (R4): never the person the answer says this one is not, never a historical group entity
         const kept = Object.values(s.entities).filter((e) => e.kind === 'npc' && e.at === s.scene.at && !s.scene.present.includes(e.id) && statusOf(s, e.id) !== 'dead'
-            && !(cPath && rulesetOf(s) >= 2 && (e.id === d.distinct_from || isGroupPerson(e)))
+            && !(cPath && rulesetOf(s) >= 2 && (excludedBy(d).includes(e.id) || isGroupPerson(e)))
             && [truth(s, e.id, 'occupation')[0]?.o, ...(e.descriptors || [])].filter(Boolean).some((x) => headOf(x) === want));
         if (kept.length < 2) return kept[0]?.id || null;
         const roleWords = new Set(normText(d.role).split(' '));
@@ -3298,7 +3310,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const c = clauseOf(prose, r.start, r.end);
             const clause = prose.slice(c.start, c.end);
             const lead = prose[c.start - 1] === ':' ? prose.slice(clauseOf(prose, c.start - 2, c.start - 2).start, c.start) : '';
-            return PROMISED_OR_PAST.test(clause) || deniesOrRefuses(clause) || /\b(?:promis\w*|swears?|swore|vows?|vowed|pledges?|pledged|offers?|offered)\b/i.test(lead);
+            // .282 Gegenreview (area 2, no. 5): the denial of the handover itself, its words up to the money ("did not give
+            // him five copper"); what follows it ("… and would not take them back") denies no handover
+            return PROMISED_OR_PAST.test(clause) || deniesOrRefuses(prose.slice(c.start, r.start)) || /\b(?:promis\w*|swears?|swore|vows?|vowed|pledges?|pledged|offers?|offered)\b/i.test(lead);
         });
         if (ev.state !== 'verified' || notNow)
             return refuse('coin_evidence', ev.state === 'incomplete' ? 'the handed-over amount is not complete in the reply' : 'a gift needs the exact words of a current handover with its full amount; promises, recounts and invented quotes do not pay', 'the reply does not show this amount handed over now');
@@ -4022,7 +4036,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // place he names (another holder); against a piece of the place, a container or way of the place other than its
             // own (a feature) – other container words alone are none
             const from = featureKey(d.in);
-            const separate = sameName.every(o => o.holder.entity ? !!String(d.in ?? '').trim() : !!from && featureKey(o.in || o.in_name) !== from);
+            // .282 Gegenreview (area 1, no. 3): against a piece in someone's hands only a real source of the place counts
+            // (a feature or way of it), never free words ("at his belt", "Odo's belt"): a TAKE from a person needs their hand-over
+            const separate = sameName.every(o => o.holder.entity ? !!from : !!from && featureKey(o.in || o.in_name) !== from);
             if (sameName.length && !separate) {
                 for (const [key, name] of Object.entries(auth.takeNames || {})) {
                     if (normText(name) === normText(d.name)) refusedDuplicateTake.add(key);
@@ -4134,8 +4150,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             reject(d, 'shut_in', `it lies in ${s.features[box].name} (${box}), which is not open yet`);
             return true;
         }
+        // .282 Gegenreview (area 1, no. 4): by the head of its name ("seal" of the brass survey seal), not by any shared word
+        // ("brass buckle") or a word of its description ("family ring")
+        const head = keyWords(a.spec?.name || '').at(-1);
         const named = [a.spec?.name, a.spec?.desc].filter(Boolean).join(' ');
-        if (named && !sameWant(d.name, named) && !sameWant(named, d.name)) {
+        if (named && (head ? !(keyWords(d.name).includes(head) || sameGoods(d.name, a.spec.name)) : !sameWant(d.name, named) && !sameWant(named, d.name))) {
             const fix = `"${label}" is not ${anchorName(s, a)} of the contract (another thing by its name): it stays an ordinary thing of the story.`;
             if (!corrections.includes(fix)) corrections.push(fix);
             return false;
@@ -4507,7 +4526,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // later encounter (they met again after a real separation) may price anew. No time limit, no stock economy
         const span = socialSince(s, seller);
         // (a state folded before the social span index: the same visit, the seller here where the offer was made)
-        const binding = (o) => (span != null ? (o.turn ?? -1) >= span : s.scene.present.includes(seller) && o.at === s.scene.at);
+        // .282 Gegenreview (area 4, no. 3; GPT-282-03): a rest that renews a long shared stretch (state.js socialRest) is no
+        // separation: an offer made in the seller's present presence binds as well
+        const presence = s.scene.since?.[seller];
+        const binding = (o) => (span != null ? (o.turn ?? -1) >= span || (presence != null && (o.turn ?? -1) >= presence) : s.scene.present.includes(seller) && o.at === s.scene.at);
         const raised = lines.filter((l) => same.some((o) => binding(o) && o.lines.some((x) => sameArticle(l, x) && (l.terms ?? 'firm') !== 'unverified'
             && Number.isInteger(x.price_cp) && Number.isInteger(l.price_cp) && l.price_cp / (l.qty ?? 1) > x.price_cp / (x.qty ?? 1))));
         if (raised.length) {

@@ -1188,8 +1188,11 @@ function npcTurn(ctx, npcId) {
         // .282 K9 (S1, GPT-282-02): tactically minded from what its profile already holds – a person with a character
         // sheet, a humanoid body plan (goblins, ogres: the Goblin Chief of User22), a sapient one; never an instinctive animal
         const tactical = !instinctive && (me.model === 'character' || !!traits?.humanoid || !!me.fixed.sapient);
+        // .282 Gegenreview (area 3, no. 2): a foe's own choice (S1); a companion follows his tactics and a protect order
+        // keeps it by its charge
+        const pursue = tactical && me.side === 'hostile' && me.current.priority?.kind !== 'protect';
         const target=lineTarget(ctx.enc,npcId,{instinctive,reaches:(id)=>reachesThisTurn(ctx,npcId,id),
-            pursue:tactical ? (attacker,inReach)=>pursuesRanged(ctx,npcId,attacker,inReach) : null});
+            pursue:pursue ? (attacker,inReach)=>pursuesRanged(ctx,npcId,attacker,inReach) : null});
         if (npcId!=='pc' && ctx.enc.participation[npcId] && (ctx.enc.observe || me.current.withdrawing)) {
             // The call is shared. This actor's existing commitment and the person they
             // guard still matter when their own initiative slot actually arrives.
@@ -1552,7 +1555,9 @@ function singlePcAction(ctx, act) {
     else if (act.kind === 'sidestep') r = sidestep(ctx, 'pc');
     else if (act.kind === 'skill') r = skillAction(ctx, 'pc', act.skill, { dir: act.dir, target: act.target });
     else if (act.kind === 'move') r = ctx.c && !act.explicitBudget && act.dir === 'closer' && fleeing(enc, act.target) ? chase(ctx, act.target) : { ...moveAction(ctx, 'pc', act.dir, act.target), ...(act.explicitBudget ? {focus:act.target ?? null} : {}) };
-    else if (act.kind === 'sprint') r = sprintAction(ctx, 'pc', act.dir, act.target ?? null);
+    // .282 Gegenreview (area 3, no. 1): toward a fleeing foe a sprint is the chase, with its one escape roll (S4: flight
+    // unchanged), never a catch without it
+    else if (act.kind === 'sprint') r = ctx.c && act.dir === 'closer' && act.target && fleeing(enc, act.target) ? chase(ctx, act.target) : sprintAction(ctx, 'pc', act.dir, act.target ?? null);
     else if (act.kind === 'ability_world') r = worldAction(ctx, 'pc', act);
     else if (act.kind === 'item') r = itemAction(ctx, 'pc', act);
     else if (act.kind === 'flee' && ctx.c) {

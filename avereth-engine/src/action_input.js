@@ -471,7 +471,7 @@ export function reconcileHudPlan(input,commands,binding) {
         const after = /^after (?:the|my) (?:spell|attack|shot|strike)\s*,?\s*i (?:jump|step|move|hop) (?:back|backward|backwards)(?: to (?:create|make) (?:some )?(?:space|distance))?[.!]?$/i;
         const before = /^before (?:the|my) (?:spell|attack|shot|strike)\s*,?\s*i (?:jump|step|move|hop) (?:back|backward|backwards)[.!]?$/i;
         if (c.type==='move' && c.dir==='away' && c.target==null && c.needs==null && c.quote?.trim()===input.text.trim() &&
-            Object.keys(c).every(k=>['seq','type','dir','target','quote'].includes(k)) && (after.test(words) || before.test(words))) {
+            Object.keys(c).every(k=>['seq','type','dir','target','quote'].includes(k) || (k==='sprint' && c.sprint==null)) && (after.test(words) || before.test(words))) { // .282: plan-c0.4 may echo sprint: null
             const minor={kind:'move',id:input.selection.id+'-move',dir:'away',target:null};
             return {ok:true,bound:[],commands,phase:{kind:'phase',id:input.selection.id,steps:after.test(words)?[input.selection,minor]:[minor,input.selection]}};
         }

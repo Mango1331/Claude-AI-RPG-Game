@@ -78,11 +78,14 @@ const ACCEPTED = JSON.parse(fs.readFileSync(new URL('./accepted_stat195_vs_126.j
 // .280 (technical corrections after the GPT and Fable reviews): accepted_r280.json inherits accepted_r279.json
 // .281 (consolidated implementation, Etappen 1–13 with Gegenreview 1 and 2): accepted_r281.json inherits
 // accepted_r280.json; every record of the ten runs that differs from its .280 acceptance, by cause, each fingerprinted
-const CURRENT = readAccepted(new URL('./accepted_r281.json', import.meta.url).pathname);
+// .282 (consolidated correction patch K1–K13): accepted_r282.json inherits accepted_r281.json; every record of the ten runs
+// that differs from its .281 acceptance, by cause, each fingerprinted
+const CURRENT = readAccepted(new URL('./accepted_r282.json', import.meta.url).pathname);
 const R278 = JSON.parse(fs.readFileSync(new URL('./accepted_r278.json', import.meta.url), 'utf8'));
 const R279 = JSON.parse(fs.readFileSync(new URL('./accepted_r279.json', import.meta.url), 'utf8'));
 const R280 = JSON.parse(fs.readFileSync(new URL('./accepted_r280.json', import.meta.url), 'utf8'));
 const R281 = JSON.parse(fs.readFileSync(new URL('./accepted_r281.json', import.meta.url), 'utf8'));
+const R282 = JSON.parse(fs.readFileSync(new URL('./accepted_r282.json', import.meta.url), 'utf8'));
 const F144 = ['finance 144 payment card', 'finance 144 contract fields', 'finance 144 acceptance hint', 'finance 144 price open', 'finance 144 unit limit', 'finance 144 acceptance', 'finance 144 own coin'];
 const SUB = { ...baseline, runs: Object.fromEntries(QUICK.map((l) => [l, baseline.runs[l]])) };
 let quick = null; // the four quick runs, replayed once for this file
@@ -572,7 +575,7 @@ test('.277 R2-05/R2-06: the accepted list names every record First Strike and th
         assert.match(c.reason, /^(?:R2-05 \(\.277, user decision: no First Strike|delta-1\.16 \(\.277 R2-06, creature\.new bands\))/, id);
         // .278: a record the .278 list accepts anew (B1, C-0) names this acceptance as its previous one
         const later = R278.cases[id];
-        assert.equal(later ? later.previous : R279.cases[id] ? R279.cases[id].previous : R280.cases[id] ? R280.cases[id].previous : R281.cases[id] ? R281.cases[id].previous : CURRENT.cases[id].fingerprint, c.fingerprint, id);
+        assert.equal(later ? later.previous : R279.cases[id] ? R279.cases[id].previous : R280.cases[id] ? R280.cases[id].previous : R281.cases[id] ? R281.cases[id].previous : R282.cases[id] ? R282.cases[id].previous : CURRENT.cases[id].fingerprint, c.fingerprint, id);
         if (later) assert.match(later.reason, /^(?:\.278 (?:B1|C-0) |delta-1\.17 \(\.278 B1\))/, id);
     }
     assert.ok(!Object.hasOwn(list.cases, 'b19-warrior#354'), 'K1.2 keeps the Guild clerk\'s reading of the plate as accepted at .270');
@@ -672,4 +675,30 @@ test('.281: the accepted list names every record of the ten runs that differs fr
     // the buy of one Primer from the Guild's manual stock no longer closes the stock; an unproven limit is no consent
     assert.match(R281.cases['b16-rogue-sale#71'].reason, /manuals offer stays open \(until \.280 offer\.closed offer\.manuals\.locglassmereguild_hall accepted/);
     assert.match(R281.cases['b16-rogue-sale#79'].reason, /the limit of 1 cp for "a bed for the night" is not in his own words, so step 4 is pending 'limit not proven'/);
+});
+
+test('.282: the accepted list names every record of the ten runs that differs from .281, by cause, each with its exact output, kind and reason', () => {
+    assert.equal(R282.inherits, 'accepted_r281.json');
+    assert.equal(R282.engine, '4.3.0-c.6.6.282');
+    const prior = readAccepted(new URL('./accepted_r281.json', import.meta.url).pathname);
+    const cases = Object.entries(R282.cases);
+    const by = (re) => cases.filter(([, c]) => re.test(c.reason)).length;
+    // protocol: level.up need (K1), the hint key's content version (K12a), person.named in one event (K5)
+    assert.equal(by(/^\.282 K1 \(host\.js absoluteMismatch level sequence\): level\.up records need/), 77);
+    assert.equal(by(/^\.282 K12a /), 7);
+    assert.equal(by(/^\.282 K5 \(GR1 rest, person\.named by the source model\)/), 4);
+    // mechanical: foe sprint (K9), the start board's introductory hunt (K3), single cases
+    assert.equal(by(/^\.282 K9 \(S2, GPT-282-01/), 17);
+    assert.equal(by(/^\.282 K3 \(S14, GPT-282-04/), 6);
+    const kinds = {};
+    for (const [id, c] of cases) {
+        kinds[c.category] = (kinds[c.category] || 0) + 1;
+        assert.ok(['protocol', 'semantic', 'mechanical'].includes(c.category), id);
+        assert.match(c.reason, /^\.282 /, id);
+        assert.match(c.reason, /\((?:checked with exactly (?:these changes|this change) removed: the previous record exactly|checked individually: [^)]+)\)$/, id);
+        assert.match(c.fingerprint, /^sha256:[0-9a-f]{64}$/, id);
+        assert.equal(c.previous, prior.cases[id]?.fingerprint, id);
+    }
+    assert.deepEqual(kinds, { protocol: 88, mechanical: 26, semantic: 1 });
+    assert.equal(by(/checked individually/), 4);
 });

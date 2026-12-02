@@ -1371,7 +1371,9 @@ export function parseBoard(answer, content, need, s = null, { intro = false } = 
     if (intro && s && startBoard(s, need) && profile && !(slot ? [...listings, slot] : listings).some((l) => introHunt(s, content, l))) {
         // the hunts the board's listings may hold (a fallback hunt in the variable slot is the slot's, not theirs)
         const quotaHunts = (quota?.hunt ?? profile.hunt) - (slot && !isV2(slot) ? 1 : 0);
-        const made = introSubstitute(s, content, need, { listings, answers: [...board.listings, ...(fallbackAnswer && typeof fallbackAnswer === 'object' ? [fallbackAnswer] : [])], check, ok, quotaHunts });
+        // .282 Gegenreview (area 1, no. 2): a fallback hunt that took the variable slot is the slot's notice: its site is no
+        // free site, and the intro is checked against it as against every notice of the board
+        const made = introSubstitute(s, content, need, { listings, answers: [...board.listings, ...(fallbackAnswer && typeof fallbackAnswer === 'object' && !slot ? [fallbackAnswer] : [])], check, ok, quotaHunts, beside: slot ? [slot] : [] });
         if (made) {
             if (made.replaces) listings.splice(listings.indexOf(made.replaces), 1, made.listing);
             else listings.push(made.listing);
@@ -1469,7 +1471,7 @@ export function startBoard(s, need) {
  * that site's hunt; where the board is short of its hunts, beside them. null when none passes (the board then stays
  * refused by its quota, never filled with a contract that breaks a rule).
  */
-function introSubstitute(s, content, need, { listings, answers, check, ok, quotaHunts }) {
+function introSubstitute(s, content, need, { listings, answers, check, ok, quotaHunts, beside = [] }) {
     const guide = content.rules.guild.board?.payout_guide_cp?.[need.rank]?.[0] ?? 30;
     // the body plans of the content's weak level-1 individuals (rats and bones last: not the standard low-rank answer)
     const plans = introAnchors(content).map((id) => ({ id, species: String(content.anchors.get(id)?.name || id).split('/')[0].trim().toLowerCase() }))
@@ -1502,7 +1504,10 @@ function introSubstitute(s, content, need, { listings, answers, check, ok, quota
             // checked against the board without the hunt it replaces
             const at = replaces ? ok.indexOf(replaces) : -1;
             if (at >= 0) ok.splice(at, 1);
+            const extra = beside.filter((x) => !ok.includes(x));
+            ok.push(...extra);
             const why = check(l).why;
+            ok.splice(ok.length - extra.length, extra.length);
             if (at >= 0) ok.splice(at, 0, replaces);
             if (!why && introHunt(s, content, l)) return { listing: l, replaces };
         }

@@ -63,7 +63,8 @@ export function sharedDevelopment(state, id) {
     const shares = (m, x) => (m.who || []).includes(x) || (m.witnesses || []).includes(x);
     const sharedBy = (t) => (state.memories || []).some((m) => (m.turn ?? Infinity) < t && shares(m, id) && shares(m, 'pc'));
     const out = [];
-    for (const m of state.memories || []) if (m.kind === 'combat' && m.fight && (m.fight.allies || []).includes(id) && (m.turn ?? -1) >= since) out.push({ turn: m.turn, kind: 'fight' });
+    // .282 Gegenreview (area 4, no. 5): a fight fought to its end beside him – an ally who fled or surrendered did not
+    for (const m of state.memories || []) if (m.kind === 'combat' && m.fight && (m.fight.allies || []).includes(id) && !['fled', 'surrendered'].includes(m.fight.fates?.[id]) && (m.turn ?? -1) >= since) out.push({ turn: m.turn, kind: 'fight' });
     for (const q of Object.values(state.quests || {})) {
         if (q.status !== 'completed' || !Object.values(q.party_work || {}).flat().includes(id)) continue;
         const done = (q.history || []).findLast((h) => h.status === 'completed');
@@ -348,14 +349,16 @@ export function pcNameRecipients(s, input, nameValue, { naming = false, present 
 function writtenOn(text, nameValue) {
     const out = new Set();
     const clauses = String(text || '').split(/[.!?;*\n]/).filter((c) => /\bi (?:write|writes|wrote|sign|signs|signed|print|prints|scrawl|scrawls|fill in|put down)\b/i.test(c) && normText(c).includes(normText(nameValue)));
+    const SKIP = new Set(['the', 'a', 'an', 'his', 'my', 'her', 'their', 'this', 'that', 'of', 'name', 'it', 'him', 'them', 'big', 'bold', 'small', 'neat', 'large', 'letters', 'hand', 'ink']);
     for (const c of clauses) {
+        // .282 Gegenreview (area 2, no. 6): every phrase of a surface ("in big bold letters on the form": form), not the
+        // first one only; a sign's object ("sign the ledger")
         const t = normText(c.replace(QUOTES, ' ')).replace(normText(nameValue), ' ');
-        const m = /\b(?:on|in|onto|into|across|upon)\s+(?:the|a|an|his|my|her|their|this|that|a piece of|a scrap of)?\s*([\p{L} -]+)/u.exec(t)
-            || /\b(?:sign|signs|signed|fill in)\s+(?:the|a|an|his|my|her|their|this|that)\s+([\p{L} -]+)/u.exec(t);
-        if (!m) continue;
-        for (const w of m[1].split(/\b(?:and|then|to|for|with|before|after|as|so|but|while|where)\b/)[0].split(/\s+/).filter((x) => x.length > 2 && !STOP.has(x) && !['name', 'and', 'the', 'for', 'with', 'then', 'her', 'him', 'them', 'it'].includes(x)).slice(0, 3)) out.add(w);
+        const phrases = [...t.matchAll(/\b(?:on|in|onto|into|across|upon)\s+([a-z' -]+?)(?=\s(?:on|in|onto|into|across|upon|and|then|to|for|with|before|after|as|so|but|while|where)\b|$)/g)].map((m) => m[1])
+            .concat([...t.matchAll(/\b(?:sign|signs|signed|fill in)\s+(?:the|a|an|his|my|her|their|this|that)\s+([a-z' -]+?)(?=\s(?:as|and|then|with|for|in|on)\b|$)/g)].map((m) => m[1]));
+        for (const ph of phrases) for (const w of ph.split(/\s+/).filter((x) => x.length > 2 && !STOP.has(x) && !SKIP.has(x))) out.add(w);
     }
-    return [...out];
+    return [...out].slice(0, 6);
 }
 
 const NAME_FACT_OF = { full: PC_FULL_NAME_FACT, given: PC_NAME_FACT, surname: PC_SURNAME_FACT };
@@ -536,6 +539,8 @@ const flatWords = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N} ]+/gu, 
 const NEGATIVE = /\s(?:not|never|no|nobody|nothing|cannot|wont|refuses?|refused|declines?|declined)\s/i;
 /** The one polarity reading of this module: does this text deny or refuse ("I will not join", "won't")? */
 const negated = (t) => NEGATIVE.test(` ${normText(t).replace(/n't\b/g, ' not')} `);
+const stanceDenied = (t) => /\s(?:not|never|cannot|wont|refuses?|refused|declines?|declined)\s/i.test(` ${normText(t).replace(/n't\b/g, ' not')} `
+    .replace(/\s(?:not|never|refuses? to|refused to)\s+(?:\w+\s+)?(?:let|allow|permit)\s/g, ' '));
 /** .282 K4: the module's one polarity reading, for the readers of other modules (a denial or refusal in these words). */
 export const deniesOrRefuses = (t) => negated(t);
 // .279 (User22 M54, K5.2): the sentence of a person's leaving ("The door swung shut behind him", "she walked out")
@@ -656,7 +661,10 @@ export function stanceShown(state, id, prose, quote, kind, side = []) {
     if (!shown.ok) return shown;
     const text = String(quote);
     // a standing down may say what they no longer do ("no quarrel left"); a pledge or a deed against him may not be denied
-    if (kind !== 'stand_down' && negated(text)) return { ok: false, why: 'the words deny or refuse it' };
+    // .282 Gegenreview (area 2, no. 3): denied by a negation of their own deed or pledge ("I will not fight for you"),
+    // never by a quantifier of its words ("nobody touches him", "with no warning") or a pledge to prevent ("I won't let
+    // them take you", "refuses to let the bandits pass")
+    if (kind !== 'stand_down' && stanceDenied(text)) return { ok: false, why: 'the words deny or refuse it' };
     if (kind !== 'hostile') return { ok: true, how: shown.how };
     if (shown.how !== 'did') return { ok: false, why: 'words alone (a threat, a vow of revenge) are no enmity that may open violence; only what the reply shows them do' };
     const people = [...new Set([...(state.scene?.present || []), id, ...side])].filter((x) => x !== 'pc' && state.entities?.[x]);
@@ -665,7 +673,19 @@ export function stanceShown(state, id, prose, quote, kind, side = []) {
     // done to them: "<name> was / is / got <deed> by" – the person is the one it befalls
     if (own && /^\W*(?:\w+\s+){0,1}(?:was|were|is|are|got|gets|has been|had been|is being|was being)\s+(?:\w+ly\s+)?\w+(?:ed|en|wn|ck|uck|t)\b[^.!?]*\bby\b/i.test(text.slice(own.at + entityName(state, id, text, own.at))))
         return { ok: false, why: 'it tells something done to them, not their own deed' };
-    const aimed = named.some((x) => x.id === 'pc' || (side.includes(x.id) && x.id !== id)) || /\b(?:him|his)\b/i.test(text);
+    // .282 Gegenreview (area 2, no. 2): "him", or "his" where the deed goes at it ("slashes at his arm"); the actor's own
+    // "his" ("folded his arms", "drew his knife") aims at no one
+    // the aim may stand in the reply's own sentence of the deed or the sentences beside it ("… drew his knife, glaring at
+    // Alaric"; "Bren came over the bar with his cudgel raised. Bren attacks Alaric.")
+    const all = String(prose || '');
+    const at = all.indexOf(text);
+    const parts = all.split(/(?<=[.!?])\s+/);
+    let pos = 0, k = -1;
+    for (let i = 0; i < parts.length; i++) { if (at >= pos && at < pos + parts[i].length + 1) { k = i; break; } pos += parts[i].length + 1; }
+    const sentence = at < 0 || k < 0 ? '' : parts.slice(Math.max(0, k - 1), k + 2).join(' ');
+    const toHim = (t) => /\bhim\b/i.test(t) || /\b(?:at|against|toward|towards|into|upon|on)\s+his\b/i.test(t);
+    const aimed = named.some((x) => x.id === 'pc' || (side.includes(x.id) && x.id !== id)) || toHim(text)
+        || (!!sentence && (namedIn281(state, ['pc', ...side.filter((x) => x !== id)].filter((x) => state.entities?.[x]), sentence).length > 0 || toHim(sentence.replace(text, ' '))));
     if (!aimed) return { ok: false, why: 'it shows no deed aimed at Alaric or his side' };
     return { ok: true, how: 'did' };
 }

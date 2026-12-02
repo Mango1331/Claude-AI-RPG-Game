@@ -294,3 +294,76 @@
 - `agenda` doppelt bei `contextPlan` aus: in einer kleinen Probe nicht reproduziert (je 1 Vorkommen) – keine Änderung auf Verdacht.
 
 **Rot/Grün.** `tests/v4/r282_k13.test.js` (3 Tests): auf `8d49ec3a` 3/3 rot, jetzt grün.
+
+---
+
+## Interner Gegenreview (ein gebündelter Durchgang, vier Schwerpunkte)
+
+**Verfahren.** Genau ein gebündelter Gegenreview auf dem Stand nach K12/K13 (`f73e834d`) gegen `8d49ec3a`, in vier voneinander unabhängigen Prüfungen: (1) Besitz, Anker, Abrechnung, Zustandsintegrität; (2) soziale Autorität, Identität, Wissen; (3) Reise, Dungeon, Kampf, Spielerhoheit; (4) Schnittstellen zwischen den Paketen, besonders GPT-282-01–04. Jeder Befund ist mit einer eigenen Probe gegen beide Stände belegt (die Prüfer änderten keine Repository-Datei). Danach wurden alle bestätigten Befunde im .282-Rahmen korrigiert, je Befund mit einer Rotprobe in `tests/v4/r282_review.test.js`. Eine Ausnahme ist eine dokumentierte Grenze (1-1).
+
+**Befunde und Behandlung** (Doppelbefunde zusammengeführt; Schwere nach Einschätzung der Prüfer):
+
+| Nr. | Bereich | Befund | Schwere | Herkunft | Behandlung |
+|---|---|---|---|---|---|
+| 1-1 | 1 | Die Fold-Prüfung „stat.assigned im Kampf“ blockiert Kampagnen aus Builds vor .281 Etappe 7, in denen `#assign` im Kampf noch gebucht wurde. | hoch (nur Altstände) | .281/.282 K1 | **Grenze, nicht geändert.** Versionsübergreifende Spielstandskompatibilität ist ausdrücklich nicht verlangt. Neue .282-Kampagnen sind nicht betroffen. Der Fold liest den Buildstempel eines Records bewusst nicht (eine Prüfung gilt für jede ganze Geschichte). |
+| 1-2 | 1 | Startbrett: Die Einführungsjagd konnte am Ort der Fallback-Jagd im variablen Platz landen („Cull one wolf at Farm 9“ neben „Thin the wolves at Farm 9“). Beide Verträge lagen dann auf einer Population, und die Stufe-3-Jagd lief gegen Stufe-1-Wölfe. | mittel | K3 | `guild.js introSubstitute`: Hat die Fallback-Jagd den Platz genommen, ist ihr Ort kein freier Ort, und die Einführungsjagd wird auch gegen sie geprüft (`beside`). Ohne freien Ort ersetzt sie eine Jagd des Bretts. |
+| 1-3 | 1 | TAKE eines Stücks in fremder Hand wurde mit beliebigen `in`-Worten („at his belt“, „Odo's belt“) zu einem neuen Stück für ihn. | mittel | schon .281 (E2-A-Lücke) | `world.js`: Gegen ein Stück in fremder Hand zählt nur eine echte Quelle des Ortes (`featureKey`), nie freie Worte. Ein TAKE von einer Person braucht deren Übergabe. |
+| 1-4 | 1 | Bindung eines gemeldeten Dings an einen Recover-Anker über ein beliebiges gemeinsames Wort („brass buckle“ für „brass survey seal“) oder über ein Beschreibungswort („family ring“). | mittel/niedrig | K2/C.4 | `world.js bindReported`: Bindung nur über das Kopfwort des Ankernamens („seal“) oder über dieselbe Ware (`sameGoods`). |
+| 2-1 = 4-2 | 2/4 | Die Listenform von `distinct_from` (delta-1.21) wurde im Umbenennungspfad (`ownNamed`) und im Pfad „Dienstperson des Ortes“ (`keptHere`) ignoriert. Der Neuling wurde dann in die ausgeschlossene Person gemischt. | hoch | K5 | `world.js excludedBy(d)`: ein Id oder eine Liste, als Id oder Referenz, auf jedem Pfad. |
+| 2-2 | 2 | Das Ziel einer Haltung („gegen Alaric oder seine Seite“) akzeptierte das eigene „his“ des Handelnden („Brann folded his arms“ → feindlich). | mittel-hoch | S11-Fix unvollständig | `knowledge.js`: „him“ oder Präposition + „his“ im Beleg oder im Satz der Tat einschließlich der beiden Nachbarsätze; Alaric oder seine Seite beim Namen wie bisher. |
+| 2-3 | 2 | Ein Verneinungswort irgendwo im Beleg verweigerte die Haltung („with no warning“, „Nobody touches him“, „I won't let them take you“, „refuses to let the bandits pass“). | mittel | Regression K4 | `knowledge.js stanceDenied`: Nur eine verneinte Tat verweigert. „no“, „nobody“ und „nothing“ sowie die Zusage, etwas zu verhindern („not/never/refuse(s) to let/allow/permit“), verweigern nicht. Ein verneintes Versprechen („I will not fight for you“) bleibt verweigert. |
+| 2-4 | 2 | Rufnamen-Brücke: Neuling „Tam“ (ref „Tam“, `distinct_from` Tam Weldon) wurde über den Teilnamen an den ausgeschlossenen Tam Weldon gebunden. | mittel | schon .281 (E9-02 für Rufnamen) | `delta.js`: Die Namensvetter-Sperre greift auch, wenn der Name des Neulings ein Teil des Namens des Trägers ist. |
+| 2-5 | 2 | Ein echtes Geschenk wurde verweigert, wenn im Übergabesatz nach dem Betrag eine Verneinung folgte („… and would not take them back“). | mittel-niedrig | Regression K4 | `world.js`: Geprüft wird die Verneinung der Übergabe selbst (die Worte bis zum Betrag). „did not give him five copper“ zahlt weiter nicht. |
+| 2-6 | 2 | `writtenOn` nahm nur die erste in/on-Phrase mit drei Wörtern („in big bold letters on the form“ → big, bold, letters). | niedrig-mittel | Regression K5 | `knowledge.js writtenOn`: jede on/in/onto/into/across/upon-Phrase des Satzes plus das Schild-Objekt, höchstens 6 Flächen. „piece“ und „scrap“ bleiben Flächen. |
+| 2-7 | 2 | Hörensagen mit dem Modus „habit“ wurde als Gewohnheit gebucht. | niedrig | K4 | `world.js`: Hörensagen ist in jedem Modus höchstens eine Möglichkeit. |
+| 2-8 | 2 | `overcomes` (S9): Eine gegenteilige Notiz derselben Sache in anderen Worten gilt nicht als Sinneswandel. | niedrig | S9 | **Bekannte Grenze, unverändert** (bewusste S9-Entscheidung, keine wachsende Wortliste). |
+| 3-1 = 4-6 | 3/4 | Ein Sprint auf einen fliehenden Gegner übersprang den Verfolgungs-/Fluchtwurf (S4 nicht gehalten). | mittel | K9 | `combat.js singlePcAction`: Ein Sprint auf einen Fliehenden ist die Verfolgung (`chase`) mit ihrem Wurf, auf derselben Grundlage wie der Schritt. |
+| 3-2 | 3 | Ein Gefährte mit Schutzbefehl lief einem Fernkämpfer nach und verließ seinen Schützling (Spielerhoheit). | mittel | K9 (GPT-282-02) | `combat.js`: Nachsetzen gegen Fernkämpfer nur für Feinde (`side hostile`), nie unter einer Schutzpriorität. |
+| 3-3 | 3 | „Wir gehen zur Gildenhalle und brechen mit Mira auf“: Die Eskortierte blieb zurück, weil die Ankunft nur die Begleitung des beendeten GO-Schritts mitnahm. | mittel-niedrig | Regression K8 (E2-04) | `world.js`: Ein späterer Schritt mit `along` (Aufbruch mit dem Schützling) nimmt ihn ab der ersten Ankunft mit. Eine Strecke ohne ihn nimmt weiter niemanden mit. |
+| 3-4 = 4-4 | 3/4 | Auf der Gruppenlinie bekam ein Zuschauer außerhalb des Kampfes nur ein Band von Alarics Sprint (die Linie zeigte ENGAGED, `scene.positions` SHORT). | niedrig | K9 | `engine.js`: eine Projektion, dann ihr zweites Band in derselben Richtung. Ein Ereignis je Person. |
+| 4-1 | 4 | plan-c0.4 schreibt `sprint: null`. Der HUD-Konfliktpfad („nach dem Zauber springe ich zurück“, User10 #27) kannte das Feld nicht und brach ab („HUD und Freitext sind noch nicht eindeutig verbunden“). | mittel-hoch | K9 | `action_input.js reconcileHudPlan`: Der Konfliktpfad erlaubt `sprint` null wie der Bindungspfad. |
+| 4-3 | 4 | GPT-282-03: Ein erhöhter Preis wurde nach einer Rast in derselben Anwesenheit gebucht, weil die Rast die soziale Spanne erneuert (keine Trennung). | mittel-niedrig | K6 | `world.js`: Ein Angebot bindet auch innerhalb der laufenden Anwesenheit des Verkäufers (`scene.since`). Kein Preisreset durch bloßen Zeitablauf, ein neues Treffen nach echter Trennung darf neu bepreisen. |
+| 4-5 | 4 | `sharedDevelopment` zählte einen Verbündeten, der aus dem Kampf geflohen war, als „gemeinsam durchgestanden“. | niedrig | K4 | `knowledge.js`: Ausgang `fled`/`surrendered` zählt nicht. |
+
+**Als korrekt geprüft (Auswahl).**
+
+*Sprint und Kampf*
+- Sprint ist in allen drei Pfaden (Linie PC/NPC, solo PC, solo NPC) ganz oder gar nicht. Beide Schritte werden vor jeder Wirkung geprüft, und die Linienposition wird nach dem Probeschritt zurückgesetzt.
+- Ein Sprint ist keine Flucht: Linienrand bzw. LONG+1 werden verweigert.
+- Sprint ist ein ganzer Zug (`combatSlot` 'whole'), auch in `orderedPhase` und im HUD.
+- Keine Gelegenheitsangriffe (S3), Tiere ohne taktisches Nachsetzen.
+- HUD- und Planerpfad sind vollständig, und alte Planerantworten ohne `sprint` parsen weiter.
+
+*Kampagnenzustand und Fold*
+- `dungeon.cleared` wird nur beim ersten Räumen gutgeschrieben.
+- Ordnungsmarken bei Annahme, Tod, Flucht und Ergebung sind korrekt.
+- Ein wiederholtes `quest.created` stoppt den Fold nicht.
+- Das `need` von `level.up` und `guild.promoted` entspricht den Erzeugern.
+- `growth.bound` und `skill.learned` sind konsistent mit `holds`.
+
+*Abrechnung und Startbrett*
+- Abrechnung bei Ankunft: einmal, und nur an das Personal des Schalters.
+- `anchorAt`/`bookTerms` passen zueinander.
+- Das Startbrett gilt nur, solange nie ein Brett abgelegt wurde, und kommt ohne Zusatzaufruf aus.
+
+*Identität, Hinweise, Lernen*
+- delta-1.21 ist eine Obermenge der alten Feldform.
+- Die Mengenlogik von `resolvePersonRef` ist korrekt.
+- Hinweisschlüssel sind deterministisch, und Motive lesen den Vorzustand (Swipe/Regenerate gleich).
+- `materialFor {new}` bindet nur das eine gleichnamige Handbuch.
+
+*Altbestand*
+- Alle 21 aufgezeichneten Chats aus `testrun_10b` und die zehn Replay-Läufe falten ohne Fehler, außer einer Teilfortsetzung ohne Anfang.
+
+**Rot/Grün.** `tests/v4/r282_review.test.js` (12 Tests, je Befund die Probe des Prüfers mit Erwartung und Schutzfall): auf `f73e834d` 12/12 rot, jetzt grün.
+
+**Angepasster Test.** `r281_c1` (C-1-Invariante): Die Feindseligkeit war nur mit dem eigenen „his knife“ belegt. Die Prosa nennt jetzt das Ziel der Tat („…, glaring at Alaric“), wie es 2-2 verlangt.
+
+**Replay nach den Korrekturen.** Klassifikation der zehn Läufe unverändert. Die Ablationen wurden auf dem korrigierten Stand wiederholt: Ohne Gegnersprint kehren 17/17 Records, ohne Einführungsjagd 6/6 Records exakt zum .281-Record zurück. Die Abnahmeliste `tests/replay/accepted_r282.json` (erbt `accepted_r281.json`) enthält 115 Records:
+- **protocol 88:** `level.up` need 77, Inhaltsversion des Hinweisschlüssels 7, `person.named` in einem Ereignis 4.
+- **mechanical 26:** Gegnersprint 17, Einführungsjagd des Startbretts 6, einzeln geprüft b16-rogue-sale#71 (K10), b17-rogue#247 (K6 Positionswahl), b17-warrior#82 (K6 Angebotszwilling).
+- **semantic 1:** b18-rogue#366 (K5 Korrekturtext mit allen Kandidaten).
+
+Keine Integritätsfehler, 0 veraltete Einträge. `replay.test.js` prüft Klassen, Zählungen und Fingerabdrücke.
+
+**Volllauf nach dem Gegenreview.** 4.296 Tests, alle grün.

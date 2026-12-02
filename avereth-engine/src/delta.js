@@ -384,7 +384,9 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         // the newcomer's name, or a name it extends, is one Runtime V4 excluded, never this newcomer
         const byRef = resolve(n.ref);
         const bearer = byRef && state.entities[byRef]?.name ? normText(state.entities[byRef].name) : null;
-        const namesake = n.newcomer && bearer && n.name && (normText(n.name) === bearer || normText(n.name).startsWith(`${bearer} `));
+        // .282 Gegenreview (area 2, no. 4): also a call name or surname of the bearer ("Tam" for Tam Weldon)
+        const said = n.name ? normText(n.name) : '';
+        const namesake = n.newcomer && bearer && said && (said === bearer || said.startsWith(`${bearer} `) || bearer.split(' ').includes(said));
         const existing = (namesake ? null : byRef) || (n.name && !joins && !n.newcomer ? resolve(n.name) : null);
         if (existing && existing !== 'pc' && state.entities[existing]) {
             newRefs.set(normText(n.ref), existing);

@@ -349,7 +349,8 @@ test('C-1 Invariante (ENT-143): the linear checker refuses a stance beyond its t
     const s = scene([HARL, BRENNA]);
     const shown = world(s, [{ seq: 1, type: 'attitude', who: 'npc.harl', kind: 'hostile', why: 'blames him', evidence: 'Harl kicked the table over and drew his knife' },
         mem(2, note('respect', 'thinks he keeps his head in a fight', "You kept your head down there. That's rarer than talent"))],
-        `Harl kicked the table over and drew his knife. ${RESPECT}`);
+        // .282 Gegenreview (area 2, no. 2): the deed aimed at him in its sentence (the actor's own "his knife" aims at no one)
+        `Harl kicked the table over and drew his knife, glaring at Alaric. ${RESPECT}`);
     assert.deepEqual(rules(shown), []);
     const own = shown.events.filter((e) => /^relation|^memory/.test(e.t));
     Pruefer.checkRecord(E, structuredClone(s), own, 'c1#1');

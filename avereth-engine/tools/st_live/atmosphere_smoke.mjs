@@ -153,11 +153,19 @@ export async function atmosphereSmoke({ page, idle, calls, onReload, out, user }
         checks.offEmptiesAndAsksNothing = offState.music.status === 'off' && offState.music.elements === 0 && offState.ambient.elements === 0 && !offState.ticking && assets.length === n1;
         await page.evaluate(() => globalThis.averethAtmosphere.setOn(true));
         checks.onAgain = !!(await wait((x) => x.music?.status === 'playing' && x.music.cat === 'settlement'));
-        // 8 the autoplay state before the first click: a fresh page of the same chat, then one click
-        const p2 = await page.context().newPage();
+        // 8 the autoplay state before the first click: a fresh browser context (no user gesture yet) on the same chat
+        const where = await page.evaluate(() => { const c = SillyTavern.getContext(); return { character: c.characterId, chat: c.getCurrentChatId() }; });
+        const ctx2 = await page.context().browser().newContext();
         try {
+            const p2 = await ctx2.newPage();
             await p2.goto(page.url());
-            await p2.waitForFunction(() => !!globalThis.averethAtmosphere?.state && ['playing', 'waiting'].includes(globalThis.averethAtmosphere.state().music.status), null, { timeout: 30000 });
+            // SillyTavern has loaded its characters and the engine is installed (no click on this page: no user gesture)
+            await p2.waitForFunction(() => !!globalThis.averethAtmosphere?.state && (globalThis.SillyTavern?.getContext?.().characters || []).length > 0
+                && !!document.getElementById('send_textarea'), null, { timeout: 60000 });
+            await p2.evaluate(async ({ character }) => { const host = await import('/script.js'); if (String(SillyTavern.getContext().characterId) !== String(character)) await host.selectCharacterById(String(character)); }, where);
+            await p2.waitForFunction(() => !!SillyTavern.getContext().getCurrentChatId(), null, { timeout: 30000 });
+            await p2.evaluate(async ({ chat }) => { const host = await import('/script.js'); if (SillyTavern.getContext().getCurrentChatId() !== chat) await host.openCharacterChat(chat); }, where);
+            await p2.waitForFunction(() => ['playing', 'waiting'].includes(globalThis.averethAtmosphere.state().music.status), null, { timeout: 30000 });
             const first = await p2.evaluate(() => globalThis.averethAtmosphere.state());
             timings.autoplayBeforeClick = first.music.status;
             await p2.mouse.click(5, 5);
@@ -165,17 +173,21 @@ export async function atmosphereSmoke({ page, idle, calls, onReload, out, user }
             const second = await p2.evaluate(() => globalThis.averethAtmosphere.state());
             checks.autoplayBeforeClick = (first.music.status === 'waiting' && first.waiting) || first.music.status === 'playing';
             checks.playsAfterClick = second.music.status === 'playing';
-        } finally { await p2.close().catch(() => {}); }
+        } catch (err) {
+            checks.autoplayBeforeClick = false; timings.autoplayError = String(err.message).split('\n')[0];
+        } finally { await ctx2.close().catch(() => {}); }
         // 9 a change of chat: the channels fade out and the new chat chooses (a new chat of the card), then back
-        const keyBefore = (await A()).chatKey;
-        const chatId = await page.evaluate(() => SillyTavern.getContext().getCurrentChatId());
-        await page.evaluate(async () => { const host = await import('/script.js'); await host.doNewChat({ deleteCurrentChat: false }); });
-        onReload(); await idle();
-        s = await wait((x) => x.chatKey && x.chatKey !== keyBefore, 8000);
-        checks.chatChangeSeen = !!s;
-        await page.evaluate(async (id) => { const host = await import('/script.js'); await host.openCharacterChat(id); }, chatId);
-        onReload(); await idle();
-        checks.backToChat = !!(await wait((x) => x.chatKey === keyBefore && ['playing', 'waiting'].includes(x.music?.status), 10000));
+        try {
+            const keyBefore = (await A()).chatKey;
+            const chatId = await page.evaluate(() => SillyTavern.getContext().getCurrentChatId());
+            await page.evaluate(async () => { const host = await import('/script.js'); await host.doNewChat({ deleteCurrentChat: false }); });
+            onReload(); await idle();
+            s = await wait((x) => x.chatKey && x.chatKey !== keyBefore, 8000);
+            checks.chatChangeSeen = !!s;
+            await page.evaluate(async (id) => { const host = await import('/script.js'); await host.openCharacterChat(id); }, chatId);
+            onReload(); await idle();
+            checks.backToChat = !!(await wait((x) => x.chatKey === keyBefore && ['playing', 'waiting'].includes(x.music?.status), 10000));
+        } catch (err) { checks.chatChangeSeen = checks.chatChangeSeen || false; checks.backToChat = false; timings.chatChangeError = String(err.message).split('\n')[0]; }
         // the engine was never asked for a model and booked nothing; only the listed test files were fetched
         checks.noProviderCall = calls.length === n0;
         const ours = new Set([...MUSIC.map((n) => `bgm/${n}`), ...AMBIENT.map((n) => `ambient/${n}`)]);

@@ -2,7 +2,7 @@
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-**Aktueller Build:** 4.3.0-c.6.6.282 auf `experiment/211-openrouter-helper-single-runner` (einziger fortlaufender Entwicklungsbranch). Projektstand, verbindlicher Kanon, Arbeitsweise und Register stehen auf `main`: `03_AKTUELLER_PROJEKTSTAND.md`, `02_DESIGN_KANON.md`, `01_ARBEITSWEISE_GPT_CODEX.md`, `ideenregister/`.
+**Aktueller Build:** 4.3.0-c.6.6.283 (Atmosphäre: Hintergründe, Musik, Umgebungsgeräusche) auf `experiment/211-openrouter-helper-single-runner` (einziger fortlaufender Entwicklungsbranch). Projektstand, verbindlicher Kanon, Arbeitsweise und Register stehen auf `main`: `03_AKTUELLER_PROJEKTSTAND.md`, `02_DESIGN_KANON.md`, `01_ARBEITSWEISE_GPT_CODEX.md`, `ideenregister/`.
 
 ## Installation
 
@@ -14,6 +14,7 @@ Grundsätzlich:
 - Description der Erzählerkarte = `content/narrator/Avereth_Narrator_Contract_v4.txt`, Preset `presets/Avereth Narrator V4.json`;
 - Lorebook `lorebook/Avereth_World_Lore_v0.14.json` als Character Lore der Karte;
 - je Build eine neue Kampagne; vor der Beta gibt es keine versionsübergreifende Spielstandskompatibilität (Arbeitsweise 01).
+- **Medienpaket (ab .283, optional):** Bilder, Musik und Umgebungsgeräusche liegen nur lokal und werden mit `tools/media/Install-AverethMedia.ps1` (Vorschau, dann `-Ausfuehren`) in die SillyTavern-Benutzerordner kopiert; Anleitung und Bedienung in [docs/ATMOSPHAERE_MEDIEN.md](docs/ATMOSPHAERE_MEDIEN.md). Der Erzählervertrag bleibt der von .282 (`Contract revision: 4.3.0-c.6.6.282`).
 
 Runtime V4-C ist der Standard für neue Kampagnen; laufende Kampagnen behalten ihren Pfad. Runtime V3 bleibt wählbar; ihre historischen Testrun-Fixtures laufen im Profil `test:legacy`.
 

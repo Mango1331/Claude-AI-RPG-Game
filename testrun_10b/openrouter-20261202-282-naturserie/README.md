@@ -42,4 +42,6 @@ Prüfen: `sha256sum -c SHA256SUMS` in diesem Ordner; nach dem Entpacken eines Ar
 
 - [Run A – Warrior (A1–A3)](GPT_REVIEW_A_WARRIOR.md): Originaldaten, Befunde A01–A08, Kosten, Fortsetzungsintegrität. Keine Produktfreigabe.
 
-- [Run B – Mage (B1–B3)](GPT_REVIEW_B_MAGE.md): Originaldaten, Befunde B01–B08, Kosten, Fortsetzungsintegrität. Keine Produktfreigabe; C folgt separat.
+- [Run B – Mage (B1–B3)](GPT_REVIEW_B_MAGE.md): Originaldaten, Befunde B01–B08, Kosten, Fortsetzungsintegrität. Keine Produktfreigabe.
+
+- [Run C – Rogue (C1–C3)](GPT_REVIEW_C_ROGUE.md): Originaldaten, Befunde C01–C08, Kosten, Fortsetzungsintegrität. Keine Produktfreigabe; gemeinsamer Abgleich A–C ausstehend.

@@ -1,0 +1,133 @@
+✖ C01: the package he ordered is bought once at its total; the same loft named dearer, shorter or reworded keeps its price; a meal alone is its own line (45.253199ms)
+✖ C03: a turn-in on arrival names the shares the engine pays; the next turn knows the share is settled; a further payment is still his to make (11.674647ms)
+✖ C03 protection: the direct turn-in keeps its line; an absent member's share stays outstanding and is no settled share (113.23824ms)
+✖ A01/B01: his own canonical registration fee is paid once from his words; a question, a foreign quote, a wrong amount or an unnamed recipient pays nothing (5.443164ms)
+✖ B03/C05: planner, narrator and world read one local reach: a site of the town, or a standpoint where he is; a way beyond is a journey (8.389114ms)
+✖ B03/C05 protection: the known area (travel HUD) and a new destination in it are journeys; staying is no movement; a population's land is a standpoint (34.690097ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 527.079626
+
+✖ failing tests:
+
+test at tests/v4/r282_or282.test.js:28:1
+✖ C01: the package he ordered is bought once at its total; the same loft named dearer, shorter or reworded keeps its price; a meal alone is its own line (45.253199ms)
+  AssertionError [ERR_ASSERTION]: until 6699fb75: PRICE STANDS on the old loft and nothing bought (PRICE STANDS — loft above the barn for the night, straw and blankets in, and stew with bread for two: 2 cp for 2, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).
+  NOT BOUGHT — loft, stew and bread for two: the seller named no binding total for it in this reply (one total with its coin word, such as "four copper"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase.)
+  
+  0 !== 4
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/3387e9c087ad/or282-review/baseline/avereth-engine/tests/v4/r282_or282.test.js:34:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/v4/r282_or282.test.js:48:1
+✖ C03: a turn-in on arrival names the shares the engine pays; the next turn knows the share is settled; a further payment is still his to make (11.674647ms)
+  AssertionError [ERR_ASSERTION]: until 6699fb75: only the gross payout
+      at TestContext.<anonymous> (file:///workspace/scratch/3387e9c087ad/or282-review/baseline/avereth-engine/tests/v4/r282_or282.test.js:52:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: `1. CRAFTS skinning the wolf's pelt for a while (at most 120 minutes; the story decides how long it takes and what it yields).\n2. GOES — to Adventurers' Guild hall, Glassmere (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.\n3. TURNS IN, when he reaches the Guild hall — "Thin the Downs Wolves": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 70 cp (7 Silver). The slip's READY seal is the proof: no trophies are handed over; his hunting loot stays his. If the reply does not reach the hall, nothing is turned in.`,
+    expected: /on actual arrival the Guild pays 70 cp \(7 Silver\)\. From it the engine pays the shares at once on his arrival: Corren 35 cp \(3 Silver 5 Copper\); Alaric keeps 35 cp/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/v4/r282_or282.test.js:65:1
+✖ C03 protection: the direct turn-in keeps its line; an absent member's share stays outstanding and is no settled share (113.23824ms)
+  AssertionError [ERR_ASSERTION]: The "string" argument must be of type string. Received type undefined (undefined)
+      at TestContext.<anonymous> (file:///workspace/scratch/3387e9c087ad/or282-review/baseline/avereth-engine/tests/v4/r282_or282.test.js:72:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Paid now: no transfers\. .* Outstanding: Corren 35 cp/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/v4/r282_or282.test.js:79:1
+✖ A01/B01: his own canonical registration fee is paid once from his words; a question, a foreign quote, a wrong amount or an unnamed recipient pays nothing (5.443164ms)
+  AssertionError [ERR_ASSERTION]: a7 until 6699fb75: 0 cp, consent asked again (1. REGISTERS — pending: the Guild's registration fee is 2 silver (20 cp), one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay.
+  2. NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed.)
+  
+  0 !== -20
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/3387e9c087ad/or282-review/baseline/avereth-engine/tests/v4/r282_or282.test.js:82:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: -20,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/v4/r282_or282.test.js:99:1
+✖ B03/C05: planner, narrator and world read one local reach: a site of the town, or a standpoint where he is; a way beyond is a journey (8.389114ms)
+  AssertionError [ERR_ASSERTION]: until 6699fb75: "if the route takes him out to the selected local site, show his actual arrival"
+      at TestContext.<anonymous> (file:///workspace/scratch/3387e9c087ad/or282-review/baseline/avereth-engine/tests/v4/r282_or282.test.js:103:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: "1. LOCAL APPROACH — up the shepherd's track toward the gorse bank. Follow the chosen movement. A change of standpoint stays within the scene; if the route takes him out to the selected local site, show his actual arrival. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.",
+    expected: /LOCAL APPROACH — up the shepherd's track toward the gorse bank\. Follow the chosen movement; if the way takes him to a site of Glassmere, show his actual arrival there; he does not leave Glassmere in this reply\. Going beyond is a journey of its own/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/v4/r282_or282.test.js:121:1
+✖ B03/C05 protection: the known area (travel HUD) and a new destination in it are journeys; staying is no movement; a population's land is a standpoint (34.690097ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(lines269.includes('LOCAL REACH: go.to {"scene": …} keeps him at furze-choked hollow below the shelf pasture, a standpoint within it. Setting out for a destination beyond it is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.'), lines269.find((l) => l.startsWith('LOCAL REACH')))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/3387e9c087ad/or282-review/baseline/avereth-engine/tests/v4/r282_or282.test.js:134:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

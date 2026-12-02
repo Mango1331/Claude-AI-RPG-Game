@@ -666,3 +666,66 @@ Einzelheiten, Ursachen und Grenzen im [Paketprotokoll](https://github.com/Mango1
   - ob ein lokaler Ansatz künftig zu nahen Orten außerhalb einer Siedlung führen darf (B03/C05; heute bewusst Reise);
   - Leistungsart von Paketen mit Unterkunft (C01).
 - Ein begrenzter unabhängiger GPT-Gegenreview folgt. Keine weitere Patchrunde allein wegen neuer Wortlaute oder seltener fortsetzbarer Erzählabweichungen.
+
+## 15. Unabhängiger GPT-Codegegenreview der OR282-Korrektur
+
+**02.12.2026 · GPT · Basis `6699fb756f4ba2a88cd7fd55f60c01a02a7bdeaf`, Produkt `825860c6d52ef19b34f443f61cbe5b2f1eb2fb25`, Werkzeug/Entwicklungs-HEAD `643fc29876efdf4ed48eb823902bd0ab01563a5c`, Dokumentationsbasis main `bfbab3aa0ab9feb412895707dcd86b7a8d2eaea5`.** Engine bleibt .283. Geprüft wurde der gesamte Produkt- und Werkzeugdiff dieser beiden Commits einschließlich Tests, Paketprotokoll und Replay-Abnahmelisten. IMM-UI, Medieninstaller, Content und Schemas sind gegenüber `6699fb75` unverändert.
+
+**Ergebnis: weitgehend zielgerichtete Korrektur, ein verpflichtender Rest bei C01. Noch kein technischer Gesamtabschluss des OR282-Pakets.** Registrierung, Abrechnungsinformation und die begrenzte Vertragskorrektur der Bewegung sind bestätigt. C01 korrigiert den Preis-/Bestellpfad, erfasst aber die enthaltene bezahlte Übernachtung nicht als Unterkunft. Claudes Grenzhinweis in §14.6 benennt dies offen; die daraus folgende fehlende mechanische Leistung kann ich nicht als bloße neue Fachfrage zurückstellen.
+
+### 15.1 Bewertung des veröffentlichten Diffs
+
+| Thema | Eigenes Urteil |
+|---|---|
+| A01/B01 Registrierung | Korrektur bestätigt. Originalbefehle A M7 und B M27 aus den Originalchats buchen jetzt je genau 20 cp und registrieren. Auf `6699fb75` beide 0 cp/keine Mitgliedschaft. Die neuen Negativfälle und die unmittelbar betroffenen Geldtests bestehen. Die Änderung nutzt den vorhandenen Zweck und Beleg, keine neuen Verblisten. Weitere Umschreibungen bleiben Beobachtung. |
+| C03 Partyabrechnung | Korrektur bestätigt. Eigene zusammenhängende Gegenprobe von C M269 über M270 nach M271: Zusage nennt Corren 35 cp/PC 35 cp, tatsächliche Abgabe bucht und meldet die richtige Verteilung, Katalog und zusätzliche Zahlungskarte nennen den erledigten Anteil. M271 allein bucht weitere 0 cp. Der neue Test hält die ausdrückliche zusätzliche Gabe über `#pay` und den offenen Anspruch eines abwesenden Empfängers möglich. Keine Betragsduplikatsperre eingeführt. |
+| B03/C05 Bewegung | Technische Vertragskorrektur angemessen. Gemeinsame Reichweite beschränkt die Anweisung auf die bestehende zulässige Ortsübernahme. Keine allgemeine GO-Erzwingung oder Lockerung der Reise-, Dungeon- und Populationsgrenzen. Die Tests halten den alten M210-Ortsvorgriff gesperrt, erlauben die gewöhnliche Stadtannäherung sowie Reisen über HUD/`{new}`. Ob das Modell einen natürlichen Aufbruch jetzt zuverlässig als Reise liest, ist weiterhin offen. |
+| C01 Paketkauf | Preis-/Bestellkorrektur bestätigt, Leistung noch unvollständig. Siehe Pflichtrest unten. |
+| A07/A08 Werkzeuge | Begrenzte Korrekturen passend. Anwesenheit wird zum Ereigniszeitpunkt geprüft. Fortsetzungszeilen verwenden den Versatz zwischen kumulativer Auswertung und lokalem Log. Beide betroffenen Testdateien selbst ausgeführt, 28/28. Die Versatzannahme ist der dokumentierte Fortsetzungsfall mit zusammenhängendem letztem Logabschnitt. |
+
+Die übrigen Beobachtungen aus §13/§14 bleiben Beobachtungen. Aus diesem Diff ergibt sich kein Anlass, Schlangenwartezeit, NPC-Identität, Threads, Waffenprosa, Lokalisierung oder weitere Satzvarianten zusätzlich zu patchen.
+
+### 15.2 Pflichtrest C01 (P2): gekauftes Bett fehlt im mechanischen Zustand
+
+**Originalfall, keine neue Formulierung.** Der Käufer bestellt in C M235 Loft plus Essen für insgesamt 4 cp. M236 nennt denselben Gesamtpreis. Die Originalextraktion klassifiziert diese Paketzeile als `kind: service`, `service: other`. Der korrigierte [Bestell-/Identitätspfad](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/825860c6d52ef19b34f443f61cbe5b2f1eb2fb25/avereth-engine/src/v4/world.js#L4462) lässt den Kauf jetzt zu. Die Buchung reicht die einzelne Dienstleistungsart jedoch [unverändert weiter](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/825860c6d52ef19b34f443f61cbe5b2f1eb2fb25/avereth-engine/src/v4/trade.js#L623), und der [Fold speichert `other`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/825860c6d52ef19b34f443f61cbe5b2f1eb2fb25/avereth-engine/src/v4/domain.js#L277). [Bezahlte Unterkünfte](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/825860c6d52ef19b34f443f61cbe5b2f1eb2fb25/avereth-engine/src/v4/trade.js#L509) lesen ausschließlich `lodging`.
+
+**Selbst reproduziert mit aus den unveränderten Originalchats neu gefaltetem Zustand:**
+
+| Prüfung nach M236 | Tatsächlicher neuer Stand |
+|---|---|
+| Kaufpreis | einmal −4 cp, korrekt |
+| gewährte Leistung | `service.granted: other` |
+| `paidLodging(state)` / Katalog `paid` | beide leer |
+| `pauseSafety(state, content)` am Originalort | `exposed` |
+| Erneuter Fold der neuen Kaufereignisse | identischer Zustand, Unterkunft bleibt fehlend |
+| Ursprünglicher späterer Plan aus C M245 als Fortsetzungskontrolle auf diesem gekauften Zustand | nimmt das noch offene alte Loftangebot an, weitere −2 cp, anschließend Schlaf |
+
+Der letzte Punkt ist eine deterministische Kontrolle mit dem archivierten M245-Plan auf einer Kopie des korrigierten M236-Zustands. Die zwischenliegenden Originalzüge werden dabei ausgelassen. Er beweist weder, dass ein neuer Planner diese Auswahl erzeugen würde, noch einen natürlich gemessenen neuen 6-cp-Verlauf. Er zeigt, dass das alte Angebot weiter buchbar und der vorher gekaufte Übernachtungsanspruch nicht vorhanden ist. Eine allgemeine Sperre jedes erneuten Einzelkaufs ist daraus ausdrücklich nicht abzuleiten; eine weitere Nacht muss möglich bleiben.
+
+**Ursachenkontrolle ohne Wortlautänderung:** Wird nur die Dienstleistungsart derselben Originalextraktion auf `lodging` gesetzt, bleibt es bei −4 cp. Der vorhandene Mechanismus meldet danach die bezahlte Unterkunft für 4 cp und `pauseSafety: safe`. Die Verbraucher und der Fold funktionieren also; das Paket hat die gekaufte Unterkunftsleistung nicht in deren bestehende Darstellung überführt.
+
+**Testlücke:** Der [neue C01-Test](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/825860c6d52ef19b34f443f61cbe5b2f1eb2fb25/avereth-engine/tests/v4/r282_or282.test.js#L28) prüft Preis und genau ein `service.granted`, nicht dessen mechanische Bedeutung oder eine bezahlte Unterkunft nach dem Fold. Das grüne Ergebnis belegt den Preisfix, nicht das vollständige fachliche Korrekturziel aus §13.2.
+
+**Begrenzte Empfehlung:** C01 innerhalb des bereits beauftragten Paketkaufs vervollständigen. Die enthaltene, autorisierte Unterkunft muss mit Preis-/Kaufbezug im bestehenden Zustand erhalten bleiben, damit vorhandene Leser sie als bezahlt und nutzbar erkennen. Die konkrete Zuordnung am vorhandenen Angebot, Kaufauftrag und Extraktorvertrag festlegen. Kein allgemeines Paketframework, keine Loft-/Essenswortliste, keine neue Geldsperre. Die genaue universelle Darstellung beliebiger Mehrfachleistungen kann spätere Forschung bleiben. Dass die ausdrücklich gekaufte Übernachtung hier mechanisch fehlt, ist bereits durch den bestehenden Leistungs- und Unterkunftsvertrag entscheidbar. Fachbezug HANDEL-04/05/07, ENT-354/360/361/376, keine neue Nutzerentscheidung.
+
+Für die Restabnahme genügen der Originalfall einschließlich Fold, bezahlter Unterkunft und Ruhe-Einordnung sowie die vorhandenen Preisbindungs-/Einzelkauf-Schutzfälle. Kein erneuter natürlicher Serienlauf allein dafür erforderlich.
+
+### 15.3 Selbst ausgeführte Prüfungen und berichtete Ergebnisse
+
+[Eigenes Offline-Prüfwerkzeug und Originalausgaben](../testrun_10b/openrouter-20261202-282-naturserie/neubewertung/gpt_korrekturreview/README.md).
+
+| Selbst ausgeführt am festen Checkout | Ergebnis |
+|---|---|
+| `npm run test:quick -- r282_or282 live_runner.test npc_pulse_runner.test` (Quick wählt hier nur die Produktdatei) | 6/6 neue Produkttests grün |
+| dieselben sechs Tests mit derselben neuen Fixture auf isoliertem Produktstand `6699fb75` | 0/6 grün, 6/6 rot; zwei davon wegen der neuen Kontext-/Systemzeilen, nicht sechs unabhängige Mechanikfehler |
+| `npm run test:quick -- fix142_finance fix144_finance fix185_payment r277_party_share k279_party r282_k6 campaign_current` | 69/69 grün, 0 übersprungen |
+| `node --test tests/live_runner/live_runner.test.js tests/live_runner/npc_pulse_runner.test.js` | 28/28 grün, 0 übersprungen |
+| eigene Originalgegenproben | neun Fixture-Zustände gegen neu gefaltete Originalpräfixe und Originaltexte bestätigt; A/B-Registrierung, C01 einschließlich Fold und semantischer Kontrolle, C03 als zusammenhängende Folge geprüft |
+
+Damit **103/103 selbst ausgeführte gezielte Tests grün**, zusätzlich sechs Rotproben und die eigenen diagnostischen Originalproben. Die Pflichtlücke C01 ist trotz dieser grünen Tests vorhanden.
+
+Claudes `test:core` 3654/3654 lief laut §14.5 vor der abschließenden C01-Verfeinerung, danach die 524 betroffenen Angebotsfälle. `test:replay` und `test:tools` 249/249 sind Implementiererangaben und wurden hier nicht vollständig wiederholt. Die veröffentlichten exakten Replay-Einträge und die begründeten reinen Promptregeln wurden statisch gelesen. Kein pauschales Abnehmen neuer Zustandsabweichungen daraus. Vor einem Referenz-Rebase zunächst den C01-Rest klären.
+
+### 15.4 Abschluss und nächste Handlung
+
+Eine gezielte Vervollständigung der gekauften Unterkunftsleistung, danach unmittelbar betroffene Gegenprobe und begrenzter Gegenreview. Keine zusätzlichen Pflichtpakete aufgrund dieses Reviews. Die natürliche Wirkung der Bewegungsanweisung und seltene fortsetzbare Modellabweichungen bleiben Beobachtung. Keine eigenen Providerrequests, kein Browser-/ST-Lauf, keine Produktimplementierung durch GPT, keine persönliche Installation oder Spielfreigabe. IMM bleibt technisch abgenommen mit den bereits gesondert dokumentierten offenen manuellen Medientests.

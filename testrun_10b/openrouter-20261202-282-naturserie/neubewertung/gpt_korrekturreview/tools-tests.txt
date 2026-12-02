@@ -1,0 +1,42 @@
+✔ evaluation of the .28 live run: the guide's milestones where the run reached them (64.508765ms)
+✔ evaluation of the .28 live run: the group that stayed out of four single fights (the Patch 8.4 failure) (30.843055ms)
+✔ evaluation: the turns carry the player's input, the place and the record's times (48.255154ms)
+✔ evaluation: a death ends a run as a defeat (13.121119ms)
+✔ every evaluator check has its text, and every shipped guide is valid (1.911712ms)
+✔ guides: a patch guide extends the base one; a wrong check is refused (1.451948ms)
+✔ calls: the server log's requests with their replies, roles, times, tokens and repairs (16.264047ms)
+✔ calls: the role of every engine prompt (0.289747ms)
+✔ the key scan finds and blanks a key, a bearer token and an api_key field; a clean folder stays as it is (1.553882ms)
+✔ the write guard: nothing outside its roots, nothing in a protected folder (1.099618ms)
+✔ the import reads selectively and only reads: no secrets, no chats, no other card; the profile stays as it was (17.975478ms)
+✔ the import refuses a URL with credentials and says what a non-custom source costs (37.214891ms)
+✔ a card written by the runner reads back (0.693436ms)
+✔ players: the decision in a model's answer, and what is refused (0.758905ms)
+✔ players: the screen as the player gets it, the system prompt with the guide (0.706265ms)
+✔ players: the scripted player goes step by step and stops when a step never comes (0.472572ms)
+✔ players: the LLM player repairs a bad answer, keeps its notes, and never logs the key (2.170642ms)
+✔ options: defaults, then the config file, then the command line; run folders never inside SillyTavern (0.797622ms)
+✔ exports: the chat file and the event log in the button's format (0.633184ms)
+✔ the report: a stub run says it is no live test; a changed profile and a key hit are spelt out (30.862333ms)
+✔ GPT-OR282-A08: a run continued on an existing chat shows each of its turns with the state after that turn, not after an earlier one (33.846874ms)
+
+Batch 1/3: npc-sociable, seed 7
+
+Batch 2/3: npc-wary, seed 8
+
+Batch 3/3: npc-inquisitive, seed 9
+✔ npc_pulse_test: a natural open run of about 70 inputs (cap 80), creation and the duration required, no level goal, fixture or script (2.114688ms)
+✔ NPC profiles: three distinct classes and playing styles; existing Guild/explore scenarios and seeds stay unchanged (1.598239ms)
+✔ batch --mode npc: three sequential runs (sociable, wary, inquisitive), seeds +0/+1/+2, separate evaluation; Guild batch unchanged (509.877797ms)
+✔ evaluation of a real host career: meetings, a return, shared travel, agreements (his and the NPCs'), anchors and refusals; what the later cards showed (220.279486ms)
+✔ evaluation: invariants the records carry are reported, semantic doubts are only passages for review (broken copies of real records) (111.190386ms)
+✔ evaluation of PULSE: draws by exposure, open windows and what the reply did with them; a forced draw is a violation of a natural run (21.524858ms)
+✔ evaluation of a run folder (chat.jsonl, chat-completions.jsonl): npc-pulse.json and npc-pulse.md written next to them (76.429325ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1250.13525

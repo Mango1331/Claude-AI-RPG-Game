@@ -1,0 +1,146 @@
+{
+  "fixturePrefixesVerified": [
+    "a7",
+    "b27",
+    "c209",
+    "c210",
+    "c236",
+    "c269",
+    "c270",
+    "c271",
+    "b389"
+  ],
+  "registration": [
+    {
+      "k": "a",
+      "i": 7,
+      "debit": 0,
+      "registered": false
+    },
+    {
+      "k": "b",
+      "i": 27,
+      "debit": 0,
+      "registered": false
+    }
+  ],
+  "settlement": {
+    "preview": [
+      "1. CRAFTS skinning the wolf's pelt for a while (at most 120 minutes; the story decides how long it takes and what it yields).",
+      "2. GOES — to Adventurers' Guild hall, Glassmere (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
+      "3. TURNS IN, when he reaches the Guild hall — \"Thin the Downs Wolves\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 70 cp (7 Silver). The slip's READY seal is the proof: no trophies are handed over; his hunting loot stays his. If the reply does not reach the hall, nothing is turned in."
+    ],
+    "system": [],
+    "nextCatalogParty": [
+      "npc.corren · Corren · follow · combat ready · party.npc.corren.2eabff7f",
+      "npc.rook · Rook · follow · NOT PRESENT (last seen at Adventurers' Guild hall) · combat ready · party.npc.rook.ba84e796",
+      "party.npc.corren.2eabff7f · accepted · pc / npc.corren · Travel and fight together; equal shares of shared quest work. Personal gear stays personal.",
+      "party.npc.rook.ba84e796 · accepted · pc / npc.rook · Travel and fight together; equal shares of shared quest work. Personal gear stays personal."
+    ],
+    "nextPay": [
+      "1. NOT PAID — payment card dec.pay.t120.1: pay Corren 35 cp (3 Silver 5 Copper) for his equal share of the wolf contract payout. Wallet 109 cp → 74 cp. Nothing changed hands. Only the player's own message \"#pay dec.pay.t120.1\", sent on its own, pays exactly this; words do not."
+    ],
+    "nextPayDebit": 0,
+    "claims": {
+      "quest.thin_the_downs_wolves/npc.corren": {
+        "id": "quest.thin_the_downs_wolves/npc.corren",
+        "who": "npc.corren",
+        "source": "quest.thin_the_downs_wolves",
+        "agreement": null,
+        "amount": 35,
+        "paid": 35,
+        "previous": 1,
+        "revision": 2
+      }
+    }
+  },
+  "typedControl": {
+    "debit": 0,
+    "paid": [],
+    "pauseSafety": "exposed"
+  },
+  "package": {
+    "debit": 0,
+    "system": [
+      "PRICE STANDS — loft above the barn for the night, straw and blankets in, and stew with bread for two: 2 cp for 2, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).",
+      "NOT BOUGHT — loft, stew and bread for two: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+    ],
+    "grants": [],
+    "paidLodging": [],
+    "catalogPaid": [],
+    "settledServices": [
+      {
+        "service": "lodging",
+        "by": "npc.marta",
+        "at": "loc.glassmere.cormorants_rest",
+        "turn": 25,
+        "minute": 1172,
+        "offer": "offer.t60.7",
+        "line": "l1"
+      },
+      {
+        "service": "healing",
+        "by": "npc.healer_cracked_mortar",
+        "at": "loc.glassmere.sign_of_the_cracked_mortar",
+        "turn": 36,
+        "minute": 2345,
+        "offer": "offer.t86.9",
+        "line": "l1"
+      }
+    ],
+    "foldMatches": true,
+    "pauseSafety": "exposed",
+    "original245Commands": [
+      {
+        "seq": 1,
+        "type": "offer.accept",
+        "offer": "offer.t232.17",
+        "lines": [
+          "l1"
+        ],
+        "qty": null,
+        "party_words": null,
+        "agreed_cp": 2,
+        "price_evidence": null,
+        "quote": "bed down in the barn loft for the night"
+      },
+      {
+        "seq": 2,
+        "type": "activity",
+        "kind": "sleep",
+        "what": null,
+        "minutes": null,
+        "until": "morning",
+        "watch": null,
+        "shelter": null,
+        "quote": "bed down in the barn loft for the night",
+        "learn": null,
+        "teacher": null,
+        "tags": null,
+        "aspects": null,
+        "material": null,
+        "needs": 1
+      }
+    ],
+    "original245OnCorrectedPackage": {
+      "debit": -2,
+      "actions": [
+        "1. ACCEPTS the offer — 2 loft above the barn for the night, straw and blankets in, for Alaric and Corren for 2 cp; he pays Whitlow.",
+        "2. SLEEPS until morning — resolved by the engine: 655 minutes pass; it is now Day 4, 08:00 (early morning). Recovery booked: HP 102→120/120, STA 77→100/100; tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time."
+      ]
+    },
+    "original245AsArchived": {
+      "debit": -2,
+      "actions": [
+        "1. ACCEPTS the offer — 2 loft above the barn for the night, straw and blankets in, for Alaric and Corren for 2 cp; he pays Whitlow.",
+        "2. SLEEPS until morning — resolved by the engine: 655 minutes pass; it is now Day 4, 08:00 (early morning). Recovery booked: HP 102→120/120, STA 77→100/100; tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time."
+      ]
+    },
+    "acceptOldLodging": {
+      "debit": -2,
+      "actions": [
+        "1. ACCEPTS the offer — 2 loft above the barn for the night, straw and blankets in, for Alaric and Corren for 2 cp; he pays Whitlow."
+      ]
+    }
+  }
+}

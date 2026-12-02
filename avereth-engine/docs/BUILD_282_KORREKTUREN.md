@@ -367,3 +367,83 @@
 Keine Integritätsfehler, 0 veraltete Einträge. `replay.test.js` prüft Klassen, Zählungen und Fingerabdrücke.
 
 **Volllauf nach dem Gegenreview.** 4.296 Tests, alle grün.
+
+---
+
+## Gesamtabnahme und Version
+
+**Node-Hostkampagne** `tests/v4/r282_campaign.test.js` (1/1, Commit `b3c7b7aa`). Eine neue .282-Kampagne läuft im Node-Hostpfad: `prepareGenerationAsync`, `processReplyAny`, `runExtraction`, `onEditedV4` und `onSwipedV4` wie in `index.js`, mit geskriptetem Planner, Extractor und Brettgenerator, Seed 7. Geprüfte Schritte:
+1. Startstadt einmal im ersten Story-Zug (E3-C).
+2. Startbrett: Die Antwort enthält keine Einstiegsjagd; das Brett trägt trotzdem genau eine Engine-Einstiegsjagd (Stufe 1, Population [1,1]) anstelle eines Wildschweinaushangs, aus einem einzigen Brettaufruf (S14).
+3. Solokampf gegen zwei Wölfe: „Sprint weg“ ENGAGED → MEDIUM als ganzer Zug; der Wolf sprintet MEDIUM → SHORT → ENGAGED ohne Biss (S2, GPT-282-01).
+4. REACH am Vertragsort. Das Siegel, gefunden bei einem TAKE einer Münze, bleibt am Ort (Ankerbesitz).
+5. Theke: Jagd voll abgerechnet, Vertrag v2 auf ausdrückliche Wahl der Teilstufe (Betrag wie veröffentlicht, Siegel nicht eingezogen). Regenerate und Swipe buchen nicht doppelt.
+6. Händler: „PRICE STANDS“ (S13); Teilkauf zum stehenden Preis; Edit der Kaufnachricht.
+7. JSON-Speichern/Laden, Logschlüssel, `validateState`, linearer Prüfer, Fold.
+
+Je Schritt fallen nur die erwarteten Modellaufrufe an. Gruppenlinie und Goblin Chief laufen im Hostpfad über `r282_k9` (aufgezeichnete User22-Kampagne).
+
+**Isolierter SillyTavern-Lauf** `campaign282` (SillyTavern 1.19.1, Sandbox, Mockprovider, kein Providerrequest, persönliches Profil unberührt; `tools/st_live/campaign282_smoke.mjs`):
+
+| Lauf | Stand | Ergebnis | Befund |
+|---|---|---|---|
+| 1 | Brett ohne Einstiegsjagd, zufälliger Seed | 61/65 | Brett, Startstadt und Vertrag v2 grün. Die Kampfprüfungen von campaign279 schlugen fehl: Die Katakomben zogen zwei Skelette, Lanze und Hild beendeten den Kampf im Eröffnungszug. `aliasBooksFlameLance` prüfte noch `plan-c0.3` (Werkzeug auf `plan-c0.4` angepasst). |
+| 2 | dito, Eröffnung mit Stabhieb | 62/65 | Kampf wieder im Eröffnungszug beendet. Die Diagnose las das letzte Kampfereignis, `encounter.ended` hat kein Log; korrigiert. |
+| Diagnose | `campaign281` unverändert auf .282 | 62/62 | Hier zogen die Katakomben drei Skelette. |
+| 3 | Brett ohne Einstiegsjagd | 62/65 | Diagnose belegt zwei Skelette: Hild trifft, Alarics Lanze tötet das erste, Hild das zweite vor seinem zweiten Zug. Kein Sprint beteiligt, kein Produktfehler. |
+| 4 | Brett .281 | 66/67 | Sprint im Panel gesendet. Die Prüfung las wieder das Endereignis ohne Log, weil Hild das letzte Skelett im selben Zug fällte; korrigiert. |
+| 5 | Brett .281 | 61/64 | Wieder zwei Skelette: Der Seed einer Produktkampagne ist zufällig, also hängen die Kampfprüfungen am Zufall. |
+| 6 | Brett .281, Seed-Pin | 61/65 | Der Pin griff nicht: Sein Wächter las die Nachrichten der Charaktererstellung als gespielte Züge. Umgestellt auf den gefalteten Zug (`turn ≤ creation.turn`). |
+| 7, 8 | Brett .281 bzw. ohne Einstiegsjagd, **Seed 11 gepinnt** | **68/68**, **69/69** | Seed 11 ergibt drei Skelette (offline mit der Engine bestimmt, `tests/v4/harness.js`). Er wird als Vorbedingung vor dem ersten Story-Zug in den Startrecord gesetzt und danach zurückgesetzt. |
+| **9 (final)** | Build 4.3.0-c.6.6.282 (Versionsänderung uncommittet auf `b3c7b7aa`), Brett ohne Einstiegsjagd, Seed 11 | **OK 69/69**, 0 Seitenfehler, kein Schlüssel im Browser | – |
+
+Die .282-Prüfungen des finalen Laufs:
+
+| Prüfung | Ergebnis |
+|---|---|
+| Startbrett | genau eine Engine-Einstiegsjagd „Cull one wolf at the west pasture“ als Karte; 5 Karten, ein Brettaufruf |
+| Startstadt | einmal, nur im ersten Erzähleraufruf |
+| Sprint im Panel | „Sprint heran“ und „Sprint weg“ angeboten; „Sprint weg“ über das Panel ist Alarics ganzer Zug auf der Linie (x 0 → −2), ohne Schlag, ohne Planneraufruf (nur Erzähler und Extractor) |
+
+Alle Prüfungen aus .279 und .281 sind ebenfalls grün: K1/K2, Kampflinie und Taktik im Entwurf, Vertrag v2 über Karte und Auftragsfenster, Regenerate, Edit, Speichern/Laden.
+
+**Modern-Replay-Prompt-Fingerabdrücke**, ermittelt mit `tools/replay/modern.mjs` und `AVERETH_REPLAY_AUDIT` als Vergleich .281 (`8d49ec3a`) → final. Final und der Stand vor dem Gegenreview sind gleich: 0 Prompt-, 0 Ausgabe- und 0 Weltänderungen.
+
+| Rolle | geändert | Grund |
+|---|---|---|
+| plan | 126/126 | `plan-c0.4` |
+| extract | 128/128 | `delta-1.21` |
+| extract_repair, plan_repair | je 10/10 | enthalten den versionierten Vertrag |
+| narrator | 6/118 | Sprint-Positionen im Kampfblock (cypress-250#63); Startstadtvorstellung (martin-251#7, rook-250#7); RECORDED GOODS mit Bedingung/Grenze (oriole-251#75, K6); Ankunftskarte über die Ankunftskette (quill-244#85, K8); Carried-Zeile (sage-248#99, K11) |
+| party_decision | 0/6 | – |
+| board | 0/1 | ein späteres Brett; die Startbrettzeile gilt nur für das erste |
+| forge | 0/1 | – |
+
+Ausgaben ändern sich in 19 von 298 Fällen, jede Änderung hat eine .282-Ursache:
+
+| Ursache | Fälle |
+|---|---|
+| `level.up` mit `need` (K1) | 8 |
+| `anchor_development` statt `anchor_first_contact` als Ablehnungsgrund (K4 S10; einer davon mit `level.up`) | 4 |
+| PULSE-Motiv `null` bei gewöhnlicher Ankunft (K12 E10-05) | 2 |
+| Hinweisschlüssel mit Inhaltsversion (K12a) | 2 |
+| Gegnersprint der Schnappschildkröten (K9) | 1 |
+| PRICE STANDS (quill-244#86, K6 S13) | 1 |
+| `skill.learned` mit `goal` (K1) | 1 |
+
+Welthashes ändern sich in 267/298 Fällen durch neue Zustandsfelder (Fold-Index `marks`, `need`/`goal`).
+
+**Version** (nur in diesem Abschlusscommit):
+- `ENGINE_VERSION` und `NARRATOR_CONTRACT_REVISION` (`src/util.js`), `manifest.json`, `package.json` und die Revisionszeile des Narratorvertrags v4: `4.3.0-c.6.6.282`.
+- Vertragsversionen je einmal angehoben: `delta-1.21` (K5), `plan-c0.4` (K9), `board-5.7` (K3).
+- Unverändert: `cmd-1.10` (Sprint gehört zum Kampfvokabular des Planners, nicht zu `content/commands.json`), `extract-5.31` (Schemaform folgt `delta-1.21`), `interp-4.6`.
+- Narratorvertrag inhaltlich unverändert.
+
+**Volllauf auf dem Abschlussstand:** 4.297/4.297.
+
+**Installation gegenüber .281:**
+- Extensionordner `avereth-engine` vollständig ersetzen.
+- Description der Avereth-Karte durch `content/narrator/Avereth_Narrator_Contract_v4.txt` ersetzen (nur die Revisionszeile ist neu).
+- World Info `lorebook/Avereth_World_Lore_v0.14.json` neu importieren (#47–49).
+- Keine neuen Einstellungen oder Schalter.
+- Neue Kampagne.

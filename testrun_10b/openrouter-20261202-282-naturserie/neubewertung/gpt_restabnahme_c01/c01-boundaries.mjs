@@ -1,0 +1,16 @@
+import fs from 'node:fs'; import zlib from 'node:zlib'; import path from 'node:path'; import {pathToFileURL} from 'node:url'; import assert from 'node:assert/strict';
+const engine=path.resolve(process.argv[2]); const load=f=>import(pathToFileURL(path.join(engine,f)).href);
+const {loadProductContent}=await load('tests/helpers.js'); const content=await loadProductContent();
+const {applyWorld}=await load('src/v4/world.js'); const {playerTurnV4}=await load('src/v4/turn.js'); const {paidLodging}=await load('src/v4/trade.js');
+const R=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(engine,'tests/v4/fixtures/or282_originals.json.gz')))).records;
+const c=R.c236; const at=()=>structuredClone(c.state); const raw=()=>structuredClone(c.raw); const answer=(s,r)=>applyWorld(s,content,r,{msg:236,prose:c.mes});
+const out={};
+const good=answer(at(),raw());assert.equal(paidLodging(good.state).length,1);
+const sleep=playerTurnV4(good.state,content,'I bed down in the barn loft for the night.',{msg:237,c:true,skipPulse:true,commands:[{seq:1,type:'activity',kind:'sleep',what:null,until:'morning',minutes:null,quote:'I bed down in the barn loft for the night.'}]});
+assert.equal(sleep.state.entities.pc.sheet.coin_cp,good.state.entities.pc.sheet.coin_cp);assert.ok(sleep.outcome.actions.some(x=>x.includes('SLEEPS until morning')));out.sleepPaidBed={debit:0,actions:sleep.outcome.actions};
+const explicit=raw();explicit.deltas[0].lines[0].service='meal';const e=answer(at(),explicit);assert.deepEqual(e.events.filter(x=>x.t==='service.granted').map(x=>x.d.service),['meal']);out.explicitKindPreserved=true;
+const ambiguous=at(); const meal=structuredClone(ambiguous.offers['offer.t232.17']);meal.id='offer.review.meal';meal.lines=[{...meal.lines[0],what:'stew with bread for two',service:'meal'}];ambiguous.offers[meal.id]=meal;
+const a=answer(ambiguous,raw());assert.deepEqual(a.events.filter(x=>x.t==='service.granted').map(x=>x.d.service),['other']);out.ambiguousKindsPreserved=true;
+const noOrder=at();noOrder.decisions=[];const n=answer(noOrder,raw());assert.equal(n.events.filter(x=>x.t==='service.granted').length,0);assert.ok(n.system.some(x=>x.startsWith('PRICE STANDS')));out.noOrderNoInheritedBooking=true;
+const unrelated=at();for(const o of Object.values(unrelated.offers))if(o.seller==='npc.whitlow')o.seller='npc.marta';const u=answer(unrelated,raw());assert.deepEqual(u.events.filter(x=>x.t==='service.granted').map(x=>x.d.service),['other']);out.otherSellerNotInherited=true;
+console.log(JSON.stringify(out,null,2));

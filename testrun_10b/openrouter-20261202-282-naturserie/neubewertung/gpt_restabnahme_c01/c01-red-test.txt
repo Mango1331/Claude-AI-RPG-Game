@@ -1,0 +1,34 @@
+✖ C01: the package he ordered is bought once at its total and is the bed he paid; the same loft named dearer, shorter or reworded keeps its price; a meal alone is its own line (55.607326ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 348.352384
+
+✖ failing tests:
+
+test at ../or282-review/c01-red/avereth-engine/tests/v4/r282_or282.test.js:31:1
+✖ C01: the package he ordered is bought once at its total and is the bed he paid; the same loft named dearer, shorter or reworded keeps its price; a meal alone is its own line (55.607326ms)
+  AssertionError [ERR_ASSERTION]: until 825860c6: other
+  + actual - expected
+  
+    [
+  +   'other'
+  -   'lodging'
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/3387e9c087ad/or282-review/c01-red/avereth-engine/tests/v4/r282_or282.test.js:42:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'other' ],
+    expected: [ 'lodging' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

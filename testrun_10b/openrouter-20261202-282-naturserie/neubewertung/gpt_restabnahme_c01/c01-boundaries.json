@@ -1,0 +1,12 @@
+{
+  "sleepPaidBed": {
+    "debit": 0,
+    "actions": [
+      "1. SLEEPS until morning — resolved by the engine: 655 minutes pass; it is now Day 4, 08:00 (early morning). Recovery booked: HP 102→120/120, STA 77→100/100; tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time."
+    ]
+  },
+  "explicitKindPreserved": true,
+  "ambiguousKindsPreserved": true,
+  "noOrderNoInheritedBooking": true,
+  "otherSellerNotInherited": true
+}

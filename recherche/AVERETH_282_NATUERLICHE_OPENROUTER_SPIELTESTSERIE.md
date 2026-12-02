@@ -768,3 +768,41 @@ Die Antwort auf seine Bestellung, die eine stehende Dienstleistungsposition dess
 - Umfasst die Antwort mehrere stehende Positionen verschiedener Art, bleibt ihre eigene Art.
 - Die Nachfrage beim alten Loftangebot kommt aus der bestehenden .185-Regel. Deren Erkennung „mehrerer Dinge“ liest auch „for Alaric and Corren“. Sie sperrt nichts, verlangt aber einen neuen Gesamtpreis des Verkäufers. Das ist eine Beobachtung, kein Anlass für einen weiteren Eingriff.
 - Die Replay-Referenz bleibt .282 mit den Abnahmelisten des Pakets. `--rebase` folgt nach der begrenzten Restabnahme.
+
+## 17. Unabhängige GPT-Restabnahme C01
+
+**02.12.2026 · GPT · Produkt/Entwicklungs-HEAD `8e94fc3576ddb5663ca11d08c24c693ff00998d9`, Vergleich `643fc29876efdf4ed48eb823902bd0ab01563a5c`, Dokumentationsbasis main `7b6b490532b6e010dbba24957c0e2f22362b6233`.** Vollständigen Diff und Claudes §16 gelesen. Genau ein Produktmodul mit elf zusätzlichen Zeilen geändert (`v4/world.js`), daneben der gezielte Test und das Paketprotokoll. Engine bleibt .283. Die übrigen OR282- und IMM-Pfade sind unverändert.
+
+**Technisches GO. Der Pflichtrest C01 aus §15.2 ist behoben; kein weiterer Pflichtkorrekturbefund.** Zusammen mit §15 ist der begrenzte unabhängige Codegegenreview des OR282-Pakets damit abgeschlossen. Persönliche Installation, natürliche Modellabnahme und Spielfreigabe sind davon getrennt.
+
+### 17.1 Eigene Originalgegenprobe
+
+Das eigene Prüfwerkzeug aus §15 unverändert bis auf die von Claude dokumentierte Ergebnisausgabe verwendet: `repeated.outcome?.actions ?? repeated.command` berücksichtigt die nun auftretende Nachfragekarte ohne `outcome`. Keine Handlungs-/Extraktordaten geändert, keine Assertion abgeschwächt. Die neun Fixture-Zustände und Originaltexte werden erneut mit den neu gefalteten Originalpräfixen abgeglichen.
+
+| Originalfall C M236 und Kontrollen | Selbst gemessen auf `8e94fc35` |
+|---|---|
+| Paketkauf | einmal −4 cp, `service.granted: lodging` |
+| Zustand nach erneutem Fold der Kaufereignisse | identisch, Unterkunft vorhanden |
+| `paidLodging` und Katalog „paid“ | Whitlow, vollständiges Paket, 4 cp, eigener Kauf-/Positionsbezug |
+| `pauseSafety` am Originalort | `safe` |
+| archivierter M245-Plan auf der Kopie des gekauften M236-Zustands | 0 weitere cp; vorhandene Nachfrage statt nochmaligem Kauf |
+| direkte erneute Annahme des alten Loftangebots | 0 weitere cp, Nachfragekarte |
+| Schlaf als eigenständige Handlung in der schon bezahlten Unterkunft | 0 cp, Schlaf bis morgens mit Zeit und Erholung gebucht |
+
+Die M245-Kontrolle lässt wie in §15 die Zwischenzüge aus und verwendet den alten Plan. Dessen überflüssiger alter Kauf wartet jetzt auf Klärung und stoppt auch seinen davon abhängigen Schlaf. Das ist keine neue natürliche Messung. Der unabhängige Schlafweg funktioniert, und der Katalog zeigt die vorhandene Unterkunft. Aus der Wiederverwendung des alten Kaufplans folgt hier kein weiterer Pflichtpatch.
+
+### 17.2 Ursache, Schutzfälle und Umfang
+
+Die Zuordnung verwendet die bereits vorhandene Bestellung und eine stehende Dienstleistungsposition desselben Verkäufers. Nur eine unspezifische Paketart übernimmt genau eine eindeutig vorhandene Art. Preis, Wörter und Kaufbezug bleiben bei der gekauften Zeile; Leser und Fold sind unverändert. Keine zusätzliche Geldsperre, kein Paketframework und keine neue Wortliste.
+
+Eigene kleine Grenzproben bestätigen: eine ausdrücklich gemeldete andere Art bleibt erhalten; bei mehreren passenden Arten wird keine davon geraten; ohne Kaufauftrag wird nicht automatisch gebucht; eine Position eines anderen Verkäufers liefert keine Art. Die neue Testfassung erhält außerdem Preisbindung des gleichen Lofts, unabhängige Mahlzeit und Kauf einer ausdrücklich weiteren Nacht. Diese Grenzen sind angemessen. Beliebige Pakete mit mehreren unterschiedlichen Leistungsarten werden damit nicht allgemein modelliert und begründen jetzt keinen weiteren Umbau.
+
+### 17.3 Selbst ausgeführte Abnahme und Abschluss
+
+- `npm run test:quick -- r282_or282 fix185_payment r282_k6`: **25/25 grün**, 0 übersprungen.
+- Der erweiterte C01-Test mit altem `world.js` aus `643fc298` in isolierter Kopie des neuen Checkouts: **1/1 rot** bei `other` statt `lodging`. Alle übrigen Produktdateien und die neue Testfassung unverändert.
+- Eigene Originalgegenprobe einschließlich Fold und fünf Grenz-/Nutzungskontrollen bestanden. A/B-Registrierung und C03-Abrechnungsdaten in derselben Originalprobe unverändert korrekt.
+
+[Eigene Werkzeuge und Ausgaben](../testrun_10b/openrouter-20261202-282-naturserie/neubewertung/gpt_restabnahme_c01/README.md). Claudes abschließende Core-Suite 3654/3654 und Replaylauf aus §16 wurden nicht erneut vollständig ausgeführt. Kein Providerrequest, kein Browser-/ST-Lauf und keine Produktänderung durch GPT.
+
+**Abschlussregel:** C01 geschlossen, übrige Beobachtungen aus §13/§15 bleiben bestehen. Keine weitere Korrekturschleife aufgrund dieses Diffs. Als regulärer technischer Abschluss kann der Implementierer die nach 01 vorgesehene Replay-Referenz nachführen. Natürliche Prüfung der Bewegungsanweisung nur mit aktuellem Auftrag/Budget. Persönliche Medienprüfung und Freigabe bleiben beim Nutzer.

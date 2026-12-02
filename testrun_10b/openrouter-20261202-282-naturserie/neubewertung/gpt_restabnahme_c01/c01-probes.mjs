@@ -1,0 +1,40 @@
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+const engine=path.resolve(process.argv[2]);
+const load=f=>import(pathToFileURL(path.join(engine,f)).href);
+const {foldChat,rec}=await load('src/host.js');
+const {playerTurnV4}=await load('src/v4/turn.js');
+const {applyWorld}=await load('src/v4/world.js');
+const {buildCatalog}=await load('src/v4/catalog.js');
+const {catalogText}=await load('src/v4/interpret.js');
+const {paidLodging}=await load('src/v4/trade.js');
+const {fold}=await load('src/state.js');
+const {pauseSafety}=await load('src/v4/pulse.js');
+const {loadContentPack}=await load('src/content.js');
+const content=await loadContentPack(async n=>JSON.parse(fs.readFileSync(path.join(engine,'content',n),'utf8')));
+const chats=Object.fromEntries(['a','b','c'].map(k=>[k,fs.readFileSync(path.join(process.argv[3],k+'.jsonl'),'utf8').trim().split(/\r?\n/).map(x=>JSON.parse(x)).slice(1)]));
+function state(k,i){ const f=foldChat(chats[k],i);assert.equal(f.errors.length,0);assert.equal(f.failures.length,0);return f.state; }
+const fixture=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(engine,'tests/v4/fixtures/or282_originals.json.gz')))).records;
+for(const [k,x] of Object.entries(fixture)){assert.deepEqual(x.state,state(k[0],x.msg),k+' fixture prefix');assert.equal(x.mes,chats[k[0]][x.msg].mes,k+' fixture prose');}
+const coin=s=>s.entities.pc.sheet.coin_cp;
+function play(s,k,i){const m=chats[k][i];return playerTurnV4(s,content,m.mes,{msg:i,commands:rec(m).interp.commands,c:true,skipPulse:true});}
+const registration=['a','b'].map((k,j)=>{const i=[7,27][j],s=state(k,i),t=play(s,k,i);return {k,i,debit:coin(t.state)-coin(s),registered:!!t.state.guild.membership};});
+const orig=state('c',236);const raw=rec(chats.c[236]).extraction.raw;
+const w=applyWorld(orig,content,raw,{msg:236,prose:chats.c[236].mes});
+const wFold=fold(w.events,orig);assert.deepEqual(wFold,w.state,'world result must equal event fold');
+const beforeOriginal245=state('c',245);
+const next=play(w.state,'c',245);
+const original245=play(beforeOriginal245,'c',245);
+const cat=buildCatalog(w.state,content,{c:true});
+const repeated=playerTurnV4(w.state,content,'I take the loft for the night.',{msg:237,commands:[{seq:1,type:'offer.accept',offer:'offer.t232.17',quote:'I take the loft for the night.',lines:['l1']}],c:true,skipPulse:true});
+const typed=structuredClone(raw); typed.deltas[0].lines[0].service='lodging';
+const typedW=applyWorld(orig,content,typed,{msg:236,prose:chats.c[236].mes});
+const t269=play(state('c',269),'c',269);
+const w270=applyWorld(t269.state,content,rec(chats.c[270]).extraction.raw,{msg:270,prose:chats.c[270].mes});
+assert.deepEqual(fold(w270.events,t269.state),w270.state,'settlement event fold');
+const t271=play(w270.state,'c',271);
+const result={fixturePrefixesVerified:Object.keys(fixture),registration,settlement:{preview:t269.outcome.actions,system:w270.system,nextCatalogParty:buildCatalog(w270.state,content,{c:true}).party,nextPay:t271.outcome.actions,nextPayDebit:coin(t271.state)-coin(w270.state),claims:w270.state.party.claims},typedControl:{debit:coin(typedW.state)-coin(orig),paid:paidLodging(typedW.state),pauseSafety:pauseSafety(typedW.state,content)},package:{debit:coin(w.state)-coin(orig),system:w.system,grants:w.events.filter(e=>e.t==='service.granted'),paidLodging:paidLodging(w.state),catalogPaid:cat.paid,settledServices:w.state.services,foldMatches:true,pauseSafety:pauseSafety(w.state,content),original245Commands:rec(chats.c[245]).interp.commands,original245OnCorrectedPackage:{debit:coin(next.state)-coin(w.state),actions:next.outcome.actions},original245AsArchived:{debit:coin(original245.state)-coin(beforeOriginal245),actions:original245.outcome.actions},acceptOldLodging:{debit:coin(repeated.state)-coin(w.state),actions:repeated.outcome?.actions ?? repeated.command}}};
+console.log(JSON.stringify(result,null,2));

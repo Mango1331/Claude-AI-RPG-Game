@@ -1,0 +1,39 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> avereth-engine@4.3.0-c.6.6.283 test:quick
+> node tools/test_profile.mjs quick -- r282_or282 fix185_payment r282_k6
+
+✔ .185 Z1.1 Rogue T40: the open payment card stands in the player's panel with amount, purpose, payee, wallet and "#pay <id>" (.184: only in the narrator's lines) (171.186364ms)
+✔ .185 Z1.1 against: a lapsed card (his next acting message) is shown no more; a card stays payable only by #pay (52.062342ms)
+✔ .185 Z2 Rogue T39 / Mage T24: a conditional purchase lets the seller name the total and shows no hand-over (.184: "he pays it and takes it") (28.934093ms)
+✔ .185 Z2: a total within the limit is booked after the reply as before; the panel shows it at once, the next narrator block knows it is done (50.205391ms)
+✔ .185 Z2/Z1.3 against: above the limit nothing is booked; no total named gives the true reason, not the Guild shop's (56.625862ms)
+✔ .185 Z1.3 Rogue T42: a payment for the room without a hand-over the engine finds says what is missing (.184: "confirm the purchase with the seller") (18.26732ms)
+✔ .185 Z3.1 Rogue T38: "priced: true" with no offer asks the one repair for the seller's offer (or priced false); with the offer, or one open for it, no repair (1.535645ms)
+✔ .185 Z3.3 Mage T23: the Guild clerk's bunk "for traveling members" is an ordinary offer (.184: guild_canon_price); fees and documents stay the engine's (0.991606ms)
+✔ .185 Z1.2 Rogue T40–T42: the room paid in T39 is PAID HERE for the narrator, the planner and the extractor (.184: in none of them) (29.5431ms)
+✔ .185 Z1.2 against: nothing paid, nothing PAID HERE; after the 24 hours of the stay it is no longer named (39.964573ms)
+✔ .185 E-3 Rogue T42/T43 (latent): stew 4 + room 3 after the room was paid is neither charged 7 nor cut to 4 – it is clarified (35.966615ms)
+✔ .185 E-3 against: the stew alone is bought; a room alone (another night may be meant) is bought as before; no lock without a paid room (82.259238ms)
+✔ .185 E-3 the latent T42/T43 path itself: a conditional purchase "stew, bread and room" for at most 7 is not booked after the reply when the room is paid (33.906149ms)
+✔ (1) E5-08: "Deal." to several separately priced positions the planner picked is a question; words that choose them buy them (32.279266ms)
+✔ (2) E5-03: a bid is covered only by his sell steps to that buyer before he moves on (20.726699ms)
+✔ (3) E5-04: two lines of the same goods of a companion are never more than they carry (2.378316ms)
+✔ (4) E5-05: an amount the reader cannot hold whole is unclear, never a part of it (2.379117ms)
+✔ (5) E5-07, S13, GPT-282-03: an unchanged position keeps what is sold of it; no raised price in the same encounter; a later encounter may; a shared deed is none (66.266947ms)
+✔ (6) E8-02/E9-06: one projection – his limit before "any price", a condition shown, a bid for things he no longer holds gone (30.333822ms)
+✔ C01: the package he ordered is bought once at its total and is the bed he paid; the same loft named dearer, shorter or reworded keeps its price; a meal alone is its own line (115.651471ms)
+✔ C03: a turn-in on arrival names the shares the engine pays; the next turn knows the share is settled; a further payment is still his to make (102.861139ms)
+✔ C03 protection: the direct turn-in keeps its line; an absent member's share stays outstanding and is no settled share (51.530926ms)
+✔ A01/B01: his own canonical registration fee is paid once from his words; a question, a foreign quote, a wrong amount or an unnamed recipient pays nothing (9.307001ms)
+✔ B03/C05: planner, narrator and world read one local reach: a site of the town, or a standpoint where he is; a way beyond is a journey (55.692355ms)
+✔ B03/C05 protection: the known area (travel HUD) and a new destination in it are journeys; staying is no movement; a population's land is a standpoint (15.95227ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 830.125438
+[test:quick] 3 Testdateien · 0.9 s · OK

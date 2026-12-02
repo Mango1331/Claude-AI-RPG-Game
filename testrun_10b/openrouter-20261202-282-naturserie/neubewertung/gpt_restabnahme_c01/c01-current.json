@@ -1,0 +1,191 @@
+{
+  "fixturePrefixesVerified": [
+    "a7",
+    "b27",
+    "c209",
+    "c210",
+    "c236",
+    "c269",
+    "c270",
+    "c271",
+    "b389"
+  ],
+  "registration": [
+    {
+      "k": "a",
+      "i": 7,
+      "debit": -20,
+      "registered": true
+    },
+    {
+      "k": "b",
+      "i": 27,
+      "debit": -20,
+      "registered": true
+    }
+  ],
+  "settlement": {
+    "preview": [
+      "1. CRAFTS skinning the wolf's pelt for a while (at most 120 minutes; the story decides how long it takes and what it yields).",
+      "2. GOES — to Adventurers' Guild hall, Glassmere (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
+      "3. TURNS IN, when he reaches the Guild hall — \"Thin the Downs Wolves\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 70 cp (7 Silver). From it the engine pays the shares at once on his arrival: Corren 35 cp (3 Silver 5 Copper); Alaric keeps 35 cp (3 Silver 5 Copper). Nobody splits the coin by hand afterwards. The slip's READY seal is the proof: no trophies are handed over; his hunting loot stays his. If the reply does not reach the hall, nothing is turned in."
+    ],
+    "system": [
+      "TURNED IN — Thin the Downs Wolves: the Guild paid 70 cp. Paid now: Corren 35 cp (3 Silver 5 Copper). Alaric retains 35 cp (3 Silver 5 Copper) from the payout; wallet 109 cp (1 Gold 9 Copper). No outstanding shares."
+    ],
+    "nextCatalogParty": [
+      "npc.corren · Corren · follow · combat ready · party.npc.corren.2eabff7f",
+      "npc.rook · Rook · follow · NOT PRESENT (last seen at Adventurers' Guild hall) · combat ready · party.npc.rook.ba84e796",
+      "party.npc.corren.2eabff7f · accepted · pc / npc.corren · Travel and fight together; equal shares of shared quest work. Personal gear stays personal.",
+      "party.npc.rook.ba84e796 · accepted · pc / npc.rook · Travel and fight together; equal shares of shared quest work. Personal gear stays personal.",
+      "Already settled: npc.corren's share of Thin the Downs Wolves (35 cp) was paid by the engine at its turn-in; nothing of it is due. A payment to them now is a new, separate payment of his own."
+    ],
+    "nextPay": [
+      "1. NOT PAID — payment card dec.pay.t120.1: pay Corren 35 cp (3 Silver 5 Copper) for his equal share of the wolf contract payout. Wallet 109 cp → 74 cp. Corren's share of \"Thin the Downs Wolves\" (35 cp (3 Silver 5 Copper)) was already paid by the engine at its turn-in; this card would be an additional payment. Nothing changed hands. Only the player's own message \"#pay dec.pay.t120.1\", sent on its own, pays exactly this; words do not."
+    ],
+    "nextPayDebit": 0,
+    "claims": {
+      "quest.thin_the_downs_wolves/npc.corren": {
+        "id": "quest.thin_the_downs_wolves/npc.corren",
+        "who": "npc.corren",
+        "source": "quest.thin_the_downs_wolves",
+        "agreement": null,
+        "amount": 35,
+        "paid": 35,
+        "previous": 1,
+        "revision": 2
+      }
+    }
+  },
+  "typedControl": {
+    "debit": -4,
+    "paid": [
+      {
+        "by": "npc.whitlow",
+        "what": "loft above the barn for the night, straw and blankets in, and stew with bread for two",
+        "cp": 4,
+        "minute": 4145,
+        "offer": "offer.t236.18",
+        "line": "l1"
+      }
+    ],
+    "pauseSafety": "safe"
+  },
+  "package": {
+    "debit": -4,
+    "system": [
+      "BOUGHT — 2 loft above the barn for the night, straw and blankets in, and stew with bread for two for 4 cp from Whitlow (booked after the reply, within the price he had agreed to)"
+    ],
+    "grants": [
+      {
+        "t": "service.granted",
+        "d": {
+          "service": "lodging",
+          "what": "loft above the barn for the night, straw and blankets in, and stew with bread for two",
+          "by": "npc.whitlow",
+          "at": "loc.whitlow_steadings_on_the_north_downs_ridge",
+          "turn": 104
+        }
+      }
+    ],
+    "paidLodging": [
+      {
+        "by": "npc.whitlow",
+        "what": "loft above the barn for the night, straw and blankets in, and stew with bread for two",
+        "cp": 4,
+        "minute": 4145,
+        "offer": "offer.t236.18",
+        "line": "l1"
+      }
+    ],
+    "catalogPaid": [
+      "loft above the barn for the night, straw and blankets in, and stew with bread for two, 4 cp to Whitlow (npc.whitlow): paid, booked by the engine; not owed, quoted or charged again"
+    ],
+    "settledServices": [
+      {
+        "service": "lodging",
+        "by": "npc.marta",
+        "at": "loc.glassmere.cormorants_rest",
+        "turn": 25,
+        "minute": 1172,
+        "offer": "offer.t60.7",
+        "line": "l1"
+      },
+      {
+        "service": "healing",
+        "by": "npc.healer_cracked_mortar",
+        "at": "loc.glassmere.sign_of_the_cracked_mortar",
+        "turn": 36,
+        "minute": 2345,
+        "offer": "offer.t86.9",
+        "line": "l1"
+      },
+      {
+        "service": "lodging",
+        "by": "npc.whitlow",
+        "at": "loc.whitlow_steadings_on_the_north_downs_ridge",
+        "turn": 104,
+        "minute": 4145,
+        "offer": "offer.t236.18",
+        "line": "l1"
+      }
+    ],
+    "foldMatches": true,
+    "pauseSafety": "safe",
+    "original245Commands": [
+      {
+        "seq": 1,
+        "type": "offer.accept",
+        "offer": "offer.t232.17",
+        "lines": [
+          "l1"
+        ],
+        "qty": null,
+        "party_words": null,
+        "agreed_cp": 2,
+        "price_evidence": null,
+        "quote": "bed down in the barn loft for the night"
+      },
+      {
+        "seq": 2,
+        "type": "activity",
+        "kind": "sleep",
+        "what": null,
+        "minutes": null,
+        "until": "morning",
+        "watch": null,
+        "shelter": null,
+        "quote": "bed down in the barn loft for the night",
+        "learn": null,
+        "teacher": null,
+        "tags": null,
+        "aspects": null,
+        "material": null,
+        "needs": 1
+      }
+    ],
+    "original245OnCorrectedPackage": {
+      "debit": 0,
+      "actions": [
+        "1. OPEN QUESTION — \"bed down in the barn loft for the night\": NOT BOUGHT: loft above the barn for the night, straw and blankets in, and stew with bread for two is paid already (4 cp, booked by the engine): this purchase of 2 loft above the barn for the night, straw and blankets in, for Alaric and Corren takes it in again, so nothing was booked and nothing was taken off; the seller names one total in coin for what is still unpaid. Nothing changes hands. He has not said it; nothing is booked for this step. Tell the other steps as they happen; leave this one for him to answer (the System asks him).",
+        "2. NOT DONE — \"bed down in the barn loft for the night\": he would sleep in the room or bed of step 1, and it is not his yet: that step did not happen. He does not sleep in this reply; tell no night in it."
+      ]
+    },
+    "original245AsArchived": {
+      "debit": -2,
+      "actions": [
+        "1. ACCEPTS the offer — 2 loft above the barn for the night, straw and blankets in, for Alaric and Corren for 2 cp; he pays Whitlow.",
+        "2. SLEEPS until morning — resolved by the engine: 655 minutes pass; it is now Day 4, 08:00 (early morning). Recovery booked: HP 102→120/120, STA 77→100/100; tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time."
+      ]
+    },
+    "acceptOldLodging": {
+      "debit": 0,
+      "actions": {
+        "panels": [
+          "[SYSTEM // CLARIFY]\nNOT BOUGHT: loft above the barn for the night, straw and blankets in, and stew with bread for two is paid already (4 cp, booked by the engine): this purchase of 2 loft above the barn for the night, straw and blankets in, for Alaric and Corren takes it in again, so nothing was booked and nothing was taken off; the seller names one total in coin for what is still unpaid. Nothing changes hands.\nNothing was booked; name it and send the message again."
+        ],
+        "llm": null
+      }
+    }
+  }
+}

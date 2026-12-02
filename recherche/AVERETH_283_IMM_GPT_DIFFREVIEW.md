@@ -70,3 +70,66 @@ Zwei eigene Modulproben mit Dateisystemattrappe: erforderliche Quelldatei und Zi
 ## 5. Empfehlung
 
 **Kein Architekturumbau, keine neue Fachplanung.** R1/R2/R3 als eine Audiokorrektur (ein gemeinsamer Lebenszyklus), R4/R5 als eine kleine Installatorkorrektur. Gasthaus nur auf Nutzerentscheidung, E5-Beobachtung und Klang-/Performancefeinschliff zunächst zurückstellen. Rot/Grün auf genau diesen Pfaden, betroffene Audio-/Installations-/Leistentests; bei Hostverdrahtung ein gezielter Medien-Smoke. Kein erneutes vollständiges Release/Node-/Replay-Paket allein für diese eng abgegrenzten Korrekturen; bei einer tatsächlichen Änderung der Host-/Mechanikgrenze gemäß 01 ergänzen. Keine Produktänderung durch GPT und keine automatische persönliche Freigabe. Danach A1–A12 mit echten Medien in neuer Kampagne nach ausdrücklicher Nutzerfreigabe.
+
+## 6. Unabhängiger Gegenreview der Restkorrektur am 02.12.2026
+
+**Prüfstand `b88e9476..30186455`, Produktabschluss `e2f1db16`, Dokumentationsbasis main `999356353c6d4b842d6598a0f077bdda63efa36f`. Engine .283, Narratorrevision .282.** Die ursprünglichen konkreten R1–R5-Fälle sind korrigiert und die kosmetische Gasthauserkennung K3 funktioniert. Die neuen Gegenproben zeigen eine neue Bedienregression R6 und eine vorbestehende zusätzliche Statuslücke R7. Architektur-GO bleibt bestehen. Vor der manuellen Bedienabnahme A8 empfehle ich eine gezielte Korrektur von R6. R7 ist als kleine Installerbeobachtung dokumentiert. Die endgültige Spielfreigabe bleibt beim Nutzer.
+
+### 6.1 Selbst geprüft und ausgeführt
+
+Statisch gelesen wurden die vollständigen vier geänderten Produktmodule `audio_engine.js`, `install_media.mjs`, `atmosphere.js`, `media_catalog.js`, ihre Diffs, Claudes Korrekturbericht §12, die neuen Korrekturtests, die gemeinsame Audio-Attrappe und der PowerShell-Einstieg. Die Hostverdrahtung über `atmosphere.update` wurde nachgelesen. Im Restpatch bleiben die mechanischen Module, Inhalte, Modellverträge und `index.js` unverändert.
+
+| Eigene Prüfung | Ergebnis |
+|---|---|
+| `node --test tests/ui/e11_atmosphere*.test.js tests/ui/e5_background.test.js tests/ui/projection.test.js` auf dem vollständigen exportierten Engineordner von `30186455` | 82 Tests bestanden, 0 Fehler, 0 übersprungen, ca. 6,8 s |
+| Neue Korrekturtests auf altem Produktcode | 22 Tests, davon 10 rot und 12 grün. Dazu aktuelle Tests/Fixtures mit den vier Produktmodulen von `b88e9476` kombiniert, ausschließlich in einer getrennten lokalen Vergleichskopie. Das ist eine Rotprobe mit neuen Tests am alten Code. |
+| Eigene Gegenprobe automatisches Titelende → unveränderte Lage auffrischen → laufenden Titel sperren | Auf `b88e9476` korrekt, auf `30186455` falsche Anzeige und Sperre. R6 unten. |
+| Eigene Installergegenprobe fehlende Quelle und nachweislich verändertes eigenes Ziel gleicher Größe | Vorschau/Installation jeweils 0, `--check-only` 1. Auf beiden Ständen gleich. R7 unten. |
+| R4/T11 reale Dateisystemtests und ffmpeg-Konvertierung | Im oben genannten 82er-Lauf ausgeführt und bestanden. Linux, Node v24.22.3, ffmpeg vorhanden. |
+
+Die Rotprobe bestätigt R1, die zwei R2-Fälle, die zwei R3-Fälle, den fremden Tempdatei-Fall, Benutzer `.`, R5 und den K3-Positivfall. Auch der neue OGG-Konvertierungs-/Konkurrenzschutztest wird rot. Dort ist ein Teil der Abweichung die bewusst geänderte Tempdateibenennung, wie Claude bereits dokumentiert. Die Testzahl ist keine Zahl unabhängiger Produktfehler.
+
+[Reproduzierbare Gegenproben](abnahme_283/gpt_restpatch/probes.mjs) und Ergebnisse [aktueller Stand](abnahme_283/gpt_restpatch/probes_current.json), [Ausgangsstand](abnahme_283/gpt_restpatch/probes_baseline.json). Aufruf aus einem Checkout dieser Dokumentation mit `node recherche/abnahme_283/gpt_restpatch/probes.mjs /pfad/zum/avereth-engine` des gepinnten Produktstands. Das Werkzeug schreibt isolierte temporäre Testdateien, entfernt diese anschließend und gibt Beobachtungen als JSON aus. `pass: false` kennzeichnet die erwartete Abweichung. Der Prozess-Exitcode ist kein Abnahmestatus.
+
+**Prüfgrenze** Der isolierte Medien-Smoke 50/50 ist Claudes archivierter Nachweis und wurde hier nicht wiederholt. Echte Medienwiedergabe, Windows, PowerShell-Ausführung, echte Browser-Autoplay-Sperre und A1–A12 bleiben offen. Die Audiogegenproben verwenden originale Produktfunktionen mit der vorhandenen FakeAudio-/Timer-Attrappe. Die 82 grünen vorhandenen Tests ersetzen die zwei negativen eigenen Gegenproben nicht.
+
+### 6.2 Abgleich R1–R5 und K3
+
+| Befund | Unabhängige Bewertung |
+|---|---|
+| R1 Stumm → nächster Titel → Entstummen | Ursprünglicher Fall behoben. Handwahl geht durch `sync`, der geschlossene Kanal fordert keine Datei an, Entstummen startet die gewählte Datei genau einmal. Auch ein beim Stummschalten noch laufender Start hinterlässt keinen blockierten Kanal. |
+| R2 Ereignisse nach Wiederaufnahme | Ursprüngliche Fälle behoben. Ende/Fehler gehören zum Medienbeleg des Elements. Kurzer Titel nach Entstummen und nach Dynamic Audio setzt fort, Fehler führt zur nächsten Datei bzw. zum nächsten Titel. |
+| R3 Chatwechsel bei pausiertem Kanal | Behoben. Stumme und durch Dynamic Audio pausierte alte Elemente werden entwertet. Entstummen startet im neuen Chat bei 0. Explizite Sperre und Lautstärke bleiben erhalten. Verspätete alte `play()`-Ergebnisse bestanden die Schutztests. |
+| R4 fremde Arbeitsdateien und Benutzerpfad | Behoben für die Originalfälle. Exklusive eigene Tempdateien, konfliktfestes Ablegen der OGG und Verweigerung von `.`, `..` und verknüpften Benutzerordnern sind am Code und in realen Tempverzeichnissen belegt. Fremde vorbestehende Dateien und die Quelle bleiben erhalten. |
+| R5 unvollständiges Pflichtpaket meldet Erfolg | Ursprüngliche Fälle behoben. Fehlende Pflichtdatei und Ziel mit falscher Größe liefern 1. Unverändertes vollständiges Ziel bleibt auch ohne Quelle zulässig. Optionale OGG-Fehler sind separat berichtet. Die zusätzliche Hash-/Statuslücke R7 bleibt. |
+| K3 Gasthaus über belegten Wirt | Positivfall Copper Kettle, spätere Rückkehr und Gästezimmer mit Tavernenmusik bestanden. Anderer Ort, toter Wirt, ähnliche Wörter sowie Vorrang von Schmiede, Tempel, Hütte und Straße bestanden. Der Mechanikleser `placeTrade` ist unverändert. |
+
+K3 hat die bereits von Claude dokumentierte kosmetische Grenze, dass ein mitreisender Wirt einen sonst unmarkierten fremden Innenraum zur Taverne machen kann. Das bleibt eine Beobachtung. Die E5-Handwahl während einer Bildladeanfrage aus §4 bleibt ebenfalls zurückgestellt. Die Prüfung begründet keinen allgemeinen E5-Umbau.
+
+### 6.3 GPT-283-R6 – Nach automatischem Titelwechsel springt Anzeige und Sperrwahl zurück (P2)
+
+**Neue Regression im Restpatch.** [Auswahl und unveränderte Kategorie](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/src/ui/view/audio_engine.js#L326), [Sperre/Weiterwahl](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/src/ui/view/audio_engine.js#L432), [Anzeige](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/src/ui/view/audio_engine.js#L458).
+
+**Eigener Ablauf** Stadtmusik startet mit Bard's Tale. Das Titelende schaltet automatisch zu Town Theme RPG. Eine gewöhnliche erneute Auffrischung derselben Lage lässt die tatsächliche Datei weiterlaufen. Die Diagnose und damit die Leiste nennen danach wieder Bard's Tale. Ein Klick auf „Sperren“ sperrt Bard's Tale und wechselt die Wiedergabe dorthin. Auf dem Ausgangsstand nennen Anzeige und Sperre korrekt Town Theme RPG.
+
+**Ursache** `syncChannel` überschreibt `c.want` bei jeder Auffrischung mit der deterministischen Startauswahl `choice.track`, bevor der unveränderte laufende Kanal früh zurückkehrt. Das tatsächliche `c.track` und `c.file` behalten den fortgeschalteten Titel. Die neue Anzeige sowie Sperr- und Weiterwahl bevorzugen `want`. Der für stumme Kanäle eingeführte Auswahlspeicher verdrängt dadurch die laufende Auswahl nach automatischem Fortschalten.
+
+**Spielwirkung** Wiedergabe und Anzeige widersprechen sich. Die Sperre fixiert einen anderen Titel, und die Weiterwahl kann am bereits spielenden Titel landen. Der normale automatische Titelwechsel mit anschließender Hostauffrischung genügt als Auslöser. Die Reproduktion verwendet einen kurzen Titel, um das Ende gezielt auszulösen. Der fehlerhafte Pfad liegt im anschließenden `sync` und hängt nicht von der realen Titellänge ab.
+
+**Empfohlene Korrektur** Die Auswahl eines unverändert weiterlaufenden Kanals aus dem tatsächlichen aktiven bzw. bereits gewählten Titel erhalten. Eine während Stumm/Dynamic Audio geänderte Auswahl muss weiterhin wartend angezeigt und nach Freigabe gespielt werden. Anzeige, Sperre und Weiterwahl sollen dieselbe zutreffende Auswahl lesen. Kein neuer Audiokern erforderlich.
+
+**Gezielte Abnahme** Automatisches Titelende und vorgezogenes Überblenden am Ende jeweils mit identischem `update`, danach Anzeige/Datei/Sperre abgleichen. `next` muss von diesem Titel weitergehen. Dazu R1 Stumm-Handwahl und R2/R3 als vorhandene Schutzfälle erhalten. Fachbezug UI-19/UI-I7 und ENT-391, zusätzliche Reviewerempfehlung.
+
+### 6.4 GPT-283-R7 – Veränderte eigene Pflichtdatei ohne Quelle kann bei Installation Erfolg melden (P3, Statusbeobachtung)
+
+**Vorbestehend auf `b88e9476` und `30186455`.** [Zielprüfung ohne Quelle](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/tools/media/install_media.mjs#L177), [Pflichtprobleme nach Installation](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/tools/media/install_media.mjs#L318), [separate Hashprüfung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/301864557f340e6f9664e99751de261c7650ebda/avereth-engine/tools/media/install_media.mjs#L344).
+
+**Eigene Dateisystemprobe** Ein synthetisches Bild mit vier Bytes wird installiert und sein Hash im Nachweis gespeichert. Danach fehlt die Quelldatei. Das unveränderte Ziel liefert richtig Erfolg. Wird das eigene Ziel anschließend mit vier anderen Bytes verändert, melden Vorschau und Installation weiterhin 0. `--check-only` liefert korrekt 1. Die veränderte Datei bleibt erhalten.
+
+**Ursache** Ohne Quelle bewertet `checkTarget` eine gewöhnliche Datei anhand ihrer Größe als `present`. `requiredProblems` übernimmt diesen Status. `check()` erkennt die Hashabweichung als `changedRequired`. `main` verwendet diese Information für die Installation nicht zur Exitcodebildung, obwohl es die Nachprüfung bereits ausführt. Eine gleich große unregistrierte Datei kann ohne Quelle nicht weiter verifiziert werden. Hier liegt jedoch ein eigener gespeicherter Hash als Beleg vor.
+
+**Einordnung** Die ursprünglichen R5-Fälle sind behoben. Dieser Zusatzfall betrifft die Vollständigkeitsmeldung nach einer früheren Installation mit späterer Änderung und fehlender Quelle. Es ist kein Verlust oder Überschreiben der Datei belegt. Die ausdrückliche Zielprüfung erkennt den Fall schon jetzt. Eine eigene weitere Patchrunde allein hierfür empfehle ich nicht. Bei einer ohnehin beauftragten Installerkorrektur die bereits vorhandenen Nachweis-/Prüfergebnisse auch für Vorschau und Installation berücksichtigen. Unveränderte Ziele ohne Quelle und optionale OGG bleiben zulässig. Fachbezug ENT-393/UI-19.
+
+### 6.5 Abschluss und verbleibende Schritte
+
+Die Restkorrektur behebt die ursprünglichen R1–R5-Fälle und K3. Ein neuer P2 R6 betrifft den normalen Bedienweg und sollte vor der manuellen A8-Abnahme gezielt korrigiert werden. Die P3-Statusbeobachtung R7 ist erhalten und kann bei einer ohnehin anstehenden Installerkorrektur mitbehandelt werden. Ein größerer Umbau und eine erneute vollständige Release-/Replayabnahme ergeben sich aus diesen Befunden nicht. Nach einer Korrektur genügen die gezielte Titel-/Bediengegenprobe und unmittelbar betroffene Schutztests gemäß 01. Die manuelle Medienprüfung und die endgültige persönliche Freigabe folgen gesondert.

@@ -1,0 +1,219 @@
+[
+ {
+  "serie": "serie4.json",
+  "label": "m1000",
+  "mb": 20.8,
+  "open_ms": 2037,
+  "speicherung_ms": [
+   3985,
+   3730
+  ],
+  "speicherung_median_ms": 3857.5,
+  "komponenten": {
+   "plain_roundtrip_equal": true,
+   "canonical_roundtrip_equal": true,
+   "messages": 1001,
+   "mode": "story",
+   "encounter": false,
+   "fold_ms": 31.3,
+   "structuredClone_ms": 134.5,
+   "recordSignature_ms": 195.7,
+   "json_ms": 109.8,
+   "heap_mb": 566,
+   "rendered_mes": 100
+  },
+  "zuege": [
+   {
+    "wall_ms": 19911,
+    "segmente": {
+     "klick_bis_P": 4226,
+     "P_bis_N": 4085,
+     "N_bis_X": 4021,
+     "X_bis_frei": 7579
+    },
+    "saves": 5,
+    "gets": 10,
+    "distinct": 4,
+    "inhaltsgleich": [
+     [
+      4,
+      5
+     ]
+    ],
+    "save_zeitpunkte_ms": [
+     3445,
+     7607,
+     11605,
+     16241,
+     19403
+    ],
+    "calls": [
+     [
+      "plan",
+      4226
+     ],
+     [
+      "narrator",
+      8311
+     ],
+     [
+      "extract",
+      12332
+     ]
+    ],
+    "world": [
+     {
+      "after_click_ms": 16585,
+      "validation_ms": 311,
+      "save_readback_ms": 4131,
+      "total_ms": 4442,
+      "status": "applied"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "serie": "serie4.json",
+  "label": "m5000_f121t",
+  "mb": 27.9,
+  "open_ms": 3009,
+  "speicherung_ms": [
+   6310,
+   5997
+  ],
+  "speicherung_median_ms": 6153.5,
+  "komponenten": {
+   "plain_roundtrip_equal": true,
+   "canonical_roundtrip_equal": true,
+   "messages": 5001,
+   "mode": "story",
+   "encounter": false,
+   "fold_ms": 184.7,
+   "structuredClone_ms": 329.2,
+   "recordSignature_ms": 407.2,
+   "json_ms": 183.3,
+   "heap_mb": 298,
+   "rendered_mes": 100
+  },
+  "zuege": [
+   {
+    "wall_ms": 34581,
+    "segmente": {
+     "klick_bis_P": 7007,
+     "P_bis_N": 7499,
+     "N_bis_X": 7095,
+     "X_bis_frei": 12980
+    },
+    "saves": 5,
+    "gets": 10,
+    "distinct": 4,
+    "inhaltsgleich": [
+     [
+      4,
+      5
+     ]
+    ],
+    "save_zeitpunkte_ms": [
+     5598,
+     13330,
+     19880,
+     28716,
+     33438
+    ],
+    "calls": [
+     [
+      "plan",
+      7007
+     ],
+     [
+      "narrator",
+      14506
+     ],
+     [
+      "extract",
+      21601
+     ]
+    ],
+    "world": [
+     {
+      "after_click_ms": 29350,
+      "validation_ms": 1242,
+      "save_readback_ms": 7228,
+      "total_ms": 8470,
+      "status": "applied"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "serie": "serie4.json",
+  "label": "m5000",
+  "mb": 105.4,
+  "open_ms": 5667,
+  "speicherung_ms": [
+   20510,
+   21410
+  ],
+  "speicherung_median_ms": 20960.0,
+  "komponenten": {
+   "plain_roundtrip_equal": true,
+   "canonical_roundtrip_equal": true,
+   "messages": 5001,
+   "mode": "story",
+   "encounter": false,
+   "fold_ms": 205.6,
+   "structuredClone_ms": 1009.1,
+   "recordSignature_ms": 1098.3,
+   "json_ms": 659.5,
+   "heap_mb": 2772,
+   "rendered_mes": 100
+  },
+  "zuege": [
+   {
+    "wall_ms": 112537,
+    "segmente": {
+     "klick_bis_P": 21397,
+     "P_bis_N": 24598,
+     "N_bis_X": 23314,
+     "X_bis_frei": 43228
+    },
+    "saves": 5,
+    "gets": 10,
+    "distinct": 5,
+    "inhaltsgleich": [],
+    "save_zeitpunkte_ms": [
+     18086,
+     42704,
+     65315,
+     87162,
+     109293
+    ],
+    "calls": [
+     [
+      "plan",
+      21397
+     ],
+     [
+      "narrator",
+      45995
+     ],
+     [
+      "extract",
+      69309
+     ]
+    ],
+    "world": [
+     {
+      "after_click_ms": 112507,
+      "validation_ms": 22426,
+      "save_readback_ms": 21761,
+      "total_ms": 44187,
+      "status": "applied"
+     }
+    ]
+   }
+  ]
+ }
+]

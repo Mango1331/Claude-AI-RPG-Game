@@ -1,0 +1,15 @@
+[hz 7.5s] m1000 open
+[hz 9.5s] m1000 opened 2037
+[hz 25.9s] m1000 saves+components [3985,3730] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":1001,"mode":"story","encounter":false,"fold_ms":31.3,"structuredClone_ms":134.5,"recordSignature_ms":195.7,"json_ms":109.8,"heap_mb":566,"rendered_mes":100}
+m1000 turn 1 19911 ms ["plan@4226","narrator@8311","extract@12332"]
+m1000 open 2037 saves 3985/3730 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":1001,"mode":"story","encounter":false,"fold_ms":31.3,"structuredClone_ms":134.5,"recordSignature_ms":195.7,"json_ms":109.8,"heap_mb":566,"rendered_mes":100}
+[hz 46.1s] m5000_f121t open
+[hz 49.1s] m5000_f121t opened 3009
+[hz 75.9s] m5000_f121t saves+components [6310,5997] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":5001,"mode":"story","encounter":false,"fold_ms":184.7,"structuredClone_ms":329.2,"recordSignature_ms":407.2,"json_ms":183.3,"heap_mb":298,"rendered_mes":100}
+m5000_f121t turn 1 34581 ms ["plan@7007","narrator@14506","extract@21601"]
+m5000_f121t open 3009 saves 6310/5997 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":5001,"mode":"story","encounter":false,"fold_ms":184.7,"structuredClone_ms":329.2,"recordSignature_ms":407.2,"json_ms":183.3,"heap_mb":298,"rendered_mes":100}
+[hz 111.3s] m5000 open
+[hz 117.0s] m5000 opened 5667
+[hz 197.8s] m5000 saves+components [20510,21410] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":5001,"mode":"story","encounter":false,"fold_ms":205.6,"structuredClone_ms":1009.1,"recordSignature_ms":1098.3,"json_ms":659.5,"heap_mb":2772,"rendered_mes":100}
+m5000 turn 1 112537 ms ["plan@21397","narrator@45995","extract@69309"]
+m5000 open 5667 saves 20510/21410 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":5001,"mode":"story","encounter":false,"fold_ms":205.6,"structuredClone_ms":1009.1,"recordSignature_ms":1098.3,"json_ms":659.5,"heap_mb":2772,"rendered_mes":100}

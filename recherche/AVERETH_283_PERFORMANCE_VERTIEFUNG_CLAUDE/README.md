@@ -21,19 +21,21 @@ Gehört zu [AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md](../AVERETH_283_PERFORM
 - `st_hostzeit/serie1.*`: User23, m300, m500, m1000, m2500; 3 Züge, 3 Einzel-Speicherungen; CPU-Profil eines m2500-Zugs (`turns[2].cpu`).
 - `st_hostzeit/serie2.*`: Wiederholung User23, m1000, m2500 sowie die Speicherform-Prototypen `_f121` und `_f121t`; 2 Züge; Inhaltshash jeder Speicherung, Schlüsselreihenfolge über den ST-Roundtrip (`plain_roundtrip_equal`).
 - `st_hostzeit/serie3_langsam.*` und `serie3_schnell.*`: mit fester Modellzeit (langsam: P 2 s, N 6 s, X 10 s; schnell: P 0,6 s, N 3 s, X 3,5 s).
+- `st_hostzeit/serie4.*`: ohne Generatorlast: m1000 (Gegenprobe), m5000, m5000 `_f121t`; 1 Zug, 2 Speicherungen.
 - `st_hostzeit/zusammenfassung_*.json`: Ausgabe von `hostzeit_auswertung.py`.
-- `speicherform_foldgleich.jsonl`: Zustandsgleichheit der Prototypen (m1000, m2500).
+- `kampagne_metrics_*.json`: Kennzahlen der synthetischen Kampagne (Generator) je Prüfpunkt.
+- `speicherform_foldgleich.jsonl`: Zustandsgleichheit der Prototypen (m1000, m2500, m5000).
 - `hostluecken_282.json`, `reparaturquote.json`, `user23_auswertung.json`.
 
 `<scratchpad>` in Rohdaten steht für das temporäre Arbeitsverzeichnis der Sitzung.
 
 ## Synthetische Zustände
 
-Erzeugt mit `kampagnen_regie.mjs` aus dem [Belegordner von Forschung F](../AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/) unverändert gegen die Engine auf `606540fb`: `--profile mixed --seed 101 --messages 300|5000 --checkpoints 500,1000,2500,5000`. Die Chats selbst (5–53 MB) sind nicht abgelegt; sie sind mit diesen Parametern reproduzierbar. Größen: 300 → 5,7 MB, 500 → 10,0 MB, 1.000 → 20,8 MB, 2.500 → 52,6 MB.
+Erzeugt mit `kampagnen_regie.mjs` aus dem [Belegordner von Forschung F](../AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/) unverändert gegen die Engine auf `606540fb`: `--profile mixed --seed 101 --messages 300|5000 --checkpoints 500,1000,2500,5000`. Die Chats selbst (5–53 MB) sind nicht abgelegt; sie sind mit diesen Parametern reproduzierbar. Größen: 300 → 5,7 MB, 500 → 10,0 MB, 1.000 → 20,8 MB, 2.500 → 52,6 MB, 5.000 → 105,4 MB (Erzeugung 59 min). Der 300er-Zustand stammt aus einem eigenen Lauf mit `--messages 300`.
 
 ## Umgebung und Grenzen
 
-Linux-Container, 4 Kerne, Chromium headless (Playwright), Node 22, ST 1.19.1 in eigener Sandbox mit Port 8123, Mock-Provider Port 5001. In den Reihen 1 und 2 lief der Kampagnengenerator auf einem Kern mit. Gemessen ist Hostzeit, kein Modell. Ein Spielerrechner unter Windows kann abweichen.
+Linux-Container, 4 Kerne, Chromium headless (Playwright), Node 22, ST 1.19.1 in eigener Sandbox mit Port 8123, Mock-Provider Port 5001. In den Reihen 1–3 lief der Kampagnengenerator auf einem Kern mit; Reihe 4 ohne Last bestätigt die Werte (m1000). Gemessen ist Hostzeit, kein Modell. Ein Spielerrechner unter Windows kann abweichen.
 
 ## Quellen
 

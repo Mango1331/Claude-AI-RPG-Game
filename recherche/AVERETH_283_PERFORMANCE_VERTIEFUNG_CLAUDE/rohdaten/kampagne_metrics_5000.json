@@ -1,0 +1,38 @@
+{
+ "messages": 5001,
+ "turns": 2515,
+ "wall_s": 3534.6,
+ "metrics": {
+  "rejected": {
+   "arrive:road_halt": 41,
+   "expected:arrival_evidence": 41,
+   "time:travel_time": 41,
+   "offer:offer": 12,
+   "arrive:no_go": 2,
+   "time:time_authority": 2
+  },
+  "scenes": {
+   "guild": 207,
+   "local": 150,
+   "trade": 241,
+   "talk": 384,
+   "remember": 150,
+   "meet": 272,
+   "rest": 153,
+   "travel": 309,
+   "fight": 233,
+   "hunt": 198,
+   "report": 160,
+   "buy": 12,
+   "party": 3,
+   "sell": 36
+  },
+  "outcomes": {
+   "panels": 44,
+   "context": 2441,
+   "not_executed": 30
+  },
+  "blocked": 0,
+  "deaths": 0
+ }
+}

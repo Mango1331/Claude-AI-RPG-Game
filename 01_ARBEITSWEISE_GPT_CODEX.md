@@ -1,6 +1,6 @@
 # Avereth Engine – dauerhafte Arbeitsweise und Freigaben
 
-[Kopierbare Startnachricht für neue GPT-Chats](README.md#einstieg-eines-neuen-gpt-chats) · [Meilensteinstand](03_AKTUELLER_PROJEKTSTAND.md) · [Verbindlicher Produktkanon](02_DESIGN_KANON.md) · [Branchstruktur](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md)
+[Kopierbare Startnachricht für neue GPT-Chats](README.md#einstieg-eines-neuen-gpt-chats) · [Meilensteinstand](03_AKTUELLER_PROJEKTSTAND.md) · [Verbindlicher Produktkanon](02_DESIGN_KANON.md) · [Branchstruktur](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md) · [Abnahmestrategie](#abnahmestrategie)
 
 ## Verantwortung und Entscheidung
 
@@ -24,7 +24,7 @@ Bei Reibung zuerst widersprüchliche Modellanweisungen, Ortsidentität und tats�
 1. **`main` nur für Dokumentation und Mess-/Testindizes.** Einträge bei Etappenabschluss bündeln; konkrete Runs dürfen ihren Originalordner bekommen, ohne dass `03`, `06` oder `recherche/README` jedes Mal geändert werden.
 2. **`experiment/211-scene-continuity`: feste Referenz vor den beiden folgenden Änderungen.** Nicht für neue Implementierungen bewegen.
 3. **`experiment/211-openrouter-helper-single-runner`: einziger fortlaufender Entwicklungs-/Testbranch.** Folgefixes, Runneränderungen und kleine Implementierungen **direkt hier committen und pushen**; nicht für jede Untersuchung einen neuen `experiment/*`-Branch anlegen. Vor jedem Versuch HEAD notieren, bei Bedarf einzelne Vergleichscommits/Tags markieren.
-4. **Historischer `.200`-Branch:** bis zur Entscheidung über einen verifizierten dauerhaften Archiv-Tag beibehalten. [Bereinigungsplan](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md). Für drei **Gesamtbranches** muss .200 nach Sicherung als Tag entfallen; bis dahin sind es vier einschließlich `main`.
+4. **Historische Branches:** Archivierung als Tag und Löschung sind beauftragt (Repository-Konsolidierung 02.12.2026). Betroffen sind `.200` und sechs weitere. Ziel sind genau die drei Branches oben. Ausführung nur mit `tools/maintenance/prune_remote_branches.mjs` (Dry Run, Tag-Sicherung und -Prüfung vor jeder Löschung); bis dahin bestehen sie unverändert. [Branchstrategie](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md)
 
 **Ausnahme:** Eine größere risikoreiche Alternative darf in einem separaten lokalen Worktree oder mit einem **temporären Commit-/Tag-Snapshot** geprüft werden. Einen zusätzlichen Remote-Branch nur mit ausdrücklichem Grund/Freigabe anlegen. Temporäre Versuche nicht als neue Produktversion ausgeben.
 
@@ -45,7 +45,7 @@ Ein Upload der Usertest-Dateien ist bereits der Auftrag zur Archivierung und una
 ## Modelle und Prüfaufwand (Arbeitsstandard nach .276)
 
 - Normaler größerer Claude-Auftrag: **Opus 5.5, Extra hoch, Ultracode aus, Schnellmodus aus**; kleine Korrekturen ggf. Hoch. Maximum nur bei konkreter schwieriger Aufgabe; Ultracode nur für ausdrücklich gewünschte Agenten-Großuntersuchungen. Fable 5.2 künftig nur für gezielte Analysen/Gegenreviews, Hoch oder Extra hoch, Ultracode aus. Modelleinstellungen bei jedem kopierbaren Auftrag separat nennen.
-- Abgeschlossene Teilpakete sichern; gezielte Rot-/Grün-Tests und betroffene Hostpfade. Vollständige reguläre Node-Suite am finalen Produktstand; kein erneuter Gesamtaudit pro Zwischencommit. Nach lokalem Hostfix sachlich betroffene Smokes erneut ausführen, zusätzliche umfassende Läufe nur mit Begründung. Bekannte Altfehler und Werkzeugabbrüche getrennt ausweisen.
+- Abgeschlossene Teilpakete sichern. Prüfumfang nach der [Abnahmestrategie](#abnahmestrategie); kein Gesamtaudit pro Zwischencommit. Bekannte Altfehler und Werkzeugabbrüche getrennt ausweisen.
 - Keine automatische mehrstufige Agenten-/Skeptiker-Kaskade oder pauschale Vollprüfung sämtlicher historischer Kampagnen. Bei laufenden Tests Prozessstatus, Exitcode und Fortschritt prüfen; Überwachungs-Timeout nicht mit Produktfehler verwechseln. Keine wiederholten vollständigen Läufe ohne Erkenntnisgewinn.
 - Forschung großzügig in Denktiefe, nicht in redundanten Langzeittests; getrennte Chats auf festem Checkout und ohne konkurrierende Produktwrites. Zwischenberichte rechtzeitig auf main sichern, vor Commit aktuellen HEAD einarbeiten. [Forschungsvorrat](07_ROADMAP_NACH_10B_ENTWURF.md).
 - Abschluss ausdrücklich als vollständig umgesetzt/geprüft, teilweise geprüft, bewusst zurückgestellt oder offen kennzeichnen. Produktcode gepusht allein bedeutet nicht abgeschlossene Abnahme. Denktiefe-/Token-/Zeitvergleiche nur mit tatsächlichen Messdaten.
@@ -53,10 +53,39 @@ Ein Upload der Usertest-Dateien ist bereits der Auftrag zur Archivierung und una
 ## Testfolge
 
 1. Bei einem Fehler originalen Spielertext, tatsächlich gesendete P/N/X-Requests, Antworten, HUD, Events und gefalteten **Save nach Reload** trennen. Fehlerklasse und allgemeine Ursache prüfen, keine Namens-Sonderfälle.
-2. Rot auf dem Ausgangscommit, Grün auf dem Kandidaten; wichtige Gegenbeispiele, reguläre Node-Abnahme, gezielte mechanische Replays bei Bedarf und bei Host-/Vertragsänderungen relevante isolierte ST-Smokes. Die Kompatibilitätsregel unten gilt; keine Pflicht zu allen historischen Replay-Korpora. Bestehende Fingerprints nur mit exakter sachlicher Begründung ändern.
-3. **SillyTavern-Tests niemals auf persönliche Daten richten.** `tools/st_live/run_c.mjs` löscht Testchats im verbundenen Profil. Ausschließlich markierte Sandbox: `cd avereth-engine`, `npm run smoke:st:check`, `npm run smoke:st:isolated`. Fehlt ein benötigter Browser/Provider, als **nicht ausgeführt**, nicht als PASS berichten.
+2. Rot auf dem Ausgangscommit, Grün auf dem Kandidaten; wichtige Gegenbeispiele; weiterer Umfang nach der [Abnahmestrategie](#abnahmestrategie). Die Kompatibilitätsregel unten gilt; keine Pflicht zu historischen Replay-Korpora. Replay-Abweichungen nur mit exakter sachlicher Begründung abnehmen.
+3. **SillyTavern-Tests niemals auf persönliche Daten richten.** `tools/st_live/run_c.mjs` löscht Testchats im verbundenen Profil. Ausschließlich markierte Sandbox: `cd avereth-engine`, `npm run smoke:st:check`, `npm run smoke:st:isolated` (Standardkampagne `campaign_current`) oder gezielt `node tools/st_live/isolated.mjs --mode <Modus>`. Fehlt ein benötigter Browser/Provider, als **nicht ausgeführt**, nicht als PASS berichten.
 4. Natürliche Modellläufe sind andere Evidenz als Mock-/Replaytests. Echte Anfragen, Reasoning, Kosten, Revisionsfälle und Abbrüche getrennt dokumentieren. Laufende Tests auf **festem Checkout** beenden, nicht still im Prozess den Branch wechseln.
 5. GPT-Gegenreview vor allgemeiner Übernahme. Nur neue belegte Ursachen weiterverfolgen – keine endlose Patch-/Review-Schleife.
+
+<a name="abnahmestrategie"></a>
+
+## Abnahmestrategie – verbindlich seit 02.12.2026
+
+Gilt für alle GPT-, Claude- und Codex-Aufträge, sofern ein Auftrag nichts anderes festlegt ([Konsolidierungsbericht](recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md)). Befehle im Ordner `avereth-engine`; alle Profile in [`docs/TESTS.md`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/experiment/211-openrouter-helper-single-runner/avereth-engine/docs/TESTS.md) am Entwicklungsbranch.
+
+| Änderung | Übliche Prüfung | Befehle |
+|---|---|---|
+| Dokumentation | Register, Links, Diff | `python3 -I ideenregister/register.py`; kein Node-/ST-Lauf |
+| Kleine kosmetische Änderung | gezielte UI-Tests | `npm run test:quick -- <Datei>` oder `npm run test:ui` |
+| Einzelner mechanischer Fehler | Rot/Grün und unmittelbar betroffene Schutzfälle | `npm run test:quick -- <neue Prüfdatei> <betroffene Dateien>` |
+| Größere mechanische Änderung | betroffene Core-Tests und erforderliche Integrationsprüfung | `npm run test:core`; bei Hostbezug gezielt `smoke:st:isolated` oder `--mode <Modus>` |
+| Modellvertragsänderung | Vertragsprüfungen und relevante moderne Replays | betroffene Tests, `npm run test:replay` |
+| Fold-/Save-/Hostarchitektur | Core, relevante Replays und gezielte Hostprüfung | `npm run test:core`, `npm run test:replay`, `npm run smoke:st:isolated` |
+| Großer zusammenhängender Produktpatch | **eine** aktuelle Release-Abnahme am Abschlussstand | `npm run test:release` und `npm run smoke:st:isolated` |
+| Beta-Meilenstein | Release-Abnahme und gesondert freigegebene natürliche Spielabnahme | wie oben; natürliche Abnahme nur nach ausdrücklicher Freigabe |
+
+- `npm test` prüft den aktuellen Produktbestand (core + ui + replay). Werkzeug- und Legacy-Tests (`test:tools`, `test:legacy`) laufen nur bei Änderungen an diesen Werkzeugen bzw. am V3-Hostpfad.
+- **Keine** vollständige Node-Suite nach jeder einzelnen Korrektur oder jedem Zwischencommit. **Keine** zusätzlichen Vollkampagnen, Replays oder Simulationen allein wegen eines neuen Builds. **Keine** umfangreichen Tests allein wegen einer Versionsnummern- oder Dokumentationsänderung. **Keine** erneute Gesamtabnahme, wenn nur ein Testwerkzeugfehler korrigiert wurde und ein gezielter Nachlauf genügt. Gemeinsame Tests innerhalb eines Auftrags nicht mehrfach ausführen.
+- **Replay:**
+  - Verglichen wird gegen die aktive Referenz (`tests/replay/reference/`, zurzeit Produkt .282).
+  - Zustandswirksame Abweichungen (`state:mechanical`, `state:narrative`) werden einzeln mit exaktem Fingerabdruck abgenommen. Protokoll- und Diagnoseabweichungen (`protocol`, `diagnostic`) dürfen mit einer begründeten Regel abgenommen werden.
+  - Am Abschlussstand eines Patches schreibt `--rebase` die nächste Referenz. Das geht nur, wenn nichts offen ist. Keine wachsende Abnahmekette.
+  - Die historische .126-Vollprüfung nur bei konkretem Bedarf.
+- **Hostintegration:** eine fortlaufend gepflegte Standardkampagne `campaign_current`; neue Hostfunktionen bekommen einen kurzen Haken darin oder einen gezielten Modus, keine weitere Vollkampagne. Die 22 historischen Modul-Smokes (`--mode both`) nur bei breiten Hoständerungen ausdrücklich.
+- **Testzahl ist kein Ziel:** keine Abschwächung von Assertions, kein pauschales Skippen, kein blindes Aktualisieren erwarteter Ergebnisse. Redundante Tests nur zusammenführen, wenn ihre Schutzfälle vollständig erhalten bleiben.
+- **Reviews:** unabhängige Reviews bleiben, risikoorientiert und ohne automatische mehrstufige Kaskade.
+- Keine GitHub Actions für Routineprüfungen.
 
 ## Spielstände vor der Beta – verbindlich seit 30.11.2026
 
@@ -64,7 +93,7 @@ Nutzerentscheidung, gültig bis zu einer gegenteiligen Entscheidung:
 
 - **Neue Kampagnen** müssen auf dem jeweils aktuellen Build zuverlässig starten und sich spielen, speichern, laden und fortsetzen lassen. Eventlog, Zustandsintegrität, Speichern und Neuladen, Edit, Swipe und Regenerate müssen innerhalb desselben Builds funktionieren.
 - **Ältere Spielstände:** Spielstände älterer Builds müssen von neueren Builds weder geladen noch fortgesetzt werden können; Spielstände neuerer Builds müssen auf älteren Builds nicht funktionieren. Keine Migrationspflicht.
-- **Abnahmen:** Umfassende historische Kampagnenvergleiche sind kein Bestandteil regulärer Abnahmen; die neue Architektur wird nicht allein für historische Spielstände angepasst. Geprüft wird stattdessen eine auf dem Build neu begonnene Kampagne mit Speichern, Neuladen, Fortsetzung und einer Revision.
+- **Abnahmen:** Umfassende historische Kampagnenvergleiche sind kein Bestandteil regulärer Abnahmen; die neue Architektur wird nicht allein für historische Spielstände angepasst. Geprüft wird stattdessen eine auf dem Build neu begonnene Kampagne mit Speichern, Neuladen, Fortsetzung und einer Revision: die fortlaufend gepflegte Standardkampagne `campaign_current` (isolierter ST-Smoke) und ihr Node-Gegenstück `tests/v4/campaign_current.test.js`.
 - **Erhalten bleiben** historische Originale, Testbelege und archivierte Produktstände. Einzelne historische Fälle dürfen weiter mechanische Probleme reproduzieren, ohne dass daraus eine Kompatibilitätspflicht entsteht.
 - **Tests:** Bestehende sinnvolle Mechanik-Regressionstests bleiben erhalten. Die Regel ist keine Erlaubnis, tatsächliche Produktfehler durch abgeschwächte Tests zu verdecken.
 - **Beta:** Eine spätere Beta-Veröffentlichung und deren Kompatibilitätsstrategie entscheidet der Nutzer gesondert.
@@ -84,6 +113,7 @@ Nutzerentscheidung, gültig bis zu einer gegenteiligen Entscheidung:
 | **`06_PATCH10B_MASTERPLAN_UND_REVIEWS.md`** | Etappenindex mit Verweisen; **keine** komplette Wiederholung von Fachberichten |
 | **`recherche/`** | Ausführliche Untersuchungen, Reviews und begründete technische Entscheidungen. Im Forschungsindex pro **Etappe** eine Sammelzeile |
 | **`testrun_10b/`** | Jeder Run erhält Originale, Manifest, nachvollziehbare Berichte; der Runindex gruppiert **Etappen**, nicht jede Testantwort |
+| **`archiv/`** | Historische Originale ohne aktuelle Funktion (Ursprungspakete v1.23/v1.24, frühe Chatexporte) mit Prüfsummen; Verweise auf entfernte Weiterleitungsdateien und die alte V3-Engine-Kopie |
 | **`testrun_10b/durchschnittsmessungen/`** | Vergleichbare Mittel-/Medianmessungen; ältere Architektur getrennt im Archiv |
 
 **Änderungstakt:** Kleine Commits, gezielte Regressionsläufe, neue Einzelruns oder Tokenmessungen erfordern **keine** routinemäßige Änderung an `03`, `06`, `05` oder dem Forschungsindex. Runordner und Reviews werden trotzdem unmittelbar archiviert; bei ausdrücklicher Übergabe oder gebündelter Pflege darf der aktuelle Snapshot den offenen Reviewstatus nennen. Ein einziger gebündelter Dokumentationscommit nach der Etappe genügt. Alte Inhalte **nicht duplizieren**, sondern auf unveränderliche Originalberichte oder historische Git-Commits verlinken. Historische Fachpläne und ältere Runs in Archivregistern führen. Physische Originalpfade nur ändern, wenn Links, Elternpräfixe, Replays, Prüfsummen und Reproduktion erhalten bleiben. Testquellen mit festen Verbraucherpfaden in-place archivieren. Dokumentationspflege erfordert keinen fingierten Node-/ST-Test; Links, Diff und HEAD genügen. Vor Kürzungen und Archivierungen gilt der Registerabgleich (unten); unbekannten Status nicht erraten.

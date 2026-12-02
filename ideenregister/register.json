@@ -13143,9 +13143,9 @@
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer",
-    "hinweis": "seit 30.11. ohne Pflicht zu historischen Kampagnen (ENT-54)"
+    "hinweis": "seit 30.11. ohne Pflicht zu historischen Kampagnen (ENT-54); seit 02.12. Abnahmestrategie mit Testprofilen, rollierender Replay-Referenz und Standardkampagne (ENT-394–398)"
    },
-   "besitzstand": "Replaykorpora, isolierte ST-Smokes, natürliche Serien",
+   "besitzstand": "Replaykorpora, isolierte ST-Smokes, natürliche Serien; Testprofile (tools/test_profile.mjs), aktive Replay-Referenz tests/replay/reference (Produkt .282), Standardkampagne campaign_current",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -13153,7 +13153,13 @@
    "spielerwunsch": "",
    "forschung": "–",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-394",
+    "ENT-395",
+    "ENT-396",
+    "ENT-397",
+    "ENT-398"
+   ],
    "klassifikation": "",
    "kennungen": [
     "141.QS.01",
@@ -13176,6 +13182,10 @@
     [
      "Bericht D §3 (PROZ-02)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess"
+    ],
+    [
+     "Konsolidierungsbericht",
+     "recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md"
     ]
    ],
    "quellen_d": "141#131–141, F275 §9",
@@ -24894,6 +24904,136 @@
     [
      "Ursprünglicher Fachplan und Entscheidungsvorlage",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#12-offene-nutzerentscheidungen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-394",
+   "titel": "Abnahmestrategie nach Änderungsart mit Testprofilen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert)",
+   "gueltig": "gilt",
+   "grund": "Prüfumfang richtet sich nach der Art der Änderung (Dokumentation: Register/Links/Diff; kosmetisch: gezielte UI-Tests; einzelner Fehler: Rot/Grün und betroffene Schutzfälle; größere Mechanik: Core und nötige Integration; Modellvertrag: Vertragsprüfungen und moderne Replays; Fold/Save/Host: Core, Replays, gezielter Host; großer Patch: eine Release-Abnahme am Abschlussstand; Beta: Release plus gesondert freigegebene natürliche Abnahme). Keine Vollsuite nach jeder Korrektur, keine zusätzlichen Vollkampagnen/Replays/Simulationen allein wegen eines neuen Builds, keine umfangreichen Tests nur wegen Versions- oder Dokumentationsänderung. Umgesetzt als Profile quick/current/core/ui/replay/host/release/tools/legacy/all (tools/test_profile.mjs); npm test = aktueller Produktbestand. Reviews risikoorientiert ohne automatische Kaskade. Die Spielstandregel ENT-54 bleibt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "02.12.2026 (Repository-Konsolidierung)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROZ-02",
+    "ENT-54",
+    "ENT-340"
+   ],
+   "belege": [
+    [
+     "Arbeitsweise, Abnahmestrategie",
+     "01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie"
+    ],
+    [
+     "Konsolidierungsbericht",
+     "recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-395",
+   "titel": "Rollierende aktive Replay-Referenz statt wachsender Abnahmekette",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert)",
+   "gueltig": "gilt",
+   "grund": "Replays vergleichen gegen eine aktive Referenz (zuerst Produkt .282, 920d1d7b), geschrieben nur aus einem vollständig abgenommenen Stand (--rebase verweigert bei offenen Einträgen). Offene Abweichungen werden am echten Vorzustand eingeordnet (state:mechanical, state:narrative, diagnostic, protocol, structure); zustandswirksame einzeln mit exaktem Fingerabdruck, Protokoll- und Diagnoseabweichungen per begründeter Regel. Die .126-Baseline mit 52 Abnahmelisten und die Modern-Prüfkette bleiben am Commit 920d1d7b für konkreten Bedarf. 293 Modern-Fälle sind als Beobachtungsstand gekennzeichnet, nicht abgenommen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "02.12.2026 (Repository-Konsolidierung)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROZ-02",
+    "ENT-394"
+   ],
+   "belege": [
+    [
+     "Konsolidierungsbericht",
+     "recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md"
+    ],
+    [
+     "Referenz und Ablauf",
+     "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/375a9c03530f62fe013950ba4bcfdc968c41169d/avereth-engine/tests/replay/reference/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-396",
+   "titel": "Eine fortlaufend gepflegte Standardkampagne statt neuer Vollkampagne je Build",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert)",
+   "gueltig": "gilt",
+   "grund": "Der isolierte SillyTavern-Smoke spielt standardmäßig campaign_current (Kampagnenstart, Charakter, Spielzüge, Buchungen, Speichern, Neuladen, Fortsetzung, Edit, Swipe, Regenerate, HUD/Host); Node-Gegenstück tests/v4/campaign_current.test.js. Neue Hostfunktionen erhalten einen kurzen Haken oder einen gezielten Modus. Die 22 historischen Modul-Smokes (standard/failsoft) und die Vollkampagnen 276–278 nur auf ausdrückliche Anforderung. Sandboxschutz unverändert, nie persönliche Daten.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "02.12.2026 (Repository-Konsolidierung)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROZ-02",
+    "ENT-54",
+    "ENT-394"
+   ],
+   "belege": [
+    [
+     "Konsolidierungsbericht",
+     "recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md"
+    ],
+    [
+     "Arbeitsweise, Abnahmestrategie",
+     "01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-397",
+   "titel": "Genau drei dauerhafte Branches; Archiv-Tag vor jeder Branchlöschung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert)",
+   "gueltig": "gilt",
+   "grund": "Dauerhaft main, experiment/211-openrouter-helper-single-runner und experiment/211-scene-continuity. Historische Branches werden nach verifiziertem Archiv-Tag archive/heads/<branch> gelöscht, .200 zusätzlich als archive/product-200-frozen; bestehende Tags nie überschreiben, veränderte Branchspitzen nicht löschen, keine Force-Pushes oder Historienumschreibung, keine dauerhaften neuen Entwicklungsbranches. Stand 02.12.2026: vorbereitet (tools/maintenance/prune_remote_branches.mjs, Dry Run), Ausführung lokal ausstehend, weil die Cloud-Sitzung keine Tags anlegen durfte.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "02.12.2026 (Repository-Konsolidierung)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-394"
+   ],
+   "belege": [
+    [
+     "Konsolidierungsbericht",
+     "recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md"
+    ],
+    [
+     "Branchstrategie",
+     "05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-398",
+   "titel": "Keine GitHub Actions für Routineprüfungen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert)",
+   "gueltig": "gilt",
+   "grund": "Routineprüfungen laufen lokal oder in der Arbeitsumgebung mit den Testprofilen; keine CI-Kapazität für regelmäßige Läufe verbrauchen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "02.12.2026 (Repository-Konsolidierung)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-394"
+   ],
+   "belege": [
+    [
+     "Konsolidierungsbericht",
+     "recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md"
+    ],
+    [
+     "Arbeitsweise, Abnahmestrategie",
+     "01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie"
     ]
    ]
   }

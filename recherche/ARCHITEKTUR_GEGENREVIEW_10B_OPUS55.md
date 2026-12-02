@@ -4,7 +4,7 @@
 
 **Prüfstand:** Produktbranch `claude/c-planner-prototype-2026-10-02-gpt-c666`, Remote-HEAD [`59f868e`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/59f868eaf3c4ed7942ddc42ba3d180fab44a72cd) (Build `4.3.0-c.6.6.179`). Am 12.11. erneut abgefragt: seit dem Audit unverändert. `main` vor diesem Dokument: `99acf87`. Zeilenangaben beziehen sich auf `59f868e` in `avereth-engine/`.
 
-**Gegenstand:** [Fable-Audit §1–§12, V4-Nachtrag §13 und GPT-Gegenreview §14](ARCHITEKTUR_AUDIT_10B_FABLE.md), gelesen gegen [01](../01_ARBEITSWEISE_CHATGPT_CLAUDE.md), [02](../02_DESIGN_KANON.md), [03](../03_AKTUELLER_PROJEKTSTAND.md) und das [Architekturaudit `.126`](../patch_plans_10b/PATCH_ARCHITEKTUR_126_KONSOLIDIERT.md).
+**Gegenstand:** [Fable-Audit §1–§12, V4-Nachtrag §13 und GPT-Gegenreview §14](ARCHITEKTUR_AUDIT_10B_FABLE.md), gelesen gegen [01](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/510846a3d3185cd85e510e4f3d0c4f024c6f360e/01_ARBEITSWEISE_CHATGPT_CLAUDE.md), [02](../02_DESIGN_KANON.md), [03](../03_AKTUELLER_PROJEKTSTAND.md) und das [Architekturaudit `.126`](../patch_plans_10b/PATCH_ARCHITEKTUR_126_KONSOLIDIERT.md).
 
 **Nachweisgrade:**
 
@@ -725,7 +725,7 @@ Paket A darf vor N1 laufen, wenn der Lauf ohnehin erst später möglich ist. Es 
 
 **12.11.2026 · eigenständiger Gegenreview; nur Dokumentation, keine Implementierung und keine Kanonentscheidung.**
 
-**Prüfstand:** Opus-Dokument `7ac6a370be5fa7dd27ea331328fab53421214282` auf `main`; Produktbranch `claude/c-planner-prototype-2026-10-02-gpt-c666` auf `59f868eaf3c4ed7942ddc42ba3d180fab44a72cd` (`.179`). Dieser Abschnitt ergänzt **die unveränderten Opus-§§0–11** und bezieht sich auf Fables §§1–13 sowie GPTs vorausgegangenen §14 in [dem Fable-Audit](ARCHITEKTUR_AUDIT_10B_FABLE.md), [Kanon 02](../02_DESIGN_KANON.md) und [Arbeitsweise 01](../01_ARBEITSWEISE_CHATGPT_CLAUDE.md).
+**Prüfstand:** Opus-Dokument `7ac6a370be5fa7dd27ea331328fab53421214282` auf `main`; Produktbranch `claude/c-planner-prototype-2026-10-02-gpt-c666` auf `59f868eaf3c4ed7942ddc42ba3d180fab44a72cd` (`.179`). Dieser Abschnitt ergänzt **die unveränderten Opus-§§0–11** und bezieht sich auf Fables §§1–13 sowie GPTs vorausgegangenen §14 in [dem Fable-Audit](ARCHITEKTUR_AUDIT_10B_FABLE.md), [Kanon 02](../02_DESIGN_KANON.md) und [Arbeitsweise 01](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/510846a3d3185cd85e510e4f3d0c4f024c6f360e/01_ARBEITSWEISE_CHATGPT_CLAUDE.md).
 
 **Unabhängig am Produktcode kontrolliert:** `src/v4/pulse.js` (`pulseBegin`/`dynamicReason`/`pulseFinish`), `commands.js` (GO, `afterTravel`, Zimmer-/Handels-/Zielkaufpfade), `world.js` (`sceneIssues`-Anwendung, `scene_context`, `fact`/`thread`/`person.named`/`quest.detail`, `envelopeAllows`), `extract.js` (`localSceneDelta`/`sceneIssues`), `firewall.js` (`no_go`), `dungeon.js` (`complexOf`), `finance_evidence.js`/`interpret.js`/`planner.js`/`trade.js`/`runtime.js` (Belege, Reparaturen, Ausgabebudget). **Nicht unabhängig neu ausgeführt:** Opus' Python-Zählung der Originalarchive, Node-/Replay-/ST-Tests oder Modellläufe. Seine historischen Quoten werden hier als **von Opus gezählte Daten** und nicht als eigene GPT-Zählung bezeichnet.
 

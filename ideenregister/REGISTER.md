@@ -2432,12 +2432,13 @@
 
 ### PROZ-02 · QS-Praxis (Golden-/Replaytests, Regressionen, Livetests)
 
-- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (seit 30.11. ohne Pflicht zu historischen Kampagnen (ENT-54)) · **Forschung:** –
-- **Besitzstand:** Replaykorpora, isolierte ST-Smokes, natürliche Serien
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (seit 30.11. ohne Pflicht zu historischen Kampagnen (ENT-54); seit 02.12. Abnahmestrategie mit Testprofilen, rollierender Replay-Referenz und Standardkampagne (ENT-394–398)) · **Forschung:** –
+- **Besitzstand:** Replaykorpora, isolierte ST-Smokes, natürliche Serien; Testprofile (tools/test_profile.mjs), aktive Replay-Referenz tests/replay/reference (Produkt .282), Standardkampagne campaign_current
 - **Quellenhinweise aus Bericht D:** 141#131–141, F275 §9
 - **Aliase:** `INV:H-Q01`, `REG:PROZ-02`
 - **Historische Kennungen:** `141.QS.01`, `141.QS.02`, `141.QS.03`, `141.QS.04`, `141.QS.08`, `141.QS.10`, `141.QS.11`
-- **Belege:** [Arbeitsweise Testfolge](../01_ARBEITSWEISE_GPT_CODEX.md#testfolge) · [Bericht D §3 (PROZ-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+- **Siehe:** [ENT-394](#ent-394), [ENT-395](#ent-395), [ENT-396](#ent-396), [ENT-397](#ent-397), [ENT-398](#ent-398)
+- **Belege:** [Arbeitsweise Testfolge](../01_ARBEITSWEISE_GPT_CODEX.md#testfolge) · [Bericht D §3 (PROZ-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Konsolidierungsbericht](../recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md)
 
 <a name="proz-03"></a>
 
@@ -6060,3 +6061,48 @@
 - **Inhalt/Grund:** GPT-IMM-05: Installer kopiert lokale Medien außerhalb des ersetzten Engine-Ordners und führt einen lokalen Installationsnachweis mit tatsächlichem Zielpfad und SHA256 der von ihm angelegten bzw. ausdrücklich ersetzten Dateien, einschließlich OGG-Kopien. Bereits vorhandene identische Dateien werden nicht als eigene Installation vereinnahmt. Bei Konflikten standardmäßig nicht überschreiben; ausdrücklicher Ersatz nur mit Schutz der vorherigen Datei. Entfernen nur nach Vorschau/Bestätigung bei nachweislich eigener unveränderter Datei im richtigen Benutzerordner. Bei geänderten Dateien, fehlendem Nachweis oder unklarem Pfad nichts löschen. Kein Medienupload, keine persönlichen Berichte in Git. Bestätigte Planungsrichtung für IMM nach .282; keine Produktimplementierung, technische Abnahme oder Spiel-/Budgetfreigabe durch diesen Dokumentationsstand.
 - **Siehe:** [UI-19](#ui-19), [UI-I7](#ui-i7)
 - **Belege:** [Bestätigte Nutzerentscheidung GPT-IMM-05](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm) · [Ursprünglicher Fachplan und Entscheidungsvorlage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#12-offene-nutzerentscheidungen)
+
+<a name="ent-394"></a>
+
+### ENT-394 · Abnahmestrategie nach Änderungsart mit Testprofilen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (Repository-Konsolidierung)
+- **Inhalt/Grund:** Prüfumfang richtet sich nach der Art der Änderung (Dokumentation: Register/Links/Diff; kosmetisch: gezielte UI-Tests; einzelner Fehler: Rot/Grün und betroffene Schutzfälle; größere Mechanik: Core und nötige Integration; Modellvertrag: Vertragsprüfungen und moderne Replays; Fold/Save/Host: Core, Replays, gezielter Host; großer Patch: eine Release-Abnahme am Abschlussstand; Beta: Release plus gesondert freigegebene natürliche Abnahme). Keine Vollsuite nach jeder Korrektur, keine zusätzlichen Vollkampagnen/Replays/Simulationen allein wegen eines neuen Builds, keine umfangreichen Tests nur wegen Versions- oder Dokumentationsänderung. Umgesetzt als Profile quick/current/core/ui/replay/host/release/tools/legacy/all (tools/test_profile.mjs); npm test = aktueller Produktbestand. Reviews risikoorientiert ohne automatische Kaskade. Die Spielstandregel ENT-54 bleibt.
+- **Siehe:** [PROZ-02](#proz-02), [ENT-54](#ent-54), [ENT-340](#ent-340)
+- **Belege:** [Arbeitsweise, Abnahmestrategie](../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie) · [Konsolidierungsbericht](../recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md)
+
+<a name="ent-395"></a>
+
+### ENT-395 · Rollierende aktive Replay-Referenz statt wachsender Abnahmekette
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (Repository-Konsolidierung)
+- **Inhalt/Grund:** Replays vergleichen gegen eine aktive Referenz (zuerst Produkt .282, 920d1d7b), geschrieben nur aus einem vollständig abgenommenen Stand (--rebase verweigert bei offenen Einträgen). Offene Abweichungen werden am echten Vorzustand eingeordnet (state:mechanical, state:narrative, diagnostic, protocol, structure); zustandswirksame einzeln mit exaktem Fingerabdruck, Protokoll- und Diagnoseabweichungen per begründeter Regel. Die .126-Baseline mit 52 Abnahmelisten und die Modern-Prüfkette bleiben am Commit 920d1d7b für konkreten Bedarf. 293 Modern-Fälle sind als Beobachtungsstand gekennzeichnet, nicht abgenommen.
+- **Siehe:** [PROZ-02](#proz-02), [ENT-394](#ent-394)
+- **Belege:** [Konsolidierungsbericht](../recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md) · [Referenz und Ablauf](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/375a9c03530f62fe013950ba4bcfdc968c41169d/avereth-engine/tests/replay/reference/README.md)
+
+<a name="ent-396"></a>
+
+### ENT-396 · Eine fortlaufend gepflegte Standardkampagne statt neuer Vollkampagne je Build
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (Repository-Konsolidierung)
+- **Inhalt/Grund:** Der isolierte SillyTavern-Smoke spielt standardmäßig campaign_current (Kampagnenstart, Charakter, Spielzüge, Buchungen, Speichern, Neuladen, Fortsetzung, Edit, Swipe, Regenerate, HUD/Host); Node-Gegenstück tests/v4/campaign_current.test.js. Neue Hostfunktionen erhalten einen kurzen Haken oder einen gezielten Modus. Die 22 historischen Modul-Smokes (standard/failsoft) und die Vollkampagnen 276–278 nur auf ausdrückliche Anforderung. Sandboxschutz unverändert, nie persönliche Daten.
+- **Siehe:** [PROZ-02](#proz-02), [ENT-54](#ent-54), [ENT-394](#ent-394)
+- **Belege:** [Konsolidierungsbericht](../recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md) · [Arbeitsweise, Abnahmestrategie](../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie)
+
+<a name="ent-397"></a>
+
+### ENT-397 · Genau drei dauerhafte Branches; Archiv-Tag vor jeder Branchlöschung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (Repository-Konsolidierung)
+- **Inhalt/Grund:** Dauerhaft main, experiment/211-openrouter-helper-single-runner und experiment/211-scene-continuity. Historische Branches werden nach verifiziertem Archiv-Tag archive/heads/<branch> gelöscht, .200 zusätzlich als archive/product-200-frozen; bestehende Tags nie überschreiben, veränderte Branchspitzen nicht löschen, keine Force-Pushes oder Historienumschreibung, keine dauerhaften neuen Entwicklungsbranches. Stand 02.12.2026: vorbereitet (tools/maintenance/prune_remote_branches.mjs, Dry Run), Ausführung lokal ausstehend, weil die Cloud-Sitzung keine Tags anlegen durfte.
+- **Siehe:** [ENT-394](#ent-394)
+- **Belege:** [Konsolidierungsbericht](../recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md) · [Branchstrategie](../05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md)
+
+<a name="ent-398"></a>
+
+### ENT-398 · Keine GitHub Actions für Routineprüfungen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (Repository-Konsolidierung)
+- **Inhalt/Grund:** Routineprüfungen laufen lokal oder in der Arbeitsumgebung mit den Testprofilen; keine CI-Kapazität für regelmäßige Läufe verbrauchen.
+- **Siehe:** [ENT-394](#ent-394)
+- **Belege:** [Konsolidierungsbericht](../recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md) · [Arbeitsweise, Abnahmestrategie](../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie)

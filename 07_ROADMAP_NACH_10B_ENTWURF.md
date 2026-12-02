@@ -9,13 +9,13 @@ Den nächsten Schritt nennt ausschließlich der [Projektstand](03_AKTUELLER_PROJ
 | B/A/S | Gesonderte qualitative Entwicklungsbedingungen, Seltenheit und besondere wirtschaftliche Sprünge A/S. |
 | Neue Abenteuerfamilien | Jagd/Dungeon bleiben aktiver Besitzstand; Aufklärung, Schutz, Rettung, Beschaffung sowie Wiederaufnahme Lieferung/Eskorte nur nach Fachentscheidung. Register: QUEST-01–04, QUEST-09. |
 | Weltleben, NPC und Party | Natürliche Befunde zu Kontinuität, Ereignissen, Begleitern und Verhandlungen. [Historische Fachpläne](patch_plans_10b/README.md). Register: WELT-*, NPC-*, PARTY-*. |
-| UI und Skalierung | E0–E10 auf .276 umgesetzt/konsolidiert. User21 vor neuen UI-Paketen; E11 optional, [UI-Ideen](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) bleiben erhalten. Kontext-/Speicherumbau erst bei belegtem Nutzen. Register: UI-*, UI-I1–I8. |
+| UI und Skalierung | E0–E10 auf .276 umgesetzt/konsolidiert; neue UI-Pakete nur nach natürlichen Spielbefunden; E11 optional; audiovisuelle Atmosphäre als bestätigter [Fachplan IMM](recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md) (ENT-385–393), [UI-Ideen](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) bleiben erhalten. Kontext-/Speicherumbau erst bei belegtem Nutzen. Register: UI-*, UI-I1–I8. |
 
 ## Forschungsvorrat A–G (30.11.2026)
 
 Ergänzt um H nach dem .276-Diffreview; A–H bilden einen Ideen- und Forschungsvorrat, keine Produktaufträge. Die Überschrift bleibt als stabiler Archivanker erhalten.
 
-**Ideen für gesondert zu beauftragende Forschung, keine Implementierungsfreigabe und keine aktive Aufgabenliste.** Nutzerwunsch: Die zusätzliche Claude-Ultra-Kapazität bis Dienstag, 01.12.2026, 12:00 Uhr (Europe/Berlin), großzügig für ergebnisoffene Experimente und wiederverwendbare Vorarbeit nutzen. Danach nach Nutzen und Kontingent priorisieren. Auch negative Ergebnisse sind wertvoll.
+**Ideen für gesondert zu beauftragende Forschung, keine Implementierungsfreigabe und keine aktive Aufgabenliste.** Priorisierung nach Nutzen und verfügbarem Kontingent; auch negative Ergebnisse sind wertvoll.
 
 | ID | Forschungsgebiet | Untersuchungsrahmen |
 |---|---|---|
@@ -32,9 +32,9 @@ Ergänzt um H nach dem .276-Diffreview; A–H bilden einen Ideen- und Forschungs
 
 **Erwartete Ergebnisse je beauftragtem Thema:** Code- und Originaldatenanalyse, bestehende Fachquellen statt Wiederholung alter Forschung, Alternativen mit Vor-/Nachteilen, bei Nutzen isolierte Offline-Prototypen und Messungen, offene Designentscheidungen, später nutzbarer Fach-/Implementierungsplan mit Abnahmematrix. Berichte und reproduzierbare Belege unter `recherche/` ablegen und im [Forschungsindex](recherche/README.md) verlinken; Status als Forschung, nicht als beschlossener Kanon.
 
-**Arbeitsgrenzen:** Festen Produktstand .276 (`d2a4ba580d5c4f5113994746bf5f48b801e61443`, Test-HEAD `572fc29714f4f3437ef6abf87d7eed1e41efb639`) verwenden; vor jedem Auftrag tatsächlichen Remote-HEAD dokumentieren. Lokale isolierte Prototypen nur, wenn sie einen Erkenntnisgewinn liefern. Keine konkurrierenden Produktänderungen, neuen Remote-Branches, Force-Pushes, Migrationen oder kostenpflichtigen Provideranfragen ohne gesonderten Auftrag. Keine Wiederholung der großen .275-Audits, 157 Kampagnen oder 430 Soll-Ist-Zeilen. Historische Originale nur gezielt als Evidenz. Dokumentation je Auftrag in eigenem Bericht/Belegordner; vor main-Push zwischenzeitliche fremde Commits integrieren.
+**Arbeitsgrenzen:** Den im [Projektstand](03_AKTUELLER_PROJEKTSTAND.md) genannten Produktstand verwenden (die Forschungen A–H liefen auf .276 `d2a4ba58`); vor jedem Auftrag tatsächlichen Remote-HEAD dokumentieren. Lokale isolierte Prototypen nur, wenn sie einen Erkenntnisgewinn liefern. Keine konkurrierenden Produktänderungen, neuen Remote-Branches, Force-Pushes, Migrationen oder kostenpflichtigen Provideranfragen ohne gesonderten Auftrag. Keine Wiederholung der großen .275-Audits, 157 Kampagnen oder 430 Soll-Ist-Zeilen. Historische Originale nur gezielt als Evidenz. Dokumentation je Auftrag in eigenem Bericht/Belegordner; vor main-Push zwischenzeitliche fremde Commits integrieren.
 
-**Modell-/Kontingentstrategie:** siehe [01](01_ARBEITSWEISE_GPT_CODEX.md#modelle-und-prüfaufwand-arbeitsstandard-nach-276). Opus 5.5 Extra hoch, Ultracode aus, Schnellmodus aus; Fable für gezielte Analysen Hoch/Extra hoch ohne Ultracode, sobald verfügbar. Bis zum vom Nutzer genannten Reset 01.12.2026, 12 Uhr (Europe/Berlin) verfügbare Claude-Kapazität sinnvoll nutzen; tatsächliches Restkontingent prüft der Nutzer. Keine künstliche Tokenverbrennung oder redundanten Agentenkaskaden. Umfangreiche Forschung in eigenständige abschließbare Berichte teilen; Zwischenbefunde rechtzeitig sichern.
+**Modell-/Kontingentstrategie:** siehe [01](01_ARBEITSWEISE_GPT_CODEX.md#modelle-und-prüfaufwand-arbeitsstandard-nach-276). Opus 5.5 Extra hoch, Ultracode aus, Schnellmodus aus; Fable für gezielte Analysen Hoch/Extra hoch ohne Ultracode, sobald verfügbar. Tatsächliches Kontingent prüft der Nutzer. Prüfumfang nach der [Abnahmestrategie](01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie). Keine künstliche Tokenverbrennung oder redundanten Agentenkaskaden. Umfangreiche Forschung in eigenständige abschließbare Berichte teilen; Zwischenbefunde rechtzeitig sichern.
 
 ### Startpakete für getrennte Forschungsaufträge
 

@@ -977,7 +977,7 @@ Ohne Skript die drei Ordner per Explorer kopieren: `backgrounds\*` nach `data\<u
 | **M3** | `audio_select.js`; T5, T6 | Audiolage prüfbar, noch ohne Ton | S |
 | **M4** | `audio_engine.js`, Verdrahtung in `index.js`, Dynamic-Audio-Erkennung, Einstellungsabschnitt; GPT-IMM-03/04 und T7 | Ton | M |
 | **M5** | Leiste, CSS, Hub-Einhängepunkt; T9 | Bedienung | M |
-| **M6** | Node-Suite, Host-Smoke, manuelle Abnahme (§11.3), Patchnote | Abnahmebericht | S |
+| **M6** | Abschlussprüfung nach §11.0 (`npm test`, `npm run test:ui`, `npm run test:replay`, Modus `atmosphere`), manuelle Abnahme (§11.3), Patchnote | Abnahmebericht | S |
 
 **Reihenfolge und Sicherung.** Erst nach Abschluss von .282. Jede Etappe wird einzeln committet und gepusht (Arbeitsweise). M1–M3 ändern das Spielerlebnis höchstens im Bild (M2), nicht im Ton.
 
@@ -998,6 +998,20 @@ Ohne Skript die drei Ordner per Explorer kopieren: `backgrounds\*` nach `data\<u
 
 ## 11. Abnahmekriterien
 
+### 11.0 Abnahmeumfang nach der Teststrategie vom 02.12.2026
+
+Nachgetragen mit der [Repository-Konsolidierung](AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md) ([Arbeitsweise, Abnahmestrategie](../01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie)). Fachinhalt, Schutzfälle T1–T11, Host-Prüfungen, manuelle Prüfungen A1–A8 und die Entscheidungen ENT-385–393 bleiben unverändert. Geändert ist nur der technische Prüfumfang. IMM ist eine kosmetische Medienerweiterung ohne mechanische und promptseitige Wirkung. Deshalb genügen:
+
+1. **gezielte Medien- und UI-Tests:** die neuen Prüfdateien T1–T11 mit Rot/Grün (`npm run test:quick -- <IMM-Dateien>`), dazu einmal `npm run test:ui` am Abschlussstand;
+2. **Prüfung der Assetzuordnung:** Katalog, Manifest und Fallbacks (T5, T10, T11) gegen die tatsächlichen Dateinamen;
+3. **gezielter isolierter Medien-/Browser-Smoke:** ein eigener Modus `atmosphere` (`node tools/st_live/isolated.mjs --mode atmosphere`, §11.2), nicht die Standardkampagne und nicht die historischen Modul-Smokes;
+4. **Nachweis der mechanischen und promptseitigen Unverändertheit:**
+   - T8 (keine Imports aus Kontext, Planner, Extractor);
+   - `npm run test:replay`: Batch-Korpus 0 Abweichungen, Modern-Korpus 0 offene Fälle einschließlich unveränderter Prompt-Fingerabdrücke aller Rollen;
+   - `npm test` einmal am Abschlussstand.
+
+**Nicht erforderlich:** eine vollständige historische mechanische Kampagne, eine neue Vollkampagne, `test:release` mit allen Profilen oder die 22 historischen Modul-Smokes allein wegen dieser Erweiterung. Zeigt der Replay-Nachweis eine Abweichung, ist das ein Befund gegen die Abgrenzung von §1.3 und kein Anlass für eine neue Abnahmeliste.
+
 ### 11.1 Automatisiert (Node, ohne Browser)
 
 | # | Test | Prüft |
@@ -1015,9 +1029,9 @@ Ohne Skript die drei Ordner per Explorer kopieren: `backgrounds\*` nach `data\<u
 
 | T11 | Lokaler Installationsschutz | isolierte Testordner: Vorschau ohne Kopie/Löschung, 123 Manifestdateien prüfbar, vorhandene identische Datei nicht vereinnahmen, abweichende Datei ohne ausdrücklichen Ersatz erhalten, erzeugte OGG und tatsächlich installierte Dateien im Nachweis; unveränderte eigene Datei nach Bestätigung entfernbar, geänderte/vorhandene fremde Datei oder fehlender Nachweis bleibt; falscher Benutzer/Pfad verweigert; Quellmedien unverändert. PowerShell-Ausführung nur als tatsächlich geprüft berichten, sonst ausdrücklich offen. |
 
-**Weiter grün bleiben müssen:** die vollständige Node-Suite und die Replays mit unveränderten Fingerabdrücken.
+**Weiter grün bleiben müssen:** `npm test` und `npm run test:replay` gegen die aktive Referenz ohne Abweichung (§11.0 Nr. 4); die frühere Formulierung „vollständige Node-Suite“ ist damit ersetzt.
 
-### 11.2 Host-Smoke (isolierte ST-Sandbox, `npm run smoke:st:isolated`)
+### 11.2 Host-Smoke (isolierte ST-Sandbox, gezielter Modus `--mode atmosphere`)
 
 `tools/st_live/atmosphere_smoke.mjs` erzeugt Kleinstdateien (1-s-WAV, 8×8-PNG) mit Katalognamen in der Sandbox. Der Smoke prüft:
 - Bildwechsel bei Ortswechsel;

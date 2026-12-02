@@ -1,6 +1,6 @@
 # Archivierte Architekturversuche – B/C1 und dynamische GM-Alpha
 
-**Stand: 17.11.2026 · HISTORISCHE QUELLEN, NICHT MEHR GEPLANTER PRODUKTWEG.** Die alten Experimente und ihre Berichte bleiben auf GitHub zugänglich. Ihre technischen Erkenntnisse dürfen für die Weiterentwicklung von Build `.200` verwendet werden; ihre Architektur wird **nicht automatisch übernommen**. [Neues Zielbild](../08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md) · [Laufender Projektstatus](../03_AKTUELLER_PROJEKTSTAND.md).
+**Stand: 17.11.2026 · HISTORISCHE QUELLEN, NICHT MEHR GEPLANTER PRODUKTWEG.** Die alten Experimente und ihre Berichte bleiben auf GitHub zugänglich. Ihre technischen Erkenntnisse dürfen für die Weiterentwicklung von Build `.200` verwendet werden; ihre Architektur wird **nicht automatisch übernommen**. [Neues Zielbild](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md) · [Laufender Projektstatus](../03_AKTUELLER_PROJEKTSTAND.md).
 
 ## Versuch 1: Hybrid B / gemeinsame Narration und Weltentwurf C1
 
@@ -32,6 +32,6 @@ Beide Berichte sind **historische Meinungen mit prüfbaren Quellen**, keine auto
 ## Aktueller Beschluss / praktische Hinweise
 
 - **Produktreferenz:** `.200` auf `claude/c-planner-prototype-2026-10-02-gpt-c666`, Commit [`0cd1480`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0cd14806cd0c7fe2ab0d54b8463c486ee572714b).
-- **Aktiv:** finale Astra-Ultra-Analyse zur **vereinfachten, toleranteren bestehenden Engine**, danach GPT-Gegenreview und gemeinsame Nutzerentscheidung ([08](../08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md)).
+- **Aktiv:** finale Astra-Ultra-Analyse zur **vereinfachten, toleranteren bestehenden Engine**, danach GPT-Gegenreview und gemeinsame Nutzerentscheidung ([08](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md)).
 - **Archiviert, nicht zu mergen:** Hybrid B/C1 und dynamische GM Alpha samt Berichten, Originalbelegen, Branch und Code. **Kein Archiv-Branch wird bei dieser Dokumentationspflege gelöscht.**
 - **Ziel:** weniger sinnlose Reparaturrequests; spielergesteuerte HUD-/Bestätigungsoptionen, freieres Narratorverhalten und robuste Speicherung. Mechanischer Tod, HP/XP, doppelte Zahlungen, PC-Autorität und Swipe-/Reload-Korrektheit bleiben erkennbar risikobehaftete Bereiche, nicht automatische freie Buchungen.

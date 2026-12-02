@@ -9,7 +9,7 @@
 | `experiment/204-user07-board-dungeon-camp` | `52d9c04aaf9f32ae92f03a72e9686d4b662749c6` |
 | `claude/c-planner-prototype-2026-10-02-gpt-c666` | `0cd14806cd0c7fe2ab0d54b8463c486ee572714b` |
 
-Der Baumvergleich zwischen dem abgenommenen .204-Kandidaten und .205 ergibt fünf Dateien. README und Testnotiz dokumentieren den Stand. Manifest, Paketversion und `ENGINE_VERSION` tragen .205. Die Vertragsrevision bleibt .204. Der Diff enthält keine Änderung an Mechanik, Prompts oder Content. Die folgende Diagnose beruht auf einem separaten Checkout des vollständigen .205-Commits. [Commitvergleich](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/52d9c04aaf9f32ae92f03a72e9686d4b662749c6...a69daeeed613850919f16eb810cc2c150c8aafd0) · [Arbeitsweise](../../01_ARBEITSWEISE_CHATGPT_CLAUDE.md)
+Der Baumvergleich zwischen dem abgenommenen .204-Kandidaten und .205 ergibt fünf Dateien. README und Testnotiz dokumentieren den Stand. Manifest, Paketversion und `ENGINE_VERSION` tragen .205. Die Vertragsrevision bleibt .204. Der Diff enthält keine Änderung an Mechanik, Prompts oder Content. Die folgende Diagnose beruht auf einem separaten Checkout des vollständigen .205-Commits. [Commitvergleich](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/52d9c04aaf9f32ae92f03a72e9686d4b662749c6...a69daeeed613850919f16eb810cc2c150c8aafd0) · [Arbeitsweise](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/510846a3d3185cd85e510e4f3d0c4f024c6f360e/01_ARBEITSWEISE_CHATGPT_CLAUDE.md)
 
 ## A · Blindbefund aus Originaldaten und Code
 

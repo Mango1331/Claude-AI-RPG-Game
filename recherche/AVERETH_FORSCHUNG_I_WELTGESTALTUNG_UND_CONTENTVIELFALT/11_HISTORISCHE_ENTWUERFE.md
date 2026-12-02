@@ -6,6 +6,8 @@
 
 **Pfadhinweis.** `p277/…` bezeichnet einen lokalen, nur lesenden Checkout des Produktcommits `cd5a9536` (Entwicklungsbranch `experiment/211-openrouter-helper-single-runner`); die Dateien liegen dort unter `avereth-engine/`. Ein entpacktes `zip_baseline_v123/` bezeichnet den Inhalt von `Avereth_RPG_Test_Baseline_v1.23.zip`.
 
+**Ablage seit 02.12.2026 (Repository-Konsolidierung).** Die genannten Pakete `Avereth_RPG_v1.24_PERFEKTIONIERT/`, `Avereth_RPG_Test_Baseline_v1.23.zip` und die beiden Chatexporte liegen unverändert unter [`archiv/ursprung_v1/`](../../archiv/ursprung_v1/README.md). Die damalige V3-Engine auf `main` ist am Commit [`d5707a88`](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/d5707a88ac8ef0fe29cbc9b34376a0b475171f1c/avereth-engine) erreichbar.
+
 **Kein Kanon.** Alles hier ist historischer Entwurf, Befund oder Registerabgleich; nichts davon wird durch diesen Beleg wieder gültig.
 
 ---

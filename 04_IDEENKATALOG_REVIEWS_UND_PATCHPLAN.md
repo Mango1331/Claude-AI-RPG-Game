@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-02:** 181 Einträge (39 umgesetzt, 56 teilweise, 85 nicht umgesetzt, 1 ungeklärt) · 393 Entscheidungen.
+**Stand 2026-12-02:** 181 Einträge (39 umgesetzt, 56 teilweise, 85 nicht umgesetzt, 1 ungeklärt) · 398 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -636,6 +636,11 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-391](ideenregister/REGISTER.md#ent-391) | Veraltete Medienladevorgänge und Audiowechsel sicher entwerten | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
 | [ENT-392](ideenregister/REGISTER.md#ent-392) | Dynamic-Audio-Konflikte auch während laufender Wiedergabe erkennen | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
 | [ENT-393](ideenregister/REGISTER.md#ent-393) | Lokale Medieninstallation und Entfernung mit Besitznachweis absichern | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
+| [ENT-394](ideenregister/REGISTER.md#ent-394) | Abnahmestrategie nach Änderungsart mit Testprofilen | festgelegt | Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) | gilt |
+| [ENT-395](ideenregister/REGISTER.md#ent-395) | Rollierende aktive Replay-Referenz statt wachsender Abnahmekette | festgelegt | Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) | gilt |
+| [ENT-396](ideenregister/REGISTER.md#ent-396) | Eine fortlaufend gepflegte Standardkampagne statt neuer Vollkampagne je Build | festgelegt | Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) | gilt |
+| [ENT-397](ideenregister/REGISTER.md#ent-397) | Genau drei dauerhafte Branches; Archiv-Tag vor jeder Branchlöschung | festgelegt | Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) | gilt |
+| [ENT-398](ideenregister/REGISTER.md#ent-398) | Keine GitHub Actions für Routineprüfungen | festgelegt | Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) | gilt |
 
 ## Historische Quellen
 

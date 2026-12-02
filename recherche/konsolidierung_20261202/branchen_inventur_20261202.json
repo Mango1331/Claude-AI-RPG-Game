@@ -1,0 +1,167 @@
+{
+ "geprueft": "2026-12-02T02:19:55.788Z",
+ "remote_tags": 0,
+ "offene_pull_requests": 0,
+ "branches": {
+  "Testrun-v1": {
+   "sha": "06b53578e6bd9548540704e858b03a96d5acf102",
+   "gegen_main": {
+    "ahead_by": 1,
+    "behind_by": 1237,
+    "status": "diverged"
+   },
+   "gegen_experiment/211-openrouter-helper-single-runner": {
+    "ahead_by": 1,
+    "behind_by": 1128,
+    "status": "diverged"
+   },
+   "letzter_commit": {
+    "datum": "2026-09-23T02:50:44Z",
+    "titel": "Add files via upload"
+   }
+  },
+  "chatgpt/narrator-gm-tools-2026-10-02": {
+   "sha": "717e2f7a12c5d2d11963aa7cc50a497ca6bad751",
+   "gegen_main": {
+    "ahead_by": 251,
+    "behind_by": 1187,
+    "status": "diverged"
+   },
+   "gegen_experiment/211-openrouter-helper-single-runner": {
+    "ahead_by": 30,
+    "behind_by": 857,
+    "status": "diverged"
+   },
+   "letzter_commit": {
+    "datum": "2026-10-02T17:39:24Z",
+    "titel": "Architecture C revision 3: decision-ready after the final review"
+   }
+  },
+  "claude/c-planner-prototype-2026-10-02-gpt-c666": {
+   "sha": "0cd14806cd0c7fe2ab0d54b8463c486ee572714b",
+   "gegen_main": {
+    "ahead_by": 744,
+    "behind_by": 1187,
+    "status": "diverged"
+   },
+   "gegen_experiment/211-openrouter-helper-single-runner": {
+    "ahead_by": 0,
+    "behind_by": 334,
+    "status": "behind"
+   },
+   "letzter_commit": {
+    "datum": "2026-11-15T22:57:28Z",
+    "titel": "Merge pull request #19 from Mango1331/codex/npc-e3-compact-200"
+   }
+  },
+  "claude/exciting-cray-8hwydz": {
+   "sha": "f3f863765be8275a69cda6d64f248d63c23708d6",
+   "gegen_main": {
+    "ahead_by": 0,
+    "behind_by": 80,
+    "status": "behind"
+   },
+   "gegen_experiment/211-openrouter-helper-single-runner": {
+    "ahead_by": 1107,
+    "behind_by": 1078,
+    "status": "diverged"
+   },
+   "letzter_commit": {
+    "datum": "2026-11-30T16:47:56Z",
+    "titel": "docs: research E final – progression F–S, class development, economy and balance on .276: verified F/E state, historical reconciliation, natural evidence, reproducible expedition simulator (solo/party, six dungeon models, validation), F–S extrapolation and models, economy and reward models for research D, user decisions E-D1–E-B3, staged plan, acceptance matrix, register proposal (validated with C), index line; no implementation"
+   }
+  },
+  "claude/pulse-package-a": {
+   "sha": "60682c842b90e5dca287ca9bc7d5439a6818f530",
+   "gegen_main": {
+    "ahead_by": 621,
+    "behind_by": 1187,
+    "status": "diverged"
+   },
+   "gegen_experiment/211-openrouter-helper-single-runner": {
+    "ahead_by": 1,
+    "behind_by": 458,
+    "status": "diverged"
+   },
+   "letzter_commit": {
+    "datum": "2026-11-07T17:37:49Z",
+    "titel": "wip: PULSE package A core, firewall, tests and replay acceptance (.162)"
+   }
+  },
+  "experiment/211-openrouter-helper-single-runner": {
+   "sha": "c1f140bb67318527e67803a84751a28482db530a",
+   "gegen_main": {
+    "ahead_by": 1078,
+    "behind_by": 1187,
+    "status": "diverged"
+   },
+   "letzter_commit": {
+    "datum": "2026-12-02T02:12:41Z",
+    "titel": "cleanup: historical engine docs, one-off tools and root originals leave the active tree"
+   }
+  },
+  "experiment/211-scene-continuity": {
+   "sha": "c2ddc780d4c57b219f9cd7a1d134efceca7e459d",
+   "gegen_main": {
+    "ahead_by": 806,
+    "behind_by": 1187,
+    "status": "diverged"
+   },
+   "gegen_experiment/211-openrouter-helper-single-runner": {
+    "ahead_by": 0,
+    "behind_by": 272,
+    "status": "behind"
+   },
+   "letzter_commit": {
+    "datum": "2026-11-24T11:10:01Z",
+    "titel": "Check HUD roleplay and gesture limits in the active ST narrator prompt"
+   }
+  },
+  "experiment/architecture-prototype-201": {
+   "sha": "80d5fcb8cf799061b7f8ab1842f1258ce9d94f1c",
+   "gegen_main": {
+    "ahead_by": 745,
+    "behind_by": 1187,
+    "status": "diverged"
+   },
+   "gegen_experiment/211-openrouter-helper-single-runner": {
+    "ahead_by": 1,
+    "behind_by": 334,
+    "status": "diverged"
+   },
+   "letzter_commit": {
+    "datum": "2026-11-16T01:12:06Z",
+    "titel": "experiment: compare isolated B and C1 orchestration with fault injection"
+   }
+  },
+  "experiment/dynamic-gm-model": {
+   "sha": "d8baa91ffa595ecf6076266ceed9e04ef164778e",
+   "gegen_main": {
+    "ahead_by": 756,
+    "behind_by": 1187,
+    "status": "diverged"
+   },
+   "gegen_experiment/211-openrouter-helper-single-runner": {
+    "ahead_by": 12,
+    "behind_by": 334,
+    "status": "diverged"
+   },
+   "letzter_commit": {
+    "datum": "2026-11-16T22:42:15Z",
+    "titel": "Restore bounded dynamic GM play arc with canonical tools and recoverable proposals"
+   }
+  },
+  "main": {
+   "sha": "262e0778fe2a8ac891228a9166435e587606e2ef",
+   "gegen_experiment/211-openrouter-helper-single-runner": {
+    "ahead_by": 1187,
+    "behind_by": 1078,
+    "status": "diverged"
+   },
+   "letzter_commit": {
+    "datum": "2026-12-02T01:44:45Z",
+    "titel": "tools: port remote branch cleanup to Node with the current inventory (dry run by default)"
+   }
+  }
+ }
+}

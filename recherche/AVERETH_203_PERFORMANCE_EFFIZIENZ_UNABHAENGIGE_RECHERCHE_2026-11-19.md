@@ -327,7 +327,7 @@ Für §7.2 jeweils Originalchat bis vor I11 mit `foldChat(chat,11)`, Bedarf mit 
 [c]: AVERETH_203_VERTIEFTE_OPTIMIERUNGSRECHERCHE_2026-11-19.md
 [review]: GEGENREVIEW_USER05_ACTION_HUD_202_FIX_QOL_2026-11-18.md
 [arch]: ARCHITEKTUR_EXPERIMENTE_ARCHIV_2026-11-17.md
-[brief]: ../08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md
+[brief]: https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md
 [runs]: ../testrun_10b/README.md
 [u4]: ../testrun_10b/archiv/user-20261106-072640/originals/
 [u5]: ../testrun_10b/archiv/user-20261118-011503/originals/

@@ -38,6 +38,12 @@ const PRODUCT_200 = 'claude/c-planner-prototype-2026-10-02-gpt-c666';
 const KEEP = [MAIN, BASELINE, CURRENT];
 // main und der Entwicklungsbranch dürfen nach der Inventur weiterwachsen; sie werden nie gelöscht.
 const MAY_ADVANCE = new Set([MAIN, CURRENT]);
+// Zusätzliche dauerhafte Sicherungstags ohne Branchlöschung: die Ausgangsstände vor der Repository-Konsolidierung
+// (Dokumentation main und Produkt .282 mit GPT-282-R1/R2, vollständiger historischer Testbestand und Replay-Kette .126)
+const SNAPSHOT_TAGS = {
+    'archive/pre-consolidation-20261202/main': 'd5707a88ac8ef0fe29cbc9b34376a0b475171f1c',
+    'archive/pre-consolidation-20261202/dev': '920d1d7b8e4e5bcf0927bbdf91431c52473b4310',
+};
 
 const args = process.argv.slice(2);
 const APPLY = args.includes('--apply');
@@ -74,6 +80,7 @@ for (const [b, sha] of Object.entries(EXPECTED)) {
 const toDelete = Object.keys(heads).filter((b) => !KEEP.includes(b)).sort();
 const tags = Object.fromEntries(toDelete.map((b) => [`archive/heads/${b}`, heads[b]]));
 tags['archive/product-200-frozen'] = heads[PRODUCT_200];
+Object.assign(tags, SNAPSHOT_TAGS);
 
 console.log(`origin ${origin}`);
 console.log(`Remote-Branches jetzt: ${Object.keys(heads).length}; behalten ${KEEP.length}, entfernen ${toDelete.length}.`);
@@ -85,6 +92,7 @@ for (const b of toDelete) {
     console.log(`  ENTFERNEN: ${b}  ${heads[b]}  -> ${t} (${state})`);
 }
 console.log(`  PRODUKT .200: ${heads[PRODUCT_200]} -> archive/product-200-frozen (${existingBefore['archive/product-200-frozen'] ? 'Tag vorhanden' : 'Tag neu'})`);
+for (const [t, sha] of Object.entries(SNAPSHOT_TAGS)) console.log(`  SICHERUNG: ${t} -> ${sha} (${existingBefore[t] ? (existingBefore[t] === sha ? 'Tag vorhanden' : 'TAG ZEIGT WOANDERS HIN') : 'Tag neu'})`);
 const log = { at: new Date().toISOString(), origin, apply: APPLY, before: heads, keep: KEEP, tags: {}, deleted: {}, after: null };
 
 if (!APPLY) {
@@ -95,8 +103,12 @@ if (!APPLY) {
 
 const current = git('branch', '--show-current');
 if (toDelete.includes(current)) stop(`Der lokale Checkout ${current} gehört zu den zu löschenden Branches. Erst auf main oder den Entwicklungsbranch wechseln.`);
-// die Zielcommits lokal verfügbar machen (flach genügt), damit git push sie als bekannte Objekte referenziert
-for (const b of toDelete) git('fetch', '--no-tags', '--depth=1', 'origin', `+refs/heads/${b}:refs/archive-check/${b}`);
+// die Zielcommits lokal verfügbar machen, damit git push sie als bekannte Objekte referenziert (ohne --depth: ein
+// vollständiger lokaler Klon soll nicht teilweise flach werden)
+for (const b of toDelete) git('fetch', '--no-tags', 'origin', `+refs/heads/${b}:refs/archive-check/${b}`);
+for (const sha of Object.values(SNAPSHOT_TAGS)) {
+    try { git('cat-file', '-e', `${sha}^{commit}`); } catch { stop(`Sicherungscommit ${sha} lokal nicht vorhanden: erst main und den Entwicklungsbranch holen (git fetch origin)`); }
+}
 const again = lsRemote('heads');
 for (const b of toDelete) if (again[b] !== heads[b]) stop(`Branch ${b} hat sich während der Sicherung bewegt.`);
 for (const b of toDelete) {

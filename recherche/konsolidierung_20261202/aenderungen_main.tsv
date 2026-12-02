@@ -1,0 +1,201 @@
+# main: d5707a88 → Konsolidierungscommit (git diff --cached --name-status -M, ohne diese Datei)
+D	01_ARBEITSWEISE_CHATGPT_CLAUDE.md
+M	01_ARBEITSWEISE_GPT_CODEX.md
+M	03_AKTUELLER_PROJEKTSTAND.md
+D	03_PROJEKTSTAND_ARCHIV_BIS_20261024.md
+M	05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md
+M	06_PATCH10B_MASTERPLAN_UND_REVIEWS.md
+M	07_ROADMAP_NACH_10B_ENTWURF.md
+D	08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md
+M	README.md
+R100	Avereth_RPG_Test_Baseline_v1.23.zip	archiv/ursprung_v1/Avereth_RPG_Test_Baseline_v1.23.zip
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/.gitignore	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/.gitignore
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/ANALYSE_UND_AENDERUNGEN.md	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/ANALYSE_UND_AENDERUNGEN.md
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/Avereth_RPG_Character_Description_v2.2_PERFEKTIONIERT.txt	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/Avereth_RPG_Character_Description_v2.2_PERFEKTIONIERT.txt
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/Avereth_RPG_WorldInfo_4096_v1.22_DEBUG_CALC_PERFEKTIONIERT.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/Avereth_RPG_WorldInfo_4096_v1.22_DEBUG_CALC_PERFEKTIONIERT.json
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/Avereth_RPG_WorldInfo_4096_v1.22_PERFEKTIONIERT.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/Avereth_RPG_WorldInfo_4096_v1.22_PERFEKTIONIERT.json
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/RPG_Content_v1.12_PERFEKTIONIERT.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/RPG_Content_v1.12_PERFEKTIONIERT.json
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/RPG_Core_Mechanics_v1.20_PERFEKTIONIERT.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/RPG_Core_Mechanics_v1.20_PERFEKTIONIERT.json
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/RPG_Lore_v0.7_PERFEKTIONIERT.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/RPG_Lore_v0.7_PERFEKTIONIERT.json
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/RPG_System_v1.11_PERFEKTIONIERT.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/RPG_System_v1.11_PERFEKTIONIERT.json
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/README.md	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/README.md
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/content_model.py	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/content_model.py
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/lib.py	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/lib.py
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/main.py	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/main.py
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/patch_sources.py	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/patch_sources.py
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/texts.py	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/texts.py
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/triggers.py	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/build/triggers.py
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/phrase_probe.js	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/phrase_probe.js
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/regex_tests.js	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/regex_tests.js
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/scenarios.js	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/scenarios.js
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/simulate.js	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/simulate.js
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/st_core.js	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/st_core.js
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/validate.py	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validate/validate.py
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/build_report.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/build_report.json
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/fixtures_L1.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/fixtures_L1.json
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/regex_keys.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/regex_keys.json
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/removed_lines.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/removed_lines.json
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/simulation_result.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/simulation_result.json
+R100	Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/validation_report.json	archiv/ursprung_v1/Avereth_RPG_v1.24_PERFEKTIONIERT/tools/validation/validation_report.json
+R100	"JSON Kontext pr\303\274fen.json"	"archiv/ursprung_v1/JSON Kontext pr\303\274fen.json"
+R100	Kontext Migration Zusammenfassung.json	archiv/ursprung_v1/Kontext Migration Zusammenfassung.json
+A	archiv/ursprung_v1/README.md
+D	avereth-engine/.gitignore
+D	avereth-engine/ABSCHLUSSBERICHT.md
+D	avereth-engine/README.md
+D	avereth-engine/content/campaign_start.json
+D	avereth-engine/content/classes.json
+D	avereth-engine/content/gear.json
+D	avereth-engine/content/lore.json
+D	avereth-engine/content/manifest.json
+D	avereth-engine/content/monsters.json
+D	avereth-engine/content/narrator.json
+D	avereth-engine/content/narrator/Avereth_Narrator_Contract_v3.txt
+D	avereth-engine/content/npc_templates.json
+D	avereth-engine/content/rules.json
+D	avereth-engine/content/rules_text.json
+D	avereth-engine/docs/ARCHITEKTUR.md
+D	avereth-engine/docs/DATENMODELL.md
+D	avereth-engine/docs/LOREBOOK.md
+D	avereth-engine/docs/MEGUMIN_ANALYSE.md
+D	avereth-engine/docs/MIGRATION.md
+D	avereth-engine/docs/NARRATOR_AB.md
+D	avereth-engine/docs/PRETEST5_DIAGNOSE.md
+D	avereth-engine/docs/REVIEW_CHATGPT.md
+D	avereth-engine/docs/REVIEW_V3.md
+D	avereth-engine/docs/RUNTIME_V3.md
+D	avereth-engine/docs/TEST5_PLAN.md
+D	avereth-engine/docs/TESTRUN_V1.md
+D	avereth-engine/docs/TESTRUN_V10.md
+D	avereth-engine/docs/TESTRUN_V11.md
+D	avereth-engine/docs/TESTRUN_V2.md
+D	avereth-engine/docs/TESTRUN_V3.md
+D	avereth-engine/docs/TESTRUN_V4.md
+D	avereth-engine/docs/TESTRUN_V5.md
+D	avereth-engine/docs/TESTRUN_V5_2.md
+D	avereth-engine/docs/TESTRUN_V6.md
+D	avereth-engine/docs/TESTRUN_V7.md
+D	avereth-engine/docs/TESTRUN_V8.md
+D	avereth-engine/docs/TESTRUN_V9.md
+D	avereth-engine/docs/WORLDINFO_BEWERTUNG.md
+D	avereth-engine/docs/img/hud_live_sillytavern.png
+D	avereth-engine/index.js
+D	avereth-engine/lorebook/Avereth_World_Lore_v0.12.json
+D	avereth-engine/manifest.json
+D	avereth-engine/package.json
+D	avereth-engine/presets/Avereth Narrator.json
+D	avereth-engine/regex/avereth_hide_fact_report.json
+D	avereth-engine/regex/avereth_hide_tracker_blocks.json
+D	avereth-engine/schemas/campaign_start.schema.json
+D	avereth-engine/schemas/classes.schema.json
+D	avereth-engine/schemas/event.schema.json
+D	avereth-engine/schemas/gear.schema.json
+D	avereth-engine/schemas/lore.schema.json
+D	avereth-engine/schemas/monsters.schema.json
+D	avereth-engine/schemas/narrator.schema.json
+D	avereth-engine/schemas/npc_templates.schema.json
+D	avereth-engine/schemas/report.schema.json
+D	avereth-engine/schemas/rules.schema.json
+D	avereth-engine/schemas/rules_text.schema.json
+D	avereth-engine/src/checks.js
+D	avereth-engine/src/combat.js
+D	avereth-engine/src/commands.js
+D	avereth-engine/src/content.js
+D	avereth-engine/src/context.js
+D	avereth-engine/src/creation.js
+D	avereth-engine/src/delta.js
+D	avereth-engine/src/derived.js
+D	avereth-engine/src/display.js
+D	avereth-engine/src/economy.js
+D	avereth-engine/src/engine.js
+D	avereth-engine/src/host.js
+D	avereth-engine/src/hud.js
+D	avereth-engine/src/intent.js
+D	avereth-engine/src/knowledge.js
+D	avereth-engine/src/npcgen.js
+D	avereth-engine/src/progression.js
+D	avereth-engine/src/retrieval.js
+D	avereth-engine/src/rng.js
+D	avereth-engine/src/state.js
+D	avereth-engine/src/util.js
+D	avereth-engine/src/validate.js
+D	avereth-engine/style.css
+D	avereth-engine/tests/helpers.js
+D	avereth-engine/tests/scenarios/creation_panel.test.js
+D	avereth-engine/tests/scenarios/host.test.js
+D	avereth-engine/tests/scenarios/memory.test.js
+D	avereth-engine/tests/scenarios/npc_record.test.js
+D	avereth-engine/tests/scenarios/progression.test.js
+D	avereth-engine/tests/scenarios/review.test.js
+D	avereth-engine/tests/scenarios/runtime_v3.test.js
+D	avereth-engine/tests/testrun_v1/fixture.json
+D	avereth-engine/tests/testrun_v1/regression.test.js
+D	avereth-engine/tests/testrun_v10/fixture.json
+D	avereth-engine/tests/testrun_v10/live.test.js
+D	avereth-engine/tests/testrun_v11/fixture.json
+D	avereth-engine/tests/testrun_v11/live.test.js
+D	avereth-engine/tests/testrun_v2/fixture.json
+D	avereth-engine/tests/testrun_v2/regression.test.js
+D	avereth-engine/tests/testrun_v3/fixture.json
+D	avereth-engine/tests/testrun_v3/regression.test.js
+D	avereth-engine/tests/testrun_v4/fixture.json
+D	avereth-engine/tests/testrun_v4/regression.test.js
+D	avereth-engine/tests/testrun_v5/fixture.json
+D	avereth-engine/tests/testrun_v5/fixture_run2.json
+D	avereth-engine/tests/testrun_v5/regression.test.js
+D	avereth-engine/tests/testrun_v5/run2.test.js
+D	avereth-engine/tests/testrun_v6/fixture.json
+D	avereth-engine/tests/testrun_v6/live.test.js
+D	avereth-engine/tests/testrun_v7/fixture.json
+D	avereth-engine/tests/testrun_v7/live.test.js
+D	avereth-engine/tests/testrun_v8/fixture.json
+D	avereth-engine/tests/testrun_v8/live.test.js
+D	avereth-engine/tests/testrun_v9/fixture.json
+D	avereth-engine/tests/testrun_v9/live.test.js
+D	avereth-engine/tests/unit/combat_start.test.js
+D	avereth-engine/tests/unit/combat_targets.test.js
+D	avereth-engine/tests/unit/content.test.js
+D	avereth-engine/tests/unit/context.test.js
+D	avereth-engine/tests/unit/display.test.js
+D	avereth-engine/tests/unit/hud.test.js
+D	avereth-engine/tests/unit/intent.test.js
+D	avereth-engine/tests/unit/intent_corpus.test.js
+D	avereth-engine/tests/unit/lorebook.test.js
+D	avereth-engine/tests/unit/narrator_ab.test.js
+D	avereth-engine/tests/unit/report.test.js
+D	avereth-engine/tests/unit/report_request.test.js
+D	avereth-engine/tests/unit/rules.test.js
+D	avereth-engine/tests/unit/run_report.test.js
+D	avereth-engine/tools/browser_smoke.mjs
+D	avereth-engine/tools/lorebook_audit.mjs
+D	avereth-engine/tools/migrate_content.py
+D	avereth-engine/tools/narrator_ab.mjs
+D	avereth-engine/tools/run_report.mjs
+D	avereth-engine/tools/st_live/run.mjs
+D	avereth-engine/tools/st_live/setup.mjs
+D	avereth-engine/tools/testrun_compare.js
+D	avereth-engine/tools/v3_combat.mjs
+D	avereth-engine/tools/wi_sim.mjs
+M	patch_plans_10b/FACHPLAN_ACTION_HUD_200_V1_2026-11-17.md
+M	patch_plans_10b/PATCH_USER04_START_BOARD_STATE.md
+M	patch_plans_10b/REVIEW_BATCH187_DREI_ETAPPEN_PRODUKTDIFF_GPT.md
+M	patch_plans_10b/REVIEW_NPC_E3_174_PRODUKTDIFF_GPT.md
+M	recherche/ANALYSE_200_VEREINFACHUNG_UND_NARRATORFREIHEIT_2026-11-17.md
+M	recherche/ARCHITEKTUR_AUDIT_10B_FABLE.md
+M	recherche/ARCHITEKTUR_EXPERIMENTE_ARCHIV_2026-11-17.md
+M	recherche/ARCHITEKTUR_GEGENREVIEW_10B_OPUS55.md
+M	recherche/AVERETH_203_PERFORMANCE_EFFIZIENZ_UNABHAENGIGE_RECHERCHE_2026-11-19.md
+M	recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md
+M	recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/11_HISTORISCHE_ENTWUERFE.md
+M	recherche/GEGENREVIEW_USER05_ACTION_HUD_202_FIX_QOL_2026-11-18.md
+M	recherche/NPC_E2_E3_ISTANALYSE_20261108.md
+M	recherche/PAYMENT_TIEFENANALYSE_183.md
+M	recherche/README.md
+A	recherche/konsolidierung_20261202/aenderungen_entwicklungsbranch.tsv
+A	recherche/konsolidierung_20261202/branchen_dry_run_20261202.json
+A	recherche/konsolidierung_20261202/branchen_inventur_20261202.json
+A	recherche/konsolidierung_20261202/testinventar_20261202.tsv
+M	testrun_10b/openrouter-helper-laufserie-20261124/CODEX_GESAMTREVIEW_211.md
+M	testrun_10b/user-20261122-161817-205/CODEX_GEGENREVIEW.md
+A	tools/maintenance/prune_remote_branches.mjs
+D	tools/maintenance/prune_remote_branches.ps1

@@ -228,7 +228,7 @@ P1a, P1b (mit Z2), P1c und P1e (auf `pay.money` erweitert) als kleiner Belegpatc
 3. **Z2** nach E-1, **Z4** nach E-2.
 4. **Z5** danach oder parallel zu Z3.
 
-Abnahme je Paket wie in [01](../01_ARBEITSWEISE_CHATGPT_CLAUDE.md): Originalfälle rot/grün, angrenzende Finanzsuiten, Vollsuite, Replay; ST-Smoke bei Z1.1 (Panel) und Z2 (Erzählervorgabe). Danach ein natürlicher Lauf mit Gasthaus- und Händlerszenen; zu messen sind die Zeilen der Tabelle in §3.
+Abnahme je Paket wie in [01](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/510846a3d3185cd85e510e4f3d0c4f024c6f360e/01_ARBEITSWEISE_CHATGPT_CLAUDE.md): Originalfälle rot/grün, angrenzende Finanzsuiten, Vollsuite, Replay; ST-Smoke bei Z1.1 (Panel) und Z2 (Erzählervorgabe). Danach ein natürlicher Lauf mit Gasthaus- und Händlerszenen; zu messen sind die Zeilen der Tabelle in §3.
 
 ---
 

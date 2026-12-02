@@ -1,0 +1,12 @@
+# npm run test:release am Entwicklungsbranch c1f140bb (02.12.2026), Auszug
+# tests 3932
+# pass 3932
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 95172.505647
+baseline 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 2235 cases compared, 0 differing, 0 of them accepted with their exact output, 0 by a protocol rule, 0 not accepted {}, 0 accepted but equal
+reference 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 298 cases, 0 open {}, 0 accepted by a prompt rule, 0 accepted with their exact entry, 0 accepted but equal, known-error cases changed []
+[test:release] 389 Testdateien + 2 Korpusvergleiche · 187.1 s · OK
+[test:release] Hostintegration zusätzlich und gezielt: npm run smoke:st:isolated
+exit=0 secs=187

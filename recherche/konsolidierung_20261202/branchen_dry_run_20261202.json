@@ -1,0 +1,48 @@
+{
+ "at": "2026-12-02T01:45:32.823Z",
+ "origin": "https://github.com/Mango1331/Claude-AI-RPG-Game",
+ "apply": false,
+ "before": {
+  "Testrun-v1": "06b53578e6bd9548540704e858b03a96d5acf102",
+  "chatgpt/narrator-gm-tools-2026-10-02": "717e2f7a12c5d2d11963aa7cc50a497ca6bad751",
+  "claude/c-planner-prototype-2026-10-02-gpt-c666": "0cd14806cd0c7fe2ab0d54b8463c486ee572714b",
+  "claude/exciting-cray-8hwydz": "f3f863765be8275a69cda6d64f248d63c23708d6",
+  "claude/pulse-package-a": "60682c842b90e5dca287ca9bc7d5439a6818f530",
+  "experiment/211-openrouter-helper-single-runner": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
+  "experiment/211-scene-continuity": "c2ddc780d4c57b219f9cd7a1d134efceca7e459d",
+  "experiment/architecture-prototype-201": "80d5fcb8cf799061b7f8ab1842f1258ce9d94f1c",
+  "experiment/dynamic-gm-model": "d8baa91ffa595ecf6076266ceed9e04ef164778e",
+  "main": "262e0778fe2a8ac891228a9166435e587606e2ef"
+ },
+ "keep": [
+  "main",
+  "experiment/211-scene-continuity",
+  "experiment/211-openrouter-helper-single-runner"
+ ],
+ "tags": {},
+ "deleted": {},
+ "after": null,
+ "plan": {
+  "delete": [
+   "Testrun-v1",
+   "chatgpt/narrator-gm-tools-2026-10-02",
+   "claude/c-planner-prototype-2026-10-02-gpt-c666",
+   "claude/exciting-cray-8hwydz",
+   "claude/pulse-package-a",
+   "experiment/architecture-prototype-201",
+   "experiment/dynamic-gm-model"
+  ],
+  "tags": {
+   "archive/heads/Testrun-v1": "06b53578e6bd9548540704e858b03a96d5acf102",
+   "archive/heads/chatgpt/narrator-gm-tools-2026-10-02": "717e2f7a12c5d2d11963aa7cc50a497ca6bad751",
+   "archive/heads/claude/c-planner-prototype-2026-10-02-gpt-c666": "0cd14806cd0c7fe2ab0d54b8463c486ee572714b",
+   "archive/heads/claude/exciting-cray-8hwydz": "f3f863765be8275a69cda6d64f248d63c23708d6",
+   "archive/heads/claude/pulse-package-a": "60682c842b90e5dca287ca9bc7d5439a6818f530",
+   "archive/heads/experiment/architecture-prototype-201": "80d5fcb8cf799061b7f8ab1842f1258ce9d94f1c",
+   "archive/heads/experiment/dynamic-gm-model": "d8baa91ffa595ecf6076266ceed9e04ef164778e",
+   "archive/product-200-frozen": "0cd14806cd0c7fe2ab0d54b8463c486ee572714b",
+   "archive/pre-consolidation-20261202/main": "d5707a88ac8ef0fe29cbc9b34376a0b475171f1c",
+   "archive/pre-consolidation-20261202/dev": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310"
+  }
+ }
+}

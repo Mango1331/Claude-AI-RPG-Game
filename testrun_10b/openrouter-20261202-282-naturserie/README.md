@@ -44,4 +44,8 @@ Prüfen: `sha256sum -c SHA256SUMS` in diesem Ordner; nach dem Entpacken eines Ar
 
 - [Run B – Mage (B1–B3)](GPT_REVIEW_B_MAGE.md): Originaldaten, Befunde B01–B08, Kosten, Fortsetzungsintegrität. Keine Produktfreigabe.
 
-- [Run C – Rogue (C1–C3)](GPT_REVIEW_C_ROGUE.md): Originaldaten, Befunde C01–C08, Kosten, Fortsetzungsintegrität. Keine Produktfreigabe; gemeinsamer Abgleich A–C ausstehend.
+- [Run C – Rogue (C1–C3)](GPT_REVIEW_C_ROGUE.md): Originaldaten, Befunde C01–C08, Kosten, Fortsetzungsintegrität. Keine Produktfreigabe. Gemeinsamer Abgleich A–C abgeschlossen, siehe unten.
+
+## Gemeinsamer Abgleich mit Claude
+
+[Ergänzungsteil §12 im unverändert erhaltenen Claude-Serienbericht](../../recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#12-gemeinsamer-abgleich-mit-den-unabhängigen-gpt-reviews-ac) mit vollständiger Zuordnung A01–C08, abweichenden Bewertungen, eigenen Archiv-/Foldprüfungen, Registerbezügen und empfohlener Bearbeitungsfolge. Der Abgleich ist abgeschlossen. Ursachenprüfung, Nutzerentscheidungen und ein späterer Produktauftrag stehen aus.

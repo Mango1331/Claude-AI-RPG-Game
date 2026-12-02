@@ -1,0 +1,224 @@
+[
+ {
+  "serie": "serie3_langsam.json",
+  "label": "user23",
+  "mb": 0.5,
+  "open_ms": 940,
+  "speicherung_ms": [
+   367
+  ],
+  "speicherung_median_ms": 367,
+  "komponenten": {
+   "plain_roundtrip_equal": true,
+   "canonical_roundtrip_equal": true,
+   "messages": 39,
+   "mode": "story",
+   "encounter": false,
+   "fold_ms": 2.9,
+   "structuredClone_ms": 4.7,
+   "recordSignature_ms": 7.9,
+   "json_ms": 3.1,
+   "heap_mb": 121,
+   "rendered_mes": 39
+  },
+  "zuege": [
+   {
+    "wall_ms": 19273,
+    "segmente": {
+     "klick_bis_P": 364,
+     "P_bis_N": 2350,
+     "N_bis_X": 6237,
+     "X_bis_frei": 10322
+    },
+    "saves": 5,
+    "gets": 10,
+    "distinct": 5,
+    "inhaltsgleich": [],
+    "save_zeitpunkte_ms": [
+     266,
+     2562,
+     8838,
+     9135,
+     19175
+    ],
+    "calls": [
+     [
+      "plan",
+      364
+     ],
+     [
+      "narrator",
+      2714
+     ],
+     [
+      "extract",
+      8951
+     ]
+    ],
+    "world": [
+     {
+      "after_click_ms": 19261,
+      "validation_ms": 10112,
+      "save_readback_ms": 270,
+      "total_ms": 10382,
+      "status": "applied"
+     }
+    ]
+   },
+   {
+    "wall_ms": 19308,
+    "segmente": {
+     "klick_bis_P": 401,
+     "P_bis_N": 2286,
+     "N_bis_X": 6351,
+     "X_bis_frei": 10270
+    },
+    "saves": 5,
+    "gets": 10,
+    "distinct": 5,
+    "inhaltsgleich": [],
+    "save_zeitpunkte_ms": [
+     302,
+     2528,
+     8893,
+     9204,
+     19212
+    ],
+    "calls": [
+     [
+      "plan",
+      401
+     ],
+     [
+      "narrator",
+      2687
+     ],
+     [
+      "extract",
+      9038
+     ]
+    ],
+    "world": [
+     {
+      "after_click_ms": 19297,
+      "validation_ms": 10092,
+      "save_readback_ms": 238,
+      "total_ms": 10330,
+      "status": "applied"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "serie": "serie3_langsam.json",
+  "label": "m1000",
+  "mb": 20.8,
+  "open_ms": 1871,
+  "speicherung_ms": [
+   4436
+  ],
+  "speicherung_median_ms": 4436,
+  "komponenten": {
+   "plain_roundtrip_equal": true,
+   "canonical_roundtrip_equal": true,
+   "messages": 1001,
+   "mode": "story",
+   "encounter": false,
+   "fold_ms": 36.2,
+   "structuredClone_ms": 171.3,
+   "recordSignature_ms": 225.1,
+   "json_ms": 100,
+   "heap_mb": 207,
+   "rendered_mes": 100
+  },
+  "zuege": [
+   {
+    "wall_ms": 35382,
+    "segmente": {
+     "klick_bis_P": 3993,
+     "P_bis_N": 6534,
+     "N_bis_X": 10494,
+     "X_bis_frei": 14361
+    },
+    "saves": 5,
+    "gets": 10,
+    "distinct": 5,
+    "inhaltsgleich": [],
+    "save_zeitpunkte_ms": [
+     3440,
+     9556,
+     20002,
+     24878,
+     34839
+    ],
+    "calls": [
+     [
+      "plan",
+      3993
+     ],
+     [
+      "narrator",
+      10527
+     ],
+     [
+      "extract",
+      21021
+     ]
+    ],
+    "world": [
+     {
+      "after_click_ms": 35372,
+      "validation_ms": 10332,
+      "save_readback_ms": 4210,
+      "total_ms": 14542,
+      "status": "applied"
+     }
+    ]
+   },
+   {
+    "wall_ms": 34413,
+    "segmente": {
+     "klick_bis_P": 4216,
+     "P_bis_N": 6180,
+     "N_bis_X": 9947,
+     "X_bis_frei": 14070
+    },
+    "saves": 5,
+    "gets": 10,
+    "distinct": 5,
+    "inhaltsgleich": [],
+    "save_zeitpunkte_ms": [
+     3592,
+     9767,
+     19732,
+     23990,
+     33908
+    ],
+    "calls": [
+     [
+      "plan",
+      4216
+     ],
+     [
+      "narrator",
+      10396
+     ],
+     [
+      "extract",
+      20343
+     ]
+    ],
+    "world": [
+     {
+      "after_click_ms": 34403,
+      "validation_ms": 10270,
+      "save_readback_ms": 3956,
+      "total_ms": 14226,
+      "status": "applied"
+     }
+    ]
+   }
+  ]
+ }
+]

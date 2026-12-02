@@ -1,0 +1,40 @@
+# Belegordner: Avereth .283 – vertiefte Performanceforschung (Claude)
+
+Gehört zu [AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md](../AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md). Stand 02.12.2026. Prüfstand Produkt `606540fb841791beb6498a2f0c5109d1f349f640` (Engine .283). Keine Produktänderung, keine Providerrequests, keine persönlichen Daten in den Messungen.
+
+## Werkzeuge (`werkzeuge/`)
+
+| Datei | Zweck | Aufruf |
+|---|---|---|
+| `st_hostzeit.mjs` | Hostzeit ganzer Züge im echten SillyTavern 1.19.1: isolierte, markierte Sandbox (`npm run smoke:st:isolated` aus dem Produkt), Mock-Provider (optional mit fester Modellzeit je Rolle), Klick auf „Senden“ bis zur Freigabe, Ressourcen-Timings, Inhaltshash jeder Speicherung, Einzelkosten (Fold, Klon, Signatur, JSON), optional CPU-Profil per DevTools-Protokoll | `node st_hostzeit.mjs --engine <avereth-engine> --chats name=<chat.jsonl>,… --turns N --saves N [--delays plan=ms,narrator=ms,extract=ms] [--profile name] --out <json>` |
+| `hostzeit_auswertung.py` | Zusammenfassung der `st_hostzeit`-Ausgaben (Segmente, Speicherzahl, inhaltsgleiche Speicherungen) | `python3 -I hostzeit_auswertung.py serie*.json` |
+| `chat_zuschnitt.mjs` | schneidet einen synthetischen Kampagnenchat auf die letzte angewandte Erzählung zu (sauberer Ausgangszustand für ganze Züge) | `node chat_zuschnitt.mjs --engine <avereth-engine> --in a.jsonl --out b.jsonl` |
+| `speicherform_probe.py` | Prototyp-Kopien schlankerer Speicherform: `f121` (F12-1, Anzeigen älterer Nachrichten und Swipe-Kopien) und `f121t` (zusätzlich `narration.context` außer den letzten K) | `python3 -I speicherform_probe.py <in> <out> f121|f121t [K]` |
+| `speicherform_foldgleich.mjs` | prüft Ereignisgleichheit und gefalteten Zustand (10 Prüfpunkte) der Prototyp-Kopien gegen das Original | `node speicherform_foldgleich.mjs <engine> <orig> <kopie>…` |
+| `hostluecken_282.py` | Hostlücken zwischen Modellaufrufen im Journal der .282-Naturserie | `python3 -I hostluecken_282.py <journal_kompakt.jsonl> [out]` |
+| `reparaturquote.py` | Reparaturquote und -zeitanteil des Extractors in allen archivierten persönlichen Chats | siehe Kopf der Datei |
+| `user23_auswertung.py` | User23: Rollen, Tokens, Dauern, Reasoninganteile, Latenzmodell aus dem ST-Log | siehe Kopf der Datei |
+
+## Rohdaten (`rohdaten/`)
+
+- `st_hostzeit/pilot.*`: Pilot User23.
+- `st_hostzeit/serie1.*`: User23, m300, m500, m1000, m2500; 3 Züge, 3 Einzel-Speicherungen; CPU-Profil eines m2500-Zugs (`turns[2].cpu`).
+- `st_hostzeit/serie2.*`: Wiederholung User23, m1000, m2500 sowie die Speicherform-Prototypen `_f121` und `_f121t`; 2 Züge; Inhaltshash jeder Speicherung, Schlüsselreihenfolge über den ST-Roundtrip (`plain_roundtrip_equal`).
+- `st_hostzeit/serie3_langsam.*` und `serie3_schnell.*`: mit fester Modellzeit (langsam: P 2 s, N 6 s, X 10 s; schnell: P 0,6 s, N 3 s, X 3,5 s).
+- `st_hostzeit/zusammenfassung_*.json`: Ausgabe von `hostzeit_auswertung.py`.
+- `speicherform_foldgleich.jsonl`: Zustandsgleichheit der Prototypen (m1000, m2500).
+- `hostluecken_282.json`, `reparaturquote.json`, `user23_auswertung.json`.
+
+`<scratchpad>` in Rohdaten steht für das temporäre Arbeitsverzeichnis der Sitzung.
+
+## Synthetische Zustände
+
+Erzeugt mit `kampagnen_regie.mjs` aus dem [Belegordner von Forschung F](../AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/) unverändert gegen die Engine auf `606540fb`: `--profile mixed --seed 101 --messages 300|5000 --checkpoints 500,1000,2500,5000`. Die Chats selbst (5–53 MB) sind nicht abgelegt; sie sind mit diesen Parametern reproduzierbar. Größen: 300 → 5,7 MB, 500 → 10,0 MB, 1.000 → 20,8 MB, 2.500 → 52,6 MB.
+
+## Umgebung und Grenzen
+
+Linux-Container, 4 Kerne, Chromium headless (Playwright), Node 22, ST 1.19.1 in eigener Sandbox mit Port 8123, Mock-Provider Port 5001. In den Reihen 1 und 2 lief der Kampagnengenerator auf einem Kern mit. Gemessen ist Hostzeit, kein Modell. Ein Spielerrechner unter Windows kann abweichen.
+
+## Quellen
+
+Siehe Bericht §11 (alle abgerufen am 02.12.2026).

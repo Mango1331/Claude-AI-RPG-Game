@@ -1,0 +1,13 @@
+[hz 8.0s] m1000 open
+[hz 9.6s] m1000 opened 1581
+[hz 23.1s] m1000 saves+components [4060] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":1001,"mode":"story","encounter":false,"fold_ms":37.2,"structuredClone_ms":146.2,"recordSignature_ms":224.4,"json_ms":131.5,"heap_mb":253,"rendered_mes":100}
+m1000 turn 1 23919 ms ["plan@4450","narrator@9193","extract@15992"]
+m1000 turn 2 24540 ms ["plan@4767","narrator@9535","extract@16641"]
+m1000 open 1581 saves 4060 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":1001,"mode":"story","encounter":false,"fold_ms":37.2,"structuredClone_ms":146.2,"recordSignature_ms":224.4,"json_ms":131.5,"heap_mb":253,"rendered_mes":100}
+[hz 72.3s] m1000_f121t open
+[hz 73.3s] m1000_f121t opened 1086
+[hz 78.9s] m1000_f121t saves+components [1369] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":1001,"mode":"story","encounter":false,"fold_ms":28.9,"structuredClone_ms":45.7,"recordSignature_ms":73.8,"json_ms":29.4,"heap_mb":479,"rendered_mes":100}
+m1000_f121t turn 1 13109 ms ["plan@1550","narrator@3814","extract@8161"]
+m1000_f121t turn 2 13143 ms ["plan@1559","narrator@3496","extract@8101"]
+m1000_f121t open 1086 saves 1369 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":1001,"mode":"story","encounter":false,"fold_ms":28.9,"structuredClone_ms":45.7,"recordSignature_ms":73.8,"json_ms":29.4,"heap_mb":479,"rendered_mes":100}
+FERTIG

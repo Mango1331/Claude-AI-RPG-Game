@@ -1,0 +1,196 @@
+{
+ "roles": {
+  "narrator": {
+   "n": 19,
+   "prompt": 244395,
+   "completion": 6819,
+   "cached": 0,
+   "reasoning_chars": 3937,
+   "content_chars": 25775,
+   "reasoning_share_chars": 0.133
+  },
+  "extractor": {
+   "n": 20,
+   "prompt": 304749,
+   "completion": 6578,
+   "cached": 0,
+   "reasoning_chars": 9356,
+   "content_chars": 14709,
+   "reasoning_share_chars": 0.389
+  },
+  "other": {
+   "n": 9,
+   "prompt": 103306,
+   "completion": 2438,
+   "cached": 0,
+   "reasoning_chars": 231,
+   "content_chars": 8116,
+   "reasoning_share_chars": 0.028
+  }
+ },
+ "extractor_content": {
+  "content_chars": 14709,
+  "evidence_chars": 2123,
+  "null_field_chars": 708,
+  "fields": 469,
+  "null_fields": 48,
+  "evidence_share": 0.144,
+  "null_share": 0.048
+ },
+ "delta_types": [
+  [
+   "fact",
+   11
+  ],
+  [
+   "time",
+   9
+  ],
+  [
+   "arrive",
+   7
+  ],
+  [
+   "position",
+   7
+  ],
+  [
+   "quest.detail",
+   6
+  ],
+  [
+   "aware",
+   5
+  ],
+  [
+   "person.new",
+   4
+  ],
+  [
+   "learn",
+   3
+  ],
+  [
+   "quest.ready",
+   3
+  ],
+  [
+   "thread",
+   2
+  ],
+  [
+   "quest.progress",
+   1
+  ],
+  [
+   "enter",
+   1
+  ],
+  [
+   "overreach",
+   1
+  ],
+  [
+   "feature",
+   1
+  ],
+  [
+   "creature.new",
+   1
+  ]
+ ],
+ "x_fit": {
+  "n": 19,
+  "theil_sen": {
+   "fixed_s": 2.74,
+   "ms_per_token": 56.5
+  },
+  "ols": {
+   "fixed_s": 0.27,
+   "ms_per_token": 72.3,
+   "r2": 0.81
+  },
+  "median_ms": 20504,
+  "median_tokens": 349
+ },
+ "turn_kinds": [
+  [
+   "hud:go",
+   7
+  ],
+  [
+   "planner",
+   6
+  ],
+  [
+   "other",
+   2
+  ],
+  [
+   "hud:quest.accept",
+   2
+  ],
+  [
+   "hud:flee",
+   2
+  ],
+  [
+   "hud:quest.turn_in",
+   1
+  ],
+  [
+   "command",
+   1
+  ],
+  [
+   "hud:phase",
+   1
+  ]
+ ],
+ "storage": {
+  "messages": 45,
+  "approx_bytes": 680981,
+  "top": {
+   "swipe_info": [
+    239534,
+    0.352
+   ],
+   "avereth.events": [
+    147039,
+    0.216
+   ],
+   "avereth.narration": [
+    66484,
+    0.098
+   ],
+   "mes+swipes": [
+    61977,
+    0.091
+   ],
+   "extra.display_text": [
+    61665,
+    0.091
+   ],
+   "avereth.hud": [
+    21604,
+    0.032
+   ],
+   "avereth.extraction": [
+    18466,
+    0.027
+   ],
+   "avereth.panel": [
+    12080,
+    0.018
+   ],
+   "extra.avereth_action_input": [
+    8111,
+    0.012
+   ],
+   "avereth.action_input": [
+    8111,
+    0.012
+   ]
+  }
+ }
+}

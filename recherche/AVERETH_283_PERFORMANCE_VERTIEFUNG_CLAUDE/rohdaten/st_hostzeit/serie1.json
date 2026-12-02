@@ -1,0 +1,1168 @@
+{
+ "tool": "st_hostzeit.mjs",
+ "engine": "<scratchpad>/product/avereth-engine",
+ "st": "/tmp/avereth-st-sandbox/SillyTavern",
+ "started": "2026-12-02T20:36:09.325Z",
+ "turns_per_chat": 3,
+ "saves_per_chat": 3,
+ "rows": [
+  {
+   "label": "user23",
+   "file": "user23.jsonl",
+   "bytes": 524115,
+   "open_ms": 639,
+   "saves": [
+    {
+     "ms": 305,
+     "net": [
+      {
+       "api": "get",
+       "start": 136,
+       "ms": 15,
+       "wait_ms": 13,
+       "body": 40871
+      },
+      {
+       "api": "get",
+       "start": 252,
+       "ms": 20,
+       "wait_ms": 17,
+       "body": 40871
+      }
+     ]
+    },
+    {
+     "ms": 318,
+     "net": [
+      {
+       "api": "save",
+       "start": -79,
+       "ms": 24,
+       "wait_ms": 22,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 157,
+       "ms": 22,
+       "wait_ms": 17,
+       "body": 40871
+      },
+      {
+       "api": "get",
+       "start": 262,
+       "ms": 22,
+       "wait_ms": 18,
+       "body": 40871
+      }
+     ]
+    },
+    {
+     "ms": 261,
+     "net": [
+      {
+       "api": "save",
+       "start": -83,
+       "ms": 28,
+       "wait_ms": 26,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 126,
+       "ms": 13,
+       "wait_ms": 11,
+       "body": 40871
+      },
+      {
+       "api": "get",
+       "start": 176,
+       "ms": 27,
+       "wait_ms": 19,
+       "body": 40870
+      }
+     ]
+    }
+   ],
+   "components": {
+    "messages": 39,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 1.8,
+    "structuredClone_ms": 3.1,
+    "recordSignature_ms": 5.9,
+    "json_ms": 3.2,
+    "heap_mb": 112,
+    "rendered_mes": 39
+   },
+   "turns": [
+    {
+     "wall_ms": 1349,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 398,
+       "in_chars": 58264
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 735,
+       "in_chars": 59343
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 978,
+       "in_chars": 65334
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 1172,
+       "validation_ms": 117,
+       "save_readback_ms": 157,
+       "total_ms": 274,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 41
+    },
+    {
+     "wall_ms": 1283,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 353,
+       "in_chars": 57769
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 672,
+       "in_chars": 57901
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 925,
+       "in_chars": 65200
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 1124,
+       "validation_ms": 86,
+       "save_readback_ms": 179,
+       "total_ms": 265,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 43
+    },
+    {
+     "wall_ms": 1200,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 348,
+       "in_chars": 57769
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 623,
+       "in_chars": 56395
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 857,
+       "in_chars": 65200
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 1039,
+       "validation_ms": 64,
+       "save_readback_ms": 169,
+       "total_ms": 233,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 45
+    }
+   ]
+  },
+  {
+   "label": "m300",
+   "file": "m300.jsonl",
+   "bytes": 5656804,
+   "open_ms": 924,
+   "saves": [
+    {
+     "ms": 1259,
+     "net": [
+      {
+       "api": "get",
+       "start": 331,
+       "ms": 119,
+       "wait_ms": 102,
+       "body": 136244
+      },
+      {
+       "api": "save",
+       "start": 728,
+       "ms": 132,
+       "wait_ms": 118,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 863,
+       "ms": 222,
+       "wait_ms": 180,
+       "body": 136329
+      }
+     ]
+    },
+    {
+     "ms": 1153,
+     "net": [
+      {
+       "api": "get",
+       "start": 326,
+       "ms": 127,
+       "wait_ms": 107,
+       "body": 136329
+      },
+      {
+       "api": "save",
+       "start": 701,
+       "ms": 118,
+       "wait_ms": 107,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 821,
+       "ms": 142,
+       "wait_ms": 110,
+       "body": 136329
+      }
+     ]
+    },
+    {
+     "ms": 1235,
+     "net": [
+      {
+       "api": "get",
+       "start": 338,
+       "ms": 121,
+       "wait_ms": 101,
+       "body": 136329
+      },
+      {
+       "api": "save",
+       "start": 761,
+       "ms": 124,
+       "wait_ms": 112,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 888,
+       "ms": 165,
+       "wait_ms": 141,
+       "body": 136329
+      }
+     ]
+    }
+   ],
+   "components": {
+    "messages": 301,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 9.9,
+    "structuredClone_ms": 34,
+    "recordSignature_ms": 55.5,
+    "json_ms": 25.7,
+    "heap_mb": 86,
+    "rendered_mes": 100
+   },
+   "turns": [
+    {
+     "wall_ms": 6214,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 1300,
+       "in_chars": 62779
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 2547,
+       "in_chars": 61517
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 3756,
+       "in_chars": 71720
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 5127,
+       "validation_ms": 170,
+       "save_readback_ms": 1313,
+       "total_ms": 1483,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 303
+    },
+    {
+     "wall_ms": 6192,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 1327,
+       "in_chars": 62288
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 2565,
+       "in_chars": 59695
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 3899,
+       "in_chars": 71723
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 5107,
+       "validation_ms": 146,
+       "save_readback_ms": 1165,
+       "total_ms": 1311,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 305
+    },
+    {
+     "wall_ms": 6111,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 1357,
+       "in_chars": 62288
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 2667,
+       "in_chars": 58968
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 3894,
+       "in_chars": 71723
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 5154,
+       "validation_ms": 157,
+       "save_readback_ms": 1217,
+       "total_ms": 1374,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 307
+    }
+   ]
+  },
+  {
+   "label": "m500",
+   "file": "m500.jsonl",
+   "bytes": 9974470,
+   "open_ms": 969,
+   "saves": [
+    {
+     "ms": 2164,
+     "net": [
+      {
+       "api": "get",
+       "start": 463,
+       "ms": 266,
+       "wait_ms": 204,
+       "body": 215067
+      },
+      {
+       "api": "save",
+       "start": 1207,
+       "ms": 356,
+       "wait_ms": 336,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 1564,
+       "ms": 285,
+       "wait_ms": 212,
+       "body": 215299
+      }
+     ]
+    },
+    {
+     "ms": 1912,
+     "net": [
+      {
+       "api": "get",
+       "start": 443,
+       "ms": 237,
+       "wait_ms": 197,
+       "body": 215299
+      },
+      {
+       "api": "save",
+       "start": 1098,
+       "ms": 194,
+       "wait_ms": 175,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 1314,
+       "ms": 288,
+       "wait_ms": 202,
+       "body": 215299
+      }
+     ]
+    },
+    {
+     "ms": 1966,
+     "net": [
+      {
+       "api": "get",
+       "start": 425,
+       "ms": 281,
+       "wait_ms": 214,
+       "body": 215299
+      },
+      {
+       "api": "save",
+       "start": 1134,
+       "ms": 210,
+       "wait_ms": 190,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 1346,
+       "ms": 296,
+       "wait_ms": 179,
+       "body": 215299
+      }
+     ]
+    }
+   ],
+   "components": {
+    "messages": 501,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 16.6,
+    "structuredClone_ms": 60.8,
+    "recordSignature_ms": 92.3,
+    "json_ms": 48.1,
+    "heap_mb": 377,
+    "rendered_mes": 100
+   },
+   "turns": [
+    {
+     "wall_ms": 10361,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 2228,
+       "in_chars": 60933
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 4442,
+       "in_chars": 63551
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 6404,
+       "in_chars": 69110
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 8514,
+       "validation_ms": 158,
+       "save_readback_ms": 2057,
+       "total_ms": 2215,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 503
+    },
+    {
+     "wall_ms": 10561,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 2274,
+       "in_chars": 60354
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 4349,
+       "in_chars": 61354
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 6388,
+       "in_chars": 69110
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 8880,
+       "validation_ms": 188,
+       "save_readback_ms": 2443,
+       "total_ms": 2631,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 505
+    },
+    {
+     "wall_ms": 9952,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 2109,
+       "in_chars": 60354
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 4060,
+       "in_chars": 59840
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 6092,
+       "in_chars": 69110
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 8296,
+       "validation_ms": 159,
+       "save_readback_ms": 2158,
+       "total_ms": 2317,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 507
+    }
+   ]
+  },
+  {
+   "label": "m1000",
+   "file": "m1000.jsonl",
+   "bytes": 20842066,
+   "open_ms": 1573,
+   "saves": [
+    {
+     "ms": 3776,
+     "net": [
+      {
+       "api": "get",
+       "start": 969,
+       "ms": 450,
+       "wait_ms": 338,
+       "body": 409705
+      },
+      {
+       "api": "save",
+       "start": 2241,
+       "ms": 497,
+       "wait_ms": 457,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 2741,
+       "ms": 496,
+       "wait_ms": 347,
+       "body": 410113
+      }
+     ]
+    },
+    {
+     "ms": 3783,
+     "net": [
+      {
+       "api": "get",
+       "start": 904,
+       "ms": 482,
+       "wait_ms": 376,
+       "body": 410113
+      },
+      {
+       "api": "save",
+       "start": 2225,
+       "ms": 407,
+       "wait_ms": 365,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 2667,
+       "ms": 575,
+       "wait_ms": 431,
+       "body": 410113
+      }
+     ]
+    },
+    {
+     "ms": 4112,
+     "net": [
+      {
+       "api": "get",
+       "start": 939,
+       "ms": 562,
+       "wait_ms": 449,
+       "body": 410113
+      },
+      {
+       "api": "save",
+       "start": 2335,
+       "ms": 437,
+       "wait_ms": 395,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 2775,
+       "ms": 600,
+       "wait_ms": 400,
+       "body": 410113
+      }
+     ]
+    }
+   ],
+   "components": {
+    "messages": 1001,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 34.4,
+    "structuredClone_ms": 147.8,
+    "recordSignature_ms": 252.1,
+    "json_ms": 122.7,
+    "heap_mb": 466,
+    "rendered_mes": 100
+   },
+   "turns": [
+    {
+     "wall_ms": 20043,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 4246,
+       "in_chars": 61267
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 8356,
+       "in_chars": 63270
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 12454,
+       "in_chars": 70245
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 16796,
+       "validation_ms": 286,
+       "save_readback_ms": 4248,
+       "total_ms": 4533,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 1003
+    },
+    {
+     "wall_ms": 19795,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 4035,
+       "in_chars": 60874
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 8134,
+       "in_chars": 59165
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 12269,
+       "in_chars": 69961
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 16602,
+       "validation_ms": 305,
+       "save_readback_ms": 4232,
+       "total_ms": 4537,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 1005
+    },
+    {
+     "wall_ms": 20578,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 4269,
+       "in_chars": 60874
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 8365,
+       "in_chars": 58206
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 12435,
+       "in_chars": 69961
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 17011,
+       "validation_ms": 324,
+       "save_readback_ms": 4464,
+       "total_ms": 4788,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 1007,
+     "cpu": {
+      "profile_ms": 21452,
+      "self_ms_by_file": {
+       "v4/action_persistence.js": 7374,
+       "(idle)": 6082,
+       "(program)": 3401,
+       "fetch": 1983,
+       "(garbage collector)": 985,
+       "127.0.0.1:8123/script.js": 298,
+       "src/util.js": 218,
+       "send": 162,
+       "lib/jquery-3.5.1.min.js": 142,
+       "v4/runtime.js": 135,
+       "ui/projection.js": 83,
+       "scripts/openai.js": 76,
+       "querySelectorAll": 58,
+       "structuredClone": 46,
+       "src/knowledge.js": 40,
+       "scripts/keyboard.js": 33,
+       "127.0.0.1:8123/lib.js": 31,
+       "src/party.js": 24,
+       "src/host.js": 21,
+       "contains": 20,
+       "src/state.js": 19,
+       "v4/domain.js": 19,
+       "scripts/st-context.js": 18,
+       "avereth-engine/index.js": 16,
+       "query": 15,
+       "engine/MacroEngine.js": 11,
+       "scripts/tokenizers.js": 10,
+       "scripts/world-info.js": 7,
+       "view/turncard.js": 5,
+       "src/action_composer.js": 5,
+       "querySelector": 5,
+       "lib/eventemitter.js": 5,
+       "getAllResponseHeaders": 4,
+       "matches": 4,
+       "v4/request_control.js": 4,
+       "": 4,
+       "v4/scene_handles.js": 4,
+       "put": 4,
+       "open": 4,
+       "scripts/utils.js": 3
+      },
+      "self_ms_by_function": {
+       "(idle) @ (idle):0": 6082,
+       "canonical @ v4/action_persistence.js:8": 4149,
+       "(program) @ (program):0": 3401,
+       "fetch @ fetch:0": 1983,
+       "(anon) @ v4/action_persistence.js:8": 1040,
+       "(garbage collector) @ (garbage collector):0": 985,
+       "(anon) @ v4/action_persistence.js:65": 856,
+       "write @ v4/action_persistence.js:42": 697,
+       "save @ v4/action_persistence.js:86": 407,
+       "saveChat @ 127.0.0.1:8123/script.js:7395": 270,
+       "clone @ src/util.js:46": 164,
+       "send @ send:0": 162,
+       "historyKey @ v4/runtime.js:1080": 131,
+       "decodeSave @ v4/action_persistence.js:14": 95,
+       "(anon) @ v4/action_persistence.js:9": 83,
+       "populationInjectionPrompts @ scripts/openai.js:810": 60,
+       "querySelectorAll @ querySelectorAll:0": 58,
+       "verify @ v4/action_persistence.js:33": 47,
+       "structuredClone @ structuredClone:0": 46,
+       "rebuild @ ui/projection.js:49": 36,
+       "hash32 @ src/util.js:82": 35,
+       "stampOf @ ui/projection.js:18": 26,
+       "(anon) @ lib/jquery-3.5.1.min.js:2": 25,
+       "rememberMember @ src/party.js:616": 23,
+       "hasDisabledOrNotFocusableAncestor @ scripts/keyboard.js:138": 20,
+       "contains @ contains:0": 20,
+       "getContext @ scripts/st-context.js:115": 18,
+       "applyEvent @ src/state.js:151": 16,
+       "query @ query:5719": 15,
+       "(anon) @ src/knowledge.js:127": 15,
+       "ensure @ v4/domain.js:119": 15,
+       "l @ lib/jquery-3.5.1.min.js:2": 13,
+       "normText @ src/util.js:70": 12,
+       "se @ lib/jquery-3.5.1.min.js:2": 12,
+       "createLazyFields @ 127.0.0.1:8123/script.js:3375": 11,
+       "trigger @ lib/jquery-3.5.1.min.js:2": 11,
+       "current @ ui/projection.js:97": 10,
+       "ajax @ lib/jquery-3.5.1.min.js:2": 10,
+       "X @ lib/jquery-3.5.1.min.js:2": 9,
+       "countTokensOpenAIAsync @ scripts/tokenizers.js:846": 9
+      }
+     }
+    }
+   ]
+  },
+  {
+   "label": "m2500",
+   "file": "m2500.jsonl",
+   "bytes": 52550819,
+   "open_ms": 2975,
+   "saves": [
+    {
+     "ms": 9581,
+     "net": [
+      {
+       "api": "get",
+       "start": 2107,
+       "ms": 1352,
+       "wait_ms": 1061,
+       "body": 999361
+      },
+      {
+       "api": "save",
+       "start": 5561,
+       "ms": 1239,
+       "wait_ms": 1145,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 6801,
+       "ms": 1483,
+       "wait_ms": 930,
+       "body": 1000251
+      }
+     ]
+    },
+    {
+     "ms": 9692,
+     "net": [
+      {
+       "api": "get",
+       "start": 2282,
+       "ms": 1219,
+       "wait_ms": 926,
+       "body": 1000251
+      },
+      {
+       "api": "save",
+       "start": 5522,
+       "ms": 1079,
+       "wait_ms": 979,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 6630,
+       "ms": 1626,
+       "wait_ms": 1148,
+       "body": 1000251
+      }
+     ]
+    },
+    {
+     "ms": 9501,
+     "net": [
+      {
+       "api": "get",
+       "start": 2215,
+       "ms": 1201,
+       "wait_ms": 910,
+       "body": 1000251
+      },
+      {
+       "api": "save",
+       "start": 5487,
+       "ms": 1029,
+       "wait_ms": 940,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 6543,
+       "ms": 1505,
+       "wait_ms": 979,
+       "body": 1000251
+      }
+     ]
+    }
+   ],
+   "components": {
+    "messages": 2500,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 102.7,
+    "structuredClone_ms": 521.8,
+    "recordSignature_ms": 567.6,
+    "json_ms": 279.3,
+    "heap_mb": 1849,
+    "rendered_mes": 100
+   },
+   "turns": [
+    {
+     "wall_ms": 49205,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 10263,
+       "in_chars": 59444
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 20577,
+       "in_chars": 61716
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 30767,
+       "in_chars": 67728
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 41319,
+       "validation_ms": 574,
+       "save_readback_ms": 10306,
+       "total_ms": 10880,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 2502
+    },
+    {
+     "wall_ms": 50276,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 9949,
+       "in_chars": 58960
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 20607,
+       "in_chars": 57518
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 30766,
+       "in_chars": 67728
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 42085,
+       "validation_ms": 619,
+       "save_readback_ms": 11105,
+       "total_ms": 11724,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 2504
+    },
+    {
+     "wall_ms": 52218,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 10714,
+       "in_chars": 58960
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 21485,
+       "in_chars": 56337
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 32120,
+       "in_chars": 67727
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 43908,
+       "validation_ms": 675,
+       "save_readback_ms": 11512,
+       "total_ms": 12187,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 2506,
+     "cpu": {
+      "profile_ms": 53255,
+      "self_ms_by_file": {
+       "v4/action_persistence.js": 19360,
+       "(idle)": 16161,
+       "(program)": 6902,
+       "fetch": 5049,
+       "(garbage collector)": 2663,
+       "127.0.0.1:8123/script.js": 697,
+       "src/util.js": 620,
+       "v4/runtime.js": 330,
+       "send": 234,
+       "ui/projection.js": 204,
+       "lib/jquery-3.5.1.min.js": 158,
+       "structuredClone": 85,
+       "scripts/openai.js": 70,
+       "querySelectorAll": 67,
+       "src/party.js": 65,
+       "avereth-engine/index.js": 51,
+       "src/host.js": 44,
+       "127.0.0.1:8123/lib.js": 38,
+       "src/state.js": 38,
+       "src/knowledge.js": 36,
+       "scripts/keyboard.js": 35,
+       "scripts/tokenizers.js": 30,
+       "scripts/st-context.js": 27,
+       "v4/domain.js": 26,
+       "v4/scene_handles.js": 23,
+       "engine/MacroEngine.js": 18,
+       "query": 13,
+       "getAllResponseHeaders": 12,
+       "view/turncard.js": 12,
+       "": 11,
+       "scripts/world-info.js": 11,
+       "contains": 11,
+       "querySelector": 10,
+       "src/context.js": 9,
+       "matches": 8,
+       "v4/request_control.js": 8,
+       "src/retrieval.js": 8,
+       "util/StructuredCloneMap.js": 7,
+       "setTimeout": 6,
+       "src/action_composer.js": 5
+      },
+      "self_ms_by_function": {
+       "(idle) @ (idle):0": 16161,
+       "recordSignature @ v4/action_persistence.js:12": 10571,
+       "(program) @ (program):0": 6902,
+       "fetch @ fetch:0": 5049,
+       "(anon) @ v4/action_persistence.js:8": 2682,
+       "(garbage collector) @ (garbage collector):0": 2663,
+       "write @ v4/action_persistence.js:42": 2183,
+       "(anon) @ v4/action_persistence.js:65": 2059,
+       "save @ v4/action_persistence.js:86": 1202,
+       "saveChat @ 127.0.0.1:8123/script.js:7395": 644,
+       "clone @ src/util.js:46": 453,
+       "historyKey @ v4/runtime.js:1080": 328,
+       "decodeSave @ v4/action_persistence.js:14": 294,
+       "(anon) @ v4/action_persistence.js:9": 239,
+       "send @ send:0": 234,
+       "verify @ v4/action_persistence.js:33": 128,
+       "hash32 @ src/util.js:82": 123,
+       "rebuild @ ui/projection.js:49": 85,
+       "structuredClone @ structuredClone:0": 85,
+       "querySelectorAll @ querySelectorAll:0": 67,
+       "stampOf @ ui/projection.js:18": 67,
+       "rememberMember @ src/party.js:616": 65,
+       "populationInjectionPrompts @ scripts/openai.js:810": 56,
+       "atEnd @ avereth-engine/index.js:1176": 35,
+       "applyEvent @ src/state.js:151": 30,
+       "normText @ src/util.js:70": 29,
+       "countTokensOpenAIAsync @ scripts/tokenizers.js:846": 29,
+       "getContext @ scripts/st-context.js:115": 27,
+       "ajax @ lib/jquery-3.5.1.min.js:2": 23,
+       "(anon) @ lib/jquery-3.5.1.min.js:2": 23,
+       "send @ lib/jquery-3.5.1.min.js:2": 22,
+       "getExtensionPrompt @ 127.0.0.1:8123/script.js:3301": 22,
+       "hasDisabledOrNotFocusableAncestor @ scripts/keyboard.js:138": 20,
+       "current @ ui/projection.js:97": 17,
+       "ensure @ v4/domain.js:119": 17,
+       "firstChange @ ui/projection.js:43": 16,
+       "tokenize @ src/util.js:97": 14,
+       "query @ query:5719": 13,
+       "se @ lib/jquery-3.5.1.min.js:2": 12,
+       "trigger @ lib/jquery-3.5.1.min.js:2": 12
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "finished": "2026-12-02T20:42:01.713Z"
+}

@@ -1,0 +1,211 @@
+{
+ "tool": "st_hostzeit.mjs",
+ "engine": "<scratchpad>/product/avereth-engine",
+ "st": "/tmp/avereth-st-sandbox/SillyTavern",
+ "started": "2026-12-02T20:35:41.524Z",
+ "turns_per_chat": 2,
+ "saves_per_chat": 1,
+ "rows": [
+  {
+   "label": "user23",
+   "file": "user23.jsonl",
+   "bytes": 524115,
+   "open_ms": 567,
+   "saves": [
+    {
+     "ms": 334,
+     "net": [
+      {
+       "api": "get",
+       "start": 185,
+       "ms": 16,
+       "wait_ms": 13,
+       "body": 40871
+      },
+      {
+       "api": "save",
+       "start": 223,
+       "ms": 37,
+       "wait_ms": 35,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 263,
+       "ms": 50,
+       "wait_ms": 48,
+       "body": 40871
+      }
+     ]
+    }
+   ],
+   "components": {
+    "messages": 39,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 2.7,
+    "structuredClone_ms": 3.7,
+    "recordSignature_ms": 5.3,
+    "json_ms": 2.2,
+    "heap_mb": 87,
+    "rendered_mes": 39
+   },
+   "turns": [
+    {
+     "wall_ms": 1211,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 368,
+       "in_chars": 58264
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 683,
+       "in_chars": 59343
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 890,
+       "in_chars": 65334
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 1043,
+       "validation_ms": 89,
+       "save_readback_ms": 121,
+       "total_ms": 211,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 41
+    },
+    {
+     "wall_ms": 1181,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 359,
+       "in_chars": 57769
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 622,
+       "in_chars": 57901
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 830,
+       "in_chars": 65200
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 1006,
+       "validation_ms": 71,
+       "save_readback_ms": 161,
+       "total_ms": 232,
+       "status": "applied"
+      }
+     ],
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 43,
+     "cpu": {
+      "profile_ms": 1665,
+      "self_ms_by_file": {
+       "(idle)": 517,
+       "(program)": 424,
+       "v4/action_persistence.js": 244,
+       "127.0.0.1:8123/script.js": 62,
+       "fetch": 62,
+       "(garbage collector)": 59,
+       "lib/jquery-3.5.1.min.js": 37,
+       "scripts/openai.js": 30,
+       "querySelectorAll": 27,
+       "avereth-engine/index.js": 19,
+       "src/util.js": 17,
+       "scripts/keyboard.js": 13,
+       "127.0.0.1:8123/lib.js": 11,
+       "": 11,
+       "matches": 10,
+       "contains": 9,
+       "scripts/st-context.js": 9,
+       "v4/runtime.js": 7,
+       "parseFromString": 6,
+       "scripts/world-info.js": 5,
+       "query": 5,
+       "send": 5,
+       "setItem": 4,
+       "ui/projection.js": 4,
+       "querySelector": 4,
+       "structuredClone": 3,
+       "cloneNode": 3,
+       "engine/MacroEnvBuilder.js": 3,
+       "src/action_composer.js": 3,
+       "hasAttribute": 3,
+       "scrollTo": 2,
+       "view/turncard.js": 2,
+       "v4/catalog.js": 2,
+       "remove": 2,
+       "getPropertyValue": 2,
+       "scripts/itemized-prompts.js": 2,
+       "src/context.js": 2,
+       "getItem": 1,
+       "lib/eventemitter.js": 1,
+       "engine/MacroEngine.js": 1
+      },
+      "self_ms_by_function": {
+       "(idle) @ (idle):0": 517,
+       "(program) @ (program):0": 424,
+       "canonical @ v4/action_persistence.js:8": 134,
+       "fetch @ fetch:0": 62,
+       "(garbage collector) @ (garbage collector):0": 59,
+       "(anon) @ v4/action_persistence.js:8": 45,
+       "getExtensionPrompt @ 127.0.0.1:8123/script.js:3301": 42,
+       "populationInjectionPrompts @ scripts/openai.js:810": 30,
+       "querySelectorAll @ querySelectorAll:0": 27,
+       "(anon) @ v4/action_persistence.js:65": 24,
+       "write @ v4/action_persistence.js:42": 21,
+       "clone @ src/util.js:46": 14,
+       "atEnd @ avereth-engine/index.js:1176": 14,
+       "save @ v4/action_persistence.js:86": 12,
+       "saveChat @ 127.0.0.1:8123/script.js:7395": 10,
+       "matches @ matches:0": 10,
+       "contains @ contains:0": 9,
+       "e @ lib/jquery-3.5.1.min.js:2": 9,
+       "getContext @ scripts/st-context.js:115": 9,
+       "se @ lib/jquery-3.5.1.min.js:2": 8,
+       "hasDisabledOrNotFocusableAncestor @ scripts/keyboard.js:138": 6,
+       "parseFromString @ parseFromString:0": 6,
+       "historyKey @ v4/runtime.js:1080": 6,
+       "pixelBoxStyles @ lib/jquery-3.5.1.min.js:2": 5,
+       "query @ query:5719": 5,
+       "(anon) @ :1": 5,
+       "send @ send:0": 5,
+       "setItem @ setItem:0": 4,
+       "decodeSave @ v4/action_persistence.js:14": 4,
+       "querySelector @ querySelector:0": 4,
+       "(anon) @ :0": 3,
+       "structuredClone @ structuredClone:0": 3,
+       "rebuild @ ui/projection.js:49": 3,
+       "createLazyFields @ 127.0.0.1:8123/script.js:3375": 3,
+       "(anon) @ :5717": 3,
+       "test @ 127.0.0.1:8123/lib.js:2": 3,
+       "finishGenerating @ 127.0.0.1:8123/script.js:5329": 3,
+       "cloneNode @ cloneNode:0": 3,
+       "buildFromRawEnv @ engine/MacroEnvBuilder.js:81": 3,
+       "checkWorldInfo @ scripts/world-info.js:4709": 3
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "finished": "2026-12-02T20:35:52.508Z"
+}

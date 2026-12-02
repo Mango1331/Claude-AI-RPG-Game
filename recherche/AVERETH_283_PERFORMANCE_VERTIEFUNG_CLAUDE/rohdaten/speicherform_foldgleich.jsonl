@@ -1,0 +1,4 @@
+{"kopie":"m1000_f121.jsonl","nachrichten":[1001,1001],"ereignisse_gleich":true,"zustand_gleich":[[100,true],[200,true],[300,true],[400,true],[501,true],[601,true],[701,true],[801,true],[901,true],[1001,true]],"alle_gleich":true}
+{"kopie":"m1000_f121t.jsonl","nachrichten":[1001,1001],"ereignisse_gleich":true,"zustand_gleich":[[100,true],[200,true],[300,true],[400,true],[501,true],[601,true],[701,true],[801,true],[901,true],[1001,true]],"alle_gleich":true}
+{"kopie":"m2500_f121.jsonl","nachrichten":[2500,2500],"ereignisse_gleich":true,"zustand_gleich":[[250,true],[500,true],[750,true],[1000,true],[1250,true],[1500,true],[1750,true],[2000,true],[2250,true],[2500,true]],"alle_gleich":true}
+{"kopie":"m2500_f121t.jsonl","nachrichten":[2500,2500],"ereignisse_gleich":true,"zustand_gleich":[[250,true],[500,true],[750,true],[1000,true],[1250,true],[1500,true],[1750,true],[2000,true],[2250,true],[2500,true]],"alle_gleich":true}

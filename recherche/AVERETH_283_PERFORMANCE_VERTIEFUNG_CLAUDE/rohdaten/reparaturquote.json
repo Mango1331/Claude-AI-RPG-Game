@@ -1,0 +1,26 @@
+{
+ ">=263": {
+  "n": 111,
+  "repaired": 2,
+  "x_ms": 3077928,
+  "repair_extra_ms": 57533,
+  "repaired_share": 0.018,
+  "repair_extra_share_of_x": 0.0187
+ },
+ "207-262": {
+  "n": 111,
+  "repaired": 23,
+  "x_ms": 3883450,
+  "repair_extra_ms": 563879,
+  "repaired_share": 0.2072,
+  "repair_extra_share_of_x": 0.1452
+ },
+ "aelter/ohne Buildangabe": {
+  "n": 109,
+  "repaired": 14,
+  "x_ms": 2077741,
+  "repair_extra_ms": 167426,
+  "repaired_share": 0.1284,
+  "repair_extra_share_of_x": 0.0806
+ }
+}

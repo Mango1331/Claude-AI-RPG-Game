@@ -1,0 +1,7 @@
+[hz 6.9s] user23 open
+[hz 7.4s] user23 opened 567
+[hz 9.9s] user23 saves+components [334] {"messages":39,"mode":"story","encounter":false,"fold_ms":2.7,"structuredClone_ms":3.7,"recordSignature_ms":5.3,"json_ms":2.2,"heap_mb":87,"rendered_mes":39}
+user23 turn 1 1211 ms ["plan@368","narrator@683","extract@890"]
+user23 turn 2 1181 ms ["plan@359","narrator@622","extract@830"]
+user23 open 567 saves 334 {"messages":39,"mode":"story","encounter":false,"fold_ms":2.7,"structuredClone_ms":3.7,"recordSignature_ms":5.3,"json_ms":2.2,"heap_mb":87,"rendered_mes":39}
+EXIT 0

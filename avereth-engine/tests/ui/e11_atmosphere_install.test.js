@@ -244,3 +244,85 @@ test('T11 CLI: preview by default; after an installation the report (with the SH
     assert.match(ps, /--remove --confirm/);
     assert.match(ps, /-cne 'JA'/, 'removal only after an explicit JA');
 });
+
+// ---------------------------------------------------------------------------------------- .283 rest patch K2 (GPT-283-R4/R5)
+const quiet = (f) => { const log = console.log; console.log = () => {}; try { return f(); } finally { console.log = log; } };
+
+test('R4 a file that only looks like the installer\'s temporary file (OGG work file, record work file) is never written, moved or removed', () => {
+    const w = world();
+    const dir = path.dirname(target(w, 'music', 'x'));
+    fs.mkdirSync(dir, { recursive: true });
+    const foreignPart = target(w, 'music', 'avereth_music_road_exploration.ogg.avereth-part');
+    fs.writeFileSync(foreignPart, 'his own half file');
+    const foreignTmp = path.join(w.user, `${RECORD_NAME}.tmp`);
+    fs.writeFileSync(foreignTmp, 'his own notes');
+    const r = install({ ...w.opts, execute: true, ogg: true, convert: fakeOgg });
+    assert.equal(fs.readFileSync(foreignPart, 'utf8'), 'his own half file', 'the foreign work file is untouched');
+    assert.equal(fs.readFileSync(foreignTmp, 'utf8'), 'his own notes', 'the foreign record work file is untouched');
+    assert.equal(r.done.ogg.length, 6, JSON.stringify(r.done.failed));
+    assert.equal(readRecord({ userDir: fs.realpathSync(w.user) }).entries['assets/bgm/avereth_music_road_exploration.ogg'].action, 'ogg');
+    // no work file of the installer is left anywhere
+    const left = [...fs.readdirSync(dir), ...fs.readdirSync(w.user)].filter((n) => /avereth-tmp|\.avereth-part$/.test(n) && !n.endsWith('exploration.ogg.avereth-part'));
+    assert.deepEqual(left, []);
+});
+
+test('R4 a conversion that fails, or whose target appears meanwhile: only the installer\'s own work file is taken away; foreign and source files stay', () => {
+    const w = world();
+    const srcBefore = tree(w.src);
+    const half = (from, to) => { fs.writeFileSync(to, 'half'); throw new Error('encoder stopped'); };
+    const r = install({ ...w.opts, execute: true, ogg: true, convert: half });
+    assert.equal(r.done.ogg.length, 0);
+    assert.equal(r.done.failed.filter((f) => f.key.endsWith('.ogg')).length, 6);
+    const dir = path.dirname(target(w, 'music', 'x'));
+    assert.deepEqual(fs.readdirSync(dir).filter((n) => !/^avereth_music_[a-z0-9_]+\.(wav|mp3|flac)$/.test(n)), [], 'no OGG, no work file left');
+    // the target appears while converting (another program): it stays, nothing is recorded for it
+    const w2 = world();
+    const race = (from, to) => { fs.writeFileSync(to, 'OggS-test'); const t = to.replace(/\.[0-9a-f]+\.avereth-tmp$/, ''); if (t !== to && t.endsWith('.ogg') && !fs.existsSync(t)) fs.writeFileSync(t, 'his own ogg'); };
+    const r2 = install({ ...w2.opts, execute: true, ogg: true, convert: race });
+    assert.equal(r2.done.ogg.length, 0);
+    for (const f of w2.manifest.files.filter((x) => x.ogg)) assert.equal(fs.readFileSync(target(w2, f.kind, f.ogg), 'utf8'), 'his own ogg');
+    const rec = readRecord({ userDir: fs.realpathSync(w2.user) });
+    const copies = new Set(w2.manifest.files.filter((x) => x.ogg).map((x) => x.ogg));
+    assert.ok(!Object.keys(rec.entries).some((k) => copies.has(k.split('/').pop())), 'no OGG copy is claimed');
+    assert.deepEqual(tree(w.src), srcBefore, 'the pack is unchanged');
+});
+
+test('R4 user names "." and ".." and anything not directly under data/ are refused', () => {
+    const w = world();
+    assert.throws(() => install({ ...w.opts, user: '.' }), /Benutzer/);
+    assert.throws(() => install({ ...w.opts, user: '..' }), /Benutzer/);
+    assert.throws(() => check({ ...w.opts, user: '.' }), /Benutzer/);
+    assert.throws(() => remove({ ...w.opts, user: '.', confirm: true }), /Benutzer/);
+    // a user folder that is a link to another folder of data/ is refused as well
+    fs.mkdirSync(path.join(w.st, 'data', 'other-user'));
+    fs.symlinkSync(path.join(w.st, 'data', 'other-user'), path.join(w.st, 'data', 'linked-user'), 'dir');
+    assert.throws(() => install({ ...w.opts, user: 'linked-user' }), /Benutzer|Verknüpfung|nicht gefunden/);
+    assert.ok(!fs.existsSync(path.join(w.st, 'data', 'avereth_media_install.json')));
+});
+
+test('R5 exit codes: an incomplete installation or a wrong target is not 0; a correct target without its source file is fine; OGG stays optional; the preview writes nothing', () => {
+    const w = world();
+    const m = { manifest: w.manifest };
+    // a source file missing and not at the target: preview and installation report it (1); nothing written by the preview
+    fs.unlinkSync(path.join(w.src, 'audio', 'music', 'avereth_music_boss_determined_pursuit.wav'));
+    assert.equal(quiet(() => main(['--source', w.src, '--sillytavern', w.st], m)), 1, 'preview: the plan cannot complete');
+    assert.ok(!fs.existsSync(path.join(w.user, RECORD_NAME)) && !fs.existsSync(path.join(w.src, REPORT_NAME)), 'the preview writes nothing');
+    assert.equal(quiet(() => main(['--source', w.src, '--sillytavern', w.st, '--execute'], m)), 1, 'incomplete installation');
+    // the file arrives at the target by hand: complete, even without its source file
+    const boss = w.manifest.files.find((f) => f.name === 'avereth_music_boss_determined_pursuit.wav');
+    fs.writeFileSync(target(w, 'music', boss.name), body(boss));
+    assert.equal(quiet(() => main(['--source', w.src, '--sillytavern', w.st, '--execute'], m)), 0);
+    assert.equal(quiet(() => main(['--sillytavern', w.st, '--check-only'], m)), 0, 'no OGG copies: still complete');
+    // a target of the wrong size: the check is not 0
+    fs.appendFileSync(target(w, 'ambient', 'avereth_ambient_water_ammer.wav'), 'changed');
+    assert.equal(quiet(() => main(['--sillytavern', w.st, '--check-only'], m)), 1);
+    // a folder where a picture belongs: the installation is not 0
+    const w2 = world();
+    fs.mkdirSync(target(w2, 'background', 'avereth_ashbridge.png'), { recursive: true });
+    assert.equal(quiet(() => main(['--source', w2.src, '--sillytavern', w2.st, '--execute'], { manifest: w2.manifest })), 1);
+    // a requested OGG copy that fails is reported, the required files are complete: 0
+    const w3 = world();
+    const r = install({ ...w3.opts, execute: true, ogg: true, convert: () => { throw new Error('no encoder'); } });
+    assert.equal(r.problems.length, 0);
+    assert.equal(r.done.failed.length, 6);
+});

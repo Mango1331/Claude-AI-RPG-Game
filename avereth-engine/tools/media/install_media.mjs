@@ -24,6 +24,10 @@
 //     files the installer wrote, with target, action and the SHA256 actually written, updated only after a verified copy
 //   * removal deletes only recorded, unchanged files (same SHA256) at their recorded path; no record: nothing is deleted
 //   * the pack itself is only read; nothing is moved; no backup folder is made inside SillyTavern
+//   * rest patch GPT-283-R4: work files (an OGG in the making, the record before it is in place) get a unique name and are
+//     created exclusively; only a work file this run created is ever removed; a finished OGG is put in place without
+//     replacing anything; the user folder is a real folder directly under data/ ("." and ".." are no user)
+//   * rest patch GPT-283-R5: the exit code says whether the required files (not the optional OGG copies) are complete
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -35,7 +39,7 @@ export const MANIFEST_FILE = path.join(HERE, 'avereth_media_manifest.json');
 export const RECORD_NAME = 'avereth_media_install.json';
 export const REPORT_NAME = 'Avereth_Media_Installbericht.txt';
 const NAME_RE = /^[a-z0-9_.]+$/;
-const USER_RE = /^[A-Za-z0-9._-]+$/;
+const USER_RE = /^(?!\.{1,2}$)[A-Za-z0-9._-]+$/;
 
 export class InstallError extends Error {}
 
@@ -69,7 +73,9 @@ export function targetOf(sillytavern, user = 'default-user') {
     const userDir = path.join(stReal, 'data', user);
     const u = lstat(userDir);
     if (!u?.isDirectory() || u.isSymbolicLink()) throw new InstallError(`SillyTavern-Benutzer "${user}" nicht gefunden (${userDir}); ohne Konten heißt er default-user`);
-    if (!inside(path.join(stReal, 'data'), real(userDir))) throw new InstallError(`${userDir} führt aus SillyTavern hinaus`);
+    // a user folder is a real folder directly under data/ (never data/ itself, never through a link)
+    if (path.dirname(real(userDir)) !== real(path.join(stReal, 'data')) || path.basename(real(userDir)) !== user)
+        throw new InstallError(`SillyTavern-Benutzer "${user}": ${userDir} ist kein Benutzerordner direkt unter data\\`);
     return { st: stReal, user, userDir: real(userDir) };
 }
 
@@ -136,11 +142,25 @@ export function readRecord(t) {
     if (r.schema !== 'avereth-media-install-1') throw new InstallError(`${file}: unbekanntes Format`);
     return r;
 }
+/** A work file name nobody else has: <name>.<random>.avereth-tmp (created exclusively by the caller). */
+const workName = (file) => `${file}.${crypto.randomBytes(6).toString('hex')}.avereth-tmp`;
+/** Create a work file exclusively (fails if anything is there, a link included); returns its path. */
+function createWork(file, data = '') {
+    for (let i = 0; i < 5; i++) {
+        const tmp = workName(file);
+        let fd;
+        try { fd = fs.openSync(tmp, 'wx'); } catch (err) { if (err.code === 'EEXIST') continue; throw err; }
+        try { if (data) fs.writeSync(fd, data); } finally { fs.closeSync(fd); }
+        return tmp;
+    }
+    throw new Error('keine freie Arbeitsdatei');
+}
 function writeRecord(t, record) {
     const file = path.join(t.userDir, RECORD_NAME);
-    const tmp = `${file}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(record, null, 1) + '\n');
-    fs.renameSync(tmp, file);
+    const s = lstat(file);
+    if (s && (s.isSymbolicLink() || !s.isFile())) throw new InstallError(`${file} ist keine gewöhnliche Datei; Nachweis nicht geschrieben`);
+    const tmp = createWork(file, JSON.stringify(record, null, 1) + '\n');
+    try { fs.renameSync(tmp, file); } catch (err) { try { fs.unlinkSync(tmp); } catch { /* own work file */ } throw err; }
 }
 const newRecord = (t) => ({ schema: 'avereth-media-install-1', sillytavern: t.st, user: t.user, user_dir: t.userDir, entries: {}, history: [] });
 
@@ -169,6 +189,23 @@ export function checkTarget(t, manifest, source = null, record = readRecord(t)) 
         }
     }
     return { dirs, rows };
+}
+
+/**
+ * GPT-283-R5: the required files (never the optional OGG copies) that are not complete at the target: missing without a
+ * source file to copy, of another size, no ordinary file, or different and not replaced. A correct target counts even
+ * when its source file is missing.
+ */
+function requiredProblems(rows, copyable = new Set(), conflicts = []) {
+    const out = [];
+    for (const r of rows) {
+        if (r.ogg) continue;
+        if (r.status === 'missing' && !copyable.has(r.key)) out.push({ key: r.key, why: 'fehlt' });
+        else if (r.status === 'size_differs') out.push({ key: r.key, why: 'abweichende Größe' });
+        else if (r.status === 'foreign') out.push({ key: r.key, why: 'keine gewöhnliche Datei' });
+    }
+    for (const c of conflicts) if (!out.some((x) => x.key === c.key)) out.push({ key: c.key, why: 'abweichend, nicht ersetzt' });
+    return out;
 }
 
 function backupPath(backup, t, key) {
@@ -244,6 +281,8 @@ export function install(opts) {
                 fs.mkdirSync(path.dirname(bp), { recursive: true });
                 fs.copyFileSync(c.target, bp, fs.constants.COPYFILE_EXCL);
                 if (sha256(bp) !== prev) throw new Error('Sicherung nicht bestätigt; Ziel unverändert');
+                const now = lstat(c.target);
+                if (!now?.isFile() || now.isSymbolicLink() || sha256(c.target) !== prev) throw new Error('Ziel inzwischen verändert; nicht ersetzt');
                 fs.copyFileSync(c.from, c.target);
                 const h = sha256(c.target);
                 if (h !== c.sha256) throw new Error('Prüfsumme nach dem Ersetzen abweichend');
@@ -253,25 +292,42 @@ export function install(opts) {
             } catch (err) { done.failed.push({ key: c.key, error: err.message }); }
         }
         for (const c of plan.ogg) {
-            const tmp = `${c.target}.avereth-part`;
+            let tmp = null, placed = false;
             try {
-                if (lstat(c.target) || lstat(tmp)) throw new Error('inzwischen vorhanden');
-                (opts.convert || ffmpegConvert)(c.from, tmp, manifest.ogg.codec);
                 if (lstat(c.target)) throw new Error('inzwischen vorhanden');
-                fs.renameSync(tmp, c.target);
+                tmp = createWork(c.target); // our own, exclusively created work file; the encoder writes into it
+                (opts.convert || ffmpegConvert)(c.from, tmp, manifest.ogg.codec);
+                placeNew(tmp, c.target); // never over a file that appeared meanwhile
+                placed = true;
+                fs.unlinkSync(tmp); tmp = null;
                 const h = sha256(c.target);
                 record.entries[c.key] = { target: c.target, action: 'ogg', sha256: h, bytes: fs.statSync(c.target).size, from: c.of, at: at() };
                 writeRecord(t, record);
                 done.ogg.push(c.key);
             } catch (err) {
-                try { if (lstat(tmp)) fs.unlinkSync(tmp); } catch { /* left for the report */ }
-                done.failed.push({ key: c.key, error: err.message });
+                // only what this run made: its work file, and an OGG it put in place but could not record
+                if (tmp) { try { fs.unlinkSync(tmp); } catch { /* named in the report */ } }
+                if (placed && !record.entries[c.key]) { try { fs.unlinkSync(c.target); } catch { /* named in the report */ } }
+                done.failed.push({ key: c.key, error: err.message, optional: true });
             }
         }
         record.history.push({ at: at(), action: 'install', copied: done.copied.length, replaced: done.replaced.length, ogg: done.ogg.length, skipped: plan.skip.length, conflicts: plan.conflict.length, failed: done.failed.length });
         writeRecord(t, record);
     }
-    return { target: t, source, plan, done, executed: !!opts.execute };
+    // what is (after the run) or would be (preview: what the plan copies counts as done) still incomplete
+    const problems = opts.execute
+        ? requiredProblems(checkTarget(t, manifest, null, record).rows, new Set(), plan.conflict)
+        : requiredProblems(state.rows, new Set([...plan.copy, ...plan.replace].map((c) => c.key)), plan.conflict);
+    return { target: t, source, plan, done, executed: !!opts.execute, problems };
+}
+
+/** Put a finished work file at its target without replacing anything (a hard link fails if the target exists). */
+function placeNew(tmp, target) {
+    try { fs.linkSync(tmp, target); }
+    catch (err) {
+        if (err.code === 'EEXIST') throw new Error('inzwischen vorhanden');
+        fs.copyFileSync(tmp, target, fs.constants.COPYFILE_EXCL); // a file system without hard links
+    }
 }
 
 export function ffmpegAvailable() {
@@ -279,7 +335,8 @@ export function ffmpegAvailable() {
     return r.status === 0;
 }
 function ffmpegConvert(from, to, codec) {
-    const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-n', '-i', from, ...codec, '-f', 'ogg', to], { encoding: 'utf8' });
+    // -y: the output is the installer's own empty work file, created exclusively just before
+    const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', from, ...codec, '-f', 'ogg', to], { encoding: 'utf8' });
     if (r.status !== 0) throw new Error(`ffmpeg: ${(r.stderr || r.error?.message || `exit ${r.status}`).trim().slice(0, 300)}`);
 }
 
@@ -295,7 +352,8 @@ export function check(opts) {
         if (!s) changed.push({ key, status: 'fehlt' });
         else if (!s.isFile() || s.isSymbolicLink() || sha256(e.target) !== e.sha256) changed.push({ key, status: 'geändert' });
     }
-    return { target: t, rows: state.rows, record: !!record, changed };
+    const oggKeys = new Set(state.rows.filter((r) => r.ogg).map((r) => r.key));
+    return { target: t, rows: state.rows, record: !!record, changed, problems: requiredProblems(state.rows), changedRequired: changed.filter((c) => !oggKeys.has(c.key)) };
 }
 
 /** -Entfernen: only recorded, unchanged files at their recorded place; with confirm they are deleted. */
@@ -351,8 +409,9 @@ export function reportText(kind, r, manifest = loadManifest()) {
             `  keine gewöhnliche Datei (unberührt): ${p.foreign.length}`);
         if (r.executed) {
             L.push('', `Kopiert: ${r.done.copied.length}, ersetzt: ${r.done.replaced.length}, OGG: ${r.done.ogg.length}, Fehler: ${r.done.failed.length}`);
-            for (const f of r.done.failed) L.push(`  FEHLER ${f.key}: ${f.error}`);
+            for (const f of r.done.failed) L.push(`  ${f.optional ? 'OGG (optional) nicht erstellt' : 'FEHLER'} ${f.key}: ${f.error}`);
         }
+        if (r.problems) L.push(r.problems.length ? `UNVOLLSTÄNDIG: ${r.problems.length} Pflichtdatei(en) ${r.executed ? 'nicht korrekt am Ziel' : 'würden fehlen oder abweichen'} (${r.problems.slice(0, 12).map((x) => `${x.key}: ${x.why}`).join('; ')}${r.problems.length > 12 ? ' …' : ''})` : (r.executed ? 'Alle Pflichtdateien vollständig.' : 'Plan vollständig.'));
         L.push('');
     }
     if (r.rows) {
@@ -361,6 +420,7 @@ export function reportText(kind, r, manifest = loadManifest()) {
             L.push(`${kind}: vorhanden ${countBy(r.rows, kind, ['present', 'identical', 'conflict', 'size_differs'])}/${n}, fehlt ${countBy(r.rows, kind, ['missing'])}, Größe abweichend ${countBy(r.rows, kind, ['size_differs'])}`);
         }
         if (r.changed?.length) L.push(`Vom Installer angelegte, seither geänderte oder fehlende Dateien: ${r.changed.map((c) => `${c.key} (${c.status})`).join(', ')}`);
+        if (r.problems && !r.plan) L.push(r.problems.length ? `UNVOLLSTÄNDIG: ${r.problems.map((x) => `${x.key}: ${x.why}`).slice(0, 12).join('; ')}${r.problems.length > 12 ? ' …' : ''}` : 'Alle Pflichtdateien vollständig.');
         L.push('');
     }
     if (r.removable) {
@@ -413,8 +473,7 @@ export function main(argv = process.argv.slice(2), { manifest = loadManifest() }
     if (o.checkOnly) {
         const r = check(o);
         text = reportText('Prüfung', { ...r, recordEntries: readRecord(r.target)?.entries }, manifest);
-        const missing = r.rows.filter((x) => !x.ogg && x.status === 'missing').length;
-        code = missing || r.changed.length ? 1 : 0;
+        code = r.problems.length || r.changedRequired.length ? 1 : 0;
         const file = writeReport(o.source ? path.resolve(o.source) : null, text);
         console.log(text + (file ? `Bericht: ${file}\n` : ''));
     } else if (o.remove) {
@@ -428,7 +487,8 @@ export function main(argv = process.argv.slice(2), { manifest = loadManifest() }
         text = reportText(r.executed ? 'Installation' : 'Vorschau', { ...r, ...(after ? { rows: after.rows, recordEntries: readRecord(r.target)?.entries } : {}) }, manifest);
         const file = r.executed ? writeReport(r.source.dir, text) : null;
         console.log(text + (r.executed ? '' : 'Vorschau: nichts geändert. Installation mit --execute (PowerShell: -Ausfuehren).\n') + (file ? `Bericht: ${file}\n` : ''));
-        code = r.done.failed.length || (r.executed && r.plan.conflict.length) ? 1 : 0;
+        // incomplete required files: 1 (also for the preview: the plan cannot complete); a failed optional OGG copy is reported only
+        code = r.problems.length ? 1 : 0;
     }
     return code;
 }

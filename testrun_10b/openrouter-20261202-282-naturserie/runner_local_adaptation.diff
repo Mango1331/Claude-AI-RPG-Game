@@ -1,0 +1,93 @@
+diff --git a/avereth-engine/tools/st_live/live/driver.mjs b/avereth-engine/tools/st_live/live/driver.mjs
+index b9d054b2..8f8f032b 100644
+--- a/avereth-engine/tools/st_live/live/driver.mjs
++++ b/avereth-engine/tools/st_live/live/driver.mjs
+@@ -228,6 +228,23 @@ export class Driver {
+         return { started, chatId };
+     }
+ 
++    /** LOCAL .282 series adaptation (not committed): open an existing campaign chat file already placed in the instance. */
++    async openExisting(name, chatFile, expectedLength) {
++        const p = this.page;
++        if (!await this.welcomeDone()) this.setupNotes.push('SillyTavern\'s welcome screen did not settle within 30 s');
++        const chid = await p.evaluate((n) => SillyTavern.getContext().characters.findIndex((c) => c.name === n), name);
++        if (chid < 0) throw new Error(`the card "${name}" is not in the instance`);
++        await p.evaluate(async (id) => { await SillyTavern.getContext().selectCharacterById(String(id)); }, chid);
++        await p.waitForFunction(() => SillyTavern.getContext().chat.length >= 1, null, { timeout: 60000 });
++        await p.waitForTimeout(1500);
++        await p.evaluate(async (f) => { await SillyTavern.getContext().openCharacterChat(f); }, chatFile);
++        await p.waitForFunction(({ f, n }) => { const c = SillyTavern.getContext(); return c.getCurrentChatId() === f && c.chat.length === n; }, { f: chatFile, n: expectedLength }, { timeout: 90000 });
++        const started = await p.waitForFunction(() => (SillyTavern.getContext().chat[0]?.extra?.avereth?.events || []).some((e) => e.t === 'campaign.started'), null, { timeout: 30000 }).then(() => true).catch(() => false);
++        await p.waitForTimeout(3000);
++        this.testChat = await this.identity();
++        return { started, chatId: this.testChat.chatId, resumed: true };
++    }
++
+     /** Has SillyTavern's start settled: a chat open, or the welcome screen's messages unchanged for 2 s (at most 30 s)? */
+     async welcomeDone() {
+         let last = null;
+diff --git a/avereth-engine/tools/st_live/live/openrouter.mjs b/avereth-engine/tools/st_live/live/openrouter.mjs
+index da3b76b3..57f56013 100644
+--- a/avereth-engine/tools/st_live/live/openrouter.mjs
++++ b/avereth-engine/tools/st_live/live/openrouter.mjs
+@@ -3,7 +3,7 @@
+ // endpoint, proxy, model, include-body and player overrides are not reused.
+ import { routeOf } from './import_profile.mjs';
+ 
+-export const OPENROUTER_URL = 'https://openrouter.ai/api/v1';
++export const OPENROUTER_URL = process.env.AVERETH_OPENROUTER_GATEWAY_URL || 'https://openrouter.ai/api/v1'; // local .282 series: budget gate
+ export const OPENROUTER_MODEL = 'z-ai/glm-5.3-flash';
+ export const OPENROUTER_PROVIDER = 'wafer/us';
+ export const OPENROUTER_REASONING_EFFORT = 'low';
+diff --git a/avereth-engine/tools/st_live/live/run_live.mjs b/avereth-engine/tools/st_live/live/run_live.mjs
+index d08094bb..329c2f46 100644
+--- a/avereth-engine/tools/st_live/live/run_live.mjs
++++ b/avereth-engine/tools/st_live/live/run_live.mjs
+@@ -1,3 +1,4 @@
++import crypto from 'node:crypto';
+ import { loadContentPack } from '../../../src/content.js';
+ import { validateState } from '../../../src/validate.js';
+ import { foldChat } from '../../../src/host.js';
+@@ -103,6 +104,7 @@ export function options(argv = process.argv.slice(2), env = process.env) {
+     const o = { ...DEFAULTS, ...file, player: { ...DEFAULTS.player, ...(file.player || {}) }, configFile: fs.existsSync(cfgFile) ? cfgFile : null };
+     o.stDir = arg('--st') || o.stDir || env.AVERETH_ST_DIR || null;
+     for (const [k, f] of [['stUser', '--user'], ['card', '--card'], ['preset', '--preset'], ['guide', '--guide'], ['browser', '--browser'], ['runsDir', '--runs'], ['stData', '--st-data']]) if (arg(f)) o[k] = arg(f);
++    o.resumeChat = arg('--resume-chat') || null; // LOCAL .282 series adaptation (not committed)
+     if (arg('--fixture')) o.fixture = arg('--fixture');
+     if (o.fixture && !CLASS_FIXTURES.includes(o.fixture)) throw new Error(`Unknown fixture ${o.fixture}`);
+     if (arg('--player')) o.player.type = arg('--player');
+@@ -368,6 +370,17 @@ export async function run(o) {
+         log(`page open: ${conn.source} ${conn.model || ''}, ${conn.connected ? 'connected' : `NOT connected (${conn.status})`}`);
+         if (!conn.connected) { end = { kind: 'ui', why: `no connection to the provider (status "${conn.status}"); a provider without /models needs "Bypass status check" in the profile` }; throw new Error('stop'); }
+         if (conn.source !== imp.source || conn.stream) driver.setupNotes.push(`the page shows source ${conn.source}, streaming ${conn.stream}`);
++        if (o.resumeChat) {
++            // LOCAL .282 series adaptation (not committed): continue an exported campaign chat unchanged
++            const base = path.basename(o.resumeChat, '.jsonl');
++            const dst = path.join(inst.user, 'chats', setup.card, `${base}.jsonl`);
++            fs.mkdirSync(path.dirname(dst), { recursive: true });
++            const text = fs.readFileSync(o.resumeChat, 'utf8');
++            fs.writeFileSync(dst, text);
++            const n = text.split('\n').filter((l) => l.trim()).length - 1;
++            opened = await driver.openExisting(setup.card, base, n);
++            log(`RESUMED existing campaign chat "${base}" (${n} messages, sha256 ${crypto.createHash('sha256').update(text).digest('hex')})`);
++        } else
+         opened = await driver.openCard(setup.card, { chatName: `Avereth Live ${runId}` });
+         if (!opened.started) {
+             await driver.screenshot(g.check(path.join(runDir, 'screens', 'greeting-no-campaign.png')));
+@@ -533,14 +546,14 @@ export async function run(o) {
+             playerMilestone = ev.milestones.some(m => m.id === 'open_run_level' && m.reached)
+                 && nextMilestone(ev)?.id === 'class_accepted' ? 'class_accepted' : null;
+             if (ev.defeat) { await driver.screenshot(g.check(path.join(runDir, 'screens', `turn-${String(turn).padStart(3, '0')}-defeat.png`))); end = { kind: 'defeat', why: `turn ${ev.defeat.turn}: ${ev.defeat.why}` }; break; }
+-            if (finished(ev)) {
++            if (finished(ev) && !o.resumeChat) {
+                 if (o.fixture) {
+                     try { fixtureReload = await verifyFixtureReload(driver, chat); }
+                     catch (e) { fixtureReload = false; end = { kind: 'fixture_reload_failed', why: `all mechanic milestones reached; ${e.message}` }; log(`stopped: ${end.why}`); break; }
+                     if (!fixtureReload) { end = {kind:'fixture_reload_failed',why:'saved/reloaded class or feats changed'}; break; }
+                 } end = { kind: 'done', why: null }; log('all required milestones reached'); break; }
+             // Patch 8.4.2: the last milestone reached, the rest out of this run's reach: no turns played on for nothing
+-            if (settled(ev)) { end = { kind: 'incomplete', why: `the last milestone is reached; ${openText(ev)}` }; log(`stopped: ${end.why}`); break; }
++            if (settled(ev) && !o.resumeChat) { end = { kind: 'incomplete', why: `the last milestone is reached; ${openText(ev)}` }; log(`stopped: ${end.why}`); break; }
+             // a milestone that takes far too long: marked slow past its budget, the run stops at three times it
+             const reachedNow = ev.milestones.filter((m) => m.required && m.reached).length;
+             if (reachedNow > lastReached) { lastReached = reachedNow; since = turn; }

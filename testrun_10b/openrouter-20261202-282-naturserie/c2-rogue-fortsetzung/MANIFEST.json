@@ -1,0 +1,895 @@
+{
+  "series": "Avereth .282 natürliche OpenRouter-Spieltestserie 2026-12-02",
+  "run": "openrouter-20261202-282-naturserie-c2-rogue-fortsetzung",
+  "arm": "C2",
+  "class": "Rogue",
+  "profile": "npc-wary",
+  "seed": 8,
+  "productCommit": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
+  "build": "4.3.0-c.6.6.282",
+  "docsRef": "d5707a88ac8ef0fe29cbc9b34376a0b475171f1c",
+  "sillyTavern": {
+    "version": "1.19.0",
+    "commit": "7e8663cd9c184a550b37238218bdd32c6efc68e9",
+    "isolated": true,
+    "sourceProfile": "fresh throwaway ST data root, persona Alaric, no personal data"
+  },
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "wafer/us (only+order, allow_fallbacks false)",
+  "reasoning": {
+    "effort": "low"
+  },
+  "pricesConfirmed20261202": {
+    "promptPerM": "0.042",
+    "completionPerM": "0.184",
+    "cacheReadPerM": "0.041",
+    "context": 1048576,
+    "source": "GET /api/v1/models/z-ai/glm-5.3-flash/endpoints"
+  },
+  "maxPrice": {
+    "prompt": 0.042,
+    "completion": 0.184
+  },
+  "reservation": "full 1,048,576-token context at 0.045/M + max_tokens at 0.19/M per physical request",
+  "runnerLocalAdaptation": "tools/st_live/live/openrouter.mjs: OPENROUTER_URL from AVERETH_OPENROUTER_GATEWAY_URL (budget gate at 127.0.0.1:18551); otherwise unchanged product checkout",
+  "gatewaySha256": "c7794dd99f3f44f7f341c2bbb0814259a61d1f801aabd83a306876870fe21bde",
+  "runnerCommand": "node tools/st_live/live/run_live.mjs --openrouter --guide npc_pulse_test --scenario npc-wary --seed 8 --runs <dir> --read-pause-ms 5000",
+  "section": {
+    "campaign": "C",
+    "part": 2,
+    "resumedFrom": "/home/user/or282/runs/C/20261202-023600Z-npc_pulse_test/chat.jsonl",
+    "resumeChatSha256": "2458d7c766bfaee2a8123ef1c4042952ffa57b646ee123060f285638db13ddb2",
+    "extraArgs": "--max-turns 70 --resume-chat <chat.jsonl of previous section>"
+  },
+  "physicalRequests": 277,
+  "costUSD": "0.156604250",
+  "byRole": {
+    "probe": {
+      "calls": 1,
+      "costUSD": "0.00000135",
+      "prompt": 19,
+      "completion": 3,
+      "reasoning": 0,
+      "cached": 0,
+      "ms": 537,
+      "non200": 0
+    },
+    "player": {
+      "calls": 80,
+      "costUSD": "0.016257278",
+      "prompt": 347471,
+      "completion": 9927,
+      "reasoning": 2147,
+      "cached": 163072,
+      "ms": 98449,
+      "non200": 0
+    },
+    "plan": {
+      "calls": 65,
+      "costUSD": "0.040928608",
+      "prompt": 929248,
+      "completion": 14700,
+      "reasoning": 10388,
+      "cached": 804608,
+      "ms": 105696,
+      "non200": 0
+    },
+    "plan_repair": {
+      "calls": 9,
+      "costUSD": "0.005810626",
+      "prompt": 134809,
+      "completion": 1523,
+      "reasoning": 890,
+      "cached": 131584,
+      "ms": 10095,
+      "non200": 0
+    },
+    "narrator": {
+      "calls": 60,
+      "costUSD": "0.041538444",
+      "prompt": 836518,
+      "completion": 36486,
+      "reasoning": 10233,
+      "cached": 308736,
+      "ms": 290368,
+      "non200": 0
+    },
+    "extract": {
+      "calls": 60,
+      "costUSD": "0.050336788",
+      "prompt": 992406,
+      "completion": 51433,
+      "reasoning": 28197,
+      "cached": 807936,
+      "ms": 288221,
+      "non200": 0
+    },
+    "extract_repair": {
+      "calls": 2,
+      "costUSD": "0.001731156",
+      "prompt": 35438,
+      "completion": 1503,
+      "reasoning": 282,
+      "cached": 33792,
+      "ms": 6091,
+      "non200": 0
+    }
+  },
+  "runJson": {
+    "20261202-035459Z-npc_pulse_test": {
+      "end": {
+        "kind": "limit",
+        "why": "70 turns"
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "text": "I ease back a pace off the path edge, blade ready, and breathe to Corren, slow and clear: 'One broke downhill to the stream — the runner's still coming round the bend. Take the far side when it shows.'",
+          "decideMs": 2150,
+          "ok": true,
+          "ms": 17657,
+          "replyMs": 8631,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 2,
+          "text": "I hold steady, blade ready, and as the runner nears the bend I breathe across to Corren: 'Runner's almost on us — take the first one that shows, I'll hold the grey.'",
+          "decideMs": 1459,
+          "ok": true,
+          "ms": 13916,
+          "replyMs": 7649,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 3,
+          "text": "I lunge at the grey on the shingle, blade leading, driving it back toward the water so it can't rejoin the runner.",
+          "decideMs": 1357,
+          "ok": true,
+          "ms": 4526,
+          "replyMs": 1887,
+          "outcome": "engine",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 4,
+          "text": "Basic Attack at the grey on the shingle — driving it back toward the water.",
+          "decideMs": 788,
+          "ok": true,
+          "ms": 4700,
+          "replyMs": 2327,
+          "outcome": "engine",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 5,
+          "text": "Basic Attack at Downs Wolf A — driving it back toward the water.",
+          "decideMs": 1607,
+          "ok": true,
+          "ms": 16489,
+          "replyMs": 10625,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 6,
+          "text": "I back a slow step toward Corren's cover, blade still up, and murmur to him: \"Grey's past my reach and there are more shapes in the furze — don't move first. If either closes, we take it; otherwise we give back off the path together.\"",
+          "decideMs": 4154,
+          "ok": true,
+          "ms": 10969,
+          "replyMs": 6671,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 7,
+          "text": "I keep backing slowly up the slope beside Corren, blade up, giving ground until we're clear of the hollow.",
+          "decideMs": 2856,
+          "ok": true,
+          "ms": 13050,
+          "replyMs": 5807,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 8,
+          "text": "Once the wolves drop below the fold, I look to Corren. \"They won't chase uphill and they won't cross the water — that's their read. Contract wants three kills, though. Do we pick ground up here, or come back with more men? What's your call, Corren?\"",
+          "decideMs": 1353,
+          "ok": true,
+          "ms": 9625,
+          "replyMs": 4813,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 9,
+          "text": "I crouch beside Corren and look down at the cutting. \"Patience. We watch the hollow from the ridge till we know how many and where the den lays — no sense bleeding for a half-read today.\"",
+          "decideMs": 1331,
+          "ok": true,
+          "ms": 14279,
+          "replyMs": 5566,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 10,
+          "text": "I ease back off the ridge with Corren, keeping to the fold and moving quiet toward the steadings track, blade loose in hand until the hollow's out of reach.",
+          "decideMs": 1640,
+          "ok": true,
+          "ms": 13701,
+          "replyMs": 8507,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 11,
+          "text": "I meet the big man's eyes and answer plainly. \"We came off the hollow — there's a den at the stream bend, and I'd count six wolves around it. We watched from the ridge rather than bled for a half-read. You've lost sheep down there, I take it?\"",
+          "decideMs": 1195,
+          "ok": true,
+          "ms": 11472,
+          "replyMs": 5540,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 12,
+          "text": "I follow Whitlow toward the hut. \"Bread and the kettle are welcome — and we'll be back another day to take your six down. You mentioned nothing of Rook, the third name chalked under ours on the Guild board — did he ever come out here?\"",
+          "decideMs": 2076,
+          "ok": true,
+          "ms": 21077,
+          "replyMs": 9927,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 13,
+          "text": "I spread the bread and take the offer. \"Aye, your mouth's worth more than any map — the den's at the stream bend, pups in it. Best way, I'd think: dog them downwind, drive the pack off the bend toward your pens' side and take them as they scatter. How would you work it on that ground?\"",
+          "decideMs": 1398,
+          "ok": true,
+          "ms": 14808,
+          "replyMs": 7441,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 14,
+          "text": "I finish the bread and stand. \"Your bank plan it is, Whitlow — I'll meet you at the shrine fork at first light the day after tomorrow, wind falling in. Corren, one way in and one way past — we stand that bank together.\"",
+          "decideMs": 2780,
+          "ok": true,
+          "ms": 18434,
+          "replyMs": 7379,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 15,
+          "text": "I agree to Corren: \"Aye, we'll walk the bank ground this afternoon while the light's good — see the footing before the wolves do.\"",
+          "decideMs": 911,
+          "ok": true,
+          "ms": 21615,
+          "replyMs": 10432,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 16,
+          "text": "I mark where the hare was staring and say low to Corren, \"We read it — but slow, and from cover. Let's not walk that skyline; we skirt wide and see what's got the bend so quiet.\"",
+          "decideMs": 1710,
+          "ok": true,
+          "ms": 45284,
+          "replyMs": 31643,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 17,
+          "text": "I back slowly out of the thicket after Corren, blade out, keeping low and uphill toward the open downs — this fight is six of them and the wind's told them where we are.",
+          "decideMs": 1261,
+          "ok": true,
+          "ms": 20384,
+          "replyMs": 13596,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 18,
+          "text": "I shout down to Whitlow, loud and urgent: \"Wolves! Six of them, Whitlow — they're swinging up from the west flank, get behind us or get back to the steadings!\"",
+          "decideMs": 1324,
+          "ok": true,
+          "ms": 14685,
+          "replyMs": 6071,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 19,
+          "text": "I move to meet Whitlow and Corren on the rocks, blade out, and set myself against the two west wolves coming through the bracken — if they close on the dog or the old man, I take the nearest one.",
+          "decideMs": 3005,
+          "ok": true,
+          "ms": 16082,
+          "replyMs": 10123,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 20,
+          "text": "I hold my line on the rocks and take the nearest west wolf as it comes out of the bracken, blade low, striking for its shoulder the moment it's in reach.",
+          "decideMs": 1263,
+          "ok": true,
+          "ms": 6172,
+          "replyMs": 3449,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 21,
+          "text": "Downs Wolf B",
+          "decideMs": 972,
+          "ok": true,
+          "ms": 12797,
+          "replyMs": 7307,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 22,
+          "text": "I strike for Downs Wolf B's shoulder as it leaps.",
+          "decideMs": 1458,
+          "ok": true,
+          "ms": 13668,
+          "replyMs": 8586,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 23,
+          "text": "I run Piercing Thrust through the wolf gripping my arm.",
+          "decideMs": 1002,
+          "ok": true,
+          "ms": 10959,
+          "replyMs": 5850,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 24,
+          "text": "I run Piercing Thrust into Downs Wolf C while it's locked on Corren, aiming to finish it before it tears his arm open.",
+          "decideMs": 1313,
+          "ok": true,
+          "ms": 11590,
+          "replyMs": 6045,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 25,
+          "text": "I close the distance to Corren and Downs Wolf C to ENGAGED.",
+          "decideMs": 1541,
+          "ok": true,
+          "ms": 11053,
+          "replyMs": 5249,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 26,
+          "text": "I finish Downs Wolf C with a Piercing Thrust through its torn ribs before it can drag Corren down again.",
+          "decideMs": 1278,
+          "ok": true,
+          "ms": 25556,
+          "replyMs": 7710,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 27,
+          "text": "\"Alaric. And there's no price to argue over — Corren's arm comes first, and I'll walk down with you both.\" I offer Corren a shoulder and collect our pelts and fangs as we go.",
+          "decideMs": 1742,
+          "ok": true,
+          "ms": 22573,
+          "replyMs": 10989,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 28,
+          "text": "I help Corren onto the table and unwrap the tourniquet so she can see the arm.",
+          "decideMs": 1256,
+          "ok": true,
+          "ms": 14452,
+          "replyMs": 6932,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 29,
+          "text": "\"Two crowns now and one copper for the lamp,\" I say, laying the coins on her table. \"Stitch it well.\"",
+          "decideMs": 1191,
+          "ok": true,
+          "ms": 17966,
+          "replyMs": 11057,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 30,
+          "text": "#pay dec.pay.t88.1",
+          "decideMs": 1824,
+          "ok": true,
+          "ms": 3961,
+          "replyMs": 1066,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 31,
+          "text": "\"Two crowns now, the rest tomorrow when you change the dressing,\" I say, laying the two crowns beside the copper on her table. \"That's your price taken whole — stitch it well.\"",
+          "decideMs": 1607,
+          "ok": true,
+          "ms": 18496,
+          "replyMs": 9782,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 32,
+          "text": "\"No wound of mine — just bruises. But before you two go chasing the pack, mind the contract's still one wolf short; I'll turn it in and we can plan the gorse-bank walk after.\" I gather the pelts and fangs and head for the Guild hall.",
+          "decideMs": 1457,
+          "ok": true,
+          "ms": 15194,
+          "replyMs": 7149,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 33,
+          "text": "\"Two down clean, the third still out there — the hunt's open, and when I bring the third the tally closes same day, like you say.\" I take the slip back. \"And chalk a line under the pairing notice for me: downs wolf work, split fair — Corren knows where to find me.\"",
+          "decideMs": 3421,
+          "ok": true,
+          "ms": 14464,
+          "replyMs": 7888,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 34,
+          "text": "\"Fair enough — thanks for setting it straight, Sela. Rook's been up two days and nobody's bitten; I'll keep the notice as it stands.\" I head for the door with Corren. \"That gorse-bank walk — today suits me, while the light holds. Which way do you want to go in?\"",
+          "decideMs": 1322,
+          "ok": true,
+          "ms": 16644,
+          "replyMs": 7251,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 35,
+          "text": "\"Walk on,\" I say, and climb the shepherd's track with Corren toward the gorse bank.",
+          "decideMs": 1551,
+          "ok": true,
+          "ms": 16324,
+          "replyMs": 7292,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 36,
+          "text": "I climb the shepherd's track with Corren to the gorse bank above the wolf-road bowl, following his route past the shrine.",
+          "decideMs": 1414,
+          "ok": true,
+          "ms": 25077,
+          "replyMs": 11122,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 37,
+          "text": "\"Rim first — I'd rather know where the sheep broke through before anything's decided. Let's walk the top and read it with you, Corren.\"",
+          "decideMs": 1522,
+          "ok": true,
+          "ms": 17249,
+          "replyMs": 8540,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 38,
+          "text": "\"The wind's ours and the light's leaning — we stand it now. I'll wait at the shelf with my back to the wind and something rank for bait at the gap's mouth; if he noses up that road, the shelf will smell him first. You watch my back and mind your arm, Corren.\"",
+          "decideMs": 1544,
+          "ok": true,
+          "ms": 21259,
+          "replyMs": 11727,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 39,
+          "text": "I wait until its nose is on the pelt, then loose my crossbow at it from the shelf.",
+          "decideMs": 1255,
+          "ok": true,
+          "ms": 6709,
+          "replyMs": 3844,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 40,
+          "text": "\"Loosing now,\" I whisper, and attack the third wolf at the bait with my crossbow from the shelf.",
+          "decideMs": 1741,
+          "ok": true,
+          "ms": 4507,
+          "replyMs": 1711,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 41,
+          "text": "I aim down at the wolf from the shelf and shoot it with my crossbow.",
+          "decideMs": 1380,
+          "ok": true,
+          "ms": 10027,
+          "replyMs": 5201,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 42,
+          "text": "I hold my position on the shelf, crossbow reloaded, watching where the shot lands before anything moves.",
+          "decideMs": 1720,
+          "ok": true,
+          "ms": 13999,
+          "replyMs": 7483,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 43,
+          "text": "I hold still on the shelf and wait for the wolf to step either way, crossbow trained on the gap, as Corren suggested.",
+          "decideMs": 1399,
+          "ok": true,
+          "ms": 17293,
+          "replyMs": 9080,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 44,
+          "text": "\"We give it the night, Corren. It knows that furze better than we do, and I'd not be on this shelf blind. We come back with the sun on its side.\"",
+          "decideMs": 1427,
+          "ok": true,
+          "ms": 22405,
+          "replyMs": 11418,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 45,
+          "text": "\"The barn floor suits me, Corren — no sense walking an hour to Glassmere in the dark with that thing still in the furze. I'll ask Whitlow for the floor above the barn, then sleep until morning so we're both fresh.",
+          "decideMs": 1320,
+          "ok": true,
+          "ms": 29157,
+          "replyMs": 15963,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 46,
+          "text": "Whitlow, I'll take the loft above the barn for the night. What's the price of your wife's stew for me and Corren?",
+          "decideMs": 3820,
+          "ok": true,
+          "ms": 14743,
+          "replyMs": 6823,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 47,
+          "text": "Whitlow, you have a bargain — four coppers for the loft and the stew and bread for the two of us.",
+          "decideMs": 963,
+          "ok": true,
+          "ms": 17348,
+          "replyMs": 10194,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 48,
+          "text": "Whitlow, I buy the lot — loft, stew and bread for two — for four coppers total, and pay you the four.",
+          "decideMs": 1513,
+          "ok": true,
+          "ms": 17539,
+          "replyMs": 9972,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 49,
+          "text": "I press four copper into Whitlow's open palm and take his handshake on it.",
+          "decideMs": 1370,
+          "ok": true,
+          "ms": 15883,
+          "replyMs": 7304,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 50,
+          "text": "#pay dec.pay.t105.1",
+          "decideMs": 1711,
+          "ok": true,
+          "ms": 3955,
+          "replyMs": 1106,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 51,
+          "text": "#pay dec.pay.t105.1",
+          "decideMs": 1898,
+          "ok": true,
+          "ms": 3963,
+          "replyMs": 1023,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 52,
+          "text": "The coin's settled, Whitlow — four coppers, paid, and no more talk of it. I'll take that stew now, and the loft after.",
+          "decideMs": 1501,
+          "ok": true,
+          "ms": 15831,
+          "replyMs": 9399,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 53,
+          "text": "I settle onto the bench and eat the stew with Corren, then bed down in the barn loft for the night.",
+          "decideMs": 1132,
+          "ok": true,
+          "ms": 17523,
+          "replyMs": 10815,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 54,
+          "text": "Morning, Corren — that arm looks mended. Let's walk the gorse-bank funnel ground like you asked, and read it before the wolves do.",
+          "decideMs": 3177,
+          "ok": true,
+          "ms": 27451,
+          "replyMs": 9709,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 55,
+          "text": "Downwind end first, I say — below it, along the bank from the downwind side, and we read the funnel before we step into it.",
+          "decideMs": 1036,
+          "ok": true,
+          "ms": 25452,
+          "replyMs": 15279,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 56,
+          "text": "Then let's step back along the bank out of sight of that bend and read the hollow's far side from the ridge above before we pick our ground.",
+          "decideMs": 1330,
+          "ok": true,
+          "ms": 17958,
+          "replyMs": 8262,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 57,
+          "text": "Corren, that cold-blue flicker by the den-road — did you catch it? Before we pick our ground, I want a closer look at the bowl's low point where it winked.",
+          "decideMs": 3113,
+          "ok": true,
+          "ms": 24800,
+          "replyMs": 10541,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 58,
+          "text": "I'll take a careful look at it from where we crouch, without crossing — then my instinct says we mark it, tell Whitlow, and keep clear. Wolves are the job; whatever burned that patch without fire can keep its ground.",
+          "decideMs": 1751,
+          "ok": true,
+          "ms": 22299,
+          "replyMs": 8737,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 59,
+          "text": "We walk to the steadings and find Whitlow among the pens. \"Whitlow — we read your funnel ground. There's a strange patch at the bowl's low point, no fire but the ground's burned, and a cold-blue light winked there. We marked it with a cairn; keep the flock clear. Wolves' den's up-slope of the bowl, back from the funnel.\"",
+          "decideMs": 1528,
+          "ok": true,
+          "ms": 17380,
+          "replyMs": 7931,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 60,
+          "text": "We walk the ridge to Whitlow's steadings and find him among the pens. \"Whitlow — we read your funnel ground. There's a strange patch at the bowl's low point: ground burned with no fire, and a cold-blue light winked there. We marked it with a cairn — keep the flock clear. The wolves' den is up-slope of the bowl, back from the funnel.\"",
+          "decideMs": 1550,
+          "ok": true,
+          "ms": 18758,
+          "replyMs": 7747,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 61,
+          "text": "\"Then the sun's with us now, Whitlow — Corren and I will work the furze hollow this morning and see the third wolf done. Keep the dogs off our line if you can.\" I look to Corren. \"Ready to stand the funnel bank with me?\"",
+          "decideMs": 2033,
+          "ok": true,
+          "ms": 20076,
+          "replyMs": 12157,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 62,
+          "text": "I nod to Corren and set us: \"Stand the funnel bank with me — you take the south brake's downwind end where the drag-line runs in, and I'll hold the near lip above it. Nothing comes past either of us.\" I move quiet toward the near lip, watching the gorse for movement before we settle.",
+          "decideMs": 1619,
+          "ok": true,
+          "ms": 17359,
+          "replyMs": 10409,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 63,
+          "text": "I hold still on the lip and watch the brake below Corren without moving, keeping my mouth shut — let whatever's in there come to the funnel, and only signal Corren if it turns for him.",
+          "decideMs": 1870,
+          "ok": true,
+          "ms": 16481,
+          "replyMs": 8006,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 64,
+          "text": "I snap a low hiss to Corren — \"It's on you, a body off the hawthorn\" — and come off the lip fast with my sling ready, driving toward the wolf's flank to break its focus before it commits on him.",
+          "decideMs": 1729,
+          "ok": true,
+          "ms": 15659,
+          "replyMs": 7646,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 65,
+          "text": "\"Well thrown, Corren — you finished it and kept your feet on it. Let's skin this coat, then walk back to the Guild hall; contract's three and I want it turned in while the day's light. You'll get your share and a meal at Whitlow's word — midday's come and food's on me.\" I help him skin the pelt, then we set off toward the Adventurers' Guild hall in Caelreth to turn in the contract.",
+          "decideMs": 1610,
+          "ok": true,
+          "ms": 17563,
+          "replyMs": 8875,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 66,
+          "text": "I slide half the stack — three silver and five copper — across to Corren. \"Equal shares, as agreed. Now get that arm seen to; I'll owe you a look at the board come sundown.\" I glance at the fresh slip and the pairing board by the door.",
+          "decideMs": 2928,
+          "ok": true,
+          "ms": 16196,
+          "replyMs": 7991,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 67,
+          "text": "#pay dec.pay.t120.1",
+          "decideMs": 1229,
+          "ok": true,
+          "ms": 4596,
+          "replyMs": 1510,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 68,
+          "text": "#assign WIL 2 INT 1 VIT 2",
+          "decideMs": 1291,
+          "ok": true,
+          "ms": 4406,
+          "replyMs": 1353,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 69,
+          "text": "I turn from the counter. \"Stew's on me, then — lead the way, Corren, and we'll see the refreshed board after sundown.\"",
+          "decideMs": 1086,
+          "ok": true,
+          "ms": 21252,
+          "replyMs": 8071,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 70,
+          "text": "\"Rook gets what the board gives him, no more,\" I say, wiping the bowl with the last of the bread. \"Once you've seen that arm salved, I'll meet you back at the Guild hall to walk the gorse-bank funnel before the light goes — say when.\"",
+          "decideMs": 1418,
+          "ok": true,
+          "ms": 16134,
+          "replyMs": 7320,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        }
+      ],
+      "setup": {
+        "card": "Avereth V4",
+        "greeting": "runner",
+        "world": "Avereth World Lore v0.14",
+        "preset": "Avereth Narrator V4",
+        "source": "custom",
+        "via": "custom_url",
+        "model": "z-ai/glm-5.3-flash",
+        "stream": false,
+        "startStatsBonus": null,
+        "host": "127.0.0.1:18551"
+      },
+      "git": {
+        "commit": "920d1d7b8e4e",
+        "branch": "HEAD",
+        "dirty": [
+          "vereth-engine/tools/st_live/live/driver.mjs",
+          "avereth-engine/tools/st_live/live/openrouter.mjs",
+          "avereth-engine/tools/st_live/live/run_live.mjs"
+        ]
+      },
+      "guide": {
+        "id": "npc_pulse_test",
+        "chain": [
+          "npc_pulse_test"
+        ],
+        "files": [
+          "tools/st_live/live/guides/npc_pulse_test.json"
+        ]
+      },
+      "scenario": {
+        "id": "npc-wary",
+        "focus": "npc",
+        "baseClass": "Rogue"
+      },
+      "player": {
+        "type": "llm",
+        "readPauseMs": 5000,
+        "reasoning": {
+          "body": {
+            "reasoning_effort": "low"
+          },
+          "source": "profile",
+          "keys": [
+            "reasoning_effort"
+          ],
+          "note": "as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model"
+        },
+        "probe": {
+          "ok": true,
+          "status": 200,
+          "finish": "stop",
+          "content": "OK",
+          "reasoningChars": 0,
+          "error": null
+        },
+        "dropped": null
+      },
+      "seed": 8,
+      "timing": {
+        "totalMs": 1699011,
+        "stStartMs": 10522,
+        "setupMs": 24724,
+        "turns": 70,
+        "gameMs": 1112909,
+        "decideMs": 117481
+      }
+    }
+  }
+}

@@ -1,0 +1,927 @@
+{
+  "series": "Avereth .282 natürliche OpenRouter-Spieltestserie 2026-12-02",
+  "run": "openrouter-20261202-282-naturserie-c3-rogue-fortsetzung",
+  "arm": "C3",
+  "class": "Rogue",
+  "profile": "npc-wary",
+  "seed": 8,
+  "productCommit": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
+  "build": "4.3.0-c.6.6.282",
+  "docsRef": "d5707a88ac8ef0fe29cbc9b34376a0b475171f1c",
+  "sillyTavern": {
+    "version": "1.19.0",
+    "commit": "7e8663cd9c184a550b37238218bdd32c6efc68e9",
+    "isolated": true,
+    "sourceProfile": "fresh throwaway ST data root, persona Alaric, no personal data"
+  },
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "wafer/us (only+order, allow_fallbacks false)",
+  "reasoning": {
+    "effort": "low"
+  },
+  "pricesConfirmed20261202": {
+    "promptPerM": "0.042",
+    "completionPerM": "0.184",
+    "cacheReadPerM": "0.041",
+    "context": 1048576,
+    "source": "GET /api/v1/models/z-ai/glm-5.3-flash/endpoints"
+  },
+  "maxPrice": {
+    "prompt": 0.042,
+    "completion": 0.184
+  },
+  "reservation": "full 1,048,576-token context at 0.045/M + max_tokens at 0.19/M per physical request",
+  "runnerLocalAdaptation": "tools/st_live/live/openrouter.mjs: OPENROUTER_URL from AVERETH_OPENROUTER_GATEWAY_URL (budget gate at 127.0.0.1:18551); otherwise unchanged product checkout",
+  "gatewaySha256": "c7794dd99f3f44f7f341c2bbb0814259a61d1f801aabd83a306876870fe21bde",
+  "runnerCommand": "node tools/st_live/live/run_live.mjs --openrouter --guide npc_pulse_test --scenario npc-wary --seed 8 --runs <dir> --read-pause-ms 5000",
+  "section": {
+    "campaign": "C",
+    "part": 3,
+    "resumedFrom": "/home/user/or282/runs/C2/20261202-035459Z-npc_pulse_test/chat.jsonl",
+    "resumeChatSha256": "fd71754f06b0578b03ce983aecc6619220c974ccdf90eeb695aa0d164a6db2b0",
+    "extraArgs": "--max-turns 70 --resume-chat <chat.jsonl of previous section>"
+  },
+  "physicalRequests": 288,
+  "costUSD": "0.162521548",
+  "byRole": {
+    "probe": {
+      "calls": 1,
+      "costUSD": "0.00000135",
+      "prompt": 19,
+      "completion": 3,
+      "reasoning": 0,
+      "cached": 0,
+      "ms": 556,
+      "non200": 0
+    },
+    "player": {
+      "calls": 84,
+      "costUSD": "0.016777936",
+      "prompt": 361480,
+      "completion": 9648,
+      "reasoning": 2515,
+      "cached": 179456,
+      "ms": 130848,
+      "non200": 0
+    },
+    "plan": {
+      "calls": 69,
+      "costUSD": "0.044364916",
+      "prompt": 1019510,
+      "completion": 12949,
+      "reasoning": 8364,
+      "cached": 837120,
+      "ms": 220193,
+      "non200": 0
+    },
+    "narrator": {
+      "calls": 62,
+      "costUSD": "0.042165802",
+      "prompt": 852381,
+      "completion": 36891,
+      "reasoning": 9832,
+      "cached": 422144,
+      "ms": 239904,
+      "non200": 0
+    },
+    "extract": {
+      "calls": 62,
+      "costUSD": "0.052978182",
+      "prompt": 1049087,
+      "completion": 52874,
+      "reasoning": 28301,
+      "cached": 812288,
+      "ms": 258491,
+      "non200": 0
+    },
+    "extract_repair": {
+      "calls": 3,
+      "costUSD": "0.002606702",
+      "prompt": 52771,
+      "completion": 2394,
+      "reasoning": 861,
+      "cached": 50176,
+      "ms": 9596,
+      "non200": 0
+    },
+    "board": {
+      "calls": 2,
+      "costUSD": "0.001079672",
+      "prompt": 7600,
+      "completion": 4133,
+      "reasoning": 885,
+      "cached": 0,
+      "ms": 12694,
+      "non200": 0
+    },
+    "plan_repair": {
+      "calls": 3,
+      "costUSD": "0.001996932",
+      "prompt": 45942,
+      "completion": 611,
+      "reasoning": 285,
+      "cached": 45056,
+      "ms": 5848,
+      "non200": 0
+    },
+    "forge": {
+      "calls": 1,
+      "costUSD": "0.000027972",
+      "prompt": 390,
+      "completion": 63,
+      "reasoning": 0,
+      "cached": 0,
+      "ms": 732,
+      "non200": 0
+    },
+    "board_repair": {
+      "calls": 1,
+      "costUSD": "0.000522084",
+      "prompt": 5502,
+      "completion": 1601,
+      "reasoning": 20,
+      "cached": 3584,
+      "ms": 4475,
+      "non200": 0
+    }
+  },
+  "runJson": {
+    "20261202-052858Z-npc_pulse_test": {
+      "end": {
+        "kind": "limit",
+        "why": "70 turns"
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "text": "I finish the meal, pay what's owed, and head for the Guild hall to meet Corren at the door before we walk the gorse-bank funnel.",
+          "decideMs": 2736,
+          "ok": true,
+          "ms": 12682,
+          "replyMs": 6606,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 2,
+          "text": "I sit on the bench by the door to wait for Corren, and ask the clerk if I can chalk a line on the pairing board now or if it waits for the sundown refresh.",
+          "decideMs": 2002,
+          "ok": true,
+          "ms": 18168,
+          "replyMs": 8362,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 3,
+          "text": "I stand and shoulder my kit. \"Ready now — let's read that funnel while the light's low.\"",
+          "decideMs": 949,
+          "ok": true,
+          "ms": 16347,
+          "replyMs": 7691,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 4,
+          "text": "\"We heard that too — that snarl says they're closer than the hollow. Let's not go down into their ground with light running out; we stand the gap at dusk, downwind, like you read it.\"",
+          "decideMs": 2090,
+          "ok": true,
+          "ms": 14041,
+          "replyMs": 7355,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 5,
+          "text": "I stay still at Corren's side, eyes on the swaying stem, bow ready in case something breaks from the gorse.",
+          "decideMs": 1968,
+          "ok": true,
+          "ms": 27749,
+          "replyMs": 9057,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 6,
+          "text": "I breathe it barely aloud: \"Slip out easy while they're thick in the east bank — let's give the dark the road home and come back at them fresh with daylight.\"",
+          "decideMs": 1692,
+          "ok": true,
+          "ms": 18507,
+          "replyMs": 9588,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 7,
+          "text": "\"Sleep well, Corren — we've a hunt to plan at daylight. I'll take a roof at the Guild and leave you a line on the board.",
+          "decideMs": 984,
+          "ok": true,
+          "ms": 24219,
+          "replyMs": 17930,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 8,
+          "text": "I walk the hundred paces to the Guild hall, go in, and ask about a bed for the night.",
+          "decideMs": 1427,
+          "ok": true,
+          "ms": 15468,
+          "replyMs": 9682,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 9,
+          "text": "\"Guild business, and a bed after. I've read the wolf ground east of the wall — the hollow funnel past the shelf pasture — and I'll chalk a line for Corren on the pairing board: wolves numbered, gap mapped, daylight hunt planned. First, though — what's a bed and supper cost?\"",
+          "decideMs": 1333,
+          "ok": true,
+          "ms": 15872,
+          "replyMs": 7303,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 10,
+          "text": "\"Bed and supper, then.\" I pay the four copper, take the chalk, and write a plain line on the pairing board — wolves at the hollow past the shelf pasture, east of the wall; gap mapped, hunt at daylight, find Rook",
+          "decideMs": 1147,
+          "ok": true,
+          "ms": 18099,
+          "replyMs": 7581,
+          "outcome": "story",
+          "milestone": null
+        },
+        {
+          "turn": 11,
+          "text": "I go upstairs, settle into the straw tick, and sleep until morning.",
+          "decideMs": 1285,
+          "ok": true,
+          "ms": 11650,
+          "replyMs": 6139,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 12,
+          "text": "Morning, Sela. Any paper on the board for the wolf hollow past the shelf pasture after last night's refresh? I'll take it if it's there — and if Corren or a Rook comes asking, they know where I am.",
+          "decideMs": 1142,
+          "ok": true,
+          "ms": 26074,
+          "replyMs": 16547,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 13,
+          "text": "\"I'll take the Whitlow wolf paper, Merra — Cull the Downs Wolf Pack. Take the fee and log it under me.\"",
+          "decideMs": 4680,
+          "ok": true,
+          "ms": 13484,
+          "replyMs": 7384,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 14,
+          "text": "Before I head out, Merra — is there porridge going? I'll pay for a bowl if the kitchen's selling, then I'm for the North Downs.",
+          "decideMs": 1462,
+          "ok": true,
+          "ms": 19363,
+          "replyMs": 10397,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 15,
+          "text": "\"Morning, mistress. I'm Alaric — I've got the Guild paper for the wolf pack in the hollow east of here. Are you one of the Whitlows, and have the wolves been troubling the flock lately?\"",
+          "decideMs": 1429,
+          "ok": true,
+          "ms": 14465,
+          "replyMs": 7116,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 16,
+          "text": "I head down the track to the long stone byre with the slater's mark and knock, asking for Emmet Whitlow: I've the Guild paper for the wolf pack, and Corren said he'd walk the gorse-bank funnel ground with me today or tomorrow before we take them on.",
+          "decideMs": 1164,
+          "ok": true,
+          "ms": 17970,
+          "replyMs": 9319,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 17,
+          "text": "\"Terms after, if you'll have it so — but Corren meant to walk the funnel with me today or tomorrow. If I stand it this afternoon without him, I'll keep to the windward rim and only read sign, no closer. Shall we go while the light's good?\"",
+          "decideMs": 1732,
+          "ok": true,
+          "ms": 19725,
+          "replyMs": 10247,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 18,
+          "text": "I follow Whitlow out to the west rim along the shelf edge, keep to the windward side, and read the ground for the wolves' road, lie and numbers — sign only, standing off the brown seam.",
+          "decideMs": 1257,
+          "ok": true,
+          "ms": 19778,
+          "replyMs": 9028,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 19,
+          "text": "I stay still and keep watching the yearling, reading what it eats and whether others answer it — then I ease back off the rim with Whitlow without spooking it, and say low: first light tomorrow, then, with you at the funnel mouth.",
+          "decideMs": 1266,
+          "ok": true,
+          "ms": 22843,
+          "replyMs": 10249,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 20,
+          "text": "I walk back down to the byre with Whitlow. \"That burned patch worries me more than the wolves, to be honest. This hedge-priest, Glassmere-way — how long till word reaches him, and is the flock penned off the low side tonight?\"",
+          "decideMs": 1978,
+          "ok": true,
+          "ms": 16273,
+          "replyMs": 9380,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 21,
+          "text": "\"I'll bide, thank you — bread and the dry corner suit me fine. One thing first: ask the shrine lad to carry word tonight if he will; and if Corren comes by before dusk, I'd walk the funnel with him as promised. Otherwise I'll rest till first light.\"",
+          "decideMs": 1217,
+          "ok": true,
+          "ms": 22428,
+          "replyMs": 16015,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 22,
+          "text": "I get up and join Whitlow: \"I'll help with the hurdles and the pen — show me what needs holding fast before this floods the yard.\"",
+          "decideMs": 1147,
+          "ok": true,
+          "ms": 15977,
+          "replyMs": 7079,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 23,
+          "text": "I help Whitlow see the shrine lad off if he's willing, then settle back into my dry corner to rest till first light.",
+          "decideMs": 1334,
+          "ok": true,
+          "ms": 25503,
+          "replyMs": 13319,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 24,
+          "text": "I hold at the byre doorway, shout to Whitlow — \"Three wolves at the pen, one's already on the rail!\" — and keep my knife and sling ready to drive them off the hurdle line without stepping out alone.",
+          "decideMs": 2012,
+          "ok": true,
+          "ms": 15859,
+          "replyMs": 7436,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 25,
+          "text": "I stay in the lit doorway with the lamp at the glass, sling a stone at the nearest low wolf on the hurdle line to turn it, and shout back to Whitlow: \"The grey-scarred one's driving them — if the rail wolf comes over, the dogs and I take it together!\"",
+          "decideMs": 1680,
+          "ok": true,
+          "ms": 8747,
+          "replyMs": 5639,
+          "outcome": "engine",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 26,
+          "text": "I sling the stone at the nearest low wolf on the hurdle line — Downs Wolf E — to turn it away from the pen, and call to Whitlow that I'm holding the doorway light on them.",
+          "decideMs": 1242,
+          "ok": true,
+          "ms": 17427,
+          "replyMs": 8524,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 27,
+          "text": "I move along the byre's lit wall to the pen corner to back Whitlow up, knife ready, keeping the lamp light with me — \"I've got your back at the corner; if they come over the rail, we take them against the post together.\"",
+          "decideMs": 2252,
+          "ok": true,
+          "ms": 15862,
+          "replyMs": 8256,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 28,
+          "text": "I hold at the corner with Whitlow, knife ready, and only strike the instant the digging wolf comes over the rail — no lunge, no step past the post.",
+          "decideMs": 2310,
+          "ok": true,
+          "ms": 14078,
+          "replyMs": 7182,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 29,
+          "text": "I hold at the corner, knife low at the digging wolf, and tell Whitlow low: \"I'll mind the digger and the rail — you watch the big one's flanking move, and shout the moment it commits.\"",
+          "decideMs": 14227,
+          "ok": true,
+          "ms": 15757,
+          "replyMs": 7167,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 30,
+          "text": "I hurl the lamp's light wide — swing it full onto the big one and its flanker to strip their cover — and tell Whitlow: \"Now, while they're lit — take the big one, I'll take the flanker!\"",
+          "decideMs": 24364,
+          "ok": true,
+          "ms": 65669,
+          "replyMs": 61986,
+          "outcome": "soft_continued",
+          "softFailure": "commands[0] (other): \"quote\" is missing; commands[0] (other): quote must be his exact words from the message",
+          "unresolvedActions": null,
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 31,
+          "text": "I swing the lamp out over the rails to throw its light full on the big wolf and its flanker, and call to Whitlow: \"Take the big one — I'll take the flanker!\"",
+          "decideMs": 1219,
+          "ok": true,
+          "ms": 16232,
+          "replyMs": 8914,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 32,
+          "text": "I step in and sling a stone at the digger — Downs Wolf F — before it slips through the lifted-bar gap in the rail.",
+          "decideMs": 2107,
+          "ok": true,
+          "ms": 18859,
+          "replyMs": 8008,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 33,
+          "text": "I vault the rail and attack the digger, Downs Wolf F, with my knife to drive it off the ewes before it can drag one through the gap.",
+          "decideMs": 1911,
+          "ok": true,
+          "ms": 16645,
+          "replyMs": 9073,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 34,
+          "text": "I use Razor Cut on Downs Wolf E to end it before it bites again.",
+          "decideMs": 1332,
+          "ok": true,
+          "ms": 13221,
+          "replyMs": 7612,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 35,
+          "text": "I finish Downs Wolf E with a Piercing Thrust before it can pounce again.",
+          "decideMs": 895,
+          "ok": true,
+          "ms": 24858,
+          "replyMs": 11677,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 36,
+          "text": "I accept the new skill, Rushing Keen Strike. Then I drag the two dead wolves out of the pen by the rail to save the pelts, and follow Whitlow to the house to get my bites cleaned and stitched.",
+          "decideMs": 1478,
+          "ok": true,
+          "ms": 21632,
+          "replyMs": 11781,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 37,
+          "text": "I thank Whitlow for the stitching, settle by the hearth, and sleep until first light — we have a yearling to hunt at dawn.",
+          "decideMs": 1706,
+          "ok": true,
+          "ms": 16039,
+          "replyMs": 8709,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 38,
+          "text": "I eat the porridge, grab my gear, and head out with Whitlow and the dogs toward the funnel mouth — we hunt the yearling in the mist.",
+          "decideMs": 1090,
+          "ok": true,
+          "ms": 17519,
+          "replyMs": 11422,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 39,
+          "text": "I take the lead from Whitlow and set myself at the narrow mouth of the funnel, knife loose and dogs at heel, then tell him I'm ready for his whistle.",
+          "decideMs": 3289,
+          "ok": true,
+          "ms": 17417,
+          "replyMs": 10384,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 40,
+          "text": "I keep my eyes down the funnel, knife ready, and cut the yearling the moment it bursts through the gap — the western howls can wait until Whitlow's driven beast is down.",
+          "decideMs": 1893,
+          "ok": true,
+          "ms": 22698,
+          "replyMs": 19511,
+          "outcome": "engine",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 41,
+          "text": "I cut the yearling with a Piercing Thrust the instant it bursts through the gap.",
+          "decideMs": 973,
+          "ok": true,
+          "ms": 5921,
+          "replyMs": 2739,
+          "outcome": "engine",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 42,
+          "text": "I hold my position at the gap, knife low, and wait for the yearling to actually come through before I strike — Whitlow's 'Coming!' was the warning, not the arrival.",
+          "decideMs": 1375,
+          "ok": true,
+          "ms": 18794,
+          "replyMs": 9641,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 43,
+          "text": "\"They're running hungry and now they've a yearling with them — that's four mouths, not two. I'd follow at a distance and scout before committing; if they've stopped to feed, we might catch them fixed on the kill. Do your dogs have the yearling's line, or will I follow it alone?\"",
+          "decideMs": 2349,
+          "ok": true,
+          "ms": 21035,
+          "replyMs": 8118,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 44,
+          "text": "I'll follow the line into the furze on my own, then — scout them at a distance and fall back if they're not fixed on a kill. Where does Hedley's ground start, so I don't cross into it?",
+          "decideMs": 2300,
+          "ok": true,
+          "ms": 19431,
+          "replyMs": 9666,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 45,
+          "text": "I stay downwind at the rim and pick my moment — when the lifted-head wolf settles back to the kill, I slip forty paces closer and strike it from behind with a Piercing Thrust.",
+          "decideMs": 1847,
+          "ok": true,
+          "ms": 6489,
+          "replyMs": 3322,
+          "outcome": "engine",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 46,
+          "text": "I strike Downs Wolf G from behind with a Piercing Thrust when it settles back to the kill.",
+          "decideMs": 1000,
+          "ok": true,
+          "ms": 18469,
+          "replyMs": 7311,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 47,
+          "text": "I move down the game trail into ENGAGED range of Downs Wolf G from behind, then strike it with a Piercing Thrust — and back out of reach immediately after.",
+          "decideMs": 1574,
+          "ok": true,
+          "ms": 7281,
+          "replyMs": 3723,
+          "outcome": "engine",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 48,
+          "text": "I slip down the game trail alone, keeping low and quiet, until I am in ENGAGED range of Downs Wolf G's blind side — that is my whole move this turn; the strike comes next.",
+          "decideMs": 2622,
+          "ok": true,
+          "ms": 34415,
+          "replyMs": 26255,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 49,
+          "text": "I strike Downs Wolf G's blind side with a Piercing Thrust, then step back out of reach behind the game trail's furze.",
+          "decideMs": 1146,
+          "ok": true,
+          "ms": 6101,
+          "replyMs": 2537,
+          "outcome": "engine",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 50,
+          "text": "I strike Downs Wolf G's blind side with a Piercing Thrust.",
+          "decideMs": 2297,
+          "ok": true,
+          "ms": 16273,
+          "replyMs": 6754,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 51,
+          "text": "I slip quietly over the open pale ground to ENGAGED range of Downs Wolf G's blind side — that is all this turn; the strike comes next.",
+          "decideMs": 1579,
+          "ok": true,
+          "ms": 14298,
+          "replyMs": 7316,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 52,
+          "text": "I strike Downs Wolf G's blind side with a Piercing Thrust.",
+          "decideMs": 1116,
+          "ok": true,
+          "ms": 15317,
+          "replyMs": 8646,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 53,
+          "text": "I slip back quietly over the pale ground and out of the hollow along my own trail, keeping low and downwind, leaving the two remaining wolves unalerted.",
+          "decideMs": 3215,
+          "ok": true,
+          "ms": 43252,
+          "replyMs": 29675,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 54,
+          "text": "I slip back down the game trail, low and downwind, and move on Downs Wolf I's blind side to ENGAGED range — approach only this turn.",
+          "decideMs": 1371,
+          "ok": true,
+          "ms": 18096,
+          "replyMs": 9472,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 55,
+          "text": "I withdraw out of scent range over the shelf pasture and wait there, watching the wind — I'll only go back for the final kill once it stops carrying my scent down into the hollow.",
+          "decideMs": 2979,
+          "ok": true,
+          "ms": 15566,
+          "replyMs": 8583,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 56,
+          "text": "The wind holds and will not turn, so I circle wide around the hollow and come at it from upwind instead, letting my scent blow away behind me — approach only this turn, targeting Downs Wolf I's blind side from the far side.",
+          "decideMs": 1343,
+          "ok": true,
+          "ms": 16681,
+          "replyMs": 9261,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 57,
+          "text": "I strike Downs Wolf I's blind side with a Piercing Thrust while its head is turned away.",
+          "decideMs": 4488,
+          "ok": true,
+          "ms": 14065,
+          "replyMs": 7190,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 58,
+          "text": "I close the stride and a half silently to ENGAGED range on I's blind side and strike with a Piercing Thrust.",
+          "decideMs": 1347,
+          "ok": true,
+          "ms": 14967,
+          "replyMs": 9304,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 59,
+          "text": "I strike Downs Wolf H with a Piercing Thrust.",
+          "decideMs": 1708,
+          "ok": true,
+          "ms": 15065,
+          "replyMs": 8212,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 60,
+          "text": "I bandage my bites properly, then head back out of the hollow and travel to the Adventurers' Guild hall; on arrival I turn in the Cull the Downs Wolf Pack contract with four confirmed kills.",
+          "decideMs": 1846,
+          "ok": true,
+          "ms": 17057,
+          "replyMs": 8945,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 61,
+          "text": "I pocket the coin, then look over the contract board for something new I can take.",
+          "decideMs": 1980,
+          "ok": true,
+          "ms": 28441,
+          "replyMs": 20911,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 62,
+          "text": "#assign WIL 3 VIT 2",
+          "decideMs": 3028,
+          "ok": true,
+          "ms": 5143,
+          "replyMs": 1912,
+          "outcome": "system",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 63,
+          "text": "I take the dewpond walk contract — 'Walk the Sheep Track Above the Dewpond' — and accept it at the desk. Merra, is the track above the dewpond safe going for a man on his own, anything I should watch for?",
+          "decideMs": 1240,
+          "ok": true,
+          "ms": 15590,
+          "replyMs": 7689,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 64,
+          "text": "I thank Merra and head out the west gate, then travel to the sheep track above the dewpond.",
+          "decideMs": 1294,
+          "ok": true,
+          "ms": 21693,
+          "replyMs": 9194,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 65,
+          "text": "I'll walk the track anyway, Tam — if I spot Maggie along it, I'll herd her back toward the zigzag. Which way did she go, and is there a mark she'll answer to?",
+          "decideMs": 1118,
+          "ok": true,
+          "ms": 20992,
+          "replyMs": 10359,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 66,
+          "text": "I back quietly away from the gorse gap with the wind at my back, then clack my knife hilt against a stone downslope of her to push Maggie off the bank and herd her along the track back toward the zigzag — no going into that gorse while the wind carries that kill-smell.",
+          "decideMs": 4355,
+          "ok": true,
+          "ms": 20630,
+          "replyMs": 12335,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 67,
+          "text": "I keep behind Maggie and shoo her the last stretch down the zigzag toward Tam, then report what I saw — the worn path through the gorse and that knocking in the hillside fold.",
+          "decideMs": 1706,
+          "ok": true,
+          "ms": 22450,
+          "replyMs": 9717,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 68,
+          "text": "I'll tell Hedley myself, Tam — come along and back me up. I head down with him to the fold to find Hedley and report the track, the worn bank and the knocking.",
+          "decideMs": 1744,
+          "ok": true,
+          "ms": 30630,
+          "replyMs": 9621,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 69,
+          "text": "I'll swear to what I heard — the knocking and the answer from the west, and that bank smooth as a cart lane. What will you do with it, Hedley?",
+          "decideMs": 3194,
+          "ok": true,
+          "ms": 21884,
+          "replyMs": 9786,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 70,
+          "text": "Hedley, I'll walk it to the Guildhall with you now and swear it word for word — the knocking, the answer from the west, and the bank: cart lane. I set off for the Guildhall with Hedley to give the witnessed word.",
+          "decideMs": 2020,
+          "ok": true,
+          "ms": 28805,
+          "replyMs": 13171,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        }
+      ],
+      "setup": {
+        "card": "Avereth V4",
+        "greeting": "runner",
+        "world": "Avereth World Lore v0.14",
+        "preset": "Avereth Narrator V4",
+        "source": "custom",
+        "via": "custom_url",
+        "model": "z-ai/glm-5.3-flash",
+        "stream": false,
+        "startStatsBonus": null,
+        "host": "127.0.0.1:18551"
+      },
+      "git": {
+        "commit": "920d1d7b8e4e",
+        "branch": "HEAD",
+        "dirty": [
+          "vereth-engine/tools/st_live/live/driver.mjs",
+          "avereth-engine/tools/st_live/live/openrouter.mjs",
+          "avereth-engine/tools/st_live/live/run_live.mjs"
+        ]
+      },
+      "guide": {
+        "id": "npc_pulse_test",
+        "chain": [
+          "npc_pulse_test"
+        ],
+        "files": [
+          "tools/st_live/live/guides/npc_pulse_test.json"
+        ]
+      },
+      "scenario": {
+        "id": "npc-wary",
+        "focus": "npc",
+        "baseClass": "Rogue"
+      },
+      "player": {
+        "type": "llm",
+        "readPauseMs": 5000,
+        "reasoning": {
+          "body": {
+            "reasoning_effort": "low"
+          },
+          "source": "profile",
+          "keys": [
+            "reasoning_effort"
+          ],
+          "note": "as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model"
+        },
+        "probe": {
+          "ok": true,
+          "status": 200,
+          "finish": "stop",
+          "content": "OK",
+          "reasoningChars": 0,
+          "error": null
+        },
+        "dropped": null
+      },
+      "seed": 8,
+      "timing": {
+        "totalMs": 2075569,
+        "stStartMs": 11025,
+        "setupMs": 26873,
+        "turns": 70,
+        "gameMs": 1320035,
+        "decideMs": 162582
+      }
+    }
+  }
+}

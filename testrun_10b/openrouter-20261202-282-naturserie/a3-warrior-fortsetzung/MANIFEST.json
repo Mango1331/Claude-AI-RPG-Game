@@ -1,0 +1,885 @@
+{
+  "series": "Avereth .282 natürliche OpenRouter-Spieltestserie 2026-12-02",
+  "run": "openrouter-20261202-282-naturserie-a3-warrior-fortsetzung",
+  "arm": "A3",
+  "class": "Warrior",
+  "profile": "npc-sociable",
+  "seed": 7,
+  "productCommit": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
+  "build": "4.3.0-c.6.6.282",
+  "docsRef": "d5707a88ac8ef0fe29cbc9b34376a0b475171f1c",
+  "sillyTavern": {
+    "version": "1.19.0",
+    "commit": "7e8663cd9c184a550b37238218bdd32c6efc68e9",
+    "isolated": true,
+    "sourceProfile": "fresh throwaway ST data root, persona Alaric, no personal data"
+  },
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "wafer/us (only+order, allow_fallbacks false)",
+  "reasoning": {
+    "effort": "low"
+  },
+  "pricesConfirmed20261202": {
+    "promptPerM": "0.042",
+    "completionPerM": "0.184",
+    "cacheReadPerM": "0.041",
+    "context": 1048576,
+    "source": "GET /api/v1/models/z-ai/glm-5.3-flash/endpoints"
+  },
+  "maxPrice": {
+    "prompt": 0.042,
+    "completion": 0.184
+  },
+  "reservation": "full 1,048,576-token context at 0.045/M + max_tokens at 0.19/M per physical request",
+  "runnerLocalAdaptation": "tools/st_live/live/openrouter.mjs: OPENROUTER_URL from AVERETH_OPENROUTER_GATEWAY_URL (budget gate at 127.0.0.1:18551); otherwise unchanged product checkout",
+  "gatewaySha256": "c7794dd99f3f44f7f341c2bbb0814259a61d1f801aabd83a306876870fe21bde",
+  "runnerCommand": "node tools/st_live/live/run_live.mjs --openrouter --guide npc_pulse_test --scenario npc-sociable --seed 7 --runs <dir> --read-pause-ms 5000",
+  "section": {
+    "campaign": "A",
+    "part": 3,
+    "resumedFrom": "/home/user/or282/runs/A2/20261202-025858Z-npc_pulse_test/chat.jsonl",
+    "resumeChatSha256": "48c8a846126bdabce7e16ff9ca466bc5010ecf408ebd2a59b373540328a63f75",
+    "extraArgs": "--max-turns 70 --resume-chat <chat.jsonl of previous section>"
+  },
+  "physicalRequests": 298,
+  "costUSD": "0.168604184",
+  "byRole": {
+    "probe": {
+      "calls": 1,
+      "costUSD": "0.00000135",
+      "prompt": 19,
+      "completion": 3,
+      "reasoning": 0,
+      "cached": 0,
+      "ms": 221,
+      "non200": 0
+    },
+    "player": {
+      "calls": 88,
+      "costUSD": "0.018608382",
+      "prompt": 402351,
+      "completion": 10399,
+      "reasoning": 1703,
+      "cached": 203776,
+      "ms": 137166,
+      "non200": 0
+    },
+    "plan": {
+      "calls": 70,
+      "costUSD": "0.044258766",
+      "prompt": 1034827,
+      "completion": 9232,
+      "reasoning": 5895,
+      "cached": 902656,
+      "ms": 79388,
+      "non200": 0
+    },
+    "narrator": {
+      "calls": 69,
+      "costUSD": "0.048480810",
+      "prompt": 1007881,
+      "completion": 36378,
+      "reasoning": 5657,
+      "cached": 543744,
+      "ms": 290118,
+      "non200": 0
+    },
+    "extract": {
+      "calls": 69,
+      "costUSD": "0.056605600",
+      "prompt": 1145068,
+      "completion": 51243,
+      "reasoning": 27517,
+      "cached": 915968,
+      "ms": 288103,
+      "non200": 0
+    },
+    "plan_repair": {
+      "calls": 1,
+      "costUSD": "0.000649276",
+      "prompt": 15066,
+      "completion": 169,
+      "reasoning": 0,
+      "cached": 14592,
+      "ms": 748,
+      "non200": 0
+    }
+  },
+  "runJson": {
+    "20261202-042338Z-npc_pulse_test": {
+      "end": {
+        "kind": "limit",
+        "why": "70 turns"
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "text": "The serpent's head is at the causeway edge now — I strike down at it with a Quick Slash.",
+          "decideMs": 1602,
+          "ok": true,
+          "ms": 13488,
+          "replyMs": 6612,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 2,
+          "text": "\"Well fought, Wynn — that was a clean cut.\" I bind my forearm, then ask the group: that other wake in the left water — you think the second viper's still in the reeds, or did it slip away?",
+          "decideMs": 1616,
+          "ok": true,
+          "ms": 12161,
+          "replyMs": 5558,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 3,
+          "text": "'Gone quiet is still there' — noted, Saeth. I keep watch toward the left water by the fire and agree with Owain: nothing goes into the reeds tonight. If the second one shows, we fight it at the stones again.",
+          "decideMs": 1119,
+          "ok": true,
+          "ms": 14102,
+          "replyMs": 7979,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 4,
+          "text": "\"Wake coming straight in — on your feet, stones side!\" I take my place at the causeway edge beside Wynn, blade ready to strike whatever comes up.",
+          "decideMs": 1582,
+          "ok": true,
+          "ms": 12137,
+          "replyMs": 5868,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 5,
+          "text": "I hold my place at the causeway edge beside Wynn, blade low — I strike down the instant the head shows within reach.",
+          "decideMs": 1322,
+          "ok": true,
+          "ms": 11039,
+          "replyMs": 5833,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 6,
+          "text": "I hold my ground on the stones, blade ready, and watch the still grey back — I strike only the moment its head rises within reach.",
+          "decideMs": 1338,
+          "ok": true,
+          "ms": 14517,
+          "replyMs": 5769,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 7,
+          "text": "I keep my place at the causeway edge, blade ready — I strike the moment the serpent's head rises within reach.",
+          "decideMs": 1657,
+          "ok": true,
+          "ms": 13160,
+          "replyMs": 6295,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 8,
+          "text": "\"Wynn — it's feeling for the gap at the south end.\" I keep my place on the stones but angle my blade toward the southern causeway, watching the dark where the stones run out.",
+          "decideMs": 6902,
+          "ok": true,
+          "ms": 30227,
+          "replyMs": 5356,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 9,
+          "text": "\"It's making for the south gap — nobody steps off the stones.\" I hold my place at the causeway edge, blade ready, watching the dark water at the gap where the stones run out.",
+          "decideMs": 1091,
+          "ok": true,
+          "ms": 10412,
+          "replyMs": 6061,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 10,
+          "text": "\"Owain — if it means to wait us out, we can hold the stones till first light. Denner, you said daylight would show us the mud anyway. We feed the fire and watch it turn,\" I keep my place at the causeway edge, blade ready.",
+          "decideMs": 1349,
+          "ok": true,
+          "ms": 13006,
+          "replyMs": 6945,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 11,
+          "text": "I settle into the watch beside Wynn, blade low, and keep my eyes on the still water past the south gap — nothing moves unless it moves first.",
+          "decideMs": 19601,
+          "ok": true,
+          "ms": 13415,
+          "replyMs": 6746,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 12,
+          "text": "\"If it's gone out to the deep channel, it's picked its moment already,\" I say quietly to Wynn, eyes still on the south water. \"Watch the gap, not the plops.\"",
+          "decideMs": 1483,
+          "ok": true,
+          "ms": 12070,
+          "replyMs": 6609,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 13,
+          "text": "I steady my grip and keep my eyes on the south gap, blade ready — waiting for the serpent to come within reach before striking.",
+          "decideMs": 2295,
+          "ok": true,
+          "ms": 11327,
+          "replyMs": 6078,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 14,
+          "text": "\"Denner — the fire won't last till light. If we're feeding it small, we might do better to bank what's left and set Herren to gathering dry reed bundles before first grey,\" I say, not taking my eyes off the south gap.",
+          "decideMs": 1330,
+          "ok": true,
+          "ms": 17078,
+          "replyMs": 10351,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 15,
+          "text": "I settle back into the watch at the south gap, blade low, and murmur to Saeth, \"Sixty winters of eel-weirs — did your mother ever know one that waited this patient?\"",
+          "decideMs": 2486,
+          "ok": true,
+          "ms": 12171,
+          "replyMs": 6069,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 16,
+          "text": "\"Then we let it make its moment and don't walk into it,\" I murmur to Wynn. \"When daylight's on the mud, Denner settles it with his hooks — I'll stand the south gap with you till then.\"",
+          "decideMs": 1380,
+          "ok": true,
+          "ms": 15327,
+          "replyMs": 7203,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 17,
+          "text": "\"That's our serpent on the mud, Denner — thirty yards of open ground between us,\" I say, blade out and easing up to the south gap. \"How do you want your hooks played — do we draw it toward the stones, or wait for it to move first?\"",
+          "decideMs": 1898,
+          "ok": true,
+          "ms": 18660,
+          "replyMs": 8556,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 18,
+          "text": "I take my stance at the south gap beside Denner, blade ready, and say, \"Ready — I follow your call. Say when, and I strike the head-side first. First cut for the head, Saeth's warning about the tail well noted.\"",
+          "decideMs": 1687,
+          "ok": true,
+          "ms": 12240,
+          "replyMs": 7793,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 19,
+          "text": "As it lunges, I meet it with a cut at the head-side, keeping my feet on the causeway stone and not chasing past the gap.",
+          "decideMs": 1289,
+          "ok": true,
+          "ms": 18915,
+          "replyMs": 8082,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 20,
+          "text": "I lower my blade and step back from the gap. \"A hunter's mind, aye — and we can't put steel on it from the stones. Denner, with it back in the channel and daylight coming, do we stand the camp or pull back and let it come to us on our ground?\"",
+          "decideMs": 1681,
+          "ok": true,
+          "ms": 20173,
+          "replyMs": 6447,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 21,
+          "text": "I sit at the fire and eat, blade ready, then say to Wynn, \"Longer than the dead one — do you think it's the same serpent we counted, or a third one come into the channel?\"",
+          "decideMs": 1889,
+          "ok": true,
+          "ms": 15772,
+          "replyMs": 6996,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 22,
+          "text": "I finish eating by the fire and take a place on the stones with the others, blade ready, working loud as Denner said and keeping watch on the channel for that double swell.",
+          "decideMs": 5901,
+          "ok": true,
+          "ms": 15819,
+          "replyMs": 8256,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 23,
+          "text": "I keep my place on the stones, blade ready, and say quietly to Wynn, \"If it's the same beast, then we counted it poor — and the contract count may be poor with it. Best we're sure before anyone goes near that water.\"",
+          "decideMs": 1433,
+          "ok": true,
+          "ms": 11967,
+          "replyMs": 5846,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 24,
+          "text": "I shoulder my blade and say, \"I'll take the south mud for tracks — Owain, Denner, walk with me or keep the stones loud while I'm out there?\"",
+          "decideMs": 1564,
+          "ok": true,
+          "ms": 16651,
+          "replyMs": 8976,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 25,
+          "text": "I nod to Owain. \"Then we walk it — high on the mud, a rod off the waterline, counting prints from the gap down to the shingle.\" I step off with him, eyes on the dry mud above the waterline.",
+          "decideMs": 1206,
+          "ok": true,
+          "ms": 15616,
+          "replyMs": 7756,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 26,
+          "text": "I turn back with Owain. \"No second track on this bank — the mud's clean from the gap to the shingle. We tell them plainly back at the stones, and then it's two swells at once or nothing.\"",
+          "decideMs": 1358,
+          "ok": true,
+          "ms": 16595,
+          "replyMs": 7542,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 27,
+          "text": "\"Then we watch, all of us — Herren and Saeth take the first shift on the stones with eyes on the water, Wynn and I the second, Owain and Denner the third. Two swells at once settles the count, one swell alone means our two-kill contract is still short one.\"",
+          "decideMs": 2006,
+          "ok": true,
+          "ms": 41656,
+          "replyMs": 30424,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 28,
+          "text": "I sit my second watch beside Wynn, blade across my knees, eyes on the water. \"You've worked contracts like this before — how do you read a beast that just watches? Waiting it out, or baiting it somehow?\"",
+          "decideMs": 2238,
+          "ok": true,
+          "ms": 17484,
+          "replyMs": 7891,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 29,
+          "text": "I follow Wynn's grip to the south reed-line, watching the silence's path. \"That quiet gap headed for the causeway — that's twice it's moved something without showing a scale. When third shift comes, I'd have Denner keep his eyes on that reed-line, not just the water.",
+          "decideMs": 1307,
+          "ok": true,
+          "ms": 15387,
+          "replyMs": 8480,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 30,
+          "text": "When third shift comes, I take it with Denner and point out the pressed seam along the south reed-line. \"It walks the shallows on the quiet side, close enough to touch — and it came at the bank while the whole camp was awake and loud. Watch that reed-line, not just the water, and if the wrens go quiet, wake everyone before it's a spear-watch.\"",
+          "decideMs": 1327,
+          "ok": true,
+          "ms": 14376,
+          "replyMs": 6434,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 31,
+          "text": "When the watch turns over, I wake Herren and Saeth and hand it on plainly: it came at the bank again, nearer than before, and Denner's rule stands — next touch of the bank, wake the whole camp.",
+          "decideMs": 2109,
+          "ok": true,
+          "ms": 11547,
+          "replyMs": 6639,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 32,
+          "text": "When the watch turns over to me and Wynn, I ask Saeth and Herren plainly: \"You both leaned forward in the grey hour — you heard something. I'd have it out before it finds us asleep.\"",
+          "decideMs": 1602,
+          "ok": true,
+          "ms": 19057,
+          "replyMs": 8434,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 33,
+          "text": "I take Owain up on his proposal. \"Low water and full light — this is when we settle it. Let's walk the south mud between here and the old landing sill and look for the second beast's prints before we do anything else.\"",
+          "decideMs": 1472,
+          "ok": true,
+          "ms": 19978,
+          "replyMs": 10917,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 34,
+          "text": "I turn back to camp with Wynn and Owain and report to Denner plainly: \"No fresh serpent prints on the south mud — only a seam days old. But the old landing sill is real, black oak under the mud right where the scraping was heard. If it walked last night, it walked the sill. Where does that leave the count — two beasts, or one and something with it?\"",
+          "decideMs": 2376,
+          "ok": true,
+          "ms": 19126,
+          "replyMs": 11360,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 35,
+          "text": "\"With Wynn's point — we've an hour or two of low water left. I'll stand watch at the old landing sill with Wynn and Owain now, while the light's good. Denner, your wake-the-camp rule stands if it shows.\"",
+          "decideMs": 2128,
+          "ok": true,
+          "ms": 15933,
+          "replyMs": 8342,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 36,
+          "text": "To Wynn, Owain and the camp: \"That settles it — two beasts, seen plainly at last. Wynn's right that the sill decides tonight. I say we meet it there in the grey hour: all of us who can hold a blade at the old landing, with Denner's wake rule behind us. Denner, that's worth renegotiating now — what will two cost?\"",
+          "decideMs": 3046,
+          "ok": true,
+          "ms": 15084,
+          "replyMs": 7315,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 37,
+          "text": "Denner, that bargain stands for me — two silver shared three ways the day it's dead on the bank, a place at your fire, and Owain's terms: shared first and last light watches, nobody on the sill alone, and the story told plain if the Guild asks. Wynn, I'll take one of the three blades at the landing with you tonight.",
+          "decideMs": 1934,
+          "ok": true,
+          "ms": 26638,
+          "replyMs": 8114,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 38,
+          "text": "I eat my share by the fire as Saeth says, then see to my blade and the dry reed bundle for a torch before the light goes.",
+          "decideMs": 1323,
+          "ok": true,
+          "ms": 18127,
+          "replyMs": 8440,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 39,
+          "text": "I take my place at the landing with Wynn and Owain as the light goes, torch unlit at my feet and blade ready, and watch the water while the grey hour comes.",
+          "decideMs": 1047,
+          "ok": true,
+          "ms": 18028,
+          "replyMs": 12310,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 40,
+          "text": "I hold my place on the sill watch, blade ready and eyes on the water, listening for the wrens and any stir past the reeds.",
+          "decideMs": 1634,
+          "ok": true,
+          "ms": 19235,
+          "replyMs": 6816,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 41,
+          "text": "I whisper to Wynn and Owain, without moving: \"Steady — on your word, not before.\"",
+          "decideMs": 2102,
+          "ok": true,
+          "ms": 13539,
+          "replyMs": 6717,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 42,
+          "text": "I keep still on watch, sword low, eyes on the reeds and the south gap, waiting for the head to break the surface or Wynn's word.",
+          "decideMs": 1681,
+          "ok": true,
+          "ms": 14224,
+          "replyMs": 7262,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 43,
+          "text": "I keep my place at the sill, eyes moving reeds, gap, channel as Wynn taught, waiting for the head to break the surface or the word.",
+          "decideMs": 2301,
+          "ok": true,
+          "ms": 14473,
+          "replyMs": 7833,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 44,
+          "text": "When the third hour comes, I take the offered rest by the fire while Denner keeps the sill, blade close and torch lit.",
+          "decideMs": 1172,
+          "ok": true,
+          "ms": 5519,
+          "replyMs": 2595,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 45,
+          "text": "I rest by the fire for 2 hours, blade close and torch lit.",
+          "decideMs": 1086,
+          "ok": true,
+          "ms": 16356,
+          "replyMs": 8062,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 46,
+          "text": "I rise quietly, take my place back at the sill with blade drawn, and watch the south-side water where the smell is, staying ready without disturbing the reeds.",
+          "decideMs": 1706,
+          "ok": true,
+          "ms": 16063,
+          "replyMs": 8261,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 47,
+          "text": "I whisper to Wynn: \"Two, you saw it. Denner's rule is waking the camp if it touches the bank — do we wake them now, or hold and watch where it goes?\"",
+          "decideMs": 1709,
+          "ok": true,
+          "ms": 17103,
+          "replyMs": 7616,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 48,
+          "text": "I keep my eyes on the south gap with blade ready, and whisper to Denner: \"They're circling — if they come round the gap side toward the bank, that's your rule. Ready to wake the camp then?\"",
+          "decideMs": 1224,
+          "ok": true,
+          "ms": 13749,
+          "replyMs": 6993,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 49,
+          "text": "I whisper to Denner: \"Going out with them — the smell's thinning. Owain's tracks idea can wait for light; for now I keep the sill until they're truly gone.\"",
+          "decideMs": 14200,
+          "ok": true,
+          "ms": 18398,
+          "replyMs": 11140,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 50,
+          "text": "I keep the sill through the remaining dark, watching the south gap and the fixed thin smell, blade ready, and wait for true light before the tracks count.",
+          "decideMs": 1524,
+          "ok": true,
+          "ms": 21531,
+          "replyMs": 12538,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 51,
+          "text": "I join Owain and walk the south mud from the gap down to the shingle, counting the second serpent's tracks in the morning light.",
+          "decideMs": 1831,
+          "ok": true,
+          "ms": 18805,
+          "replyMs": 9549,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 52,
+          "text": "I walk back to the sill and tell Denner: \"Two, settled — Owain's counted the tracks. The second one came up on the mud side in the night and went back past the deep line. By your word, contract talk ends and wages are renegotiated now.\"",
+          "decideMs": 2098,
+          "ok": true,
+          "ms": 17305,
+          "replyMs": 8257,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 53,
+          "text": "\"Your word sits well with me, Denner — double the first sum on the second beast, paid two clear days after. On top I ask this: once the water's clear, first pick of the reed cutting rights along the shingle stretch for my party while we're still here, and you feed us and shelter us free those two watch days. Wynn, does that sit with you?\"",
+          "decideMs": 1309,
+          "ok": true,
+          "ms": 20269,
+          "replyMs": 8873,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 54,
+          "text": "I keep low at the sill and watch the second serpent's shape slide down-channel toward the deep line, saying nothing, marking where it goes.",
+          "decideMs": 2069,
+          "ok": true,
+          "ms": 14657,
+          "replyMs": 7592,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 55,
+          "text": "I take my breakfast with the others at Saeth's fire, then settle into the morning watch at the sill, keeping my eyes on the south gap and the mud-side road.",
+          "decideMs": 1064,
+          "ok": true,
+          "ms": 13924,
+          "replyMs": 7071,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 56,
+          "text": "I hold the sill watch through the morning, marking the position of the slick resting-heap on the shingle below, and every so often check with Owain for fresh tracks on the mud-side road.",
+          "decideMs": 1126,
+          "ok": true,
+          "ms": 17704,
+          "replyMs": 8238,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 57,
+          "text": "I climb back up to the sill and take the afternoon watch, eyes on the deep line and the mud-side crossing, saying to Denner as I pass: \"Owain says it's tidy — uses the water all the way. I'll hold the sill through the grey hour if it comes to that.\"",
+          "decideMs": 2328,
+          "ok": true,
+          "ms": 16047,
+          "replyMs": 8308,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 58,
+          "text": "I keep the sill watch through the afternoon, steady on the deep line and the mud-side crossing, marking the slick between glances.",
+          "decideMs": 1528,
+          "ok": true,
+          "ms": 15802,
+          "replyMs": 7613,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 59,
+          "text": "I settle in beside Owain and keep the watch with him, saying quietly: \"If it's thinking about the pot, the fire's the lure. Say we let it come to the bank after dark — you take the mud side, I hold the shingle. What do you reckon?\"",
+          "decideMs": 2393,
+          "ok": true,
+          "ms": 16145,
+          "replyMs": 7882,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 60,
+          "text": "I go to Denner and say: \"If it comes after dark, I hold the shingle with the fire behind me and Owain takes the mud side. But that leaves two banks thin — do you want the camp woken at the first touch of bank, or held quiet as bait until the grey hour tells us?\"",
+          "decideMs": 2825,
+          "ok": true,
+          "ms": 14918,
+          "replyMs": 7884,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 61,
+          "text": "I find Wynn and say: \"Wynn — you've been quiet today. There's coin in it if it comes to steel tonight, and Denner's offered double for the second beast. I'd sooner have another blade on the bank than the two of us thin. Will you stand the dark hours with me on the shingle?\"",
+          "decideMs": 4933,
+          "ok": true,
+          "ms": 15260,
+          "replyMs": 6733,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 62,
+          "text": "I take my place on the shingle a stride back from the slick as the light fails, with Wynn beside me, and say quietly: \"Saeth's trick, then — smells and wrens, not the water. We hold till the grey hour and let Owain read the mud side.\"",
+          "decideMs": 1493,
+          "ok": true,
+          "ms": 14052,
+          "replyMs": 7162,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 63,
+          "text": "I settle in for the dark watch with Wynn, eyes on the far reeds, listening for the wrens going all-quiet at once.",
+          "decideMs": 1954,
+          "ok": true,
+          "ms": 14748,
+          "replyMs": 6948,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 64,
+          "text": "I hold the shingle through the second dark hour, keeping my eyes on the far reeds and a stride back from the slick, listening for the wrens going all-quiet at once.",
+          "decideMs": 1151,
+          "ok": true,
+          "ms": 12839,
+          "replyMs": 6623,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 65,
+          "text": "I ready my blade and keep watch on the sill and south gap through the grey hour, a stride back from the slick, holding the bank's line with Wynn as the light comes.",
+          "decideMs": 950,
+          "ok": true,
+          "ms": 18504,
+          "replyMs": 9574,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 66,
+          "text": "I go to Denner as the light strengthens and say: \"Two at once, and the second's the bigger. Nobody near the waterline — but Denner, at full light we'll need a plan for a beast that long. What do you want done?\"",
+          "decideMs": 2169,
+          "ok": true,
+          "ms": 15939,
+          "replyMs": 7411,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 67,
+          "text": "I tell Denner: \"Agreed — Wynn and I will take the bale forward and cut the reed line together, talking loud enough for the mud to hear us.\"",
+          "decideMs": 1483,
+          "ok": true,
+          "ms": 15179,
+          "replyMs": 7145,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 68,
+          "text": "I answer Denner while Wynn considers: \"Behind the second line, I'd say — blades ready at the bent reeds. It has to shove through, and every stem tells us where it pushes.\"",
+          "decideMs": 2594,
+          "ok": true,
+          "ms": 15119,
+          "replyMs": 7730,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 69,
+          "text": "I settle at the second line with Wynn, blade's length clear of the bent reeds, and say to Owain: \"Head-push first, then the body — understood. I'll wait for the second shove.\"",
+          "decideMs": 2403,
+          "ok": true,
+          "ms": 21501,
+          "replyMs": 10482,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 70,
+          "text": "I take the shingle watch through the dark hours as assigned, eyes on the bale and the second line, letting the small fire burn low behind me.",
+          "decideMs": 1847,
+          "ok": true,
+          "ms": 14455,
+          "replyMs": 7651,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        }
+      ],
+      "setup": {
+        "card": "Avereth V4",
+        "greeting": "runner",
+        "world": "Avereth World Lore v0.14",
+        "preset": "Avereth Narrator V4",
+        "source": "custom",
+        "via": "custom_url",
+        "model": "z-ai/glm-5.3-flash",
+        "stream": false,
+        "startStatsBonus": null,
+        "host": "127.0.0.1:18551"
+      },
+      "git": {
+        "commit": "920d1d7b8e4e",
+        "branch": "HEAD",
+        "dirty": [
+          "vereth-engine/tools/st_live/live/driver.mjs",
+          "avereth-engine/tools/st_live/live/openrouter.mjs",
+          "avereth-engine/tools/st_live/live/run_live.mjs"
+        ]
+      },
+      "guide": {
+        "id": "npc_pulse_test",
+        "chain": [
+          "npc_pulse_test"
+        ],
+        "files": [
+          "tools/st_live/live/guides/npc_pulse_test.json"
+        ]
+      },
+      "scenario": {
+        "id": "npc-sociable",
+        "focus": "npc",
+        "baseClass": "Warrior"
+      },
+      "player": {
+        "type": "llm",
+        "readPauseMs": 5000,
+        "reasoning": {
+          "body": {
+            "reasoning_effort": "low"
+          },
+          "source": "profile",
+          "keys": [
+            "reasoning_effort"
+          ],
+          "note": "as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model"
+        },
+        "probe": {
+          "ok": true,
+          "status": 200,
+          "finish": "stop",
+          "content": "OK",
+          "reasoningChars": 0,
+          "error": null
+        },
+        "dropped": null
+      },
+      "seed": 7,
+      "timing": {
+        "totalMs": 1789419,
+        "stStartMs": 11526,
+        "setupMs": 26358,
+        "turns": 70,
+        "gameMs": 1133828,
+        "decideMs": 161861
+      }
+    }
+  }
+}

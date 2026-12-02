@@ -1,0 +1,925 @@
+{
+  "series": "Avereth .282 natürliche OpenRouter-Spieltestserie 2026-12-02",
+  "run": "openrouter-20261202-282-naturserie-b1-mage",
+  "arm": "B",
+  "class": "Mage",
+  "profile": "npc-inquisitive",
+  "seed": 9,
+  "productCommit": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
+  "build": "4.3.0-c.6.6.282",
+  "docsRef": "d5707a88ac8ef0fe29cbc9b34376a0b475171f1c",
+  "sillyTavern": {
+    "version": "1.19.0",
+    "commit": "7e8663cd9c184a550b37238218bdd32c6efc68e9",
+    "isolated": true,
+    "sourceProfile": "fresh throwaway ST data root, persona Alaric, no personal data"
+  },
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "wafer/us (only+order, allow_fallbacks false)",
+  "reasoning": {
+    "effort": "low"
+  },
+  "pricesConfirmed20261202": {
+    "promptPerM": "0.042",
+    "completionPerM": "0.184",
+    "cacheReadPerM": "0.041",
+    "context": 1048576,
+    "source": "GET /api/v1/models/z-ai/glm-5.3-flash/endpoints"
+  },
+  "maxPrice": {
+    "prompt": 0.042,
+    "completion": 0.184
+  },
+  "reservation": "full 1,048,576-token context at 0.045/M + max_tokens at 0.19/M per physical request",
+  "runnerLocalAdaptation": "tools/st_live/live/openrouter.mjs: OPENROUTER_URL from AVERETH_OPENROUTER_GATEWAY_URL (budget gate at 127.0.0.1:18551); otherwise unchanged product checkout",
+  "gatewaySha256": "c7794dd99f3f44f7f341c2bbb0814259a61d1f801aabd83a306876870fe21bde",
+  "runnerCommand": "node tools/st_live/live/run_live.mjs --openrouter --guide npc_pulse_test --scenario npc-inquisitive --seed 9 --runs <dir> --read-pause-ms 5000",
+  "section": {
+    "campaign": "B",
+    "part": 1,
+    "resumedFrom": null,
+    "resumeChatSha256": null,
+    "extraArgs": null
+  },
+  "physicalRequests": 287,
+  "costUSD": "0.152923124",
+  "byRole": {
+    "probe": {
+      "calls": 1,
+      "costUSD": "0.00000135",
+      "prompt": 19,
+      "completion": 3,
+      "reasoning": 0,
+      "cached": 0,
+      "ms": 628,
+      "non200": 0
+    },
+    "player": {
+      "calls": 90,
+      "costUSD": "0.017921648",
+      "prompt": 393784,
+      "completion": 8664,
+      "reasoning": 1692,
+      "cached": 211456,
+      "ms": 110784,
+      "non200": 0
+    },
+    "plan": {
+      "calls": 64,
+      "costUSD": "0.039089618",
+      "prompt": 907953,
+      "completion": 9455,
+      "reasoning": 6263,
+      "cached": 784128,
+      "ms": 75228,
+      "non200": 0
+    },
+    "narrator": {
+      "calls": 61,
+      "costUSD": "0.041222026",
+      "prompt": 831173,
+      "completion": 35793,
+      "reasoning": 6929,
+      "cached": 273152,
+      "ms": 285107,
+      "non200": 0
+    },
+    "extract": {
+      "calls": 61,
+      "costUSD": "0.048984448",
+      "prompt": 984896,
+      "completion": 45728,
+      "reasoning": 23453,
+      "cached": 795136,
+      "ms": 323767,
+      "non200": 0
+    },
+    "extract_repair": {
+      "calls": 3,
+      "costUSD": "0.002249026",
+      "prompt": 49777,
+      "completion": 1121,
+      "reasoning": 208,
+      "cached": 47872,
+      "ms": 6514,
+      "non200": 0
+    },
+    "plan_repair": {
+      "calls": 4,
+      "costUSD": "0.002422572",
+      "prompt": 57254,
+      "completion": 402,
+      "reasoning": 81,
+      "cached": 56064,
+      "ms": 3547,
+      "non200": 0
+    },
+    "board": {
+      "calls": 1,
+      "costUSD": "0.000505344",
+      "prompt": 3476,
+      "completion": 1953,
+      "reasoning": 371,
+      "cached": 0,
+      "ms": 12924,
+      "non200": 0
+    },
+    "board_repair": {
+      "calls": 1,
+      "costUSD": "0.000501018",
+      "prompt": 5117,
+      "completion": 1573,
+      "reasoning": 43,
+      "cached": 3328,
+      "ms": 7416,
+      "non200": 0
+    },
+    "other": {
+      "calls": 1,
+      "costUSD": "0.000026074",
+      "prompt": 301,
+      "completion": 73,
+      "reasoning": 44,
+      "cached": 0,
+      "ms": 535,
+      "non200": 0
+    }
+  },
+  "runJson": {
+    "20261202-021040Z-npc_pulse_test": {
+      "end": {
+        "kind": "done",
+        "why": null
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "text": "I choose Mage as my Base Class.",
+          "decideMs": 1004,
+          "ok": true,
+          "ms": 2770,
+          "replyMs": 394,
+          "outcome": "engine",
+          "milestone": "creation_complete"
+        },
+        {
+          "turn": 2,
+          "text": "I choose Arcane Bolt and Flame Lance as my two starter skills.",
+          "decideMs": 651,
+          "ok": true,
+          "ms": 2675,
+          "replyMs": 304,
+          "outcome": "engine",
+          "milestone": "creation_complete"
+        },
+        {
+          "turn": 3,
+          "text": "I pick up my staff and start walking along the road toward the nearby town of Glassmere, keeping an eye out for travelers or signage on the way.",
+          "decideMs": 704,
+          "ok": true,
+          "ms": 17868,
+          "replyMs": 5864,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 4,
+          "text": "I stop beside the torn verge and examine the scrape and whatever lies half buried in the mud, without touching it.",
+          "decideMs": 1166,
+          "ok": true,
+          "ms": 15078,
+          "replyMs": 7383,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 5,
+          "text": "I ask Bren where the freight is coming from and where it vanishes, and whether he'd mind if I took the crate corner to show the Guild.",
+          "decideMs": 989,
+          "ok": true,
+          "ms": 15345,
+          "replyMs": 6628,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 6,
+          "text": "I kneel down and carefully dig the crate corner out of the mud, gripping the rope and easing it free.",
+          "decideMs": 756,
+          "ok": true,
+          "ms": 22678,
+          "replyMs": 5861,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 7,
+          "text": "I pay the copper toll and enter the city, carrying the crate panel, and head for the Guild hall with the green gate off the square.",
+          "decideMs": 750,
+          "ok": true,
+          "ms": 5461,
+          "replyMs": 3087,
+          "outcome": "engine",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 8,
+          "text": "I pay the one-copper gate toll to the gate watch and enter Glassmere, carrying the crate panel.",
+          "decideMs": 812,
+          "ok": true,
+          "ms": 17105,
+          "replyMs": 6127,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 9,
+          "text": "Since no one is at the toll table, I drop my copper into the cup and walk through the gate arch into Glassmere, heading for the Guild hall with the green gate off the square.",
+          "decideMs": 1882,
+          "ok": true,
+          "ms": 12839,
+          "replyMs": 7393,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 10,
+          "text": "I set the tarred panel on the counter. \"Found this in the churned mud by the eastern gate toll — the freight-raiding spot. Third time this month, I heard. Can I register at the Guild and take the report as a contract?\"",
+          "decideMs": 1310,
+          "ok": true,
+          "ms": 11909,
+          "replyMs": 6198,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 11,
+          "text": "#status",
+          "decideMs": 1411,
+          "ok": true,
+          "ms": 2687,
+          "replyMs": 304,
+          "outcome": "system",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 12,
+          "text": "#bag",
+          "decideMs": 1140,
+          "ok": true,
+          "ms": 2686,
+          "replyMs": 317,
+          "outcome": "system",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 13,
+          "text": "\"Yes, the registration — two silver. Here.\" I place the coins on the counter and slide the form back, ready to sign.",
+          "decideMs": 793,
+          "ok": true,
+          "ms": 4938,
+          "replyMs": 2819,
+          "outcome": "soft_continued",
+          "softFailure": "pay seq 2: the money \"two silver\" is no single amount in his message (money_not_found); quote his exact coin words, or null when he names none",
+          "unresolvedActions": null,
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 14,
+          "text": "\"Here is the two-silver registration fee.\" I hand the clerk two silver and the signed form.",
+          "decideMs": 681,
+          "ok": true,
+          "ms": 22465,
+          "replyMs": 8404,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 15,
+          "text": "I take the quill and sign the ledger line, then ask the clerk, \"What should I call you? And when do the wagon masters usually post their contracts — I'll be back for the board then.\"",
+          "decideMs": 1341,
+          "ok": true,
+          "ms": 16420,
+          "replyMs": 9709,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 16,
+          "text": "\"Thanks, Maren — see you at midday when the board fills. Before I go: any word yet on who raids the freight at the eastern gate? The watch blames badgers, but the mud tells another story.\"",
+          "decideMs": 1818,
+          "ok": true,
+          "ms": 13658,
+          "replyMs": 5669,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 17,
+          "text": "I walk to the main hall board and read what's tacked up, nodding a greeting to the others waiting there.",
+          "decideMs": 1355,
+          "ok": true,
+          "ms": 32499,
+          "replyMs": 25754,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 18,
+          "text": "I take the stray dog slip from the board and bring it to Maren's counter. \"I'll take the Cull the Stray Dog contract — is it active once you've stamped it?\"",
+          "decideMs": 1205,
+          "ok": true,
+          "ms": 9326,
+          "replyMs": 4907,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 19,
+          "text": "I pocket the stamped slip and head out through the eastern gate toward the verge, asking the gate watch on my way whether they've seen the dog this morning.",
+          "decideMs": 923,
+          "ok": true,
+          "ms": 14906,
+          "replyMs": 6689,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 20,
+          "text": "I examine the gouge closely at the hedge gap, looking for tracks, fur or anything the dragged thing left behind.",
+          "decideMs": 1448,
+          "ok": true,
+          "ms": 8046,
+          "replyMs": 3871,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 21,
+          "text": "I follow the gouge east toward the tree line, keeping an eye out for the feral dog.",
+          "decideMs": 1812,
+          "ok": true,
+          "ms": 9631,
+          "replyMs": 5164,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 22,
+          "text": "I wade through the flooded crossing where the road dips under, watching the water for any sign of the creature or the feral dog.",
+          "decideMs": 1250,
+          "ok": true,
+          "ms": 11553,
+          "replyMs": 7157,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 23,
+          "text": "I stand still in the waist-deep water, watching the willow scrub for any ripple or movement, and call out toward it, not wanting to be surprised from behind.",
+          "decideMs": 832,
+          "ok": true,
+          "ms": 22507,
+          "replyMs": 8176,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 24,
+          "text": "I wade back out the way I came, keeping the feral dog in view, and call to the watchman: \"Coming out — but you should know the trail matches the freight raids. We should talk once I'm on dry ground.\"",
+          "decideMs": 4436,
+          "ok": true,
+          "ms": 22079,
+          "replyMs": 5966,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 25,
+          "text": "I head up the road toward the watch-house, watching whether the dog follows, and call back: \"I'll take you up on that fire.\"",
+          "decideMs": 1744,
+          "ok": true,
+          "ms": 12032,
+          "replyMs": 6091,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 26,
+          "text": "I pull off my wet boots by the fire and sit. \"The gouge is up the near bank by the hedge gap — smooth-ploughed, no tracks, no claw or hoof marks, wide as a crate. It runs straight down into the flooded willow patch, and I heard something big shift in there twice this morning. That's no badger. What's been taken off the freight, and when?\"",
+          "decideMs": 9521,
+          "ok": true,
+          "ms": 17375,
+          "replyMs": 6525,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 27,
+          "text": "\"Guild work. I'm contracted to cull a stray feral dog on the eastern verge — the one pacing the flood behind me. Your trail interested me because that creature isn't a dog, and I'd rather know what I'm sharing the verge with. Twelve hens and whole crates moving without blood suggests a thing that can carry, not just kill — why does the chief call it badgers?\"",
+          "decideMs": 1084,
+          "ok": true,
+          "ms": 13202,
+          "replyMs": 6702,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 28,
+          "text": "\"Two creatures, I'd say — the dog behaves like a dog, all pace and hunger. The willow thing is something else entirely. Would you walk out to the crossing with me after the dog's handled, or is standing that gate your whole day?\"",
+          "decideMs": 913,
+          "ok": true,
+          "ms": 10132,
+          "replyMs": 4680,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 29,
+          "text": "\"Alaric. And I've got the knock for whatever the willow sends up — I'm a Guild mage. The dog first, though. I'll see you at the hedge gap this evening, Osric.\"",
+          "decideMs": 835,
+          "ok": true,
+          "ms": 10211,
+          "replyMs": 5208,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 30,
+          "text": "I head out to the eastern verge after the feral dog's trail.",
+          "decideMs": 702,
+          "ok": true,
+          "ms": 11246,
+          "replyMs": 6195,
+          "outcome": "story",
+          "milestone": null
+        },
+        {
+          "turn": 31,
+          "text": "I cast Frost Bolt at the charging dog.",
+          "decideMs": 3828,
+          "ok": true,
+          "ms": 8456,
+          "replyMs": 5233,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 32,
+          "text": "I head back to the Guild hall to report the cull and turn in the contract, pelt and fang in hand.",
+          "decideMs": 1203,
+          "ok": true,
+          "ms": 15511,
+          "replyMs": 8464,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 33,
+          "text": "#assign INT 3 WIL 2",
+          "decideMs": 1271,
+          "ok": true,
+          "ms": 2950,
+          "replyMs": 577,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 34,
+          "text": "I catch Maren before she's back in her ledger: \"About the weir check at Fenmill Rill and that grotto — what exactly do they want, and what's the pay?\"",
+          "decideMs": 1996,
+          "ok": true,
+          "ms": 11349,
+          "replyMs": 5394,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 35,
+          "text": "\"The weir suits me better today — the arm says I'm not crawling into a grotto yet. I'll take that slip, Maren. Is it mine to accept now?\"",
+          "decideMs": 1308,
+          "ok": true,
+          "ms": 11949,
+          "replyMs": 6228,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 36,
+          "text": "I take the stamped slip and head downriver to Fenmill Rill; once there, I find the miller and ask him to walk the weir with me so I can check the gate, sill and banks properly.",
+          "decideMs": 1183,
+          "ok": true,
+          "ms": 18189,
+          "replyMs": 7094,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 37,
+          "text": "\"Show me the sill line first, then the ladder — if something's hunting the pool below, I'd rather learn it from the timbers than the water. Let's walk it.\"",
+          "decideMs": 1172,
+          "ok": true,
+          "ms": 15766,
+          "replyMs": 8783,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 38,
+          "text": "\"What you're sealing is that I walked it and reported true — sill scoured under the near bays, bank the real worry, ladder stopped for no cause I can name. I'll mark the ladder oddity as noted, not solved. Seal it if that reads honest to you.\"",
+          "decideMs": 1585,
+          "ok": true,
+          "ms": 17559,
+          "replyMs": 6482,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 39,
+          "text": "I take the boathook off the rack and answer Osric: \"I'll look at the pool from the bank with this, not wade it — the mill needs a weir, not a dead Guildman. First I'll carry the sealed slip back to Maren; when I come back with more than a staff and a boathook, we'll talk about what's under the water.\"",
+          "decideMs": 3933,
+          "ok": true,
+          "ms": 20040,
+          "replyMs": 9528,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 40,
+          "text": "\"I walked it myself — sill scoured under the near bays, bank slump the real worry, and the eel ladder stopped all week for no cause I can name, which I marked noted, not solved. Osric sealed it true. What's it worth?\"",
+          "decideMs": 1298,
+          "ok": true,
+          "ms": 13203,
+          "replyMs": 6494,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 41,
+          "text": "\"Show me those three postings, Maren — I've got coin to bank and a boathook to return, but I'm listening.\"",
+          "decideMs": 816,
+          "ok": true,
+          "ms": 10666,
+          "replyMs": 5719,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 42,
+          "text": "\"The Grotto slip makes sense for me today. I'll take Glimmerdeep Grotto, level one — stamp it for me, Maren. And who's that by the door? Maybe he wants to split the beetles with me.\"",
+          "decideMs": 1520,
+          "ok": true,
+          "ms": 14511,
+          "replyMs": 6463,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 43,
+          "text": "\"Alaric. Deal — ninety split even, crystal half each. When do we leave?\"",
+          "decideMs": 1697,
+          "ok": true,
+          "ms": 7113,
+          "replyMs": 4454,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 44,
+          "text": "\"Then we walk — Glimmerdeep's a morning north, and I'd rather be seen in before the light fails. Lead the way, Dervin, and tell me what you know of beetles and slimes on the road.\"",
+          "decideMs": 1165,
+          "ok": true,
+          "ms": 26036,
+          "replyMs": 9864,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 45,
+          "text": "\"Seen in as asked — we're going under the arch, warden.\" I enter the grotto with Dervin and take point along the stream passage, staff ready, watching for beetles feeding on crystal or anything on the floor that looks like wet rock.",
+          "decideMs": 1754,
+          "ok": true,
+          "ms": 14886,
+          "replyMs": 6809,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 46,
+          "text": "\"Take the un-girded one with a bolt, Dervin — I'll break the girded one's sheen.\" I cast a disruption of mana at Crystal Beetle A's feeding gird to strip its warding, keeping out of mandible reach.",
+          "decideMs": 1291,
+          "ok": true,
+          "ms": 10168,
+          "replyMs": 6391,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 47,
+          "text": "\"Plain, then — bolt and staff. Loose your bolt at the un-girded one, and I'll strike the girded one hard with my staff as it comes at us.\"",
+          "decideMs": 1034,
+          "ok": true,
+          "ms": 11007,
+          "replyMs": 7128,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 48,
+          "text": "\"Now, Dervin — loose!\" I swing my staff hard at Crystal Beetle A's head as it comes at us.",
+          "decideMs": 1227,
+          "ok": true,
+          "ms": 10440,
+          "replyMs": 5375,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 49,
+          "text": "I step in and swing my staff hard at Crystal Beetle B's head.",
+          "decideMs": 2011,
+          "ok": true,
+          "ms": 11246,
+          "replyMs": 6670,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 50,
+          "text": "\"Four plates between two beetles — half each, as agreed.\" I help bind Dervin's shoulder, take my two plates, and press on up the level 1 gallery, watching for more beetles or slimes until we've cleared it.",
+          "decideMs": 1606,
+          "ok": true,
+          "ms": 11939,
+          "replyMs": 6834,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 51,
+          "text": "\"Slime it is — the level won't clear while it squats there.\" I keep my distance and cast Flame Lance at Quartz Ooze A.",
+          "decideMs": 1156,
+          "ok": true,
+          "ms": 14306,
+          "replyMs": 7754,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 52,
+          "text": "I scoop up the quartz ooze gel and pocket it. \"My call? The level's not cleared yet — let's push up along the stream into that grotto, if your legs still say yes.\"",
+          "decideMs": 1927,
+          "ok": true,
+          "ms": 17126,
+          "replyMs": 9282,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 53,
+          "text": "#assign WIL 3 INT 2",
+          "decideMs": 1173,
+          "ok": true,
+          "ms": 3217,
+          "replyMs": 754,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 54,
+          "text": "\"Then let's see where the water's born — I'm taking that cleft, if your boots will follow,\" I say, stepping toward the dark seam with Flame Lance readied.",
+          "decideMs": 1911,
+          "ok": true,
+          "ms": 13962,
+          "replyMs": 7566,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 55,
+          "text": "I back toward the cleft and whisper, \"That's the Queen — our job was level one, and the deep galleries are academy business. Let's take our crystal and go.\"",
+          "decideMs": 2339,
+          "ok": true,
+          "ms": 16594,
+          "replyMs": 10161,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 56,
+          "text": "\"Bound and pocketed already,\" I say, patting the pouch. \"Lead on down — daylight's thinning.\"",
+          "decideMs": 7329,
+          "ok": true,
+          "ms": 17284,
+          "replyMs": 9723,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 57,
+          "text": "I back away slowly onto the dry stone beside Dervin, staff lowered, and whisper, \"We go — up and out, now. She's walking, not charging; let's not give her a reason to.\"",
+          "decideMs": 1813,
+          "ok": true,
+          "ms": 20964,
+          "replyMs": 10538,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 58,
+          "text": "I start up the wet shelves toward the entrance, keeping Dervin's pace. \"We'll weigh our words over supper — the Miller owes me a full pot, and you're welcome to a share of it.\"",
+          "decideMs": 973,
+          "ok": true,
+          "ms": 12432,
+          "replyMs": 6669,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 59,
+          "text": "\"Both, if he'll have you — the man promised me dinner whenever I pass, and a third chair keeps me honest. Let's climb out while the light holds.\"",
+          "decideMs": 1134,
+          "ok": true,
+          "ms": 11013,
+          "replyMs": 5756,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 60,
+          "text": "I say to the warden, \"A big old queen turtle down at the flooded deep end — she walked us off her water rather than fight. Level one's clear of everything smaller; whether she's yours or ours, the academy should hear it from us both.\" I look to Dervin. \"Your call on the words, friend.\"",
+          "decideMs": 1265,
+          "ok": true,
+          "ms": 22036,
+          "replyMs": 6452,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 61,
+          "text": "I set off down the mill road with Dervin toward the Miller's, planning to claim that promised supper before dark.",
+          "decideMs": 878,
+          "ok": true,
+          "ms": 16075,
+          "replyMs": 6862,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 62,
+          "text": "I take the offered chair at the Miller's table and say, \"Much obliged — and it was honest work, mostly. We'd be glad of the stew and Osric's news besides. You were saying something about the morning's grind, Osric?\"",
+          "decideMs": 954,
+          "ok": true,
+          "ms": 13484,
+          "replyMs": 7206,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 63,
+          "text": "I set down my spoon and say, \"I've no wish to name it in the dark either — but I'd like a look by daylight. Come morning I'll walk the tailrace with you, Osric, and if it's still lit we'll decide together whether it's yours, the academy's, or nobody's.\"",
+          "decideMs": 7128,
+          "ok": true,
+          "ms": 13746,
+          "replyMs": 6298,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 64,
+          "text": "I say to Osric, \"Don't touch it bare-handed — neither do I. Let's leave it be till morning, when we can see what we're looking at. Mind the eel ladder folk and the mill dogs keep clear of the bank tonight.\"",
+          "decideMs": 936,
+          "ok": true,
+          "ms": 33487,
+          "replyMs": 6980,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 65,
+          "text": "I sleep at the Miller's until first light, so I'm up and ready when Osric comes to walk the tailrace with me.",
+          "decideMs": 908,
+          "ok": true,
+          "ms": 15716,
+          "replyMs": 8803,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 66,
+          "text": "I crouch at the bank's edge, keeping clear of the water, and look the glowing eel over carefully in daylight — how the light sits in it, whether the pool itself glows, and if there's any mark of what did this.",
+          "decideMs": 1673,
+          "ok": true,
+          "ms": 12757,
+          "replyMs": 7262,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 67,
+          "text": "I stand and say to Osric, \"Then the Queen's cracked open her spring chamber somehow — ground shell and all of it washing down into your tailrace. I'd like to go back into the Grotto this morning and see what's breached. You said you wanted it named before the morning's grind — that's my best naming: it's the Grotto's glow, come down the water, and I mean to find where it's leaking from. Will you walk up with me, or hold here and keep folk from the water?\"",
+          "decideMs": 1263,
+          "ok": true,
+          "ms": 17522,
+          "replyMs": 7380,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 68,
+          "text": "I lead the way up the mill road toward the Grotto with Osric and Dervin, meaning to go straight to the spring chamber and find what's breached.",
+          "decideMs": 920,
+          "ok": true,
+          "ms": 15818,
+          "replyMs": 7546,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 69,
+          "text": "I tell the warden plainly: \"The spring chamber's clean — no shells, no leavings. But the tailrace pool below it glows from under the water, and ground beetle-shell glaze dusts the bank. Something's breached below the chamber, washing the glow downriver. We're going back in this morning to find where. Osric, the man who keeps the eel ladder, is with me — it's his water that's lit.\"",
+          "decideMs": 1019,
+          "ok": true,
+          "ms": 13506,
+          "replyMs": 7379,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 70,
+          "text": "I step through the cleft with Osric and Dervin, entering the Grotto and heading straight for the spring chamber, then follow the water to find the breach.",
+          "decideMs": 1365,
+          "ok": true,
+          "ms": 15498,
+          "replyMs": 6635,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        }
+      ],
+      "setup": {
+        "card": "Avereth V4",
+        "greeting": "runner",
+        "world": "Avereth World Lore v0.14",
+        "preset": "Avereth Narrator V4",
+        "source": "custom",
+        "via": "custom_url",
+        "model": "z-ai/glm-5.3-flash",
+        "stream": false,
+        "startStatsBonus": null,
+        "host": "127.0.0.1:18551"
+      },
+      "git": {
+        "commit": "920d1d7b8e4e",
+        "branch": "HEAD",
+        "dirty": [
+          "vereth-engine/tools/st_live/live/openrouter.mjs"
+        ]
+      },
+      "guide": {
+        "id": "npc_pulse_test",
+        "chain": [
+          "npc_pulse_test"
+        ],
+        "files": [
+          "tools/st_live/live/guides/npc_pulse_test.json"
+        ]
+      },
+      "scenario": {
+        "id": "npc-inquisitive",
+        "focus": "npc",
+        "baseClass": "Mage"
+      },
+      "player": {
+        "type": "llm",
+        "readPauseMs": 5000,
+        "reasoning": {
+          "body": {
+            "reasoning_effort": "low"
+          },
+          "source": "profile",
+          "keys": [
+            "reasoning_effort"
+          ],
+          "note": "as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model"
+        },
+        "probe": {
+          "ok": true,
+          "status": 200,
+          "finish": "stop",
+          "content": "OK",
+          "reasoningChars": 0,
+          "error": null
+        },
+        "dropped": null
+      },
+      "seed": 9,
+      "timing": {
+        "totalMs": 1486266,
+        "stStartMs": 11527,
+        "setupMs": 25226,
+        "turns": 70,
+        "gameMs": 970854,
+        "decideMs": 116230
+      }
+    }
+  }
+}

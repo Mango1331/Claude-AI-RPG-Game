@@ -1,0 +1,917 @@
+{
+  "series": "Avereth .282 natürliche OpenRouter-Spieltestserie 2026-12-02",
+  "run": "openrouter-20261202-282-naturserie-c1-rogue",
+  "arm": "C",
+  "class": "Rogue",
+  "profile": "npc-wary",
+  "seed": 8,
+  "productCommit": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
+  "build": "4.3.0-c.6.6.282",
+  "docsRef": "d5707a88ac8ef0fe29cbc9b34376a0b475171f1c",
+  "sillyTavern": {
+    "version": "1.19.0",
+    "commit": "7e8663cd9c184a550b37238218bdd32c6efc68e9",
+    "isolated": true,
+    "sourceProfile": "fresh throwaway ST data root, persona Alaric, no personal data"
+  },
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "wafer/us (only+order, allow_fallbacks false)",
+  "reasoning": {
+    "effort": "low"
+  },
+  "pricesConfirmed20261202": {
+    "promptPerM": "0.042",
+    "completionPerM": "0.184",
+    "cacheReadPerM": "0.041",
+    "context": 1048576,
+    "source": "GET /api/v1/models/z-ai/glm-5.3-flash/endpoints"
+  },
+  "maxPrice": {
+    "prompt": 0.042,
+    "completion": 0.184
+  },
+  "reservation": "full 1,048,576-token context at 0.045/M + max_tokens at 0.19/M per physical request",
+  "runnerLocalAdaptation": "tools/st_live/live/openrouter.mjs: OPENROUTER_URL from AVERETH_OPENROUTER_GATEWAY_URL (budget gate at 127.0.0.1:18551); otherwise unchanged product checkout",
+  "gatewaySha256": "c7794dd99f3f44f7f341c2bbb0814259a61d1f801aabd83a306876870fe21bde",
+  "runnerCommand": "node tools/st_live/live/run_live.mjs --openrouter --guide npc_pulse_test --scenario npc-wary --seed 8 --runs <dir> --read-pause-ms 5000",
+  "section": {
+    "campaign": "C",
+    "part": 1,
+    "resumedFrom": null,
+    "resumeChatSha256": null,
+    "extraArgs": null
+  },
+  "physicalRequests": 290,
+  "costUSD": "0.154013782",
+  "byRole": {
+    "probe": {
+      "calls": 1,
+      "costUSD": "0.00000135",
+      "prompt": 19,
+      "completion": 3,
+      "reasoning": 0,
+      "cached": 0,
+      "ms": 679,
+      "non200": 0
+    },
+    "player": {
+      "calls": 84,
+      "costUSD": "0.015821026",
+      "prompt": 338649,
+      "completion": 9663,
+      "reasoning": 2203,
+      "cached": 180224,
+      "ms": 125126,
+      "non200": 0
+    },
+    "plan": {
+      "calls": 65,
+      "costUSD": "0.040691066",
+      "prompt": 938121,
+      "completion": 11520,
+      "reasoning": 7043,
+      "cached": 829696,
+      "ms": 85555,
+      "non200": 0
+    },
+    "narrator": {
+      "calls": 60,
+      "costUSD": "0.038125762",
+      "prompt": 785553,
+      "completion": 29785,
+      "reasoning": 7245,
+      "cached": 347904,
+      "ms": 208708,
+      "non200": 0
+    },
+    "extract": {
+      "calls": 60,
+      "costUSD": "0.047244600",
+      "prompt": 970952,
+      "completion": 39483,
+      "reasoning": 20343,
+      "cached": 800256,
+      "ms": 225726,
+      "non200": 0
+    },
+    "plan_repair": {
+      "calls": 12,
+      "costUSD": "0.007695988",
+      "prompt": 177254,
+      "completion": 2305,
+      "reasoning": 1075,
+      "cached": 172800,
+      "ms": 14296,
+      "non200": 0
+    },
+    "board": {
+      "calls": 2,
+      "costUSD": "0.000918878",
+      "prompt": 7123,
+      "completion": 3368,
+      "reasoning": 459,
+      "cached": 0,
+      "ms": 12329,
+      "non200": 0
+    },
+    "extract_repair": {
+      "calls": 4,
+      "costUSD": "0.003473434",
+      "prompt": 68637,
+      "completion": 3565,
+      "reasoning": 1349,
+      "cached": 65280,
+      "ms": 16578,
+      "non200": 0
+    },
+    "other": {
+      "calls": 2,
+      "costUSD": "0.000041678",
+      "prompt": 563,
+      "completion": 98,
+      "reasoning": 44,
+      "cached": 0,
+      "ms": 826,
+      "non200": 0
+    }
+  },
+  "runJson": {
+    "20261202-023600Z-npc_pulse_test": {
+      "end": {
+        "kind": "done",
+        "why": null
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "text": "I choose Rogue as my base class.",
+          "decideMs": 1062,
+          "ok": true,
+          "ms": 2823,
+          "replyMs": 448,
+          "outcome": "engine",
+          "milestone": "creation_complete"
+        },
+        {
+          "turn": 2,
+          "text": "I choose Razor Cut and Piercing Thrust as my two starter skills.",
+          "decideMs": 659,
+          "ok": true,
+          "ms": 2404,
+          "replyMs": 288,
+          "outcome": "engine",
+          "milestone": "creation_complete"
+        },
+        {
+          "turn": 3,
+          "text": "I walk into Glassmere and look for the Adventurers' Guild.",
+          "decideMs": 761,
+          "ok": true,
+          "ms": 8281,
+          "replyMs": 4898,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 4,
+          "text": "I enter the hall and approach the counter. \"Good morning — I'm new in town. I'd like to register with the Guild as an adventurer. What do I need to do?\"",
+          "decideMs": 875,
+          "ok": true,
+          "ms": 11258,
+          "replyMs": 4833,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 5,
+          "text": "\"Two silver, a signature, a touch of the stone — done. Here's my payment and signature.\" I pay the two silver, sign the contract slip, and lay my palm on the stone.",
+          "decideMs": 820,
+          "ok": true,
+          "ms": 8471,
+          "replyMs": 4586,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 6,
+          "text": "I take my tin plate, thank Sela, and nod toward the empty board. \"Since nothing's up yet — any advice on what kind of Novice contracts tend to come through here? I'd rather start with something manageable.\"",
+          "decideMs": 1946,
+          "ok": true,
+          "ms": 14803,
+          "replyMs": 10637,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 7,
+          "text": "\"Thanks, Sela — the mill race sounds right for a first job.\" I take the cull one wolf at the mill race slip and press its Annehmen.",
+          "decideMs": 828,
+          "ok": true,
+          "ms": 7967,
+          "replyMs": 4074,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 8,
+          "text": "\"Thanks, Sela. I'll go have a word with the miller.\" I head out the west gate and follow the water sound down to the mill race.",
+          "decideMs": 1056,
+          "ok": true,
+          "ms": 11044,
+          "replyMs": 6397,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 9,
+          "text": "I settle in near the third leat on the north bank, upwind of the feeding spot, and wait for the wolf's dusk visit.",
+          "decideMs": 1491,
+          "ok": true,
+          "ms": 13042,
+          "replyMs": 8391,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 10,
+          "text": "I draw my dagger and rush the wolf from upwind, striking at its flank while it's still chewing.",
+          "decideMs": 1393,
+          "ok": true,
+          "ms": 10012,
+          "replyMs": 5861,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 11,
+          "text": "I wipe my dagger, thank the miller, and head back through the west gate to the Guild hall to turn in the wolf contract.",
+          "decideMs": 769,
+          "ok": true,
+          "ms": 10543,
+          "replyMs": 4609,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 12,
+          "text": "#assign STA 3 AGI 2",
+          "decideMs": 17073,
+          "ok": true,
+          "ms": 2700,
+          "replyMs": 326,
+          "outcome": "system",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 13,
+          "text": "#assign AGI 2 PER 2 WIL 1",
+          "decideMs": 1170,
+          "ok": true,
+          "ms": 2673,
+          "replyMs": 297,
+          "outcome": "system",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 14,
+          "text": "I sign the ledger line and take the coins. \"The board's got two new slips, you said? What are they?\"",
+          "decideMs": 992,
+          "ok": true,
+          "ms": 9531,
+          "replyMs": 5382,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 15,
+          "text": "\"Thanks, Sela. I'll take the eel slip for the Sluice Pond — before it gets dark, though; it sounds close enough to try tomorrow at first light. What should I know before I go in the water?\"",
+          "decideMs": 1694,
+          "ok": true,
+          "ms": 20947,
+          "replyMs": 4869,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 16,
+          "text": "\"Sela, you've sold me — I'll need rope and something with a hook or grip. Is there still a chandlery or supply shop open this hour, and do you know a cheap bed near the north gate?\"",
+          "decideMs": 1232,
+          "ok": true,
+          "ms": 9508,
+          "replyMs": 4609,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 17,
+          "text": "\"That's the lot, Sela — thanks for the tips.\" I pick up the blank contract slip from the counter, then head out to Dorn's Chandlery on Anchor Lane to buy rope and a grappling hook.",
+          "decideMs": 908,
+          "ok": true,
+          "ms": 14138,
+          "replyMs": 4620,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 18,
+          "text": "\"The eel it is — 110 for the rope and hook, and the Guild sent me, if that helps your odds of a repeat customer.\"",
+          "decideMs": 1155,
+          "ok": true,
+          "ms": 5730,
+          "replyMs": 3604,
+          "outcome": "soft_continued",
+          "softFailure": "buy seq 1: the price words \"110\" carry no single amount in his message (currency_missing); quote exactly his one price, or set price_evidence to null",
+          "unresolvedActions": null,
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 19,
+          "text": "I accept your offer, Dorn — one fifty-foot coil of rope and one grappling hook for 110 coppers total. Here's the coin.",
+          "decideMs": 1082,
+          "ok": true,
+          "ms": 7512,
+          "replyMs": 5140,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 20,
+          "text": "\"Eight Silver it is, Dorn — I'll take the standing offer for the fifty-foot rope and the grappling hook.\" I hand over the coin.",
+          "decideMs": 1950,
+          "ok": true,
+          "ms": 5499,
+          "replyMs": 3128,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 21,
+          "text": "I'll take the 110 cp bundle — the fifty-foot rope and the grappling hook together. Here's the coin.",
+          "decideMs": 855,
+          "ok": true,
+          "ms": 11434,
+          "replyMs": 6183,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 22,
+          "text": "Dorn, one hundred and ten copper for the rope and the hook together — that's the deal. I shake your hand and pay you the coin.",
+          "decideMs": 1345,
+          "ok": true,
+          "ms": 6522,
+          "replyMs": 4151,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 23,
+          "text": "Buy the rope and hook for 110 cp as Dorn just proposed.",
+          "decideMs": 697,
+          "ok": true,
+          "ms": 17884,
+          "replyMs": 7910,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 24,
+          "text": "\"Dorn, the bundle won't book on my end. Give me your prices plain: the rope at eighty, and what for the grappling hook on its own?\"",
+          "decideMs": 1603,
+          "ok": true,
+          "ms": 8552,
+          "replyMs": 3873,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 25,
+          "text": "Dorn, done — I'll take both at your plain prices: the rope at eighty and the hook at forty, one hundred twenty copper the pair. Here's the coin.",
+          "decideMs": 1210,
+          "ok": true,
+          "ms": 10417,
+          "replyMs": 6240,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 26,
+          "text": "Dorn, thanks — I'll be back tomorrow for the rope. Fair evening to you.",
+          "decideMs": 1515,
+          "ok": true,
+          "ms": 11902,
+          "replyMs": 6728,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 27,
+          "text": "I head down Anchor Lane to the Cormorant's Rest and ask the keeper what a bed for the night costs.",
+          "decideMs": 1110,
+          "ok": true,
+          "ms": 11162,
+          "replyMs": 4432,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 28,
+          "text": "The bunk for two coppers, and supper on with it — what's supper cost?",
+          "decideMs": 4560,
+          "ok": true,
+          "ms": 11391,
+          "replyMs": 4381,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 29,
+          "text": "I pay Marta the four coppers for bunk and supper as she passes, and say quietly, \"Careful — the thin one in the coat is working the carter's purse. Watch him.\" Then I take my seat at the hearth table where I can keep an eye on them.",
+          "decideMs": 1232,
+          "ok": true,
+          "ms": 14580,
+          "replyMs": 8924,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 30,
+          "text": "Marta — four coppers for the bunk and supper, as you said. Here's the coin, take it and it's paid.",
+          "decideMs": 1548,
+          "ok": true,
+          "ms": 10353,
+          "replyMs": 5389,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 31,
+          "text": "I press the four coppers into Marta's open palm and say quietly, \"There — paid. And thanks for the word about the wharf man.\"",
+          "decideMs": 1113,
+          "ok": true,
+          "ms": 11084,
+          "replyMs": 5681,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 32,
+          "text": "I finish the stew and small beer while keeping an eye on the thin man, then go up the second stair to the third door and sleep in the bunk until morning.",
+          "decideMs": 1884,
+          "ok": true,
+          "ms": 12927,
+          "replyMs": 6988,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 33,
+          "text": "Marta, morning — a bit of that bread for the road if it's a copper or two, and I'm off east for the sluice pond. I walk out the east gate and follow the road toward the Sluice Pond to hunt the eel.",
+          "decideMs": 1508,
+          "ok": true,
+          "ms": 11087,
+          "replyMs": 5915,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 34,
+          "text": "I keep off the platform and circle along the reed margin, watching the still water for any sign of where the eel lies, looking for a good spot to bait or strike from.",
+          "decideMs": 1853,
+          "ok": true,
+          "ms": 12985,
+          "replyMs": 6239,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 35,
+          "text": "I creep back to the inflow gap and wait hidden in the crushed reeds with my knife ready, hoping to strike the eel from ambush if it returns to its run.",
+          "decideMs": 1873,
+          "ok": true,
+          "ms": 11205,
+          "replyMs": 6244,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 36,
+          "text": "I burst from the reeds and drive my knife at the eel's head before its mouth can open wide enough to strike.",
+          "decideMs": 1631,
+          "ok": true,
+          "ms": 9313,
+          "replyMs": 5165,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 37,
+          "text": "I set my feet on the dry mud and drive a Piercing Thrust at the eel's wounded gill-slit side as it comes up onto the bank.",
+          "decideMs": 1463,
+          "ok": true,
+          "ms": 10204,
+          "replyMs": 5188,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 38,
+          "text": "I gather the scale pieces and the tooth, check the torn armor, and start the walk back west to Glassmere to turn in the eel contract at the Guild hall.",
+          "decideMs": 926,
+          "ok": true,
+          "ms": 11242,
+          "replyMs": 5969,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 39,
+          "text": "#assign VIT 5 WIL 3 INT 2",
+          "decideMs": 3232,
+          "ok": true,
+          "ms": 3064,
+          "replyMs": 689,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 40,
+          "text": "\"Thanks, Sela — it's mine. Is there a healer in town you'd trust, and what would she charge for a look at this arm?\"",
+          "decideMs": 1283,
+          "ok": true,
+          "ms": 8630,
+          "replyMs": 4179,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 41,
+          "text": "\"Good to know — the bite was this morning, and I'll tell her that straight. I'll head to Maren's now, Sela. Thanks.\" I head out of the Guild hall and follow her directions to the Sign of the Cracked Mortar on Candlemaker's Row.",
+          "decideMs": 972,
+          "ok": true,
+          "ms": 17982,
+          "replyMs": 11438,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 42,
+          "text": "\"Eel — this morning, about six hours ago now. It bit through the leather before I killed it.\" I pull the torn sleeve off and offer her my arm.",
+          "decideMs": 2576,
+          "ok": true,
+          "ms": 8811,
+          "replyMs": 4097,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 43,
+          "text": "I nod. \"Do it — five coppers it is, salve and all.\"",
+          "decideMs": 930,
+          "ok": true,
+          "ms": 11481,
+          "replyMs": 5778,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 44,
+          "text": "That one's already paid — I gave Sela the five coppers at her desk before I came. And yes, the eel's dead; I took the tooth for the contract. What's the clay bottle, and what's it for?",
+          "decideMs": 2221,
+          "ok": true,
+          "ms": 10976,
+          "replyMs": 5782,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 45,
+          "text": "The bottle's mine — two coppers, agreed. And the tooth has no cracks up the root and isn't bigger than your thumb, so I'll sell it to you for the three coppers you offered.",
+          "decideMs": 2027,
+          "ok": true,
+          "ms": 11189,
+          "replyMs": 5954,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 46,
+          "text": "\"Noted, Maren — quiet's just before. Thanks for the patching. Before I go, what do eel-fat and your skills run, if I ever want more of either?\" I gather my things and head out toward the lamp-oil shop on Candlemaker's Row to have a closer look at those chalked marks.",
+          "decideMs": 10518,
+          "ok": true,
+          "ms": 20312,
+          "replyMs": 5557,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 47,
+          "text": "I nod to the keeper. \"Afternoon. Mind if I ask what the marks on your shutters are for? The boy does clean work — I've not seen that sign before.\"",
+          "decideMs": 913,
+          "ok": true,
+          "ms": 11618,
+          "replyMs": 4843,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 48,
+          "text": "\"Fair enough — marks accounted for. I'll take a flask of your cheapest lamp oil, if you sell single flasks. What's the price?\"",
+          "decideMs": 3408,
+          "ok": true,
+          "ms": 9699,
+          "replyMs": 4201,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 49,
+          "text": "\"One copper for the flask — done. Here's the coin; I'll take it as poured.\" I hand over one copper and take the flask.",
+          "decideMs": 948,
+          "ok": true,
+          "ms": 20351,
+          "replyMs": 3991,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 50,
+          "text": "\"Thanks for the tip, and the chalk lesson — I'll keep the flask upright.\" I head out of the shop toward the Guild hall to see what contracts are on the board.",
+          "decideMs": 1377,
+          "ok": true,
+          "ms": 19026,
+          "replyMs": 12959,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 51,
+          "text": "\"Good to see you again, Sela — eel business wrapped up. The Wolves slip suits me; the North Downs shepherds want three culled. I'll take that one — is it active for me now, and is there anything I should know about the pastures or the roads out there?\"",
+          "decideMs": 901,
+          "ok": true,
+          "ms": 12108,
+          "replyMs": 5812,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 52,
+          "text": "\"One last thing — with the wolves being pack-runners, is anyone in the hall looking to split a downs job? I'd rather have a second blade if one's about.\"",
+          "decideMs": 932,
+          "ok": true,
+          "ms": 11801,
+          "replyMs": 5294,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 53,
+          "text": "I chalk a line under Corren's: \"Alaric, Novice — Thin the Downs Wolves, out the north gate at first light. Split the seventy if you're in.\" Then I settle in a bench by the board to wait a while and see if he shows.",
+          "decideMs": 948,
+          "ok": true,
+          "ms": 13156,
+          "replyMs": 6044,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 54,
+          "text": "\"Thirty-five each suits me. North gate at first light — I'll be there, grey cloak and a chalk-stained grin. Rest of the evening's yours, Corren.\"",
+          "decideMs": 1011,
+          "ok": true,
+          "ms": 7608,
+          "replyMs": 4962,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 55,
+          "text": "\"Done, then — north gate at first light. I'm off to find a bed before the taverns fill.\" I head out of the Guild hall to find lodging for the night, then sleep until morning.",
+          "decideMs": 1046,
+          "ok": true,
+          "ms": 17495,
+          "replyMs": 8336,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 56,
+          "text": "I ask the barman for a bunk for the night (2 c, per the board) and supper if it's still on, and pay whatever he quotes.",
+          "decideMs": 1827,
+          "ok": true,
+          "ms": 14942,
+          "replyMs": 6362,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 57,
+          "text": "\"Four copper, Marta — bunk and the soup, please.\" I hand her the coins, order the soup while it's still on, and settle in near the fire to eat before climbing up to the bunk and sleeping until first light.",
+          "decideMs": 1176,
+          "ok": true,
+          "ms": 15419,
+          "replyMs": 10045,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 58,
+          "text": "I thank Marta and head out to the north gate at first light, where Corren should be waiting.",
+          "decideMs": 809,
+          "ok": true,
+          "ms": 28478,
+          "replyMs": 5861,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 59,
+          "text": "\"Half each — agreed, Corren. Wolves in the hollows past the second steading. Let's move before the mist lifts and the flocks draw them off.\" I start up the track toward the Whitlow steading.",
+          "decideMs": 869,
+          "ok": true,
+          "ms": 15867,
+          "replyMs": 6941,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 60,
+          "text": "\"Guild work — wolves,\" I call back. \"Alaric, from the Guild board. We've heard about the lambs and the ewe. Where are the kills and that back wall, and how many dogs can you spare to run them down?\"",
+          "decideMs": 1421,
+          "ok": true,
+          "ms": 15683,
+          "replyMs": 4692,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 61,
+          "text": "\"We go in now, while the mist still covers us — down the drag trail from the shelf pasture into the hollow, quietly, no dogs,\" I tell Corren, and start down along the marks with him.",
+          "decideMs": 1586,
+          "ok": true,
+          "ms": 11775,
+          "replyMs": 6334,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 62,
+          "text": "I whisper back, \"We follow the sheep paths along the water, downstream — I'll take the lead, you watch our back and high ground. Keep the stream noise between us and whatever's up ahead.\" I draw my dagger and move quietly down along the stream, testing each step.",
+          "decideMs": 930,
+          "ok": true,
+          "ms": 14777,
+          "replyMs": 6215,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 63,
+          "text": "I don't wait for it to call the pack — I fling my dagger at the standing wolf's throat and drop back toward the gravel bar, keeping the stream between us.",
+          "decideMs": 1773,
+          "ok": true,
+          "ms": 12618,
+          "replyMs": 4701,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 64,
+          "text": "I ease back a few steps along the gravel bar to draw it after me, then once it commits across the stream, I close to throwing range and fling my dagger at it.",
+          "decideMs": 1328,
+          "ok": true,
+          "ms": 14122,
+          "replyMs": 7656,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 65,
+          "text": "I whisper up to Corren: \"He won't cross and we can't reach him. New plan — I fall back on the open path and you come down behind the cutting, cutting him off. When he moves at me, you take him from above.\" I keep my eyes on the wolf while I edge back along the path.",
+          "decideMs": 1774,
+          "ok": true,
+          "ms": 14326,
+          "replyMs": 7592,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 66,
+          "text": "I keep backing down the open path, luring the wolf past the cutting mouth, watching for Corren to strike from behind it.",
+          "decideMs": 1409,
+          "ok": true,
+          "ms": 12721,
+          "replyMs": 5941,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 67,
+          "text": "While it is turned toward the cutting, I throw my dagger at the wolf's flank.",
+          "decideMs": 1012,
+          "ok": true,
+          "ms": 14592,
+          "replyMs": 8644,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 68,
+          "text": "I close the distance fast while it is half-turned and fling my dagger at its flank the moment I am inside throwing range.",
+          "decideMs": 1249,
+          "ok": true,
+          "ms": 15325,
+          "replyMs": 9964,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 69,
+          "text": "I call softly to Corren: \"Two now, both broadside to you — take your throw from the furze when I move, and I'll close on the brindle.\"",
+          "decideMs": 1005,
+          "ok": true,
+          "ms": 13664,
+          "replyMs": 7063,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 70,
+          "text": "I hold my ground, blade low, keeping the wolves' eyes on me while Corren works down the cutting face — and the moment he reaches the path behind them, I step in at the brindle.",
+          "decideMs": 13394,
+          "ok": true,
+          "ms": 11568,
+          "replyMs": 6602,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        }
+      ],
+      "setup": {
+        "card": "Avereth V4",
+        "greeting": "runner",
+        "world": "Avereth World Lore v0.14",
+        "preset": "Avereth Narrator V4",
+        "source": "custom",
+        "via": "custom_url",
+        "model": "z-ai/glm-5.3-flash",
+        "stream": false,
+        "startStatsBonus": null,
+        "host": "127.0.0.1:18551"
+      },
+      "git": {
+        "commit": "920d1d7b8e4e",
+        "branch": "HEAD",
+        "dirty": [
+          "vereth-engine/tools/st_live/live/driver.mjs",
+          "avereth-engine/tools/st_live/live/openrouter.mjs",
+          "avereth-engine/tools/st_live/live/run_live.mjs"
+        ]
+      },
+      "guide": {
+        "id": "npc_pulse_test",
+        "chain": [
+          "npc_pulse_test"
+        ],
+        "files": [
+          "tools/st_live/live/guides/npc_pulse_test.json"
+        ]
+      },
+      "scenario": {
+        "id": "npc-wary",
+        "focus": "npc",
+        "baseClass": "Rogue"
+      },
+      "player": {
+        "type": "llm",
+        "readPauseMs": 5000,
+        "reasoning": {
+          "body": {
+            "reasoning_effort": "low"
+          },
+          "source": "profile",
+          "keys": [
+            "reasoning_effort"
+          ],
+          "note": "as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model"
+        },
+        "probe": {
+          "ok": true,
+          "status": 200,
+          "finish": "stop",
+          "content": "OK",
+          "reasoningChars": 0,
+          "error": null
+        },
+        "dropped": null
+      },
+      "seed": 8,
+      "timing": {
+        "totalMs": 1352967,
+        "stStartMs": 9019,
+        "setupMs": 21956,
+        "turns": 70,
+        "gameMs": 824314,
+        "decideMs": 133647
+      }
+    }
+  }
+}

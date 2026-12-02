@@ -1,0 +1,915 @@
+{
+  "series": "Avereth .282 natürliche OpenRouter-Spieltestserie 2026-12-02",
+  "run": "openrouter-20261202-282-naturserie-a2-warrior-fortsetzung",
+  "arm": "A2",
+  "class": "Warrior",
+  "profile": "npc-sociable",
+  "seed": 7,
+  "productCommit": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
+  "build": "4.3.0-c.6.6.282",
+  "docsRef": "d5707a88ac8ef0fe29cbc9b34376a0b475171f1c",
+  "sillyTavern": {
+    "version": "1.19.0",
+    "commit": "7e8663cd9c184a550b37238218bdd32c6efc68e9",
+    "isolated": true,
+    "sourceProfile": "fresh throwaway ST data root, persona Alaric, no personal data"
+  },
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "wafer/us (only+order, allow_fallbacks false)",
+  "reasoning": {
+    "effort": "low"
+  },
+  "pricesConfirmed20261202": {
+    "promptPerM": "0.042",
+    "completionPerM": "0.184",
+    "cacheReadPerM": "0.041",
+    "context": 1048576,
+    "source": "GET /api/v1/models/z-ai/glm-5.3-flash/endpoints"
+  },
+  "maxPrice": {
+    "prompt": 0.042,
+    "completion": 0.184
+  },
+  "reservation": "full 1,048,576-token context at 0.045/M + max_tokens at 0.19/M per physical request",
+  "runnerLocalAdaptation": "tools/st_live/live/openrouter.mjs: OPENROUTER_URL from AVERETH_OPENROUTER_GATEWAY_URL (budget gate at 127.0.0.1:18551); otherwise unchanged product checkout",
+  "gatewaySha256": "c7794dd99f3f44f7f341c2bbb0814259a61d1f801aabd83a306876870fe21bde",
+  "runnerCommand": "node tools/st_live/live/run_live.mjs --openrouter --guide npc_pulse_test --scenario npc-sociable --seed 7 --runs <dir> --read-pause-ms 5000",
+  "section": {
+    "campaign": "A",
+    "part": 2,
+    "resumedFrom": "/home/user/or282/runs/A/20261202-015342Z-npc_pulse_test/chat.jsonl",
+    "resumeChatSha256": "8499539e5e441936569bce30465a114460296ed81ae2e720bc4e6d86fa561e7a",
+    "extraArgs": "--max-turns 70 --resume-chat <chat.jsonl of previous section>"
+  },
+  "physicalRequests": 277,
+  "costUSD": "0.146482930",
+  "byRole": {
+    "probe": {
+      "calls": 1,
+      "costUSD": "0.00000135",
+      "prompt": 19,
+      "completion": 3,
+      "reasoning": 0,
+      "cached": 0,
+      "ms": 275,
+      "non200": 0
+    },
+    "player": {
+      "calls": 79,
+      "costUSD": "0.015418164",
+      "prompt": 329254,
+      "completion": 9497,
+      "reasoning": 2452,
+      "cached": 157952,
+      "ms": 109281,
+      "non200": 0
+    },
+    "plan": {
+      "calls": 64,
+      "costUSD": "0.039559440",
+      "prompt": 910884,
+      "completion": 11459,
+      "reasoning": 6757,
+      "cached": 806144,
+      "ms": 80667,
+      "non200": 0
+    },
+    "narrator": {
+      "calls": 57,
+      "costUSD": "0.036519180",
+      "prompt": 751502,
+      "completion": 29128,
+      "reasoning": 6525,
+      "cached": 403456,
+      "ms": 232825,
+      "non200": 0
+    },
+    "extract": {
+      "calls": 57,
+      "costUSD": "0.043856346",
+      "prompt": 917413,
+      "completion": 32975,
+      "reasoning": 15937,
+      "cached": 742400,
+      "ms": 201512,
+      "non200": 0
+    },
+    "plan_repair": {
+      "calls": 12,
+      "costUSD": "0.007530446",
+      "prompt": 177307,
+      "completion": 1396,
+      "reasoning": 367,
+      "cached": 173312,
+      "ms": 11300,
+      "non200": 0
+    },
+    "extract_repair": {
+      "calls": 4,
+      "costUSD": "0.003086340",
+      "prompt": 66990,
+      "completion": 1833,
+      "reasoning": 594,
+      "cached": 64512,
+      "ms": 9078,
+      "non200": 0
+    },
+    "board": {
+      "calls": 1,
+      "costUSD": "0.00046795",
+      "prompt": 3659,
+      "completion": 1708,
+      "reasoning": 460,
+      "cached": 0,
+      "ms": 5904,
+      "non200": 0
+    },
+    "other": {
+      "calls": 2,
+      "costUSD": "0.000043714",
+      "prompt": 629,
+      "completion": 94,
+      "reasoning": 15,
+      "cached": 0,
+      "ms": 848,
+      "non200": 0
+    }
+  },
+  "runJson": {
+    "20261202-025858Z-npc_pulse_test": {
+      "end": {
+        "kind": "limit",
+        "why": "70 turns"
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "text": "I use the wolf's distraction and rush it, attacking with my sword as I close the last ten paces to engaged range.",
+          "decideMs": 1728,
+          "ok": true,
+          "ms": 8278,
+          "replyMs": 4988,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 2,
+          "text": "I finish the wounded wolf with a Heavy Slash before it can move again.",
+          "decideMs": 811,
+          "ok": true,
+          "ms": 10177,
+          "replyMs": 4685,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 3,
+          "text": "I keep my shield side toward the upslope silence and move carefully to find that second listening wolf before it circles behind me.",
+          "decideMs": 1800,
+          "ok": true,
+          "ms": 12142,
+          "replyMs": 5405,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 4,
+          "text": "I advance toward Ridge Wolf B with my shield up and attack with my sword as I close to engaged range.",
+          "decideMs": 1288,
+          "ok": true,
+          "ms": 9893,
+          "replyMs": 5452,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 5,
+          "text": "I hold my ground and keep my shield between us, watching the wolf's flank-flick along the corridor, ready to intercept if it dashes; I wait it out rather than cross its chosen twenty paces.",
+          "decideMs": 1494,
+          "ok": true,
+          "ms": 10858,
+          "replyMs": 5421,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 6,
+          "text": "I follow the wolf's fern-line down the corridor at a careful walking pace, shield up, reading its tracks as I go northeast.",
+          "decideMs": 1230,
+          "ok": true,
+          "ms": 17411,
+          "replyMs": 8383,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 7,
+          "text": "I close the twenty paces quickly while the wind masks me and strike Ridge Wolf C with my sword before it can rise.",
+          "decideMs": 2383,
+          "ok": true,
+          "ms": 17099,
+          "replyMs": 11824,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 8,
+          "text": "#assign VIT 3 WIL 2",
+          "decideMs": 5664,
+          "ok": true,
+          "ms": 3135,
+          "replyMs": 761,
+          "outcome": "system",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 9,
+          "text": "I pick out the long-strided trail among the converging lines at the hollow and follow it upslope toward the crest, shield up, watching for the fourth wolf.",
+          "decideMs": 1350,
+          "ok": true,
+          "ms": 16411,
+          "replyMs": 7266,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 10,
+          "text": "I close the fifty paces toward Ridge Wolf D with my shield up, ready to strike once I reach engaged range.",
+          "decideMs": 945,
+          "ok": true,
+          "ms": 9928,
+          "replyMs": 5448,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 11,
+          "text": "I close the last stretch on Ridge Wolf D and strike with my sword the moment I reach engaged range.",
+          "decideMs": 1595,
+          "ok": true,
+          "ms": 13397,
+          "replyMs": 6324,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 12,
+          "text": "#skills",
+          "decideMs": 1463,
+          "ok": true,
+          "ms": 3300,
+          "replyMs": 655,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 13,
+          "text": "#skill Quick Slash",
+          "decideMs": 1516,
+          "ok": true,
+          "ms": 3139,
+          "replyMs": 758,
+          "outcome": "system",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 14,
+          "text": "I back down the slope toward the narrow fern corridor with my shield up, trying to lure the wolf into ground where it cannot keep its distance.",
+          "decideMs": 2229,
+          "ok": true,
+          "ms": 10250,
+          "replyMs": 5529,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 15,
+          "text": "I follow the wolf along the whaleback, closing to engaged range and striking with Quick Slash the moment I reach it.",
+          "decideMs": 2027,
+          "ok": true,
+          "ms": 3825,
+          "replyMs": 1448,
+          "outcome": "engine",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 16,
+          "text": "I run flat-out along the whaleback after the retreating wolf, shield slung, sword in hand, and strike as soon as I close to engaged range.",
+          "decideMs": 1705,
+          "ok": true,
+          "ms": 10841,
+          "replyMs": 7023,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 17,
+          "text": "I stop chasing and stand still, catching my breath with my eyes on the wolf, then walk slowly up the slope toward it, sword ready, watching whether it holds its ground or moves again.",
+          "decideMs": 1791,
+          "ok": true,
+          "ms": 9043,
+          "replyMs": 5026,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 18,
+          "text": "I rush the final twenty paces and strike with Quick Slash.",
+          "decideMs": 1086,
+          "ok": true,
+          "ms": 9324,
+          "replyMs": 4781,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 19,
+          "text": "#quest Cull the Fellridge Wolf Pack",
+          "decideMs": 1303,
+          "ok": true,
+          "ms": 3313,
+          "replyMs": 678,
+          "outcome": "system",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 20,
+          "text": "I harvest pelts and fangs from both wolf carcasses on the crest, then make my way back down the sheep-track toward the Fellridge road and the Adventurers' Guild in Glassmere to turn in the cull contract.",
+          "decideMs": 1535,
+          "ok": true,
+          "ms": 22565,
+          "replyMs": 6398,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 21,
+          "text": "Before I answer her, let me check the record — #audit — because I fought and killed a fourth wolf this very morning at the crest, and I want to see what the engine counted.",
+          "decideMs": 1942,
+          "ok": true,
+          "ms": 14102,
+          "replyMs": 9170,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 22,
+          "text": "\"The fourth got clean away, then — a long-striding one that led me up the fell all afternoon. The contract stays active and I'll go back up for it. Which door do I take it through if I collect the eighty before the sheep get bitten — the slip again?\"",
+          "decideMs": 1266,
+          "ok": true,
+          "ms": 10874,
+          "replyMs": 5794,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 23,
+          "text": "\"One thing — I've three wolf pelts and a fistful of fangs on me. Anyone here buy them, or is there a furrier in town worth walking to?\"",
+          "decideMs": 787,
+          "ok": true,
+          "ms": 12689,
+          "replyMs": 4875,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 24,
+          "text": "I take the pelts and fangs to the broker's window and ring the bell before he closes — \"Three ridge wolf pelts and seven fangs. What will you give me for them?\"",
+          "decideMs": 843,
+          "ok": true,
+          "ms": 16242,
+          "replyMs": 7318,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 25,
+          "text": "\"All cash, then — seven silver for the three pelts and forty-two copper for the seven fangs. That total suits me; take them.\"",
+          "decideMs": 1068,
+          "ok": true,
+          "ms": 17692,
+          "replyMs": 7513,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 26,
+          "text": "I thank the broker and walk back to the clerk's desk. \"Sold the pelts and fangs, so I'm clear on the cull — the contract's still active with one wolf to go? I'll head up again come morning; best ask now whether anything changes before then.\"",
+          "decideMs": 1444,
+          "ok": true,
+          "ms": 10701,
+          "replyMs": 5863,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 27,
+          "text": "\"Nothing else — thank you. I'm for supper and an early bed; I'll want a room at the inn for the night, and a word with Denner if he's around when I get there.\"",
+          "decideMs": 833,
+          "ok": true,
+          "ms": 14467,
+          "replyMs": 6869,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 28,
+          "text": "\"Aye, take the room — and the stew as well. Denner about anywhere? He and I shared a roof last night, so I'd say hello if he's back yet.\"",
+          "decideMs": 1014,
+          "ok": true,
+          "ms": 4082,
+          "replyMs": 1424,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 29,
+          "text": "Marla, my box bed's already paid upstairs — so just the stew and bread at one copper, and if you've seen Denner, I'd like a word when I've eaten.",
+          "decideMs": 1970,
+          "ok": true,
+          "ms": 16666,
+          "replyMs": 8202,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 30,
+          "text": "I carry my bowl over to Wern's table. \"You read right — I went up the fell. Sheep men pay double, you say? Does the wolf cull on the fell road make your horses any more skittish, or is it just the month?\"",
+          "decideMs": 1485,
+          "ok": true,
+          "ms": 10979,
+          "replyMs": 7171,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 31,
+          "text": "I finish the stew and thank Marla. \"If Wern's reading of the fell is right, tomorrow I'll go up and settle that last wolf. I'm off to my box bed — goodnight.\" I take my pack up to the third box at the top of the stairs and turn in for the night.",
+          "decideMs": 1537,
+          "ok": true,
+          "ms": 13052,
+          "replyMs": 6667,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 32,
+          "text": "\"Porridge and honey at a copper, please, Marla — and tell Denner the man with the viper skin will come find him when he's got a dry day to spare.\" I eat, then take my gear and head out the south gate onto the fell road to hunt the fourth ridge wolf.",
+          "decideMs": 1565,
+          "ok": true,
+          "ms": 12420,
+          "replyMs": 7002,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 33,
+          "text": "I follow the corridor of crushed fern northeast into the trees, sword out, watching for the long-strider.",
+          "decideMs": 793,
+          "ok": true,
+          "ms": 16052,
+          "replyMs": 7260,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 34,
+          "text": "I set my feet on the firmer ground by the dead trunk and attack the long-strider with my sword, closing to range on my own terms.",
+          "decideMs": 1031,
+          "ok": true,
+          "ms": 5067,
+          "replyMs": 2376,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 35,
+          "text": "I close the twenty paces into ENGAGED range, keeping my sword ready, and attack the long-strider as soon as I can reach it.",
+          "decideMs": 1029,
+          "ok": true,
+          "ms": 10371,
+          "replyMs": 5728,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 36,
+          "text": "I advance across the open grass straight at the long-strider, closing into ENGAGED range, and swing my sword at it the moment I reach it.",
+          "decideMs": 938,
+          "ok": true,
+          "ms": 5438,
+          "replyMs": 3038,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 37,
+          "text": "I declare movement from MEDIUM to ENGAGED: I run the twenty paces straight at the long-strider, close to ENGAGED range, and swing my sword the moment I reach it.",
+          "decideMs": 1295,
+          "ok": true,
+          "ms": 7942,
+          "replyMs": 4054,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 38,
+          "text": "I hold my ground and wait, sword ready, watching whether the wolf moves first.",
+          "decideMs": 1259,
+          "ok": true,
+          "ms": 11673,
+          "replyMs": 6489,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 39,
+          "text": "The wolf is closing to my flank at SHORT range now — I turn to face it and attack with my sword the moment it comes within reach.",
+          "decideMs": 4473,
+          "ok": true,
+          "ms": 17237,
+          "replyMs": 13226,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 40,
+          "text": "I declare movement from SHORT to ENGAGED: I step in and attack the wolf with my sword at ENGAGED range.",
+          "decideMs": 1629,
+          "ok": true,
+          "ms": 9487,
+          "replyMs": 5142,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 41,
+          "text": "I finish it with a Heavy Slash before it leaps again.",
+          "decideMs": 642,
+          "ok": true,
+          "ms": 11037,
+          "replyMs": 4924,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 42,
+          "text": "#assign VIT 3 STR 2",
+          "decideMs": 1422,
+          "ok": true,
+          "ms": 3422,
+          "replyMs": 772,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 43,
+          "text": "I gather the pelt and fangs from the four wolves and travel back to the Guild hall; on arrival, I turn in Cull the Fellridge Wolf Pack.",
+          "decideMs": 1060,
+          "ok": true,
+          "ms": 13413,
+          "replyMs": 6731,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 44,
+          "text": "#assign VIT 3 WIL 1 INT 1",
+          "decideMs": 5879,
+          "ok": true,
+          "ms": 3500,
+          "replyMs": 865,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 45,
+          "text": "\"Nothing else today, thank you. Could you point me to the board? I'd like to see what contracts are up next — and do you know a healer in town for these bites?\"",
+          "decideMs": 1236,
+          "ok": true,
+          "ms": 18571,
+          "replyMs": 12440,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 46,
+          "text": "I thank the clerk and head to Therane's physicking on Pump-and-Candle Lane, the sign of the brass hand, and ask her to look at my bite wounds.",
+          "decideMs": 1265,
+          "ok": true,
+          "ms": 16928,
+          "replyMs": 7663,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 47,
+          "text": "\"The middle road, please — the mana-salve for five silver. You read the wolf right: Fellridge, and I've just culled four of them for the Guild.\"",
+          "decideMs": 831,
+          "ok": true,
+          "ms": 16434,
+          "replyMs": 8239,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 48,
+          "text": "\"Not since dawn — I'd welcome something. Do you have food here, or a cook-house nearby? And what does a healer eat in a day like yours?\"",
+          "decideMs": 1135,
+          "ok": true,
+          "ms": 13861,
+          "replyMs": 5632,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 49,
+          "text": "I take the bread heel and eat it there, then thank Therane and head down to the boiling-house on the corner for a bowl.",
+          "decideMs": 1232,
+          "ok": true,
+          "ms": 12889,
+          "replyMs": 5875,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 50,
+          "text": "\"Wolf, yes — four of them, this very day. The meat's with the Guild broker now.\" I eat the bowl while it's hot, then ask her, \"Do you know Marla at the bridge well? Is her pie worth the walk after a long day?\"",
+          "decideMs": 3112,
+          "ok": true,
+          "ms": 11662,
+          "replyMs": 6023,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 51,
+          "text": "\"Then Nesta's table it was, and well met. I'll try Marla's on a slower evening, with your name and the good crust both.\" I finish the last of the broth, thank her, and head back up toward the Guild hall to see what the board offers next.",
+          "decideMs": 1562,
+          "ok": true,
+          "ms": 11063,
+          "replyMs": 5659,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 52,
+          "text": "I take the Reed Vipers contract from the board. \"Annehmen\" on Cull the Reed Vipers at Swanway Ford, please — that's the reedbeds I worked with the cutters.",
+          "decideMs": 3031,
+          "ok": true,
+          "ms": 11870,
+          "replyMs": 5319,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 53,
+          "text": "I put a hand up, easy, between their line of sight and the desk. \"Hold on, lads — the clerk's right, this is business hall. If the trouble's shares and first pick, I'm just off to Swanway Ford for vipers; you two are welcome to come if you'd sooner swing blades than shoves.\"",
+          "decideMs": 5672,
+          "ok": true,
+          "ms": 16048,
+          "replyMs": 8868,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 54,
+          "text": "\"Twenty for you, Wynn the same, leaves nothing for the paper-holder but the kills counting to my name — done, if it's shares all round. I'm Alaric. We leave now, while the light holds.\"",
+          "decideMs": 1285,
+          "ok": true,
+          "ms": 16834,
+          "replyMs": 9099,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 55,
+          "text": "\"Round the low side costs us dark, and dark in the reeds is no hour for vipers. Back to the bridge, and we make up the time on the far side — Owain, you know this country at all?\"",
+          "decideMs": 1192,
+          "ok": true,
+          "ms": 21082,
+          "replyMs": 10313,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 56,
+          "text": "\"Where the track's highest and the ground dry underfoot, that's where I stand. We work the edges toward the cutters' hammer — vipers will slip from noisy ground to quiet. Wynn, you know this stretch: where's the warm still water likeliest?\"",
+          "decideMs": 1374,
+          "ok": true,
+          "ms": 19251,
+          "replyMs": 8666,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 57,
+          "text": "\"Fresh tracks here, running oxbow-side — that's our first snake, and the cutters' word can wait till after. Wynn between us, Owain on the water line, we move slow on the dry side and follow these in. Warm-still edges first, like we agreed.\"",
+          "decideMs": 1525,
+          "ok": true,
+          "ms": 24575,
+          "replyMs": 19000,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 58,
+          "text": "I rush the viper from the dry side, blade low, and strike for its head before it can close on Owain.",
+          "decideMs": 1289,
+          "ok": true,
+          "ms": 6450,
+          "replyMs": 3715,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 59,
+          "text": "Not Wynn, not Owain — the target is the reed viper at the oxbow. I attack the reed viper: rushing it from the dry side, blade low, striking for its head.",
+          "decideMs": 1169,
+          "ok": true,
+          "ms": 6399,
+          "replyMs": 3683,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 60,
+          "text": "We move onto the oxbow's dry bank, closing on the reed viper's position. Once I've reached the oxbow and the viper is in range, I attack it with my blade.",
+          "decideMs": 5030,
+          "ok": true,
+          "ms": 13446,
+          "replyMs": 7102,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 61,
+          "text": "\"Good strike, Wynn — that's one. We push on along the levee toward the oxbow for the second viper; Owain, mind the water line it was heading for.\" I move up with Wynn, watching the reeds for fresh tracks.",
+          "decideMs": 1575,
+          "ok": true,
+          "ms": 18950,
+          "replyMs": 13342,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 62,
+          "text": "\"Let's take the cutters' fire — better ground than standing open here. Owain, lead us back; Wynn, watch our trail line as we go.\" I fall in with them and head back toward the reed-cutters' camp.",
+          "decideMs": 1650,
+          "ok": true,
+          "ms": 17708,
+          "replyMs": 9975,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 63,
+          "text": "\"One's finished, one to go — we've come to stand at your fire and let the second come to the water at dusk, if it'll have us. Mind if we share the ground?\"",
+          "decideMs": 1053,
+          "ok": true,
+          "ms": 18013,
+          "replyMs": 6811,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 64,
+          "text": "I thank Saeth for the bowl and eat, then watch the water line with her. \"That plop out there — snake taking a frog, or something bigger?\"",
+          "decideMs": 1312,
+          "ok": true,
+          "ms": 14226,
+          "replyMs": 7584,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 65,
+          "text": "I stand up, sword drawn but not raised. \"Nobody wanders alone — we look together. Owain, Wynn, with me to the water line, a few paces short of the reedbeds.\"",
+          "decideMs": 1360,
+          "ok": true,
+          "ms": 17440,
+          "replyMs": 6958,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 66,
+          "text": "I keep my eyes on the water where the track runs in, blade still low. \"It's lying up on the bank when it feeds — so we hold here, short of the beds, and let it come to us or go. Owain, watch the black water left; Wynn, the track line. Nothing steps past us to the fire.\" I don't advance further — I wait, ready, for whatever that light belonged to.",
+          "decideMs": 1944,
+          "ok": true,
+          "ms": 16876,
+          "replyMs": 8402,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 67,
+          "text": "I keep my blade low and my voice level. \"Denner, nobody moves and the fire stays lit. Owain, Wynn — hold your ground with me. If it comes past the fire-glow, we meet it at the stones, not the water.\" I stand ready where I am, watching the head, and wait for what it does.",
+          "decideMs": 1883,
+          "ok": true,
+          "ms": 14897,
+          "replyMs": 7074,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 68,
+          "text": "\"Second one's coming down through the reeds — Owain, eyes on the left water. We hold the stones, back to the fire, and let them come to open ground. Denner, get Saeth and Herren behind the woodpile; Herren, keep that boat-hook ready and stay by the fire.\" I move back to the stones and set myself where the causeway narrows, blade up now.",
+          "decideMs": 3218,
+          "ok": true,
+          "ms": 15990,
+          "replyMs": 7734,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 69,
+          "text": "I plant myself at the narrow of the causeway, blade up, and meet the charge — striking the serpent as it comes up onto the stones, with Owain and Wynn at my sides.",
+          "decideMs": 1454,
+          "ok": true,
+          "ms": 4655,
+          "replyMs": 1866,
+          "outcome": "engine",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 70,
+          "text": "I strike with a Quick Slash as the serpent comes up onto the stones.",
+          "decideMs": 1078,
+          "ok": true,
+          "ms": 11655,
+          "replyMs": 5787,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        }
+      ],
+      "setup": {
+        "card": "Avereth V4",
+        "greeting": "runner",
+        "world": "Avereth World Lore v0.14",
+        "preset": "Avereth Narrator V4",
+        "source": "custom",
+        "via": "custom_url",
+        "model": "z-ai/glm-5.3-flash",
+        "stream": false,
+        "startStatsBonus": null,
+        "host": "127.0.0.1:18551"
+      },
+      "git": {
+        "commit": "920d1d7b8e4e",
+        "branch": "HEAD",
+        "dirty": [
+          "vereth-engine/tools/st_live/live/driver.mjs",
+          "avereth-engine/tools/st_live/live/openrouter.mjs",
+          "avereth-engine/tools/st_live/live/run_live.mjs"
+        ]
+      },
+      "guide": {
+        "id": "npc_pulse_test",
+        "chain": [
+          "npc_pulse_test"
+        ],
+        "files": [
+          "tools/st_live/live/guides/npc_pulse_test.json"
+        ]
+      },
+      "scenario": {
+        "id": "npc-sociable",
+        "focus": "npc",
+        "baseClass": "Warrior"
+      },
+      "player": {
+        "type": "llm",
+        "readPauseMs": 5000,
+        "reasoning": {
+          "body": {
+            "reasoning_effort": "low"
+          },
+          "source": "profile",
+          "keys": [
+            "reasoning_effort"
+          ],
+          "note": "as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model"
+        },
+        "probe": {
+          "ok": true,
+          "status": 200,
+          "finish": "stop",
+          "content": "OK",
+          "reasoningChars": 0,
+          "error": null
+        },
+        "dropped": null
+      },
+      "seed": 7,
+      "timing": {
+        "totalMs": 1405927,
+        "stStartMs": 11028,
+        "setupMs": 24741,
+        "turns": 70,
+        "gameMs": 860707,
+        "decideMs": 120614
+      }
+    }
+  }
+}

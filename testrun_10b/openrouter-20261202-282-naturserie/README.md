@@ -1,0 +1,39 @@
+# Avereth .282 · natürliche OpenRouter-Spieltestserie (02.12.2026) · Rohdaten
+
+Zusammenfassender Bericht: [recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md](../../recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md)
+
+Produktcommit `920d1d7b8e4e5bcf0927bbdf91431c52473b4310` (Build `4.3.0-c.6.6.282`), isoliertes SillyTavern 1.19.0 (`7e8663cd9c184a550b37238218bdd32c6efc68e9`), `z-ai/glm-5.3-flash` über OpenRouter, Provider `wafer/us` ohne Fallback, Reasoning low. Leitfaden `npc_pulse_test`, reguläre Startwerte, Engine-Standardeinstellungen (Kontextbudget 2.400, Regeln 800, vier Schalter an).
+
+| Ordner | Kampagne | Abschnitt | Eingaben | Ende | Requests | USD |
+|---|---|---|---:|---|---:|---:|
+| [a1-warrior](a1-warrior/) | A · Warrior, `npc-sociable`, Seed 7 | 1 (neu) | 34 | technischer Abbruch (Verbindungsabbruch Spieleraufruf, abgeglichen) | 141 | 0,071625146 |
+| [a2-warrior-fortsetzung](a2-warrior-fortsetzung/) | A | 2 (Fortsetzung von a1) | 70 | Limit 70 | 277 | 0,146482930 |
+| [a3-warrior-fortsetzung](a3-warrior-fortsetzung/) | A | 3 (Fortsetzung von a2) | 70 | Limit 70 | 298 | 0,168604184 |
+| [b1-mage](b1-mage/) | B · Mage, `npc-inquisitive`, Seed 9 | 1 (neu) | 70 | Leitfaden erfüllt | 287 | 0,152923124 |
+| [b2-mage-fortsetzung](b2-mage-fortsetzung/) | B | 2 | 70 | Limit 70 | 298 | 0,176344540 |
+| [b3-mage-fortsetzung](b3-mage-fortsetzung/) | B | 3 | 70 | Limit 70 | 296 | 0,172668882 |
+| [c1-rogue](c1-rogue/) | C · Rogue, `npc-wary`, Seed 8 | 1 (neu) | 70 | Leitfaden erfüllt | 290 | 0,154013782 |
+| [c2-rogue-fortsetzung](c2-rogue-fortsetzung/) | C | 2 | 70 | Limit 70 | 277 | 0,156604250 |
+| [c3-rogue-fortsetzung](c3-rogue-fortsetzung/) | C | 3 | 70 | Limit 70 | 288 | 0,162521548 |
+| – | Verbindungsprobe vor a1 | – | – | – | 1 | 0,000001350 |
+| **Summe** | | | **594** | | **2.453** | **1,361789736** |
+
+## Inhalt je Abschnitt
+
+- `vollarchiv.tar.xz`: vollständiger Laufordner. Darin:
+  - `runner/<run-id>/`: Export des Live-Runners mit `chat.jsonl` (vollständiger ST-Chat mit allen Engine-Records und Events, Endzustand), `chat-completions.jsonl` (alle Chat-Completion-Requests des Hosts), `server.log`/`server.timed.log` (ST-Konsole mit Zeitstempeln), `player.jsonl` (Spieleraufrufe, sichtbarer Bildschirm, Entscheidungen), `avereth-events.json`, `calls.json`, `evaluation.json`, `npc-pulse.json`, `run.json`, `import.json`, `report.md`, `screens/` sowie `console.log`;
+  - `ledger/physical.jsonl`: physische Upstream-Requests dieses Abschnitts mit Originalkörper (inkl. Provider-/Reasoning-Parametern), Reservierung, Usage, Kosten, Generation-ID, Latenz;
+  - `ledger/raw/raw-NNNNN.json.gz`: unveränderte Originalantworten des Providers;
+  - `manifest.json`, `gate282.py`, `endpoints_20261202.json`, `SHA256SUMS` (über alle Dateien des Archivs).
+- `MANIFEST.json`: Kopie des Archivmanifests (Commit, Modell, Provider, Preise, Klasse, Seed, Abschnitt, Fortsetzungsquelle mit SHA256, Kosten je Rolle).
+- `runner_report.md`, `npc_pulse.md`: lesbare Berichte des Runners. Bei Fortsetzungen werten sie den **gesamten** bis dahin gespielten Chat aus; Zugnummern im Runnerbericht zählen ab dem Abschnittsbeginn.
+
+## Serienebene
+
+- `journal_kompakt.jsonl`: das gemeinsame physische Journal aller 2.453 Requests (ohne Nachrichtentexte; diese liegen in den Abschnittsarchiven), einschließlich des `settle`-Abgleichs für Request 142.
+- `kennzahlen_rollen_abschnitte.md`: Aufrufe, Tokens, Reasoning, Latenz und Kosten je Rolle, gesamt, je Abschnitt und je Kampagne.
+- `gate282.py`: lokales Budget-Gateway (Anpassung von `recherche/openrouter_party_222/gate.py`).
+- `runner_local_adaptation.diff`: lokale, nicht committete Runner-Anpassung (Gateway-URL, `--resume-chat`).
+- `endpoints_20261202.json`: Endpunkt- und Preisdaten von OpenRouter vor dem ersten bezahlten Request.
+
+Prüfen: `sha256sum -c SHA256SUMS` in diesem Ordner; nach dem Entpacken eines Archivs `sha256sum -c SHA256SUMS` in dessen Wurzel.

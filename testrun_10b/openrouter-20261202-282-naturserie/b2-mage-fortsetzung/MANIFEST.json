@@ -1,0 +1,895 @@
+{
+  "series": "Avereth .282 natürliche OpenRouter-Spieltestserie 2026-12-02",
+  "run": "openrouter-20261202-282-naturserie-b2-mage-fortsetzung",
+  "arm": "B2",
+  "class": "Mage",
+  "profile": "npc-inquisitive",
+  "seed": 9,
+  "productCommit": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
+  "build": "4.3.0-c.6.6.282",
+  "docsRef": "d5707a88ac8ef0fe29cbc9b34376a0b475171f1c",
+  "sillyTavern": {
+    "version": "1.19.0",
+    "commit": "7e8663cd9c184a550b37238218bdd32c6efc68e9",
+    "isolated": true,
+    "sourceProfile": "fresh throwaway ST data root, persona Alaric, no personal data"
+  },
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "wafer/us (only+order, allow_fallbacks false)",
+  "reasoning": {
+    "effort": "low"
+  },
+  "pricesConfirmed20261202": {
+    "promptPerM": "0.042",
+    "completionPerM": "0.184",
+    "cacheReadPerM": "0.041",
+    "context": 1048576,
+    "source": "GET /api/v1/models/z-ai/glm-5.3-flash/endpoints"
+  },
+  "maxPrice": {
+    "prompt": 0.042,
+    "completion": 0.184
+  },
+  "reservation": "full 1,048,576-token context at 0.045/M + max_tokens at 0.19/M per physical request",
+  "runnerLocalAdaptation": "tools/st_live/live/openrouter.mjs: OPENROUTER_URL from AVERETH_OPENROUTER_GATEWAY_URL (budget gate at 127.0.0.1:18551); otherwise unchanged product checkout",
+  "gatewaySha256": "c7794dd99f3f44f7f341c2bbb0814259a61d1f801aabd83a306876870fe21bde",
+  "runnerCommand": "node tools/st_live/live/run_live.mjs --openrouter --guide npc_pulse_test --scenario npc-inquisitive --seed 9 --runs <dir> --read-pause-ms 5000",
+  "section": {
+    "campaign": "B",
+    "part": 2,
+    "resumedFrom": "/home/user/or282/runs/B/20261202-021040Z-npc_pulse_test/chat.jsonl",
+    "resumeChatSha256": "492cb145ed7b291d404e79c2b6cbd9142cb51329862272d322c85cf3250698fc",
+    "extraArgs": "--max-turns 70 --resume-chat <chat.jsonl of previous section>"
+  },
+  "physicalRequests": 298,
+  "costUSD": "0.176344540",
+  "byRole": {
+    "probe": {
+      "calls": 1,
+      "costUSD": "0.00000135",
+      "prompt": 19,
+      "completion": 3,
+      "reasoning": 0,
+      "cached": 0,
+      "ms": 604,
+      "non200": 0
+    },
+    "player": {
+      "calls": 81,
+      "costUSD": "0.018262088",
+      "prompt": 390712,
+      "completion": 10997,
+      "reasoning": 1377,
+      "cached": 171264,
+      "ms": 123276,
+      "non200": 0
+    },
+    "plan": {
+      "calls": 70,
+      "costUSD": "0.044431258",
+      "prompt": 1036957,
+      "completion": 9661,
+      "reasoning": 6943,
+      "cached": 898560,
+      "ms": 92993,
+      "non200": 0
+    },
+    "narrator": {
+      "calls": 70,
+      "costUSD": "0.049927648",
+      "prompt": 1012108,
+      "completion": 42475,
+      "reasoning": 8398,
+      "cached": 396288,
+      "ms": 372514,
+      "non200": 0
+    },
+    "extract": {
+      "calls": 71,
+      "costUSD": "0.060111096",
+      "prompt": 1179136,
+      "completion": 62745,
+      "reasoning": 34672,
+      "cached": 957696,
+      "ms": 413704,
+      "non200": 0
+    },
+    "extract_repair": {
+      "calls": 2,
+      "costUSD": "0.001718046",
+      "prompt": 34199,
+      "completion": 1709,
+      "reasoning": 555,
+      "cached": 32768,
+      "ms": 9068,
+      "non200": 0
+    },
+    "plan_repair": {
+      "calls": 3,
+      "costUSD": "0.001893054",
+      "prompt": 44975,
+      "completion": 263,
+      "reasoning": 130,
+      "cached": 44288,
+      "ms": 2199,
+      "non200": 0
+    }
+  },
+  "runJson": {
+    "20261202-032237Z-npc_pulse_test": {
+      "end": {
+        "kind": "limit",
+        "why": "70 turns"
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "text": "I follow the runnel down through the crystal throat with Dervin's lantern leading, stooping where the ceiling drops, keeping the stream in hand as our guide to wherever it breaches.",
+          "decideMs": 2043,
+          "ok": true,
+          "ms": 15129,
+          "replyMs": 6953,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 2,
+          "text": "I hold Dervin back a moment at the throat's edge. \"This wide dark ahead — no one's walked it recently, and the water runs lit through it. Let's not blunder into a pool with a lantern hand. Dervin, keep the light low and ready; Osric, your pike forward. We go in slow, feeling every step before we take it, and if the footing drops away we stop.\"",
+          "decideMs": 1634,
+          "ok": true,
+          "ms": 38333,
+          "replyMs": 8616,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 3,
+          "text": "I look over the lip beside Dervin, lantern hooded, and study the floor below before we climb or jump down.",
+          "decideMs": 1618,
+          "ok": true,
+          "ms": 16795,
+          "replyMs": 8136,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 4,
+          "text": "I point at the swept track. \"She comes and goes through that breach by the look of it — this is her road, and we're standing on it. Back to the throat's mouth where the walls are narrow; if we mean to see what's through the hole, I'd rather watch her come than have her find us spread out here. Dervin, do you want to climb back up while Osric and I hold the lip and keep our eyes on that track?\"",
+          "decideMs": 2895,
+          "ok": true,
+          "ms": 14025,
+          "replyMs": 6857,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 5,
+          "text": "I keep my back to the wall and my eyes on the swept track, whispering up to Dervin: \"Watch the throat behind us too — if the wind carries her smell, she may know we're here. Say the word if anything moves.\"",
+          "decideMs": 2104,
+          "ok": true,
+          "ms": 19171,
+          "replyMs": 5643,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 6,
+          "text": "Whisper to Osric: \"So the breach leads to her road — if she's just gone through, this is the moment to see where it goes. Dervin keeps the throat, you and I creep down the wall's edge to the hole and look in without stepping onto the track. Agreed?\"",
+          "decideMs": 1528,
+          "ok": true,
+          "ms": 16017,
+          "replyMs": 7761,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 7,
+          "text": "I whisper to Osric: \"The trail goes into that small fold — let's look there first, quick and quiet, before we go near her breach.\" I peer into the buckled gap without stepping onto the track.",
+          "decideMs": 1724,
+          "ok": true,
+          "ms": 16622,
+          "replyMs": 6418,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 8,
+          "text": "I back from the gap and whisper to both: \"There's a stairwell down there — man-sized, smooth, and something with a point and a green eye sat at its mouth a moment ago. We've found her second door, and whatever uses it may know we're here now. Let's fall back to you, Dervin, at the throat and think before anything climbs up it.\"",
+          "decideMs": 2443,
+          "ok": true,
+          "ms": 16019,
+          "replyMs": 8836,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 9,
+          "text": "I whisper my answer to Dervin: \"I saw that sentry only because the draught moved — go quiet or go loud, it's her stair either way. Before we pick, Dervin — the warden asked what I found out there. What's your read on the sentry itself — man's shape, or something else?\"",
+          "decideMs": 4604,
+          "ok": true,
+          "ms": 11034,
+          "replyMs": 5386,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 10,
+          "text": "I answer Dervin honestly: \"Built or grown I couldn't say — it didn't move enough to tell. But a point like a blade at the front and one green eye, and it withdrew when the draught shifted, like something that didn't want to be seen. If we go quiet down her stair, I'd want Osric's pike at the front and someone watching our backs at the throat — do you both agree, before I choose?\"",
+          "decideMs": 1901,
+          "ok": true,
+          "ms": 11656,
+          "replyMs": 5420,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 11,
+          "text": "I give the word to both of them: \"Agreed — Osric on point with the pike, Dervin holds the throat with the lantern at a coal. We go down her green stair, quiet, to see where she's been drinking the hill from.\"",
+          "decideMs": 1453,
+          "ok": true,
+          "ms": 18051,
+          "replyMs": 9820,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 12,
+          "text": "I signal Osric forward: we ease down the shell-glazed road toward the knocking, slow and quiet, keeping our shadows off the lit walls.",
+          "decideMs": 1515,
+          "ok": true,
+          "ms": 23683,
+          "replyMs": 5823,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 13,
+          "text": "I whisper to Osric: \"She's deepening her own drain — that's the real work. Let's not give her a reason to change it. Back off the rim quiet, same way, and we report both doors to the warden before she's dug past us.",
+          "decideMs": 1714,
+          "ok": true,
+          "ms": 13753,
+          "replyMs": 7409,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 14,
+          "text": "\"Follow the prints while they're fresh,\" I whisper to Osric. \"We keep quiet and don't chase — if it leads somewhere past the bend, we mark it and pull out to the warden.\"",
+          "decideMs": 1709,
+          "ok": true,
+          "ms": 14909,
+          "replyMs": 7044,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 15,
+          "text": "\"She's paved her own road to the deep passage — that's warden news, not a chase. Mark it: scratch an arrow at this gap pointing to the cleft, then we go out over the water to the warden with all of it,\" I whisper to them both.",
+          "decideMs": 1446,
+          "ok": true,
+          "ms": 28039,
+          "replyMs": 8780,
+          "outcome": "story",
+          "milestone": "inside_dungeon"
+        },
+        {
+          "turn": 16,
+          "text": "\"Then let's not keep him waiting,\" I say, and start the dry-shod climb up toward the academy gate with Osric and Dervin.",
+          "decideMs": 1584,
+          "ok": true,
+          "ms": 37935,
+          "replyMs": 24814,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 17,
+          "text": "I keep climbing the gravel road up to the academy gate with Osric and Dervin. Once the warden is in reach, I report plainly: the Queen has paved a cart's-width road from her cleft to the hedge, the crossing gouge runs from that same hedge to the water, and the outflow ran lit since midday yesterday — we marked the road with arrows at the gap.",
+          "decideMs": 2013,
+          "ok": true,
+          "ms": 20982,
+          "replyMs": 8058,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 18,
+          "text": "\"I'll give my account at the Tallow Bell, gladly,\" I tell the warden. \"Before I go — my contract with the Guild says secure Glimmerdeep Grotto level one. Two beetles and the ooze are dead and we've mapped her second door. Does that count as secured for the turn-in, or do you need more?\"",
+          "decideMs": 2097,
+          "ok": true,
+          "ms": 16592,
+          "replyMs": 8968,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 19,
+          "text": "I accept the warden's offer with a nod, then turn to Osric and Dervin: \"Rooms and supper at the Tallow Bell, covered. Will you come with me and give your own accounts too?\"",
+          "decideMs": 1394,
+          "ok": true,
+          "ms": 21877,
+          "replyMs": 9629,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 20,
+          "text": "\"Down through Glassmere, I suppose — you know the way better than I do,\" I say to Dervin, and set off with him toward the Tallow Bell.",
+          "decideMs": 2074,
+          "ok": true,
+          "ms": 14530,
+          "replyMs": 9358,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 21,
+          "text": "I push open the door and step inside with Dervin, and to the woman counting: \"Good morning — I'm the witness the warden's letters are going to. Alaric, come to give my account. We've a night's lodging and supper coming on the stipend-house.\"",
+          "decideMs": 1680,
+          "ok": true,
+          "ms": 36802,
+          "replyMs": 7712,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 22,
+          "text": "\"The stair's green as spring moss, and the water does glow — I saw it myself on the level below. We lit the dark with a mage's light, and the road lit itself where the Queen's craft ran. Your boy swept a true door, Mistress Margit. What can you tell me of the Grotto that the warden's letters don't?\"",
+          "decideMs": 1640,
+          "ok": true,
+          "ms": 19621,
+          "replyMs": 8676,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 23,
+          "text": "I sit down to the hot bread with Dervin and ask Margit: \"One more thing — folk say the eels have stopped running the weir ladder all week. Does the mere ever go quiet like that before?\"",
+          "decideMs": 2052,
+          "ok": true,
+          "ms": 15844,
+          "replyMs": 7423,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 24,
+          "text": "I take the room key and say to Dervin, \"Come on — we've time before midday. Renny's down the lane past the net-sheds, and I'd hear it from the eel's mouth.\" With that I head out to find Renny the fisherwife and ask what she's seen at the weir this week.",
+          "decideMs": 1278,
+          "ok": true,
+          "ms": 17128,
+          "replyMs": 7808,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 25,
+          "text": "\"Something big enough that it wants the deep water clear, maybe — the same creature your Osric saw at the ford two days east, hauling a tarp off a load and walking, not running. Renny, when did you last see an eel come back down the ladder — could they be gathering somewhere instead of turning away?\"",
+          "decideMs": 2593,
+          "ok": true,
+          "ms": 16963,
+          "replyMs": 8400,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 26,
+          "text": "\"Fair, Renny — and Dervin may have the half of it: something's drinking the flow below the mill, and the eels have gone to ground, not turned away. We'll give Coram our account at midday and look to the deep end after. If anything belly-up floats past your weir before then, that tells us something too.\"",
+          "decideMs": 4142,
+          "ok": true,
+          "ms": 18640,
+          "replyMs": 8354,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 27,
+          "text": "I thank Renny and say to Dervin, \"Let's not keep Coram waiting — he wants the times, and we've got them.\" I head for the Fenmill with Dervin to give Coram our account before midday: eels stopped ten days back, last eel down the ladder eight days ago at dusk, glow two days after, water clean and falling weekly.",
+          "decideMs": 6661,
+          "ok": true,
+          "ms": 25070,
+          "replyMs": 10928,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 28,
+          "text": "\"Seen with my own eyes, Coram: eight days back near dusk, the last fat eel came down Renny's ladder at the weir. Two days after that, the green stair's moss and the water below the hill were glowing — I lit it myself and saw it plain. The heron left the rill that same morning, and the race has fallen about a hand's width this week, clean water, no dead fish anywhere below the mill. The rest — the ford, the tarp — that's Osric's telling, not mine.\"",
+          "decideMs": 3769,
+          "ok": true,
+          "ms": 16834,
+          "replyMs": 8425,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 29,
+          "text": "\"Aye, Coram — I'll stand in that room and say it with my name to it: what I saw plain, and where Osric's telling ends. When's midday, and do you want me walking with you or meeting you at the magistrates' hall?\"",
+          "decideMs": 1158,
+          "ok": true,
+          "ms": 15925,
+          "replyMs": 7579,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 30,
+          "text": "\"That'll be Renny's promise kept,\" I say. \"We go down together — Coram, you, me, Dervin — and see what's afloat. The hall can have us by the bell if it's worth seeing.\"",
+          "decideMs": 1096,
+          "ok": true,
+          "ms": 18106,
+          "replyMs": 6821,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 31,
+          "text": "I keep to the bank out of reach and study the thing through the water's ripple, then ask Renny quietly, \"Does it glow steady when it turns — same light as the stair moss, or a different shade? And have your nets ever been touched?\"",
+          "decideMs": 1297,
+          "ok": true,
+          "ms": 13102,
+          "replyMs": 5944,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 32,
+          "text": "I ask Renny quietly, \"It's facing the weir like it wants through — Renny, have you any say over the weir gate or a side sluice? Better we choose when it passes than fight it in a crowd at midday.\"",
+          "decideMs": 1330,
+          "ok": true,
+          "ms": 14815,
+          "replyMs": 7524,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 33,
+          "text": "\"No chain,\" I say. \"It's minding its manners — let's not teach it ours. Coram, the middle beam needs two men and a temper: you, me and Dervin could raise all three, and let it pass through on our hour. Renny stands well back with her nets watched.\"",
+          "decideMs": 1251,
+          "ok": true,
+          "ms": 15055,
+          "replyMs": 6930,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 34,
+          "text": "\"Then the hour is now — two hours is two hours too long. Renny, drop your sluice when we give the word; Dervin with me on the far beam-walk; Coram takes the gatehouse side. We lift all three beams slow and steady, and let it pass.\"",
+          "decideMs": 1186,
+          "ok": true,
+          "ms": 18060,
+          "replyMs": 10230,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 35,
+          "text": "I set my feet and grip the rail: \"Ready when you are, Coram — lift with me on your count.\"",
+          "decideMs": 909,
+          "ok": true,
+          "ms": 16362,
+          "replyMs": 6902,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 36,
+          "text": "I climb down from the beam-walk: \"We'll walk with you to the hall, Coram — Renny's asked me to set the account down ledger-fashion: the times, the eels, the heron, and the gate opened on purpose. I'd rather the true account land with my own mouth behind it.\"",
+          "decideMs": 2039,
+          "ok": true,
+          "ms": 35314,
+          "replyMs": 28346,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 37,
+          "text": "I step up to the counter and give Maren the true account, ledger-fashion: eels stopped Monday dusk, glow at the tailrace Tuesday midday, heron fishing the scour and then gone; the weir gate opened on purpose before midday on Coram's count, with Renny's sluice drop, and the creature passed downstream unharmed. Then I add that Dervin and I saw what lives under the hill at Glimmerdeep, kept separate as Coram said.",
+          "decideMs": 1727,
+          "ok": true,
+          "ms": 17978,
+          "replyMs": 7575,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 38,
+          "text": "I mark the weir account and add Dervin's mark under mine, then ask Maren, \"This academy warden asking after the Grotto parties — where would I find him, and what does he want with the deep galleries?\"",
+          "decideMs": 1425,
+          "ok": true,
+          "ms": 14845,
+          "replyMs": 7754,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 39,
+          "text": "I tell Maren, \"Just the one thing — the Grotto contract isn't marked clear on my board though we came up from level one. What's still wanted on it?\" Then, if she clarifies, I head with Dervin over the canal bridge toward Chandler's Row to find Warden Osric's half-moon door.",
+          "decideMs": 1063,
+          "ok": true,
+          "ms": 15276,
+          "replyMs": 10015,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 40,
+          "text": "I say to Dervin, \"Come on — Warden Osric's half-moon door won't find itself, and I'd like his side of the deep galleries before we walk the level for the clear.\" Then I head with him over the canal bridge, past the saddler's with the blue awning, to Chandler's Row, and if the half-moon door is shut, I knock with the brass knocker.",
+          "decideMs": 1492,
+          "ok": true,
+          "ms": 16836,
+          "replyMs": 9412,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 41,
+          "text": "\"Both, I'd say. I'll give you the Queen's road from my own eyes as your witness — but I want the deep galleries side too: what the academy knows about the spring chamber and what's been drinking the mill rill. What's the fee?\"",
+          "decideMs": 2177,
+          "ok": true,
+          "ms": 28561,
+          "replyMs": 15042,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 42,
+          "text": "\"Done on both. Here's the Queen's road from my own eyes —\" I give Osric the first-hand account of the chamber: the barred door, how it opened, what we saw inside, exactly as it happened — \"and when we go back down to finish level one for Maren's clear, I'll bring word whether the deep passage behind her door still stands barred.\"",
+          "decideMs": 2771,
+          "ok": true,
+          "ms": 30506,
+          "replyMs": 15747,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 43,
+          "text": "I pocket the ten silver, thank Osric, and tell him, \"Barred or not, you'll have your word when we come out.\" Then I head back with Dervin over the canal bridge toward the Grotto to walk level one for Maren's clear.",
+          "decideMs": 2480,
+          "ok": true,
+          "ms": 24336,
+          "replyMs": 17806,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 44,
+          "text": "I answer Dervin, \"In the way we came out, with you at my shoulder — but at the Queen's door I want your bolts ready while I look whether the deep passage behind it still stands barred.\" Then I step into the cleft and head for level one.",
+          "decideMs": 3195,
+          "ok": true,
+          "ms": 28038,
+          "replyMs": 16019,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 45,
+          "text": "I say, \"When — and quiet, past the beetles' dust.\" Then I move on through the far passage toward the Queen's door, keeping low and watching for anything between here and it.",
+          "decideMs": 4165,
+          "ok": true,
+          "ms": 12993,
+          "replyMs": 7377,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 46,
+          "text": "I take the deeper passage toward the Queen's part, quiet and low, watching for anything between here and her door.",
+          "decideMs": 1937,
+          "ok": true,
+          "ms": 14402,
+          "replyMs": 8814,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 47,
+          "text": "I move up along the edge of the shallows to the Queen's door, checking whether the bar through it stands as we left it, while Dervin holds the water.",
+          "decideMs": 1117,
+          "ok": true,
+          "ms": 13266,
+          "replyMs": 6814,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 48,
+          "text": "I back off from the door and return to Dervin, saying low, \"Bar's sound and dust untouched — that gnawing says she's alive down the throat. Nothing we can clear past that bar today without a plan. Let's walk out, report to Osric and the magistrates first-hand, and come back ready for the deep passage.\" Then I head back with him the way we came.",
+          "decideMs": 2125,
+          "ok": true,
+          "ms": 15387,
+          "replyMs": 7916,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 49,
+          "text": "\"Aye, out through part 1 — Osric first, then the magistrates.\" I start back with him through part 1 toward the grotto door. On reaching the door, I tell the warden, \"Bar's whole, dust untouched — the Queen's alive down the throat, gnawing away. We're off to report it to Osric and the magistrates first-hand.\"",
+          "decideMs": 1407,
+          "ok": true,
+          "ms": 26185,
+          "replyMs": 12933,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 50,
+          "text": "I follow Dervin out and down the valley to the verge, and on finding Osric I give him the word first-hand: the Queen's bar is whole and undisturbed, but she gnaws at it from the throat — alive, and working at the timber.",
+          "decideMs": 1457,
+          "ok": true,
+          "ms": 22605,
+          "replyMs": 8080,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 51,
+          "text": "I accept Osric's offer: \"Come with us, then — say it together and we'll see the magistrates' faces ourselves.\" I travel up the road with Osric and Dervin to Glassmere, and on reaching the magistrates' hall I give the account first-hand: the Queen is alive behind the bar, gnawing at the timber itself, and the bar won't last long.",
+          "decideMs": 3601,
+          "ok": true,
+          "ms": 20094,
+          "replyMs": 10908,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 52,
+          "text": "\"Then we go around — the meadows track, even if it's longer,\" I say. \"The magistrates need this before that bar gives.\" I lead off toward the fork below the second rise and follow the river track toward Glassmere.",
+          "decideMs": 1481,
+          "ok": true,
+          "ms": 19012,
+          "replyMs": 9893,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 53,
+          "text": "I back Osric's word before the servant: \"He has it right. The Queen is alive behind the bar, gnawing the timber itself — the bar won't last long. We need the magistrates tonight, first-hand.\"",
+          "decideMs": 1719,
+          "ok": true,
+          "ms": 14239,
+          "replyMs": 6432,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 54,
+          "text": "I give the account plainly: I stood at the Queen's door this afternoon, the bar whole and the dust before it untouched, but she was gnawing the timber itself — alive behind it, and the bar won't hold long.",
+          "decideMs": 912,
+          "ok": true,
+          "ms": 12332,
+          "replyMs": 6562,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 55,
+          "text": "\"I do,\" I say. \"The Grotto contract is mine — I've cleared it to level one, and I found her second door there today.\"",
+          "decideMs": 1311,
+          "ok": true,
+          "ms": 16412,
+          "replyMs": 8092,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 56,
+          "text": "\"Go in after her,\" I say. \"Sealing from outside only works if her second door is her last — and we only found it by accident today. I hold the contract and I know the ground to level one; give me a warden's map of the tailrace and a watchman with a spear behind me, and we close her from inside where she stands.\"",
+          "decideMs": 2031,
+          "ok": true,
+          "ms": 16389,
+          "replyMs": 6684,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 57,
+          "text": "\"Agreed — Osric at the water's edge suits me fine,\" I say. \"But before we go down tonight, one thing: Osric, your witness question is still open — the deep passage behind the Queen's door. If we're going in after her, I'll see for you whether that bar still stands and settle it.\"",
+          "decideMs": 1542,
+          "ok": true,
+          "ms": 15939,
+          "replyMs": 7802,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 58,
+          "text": "\"Driven, if she'll be driven — but back down the deep road, not out the tailrace,\" I say. \"If the bar still stands behind her, that door shut is the answer: a Queen sealed in her own house, and no pikes at the water. If it's fallen, or she won't go, then we kill her where she stands and the shovel is yours.\"",
+          "decideMs": 2247,
+          "ok": true,
+          "ms": 27642,
+          "replyMs": 11696,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 59,
+          "text": "I finish eating, take up the tailrace map, and gather the others: \"Rain won't improve waiting — Osric to the water, Dervin with me, Halt to see us there. We go now. Let me start with a last look at the entrance before dark eats the light.\"",
+          "decideMs": 1802,
+          "ok": true,
+          "ms": 21281,
+          "replyMs": 11619,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 60,
+          "text": "To Halt: \"No horn — Dervin comes out at the race by first light; if he doesn't, the water's yours.\" Then I crouch and read the tracks Dervin pointed out before we go in.",
+          "decideMs": 4582,
+          "ok": true,
+          "ms": 31948,
+          "replyMs": 8054,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 61,
+          "text": "\"Then we go in ignorant,\" I say to Dervin. \"Watch the water ahead, not your boots.\" I take up my staff and step through the Grotto entrance, leading him down.",
+          "decideMs": 1139,
+          "ok": true,
+          "ms": 17506,
+          "replyMs": 7612,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 62,
+          "text": "I lead Dervin around the pool along the green thread toward the drowned lip, testing the glazed floor with my staff before each step, aiming for the dark throat where the water spills over.",
+          "decideMs": 1643,
+          "ok": true,
+          "ms": 12745,
+          "replyMs": 6590,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 63,
+          "text": "I peer down the falling sheet toward the hollow dark below. \"Dervin — hold the lantern here at the lip and keep off the wet. I want one look at what the water's falling into before we trust our Queen's second door.\" I test the sill with my staff, then lower myself carefully to where I can see past the sheet into the space below.",
+          "decideMs": 1750,
+          "ok": true,
+          "ms": 14444,
+          "replyMs": 7898,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 64,
+          "text": "I pull myself back from the lip and wipe the spray from my face. \"There's a room down there — a lower floor, shell-walled, and shell-flakes heaped up from beneath at a dry arch. Something's pushed through or been stopped there.\" I look at Dervin. \"That's her second door, or close to it. Do we take the drop now while the water's still our cover, or watch the arch from here first?\"",
+          "decideMs": 1314,
+          "ok": true,
+          "ms": 11289,
+          "replyMs": 6793,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 65,
+          "text": "\"Then we take it now,\" I tell Dervin. \"I'll light a magelight and hold it low to pick the glaze under the water — watch where I set my feet and step where I step.\" I strip off nothing that would drown me, brace my staff against the sill, and lower myself down to the lower floor, testing each footing before I trust it.",
+          "decideMs": 1112,
+          "ok": true,
+          "ms": 13178,
+          "replyMs": 6728,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 66,
+          "text": "I hold the magelight low and approach the dry arch slowly, keeping Dervin at my shoulder, and look through it before touching anything.",
+          "decideMs": 1348,
+          "ok": true,
+          "ms": 12726,
+          "replyMs": 6621,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 67,
+          "text": "I stoop through the arch and pick my way down the low dry passage, staff scraping neither wall, magelight forward, stopping where the light gives out at the bend to listen before going on.",
+          "decideMs": 1624,
+          "ok": true,
+          "ms": 14791,
+          "replyMs": 7579,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 68,
+          "text": "I edge down the smooth slope toward the pale shell-thing, staff ready to prod it from a distance rather than touch it, Dervin covering me.",
+          "decideMs": 1384,
+          "ok": true,
+          "ms": 13460,
+          "replyMs": 7108,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 69,
+          "text": "I back up the slope to Dervin's side and whisper, \"Something tall watched us from the dark below — I caught it once at the curve's edge. Did you see where it stood? We hold here, not chase it.\"",
+          "decideMs": 2334,
+          "ok": true,
+          "ms": 13797,
+          "replyMs": 7362,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 70,
+          "text": "I look down the dark a moment longer, then tell Dervin, \"I want to. We go on together, slow, light low — and if it stands again, we stand too, till it shows us what it is.\"",
+          "decideMs": 1941,
+          "ok": true,
+          "ms": 16567,
+          "replyMs": 8317,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        }
+      ],
+      "setup": {
+        "card": "Avereth V4",
+        "greeting": "runner",
+        "world": "Avereth World Lore v0.14",
+        "preset": "Avereth Narrator V4",
+        "source": "custom",
+        "via": "custom_url",
+        "model": "z-ai/glm-5.3-flash",
+        "stream": false,
+        "startStatsBonus": null,
+        "host": "127.0.0.1:18551"
+      },
+      "git": {
+        "commit": "920d1d7b8e4e",
+        "branch": "HEAD",
+        "dirty": [
+          "vereth-engine/tools/st_live/live/driver.mjs",
+          "avereth-engine/tools/st_live/live/openrouter.mjs",
+          "avereth-engine/tools/st_live/live/run_live.mjs"
+        ]
+      },
+      "guide": {
+        "id": "npc_pulse_test",
+        "chain": [
+          "npc_pulse_test"
+        ],
+        "files": [
+          "tools/st_live/live/guides/npc_pulse_test.json"
+        ]
+      },
+      "scenario": {
+        "id": "npc-inquisitive",
+        "focus": "npc",
+        "baseClass": "Mage"
+      },
+      "player": {
+        "type": "llm",
+        "readPauseMs": 5000,
+        "reasoning": {
+          "body": {
+            "reasoning_effort": "low"
+          },
+          "source": "profile",
+          "keys": [
+            "reasoning_effort"
+          ],
+          "note": "as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model"
+        },
+        "probe": {
+          "ok": true,
+          "status": 200,
+          "finish": "stop",
+          "content": "OK",
+          "reasoningChars": 0,
+          "error": null
+        },
+        "dropped": null
+      },
+      "seed": 9,
+      "timing": {
+        "totalMs": 1924556,
+        "stStartMs": 10020,
+        "setupMs": 24605,
+        "turns": 70,
+        "gameMs": 1315798,
+        "decideMs": 138929
+      }
+    }
+  }
+}

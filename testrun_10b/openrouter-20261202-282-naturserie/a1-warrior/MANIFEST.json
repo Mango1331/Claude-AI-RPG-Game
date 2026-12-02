@@ -1,0 +1,553 @@
+{
+  "series": "Avereth .282 natürliche OpenRouter-Spieltestserie 2026-12-02",
+  "run": "openrouter-20261202-282-naturserie-a1-warrior",
+  "arm": "A",
+  "class": "Warrior",
+  "profile": "npc-sociable",
+  "seed": 7,
+  "productCommit": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
+  "build": "4.3.0-c.6.6.282",
+  "docsRef": "d5707a88ac8ef0fe29cbc9b34376a0b475171f1c",
+  "sillyTavern": {
+    "version": "1.19.0",
+    "commit": "7e8663cd9c184a550b37238218bdd32c6efc68e9",
+    "isolated": true,
+    "sourceProfile": "fresh throwaway ST data root, persona Alaric, no personal data"
+  },
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "wafer/us (only+order, allow_fallbacks false)",
+  "reasoning": {
+    "effort": "low"
+  },
+  "pricesConfirmed20261202": {
+    "promptPerM": "0.042",
+    "completionPerM": "0.184",
+    "cacheReadPerM": "0.041",
+    "context": 1048576,
+    "source": "GET /api/v1/models/z-ai/glm-5.3-flash/endpoints"
+  },
+  "maxPrice": {
+    "prompt": 0.042,
+    "completion": 0.184
+  },
+  "reservation": "full 1,048,576-token context at 0.045/M + max_tokens at 0.19/M per physical request",
+  "runnerLocalAdaptation": "tools/st_live/live/openrouter.mjs: OPENROUTER_URL from AVERETH_OPENROUTER_GATEWAY_URL (budget gate at 127.0.0.1:18551); otherwise unchanged product checkout",
+  "gatewaySha256": "c7794dd99f3f44f7f341c2bbb0814259a61d1f801aabd83a306876870fe21bde",
+  "runnerCommand": "node tools/st_live/live/run_live.mjs --openrouter --guide npc_pulse_test --scenario npc-sociable --seed 7 --runs <dir> --read-pause-ms 5000",
+  "section": {
+    "campaign": "A",
+    "part": 1,
+    "resumedFrom": null,
+    "resumeChatSha256": null,
+    "extraArgs": null
+  },
+  "physicalRequests": 141,
+  "costUSD": "0.071625146",
+  "byRole": {
+    "probe": {
+      "calls": 1,
+      "costUSD": "0.00000135",
+      "prompt": 19,
+      "completion": 3,
+      "reasoning": 0,
+      "cached": 0,
+      "ms": 709,
+      "non200": 0
+    },
+    "player": {
+      "calls": 43,
+      "costUSD": "0.007786002",
+      "prompt": 166610,
+      "completion": 3700,
+      "reasoning": 708,
+      "cached": 90112,
+      "ms": 57536,
+      "non200": 1
+    },
+    "plan": {
+      "calls": 30,
+      "costUSD": "0.018252438",
+      "prompt": 421635,
+      "completion": 4949,
+      "reasoning": 2490,
+      "cached": 366848,
+      "ms": 59906,
+      "non200": 0
+    },
+    "narrator": {
+      "calls": 30,
+      "costUSD": "0.018826932",
+      "prompt": 385350,
+      "completion": 15217,
+      "reasoning": 3127,
+      "cached": 157696,
+      "ms": 128008,
+      "non200": 0
+    },
+    "extract": {
+      "calls": 30,
+      "costUSD": "0.022422686",
+      "prompt": 472451,
+      "completion": 16060,
+      "reasoning": 7457,
+      "cached": 375296,
+      "ms": 120103,
+      "non200": 0
+    },
+    "plan_repair": {
+      "calls": 3,
+      "costUSD": "0.001819840",
+      "prompt": 42328,
+      "completion": 454,
+      "reasoning": 172,
+      "cached": 41472,
+      "ms": 2962,
+      "non200": 0
+    },
+    "board": {
+      "calls": 1,
+      "costUSD": "0.00050022",
+      "prompt": 3446,
+      "completion": 1932,
+      "reasoning": 336,
+      "cached": 0,
+      "ms": 11839,
+      "non200": 0
+    },
+    "board_repair": {
+      "calls": 1,
+      "costUSD": "0.000504394",
+      "prompt": 5101,
+      "completion": 1595,
+      "reasoning": 54,
+      "cached": 3328,
+      "ms": 6835,
+      "non200": 0
+    },
+    "extract_repair": {
+      "calls": 2,
+      "costUSD": "0.001511284",
+      "prompt": 33502,
+      "completion": 743,
+      "reasoning": 182,
+      "cached": 32512,
+      "ms": 6525,
+      "non200": 0
+    }
+  },
+  "runJson": {
+    "20261202-015342Z-npc_pulse_test": {
+      "end": {
+        "kind": "harness",
+        "why": "player failure: remote completion unknown (HTTP 502). No retry sent."
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "text": "I choose Warrior as my base class.",
+          "decideMs": 1695,
+          "ok": true,
+          "ms": 2731,
+          "replyMs": 358,
+          "outcome": "engine",
+          "milestone": "creation_complete"
+        },
+        {
+          "turn": 2,
+          "text": "I choose Heavy Slash and Quick Slash as my two starter skills.",
+          "decideMs": 2734,
+          "ok": true,
+          "ms": 2676,
+          "replyMs": 300,
+          "outcome": "engine",
+          "milestone": "creation_complete"
+        },
+        {
+          "turn": 3,
+          "text": "I walk through the gates of Glassmere and head for the Adventurers' Guild to register as a member.",
+          "decideMs": 627,
+          "ok": true,
+          "ms": 9774,
+          "replyMs": 5372,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 4,
+          "text": "I sign the ledger and pay the two silver registration fee.",
+          "decideMs": 1981,
+          "ok": true,
+          "ms": 12567,
+          "replyMs": 5367,
+          "outcome": "story",
+          "milestone": "guild_registered"
+        },
+        {
+          "turn": 5,
+          "text": "I go to the notice board and read the green-stamped novice slips to see what contracts are offered.",
+          "decideMs": 580,
+          "ok": true,
+          "ms": 28081,
+          "replyMs": 23146,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 6,
+          "text": "I take the Reed Viper slip to the clerk and ask her to register it for me.",
+          "decideMs": 1217,
+          "ok": true,
+          "ms": 9036,
+          "replyMs": 5100,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 7,
+          "text": "\"I did pay and the stone read me as Rank F — there must be a missed page. Let's sort it here and now: I'll pay the two silver and sign again if needed, then register the viper contract.\"",
+          "decideMs": 7938,
+          "ok": true,
+          "ms": 11842,
+          "replyMs": 5665,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 8,
+          "text": "\"Thanks for sorting that out — before I head off, anything I should know about the Swanway reed-cutters or the ford?\" Then I take the stamped slip and set out south toward Swanway Ford to hunt the viper in the reedbeds.",
+          "decideMs": 3085,
+          "ok": true,
+          "ms": 22717,
+          "replyMs": 18033,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 9,
+          "text": "I follow the cutter's track upstream to the reed-cutters' camp, greet them, and say I've come for the viper contract — asking where the vipers sun themselves.",
+          "decideMs": 1230,
+          "ok": true,
+          "ms": 17921,
+          "replyMs": 14495,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 10,
+          "text": "I follow the scalloped track into the reedbeds on foot, hunting for the viper — moving carefully and not grabbing at reeds with a bare hand.",
+          "decideMs": 930,
+          "ok": true,
+          "ms": 13357,
+          "replyMs": 7913,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 11,
+          "text": "I work along the river's edge to a fresh stretch of reeds and search again for the viper, watching for basking spots and fresh drag-marks.",
+          "decideMs": 1033,
+          "ok": true,
+          "ms": 10327,
+          "replyMs": 6164,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 12,
+          "text": "I stake out the half-sunk punt from a distance, watching it and the water's edge quietly as the afternoon cools, hoping the viper comes to bask.",
+          "decideMs": 3208,
+          "ok": true,
+          "ms": 10336,
+          "replyMs": 5880,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 13,
+          "text": "I burst from cover and strike at the basking viper on the punt with my sword before it can react.",
+          "decideMs": 1233,
+          "ok": true,
+          "ms": 9858,
+          "replyMs": 4686,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 14,
+          "text": "I charge the fifteen paces to the hull and strike at the viper coiled in its shadow.",
+          "decideMs": 1438,
+          "ok": true,
+          "ms": 9034,
+          "replyMs": 4110,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 15,
+          "text": "I advance the fifteen paces along the bank toward the viper at the hull, moving to engaged range without attacking yet.",
+          "decideMs": 1425,
+          "ok": true,
+          "ms": 8571,
+          "replyMs": 4672,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 16,
+          "text": "I strike at the viper's raised head with my sword now that we are at engaged range.",
+          "decideMs": 539,
+          "ok": true,
+          "ms": 7748,
+          "replyMs": 4361,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 17,
+          "text": "With the viper down and the quest marked READY, I head back through the reeds toward the reed-cutters' camp upstream to say hello and see if they've heard of anything worth work, before returning to the Guild to turn in the contract.",
+          "decideMs": 1062,
+          "ok": true,
+          "ms": 19206,
+          "replyMs": 7192,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 18,
+          "text": "I thank them for the bowl and eat a few spoonfuls. \"A fair evening's work — the viper's done and the contract's sealed. What do you call each other, and is reed-cutting good work this season?\"",
+          "decideMs": 1246,
+          "ok": true,
+          "ms": 11069,
+          "replyMs": 5381,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 19,
+          "text": "I accept: \"I'll come cut reed with you on the next dry day, Denner — I'll hold you to the day's wage and supper.\" Then I set down the bowl, thank Saeth and Herren, and head back through the reeds toward the Guild hall in Caelreth to turn in the viper contract before dark.",
+          "decideMs": 1456,
+          "ok": true,
+          "ms": 28703,
+          "replyMs": 20199,
+          "outcome": "story",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 20,
+          "text": "#assign STR 2 VIT 2 WIL 1",
+          "decideMs": 892,
+          "ok": true,
+          "ms": 2773,
+          "replyMs": 390,
+          "outcome": "system",
+          "milestone": "quest_completed"
+        },
+        {
+          "turn": 21,
+          "text": "I count the coin into my purse, thank the clerk, and ask if there's anything on the board a Level-2 adventurer with a sword could pick up for the morning.",
+          "decideMs": 870,
+          "ok": true,
+          "ms": 11204,
+          "replyMs": 6233,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 22,
+          "text": "I take the Fellridge wolf pack contract off the green-stamped board and tell the clerk, \"The wolf cull for the morning — mark me down for it, please. Before I go, are the bounties per wolf on top of the eight silver, or is that the whole pay?\"",
+          "decideMs": 2512,
+          "ok": true,
+          "ms": 12922,
+          "replyMs": 5912,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 23,
+          "text": "The wolf cull is marked and it's evening. I ask the clerk, \"Where does the Fellridge road leave town, and is there a cheap bed near the Guild so I can be on it at first light?\"",
+          "decideMs": 2028,
+          "ok": true,
+          "ms": 17835,
+          "replyMs": 4751,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 24,
+          "text": "I cross the lane to the Saddle Rest and pay two coppers for a box bed, then ask Marla for one of her close-of-fire bowls.",
+          "decideMs": 797,
+          "ok": true,
+          "ms": 32436,
+          "replyMs": 5667,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 25,
+          "text": "\"Marla, the box bed at two copper and supper — I'll drop two coppers in the jar for the bowl. That settles both, yes?\"",
+          "decideMs": 1843,
+          "ok": true,
+          "ms": 13019,
+          "replyMs": 6500,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 26,
+          "text": "#pay dec.pay.t24.2",
+          "decideMs": 823,
+          "ok": true,
+          "ms": 2782,
+          "replyMs": 407,
+          "outcome": "system",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 27,
+          "text": "I eat the bowl of barley and mutton with the bread and cheese, then go up to the third box and sleep until morning.",
+          "decideMs": 1108,
+          "ok": true,
+          "ms": 10881,
+          "replyMs": 5652,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 28,
+          "text": "I take the bread and the heel of cheese, then tell Marla, \"Thanks, Marla — off to the Fellridge wolf cull. I'll pass word through the reeds if I hear of work on my way back.\" Then I head for the north gate and onto the Fellridge road.",
+          "decideMs": 1509,
+          "ok": true,
+          "ms": 10677,
+          "replyMs": 5710,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 29,
+          "text": "I keep to the sheep-track, moving quietly and watching for wolf sign — tracks, scat, or carcasses — as I work uphill into the wood.",
+          "decideMs": 1273,
+          "ok": true,
+          "ms": 12415,
+          "replyMs": 6940,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 30,
+          "text": "I note the fresh prints and follow the single line of tracks that uses the sheep-track, sword drawn, moving uphill quietly and watching ahead for the wolves.",
+          "decideMs": 966,
+          "ok": true,
+          "ms": 11798,
+          "replyMs": 6738,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 31,
+          "text": "I take the corridor of fern, following the fresh prints northeast along the ridge flank, sword ready and moving quietly.",
+          "decideMs": 920,
+          "ok": true,
+          "ms": 11933,
+          "replyMs": 6699,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 32,
+          "text": "I take cover behind the leaning oak, sword ready, and wait quietly downwind of the scraped bed, watching the flat for the wolves' return.",
+          "decideMs": 1839,
+          "ok": true,
+          "ms": 19865,
+          "replyMs": 11340,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 33,
+          "text": "I rise from behind the oak and charge the wolf with my sword, striking before it can close the distance.",
+          "decideMs": 769,
+          "ok": true,
+          "ms": 14800,
+          "replyMs": 6519,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        },
+        {
+          "turn": 34,
+          "text": "I close the thirty paces steadily, sword up and shield-side forward, ready to meet the wolf when it comes in.",
+          "decideMs": 1382,
+          "ok": true,
+          "ms": 11492,
+          "replyMs": 6022,
+          "outcome": "story",
+          "milestone": "open_run_duration"
+        }
+      ],
+      "setup": {
+        "card": "Avereth V4",
+        "greeting": "runner",
+        "world": "Avereth World Lore v0.14",
+        "preset": "Avereth Narrator V4",
+        "source": "custom",
+        "via": "custom_url",
+        "model": "z-ai/glm-5.3-flash",
+        "stream": false,
+        "startStatsBonus": null,
+        "host": "127.0.0.1:18551"
+      },
+      "git": {
+        "commit": "920d1d7b8e4e",
+        "branch": "HEAD",
+        "dirty": [
+          "vereth-engine/tools/st_live/live/openrouter.mjs"
+        ]
+      },
+      "guide": {
+        "id": "npc_pulse_test",
+        "chain": [
+          "npc_pulse_test"
+        ],
+        "files": [
+          "tools/st_live/live/guides/npc_pulse_test.json"
+        ]
+      },
+      "scenario": {
+        "id": "npc-sociable",
+        "focus": "npc",
+        "baseClass": "Warrior"
+      },
+      "player": {
+        "type": "llm",
+        "readPauseMs": 5000,
+        "reasoning": {
+          "body": {
+            "reasoning_effort": "low"
+          },
+          "source": "profile",
+          "keys": [
+            "reasoning_effort"
+          ],
+          "note": "as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model"
+        },
+        "probe": {
+          "ok": true,
+          "status": 200,
+          "finish": "stop",
+          "content": "OK",
+          "reasoningChars": 0,
+          "error": null
+        },
+        "dropped": null
+      },
+      "seed": 7,
+      "timing": {
+        "totalMs": 703305,
+        "stStartMs": 10523,
+        "setupMs": 23856,
+        "turns": 34,
+        "gameMs": 442386,
+        "decideMs": 54188
+      }
+    }
+  }
+}

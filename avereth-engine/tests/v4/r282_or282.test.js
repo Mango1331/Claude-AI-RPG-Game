@@ -15,6 +15,9 @@ import { catalogText } from '../../src/v4/interpret.js';
 import { planContext, plannerUser } from '../../src/v4/planner.js';
 import { travelOptions, travelCommands } from '../../src/v4/travel_options.js';
 import { payCard } from './pay_card.js';
+import { fold } from '../../src/state.js';
+import { paidLodging } from '../../src/v4/trade.js';
+import { pauseSafety } from '../../src/v4/pulse.js';
 
 const content = await loadProductContent();
 const R = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/or282_originals.json.gz', import.meta.url)))).records;
@@ -25,7 +28,7 @@ const lines = (t) => (t.outcome.actions || []).join('\n');
 const catalogOf = (s) => catalogText(buildCatalog(s, content, { c: true }));
 
 // ------------------------------------------------------------------------------------------------ Wirtschaft
-test('C01: the package he ordered is bought once at its total; the same loft named dearer, shorter or reworded keeps its price; a meal alone is its own line', () => {
+test('C01: the package he ordered is bought once at its total and is the bed he paid; the same loft named dearer, shorter or reworded keeps its price; a meal alone is its own line', () => {
     const c = R.c236; // M235 "I buy the lot — loft, stew and bread for two — for four coppers total"; M236 Whitlow names 4 cp the lot
     const line = c.raw.deltas[0].lines[0];
     const reply = (more) => { const said = more.said; return { raw: { ...c.raw, deltas: [{ ...c.raw.deltas[0], lines: [{ ...line, ...more, pricing: { basis: 'total', quote: said.split(' for ')[0], currency_quote: null } }] }] }, prose: `"${said}," Whitlow said.` }; };
@@ -33,8 +36,21 @@ test('C01: the package he ordered is bought once at its total; the same loft nam
     const pkg = run({ raw: c.raw, prose: c.mes });
     assert.equal(pkg.paid, 4, `until 6699fb75: PRICE STANDS on the old loft and nothing bought (${pkg.system})`);
     assert.match(pkg.system, /^BOUGHT — 2 loft above the barn .* and stew with bread for two for 4 cp from Whitlow/m);
-    assert.equal(pkg.r.events.filter((e) => e.t === 'service.granted').length, 1);
     assert.equal(pkg.r.state.offers['offer.t232.17'].status, 'open', 'the loft line of M232 stays its own offer');
+    // GPT §15.2: what he bought is a bed – the package takes in the loft position (lodging) and names no kind of its own
+    // (the extractor's "other"); the paid bed holds on a fold of the events, at the original place, and the rest there is safe
+    assert.deepEqual(pkg.r.events.filter((e) => e.t === 'service.granted').map((e) => e.d.service), ['lodging'], 'until 825860c6: other');
+    const folded = fold(pkg.r.events, at('c236'));
+    assert.deepEqual(folded, pkg.r.state);
+    assert.deepEqual(paidLodging(folded).map((x) => [x.by, x.cp]), [['npc.whitlow', 4]]);
+    assert.equal(pauseSafety(folded, content), 'safe');
+    assert.match(catalogOf(folded), /4 cp to Whitlow \(npc\.whitlow\): paid, booked by the engine/);
+    // another night stays his to buy: Whitlow offers it, he takes it (no general block of a second bed)
+    const night = 'Two copper for the loft above the barn for another night for the two of you';
+    const offered = applyWorld(structuredClone(folded), content, { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: 'npc.whitlow', lines: [{ ...line, what: 'loft above the barn for another night for the two of you', service: 'lodging', price_cp: 2, said: night, pricing: { basis: 'total', quote: 'Two copper', currency_quote: null } }] }] }, { msg: 238, prose: `"${night}," Whitlow said.` });
+    const second = offered.events.find((e) => e.t === 'offer.created').d.offer;
+    const took = player(offered.state, 239, 'I take the loft for another night.', [{ seq: 1, type: 'offer.accept', offer: second.id, quote: 'I take the loft for another night.', lines: ['l1'] }]);
+    assert.equal(coin(offered.state) - coin(took.state), 2);
     const dearer = run(reply({ what: 'loft above the barn for the night, straw and blankets in', service: 'lodging', price_cp: 4, said: 'Four copper for the loft above the barn for the night, straw and blankets in' }));
     const short = run(reply({ what: 'the loft', service: 'lodging', price_cp: 4, said: 'Four copper for the loft' }));
     // a rewording with a word of its own is still the same loft (Mend manual / Primer of Mend, modern quill-244#86)
@@ -42,7 +58,7 @@ test('C01: the package he ordered is bought once at its total; the same loft nam
     for (const x of [dearer, short, reworded]) { assert.equal(x.paid, 0); assert.match(x.system, /PRICE STANDS — .*2 cp for 2, as offered in this encounter/); }
     const meal = run(reply({ what: 'stew with bread for two', service: 'meal', price_cp: 2, said: 'Two copper for the stew with bread for two' }));
     assert.doesNotMatch(meal.system, /PRICE STANDS/);
-    assert.ok(meal.r.events.some((e) => e.t === 'offer.created' && e.d.offer.lines[0].what === 'stew with bread for two'), 'a meal alone is its own line');
+    assert.ok(meal.r.events.some((e) => e.t === 'offer.created' && e.d.offer.lines[0].what === 'stew with bread for two' && e.d.offer.lines[0].service === 'meal'), 'a meal alone is its own line, of its own kind');
 });
 
 test('C03: a turn-in on arrival names the shares the engine pays; the next turn knows the share is settled; a further payment is still his to make', () => {

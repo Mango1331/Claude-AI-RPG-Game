@@ -4551,6 +4551,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return { ...line, profile, ...(audit ? { audit } : {}) };
         }).filter(Boolean);
         if (!lines.length) return;
+        // OR282-C01 (GPT §15.2): the answer to his order that takes in a standing service position of this seller (that
+        // position's words, read as the same position were it not for his order) is that service and more: "loft, stew
+        // and bread for two" takes in the loft. Where the reported line names no service kind of its own (other or none),
+        // it carries the one kind of the position(s) it takes in, so that what he bought is what the engine knows (the
+        // paid bed: trade.js paidLodging, pulse.js pauseSafety). Its price and words stay the line's own
+        for (const l of lines.filter((x) => x.kind === 'service' && (!x.service || x.service === 'other'))) {
+            const kinds = new Set(openOffers(s).filter((o) => !o.bid && !o.canon && o.seller === seller).flatMap((o) => o.lines)
+                .filter((x) => x.kind === 'service' && x.service && x.service !== 'other' && sameWant(l.what, x.what) && sameWant(x.what, l.what) && ordered(l, x))
+                .map((x) => x.service));
+            if (kinds.size === 1) l.service = [...kinds][0];
+        }
         // the seller's latest price for the same thing stands: an open offer of theirs for it closes (one price at a
         // time, as for a buyer's bid); an unchanged one stays and is not offered twice
         // Build .142: the same terms are part of "the same price"; an unconfirmed new report never closes a standing offer

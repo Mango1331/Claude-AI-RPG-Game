@@ -1,0 +1,50 @@
+{
+ "profile": "mixed",
+ "seed": 283,
+ "messages": 1001,
+ "turns": 501,
+ "wall_s": 109.2,
+ "metrics": {
+  "rejected": {
+   "arrive:road_halt": 3,
+   "expected:arrival_evidence": 3,
+   "time:travel_time": 3
+  },
+  "scenes": {
+   "guild": 47,
+   "local": 26,
+   "hunt": 41,
+   "trade": 51,
+   "meet": 45,
+   "fight": 46,
+   "travel": 69,
+   "remember": 29,
+   "talk": 72,
+   "rest": 26,
+   "sell": 8,
+   "party": 3,
+   "report": 32,
+   "buy": 3
+  },
+  "outcomes": {
+   "panels": 10,
+   "context": 489,
+   "not_executed": 2
+  },
+  "blocked": 0,
+  "deaths": 0
+ },
+ "final": {
+  "minute": 16781,
+  "level": 2,
+  "entities": 136,
+  "places": 88,
+  "quests": 16,
+  "objects": 21,
+  "memories": 800,
+  "facts": 150,
+  "threads": 7,
+  "party": 3,
+  "pc_status": "alive"
+ }
+}

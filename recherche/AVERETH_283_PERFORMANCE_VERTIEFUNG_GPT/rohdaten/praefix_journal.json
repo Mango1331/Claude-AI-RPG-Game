@@ -1,0 +1,158 @@
+{
+  "narrator_permutation": {
+    "original": {
+      "n": 19,
+      "total_bytes": 1137864,
+      "common_utf8_bytes": 2227,
+      "common_fraction": 0.037186342128760555,
+      "preceding_fraction": 0.2831405184577765
+    },
+    "karte_vor_worldinfo": {
+      "n": 19,
+      "total_bytes": 1137864,
+      "common_utf8_bytes": 41271,
+      "common_fraction": 0.6891412330471831,
+      "preceding_fraction": 0.7157993691038171
+    }
+  },
+  "route_282": {
+    "requests": 2453,
+    "settled_ids": [
+      142
+    ],
+    "roles": {
+      "board": {
+        "started": 7,
+        "successful": 7,
+        "prompt": 25304,
+        "cached": 0,
+        "cache_share": 0.0,
+        "output": 13094,
+        "reasoning": 2511,
+        "elapsed_median_ms": 6334,
+        "elapsed_min_ms": 5117,
+        "elapsed_max_ms": 12924
+      },
+      "board_repair": {
+        "started": 3,
+        "successful": 3,
+        "prompt": 15720,
+        "cached": 10240,
+        "cache_share": 0.6513994910941476,
+        "output": 4769,
+        "reasoning": 117,
+        "elapsed_median_ms": 6835,
+        "elapsed_min_ms": 4475,
+        "elapsed_max_ms": 7416
+      },
+      "extract": {
+        "started": 537,
+        "successful": 537,
+        "prompt": 8832925,
+        "cached": 7078656,
+        "cache_share": 0.8013943286057563,
+        "output": 410249,
+        "reasoning": 216138,
+        "elapsed_median_ms": 3721,
+        "elapsed_min_ms": 655,
+        "elapsed_max_ms": 25351
+      },
+      "extract_repair": {
+        "started": 22,
+        "successful": 22,
+        "prompt": 376157,
+        "cached": 360704,
+        "cache_share": 0.9589187493519993,
+        "output": 13686,
+        "reasoning": 4230,
+        "elapsed_median_ms": 2540.0,
+        "elapsed_min_ms": 1014,
+        "elapsed_max_ms": 7418
+      },
+      "forge": {
+        "started": 1,
+        "successful": 1,
+        "prompt": 390,
+        "cached": 0,
+        "cache_share": 0.0,
+        "output": 63,
+        "reasoning": 0,
+        "elapsed_median_ms": 732,
+        "elapsed_min_ms": 732,
+        "elapsed_max_ms": 732
+      },
+      "narrator": {
+        "started": 536,
+        "successful": 536,
+        "prompt": 7426683,
+        "cached": 3324672,
+        "cache_share": 0.4476658018121953,
+        "output": 305144,
+        "reasoning": 68321,
+        "elapsed_median_ms": 3846.5,
+        "elapsed_min_ms": 1522,
+        "elapsed_max_ms": 48001
+      },
+      "other": {
+        "started": 5,
+        "successful": 5,
+        "prompt": 1493,
+        "cached": 0,
+        "cache_share": 0.0,
+        "output": 265,
+        "reasoning": 103,
+        "elapsed_median_ms": 442,
+        "elapsed_min_ms": 351,
+        "elapsed_max_ms": 535
+      },
+      "plan": {
+        "started": 566,
+        "successful": 566,
+        "prompt": 8227917,
+        "cached": 7087872,
+        "cache_share": 0.8614418448800589,
+        "output": 96646,
+        "reasoning": 63259,
+        "elapsed_median_ms": 1064.5,
+        "elapsed_min_ms": 280,
+        "elapsed_max_ms": 55734
+      },
+      "plan_repair": {
+        "started": 50,
+        "successful": 50,
+        "prompt": 740474,
+        "cached": 723712,
+        "cache_share": 0.9773631484697639,
+        "output": 7439,
+        "reasoning": 3067,
+        "elapsed_median_ms": 923.5,
+        "elapsed_min_ms": 484,
+        "elapsed_max_ms": 3410
+      },
+      "player": {
+        "started": 716,
+        "successful": 715,
+        "prompt": 3149960,
+        "cached": 1553152,
+        "cache_share": 0.49307038819540566,
+        "output": 84729,
+        "reasoning": 17654,
+        "elapsed_median_ms": 1083,
+        "elapsed_min_ms": 361,
+        "elapsed_max_ms": 24008
+      },
+      "probe": {
+        "started": 10,
+        "successful": 10,
+        "prompt": 190,
+        "cached": 0,
+        "cache_share": 0.0,
+        "output": 47,
+        "reasoning": 17,
+        "elapsed_median_ms": 616.0,
+        "elapsed_min_ms": 221,
+        "elapsed_max_ms": 780
+      }
+    }
+  }
+}

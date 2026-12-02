@@ -1,0 +1,168 @@
+const results = {engine:ENGINE_VERSION, st:'1.19.1', chromium:browser.version(),
+        node:process.version, cpu:process.env.AVERETH_GPT_CPU, turns:[], saves:[]};
+    const output = () => fs.writeFileSync(path.join(HERE,'forschung-host.json'), JSON.stringify(results,null,2)+'\n');
+    // Beobachter während normaler Züge. Frames dienen als sichtbarer Näherungswert, die Treiber-Ruhezeit zählt hier nicht.
+    const extended=process.env.AVERETH_GPT_EXTENDED==='1';
+    const displayCompare=process.env.AVERETH_GPT_DISPLAY_COMPARE==='1';
+    const comparisons=new Map();
+    const reverse=process.env.AVERETH_GPT_REVERSE==='1';
+    const cases=displayCompare
+        ? [[500,reverse?'C':'A'],[500,reverse?'A':'C'],[1000,reverse?'A':'C'],[1000,reverse?'C':'A']].map(([seed,form])=>({seed,form,player:'I listen to the sounds around me.'}))
+        : extended
+        ? [{player:'I listen to the sounds around me.'},{seed:150,player:'I listen to the sounds around me.'},
+           {seed:500,player:'I listen to the sounds around me.'},{seed:1000,player:'I listen to the sounds around me.'}]
+        : ['I listen to the sounds around me.', 'I look around and listen for a while.', TURNS[0].player, TURNS[1].player].map(player=>({player}));
+    for (const {player,seed,form} of cases) {
+        if(seed) {
+            probeStage='load-'+seed;
+            const fixture=fs.readFileSync(path.join(process.env.AVERETH_GPT_CAMPAIGN,'chat_'+seed+'.jsonl'),'utf8').trim().split('\n').slice(1).map(l=>JSON.parse(l));
+            const checked=await page.evaluate(async ({rows,form})=>{
+                const ctx=SillyTavern.getContext(), base='/scripts/extensions/third-party/avereth-engine/src/';
+                const {foldChat}=await import(base+'host.js'), {recordSignature}=await import(base+'v4/action_persistence.js');
+                const before=foldChat(rows);
+                if(form==='C'){
+                    let replies=0;
+                    for(const m of rows.slice().reverse()){
+                        if(m.is_user || ++replies<=20)continue;
+                        for(const e of [m.extra,...(m.swipe_info||[]).map(s=>s.extra)])if(e?.avereth){
+                            delete e.display_text;delete e.avereth.panel;delete e.avereth.hud;
+                        }
+                    }
+                }
+                ctx.chat.splice(0,ctx.chat.length,...rows);await ctx.saveChat();await ctx.reloadCurrentChat();
+                const after=foldChat(SillyTavern.getContext().chat);
+                return {matches:recordSignature(before.state)===recordSignature(after.state),errors:after.errors.length,size:SillyTavern.getContext().chat.length};
+            },{rows:fixture,form});
+            if(!checked.matches || checked.errors || checked.size!==fixture.length)throw Error('Host-Reload der Kampagne: '+JSON.stringify(checked));
+            await idle();
+        }
+        probeStage='turn-'+(seed||'short');
+        const begin = calls.length, firstJob = worldTimings.length;
+        await idle();
+        await page.evaluate(() => {
+            performance.clearResourceTimings();
+            const ctx = SillyTavern.getContext(), length = ctx.chat.length;
+            const t = {start:null, seen:null, ready:null, index:null};
+            window.gptFrame = t;
+            const textarea = document.querySelector('#send_textarea');
+            // Der Treiber füllt das Feld und sendet synchron im selben Page-Task.
+            const arm = () => { if (t.start === null) t.start=performance.now(); };
+            $('#send_textarea').one('input.gptmeasure', arm);
+            function frame() {
+                if(t.start!==null && ctx.chat.length >= length+2) {
+                    const m=ctx.chat[length+1], el=document.querySelector('#chat .mes[mesid="'+(length+1)+'"] .mes_text');
+                    if (!m?.is_user && el && m?.mes?.trim() && el.innerText.includes(m.mes.trim().slice(0,18))) t.seen??=performance.now();
+                    const status=document.querySelector('#avereth-action-status'), sendButton=document.querySelector('#send_but');
+                    if(t.seen && m?.extra?.avereth?.extraction?.status==='applied' && status?.dataset.blocked==='false' &&
+                        sendButton?.getClientRects().length && !sendButton.disabled && !document.querySelector('#mes_stop')?.offsetParent) {
+                        t.ready=performance.now(); t.index=length+1; return;
+                    }
+                }
+                if (!t.done) requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        });
+        await send(player);
+        const marks = await page.evaluate(() => {
+            const t=window.gptFrame;t.done=true;
+            const resources=performance.getEntriesByType('resource').filter(e=>e.startTime>=t.start && /\/api\/(chats\/(save|get)$|backends\/chat-completions\/generate$)/.test(e.name))
+                .map(e=>({path:e.name.split('/').pop(),start_ms:+(e.startTime-t.start).toFixed(1),end_ms:+(e.responseEnd-t.start).toFixed(1)}));
+            return {message:t.index,visible_ms:t.seen==null?null:Math.round(t.seen-t.start),
+                ready_ms:t.ready==null?null:Math.round(t.ready-t.start),resources};
+        });
+        results.turns.push({seed:seed||null,...(form?{form}:{}),...marks,mock:calls.slice(begin).map(c=>({role:c.purpose,ms:c.durationMs,stream:c.stream})),
+            jobs:worldTimings.slice(firstJob).map(({at,...j})=>j)});
+        if(displayCompare){
+            const check=await page.evaluate(async ()=>{
+                const ctx=SillyTavern.getContext(),base='/scripts/extensions/third-party/avereth-engine/src/';
+                const {foldChat,messageEvents}=await import(base+'host.js');
+                const {recordSignature}=await import(base+'v4/action_persistence.js');
+                const signature=async obj=>{
+                    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(recordSignature(obj)));
+                    return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+                };
+                const folded=foldChat(ctx.chat),m=ctx.chat.at(-1),u=ctx.chat.at(-2);
+                const events=[...messageEvents(u),...messageEvents(m)];
+                return {state:await signature(folded.state),events:await signature(events),prose:await signature(m.mes),errors:folded.errors.length,events_raw:events};
+            });
+            const raw=check.events_raw;delete check.events_raw;
+            results.turns.at(-1).outcome=check;
+            if(comparisons.has(seed)){
+                const prior=comparisons.get(seed);
+                results.turns.at(-1).same_as_other_form=JSON.stringify(prior.check)===JSON.stringify(check);
+                const diffs=[];
+                function compare(left,right,field){
+                    if(left===right)return;
+                    if(left && right && typeof left==='object' && typeof right==='object'){
+                        const keys=new Set([...Object.keys(left),...Object.keys(right)]);
+                        for(const k of keys) compare(left[k],right[k],field+'/'+k);
+                    } else diffs.push(field);
+                }
+                for(let i=0;i<Math.max(prior.raw.length,raw.length);i++) compare(prior.raw[i],raw[i],i+'/'+(raw[i]?.t||prior.raw[i]?.t));
+                results.turns.at(-1).differing_event_fields=diffs;
+            }
+            comparisons.set(seed,{check,raw});
+        }
+        output();
+    }
+
+    // Neuer synthetischer Chat je Arm. Voller ST-GET/POST/GET per nativer fetch eines leeren gleichursprünglichen Frames.
+    // Dadurch gelangt nur der explizit zu messende Persistenzadapter an den echten Server. Der aktive Spielchat bleibt getrennt.
+    for (const checkpoint of (displayCompare?[]:extended?[45,150,500,1000]:[45,150,500])) {
+        probeStage='save-'+checkpoint;
+        const snapshot=fs.readFileSync(path.join(process.env.AVERETH_GPT_CAMPAIGN,'chat_'+checkpoint+'.jsonl'),'utf8').trim().split('\n').map(l=>JSON.parse(l));
+        const measurements=await page.evaluate(async ({snapshot,variant,checkpoint,extended})=>{
+            const c=SillyTavern.getContext(), base='/scripts/extensions/third-party/avereth-engine/src/';
+            const normal=await import(base+'v4/action_persistence.js');
+            const altUrl=URL.createObjectURL(new Blob([atob(variant)],{type:'text/javascript'}));
+            const test=await import(altUrl);
+            URL.revokeObjectURL(altUrl);
+            const {foldChat}=await import(base+'host.js');
+            const header=snapshot[0], messages=snapshot.slice(1);
+            const frame=document.createElement('iframe');frame.hidden=true;document.body.appendChild(frame);
+            const direct=frame.contentWindow.fetch.bind(frame.contentWindow);
+            try {
+                const expected=foldChat(messages);
+                if (expected.errors.length) throw Error('Ungültiger Ausgangszustand');
+                const runs=[], stamp=crypto.randomUUID();
+                const compact=structuredClone(messages);
+                let replies=0;
+                for(let i=compact.length-1;i>=0;i--) {
+                    const m=compact[i];
+                    if(m.is_user || ++replies<=20)continue;
+                    const views=[m.extra,...(m.swipe_info||[]).map(s=>s.extra)];
+                    for(const ex of views) if(ex?.avereth) {
+                        delete ex.display_text;delete ex.avereth.hud;delete ex.avereth.panel;
+                    }
+                }
+                const slimState=foldChat(compact);
+                if (slimState.errors.length || normal.recordSignature(slimState.state)!==normal.recordSignature(expected.state)) throw Error('Speicherform verändert Zustand');
+                for(const arm of (extended ? (checkpoint>=1000?['A','B','C','C','B','A']:['A','B','C','B','C','A','C','A','B']) : ['A','B','B','A','A','B','B','A'])) {
+                    const reference=arm==='C'?compact:messages;
+                    const mod=arm==='B'?test:normal, chat=structuredClone(reference), name='GPT-F-'+stamp+'-'+runs.length;
+                    const client={characters:c.characters,characterId:c.characterId,groupId:null,getCurrentChatId:()=>name,
+                        chat,chatMetadata:{...header.chat_metadata,integrity:stamp+'-'+runs.length}};
+                    const origin=normal.chatOrigin(client);
+                    const headers=()=>c.getRequestHeaders();
+                    const net=async (url,options)=>direct(new URL(url,location.href),options);
+                    const seed=await net('/api/chats/save',{method:'POST',headers:headers(),body:JSON.stringify({...origin,chat:[{...header,chat_metadata:client.chatMetadata},...chat]})});
+                    if(!seed.ok) throw Error('Fixture-Speicherung '+seed.status);
+                    const paths=[], status=[];
+                    const persistence=mod.createChatPersistence({request:(url,opts)=>{paths.push(url);return net(url,opts);},headers,active:()=>client,locks:navigator.locks,
+                        changed:s=>status.push(s)});
+                    const start=performance.now();await persistence.save(client);const elapsed=performance.now()-start;
+                    const response=await net('/api/chats/get',{method:'POST',headers:headers(),body:JSON.stringify(origin)});
+                    const stored=await response.json(), reloaded=foldChat(stored.slice(1));
+                    const same=normal.recordSignature(stored.slice(1))===normal.recordSignature(reference) &&
+                        normal.recordSignature(reloaded.state)===normal.recordSignature(expected.state) && !reloaded.errors.length &&
+                        stored[0]?.chat_metadata?.avereth_save_revision===1 && status.join(',')==='saving,saved';
+                    if(!same || paths.join(',')!=='/api/chats/get,/api/chats/save,/api/chats/get')throw Error('Persistenz-/Zustandsabweichung');
+                    runs.push({arm,ms:+elapsed.toFixed(1),same,paths:paths.length});
+                }
+                return {checkpoint,actual_messages:messages.length,compact_bytes:new Blob([JSON.stringify([header,...compact])]).size,bytes:new Blob([JSON.stringify(snapshot)]).size,
+                    events:messages.reduce((n,m)=>n+(m.extra?.avereth?.events?.length||0),0),runs};
+            } finally {frame.remove();}
+        },{snapshot,variant:process.env.AVERETH_GPT_VARIANT,checkpoint,extended});
+        results.saves.push(measurements);output();
+    }
+    results.http_errors=httpErrors;results.page_errors=pageErrors;output();

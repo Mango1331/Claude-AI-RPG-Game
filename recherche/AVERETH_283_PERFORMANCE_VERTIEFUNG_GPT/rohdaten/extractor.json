@@ -1,0 +1,1830 @@
+[
+  {
+    "m": 6,
+    "archived_status": "applied",
+    "base": {
+      "state": "da845c9e271e07b1e26b0a885c90d12751c28265ed84600bd8887011c61afa62",
+      "events": "d7e9129ae3b51e6c1b935972b3a3997d4cef7d45989dd855de96b06a3cf03aa3",
+      "book": "d7e9129ae3b51e6c1b935972b3a3997d4cef7d45989dd855de96b06a3cf03aa3",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "scene.moved",
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [
+        "go"
+      ],
+      "active_contracts": 0,
+      "schema_bytes": 72244,
+      "schema_digest": "c98f07498f248fffe61523d16bf27167fde34d086d1a4f2230428bdd73429204",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "scene.moved",
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "scene.moved",
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": null
+  },
+  {
+    "m": 8,
+    "archived_status": "applied",
+    "base": {
+      "state": "b4c260e104e4af6be0703e212a51e74ad06404776ed151cc91d84f0bf4c7030e",
+      "events": "680827d3db06a449175b4bd027660efaabd33e010061dd84f5af1f4b3257e1c1",
+      "book": "55c8dcfa6bb667880646334e6100d8435111504ac8117650a22863e53cebd7d9",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "dc730f72c5ccfa2159d0e752fb9ad684c07413fcfb971a6fb4da7c48d0439413",
+      "status": "applied",
+      "types": [
+        "entity.created",
+        "scene.entered",
+        "scene.tactical",
+        "fact.asserted",
+        "fact.asserted",
+        "knowledge.gained",
+        "knowledge.gained",
+        "scene.awareness",
+        "scene.awareness",
+        "fact.ended",
+        "fact.asserted",
+        "knowledge.gained",
+        "memory.recorded",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract",
+        "extract_repair"
+      ],
+      "expected": [
+        "approach"
+      ],
+      "active_contracts": 0,
+      "schema_bytes": 72258,
+      "schema_digest": "32bcc12a3174284ce43f5c599e869c65b72030577ddb13a669718615feb4ca98",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract",
+        "extract_repair"
+      ],
+      "types": [
+        "entity.created",
+        "scene.entered",
+        "scene.tactical",
+        "fact.asserted",
+        "fact.asserted",
+        "knowledge.gained",
+        "knowledge.gained",
+        "scene.awareness",
+        "scene.awareness",
+        "fact.ended",
+        "fact.asserted",
+        "knowledge.gained",
+        "memory.recorded",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract",
+        "extract_repair"
+      ],
+      "types": [
+        "entity.created",
+        "scene.entered",
+        "scene.tactical",
+        "fact.asserted",
+        "fact.asserted",
+        "knowledge.gained",
+        "knowledge.gained",
+        "scene.awareness",
+        "scene.awareness",
+        "fact.ended",
+        "fact.asserted",
+        "knowledge.gained",
+        "memory.recorded",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": null
+  },
+  {
+    "m": 10,
+    "archived_status": "applied",
+    "base": {
+      "state": "39af57ddc5a50939442e8d8660af63570e3c14e0ca6f76b4c615d109ec83d18f",
+      "events": "1616f35d49d28bb63d4c1823c1ad10840d1454fe8342412ef6d253e8649cc10d",
+      "book": "1616f35d49d28bb63d4c1823c1ad10840d1454fe8342412ef6d253e8649cc10d",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [],
+      "active_contracts": 0,
+      "schema_bytes": 72178,
+      "schema_digest": "233c85650bb786411b11116f77857e21dd1eedb91f989b0b0b6183480c5006d5",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    }
+  },
+  {
+    "m": 12,
+    "archived_status": "applied",
+    "base": {
+      "state": "8a812230c7d90f571d0153b5058f1017e3b13f85b24b58e8d11d69bd459043cc",
+      "events": "62163e54f1ad70f257d6606f97b170317783556e1e63e0bbd78ad678412c86a8",
+      "book": "62163e54f1ad70f257d6606f97b170317783556e1e63e0bbd78ad678412c86a8",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [],
+      "active_contracts": 0,
+      "schema_bytes": 94721,
+      "schema_digest": "1c6470eedfa2049383b97c2f7f33d931fa1fcc6e0849af69470dacbd563fd520",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": {
+      "same": {
+        "state": false,
+        "events": false,
+        "book": false,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": false,
+      "structural_events_equal": false,
+      "state_paths": [
+        "/clock/minute",
+        "/memories/4/minute"
+      ],
+      "changed_book_types": [
+        "time.advanced",
+        "memory.recorded"
+      ]
+    }
+  },
+  {
+    "m": 14,
+    "archived_status": "applied",
+    "base": {
+      "state": "cdd5ceca9581fb821e17160396cc89ed38ea641240fa8b636303aeaf2b44e590",
+      "events": "d626efd327b7bd7105691db40f1fad84ad45adb30f7e38636f0f18fd22ee1721",
+      "book": "d626efd327b7bd7105691db40f1fad84ad45adb30f7e38636f0f18fd22ee1721",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "quest.detailed",
+        "quest.detailed",
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [
+        "desk"
+      ],
+      "active_contracts": 1,
+      "schema_bytes": 94981,
+      "schema_digest": "f374ef6dc261d1a6e7a3f6ce466ce426f7f23bdd0fd9d2ae0300f8ad3adf06ce",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "quest.detailed",
+        "quest.detailed",
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "quest.detailed",
+        "quest.detailed",
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": null
+  },
+  {
+    "m": 16,
+    "archived_status": "applied",
+    "base": {
+      "state": "2a64da5c9bff2da172a85f08df55e79409d389c13eefec8fca66b13ef5374756",
+      "events": "a5ffd891952cdd49373487be73bda17ad6f2681bae0b94674cf271da9a2ff356",
+      "book": "35d478950067b9c98700efb5646c89138c9253d2179a5e2f1b6d72855c4afd11",
+      "corrections": "99c7878ab7ff6d726ae95d40073ddef9e2a1a19d14207f94952f7a67d1774d99",
+      "rejections": "7b95e1e5a08d2c46c9dcd961ee14239826743f7ea96c439447d07c57ff3532f7",
+      "status": "applied",
+      "types": [
+        "entity.updated",
+        "scene.moved",
+        "place.updated",
+        "intent.set",
+        "entity.created",
+        "scene.entered",
+        "scene.tactical",
+        "fact.asserted",
+        "scene.awareness",
+        "time.advanced",
+        "knowledge.gained",
+        "memory.recorded",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [
+        "go"
+      ],
+      "active_contracts": 1,
+      "schema_bytes": 94967,
+      "schema_digest": "2ef20c55efd74003dd8507d6d55b7bc338d38042dcf23dfb864c54924176d33d",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": false,
+        "events": false,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "entity.updated",
+        "scene.moved",
+        "place.updated",
+        "intent.set",
+        "entity.created",
+        "scene.entered",
+        "scene.tactical",
+        "fact.asserted",
+        "scene.awareness",
+        "time.advanced",
+        "knowledge.gained",
+        "memory.recorded",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": false,
+        "events": false,
+        "book": true,
+        "corrections": true,
+        "rejections": false,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "entity.updated",
+        "scene.moved",
+        "place.updated",
+        "intent.set",
+        "entity.created",
+        "scene.entered",
+        "scene.tactical",
+        "fact.asserted",
+        "scene.awareness",
+        "time.advanced",
+        "knowledge.gained",
+        "memory.recorded",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": false,
+      "structural_events_equal": false,
+      "state_paths": [
+        "/last/rejected/1"
+      ],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": null
+  },
+  {
+    "m": 18,
+    "archived_status": "applied",
+    "base": {
+      "state": "0671125195210f936b3114f6525bf169c921f3bb56f65de9851dbe9b2057417f",
+      "events": "2cd1e50ce450c46b63e68556e2b7fca0d136e64f079caf2e4a962b1220d7f5ba",
+      "book": "2cd1e50ce450c46b63e68556e2b7fca0d136e64f079caf2e4a962b1220d7f5ba",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "entity.updated",
+        "scene.moved",
+        "scene.moved",
+        "thread.set",
+        "time.advanced",
+        "time.advanced",
+        "scene.moved",
+        "intent.set",
+        "scene.entered",
+        "scene.awareness",
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [
+        "go"
+      ],
+      "active_contracts": 1,
+      "schema_bytes": 94967,
+      "schema_digest": "056ee322123723330b18b408e1055c7240a24d426cbec3776812342706109ada",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "entity.updated",
+        "scene.moved",
+        "scene.moved",
+        "thread.set",
+        "time.advanced",
+        "time.advanced",
+        "scene.moved",
+        "intent.set",
+        "scene.entered",
+        "scene.awareness",
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "entity.updated",
+        "scene.moved",
+        "scene.moved",
+        "thread.set",
+        "time.advanced",
+        "time.advanced",
+        "scene.moved",
+        "intent.set",
+        "scene.entered",
+        "scene.awareness",
+        "time.advanced",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": null
+  },
+  {
+    "m": 20,
+    "archived_status": "applied",
+    "base": {
+      "state": "227b702449db57305a3c3118531dd74abb307d79db6595dee2349d39b141107a",
+      "events": "b13a236a006c4e60fa8fbf4aaf1f6c88106b83a9711c445e4b4afe80c2ea585c",
+      "book": "b13a236a006c4e60fa8fbf4aaf1f6c88106b83a9711c445e4b4afe80c2ea585c",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "quest.detailed",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [],
+      "active_contracts": 1,
+      "schema_bytes": 94847,
+      "schema_digest": "3b64aa20bb554d03ae64c8b90a0fc904f16428d0ee50487dd08f7feb4ec43c4d",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "quest.detailed",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "quest.detailed",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": {
+      "same": {
+        "state": false,
+        "events": false,
+        "book": false,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": false,
+      "structural_events_equal": false,
+      "state_paths": [
+        "/quests/quest.check_the_verge_boundary_stone/details/2",
+        "/quests/quest.check_the_verge_boundary_stone/notes/4"
+      ],
+      "changed_book_types": [
+        "quest.detailed"
+      ]
+    }
+  },
+  {
+    "m": 22,
+    "archived_status": "applied",
+    "base": {
+      "state": "7a39d2f750d4e60ab6519c0a1999588698edcacc0a0db162b3563dcde9df7781",
+      "events": "a5af1c2b636263ce017289f24e17ee5c52482c72c81ed08e35bae47cf9f5215e",
+      "book": "a5af1c2b636263ce017289f24e17ee5c52482c72c81ed08e35bae47cf9f5215e",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "time.advanced",
+        "scene.moved",
+        "fact.asserted",
+        "fact.asserted",
+        "quest.objective",
+        "quest.ready",
+        "object.marked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [
+        "go"
+      ],
+      "active_contracts": 1,
+      "schema_bytes": 94967,
+      "schema_digest": "ca40d90df427142d7d929c360a7c3a57a1c302e50e2eb50e136800e372a21d12",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "time.advanced",
+        "scene.moved",
+        "fact.asserted",
+        "fact.asserted",
+        "quest.objective",
+        "quest.ready",
+        "object.marked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": false,
+        "events": false,
+        "book": false,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "time.advanced",
+        "scene.moved",
+        "fact.asserted",
+        "fact.asserted",
+        "quest.objective",
+        "object.marked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": false,
+      "structural_events_equal": false,
+      "state_paths": [
+        "/quests/quest.check_the_verge_boundary_stone/notes/5",
+        "/quests/quest.check_the_verge_boundary_stone/ready_note"
+      ],
+      "changed_book_types": [
+        "quest.ready"
+      ]
+    },
+    "empty_when_no_expected": null
+  },
+  {
+    "m": 24,
+    "archived_status": "applied",
+    "base": {
+      "state": "15240aefc502332c69476311c924f16d7b0ecb7cd7b75e8d5faabae29cabc1e6",
+      "events": "313da2eccbac8306746df7b15c260b0d7a6adce17f85780604d621aab7ed3f8f",
+      "book": "313da2eccbac8306746df7b15c260b0d7a6adce17f85780604d621aab7ed3f8f",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "fact.asserted",
+        "fact.asserted",
+        "fact.asserted",
+        "quest.ready",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [],
+      "active_contracts": 1,
+      "schema_bytes": 94847,
+      "schema_digest": "26032c5ac7386ed5b003a3b2e6912008721a2a2f670753738bfde3d1e7731694",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "fact.asserted",
+        "fact.asserted",
+        "fact.asserted",
+        "quest.ready",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": false,
+        "events": false,
+        "book": false,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "fact.asserted",
+        "fact.asserted",
+        "fact.asserted",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": false,
+      "structural_events_equal": false,
+      "state_paths": [
+        "/quests/quest.check_the_verge_boundary_stone/notes/0",
+        "/quests/quest.check_the_verge_boundary_stone/notes/1",
+        "/quests/quest.check_the_verge_boundary_stone/notes/2",
+        "/quests/quest.check_the_verge_boundary_stone/notes/3",
+        "/quests/quest.check_the_verge_boundary_stone/notes/4",
+        "/quests/quest.check_the_verge_boundary_stone/notes/5",
+        "/quests/quest.check_the_verge_boundary_stone/ready_note"
+      ],
+      "changed_book_types": [
+        "quest.ready"
+      ]
+    },
+    "empty_when_no_expected": {
+      "same": {
+        "state": false,
+        "events": false,
+        "book": false,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": false,
+      "structural_events_equal": false,
+      "state_paths": [
+        "/facts/f.t12.m24.d1.1",
+        "/facts/f.t12.m24.d2_2.1",
+        "/facts/f.t12.m24.d3_3.1",
+        "/quests/quest.check_the_verge_boundary_stone/notes/0",
+        "/quests/quest.check_the_verge_boundary_stone/notes/1",
+        "/quests/quest.check_the_verge_boundary_stone/notes/2",
+        "/quests/quest.check_the_verge_boundary_stone/notes/3",
+        "/quests/quest.check_the_verge_boundary_stone/notes/4",
+        "/quests/quest.check_the_verge_boundary_stone/notes/5",
+        "/quests/quest.check_the_verge_boundary_stone/ready_note"
+      ],
+      "changed_book_types": [
+        "fact.asserted",
+        "quest.ready"
+      ]
+    }
+  },
+  {
+    "m": 26,
+    "archived_status": "applied",
+    "base": {
+      "state": "450ef7f554bc1fa49bb99616198b5a69c8d076f7c03b7e80f80c019aa5e0c9b1",
+      "events": "f173d61bf655fa53c53e132476007280c22bf8bc0dc991dd00727751c0bebaf8",
+      "book": "d813ac11a653d9acaffaf09034671b2ea2665d66df482c4809df1a3482a0ef97",
+      "corrections": "de5e6870c9b01709c8a90968d964ddc5a480314ceca7b957f567f2e3c684e1be",
+      "rejections": "e3cc52ffa4cfaa29cc47073b61dd140d7cb8727fbc5238890e66e4494b273743",
+      "status": "applied",
+      "types": [
+        "time.advanced",
+        "scene.moved",
+        "scene.entered",
+        "overreach.noted",
+        "fact.asserted",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [
+        "go"
+      ],
+      "active_contracts": 1,
+      "schema_bytes": 94967,
+      "schema_digest": "e6b77d78b6b3feaa3d6cd53d45a7ca1d4218b1519c5dc69db4a20f5632674ee6",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "time.advanced",
+        "scene.moved",
+        "scene.entered",
+        "overreach.noted",
+        "fact.asserted",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "time.advanced",
+        "scene.moved",
+        "scene.entered",
+        "overreach.noted",
+        "fact.asserted",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": null
+  },
+  {
+    "m": 28,
+    "archived_status": "applied",
+    "base": {
+      "state": "43b64bce13e1230fbf54ff06b8d3dced0af03c05963630974af98b57de80e546",
+      "events": "5414c3cf967f0298df89157415b20c9627783469c7afd53018476cf413023770",
+      "book": "5414c3cf967f0298df89157415b20c9627783469c7afd53018476cf413023770",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "scene.awareness",
+        "object.marked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [
+        "desk"
+      ],
+      "active_contracts": 0,
+      "schema_bytes": 94855,
+      "schema_digest": "0c2b8aab6447b43d38d17dac60436f6af0a615deba850497ca8453c79519162e",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "scene.awareness",
+        "object.marked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "scene.awareness",
+        "object.marked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": null
+  },
+  {
+    "m": 30,
+    "archived_status": "applied",
+    "base": {
+      "state": "d3cb59f64d4751b652af779bbf8c23900369fc7de812bf4eae5a1fe9dfd76b78",
+      "events": "7dae86bd4e6ee776efbc95f69214f252dd62f4053669a9489d8af3f82d64c01a",
+      "book": "7dae86bd4e6ee776efbc95f69214f252dd62f4053669a9489d8af3f82d64c01a",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [],
+      "active_contracts": 0,
+      "schema_bytes": 94721,
+      "schema_digest": "86c4b8e6fd5a5e2cd4078b1005bf5617ee2134daddfad8a6193d973de921a9b1",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    }
+  },
+  {
+    "m": 32,
+    "archived_status": "applied",
+    "base": {
+      "state": "eefd94fb9711496456e7a694106b5e290b506ed8bee8b59a9d53ab4c034db333",
+      "events": "72215bb35d6f69f77cf727f880e2d6d20d94ad1d1f57601f5a915d6f4ccde569",
+      "book": "72215bb35d6f69f77cf727f880e2d6d20d94ad1d1f57601f5a915d6f4ccde569",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "quest.detailed",
+        "entity.created",
+        "scene.entered",
+        "fact.asserted",
+        "thread.set",
+        "knowledge.gained",
+        "memory.recorded",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [
+        "desk"
+      ],
+      "active_contracts": 1,
+      "schema_bytes": 94993,
+      "schema_digest": "00e023acdd8381beca8b73f5ad3cd466a6fbeea152459e43fce844fb839dea7d",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "quest.detailed",
+        "entity.created",
+        "scene.entered",
+        "fact.asserted",
+        "thread.set",
+        "knowledge.gained",
+        "memory.recorded",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "quest.detailed",
+        "entity.created",
+        "scene.entered",
+        "fact.asserted",
+        "thread.set",
+        "knowledge.gained",
+        "memory.recorded",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": null
+  },
+  {
+    "m": 36,
+    "archived_status": "applied",
+    "base": {
+      "state": "02a817a03084cbd8fef67dc00168c40632acd992e37961e974dd90e86f30b1d4",
+      "events": "c7ead3f62636aec5c2ba9da3a25ea9213177e57ed4eb4225981284bec15d51b8",
+      "book": "c7ead3f62636aec5c2ba9da3a25ea9213177e57ed4eb4225981284bec15d51b8",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "time.advanced",
+        "resource.changed",
+        "entity.updated",
+        "scene.moved",
+        "place.updated",
+        "place.updated",
+        "intent.set",
+        "fact.asserted",
+        "feature.set",
+        "quest.detailed",
+        "dungeon.booked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [
+        "go"
+      ],
+      "active_contracts": 1,
+      "schema_bytes": 94979,
+      "schema_digest": "c180d240bfbf0218f3292042b363981f17241168be56259ac07c06ba3b75f80d",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "time.advanced",
+        "resource.changed",
+        "entity.updated",
+        "scene.moved",
+        "place.updated",
+        "place.updated",
+        "intent.set",
+        "fact.asserted",
+        "feature.set",
+        "quest.detailed",
+        "dungeon.booked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "time.advanced",
+        "resource.changed",
+        "entity.updated",
+        "scene.moved",
+        "place.updated",
+        "place.updated",
+        "intent.set",
+        "fact.asserted",
+        "feature.set",
+        "quest.detailed",
+        "dungeon.booked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": null
+  },
+  {
+    "m": 38,
+    "archived_status": "applied",
+    "base": {
+      "state": "8fe58712ed5363bce135431ec2e7600d61d9c53b708f60a437edacc1284c31c8",
+      "events": "b0580ce0fce14a311b44eb87fc4e7cf05e509986c67a8230929ecca8f4c16002",
+      "book": "aad07d8eebd9d396ea67ef978f95ab6f43ef253f03da6be0de05303ba1754142",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "b612a6092f045c9983406c258103e7d3ab559f68e79a62600f89ee66074cf07f",
+      "status": "applied",
+      "types": [
+        "place.created",
+        "link.set",
+        "time.advanced",
+        "resource.changed",
+        "scene.moved",
+        "place.updated",
+        "dungeon.part",
+        "entity.created",
+        "scene.entered",
+        "entity.created",
+        "scene.entered",
+        "entity.created",
+        "scene.entered",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "dungeon.slot",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "scene.position",
+        "scene.position",
+        "scene.position",
+        "time.advanced",
+        "resource.changed",
+        "dungeon.booked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [
+        "go"
+      ],
+      "active_contracts": 1,
+      "schema_bytes": 94979,
+      "schema_digest": "451a2bb8030c04465b7d4d28a64ef74b03564862999764c487c167489d2f4236",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "place.created",
+        "link.set",
+        "time.advanced",
+        "resource.changed",
+        "scene.moved",
+        "place.updated",
+        "dungeon.part",
+        "entity.created",
+        "scene.entered",
+        "entity.created",
+        "scene.entered",
+        "entity.created",
+        "scene.entered",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "dungeon.slot",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "scene.position",
+        "scene.position",
+        "scene.position",
+        "time.advanced",
+        "resource.changed",
+        "dungeon.booked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "place.created",
+        "link.set",
+        "time.advanced",
+        "resource.changed",
+        "scene.moved",
+        "place.updated",
+        "dungeon.part",
+        "entity.created",
+        "scene.entered",
+        "entity.created",
+        "scene.entered",
+        "entity.created",
+        "scene.entered",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "dungeon.slot",
+        "entity.updated",
+        "entity.updated",
+        "entity.updated",
+        "scene.position",
+        "scene.position",
+        "scene.position",
+        "time.advanced",
+        "resource.changed",
+        "dungeon.booked",
+        "memory.recorded",
+        "pulse.outcome"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": null
+  },
+  {
+    "m": 40,
+    "archived_status": "applied",
+    "base": {
+      "state": "b5093b3adc45b0deaadb96932e0d8c7a4fcf0f53a70c369f8b95889e152a4e18",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "book": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [],
+      "labels": [
+        "extract"
+      ],
+      "expected": [],
+      "active_contracts": 1,
+      "schema_bytes": 98861,
+      "schema_digest": "e5597632858186316231d3f0d491e772474231a4106c3964b0b9f14f16574690",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    }
+  },
+  {
+    "m": 42,
+    "archived_status": "applied",
+    "base": {
+      "state": "b9b4891c9b44ecfeae79b4e281d95c305545fcbdbdfeb54d645dd894b8d179b0",
+      "events": "d3b05c5eeee2208de257ff337e2c0b5824205f3acfdc5868c8a7dd32854f4e39",
+      "book": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "f32c5a1a353f640dad73c7119257c5aae06b0d36cd0baa6e9c0f2094109f2443",
+      "status": "applied",
+      "types": [],
+      "labels": [
+        "extract"
+      ],
+      "expected": [],
+      "active_contracts": 1,
+      "schema_bytes": 98861,
+      "schema_digest": "e5597632858186316231d3f0d491e772474231a4106c3964b0b9f14f16574690",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": {
+      "same": {
+        "state": false,
+        "events": false,
+        "book": true,
+        "corrections": true,
+        "rejections": false,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [],
+      "structural_state_equal": false,
+      "structural_events_equal": false,
+      "state_paths": [
+        "/last/rejected/0",
+        "/last/rejected/1",
+        "/last/rejected/2"
+      ],
+      "changed_book_types": []
+    }
+  },
+  {
+    "m": 44,
+    "archived_status": "pending",
+    "base": {
+      "state": "b03df33d5b6689205143b90f0861ae752ea962440afc07c65c853e6e900c3ff7",
+      "events": "085778d4226d7856dc616d37fe64da25c5d7d8d1e3bbff84d1f90c58219594d1",
+      "book": "085778d4226d7856dc616d37fe64da25c5d7d8d1e3bbff84d1f90c58219594d1",
+      "corrections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejections": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "status": "applied",
+      "types": [
+        "fact.asserted",
+        "scene.position",
+        "scene.position",
+        "scene.position"
+      ],
+      "labels": [
+        "extract"
+      ],
+      "expected": [],
+      "active_contracts": 1,
+      "schema_bytes": 98861,
+      "schema_digest": "e5597632858186316231d3f0d491e772474231a4106c3964b0b9f14f16574690",
+      "schema_variants": 37
+    },
+    "compact": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "fact.asserted",
+        "scene.position",
+        "scene.position",
+        "scene.position"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "without_ready": {
+      "same": {
+        "state": true,
+        "events": true,
+        "book": true,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [
+        "fact.asserted",
+        "scene.position",
+        "scene.position",
+        "scene.position"
+      ],
+      "structural_state_equal": true,
+      "structural_events_equal": true,
+      "state_paths": [],
+      "changed_book_types": []
+    },
+    "empty_when_no_expected": {
+      "same": {
+        "state": false,
+        "events": false,
+        "book": false,
+        "corrections": true,
+        "rejections": true,
+        "status": true
+      },
+      "labels": [
+        "extract"
+      ],
+      "types": [],
+      "structural_state_equal": false,
+      "structural_events_equal": false,
+      "state_paths": [
+        "/facts/f.t21.m44.d1.1"
+      ],
+      "changed_book_types": [
+        "fact.asserted",
+        "scene.position"
+      ]
+    }
+  }
+]

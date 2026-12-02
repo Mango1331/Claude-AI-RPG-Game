@@ -188,3 +188,64 @@ test('K1 late events of an emptied element (end, error, metadata after a chat ch
     assert.equal(D.s().music.status, 'playing');
     R.a.destroy(); D.a.destroy();
 });
+
+// ---------------------------------------------------------------------------------------------------------------- K3
+import fs from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { loadProductContent } from '../helpers.js';
+import { foldChat } from '../../src/host.js';
+import { placeTrade } from '../../src/v4/settlement.js';
+import { placeClass, atmosphereSituation } from '../../src/ui/model/atmosphere.js';
+import { musicCategory, ambientCategory } from '../../src/ui/model/audio_select.js';
+
+const content = await loadProductContent();
+const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
+const KETTLE = 'loc.ashbridge.the_copper_kettle', KEEPER = 'npc.npccopper_kettle_innkeeper';
+const kettleAt = (n = 73) => foldChat(SC.s01_stadt.chat.slice(0, n)).state;
+
+test('K3 an individually named inn with a confirmed innkeeper there: tavern picture and tavern music, inside murmur; the mechanical trade reading is unchanged', () => {
+    const s = kettleAt(73);
+    assert.equal(s.scene.at, KETTLE);
+    assert.equal(placeTrade(s, content, KETTLE), null, 'the shared trade reading (shop search) stays as it is');
+    assert.equal(placeClass(s, content, KETTLE).fn, 'inn');
+    const sit = atmosphereSituation(s, content, { chat: SC.s01_stadt.chat.slice(0, 73) });
+    assert.equal(musicCategory(sit).cat, 'inn');
+    assert.equal(ambientCategory(sit).cat, 'interior');
+    // later in the campaign the innkeeper is at the Copper Kettle while he is elsewhere: the place stays an inn
+    const later = kettleAt(111);
+    later.scene.at = KETTLE; later.scene.present = ['pc'];
+    later.clock.minute += 1440; // a day later: the room he took there is over (a lodging makes a guest room first)
+    assert.equal(later.entities[KEEPER].at, KETTLE);
+    assert.equal(placeClass(later, content, KETTLE).fn, 'inn');
+    // a room of it (Room 3): the inn's music by day
+    later.places[`${KETTLE}.room_3`] = { id: `${KETTLE}.room_3`, name: 'Room 3', kind: 'interior', parent: KETTLE, tags: [], by: 'reply', realm: 'realm.duskreach' };
+    later.scene.at = `${KETTLE}.room_3`;
+    later.clock.minute = Math.floor(later.clock.minute / 1440) * 1440 + 10 * 60;
+    const room = atmosphereSituation(later, content, { chat: [] });
+    assert.equal(room.fn, 'guest_room');
+    assert.equal(musicCategory(room).cat, 'inn');
+});
+
+test('K3 no inn without a confirmed innkeeper at that very place: elsewhere, dead, another trade, a temple or cottage name, a street, look-alike words', () => {
+    const base = () => { const s = kettleAt(111); s.scene.at = KETTLE; s.scene.present = ['pc']; s.clock.minute += 1440; return s; };
+    let s = base(); s.entities[KEEPER].at = 'loc.ashbridge.guild_hall';
+    assert.equal(placeClass(s, content, KETTLE).fn, null, 'the innkeeper is elsewhere');
+    s = base(); s.entities[KEEPER].status = 'dead';
+    assert.equal(placeClass(s, content, KETTLE).fn, null, 'a dead innkeeper keeps no inn');
+    for (const f of Object.values(s.facts)) if (f.s === KEEPER && f.p === 'occupation') f.until = { turn: 1, minute: 0 };
+    s = base();
+    for (const f of Object.values(s.facts)) if (f.s === KEEPER && f.p === 'occupation') f.o = 'innocent bystander';
+    s.entities[KEEPER].descriptors = ['innkeeping-minded stranger'];
+    assert.equal(placeClass(s, content, KETTLE).fn, null, 'only the words innkeeper/innkeep/tavernkeeper themselves count, no part of a word');
+    // a confirmed other function of the place wins: a smithy by its trade, a temple or a cottage by its name
+    const add = (id, name, kind = 'site') => { const x = base(); x.places[id] = { id, name, kind, parent: 'loc.ashbridge', tags: [], by: 'reply', realm: 'realm.duskreach' }; x.scene.at = id; x.entities[KEEPER].at = id; return x; };
+    assert.equal(placeClass(add('loc.ashbridge.iron_forge', 'Iron Forge Smithy'), content, 'loc.ashbridge.iron_forge').fn, 'smith');
+    assert.equal(placeClass(add('loc.ashbridge.chapel_of_dawn', 'Chapel of the Dawn'), content, 'loc.ashbridge.chapel_of_dawn').fn, 'temple');
+    assert.equal(placeClass(add('loc.ashbridge.millers_cottage', "the Miller's Cottage"), content, 'loc.ashbridge.millers_cottage').fn, 'cottage');
+    // the market street where the innkeeper shops: a street, never an inn
+    const street = kettleAt(111);
+    street.entities[KEEPER].at = street.scene.at;
+    const c = placeClass(street, content, street.scene.at);
+    assert.equal(c.frame, 'street');
+    assert.notEqual(c.fn, 'inn');
+});

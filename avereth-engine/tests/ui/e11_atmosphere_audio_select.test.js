@@ -58,8 +58,8 @@ test('T5/T6 inside: Guild hall, taproom (also at night), a guest room of an inn 
         assert.equal(ambientCategory(sitOf(atHour(stateWith([p], p.id), 10))).cat, null, `${why}: silence`);
     }
     assert.equal(musicCategory(sitOf(atHour(stateWith([P('loc.hermits_hut', "the Hermit's Hut", 'site', 'realm.duskreach')], 'loc.hermits_hut'), 10))).cat, 'wilderness');
-    const kettle = foldChat(BASE.slice(0, 73)).state; // the Copper Kettle at 19:30, a narrated building of the lore town
-    assert.deepEqual(both(kettle), ['settlement', 'interior']);
+    const kettle = foldChat(BASE.slice(0, 73)).state; // the Copper Kettle at 19:30, its innkeeper there (rest patch K3)
+    assert.deepEqual(both(kettle), ['inn', 'interior']);
 });
 
 test('T5/T6 on the road and in the wilds; Dungeon and gate; water only by the place\'s name, the same sound at the same place', () => {

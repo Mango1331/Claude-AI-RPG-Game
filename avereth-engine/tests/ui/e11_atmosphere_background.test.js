@@ -176,8 +176,8 @@ test('T4 a generic pool after another category keeps its own progress: no repeat
     const shown = [];
     for (const to of [kettle, hall, kettle, hall, kettle]) { chat.push(user(), reply([moveTo(s111, to)])); shown.push(v.read()); }
     const k = shown.filter((x) => x.place === kettle);
-    assert.ok(k.every((x) => x.pool === 'interior'));
-    // the Copper Kettle was an inside before in this history (its first visit at message 73 counts too)
+    assert.ok(k.every((x) => x.pool === 'inn'), 'its innkeeper is there: an inn (rest patch K3)');
+    // the Copper Kettle was an inn before in this history (its first visit at message 73 counts too)
     assert.notEqual(k[0].motif, k[1].motif, 'the revisit rotates (O1-B)');
     assert.notEqual(k[1].motif, k[2].motif);
     assert.ok(shown.filter((x) => x.place === hall).every((x) => x.file === 'avereth_guild_hall.png'), 'a one-image pool shows its image');

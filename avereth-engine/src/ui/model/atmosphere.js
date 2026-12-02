@@ -53,6 +53,25 @@ export function ownNameCategory(name) {
     return null;
 }
 
+/**
+ * Rest patch K3 (IMM report §8.1): an inn by a confirmed innkeeper at this very place – a living person whose occupation
+ * (a live fact) or first descriptor is the word innkeeper (catalog innkeeper_words, whole words), and who is there: in the
+ * scene at this place, or kept at it (entity.at) while not with him. Cosmetic only: placeTrade, the shop search and the
+ * content word lists are not touched.
+ */
+export function innkeeperHere(s, at) {
+    const W = C.innkeeper_words;
+    const present = s.scene?.present || [];
+    return Object.values(s.entities || {}).some((e) => {
+        if (e?.kind !== 'npc' || e.status === 'dead') return false;
+        const where = present.includes(e.id) ? s.scene?.at : e.at;
+        if (where !== at) return false;
+        const work = [...Object.values(s.facts || {}).filter((f) => f.s === e.id && f.p === 'occupation' && !f.until).map((f) => f.o), e.descriptors?.[0]];
+        return work.some((t) => words(t).some((w) => W.includes(w)));
+    });
+}
+const isInn = (s, content, id) => placeTrade(s, content, id) === 'inn' || innkeeperHere(s, id);
+
 /** §4.5: the terrain motif of the place by the head noun of its line (never the realm), rules.pulse.place_motifs. */
 export function placeMotifStatic(s, content, at) {
     const M = content?.rules?.pulse?.place_motifs || [];
@@ -93,6 +112,8 @@ export function placeClass(s, content, at = s?.scene?.at) {
         else if (isWord(C.building_categories.temple, h)) fn = 'temple';
         else if (isWord(C.building_categories.library, h)) fn = 'library';
         else if (isWord(C.building_categories.cottage, h)) fn = 'cottage';
+        // K3: an otherwise unmarked inside place with its innkeeper there (a confirmed other function above wins)
+        else if (innkeeperHere(s, at)) fn = 'inn';
     } else if (frame === 'street' && town && placeTrade(s, content, at) === 'market') fn = 'market';
     const motif = placeMotifStatic(s, content, at);
     return {
@@ -172,7 +193,7 @@ export function atmosphereSituation(s, content, { chat = null, turn = null } = {
     const at = s?.scene?.at;
     const cls = at ? placeClass(s, content, at) : null;
     if (!cls) return null;
-    const inn = cls.fn === 'guest_room' && lineage(s, at).slice(1).some((x) => s.places[x] && placeTrade(s, content, x) === 'inn');
+    const inn = cls.fn === 'guest_room' && lineage(s, at).slice(1).some((x) => s.places[x] && isInn(s, content, x));
     return {
         ...cls, part: dayPart(s), innRoom: inn,
         combat: combatSituation(s, chat, turn || lastTurn(chat)),

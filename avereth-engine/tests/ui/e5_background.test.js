@@ -6,7 +6,8 @@
 //
 // Deliberate changes against the E5 stems of .272–.282 (Fachplan IMM §4.3, §5.1; previously asserted here):
 //   * the start verge, streets and gates of Ashbridge, Alderwatch and Glassmere show the town's own family, not the street
-//   * an unmarked building of a town (The Copper Kettle, Meg's Supply) is an inside (interior pool), not the street
+//   * an unmarked building of a town (Meg's Supply) is an inside (interior pool), not the street; The Copper Kettle, whose
+//     innkeeper is there, is an inn (rest patch K3, IMM report §8.1; the shared trade reading placeTrade is unchanged)
 //   * stems are families: the evening of a pool shows the day image of the same family (only the fixed towns have one)
 //   * no "any Dungeon gate" stem: the gate of a Dungeon without an image of its own shows the land outside
 //   * the size of the town is no fallback below an inside: inside → interior, then the default
@@ -38,8 +39,9 @@ test('E5/IMM: a fixed town by day: its verge shows the town; the Guild hall, the
     assert.deepEqual(steps(at(SC.s01_stadt.chat, 111)), ['market', 'ashbridge', 'street', 'avereth_default']);
     assert.ok(famFiles('market').includes(pick(at(SC.s01_stadt.chat, 111), { campaign: seedOf(SC.s01_stadt.chat) })));
     assert.deepEqual(steps(at(SC.s08_handel.chat, 55)), ['market', 'interior', 'avereth_default']);
-    // the Copper Kettle (no trade word, an innkeeper's work not read as a trade): an inside, not the street of E5
-    assert.deepEqual(steps(at(SC.s01_stadt.chat, 73)), ['interior', 'avereth_default']);
+    // the Copper Kettle (no trade word in its name; its innkeeper is there): an inn by the cosmetic K3 reading, not the street
+    assert.deepEqual(steps(at(SC.s01_stadt.chat, 73)), ['inn', 'interior', 'avereth_default']);
+    assert.deepEqual(steps(at(SC.s06_dungeon.chat, 20)), ['interior', 'avereth_default'], "Meg's Supply: an unmarked building is an inside");
 });
 
 test('E5/IMM: a Dungeon: its gate and its inside apart, the lore Dungeon\'s own family first; no town picture inside', () => {

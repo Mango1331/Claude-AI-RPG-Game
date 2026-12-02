@@ -138,6 +138,9 @@ export const MEDIA_CATALOG = deep({
     building_categories: { temple: ['temple', 'chapel', 'shrine'], library: ['library'], cottage: ['cottage', 'cabin', 'hut', 'homestead', 'farmstead', 'croft'], guest_room: ['room', 'chamber'] },
     // GPT-IMM-02: the place's own name only (head noun; a bookshop also as "book shop/store" at the head)
     name_categories: { bookshop: ['bookshop', 'bookstore', 'bookseller'], graveyard: ['graveyard', 'cemetery'], moor: ['moor', 'moorland'] },
+    // IMM report §8.1 (rest patch K3): the work of a person at an inside place that makes it an inn for the look and sound
+    // only (whole words; the shared trade words of rules.settlements, used by the shop search, stay as they are)
+    innkeeper_words: ['innkeeper', 'innkeep', 'tavernkeeper', 'tavernkeep'],
     // rules.pulse.place_motifs keys → pool (§5.1 stage 7)
     motif_categories: { forest: 'forest', hill: 'mountain', market: 'market' },
     // O2-B and the mixed outdoors pool (§5.5): pools read together, deduplicated by motif

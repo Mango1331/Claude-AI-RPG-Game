@@ -14,6 +14,7 @@ import { loadProductContent } from '../helpers.js';
 import { applyWorld } from '../../src/v4/world.js';
 import { worldPanel } from '../../src/display.js';
 import { contractReady } from '../../src/v4/guild.js';
+import { runCommands } from '../../src/commands.js';
 import { buildContext } from '../../src/context.js';
 import { journeyReady } from '../../src/v4/catalog.js';
 import { boardFor, generateBoard } from '../../src/v4/runtime.js';
@@ -108,9 +109,13 @@ test('R1: READY, open again, READY again – each READY told once, the story\'s 
             const panel = String(worldPanel(before, content, { state: g.state(), events: [...(rec(g.chat.findLast((m) => m.is_user)).events || []), ...(r.record.events || [])], system: [], corrections: [] }) || '');
             return { ready: panel.split('\n').filter((l) => l.includes('QUEST READY FOR TURN-IN')), record: r.record };
         };
-        const first = await step('*I pick up the seal*', 'He pockets it; the miller\'s seal is his to bring back.', [{ scene: null, seq: 1, type: 'quest.ready', quest: q.id, note: 'the seal is in his pocket', alternative: null, depends_on: null }], [{ type: 'take', object: ref, quote: 'I pick up the seal' }]);
+        // the story reports the RECOVER objective done and the contract ready, both true now (GPT counter-review R1 rest)
+        const first = await step('*I pick up the seal*', 'He pockets it; the miller\'s seal is his to bring back.', [{ scene: null, seq: 1, type: 'quest.progress', quest: q.id, objective: 'RECOVER brass survey seal', status: 'done', depends_on: null },
+            { scene: null, seq: 2, type: 'quest.ready', quest: q.id, note: 'the seal is in his pocket', alternative: null, depends_on: null }], [{ type: 'take', object: ref, quote: 'I pick up the seal' }]);
         assert.equal(first.ready.length, 1, 'until 8e94fc35: READY told by the story\'s quest.ready only');
         assert.match(memory(g.state()), /Outcome achieved: the seal is in his pocket/);
+        assert.ok(g.state().quests[q.id].notes.includes('RECOVER brass survey seal: done'), 'the progress was accepted while true');
+        const quests = (st) => runCommands(st, content, '#quests').panels.join('\n');
         // the seal changes hands: the goal is open again (a test's precondition, as r282_k3 (5))
         const s0 = g.state();
         inject(g, [{ t: 'entity.created', d: { entity: { id: 'npc.pedlar', kind: 'npc', name: 'Pedlar', descriptors: ['pedlar'], traits: '', status: 'alive', location: s0.scene.location, at: s0.scene.at, created: { turn: 0, minute: 0 }, source: { kind: 'narration', msg: 1 }, card: {}, template: 'commoner' } } },
@@ -119,11 +124,19 @@ test('R1: READY, open again, READY again – each READY told once, the story\'s 
         assert.deepEqual(open.ready, []);
         assert.ok((open.record.corrections || []).some((c) => c.startsWith(`"${q.title}" is NOT READY for turn-in yet`)), JSON.stringify(open.record.corrections));
         assert.doesNotMatch(memory(g.state()), /Outcome achieved/, 'until 8e94fc35: the earlier outcome stayed in the memory while open again');
+        // the objective done earlier is open again: neither the memory nor #quests tells it done now (until 63c3aaf9 both
+        // did: the memory "RECOVER brass survey seal: done", #quests even the earlier outcome); its history stays
+        for (const text of [memory(g.state()), quests(g.state())]) {
+            assert.doesNotMatch(text, /RECOVER brass survey seal: done|Outcome achieved/);
+            assert.match(text, /RECOVER brass survey seal: open again \(done earlier; now brass survey seal is not in his hands\)/);
+        }
         inject(g, [{ t: 'object.moved', d: { id: ref, to: { entity: 'pc' } } }]);
         const again = await step('*I look at the seal*', 'The brass seal is back in his hands.', [{ scene: null, seq: 1, type: 'quest.ready', quest: q.id, note: 'the seal is back with Alaric', alternative: null, depends_on: null }]);
         assert.deepEqual(again.ready.length, 1, 'READY told again after it was open again');
         assert.match(again.ready[0], /the seal is back with Alaric/);
         assert.match(memory(g.state()), /Outcome achieved: the seal is back with Alaric/);
+        assert.doesNotMatch(memory(g.state()), /open again/, 'met again: the objective is done as it stands');
+        assert.match(quests(g.state()), /Outcome achieved: the seal is back with Alaric/);
     } finally { content.rules.pulse.force = was; }
 });
 

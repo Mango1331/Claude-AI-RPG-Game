@@ -18,7 +18,7 @@ import { rankOf, rankIndex } from '../derived.js';
 import { slug, normText, hash32 } from '../util.js';
 import { itemProfile, pieceReturn } from './items.js';
 import { placeLabel } from './place_book.js';
-import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies } from './domain.js';
+import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey } from './domain.js';
 import { isV2, VARIABLE_BOARD_PROFILE, FAMILIES, normalizeVariable, variableListingWhy, bookTerms, activeObjectiveConflict, recoverableWhy } from './contract_terms.js';
 import { goalState, perfBase } from './objectives.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
@@ -422,6 +422,25 @@ export function statusCorrection(q) {
 export const countShort = (s, content, q) => defeatTally(s, content, q).filter((t) => t.done < t.qty);
 
 const NOT_READY_COUNT = 'NOT READY FOR TURN-IN: fewer defeated than named and no other way the outcome was reached is established';
+/**
+ * User23 R1 (QUEST-01/08): the notes of a quest as the story's memory and the #quests view show them. A contract v2's
+ * notes about its own goal follow that goal as it stands (goalState, as its seal and its CONTRACT line): its "Outcome
+ * achieved" only while the goal holds; an objective the story once had done (its progress note, the fold's own
+ * "<objective>: <status>" of q.progress, progressKey) and that is open again now shows as open again, its earlier
+ * completion kept as history. Every other note, and every quest that is no contract v2, as it is.
+ */
+export function questNotes(s, content, q) {
+    const notes = q?.notes || [];
+    if (q?.kind !== 'guild_contract' || !isV2(q)) return notes;
+    const g = goalState(s, content, q);
+    return notes.flatMap((n) => {
+        if (String(n).startsWith(OUTCOME_NOTE)) return g.ready ? [n] : [];
+        const p = (q.progress || []).find((x) => n === `${x.objective}: ${x.status}`);
+        const o = p?.status === 'done' ? (q.objectives || []).find((x) => progressKey(q, p.objective) === `objective:${x.id ?? x.what}`) : null;
+        const now = o ? g.objectives[o.id] : null;
+        return now && !now.met ? [`${p.objective}: open again (done earlier; now ${now.why || 'not met'})`] : [n];
+    });
+}
 /**
  * The readiness the catalog and the quest memory show (src/v4/catalog.js, src/context.js): what the desk would do now
  * (contractReady), so that shown and done agree (review of 4.1.3: the listed proof in hand with the full count is

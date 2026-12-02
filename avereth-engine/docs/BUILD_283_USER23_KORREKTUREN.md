@@ -20,7 +20,7 @@ Eine Korrektur an den Erzähler kam nicht. Eine formale Erfüllung ohne `quest.r
 - `context.js`: Das Questgedächtnis eines Vertrags v2 zeigt die Notiz „Outcome achieved“ (`domain.js OUTCOME_NOTE`, der eigene Notizbeginn des Folds) nur, solange `goalState` das Ziel erfüllt. Damit verschwindet sie nach erneutem Offen. Am Fold ändert sich nichts außer der Konstante.
 - `journeyReady` geprüft: Es liest `q.ready` nur für Begleit- und Lieferarbeit (`journeyWork`). Ein Vertrag v2 ist das nie (Bausteine REACH, RECOVER, DEFEAT, CLEAR). Kein Umbau; Testannahme in `r283_user23`.
 
-**Grenze:** Die Sammelansicht `#quests` zeigt weiterhin die letzte Questnotiz. Seit dieser Korrektur entsteht eine v2-„Outcome achieved“-Notiz nur noch bei erfülltem Ziel; nach erneutem Offen kann dort die frühere Notiz stehen. Keine Migration alter Spielstände.
+**Grenze:** Keine Migration alter Spielstände. (Der zunächst offengelegte `#quests`-Rest ist mit der Restkorrektur unten behoben.)
 
 ## S14 – Startbrett ohne vermeidbare Reparaturanfrage
 
@@ -45,3 +45,22 @@ Eine Korrektur an den Erzähler kam nicht. Eine formale Erfüllung ohne `quest.r
 - **`npm run test:replay`:** OK, keine neue Abweichung (Batch 31 und Modern 121 aus OR282 unverändert abgenommen); kein Korpusfall nimmt diese Pfade.
 - Kein Hostbezug, daher kein ST-Lauf.
 - Die rund 54 s Ersparnis sind eine rechnerische Gegenannahme aus User23, keine neue Laufzeitmessung.
+
+## Restkorrektur nach dem GPT-Gegenreview (R1-Rest, P2)
+
+**Befund (bestätigt):** GPT hat einen Verlauf mit REACH und RECOVER geprüft. Ein Fortschritt `RECOVER …: done` und eine Fertigmeldung wurden zu Recht angenommen, solange das Siegel in seiner Hand war. Nachdem der Gegenstand wieder abgelegt war, filterte `context.js` die Outcome-Notiz heraus. Dadurch rückte die ältere Notiz „RECOVER brass survey seal: done“ als letzte Gedächtnisnotiz nach, obwohl die CONTRACT-Zeile den Baustein als offen zeigte. `#quests` zeigte sogar noch die alte Outcome-Notiz.
+
+**Ursache:** Die Annahmeprüfung verhindert falsches „done“ beim Eingang. Die spätere Darstellung eines damals richtigen Fortschritts las aber nicht den aktuellen Zielstand.
+
+**Änderung:** Ein gemeinsamer Leser `guild.js questNotes` für das Questgedächtnis (`context.js`) und `#quests` (`commands.js`, Liste und Einzelansicht) bei Verträgen v2:
+- „Outcome achieved“ erscheint nur, solange `goalState` das Ziel erfüllt.
+- Eine Fortschrittsnotiz eines formalen Bausteins mit `done` wird als „<Baustein>: open again (done earlier; now <formaler Grund>)“ gezeigt, wenn der Baustein jetzt offen ist. Erkannt wird sie an der eigenen Notizform `<objective>: <status>` aus `q.progress` und über `progressKey`.
+- Die frühere Leistung bleibt als Geschichte erhalten. Weiterhin erfüllte Bausteine, freie Storynotizen und Verträge v1 sind unverändert.
+- Kein Fold- oder Abgabeeingriff, keine Satzerkennung.
+
+**Tests**
+- RECOVER-Fall in `r283_user23` erweitert: zuvor akzeptierter formaler Fortschritt, danach wieder offen, Gedächtnis und `#quests` ohne „done“ bzw. „Outcome achieved“, „open again“ vorhanden, nach erneuter Erfüllung wieder erledigt.
+  - Auf `63c3aaf9` rot, jetzt 6/6.
+  - GPTs Restprobe (`korrektur_gpt/probes.mjs`) auf dem Patch: Exit 0, `staleDoneInContext` und `staleOutcomeInContext` beide false.
+- Unmittelbar betroffene Dateien (Kontext, `#quests`, `quest.progress`/`quest.ready`, Verträge v2): 86 Dateien, 1040/1040.
+- `npm run test:replay`: OK, unverändert. Kein erneuter `test:core`-Gesamtlauf: Die Änderung betrifft nur diese Leser, und ihre Dateien liefen alle mit.

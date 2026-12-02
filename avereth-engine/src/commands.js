@@ -1,4 +1,5 @@
 import { questVisible, starterPool } from './content.js';
+import { questNotes } from './v4/guild.js';
 // System commands (System #1-#10) answered by the engine from state + content: zero LLM calls, zero story time,
 // no combat Turn advance. Only #assign changes state (an explicitly defined state-changing command, System #1).
 // #system <question> is the one natural-language query; it is passed to the narrator in System-only mode.
@@ -297,11 +298,12 @@ function quests(state, content, arg) {
     if (arg) {
         const q = list.find((x) => normText(x.title).includes(normText(arg)));
         if (!q) return `[SYSTEM // QUEST]\nNo known Quest "${arg}".`;
-        return [`[SYSTEM // QUEST] ${q.title}`, `Status: ${q.status}${q.rank ? ` | Quest Rank: ${q.rank}` : ''}${q.giver ? ` | Issuer: ${playerLabel(state, q.giver)}` : ''}`, ...(q.task ? [`Task: ${q.task}`] : []), ...q.notes.map((n) => `- ${n}`),
+        return [`[SYSTEM // QUEST] ${q.title}`, `Status: ${q.status}${q.rank ? ` | Quest Rank: ${q.rank}` : ''}${q.giver ? ` | Issuer: ${playerLabel(state, q.giver)}` : ''}`, ...(q.task ? [`Task: ${q.task}`] : []), ...questNotes(state, content, q).map((n) => `- ${n}`),
             ...q.history.map((h) => `  ${formatClock(h.minute)}: ${h.status}`)].join('\n');
     }
     if (!list.length) return '[SYSTEM // QUESTS]\nNo Quests.';
-    return ['[SYSTEM // QUESTS]', ...list.map((q) => `${q.title}${q.rank ? ` (${q.rank})` : ''} — ${q.status}${q.notes.length ? ` — ${q.notes.at(-1)}` : ''}`)].join('\n');
+    // User23 R1: a contract v2's notes as its goal stands now (guild.js questNotes)
+    return ['[SYSTEM // QUESTS]', ...list.map((q) => { const notes = questNotes(state, content, q); return `${q.title}${q.rank ? ` (${q.rank})` : ''} — ${q.status}${notes.length ? ` — ${notes.at(-1)}` : ''}`; })].join('\n');
 }
 
 function pcEffects(state) {

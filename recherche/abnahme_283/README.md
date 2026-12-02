@@ -41,3 +41,19 @@ dd3dbef811188b2839ccadd6ffad26c052c05cfe651c9ac52992fc5acf27825f  smoke_atmosphe
 3e91204aa7d0cc90b018bf5ba87fb1314c80a9304240b417b20a2b408a8dfba3  t10_messung.json
 00794dbe0fa9bb6c281e18d41b1bf91d8b324cf801f5070c66c4478eb120c22b  test_ui_summary.txt
 ```
+
+## Unabhängiger GPT-Abschlussreview R6/R7
+
+Eigene Ausführung am unveränderten Produktcode der Installationsreferenz `6699fb75` (Produkt `9c25d4ea`). [Review §7](../AVERETH_283_IMM_GPT_DIFFREVIEW.md#7-abschlussreview-r6r7-am-02122026). Die ältere Datei `r6r7_gpt_probes_9c25d4ea.json` bleibt Claudes Nachweis.
+
+| Eigener Beleg | Ergebnis |
+|---|---|
+| [r6r7_gpt_tests_6699fb75.txt](r6r7_gpt_tests_6699fb75.txt) | Gezielte Tests 37/37, 0 übersprungen |
+| [r6r7_gpt_unabhaengig_6699fb75.json](r6r7_gpt_unabhaengig_6699fb75.json) | Unveränderte ursprüngliche Gegenproben R6/R7, beide `pass: true` |
+
+SHA256 der ergänzten eigenen Belege
+
+```
+c06c527ad2a70edef2105dbfe269adfbd262dbd26ae38f51e75719187c88196e  r6r7_gpt_tests_6699fb75.txt
+cdc6d2035a27741d2651df9d15a373047b684b020f84e6852fde3fb7dbcaa4ec  r6r7_gpt_unabhaengig_6699fb75.json
+```

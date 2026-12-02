@@ -1,0 +1,51 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> avereth-engine@4.3.0-c.6.6.283 test:quick
+> node tools/test_profile.mjs quick -- e11_atmosphere_audio_engine e11_atmosphere_r283 e11_atmosphere_install
+
+✔ T7 the same category goes on (no restart, no new request); a new category cross-fades in 2.5 s (music) and 3 s (ambient) (33.096685ms)
+✔ T7 a fight: fight music in 2 s, the ambient sound unchanged; afterwards the earlier title at its place (16.196877ms)
+✔ T7 the end of a title: the next title of the category; a single title starts again with a cross-fade; unknown length loops (15.97951ms)
+✔ T7 autoplay blocked: both channels wait; the next click or key starts them; the listener goes away (4.352301ms)
+✔ T7 a file that fails: the next file of the title, then the next title, then silence ("missing"); only listed files are asked for (9.28638ms)
+✔ T7 mute pauses and keeps the title; unmute goes on there; volume, lock, title list and "Automatik" (15.911137ms)
+✔ T7 off: both channels fade out, every element is emptied, no timer and no listener left; a late play() result plays nothing (10.473029ms)
+✔ T7 a chat change fades both channels out (1 s) and chooses anew; hand choice and return point are dropped, a lock stays (7.159413ms)
+✔ T7 Dynamic Audio switched on while a title plays: both own channels pause within a second; switched off: they go on (GPT-IMM-04) (7.138722ms)
+✔ T7 fast changes with late play() results (GPT-IMM-03): no old title starts, the current element is never stopped, no old timer acts (8.062565ms)
+✔ T7 no exception goes outward; Web Audio gains and their close on off; preferences survive a reload; the assets list (6.769835ms)
+✔ T11 preview: all 123 manifest files are checked; nothing is written in SillyTavern or the pack; unknown files are named, never copied (29.490689ms)
+✔ T11 install: copies what is missing; an identical existing file is skipped and not claimed; a different one stays; the record holds what was written (333.475031ms)
+✔ T11 replace: only on request, only with a verified backup outside SillyTavern and outside the pack's media folders, recorded (71.906863ms)
+✔ T11 a copy that cannot be confirmed (a broken write): the half file this run made is taken away, not recorded, reported (140.242721ms)
+✔ T11 OGG copies: only for the six large files, beside the original, recorded with the SHA256 written; an existing OGG is not touched (60.230925ms)
+✔ T11 OGG copies with the real ffmpeg (when it is installed): a playable OGG Vorbis file is written and recorded (543.321653ms)
+✔ T11 remove: preview deletes nothing; only recorded unchanged files go; changed, skipped and foreign files stay; no record: nothing (81.55039ms)
+✔ T11 wrong user, wrong path, a link out of the user folder, a foreign record, unsafe manifest names: refused, nothing written (5.77729ms)
+✔ T11 CLI: preview by default; after an installation the report (with the SHA256 written) in the pack folder; the PowerShell entry passes the planned parameters (80.664484ms)
+✔ R4 a file that only looks like the installer's temporary file (OGG work file, record work file) is never written, moved or removed (57.881864ms)
+✔ R4 a conversion that fails, or whose target appears meanwhile: only the installer's own work file is taken away; foreign and source files stay (97.835792ms)
+✔ R4 user names "." and ".." and anything not directly under data/ are refused (2.449552ms)
+✔ R5 exit codes: an incomplete installation or a wrong target is not 0; a correct target without its source file is fine; OGG stays optional; the preview writes nothing (264.419903ms)
+✔ R7 an own required file changed to other content of the same size, its source file gone: preview, installation and --check-only are not 0; unchanged it is complete; the optional OGG keeps its handling (600.477973ms)
+✔ R1 muted → next title → unmute: no request while muted, the chosen title starts once after unmuting, never stuck in "loading" (20.74249ms)
+✔ R1 a start still loading when the channel is muted leaves no "loading" behind; unmuting plays the current choice (9.556506ms)
+✔ R2 after unmuting: the end of a short title goes on with the next one; a file error goes on with the next file or title (14.75305ms)
+✔ R2 after Dynamic Audio was on and off: end and error events of the resumed title act (12.856812ms)
+✔ R3 a chat change while muted, with the same music category and a new seed: after unmuting a fresh start, not the old title at 42 s (6.38824ms)
+✔ R3 a chat change while Dynamic Audio pauses the channels: after it ends a fresh start; a play() of the old chat answering late starts nothing (8.588046ms)
+✔ K1 late events of an emptied element (end, error, metadata after a chat change or a replaced start) act on nothing (15.550964ms)
+✔ R6 the automatic end of a title, then an unchanged refresh: the shown title is the one that plays; locking keeps it; the next title goes on from it (8.183566ms)
+✔ R6 the early cross-fade into the next title and the return after a fight, each with an unchanged refresh after it (8.522928ms)
+✔ R6 muted or paused for Dynamic Audio: the paused title is shown; a title chosen meanwhile is shown waiting, nothing loads, it plays once after (24.33781ms)
+✔ K3 an individually named inn with a confirmed innkeeper there: tavern picture and tavern music, inside murmur; the mechanical trade reading is unchanged (40.594557ms)
+✔ K3 no inn without a confirmed innkeeper at that very place: elsewhere, dead, another trade, a temple or cottage name, a street, look-alike words (75.602704ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2610.809133
+[test:quick] 3 Testdateien · 2.7 s · OK

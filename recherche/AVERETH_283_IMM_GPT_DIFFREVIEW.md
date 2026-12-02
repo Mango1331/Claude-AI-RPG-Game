@@ -133,3 +133,31 @@ K3 hat die bereits von Claude dokumentierte kosmetische Grenze, dass ein mitreis
 ### 6.5 Abschluss und verbleibende Schritte
 
 Die Restkorrektur behebt die ursprünglichen R1–R5-Fälle und K3. Ein neuer P2 R6 betrifft den normalen Bedienweg und sollte vor der manuellen A8-Abnahme gezielt korrigiert werden. Die P3-Statusbeobachtung R7 ist erhalten und kann bei einer ohnehin anstehenden Installerkorrektur mitbehandelt werden. Ein größerer Umbau und eine erneute vollständige Release-/Replayabnahme ergeben sich aus diesen Befunden nicht. Nach einer Korrektur genügen die gezielte Titel-/Bediengegenprobe und unmittelbar betroffene Schutztests gemäß 01. Die manuelle Medienprüfung und die endgültige persönliche Freigabe folgen gesondert.
+
+## 7. Abschlussreview R6/R7 am 02.12.2026
+
+**Technisches GO für den begrenzten Korrekturabschluss.** Geprüft wurde `30186455..6699fb75`, Produktcommit `9c25d4ea267d18c3cf9b6cb9af86f95bc3bda514`, Installationsreferenz `6699fb756f4ba2a88cd7fd55f60c01a02a7bdeaf`. Dokumentationsbasis main `8af927aa3601cf88444f1a7b850edf907f65d61d`. Die offenen R6/R7-Einträge aus §6 sind damit technisch geschlossen. Kein weiterer Pflichtkorrekturbefund in diesem Diff. Persönliche Spielfreigabe und manuelle Medienprüfung bleiben gesondert.
+
+### 7.1 Eigene Prüfung
+
+Den vollständigen Produktdiff der beiden Module, die neuen Tests, Claudes Abnahme §13 und das Paketprotokoll gelesen. Die neue `startOf`-Berechnung und die Weiterlauf-/Wiederaufnahmeentscheidung im Audiokern statisch geprüft. Beim Installer Statusbildung, Hashwiederverwendung, Problemliste und Rückgabewert nachgelesen. Im Produkt ändern sich nur `src/ui/view/audio_engine.js` und `tools/media/install_media.mjs`. Mechanikmodule, `index.js`, Inhalte und Verträge sind im Korrekturdiff unverändert. Engine .283, Narratorrevision .282 bestätigt.
+
+| Selbst ausgeführte Prüfung | Ergebnis |
+|---|---|
+| `npm run test:quick -- e11_atmosphere_audio_engine e11_atmosphere_r283 e11_atmosphere_install` im vollständig exportierten Engineordner von `6699fb75` | **37/37**, 0 Fehler, 0 übersprungen, ca. 2,6 s. [Eigene Ausgabe](abnahme_283/r6r7_gpt_tests_6699fb75.txt). |
+| Neue R6/R7-Tests gegen die beiden alten Produktmodule aus `30186455` in isolierter Vergleichskopie | **4/4 rot**, drei R6-Fälle und ein R7-Fall. Auswahl per `node --test --test-name-pattern='R6 |R7 ' tests/ui/e11_atmosphere_r283.test.js tests/ui/e11_atmosphere_install.test.js`. Aktuelle Tests/Fixtures, alte zwei Produktmodule. |
+| Unveränderte eigene Gegenproben aus §6 am neuen Stand | **Beide `pass: true`**. Titelanzeige, Datei und Sperre Town Theme RPG stimmen überein. Unverändertes Ziel ohne Quelle liefert 0. Gleich groß verändertes eigenes Ziel liefert Vorschau/Installation/Prüfung jeweils 1 und bleibt erhalten. [Eigener Ergebnisbeleg](abnahme_283/r6r7_gpt_unabhaengig_6699fb75.json). |
+
+Die Tests enthalten die vorhandenen R1–R5-/K3-Schutzfälle sowie Titelende, frühe Überblendung, Kampfrückkehr, Stumm-Handwahl und Dynamic Audio. Die Installerfälle laufen auf einem echten Linux-Dateisystem in isolierten Tempverzeichnissen, einschließlich ffmpeg-Konvertierung. Die Audioprüfungen benutzen die vorhandene Audio-/Timer-Attrappe mit originalem Produktcode. Die grünen Ergebnisse sind selbst ausgeführte gezielte Prüfungen.
+
+### 7.2 Bewertung der Korrekturen
+
+**R6 behoben.** Der fortlaufende oder pausierte Titel bleibt die ausgewiesene Auswahl. Eine tatsächlich neu wartende Auswahl kommt aus derselben `startOf`-Berechnung, die anschließend den Start bestimmt. Dadurch verwenden Anzeige, Sperre und Weiterwahl die zutreffende Auswahl. Die Reproduktion des alten Fehlers wechselt jetzt bei einem Klick auf „Sperren“ nicht mehr zum Starttitel zurück. Die neuen Tests belegen auch den unveränderten Titel nach Überblendung und Kampfrückkehr sowie eine wartende Handwahl bei Stumm und Dynamic Audio.
+
+**R7 behoben.** Eine eigene Pflichtdatei ohne Quelle wird anhand ihres vorhandenen Nachweishashes geprüft. Der gemeinsame Status `changed` geht in die Pflichtprobleme ein. Die schon vorhandene zusätzliche Prüfung verwendet den gelesenen Hash wieder. Die Dateischutzregeln bleiben wirksam. Die geprüften Gegenfälle erhalten unveränderte vollständige Ziele ohne Quelle, fremde nicht verbuchte Dateien und die optionale Behandlung von OGG-Kopien.
+
+Beide Änderungen beheben ihre gemeinsame technische Ursache innerhalb der vorhandenen Zuständigkeit. Der begrenzte Abnahmeumfang ist angemessen. Eine weitere Korrekturrunde oder ein breiter Wiederholungslauf ergibt sich aus diesem Review nicht.
+
+### 7.3 Verbleibende praktische Abnahme
+
+A1–A12 mit echten Medien, Windows/PowerShell-Ausführung, tatsächliche Browser-Autoplay-Sperre und Bild-/Klangeindruck bleiben offen. Der Medien-Smoke 50/50 am älteren IMM-Produktstand `e2f1db16` ist weiterhin Claudes berichteter Nachweis und wurde hier nicht wiederholt. Ebenso wurden keine vollständigen Release-/Replayprofile und keine Providerrequests ausgeführt. Die dokumentierten kosmetischen Beobachtungen aus §4/§6.2 bleiben erhalten. Nach ausdrücklicher Nutzerfreigabe kann die manuelle Medienprüfung auf der Installationsreferenz `6699fb75` erfolgen.

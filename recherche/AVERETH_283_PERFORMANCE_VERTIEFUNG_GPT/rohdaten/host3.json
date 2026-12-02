@@ -1,0 +1,554 @@
+{
+  "engine": "4.3.0-c.6.6.283",
+  "st": "1.19.1",
+  "chromium": "158.0.8127.0",
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "turns": [
+    {
+      "seed": 500,
+      "form": "A",
+      "message": 502,
+      "visible_ms": 7610,
+      "ready_ms": 12257,
+      "resources": [
+        {
+          "path": "get",
+          "start_ms": 478.3,
+          "end_ms": 813
+        },
+        {
+          "path": "save",
+          "start_ms": 1277.2,
+          "end_ms": 2022.5
+        },
+        {
+          "path": "get",
+          "start_ms": 2026.8,
+          "end_ms": 2213.9
+        },
+        {
+          "path": "generate",
+          "start_ms": 2702.6,
+          "end_ms": 2861.1
+        },
+        {
+          "path": "get",
+          "start_ms": 3219.2,
+          "end_ms": 3360.4
+        },
+        {
+          "path": "save",
+          "start_ms": 3645.3,
+          "end_ms": 4420.4
+        },
+        {
+          "path": "get",
+          "start_ms": 4422.4,
+          "end_ms": 4599.4
+        },
+        {
+          "path": "generate",
+          "start_ms": 5390.2,
+          "end_ms": 5404.7
+        },
+        {
+          "path": "get",
+          "start_ms": 5730.3,
+          "end_ms": 5891.3
+        },
+        {
+          "path": "save",
+          "start_ms": 6334.5,
+          "end_ms": 7089.5
+        },
+        {
+          "path": "get",
+          "start_ms": 7090.7,
+          "end_ms": 7245.7
+        },
+        {
+          "path": "generate",
+          "start_ms": 8060.7,
+          "end_ms": 8376.9
+        },
+        {
+          "path": "get",
+          "start_ms": 8187.9,
+          "end_ms": 8360.6
+        },
+        {
+          "path": "save",
+          "start_ms": 8924.8,
+          "end_ms": 9658.3
+        },
+        {
+          "path": "get",
+          "start_ms": 9659.6,
+          "end_ms": 9851.9
+        },
+        {
+          "path": "get",
+          "start_ms": 10696.8,
+          "end_ms": 10854
+        },
+        {
+          "path": "save",
+          "start_ms": 11161.7,
+          "end_ms": 11849.4
+        },
+        {
+          "path": "get",
+          "start_ms": 11850.8,
+          "end_ms": 11999.8
+        }
+      ],
+      "mock": [
+        {
+          "role": "plan",
+          "ms": 2,
+          "stream": false
+        },
+        {
+          "role": "narrator",
+          "ms": 0,
+          "stream": false
+        },
+        {
+          "role": "extract",
+          "ms": 301,
+          "stream": false
+        }
+      ],
+      "jobs": [
+        {
+          "id": 502,
+          "committed_at_ms": 33333.10000000149,
+          "persisted_at_ms": 35270.30000000447,
+          "extraction_validation_wait_ms": 2814,
+          "save_readback_ms": 1937,
+          "total_ms": 4752,
+          "record_changed": true,
+          "persisted": true,
+          "extraction_status": "applied"
+        }
+      ],
+      "outcome": {
+        "state": "95d99ba2fe2ff9384fd1ec5ffe220be5f3d6f7e7f8ff791ff0b650e8ab1c2c39",
+        "events": "ae836d576f7318a5148ece2df08b4dc543b6b40f975076f16b7874c04c714fff",
+        "prose": "b1e128750e5c54ed838db68a6fbe11bdeabcdc6d7cfbb001a41da6ea73276324",
+        "errors": 0
+      }
+    },
+    {
+      "seed": 500,
+      "form": "C",
+      "message": 502,
+      "visible_ms": 4293,
+      "ready_ms": 6836,
+      "resources": [
+        {
+          "path": "get",
+          "start_ms": 366.4,
+          "end_ms": 561.7
+        },
+        {
+          "path": "save",
+          "start_ms": 784.9,
+          "end_ms": 1095.1
+        },
+        {
+          "path": "get",
+          "start_ms": 1096.3,
+          "end_ms": 1197.5
+        },
+        {
+          "path": "generate",
+          "start_ms": 1503.7,
+          "end_ms": 1571
+        },
+        {
+          "path": "get",
+          "start_ms": 1856.6,
+          "end_ms": 1939.7
+        },
+        {
+          "path": "save",
+          "start_ms": 2118,
+          "end_ms": 2384.5
+        },
+        {
+          "path": "get",
+          "start_ms": 2385.8,
+          "end_ms": 2500
+        },
+        {
+          "path": "generate",
+          "start_ms": 2921.9,
+          "end_ms": 2998.1
+        },
+        {
+          "path": "get",
+          "start_ms": 3244.8,
+          "end_ms": 3331.2
+        },
+        {
+          "path": "save",
+          "start_ms": 3566.9,
+          "end_ms": 3898.3
+        },
+        {
+          "path": "get",
+          "start_ms": 3899.8,
+          "end_ms": 3994.3
+        },
+        {
+          "path": "generate",
+          "start_ms": 4545.7,
+          "end_ms": 4864.8
+        },
+        {
+          "path": "get",
+          "start_ms": 4699.2,
+          "end_ms": 4819.6
+        },
+        {
+          "path": "save",
+          "start_ms": 4998.6,
+          "end_ms": 5276.4
+        },
+        {
+          "path": "get",
+          "start_ms": 5277.6,
+          "end_ms": 5359.2
+        },
+        {
+          "path": "get",
+          "start_ms": 5983.4,
+          "end_ms": 6073.6
+        },
+        {
+          "path": "save",
+          "start_ms": 6251.8,
+          "end_ms": 6548.5
+        },
+        {
+          "path": "get",
+          "start_ms": 6549.6,
+          "end_ms": 6632.4
+        }
+      ],
+      "mock": [
+        {
+          "role": "plan",
+          "ms": 1,
+          "stream": false
+        },
+        {
+          "role": "narrator",
+          "ms": 0,
+          "stream": false
+        },
+        {
+          "role": "extract",
+          "ms": 302,
+          "stream": false
+        }
+      ],
+      "jobs": [
+        {
+          "id": 502,
+          "committed_at_ms": 50925.60000000149,
+          "persisted_at_ms": 52152.10000000149,
+          "extraction_validation_wait_ms": 1435,
+          "save_readback_ms": 1227,
+          "total_ms": 2661,
+          "record_changed": true,
+          "persisted": true,
+          "extraction_status": "applied"
+        }
+      ],
+      "outcome": {
+        "state": "95d99ba2fe2ff9384fd1ec5ffe220be5f3d6f7e7f8ff791ff0b650e8ab1c2c39",
+        "events": "2a96e523ce3974a376dfb41593432bb63950ac5d72561d7463a13fb4179dfa14",
+        "prose": "b1e128750e5c54ed838db68a6fbe11bdeabcdc6d7cfbb001a41da6ea73276324",
+        "errors": 0
+      },
+      "same_as_other_form": false
+    },
+    {
+      "seed": 1000,
+      "form": "C",
+      "message": 1002,
+      "visible_ms": 8114,
+      "ready_ms": 13063,
+      "resources": [
+        {
+          "path": "get",
+          "start_ms": 644,
+          "end_ms": 843.6
+        },
+        {
+          "path": "save",
+          "start_ms": 1200.4,
+          "end_ms": 1884
+        },
+        {
+          "path": "get",
+          "start_ms": 1886.4,
+          "end_ms": 2139
+        },
+        {
+          "path": "generate",
+          "start_ms": 2856.3,
+          "end_ms": 3038
+        },
+        {
+          "path": "get",
+          "start_ms": 3637.6,
+          "end_ms": 3817.2
+        },
+        {
+          "path": "save",
+          "start_ms": 4239.4,
+          "end_ms": 5019
+        },
+        {
+          "path": "get",
+          "start_ms": 5020.5,
+          "end_ms": 5183.4
+        },
+        {
+          "path": "generate",
+          "start_ms": 5857.6,
+          "end_ms": 5868.8
+        },
+        {
+          "path": "get",
+          "start_ms": 6397.2,
+          "end_ms": 6586.4
+        },
+        {
+          "path": "save",
+          "start_ms": 6948.7,
+          "end_ms": 7473.9
+        },
+        {
+          "path": "get",
+          "start_ms": 7475.7,
+          "end_ms": 7653.7
+        },
+        {
+          "path": "generate",
+          "start_ms": 8633.4,
+          "end_ms": 8950.4
+        },
+        {
+          "path": "get",
+          "start_ms": 8767.2,
+          "end_ms": 8943.7
+        },
+        {
+          "path": "save",
+          "start_ms": 9330.3,
+          "end_ms": 9878.6
+        },
+        {
+          "path": "get",
+          "start_ms": 9880.2,
+          "end_ms": 10064.6
+        },
+        {
+          "path": "get",
+          "start_ms": 11294.8,
+          "end_ms": 11499.2
+        },
+        {
+          "path": "save",
+          "start_ms": 11885.7,
+          "end_ms": 12476.3
+        },
+        {
+          "path": "get",
+          "start_ms": 12478.2,
+          "end_ms": 12647.6
+        }
+      ],
+      "mock": [
+        {
+          "role": "plan",
+          "ms": 2,
+          "stream": false
+        },
+        {
+          "role": "narrator",
+          "ms": 0,
+          "stream": false
+        },
+        {
+          "role": "extract",
+          "ms": 301,
+          "stream": false
+        }
+      ],
+      "jobs": [
+        {
+          "id": 1002,
+          "committed_at_ms": 77045.20000000298,
+          "persisted_at_ms": 79323.30000000447,
+          "extraction_validation_wait_ms": 2787,
+          "save_readback_ms": 2278,
+          "total_ms": 5065,
+          "record_changed": true,
+          "persisted": true,
+          "extraction_status": "applied"
+        }
+      ],
+      "outcome": {
+        "state": "1f8a7444bb28d790210679d381a6013539c70707de3d419f13d8fe56f600bb56",
+        "events": "696908c43a2f055eab49f27618bbbc51982cf3ec426c7b3736a992f2d7c6d11c",
+        "prose": "b1e128750e5c54ed838db68a6fbe11bdeabcdc6d7cfbb001a41da6ea73276324",
+        "errors": 0
+      }
+    },
+    {
+      "seed": 1000,
+      "form": "A",
+      "message": 1002,
+      "visible_ms": 13704,
+      "ready_ms": 21653,
+      "resources": [
+        {
+          "path": "get",
+          "start_ms": 874.4,
+          "end_ms": 1205.9
+        },
+        {
+          "path": "save",
+          "start_ms": 1944.3,
+          "end_ms": 3061.8
+        },
+        {
+          "path": "get",
+          "start_ms": 3063.7,
+          "end_ms": 3370
+        },
+        {
+          "path": "generate",
+          "start_ms": 3985.2,
+          "end_ms": 4004.1
+        },
+        {
+          "path": "get",
+          "start_ms": 4823.8,
+          "end_ms": 5148.3
+        },
+        {
+          "path": "save",
+          "start_ms": 6199.7,
+          "end_ms": 7408.7
+        },
+        {
+          "path": "get",
+          "start_ms": 7412.4,
+          "end_ms": 7792.2
+        },
+        {
+          "path": "generate",
+          "start_ms": 8443.1,
+          "end_ms": 8461
+        },
+        {
+          "path": "get",
+          "start_ms": 9168.2,
+          "end_ms": 9680.8
+        },
+        {
+          "path": "save",
+          "start_ms": 10790.6,
+          "end_ms": 12535.4
+        },
+        {
+          "path": "get",
+          "start_ms": 12538.1,
+          "end_ms": 12882.3
+        },
+        {
+          "path": "generate",
+          "start_ms": 13714.6,
+          "end_ms": 14029.1
+        },
+        {
+          "path": "get",
+          "start_ms": 14698.1,
+          "end_ms": 15027
+        },
+        {
+          "path": "save",
+          "start_ms": 15847.2,
+          "end_ms": 16830.6
+        },
+        {
+          "path": "get",
+          "start_ms": 16832.9,
+          "end_ms": 17131.5
+        },
+        {
+          "path": "get",
+          "start_ms": 18666.3,
+          "end_ms": 19016.2
+        },
+        {
+          "path": "save",
+          "start_ms": 19664,
+          "end_ms": 20807.3
+        },
+        {
+          "path": "get",
+          "start_ms": 20809.4,
+          "end_ms": 21114.8
+        }
+      ],
+      "mock": [
+        {
+          "role": "plan",
+          "ms": 2,
+          "stream": false
+        },
+        {
+          "role": "narrator",
+          "ms": 0,
+          "stream": false
+        },
+        {
+          "role": "extract",
+          "ms": 301,
+          "stream": false
+        }
+      ],
+      "jobs": [
+        {
+          "id": 1002,
+          "committed_at_ms": 113526.39999999851,
+          "persisted_at_ms": 117316,
+          "extraction_validation_wait_ms": 4279,
+          "save_readback_ms": 3790,
+          "total_ms": 8068,
+          "record_changed": true,
+          "persisted": true,
+          "extraction_status": "applied"
+        }
+      ],
+      "outcome": {
+        "state": "1f8a7444bb28d790210679d381a6013539c70707de3d419f13d8fe56f600bb56",
+        "events": "29e99d1fb55124007a455938b52a249488d037d59e3fa783a1b3bbe633cdee13",
+        "prose": "b1e128750e5c54ed838db68a6fbe11bdeabcdc6d7cfbb001a41da6ea73276324",
+        "errors": 0
+      },
+      "same_as_other_form": false
+    }
+  ],
+  "saves": [],
+  "http_errors": [],
+  "page_errors": []
+}

@@ -1,0 +1,72 @@
+{
+  "A": {
+    "unmodified_test_cases": 12,
+    "extra": {
+      "key_order": {
+        "rejected": false,
+        "saved_status": true,
+        "writes": 1
+      },
+      "nested_foreign": {
+        "rejected": true,
+        "saved_status": false,
+        "writes": 1
+      },
+      "array_order": {
+        "rejected": true,
+        "saved_status": false,
+        "writes": 1
+      },
+      "swipe": {
+        "rejected": true,
+        "saved_status": false,
+        "writes": 1
+      },
+      "metadata": {
+        "rejected": true,
+        "saved_status": false,
+        "writes": 1
+      },
+      "mutation_after_write": {
+        "rejected": false,
+        "saved_status": false,
+        "writes": 1
+      }
+    }
+  },
+  "B": {
+    "unmodified_test_cases": 12,
+    "extra": {
+      "key_order": {
+        "rejected": false,
+        "saved_status": true,
+        "writes": 1
+      },
+      "nested_foreign": {
+        "rejected": true,
+        "saved_status": false,
+        "writes": 1
+      },
+      "array_order": {
+        "rejected": true,
+        "saved_status": false,
+        "writes": 1
+      },
+      "swipe": {
+        "rejected": true,
+        "saved_status": false,
+        "writes": 1
+      },
+      "metadata": {
+        "rejected": true,
+        "saved_status": false,
+        "writes": 1
+      },
+      "mutation_after_write": {
+        "rejected": false,
+        "saved_status": false,
+        "writes": 1
+      }
+    }
+  }
+}

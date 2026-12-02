@@ -106,3 +106,26 @@ Produkt [`606540fb`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6065
 | `npm run test:replay` | OK, unverändert |
 
 Keinen neuen `test:core`-Gesamtlauf ausgeführt, entsprechend der Empfehlung im GPT-Gegenreview. Kein ST- oder Browserlauf, keine Providerrequests. Offen sind eine begrenzte GPT-Bestätigung dieses Rests, danach Replay-`--rebase` und eine neue Installationsreferenz.
+
+
+<a id="gpt-restabnahme"></a>
+
+## Unabhängige GPT-Restabnahme · 02.12.2026
+
+**Technisches GO für die beauftragten User23-Korrekturen R1/S14 auf `606540fb841791beb6498a2f0c5109d1f349f640`. Der P2-Rest aus `63c3aaf9` ist behoben; kein weiterer Pflichtpatch aus dieser Gegenprüfung.** Ein kleiner P3-Anzeigehinweis bleibt bewusst Beobachtung (unten). Keine neue persönliche Spieltestfreigabe und keine Aussage über den tatsächlich installierten Commit.
+
+**Codeprüfung:** `questNotes` ist jetzt die gemeinsame Projektion für Erzählgedächtnis und `#quests`. Sie liest den bestehenden formalen Zielstand; die früher richtige Fertigmeldung eines inzwischen wieder offenen Bausteins wird als frühere Leistung mit aktuellem Grund dargestellt. Weiterhin erfüllte Bausteine, freie Storynotizen und v1-Verträge bleiben erhalten. Fold, Abgabe, Auszahlung und Startbrettpfad wurden mit diesem Restpatch nicht verändert. Die Erkennung betrifft die vom Fold erzeugte Notiz und deren vorhandenen strukturierten Fortschrittseintrag; keine neue Liste von Spieler-/Narratorformulierungen.
+
+**Selbst ausgeführt:** Die ursprüngliche eigene Restprobe unverändert auf beiden Ständen: `63c3aaf9` Exit 1, `606540fb` Exit 0. Der Narratorblock und `#quests` sagen jetzt `RECOVER …: open again (done earlier; now … is not in his hands)`. Der Zustand bleibt gültig und nach Neufalten identisch. Original M16/M22 und der einzelne Startbrettaufruf sind in derselben Probe weiterhin korrekt. Zusätzlich 25/25 gezielte Prüfungen (`r283_user23`, Verträge v2, Abrechnung und Kontext) grün. [Quellen, Logs und Daten](restabnahme_gpt/README.md).
+
+### Bewusst kein Pflichtnachlauf: P3-Anzeigehinweis bei bereits abgeschlossenem Vertrag
+
+Eine zusätzliche Gegenprobe beendet denselben RECOVER-Vertrag ordnungsgemäß. Ergebnis: Status `completed`, genau einmal 90 cp, Gegenstand von der Gilde übernommen, keine Validierungsfehler. In der alten Sammelansicht `#quests` steht danach allerdings:
+
+```text
+The Lost Survey Seal (Novice) — completed — RECOVER brass survey seal: open again (done earlier; now brass survey seal is with the Guild)
+```
+
+`questNotes` berücksichtigt auch geschlossene Verträge und liest dabei den heutigen Besitzstand nach der ordnungsgemäßen Übergabe. Die Notiz ist für diesen historischen Eintrag missverständlich. **Keine erneute Aktivierung, keine falsche Auszahlung, kein aktiver Narratorkontext und kein Spielblocker.** Deshalb P3-Beobachtung; kein Anlass, das Paket dafür erneut in eine Korrekturrunde zu schicken. Bei einer späteren ohnehin beauftragten Pflege dieses Lesers die Historie abgeschlossener Verträge vom aktuellen Erfüllungsstand aktiver Verträge trennen.
+
+**Prüfgrenze und nächster Schritt:** Keine neue vollständige Core-/Replay-Suite, kein Browser-/ST-Lauf und kein Providerrequest. Die 1040/1040 und Replay-OK zum Restpatch sind Claudes Bericht; die oben genannten Gegenprüfungen habe ich selbst ausgeführt. S14 war zuvor unabhängig bestätigt und ist unverändert. Die beauftragte Pflichtkorrektur kann damit abgeschlossen werden. Noch offen bleiben der dokumentierte Replay-Referenz-Rebase durch den Implementierer und eine entsprechend gepinnte neue Installationsreferenz; daraus entsteht keine Pflicht zu einer weiteren Vollabnahme. Allgemeine Produkt-/Beta- und persönliche Spieltestfreigaben bleiben Nutzerentscheidungen.

@@ -1,0 +1,34 @@
+[
+  {
+    "stage": "red",
+    "exit": 1,
+    "staleDone": true,
+    "staleOutcome": false,
+    "context": [
+      "- CONTRACT \"The Lost Survey Seal\" (ACTIVE): REACH the collapsed tally hut (reached); RECOVER brass survey seal (found, lying at the collapsed tally hut) — partial tier: the hut reached (reached) | payout 90 cp for the full goal, 45 cp for its partial tier only at his explicit choice or with the full goal impossible; paid only by the Guild at his turn-in",
+      "CONTRACT \"The Lost Survey Seal\" (ACTIVE, pursued in this scene): its client wants: brass survey seal is back with its owner. REACH the collapsed tally hut: reached; RECOVER brass survey seal (search area: the collapsed tally hut): found, lying at the collapsed tally hut. Partial tier \"the hut reached\": reached.",
+      "- Quest (active, Novice Guild contract): The Lost Survey Seal — reward: 90 cp (paid by the Guild when turned in at a front desk, never by its client or other locals) — RECOVER brass survey seal: done"
+    ],
+    "quests": [
+      "[SYSTEM // QUESTS]\nCull the wolf at Farm 1 (Novice) — listed\nCull the wolf at Farm 2 (Novice) — listed\nCull the wolf at Farm 3 (Novice) — listed\nSkeletons in the Upper Galleries (Novice) — listed\nThe Lost Survey Seal (Novice) — active — Outcome achieved: the survey seal is in his pocket"
+    ],
+    "validationErrors": [],
+    "reloadedStateIdentical": true
+  },
+  {
+    "stage": "green",
+    "exit": 0,
+    "staleDone": false,
+    "staleOutcome": false,
+    "context": [
+      "- CONTRACT \"The Lost Survey Seal\" (ACTIVE): REACH the collapsed tally hut (reached); RECOVER brass survey seal (found, lying at the collapsed tally hut) — partial tier: the hut reached (reached) | payout 90 cp for the full goal, 45 cp for its partial tier only at his explicit choice or with the full goal impossible; paid only by the Guild at his turn-in",
+      "CONTRACT \"The Lost Survey Seal\" (ACTIVE, pursued in this scene): its client wants: brass survey seal is back with its owner. REACH the collapsed tally hut: reached; RECOVER brass survey seal (search area: the collapsed tally hut): found, lying at the collapsed tally hut. Partial tier \"the hut reached\": reached.",
+      "- Quest (active, Novice Guild contract): The Lost Survey Seal — reward: 90 cp (paid by the Guild when turned in at a front desk, never by its client or other locals) — RECOVER brass survey seal: open again (done earlier; now brass survey seal is not in his hands)"
+    ],
+    "quests": [
+      "[SYSTEM // QUESTS]\nCull the wolf at Farm 1 (Novice) — listed\nCull the wolf at Farm 2 (Novice) — listed\nCull the wolf at Farm 3 (Novice) — listed\nSkeletons in the Upper Galleries (Novice) — listed\nThe Lost Survey Seal (Novice) — active — RECOVER brass survey seal: open again (done earlier; now brass survey seal is not in his hands)"
+    ],
+    "validationErrors": [],
+    "reloadedStateIdentical": true
+  }
+]

@@ -1,0 +1,33 @@
+✔ section order puts the binding RESOLVED block and the report format last; budget is respected (123.424315ms)
+✔ lore is selected by key phrases and the current realm, not by generic words (9.73422ms)
+✔ host tracker blocks in the previous reply do not drive retrieval (2.870569ms)
+✔ #system questions switch the block to System-only mode with the matching rule text (15.538153ms)
+✔ command panels are computed from state (no LLM) and #assign is the only state change (4.330831ms)
+✔ #npc shows only what Alaric knows, never the NPC's secrets (8.582703ms)
+✔ T10/T09/T11/T15 (ENT-120 O4-C, E-B2): the partial tier only on his explicit choice; without it the desk names the option and settles nothing; the amounts as fixed at publication; no promotion credit; a revision books it once (486.690406ms)
+✔ T12/T10 (N12, ENT-120): an impossible goal pays nothing by itself; with the tier reached his turn-in hands it in; without one the contract fails at once, no penalty, the slip stays; a full tier is settled in full; the story cannot fail it (306.863015ms)
+✔ O4-C: giving up settles nothing, also with the tier reached (named in the line); a combined wish in one message settles the tier and the abandonment is part of it (189.300052ms)
+✔ T14 (K1.1, ENT-121 O5-C): a half agreement takes half of what the Guild actually paid; a fixed fee stays as agreed; the ordinary shares split the rest (User21 fixture) (33.861082ms)
+✔ §10.1 (K1.1, GPT-D-03): a latched objective is work of Alaric and of the members actually with him; the payout shares by that work (116.796057ms)
+✔ Context register (Fachplan D §7.2): the pursued contract's data in the scene core, every other as a short line, the rules once, caps; the quest pane's goal lines (54.677503ms)
+✔ T17 (Fachplan D §5.5, §19): the board prompt and the generator's answer measured against fixed upper bounds; no further call (4.631925ms)
+✔ T01 (ENT-117, O1-B): the variable slot holds a valid contract v2 of the same answer; else its fallback hunt; else a board of four; one call; the switch chooses only a new board's profile (237.731029ms)
+✔ T03/T05 (O2-B, N2, §5.4): the contract v2 is the existing contract object; its anchors are established or reused before it, a site unknown until read, a thing only reserved; amounts fixed (T1 floor); level and type by the danger there (56.55909ms)
+✔ T06/T07/T08 (GPT-D-01, O7-A): REACH latches in event order only after acceptance and only at its place; the thing is bound only in its search area; marks read the goal; the turn-in pays the fixed amounts once per performance (327.947049ms)
+✔ GPT-D-01 and O7-A: arrival at the place and the turn-in at the hall in ONE reply; a second contract for the same performance pays its own wage, the Quest XP once; a halt stops the latch (104.314395ms)
+✔ §8.2/§8.4 (GPT-D-02, N12): a sale is no impossibility, a thing burnt is (UNFULFILLABLE, no payment); the adapters read the hunt and the clearance as the desk does; validation, log keys and the Prüfer guard the terms (89.952577ms)
+✔ The board profile switch only for new offers: a contract v2 published with it on is turned in and paid after it was switched off and a new count board was read (83.000844ms)
+✔ R1 M16: the story calls the boundary stone reached at the plots – no READY, no outcome in the memory, the narrator is told what is open (62.27558ms)
+✔ R1 M22: the arrival at the anchor makes it READY – told with the story's words, and without them as well (24.922785ms)
+✔ R1 protection: other progress of the story stays; an objective done where its goal holds stays done (22.471368ms)
+✔ R1: READY, open again, READY again – each READY told once, the story's word refused while open, the memory follows the goal (333.965701ms)
+✔ S14: the first answer, refused for its introductory hunt alone, is the board with the engine's own in one call (8.884217ms)
+✔ S14 protection: another refusal, or a board still short with the engine's hunt, keeps the bounded repair (23.868883ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1508.357965

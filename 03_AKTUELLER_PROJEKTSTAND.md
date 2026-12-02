@@ -1,17 +1,18 @@
 # Avereth Engine – aktueller Projektstand
 
-**02.12.2026 · Engine .283 auf `8e94fc35`, Erzählervertrag .282. IMM und OR282 einschließlich C01-Unterkunft technisch unabhängig geprüft. Kein offener Pflichtfix aus diesen Gegenreviews. User23 ist auf .283 archiviert, von GPT ausgewertet und von Claude gegengeprüft. Die beauftragten Korrekturen R1 (konsistentes READY) und S14 (Startbrett ohne vermeidbare Reparatur) sind auf dem Entwicklungsbranch in `63c3aaf9` umgesetzt; GPT hat S14 und den User23-Originalfall bestätigt; den P2-Rest im Erzählgedächtnis nach erneutem Offen hat Claude in `606540fb` korrigiert (GPTs Restprobe Exit 0); die begrenzte GPT-Bestätigung steht aus. Bis dahin kein Gesamt-GO für dieses Korrekturpaket.**
+**02.12.2026 · Engine .283 auf `606540fb`, Erzählervertrag .282. IMM und OR282 einschließlich C01-Unterkunft technisch unabhängig geprüft. User23-Korrekturen R1/S14 samt R1-Rest sind ebenfalls unabhängig bestätigt: technisches GO, kein weiterer Pflichtpatch. Ein P3-Anzeigehinweis im historischen `#quests`-Eintrag bleibt Beobachtung. Replay-Referenz-Rebase und neue Installationsreferenz noch offen; keine neue persönliche Spielfreigabe.**
 
 [Neuinstallation und alle wesentlichen Änderungen seit User22](recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md) · [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](02_DESIGN_KANON.md) · [Register](ideenregister/REGISTER.md)
 
 ## Verifizierte Referenzen
 
-Remote-Abgleich für diese Übergabe: main `1813feb68f287f6a519d580decffa838c47ae238`, Entwicklungsbranch `63c3aaf922f03638149156bcb95edd6a9f4bd0f6`. Der neue Dokumentationscommit ändert den Produktstand nicht.
+Remote-Abgleich für diese Übergabe: main `af1851067ad786263956e17bdd664857cba17146`, Entwicklungsbranch `606540fb841791beb6498a2f0c5109d1f349f640`. Der neue Dokumentationscommit ändert den Produktstand nicht.
 
 | Zweck | Belegter Stand |
 |---|---|
 | Einziger fortlaufender Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` · [`606540fb`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/606540fb841791beb6498a2f0c5109d1f349f640) (User23-Korrekturen R1/S14 und R1-Rest auf `8e94fc35`; Engine weiterhin `4.3.0-c.6.6.283`) |
-| Technisch geprüfter Gesamtstand / vorbereitete Installationsreferenz für User23 | `8e94fc35`; Engine `4.3.0-c.6.6.283`, Narratorrevision `4.3.0-c.6.6.282`. `63c3aaf9` hat im GPT-Gegenreview noch einen R1-Rest; keine neue Installationsreferenz |
+| Technisch gegengeprüfter aktueller Produktstand | `606540fb`; User23 R1/S14 einschließlich Restkorrektur technisch bestätigt. Engine .283, Narratorrevision .282. Keine persönliche Spieltestfreigabe daraus |
+| Bisherige Installationsanleitung für User23 | `8e94fc35`; eine neue gepinnte Anleitung nach Replay-Referenz-Rebase noch offen |
 | Vorheriger reiner IMM-Korrekturstand | `6699fb75`, Produkt `9c25d4ea`; vollständig im neuen Gesamtstand enthalten |
 | Mechanische Basis vor IMM/OR282 | `.282` mit GPT-282-R1/R2 · `920d1d7b` |
 | Vorheriger persönlicher Test | **User22 auf .277**, Produkt `cd5a9536`, Werkzeug-HEAD `27bd6846`; [Originale/Manifest](testrun_10b/user-20261130-195255-277/README.md), [GPT-Review](testrun_10b/user-20261130-195255-277/REVIEW.md), [Claude-Gegenreview](testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md) |
@@ -37,12 +38,12 @@ Die abschließende Core-Suite 3654/3654 und der Replaylauf für `8e94fc35` sind 
 
 ## Nächste Schritte
 
-1. **User23-Korrekturen teilabgenommen, R1-Rest korrigiert ([`606540fb`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/606540fb841791beb6498a2f0c5109d1f349f640), [Restkorrektur](testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md#r1-rest)), GPT-Bestätigung ausstehend:** [Bericht](testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md), Produkt [`63c3aaf9`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/63c3aaf922f03638149156bcb95edd6a9f4bd0f6).
-   - R1: READY eines Vertrags v2 aus `goalState` für Systemzeile (über das Siegel), Erzählgedächtnis und Erzählerkorrektur. Eine Story-Fertigmeldung zu offenen Bausteinen wird abgewiesen; READY erscheint auch ohne Story-Meldung und erneut nach OPEN AGAIN.
-   - S14: Die erste Startbrettantwort, die allein an der Einstiegsanforderung scheitert, nimmt die Engine-Einstiegsjagd ohne Reparaturaufruf, wenn das Brett dadurch gültig wird.
-   - Tests: `r283_user23` 6/6 (4 rot auf `8e94fc35`), test:core 3660/3660, test:replay OK.
+1. **User23-Korrekturen abgeschlossen:** [GPT-Restabnahme](testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md#gpt-restabnahme), Produkt [`606540fb`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/606540fb841791beb6498a2f0c5109d1f349f640).
+   - R1: formaler Zielstand für READY; gemeinsame Notizprojektion für Narrator und `#quests`, auch nach erneutem Offen. S14: gültige vorhandene Einstiegsjagd vor vermeidbarer Reparatur.
+   - GPT: eigene Restprobe unverändert Rot auf `63c3aaf9`, Grün auf `606540fb`; 25 gezielte Prüfungen grün, zuvor 38 zum ersten Korrekturstand. Technisches GO, kein weiterer Pflichtrest.
+   - P3-Beobachtung: `#quests` kann bei bereits korrekt abgeschlossener Bergung eine alte Fortschrittsnotiz als „open again“ zeigen; Abschluss und einmalige Auszahlung bleiben korrekt. Keine weitere Korrekturschleife dafür.
 
-   GPT führte 38 gezielte Prüfungen selbst grün aus und reproduzierte die vier roten Ausgangsfälle. [Gegenreview](testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md#gpt-gegenreview): Nach erneutem Offen fällt das Erzählgedächtnis auf eine ältere formale `RECOVER …: done`-Notiz zurück. S14 ist bestätigt; R1 braucht nur noch eine konsistente Projektion der gespeicherten Fortschrittsnotizen. Kein vollständiges technisches GO. Danach gezielte Restprüfung, erst anschließend Replay-`--rebase` und neue Installationsreferenz. Performance (sperrende Extraktion, Ziel unter 60 s bis zur nächsten Eingabe) bleibt gesonderter Forschungsauftrag.
+   Nächster Schritt: dokumentierten Replay-Referenz-Rebase abschließen und neue Installationsreferenz pinnen; keine neue Vollabnahme nur dafür. Performance (sperrende Extraktion, Ziel unter 60 s bis zur nächsten Eingabe) bleibt gesonderter Forschungsauftrag.
 2. **IMM im Spiel praktisch prüfen:** Dateien/Installer, erster Ton, Bild-/Klangeindruck, Titelwechsel, Stumm/Sperre, Dynamic Audio, Reload/Revision. Funktionierende Bilder/Musik sind in User23 persönlich berichtet, die offenen [A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) bleiben bis zu tatsächlichen Nutzerbelegen offen.
 3. **Beobachtung statt neuer Patchschleife:** natürliches Reise-/Spieltempo, lokale Bewegung vs. Reise, NPC-Kontinuität, Handel/Unterkunft und Partyabrechnung. §13/§17 trennt KI-Wachschleifen, erfundene Ausrüstung und fortsetzbare Prosaabweichungen von belegten Zustandsfehlern. Neue Wortlaute allein eröffnen keine weitere Korrekturrunde.
 4. **Technischer Dokumentationsrest:** Replay-Referenz-Rebase nach OR282 durch den Implementierer noch nicht veröffentlicht. Keine Spielstands-/Installationsvoraussetzung. Keine neue Vollabnahme nur dafür und keine kostenpflichtige Providerprobe ohne aktuellen Auftrag/Budget.

@@ -17,3 +17,6 @@ Originale: [Chat](originals/chat.jsonl), [Events](originals/events.json), [spont
 **GPT-Gegenreview der Implementierung abgeschlossen:** [Teilabnahme zu `63c3aaf9`](KORREKTUR_R1_S14.md#gpt-gegenreview). S14 und der User23-Originalfall bestätigt, 38 gezielte Tests grün. Ein belegter P2-Rest derselben R1-Ursache: nach erneutem Offen erscheint früherer formaler Fortschritt noch als aktuell `done` im Narratorgedächtnis. Kein Gesamt-GO und keine neue Installationsreferenz. [Eigene Belege](korrektur_gpt/README.md).
 
 **R1-Rest korrigiert:** [Restkorrektur](KORREKTUR_R1_S14.md#r1-rest), Produkt `606540fb`. Notizen eines Vertrags v2 folgen im Erzählgedächtnis und in `#quests` dem aktuellen Zielstand. GPTs Restprobe Exit 0. Begrenzte GPT-Bestätigung ausstehend.
+
+
+**GPT-Restabnahme abgeschlossen:** [Technisches GO für R1/S14 auf `606540fb`](KORREKTUR_R1_S14.md#gpt-restabnahme). Ursprüngliche eigene Restprobe unverändert Rot auf `63c3aaf9`, Grün auf `606540fb`; 25 gezielte Prüfungen grün. Kein weiterer Pflichtpatch. Missverständliche Fortschrittsnotiz im historischen `#quests`-Eintrag eines bereits korrekt abgeschlossenen Vertrags bleibt P3-Beobachtung. [Belege](restabnahme_gpt/README.md). Replay-Referenz-Rebase und neue Installationsreferenz noch offen; keine automatische persönliche Spieltestfreigabe.

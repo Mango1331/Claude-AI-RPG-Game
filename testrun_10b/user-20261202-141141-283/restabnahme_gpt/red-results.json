@@ -1,0 +1,102 @@
+{
+  "originalM16": {
+    "at": "realm.duskreach.the_plots_by_the_public_roadside_verge_outside_ashbridge",
+    "formal": false,
+    "readyLines": [],
+    "notes": [
+      "The reeve wants to know the stone at the roadside verge is still standing and legible — who it marks, whose ground runs where. A walk out the west road, less than half a day there and back; the clerk closes it out and pays at return.",
+      "The verge is public ground; shepherds graze out that way and will watch a stranger with a staff walk their fence line. If anyone asks, tell them straight what he is about — a Guild slip settles more arguments than a sword."
+    ],
+    "corrections": [
+      "\"Check the Verge Boundary Stone\" is NOT READY for turn-in yet: he has not arrived at public roadside verge outside Ashbridge since he took the contract. Do not tell it as done or ready; the contract and its goal stay as they are."
+    ]
+  },
+  "originalM22": {
+    "at": "loc.ashbridge.verge",
+    "formal": true,
+    "readyLines": [
+      "`QUEST READY FOR TURN-IN — Check the Verge Boundary Stone · its goal is met (the engine's check)`"
+    ],
+    "notes": [
+      "The reeve wants to know the stone at the roadside verge is still standing and legible — who it marks, whose ground runs where. A walk out the west road, less than half a day there and back; the clerk closes it out and pays at return.",
+      "The verge is public ground; shepherds graze out that way and will watch a stranger with a staff walk their fence line. If anyone asks, tell them straight what he is about — a Guild slip settles more arguments than a sword.",
+      "REACH public roadside verge outside Ashbridge: done",
+      "Outcome achieved: Alaric has arrived and stands at the boundary stone at the public roadside verge; the reeve can settle the grazing dispute.",
+      "The Ashbridge clerk refused the turn-in: the ledger shows no arrival mark at the verge. The slip remains valid;"
+    ],
+    "corrections": []
+  },
+  "originalBoard": {
+    "calls": 1,
+    "listings": [
+      "Cull the Quarry-Track Wolves",
+      "Clear the Mossback Warrens, Level 1",
+      "Cull one wolf at the plots by the public roadside verge outside Ashbridge",
+      "Check the Verge Boundary Stone"
+    ],
+    "failed": null
+  },
+  "fixture": {
+    "m11": true,
+    "m16": true,
+    "m22": true,
+    "boardAnswers": true
+  },
+  "recoverMet": {
+    "notes": [
+      "RECOVER brass survey seal: done",
+      "Outcome achieved: the survey seal is in his pocket"
+    ],
+    "progress": [
+      {
+        "objective": "RECOVER brass survey seal",
+        "status": "done",
+        "turn": 6
+      }
+    ],
+    "context": [
+      "- CONTRACT \"The Lost Survey Seal\" (ACTIVE): REACH the collapsed tally hut (reached); RECOVER brass survey seal (found, in his pack) — partial tier: the hut reached (reached) | payout 90 cp for the full goal, 45 cp for its partial tier only at his explicit choice or with the full goal impossible; paid only by the Guild at his turn-in | READY for turn-in",
+      "CONTRACT \"The Lost Survey Seal\" (ACTIVE, pursued in this scene): its client wants: brass survey seal is back with its owner. REACH the collapsed tally hut: reached; RECOVER brass survey seal (search area: the collapsed tally hut): found, in his pack. Partial tier \"the hut reached\": reached.",
+      "- Quest (active, Novice Guild contract): The Lost Survey Seal — reward: 90 cp (paid by the Guild when turned in at a front desk, never by its client or other locals) — Outcome achieved: the survey seal is in his pocket"
+    ],
+    "quests": [
+      "[SYSTEM // QUESTS]\nCull the wolf at Farm 1 (Novice) — listed\nCull the wolf at Farm 2 (Novice) — listed\nCull the wolf at Farm 3 (Novice) — listed\nSkeletons in the Upper Galleries (Novice) — listed\nThe Lost Survey Seal (Novice) — active — Outcome achieved: the survey seal is in his pocket"
+    ]
+  },
+  "recoverOpen": {
+    "formal": {
+      "ok": false,
+      "mode": "v2_open",
+      "reason": "brass survey seal is not in his hands",
+      "consume": []
+    },
+    "validationErrors": [],
+    "reloadedStateIdentical": true,
+    "notes": [
+      "RECOVER brass survey seal: done",
+      "Outcome achieved: the survey seal is in his pocket"
+    ],
+    "progress": [
+      {
+        "objective": "RECOVER brass survey seal",
+        "status": "done",
+        "turn": 6
+      }
+    ],
+    "context": [
+      "- CONTRACT \"The Lost Survey Seal\" (ACTIVE): REACH the collapsed tally hut (reached); RECOVER brass survey seal (found, lying at the collapsed tally hut) — partial tier: the hut reached (reached) | payout 90 cp for the full goal, 45 cp for its partial tier only at his explicit choice or with the full goal impossible; paid only by the Guild at his turn-in",
+      "CONTRACT \"The Lost Survey Seal\" (ACTIVE, pursued in this scene): its client wants: brass survey seal is back with its owner. REACH the collapsed tally hut: reached; RECOVER brass survey seal (search area: the collapsed tally hut): found, lying at the collapsed tally hut. Partial tier \"the hut reached\": reached.",
+      "- Quest (active, Novice Guild contract): The Lost Survey Seal — reward: 90 cp (paid by the Guild when turned in at a front desk, never by its client or other locals) — RECOVER brass survey seal: done"
+    ],
+    "staleDoneInContext": true,
+    "staleOutcomeInContext": false,
+    "quests": [
+      "[SYSTEM // QUESTS]\nCull the wolf at Farm 1 (Novice) — listed\nCull the wolf at Farm 2 (Novice) — listed\nCull the wolf at Farm 3 (Novice) — listed\nSkeletons in the Upper Galleries (Novice) — listed\nThe Lost Survey Seal (Novice) — active — Outcome achieved: the survey seal is in his pocket"
+    ],
+    "legacyContext": [
+      "- CONTRACT \"The Lost Survey Seal\" (ACTIVE): REACH the collapsed tally hut (reached); RECOVER brass survey seal (found, lying at the collapsed tally hut) — partial tier: the hut reached (reached) | payout 90 cp for the full goal, 45 cp for its partial tier only at his explicit choice or with the full goal impossible; paid only by the Guild at his turn-in",
+      "CONTRACT \"The Lost Survey Seal\" (ACTIVE, pursued in this scene): its client wants: brass survey seal is back with its owner. REACH the collapsed tally hut: reached; RECOVER brass survey seal (search area: the collapsed tally hut): found, lying at the collapsed tally hut. Partial tier \"the hut reached\": reached.",
+      "- Quest (active, Novice Guild contract): The Lost Survey Seal — reward: 90 cp (paid by the Guild when turned in at a front desk, never by its client or other locals) — RECOVER brass survey seal: done"
+    ]
+  }
+}

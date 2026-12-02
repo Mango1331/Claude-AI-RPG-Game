@@ -1,6 +1,6 @@
 # Avereth Engine – aktueller Projektstand
 
-**02.12.2026 · Engine .283 auf `8e94fc35`, Erzählervertrag .282. IMM und OR282 einschließlich C01-Unterkunft technisch unabhängig geprüft. Kein offener Pflichtfix aus diesen Gegenreviews. User23 ist inzwischen auf .283 archiviert und von GPT ausgewertet: ein bestätigter READY-Anzeigefehler, Gegenreview/Patchentscheidung noch offen.**
+**02.12.2026 · Engine .283 auf `8e94fc35`, Erzählervertrag .282. IMM und OR282 einschließlich C01-Unterkunft technisch unabhängig geprüft. Kein offener Pflichtfix aus diesen Gegenreviews. User23 ist inzwischen auf .283 archiviert, von GPT ausgewertet und von Claude gegengeprüft: ein bestätigter READY-Fehler (Anzeige und Erzählgedächtnis), Patchentscheidung offen.**
 
 [Neuinstallation und alle wesentlichen Änderungen seit User22](recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md) · [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](02_DESIGN_KANON.md) · [Register](ideenregister/REGISTER.md)
 
@@ -37,7 +37,12 @@ Die abschließende Core-Suite 3654/3654 und der Replaylauf für `8e94fc35` sind 
 
 ## Nächste Schritte
 
-1. **User23-Gegenreview:** [GPT-Review](testrun_10b/user-20261202-141141-283/REVIEW.md), [Feedback/Ideen](testrun_10b/user-20261202-141141-283/USER_FEEDBACK_REVIEW.md) und [Performance](testrun_10b/user-20261202-141141-283/PERFORMANCE.md) anhand der Originale unabhängig durch Claude/Codex gegenprüfen. R1: Systemzeile READY trotz nicht erfülltem D1a-Anker; kein zusätzlicher Untersuchungszwang. Danach gemeinsame gezielte Patchentscheidung. Keine neue Implementierung oder bezahlte Performanceforschung durch den Upload.
+1. **User23-Patchentscheidung:** [GPT-Review](testrun_10b/user-20261202-141141-283/REVIEW.md) und [Claude-Gegenreview](testrun_10b/user-20261202-141141-283/CODEX_GEGENREVIEW.md) liegen vor.
+   - R1 (P2) ist bestätigt und erweitert: READY nur aus der formalen Prüfung, für Systemzeile, Erzählgedächtnis und Erzählerkorrektur, mit formaler READY-Meldung.
+   - Zur Nutzerentscheidung: Das Startbrett nimmt die Einstiegsjagd der Engine ohne zweite Generatoranfrage, wenn sie den einzigen Ablehnungsgrund heilt (−54 s im Ausreißer). Optional ein Auftragskennzeichen im Reise-HUD.
+   - Performance gemessen als tatsächliche Wartezeit: sichtbare Antwort im Mittel 33,9 s, 1/19 über 60 s.
+
+   Keine Implementierung ohne Auftrag.
 2. **IMM im Spiel praktisch prüfen:** Dateien/Installer, erster Ton, Bild-/Klangeindruck, Titelwechsel, Stumm/Sperre, Dynamic Audio, Reload/Revision. Funktionierende Bilder/Musik sind in User23 persönlich berichtet, die offenen [A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) bleiben bis zu tatsächlichen Nutzerbelegen offen.
 3. **Beobachtung statt neuer Patchschleife:** natürliches Reise-/Spieltempo, lokale Bewegung vs. Reise, NPC-Kontinuität, Handel/Unterkunft und Partyabrechnung. §13/§17 trennt KI-Wachschleifen, erfundene Ausrüstung und fortsetzbare Prosaabweichungen von belegten Zustandsfehlern. Neue Wortlaute allein eröffnen keine weitere Korrekturrunde.
 4. **Technischer Dokumentationsrest:** Replay-Referenz-Rebase nach OR282 durch den Implementierer noch nicht veröffentlicht. Keine Spielstands-/Installationsvoraussetzung. Keine neue Vollabnahme nur dafür und keine kostenpflichtige Providerprobe ohne aktuellen Auftrag/Budget.

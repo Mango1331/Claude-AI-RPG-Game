@@ -8853,10 +8853,14 @@
     [
      "User23: unabhängiger Runreview, R1",
      "testrun_10b/user-20261202-141141-283/REVIEW.md"
+    ],
+    [
+     "User23: Claude-Gegenreview",
+     "testrun_10b/user-20261202-141141-283/CODEX_GEGENREVIEW.md"
     ]
    ],
    "quellen_d": "Q6, K07, 141#29–43, C261 §9",
-   "beobachtung": "Nur Jagd und Clear aktiv; ruhende Profile gesondert. Prototyp 38/38 aus separatem Ledger; natürlicher Generator-/Narrator-/Extractorpfad nicht bewiesen. .281: Echte Generatorantwort ohne Provider nicht gemessen (T17 nur Prompt und Antwortschätzung); Entscheidungsbedarf XP-Aufteilung bei überlappenden Mehrzielverträgen (GPT-D-04), Etagenbindung von Ankerorten, Status gebundener Anker als Thekenwissen. User23 .283: R1 bestätigt – quest.ready-Erinnerung an Gartenparzellen erzeugt eine falsche Systemzeile READY, während D1a-REACH am anderen Ankerort offen bleibt. Aufträge-Tab und Abgabesperre lesen den korrekten Stand; am richtigen Ort M22 schon vor zusätzlichem Anschauen erfüllt. Empfehlung: bestehende formale Erfüllungsinformation konsistent anzeigen, keine neue Untersuchungspflicht. Unabhängiger Gegenreview/Patchentscheidung offen."
+   "beobachtung": "Nur Jagd und Clear aktiv; ruhende Profile gesondert. Prototyp 38/38 aus separatem Ledger; natürlicher Generator-/Narrator-/Extractorpfad nicht bewiesen. .281: Echte Generatorantwort ohne Provider nicht gemessen (T17 nur Prompt und Antwortschätzung); Entscheidungsbedarf XP-Aufteilung bei überlappenden Mehrzielverträgen (GPT-D-04), Etagenbindung von Ankerorten, Status gebundener Anker als Thekenwissen. User23 .283: R1 bestätigt – quest.ready-Erinnerung an Gartenparzellen erzeugt eine falsche Systemzeile READY, während D1a-REACH am anderen Ankerort offen bleibt. Aufträge-Tab und Abgabesperre lesen den korrekten Stand; am richtigen Ort M22 schon vor zusätzlichem Anschauen erfüllt. Empfehlung: bestehende formale Erfüllungsinformation konsistent anzeigen, keine neue Untersuchungspflicht. Unabhängiger Gegenreview/Patchentscheidung offen; User23 Claude-Gegenreview: R1 bestätigt und erweitert – die Story-Fertigmeldung erreicht auch das Erzählgedächtnis („Outcome achieved“, „REACH …: done“ neben „not yet reached“), keine Erzählerkorrektur bei offenem v2-Baustein, formale Erfüllung erzeugt selbst keine READY-Zeile"
   },
   {
    "id": "QUEST-02",
@@ -9231,10 +9235,14 @@
     [
      "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
      "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
+    ],
+    [
+     "User23: Claude-Gegenreview",
+     "testrun_10b/user-20261202-141141-283/CODEX_GEGENREVIEW.md"
     ]
    ],
    "quellen_d": "K08, U07 Z25–29",
-   "beobachtung": "D1a: Tagesablauf unverändert; stabile Auswahl auch bei fremder Räumung. Vorbereitete Angebote/Orte von tatsächlicher Anzeige und Wissen trennen. .281: Die frühere Sandbox-Frage nach einem Pflicht-Einstiegsauftrag ist durch S14-B für das Startbrett entschieden; eine freiere Boardzusammensetzung ist nicht freigegeben. S14-B keine dauerhafte L1-Pflicht oder PC-Skalierung; keine weitere Boardfreigabe. Nicht allein Boardablehnung oder vorhandenen Reparaturpfad als Beweis der Garantie ansehen."
+   "beobachtung": "D1a: Tagesablauf unverändert; stabile Auswahl auch bei fremder Räumung. Vorbereitete Angebote/Orte von tatsächlicher Anzeige und Wissen trennen. .281: Die frühere Sandbox-Frage nach einem Pflicht-Einstiegsauftrag ist durch S14-B für das Startbrett entschieden; eine freiere Boardzusammensetzung ist nicht freigegeben. S14-B keine dauerhafte L1-Pflicht oder PC-Skalierung; keine weitere Boardfreigabe. Nicht allein Boardablehnung oder vorhandenen Reparaturpfad als Beweis der Garantie ansehen; User23 Claude-Gegenreview: erste Brettantwort war mit der Einstiegsjagd der Engine bereits gültig; die Reparatur vor dem Engine-Ersatz kostete eine zweite Generatoranfrage (54 s) – Nutzerentscheidung, ob der Engine-Ersatz bei alleinigem Einstiegsgrund sofort greift (ENT-377)"
   },
   {
    "id": "QUEST-06",
@@ -9453,9 +9461,13 @@
     [
      "User23: unabhängiger Runreview, R1",
      "testrun_10b/user-20261202-141141-283/REVIEW.md"
+    ],
+    [
+     "User23: Claude-Gegenreview",
+     "testrun_10b/user-20261202-141141-283/CODEX_GEGENREVIEW.md"
     ]
    ],
-   "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg). Fachplan F F0: quest.created überschreibt vorhandene ID im Reducer; Anlage vor Buchung absichern, tatsächliche widersprüchliche Doppelanlage abweisen; legitime Wiederverwendung und Idempotenz schützen. Kein Statuswechsel. Dungeon B4/B6/R1/R2: stabile gewöhnliche Clear-Aufträge, dauerhafter Credit statt gekürztem clears-Log, konsistentes READY, Veröffentlichung/Wissen und Statusübergänge in D1a; B6 bei Umsetzung unmittelbar mit Gutschrift-Schutz. Kein Statuswechsel durch Dokumentation. U1/U2: echte Lohnübergabe und bereits mechanisch gebuchte Gilden-/Handelszahlung trennen. Keine zweite Auszahlung. .281 (Etappen 1, 3 und 12): Räumungsaufträge über Resets aktiv, Gutschrift aus Events (ENT-344/350); ein Weg mit Grund für verschwindende Angebote (listingsGone); doppelte Vertragsanlage diagnostiziert statt still überschrieben (F0); Brettwissen erst mit Lesen (R1), Statusübergänge im Reducer (R2), Auftragsobjekte überstehen den Reset (R5), Laufzeitleser und stabiler Vertragsschlüssel (V3). GPT-Gegenreview 1 E1-01 (destruktive Wiederanlage im Reducer) offen. S14-B (ENT-377) gilt für das Startbrett; vorhandene Brettvalidierung und Ersatzjagd schützen. GPT-282-04/ENT-384: tatsächlicher gültiger Ersatz für erstes Brett; kein Umgehen von Habitat-/Konflikt-/Wissensregeln. User23 .283: R1 bestätigt – quest.ready-Erinnerung an Gartenparzellen erzeugt eine falsche Systemzeile READY, während D1a-REACH am anderen Ankerort offen bleibt. Aufträge-Tab und Abgabesperre lesen den korrekten Stand; am richtigen Ort M22 schon vor zusätzlichem Anschauen erfüllt. Empfehlung: bestehende formale Erfüllungsinformation konsistent anzeigen, keine neue Untersuchungspflicht. Unabhängiger Gegenreview/Patchentscheidung offen."
+   "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg). Fachplan F F0: quest.created überschreibt vorhandene ID im Reducer; Anlage vor Buchung absichern, tatsächliche widersprüchliche Doppelanlage abweisen; legitime Wiederverwendung und Idempotenz schützen. Kein Statuswechsel. Dungeon B4/B6/R1/R2: stabile gewöhnliche Clear-Aufträge, dauerhafter Credit statt gekürztem clears-Log, konsistentes READY, Veröffentlichung/Wissen und Statusübergänge in D1a; B6 bei Umsetzung unmittelbar mit Gutschrift-Schutz. Kein Statuswechsel durch Dokumentation. U1/U2: echte Lohnübergabe und bereits mechanisch gebuchte Gilden-/Handelszahlung trennen. Keine zweite Auszahlung. .281 (Etappen 1, 3 und 12): Räumungsaufträge über Resets aktiv, Gutschrift aus Events (ENT-344/350); ein Weg mit Grund für verschwindende Angebote (listingsGone); doppelte Vertragsanlage diagnostiziert statt still überschrieben (F0); Brettwissen erst mit Lesen (R1), Statusübergänge im Reducer (R2), Auftragsobjekte überstehen den Reset (R5), Laufzeitleser und stabiler Vertragsschlüssel (V3). GPT-Gegenreview 1 E1-01 (destruktive Wiederanlage im Reducer) offen. S14-B (ENT-377) gilt für das Startbrett; vorhandene Brettvalidierung und Ersatzjagd schützen. GPT-282-04/ENT-384: tatsächlicher gültiger Ersatz für erstes Brett; kein Umgehen von Habitat-/Konflikt-/Wissensregeln. User23 .283: R1 bestätigt – quest.ready-Erinnerung an Gartenparzellen erzeugt eine falsche Systemzeile READY, während D1a-REACH am anderen Ankerort offen bleibt. Aufträge-Tab und Abgabesperre lesen den korrekten Stand; am richtigen Ort M22 schon vor zusätzlichem Anschauen erfüllt. Empfehlung: bestehende formale Erfüllungsinformation konsistent anzeigen, keine neue Untersuchungspflicht. Unabhängiger Gegenreview/Patchentscheidung offen; User23 Claude-Gegenreview: READY-Systemzeile und Erzählgedächtnis aus der formalen Prüfung (wie Siegel und Aufträge-Tab) empfohlen; kein Untersuchungszwang"
   },
   {
    "id": "QUEST-09",
@@ -12274,10 +12286,14 @@
     [
      "User23: neue natürliche Zeit-/Requestbasis",
      "testrun_10b/user-20261202-141141-283/PERFORMANCE.md"
+    ],
+    [
+     "User23: Claude-Gegenreview",
+     "testrun_10b/user-20261202-141141-283/CODEX_GEGENREVIEW.md"
     ]
    ],
    "quellen_d": "T1, K19, 141#102–117, U05/U07",
-   "beobachtung": "Forschung F: echte Modelllatenz und geschätzte Offline-Hostkosten getrennt; reale Speicheranzahl und sichere Folgeeingabe noch messen. Fachplan F: fünf statt drei Speicherungen je Zug im Code, ca. 56 s bei 5.000 Nachrichten hochgerechnet, keine Hostmessung. User22 durchschnittlich P 13.442/N 11.394/X 15.148 Eingabetokens. 32K als konservative Tarifannahme; Gesamtkontext pro Rolle und Reserven messen. User23: 19 narrative Antworten mit Komponentensumme Mittel 57,73 s, Median 49,09 s, Maximum 197,27 s, 7/19 über 60 s. Maximalzug: zweimal Brett 112,78 s plus Narrator 72,57 s; Extraktorspitze 77,50 s. 48 physische Requests; Engine_ms berichtet 2–25 ms. Eigene Offlineauswertung, keine Browser-TTFT- oder Providerursachenmessung."
+   "beobachtung": "Forschung F: echte Modelllatenz und geschätzte Offline-Hostkosten getrennt; reale Speicheranzahl und sichere Folgeeingabe noch messen. Fachplan F: fünf statt drei Speicherungen je Zug im Code, ca. 56 s bei 5.000 Nachrichten hochgerechnet, keine Hostmessung. User22 durchschnittlich P 13.442/N 11.394/X 15.148 Eingabetokens. 32K als konservative Tarifannahme; Gesamtkontext pro Rolle und Reserven messen. User23: 19 narrative Antworten mit Komponentensumme Mittel 57,73 s, Median 49,09 s, Maximum 197,27 s, 7/19 über 60 s. Maximalzug: zweimal Brett 112,78 s plus Narrator 72,57 s; Extraktorspitze 77,50 s. 48 physische Requests; Engine_ms berichtet 2–25 ms. Eigene Offlineauswertung, keine Browser-TTFT- oder Providerursachenmessung; User23 Claude-Gegenreview: tatsächliche Wartezeit bis zur sichtbaren Antwort Mittel 33,9 s, Median 23,5 s, 1/19 über 60 s; Extraktion im Hintergrund, 0 Wartezeiten an der Barriere; Ausreißer M12 erstes Brett, davon 54 s vermeidbare Brettreparatur"
   },
   {
    "id": "TECH-02",

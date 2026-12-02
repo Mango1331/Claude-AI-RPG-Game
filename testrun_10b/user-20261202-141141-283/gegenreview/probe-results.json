@@ -1,0 +1,252 @@
+{
+  "r1": {
+    "at": "realm.duskreach.the_plots_by_the_public_roadside_verge_outside_ashbridge",
+    "anchor": [
+      "loc.ashbridge.verge"
+    ],
+    "readyEvent": [
+      "Alaric has arrived and stands at the boundary stone at the public roadside verge; the reeve can settle the grazing dispute."
+    ],
+    "formal": {
+      "ok": false,
+      "mode": "v2_open",
+      "reason": "he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+      "consume": []
+    },
+    "readyText": "NOT READY FOR TURN-IN: he has not arrived at public roadside verge outside Ashbridge since he took the contract",
+    "notes": [
+      "The reeve wants to know the stone at the roadside verge is still standing and legible — who it marks, whose ground runs where. A walk out the west road, less than half a day there and back; the clerk closes it out and pays at return.",
+      "The verge is public ground; shepherds graze out that way and will watch a stranger with a staff walk their fence line. If anyone asks, tell them straight what he is about — a Guild slip settles more arguments than a sword.",
+      "REACH public roadside verge outside Ashbridge: done",
+      "Outcome achieved: Alaric has arrived and stands at the boundary stone at the public roadside verge; the reeve can settle the grazing dispute."
+    ],
+    "corrections": [],
+    "panelReadyLine": [
+      "`QUEST READY FOR TURN-IN — Check the Verge Boundary Stone · Alaric has arrived and stands at the boundary stone at the public roadside verge; the reeve can settle the grazing dispute.`"
+    ],
+    "archivedPanel": [
+      "`QUEST READY FOR TURN-IN — Check the Verge Boundary Stone · Alaric has arrived and stands at the boundary stone at the public roadside verge; the reeve can settle the grazing dispute.`"
+    ]
+  },
+  "travel": [
+    {
+      "to": "loc.ashbridge.verge",
+      "label": "public roadside verge outside Ashbridge",
+      "group": "here"
+    },
+    {
+      "to": "loc.ashbridge",
+      "label": "Ashbridge",
+      "group": "here"
+    },
+    {
+      "to": "loc.mossback_warrens",
+      "label": "Zum Tor: Mossback Warrens",
+      "group": "far"
+    },
+    {
+      "to": "realm.duskreach.the_old_quarry_track_east_of_ashbridge",
+      "label": "the old quarry track east of Ashbridge",
+      "group": "far"
+    },
+    {
+      "to": "realm.duskreach.the_plots_by_the_public_roadside_verge_outside_ashbridge",
+      "label": "the plots by the public roadside verge outside Ashbridge",
+      "group": "far"
+    }
+  ],
+  "questTab": {
+    "target": "loc.ashbridge.verge",
+    "goals": [
+      {
+        "text": "Aufsuchen: public roadside verge outside Ashbridge",
+        "done": false,
+        "impossible": false
+      }
+    ]
+  },
+  "m15": {
+    "id": "7a22c163-b53e-4b7d-93f7-09d8209d16df",
+    "kind": "go",
+    "move": "go",
+    "to": "realm.duskreach.the_plots_by_the_public_roadside_verge_outside_ashbridge",
+    "label": "the plots by the public roadside verge outside Ashbridge"
+  },
+  "m21": {
+    "id": "78764390-85ea-422d-b42a-f2a7691c99bf",
+    "kind": "go",
+    "move": "go",
+    "to": "loc.ashbridge.verge",
+    "label": "public roadside verge outside Ashbridge"
+  },
+  "board": {
+    "need": {
+      "missing": 5,
+      "minimum": 4
+    },
+    "firstPlain": 3,
+    "refused": [
+      "One Boar at the Verge: introductory habitat needs a weak ordinary level-1 individual (max HP 35, ATK 10)"
+    ],
+    "firstWithEngineIntro": [
+      "Cull the Quarry-Track Wolves (L3)",
+      "Clear the Mossback Warrens, Level 1 (L2)",
+      "Cull one wolf at the plots by the public roadside verge outside Ashbridge (L1)",
+      "Check the Verge Boundary Stone (L1)"
+    ],
+    "engineNote": [
+      "the engine's introductory hunt of the start board: \"Cull one wolf at the plots by the public roadside verge outside Ashbridge\" (S14)"
+    ],
+    "productCalls": 2,
+    "productListings": [
+      "Cull the Quarry-Track Wolves",
+      "One Serpent at the Verge",
+      "Clear the Mossback Warrens, Level 1",
+      "Check the Verge Boundary Stone"
+    ],
+    "secondCallSeconds": null
+  },
+  "timing": {
+    "rows": [
+      {
+        "m": 6,
+        "visible_s": 29.579,
+        "extraction_s": 14.689,
+        "next_send_after_s": 155.767,
+        "next_waited_ms": null
+      },
+      {
+        "m": 8,
+        "visible_s": 31.565,
+        "extraction_s": 51.904,
+        "next_send_after_s": 60.771,
+        "next_waited_ms": null
+      },
+      {
+        "m": 10,
+        "visible_s": 45.298,
+        "extraction_s": 17.23,
+        "next_send_after_s": 62.023,
+        "next_waited_ms": null
+      },
+      {
+        "m": 12,
+        "visible_s": 189.223,
+        "extraction_s": 8.251,
+        "next_send_after_s": 126.349,
+        "next_waited_ms": null
+      },
+      {
+        "m": 14,
+        "visible_s": 21.102,
+        "extraction_s": 17.71,
+        "next_send_after_s": 68.882,
+        "next_waited_ms": null
+      },
+      {
+        "m": 16,
+        "visible_s": 27.318,
+        "extraction_s": 54.021,
+        "next_send_after_s": 234.85,
+        "next_waited_ms": null
+      },
+      {
+        "m": 18,
+        "visible_s": 23.501,
+        "extraction_s": 40.415,
+        "next_send_after_s": 1112.164,
+        "next_waited_ms": null
+      },
+      {
+        "m": 20,
+        "visible_s": 33.559,
+        "extraction_s": 9.183,
+        "next_send_after_s": 27.397,
+        "next_waited_ms": null
+      },
+      {
+        "m": 22,
+        "visible_s": 26.82,
+        "extraction_s": 22.58,
+        "next_send_after_s": 128.157,
+        "next_waited_ms": null
+      },
+      {
+        "m": 24,
+        "visible_s": 22.197,
+        "extraction_s": 27.541,
+        "next_send_after_s": 40.677,
+        "next_waited_ms": null
+      },
+      {
+        "m": 26,
+        "visible_s": 15.847,
+        "extraction_s": 26.977,
+        "next_send_after_s": 33.495,
+        "next_waited_ms": null
+      },
+      {
+        "m": 28,
+        "visible_s": 14.975,
+        "extraction_s": 6.506,
+        "next_send_after_s": 307.645,
+        "next_waited_ms": null
+      },
+      {
+        "m": 30,
+        "visible_s": 21.853,
+        "extraction_s": 5.25,
+        "next_send_after_s": 15.224,
+        "next_waited_ms": null
+      },
+      {
+        "m": 32,
+        "visible_s": 20.005,
+        "extraction_s": 77.498,
+        "next_send_after_s": 86.602,
+        "next_waited_ms": null
+      },
+      {
+        "m": 36,
+        "visible_s": 27.362,
+        "extraction_s": 23.526,
+        "next_send_after_s": 63.534,
+        "next_waited_ms": null
+      },
+      {
+        "m": 38,
+        "visible_s": 34.54,
+        "extraction_s": 27.71,
+        "next_send_after_s": 861.008,
+        "next_waited_ms": null
+      },
+      {
+        "m": 40,
+        "visible_s": 18.52,
+        "extraction_s": 6.311,
+        "next_send_after_s": 238.445,
+        "next_waited_ms": null
+      },
+      {
+        "m": 42,
+        "visible_s": 23.177,
+        "extraction_s": 20.504,
+        "next_send_after_s": 640.652,
+        "next_waited_ms": null
+      },
+      {
+        "m": 44,
+        "visible_s": 17.978,
+        "extraction_s": 0,
+        "next_send_after_s": null,
+        "next_waited_ms": null
+      }
+    ],
+    "visible_mean": 33.91678947368422,
+    "visible_median": 23.501,
+    "visible_max": 189.223,
+    "visible_over60": 1,
+    "extraction_finished_before_next_send": true,
+    "waits": 0
+  }
+}

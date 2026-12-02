@@ -38,6 +38,8 @@ import { placeKey } from './src/ui/model/background.js';
 import { createSceneHistory, atmosphereSituation } from './src/ui/model/atmosphere.js';
 import { installAtmosphere, assetFiles } from './src/ui/view/audio_engine.js';
 import { mediaReport, mediaReportText } from './src/ui/model/media_check.js';
+import { mountAtmosphereBar } from './src/ui/view/atmosphere_bar.js';
+import { statusModel } from './src/ui/model/status.js';
 
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
@@ -941,7 +943,7 @@ function mountAtmosphereSettings() {
     const on = document.getElementById('avereth_atmo_on'), bar = document.getElementById('avereth_atmo_bar');
     const p = atmosphere.prefs();
     if (on) { on.checked = p.on; on.addEventListener('change', () => { atmosphere.setOn(on.checked); scheduleBackground(false); }); }
-    if (bar) { bar.checked = p.bar; bar.addEventListener('change', () => atmosphere.setPref('bar', bar.checked)); }
+    if (bar) { bar.checked = p.bar; bar.addEventListener('change', () => { atmosphere.setPref('bar', bar.checked); atmosphereBar.render(); }); }
     document.getElementById('avereth_media_check')?.addEventListener('click', () => checkMediaFiles());
     document.getElementById('avereth_atmo_reset')?.addEventListener('click', () => { atmosphere.resetChoices(); scheduleBackground(false); });
     showDynamicAudio();
@@ -1032,8 +1034,11 @@ async function refreshAudioFiles() {
     audioFiles = await assetFiles(c.getRequestHeaders({ omitContentType: true }));
     return audioFiles;
 }
-const atmosphere = installAtmosphere({ dynamicAudio: () => { try { return dynamicAudio().active; } catch { return false; } }, onChange: (st) => atmosphereView?.(st) });
-let atmosphereView = null, lastSituation = null;
+const atmosphere = installAtmosphere({ dynamicAudio: () => { try { return dynamicAudio().active; } catch { return false; } }, onChange: (st) => { atmosphereView?.(st); const on = document.getElementById('avereth_atmo_on'); if (on) on.checked = st.on; } });
+let atmosphereView = null, lastSituation = null, lastClock = '', barVisible = false;
+// Fachplan IMM §8 (O3-A): the bar under the status bar draws the player's state (its element is made by the hub)
+const atmosphereBar = mountAtmosphereBar({ player: atmosphere, clock: () => lastClock, visible: () => barVisible });
+atmosphereView = () => atmosphereBar.render();
 /** §5.9/§6.8: the latest answer is still being told or read (streaming, world reading): the scene stays as it was. */
 function settlingReply(c) {
     const r = rec(latestReply(c));
@@ -1060,7 +1065,11 @@ function runBackground(chatChanged) {
     try {
         if (head && !keep && !head.failures?.length) lastSituation = atmosphereSituation(head.state, content, { chat: c.chat });
         if (!head) lastSituation = null;
+        const sm = head?.state?.meta?.started ? statusModel(head.state, content) : null;
+        lastClock = sm ? `${sm.clock} · ${sm.dayPart}` : '';
+        barVisible = !!on;
         atmosphere.update({ situation: lastSituation, files: audioFiles, campaign: campaignSeed(c.chat), chatKey: hostChatKey(c), enabled: !!on });
+        atmosphereBar.render();
     } catch (err) { console.warn('[Avereth] atmosphere', err); }
 }
 

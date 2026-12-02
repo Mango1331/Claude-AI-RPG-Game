@@ -255,7 +255,10 @@ export function installHub(box, { state, content, generating, panes, counts, act
     const tabs = document.createElement('div'); tabs.id = 'avereth-tabs'; tabs.className = 'av-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Aktionsbereich');
     const reason = document.createElement('div'); reason.className = 'av-tabs-why av-dim'; reason.setAttribute('role', 'status');
     const host = document.createElement('div'); host.id = 'avereth-panes'; host.className = 'av-panes';
-    box.prepend(bar, tabs, reason, host);
+    // Fachplan IMM §8.1 (O3-A): the atmosphere bar's own element right under the status bar (never inside it: the status
+    // bar is rewritten on every refresh); atmosphere_bar.js draws into it, hidden while there is nothing to show
+    const atmo = document.createElement('div'); atmo.id = 'avereth-atmosphere'; atmo.className = 'av-atmo-host'; atmo.hidden = true;
+    box.prepend(bar, atmo, tabs, reason, host);
     const made = {};
     for (const t of TABS) {
         let pane = panes[t.key] || document.getElementById(t.pane);

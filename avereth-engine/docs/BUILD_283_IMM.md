@@ -134,3 +134,21 @@ Jede Etappe wird einzeln committet und gepusht. Dieses Protokoll wächst mit den
 **Lage während des Lesens (§5.9, §6.8):** Solange die letzte Antwort erzählt oder ausgelesen wird (`extraction` `incomplete`/`pending`), bleiben Bild und Audio bei der bisherigen Lage; ein Chatwechsel oder Neuladen zeigt sofort den Stand.
 
 **Prüfungen:** `npm run test:quick -- e11_atmosphere e5_background tests/ui/projection` → 62/62 grün; T7 (11 Tests) mit Attrappen für `Audio`, `AudioContext`, Zeitgeber, Dokument und Speicher, darunter schnelle Chat-/Auswahl-/Aus-/Stumm-/Sperrwechsel mit kontrolliert verzögerten `play()`-Ergebnissen. Gefunden und behoben während T7: die Ausblendung beim Stoppen prüfte die Kanalgeneration statt der Elementbesitzer, und ein Neustart nach dem Chatwechsel übernahm das auslaufende Element in eine 2,5-s-Überblendung statt der vorgesehenen 1 s.
+
+## M5 – Audioleiste, Einstellungen und Bedienung
+
+| Datei | Inhalt |
+|---|---|
+| `src/ui/view/atmosphere_bar.js` (neu) | `barModel`/`barHtml` (rein) und `mountAtmosphereBar` (ein delegierter Handler je Element, Fokus bleibt beim Neuzeichnen, kein Neuzeichnen unter einem gezogenen Regler) |
+| `src/ui/view/hub.js` | eigenes Element `#avereth-atmosphere` direkt nach `#avereth-statusbar` (nicht darin: die Statusleiste wird bei jeder Auffrischung neu geschrieben); verschwindet mit der Box |
+| `src/ui/view/audio_engine.js` | `autoChannel` (Automatik je Kanal, Kontextmenü der Sperre); Zustand nennt die verfügbaren Titel je Kanal |
+| `style.css` | `.av-atmo*` mit den vorhandenen Tokens; Container-Abfragen der Box bei 620 px (eingeklappt: Symbol, gekürzter Titel, Stumm) und 460 px (nur ♫/≋ als Stummschalter und ▾; ausgeklappt ohne Untertitel) |
+| `index.js` | Leiste eingebunden; Uhrzeitzeile aus `statusModel` wie die Statusleiste; Leiste nur bei aktiver V4-Kampagne und eingeschalteter Engine |
+
+**Bedienung (§8.3):** Titel → Titelliste nach Kategorie, Auswahl spielt und sperrt; ⏭ → nächster Titel derselben Kategorie als Handwahl bis zum Kategoriewechsel (bei einem Titel oder Sperre deaktiviert, mit Grund); 🔒/🔓 → Sperre des laufenden Titels (Rechtsklick: Automatik dieses Kanals); 🔈/🔇 → Stumm (pausiert, setzt dort fort); Regler 0–100 % (Wert² als Pegel, lokal gespeichert); ↺ Automatik; ⏻ Atmosphäre aus (danach nur „♫ Atmosphäre aus – einschalten“); ▾/▴ ein-/ausklappen (lokal gespeichert). Zustandsanzeigen (§8.4): „▶ Atmosphäre starten“, „keine Datei gefunden – Einstellungen › Mediendateien prüfen“, „– Stille –“, „Dynamic Audio ist aktiv – Avereth-Atmosphäre pausiert“, Schloss bzw. Punkt hinter dem Titel.
+
+**Abgrenzung §8.1:** Ist die Atmosphäre in den Einstellungen aus oder „Audioleiste anzeigen“ abgewählt, gibt es keine Leiste (HUD unverändert). Nur nach „⏻ Atmosphäre aus“ in der Leiste selbst bleibt bis zum nächsten Laden die Einschaltzeile stehen.
+
+**Barrierefreiheit (§8.7):** `role="group"` je Kanal, Knöpfe mit `aria-label` und `aria-pressed`, Titelliste als `listbox`, Regler mit `aria-valuetext` („45 Prozent“), Fokusrahmen `--av-focus`, `aria-live="polite"` nur für Autoplay und fehlende Dateien.
+
+**Prüfungen:** `npm run test:quick -- e3_hub r276_input r277_ui e11_atmosphere` → 67/67 grün; T9 6/6 (alle Zustände, `aria`, CSS 620/460 px, Einhängepunkt, Bedienung über eine Attrappen-DOM).

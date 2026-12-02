@@ -393,6 +393,8 @@ export function createAtmosphere(env = {}) {
             if (name === 'music' && !FIGHT.has(c.cat)) c.cursor[c.cat] = c.hand.track;
             play(c, c.hand.track, { fadeMs: C.fade_ms[name] });
         },
+        /** "Automatik" of one channel (the lock's context menu): no lock, no hand choice. */
+        autoChannel(name) { if (!ch[name]) return; prefs[name].lock = null; ch[name].hand = null; savePrefs(E.storage, prefs); sync(); changed(); },
         /** "Automatik": no lock and no hand choice on either channel. */
         auto() { for (const name of CHANNELS) { prefs[name].lock = null; ch[name].hand = null; } savePrefs(E.storage, prefs); sync(); changed(); },
         setOn(on) { prefs.on = !!on; savePrefs(E.storage, prefs); if (!prefs.on) shutdown(); else sync(); changed(); },
@@ -406,7 +408,9 @@ export function createAtmosphere(env = {}) {
                 return { status: c.status, cat: c.cat, label: c.cat ? C.labels[name][c.cat] || c.cat : null, track: c.track, title: t?.title || null, file: c.file,
                     held: prefs[name].lock ? 'lock' : c.hand ? 'hand' : null, lock: prefs[name].lock, vol: prefs[name].vol, muted: prefs[name].muted,
                     titles: c.cat ? availableTracks(name, c.cat, listed(name)).length : 0, level: el ? +(level.get(el) ?? 0).toFixed(2) : 0,
-                    time: el ? +(el.currentTime || 0).toFixed(1) : 0, gen: c.gen, elements: c.els.filter((x) => x && (x.getAttribute?.('src') || x.src)).length };
+                    time: el ? +(el.currentTime || 0).toFixed(1) : 0, gen: c.gen, elements: c.els.filter((x) => x && (x.getAttribute?.('src') || x.src)).length,
+                    // the titles of this channel with a listed file, for the title list of the bar
+                    list: Object.entries(C.tracks).filter(([id, tr]) => tr.ch === name && trackFile(id, listed(name))).map(([id]) => id) };
             };
             return { on: prefs.on, enabled, dynamic, chatKey: chatKey ?? null, waiting: CHANNELS.some((n) => ch[n].status === 'waiting'), ticking: !!tick,
                 audioContext: actx?.state || null, failed: [...failed], files: { music: files.music.length, ambient: files.ambient.length }, music: one('music'), ambient: one('ambient') };

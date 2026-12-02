@@ -24993,7 +24993,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert)",
    "gueltig": "gilt",
-   "grund": "Dauerhaft main, experiment/211-openrouter-helper-single-runner und experiment/211-scene-continuity. Historische Branches werden nach verifiziertem Archiv-Tag archive/heads/<branch> gelöscht, .200 zusätzlich als archive/product-200-frozen; bestehende Tags nie überschreiben, veränderte Branchspitzen nicht löschen, keine Force-Pushes oder Historienumschreibung, keine dauerhaften neuen Entwicklungsbranches. Stand 02.12.2026: vorbereitet (tools/maintenance/prune_remote_branches.mjs, Dry Run), Ausführung lokal ausstehend, weil die Cloud-Sitzung keine Tags anlegen durfte.",
+   "grund": "Dauerhaft main, experiment/211-openrouter-helper-single-runner und experiment/211-scene-continuity. Historische Branches werden nach verifiziertem Archiv-Tag archive/heads/<branch> gelöscht, .200 zusätzlich als archive/product-200-frozen; bestehende Tags nie überschreiben, veränderte Branchspitzen nicht löschen, keine Force-Pushes oder Historienumschreibung, keine dauerhaften neuen Entwicklungsbranches. Stand 02.12.2026: lokaler Apply-Lauf erfolgreich abgeschlossen (03:38 MEZ); sieben historische Branches gelöscht, zehn Archiv- und Sicherungstags angelegt. GPT hat alle drei verbleibenden Branches und alle zehn Tag-Ziele direkt auf GitHub bestätigt. Keine weitere Bereinigung beauftragt.",
    "aliase": [],
    "kennungen": [],
    "seit": "02.12.2026 (Repository-Konsolidierung)",

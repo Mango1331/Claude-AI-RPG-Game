@@ -26,7 +26,7 @@
   - README, Roadmap, Etappen- und Forschungsindex;
   - IMM-Abnahmeumfang ([Fachplan §11.0](AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#110-abnahmeumfang-nach-der-teststrategie-vom-02122026));
   - Register ENT-394–398.
-- **Branches:** **nicht gelöscht.** Diese Cloud-Sitzung darf keine Tags anlegen. Der Tag-Push wurde mit HTTP 403 abgewiesen, der REST-Schreibzugriff ist gesperrt. Ohne verifizierten Archiv-Tag wird nach Auftrag §3 kein Branch gelöscht. Inventur, Dry Run und ein lauffähiges Werkzeug liegen bereit (§3).
+- **Branches:** Beim ursprünglichen Cloud-Auftrag nicht gelöscht (Tag-Push HTTP 403). **Lokaler Abschluss am 02.12.2026 erfolgreich:** sieben Branches gelöscht, zehn Tags angelegt und verifiziert; drei Branches erhalten. GPT-Remoteprüfung bestätigt alle Referenzen. Siehe §3 und [Originalprotokoll](konsolidierung_20261202/branch_cleanup.json).
 
 ## 2. Ausgangs- und Abschlussstände
 
@@ -39,7 +39,7 @@
 **Restprüfungen GPT-282-R1/R2:** Vor Beginn geprüft und abgeschlossen. Sie sind in `920d1d7b` korrigiert und gezielt geprüft ([Bericht .282 §12](AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#12-gezielte-restkorrektur-nach-dem-gpt-diffreview-gpt-282-r1-und-gpt-282-r2)). Der Entwicklungsbranch stand auf diesem Commit.
 
 **Sicherung der Ausgangsstände:**
-- Die Tags `archive/pre-consolidation-20261202/main` und `…/dev` waren hier nicht anlegbar (§3); das Werkzeug legt sie beim lokalen Lauf mit an.
+- Die Tags `archive/pre-consolidation-20261202/main` und `…/dev` waren hier nicht anlegbar (§3); beim späteren lokalen Lauf wurden sie angelegt und remote verifiziert.
 - Beide Ausgangscommits bleiben ohne Tag dauerhaft erreichbar. Es gab keine Historienumschreibung und keinen Force-Push.
 - `920d1d7b` ist zugleich der Archivstand aller aus dem Entwicklungsbranch entfernten Dateien.
 
@@ -55,9 +55,9 @@ Die Entwicklungsbranch-Commits:
 
 ## 3. Branches
 
-**Vorher = nachher (10):** `main`, `experiment/211-openrouter-helper-single-runner`, `experiment/211-scene-continuity` und sieben zu archivierende Branches. [Inventur mit Vergleichen](konsolidierung_20261202/branchen_inventur_20261202.json): keine Remote-Tags, keine offenen Pull Requests, keiner der sieben mit laufender Arbeit (jüngster Commit 30.11., vollständig in `main`).
+**Vor dem lokalen Abschluss (10 Branches; unverändert während des Cloud-Auftrags):** `main`, `experiment/211-openrouter-helper-single-runner`, `experiment/211-scene-continuity` und sieben zu archivierende Branches. [Inventur mit Vergleichen](konsolidierung_20261202/branchen_inventur_20261202.json): keine Remote-Tags, keine offenen Pull Requests, keiner der sieben mit laufender Arbeit (jüngster Commit 30.11., vollständig in `main`).
 
-| Branch | HEAD | eigene Commits ggü. Entwicklungsbranch | vorgesehener Tag |
+| Ehemaliger Branch | HEAD vor Löschung | eigene Commits ggü. Entwicklungsbranch | Archiv-Tag (verifiziert) |
 |---|---|---|---|
 | `Testrun-v1` | `06b53578` | 1 | `archive/heads/Testrun-v1` |
 | `chatgpt/narrator-gm-tools-2026-10-02` | `717e2f7a` | 30 | `archive/heads/chatgpt/narrator-gm-tools-2026-10-02` |
@@ -73,7 +73,7 @@ Die Entwicklungsbranch-Commits:
 - Ersatz ist der Node-Port `tools/maintenance/prune_remote_branches.mjs` mit allen Sicherungen des Originals: exakte Inventur, erwartete SHAs, nie überschriebene Tags, Löschung erst nach Remote-Verifikation aller Tags, SHA-gebundenes Löschen. Er läuft unter Windows, Linux und macOS.
 - [Dry Run](konsolidierung_20261202/branchen_dry_run_20261202.json): 7 zu entfernen, 3 zu behalten, 8 Archiv-Tags neu, dazu 2 Sicherungstags der Ausgangsstände.
 
-**Ausführung:** Der erste Tag-Push lieferte `HTTP 403` vom Git-Proxy der Sitzung. Der REST-Weg antwortete: „Write access to this GitHub API path is not permitted through this proxy … If the push is refused, go by that refusal.“ Nach Auftrag §3 bleiben die Branches deshalb bestehen; kein Ersatzverfahren. Ein Merge der Branchspitzen in `main` hätte ihre Commits zwar erhalten, aber die Produkthistorie in die Dokumentationslinie gezogen. **Abschluss lokal** (Git mit Pushrecht, Node ≥ 20): zuerst `node tools/maintenance/prune_remote_branches.mjs`, dann mit `--apply --log branch_cleanup.json`. Das Protokoll gehört in den Belegordner.
+**Ausführung:** Der erste Tag-Push lieferte `HTTP 403` vom Git-Proxy der Sitzung. Der REST-Weg antwortete: „Write access to this GitHub API path is not permitted through this proxy … If the push is refused, go by that refusal.“ Nach Auftrag §3 blieben die Branches deshalb während der Cloud-Sitzung bestehen; kein Ersatzverfahren. Ein Merge der Branchspitzen in `main` hätte ihre Commits zwar erhalten, aber die Produkthistorie in die Dokumentationslinie gezogen. **Abschluss lokal (erledigt):** Der Nutzer führte nach Aktualisierung von `main` zuerst den Dry Run und dann `node tools/maintenance/prune_remote_branches.mjs --apply --log branch_cleanup.json` aus. Das [Originalprotokoll](konsolidierung_20261202/branch_cleanup.json) (02.12.2026, 02:38:33 UTC / 03:38:33 MEZ) belegt sieben SHA-gebundene Löschungen, zehn angelegte und geprüfte Tags und genau drei verbliebene Branches (`main` 4100d715, Entwicklung 375a9c03, Kontinuität c2ddc780). GPT hat nach dem Upload alle drei Branches und sämtliche zehn Tag-Ziele direkt auf GitHub bestätigt. Das vorherige GPT-GO für die Konsolidierung bleibt bestehen; auch der lokale Abschluss ist geprüft. Keine weitere Repository-Bereinigung beauftragt. Keine Produktänderung und keine neue Spielfreigabe.
 
 ## 4. Inventur und Bereinigung
 
@@ -228,7 +228,7 @@ Für die Standard-/Failsoft-Läufe sind keine belastbaren historischen Laufzeite
 
 ## 10. Verbleibende historische Abhängigkeiten und bekannte Grenzen
 
-- **Branches** bestehen bis zum lokalen Werkzeuglauf (§3). Danach genau drei.
+- **Branches:** lokaler Werkzeuglauf abgeschlossen (§3), genau drei dauerhafte Branches. Kein offener Bereinigungsschritt.
 - Code- und Testkommentare nennen weiter `docs/<NAME>.md`; diese Dokumente liegen am Commit `920d1d7b` (`docs/README.md` erklärt das). `content/classes.json` und ein Messbeleg in `build281/` nennen entfernte Werkzeuge als Herkunft.
 - `p0_out/` ist trotz `.gitignore` eingecheckt und Testfixture. `smoke:st`, `smoke:st:v4` und `smoke:st:c` laufen gegen ein konfiguriertes SillyTavern; für Abnahmen sind nur die isolierten Befehle zugelassen (`docs/TESTS.md`, 01).
 - **Registergenerator:** `python3 -I ideenregister/register.py` meldet OK. Er gibt 82 Warnungen „Commit lokal nicht vorhanden“ aus, weil diese Sitzung `main` nur flach geklont hat; gepinnte Quellcommits sind daher hier nicht einzeln gegengeprüft.

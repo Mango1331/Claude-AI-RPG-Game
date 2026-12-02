@@ -12,7 +12,7 @@
   - schlanker aktiver Bestand.
 
   Die verbindliche Abnahmestrategie steht in [01](01_ARBEITSWEISE_GPT_CODEX.md#abnahmestrategie).
-- **Branches:** Die Archivierung der sieben historischen Remote-Branches als Tags ist vorbereitet, aber noch nicht ausgeführt. Die Cloud-Sitzung durfte keine Tags anlegen. Alle zehn Branches bestehen unverändert; lokal ausführbar mit `node tools/maintenance/prune_remote_branches.mjs --apply` ([05](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md)).
+- **Branches:** Bereinigung am 02.12.2026 lokal erfolgreich abgeschlossen (03:38 MEZ). Sieben historische Branches gelöscht, zehn Archiv- und Sicherungstags angelegt; drei dauerhafte Branches und alle zehn Tag-Ziele von GPT direkt auf GitHub verifiziert. [Originalprotokoll](recherche/konsolidierung_20261202/branch_cleanup.json) · [05](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md). Repository-Konsolidierung mit GPT-GO abgeschlossen; keine weitere Bereinigung beauftragt.
 - **.276** bleibt der letzte freigegebene Teststand (User21). **User22** lief auf .277; die Korrekturen stecken in .279.
 
 ## Verifizierte Referenzen
@@ -26,7 +26,7 @@
 | Letzter freigegebener Teststand .276 | [`d2a4ba58`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d2a4ba580d5c4f5113994746bf5f48b801e61443) (User21) |
 | Letzter persönlicher Test | User22 auf .277 · [GPT-Erstreview](testrun_10b/user-20261130-195255-277/REVIEW.md) · [Claude-Gegenreview](testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md) |
 | Fester Kontinuitätsvergleich | `experiment/211-scene-continuity` · [`c2ddc780`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c2ddc780d4c57b219f9cd7a1d134efceca7e459d) |
-| Eingefrorenes Produkt .200 | `claude/c-planner-prototype-2026-10-02-gpt-c666` · [`0cd14806`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0cd14806cd0c7fe2ab0d54b8463c486ee572714b); Archiv-Tag `archive/product-200-frozen` vorbereitet |
+| Eingefrorenes Produkt .200 | Archiv-Tag `archive/product-200-frozen` · [`0cd14806`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0cd14806cd0c7fe2ab0d54b8463c486ee572714b); früherer Branch gelöscht |
 
 `main` ist Dokumentations- und Originalarchivlinie. Vor neuer Arbeit Remote-HEADs und Engineversion bestätigen.
 
@@ -40,10 +40,9 @@
 
 ## Nächste Schritte
 
-1. **Branchbereinigung lokal abschließen** (optional, jederzeit): `node tools/maintenance/prune_remote_branches.mjs`, dann mit `--apply`. Das Werkzeug legt zuerst die Archiv-Tags an und prüft sie, erst danach löscht es die sieben historischen Branches ([05](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md)).
-2. **Nach gesonderter ausdrücklicher Freigabe:** natürliche OpenRouter-Abnahme mit eigenem Budget als neue Kampagne ([Installation §10](recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#10-installation-nur-nach-ausdrücklicher-freigabe), [Beobachtungspunkte §9](recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#9-beobachtungspunkte-für-die-natürliche-abnahme)); User23 nur nach ausdrücklicher Freigabe.
-3. **Fachplan IMM** (Hintergründe, Musik, Umgebungsgeräusche) nur auf gesonderten Auftrag. Abnahmeumfang nach der neuen Teststrategie: [Fachplan §11.0](recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#110-abnahmeumfang-nach-der-teststrategie-vom-02122026).
-4. **Weitere Etappen** nur auf gesonderten Auftrag:
+1. **Natürliche OpenRouter-Abnahme .282:** vom Nutzer mit 2 USD Gesamtbudget beauftragt; laut Nutzer am 02.12.2026 bei Claude in Bearbeitung. Ergebnisse und tatsächlicher Prozess-/Kostenstand noch nicht verifiziert. Nach Veröffentlichung unabhängiger GPT-Runreview ([Beobachtungspunkte §9](recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#9-beobachtungspunkte-für-die-natürliche-abnahme)); User23 nur nach ausdrücklicher Freigabe.
+2. **Fachplan IMM** (Hintergründe, Musik, Umgebungsgeräusche) nur auf gesonderten Auftrag. Abnahmeumfang nach der neuen Teststrategie: [Fachplan §11.0](recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#110-abnahmeumfang-nach-der-teststrategie-vom-02122026).
+3. **Weitere Etappen** nur auf gesonderten Auftrag:
    - E2 mit oberen F-Dungeons;
    - D1b–D3 nach Bewährung von D1a;
    - F12/F6 nach Hostmessung;

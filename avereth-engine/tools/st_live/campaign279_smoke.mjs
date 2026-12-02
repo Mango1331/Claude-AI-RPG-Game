@@ -35,6 +35,8 @@ export const campaign279Response = (purpose, request) => (typeof replies?.[purpo
 // .281 (Etappe 14, 4b): `ext` lets a later campaign (tools/st_live/campaign281_smoke.mjs) play this very run on its build
 // with its own board answer (board), its own steps after the contract is taken (afterContract) and after the last
 // reload (afterRevision), and its own notes file (name); without it the run is the one of .279.
+// .282: and its own steps in the fight once it is opened through the panel (inFight), the skill of the opening attack
+// (opening, default Flame Lance); the hooks name the number of model calls before the run (startCalls).
 export async function campaign279Smoke({ page, idle, calls, send, getDriver, setDriver, out }, ext = {}) {
     const base = '/scripts/extensions/third-party/avereth-engine/';
     const checks = {}, notes = {};
@@ -66,7 +68,8 @@ export async function campaign279Smoke({ page, idle, calls, send, getDriver, set
         await idle();
     };
     const created = await page.evaluate(() => structuredClone(SillyTavern.getContext().chat));
-    const hooks = (more) => ({ page, base, calls, send, idle, getDriver, setDriver, look, state, same, reply, purposesSince, lastRecord, checks, notes, setReplies: (r) => { replies = r; }, ...more });
+    const startCalls = calls.length;
+    const hooks = (more) => ({ page, base, calls, send, idle, getDriver, setDriver, look, state, same, reply, purposesSince, lastRecord, checks, notes, startCalls, setReplies: (r) => { replies = r; }, ...more });
     try {
         const start = await look();
         checks.freshCampaign = start.errors === 0 && start.failures === 0;
@@ -160,7 +163,7 @@ export async function campaign279Smoke({ page, idle, calls, send, getDriver, set
         replies = { narrator: 'Fire leaps from his staff into the first of the risen bones; Hild steps up beside the niches.', extract: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) };
         n = calls.length;
         await page.evaluate(() => document.querySelector('.avereth-combat-start')?.setAttribute('open', ''));
-        await page.locator('[data-avereth-action="skill:mage.flame_lance"]').first().click();
+        await page.locator(`[data-avereth-action="skill:${ext.opening || 'mage.flame_lance'}"]`).first().click();
         await page.locator(`[data-avereth-aim="${foes[0]}"]`).first().click();
         await page.waitForTimeout(200);
         await page.locator('#avereth-action-send').click();
@@ -174,11 +177,15 @@ export async function campaign279Smoke({ page, idle, calls, send, getDriver, set
             return { cells: p?.querySelectorAll('[data-line-reach]').length || 0, figures: [...(p?.querySelectorAll(':is(.avereth-line-name,.custom-avereth-line-name)') || [])].map((b) => b.textContent.trim()).filter((t) => t !== 'Alaric'),
                 bands: l ? JSON.parse(l.dataset.lineBands) : null, ask: ask && !ask.hidden ? ask.querySelector('summary')?.textContent : null };
         });
-        notes.fight = { opened: opened.encounter, line, calls: purposesSince(n) };
+        // the opening turn as booked (a diagnosis when the fight ends within it)
+        const log = await page.evaluate(() => { const u = SillyTavern.getContext().chat.findLast((m) => m.is_user); const e = (u?.extra?.avereth?.events || []).filter((x) => /^encounter\.(started|updated|ended)$/.test(x.t)).map((x) => x.d.encounter || x.d).filter((x) => x.log).at(-1);
+            return (e?.log || []).map((r) => [r.round, r.actor, r.kind, r.change || r.dir || null, (r.strikes || []).map((k) => `${k.target}:${k.hp_before}->${k.hp_after}`).join(' ')]); });
+        notes.fight = { opened: opened.encounter, line, calls: purposesSince(n), log };
         checks.fightOpened = opened.encounter && opened.errors === 0;
         checks.k4LineInPanel = line.cells === 7 && line.figures.some((t) => /Hild/.test(t)) && line.figures.length >= 2 && !!line.bands?.pc;
         checks.k4TacticInDraft = line.ask === 'Taktik an Hild …';
         checks.hudTurnNoPlan = !notes.fight.calls.includes('plan') && notes.fight.calls.includes('narrator');
+        if (ext.inFight && opened.encounter) await ext.inFight(hooks({ hall, listed, foes }));
         // the fight to its end through the panel (a target and an attack he can pay for, sent)
         for (let i = 0; i < 14; i++) {
             const now = await look();

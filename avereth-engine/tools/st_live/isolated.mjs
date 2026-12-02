@@ -58,6 +58,9 @@ const MODES = {
     campaign279: { AVERETH_SMOKE_CAMPAIGN279: '1' },
     // .281: campaign279 on this build with the board's contract v2, Regenerate and Edit (tools/st_live/campaign281_smoke.mjs)
     campaign281: { AVERETH_SMOKE_CAMPAIGN281: '1' },
+    // .282: the .281 run with a start board without an introductory hunt, a sprint through the fight panel and the start
+    // city in the first narrator request (tools/st_live/campaign282_smoke.mjs)
+    campaign282: { AVERETH_SMOKE_CAMPAIGN282: '1' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },

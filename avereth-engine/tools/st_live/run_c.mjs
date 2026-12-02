@@ -12,6 +12,7 @@ import { campaign278Smoke, campaign278Response, CAMPAIGN278_FORCE } from './camp
 import { line279Smoke, line279Response } from './line279_smoke.mjs';
 import { campaign279Smoke, campaign279Response, CAMPAIGN279_FORCE } from './campaign279_smoke.mjs';
 import { campaign281Smoke, CAMPAIGN281_FORCE } from './campaign281_smoke.mjs';
+import { campaign282Smoke } from './campaign282_smoke.mjs';
 import {campTurns, campSmoke} from './user07_camp_smoke.mjs';
 import { hostCostSmoke } from './host_cost_smoke.mjs';
 import { prefixSmoke } from './prompt_prefix_smoke.mjs';
@@ -424,6 +425,14 @@ try {
         campaign281Checks = await campaign281Smoke({ page, idle, calls, send, out: HERE, getDriver: () => driver, setDriver: () => { driver = new Driver(page, { turnTimeoutMs: 60000 }); } });
         stealthProbeMode = false;
     }
+    // .282: the .281 run on this build with a start board without an introductory hunt, a sprint through the fight panel and
+    // the start city in the first narrator request (tools/st_live/campaign282_smoke.mjs; its mock answers are campaign279's)
+    let campaign282Checks = null;
+    if (process.env.AVERETH_SMOKE_CAMPAIGN282 === '1') {
+        stealthProbeMode = true;
+        campaign282Checks = await campaign282Smoke({ page, idle, calls, send, out: HERE, getDriver: () => driver, setDriver: () => { driver = new Driver(page, { turnTimeoutMs: 60000 }); } });
+        stealthProbeMode = false;
+    }
     // .279 (K4): the combat line and "Taktik anfragen" in the action draft on the real User22 fight (tools/st_live/line279_smoke.mjs)
     let line279Checks = null;
     if (process.env.AVERETH_SMOKE_LINE279 === '1') {
@@ -721,7 +730,7 @@ try {
         stealthProbeMode = false;
     }
     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
-    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaign279Checks, campaign281Checks, line279Checks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaign279Checks, campaign281Checks, campaign282Checks, line279Checks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
 } catch (error) {
     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
@@ -766,6 +775,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
     ...Object.fromEntries(Object.entries(result.line279Checks || {}).map(([k,v]) => [`line279_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.campaign279Checks || {}).map(([k,v]) => [`campaign279_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.campaign281Checks || {}).map(([k,v]) => [`campaign281_${k}`,v])),
+    ...Object.fromEntries(Object.entries(result.campaign282Checks || {}).map(([k,v]) => [`campaign282_${k}`,v])),
     ...result.streamingChecks,
     ...Object.fromEntries(Object.entries(result.tradeChecks || {}).map(([k,v]) => [`tradeHud_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.actionHudChecks || {}).map(([k,v]) => [`actionHud_${k}`,v])),
@@ -820,7 +830,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
     fightOpened: S('burrow').state?.encounter === true && S('burrow').state.foes.length === 3,
     // 1 alias: Flame Lance on B, booked by the engine; A's own reading (kept in the record) was a Basic Attack
     aliasBooksFlameLance: S('alias').look.pcSteps[0]?.skill === 'mage.flame_lance' && S('alias').look.pcSteps[0]?.target === B && S('alias').state.mp === S('burrow').state.mp - 16
-        && S('alias').look.record?.plan?.version === 'plan-c0.3' && S('alias').look.record?.ir?.reason === 'planner'
+        && S('alias').look.record?.plan?.version === 'plan-c0.4' && S('alias').look.record?.ir?.reason === 'planner'
         && /Alaric: Flame Lance → Barkscorpion B|Flame Lance/.test(engineOf(narratorFor('alias')[0])) && !/Alaric[^\n]*Basic Attack/.test(engineOf(narratorFor('alias')[0])),
     aliasA0WasBasicAttack: S('alias').look.record?.plan?.a0?.skill === 'mage.basic_attack',
     // 2 the safety catch: a question in a System panel, nothing spent, no narrator call

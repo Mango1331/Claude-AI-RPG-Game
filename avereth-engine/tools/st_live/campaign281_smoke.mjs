@@ -131,3 +131,5 @@ async function afterRevision({ page, base, calls, idle, getDriver, setDriver, pu
 }
 
 export const campaign281Smoke = (opts) => campaign279Smoke(opts, { name: 'campaign281', board: BOARD, afterContract, afterRevision });
+// .282: the same steps on the .282 run (tools/st_live/campaign282_smoke.mjs)
+export { afterContract as campaign281AfterContract, afterRevision as campaign281AfterRevision, VARIABLE as CAMPAIGN281_VARIABLE };

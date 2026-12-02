@@ -29,6 +29,19 @@ Gehört zu [AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md](../AVERETH_283_PERFORM
 
 `<scratchpad>` in Rohdaten steht für das temporäre Arbeitsverzeichnis der Sitzung.
 
+## Nachtrag: anbieterunabhängige Hebel (Bericht §16, in Arbeit)
+
+Isolierter Forschungsprototyp, **kein Produktcode**. Er wird nur auf eine Kopie der in der Sandbox installierten Erweiterung angewandt. Nach jeder Messung wird das Original zurückgesetzt.
+
+| Werkzeug | Zweck |
+|---|---|
+| `paket_patch.py` | patcht eine Kopie der Erweiterung um K1 (Extractor parallel zu #3, Anwendung erst nach bestätigter #3), K2 (ein Klon, keine Signatur vor dem Prior-GET, Textvergleich mit kanonischem Rückfall) und A2c (#2 parallel zum Narrator, Antwort erst nach bestätigter #2) |
+| `paket_prototyp.diff` | der daraus entstehende Unterschied zur installierten Erweiterung auf `606540fb` |
+| `k2_annahmemenge.mjs` | Gegenproben: gleiche Rücklesefälle gegen Original- und Prototypmodul; Annahme und Ablehnung müssen übereinstimmen |
+| `matrix.sh` | Messmatrix Variante (heute / Prototyp) × Route (langsam / schnell, simulierte Modellzeit) × Chat (Länge, Speicherform) mit `st_hostzeit.mjs` |
+
+Rohdaten: `rohdaten/prototyp/`.
+
 ## Synthetische Zustände
 
 Erzeugt mit `kampagnen_regie.mjs` aus dem [Belegordner von Forschung F](../AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/) unverändert gegen die Engine auf `606540fb`: `--profile mixed --seed 101 --messages 300|5000 --checkpoints 500,1000,2500,5000`. Die Chats selbst (5–53 MB) sind nicht abgelegt; sie sind mit diesen Parametern reproduzierbar. Größen: 300 → 5,7 MB, 500 → 10,0 MB, 1.000 → 20,8 MB, 2.500 → 52,6 MB, 5.000 → 105,4 MB (Erzeugung 59 min). Der 300er-Zustand stammt aus einem eigenen Lauf mit `--messages 300`.

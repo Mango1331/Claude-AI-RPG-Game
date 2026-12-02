@@ -1,0 +1,138 @@
+diff -ru orig/index.js paket/index.js
+--- orig/index.js	2026-12-02 20:15:51.992687965 +0000
++++ paket/index.js	2026-12-02 21:46:49.621162753 +0000
+@@ -338,7 +338,9 @@
+ /** 10B-4c.2: capture the origin chat and active swipe for each world job.
+  * Switched/reloaded chats can only be updated by their OWN newly resumed job.
+  */
++let pendingGate = null; // K1 (Prototyp): Bestätigung der Pending-Speicherung #3
+ async function afterHostSaves(isCurrent, apply) {
++    if (pendingGate && !(await pendingGate)) return {changed:false,cancelled:true};
+     // ST marks its conditional save before compressing the snapshot; the Engine queue also covers direct saves.
+     // Wait only for existing work. No retry, acknowledgement or new save is created here.
+     while (isCurrent() && (nativeHost?.isChatSaving || persistence?.pending()))
+@@ -528,7 +530,8 @@
+         // prompt-only: retired tracker blocks out of the history, and only the last exchanges (the saved chat is untouched)
+         lastProjection = projectPromptHistory(chat, { keepTurns: Number(s.historyTurns) || 0, currentInput:c.chat[lastPlayerIndex(c.chat)] });
+         if (r.errors?.length) console.warn('[Avereth] fold errors', r.errors);
+-        if (r.dirty) await saveAtOrigin(c);
++        // A2c (Prototyp): #2 läuft parallel zum Narrator; dessen Antwort wird erst nach bestätigter #2 übergeben
++        if (r.dirty) { const g = saveAtOrigin(c).then(() => true, () => false); dirtyGate = g; }
+         renderDebug();
+         // Fachplan IMM §6.3: a fight booked with the player's turn is heard while it is told (a timer: nothing waits for it)
+         scheduleBackground(false);
+@@ -576,7 +579,17 @@
+         setActionStatus(status==='saving'?'Speichern':status==='saved'?'Gespeichert':`Speichern offen: ${error?.message || ''}`);
+     },
+ });
++let dirtyGate = null; // A2c (Prototyp)
+ globalThis.fetch = async function (url, options) {
++    if (dirtyGate && String(url).endsWith('/api/backends/chat-completions/generate')) {
++        const gate = dirtyGate; const response = await averethFetch(url, options); const ok = await gate;
++        if (dirtyGate === gate) dirtyGate = null;
++        if (!ok) throw new Error('Dirty save failed; narrator answer discarded');
++        return response;
++    }
++    return averethFetch(url, options);
++};
++async function averethFetch(url, options) {
+     if (modernHost() && settings().enabled && String(url).endsWith('/api/chats/save')) {
+         const data = await decodeSave(options);
+         // The delayed payload may belong to an Avereth chat which is no longer active.
+@@ -621,7 +634,7 @@
+         mark: data => { setRec(job.user, { ...job.record, narrator_recovery: data }); job.record = rec(job.user); },
+         save: () => saveAtOrigin(ctx()),
+     });
+-};
++}
+ 
+ async function onMessageReceived(messageId, type) {
+     projection.invalidate(Number.isInteger(Number(messageId)) ? Number(messageId) : 'all');
+@@ -669,14 +682,16 @@
+         if (r.foldBlocked) { showFoldBlock(r.foldBlocked); renderDebug(); return; }
+         if (!r.changed) return;
+         rerender(c, Number(messageId));
+-        await saveAtOrigin(c);
++        // K1 (Prototyp): Weltjob startet während #3; angewandt wird erst nach bestätigter #3 (afterHostSaves)
++        const saved3 = saveAtOrigin(c);
++        if (r.extract) { pendingGate = saved3.then(() => true, () => false); startWorld(Number(messageId)); }
++        await saved3;
+         // MESSAGE_RECEIVED can finish saving after the user switched chats.
+         // Never start a world job at the same index in an unrelated chat.
+         if (ctx().chat !== chat || hostChatKey(ctx()) !== chatId) return;
+         if (r.result?.rejected?.length) console.info('[Avereth] rejected report items', r.result.rejected);
+         renderDebug();
+         if (r.recover) requestReport(Number(messageId));
+-        if (r.extract) startWorld(Number(messageId));
+         // Patch 8.2: a reply without story text is not read (runtime.js processReplyAny); the System block says so too
+         if (r.empty) {
+             if (narratorRecovery.queue(Number(messageId))) narratorRecovery.finish();
+diff -ru orig/src/v4/action_persistence.js paket/src/v4/action_persistence.js
+--- orig/src/v4/action_persistence.js	2026-12-02 20:15:51.992893486 +0000
++++ paket/src/v4/action_persistence.js	2026-12-02 21:46:49.617348249 +0000
+@@ -30,22 +30,26 @@
+         queues.set(key, pending);
+         try { return await pending; } finally { if (queues.get(key) === pending) queues.delete(key); settled(); }
+     }
+-    async function verify(origin, snapshot, frozenSignature) {
++    async function verify(origin, snapshot, frozenSignature, same = null) {
+         const response = await request('/api/chats/get', {method:'POST',headers:headers(),body:JSON.stringify(origin)});
+         if (!response.ok) throw new Error('Chat read-back failed');
+         const saved = await response.json();
+-        if (!Array.isArray(saved) || recordSignature(saved.slice(1)) !== (frozenSignature ?? recordSignature(snapshot.slice(1)))
++        if (!Array.isArray(saved) || !(same ? same(saved.slice(1)) : recordSignature(saved.slice(1)) === (frozenSignature ?? recordSignature(snapshot.slice(1))))
+             || canonical(saved[0]?.chat_metadata) !== canonical(snapshot[0]?.chat_metadata))
+             throw new Error('Chat read-back differs from the saved revision');
+         return true;
+     }
+     async function write(data, isCurrent = () => true) {
+-        const frozen = structuredClone(data), key = originKey(frozen);
++        // K2 (Prototyp): beide Aufrufer übergeben private Daten (save: eigener Klon; nativ: frisch geparster Body)
++        const frozen = data, key = originKey(frozen);
+         if (!matching(frozen) || !isCurrent()) throw new Error('Stale origin chat save');
+         const meta = frozen.chat[0]?.chat_metadata;
+         if (!meta) throw new Error('Missing chat metadata');
+         // frozen is a private structured clone. Only its header revision changes during this write.
+-        const frozenSignature = recordSignature(frozen.chat.slice(1));
++        // K2 (Prototyp): Textvergleich zuerst; kanonischer Vergleich nur bei Abweichung (gleiche Annahmemenge)
++        const frozenText = JSON.stringify(frozen.chat.slice(1)); let frozenCanon = null;
++        const canon = () => frozenCanon ??= recordSignature(frozen.chat.slice(1));
++        const same = x => JSON.stringify(x) === frozenText || recordSignature(x) === canon();
+         const origin = {avatar_url:frozen.avatar_url, file_name:frozen.file_name, ch_name:frozen.ch_name};
+         let baseRevision = Number(meta.avereth_save_revision || 0);
+         const activeRevision = Number(active().chatMetadata?.avereth_save_revision || 0);
+@@ -53,7 +57,7 @@
+             // ST can serialize the same current content twice before its gzip fetch is dispatched.
+             // Rebase only an entirely identical snapshot. It still goes through a real write/read-back;
+             // no rejected or merely 'superseded' payload is ever acknowledged here.
+-            if (frozenSignature !== recordSignature(active().chat)
++            if (!same(active().chat)
+                 || canonical({...meta,avereth_save_revision:0}) !== canonical({...active().chatMetadata,avereth_save_revision:0}))
+                 throw new Error('Older native save revision');
+             baseRevision = activeRevision;
+@@ -64,21 +68,20 @@
+         changed('saving', key);
+         return queue(key, async () => {
+             if (!matching(frozen) || !isCurrent()) throw new Error('Stale origin chat save');
+-            // Reject a delayed native snapshot after in-memory game/input changes.
+-            if (frozenSignature !== recordSignature(active().chat)) throw new Error('Stale chat snapshot');
++            // K2/R2 (Prototyp): die Prüfung nach dem Prior-GET deckt den verspäteten Snapshot ab
+             const priorResponse = await request('/api/chats/get', {method:'POST',headers:headers(),body:JSON.stringify(origin)});
+             if (!priorResponse.ok) throw new Error('Cannot check prior chat revision');
+             const prior = await priorResponse.json();
+             if (Number(prior?.[0]?.chat_metadata?.avereth_save_revision || 0) > baseRevision)
+                 throw new Error('Another writer advanced this chat; reload before continuing');
+-            if (!matching(frozen) || !isCurrent() || frozenSignature !== recordSignature(active().chat)
++            if (!matching(frozen) || !isCurrent() || !same(active().chat)
+                 || canonical({...meta,avereth_save_revision:0}) !== canonical({...active().chatMetadata,avereth_save_revision:0}))
+                 throw new Error('Stale origin or records before write');
+             const response = await request('/api/chats/save', {method:'POST',headers:headers(),body:JSON.stringify({...frozen,force:false})});
+             if (!response.ok) throw new Error(`Chat save failed (${response.status})`);
+-            await verify(origin, frozen.chat, frozenSignature);
++            await verify(origin, frozen.chat, null, same);
+             if (matching(frozen) && isCurrent() && active().chatMetadata.avereth_save_revision === saveRevision
+-                && recordSignature(active().chat)===frozenSignature
++                && same(active().chat)
+                 && canonical(active().chatMetadata)===canonical(meta)) changed('saved', key);
+             return response;
+         }).catch(e => { changed('error', key, e); throw e; });

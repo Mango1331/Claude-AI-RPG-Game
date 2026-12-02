@@ -1,0 +1,60 @@
+{
+ "faelle": 9,
+ "gleich": 9,
+ "rows": [
+  {
+   "fall": "identisch",
+   "heute": "angenommen",
+   "prototyp": "angenommen",
+   "gleich": true
+  },
+  {
+   "fall": "schluessel_vertauscht",
+   "heute": "angenommen",
+   "prototyp": "angenommen",
+   "gleich": true
+  },
+  {
+   "fall": "wert_geaendert",
+   "heute": "abgelehnt: Chat read-back differs from the saved revision",
+   "prototyp": "abgelehnt: Chat read-back differs from the saved revision",
+   "gleich": true
+  },
+  {
+   "fall": "feld_entfernt",
+   "heute": "abgelehnt: Chat read-back differs from the saved revision",
+   "prototyp": "abgelehnt: Chat read-back differs from the saved revision",
+   "gleich": true
+  },
+  {
+   "fall": "feld_ergaenzt",
+   "heute": "abgelehnt: Chat read-back differs from the saved revision",
+   "prototyp": "abgelehnt: Chat read-back differs from the saved revision",
+   "gleich": true
+  },
+  {
+   "fall": "nachricht_fehlt",
+   "heute": "abgelehnt: Chat read-back differs from the saved revision",
+   "prototyp": "abgelehnt: Chat read-back differs from the saved revision",
+   "gleich": true
+  },
+  {
+   "fall": "metadaten_geaendert",
+   "heute": "abgelehnt: Chat read-back differs from the saved revision",
+   "prototyp": "abgelehnt: Chat read-back differs from the saved revision",
+   "gleich": true
+  },
+  {
+   "fall": "metadaten_vertauscht",
+   "heute": "angenommen",
+   "prototyp": "angenommen",
+   "gleich": true
+  },
+  {
+   "fall": "zahl_als_text",
+   "heute": "abgelehnt: Chat read-back differs from the saved revision",
+   "prototyp": "abgelehnt: Chat read-back differs from the saved revision",
+   "gleich": true
+  }
+ ]
+}

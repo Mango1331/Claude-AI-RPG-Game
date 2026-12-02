@@ -3,7 +3,7 @@
   "stand": "2026-12-02",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
-  "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe."
+  "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
  },
  "status_vokabular": {
   "umgesetzt": "Kern im Produkt belegt (Code oder Kanon mit Abnahme). Natürliche Bewährung ist damit nicht behauptet.",
@@ -3158,7 +3158,7 @@
     "durch": "Nutzer",
     "hinweis": ".190–.265"
    },
-   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung; .277 (R2-08): redundantes within eines lokalen Szenenfokus kanonisiert, fremder Ort als CANNOT GO OR282-B03/C05: eine lokale Reichweite (movement.js localReach) für Planner (LOCAL REACH), Erzähler (LOCAL APPROACH) und Weltübernahme: ein Ort der Siedlung oder ein Standpunkt hier; darüber hinaus eine Reise. (Produkt 825860c6, technisch geprüft; GPT-Gegenreview ausstehend)",
+   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung; .277 (R2-08): redundantes within eines lokalen Szenenfokus kanonisiert, fremder Ort als CANNOT GO OR282-B03/C05: eine lokale Reichweite (movement.js localReach) für Planner (LOCAL REACH), Erzähler (LOCAL APPROACH) und Weltübernahme: ein Ort der Siedlung oder ein Standpunkt hier; darüber hinaus eine Reise. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35)",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -3231,6 +3231,10 @@
     [
      "Serienbericht .282 §14 (OR282-Korrektur)",
      "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#14-eigene-neubewertung-und-gezielte-korrektur-or282-claude"
+    ],
+    [
+     "Unabhängiger OR282-Codegegenreview und Abschluss (§15–§17)",
+     "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01"
     ]
    ],
    "quellen_d": "K10, U05C–U20, O1/O2",
@@ -5515,7 +5519,7 @@
     "durch": "Nutzer (User21/.277, 30.11.2026)",
     "hinweis": "R2-01/E2-B; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K2/K5 umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "Dauerhafte Party mit Kampf-/Quest-XP, Standardteilung und Sonderansprüchen (.217–.267). .277 (K1.1): einheitliche Anteilsklasse in recordWork/vestQuest/settleQuest (feeAgreement: nur Abrede mit eigener Vergütung ist Sonderanspruch), Sachbeute-Abrede lässt Geldanteil, Dedupe; User21 5 × 10 cp. .279 (K2, User22 R3): nicht buchbare Anteile (60:40, Prozent, Drittel) bleiben Gespräch (party_share, PARTY DISCUSSION), nie als anderer Anteil gespeichert oder ausgezahlt; Gegenvorschlag des gewöhnlichen gleichen Anteils ist die gewöhnliche Einladung (eigene Entscheidung der Person); Sprechervertrag mit Rufnamen; Begleiter, der weggeht, bleibt Mitglied (NOT PRESENT). OR282-C03: Abgabe bei Ankunft meldet Auszahlung und Anteile wie die Theke (guild.js settlementSplit), bedingte Abgabe nennt die Anteile vorab; bereits gezahlte Anteile als „Already settled“ im Katalog und als Hinweis auf der Zahlungskarte; zusätzliche Gabe bleibt möglich. (Produkt 825860c6, technisch geprüft; GPT-Gegenreview ausstehend)",
+   "besitzstand": "Dauerhafte Party mit Kampf-/Quest-XP, Standardteilung und Sonderansprüchen (.217–.267). .277 (K1.1): einheitliche Anteilsklasse in recordWork/vestQuest/settleQuest (feeAgreement: nur Abrede mit eigener Vergütung ist Sonderanspruch), Sachbeute-Abrede lässt Geldanteil, Dedupe; User21 5 × 10 cp. .279 (K2, User22 R3): nicht buchbare Anteile (60:40, Prozent, Drittel) bleiben Gespräch (party_share, PARTY DISCUSSION), nie als anderer Anteil gespeichert oder ausgezahlt; Gegenvorschlag des gewöhnlichen gleichen Anteils ist die gewöhnliche Einladung (eigene Entscheidung der Person); Sprechervertrag mit Rufnamen; Begleiter, der weggeht, bleibt Mitglied (NOT PRESENT). OR282-C03: Abgabe bei Ankunft meldet Auszahlung und Anteile wie die Theke (guild.js settlementSplit), bedingte Abgabe nennt die Anteile vorab; bereits gezahlte Anteile als „Already settled“ im Katalog und als Hinweis auf der Zahlungskarte; zusätzliche Gabe bleibt möglich. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35)",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -5610,6 +5614,10 @@
     [
      "Serienbericht .282 §14 (OR282-Korrektur)",
      "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#14-eigene-neubewertung-und-gezielte-korrektur-or282-claude"
+    ],
+    [
+     "Unabhängiger OR282-Codegegenreview und Abschluss (§15–§17)",
+     "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01"
     ]
    ],
    "quellen_d": "U14, U18",
@@ -10111,7 +10119,7 @@
     "durch": "Nutzer (Spielerfeedback)",
     "hinweis": ""
    },
-   "besitzstand": ".282 (K6 95dfdb09, Gegenreview; S13/GPT-282-03): ein Angebot bindet je Begegnung – keine Preiserhöhung offener Positionen durch denselben Verkäufer in derselben Begegnung (auch nicht nach Rast in fortlaufender Anwesenheit), Senkung möglich, spätere Begegnung darf neu bepreisen. OR282-C01: die Antwort des Verkäufers auf seine eigene offene Kaufanfrage eines anderen Loses (trade.js purchaseLines) ist eine eigene Position, weder Neubepreisung noch Preisschutzfall der stehenden; jede andere Meldung derselben Position behält S13. (Produkt 825860c6, technisch geprüft; GPT-Gegenreview ausstehend) OR282-C01-Rest (8e94fc35, nach GPT §15.2): die Antwort auf seine Bestellung, die eine stehende Dienstleistungsposition umfasst, trägt deren Leistungsart, wo sie selbst keine nennt (bezahltes Bett im Zustand).",
+   "besitzstand": ".282 (K6 95dfdb09, Gegenreview; S13/GPT-282-03): ein Angebot bindet je Begegnung – keine Preiserhöhung offener Positionen durch denselben Verkäufer in derselben Begegnung (auch nicht nach Rast in fortlaufender Anwesenheit), Senkung möglich, spätere Begegnung darf neu bepreisen. OR282-C01: die Antwort des Verkäufers auf seine eigene offene Kaufanfrage eines anderen Loses (trade.js purchaseLines) ist eine eigene Position, weder Neubepreisung noch Preisschutzfall der stehenden; jede andere Meldung derselben Position behält S13. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35) OR282-C01-Rest (8e94fc35, nach GPT §15.2): die Antwort auf seine Bestellung, die eine stehende Dienstleistungsposition umfasst, trägt deren Leistungsart, wo sie selbst keine nennt (bezahltes Bett im Zustand). Unabhängige Restabnahme §17: Originalpaket einmal 4 cp, service.granted lodging, bezahlte Unterkunft mit Kaufbezug nach Fold, sichere Rast; eigenständiger Schlaf ohne weitere Zahlung. Keine allgemeine Sperre einer weiteren Nacht.",
    "rest": "Erstgebot als einzige Preisquelle über Begegnungen hinweg und Preistransparenz nicht gebaut; ein Paket ohne vorherige Bestellung fällt unter den Preis der stehenden Position (OR282-C01-Grenze)",
    "bedingung": "",
    "leitplanke": "",
@@ -10178,6 +10186,10 @@
     [
      "Serienbericht .282 §16 (C01-Restkorrektur)",
      "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#16-restkorrektur-c01-nach-dem-gpt-codegegenreview-claude"
+    ],
+    [
+     "Unabhängiger OR282-Codegegenreview und Abschluss (§15–§17)",
+     "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01"
     ]
    ],
    "quellen_d": "U12 Z23–37, R263",
@@ -10240,6 +10252,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "OR282: Paketbestellung/Unterkunft abgeschlossen, HUD-Dienste mit Menge > 1 bleiben gesonderter Komfortpunkt",
+     "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01"
     ]
    ],
    "quellen_d": "Handels-HUD-Plan, U08H §6.2, GPT-04",
@@ -10290,7 +10306,7 @@
     "durch": "Nutzer",
     "hinweis": "Stabilisierung .185: Z4/Z5 bewusst zurückgestellt; E-2 „nur bedingt ja“"
    },
-   "besitzstand": "P1f: begrenzte Reparaturanweisung nach leerer Planner-Antwort (.187) OR282-A01/B01: kanonische Registrierungsgebühr aus seinen Worten: der eigene Zweck des Befehls darf direkt hinter dem Geld stehen, die Empfängerquote wird auch außerhalb des Geldsatzes in derselben Nachricht gesucht; Frage, fremdes Zitat, falscher Betrag zahlen weiter nichts. (Produkt 825860c6, technisch geprüft; GPT-Gegenreview ausstehend)",
+   "besitzstand": "P1f: begrenzte Reparaturanweisung nach leerer Planner-Antwort (.187) OR282-A01/B01: kanonische Registrierungsgebühr aus seinen Worten: der eigene Zweck des Befehls darf direkt hinter dem Geld stehen, die Empfängerquote wird auch außerhalb des Geldsatzes in derselben Nachricht gesucht; Frage, fremdes Zitat, falscher Betrag zahlen weiter nichts. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35)",
    "rest": "Belegpaket; Rabattsperre fällt heute durch übereinstimmendes agreed_cp; Status P1a–e/P1g und P9 nach .183 nicht dokumentiert",
    "bedingung": "nur bei Handelsreibung in User21",
    "leitplanke": "",
@@ -10349,6 +10365,10 @@
     [
      "Serienbericht .282 §14 (OR282-Korrektur)",
      "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#14-eigene-neubewertung-und-gezielte-korrektur-or282-claude"
+    ],
+    [
+     "Unabhängiger OR282-Codegegenreview und Abschluss (§15–§17)",
+     "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01"
     ]
    ],
    "beobachtung": "Wirtschaftsreview B2–B5/B16/U1–U4/U6: typisierte + konkrete Evidenz, ausdrückliche Preisgrenze nicht verlieren, Anrede/Rabattkommentar nur eng korrigieren. Erfundene oder doppelte Zahlungen, unbestätigte Preisänderungen weiterhin ablehnen. Keine neue Wortliste oder pauschale Felderfreigabe. .281 (Etappe 5): U4 behoben (dreiwertige Preisgrenzenevidenz; eine unbelegte Grenze ist keine Vorabzustimmung und nie any_price; Untergrenze beim Verkauf); exakter Münzleser (ENT-359)."
@@ -11411,10 +11431,14 @@
     [
      "GPT-Diffreview .283 (Architektur-GO, GPT-283-R1–R5) und Restpatchreview §6 (R6/R7)",
      "recherche/AVERETH_283_IMM_GPT_DIFFREVIEW.md"
+    ],
+    [
+     "Unabhängiger IMM-Abschlussreview R6/R7",
+     "recherche/AVERETH_283_IMM_GPT_DIFFREVIEW.md#7-abschlussreview-r6r7-am-02122026"
     ]
    ],
    "quellen_d": "ST-UI-Analyse",
-   "beobachtung": "Technisch abgenommen nach Fachplan §11.0 (T1–T11, test:ui 262/262, Medien-Smoke 50/50, replay:check 2235/2235 und replay:modern 298/298 ohne Abweichung). Offen: manuelle Prüfung A1–A12 mit echten Medien; Install-AverethMedia.ps1 selbst nicht ausgeführt (Node-Kern geprüft). Gasthausbefund (placeTrade erkennt „innkeeper“ wegen der Wortgrenze nicht) in der Restkorrektur rein kosmetisch behoben (ENT-399); ohne belegten Wirt bleibt ein Gasthaus ohne Gasthauswort Innenraum. GPT-Diffreview: Architektur-GO; GPT-283-R4/R5 in der Restkorrektur behoben (Rot/Grün, gezielte Tests 73/73, Medien-Smoke 50/50); GPT-Restpatchreview: R1–R5 und K3 bestätigt; R7 in 9c25d4ea korrigiert (GPT-Gegenprobe am Stand 30186455 rot, danach grün; Installertests 14/14); begrenzter Gegenreview offen. Medieninhalte, Lizenzen und SHA256 der Medien nicht geprüft; große Medien bleiben lokal außerhalb der Engine, nicht in Git."
+   "beobachtung": "Technisch abgenommen nach Fachplan §11.0 (T1–T11, test:ui 262/262, Medien-Smoke 50/50, replay:check 2235/2235 und replay:modern 298/298 ohne Abweichung). Offen: manuelle Prüfung A1–A12 mit echten Medien; Install-AverethMedia.ps1 selbst nicht ausgeführt (Node-Kern geprüft). Gasthausbefund (placeTrade erkennt „innkeeper“ wegen der Wortgrenze nicht) in der Restkorrektur rein kosmetisch behoben (ENT-399); ohne belegten Wirt bleibt ein Gasthaus ohne Gasthauswort Innenraum. GPT-Diffreview: Architektur-GO; GPT-283-R4/R5 in der Restkorrektur behoben (Rot/Grün, gezielte Tests 73/73, Medien-Smoke 50/50); GPT-Restpatchreview: R1–R5 und K3 bestätigt; R7 in 9c25d4ea korrigiert (GPT-Gegenprobe am Stand 30186455 rot, danach grün; Installertests 14/14); begrenzter unabhängiger GPT-Abschlussreview §7 abgeschlossen (eigene gezielte Tests 37/37, neue Regressionen am alten Code 4/4 rot, beide eigenen Gegenproben grün). Medieninhalte, Lizenzen und SHA256 der Medien nicht geprüft; große Medien bleiben lokal außerhalb der Engine, nicht in Git."
   },
   {
    "id": "UI-21",
@@ -12081,10 +12105,14 @@
     [
      "GPT-Diffreview .283 (Architektur-GO, GPT-283-R1–R5) und Restpatchreview §6 (R6/R7)",
      "recherche/AVERETH_283_IMM_GPT_DIFFREVIEW.md"
+    ],
+    [
+     "Unabhängiger IMM-Abschlussreview R6/R7",
+     "recherche/AVERETH_283_IMM_GPT_DIFFREVIEW.md#7-abschlussreview-r6r7-am-02122026"
     ]
    ],
    "nutzen": "Atmosphärische, abschaltbare lokale Audiowiedergabe, ggf. nach bestätigter Szene oder Kampf; getrennt vom bereits implementierten Hintergrundbildsystem.",
-   "beobachtung": "Technisch abgenommen (T5–T9, Medien-Smoke im echten SillyTavern 1.19.1 mit Kleinstdateien 50/50: Kampf und Rückkehr, Dynamic Audio Pause nach 157–311 ms und Wiederaufnahme nach 775–942 ms, Aus ohne geladenes Element). Headless-Chromium blockierte Autoplay nicht; Wartezustand nur mit Attrappen geprüft (A7 offen). Klang, Laufzeiten, Lautheit, Schleifen und Lizenzen nicht geprüft; keine absolute Nullüberlappung mit Dynamic Audio behauptet. GPT-Diffreview: Architektur-GO; GPT-283-R1–R3 in der Restkorrektur behoben (Rot/Grün je Befund, T7 unverändert grün, Medien-Smoke am Produktstand e2f1db16 50/50: Dynamic Audio Pause nach 318 ms, Wiederaufnahme nach 308 ms); echte Medienwiedergabe nicht ausgeführt; GPT-Restpatchreview: R1–R3 bestätigt; R6 (Anzeige, Sperre und Weiterwahl nach automatischem Titelwechsel) in 9c25d4ea korrigiert (GPT-Gegenprobe am Stand 30186455 rot, danach grün; drei Rot-/Grün-Fälle; T7/R283 grün); Bedienung von Hand (A8) und begrenzter Gegenreview offen."
+   "beobachtung": "Technisch abgenommen (T5–T9, Medien-Smoke im echten SillyTavern 1.19.1 mit Kleinstdateien 50/50: Kampf und Rückkehr, Dynamic Audio Pause nach 157–311 ms und Wiederaufnahme nach 775–942 ms, Aus ohne geladenes Element). Headless-Chromium blockierte Autoplay nicht; Wartezustand nur mit Attrappen geprüft (A7 offen). Klang, Laufzeiten, Lautheit, Schleifen und Lizenzen nicht geprüft; keine absolute Nullüberlappung mit Dynamic Audio behauptet. GPT-Diffreview: Architektur-GO; GPT-283-R1–R3 in der Restkorrektur behoben (Rot/Grün je Befund, T7 unverändert grün, Medien-Smoke am Produktstand e2f1db16 50/50: Dynamic Audio Pause nach 318 ms, Wiederaufnahme nach 308 ms); echte Medienwiedergabe nicht ausgeführt; GPT-Restpatchreview: R1–R3 bestätigt; R6 (Anzeige, Sperre und Weiterwahl nach automatischem Titelwechsel) in 9c25d4ea korrigiert (GPT-Gegenprobe am Stand 30186455 rot, danach grün; drei Rot-/Grün-Fälle; T7/R283 grün); Bedienung von Hand (A8) bleibt offen; begrenzter unabhängiger GPT-Abschlussreview §7 abgeschlossen (eigene gezielte Tests 37/37, neue Regressionen am alten Code 4/4 rot, beide eigenen Gegenproben grün)."
   },
   {
    "id": "UI-I8",
@@ -13123,7 +13151,7 @@
     "durch": "Nutzer",
     "hinweis": "Arbeitsweise; Metriken nicht als Werkzeug"
    },
-   "besitzstand": "persönliche Usertests User01–User20 mit Reviews",
+   "besitzstand": "Persönliche Usertests User01–User22 mit Originalarchiven/Reviews; zuletzt User21 .276 und User22 .277. OpenRouter-Serie A–C .282 mit 594 neuen Eingaben separat als KI-geführte Serie archiviert und unabhängig bewertet. User23 auf gepinntem Gesamtstand .283/8e94fc35 vorbereitet; tatsächliche Installation, Start und Originale noch nicht bestätigt.",
    "rest": "„unsichtbare Wände“ je 100 Eingaben, 5-Gramm-/Motivwiederholung, Zeit je Handlung; objektive Metriken (unsichtbare Wände je 100 Eingaben, 5-Gramme) nicht als Werkzeug",
    "bedingung": "User21-Auswertung, Forschung F",
    "leitplanke": "LLM-Bewerter kein Abnahmekriterium",
@@ -13168,6 +13196,18 @@
     [
      "Bericht HIS §4 (IK-F06)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "User22: letzter archivierter persönlicher Run",
+     "testrun_10b/user-20261130-195255-277/README.md"
+    ],
+    [
+     "OpenRouter-Serie A–C .282",
+     "testrun_10b/openrouter-20261202-282-naturserie/README.md"
+    ],
+    [
+     "Nutzerauftrag 02.12.2026: Dokumentation und Neuinstallationsanleitung für den nächsten Usertest",
+     "recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md"
     ]
    ],
    "quellen_d": "W1",
@@ -13228,10 +13268,14 @@
     [
      "Serienbericht .282 §14 (OR282-Korrektur)",
      "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#14-eigene-neubewertung-und-gezielte-korrektur-or282-claude"
+    ],
+    [
+     "OR282: menschliche Relevanz, begrenzte Abnahme und Abschlussregel",
+     "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#13-neubewertung-nach-menschlicher-spielweise-hud-und-tatsächlicher-fehlerursache"
     ]
    ],
    "quellen_d": "141#131–141, F275 §9",
-   "beobachtung": ""
+   "beobachtung": "Nutzerpriorität OR282: KI-Runner-Effekte, menschliche Spielweise/HUD, belegte Zustands-/Autorisierungsfehler und Wortlautabweichungen trennen. Neue Formulierungen allein eröffnen keine weitere Patchrunde; ein eigener Regressionstest nur bei anderem Fehlermechanismus. Abschlussreview §17 technisch GO, nächste Phase natürlicher persönlicher Test."
   },
   {
    "id": "PROZ-03",

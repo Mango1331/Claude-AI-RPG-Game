@@ -2,6 +2,8 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen.
 
+**Nächster persönlicher Test:** [User23 – Neuinstallation .283 auf `8e94fc35` und Änderungen seit User22](recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md). Technisches GO; tatsächliche persönliche Installation noch nicht bestätigt.
+
 | Zweck | Maßgebliche Quelle |
 |---|---|
 | Was ist der aktuelle Entwicklungsstand? | [03 · Meilensteinstand](03_AKTUELLER_PROJEKTSTAND.md) |

@@ -13,7 +13,7 @@ Der Nutzer hat Dokumentationspflege und die Installationsanleitung für den näc
 | World Info | Lorebook aus diesem Download erneut importieren und der Karte zuordnen |
 | Preset | seit User22/.277 unverändert; vorhandenes korrektes Avereth-V4-Preset weiterverwenden |
 | Provider, Modell, API-Zugang, persönliche Kontext-/Ausgabewerte | bisherige persönliche Konfiguration beibehalten; das Enginebudget unten ist eine andere Einstellung |
-| Medien | vorhandenes lokales Paket mit dem mitgelieferten Installer installieren bzw. prüfen |
+| Medien | Dateien aus dem entpackten Paket im Explorer in die drei ST-Ordner aus §4 kopieren |
 | Spielstand | **neue Kampagne/neuer Chat**; alte Kampagnen und Exporte erhalten |
 
 Die Gesamtänderungen werden in §6 nach Spielwirkung aufgelistet. Es ist kein schrittweises Installieren der Zwischenbuilds nötig.
@@ -32,14 +32,6 @@ Die Gesamtänderungen werden in §6 nach Spielwirkung aufgelistet. Es ist kein s
    neu importieren. In den Kartenoptionen als Character Lore verknüpfen und speichern. Den alten Import gesichert aufbewahren und für diese Karte nur die aktuelle Fassung verwenden. Keine parallele Aktivierung beider Fassungen. Die Versionsbezeichnung `v0.14` im Dateinamen bleibt gleich; die Ortsinhalte sind gegenüber User22 geändert.
 5. Das bisherige Avereth-Narrator-V4-Preset weiterverwenden. Bei einer vollständig neuen ST-Einrichtung liegt es unter `avereth-engine\presets\Avereth Narrator V4.json`. Ein Preset-Neuimport ist für das Update seit User22 nicht erforderlich; seine mitgelieferten Kontext-/Ausgabewerte sind keine neue Empfehlung für deinen Provider.
 6. Seite vollständig neu laden (`Strg+F5`). Unter Manage extensions muss **`4.3.0-c.6.6.283`** stehen. Weil mehrere Korrekturstände dieselbe Versionsnummer tragen, den Downloadcommit `8e94fc35` zusätzlich im Testfeedback notieren.
-
-**Optionale Dateikontrolle:** Wenn du sicherstellen möchtest, dass genau der letzte C01-Stand kopiert wurde:
-
-```powershell
-Get-FileHash "C:\SillyTavern\data\default-user\extensions\avereth-engine\src\v4\world.js" -Algorithm SHA256
-```
-
-Erwarteter SHA256 des unveränderten ZIP-Inhalts: `108935a20794f2bc77ffa702d26ca051739ffe0633bc58704cbcd6713d77ecae`. Den Beispielpfad an deine Installation anpassen. Eine Git-Konfiguration, die Zeilenenden verändert, kann eine andere Byteprüfsumme erzeugen; diese Kontrolle bezieht sich auf den direkt kopierten ZIP-Inhalt.
 
 ## 3. Avereth-Einstellungen vor dem neuen Chat
 
@@ -63,53 +55,27 @@ Das alte Feld „Context budget, old packing“ wirkt bei ausgeschaltetem Contex
 
 Danach mit der aktualisierten Avereth-Karte **einen neuen Chat als User23** anlegen. Laufende .277-Kampagnen müssen vom neuen Build nicht fortgesetzt werden können. Beim Zurückwechseln zum alten Build auch die gesicherte Kartenbeschreibung und Lorebook-Zuordnung verwenden.
 
-## 4. Lokale Bilder, Musik und Umgebung installieren
+## 4. Bilder, Musik und Umgebungsgeräusche kopieren
 
-Das Medienpaket liegt lokal bei dir und ist nicht im Repository enthalten. Als Quelle den **entpackten Paketordner** verwenden, der direkt `backgrounds` und `audio` enthält:
+Das Medienpaket entpacken und im Explorer öffnen. **Die Dateien aus den folgenden Quellordnern in die jeweiligen Zielordner kopieren:**
 
-| Im entpackten Quellpaket | Ziel im ST-Benutzerordner |
+| Dateien aus dem Medienpaket | Ziel in SillyTavern |
 |---|---|
-| `backgrounds\` | `backgrounds\` |
-| `audio\music\` | `assets\bgm\` |
-| `audio\ambience\` | `assets\ambient\` |
+| Alle Bilder aus `backgrounds` | `SillyTavern\data\default-user\backgrounds` |
+| Alle Musikdateien aus `audio\music` | `SillyTavern\data\default-user\assets\bgm` |
+| Alle Umgebungsgeräusche aus `audio\ambience` | `SillyTavern\data\default-user\assets\ambient` |
 
-Die Quellordner **nicht** in `bgm`/`ambient` umbenennen. Dateinamen müssen dem Manifest entsprechen. Der Installer verwendet das mitgelieferte `tools\media\avereth_media_manifest.json`; ein zusätzlicher Upload/Import der Planungsdatei `Avereth_Immersion_Assetkatalog.json` ist für die Laufzeit nicht nötig.
+Die Tabelle geht vom Benutzer `default-user` aus. Bei einem anderen ST-Benutzer dessen Ordner verwenden. Fehlende Zielordner im Explorer anlegen.
 
-PowerShell öffnen und diese drei Beispielwerte anpassen:
+Die **Dateien selbst** kopieren, damit sie unmittelbar im jeweiligen Zielordner liegen. Die vorhandenen Dateinamen beibehalten. Andere ST-Hintergründe und Audioassets können dort bleiben. Die Medien liegen außerhalb von `extensions\avereth-engine` und bleiben bei späteren Engine-Updates erhalten.
 
-```powershell
-$STPfad = "C:\SillyTavern"
-$MedienQuelle = "D:\Avereth_Assets"
-$STBenutzer = "default-user"
-Set-Location "$STPfad\data\$STBenutzer\extensions\avereth-engine\tools\media"
-```
+Danach SillyTavern starten bzw. die Seite neu laden. Unter **Erweiterungen → Avereth Engine → Atmosphäre → „Mediendateien prüfen“** sollte stehen:
 
-Zuerst die Vorschau:
+**Bilder 97/97 · Musik 15/15 · Umgebung 11/11.**
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\Install-AverethMedia.ps1 -Quelle "$MedienQuelle" -SillyTavern "$STPfad" -Benutzer "$STBenutzer"
-```
+Bewusst nicht produzierte Planbilder sind nicht Teil dieser 123 Dateien. Fünf Hauptorte ohne eigenes Bild nutzen allgemeine Motive. Die Planungsdatei `Avereth_Immersion_Assetkatalog.json` muss nicht zusätzlich importiert werden.
 
-Bei vollständiger Quelle und ohne ungelöste Konflikte installieren:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\Install-AverethMedia.ps1 -Quelle "$MedienQuelle" -SillyTavern "$STPfad" -Benutzer "$STBenutzer" -Ausfuehren
-```
-
-Danach das Ziel prüfen:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\Install-AverethMedia.ps1 -SillyTavern "$STPfad" -Benutzer "$STBenutzer" -NurPruefen
-```
-
-Erwartet sind **97 Bilder, 15 Musikdateien und 11 Umgebungsdateien**, zusammen 123 Manifestdateien. Bewusst nicht produzierte Planbilder sind nicht nachträglich als fehlende Pflichtdateien zu ergänzen. Fünf Hauptorte ohne eigenes Bild nutzen allgemeine Motive. Bereits korrekt kopierte Dateien werden übersprungen; abweichende Dateien bleiben als Konflikt erhalten. Vorhandene sonstige ST-Hintergründe und Audioassets können bleiben.
-
-- Bericht: `<MedienQuelle>\Avereth_Media_Installbericht.txt` nach Vorschau/Installation.
-- Nachweis: `SillyTavern\data\<Benutzer>\avereth_media_install.json`.
-- Rückgabewert **0**: vollständig bzw. Vorschauplan vollständig; **1**: unvollständig/abweichend; **2**: Abbruch, z. B. Pfad oder Benutzer. Meldung bei 1/2 im Bericht nachlesen.
-- OGG-Kopien sind optional. Für diesen ersten Test sind weder eine Konvertierung noch ein Ersetzen vorhandener Dateien nötig. Falls gewünscht, ist `-OggKopien` mit ffmpeg verfügbar.
-
-Im Browser neu laden, dann Avereth Engine → Atmosphäre → **„Mediendateien prüfen“**. Erwartet: **Bilder 97/97, Musik 15/15, Umgebung 11/11**. Ohne Medien bleibt der RPG-Kern spielbar, Bild-/Tontests bleiben dann offen.
+Damit ist das Kopieren abgeschlossen. Der mitgelieferte Installer ist nur eine optionale Alternative; seine technische Anleitung steht in [ATMOSPHAERE_MEDIEN.md](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/8e94fc3576ddb5663ca11d08c24c693ff00998d9/avereth-engine/docs/ATMOSPHAERE_MEDIEN.md). Ohne Medien bleibt der RPG-Kern spielbar.
 
 ## 5. Kurze Startkontrolle und Bedienung
 
@@ -120,7 +86,7 @@ Im Browser neu laden, dann Avereth Engine → Atmosphäre → **„Mediendateien
 
 **Audioleiste:** Titel anklicken → Titelliste; Auswahl sperrt den Kanal. Stumm, nächster Titel und Sperre gelten je Kanal. „Automatik“ löst die manuelle Wahl, „Atmosphäre aus“ beendet die Wiedergabe. Bei unveränderter Musikart startet der Titel nicht bei jedem Zug neu. Nach Kampf kehrt die vorherige Musik zurück.
 
-Die offenen manuellen Medientests [A1–A12](AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) können während des Spielens mitbeobachtet werden. Sie erfordern keine zusätzliche vollständige Testkampagne vor dem freien Spiel. Windows/PowerShell, reale Codecs/Lautheit, Browser-Autoplay und das persönliche Bild-/Klangerlebnis wurden hier nicht praktisch abgenommen.
+Die offenen manuellen Medientests [A1–A12](AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) können während des Spielens mitbeobachtet werden. Sie erfordern keine zusätzliche vollständige Testkampagne vor dem freien Spiel. Reale Wiedergabe/Lautheit, Browser-Autoplay und das persönliche Bild-/Klangerlebnis wurden hier nicht praktisch abgenommen.
 
 ## 6. Was sich seit User22 auf .277 geändert hat
 
@@ -149,7 +115,7 @@ Für die Auswertung sichern:
 
 - Chat-JSONL und Engine-Eventexport desselben Chats/Zeitraums;
 - zugehöriges ST-Log und dein unverändertes spontanes Feedback;
-- bei Medienproblemen ggf. Screenshot, Fehlermeldung und Installbericht;
+- bei Medienproblemen ggf. Screenshot und Fehlermeldung; bei Nutzung des optionalen Installers auch dessen Bericht;
 - tatsächlich installierten Commit `8e94fc35`, Engine-/Vertragsversion, abweichende Einstellungen sowie Änderungen während des Runs notieren. Persönliche Zugangsdaten nicht beifügen.
 
 Weitere Zwischenstände desselben Runs werden kumulativ behandelt, nicht als neue zusätzliche Kampagnen gezählt. Der nächste Upload startet den [vereinbarten Archivierungs-/Reviewablauf](../01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf).

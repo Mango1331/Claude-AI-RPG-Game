@@ -4165,8 +4165,8 @@
     "durch": "Nutzer (Forschung G, 30.11.2026)",
     "hinweis": "G8-B; Zielrichtung, keine Implementierungsfreigabe"
    },
-   "besitzstand": ".281 (Etappe 13 fdb3ae4c, G-K2/I-P3): content/lore.json locations[].character für Ashbridge, Alderwatch und Glassmere (Startstädte) sowie Asterhall und Blackgate wörtlich aus Fachplan I Beleg 04 §4, Schema mit geschlossenen Feldern; settlement.js settlementCharacter als einziger Lesepunkt; volle Zeile bei erster Ankunft (Druck-Saat über mixedIndex), Kurzform bei Wiederkehr von außen, Startstadt gilt als besucht; Kontextquelle settlement_character (K, Kappe 160); keine Events, kein Zustandsfeld.",
-   "rest": "Crownheart (Wochentage, I-P1), Cinder Throne und Thornheart (Monstersitz, Gewerbe, M-S offen); Katalog organisch entstandener Siedlungen (O-G12-A); Lesen von institutions, site und trades; E3-C/ENT-380: einmalige kompakte Startvorstellung und gezielte Angleichung direkter Lorebook-Widersprüche noch umzusetzen; Zeilenlänge beobachten.",
+   "besitzstand": ".281 (Etappe 13 fdb3ae4c, G-K2/I-P3): content/lore.json locations[].character für Ashbridge, Alderwatch und Glassmere (Startstädte) sowie Asterhall und Blackgate wörtlich aus Fachplan I Beleg 04 §4, Schema mit geschlossenen Feldern; settlement.js settlementCharacter als einziger Lesepunkt; volle Zeile bei erster Ankunft (Druck-Saat über mixedIndex), Kurzform bei Wiederkehr von außen, Startstadt gilt als besucht; Kontextquelle settlement_character (K, Kappe 160); keine Events, kein Zustandsfeld. .282 (K12 f73e834d; E3-C): Startstadt einmal kompakt im ersten Story-Zug (Spezialität, Wahrzeichen, Brauch), ohne „first visit“, ohne Besuchszähler; Lorebook #47–49 angeglichen.",
+   "rest": "Crownheart (Wochentage, I-P1), Cinder Throne und Thornheart (Monstersitz, Gewerbe, M-S offen); Katalog organisch entstandener Siedlungen (O-G12-A); Lesen von institutions, site und trades; Zeilenlänge beobachten.",
    "beobachtung": "Forschung I: G-K2-Vorschläge für alle acht Inhaltssiedlungen und ein 16×16×16-Katalog für organische Siedlungen (O-G12-A). Fachplan I §5: acht Siedlungskarten als G-K2-Basis, Startstädte zuerst; gemischte deterministische Katalogwahl, stabile und veränderliche Merkmale getrennt. .281: Zeile voll 95–130, kurz 46–67 Tokens (Planwerte 25–45 bzw. 12–18); Korpus im Mittel +3,25 Tokens je Zug. E3-C ist entschieden, nicht erneut offen; keine zusätzliche Siedlungsstufe.",
    "bedingung": "Vor dem begrenzten Kalender (WELT-21), weil sie bei jedem ersten Besuch wirkt (G03); Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend.",
    "leitplanke": "Keine automatisch gebuchten NPCs, Waren, Preise oder Aufträge; Eigenart ist Weltlage und Angebotsrahmen, Buchung nur durch tatsächlichen Vorgang (U8-Grundsatz).",
@@ -4224,6 +4224,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ],
    "quellen_d": ""
@@ -4316,7 +4320,7 @@
     "durch": "Nutzer (User21/.277, 30.11.2026)",
     "hinweis": "R2-02; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K1 umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "E0–E2, met am erreichten Ort .192; E0/E1 .158, E2-A .169–.171, met am Zielort .192, Schalterzeuge .252. .277 (K1.2): Rufname/Nachname/voller Name getrennt, Erwerb nur aus Quelle im Zug (eigene Worte, anwesender Kenner, genanntes eigenes Dokument), kein Leak durch Anwesenheit oder Beitritt; Karten und memoryText mit dem bekannten Namen. .279 (K1, User22 R2): ein Quellenmodell für eigene Worte, Rede eines anwesenden Kenners und gelesenes Dokument (read:<Dokument>); schweigender Kenner, nur erwähnte oder getragene Plakette keine Quelle; enge Lesart einer harmlosen Subjektvertauschung im Extractor (extract-5.29); Identitätszeile im Begleiterblock.",
+   "besitzstand": "E0–E2, met am erreichten Ort .192; E0/E1 .158, E2-A .169–.171, met am Zielort .192, Schalterzeuge .252. .277 (K1.2): Rufname/Nachname/voller Name getrennt, Erwerb nur aus Quelle im Zug (eigene Worte, anwesender Kenner, genanntes eigenes Dokument), kein Leak durch Anwesenheit oder Beitritt; Karten und memoryText mit dem bekannten Namen. .279 (K1, User22 R2): ein Quellenmodell für eigene Worte, Rede eines anwesenden Kenners und gelesenes Dokument (read:<Dokument>); schweigender Kenner, nur erwähnte oder getragene Plakette keine Quelle; enge Lesart einer harmlosen Subjektvertauschung im Extractor (extract-5.29); Identitätszeile im Begleiterblock. .282 (K5 e9ab1b67, Gegenreview; E1-B, delta-1.21): distinct_from als ID oder Liste auf jedem Pfad; neue Person nur, wenn jeder gleichnamige Bekannte ausgeschlossen ist, sonst Rückfrage mit allen Kandidaten; Rufname bindet keinen ausgeschlossenen Namensvetter; Hinweise nennen Unbekannte nach Erscheinung.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -4423,6 +4427,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
@@ -4438,7 +4446,7 @@
     "durch": "Nutzer",
     "hinweis": "D1–D13 (09.11.), .172–.183"
    },
-   "besitzstand": "Absprachen .172/.173, Anker voice/manner/interest .174, V-1 .183; E2-B .172/.173, E3 .174, V-1 .183",
+   "besitzstand": "Absprachen .172/.173, Anker voice/manner/interest .174, V-1 .183; E2-B .172/.173, E3 .174, V-1 .183; .282 (K4 9d196a55; S10/GPT-282-03): eine bedeutsame spätere gemeinsame Erfahrung in derselben Spanne (gemeinsam durchgestandener Kampf ohne Flucht/Kapitulation der Person, abgerechnete Vertragsarbeit) ermöglicht einen Anker nur mit gezeigter Gewohnheit.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -4492,6 +4500,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ],
    "quellen_d": "E3",
@@ -5304,7 +5316,7 @@
     "durch": "Nutzer (Forschung C, 30.11.2026)",
     "hinweis": "C2-B/C9-B/C10-B: qualitative Haltung ohne Kampfwirkung; kein Implementierungsauftrag"
    },
-   "besitzstand": ".281 (Fachplan C Stufe C-1, Etappe 11 5cfdca91): Gewaltgrenze: report.attitude bucht nur mit kind (hostile/ally/stand_down) und Beleg, sonst attitude_social; Kampfhaltung genau ±20 bzw. 0 (kleinster Wert an der Schwelle, ENT-143); Haltungsnotizen memory.regard (Variante R1) mit regard-Prüfung, Projektion regardOf ohne Summe, überwundene Notiz als „earlier“; soziale Spanne state.social (Raumwechsel keine Begegnung); Extractor-Zeile PEOPLE WITH HISTORY nur bei Bedarf; ein Absatz im Narratorvertrag (NPC CONTINUITY). Gegenreview 2 Nr. 13/14: Envelope „harm or hostility in deed“, Rast zählt mit Dauer.",
+   "besitzstand": ".281 (Fachplan C Stufe C-1, Etappe 11 5cfdca91): Gewaltgrenze: report.attitude bucht nur mit kind (hostile/ally/stand_down) und Beleg, sonst attitude_social; Kampfhaltung genau ±20 bzw. 0 (kleinster Wert an der Schwelle, ENT-143); Haltungsnotizen memory.regard (Variante R1) mit regard-Prüfung, Projektion regardOf ohne Summe, überwundene Notiz als „earlier“; soziale Spanne state.social (Raumwechsel keine Begegnung); Extractor-Zeile PEOPLE WITH HISTORY nur bei Bedarf; ein Absatz im Narratorvertrag (NPC CONTINUITY). Gegenreview 2 Nr. 13/14: Envelope „harm or hostility in deed“, Rast zählt mit Dauer. .282 (K4, Gegenreview; S9/S11): Kampfhaltung nur mit eigener, nicht verneinter, gegen Alaric oder seine Seite gerichteter Tat (eigenes „his“ kein Ziel; Zusage, etwas zu verhindern, keine Verneinung); Meinungswechsel nur im selben Sachbezug.",
    "rest": "",
    "beobachtung": "Korpus: persönliche Läufe 1 Haltungsbuchung in 447 Extraktionen, OpenRouter 8 eindeutige in 729 (gleiches Modell); User21: Erzählung zeigte Anerkennung, Extractor meldete nichts; 10/82 soziale Erinnerungen enthalten Haltungssprache. .281: Entscheidungsbedarf Dauerfeindschaft nur in Worten, Gewohnheitsbeleg ohne Rast, Kampfhaltung von Partymitgliedern, Mindestdauer einer Rast; Extractor-System +166 Tokens statt Planwert ≤ +80 (T-02); T-01 nicht natürlich gemessen. Die vorher offenen Fragen Dauerfeindschaft nur in Worten und Gewohnheitsbeleg ohne Rast sind durch S11-B/ENT-143 und S10-B/ENT-136 entschieden; Mindestdauer und Haltung von Partymitgliedern getrennt offen. Mechanischer Nachweis bleibt. GPT-282-03/ENT-383: soziale Entwicklung nicht mit Händlerbegegnung gleichsetzen.",
    "bedingung": "Natürliche Bewährung und spätere Abnahme ausstehend; kein zusätzlicher Provideraufruf.",
@@ -5396,6 +5408,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -5903,8 +5919,8 @@
     "durch": "Nutzer (Forschung E, 30.11.2026)",
     "hinweis": "E-N1; Zielrichtung, keine Implementierungsfreigabe"
    },
-   "besitzstand": ".281 (E1-N1, Etappe 6 a0982660): eine Person mit Starterkit-Vorlage, eigenem Level im E-Band und keiner anderen etablierten Rolle als adventurer erhält beim ersten entity.sheet_set einmalig Waffe und Rüstung ihrer Klasse als E-Stücke; Qualität je Slot deterministisch nach 10/60/25/5/0 (gear.json instances.npc_starter_quality.E), Werte wie ein E-Angebot, Profil-Schnappschuss; eine gezeigte Waffe (armed) hat Vorrang; kein zweiter Satz, kein Aufwerten, kein PC-Scaling; D und höher ohne Gewichte gesperrt.",
-   "rest": "Gehaltene Objekte beim Materialisieren als etablierte Ausrüstung prüfen; S7-B/S8-A: rangpassende unspezifizierte Erstwaffe und Erstausstattung ehemaliger Abenteurer abgleichen, konkrete abweichende Ausrüstung schützen; S6-B einheitliche Waffentabelle. F-Kits ohne Profil-Schnappschuss bleiben technischer Rest.",
+   "besitzstand": ".281 (E1-N1, Etappe 6 a0982660): eine Person mit Starterkit-Vorlage, eigenem Level im E-Band und keiner anderen etablierten Rolle als adventurer erhält beim ersten entity.sheet_set einmalig Waffe und Rüstung ihrer Klasse als E-Stücke; Qualität je Slot deterministisch nach 10/60/25/5/0 (gear.json instances.npc_starter_quality.E), Werte wie ein E-Angebot, Profil-Schnappschuss; eine gezeigte Waffe (armed) hat Vorrang; kein zweiter Satz, kein Aufwerten, kein PC-Scaling; D und höher ohne Gewichte gesperrt. .282 (K7 95dfdb09; S6–S8): eine Waffenwertetabelle für Spieler und NPCs, gezeigte Waffe mit vollem Profil; nur nach Art benannte Erstwaffe eines (auch ehemaligen) Abenteurers rangpassend; beim ersten Bogen gehaltene Objekte sind die Ausrüstung.",
+   "rest": "F-Kits ohne Profil-Schnappschuss bleiben technischer Rest; Stärke neuer E-Abenteurer und F-Gegner mit Qualitätswaffen beobachten.",
    "bedingung": "Kleiner späterer Konsistenzpunkt nach .277, gesonderter Auftrag.",
    "leitplanke": "Kein PC-Scaling, kein automatisches Umrüsten bekannter NPCs, keine Erzeugung weiterer Gegenstände bei Wiederkehr/Partybeitritt/Reload. Vermögen, Herkunft und individuelle Zustimmung bleiben.",
    "einwaende": [],
@@ -5963,6 +5979,10 @@
     [
      "Nutzerentscheidungen S1–S15 (GR1)",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/6fcf20f64b041893060d10f097b3f44f10c5f305/avereth-engine/docs/BUILD_281_ETAPPEN.md#L1323"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ],
    "quellen_d": "",
@@ -6506,14 +6526,14 @@
    "id": "KAMPF-09",
    "domaene": "KAMPF",
    "titel": "Gegnerinitiative, First Strike, Tier- vs. Intelligenzverhalten",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21-Fortsetzung R2-05, 30.11.2026)",
-    "hinweis": "First Strike für beide Seiten abgeschafft (ENT-116); umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K3 reach umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend); S1–S4 für den Korrekturpatch entschieden (ENT-369–372)."
+    "hinweis": "First Strike für beide Seiten abgeschafft (ENT-116); umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K3 reach umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend); S1–S4 für den Korrekturpatch entschieden (ENT-369–372).; S1/S2 mit GPT-282-01/02 in .282 umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend); S3/S4 erhalten"
    },
-   "besitzstand": ".208: Haupt-/Nebenaktion, echter Hinterhalt getrennt. .277 (R2-05): kein First Strike mehr; offene Angriffe in regulärer Initiative mit den Bändern des eigenen Zuges, erklärte Phase übertragen, unmögliche Eröffnung bucht nichts, Hinterhalt unverändert; auch zugesagte NPC-Angriffe warten auf ihren Zug. .279 (K3, User22 R5): Zielwahl nach tatsächlicher Reichweite (reach): ein unerreichbarer letzter Angreifer weicht einem in diesem Zug erreichbaren Gegner (Legalität des Produkts als Trockenlauf); Vergeltung in Reichweite, erklärte Ziele, Schutz, instinktive Ausnahme unverändert.",
-   "rest": "S1-B/S2-C (ENT-369/370), präzisiert durch GPT-282-01/02 (ENT-381/382): intelligente Gegner einschließlich geeigneter Kreaturen (Goblin Chief) und Ganzzug-Sprint in vorhandener Solo-/Gruppengeometrie. S3-A/S4-A unverändert; keine Geometrievereinheitlichung.",
+   "besitzstand": ".208: Haupt-/Nebenaktion, echter Hinterhalt getrennt. .277 (R2-05): kein First Strike mehr; offene Angriffe in regulärer Initiative mit den Bändern des eigenen Zuges, erklärte Phase übertragen, unmögliche Eröffnung bucht nichts, Hinterhalt unverändert; auch zugesagte NPC-Angriffe warten auf ihren Zug. .279 (K3, User22 R5): Zielwahl nach tatsächlicher Reichweite (reach): ein unerreichbarer letzter Angreifer weicht einem in diesem Zug erreichbaren Gegner (Legalität des Produkts als Trockenlauf); Vergeltung in Reichweite, erklärte Ziele, Schutz, instinktive Ausnahme unverändert. .282 (K9 a737bef2, Gegenreview f8044bb9; Produkt c31c7847): Sprint als Ganzzug aus zwei legalen Bandschritten für Alaric (Befehl, HUD), Begleiter und Gegner auf Gruppenlinie und im relativen Solokampf, ohne Teilbuchung, Flucht oder Angriff; ein Gegner, den ein Schritt nicht in Reichweite bringt, sprintet heran; taktische Akteure (Charakterbogen, humanoider Körperbau, sapient – Goblin Chief) dürfen einen gefährlicheren Fernangreifer verfolgen, nie Pflicht; Tiere nehmen den Erreichbaren; Schutzbefehle und erklärte Ziele gehen vor; Sprint auf Fliehende ist die Verfolgung mit Wurf.",
+   "rest": "",
    "bedingung": "Spielgefühl/Balance ohne First Strike in User22 beobachten (langsamer F-Rang gegen viele schnellere Gegner); Forschung E",
    "leitplanke": "keine Gegner-KI-Simulation",
    "einwaende": [],
@@ -6612,6 +6632,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ],
    "quellen_d": "U02 Z7, U04 Z3, U18_04 Z5",
@@ -6621,14 +6645,14 @@
    "id": "KAMPF-10",
    "domaene": "KAMPF",
    "titel": "Bewegliche, verwundbare Gegner (z. B. Magier) gegen Fernkampf-Dominanz",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "gewünscht",
     "durch": "Nutzer (Spielerfeedback)",
     "hinweis": ""
    },
-   "besitzstand": "",
-   "rest": "einzelne schwache Arten mit zwei Bändern Bewegung oder Mobilitätsfähigkeit",
+   "besitzstand": ".282 (S2, K9): Sprint für alle Kämpfer als allgemeines Gegenmittel gegen das Kiting zurückweichender Fernkämpfer (Gegner erreichen den Magier deutlich früher).",
+   "rest": "einzelne schwache Arten mit eigener Mobilitätsfähigkeit; Kampfdauer nach S1/S2 in der natürlichen Abnahme beobachten",
    "bedingung": "Balance-Forschung E",
    "leitplanke": "kein pauschaler Nerf aus Einzelfall",
    "einwaende": [],
@@ -6665,6 +6689,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ],
    "quellen_d": "U05C Z3",
@@ -7161,7 +7189,7 @@
     "durch": "Kanon",
     "hinweis": ""
    },
-   "besitzstand": "Autoloot, Qualitätsstufen, Gebotsverkauf mehrerer Teile",
+   "besitzstand": "Autoloot, Qualitätsstufen, Gebotsverkauf mehrerer Teile; .282 (K2 addd9f5e, E2-A): zweites gleichnamiges Stück nur mit eigener Evidenz; freie Behälterworte, Mengen oder Wiederholungen genügen nicht, auch nicht gegen ein Stück in fremder Hand; ein TAKE nimmt nur das Ding seiner Worte.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -7215,6 +7243,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ],
    "quellen_d": "141#71–87",
@@ -9118,8 +9150,8 @@
     "durch": "Nutzer (Forschung D, 30.11.2026)",
     "hinweis": "N1-B: ein variabler Platz als Einführungsregel; kein Implementierungsauftrag"
    },
-   "besitzstand": "Boardvalidierung und Qualitätsfilter, Tagesboard mit Folgetag (.208), 4 Jagden + 1 Dungeonräumung; .281 (Fachplan D Stufe D1a, Etappe 12 87016676): variabler Platz statt einer Jagd (3 Jagden + 1 Räumung + 1 variabel bzw. 4 + 1), Einstiegsjagd bleibt unter den Jagden, Ersatzjagd aus derselben Antwort, sonst vier gültige Angebote, ohne zusätzlichen Aufruf; Schalter boardVariable (Standard an) nur für neue Bretter.",
-   "rest": "S14-B/ENT-377, GPT-282-04/ENT-384: auf erstem Brett tatsächlich gültigen Anfängerauftrag garantieren, auch wenn Generatorantwort und Ersatzjagd ungeeignet sind. Vorhandene Prüfungen, Brettzusammensetzung und spätere regionale Bretter erhalten; keine zusätzlichen regulären Modellanfragen.",
+   "besitzstand": "Boardvalidierung und Qualitätsfilter, Tagesboard mit Folgetag (.208), 4 Jagden + 1 Dungeonräumung; .281 (Fachplan D Stufe D1a, Etappe 12 87016676): variabler Platz statt einer Jagd (3 Jagden + 1 Räumung + 1 variabel bzw. 4 + 1), Einstiegsjagd bleibt unter den Jagden, Ersatzjagd aus derselben Antwort, sonst vier gültige Angebote, ohne zusätzlichen Aufruf; Schalter boardVariable (Standard an) nur für neue Bretter. .282 (K3 addd9f5e, Gegenreview; S14/GPT-282-04, board-5.7): das erste Brett einer neuen Kampagne trägt tatsächlich eine Einstiegsjagd; fehlt sie in Antwort und Ersatzjagd, setzt die Engine ohne weiteren Aufruf unter allen Brettprüfungen eine ein (nie am Ort der Ersatzjagd im variablen Platz); ohne geeigneten Ort Notiz „S14 limit“; spätere Bretter unverändert.",
+   "rest": "Tageswechsel und Folgetag; Startbrettlänge in der natürlichen Abnahme beobachten.",
    "bedingung": "Phase 1 mit QUEST-01; keine dauerhafte Quote.",
    "leitplanke": "Tagesboard-Stabilität, bestehende Erfüllbarkeits-/Qualitätsfilter und Ranggrenzen erhalten.",
    "einwaende": [],
@@ -9175,6 +9207,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ],
    "quellen_d": "K08, U07 Z25–29",
@@ -10061,14 +10097,14 @@
    "id": "HANDEL-04",
    "domaene": "HANDEL",
    "titel": "Erstgebot direkt verbindlich; eine Preisquelle und Preistransparenz",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "gewünscht",
     "durch": "Nutzer (Spielerfeedback)",
     "hinweis": ""
    },
-   "besitzstand": "",
-   "rest": "",
+   "besitzstand": ".282 (K6 95dfdb09, Gegenreview; S13/GPT-282-03): ein Angebot bindet je Begegnung – keine Preiserhöhung offener Positionen durch denselben Verkäufer in derselben Begegnung (auch nicht nach Rast in fortlaufender Anwesenheit), Senkung möglich, spätere Begegnung darf neu bepreisen.",
+   "rest": "Erstgebot als einzige Preisquelle über Begegnungen hinweg und Preistransparenz nicht gebaut.",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -10122,6 +10158,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ],
    "quellen_d": "U12 Z23–37, R263",
@@ -24073,7 +24113,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "S1-B: Intelligente Gegner dürfen einen gefährlichen Fernkämpfer gezielt verfolgen, auch wenn ein anderes Ziel erreichbar ist. Instinktive Tiere bevorzugen erreichbare Ziele. Keine Pflichtverfolgung aller Magier, kein Aggrosystem; bestehende legitime taktische Prioritäten, Legalität und Flucht erhalten. Präzisiert die Mindestkorrektur reach aus .279 (ENT-273) für intelligente Gegner. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen. GPT-282-02/ENT-382: vorhandenes fixed.sapient allein ist für intelligente Kreaturen nicht ausreichend; tatsächlichen Goblin-Chief-Pfad berücksichtigen, spätere Sapienzarchitektur unberührt.",
+   "grund": "S1-B: Intelligente Gegner dürfen einen gefährlichen Fernkämpfer gezielt verfolgen, auch wenn ein anderes Ziel erreichbar ist. Instinktive Tiere bevorzugen erreichbare Ziele. Keine Pflichtverfolgung aller Magier, kein Aggrosystem; bestehende legitime taktische Prioritäten, Legalität und Flucht erhalten. Präzisiert die Mindestkorrektur reach aus .279 (ENT-273) für intelligente Gegner. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend. GPT-282-02/ENT-382: vorhandenes fixed.sapient allein ist für intelligente Kreaturen nicht ausreichend; tatsächlichen Goblin-Chief-Pfad berücksichtigen, spätere Sapienzarchitektur unberührt.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GR1, S1-B)",
@@ -24097,6 +24137,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24106,7 +24150,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "S2-C: Spieler, Begleiter und Gegner können zwei legale Distanzbandschritte als Ganzzugaktion ausführen, ohne Angriff oder weitere Aktion. Keine freie Zusatzbewegung; bestehende Geometrie und Grenzen erhalten. Gemeinsam mit S1 gegen dominante Kiting-Strategien prüfen. Falls größere Aktions-/Geometriearchitektur nötig, Umfang gesondert entscheiden. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen. GPT-282-01/ENT-381: auch relativer Solokampf ohne enc.line; zwei legale Schritte als Ganzzug, keine Teilbuchung oder Flucht.",
+   "grund": "S2-C: Spieler, Begleiter und Gegner können zwei legale Distanzbandschritte als Ganzzugaktion ausführen, ohne Angriff oder weitere Aktion. Keine freie Zusatzbewegung; bestehende Geometrie und Grenzen erhalten. Gemeinsam mit S1 gegen dominante Kiting-Strategien prüfen. Falls größere Aktions-/Geometriearchitektur nötig, Umfang gesondert entscheiden. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend. GPT-282-01/ENT-381: auch relativer Solokampf ohne enc.line; zwei legale Schritte als Ganzzug, keine Teilbuchung oder Flucht.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GR1, S2-C)",
@@ -24133,6 +24177,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24142,7 +24190,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "S3-A: Zunächst S1/S2 beobachten; keine Nahkampfbindung, kein Abfangen und keine Gelegenheitsangriffe im Korrekturpatch. Spätere gesondert entschiedene Schutzrollen bleiben erhalten; keine dauerhafte Verwerfung dieser Forschung. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "grund": "S3-A: Zunächst S1/S2 beobachten; keine Nahkampfbindung, kein Abfangen und keine Gelegenheitsangriffe im Korrekturpatch. Spätere gesondert entschiedene Schutzrollen bleiben erhalten; keine dauerhafte Verwerfung dieser Forschung. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. In .282 als Erhalt geprüft (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GR1, S3-A)",
@@ -24162,6 +24210,10 @@
     [
      "Abnahme .281 – Entscheidungsbedarf",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24171,7 +24223,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "S4-A: Fluchtregel und Fluchtmalus aus dem bestehenden Produkt unverändert; keine gleichzeitige Balanceänderung im Sprint-/Zielwahlpaket. Historische Alternativen sind kein aktueller Auftrag. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "grund": "S4-A: Fluchtregel und Fluchtmalus aus dem bestehenden Produkt unverändert; keine gleichzeitige Balanceänderung im Sprint-/Zielwahlpaket. Historische Alternativen sind kein aktueller Auftrag. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. In .282 als Erhalt geprüft (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GR1, S4-A)",
@@ -24191,6 +24243,10 @@
     [
      "Abnahme .281 – Entscheidungsbedarf",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24200,7 +24256,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "S6-B: Bei gleichem Rang, gleicher Qualität und gleichem Waffentyp gilt dieselbe Waffenwertetabelle. Kein künstlich schwächeres Profil nur aufgrund des Trägers. Konkrete bestehende Profilidentität erhalten; gezielte Balancegegenprobe, keine pauschale Neubalance. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "grund": "S6-B: Bei gleichem Rang, gleicher Qualität und gleichem Waffentyp gilt dieselbe Waffenwertetabelle. Kein künstlich schwächeres Profil nur aufgrund des Trägers. Konkrete bestehende Profilidentität erhalten; gezielte Balancegegenprobe, keine pauschale Neubalance. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GR1, S6-B)",
@@ -24218,6 +24274,10 @@
     [
      "Abnahme .281 – Entscheidungsbedarf",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24227,7 +24287,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "S7-B: Bei erster Ausstattung gilt eine nicht näher spezifizierte Waffe als rangpassende Standardausrüstung, sofern die Geschichte keine andere tatsächliche Ausrüstung etabliert. Kein Aufwerten bestehender Stücke bei Levelaufstieg, Wiederkehr oder Besitzwechsel. Nur vorhandene freigegebene Ränge. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "grund": "S7-B: Bei erster Ausstattung gilt eine nicht näher spezifizierte Waffe als rangpassende Standardausrüstung, sofern die Geschichte keine andere tatsächliche Ausrüstung etabliert. Kein Aufwerten bestehender Stücke bei Levelaufstieg, Wiederkehr oder Besitzwechsel. Nur vorhandene freigegebene Ränge. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GR1, S7-B)",
@@ -24248,6 +24308,10 @@
     [
      "Abnahme .281 – Entscheidungsbedarf",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24257,7 +24321,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "S8-A: Kein Ausschluss von rangpassender Erstausstattung allein wegen ehemaligen Berufs. Konkret etablierte abweichende Ausrüstung bleibt maßgeblich; kein automatisches späteres Aufwerten und keine neue D+-Freigabe. Präzisiert ENT-107/170, ohne diese für konkrete arme oder anders ausgestattete Personen aufzuheben. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen.",
+   "grund": "S8-A: Kein Ausschluss von rangpassender Erstausstattung allein wegen ehemaligen Berufs. Konkret etablierte abweichende Ausrüstung bleibt maßgeblich; kein automatisches späteres Aufwerten und keine neue D+-Freigabe. Präzisiert ENT-107/170, ohne diese für konkrete arme oder anders ausgestattete Personen aufzuheben. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GR1, S8-A)",
@@ -24276,6 +24340,10 @@
     [
      "Abnahme .281 – Entscheidungsbedarf",
      "recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#9-entscheidungsbedarf"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24285,7 +24353,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "S13-B: Während derselben Begegnung verbindliches Angebot; bei späterer Begegnung darf der Händler einen neuen Preis anbieten. Kein willkürlicher Preiswechsel im laufenden Gespräch, kein festes Zeitlimit, keine automatische Preis-/Lagerwirtschaft. Konkrete Annahmen, Restmengen und ausdrückliche Preisgrenzen schützen. Keine weitergehende Preistransparenz- oder Engine-Shop-Entscheidung. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen. GPT-282-03/ENT-383: Persönlichkeitsentwicklung oder eine dadurch neu nutzbare soziale Spanne ist keine neue Händlerbegegnung. S13 und echte ausgehandelte Preisänderungen erhalten.",
+   "grund": "S13-B: Während derselben Begegnung verbindliches Angebot; bei späterer Begegnung darf der Händler einen neuen Preis anbieten. Kein willkürlicher Preiswechsel im laufenden Gespräch, kein festes Zeitlimit, keine automatische Preis-/Lagerwirtschaft. Konkrete Annahmen, Restmengen und ausdrückliche Preisgrenzen schützen. Keine weitergehende Preistransparenz- oder Engine-Shop-Entscheidung. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend. GPT-282-03/ENT-383: Persönlichkeitsentwicklung oder eine dadurch neu nutzbare soziale Spanne ist keine neue Händlerbegegnung. S13 und echte ausgehandelte Preisänderungen erhalten.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GR1, S13-B)",
@@ -24310,6 +24378,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24319,7 +24391,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (gemeinsamer Gegenreview 1 zu .281, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "S14-B: Auf dem Startbrett einer neuen Kampagne einen geeigneten Anfängerauftrag garantieren; spätere Bretter spiegeln die regionale Auftragslage ohne erzwungenen L1-Auftrag oder PC-Skalierung. D1a, vorhandene Brettregeln und Einstiegsschutz gemeinsam prüfen; keine zusätzliche Modellanfrage oder Dauerquote. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. Umsetzung bzw. Erhalt am Produktabschluss prüfen. GPT-282-04/ENT-384: tatsächliches gültiges Einsteigerangebot auch bei ungeeigneter Generatorantwort sicherstellen; bloße Ablehnung ist keine Garantie.",
+   "grund": "S14-B: Auf dem Startbrett einer neuen Kampagne einen geeigneten Anfängerauftrag garantieren; spätere Bretter spiegeln die regionale Auftragslage ohne erzwungenen L1-Auftrag oder PC-Skalierung. D1a, vorhandene Brettregeln und Einstiegsschutz gemeinsam prüfen; keine zusätzliche Modellanfrage oder Dauerquote. Bestätigte Entscheidung für den Korrekturpatch nach .281; keine Produkt-, Budget- oder Spielfreigabe. In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend. GPT-282-04/ENT-384: tatsächliches gültiges Einsteigerangebot auch bei ungeeigneter Generatorantwort sicherstellen; bloße Ablehnung ist keine Garantie.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GR1, S14-B)",
@@ -24343,6 +24415,10 @@
     [
      "Bestätigte Nutzerentscheidungen E1–E3 und GPT-282-01–04 (01.12.2026)",
      "recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24352,7 +24428,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Gegenreview des .282-Patchplans, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "E1-B: `distinct_from` darf mehrere konkrete IDs tragen. Eine wirklich neue gleichnamige Person wird nur angelegt, wenn alle plausiblen gleichnamigen bekannten Kandidaten durch belegte Abgrenzung ausgeschlossen sind; sonst Mehrdeutigkeit erhalten und alle Kandidaten in der Korrektur benennen. Einzel-ID bleibt für einen Treffer geeignet; keine allgemeine Neulingserklärung, keine automatische dritte Person und kein Namenswissen aus Identitätsauflösung. Verbindliche Präzisierung für .282; Umsetzung und technische Abnahme ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
+   "grund": "E1-B: `distinct_from` darf mehrere konkrete IDs tragen. Eine wirklich neue gleichnamige Person wird nur angelegt, wenn alle plausiblen gleichnamigen bekannten Kandidaten durch belegte Abgrenzung ausgeschlossen sind; sonst Mehrdeutigkeit erhalten und alle Kandidaten in der Korrektur benennen. Einzel-ID bleibt für einen Treffer geeignet; keine allgemeine Neulingserklärung, keine automatische dritte Person und kein Namenswissen aus Identitätsauflösung. Verbindliche Präzisierung für .282; In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (E1-B)",
@@ -24372,6 +24448,10 @@
     [
      "Ursprünglicher Restabgleich und Entscheidungsvorlage",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/aa6f262419f7b5e0e2b759e746b1cf06260190af/recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#5-noch-erforderliche-nutzerentscheidungen"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24381,7 +24461,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Gegenreview des .282-Patchplans, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "E2-A mit GPT-Präzisierung: Kein neues Herkunftsfeld. Bei Personen und Orten braucht ein weiteres gleichnamiges Stück eine tatsächlich getrennte belegte Quelle/Identität oder tatsächlich zusätzlich erworbene/gezeigte Mehrmenge; unterschiedliche Behälterworte, bloßes Wiederbeschreiben, fehlender object.move oder eine erhöhte gemeldete Menge allein beweisen keinen neuen Bestand. Vorhandene konkrete Stücke, gültige Mehrmengen und getrennte Herkunft erhalten. Eine freiwillige eigenständig belegte Geschenkübergabe bleibt auch während eines unabhängigen TAKE möglich; sie wird nicht als dessen Erwerb oder bedingte USE-Ermächtigung behandelt. TAKE, Fund, Bindung und GIVE anhand tatsächlicher Autorität und Quelle trennen; keine zweite Gegenstandsbank und kein pauschales Namensverbot. Verbindliche Präzisierung für .282; Umsetzung und technische Abnahme ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
+   "grund": "E2-A mit GPT-Präzisierung: Kein neues Herkunftsfeld. Bei Personen und Orten braucht ein weiteres gleichnamiges Stück eine tatsächlich getrennte belegte Quelle/Identität oder tatsächlich zusätzlich erworbene/gezeigte Mehrmenge; unterschiedliche Behälterworte, bloßes Wiederbeschreiben, fehlender object.move oder eine erhöhte gemeldete Menge allein beweisen keinen neuen Bestand. Vorhandene konkrete Stücke, gültige Mehrmengen und getrennte Herkunft erhalten. Eine freiwillige eigenständig belegte Geschenkübergabe bleibt auch während eines unabhängigen TAKE möglich; sie wird nicht als dessen Erwerb oder bedingte USE-Ermächtigung behandelt. TAKE, Fund, Bindung und GIVE anhand tatsächlicher Autorität und Quelle trennen; keine zweite Gegenstandsbank und kein pauschales Namensverbot. Verbindliche Präzisierung für .282; In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (E2-A mit GPT-Präzisierung)",
@@ -24402,6 +24482,10 @@
     [
      "Ursprünglicher Restabgleich und Entscheidungsvorlage",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/aa6f262419f7b5e0e2b759e746b1cf06260190af/recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#5-noch-erforderliche-nutzerentscheidungen"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24411,7 +24495,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Gegenreview des .282-Patchplans, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "E3-C: Im ersten erzählenden Zug einer neuen Kampagne die Eigenart der Startstadt kompakt mit Spezialität, Wahrzeichen und Brauch zeigen, ohne falsche Erstbesuchsbehauptung und ohne neuen Besuchszähler; danach reguläre Kurzform bei Wiederkehr von außen. Lorebook #47–49 nur bei direktem Widerspruch angleichen. Keine zusätzlichen Pflichtfelder oder NPC-/Waren-/Questbuchungen, keine weiteren Siedlungsinhalte beauftragt. Verbindliche Präzisierung für .282; Umsetzung und technische Abnahme ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
+   "grund": "E3-C: Im ersten erzählenden Zug einer neuen Kampagne die Eigenart der Startstadt kompakt mit Spezialität, Wahrzeichen und Brauch zeigen, ohne falsche Erstbesuchsbehauptung und ohne neuen Besuchszähler; danach reguläre Kurzform bei Wiederkehr von außen. Lorebook #47–49 nur bei direktem Widerspruch angleichen. Keine zusätzlichen Pflichtfelder oder NPC-/Waren-/Questbuchungen, keine weiteren Siedlungsinhalte beauftragt. Verbindliche Präzisierung für .282; In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (E3-C)",
@@ -24431,6 +24515,10 @@
     [
      "Ursprünglicher Restabgleich und Entscheidungsvorlage",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/aa6f262419f7b5e0e2b759e746b1cf06260190af/recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#5-noch-erforderliche-nutzerentscheidungen"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24440,7 +24528,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Gegenreview des .282-Patchplans, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "GPT-282-01: S2-C gilt auch im Solokampf. Sowohl die bestehenden relativen Distanzbänder als auch die Partylinie unterstützen zwei legale Bandschritte als ausschließliche Ganzzugaktion; Legalität beider Schritte vor Buchung sicherstellen, keine ungewollte Teilbewegung oder Flucht, keine Angriffe oder weiteren Aktionen. Keine vorgezogene Vereinheitlichung der Geometrie; falls der vorhandene Rahmen nicht ausreicht, Umfang gesondert klären. Verbindliche Präzisierung für .282; Umsetzung und technische Abnahme ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
+   "grund": "GPT-282-01: S2-C gilt auch im Solokampf. Sowohl die bestehenden relativen Distanzbänder als auch die Partylinie unterstützen zwei legale Bandschritte als ausschließliche Ganzzugaktion; Legalität beider Schritte vor Buchung sicherstellen, keine ungewollte Teilbewegung oder Flucht, keine Angriffe oder weiteren Aktionen. Keine vorgezogene Vereinheitlichung der Geometrie; falls der vorhandene Rahmen nicht ausreicht, Umfang gesondert klären. Verbindliche Präzisierung für .282; In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GPT-282-01)",
@@ -24461,6 +24549,10 @@
     [
      "Ursprünglicher Restabgleich und Entscheidungsvorlage",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/aa6f262419f7b5e0e2b759e746b1cf06260190af/recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#5-noch-erforderliche-nutzerentscheidungen"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24470,7 +24562,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Gegenreview des .282-Patchplans, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "GPT-282-02: S1-B darf nicht allein von fixed.sapient abhängen, da es bei Kreaturen in .281 pauschal false ist. Geeignete bestehende Kampf-/Profilmerkmale müssen auch taktisch intelligente Kreaturen wie den Goblin Chief erfassen, während instinktive Tiere erreichbare Ziele bevorzugen. Kein verpflichtendes Verfolgen jedes Fernkämpfers, keine neue Aggrotabelle, keine Vorwegnahme der späteren Sapienz-/Lore- oder Gewaltarchitektur; taktische Entscheidung getrennt von Volk/Sapienz und Gewaltberechtigung. Verbindliche Präzisierung für .282; Umsetzung und technische Abnahme ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
+   "grund": "GPT-282-02: S1-B darf nicht allein von fixed.sapient abhängen, da es bei Kreaturen in .281 pauschal false ist. Geeignete bestehende Kampf-/Profilmerkmale müssen auch taktisch intelligente Kreaturen wie den Goblin Chief erfassen, während instinktive Tiere erreichbare Ziele bevorzugen. Kein verpflichtendes Verfolgen jedes Fernkämpfers, keine neue Aggrotabelle, keine Vorwegnahme der späteren Sapienz-/Lore- oder Gewaltarchitektur; taktische Entscheidung getrennt von Volk/Sapienz und Gewaltberechtigung. Verbindliche Präzisierung für .282; In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GPT-282-02)",
@@ -24492,6 +24584,10 @@
     [
      "Ursprünglicher Restabgleich und Entscheidungsvorlage",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/aa6f262419f7b5e0e2b759e746b1cf06260190af/recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#5-noch-erforderliche-nutzerentscheidungen"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24501,7 +24597,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Gegenreview des .282-Patchplans, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "GPT-282-03: Eine bedeutsame spätere gemeinsame Erfahrung kann bei durchgehender Anwesenheit gemäß S10 einen Persönlichkeitsanker ermöglichen, aber ein gewöhnlicher Routinekampf, Zeitablauf oder bloßer Ereignistyp garantiert keinen dauerhaften Anker. D3/D13 und tatsächlicher Gewohnheitsbeleg bleiben. Eine neue Entwicklungsmöglichkeit darf nicht zugleich eine neue Händlerbegegnung oder willkürliche Neubepreisung gemäß S13 auslösen. Vorhandene Daten und klare getrennte fachliche Lesarten nutzen; keine zweite Gedächtnis- oder Händlerzeitbank. Verbindliche Präzisierung für .282; Umsetzung und technische Abnahme ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
+   "grund": "GPT-282-03: Eine bedeutsame spätere gemeinsame Erfahrung kann bei durchgehender Anwesenheit gemäß S10 einen Persönlichkeitsanker ermöglichen, aber ein gewöhnlicher Routinekampf, Zeitablauf oder bloßer Ereignistyp garantiert keinen dauerhaften Anker. D3/D13 und tatsächlicher Gewohnheitsbeleg bleiben. Eine neue Entwicklungsmöglichkeit darf nicht zugleich eine neue Händlerbegegnung oder willkürliche Neubepreisung gemäß S13 auslösen. Vorhandene Daten und klare getrennte fachliche Lesarten nutzen; keine zweite Gedächtnis- oder Händlerzeitbank. Verbindliche Präzisierung für .282; In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GPT-282-03)",
@@ -24523,6 +24619,10 @@
     [
      "Ursprünglicher Restabgleich und Entscheidungsvorlage",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/aa6f262419f7b5e0e2b759e746b1cf06260190af/recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#5-noch-erforderliche-nutzerentscheidungen"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },
@@ -24532,7 +24632,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Gegenreview des .282-Patchplans, 01.12.2026)",
    "gueltig": "gilt",
-   "grund": "GPT-282-04: S14-B verlangt einen tatsächlich geeigneten Anfängerauftrag auf dem ersten Brett einer neuen Kampagne, nicht bloß die Ablehnung eines ungeeigneten Bretts. Fehlendes oder ungültiges Einsteigerangebot über gültige vorhandene Ersatzmöglichkeiten bzw. einen eng begrenzten, regelkonformen Ersatzpfad absichern; auch wenn Generatorantwort und fallback_hunt keinen geeigneten Anfängerauftrag enthalten. Bestehende Habitat-, Konflikt-, Brett- und Wissensprüfung erhalten, keine zusätzlichen regulären Modellaufrufe und keine Änderung späterer Bretter. Kann die Garantie mit dem vorhandenen Rahmen nicht erfüllt werden, die konkrete Grenze statt fingierter Erfüllung offenlegen und vor größerer Architekturänderung gesondert entscheiden. Verbindliche Präzisierung für .282; Umsetzung und technische Abnahme ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
+   "grund": "GPT-282-04: S14-B verlangt einen tatsächlich geeigneten Anfängerauftrag auf dem ersten Brett einer neuen Kampagne, nicht bloß die Ablehnung eines ungeeigneten Bretts. Fehlendes oder ungültiges Einsteigerangebot über gültige vorhandene Ersatzmöglichkeiten bzw. einen eng begrenzten, regelkonformen Ersatzpfad absichern; auch wenn Generatorantwort und fallback_hunt keinen geeigneten Anfängerauftrag enthalten. Bestehende Habitat-, Konflikt-, Brett- und Wissensprüfung erhalten, keine zusätzlichen regulären Modellaufrufe und keine Änderung späterer Bretter. Kann die Garantie mit dem vorhandenen Rahmen nicht erfüllt werden, die konkrete Grenze statt fingierter Erfüllung offenlegen und vor größerer Architekturänderung gesondert entscheiden. Verbindliche Präzisierung für .282; In .282 umgesetzt und technisch abgenommen (Produkt c31c7847, Abnahme .282); natürliche Abnahme und GPT-Diffreview ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.",
    "aliase": [],
    "kennungen": [],
    "seit": "01.12.2026 (GPT-282-04)",
@@ -24552,6 +24652,10 @@
     [
      "Ursprünglicher Restabgleich und Entscheidungsvorlage",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/aa6f262419f7b5e0e2b759e746b1cf06260190af/recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#5-noch-erforderliche-nutzerentscheidungen"
+    ],
+    [
+     "Abnahme .282 §3 (Stand der Nutzerentscheidungen)",
+     "recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md#3-stand-der-nutzerentscheidungen"
     ]
    ]
   },

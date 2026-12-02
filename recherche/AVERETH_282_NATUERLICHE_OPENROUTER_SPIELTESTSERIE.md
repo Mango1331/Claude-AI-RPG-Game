@@ -340,3 +340,114 @@ Die positiven Befunde sind tatsächliche Spielabläufe und keine Offline-Proben:
 7. Die Bewertung von Erzählqualität und Plausibilität ist meine Lesart der Archive. Die unabhängige GPT-Auswertung steht aus.
 
 **Keine Freigabe.** Diese Serie ist eine Beobachtung, keine Abnahme. Über weitere Schritte entscheiden die unabhängige GPT-Auswertung und der Nutzer.
+
+## 12. Gemeinsamer Abgleich mit den unabhängigen GPT-Reviews A–C
+
+**02.12.2026 · GPT · Dokumentationsbasis `76cdca7414381e02d52d98c11b2417d4bb71db19`, Produktbasis `920d1d7b8e4e5bcf0927bbdf91431c52473b4310`.** Dieser Ergänzungsteil vergleicht den oben unverändert erhaltenen Claude-Bericht mit allen 24 Befundgruppen der drei GPT-Einzelreviews. Die Bewertungen und Prioritäten unten sind Reviewerempfehlungen. Der Nutzer hat den Abgleich beauftragt. Über Verhalten, Patchumfang und Spielfreigabe entscheidet er anschließend.
+
+Quellen sind [Warrior A](../testrun_10b/openrouter-20261202-282-naturserie/GPT_REVIEW_A_WARRIOR.md), [Mage B](../testrun_10b/openrouter-20261202-282-naturserie/GPT_REVIEW_B_MAGE.md), [Rogue C](../testrun_10b/openrouter-20261202-282-naturserie/GPT_REVIEW_C_ROGUE.md) und die [Originalarchive](../testrun_10b/openrouter-20261202-282-naturserie/README.md). M bezeichnet den nullbasierten Nachrichtenindex ohne JSONL-Metadaten. Claudes Z bezeichnet den Spielerzug innerhalb der Kampagne. Bei Fortsetzungen zählen manche Runneranzeigen abschnittslokal.
+
+### 12.1 Gesamteinschätzung und eigene Prüfungen
+
+Zustimmung zu den belegten positiven Abläufen in §4 und zu den Abdeckungsgrenzen in §11. Drei Kampagnen zeigen funktionierende Gildenabrechnung, Kämpfe, Fortschritt, autonome Begleiter und Fortsetzung im selben Build. Aufsuchen ist in B einschließlich Abgabe und in C bis READY nachgewiesen. C zeigt einen angenommenen Skilldurchbruch. Ausrüstungskäufe, Quellenlernen, Bergung, Teilstufen, obere F-Dungeons und die weiteren benannten Lücken bleiben offen.
+
+Die Gesamturteile „gut spielbar“ und „Engine hielt ihre Autorität durchgehend“ sind enger zu lesen. Die gezeigten Grenzen und Sperren schützen viele mechanische Folgen. Gleichzeitig erzeugt das Zusammenspiel aus falscher Prosa, verlorener Zweckzuordnung und erneut bestätigter Zahlung einen realen wirtschaftlichen Nachteil in C. B und C zeigen wiederkehrende Orts-/Aktionskonflikte. A3 verliert über einen langen Zeitraum Kampf- und Questfortschritt. Das begründet gezielte weitere Arbeit an diesen Pfaden.
+
+**Eigene Evidenz aus der Übernahme und diesem Abgleich**
+
+- Alle neun Vollarchive und sämtliche darin gelisteten Dateien per SHA-256 geprüft. Alle inneren Prüfsummen stimmen. Die Nachrichten-/Eventpräfixe der Fortsetzungen und separaten Eventexports stimmen überein. 34 + 70 + 70, 70 + 70 + 70 und 70 + 70 + 70 neue Spielereingaben ergeben 594.
+- Alle drei Endchats mit `foldChat` aus dem gepinnten Produkt .282 selbst ausgeführt. Ergebnis jeweils 0 Foldfehler und 0 Foldabbrüche. A endet Turn 158 am Schilfschneiderlager mit 159 cp, B Turn 200 am Tailrace mit 115 cp, C Turn 184 in der Glassmere-Gildenhalle mit 210 cp. Das belegt den vorhandenen Eventzustand. Die Prüfung umfasst keine erneute Modellinterpretation der Prosa.
+- Physisches Journal selbst aggregiert, einschließlich `settle` für den abgebrochenen Request. 2.453 Requests und 1,361789736 USD stimmen. Kontostandabgleich bei OpenRouter ist Claudes dokumentierter Nachweis. Eigener Kontozugriff erfolgte nicht.
+- Für diesen Abgleich nochmals die Originalstellen C M231–246 und M269–273 sowie A M244–246 gelesen. Kauf-/Zahlungszuordnung und Anspruchsabrechnung am .282-Code nachgelesen. Die ursprünglichen Einzelreviews enthalten darüber hinaus eigene statische Codeprüfungen und gezielte Originalbelege.
+- Keine neue Node-Gesamtsuite oder ST-/Browserabnahme ausgeführt. Das Verhalten bei neuen Modellantworten und die endgültige technische Ursache jedes Prüfkandidaten sind damit noch offen.
+
+**Dokumentationsbefund** Die äußere Prüfsumme der Serien-README gehört noch zur Erstfassung `99d9e893`, vor den Review-Links. Alle anderen darin erfassten Dateien stimmen. Die beim Verlinken dieses Abgleichs erneuerte README-Prüfsumme ändert keine Runoriginale oder inneren Manifeste.
+
+### 12.2 Vollständiger Abgleich aller 24 GPT-Befundgruppen
+
+Die Kurzkennungen A01 bis C08 stehen hier ausschließlich für `GPT-OR282-` im jeweiligen Einzelreview.
+
+| GPT | Bezug im Claude-Bericht | Gemeinsame Bewertung und Ergänzung |
+|---|---|---|
+| A01 | §5.1 Registrierung | Zustimmung zur Vorgriffsnarration. Zusätzlich die bereits erklärte Zahlung im kanonischen Gebührenpfad prüfen. Registrierung und 20 cp wurden am Ende genau einmal gebucht. B01 bestätigt die Reibung, C M9 ist der positive Vergleich. |
+| A02 | §5.3 Personenidentität | Ergänzung aus A mit drei Clerk-IDs. Erste zwei unmittelbar aufeinanderfolgende Gildenszenen sind verdächtig. Unterschiedliche Mitarbeiter bleiben möglich. |
+| A03 | §3 A und §4 Party | Owains Gegenangebot belegt Autonomie. Seine spätere erzählte Annahme wird nach Reisehalt wegen Präsenz verworfen. Nur Wynn ist gebuchtes Mitglied. Annahmezeitpunkt, Angebot und Reisechronologie gezielt prüfen. |
+| A04 | §4 Welt/PULSE | Zustimmung zum echten Reisehalt. Abgelehnte Ankünfte und schließlich fortgesetzte Reise allein begründen keinen weiteren Pflichtfix. |
+| A05 | §3 A und §5.5 | Wesentliche Präzisierung. Nach dem ersten großen Schlangensieg folgen 69 Eingaben ohne Kampf, Aufstieg, Auszahlung oder Ortsbuchung. Der Spieler versucht M245 einen bedingten Gegenangriff. 61 gehaltene PULSE-Fenster und persistente Bedrohung tragen den Stillstand. |
+| A06 | §3 A und §7 | Zusätzliche Beobachtung zur Populationszuordnung zweier großer Schlangen und zur Differenz zwischen Beschreibung und Profil. Aktiver Jagdvertrag bleibt offen. Gleichartige Namen begründen keinen Killcredit. |
+| A07 | §4 Erinnerung | Erinnerungen funktionieren in Teilen. Neue Vertragsbedingungen gehen in späteren Threadmeldungen teils verloren. Die automatische Warnung zur Denner-Absprache M38 prüft die Anwesenheit nach der Reise und ist ein Fehlalarm. |
+| A08 | §1 Fortsetzungen und §9 Messung | Ergänzung zum Testwerkzeug. Abschnittslokaler Index greift auf kumulative Evaluation zu. Einige Orts-/Ressourcenanzeigen fortgesetzter Berichte sind dadurch falsch zugeordnet. |
+| B01 | §5.1 und §5.2 | Zustimmung und gemeinsame Untersuchung mit A01. `money_not_found`, danach pending trotz erklärter Registrierung und Zahlung. Genau eine spätere Gebührenbuchung. |
+| B02 | §5.1 Kampf | Zustimmung zur Abweichung der Prosa. Dervin tötet mit seiner Dolchsignatur, die Antwort beschreibt eine Armbrust. Seine hohe E-Stärke ist in der Rangwelt zulässig. Keine daraus folgende Balanceentscheidung. |
+| B03 | §3 B und §6.1 | Wesentliche Ergänzung. Wiederholte konkrete Aufbrüche/Annäherungen führen zu NOTHING TO BOOK bzw. widersprüchlichem Szenenrahmen. 14 Eingaben M385–412 bleiben am gleichen mechanischen Ort. Lokaler Standpunkt und wirklicher Ortswechsel müssen anhand der Originale unterschieden werden. |
+| B04 | §5.3 | Zustimmung zur Identitätsfrage, eingeschränkte Sicherheit der Dublettenbehauptung. Automatische Ankerwarnungen müssen gegen die in .282 erlaubte bedeutsame gemeinsame Erfahrung im selben Aufenthalt geprüft werden. |
+| B05 | §4 Gilde und §7 | Zustimmung. Fenmill-Aufsuchauftrag vollständig abgerechnet. Grotto-Vertrag bleibt offen. Ein behauptetes READY oder friedliches Gespräch belegt keine Räumung. |
+| B06 | §3 B und §5.7 | Zusätzlicher konkreter Klassifikationsfall. Zustimmung zu Dervins gewöhnlichem Reisevorschlag wird als ungültiges `offer.accept` ausgegeben. Neu formulierte Reise gelingt. Ursache von A03 getrennt nachstellen. |
+| B07 | §3 B und §6.4 | Zustimmung zum erheblichen Ermittlungs-/Gesprächsanteil. Zahlreiche tatsächliche Ortswechsel unterscheiden den Verlauf von A05. Erhaltene Weltfolgen und Bedrohungsrahmen beobachten. |
+| B08 | §1 und §9 | Bestätigung des Werkzeugfehlers A08. Der tatsächliche B-Endort ist der Tailrace, unabhängig von fehlerhaften Abschnittszeilen. |
+| C01 | §5.2 Übernachtung und §4 Versorgung | Materielle Ergänzung. M239 freie Zahlung 4 cp ohne `service.granted`, M245 weitere 2 cp für Unterkunft. Das Paket sollte laut Prosa insgesamt 4 cp kosten. Leistungszuordnung ging verloren. |
+| C02 | §5.2 Dorn | Zustimmung zur Preis-/Auswahlreibung. Entscheidende Einschränkung ist die Börse von 60 cp. Die diskutierten 80/110/120 cp waren unbezahlbar. Zusätzlich klären, ob der gewünschte gemeinsame Kauf ungewollt in unabhängige Befehle zerfällt. |
+| C03 | §3 C und §4 Party/Handel | Im Claude-Bericht fehlt der wirtschaftliche Nachteil. M270 zahlt den regulären 35-cp-Anspruch korrekt aus. M273 zieht eine neue freie Zahlung für denselben Zweck weitere 35 cp vom PC ab. |
+| C04 | §5.4 | Zustimmung zur erfundenen Waffe. Ergänzung zur fehlenden Besitz-/Aktionsbindung und falschen Rückmeldung. In M331 wird Schleuderschuss auf Basic Attack abgebildet, M343 bleibt rein erzählt. Mechanische Fernkampfwaffe und Phantomtreffer sind nicht belegt. |
+| C05 | §6.1 und §3 C | Zusätzlicher wiederkehrender Szenenkonflikt, passend zu B03. Erzählte Weide/Wölfe bei mechanischem Gildenrahmen und leere Annäherungsaktion M387. Andere Ablehnungen schützen korrekt Reichweite und Aktionsgrenzen. |
+| C06 | §4 Erinnerung und §5.3 | Teilweise Zustimmung, konkrete Identität und Threadquelle je Zeitpunkt prüfen. Fehlende `thread.text`-Felder und Sprecherzuordnung sind untersuchbar. Ablehnungszahlen allein begründen keine Fehlerzahl. |
+| C07 | §3 C und §7 | Präzisierung des offenen Runendes. Aufsuchanker M410 erreicht und READY. Letzte Rückkehr enthält GO, eine formale Abgabe ist nicht eindeutig belegt. Acht abgeschlossene Aufträge insgesamt bleiben richtig. |
+| C08 | §5.6, §6.4, §9 | Zustimmung zur Lokalisierungsreibung und zu Modellspielergrenzen. Werkzeugbeobachtung aus A08/B08 gilt als bekannter Pfad. C-Einzelreview hatte ihn nicht selbst erneut am Quelltext reproduziert. |
+
+### 12.3 Materielle Abweichungen und Korrekturen der Lesart
+
+**Erfüllter Partyanspruch, C03**
+
+Claudes Bericht belegt korrekt je 35 cp aus dem Wolfsvertrag. Der weitere Verlauf verändert die wirtschaftliche Bewertung. Die Antwort M270 fordert die Teilung erzählerisch noch ein, während die Events bereits `party.claim amount=35, paid=35` und die NPC-Gutschrift enthalten. M271 erklärt der Spieler ausdrücklich denselben gleichen Vertragsanteil. M273 bestätigt er eine neue freie Zahlung. PC-Börse 109 → 74 cp, zusätzliche Transaktion 35 cp an Corren. Es gibt keinen zweiten Anspruch und keine zweite NPC-Börsengutschrift. Belegt ist der zusätzliche PC-Abfluss für denselben bereits erfüllten Zweck. Die Bestätigung der Karte ist vorhanden. Eine automatische doppelte Gildenabrechnung liegt deshalb als Ursache fern. Die Empfehlung ist, zuerst die Rückmeldung der nachträglichen Abrechnung beim kombinierten GO/Turn-in und die folgende Zweckzuordnung zu prüfen. Zusätzliche ausdrücklich freiwillige Geschenke müssen möglich bleiben.
+
+**Unterkunftspaket, C01**
+
+Die Aussage in §5.2, es sei jeweils korrekt und genau einmal gebucht worden, reicht für diesen Ablauf nicht. M232 erzeugt das 2-cp-Unterkunftsangebot. Whitlow nennt bereits dort und erneut M234/M236 den Gesamtpreis 4 cp für Loft und Essen für beide. Der explizite Paketkauf M235 wird nicht abgewickelt. M237 verliert die Zweckbindung, M239 bucht 4 cp als freie Zahlung, M245 kauft der Planner das alte 2-cp-Unterkunftsangebot. Es fließen 6 cp. Der Schutz gegen ein zweites Bezahlen derselben Karte in M241 funktioniert. Das erforderliche Korrekturziel betrifft den autorisierten Kauf und seine Leistung. Die allgemeine freie Zahlung soll ihren eigenen Weg behalten.
+
+Bei dieser Nachprüfung werden auch die Indizes im C-Einzelreview präzisiert. M231 und M233 sind Spielereingaben. Das mechanische Unterkunftsangebot steht in M232, die wiederholte Gesamtpreisrede in M234. Der Zahlungsbefund bleibt durch M239/M245 belegt.
+
+**Dorn und Kaufkraft, C02**
+
+Der konkrete Paketkauf war bei 60 cp in der Börse zu keinem der genannten Preise finanzierbar. Der Ablehnungsgrund „nicht genug Geld“ ist korrekt. Die Hypothese „Waren außerhalb des Katalogs“ erklärt damit nicht allein den fehlenden Gesamtkauf. Weiter zu prüfen sind die tatsächlich zurückgewiesene Preisoption, das Mengen-/Positionsmodell und die Autorisierung des gebuchten Haken-Teilkaufs. Das Original weist getrennte Preise/Befehle aus. Ein atomar gespeichertes Paket ist für M49 bisher nicht belegt. Eine neue allgemeine Handelsarchitektur lässt sich daraus nicht ableiten.
+
+**Schlangenstillstand, A05**
+
+§5.5 beschreibt wiederholtes abgelehntes Zuschnappen und einen Spieler, der nie angreift. Tatsächlich gibt es in A3 eine `attack_commitment`-Ablehnung. M245 enthält eine vom Planner erkannte bedingte Gegenattacke, die bei der tatsächlichen Entfernung nicht gebucht wird. M246 nimmt die vorausgegangene Lunge erzählerisch zurück. Die Schlange bleibt als Bedrohung erhalten. Lange Wach-/Wartefolgen, widersprüchliche Prosa und unterdrückte PULSE-Gelegenheiten verstärken sich. Die Ursachenprüfung soll die Übernahme eines tatsächlich belegten Abzugs und den Fortschritt ausdrücklich gewählter Wartezeit betrachten. Der konkrete Lösungsweg ist eine offene Fachentscheidung.
+
+Auch die Formulierung im A-Einzelreview, der Spielerrecord M245 habe „keine Events“, ist zu eng. Er enthält unter anderem `turn.begun` und `outcome.recorded`. Gemeint und hier bestätigt ist das Fehlen einer gebuchten Attacke.
+
+**Identität und automatische Warnungen, A02/A07/B04/C06**
+
+Die wiederholte Erzeugung ähnlicher Clerk-/Warden-/Miller-IDs und Osrics verschiedene Rollen sind reale Prüfanlässe. Eine Dublette verlangt zusätzlich Merkmale, Ort, Zeit und die tatsächliche Referenz in der Prosa. Ein Warnname wie `anchor_without_earlier_encounter` berücksichtigt möglicherweise die neuere S10-Regel nicht. Die Denner-Warnung M38 ist als nachträgliche Präsenzprüfung widerlegt. Eine bestimmte Person kann mehrere Tätigkeiten haben, mehrere Mitarbeiter können denselben Beruf ausüben. Erst konkret nachgewiesene Persistenz-, Sprecher- oder Zuordnungsverluste gehören in einen Produktpatch.
+
+### 12.4 Gemeinsame Ursachen und empfohlene Bearbeitungsfolge
+
+| Reihenfolge | Umfang und Ausgangsfälle | Noch zu klärende Ursache und Ergebnis | Registerbezug |
+|---|---|---|---|
+| 1 | C03 Anspruch, C01 Unterkunft, A01/B01 Registrierung | Hohe Priorität wegen tatsächlichem Münzabfluss bzw. wiederkehrender Kernaktion. Zusammen den Übergang von Spielerabsicht über konkrete Entscheidung zu Buchung und Rückmeldung prüfen. Anspruch, Dienstleistung und kanonische Gebühr haben eigene Handler. Jede Ursache braucht ihren gezielten Originalfall. | PARTY-01, HANDEL-07, PLAN-01, ENT-305/315/365 |
+| 2 | B03/C05 Orts- und Aktionsautorität | Hohe Priorität wegen wiederholter verworfener Weltfolgen und zusätzlicher Spielerzüge. Spielertext → Planner → IR → Bewegungsautorität → erzählter Ort → Extrakt gemeinsam nachstellen. Lokale Standpunkte sollen frei bleiben, echte Reisen ihre Identität und Hindernisse behalten. | WELT-09, PLAN-01, PLAN-03, PLAN-06 |
+| 3 | A05 fortdauernde Bedrohung | Hohe Priorität für Spielgefühl. Zuerst klären, welche Abzugs-/Anwesenheitsmeldungen tatsächlich vorliegen. Danach die Fachfrage zum langen Warten und zur natürlichen Auflösung vorlegen. B07 enthält viele Ortswechsel und gehört nicht automatisch zu derselben Ursache. | WELT-12, WELT-15, KAMPF-12 |
+| 4 | A03/B06 soziale Zustimmung mit Reise | Mittlere Priorität. Annahme vor einer Reise kann an Zeitfolge/Präsenz scheitern, gewöhnliche Zustimmung an falscher Plannerklasse. Mit Originalen getrennt reproduzieren und vorhandene Partyentscheidung erhalten. | PARTY-01, PLAN-01 |
+| 5 | B02/C04 falsche Waffen-/Kampfprosa, C02 Handelsauswahl | Mittlere Priorität. Tatsächlicher Kampfbeleg und deklarierte Waffe müssen in der Rückmeldung erhalten bleiben. Beim Handel Paketwunsch, Preisbeleg und Zahlungsfähigkeit gemeinsam prüfen. | PLAN-05, HANDEL-04, HANDEL-05, HANDEL-07, ENT-354/360/361 |
+| 6 | A02/A07/B04/C06 Kontinuität | Mittlere Priorität für belegte Verluste. Zunächst einzelne Identitäten, Sprecher und neue Vertragsbedingungen gegen Original und Schema klären. Umfang erst danach festlegen. | NPC-02, NPC-03, NPC-11, NPC-16 |
+| separat | A08/B08/C08 und A07 Fehlalarm | Werkzeugkorrektur für absolute Zuordnung bei Fortsetzungen sowie Präsenz zur Ereigniszeit. Archivierte Berichte erhalten, spätere korrigierte Auswertungen als neue Ableitung kennzeichnen. README-Prüfsumme wird beim vorliegenden Dokumentationsabgleich aktualisiert. | PROZ-01, PROZ-02 |
+
+Die Zuordnung nennt bestehende Registereinträge als Fachbezug. Sie ändert weder deren Entscheidungsstand noch den Umsetzungsstand. Die einzelnen OR282-Kennungen bleiben als Quellen erhalten. Neue Lösungsvarianten und die anschließenden Nutzerentscheidungen sind beim folgenden Fach-/Patchbeschluss nach 01 im Register fortzuschreiben.
+
+A04, A06, B04/B05/B07 und C06/C07 bleiben entsprechend ihrer Einzelbewertung Beobachtung bzw. gezielte Klärung. Lokalisierung aus C08 ist Komfortarbeit. Unverteilt gebliebene Statpunkte sind eine Spielerentscheidung. Unterschiedliche Klassen-/Profilverläufe und Dervins E-Stärke begründen keine allgemeine Balanceänderung.
+
+### 12.5 Kosten, Messungen und Aussagegrenzen nach dem Abgleich
+
+| Kampagne | Neue Eingaben | Physische Requests | USD | Endmünzen |
+|---|---:|---:|---:|---:|
+| A | 174 | 716 | 0,386712260 | 159 |
+| B | 210 | 881 | 0,501936546 | 115 |
+| C | 210 | 855 | 0,473139580 | 210 |
+| Verbindungsprobe vor A1 | 0 | 1 | 0,000001350 | – |
+| Gesamt | 594 | 2.453 | 1,361789736 | – |
+
+Die 716 Spielerrequests sind Teil der 2.453 physischen Requests. Die 594 sind tatsächlich gesendete Spielereingaben. Fortsetzungsexporte enthalten die vorherigen Abschnitte erneut. Ihre Inhalte dürfen nicht additiv als neue Kampagnen zählen. Ablehnungen und technische Reparaturen sind jeweils nach Wirkung zu bewerten.
+
+Zustimmung zur begrenzten Promptgröße und zu den dokumentierten Zugzeitmedianen. Die Einzelreviews und der Claude-Bericht nennen geringfügig unterschiedliche p90-Werte. A weist ausdrücklich die Nearest-Rank-Methode aus. Vor einem Zahlenvergleich ist eine gemeinsame Quantilkonvention zu verwenden. Eine Produktregression ist daraus nicht belegt. Die längeren Fortsetzungszüge sind gemessen. Mehr anwesende Personen und längere Extraktorausgaben sind eine plausible Erklärung, eine isolierte kausale Hostmessung liegt nicht vor. Die Serie liefert keine Messung der Zeit bis zum ersten sichtbaren Streamingtext und keine belastbare Aussage für andere Provider, menschliche Spielweisen oder sehr lange Kampagnen.
+
+**Empfohlener Folgeschritt** Ein gezielter Ursachen-/Restabgleich anhand der genannten Originalfälle sollte den konkreten Korrekturumfang und die offenen Fachentscheidungen vorlegen. Bereits belegte Probleme bei Geld, Ortsautorität und Spieltempo haben Vorrang. Der Auftrag für eine Produktimplementierung und die endgültige Spielfreigabe folgen aus einer anschließenden Nutzerentscheidung. IMM .283 hat weiterhin seinen eigenen offenen Restpatch-Gegenreview und die manuellen Medientests.

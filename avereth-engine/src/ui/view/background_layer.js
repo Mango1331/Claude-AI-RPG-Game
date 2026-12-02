@@ -4,7 +4,9 @@
 // the chat (SillyTavern's own lock) hides the layer; one he chose by hand in SillyTavern wins until the next confirmed
 // change of place. Only an image that exists in his folder is shown (the list SillyTavern gives), so a missing file
 // changes nothing and causes no failing request.
-import { backgroundCandidates, pickBackground } from '../model/background.js';
+// Fachplan IMM §5 (Build .283): the picture is a motif family of the catalog (stem matched without extension), generic
+// pools rotate per confirmed arrival (history: atmosphere.js createSceneHistory); a fold with failures keeps the picture.
+import { chooseBackground } from '../model/background.js';
 
 let layer = null, shown = null, files = null, filesAt = 0, yielded = null, quietUntil = Date.now() + 3000;
 
@@ -43,7 +45,7 @@ function ensureLayer() {
  * SillyTavern lock. Returns the chosen file or null.
  */
 let ticket = 0;
-export async function applySceneBackground({ state, content, enabled, locked, manual, campaign, headers, chatChanged = false }) {
+export async function applySceneBackground({ state, content, enabled, locked, manual, campaign, headers, chatChanged = false, history = null, broken = false }) {
     const my = ++ticket;
     const el = ensureLayer();
     if (!el) return null;
@@ -51,10 +53,12 @@ export async function applySceneBackground({ state, content, enabled, locked, ma
     if (chatChanged) { yielded = null; quietUntil = Date.now() + 2000; }
     if (yielded && place && yielded !== place) yielded = null; // a confirmed change of place ends the hand choice
     if (!enabled || locked || !state || yielded) { el.classList.remove('av-bg-on'); if (!enabled || locked || !state) shown = null; return null; }
+    // §5.9: no choice from a state that does not fold whole; nor while a long history is still being read (a moment)
+    if (broken || history?.pending) return shown?.file || null;
     // a chat (re)load reads the folder anew: pictures he added since are found
     const list = await backgroundFiles(headers, { refresh: chatChanged });
     if (my !== ticket) return null;
-    const pick = pickBackground(backgroundCandidates(state, content, { manual, campaign }), list);
+    const pick = chooseBackground(state, content, list, { manual, campaign, history });
     if (!pick) { el.classList.remove('av-bg-on'); shown = null; return null; }
     const url = `backgrounds/${encodeURIComponent(pick.file)}`;
     if (shown?.url !== url) {
@@ -63,7 +67,7 @@ export async function applySceneBackground({ state, content, enabled, locked, ma
         if (my !== ticket || !ok) return null;
         el.style.backgroundImage = `url("${url}")`;
     }
-    shown = { url, place, file: pick.file, why: pick.why };
+    shown = { url, place, file: pick.file, why: pick.why, family: pick.family || null, pool: pick.pool || null, variant: pick.variant || null, scene: pick.scene || null };
     el.classList.add('av-bg-on');
     return pick.file;
 }

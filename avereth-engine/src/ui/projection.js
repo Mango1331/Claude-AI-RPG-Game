@@ -15,14 +15,14 @@ import { actionPrefix } from '../action_input.js';
 
 const noRecord = Object.freeze({});
 /** The stamp of one message: what a change of it, of its active swipe or of its record changes. */
-function stampOf(m) {
+export function stampOf(m) {
     const r = m?.extra?.avereth || noRecord;
     const x = r.extraction;
     return [m?.is_user ? 1 : 0, m?.is_system ? 1 : 0, m?.avereth_inactive ? 1 : 0, m?.avereth_unplayed ? 1 : 0, m?.swipe_id ?? 0,
         String(m?.mes ?? '').length, m?.mes, r, r.events ?? null, r.events?.length ?? -1, r.events?.at?.(-1) ?? null, x?.status ?? null, x ? x.events?.length ?? null : null,
         r.text_hash ?? null, r.input_hash ?? null, r.action_input_hash ?? null, m?.extra?.avereth_action_input ?? null];
 }
-const sameStamp = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+export const sameStamp = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 
 /**
  * @param {{fold?: Function, verify?: boolean}} opts fold: the fold to use (foldChat); verify: compare every result with

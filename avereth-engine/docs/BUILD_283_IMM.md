@@ -80,3 +80,26 @@ Jede Etappe wird einzeln committet und gepusht. Dieses Protokoll wächst mit den
 - Bericht `Avereth_Media_Installbericht.txt` im Quellordner (nach Installation, Prüfung mit Quelle, Entfernen); die Vorschau schreibt nichts.
 
 **Prüfungen:** `npm run test:quick -- e11_atmosphere` → T1 (4 Tests) und T11 (8 Tests) grün; Rot am Ausgangsstand trivial (Module fehlten). T11 läuft in eigenen Temp-Ordnern mit den 123 echten Manifestnamen und kleinen synthetischen Inhalten; die echte ffmpeg-Konvertierung (6 OGG) wurde hier ausgeführt. **Nicht ausgeführt:** `Install-AverethMedia.ps1` selbst (keine PowerShell in der Entwicklungsumgebung); geprüft sind seine Parameter statisch und der aufgerufene Kern vollständig. Medieninhalte und Medien-SHA256 sind weiterhin nicht geprüft (keine Medien im Repository).
+
+## M2 – Automatische Hintergrundauswahl und Motivrotation
+
+| Datei | Änderung |
+|---|---|
+| `src/ui/model/atmosphere.js` (neu) | `placeClass` (Rahmen §4.3, Funktion §4.4, Geländemotiv §4.5, Dungeon), `ownNameCategory` (GPT-IMM-02), `combatSituation`/`lastTurn` (§4.6), `campfireHere`/`rainHere` (O4-B), `atmosphereSituation` (§4.2), `createSceneHistory` (§4.7) |
+| `src/ui/model/background.js` | Kette §5.1 mit Familien statt Stämmen: `backgroundSteps`, `pickBackground`, `poolAvailable`/`poolOrder`, `rotationCounts`, `chooseBackground`; `placeKey`, `manualFor`, `fixedPlace` unverändert |
+| `src/ui/view/background_layer.js` | wählt über `chooseBackground` mit Szenenhistorie; Faltfehler und laufende Rekonstruktion lassen das Bild stehen; Diagnose nennt Familie, Pool, Variante, Szene |
+| `src/ui/projection.js` | `stampOf`/`sameStamp` exportiert (unverändert in der Wirkung) |
+| `index.js` | `runBackground` mit Szenenhistorie je Projektionskopf (Zeitscheiben à 40 ms bei langer Rekonstruktion), `sceneHistory.reset()` bei Chatwechsel |
+| `src/util.js`, `manifest.json`, `package.json` | Build `4.3.0-c.6.6.283`; `NARRATOR_CONTRACT_REVISION` bleibt `…282` (Vertrag unverändert) |
+
+**Auswahlgelegenheit und Rotation (O1-B, GPT-IMM-01).** Eine aktive Nachricht mit gebuchtem `scene.moved` (`reset_present` oder `at`) ist eine Ankunft; Schlüssel `Nachricht:Eventposition`, je Nachricht der letzte Aufenthalt. Der Ort einer Ankunft wird auf dem Zustand am Ende ihrer Nachricht eingeordnet; die laufende Szene auf dem aktuellen Kopf. Je generischem Pool zählt die Szene der *k*-ten Ankunft dieses Pools und zeigt die *k*-te Familie einer aus Kampagnen-Seed und Pool abgeleiteten Reihenfolge der verfügbaren Motive (je Motivschlüssel einmal, Aliase ohne Zusatzchance). Bei mindestens zwei Motiven folgt so nie dasselbe Motiv eines Pools auf sich selbst, auch nicht über Zwischenkategorien. Feste Städte, bekannte Hauptorte (`mixedIndex(Orts-ID)`), Dungeons (fest bzw. `mixedIndex(Seed|Wurzel)`) und eigene Bilder rotieren nie. Eine Uhrzeitänderung wählt nur die Variante.
+
+**Revisionsstabilität.** Die Historie hängt am Projektionskopf: gleicher Kopf → zwischengespeichertes Ergebnis (keine Faltung bei HUD-Auffrischung); angehängte Nachrichten → nur die neuen gefaltet; Revision → ab der ersten geänderten Nachricht (Stempelvergleich wie die Projektion) über `projection.before`; anderer Chat → vollständig. Ein Faltfehler liefert keinen neuen Stand.
+
+**Bewusste Änderungen gegenüber E5** (E5-Tests mit Begründung angepasst, nicht abgeschwächt): feste Stadtfamilie für Startplatz, Straßen und Tore der drei Städte; unmarkiertes Stadtgebäude → Innenraum statt Straße (§4.3 Zeile 4); Raum eines gewöhnlichen Gebäudes mit Raumstruktur → Innenraum statt Dungeon (Zeile 5); kein allgemeines Dungeon-Torbild (Bestand hat keins: Land draußen); keine Siedlungsgröße als Rückfall unter einem Innenraum.
+
+**Prüfungen:** `npm run test:quick -- e11_atmosphere e5_background tests/ui/projection` → 43/43 grün (E5 9, T1 4, T2–T4 8, T8 4, T10 1, T11 8, Projektion/Lesegrenze 9).
+
+**T10 (5.041 Nachrichten, 2.480 Ankünfte, gemessen in dieser Umgebung):** Auffrischung bei unverändertem Kopf Median 0,09 ms (mit dem gemeinsamen Projektionslesen 1,05 ms); neue Antwort angehängt 3,6 ms (plus 4,2 ms eigene Projektionsfaltung); Revision der letzten Antwort 4,1 ms; vollständige Rekonstruktion 2,0 s, im Host in 53 Zeitscheiben von höchstens 42 ms. Die Rekonstruktion wächst mit Ankünften × Zustandsgröße (eine Faltung mit Klon je Ankunft); reale Chats haben deutlich weniger Ankünfte je Nachricht (Archiv: 15 von 111).
+
+**Befund außerhalb der IMM-Architektur (nicht geändert):** `placeTrade` (`settlement.js:124`, nur von E5/IMM gelesen) erkennt die Tätigkeit „innkeeper“ nicht als Gasthaus (Wortgrenze `\binn\b`); ein Gasthaus ohne Gasthauswort im Namen (z. B. „The Copper Kettle“ mit Wirtin) erhält deshalb Innenraumbild und Innenraumklang statt Taverne. `settlement.js` ist laut Fachplan nur gelesen; eine Anpassung der Wortliste wäre eine gesonderte Entscheidung.

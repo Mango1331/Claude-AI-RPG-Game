@@ -35,6 +35,7 @@ import { createProjection } from './src/ui/projection.js';
 import { decorateTurnCards } from './src/ui/view/turncard.js';
 import { applySceneBackground, backgroundFiles, sceneBackgroundState } from './src/ui/view/background_layer.js';
 import { placeKey } from './src/ui/model/background.js';
+import { createSceneHistory } from './src/ui/model/atmosphere.js';
 
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
@@ -970,19 +971,27 @@ function editBackgroundMap(edit) {
     ctx().saveSettingsDebounced();
 }
 let backgroundTimer = null, backgroundChat = null, scheduleTurnCards = null;
+const sceneHistory = createSceneHistory();
 function scheduleBackground(chatChanged = false) {
     clearTimeout(backgroundTimer);
-    backgroundTimer = setTimeout(() => {
-        let c;
-        try { c = ctx(); } catch { return; } // the host is gone (page or test teardown): nothing to show
-        if (!c?.chat) return;
-        const on = settings().enabled && content && hasCampaign(c.chat) && campaignRuntime(c.chat) === 'v4';
-        const changed = chatChanged || backgroundChat !== c.chat;
-        backgroundChat = c.chat;
-        applySceneBackground({ state: on ? projection.current(c.chat).state : null, content, enabled: on && settings().sceneBackground !== false,
-            locked: !!c.chatMetadata?.custom_background, manual: settings().backgroundMap || {}, campaign: campaignSeed(c.chat),
-            headers: c.getRequestHeaders(), chatChanged: changed }).catch((err) => console.warn('[Avereth] background', err));
-    }, 150);
+    backgroundTimer = setTimeout(() => runBackground(chatChanged), 150);
+}
+function runBackground(chatChanged) {
+    let c;
+    try { c = ctx(); } catch { return; } // the host is gone (page or test teardown): nothing to show
+    if (!c?.chat) return;
+    const on = settings().enabled && content && hasCampaign(c.chat) && campaignRuntime(c.chat) === 'v4';
+    const changed = chatChanged || backgroundChat !== c.chat;
+    backgroundChat = c.chat;
+    // Fachplan IMM §4.7: the confirmed arrivals of the active history, kept per projection head (cosmetic, never stored)
+    const head = on ? projection.current(c.chat) : null;
+    let history = null;
+    if (head) { try { history = sceneHistory.update(c.chat, head, content, { before: (chat, i) => projection.before(chat, i), budgetMs: 40 }); } catch (err) { console.warn('[Avereth] scene history', err); } }
+    // a long history is read in slices: the next slice right after this one; the picture stays until it is done
+    if (history?.pending) { clearTimeout(backgroundTimer); backgroundTimer = setTimeout(() => runBackground(changed), 0); }
+    applySceneBackground({ state: head ? head.state : null, content, enabled: on && settings().sceneBackground !== false,
+        locked: !!c.chatMetadata?.custom_background, manual: settings().backgroundMap || {}, campaign: campaignSeed(c.chat),
+        headers: c.getRequestHeaders(), chatChanged: changed, history, broken: !!head?.failures?.length }).catch((err) => console.warn('[Avereth] background', err));
 }
 
 // ------------------------------------------------------------------------------------------ init
@@ -1020,6 +1029,7 @@ function scheduleBackground(chatChanged = false) {
     // the engine block before every generation (normal, swipe, regenerate, continue)
     c.eventSource.on(ev.CHAT_CHANGED, () => {
         projection.invalidate('all');
+        sceneHistory.reset();
         if (settings().enabled && content && campaignRuntime(ctx().chat) === 'v4') refreshRevisionDisplay(ctx().chat);
         actionStatus='Bereit'; // transient phase labels belong to the chat being left, not its successor
         generationRequest++;

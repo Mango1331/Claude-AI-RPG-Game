@@ -840,6 +840,28 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const side = Object.values(s.party?.members || {}).filter((m) => m.mode !== 'left').map((m) => m.who);
         const shown = stanceShown(s, who, prose, d.evidence, d.kind, side);
         if (!shown.ok) return `${entityLabel(s, who)}: the evidence does not show their own ${d.kind === 'hostile' ? 'hostile deed' : 'stance'} (${shown.why})`;
+        // .282 GPT-282-R1: and the stance itself, by the engine's own readers. Hostile: an attack of theirs (envelope.js
+        // attackCommitted – a smile, a word, a threat or a raised weapon is none). Ally: their attack on someone else than
+        // Alaric, or a pledge in their own first-person words ("I will stand with you", "I won't let them take you", "refuses
+        // to let them pass"); a greeting is none. Otherwise it stays social (attitude_social)
+        // read in the sentence of the evidence and the sentences beside it, as its aim is (stanceShown): "Bren came over the
+        // bar with his cudgel raised. Bren attacks Alaric."
+        const e = s.entities[who];
+        const labels = [e?.name, e?.known_name, sceneHandle(s, content, who), ...(e?.descriptors || [])].filter((x) => typeof x === 'string' && x.trim());
+        const deed = String(d.evidence).replace(/’/g, "'");
+        const all = String(prose || ''), at = all.indexOf(String(d.evidence));
+        const parts = all.split(/(?<=[.!?])\s+/);
+        let pos = 0, k = -1;
+        for (let i = 0; i < parts.length; i++) { if (at >= pos && at < pos + parts[i].length + 1) { k = i; break; } pos += parts[i].length + 1; }
+        const around = (k < 0 ? deed : parts.slice(Math.max(0, k - 1), k + 2).join(' ')).replace(/’/g, "'");
+        // the others here: an attack of theirs on one of them is no attack on him (his side excepted)
+        const others = s.scene.present.filter((x) => x !== who && x !== 'pc' && !side.includes(x)).flatMap((x) => [s.entities[x]?.name, sceneHandle(s, content, x)]).filter(Boolean);
+        const attacks = labels.length > 0 && attackCommitted(around, null, labels, others);
+        if (d.kind === 'hostile' && !attacks)
+            return `${entityLabel(s, who)}: the evidence shows no attack of theirs (a look, a word, a threat or a raised weapon is no hostile deed that may open violence)`;
+        const fightsForHim = labels.length > 0 && attackCommitted(around, null, labels, []) && !/\b(?:at|on|into|toward|towards)\s+(?:alaric|him)\b/i.test(around);
+        if (d.kind === 'ally' && !fightsForHim && !STANCE_PLEDGE.test(deed))
+            return `${entityLabel(s, who)}: the evidence shows no pledge or deed of theirs on his side (ordinary words are no alliance)`;
         return null;
     };
     const regardRefusal = (holder, r, who) => {
@@ -2566,8 +2588,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         // .281 GR1 (ENT-358): a purchase of other goods is no arrival of this TAKE and does not stand in for its object
         // (a purchase of these very goods still does: no second piece of them is made)
-        const takeArrival = (id) => !boughtIds.has(id) || (!!auth.takeNames?.[k] && !!s.objects[id] && sameWant(auth.takeNames[k], s.objects[id].name));
-        if (!camp && type === 'take' && e.taken === true && !events.some((x) => x.t === 'object.created' && x.d.object.holder?.entity === 'pc' && takeArrival(x.d.object.id)) && !events.some((x) => x.t === 'object.moved' && x.d.to?.entity === 'pc' && takeArrival(x.d.split || x.d.id))) {
+        // .282 GPT-282-R2 (E2-A): a thing that comes into being in this reply in a living person's hands and is handed to him
+        // is that person's gift: this TAKE's arrival only where it is this TAKE's own goods (a stamina potion Wren presses
+        // on him is not the healing potion he takes from the shelf). A thing of theirs that was there before and is handed
+        // over by its ID stays what his TAKE from them got him (the bag Wren offered)
+        const own = (id) => !!auth.takeNames?.[k] && !!s.objects[id] && sameGoods(auth.takeNames[k], s.objects[id].name);
+        const gift = (from) => { const h = events.find((x) => x.t === 'object.created' && x.d.object.id === from)?.d.object.holder;
+            return !!h?.entity && h.entity !== 'pc' && statusOf(s, h.entity) !== 'dead'; };
+        const takeArrival = (id, from = id) => (gift(from) ? own(id) : !boughtIds.has(id) || own(id));
+        if (!camp && type === 'take' && e.taken === true && !events.some((x) => x.t === 'object.created' && x.d.object.holder?.entity === 'pc' && takeArrival(x.d.object.id)) && !events.some((x) => x.t === 'object.moved' && x.d.to?.entity === 'pc' && takeArrival(x.d.split || x.d.id, x.d.id))) {
             const name = (auth.takeNames || {})[k];
             // A bare confirmation cannot override a refused duplicate declaration. A genuinely new find
             // with no catalog conflict still uses the established fallback (e.g. the boards from the woodpile).
@@ -2704,7 +2733,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // thing he took (a copper coin is no healing potion), and still his in the units this USE spends: a second USE of
         // the same fallback object, or of one used up meanwhile, uses nothing
         const pick = takenByStep.has(own) ? ids
-            : ids.filter((id) => (sameWant(name, s.objects[id].name) || sameWant(s.objects[id].name, name)) && (ids.length === 1 && ownTakes.length <= 1 ? true : sameGoods(name, s.objects[id].name))
+            // .282 GPT-282-R2: by the goods themselves, never one shared word ("mana potion" is no healing potion)
+            : ids.filter((id) => sameGoods(name, s.objects[id].name)
                 && !ownTakes.some((x) => x !== own && sameGoods(auth.takeNames[x], s.objects[id].name)));
         if (!ids.length) continue;
         k.done = true;
@@ -3975,7 +4005,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      */
     function takeStepsFor(...names) {
         const want = names.filter((x) => typeof x === 'string' && x.trim());
-        return Object.entries(auth.takeNames || {}).filter(([, n]) => want.some((x) => sameWant(n, x) || sameWant(x, n))).map(([k]) => k);
+        // .282 GPT-282-R2: by the goods themselves (the words of one name all in the other: "the brass seal", "the seal"),
+        // never one shared word ("brass buckle" is no brass survey seal); a search keeps its looser reader (sameWant)
+        return Object.entries(auth.takeNames || {}).filter(([, n]) => want.some((x) => sameGoods(n, x))).map(([k]) => k);
     }
     /** .282 K2 (ENT-379): a source that sets one piece apart from another of its name is a real container or way of the place (its feature), never free words. */
     function featureKey(ref) { return ref ? wayFeature(ref, s.scene.at) || null : null; }
@@ -4853,6 +4885,8 @@ function takeSources(s, name) {
 
 /** The words that name a want or an offer's line ("a bed for the night" ~ "bed in the Guild dormitory"). */
 export const keyWords = (t) => normText(t).split(/[^a-z0-9]+/).map((w) => w.replace(/s$/, '')).filter((w) => w.length >= 3 && !FILLER.has(w));
+// .282 GPT-282-R1: a pledge in the speaker's own first-person words (a commitment, also to prevent something)
+const STANCE_PLEDGE = /\b(?:i|we)\s+(?:will|shall|am going to|are going to|won'?t)\b|\b(?:i|we)'ll\b|\b(?:i|we)(?:\s+am|\s+are|'m|'re)\s+with\b|\brefus(?:es|ed|e)?\s+to\s+(?:let|allow)\b/i;
 export const sameWant = (want, what) => { const k = keyWords(what); return keyWords(want).some((w) => k.includes(w)); };
 /** The same goods: one name's key words are all the other's ("Lesser Spark Stone" ~ "Lesser Spark Stone (minor …)"). */
 export const sameGoods = (a, b) => { const x = keyWords(a); const y = keyWords(b); return x.length > 0 && y.length > 0 && (x.every((w) => y.includes(w)) || y.every((w) => x.includes(w))); };

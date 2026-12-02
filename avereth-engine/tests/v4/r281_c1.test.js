@@ -93,17 +93,19 @@ test('C-1 Kampfhaltung (M-02, ENT-143): kind and the person\'s own shown conduct
     assert.equal(stance(threat.state, 'npc.harl'), undefined);
     assert.equal(mayOpenFight(threat.state, content, 'npc.harl', { c: true }).rule, 'provoked_only');
     // his enmity the reply shows him act on: the stance at the engine's threshold (-20, never the plan's proposed -40),
-    // with kind and evidence in its history; the attack itself still needs its own commitment
-    const ENMITY = 'Harl kicked the table over and drew his knife, glaring at Alaric across the room.';
-    const shown = world(s, [{ seq: 1, type: 'attitude', who: 'npc.harl', kind: 'hostile', why: 'blames him for the robbery', evidence: 'Harl kicked the table over and drew his knife' },
-        { seq: 2, type: 'hostile', by: ['npc.harl'], scope: null, evidence: null }], ENMITY);
+    // with kind and evidence in its history; the stance alone begins no fight (the fight is the hostile report's)
+    // .282 GPT-282-R1: the deed is an attack of his (envelope.js attackCommitted); until R1 "kicked the table over and drew
+    // his knife, glaring at Alaric" – a raised weapon, a threat – was the enmity that released violence
+    const ENMITY = 'Harl kicked the table over and lunged at Alaric with his knife.';
+    const DEED = 'Harl kicked the table over and lunged at Alaric with his knife';
+    const shown = world(s, [{ seq: 1, type: 'attitude', who: 'npc.harl', kind: 'hostile', why: 'blames him for the robbery', evidence: DEED }], ENMITY);
     assert.equal(stance(shown.state, 'npc.harl'), -20);
-    assert.deepEqual(shown.state.relations['rel.npc.harl.attitude.pc'].history.at(-1), { turn: shown.state.turn, minute: shown.state.clock.minute, delta: -20, why: 'blames him for the robbery', kind: 'hostile', evidence: 'Harl kicked the table over and drew his knife' });
+    assert.deepEqual(shown.state.relations['rel.npc.harl.attitude.pc'].history.at(-1), { turn: shown.state.turn, minute: shown.state.clock.minute, delta: -20, why: 'blames him for the robbery', kind: 'hostile', evidence: DEED });
     assert.equal(mayOpenFight(shown.state, content, 'npc.harl', { c: true }).ok, true);
-    assert.deepEqual(rules(shown), ['attack_commitment'], 'a stance is no begun fight');
+    assert.deepEqual(rules(shown), [], 'a stance is no begun fight');
     assert.equal(committed(shown), false);
     // again hostile: stays at the threshold (no event); someone else's deed or Alaric's words are no evidence of his
-    assert.equal(world(shown.state, [{ seq: 1, type: 'attitude', who: 'npc.harl', kind: 'hostile', why: 'still angry', evidence: 'Harl kicked the table over and drew his knife' }], ENMITY).events.filter((e) => /^relation/.test(e.t)).length, 0);
+    assert.equal(world(shown.state, [{ seq: 1, type: 'attitude', who: 'npc.harl', kind: 'hostile', why: 'still angry', evidence: DEED }], ENMITY).events.filter((e) => /^relation/.test(e.t)).length, 0);
     const other = world(s, [{ seq: 1, type: 'attitude', who: 'npc.harl', kind: 'hostile', why: 'x', evidence: 'Bren kicked the table over and drew his knife' }], 'Bren kicked the table over and drew his knife.');
     assert.deepEqual([rules(other), stance(other.state, 'npc.harl')], [['attitude_social'], undefined]);
     // a pledge in his own words: on his side (+20); Alaric's own pledge is not Harl's; stand_down ends it
@@ -347,10 +349,10 @@ test('C-1 Invariante (ENT-143): the linear checker refuses a stance beyond its t
     const Pruefer = await import('../../tools/replay/mechanical_invariants.mjs');
     const E = await engineAt();
     const s = scene([HARL, BRENNA]);
-    const shown = world(s, [{ seq: 1, type: 'attitude', who: 'npc.harl', kind: 'hostile', why: 'blames him', evidence: 'Harl kicked the table over and drew his knife' },
+    const shown = world(s, [{ seq: 1, type: 'attitude', who: 'npc.harl', kind: 'hostile', why: 'blames him', evidence: 'Harl kicked the table over and lunged at Alaric with his knife' },
         mem(2, note('respect', 'thinks he keeps his head in a fight', "You kept your head down there. That's rarer than talent"))],
-        // .282 Gegenreview (area 2, no. 2): the deed aimed at him in its sentence (the actor's own "his knife" aims at no one)
-        `Harl kicked the table over and drew his knife, glaring at Alaric. ${RESPECT}`);
+        // .282 Gegenreview (area 2, no. 2) and GPT-282-R1: an attack of his aimed at him (a raised weapon is a threat)
+        `Harl kicked the table over and lunged at Alaric with his knife. ${RESPECT}`);
     assert.deepEqual(rules(shown), []);
     const own = shown.events.filter((e) => /^relation|^memory/.test(e.t));
     Pruefer.checkRecord(E, structuredClone(s), own, 'c1#1');

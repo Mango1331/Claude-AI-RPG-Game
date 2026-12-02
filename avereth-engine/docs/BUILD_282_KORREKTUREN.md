@@ -447,3 +447,54 @@ Welthashes ändern sich in 267/298 Fällen durch neue Zustandsfelder (Fold-Index
 - World Info `lorebook/Avereth_World_Lore_v0.14.json` neu importieren (#47–49).
 - Keine neuen Einstellungen oder Schalter.
 - Neue Kampagne.
+
+---
+
+## Gezielte Restkorrektur nach dem GPT-Diffreview: GPT-282-R1 und GPT-282-R2
+
+Auftrag: nur diese beiden Befunde, auf Produkt `c31c7847`. Keine Versionsänderung, keine neue Gesamtabnahme. Die Gesamtabnahme oben bleibt die Abnahme von `c31c7847`.
+
+### GPT-282-R1 – mechanische Kampfhaltung: **bestätigt**
+
+**Ursache.** `stanceShown` (K4, Gegenreview) prüfte Urheber, Ziel und Verneinung, aber nicht, ob die Tat die gemeldete Haltung trägt. Eine neutrale Tat mit Ziel genügte.
+- „Maren smiled at Alaric“ als `hostile`: −20 gebucht, `mayOpenFight` danach frei.
+- „Good morning, Alaric“ als `ally`: Seite `ally`.
+
+**Änderung.** Nur in `v4/world.js stanceRefusal`, nach `stanceShown`, mit den vorhandenen Lesern:
+- **hostile** verlangt einen Angriff der Person (`envelope.js attackCommitted`), gelesen im Satz des Belegs und in den Nachbarsätzen (dasselbe Fenster wie das Ziel in `stanceShown`). Andere Anwesende außerhalb seiner Seite gelten als fremde Ziele. Blick, Wort, Drohung und gezogene Waffe sind nach der Engine-Regel kein Angriff; der Beleg bleibt dann sozial (`attitude_social`).
+- **ally** verlangt einen Angriff der Person auf jemand anderen als Alaric oder eine Zusage in eigenen Worten in erster Person (`STANCE_PLEDGE`: will/shall/'ll/won't, „I'm with“, „refuses to let“).
+- `stand_down` ist unverändert.
+- Ebenfalls unverändert: `attackCommitted`, S11-Trennung, Parteiregel, NPC-Autonomie. Kein Modellaufruf.
+
+**Tests.**
+- `tests/v4/r282_r1r2.test.js` 1 und 2: auf `c31c7847` rot, jetzt grün. Schutz: Angriff → −20; „cudgel raised. Maren attacks Alaric.“ → −20; gezogene Waffe → sozial; Angriff auf Dole → sozial; „I won't let them take you“ und Angriff auf den Banditen → `ally`.
+- Schutzdateien: `fixes_4_2_1`, `gen35_envelope`, `patch_protect107`, `planner_c4`, `r281_c1`, `r281_c3`, `r281_gr2_social`, `r282_k4`, `r282_review`.
+
+**Angepasst:** `r281_c1`, C-1-Kampfhaltung und C-1-Invariante. Der Beleg war „kicked the table over and drew his knife, glaring at Alaric“, also eine gezogene Waffe und damit genau die geschlossene Lücke. Er ist jetzt ein Angriff („… lunged at Alaric with his knife“). „Eine Haltung ist kein begonnener Kampf“ wird ohne `hostile`-Meldung geprüft.
+
+**Grenze.** Feindselige Gesten ohne Angriff (Stoßen, Anspucken, gezogene Waffe) bleiben sozial, bis die Geschichte angreift. Eine Zusage ohne die Erstperson-Form („Nobody touches him while I stand“) bleibt ebenfalls sozial, ebenso ein schützender Schritt ohne Angriff oder Zusage.
+
+### GPT-282-R2 – konkrete TAKE-Autorität und Herkunft: **bestätigt** (beide Teile)
+
+**Ursache.** Der eine Leser `takeStepsFor` las die Besitzautorität über `sameWant` (ein gemeinsames Wort).
+- **TAKE „brass buckle“:** autorisierte das gleichzeitig gemeldete Messingsiegel des Vertrags in seine Hand („brass“). `bindReported` band die Ankersache zwar seit dem Gegenreview nach dem Kopfwort, ihr Besitzwechsel hing aber an `takeStepsFor`.
+- **Geschenk:** `takeArrival` zählte jede nicht gekaufte Übergabe als Ankunft seines TAKE. Ein Heiltrank aus dem Regal, dazu drückt Wren ihm einen Ausdauertrank in die Hand: Der Heiltrank entstand nicht, sein TAKE galt durch das Geschenk als erfüllt.
+- **USE:** Auch die Auswahl der bedingten USE las bei einem einzigen genommenen Ding `sameWant`.
+
+**Änderung** (`v4/world.js`):
+- `takeStepsFor` liest über `sameGoods` (die Wörter des einen Namens alle im anderen: „the brass seal“, „the seal“). Suche und Auswahlhilfen behalten `sameWant`.
+- Die Auswahl der bedingten USE liest ebenfalls `sameGoods`.
+- `takeArrival`: Ein Ding, das in dieser Antwort in der Hand einer lebenden Person entsteht und ihm übergeben wird, ist deren Geschenk. Es zählt nur als Ankunft seines TAKE, wenn es dessen Ware ist. Ein vorher bestehendes Ding dieser Person, das per ID übergeben wird, bleibt der Erwerb seines TAKE von ihr (die angebotene Tasche, C19).
+- Kein neues Herkunftsfeld, keine neue Inventarlogik.
+
+**Tests.**
+- `tests/v4/r282_r1r2.test.js` 3 und 4: auf `c31c7847` rot, jetzt grün. Schutz: „the brass seal“ bindet und nimmt das Siegel; das Geschenk bleibt seines, der genommene Heiltrank wird getrunken.
+- Schutzdateien: alle 28 `tests/v4`-Dateien mit TAKE-Befehlen, dazu `continuity210_objects` (C19/C21: per ID übergebene Tasche), `r282_k2`, `r282_k3`.
+
+**Grenze.**
+- Eine Namensvariante, deren Wörter nicht im anderen Namen enthalten sind („the miller's seal“ für „brass survey seal“), gibt keine Besitzautorität. Das Ding bleibt gefunden, ein weiterer TAKE mit seinem Namen nimmt es.
+- Ein Geschenk, das der Extractor ohne Geber direkt in Alarics Hand meldet, ist nicht von einem Fund unterscheidbar (keine Herkunftsvokabel, E2-A).
+
+### Ausgeführt
+
+Nur die gezielten Tests: `r282_r1r2` (4/4) und die genannten Schutzdateien, zusammen 374/374 grün. Keine Node-Suite, kein Replay, keine Hostkampagne, kein ST-Lauf.

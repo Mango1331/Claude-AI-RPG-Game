@@ -49,3 +49,7 @@ Prüfen: `sha256sum -c SHA256SUMS` in diesem Ordner; nach dem Entpacken eines Ar
 ## Gemeinsamer Abgleich mit Claude
 
 [Ergänzungsteil §12 im unverändert erhaltenen Claude-Serienbericht](../../recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#12-gemeinsamer-abgleich-mit-den-unabhängigen-gpt-reviews-ac) mit vollständiger Zuordnung A01–C08, abweichenden Bewertungen, eigenen Archiv-/Foldprüfungen, Registerbezügen und empfohlener Bearbeitungsfolge. Der Abgleich ist abgeschlossen. Ursachenprüfung, Nutzerentscheidungen und ein späterer Produktauftrag stehen aus.
+
+## Neubewertung nach menschlicher Spielweise
+
+[§13 im Serienbericht](../../recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#13-neubewertung-nach-menschlicher-spielweise-hud-und-tatsächlicher-fehlerursache) ersetzt die Priorisierung aus §12.4. Originaldaten, eigene Offlineproben mit vorhandenen Handlern/HUD-Modellen, vier empfohlene Pflichtpunkte in Wirtschaft/Bewegung und herabgestufte Beobachtungen. [Prüfwerkzeug](neubewertung/probes.mjs) · [Ergebnisse](neubewertung/results.json). Reviewerempfehlung, weiterer Produktauftrag ausstehend.

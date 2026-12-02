@@ -1,0 +1,276 @@
+{
+  "registration": [
+    {
+      "run": "a",
+      "index": 7,
+      "input": "I sign the ledger and pay the two silver registration fee.",
+      "originalDebit": 0,
+      "canonicalDebit": -20,
+      "originalActions": [
+        "1. REGISTERS — pending: the Guild's registration fee is 2 silver (20 cp), one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay.",
+        "2. NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed."
+      ],
+      "canonicalActions": [
+        "1. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate. Paid: 2 Silver. Desk, crystal measurement and handover are one service inside the Guild hall. Describe the routine in place; only actual witnesses know it."
+      ],
+      "moneyCheck": {
+        "state": "verified",
+        "act": "unclear",
+        "cp": 20,
+        "reason": "literal",
+        "source": {
+          "start": 30,
+          "end": 40
+        }
+      }
+    },
+    {
+      "run": "b",
+      "index": 27,
+      "input": "\"Here is the two-silver registration fee.\" I hand the clerk two silver and the signed form.",
+      "originalDebit": 0,
+      "canonicalDebit": -20,
+      "originalActions": [
+        "1. NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed.",
+        "2. REGISTERS — pending: the Guild's registration fee is 2 silver (20 cp), one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
+      ],
+      "canonicalActions": [
+        "1. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate. Paid: 2 Silver. Desk, crystal measurement and handover are one service inside the Guild hall. Describe the routine in place; only actual witnesses know it."
+      ],
+      "moneyCheck": {
+        "state": "verified",
+        "act": "other",
+        "cp": 20,
+        "reason": "literal",
+        "source": {
+          "start": 9,
+          "end": 40
+        }
+      }
+    }
+  ],
+  "lodging": {
+    "offer": [
+      {
+        "id": "l1",
+        "what": "loft above the barn for the night, straw and blankets in, for Alaric and Corren",
+        "kind": "service",
+        "service": "lodging",
+        "qty": 2,
+        "price_cp": 2,
+        "said": "two coppers the pair of you, straw and blankets in",
+        "terms": "firm",
+        "condition": null,
+        "evidence": {
+          "source_reference": {
+            "message": 232,
+            "text_hash": "e248e542"
+          },
+          "ranges": [
+            {
+              "start": 142,
+              "end": 192
+            },
+            {
+              "start": 142,
+              "end": 169
+            }
+          ],
+          "basis": "total",
+          "derived_cp": 2,
+          "reason": "literal"
+        }
+      }
+    ],
+    "hudSelectable": false,
+    "hudDraft": {
+      "ok": false,
+      "reason": "Dienste und Gebühren werden im Gespräch vereinbart."
+    },
+    "directAcceptActions": [
+      "1. ACCEPTS the offer — 2 loft above the barn for the night, straw and blankets in, for Alaric and Corren for 2 cp; he pays Whitlow."
+    ],
+    "packageSystem": [
+      "PRICE STANDS — loft above the barn for the night, straw and blankets in, and stew with bread for two: 2 cp for 2, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).",
+      "NOT BOUGHT — loft, stew and bread for two: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+    ],
+    "packageEvents": [
+      {
+        "t": "decision.closed",
+        "d": {
+          "id": "dec.t104.1",
+          "status": "expired"
+        }
+      }
+    ]
+  },
+  "partySettlement": {
+    "conditional": [
+      "1. CRAFTS skinning the wolf's pelt for a while (at most 120 minutes; the story decides how long it takes and what it yields).",
+      "2. GOES — to Adventurers' Guild hall, Glassmere (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
+      "3. TURNS IN, when he reaches the Guild hall — \"Thin the Downs Wolves\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 70 cp (7 Silver). The slip's READY seal is the proof: no trophies are handed over; his hunting loot stays his. If the reply does not reach the hall, nothing is turned in."
+    ],
+    "direct": [
+      "1. TURNS IN — \"Thin the Downs Wolves\": the world has established the contract outcome; the Guild accepts the turn-in and pays 70 cp (7 Silver). Paid now: Corren 35 cp (3 Silver 5 Copper). Alaric retains 35 cp (3 Silver 5 Copper) from the payout; wallet 109 cp (1 Gold 9 Copper). No outstanding shares. The slip's READY seal is the proof: no trophies are handed over; his hunting loot stays his."
+    ],
+    "paidClaim": {
+      "id": "quest.thin_the_downs_wolves/npc.corren",
+      "who": "npc.corren",
+      "source": "quest.thin_the_downs_wolves",
+      "agreement": null,
+      "amount": 35,
+      "paid": 35,
+      "previous": 1,
+      "revision": 2
+    }
+  },
+  "travel": [
+    {
+      "run": "c",
+      "index": 209,
+      "before": "loc.glassmere.guild_hall",
+      "input": "\"Walk on,\" I say, and climb the shepherd's track with Corren toward the gorse bank.",
+      "originalCommands": [
+        {
+          "seq": 1,
+          "type": "go",
+          "to": {
+            "scene": "up the shepherd's track toward the gorse bank"
+          },
+          "quote": "\"Walk on,\" I say, and climb the shepherd's track with Corren toward the gorse bank.",
+          "within": null
+        }
+      ],
+      "originalActions": [
+        "1. LOCAL APPROACH — up the shepherd's track toward the gorse bank. Follow the chosen movement. A change of standpoint stays within the scene; if the route takes him out to the selected local site, show his actual arrival. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate."
+      ],
+      "hud": {
+        "to": "realm.caelreth.the_north_downs_sheep_pastures",
+        "actions": [
+          "1. GOES — to the North Downs sheep pastures (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+        ],
+        "gos": [
+          {
+            "seq": 1,
+            "to": "realm.caelreth.the_north_downs_sheep_pastures",
+            "name": "the North Downs sheep pastures",
+            "hall": false,
+            "newName": null,
+            "mode": "travel",
+            "enter": null,
+            "scope": null,
+            "followers": [
+              "npc.corren"
+            ],
+            "solo": false
+          }
+        ]
+      }
+    },
+    {
+      "run": "c",
+      "index": 211,
+      "before": "loc.glassmere.guild_hall",
+      "input": "I climb the shepherd's track with Corren to the gorse bank above the wolf-road bowl, following his route past the shrine.",
+      "originalCommands": [
+        {
+          "seq": 1,
+          "type": "go",
+          "to": {
+            "scene": "the gorse bank above the wolf-road bowl"
+          },
+          "quote": "I climb the shepherd's track with Corren to the gorse bank above the wolf-road bowl, following his route past the shrine.",
+          "within": null
+        }
+      ],
+      "originalActions": [
+        "1. LOCAL APPROACH — the gorse bank above the wolf-road bowl. Follow the chosen movement. A change of standpoint stays within the scene; if the route takes him out to the selected local site, show his actual arrival. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate."
+      ],
+      "hud": {
+        "to": "realm.caelreth.the_north_downs_sheep_pastures",
+        "actions": [
+          "1. GOES — to the North Downs sheep pastures (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+        ],
+        "gos": [
+          {
+            "seq": 1,
+            "to": "realm.caelreth.the_north_downs_sheep_pastures",
+            "name": "the North Downs sheep pastures",
+            "hall": false,
+            "newName": null,
+            "mode": "travel",
+            "enter": null,
+            "scope": null,
+            "followers": [
+              "npc.corren"
+            ],
+            "solo": false
+          }
+        ]
+      }
+    },
+    {
+      "run": "c",
+      "index": 285,
+      "before": "loc.glassmere.guild_hall",
+      "input": "I stand and shoulder my kit. \"Ready now — let's read that funnel while the light's low.\"",
+      "originalCommands": [
+        {
+          "seq": 1,
+          "type": "go",
+          "to": {
+            "scene": "the funnel Corren means"
+          },
+          "quote": "Ready now — let's read that funnel while the light's low.",
+          "within": null
+        }
+      ],
+      "originalActions": [
+        "1. LOCAL APPROACH — the funnel Corren means. Follow the chosen movement. A change of standpoint stays within the scene; if the route takes him out to the selected local site, show his actual arrival. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate."
+      ],
+      "hud": {
+        "to": "realm.caelreth.the_north_downs_sheep_pastures",
+        "actions": [
+          "1. GOES — to the North Downs sheep pastures (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+        ],
+        "gos": [
+          {
+            "seq": 1,
+            "to": "realm.caelreth.the_north_downs_sheep_pastures",
+            "name": "the North Downs sheep pastures",
+            "hall": false,
+            "newName": null,
+            "mode": "travel",
+            "enter": null,
+            "scope": null,
+            "followers": [
+              "npc.corren"
+            ],
+            "solo": false
+          }
+        ]
+      }
+    },
+    {
+      "run": "b",
+      "index": 389,
+      "before": "loc.overland_track_above_the_tailrace",
+      "input": "We climb together, all three, up the long slope to the shaft head itself — and once we're standing over the hole, Osric, blow the horn long and steady so we can read its note against the pulses below.",
+      "originalCommands": [
+        {
+          "seq": 1,
+          "type": "go",
+          "to": {
+            "scene": "the shaft head"
+          },
+          "quote": "We climb together, all three, up the long slope to the shaft head itself",
+          "within": null
+        }
+      ],
+      "originalActions": [
+        "1. LOCAL APPROACH — the shaft head. Follow the chosen movement. A change of standpoint stays within the scene; if the route takes him out to the selected local site, show his actual arrival. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate."
+      ],
+      "hud": null
+    }
+  ]
+}

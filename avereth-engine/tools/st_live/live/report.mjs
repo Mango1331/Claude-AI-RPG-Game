@@ -123,8 +123,11 @@ export function buildReport(x) {
     L.push('');
 
     L.push('## Spielereingaben', '', '| Zug | Eingabe | Antwort | Etappe (Spieler) | Absicht | Ort danach | HP/MP | Zug-Zeit |', '|---:|---|---|---|---|---|---|---:|');
+    // GPT-OR282-A08: the evaluation counts every player turn of the chat; a run continued on an existing chat (the .282
+    // series' local --resume-chat) logs its own turns from 1, and they are the chat's last ones
+    const first = Math.max(0, ev.turns.length - turnsLog.length);
     for (const t of turnsLog) {
-        const evt = ev.turns[t.turn - 1];
+        const evt = ev.turns[first + t.turn - 1];
         L.push(`| ${t.turn} | ${cell(clip(t.text, 140))} | ${OUTCOME_TEXT[t.outcome] || (t.ok ? '' : '–')} | ${cell(t.decision?.milestone || '')} | ${cell(clip(t.decision?.intent || '', 90))} | ${cell(evt?.placeName || evt?.place || '')} | ${evt ? `${evt.hp ?? '?'}/${evt.mp ?? '?'}` : ''} | ${sec(t.ms)}${t.ok ? '' : ` **${cell(t.problem)}**`} |`);
     }
     // Patch 8.4.1: what he noted before turn N is about the result of turn N−1 (the screen he decided on)

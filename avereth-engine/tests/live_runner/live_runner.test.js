@@ -394,3 +394,20 @@ test('the report: a stub run says it is no live test; a changed profile and a ke
     assert.match(bad, /verändert: settings\.json \(time changed\)/);
     assert.match(bad, /a\.json: secret #1 ×2 — geschwärzt/);
 });
+
+test('GPT-OR282-A08: a run continued on an existing chat shows each of its turns with the state after that turn, not after an earlier one', () => {
+    const guide = loadGuide('guild_dungeon_loop');
+    const ev = evaluate(fx.messages, { guide });
+    const n = ev.turns.length, own = [ev.turns[n - 2], ev.turns[n - 1]];
+    assert.notEqual(ev.turns[0].place, own[0].place, 'the fixture moves on');
+    const turnsLog = own.map((x, k) => ({ turn: k + 1, text: x.input, ok: true, decision: null, decideMs: 0 }));
+    const r = buildReport({ runId: 'r', stub: true, guide, player: { type: 'scripted', steps: 2 }, end: { kind: 'done', why: null }, ev, calls: [], setup: { source: 'custom', card: 'Avereth V4', world: WORLD, greeting: 'profile', model: 'm', host: 'h' },
+        imp: { preset: { name: 'P', mode: 'profile', unsaved: [], vsRepo: [] }, generation: {}, streaming: false, card: null, world: null, engineSettings: null, dropped: [], warnings: [], read: [] },
+        git: { commit: 'abc', branch: 'b', dirty: [] }, build: '4.3.0', st: { version: '1.19.0', dir: '/st', port: 8123, startMs: 1000 }, browser: { name: 'chromium', version: '1', headless: true },
+        turnsLog, playerLog: [], driverNotes: [], toasts: [], pageErrors: [], serverErrors: [], scan: { files: 3, hits: [] }, files: [], startedAt: 0, endedAt: 60000,
+        protection: { unchanged: true, changedRead: [], tree: { same: true, added: [], removed: [], changed: [] }, files: 10 } });
+    const lines = r.split('\n'), head = lines.indexOf('## Spielereingaben');
+    const rows = lines.slice(head + 4, head + 6); // after the heading, a blank line, the table head and its rule
+    assert.deepEqual(rows.map((l) => l.slice(0, 4)), ['| 1 ', '| 2 ']);
+    rows.forEach((row, k) => assert.ok(row.includes(own[k].placeName || own[k].place), `until OR282: turn ${k + 1} showed the chat's turn ${k + 1} (${row})`));
+});

@@ -18,6 +18,7 @@ import { pathToFileURL } from 'node:url';
 import { foldChat, rec } from '../../../src/host.js';
 import { normText } from '../../../src/util.js';
 import { socialSince } from '../../../src/knowledge.js';
+import { applyEvent } from '../../../src/state.js';
 import { readChatJsonl } from './export.mjs';
 
 export const NPC_PULSE_VERSION = 2; // 2: card deliveries measured per current engine block (full/partial/none/unknown)
@@ -188,7 +189,10 @@ export function npcPulseAnalysis(chat, { calls = [] } = {}) {
             const t = e.d.thread;
             const a = agreements[t.id] ||= { id: t.id, kind: t.kind, text: t.text, opened: { msg: i, turn }, course: [], who: null };
             const pcNew = (t.who || []).includes('pc') && !(a.who || []).includes('pc');
-            if (pcNew && !(t.who || []).some((p) => p !== 'pc' && (after.scene?.present || []).includes(p))) {
+            // GPT-OR282-A07: who was present when the agreement was made, not at the end of the reply: the state before it
+            // plus this reply's events up to it (Denner's work deal, then the walk to the Guild in the same reply)
+            const presentAt = () => { const at = structuredClone(before); for (const x of ev) { if (x === e) break; applyEvent(at, x); } return at.scene?.present || []; };
+            if (pcNew && !(t.who || []).some((p) => p !== 'pc' && presentAt().includes(p))) {
                 violations.push({ kind: 'agreement_pc_without_presence', msg: i, turn, why: `${t.id}: Alaric bound as a party while none of its other parties was present`, passage: excerpt(prose) });
             }
             a.course.push({ msg: i, turn, status: t.status, who: t.who || null, ...(t.resolution ? { resolution: t.resolution } : {}) });

@@ -204,6 +204,16 @@ test('evaluation: invariants the records carry are reported, semantic doubts are
     const verge = away.findIndex((m) => !m.is_user && /Hessa took the road home/.test(m.mes));
     rec(away[verge]).events.push({ t: 'thread.set', d: { thread: { id: 'thread.test.1', text: 'Hob owes Alaric a favour', kind: 'debt', status: 'open', since: { turn: 4, minute: 0 }, updated: { turn: 4, minute: 0 }, source: { kind: 'narration' }, at: HALL, who: ['pc', Object.values(g.state().entities).find((e) => e.name === 'Hob').id] } } });
     assert.ok(npcPulseAnalysis(away).violations.some((v) => v.kind === 'agreement_pc_without_presence'));
+    // GPT-OR282-A07: an agreement with Hessa made while she is there, before he walks on without her in that reply, is
+    // made in her presence; the same agreement after he left her is not
+    const deal = (first) => {
+        const c = structuredClone(g.chat);
+        const e = { t: 'thread.set', d: { thread: { id: 'thread.test.2', text: 'Hessa will keep an eye on the verge for him', kind: 'promise', status: 'open', since: { turn: 4, minute: 0 }, updated: { turn: 4, minute: 0 }, source: { kind: 'narration' }, who: ['pc', id] } } };
+        if (first) rec(c[verge]).events.unshift(e); else rec(c[verge]).events.push(e);
+        return npcPulseAnalysis(c).violations.some((v) => v.kind === 'agreement_pc_without_presence');
+    };
+    assert.ok(rec(g.chat[verge]).events.some((e) => e.t === 'scene.moved'), 'he walks on without her later in that reply');
+    assert.deepEqual({ made: deal(true), after: deal(false) }, { made: false, after: true }, 'until OR282: presence read at the end of the reply');
     // an arrival card for Hessa whose story names her, though she does not enter: a passage to review, no verdict
     const card = structuredClone(g.chat);
     const k = card.findIndex((m) => !m.is_user && /Hessa took the road home/.test(m.mes));

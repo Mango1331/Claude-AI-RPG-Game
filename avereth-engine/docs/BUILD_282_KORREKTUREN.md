@@ -564,3 +564,16 @@ Alle vier Punkte sind **bestätigt**. Ursachen an den unveränderten Originalcha
   - Auf `6699fb75` sind beide Korpusvergleiche ohne Abweichung; alle Änderungen stammen aus diesem Paket.
 - Kein Hostbezug (kein `host.js`, kein Einstellungs- oder Paketpfad): kein ST-Lauf. Keine Providerrequests.
 - `docs/TESTS.md`: Dateizahlen nachgeführt (core 354; ui 36 schon seit IMM .283).
+
+### Getrennte Werkzeugkorrektur (Auswertung, kein Produkt)
+
+Eigener Commit nach der Produktkorrektur. Die Originalarchive der Serie bleiben unverändert. Die korrigierte Auswertung liegt als neue Ableitung auf main (`testrun_10b/openrouter-20261202-282-naturserie/neubewertung/claude_auswertungskorrektur.md`).
+
+- **A07 – `agreement_pc_without_presence`:** `tools/st_live/live/npc_pulse.mjs` prüfte die Anwesenheit am Ende der Antwort. Jetzt gilt der Zustand vor der Antwort plus deren Ereignisse bis zur Absprache.
+  - Die beiden Meldungen der Serie (A M38 Denner, C M324 Whitlow) waren Fehlalarme: Die Person war bei der Absprache anwesend und blieb erst danach in derselben Antwort zurück.
+  - Test in `tests/live_runner/npc_pulse_runner.test.js`, rot auf `6699fb75`: Dieselbe Absprache vor dem Weiterziehen ist zulässig, danach bleibt sie ein Verstoß.
+- **A08 – Spielereingaben fortgesetzter Läufe:** `tools/st_live/live/report.mjs` las `ev.turns[t.turn - 1]`. Die Auswertung zählt kumulativ, der Lauf ab 1.
+  - Wird ein Lauf auf einem bestehenden Chat fortgesetzt (die lokale, nicht committete Fortsetzungsanpassung der Serie), sind seine Züge die letzten des Chats.
+  - Bei frischen Läufen ist der Versatz 0, das Verhalten ist dort unverändert.
+  - Test in `tests/live_runner/live_runner.test.js`, rot auf `6699fb75`.
+- `npm run test:tools`: 37 Dateien, 249/249 grün.

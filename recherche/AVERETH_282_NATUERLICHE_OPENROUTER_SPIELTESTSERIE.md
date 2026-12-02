@@ -548,3 +548,121 @@ Ein Paket mit zwei fachlichen Teilen. Wirtschaft behandelt Angebots-/Leistungsid
 Die Varianten sind Prüfsituationen. Daraus folgt keine Pflicht zu jeder sprachlichen Kombination. Neue Satzvarianten erhalten einen Regressionstest nur, wenn sie einen anderen Fehlermechanismus nachweisen. Vorgegebene Modellantworten prüfen die nachgelagerte Mechanik, sie beweisen keine natürlich verbesserte Modellinterpretation. Vertragsänderungen werden zusätzlich nach der aktuellen Teststrategie mit unmittelbar relevanten Vertrags-/Replayfällen abgeglichen. Natürliche Providerproben benötigen einen gesonderten Auftrag und ein aktuelles Budget.
 
 Nach einem gebündelten Korrekturpaket genügen dessen passende Abnahme und ein begrenzter unabhängiger Gegenreview. Neue Formulierungen allein eröffnen keine weitere Patchrunde. Ein erneuter Eingriff braucht einen belegten Zustands-/Autorisierungsfehler, einen wiederkehrenden menschlich relevanten Spielblocker oder eine neue Nutzerentscheidung. Seltene fortsetzbare Erzählabweichungen, abgelehnte unmögliche Handlungen des KI-Spielers und nachvollziehbare Regeln bleiben Beobachtung.
+
+## 14. Eigene Neubewertung und gezielte Korrektur OR282 (Claude)
+
+**02.12.2026 · Claude.** Basis `experiment/211-openrouter-helper-single-runner` = [`6699fb75`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/6699fb756f4ba2a88cd7fd55f60c01a02a7bdeaf) (IMM .283, unverändert erhalten). Ergebnis:
+- Produktkorrektur [`825860c6`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/825860c6d52ef19b34f443f61cbe5b2f1eb2fb25);
+- getrennte Werkzeugkorrektur [`643fc298`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/643fc29876efdf4ed48eb823902bd0ab01563a5c);
+- Dokumentationsbasis main `466c5e6a`.
+
+Auftrag des Nutzers: §13 mit dem eigenen Serienbericht und dem Code abgleichen, je Befund einordnen, die bestätigten Pflichtfehler gebündelt korrigieren. Keine Providerrequests, keine Version, keine Kanonentscheidung. §1–§11 bleiben unverändert; ihre Fehler sind in §14.2 berichtigt.
+
+Kategorien in §14.3:
+1. belegte Pflichtkorrektur;
+2. Beobachtung;
+3. KI-Runner-/Auswertungsproblem;
+4. ungeklärte Fachentscheidung.
+
+### 14.1 Ergebnis und Prüfweg
+
+Alle vier GPT-Pflichtpunkte sind **bestätigt**, keiner wird zurückgestuft. Die Ursachen stimmen mit §13.2 überein, an zwei Stellen genauer (C01, B03/C05, siehe §14.4). Korrigiert in einem Paket mit den Teilen Wirtschaft und Bewegung. Die Werkzeugfehler A07/A08 sind getrennt korrigiert. Kein weiterer Befund begründet derzeit einen Produktpatch.
+
+**Prüfweg**
+- Die finalen Chats A3/B3/C3 aus den unveränderten Vollarchiven entpackt.
+- Den Zustand vor der jeweiligen Nachricht mit `foldChat` gebildet und Originalbefehle bzw. Originalextraktion über `playerTurnV4`/`applyWorld` ausgeführt. Das geschah auf dem Stand vor der Korrektur (`6699fb75`) und auf dem korrigierten Stand.
+- GPTs [`probes.mjs`](../testrun_10b/openrouter-20261202-282-naturserie/neubewertung/probes.mjs) reproduziert auf `920d1d7b` und `6699fb75` dieselben Ergebnisse.
+
+Vorgegebene Befehle prüfen die Mechanik nach dem Modell. Eine natürlich bessere Modellinterpretation belegen sie nicht.
+
+### 14.2 Berichtigung meiner früheren Aussagen
+
+| Stelle | Frühere Aussage | Richtig |
+|---|---|---|
+| Kurzfazit | „Die Engine hielt ihre Autorität gegen erzählte Vorgriffe durchgehend.“ | Zu weit. Die Engine selbst versprach bei LOCAL APPROACH eine Ankunft, die sie danach verwarf (B03/C05). Bei C01/C03 entstand ein realer Münznachteil durch Engineentscheidungen, nicht nur durch Prosa. |
+| §5.1 A1 Z4–Z7 | Registrierung als Vorgriff der Erzählung beschrieben | Mechanische Ursache übersehen: Die erklärte Zahlung in A M7 (und B M27) wurde vom Geldbeleg als `unclear`/`other` verworfen (A01/B01). |
+| §5.2 | „Gebucht wurde jeweils korrekt und genau einmal.“ | Falsch für C01 (6 statt 4 cp; das Paket wurde nie als Kauf gebucht) und C03 (zusätzliche 35 cp für einen bereits ausgezahlten Anteil). |
+| §5.2 Dorn | Reibung durch Waren außerhalb des Katalogs | Die entscheidende Grenze war die Börse von 60 cp; 80/110/120 cp waren unbezahlbar (C02). Der gebuchte Hakenkauf für 40 cp ist korrekt. |
+| §5.5 | „Der vorsichtige Spieler greift nie selbst an“; jedes Zuschnappen abgewiesen | Zu stark. M245 enthält einen vom Planner erkannten bedingten Gegenangriff, der bei der tatsächlichen Entfernung nicht gebucht wird; `attack_commitment` erscheint in A3 einmal (§12.3). |
+| §6.6 | „PRICE STANDS: 0×“ | Falsch. `PRICE STANDS` stand in C M236 als Systemzeile, und zwar zu Unrecht (C01). Sie erzeugt kein `delta.rejected`; eine Zählung über Ablehnungsereignisse übersieht sie. |
+
+### 14.3 Bewertung je Befund
+
+Menschliche Spieler/HUD: nur dort als verfügbar genannt, wo es im Code oder in einer Probe für den konkreten Fall belegt ist. Freitext bleibt ein vorgesehener Haupteingang.
+
+| Befund | Kat. | Eigene Begründung (Code, Original) | Menschliche Spieler und HUD |
+|---|---|---|---|
+| A01/B01 Registrierungsgebühr | 1 | `payArgument`: Hinter dem Geld stehender Zweck („pay the two silver registration fee“) ergab `unclear`; die Empfängerquote „the clerk“ wurde nur im Satz des Geldes gesucht (`other`). A M7/B M27 je 0 cp, erneute Zustimmungsfrage. | Kein HUD-Weg belegt: Die Gebührenposition (`guild_registration`) ist im Handels-HUD nicht wählbar (`trade_input.js selectableLine`), eine HUD-Aktion für `guild.register` habe ich nicht gefunden. Natürliche Sätze dieser Form sind gewöhnlich, hohe Relevanz. |
+| A02 Clerk-IDs | 2 | Mehrere Rollen/IDs, kein belegter Persistenz- oder Zuordnungsverlust. | Menschliche Namenswahl ist oft klarer; ein systematischer Verlust wäre trotzdem relevant. |
+| A03 Owain | 2 | Die Angebotsgrenze hielt („An offer is already pending“); die Prosa akzeptierte 20 cp, gebucht wurde nichts davon. Kein Codefehler belegt. | – |
+| A04 Reisehalt | 2 | Halt echt, Reise später fortgesetzt. | – |
+| A05 Bedrohungsstillstand | 2 (mit 3, Ausblick 4) | Wachschleife des KI-Spielers verstärkt den Effekt stark (3). Ob lange gewählte Wartezeit eine natürliche Auflösung bekommen soll, ist eine offene Fachfrage (4), nur bei Bedarf. | Ein Mensch würde angreifen, gehen oder anders handeln; 69 Eingaben sind keine menschliche Häufigkeit. |
+| A06 Schlangenherkunft | 2 | Keine falsche Auszahlung. | – |
+| A07 Threads / Präsenzwarnung | 2 / 3 | Neue Bedingungen teils verloren, `thread.text` fehlt (Schemaablehnung): Beobachtung. Die Warnung `agreement_pc_without_presence` war ein Werkzeugfehler (A M38 und zusätzlich C M324), korrigiert in `643fc298`. | – |
+| A08/B08/C08 Berichtsindex | 3 | `report.mjs` las kumulative Auswertung mit abschnittslokalem Zug. Korrigiert in `643fc298`, abgeleitete Werte in [`claude_auswertungskorrektur.md`](../testrun_10b/openrouter-20261202-282-naturserie/neubewertung/claude_auswertungskorrektur.md). | – |
+| B02 Waffenprosa | 2 | Mechanik korrekt (Dolchsignatur), nur Prosa falsch. | – |
+| B03/C05 lokaler Ansatz | 1 | Siehe §14.4. C M209/M211/M285 und B M389: Die LOCAL-APPROACH-Zeile versprach eine Ankunft, die `world.js` außerhalb der Siedlung bzw. ohne Siedlung verwirft (`no_go`/`passage`). Der Planner kannte die Reichweite von „this scene“ nicht. B M385/C M387 (leere Pläne) sind getrennte Modellfälle. | Bekanntes Jagdgebiet über das Reise-HUD wählbar (GPT-Probe, eigener Test). Unbekannte Stelle (Gorse Bank, Schachtkopf) hat keinen belegten HUD-Weg. Freitextaufbrüche sind gewöhnlich. |
+| B04 Osric/Anker | 2 | Identität beobachten. Die zwei Ankerwarnungen in B bleiben auch nach der Werkzeugkorrektur. Ob das Werkzeug S10 (gemeinsame bedeutsame Erfahrung) berücksichtigen muss, ist ein Prüfanlass, kein belegter Fehler. | – |
+| B05/C07 | 2 | Positive Nachweise, offenes Runende. | – |
+| B06 Reisezustimmung | 2 | Plannerklassifikation, anschließend gelungen; vom Bewegungspaket nicht berührt. | – |
+| B07 Ermittlung | 2 | Natürliche Spielrichtung. | – |
+| C01 Unterkunftspaket | 1 | Siehe §14.4. | Kein HUD-Ausweg: Die Loftposition (`lodging`, `qty=2`) ist nicht wählbar (`selectableLine`), `tradeDraft` verweigert (GPT §13.2). HUD-Unterstützung für solche Dienste ist eine Komfortfrage (4). |
+| C02 Dorn | 2 | Zahlungsgrenze korrekt, siehe §14.2. | – |
+| C03 Partyanteile | 1 | Siehe §14.4. | Belegt: Die HUD-Abgabe (`action_input.js` `quest.turn_in`) gibt es nur in einer Gildenhalle, mit Vorschau des Nettobetrags. Sie nutzt den direkten Handler mit „Paid now“. Wer erst reist und dann per HUD abgibt, sah die Aufteilung schon; der kombinierte Freitextweg war betroffen. |
+| C04 erfundene Fernwaffen | 3 (mit 2) | KI-Spieler erfand Ausrüstung. Die Rückmeldung bei Basic-Attack-Abbildung bleibt eine Beobachtung. | Mit dem Kampf-HUD wenig plausibel. |
+| C06 Identität/Threads | 2 | Wie A02/A07. | – |
+| C08 Lokalisierung, Statpunkte | 2 | Konkreter deutscher Text in `src/combat.js:1655` („Ein echter Hinterhalt …“): kosmetischer Kandidat, hier nicht mitgepatcht. Unverteilte Punkte sind eine Spielerentscheidung. | – |
+
+### 14.4 Umgesetzte Pflichtkorrektur
+
+Einzelheiten, Ursachen und Grenzen im [Paketprotokoll](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/643fc29876efdf4ed48eb823902bd0ab01563a5c/avereth-engine/docs/BUILD_282_KORREKTUREN.md#or282--gezielte-korrektur-nach-der-natürlichen-openrouter-serie-282-wirtschaft-und-bewegung).
+
+**Wirtschaft**
+- **C01.** Präzisierung gegenüber §13.2: Nicht jeder erweiterte Umfang ist ein Paket. Entscheidend ist die vorhandene Kaufanfrage. M235 bestellte „loft, stew and bread for two“ mit Limit 4 cp. Eine gemeldete Zeile, die genau dieses Los ist (`trade.js purchaseLines`), während die stehende Position es nicht ist, beantwortet seine Bestellung. Sie fällt nicht unter den Preis der Position und bepreist sie nicht neu. Jede andere Meldung derselben Position behält S13.
+  - Original C M236: einmal 4 cp, `service.granted`, das Loftangebot bleibt offen.
+  - Ein erster eigener Ansatz über die Wortrichtung hätte die Umschreibung „Mend manual“ zu „Primer of Mend“ vom Preisschutz gelöst (Modern-Replay `quill-244#86`). Er wurde verworfen.
+- **C03.** Eine gemeinsame Abrechnungsdarstellung für Theke und Ankunft.
+  - Die bedingte Abgabe nennt vorab die Anteile (Trockenlauf von `completeContract` auf einer Kopie). Die Ankunft meldet `TURNED IN … Paid now …`.
+  - Bereits gezahlte Anteile erscheinen als „Already settled“ im Katalog und als Hinweis auf einer Zahlungskarte. Eine ausdrückliche zusätzliche Gabe bleibt möglich.
+  - Original C M269–M271: Vorschau „Corren 35 cp“, Systemzeile, Katalog und Kartenhinweis.
+- **A01/B01.** Der eigene Zweck des Zahlungsbefehls darf direkt hinter dem Geld stehen. Die Empfängerquote wird, falls nicht im Satz des Geldes, in derselben Nachricht gesucht. A M7/B M27: einmal −20 cp, registriert.
+
+**Bewegung**
+- **B03/C05.** Präzisierung gegenüber §13.2: Ein Fehler in der Weltübernahme selbst ist nicht belegt. Die Übernahme ist enger als das Versprechen, und das ist sachlich richtig, denn ein lokaler Ansatz darf keine Reise ohne Reiseprüfung werden.
+  - Korrigiert ist das Versprechen. `movement.js localReach` ist die eine Reichweite für Planner (`LOCAL REACH`), Erzähler (LOCAL APPROACH: „ein Ort von <Siedlung>“ bzw. „ein Standpunkt hier“, darüber hinaus eine Reise) und Welt (unveränderte Prüfung).
+  - Keine GO-Erzwingung, keine Lockerung.
+
+### 14.5 Eigene Testergebnisse
+
+- `r282_or282` (6 Tests, Fixture mit den Originalzuständen A M7, B M27, B M389, C M209/M210/M236/M269–M271): auf `6699fb75` alle rot, jetzt grün.
+  - Schutzsituationen aus §13.4: gleiches Loft teurer, kürzer oder umformuliert → `PRICE STANDS`; Mahlzeit allein eigene Zeile; Thekenabgabe unverändert; abwesender Empfänger bleibt offen; zusätzliche Gabe per `#pay`; Frage, fremdes Zitat, falscher Betrag und ungenannter Empfänger zahlen nichts; Ansatz zu einem Ort der Stadt wird übernommen, M210 bleibt verworfen; Reise-HUD und `{new}` sind Reisen; Bleiben ist keine Bewegung; Populationsgebiet nur Standpunkt.
+- `npm run test:core`: 354 Dateien, 3654/3654. Nach der C01-Verfeinerung alle 48 Dateien mit Angebots-/Kauffällen: 524/524.
+- `npm run test:replay`: OK.
+  - Batch: 31 Protokollabweichungen (nur die neue `TURNED IN`-Zeile), mit exaktem Fingerabdruck.
+  - Modern: 113 nur Prompt (zeilenweise geprüft: ausschließlich `LOCAL REACH` und `Already settled`), über Regeln; 8 mit exaktem Eintrag.
+  - Auf `6699fb75` waren beide Korpora ohne Abweichung.
+- `npm run test:tools` (nach der Werkzeugkorrektur): 37 Dateien, 249/249. Die zwei neuen Werkzeugtests sind auf `6699fb75` rot.
+- Kein Hostbezug, daher kein ST-Lauf. Keine Providerrequests.
+- Die Replay-Referenz bleibt .282 mit den Abnahmelisten dieses Pakets. `--rebase` folgt am Abschlussstand, also nach dem begrenzten GPT-Gegenreview.
+
+### 14.6 Grenzen
+
+- Ob der Planner natürliche Aufbrüche mit `LOCAL REACH` häufiger als GO liest und ob der Erzähler die neue Grenze einhält, zeigt nur eine natürliche Probe (eigener Auftrag und Budget).
+- C01:
+  - Ein Paket, das der Verkäufer ohne vorherige Bestellung anbietet, fällt weiter unter den Preis der stehenden Position. Bestellt der Spieler es danach ausdrücklich, wird es zum Gesamtpreis gebucht.
+  - Die Leistungsart des Pakets kommt aus der Extraktion (`other`), das Bett ist nicht als Unterkunft markiert.
+- C03: Der Hinweis „Already settled“ gilt drei Züge nach der Gutschrift und nur für anwesende Empfänger.
+- A01/B01: Der Zweck muss wörtlich hinter dem Geld stehen, wie der Befehl ihn nennt; abweichende Umschreibungen bleiben `unclear` (sicher, aber mit erneuter Rückfrage).
+- B03/C05:
+  - Ein Dungeon innerhalb einer Siedlung nennt die Zeile nicht eigens; die Übernahme verweigert es weiterhin.
+  - Eine Ankunftsmeldung des Extractors bei bloßem Standpunktwechsel wird wie bisher verworfen.
+
+### 14.7 Verbleibende Beobachtungen und offene Fachfragen
+
+- **Beobachtung:** A02/B04/C06 Identitäten, A03, A04/A06, A05, A07 Threads, B02, B06, B07, C02, C04-Rückmeldung, C08-Lokalisierung (§14.3). Wiederaufnahme nur nach der Regel in §13.4.
+- **Offene Fachfragen (4), nicht entschieden:**
+  - HUD-Wahl für Dienste mit Menge > 1 (C01);
+  - natürliche Auflösung langer gewählter Wartezeit unter Bedrohung (A05);
+  - ob ein lokaler Ansatz künftig zu nahen Orten außerhalb einer Siedlung führen darf (B03/C05; heute bewusst Reise);
+  - Leistungsart von Paketen mit Unterkunft (C01).
+- Ein begrenzter unabhängiger GPT-Gegenreview folgt. Keine weitere Patchrunde allein wegen neuer Wortlaute oder seltener fortsetzbarer Erzählabweichungen.

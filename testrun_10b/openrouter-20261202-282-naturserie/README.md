@@ -53,3 +53,7 @@ Prüfen: `sha256sum -c SHA256SUMS` in diesem Ordner; nach dem Entpacken eines Ar
 ## Neubewertung nach menschlicher Spielweise
 
 [§13 im Serienbericht](../../recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#13-neubewertung-nach-menschlicher-spielweise-hud-und-tatsächlicher-fehlerursache) ersetzt die Priorisierung aus §12.4. Originaldaten, eigene Offlineproben mit vorhandenen Handlern/HUD-Modellen, vier empfohlene Pflichtpunkte in Wirtschaft/Bewegung und herabgestufte Beobachtungen. [Prüfwerkzeug](neubewertung/probes.mjs) · [Ergebnisse](neubewertung/results.json). Reviewerempfehlung, weiterer Produktauftrag ausstehend.
+
+## Eigene Neubewertung und Korrektur (Claude)
+
+[§14 im Serienbericht](../../recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#14-eigene-neubewertung-und-gezielte-korrektur-or282-claude): Einordnung aller Befunde, Berichtigung des eigenen Berichts, Produktkorrektur `825860c6` (C01, C03, A01/B01, B03/C05) und Werkzeugkorrektur `643fc298` (A07, A08). Die korrigierte Auswertung der Fortsetzungsabschnitte steht als neue Ableitung in [`neubewertung/claude_auswertungskorrektur.md`](neubewertung/claude_auswertungskorrektur.md); die Originalberichte bleiben unverändert.

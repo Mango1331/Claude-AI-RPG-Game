@@ -6,10 +6,14 @@
 //   * two HTMLAudioElements per channel (A/B, not in the DOM), switched by a cross-fade (music 2.5 s, ambient 3 s, into
 //     a fight 2 s); the level goes through Web Audio (a gain per element and per channel) where there is an AudioContext,
 //     else through element.volume in 50 ms steps; the channel volume is (value/100)²
-//   * every asynchronous step (play(), load, error, end, a fade step, the end-of-title check, the start after a click)
-//     carries the generation of its channel and the element it was made for: a change of chat, situation, lock, mute,
-//     Dynamic Audio or "off" makes it a no-op; a late step never starts an old title nor stops an element a newer choice
-//     uses (GPT-IMM-03)
+//   * every asynchronous control step (play(), a fade step, the start after a click) carries the generation of its channel
+//     and the element it was made for: a change of chat, situation, lock, mute, Dynamic Audio or "off" makes it a no-op; a
+//     late step never starts an old title nor stops an element a newer choice uses (GPT-IMM-03). The media events of an
+//     element (end, error, metadata) belong to the title loaded into it (its media record), not to a generation: they act
+//     while that element is the channel's current one, also after a resume (rest patch GPT-283-R2)
+//   * one way to start a title: nothing is loaded while the channel is muted, off or paused for Dynamic Audio; a choice
+//     made then (next title, lock) is kept and played once the channel opens (GPT-283-R1); a change of chat or campaign
+//     empties paused and pending media too, the player's own preferences and locks stay (GPT-283-R3)
 //   * Dynamic Audio (SillyTavern's Extension-Audio) active: both own channels pause; checked at the start, at a chat
 //     change, before every own start and once a second while an own channel plays or waits for it (GPT-IMM-04); its
 //     settings and elements are never touched
@@ -82,7 +86,11 @@ export function createAtmosphere(env = {}) {
     let actx = null, tick = null, ticks = 0, unlockArmed = false;
     const failed = new Set();
     const owner = new WeakMap(), level = new WeakMap(), fades = new WeakMap(), nodes = new WeakMap();
-    const ch = Object.fromEntries(CHANNELS.map((name) => [name, { name, gen: 0, els: [null, null], active: -1, leaving: null, track: null, file: null, cat: null, status: 'idle', choice: null, hand: null, memo: null, pending: null, cursor: {}, gain: null, ending: null }]));
+    // the title loaded into an element: {track, file, at, done} (done: its end was already followed)
+    const media = new WeakMap();
+    // a channel: track/file = the title of its current element (playing, paused or starting), want = the title chosen for it
+    // (also while nothing can be loaded), loading = the start in flight {el, gen}
+    const ch = Object.fromEntries(CHANNELS.map((name) => [name, { name, gen: 0, els: [null, null], active: -1, leaving: null, loading: null, track: null, file: null, want: null, cat: null, status: 'idle', choice: null, hand: null, memo: null, pending: null, cursor: {}, gain: null }]));
 
     const safe = (what, f) => { try { return f(); } catch (err) { E.log?.warn?.(`[Avereth] atmosphere ${what}`, err); return undefined; } };
     const changed = () => safe('onChange', () => E.onChange(api.state()));
@@ -99,6 +107,10 @@ export function createAtmosphere(env = {}) {
         const el = new E.Audio();
         el.preload = 'none';
         level.set(el, 0);
+        // bound once: they act on the title the element holds when the event comes (its media record)
+        el.onended = () => safe('ended', () => mediaEvent(c, el, 'ended'));
+        el.onerror = () => safe('error', () => mediaEvent(c, el, 'error'));
+        el.onloadedmetadata = () => safe('metadata', () => mediaEvent(c, el, 'meta'));
         const a = context();
         if (a) safe('Web Audio', () => {
             if (!c.gain) { c.gain = a.createGain(); c.gain.gain.value = vol(c); c.gain.connect(a.destination); }
@@ -137,13 +149,14 @@ export function createAtmosphere(env = {}) {
         if (!el) return;
         cancelFade(el);
         owner.delete(el);
-        el.onended = el.onerror = el.onloadedmetadata = null;
+        media.delete(el); // its events are no longer anyone's
         level.set(el, 0);
         apply(c, el);
         safe('pause', () => el.pause());
         if (el.getAttribute?.('src') || el.src) safe('unload', () => { el.removeAttribute ? el.removeAttribute('src') : (el.src = ''); el.load?.(); });
         if (c.els[c.active] === el) c.active = -1;
         if (c.leaving === el) c.leaving = null;
+        if (c.loading?.el === el) c.loading = null;
     }
     const activeEl = (c) => (c.active >= 0 ? c.els[c.active] : null);
     const canPlay = (ext) => { const probe = activeEl(ch.music) || ch.music.els[0] || ch.ambient.els[0]; const t = probe?.canPlayType?.(MIME[ext] || `audio/${ext}`); return t === undefined ? true : t !== ''; };
@@ -152,14 +165,38 @@ export function createAtmosphere(env = {}) {
     const blocked = () => destroyed || !prefs.on || !enabled || dynamic;
 
     // ------------------------------------------------------------------------------------------- playing
-    /** Is this step still the one the channel wants (same generation, same element, nothing switched it off)? */
-    const valid = (c, gen, el) => !destroyed && c.gen === gen && owner.get(el) === gen && !blocked() && !prefs[c.name].muted;
+    /** Is this control step still the one the channel wants (same generation, same element, nothing closed the channel)? */
+    const valid = (c, gen, el) => !destroyed && c.gen === gen && owner.get(el) === gen && !gate(c);
+    /** Why nothing may be loaded or heard on this channel now ('off' | 'dynamic' | 'muted'), or null. */
+    const gate = (c) => (destroyed || !prefs.on || !enabled ? 'off' : dynamic ? 'dynamic' : prefs[c.name].muted ? 'muted' : null);
+    const current = (c, el) => el === activeEl(c) || el === c.loading?.el;
+    /** The media events of an element, for the title it holds (GPT-283-R2: independent of the control generation). */
+    function mediaEvent(c, el, kind) {
+        const m = media.get(el);
+        if (destroyed || !m) return;
+        if (kind === 'meta') {
+            // unknown length, or an ambient sound shorter than two cross-fades: the element loops itself
+            if (!Number.isFinite(el.duration) || !(el.duration > 0) || (c.name === 'ambient' && el.duration <= (2 * C.fade_ms.ambient) / 1000)) el.loop = true;
+            else if (m.at > 0 && m.at < el.duration - 5) { const at = m.at; m.at = 0; safe('seek', () => { el.currentTime = at; }); }
+            return;
+        }
+        if (!current(c, el)) return;
+        if (kind === 'error') { failMedia(c, el, m); return; }
+        if (kind === 'ended' && el === activeEl(c) && c.status === 'playing' && !m.done) { m.done = true; titleEnd(c); }
+    }
+    /** The one way to start a title. Closed channel: nothing is loaded, the choice waits (sync plays it later). */
     function play(c, track, { fadeMs, at = 0 } = {}) {
         const gen = ++c.gen;
-        c.pending = null; c.ending = null;
-        if (checkDynamic()) return; // GPT-IMM-04: before every own start
+        c.pending = null;
+        c.want = track;
+        if (c.loading && !current(c, c.loading.el)) c.loading = null;
+        if (c.loading && c.loading.el !== activeEl(c)) retire(c, c.loading.el); // a start in flight is replaced
+        c.loading = null;
+        const closed = gate(c) || (checkDynamic() ? 'dynamic' : null); // GPT-IMM-04: checked before every own start
+        // nothing is loaded; the state of the closed channel is set by the next sync (stop for mute, off, Dynamic Audio)
+        if (closed) { if (c.status === 'loading') c.status = 'idle'; E.setTimeout(() => sync(), 0); changed(); return; }
         const file = trackFile(track, listed(c.name), canPlay);
-        if (!file) { failover(c, track, gen); return; }
+        if (!file) { failover(c, track); return; }
         // the element that is not playing; after a stop, not the one still fading out (it ends with its own fade)
         const idx = c.active >= 0 ? 1 - c.active : c.leaving && c.els[0] === c.leaving ? 1 : 0;
         const el = safe('Audio', () => element(c, idx));
@@ -171,21 +208,16 @@ export function createAtmosphere(env = {}) {
         level.set(el, 0); apply(c, el);
         el.loop = false;
         el.preload = 'auto';
-        el.onerror = () => { if (owner.get(el) === gen && c.gen === gen) fail(c, file, track, gen); };
-        el.onloadedmetadata = () => {
-            if (owner.get(el) !== gen) return;
-            // unknown length, or an ambient sound shorter than two cross-fades: the element loops itself
-            if (!Number.isFinite(el.duration) || !(el.duration > 0) || (c.name === 'ambient' && el.duration <= (2 * C.fade_ms.ambient) / 1000)) el.loop = true;
-            else if (at > 0 && at < el.duration - 5) safe('seek', () => { el.currentTime = at; });
-        };
-        el.onended = () => { if (valid(c, gen, el)) titleEnd(c, gen); };
+        media.set(el, { track, file, at, done: false });
+        c.loading = { el, gen };
         el.src = url(c.name, file);
         c.track = track; c.file = file; c.status = 'loading';
         changed();
         let p;
         try { p = el.play(); } catch (err) { p = Promise.reject(err); }
         Promise.resolve(p).then(() => {
-            if (!valid(c, gen, el)) { if (owner.get(el) === gen) retire(c, el); return; } // late: stop it only if nothing newer uses it
+            if (c.loading?.gen === gen) c.loading = null;
+            if (!valid(c, gen, el)) { if (owner.get(el) === gen && el !== activeEl(c)) retire(c, el); return; } // late: stop it only if nothing newer uses it
             const old = activeEl(c);
             c.active = idx;
             fade(c, el, 1, fadeMs);
@@ -197,26 +229,32 @@ export function createAtmosphere(env = {}) {
             ensureTick();
             changed();
         }, (err) => {
-            if (!valid(c, gen, el)) return;
+            if (!valid(c, gen, el)) { if (c.loading?.gen === gen) c.loading = null; return; }
             if (err?.name === 'NotAllowedError') {
                 // the browser waits for the player's first click or key: the title starts then
                 owner.delete(el);
+                c.loading = null;
                 c.status = 'waiting'; c.pending = { track, fadeMs, at };
                 armUnlock(); ensureTick(); changed();
                 return;
             }
             if (err?.name === 'AbortError') return; // a newer load of the same element
-            fail(c, file, track, gen);
+            failMedia(c, el, media.get(el) || { track, file });
         });
     }
-    function fail(c, file, track, gen) {
-        if (c.gen !== gen) return;
-        if (!failed.has(`${c.name}/${file}`)) { failed.add(`${c.name}/${file}`); E.log?.warn?.(`[Avereth] atmosphere: ${c.name} file ${file} does not play; skipped for this session`); }
-        failover(c, track, gen);
+    /** A file that does not load or play: skipped for the session; the channel goes on with the next file or title. */
+    function failMedia(c, el, m) {
+        if (!failed.has(`${c.name}/${m.file}`)) { failed.add(`${c.name}/${m.file}`); E.log?.warn?.(`[Avereth] atmosphere: ${c.name} file ${m.file} does not play; skipped for this session`); }
+        const wasActive = el === activeEl(c);
+        retire(c, el);
+        if (wasActive || c.status === 'loading') { c.track = null; c.file = null; }
+        // a closed channel: the next start (unmute, Dynamic Audio off) chooses without this file
+        if (gate(c)) { changed(); return; }
+        failover(c, m.track);
     }
     /** The next file of the title, else the next title of the category, else silence. */
-    function failover(c, track, gen) {
-        if (c.gen !== gen) return;
+    function failover(c, track) {
+        if (gate(c)) return;
         if (trackFile(track, listed(c.name), canPlay)) { play(c, track, { fadeMs: C.fade_ms[c.name] }); return; }
         const list = availableTracks(c.name, c.choice?.cat || C.tracks[track]?.cat, listed(c.name)).filter((t) => t !== track && trackFile(t, listed(c.name), canPlay));
         if (list.length && !c.choice?.held) { play(c, list[0], { fadeMs: C.fade_ms[c.name] }); return; }
@@ -225,9 +263,10 @@ export function createAtmosphere(env = {}) {
     /** Stop a channel: pause (muted, Dynamic Audio: the title waits there) or empty it (off, silence, missing, a chat change). */
     function stop(c, status, ms, { keep = false } = {}) {
         c.gen++;
-        c.pending = null; c.ending = null;
+        c.pending = null;
         const el = activeEl(c);
-        for (const other of c.els) if (other && other !== el) retire(c, other);
+        for (const other of c.els) if (other && other !== el) retire(c, other); // a start in flight is dropped
+        c.loading = null;
         if (el) {
             owner.set(el, c.gen); // nothing older acts on it any more
             const g = c.gen;
@@ -235,34 +274,42 @@ export function createAtmosphere(env = {}) {
             // at the end of the fade: only if no newer step took this element (a new title starts on the other one)
             fade(c, el, 0, ms, () => { if (owner.get(el) !== g) return; if (keep) safe('pause', () => el.pause()); else retire(c, el); });
         }
-        if (!keep) { c.track = status === 'missing' ? c.track : null; c.file = null; }
+        // the channel's title is the one of its element (a paused one keeps it; a dropped start does not count)
+        const m = keep && el ? media.get(el) : null;
+        if (keep) { c.track = m?.track || null; c.file = m?.file || null; } else if (status !== 'missing') { c.track = null; c.file = null; }
         c.status = status;
         changed();
     }
     function resume(c) {
         const el = activeEl(c);
-        if (!el || !c.track) return false;
+        const m = el ? media.get(el) : null;
+        if (!el || !m || m.track !== c.track) return false;
         const gen = ++c.gen;
-        if (checkDynamic()) return true;
+        if (gate(c) || checkDynamic()) return true;
         owner.set(el, gen);
         c.status = 'loading';
         let p;
         try { p = el.play(); } catch (err) { p = Promise.reject(err); }
         Promise.resolve(p).then(() => { if (!valid(c, gen, el)) return; c.status = 'playing'; fade(c, el, 1, C.fade_ms[c.name]); ensureTick(); changed(); },
-            (err) => { if (!valid(c, gen, el)) return; if (err?.name === 'NotAllowedError') { c.status = 'waiting'; c.pending = { track: c.track, fadeMs: C.fade_ms[c.name], at: el.currentTime || 0 }; armUnlock(); changed(); } else fail(c, c.file, c.track, gen); });
+            (err) => { if (!valid(c, gen, el)) return; if (err?.name === 'NotAllowedError') { c.status = 'waiting'; c.pending = { track: c.track, fadeMs: C.fade_ms[c.name], at: el.currentTime || 0 }; armUnlock(); changed(); } else failMedia(c, el, m); });
         changed();
         return true;
     }
     /** The end of a title: music goes on with the next title of its category, a single one and the ambient sound loop. */
-    function titleEnd(c, gen) {
-        if (c.gen !== gen || c.ending === gen) return;
-        c.ending = gen;
+    function titleEnd(c) {
         const list = availableTracks(c.name, c.cat, listed(c.name));
         let next = c.track;
         if (c.name === 'music' && list.length > 1 && !c.choice?.held) next = list[(list.indexOf(c.track) + 1) % list.length];
         if (c.name === 'music' && !FIGHT.has(c.cat)) c.cursor[c.cat] = next;
         if (c.hand) c.hand = { cat: c.cat, track: next };
         play(c, next, { fadeMs: C.fade_ms[c.name] });
+    }
+    /** A change of chat or campaign: every element of the old one is invalid, paused and pending ones included (R3). */
+    function forget(c) {
+        c.hand = null; c.memo = null; c.cursor = {}; c.pending = null;
+        if (['playing', 'loading', 'waiting'].includes(c.status) && activeEl(c)) { stop(c, 'idle', C.fade_ms.chat_out); }
+        else { c.gen++; for (const el of c.els) retire(c, el); c.loading = null; c.track = null; c.file = null; if (['playing', 'loading', 'waiting'].includes(c.status)) c.status = 'idle'; }
+        c.cat = null; c.want = null;
     }
 
     // ------------------------------------------------------------------------------------------- choosing
@@ -273,16 +320,17 @@ export function createAtmosphere(env = {}) {
     }
     function syncChannel(c) {
         if (!prefs.on || !enabled) { if (!['off', 'idle'].includes(c.status)) stop(c, 'off', C.fade_ms.off_out); return; }
-        if (dynamic) { if (c.status !== 'dynamic') stop(c, 'dynamic', C.fade_ms.off_out, { keep: true }); return; }
-        if (prefs[c.name].muted) { if (c.status !== 'muted') stop(c, 'muted', C.fade_ms.off_out, { keep: true }); return; }
+        // the choice is made in every state: a hand choice or lock made while the channel is closed waits for it (R1)
         const choice = channelChoice(c.name, situation, listed(c.name), { campaign, lock: prefs[c.name].lock, hand: c.hand });
         if (c.hand && (choice.cat !== c.hand.cat || choice.held === 'lock')) c.hand = null;
-        c.choice = choice;
+        c.choice = choice; c.want = choice.track;
+        if (dynamic) { if (c.status !== 'dynamic') stop(c, 'dynamic', C.fade_ms.off_out, { keep: true }); return; }
+        if (prefs[c.name].muted) { if (c.status !== 'muted') stop(c, 'muted', C.fade_ms.off_out, { keep: true }); return; }
         if (!choice.track) { const st = choice.cat ? 'missing' : 'silent'; if (c.status !== st) stop(c, st, C.fade_ms[c.name]); c.cat = choice.cat; return; }
         const running = ['playing', 'loading', 'waiting'].includes(c.status);
         // the same category goes on: no new start (a change of street, a swipe, a rest); a held title only if it is another
         if (running && c.cat === choice.cat && (!choice.held || choice.track === c.track)) return;
-        // muted or paused for Dynamic Audio before: the title waits where it stopped
+        // muted or paused for Dynamic Audio before: the title waits where it stopped (unless another one was chosen meanwhile)
         if (['muted', 'dynamic'].includes(c.status) && c.cat === choice.cat && (!choice.held || choice.track === c.track) && resume(c)) return;
         let track = choice.track, at = 0, fadeMs = C.fade_ms[c.name];
         if (c.name === 'music') {
@@ -320,7 +368,8 @@ export function createAtmosphere(env = {}) {
             const left = (el.duration || 0) - (el.currentTime || 0);
             // the cross-fade into the next title (music) or the same one (ambient) begins before the end; a title shorter than
             // two cross-fades simply ends (music: the end event goes on)
-            if (Number.isFinite(el.duration) && el.duration > (2 * C.fade_ms[name]) / 1000 && left <= C.fade_ms[name] / 1000 && c.ending !== c.gen) titleEnd(c, c.gen);
+            const m = media.get(el);
+            if (m && !m.done && Number.isFinite(el.duration) && el.duration > (2 * C.fade_ms[name]) / 1000 && left <= C.fade_ms[name] / 1000) { m.done = true; titleEnd(c); }
         }
         ensureTick();
     }
@@ -358,7 +407,7 @@ export function createAtmosphere(env = {}) {
             if (destroyed) return;
             safe('update', () => {
                 if (key !== chatKey) {
-                    if (chatKey !== undefined) for (const name of CHANNELS) { const c = ch[name]; c.hand = null; c.memo = null; c.cursor = {}; if (['playing', 'loading', 'waiting'].includes(c.status)) stop(c, 'idle', C.fade_ms.chat_out); }
+                    if (chatKey !== undefined) for (const name of CHANNELS) forget(ch[name]);
                     chatKey = key;
                     checkDynamic();
                 }
@@ -374,13 +423,13 @@ export function createAtmosphere(env = {}) {
             safe('resume', () => actx?.resume?.());
             for (const name of CHANNELS) {
                 const c = ch[name];
-                if (c.status === 'waiting' && c.pending) { const p = c.pending; c.status = 'loading'; play(c, p.track, { fadeMs: p.fadeMs, at: p.at }); }
+                if (c.status === 'waiting' && c.pending) { const p = c.pending; play(c, p.track, { fadeMs: p.fadeMs, at: p.at }); }
             }
         },
         setVolume(name, v) { prefs[name].vol = clampVol(v); savePrefs(E.storage, prefs); for (const el of ch[name].els) if (el) apply(ch[name], el); changed(); },
         toggleMute(name) { prefs[name].muted = !prefs[name].muted; savePrefs(E.storage, prefs); sync(); changed(); },
         /** Lock the running title (or unlock: back to the automatic choice). */
-        toggleLock(name) { const c = ch[name]; prefs[name].lock = prefs[name].lock ? null : c.track || null; c.hand = null; savePrefs(E.storage, prefs); sync(); changed(); },
+        toggleLock(name) { const c = ch[name]; prefs[name].lock = prefs[name].lock ? null : c.want || c.track || null; c.hand = null; savePrefs(E.storage, prefs); sync(); changed(); },
         /** A title from the list: played and locked. */
         pick(name, track) { if (C.tracks[track]?.ch !== name) return; prefs[name].lock = track; ch[name].hand = null; savePrefs(E.storage, prefs); sync(); changed(); },
         /** The next title of the same category, held until the category changes (no lock). */
@@ -389,9 +438,9 @@ export function createAtmosphere(env = {}) {
             if (prefs[name].lock || !c.cat) return;
             const list = availableTracks(name, c.cat, listed(name));
             if (list.length < 2) return;
-            c.hand = { cat: c.cat, track: list[(list.indexOf(c.track) + 1) % list.length] };
+            c.hand = { cat: c.cat, track: list[(list.indexOf(c.want || c.track) + 1) % list.length] };
             if (name === 'music' && !FIGHT.has(c.cat)) c.cursor[c.cat] = c.hand.track;
-            play(c, c.hand.track, { fadeMs: C.fade_ms[name] });
+            sync(); changed(); // the same way as every other choice: nothing loads while the channel is closed (R1)
         },
         /** "Automatik" of one channel (the lock's context menu): no lock, no hand choice. */
         autoChannel(name) { if (!ch[name]) return; prefs[name].lock = null; ch[name].hand = null; savePrefs(E.storage, prefs); sync(); changed(); },
@@ -404,8 +453,9 @@ export function createAtmosphere(env = {}) {
         /** Diagnostics (host smokes, the bar): what each channel plays and why. */
         state() {
             const one = (name) => {
-                const c = ch[name], el = activeEl(c), t = C.tracks[c.track];
-                return { status: c.status, cat: c.cat, label: c.cat ? C.labels[name][c.cat] || c.cat : null, track: c.track, title: t?.title || null, file: c.file,
+                // track/title: the chosen title (while muted or paused also a newly chosen one); file: the loaded file
+                const c = ch[name], el = activeEl(c), sel = c.want || c.track, t = C.tracks[sel];
+                return { status: c.status, cat: c.cat, label: c.cat ? C.labels[name][c.cat] || c.cat : null, track: sel, title: t?.title || null, file: c.file,
                     held: prefs[name].lock ? 'lock' : c.hand ? 'hand' : null, lock: prefs[name].lock, vol: prefs[name].vol, muted: prefs[name].muted,
                     titles: c.cat ? availableTracks(name, c.cat, listed(name)).length : 0, level: el ? +(level.get(el) ?? 0).toFixed(2) : 0,
                     time: el ? +(el.currentTime || 0).toFixed(1) : 0, gen: c.gen, elements: c.els.filter((x) => x && (x.getAttribute?.('src') || x.src)).length,

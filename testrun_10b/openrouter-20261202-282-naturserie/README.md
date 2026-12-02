@@ -37,3 +37,7 @@ Produktcommit `920d1d7b8e4e5bcf0927bbdf91431c52473b4310` (Build `4.3.0-c.6.6.282
 - `endpoints_20261202.json`: Endpunkt- und Preisdaten von OpenRouter vor dem ersten bezahlten Request.
 
 Prüfen: `sha256sum -c SHA256SUMS` in diesem Ordner; nach dem Entpacken eines Archivs `sha256sum -c SHA256SUMS` in dessen Wurzel.
+
+## Unabhängige GPT-Reviews
+
+- [Run A – Warrior (A1–A3)](GPT_REVIEW_A_WARRIOR.md): Originaldaten, Befunde A01–A08, Kosten, Fortsetzungsintegrität. Keine Produktfreigabe; B/C folgen separat.

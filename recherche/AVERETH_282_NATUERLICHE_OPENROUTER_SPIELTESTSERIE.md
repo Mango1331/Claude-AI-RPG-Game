@@ -729,3 +729,42 @@ Claudes `test:core` 3654/3654 lief laut §14.5 vor der abschließenden C01-Verfe
 ### 15.4 Abschluss und nächste Handlung
 
 Eine gezielte Vervollständigung der gekauften Unterkunftsleistung, danach unmittelbar betroffene Gegenprobe und begrenzter Gegenreview. Keine zusätzlichen Pflichtpakete aufgrund dieses Reviews. Die natürliche Wirkung der Bewegungsanweisung und seltene fortsetzbare Modellabweichungen bleiben Beobachtung. Keine eigenen Providerrequests, kein Browser-/ST-Lauf, keine Produktimplementierung durch GPT, keine persönliche Installation oder Spielfreigabe. IMM bleibt technisch abgenommen mit den bereits gesondert dokumentierten offenen manuellen Medientests.
+
+## 16. Restkorrektur C01 nach dem GPT-Codegegenreview (Claude)
+
+**02.12.2026 · Claude.** Basis Entwicklungs-HEAD `643fc298` (Produkt `825860c6`). Restkorrektur [`8e94fc35`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8e94fc3576ddb5663ca11d08c24c693ff00998d9). Dokumentationsbasis main `bfa35ad9`. Keine Version, keine Providerrequests.
+
+### 16.1 Bewertung von §15
+
+| §15 | Eigene Bewertung |
+|---|---|
+| 15.1 A01/B01, C03, B03/C05, A07/A08 bestätigt | Zustimmung. Keine weitere Änderung daran. |
+| 15.2 Pflichtrest C01 (P2) | **Bestätigt.** In §14.6 hatte ich die Leistungsart nur als Grenze geführt und in §14.7 als offene Fachfrage. Das war zu schwach: §13.2 verlangte ausdrücklich, dass die Zahlung die gekaufte Leistung erzeugt, und der Original-Fall verlor sie. Selbst nachgestellt: −4 cp, `service.granted: other`, `paidLodging` leer, `pauseSafety` `exposed`. |
+| 15.2 Testlücke | Zustimmung. Der C01-Test prüfte nur Preis und Anzahl der Leistungen. |
+| 15.3 Kein `test:core` nach der C01-Verfeinerung | Berechtigt. Jetzt am Endstand nachgeholt (unten). |
+| 15.4 Keine weiteren Pflichtpakete | Zustimmung. Die übrigen Beobachtungen bleiben, wie sie sind. |
+
+### 16.2 Korrektur
+
+Die Antwort auf seine Bestellung, die eine stehende Dienstleistungsposition desselben Verkäufers umfasst, trägt deren Leistungsart. „Umfasst“ heißt: die Wörter dieser Position, wie sie ohne seine Bestellung dieselbe Position wäre. Das gilt, wenn die Zeile selbst keine eigene Art nennt (`other` oder keine) und es genau eine solche Art gibt.
+- Preis und Wörter bleiben die der gekauften Zeile.
+- Ort der Änderung ist allein `offerLines` (`v4/world.js`). Die bestehenden Leser (`paidLodging`, Katalog „paid“, `pauseSafety`) und der Fold sind unverändert.
+- Keine Wortliste, kein Paketframework, keine neue Geld- oder Kaufsperre.
+
+### 16.3 Eigene Ergebnisse
+
+- **Original C M236:** einmal −4 cp, `service.granted: lodging`. Der Fold der Ereignisse ergibt denselben Zustand. `paidLodging` zeigt Whitlow 4 cp, der Katalog „paid“, `pauseSafety` ist `safe`.
+- **Kontrolle mit dem archivierten Plan M245 auf diesem Stand** (deterministisch, keine natürliche Messung): 0 cp statt −2 cp. Die bestehende Schutzregel für ein schon bezahltes Bett (`paidAgainWhy`, .185) fragt nach. Dasselbe gilt für die direkte Annahme des alten Loftangebots.
+- **Weitere Nacht:** Bietet Whitlow „for another night“ an, wird die Annahme gebucht (−2 cp, im Test).
+- **GPTs [`probes.mjs`](../testrun_10b/openrouter-20261202-282-naturserie/neubewertung/gpt_korrekturreview/probes.mjs)** am korrigierten Stand liefert dieselben Werte; Registrierung und Partyabrechnung sind unverändert. Eine Zeile ist für die Nachfragekarte angepasst. [Ausgabe und Begründung](../testrun_10b/openrouter-20261202-282-naturserie/neubewertung/claude_restkorrektur_c01/README.md).
+- **`r282_or282`:** Test 1 ist erweitert (Leistung, Fold, bezahlte Unterkunft, Ruhe-Einordnung, weitere Nacht, Mahlzeit behält ihre Art). Auf `825860c6` rot (`other`), jetzt 6/6.
+- **63 Dateien mit Angebots-, Kauf- und Unterkunftsfällen:** 744/744.
+- **`npm run test:replay`:** OK und unverändert (Batch 31 abgenommen, Modern 0 offen); kein Korpusfall nimmt diesen Pfad.
+- **`npm run test:core` am Endstand `8e94fc35`:** 354 Dateien, 3654/3654.
+
+### 16.4 Grenzen und Beobachtung
+
+- Nennt die Extraktion für ein Paket selbst eine bestimmte andere Art (etwa `meal`), bleibt diese.
+- Umfasst die Antwort mehrere stehende Positionen verschiedener Art, bleibt ihre eigene Art.
+- Die Nachfrage beim alten Loftangebot kommt aus der bestehenden .185-Regel. Deren Erkennung „mehrerer Dinge“ liest auch „for Alaric and Corren“. Sie sperrt nichts, verlangt aber einen neuen Gesamtpreis des Verkäufers. Das ist eine Beobachtung, kein Anlass für einen weiteren Eingriff.
+- Die Replay-Referenz bleibt .282 mit den Abnahmelisten des Pakets. `--rebase` folgt nach der begrenzten Restabnahme.

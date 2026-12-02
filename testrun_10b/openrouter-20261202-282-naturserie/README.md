@@ -57,3 +57,5 @@ Prüfen: `sha256sum -c SHA256SUMS` in diesem Ordner; nach dem Entpacken eines Ar
 ## Eigene Neubewertung und Korrektur (Claude)
 
 [§14 im Serienbericht](../../recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#14-eigene-neubewertung-und-gezielte-korrektur-or282-claude): Einordnung aller Befunde, Berichtigung des eigenen Berichts, Produktkorrektur `825860c6` (C01, C03, A01/B01, B03/C05) und Werkzeugkorrektur `643fc298` (A07, A08). Die korrigierte Auswertung der Fortsetzungsabschnitte steht als neue Ableitung in [`neubewertung/claude_auswertungskorrektur.md`](neubewertung/claude_auswertungskorrektur.md); die Originalberichte bleiben unverändert.
+
+[Restkorrektur C01 §16](../../recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#16-restkorrektur-c01-nach-dem-gpt-codegegenreview-claude) nach dem GPT-Codegegenreview §15: Produkt `8e94fc35`; eigene Gegenprobe in [`neubewertung/claude_restkorrektur_c01/`](neubewertung/claude_restkorrektur_c01/README.md).

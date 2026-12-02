@@ -10111,7 +10111,7 @@
     "durch": "Nutzer (Spielerfeedback)",
     "hinweis": ""
    },
-   "besitzstand": ".282 (K6 95dfdb09, Gegenreview; S13/GPT-282-03): ein Angebot bindet je Begegnung – keine Preiserhöhung offener Positionen durch denselben Verkäufer in derselben Begegnung (auch nicht nach Rast in fortlaufender Anwesenheit), Senkung möglich, spätere Begegnung darf neu bepreisen. OR282-C01: die Antwort des Verkäufers auf seine eigene offene Kaufanfrage eines anderen Loses (trade.js purchaseLines) ist eine eigene Position, weder Neubepreisung noch Preisschutzfall der stehenden; jede andere Meldung derselben Position behält S13. (Produkt 825860c6, technisch geprüft; GPT-Gegenreview ausstehend)",
+   "besitzstand": ".282 (K6 95dfdb09, Gegenreview; S13/GPT-282-03): ein Angebot bindet je Begegnung – keine Preiserhöhung offener Positionen durch denselben Verkäufer in derselben Begegnung (auch nicht nach Rast in fortlaufender Anwesenheit), Senkung möglich, spätere Begegnung darf neu bepreisen. OR282-C01: die Antwort des Verkäufers auf seine eigene offene Kaufanfrage eines anderen Loses (trade.js purchaseLines) ist eine eigene Position, weder Neubepreisung noch Preisschutzfall der stehenden; jede andere Meldung derselben Position behält S13. (Produkt 825860c6, technisch geprüft; GPT-Gegenreview ausstehend) OR282-C01-Rest (8e94fc35, nach GPT §15.2): die Antwort auf seine Bestellung, die eine stehende Dienstleistungsposition umfasst, trägt deren Leistungsart, wo sie selbst keine nennt (bezahltes Bett im Zustand).",
    "rest": "Erstgebot als einzige Preisquelle über Begegnungen hinweg und Preistransparenz nicht gebaut; ein Paket ohne vorherige Bestellung fällt unter den Preis der stehenden Position (OR282-C01-Grenze)",
    "bedingung": "",
    "leitplanke": "",
@@ -10174,6 +10174,10 @@
     [
      "Serienbericht .282 §14 (OR282-Korrektur)",
      "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#14-eigene-neubewertung-und-gezielte-korrektur-or282-claude"
+    ],
+    [
+     "Serienbericht .282 §16 (C01-Restkorrektur)",
+     "recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#16-restkorrektur-c01-nach-dem-gpt-codegegenreview-claude"
     ]
    ],
    "quellen_d": "U12 Z23–37, R263",

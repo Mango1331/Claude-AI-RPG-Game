@@ -1,0 +1,102 @@
+✖ R1 M16: the story calls the boundary stone reached at the plots – no READY, no outcome in the memory, the narrator is told what is open (47.217473ms)
+✖ R1 M22: the arrival at the anchor makes it READY – told with the story's words, and without them as well (16.320951ms)
+✔ R1 protection: other progress of the story stays; an objective done where its goal holds stays done (15.100551ms)
+✖ R1: READY, open again, READY again – each READY told once, the story's word refused while open, the memory follows the goal (238.133958ms)
+✖ S14: the first answer, refused for its introductory hunt alone, is the board with the engine's own in one call (16.545831ms)
+✔ S14 protection: another refusal, or a board still short with the engine's hunt, keeps the bounded repair (27.331986ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 624.238833
+
+✖ failing tests:
+
+test at tests/v4/r283_user23.test.js:32:1
+✖ R1 M16: the story calls the boundary stone reached at the plots – no READY, no outcome in the memory, the narrator is told what is open (47.217473ms)
+  AssertionError [ERR_ASSERTION]: until 8e94fc35: QUEST READY FOR TURN-IN from the story alone
+  + actual - expected
+  
+  + [
+  +   '`QUEST READY FOR TURN-IN — Check the Verge Boundary Stone · Alaric has arrived and stands at the boundary stone at the public roadside verge; the reeve can settle the grazing dispute.`'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/3387e9c087ad/user23-fix-review/baseline/avereth-engine/tests/v4/r283_user23.test.js:36:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '`QUEST READY FOR TURN-IN — Check the Verge Boundary Stone · Alaric has arrived and stands at the boundary stone at the public roadside verge; the reeve can settle the grazing dispute.`' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/v4/r283_user23.test.js:53:1
+✖ R1 M22: the arrival at the anchor makes it READY – told with the story's words, and without them as well (16.320951ms)
+  AssertionError [ERR_ASSERTION]: until 8e94fc35: no READY line without the story's quest.ready
+  + actual - expected
+  
+  + []
+  - [
+  -   "`QUEST READY FOR TURN-IN — Check the Verge Boundary Stone · its goal is met (the engine's check)`"
+  - ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/3387e9c087ad/user23-fix-review/baseline/avereth-engine/tests/v4/r283_user23.test.js:60:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ "`QUEST READY FOR TURN-IN — Check the Verge Boundary Stone · its goal is met (the engine's check)`" ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/v4/r283_user23.test.js:88:1
+✖ R1: READY, open again, READY again – each READY told once, the story's word refused while open, the memory follows the goal (238.133958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '`QUEST READY FOR TURN-IN — The Lost Survey Seal · the seal is recovered`'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/3387e9c087ad/user23-fix-review/baseline/avereth-engine/tests/v4/r283_user23.test.js:119:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '`QUEST READY FOR TURN-IN — The Lost Survey Seal · the seal is recovered`' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/v4/r283_user23.test.js:138:1
+✖ S14: the first answer, refused for its introductory hunt alone, is the board with the engine's own in one call (16.545831ms)
+  AssertionError [ERR_ASSERTION]: until 8e94fc35: a repair call (54.4 s in User23)
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/3387e9c087ad/user23-fix-review/baseline/avereth-engine/tests/v4/r283_user23.test.js:140:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

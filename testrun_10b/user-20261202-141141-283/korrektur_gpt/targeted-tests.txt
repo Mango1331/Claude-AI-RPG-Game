@@ -1,0 +1,21 @@
+✔ 159 original board 1: group hunt accepted, strong single boar still refused (76.641546ms)
+✔ 159 original board 2: group hunt accepted, strong single boar still refused (29.401169ms)
+✔ 159 original post_schedule is refused after technical failure; unrelated Guild facts survive (42.550725ms)
+✔ 159 established real posting schedules remain; without failure ordinary schedule facts remain legal (7.921984ms)
+✔ 159 narrator receives technical failure and retry guidance, never an in-world closure (2.470275ms)
+✔ 159 malformed responses remain bounded failures, not exceptions from repair guidance (4.631294ms)
+✔ 159 a legal initial board needs no extra call and preserves fixed intro stats (8.315218ms)
+✔ R1 M16: the story calls the boundary stone reached at the plots – no READY, no outcome in the memory, the narrator is told what is open (60.564646ms)
+✔ R1 M22: the arrival at the anchor makes it READY – told with the story's words, and without them as well (16.552417ms)
+✔ R1 protection: other progress of the story stays; an objective done where its goal holds stays done (12.863174ms)
+✔ R1: READY, open again, READY again – each READY told once, the story's word refused while open, the memory follows the goal (246.186477ms)
+✔ S14: the first answer, refused for its introductory hunt alone, is the board with the engine's own in one call (12.799648ms)
+✔ S14 protection: another refusal, or a board still short with the engine's hunt, keeps the bounded repair (15.316945ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 666.047692

@@ -39,3 +39,46 @@
   - danach Replay-`--rebase` am Abschlussstand;
   - Installationsreferenz erst danach.
 - Übrige Befunde bleiben Beobachtung oder getrennte Komfortwünsche (Reise-HUD-Kennzeichnung, Klang, Transparenz, QUEST-06).
+
+
+<a id="gpt-gegenreview"></a>
+
+## Unabhängiger GPT-Gegenreview · 02.12.2026
+
+**Teilabnahme: S14 bestätigt; R1 behebt den User23-Originalfall und die READY-Systemzeile, hat aber noch einen Pflichtrest im Erzählgedächtnis. Kein vollständiges technisches GO für das Paket.** Geprüft: Produkt `63c3aaf922f03638149156bcb95edd6a9f4bd0f6` gegen `8e94fc35`; main vor dieser Ergänzung `1813feb6`. Claudes Bericht oben bleibt erhalten. Engine weiterhin .283, Narratorrevision .282. Keine Produktänderung durch diesen Review.
+
+### Bestätigt
+
+- **Original M16:** Die Ankunft bei den Parzellen bleibt gültig, das formale Ziel offen. Keine falsche READY-Systemzeile, keine neue Fertignotiz; Korrektur an den Narrator.
+- **Original M22 ohne Story-Fertigmeldung:** Formale Erfüllung erzeugt genau eine READY-Systemzeile. Die vorhandenen Siegelereignisse sind dafür eine passende gemeinsame Quelle, einschließlich erneutem READY nach OPEN AGAIN.
+- **Startbrett S14:** Die erste Originalantwort wird nach einem Generatoraufruf mit der vorhandenen Engine-Einstiegsjagd gültig. Andere Ablehnungen und weiterhin unvollständige Bretter behalten den begrenzten Reparaturpfad. Die geänderten `fix159`-Tests bewahren den späteren Slot-Reparaturfall und den Ersatz nach dem letzten Versuch.
+- **Keine neuen Satzmuster:** `introOnly` vergleicht eigene, zentral definierte Validierungsgründe, keine Spieler- oder Narratorformulierungen. `OUTCOME_NOTE` ist der vom Fold selbst erzeugte Notizpräfix. Diese Konstanten sind kein Wortlistenfix.
+- **Originalbezug:** Die neue Fixture wurde unabhängig gegen die gefalteten User23-Präfixe M11/M16/M22 und die beiden tatsächlichen Brettantworten abgeglichen; identisch.
+
+### R1-REST · P2 · bereits gespeicherter formaler Fortschritt wird nach erneutem Offen weiter als aktuell erledigt erzählt
+
+**Eigene Gegenprobe, neue Kampagne auf dem Kandidaten:** Vertrag mit REACH und RECOVER; Gegenstand aufgenommen, formales Ziel erfüllt. Die zulässigen Extractormeldungen `quest.progress` für den nun erfüllten RECOVER-Baustein und `quest.ready` speichern:
+
+```text
+RECOVER brass survey seal: done
+Outcome achieved: the survey seal is in his pocket
+```
+
+Der Gegenstand wird anschließend als gültige mechanische Vorbedingung zurück an den erreichten Ort gelegt. Kein Modellrequest und kein Wortlaut-Experiment. Jetzt meldet `contractReady`: `v2_open`, `brass survey seal is not in his hands`. `validateState` liefert keine Fehler; JSON-Roundtrip und Neufalten behalten den Zustand. `context.js` entfernt zwar korrekt die alte Outcome-Notiz, nimmt dadurch aber die vorherige Notiz als letztes Label:
+
+```text
+CONTRACT ... RECOVER brass survey seal (found, lying at the collapsed tally hut)
+Quest (active, Novice Guild contract): The Lost Survey Seal ... — RECOVER brass survey seal: done
+```
+
+Das geschieht in beiden Kontextpackungen. **Die widersprüchliche Erfüllungsinformation gelangt somit weiterhin in den tatsächlichen durch `buildContext` erzeugten Narratorblock.** Die eigene Sollassertion ist auf `63c3aaf9` rot; [Quelle und Ergebnis](korrektur_gpt/README.md). Dieser neue Offline-Verlauf ist kein im User23-Original beobachteter Verkaufs-/Ablegefehler und kein Migrationstest.
+
+**Ursache:** Die neue Annahmeprüfung verhindert falsches `done` beim erstmaligen Eingang. Sie korrigiert die spätere Projektion eines damals richtigen Fortschritts bei erneutem Offen nicht. Der Kontextleser berücksichtigt ausschließlich die eigene Outcome-Notiz. Dadurch fällt er auf einen ebenfalls zustandsabhängigen älteren Fortschritt zurück. Der grüne neue RECOVER-Test sendet nur `quest.ready`, keine gültige formale Fortschrittsmeldung; sein Assert schließt nur `Outcome achieved` aus und erfasst diesen verbliebenen Weg nicht.
+
+**Begrenzte Restkorrektur innerhalb des beauftragten R1:** Die Darstellung der bekannten formalen Bausteine muss aus dem aktuellen formalen Zustand abgeleitet werden. Eine frühere Fertigmeldung darf als ausdrücklich vergangene Leistung erhalten bleiben; sie darf keinen aktuell offenen Baustein als derzeit erledigt darstellen. Gültige weiterhin erfüllte Teilziele und freie Storynotizen erhalten. Keine zusätzliche Satz-/Synonymerkennung, kein neuer Questautomat und keine Änderung der Abgabesperre. Der oben bereits offengelegte `#quests`-Rest zeigt im selben Zustand sogar noch die alte Outcome-Notiz; ihn als denselben Notizleser berücksichtigen, nicht als neues Sonderfallpaket behandeln.
+
+### Prüfumfang und Empfehlung
+
+**Selbst ausgeführt:** 38/38 gezielte Produktprüfungen grün; neue User23-Prüfdatei auf dem Ausgangsstand wie berichtet 4/6 rot; eigene Original-, Fixture- und Verlaufsprobe einschließlich eines roten Rest-Asserts. [Befehle, Logs und Daten](korrektur_gpt/README.md). Die berichtete vollständige Core-Suite 3660/3660 und Replay-OK wurden nicht nochmals vollständig ausgeführt. Kein Providerrequest, ST-/Browserlauf oder persönlicher Installationstest.
+
+**Empfehlung:** S14 so belassen. Nur die noch unvollständige zustandsabhängige Notizprojektion von R1 abschließen und den bestehenden RECOVER-Schutzfall um zuvor akzeptierten formalen Fortschritt erweitern. Danach die gezielte Restprobe und unmittelbar betroffene Tests; kein neuer Gesamtauditlauf ohne Anlass. Replay-Rebase und neue Installationsreferenz sind noch nicht der Abschluss dieses Reviews. Andere Modelldeltas, Komfortwünsche und Performanceforschung bleiben getrennt.

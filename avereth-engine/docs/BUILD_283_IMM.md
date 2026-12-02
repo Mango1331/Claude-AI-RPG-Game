@@ -152,3 +152,19 @@ Jede Etappe wird einzeln committet und gepusht. Dieses Protokoll wächst mit den
 **Barrierefreiheit (§8.7):** `role="group"` je Kanal, Knöpfe mit `aria-label` und `aria-pressed`, Titelliste als `listbox`, Regler mit `aria-valuetext` („45 Prozent“), Fokusrahmen `--av-focus`, `aria-live="polite"` nur für Autoplay und fehlende Dateien.
 
 **Prüfungen:** `npm run test:quick -- e3_hub r276_input r277_ui e11_atmosphere` → 67/67 grün; T9 6/6 (alle Zustände, `aria`, CSS 620/460 px, Einhängepunkt, Bedienung über eine Attrappen-DOM).
+
+## M6 – Technische Abschlussprüfung und Dokumentation
+
+**Werkzeug:** `tools/st_live/atmosphere_smoke.mjs` (Modus `atmosphere` in `isolated.mjs`, Haken in `run_c.mjs`); Symlinkschutz der Sandbox um `data/default-user/assets{,/bgm,/ambient}` erweitert. **Eigenreview-Korrektur:** der Installer entfernt eine selbst angelegte, aber nicht bestätigte Teilkopie sofort wieder (T11 ergänzt). **Doku:** [ATMOSPHAERE_MEDIEN.md](ATMOSPHAERE_MEDIEN.md), README, TESTS.md.
+
+**Abschlussprüfung am Abschlussstand `9fce9429` (Fachplan §11.0):**
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npm run test:ui` (einmal) | 35 Dateien, 262 Tests, 0 Fehler |
+| `node tools/st_live/isolated.mjs --mode atmosphere` | OK 50/50, 0 Seitenfehler, 0 fehlschlagende Medienanfragen (zwei vorherige Läufe brachen im Autoplay-Schritt an Werkzeugfehlern ab; Produktprüfungen dort grün; Produkt in allen Läufen identisch) |
+| `npm run replay:check` (einmal) | Referenz `920d1d7b`: 2.235 Fälle, 0 abweichend |
+| `npm run replay:modern` (einmal) | Referenz `920d1d7b`: 298 Fälle, 0 offen (Prompt-Fingerabdrücke aller Rollen unverändert) |
+| T10 | Auffrischung Median 0,08 ms; Anhängen 4,3 ms; Revision 5,1 ms; Rekonstruktion 2,3 s in 60 Zeitscheiben ≤ 53 ms |
+
+Nicht ausgeführt (§11.0): `npm test`, `test:replay`, `test:release`, historische Kampagnen, Modul-Smokes, Provider-Runs; `Install-AverethMedia.ps1` selbst (keine PowerShell). Offen: GPT-Diffreview, manuelle Prüfungen A1–A12. Abschlussbericht und Belege auf `main`: `recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md`, `recherche/abnahme_283/`.

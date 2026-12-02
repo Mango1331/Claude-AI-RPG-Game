@@ -124,6 +124,8 @@ export const MEDIA_CATALOG = deep({
         avereth_wilderness: ["forest_01", "day"],
         avereth_wilderness_night: ["forest_01", "night"],
     },
+    // compatibility names that are part of the user's pack (IST): reachable as aliases, counted by the file check
+    pack_extra: ['avereth_wilderness', 'avereth_wilderness_night'],
     fixed_places: {"loc.alderwatch": "alderwatch", "loc.ashbridge": "ashbridge", "loc.glassmere": "glassmere"},
     fixed_dungeons: {
         "loc.mossback_warrens": {"gate": "mossback_warrens_gate", "inside": "mossback_warrens_inside"},

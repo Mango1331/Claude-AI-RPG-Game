@@ -97,3 +97,19 @@ test('T1 catalog: fixed and stable places are lore ids; every title is in the ma
     }
     assert.ok(Object.isFrozen(C) && Object.isFrozen(C.families.ashbridge) && Object.isFrozen(C.pools.road));
 });
+
+test('T1 "Mediendateien prüfen": the full pack is 97/15/11 and complete; an alias or another extension counts; missing files and capitals are named', async () => {
+    const { mediaReport, mediaReportText } = await import('../../src/ui/model/media_check.js');
+    const full = mediaReport({ backgrounds: byKind('background').map((f) => f.name), music: byKind('music').map((f) => `assets/bgm/${f.name}`), ambient: byKind('ambient').map((f) => f.name) });
+    assert.deepEqual([full.pictures.present, full.pictures.total, full.music.present, full.music.total, full.ambient.present, full.ambient.total, full.complete], [97, 97, 15, 15, 11, 11, true]);
+    assert.match(mediaReportText(full), /^Bilder 97\/97, Musik 15\/15, Umgebung 11\/11\./);
+    const pics = byKind('background').map((f) => f.name).filter((n) => n !== 'avereth_inn.png').map((n) => (n === 'avereth_city.png' ? 'Avereth_City.webp' : n));
+    const r = mediaReport({ backgrounds: [...pics, 'avereth_inn_01.png'], music: [], ambient: [] });
+    assert.equal(r.pictures.present, 97, 'the historical alias of the inn and a WebP copy count');
+    assert.equal(r.complete, false);
+    assert.equal(r.music.missing.length, 15);
+    const text = mediaReportText(r, { 'loc.crownheart': 'Crownheart' });
+    assert.match(text, /Musik 0\/15/);
+    assert.match(text, /Kein eigenes Bild, allgemeines Motiv: Crownheart, asterhall/);
+    assert.match(text, /Install-AverethMedia\.ps1/);
+});

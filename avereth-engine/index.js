@@ -35,7 +35,9 @@ import { createProjection } from './src/ui/projection.js';
 import { decorateTurnCards } from './src/ui/view/turncard.js';
 import { applySceneBackground, backgroundFiles, sceneBackgroundState } from './src/ui/view/background_layer.js';
 import { placeKey } from './src/ui/model/background.js';
-import { createSceneHistory } from './src/ui/model/atmosphere.js';
+import { createSceneHistory, atmosphereSituation } from './src/ui/model/atmosphere.js';
+import { installAtmosphere, assetFiles } from './src/ui/view/audio_engine.js';
+import { mediaReport, mediaReportText } from './src/ui/model/media_check.js';
 
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
@@ -526,6 +528,8 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
         if (r.errors?.length) console.warn('[Avereth] fold errors', r.errors);
         if (r.dirty) await saveAtOrigin(c);
         renderDebug();
+        // Fachplan IMM §6.3: a fight booked with the player's turn is heard while it is told (a timer: nothing waits for it)
+        scheduleBackground(false);
     } catch (err) {
         if (!isCurrent()) { abort(true); return; }
         abort(true);
@@ -874,6 +878,12 @@ function mountSettings() {
       <label class="avereth-row" title="E5: a background image from your own SillyTavern backgrounds folder by place and time of day; a chat background you locked in SillyTavern always wins"><input type="checkbox" id="avereth_scenebg"> Automatische Hintergrundbilder</label>
       <div class="avereth-row avereth-bgmap-head"><span>Eigene Bilder je Ort</span> <div class="menu_button" id="avereth_bg_here" title="the current place of this chat; generated places are stored for this campaign only">Bild für diesen Ort</div></div>
       <div id="avereth_bgmap" class="avereth-bgmap"></div>
+      <div class="avereth-row avereth-atmo-head"><b>Atmosphäre (Musik und Umgebung)</b></div>
+      <label class="avereth-row" title="Fachplan IMM: Musik und Umgebungsgeräusche aus deinen eigenen Dateien in SillyTavern (data/&lt;Benutzer&gt;/assets/bgm und assets/ambient), nach Ort, Tageszeit und Kampf. Gilt für dieses Gerät; nichts davon gelangt in Chat, Spielstand oder Prompt."><input type="checkbox" id="avereth_atmo_on"> Musik und Umgebungsgeräusche</label>
+      <label class="avereth-row" title="die kompakte Leiste unter der Statusleiste: Lautstärke, Stumm, Sperre und Titelwechsel je Kanal"><input type="checkbox" id="avereth_atmo_bar"> Audioleiste anzeigen</label>
+      <div class="avereth-row"><div class="menu_button" id="avereth_media_check" title="vergleicht die von SillyTavern gelisteten Bilder, Musik- und Umgebungsdateien mit dem Medienkatalog">Mediendateien prüfen</div><div class="menu_button" id="avereth_atmo_reset" title="hebt Sperren und Handwahl beider Kanäle auf und versucht übersprungene Dateien erneut">Sperren und Auswahl zurücksetzen</div></div>
+      <div class="avereth-status avereth-media-report" id="avereth_media_report"></div>
+      <div class="avereth-status" id="avereth_dynamic_audio"></div>
       <label class="avereth-row"><input type="checkbox" id="avereth_debug_toggle"> Show last engine block</label>
       <div class="avereth-status" id="avereth_status"></div>
       <textarea id="avereth_debug" readonly></textarea>
@@ -923,6 +933,36 @@ function mountSettings() {
     document.getElementById('avereth_export')?.addEventListener('click', exportLog);
     drawBackgroundMap();
     document.getElementById('avereth_bg_here')?.addEventListener('click', () => addBackgroundHere());
+    mountAtmosphereSettings();
+}
+
+// Fachplan IMM §8.5: the atmosphere's own switches (preferences of this device, never the extension settings)
+function mountAtmosphereSettings() {
+    const on = document.getElementById('avereth_atmo_on'), bar = document.getElementById('avereth_atmo_bar');
+    const p = atmosphere.prefs();
+    if (on) { on.checked = p.on; on.addEventListener('change', () => { atmosphere.setOn(on.checked); scheduleBackground(false); }); }
+    if (bar) { bar.checked = p.bar; bar.addEventListener('change', () => atmosphere.setPref('bar', bar.checked)); }
+    document.getElementById('avereth_media_check')?.addEventListener('click', () => checkMediaFiles());
+    document.getElementById('avereth_atmo_reset')?.addEventListener('click', () => { atmosphere.resetChoices(); scheduleBackground(false); });
+    showDynamicAudio();
+}
+function showDynamicAudio() {
+    const el = document.getElementById('avereth_dynamic_audio');
+    if (!el) return;
+    const d = dynamicAudio();
+    el.textContent = !d.installed ? 'Dynamic Audio: nicht installiert.' : d.active ? 'Dynamic Audio ist installiert und aktiv: die Avereth-Atmosphäre pausiert, solange es läuft (im Erweiterungsmenü abschaltbar).' : `Dynamic Audio: installiert, ${d.disabled ? 'deaktiviert' : 'aus'}.`;
+}
+async function checkMediaFiles() {
+    const box = document.getElementById('avereth_media_report');
+    if (box) box.textContent = 'Prüfe …';
+    const c = ctx();
+    const [pics, audio] = await Promise.all([backgroundFiles(c.getRequestHeaders(), { refresh: true }), refreshAudioFiles()]);
+    const report = mediaReport({ backgrounds: [...pics], music: audio.music, ambient: audio.ambient });
+    const state = hasCampaign(c.chat) ? projection.current(c.chat).state : null;
+    const names = Object.fromEntries(report.capitals_without_image.map((id) => [id, state?.places?.[id]?.name || id.replace(/^loc\./, '').replace(/_/g, ' ')]));
+    if (box) box.textContent = mediaReportText(report, names);
+    showDynamicAudio();
+    scheduleBackground(false);
 }
 
 // .277 (decision E4): the old character and party HUD in the answers is shown only on request (a class on <body>; the
@@ -976,6 +1016,29 @@ function scheduleBackground(chatChanged = false) {
     clearTimeout(backgroundTimer);
     backgroundTimer = setTimeout(() => runBackground(chatChanged), 150);
 }
+// Fachplan IMM §6.9: SillyTavern's Dynamic Audio (Extension-Audio) installed, switched on in its own settings, not disabled
+let stExtensions = null;
+function dynamicAudio() {
+    const names = stExtensions?.extensionNames || [];
+    const name = names.find((n) => /(^|\/)(SillyTavern-)?Extension-Audio$/i.test(n));
+    const es = ctx().extensionSettings || {};
+    const installed = !!name, disabled = installed && (es.disabledExtensions || []).includes(name);
+    return { installed, disabled, active: installed && !disabled && es.audio?.enabled === true };
+}
+// Fachplan IMM §6.7: the music and ambient files SillyTavern lists (at the start, at a chat change, on request)
+let audioFiles = { music: [], ambient: [] };
+async function refreshAudioFiles() {
+    const c = ctx();
+    audioFiles = await assetFiles(c.getRequestHeaders({ omitContentType: true }));
+    return audioFiles;
+}
+const atmosphere = installAtmosphere({ dynamicAudio: () => { try { return dynamicAudio().active; } catch { return false; } }, onChange: (st) => atmosphereView?.(st) });
+let atmosphereView = null, lastSituation = null;
+/** §5.9/§6.8: the latest answer is still being told or read (streaming, world reading): the scene stays as it was. */
+function settlingReply(c) {
+    const r = rec(latestReply(c));
+    return !!r?.extraction && ['incomplete', 'pending'].includes(r.extraction.status);
+}
 function runBackground(chatChanged) {
     let c;
     try { c = ctx(); } catch { return; } // the host is gone (page or test teardown): nothing to show
@@ -985,13 +1048,20 @@ function runBackground(chatChanged) {
     backgroundChat = c.chat;
     // Fachplan IMM §4.7: the confirmed arrivals of the active history, kept per projection head (cosmetic, never stored)
     const head = on ? projection.current(c.chat) : null;
+    const keep = !!head && !changed && settlingReply(c);
     let history = null;
-    if (head) { try { history = sceneHistory.update(c.chat, head, content, { before: (chat, i) => projection.before(chat, i), budgetMs: 40 }); } catch (err) { console.warn('[Avereth] scene history', err); } }
+    if (head && !keep) { try { history = sceneHistory.update(c.chat, head, content, { before: (chat, i) => projection.before(chat, i), budgetMs: 40 }); } catch (err) { console.warn('[Avereth] scene history', err); } }
     // a long history is read in slices: the next slice right after this one; the picture stays until it is done
     if (history?.pending) { clearTimeout(backgroundTimer); backgroundTimer = setTimeout(() => runBackground(changed), 0); }
-    applySceneBackground({ state: head ? head.state : null, content, enabled: on && settings().sceneBackground !== false,
+    if (!keep) applySceneBackground({ state: head ? head.state : null, content, enabled: on && settings().sceneBackground !== false,
         locked: !!c.chatMetadata?.custom_background, manual: settings().backgroundMap || {}, campaign: campaignSeed(c.chat),
         headers: c.getRequestHeaders(), chatChanged: changed, history, broken: !!head?.failures?.length }).catch((err) => console.warn('[Avereth] background', err));
+    // the music and the ambient sound of the same situation; never from a state that does not fold whole
+    try {
+        if (head && !keep && !head.failures?.length) lastSituation = atmosphereSituation(head.state, content, { chat: c.chat });
+        if (!head) lastSituation = null;
+        atmosphere.update({ situation: lastSituation, files: audioFiles, campaign: campaignSeed(c.chat), chatKey: hostChatKey(c), enabled: !!on });
+    } catch (err) { console.warn('[Avereth] atmosphere', err); }
 }
 
 // ------------------------------------------------------------------------------------------ init
@@ -1115,8 +1185,12 @@ function runBackground(chatChanged) {
         // deletion and a chat change; never a draft, never a timer
         for(const k of ['CHARACTER_MESSAGE_RENDERED','MESSAGE_UPDATED','MESSAGE_SWIPED','MESSAGE_DELETED','MESSAGE_EDITED','MESSAGE_RECEIVED','GENERATION_ENDED'])
             if(ev[k])c.eventSource.on(ev[k],()=>scheduleBackground(false));
-        if(ev.CHAT_CHANGED)c.eventSource.on(ev.CHAT_CHANGED,()=>scheduleBackground(true));
+        if(ev.CHAT_CHANGED)c.eventSource.on(ev.CHAT_CHANGED,()=>{scheduleBackground(true);refreshAudioFiles().then(()=>scheduleBackground(false),()=>{});});
         scheduleBackground(true);
+        // Fachplan IMM §6.7, §6.9: the music and ambient lists, and SillyTavern's extension list for Dynamic Audio
+        stExtensions = await import('/scripts/extensions.js').catch(() => null);
+        showDynamicAudio();
+        refreshAudioFiles().then(()=>scheduleBackground(false),()=>{});
         if(chatEl)new MutationObserver(cards).observe(chatEl,{childList:true});
         scheduleTurnCards=cards;
         cards();

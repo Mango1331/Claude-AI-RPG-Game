@@ -29,3 +29,5 @@ Die Auswertung umfasst die vorliegende Nachrichtenfassung. Ein Loghinweis auf ei
 - **Performance:** reproduziert. Die zweite Brettanfrage (74 s) änderte am Ergebnis nichts.
 
 [Eigene Proben](gegenreview/README.md). Gemeinsame Patchentscheidung nach 01, Vorschlag in [§7](CODEX_GEGENREVIEW.md#7-für-die-gemeinsame-patchentscheidung).
+
+**[GPT-Abgleich des Gegenreviews](CODEX_GEGENREVIEW.md#gpt-abgleich) abgeschlossen.** Reise- und Handelsbefund bestätigt, Dungeonprofil korrigiert, PULSE-Folge und Startbrett abgegrenzt. Die gemeinsame Patchentscheidung steht aus.

@@ -1,0 +1,98 @@
+{
+  "pulse": {
+    "null": {
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "coins": 132,
+      "threads": 0,
+      "rejected": [
+        [
+          "arrive",
+          "no_go"
+        ],
+        [
+          "thread",
+          "scene_context"
+        ]
+      ]
+    },
+    "here": {
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "coins": 132,
+      "threads": 0,
+      "rejected": [
+        [
+          "arrive",
+          "no_go"
+        ],
+        [
+          "thread",
+          "scene_context"
+        ]
+      ]
+    },
+    "loc.glassmere.bathhouse_by_the_old_laundry_weir": {
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "coins": 132,
+      "threads": 1,
+      "rejected": [
+        [
+          "arrive",
+          "no_go"
+        ]
+      ]
+    },
+    "loc.glassmere.physikers_shop_on_tanners_row": {
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "coins": 132,
+      "threads": 0,
+      "rejected": [
+        [
+          "arrive",
+          "no_go"
+        ],
+        [
+          "thread",
+          "scene_context"
+        ]
+      ]
+    }
+  },
+  "go": {
+    "original": {
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "merchant": false,
+      "rejected": [
+        [
+          "arrive",
+          "no_go"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "aware",
+          "scene_context"
+        ],
+        [
+          "fact",
+          "scene_context"
+        ],
+        [
+          "expected",
+          "standpoint_evidence"
+        ]
+      ]
+    },
+    "loc.glassmere": {
+      "at": "loc.glassmere.physikers_shop_on_tanners_row",
+      "merchant": true,
+      "rejected": [
+        [
+          "expected",
+          "arrival_evidence"
+        ]
+      ]
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # User24 · Unabhängiger GPT-Runreview
 
+**Nach dem Gegenreview:** Der [GPT-Abgleich](CODEX_GEGENREVIEW.md#gpt-abgleich) präzisiert die Ursache des Reiseproblems und korrigiert die Angabe zum ersten Dungeonzyklus. Er enthält außerdem eine eigene Gegenprobe zur Speicherung des Gerüchts im Bad.
+
 **Priorität hat der verlorene Ausgang beim Ortswechsel M61/M62.** Der Spieler verlässt das Bad und sucht einen Käufer. Im Text steht er bereits beim Händler, im gespeicherten Zustand noch im Bad. Beim Handels-Tab ist ein zweites, unabhängiges Problem reproduzierbar. Er fordert eine Auswahl, für die er kein Bedienelement anbietet. Glimmerdeep erklärt sich aus der konkreten Etage und der Vorarbeit einer anderen Gruppe. Die Frage, ob dem Spieler anschließend genug zu tun bleibt, ist weiterhin offen.
 
 ## 1. Was in dieser Kampagne funktioniert hat

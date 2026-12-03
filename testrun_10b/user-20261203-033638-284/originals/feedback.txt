@@ -1,0 +1,5 @@
+Neue Questfamilien sind cool. früher haben wir wegen Stabilität nur wenig verschiedene quests zugelassen aber die Vielfalt macht spaß. die neue UI Oberfläche die hintergrundbilder mit musik sind super Erweiterungen weswegen ich auch mal wieder wirklich testen will statt openrouter runs zu beauftragen
+
+wieder fehler bei der Szenen Erstellung. ein swipe hat es geregelt ist okay. sollte notiert werden. Wieder fehler beim reinlaufen. also reisen und Orte sind wirklich unser arch Nemesis und wir bekommen es nicht hin. wir haben es aufgelockert 4 Umstrukturierungen minifixes und immer noch sobald eine Szene sich ausspielt außerhalb der großen bekannten orte kommt es zu Blockierungen.
+
+okay wir müssen was tun mit den reisen/orten was dann natürlich anwesenheits fehler mit sich zieht als folgefehler. es muss was passieren. alle orte die ich nicht mit button auswählen kann und schreibe kommen gefühlt zu 50 % zu solchen fehlern. direkt im letzten run haben wir auch mit so einem aufgehört. ich werde jetzt hier stoppen da ich genervt bin und bevor wir einen mini patch machen werden wir diskutieren und noch mal den gesamten code auseinander nehmen bei reisebuchungen.

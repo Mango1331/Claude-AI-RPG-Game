@@ -1,0 +1,68 @@
+{
+  "run_id": "user-20261203-033638-284",
+  "label": "User25",
+  "source_date": "2026-12-03",
+  "build": "4.3.0-c.6.6.284",
+  "seed": 3285751711,
+  "versions": {
+    "planner": "plan-c0.5",
+    "narrator": "4.3.0-c.6.6.282",
+    "extractor": "extract-5.31",
+    "st": "1.19.1"
+  },
+  "installed_commit": "unknown",
+  "review_code_commit": "0fe1ba5371028100da6ed72fd8d30c2206f669a5",
+  "messages": {
+    "indices": "M0-M22",
+    "count": 23,
+    "user_messages": 11,
+    "event_export_records": 21,
+    "active_events": 166,
+    "swipe_alternatives_message_indices": [
+      18,
+      22
+    ]
+  },
+  "files": [
+    {
+      "path": "originals/chat.jsonl",
+      "original_name": "Avereth Engine Test v4 - 2026-12-03@03h36m38s818ms.jsonl",
+      "bytes": 309892,
+      "sha256": "e72db6d6e83c7bcd3fd1b0853bf757f421e2214bd4e50e48d432f560f1cb67be",
+      "git_blob_sha": "6de401a7c5b9774d0bd2c0f76d54e5051c66d622",
+      "change": "none; byte-exact"
+    },
+    {
+      "path": "originals/events.json",
+      "original_name": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-03@03h36m38s818ms_].json",
+      "bytes": 111847,
+      "sha256": "be3a755b765086da481f60acdb27da13eab526abe0090a06bd6b14496bd85dc1",
+      "git_blob_sha": "57219a62b6be5dede70037d20b17390cb8bf9839",
+      "change": "none; byte-exact"
+    },
+    {
+      "path": "originals/feedback.txt",
+      "original_name": "Userfeedback Spielgefühl.txt",
+      "bytes": 1187,
+      "sha256": "b727026e45e23b87b42f774cd9f8fcab008be96efd640033f206db688bb7b744",
+      "git_blob_sha": "865e8182e8b72556e03338d047779edde1b4e0c3",
+      "change": "none; byte-exact"
+    },
+    {
+      "path": "originals/st_log_01.txt",
+      "original_name": "ST_2026-12-03_03-36-05.txt",
+      "original_bytes": 3754518,
+      "original_sha256": "03b9190ea16934f9dcd8bc7ea48db20663276a81c7952fb8544da45d90917f22",
+      "stored_bytes": 1873744,
+      "stored_sha256": "b8bedecbb8ce70d5ad88cdcf4da4d13f82a93efe8948372664fcde5fffbf125c",
+      "git_blob_sha": "e3128fe3676341afbd6f997bd8326f061a88b244",
+      "change": "original UTF-16LE text decoded and stored as UTF-8 with LF newlines; one Windows account path component after C:\\Users\\ redacted as [redacted]; no other contents changed"
+    }
+  ],
+  "security": "No API keys detected by targeted regex inspection; original ST log Windows account path redacted. This archive does not contain original UTF-16LE bytes. Exact original SHA-256 retained.",
+  "limitations": [
+    "No local installed Git SHA proof",
+    "No executed Node/ST reproduction in this review",
+    "Two prior swipes retained in chat swipe_info; event export active branch only"
+  ]
+}

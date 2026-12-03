@@ -1,0 +1,379 @@
+{
+ "verhandeln": {
+  "selection": {
+   "kind": "trade.ask",
+   "party": "npc.bathhouse_worker",
+   "offer": "offer.t58.3"
+  },
+  "draft": {
+   "ok": true,
+   "selection": {
+    "kind": "trade.ask",
+    "party": "npc.bathhouse_worker",
+    "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+    "offer": "offer.t58.3",
+    "rows": []
+   },
+   "label": "I ask bathhouse worker, broad woman with rolled sleeves and wet forearms for better terms on private tub with hot water, clean linen and a private room at the back, common pool wash, no door. I have not accepted the deal."
+  },
+  "validated": {
+   "ok": true,
+   "mapped": {
+    "route": "v4",
+    "commands": [
+     {
+      "seq": 1,
+      "type": "other",
+      "what": "request trade terms",
+      "quote": "I ask bathhouse worker, broad woman with rolled sleeves and wet forearms for better terms on private tub with hot water, clean linen and a private room at the back, common pool wash, no door. I have not accepted the deal."
+     }
+    ]
+   },
+   "preview": {
+    "label": "I ask bathhouse worker, broad woman with rolled sleeves and wet forearms for better terms on private tub with hot water, clean linen and a private room at the back, common pool wash, no door. I have not accepted the deal."
+   }
+  },
+  "hud_commands": [
+   {
+    "seq": 1,
+    "type": "other",
+    "what": "request trade terms"
+   }
+  ],
+  "trade_commands": [
+   {
+    "seq": 1,
+    "type": "other",
+    "what": "request trade terms"
+   }
+  ]
+ },
+ "panel_accept_no_rows": {
+  "ok": false,
+  "reason": "Zuerst Ware und Menge auswählen."
+ },
+ "accept_if_line_l1_were_submitted": {
+  "ok": false,
+  "reason": "Dienste und Gebühren werden im Gespräch vereinbart."
+ },
+ "offer_cards_m58": [
+  "SHOP — merchant: private tub with hot water, clean linen and a private room at the back · 1 for 8 cp · bath",
+  "SHOP — merchant: common pool wash, no door · 1 for 5 cp · bath"
+ ],
+ "bath_seller_entity_name": null,
+ "selectable_matrix": {
+  "lodging|qty1|nocond|firm": true,
+  "lodging|qty1|nocond|conditional": false,
+  "lodging|qty1|nocond|unconfirmed": false,
+  "lodging|qty1|cond|firm": false,
+  "lodging|qty1|cond|conditional": false,
+  "lodging|qty1|cond|unconfirmed": false,
+  "lodging|qty2|nocond|firm": false,
+  "lodging|qty2|nocond|conditional": false,
+  "lodging|qty2|nocond|unconfirmed": false,
+  "lodging|qty2|cond|firm": false,
+  "lodging|qty2|cond|conditional": false,
+  "lodging|qty2|cond|unconfirmed": false,
+  "bath|qty1|nocond|firm": false,
+  "bath|qty1|nocond|conditional": false,
+  "bath|qty1|nocond|unconfirmed": false,
+  "bath|qty1|cond|firm": false,
+  "bath|qty1|cond|conditional": false,
+  "bath|qty1|cond|unconfirmed": false,
+  "bath|qty2|nocond|firm": false,
+  "bath|qty2|nocond|conditional": false,
+  "bath|qty2|nocond|unconfirmed": false,
+  "bath|qty2|cond|firm": false,
+  "bath|qty2|cond|conditional": false,
+  "bath|qty2|cond|unconfirmed": false,
+  "laundry|qty1|nocond|firm": false,
+  "laundry|qty1|nocond|conditional": false,
+  "laundry|qty1|nocond|unconfirmed": false,
+  "laundry|qty1|cond|firm": false,
+  "laundry|qty1|cond|conditional": false,
+  "laundry|qty1|cond|unconfirmed": false,
+  "laundry|qty2|nocond|firm": false,
+  "laundry|qty2|nocond|conditional": false,
+  "laundry|qty2|nocond|unconfirmed": false,
+  "laundry|qty2|cond|firm": false,
+  "laundry|qty2|cond|conditional": false,
+  "laundry|qty2|cond|unconfirmed": false,
+  "meal|qty1|nocond|firm": true,
+  "meal|qty1|nocond|conditional": false,
+  "meal|qty1|nocond|unconfirmed": false,
+  "meal|qty1|cond|firm": false,
+  "meal|qty1|cond|conditional": false,
+  "meal|qty1|cond|unconfirmed": false,
+  "meal|qty2|nocond|firm": false,
+  "meal|qty2|nocond|conditional": false,
+  "meal|qty2|nocond|unconfirmed": false,
+  "meal|qty2|cond|firm": false,
+  "meal|qty2|cond|conditional": false,
+  "meal|qty2|cond|unconfirmed": false,
+  "healing|qty1|nocond|firm": false,
+  "healing|qty1|nocond|conditional": false,
+  "healing|qty1|nocond|unconfirmed": false,
+  "healing|qty1|cond|firm": false,
+  "healing|qty1|cond|conditional": false,
+  "healing|qty1|cond|unconfirmed": false,
+  "healing|qty2|nocond|firm": false,
+  "healing|qty2|nocond|conditional": false,
+  "healing|qty2|nocond|unconfirmed": false,
+  "healing|qty2|cond|firm": false,
+  "healing|qty2|cond|conditional": false,
+  "healing|qty2|cond|unconfirmed": false,
+  "training|qty1|nocond|firm": false,
+  "training|qty1|nocond|conditional": false,
+  "training|qty1|nocond|unconfirmed": false,
+  "training|qty1|cond|firm": false,
+  "training|qty1|cond|conditional": false,
+  "training|qty1|cond|unconfirmed": false,
+  "training|qty2|nocond|firm": false,
+  "training|qty2|nocond|conditional": false,
+  "training|qty2|nocond|unconfirmed": false,
+  "training|qty2|cond|firm": false,
+  "training|qty2|cond|conditional": false,
+  "training|qty2|cond|unconfirmed": false,
+  "other|qty1|nocond|firm": false,
+  "other|qty1|nocond|conditional": false,
+  "other|qty1|nocond|unconfirmed": false,
+  "other|qty1|cond|firm": false,
+  "other|qty1|cond|conditional": false,
+  "other|qty1|cond|unconfirmed": false,
+  "other|qty2|nocond|firm": false,
+  "other|qty2|nocond|conditional": false,
+  "other|qty2|nocond|unconfirmed": false,
+  "other|qty2|cond|firm": false,
+  "other|qty2|cond|conditional": false,
+  "other|qty2|cond|unconfirmed": false,
+  "guild_registration|qty1|nocond|firm": false,
+  "guild_registration|qty1|nocond|conditional": false,
+  "guild_registration|qty1|nocond|unconfirmed": false,
+  "guild_registration|qty1|cond|firm": false,
+  "guild_registration|qty1|cond|conditional": false,
+  "guild_registration|qty1|cond|unconfirmed": false,
+  "guild_registration|qty2|nocond|firm": false,
+  "guild_registration|qty2|nocond|conditional": false,
+  "guild_registration|qty2|nocond|unconfirmed": false,
+  "guild_registration|qty2|cond|firm": false,
+  "guild_registration|qty2|cond|conditional": false,
+  "guild_registration|qty2|cond|unconfirmed": false
+ },
+ "goods": {
+  "firm": true,
+  "conditional": false
+ },
+ "payment": {
+  "coin_changed_all_run": [
+   {
+    "i": 9,
+    "id": "pc",
+    "value": 30,
+    "delta": -20,
+    "why": "Guild registration fee"
+   },
+   {
+    "i": 19,
+    "id": "pc",
+    "value": 70,
+    "delta": 40,
+    "why": "Guild payout: Check the Milestone by the North Ford"
+   },
+   {
+    "i": 51,
+    "id": "pc",
+    "value": 140,
+    "delta": 70,
+    "why": "Guild payout: Clear Glimmerdeep Grotto, Level 1"
+   },
+   {
+    "i": 59,
+    "id": "pc",
+    "value": 132,
+    "delta": -8,
+    "why": "private tub with hot water, clean linen and a private room at the back"
+   }
+  ],
+  "bath_related_events": [
+   {
+    "i": 58,
+    "t": "offer.created",
+    "d": {
+     "id": "offer.t58.3"
+    }
+   },
+   {
+    "i": 59,
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.t58.3",
+     "lines": [
+      "l1"
+     ],
+     "cp": 8,
+     "seller": "npc.bathhouse_worker"
+    }
+   },
+   {
+    "i": 59,
+    "t": "service.granted",
+    "d": {
+     "service": "bath",
+     "what": "private tub with hot water, clean linen and a private room at the back",
+     "by": "npc.bathhouse_worker",
+     "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+     "turn": 26
+    }
+   },
+   {
+    "i": 59,
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t58.3",
+     "status": "accepted",
+     "lines": [
+      "l1"
+     ]
+    }
+   }
+  ],
+  "snapshots": [
+   {
+    "i": 57,
+    "coin_cp": 140,
+    "services": []
+   },
+   {
+    "i": 58,
+    "coin_cp": 140,
+    "offer": {
+     "status": "open",
+     "open_lines": [
+      "l1 8cp",
+      "l2 5cp"
+     ],
+     "settled": []
+    },
+    "services": []
+   },
+   {
+    "i": 59,
+    "coin_cp": 132,
+    "offer": {
+     "status": "open",
+     "open_lines": [
+      "l2 5cp"
+     ],
+     "settled": [
+      "l1 accepted turn 26"
+     ]
+    },
+    "services": [
+     {
+      "service": "bath",
+      "by": "npc.bathhouse_worker",
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "turn": 26,
+      "offer": "offer.t58.3",
+      "line": "l1"
+     }
+    ]
+   },
+   {
+    "i": 60,
+    "coin_cp": 132,
+    "offer": {
+     "status": "open",
+     "open_lines": [
+      "l2 5cp"
+     ],
+     "settled": [
+      "l1 accepted turn 26"
+     ]
+    },
+    "services": [
+     {
+      "service": "bath",
+      "by": "npc.bathhouse_worker",
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "turn": 26,
+      "offer": "offer.t58.3",
+      "line": "l1"
+     }
+    ]
+   },
+   {
+    "i": 61,
+    "coin_cp": 132,
+    "offer": {
+     "status": "open",
+     "open_lines": [
+      "l2 5cp"
+     ],
+     "settled": [
+      "l1 accepted turn 26"
+     ]
+    },
+    "services": [
+     {
+      "service": "bath",
+      "by": "npc.bathhouse_worker",
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "turn": 26,
+      "offer": "offer.t58.3",
+      "line": "l1"
+     }
+    ]
+   },
+   {
+    "i": 62,
+    "coin_cp": 132,
+    "offer": {
+     "status": "open",
+     "open_lines": [
+      "l2 5cp"
+     ],
+     "settled": [
+      "l1 accepted turn 26"
+     ]
+    },
+    "services": [
+     {
+      "service": "bath",
+      "by": "npc.bathhouse_worker",
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "turn": 26,
+      "offer": "offer.t58.3",
+      "line": "l1"
+     }
+    ]
+   }
+  ],
+  "m59_plan": {
+   "repaired": true,
+   "ms": 49254,
+   "raw": [
+    "{\"commands\": [{\"seq\": 1, \"type\": \"offer.accept\", \"offer\": \"offer.t58.3\", \"lines\": [\"l1\"], \"qty\": null, \"party_words\": null, \"agreed_cp\": null, \"price_evidence\": null, \"quote\": \"*i pay the 8 copper* ill take the private one then\"}]}",
+    "{\"commands\": [{\"seq\": 1, \"type\": \"offer.accept\", \"offer\": \"offer.t58.3\", \"lines\": [\"l1\"], \"qty\": null, \"party_words\": null, \"agreed_cp\": 8, \"price_evidence\": {\"basis\": \"total\", \"quote\": \"i pay the 8 copper\", \"currency_quote\": \"copper\"}, \"quote\": \"*i pay the 8 copper* ill take the private one then\"}]}"
+   ],
+   "llm": [
+    {
+     "purpose": "plan",
+     "ms": 40349,
+     "finish": "stop",
+     "prompt": 14720,
+     "cached": 0,
+     "completion": 84
+    },
+    {
+     "purpose": "plan_repair",
+     "ms": 8905,
+     "finish": "stop",
+     "prompt": 14936,
+     "cached": 0,
+     "completion": 103
+    }
+   ]
+  }
+ }
+}

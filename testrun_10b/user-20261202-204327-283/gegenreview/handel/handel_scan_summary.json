@@ -1,0 +1,1318 @@
+[
+ {
+  "offer": "offer.registration",
+  "seller": "guild",
+  "lines": [
+   {
+    "id": "l1",
+    "what": "Guild registration fee",
+    "kind": "service",
+    "service": "guild_registration",
+    "qty": 1,
+    "price_cp": 20,
+    "terms": null,
+    "condition": null,
+    "selectable": false
+   }
+  ],
+  "states_in_panel": [],
+  "states_not_in_panel": {
+   "seller not a trade partner": [
+    7,
+    8
+   ],
+   "closed: accepted": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ],
+   "not at a Guild hall": [
+    16,
+    17,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+   ]
+  },
+  "per_state": {}
+ },
+ {
+  "offer": "offer.manuals.locglassmereguild_hall",
+  "seller": "npc.glassmereclerk",
+  "lines": [
+   {
+    "id": "strike",
+    "what": "Primer of Strike",
+    "kind": "goods",
+    "service": null,
+    "qty": 1,
+    "price_cp": 80,
+    "terms": null,
+    "condition": null,
+    "selectable": true
+   },
+   {
+    "id": "bolt",
+    "what": "Primer of Bolt",
+    "kind": "goods",
+    "service": null,
+    "qty": 1,
+    "price_cp": 80,
+    "terms": null,
+    "condition": null,
+    "selectable": true
+   },
+   {
+    "id": "guard",
+    "what": "Primer of Guard",
+    "kind": "goods",
+    "service": null,
+    "qty": 1,
+    "price_cp": 80,
+    "terms": null,
+    "condition": null,
+    "selectable": true
+   },
+   {
+    "id": "ward",
+    "what": "Primer of Ward",
+    "kind": "goods",
+    "service": null,
+    "qty": 1,
+    "price_cp": 80,
+    "terms": null,
+    "condition": null,
+    "selectable": true
+   },
+   {
+    "id": "mend",
+    "what": "Primer of Mend",
+    "kind": "goods",
+    "service": null,
+    "qty": 1,
+    "price_cp": 80,
+    "terms": null,
+    "condition": null,
+    "selectable": true
+   }
+  ],
+  "states_in_panel": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   52,
+   53,
+   54,
+   55
+  ],
+  "states_not_in_panel": {
+   "not at a Guild hall": [
+    16,
+    17,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+   ],
+   "the seller is not here": [
+    18,
+    19,
+    50,
+    51
+   ]
+  },
+  "per_state": {
+   "11": {
+    "msg": "U",
+    "coin_cp": 30,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "12": {
+    "msg": "N",
+    "coin_cp": 30,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "13": {
+    "msg": "U",
+    "coin_cp": 30,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "14": {
+    "msg": "N",
+    "coin_cp": 30,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "15": {
+    "msg": "U",
+    "coin_cp": 30,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "20": {
+    "msg": "N",
+    "coin_cp": 70,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "21": {
+    "msg": "U",
+    "coin_cp": 70,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "22": {
+    "msg": "N",
+    "coin_cp": 70,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "23": {
+    "msg": "U",
+    "coin_cp": 70,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "24": {
+    "msg": "N",
+    "coin_cp": 70,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "25": {
+    "msg": "U",
+    "coin_cp": 70,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "26": {
+    "msg": "N",
+    "coin_cp": 70,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "27": {
+    "msg": "U",
+    "coin_cp": 70,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "bolt",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "guard",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "ward",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ],
+     [
+      "mend",
+      "Kaufen",
+      true,
+      "Gesamtpreis 80 cp übersteigt dein Guthaben."
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "52": {
+    "msg": "N",
+    "coin_cp": 140,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Strike from Guild desk clerk, middle-age"
+     ],
+     [
+      "bolt",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Bolt from Guild desk clerk, middle-aged "
+     ],
+     [
+      "guard",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Guard from Guild desk clerk, middle-aged"
+     ],
+     [
+      "ward",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Ward from Guild desk clerk, middle-aged "
+     ],
+     [
+      "mend",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Mend from Guild desk clerk, middle-aged "
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "53": {
+    "msg": "U",
+    "coin_cp": 140,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Strike from Guild desk clerk, middle-age"
+     ],
+     [
+      "bolt",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Bolt from Guild desk clerk, middle-aged "
+     ],
+     [
+      "guard",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Guard from Guild desk clerk, middle-aged"
+     ],
+     [
+      "ward",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Ward from Guild desk clerk, middle-aged "
+     ],
+     [
+      "mend",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Mend from Guild desk clerk, middle-aged "
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "54": {
+    "msg": "N",
+    "coin_cp": 140,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Strike from Guild desk clerk, middle-age"
+     ],
+     [
+      "bolt",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Bolt from Guild desk clerk, middle-aged "
+     ],
+     [
+      "guard",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Guard from Guild desk clerk, middle-aged"
+     ],
+     [
+      "ward",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Ward from Guild desk clerk, middle-aged "
+     ],
+     [
+      "mend",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Mend from Guild desk clerk, middle-aged "
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   },
+   "55": {
+    "msg": "U",
+    "coin_cp": 140,
+    "default_view": true,
+    "open_lines": [
+     "strike",
+     "bolt",
+     "guard",
+     "ward",
+     "mend"
+    ],
+    "quantity_fields": 5,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [
+     [
+      "strike",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Strike from Guild desk clerk, middle-age"
+     ],
+     [
+      "bolt",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Bolt from Guild desk clerk, middle-aged "
+     ],
+     [
+      "guard",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Guard from Guild desk clerk, middle-aged"
+     ],
+     [
+      "ward",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Ward from Guild desk clerk, middle-aged "
+     ],
+     [
+      "mend",
+      "Kaufen · 80 cp",
+      false,
+      "I buy 1 × Primer of Mend from Guild desk clerk, middle-aged "
+     ]
+    ],
+    "cards": [
+     "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+     "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)"
+    ]
+   }
+  }
+ },
+ {
+  "offer": "offer.t58.3",
+  "seller": "npc.bathhouse_worker",
+  "lines": [
+   {
+    "id": "l2",
+    "what": "common pool wash, no door",
+    "kind": "service",
+    "service": "bath",
+    "qty": 1,
+    "price_cp": 5,
+    "terms": "firm",
+    "condition": null,
+    "selectable": false
+   }
+  ],
+  "states_in_panel": [
+   58,
+   59,
+   60,
+   61,
+   62
+  ],
+  "states_not_in_panel": {},
+  "per_state": {
+   "58": {
+    "msg": "N",
+    "coin_cp": 140,
+    "default_view": true,
+    "open_lines": [
+     "l1",
+     "l2"
+    ],
+    "quantity_fields": 0,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [],
+    "cards": [
+     "SHOP — merchant: private tub with hot water, clean linen and a private room at the back · 1 for 8 cp · bath",
+     "SHOP — merchant: common pool wash, no door · 1 for 5 cp · bath"
+    ]
+   },
+   "59": {
+    "msg": "U",
+    "coin_cp": 132,
+    "default_view": true,
+    "open_lines": [
+     "l2"
+    ],
+    "quantity_fields": 0,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [],
+    "cards": [
+     "SHOP — merchant: common pool wash, no door · 1 for 5 cp · bath"
+    ]
+   },
+   "60": {
+    "msg": "N",
+    "coin_cp": 132,
+    "default_view": true,
+    "open_lines": [
+     "l2"
+    ],
+    "quantity_fields": 0,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [],
+    "cards": [
+     "SHOP — merchant: common pool wash, no door · 1 for 5 cp · bath"
+    ]
+   },
+   "61": {
+    "msg": "U",
+    "coin_cp": 132,
+    "default_view": true,
+    "open_lines": [
+     "l2"
+    ],
+    "quantity_fields": 0,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [],
+    "cards": [
+     "SHOP — merchant: common pool wash, no door · 1 for 5 cp · bath"
+    ]
+   },
+   "62": {
+    "msg": "N",
+    "coin_cp": 132,
+    "default_view": true,
+    "open_lines": [
+     "l2"
+    ],
+    "quantity_fields": 0,
+    "kaufen_initial": "Kaufen",
+    "kaufen_disabled_initial": true,
+    "hint_initial": "Zuerst Ware und Menge auswählen.",
+    "verhandeln_enabled": true,
+    "freitext_visible": true,
+    "freitext_enabled": false,
+    "best_case_qty1": [],
+    "cards": [
+     "SHOP — merchant: common pool wash, no door · 1 for 5 cp · bath"
+    ]
+   }
+  }
+ }
+]

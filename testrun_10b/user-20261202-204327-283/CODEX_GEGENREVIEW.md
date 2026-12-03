@@ -1,6 +1,6 @@
 # User24 .283 – Claude-Gegenreview
 
-**Zwischenstand, in Arbeit:** §1, §2 und §5 sind abgeschlossen. §3 (Handel), §4 (Glimmerdeep) und §7 folgen.
+**Zwischenstand, in Arbeit:** §1–§3 und §5 sind abgeschlossen. §4 (Glimmerdeep) und §7 folgen.
 
 03.12.2026 · Gegenreview zum [GPT-Runreview](REVIEW.md) · [Feedback und Einordnung](USER_FEEDBACK_REVIEW.md) · [Manifest](manifest.json) · [Feedback im Wortlaut](originals/feedback.txt) · [eigene Proben und Daten](gegenreview/README.md)
 
@@ -106,7 +106,51 @@ Empfehlung: Beobachtung, wie bei GPT, mit einem Zusatz. Eine abgelehnte Bewegung
 
 ## 3. Handels-Tab · M58/M59
 
-*(folgt)*
+### 3.1 Bestätigt
+
+GPTs Browserprobe habe ich nach Node portiert, weil Python-Playwright hier fehlt. Der Code im Browser ist unverändert. Das Ergebnis ist identisch ([Port](gegenreview/handel/handel_browser_gpt_port.cjs), [Ergebnis](gegenreview/handel/handel_browser_gpt_rerun.json)).
+
+`selectableLine` lässt eine Zeile nur zu, wenn sie fest bepreist ist und entweder Ware ist oder eine Dienstleistung `lodging` oder `meal` mit Menge 1 ohne Bedingung ([`trade_input.js:30`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/src/trade_input.js#L30)). Die Badzeilen erfüllen alles außer `service: bath`. Die Zahlung per Freitext ist korrekt: `transaction.completed`, `coin.changed` 140 → 132, `service.granted`, genau einmal.
+
+### 3.2 Ergänzungen
+
+1. **Das Panel öffnet direkt in der Sackgasse.** Partner und Angebot sind vorausgewählt, der Spieler muss dafür nichts tun. Neben „Kaufen“ ist auch „Als freien Text vorbereiten“ gesperrt, weil der Knopf an „Kaufen“ hängt ([`ui_trade.js:69`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/src/ui_trade.js#L69)). Aktiv bleibt nur „Verhandeln“.
+2. **„Verhandeln“ führt nicht zum Kauf.** Der Knopf schickt sofort, ohne Rückfrage, einen ganzen Zug: „I ask … for better terms … I have not accepted the deal.“ ([`trade_input.js:70`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/src/trade_input.js#L70), [`action_composer.js:226`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/src/action_composer.js#L226)). Ein neu ausgehandelter Badpreis wäre wieder `bath` und wieder nicht wählbar. GPTs „Gesprächseinstieg `trade.ask`“ stimmt, für einen Spieler, der kaufen will, ist es aber ein Feilschzug.
+3. **Die passende Meldung gibt es, sie ist nur unerreichbar.** „Dienste und Gebühren werden im Gespräch vereinbart.“ steht in [`trade_input.js:83`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/src/trade_input.js#L83). Ohne wählbare Zeile endet die Prüfung aber schon in Zeile 74 mit „Zuerst Ware und Menge auswählen.“ Die Korrektur ist hier klein: Die vorhandene Meldung muss nur erreichbar werden.
+4. **Das zweite Bad bleibt offen.** Nach dem Kauf des privaten Bads schließt das Angebot nur Zeile l1, so wie es .281 für Teilkäufe vorsieht. Bis zum Ende des Runs zeigt der Tab „Handel · 1 Angebot“ mit derselben Sackgasse für das Gemeinschaftsbad, obwohl beide Zeilen Alternativen waren („Want it or not?“).
+5. **Das Muster ist breiter als das Bad.** Der Extractor kennt sieben Diensttypen ([`extract.js:76`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/src/v4/extract.js#L76)). `bath`, `laundry`, `healing`, `training` und `other` sind im Panel nie kaufbar, Unterkunft und Mahlzeit nur mit Menge 1. Die Beschränkung auf feste, bedingungsfreie Einzelposten ist gewollt. Der Fall Unterkunft mit Menge 2 ist aus der .282-Serie bekannt (C01). Neu ist, dass jedes solche Angebot in derselben stummen Sackgasse landet.
+
+### 3.3 Alle Angebote des Runs
+
+Ein Scan rendert das echte Panel nach jeder Nachricht M0–M62 und probiert jeden Partner und jede Quelle durch ([Skript](gegenreview/handel/handel_scan_fullrun.cjs), [Zusammenfassung](gegenreview/handel/handel_scan_summary.json)). Ich habe ihn selbst wiederholt, die Ausgabe ist identisch. Es gibt genau drei Angebote:
+
+| Angebot | Zeilen | Im Panel | Befund |
+|---|---|---|---|
+| Gildengebühr (M7, bezahlt M9) | Gebühr 20 cp | nie, der Verkäufer ist kein Handelspartner | per Freitext bezahlt |
+| Primer der Gilde (ab M11, offen) | fünf Waren je 80 cp | M11–15, M20–27, M52–55 | kaufbar. Beim Öffnen stehen die Mengen auf 0, dann zeigt das Panel denselben Hinweis und „Kaufen“ ist grau. Erst Menge 1 und 140 cp (M52–55) geben „Kaufen · 80 cp“ frei. |
+| Bad (M58) | 8 cp und 5 cp, je `bath` | M58–M62 | echte Sackgasse |
+
+### 3.4 Welche Situation der Spieler meint
+
+Nicht sicher zuzuordnen.
+
+- Die Feedbackdatei trägt im Namen 23:16:09 Ortszeit, also 22:16 UTC, kurz nach dem Sieg über die Königin (M46, 22:14 UTC). Die Dungeonnotiz steht darin zuerst, der Reisefehler aus M62 (23:04 UTC) zuletzt. Die Datei wurde also während des Spiels fortgeschrieben.
+- Die Handelsnotiz passt deshalb zeitlich zu zwei Situationen:
+  - zu den Primern in der Gilde (M52–55, mit zehn Minuten Pause vor M53). Dort hätte eine eingetragene Menge den Kauf freigegeben, es wäre also ein Auffindbarkeitsproblem;
+  - zum Bad (M58–62), einer echten Sackgasse.
+- „Dinge, die schon einen Preis haben“ passt auf beide.
+
+GPT sollte das Bad als eine von zwei möglichen Situationen führen. Am Befund ändert das nichts. Beide Fälle zeigen einen Hinweis, der nicht sagt, was zu tun ist.
+
+### 3.5 Empfehlung
+
+Zustimmung zu GPTs Pflichtkorrektur und zu ihrer Grenze: kein pauschaler Kauf von Diensten im HUD. Sie sollte drei Fälle abdecken:
+
+1. Ein Angebot ohne wählbare Position zeigt die vorhandene Meldung „Dienste und Gebühren werden im Gespräch vereinbart.“. Der Panel-Weg zu einem Kauftext ist dann nicht gesperrt.
+2. Bei Waren sagt der Hinweis, dass eine Menge einzutragen ist.
+3. Nach dem Kauf einer von mehreren Alternativen bleibt keine bloße Restzeile als „offenes Angebot“ stehen. Welche Lesart gilt, Alternative oder Teilkauf, ist eine Fachfrage. Sie sollte mit den Teilkäufen aus .281 abgestimmt werden.
+
+Ob feste, bedingungsfreie Einzeldienste wie das Bad direkt kaufbar werden, bleibt eine eigene Nutzerentscheidung, wie GPT schreibt.
 
 ## 4. Glimmerdeep
 

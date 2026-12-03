@@ -1,0 +1,136 @@
+{
+  "P0_original_fokus": {
+    "aktion": "context",
+    "aufrufe": [
+      "plan"
+    ],
+    "befehle": [
+      {
+        "seq": 1,
+        "type": "go",
+        "status": "authorized",
+        "quote": "i leave the Bath"
+      },
+      {
+        "seq": 2,
+        "type": "activity",
+        "status": "resolved",
+        "reason": "ordinary trade",
+        "quote": "look for a store to sell my loot at"
+      }
+    ],
+    "erzaehlerauftrag": [
+      "1. LOCAL APPROACH — out of the bathhouse, into Glassmere. Follow the chosen movement; if the way takes him to a site of Glassmere, show his actual arrival there; he does not leave Glassmere in this reply. Going beyond is a journey of its own, not this approach. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.",
+      "2. FINDS — Glassmere (city) has: hunter's exchange / monster-parts buyer (buys hides, pelts, fangs, claws, scales, venom, chitin) — known: physiker's shop on Tanner's Row · blacksmith / armorer · general store (rope, lamps, rations, travel gear) · apothecary / alchemist (remedies, potions, herbs; buys venom and herbs) · arcane supplies (reagents, focus items) · leatherworker / tailor (clothes, packs, leather gear) · inns and taverns (meals, rooms) · stables (horses, mules, carts) · food and market stalls. Open now: signs, open fronts and a question or two find them; no check. Show the trades he can see or is pointed to as places he may go; he decides where to go, nothing is entered, bought or sold yet."
+    ],
+    "auth": {
+      "gos": [],
+      "approach": "out of the bathhouse, into Glassmere"
+    },
+    "m62": {
+      "X1_original_laden": {
+        "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+        "abgelehnt": [
+          "arrive:no_go",
+          "person.new:scene_context",
+          "aware:scene_context",
+          "fact:scene_context",
+          "expected:standpoint_evidence"
+        ],
+        "korrekturen": [
+          "Alaric did not voluntarily travel in the last reply, and no external event moved him; he remains where he was. He is still at bathhouse by the old laundry weir; he has not reached physiker's shop on Tanner's Row, and what the last reply had happen to him there did not happen. The next reply continues at bathhouse by the old laundry weir, whatever the last one told; he gets anywhere else only by going there himself.",
+          "Alaric remains at bathhouse by the old laundry weir. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey."
+        ],
+        "haendler_gebucht": false
+      },
+      "X2_ankunft_glassmere_bei_originalprosa": {
+        "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+        "abgelehnt": [
+          "arrive:no_go",
+          "person.new:scene_context",
+          "aware:scene_context",
+          "fact:scene_context"
+        ],
+        "korrekturen": [
+          "Alaric did not voluntarily travel in the last reply, and no external event moved him; he remains where he was. He is still at bathhouse by the old laundry weir. The next reply continues at bathhouse by the old laundry weir, whatever the last one told; he gets anywhere else only by going there himself.",
+          "Alaric remains at bathhouse by the old laundry weir. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey.",
+          "Your last reply left open what happened to: action 1; the engine treats it as not done."
+        ],
+        "haendler_gebucht": false
+      },
+      "X3_nur_ausgang_ankunft_glassmere": {
+        "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+        "abgelehnt": [
+          "arrive:no_go"
+        ],
+        "korrekturen": [
+          "Alaric did not voluntarily travel in the last reply, and no external event moved him; he remains where he was. He is still at bathhouse by the old laundry weir. The next reply continues at bathhouse by the old laundry weir, whatever the last one told; he gets anywhere else only by going there himself.",
+          "Your last reply left open what happened to: action 1; the engine treats it as not done."
+        ],
+        "haendler_gebucht": false
+      }
+    }
+  },
+  "P1_go_glassmere": {
+    "aktion": "context",
+    "aufrufe": [
+      "plan"
+    ],
+    "befehle": [
+      {
+        "seq": 1,
+        "type": "go",
+        "status": "authorized",
+        "quote": "i leave the Bath"
+      },
+      {
+        "seq": 2,
+        "type": "activity",
+        "status": "refused",
+        "reason": "arrival pending",
+        "quote": "look for a store to sell my loot at"
+      }
+    ],
+    "erzaehlerauftrag": [
+      "1. GOES — to Glassmere (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
+      "2. NOT DONE — \"look for a store to sell my loot at\": the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked."
+    ],
+    "auth": {
+      "gos": [
+        "loc.glassmere"
+      ],
+      "approach": null
+    },
+    "m62": {
+      "X1_original_laden": {
+        "at": "loc.glassmere.physikers_shop_on_tanners_row",
+        "abgelehnt": [],
+        "korrekturen": [
+          "Your last reply left open what happened to: action 1; the engine treats it as not done."
+        ],
+        "haendler_gebucht": true
+      },
+      "X2_ankunft_glassmere_bei_originalprosa": {
+        "at": "loc.glassmere",
+        "abgelehnt": [
+          "person.new:scene_context",
+          "aware:world_rule",
+          "fact:entity_fact"
+        ],
+        "korrekturen": [
+          "Alaric remains at Glassmere. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey.",
+          "Your last reply left open what happened to: action 1; the engine treats it as not done."
+        ],
+        "haendler_gebucht": false
+      },
+      "X3_nur_ausgang_ankunft_glassmere": {
+        "at": "loc.glassmere",
+        "abgelehnt": [],
+        "korrekturen": [
+          "Your last reply left open what happened to: action 1; the engine treats it as not done."
+        ],
+        "haendler_gebucht": false
+      }
+    }
+  }
+}

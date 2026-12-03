@@ -1,0 +1,69 @@
+{
+  "plan_im_original": true,
+  "original_brettaufrufe": 2,
+  "original_ms": 162147,
+  "a_original_reparaturtext": "That answer was not valid: $.listings[0].habitat: unexpected property \"species_id\"; $.listings[0].habitat: unexpected property \"where\"; $.listings[1].habitat: unexpected property \"species_id\"; $.listings[1].habitat: unexpected property \"where\"; $.listings[2].habitat: unexpected property \"species_id\"; $.listings[2].habitat: unexpected property \"where\". Answer again with only the corrected JSON object.",
+  "a_original": {
+    "aufrufe": [
+      "plan",
+      "board",
+      "board"
+    ],
+    "brett_fehlgeschlagen": false,
+    "events_wie_original": true,
+    "eventtypen": [
+      "turn.begun",
+      "cmd.interpreted",
+      "offer.created",
+      "place.created",
+      "quest.created",
+      "anchor.established",
+      "board.refreshed",
+      "board.shown",
+      "place.updated",
+      "cmd.resolved",
+      "outcome.recorded"
+    ]
+  },
+  "b_erste_ohne_zwei_felder_reparaturtext": "That answer was not valid: 3 valid listings of the 5 asked for; refused: \"Cull the Reed Cat on the Ferry Shore\" (introductory habitat needs a weak ordinary level-1 individual (max HP 35, ATK 10)), \"Thin the Boar Sounder in the Old Orchards\" (habitat level window must be 1-1, 1-3, 4-7, 8-11 or 12-14 and contain the quest recommendation); write all 5. INTRO REPAIR: If the replacement is a level-1 single-foe minor hunt, use qty 1, level 1, qtype minor hunt with habitat min_level=max_level=1 and an ordinary anchor HP <=35, ATK <=10. Eligible anchor IDs: rat, wolf, deer, feline, serpent, raptor, ar",
+  "b_erste_ohne_zwei_felder": {
+    "aufrufe": [
+      "plan",
+      "board",
+      "board"
+    ],
+    "brett_fehlgeschlagen": false,
+    "events_wie_original": true,
+    "eventtypen": [
+      "turn.begun",
+      "cmd.interpreted",
+      "offer.created",
+      "place.created",
+      "quest.created",
+      "anchor.established",
+      "board.refreshed",
+      "board.shown",
+      "place.updated",
+      "cmd.resolved",
+      "outcome.recorded"
+    ]
+  },
+  "c_original_zweite_leer_reparaturtext": "That answer was not valid: $.listings[0].habitat: unexpected property \"species_id\"; $.listings[0].habitat: unexpected property \"where\"; $.listings[1].habitat: unexpected property \"species_id\"; $.listings[1].habitat: unexpected property \"where\"; $.listings[2].habitat: unexpected property \"species_id\"; $.listings[2].habitat: unexpected property \"where\". Answer again with only the corrected JSON object.",
+  "c_original_zweite_leer": {
+    "aufrufe": [
+      "plan",
+      "board",
+      "board"
+    ],
+    "brett_fehlgeschlagen": true,
+    "events_wie_original": false,
+    "eventtypen": [
+      "turn.begun",
+      "cmd.interpreted",
+      "offer.created",
+      "board.failed",
+      "cmd.resolved",
+      "outcome.recorded"
+    ]
+  }
+}

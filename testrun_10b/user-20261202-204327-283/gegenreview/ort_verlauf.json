@@ -1,0 +1,53 @@
+{
+ "orte": [
+  [
+   0,
+   "loc.glassmere.verge"
+  ],
+  [
+   6,
+   "loc.glassmere.guild_hall"
+  ],
+  [
+   16,
+   "loc.glassmere.verge.the_old_milestone_at_the_north_ford"
+  ],
+  [
+   18,
+   "loc.glassmere.guild_hall"
+  ],
+  [
+   28,
+   "loc.glimmerdeep_grotto"
+  ],
+  [
+   30,
+   "loc.glimmerdeep_grotto.l1_s1"
+  ],
+  [
+   32,
+   "loc.glimmerdeep_grotto.l1_s2"
+  ],
+  [
+   34,
+   "loc.glimmerdeep_grotto.l1_s3"
+  ],
+  [
+   42,
+   "loc.glimmerdeep_grotto.l1_s4"
+  ],
+  [
+   50,
+   "loc.glassmere.guild_hall"
+  ],
+  [
+   56,
+   "loc.glassmere.bathhouse_by_the_old_laundry_weir"
+  ]
+ ],
+ "knownRoutes_vor_M62": [
+  "loc.glassmere.guild_hall",
+  "loc.glassmere.verge.the_old_milestone_at_the_north_ford",
+  "loc.glassmere.verge"
+ ]
+}

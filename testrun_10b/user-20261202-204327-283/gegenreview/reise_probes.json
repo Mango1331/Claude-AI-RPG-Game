@@ -1,0 +1,90 @@
+{
+  "vorzustand": {
+    "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+    "name": "bathhouse by the old laundry weir",
+    "parent": "loc.glassmere",
+    "localReach": "loc.glassmere",
+    "approach": {
+      "seq": 1,
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "focus": "out of the bathhouse, into Glassmere",
+      "stealth": false
+    },
+    "gos": []
+  },
+  "fokus": {
+    "out of the bathhouse, into Glassmere": [],
+    "into Glassmere": [],
+    "Glassmere": [],
+    "Tanner's Row": [],
+    "the physiker's shop on Tanner's Row": [],
+    "the street outside": []
+  },
+  "varianten": {
+    "A_original": {
+      "fortsetzung_erkannt": false,
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "standpunkt": null,
+      "abgelehnt": [
+        "arrive:no_go",
+        "person.new:scene_context",
+        "aware:scene_context",
+        "fact:scene_context",
+        "expected:standpoint_evidence"
+      ],
+      "korrekturen": [
+        "Alaric did not voluntarily travel in the last reply, and no external event moved him; he remains where he was. He is still at bathhouse by the old laundry weir; he has not reached physiker's shop on Tanner's Row, and what the last reply had happen to him there did not happen. The next reply continues at bathhouse by the old laundry weir, whatever the last one told; he gets anywhere else only by going there himself.",
+        "Alaric remains at bathhouse by the old laundry weir. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey."
+      ],
+      "events": [
+        "delta.rejected",
+        "delta.rejected",
+        "delta.rejected",
+        "delta.rejected",
+        "delta.rejected"
+      ]
+    },
+    "B_nur_ausgang_standpunkt": {
+      "fortsetzung_erkannt": false,
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "standpunkt": "Tanner's Row announced itself before any sign did: the smell of hides and lye, deep and sour, hanging over a street of low shopfronts",
+      "abgelehnt": [],
+      "korrekturen": [],
+      "events": [
+        "scene.focus"
+      ]
+    },
+    "C_nur_ausgang_ankunft_glassmere": {
+      "fortsetzung_erkannt": false,
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "standpunkt": null,
+      "abgelehnt": [
+        "arrive:no_go",
+        "expected:standpoint_evidence"
+      ],
+      "korrekturen": [
+        "Alaric did not voluntarily travel in the last reply, and no external event moved him; he remains where he was. He is still at bathhouse by the old laundry weir. The next reply continues at bathhouse by the old laundry weir, whatever the last one told; he gets anywhere else only by going there himself."
+      ],
+      "events": [
+        "delta.rejected",
+        "delta.rejected"
+      ]
+    },
+    "D_nur_ausgang_neue_strasse": {
+      "fortsetzung_erkannt": false,
+      "at": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "standpunkt": null,
+      "abgelehnt": [
+        "arrive:no_go",
+        "expected:standpoint_evidence"
+      ],
+      "korrekturen": [
+        "Alaric did not voluntarily travel in the last reply, and no external event moved him; he remains where he was. He is still at bathhouse by the old laundry weir; he has not reached Tanner's Row, and what the last reply had happen to him there did not happen. The next reply continues at bathhouse by the old laundry weir, whatever the last one told; he gets anywhere else only by going there himself."
+      ],
+      "events": [
+        "delta.rejected",
+        "delta.rejected"
+      ]
+    }
+  }
+}

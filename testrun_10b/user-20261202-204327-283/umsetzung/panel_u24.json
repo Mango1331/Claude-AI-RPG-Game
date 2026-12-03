@@ -1,0 +1,75 @@
+{
+ "chromium": "158.0.8127.36",
+ "m58": {
+  "fields": [],
+  "lines": [
+   "SHOP — merchant: private tub with hot water, clean linen and a private room at the back · 1 for 8 cp · bath",
+   "SHOP — merchant: common pool wash, no door · 1 for 5 cp · bath",
+   "Kaufen",
+   "Verhandeln",
+   "Als freien Text vorbereiten",
+   "Zusatztext ist nur Rollenspiel "
+  ],
+  "confirm": "Kaufen",
+  "disabled": true,
+  "why": "Keine direkt wählbare Position: Dienste und Gebühren werden im Gespräch vereinbart. Schreib als normale Chatnachricht, was du davon nehmen willst.",
+  "ask": true,
+  "submits": 0,
+  "notices": [],
+  "unchanged": true
+ },
+ "m52zero": {
+  "fields": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "lines": [
+   "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+   "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+   "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+   "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+   "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)",
+   "Kaufen",
+   "Verhandeln",
+   "Als freien Text vorbereiten",
+   "Zusatztext ist nur Rollenspiel "
+  ],
+  "confirm": "Kaufen",
+  "disabled": true,
+  "why": "Bei der gewünschten Ware eine Menge eintragen.",
+  "ask": true,
+  "submits": 0,
+  "notices": [],
+  "unchanged": true
+ },
+ "m52": {
+  "fields": [
+   "1",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "lines": [
+   "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+   "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+   "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+   "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+   "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)",
+   "Kaufen · 80 cp",
+   "Verhandeln",
+   "Als freien Text vorbereiten",
+   "Zusatztext ist nur Rollenspiel "
+  ],
+  "confirm": "Kaufen · 80 cp",
+  "disabled": false,
+  "why": "I buy 1 × Primer of Strike from Guild desk clerk, middle-aged male Guild clerk with a crooked pen grip for 80 cp in total.",
+  "ask": true,
+  "submits": 0,
+  "notices": [],
+  "unchanged": true
+ }
+}

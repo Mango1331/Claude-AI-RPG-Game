@@ -3163,14 +3163,15 @@
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
-   "spielerwunsch": "",
+   "spielerwunsch": "User24: Bei offener Händlersuche bevorzugt Geschäfte zeigen und wählen lassen. Ein passender erzählter Ladeneintritt im selben Zug ist ebenfalls willkommen (ENT-400).",
    "forschung": "User21",
    "codebelege": [],
    "siehe": [
     "WELT-23",
     "ENT-69",
     "ENT-311",
-    "ENT-313"
+    "ENT-313",
+    "ENT-400"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3239,10 +3240,14 @@
     [
      "User24: gewählter Ausgang und offene Händlersuche",
      "testrun_10b/user-20261202-204327-283/REVIEW.md"
+    ],
+    [
+     "User24: Klarstellung des Spielers nach dem Gegenreview",
+     "testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md#haendlerwahl"
     ]
    ],
    "quellen_d": "K10, U05C–U20, O1/O2",
-   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt. .280 (502b4c76): F2, F3 und F7 behoben (Fortsetzung, Etappe nach lokalem Schritt, folgende Begleiter gehen auf jedem Schritt mit, ENT-313). GPT-280-01/02: bei mehrteiliger Reise, vorangehender nicht bestätigter Etappe, benanntem Halt, Fortsetzung und ausdrücklich alleingehen dieselbe tatsächliche Etappe für Ziel, Mitreise und Ankunft verwenden. Nur statisch geprüft; Host-/Rot-Grün-Gegenproben ausstehend. .281 (Etappen 2/3, ENT-313): Mitreise nach einer Regel für GO, Rückweg, Fortsetzung und Torgang; „allein weiter“ nimmt keine Folgenden mit; beim ausdrücklichen Alleingehen zählt das Tor nur Alaric; ob ein lokaler Ansatz zu nahen Orten außerhalb einer Siedlung führen darf, ist offene Fachfrage (OR282; heute Reise) User24 (.283), M61/M62: ausdrücklich aus dem Bad hinausgehen und Händler suchen; Erzähler betritt den nur gemeldeten Laden, die Ortsprüfung verwirft den Eintritt und der Fold behält das Bad. Der gewählte Ausgang geht verloren. Mit Originalantwort reproduziert; Gegenreview offen."
+   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt. .280 (502b4c76): F2, F3 und F7 behoben (Fortsetzung, Etappe nach lokalem Schritt, folgende Begleiter gehen auf jedem Schritt mit, ENT-313). GPT-280-01/02: bei mehrteiliger Reise, vorangehender nicht bestätigter Etappe, benanntem Halt, Fortsetzung und ausdrücklich alleingehen dieselbe tatsächliche Etappe für Ziel, Mitreise und Ankunft verwenden. Nur statisch geprüft; Host-/Rot-Grün-Gegenproben ausstehend. .281 (Etappen 2/3, ENT-313): Mitreise nach einer Regel für GO, Rückweg, Fortsetzung und Torgang; „allein weiter“ nimmt keine Folgenden mit; beim ausdrücklichen Alleingehen zählt das Tor nur Alaric; ob ein lokaler Ansatz zu nahen Orten außerhalb einer Siedlung führen darf, ist offene Fachfrage (OR282; heute Reise) User24 (.283), M61/M62: ausdrücklich aus dem Bad hinausgehen und Händler suchen; Erzähler betritt den nur gemeldeten Laden, die Ortsprüfung verwirft den Eintritt und der Fold behält das Bad. Der gewählte Ausgang geht verloren. Mit Originalantwort reproduziert und unabhängig gegengeprüft. Nutzerklarstellung ENT-400: Der erzählte Eintritt ist hier zulässig. Der belegte Fehler ist der im Bad verbliebene Spielstand."
   },
   {
    "id": "WELT-10",
@@ -25279,6 +25284,27 @@
     [
      "GPT-Diffreview .283 §4 (Empfehlung)",
      "recherche/AVERETH_283_IMM_GPT_DIFFREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-400",
+   "titel": "Offene Händlersuche erlaubt einen passenden erzählten Ladeneintritt",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Klarstellung nach dem User24-Gegenreview, 03.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Wer wie in M61 ein Gebäude verlässt und einen Laden zum Verkaufen sucht, bekommt bevorzugt passende Geschäfte beschrieben und kann selbst wählen. Der Narrator darf ihn bei dieser offenen Formulierung auch direkt in einen passenden Laden führen. Der gespeicherte Standort soll zum tatsächlich erzählten Weg passen. Ein Verkauf erfordert eine eigene Handlung.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "03.12.2026 (User24, M61/M62)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-09"
+   ],
+   "belege": [
+    [
+     "User24: Klarstellung des Spielers nach dem Gegenreview",
+     "testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md#haendlerwahl"
     ]
    ]
   }

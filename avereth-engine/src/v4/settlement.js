@@ -191,7 +191,7 @@ export function shopSearch(content, text) {
 /**
  * What finding an ordinary trade here comes to, without a check: the trades the size has (known shops first), the ones
  * it has not (with the settlements of the realm that are large enough), and whether they are open now.
- * @returns {{line: string, minutes: number} | null} null outside a settlement
+ * @returns {{line: string, minutes: number, town: string, trades: string[], open: string[]} | null} null outside a settlement
  */
 export function findTrades(state, content, text) {
     const size = settlementSize(state, content);
@@ -213,7 +213,14 @@ export function findTrades(state, content, text) {
     const open = part === 'day' ? 'Open now: signs, open fronts and a question or two find them; no check.'
         : part === 'evening' ? 'Most fronts are closing for the evening; inns and taverns stay open.'
             : 'At night the shops are shut until morning; inns and taverns stay open.';
-    return { line: `${lines.join(' ')} ${open}`, minutes: part === 'day' ? 10 : 5 };
+    // User24 (Fachplan §1.2): the trades found, as keys, and those open now, for the walk out to them (commands.js tradeWalk)
+    const found = wanted.filter((tr) => !missing.includes(tr)).map((tr) => tr.key);
+    return { line: `${lines.join(' ')} ${open}`, minutes: part === 'day' ? 10 : 5, town, trades: found, open: found.filter((k) => tradeOpenNow(state, k)) };
+}
+
+/** User24: is a trade open now, as the FINDS line tells it (by day all; in the evening and at night inns and taverns). */
+export function tradeOpenNow(state, key) {
+    return dayPart(state) === 'day' || key === 'inn';
 }
 
 /**

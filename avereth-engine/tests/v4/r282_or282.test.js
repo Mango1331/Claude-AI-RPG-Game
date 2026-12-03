@@ -120,7 +120,8 @@ test('B03/C05: planner, narrator and world read one local reach: a site of the t
     const b = player(at('b389'), 389, R.b389.mes, R.b389.commands);
     assert.match(lines(b), /LOCAL APPROACH — the shaft head\. Follow the chosen movement; he stays at overland track above the tailrace: his standpoint changes within it, and no other place is reached in this reply\./);
     const reach = (k) => plannerUser(planContext(at(k), content, buildCatalog(at(k), content)), 'x').split('\n').find((l) => l.startsWith('LOCAL REACH'));
-    assert.equal(reach('c209'), 'LOCAL REACH: go.to {"scene": …} ends at most at a site of Glassmere. Setting out for a destination outside Glassmere is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.');
+    // User24 plan-c0.5 (superseded wording): inside a building of the town the line also names the way out into the town itself
+    assert.equal(reach('c209'), 'LOCAL REACH: go.to {"scene": …} ends at most at a site of Glassmere; out of Adventurers\' Guild hall, Glassmere into Glassmere itself is go.to = the id of Glassmere, or a focus that names Glassmere. Setting out for a destination outside Glassmere is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.');
     assert.equal(reach('b389'), 'LOCAL REACH: go.to {"scene": …} keeps him at overland track above the tailrace, a standpoint within it. Setting out for a destination beyond it is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.');
     // the world's take-over is the one the lines name, unchanged: M210's gorse bank outside the town stays refused …
     const m210 = applyWorld(at('c210'), content, R.c210.raw, { msg: 210, prose: R.c210.mes });

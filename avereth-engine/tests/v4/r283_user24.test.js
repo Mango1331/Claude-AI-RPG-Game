@@ -1,0 +1,254 @@
+// User24 (.283) – Fachplan "Reise und Handels-HUD" (testrun_10b/user-20261202-204327-283) with the player's ENT-400: a
+// way out of a building into the own settlement and an open search for a trade in the same message are one local way.
+//   R1  M61/M62 as played: the archived planner answer through the command resolution, the original reply and the
+//       archived extractor answer – he is inside the physiker's shop, the merchant is there, 132 cp, his loot unchanged;
+//       the saved chat folds to the same state; the same plan with only the reply's way out ends out in Glassmere.
+//   R2  the exterior variant: an arrival out in the town is kept; a report of the shop seen only from outside books no
+//       interior and no merchant; a standpoint without an arrival keeps no street standpoint in the bath.
+//   R3  GO to the own town plus the same search: the search is done in that turn (no "arrival pending"), one planner call,
+//       one pulse roll, the search time once; inside and outside ends; an explicit stay and a fixed target hold.
+//   H1  the trade tab: M58's bath offer (services only) gives prices and the chat hint, nothing is booked; M52's primers
+//       ask for a quantity first, one primer is "80 cp"; M59's purchase in the chat debits the 8 cp exactly once.
+//   H2  a mixed offer keeps its goods rows and gives the service its own reason; a lot bid is taken whole without fields.
+// The fixture holds the original chat M0–M62 (no account data) with the archived extractor answers for M52–M62.
+// "until 606540fb" marks a case red on the development head before this correction.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import { loadProductContent } from '../helpers.js';
+import { foldChat, rec } from '../../src/host.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { playerTurnV4 } from '../../src/v4/turn.js';
+import { applyWorld } from '../../src/v4/world.js';
+import { buildCatalog } from '../../src/v4/catalog.js';
+import { planContext, plannerUser } from '../../src/v4/planner.js';
+import { carriedObjects } from '../../src/v4/trade.js';
+import { tradeDraft, localOffers, offerRows } from '../../src/trade_input.js';
+
+const content = await loadProductContent();
+const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user24_originals.json.gz', import.meta.url))));
+const chat = F.chat.slice(1);
+const TOWN = 'loc.glassmere', BATH = 'loc.glassmere.bathhouse_by_the_old_laundry_weir', SHOP = 'loc.glassmere.physikers_shop_on_tanners_row';
+const MERCHANT = 'npc.physiker_tanners_row';
+const PLAN61 = rec(chat[61]).plan.raw[0];
+const X62 = JSON.parse(F.extractor['62'][0]);
+const INSIDE = chat[62].mes;
+const OUTSIDE = INSIDE.split('\n\n').slice(0, 2).join('\n\n'); // he comes out and walks Tanner's Row; the shop is not entered
+const STANDPOINT = X62.expected['1'].standpoint;
+const SEARCH = { seq: 2, type: 'activity', kind: 'search', what: 'a store to sell my loot at', minutes: null, until: null, quote: 'look for a store to sell my loot at' };
+const GO_TOWN = JSON.stringify({ commands: [{ seq: 1, type: 'go', to: TOWN, quote: 'i leave the Bath' }, SEARCH] });
+const coin = (s) => s.entities.pc.sheet.coin_cp;
+const carried = (s) => carriedObjects(s, content).map((o) => [o.id, o.qty ?? o.units ?? 1]).sort();
+const s61 = () => foldChat(chat, 61).state;
+
+/** M61 once more through the runtime's command resolution with a planner answer (archived or a variant). */
+async function turn61(plan = PLAN61) {
+    const base = structuredClone(chat.slice(0, 62));
+    delete base[61].extra.avereth;
+    const calls = [];
+    await prepareGenerationAsync(base, content, { llm: async (req) => { calls.push(req.purpose); return plan; } });
+    const r = rec(base[61]);
+    return { base, calls, r, outcome: r.events.find((e) => e.t === 'outcome.recorded').d.outcome };
+}
+/** M62 with its prose (original or a variant) through the reply processing and the extraction with an extractor answer. */
+async function reply62(base, prose, raw) {
+    const c = [...structuredClone(base), structuredClone(chat[62])];
+    const m = c[62];
+    delete m.extra.avereth; delete m.extra.display_text;
+    m.mes = prose; if (Array.isArray(m.swipes)) m.swipes[m.swipe_id || 0] = prose;
+    processReplyAny(c, 62, content);
+    let asked = 0;
+    await runExtraction(c, 62, content, async () => { asked += 1; return JSON.stringify(raw); });
+    const r = rec(m);
+    return { chat: c, r, state: foldChat(c).state, asked, rejected: (r.rejected || []).map((x) => `${x.type}:${x.rule}`), corrections: r.corrections || [] };
+}
+/** The same in one process step: the player's turn with scripted commands, then the world with an extractor answer. */
+function scripted(text, commands, raw, prose, { clock = null } = {}) {
+    const s = s61(); if (clock != null) s.clock.minute = clock;
+    const t = playerTurnV4(s, content, text, { msg: 61, commands, c: true, skipPulse: true });
+    const st = structuredClone(t.state); st.last = { ...(st.last || {}), outcome: t.outcome, input: text };
+    const w = applyWorld(st, content, raw, { msg: 62, prose });
+    return { t, w, lines: t.outcome.actions.join('\n'), at: w.state.scene.at, merchant: !!w.state.entities[MERCHANT],
+        rejected: w.rejected.map((x) => `${x.type}:${x.rule}:${x.why || ''}`), corrections: w.corrections };
+}
+
+// ------------------------------------------------------------------------------------------------ R1
+test('R1 M61/M62 as played: one local way out and its search; he ends inside the physiker\'s shop with the merchant, 132 cp, his loot unchanged', async () => {
+    const before = s61();
+    const { base, calls, r, outcome } = await turn61();
+    assert.deepEqual(calls, ['plan'], 'one planner call, no repair');
+    assert.deepEqual(r.events.filter((e) => e.t === 'cmd.resolved').map((e) => [e.d.seq, e.d.type, e.d.status]), [[1, 'go', 'authorized'], [2, 'activity', 'resolved']]);
+    assert.deepEqual(outcome.auth.tradeWalk && [outcome.auth.tradeWalk.seq, outcome.auth.tradeWalk.search, outcome.auth.tradeWalk.town], [1, 2, TOWN]);
+    // one narrator task: the way out and the search are one way; the search time and the pulse roll once
+    assert.match(outcome.actions[0], /^1\. LOCAL APPROACH — out of the bathhouse, into Glassmere: out into Glassmere to find a store to sell my loot at \(step 2\)\. Show where his way actually ends: out in Glassmere, .* or inside one of them that is open now and fits what he looks for, where he is met\./,
+        'until 606540fb: "if the way takes him to a site of Glassmere, show his actual arrival there"');
+    assert.match(outcome.actions[1], /^2\. FINDS — Glassmere \(city\) has: .* These are the trades of his way out \(step 1\): he may stop and choose, or go into one that is open and fits\. Nothing is bought, sold, priced or handed over yet/);
+    assert.deepEqual(r.events.filter((e) => e.t === 'time.advanced').map((e) => e.d.minutes), [10]);
+    assert.equal(r.events.filter((e) => e.t === 'pulse.rolled').length, 1);
+
+    const m = await reply62(base, INSIDE, X62);
+    assert.equal(m.asked, 1, 'one extractor call');
+    assert.equal(m.state.scene.at, SHOP, 'until 606540fb: bathhouse, "did not voluntarily travel"');
+    assert.ok(m.state.entities[MERCHANT] && m.state.scene.present.includes(MERCHANT), 'the merchant is there');
+    assert.deepEqual([m.rejected, m.corrections], [[], []], 'no contrary correction');
+    assert.equal(coin(m.state), 132);
+    assert.deepEqual(carried(m.state), carried(before), 'his loot is unchanged: nothing is sold by the arrival');
+    assert.equal(buildCatalog(m.state, content, { c: true }).here.id, SHOP, 'the next turn is read at the shop');
+    assert.deepEqual(rec(m.chat[62]).events.filter((e) => e.t === 'time.advanced').map((e) => e.d.minutes), [15], 'the way takes its time once');
+    // the saved chat folds to the same state (event log refold)
+    assert.deepEqual(foldChat(JSON.parse(JSON.stringify(m.chat))).state, m.state);
+
+    // the same plan with only the first two paragraphs (he comes out and walks Tanner's Row): out in Glassmere, no merchant
+    const out = await reply62(base, OUTSIDE, X62);
+    assert.equal(out.state.scene.at, TOWN);
+    assert.equal(out.state.entities[MERCHANT], undefined);
+    assert.equal(coin(out.state), 132);
+    assert.ok(out.rejected.includes('arrive:passage'));
+    assert.match(out.corrections.join('\n'), /^Alaric is out in Glassmere, not inside physiker's shop on Tanner's Row: the last reply shows physiker's shop on Tanner's Row from outside, not him inside it\./m);
+    assert.doesNotMatch(out.corrections.join('\n'), /did not voluntarily travel/);
+});
+
+// ------------------------------------------------------------------------------------------------ R2
+test('R2 exterior variant: an arrival out in the town or on a street is kept; the shop seen from outside books no interior; a standpoint alone keeps none in the bath', async () => {
+    const { base } = await turn61();
+    // a fitting arrival out in Glassmere
+    const town = await reply62(base, OUTSIDE, { scene: TOWN, expected: { 1: { standpoint: STANDPOINT } }, deltas: [{ seq: 1, type: 'arrive', evidence: 'he came out under the pale thatch', at: TOWN, with: null, open: null }] });
+    assert.deepEqual([town.state.scene.at, town.rejected, town.corrections], [TOWN, [], []], 'until 606540fb: bathhouse, "did not voluntarily travel"');
+    // a new street of the town, open ground
+    const street = await reply62(base, OUTSIDE, { scene: null, expected: { 1: { standpoint: STANDPOINT } }, deltas: [{ seq: 1, type: 'arrive', evidence: STANDPOINT, at: { new: { name: "Tanner's Row", kind: 'site', parent: TOWN } }, with: null, open: true }] });
+    assert.deepEqual([street.state.scene.at, street.rejected], ['loc.glassmere.tanners_row', []]);
+    // a standpoint without any arrival out there: no street standpoint in the bath, and the narrator hears where he is
+    const alone = await reply62(base, OUTSIDE, { scene: null, expected: { 1: { standpoint: STANDPOINT } }, deltas: [] });
+    assert.equal(alone.state.scene.at, BATH);
+    assert.equal(alone.state.scene.focus ?? null, null, 'until 606540fb: the street standpoint is kept in the bathhouse');
+    assert.deepEqual(alone.rejected, ['expected:standpoint_evidence']);
+    assert.match(alone.corrections.join('\n'), /^Alaric is still at bathhouse by the old laundry weir: the last reply's way out into Glassmere is not confirmed by an arrival there/m);
+    assert.doesNotMatch(alone.corrections.join('\n'), /did not voluntarily travel/);
+});
+
+// ------------------------------------------------------------------------------------------------ R3
+test('R3 GO to the own town plus the same search: the search is done in that turn; inside and outside ends; one call, one roll, the time once', async () => {
+    const { base, calls, r, outcome } = await turn61(GO_TOWN);
+    assert.deepEqual(calls, ['plan']);
+    assert.deepEqual(r.events.filter((e) => e.t === 'cmd.resolved').map((e) => [e.d.seq, e.d.status, e.d.reason ?? null]).map((x) => x.slice(0, 2)), [[1, 'authorized'], [2, 'resolved']], 'until 606540fb: the search refused as "arrival pending"');
+    assert.match(outcome.actions[0], /^1\. GOES — out into Glassmere to find a store to sell my loot at \(step 2\)\./);
+    assert.match(outcome.actions[1], /^2\. FINDS — /);
+    assert.deepEqual(r.events.filter((e) => e.t === 'time.advanced').map((e) => e.d.minutes), [10]);
+    assert.equal(r.events.filter((e) => e.t === 'pulse.rolled').length, 1);
+    const goX = { ...X62, expected: { 1: { arrived: true } } };
+    const inside = await reply62(base, INSIDE, goX);
+    assert.deepEqual([inside.state.scene.at, inside.state.scene.present.includes(MERCHANT), coin(inside.state), inside.rejected, inside.corrections], [SHOP, true, 132, [], []]);
+    const outside = await reply62(base, OUTSIDE, goX);
+    assert.deepEqual([outside.state.scene.at, !!outside.state.entities[MERCHANT]], [TOWN, false]);
+    // the planner reads the same local reach: out of the building into the town itself
+    const reach = plannerUser(planContext(s61(), content, buildCatalog(s61(), content)), 'x').split('\n').find((l) => l.startsWith('LOCAL REACH'));
+    assert.match(reach, /ends at most at a site of Glassmere; out of bathhouse by the old laundry weir into Glassmere itself is go\.to = the id of Glassmere, or a focus that names Glassmere\./);
+});
+
+test('R3 counter-checks: an explicit stay, a fixed shop and a limit hold; a trade that does not fit or is closed keeps him out in the town', () => {
+    const T = '*after i finish cleaning and washing my clothes i leave the Bath and look for a store to sell my loot at*';
+    const orig = JSON.parse(PLAN61).commands;
+    const search = (what, quote) => ({ ...SEARCH, what, quote });
+    // he stays and asks: no way out, the plain FINDS line, the bath holds
+    const stay = scripted('*i stay in the bath and ask the worker where i can sell my loot*', [search('where i can sell my loot', 'ask the worker where i can sell my loot')], X62, INSIDE);
+    assert.equal(stay.t.outcome.auth.tradeWalk, undefined);
+    assert.match(stay.lines, /FINDS — .*he decides where to go, nothing is entered, bought or sold yet/);
+    assert.deepEqual([stay.at, stay.merchant], [BATH, false]);
+    // a fixed shop of his own (GO): the physiker's shop is another shop, not a stop on the way – he did not get there,
+    // whether the extractor reports the step arrived or (as the archived answer does) only a standpoint
+    const fixed = [{ seq: 1, type: 'go', to: 'loc.glassmere.lantern_stone_sellers_shop', quote: "i leave the bath and go to the lantern-stone seller's shop" }, search('a store to sell my loot at', 'to sell my loot')];
+    const fixedText = "*i leave the bath and go to the lantern-stone seller's shop to sell my loot*";
+    const fixedGo = scripted(fixedText, fixed, X62, INSIDE);
+    assert.equal(fixedGo.t.outcome.auth.tradeWalk, undefined);
+    assert.deepEqual([fixedGo.at, fixedGo.merchant], [BATH, false], 'until 606540fb: the physiker\'s shop booked as a stop on the way');
+    assert.ok(fixedGo.rejected.some((x) => /^arrive:passage:physiker's shop on Tanner's Row is another shop than lantern-stone seller's shop/.test(x)), fixedGo.rejected.join('\n'));
+    const fixedArrived = scripted(fixedText, fixed, { ...X62, expected: { 1: { arrived: true } } }, INSIDE);
+    assert.deepEqual([fixedArrived.at, fixedArrived.merchant], [BATH, false]);
+    assert.ok(fixedArrived.rejected.some((x) => /^arrive:passage:physiker's shop on Tanner's Row is not where his step goes/.test(x)), fixedArrived.rejected.join('\n'));
+    // the same fixed shop as a focus: no open search, the old local approach; his own way is named, not "did not travel"
+    const fixedFocus = scripted("*i leave the bath and go to the lantern-stone seller's shop to sell my loot*", [{ seq: 1, type: 'go', to: { scene: "out of the bathhouse, to the lantern-stone seller's shop in Glassmere" }, quote: "i leave the bath and go to the lantern-stone seller's shop" }, search('a store to sell my loot at', 'to sell my loot')], X62, INSIDE);
+    assert.equal(fixedFocus.t.outcome.auth.tradeWalk, undefined);
+    assert.deepEqual([fixedFocus.at, fixedFocus.merchant], [BATH, false]);
+    assert.match(fixedFocus.corrections.join('\n'), /^Alaric set out by his own choice in the last reply \(step 1: /m);
+    assert.doesNotMatch(fixedFocus.corrections.join('\n'), /did not voluntarily travel/);
+    // a smith: the physiker's shop is no shop of what he looks for – out in Glassmere, no merchant
+    const smith = scripted('*i leave the bath and look for a smith to sell my loot to*', [orig[0], search('a smith to sell my loot to', 'look for a smith to sell my loot to')], X62, INSIDE);
+    assert.equal(smith.t.outcome.auth.tradeWalk.trades.join(), 'smith');
+    assert.deepEqual([smith.at, smith.merchant], [TOWN, false]);
+    assert.ok(smith.rejected.includes("arrive:passage:physiker's shop on Tanner's Row is no shop of what he looks for"));
+    // in the evening only the inns are open: the shop is closed now
+    const evening = scripted(T, orig, X62, INSIDE, { clock: Math.floor(s61().clock.minute / 1440) * 1440 + 20 * 60 });
+    assert.deepEqual(evening.t.outcome.auth.tradeWalk.open, ['inn']);
+    assert.deepEqual([evening.at, evening.merchant], [TOWN, false]);
+    assert.ok(evening.rejected.includes("arrive:passage:physiker's shop on Tanner's Row is closed now"));
+    // a search without a way out books no way; a way out without a search keeps the old approach
+    assert.equal(scripted('*i look for a store to sell my loot at*', [search('a store to sell my loot at', 'look for a store to sell my loot at')], X62, INSIDE).at, BATH);
+    const only = scripted('*i leave the bath*', [orig[0]], X62, INSIDE);
+    assert.equal(only.t.outcome.auth.tradeWalk, undefined);
+    assert.equal(only.at, BATH);
+});
+
+// ------------------------------------------------------------------------------------------------ H1
+test('H1 M58 bath offer (services only): prices and the chat hint, "Kaufen" does nothing, nothing is booked', () => {
+    const s = foldChat(chat, 59).state;
+    const party = 'npc.bathhouse_worker', offer = 'offer.t58.3';
+    const o = localOffers(s, party).find((x) => x.id === offer);
+    assert.deepEqual(o.lines.map((l) => [l.id, l.price_cp]), [['l1', 8], ['l2', 5]]);
+    assert.deepEqual(offerRows(s, o), { lot: false, rows: [] });
+    const before = structuredClone(s);
+    const open = tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [] });
+    assert.deepEqual([open.ok, open.reason], [false, 'Keine direkt wählbare Position: Dienste und Gebühren werden im Gespräch vereinbart. Schreib als normale Chatnachricht, was du davon nehmen willst.'],
+        'until 606540fb: "Zuerst Ware und Menge auswählen."');
+    // a line chosen anyway is no purchase either; "Verhandeln" keeps asking for better terms
+    assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'l1', units: 1 }] }).ok, false);
+    const ask = tradeDraft(s, content, { kind: 'trade.ask', party, offer, rows: [] });
+    assert.equal(ask.ok, true);
+    assert.match(ask.label, /^I ask bathhouse worker.* for better terms on private tub with hot water, clean linen and a private room at the back, common pool wash, no door\. I have not accepted the deal\.$/);
+    assert.deepEqual(s, before, 'opening and choosing book nothing');
+});
+
+test('H1 M52 primers: no quantity asks for one, one primer is "Kaufen · 80 cp"', () => {
+    const s = foldChat(chat, 53).state;
+    const party = 'npc.glassmereclerk', offer = 'offer.manuals.locglassmereguild_hall';
+    const none = tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [] });
+    assert.deepEqual([none.ok, none.reason], [false, 'Bei der gewünschten Ware eine Menge eintragen.'], 'until 606540fb: "Zuerst Ware und Menge auswählen."');
+    const one = tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'strike', units: 1 }] });
+    assert.deepEqual([one.ok, one.selection.total_cp], [true, 80]);
+    assert.ok(offerRows(s, localOffers(s, party).find((x) => x.id === offer)).rows.every((r) => r.max >= 1), 'each primer has a quantity field');
+});
+
+test('H1 M59 purchase in the chat: the archived planner answers and the M60 extraction debit the 8 cp exactly once', async () => {
+    const raws = rec(chat[59]).plan.raw;
+    const base = structuredClone(chat.slice(0, 60));
+    delete base[59].extra.avereth;
+    const calls = []; let i = 0;
+    await prepareGenerationAsync(base, content, { llm: async (req) => { calls.push(req.purpose); return raws[i++]; } });
+    assert.deepEqual(calls, ['plan', 'plan_repair']);
+    const c = [...base, structuredClone(chat[60])];
+    delete c[60].extra.avereth; delete c[60].extra.display_text;
+    processReplyAny(c, 60, content);
+    await runExtraction(c, 60, content, async () => F.extractor['60'][0]);
+    const all = c.slice(59).flatMap((m) => rec(m)?.events || []);
+    assert.deepEqual(all.filter((e) => e.t === 'transaction.completed').map((e) => [e.d.offer, e.d.cp]), [['offer.t58.3', 8]]);
+    assert.deepEqual(all.filter((e) => e.t === 'coin.changed').map((e) => e.d.delta), [-8]);
+    assert.deepEqual([coin(foldChat(chat, 59).state), coin(foldChat(c).state)], [140, 132]);
+});
+
+// ------------------------------------------------------------------------------------------------ H2
+test('H2 a mixed offer keeps its goods rows and gives a service its own reason; a lot bid is taken whole without fields', () => {
+    const s = foldChat(chat, 53).state;
+    const party = 'npc.glassmereclerk', offer = 'offer.manuals.locglassmereguild_hall';
+    s.offers[offer].lines.push({ id: 'stamp', what: 'registration stamp', kind: 'service', service: 'other', qty: 1, price_cp: 5, terms: 'firm', condition: null });
+    const o = localOffers(s, party).find((x) => x.id === offer);
+    assert.deepEqual(offerRows(s, o).rows.map((r) => r.line.id), ['strike', 'bolt', 'guard', 'ward', 'mend'].filter((id) => o.lines.some((l) => l.id === id)));
+    assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [] }).reason, 'Bei der gewünschten Ware eine Menge eintragen.');
+    assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'bolt', units: 1 }] }).selection.total_cp, 80);
+    assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'stamp', units: 1 }] }).reason, 'Dienste und Gebühren werden im Gespräch vereinbart.');
+    // User08's lot bid: no field to fill, the panel takes the whole lot (ui_trade.js selectedLot) and it is valid
+    const u8 = foldChat(JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user08_205_trade.json.gz', import.meta.url)))).chat).state;
+    const lot = localOffers(u8, 'npc.npchide_buyer').find((x) => x.id === 'offer.t60.3');
+    assert.deepEqual(offerRows(u8, lot), { lot: true, rows: [] });
+    const whole = tradeDraft(u8, content, { kind: 'trade.accept', party: 'npc.npchide_buyer', offer: lot.id, rows: lot.lines.map((l) => ({ id: l.id, units: l.qty })) });
+    assert.equal(whole.ok, true, whole.reason);
+});

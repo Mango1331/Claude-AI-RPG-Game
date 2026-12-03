@@ -32,6 +32,8 @@ export function routeTurn(state, content, text) {
 function serializableAuth(auth) {
     return {
         go: auth.go, gos: auth.gos, ...(auth.approach ? { approach: auth.approach } : {}), roam: auth.roam, take: auth.take, takeNames: auth.takeNames || {},
+        // User24 (Fachplan §1): his way out into the settlement with his ordinary search there (commands.js tradeWalk)
+        ...(auth.tradeWalk ? { tradeWalk: auth.tradeWalk } : {}),
         // .281 Etappe 5 (B15, ENT-358): the units a TAKE step of more than one takes (commands.js take), only when there are
         ...(auth.takeQty ? { takeQty: auth.takeQty } : {}), gather: auth.gather,
         rest: auth.rest, timeCap: auth.timeCap, ...(auth.journey ? { journey: auth.journey } : {}), ...(auth.road ? { road: auth.road } : {}), ...(auth.pulse ? { pulse: auth.pulse } : {}),

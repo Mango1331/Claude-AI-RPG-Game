@@ -1294,6 +1294,8 @@ const HANDLERS = {
         const wants = `${c.what || ''} ${c.quote || ''}`;
         const found = envx?.c && c.kind === 'search' && shopSearch(content, wants) ? findTrades(s, content, wants) : null;
         if (found) {
+            // User24: the trades found, for the way out to them of this message (tradeWalk)
+            ctx.tradeSearch = { seq: c.seq, what: String(c.what || c.quote || 'a trade'), line: found.line, town: found.town, trades: found.trades, open: found.open };
             emit({ t: 'time.advanced', d: { minutes: found.minutes, why: 'asking around' } });
             ctx.auth.booked_min = (ctx.auth.booked_min || 0) + found.minutes;
             ctx.auth.timeCap = Math.max(ctx.auth.timeCap, ctx.auth.booked_min);
@@ -2464,8 +2466,13 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             && !/\b(?:deal|accept|agreed|sold)\b/i.test(saleQuote) && !Number.isInteger(trade.command.min_cp) && !Number.isInteger(trade.command.agreed_cp);
         const invitation = envx.invitations && c.type === 'party' && (c.act === 'invite' ||
             c.act === 'offer' && !c.agreement && (!s.party?.members[c.who] || s.party.members[c.who].mode === 'left'));
+        // User24 (Fachplan §1.1, ENT-400): out of the building into the settlement he stands in, his ordinary search for a
+        // trade there goes with that way out (FINDS now, tradeWalk below); every other step after a way still waits for the
+        // arrival, and on a real journey so does this one
+        const outInto = (g) => !!g.to && g.to !== s.scene.at && g.to === localReach(s, s.scene.at);
+        const tradeSearch = envx.c && c.type === 'activity' && c.kind === 'search' && shopSearch(content, `${c.what || ''} ${c.quote || ''}`);
         const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0
-            && (invitation || AFTER_TRAVEL_TYPES.includes(c.type));
+            && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && ctx.auth.gos.every(outInto));
         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them
         // .278 B1 (1A, GPT-B-02): what halted him on the road came before every later step of the message, the same way
@@ -2529,6 +2536,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             lines.set(res.seq, 'REGISTERS — he asks to be registered and pays the fee at once (below).');
         }
     }
+    if (envx.c && rulesetOf(s) >= 2) tradeWalk(s, ctx, lines);
     for (const res of ctx.resolutions) {
         emit({ t: 'cmd.resolved', d: res });
         if (lines.has(res.seq)) ctx.actions.push(`${res.seq}. ${lines.get(res.seq)}`);
@@ -2546,6 +2554,42 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     delete ctx.pulse;
     delete ctx.env;
     return ctx;
+}
+
+/**
+ * User24 (Fachplan §1, ENT-400): his way out of the building he stands in, into the settlement around it, and his ordinary
+ * search for a trade there in the same message are one task. The narrator shows the trades out in the settlement; the way
+ * ends out there, or inside one shop of the search that is open now and that he is met in; a limit he set, a real halt or
+ * a closed door stops him first. The world takes over the end the reply tells by the same reading (ctx.auth.tradeWalk,
+ * world.js tradeWalkEnd). Both of the planner's forms are this one way: a local approach from here whose focus names the
+ * settlement and no other place of it, or a GO to the settlement itself (its search is not held back, afterTravel). The
+ * order is that of the resolved steps: the way first, then the search; a search alone claims no way out, and a way that
+ * names another place keeps its own end. Nothing is booked here: the search's time once (FINDS), the way as before.
+ */
+function tradeWalk(s, ctx, lines) {
+    const found = ctx.tradeSearch;
+    const town = localReach(s, s.scene.at);
+    if (!found || !town || found.town !== town || s.scene.at === town || ctx.halt || ctx.pulse?.haltedAt != null || ctx.pulse?.interruptedAt != null) return;
+    const search = ctx.resolutions.find((r) => r.seq === found.seq && r.status === 'resolved');
+    const approach = ctx.auth.approach;
+    const step = approach ? (!ctx.auth.gos.length && approach.at === s.scene.at ? approach : null)
+        : ctx.auth.gos.length === 1 && ctx.auth.gos[0].to === town ? ctx.auth.gos[0] : null;
+    if (!search || !step || step.seq > search.seq || !ctx.resolutions.some((r) => r.seq === step.seq && r.type === 'go' && r.status === 'authorized')) return;
+    if (step === approach) {
+        const words = (x) => ` ${normText(x).replace(/[^\p{L}\p{N}']+/gu, ' ').trim()} `;
+        const names = (id) => !!s.places[id]?.name && words(approach.focus).includes(words(s.places[id].name));
+        const meant = resolvePlaceRef(s, { new: approach.focus }, { from: s.scene.at }).existing;
+        const here = lineage(s, s.scene.at);
+        if (!names(town) || (meant && !here.includes(meant))
+            || Object.values(s.places).some((p) => !here.includes(p.id) && settlementOf(s, p.id) === town && names(p.id))) return;
+    }
+    const Town = placeName(s, town);
+    ctx.auth.tradeWalk = { seq: step.seq, search: search.seq, town, trades: found.trades, open: found.open };
+    const way = `out into ${Town} to find ${found.what} (step ${search.seq}). Show where his way actually ends: out in ${Town}, where he sees the trades of step ${search.seq} or is pointed to them and chooses; or inside one of them that is open now and fits what he looks for, where he is met. He goes into no other building and does not leave ${Town} in this reply; a real obstacle, a closed door or a limit he set stops him where it does.`;
+    lines.set(step.seq, step === approach
+        ? `LOCAL APPROACH — ${approach.focus}: ${way} Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.`
+        : `GOES — ${way}`);
+    lines.set(search.seq, `FINDS — ${found.line} These are the trades of his way out (step ${step.seq}): he may stop and choose, or go into one that is open and fits. Nothing is bought, sold, priced or handed over yet; a sale is his own next action.`);
 }
 
 /** The contracts a Guild hall's board shows for Alaric (the BOARD line of the catalog). */

@@ -121,7 +121,7 @@ function whole(g, label) {
 test('.282 campaign (Gesamtabnahme): start city, start board with its introductory hunt, a solo fight with sprints, anchor ownership, a partial settlement with swipe and regenerate, a merchant\'s standing price with an edit, save and load; only the expected model calls', async () => {
     await withForce(QUIET, async () => {
         const g = await newCampaign();
-        assert.deepEqual([BOARD_VERSION, PLANNER_VERSION], ['board-5.7', 'plan-c0.4']);
+        assert.deepEqual([BOARD_VERSION, PLANNER_VERSION], ['board-5.7', 'plan-c0.5']); // User24: plan-c0.5 (LOCAL REACH way out)
 
         // ---- 1. the first story turn: the start city once, compactly (E3-C); registration at the desk the next turn
         const first = await act(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall'));

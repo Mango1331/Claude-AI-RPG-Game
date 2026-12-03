@@ -7,7 +7,7 @@
     "plan",
     "plan_repair"
    ],
-   "reason": "OR282-B03/C05: planner context line \"LOCAL REACH\" (outside fights and dungeons: how far go.to {scene} reaches, movement.js localReach); OR282-C03: catalog line \"Already settled\" for a share the engine paid at a turn-in in the last three turns. Reviewed line by line in all 106 plan/plan_repair prompts of this patch: no other line changed."
+   "reason": "OR282-B03/C05: planner context line \"LOCAL REACH\" (outside fights and dungeons: how far go.to {scene} reaches, movement.js localReach); OR282-C03: catalog line \"Already settled\" for a share the engine paid at a turn-in in the last three turns. Reviewed line by line in all 106 plan/plan_repair prompts of this patch: no other line changed. User24 (plan-c0.5, Fachplan §1.2): inside a place of a settlement the same line names the way out into the settlement itself (\"; out of <here> into <town> itself is go.to = the id of <town>, or a focus that names <town>\"). Reviewed line by line against 606540fb in all 98 plan/plan_repair prompts that changed (89 plan, 9 plan_repair; 13 different places in Alderwatch and Ashbridge): no other line changed; no narrator or extract prompt of the corpus changed."
   },
   {
    "prompts": [
@@ -26,16 +26,16 @@
    "reason": "OR282-C03: the arrival settlement reports \"TURNED IN … Paid now: Ossen 35 cp … No outstanding shares.\" as system line; events and world unchanged."
   },
   "hearth-243#57": {
-   "entry": "0bff1a114424d79e8e888b38a6356c2c88f65514dedd9d5754b3c7fd5cf9ce53",
-   "reason": "OR282-C03: the conditional turn-in names the shares (Ossen 45 cp, Alaric keeps 45 cp); world differs only in last.outcome."
+   "entry": "4418211af46317333bd84a0634f7dafab99c73ae84098aeb8e0efe4dcddb112c",
+   "reason": "OR282-C03: the conditional turn-in names the shares (Ossen 45 cp, Alaric keeps 45 cp); world differs only in last.outcome. User24: against 606540fb only the plan prompt changed (LOCAL REACH names the way out of market square into Alderwatch itself, plan-c0.5); output and world equal to 606540fb."
   },
   "hearth-243#58": {
    "entry": "25f7fb021d03acc70723312737bb1e938e96edc1320a40b761d8a2dffa989d48",
    "reason": "OR282-C03: the arrival settlement reports \"Paid now: no transfers … Outstanding: Ossen 45 cp\" (Ossen not at the counter: the claim stays open, as before); system line only, events and world unchanged."
   },
   "hearth-243#81": {
-   "entry": "94e83eb5fcb4f11e7f4d1f29a338c25d6f6b70e0ea1a412d29b1ef4356856e09",
-   "reason": "OR282-B03/C05: LOCAL APPROACH line names the reach (a site of Alderwatch; he does not leave it); plan prompt LOCAL REACH; world differs only in last.outcome."
+   "entry": "db83e32ecb0eb94cdf7becf801b176277133c07830b14051cd570e79721849f9",
+   "reason": "OR282-B03/C05: LOCAL APPROACH line names the reach (a site of Alderwatch; he does not leave it); plan prompt LOCAL REACH; world differs only in last.outcome. User24: against 606540fb only the plan prompt changed (LOCAL REACH names the way out of the upstairs room at The Slaked Lime into Alderwatch itself, plan-c0.5); output and world equal to 606540fb."
   },
   "moss-242#53": {
    "entry": "eb6ef16e695ff853e8e314d9d4c002a2e958315bba08cba77a17fdf64e551a69",
@@ -48,6 +48,18 @@
   "rook-250#15": {
    "entry": "18ee6ebec7dd6765b85a2618eedb53a82d6efa32aa79a528880fa6caf60ce7b8",
    "reason": "OR282-B03/C05: approach to \"the market\" from the old bridge outside any settlement: the line now says he stays at old bridge (until now it promised an arrival the world refuses there); plan/plan_repair prompts LOCAL REACH; world differs only in last.outcome."
+  },
+  "lantern-244#80": {
+   "entry": "8425ac87ed6f743222b49aa7518a95bb4b01bec78788eea7345e1b84d7e476e2",
+   "reason": "User24 (Fachplan §1.4): his own local approach (step 1: to the common room of The Slaked Lime, authorized) whose told arrival is not confirmed: the correction names his own way and where he is booked (\"Alaric set out by his own choice in the last reply (step 1: …), but the arrival it told is not confirmed; he remains where he was. He is still at Upstairs room at The Slaked Lime …\") instead of \"did not voluntarily travel\"; the only changed output field is corrections.0; events and world equal to 606540fb."
+  },
+  "linden-246#78": {
+   "entry": "c601bc988f20136e01758f7f95e089e1bb9dce39b185cf4aa3ea4d382ea020af",
+   "reason": "User24 (Fachplan §1.4): his own local approach (step 2: upstairs, authorized) whose told arrival at Alaric's room is refused: the correction names his own way and that he is still at The Slaked Lime, not \"did not voluntarily travel\"; the only changed output field is corrections.0; events and world equal to 606540fb."
+  },
+  "rook-250#16": {
+   "entry": "7b7c91a3495ce17347558d911d3a892d4d40597f3ad974e2014e6c30c0ae7ff6",
+   "reason": "User24 (Fachplan §1.4): his own local approach of rook-250#15 (step 1: the market, authorized; he stays at old bridge) whose told arrival in Alderwatch is refused: the correction names his own way and that he is still at old bridge, not \"did not voluntarily travel\"; the only changed output field is corrections.0; events and world equal to 606540fb."
   }
  }
 }

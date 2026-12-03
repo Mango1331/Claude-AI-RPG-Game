@@ -33,6 +33,17 @@ export function selectableLine(offer, line) {
         && ['lodging', 'meal'].includes(line.service) && (line.qty ?? 1) === 1 && !line.condition);
 }
 
+/**
+ * User24 (Fachplan §2): what of an offer the panel lets him choose (ui_trade.js drawRows) – one rule for its rows and for
+ * the hint tradeDraft gives before anything is chosen. A bid with an unpriced line is a lot, taken whole (no quantities);
+ * else each line selectableLine admits, with the most he can take (purchase) or give (bid) of it. Display only.
+ */
+export function offerRows(s, o) {
+    const lot = !!o?.bid && !o.lines.every(l => Number.isSafeInteger(l.price_cp));
+    return { lot, rows: !o || lot ? [] : o.lines.filter(l => selectableLine(o, l))
+        .map(line => ({ line, max: o.bid ? Math.min(line.qty, heldUnits(s, line.object)) : purchaseQuantityLimit(s, o, line) })) };
+}
+
 export function localOffers(s, party) {
     return Object.values(s.offers || {}).filter(o => o.status === 'open' && !o.gate && o.seller === party && !offerLocationWhy(s, o));
 }
@@ -70,6 +81,17 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
         if (offer) label = 'I ask ' + who + ' for better terms on ' + o.lines.map(l => l.what).join(', ') + '. I have not accepted the deal.';
         if (picks.length) label = 'I ask ' + who + ' for a bid on ' + describe(picks) + '. The goods stay mine until I accept.';
         return {ok:true, selection, label};
+    }
+    // User24 (Fachplan §2): an offer chosen and nothing of it yet – what he can do with it, by the panel's own rows
+    // (offerRows): its specific reason first, then an offer without a line to choose (services and fees are agreed in the
+    // chat), then the quantity he enters at the goods he wants. Only a chosen quantity of a line ever goes on below
+    if (kind === 'trade.accept' && o && !positions.length) {
+        const why = offerAvailability(s, o);
+        if (why) return fail(why);
+        const { lot, rows: open } = offerRows(s, o);
+        if (!lot && !open.length) return fail('Keine direkt wählbare Position: Dienste und Gebühren werden im Gespräch vereinbart. Schreib als normale Chatnachricht, was du davon nehmen willst.');
+        if (!lot && open.every(r => r.max <= 0)) return fail('Die angebotene Ware ist derzeit in keiner Menge verfügbar.');
+        return fail(o.bid ? 'Bei der Ware, die du verkaufen willst, eine Menge eintragen.' : 'Bei der gewünschten Ware eine Menge eintragen.');
     }
     if (kind !== 'trade.accept' || !o || !positions.length) return fail('Zuerst Ware und Menge auswählen.');
     const why = offerAvailability(s, o) || tradeTermsWhy(o, positions.map(p => p.id));

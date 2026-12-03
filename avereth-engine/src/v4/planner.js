@@ -58,7 +58,9 @@ import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
 // what is left and its price ("1 left, 3 cp for them", as TRADE HERE NOW); nothing else changed.
 // .282 K9 (S2, GPT-282-01, ENT-381): plan-c0.4 – move carries the optional field sprint (true: he runs two bands as his whole
 // turn in a fight; absent or null: one step as before); its line in the command list and one fight rule. Nothing else.
-export const PLANNER_VERSION = 'plan-c0.4';
+// User24 (Fachplan §1.2, ENT-400): plan-c0.5 – the LOCAL REACH line names the way out of the building he is in into the
+// settlement itself (its id, or a focus naming it), as the go rule says for leaving a building. Nothing else.
+export const PLANNER_VERSION = 'plan-c0.5';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];
 
@@ -383,7 +385,9 @@ export function plannerUser(ctx, text, { recent = '' } = {}) {
     const L = [catalogText(ctx.catalog)];
     if (ctx.journeyTarget && !ctx.fight) L.push(`His earlier journey stopped short of ${ctx.journeyTarget}. If he now chooses to travel on to that destination, book GO to that ID. A local stop, a different chosen destination or no movement does not resume the journey.`);
     if (ctx.atDungeonGate) L.push('The current place is the dungeon access. Movement ending on this side is go to {scene: the local standpoint}. Choose the first section only for movement through the access.');
-    if (ctx.reach) L.push(`LOCAL REACH: go.to {"scene": …} ${ctx.reach.town ? `ends at most at a site of ${ctx.reach.town}` : `keeps him at ${ctx.reach.here}, a standpoint within it`}. Setting out for a destination ${ctx.reach.town ? `outside ${ctx.reach.town}` : 'beyond it'} is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.`);
+    // User24 (plan-c0.5): the way out of the building he is in, into the settlement itself, as the go rule has it ("out of a
+    // building ... changes the location"): the settlement's id, or a focus that names it (commands.js tradeWalk)
+    if (ctx.reach) L.push(`LOCAL REACH: go.to {"scene": …} ${ctx.reach.town ? `ends at most at a site of ${ctx.reach.town}${ctx.reach.here !== ctx.reach.town ? `; out of ${ctx.reach.here} into ${ctx.reach.town} itself is go.to = the id of ${ctx.reach.town}, or a focus that names ${ctx.reach.town}` : ''}` : `keeps him at ${ctx.reach.here}, a standpoint within it`}. Setting out for a destination ${ctx.reach.town ? `outside ${ctx.reach.town}` : 'beyond it'} is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.`);
     if (ctx.negotiationText) L.push(ctx.negotiationText);
     if (ctx.habitat) L.push(`CURRENT HABITAT: ${ctx.habitat}. A GO following this population's signs to a local den or part uses within:${ctx.habitat}. Actual departure, another settlement, or an independent new place uses within:null. Never infer a local population merely from similar species.`);
     if (ctx.jobs?.length) L.push('PRIVATE JOBS (optional job on actual work actions only):', ...ctx.jobs.map(q => `- ${q.id}: ${q.title}; ${(q.objectives || []).map(o => o.what).join('; ')}`));

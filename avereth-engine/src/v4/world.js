@@ -8,6 +8,7 @@ import { placeParent, placeIdentity, placeKey, samePlace } from './place_refs.js
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
 import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, newPlaceScope, gateAlias, localReach, localRestricted } from './movement.js';
 import { reportedContinuation } from './travel_continuation.js';
+import { placeTrade } from './settlement.js';
 import { sectionsOf, sectionId } from './sections.js';
 import { sceneSteps, localSceneDelta } from './extract.js';
 import { privateQuestsOf, questVisible } from '../content.js';
@@ -63,7 +64,7 @@ import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '.
 import { entranceOf, sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
 import { refusedCreatureInThread, unbookedDungeonThreat } from './run9_evidence.js';
 import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
-import { forcedRelocation, visualDetail, narratedEvent, narratedSummary } from './narration_evidence.js';
+import { forcedRelocation, visualDetail, narratedEvent, narratedSummary, narratedPresence } from './narration_evidence.js';
 import { threadById, planWindow } from '../threads.js';
 
 // Decision Ownership as an assertion (tests/helpers.js switches it on for the whole suite): every event of an extractor
@@ -540,6 +541,49 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         || (stopAlias && stopAlias.id === s.scene.at && JSON.stringify(ref) === stopAlias.key)
         || (localDetail?.at === s.scene.at && samePlace(s,ref,localDetail.ref,content))
         || samePlace(s, ref, s.scene.at, content);
+    // User24 (Fachplan §1.3/§1.4, ENT-400): where his way out into the settlement with his search there may end. Out in the
+    // settlement: the settlement itself, or a street or square of it (open ground). Inside: a shop of the trades his search
+    // found, open now, and the reply shows him inside it – its own arrival clause names the place with him at it, or the
+    // reply's scene is that place and someone it has there meets him, quoted after the arrival (a sign, the same ids or a
+    // person the report names alone are no visit). Else {out} where the reply narrates the arrival (he is out there), or
+    // {refuse}. No list of places or words: the trades and the open state are those of the FINDS line (settlement.js)
+    let walkedOut = null, walkEnd = null; // the place his way out ended at (goStepAt: the end of its GO step)
+    const tradeWalkEnd = (id, d, mark) => {
+        const walk = auth.tradeWalk, town = walk.town, p = s.places[id];
+        if (id === town) return {};
+        if (!p || !lineage(s, id).includes(town) || settlementOf(s, id) !== town || localRestricted(s, id))
+            return { refuse: `${p ? placeName(s, id) : 'that place'} is not out in ${placeName(s, town)}: this route requires a travel action` };
+        const fresh = events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === id);
+        if (p.kind === 'site' && (p.open === true || (fresh && d.open === true))) return {};
+        const trade = placeTrade(s, content, id);
+        const name = placeName(s, id);
+        const why = !trade || !walk.trades.includes(trade) ? `${name} is no shop of what he looks for`
+            : !walk.open.includes(trade) ? `${name} is closed now`
+                : !metInside(d, id) ? `the last reply shows ${name} from outside, not him inside it` : null;
+        if (!why) return {};
+        return narratedEvent(prose, d.evidence || '').ok ? { out: why } : { refuse: why };
+    };
+    const otherShop = (id, d, fresh, steps) => {
+        const p = s.places[id], town = settlementOf(s, startAt);
+        if (!p || !town || settlementOf(s, id) !== town || (p.kind === 'site' && (p.open === true || (fresh && d.open === true))) || !placeTrade(s, content, id)) return null;
+        if (steps.some((g) => g.to && (g.to === id || lineage(s, id).includes(g.to)))) return null;
+        const g = steps.find((x) => x.to && s.places[x.to] && s.places[x.to].kind !== 'settlement' && settlementOf(s, x.to) === town && !lineage(s, x.to).includes(id));
+        return g ? `${placeName(s, id)} is another shop than ${placeName(s, g.to)}, where he set out for` : null;
+    };
+    const metInside = (d, id) => {
+        if (!narratedEvent(prose, d.evidence || '').ok) return false;
+        const from = findQuote(prose, d.evidence);
+        if (from.state !== 'found') return false;
+        const label = normText(placeName(s, id)).replace(/^(?:the|a|an) /, '');
+        if (` ${normText(d.evidence)} `.includes(` ${label} `) && (narratedPresence(prose, d.evidence, [s.entities.pc?.name?.split(' ')[0], 'you'].filter(Boolean)).ok
+            || /\bhe\b/i.test(d.evidence))) return true;
+        if (answer.scene == null || !samePlace(s, answer.scene, d.at, content)) return false;
+        const there = new Set([
+            ...(answer.deltas || []).filter((x) => x?.type === 'person.new' && x.present !== false && (x.at == null || samePlace(s, x.at, d.at, content))).map((x) => normText(x.ref || '')),
+            ...Object.values(s.entities).filter((e) => e.kind === 'npc' && e.status !== 'dead' && e.at === id).map((e) => e.id)]);
+        return (answer.deltas || []).some((x) => x !== d && [x.who, x.by, x.from, x.seller].some((r) => typeof r === 'string' && there.has(normText(r)))
+            && [x.evidence, x.said].some((q) => { const f = typeof q === 'string' && q.trim() ? findQuote(prose, q) : null; return f?.state === 'found' && f.start >= from.end; }));
+    };
     const readied = []; // the contracts this reply made READY (their open deliveries are told after the deltas)
     // .187 (P2; natural batch 14.11.2026, Warrior #117–#121 on .186: the narrator kept Alaric at the gate the engine had
     // refused, twice, past "he remains where he was"): the stay is said with its places – where he is, and the place
@@ -549,7 +593,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // a place he is in already (the town around the hall he stands in) is no place he failed to reach
     const nested = typeof refusedAt === 'string' && s.places[refusedAt] && lineage(s, s.scene.at).includes(refusedAt);
     const refusedName = nested ? null : typeof refusedAt === 'string' ? (s.places[refusedAt] ? placeName(s, refusedAt) : null) : refusedAt?.new?.name ? String(refusedAt.new.name).slice(0, 60) : null;
-    corrections.push(...fw.corrections.map((c) => (c === STAY ? `${STAY} He is still at ${placeName(s, s.scene.at)}${refusedName && refusedName !== placeName(s, s.scene.at) ? `; he has not reached ${refusedName}, and what the last reply had happen to him there did not happen` : ''}. The next reply continues at ${placeName(s, s.scene.at)}, whatever the last one told; he gets anywhere else only by going there himself.` : c)));
+    // User24 (Fachplan §1.4): a way of his own the engine authorized (his local approach) is no involuntary stay: the
+    // correction names where he is booked and the arrival it could not confirm, never "did not voluntarily travel"
+    const ownWay = auth.approach && (outcome.resolutions || []).some((r) => r.seq === auth.approach.seq && r.type === 'go' && r.status === 'authorized') ? auth.approach : null;
+    const stayFix = (name = refusedName) => `${ownWay ? `Alaric set out by his own choice in the last reply (step ${ownWay.seq}: ${String(ownWay.focus).slice(0, 80)}), but the arrival it told is not confirmed; he remains where he was.` : STAY} He is still at ${placeName(s, s.scene.at)}${name && name !== placeName(s, s.scene.at) ? `; he has not reached ${name}, and what the last reply had happen to him there did not happen` : ''}. The next reply continues at ${placeName(s, s.scene.at)}, whatever the last one told; ${ownWay ? 'he goes on from there by his own next step' : 'he gets anywhere else only by going there himself'}.`;
+    corrections.push(...fw.corrections.map((c) => (c === STAY ? stayFix() : c)));
     // the other side of a trade the engine books this turn: a sale's buyer, a seller he paid exactly (coin.gift below)
     const counterparts = new Set([...(outcome.booked?.sellers || []), ...s.decisions.filter((x) => x.kind === 'sale' && x.turn === s.turn).map((x) => x.seller || '*')]);
     // Build .142: the money ranges of gifts booked in this reply (one handover pays once)
@@ -1497,7 +1545,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const stepFw = firewall([d], { ...firewallContext(s, content, chronicle, excludedFoes), unprovenForced, continuation: s.scene.at === startAt ? continuation?.delta : null });
         if (!stepFw.accept.length) {
             for (const x of stepFw.reject) { reject(x.delta, x.rule, x.why); refusedArrival(x.delta); if (x.delta?.type === 'creature.new') blockCreature(x.delta); }
-            for (const x of stepFw.corrections) if (!corrections.includes(x)) corrections.push(x);
+            for (const x of stepFw.corrections.map((c) => (c === STAY && ownWay ? stayFix(null) : c))) if (!corrections.includes(x)) corrections.push(x);
             continue;
         }
         const claim = ['quest.detail', 'quest.progress', 'quest.ready', 'quest.close'].includes(d.type) ? questRef(d.quest) : null;
@@ -1674,7 +1722,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     reject(x.delta, 'past_stop', `${x.minutes} min told for the way beyond ${placeName(s, at.id)}, where the walk stopped`);
                     pendingRoadTime = pendingRoadTime.filter((y) => y !== x);
                 }
-                if (continuation?.delta === d && at.id !== s.scene.at) {
+                if (continuation?.delta === d && at.id !== s.scene.at && !continuation.choice.trade) {
                     // OR282-B03/C05: the same reach the LOCAL APPROACH line names (movement.js localReach)
                     const restricted = id => localRestricted(s, id);
                     const chosenTarget = continuation.choice.to;
@@ -1685,6 +1733,25 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         || realmOf(s, s.scene.at) !== realmOf(s, at.id) || ['realm','region','settlement'].includes(s.places[at.id]?.kind)
                         || (settlementOf(s, at.id) && settlementOf(s, at.id) !== settlementOf(s, s.scene.at))) {
                         unmake(); reject(d, 'passage', 'this route requires a travel action'); refusedArrival(d); break;
+                    }
+                }
+                // User24 (Fachplan §1.3/§1.4): his way out into the settlement with his search there (auth.tradeWalk), in either of
+                // the planner's forms, ends out in the settlement or inside one shop of his search he is met in (tradeWalkEnd). A
+                // place past that is no end of this way: where the reply narrates his arrival there, the way out stands up to the
+                // settlement and the rest is not booked (its people and what happened inside fall with the scene); without such a
+                // narrated arrival nothing of it stands
+                if (auth.tradeWalk && s.scene.at === startAt && at.id !== s.scene.at && !String(d.forced_by || '').trim()
+                    && (continuation?.delta === d || (auth.gos || []).some((g) => g.seq === auth.tradeWalk.seq))) {
+                    const end = tradeWalkEnd(at.id, d, mark);
+                    if (end.refuse) { unmake(); reject(d, 'passage', end.refuse); refusedArrival(d); break; }
+                    walkEnd = end.out ? auth.tradeWalk.town : at.id;
+                    if (end.out) {
+                        unmake();
+                        reject(d, 'passage', end.out);
+                        const fix = `Alaric is out in ${placeName(s, auth.tradeWalk.town)}, not inside ${placeName(s, at.id)}: ${end.out}. What the last reply had happen inside did not happen; the next reply continues out in ${placeName(s, auth.tradeWalk.town)}.`;
+                        if (!corrections.includes(fix)) corrections.push(fix);
+                        at = { id: auth.tradeWalk.town };
+                        walkedOut = { at: at.id, before: findQuote(prose, d.evidence).start };
                     }
                 }
                 if (camp?.approach && auth.gos?.length === 1 && at.id !== camp.origin &&
@@ -1718,6 +1785,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         unmake();
                         reject(d, 'passage', no.why);
                         const fix = `Alaric is still in ${placeName(s, s.scene.at)}: ${no.why}; he did not get there.`;
+                        if (!corrections.includes(fix)) corrections.push(fix);
+                        travel.push({ seq: d.seq ?? 0, ok: false, away });
+                        break;
+                    }
+                    // User24 (Fachplan §1, a shop he chose): on his way to a place of the settlement he stands in, another shop of
+                    // it he goes into is no stop short of it (.181 P2-2 stays for a lane, a square, the settlement): the narrower
+                    // choice holds, he did not get there. His way out with an open search is tradeWalkEnd's
+                    const other = !gate && !forcedHere && !auth.tradeWalk ? otherShop(at.id, d, fresh, steps) : null;
+                    if (other) {
+                        unmake();
+                        reject(d, 'passage', other);
+                        const fix = `Alaric is still in ${placeName(s, s.scene.at)}: ${other}; he did not get there.`;
                         if (!corrections.includes(fix)) corrections.push(fix);
                         travel.push({ seq: d.seq ?? 0, ok: false, away });
                         break;
@@ -2889,13 +2968,22 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // .269 (User19 T9): a standpoint joined from several narrated clauses counts when every part is narrated in order
     // (narratedSummary); a standpoint that is not taken over is diagnosed instead of dropped silently
     const reached = typeof standpoint === 'string' && standpoint.length <= 400 ? narratedSummary(prose, standpoint) : null;
-    const local = approach && approach.at === s.scene.at && !s.encounter && typeof standpoint === 'string'
-        && standpoint.length <= 400 && (answer.scene == null || sceneMatches(answer.scene)) && !travel.some(t => !t.ok)
-        && reached?.ok;
-    if (approach && typeof standpoint === 'string' && !local && !s.encounter && approach.at === s.scene.at)
+    // User24 (Fachplan §1.4): on his way out into the settlement with his search there (auth.tradeWalk) his standpoint is
+    // one out there: kept where his arrival out in the settlement is booked (on a way cut short there, only one the reply
+    // tells before the place he did not get into), never at the place he set out from, and not over a shop he is inside
+    const walk = approach && auth.tradeWalk?.seq === approach.seq ? auth.tradeWalk : null;
+    const outThere = !!walk && s.scene.at === walk.town && s.scene.at !== approach.at;
+    const before = (q) => { const f = findQuote(prose, q); return f.state === 'found' && f.end <= walkedOut.before; };
+    const local = approach && (walk ? outThere : approach.at === s.scene.at) && !s.encounter && typeof standpoint === 'string'
+        && standpoint.length <= 400 && !travel.some(t => !t.ok) && reached?.ok
+        && (walkedOut ? reached.parts.every(before) : answer.scene == null || sceneMatches(answer.scene));
+    if (approach && typeof standpoint === 'string' && !local && !s.encounter && approach.at === s.scene.at) {
         reject({ seq: approach.seq, type: 'expected', standpoint: standpoint.slice(0, 160) }, 'standpoint_evidence',
-            standpoint.length > 400 ? 'standpoint longer than one narrated clause' : reached && !reached.ok ? reached.why
-                : 'standpoint reported for another scene or a travel step that was not confirmed');
+            standpoint.length > 400 ? 'standpoint longer than one narrated clause' : walk ? `his way out into ${placeName(s, walk.town)} was not confirmed by an arrival there: no standpoint out there is kept at ${placeName(s, s.scene.at)}`
+                : reached && !reached.ok ? reached.why : 'standpoint reported for another scene or a travel step that was not confirmed');
+        const fix = `Alaric is still at ${placeName(s, s.scene.at)}: the last reply's way out into ${walk ? placeName(s, walk.town) : ''} is not confirmed by an arrival there, and where it showed him out there is not where he stands. The next reply continues at ${placeName(s, s.scene.at)}; he goes on out by his own next step.`;
+        if (walk && !corrections.includes(fix)) corrections.push(fix);
+    }
     if (local) {
         emit({t:'scene.focus', d:{text:standpoint}});
         for (const id of [...s.scene.present]) if (s.entities[id]?.sight_at && !namedHere.has(id)) {
@@ -3202,6 +3290,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     /** The GO step an actual arrival at this place answers (the first not yet met one, by its place). */
     function goStepAt(id) {
+        // User24: his way out into the settlement with his search there ends where tradeWalkEnd let it (a shop, a street)
+        const walk = walkEnd && id === walkEnd && auth.tradeWalk ? String(auth.tradeWalk.seq) : null;
+        if (walk && endpoints.has(walk) && !reachedGoals.has(walk)) return walk;
         return [...endpoints.keys()].filter(k => !reachedGoals.has(k))
             .sort((a, b) => Number(a) - Number(b)).find((k) => {
                 const endpoint = endpoints.get(k);

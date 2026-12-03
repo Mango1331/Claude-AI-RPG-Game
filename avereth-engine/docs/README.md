@@ -6,6 +6,7 @@
 | [ST_SMOKE_ISOLATED.md](ST_SMOKE_ISOLATED.md) | isolierte SillyTavern-Sandbox mit Mockprovider |
 | [LIVE_RUNNER.md](LIVE_RUNNER.md) | natürliche Läufe gegen einen echten Provider; nur nach ausdrücklicher Freigabe |
 | [BUILD_283_IMM.md](BUILD_283_IMM.md) | Paketprotokoll des aktuellen Builds .283 (Fachplan IMM, M0–M6) |
+| [BUILD_283_USER23_KORREKTUREN.md](BUILD_283_USER23_KORREKTUREN.md) · [BUILD_283_USER24_KORREKTUREN.md](BUILD_283_USER24_KORREKTUREN.md) | Korrekturpakete auf .283: READY und Startbrett (User23); lokale Händlersuche und Handels-HUD (User24) |
 | [ATMOSPHAERE_MEDIEN.md](ATMOSPHAERE_MEDIEN.md) | Hintergründe, Musik, Umgebungsgeräusche: Medienpaket installieren (Windows), Bedienung, Grenzen |
 | [BUILD_282_KORREKTUREN.md](BUILD_282_KORREKTUREN.md) | Paketprotokoll des Builds .282 |
 | [DATENMODELL.md](DATENMODELL.md) | Ereignisse, Zustand, Fold |

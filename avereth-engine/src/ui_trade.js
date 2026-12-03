@@ -1,5 +1,5 @@
-import { selectableLine, tradePartners, tradePartnerOrder, localOffers, saleStock, tradeDraft } from './trade_input.js';
-import { offerLocationWhy, purchaseQuantityLimit, heldUnits } from './v4/trade.js';
+import { offerRows, tradePartners, tradePartnerOrder, localOffers, saleStock, tradeDraft } from './trade_input.js';
+import { offerLocationWhy, heldUnits } from './v4/trade.js';
 import { offerCard } from './v4/items.js';
 import { personLabel } from './v4/catalog.js';
 
@@ -79,7 +79,9 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
     function drawRows() {
         rows.replaceChildren(); companion.checked = false;
         const o = offer();
-        selectedLot = !!o?.bid && !o.lines.every(l=>Number.isSafeInteger(l.price_cp));
+        // User24: the rows and their quantities by the rule the hint of tradeDraft reads too (trade_input.js offerRows)
+        const choosable = offerRows(s, o);
+        selectedLot = choosable.lot;
         if (source.value === 'inventory') {
             for (const item of saleStock(s,content)) {
                 const qty = heldUnits(s,item.id);
@@ -89,11 +91,9 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
             const cards = !o.bid && offerCard(s,content,o);
             for (const [i,l] of o.lines.entries()) {
                 const label = o.bid ? l.what + ' ×' + l.qty + (Number.isInteger(l.price_cp) ? ' · ' + l.price_cp + ' cp' : '') : cards[i];
-                if (selectedLot || !selectableLine(o, l)) rows.append(element('div', label));
-                else {
-                    const max = o.bid ? Math.min(l.qty,heldUnits(s,l.object)) : purchaseQuantityLimit(s,o,l);
-                    numberField(rows,l.id,label,max,l.price_cp % (l.qty ?? 1) === 0 ? 1 : l.qty);
-                }
+                const row = choosable.rows.find(r => r.line === l);
+                if (!row) rows.append(element('div', label));
+                else numberField(rows,l.id,label,row.max,l.price_cp % (l.qty ?? 1) === 0 ? 1 : l.qty);
             }
             if (selectedLot) rows.append(element('div','Paketgebot · gilt für das gesamte Los.'));
             if (o.bid && (o.terms ?? 'firm') !== 'firm') rows.append(element('div',o.condition || 'Kein verbindliches Gebot.'));

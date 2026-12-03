@@ -3,6 +3,7 @@ import { normText } from '../util.js';
 import { narratedEvent, narratedPresence, movementEvidence } from './narration_evidence.js';
 import { guardCommands } from './agency.js';
 import { samePlace } from './place_refs.js';
+import { lineage } from './domain.js';
 
 // One negative boundary, on the whole current input before it is clipped for the event summary. P otherwise
 // interprets free language; these direct vetoes also win over a mistaken 'local' or an earlier positive quote.
@@ -90,6 +91,15 @@ export function reportedContinuation(s, content, answer, prose) {
             || r.type === 'activity' && r.kind === 'wait')) return null;
     const d = arrivals[0];
     if (d.forced_by || (!frame.approach && !samePlace(s, answer.scene, d.at, content)) || (d.with || []).some(id => !s.scene.present.includes(id))) return null;
+    // User24 (Fachplan §1.3/§1.4): his way out into the settlement with his ordinary search there (auth.tradeWalk, commands.js):
+    // a narrated arrival out in that settlement, at the settlement itself or at a place of it, ends this way. Where it ends –
+    // out there, or inside one shop of his search he is met in – the world decides on the whole reply (world.js tradeWalkEnd)
+    const walk = frame.approach && o.auth.tradeWalk?.seq === approach.seq ? o.auth.tradeWalk : null;
+    if (walk) {
+        const within = typeof d.at === 'string' ? !!s.places[d.at] && lineage(s, d.at).includes(walk.town)
+            : !!d.at?.new && (d.at.new.parent == null || (!!s.places[d.at.new.parent] && lineage(s, d.at.new.parent).includes(walk.town)));
+        return approach.at === s.scene.at && within && narratedEvent(prose, d.evidence).ok ? { delta:d, choice:{...frame, trade:true}, detail:false } : null;
+    }
     // 'local' records only the absence of an explicit limit. An older/missing assessment cannot clear a limit.
     // The current X still has to report a real arrival inside an ordinary site, checked after place resolution.
     const label = typeof d.at === 'string' ? s.places[d.at]?.name : d.at?.new?.name;

@@ -1,11 +1,11 @@
 # Avereth – Fachplan: einheitliche Reise-, Orts- und Szenenbuchung
 
-Claude · 3. Dezember 2026 · **Korrigierte Fassung 2** nach GPT-Fachplanreview und Nutzerentscheidungen. Ersetzt die Fassung `61bc9286`; ein gezielter GPT-Restreview folgt.
+Claude · 3. Dezember 2026 · **Korrigierte Fassung 3** nach GPT-Fachplanreview, GPT-Restreview und Nutzerentscheidungen. Ersetzt die Fassungen `61bc9286` und `13306f10`. Nach dem Restreview ist nur noch die Prüfung der in 0.2 genannten Vertragsstellen vorgesehen.
 
 | | |
 |---|---|
-| **Quellenstand** | `main` `2fe8d529`; Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` `0fe1ba53` (= Produktreferenz .284, `4.3.0-c.6.6.284`). Codeangaben beziehen sich darauf, relativ zu `avereth-engine/src/v4/`, sofern nicht anders angegeben. |
-| **Fachliche Grundlage** | [Work-Bericht](AVERETH_REISE_ORT_ARCHITEKTUR_WORK.md) · [Claude-Bericht](AVERETH_REISE_ORT_ARCHITEKTUR_CLAUDE.md) · [Work-Gegenreview](AVERETH_REISE_ORT_ARCHITEKTUR_WORK_REVIEW_CLAUDE.md) · [Claude-Gegenreview](AVERETH_REISE_ORT_ARCHITEKTUR_CLAUDE_REVIEW_WORK.md) · [GPT-Fachplanreview](AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE_GPT_REVIEW.md) · [Arbeitsweise](../01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](../02_DESIGN_KANON.md) |
+| **Quellenstand** | `main` `cfd287ec`; Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` `0fe1ba53` (= Produktreferenz .284, `4.3.0-c.6.6.284`). Codeangaben beziehen sich darauf, relativ zu `avereth-engine/src/v4/`, sofern nicht anders angegeben. |
+| **Fachliche Grundlage** | [Work-Bericht](AVERETH_REISE_ORT_ARCHITEKTUR_WORK.md) · [Claude-Bericht](AVERETH_REISE_ORT_ARCHITEKTUR_CLAUDE.md) · [Work-Gegenreview](AVERETH_REISE_ORT_ARCHITEKTUR_WORK_REVIEW_CLAUDE.md) · [Claude-Gegenreview](AVERETH_REISE_ORT_ARCHITEKTUR_CLAUDE_REVIEW_WORK.md) · [GPT-Fachplanreview](AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE_GPT_REVIEW.md) · [GPT-Restreview](AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE_GPT_RESTREVIEW.md) · [Arbeitsweise](../01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](../02_DESIGN_KANON.md) |
 | **Beschlossene Richtung** | Works Architektur B mit den bestätigten Präzisierungen der Gegenreviews; Nutzerentscheidungen N1/N2 und Priorität vom 03.12.2026 (1.4) |
 | **Was dieser Fachplan ist** | Spezifikation, Verbraucherkarte, Rückbaumatrix, Etappenplan, Abnahme. Keine Produktimplementierung, keine Test-, Kanon- oder Registeränderung, keine Provideraufrufe. |
 
@@ -41,8 +41,8 @@ Claude · 3. Dezember 2026 · **Korrigierte Fassung 2** nach GPT-Fachplanreview 
 **Leitlinie nach Nutzerentscheidung (1.4).** Wo mehrere technisch sichere Varianten möglich sind, gilt die mit weniger Ablehnungen und weniger Spielerzügen.
 
 Konkret:
-- Ein **neu entdeckter Außenort** im Gebiet darf entstehen, auch ohne vorher gezeigten Anker.
-- Eine **aktive Händlersuche** darf direkt in einen erreichbaren Laden führen.
+- Ein **neu entdeckter Außenort** im Gebiet darf bei einer Suche oder einem gewählten Ziel entstehen, auch ohne vorher gezeigten Anker. Eine bloße Annäherung an einen Standpunkt erzeugt keinen fremden neuen Ort (R3).
+- Eine **aktive Händlersuche** darf direkt in einen erreichbaren Betrieb führen, auch aus einem Gebäude heraus und ohne eigens formuliertes Hinausgehen (R1).
 - **Lokale Wege** bekommen keine Mindestzeit.
 - Es gibt **keine neuen Verbote, Wortlisten oder Bestätigungsschritte.**
 
@@ -80,6 +80,15 @@ Echte Zugangssperren (Tor, Gebühr, Kapazität, verschlossene Tür, Hindernis, D
 | Nutzer N1 | plausible Standardzeiten, lokale Wege kurz, keine Zeitblockade | keine Mindestzeit für lokale Schritte, keine Sonderlogik; Zeitmeldungen berühren nie die Ankunft | 4.7 |
 | Nutzer N2 | Frage → keine Bewegung; aktive Händlersuche → erreichbarer Laden, auch hinein | Suche in der Siedlung endet auf offenem Gelände oder in einem erreichbaren Gebäude; keine Passungsablehnung, keine Bestätigung | 3.2 |
 | Nutzer-Priorität | weniger Ablehnungen und Spielerzüge, keine neuen Verbote | frühere V5-Verschärfung (Halt in Siedlungen nur offenes Gelände) gestrichen; offene Entdeckung; Planner-Ersatzpfade bleiben bis zum Nachweis | 2.1, 3.2, 8 |
+
+### 0.2 Änderungsmatrix zur Fassung `13306f10` (GPT-Restreview)
+
+| ID | Restreview-Befund | Bewertung | Korrektur in dieser Fassung | Stelle |
+|---|---|---|---|---|
+| R1 | Händlersuche aus einem Gebäude endet heute vor jeder Bewegungsberechtigung mit „FINDS … nothing is entered“ (`commands.js:1295–1303`); Plan dazu widersprüchlich. „Laden“ ist nicht „beliebiges Privatgebäude“. | **Zustimmung**, am Code bestätigt. Der Kombischritt spart Spielerzüge (N2). Die Betriebsbedingung entspricht dem Nutzerwortlaut „Laden“ und nutzt die vorhandene Funktion `placeTrade`. | Eine aktive Händlersuche erzeugt aus einem Gebäude genau einen Schritt `exit` + `search`, im Freien einen lokalen `search`. `FINDS`- und Narratorzeile nennen dieselben Enden. Ein Innenende verlangt einen erkennbaren Betrieb, nicht einen bestimmten Warenzweig. | 3.2, 3.7, 3.9, 6.1, E2, A4, T10 |
+| R2 | Tie-Break „frühester offener Schritt“ beweist nicht, welcher Schritt ausgeführt wurde | **Zustimmung mit Präzisierung.** Keine Schrittgutschrift ohne Beleg. Die Ortsankunft selbst wird gebucht, wenn **jeder** in Frage kommende Schritt sie erlaubt; das ist sicher und vermeidet eine unnötige Ablehnung (L9). | Zuordnung nur aus positiven Belegen. Bleibt sie mehrdeutig: Position ja, Quittung, Konditionale und Zielgutschrift keines Schritts. | 4.2, T11 |
+| R3 | Offene Entdeckung bei jeder `approach` erlaubt Ersatzorte (Tresen → neuer Markt) | **Zustimmung.** Die Erweiterung ging über das heutige Verhalten hinaus; ihre Rücknahme erzeugt keine Ablehnung, die es heute nicht schon gibt. User25 bleibt über die Ankerbindung gelöst. | Offene Entdeckung nur bei `search` und bei `reach`/`enter` mit gewähltem Ziel. `approach` erreicht einen Außenort nur über einen gebundenen Anker (Planner-`mark` oder einziger offener Anker des Gebiets). | 3.2, A8, T12 |
+| R4 | „Ein Außenort“ gegenüber mehreren Ankünften | **Zustimmung** (redaktionell) | höchstens ein **ungebundener** neuer Ort je Schritt, nämlich sein Endort; weitere Ankünfte nur an bestehenden Orten oder gebundenen Ankern | 3.2, T13 |
 
 ---
 
@@ -174,11 +183,11 @@ Außer diesen Punkten ändert die Neuordnung kein beobachtbares Spielverhalten; 
 
 | Nr. | Änderung | Bisher [IST] | Richtung |
 |---|---|---|---|
-| V1 | Lokale Bewegung (Annäherung, Suche, Weg zu einem Anker) kann an einem neuen oder bekannten **Außenort im Gebiet** enden | im Dungeon/Populationsland nie ein Ort (`localReach` = null) | weniger Ablehnungen |
+| V1 | Lokale Bewegung kann an einem **Außenort im Gebiet** enden: Suche und gewähltes Ziel auch an einem neu entdeckten, Annäherung am Außenort eines gebundenen Ankers | im Dungeon/Populationsland nie ein Ort (`localReach` = null) | weniger Ablehnungen |
 | V2 | Globales `answer.scene` ohne Ortsautorität bei Antworten mit Ankunft | überstimmt die Ankunft | Integrität, weniger Folgeverluste |
 | V3 | Suche, Sammeln und Erledigung bleiben in ihrem Gebiet: kein freiwilliger Wechsel in eine andere Siedlung, einen Dungeon oder ein fernes bekanntes Ziel | `roam` erlaubt jede Ankunft | Spielerhoheit; Gebiet großzügig (3.3) |
 | V4 | Lokale Schritte ohne Mindestzeit; erzählte Wegminuten werden nicht mehr als „unbegründet“ abgelehnt | Annäherung: Wegminuten abgelehnt | N1, weniger Ablehnungen |
-| V5 | Händlersuche in der Siedlung darf in jedes erreichbare, nicht geschlossene Gebäude führen, in dem X ihn drinnen zeigt; keine Passungsablehnung | Handelsweg verlangt passenden, offenen Betrieb (`tradeWalkEnd`) | N2, weniger Ablehnungen |
+| V5 | Aktive Händlersuche führt auch ohne eigens formuliertes Hinausgehen direkt in einen erreichbaren, nicht geschlossenen **Betrieb** der Siedlung, in dem X ihn drinnen zeigt; kein bestimmter Warenzweig nötig | Suche allein endet mit `FINDS … nothing is entered` (`commands.js:1295–1303`); nur Ausgang + Suche (`tradeWalk`) darf in einen **passenden** Betrieb | N2, weniger Spielerzüge |
 | V6 | Kürzung auf eine gemeldete Außenankunft oder einen bestehenden Schwellenknoten des Wegs, wenn danach eine unzulässige Innenankunft folgt | nur am Dungeontor (`world.js:1777–1783`) | weniger Totalablehnungen |
 | V7 | Ein misslungener `attempt` erfüllt kein `needs` | zählt als geschehen (B15) | Integrität; vermeidet widersprüchliche Narratoraufträge |
 | V8 | Neue Narratorzeilen je Beziehung | formabhängige, teils widersprüchliche Zeilen | Wirkung [ANNAHME]; natürliche Probe nach Freigabe |
@@ -200,7 +209,7 @@ Gestrichen gegenüber Fassung `61bc9286`: die Verschärfung „Halt in Siedlunge
 | Liste | Inhalt | Bedeutung für Leser |
 |---|---|---|
 | `auth.gos` | **Ortswechsel-Schritte:** Ziel ist eine Orts-ID, ein neu benanntes Ziel außerhalb des aktuellen Gebiets, ein Dungeonabschnitt, der Austritt in die Umgebung (`exit`) oder die Weiterreise (`continue`) | **unverändert** wie heute: Reise, Etappe, `afterTravel`, Zeitstandards, Halle, Übergabe (6.1) |
-| `auth.local` | **Lokale Schritte:** Ziel ist ein Standpunkt, ein Anker oder ein Suchzweck **im aktuellen Gebiet** (`approach`, `search`, `reach`/`enter` zu einem Anker) | ersetzt `auth.approach` und die Ortswirkung von `auth.roam`; löst kein `afterTravel`, keine Etappe, keinen Reisehalt und keine Mindestzeit aus |
+| `auth.local` | **Lokale Schritte:** Ziel ist ein Standpunkt, ein Anker oder ein Suchzweck **im aktuellen Gebiet** (`approach`, `search`, `reach`/`enter` zu einem Anker, Fokus oder neu benannten Ziel im Gebiet) | ersetzt `auth.approach` und die Ortswirkung von `auth.roam`; löst kein `afterTravel`, keine Etappe, keinen Reisehalt und keine Mindestzeit aus |
 
 Beide Listen sind disjunkt. Es gibt keine doppelte Information. Die Einordnung ist deterministisch: Ein Schritt ist lokal, wenn sein Ziel im aktuellen Gebiet (3.3) liegt und keine Orts-ID außerhalb davon ist.
 
@@ -235,30 +244,42 @@ Die bisherigen Ortswechsel-Felder (`to`, `name`, `newName`, `hall`, `mode`, `ent
 
 ### 3.2 Beziehungen und erlaubte Enden
 
-**Allgemeine Außenort-Regel (gilt für alle lokalen Beziehungen)**
+**Außenort-Regel für lokale Schritte (R3, R4)**
 
-Meldet X für einen lokalen Schritt die Ankunft an einem **neuen Außenort** (3.5) im Gebiet (3.3), mit Erzählbeleg (`arrive.evidence` in der Antwort, `narratedEvent`), wird dieser Ort gebucht. Dabei gilt:
+Meldet X für einen lokalen Schritt die Ankunft an einem **neuen Außenort** (3.5) im Gebiet (3.3), mit Erzählbeleg (`arrive.evidence` in der Antwort, `narratedEvent`), gilt je Beziehung:
 
-| Lage | Ergebnis |
+| Beziehung | Wann der neue Außenort gebucht wird |
 |---|---|
-| Der Schritt hat einen Anker (Planner-`mark`, X-`realizes` oder genau ein offener Anker im Gebiet) | Bindung an diesen Anker (3.4); keine Dublette |
-| X nennt einen **anderen** offenen Anker als den vom Planner gewählten | Ablehnung (anderes Ziel als gewählt) |
-| Es gibt keinen Anker | **offene Entdeckung**: neuer, nicht gebundener Ort als Kind des Gebiets (GPT-ORT-03) |
-| Mehrere Ankünfte desselben Schritts | in Erzählfolge jeweils mit derselben Regel; die letzte ist das Ende |
+| `search`, `reach`/`enter` mit gewähltem Ziel (Fokus, Anker oder neu benanntes Ziel) | **gebundener Anker:** Planner-`mark`; X-`realizes` eines offenen Ankers des Gebiets; oder genau ein offener Anker im Gebiet. **Ohne Anker:** offene Entdeckung, neuer ungebundener Ort als Kind des Gebiets (GPT-ORT-03). |
+| `approach` (Standpunkt, ausdrückliche Grenze) | **nur** am Außenort eines gebundenen Ankers: Planner-`mark` oder genau ein offener Anker im Gebiet. Sonst bleibt es beim Standpunkt; ein anderer neu erzählter Ort wird nicht zur PC-Position (R3), und seine Folgen gelten nach 5.3. |
+
+**Für alle Beziehungen:**
+- Nennt X einen **anderen** offenen Anker als den vom Planner gewählten, wird die Ankunft abgelehnt (anderes Ziel als gewählt).
+- **Ein Endort je Schritt (R4):**
+  - Je Schritt entsteht höchstens **ein ungebundener** neuer Ort: der Endort, also die letzte so gemeldete Ankunft des Schritts.
+  - Weitere Ankünfte desselben Schritts werden nur an bestehenden Orten (auf dem Weg, `allowedArrival`) oder an gebundenen Ankern gebucht.
+  - Weitere ungebundene neue Orte desselben Schritts werden nicht angelegt; ihre Folgen gelten nach 5.3.
 
 | `relation` | Spielerhandlung | Liste | Erlaubte Enden (zusätzlich: am Ursprung bleiben) | Nie |
 |---|---|---|---|---|
-| `approach` | **ausdrückliche Grenze oder Standpunkt:** zum Tresen, näher an den Hügel, „bis zur Tür“, „ich bleibe draußen“ | `local` | Standpunkt am Ursprung; Außenort nach der Außenort-Regel | Innenraum oder Gebäude-Inneres, auch eines identifizierten Ziels; anderes Gebiet; Dungeonabschnitt |
+| `approach` | **ausdrückliche Grenze oder Standpunkt:** zum Tresen, näher an den Hügel, „bis zur Tür“, „ich bleibe draußen“ | `local` | Standpunkt am Ursprung; Außenort eines gebundenen Ankers (Außenort-Regel) | Innenraum oder Gebäude-Inneres, auch eines identifizierten Ziels; ungebundener neuer Ort; anderes Gebiet; Dungeonabschnitt |
 | `reach` | **ein Ziel aufsuchen** (Standard für „ich gehe zu …“) | `gos` bei Orts-ID/fernem Ziel, sonst `local` | **Orts-ID/fernes Ziel:** wie heute `allowedArrival` (`movement.js:282–322`), Dungeonregel wie heute (Kanon §1); `otherShop` bleibt. **Anker oder Fokus im Gebiet:** Außenort nach der Außenort-Regel; bei **identifiziertem** Ziel (Anker, Orts-ID) zusätzlich der Innenraum direkt hinter dessen Schwelle, wenn der Zugang offen ist (`wayRefused`) | Innenraum eines nicht identifizierten Fokus (Hinterzimmer statt Tresen); Ersatzziel |
 | `enter` | **Zugang überschreiten** | wie `reach` | wie `reach` mit identifiziertem Ziel: Innenseite; die Außenseite gilt als Halt davor | wie `reach` |
-| `exit` | **hinaus** aus Gebäude, Raum oder Abschnitt | `gos` | Umgebung: Elternkette bis zur Siedlung, offenes Gelände; mit verknüpfter Händlersuche (`search`) zusätzlich **ein erreichbares Gebäude** der Siedlung, in dem X ihn drinnen zeigt (N2) | andere Siedlung |
-| `search` | **aktive lokale Suche/Spur:** Spur folgen, Habitat erkunden, aktiv einen Händler suchen | `local` | Standpunkt im Gebiet; ein Außenort nach der Außenort-Regel; in einer Siedlung zusätzlich **ein erreichbares Gebäude**, in dem X ihn drinnen zeigt (N2) | anderes Gebiet, Dungeonteil, ferner bekannter Ort |
+| `exit` | **hinaus** aus Gebäude, Raum oder Abschnitt; auch die aktive Händlersuche aus einem Gebäude heraus (R1) | `gos` | Umgebung: Elternkette bis zur Siedlung, offenes Gelände; mit verknüpfter Händlersuche (`search`) zusätzlich **ein erreichbarer Betrieb** der Siedlung, in dem X ihn drinnen zeigt (N2, R1) | andere Siedlung; Privatgebäude als Handelsziel |
+| `search` | **aktive lokale Suche/Spur:** Spur folgen, Habitat erkunden, im Freien aktiv einen Händler suchen | `local` | Standpunkt im Gebiet; ein Außenort nach der Außenort-Regel; bei Händlersuche in einer Siedlung zusätzlich **ein erreichbarer Betrieb**, in dem X ihn drinnen zeigt (N2, R1) | anderes Gebiet, Dungeonteil, ferner bekannter Ort; Privatgebäude als Handelsziel |
 | `continue` | Weiterreise auf gespeicherter Reise/Absicht | `gos` | wie heute | – |
 
-**Erreichbares Gebäude (N2).** Gebucht wird, solange keine echte Sperre besteht:
-- Es gilt keine **echte Sperre**: geschlossener Betrieb laut bestehender Öffnungslogik (`placeTrade`, Öffnungszeit) oder ein aktives Hindernis am Zugang (`wayRefused`).
-- Eine fehlende Passung zum Suchzweck ist **keine** Sperre.
-- Bei einer Sperre gilt die Kürzung auf den bestehenden Außenknoten (3.5), heute `tradeWalkEnd` → „out“.
+**Erreichbarer Betrieb (N2, R1).** Ein Innenende einer Händlersuche wird gebucht, wenn zwei Bedingungen gelten:
+- **Betrieb:** Der Ort ist ein erkennbarer Betrieb. Maßgeblich ist die bestehende Funktion `placeTrade` (`settlement.js:124`): Beruf der dort verorteten Person oder Ortsname nach den Gewerben der Inhaltskonfiguration. Ausgewertet wird über die ganze Antwort, also einschließlich einer dort neu eingeführten Person mit Beruf, wie heute `tradeWalkEnd`. Ein **beliebiger** Betrieb genügt; ein bestimmter Warenzweig ist nicht nötig (N2).
+- **Erreichbar:** Es besteht keine **echte Sperre**, also kein geschlossener Betrieb laut bestehender Öffnungslogik und kein aktives Hindernis am Zugang (`wayRefused`).
+
+Ist eine der Bedingungen nicht erfüllt, gilt die Kürzung auf den bestehenden Außenknoten (3.5/2: die Siedlung bzw. das offene Gelände, in das er hinausging), heute `tradeWalkEnd` → „out“. Ein Privatgebäude wird so nicht zum Geschäftsbesuch.
+
+**Aktive Händlersuche als Schritt (R1).** Eine vom Handler als gewöhnliche Handelssuche erkannte Suche (`shopSearch`/`findTrades`, `commands.js:1295–1303`) erzeugt **vor** ihrem heutigen frühen Rücksprung genau einen Bewegungsschritt:
+- aus einem Gebäude: `exit` mit verknüpftem `search` (Liste `gos`, wie der heutige Handelsweg);
+- auf offenem Gelände der Siedlung: lokales `search`.
+
+Eine engere Grenze der Spielerwahl (`approach`, „nur auf die Straße“, ENT-401) bleibt maßgeblich. Suchzeit und PULSE fallen einmal an, wie heute. Ein misslungener oder abgebrochener Handler erzeugt keinen Schritt.
 
 **Keine Bewegung (N2/D3).** Kein Schritt entsteht bei:
 - einer Frage nach einem Händler oder Weg;
@@ -388,6 +409,7 @@ Keine neuen Pflichtfelder und keine neuen `expected`-Schlüssel. `complete` (`ex
 | `approach` | `LOCAL APPROACH — <focus/mark>: he may get there and stand at it; going in or through is not this step.` |
 | `reach`/`enter` lokal (Anker) | `GOES — to <mark text>: show where he actually gets – up to it, or in through its way if nothing stops him.` |
 | `search` | `SEARCHES — <his words> around <scope>: it may lead him to one place of it, or into a business that is open; no other area.` |
+| Händlersuche (`FINDS`) | heutiger `FINDS`-Text ohne „nothing is entered“: „he may stop and choose, or go into one that is open and fits; nothing is bought or sold yet“; dieselben Enden wie `search`/`exit` (R1) |
 | `exit` | heutiger Handelswegtext (`commands.js:2588`), ergänzt um „or into a business that is open“ |
 | `reach`/`continue` (Ortswechsel) | heutige `GOES`/`CONTINUES`-Zeilen |
 
@@ -411,6 +433,7 @@ Bestehende Zusätze bleiben: `THE WAY`, PULSE, Tor, Gebühr, Fallen, `KNOWN AT`,
 | `go.to <id>` | `gos`, `reach`; Dungeonwurzel: `enter`, wenn heute `entersThisDungeon` greift; `approach` (Ziel Tor) bei heutigem `way_in` |
 | `go.to {new:"on"}` im Dungeon | `gos`, `reach` (Abschnittsvorschau) |
 | `activity search/gather/errand` ohne GO | `local`, `search`, `scope` nach 3.3 |
+| `activity search` als gewöhnliche Handelssuche (`shopSearch`) ohne GO | aus einem Gebäude: `gos`, `exit` + `search`; im Freien: `local`, `search` (R1) |
 | Annäherung oder GO zur Siedlung + Händlersuche (heute `tradeWalk`) | `gos`, `exit` mit `search` |
 | `journey.continue`, Absicht, `approaching` | `gos`, `continue` |
 | HUD `go`, `gate`, `enter`, `continue`, Abschnitt | `reach`, `approach` (Tor), `enter`, `continue`, `reach`, ausdrücklich gesetzt |
@@ -435,14 +458,19 @@ Ein Adapter gewinnt keine Bedeutung zurück, die der Planner verloren hat. Aus `
 
 **[IST]** Ein `arrive` trägt nur die Delta-`seq`. Die Zuordnung zu Spielerschritten geschieht verteilt: `reportedEndpoints`, `goStepAt`, `startOf`/`startReached` (`world.js:1409–1420`), `expected[seq].at`. Spielerschritt-IDs und Delta-`seq` sind getrennte Nummernräume (`extract.js:150–162`).
 
-**[PLAN] Deterministische Zuordnung, in dieser Reihenfolge:**
+**[PLAN] Zuordnung nur aus positiven Belegen (R2), in dieser Reihenfolge:**
 1. `arrive.step` ist gegeben und benennt einen Bewegungsschritt → dieser.
-2. `expected[k].at` (Ortswechsel) bzw. `expected[k].at` (Annäherung) bezeichnet diesen Ort → Schritt k.
-3. Genau ein Schritt hat den Ort unter seinen erlaubten Enden → dieser.
-4. Mehrere passen → der früheste noch nicht abgeschlossene Schritt in Spielerreihenfolge. Die Zuordnung ist **monoton**: Eine spätere Ankunft gehört nie zu einem früheren Schritt als die vorige. Die Diagnose vermerkt die Mehrdeutigkeit.
-5. Keiner passt → Kürzung (3.5) oder Ablehnung.
+2. `expected[k].at` bezeichnet diesen Ort (Ortswechsel oder Annäherung) → Schritt k.
+3. Bekannter Zielbezug: Der Ort ist Ziel, Anker (`realizes`/`mark`) oder Abschnitt genau eines Schritts → dieser.
+4. Genau ein Schritt hat den Ort unter seinen erlaubten Enden → dieser.
+5. **Ausschluss statt Tie-Break:**
+   - Die Erzählfolge ist **monoton**: Eine spätere Ankunft gehört nie zu einem früheren Schritt als die vorige.
+   - Ein Schritt, dessen Vorbedingung (`needs`, gebuchter Vorhalt) nicht erfüllt ist, scheidet aus.
+   - Bleibt danach genau einer übrig → dieser.
+6. **Weiter mehrdeutig:** Erlauben **alle** verbleibenden Schritte diesen Ort, wird die **Ankunft** gebucht (Position, Begleiter, Zeit des lokalen Wegs). **Kein** Schritt erhält eine Gutschrift: keine `expected`-Quittung, kein Konditional (Zahlung, Übergabe, Abgabe am Ziel), keine Zielerreichung, kein `reachedGoals`. Die Diagnose vermerkt die Mehrdeutigkeit. Erlaubt nicht jeder verbleibende Schritt den Ort → keine Ankunft, letzter gesicherter Aufenthalt; unabhängige Folgen bleiben (5.3).
+7. Keiner passt → Kürzung (3.5) oder Ablehnung.
 
-Bei einer Antwort mit nur einem Bewegungsschritt greift sofort Regel 3. X braucht dann kein `step`, und der Vertrag bleibt so einfach wie heute.
+Bei einer Antwort mit nur einem Bewegungsschritt greift sofort Regel 4. X braucht dann kein `step`, und der Vertrag bleibt so einfach wie heute. Es gibt keine zusätzlichen Modellaufrufe.
 
 ### 4.3 Entscheidung je `arrive` (`resolveArrival`)
 
@@ -559,7 +587,7 @@ Nur bei mehreren Aufenthalten braucht eine Folge ein eigenes `scene`: Ursprung v
 | `creature.new`, `person.new`, `feature`, Angriff des unerreichten Ortes | werden **nie** implizit zum Ursprung übertragen |
 | Standpunkt | nur aus `expected.approach.standpoint`, und nur wenn er den gesicherten Beobachterstandort beschreibt (bestehende Standpunktprüfung, `world.js:2965–2990`) |
 
-Die Rückfallregel der Fassung `61bc9286` („Folgen zum Ursprung“) ist gestrichen. Dass dadurch keine neuen Verluste entstehen, sichert die Außenort-Regel (3.2): Ein gemeldeter neuer Außenort im Gebiet wird gebucht, statt abgelehnt zu werden. Folgen gehen damit nur noch bei echten Grenzen verloren.
+Die Rückfallregel der Fassung `61bc9286` („Folgen zum Ursprung“) ist gestrichen. Dass dadurch keine neuen Verluste entstehen, sichert die Außenort-Regel (3.2): Ein gemeldeter neuer Außenort im Gebiet wird bei Suche, gewähltem Ziel oder gebundenem Anker gebucht, statt abgelehnt zu werden. Nur eine bloße Annäherung an einen Standpunkt erzeugt keinen fremden neuen Ort (R3); das entspricht dem heutigen Verhalten. Folgen gehen damit nur bei echten Grenzen oder fremden Ersatzorten verloren.
 
 **Primärdiagnose:** eine sichtbare Zeile `NOT ARRIVED`/`STOPPED AT` je gescheitertem Schritt. Abhängige Ablehnungen werden nur gezählt.
 
@@ -627,6 +655,7 @@ Die Rückfallregel der Fassung `61bc9286` („Folgen zum Ursprung“) ist gestri
 | `context.js:1691–1693` | Narrator-WHERE bei Annäherung/Fortsetzung | `local`; `continuation` bis E4b | E1 |
 | `turn.js:34–36` | Serialisierung | +`local`; `approach`/`tradeWalk` entfallen in E4a | E1/E4a |
 | `commands.js:2569–2591`, `world.js:551–597`, `1738–1757`, `2974`, `3294`, `travel_continuation.js:94–105` | Handelsweg | `exit` + `search` in `gos` | E2 |
+| `commands.js:1290–1303` (Aktivitätshandler, `findTrades`, `FINDS`) | gewöhnliche Handelssuche | erzeugt vor dem Rücksprung den Schritt aus 3.2 (R1); `FINDS`-Text angepasst (3.7) | E2 |
 | `travel_continuation.js:80–160`, `runtime.js:1182–1183` | Fortsetzung | erzeugt Schritt statt Buchung; Entfernung E4b | E1/E4b |
 | `runtime.js:1194`, `context.js:1380` | Suchquittung, Erkundungsflag | unverändert (lesen `roam` ohne Ortswirkung) | – |
 
@@ -765,7 +794,7 @@ Jede Etappe endet mit Commit und Push auf dem Entwicklungsbranch, gezielten Test
 | `travel_continuation.js` | `reportedContinuation` liefert einen Schritt statt einer Buchung; Handelszweig unverändert bis E2 |
 
 - **Tests:**
-  - Gerüstfälle A1a, A1b (Vertrags-X), A2, A3, A5–A8, A12–A14, T1, T2, T3, T5, T6, T7.
+  - Gerüstfälle A1a, A1b (Vertrags-X), A2, A3, A5–A8, A12–A14, T1, T2, T3, T5, T6, T7, T12, T13.
   - Invariante 4.8.
   - Bestehend: `location264`, `user19_269`, `r277_local_go`, `user16_scene`, `campaign_current`, `continuity211_revisions`, `action_persistence`, `patch10b4c2_world_jobs`, `pulse_*`.
   - `npm run test:core`, `npm run test:replay` mit Einzelabnahmen.
@@ -785,7 +814,7 @@ Jede Etappe endet mit Commit und Push auf dem Entwicklungsbranch, gezielten Test
 
 | Modul | Änderung |
 |---|---|
-| `commands.js` | Go-Handler über `moveStep`; `way_in`/`gateFirst` → `approach` mit Tor; `tradeWalk` → `exit` + `search`; `moveLine` für alle |
+| `commands.js` | Go-Handler über `moveStep`; `way_in`/`gateFirst` → `approach` mit Tor; `tradeWalk` → `exit` + `search`; gewöhnliche Handelssuche erzeugt den Schritt aus 3.2 (R1), `FINDS`-Zeile angepasst; `moveLine` für alle |
 | `movement.js` | I3 Tor-ID, Alias nur Rückfall; `otherShop`-Regel in `allowedArrival` |
 | `world.js` | `tradeWalkEnd`/`metInside` stillgelegt; Kürzung 3.5/2 für `exit`; Seitenfunktion bei Gebäuden; Leser aus 6.1 B (E2-Zeilen) |
 | `action_input.js` / `travel_options.js` | `relation` ausdrücklich |
@@ -793,7 +822,7 @@ Jede Etappe endet mit Commit und Push auf dem Entwicklungsbranch, gezielten Test
 | `camp.js` | Lagerankunft über lokales `approach` |
 
 - **Tests:**
-  - Gerüstfälle A1c (mit Orts-ID des Bauinneren), A4 (alle Varianten einschließlich N2), A9, A10, A11, A15, T4, T8, T9.
+  - Gerüstfälle A1c (mit Orts-ID des Bauinneren), A4 (alle Varianten einschließlich N2), A9, A10, A11, A15, T4, T8, T9, T10, T11.
   - Bestehend: `r283_user24`, `r283_user23`, `user08_entry_board`, `fix181_pulse_road_stop`, `b278_travel`, `r280_travel`, `r281_dungeon_way`, `r277_gate_group`, `k279_party`, `r280_party`, `c6651_lodging`, `location190_*`, `pilot01_k1_dungeon_entry`.
   - `npm run test:core`, `npm run test:replay`; gezielt `smoke:st:isolated --mode` für HUD-Reise.
 - **Abschluss:**
@@ -863,7 +892,7 @@ Das hält bis zum Nachweis die Zahl der Blockaden niedrig (L9).
 |---|---|---|
 | R1 | X lässt `realizes`/`step` weg | Eindeutigkeits- und Zuordnungsregel; offene Entdeckung; kein Reparaturaufruf |
 | R2 | `auth.c` geht verloren | Invariante 4.8, Dauertest |
-| R3 | Offene Entdeckung bucht einen ungemeinten Außenort | eine Ankunft je Schritt im Gebiet; I1-Namensidentität; Swipe nach Arbeitsweise; Diagnosezähler |
+| R3 | Offene Entdeckung bucht einen ungemeinten Außenort | nur bei Suche oder gewähltem Ziel, nie bei bloßer Annäherung (R3); ein ungebundener Endort je Schritt (R4); I1-Namensidentität; Swipe nach Arbeitsweise; Diagnosezähler |
 | R4 | PULSE-/RNG-Abweichung | Adapter erhält heutige Exposition; RNG-Gleichheitstest |
 | R5 | Replay-Abweichungen (.282-Referenz) | Einzelabnahme mit Fingerabdruck |
 | R6 | Ankerbindung über Swipe/Revision doppelt | Bindung in `place.created`; A13, T5, T7 |
@@ -872,7 +901,8 @@ Das hält bis zum Nachweis die Zahl der Blockaden niedrig (L9).
 | R9 | Rückbau vor Planner-Abdeckung | E4b erst nach Gate |
 | R10 | Globales `scene` ohne Autorität verortet Fernbeobachtung falsch | wirkt nur bei Antworten mit Ankunft |
 | R11 | Verdeckte Leser | Verbraucherkarte 6.1; `auth.gos`-Semantik unverändert |
-| R12 | Händlersuche in ein unpassendes Gebäude | bewusst zugelassen (N2); echte Sperren bleiben; Swipe |
+| R12 | Händlersuche in einen Betrieb eines anderen Warenzweigs | bewusst zugelassen (N2); Privatgebäude und echte Sperren bleiben ausgeschlossen (R1); Swipe |
+| R13 | Mehrdeutige Mehrschrittantwort | Position nur, wenn alle Kandidaten sie erlauben; keine Schrittgutschrift ohne Beleg (R2) |
 
 ---
 
@@ -908,11 +938,11 @@ Das hält bis zum Nachweis die Zahl der Blockaden niedrig (L9).
 | **A2b** | Swipe-Wechsel M22 | Revision | je aktive Fassung ihr Zustand, Rückkehr exakt; Ankerbindung nur in der gewählten Fassung | keine Dublette, kein Restort |
 | **A3a** | User25 M17/M18 erste Fassung | `activity search` → lokales `search`; X Original | Bau (offene Entdeckung) gebucht; 3 Wölfe am Bau, `aware`; `hostile` abgelehnt; kein Kampf | ohne Bewegungsschritt: keine Wölfe, kein Ort |
 | **A3b** | User25 M18 gewählt | Original | Habitat mit einem Wolf; Kampf wie Original | – |
-| **A4** | User24 M55–M62 (`user-20261202-204327-283`) | M55 Bad; M59 Zahlung; M61 Ausgang + Suche; N2-Varianten | M55 Bad gebucht; M59 keine Ankunft im Privatraum; M61 Physiker-Laden drinnen mit Händler, Zeit wie heute; Außenvariante: Straße; **aktive Suche ohne Ausgang** führt in einen erreichbaren Laden (N2); unpassender, offener Laden wird gebucht (N2) | geschlossener Laden → draußen; Frage nach Laden/Weg → kein Schritt; ausdrückliches Bleiben → kein Schritt |
+| **A4** | User24 M55–M62 (`user-20261202-204327-283`) | M55 Bad; M59 Zahlung; M61 Ausgang + Suche; N2-Varianten | M55 Bad gebucht; M59 keine Ankunft im Privatraum; M61 Physiker-Laden drinnen mit Händler, Zeit wie heute; Außenvariante: Straße; **aktive Suche ohne formulierten Ausgang aus dem Bad** führt in einen erreichbaren Betrieb (N2, R1); offener Betrieb eines anderen Warenzweigs wird gebucht (N2) | geschlossener Laden → draußen; erzähltes Privathaus → draußen (R1); Frage nach Laden/Weg → kein Schritt; ausdrückliches Bleiben → kein Schritt |
 | **A5** | User22/User23 M7 Tresen | `{scene:"the counter"}` | Standpunkt, keine Orts-ID; Registrierung läuft | erzähltes Hinterzimmer → abgelehnt (nicht identifiziertes Inneres), seine Personen nicht beim PC |
 | **A6** | User16 M35/M37 | Original / Vertrag `approach` | Original: Stollenmund im Dungeon abgelehnt (Topologie); Vertrag: Standpunkt außen, Goblins sichtbar, kein Eintritt | kein Dungeoneintritt über Zugehörigkeit |
 | **A7** | User19 M19–M22 | Original | Bau als Umweg; Weg nach Mossback abgelehnt; kein Mossback-Eintritt | Vertragsvariante „Treppe im Bau“ → Innenraum als Kind des Baus, nie Dungeonabschnitt |
-| **A8** | User21 M55 | `{scene:"the mound …"}` | Standpunkt oder Hügel als Außenort (je X-Meldung); Ghul in der Szene | Fokus in fremdem Ort → `CANNOT GO` |
+| **A8** | User21 M55 | `{scene:"the mound …"}` (Adapter: `approach`, kein Anker) | Standpunkt, kein neuer Ort; Ghul in der Szene (`r277_local_go`) | Fokus in fremdem Ort → `CANNOT GO`; ein von X neu gemeldeter Hügelort wird ohne gebundenen Anker nicht zur PC-Position (R3) |
 | **A9** | User17 M15–M22 (`location264`) | Originalkette | M18/M20 Dungeonwurzel, kein Kapellenort; M22 `l1_s1` | Vertrags-X „anders beschriebene Kapelle“ + `at` = Wurzel → keine Dublette; fremder Schrein mit `arrived:false` → echter Halt |
 | **A10** | User23 M13–M27 | HUD | M16 exakt `realm.duskreach.the_plots_…`; `quest.ready` abgewiesen; M19 Abgabe verweigert; M22 REACH an `loc.ashbridge.verge`; M27 abgeschlossen | keine Umhängung, kein REACH über Abstammung |
 | **A11** | Reisen und Zugang (bestehende Tests) | – | PULSE-Halt/Unterwegsereignis; Mitreise/Alleingehen; D3; Tor geschlossen/Gebühr/voll: Reise bis zum Tor; D9 | – |
@@ -935,6 +965,10 @@ Das hält bis zum Nachweis die Zahl der Blockaden niedrig (L9).
 | **T7** Parser und Persistenz | `realizes`, `step`, `expected.approach.at`, zwei Aufenthalte, Swipe → gleicher Fold | kein Zusatzfeld → kein Repair; falsche ID → ignoriert bzw. keine unberechtigte Buchung | E1 |
 | **T8** Gebäudeschwelle | außen vor dem Laden, dann Eintritt; Verkäufer erst innen präsent | nur bis zur Tür / geschlossen → kein Innenraum, keine Händlerinteraktion | E2 |
 | **T9** Hindernis und Eintritt | `attempt` erfolgreich, abhängiger Eintritt in derselben Nachricht | `attempt` misslingt → kein Eintritt, keine Doppelzeit, keine Folgen innen | E2 |
+| **T10** Händlersuche aus einem Gebäude (R1) | aus dem Gasthaus `activity search` „I look for a merchant“ ohne GO: Betrieb im selben Ort erreicht und betreten, Händler dort anwesend, Such- und Wegzeit einmal | „Where can I find a merchant?“ → kein Schritt; erzählter neuer Privatwohnraum → kein Geschäftsbesuch, PC draußen | E2 |
+| **T11** Mehrdeutige Mehrschrittzuordnung (R2) | eindeutige Quittung bzw. `arrive.step` → richtiger Schritt mit Konditionalen | zwei lokale Ziele A/B im selben Habitat, A nicht ausgeführt, X meldet nur B ohne `step`: keine Quittung oder Folgeberechtigung für A; Ankunft nur, wenn beide Schritte B erlauben, dann ohne Schrittgutschrift | E2 |
+| **T12** Annäherung ohne Anker (R3) | `approach` mit einzigem offenem Anker erreicht dessen Außenort (A1a); `search` entdeckt erstmals einen ungenannten Bau | `approach` zum Tresen/Stadttor, X meldet einen anderen neu erfundenen offenen Markt → keine PC-Position dort, Folgen nicht beim PC | E1 |
+| **T13** Ein Endort je Schritt (R4) | Suche mit bekanntem Wegpunkt und einem neuen Endort → beide gebucht | dieselbe Suche meldet drei neue ungebundene Orte → nur der letzte als Endort, die übrigen nicht angelegt | E1 |
 
 ### 10.4 Messgrößen und Erfolgsmaßstab
 
@@ -943,8 +977,8 @@ Das hält bis zum Nachweis die Zahl der Blockaden niedrig (L9).
 | Größe | Ziel |
 |---|---|
 | zusätzliche Provideraufrufe je Bewegungszug | Originalfixtures unverändert |
-| zusätzliche Spielerzüge bis zum gewählten Endpunkt | A1a, A3a, A4 (alle Varianten): **0** |
-| Ablehnungen gewählter, zulässiger Wege | Originalfixtures: **0** in A1–A4, A8, T3, T6 |
+| zusätzliche Spielerzüge bis zum gewählten Endpunkt | A1a, A3a, A4 (alle Varianten), T10: **0** |
+| Ablehnungen gewählter, zulässiger Wege | Originalfixtures: **0** in A1–A4, A8, T3, T6, T10 |
 | abhängige Ablehnungen | nur Folgen am tatsächlich unerreichten Ort |
 | `rng.n` je Adapterform | gleich wie .284, außer dokumentierte Soll-Abweichung |
 
@@ -985,6 +1019,7 @@ Nicht Gegenstand dieses Plans: strukturelle Verknüpfung von Gildenorten (`ancho
 
 - **[ANNAHME]** Das Modell nutzt `realizes`, `step`, `mark` und `relation` unter freier Sprache verlässlich. Abgesichert durch optionale Felder und Rückfallregeln; messbar erst in der Gate-Probe.
 - **[ANNAHME]** Der Promptzuwachs durch `MARKS` und die Beziehungsregel wird durch die entfallenden Zeilen ausgeglichen; Messung in E3.
-- **[ANNAHME]** Offene Entdeckung erzeugt selten ungemeinte Orte; Diagnosezähler ab E1.
+- **[ANNAHME]** Offene Entdeckung (nur Suche und gewähltes Ziel) erzeugt selten ungemeinte Orte; Diagnosezähler ab E1.
+- **[ANNAHME]** `placeTrade` erkennt neu erzählte Betriebe über Name oder Beruf ausreichend oft; sonst bleibt der PC draußen (kein Fehlbesuch). Diagnosezähler ab E2.
 - **[IST, nicht einzeln geprüft]** die vier Suchankünfte (B12), Prüfung in E0; User11 M19 auf .284.
 - Die vier Forschungsberichte und der GPT-Fachplanreview bleiben Fachquelle; bei Abweichung gilt diese korrigierte Fassung.

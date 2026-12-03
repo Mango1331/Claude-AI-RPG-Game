@@ -1,0 +1,44 @@
+[hz 11.2s] user23 open
+[hz 12.0s] user23 opened 794
+[hz 14.6s] user23 saves+components [232] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":39,"mode":"story","encounter":false,"fold_ms":1.7,"structuredClone_ms":3.3,"recordSignature_ms":6,"json_ms":2.5,"heap_mb":201,"rendered_mes":39}
+user23 turn 1 8011 ms ["plan@344","narrator@1255","extract@4333"]
+[hz 503.1s] user23 turn timeout {"len":42,"tail":[{"user":true,"sys":false,"mes":"*I sit down and rest for an hour.*","err":null},{"user":false,"mes":"Alaric sits down with his back to the wall and rests for an hour. Nothing disturbs him; the light shifts a little.","ext":"applied","err":null},{"user":true,"sys":false,"mes":"*I sit down and rest for an hour.*","err":null}],"stop":"none","status":"Speichern offen: Stale origin or records before write","disabled":false,"toasts":[]} ["plan","narrator"]
+[hz 503.1s] user23 error turn timeout
+user23 open 794 saves 232 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":39,"mode":"story","encounter":false,"fold_ms":1.7,"structuredClone_ms":3.3,"recordSignature_ms":6,"json_ms":2.5,"heap_mb":201,"rendered_mes":39}
+[hz 503.1s] m1000 open
+[hz 505.1s] m1000 opened 2020
+[hz 516.3s] m1000 saves+components [3152] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":1001,"mode":"story","encounter":false,"fold_ms":30.7,"structuredClone_ms":161.5,"recordSignature_ms":167.3,"json_ms":96.4,"heap_mb":900,"rendered_mes":100}
+m1000 turn 1 20036 ms ["plan@3724","narrator@7280","extract@11158"]
+[hz 1016.8s] m1000 turn timeout {"len":1004,"tail":[{"user":true,"sys":false,"mes":"*I sit down and rest for an hour.*","err":null},{"user":false,"mes":"Alaric sits down with his back to the wall and rests for an hour. Nothing disturbs him; the light shifts a little.","ext":"applied","err":null},{"user":true,"sys":false,"mes":"*I sit down and rest for an hour.*","err":null}],"stop":"none","status":"Speichern offen: Stale origin or records before write","disabled":false,"toasts":[]} ["plan","narrator"]
+[hz 1016.8s] m1000 error turn timeout
+m1000 open 2020 saves 3152 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":1001,"mode":"story","encounter":false,"fold_ms":30.7,"structuredClone_ms":161.5,"recordSignature_ms":167.3,"json_ms":96.4,"heap_mb":900,"rendered_mes":100}
+[hz 1016.8s] m1000_f121t open
+[hz 1018.1s] m1000_f121t opened 1342
+[hz 1023.3s] m1000_f121t saves+components [1132] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":1001,"mode":"story","encounter":false,"fold_ms":28.8,"structuredClone_ms":42.8,"recordSignature_ms":69.9,"json_ms":29.4,"heap_mb":234,"rendered_mes":100}
+[hz 1503.5s] m1000_f121t turn timeout {"len":1002,"tail":[{"user":true,"sys":false,"mes":"*I keep walking and watch the undergrowth.*","err":null},{"user":false,"sys":false,"mes":"At the edge of the trees a lone giant rat lifted its head and watched him.\n\nGlassmere shows itself at last as a scatter of lamplight low between the folds of th","ext":"applied","err":null},{"user":true,"sys":false,"mes":"*I sit down and rest for an hour.*","err":null}],"stop":"none","status":"Speichern offen: Stale origin or records before write","disabled":false,"toasts":[]} ["plan","narrator"]
+[hz 1503.5s] m1000_f121t error turn timeout
+m1000_f121t open 1342 saves 1132 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":1001,"mode":"story","encounter":false,"fold_ms":28.8,"structuredClone_ms":42.8,"recordSignature_ms":69.9,"json_ms":29.4,"heap_mb":234,"rendered_mes":100}
+[hz 1503.5s] m2500 open
+[hz 1506.6s] m2500 opened 3093
+[hz 1532.9s] m2500 saves+components [8078] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":2500,"mode":"story","encounter":false,"fold_ms":95.5,"structuredClone_ms":455.4,"recordSignature_ms":578.3,"json_ms":270.6,"heap_mb":1397,"rendered_mes":100}
+[hz 2013.1s] m2500 turn timeout {"len":2501,"tail":[{"user":true,"sys":false,"mes":"*I walk back to the Guild hall.*","err":null},{"user":false,"sys":false,"mes":"The Guild hall was as busy as ever when Alaric came back in.\n\nThe lance goes across the spoil-heap and down into the trench, and the watching thing takes it in ","ext":"applied","err":null},{"user":true,"sys":false,"mes":"*I sit down and rest for an hour.*","err":null}],"stop":"none","status":"Speichern offen: Stale origin or records before write","disabled":false,"toasts":[]} ["plan","narrator"]
+[hz 2013.1s] m2500 error turn timeout
+m2500 open 3093 saves 8078 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":2500,"mode":"story","encounter":false,"fold_ms":95.5,"structuredClone_ms":455.4,"recordSignature_ms":578.3,"json_ms":270.6,"heap_mb":1397,"rendered_mes":100}
+[hz 2013.1s] m2500_f121t open
+[hz 2015.0s] m2500_f121t opened 1900
+[hz 2024.1s] m2500_f121t saves+components [2411] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":2500,"mode":"story","encounter":false,"fold_ms":75.1,"structuredClone_ms":118.7,"recordSignature_ms":162.9,"json_ms":66.9,"heap_mb":566,"rendered_mes":100}
+[hz 2504.3s] m2500_f121t turn timeout {"len":2501,"tail":[{"user":true,"sys":false,"mes":"*I walk back to the Guild hall.*","err":null},{"user":false,"sys":false,"mes":"The Guild hall was as busy as ever when Alaric came back in.\n\nThe lance goes across the spoil-heap and down into the trench, and the watching thing takes it in ","ext":"applied","err":null},{"user":true,"sys":false,"mes":"*I sit down and rest for an hour.*","err":null}],"stop":"none","status":"Speichern offen: Stale origin or records before write","disabled":false,"toasts":[]} ["plan","narrator"]
+[hz 2504.3s] m2500_f121t error turn timeout
+m2500_f121t open 1900 saves 2411 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":2500,"mode":"story","encounter":false,"fold_ms":75.1,"structuredClone_ms":118.7,"recordSignature_ms":162.9,"json_ms":66.9,"heap_mb":566,"rendered_mes":100}
+[hz 2504.3s] m5000 open
+[hz 2509.8s] m5000 opened 5549
+[hz 2562.0s] m5000 saves+components [16673] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":5001,"mode":"story","encounter":false,"fold_ms":215.8,"structuredClone_ms":1062.8,"recordSignature_ms":1109.1,"json_ms":506.2,"heap_mb":2744,"rendered_mes":100}
+[hz 3042.3s] m5000 turn timeout {"len":5002,"tail":[{"user":true,"sys":false,"mes":"*I ask Zelda Merrow about the bridge toll.*","err":null},{"user":false,"sys":false,"mes":"Zelda Merrow talked about the bridge toll for a while, gesturing as the words came.\n\nThe trail bends around the largest barrow in the field, a long mound crowne","ext":"applied","err":null},{"user":true,"sys":false,"mes":"*I sit down and rest for an hour.*","err":null}],"stop":"none","status":"Speichern offen: Stale origin or records before write","disabled":false,"toasts":[]} ["plan","narrator"]
+[hz 3042.3s] m5000 error turn timeout
+m5000 open 5549 saves 16673 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":5001,"mode":"story","encounter":false,"fold_ms":215.8,"structuredClone_ms":1062.8,"recordSignature_ms":1109.1,"json_ms":506.2,"heap_mb":2744,"rendered_mes":100}
+[hz 3042.3s] m5000_f121t open
+[hz 3045.4s] m5000_f121t opened 3135
+[hz 3062.2s] m5000_f121t saves+components [4711] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":5001,"mode":"story","encounter":false,"fold_ms":189.3,"structuredClone_ms":244.9,"recordSignature_ms":350.1,"json_ms":208.3,"heap_mb":693,"rendered_mes":100}
+[hz 3543.2s] m5000_f121t turn timeout {"len":5002,"tail":[{"user":true,"sys":false,"mes":"*I ask Zelda Merrow about the bridge toll.*","err":null},{"user":false,"sys":false,"mes":"Zelda Merrow talked about the bridge toll for a while, gesturing as the words came.\n\nThe trail bends around the largest barrow in the field, a long mound crowne","ext":"applied","err":null},{"user":true,"sys":false,"mes":"*I sit down and rest for an hour.*","err":null}],"stop":"none","status":"Speichern offen: Stale origin or records before write","disabled":false,"toasts":[]} ["plan","narrator"]
+[hz 3543.2s] m5000_f121t error turn timeout
+m5000_f121t open 3135 saves 4711 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":5001,"mode":"story","encounter":false,"fold_ms":189.3,"structuredClone_ms":244.9,"recordSignature_ms":350.1,"json_ms":208.3,"heap_mb":693,"rendered_mes":100}

@@ -29,18 +29,29 @@ Gehört zu [AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md](../AVERETH_283_PERFORM
 
 `<scratchpad>` in Rohdaten steht für das temporäre Arbeitsverzeichnis der Sitzung.
 
-## Nachtrag: anbieterunabhängige Hebel (Bericht §16, in Arbeit)
+## Nachtrag: anbieterunabhängige Hebel (Bericht §16)
 
-Isolierter Forschungsprototyp, **kein Produktcode**. Er wird nur auf eine Kopie der in der Sandbox installierten Erweiterung angewandt. Nach jeder Messung wird das Original zurückgesetzt.
+Isolierter Forschungsprototyp, **kein Produktcode**. Er wird nur auf eine Kopie der in der Sandbox installierten Erweiterung angewandt. Nach jeder Messung setzen die Skripte das Original zurück (`trap`), `backup_probe.sh` zusätzlich die ST-Konfiguration.
 
 | Werkzeug | Zweck |
 |---|---|
-| `paket_patch.py` | patcht eine Kopie der Erweiterung um K1 (Extractor parallel zu #3, Anwendung erst nach bestätigter #3), K2 (ein Klon, keine Signatur vor dem Prior-GET, Textvergleich mit kanonischem Rückfall) und A2c (#2 parallel zum Narrator, Antwort erst nach bestätigter #2) |
-| `paket_prototyp.diff` | der daraus entstehende Unterschied zur installierten Erweiterung auf `606540fb` |
+| `paket_patch.py` | patcht eine Kopie der Erweiterung: K1 (Extractor parallel zu #3, Anwendung erst nach bestätigter #3), K2 (ein Klon, keine Signatur vor dem Prior-GET, Textvergleich mit kanonischem Rückfall), A2c (#2 parallel zum Narrator, Antwort erst nach bestätigter #2). Gemessen ist `K1,K2`; `K1,K2,A2c` nur in Matrix 1 |
+| `paket12_prototyp.diff` | Unterschied K1+K2 zur installierten Erweiterung auf `606540fb` (Matrix 2) |
+| `paket_prototyp.diff` | Unterschied K1+K2+A2c (Matrix 1, nicht tragfähig, Bericht §16.4) |
 | `k2_annahmemenge.mjs` | Gegenproben: gleiche Rücklesefälle gegen Original- und Prototypmodul; Annahme und Ablehnung müssen übereinstimmen |
-| `matrix.sh` | Messmatrix Variante (heute / Prototyp) × Route (langsam / schnell, simulierte Modellzeit) × Chat (Länge, Speicherform) mit `st_hostzeit.mjs` |
+| `matrix.sh` | Matrix 1: heute / K1+K2+A2c × Route × Chat; abgebrochen, belegt das Hängen von A2c |
+| `matrix2.sh` | Matrix 2: heute / K1+K2 × Route (langsam / schnell, simulierte Modellzeit) × Chat; Umgebungsvariablen `CHATS`, `ROUTES`, `VARIANTS`, `TAG` |
+| `matrix_tabelle.py` | Tabelle aus Matrix 2: mittlere Zugzeit, Host auf dem Pfad (Zugzeit − simulierte Modellzeit), Einzelspeicherung |
+| `backup_probe.sh` | Matrix-2-Messung mit abgeschalteten ST-Chat-Backups (`backups.chat.enabled: false`), schnelle Route, m1000 und m5000 `f121t` |
 
-Rohdaten: `rohdaten/prototyp/`.
+**Rohdaten** (`rohdaten/prototyp/`). In den Dateinamen steht `orig` für heute und `paket12` für K1+K2:
+
+- `k2_annahmemenge.json`: 9 von 9 Fällen gleich.
+- `m2_<variante>_<route>.json/.log`, `m2_run.log`, `m2b_run.log`: Matrix 2. `m2b` ist der nach einem Containerneustart nachgeholte Teil (heute, schnell). Für heute, langsam, m5000 `f121t` gibt es nur einen Zug.
+- `m2_tabelle.json`: Ausgabe von `matrix_tabelle.py`.
+- `smoke12_paket12_schnell.*`: Vorprobe K1+K2 an User23.
+- `matrix_<variante>_<route>.*`, `matrix_run.log`: Matrix 1. Jeder Zug mit Dirty-Speicherung hängt mit „Stale origin or records before write“.
+- `bk_<variante>_schnell.*`, `bk_run.log`: Backup-Messung.
 
 ## Synthetische Zustände
 

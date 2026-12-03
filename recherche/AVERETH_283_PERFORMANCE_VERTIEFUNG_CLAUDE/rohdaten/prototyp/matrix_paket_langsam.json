@@ -1,0 +1,889 @@
+{
+ "tool": "st_hostzeit.mjs",
+ "engine": "<scratchpad>/product/avereth-engine",
+ "st": "/tmp/avereth-st-sandbox/SillyTavern",
+ "started": "2026-12-02T21:49:58.376Z",
+ "turns_per_chat": 2,
+ "saves_per_chat": 1,
+ "rows": [
+  {
+   "label": "user23",
+   "file": "user23.jsonl",
+   "bytes": 524115,
+   "open_ms": 999,
+   "saves": [
+    {
+     "ms": 269,
+     "net": [
+      {
+       "api": "get",
+       "start": 124,
+       "ms": 25,
+       "wait_ms": 23,
+       "body": 40871
+      },
+      {
+       "api": "save",
+       "start": 170,
+       "ms": 17,
+       "wait_ms": 16,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 188,
+       "ms": 14,
+       "wait_ms": 12,
+       "body": 40871
+      }
+     ]
+    }
+   ],
+   "components": {
+    "plain_roundtrip_equal": true,
+    "canonical_roundtrip_equal": true,
+    "messages": 39,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 2.2,
+    "structuredClone_ms": 5.2,
+    "recordSignature_ms": 6.4,
+    "json_ms": 3.3,
+    "heap_mb": 169,
+    "rendered_mes": 39
+   },
+   "turns": [
+    {
+     "wall_ms": 18883,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 343,
+       "in_chars": 58264
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 2584,
+       "in_chars": 59343
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 8640,
+       "in_chars": 65334
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 18876,
+       "validation_ms": 10091,
+       "save_readback_ms": 172,
+       "total_ms": 10263,
+       "status": "applied"
+      }
+     ],
+     "chat_requests": [
+      {
+       "api": "get",
+       "after_click_ms": 203
+      },
+      {
+       "api": "save",
+       "after_click_ms": 267,
+       "bytes": 521625,
+       "content": "5fbad2161ebd",
+       "meta": "7fb74714"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 274
+      },
+      {
+       "api": "get",
+       "after_click_ms": 2440
+      },
+      {
+       "api": "save",
+       "after_click_ms": 2562,
+       "bytes": 524962,
+       "content": "d356f0d41dd4",
+       "meta": "7fb74714"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 2571
+      },
+      {
+       "api": "get",
+       "after_click_ms": 8644
+      },
+      {
+       "api": "save",
+       "after_click_ms": 8707,
+       "bytes": 531515,
+       "content": "5bc3139ef642",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 8715
+      },
+      {
+       "api": "get",
+       "after_click_ms": 8861
+      },
+      {
+       "api": "save",
+       "after_click_ms": 8943,
+       "bytes": 538039,
+       "content": "9c8361937a6a",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 8954
+      },
+      {
+       "api": "get",
+       "after_click_ms": 18758
+      },
+      {
+       "api": "save",
+       "after_click_ms": 18828,
+       "bytes": 539599,
+       "content": "53a06d05ca2d",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 18844
+      }
+     ],
+     "saves": 5,
+     "gets": 10,
+     "distinct_save_contents": 5,
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 41
+    }
+   ],
+   "error": "turn timeout",
+   "diag": {
+    "len": 42,
+    "tail": [
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I sit down and rest for an hour.*",
+      "err": null
+     },
+     {
+      "user": false,
+      "mes": "Alaric sits down with his back to the wall and rests for an hour. Nothing disturbs him; the light shifts a little.",
+      "ext": "applied",
+      "err": null
+     },
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I sit down and rest for an hour.*",
+      "err": null
+     }
+    ],
+    "stop": "none",
+    "status": "Speichern offen: Stale origin or records before write",
+    "disabled": false,
+    "toasts": []
+   }
+  },
+  {
+   "label": "m1000",
+   "file": "m1000.jsonl",
+   "bytes": 20842066,
+   "open_ms": 1890,
+   "saves": [
+    {
+     "ms": 3269,
+     "net": [
+      {
+       "api": "get",
+       "start": 622,
+       "ms": 515,
+       "wait_ms": 394,
+       "body": 409705
+      },
+      {
+       "api": "save",
+       "start": 1870,
+       "ms": 468,
+       "wait_ms": 429,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 2342,
+       "ms": 531,
+       "wait_ms": 397,
+       "body": 410114
+      }
+     ]
+    }
+   ],
+   "components": {
+    "plain_roundtrip_equal": true,
+    "canonical_roundtrip_equal": true,
+    "messages": 1001,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 31.8,
+    "structuredClone_ms": 170.8,
+    "recordSignature_ms": 261.8,
+    "json_ms": 114,
+    "heap_mb": 859,
+    "rendered_mes": 100
+   },
+   "turns": [],
+   "error": "turn timeout",
+   "diag": {
+    "len": 1002,
+    "tail": [
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I keep walking and watch the undergrowth.*",
+      "err": null
+     },
+     {
+      "user": false,
+      "sys": false,
+      "mes": "At the edge of the trees a lone giant rat lifted its head and watched him.\n\nGlassmere shows itself at last as a scatter of lamplight low between the folds of th",
+      "ext": "applied",
+      "err": null
+     },
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I sit down and rest for an hour.*",
+      "err": null
+     }
+    ],
+    "stop": "none",
+    "status": "Speichern offen: Stale origin or records before write",
+    "disabled": false,
+    "toasts": []
+   }
+  },
+  {
+   "label": "m1000_f121t",
+   "file": "m1000_f121t.jsonl",
+   "bytes": 5615425,
+   "open_ms": 1249,
+   "saves": [
+    {
+     "ms": 1013,
+     "net": [
+      {
+       "api": "get",
+       "start": 242,
+       "ms": 170,
+       "wait_ms": 146,
+       "body": 241608
+      },
+      {
+       "api": "save",
+       "start": 612,
+       "ms": 133,
+       "wait_ms": 123,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 745,
+       "ms": 122,
+       "wait_ms": 95,
+       "body": 242238
+      }
+     ]
+    }
+   ],
+   "components": {
+    "plain_roundtrip_equal": true,
+    "canonical_roundtrip_equal": true,
+    "messages": 1001,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 27.3,
+    "structuredClone_ms": 40.7,
+    "recordSignature_ms": 64.1,
+    "json_ms": 30.5,
+    "heap_mb": 238,
+    "rendered_mes": 100
+   },
+   "turns": [
+    {
+     "wall_ms": 21674,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 1246,
+       "in_chars": 61267
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 4286,
+       "in_chars": 63270
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 10618,
+       "in_chars": 70245
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 21664,
+       "validation_ms": 10295,
+       "save_readback_ms": 916,
+       "total_ms": 11210,
+       "status": "applied"
+      }
+     ],
+     "chat_requests": [
+      {
+       "api": "get",
+       "after_click_ms": 356
+      },
+      {
+       "api": "save",
+       "after_click_ms": 1030,
+       "bytes": 5186241,
+       "content": "157b9c08795b",
+       "meta": "2032b095"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 1097
+      },
+      {
+       "api": "get",
+       "after_click_ms": 3607
+      },
+      {
+       "api": "save",
+       "after_click_ms": 4220,
+       "bytes": 5190443,
+       "content": "b9e18664f4cb",
+       "meta": "2032b095"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 4287
+      },
+      {
+       "api": "get",
+       "after_click_ms": 10620
+      },
+      {
+       "api": "save",
+       "after_click_ms": 11216,
+       "bytes": 5198635,
+       "content": "8ba5357eecb5",
+       "meta": "3f51dec5"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 11326
+      },
+      {
+       "api": "get",
+       "after_click_ms": 11670
+      },
+      {
+       "api": "save",
+       "after_click_ms": 12337,
+       "bytes": 5206769,
+       "content": "fc578e2a3860",
+       "meta": "3f51dec5"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 12443
+      },
+      {
+       "api": "get",
+       "after_click_ms": 20901
+      },
+      {
+       "api": "save",
+       "after_click_ms": 21504,
+       "bytes": 5208801,
+       "content": "7ebcc77a2906",
+       "meta": "3f51dec5"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 21614
+      }
+     ],
+     "saves": 5,
+     "gets": 10,
+     "distinct_save_contents": 5,
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 1003
+    }
+   ],
+   "error": "turn timeout",
+   "diag": {
+    "len": 1004,
+    "tail": [
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I sit down and rest for an hour.*",
+      "err": null
+     },
+     {
+      "user": false,
+      "mes": "Alaric sits down with his back to the wall and rests for an hour. Nothing disturbs him; the light shifts a little.",
+      "ext": "applied",
+      "err": null
+     },
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I sit down and rest for an hour.*",
+      "err": null
+     }
+    ],
+    "stop": "none",
+    "status": "Speichern offen: Stale origin or records before write",
+    "disabled": false,
+    "toasts": []
+   }
+  },
+  {
+   "label": "m2500",
+   "file": "m2500.jsonl",
+   "bytes": 52550819,
+   "open_ms": 3132,
+   "saves": [
+    {
+     "ms": 8335,
+     "net": [
+      {
+       "api": "get",
+       "start": 1523,
+       "ms": 1280,
+       "wait_ms": 975,
+       "body": 999361
+      },
+      {
+       "api": "save",
+       "start": 4629,
+       "ms": 1365,
+       "wait_ms": 1275,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 5995,
+       "ms": 1344,
+       "wait_ms": 999,
+       "body": 1000251
+      }
+     ]
+    }
+   ],
+   "components": {
+    "plain_roundtrip_equal": true,
+    "canonical_roundtrip_equal": true,
+    "messages": 2500,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 91.6,
+    "structuredClone_ms": 429.9,
+    "recordSignature_ms": 598.1,
+    "json_ms": 264.3,
+    "heap_mb": 1493,
+    "rendered_mes": 100
+   },
+   "turns": [
+    {
+     "wall_ms": 47162,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 8237,
+       "in_chars": 59444
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 16776,
+       "in_chars": 61716
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 24269,
+       "in_chars": 67728
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 47162,
+       "validation_ms": 15491,
+       "save_readback_ms": 7412,
+       "total_ms": 22903,
+       "status": "applied"
+      }
+     ],
+     "chat_requests": [
+      {
+       "api": "get",
+       "after_click_ms": 1555
+      },
+      {
+       "api": "save",
+       "after_click_ms": 7317,
+       "bytes": 51935100,
+       "content": "134975fde73c",
+       "meta": "2daee0e4"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 8235
+      },
+      {
+       "api": "get",
+       "after_click_ms": 11598
+      },
+      {
+       "api": "save",
+       "after_click_ms": 17455,
+       "bytes": 51938921,
+       "content": "5af1b92bc968",
+       "meta": "2daee0e4"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 18266
+      },
+      {
+       "api": "get",
+       "after_click_ms": 24272
+      },
+      {
+       "api": "save",
+       "after_click_ms": 30413,
+       "bytes": 51945968,
+       "content": "ae5546c9b67b",
+       "meta": "99a96c27"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 31371
+      },
+      {
+       "api": "get",
+       "after_click_ms": 32514
+      },
+      {
+       "api": "save",
+       "after_click_ms": 38548,
+       "bytes": 51952956,
+       "content": "a42da980df93",
+       "meta": "99a96c27"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 39498
+      },
+      {
+       "api": "get",
+       "after_click_ms": 40333
+      },
+      {
+       "api": "save",
+       "after_click_ms": 46249,
+       "bytes": 51955084,
+       "content": "2fc1dec3c5bc",
+       "meta": "99a96c27"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 47160
+      }
+     ],
+     "saves": 5,
+     "gets": 10,
+     "distinct_save_contents": 5,
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 2502
+    }
+   ],
+   "error": "turn timeout",
+   "diag": {
+    "len": 2503,
+    "tail": [
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I sit down and rest for an hour.*",
+      "err": null
+     },
+     {
+      "user": false,
+      "mes": "Alaric sits down with his back to the wall and rests for an hour. Nothing disturbs him; the light shifts a little.",
+      "ext": "applied",
+      "err": null
+     },
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I sit down and rest for an hour.*",
+      "err": null
+     }
+    ],
+    "stop": "none",
+    "status": "Speichern offen: Stale origin or records before write",
+    "disabled": false,
+    "toasts": []
+   }
+  },
+  {
+   "label": "m2500_f121t",
+   "file": "m2500_f121t.jsonl",
+   "bytes": 13946319,
+   "open_ms": 1951,
+   "saves": [
+    {
+     "ms": 2443,
+     "net": [
+      {
+       "api": "get",
+       "start": 456,
+       "ms": 404,
+       "wait_ms": 334,
+       "body": 507835
+      },
+      {
+       "api": "save",
+       "start": 1339,
+       "ms": 401,
+       "wait_ms": 377,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 1741,
+       "ms": 422,
+       "wait_ms": 322,
+       "body": 508999
+      }
+     ]
+    }
+   ],
+   "components": {
+    "plain_roundtrip_equal": true,
+    "canonical_roundtrip_equal": true,
+    "messages": 2500,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 108.2,
+    "structuredClone_ms": 121.2,
+    "recordSignature_ms": 138.4,
+    "json_ms": 58,
+    "heap_mb": 564,
+    "rendered_mes": 100
+   },
+   "turns": [],
+   "error": "turn timeout",
+   "diag": {
+    "len": 2501,
+    "tail": [
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I walk back to the Guild hall.*",
+      "err": null
+     },
+     {
+      "user": false,
+      "sys": false,
+      "mes": "The Guild hall was as busy as ever when Alaric came back in.\n\nThe lance goes across the spoil-heap and down into the trench, and the watching thing takes it in ",
+      "ext": "applied",
+      "err": null
+     },
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I sit down and rest for an hour.*",
+      "err": null
+     }
+    ],
+    "stop": "none",
+    "status": "Speichern offen: Stale origin or records before write",
+    "disabled": false,
+    "toasts": []
+   }
+  },
+  {
+   "label": "m5000",
+   "file": "m5000.jsonl",
+   "bytes": 105443889,
+   "open_ms": 5579,
+   "saves": [
+    {
+     "ms": 17084,
+     "net": [
+      {
+       "api": "get",
+       "start": 2829,
+       "ms": 2547,
+       "wait_ms": 1984,
+       "body": 1988904
+      },
+      {
+       "api": "save",
+       "start": 9419,
+       "ms": 2713,
+       "wait_ms": 2499,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 12156,
+       "ms": 2838,
+       "wait_ms": 2181,
+       "body": 1989931
+      }
+     ]
+    }
+   ],
+   "components": {
+    "plain_roundtrip_equal": true,
+    "canonical_roundtrip_equal": true,
+    "messages": 5001,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 230.5,
+    "structuredClone_ms": 1128.7,
+    "recordSignature_ms": 980.3,
+    "json_ms": 561.7,
+    "heap_mb": 2744,
+    "rendered_mes": 100
+   },
+   "turns": [],
+   "error": "turn timeout",
+   "diag": {
+    "len": 5002,
+    "tail": [
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I ask Zelda Merrow about the bridge toll.*",
+      "err": null
+     },
+     {
+      "user": false,
+      "sys": false,
+      "mes": "Zelda Merrow talked about the bridge toll for a while, gesturing as the words came.\n\nThe trail bends around the largest barrow in the field, a long mound crowne",
+      "ext": "applied",
+      "err": null
+     },
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I sit down and rest for an hour.*",
+      "err": null
+     }
+    ],
+    "stop": "none",
+    "status": "Speichern offen: Stale origin or records before write",
+    "disabled": false,
+    "toasts": []
+   }
+  },
+  {
+   "label": "m5000_f121t",
+   "file": "m5000_f121t.jsonl",
+   "bytes": 27878157,
+   "open_ms": 2932,
+   "saves": [
+    {
+     "ms": 4598,
+     "net": [
+      {
+       "api": "get",
+       "start": 932,
+       "ms": 729,
+       "wait_ms": 577,
+       "body": 955002
+      },
+      {
+       "api": "save",
+       "start": 2676,
+       "ms": 670,
+       "wait_ms": 621,
+       "body": 311
+      },
+      {
+       "api": "get",
+       "start": 3352,
+       "ms": 695,
+       "wait_ms": 517,
+       "body": 956260
+      }
+     ]
+    }
+   ],
+   "components": {
+    "plain_roundtrip_equal": true,
+    "canonical_roundtrip_equal": true,
+    "messages": 5001,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 172,
+    "structuredClone_ms": 233.4,
+    "recordSignature_ms": 295.4,
+    "json_ms": 158.1,
+    "heap_mb": 454,
+    "rendered_mes": 100
+   },
+   "turns": [],
+   "error": "turn timeout",
+   "diag": {
+    "len": 5002,
+    "tail": [
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I ask Zelda Merrow about the bridge toll.*",
+      "err": null
+     },
+     {
+      "user": false,
+      "sys": false,
+      "mes": "Zelda Merrow talked about the bridge toll for a while, gesturing as the words came.\n\nThe trail bends around the largest barrow in the field, a long mound crowne",
+      "ext": "applied",
+      "err": null
+     },
+     {
+      "user": true,
+      "sys": false,
+      "mes": "*I sit down and rest for an hour.*",
+      "err": null
+     }
+    ],
+    "stop": "none",
+    "status": "Speichern offen: Stale origin or records before write",
+    "disabled": false,
+    "toasts": []
+   }
+  }
+ ],
+ "finished": "2026-12-02T22:49:55.981Z"
+}

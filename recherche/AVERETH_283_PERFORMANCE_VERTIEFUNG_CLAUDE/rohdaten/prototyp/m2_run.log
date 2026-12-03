@@ -1,0 +1,34 @@
+=== paket12 langsam 23:51:21
+exit 0 00:02:40
+user23 turn 1 18891 ms ["plan@349","narrator@2649","extract@8687"]
+user23 turn 2 18877 ms ["plan@348","narrator@2628","extract@8687"]
+m1000 turn 1 28519 ms ["plan@3526","narrator@8847","extract@15348"]
+m1000 turn 2 28184 ms ["plan@3282","narrator@8426","extract@14904"]
+m1000_f121t turn 1 21573 ms ["plan@1169","narrator@4261","extract@10560"]
+m1000_f121t turn 2 21631 ms ["plan@1252","narrator@4232","extract@10570"]
+m2500 turn 1 49653 ms ["plan@9172","narrator@19810","extract@27407"]
+m2500 turn 2 48614 ms ["plan@8450","narrator@18928","extract@26375"]
+m2500_f121t turn 1 26550 ms ["plan@2689","narrator@7305","extract@14053"]
+m2500_f121t turn 2 26786 ms ["plan@2743","narrator@7557","extract@14293"]
+m5000 turn 1 80589 ms ["plan@17052","narrator@35696","extract@44699"]
+m5000 turn 2 83035 ms ["plan@17510","narrator@37343","extract@46683"]
+m5000_f121t turn 1 36494 ms ["plan@6104","narrator@14021","extract@21523"]
+m5000_f121t turn 2 35349 ms ["plan@5109","narrator@12812","extract@20279"]
+=== paket12 schnell 00:02:40
+exit 0 00:11:33
+user23 turn 1 7985 ms ["plan@348","narrator@1283","extract@4343"]
+user23 turn 2 7902 ms ["plan@341","narrator@1193","extract@4241"]
+m1000 turn 1 19690 ms ["plan@3468","narrator@7241","extract@10963"]
+m1000 turn 2 19820 ms ["plan@3481","narrator@7297","extract@10770"]
+m1000_f121t turn 1 10707 ms ["plan@1187","narrator@2855","extract@6196"]
+m1000_f121t turn 2 10582 ms ["plan@1191","narrator@2883","extract@6163"]
+m2500 turn 1 37677 ms ["plan@7953","narrator@16196","extract@21294"]
+m2500 turn 2 37008 ms ["plan@7982","narrator@16129","extract@20278"]
+m2500_f121t turn 1 15896 ms ["plan@2535","narrator@5570","extract@9284"]
+m2500_f121t turn 2 15441 ms ["plan@2448","narrator@5426","extract@9089"]
+m5000 turn 1 74160 ms ["plan@16333","narrator@33423","extract@40860"]
+m5000 turn 2 73309 ms ["plan@16167","narrator@32827","extract@38129"]
+m5000_f121t turn 1 28510 ms ["plan@5394","narrator@11137","extract@15598"]
+m5000_f121t turn 2 27782 ms ["plan@5270","narrator@10794","extract@15745"]
+=== orig langsam 00:11:33
+restored original extension

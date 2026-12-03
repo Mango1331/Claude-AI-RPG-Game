@@ -1,0 +1,279 @@
+{
+ "tool": "st_hostzeit.mjs",
+ "engine": "<scratchpad>/product/avereth-engine",
+ "st": "/tmp/avereth-st-sandbox/SillyTavern",
+ "started": "2026-12-02T23:50:52.076Z",
+ "turns_per_chat": 2,
+ "saves_per_chat": 1,
+ "rows": [
+  {
+   "label": "user23",
+   "file": "user23.jsonl",
+   "bytes": 524115,
+   "open_ms": 548,
+   "saves": [
+    {
+     "ms": 268,
+     "net": [
+      {
+       "api": "get",
+       "start": 135,
+       "ms": 24,
+       "wait_ms": 18,
+       "body": 40871
+      },
+      {
+       "api": "get",
+       "start": 224,
+       "ms": 23,
+       "wait_ms": 21,
+       "body": 40871
+      }
+     ]
+    }
+   ],
+   "components": {
+    "plain_roundtrip_equal": true,
+    "canonical_roundtrip_equal": true,
+    "messages": 39,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 1.8,
+    "structuredClone_ms": 3.8,
+    "recordSignature_ms": 5.3,
+    "json_ms": 2.7,
+    "heap_mb": 91,
+    "rendered_mes": 39
+   },
+   "turns": [
+    {
+     "wall_ms": 7920,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 307,
+       "in_chars": 58264
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 1182,
+       "in_chars": 59343
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 4248,
+       "in_chars": 65334
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 7914,
+       "validation_ms": 3562,
+       "save_readback_ms": 131,
+       "total_ms": 3693,
+       "status": "applied"
+      }
+     ],
+     "chat_requests": [
+      {
+       "api": "get",
+       "after_click_ms": 185
+      },
+      {
+       "api": "save",
+       "after_click_ms": 245,
+       "bytes": 521625,
+       "content": "d201f1ef72d6",
+       "meta": "7fb74714"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 254
+      },
+      {
+       "api": "get",
+       "after_click_ms": 973
+      },
+      {
+       "api": "save",
+       "after_click_ms": 1039,
+       "bytes": 524958,
+       "content": "c57d64de47ab",
+       "meta": "7fb74714"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 1054
+      },
+      {
+       "api": "get",
+       "after_click_ms": 4242
+      },
+      {
+       "api": "save",
+       "after_click_ms": 4298,
+       "bytes": 531511,
+       "content": "af63c0f1d5a1",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 4305
+      },
+      {
+       "api": "get",
+       "after_click_ms": 4476
+      },
+      {
+       "api": "save",
+       "after_click_ms": 4543,
+       "bytes": 538035,
+       "content": "61fd21fd0b29",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 4550
+      },
+      {
+       "api": "get",
+       "after_click_ms": 7804
+      },
+      {
+       "api": "save",
+       "after_click_ms": 7878,
+       "bytes": 539589,
+       "content": "332dfb6fed2f",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 7905
+      }
+     ],
+     "saves": 5,
+     "gets": 10,
+     "distinct_save_contents": 5,
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 41
+    },
+    {
+     "wall_ms": 7894,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 344,
+       "in_chars": 57769
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 1197,
+       "in_chars": 57901
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 4239,
+       "in_chars": 65200
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 7875,
+       "validation_ms": 3533,
+       "save_readback_ms": 120,
+       "total_ms": 3653,
+       "status": "applied"
+      }
+     ],
+     "chat_requests": [
+      {
+       "api": "get",
+       "after_click_ms": 201
+      },
+      {
+       "api": "save",
+       "after_click_ms": 265,
+       "bytes": 539814,
+       "content": "477e2769e8a2",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 274
+      },
+      {
+       "api": "get",
+       "after_click_ms": 977
+      },
+      {
+       "api": "save",
+       "after_click_ms": 1048,
+       "bytes": 542745,
+       "content": "c71972e2ae77",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 1066
+      },
+      {
+       "api": "get",
+       "after_click_ms": 4242
+      },
+      {
+       "api": "save",
+       "after_click_ms": 4307,
+       "bytes": 549327,
+       "content": "f6a2e07905aa",
+       "meta": "443831a9"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 4316
+      },
+      {
+       "api": "get",
+       "after_click_ms": 4464
+      },
+      {
+       "api": "save",
+       "after_click_ms": 4527,
+       "bytes": 555880,
+       "content": "1978bb1880b9",
+       "meta": "443831a9"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 4541
+      },
+      {
+       "api": "get",
+       "after_click_ms": 7776
+      },
+      {
+       "api": "save",
+       "after_click_ms": 7847,
+       "bytes": 557434,
+       "content": "5534ba091ab9",
+       "meta": "443831a9"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 7854
+      }
+     ],
+     "saves": 5,
+     "gets": 10,
+     "distinct_save_contents": 5,
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 43
+    }
+   ]
+  }
+ ],
+ "finished": "2026-12-02T23:51:16.136Z"
+}

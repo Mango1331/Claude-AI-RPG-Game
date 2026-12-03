@@ -1,0 +1,24 @@
+[hz 10.5s] user23 open
+[hz 11.4s] user23 opened 903
+[hz 14.0s] user23 saves+components [277] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":39,"mode":"story","encounter":false,"fold_ms":2.1,"structuredClone_ms":3.4,"recordSignature_ms":5.5,"json_ms":2.5,"heap_mb":190,"rendered_mes":39}
+user23 turn 1 19243 ms ["plan@369","narrator@2697","extract@8952"]
+user23 turn 2 19205 ms ["plan@400","narrator@2724","extract@8941"]
+user23 open 903 saves 277 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":39,"mode":"story","encounter":false,"fold_ms":2.1,"structuredClone_ms":3.4,"recordSignature_ms":5.5,"json_ms":2.5,"heap_mb":190,"rendered_mes":39}
+[hz 53.1s] m1000 open
+[hz 53.3s] m1000 error page.evaluate: Target page, context or browser has been closed
+m1000 open undefined saves  undefined
+[hz 53.3s] m1000_f121t open
+[hz 53.3s] m1000_f121t error page.evaluate: Target page, context or browser has been closed
+m1000_f121t open undefined saves  undefined
+[hz 53.3s] m2500 open
+[hz 53.3s] m2500 error page.evaluate: Target page, context or browser has been closed
+m2500 open undefined saves  undefined
+[hz 53.3s] m2500_f121t open
+[hz 53.3s] m2500_f121t error page.evaluate: Target page, context or browser has been closed
+m2500_f121t open undefined saves  undefined
+[hz 53.3s] m5000 open
+[hz 53.3s] m5000 error page.evaluate: Target page, context or browser has been closed
+m5000 open undefined saves  undefined
+[hz 53.3s] m5000_f121t open
+[hz 53.3s] m5000_f121t error page.evaluate: Target page, context or browser has been closed
+m5000_f121t open undefined saves  undefined

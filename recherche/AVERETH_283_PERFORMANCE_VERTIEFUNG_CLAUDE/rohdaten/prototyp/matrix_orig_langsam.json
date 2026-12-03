@@ -1,0 +1,321 @@
+{
+ "tool": "st_hostzeit.mjs",
+ "engine": "<scratchpad>/product/avereth-engine",
+ "st": "/tmp/avereth-st-sandbox/SillyTavern",
+ "started": "2026-12-02T23:49:03.542Z",
+ "turns_per_chat": 2,
+ "saves_per_chat": 1,
+ "rows": [
+  {
+   "label": "user23",
+   "file": "user23.jsonl",
+   "bytes": 524115,
+   "open_ms": 903,
+   "saves": [
+    {
+     "ms": 277,
+     "net": [
+      {
+       "api": "get",
+       "start": 141,
+       "ms": 27,
+       "wait_ms": 25,
+       "body": 40871
+      },
+      {
+       "api": "get",
+       "start": 209,
+       "ms": 19,
+       "wait_ms": 17,
+       "body": 40871
+      }
+     ]
+    }
+   ],
+   "components": {
+    "plain_roundtrip_equal": true,
+    "canonical_roundtrip_equal": true,
+    "messages": 39,
+    "mode": "story",
+    "encounter": false,
+    "fold_ms": 2.1,
+    "structuredClone_ms": 3.4,
+    "recordSignature_ms": 5.5,
+    "json_ms": 2.5,
+    "heap_mb": 190,
+    "rendered_mes": 39
+   },
+   "turns": [
+    {
+     "wall_ms": 19243,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 369,
+       "in_chars": 58264
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 2697,
+       "in_chars": 59343
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 8952,
+       "in_chars": 65334
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 19235,
+       "validation_ms": 10121,
+       "save_readback_ms": 242,
+       "total_ms": 10363,
+       "status": "applied"
+      }
+     ],
+     "chat_requests": [
+      {
+       "api": "get",
+       "after_click_ms": 229
+      },
+      {
+       "api": "save",
+       "after_click_ms": 292,
+       "bytes": 521625,
+       "content": "dd018b1d719f",
+       "meta": "7fb74714"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 299
+      },
+      {
+       "api": "get",
+       "after_click_ms": 2453
+      },
+      {
+       "api": "save",
+       "after_click_ms": 2529,
+       "bytes": 524962,
+       "content": "be5e4f80f9d6",
+       "meta": "7fb74714"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 2541
+      },
+      {
+       "api": "get",
+       "after_click_ms": 8743
+      },
+      {
+       "api": "save",
+       "after_click_ms": 8831,
+       "bytes": 531515,
+       "content": "b5dda644bc46",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 8844
+      },
+      {
+       "api": "get",
+       "after_click_ms": 9060
+      },
+      {
+       "api": "save",
+       "after_click_ms": 9122,
+       "bytes": 538039,
+       "content": "ae3a3e5e5e1c",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 9128
+      },
+      {
+       "api": "get",
+       "after_click_ms": 19042
+      },
+      {
+       "api": "save",
+       "after_click_ms": 19118,
+       "bytes": 539599,
+       "content": "542754bf781a",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 19141
+      }
+     ],
+     "saves": 5,
+     "gets": 10,
+     "distinct_save_contents": 5,
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 41
+    },
+    {
+     "wall_ms": 19205,
+     "calls": [
+      {
+       "purpose": "plan",
+       "after_click_ms": 400,
+       "in_chars": 57769
+      },
+      {
+       "purpose": "narrator",
+       "after_click_ms": 2724,
+       "in_chars": 57901
+      },
+      {
+       "purpose": "extract",
+       "after_click_ms": 8941,
+       "in_chars": 65200
+      }
+     ],
+     "world": [
+      {
+       "after_click_ms": 19197,
+       "validation_ms": 10079,
+       "save_readback_ms": 227,
+       "total_ms": 10306,
+       "status": "applied"
+      }
+     ],
+     "chat_requests": [
+      {
+       "api": "get",
+       "after_click_ms": 233
+      },
+      {
+       "api": "save",
+       "after_click_ms": 315,
+       "bytes": 539824,
+       "content": "7986819c158b",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 348
+      },
+      {
+       "api": "get",
+       "after_click_ms": 2483
+      },
+      {
+       "api": "save",
+       "after_click_ms": 2570,
+       "bytes": 542759,
+       "content": "bf8e28636bfd",
+       "meta": "04ec386d"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 2577
+      },
+      {
+       "api": "get",
+       "after_click_ms": 8781
+      },
+      {
+       "api": "save",
+       "after_click_ms": 8851,
+       "bytes": 549341,
+       "content": "3c803a8e4fc3",
+       "meta": "443831a9"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 8863
+      },
+      {
+       "api": "get",
+       "after_click_ms": 9069
+      },
+      {
+       "api": "save",
+       "after_click_ms": 9137,
+       "bytes": 555894,
+       "content": "df0e274266a9",
+       "meta": "443831a9"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 9153
+      },
+      {
+       "api": "get",
+       "after_click_ms": 19016
+      },
+      {
+       "api": "save",
+       "after_click_ms": 19119,
+       "bytes": 557454,
+       "content": "2aae75b6d589",
+       "meta": "443831a9"
+      },
+      {
+       "api": "get",
+       "after_click_ms": 19128
+      }
+     ],
+     "saves": 5,
+     "gets": 10,
+     "distinct_save_contents": 5,
+     "notice": null,
+     "route": "v4",
+     "extraction": "applied",
+     "messages": 43
+    }
+   ]
+  },
+  {
+   "label": "m1000",
+   "file": "m1000.jsonl",
+   "bytes": 20842066,
+   "error": "page.evaluate: Target page, context or browser has been closed",
+   "diag": null
+  },
+  {
+   "label": "m1000_f121t",
+   "file": "m1000_f121t.jsonl",
+   "bytes": 5615425,
+   "error": "page.evaluate: Target page, context or browser has been closed",
+   "diag": null
+  },
+  {
+   "label": "m2500",
+   "file": "m2500.jsonl",
+   "bytes": 52550819,
+   "error": "page.evaluate: Target page, context or browser has been closed",
+   "diag": null
+  },
+  {
+   "label": "m2500_f121t",
+   "file": "m2500_f121t.jsonl",
+   "bytes": 13946319,
+   "error": "page.evaluate: Target page, context or browser has been closed",
+   "diag": null
+  },
+  {
+   "label": "m5000",
+   "file": "m5000.jsonl",
+   "bytes": 105443889,
+   "error": "page.evaluate: Target page, context or browser has been closed",
+   "diag": null
+  },
+  {
+   "label": "m5000_f121t",
+   "file": "m5000_f121t.jsonl",
+   "bytes": 27878157,
+   "error": "page.evaluate: Target page, context or browser has been closed",
+   "diag": null
+  }
+ ],
+ "finished": "2026-12-02T23:49:53.451Z"
+}

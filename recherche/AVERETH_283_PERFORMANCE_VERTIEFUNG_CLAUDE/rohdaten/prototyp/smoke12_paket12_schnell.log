@@ -1,0 +1,6 @@
+[hz 6.5s] user23 open
+[hz 7.1s] user23 opened 548
+[hz 9.7s] user23 saves+components [268] {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":39,"mode":"story","encounter":false,"fold_ms":1.8,"structuredClone_ms":3.8,"recordSignature_ms":5.3,"json_ms":2.7,"heap_mb":91,"rendered_mes":39}
+user23 turn 1 7920 ms ["plan@307","narrator@1182","extract@4248"]
+user23 turn 2 7894 ms ["plan@344","narrator@1197","extract@4239"]
+user23 open 548 saves 268 {"plain_roundtrip_equal":true,"canonical_roundtrip_equal":true,"messages":39,"mode":"story","encounter":false,"fold_ms":1.8,"structuredClone_ms":3.8,"recordSignature_ms":5.3,"json_ms":2.7,"heap_mb":91,"rendered_mes":39}

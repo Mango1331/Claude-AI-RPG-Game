@@ -20,3 +20,12 @@ Die Kampagne und die Nachrichten belegen Engine `4.3.0-c.6.6.283`. Der exakte lo
 3. [Handels-Tab im Browser](analysis/handel_browser.py) mit Python, Playwright und demselben Produktordner ausführen. Optional bezeichnet `CHROMIUM_BIN` eine lokale Chromium-Installation. Das Skript rendert das Produktpanel auf einem lokalen Testhost, wählt das Originalangebot und vergleicht es mit einer synthetischen Kontrollzeile. [Ergebnis](analysis/handel_browser.json).
 
 Die Auswertung umfasst die vorliegende Nachrichtenfassung. Ein Loghinweis auf einen anderen gelöschten Chat zählt nicht als Spielzug. Es liegen keine weiteren Swipe-Varianten und keine Bildschirmaufnahme der konkreten Bedienfolge vor. Der unabhängige technische Gegenreview und die gemeinsame Patchentscheidung stehen aus.
+
+**[Claude-Gegenreview](CODEX_GEGENREVIEW.md) abgeschlossen (03.12.):**
+
+- **M61/M62:** Symptom bestätigt, Ursache präzisiert. Mit dem Fokus des Planners war der Ausgang überhaupt nicht buchbar, auch bei einer Erzählung, die vor dem Laden stehen bleibt. Ein GO zum Ort hätte dagegen den nicht gewählten Laden gebucht. Die Korrekturtexte widersprechen dem genehmigten Ausgang.
+- **Handels-Tab:** bestätigt und erweitert. Die passende Meldung ist unerreichbar, und gemeint sein können das Bad oder die Primer.
+- **Glimmerdeep:** Belegt weniger als sonst, mit erster NPC-Vorarbeit und kleinster Instanz. Beim ersten Besuch ist das selten, bei späteren Zyklen die Regel. F1 bleibt nach E-D3 unverändert.
+- **Performance:** reproduziert. Die zweite Brettanfrage (74 s) änderte am Ergebnis nichts.
+
+[Eigene Proben](gegenreview/README.md). Gemeinsame Patchentscheidung nach 01, Vorschlag in [§7](CODEX_GEGENREVIEW.md#7-für-die-gemeinsame-patchentscheidung).

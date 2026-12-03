@@ -1,0 +1,939 @@
+{
+ "engine": {
+  "dir": "<git archive 606540fb>/avereth-engine",
+  "version": "4.3.0-c.6.6.283"
+ },
+ "seeds": {
+  "n": 200,
+  "generator": "mulberry32(20261202), uint32"
+ },
+ "validation": "seed 777704589: establishEvents reproduces the M27 dungeon.established event exactly; syncEvents at minute 788 reproduces the M28 dungeon.party/slot/booked events exactly",
+ "profile": {
+  "spans_F": {
+   "minion": [
+    1,
+    5
+   ],
+   "guard": [
+    4,
+    8
+   ],
+   "boss": [
+    5,
+    9
+   ]
+  },
+  "slots": [
+   {
+    "id": "beetles",
+    "role": "minion",
+    "species": [
+     "crystal beetle",
+     "glass beetle"
+    ],
+    "anchor": "arthropod",
+    "count": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "slimes",
+    "role": "minion",
+    "species": [
+     "mineral slime",
+     "quartz ooze"
+    ],
+    "anchor": "slime",
+    "count": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "queen",
+    "role": "boss",
+    "name": "the Glimmer Queen",
+    "species": "crystal beetle queen",
+    "anchor": "arthropod"
+   }
+  ],
+  "reset_days": 3,
+  "capacity": 6,
+  "party_rules": {
+   "visit_pct": 35,
+   "enter_min": [
+    420,
+    840
+   ],
+   "stay_min": [
+    150,
+    330
+   ],
+   "floor_min": 70,
+   "size": [
+    2,
+    4
+   ]
+  }
+ },
+ "user24": {
+  "c1": {
+   "slots": [
+    {
+     "id": "beetles",
+     "role": "minion",
+     "species": "glass beetle",
+     "count": 2,
+     "levels": [
+      2,
+      3
+     ],
+     "base_xp": 300
+    },
+    {
+     "id": "slimes",
+     "role": "minion",
+     "species": "mineral slime",
+     "count": 2,
+     "levels": [
+      3,
+      2
+     ],
+     "base_xp": 300
+    },
+    {
+     "id": "queen",
+     "role": "boss",
+     "species": "crystal beetle queen",
+     "count": 1,
+     "levels": [
+      5
+     ],
+     "base_xp": 750
+    }
+   ],
+   "foes": 5,
+   "base_xp": 1350,
+   "pace": [
+    0,
+    1,
+    0
+   ]
+  },
+  "c2": {
+   "slots": [
+    {
+     "id": "beetles",
+     "role": "minion",
+     "species": "crystal beetle",
+     "count": 2,
+     "levels": [
+      1,
+      5
+     ],
+     "base_xp": 360
+    },
+    {
+     "id": "slimes",
+     "role": "minion",
+     "species": "quartz ooze",
+     "count": 1,
+     "levels": [
+      5
+     ],
+     "base_xp": 300
+    },
+    {
+     "id": "queen",
+     "role": "boss",
+     "species": "crystal beetle queen",
+     "count": 1,
+     "levels": [
+      8
+     ],
+     "base_xp": 1200
+    }
+   ],
+   "foes": 4,
+   "base_xp": 1860,
+   "pace": [
+    0,
+    0,
+    1
+   ]
+  },
+  "c3": {
+   "slots": [
+    {
+     "id": "beetles",
+     "role": "minion",
+     "species": "glass beetle",
+     "count": 3,
+     "levels": [
+      1,
+      2,
+      3
+     ],
+     "base_xp": 360
+    },
+    {
+     "id": "slimes",
+     "role": "minion",
+     "species": "mineral slime",
+     "count": 2,
+     "levels": [
+      4,
+      3
+     ],
+     "base_xp": 420
+    },
+    {
+     "id": "queen",
+     "role": "boss",
+     "species": "crystal beetle queen",
+     "count": 1,
+     "levels": [
+      9
+     ],
+     "base_xp": 1350
+    }
+   ],
+   "foes": 6,
+   "base_xp": 2130,
+   "pace": [
+    0,
+    1,
+    0
+   ]
+  },
+  "track_length": 4,
+  "parties": [
+   {
+    "id": "party.three_oaks_company",
+    "name": "the Three Oaks Company",
+    "size": 2,
+    "leader": "Ysolde Marr",
+    "affiliation": "a crew of independent delvers",
+    "reach": 1
+   },
+   {
+    "id": "party.grey_pennants",
+    "name": "the Grey Pennants",
+    "size": 3,
+    "leader": "Rook Tallow",
+    "affiliation": "a Guild-registered company",
+    "reach": 1
+   }
+  ],
+  "percentile_foes_c1": 56,
+  "percentile_base_xp_c1": 7.5
+ },
+ "instance_draws": {
+  "cycle_1": {
+   "foes_total": {
+    "4": 46,
+    "5": 66,
+    "6": 59,
+    "7": 29
+   },
+   "foes_mean": 5.36,
+   "beetle_count": {
+    "2": 77,
+    "3": 62,
+    "4": 61
+   },
+   "slime_count": {
+    "1": 113,
+    "2": 87
+   },
+   "beetle_species": {
+    "crystal beetle": 113,
+    "glass beetle": 87
+   },
+   "slime_species": {
+    "mineral slime": 87,
+    "quartz ooze": 113
+   },
+   "minion_levels": {
+    "1": 184,
+    "2": 155,
+    "3": 173,
+    "4": 186,
+    "5": 173
+   },
+   "queen_level": {
+    "5": 35,
+    "6": 42,
+    "7": 54,
+    "8": 32,
+    "9": 37
+   },
+   "queen_level_mean": 6.97,
+   "base_xp_mean": 1832.1,
+   "base_xp_min": 1110,
+   "base_xp_max": 2610,
+   "share_foes_le_5": 56,
+   "share_queen_5": 17.5
+  },
+  "cycle_2": {
+   "foes_total": {
+    "4": 26,
+    "5": 89,
+    "6": 48,
+    "7": 37
+   },
+   "foes_mean": 5.48,
+   "beetle_count": {
+    "2": 78,
+    "3": 61,
+    "4": 61
+   },
+   "slime_count": {
+    "1": 87,
+    "2": 113
+   },
+   "beetle_species": {
+    "crystal beetle": 87,
+    "glass beetle": 113
+   },
+   "slime_species": {
+    "mineral slime": 113,
+    "quartz ooze": 87
+   },
+   "minion_levels": {
+    "1": 174,
+    "2": 181,
+    "3": 175,
+    "4": 186,
+    "5": 180
+   },
+   "queen_level": {
+    "5": 39,
+    "6": 39,
+    "7": 51,
+    "8": 41,
+    "9": 30
+   },
+   "queen_level_mean": 6.92,
+   "base_xp_mean": 1849.5,
+   "base_xp_min": 1110,
+   "base_xp_max": 2610,
+   "share_foes_le_5": 57.5,
+   "share_queen_5": 19.5
+  },
+  "cycle_3": {
+   "foes_total": {
+    "4": 35,
+    "5": 75,
+    "6": 67,
+    "7": 23
+   },
+   "foes_mean": 5.39,
+   "beetle_count": {
+    "2": 66,
+    "3": 77,
+    "4": 57
+   },
+   "slime_count": {
+    "1": 113,
+    "2": 87
+   },
+   "beetle_species": {
+    "crystal beetle": 113,
+    "glass beetle": 87
+   },
+   "slime_species": {
+    "mineral slime": 87,
+    "quartz ooze": 113
+   },
+   "minion_levels": {
+    "1": 179,
+    "2": 176,
+    "3": 162,
+    "4": 178,
+    "5": 183
+   },
+   "queen_level": {
+    "5": 30,
+    "6": 41,
+    "7": 42,
+    "8": 42,
+    "9": 45
+   },
+   "queen_level_mean": 7.16,
+   "base_xp_mean": 1866.45,
+   "base_xp_min": 1140,
+   "base_xp_max": 2730,
+   "share_foes_le_5": 55,
+   "share_queen_5": 15
+  }
+ },
+ "c1_equals_c2_for_seeds": 0,
+ "coupled_binary_draws": {
+  "cycle_1": {
+   "crystal beetle + 1x quartz ooze": 113,
+   "glass beetle + 2x mineral slime": 87
+  },
+  "cycle_2": {
+   "crystal beetle + 1x quartz ooze": 87,
+   "glass beetle + 2x mineral slime": 113
+  },
+  "cycle_3": {
+   "crystal beetle + 1x quartz ooze": 113,
+   "glass beetle + 2x mineral slime": 87
+  }
+ },
+ "track_length": {
+  "4": 200
+ },
+ "pace_c1": {
+  "0,0,1": 113,
+  "0,1,0": 87
+ },
+ "company_pairs": {
+  "party.ashen_hands(2) + party.low_road_brothers(4)": 15,
+  "party.ashen_hands(3) + party.low_road_brothers(2)": 11,
+  "party.ashen_hands(4) + party.low_road_brothers(3)": 6,
+  "party.grey_pennants(2) + party.three_oaks_company(3)": 5,
+  "party.grey_pennants(3) + party.three_oaks_company(4)": 9,
+  "party.grey_pennants(4) + party.three_oaks_company(2)": 4,
+  "party.kettles_company(2) + party.wren_company(4)": 8,
+  "party.kettles_company(3) + party.wren_company(2)": 3,
+  "party.kettles_company(4) + party.wren_company(3)": 10,
+  "party.lantern_five(2) + party.millward_blades(3)": 10,
+  "party.lantern_five(3) + party.millward_blades(4)": 5,
+  "party.lantern_five(4) + party.millward_blades(2)": 6,
+  "party.low_road_brothers(2) + party.kettles_company(3)": 1,
+  "party.low_road_brothers(2) + party.kettles_company(4)": 9,
+  "party.low_road_brothers(3) + party.kettles_company(2)": 6,
+  "party.low_road_brothers(4) + party.kettles_company(3)": 9,
+  "party.millward_blades(2) + party.lantern_five(3)": 4,
+  "party.millward_blades(3) + party.lantern_five(4)": 7,
+  "party.millward_blades(4) + party.lantern_five(2)": 8,
+  "party.three_oaks_company(2) + party.grey_pennants(3)": 9,
+  "party.three_oaks_company(3) + party.grey_pennants(4)": 10,
+  "party.three_oaks_company(4) + party.grey_pennants(2)": 10,
+  "party.wren_company(2) + party.ashen_hands(4)": 6,
+  "party.wren_company(3) + party.ashen_hands(2)": 11,
+  "party.wren_company(4) + party.ashen_hands(3)": 18
+ },
+ "preclaim_before_first_entry": {
+  "E480_T120": {
+   "departure_minute": 480,
+   "arrival_at_gate": 600,
+   "clock": "08:00",
+   "slots_taken": {
+    "0": 184,
+    "1": 16
+   },
+   "share_at_least_one": 8,
+   "slots_taken_by_id": {
+    "beetles": 16
+   },
+   "foes_left_for_him": {
+    "2": 9,
+    "3": 7,
+    "4": 41,
+    "5": 61,
+    "6": 55,
+    "7": 27
+   },
+   "foes_left_mean": 5.14,
+   "xp_lost_mean_when_taken": 480,
+   "xp_left_mean": 1793.7,
+   "share_xp_left_le_user24_1050": 1.5,
+   "share_foes_left_le_3": 8
+  },
+  "E555_T120": {
+   "departure_minute": 555,
+   "arrival_at_gate": 675,
+   "clock": "09:15",
+   "slots_taken": {
+    "0": 174,
+    "1": 25,
+    "2": 1
+   },
+   "share_at_least_one": 13,
+   "slots_taken_by_id": {
+    "beetles": 26,
+    "slimes": 1
+   },
+   "foes_left_for_him": {
+    "1": 1,
+    "2": 14,
+    "3": 11,
+    "4": 37,
+    "5": 62,
+    "6": 51,
+    "7": 24
+   },
+   "foes_left_mean": 4.97,
+   "xp_lost_mean_when_taken": 519.23,
+   "xp_left_mean": 1764.6,
+   "share_xp_left_le_user24_1050": 1,
+   "share_foes_left_le_3": 13
+  },
+  "E600_T120": {
+   "departure_minute": 600,
+   "arrival_at_gate": 720,
+   "clock": "10:00",
+   "slots_taken": {
+    "0": 189,
+    "1": 11
+   },
+   "share_at_least_one": 5.5,
+   "slots_taken_by_id": {
+    "beetles": 11
+   },
+   "foes_left_for_him": {
+    "2": 8,
+    "3": 3,
+    "4": 44,
+    "5": 62,
+    "6": 55,
+    "7": 28
+   },
+   "foes_left_mean": 5.19,
+   "xp_lost_mean_when_taken": 545.45,
+   "xp_left_mean": 1802.1,
+   "share_xp_left_le_user24_1050": 1,
+   "share_foes_left_le_3": 5.5
+  },
+  "E668_T120": {
+   "departure_minute": 668,
+   "arrival_at_gate": 788,
+   "clock": "11:08",
+   "slots_taken": {
+    "0": 189,
+    "1": 11
+   },
+   "share_at_least_one": 5.5,
+   "slots_taken_by_id": {
+    "beetles": 11
+   },
+   "foes_left_for_him": {
+    "2": 5,
+    "3": 6,
+    "4": 44,
+    "5": 63,
+    "6": 55,
+    "7": 27
+   },
+   "foes_left_mean": 5.19,
+   "xp_lost_mean_when_taken": 578.18,
+   "xp_left_mean": 1800.3,
+   "share_xp_left_le_user24_1050": 0,
+   "share_foes_left_le_3": 5.5
+  },
+  "E735_T120": {
+   "departure_minute": 735,
+   "arrival_at_gate": 855,
+   "clock": "12:15",
+   "slots_taken": {
+    "0": 187,
+    "1": 13
+   },
+   "share_at_least_one": 6.5,
+   "slots_taken_by_id": {
+    "beetles": 13
+   },
+   "foes_left_for_him": {
+    "2": 7,
+    "3": 6,
+    "4": 43,
+    "5": 62,
+    "6": 57,
+    "7": 25
+   },
+   "foes_left_mean": 5.16,
+   "xp_lost_mean_when_taken": 489.23,
+   "xp_left_mean": 1800.3,
+   "share_xp_left_le_user24_1050": 1.5,
+   "share_foes_left_le_3": 6.5
+  },
+  "E780_T120": {
+   "departure_minute": 780,
+   "arrival_at_gate": 900,
+   "clock": "13:00",
+   "slots_taken": {
+    "0": 181,
+    "1": 19
+   },
+   "share_at_least_one": 9.5,
+   "slots_taken_by_id": {
+    "beetles": 19
+   },
+   "foes_left_for_him": {
+    "2": 8,
+    "3": 11,
+    "4": 43,
+    "5": 60,
+    "6": 54,
+    "7": 24
+   },
+   "foes_left_mean": 5.07,
+   "xp_lost_mean_when_taken": 511.58,
+   "xp_left_mean": 1783.5,
+   "share_xp_left_le_user24_1050": 1.5,
+   "share_foes_left_le_3": 9.5
+  },
+  "E900_T120": {
+   "departure_minute": 900,
+   "arrival_at_gate": 1020,
+   "clock": "15:00",
+   "slots_taken": {
+    "0": 200
+   },
+   "share_at_least_one": 0,
+   "slots_taken_by_id": {},
+   "foes_left_for_him": {
+    "4": 46,
+    "5": 66,
+    "6": 59,
+    "7": 29
+   },
+   "foes_left_mean": 5.36,
+   "xp_lost_mean_when_taken": 0,
+   "xp_left_mean": 1832.1,
+   "share_xp_left_le_user24_1050": 0,
+   "share_foes_left_le_3": 0
+  },
+  "E480_T240": {
+   "departure_minute": 480,
+   "arrival_at_gate": 720,
+   "clock": "08:00",
+   "slots_taken": {
+    "0": 141,
+    "1": 56,
+    "2": 3
+   },
+   "share_at_least_one": 29.5,
+   "slots_taken_by_id": {
+    "beetles": 59,
+    "slimes": 3
+   },
+   "foes_left_for_him": {
+    "1": 3,
+    "2": 31,
+    "3": 25,
+    "4": 29,
+    "5": 50,
+    "6": 41,
+    "7": 21
+   },
+   "foes_left_mean": 4.5,
+   "xp_lost_mean_when_taken": 512.54,
+   "xp_left_mean": 1680.9,
+   "share_xp_left_le_user24_1050": 5.5,
+   "share_foes_left_le_3": 29.5
+  },
+  "E555_T240": {
+   "departure_minute": 555,
+   "arrival_at_gate": 795,
+   "clock": "09:15",
+   "slots_taken": {
+    "0": 149,
+    "1": 48,
+    "2": 3
+   },
+   "share_at_least_one": 25.5,
+   "slots_taken_by_id": {
+    "beetles": 51,
+    "slimes": 3
+   },
+   "foes_left_for_him": {
+    "1": 3,
+    "2": 26,
+    "3": 22,
+    "4": 32,
+    "5": 53,
+    "6": 43,
+    "7": 21
+   },
+   "foes_left_mean": 4.6,
+   "xp_lost_mean_when_taken": 528.24,
+   "xp_left_mean": 1697.4,
+   "share_xp_left_le_user24_1050": 3,
+   "share_foes_left_le_3": 25.5
+  },
+  "E600_T240": {
+   "departure_minute": 600,
+   "arrival_at_gate": 840,
+   "clock": "10:00",
+   "slots_taken": {
+    "0": 164,
+    "1": 36
+   },
+   "share_at_least_one": 18,
+   "slots_taken_by_id": {
+    "beetles": 36
+   },
+   "foes_left_for_him": {
+    "2": 21,
+    "3": 15,
+    "4": 39,
+    "5": 55,
+    "6": 48,
+    "7": 22
+   },
+   "foes_left_mean": 4.8,
+   "xp_lost_mean_when_taken": 538.33,
+   "xp_left_mean": 1735.2,
+   "share_xp_left_le_user24_1050": 2,
+   "share_foes_left_le_3": 18
+  },
+  "E668_T240": {
+   "departure_minute": 668,
+   "arrival_at_gate": 908,
+   "clock": "11:08",
+   "slots_taken": {
+    "0": 157,
+    "1": 42,
+    "2": 1
+   },
+   "share_at_least_one": 21.5,
+   "slots_taken_by_id": {
+    "beetles": 43,
+    "slimes": 1
+   },
+   "foes_left_for_him": {
+    "1": 1,
+    "2": 19,
+    "3": 23,
+    "4": 39,
+    "5": 53,
+    "6": 47,
+    "7": 18
+   },
+   "foes_left_mean": 4.68,
+   "xp_lost_mean_when_taken": 545.58,
+   "xp_left_mean": 1714.8,
+   "share_xp_left_le_user24_1050": 3,
+   "share_foes_left_le_3": 21.5
+  },
+  "E735_T240": {
+   "departure_minute": 735,
+   "arrival_at_gate": 975,
+   "clock": "12:15",
+   "slots_taken": {
+    "0": 170,
+    "1": 29,
+    "2": 1
+   },
+   "share_at_least_one": 15,
+   "slots_taken_by_id": {
+    "beetles": 30,
+    "slimes": 1
+   },
+   "foes_left_for_him": {
+    "1": 1,
+    "2": 13,
+    "3": 16,
+    "4": 41,
+    "5": 56,
+    "6": 53,
+    "7": 20
+   },
+   "foes_left_mean": 4.89,
+   "xp_lost_mean_when_taken": 528,
+   "xp_left_mean": 1752.9,
+   "share_xp_left_le_user24_1050": 3,
+   "share_foes_left_le_3": 15
+  },
+  "E780_T240": {
+   "departure_minute": 780,
+   "arrival_at_gate": 1020,
+   "clock": "13:00",
+   "slots_taken": {
+    "0": 180,
+    "1": 19,
+    "2": 1
+   },
+   "share_at_least_one": 10,
+   "slots_taken_by_id": {
+    "beetles": 20,
+    "slimes": 1
+   },
+   "foes_left_for_him": {
+    "1": 1,
+    "2": 8,
+    "3": 11,
+    "4": 43,
+    "5": 60,
+    "6": 54,
+    "7": 23
+   },
+   "foes_left_mean": 5.04,
+   "xp_lost_mean_when_taken": 549,
+   "xp_left_mean": 1777.2,
+   "share_xp_left_le_user24_1050": 2,
+   "share_foes_left_le_3": 10
+  },
+  "E900_T240": {
+   "departure_minute": 900,
+   "arrival_at_gate": 1140,
+   "clock": "15:00",
+   "slots_taken": {
+    "0": 200
+   },
+   "share_at_least_one": 0,
+   "slots_taken_by_id": {},
+   "foes_left_for_him": {
+    "4": 46,
+    "5": 66,
+    "6": 59,
+    "7": 29
+   },
+   "foes_left_mean": 5.36,
+   "xp_lost_mean_when_taken": 0,
+   "xp_left_mean": 1832.1,
+   "share_xp_left_le_user24_1050": 0,
+   "share_foes_left_le_3": 0
+  }
+ },
+ "preclaim_analytic": {
+  "E668_T120": {
+   "per_company": 4.16,
+   "two_companies_at_least_one": 8.14,
+   "note": "ignores the capacity check (6) for the second company"
+  },
+  "E480_T120": {
+   "per_company": 4.16,
+   "two_companies_at_least_one": 8.14,
+   "note": "ignores the capacity check (6) for the second company"
+  },
+  "E900_T120": {
+   "per_company": 0,
+   "two_companies_at_least_one": 0,
+   "note": "ignores the capacity check (6) for the second company"
+  },
+  "E668_T240": {
+   "per_company": 14.13,
+   "two_companies_at_least_one": 26.27,
+   "note": "ignores the capacity check (6) for the second company"
+  }
+ },
+ "later_cycle_return": {
+  "reset_plus_120min": {
+   "slots_taken": {
+    "0": 178,
+    "1": 20,
+    "2": 2
+   },
+   "share_at_least_one": 11,
+   "cleared_by_others": 0
+  },
+  "reset_plus_720min": {
+   "slots_taken": {
+    "0": 142,
+    "1": 55,
+    "2": 3
+   },
+   "share_at_least_one": 29,
+   "cleared_by_others": 0
+  },
+  "reset_plus_1440min": {
+   "slots_taken": {
+    "0": 104,
+    "1": 78,
+    "2": 14,
+    "3": 4
+   },
+   "share_at_least_one": 48,
+   "cleared_by_others": 2
+  },
+  "reset_plus_2880min": {
+   "slots_taken": {
+    "0": 48,
+    "1": 73,
+    "2": 61,
+    "3": 18
+   },
+   "share_at_least_one": 76,
+   "cleared_by_others": 9
+  },
+  "reset_plus_4200min": {
+   "slots_taken": {
+    "0": 25,
+    "1": 58,
+    "2": 77,
+    "3": 40
+   },
+   "share_at_least_one": 87.5,
+   "cleared_by_others": 20
+  }
+ },
+ "historical_personal_glimmerdeep_runs": [
+  {
+   "run": "testrun_10b/archiv/user-20261104-162404",
+   "file": "events.json",
+   "message": 16,
+   "seed": 4162475573,
+   "established_minute": 735,
+   "foes": 7,
+   "queen": 9,
+   "beetles": 4,
+   "slimes": 2,
+   "base_xp": 2250,
+   "npc_taken_slots": 0,
+   "redraw_matches_record": true
+  },
+  {
+   "run": "testrun_10b/archiv/user-20261105-050449",
+   "file": "events.json",
+   "message": 15,
+   "seed": 592225221,
+   "established_minute": 557,
+   "foes": 7,
+   "queen": 8,
+   "beetles": 4,
+   "slimes": 2,
+   "base_xp": 2160,
+   "npc_taken_slots": 0,
+   "redraw_matches_record": true
+  },
+  {
+   "run": "testrun_10b/archiv/user-20261118-011503",
+   "file": "phase_b_events.json",
+   "message": 15,
+   "seed": 336566750,
+   "established_minute": 555,
+   "foes": 6,
+   "queen": 8,
+   "beetles": 4,
+   "slimes": 1,
+   "base_xp": 1980,
+   "npc_taken_slots": 0,
+   "redraw_matches_record": true
+  },
+  {
+   "run": "testrun_10b/user-20261130-143042-276",
+   "file": "events.json",
+   "message": 21,
+   "seed": 2636968305,
+   "established_minute": 558,
+   "foes": 6,
+   "queen": 6,
+   "beetles": 3,
+   "slimes": 2,
+   "base_xp": 1980,
+   "npc_taken_slots": 0,
+   "redraw_matches_record": true
+  },
+  {
+   "run": "testrun_10b/user-20261202-204327-283",
+   "file": "events.json",
+   "message": 27,
+   "seed": 777704589,
+   "established_minute": 668,
+   "foes": 5,
+   "queen": 5,
+   "beetles": 2,
+   "slimes": 2,
+   "base_xp": 1350,
+   "npc_taken_slots": 1,
+   "redraw_matches_record": true
+  }
+ ]
+}

@@ -1,7 +1,5 @@
 # User24 .283 – Claude-Gegenreview
 
-**Zwischenstand, in Arbeit:** §1–§3 und §5 sind abgeschlossen. §4 (Glimmerdeep) und §7 folgen.
-
 03.12.2026 · Gegenreview zum [GPT-Runreview](REVIEW.md) · [Feedback und Einordnung](USER_FEEDBACK_REVIEW.md) · [Manifest](manifest.json) · [Feedback im Wortlaut](originals/feedback.txt) · [eigene Proben und Daten](gegenreview/README.md)
 
 ## Stände und Grenzen
@@ -29,8 +27,8 @@
 | M61/M62 verlorener Ausgang | Pflichtkorrektur. Ursache: Die Ortsfortsetzung kann den Laden dem Ausgang nicht als Ziel zuordnen. | **Symptom bestätigt, Ursache widersprochen** (§1). Der Ausgang war mit diesem Fokus **überhaupt nicht buchbar**, auch nicht bei einer Erzählung, die vor dem Laden stehen bleibt. Mit einem GO zum Ort wäre umgekehrt der nicht gewählte Laden gebucht worden. Keine der beiden heutigen Darstellungen trägt „hinausgehen und dann selbst wählen“. |
 | Korrekturtext an den Erzähler | „behauptet, er sei nicht freiwillig gereist“ | **Bestätigt und erweitert** (§1.4, §2). Derselbe Text sagt in M60, das bezahlte Bad sei „nicht geschehen“. |
 | M59/M60 Bad | Beobachtungspunkt | **Bestätigt, mit einem konkreten Verlust** (§2). Die Ablehnung des Baderaums verwarf auch den von der Engine gewürfelten PULSE (Gerücht). Der Zähler war danach trotzdem zurückgesetzt. |
-| Handels-Tab | Pflichtkorrektur | siehe §3 |
-| Glimmerdeep | Beobachtung | siehe §4 |
+| Handels-Tab | Pflichtkorrektur | **Bestätigt, erweitert** (§3). Die passende Meldung „im Gespräch vereinbaren“ existiert, ist aber unerreichbar. Auch der Freitextknopf ist gesperrt, und „Verhandeln“ schickt sofort einen Feilschzug. Im Run gibt es genau drei Angebote. Das Bad ist die einzige echte Sackgasse. Die Primer der Gilde zeigen beim Öffnen denselben Hinweis, sind aber kaufbar. Welche Situation der Spieler meint, ist offen. |
+| Glimmerdeep | Beobachtung | **Bestätigt, mit Antworten auf beide Spielerfragen** (§4). Ja, es war weniger als sonst. Es war der erste persönliche Glimmerdeep-Lauf mit NPC-Vorarbeit und mit der kleinsten Instanz, am 6. Perzentil von 5.000 Seeds. Beim ersten Besuch ist das selten (etwa 8 %), bei späteren Zyklen wird es die Regel. Ein eigenes Profil für den ersten Zyklus gibt es nicht. Glimmerdeep F1 bleibt nach der Nutzerentscheidung E-D3 bewusst unverändert. |
 | Performance | 67,0 s Mittel, 14/25 über 60 s, Extraktion 42 % | **Alle Zahlen reproduziert** (§5). **Widerspruch beim Ausreißer M11/M12:** Die zweite Brettanfrage (74 s) änderte am Ergebnis nichts. Die erste Antwort hatte neben zwei überzähligen Feldern auch den User23-Fehler (Einstiegsjagd), verdeckt hinter den Schemafehlern. |
 
 ## 1. M61/M62 – der gewählte Ausgang hatte keinen buchbaren Endpunkt
@@ -154,7 +152,90 @@ Ob feste, bedingungsfreie Einzeldienste wie das Bad direkt kaufbar werden, bleib
 
 ## 4. Glimmerdeep
 
-*(folgt)*
+### 4.1 Bestätigt, mit zwei Korrekturen
+
+GPTs Zahlen stimmen alle:
+
+- **Instanz:** `l1c1` aus M27.
+- **Grey Pennants:** Eintritt um Minute 708, Ebene 1 um 778. Gebucht wird das rückwirkend beim Abgleich in M28 um 788. Alaric betritt Abschnitt 1 erst in M30.
+- **Schleime:** M35 und M37, zusammen 300 XP.
+- **Königin:** M43 und M45, zwei Flame Lances, ein Biss für 15 HP, 750 XP.
+- **Räumung:** M45 `dungeon.cleared` mit `pc 2, others 1, credit pc`.
+
+Die Neuziehung mit dem Produktcode reproduziert die Ereignisse aus M27 und M28 bytegleich ([Stichprobe](gegenreview/dungeon/sample.mjs)).
+
+Die zwei Korrekturen:
+
+- **Kein Einstiegsprofil.** Ein eigenes Profil für den ersten Zyklus gibt es nicht. Slots und Stufenspannen sind in jedem Zyklus gleich, der Zyklus steckt nur im Zufallsschlüssel ([`living.js:157`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/src/v4/living.js#L157)). Die Verteilungen für Zyklus 1, 2 und 3 sind gleich.
+- **Rollen kommen aus dem Content.** Die Instanz zieht nur Art, Anzahl, Stufen und das Tempo der Abschnitte.
+
+Zur Leichtigkeit trug außerdem die Eröffnung aus dem Hinterhalt bei: In M35 waren alle Treffer kritisch (×1,5). Nach der Königin hatte Alaric noch 65/90 HP und 42/124 MP. Rast oder Trank waren nie nötig.
+
+### 4.2 War es weniger als sonst? Ja
+
+Die früheren persönlichen Glimmerdeep-Läufe lassen sich mit dem heutigen Code exakt nachziehen ([`scan_history.py`](gegenreview/dungeon/scan_history.py), [`history_fights.py`](gegenreview/dungeon/history_fights.py)):
+
+| Lauf | geplante Gegner | Königin | eigene Kämpfe | von NPCs belegte Plätze |
+|---|---|---|---|---|
+| 04.11. | 7 | L9 | 3 | 0 |
+| 05.11. | 7 | L8 | 3 | 0 |
+| 18.11. | 6 | L8 | 3 | 0 |
+| User21 | 6 | L6 | 3 | 0 |
+| **User24** | **5, davon 3 selbst bekämpft** | **L5** | **2** | **1** |
+
+User24 war der erste Glimmerdeep-Lauf mit Vorarbeit einer NPC-Gruppe. Er hatte außerdem die kleinste Instanz: 1.350 Basis-XP, das ist das 6. Perzentil von 5.000 Seeds (Mittel etwa 1.855). Nach der Vorarbeit blieben ihm 1.050. So wenig oder weniger bleibt bei gleicher Abreisezeit in 1,8 % der Seeds übrig. Die Aktionszahlen älterer Builds sind nur ungefähr, weil sie aus dem letzten gespeicherten Kampflog stammen.
+
+### 4.3 Spielen Seed und Zyklus eine Rolle? Ja, auf drei Arten
+
+[Stichprobe mit 5.000 Seeds](gegenreview/dungeon/sample_n5000.json), Mage-Zustand vor M27, Produktfunktionen `establishEvents`, `runNow`, `syncEvents`, `defeatXp`:
+
+1. **Größe.**
+   - 4 bis 7 Gegner, im Mittel 5,5.
+   - Königin auf L5 bis L9, jede Stufe zu etwa 20 %.
+   - Für diesen Seed hätte Zyklus 2 vier Gegner mit Königin L8 gehabt, Zyklus 3 sechs Gegner mit Königin L9.
+2. **Feste Kopplung.**
+   - Der Zufallsschlüssel liest an drei Stellen nur das letzte Bit. Käferart, Schleimart und Schleimanzahl kommen deshalb nur in **zwei** Kombinationen vor: Glaskäfer mit zwei Mineralschleimen oder Kristallkäfer mit einem Quarzschleim. Sie wechseln strikt von Zyklus zu Zyklus.
+   - Die Spur hat immer vier Abschnitte.
+   - Die Abwechslung der Anzahl ist aus Fachplan I bekannt (Probe P1b, TECH-18). Die Kopplung von Art und Tempo fand ich dort nicht. Ob sie anderswo dokumentiert ist, habe ich nicht weiter geprüft.
+3. **NPC-Vorarbeit.**
+   - Beim **ersten** Besuch beginnt die Zeitachse der Gruppen erst mit dem Aufbruch. Eine Gruppe nimmt nur dann einen Platz, wenn sie zwischen Aufbruch und Eintritt minus 70 Minuten hineingeht ([`living.js:951`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/src/v4/living.js#L951)).
+   - Mit Aufbruch und Reisedauer wie in diesem Lauf (Minute 668, 120 Minuten) trifft das 8,2 % der Seeds, analytisch 8,1 %.
+   - Bei Aufbruch nach 15 Uhr sind es 0 %. Liegen vier Stunden zwischen Aufbruch und Eintritt, sind es 26 %.
+   - Bei einer **Rückkehr** nach dem Reset sieht es anders aus:
+
+| Zeit nach dem Reset | mindestens ein Platz belegt | Ebene schon geräumt |
+|---|---|---|
+| 12 h | 35 % | 0 % |
+| 1 Tag | 52 % | 1,2 % |
+| 2 Tage | 80 % | 10,6 % |
+| 70 h | 90 % | 24 % |
+
+Dieser Lauf war also eine seltene Kombination aus kleiner Instanz und Vorarbeit beim ersten Besuch. Ein Rückschritt seit .281 ist das nicht. Systematisch betroffen sind spätere Besuche.
+
+### 4.4 Gutschrift und Verlust
+
+Dass Alaric die Räumung gutgeschrieben bekommt, ist Regel. Er hat mindestens die Hälfte der Plätze und den Boss erledigt ([`living.js:1038`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/src/v4/living.js#L1038)). Das entspricht dem Kanon §7, GPT beschreibt es richtig.
+
+Es fehlt aber ein Hinweis: Nach **ENT-344** (Nutzerentscheidung DQ1-B) räumen fremde Gruppen tatsächlich, und es gibt **keine Reservierung für Alaric**. Für einen belegten Platz entstehen keine Kreaturen, also auch keine XP und keine Beute. Hier entgingen ihm 300 Basis-XP und die Käferbeute. Der Vertrag wurde trotzdem voll bezahlt. Ein Schutz der Plätze für Einsteiger bräuchte eine neue Nutzerentscheidung.
+
+Nebenbefund, nicht weiter verfolgt: Die Spuren der Gruppe in M30 (Panzerreste, Stiefelspuren) lehnte die Firewall als Vertragsfakt ab (`engine_owned_fact`). Es gibt sie deshalb nur in der Erzählung.
+
+### 4.5 Was .281 abdeckte und was der Spieler erinnert
+
+Zustimmung zu GPT, mit einem Zusatz, der dem Spieler die Frage beantwortet:
+
+- **Herkunft:** Der Wunsch kam aus dem User21-Feedback. Er betraf einen *starken F-Rang solo* mit Rast und Verbrauchsmitteln sowie eine Gruppe aus drei bis vier, nicht Einsteiger.
+- **Beschluss:** Die Nutzerentscheidungen E-D1-A und E-D2-A sehen anspruchsvollere obere F-Etagen vor. Sie sind nicht umgesetzt (PROG-11).
+- **Ausdrücklicher Erhalt:** **E-D3-A hält bestehende F1-Dungeons unverändert** ([Entscheidungen](../../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md)). Glimmerdeep F1 ist also nach der eigenen Entscheidung des Spielers die leichte Einstiegskontrolle. Die Erinnerung an eine Entscheidung stimmt, nur galt sie nicht diesem Dungeon.
+- **Grenze der Simulation:** Die 100 % Räumquote des Mage in Fachplan E stammen aus einer Simulation ohne fremde Abenteurergruppen ([`simplanlib.mjs`](../../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT/sim/simplanlib.mjs)).
+
+### 4.6 Empfehlung
+
+Beobachtung, wie bei GPT. Eine pauschal stärkere Königin wäre nicht gedeckt. Für eine spätere Kalibrierung (E2, PROG-11) gilt:
+
+- Die Offline-Kalibrierung soll NPC-Gruppen und Rückkehr in späteren Zyklen einschließen. Dort ist die Vorarbeit die Regel.
+- Die Bitkopplung (§4.3, Punkt 2) gehört als technischer Befund zu TECH-18. Sie verringert die Kombinationen aus Käferart, Schleimart und Schleimanzahl von acht auf zwei. Ein Fehler aus diesem Run ist sie nicht.
+- Ob Einsteiger vor Vorarbeit geschützt werden, entscheidet der Nutzer, gegen ENT-344.
 
 ## 5. Wartezeit
 
@@ -191,11 +272,34 @@ Am Rand: 1.548 Ausgabetokens in 88,1 s und 1.467 in 74,0 s sind rund 57 ms je To
 
 | Rückmeldung | Gegenreview |
 |---|---|
-| Dungeon leer und leicht | siehe §4 |
-| Handels-Tab | siehe §3 |
+| Dungeon leer und leicht | Belegt: kleinste Instanz und erste NPC-Vorarbeit in allen persönlichen Glimmerdeep-Läufen. Seed und Zyklus wirken, ein eigenes Einstiegsprofil gibt es nicht. F1 bleibt nach E-D3 unverändert (§4). |
+| Handels-Tab | Bestätigt. Gemeint sein können das Bad (echte Sackgasse) oder die Primer (Menge nicht eingetragen) (§3.4). |
 | hierarchische Reisekarte | Zustimmung zu GPT: Nutzeridee zu UI-I1, keine Umsetzungsentscheidung. |
 | „Reisefehler seit 50 Versionen“ | Zustimmung zur Vorsicht bei früheren Builds. Ergänzung: In diesem Run war der Ausgang strukturell nicht buchbar. Das gemeinsame Muster früherer Fälle (ganze Bewegung verworfen, Erzähler erfährt „nicht geschehen“) erklärt das wiederkehrende Symptom (§1.5). |
 
 ## 7. Für die gemeinsame Patchentscheidung
 
-*(folgt nach §3/§4)*
+**Pflichtkorrekturen, Zustimmung zu GPT mit geänderter Zielbeschreibung:**
+
+1. **Ausgang in den Ort (§1.6).** Der wichtigste Punkt dieses Runs. Ziel ist ein buchbarer Endpunkt für „hinausgehen“ und eine überschießende Erzählung, die gekürzt statt verworfen wird. Dazu gehören wahre Korrekturtexte (§1.4, §2) und eine einheitliche Planner-Regel. Die Gegenproben aus §1.6 sind die Abnahme.
+2. **Handels-Tab ohne stumme Sackgasse (§3.5).** Die vorhandene Meldung muss erreichbar werden, Waren brauchen einen Hinweis auf die Menge, und die Restzeile nach einem Alternativkauf ist zu klären. Das ist klein und unabhängig von 1.
+
+**Nutzerentscheidungen:**
+
+3. **Startbrett ohne wirkungslose Reparatur (§5.2).** Vom Schema nicht vorgesehene Felder dürfen vor der Prüfung entfernt werden. Der Einstiegsersatz darf sofort greifen, auch wenn daneben ein weiterer Auftrag abgelehnt wird. Gemessen in diesem Run: 74 s bei M12. Das ist dieselbe Art Entscheidung wie S14.
+4. **Feste Einzeldienste im HUD kaufbar (§3.5).** Offen wie bei GPT, nicht durch diesen Run gedeckt.
+5. **Schutz für Einsteiger vor NPC-Vorarbeit (§4.4).** Nur gegen ENT-344. Ohne Entscheidung bleibt alles wie es ist.
+
+**Beobachtung, kein Patch aus diesem Run:**
+
+- Leere und Leichtigkeit von Glimmerdeep: Zufall in diesem Lauf. Für E2/PROG-11 sind NPC-Gruppen und spätere Zyklen in die Kalibrierung aufzunehmen (§4.6).
+- Bitkopplung der Instanzziehung, Befund zu TECH-18 (§4.3).
+- Verlorener PULSE in M60 (§2). Er verschwindet mit Punkt 1, wenn Folgen am aktuellen Ort erhalten bleiben.
+- Abgelehnte Spuren der NPC-Gruppe in M30 (§4.4), nicht weiter verfolgt.
+
+**Register:** Wegen der parallelen Arbeit habe ich das Register nicht geändert. Nach der gemeinsamen Entscheidung bitte so ergänzen:
+
+- **WELT-09:** die präzisierte Ursache aus §1 (kein buchbarer Endpunkt für den Ausgang; „Gegenreview offen“ ist damit erledigt);
+- **HANDEL-02:** unerreichbare Meldung und Restzeile;
+- **QUEST-04 / PROG-11:** Vergleich mit früheren Läufen, Vorarbeit in späteren Zyklen und E-D3;
+- **TECH-18:** Bitkopplung.

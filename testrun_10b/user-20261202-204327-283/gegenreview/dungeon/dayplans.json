@@ -1,0 +1,73 @@
+{
+ "seed": "777704589|loc.glimmerdeep_grotto",
+ "rules": {
+  "visit_pct": 35,
+  "enter_min": [
+   420,
+   840
+  ],
+  "stay_min": [
+   150,
+   330
+  ],
+  "floor_min": 70,
+  "size": [
+   2,
+   4
+  ]
+ },
+ "plans": [
+  {
+   "party": "party.three_oaks_company",
+   "day": 0,
+   "visit_roll": 44,
+   "visit": false
+  },
+  {
+   "party": "party.three_oaks_company",
+   "day": 1,
+   "visit_roll": 83,
+   "visit": false
+  },
+  {
+   "party": "party.three_oaks_company",
+   "day": 2,
+   "visit_roll": 98,
+   "visit": false
+  },
+  {
+   "party": "party.three_oaks_company",
+   "day": 3,
+   "visit_roll": 81,
+   "visit": false
+  },
+  {
+   "party": "party.grey_pennants",
+   "day": 0,
+   "visit_roll": 14,
+   "enter": 708,
+   "floor1": 778,
+   "exit": 903
+  },
+  {
+   "party": "party.grey_pennants",
+   "day": 1,
+   "visit_roll": 85,
+   "visit": false
+  },
+  {
+   "party": "party.grey_pennants",
+   "day": 2,
+   "visit_roll": 4,
+   "enter": 3363,
+   "floor1": 3433,
+   "exit": 3517
+  },
+  {
+   "party": "party.grey_pennants",
+   "day": 3,
+   "visit_roll": 87,
+   "visit": false
+  }
+ ]
+}

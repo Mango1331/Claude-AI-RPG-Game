@@ -1,0 +1,17 @@
+93:  chat:
+94-    enabled: false
+95-    checkIntegrity: true
+=== orig schnell 00:38:21
+exit 0 00:41:24
+m1000 turn 1 25646 ms ["plan@4604","narrator@9632","extract@17292"]
+m1000 turn 2 25026 ms ["plan@4481","narrator@9321","extract@16557"]
+m5000_f121t turn 1 40732 ms ["plan@7991","narrator@16307","extract@26686"]
+m5000_f121t turn 2 39729 ms ["plan@7512","narrator@16013","extract@26145"]
+=== paket12 schnell 00:41:24
+exit 0 00:43:50
+m1000 turn 1 20684 ms ["plan@3538","narrator@7611","extract@11144"]
+m1000 turn 2 20331 ms ["plan@3534","narrator@7506","extract@11089"]
+m5000_f121t turn 1 29483 ms ["plan@6001","narrator@12092","extract@16804"]
+m5000_f121t turn 2 29258 ms ["plan@5525","narrator@11684","extract@16716"]
+restored original extension
+restored config and original extension

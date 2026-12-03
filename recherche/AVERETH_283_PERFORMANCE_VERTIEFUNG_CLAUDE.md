@@ -942,7 +942,7 @@ Gelesen nach Commit `a69e6a79`. Damit war meine erste vollständige Bewertung (�
 | Speicherform F12-1 + kompakte Diagnose (A1, K3) | Hostzeit | **ja** | Arbeit des Browsers und des ST-Servers; gleich auf jeder Route |
 | Extractor-Start parallel zu #3 (K1), billigere Verifikation (K2) | Hostzeit | **ja** | wie oben |
 | weniger Speicherungen (F-P3, A2 a/b), getrennte Ablage (A3) | Hostzeit | **ja** | wie oben |
-| ST-Chat-Backups | Hostzeit, Plattenplatz | **ja** | ST-Server, Einstellung des Nutzers (§16.4) |
+| ST-Chat-Backups | Plattenplatz; Zeit in der Sandbox nicht messbar | **ja** | ST-Server, Einstellung des Nutzers (§16.4 Nr. 5) |
 | vermeidbare Aufrufe: Reparaturen, wirkungslose Zweitanfragen (Brett M12 in User24) | Modellzeit | **ja** | jeder vermiedene Aufruf spart seine volle Dauer; auf langsamen Routen am meisten |
 | Ausgabelänge (Nullfelder, Zitate, Brett-Listings) | Modellzeit | **ja**, proportional | Zeit ≈ Tokens × ms je Token; auf Featherless ≈ 57 ms, auf schnellen Routen ≈ 5–9 ms (115–182 tok/s, §11) |
 | Streaming | gefühlte Zeit | **ja**, wo der Anbieter streamt | verschiebt nur den ersten Text; der Hauptmaßstab bleibt gleich |
@@ -951,7 +951,7 @@ Gelesen nach Commit `a69e6a79`. Damit war meine erste vollständige Bewertung (�
 | Parallelaufrufe (Brett vorab, X parallel zum Planner) | Modellzeit | nein | Featherless: ein GLM-5.3-Flash-Aufruf belegt das ganze Abo (§11) |
 | `reasoning_effort`, Thinking aus | Modellzeit | nein | hängt an Template und Anbieter (§6.3) |
 
-Die Hostseite ist der einzige große Block, der **auf jeder Route** gleich bleibt. Auf einer schnellen Route ist ihr Anteil sogar größer (§5.4). Wer später den Anbieter wechselt, verliert keinen der Host-Hebel. Ohne sie ist auf einer schnellen Route schon bei 1.000 Nachrichten der Host der größere Teil des Zugs: 22 von 29 s (§16.3).
+Die Hostseite ist der einzige große Block, der **auf jeder Route** gleich bleibt. Auf einer schnellen Route ist ihr Anteil sogar größer (§5.4). Wer später den Anbieter wechselt, verliert keinen der Host-Hebel. Ohne sie ist auf einer schnellen Route schon bei 1.000 Nachrichten der Host der größere Teil des Zugs: 18–22 von 25–29 s (§16.3).
 
 ### 16.2 Prototyp und Methode
 
@@ -992,7 +992,11 @@ Host auf dem Pfad (Zug − 7,1 s) für 1.000 / 2.500 / 5.000 Nachrichten:
 - heute 22,1 / 53,8 / 122,3 s;
 - Paket 3,5 / 8,6 / 21,0 s.
 
-Den heutigen Stand der schnellen Route habe ich nach dem Containerneustart gesondert gemessen. Seine Einzelspeicherungen lagen 11–43 % über denen des Laufs auf der langsamen Route. Ein Teil des Gewinns auf der schnellen Route kann deshalb aus den Laufbedingungen stammen. Die Backup-Messung (§16.4 Nr. 5) vergleicht heute und K1+K2 im selben Lauf.
+Den heutigen Stand der schnellen Route habe ich nach dem Containerneustart gesondert gemessen. Seine Einzelspeicherungen lagen 11–43 % über denen des Laufs auf der langsamen Route. Ein Teil des Gewinns auf der schnellen Route stammt deshalb aus den Laufbedingungen. Die Backup-Messung (§16.4 Nr. 5) vergleicht heute und K1+K2 im **selben Lauf**:
+- 1.000 Nachrichten: 25,3 gegen 20,5 s (−19 %);
+- 5.000 `f121t`: 40,2 gegen 29,4 s (−27 %).
+
+Belastbar ist bei 1.000 Nachrichten auf der schnellen Route also ein Gewinn von ≈ 5 s, nicht 9,4 s wie in der Tabelle. Die Werte mit K1+K2 stimmen zwischen beiden Läufen auf ±1 s überein.
 
 **Einzelne Speicherung** (eine Messung je Lauf, Spanne über beide Routen): K2 macht sie im Mittel jeder Zeile 17–26 % billiger.
 
@@ -1011,13 +1015,13 @@ Das bestätigt GPTs Arm B (−24 % bei 1.001 Nachrichten, §14.1) und liegt übe
 
 ### 16.4 Befunde
 
-1. **Die Speicherform ist der dominante Hebel.** Allein senkt sie den Host auf dem Pfad der langsamen Route bei 1.000 Nachrichten von 15,5 auf 5,4 s (−65 %), bei 5.000 von 84,4 auf 25,4 s (−70 %). Auf der schnellen Route sind es −73 % und −72 %. K1+K2 nehmen danach noch einmal 30–33 % (langsam) bzw. 40–49 % (schnell) weg.
+1. **Die Speicherform ist der dominante Hebel.** Allein senkt sie den Host auf dem Pfad der langsamen Route bei 1.000 Nachrichten von 15,5 auf 5,4 s (−65 %), bei 5.000 von 84,4 auf 25,4 s (−70 %). Auf der schnellen Route sind es −73 % und −72 %. K1+K2 nehmen danach noch rund ein Drittel weg: langsam 30–33 %, schnell im selben Lauf 33 % (5.000 `f121t`). Die Matrix zeigt auf der schnellen Route 40–49 %, teils wegen der Laufbedingungen.
 2. **K1 wirkt überall. Auf der langsamen Route begrenzt ihn bei großen Chats das Extractor-Fenster.** Die Teilstrecken der Züge zeigen es ([`m2_tabelle.json`](AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE/rohdaten/prototyp/m2_tabelle.json), Logs):
    - Die Strecke Narrator-Ende → Extractor-Start schrumpft in jeder Zelle, bei 1.000 Nachrichten von 3,8 auf 0,5 s, bei 5.000 von 19,2 auf 3,2 s (langsam).
    - Auf der langsamen Route wächst dafür bei 2.500 Nachrichten die Strecke nach dem Extractor (8,8 → 12,2 s); bei 5.000 schrumpft sie kaum (27,1 → 26,1 s). Grund: Vor der Anwendung müssen #3 und die native Speicherung #4 fertig sein. Beide laufen in derselben Warteschlange nacheinander ([`action_persistence.js:27`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/src/v4/action_persistence.js#L27), natives Speichern über [`index.js:580–584`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/index.js#L580-L584)). Passen beide nicht in die Extractor-Zeit, holt die Anwendung die Wartezeit nach.
    - Die Simulation gibt dem Extractor 10 s, auf Featherless dauert er im Mittel ≈ 20 s (§0). Das echte Fenster ist doppelt so lang, der Gewinn auf Featherless deshalb eher größer als gemessen (**H**).
    - Gegen die Hochrechnung in §8.5 (+ K1 + K2, langsam): 1.000 Nachrichten gemessen 10,4 s gegen ≈ 10 s, 2.500 31,1 s gegen ≈ 25 s, 5.000 63,8 s gegen ≈ 50 s. **Mit Speicherform** liegen die Paketwerte 9–19 % über der Hochrechnung. Die Größenordnung hält.
-   - Auf der schnellen Route wirken K1+K2 stärker als auf der langsamen (§16.3). Heute liegen dort #3 und der Rest von #4 nacheinander auf dem Pfad; mit K1 überlappen sie den Extractor.
+   - Auf der schnellen Route wirken K1+K2 bei großen Chats stärker als auf der langsamen. Im selben Lauf sinkt der Zug bei 5.000 `f121t` um 27 %, auf der langsamen Route um 17 %. Heute liegen auf der schnellen Route #3 und der Rest von #4 nacheinander auf dem Pfad; mit K1 überlappen sie den Extractor.
 3. **A2(c) ist in dieser Form nicht tragfähig.**
    - In Matrix 1 (K1+K2+A2c) hing in allen 14 Zellen spätestens der zweite Zug. Nur 5 Züge liefen durch (Rohdaten `matrix_paket_*`). Ob ein Zug hängt, entscheidet ein Rennen: Verändert ST den Chat, bevor `write()` prüft, ist der Zug verloren.
    - Ursache: `write()` prüft vor dem Schreiben, dass der Chat im Speicher noch dem eingefrorenen Stand entspricht ([`action_persistence.js:74–76`](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/606540fb841791beb6498a2f0c5109d1f349f640/avereth-engine/src/v4/action_persistence.js#L74-L76), „Stale origin or records before write“). Während des Narrator-Aufrufs verändert ST den Chat aber selbst. Die Prüfung schlägt fehl, die Schranke verwirft die Antwort, der Zug bleibt gesperrt.
@@ -1032,7 +1036,14 @@ Das bestätigt GPTs Arm B (−24 % bei 1.001 Nachrichten, §14.1) und liegt übe
 5. **ST-Backups wachsen mit der Kampagne (Code und Sandbox, M).**
    - Nach jeder Chat-Speicherung legt ST höchstens alle 10 s eine vollständige Kopie an. Der erste Aufruf im Zeitfenster schreibt sie **synchron, bevor** die Speicherantwort zurückgeht (`trySaveChat` → `backupChat` mit `tryWriteFileSync`, danach `removeOldBackups` mit `readdirSync`/`statSync`/`unlinkSync`; ST 1.19.1 `src/endpoints/chats.js`). Der nachlaufende Aufruf blockiert den Server später ebenso.
    - Gehalten werden 50 Kopien je Charakter (`backups.common.numberOfBackups`). In der Sandbox sind das 2,4 GB, die größte Kopie 105,5 MB. Für eine Kampagne mit 5.000 Nachrichten heißt das heute ≈ 5,3 GB Backups, mit Speicherform ≈ 1,4 GB.
-   - Die Zeitwirkung messe ich gerade mit abgeschalteten Backups (`backup_probe.sh`). Das Ergebnis wird hier nachgetragen.
+   - **Zeitwirkung in der Sandbox nicht messbar** ([`backup_probe.sh`](AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE/werkzeuge/backup_probe.sh), schnelle Route, `backups.chat.enabled: false`):
+     - Mit K1+K2 dauerten die Züge ohne Backups gleich lang wie mit: 1.000 Nachrichten 20,5 gegen 19,8 s, 5.000 `f121t` 29,4 gegen 28,1 s.
+     - Beim heutigen Stand lagen sie innerhalb der Laufstreuung: 25,3 gegen 29,2 s und 40,2 gegen 41,9 s.
+     - Gemessen ist das unter Linux mit schneller Platte. Auf einem Windows-Rechner mit Virenscanner kann das synchrone Schreiben von 20–100 MB anders ausfallen (**Y**, nachholbar mit M-4).
+   - **Folge:** Für die Zeit sind Backups hier kein Hebel, für den Plattenplatz schon. Die Speicherform verkleinert auch sie.
+     - Abschalten empfehle ich nicht, denn sie sind die einzige Wiederherstellung bei beschädigter Chatdatei.
+     - Sinnvoll ist höchstens eine kleinere Anzahl (`backups.common.numberOfBackups`) oder ein längeres Intervall (`backups.chat.throttleInterval`), als bewusste Entscheidung des Nutzers.
+     - Nach der Messung sind Konfiguration und Erweiterung der Sandbox wieder im Originalzustand (geprüft).
 
 ### 16.5 Was das in Sekunden bedeutet
 
@@ -1063,9 +1074,9 @@ Das bestätigt GPTs Arm B (−24 % bei 1.001 Nachrichten, §14.1) und liegt übe
 | Rang | Hebel | Wirkung (gemessen oder H) | Voraussetzung | Abnahme (kostenlos) |
 |---|---|---|---|---|
 | **P1** | Speicherform F12-1 + kompakte Diagnose (A1 + K3, TECH-21) | Host auf dem Pfad −65 bis −70 % bei jeder Länge (M/P) | E-1 (Diagnosetiefe), neue Revisionsdefinition (§8.3) | Zustandsgleichheit (`speicherform_foldgleich.mjs`), `st_hostzeit.mjs` |
-| **P2** | K1 + K2 auf dem verkleinerten Datenkörper | weitere −30 bis −49 %: langsam 1.000 von 5,4 auf 3,6 s, 5.000 von 25,4 auf 17,9 s (P) | keine fachliche; neuer Test „#3 scheitert → kein `applied`“ | wie §8.2; K2-Annahmemenge |
+| **P2** | K1 + K2 auf dem verkleinerten Datenkörper | weitere ≈ −30 %: langsam 1.000 von 5,4 auf 3,6 s, 5.000 von 25,4 auf 17,9 s (P) | keine fachliche; neuer Test „#3 scheitert → kein `applied`“ | wie §8.2; K2-Annahmemenge |
 | **P3** | wirkungslose Zweitanfragen vermeiden: überzählige Felder vor der Prüfung entfernen, Einstiegsersatz des Bretts sofort einsetzen | User24 M12 −74 s (198 → ≈ 124 s); auf jeder Route die volle Dauer eines Aufrufs | Nutzerentscheidung aus dem [User24-Gegenreview](../testrun_10b/user-20261202-204327-283/CODEX_GEGENREVIEW.md) §5.2 | Offline-Replay der Brettantworten (`brett_probe.mjs`) |
-| **P4** | Nutzerhandlungen ohne Produktänderung: Streaming einschalten (ENT-256); Backup-Einstellungen bewusst wählen (§16.4 Nr. 5) | Streaming: erster Text ≈ 4–6 s statt ≈ 23 s (H), Hauptmaßstab gleich | keine | M-3, M-4 |
+| **P4** | Nutzerhandlungen ohne Produktänderung: Streaming einschalten (ENT-256); Anzahl der ST-Backups bei langen Kampagnen bewusst wählen (§16.4 Nr. 5) | Streaming: erster Text ≈ 4–6 s statt ≈ 23 s (H), Hauptmaßstab gleich. Backups: Plattenplatz (heute bis ≈ 5 GB bei 5.000 Nachrichten), keine gemessene Zeitwirkung | keine | M-3, M-4 |
 | **P5** | Speicherzahl auf dem Pfad (F-P3 a/b), danach Entscheidung A3 | für Kampagnen ab ≈ 2.500 Nachrichten nötig (§16.4 Nr. 4) | ENT-321/338; A3: ENT-258/271 | 5.000er-Messung auf dem P1/P2-Stand |
 
 **Nicht in die nahe Zukunft:**

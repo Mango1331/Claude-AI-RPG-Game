@@ -1,3 +1,5 @@
+import { persistView } from './persist_view.js';
+
 // ST 1.19's active-chat save wrapper swallows errors. Pin identity before any await.
 export function chatOrigin(c) {
     const card = c.characters?.[c.characterId], file = c.getCurrentChatId();
@@ -21,7 +23,7 @@ export async function decodeSave(options) {
     return data;
 }
 
-export function createChatPersistence({ request, headers, active, locks, changed = () => {}, settled = () => {} }) {
+export function createChatPersistence({ request, headers, active, locks, compact = () => true, changed = () => {}, settled = () => {} }) {
     const queues = new Map();
     const matching = o => { try { return originKey(chatOrigin(active())) === originKey(o); } catch { return false; } };
     async function queue(key, fn) {
@@ -40,7 +42,10 @@ export function createChatPersistence({ request, headers, active, locks, changed
         return true;
     }
     async function write(data, isCurrent = () => true) {
-        const frozen = structuredClone(data), key = originKey(frozen);
+        const project = compact() ? persistView : messages => messages;
+        const messages = project(data.chat.slice(1));
+        const frozen = structuredClone({...data, chat: [data.chat[0], ...messages]}), key = originKey(frozen);
+        const liveSignature = () => recordSignature(project(active().chat));
         if (!matching(frozen) || !isCurrent()) throw new Error('Stale origin chat save');
         const meta = frozen.chat[0]?.chat_metadata;
         if (!meta) throw new Error('Missing chat metadata');
@@ -53,7 +58,7 @@ export function createChatPersistence({ request, headers, active, locks, changed
             // ST can serialize the same current content twice before its gzip fetch is dispatched.
             // Rebase only an entirely identical snapshot. It still goes through a real write/read-back;
             // no rejected or merely 'superseded' payload is ever acknowledged here.
-            if (frozenSignature !== recordSignature(active().chat)
+            if (frozenSignature !== liveSignature()
                 || canonical({...meta,avereth_save_revision:0}) !== canonical({...active().chatMetadata,avereth_save_revision:0}))
                 throw new Error('Older native save revision');
             baseRevision = activeRevision;
@@ -65,28 +70,28 @@ export function createChatPersistence({ request, headers, active, locks, changed
         return queue(key, async () => {
             if (!matching(frozen) || !isCurrent()) throw new Error('Stale origin chat save');
             // Reject a delayed native snapshot after in-memory game/input changes.
-            if (frozenSignature !== recordSignature(active().chat)) throw new Error('Stale chat snapshot');
+            if (frozenSignature !== liveSignature()) throw new Error('Stale chat snapshot');
             const priorResponse = await request('/api/chats/get', {method:'POST',headers:headers(),body:JSON.stringify(origin)});
             if (!priorResponse.ok) throw new Error('Cannot check prior chat revision');
             const prior = await priorResponse.json();
             if (Number(prior?.[0]?.chat_metadata?.avereth_save_revision || 0) > baseRevision)
                 throw new Error('Another writer advanced this chat; reload before continuing');
-            if (!matching(frozen) || !isCurrent() || frozenSignature !== recordSignature(active().chat)
+            if (!matching(frozen) || !isCurrent() || frozenSignature !== liveSignature()
                 || canonical({...meta,avereth_save_revision:0}) !== canonical({...active().chatMetadata,avereth_save_revision:0}))
                 throw new Error('Stale origin or records before write');
             const response = await request('/api/chats/save', {method:'POST',headers:headers(),body:JSON.stringify({...frozen,force:false})});
             if (!response.ok) throw new Error(`Chat save failed (${response.status})`);
             await verify(origin, frozen.chat, frozenSignature);
             if (matching(frozen) && isCurrent() && active().chatMetadata.avereth_save_revision === saveRevision
-                && recordSignature(active().chat)===frozenSignature
+                && liveSignature()===frozenSignature
                 && canonical(active().chatMetadata)===canonical(meta)) changed('saved', key);
             return response;
         }).catch(e => { changed('error', key, e); throw e; });
     }
     async function save(c, isCurrent = () => true) {
         const origin = chatOrigin(c);
-        const snapshot = structuredClone([{chat_metadata:c.chatMetadata || {},user_name:'unused',character_name:'unused'},...c.chat]);
+        const snapshot = [{chat_metadata:c.chatMetadata || {},user_name:'unused',character_name:'unused'},...c.chat];
         return write({...origin,chat:snapshot}, isCurrent);
     }
-    return { save, write, verify: (origin, snapshot) => verify(origin, snapshot), matching, pending: () => queues.size > 0 };
+    return { save, write, verify: (origin, snapshot) => verify(origin, compact() ? [snapshot[0], ...persistView(snapshot.slice(1))] : snapshot), matching, pending: () => queues.size > 0 };
 }

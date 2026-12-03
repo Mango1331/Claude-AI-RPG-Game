@@ -1,3 +1,5 @@
+import { campaignStart, parseBuild, compareBuilds } from './campaign_start.js';
+export { campaignStart, parseBuild, compareBuilds };
 import { knownRouteTarget, explicitJourneyClause } from './known_routes.js';
 import { travelById, travelCommands } from './travel_options.js';
 import {SurrenderTransferError} from './commands.js';
@@ -112,27 +114,6 @@ export const FLAGLESS_SINCE = '4.3.0-c.6.6.130';
  * (membership by name, only inside the level window) and is refused, never silently reinterpreted.
  */
 export const CONTRACT_SINCE = '4.3.0-c.6.6.132';
-
-/** "4.3.0-c.6.6.130" -> [4, 3, 0, 6, 6, 130], compared numerically; null when unreadable. */
-export function parseBuild(version) {
-    const m = /^(\d+)\.(\d+)\.(\d+)-c\.(\d+)\.(\d+)\.(\d+)$/.exec(String(version ?? ''));
-    return m ? m.slice(1).map(Number) : null;
-}
-
-export function compareBuilds(a, b) {
-    for (let i = 0; i < Math.max(a.length, b.length); i++) if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) - (b[i] ?? 0);
-    return 0;
-}
-
-/** The campaign.started record of the chat, read from the stored record itself: an edited greeting (its text no longer
- * matching the record) must not hide which protocol the campaign was started on. */
-export function campaignStart(chat) {
-    for (const m of chat) {
-        const e = (rec(m)?.events || []).find((x) => x?.t === 'campaign.started');
-        if (e) return e.d || {};
-    }
-    return null;
-}
 
 /** null when the chat holds no campaign yet or a supported one; else why not, and the notice the host shows. */
 export function campaignSupport(chat) {
@@ -1086,7 +1067,29 @@ function display(msg, content, before, reply, hud) {
     const panel = worldPanel(before, content, reply);
     const view = boardView(reply.state || before, content, before.last?.outcome?.board) + renderHud(reply.state || before, content, hud);
     showPanel(msg, panel, view, { playerFacing: true });
-    return { panel: panel || undefined, hud: view || undefined };
+    const recipe = { mode: hud, eventCount: reply.events?.length ?? null };
+    if (reply.opened) recipe.opened = reply.opened;
+    if (reply.failed) recipe.failed = reply.failed;
+    if (!reply.events && reply.system?.length) recipe.system = reply.system;
+    return { panel: panel || undefined, hud: view || undefined, ...(panel || view ? {reply_view: recipe} : {}) };
+}
+
+/** Restore only an actually visible (or newly selected) reply. No job, event, save or model call. */
+export function restoreStoredReply(chat, id, content, projection) {
+    const msg = chat[id], r = rec(msg), recipe = r?.reply_view;
+    if (!recipe || r.panel || r.hud || !activeMessage(msg) || msg.avereth_unplayed || r.text_hash !== hash32(msg.mes)) return false;
+    const before = projection.before(chat, id);
+    if (before.errors.length) return false;
+    const after = recipe.eventCount === null ? before : projection.before(chat, id + 1);
+    if (after.errors.length) return false;
+    const reply = {state: after.state, system: recipe.system || r.system, rejected: r.rejected, opened: recipe.opened, failed: recipe.failed};
+    if (recipe.eventCount !== null) reply.events = r.events.slice(0, recipe.eventCount);
+    const target = { mes: msg.mes, extra: {} };
+    const view = display(target, content, before.state, reply, recipe.mode);
+    if (view.panel) r.panel = view.panel;
+    if (view.hud) r.hud = view.hud;
+    if (msg.extra.display_text == null && target.extra.display_text) msg.extra.display_text = target.extra.display_text;
+    return !!(view.panel || view.hud);
 }
 
 /**

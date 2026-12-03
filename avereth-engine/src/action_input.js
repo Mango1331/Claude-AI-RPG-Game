@@ -1,3 +1,4 @@
+import { compactCampaign } from './v4/campaign_start.js';
 import { lineBand, projectedStep } from './party_line.js';
 import {negotiators,checkTerms,counterConsentError,identifiesRecipient} from './v4/surrender.js';
 // Host-owned typed choices. These are inputs to the existing Engine, never events or model authority.
@@ -26,9 +27,33 @@ import { placeName } from './v4/domain.js';
 const canonical = x => JSON.stringify(x,(_k,v)=>v && typeof v==='object' && !Array.isArray(v)
     ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v);
 export const actionInputHash = input => input ? hash32(canonical(input)) : null;
-export const actionPrefix = (chat,end=chat.length) => hash32(canonical(chat.slice(0,end).filter(m=>!m.avereth_inactive && !m.avereth_unplayed).map(m=>({
-    user:!!m.is_user,system:!!m.is_system,text:m.mes,swipe:m.swipe_id ?? 0,record:m.extra?.avereth,
-}))));
+// Derived views and timing diagnostics cannot authorize a different action. Keep the
+// complete gameplay payload, input binding, extraction outcome and swipe identity.
+function revisionRecord(record) {
+    if (!record) return record;
+    const {panel, hud, reply_view, perf, narration, ...proof} = record;
+    if (narration?.empty) proof.narration = {empty:true};
+    for (const key of ['extraction', 'plan', 'interp', 'board', 'forge']) {
+        const value = proof[key];
+        if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+        const {ms, llm, ...rest} = value;
+        proof[key] = rest;
+    }
+    if (Array.isArray(proof.events)) proof.events = proof.events.map(event => {
+        if (!['cmd.interpreted', 'extract.applied', 'extract.failed'].includes(event?.t) || event.d?.ms === undefined) return event;
+        const {ms, ...data} = event.d;
+        return {...event, d: data};
+    });
+    return proof;
+}
+export function actionPrefix(chat, end = chat.length) {
+    const compact = compactCampaign(chat);
+    return hash32(canonical(chat.slice(0, end).filter(m => !m.avereth_inactive && !m.avereth_unplayed).map(m => ({
+        user: !!m.is_user, system: !!m.is_system, text: m.mes, swipe: m.swipe_id ?? 0,
+        record: compact ? revisionRecord(m.extra?.avereth) : m.extra?.avereth,
+        ...(compact && m.extra?.avereth_action_input ? {input: m.extra.avereth_action_input} : {}),
+    }))));
+}
 export const actionInputOf = msg => msg?.extra?.avereth_action_input || null;
 export const sameActionInput = (a,b) => actionInputHash(a)===actionInputHash(b);
 const refusal = reason => ({ok:false,reason});

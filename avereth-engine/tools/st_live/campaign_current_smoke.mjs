@@ -108,6 +108,18 @@ async function afterContractV2({ page, calls, idle, state, purposesSince, setRep
 
 /** Regenerate and Edit, after campaign279's last reload (its continuation "I thank Hild …" is the last exchange). */
 async function afterRevision({ page, base, calls, idle, getDriver, setDriver, purposesSince, setReplies, checks, notes, reloaded }) {
+    // F12-1: the preceding reload selected the first of two genuine swipes. Check
+    // the stored alternatives as well as the visible answer before regenerating it.
+    checks.compactSwipeReceipt = await page.evaluate(async () => {
+        const c = SillyTavern.getContext(), card = c.characters[c.characterId];
+        const response = await fetch('/api/chats/get', {method:'POST', headers:c.getRequestHeaders(),
+            body:JSON.stringify({avatar_url:card.avatar, ch_name:card.name, file_name:c.getCurrentChatId()})});
+        if (!response.ok) return false;
+        const saved = (await response.json()).at(-1);
+        return !!saved?.extra?.display_text && saved.swipe_info?.length >= 2 && saved.swipe_info.every(s =>
+            s.extra?.avereth?.reply_view && s.extra.avereth.extraction?.status === 'applied' &&
+            !s.extra.avereth.hud && !s.extra.avereth.panel && !s.extra.display_text);
+    });
     // ---- Regenerate the last reply: the same message, its record and plan reused; narrator and extractor only
     const before = await mech(page, base);
     let n = calls.length;

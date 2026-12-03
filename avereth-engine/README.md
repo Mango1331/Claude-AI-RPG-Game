@@ -2,7 +2,7 @@
 
 Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extension**. Der Planner interpretiert die Spielerhandlung, die Engine bucht deterministische Fakten (Regeln, Würfel, Besitz, Geld, Kampf, Quests, Zeit), der Erzähler erzählt, der Extraktor erfasst gültige Weltfolgen. Keine Abhängigkeiten, kein Server, keine Datenbank; läuft im Browser (SillyTavern) und in Node (Tests).
 
-**Aktueller Build:** 4.3.0-c.6.6.283 (Atmosphäre: Hintergründe, Musik, Umgebungsgeräusche) auf `experiment/211-openrouter-helper-single-runner` (einziger fortlaufender Entwicklungsbranch). Projektstand, verbindlicher Kanon, Arbeitsweise und Register stehen auf `main`: `03_AKTUELLER_PROJEKTSTAND.md`, `02_DESIGN_KANON.md`, `01_ARBEITSWEISE_GPT_CODEX.md`, `ideenregister/`.
+**Aktueller Build:** 4.3.0-c.6.6.284 (kompakte Speicherform für Kampagnenanzeigen) auf `experiment/211-openrouter-helper-single-runner` (einziger fortlaufender Entwicklungsbranch). Projektstand, verbindlicher Kanon, Arbeitsweise und Register stehen auf `main`: `03_AKTUELLER_PROJEKTSTAND.md`, `02_DESIGN_KANON.md`, `01_ARBEITSWEISE_GPT_CODEX.md`, `ideenregister/`.
 
 ## Installation
 

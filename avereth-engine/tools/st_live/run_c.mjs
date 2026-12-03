@@ -12,6 +12,7 @@ import { campaign277Smoke, campaign277Response } from './campaign277_smoke.mjs';
 import { campaign278Smoke, campaign278Response, CAMPAIGN278_FORCE } from './campaign278_smoke.mjs';
 import { line279Smoke, line279Response } from './line279_smoke.mjs';
 import { campaignBaseResponse, CAMPAIGN_BASE_FORCE } from './campaign_base_smoke.mjs';
+import { PLANNER_VERSION } from '../../src/v4/planner.js';
 import { campaignCurrentSmoke, CAMPAIGN_CURRENT_FORCE } from './campaign_current_smoke.mjs';
 import {campTurns, campSmoke} from './user07_camp_smoke.mjs';
 import { hostCostSmoke } from './host_cost_smoke.mjs';
@@ -821,7 +822,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
     fightOpened: S('burrow').state?.encounter === true && S('burrow').state.foes.length === 3,
     // 1 alias: Flame Lance on B, booked by the engine; A's own reading (kept in the record) was a Basic Attack
     aliasBooksFlameLance: S('alias').look.pcSteps[0]?.skill === 'mage.flame_lance' && S('alias').look.pcSteps[0]?.target === B && S('alias').state.mp === S('burrow').state.mp - 16
-        && S('alias').look.record?.plan?.version === 'plan-c0.4' && S('alias').look.record?.ir?.reason === 'planner'
+        && S('alias').look.record?.plan?.version === PLANNER_VERSION && S('alias').look.record?.ir?.reason === 'planner'
         && /Alaric: Flame Lance → Barkscorpion B|Flame Lance/.test(engineOf(narratorFor('alias')[0])) && !/Alaric[^\n]*Basic Attack/.test(engineOf(narratorFor('alias')[0])),
     aliasA0WasBasicAttack: S('alias').look.record?.plan?.a0?.skill === 'mage.basic_attack',
     // 2 the safety catch: a question in a System panel, nothing spent, no narrator call

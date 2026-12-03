@@ -2,6 +2,7 @@
 
 | Datei | Inhalt |
 |---|---|
+| [BUILD_284_SPEICHERFORM.md](BUILD_284_SPEICHERFORM.md) | Kompakte Kampagnenanzeigen, Rückleseprüfung, Browserprobe und Messung |
 | [TESTS.md](TESTS.md) | Testprofile, Replay-Referenz, Hostintegration: welche Befehle es gibt |
 | [ST_SMOKE_ISOLATED.md](ST_SMOKE_ISOLATED.md) | isolierte SillyTavern-Sandbox mit Mockprovider |
 | [LIVE_RUNNER.md](LIVE_RUNNER.md) | natürliche Läufe gegen einen echten Provider; nur nach ausdrücklicher Freigabe |

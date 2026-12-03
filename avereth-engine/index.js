@@ -18,7 +18,7 @@ import { actionStatusView } from './src/action_status.js';
 //                              the narrator card's lorebook (lorebook/, docs/LOREBOOK.md) activates the right entries
 import { loadContentPack } from './src/content.js';
 import { onEdited, foldChat, foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, reportRequest, applyReportAnswer, rec, setRec } from './src/host.js';
-import { RECORD_V4, prepareGenerationAsync, processReplyAny, runExtraction, applyExtraction, pendingExtraction, campaignRuntime, campaignPath, campaignSupport, onEditedV4, onSwipedV4, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
+import { RECORD_V4, prepareGenerationAsync, processReplyAny, runExtraction, applyExtraction, pendingExtraction, campaignRuntime, campaignPath, campaignSupport, onEditedV4, onSwipedV4, restoreStoredReply, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
 import { createNarratorRecovery, narratorProviderResponse, providerResponseError } from './src/v4/narrator_recovery.js';
 import { verifySavedChat } from './src/v4/continuation.js';
 import { createWorldJobs } from './src/v4/world_jobs.js';
@@ -44,7 +44,7 @@ import { statusModel } from './src/ui/model/status.js';
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
 const LORE_KEY = 'avereth_lore_keys';
-const DEFAULTS = { enabled: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, settingsRev: SETTINGS_REV };
+const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, settingsRev: SETTINGS_REV };
 const REPORT_WAIT_MS = 60000; // the next turn waits this long at most for a report still being asked for
 const LLM_TIMEOUT_MS = 120000;
 
@@ -568,7 +568,7 @@ const narratorRecovery = createNarratorRecovery({
 // ST 1.19 exposes request-ready but no structured generation-error event.
 // Observe only its exact non-streaming Narrator request; all other fetches are untouched.
 const hostFetch = globalThis.fetch.bind(globalThis);
-persistence = createChatPersistence({request:hostFetch,headers:()=>ctx().getRequestHeaders(),active:ctx,locks:globalThis.navigator?.locks,settled:refreshActionStatus,
+persistence = createChatPersistence({request:hostFetch,headers:()=>ctx().getRequestHeaders(),active:ctx,locks:globalThis.navigator?.locks,compact:()=>settings().compactHistory !== false,settled:refreshActionStatus,
     changed:(status,key,error)=>{
         try {if(key!==originKey(chatOrigin(ctx())))return;}catch{return;}
         if(status==='saved')persistenceBlocked=null;
@@ -776,7 +776,8 @@ async function onMessageEdited(messageId) {
             const msg = c.chat[Number(messageId)];
             setTimeout(() => { if (ctx().chat[Number(messageId)] === msg) rerender(c,Number(messageId)); },0);
         }
-        for (const row of r.changedRows || []) rerender(c, row);
+        if (restoreStoredReply(c.chat, Number(messageId), content, projection)) rerender(c, Number(messageId));
+        for (const row of r.changedRows || []) { restoreStoredReply(c.chat, row, content, projection); rerender(c, row); }
         if (r.refused) toastr.warning(`Avereth Engine: ${r.refused}`);
         await saveAtOrigin(c);
         renderDebug();
@@ -875,6 +876,7 @@ function mountSettings() {
         <option value="open">Open</option>
         <option value="off">Off</option>
       </select></label>
+      <label class="avereth-row" title="Die letzten 20 Antworten behalten ihre Anzeige. Ältere Anzeigen werden beim Lesen rekonstruiert."><input type="checkbox" id="avereth_compact_history"> Ältere Kampagnenanzeigen kompakt speichern</label>
       <label class="avereth-row" title="E4: a short card under the last answers: what changed (place, time, resources, items, quests); display only"><input type="checkbox" id="avereth_turncards"> Zugkarte „Was hat sich geändert?“</label>
       <label class="avereth-row" title=".277 (decision E4): the old character and party HUD in every answer; hidden by default (the status bar, the tabs and the World panel show the same and more); nothing stored changes"><input type="checkbox" id="avereth_legacyhud"> Altes Charakter- und Party-HUD in den Antworten zeigen</label>
       <label class="avereth-row" title="E5: a background image from your own SillyTavern backgrounds folder by place and time of day; a chat background you locked in SillyTavern always wins"><input type="checkbox" id="avereth_scenebg"> Automatische Hintergrundbilder</label>
@@ -920,6 +922,7 @@ function mountSettings() {
     bind('avereth_rules', 'rulesBudget', Number);
     bind('avereth_recent', 'recentTurns', Number);
     bind('avereth_history', 'historyTurns', Number);
+    bind('avereth_compact_history', 'compactHistory');
     bind('avereth_strip', 'stripTrackers');
     bind('avereth_recover', 'recoverReports');
     bind('avereth_depth', 'depth', Number);
@@ -1084,6 +1087,21 @@ function runBackground(chatChanged) {
     }
     const c = ctx();
     const ev = c.eventTypes || c.event_types;
+    const chatElement = document.querySelector('#chat');
+    function restoreRow(id) {
+        const now = ctx();
+        if (settings().enabled && content && restoreStoredReply(now.chat, id, content, projection)) rerender(now, id);
+    }
+    function restoreVisible() {
+        for (const row of chatElement?.querySelectorAll('.mes[mesid]') || []) restoreRow(Number(row.getAttribute('mesid')));
+    }
+    // ST prepends older rows when the player opens more history. Restoring only the new
+    // elements avoids replaying the transcript whenever a message body is reformatted.
+    if (chatElement) new MutationObserver(changes => {
+        for (const change of changes) for (const node of change.addedNodes)
+            if (node.matches?.('.mes[mesid]')) restoreRow(Number(node.getAttribute('mesid')));
+    }).observe(chatElement, {childList:true});
+    restoreVisible();
     installDraftActions(document);
     if (ev.STREAM_TOKEN_RECEIVED) c.eventSource.on(ev.STREAM_TOKEN_RECEIVED, bindStreamReply);
     c.eventSource.on(ev.MESSAGE_RECEIVED, onMessageReceived);
@@ -1110,6 +1128,7 @@ function runBackground(chatChanged) {
         projection.invalidate('all');
         sceneHistory.reset();
         if (settings().enabled && content && campaignRuntime(ctx().chat) === 'v4') refreshRevisionDisplay(ctx().chat);
+        restoreVisible();
         actionStatus='Bereit'; // transient phase labels belong to the chat being left, not its successor
         generationRequest++;
         narrationStart = null;
@@ -1130,7 +1149,8 @@ function runBackground(chatChanged) {
             clearRevisionContext();
             if (t === ev.MESSAGE_SWIPED) {
                 const rows = onSwipedV4(now.chat, Number(id));
-                for (const row of rows) rerender(now, row);
+                restoreRow(Number(id));
+                for (const row of rows) { restoreRow(row); rerender(now, row); }
                 // A new empty swipe is still being generated. Only selection of an existing
                 // recorded answer needs an immediate receipt in place of ST's deferred save.
                 const selected = now.chat[Number(id)];

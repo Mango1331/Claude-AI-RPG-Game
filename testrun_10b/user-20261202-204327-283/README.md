@@ -2,7 +2,7 @@
 
 **[Fachplan für Claude · lokale Händlersuche und Handels-HUD](FACHPLAN_REISE_UND_HANDELS_HUD.md)** · Umsetzungsgrundlage nach ENT-400 mit Abnahmekriterien für M61/M62 und das gerenderte Handels-Panel.
 
-**[Umsetzung durch Claude](UMSETZUNG.md)** · Produktcommit `2dcdcd7a` (Planner `plan-c0.5`, Erzählerkarte .282 unverändert), Abnahme R1–R3/H1–H2, Replay und Restbefunde. Der unabhängige Diffreview steht aus.
+**[Umsetzung durch Claude](UMSETZUNG.md)** · Produktcommit `2dcdcd7a` (Planner `plan-c0.5`, Erzählerkarte .282 unverändert), Abnahme R1–R3/H1–H2, Replay und Restbefunde. [GPT-Diffreview des Fixpatches](GPT_DIFFREVIEW_FIXPATCH.md) abgeschlossen: Originalzug und Handels-HUD bestätigt, ausdrücklich begrenztes Straßenende offen.
 
 Persönlicher Spieltest vom 02./03.12.2026. Beginn am 02.12. gegen 20:43 Uhr deutscher Zeit. Neue Kampagne in Glassmere, Seed `777704589`. Das Archiv reicht von M0 bis M62. User23 am selben Tag begann in Ashbridge mit Seed `1729107970`. Die beiden Kampagnen werden getrennt gezählt.
 

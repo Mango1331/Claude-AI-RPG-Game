@@ -13976,13 +13976,13 @@
    "id": "TECH-20",
    "domaene": "TECH",
    "titel": "F1 – gemeinsamer inkrementeller Revisionsdienst",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Forschung F, 30.11.2026)",
     "hinweis": "Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen."
    },
-   "besitzstand": "",
+   "besitzstand": "F-P11 auf Build .284 (0fe1ba53). In neuen V4-Kampagnen bleiben HUD-Präfix und Entwurfsbindung beim Wechsel zwischen Arbeits- und Speicherform stabil. Reale Eingabe-, Swipe- und Weltänderungen werden weiterhin erkannt.",
    "rest": "Ein inkrementeller Fingerabdruck je Nachricht, gemeinsamer Dienst für die vier Ganzchat-Pfade, kanonische Berechnung möglichst einmal. Unveränderten Präfix und Änderungen an beliebigen alten Nachrichten, Swipes und Records sicher erkennen.",
    "beobachtung": "Ganzchat-Fingerabdrücke und wiederholte Voll-Folds als messbarer Engpass; 5.000-Nachrichten actionPrefix 567 ms (offline). Fachplan F: Prototyp 5,3 ms warme Abfrage statt 691 ms actionPrefix bei 5.000 Nachrichten, Vollabgleich 723 ms; fremde In-place-Mutation ohne Revisionswechsel nicht erkannt. Aktualitätsnachweis vor autoritativer Buchung, gleichwertiger Persistenzbeweis; actionPrefix mit F12-1 abstimmen. T6: Revisionsdienst mit aktueller Delete/Edit/Swipe/Regenerate-Gegenprobe, abhängige Geld-/XP-Buchungen prüfen; Cache darf still inkonsistenten Verlauf nicht als gültig erklären. GPT-280-06: rebaseKept auf tatsächlich gebuchten passenden Anweisungsrecord und unveränderte Chat-/Entwurfsrevision beschränken; fremdes Edit/Swipe/fehlgeschlagenen Send als gezielte Host-Schutzprobe, kein nachgewiesener realer Datenverlust. F12/F6 Schutz bleibt.",
    "bedingung": "Verify gegen bisherige Funktionen, In-place-Änderungen, asynchrone Antworten, parallele Schreiber, Hosttests; F1/F2 zusammen planen.",
@@ -14028,6 +14028,10 @@
     [
      "Unabhängiger GPT-Diffreview .280 und Restabgleich",
      "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
+    ],
+    [
+     "Produktumsetzung F12-1 und Gegenproben auf .284",
+     "recherche/AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md#umsetzung-f12-1"
     ]
    ]
   },
@@ -14035,14 +14039,14 @@
    "id": "TECH-21",
    "domaene": "TECH",
    "titel": "F2 – verifizierte Persistenz und rekonstruierbare historische Anzeigen",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Forschung F, 30.11.2026)",
     "hinweis": "Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen."
    },
-   "besitzstand": "",
-   "rest": "Weniger Klone und Signaturen je Speicherung, effizienter Integritätsnachweis bei unverändertem Schutz; alte abgeleitete Anzeigen kompakt speichern und bei Bedarf rekonstruieren.",
+   "besitzstand": "F12-1 auf Build .284 (0fe1ba53). Die letzten 20 aktiven Antworten behalten ihre Anzeige. Ältere Anzeigen, Swipes und Editrevisionen sind aus Zustand und Renderangaben rekonstruierbar. Native und Engine-Speicherungen prüfen die tatsächlich geschriebene Form.",
+   "rest": "F12-2: weniger Klone und Signaturen je Speicherung sowie effizienter Integritätsnachweis bei unverändertem Schutz. K1-Wiederaufnahme, K2-Einzeleffekt und eine etwaige Diagnosekürzung sind gesondert zu beurteilen.",
    "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen. Fachplan F: 143/143 historische Anzeigen auf .277 rekonstruierbar, 50–62 % Anzeigen inkl. Swipes; Offline-Entlastung −43 % Speicherzeit. Fünf Speicherungen je Zug aus Code abgeleitet; Hostwartezeit nicht gemessen. 20 Antworten als Richtwert; Diagnose-/Originaldaten erhalten, aktueller Renderer/Revisionspfad prüfen; weniger Saves nur mit Beweis. HTTP-Fallback ohne falsches Lock-Versprechen. Dungeon-Historie, Leistungs-/Erstsiegbelege und Revisionen sind mechanische Daten, keine kürzbaren alten Anzeigen; F12/F6 nicht zur Entfernung solcher Belege nutzen. T5/T6: alte Angebote/PP-Schlüssel/career.seen mechanisch relevante Historie nicht blind kürzen; Revisionsbeweis/gleichwertige Einmaligkeit erhalten. .280 (502b4c76): Fable U1 umgesetzt (Altpanel nicht mehr gespeichert); die Persistenzarbeit von F2 bleibt offen. GPT-280-Review U1: Altpanel wird bei worldOnly nicht mehr gespeichert/gerendert, characterRows und Vorschau aber noch berechnet. Gemessene Speicherentlastung nicht mit vollständiger CPU-Vermeidung verwechseln; bei F12/F5 bündeln, kein eigener Patch.",
    "bedingung": "F1/F2 gemeinsam planen; echte ST-Speicherrennen, Fehler und Reload/Swipe/Edit/Regenerate; Hostmessung bei 1.000/2.500/5.000 Nachrichten. Getrennte Ablage nur bei verbleibendem nachgewiesenem Bedarf und gesonderter Entscheidung.",
    "leitplanke": "Keine zweite Wahrheit, kein Verlust von Events, Prosa, Swipe-Records oder Belegen; Revisionsnummer/Dateigröße allein unzureichend.",
@@ -14109,6 +14113,10 @@
     [
      "Unabhängiger GPT-Diffreview .280 und Restabgleich",
      "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
+    ],
+    [
+     "Produktumsetzung F12-1 und Gegenproben auf .284",
+     "recherche/AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md#umsetzung-f12-1"
     ]
    ]
   },

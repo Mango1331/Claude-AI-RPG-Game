@@ -1,0 +1,89 @@
+{
+  "original": {
+    "normal": {
+      "beforeRetry": "applied",
+      "after": "applied",
+      "extractorCalls": 1,
+      "saves": [
+        "ok",
+        "ok"
+      ],
+      "completed": [
+        {
+          "persisted": true,
+          "status": "applied"
+        }
+      ],
+      "ui": [],
+      "errors": []
+    },
+    "retry": {
+      "beforeRetry": "pending",
+      "after": "applied",
+      "extractorCalls": 1,
+      "saves": [
+        "failed",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "completed": [
+        {
+          "persisted": true,
+          "status": "applied"
+        }
+      ],
+      "ui": [
+        "Gespeichert"
+      ],
+      "errors": [
+        "Error: Probe: #3 fehlgeschlagen"
+      ]
+    }
+  },
+  "prototype": {
+    "normal": {
+      "beforeRetry": "applied",
+      "after": "applied",
+      "extractorCalls": 1,
+      "saves": [
+        "ok",
+        "ok"
+      ],
+      "completed": [
+        {
+          "persisted": true,
+          "status": "applied"
+        }
+      ],
+      "ui": [],
+      "errors": []
+    },
+    "retry": {
+      "beforeRetry": "pending",
+      "after": "pending",
+      "extractorCalls": 2,
+      "saves": [
+        "failed",
+        "ok",
+        "ok"
+      ],
+      "completed": [
+        {
+          "persisted": false,
+          "status": "pending"
+        },
+        {
+          "persisted": false,
+          "status": "pending"
+        }
+      ],
+      "ui": [
+        "Weltabgleich weiterhin offen"
+      ],
+      "errors": [
+        "Error: Probe: #3 fehlgeschlagen"
+      ]
+    }
+  }
+}

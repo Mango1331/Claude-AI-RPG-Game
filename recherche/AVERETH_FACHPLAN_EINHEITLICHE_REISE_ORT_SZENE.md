@@ -1,12 +1,12 @@
 # Avereth – Fachplan: einheitliche Reise-, Orts- und Szenenbuchung
 
-Claude · 3. Dezember 2026 · **Korrigierte Fassung 3** nach GPT-Fachplanreview, GPT-Restreview und Nutzerentscheidungen. Ersetzt die Fassungen `61bc9286` und `13306f10`. Nach dem Restreview ist nur noch die Prüfung der in 0.2 genannten Vertragsstellen vorgesehen.
+Claude · 3. Dezember 2026 · **Abschließende Fassung 3.1** nach GPT-Fachplanreview, GPT-Restreview, GPT-Abschlussprüfung und Nutzerentscheidungen. Ersetzt die Fassungen `61bc9286`, `13306f10` und `d74a2871`. Eingearbeitet ist die Abschlussentscheidung zur Spielkontinuität (0.3). **Die Planungsphase ist abgeschlossen.** Eine weitere Reviewschleife ist nicht vorgesehen; die Umsetzung beginnt auf ausdrücklichen Auftrag mit E0.
 
 | | |
 |---|---|
-| **Quellenstand** | `main` `cfd287ec`; Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` `0fe1ba53` (= Produktreferenz .284, `4.3.0-c.6.6.284`). Codeangaben beziehen sich darauf, relativ zu `avereth-engine/src/v4/`, sofern nicht anders angegeben. |
-| **Fachliche Grundlage** | [Work-Bericht](AVERETH_REISE_ORT_ARCHITEKTUR_WORK.md) · [Claude-Bericht](AVERETH_REISE_ORT_ARCHITEKTUR_CLAUDE.md) · [Work-Gegenreview](AVERETH_REISE_ORT_ARCHITEKTUR_WORK_REVIEW_CLAUDE.md) · [Claude-Gegenreview](AVERETH_REISE_ORT_ARCHITEKTUR_CLAUDE_REVIEW_WORK.md) · [GPT-Fachplanreview](AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE_GPT_REVIEW.md) · [GPT-Restreview](AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE_GPT_RESTREVIEW.md) · [Arbeitsweise](../01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](../02_DESIGN_KANON.md) |
-| **Beschlossene Richtung** | Works Architektur B mit den bestätigten Präzisierungen der Gegenreviews; Nutzerentscheidungen N1/N2 und Priorität vom 03.12.2026 (1.4) |
+| **Quellenstand** | `main` `e49ffa65` (Fassung 3 auf `cfd287ec`); Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` `0fe1ba53` (= Produktreferenz .284, `4.3.0-c.6.6.284`). Codeangaben beziehen sich darauf, relativ zu `avereth-engine/src/v4/`, sofern nicht anders angegeben. |
+| **Fachliche Grundlage** | [Work-Bericht](AVERETH_REISE_ORT_ARCHITEKTUR_WORK.md) · [Claude-Bericht](AVERETH_REISE_ORT_ARCHITEKTUR_CLAUDE.md) · [Work-Gegenreview](AVERETH_REISE_ORT_ARCHITEKTUR_WORK_REVIEW_CLAUDE.md) · [Claude-Gegenreview](AVERETH_REISE_ORT_ARCHITEKTUR_CLAUDE_REVIEW_WORK.md) · [GPT-Fachplanreview](AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE_GPT_REVIEW.md) · [GPT-Restreview](AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE_GPT_RESTREVIEW.md) · [GPT-Abschlussprüfung](AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE_GPT_ABSCHLUSSREVIEW.md) · [Arbeitsweise](../01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](../02_DESIGN_KANON.md) |
+| **Beschlossene Richtung** | Works Architektur B mit den bestätigten Präzisierungen der Gegenreviews; Nutzerentscheidungen N1/N2, Priorität und Spielkontinuität vom 03.12.2026 (1.4) |
 | **Was dieser Fachplan ist** | Spezifikation, Verbraucherkarte, Rückbaumatrix, Etappenplan, Abnahme. Keine Produktimplementierung, keine Test-, Kanon- oder Registeränderung, keine Provideraufrufe. |
 
 **Kennzeichnung im Text**
@@ -24,8 +24,9 @@ Claude · 3. Dezember 2026 · **Korrigierte Fassung 3** nach GPT-Fachplanreview,
 - Dazu kommen Sonderwege: Handelsweg, rekonstruierte Fortsetzung, Torbindung über Aliasnamen.
 - Über denselben Ortswechsel stimmen `expected`, `answer.scene`, `arrive.at` und `reportedEndpoints` getrennt ab.
 - Folge: Ausdrücklich gewählte freie Wege scheitern, gebuchte Ankünfte verlieren ihre Folgen, und die Spieler brauchen Zusatzzüge. Laut Nutzer ist das inzwischen ein wesentliches Spielproblem.
+- Ob eine Abweichung zwischen Erzählung und Speicherung für Spieler und nächsten Erzähler sichtbar wird, hängt ebenfalls an der Meldeform. Verlässlich lösen die Rückkanäle nur bei einer abgelehnten `arrive`-Meldung aus (B17).
 
-**Lösung [PLAN].** Vier Bausteine:
+**Lösung [PLAN].** Fünf Bausteine:
 1. **Ein Bewegungsschritt je Entscheidung,** vor der Erzählung, mit gewählter räumlicher Beziehung und Zielbezug.
    - Beziehungen: annähern, aufsuchen, eintreten, austreten, suchen, weiterreisen.
    - Zielbezug: bekannte ID, zuvor gezeigter Anker, Standpunkt oder offene Suche.
@@ -37,6 +38,9 @@ Claude · 3. Dezember 2026 · **Korrigierte Fassung 3** nach GPT-Fachplanreview,
 4. **Modellvertrag:** nur optionale Felder; keine neuen Pflichtfelder, keine Reparaturaufrufe.
    - Planner: `relation`, `mark`, `after`, `guide`, `alone`.
    - Extractor: `realizes`, `step`, erweitertes `open`, `at` bei Annäherungen.
+5. **Zugabschluss (4.9):** Nach World gibt es je Zug genau einen verbindlichen Endzustand. Weicht die Erzählung davon ab, erfahren Spieler (im selben Zug), nächster Erzähler und Prompt-Historie dasselbe aus einer Quelle, in klaren Worten und mit Grund.
+
+**Vorrang (1.4, L10).** Maßstab ist die Kontinuität des ganzen Zugs, nicht die Vollständigkeit jeder einzelnen Bewegung. Nach jedem Zug gibt es eine gemeinsame, nachvollziehbare und spielbare Wirklichkeit.
 
 **Leitlinie nach Nutzerentscheidung (1.4).** Wo mehrere technisch sichere Varianten möglich sind, gilt die mit weniger Ablehnungen und weniger Spielerzügen.
 
@@ -90,6 +94,35 @@ Echte Zugangssperren (Tor, Gebühr, Kapazität, verschlossene Tür, Hindernis, D
 | R3 | Offene Entdeckung bei jeder `approach` erlaubt Ersatzorte (Tresen → neuer Markt) | **Zustimmung.** Die Erweiterung ging über das heutige Verhalten hinaus; ihre Rücknahme erzeugt keine Ablehnung, die es heute nicht schon gibt. User25 bleibt über die Ankerbindung gelöst. | Offene Entdeckung nur bei `search` und bei `reach`/`enter` mit gewähltem Ziel. `approach` erreicht einen Außenort nur über einen gebundenen Anker (Planner-`mark` oder einziger offener Anker des Gebiets). | 3.2, A8, T12 |
 | R4 | „Ein Außenort“ gegenüber mehreren Ankünften | **Zustimmung** (redaktionell) | höchstens ein **ungebundener** neuer Ort je Schritt, nämlich sein Endort; weitere Ankünfte nur an bestehenden Orten oder gebundenen Ankern | 3.2, T13 |
 
+### 0.3 Abschlussentscheidung Spielkontinuität und GPT-Abschlussprüfung
+
+**Frage.** Sichert V3 nach jedem Zug eine gemeinsame, nachvollziehbare und spielbare Wirklichkeit (Nutzerklärung, 1.4)?
+
+**Entscheidung: teilweise; ergänzt um eine Verantwortung.**
+- **V3 sichert den gebuchten Zustand:**
+  - ein Schreiber (4.5);
+  - Szenenbindung (5.1);
+  - keine Folgen eines nicht erreichten Ortes beim PC (5.3);
+  - sicherer Teilerfolg (3.5);
+  - die `auth.c`-Invariante (4.8);
+  - deutlich weniger Ablehnungen (L9).
+- **Es fehlte der Abgleich am Zugende.** Erzählung und Speicherung müssen für Spieler, nächsten Erzähler und Prompt-Historie dieselbe Wirklichkeit sein.
+  - Die .190-Rückkanäle lösen nur bei einer abgelehnten `arrive`-Meldung aus; die Zugkarte zusätzlich bei nicht erreichten Ortswechseln mit Orts-ID.
+  - Bei fehlender oder verneinter Meldung bleiben sie stumm (B17). Das sind genau die Extractor-Fehlfälle, die der Nutzer als gelegentlich hinnimmt.
+- **Die Abnahme maß Einzelschritt-Korrektheit** (Orts-ID, null Ablehnungen), nicht die Fortsetzbarkeit.
+- **Ergänzt werden** ein Leitprinzip (L10), eine Funktion (Zugabschluss, 4.9) und die Abnahmegewichtung (10).
+- **Nicht geändert:** Die Ortsregeln werden weder verschärft noch weiter verfeinert. Es gibt keine neue Architektur, keinen Modellaufruf und keine Prosaauswertung.
+
+| ID | Anlass | Änderung | Stelle |
+|---|---|---|---|
+| S1 | Nutzerklärung Spielkontinuität | verbindliche Zielvorgabe; ein Swipe ist nie nötig, um die Geschichte widerspruchsfrei zu halten | 1.4 |
+| S2 | Ablehnung ohne gemeinsames Ende; Ablehnung aus bloßer Meldeform | L10: Nichtübernahme nur aus einer Grundklasse; immer mit gebuchtem Ersatzende und Abgleich im selben Zug | 2, 2.1 (V9) |
+| S3 | stille Abweichung zwischen Erzählung und Speicherung (B17) | Zugabschluss `end` als eine Quelle für Spielerzeile (gleicher Zug), WHERE mit Brücke und Historienzeile. Auslöser ist der Endzustand, nicht ein Ablehnungsereignis. | 4.1, 4.9, 5.3, 6.1, 6.2, E1 |
+| S4 | Abnahme maß Einzelschritte | AK1–AK5 sind hart. Orts-ID, vollständige Bewegung, Ablehnungen, Zusatzzüge und `rng.n` sind berichtete Zielwerte. Neuer Fall T14. | 10, E0–E2 |
+| P1 | GPT-Abschluss: `placeTrade` ist eine Anzeigefunktion | Betriebsnachweis aus dem strukturierten X-Bericht der ganzen Antwort; `placeTrade` nur positives Zeichen; FINDS-Zeile „a business that is open“; T10 erweitert | 3.2, 3.7, T10 |
+| P2 | GPT-Abschluss: mehrdeutige Ankunft | Ort bei gleicher Berechtigung aller Kandidaten. Schrittgebundene Folgen nur, wenn gemeinsam und belegt, sonst im Zugabschluss genannt. T11 erweitert. | 4.2, T11 |
+| R3-Hinweis | GPT-Abschluss | Eindeutigkeitsrückfall nie gegen einen ausdrücklich anderen Fokus; Schutzfall T12 | 3.2, T12 |
+
 ---
 
 ## 1. Grundlagen
@@ -114,6 +147,7 @@ Echte Zugangssperren (Tor, Gebühr, Kapazität, verschlossene Tür, Hindernis, D
 | **B14** | **Neu [IST]:** Über 80 Verbraucherstellen lesen `auth.gos` mit Reisebedeutung. Beispiel: `afterTravel` verweigert spätere Kauf- und Handelsschritte, sobald `auth.gos` nicht leer ist (`commands.js:2474–2475`). Weitere: Etappe und Zeit (`world.js:700`, `1409–1432`, `2730–2767`), Halle und Abgabe (`commands.js:348`, `378`, `1986`), Übergabe (`commands.js:1564`). | GPT-ORT-05; 6.1 | `auth.gos` behält seine Bedeutung; lokale Schritte getrennt |
 | **B15** | **Neu [IST]:** Ein misslungener `attempt` meldet `status: resolved, success: false` und zählt damit als „happened“ für `needs` (`commands.js:2236`, `features.js:219–225`, `commands.js:2524`) | GPT-ORT-09 | `needs` auf einen Versuch verlangt Erfolg |
 | **B16** | **[IST]:** Ein aktives Hindernis an einem Link sperrt den Weg auch außerhalb echter Dungeons (`wayRefused`/`openWay`, `world.js:3588–3668`: „barred by … which he has not got past“) | Code | Schwellensperre ist bereits deterministisch |
+| **B17** | **[IST]:** Die .190-Rückkanäle werden an vier Stellen getrennt abgeleitet: Spielerzeile `NOT ARRIVED` und Zugkarte, WHERE-Kopf des nächsten Erzählers, Engine-Zeile der Prompt-Historie. Sie lösen nur bei einer abgelehnten `arrive`-Meldung mit Regel `no_go`/`passage`/`place`/`combat` aus. Meldet X eine erzählte Ankunft nicht oder verneint sie, bleibt die Abweichung für Spieler und Historie stumm. Bei `arrival_evidence` sieht der Spieler nur „ENGINE REFUSED … see #audit“. | `display.js:4`, `306–311`; `ui/model/turn_changes.js:85–121`; `host.js:339`, `726`; `world.js:2674`; `runtime.js:1357–1358` | Zugabschluss als eigene Verantwortung (4.9, L10) |
 
 ### 1.2 Widerlegte Erstbewertungen, die nicht in den Plan eingehen
 
@@ -152,6 +186,7 @@ Echte Zugangssperren (Tor, Gebühr, Kapazität, verschlossene Tür, Hindernis, D
 | **N1** | Plausible Standardzeiten sind akzeptiert. Keine aufwendige Sonderlogik, keine strenge Drei-Minuten-Vorgabe. Lokale Wege bleiben angemessen kurz; Reisezeit darf keine künstliche Blockade verursachen. | 4.7: lokale Schritte ohne Mindestzeit, erzählte Minuten im bestehenden Zugrahmen; Ortswechsel-Schritte behalten die heutigen Standardzeiten; eine Zeitmeldung lehnt nie eine Ankunft ab |
 | **N2** | Eine Frage nach einem Händler oder dem Weg dorthin bewirkt keine Bewegung. Eine eigene aktive Händlersuche darf unmittelbar zu einem geeigneten, erreichbaren Laden und auch hineinführen. Keine zusätzliche Bestätigung; die weniger restriktive, zuverlässigere Variante. | 3.2 `search`/`exit`: Ende auf offenem Gelände oder in einem erreichbaren Gebäude, in dem X ihn drinnen zeigt; keine Passungsablehnung |
 | **Priorität** | Freie, ausdrücklich gewählte Bewegungen sollen möglichst zuverlässig funktionieren. Keine zusätzlichen Verbote, Wortlautprüfungen oder kleinteiligen Sonderregeln. Echte Zugangssperren, Spielerhoheit und mechanische Integrität bleiben. Bei mehreren sicheren Varianten gilt die mit weniger Ablehnungen und Spielerzügen. | Leitprinzip L9; alle Wahlstellen in 3–5 folgen dieser Regel |
+| **Spielkontinuität** | Hauptziel: Die Geschichte bricht nicht und ist nach jedem Zug sinnvoll fortsetzbar. **Akzeptiert:** gelegentliche Fehldeutung durch Planner oder Extractor, unvollständige Bewegung, ein gelegentlicher zusätzlicher Spielerzug, ein anderes plausibles Ergebnis eines historischen Falls. **Nicht akzeptiert:** stille Abweichung zwischen Erzählung und Speicherung; verworfene Ankunft samt Folgen ohne nachvollziehbare Abbildung; widersprüchliche Figuren, Gefahren, Gegenstände oder Ortsangaben nach einer Ablehnung; ein nächster Zug auf anderer Wirklichkeit; technische Reparatur durch den Spieler. | L10, Zugabschluss 4.9, Abnahme 10.1 (AK1–AK5). Ein Swipe bleibt möglich, ist aber nie nötig, um die Geschichte widerspruchsfrei zu halten. |
 
 ---
 
@@ -176,6 +211,7 @@ Echte Zugangssperren (Tor, Gebühr, Kapazität, verschlossene Tür, Hindernis, D
 | L7 | **Minimaler Modellvertrag.** Bekannte Ziele brauchen keine Zusatzangaben; neue Felder sind optional; fehlende optionale Felder lösen nie einen Reparaturaufruf aus. |
 | L8 | **Bestehende Fachautoritäten bleiben:** Topologie, Tor, Gebühr, Kapazität, Fallen, PULSE, Party, Handel, Quest, Kampf, Fold. |
 | L9 | **Im Zweifel durchlassen, wo es sicher ist.** Wo mehrere technisch sichere Varianten möglich sind, gilt die mit weniger Ablehnungen und weniger Spielerzügen. Keine neuen Verbote, Wortlisten oder Bestätigungen. |
+| L10 | **Ein Zug, eine Wirklichkeit.** Nach jedem Zug kennen Spieler, nächster Erzähler und Prompt-Historie denselben verbindlichen Endzustand (4.9). Eine erzählte Bewegung oder Folge wird nur aus einer **Grundklasse** nicht übernommen: Mechanik (Kampf, PULSE-Halt), Zugangssperre, Dungeontopologie, Spielerhoheit (seine Grenze, anderes als das gewählte Ziel, anderes Gebiet, keine eigene Wahl), Identitätssicherheit (mehrdeutiger, nicht identifizierter oder doppelter Ort) oder fehlende Meldung (L4). Die Form, in der dieselbe Wahl gemeldet wird, ist nie allein ein Grund: Befehlsform, fehlende optionale Felder, Benennung, Granularität Standpunkt/Ort. Eine Fehldeutung des Planners führt zum sicheren Teilerfolg (3.9), nicht zum Totalverlust. Jede nicht übernommene Bewegung endet in einem gebuchten Ersatzende (sicherer Teilerfolg oder letzter bestätigter Aufenthalt). Jede Nichtübernahme wird im selben Zug abgeglichen. |
 
 ### 2.1 Bewusste Verhaltensänderungen (abschließende Liste)
 
@@ -191,6 +227,7 @@ Außer diesen Punkten ändert die Neuordnung kein beobachtbares Spielverhalten; 
 | V6 | Kürzung auf eine gemeldete Außenankunft oder einen bestehenden Schwellenknoten des Wegs, wenn danach eine unzulässige Innenankunft folgt | nur am Dungeontor (`world.js:1777–1783`) | weniger Totalablehnungen |
 | V7 | Ein misslungener `attempt` erfüllt kein `needs` | zählt als geschehen (B15) | Integrität; vermeidet widersprüchliche Narratoraufträge |
 | V8 | Neue Narratorzeilen je Beziehung | formabhängige, teils widersprüchliche Zeilen | Wirkung [ANNAHME]; natürliche Probe nach Freigabe |
+| V9 | Zugabschluss: Jede Abweichung zwischen erzähltem und gebuchtem Endzustand erscheint dreifach: im selben Zug als Spielerzeile mit Grund, im nächsten Zug als WHERE mit Brücke, und in der Prompt-Historie. Das gilt auch ohne abgelehnte `arrive`-Meldung. | nur bei abgelehnter `arrive`-Meldung mit Regel aus `NOT_ARRIVED_RULES`, getrennt abgeleitet (B17) | Spielkontinuität (L10) |
 
 Gestrichen gegenüber Fassung `61bc9286`: die Verschärfung „Halt in Siedlungen nur auf offenem Gelände“. Das bestehende `otherShop` (ein anderer Laden statt des gewählten) bleibt unverändert.
 
@@ -255,6 +292,7 @@ Meldet X für einen lokalen Schritt die Ankunft an einem **neuen Außenort** (3.
 
 **Für alle Beziehungen:**
 - Nennt X einen **anderen** offenen Anker als den vom Planner gewählten, wird die Ankunft abgelehnt (anderes Ziel als gewählt).
+- Der Rückfall „genau ein offener Anker“ gilt nur im Gebiet (3.3) und nie gegen einen ausdrücklich anderen Fokus. Schutzfall ist T12; nach E3 bindet `mark` (GPT-Abschlussprüfung, R3-Hinweis).
 - **Ein Endort je Schritt (R4):**
   - Je Schritt entsteht höchstens **ein ungebundener** neuer Ort: der Endort, also die letzte so gemeldete Ankunft des Schritts.
   - Weitere Ankünfte desselben Schritts werden nur an bestehenden Orten (auf dem Weg, `allowedArrival`) oder an gebundenen Ankern gebucht.
@@ -270,7 +308,12 @@ Meldet X für einen lokalen Schritt die Ankunft an einem **neuen Außenort** (3.
 | `continue` | Weiterreise auf gespeicherter Reise/Absicht | `gos` | wie heute | – |
 
 **Erreichbarer Betrieb (N2, R1).** Ein Innenende einer Händlersuche wird gebucht, wenn zwei Bedingungen gelten:
-- **Betrieb:** Der Ort ist ein erkennbarer Betrieb. Maßgeblich ist die bestehende Funktion `placeTrade` (`settlement.js:124`): Beruf der dort verorteten Person oder Ortsname nach den Gewerben der Inhaltskonfiguration. Ausgewertet wird über die ganze Antwort, also einschließlich einer dort neu eingeführten Person mit Beruf, wie heute `tradeWalkEnd`. Ein **beliebiger** Betrieb genügt; ein bestimmter Warenzweig ist nicht nötig (N2).
+- **Betrieb (P1):** Der Ort ist im **strukturierten X-Bericht der ganzen Antwort** als Geschäft belegt. Geprüft wird vor der Ortsanlage, nicht am bis dahin gefalteten Zustand. Als Beleg gilt jedes dieser Zeichen:
+  - eine dort eingeführte oder anwesende Person mit Händler- oder Gewerberolle, nach den bestehenden Begriffen `trades[].words` und `shop_words` der Inhaltskonfiguration (`content/rules.json:488`);
+  - ein Angebot oder Handel dort;
+  - ein Ortsname nach diesen Begriffen.
+
+  `placeTrade` (`settlement.js:124`) ist laut eigener Beschreibung eine Anzeigefunktion und gilt nur als zusätzliches positives Zeichen. Ein **beliebiger** Betrieb genügt; ein bestimmter Warenzweig ist nicht nötig (N2). Es entsteht keine neue Wortliste.
 - **Erreichbar:** Es besteht keine **echte Sperre**, also kein geschlossener Betrieb laut bestehender Öffnungslogik und kein aktives Hindernis am Zugang (`wayRefused`).
 
 Ist eine der Bedingungen nicht erfüllt, gilt die Kürzung auf den bestehenden Außenknoten (3.5/2: die Siedlung bzw. das offene Gelände, in das er hinausging), heute `tradeWalkEnd` → „out“. Ein Privatgebäude wird so nicht zum Geschäftsbesuch.
@@ -373,7 +416,7 @@ Meldet X eine Ankunft jenseits der erlaubten Enden (Innenraum bei `approach`, ge
 - Wurzel = Tor.
 - `gateCheck` (`living.js:737`) prüft Gebühr mit Zustimmung, Kapazität und Eintrittsgruppe.
 - Abschnitte nur nach Topologie; erzählte Räume und Nebenzugänge werden abgelehnt; Fallen und Begegnungen in Wegreihenfolge.
-- **[PLAN]** Für einen Schritt zu Dungeon D ist die **Tor-ID** der einzige Eingang; X nennt sie (Katalogzeile „Its access (…) is <root>“ besteht, `movement.js:74–100`).
+- **[PLAN]** Für einen Schritt zu Dungeon D ist die **Tor-ID** der einzige Eingang; X nennt sie (Katalogzeile `Its access (…) is <root>` besteht, `movement.js:74–100`).
 - Die Aliasbindung (`reportPlaceIdentity`) bleibt bis E4a als Rückfall mit Diagnose.
 
 ### 3.6 Extractor-Vertrag (GPT-ORT-06)
@@ -409,7 +452,7 @@ Keine neuen Pflichtfelder und keine neuen `expected`-Schlüssel. `complete` (`ex
 | `approach` | `LOCAL APPROACH — <focus/mark>: he may get there and stand at it; going in or through is not this step.` |
 | `reach`/`enter` lokal (Anker) | `GOES — to <mark text>: show where he actually gets – up to it, or in through its way if nothing stops him.` |
 | `search` | `SEARCHES — <his words> around <scope>: it may lead him to one place of it, or into a business that is open; no other area.` |
-| Händlersuche (`FINDS`) | heutiger `FINDS`-Text ohne „nothing is entered“: „he may stop and choose, or go into one that is open and fits; nothing is bought or sold yet“; dieselben Enden wie `search`/`exit` (R1) |
+| Händlersuche (`FINDS`) | heutiger `FINDS`-Text ohne „nothing is entered“: „he may stop and choose, or go into a business that is open; nothing is bought or sold yet“; dieselben Enden wie `search`/`exit` (R1, P1) |
 | `exit` | heutiger Handelswegtext (`commands.js:2588`), ergänzt um „or into a business that is open“ |
 | `reach`/`continue` (Ortswechsel) | heutige `GOES`/`CONTINUES`-Zeilen |
 
@@ -420,7 +463,7 @@ Bestehende Zusätze bleiben: `THE WAY`, PULSE, Tor, Gebühr, Fallen, `KNOWN AT`,
 - Die Schritte sind Teil von `outcome.recorded` (`turn.js:130`) und an `input_hash` gebunden.
 - Swipe und Regenerate verwenden sie wieder (`runtime.js:858–860`).
 - Antwortbuchungen hängen an der Generation (`revisions.js:19`, `56`; `world_jobs.js`). Ein Swipe-Wechsel entfernt Ort und Ankerbindung mit seinen Events.
-- `persistView` (`persist_view.js:25`) muss `auth.local`, `relation`, `mark`, `focus`, `search`, `after`, `guide`, `place.realizes` und `thread.seen_at` erhalten (Test E1).
+- `persistView` (`persist_view.js:25`) muss `auth.local`, `relation`, `mark`, `focus`, `search`, `after`, `guide`, `place.realizes`, `thread.seen_at` und den Zugabschluss `end` der Antwort (4.9) erhalten. Die verdichtete Antwort zeigt dieselbe Spielerzeile (Test E1).
 
 ### 3.9 Adapter für heutige Formen (bis E4b)
 
@@ -452,7 +495,7 @@ Ein Adapter gewinnt keine Bedeutung zurück, die der Planner verloren hat. Aus `
 | 0 Parser | Schema, weiche Referenzen, Namensgleichheit innerhalb der Antwort; **keine** Ortsentscheidung | `extract.js:711 ff.` |
 | 1 Schrittzuordnung | jede nicht erzwungene `arrive` → Schritt (4.2) | `movement.js` `stepEnds` (ersetzt `reportedEndpoints` in der Zuordnung) |
 | 2 Deltas in Erzählfolge | `arrive` → `resolveArrival` (4.3); sonst Szenenbindung (5) | `world.js:1530 ff.` |
-| 3 Abschluss | Standpunkt (`scene.focus`) aus `expected.approach.standpoint`; Zeit (4.7); Stealth; Quest-Latch; eine Primärzeile je gescheitertem Schritt; Diagnose `moves` in `extract.applied` | `world.js`, `objectives.js:120` |
+| 3 Abschluss | Standpunkt (`scene.focus`) aus `expected.approach.standpoint`; Zeit (4.7); Stealth; Quest-Latch; Zugabschluss `end` (4.9); Diagnose `moves` in `extract.applied` | `world.js`, `objectives.js:120` |
 
 ### 4.2 Schrittzuordnung (GPT-ORT-04)
 
@@ -467,7 +510,13 @@ Ein Adapter gewinnt keine Bedeutung zurück, die der Planner verloren hat. Aus `
    - Die Erzählfolge ist **monoton**: Eine spätere Ankunft gehört nie zu einem früheren Schritt als die vorige.
    - Ein Schritt, dessen Vorbedingung (`needs`, gebuchter Vorhalt) nicht erfüllt ist, scheidet aus.
    - Bleibt danach genau einer übrig → dieser.
-6. **Weiter mehrdeutig:** Erlauben **alle** verbleibenden Schritte diesen Ort, wird die **Ankunft** gebucht (Position, Begleiter, Zeit des lokalen Wegs). **Kein** Schritt erhält eine Gutschrift: keine `expected`-Quittung, kein Konditional (Zahlung, Übergabe, Abgabe am Ziel), keine Zielerreichung, kein `reachedGoals`. Die Diagnose vermerkt die Mehrdeutigkeit. Erlaubt nicht jeder verbleibende Schritt den Ort → keine Ankunft, letzter gesicherter Aufenthalt; unabhängige Folgen bleiben (5.3).
+6. **Weiter mehrdeutig (P2):**
+   - Erlauben **alle** verbleibenden Schritte diesen Ort einschließlich Zugang, wird die **Ankunft** gebucht.
+   - Schrittgebundene Folgen gelten nur, soweit sie allen verbleibenden Schritten gemeinsam und von der Erzählung belegt sind. Gemeint sind Begleiter, Zeit- und PULSE-Folgen und Bedingungen.
+   - **Kein** Schritt erhält eine Gutschrift: keine `expected`-Quittung, kein Konditional (Zahlung, Übergabe, Abgabe am Ziel), keine Zielerreichung, kein `reachedGoals`.
+   - Was die Erzählung darüber hinaus zeigt, bleibt ungebucht und erscheint im Zugabschluss (4.9). Ein Beispiel ist ein Begleiter, den nur ein Kandidat mitnimmt.
+   - Die Diagnose vermerkt die Mehrdeutigkeit.
+   - Erlaubt nicht jeder verbleibende Schritt den Ort, gibt es keine Ankunft; es gilt der letzte gesicherte Aufenthalt, und unabhängige Folgen bleiben (5.3).
 7. Keiner passt → Kürzung (3.5) oder Ablehnung.
 
 Bei einer Antwort mit nur einem Bewegungsschritt greift sofort Regel 4. X braucht dann kein `step`, und der Vertrag bleibt so einfach wie heute. Es gibt keine zusätzlichen Modellaufrufe.
@@ -558,6 +607,48 @@ Figuren entstehen am Aufenthalt ihrer Stelle; ein Angriff bleibt eigene Autorit�
 - Ein Dauertest prüft je Bewegungsform zwei Dinge: Auf Ruleset 2 mit Planner-Pfad ist `auth.c === true` gespeichert. Eine Ankunft ohne Berechtigung bucht keine Folge am unerreichten Ort (Claude-Gegenreview P3, Varianten 3/4).
 - `validate.js` meldet in der Diagnose Ruleset-2-Züge mit Schritten, aber ohne `c`.
 
+### 4.9 Zugabschluss: ein Endzustand für Spieler, Erzähler und Historie (L10)
+
+**[IST, .190]** Es gibt drei Rückkanäle:
+- **Spieler:** `NOT ARRIVED — Alaric remains at …` (`display.js:306–311`); in der Zugkarte „Nicht angekommen“ bzw. „Reise unterbrochen“ (`ui/model/turn_changes.js:85–121`).
+- **Nächster Erzähler:** WHERE-Kopf „The last reply's … was not reached“ (`context.js:1669–1701`, Quelle `host.js:339`) und der Pflichtblock `CORRECTIONS` (`context.js:1336–1340`).
+- **Prompt-Historie:** Engine-Zeile `historyMark` (`host.js:726`).
+
+Alle drei werden getrennt abgeleitet und lösen nur bei einer abgelehnten `arrive`-Meldung mit Regel aus `NOT_ARRIVED_RULES` aus (`display.js:4`). Die Zugkarte meldet daneben nur nicht erreichte Ortswechsel mit Orts-ID.
+
+Bei einer erzählten Ankunft ohne Meldung, mit verneinter Meldung oder nur mit Quittung (`arrival_evidence`, `world.js:2674`) gilt (B17):
+- Der Spieler sieht höchstens `ENGINE REFUSED … see #audit`.
+- Die Historie bleibt ohne Engine-Zeile.
+- Der WHERE-Kopf nennt keinen nicht erreichten Ort.
+
+**[PLAN]** World bildet in Phase 3 (4.1) je Antwort **einen** Datensatz `end` im Antwortdatensatz, neben `corrections`. Er ist die einzige Quelle der drei Kanäle und gehört zur Generation (Swipe, Revision).
+
+| Feld | Inhalt |
+|---|---|
+| `at`, `focus` | gebuchter Aufenthalt und Standpunkt |
+| `missed[]` | jeder in diesem Zug nicht erreichte Ort; je Eintrag Ort, Grundklasse (L10) und `partial` (bis wohin er kam). Quellen siehe unten. |
+| `dropped` | nicht übernommene Folgen am nicht erreichten Ort, nach Art gezählt (Personen, Kreaturen, Dinge, Merkmale); Begleiter, die die Antwort mitgehen ließ und die nicht mitkamen (4.2/6) |
+
+**Quellen für `missed`:**
+1. jede nicht gebuchte `arrive`-Meldung, gleich mit welcher Regel;
+2. jede nicht gebuchte Ankunftsquittung (`expected.go.arrived`, `expected.approach.at`);
+3. das Ziel dieses Zugs (bei Reisen das Etappenziel) jedes Schritts mit Ziel (Orts-ID, neu benanntes Ziel, Anker), der kein gebuchtes Ende hat.
+
+Ohne Meldung ist die Grundklasse „nicht bestätigt“ oder der Ablehnungsgrund vor der Erzählung. Ein Schritt ohne Ziel (Standpunkt, Suche ohne Fund), der planmäßig endet, erzeugt keinen Eintrag.
+
+**Ausgabe aus `end`**, nur wenn `missed` oder `dropped` nicht leer ist:
+1. **Spieler, im selben Zug** (Panel und Zugkarte): eine Zeile in klaren Worten. Sie sagt, wo Alaric ist und bis wohin er kam, was er nicht erreichte und warum, und dass das dort Erzählte nicht geschehen ist. Die Zeile `ENGINE REFUSED … see #audit` bleibt als Buchhaltung daneben.
+2. **Nächster Erzähler:** Der WHERE-Kopf entsteht aus `end` statt aus `notReached` und trägt die Brücke `The last reply told him at <Y>; he is at <X> (<reason>). Open by showing him where he actually is, in the story's own terms; nothing it told at <Y> happened.` Ortssätze der `CORRECTIONS` werden wie heute nicht wiederholt.
+3. **Prompt-Historie:** `historyMark` entsteht aus `end`, mit dem heutigen Wortlaut.
+
+**Unverändert:**
+- keine automatische Neugenerierung (D5);
+- keine Ankunft vor der Erzählung (D6);
+- kein Modellaufruf, keine Prosaauswertung, kein Bestätigungsschritt;
+- ein Swipe bleibt möglich, ist aber nie nötig;
+- Antworten ohne `end` (Altbestand) nutzen die heutige Ableitung;
+- eine gescheiterte Auslesung meldet weiter `WORLD NOT RECORDED` mit `stillAt`.
+
 ---
 
 ## 5. Szenen und Anwesenheit
@@ -589,7 +680,12 @@ Nur bei mehreren Aufenthalten braucht eine Folge ein eigenes `scene`: Ursprung v
 
 Die Rückfallregel der Fassung `61bc9286` („Folgen zum Ursprung“) ist gestrichen. Dass dadurch keine neuen Verluste entstehen, sichert die Außenort-Regel (3.2): Ein gemeldeter neuer Außenort im Gebiet wird bei Suche, gewähltem Ziel oder gebundenem Anker gebucht, statt abgelehnt zu werden. Nur eine bloße Annäherung an einen Standpunkt erzeugt keinen fremden neuen Ort (R3); das entspricht dem heutigen Verhalten. Folgen gehen damit nur bei echten Grenzen oder fremden Ersatzorten verloren.
 
-**Primärdiagnose:** eine sichtbare Zeile `NOT ARRIVED`/`STOPPED AT` je gescheitertem Schritt. Abhängige Ablehnungen werden nur gezählt.
+**Sichtbarkeit (L10).** Jede nicht gebuchte Ankunft und jede dort verworfene Folge erscheint über den Zugabschluss (4.9):
+- als Spielerzeile im selben Zug;
+- als WHERE mit Brücke im nächsten Zug;
+- als Historienzeile.
+
+Abhängige Ablehnungen erscheinen dort zusammengefasst („was dort erzählt wurde, ist nicht geschehen“), nicht einzeln. Ein interner Diagnoseeintrag allein genügt nie.
 
 ### 5.4 Anwesenheit, NPC-Autonomie, Kampf [IST, bleibt]
 
@@ -658,6 +754,10 @@ Die Rückfallregel der Fassung `61bc9286` („Folgen zum Ursprung“) ist gestri
 | `commands.js:1290–1303` (Aktivitätshandler, `findTrades`, `FINDS`) | gewöhnliche Handelssuche | erzeugt vor dem Rücksprung den Schritt aus 3.2 (R1); `FINDS`-Text angepasst (3.7) | E2 |
 | `travel_continuation.js:80–160`, `runtime.js:1182–1183` | Fortsetzung | erzeugt Schritt statt Buchung; Entfernung E4b | E1/E4b |
 | `runtime.js:1194`, `context.js:1380` | Suchquittung, Erkundungsflag | unverändert (lesen `roam` ohne Ortswirkung) | – |
+| `display.js:306–311`, `ui/model/turn_changes.js:85–121` | Spielerzeile, Zugkarte (Ort) | lesen `end` (4.9) | E1 |
+| `host.js:339`, `context.js:1669–1701` | WHERE des nächsten Zugs | aus `end`, mit Brücke | E1 |
+| `host.js:726` | `historyMark` | aus `end` | E1 |
+| `world.js:2674` | `arrival_evidence` | zusätzlich Eintrag in `end.missed` | E1 |
 
 ### 6.2 Rückbau- und Verantwortungsmatrix
 
@@ -697,6 +797,7 @@ Die Rückfallregel der Fassung `61bc9286` („Folgen zum Ursprung“) ist gestri
 | Planner-Regeln 7–7e (`planner.js:84–91`), `LOCAL REACH`/`CURRENT HABITAT`/Torhinweis (`387–392`), `travel_frame` (`302`, `745`) | ersetzen | E3 | 7 |
 | X-Regeln, `deltas.json`, `EXPECTED_SHAPES` | integrieren (3.6) | E1/E2 | – |
 | Narratorzeilen (`commands.js:965`, `1144–1228`, `2588`) | ersetzen durch `moveLine` | E1/E2 | 3.7 |
+| Rückkanäle .190 (`NOT ARRIVED`, Zugkarte, `notReached`, `historyMark`) | integrieren: eine Quelle `end`; die heutige Ableitung gilt nur für Antworten ohne `end` | E1 | 4.9 |
 
 **Rückbauregel.** Entfernt wird nur nach zwei Nachweisen:
 1. Schutz- und Positivfälle laufen über den neuen Weg grün (10).
@@ -764,21 +865,21 @@ Jede Etappe endet mit Commit und Push auf dem Entwicklungsbranch, gezielten Test
   1. `runtime.prepareGenerationAsync` (Planner-Mock);
   2. `processReplyAny` + `runExtraction` (Extractor-Mock, Parser, World);
   3. `host.foldChat`, dann `persistView` → JSON → Fold;
-  4. Vorbereitung des nächsten Zugs (Narratorblock `WHERE`, `travelOptions`, `scene.present`).
+  4. Spielerzeile und Zugkarte der Antwort, dann Vorbereitung des nächsten Zugs (Narratorblock `WHERE`, Prompt-Historie, `travelOptions`, `scene.present`).
 - **Fixtures** `tests/replay/movement/*.json.gz`:
   - Inhalt: U16, U17 (bestehend), U19, U21, U23, U24, U25.
   - Aufbau: vom Kampagnenanfang über den **aktuellen** Laufzeitweg mit archivierten Antworten, nicht aus archivierten Events gefaltet (neue Felder wie `seen_at`; Kanon §0).
   - Reparaturantworten der Originale sind Teil der Fixture und markiert.
   - Synthetische Vertragsantworten tragen `synthetic: true`.
-- **Soll-Tabelle** (10.2/10.3) vor dem Test; Bestätigung durch den GPT-Restreview.
+- **Abnahmetabelle** vor dem Test: je Fall AK1–AK5 und getrennt davon die Zielwerte (10.1–10.3).
 - **Prüfung der vier Suchankünfte (B12):** offene Entdeckung oder Gebietswechsel?
 - **Abschluss:** Das Gerüst läuft auf .284 mit dokumentiertem Rot/Grün-Muster.
-  - Erwartetes Rot: A1, A2b, A3a, A4-N2-Variante, A14, A16 (Vertragsteil), T1–T9, soweit sie neues Verhalten prüfen.
+  - Erwartetes Rot: A1, A2b, A3a, A4-N2-Variante, A14, A16 (Vertragsteil), T1–T9 und T14, soweit sie neues Verhalten prüfen.
   - Alle Schutzfälle grün.
 
 ### E1 – Beleg, Auflöser, lokale Bewegung, Szenenbindung, X-Vokabular
 
-**Ziel:** U25 (M18, M21/M22 beide Fassungen), U21 M55, U16, Tresen und Suche laufen über den neuen Weg. Alle Ortswechsel bleiben verhaltensgleich. Abweichungen nur V1–V4 und V7.
+**Ziel:** U25 (M18, M21/M22 beide Fassungen), U21 M55, U16, Tresen und Suche laufen über den neuen Weg. Alle Ortswechsel bleiben verhaltensgleich. Abweichungen nur V1–V4, V7 und V9.
 
 | Modul | Änderung |
 |---|---|
@@ -786,20 +887,21 @@ Jede Etappe endet mit Commit und Push auf dem Entwicklungsbranch, gezielten Test
 | `extract.js` | `EXPECTED_SHAPES.approach` + `at`; Regelsätze 3.6/2–4; `newPlaceScope` aus Parser (`extract.js:715`) und `applyWorld` (`world.js:339`) herausnehmen (I5) |
 | `movement.js` | `scopeOf`, `marksOf`, `sideOf`, `endsOf`, `allowedEnd`, `stepEnds` |
 | `commands.js` | `auth.local`; Annäherung und Suche erzeugen lokale Schritte; `moveLine` für lokale Schritte; `needs` bei misslungenem `attempt` (V7); Ortswirkung von `roam` entfällt |
-| `world.js` | `resolveArrival`, `bookArrival`; Szenenbindung 5.1; Zeit lokal 4.7; Leser aus 6.1 B (E1-Zeilen) |
+| `world.js` | `resolveArrival`, `bookArrival`; Szenenbindung 5.1; Zeit lokal 4.7; Zugabschluss `end` (4.9); Leser aus 6.1 B (E1-Zeilen) |
 | `catalog.js` / `interpret.js` | `MARKS` für P und X |
 | Fold (`state.js`/Reducer) | `thread.seen_at`, `place.realizes` |
 | `persist_view.js` | neue Felder |
 | `turn.js` | Serialisierung `local` |
 | `travel_continuation.js` | `reportedContinuation` liefert einen Schritt statt einer Buchung; Handelszweig unverändert bis E2 |
+| `display.js`, `ui/model/turn_changes.js`, `host.js`, `context.js` | Spielerzeile, Zugkarte, WHERE mit Brücke und `historyMark` aus `end` (4.9); Antworten ohne `end` über die heutige Ableitung |
 
 - **Tests:**
-  - Gerüstfälle A1a, A1b (Vertrags-X), A2, A3, A5–A8, A12–A14, T1, T2, T3, T5, T6, T7, T12, T13.
+  - Gerüstfälle A1a, A1b (Vertrags-X), A2, A3, A5–A8, A12–A14, T1, T2, T3, T5, T6, T7, T12, T13, T14.
   - Invariante 4.8.
   - Bestehend: `location264`, `user19_269`, `r277_local_go`, `user16_scene`, `campaign_current`, `continuity211_revisions`, `action_persistence`, `patch10b4c2_world_jobs`, `pulse_*`.
   - `npm run test:core`, `npm run test:replay` mit Einzelabnahmen.
 - **Abschluss:**
-  - Fälle grün mit Original- **und** Vertragsantworten.
+  - AK1–AK5 grün mit Original- **und** Vertragsantworten; Zielwerte berichtet; keine stille Abweichung (T14).
   - Keine zusätzlichen `extract_repair` auf den Originalfixtures.
   - RNG der Adapterformen gleich.
   - Alle Schutzfälle grün.
@@ -826,7 +928,7 @@ Jede Etappe endet mit Commit und Push auf dem Entwicklungsbranch, gezielten Test
   - Bestehend: `r283_user24`, `r283_user23`, `user08_entry_board`, `fix181_pulse_road_stop`, `b278_travel`, `r280_travel`, `r281_dungeon_way`, `r277_gate_group`, `k279_party`, `r280_party`, `c6651_lodging`, `location190_*`, `pilot01_k1_dungeon_entry`.
   - `npm run test:core`, `npm run test:replay`; gezielt `smoke:st:isolated --mode` für HUD-Reise.
 - **Abschluss:**
-  - Fälle grün.
+  - AK1–AK5 grün; Zielwerte berichtet.
   - Zeit für Siedlungs-GO und Handelsweg unverändert (15 bzw. 10 + 15).
   - HUD-Reisen unverändert.
 - **Risiken:**
@@ -902,7 +1004,9 @@ Das hält bis zum Nachweis die Zahl der Blockaden niedrig (L9).
 | R10 | Globales `scene` ohne Autorität verortet Fernbeobachtung falsch | wirkt nur bei Antworten mit Ankunft |
 | R11 | Verdeckte Leser | Verbraucherkarte 6.1; `auth.gos`-Semantik unverändert |
 | R12 | Händlersuche in einen Betrieb eines anderen Warenzweigs | bewusst zugelassen (N2); Privatgebäude und echte Sperren bleiben ausgeschlossen (R1); Swipe |
-| R13 | Mehrdeutige Mehrschrittantwort | Position nur, wenn alle Kandidaten sie erlauben; keine Schrittgutschrift ohne Beleg (R2) |
+| R13 | Mehrdeutige Mehrschrittantwort | Position nur, wenn alle Kandidaten sie erlauben; schrittgebundene Folgen nur gemeinsam und belegt (P2); keine Schrittgutschrift ohne Beleg (R2) |
+| R14 | X meldet eine erzählte Ankunft nicht oder verneint sie | keine Buchung ohne Meldung (L4); der Zugabschluss aus dem Schrittziel macht die Abweichung sichtbar und bindend (4.9, T14) |
+| R15 | Spieler- oder Brückenzeile wirkt aufdringlich oder verändert den Erzählton | nur bei tatsächlicher Abweichung, je eine Zeile; [ANNAHME], Gate-Probe |
 
 ---
 
@@ -915,19 +1019,40 @@ Das hält bis zum Nachweis die Zahl der Blockaden niedrig (L9).
 - **Zwei Antwortsätze** je Fall, wo der Vertrag sich ändert:
   - Original (archiviert): Soll oder dokumentierter sicherer Teilerfolg.
   - Vertrag (synthetisch, markiert): volles Soll.
-- **Geprüft wird je Fall:**
-  - Orts-ID und Seite;
-  - `scene.present` und `focus`;
-  - Features/Links;
-  - Uhr, `rng.n`, `pulse.rolled`;
-  - Inventar und Münzen;
-  - Quests (REACH/READY);
-  - Ablehnungen (Primär und Abhängige);
-  - Narratorblock und HUD des nächsten Zugs;
-  - Foldgleichheit nach `persistView`/JSON.
+- **Abnahmebedingungen je Fall (hart; Spielkontinuität, 1.4):**
+  - **AK1 Konsistenter Endzustand.**
+    - Aufenthalt, Standpunkt, Anwesende, Features/Links, Inventar, Münzen und Quests passen zueinander, auch nach `persistView`/JSON/Fold.
+    - Nichts eines nicht erreichten Ortes ist beim PC.
+    - Es gibt keinen zweiten Ort gleichen Namens.
+    - Swipe und Revision sind exakt umkehrbar.
+  - **AK2 Sinnvolle Fortsetzbarkeit.**
+    - Narratorblock, HUD und `travelOptions` des nächsten Zugs bauen auf dem gebuchten Zustand auf.
+    - Der Spieler braucht keinen technischen Eingriff (Swipe, Befehl, Wiederholung), um widerspruchsfrei weiterzuspielen.
+    - Ein gewöhnlicher weiterer Spielzug ist zulässig.
+  - **AK3 Der Erzähler kennt die tatsächliche Position.** Der WHERE-Kopf des nächsten Zugs nennt den gebuchten Aufenthalt. Bei Abweichung enthält er die Brücke, und die Prompt-Historie trägt die Engine-Zeile (4.9).
+  - **AK4 Ereignisse gebucht oder nachvollziehbar ausgeschlossen.**
+    - Jede erzählte Bewegungsfolge ist am richtigen Aufenthalt gebucht oder im Zugabschluss genannt.
+    - Die Spielerzeile erscheint im selben Zug, in klaren Worten und mit Grund.
+    - Es gibt keine stille Abweichung.
+  - **AK5 Echte Schutzmechanismen greifen weiter:**
+    - Kampf; PULSE einmal je Etappe; keine Doppelzeit;
+    - Hindernisse, Tor, Gebühr, Kapazität, Dungeontopologie;
+    - ausdrückliche Grenzen, D3, Gebietsgrenze, `otherShop`;
+    - die `auth.c`-Invariante;
+    - keine zusätzlichen Provideraufrufe (L7).
+- **Zielwerte je Fall** (gemessen und berichtet, keine Abnahmebedingung):
+  - Orts-ID und Seite laut Spalte „Soll“;
+  - vollständige Bewegung;
+  - Primär- und abhängige Ablehnungen;
+  - zusätzliche Spielerzüge;
+  - Uhr, `rng.n` und `pulse.rolled` wie .284.
+
+  Eine Abweichung wird mit ihrer Grundklasse (L10) berichtet. Mehr Ablehnungen oder Zusatzzüge als .284 auf derselben Originalfixture sind ein Rückschritt und vor dem Etappenabschluss zu begründen.
 - Die Zahl unterdrückter `delta.rejected` ist kein Erfolgsmaß.
 
 ### 10.2 Fallkatalog (Originale)
+
+Die Spalte **Soll** nennt den Zielwert. Abgenommen wird nach AK1–AK5 (10.1); die Spalte **Schutz** bleibt hart (AK5). Ein anderes, plausibles Ergebnis mit vollständigem Zugabschluss besteht die Abnahme und wird als Zielwertabweichung berichtet.
 
 | Nr. | Fall | Eingabe | Soll | Schutz |
 |---|---|---|---|---|
@@ -965,28 +1090,31 @@ Das hält bis zum Nachweis die Zahl der Blockaden niedrig (L9).
 | **T7** Parser und Persistenz | `realizes`, `step`, `expected.approach.at`, zwei Aufenthalte, Swipe → gleicher Fold | kein Zusatzfeld → kein Repair; falsche ID → ignoriert bzw. keine unberechtigte Buchung | E1 |
 | **T8** Gebäudeschwelle | außen vor dem Laden, dann Eintritt; Verkäufer erst innen präsent | nur bis zur Tür / geschlossen → kein Innenraum, keine Händlerinteraktion | E2 |
 | **T9** Hindernis und Eintritt | `attempt` erfolgreich, abhängiger Eintritt in derselben Nachricht | `attempt` misslingt → kein Eintritt, keine Doppelzeit, keine Folgen innen | E2 |
-| **T10** Händlersuche aus einem Gebäude (R1) | aus dem Gasthaus `activity search` „I look for a merchant“ ohne GO: Betrieb im selben Ort erreicht und betreten, Händler dort anwesend, Such- und Wegzeit einmal | „Where can I find a merchant?“ → kein Schritt; erzählter neuer Privatwohnraum → kein Geschäftsbesuch, PC draußen | E2 |
-| **T11** Mehrdeutige Mehrschrittzuordnung (R2) | eindeutige Quittung bzw. `arrive.step` → richtiger Schritt mit Konditionalen | zwei lokale Ziele A/B im selben Habitat, A nicht ausgeführt, X meldet nur B ohne `step`: keine Quittung oder Folgeberechtigung für A; Ankunft nur, wenn beide Schritte B erlauben, dann ohne Schrittgutschrift | E2 |
-| **T12** Annäherung ohne Anker (R3) | `approach` mit einzigem offenem Anker erreicht dessen Außenort (A1a); `search` entdeckt erstmals einen ungenannten Bau | `approach` zum Tresen/Stadttor, X meldet einen anderen neu erfundenen offenen Markt → keine PC-Position dort, Folgen nicht beim PC | E1 |
-| **T13** Ein Endort je Schritt (R4) | Suche mit bekanntem Wegpunkt und einem neuen Endort → beide gebucht | dieselbe Suche meldet drei neue ungebundene Orte → nur der letzte als Endort, die übrigen nicht angelegt | E1 |
+| **T10** Händlersuche aus einem Gebäude (R1, P1) | aus dem Gasthaus `activity search` „I look for a merchant“ ohne GO: Betrieb im selben Ort erreicht und betreten, Händler dort anwesend, Such- und Wegzeit einmal; generisch benannter neuer Laden mit später in der Antwort eingeführter `person.new` (`role: merchant`) → Ankunft gebucht, Händler anwesend; Betrieb eines anderen Warenzweigs zulässig | „Where can I find a merchant?“ → kein Schritt; erzählter neuer Privatwohnraum ohne Geschäftshinweis → kein Geschäftsbesuch, PC draußen, Zugabschluss nennt es | E2 |
+| **T11** Mehrdeutige Mehrschrittzuordnung (R2, P2) | eindeutige Quittung bzw. `arrive.step` → richtiger Schritt mit Konditionalen | zwei lokale Ziele A/B im selben Habitat, A nicht ausgeführt, X meldet nur B ohne `step`: keine Quittung oder Folgeberechtigung für A; Ankunft nur, wenn beide Schritte B erlauben, dann ohne Schrittgutschrift; zwei erlaubte Schritte zum selben Ort, einer `solo`, einer mit Begleiter, ohne `step` → keine unbelegte Begleiterankunft, keine doppelte Zeit, der Zugabschluss nennt einen erzählten, nicht mitgekommenen Begleiter | E2 |
+| **T12** Annäherung ohne Anker (R3) | `approach` mit einzigem offenem Anker erreicht dessen Außenort (A1a); `search` entdeckt erstmals einen ungenannten Bau | `approach` zum Tresen/Stadttor, X meldet einen anderen neu erfundenen offenen Markt → keine PC-Position dort, Folgen nicht beim PC; einziger offener Anker im Gebiet, aber ausdrücklich anderer Fokus → kein Anker-Außenort, keine Ankerbindung | E1 |
+| **T13** Ein Endort je Schritt (R4) | Suche mit bekanntem Wegpunkt und einem neuen Endort → beide gebucht | dieselbe Suche meldet drei neue ungebundene Orte → nur der letzte als Endort, die übrigen nicht angelegt, ihre Folgen im Zugabschluss genannt | E1 |
+| **T14** Erzählt ≠ gebucht (Zugabschluss, 4.9) | A1a/A3a original und synthetisch, mit vier X-Varianten: (i) `arrive` fehlt, (ii) `arrived: false` gegen die Erzählung, (iii) nur `expected.go.arrived: true`, (iv) eine Ankunft, die World aus einer Grundklasse ablehnt oder kürzt. Erwartet je Variante: derselbe Endzustand ohne Folgen des nicht erreichten Ortes beim PC; im selben Zug die Spielerzeile mit Grund (Panel und Zugkarte); im nächsten Zug WHERE mit Brücke und Historienzeile | gebuchte Ankunft → keine Abgleichzeile; Schritt ohne Ziel (Standpunkt, Suche ohne Fund) → keine „nicht erreicht“-Zeile; alte Antwort ohne `end` → heutige Ableitung | E1 |
 
 ### 10.4 Messgrößen und Erfolgsmaßstab
 
 **Messgrößen**
 
-| Größe | Ziel |
-|---|---|
-| zusätzliche Provideraufrufe je Bewegungszug | Originalfixtures unverändert |
-| zusätzliche Spielerzüge bis zum gewählten Endpunkt | A1a, A3a, A4 (alle Varianten), T10: **0** |
-| Ablehnungen gewählter, zulässiger Wege | Originalfixtures: **0** in A1–A4, A8, T3, T6, T10 |
-| abhängige Ablehnungen | nur Folgen am tatsächlich unerreichten Ort |
-| `rng.n` je Adapterform | gleich wie .284, außer dokumentierte Soll-Abweichung |
+| Größe | Wert | Art |
+|---|---|---|
+| stille Abweichungen (erzählter ≠ gebuchter Endzustand ohne Zugabschluss) | **0** | hart (AK3, AK4) |
+| Folgen eines nicht erreichten Ortes beim PC | **0** | hart (AK1) |
+| zusätzliche Provideraufrufe je Bewegungszug | Originalfixtures unverändert | hart (L7) |
+| abhängige Ablehnungen | nur Folgen am tatsächlich unerreichten Ort | hart (AK4) |
+| zusätzliche Spielerzüge bis zum gewählten Endpunkt | A1a, A3a, A4 (alle Varianten), T10: 0 | Zielwert |
+| Ablehnungen gewählter, zulässiger Wege | Originalfixtures: 0 in A1–A4, A8, T3, T6, T10 | Zielwert; jede verbleibende mit Grundklasse (L10) |
+| `rng.n` je Adapterform | gleich wie .284, außer dokumentierte Soll-Abweichung | Zielwert; PULSE einmal je Etappe bleibt hart (AK5) |
 
 **Erfolgsmaßstab**
-- Gewählte, zulässige Wege werden gebucht.
-- Verbotene Wege bleiben verboten.
+- Nach jedem Zug gibt es eine gemeinsame, nachvollziehbare und spielbare Wirklichkeit (AK1–AK4).
+- Verbotene Wege bleiben verboten; echte Schutzmechanismen greifen (AK5).
 - Keine falschen Orts- oder Figurenidentitäten.
-- Keine zusätzlichen normalen Spielerzüge.
+- Gewählte, zulässige Wege werden möglichst vollständig und ohne Zusatzzug gebucht (Zielwerte).
 - Keine neuen Fehler bei funktionierenden HUD- oder Freitextwegen.
 
 ### 10.5 Natürliche Abnahme
@@ -1013,6 +1141,8 @@ Inhaltlich entsteht keine neue Regel.
 
 Nicht Gegenstand dieses Plans: strukturelle Verknüpfung von Gildenorten (`anchor_place`), D3-Erweiterungen, neue Bestätigungsschritte.
 
+**Planungsstand.** Mit 0.3 ist die Planungsphase abgeschlossen (03.12.2026). Die Umsetzung beginnt auf ausdrücklichen Auftrag mit E0. Technische Abnahme und unabhängiger Diffreview erfolgen je Etappe wie üblich, ohne neue Planreviewschleife.
+
 ---
 
 ## 12. Offene Annahmen
@@ -1020,6 +1150,7 @@ Nicht Gegenstand dieses Plans: strukturelle Verknüpfung von Gildenorten (`ancho
 - **[ANNAHME]** Das Modell nutzt `realizes`, `step`, `mark` und `relation` unter freier Sprache verlässlich. Abgesichert durch optionale Felder und Rückfallregeln; messbar erst in der Gate-Probe.
 - **[ANNAHME]** Der Promptzuwachs durch `MARKS` und die Beziehungsregel wird durch die entfallenden Zeilen ausgeglichen; Messung in E3.
 - **[ANNAHME]** Offene Entdeckung (nur Suche und gewähltes Ziel) erzeugt selten ungemeinte Orte; Diagnosezähler ab E1.
-- **[ANNAHME]** `placeTrade` erkennt neu erzählte Betriebe über Name oder Beruf ausreichend oft; sonst bleibt der PC draußen (kein Fehlbesuch). Diagnosezähler ab E2.
+- **[ANNAHME]** Der X-Bericht belegt neu erzählte Betriebe (Rolle, Angebot, Name) ausreichend oft (P1). Sonst bleibt der PC draußen, und der Zugabschluss nennt es (kein Fehlbesuch). Diagnosezähler ab E2.
+- **[ANNAHME]** Die Brücke im WHERE-Kopf genügt, damit der nächste Erzähler eine Abweichung erzählerisch auffängt. Messbar ist das erst in der Gate-Probe. Gelingt die Brücke nicht, bleibt der Zustand dennoch konsistent (AK1), und die Spielerzeile erklärt ihn (AK4).
 - **[IST, nicht einzeln geprüft]** die vier Suchankünfte (B12), Prüfung in E0; User11 M19 auf .284.
 - Die vier Forschungsberichte und der GPT-Fachplanreview bleiben Fachquelle; bei Abweichung gilt diese korrigierte Fassung.

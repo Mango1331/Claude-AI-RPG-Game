@@ -3171,7 +3171,8 @@
     "ENT-69",
     "ENT-311",
     "ENT-313",
-    "ENT-400"
+    "ENT-400",
+    "ENT-401"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3244,10 +3245,14 @@
     [
      "User24: Klarstellung des Spielers nach dem Gegenreview",
      "testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md#haendlerwahl"
+    ],
+    [
+     "User24: Spielerentscheidung nach dem technischen Fixreview",
+     "testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md#weggrenze"
     ]
    ],
    "quellen_d": "K10, U05C–U20, O1/O2",
-   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt. .280 (502b4c76): F2, F3 und F7 behoben (Fortsetzung, Etappe nach lokalem Schritt, folgende Begleiter gehen auf jedem Schritt mit, ENT-313). GPT-280-01/02: bei mehrteiliger Reise, vorangehender nicht bestätigter Etappe, benanntem Halt, Fortsetzung und ausdrücklich alleingehen dieselbe tatsächliche Etappe für Ziel, Mitreise und Ankunft verwenden. Nur statisch geprüft; Host-/Rot-Grün-Gegenproben ausstehend. .281 (Etappen 2/3, ENT-313): Mitreise nach einer Regel für GO, Rückweg, Fortsetzung und Torgang; „allein weiter“ nimmt keine Folgenden mit; beim ausdrücklichen Alleingehen zählt das Tor nur Alaric; ob ein lokaler Ansatz zu nahen Orten außerhalb einer Siedlung führen darf, ist offene Fachfrage (OR282; heute Reise) User24 (.283), M61/M62: ausdrücklich aus dem Bad hinausgehen und Händler suchen; Erzähler betritt den nur gemeldeten Laden, die Ortsprüfung verwirft den Eintritt und der Fold behält das Bad. Der gewählte Ausgang geht verloren. Mit Originalantwort reproduziert und unabhängig gegengeprüft. Nutzerklarstellung ENT-400: Der erzählte Eintritt ist hier zulässig. Der belegte Fehler ist der im Bad verbliebene Spielstand."
+   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt. .280 (502b4c76): F2, F3 und F7 behoben (Fortsetzung, Etappe nach lokalem Schritt, folgende Begleiter gehen auf jedem Schritt mit, ENT-313). GPT-280-01/02: bei mehrteiliger Reise, vorangehender nicht bestätigter Etappe, benanntem Halt, Fortsetzung und ausdrücklich alleingehen dieselbe tatsächliche Etappe für Ziel, Mitreise und Ankunft verwenden. Nur statisch geprüft; Host-/Rot-Grün-Gegenproben ausstehend. .281 (Etappen 2/3, ENT-313): Mitreise nach einer Regel für GO, Rückweg, Fortsetzung und Torgang; „allein weiter“ nimmt keine Folgenden mit; beim ausdrücklichen Alleingehen zählt das Tor nur Alaric; ob ein lokaler Ansatz zu nahen Orten außerhalb einer Siedlung führen darf, ist offene Fachfrage (OR282; heute Reise) User24 (.283), M61/M62: ausdrücklich aus dem Bad hinausgehen und Händler suchen; Erzähler betritt den nur gemeldeten Laden, die Ortsprüfung verwirft den Eintritt und der Fold behält das Bad. Der gewählte Ausgang geht verloren. Mit Originalantwort reproduziert und unabhängig gegengeprüft. Nutzerklarstellung ENT-400: Der erzählte Eintritt ist hier zulässig. Der belegte Fehler ist der im Bad verbliebene Spielstand. User24: Ladeneintritt trotz ausdrücklicher Weggrenze in einer technischen Gegenprobe. Auf Spielerentscheidung im natürlichen Spiel beobachten (ENT-401)."
   },
   {
    "id": "WELT-10",
@@ -25313,6 +25318,28 @@
     [
      "User24: Klarstellung des Spielers nach dem Gegenreview",
      "testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md#haendlerwahl"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-401",
+   "titel": "Ausdrücklich begrenzten Weg bei lokaler Händlersuche vorerst beobachten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (nach dem User24-Fixreview, 03.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Wenn Alaric nur bis zum Distrikt oder auf die Straße gehen soll, ist dem Spieler eine Präzisierung im nächsten Zug zumutbar. Die nachgestellte Buchung eines Ladens bei ausdrücklich engerem Weg bleibt ein Beobachtungspunkt für natürliche Spielzüge. Der Spieler stellt den vorgeschlagenen Pflichtpatch zurück.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "03.12.2026 (User24, nach dem Fixreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-09",
+    "ENT-400"
+   ],
+   "belege": [
+    [
+     "User24: Spielerentscheidung nach dem technischen Fixreview",
+     "testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md#weggrenze"
     ]
    ]
   }

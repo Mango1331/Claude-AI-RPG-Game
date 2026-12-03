@@ -20,3 +20,9 @@ Keiner dieser Punkte enthält eine neue Kanonentscheidung. Über Patchumfang und
 Das bezieht sich auf M61/M62: Alaric verlässt das Bad und sucht einen Laden, um seine Beute zu verkaufen. Bevorzugt beschreibt der Narrator mehrere passende Geschäfte und lässt dem Spieler die Wahl. Bei dieser offenen Formulierung ist auch ein flüssiger Übergang in einen passenden Laden ausdrücklich akzeptiert. Eine weitere Eingabe allein zur Händlerwahl ist entbehrlich.
 
 **Folge für die Bewertung:** In M62 steht Alaric im Text bereits drinnen und spricht mit dem Händler. Diese Fortsetzung ist nach der Klarstellung zulässig. Der bestätigte Fehler liegt darin, dass der Spielstand im Bad bleibt. Beschreibt die Erzählung nur den Weg hinaus und die sichtbaren Läden, ist entsprechend der Außenstandort maßgeblich. Eine ausdrücklich engere Spielereingabe wie „Ich bleibe hier und frage nach dem Weg“ behält ihre Bedeutung. Die Händlersuche allein schließt keinen Verkauf ab. Die frühere Reviewer-Forderung nach einer zwingend separaten Ladenwahl ist damit für diesen Fall überholt. Register **ENT-400**, zugeordnet zu **WELT-09**.
+
+<a id="weggrenze"></a>
+
+## Spielerentscheidung nach dem Fixreview · Weggrenze beobachten (ENT-401)
+
+Der Spieler möchte die ausdrücklich begrenzte Wegstrecke bei der lokalen Händlersuche zunächst im natürlichen Spiel beobachten. Wenn er nur bis in den Distrikt oder auf die Straße will, hält er eine Präzisierung gegenüber dem Narrator für praktikabel. Gelegentlich einen weiteren Zug dafür zu verwenden, ist für ihn akzeptabel. Diese Einschätzung bezieht sich auf das Spielgefühl mit den verwendeten günstigeren Modellen. Der kontrollierte Gegenversuch belegt die mögliche Ortsbuchung, ihre Häufigkeit im persönlichen Spiel ist offen. Die frühere Entscheidung zur offenen Händlerwahl gilt weiter. [Gegenprobe im Fixreview](GPT_DIFFREVIEW_FIXPATCH.md)

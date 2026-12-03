@@ -1,0 +1,240 @@
+[
+ {
+  "chat": "user23",
+  "route": "langsam",
+  "MB": 0.5,
+  "nachrichten": 39,
+  "heute_ms": 19216,
+  "k1k2_ms": 18884,
+  "gewinn_ms": 332,
+  "host_heute_ms": 1216,
+  "host_k1k2_ms": 884,
+  "speichern_heute_ms": 272,
+  "speichern_k1k2_ms": 335,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "user23",
+  "route": "schnell",
+  "MB": 0.5,
+  "nachrichten": 39,
+  "heute_ms": 8177,
+  "k1k2_ms": 7944,
+  "gewinn_ms": 233,
+  "host_heute_ms": 1077,
+  "host_k1k2_ms": 844,
+  "speichern_heute_ms": 296,
+  "speichern_k1k2_ms": 273,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m1000",
+  "route": "langsam",
+  "MB": 20.8,
+  "nachrichten": 1001,
+  "heute_ms": 33468,
+  "k1k2_ms": 28352,
+  "gewinn_ms": 5116,
+  "host_heute_ms": 15468,
+  "host_k1k2_ms": 10352,
+  "speichern_heute_ms": 3775,
+  "speichern_k1k2_ms": 3499,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m1000",
+  "route": "schnell",
+  "MB": 20.8,
+  "nachrichten": 1001,
+  "heute_ms": 29192,
+  "k1k2_ms": 19755,
+  "gewinn_ms": 9437,
+  "host_heute_ms": 22092,
+  "host_k1k2_ms": 12655,
+  "speichern_heute_ms": 4196,
+  "speichern_k1k2_ms": 3090,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m1000_f121t",
+  "route": "langsam",
+  "MB": 5.6,
+  "nachrichten": 1001,
+  "heute_ms": 23402,
+  "k1k2_ms": 21602,
+  "gewinn_ms": 1800,
+  "host_heute_ms": 5402,
+  "host_k1k2_ms": 3602,
+  "speichern_heute_ms": 1125,
+  "speichern_k1k2_ms": 987,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m1000_f121t",
+  "route": "schnell",
+  "MB": 5.6,
+  "nachrichten": 1001,
+  "heute_ms": 13130,
+  "k1k2_ms": 10644,
+  "gewinn_ms": 2486,
+  "host_heute_ms": 6030,
+  "host_k1k2_ms": 3544,
+  "speichern_heute_ms": 1304,
+  "speichern_k1k2_ms": 953,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m2500",
+  "route": "langsam",
+  "MB": 52.6,
+  "nachrichten": 2500,
+  "heute_ms": 54332,
+  "k1k2_ms": 49134,
+  "gewinn_ms": 5198,
+  "host_heute_ms": 36332,
+  "host_k1k2_ms": 31134,
+  "speichern_heute_ms": 9099,
+  "speichern_k1k2_ms": 8313,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m2500",
+  "route": "schnell",
+  "MB": 52.6,
+  "nachrichten": 2500,
+  "heute_ms": 60910,
+  "k1k2_ms": 37342,
+  "gewinn_ms": 23568,
+  "host_heute_ms": 53810,
+  "host_k1k2_ms": 30242,
+  "speichern_heute_ms": 10374,
+  "speichern_k1k2_ms": 7560,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m2500_f121t",
+  "route": "langsam",
+  "MB": 13.9,
+  "nachrichten": 2500,
+  "heute_ms": 30706,
+  "k1k2_ms": 26668,
+  "gewinn_ms": 4038,
+  "host_heute_ms": 12706,
+  "host_k1k2_ms": 8668,
+  "speichern_heute_ms": 2609,
+  "speichern_k1k2_ms": 2605,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m2500_f121t",
+  "route": "schnell",
+  "MB": 13.9,
+  "nachrichten": 2500,
+  "heute_ms": 23883,
+  "k1k2_ms": 15668,
+  "gewinn_ms": 8215,
+  "host_heute_ms": 16783,
+  "host_k1k2_ms": 8568,
+  "speichern_heute_ms": 3735,
+  "speichern_k1k2_ms": 2172,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m5000",
+  "route": "langsam",
+  "MB": 105.4,
+  "nachrichten": 5001,
+  "heute_ms": 102372,
+  "k1k2_ms": 81812,
+  "gewinn_ms": 20560,
+  "host_heute_ms": 84372,
+  "host_k1k2_ms": 63812,
+  "speichern_heute_ms": 18239,
+  "speichern_k1k2_ms": 16350,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m5000",
+  "route": "schnell",
+  "MB": 105.4,
+  "nachrichten": 5001,
+  "heute_ms": 129384,
+  "k1k2_ms": 73734,
+  "gewinn_ms": 55650,
+  "host_heute_ms": 122284,
+  "host_k1k2_ms": 66634,
+  "speichern_heute_ms": 23610,
+  "speichern_k1k2_ms": 15529,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m5000_f121t",
+  "route": "langsam",
+  "MB": 27.9,
+  "nachrichten": 5001,
+  "heute_ms": 43427,
+  "k1k2_ms": 35922,
+  "gewinn_ms": 7505,
+  "host_heute_ms": 25427,
+  "host_k1k2_ms": 17922,
+  "speichern_heute_ms": 5646,
+  "speichern_k1k2_ms": 4622,
+  "zuege": {
+   "orig": 1,
+   "paket12": 2
+  }
+ },
+ {
+  "chat": "m5000_f121t",
+  "route": "schnell",
+  "MB": 27.9,
+  "nachrichten": 5001,
+  "heute_ms": 41855,
+  "k1k2_ms": 28146,
+  "gewinn_ms": 13709,
+  "host_heute_ms": 34755,
+  "host_k1k2_ms": 21046,
+  "speichern_heute_ms": 6608,
+  "speichern_k1k2_ms": 4486,
+  "zuege": {
+   "orig": 2,
+   "paket12": 2
+  }
+ }
+]

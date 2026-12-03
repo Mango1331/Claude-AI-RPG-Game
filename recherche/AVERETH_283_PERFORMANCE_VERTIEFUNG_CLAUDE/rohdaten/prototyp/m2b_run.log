@@ -1,0 +1,17 @@
+=== orig schnell 00:24:24
+exit 0 00:38:13
+user23 turn 1 8296 ms ["plan@359","narrator@1335","extract@4565"]
+user23 turn 2 8058 ms ["plan@335","narrator@1194","extract@4391"]
+m1000 turn 1 31986 ms ["plan@6254","narrator@15831","extract@23284"]
+m1000 turn 2 26399 ms ["plan@4594","narrator@9687","extract@17437"]
+m1000_f121t turn 1 13228 ms ["plan@1500","narrator@3676","extract@8360"]
+m1000_f121t turn 2 13031 ms ["plan@1509","narrator@3596","extract@8130"]
+m2500 turn 1 57588 ms ["plan@11153","narrator@22800","extract@36744"]
+m2500 turn 2 64231 ms ["plan@10888","narrator@22403","extract@38263"]
+m2500_f121t turn 1 24802 ms ["plan@5532","narrator@10561","extract@17341"]
+m2500_f121t turn 2 22964 ms ["plan@3741","narrator@8149","extract@15622"]
+m5000 turn 1 128374 ms ["plan@25869","narrator@49550","extract@79856"]
+m5000 turn 2 130394 ms ["plan@25617","narrator@52605","extract@84765"]
+m5000_f121t turn 1 40792 ms ["plan@7265","narrator@15616","extract@27192"]
+m5000_f121t turn 2 42918 ms ["plan@7532","narrator@16459","extract@28480"]
+restored original extension

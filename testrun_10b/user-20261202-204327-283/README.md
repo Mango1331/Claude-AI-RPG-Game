@@ -1,5 +1,7 @@
 # User24 · Glassmere und Glimmerdeep · Build .283
 
+**[Fachplan für Claude · lokale Händlersuche und Handels-HUD](FACHPLAN_REISE_UND_HANDELS_HUD.md)** · Umsetzungsgrundlage nach ENT-400 mit Abnahmekriterien für M61/M62 und das gerenderte Handels-Panel.
+
 Persönlicher Spieltest vom 02./03.12.2026. Beginn am 02.12. gegen 20:43 Uhr deutscher Zeit. Neue Kampagne in Glassmere, Seed `777704589`. Das Archiv reicht von M0 bis M62. User23 am selben Tag begann in Ashbridge mit Seed `1729107970`. Die beiden Kampagnen werden getrennt gezählt.
 
 **[Unabhängiger GPT-Runreview](REVIEW.md) · [Spielerfeedback und Idee](USER_FEEDBACK_REVIEW.md) · [Quellenmanifest mit SHA-256](manifest.json)**
@@ -29,3 +31,5 @@ Die Auswertung umfasst die vorliegende Nachrichtenfassung. Ein Loghinweis auf ei
 - **Performance:** reproduziert. Die zweite Brettanfrage (74 s) änderte am Ergebnis nichts.
 
 [Eigene Proben](gegenreview/README.md). Gemeinsame Patchentscheidung nach 01, Vorschlag in [§7](CODEX_GEGENREVIEW.md#7-für-die-gemeinsame-patchentscheidung).
+
+**[GPT-Abgleich des Gegenreviews](CODEX_GEGENREVIEW.md#gpt-abgleich) abgeschlossen.** Reise- und Handelsbefund bestätigt, Dungeonprofil korrigiert, PULSE-Folge und Startbrett abgegrenzt. Die gemeinsame Patchentscheidung steht aus.

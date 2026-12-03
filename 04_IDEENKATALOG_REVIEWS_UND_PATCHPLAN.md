@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-03:** 182 Einträge (41 umgesetzt, 55 teilweise, 85 nicht umgesetzt, 1 ungeklärt) · 399 Entscheidungen.
+**Stand 2026-12-03:** 182 Einträge (41 umgesetzt, 55 teilweise, 85 nicht umgesetzt, 1 ungeklärt) · 400 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -642,6 +642,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-397](ideenregister/REGISTER.md#ent-397) | Genau drei dauerhafte Branches; Archiv-Tag vor jeder Branchlöschung | festgelegt | Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) | gilt |
 | [ENT-398](ideenregister/REGISTER.md#ent-398) | Keine GitHub Actions für Routineprüfungen | festgelegt | Nutzer (Auftrag Repository-Konsolidierung, 02.12.2026; technische Ausgestaltung an Claude delegiert) | gilt |
 | [ENT-399](ideenregister/REGISTER.md#ent-399) | Gasthaus über belegten Wirt nur kosmetisch erkennen | festgelegt | Nutzer (Restkorrekturauftrag IMM .283 nach dem GPT-Diffreview, 02.12.2026) | gilt |
+| [ENT-400](ideenregister/REGISTER.md#ent-400) | Offene Händlersuche erlaubt einen passenden erzählten Ladeneintritt | festgelegt | Nutzer (Klarstellung nach dem User24-Gegenreview, 03.12.2026) | gilt |
 
 ## Historische Quellen
 

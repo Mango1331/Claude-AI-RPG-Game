@@ -10,3 +10,13 @@ Das [Original](originals/feedback.txt) hält die Eindrücke während des Spielen
 | Der Reisefehler kommt gefühlt seit vielen Versionen wieder. | Im Schlusszug sind der gewollte Ausgang und der ungewollt vorweggenommene Eintritt in einen Händlerraum getrennt nachweisbar. Der Speicherort bleibt das Bad. | Wiederkehrendes Symptom im menschlichen Freitextspiel. Der aktuelle Beleg trägt keine Aussage über dieselbe Codeursache in allen früheren Builds. |
 
 Keiner dieser Punkte enthält eine neue Kanonentscheidung. Über Patchumfang und Dungeonbalance entscheidet der Nutzer nach dem unabhängigen Gegenreview.
+
+<a name="haendlerwahl"></a>
+
+## Klarstellung des Spielers nach dem Gegenreview · 03.12.2026
+
+> Händlerwahl ist gar nicht so wichtig. also im bestenfall sagt mir der narrator was es alles gibt an läden und ich entscheide aber wenn es mich in einen reinschickt ist okay so wie ich es geschrieben hatte
+
+Das bezieht sich auf M61/M62: Alaric verlässt das Bad und sucht einen Laden, um seine Beute zu verkaufen. Bevorzugt beschreibt der Narrator mehrere passende Geschäfte und lässt dem Spieler die Wahl. Bei dieser offenen Formulierung ist auch ein flüssiger Übergang in einen passenden Laden ausdrücklich akzeptiert. Eine weitere Eingabe allein zur Händlerwahl ist entbehrlich.
+
+**Folge für die Bewertung:** In M62 steht Alaric im Text bereits drinnen und spricht mit dem Händler. Diese Fortsetzung ist nach der Klarstellung zulässig. Der bestätigte Fehler liegt darin, dass der Spielstand im Bad bleibt. Beschreibt die Erzählung nur den Weg hinaus und die sichtbaren Läden, ist entsprechend der Außenstandort maßgeblich. Eine ausdrücklich engere Spielereingabe wie „Ich bleibe hier und frage nach dem Weg“ behält ihre Bedeutung. Die Händlersuche allein schließt keinen Verkauf ab. Die frühere Reviewer-Forderung nach einer zwingend separaten Ladenwahl ist damit für diesen Fall überholt. Register **ENT-400**, zugeordnet zu **WELT-09**.

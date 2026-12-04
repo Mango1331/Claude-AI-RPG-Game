@@ -336,7 +336,7 @@ test('A9 contract X: realizes = the Dungeon binds the shrine as described to the
     assert.ok(o.state.scene.present.includes('npc.ossler'));
 });
 
-test('A9 original M18: the chapel by its gate names stays the fallback until E4a and is counted (moves.gate_alias)', async () => {
+test('A9 original M18: the chapel the report connects by its own way into the Dungeon is its gate – bound without its id by the gate\'s names, the fallback E4a keeps (§6.2; review parity-0), and counted (moves.gate_alias)', async () => {
     const report = JSON.parse(U17.answers[18][0].content);
     const { o } = await gateTurn(report);
     assert.equal(o.state.scene.at, CATACOMBS);
@@ -831,8 +831,9 @@ test('E2 review: a trade search cut back to the town keeps nobody of the house h
     assert.equal(o.state.scene.at, GLASSMERE, 'her grey cloak is no trade');
     assert.deepEqual(o.state.scene.present, ['pc']);
     assert.deepEqual(o.record.end.dropped, { 'person.new': 1 });
-    assert.ok(o.record.corrections.some((l) => l.startsWith('Alaric is out in Glassmere, not inside a narrow private house: ')), o.record.corrections.join(' | '));
-    assert.deepEqual(o.corrections.filter((l) => /Alaric is out in/.test(l)), [], 'the WHERE bridge says it; CORRECTIONS does not repeat it');
+    // .285 E4a (§3.5/2): the common cut's words (until E4a the trade walk's own: "Alaric is out in Glassmere, not inside …")
+    assert.ok(o.record.corrections.some((l) => l.startsWith('Alaric is at Glassmere: a narrow private house is no business')), o.record.corrections.join(' | '));
+    assert.deepEqual(o.corrections.filter((l) => /Alaric is (?:out in|at) Glassmere/.test(l)), [], 'the WHERE bridge says it; CORRECTIONS does not repeat it');
     hard(o, report);
 });
 
@@ -2229,4 +2230,377 @@ test('E3 review round 2, integration (F3): the street at the physiker\'s door th
         assert.equal(r.o.state.scene.focus, arrived ? DOOR : undefined, label);
         hard(r.o, report);
     }
+});
+
+// ---------------------------------------------------------------------------------------------------------- E4a: Rückbau
+// Fachplan §6.2 (Rückbauregel), §8 E4a: the engine's own ways of before are gone – the trade walk's own end and its reading of
+// the prose (tradeWalkEnd, metInside, auth.tradeWalk), the continuation adapter's approach limits and localDetail, newPlaceScope,
+// the gate's names (the alias binding's gate.names, gateAlias's word list), localReach/localRestricted, the duplicate
+// auth.approach of the planner path, and the place authority of the reply's global scene in a reply with an arrival. Each case
+// runs over the step or rule that takes over, the protection beside the positive case; full data path, hard() AK1–AK4.
+const { processReplyAny: replyOnly, runExtraction: extractOnly } = await import('../../src/v4/runtime.js');
+const { scripted } = await import('../helpers/movement_chain.js');
+/** The reply to a recorded player turn once more (a swipe or regenerate): the same record, a new reply and its report. */
+const regenerate = async (chat, u, prose, report) => {
+    const out = structuredClone(chat.slice(0, u + 1));
+    const x = out.length;
+    out.push({ name: 'Avereth Engine Test v4', is_user: false, is_system: false, send_date: '', mes: prose, extra: {} });
+    replyOnly(out, x, content, {});
+    const e = scripted([EXTRACT(report)], `M${x}`);
+    await extractOnly(out, x, content, e.llm);
+    return { chat: out, u, x, asked: e.asked, o: await observe(out, x) };
+};
+const ORIG61 = () => JSON.parse(U24[61].extra.avereth.plan.raw[0]).commands; // the approach form ({scene}) and the search (seq 2)
+const goTown = (relation = null) => ORIG61().map((c) => (c.type === 'go' ? { seq: c.seq, type: 'go', to: GLASSMERE, quote: c.quote, ...(relation ? { relation } : {}) } : c));
+const X62 = (expected = null) => { const r = archivedReport(U24[62]); if (expected) r.expected = expected; return r; };
+const MERCHANT24 = 'npc.physiker_tanners_row';
+const LATE = 160; // minutes after M61's 17:23: the physiker's shop is closed by 20:00 (r283 R3), the inns are open
+
+test('E4a trade walk (§3.1, §3.9): the step carries its search in every form – no auth.tradeWalk; the open shop and its merchant are booked by the way out\'s own ends (approach form, GO form, exit, R1)', async () => {
+    const forms = [
+        ['approach form', ORIG61(), X62(), (out) => out.auth.local.find((x) => x.relation === 'approach'), 2],
+        ['GO form', goTown(), X62({ 1: { arrived: false } }), (out) => out.auth.gos[0], 2],
+        ['exit', goTown('exit'), X62({ 1: { arrived: false } }), (out) => out.auth.gos[0], 2],
+        ['R1', [{ ...ORIG61()[1], seq: 1 }], X62(), (out) => out.auth.gos[0], 1],
+    ];
+    for (const [form, cmds, report, stepOf, seq] of forms) {
+        const t = await playTurn(U24.slice(0, 61), U24[61], U24[62].mes, { plan: [PLAN(cmds)], extract: [EXTRACT(report)] });
+        const out = outcomeOf(t), o = await observe(t.chat, t.x);
+        assert.deepEqual(t.asked, ONE_CALL, form);
+        assert.equal(out.auth.tradeWalk, undefined, `${form}: until E4a auth.tradeWalk beside the step`);
+        const step = stepOf(out);
+        assert.deepEqual([step.search?.seq, Array.isArray(step.search?.trades), Array.isArray(step.search?.open)], [seq, true, true], `${form}: the step carries its search`);
+        assert.equal(o.state.scene.at, PHYSIKER, form);
+        assert.ok(o.state.scene.present.includes(MERCHANT24), `${form}: the merchant is there`);
+        hard(o, report);
+    }
+});
+
+test('E4a trade walk protections over the step\'s ends (§3.2 P1, §3.5/2): a closed business is barred, a private house and a known non-trader are no business – he is cut out into Glassmere, named; from that end a second arrival into a house is refused; his follower goes with him; the approach form\'s standpoint out there stands (synthetic X)', async () => {
+    const house = { new: { name: 'a narrow private house', kind: 'site', parent: GLASSMERE } };
+    const late = () => { const c = pre24(); c.at(-1).extra.avereth.events.push({ t: 'time.advanced', d: { minutes: LATE, why: 'test' } }); return c; };
+    const tam = () => { const c = pre24(); c.at(-1).extra.avereth.events.push({ t: 'entity.created', d: { entity: { id: 'npc.tam', kind: 'npc', name: 'Tam', descriptors: ['a stooped beggar'], traits: '', status: 'alive', at: GLASSMERE, created: { turn: 1, minute: 0 }, card: {} } } }); return c; };
+    const cases = [
+        ['closed now', late, SHOP, "He walked down Tanner's Row. He pushed open the physiker's door and stepped inside.", PHYSIKER, 'blocked'],
+        ['private house', pre24, { scene: null, expected: { 1: { minutes: 10, done: true } }, deltas: [{ seq: 1, type: 'arrive', at: house, open: false, evidence: 'He knocked and stepped into a narrow private house' }] },
+            'He walked down the lane. He knocked and stepped into a narrow private house.', 'a narrow private house', 'way'],
+        ['known non-trader', tam, { scene: null, expected: { 1: { minutes: 10, done: true } }, deltas: [
+            { seq: 1, type: 'arrive', at: { new: { name: 'Odds and Ends', kind: 'site', parent: GLASSMERE } }, open: false, evidence: 'He pushed open the door of Odds and Ends and stepped inside' },
+            { seq: 2, type: 'enter', who: 'npc.tam', evidence: 'looked up from behind the counter' }] },
+            'He walked down the lane. He pushed open the door of Odds and Ends and stepped inside. Tam looked up from behind the counter.', 'Odds and Ends', 'way'],
+    ];
+    for (const [label, chat, report, prose, missedAt, cls] of cases) {
+        const { t, o } = await ways(chat(), '*i look for a merchant to sell my loot to*', prose, [LOOK], report);
+        assert.deepEqual(t.asked, ONE_CALL, label);
+        assert.equal(o.state.scene.at, GLASSMERE, `${label}: cut out into the town he went out into`);
+        assert.deepEqual(o.record.end.missed.map((m) => [m.to === PHYSIKER ? PHYSIKER : m.name, m.cls]), [[missedAt, cls]], label);
+        assert.ok(o.record.corrections.some((l) => l.startsWith('Alaric is at Glassmere: ')), `${label}: ${o.record.corrections.join(' | ')}`);
+        hard(o, report, { notWithPc: ['npc.tam'] });
+    }
+    // the approach form (§3.9: approach + search = exit + search) in the evening: the same cut, named
+    const evening = structuredClone(U24.slice(0, 61)); evening.at(-1).extra.avereth.events.push({ t: 'time.advanced', d: { minutes: LATE, why: 'test' } });
+    const a = await playTurn(evening, U24[61], U24[62].mes, { plan: [PLAN(ORIG61())], extract: [EXTRACT(X62())] });
+    const oa = await observe(a.chat, a.x);
+    assert.equal(oa.state.scene.at, GLASSMERE);
+    assert.ok(!oa.state.entities[MERCHANT24], 'nobody of the closed shop with him');
+    assert.deepEqual(oa.record.end.missed.map((m) => [m.to, m.cls]), [[PHYSIKER, 'blocked']]);
+    hard(oa, X62());
+    // a second arrival of the same way from the business it ended in: a private house is refused, he stays in the shop (§4.3 d)
+    const second = { scene: null, expected: { 1: { minutes: 10, done: true } }, deltas: [SHOP.deltas[0], { seq: 2, type: 'arrive', at: house, open: false, evidence: 'He knocked and stepped into a narrow private house' }] };
+    const s2 = await ways(pre24(true), '*i look for a merchant to sell my loot to*', "He pushed open the physiker's door and stepped inside. Then he went next door. He knocked and stepped into a narrow private house.", [LOOK], second);
+    assert.equal(s2.o.state.scene.at, PHYSIKER);
+    assert.ok(s2.o.state.scene.present.includes('npc.bren'), 'his follower went with him into the shop and stays with him there');
+    assert.deepEqual(s2.o.record.end.missed.map((m) => m.name), ['a narrow private house']);
+    hard(s2.o, second);
+    // the approach form's standpoint out in the town: kept where his arrival out there is booked
+    const STAND = "Tanner's Row announced itself before any sign did: the smell of hides and lye, deep and sour, hanging over a street of low shopfronts";
+    const outThere = { scene: null, expected: { 1: { standpoint: STAND } }, deltas: [{ seq: 1, type: 'arrive', at: GLASSMERE, evidence: STAND }] };
+    const st = await playTurn(U24.slice(0, 61), U24[61], U24[62].mes.split('\n\n').slice(0, 2).join('\n\n'), { plan: [PLAN(ORIG61())], extract: [EXTRACT(outThere)] });
+    const ost = await observe(st.chat, st.x);
+    assert.equal(ost.state.scene.at, GLASSMERE);
+    assert.equal(ost.state.scene.focus, STAND);
+    hard(ost, outThere);
+});
+
+test('E4a exit (§3.3): a place of the town in a population\'s land or a true Dungeon is another area than the one he went out into – never an end of his way out, also as a business; he is cut out into Glassmere, nothing of it with him (synthetic X)', async () => {
+    const RATS = { id: 'loc.glassmere.the_rat_warren_under_tanners_row', name: "the rat warren under Tanner's Row", kind: 'site', parent: GLASSMERE, realm: 'realm.caelreth', tags: [], by: 'reply', population: { anchor: 'rat', species: 'rat', levels: [1, 1] } };
+    const CRYPT = { id: 'loc.glassmere.the_old_crypt_under_the_temple', name: 'the old crypt under the temple', kind: 'site', parent: GLASSMERE, realm: 'realm.caelreth', tags: [], by: 'reply', rooms: true, dungeon: { real: true, theme: 'crypt', rank: null, levels: {}, control: null, hidden: [], heard: [] } };
+    const chat = () => { const c = pre24(); c.at(-1).extra.avereth.events.push({ t: 'place.created', d: { place: RATS } }, { t: 'place.created', d: { place: CRYPT } }); return c; };
+    const forms = [['his trade search (R1)', [LOOK], { 1: { minutes: 10, done: true } }], ['an exit of the planner', [{ seq: 1, type: 'go', to: null, relation: 'exit', quote: 'i leave the bath' }], { 1: { arrived: false } }]];
+    for (const [form, cmds, expected] of forms) for (const place of [RATS, CRYPT]) {
+        const report = { scene: null, expected, deltas: [{ seq: 1, type: 'arrive', at: place.id, evidence: `He went down into ${place.name}` },
+            { seq: 2, type: 'person.new', ref: 'the ratcatcher', name: null, role: 'merchant', desc: ['a ratcatcher selling hides'], present: true, relevant: true, threat: false, armed: null, band: 'SHORT', evidence: 'a ratcatcher selling hides looked up' }] };
+        const { t, o } = await ways(chat(), `*${cmds[0].quote}*`, `He left the bath. He went down into ${place.name}, where a ratcatcher selling hides looked up.`, cmds, report);
+        const label = `${form}, ${place.name}`;
+        assert.deepEqual(t.asked, ONE_CALL, label);
+        assert.equal(o.state.scene.at, GLASSMERE, `${label} (until E4a his trade search: he stayed in the bath)`);
+        assert.deepEqual(o.record.end.missed.map((m) => [m.to, m.cls]), [[place.id, 'area']], label);
+        hard(o, report, { notWithPc: [(e) => /ratcatcher/.test((e.descriptors || []).join(' '))] });
+    }
+    // review parity-1: his plain way out ends out in the open of such a place as in E3 (the open yard of a population, a Dungeon's
+    // gate in the town: reaching a gate is not going in); his search for a trade does not (no business there: cut out, area)
+    const openChat = () => { const c = pre24(); c.at(-1).extra.avereth.events.push({ t: 'place.created', d: { place: { ...RATS, open: true } } }, { t: 'place.created', d: { place: { ...CRYPT, open: true } } }); return c; };
+    for (const [form, cmds, expected] of forms) for (const place of [RATS, CRYPT]) {
+        const report = { scene: null, expected, deltas: [{ seq: 1, type: 'arrive', at: place.id, evidence: `He walked out to ${place.name}` }] };
+        const { o } = await ways(openChat(), `*${cmds[0].quote}*`, `He left the bath. He walked out to ${place.name} and stood looking at it.`, cmds, report);
+        const plain = cmds[0].type === 'go';
+        assert.equal(o.state.scene.at, plain ? place.id : GLASSMERE, `${form}, open ${place.name}${plain ? ' (until the review: cut out into Glassmere, area)' : ''}`);
+        if (!plain) assert.deepEqual(o.record.end.missed.map((m) => [m.to, m.cls]), [[place.id, 'area']]);
+        hard(o, report);
+    }
+});
+
+test('E4a record reader: a trade turn stored before E4a (auth.tradeWalk) keeps the ends of its way out when its reply is regenerated – the open shop with its merchant, a private house cut out into Glassmere (P1) – approach form (.284, E1–E3) and GO form (.284)', async () => {
+    const house = { scene: null, expected: { 1: { standpoint: null } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'a narrow private house', kind: 'site', parent: GLASSMERE } }, open: false, evidence: 'He knocked and stepped into a narrow private house' }] };
+    const houseProse = 'He left the bath and walked down the lane. He knocked and stepped into a narrow private house.';
+    const approach = await playTurn(U24.slice(0, 61), U24[61], U24[62].mes, { plan: [PLAN(ORIG61())], extract: [EXTRACT(X62())] });
+    const go = await playTurn(U24.slice(0, 61), U24[61], U24[62].mes, { plan: [PLAN(goTown())], extract: [EXTRACT(X62({ 1: { arrived: false } }))] });
+    const walkOf = (out) => { const s = (out.auth.local || []).find((x) => x.relation === 'approach')?.search || out.auth.gos[0]?.search; return { seq: 1, search: s.seq, town: GLASSMERE, trades: s.trades, open: s.open }; };
+    const records = {
+        // E1–E3: the approach as local step and as auth.approach, without its search; the walk apart
+        'approach form, E1–E3': (out) => { const walk = walkOf(out); const { search, ...step } = out.auth.local.find((x) => x.relation === 'approach'); out.auth.local = [step]; out.auth.approach = { ...step }; out.auth.tradeWalk = walk; },
+        // .284: no local step, the approach of before only
+        'approach form, .284': (out) => { const walk = walkOf(out); const { seq, at, focus, stealth } = out.auth.local[0]; delete out.auth.local; out.auth.approach = { seq, at, focus, stealth }; out.auth.tradeWalk = walk; },
+        // .284: a plain GO to the town, no relation, no search
+        'GO form, .284': (out) => { const walk = walkOf(out); const { relation, search, ...g } = out.auth.gos[0]; out.auth.gos = [g]; out.auth.go = g; out.auth.tradeWalk = walk; },
+    };
+    for (const [label, edit] of Object.entries(records)) {
+        const t = label.startsWith('GO') ? go : approach;
+        const chat = structuredClone(t.chat.slice(0, t.u + 1));
+        edit(chat[t.u].extra.avereth.events.find((e) => e.t === 'outcome.recorded').d.outcome);
+        const shop = await regenerate(chat, t.u, U24[62].mes, label.startsWith('GO') ? X62({ 1: { arrived: false } }) : X62());
+        assert.deepEqual(shop.asked, ['extract'], label);
+        assert.equal(shop.o.state.scene.at, PHYSIKER, label);
+        assert.ok(shop.o.state.scene.present.includes(MERCHANT24), `${label}: the merchant is there`);
+        hard(shop.o, X62());
+        const cut = await regenerate(chat, t.u, houseProse, house);
+        assert.equal(cut.o.state.scene.at, GLASSMERE, `${label}: the house is no business – cut out into the town`);
+        assert.deepEqual(cut.o.record.end.missed.map((m) => [m.name, m.cls]), [['a narrow private house', 'way']], label);
+        hard(cut.o, house);
+    }
+});
+
+test('E4a records of before (review removal-3/continuity-1): an approach stored before E1 (auth.approach only, no local step) keeps the limit its LOCAL APPROACH line named when its reply is regenerated – User22 M7 (.277, the guild hall): a place of Ashbridge, never the toll counter out on the land; s05 M17 (.264, open land): never the riverbank as a new place – refused and named, nothing told there with him (settlementArea in place of localReach; archived records, synthetic prose/X)', async () => {
+    const CLERK = { seq: 2, type: 'person.new', ref: 'the clerk', name: null, role: 'clerk', desc: ['a clerk with ink-stained fingers'], present: true, relevant: true, threat: false, armed: null, band: 'SHORT', evidence: 'A clerk with ink-stained fingers looked up' };
+    const at = (name, parent) => ({ scene: null, expected: { 1: { standpoint: null } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name, kind: 'site', parent } }, evidence: `he stood at ${name}` }, CLERK] });
+    const toll = at('the toll counter at the ford', 'realm.duskreach');
+    const a = await regenerate(U22, 7, 'Alaric left the hall, left Ashbridge by the east road and walked an hour until he stood at the toll counter at the ford. A clerk with ink-stained fingers looked up.', toll);
+    assert.deepEqual(a.asked, ['extract']);
+    assert.equal(a.o.state.scene.at, 'loc.ashbridge.guild_hall', 'until the review: booked out on the land, 60 min, the clerk with him');
+    assert.deepEqual(a.o.record.end.missed.map((m) => [m.name, m.cls]), [['the toll counter at the ford', 'way']]);
+    hard(a.o, toll, { notWithPc: [(e) => /clerk/i.test(`${e.name || ''} ${e.role || ''} ${(e.descriptors || []).join(' ')}`)] });
+    // in Ashbridge its ends of before stand (E3): the money-changer's counter, a site of the town
+    const changer = at("the money-changer's counter", 'loc.ashbridge');
+    const b = await regenerate(U22, 7, "Alaric left the hall and crossed the square until he stood at the money-changer's counter. A clerk with ink-stained fingers looked up.", changer);
+    assert.equal(b.o.state.scene.at, 'loc.ashbridge.the_money_changers_counter');
+    hard(b.o, changer);
+    const s05 = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../ui/fixtures/scenarios.json.gz', import.meta.url))).toString()).scenarios.s05_pulse_halt.chat;
+    const bank = { scene: null, expected: { 1: { standpoint: null } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the riverbank', kind: 'site', parent: 'realm.valedorn_crown' } }, open: true, evidence: 'Alaric stood at the riverbank a while' }] };
+    const c = await regenerate(s05, 17, s05[18].mes.replace('and drank', 'and drank. Alaric stood at the riverbank a while'), bank);
+    assert.equal(c.o.state.scene.at, 'loc.roadside_west_of_alderwatch', 'until the review: the riverbank booked as a new place');
+    assert.deepEqual(c.o.record.end.missed.map((m) => [m.name, m.cls]), [['the riverbank', 'way']]);
+    hard(c.o, bank);
+});
+
+test('E4a room protection (§3.2, X rule §3.6/1, §5.3; review continuity-0): a new interior the report has him arrive at, named as his step\'s focus, is a room he went into, not his standpoint – the cellar he went up to (approach, also in the form of before: limit) and the records room he slipped into (enter: chosen) are refused and named at the turn end, the rats and the archivist told in there are not with him; so is the counter of the archived P (limit), as in E3: the standpoint alias is the adapter\'s furniture frame only (synthetic P/X)', async () => {
+    const before = foldChat(U22, 7).state;
+    const HALL = before.scene.at;
+    const room = async (go, prose, report) => {
+        const t = await playTurn(U22.slice(0, 7), `*${go.quote}*`, prose, { plan: [PLAN([go])], extract: [EXTRACT(report)] });
+        return observe(t.chat, t.x);
+    };
+    const CELLAR = { new: { name: 'the cellar', kind: 'interior', parent: HALL } };
+    const cellar = { scene: null, expected: { 1: { standpoint: null } }, deltas: [
+        { seq: 1, type: 'arrive', at: CELLAR, evidence: 'went down the narrow steps into the cellar' },
+        { seq: 2, type: 'creature.new', scene: null, ref: 'the rats', species: 'rat', anchor: 'rat', desc: ['two big rats, fat as cats'], count: 2, present: true, band: 'SHORT', life_stage: 'adult', population: 'independent', threat: true, evidence: 'Two big rats, fat as cats, scuttled out from behind a barrel' }] };
+    for (const relation of ['approach', null]) {
+        const o = await room({ seq: 1, type: 'go', to: { scene: 'the cellar' }, quote: 'i head down to the cellar', ...(relation ? { relation } : {}) },
+            'Alaric crossed the hall and went down the narrow steps into the cellar. Two big rats, fat as cats, scuttled out from behind a barrel and bared their teeth at him.', cellar);
+        assert.equal(o.state.scene.at, HALL, String(relation));
+        assert.deepEqual(o.record.end.missed.map((m) => [m.name, m.cls]), [['the cellar', 'limit']], 'until the review: folded into his standpoint, the rats with him in the hall');
+        assert.ok(!o.state.scene.present.some((id) => o.state.entities[id]?.kind === 'creature'), 'the rats are not with him');
+        hard(o, cellar, { notWithPc: [newCreatures(before)] });
+    }
+    const ROOM = { new: { name: 'the records room', kind: 'interior', parent: HALL } };
+    const records = { scene: null, expected: { 1: { arrived: true } }, deltas: [
+        { seq: 1, type: 'arrive', at: ROOM, evidence: 'through the narrow door into the records room' },
+        { seq: 2, type: 'person.new', scene: null, ref: 'Pell', name: 'Pell', role: 'archivist', desc: ['a stooped archivist in grey'], present: true, relevant: true, threat: false, armed: null, band: 'SHORT', at: null, evidence: 'A stooped archivist in grey, Pell, turned from the shelves' }] };
+    const r = await room({ seq: 1, type: 'go', to: { scene: 'the records room' }, relation: 'enter', quote: 'i slip into the records room' },
+        'Alaric slipped past the counter and through the narrow door into the records room. A stooped archivist in grey, Pell, turned from the shelves and frowned.', records);
+    assert.equal(r.state.scene.at, HALL);
+    assert.deepEqual(r.record.end.missed.map((m) => [m.name, m.cls]), [['the records room', 'chosen']]);
+    hard(r, records, { notWithPc: [(e) => /pell/i.test(e.name || '')] });
+    // the counter of the archived P (the form of before) reads alike: an interior he is inside (limit), the clerk told there not
+    // with him – as in E3; the standpoint alias E4a gave it is withdrawn (it cannot be told from a room he went into)
+    const report = archivedReport(U22[8]);
+    const COUNTER = { new: { name: 'the counter', kind: 'interior', parent: HALL } };
+    report.deltas.unshift({ scene: null, seq: 7, type: 'arrive', at: COUNTER, evidence: 'Ink first' });
+    report.deltas.push({ scene: COUNTER, seq: 8, type: 'person.new', ref: 'Clerk Hobb', name: 'Clerk Hobb', role: 'clerk', desc: ['a young clerk'], present: true, relevant: true, threat: false, armed: null, band: 'SHORT', at: null });
+    const c = await counter(report);
+    assert.equal(c.o.state.scene.at, HALL);
+    assert.deepEqual(c.o.record.end.missed.map((m) => [m.name, m.cls]), [['the counter', 'limit']]);
+    hard(c.o, report, { notWithPc: [(e) => /hobb/i.test(e.name || '')] });
+});
+
+test('E4a global scene (§5.1 strictly): in a reply of the planner path that reports an arrival the global scene decides no place – a narrated standpoint stands where he is though the scene names the town (Ruleset 1 unchanged: refused); a PULSE halt\'s wolves told without a place of their own are met at the stop on the road with him, not at the hall the scene names (synthetic X)', async () => {
+    const before = foldChat(U22, 7).state;
+    const STAND = 'slid a sheet across the counter before he\'d finished the sentence';
+    for (const ruleset of [2, 1]) {
+        const chat = structuredClone(U22.slice(0, 7));
+        chat[0].extra.avereth.events.find((e) => e.t === 'campaign.started').d.ruleset = ruleset;
+        const report = archivedReport(U22[8]);
+        report.scene = 'loc.ashbridge';
+        report.expected = { 1: { standpoint: STAND } };
+        report.deltas = [{ scene: null, seq: 1, type: 'arrive', at: before.scene.at, evidence: 'Ink first' }, ...report.deltas.map((d) => ({ ...d, seq: d.seq + 1 }))];
+        const t = await playTurn(chat, U22[7], U22[8].mes, { extract: [EXTRACT(report)] });
+        const o = await observe(t.chat, t.x);
+        assert.deepEqual(t.asked, ONE_CALL);
+        assert.equal(o.state.scene.at, before.scene.at);
+        assert.equal(o.state.scene.focus ?? null, ruleset === 2 ? STAND : null, `Ruleset ${ruleset} (until E4a: refused on both)`);
+        assert.equal(rejectedRules(o).includes('expected:standpoint_evidence'), ruleset === 1);
+        hard(o, report);
+    }
+    // PULSE (.270 G2, .280 F5): a halt on the way to the wooded bends; the reply's scene names the hall he set out from
+    const hall = foldChat(U25, 15).state;
+    const prose = 'Alaric left the guild hall and walked out along the Millbrook road. Half a mile on, two grey wolves came out of the ditch and blocked the road. He drove them off and by midday came to the wooded bends.';
+    const wolves = { type: 'creature.new', ref: 'the wolves', species: 'wolf', anchor: 'wolf', desc: ['two grey wolves'], count: 2, present: true, band: 'MEDIUM', life_stage: 'adult', population: 'independent', threat: true, evidence: 'two grey wolves came out of the ditch' };
+    const halt = (deltas) => ({ scene: HALL25, expected: { 1: { arrived: deltas.length > 1 } }, deltas: deltas.map((d, i) => ({ seq: i + 1, ...d })) });
+    const run = (report) => forcePulse({ open: true, kind: 'danger' }, () => ways(U25.slice(0, 15), '*i walk out to the wooded bends*', prose, [{ seq: 1, type: 'go', to: HABITAT, quote: 'i walk out to the wooded bends' }], report));
+    const pack = (o) => Object.values(o.state.entities).filter((e) => e.kind === 'creature' && !hall.entities[e.id]);
+    const arrived = halt([wolves, { type: 'arrive', at: HABITAT, evidence: 'by midday came to the wooded bends' }]);
+    const r = await run(arrived);
+    assert.equal(outcomeOf(r.t).auth.pulse?.halt, true);
+    assert.equal(r.o.state.scene.at, 'realm.valedorn_crown', 'stopped on the road');
+    assert.ok(pack(r.o).length === 2 && pack(r.o).every((e) => r.o.state.scene.present.includes(e.id)), 'until E4a: put at the hall the scene names, not with him');
+    assert.ok(rejectedRules(r.o).includes('arrive:road_halt'));
+    hard(r.o, arrived);
+    // without an arrival the reply's scene keeps its authority (§5.1: a remote observation, the engine's own stop): as before
+    const quiet = halt([wolves]);
+    const q = await run(quiet);
+    assert.equal(q.o.state.scene.at, 'realm.valedorn_crown');
+    assert.ok(pack(q.o).every((e) => !q.o.state.scene.present.includes(e.id)), 'as before E4a: told at the hall the scene names');
+    hard(q.o, quiet);
+});
+
+test('E4a I5 for his local step in a population\'s land (§4.4, reportPlaces): the den the report declares in the realm lies in the hunting ground – found with its wolves by his search (original P) and by his go with relation search; a den declared in a settlement stays beyond it (area), its wolves not with him (original X, its parent changed)', async () => {
+    const before = foldChat(U25, 17).state;
+    const declaredIn = (parent) => { const r = archivedReport(U25[18], 0); r.deltas.find((d) => d.type === 'arrive').at.new.parent = parent; return r; };
+    const inRealm = declaredIn('realm.valedorn_crown');
+    for (const [form, plan] of [['activity search', null], ['go relation search', [PLAN([{ seq: 1, type: 'go', to: null, relation: 'search', quote: 'i follow the tracks in the ground' }])]]]) {
+        const { t, o } = await tracks(0, { plan, extract: [EXTRACT(inRealm)] });
+        assert.deepEqual(t.asked, ONE_CALL, form);
+        const at = o.state.places[o.state.scene.at];
+        assert.match(at.name, /wolf den/i, `${form} (until E4a: refused as beyond the hunting ground)`);
+        assert.equal(at.parent, HABITAT, form);
+        const wolves = Object.values(o.state.entities).filter((e) => newCreatures(before)(e, e.id));
+        assert.ok(wolves.length >= 2 && wolves.every((e) => o.state.scene.present.includes(e.id)), `${form}: the wolves are there`);
+        hard(o, inRealm);
+    }
+    const inTown = declaredIn('loc.alderwatch');
+    const { o } = await tracks(0, { extract: [EXTRACT(inTown)] });
+    assert.equal(o.state.scene.at, HABITAT, 'AK5: never re-hung from another settlement');
+    assert.deepEqual(o.record.end.missed.map((m) => m.cls), ['area']);
+    hard(o, inTown, { notWithPc: [newCreatures(before)] });
+    // review removal-1: I5 rewrites only an arrival of his local step (§4.2, localStepFor) – the end of a way of the same message
+    // (reach to a new place out of the hunting ground) keeps the parent its report gives it, beside his approach in there
+    const MILL = { new: { name: 'the old mill', kind: 'site', parent: 'realm.valedorn_crown' } };
+    const toMill = { scene: null, expected: { 1: { standpoint: 'at the fallen oak above the bends' }, 2: { arrived: true, at: MILL } }, deltas: [{ seq: 1, type: 'arrive', at: MILL, open: true, step: 2, evidence: 'until he came to the old mill' }] };
+    const w = await playTurn(U25.slice(0, 21), '*i step up to the fallen oak, then i walk on to the old mill*', 'Alaric stepped up to the fallen oak and looked out over the bends of the Millbrook road. Then he walked on west along the road, past the last of the trees and out of the wolf country, until he came to the old mill, its wheel long still.',
+        { plan: [PLAN([{ seq: 1, type: 'go', to: { scene: 'the fallen oak' }, relation: 'approach', quote: 'i step up to the fallen oak' }, { seq: 2, type: 'go', to: { new: 'the old mill' }, relation: 'reach', quote: 'then i walk on to the old mill' }])], extract: [EXTRACT(toMill)] });
+    const wo = await observe(w.chat, w.x);
+    assert.equal(wo.state.places[wo.state.scene.at]?.name, 'the old mill');
+    assert.equal(wo.state.places[wo.state.scene.at].parent, 'realm.valedorn_crown', 'until the review: re-hung into the hunting ground (its wolves, its hunt)');
+    hard(wo, toMill);
+});
+
+test('E4a gate binding (§3.5, I3, §6.2 Rückbauregel; review parity-0): without its id the established gate is bound by its names only (the fallback stays, counted) – a foreign halt the reply narrates a side way into the Dungeon from (the watchtower, its cellar, a crack onto a burial vault of the catacombs) is a real halt with arrived:false, the side way refused, never the gate; the way back out from inside ends at the gate where its receipt names the place reached, not without it (synthetic X from the originals)', async () => {
+    const prose = 'Rain came in hard from the west, and Alaric turned off the track to shelter in the old watchtower on the ridge, still a good mile short of the catacombs. He went down into the watchtower cellar to get out of the wind. In the corner a crack in the flagstones opened onto darkness: a burial vault, by the smell of it, part of the catacombs below. He did not go down; he sat and waited out the rain.';
+    const TOWER = { new: { name: 'the old watchtower on the ridge', kind: 'site', parent: 'realm.valedorn_crown' } };
+    const CELLAR = { new: { name: 'the watchtower cellar', kind: 'interior', parent: { new: 'the old watchtower on the ridge' } } };
+    const side = { expected: { 1: { arrived: false } }, deltas: [
+        { seq: 1, type: 'arrive', at: TOWER, open: false, evidence: 'turned off the track to shelter in the old watchtower on the ridge' },
+        { seq: 2, type: 'arrive', at: CELLAR, evidence: 'He went down into the watchtower cellar' },
+        { seq: 3, type: 'passage', from: { new: 'the watchtower cellar' }, to: { new: { name: 'a burial vault', kind: 'interior', parent: CATACOMBS } }, name: 'a crack in the flagstones', dir: 'down', hidden: null, one_way: null, feature: null }] };
+    const a = await gateTurn(side, { prose });
+    assert.deepEqual(a.t.asked, ONE_CALL);
+    assert.match(a.o.state.places[a.o.state.scene.at].name, /watchtower cellar/, 'until the review: the tower and its cellar bound as the catacombs\' gate (moves.gate_alias)');
+    assert.equal(a.o.state.scene.approaching, CATACOMBS, 'his way to the catacombs goes on');
+    assert.equal(movesOf(a.o), null, 'no access bound');
+    assert.ok(rejectedRules(a.o).includes('passage:dungeon_way'), 'the side way into the Dungeon is refused (its ways are the topology\'s)');
+    hard(a.o, side);
+    // inside the catacombs (the archived chain M17–M22), his way back out to the gate: the steps he climbs, told as the Dungeon's
+    const ans = (i) => U17.answers[i].map((x) => ({ purpose: x.purpose, content: x.content }));
+    let chat = U17.messages.slice(0, 17);
+    for (const [u, x, extra] of [[17, 18, []], [19, 20, [{ purpose: 'extract_repair', content: JSON.stringify({ expected: { 1: { arrived: false } }, deltas: [{ seq: 1, type: 'arrive', at: CATACOMBS }] }) }]], [21, 22, []]])
+        chat = (await playTurn(chat, U17.messages[u], U17.messages[x].mes, { plan: ans(u), extract: [...ans(x), ...extra] })).chat;
+    assert.equal(foldChat(chat).state.scene.at, `${CATACOMBS}.l1_s1`);
+    const STEPS = { new: { name: 'the worn steps under the altar slab', kind: 'interior', parent: CATACOMBS } };
+    for (const named of [true, false]) {
+        const report = { scene: null, expected: { 1: { arrived: true, ...(named ? { at: STEPS } : {}) } }, deltas: [{ seq: 1, type: 'arrive', at: STEPS, evidence: 'He climbed the worn steps under the altar slab' }] };
+        const t = await playTurn(chat, '*i go back up out of the catacombs*', 'Alaric turned back. He climbed the worn steps under the altar slab and stood in the grey light at the top, the catacombs behind him.',
+            { plan: [PLAN([{ seq: 1, type: 'go', to: CATACOMBS, quote: 'i go back up out of the catacombs' }])], extract: [EXTRACT(report), { purpose: 'extract_repair', content: JSON.stringify(report) }] });
+        const o = await observe(t.chat, t.x);
+        assert.deepEqual(t.asked, { plan: ['plan'], extract: ['extract', 'extract_repair'] }, 'the parser asks its receipt repair as in E3');
+        assert.equal(o.state.scene.at, named ? CATACOMBS : `${CATACOMBS}.l1_s1`, named ? 'until E4a: refused, no part of the catacombs' : 'the receipt names no place: no binding');
+        assert.ok(!Object.values(o.state.places).some((p) => /worn steps/i.test(p.name)));
+        assert.deepEqual(movesOf(o), named ? { gate_alias: 1 } : null);
+        hard(o, named ? { ...report, expected: { 1: { arrived: true } }, deltas: [{ ...report.deltas[0], at: CATACOMBS }] } : report);
+    }
+});
+
+test('E4a approachOf (§3.1): on the planner path of Ruleset 2 the approach is only his local step (no auth.approach beside it); a campaign of Ruleset 1 keeps its approach of before, without authority – read alike: the standpoint where he stands, a told walk elsewhere refused, the correction of a way of his own (synthetic X)', async () => {
+    const counterOnly = { scene: null, expected: { 1: { standpoint: 'walked up to the counter' } }, deltas: [] };
+    const mill = { ...counterOnly, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the Drowned Mill', kind: 'site', parent: null } }, evidence: 'he walked the long road out to the Drowned Mill' }] };
+    for (const ruleset of [2, 1]) for (const [report, prose] of [[counterOnly, 'He walked up to the counter. The clerk looked up.'], [mill, 'He walked up to the counter. The clerk shrugged him off, so he left and walked the long road out to the Drowned Mill.']]) {
+        const chat = structuredClone(U22.slice(0, 7));
+        chat[0].extra.avereth.events.find((e) => e.t === 'campaign.started').d.ruleset = ruleset;
+        const t = await playTurn(chat, '*i walk up to the counter*', prose, { plan: [PLAN([{ seq: 1, type: 'go', to: { scene: 'the counter' }, quote: 'i walk up to the counter' }])], extract: [EXTRACT(report)] });
+        const o = await observe(t.chat, t.x);
+        const auth = outcomeOf(t).auth, label = `Ruleset ${ruleset}, ${report === mill ? 'a walk to the mill' : 'the counter'}`;
+        assert.deepEqual(t.asked, ONE_CALL, label);
+        if (ruleset === 2) {
+            assert.equal(auth.approach, undefined, `${label}: until E4a the same step also as auth.approach`);
+            assert.deepEqual(auth.local.map((x) => [x.relation, x.focus]), [['approach', 'the counter']], label);
+        } else assert.deepEqual([auth.approach?.focus, auth.local], ['the counter', undefined], label);
+        assert.equal(o.state.scene.at, 'loc.ashbridge.guild_hall', label);
+        if (report === mill) {
+            assert.deepEqual(rejectedRules(o), [ruleset === 2 ? 'arrive:passage' : 'arrive:no_go', 'expected:standpoint_evidence'], label);
+            if (ruleset === 1) assert.ok(o.record.corrections.some((l) => /set out by his own choice in the last reply \(step 1: the counter\)/.test(l)), o.record.corrections.join(' | '));
+        } else assert.equal(o.state.scene.focus, 'walked up to the counter', label);
+        hard(o, report);
+    }
+});
+
+test('E4a an approach of the form of before ends at the place of his settlement his words name (E1 deviation 3, until E4b; localEnd in place of the adapter\'s limits) – also where the reply\'s clause has no word of arriving; another place, an inside, and the approach the planner chose do not (synthetic P/X)', async () => {
+    const WELL = { new: { name: 'the old well behind the hall', kind: 'site', parent: 'loc.ashbridge' } };
+    const well = (at, evidence = 'stood at the old well behind the hall') => ({ scene: null, expected: { 1: { standpoint: null } }, deltas: [{ seq: 1, type: 'arrive', at, open: true, evidence }] });
+    const go = (extra = {}) => [PLAN([{ seq: 1, type: 'go', to: { scene: 'the old well behind the hall' }, quote: 'i walk over to the old well behind the hall', ...extra }])];
+    const play = (plan, report, prose = 'Alaric walked out through the back door and stood at the old well behind the hall.') =>
+        playTurn(U22.slice(0, 7), '*i walk over to the old well behind the hall*', prose, { plan, extract: [EXTRACT(report)] }).then(async (t) => ({ t, o: await observe(t.chat, t.x) }));
+    for (const [label, prose, evidence] of [['his arrival told', undefined, undefined], ['no word of arriving in its clause', 'Alaric went out through the back door. The old well behind the hall was cold and mossy, its rope frayed.', 'The old well behind the hall was cold and mossy']]) {
+        const report = well(WELL, evidence);
+        const { t, o } = await play(go(), report, prose);
+        assert.deepEqual(t.asked, ONE_CALL, label);
+        assert.equal(o.state.scene.at, 'loc.ashbridge.the_old_well_behind_the_hall', `${label}${evidence ? ' (until E4a: refused, the adapter\'s words of arriving)' : ''}`);
+        hard(o, report);
+    }
+    for (const [label, plan, report, cls] of [
+        ['another place than his words name', go(), well({ new: { name: 'the lamp market', kind: 'site', parent: 'loc.ashbridge' } }, 'stood at the lamp market'), 'area'],
+        ['an inside', go(), well({ new: { name: 'the cellar under the old well behind the hall', kind: 'interior', parent: 'loc.ashbridge' } }, 'stood in the cellar under the old well behind the hall'), 'area'],
+        ['the approach the planner chose', go({ relation: 'approach' }), well(WELL), 'area']]) {
+        const { o } = await play(plan, report);
+        assert.equal(o.state.scene.at, 'loc.ashbridge.guild_hall', label);
+        assert.deepEqual(o.record.end.missed.map((m) => m.cls), [cls], label);
+        hard(o, report);
+    }
+    // review removal-2: his words without a content word ("the inn") name a place only as they stand in its name – the old inn, never
+    // the lamp market instead (covers would take every place of the town, T12), as the continuation adapter read them until E4a
+    const innReport = (name) => well({ new: { name, kind: 'site', parent: 'loc.ashbridge' } }, `stood at ${name}`);
+    const inn = (name, extra = {}) => playTurn(U22.slice(0, 7), '*i walk over to the inn*', `Alaric walked out of the hall and stood at ${name}.`,
+        { plan: [PLAN([{ seq: 1, type: 'go', to: { scene: 'the inn' }, quote: 'i walk over to the inn', ...extra }])], extract: [EXTRACT(innReport(name))] }).then((t) => observe(t.chat, t.x));
+    const market = await inn('the lamp market');
+    assert.equal(market.state.scene.at, 'loc.ashbridge.guild_hall', 'until the review: at the lamp market');
+    assert.deepEqual(market.record.end.missed.map((m) => [m.name, m.cls]), [['the lamp market', 'area']]);
+    hard(market, innReport('the lamp market'));
+    assert.equal((await inn('the old inn')).state.scene.at, 'loc.ashbridge.the_old_inn');
 });

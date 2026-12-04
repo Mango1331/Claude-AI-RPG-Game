@@ -31,7 +31,7 @@ import { actionsOf, weaponAttackOf, weaponAttackNamed } from '../derived.js';
 import { restoreOf } from './items.js';
 import { settlementOf, placeName, lineage } from './domain.js';
 import { dungeonOf, roomKnown } from './dungeon.js';
-import { localReach } from './movement.js';
+import { settlementArea } from './movement.js';
 import { extractJsonObject } from './json.js';
 import { validate } from './schema.js';
 import { interpreterSystem, vocabularyText, catalogText, interpreterSchema, PLAIN_FORMAT, amountErrors, softMoney, financeHints, optionalArgs } from './interpret.js';
@@ -426,12 +426,13 @@ export function planContext(state, content, catalog) {
 /**
  * Review of E3, round 2 (fixes-4, parity-0; PLAN_C05): the catalog lines of plan-c0.5 a campaign of Ruleset 1 keeps, worked
  * out as then: the habitat of a population around him (CURRENT HABITAT), how far a go.to {scene} reaches (LOCAL REACH,
- * OR282-B03/C05: movement.js localReach, the same reading as the narrator's LOCAL APPROACH line and the world's take-over;
+ * OR282-B03/C05: movement.js settlementArea – E4a, in place of localReach, the same text – the reading of the narrator's
+ * LOCAL APPROACH line and of the world's take-over;
  * outside a fight and a dungeon, where 7c and EXITS say it) and whether he stands at a dungeon's access.
  */
 function planC05Context(state, fight) {
     const habitat = lineage(state, state.scene.at).find(id => state.places[id].population);
-    const town = localReach(state, state.scene.at);
+    const town = settlementArea(state, null, state.scene.at);
     const reach = fight || dungeonOf(state, state.scene.at) || state.dungeons?.[state.scene.at] ? null : { here: placeName(state, state.scene.at), town: town ? placeName(state, town) : null };
     return { reach, atDungeonGate: !!state.dungeons?.[state.scene.at], habitat };
 }

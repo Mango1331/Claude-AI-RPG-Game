@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {engineAt, normalizeEvent} from '../../tools/replay/replay.mjs';
 import {actionPrefix} from '../../src/action_input.js';
-import {newPlaceScope} from '../../src/v4/movement.js';
+import {reportPlaces} from '../../src/v4/movement.js';
 
 const root = fileURLToPath(new URL('../../',import.meta.url));
 const fixture = JSON.parse(gunzipSync(fs.readFileSync(new URL('./location/user17.json.gz',import.meta.url))));
@@ -72,7 +72,7 @@ test('User17: interrupted journey, the same gate, the closed threshold and actua
         }
         if (i===18) {
             assert.deepEqual(result.asked,['extract']);
-            // Fachplan Reise/Ort/Szene §3.5/I3 (E2): the gate by its names is the fallback until E4a, counted
+            // Fachplan Reise/Ort/Szene §3.5/I3 (E2): the gate by its names is the fallback, counted (E4a keeps it: §6.2, review parity-0)
             assert.deepEqual(events.find(e=>e.t==='extract.applied').d.moves,{gate_alias:1});
             assert(state.scene.present.includes('npc.ossler'));
             assert(state.entities['npc.ossler']);
@@ -100,7 +100,7 @@ test('User17: interrupted journey, the same gate, the closed threshold and actua
 
 test('P2 and P4b: the reported access connection, not the yes/no receipt or PULSE, identifies the gate',()=>{
     const state=host.foldChat(fixture.messages.slice(0,18)).state;
-    const normalize=r=>newPlaceScope(r,state,[],content);
+    const normalize=r=>reportPlaces(r,state,[],content);
     for(const arrived of [false,true]) for(const open of [false,true]) {
         state.last.outcome.auth.pulse.open=open;
         const r=structuredClone(gateReport);
@@ -186,7 +186,7 @@ test('a local stop before crossing and a direct entry from the original roadside
     choose(s,'I go to the catacombs entrance',dungeon);
     const atGate=world(s,true,dungeon).state;
     const local=choose(atGate,'I head down the steps to the door',{scene:'the door'});
-    assert(local.auth.approach && !local.auth.gos.length);
+    assert((local.auth.local || []).some((x) => x.relation === 'approach') && !local.auth.approach && !local.auth.gos.length);
     assert.equal(atGate.scene.at,dungeon);
 });
 

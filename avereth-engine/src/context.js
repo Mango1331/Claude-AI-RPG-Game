@@ -28,7 +28,7 @@ import { goalLines } from './v4/intents.js';
 import { featuresAt, featureText } from './v4/features.js';
 import { dungeonOf, trueDungeonOf, dungeonText, nearDungeons, exitsFrom, exitText, roomLabel, wayBetween } from './v4/dungeon.js';
 import { sectionExits } from './v4/sections.js';
-import { travelTargetLines } from './v4/movement.js';
+import { travelTargetLines, approachOf } from './v4/movement.js';
 import { endBridge } from './v4/turn_end.js';
 import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt } from './v4/living.js';
 import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere } from './v4/domain.js';
@@ -1697,7 +1697,8 @@ function whereLines(state, input, opts, content, notHere = null) {
     // him where he is)
     const searchLine = (opts.outcome?.extra || []).some((l) => /^SEARCHES — /.test(String(l)));
     const search = (opts.outcome?.auth?.local || []).find((x) => x.relation === 'search' && (searchLine || x.search?.trades));
-    const unbooked = opts.outcome?.auth?.approach ? `approach ${opts.outcome.auth.approach.focus} from ${here}; a viewpoint stays local, an actual arrival at the chosen nearby site changes the scene`
+    const approach = approachOf(opts.outcome?.auth);
+    const unbooked = approach ? `approach ${approach.focus} from ${here}; a viewpoint stays local, an actual arrival at the chosen nearby site changes the scene`
         : search ? `his search from ${here} (step ${search.seq}) may end where its SEARCHES or FINDS line under PLAYER ACTIONS says; otherwise he keeps his established place`
         : ordinary?.assisted ? `he asks to be carried: ${ordinary.choice}. If an available helper agrees and can reach the destination, carry it out as voluntary assistance`
         : frame === 'stay' ? `he stays at ${here} as requested`

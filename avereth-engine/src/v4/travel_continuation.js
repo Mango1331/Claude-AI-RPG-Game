@@ -3,7 +3,8 @@ import { normText } from '../util.js';
 import { narratedEvent, narratedPresence, movementEvidence } from './narration_evidence.js';
 import { guardCommands } from './agency.js';
 import { samePlace } from './place_refs.js';
-import { lineage } from './domain.js';
+import { lineage, settlementOf } from './domain.js';
+import { approachOf, storedAuth } from './movement.js';
 
 // One negative boundary, on the whole current input before it is clipped for the event summary. P otherwise
 // interprets free language; these direct vetoes also win over a mistaken 'local' or an earlier positive quote.
@@ -80,8 +81,10 @@ export function ordinaryChoice(s, input, boundary = null) {
 export function reportedContinuation(s, content, answer, prose) {
     const o = s.last?.outcome;
     // Fachplan Reise/Ort/Szene §3.9 (E3): an approach whose relation the planner chose itself is the local resolver's alone;
-    // this adapter keeps serving today's form (a focus without a relation) until E4b
-    const approach = o?.auth?.approach?.chosen ? null : o?.auth?.approach;
+    // this adapter keeps serving today's form (a focus without a relation) until E4b. E4a: his approach through its one
+    // reading (approachOf), a record stored before E4a with its search (storedAuth, a reader of stored records)
+    const stored = approachOf(storedAuth(o?.auth));
+    const approach = stored?.chosen ? null : stored;
     const boundary = o?.auth?.continuation;
     const frame = approach && (!boundary || typeof boundary !== 'object') && boundary !== 'stay' && !holdPosition.test(s.last?.input || '') ?
         {to:approach.focus, approach:true} : ordinaryChoice(s,s.last?.input,boundary) ?? boundary;
@@ -93,14 +96,15 @@ export function reportedContinuation(s, content, answer, prose) {
             || r.type === 'activity' && r.kind === 'wait')) return null;
     const d = arrivals[0];
     if (d.forced_by || (!frame.approach && !samePlace(s, answer.scene, d.at, content)) || (d.with || []).some(id => !s.scene.present.includes(id))) return null;
-    // User24 (Fachplan §1.3/§1.4): his way out into the settlement with his ordinary search there (auth.tradeWalk, commands.js):
-    // a narrated arrival out in that settlement, at the settlement itself or at a place of it, ends this way. Where it ends –
-    // out there, or inside one shop of his search he is met in – the world decides on the whole reply (world.js tradeWalkEnd)
-    const walk = frame.approach && o.auth.tradeWalk?.seq === approach.seq ? o.auth.tradeWalk : null;
+    // User24 (Fachplan §1.3/§1.4): his way out into the settlement with his ordinary search there (E4a: his approach of before
+    // that carries the search, commands.js tradeWalk): a narrated arrival out in that settlement, at the settlement itself or at
+    // a place of it, ends this way. Where it ends – out there, or inside a business that is open – the world decides by the ends
+    // of that way out (world.js approachWalk, movement.js stepsAllow)
+    const walk = frame.approach && approach.search && settlementOf(s, approach.at) ? { town: settlementOf(s, approach.at) } : null;
     if (walk) {
         const within = typeof d.at === 'string' ? !!s.places[d.at] && lineage(s, d.at).includes(walk.town)
             : !!d.at?.new && (d.at.new.parent == null || (!!s.places[d.at.new.parent] && lineage(s, d.at.new.parent).includes(walk.town)));
-        return approach.at === s.scene.at && within && narratedEvent(prose, d.evidence).ok ? { delta:d, choice:{...frame, trade:true}, detail:false } : null;
+        return approach.at === s.scene.at && within && narratedEvent(prose, d.evidence).ok ? { delta:d, choice:{...frame, trade:true} } : null;
     }
     // 'local' records only the absence of an explicit limit. An older/missing assessment cannot clear a limit.
     // The current X still has to report a real arrival inside an ordinary site, checked after place resolution.
@@ -132,7 +136,7 @@ export function reportedContinuation(s, content, answer, prose) {
         const setting = storyClauses[index]?.split(/[,;—]/).some(part => words(part).replace(/^(?:(?:but|and) )?(?:the )?/,'').startsWith(target+' '));
         const departed = storyClauses.slice(0,index).some(part => /\bbehind (?:him|you)\b/i.test(part) &&
             words(s.places[s.scene.at]?.name).split(' ').some(w=>w.length>3 && has(part,w)) && narratedEvent(prose,part).ok);
-        return located || (setting && departed) ? {delta:d,choice:frame,detail:false} : null;
+        return located || (setting && departed) ? {delta:d,choice:frame} : null;
     }
     const clauses = [d.evidence, ...storyClauses.filter(c => has(c, label)
         && (movementEvidence(c) || frame.assisted && /\b(?:carried|led|brought)\b/i.test(c)))].filter(Boolean);
@@ -157,7 +161,5 @@ export function reportedContinuation(s, content, answer, prose) {
         if (!has(proof, frame.after)) return null;
         if (!narratedEvent(prose, d.after).ok || first < 0 || first + proof.length > last) return null;
     }
-    const detail = frame.within && d.at?.new?.kind === 'interior' && d.at.new.parent === s.scene.at
-        && words(label).replace(/^(?:a|the|my) /,'') === words(frame.to);
-    return { delta:d, choice:frame, detail };
+    return { delta:d, choice:frame };
 }

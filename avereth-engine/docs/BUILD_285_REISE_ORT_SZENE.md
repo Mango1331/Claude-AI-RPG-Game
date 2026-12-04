@@ -523,3 +523,233 @@ Die neue Händlersuche aus dem Bad bucht ebenfalls 10 + 15, Such- und Wegzeit je
 - **Gehaltene Suche:** Sie ist ein abgelehnter Schritt; eine Nachricht, deren einziger Schritt sie ist, zieht wie jede Nachricht ohne gültigen Schritt kein PULSE-Szenenfenster.
 - **Kürzung von der Straße vor der Tür:** Steht er schon auf Tanner's Row und erzählt die Antwort ihn in den Laden, bucht die Kürzung der Annäherung die Vorderseite (Glassmere, §3.5/2 Regel 2); die Straße geht als Standort verloren.
 - **Tür in der Stadt:** Ist die Stadt selbst die Vorderseite eines Gebäudes, ist jeder Ort im Freien darin geplantes Ende einer Annäherung (die Engine kennt die Straße der Tür nicht). Steht er schon auf einem anderen Platz der Stadt (dem Fischmarkt), beantwortet eine Quittung ohne `arrive` den Schritt dort, und mit `arrived: true` steht er dort „the door of …“.
+
+## E4a · Rückbau der Engine-Sonderwege
+
+**Ergebnis.** Version `4.3.0-c.6.6.285`, Planner `plan-c0.6`, Befehlsvokabular `cmd-1.11`, Extractor `extract-5.32`, Vokabular `delta-1.22` und Interpreter `interp-4.6` bleiben. Die Engine-Sonderwege aus §8 E4a sind entfernt oder in den gemeinsamen Weg übernommen:
+- Ende und Prosaprüfung des Handelswegs (`tradeWalkEnd`, `metInside`, `auth.tradeWalk`);
+- die Fortsetzungsgrenze der Annäherung, wo die Annäherung ein lokaler Schritt ist (Planner-Pfad von Ruleset 2), und das `detail`-Flag der Fortsetzung (`localDetail`);
+- `newPlaceScope` und die Wortliste von `gateAlias`;
+- `localReach`/`localRestricted` und das doppelte `auth.approach` des Planner-Pfads;
+- die Ortsautorität des globalen `scene` in Antworten mit Ankunft.
+
+Jede Entfernung erfüllt die Rückbauregel (§6.2): Die Schutz- und Positivfälle laufen über den neuen Weg grün, und die Codesuche findet keinen Aufrufer mehr.
+
+Drei Mechanismen bleiben, weil die Rückbauregel ihre Entfernung nicht deckt. Die unabhängige Prüfung hat das gezeigt (unten):
+- die Aliasbindung über die Tornamen als gezählter Rückfall (Abweichung 9);
+- die Annäherungsgrenze für Annäherungen ohne lokalen Schritt: Ruleset 1, Runtime V4-A und Records von vor E1 (Abweichung 1);
+- der Standpunkt-Alias, nur im Möbelrahmen des Adapters wie `localDetail` (Abweichung 7).
+
+Bewusst bis E4b bleiben außerdem:
+- die Grenzen der übrigen Fortsetzungsrahmen;
+- `gateFirst` als Leser gespeicherter HUD-Befehle;
+- das alte Annäherungsobjekt für Ruleset 1, Runtime V4-A und gespeicherte Records;
+- ein Leser gespeicherter Handelswege.
+
+In den Korpora ändern sich genau die drei erwarteten Fälle (`b18-rogue#325`, `hearth-243#81`, `rook-250#15`), jeweils nur im Record des Spielerzugs. Alle Prompts sind byteweise gleich E3: Planner von Ruleset 1 und 2, Interpreter von V4-A, Erzähler und Extractor.
+
+**Umgesetzt.**
+
+- **Handelsweg (a): `tradeWalkEnd`, `metInside`, `walkEnd` und `auth.tradeWalk` entfernt.**
+  - Der Schritt trägt seine Suche (§3.1): `search: {seq, trades, open}`. Das gilt für den `exit`-Schritt der Händlersuche aus einem Gebäude (R1), für das GO zur Siedlung (GO-Form) und für die Annäherung der alten Form (`commands.js` `tradeWalk()`, Adapter §3.9). `auth.tradeWalk` wird nicht mehr geschrieben (`turn.js`).
+  - **Enden von `exit` mit Suche** (`movement.js` `stepsAllow`, Option `trade`; World: `tradeEnd`):
+    - die Elternkette bis zur Siedlung und jeder Ort im Freien darin;
+    - dazu ein Betrieb der Siedlung, in dem der Bericht ihn ankommen lässt, wenn er nach dem X-Bericht ein Betrieb ist (P1, `businessAt`) und jetzt offen hat (`tradeOpenNow`).
+  - Jeder andere Ort darin ist die Kürzung hinaus in die Siedlung (§3.5/2, gemeinsame Regel, keine neue Erzählbedingung): Privathaus und Nicht-Betrieb mit Klasse `way`, geschlossener Betrieb mit `blocked`. Die Korrektur ist die der gemeinsamen Kürzung („Alaric is at Glassmere: …; he did not go in.“).
+  - Ob er drinnen ist, sagt der Bericht (X-Regel §3.6/1, seit E1 im Prompt). Die Engine liest dagegen weder Prosa noch das globale `scene` (`metInside` entfällt, §6.2).
+  - Die Annäherungsform (archivierte `{scene}`-Annäherung, die die Siedlung nennt, mit Suche) ist der Adapter-Schritt `exit` + `search` (`world.js` `approachWalk`). Gegen ihn wird die Ankunft geprüft, die der Fortsetzungsadapter dem Handelsweg zuordnet (bis E4b).
+  - Begleiter, Zielgutschrift, Standpunkt und `walkedOut` folgen dem Schritt:
+    - Begleiter über den `exit`-Schritt mit Suche (`bookArrival`) bzw. über die Annäherung;
+    - Gutschrift in `goStepAt` an jedem Ende in der Siedlung;
+    - Standpunkt über `approachWalk`;
+    - `walkedOut` in der gemeinsamen Kürzung.
+  - **§3.3 für den Ausgang** (Abweichung 5). Ein Ort in einem echten Dungeon oder im Land einer Population ist ein anderes Gebiet als der Ort, in den er hinausgeht (`scopeOf`). Er ist kein Ende des Ausgangs mit Suche, auch nicht als Betrieb, und kein Innenende eines Ausgangs. Liegt er im Ziel, gilt die Kürzung hinaus (Klasse `area`); liegt er außerhalb, ist er kein Ende. So gilt der Schutz von `tradeWalkEnd` für jeden Ausgang mit Suche. Draußen davon endet der gewöhnliche `exit` wie in E3: der offene Hof einer Population, ein Dungeontor in der Stadt.
+  - **Leser gespeicherter Records** (`movement.js` `storedAuth`, kein Engine-Pfad): Ein vor E4a gespeicherter Zug mit `auth.tradeWalk` wird als sein Schritt gelesen. Ein GO-Schritt seiner `seq` ohne eigene Beziehung und Suche gilt als `exit` mit dieser Suche, eine Annäherung der alten Form trägt diese Suche. World und Fortsetzungsadapter lesen so; nichts schreibt das Feld (Abweichung 2).
+- **Fortsetzungsgrenzen (b):**
+  - Der Annäherungsteil ist entfernt, wo die Annäherung ein lokaler Schritt ist (Planner-Pfad von Ruleset 2). Die Ankunft, die der Fortsetzungsadapter ihr zuordnet, gehört dann allein dem lokalen Auflöser.
+  - `localEnd` hat dafür das Ende der E1-Abweichung 3: Eine nicht vom Planner gewählte Annäherung in einem Gebäude oder auf offenem Grund einer Siedlung endet an einem Ort dieser Siedlung, den seine Worte nennen.
+    - `namesPlace` liest seine Worte: Jedes Inhaltswort des Fokus muss im Namen stehen (`covers`). Ein Fokus ohne Inhaltswort („the inn“, „over there“) nennt einen Ort nur, wo er wörtlich in dessen Namen steht, so wie der Adapter vorher las.
+    - Nie endet sie an der Siedlung selbst, an einem Innenraum oder Raum, in einem Dungeon oder im Land einer Population (`settlementArea` des Orts).
+  - Die Prosaprüfung des Adapters (Ortsname, Ankunftsverb im Satz) entscheidet darüber nicht mehr: eine Ablehnung weniger, wo X den genannten Ort meldet, der Satz aber kein Ankunftswort hat.
+  - Eine Annäherung ohne lokalen Schritt behält die Grenze ihrer LOCAL-APPROACH-Zeile (Abweichung 1). Das betrifft Ruleset 1, V4-A und einen Record von vor E1 (nur `auth.approach`), dessen Antwort neu erzeugt wird. Die Grenze: ein Ort der Siedlung, in der er ist (`settlementArea` statt `localReach`), sonst kein anderer Ort in dieser Antwort.
+  - Die Grenzen der übrigen Rahmen bleiben ebenfalls bis E4b (Abweichung 1). Ihr Prädikat „echter Dungeon oder Populationsland“ steht inline als `scopeOf`-Prädikat statt `localRestricted`.
+- **`localDetail` (c)** steht als `standAlias` im Auflöser, im Umfang von `localDetail`:
+  - Er gilt nur im Möbelrahmen des Adapters (`ordinaryChoice` `within`, bis E4b). Ein Innenort, den der Bericht direkt unter dem Ort anlegt, an dem er steht, und der genau so heißt wie dieses Möbelstück (ohne Artikel), ist sein Standpunkt.
+  - Es entsteht kein Ort, keine Ablehnung und keine Zugabschlusszeile; Verweise der Antwort darauf sind sein Ort (`sceneMatches`). Das `detail`-Flag der Fortsetzung entfällt.
+  - Für den Fokus eines lokalen Schritts gilt er nicht (Abweichung 7). Ein Innenraum, an dem der Bericht ihn ankommen lässt, ist nach X-Regel §3.6/1 einer, in dem er ist. Seine Enden sind die des Schritts (`limit`, `chosen`), und was dort erzählt ist, bleibt nicht bei ihm (§5.3).
+- **Globales `scene` (d):** Ein Ausdruck für jeden ortsentscheidenden Leser in World: `globalScene = explicitTravel && arrivalReported ? null : answer.scene`.
+  - Er gilt für `sceneOf`, für `atStart` (wen eine PULSE-Etappe an ihrem Start trifft), für die Benennung des Halts auf der Straße und für den Standpunkt.
+  - In einer Antwort des Planner-Pfads von Ruleset 2, die eine Ankunft meldet, entscheidet das globale `scene` keinen Ort mehr (§5.1 streng). Ohne Ankunft wirkt es wie bisher; Ruleset 1 und V4-A sind unverändert.
+  - Folgen:
+    - Ein erzählter Standpunkt bleibt, auch wenn das globale `scene` einen anderen Ort nennt.
+    - Die Gegner eines PULSE-Halts ohne eigenen Ort trifft er am Halt auf der Straße (Abweichung 4).
+  - Bleiben: `travel_continuation.js:95` (E4b), `extract.js:891` (Reparaturauslöser), `stopAlias`.
+- **`newPlaceScope` (e)** ist aufgelöst in eine Normalisierung des Berichts, `reportPlaces` (Parser, World, `tools/replay/contract_c.mjs`; Aufrufvertrag unverändert):
+  - Namenskonsistenz und I3 wie bisher;
+  - I5 für Wege mit Gebiet wie bisher (Habitatweg, Weg in einen Dungeon von außen);
+  - neu I5 für lokale Schritte im Land einer Population (`habitatParents`, Abweichung 3):
+    - Gemeint ist eine neue Stätte, an der der Bericht ihn mit einem solchen Schritt ankommen lässt. Die Zuordnung folgt §4.2 über `localStepFor`, dieselbe Lesart wie in World.
+    - Deklariert er sie ohne Elternort oder im Reich bzw. in der Region des Habitats, liegt sie im Habitat.
+    - Das Ende eines Wegs derselben Nachricht behält seinen Elternort. Eine andere Siedlung, ein anderes Habitat oder ein Dungeon wird nie umgehängt.
+- **Torbindung (f):**
+  - Weg hinaus: Die Wortliste von `gateAlias` ist entfernt; es gilt die strengere Form (Abweichung 8), und alle Schutzfälle bleiben grün. Die neue Stätte, die der Bericht als Ort des Dungeons deklariert (Elternort = Wurzel), ist das Tor, wenn alles zutrifft:
+    - sie ist die letzte Ankunft;
+    - die Quittung seines einen Wegs zur Wurzel meldet `arrived: true`;
+    - die Quittung nennt sie als `expected.<seq>.at`.
+  - Weg hinein: Die Bindung über die Tornamen (`gate.names` im Aliasblock) bleibt als gezählter Rückfall wie in E3 (Abweichung 9). Die zunächst umgesetzte Bindung ohne Namen (Plan B1) ist zurückgenommen.
+  - Der Zähler `moves.gate_alias` bleibt unter seinem Namen als I3-Diagnose „ohne ID gebunden“.
+  - `gateFirst` bleibt als Leser gespeicherter HUD-Befehle von vor .285, ohne Wortregel. Er steht auf der Liste für E4b (zusammen mit `GATE_WORDS`).
+- **`localReach`/`localRestricted` (g):**
+  - Ersetzt durch `settlementArea(s, content, at)` auf `scopeOf` (Siedlung eines Gebäudes oder offenen Grunds; keine in einem Dungeon, im Land einer Population, draußen auf dem Land).
+  - Aufrufer:
+    - LOCAL-APPROACH-Zeile und die Grenze der Annäherung ohne lokalen Schritt in World;
+    - Händlersuche (R1), `outInto`, `tradeWalk()`;
+    - Planner-Zeile LOCAL REACH von Ruleset 1;
+    - das Annäherungsende in `localEnd`.
+  - Der Planner-Prompt von Ruleset 1 ist byteweise gleich (unten).
+- **`auth.approach` (h):**
+  - Ein Leser, `approachOf(auth)`: der lokale Annäherungsschritt, sonst das alte Objekt.
+  - Auf dem Planner-Pfad von Ruleset 2 trägt nur noch `auth.local` die Annäherung, kein Duplikat. Ruleset 1, V4-A und gespeicherte Records behalten das alte Objekt.
+  - Alle Leser gehen über den Accessor: `commands.js`, `world.js`, `extract.js`, `context.js`, `travel_continuation.js`.
+
+**Rückbauregel (§6.2).**
+
+| Mechanismus | Schutz- und Positivfälle grün | Codesuche | übernimmt |
+|---|---|---|---|
+| `tradeWalkEnd`, `walkEnd`, Ankunftszweig des Handelswegs | A4 (gespielt, N2, Vertrag), T10 (a)–(d), E2-Prüfung (Privathaus, Nicht-Händler, zweite Ankunft, Begleiter, geschlossener Betrieb), `r283_user24` R1–R3, „E4a trade walk“ (vier Formen, Schutzfälle, Standpunkt), „E4a exit (§3.3)“ (Händlersuche und Innenorte gekürzt, offene Orte wie E3) | 0 Aufrufer; nur Kommentare „in place of …“ | Enden von `exit` + `search` (`stepsAllow` `trade`), Kürzung §3.5/2, §3.3 beim Ausgang |
+| `metInside` | A4 gespielt (Laden mit Händler), `r283_user24` R1/R3 (Außenvarianten mit X-Regel §3.6/1, Abweichung 6) | 0 Aufrufer | X-Regel §3.6/1 (Bericht), `businessEnd` = Betrieb + offen |
+| `auth.tradeWalk` | „E4a trade walk“ (kein Feld in vier Formen), „E4a record reader“ (.284/E1–E3) | gelesen nur in `storedAuth`; nicht geschrieben | `search` am Schritt; `storedAuth` für alte Records |
+| Fortsetzungsgrenzen (Annäherung als lokaler Schritt) | `r282_or282` B03/C05, `continuity211_travel`, „E4a an approach of the form of before …“ (mit Fokus ohne Inhaltswort) | `localReach` 0 Aufrufer; die Annäherungsgrenze bleibt nur für Annäherungen ohne lokalen Schritt („E4a records of before“), übrige Grenzen bleiben (Abweichung 1) | `localEnd` (E1-Abweichung 3, `namesPlace`) |
+| `detail` der Fortsetzung (`localDetail`) | `campaign_212` (Bank), A5 (Hinterzimmer), „E4a room protection“ | `detail` 0 Aufrufer; `standAlias` mit dem Umfang von `localDetail` (Abweichung 7) | `standAlias` im Auflöser |
+| Ortsautorität des globalen `scene` | PULSE-Tests (A11, `fix181_pulse_road_stop`, Halte, Begegnungen), E1-Prüfung §5.3, „E4a global scene“ | ein Ausdruck `globalScene` in World; bleiben `travel_continuation.js:95`, `extract.js:891`, `stopAlias` | §5.1 streng |
+| `newPlaceScope` | `fix150_batch23` (I74 ×3), `patch_batch10_followup` (Habitate), `location264` P2/P4b, „E4a I5 …“ (mit Weg derselben Nachricht) | 0 Aufrufer | `reportPlaces` (Namen, I3, I5), `localStepFor` |
+| Aliasbindung über `gate.names` | **nicht entfernt:** A9 Original (M18/M20 an der Wurzel, kein Kapellenort) ist nur mit den Namen grün; ohne sie bindet die Struktur einen fremden Halt („E4a gate binding“, Prüfung parity-0) | `gate.names` im Aliasblock wie E3 | bleibt als gezählter Rückfall (Abweichung 9) |
+| Wortliste von `gateAlias` | `user12_travel` (Original, ohne Worte, ohne Quittungsort), „E4a gate binding“ (Weg hinaus) | 0 Treffer der Wörter | Quittung des Wegs (`expected.<seq>.at`) |
+| `localReach`, `localRestricted` | Planner-Anfragen Ruleset 1 50/50 gleich E3, LOCAL-APPROACH-Zeilen im modernen Korpus gleich, R1-Fälle, „E4a records of before“ | 0 Aufrufer | `settlementArea`, `scopeOf`-Prädikat |
+| doppeltes `auth.approach` | `r277_local_go`, `location264`, „E4a approachOf“ (Ruleset 1 und 2), A2a, A5, `r283_user24` | gelesen nur in `approachOf` (und `storedAuth`); geschrieben nur für Ruleset 1/V4-A | `auth.local` über `approachOf` |
+
+**Abweichungen vom Fachplan (begründet).**
+
+1. **Grenzen der übrigen Fortsetzungsrahmen bis E4b:** Folgen, gemietetes Zimmer, Möbelstück, getragen oder geführt werden, `travel_frame` der alten Form.
+   - Sie sind die einzigen Enden dieser Rahmen. Ohne sie öffnen eine Folge-Fortsetzung eine fremde Stätte und ein Reiserahmen einen Lebenden Dungeon (Ablation der Karte: `continuity211_travel` rot, AK5).
+   - Ebenso bleibt die Grenze der Annäherung ohne lokalen Schritt: Ruleset 1, V4-A und Records von vor E1, deren Antwort neu erzeugt wird (B11). Ohne sie buchte ein regenerierter .284-Zug, dessen LOCAL-APPROACH-Zeile „he does not leave Ashbridge“ versprach, ihn draußen an der Mühle, 60 Minuten weiter, mit den dort Erzählten. Ein Zug auf freiem Land bekam eine neue ungebundene Stätte (Prüfung removal-3/continuity-1).
+   - Nach der Rückbauregel fallen sie mit ihren Rahmen in E4b. Sie haben keine eigene Schreibwirkung; sie lehnen nur ab, gebucht wird über `bookArrival`.
+2. **Leser alter Formen bleiben:**
+   - `storedAuth` liest gespeicherte Handelswege. Die Vorgabe nannte den GO-Schritt ohne Beziehung und Suche (.284). Auch die Annäherungsform wird gelesen (.284 nur `auth.approach`; E1–E3 lokaler Schritt ohne Suche), sonst verlöre ein Regenerieren solcher Züge das Betriebsende. Kein Fixture trägt `auth.tradeWalk` (die .283-Records von User24 entstanden vor dem Feld); der Leser ist mit umgebauten Records getestet.
+   - `approachOf` liest das alte Objekt für Ruleset 1, V4-A und Records vor E4a.
+   - `gateFirst` liest gespeicherte HUD-Befehle von vor .285; E4b muss ihn mit `GATE_WORDS` abdecken oder ersetzen.
+3. **I5 auf lokale Schritte erweitert:** §4.4 I5 nennt das Gebiet als Quelle eines fehlenden Elternorts.
+   - Ohne die Erweiterung lehnte schon die E3-Beziehung `search` dieselben archivierten Jagdantworten als `area` ab, die der archivierte `within`-Weg bucht (Elternort im Reich). Das ist neues Verhalten, mit weniger Ablehnungen (L9).
+   - Sie gilt nur für Ankünfte eines solchen Schritts (§4.2). Das Ende eines Wegs derselben Nachricht behält seinen Elternort; zunächst wurde es mit umgehängt, mit den Wölfen und dem Jagdauftrag dort (Prüfung removal-1).
+   - Eine Stätte, die wirklich außerhalb des Habitats im selben Reich liegt und von diesem Schritt nur über das Reich deklariert ist, landet im Habitat (Swipe).
+4. **PULSE-Folge von d0b (§5.1 streng):** In einer Antwort mit PULSE-Halt **und** gemeldeter Ankunft ist ein Schritt ohne eigenen Ort nicht mehr „am Start“, nur weil X das globale `scene` auf den Start setzt.
+   - Der Halt wird vor ihm gebucht; er geschieht am Halt auf der Straße. Ebenso benennt das globale `scene` den Halt dann nicht mehr.
+   - Probe: Die Wölfe des Halts stehen bei ihm auf der Straße. In E3 lagen sie in der Stadt, aus der er aufbrach, und nicht bei ihm.
+   - Ohne gemeldete Ankunft wirkt das globale `scene` wie bisher. Kein Fall der Korpora und kein bestehender PULSE-Test ändert sich.
+5. **§3.3 beim Ausgang als Kürzung:** Ein Ort in einem echten Dungeon oder Populationsland innerhalb des Ziels ist kein Ende des Ausgangs mit Suche und kein Innenende eines Ausgangs. Er führt zur Kürzung hinaus (Klasse `area`), wie jeder andere Ort, den sein Ausgang nicht nimmt.
+   - `tradeWalkEnd` lehnte ihn ab; er blieb im Gebäude. Der gewöhnliche `exit` kürzte ein solches Innenende schon in E3, nun mit Klasse `area` statt `way`. Das ist eine Ablehnung weniger (L9) bei gleichem Schutz.
+   - Draußen davon endet der gewöhnliche `exit` wie in E3 (der offene Hof einer Population, ein Dungeontor der Stadt: ein Tor zu erreichen heißt nicht hineinzugehen). Zunächst wurde er auch dort gekürzt, gegen die unveränderte GOES-Zeile (Prüfung parity-1).
+6. **`metInside` entfällt ersatzlos, wie §6.2 es vorsieht:** Meldet X eine Ankunft im Laden, obwohl die (gekürzte) Prosa ihn draußen zeigt, steht der Laden (`r283_user24` R1/R3 mit dem archivierten X62 zur gekürzten Prosa). Die Engine liest keine Prosa mehr gegen den Bericht. Beobachtungspunkt für die Gate-Probe.
+7. **Standpunkt-Alias nur im Möbelrahmen des Adapters (Erweiterung zurückgenommen):** Zunächst galt `standAlias` für jede Annäherung und jedes reach oder enter mit Fokus ohne Anker.
+   - So faltete er auch einen Raum, den er betrat und der wie sein Fokus heißt, in seinen Standpunkt. Beispiele: der Keller mit zwei Ratten, das Archiv mit der Archivarin. Was dort erzählt war, stand bei ihm in der Halle, mit der PULSE-Bedrohung, ohne Zeile (AK1, AK3, AK4; Prüfung continuity-0).
+   - Ein solcher Innenraum ist von einem als Innenraum gemeldeten Tresen nicht zu unterscheiden; nach X-Regel §3.6/1 ist er ein betretener Raum.
+   - Der Tresen der archivierten Annäherung ist daher wie in E3 `limit` mit Zugabschlusszeile. L10 bleibt dort Zielwert.
+8. **Strengere Torbindung hinaus:** Eine Antwort, die den Ausgang mit einem der früheren Wörter („entry tunnel“) nennt, aber ohne `expected.<seq>.at`, wird nicht mehr gebunden. User12 hat den Quittungsort; 0 Korpusfälle.
+9. **Aliasbindung über die Tornamen bleibt (Rückbauregel §6.2, Nachweis 1 nicht erbracht):**
+   - Der Positivfall A9 Original (M18/M20 an der Dungeonwurzel, kein Kapellenort) läuft nicht über I3. Sein archivierter Bericht nennt keine ID, auch die Reparatur mit `arrived: false` an der Kapelle nicht.
+   - Ohne die Namen bindet die Struktur allein (Stätte, Raum, Passage in die Teile des Dungeons) einen fremden Halt, von dem die Antwort einen Nebenweg erzählt. Probe: Wachturm eine Meile vor den Katakomben, gebucht als Tor, 0 Minuten, ohne Zeile, in Ruleset 1 und 2 (Prüfung parity-0).
+   - Die Quittung trennt beide nicht: Die archivierte Reparatur meldet `arrived: false` an der echten Kapelle.
+   - Die Bindung bleibt wie in E3, gezählt (`moves.gate_alias`), bis X die Tor-ID zuverlässig nennt (Gate-Probe).
+
+**Bewusst angepasste Bestandstests.**
+
+| Test | Anpassung | Grund |
+|---|---|---|
+| `r283_user24` R1 | `auth.tradeWalk` → `search` am lokalen Annäherungsschritt, kein `auth.approach`; Außenvariante mit X-Antwort nach Regel §3.6/1 (Glassmere); dazu: das archivierte X62 zur gekürzten Prosa bucht den Laden | §3.1, §6.2 (`metInside` → X-Regel), Abweichung 6 |
+| `r283_user24` R3 | Außenvariante der GO-Form mit X nach Regel §3.6/1; Gewerbe und Öffnung am Schritt statt in `auth.tradeWalk` | §3.1, §6.2 |
+| `movement_chain` „E2 review: a trade search cut back …“ | Korrektur der gemeinsamen Kürzung („Alaric is at Glassmere: … no business“) | §3.5/2: eine Kürzung, ein Wortlaut |
+| `movement_chain` „A9 original M18“ | Titel: die Bindung ohne ID über die Tornamen ist der Rückfall, den E4a behält | Abweichung 9, Zähler gleich |
+| `r277_local_go` R2-08 (`:37`) | Fokus aus dem lokalen Annäherungsschritt statt `auth.approach` | §3.1, nur Darstellung |
+| `location264` (`:189`, Import, Kommentar `:75`) | lokaler Annäherungsschritt, kein `auth.approach`; `reportPlaces` statt `newPlaceScope`; Kommentar: der Rückfall bleibt | §3.1, E4a (e), Abweichung 9 |
+| `patch_batch10_followup` | Import `reportPlaces` statt `newPlaceScope` | E4a (e) |
+| `user12_travel` | neu: der Weg hinaus unter anderem Namen und ohne Quittungsort | Abweichung 8 |
+
+**Unabhängige Prüfung.** Drei Linsen prüften den E4a-Stand mit eigenen Proben über den vollen Datenpfad: Rückbau und Rückbauregel, Parität und geschützte Mechaniken, Kontinuität AK1–AK5. Je Befund widerlegte oder bestätigte ein eigener Gegenprüfer mit eigener Probe. 12 Befunde, 7 bestätigt (6 verschiedene Defekte, alle Regressionen gegen E3), 5 widerlegt. Jede Korrektur liegt auf dem gemeinsamen Weg, und jeder Defekt hat einen Schutzfall in `movement_chain`. Alle sechs Schutzfälle sind am E4a-Stand vor der Prüfung rot und jetzt grün.
+
+| Befund | Defekt | Korrektur |
+|---|---|---|
+| removal-1 | I5 lokal hing das Ende eines Wegs derselben Nachricht ins Habitat (Wölfe, Jagdauftrag, PULSE dort) | `habitatParents` nur für Ankünfte des lokalen Schritts (§4.2, `localStepFor`, gemeinsam mit World) |
+| removal-2 | Siedlungsende der alten Annäherung: `covers` ist für „the inn“ leer wahr, jeder Ort der Stadt war ihr Ende (T12) | `namesPlace`: ein Fokus ohne Inhaltswort nennt einen Ort nur wörtlich, wie der Adapter bis E4a las |
+| removal-3, continuity-1 | Records von vor E1 (nur `auth.approach`) verloren ihre Annäherungsgrenze: regeneriert aus der Stadt hinaus oder an eine ungebundene Stätte | Grenze bleibt für Annäherungen ohne lokalen Schritt, mit `settlementArea` (Abweichung 1) |
+| parity-0 | Torbindung ohne Namen buchte einen fremden Halt mit erzähltem Nebenweg als Tor, still | Aliasbindung über die Tornamen bleibt (Abweichung 9) |
+| parity-1 | §3.3 kürzte auch den gewöhnlichen `exit` an einen offenen Ort einer Population oder ein Dungeontor der Stadt | `apart` nur für den Ausgang mit Suche oder ein Innenende (Abweichung 5) |
+| continuity-0 | `standAlias` faltete einen betretenen Raum, benannt wie sein Fokus, samt Ratten und Archivarin in seinen Standpunkt | `standAlias` nur im Möbelrahmen des Adapters (Abweichung 7) |
+
+Die fünf widerlegten Befunde:
+- removal-0: dieselbe Torbindung, aber mit regelwidriger X-Antwort geprüft;
+- removal-4: Kürzung an der versperrten Tür, auf den echten Pfaden nicht erreichbar;
+- parity-2, parity-4: beabsichtigte und dokumentierte Änderungen (Planner-Form des Handelswegs, Siedlungsende der alten Annäherung);
+- parity-3: die Folge von Abweichung 4, wie §5.1 sie vorsieht.
+
+Alle Proben der Prüfung geben auf dem korrigierten Stand das Ergebnis von E3. Einzige Ausnahme ist das beabsichtigte Fehlen von `auth.approach` neben dem lokalen Schritt.
+
+**Replay-Abnahme** (Referenz `920d1d7b`, .282; unverändert, keine Neubasierung):
+- **Fallweise gegen E3** (`1dbefe07`; `ms` in jeder Tiefe ignoriert):
+  - Modern: 298 Fälle, 2 verschieden (`hearth-243#81`, `rook-250#15`), nur `output` und `world`. Ihre Ereignisse sind nach Entfernen des Schlüssels `approach` aus `outcome.recorded.auth` gleich. Prompts, `unused` und `unexpected` sind in allen 298 Fällen gleich.
+  - Batch (`--write-baseline … --sha e4afix`): 2235 Records, 1 verschieden (`b18-rogue#325`), nur das Ereignis `outcome.recorded`. Dort fehlt `auth.tradeWalk`; `gos[0].search` und `auth.go.search` tragen `trades` und `open`. Aktionszeile, PULSE, Zeit, alle übrigen Ereignisse und die Welt nach dem Record sind gleich, die Antwort `#326` unverändert.
+  - Die Korrekturen der Prüfung ändern gegenüber dem E4a-Stand davor keinen Fall: 0 von 298, 0 von 2235.
+- **Erneuerte Einträge**, je mit exaktem Eintrag und Begründung:
+  - `accepted.json`: `b18-rogue#325`, Fingerabdruck `sha256:592c3287…` statt `sha256:ede69d8c…`.
+  - `modern_accepted.json`: `hearth-243#81` (`54c915e1…` statt `65545db0…`) und `rook-250#15` (`810b2c65…` statt `d3ca46b9…`).
+  - Die E3-Audits reproduzieren die alten Einträge exakt.
+- `replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json`: 2235 Fälle, 75 abweichend, 50 mit exakter Ausgabe und 25 über Protokollregeln abgenommen, **0 nicht abgenommen**, 0 veraltet (wie E3).
+- `modern.mjs`: 298 Fälle, **0 offen**, 212 per Promptregel, 44 mit exaktem Eintrag, 0 veraltet; die bekannten Fehler `vale-242#24`, `#34` einzeln wie E3.
+- **Prompts:**
+  - Planner-Anfragen (System, Nutzer, Reparatur nach `to: null` und nach einer Antwort ohne JSON; U24 M61, U25 M17 und M21, zwei Kämpfe, mit und ohne private Aufträge): Ruleset 1 **50/50** und Ruleset 2 **50/50** byteweise gleich E3, auch nach den Korrekturen. Kontrolle: Mit neutralisierter Stadt der LOCAL-REACH-Zeile unterscheiden sich 10/50.
+  - Runtime V4-A: 12 Interpreter-Anfragen (interpret, interpret_repair) und 9 Erzählerkontexte mit LOCAL-APPROACH-Zeile an U24 M61, U25 M21 und U22 M7: 21/21 gleich E3.
+  - Erzähler- und Extraktionsprompts des modernen Korpus: unverändert.
+
+**Läufe** (auf dem Endstand dieser Etappe; kein Modell- oder Provideraufruf, nichts unter `tools/st_live`):
+- `node tools/test_profile.mjs release`: 4158 Tests, 4158 bestanden, 0 fehlgeschlagen, 0 todo, 404 Testdateien und beide Korpusvergleiche, Exit 0 (250 s); je Klasse Core 3680, UI 279, Replay 191, Host 8.
+- `node tools/test_profile.mjs core`: 3680 Tests, 3680 bestanden (E3: 3679; neu der User12-Fall), 358 Dateien, 108 s.
+- `node tools/test_profile.mjs ui`: 279 Tests, 279 bestanden, 36 Dateien.
+- `node tools/test_profile.mjs replay`: 191 Tests, 191 bestanden (E3: 180), 9 Dateien, dazu beide Korpusvergleiche (oben), 160 s.
+- Darin `tests/replay/movement_chain.test.js`: 126 Tests (E3: 115), Abschnitt „E4a: Rückbau“ 11 Fälle.
+  - Am E3-Stand sind 9 rot: drei an der Recordform (`auth.tradeWalk`, `auth.approach`, Lesen der Suche am Schritt), sechs am Verhalten (Wortlaut der Kürzung, §3.3, globales `scene`, I5 lokal, Tor hinaus mit Quittungsort, Siedlungsende ohne Ankunftswort).
+  - Grün am E3-Stand sind die zwei Schutzfälle, die E3 schon hatte: „records of before“ und „room protection“.
+- Zeitbudgettests: `r281_invariants` „F4a Stufe 1“ und UI `e11` „T10 a long chat“ bestehen im Release-Lauf.
+
+**AK1–AK5.** Für alle E4a-Fälle erfüllt (`hard()` je Fall):
+- **AK1:** Nichts eines nicht erreichten Ortes ist beim PC. Das gilt auch nach der Kürzung aus einem Populationsland oder Dungeon, nach einem verweigerten Tor-Ausgang, bei Wölfen eines PULSE-Halts, bei Ratten im Keller und der Archivarin im Archiv. Der gespeicherte Chat faltet gleich.
+- **AK2:** Der nächste Zug baut auf dem gebuchten Ort und Standpunkt auf.
+- **AK3:** WHERE mit Brücke und Historienzeile bei jeder Abweichung (Kürzung, `area`, `limit`, `chosen`, Ruleset 1 `no_go`, Grenze eines alten Records).
+- **AK4:** Spielerzeile im selben Zug mit Grund („versperrt“, „Weg führt nicht dorthin“, „außerhalb des Gebiets seines Wegs“, „nur bis dorthin gewählt“).
+- **AK5:**
+  - Privathaus, Nicht-Händler und geschlossener Betrieb sind nie Handelsziel.
+  - Beim Ausgang mit Suche ist kein Ende im Populationsland oder Dungeon.
+  - Hinterzimmer und betretener Raum unter dem Fokusnamen werden abgelehnt.
+  - Ein fremder Schrein ist ein echter Halt, auch mit erzähltem Nebenweg in den Dungeon.
+  - Kein Tor hinaus ohne Quittungsort.
+  - Kein Ersatzziel für einen Fokus ohne Inhaltswort bei der Annäherung der alten Form.
+  - Ein Record von vor E1 behält seine Grenze.
+  - Folge- und Reiserahmen bleiben begrenzt.
+  - Je Fall genau ein Planner- und ein Extractor-Aufruf. Ausnahme: der Weg aus den Katakomben mit der Quittungsreparatur des Parsers, wie in E3.
+  - Kampf, PULSE, Dungeon, Inventar, NPC-Autonomie, Quests, Save und Revisionen sind unverändert grün.
+
+**Verbleibende Einschränkungen.**
+- **Prosa gegen Bericht:** Ohne `metInside` steht eine Ladenankunft, die X meldet, auch wenn die Prosa ihn draußen zeigt (Abweichung 6). Messbar erst in der Gate-Probe.
+- **Tor ohne ID:** Ein anders beschriebenes Tor ohne ID und ohne Tornamen bleibt wie in E3 ein eigener Halt mit Extractor-Reparatur (B5-Rest, Abweichung 9). Die Gate-Probe misst, wie oft X die ID nennt.
+- **Tresen als Innenraum:** Meldet X einen Standpunkt wie „the counter“ als Innenraum, lehnt World ihn wie in E3 als `limit` ab, mit Zugabschlusszeile. L10 bleibt dort Zielwert (Abweichung 7).
+- **Weg aus dem Dungeon im vollen Pfad:** Die Quittung `arrived: true` zu einem Ausgang, den X mit eigenem Namen meldet, kostet weiter eine Extractor-Reparatur. Der Parser bindet das Tor nicht, nur World; so war es auch in E3.
+- **Grenzen der übrigen Fortsetzungsrahmen**, die der Annäherung ohne lokalen Schritt und ihr `scopeOf`-Prädikat bleiben bis E4b. Theoretisch weicht das Prädikat von `localRestricted` nur in einem nicht echten „Gebäude aus Räumen“ ab (0 von 16 381 Ortsprüfungen der Karte). Für Records von vor E1 gelten im Ort die Enden des Adapters wie in E3.
+- **Annäherung der alten Form:** Ihr Siedlungsende umfasst eine Gebäudestätte der Siedlung (Parität zur E1-Abweichung 3, nie Innenraum oder Raum), bis E4b.
+- **Fokus ohne Inhaltswort beim E3-Ausweg:** Ein reach oder enter aus einem Gebäude hinaus liest seinen Fokus weiter mit `covers`. Ein Fokus ohne Inhaltswort („the inn“) nimmt dort jeden Ort der Siedlung im Freien. Das ist vorbestehend seit E3; die Prüfung stuft es als nicht durch E4a verursacht ein, und es bleibt unverändert.
+- **I5 lokal:** Eine nur über das Reich deklarierte Stätte außerhalb des Habitats im selben Reich wird dem Habitat zugeordnet, wenn der Bericht sie dem lokalen Schritt zuordnet (Abweichung 3).
+- **Toter Code außerhalb von E4a:** Die World-lokale Funktion `otherShop` in `world.js` war schon in E3 ohne Aufrufer (die Regel liegt in `movement.js`); unberührt.
+- **Für E4b gelistet:**
+  - `gateFirst`, `GATE_WORDS`/`entersThisDungeon`/`ENTER`;
+  - `reportedContinuation` mit seinen Rahmen und Grenzen, `auth.continuation`;
+  - die Planner-Ersatzpfade (`ordinaryChoice`, `localApproach`, `travelFrame`, `holdPosition`, `assisted`, `follows`, `localMotion`, `lodgingWords`, `travelsAlone`);
+  - die Aliasbindung über die Tornamen nach dem Nachweis aus der Gate-Probe.
+
+**Gate vor E4b.** E4b folgt erst nach einer freigegebenen natürlichen Modell- und Spielprobe freier und HUD-Wege (Fachplan §8, GPT-ORT-10). Bis dahin unterbleibt E4b. Die Planner-Ersatzpfade bleiben als Schrittquelle ohne eigene Schreibwirkung aktiv: `reportedContinuation` und seine Rahmen, die Wortadapter der Torwahl, `gateFirst`. Die Abnahme von E4a ist **„offline technisch geprüft, nicht natürlich abgenommen“**.

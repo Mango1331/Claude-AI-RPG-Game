@@ -79,7 +79,10 @@ test('R1 M61/M62 as played: one local way out and its search; he ends inside the
     const { base, calls, r, outcome } = await turn61();
     assert.deepEqual(calls, ['plan'], 'one planner call, no repair');
     assert.deepEqual(r.events.filter((e) => e.t === 'cmd.resolved').map((e) => [e.d.seq, e.d.type, e.d.status]), [[1, 'go', 'authorized'], [2, 'activity', 'resolved']]);
-    assert.deepEqual(outcome.auth.tradeWalk && [outcome.auth.tradeWalk.seq, outcome.auth.tradeWalk.search, outcome.auth.tradeWalk.town], [1, 2, TOWN]);
+    // .285 E4a (Fachplan §3.1, §6.2): the approach form carries its search on the step itself – no auth.tradeWalk any more (until
+    // E4a: tradeWalk {seq 1, search 2, town})
+    const walkStep = outcome.auth.local.find((x) => x.relation === 'approach');
+    assert.deepEqual([outcome.auth.tradeWalk, walkStep.seq, walkStep.search?.seq, outcome.auth.approach], [undefined, 1, 2, undefined]);
     // one narrator task: the way out and the search are one way; the search time and the pulse roll once
     assert.match(outcome.actions[0], /^1\. LOCAL APPROACH — out of the bathhouse, into Glassmere: out into Glassmere to find a store to sell my loot at \(step 2\)\. Show where his way actually ends: out in Glassmere, .* or inside one of them that is open now and fits what he looks for, where he is met\./,
         'until 606540fb: "if the way takes him to a site of Glassmere, show his actual arrival there"');
@@ -99,14 +102,19 @@ test('R1 M61/M62 as played: one local way out and its search; he ends inside the
     // the saved chat folds to the same state (event log refold)
     assert.deepEqual(foldChat(JSON.parse(JSON.stringify(m.chat))).state, m.state);
 
-    // the same plan with only the first two paragraphs (he comes out and walks Tanner's Row): out in Glassmere, no merchant
-    const out = await reply62(base, OUTSIDE, X62);
+    // the same plan with only the first two paragraphs (he comes out and walks Tanner's Row): out in Glassmere, no merchant.
+    // .285 E4a (Fachplan §6.2: metInside is replaced by the extractor's rule §3.6/1 "an arrive at a building only when the reply
+    // has him inside it"): the report of these paragraphs has him out in the town. The archived X62 was made for the whole
+    // reply; against the shortened prose its arrival in the shop is still the report's, which World takes – it reads no prose
+    // against the report any more (until E4a: the clause and the reply's global scene showed the shop "from outside")
+    const outX = { ...X62, scene: null, deltas: [{ ...X62.deltas[0], at: TOWN, open: null }] };
+    const out = await reply62(base, OUTSIDE, outX);
     assert.equal(out.state.scene.at, TOWN);
     assert.equal(out.state.entities[MERCHANT], undefined);
     assert.equal(coin(out.state), 132);
-    assert.ok(out.rejected.includes('arrive:passage'));
-    assert.match(out.corrections.join('\n'), /^Alaric is out in Glassmere, not inside physiker's shop on Tanner's Row: the last reply shows physiker's shop on Tanner's Row from outside, not him inside it\./m);
     assert.doesNotMatch(out.corrections.join('\n'), /did not voluntarily travel/);
+    const trusted = await reply62(base, OUTSIDE, X62);
+    assert.equal(trusted.state.scene.at, SHOP, 'the report\'s own arrival in the shop stands (X rule §3.6/1; until E4a: Glassmere)');
 });
 
 // ------------------------------------------------------------------------------------------------ R2
@@ -139,7 +147,8 @@ test('R3 GO to the own town plus the same search: the search is done in that tur
     const goX = { ...X62, expected: { 1: { arrived: true } } };
     const inside = await reply62(base, INSIDE, goX);
     assert.deepEqual([inside.state.scene.at, inside.state.scene.present.includes(MERCHANT), coin(inside.state), inside.rejected, inside.corrections], [SHOP, true, 132, [], []]);
-    const outside = await reply62(base, OUTSIDE, goX);
+    // .285 E4a (§6.2, X rule §3.6/1 in place of metInside): the outside variant's report has him out in the town, as in R1
+    const outside = await reply62(base, OUTSIDE, { ...goX, scene: null, deltas: [{ ...X62.deltas[0], at: TOWN, open: null }] });
     assert.deepEqual([outside.state.scene.at, !!outside.state.entities[MERCHANT]], [TOWN, false]);
     // the planner is told the way out of the building into the town itself: .285 E3 (plan-c0.6) by the relation rule (exit, to
     // the place he comes out into) and the catalog that names it, in place of the LOCAL REACH line ("out of bathhouse by the
@@ -182,11 +191,12 @@ test('R3 counter-checks: an explicit stay, a fixed shop and a limit hold; a trad
     assert.doesNotMatch(fixedFocus.corrections.join('\n'), /did not voluntarily travel/);
     // a smith: .285 (Fachplan §3.2 N2, V5): any open business he is met in ends his search – the physiker's shop is booked
     const smith = scripted('*i leave the bath and look for a smith to sell my loot to*', [orig[0], search('a smith to sell my loot to', 'look for a smith to sell my loot to')], X62, INSIDE);
-    assert.equal(smith.t.outcome.auth.tradeWalk.trades.join(), 'smith');
+    // .285 E4a (§3.1): the trades and the open state are the step's search (until E4a: auth.tradeWalk)
+    assert.equal(smith.t.outcome.auth.local.find((x) => x.relation === 'approach').search.trades.join(), 'smith');
     assert.deepEqual([smith.at, smith.merchant, smith.rejected], [SHOP, true, []]);
     // in the evening only the inns are open: the shop is closed now
     const evening = scripted(T, orig, X62, INSIDE, { clock: Math.floor(s61().clock.minute / 1440) * 1440 + 20 * 60 });
-    assert.deepEqual(evening.t.outcome.auth.tradeWalk.open, ['inn']);
+    assert.deepEqual(evening.t.outcome.auth.local.find((x) => x.relation === 'approach').search.open, ['inn']);
     assert.deepEqual([evening.at, evening.merchant], [TOWN, false]);
     assert.ok(evening.rejected.includes("arrive:passage:physiker's shop on Tanner's Row is closed now"));
     // .285 (Fachplan §3.2 R1, V5): a search without a stated way out is its own way out of the bath into an open business;

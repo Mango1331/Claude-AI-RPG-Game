@@ -46,7 +46,7 @@ import { journeyReady, knownAt, personLabel } from './catalog.js';
 import { continueOptions, setIntentEvents, endIntentEvents, activeIntents, goSetsGoal } from './intents.js';
 import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
-import { stepFields, GATE_WORDS, localReach, scopeOf, boundMark, marksOf, placeSide, exitOf, approachFront } from './movement.js';
+import { stepFields, GATE_WORDS, settlementArea, approachOf, scopeOf, boundMark, marksOf, placeSide, exitOf, approachFront } from './movement.js';
 import { makeResolver } from '../delta.js';
 import { holdPosition } from './travel_continuation.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
@@ -1100,35 +1100,37 @@ const HANDLERS = {
                 return { status: 'authorized', line: `GOES — to ${focus}: ${bounds}; no other place is reached in this reply.${step.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}${termsLine(s, cond, origin, c.alone === true && !!step.followers?.length)}` };
             }
             // The narration can cover several ordinary steps. Only its final standpoint persists.
-            if (ctx.auth.approach) delete ctx.expectedKeys[String(ctx.auth.approach.seq)];
+            const prior = approachOf(ctx.auth);
+            if (prior) delete ctx.expectedKeys[String(prior.seq)];
             const previous = ctx.auth.gos.at(-1);
-            ctx.auth.approach = {seq:c.seq, at:previous ? previous.to : s.scene.at,
+            let approach = {seq:c.seq, at:previous ? previous.to : s.scene.at,
                 focus, ...(following(s).some(m=>m.standard) ? {followers:following(s).filter(m=>m.standard).map(m=>m.who), solo:goesAlone(c)} : {}), stealth:c.manner?.kind === 'stealth' || !!c.sneak};
             // Fachplan Reise/Ort/Szene §3.1/§3.9 (E1): the approach is a local step (outcome.auth.local); its anchor is the
-            // planner's mark or the one shown sign of the area his words speak of (movement.js boundMark). Until E4a the
-            // same step is kept as auth.approach for the readers that still use it. Only where the world resolves local
-            // steps (the planner path of Ruleset 2): a campaign of before keeps its approach as it was, without authority
+            // planner's mark or the one shown sign of the area his words speak of (movement.js boundMark). Only where the world
+            // resolves local steps (the planner path of Ruleset 2); E4a: there it is kept only as that step (no auth.approach
+            // beside it), every reader takes it through movement.js approachOf. A campaign of before (Ruleset 1, Runtime V4-A)
+            // keeps its approach as it was (auth.approach), without authority
             // E3: the relation the planner chose itself (chosen: no adapter of today's form takes its arrival over, world.js), its
             // conditions (after, guide) and its mark as far as it is an anchor of the area
-            const local = envx?.c && rulesetOf(s) >= 2 ? { ...ctx.auth.approach, relation: 'approach', scope: scopeOf(s, content, ctx.auth.approach.at).id, ...(chosen === 'approach' ? { chosen: true } : {}), ...cond } : null;
+            const local = envx?.c && rulesetOf(s) >= 2 ? { ...approach, relation: 'approach', scope: scopeOf(s, content, approach.at).id, ...(chosen === 'approach' ? { chosen: true } : {}), ...cond } : null;
             if (local) {
                 const bound = boundMark(s, content, { ...local, mark });
                 if (bound) local.mark = bound;
                 ctx.auth.local = [...(ctx.auth.local || []).filter((x) => x.relation !== 'approach'), local];
-                ctx.auth.approach = local;
-            }
+                approach = local;
+            } else ctx.auth.approach = approach;
             ctx.expectedKeys[String(c.seq)] = 'approach';
-            // OR282-B03/C05: the line promises only what the world takes over (movement.js localReach): a site of this
-            // settlement, or no other place at all; a way beyond it is a journey of his own
+            // OR282-B03/C05: the line promises only what the world takes over (movement.js settlementArea, localEnd): a site of
+            // this settlement, or no other place at all; a way beyond it is a journey of his own
             // E3: an approach the planner chose goes up to its standpoint or the anchor's place, never to another site (§3.2)
-            const reach = local?.chosen ? null : localReach(s, ctx.auth.approach.at);
+            const reach = local?.chosen ? null : settlementArea(s, content, approach.at);
             // Fachplan Reise/Ort/Szene §3.7 (E1): the line promises no more than the world takes over – the anchor's place
             // out in the open when his approach goes to a sign shown before (movement.js localEnd), never its inside
             const sign = local?.mark ? s.threads?.[local.mark] : null;
             const bounds = reach ? `if the way takes him to a site of ${placeName(s, reach)}, show his actual arrival there; he does not leave ${placeName(s, reach)} in this reply`
                 : sign ? `he may get to what was shown before (${String(sign.text).slice(0, 120)}) and stand at it, out in the open; going in or through is not this step, and no other place is reached in this reply`
-                    : `he stays at ${placeName(s, ctx.auth.approach.at)}: his standpoint changes within it, and no other place is reached in this reply`;
-            return {status:'authorized', line:`LOCAL APPROACH — ${focus}. Follow the chosen movement; ${bounds}. Going beyond is a journey of its own, not this approach. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.${ctx.auth.approach.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}${local ? termsLine(s, cond, ctx.auth.approach.at, c.alone === true && !!local.followers?.length) : ''}`};
+                    : `he stays at ${placeName(s, approach.at)}: his standpoint changes within it, and no other place is reached in this reply`;
+            return {status:'authorized', line:`LOCAL APPROACH — ${focus}. Follow the chosen movement; ${bounds}. Going beyond is a journey of its own, not this approach. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.${approach.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}${local ? termsLine(s, cond, approach.at, c.alone === true && !!local.followers?.length) : ''}`};
         }
         // §7.1 (review of E3, L10): a go to null whose sign binds nothing where this step sets out from (a later step of his
         // message, away from that sign) names no destination at all: no way to "somewhere"; a reply that moves him is refused
@@ -1181,7 +1183,9 @@ const HANDLERS = {
         // .190 (B5, src/v4/sections.js): in a Living Dungeon a part he has not seen is the engine's next section of the
         // level's track (previewed now, made only by the confirmed arrival); a part he knows by his words for it first
         let section = null;
-        if (c.gateFirst) c = { ...c, relation: 'approach' }; // the HUD's gate before .285 (travel_options.js)
+        // the HUD's gate of before .285 (travel_options.js set gateFirst; since E2 the HUD sets the relation itself): a reader of
+        // stored HUD commands only – a regenerated old player turn keeps the gate it chose (no word rule; E4b, with GATE_WORDS)
+        if (c.gateFirst) c = { ...c, relation: 'approach' };
         let crossing = false;
         // E3 (§3.9, §7.2): the relation chosen (planner, HUD) decides between gate and entry; the words of his message only where
         // none was chosen (entersThisDungeon, GATE_WORDS, ENTER: adapters until E4b)
@@ -1504,16 +1508,15 @@ const HANDLERS = {
             // refusal or a postponement; a continuation bound to a guide or a prerequisite) or a direct veto of his own words
             // (holdPosition); a question is no command at all (the planner, agency.js). No receipt is asked of the extractor
             const here = s.scene.at, town = found.town, frame = envx?.frame;
-            const own = (ctx.env?.commands || []).some((x) => x !== c && x !== c.via && ['go', 'journey.continue'].includes(x.type)) || ctx.auth.gos.length || ctx.auth.approach;
+            const own = (ctx.env?.commands || []).some((x) => x !== c && x !== c.via && ['go', 'journey.continue'].includes(x.type)) || ctx.auth.gos.length || approachOf(ctx.auth);
             const limit = frame === 'stay' || (!!frame && typeof frame === 'object' && !!(frame.with || frame.after)) || holdPosition.test(String(envx?.text || ''));
-            const step = !own && !limit && rulesetOf(s) >= 2 && localReach(s, here) === town;
+            const step = !own && !limit && rulesetOf(s) >= 2 && settlementArea(s, content, here) === town;
             if (step && here !== town && placeSide(s, content, here) === 'inside') {
-                const go = { seq: c.seq, to: town, name: placeName(s, town), hall: false, newName: null, relation: 'exit', search: { seq: c.seq }, ...searchTerms(c), ...searchMark(c) };
+                const go = { seq: c.seq, to: town, name: placeName(s, town), hall: false, newName: null, relation: 'exit', search: { seq: c.seq, trades: found.trades, open: found.open }, ...searchTerms(c), ...searchMark(c) };
                 Object.assign(go, stepFields(s, go));
                 stepCompany(s, go, c, envx);
                 ctx.auth.go = go;
                 ctx.auth.gos.push(go);
-                ctx.auth.tradeWalk = { seq: c.seq, search: c.seq, town, trades: found.trades, open: found.open };
                 return { status: 'resolved', reason: 'ordinary trade', line: `GOES — ${tradeWay(s, ctx.tradeSearch, town, c.seq)} If he only asks about them, he stays at ${placeName(s, here)}. FINDS — ${found.line} ${FINDS_STEP}` };
             }
             if (step) {
@@ -2709,7 +2712,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // User24 (Fachplan §1.1, ENT-400): out of the building into the settlement he stands in, his ordinary search for a
         // trade there goes with that way out (FINDS now, tradeWalk below); every other step after a way still waits for the
         // arrival, and on a real journey so does this one
-        const outInto = (g) => !!g.to && g.to !== s.scene.at && g.to === localReach(s, s.scene.at);
+        const outInto = (g) => !!g.to && g.to !== s.scene.at && g.to === settlementArea(s, content, s.scene.at);
         const tradeSearch = envx.c && c.type === 'activity' && c.kind === 'search' && shopSearch(content, `${c.what || ''} ${c.quote || ''}`);
         const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0
             && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && ctx.auth.gos.every(outInto));
@@ -2813,18 +2816,20 @@ function tradeWay(s, found, town, seq) {
  * User24 (Fachplan §1, ENT-400): his way out of the building he stands in, into the settlement around it, and his ordinary
  * search for a trade there in the same message are one task. The narrator shows the trades out in the settlement; the way
  * ends out there, or inside one shop of the search that is open now and that he is met in; a limit he set, a real halt or
- * a closed door stops him first. The world takes over the end the reply tells by the same reading (ctx.auth.tradeWalk,
- * world.js tradeWalkEnd). Both of the planner's forms are this one way: a local approach from here whose focus names the
- * settlement and no other place of it, or a GO to the settlement itself (its search is not held back, afterTravel). The
- * order is that of the resolved steps: the way first, then the search; a search alone claims no way out, and a way that
- * names another place keeps its own end. Nothing is booked here: the search's time once (FINDS), the way as before.
+ * a closed door stops him first. Fachplan §3.9 (E2, E4a): the adapter of the planner's two forms of before – a local approach
+ * from here whose focus names the settlement and no other place of it, or a GO to the settlement itself (its search is not
+ * held back, afterTravel) – to the one step, the way out with his search: the step carries it (search: {seq, trades, open},
+ * §3.1; auth.tradeWalk of before is gone), and the world takes over the end the reply tells by that step's ends (movement.js
+ * stepsAllow, world.js approachWalk). The order is that of the resolved steps: the way first, then the search; a search
+ * alone claims no way out, and a way that names another place keeps its own end. Nothing is booked here: the search's time
+ * once (FINDS), the way as before.
  */
 function tradeWalk(s, ctx, lines) {
     const found = ctx.tradeSearch;
-    const town = localReach(s, s.scene.at);
+    const town = settlementArea(s, null, s.scene.at);
     if (!found || !town || found.town !== town || s.scene.at === town || ctx.halt || ctx.pulse?.haltedAt != null || ctx.pulse?.interruptedAt != null) return;
     const search = ctx.resolutions.find((r) => r.seq === found.seq && r.status === 'resolved');
-    const approach = ctx.auth.approach;
+    const approach = approachOf(ctx.auth);
     const step = approach ? (!ctx.auth.gos.length && approach.at === s.scene.at ? approach : null)
         : ctx.auth.gos.length === 1 && ctx.auth.gos[0].to === town ? ctx.auth.gos[0] : null;
     if (!search || !step || step.seq > search.seq || !ctx.resolutions.some((r) => r.seq === step.seq && r.type === 'go' && r.status === 'authorized')) return;
@@ -2836,10 +2841,11 @@ function tradeWalk(s, ctx, lines) {
         if (!names(town) || (meant && !here.includes(meant))
             || Object.values(s.places).some((p) => !here.includes(p.id) && settlementOf(s, p.id) === town && names(p.id))) return;
     }
-    ctx.auth.tradeWalk = { seq: step.seq, search: search.seq, town, trades: found.trades, open: found.open };
-    // Fachplan Reise/Ort/Szene §3.1/§3.9 (E2): his GO out into the settlement with his search there is his way out with it (exit +
-    // search); the approach form stays his local approach (its receipt, the standpoint) until the planner's relation (E3)
+    // Fachplan Reise/Ort/Szene §3.1/§3.9 (E2, E4a): his GO out into the settlement with his search there is his way out with it
+    // (exit + search); the approach form stays his local approach (its receipt, the standpoint) and carries the search – the
+    // world reads it as that way out (world.js approachWalk). The step's search replaces auth.tradeWalk
     if (step !== approach) Object.assign(step, { relation: 'exit', search: { seq: search.seq, trades: found.trades, open: found.open } });
+    else step.search = { seq: search.seq, trades: found.trades, open: found.open };
     const way = tradeWay(s, found, town, search.seq);
     lines.set(step.seq, step === approach
         ? `LOCAL APPROACH — ${approach.focus}: ${way} Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.`

@@ -30,15 +30,45 @@ import { narratedEvent } from './narration_evidence.js';
 export const GATE_WORDS = /\b(?:mouth|entrance|entry|gate|gates|threshold|opening|cleft|portal|doorway)\b/i;
 
 /**
- * OR282-B03/C05: how far a local approach (go.to {scene}) from this place can take him – one reading for the planner's
- * context, the narrator's LOCAL APPROACH line and the world's take-over of a reported arrival (world.js: a continuation
- * of an approach ends on a site of the same settlement, never in or out of a Dungeon or a population's land). Returns
- * the settlement whose sites it may end at, or null: it stays at this place, a standpoint within it.
+ * Fachplan Reise/Ort/Szene §3.3 (E4a, replaces localReach/localRestricted of OR282-B03/C05): the settlement a step from `at`
+ * stays in – the town of the building or the open ground he is in (scopeOf); none in a Dungeon, in a population's land or
+ * out on the land. One reading for the planner's LOCAL REACH line of Ruleset 1 (byte for byte as before), the narrator's
+ * LOCAL APPROACH line, the end of an approach of the form of before (localEnd) and his search for a trade (commands.js).
+ * `content` may be null: only the split building/open ground depends on it, never the town.
  */
-export const localRestricted = (s, id) => !!trueDungeonOf(s, id) || lineage(s, id).some((p) => s.places[p]?.population);
-export function localReach(s, at) {
-    const town = settlementOf(s, at);
-    return town && realmOf(s, at) && !localRestricted(s, at) ? town : null;
+export function settlementArea(s, content, at = s.scene?.at) {
+    const area = scopeOf(s, content, at);
+    return (area.kind === 'settlement' || area.kind === 'building') && area.realm && !trueDungeonOf(s, at) ? settlementOf(s, at) : null;
+}
+
+/**
+ * Fachplan Reise/Ort/Szene §3.1/§6.2 (E4a): the approach step of a turn, the one reading of it – the local step on the planner
+ * path of Ruleset 2 (auth.local, since E4a its only carrier there), else the object a campaign of Ruleset 1 or Runtime V4-A
+ * keeps (auth.approach, an approach without authority) and every record stored before E4a (where both carried it).
+ */
+export const approachOf = (auth) => (auth?.local || []).find((x) => x.relation === 'approach') || auth?.approach || null;
+
+/**
+ * E4a, a reader of stored records only (no engine path; nothing writes the field any more): a player turn stored before E4a
+ * (.284 and the .285 builds up to E3) kept his way out of the building with his search in the settlement apart, as
+ * auth.tradeWalk {seq, search, town, trades, open}; since E4a the step itself carries its search (§3.1). Such a record is read
+ * as its step, so that a swipe or regenerate of its reply keeps the ends of that way (§3.2 P1, R1): the GO step of its seq
+ * that has no relation and no search of its own (a GO to the settlement of before) as the way out with that search
+ * (relation exit, §3.9), and its approach of the form of before (a go.to {scene} naming the settlement, auth.approach or its
+ * local step) with that search (§3.9: approach + search = exit + search). Every other record, and every new one, as it is.
+ */
+export function storedAuth(auth) {
+    const walk = auth?.tradeWalk;
+    if (!walk || typeof walk !== 'object') return auth;
+    const search = { seq: walk.search ?? walk.seq, ...(Array.isArray(walk.trades) ? { trades: walk.trades } : {}), ...(Array.isArray(walk.open) ? { open: walk.open } : {}) };
+    const way = (g) => (g && g.seq === walk.seq && !g.relation && !g.search ? { ...g, relation: 'exit', search } : g);
+    const approach = (x) => (x && x.seq === walk.seq && !x.search && (x.relation ?? 'approach') === 'approach' ? { ...x, search } : x);
+    const { tradeWalk, ...read } = auth;
+    return {
+        ...read, gos: (auth.gos || []).map(way), ...(auth.go ? { go: way(auth.go) } : {}),
+        ...(auth.approach ? { approach: approach(auth.approach) } : {}),
+        ...(Array.isArray(auth.local) ? { local: auth.local.map((x) => (x?.relation === 'approach' ? approach(x) : x)) } : {}),
+    };
 }
 
 export function stepFields(s, go) {
@@ -218,10 +248,12 @@ function reportPlaceIdentity(answer, state, content, diag = null) {
     const root = goals.length === 1 && goals[0].enter?.root;
     const gate = state.dungeons?.[root]?.gate;
     const nameOf = ref => typeof ref?.new === 'string' ? ref.new : ref?.new?.name;
-    // An outside landing can have its own description. Bind it only when the
-    // report connects this very access to a room of the chosen dungeon AND
-    // identifies the established gate. A different stop in the same realm is free.
-    // the fallback until E4a (counted in moves.gate_alias): the established gate by its names where the reply bound none by its id
+    // An outside landing can have its own description. Bind it only when the report connects this very access to a room of the
+    // chosen dungeon AND identifies the established gate. A different stop in the same realm is free.
+    // The fallback (counted in moves.gate_alias): the established gate by its names where the reply bound none by its id.
+    // E4a (§6.2 Rückbauregel, review parity-0): it stays – the A9 original (M18/M20 at the Dungeon's root, no chapel place)
+    // does not run over I3, its archived report names no id, also with arrived:false; without the gate's names the structure
+    // alone (a site, its room, a passage into the Dungeon) binds a foreign halt the reply narrates a side way from (§3.5)
     if (gate && goals[0].to === root && state.scene.at !== root && !access.size) {
         const candidates = stops.filter(ref => {
             const n = ref?.new;
@@ -297,9 +329,16 @@ export function reportsEndpoint(state, go, endpoint, ref, content) {
         sectionReport(state,root,endpoint,ref);
 }
 
-/** Normalize the place declarations and the scoped arrival in both X and World. */
-export function newPlaceScope(answer, s, rejected = [], content = null, diag = null) {
-    answer = reportPlaceIdentity(answer, s, content, diag);
+/**
+ * Fachplan Reise/Ort/Szene §4.4 (E4a): the one normalisation of the report's places, in the parser and in World – the same
+ * name is the same place (reportPlaceIdentity), a Dungeon's access is the Dungeon (I3; without its id the gate's names, the
+ * fallback), and I5: a missing parent comes from the step's scope – for a way with a scope (a habitat way, a way into a Dungeon
+ * from outside) the new place its confirmed end names; for his local step in a population's land the new place out there an
+ * arrival of that step has him arrive at (§4.2, habitatParents). An
+ * enclosing realm or region counts as missing; an explicitly other parent is never re-hung.
+ */
+export function reportPlaces(answer, s, rejected = [], content = null, diag = null) {
+    answer = habitatParents(reportPlaceIdentity(answer, s, content, diag), s, content);
     const steps = stepsOf(s, s.last?.outcome?.auth?.gos).filter((g) => g.scope && (g.mode !== 'within' || (s.places[g.scope]?.population && lineage(s, s.scene.at).includes(g.scope))));
     if (!steps.length) return answer;
     const ends = reportedEndpoints(answer,s,null,rejected);
@@ -334,14 +373,72 @@ export function newPlaceScope(answer, s, rejected = [], content = null, diag = n
     }
     return rewrite(answer);
 }
-/** A report of the entrance on a step that already targets that established gate. */
-export function gateAlias(s, ref) {
+/**
+ * Fachplan Reise/Ort/Szene §4.2: the local step an arrival of the report belongs to – the step it names (arrive.step), the one
+ * local step of the message, else its search; in a message that also has ways (gos) only his local reach or entry the report
+ * gives it (arrive.step) or whose anchor it realizes (realizes = its mark): every other arrival keeps the ways' own proof.
+ * One reading for World (world.js) and I5 (habitatParents). `auth`: the turn's outcome.auth; `d`: an arrive of the report.
+ */
+export function localStepFor(auth, d) {
+    const steps = Array.isArray(auth?.local) ? auth.local : [];
+    if (!steps.length) return null;
+    if (!(auth.gos || []).length) {
+        if (Number.isInteger(d?.step)) { const x = steps.find((g) => g.seq === d.step); if (x) return x; }
+        return steps.length === 1 ? steps[0] : steps.find((g) => g.relation === 'search') || steps.at(-1);
+    }
+    const own = steps.filter((g) => ['reach', 'enter'].includes(g.relation));
+    if (Number.isInteger(d?.step)) return own.find((g) => g.seq === d.step) || null;
+    return typeof d?.realizes === 'string' ? own.find((g) => g.mark && g.mark === d.realizes) || null : null;
+}
+
+/**
+ * I5 for his local step in a population's land (E4a): the new place out in the open the report has him arrive at, declared
+ * without a parent or in the habitat's own realm or region (an enclosing place, not another one), lies in the habitat –
+ * as for the archived habitat way (scope rule below). Only with one habitat area in the turn, and only for an arrival of
+ * such a step (§4.2, localStepFor; review removal-1): the end of a way of the same message keeps its own parent.
+ */
+function habitatParents(answer, s, content) {
+    const auth = s.last?.outcome?.auth;
+    const local = (auth?.local || []).filter((x) => ['search', 'reach', 'enter', 'approach'].includes(x.relation));
+    const areaOf = (x) => scopeOf(s, content, x.at || s.scene.at);
+    const areas = [...new Set(local.map(areaOf).filter((a) => a.kind === 'habitat').map((a) => a.id))];
+    if (areas.length !== 1 || !Array.isArray(answer?.deltas)) return answer;
+    const habitat = areas[0];
+    const steps = local.filter((x) => { const a = areaOf(x); return a.kind === 'habitat' && a.id === habitat; });
+    const above = lineage(s, habitat).slice(1).filter((id) => ['realm', 'region'].includes(s.places[id]?.kind));
+    const named = new Set(answer.deltas.filter((d) => d?.type === 'arrive' && !String(d.forced_by || '').trim() && d.at?.new && typeof d.at.new === 'object'
+        && steps.includes(localStepFor(auth, d))).map((d) => norm(d.at.new.name)));
+    const rewrite = (value) => {
+        if (Array.isArray(value)) return value.map(rewrite);
+        if (!value || typeof value !== 'object') return value;
+        const n = value.new;
+        if (n && typeof n === 'object' && ['site', 'wilderness'].includes(n.kind) && named.has(norm(n.name)) && (n.parent == null || above.includes(n.parent)))
+            return { ...value, new: { ...n, parent: habitat } };
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, rewrite(v)]));
+    };
+    if (!content?.deltaVocab) return rewrite(answer);
+    const out = mapReportPlaces(answer, content.deltaVocab, rewrite);
+    if (answer.expected) out.expected = Object.fromEntries(Object.entries(answer.expected).map(([seq, e]) => [seq, e?.at ? { ...e, at: rewrite(e.at) } : e]));
+    return out;
+}
+
+/**
+ * Fachplan Reise/Ort/Szene §3.5, §4.4 I2/I3 (E4a, in place of the list of entrance words of User12): inside a true Dungeon, on
+ * his one way to its root (the way back out to its gate), the new place the report declares as the Dungeon's (parent = the
+ * root) and gives as that way's reached end is the gate – its receipt says the way arrived and names this place as where
+ * (expected.<seq>.at), and it is the report's last arrival. A Dungeon's parts are the engine's sections; its way out ends at
+ * its one access. `answer`: the report (normalized, reportPlaces). Null where this binds nothing.
+ */
+export function gateAlias(s, ref, answer = null) {
     const place = ref?.new;
-    const root = place?.parent || trueDungeonOf(s, s.scene.at);
-    if (!place?.name || !s.places[root]?.dungeon?.real || trueDungeonOf(s, s.scene.at) !== root
-        || !/(?:^|\b)(?:entry tunnel|entrance tunnel|dungeon exit|dungeon entrance|entrance gate|entrance mouth)\b/i.test(place.name) || !(s.last?.outcome?.auth?.gos || []).some(go => go.to === root))
-        return null;
-    return root;
+    const root = typeof place?.parent === 'string' ? place.parent : null;
+    if (!place?.name || !root || !s.places[root]?.dungeon?.real || trueDungeonOf(s, s.scene.at) !== root || s.scene.at === root) return null;
+    const ways = (s.last?.outcome?.auth?.gos || []).filter((go) => go.to === root);
+    const receipt = ways.length === 1 ? answer?.expected?.[String(ways[0].seq)] : null;
+    const named = typeof receipt?.at?.new === 'string' ? receipt.at.new : receipt?.at?.new?.name;
+    if (receipt?.arrived !== true || norm(named) !== norm(place.name)) return null;
+    const last = (answer?.deltas || []).filter((d) => d?.type === 'arrive' && !String(d.forced_by || '').trim()).at(-1);
+    return last && JSON.stringify(last.at) === JSON.stringify(ref) ? root : null;
 }
 
 const norm = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -351,8 +448,8 @@ const norm = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
  * {why}. `fresh`: the place is new in this reply; `reached(seq)`: the reply's report says this step reached its target
  * (expected.<seq>.arrived). Dungeon ways (links, seals, gate fee, level) stay the topology's (world.js wayRefused).
  */
-export function allowedArrival(s, steps, to, { fresh = false, forced = false, reached = () => false, shop = null, content = null, open = null } = {}) {
-    const no = stepsAllow(s, steps, to, { fresh, forced, reached, content, open });
+export function allowedArrival(s, steps, to, { fresh = false, forced = false, reached = () => false, shop = null, content = null, open = null, trade = null } = {}) {
+    const no = stepsAllow(s, steps, to, { fresh, forced, reached, content, open, trade });
     if (no || forced || !shop) return no;
     // User24 (Fachplan §1, §6.2 E2: the otherShop rule, unchanged, as an end of a way): on his way to a place of the
     // settlement he set out in, another shop of it he goes into is no stop short of it (.181 P2-2 stays for a lane, a
@@ -367,7 +464,7 @@ function otherShop(s, steps, to, { fresh = false, start, open = null, content })
     const g = steps.find((x) => x.to && s.places[x.to] && s.places[x.to].kind !== 'settlement' && settlementOf(s, x.to) === town && !lineage(s, x.to).includes(to));
     return g ? `${placeName(s, to)} is another shop than ${placeName(s, g.to)}, where he set out for` : null;
 }
-function stepsAllow(s, steps, to, { fresh = false, forced = false, reached = () => false, content = null, open = null } = {}) {
+function stepsAllow(s, steps, to, { fresh = false, forced = false, reached = () => false, content = null, open = null, trade = null } = {}) {
     if (forced || !steps.length || !s.places[to]) return null;
     const here = s.scene.at;
     const up = (id) => lineage(s, id);
@@ -376,6 +473,8 @@ function stepsAllow(s, steps, to, { fresh = false, forced = false, reached = () 
     const roomElsewhere = isRoom(s, to) && dungeonOf(s, to) !== dungeonOf(s, here);
     // a site this arrival makes is on the side the reply's open mark gives it (arrive.open), else on its kind's
     const outside = (id) => (id === to && fresh && open === true && p.kind === 'site') || placeSide(s, content, id) === 'outside';
+    // §3.3 (E4a): the area of its own a place lies in – a population's land (scopeOf: the habitat) or a true Dungeon – else null
+    const areaApart = (id) => { const a = scopeOf(s, content, id); return a.kind === 'habitat' ? a.id : trueDungeonOf(s, id); };
     for (const g of steps) {
         if (g.mode === 'continue' && !g.to) return null; // a stored journey goes on along its own road (canon §2)
         const target = g.to || g.meant || null;
@@ -391,12 +490,28 @@ function stepsAllow(s, steps, to, { fresh = false, forced = false, reached = () 
         if (target && target !== to && atApproachEnd(s, content, approachEnd(s, content, g, here), to, { outside: outside(to) }) && to !== here) return null;
         if (target === to || (g.stop && g.stop === to)) return null;
         // §3.2 exit (E3): out into his surroundings – a place around him up to the one he goes out into, or a place out in the
-        // open of that one; never into another building or room (his search for a trade keeps its own ends, world.js)
-        if (g.relation === 'exit' && !g.search && target) {
-            if ((up(here).includes(to) && up(to).includes(target)) || (up(to).includes(target) && outside(to))) return null;
+        // open of that one; never into another building or room, except a business his search for a trade finds (below)
+        if (g.relation === 'exit' && target) {
+            // E4a (§3.3, in place of the trade walk's own check of before): a place in a true Dungeon or in a population's land is
+            // another area than the one he goes out into – never an end of his way out with his search (no business, no find of it
+            // there), nor an inside of it; within that place it is the cut out there, as for any other place he did not go out to
+            // (below), beyond it no end at all. His plain way out ends out in the open of that place as in E3 (review parity-1:
+            // the open yard of a population, a Dungeon's gate in the town – reaching a gate is not going in)
+            const apart = (!!g.search || !outside(to)) && !up(here).includes(to) && !!areaApart(to) && areaApart(to) !== areaApart(target);
+            if (!apart && ((up(here).includes(to) && up(to).includes(target)) || (up(to).includes(target) && outside(to)))) return null;
+            // E4a (§3.2 exit with search, R1, N2, P1; replaces the trade walk's end of before, world.js tradeWalkEnd): a business
+            // of the place he went out into is an end too where the report has him arrive in it (X rule §3.6/1: an arrive at a
+            // building only when he is inside it) – any business, open now (`trade`, World: the report's P1 evidence and the
+            // opening of its trade); any other place inside it, or one without that reading, is the cut out there (§3.5/2)
+            if (!apart && g.search && up(to).includes(target)) {
+                const no = trade ? trade(to, g) : { why: `${p.name} is no end of his way out`, cls: 'way' };
+                return no ? { ...no, gate: target } : null;
+            }
             // §3.5/2 ("bei exit die Siedlung", V6): another building or room of the place he went out into is no end of his way
-            // out, the place itself is: World books the cut there, as at an approach's front
-            if (up(to).includes(target) && !up(here).includes(to)) return { why: `he went out into ${s.places[target]?.name || 'the place around him'}; going into ${p.name} is not this step`, cls: 'way', gate: target };
+            // out, the place itself is: World books the cut there, as at an approach's front (E4a: so too for another area in it)
+            if (up(to).includes(target) && !up(here).includes(to)) return apart
+                ? { why: `${p.name} lies in another area than ${s.places[target]?.name || 'the place around him'}, where he went out`, cls: 'area', gate: target }
+                : { why: `he went out into ${s.places[target]?.name || 'the place around him'}; going into ${p.name} is not this step`, cls: 'way', gate: target };
             continue;
         }
         if (g.mode === 'within') {
@@ -522,6 +637,17 @@ export function covers(focus, text) {
     const x = words(text);
     return [...words(focus)].every((w) => has(x, w));
 }
+/**
+ * Do his words name this place (§3.2: the settlement end of an approach of the form of before in localEnd, never a
+ * substitute, R3/T12)? Every content word of his focus in its name (covers); a focus without one ("the inn", "the bar",
+ * "over there") names a place only where it stands in its name as it is, articles aside – the reading of the continuation
+ * adapter until E4a (has(label, focus)) – never every place of the area, as covers would (review removal-2).
+ */
+export function namesPlace(focus, name) {
+    if (words(focus).size) return covers(focus, name);
+    const bare = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N}']+/gu, ' ').trim().replace(/^(?:a|an|the|my) /, '');
+    return !!bare(focus) && ` ${bare(name)} `.includes(` ${bare(focus)} `);
+}
 
 /** §3.4 The anchors of the area: open signs (threads of kind sign) found there that no place has realized yet. */
 export function marksOf(s, content, at = s.scene?.at) {
@@ -610,6 +736,13 @@ export function localEnd(s, content, step, to, { fresh = false, realizes = null,
     const scope = scopeOf(s, content, here);
     // a site this arrival makes is on the side the reply's open mark gives it (§3.6, arrive.open; the caller says so)
     const side = open && fresh && p.kind === 'site' ? 'outside' : placeSide(s, content, to);
+    // E4a (E1 deviation 3, until E4b; in place of the continuation adapter's limits for an approach): an approach of the form
+    // of before (no relation the planner chose) in a building or on open ground of a settlement may end at a place of that
+    // settlement his words name – the LOCAL APPROACH line's promise (commands.js, settlementArea) – never at the settlement
+    // itself, an interior or a room, nor in a Dungeon or a population's land (settlementArea of the place, §3.3)
+    const archivedTown = step.relation === 'approach' && !step.chosen ? settlementArea(s, content, here) : null;
+    if (archivedTown && to !== archivedTown && p.kind !== 'interior' && settlementArea(s, content, to) === archivedTown
+        && step.focus && namesPlace(step.focus, p.name)) return null;
     // E3 (§3.2, L9): a way he chose to something he names from inside a building (reach, enter) may also end out in the open of
     // the settlement around it, where his way out leads – as his approach could until E3 (.282 B03/C05); never inside another.
     // §3.3 (the area of a step in a building is the building): only at the place his own words name (the old well behind the

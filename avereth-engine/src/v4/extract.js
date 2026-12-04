@@ -2,7 +2,7 @@ import { tokenize, normText } from '../util.js';
 import { movementEvidence, visualDetail } from './narration_evidence.js';
 import { thresholdSlot } from './living.js';
 import { placeKey } from './place_refs.js';
-import { journeySection, newPlaceScope, reportedEndpoints, reportsEndpoint, approachEnd, atApproachEnd } from './movement.js';
+import { journeySection, reportPlaces, reportedEndpoints, reportsEndpoint, approachEnd, atApproachEnd, approachOf } from './movement.js';
 import { privateQuestsOf } from '../content.js';
 import { pcNamePart, REGARD_FACETS } from '../knowledge.js';
 import { PLAN_PARTS } from '../threads.js';
@@ -719,7 +719,7 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
     const { error, raw } = parsed;
     const resolved=flatNewPlaceRefs(resolveRepeatedScene(softPlaceRefs(parsed.value,vocab),ids,expectedKeys),state);
     const moves = {};
-    const value = state ? newPlaceScope(normalizeSoftFields(resolved, vocab), state, [], content, moves) : normalizeSoftFields(resolved, vocab);
+    const value = state ? reportPlaces(normalizeSoftFields(resolved, vocab), state, [], content, moves) : normalizeSoftFields(resolved, vocab);
     const want = Object.keys(expectedKeys || {});
     if (!value) return { value: null, valid: false, complete: false, errors: [error || 'no JSON object'], missing: want, raw: false };
     readAsMeant(value, state);
@@ -819,7 +819,7 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
         if (d.type === 'arrive') stepAt = placeKey(state,d.at,content);
         // The local stealth action needs actual observers. Keep the existing threshold
         // receipt repair when dropping this sighting would also drop the booked check.
-        const approach = state.last?.outcome?.auth?.approach;
+        const approach = approachOf(state.last?.outcome?.auth);
         if (approach?.stealth && expectedKeys?.[approach.seq] === 'approach' && entrance &&
             d.type === 'creature.new' && d.ref === entrance.ref && d.present &&
             (!d.across || (reply && (findQuote(reply,d.across).state !== 'found' || (d.desc || []).some(label => !visualDetail(reply,label)))))) {

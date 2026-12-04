@@ -34,7 +34,7 @@ test('R2-08 User21 M55: the mound "within" the barrow field he stands in is his 
     assert.equal(r.action, 'context');
     assert.match(outcome.actions[0], /^1\. LOCAL APPROACH — the mound with its flank opened\./);
     assert.doesNotMatch(outcome.actions.join('\n'), /CANNOT|needs a focus/);
-    assert.equal(outcome.auth.approach.focus, 'the mound with its flank opened');
+    assert.equal(outcome.auth.local.find((x) => x.relation === 'approach').focus, 'the mound with its flank opened');
     assert.ok(!events.some((e) => e.t === 'scene.moved'), 'a standpoint in the scene, no move to another place');
     assert.equal(state.scene.at, FIELD);
     // the same as without the redundant "within"

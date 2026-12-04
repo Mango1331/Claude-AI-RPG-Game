@@ -95,7 +95,7 @@ export function* storySequence(state, content, text, { msg = null, commands = []
     const freeLook = c && !interp.failed && !commands.length && !dropped.length && /^\s*\*?(?:I (?:look|inspect|survey|examine|search)|what (?:is|lies))\b/i.test(input)
         && !/["“”]|\b(?:and|then)\b/i.test(input) && campInspection(s, input);
     const steps = freeLook ? [{seq:1, type:'activity', kind:'search', quote:input, what:input}] : commands;
-    const ctx = yield* commandSequence(s, content, steps, emit, { msg, dice, board, c, dropped, text, skipPulse, invitations, hintSlot, panelUnlessOpen });
+    const ctx = yield* commandSequence(s, content, steps, emit, { msg, dice, board, c, dropped, text, skipPulse, invitations, hintSlot, panelUnlessOpen, frame: c ? interp.travel_frame ?? null : null });
     if (c) syncEvents(s, content, emit);
     // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1): an arrival the engine booked in this phase (a return stone) latches a
     // contract's REACH in event order, never behind a halt (objectives.js); the reply's own arrivals latch in world.js
@@ -148,10 +148,13 @@ export function* storySequence(state, content, text, { msg = null, commands = []
  * Apply the extractor's answer to the reply of a V4 campaign turn (story or V3-routed): the firewall, then the world.
  * @returns see world.js applyWorld; plus `extraction` for the record
  */
-export function replyTurnV4(state, content, answer, { msg = null, prose = '', ms = null, source = 'extractor', repaired = false, chronicle = null, invalid = [], planned = [] } = {}) {
+export function replyTurnV4(state, content, answer, { msg = null, prose = '', ms = null, source = 'extractor', repaired = false, chronicle = null, invalid = [], planned = [], moves = null } = {}) {
     const r = applyWorld(state, content, answer, { msg, prose, chronicle, invalid, planned });
     const s = r.state;
-    const summary = { t: 'extract.applied', d: { version: EXTRACTOR_VERSION, source, ms, repaired, deltas: (answer.deltas || []).length, rejected: r.rejected.length } };
+    // Fachplan Reise/Ort/Szene §4.1 (E2): the diagnosis of this reply's movement (moves: the parser's and the world's counts)
+    const counted = { ...(moves || {}) };
+    for (const [k, n] of Object.entries(r.moves || {})) counted[k] = (counted[k] || 0) + n;
+    const summary = { t: 'extract.applied', d: { version: EXTRACTOR_VERSION, source, ms, repaired, deltas: (answer.deltas || []).length, rejected: r.rejected.length, ...(Object.keys(counted).length ? { moves: counted } : {}) } };
     applyEvent(s, summary);
     return { ...r, events: [...r.events, summary] };
 }

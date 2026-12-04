@@ -6,9 +6,9 @@ import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, namedLevel, goesFrom, otherEnd, isRoom } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, samePlace } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, newPlaceScope, gateAlias, localReach, localRestricted, localEnd, marksOf, boundMark, scopeOf, inScope } from './movement.js';
+import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, newPlaceScope, gateAlias, localReach, localRestricted, localEnd, marksOf, boundMark, scopeOf, inScope, placeSide } from './movement.js';
 import { reportedContinuation } from './travel_continuation.js';
-import { placeTrade } from './settlement.js';
+import { placeTrade, businessOf, tradeOpenNow, workOf } from './settlement.js';
 import { sectionsOf, sectionId } from './sections.js';
 import { sceneSteps, localSceneDelta } from './extract.js';
 import { privateQuestsOf, questVisible } from '../content.js';
@@ -350,7 +350,10 @@ function noRoleWords(answer) {
 }
 
 export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [], planned = [] } = {}) {
-    answer = noRoleWords(newPlaceScope(answer, state, invalid, content));
+    // .285 (Fachplan Reise/Ort/Szene §3.5/§4.4 I3, E2): an arrival at a Dungeon's gate X gave by words, not by the gate's id (at or
+    // realizes), counted for E4a (extract.applied moves.gate_alias); the names stay the fallback until then
+    const moves = {};
+    answer = noRoleWords(newPlaceScope(answer, state, invalid, content, moves));
     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
     const contractNotes = [];
     if (Array.isArray(answer?.deltas)) {
@@ -417,6 +420,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     };
     // the arrivals of this reply in story order, applied or refused (an escort's readiness, quest.ready below)
     const travel = [];
+    // .285 (§3.5/2, V6): the seq of an arrival cut short in this reply – at the gate, at a barred threshold's outside, at the
+    // place his approach went up to, out of the inside his trade walk did not end in; what it told behind the cut falls (§5.3)
+    let cutAt = null;
     const refusedArrival = (d) => {
         if (d?.type !== 'arrive') return;
         // Repeating the actual site for an intra-scene approach cannot make
@@ -567,6 +573,41 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // person the report names alone are no visit). Else {out} where the reply narrates the arrival (he is out there), or
     // {refuse}. No list of places or words: the trades and the open state are those of the FINDS line (settlement.js)
     let walkedOut = null, walkEnd = null; // the place his way out ended at (goStepAt: the end of its GO step)
+    // Fachplan Reise/Ort/Szene §3.2 (P1, E2): a place is a business by the reply's own report, read over the whole reply
+    // before the place is made: the trade of a keeper of the record there (placeTrade, a positive sign only), a trade or
+    // shop word of its name, a person the reply brings in there with a trade or a trader's role (also one introduced after
+    // the arrival; the role, never the looks), a known person it has there (enter, met at the end of his step) by the work
+    // the story gave them (workOf), an offer made there. Any business will do (N2); a private house is none. The content's
+    // words only
+    const businessAt = (id, d, step = null) => {
+        const p = s.places[id];
+        if (!p) return null;
+        const sign = placeTrade(s, content, id) || businessOf(content, p.name);
+        if (sign) return sign;
+        const next = (answer.deltas || []).find((x) => x?.type === 'arrive' && (x.seq ?? 0) > (d.seq ?? 0));
+        const after = (x) => (x.seq ?? 0) > (d.seq ?? 0) && (!next || (x.seq ?? 0) < (next.seq ?? 0));
+        const there = (x) => (x.at != null ? samePlace(s, x.at, id, content) || JSON.stringify(x.at) === JSON.stringify(d.at)
+            : after(x) && x.present !== false);
+        const known = (ref) => {
+            const e = s.entities[mapRef(ref, { returning: true })];
+            return e?.kind === 'npc' && e.status !== 'dead' ? workOf(s, e).map((w) => businessOf(content, w)).find(Boolean) || null : null;
+        };
+        for (const x of answer.deltas || []) {
+            if (x?.type === 'person.new' && there(x)) { const b = businessOf(content, x.role); if (b) return b; }
+            if (x?.type === 'enter' && after(x)) { const b = known(x.who); if (b) return b; }
+            if ((x?.type === 'offer' || x?.type === 'bid') && after(x)) return 'shop';
+        }
+        for (const m of (step != null && expected[String(step)]?.met) || []) { const b = known(m?.who); if (b) return b; }
+        return null;
+    };
+    // an end inside a business of his search (P1, N2): a business, open now (the opening of its trade), and the reply shows
+    // him inside it (metInside); null when it may, else why not
+    const businessEnd = (id, d, step = null) => {
+        const name = placeName(s, id);
+        const trade = businessAt(id, d, step);
+        return !trade ? `${name} is no business` : !tradeOpenNow(s, trade) ? `${name} is closed now`
+            : !metInside(d, id) ? `the last reply shows ${name} from outside, not him inside it` : null;
+    };
     const tradeWalkEnd = (id, d, mark) => {
         const walk = auth.tradeWalk, town = walk.town, p = s.places[id];
         if (id === town) return {};
@@ -574,11 +615,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return { refuse: `${p ? placeName(s, id) : 'that place'} is not out in ${placeName(s, town)}: this route requires a travel action` };
         const fresh = events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === id);
         if (p.kind === 'site' && (p.open === true || (fresh && d.open === true))) return {};
-        const trade = placeTrade(s, content, id);
-        const name = placeName(s, id);
-        const why = !trade || !walk.trades.includes(trade) ? `${name} is no shop of what he looks for`
-            : !walk.open.includes(trade) ? `${name} is closed now`
-                : !metInside(d, id) ? `the last reply shows ${name} from outside, not him inside it` : null;
+        const why = businessEnd(id, d, walk.seq);
         if (!why) return {};
         return narratedEvent(prose, d.evidence || '').ok ? { out: why } : { refuse: why };
     };
@@ -593,9 +630,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!narratedEvent(prose, d.evidence || '').ok) return false;
         const from = findQuote(prose, d.evidence);
         if (from.state !== 'found') return false;
-        const label = normText(placeName(s, id)).replace(/^(?:the|a|an) /, '');
-        if (` ${normText(d.evidence)} `.includes(` ${label} `) && (narratedPresence(prose, d.evidence, [s.entities.pc?.name?.split(' ')[0], 'you'].filter(Boolean)).ok
-            || /\bhe\b/i.test(d.evidence))) return true;
+        // .285 (E2): the arrival's own narrated clause has him in it (X: an arrive at a building only when he is inside it);
+        // its words for the place need not be the place book's name ("the physiker's door")
+        if (narratedPresence(prose, d.evidence, [s.entities.pc?.name?.split(' ')[0], 'you'].filter(Boolean)).ok || /\bhe\b/i.test(d.evidence)) return true;
         if (answer.scene == null || !samePlace(s, answer.scene, d.at, content)) return false;
         const there = new Set([
             ...(answer.deltas || []).filter((x) => x?.type === 'person.new' && x.present !== false && (x.at == null || samePlace(s, x.at, d.at, content))).map((x) => normText(x.ref || '')),
@@ -669,6 +706,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     };
     // Patch 7: a feature this answer names (a hazard's on, the obstacle in a way) before reporting it
     const pendingRefs = [];
+    // .285 (Fachplan Reise/Ort/Szene, A1a/A1c): the reply's own reference of a feature it brings in (feature.feature) names
+    // that feature for the rest of the reply – a way it bars (passage.feature) is barred by it, whatever its display name
+    const featureRefs = new Map();
     const hostileRefs = new Set(fw.accept.filter((d) => d.type === 'hostile').flatMap((d) => d.by || []).map((x) => normText(x)));
     const joinedByNew = new Set();
     const bornHere = new Set(); // the people and creatures this answer introduces (an ambush is the world's move)
@@ -754,6 +794,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     let sceneEpoch = 0;
     const deskVisits = new Map();
     const endpoints = reportedEndpoints(answer, state, content, invalid);
+    // Fachplan Reise/Ort/Szene §4.2 (E2, R2/P2): the way (GO step) each arrival belongs to, from evidence only
+    // (movement.js stepEvidence); per arrival its window of ways. An arrival several ways of the window take stands only
+    // when every one of them takes it, and credits none of them (no goal, receipt or condition; whom not every one brings
+    // stays, named in the turn end)
+    const evidence = explicitTravel ? stepEvidence(state, content, answer, stepsOf(state, auth.gos), endpoints) : new Map();
+    let arrivalWindow = null, arrivalAmbiguous = null, lastWay = -1, uncreditedAt = null;
+    const ambiguousWays = new Set();
+    const droppedWith = [];
+    const ambiguousArrivals = [];
     const missingArrival = explicitTravel && !reportedArrivals.length &&
         (auth.gos || []).some(g => expected[g.seq]?.arrived === true);
     const reachedGoals = new Map(); // GO seq → actual accepted place
@@ -1582,6 +1631,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     for (const {d} of steps) {
         rejectThrough(d.seq);
         if (!allowed.has(d)) continue;
+        arrivalWindow = null; arrivalAmbiguous = null;
         const nextScene = d.scene ?? answer.scene;
         // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
         // sighting told with another place names none)
@@ -1621,7 +1671,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             reject(d, 'npc_continuity', 'dependent claim about a rejected person reintroduction');
             continue;
         }
-        if (cPath && rulesetOf(s) >= 2 && localSceneDelta(d) && (missingArrival || travel.filter(x => x.seq < d.seq).sort((a,b) => a.seq-b.seq).at(-1)?.ok === false) && (sceneOf(d) == null || sceneOf(d) === 'here')) {
+        const lastTravel = travel.filter(x => x.seq < d.seq).sort((a,b) => a.seq-b.seq).at(-1);
+        if (cPath && rulesetOf(s) >= 2 && localSceneDelta(d) && (missingArrival || lastTravel?.ok === false || lastTravel?.cut) && (sceneOf(d) == null || sceneOf(d) === 'here')) {
             refusedScene = true;
             reject(d, 'scene_context', 'ambiguous local scene after an unconfirmed arrival');
             continue;
@@ -1721,6 +1772,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             }
             case 'arrive': {
                 if (s.encounter) { reject(d, 'combat', 'no travel while combat is ACTIVE'); refusedArrival(d); break; }
+                // §4.2 (P2): the ways this arrival may belong to – the evidenced one, else those story order leaves it, never
+                // one before a way an earlier arrival of the reply was found to be
+                const ev = evidence.get(d);
+                if (ev) {
+                    const ways = (auth.gos || []).map((g) => String(g.seq));
+                    const later = ev.steps.filter((k) => ways.indexOf(k) >= lastWay);
+                    arrivalWindow = new Set(ev.positive || !later.length ? ev.steps : later);
+                }
                 // .278 B1 (1A, GPT-B-02): past a halt on the road he gets nowhere in this reply; the first place the reply
                 // names out on the road (not the target, a town, a Dungeon or a room) is the stop itself.
                 // .279 (GPT-278-01): the halt belongs to the step PULSE interrupted (go.halt, set where its window was
@@ -1772,6 +1831,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const part = gate ? {id:gate} : explicitTravel ? sectionArrival(ref) : null;
                 if (part?.refuse) { reject(d, 'passage', part.refuse); const fix = `Alaric is still in ${placeName(s, s.scene.at)}: ${part.refuse}.`; if (!corrections.includes(fix)) corrections.push(fix); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
                 let at = part?.id ? { id: part.id } : viaStop(arrivalPlace(ref));
+                // I3: the gate by the report's words (an entrance name, a gate name, its head word), not by its id or its own name
+                if (explicitTravel && (gate || (!part && at.id && typeof ref !== 'string' && trueDungeonOf(s, at.id) === at.id
+                    && normText(ref?.new?.name || ref?.new || '') !== normText(s.places[at.id].name)))) moves.gate_alias = (moves.gate_alias || 0) + 1;
                 if (at.error) { unmake(); reject(d, 'place', at.error); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
                 // R3b (UI-1, User20): the minutes the reply gave the way beyond the engine's stop are not the walk to the
                 // stop; the minutes before it and the turn's minimum travel time stay as they were (no time per room)
@@ -1802,19 +1864,25 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // User24 (Fachplan §1.3/§1.4): his way out into the settlement with his search there (auth.tradeWalk), in either of
                 // the planner's forms, ends out in the settlement or inside one shop of his search he is met in (tradeWalkEnd). A
                 // place past that is no end of this way: where the reply narrates his arrival there, the way out stands up to the
-                // settlement and the rest is not booked (its people and what happened inside fall with the scene); without such a
-                // narrated arrival nothing of it stands
-                if (auth.tradeWalk && s.scene.at === startAt && at.id !== s.scene.at && !String(d.forced_by || '').trim()
+                // settlement and the rest is not booked (its people and what happened inside fall with the scene, §5.3: the cut);
+                // without such a narrated arrival nothing of it stands. Every further arrival of the walk is one of its ends too
+                // (§4.3 d), from wherever it ended (a street, a business)
+                const onWalk = walkEnd != null && walkEnd === s.scene.at;
+                if (auth.tradeWalk && (s.scene.at === startAt || onWalk) && at.id !== s.scene.at && !String(d.forced_by || '').trim()
                     && (continuation?.delta === d || (auth.gos || []).some((g) => g.seq === auth.tradeWalk.seq))) {
                     const end = tradeWalkEnd(at.id, d, mark);
-                    if (end.refuse) { unmake(); reject(d, 'passage', end.refuse); refusedArrival(d); break; }
+                    // on his walk already (out in a street of it, inside the business it ended in), an end that is none stays a
+                    // refused arrival: he is where he is (§3.5/1)
+                    if (end.refuse || (end.out && onWalk)) { unmake(); reject(d, 'passage', end.refuse || end.out); refusedArrival(d); break; }
                     walkEnd = end.out ? auth.tradeWalk.town : at.id;
                     if (end.out) {
+                        const inside = placeName(s, at.id);
                         unmake();
                         reject(d, 'passage', end.out);
-                        const fix = `Alaric is out in ${placeName(s, auth.tradeWalk.town)}, not inside ${placeName(s, at.id)}: ${end.out}. What the last reply had happen inside did not happen; the next reply continues out in ${placeName(s, auth.tradeWalk.town)}.`;
+                        const fix = `Alaric is out in ${placeName(s, auth.tradeWalk.town)}, not inside ${inside}: ${end.out}. What the last reply had happen inside did not happen; the next reply continues out in ${placeName(s, auth.tradeWalk.town)}.`;
                         if (!corrections.includes(fix)) corrections.push(fix);
                         at = { id: auth.tradeWalk.town };
+                        cutAt = d.seq ?? 0;
                         walkedOut = { at: at.id, before: findQuote(prose, d.evidence).start };
                     }
                 }
@@ -1828,7 +1896,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     // Two descriptions of the same stop can bracket the companions'
                     // arrival. Keep the time attached to this leg and its original party.
                     if (!d.forced_by && lastRoadLeg?.at === at.id) lastRoadLeg.seq = d.seq;
-                    travel.push({ seq:d.seq, ok:true }); break;
+                    travel.push({ seq:d.seq, ok:true, ...(cutAt === (d.seq ?? 0) ? { cut: true } : {}) }); break;
                 }
                 const forcedHere = !!String(d.forced_by || '').trim() && !unprovenForced.has(d);
                 // Fachplan Reise/Ort/Szene §3.2/§4.3 (E1): an arrival of his local step (an approach, a search) ends where that
@@ -1842,32 +1910,86 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     const fresh = events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id);
                     const named = d.at?.new?.name || null;
                     const binding = fresh ? realizing(localStep, d.realizes, named) : null;
+                    // §3.5/§3.6 (E2): the side of a site this arrival makes is the reply's open mark where it gives one (arrive.open),
+                    // as on the trade walk; without it the kind and the settlement decide (placeSide)
+                    const open = fresh && d.open === true && s.places[at.id]?.kind === 'site';
+                    // §3.2 R1/P1 (E2): his search for a trade on open ground may end inside an open business of the settlement the reply
+                    // shows him in (any trade, N2); a private house, a closed shop or a building seen from outside is no end of it
+                    const business = localStep.search?.trades && !open && placeSide(s, content, at.id) === 'inside' && inScope(s, scopeOf(s, content, localStep.at || s.scene.at), at.id, { fresh });
+                    const shut = business ? businessEnd(at.id, d, localStep.seq) : null;
                     const no = binding?.other ? { why: `${named || placeName(s, at.id)} is another shown place than the one he chose`, cls: 'chosen' }
                         : fresh && !binding && laterNewPlace(d, localStep) ? { why: `${named || placeName(s, at.id)} lay on his way; a step makes one new place, its end`, cls: 'identity' }
-                            : localEnd(s, content, localStep, at.id, { fresh, realizes: binding?.id || null, named });
-                    if (no) {
+                            // a closed business is barred (as on the trade walk, endClass); a house that is none is not what he chose
+                            : business ? (shut ? { why: shut, cls: endClass('passage', shut) === 'blocked' ? 'blocked' : 'chosen' } : null)
+                                : localEnd(s, content, localStep, at.id, { fresh, realizes: binding?.id || null, named, open });
+                    // §3.5/2 (V6): his approach went up to a place whose inside the reply took him into: where that place is the
+                    // outside of the inside's threshold, exists already and his approach may end there, he is there
+                    const door = no?.cls === 'limit' && narratedEvent(prose, d.evidence || '').ok
+                        ? linksAt(s, at.id).map((l) => otherEnd(l, at.id)).find((x) => x !== s.scene.at && state.places[x] && placeSide(s, content, x) === 'outside' && !localEnd(s, content, localStep, x, {})) : null;
+                    if (no && door) {
+                        unmake();
+                        reject(d, 'passage', no.why);
+                        rejected.at(-1).cls = no.cls;
+                        const fix = `Alaric is at ${placeName(s, door)}: ${no.why}; he did not go in.`;
+                        if (!corrections.includes(fix)) corrections.push(fix);
+                        at = { id: door };
+                        cutAt = d.seq ?? 0;
+                    } else if (no) {
                         unmake();
                         reject(d, 'passage', no.why);
                         rejected.at(-1).cls = no.cls;
                         travel.push({ seq: d.seq ?? 0, ok: false, away });
                         break;
                     }
-                    if (binding?.id && !Object.values(s.places).some((p) => p.realizes === binding.id)) emit({ t: 'place.updated', d: { id: at.id, set: { realizes: binding.id } } });
+                    if (!door && binding?.id && !Object.values(s.places).some((p) => p.realizes === binding.id)) emit({ t: 'place.updated', d: { id: at.id, set: { realizes: binding.id } } });
                 }
                 // .190 (A2): the movement proof – the place his step may end at, decided by the GO, not by the reply
                 if (explicitTravel) {
                     const fresh = events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id);
                     const steps = stepsOf(s, auth.gos);
-                    const no = allowedArrival(s, steps, at.id, { fresh, forced: forcedHere, reached: (k) => expected[k]?.arrived === true &&
-                        !reportedArrivals.some(later => later.seq > d.seq && samePlace(s,later.at,endpoints.get(String(k)),content)) });
+                    const ends = { fresh, forced: forcedHere, reached: (k) => expected[k]?.arrived === true &&
+                        !reportedArrivals.some(later => later.seq > d.seq && samePlace(s,later.at,endpoints.get(String(k)),content)),
+                        shop: !auth.tradeWalk ? { start: startAt, open: d.open, content } : null };
+                    // §4.2/§4.3 d (E2, P2): the ends of the way this arrival belongs to: the evidenced way; else the one way of
+                    // its window that takes it; several that all take it: it stands, crediting none; not all: no arrival. A
+                    // way none takes: as before (its reason, the gate it stops at)
+                    const ev = evidence.get(d);
+                    const ways = steps.map((g) => String(g.seq));
+                    let window = steps.filter((g) => arrivalWindow?.has(String(g.seq)));
+                    let no;
+                    if (ev?.positive && window.length) {
+                        no = allowedArrival(s, window, at.id, ends);
+                        // evidence naming a way whose ends do not take this place is the report's slip, no reason (L9, L10):
+                        // the ways story order leaves decide as for an arrival without evidence
+                        if (no && !no.gate) { no = undefined; window = steps.filter((g) => ways.indexOf(String(g.seq)) >= lastWay); }
+                    }
+                    if (no !== undefined) { /* the evidenced way decided */ }
+                    else if (forcedHere || !ev || !window.length) no = allowedArrival(s, steps, at.id, ends);
+                    else {
+                        const taking = window.filter((g) => !allowedArrival(s, [g], at.id, ends));
+                        if (taking.length === 1) { arrivalWindow = new Set([String(taking[0].seq)]); no = null; }
+                        else if (taking.length > 1 && taking.length === window.length) { arrivalAmbiguous = taking.map((g) => String(g.seq)); no = null; }
+                        else if (taking.length > 1) no = { why: `it is not clear which of his ways took him to ${placeName(s, at.id)}, and not every one of them goes there` };
+                        else no = allowedArrival(s, steps, at.id, ends);
+                    }
                     // past the gate of a step that ends at it: he did reach the gate (the way in is his next step)
-                    const gate = no?.gate && s.places[no.gate] && s.scene.at !== no.gate ? no.gate : null;
+                    // .285 (Fachplan Reise/Ort/Szene §3.5/2, V6, A11): also inside a Living Dungeon whose gate turns him back (its fee,
+                    // how many are inside, who may enter) on a step whose way goes through that gate from outside: he did reach the gate
+                    const shut = !no && !forcedHere ? gateRefusal(at.id) : null;
+                    const root = shut ? trueDungeonOf(s, at.id) : null;
+                    const gate = no?.gate && s.places[no.gate] && s.scene.at !== no.gate ? no.gate
+                        : shut && s.scene.at !== root && steps.some((g) => g.enter?.root === root) ? root : null;
                     if (gate) {
+                        const why = no?.why || shut;
+                        // the part the reply told him in, by its name (a section this reply made goes again with the cut)
+                        const told = events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id) ? placeName(s, at.id) : null;
                         unmake();
-                        reject(d, 'passage', no.why);
-                        const fix = `Alaric is at ${placeName(s, gate)}: ${no.why}; he did not go in.`;
+                        reject(d, 'passage', why);
+                        if (told && typeof rejected.at(-1).to === 'string') rejected.at(-1).to = { name: told };
+                        const fix = `Alaric is at ${placeName(s, gate)}: ${why}; he did not go in.`;
                         if (!corrections.includes(fix)) corrections.push(fix);
                         at = { id: gate };
+                        cutAt = d.seq ?? 0;
                     } else if (no) {
                         unmake();
                         reject(d, 'passage', no.why);
@@ -1876,20 +1998,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         travel.push({ seq: d.seq ?? 0, ok: false, away });
                         break;
                     }
-                    // User24 (Fachplan §1, a shop he chose): on his way to a place of the settlement he stands in, another shop of
-                    // it he goes into is no stop short of it (.181 P2-2 stays for a lane, a square, the settlement): the narrower
-                    // choice holds, he did not get there. His way out with an open search is tradeWalkEnd's
-                    const other = !gate && !forcedHere && !auth.tradeWalk ? otherShop(at.id, d, fresh, steps) : null;
-                    if (other) {
-                        unmake();
-                        reject(d, 'passage', other);
-                        const fix = `Alaric is still in ${placeName(s, s.scene.at)}: ${other}; he did not get there.`;
-                        if (!corrections.includes(fix)) corrections.push(fix);
-                        travel.push({ seq: d.seq ?? 0, ok: false, away });
-                        break;
-                    }
                 }
-                if (wayRefused(at.id, d, { forced: forcedHere })) { unmake(); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
+                // §3.5/2 (V6): barred at the threshold of a place on his way: he is at its outside when that is an end of his
+                // way the reply's own arrival there tells (he got to the door), not where he was
+                const told = typeof d.evidence === 'string' && narratedEvent(prose, d.evidence).ok;
+                const barred = wayRefused(at.id, d, { forced: forcedHere, cut: !told ? null : (outside) => (localOwner
+                    ? !localEnd(s, content, localOwner, outside, {})
+                    : explicitTravel && !allowedArrival(s, stepsOf(s, auth.gos).filter((g) => !arrivalWindow || arrivalWindow.has(String(g.seq))), outside, { reached: () => false })) });
+                if (barred?.cut) {
+                    unmake();
+                    const fix = `Alaric is at ${placeName(s, barred.cut)}: ${barred.why}; he did not go in.`;
+                    if (!corrections.includes(fix)) corrections.push(fix);
+                    at = { id: barred.cut };
+                    cutAt = d.seq ?? 0;
+                } else if (barred) { unmake(); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
                 if (continuation?.delta === d && continuation.detail) {
                     unmake();
                     localDetail = {at:s.scene.at,ref};
@@ -1897,7 +2019,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     break;
                 }
                 // .278 B1 (1C, D5-A): a new site of a settlement this arrival made keeps the reply's open mark (arrive.open)
-                if (typeof d.open === 'boolean' && s.places[at.id]?.kind === 'site' && s.places[at.id].open === undefined && settlementOf(s, at.id)
+                if (typeof d.open === 'boolean' && s.places[at.id]?.kind === 'site' && s.places[at.id].open === undefined
                     && events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id)) emit({ t: 'place.updated', d: { id: at.id, set: { open: d.open } } });
                 // .282 K8 (GPT-281-E2-04): the charge of the step this arrival ends (or of the leg on the way), never of every
                 // step of the message: a stretch together, then alone, takes nobody along on the second
@@ -1905,12 +2027,29 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // .282 Gegenreview (area 3, no. 3): an escort charge that sets out with him (a later step's along) comes along
                 // from the first arrival on ("we walk to the guild hall and set off with Mira")
                 const along = (auth.gos || []).filter((g) => g.along && ends != null && Number(g.seq) > Number(ends));
-                const party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go ? [leg.go] : []);
+                let party;
+                if (arrivalAmbiguous && !forcedHere) {
+                    // §4.2/6 (P2): each way brings whom it brings (its followers unless he goes alone, its charges); only whom
+                    // every way of the arrival brings comes along; one the reply took along that not every way brings stays
+                    const told = companions(d.with, d, []);
+                    const brings = (g) => {
+                        const own = companions(null, d, [g]);
+                        const followers = following(s).filter((m) => (g.followers || []).includes(m.who)).map((m) => m.who);
+                        return new Set(g.solo ? [...told, ...own].filter((w) => !(g.followers || []).includes(w)) : [...told, ...own, ...followers]);
+                    };
+                    const sets = (auth.gos || []).filter((g) => arrivalAmbiguous.includes(String(g.seq))).map(brings);
+                    party = [...sets[0]].filter((w) => sets.every((x) => x.has(w)));
+                    for (const w of told) if (!party.includes(w) && !droppedWith.includes(w)) droppedWith.push(w);
+                    for (const k of arrivalAmbiguous) ambiguousWays.add(k);
+                    ambiguousArrivals.push({ seq: d.seq ?? 0, ways: arrivalAmbiguous.map(Number) });
+                } else party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go ? [leg.go] : []);
                 perceiveAll(s, emit, seeing());
                 localRoute = localOwner;
                 arriveThrough(at.id, party, !forcedHere);
                 localRoute = null;
                 if (localOwner) localBooked = s.scene.at;
+                uncreditedAt = arrivalAmbiguous && !forcedHere ? s.scene.at : null;
+                if (arrivalWindow && !forcedHere) { const ways = (auth.gos || []).map((g) => String(g.seq)); lastWay = Math.max(lastWay, Math.min(...(arrivalAmbiguous || [...arrivalWindow]).map((k) => ways.indexOf(k)))); }
                 if (camp) {
                     const separateGo = !d.forced_by && at.id !== camp.origin && !nearbyCamp() && auth.gos?.some(g =>
                         g.to === at.id || (!g.to && g.newName && normText(g.newName) === normText(s.places[at.id]?.name)));
@@ -1946,7 +2085,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         arriveThrough(next.id, party);
                     }
                 }
-                travel.push({ seq: d.seq ?? 0, ok: true });
+                // §3.5/4 (5.3): behind an arrival cut short (cutAt: the gate, a barred threshold, the place his approach went up to, out
+                // of a trade walk's inside), what the reply told without a place of its own was told there, not where he is
+                travel.push({ seq: d.seq ?? 0, ok: true, ...(cutAt === (d.seq ?? 0) ? { cut: true } : {}) });
                 break;
             }
             case 'person.new': {
@@ -2519,6 +2660,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const on = d.kind === 'hazard' && d.on ? ((typeof d.on === 'string' && s.features?.[d.on]?.at === here ? s.features[d.on] : null) || featureNamed(s, here, d.on))?.id || null : null;
                 // Patch 7 (open point of the Patch 6 review): the feature it is part of may come later in this report
                 if (d.kind === 'hazard' && d.on && !on) pendingRefs.push({ kind: 'on', id, at: here, name: String(d.on) });
+                for (const ref of [d.feature, d.name]) if (typeof ref === 'string' && ref.trim()) featureRefs.set(normText(ref), id);
                 emit(featureEvent({
                     id, at: here, name: String(d.name || d.feature).slice(0, 80), kind: d.kind, hidden: d.hidden === true,
                     status: d.status === 'destroyed' ? 'destroyed' : 'active', trigger: d.kind === 'hazard' ? d.trigger || 'touch' : d.trigger || null,
@@ -2760,7 +2902,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const e = expected[k];
         if (!e) continue;
         if (type === 'approach' && String(auth.approach?.seq) === k) standpoint = e.standpoint;
-        if (explicitTravel && type === 'go' && e.arrived === true && !reachedGoals.has(k)) {
+        if (explicitTravel && type === 'go' && e.arrived === true && !reachedGoals.has(k) && !ambiguousWays.has(k)) {
             reject({ seq: Number(k), type: 'expected' }, 'arrival_evidence', 'reported arrival has no corresponding arrive delta; movement was not booked');
             corrections.push('An arrival was reported without its arrive event. Use the confirmed location; no implicit travel was booked.');
         }
@@ -3186,7 +3328,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!s.scene.present.includes(who) && s.entities[who]?.name)
             corrections.push(`${s.entities[who].name} is absent from the confirmed scene.`);
     }
-    return { events, rejected, corrections, system, opened, state: s, arrivedHall, end: turnEnd() };
+    return { events, rejected, corrections, system, opened, state: s, arrivedHall, end: turnEnd(), ...(Object.keys(moves).length ? { moves } : {}) };
 
     // ---------------------------------------------------------------------------------------------- the turn end
     /**
@@ -3224,7 +3366,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const goalClass = (g) => ((g?.stop && here === g.stop) || legHalt(g) ? 'halt' : 'unconfirmed');
         const goalOf = (g) => (g?.to && s.places[g.to] ? g.to : (g?.name || g?.newName) ? { name: g.name || g.newName } : null);
         // (1) every arrival the reply reported that was not booked
-        for (const x of rejected) if (x.type === 'arrive') add(x.to, x.cls || endClass(x.rule, x.why), x.why, true, at);
+        // V7/T9 (E2): an arrival at the goal of a way of his that did not happen because the attempt it built on failed is
+        // barred there (the obstacle stopped him), not a place he did not choose
+        const heldBy = (to) => typeof to === 'string' && (outcome.resolutions || []).some((r) => r.type === 'go' && r.status === 'refused'
+            && /^needs step \d+$/.test(r.reason || '') && (planned || []).find((c) => c.seq === r.seq)?.to === to
+            && (planned || []).find((c) => `needs step ${c.seq}` === r.reason)?.type === 'attempt');
+        for (const x of rejected) if (x.type === 'arrive') add(x.to, x.cls || (x.rule === 'no_go' && heldBy(x.to) ? 'blocked' : endClass(x.rule, x.why)), x.why, true, at);
         // (2) a receipt: a known place he is not at; a new place only when the reply booked no arrival at all (its name
         // alone is never a reason, L10); a way's arrival without credit: its known goal he is not at, a new goal only
         // when nothing was booked (several new places for one new goal are no credit, P2, but no deviation either)
@@ -3245,7 +3392,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // (partial: he got as far as here), a goal still ahead is no deviation of the story: the card names it, nothing else
         const haltAt = (outcome.conditionals || []).find((c) => c.kind === 'spring' && c.success === false)?.at ?? null;
         const firstGo = Math.min(...steps.map((g) => g.seq).filter(Number.isInteger));
-        const goals = steps.filter((g) => !reachedGoals.has(String(g.seq)) && !g.journey && (g.to ? s.places[g.to] && s.scene.approaching !== g.to : !moved.length && g.seq === firstGo && (g.name || g.newName)))
+        // (a way his search for a trade may take, R1, is no goal he set out for: staying where he is ends it too)
+        const goals = steps.filter((g) => !reachedGoals.has(String(g.seq)) && !g.journey && !(g.search && g.search.seq === g.seq) && (g.to ? s.places[g.to] && s.scene.approaching !== g.to : !moved.length && g.seq === firstGo && (g.name || g.newName)))
             .map((g) => ({ seq: g.seq, to: goalOf(g), cls: goalClass(g) }));
         for (const r of outcome.resolutions || []) {
             if (r.type !== 'go' || !['refused', 'clarify'].includes(r.status) || !Number.isInteger(r.seq)) continue;
@@ -3257,7 +3405,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         for (const x of goals.sort((a, b) => a.seq - b.seq)) if (x.to !== startAt) add(x.to, x.cls, null, false, inside, moved.length ? { partial: here } : {});
         const dropped = {};
         for (const x of rejected) if (x.rule === 'scene_context') dropped[x.type] = (dropped[x.type] || 0) + 1;
-        return { at: here, atName: placeName(s, here), focus: s.scene.focus || null, missed, ...(Object.keys(dropped).length ? { dropped } : {}) };
+        // §4.9/§4.2 (P2): whom the reply took along to an arrival not every way of which brings them (they stayed)
+        const left = droppedWith.filter((w) => !s.scene.present.includes(w)).map((w) => s.entities[w]?.name || entityLabel(s, w));
+        if (left.length) dropped.with = left;
+        return { at: here, atName: placeName(s, here), focus: s.scene.focus || null, missed, ...(Object.keys(dropped).length ? { dropped } : {}),
+            ...(ambiguousArrivals.length ? { ambiguous: ambiguousArrivals } : {}) };
     }
 
     // ---------------------------------------------------------------------------------------------- step helpers
@@ -3459,11 +3611,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // User24: his way out into the settlement with his search there ends where tradeWalkEnd let it (a shop, a street)
         const walk = walkEnd && id === walkEnd && auth.tradeWalk ? String(auth.tradeWalk.seq) : null;
         if (walk && endpoints.has(walk) && !reachedGoals.has(walk)) return walk;
-        return [...endpoints.keys()].filter(k => !reachedGoals.has(k))
-            .sort((a, b) => Number(a) - Number(b)).find((k) => {
-                const endpoint = endpoints.get(k);
-                return endpoint && (typeof endpoint === 'string' ? endpoint === id : samePlace(s,id,endpoint,content));
-            }) ?? null;
+        // §4.2 (P2): only the way this arrival belongs to (its window), only one; an ambiguous arrival credits none
+        if (arrivalAmbiguous) return null;
+        const goal = (keys) => keys.filter(k => !reachedGoals.has(k)).sort((a, b) => Number(a) - Number(b)).filter((k) => {
+            const endpoint = endpoints.get(k);
+            return endpoint && (typeof endpoint === 'string' ? endpoint === id : samePlace(s,id,endpoint,content));
+        });
+        if (!arrivalWindow) return goal([...endpoints.keys()])[0] ?? null;
+        // the way of this arrival whose goal it is; where the report's own evidence named another way, the one way (story
+        // order from the last one on) whose goal this place is (rule 3)
+        let hits = goal([...endpoints.keys()].filter((k) => arrivalWindow.has(k)));
+        if (!hits.length) { const ways = (auth.gos || []).map((g) => String(g.seq)); hits = goal([...endpoints.keys()].filter((k) => ways.indexOf(k) >= lastWay)); }
+        return hits.length === 1 ? hits[0] : null;
     }
 
     /** Attribute each actual desk step within the visit in which the Guild booked it. */
@@ -3751,19 +3910,50 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         return wayBetween(s, s.scene.at, at.id).path?.includes(stop) ? { id: stop, cut: at.id } : at;
     }
 
-    function wayRefused(to, d, { forced = false } = {}) {
+    function wayRefused(to, d, { forced = false, cut = null } = {}) {
         const from = s.scene.at;
         if (to === from) return null;
         if (!dungeonOf(s, from) && !dungeonOf(s, to)) {
+            // Fachplan Reise/Ort/Szene §3.5/§4.6.2 (E2): a place inside a building (a den, a house) he is not in is reached
+            // through its threshold: a barred way into it, or into a part of it on the way in, bars every place behind it –
+            // also a room this reply makes there. Where the barred threshold's outside lies on his chosen way and he is not
+            // there yet, the way is cut short there (§3.5/2, V6: cut(outside) says whether it may end there)
+            const mine = new Set(lineage(s, from));
+            const chain = lineage(s, to).filter((x) => x !== to && !mine.has(x) && placeSide(s, content, x) === 'inside').reverse();
+            // the way in starts where the building opens onto open ground (the den's mouth below the road: no link, an open front)
+            const entry = chain.length ? s.places[chain[0]]?.parent : null;
+            const starts = [from, ...(entry && entry !== from && placeSide(s, content, entry) === 'outside' ? [entry] : [])];
+            for (const id of chain) {
+                // a way into it from outside it; a way from one of its own rooms is no way in (a blocked inner passage bars
+                // only the room behind it)
+                const ways = linksAt(s, id).filter((l) => goesFrom(l, otherEnd(l, id)) && !lineage(s, otherEnd(l, id)).includes(id));
+                const blocked = ways.filter((l) => blockerOf(s, l));
+                const bar = blocked.length && !starts.some((x) => openWay(x, id)) ? blockerOf(s, blocked[0]) : null;
+                if (!bar || forced) continue;
+                const why = `the way to ${placeName(s, to)} is barred by ${bar.name} (${bar.id}), which he has not got past`;
+                const outside = otherEnd(blocked[0], id);
+                reject(d, 'passage', why);
+                if (cut && outside !== from && state.places[outside] && placeSide(s, content, outside) === 'outside' && cut(outside)) return { why, cut: outside };
+                const fix = `Alaric is still in ${placeName(s, from)}: ${why}; he did not get there.`;
+                if (!corrections.includes(fix)) corrections.push(fix);
+                return why;
+            }
             // .190 (D1b): in a building no longer explored room by room, a way nobody showed is no refusal; a room a
             // known way into which is blocked is reached only by an open way from where he is (review of .190, G2: an
             // open hatch from a storeroom he cannot get into does not undo the locked door from here)
-            const ways = linksAt(s, to).filter((l) => goesFrom(l, otherEnd(l, to)));
+            // .285 (Fachplan Reise/Ort/Szene §3.5, E2): a threshold barred from outside (the slab at a den's mouth before the way in)
+            // is a way out of that outside place into its inside, no way into the outside place for one who is not inside it;
+            // from its inside (that place, a room under it, a room with an open way to it) it is his way out and bars it (B16)
+            const inside = (x) => mine.has(x) || (placeSide(s, content, from) === 'inside' && openWay(from, x));
+            const ways = linksAt(s, to).filter((l) => goesFrom(l, otherEnd(l, to))
+                && !(placeSide(s, content, to) === 'outside' && placeSide(s, content, otherEnd(l, to)) === 'inside' && !inside(otherEnd(l, to))));
             const blocked = ways.filter((l) => blockerOf(s, l));
             const bar = blocked.length && !openWay(from, to) ? blockerOf(s, blocked[0]) : null;
             if (!bar || forced) return null;
             const why = `the way to ${placeName(s, to)} is barred by ${bar.name} (${bar.id}), which he has not got past`;
             reject(d, 'passage', why);
+            const outside = otherEnd(blocked[0], to);
+            if (cut && outside !== from && state.places[outside] && placeSide(s, content, outside) === 'outside' && cut(outside)) return { why, cut: outside };
             const fix = `Alaric is still in ${placeName(s, from)}: ${why}; he did not get there.`;
             if (!corrections.includes(fix)) corrections.push(fix);
             return why;
@@ -3951,6 +4141,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     function wayFeature(ref, at) {
         const places = [].concat(at);
         if (typeof ref === 'string' && s.features?.[ref] && places.some((p) => s.features[ref].at === p || linksAt(s, p, { hidden: true }).some((l) => l.feature === ref))) return ref;
+        const own = typeof ref === 'string' ? featureRefs.get(normText(ref)) : null;
+        if (own && s.features?.[own] && places.includes(s.features[own].at)) return own;
         for (const p of places) { const f = featureNamed(s, p, ref); if (f) return f.id; }
         return null;
     }
@@ -4082,8 +4274,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // .281 (GPT-280-01, ENT-313): the step whose followers go with him (and stay when he goes alone): at a point on the
         // way of the leg, the leg itself (route); else the step that goes to this place; else, at the leg's own arrival at a
         // place its words did not name yet (a new place, a goal, a journey's end: its reported endpoint), the leg
-        const routes=route ? [route].filter(go=>go.followers) : (auth.gos || []).filter(go=>(go.to===id || go.section?.id===id) && go.followers);
+        const routes=route ? [route].filter(go=>go.followers) : arrivalAmbiguous ? [] : (auth.gos || []).filter(go=>(go.to===id || go.section?.id===id) && go.followers);
         if (!route && !routes.length && leg?.go?.followers && step?.type==='arrive' && goStepAt(id)===String(leg.seq)) routes.push(leg.go);
+        // Fachplan Reise/Ort/Szene §6.2 (E2): his trade walk's own way (exit with its search: R1, or the GO form) takes its
+        // followers to every end the walk books (a street, a business), as a way to its goal does; alone, they stay
+        if (!route && !routes.length && !arrivalAmbiguous && auth.tradeWalk && walkEnd === id && step?.type === 'arrive') {
+            const walk = (auth.gos || []).find((g) => g.seq === auth.tradeWalk.seq && g.followers);
+            if (walk) routes.push(walk);
+        }
         if (continuation?.choice?.approach && step.type==='arrive' && continuation.delta.seq===step.seq && auth.approach?.followers) routes.push(auth.approach);
         // Fachplan Reise/Ort/Szene §6.1 B (E1): the followers of his local step (an approach, a search) go with him to where
         // it ends, and stay when he goes alone, as on a way of his (local[].followers)
@@ -4239,7 +4437,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (hall) {
             arrivedHall = hall;
             latch(); // .281 D1a (GPT-D-01): an arrival at a contract's place earlier in this reply counts for the turn-in here
-            for (const k of conditionals.filter((x) => !x.done && x.condition === 'arrive_guild_hall')) {
+            // §4.2/6 (P2): an arrival no way is credited with settles no condition of a way
+            for (const k of conditionals.filter((x) => !x.done && x.condition === 'arrive_guild_hall' && !arrivalAmbiguous)) {
                 // Prototype C (4.3.0-c.5): a contract taken or a board read at its own hall waits for that hall
                 if (k.guild_candidate || (k.hall && k.hall !== hall)) continue;
                 const q = s.quests[k.quest];
@@ -4522,7 +4721,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         if (!o && cPath && rulesetOf(s) >= 2) {
             const k = conditionals.find(x => !x.done && x.kind === 'give' && x.template && x.object === d.object);
-            if (k && arrived && arrived !== transit && (!k.at || k.at === s.scene.at)
+            if (k && arrived && arrived !== transit && uncreditedAt !== s.scene.at && (!k.at || k.at === s.scene.at)
                 && to.entity && giveReceiver(k) === to.entity && s.scene.present.includes(to.entity)) {
                 grant('player.give');
                 const done = resolveCommands(s, content, [{ seq: k.seq, type: 'give', object: k.object, qty: k.qty, to: to.entity }], emit, { c: true, msg });
@@ -4562,7 +4761,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // has it change hands, into someone's hands there
         const handOver = o.holder?.entity === 'pc' && conditionals.find((k) => !k.done && k.kind === 'give' && k.object === o.id);
         if (handOver) {
-            if (!to.entity || to.entity === 'pc' || !s.scene.present.includes(to.entity) || (handOver.to && handOver.to !== to.entity) || (handOver.toName && giveReceiver(handOver) !== to.entity) || (handOver.at && handOver.at !== s.scene.at) || (rulesetOf(s) >= 2 && (!arrived || arrived === transit))) { reject(d, 'pc_inventory', 'he hands it over only to the one he went to, there'); return; }
+            if (!to.entity || to.entity === 'pc' || !s.scene.present.includes(to.entity) || (handOver.to && handOver.to !== to.entity) || (handOver.toName && giveReceiver(handOver) !== to.entity) || (handOver.at && handOver.at !== s.scene.at) || (rulesetOf(s) >= 2 && (!arrived || arrived === transit || uncreditedAt === s.scene.at))) { reject(d, 'pc_inventory', 'he hands it over only to the one he went to, there'); return; }
             handOver.done = true;
             grant('player.give');
             transferCargo(s, content, emit, o, to, handOver.qty, handOver.seq);

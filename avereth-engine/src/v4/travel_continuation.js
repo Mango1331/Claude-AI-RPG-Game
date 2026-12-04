@@ -7,7 +7,7 @@ import { lineage } from './domain.js';
 
 // One negative boundary, on the whole current input before it is clipped for the event summary. P otherwise
 // interprets free language; these direct vetoes also win over a mistaken 'local' or an earlier positive quote.
-const holdPosition = /\b(?:(?:i|we) (?:stay|remain) (?:here|put)|(?:i|we) (?:do not|don't|will not|won't) (?:go|leave|follow)|(?:only|just) (?:asking|want directions)|without leaving|ich bleibe hier|ich gehe nicht)\b|^(?:i refuse|i decline|not now)$/i;
+export const holdPosition = /\b(?:(?:i|we) (?:stay|remain) (?:here|put)|(?:i|we) (?:do not|don't|will not|won't) (?:go|leave|follow)|(?:only|just) (?:asking|want directions)|without leaving|ich bleibe hier|ich gehe nicht)\b|^(?:i refuse|i decline|not now)$/i;
 const assisted = /^(?:(?:would|could|can|will) you |please )?(?:carry|take|escort|walk|lead) me (?:please )?(?:to|into) (.+?)(?: please)?[.!?]*$/i;
 const follows = /^(?:i (?:follow|go with) (?:you|him|her|them)|i['’]m right behind you|ich (?:folge dir|schließe mich an))[.!]*$/i;
 const localFurnishing = /\b(counter|table|seat|bed|bunk|cot|bench|tresen|theke|tisch|liege|bank)\b/i;

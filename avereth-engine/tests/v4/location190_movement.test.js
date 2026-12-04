@@ -32,8 +32,8 @@ test('.190 movement: a step stores what the GO decided (mode, Dungeon, scope); a
     const t = turn(s, 'I walk the last quarter mile to the Grotto mouth', [{ seq: 1, type: 'go', to: { new: 'the Grotto mouth' }, quote: 'I walk the last quarter mile to the Grotto mouth' }]);
     const [g] = gosOf(t);
     assert.equal(g.to, GROTTO);
-    assert.deepEqual([g.mode, g.enter, g.scope, g.way_in], ['dungeon', { dungeon: GROTTO, root: GROTTO, gate: true }, GROTTO, true]);
-    const { mode, enter, scope, way_in, ...old } = g;
+    assert.deepEqual([g.mode, g.enter, g.scope, g.relation], ['dungeon', { dungeon: GROTTO, root: GROTTO, gate: true }, GROTTO, 'approach']);
+    const { mode, enter, scope, relation, ...old } = g;
     assert.deepEqual(stepOf(s, old), { ...old, mode, enter: { ...enter, gate: false }, scope }, 'an older step names no way in: the Dungeon itself');
 });
 

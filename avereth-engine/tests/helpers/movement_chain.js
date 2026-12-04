@@ -116,9 +116,10 @@ export async function playTurn(chat, player, reply, { plan = null, extract = nul
 }
 
 /** The extractor answer's claims of where he got: every arrive (place id or new name) and every receipt's place. */
-export function toldPlaces(report) {
+export function toldPlaces(report, state = null) {
     const out = [];
-    for (const d of report?.deltas || []) if (d?.type === 'arrive' && !d.forced_by && d.at) out.push(d.at);
+    // a new place the report says is a known place (realizes = its id: a Dungeon's gate, Fachplan §4.4 I3) is that place
+    for (const d of report?.deltas || []) if (d?.type === 'arrive' && !d.forced_by && d.at) out.push(typeof d.realizes === 'string' && state?.places?.[d.realizes] ? d.realizes : d.at);
     for (const e of Object.values(report?.expected || {})) if (e?.at) out.push(e.at);
     return out;
 }
@@ -200,7 +201,7 @@ export function assertAK2(o) {
 /** The told places of a report that the end state did not book. */
 export function missed(o, report) {
     const moved = (o.record?.events || []).filter((e) => e.t === 'scene.moved' && e.d?.at).map((e) => e.d.at);
-    return toldPlaces(report).filter((t) => !placeBooked(o.state, t, moved));
+    return toldPlaces(report, o.state).filter((t) => !placeBooked(o.state, t, moved));
 }
 
 /** No line the player or the next narrator reads says that the place he stands at was not reached. */
@@ -231,14 +232,16 @@ export function assertAK3(o, report = null) {
 
 /** AK4: what the reply told and the engine did not book is said to the player in the same turn: an unreached place,
  * and the things of the reply the engine dropped for the scene they were told at (scene_context) – those only behind
- * an unreached place, never silently next to a booked arrival. */
+ * an unreached place, never silently next to a booked arrival. E2: things told at another place he never set out for
+ * (no told arrival there) may fall too, when the player's panel line and turn card say so in the same turn (§4.9). */
 export function assertAK4(o, report = null) {
     assertNoSelfContradiction(o);
     const gone = report ? missed(o, report) : [];
-    const dropped = (o.record?.rejected || []).filter((x) => x.rule === 'scene_context');
-    if (dropped.length) assert.ok(gone.length, `AK4: ${dropped.length} reported changes dropped for their scene (${dropped.map((x) => x.type).join(', ')}) although no told place was missed`);
-    if (!gone.length) return;
     const lines = [o.panel, ...o.card.map((i) => i.text)].join('\n');
+    const dropped = (o.record?.rejected || []).filter((x) => x.rule === 'scene_context');
+    const said = /Part of the last reply was told at a place he did not reach/.test(o.panel) && o.card.some((i) => /^Nicht gebucht: Teile der Antwort an einem nicht erreichten Ort/.test(i.text));
+    if (dropped.length) assert.ok(gone.length || said, `AK4: ${dropped.length} reported changes dropped for their scene (${dropped.map((x) => x.type).join(', ')}) although no told place was missed`);
+    if (!gone.length) return;
     assert.ok(/NOT ARRIVED|Nicht angekommen|Reise unterbrochen|not reached/i.test(lines),
         `AK4: no player line for ${gone.map((t) => toldName(o.state, t)).join(', ')} (panel: ${o.panel.split('\n').filter((l) => /REFUSED|ARRIVED|CORRECT/i.test(l)).join(' | ') || '–'})`);
 }

@@ -72,6 +72,8 @@ test('User17: interrupted journey, the same gate, the closed threshold and actua
         }
         if (i===18) {
             assert.deepEqual(result.asked,['extract']);
+            // Fachplan Reise/Ort/Szene §3.5/I3 (E2): the gate by its names is the fallback until E4a, counted
+            assert.deepEqual(events.find(e=>e.t==='extract.applied').d.moves,{gate_alias:1});
             assert(state.scene.present.includes('npc.ossler'));
             assert(state.entities['npc.ossler']);
             const repeated=await run(JSON.parse(JSON.stringify(chat.slice(0,-1))),i,replies,35);
@@ -115,6 +117,12 @@ test('P2 and P4b: the reported access connection, not the yes/no receipt or PULS
     const unrelated=structuredClone(gateReport);
     unrelated.deltas.push({seq:9,type:'enter',who:{new:gateReport.deltas[0].at.new.name}});
     assert.deepEqual(normalize(unrelated).deltas.at(-1).who,unrelated.deltas.at(-1).who);
+    // I3 (E2): the place an arrival says it realizes is the Dungeon's gate under any name, in every reference of the report;
+    // a place declared inside the Dungeon or in a settlement is not (topology; I5)
+    const shrine={name:'Broken-towered shrine above the ford',kind:'site',parent:'realm.valedorn_crown'};
+    const realized=at=>normalize({expected:{1:{arrived:true}},deltas:[{seq:1,type:'arrive',at:{new:at},realizes:dungeon},{seq:2,type:'person.new',ref:'npc.x',name:'X',present:true,at:{new:at.name}}]}).deltas;
+    assert.deepEqual(realized(shrine).map(d=>d.at),[dungeon,dungeon]);
+    for (const parent of [dungeon,'loc.alderwatch']) assert.deepEqual(realized({...shrine,parent})[0].at,{new:{...shrine,parent}});
     state.last.outcome.auth.gos.push({...state.last.outcome.auth.go,seq:2,to:'loc.alderwatch'});
     assert.deepEqual(normalize(gateReport).deltas[0].at,gateReport.deltas[0].at);
 });
@@ -141,7 +149,8 @@ test('a local stop before crossing and a direct entry from the original roadside
         const c=choose(s,'I enter the dungeon',dungeon);
         const r=world(s,true,room);
         if(restriction) {
-            assert(c.auth.go.way_in);
+            assert.equal(c.auth.go.relation,'approach');
+            assert.equal(c.auth.go.enter.gate,true);
             assert(!Object.keys(r.state.places).some(p=>p.startsWith(dungeon+'.')));
             assert(!r.events.some(e=>['dungeon.part','coin.changed'].includes(e.t)));
         } else {
@@ -166,6 +175,9 @@ test('a local stop before crossing and a direct entry from the original roadside
         else blocked.dungeons[dungeon].capacity=0;
         const stopped=world(blocked,true,sectionId);
         assert(!stopped.state.places[sectionId]);
+        // V6 (Fachplan Reise/Ort/Szene §3.5/2, A11): he did reach the gate; going in is his next step
+        assert.equal(stopped.state.scene.at,dungeon);
+        assert(stopped.corrections.some(x=>/^Alaric is at Old Crown Catacombs: .*he did not go in\.$/.test(x)));
         assert(!stopped.events.some(e=>['dungeon.part','coin.changed'].includes(e.t)));
     }
     const entered=world(s,true,sectionId).state;

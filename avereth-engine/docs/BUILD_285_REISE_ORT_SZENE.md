@@ -182,3 +182,122 @@ Jeder Befund hat einen Fall in `tests/replay/movement_chain.test.js` (Abschnitt 
 - **Andere Fortsetzungsformen** (Zimmer, Begleitung, Tragen, Möbel) behalten ihre bisherigen Grenzen bis E4a.
 - **Wortlaut bei abgelehnter Ankunft am umgebenden Ort:** Die Zeile heißt dann „Not reached: <Stadt>“, obwohl er in einem Gebäude dieser Stadt steht. Gemeint ist, dass er nicht hinausging.
 - **E2-Vorarbeit:** Ein Teil der E2-Arbeit wurde vor dem E1-Commit lokal in einem getrennten Arbeitsbaum vorbereitet. Nichts davon ist committet oder gepusht; E2 beginnt auf diesem Commit.
+
+## E2 · Ortswechsel über den Auflöser, Tor-ID, Gebäudeseiten, Handelsweg, Händlersuche
+
+**Ergebnis.** Version, Extractor und Vokabular bleiben bei `4.3.0-c.6.6.285`, `extract-5.32`, `delta-1.22`: E2 ändert weder den Extraktionsprompt noch das Vokabular. Beabsichtigte Abweichungen: V5 (Händlersuche führt in einen offenen Betrieb), V6 (Kürzung an der Schwelle statt Ablehnung) und V8 (Narratorzeilen folgen dem, was World übernimmt), dazu die Schrittzuordnung P2 (§4.2).
+
+**Umgesetzt.**
+
+- **Händlersuche (R1, P1, N2, V5):**
+  - Eine aktive Suche nach Handel (`activity search`, FINDS) ohne eigenen Weg wird ein Schritt (`commands.js`):
+    - aus einem Gebäude: `gos`-Schritt `{to: Siedlung, relation: 'exit', search}` und `auth.tradeWalk`, wie die GO-Form;
+    - auf offenem Grund der Siedlung: lokaler Schritt `relation: 'search'` mit den Gewerben.
+  - Kein Schritt entsteht bei Rahmen `stay`, bei einem Objektrahmen mit `with` oder `after`, bei einem Haltewort (`holdPosition`) oder bei einer Frage (bestehende Agency-Sperre).
+  - Die Zeilen GOES und FINDS (`tradeWay`, `FINDS_STEP`) versprechen, was World übernimmt: draußen in der Siedlung oder in einem offenen Betrieb (jeder Betrieb, N2), kein Privathaus. Fragt er nur, bleibt er.
+  - Ein Ort ist ein Betrieb (P1, `businessAt`), wenn die Antwort es selbst zeigt:
+    - durch das Gewerbe eines bekannten Bewohners (`placeTrade`) oder ein Gewerbe- bzw. Ladenwort des Namens;
+    - durch eine dort eingeführte Person mit Gewerberolle (nur die Rolle, nie das Aussehen);
+    - durch eine bekannte Person, die die Antwort dorthin bringt (`enter`, `met` am Ende seines Schritts), nach ihrer Arbeit (`workOf`);
+    - durch ein Angebot dort.
+  - Ein Betriebsende verlangt außerdem, dass der Betrieb jetzt offen ist (`tradeOpenNow`) und dass die Antwort ihn drinnen zeigt (`metInside`).
+  - Jede Ankunft des Handelswegs ist eines seiner Enden (§4.3 d), auch die zweite vom Betrieb oder von der Straße aus. Ein Ende, das keines ist, wird abgelehnt; er bleibt, wo er ist (§3.5/1).
+  - Standardbegleiter des Handelswegs gehen zu jedem gebuchten Ende mit (Straße, Betrieb); bei „allein“ bleiben sie (§6.2).
+  - Eine lokale Suche auf offenem Grund endet in einem offenen Betrieb oder einem offenen Ort draußen (nach `arrive.open`). Ein geschlossener Betrieb ist versperrt (`blocked`), ein Privathaus nicht sein gewähltes Ziel.
+- **Tor-ID (I3):** `reportPlaceIdentity` bindet einen gemeldeten Schrein oder eine Kapelle an das Tor, wenn X `realizes` = Dungeon oder `at` = Dungeon meldet. Die alte Aliasauflösung (`gateAlias`) bleibt bis E4a Rückfall und wird gezählt (`extract.applied.d.moves.gate_alias`).
+- **Beziehung der Wege (§3.9):**
+  - Dungeon-Schritte tragen `relation` (`approach`, `enter`, `reach`) statt `way_in`/`gateFirst`; `gateFirst` bleibt Alias.
+  - Der HUD setzt die Beziehung selbst (`continue`, `approach`, `enter`, `reach`), die Lagerannäherung `reach`.
+- **Schrittzuordnung P2 (§4.2):**
+  - `stepEvidence` sucht den Beleg in dieser Reihenfolge: `arrive.step`, Quittung mit `at`, eigenes Ziel, Fenster der Erzählfolge.
+  - Nehmen mehrere Wege die Ankunft und keiner ist belegt, wird sie gebucht, aber ohne Schrittgutschrift: kein Konditional, keine Quittung. Mit kommen nur Begleiter, die jeder dieser Wege mitbringt.
+  - Wer nicht mitkam, steht in `end.dropped.with` und wird in Panel, Karte, Brücke und Historie genannt („Nicht mitgekommen“).
+- **Gebäudeschwelle und Hindernis (§3.5, V6):**
+  - `wayRefused` prüft bei einem Ort in einem Gebäude die Schwelle. Ein versperrter Weg in einen Teil auf dem Weg hinein sperrt, ein blockierter Innengang nur den Raum dahinter.
+  - Das aktive Hindernis sperrt auch den Weg hinaus, wenn er drinnen ist (B16). Für ein Annähern von außen gilt es nicht.
+  - Kürzung (V6): Erzählt die Antwort, dass er an die Schwelle kam, steht er am bestehenden Außenknoten statt am Ausgangsort. Das gilt für:
+    - die versperrte Schwelle;
+    - die Tür, zu der seine Annäherung ging;
+    - das Tor eines Lebenden Dungeons, das ihn abweist (A11);
+    - den Handelsweg zurück auf die Straße.
+  - Hinter jeder Kürzung fällt, was die Antwort ohne eigene Szene drinnen erzählte (§3.5/4 → §5.3, `cutAt`); der Zugabschluss zählt es.
+- **Weitere Änderungen:** `arrive.open` gilt für jede neue Stätte, nicht nur in Siedlungen. `otherShop` liegt jetzt in `allowedArrival` (Option `shop`).
+- **Narratorzeile (V8):** Bei einer lokalen Suche mit SEARCHES- oder FINDS-Zeile sagt TRAVEL THIS TURN: „may end where its SEARCHES or FINDS line under PLAYER ACTIONS says“.
+
+**Unabhängige Prüfung.** Drei Prüfer haben den E2-Diff gegen den Fachplan gelesen: Planlogik, Regressionen und Spielkontinuität. Jeder Befund wurde gegengeprüft, am vollen Datenpfad nachgestellt und nach der Korrektur erneut gefahren. Ergebnis: 22 Befunde, davon 15 bestätigt (12 Korrekturen); 7 widerlegt, weil sie Fachplanregeln (R1, §6.1 A, P2) oder bestehendes Verhalten betrafen. Behoben in E2:
+
+| Befund | Korrektur |
+|---|---|
+| Nach Schwellen-, Tür- und Handelsweg-Kürzung blieben Personen und Kreaturen von drinnen beim PC (AK1, AK4) | `cutAt` für jede Kürzung; Szenenregel §5.3 greift, `end.dropped` zählt |
+| Aktives Hindernis sperrte den Weg hinaus nicht mehr | Ausnahme nur für den, der nicht drinnen ist |
+| Blockierter Innengang sperrte jeden Raum des Gebäudes | nur Wege von außerhalb des Raums; der Weg hinein beginnt an der offenen Front |
+| P1 las Aussehen (Umhang, Stiefel) als Gewerbe | nur die Rolle |
+| bekannter Händler (`enter`) zählte nicht als Beleg | `enter` und `met` nach `workOf` |
+| zweite Ankunft nach Betriebsende buchte ein Privathaus | jede Ankunft des Handelswegs ist sein Ende |
+| Standardbegleiter blieben beim Handelsweg zurück | Weg des Handelswegs als Route in `bookArrival` |
+| neue Erzählprüfung lehnte richtig erzählte Suchfunde ab (Wortlaut) | entfernt; kein Wortlautgrund (L10) |
+| neuer offener Platz wurde nach seinem Namen als Haus abgelehnt | `arrive.open` in der Seitenprüfung lokaler Schritte |
+| geschlossener Laden auf dem lokalen Pfad hieß „nicht gewählt“ | Klasse `blocked` wie auf dem Handelsweg |
+| zurückgebliebener Begleiter fehlte in Brücke und Historie neben anderen Abweichungen; Karte ohne „Nicht gebucht“ daneben | Satz in jedem Zweig; Kartenzeile wie die Panelzeile |
+| Korrektur nannte das Haus mit Roh-ID und stand doppelt neben der Brücke; TRAVEL-Zeile verwies auf eine Zeile „above“ | Name vor dem Abbau; `located` erkennt „Alaric is out in“; Verweis auf PLAYER ACTIONS |
+
+Jeder Befund hat einen Fall in `tests/replay/movement_chain.test.js` (Abschnitt „E2 review“).
+
+**Abweichungen vom Fachplan (begründet).**
+
+1. **Außenort-Erzählprüfung (§3.2-Text):** Nicht umgesetzt. Ein Prüfer hat gezeigt, dass `narratedEvent` richtig erzählte Funde wegen Wörtern wie „nearly“ oder „could“ im Satz ablehnt; die Ablehnung hinge also am Wortlaut (L10). Ein Fund ohne Erzählung bleibt durch R4 und die Gebietsregel begrenzt.
+2. **AK4 im Gerüst präzisiert:** Was die Antwort an einem Ort erzählt, zu dem er nie aufbrach, fällt (§5.3). Es zählt als gemeldet, wenn Panel und Zugkarte im selben Zug sagen, dass Teile der Antwort an einem nicht erreichten Ort spielten. Das Gerüst verlangte vorher immer einen erzählten verfehlten Ort. AK4 selbst bleibt unverändert: Spielerzeile im selben Zug.
+3. **Beziehung (`relation`) nur bei ausdrücklicher Setzung:** HUD, Dungeon-Schritte, Lager und Handelsweg setzen sie. Freitext ohne Planner-Feld bleibt beim heutigen Verhalten, bis E3 den Planner-Vertrag bringt.
+
+**Bewusst angepasste Bestandstests.**
+
+| Test | Anpassung | Grund |
+|---|---|---|
+| `r283_user24` R3 | Suche allein und Schmied-Suche führen in den Laden; „ich bleibe“ mit Rahmen `stay` bleibt | V5, N2 |
+| `location264` | Relation statt `way_in`; ein volles Tor bucht ihn am Tor (V6); I3-Bindung über `realizes`; Zähler `gate_alias` für M18 | I3, V6 |
+| `location190_movement` | Torweg über `relation === 'approach'` | §3.9 |
+| `ui1_scenarios`, `ui1_travel` | HUD-Befehle tragen `relation`; Projektion `relation ?? 'reach'` | B10 |
+| Helfer `toldPlaces` | ein über `realizes` gebundener Ort gilt als erzählt; AK4 siehe Abweichung 2 | I3 |
+
+**Replay-Abnahme** (Referenz `920d1d7b`, .282; unverändert, keine Neubasierung):
+- **Modern:** 298 Fälle, 0 offen; 198 per Promptregel, 44 mit exaktem Eintrag und Begründung, darunter die zwei Fälle mit bekanntem Fehler (`vale-242#24`, `#34`) einzeln. Neu oder erweitert in E2 sind 15 Einträge, jeder am Fall belegt:
+  - acht Dungeon-Schritte nennen ihre Beziehung (`enter` bzw. `reach`) in `auth.go`/`gos`; sie wird aus denselben Worten entschieden wie bisher;
+  - vier HUD-`#go`-Befehle setzen ihre Beziehung `reach` selbst;
+  - drei lokale Suchen mit SEARCHES-Zeile bekommen die neue TRAVEL-Zeile (V8). Ausgabe, Welt und Planner-Prompt bleiben gleich E1; nur der Narrator-Prompt ändert sich.
+  - Die drei Suchfälle wurden nach der Prüfkorrektur („above“ → „under PLAYER ACTIONS“) einzeln neu abgenommen.
+- **Batch:** 2235 Fälle, 75 abweichend, alle abgenommen: 50 mit exakter Ausgabe, 25 über Protokollregeln. Gegenüber E1 sind drei Fälle neu abweichend:
+  - `b18-rogue#325`: Die Suche nach einem Beutehändler aus der Gildenhalle bei Nacht wird Ausgang mit Suche (R1, V5/V8); die Welt nach dem Record bleibt gleich.
+  - `b17-rogue#175`, `#177`: Der Schritt in den Glimmerdeep Grotto nennt seine Beziehung; Zeilen, Ereignisse, PULSE und Welt bleiben gleich.
+  - Die Prüfkorrekturen ändern keinen Batch-Fall.
+
+**Läufe.**
+- `node tools/test_profile.mjs release`: Core, UI, Replay und Host in einem Lauf: 4091 Tests, 4088 bestanden, 0 fehlgeschlagen, 3 `todo`; Batch 0 nicht abgenommen. Modern hatte zunächst 3 offene Fälle: die drei Suchfälle nach der Prüfkorrektur der TRAVEL-Zeile. Nach ihrer Einzelabnahme lief `node tools/test_profile.mjs replay` erneut: 134 Tests, 131 bestanden, 0 fehlgeschlagen, 3 `todo`; Batch 0 nicht abgenommen; Modern 0 offen; Exit 0.
+- Darin `tests/replay/movement_chain.test.js`: 69 Tests, 66 bestanden, 0 fehlgeschlagen, 3 `todo` (E3-Verträge: A1b, T5-Vertrag, A16-Vertrag).
+- Kein Aufruf eines Modells oder Providers; kein SillyTavern-Lauf. Den gezielten isolierten HUD-Smoke nennt der Fachplan für E2; nach dem Ablauf dieses Auftrags gehören Release- und ST-Smokes nach E4b. Der HUD-Pfad ist durch die UI-1-Tests abgedeckt.
+
+**Zielwerte (10.1–10.4).** In allen E2-Fällen erreicht:
+- A4: alle Varianten einschließlich N2, 0 Zusatzzüge.
+- T10 (a)–(d).
+- A9: Dungeonwurzel, kein Kapellenort; M18 über den gezählten Aliasrückfall.
+- A10: bestehender Test `r283_user23`.
+- A11, A12, A15, T4, T8, T9/A1c, T11.
+
+Zeiten unverändert gegen E1:
+- Siedlungs-GO 15 Minuten;
+- Handelsweg (GO + Suche) 10 + 15 Minuten.
+
+Die neue Händlersuche aus dem Bad bucht ebenfalls 10 + 15, Such- und Wegzeit je einmal (T10). Keine Würfe in den Handelswegformen, wie zuvor. Abweichende Endorte gibt es nur in den Fällen der Abweichungsliste und der Einschränkungen.
+
+**AK1–AK5.** Für alle E2-Fälle erfüllt (`hard()` je Fall, dazu „E2 review“):
+- **AK1:** nichts eines nicht erreichten Ortes beim PC, auch hinter jeder Kürzung; Begleiter dort, wo die Buchung sie hat.
+- **AK2:** der nächste Zug baut auf dem gebuchten Ort auf.
+- **AK3:** WHERE mit Brücke und Historienzeile, einschließlich zurückgebliebener Begleiter.
+- **AK4:** Spielerzeile im selben Zug, mit Grund (versperrt, nicht gewählt, Weg führt nicht dorthin).
+- **AK5:** Schwelle und Hindernis in beide Richtungen, Tor eines Lebenden Dungeons, Privathaus nie Handelsziel, Frage und „ich bleibe“ ohne Schritt; Kampf, PULSE, Dungeon, Inventar, NPC, Quests, Save und Revisionen unverändert grün.
+
+**Verbleibende Einschränkungen.**
+- **Handelssuche plus Übergabe in einer Nachricht:** Aus einem Gebäude ist die Suche ein `gos`-Schritt. Eine Übergabe oder Benutzung in derselben Nachricht wartet deshalb auf die Ankunft, wie heute bei der GO-Form (§3.2 R1, §6.1 A). Die Zugkarte sagt es im selben Zug.
+- **Suche, die der Spieler auf das Gebäude beschränkt** (`b18-rogue#325`): Ohne Haltewort und ohne `stay`-Rahmen wird sie ein Ausgang. Die Zeile „If he only asks about them, he stays“ begrenzt das; ein Swipe bleibt möglich (N2).
+- **Annäherungsform des Handelswegs und Lager** bleiben bis E3 wie bisher; A10 ist nur abgesichert.
+- **Torweg-Alias** `gateFirst` und die Aliasauflösung bleiben bis E4a.
+- **Begründungswort „the way in is barred“** auch für einen versperrten Weg hinaus (Klasse `blocked`).

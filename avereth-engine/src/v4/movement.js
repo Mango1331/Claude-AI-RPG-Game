@@ -8,13 +8,13 @@
 // step would allow: its target, a stop on its known way, a place on the way there (the road, the town before its hall),
 // and – for a step to a place not known yet – the one new place that becomes it, inside the step's scope. A scope is
 // never a destination: another place of the same town or realm is not reached because it lies there.
-import { lineage, sameSettlement, settlementOf, realmOf, approachingHere } from './domain.js';
+import { lineage, sameSettlement, settlementOf, realmOf, approachingHere, placeName } from './domain.js';
 import { dungeonOf, trueDungeonOf, isRoom } from './dungeon.js';
 import { aheadEvents, gateCheck, entryGroup } from './living.js';
 import { following } from '../party.js';
 import { sectionsOf, sectionId } from './sections.js';
 import { placeIdentity, samePlace } from './place_refs.js';
-import { townExposure } from './settlement.js';
+import { townExposure, placeTrade } from './settlement.js';
 import { normText } from '../util.js';
 
 /**
@@ -52,7 +52,7 @@ export function stepFields(s, go) {
     // gate: the step's words name a true Dungeon's way in (the Grotto mouth, its entrance) from outside: it ends at the
     // gate, arriving there is not yet being inside (GPT counter-review §A-2); a step to the Dungeon by its name goes in
     // through the gate check (world.js wayRefused)
-    const enter = dun ? { dungeon: dun, root: root || null, gate: !!go.way_in && !!root && dest === root && trueDungeonOf(s, here) !== root } : null;
+    const enter = dun ? { dungeon: dun, root: root || null, gate: go.relation === 'approach' && !!root && dest === root && trueDungeonOf(s, here) !== root } : null;
     const scope = go.within ? go.within : root && root !== trueDungeonOf(s, here) ? root : null;
     return { mode, enter, scope, ...(dest && !go.to ? { meant: dest } : {}) };
 }
@@ -120,6 +120,46 @@ export function reportedEndpoints(answer, state, content, rejected = []) {
     return ends;
 }
 
+/**
+ * Fachplan Reise/Ort/Szene §4.2 (E2, R2/P2): the way (GO step) each arrival of the reply belongs to, from positive evidence
+ * only, in this order: the step the report names (arrive.step), the one step whose receipt names this place
+ * (expected[k].at), the one step whose goal this place is (its reported endpoint). An arrival without such evidence keeps
+ * the steps story order leaves it: never an earlier step than an evidenced arrival before it, never a later one than an
+ * evidenced arrival after it. No tie-break: what stays open is decided in World by the ends of these steps.
+ * @returns {Map<object, {steps: string[], positive: boolean}>} per arrive delta (not forced)
+ */
+export function stepEvidence(state, content, answer, steps, endpoints) {
+    const seqs = (steps || []).map((g) => String(g.seq));
+    const arrivals = (answer?.deltas || []).filter((d) => d?.type === 'arrive' && !String(d.forced_by || '').trim())
+        .sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
+    const out = new Map();
+    for (const d of arrivals) {
+        let k = Number.isInteger(d.step) && seqs.includes(String(d.step)) ? String(d.step) : null;
+        if (k == null) {
+            const told = seqs.filter((x) => answer.expected?.[x]?.at != null && samePlace(state, answer.expected[x].at, d.at, content));
+            if (told.length === 1) k = told[0];
+        }
+        if (k == null) {
+            // the step's own goal: its known place, section or meant place (a receipt's place is rule 2's, not a goal)
+            const goal = (steps || []).filter((g) => {
+                const first = journeySection(state, g);
+                const own = g.section?.id || (first && sectionReport(state, g.enter.root, first, d.at) ? first : null) || g.to || g.meant;
+                return own && samePlace(state, d.at, own, content);
+            }).map((g) => String(g.seq));
+            if (goal.length === 1) k = goal[0];
+        }
+        out.set(d, { steps: k == null ? seqs : [k], positive: k != null });
+    }
+    const at = (d) => (out.get(d).positive ? seqs.indexOf(out.get(d).steps[0]) : null);
+    arrivals.forEach((d, i) => {
+        if (out.get(d).positive) return;
+        const lo = Math.max(-1, ...arrivals.slice(0, i).map(at).filter((x) => x != null));
+        const hi = Math.min(seqs.length, ...arrivals.slice(i + 1).map(at).filter((x) => x != null));
+        out.set(d, { steps: seqs.filter((_, j) => j >= Math.max(lo, 0) && j <= Math.min(hi, seqs.length - 1)), positive: false });
+    });
+    return out;
+}
+
 // Only place-typed fields participate. NPCs, item references, evidence and other
 // uses of {new: "..."} belong to different namespaces.
 function mapReportPlaces(answer, vocab, transform) {
@@ -137,7 +177,7 @@ function mapReportPlaces(answer, vocab, transform) {
     return copy;
 }
 
-function reportPlaceIdentity(answer, state, content) {
+function reportPlaceIdentity(answer, state, content, diag = null) {
     if (!content?.deltaVocab || !Array.isArray(answer?.deltas)) return answer;
     const byName = new Map();
     // A short reference can repeat a declaration but cannot supply its missing kind or parent.
@@ -158,6 +198,21 @@ function reportPlaceIdentity(answer, state, content) {
     const declared = ref => typeof ref?.new === 'string' ? byName.get(ref.new) || ref : ref;
     const stops = answer.deltas.filter(d => d?.type === 'arrive' && !d.forced_by).map(d=>declared(d.at));
     const aliases = new Map();
+    // .285 (Fachplan Reise/Ort/Szene §4.4 I3, E2): a Dungeon's access is the Dungeon's own id. The new place an arrival says it
+    // realizes (realizes = a true Dungeon's id) is that Dungeon's gate under whatever name the reply gives it, in every
+    // reference of the reply; a place the reply declares inside a Dungeon is no access (its parts are the topology's)
+    const access = new Map();
+    for (const d of answer.deltas) {
+        const root = d?.type === 'arrive' && !d.forced_by && typeof d.realizes === 'string' ? d.realizes : null;
+        const full = root ? declared(d.at) : null;
+        const n = full?.new;
+        if (!n?.name || !state.places?.[root]?.dungeon?.real || trueDungeonOf(state, root) !== root) continue;
+        // the place he got to out on the land where the gate lies (a parent the reply leaves out or makes now, the gate's realm):
+        // one declared inside the Dungeon is a part of it (the topology's), one in a settlement or elsewhere is another place (I5)
+        if (typeof n.parent === 'string' && (n.parent === root || !lineage(state, root).includes(n.parent))) continue;
+        access.set(d, root);
+        if (key(byName.get(n.name)) === key(full)) aliases.set(n.name, root);
+    }
     const goals = stepsOf(state, state.last?.outcome?.auth?.gos);
     const root = goals.length === 1 && goals[0].enter?.root;
     const gate = state.dungeons?.[root]?.gate;
@@ -165,7 +220,8 @@ function reportPlaceIdentity(answer, state, content) {
     // An outside landing can have its own description. Bind it only when the
     // report connects this very access to a room of the chosen dungeon AND
     // identifies the established gate. A different stop in the same realm is free.
-    if (gate && goals[0].to === root && state.scene.at !== root) {
+    // the fallback until E4a (counted in moves.gate_alias): the established gate by its names where the reply bound none by its id
+    if (gate && goals[0].to === root && state.scene.at !== root && !access.size) {
         const candidates = stops.filter(ref => {
             const n = ref?.new;
             return n?.kind === 'site' && key(byName.get(n.name)) === key(ref) &&
@@ -180,6 +236,7 @@ function reportPlaceIdentity(answer, state, content) {
             if (linked.length === 1 && candidates.length === 1) {
                 aliases.set(ref.new.name, root);
                 aliases.set(nameOf(linked[0]), root);
+                if (diag) diag.gate_alias = (diag.gate_alias || 0) + 1;
             }
         }
     }
@@ -194,7 +251,10 @@ function reportPlaceIdentity(answer, state, content) {
         if (typeof n.parent === 'object' && n.parent) return {new:{...n,parent:resolve(n.parent,depth+1)}};
         return full;
     }
-    return mapReportPlaces(answer,content.deltaVocab,ref=>resolve(ref));
+    const out = mapReportPlaces(answer,content.deltaVocab,ref=>resolve(ref));
+    // the arrival that says it is the access is at the gate, also where the reply declares its name twice
+    if (access.size) out.deltas = out.deltas.map((x, i) => (access.has(answer.deltas[i]) ? { ...x, at: access.get(answer.deltas[i]) } : x));
+    return out;
 }
 
 /** A journey to the dungeon may physically end in its first section. A trip only
@@ -228,8 +288,8 @@ export function reportsEndpoint(state, go, endpoint, ref, content) {
 }
 
 /** Normalize the place declarations and the scoped arrival in both X and World. */
-export function newPlaceScope(answer, s, rejected = [], content = null) {
-    answer = reportPlaceIdentity(answer, s, content);
+export function newPlaceScope(answer, s, rejected = [], content = null, diag = null) {
+    answer = reportPlaceIdentity(answer, s, content, diag);
     const steps = stepsOf(s, s.last?.outcome?.auth?.gos).filter((g) => g.scope && (g.mode !== 'within' || (s.places[g.scope]?.population && lineage(s, s.scene.at).includes(g.scope))));
     if (!steps.length) return answer;
     const ends = reportedEndpoints(answer,s,null,rejected);
@@ -281,7 +341,23 @@ const norm = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
  * {why}. `fresh`: the place is new in this reply; `reached(seq)`: the reply's report says this step reached its target
  * (expected.<seq>.arrived). Dungeon ways (links, seals, gate fee, level) stay the topology's (world.js wayRefused).
  */
-export function allowedArrival(s, steps, to, { fresh = false, forced = false, reached = () => false } = {}) {
+export function allowedArrival(s, steps, to, { fresh = false, forced = false, reached = () => false, shop = null } = {}) {
+    const no = stepsAllow(s, steps, to, { fresh, forced, reached });
+    if (no || forced || !shop) return no;
+    // User24 (Fachplan §1, §6.2 E2: the otherShop rule, unchanged, as an end of a way): on his way to a place of the
+    // settlement he set out in, another shop of it he goes into is no stop short of it (.181 P2-2 stays for a lane, a
+    // square, the settlement): the narrower choice holds. `shop`: {start, open (arrive.open), content}
+    const other = otherShop(s, steps, to, { fresh, ...shop });
+    return other ? { why: other } : null;
+}
+function otherShop(s, steps, to, { fresh = false, start, open = null, content }) {
+    const p = s.places[to], town = settlementOf(s, start);
+    if (!p || !town || settlementOf(s, to) !== town || (p.kind === 'site' && (p.open === true || (fresh && open === true))) || !placeTrade(s, content, to)) return null;
+    if (steps.some((g) => g.to && (g.to === to || lineage(s, to).includes(g.to)))) return null;
+    const g = steps.find((x) => x.to && s.places[x.to] && s.places[x.to].kind !== 'settlement' && settlementOf(s, x.to) === town && !lineage(s, x.to).includes(to));
+    return g ? `${placeName(s, to)} is another shop than ${placeName(s, g.to)}, where he set out for` : null;
+}
+function stepsAllow(s, steps, to, { fresh = false, forced = false, reached = () => false } = {}) {
     if (forced || !steps.length || !s.places[to]) return null;
     const here = s.scene.at;
     const up = (id) => lineage(s, id);
@@ -451,7 +527,7 @@ export function boundMark(s, content, step, named = null) {
  * 'area' (beyond the area of the step), 'identity' (a place not bound to anything he chose).
  * `realizes`: the anchor the reply says this new place is (X arrive.realizes), `named`: its name in the report.
  */
-export function localEnd(s, content, step, to, { fresh = false, realizes = null, named = null } = {}) {
+export function localEnd(s, content, step, to, { fresh = false, realizes = null, named = null, open = false } = {}) {
     const p = s.places?.[to];
     if (!p) return { why: 'the place is unclear', cls: 'identity' };
     const here = step.at || s.scene.at;
@@ -459,7 +535,8 @@ export function localEnd(s, content, step, to, { fresh = false, realizes = null,
     // the place around him is no standpoint of it: within the area it is one of its places (below), beyond it another area
     const scope = scopeOf(s, content, here);
     if (!inScope(s, scope, to, { fresh })) return { why: `${p.name} lies beyond ${scope.kind === 'land' ? 'the place he is at' : s.places[scope.id]?.name || 'this area'}, which ${step.relation === 'search' ? 'his search' : 'his way'} does not leave`, cls: 'area' };
-    const side = placeSide(s, content, to);
+    // a site this arrival makes is on the side the reply's open mark gives it (§3.6, arrive.open; the caller says so)
+    const side = open && fresh && p.kind === 'site' ? 'outside' : placeSide(s, content, to);
     const mark = boundMark(s, content, step, named);
     const realizedHere = mark ? realizedBy(s, mark) : null;
     if (step.relation === 'approach') {

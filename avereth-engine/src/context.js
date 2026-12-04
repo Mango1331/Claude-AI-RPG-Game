@@ -1333,7 +1333,7 @@ export function buildContext(state, content, opts = {}) {
     // the location sentences of the corrections it replaces are not repeated at their end
     const where = v4 && state.scene?.at && state.mode !== 'creation' ? whereLines(state, input, opts, content, people?.notHere) : null;
     if (where) add('where', where, 0, true);
-    const located = /^(?:Alaric is still (?:in|at)\b|Alaric is at\b|Alaric remains at\b|Alaric did not voluntarily travel\b)/;
+    const located = /^(?:Alaric is still (?:in|at)\b|Alaric is at\b|Alaric is out in\b|Alaric remains at\b|Alaric did not voluntarily travel\b)/;
     const fixes = (opts.corrections || []).filter((c) => !where || !located.test(String(c)));
     // .282 K11 (E8-01): every current correction is mandatory (until .282 the first four, each cut at 400 characters);
     // a bound of eight lines of 600 characters, what lies beyond it named in the block and the diagnosis
@@ -1691,7 +1691,14 @@ function whereLines(state, input, opts, content, notHere = null) {
     };
     const frame = opts.outcome?.auth?.continuation;
     const ordinary = ordinaryChoice(state,input,frame);
+    // Fachplan Reise/Ort/Szene §6.1 B, §3.7: his local search (outcome.auth.local) may end where its own line says (SEARCHES,
+    // FINDS); the WHERE head does not keep him in place against it
+    // (a search that may lead somewhere: its SEARCHES line, or his search for a trade; inside a Dungeon or a building it keeps
+    // him where he is)
+    const searchLine = (opts.outcome?.extra || []).some((l) => /^SEARCHES — /.test(String(l)));
+    const search = (opts.outcome?.auth?.local || []).find((x) => x.relation === 'search' && (searchLine || x.search?.trades));
     const unbooked = opts.outcome?.auth?.approach ? `approach ${opts.outcome.auth.approach.focus} from ${here}; a viewpoint stays local, an actual arrival at the chosen nearby site changes the scene`
+        : search ? `his search from ${here} (step ${search.seq}) may end where its SEARCHES or FINDS line under PLAYER ACTIONS says; otherwise he keeps his established place`
         : ordinary?.assisted ? `he asks to be carried: ${ordinary.choice}. If an available helper agrees and can reach the destination, carry it out as voluntary assistance`
         : frame === 'stay' ? `he stays at ${here} as requested`
         : frame && frame !== 'local' ? `chosen continuation: ${frame.choice}; ${frame.with ? 'only if '+entityLabel(state,frame.with)+' agrees; ' : ''}${frame.after ? 'only once '+frame.after+' is fulfilled; ' : ''}no trip is booked yet`

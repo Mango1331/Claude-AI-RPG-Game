@@ -718,7 +718,8 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
     const parsed = readDeltaEnvelope(answer, expectedKeys);
     const { error, raw } = parsed;
     const resolved=flatNewPlaceRefs(resolveRepeatedScene(softPlaceRefs(parsed.value,vocab),ids,expectedKeys),state);
-    const value = state ? newPlaceScope(normalizeSoftFields(resolved, vocab), state, [], content) : normalizeSoftFields(resolved, vocab);
+    const moves = {};
+    const value = state ? newPlaceScope(normalizeSoftFields(resolved, vocab), state, [], content, moves) : normalizeSoftFields(resolved, vocab);
     const want = Object.keys(expectedKeys || {});
     if (!value) return { value: null, valid: false, complete: false, errors: [error || 'no JSON object'], missing: want, raw: false };
     readAsMeant(value, state);
@@ -889,5 +890,5 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
         }
     }
     return {value, discardedRoot:parsed.discardedRoot, rejected:[...invalid.values()], issues:semanticIssues, valid:!errors.length, complete:!missing.length,
-        errors:[...diagnostics.slice(0,8), ...missing.map(k => `expected key "${k}" not answered or invalid`)], missing, raw};
+        errors:[...diagnostics.slice(0,8), ...missing.map(k => `expected key "${k}" not answered or invalid`)], missing, raw, ...(Object.keys(moves).length ? { moves } : {})};
 }

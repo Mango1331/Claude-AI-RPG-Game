@@ -345,7 +345,7 @@ test('UI-1 cases 9, 10, 21 (D4, UI-R2): #go reaches every open choice by its id:
     const gate = travelById(town, content, CATA);
     assert.equal(gate?.gate, true, 'from outside: its gate first');
     assert.equal(gate.label, 'Zum Tor: Old Crown Catacombs');
-    assert.equal(travelCommands(gate)[0].gateFirst, true);
+    assert.equal(travelCommands(gate)[0].relation, 'approach');
     assert.equal(travelById(town, content, S2), null, 'a room of the Dungeon is no destination from outside');
     const inside = foldChat(chat).state;
     assert.equal(travelById(inside, content, HALL)?.group, 'out', 'inside: the combined way out by its id');

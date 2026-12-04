@@ -32,6 +32,10 @@ export const endGrund = (cls) => GRUND[cls] || GRUND.unconfirmed;
  * him on his way (`partial`) is no disagreement: the turn card names it, the narrator is not told to correct anything.
  */
 export const endDeviations = (end) => (end?.missed || []).filter((m) => m.told !== false || !m.partial);
+/** §4.2/6 (P2, E2): the companions the reply took along to an arrival not every way of which brings them (they stayed). */
+const stayed = (end) => (Array.isArray(end?.dropped?.with) ? end.dropped.with : []);
+const scenes = (end) => Object.keys(end?.dropped || {}).some((k) => k !== 'with');
+const stayedText = (end) => (stayed(end).length ? ` ${stayed(end).join(' and ')} did not come along: not every way of his that may have taken him there takes ${stayed(end).length > 1 ? 'them' : 'that one'} along.` : '');
 /** Whether a turn end has something to reconcile (a place not reached, or what fell with one). */
 export const endOpen = (end) => !!end && (endDeviations(end).length > 0 || !!end.dropped);
 
@@ -43,9 +47,10 @@ export function endPanelLine(end, state) {
     if (!endOpen(end)) return null;
     const missed = endDeviations(end);
     const told = missed.filter((m) => m.told !== false);
-    const fell = told.length || end.dropped ? ' What the last reply told there did not happen.' : '';
+    if (!missed.length && !scenes(end)) return `NOT WITH HIM — Alaric is at ${here(state, end)}.${stayedText(end)}`;
+    const fell = told.length || scenes(end) ? ' What the last reply told there did not happen.' : '';
     const parts = missed.length ? ` Not reached: ${list(missed, (m) => `${m.name} (${endReason(m.cls)})`)}.` : ' Part of the last reply was told at a place he did not reach.';
-    return `NOT ARRIVED — Alaric is at ${here(state, end)}.${parts}${fell}`;
+    return `NOT ARRIVED — Alaric is at ${here(state, end)}.${parts}${fell}${stayedText(end)}`;
 }
 
 /** The turn card's items (German, the 'where' group), each {tone, text}. */
@@ -58,17 +63,25 @@ export function endCardItems(end, state) {
         : m.told === false
             ? { tone: 'warn', text: `Reise unterbrochen: ${m.name} nicht erreicht (jetzt in ${at})` }
             : { tone: 'warn', text: `Nicht angekommen: ${m.name} (${endGrund(m.cls)}) · jetzt in ${at}` }));
-    if (!items.length) items.push({ tone: 'warn', text: `Nicht gebucht: Teile der Antwort an einem nicht erreichten Ort · jetzt in ${at}` });
+    for (const name of stayed(end)) items.push({ tone: 'warn', text: `Nicht mitgekommen: ${name} · jetzt in ${at}` });
+    // what fell with a place he did not reach is said beside a journey still underway or a companion who stayed, as the
+    // panel line says it (endPanelLine: no deviation, something fell)
+    if (!items.length || (scenes(end) && !endDeviations(end).length)) items.push({ tone: 'warn', text: `Nicht gebucht: Teile der Antwort an einem nicht erreichten Ort · jetzt in ${at}` });
     return items;
 }
+
+// a companion the reply took along who did not come (§4.2/6): named beside every other deviation too (§4.9, one source)
+const stayedBridge = (end) => (stayed(end).length ? ` ${stayed(end).join(' and ')} did not come along with him and ${stayed(end).length > 1 ? 'are' : 'is'} not here.` : '');
+const stayedMark = (end) => (stayed(end).length ? ` ${stayed(end).join(' and ')} did not come along with him.` : '');
 
 /** The next narrator's bridge after WHERE (one sentence group), or null. */
 export function endBridge(end, state) {
     if (!endOpen(end)) return null;
     const missed = endDeviations(end);
-    if (!missed.length) return 'Part of the last reply was told at a place he did not reach: none of it happened. Open by showing him where he actually is, in the story\'s own terms.';
+    if (!missed.length && !scenes(end)) return `${stayed(end).join(' and ')} did not come along with him and ${stayed(end).length > 1 ? 'are' : 'is'} not here. Open by showing him where he actually is, in the story's own terms.`;
+    if (!missed.length) return `Part of the last reply was told at a place he did not reach: none of it happened.${stayedBridge(end)} Open by showing him where he actually is, in the story's own terms.`;
     const names = missed.map((m) => m.name);
-    return `He did not get to ${list(missed, (m) => `${m.name} (${endReason(m.cls)})`)}. Open by showing him where he actually is, in the story's own terms; nothing the last reply told of him at ${names.join(' or ')} happened.`;
+    return `He did not get to ${list(missed, (m) => `${m.name} (${endReason(m.cls)})`)}.${stayedBridge(end)} Open by showing him where he actually is, in the story's own terms; nothing the last reply told of him at ${names.join(' or ')} happened.`;
 }
 
 /** The engine line a reply carries in the prompt history, or null. */
@@ -76,6 +89,7 @@ export function endHistoryMark(end) {
     if (!endOpen(end)) return null;
     const missed = endDeviations(end);
     const names = missed.map((m) => m.name);
+    if (!names.length && !scenes(end)) return `[ENGINE: in this reply ${stayed(end).join(' and ')} did not come along with Alaric; he is at ${end.atName || end.at}. Everything else stands as the engine booked it.]`;
     const where = names.length ? `did not reach ${names.join(', ')}` : 'did not reach every place it told';
-    return `[ENGINE: in this reply Alaric ${where}; he is at ${end.atName || end.at}. What it told there was not booked; everything else stands as the engine booked it.]`;
+    return `[ENGINE: in this reply Alaric ${where}; he is at ${end.atName || end.at}.${stayedMark(end)} What it told there was not booked; everything else stands as the engine booked it.]`;
 }

@@ -64,9 +64,9 @@ async function reply62(base, prose, raw) {
     return { chat: c, r, state: foldChat(c).state, asked, rejected: (r.rejected || []).map((x) => `${x.type}:${x.rule}`), corrections: r.corrections || [] };
 }
 /** The same in one process step: the player's turn with scripted commands, then the world with an extractor answer. */
-function scripted(text, commands, raw, prose, { clock = null } = {}) {
+function scripted(text, commands, raw, prose, { clock = null, frame = null } = {}) {
     const s = s61(); if (clock != null) s.clock.minute = clock;
-    const t = playerTurnV4(s, content, text, { msg: 61, commands, c: true, skipPulse: true });
+    const t = playerTurnV4(s, content, text, { msg: 61, commands, c: true, skipPulse: true, ...(frame ? { interp: { travel_frame: frame } } : {}) });
     const st = structuredClone(t.state); st.last = { ...(st.last || {}), outcome: t.outcome, input: text };
     const w = applyWorld(st, content, raw, { msg: 62, prose });
     return { t, w, lines: t.outcome.actions.join('\n'), at: w.state.scene.at, merchant: !!w.state.entities[MERCHANT],
@@ -150,8 +150,9 @@ test('R3 counter-checks: an explicit stay, a fixed shop and a limit hold; a trad
     const T = '*after i finish cleaning and washing my clothes i leave the Bath and look for a store to sell my loot at*';
     const orig = JSON.parse(PLAN61).commands;
     const search = (what, quote) => ({ ...SEARCH, what, quote });
-    // he stays and asks: no way out, the plain FINDS line, the bath holds
-    const stay = scripted('*i stay in the bath and ask the worker where i can sell my loot*', [search('where i can sell my loot', 'ask the worker where i can sell my loot')], X62, INSIDE);
+    // he stays and asks (the planner's travel_frame "stay": directions only): no way out, the plain FINDS line, the bath holds
+    // (.285 E2, Fachplan §3.2 R1/N2: a search command alone is a step; his stated stay is his limit, planner.js travel_frame)
+    const stay = scripted('*i stay in the bath and ask the worker where i can sell my loot*', [search('where i can sell my loot', 'ask the worker where i can sell my loot')], X62, INSIDE, { frame: 'stay' });
     assert.equal(stay.t.outcome.auth.tradeWalk, undefined);
     assert.match(stay.lines, /FINDS — .*he decides where to go, nothing is entered, bought or sold yet/);
     assert.deepEqual([stay.at, stay.merchant], [BATH, false]);
@@ -174,18 +175,18 @@ test('R3 counter-checks: an explicit stay, a fixed shop and a limit hold; a trad
     // no end of it, and the turn end names what he did not get to (the next WHERE bridges), never "did not voluntarily travel"
     assert.ok(fixedFocus.w.end.missed.some((m) => /physiker/.test(m.name)), JSON.stringify(fixedFocus.w.end));
     assert.doesNotMatch(fixedFocus.corrections.join('\n'), /did not voluntarily travel/);
-    // a smith: the physiker's shop is no shop of what he looks for – out in Glassmere, no merchant
+    // a smith: .285 (Fachplan §3.2 N2, V5): any open business he is met in ends his search – the physiker's shop is booked
     const smith = scripted('*i leave the bath and look for a smith to sell my loot to*', [orig[0], search('a smith to sell my loot to', 'look for a smith to sell my loot to')], X62, INSIDE);
     assert.equal(smith.t.outcome.auth.tradeWalk.trades.join(), 'smith');
-    assert.deepEqual([smith.at, smith.merchant], [TOWN, false]);
-    assert.ok(smith.rejected.includes("arrive:passage:physiker's shop on Tanner's Row is no shop of what he looks for"));
+    assert.deepEqual([smith.at, smith.merchant, smith.rejected], [SHOP, true, []]);
     // in the evening only the inns are open: the shop is closed now
     const evening = scripted(T, orig, X62, INSIDE, { clock: Math.floor(s61().clock.minute / 1440) * 1440 + 20 * 60 });
     assert.deepEqual(evening.t.outcome.auth.tradeWalk.open, ['inn']);
     assert.deepEqual([evening.at, evening.merchant], [TOWN, false]);
     assert.ok(evening.rejected.includes("arrive:passage:physiker's shop on Tanner's Row is closed now"));
-    // a search without a way out books no way; a way out without a search keeps the old approach
-    assert.equal(scripted('*i look for a store to sell my loot at*', [search('a store to sell my loot at', 'look for a store to sell my loot at')], X62, INSIDE).at, BATH);
+    // .285 (Fachplan §3.2 R1, V5): a search without a stated way out is its own way out of the bath into an open business;
+    // a way out without a search keeps the old approach
+    assert.equal(scripted('*i look for a store to sell my loot at*', [search('a store to sell my loot at', 'look for a store to sell my loot at')], X62, INSIDE).at, SHOP);
     const only = scripted('*i leave the bath*', [orig[0]], X62, INSIDE);
     assert.equal(only.t.outcome.auth.tradeWalk, undefined);
     assert.equal(only.at, BATH);

@@ -1356,7 +1356,7 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
     // engine refused before the reply (their goal is the command's, not the resolution's)
     const player = chat.slice(0, id).findLast((m) => activeMessage(m) && m.is_user);
     const planned = rec(player)?.events?.findLast((e) => e.t === 'cmd.interpreted')?.d?.commands || [];
-    const res = replyTurnV4(state, content, parsed.value, { msg: id, prose: msg.mes, ms, repaired, invalid:parsed.rejected, planned, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
+    const res = replyTurnV4(state, content, parsed.value, { msg: id, prose: msg.mes, ms, repaired, invalid:parsed.rejected, planned, moves: parsed.moves || null, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
     const corrections = [...res.corrections];
     if (movementReviewed && !res.events.some(e=>e.t === 'scene.moved')) corrections.push(`Movement was rechecked after empty extraction; no arrival was confirmed. ${stillAt(state) || ''}`);
     if (!parsed.complete) corrections.push(`Your last reply left open what happened to: ${parsed.missing.map((k) => `action ${k}`).join(', ')}; the engine treats it as not done.`);

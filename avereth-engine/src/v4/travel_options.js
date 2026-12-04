@@ -257,6 +257,8 @@ export function travelById(s, content, id) {
  */
 export function travelCommands(option, { stealth = false, quote } = {}) {
     const manner = stealth ? { manner: { kind: 'stealth', scope: option.scope === 'destination' ? 'destination' : 'action' } } : {};
-    if (option.kind === 'continue') return [{ seq: 1, type: 'journey.continue', quote: quote || option.label, ...manner }];
-    return [{ seq: 1, type: 'go', to: option.to, quote: quote || option.label, ...(option.gate ? { gateFirst: true } : {}), ...manner }];
+    // Fachplan Reise/Ort/Szene §3.9 (E2, B10): the HUD sets the relation of its step itself: to a Dungeon's gate (approach), in
+    // through the gate he stands at (enter), on along a stored journey (continue), every other choice to its place (reach)
+    if (option.kind === 'continue') return [{ seq: 1, type: 'journey.continue', relation: 'continue', quote: quote || option.label, ...manner }];
+    return [{ seq: 1, type: 'go', to: option.to, relation: option.gate ? 'approach' : option.enter ? 'enter' : 'reach', quote: quote || option.label, ...manner }];
 }

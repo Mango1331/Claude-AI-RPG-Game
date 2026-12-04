@@ -99,6 +99,11 @@ export function crowdCount(state, content) {
     return ownWords(c.busy_words)?.test(name) || (state.places[at]?.tags || []).includes('busy') ? full : Math.floor(full / 2);
 }
 
+/** A person's work as the story named it (the occupation, the role they came in with), not every passing description. */
+export function workOf(state, e) {
+    return [...Object.values(state.facts || {}).filter((f) => f.s === e.id && f.p === 'occupation').map((f) => f.o), e.descriptors?.[0]].filter(Boolean);
+}
+
 /**
  * The shops the story already established in this settlement for a trade: places whose name, or the work of the people
  * found there, fits the trade's words ("Shop with the Crossed Knife and Shears", its monster-parts shopkeeper).
@@ -109,8 +114,7 @@ function knownShops(state, town, trade) {
     for (const p of Object.values(state.places || {})) {
         if (p.id === town || settlementOf(state, p.id) !== town || !['site', 'interior', 'district'].includes(p.kind)) continue;
         const keepers = Object.values(state.entities || {}).filter((e) => e.kind === 'npc' && e.status !== 'dead' && whereIs(state, e) === p.id);
-        // their work as the story named it (the occupation, the role they came in with), not every passing description
-        const work = keepers.flatMap((e) => [...Object.values(state.facts || {}).filter((f) => f.s === e.id && f.p === 'occupation').map((f) => f.o), e.descriptors?.[0]].filter(Boolean));
+        const work = keepers.flatMap((e) => workOf(state, e));
         if (re.test(normText(p.name)) || work.some((w) => re.test(normText(w)))) out.push({ id: p.id, name: p.name, who: work.find((w) => re.test(normText(w))) || null });
     }
     return out;
@@ -126,7 +130,7 @@ export function placeTrade(state, content, place) {
     const p = state.places?.[place];
     if (!c || !p) return null;
     const keepers = Object.values(state.entities || {}).filter((e) => e.kind === 'npc' && e.status !== 'dead' && whereIs(state, e) === place);
-    const work = keepers.flatMap((e) => [...Object.values(state.facts || {}).filter((f) => f.s === e.id && f.p === 'occupation').map((f) => f.o), e.descriptors?.[0]].filter(Boolean));
+    const work = keepers.flatMap((e) => workOf(state, e));
     for (const w of work) { const t = c.trades.find((tr) => wordsRe(tr.words).test(normText(w))); if (t) return t.key; }
     return c.trades.find((tr) => wordsRe(tr.words).test(normText(p.name)))?.key || null;
 }
@@ -216,6 +220,20 @@ export function findTrades(state, content, text) {
     // User24 (Fachplan §1.2): the trades found, as keys, and those open now, for the walk out to them (commands.js tradeWalk)
     const found = wanted.filter((tr) => !missing.includes(tr)).map((tr) => tr.key);
     return { line: `${lines.join(' ')} ${open}`, minutes: part === 'day' ? 10 : 5, town, trades: found, open: found.filter((k) => tradeOpenNow(state, k)) };
+}
+
+/**
+ * .285 (Fachplan Reise/Ort/Szene §3.2 P1): does a text name a business – one of the settlements' trades (its words) or a
+ * shop, a trader or a dealer of any kind (shop_words)? The content's own words; no list of its own.
+ * @returns {string|null} the trade key, 'shop' for a business of no named trade, or null
+ */
+export function businessOf(content, text) {
+    const c = cfg(content);
+    const t = normText(String(text || ''));
+    if (!c || !t) return null;
+    const trade = c.trades.find((tr) => wordsRe(tr.words).test(t));
+    if (trade) return trade.key;
+    return wordsRe(c.shop_words).test(t) ? 'shop' : null;
 }
 
 /** User24: is a trade open now, as the FINDS line tells it (by day all; in the evening and at night inns and taverns). */

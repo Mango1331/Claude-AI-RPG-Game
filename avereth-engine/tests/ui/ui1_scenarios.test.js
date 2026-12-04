@@ -58,7 +58,9 @@ async function threeWays(id, option, { planned, force = null } = {}) {
 /** The mechanical events of a player turn, apart from the input quotes and words. */
 const mech = (chat) => (last(chat)?.events || []).filter((e) => !['turn.begun', 'cmd.interpreted', 'outcome.recorded'].includes(e.t))
     .map((e) => JSON.parse(JSON.stringify(e, (k, v) => (['quote', 'input', 'input_hash', 'why'].includes(k) ? undefined : v))));
-const gos = (chat) => (outcome(chat)?.auth?.gos || []).map((g) => ({ to: g.to, mode: g.mode, stop: g.stop ?? null, way_in: !!g.way_in, with: g.with || null, section: g.section?.id || null }));
+// .285 (Fachplan Reise/Ort/Szene §3.9, E2): the HUD sets the relation of its step; a free text's step without one is a reach
+// (the adapter of today's form until the planner's relation, E3)
+const gos = (chat) => (outcome(chat)?.auth?.gos || []).map((g) => ({ to: g.to, mode: g.mode, stop: g.stop ?? null, relation: g.relation ?? 'reach', gate: !!g.enter?.gate, with: g.with || null, section: g.section?.id || null }));
 const pulse = (chat) => { const p = outcome(chat)?.auth?.pulse; return p && { rolled: p.rolled, reason: p.reason ?? null, open: p.open ?? null, kind: p.kind ?? null, roll: p.roll ?? null }; };
 function same(ways, what) {
     const ref = ways.go;
@@ -105,7 +107,7 @@ test('UI-1 case 9: a Dungeon from outside: the step ends at its gate in all thre
     assert.ok(o);
     const ways = await threeWays('s02_gildenbrett', o, { planned: { text: 'I walk to the gate of the Old Crown Catacombs.', commands: [{ seq: 1, type: 'go', to: o.to, quote: 'I walk to the gate of the Old Crown Catacombs' }] } });
     same(ways, 'gate from outside');
-    assert.equal(gos(ways.typed.chat)[0].way_in, true, 'ends at the gate');
+    assert.deepEqual([gos(ways.typed.chat)[0].relation, gos(ways.typed.chat)[0].gate], ['approach', true], 'ends at the gate');
     assert.ok(!mech(ways.typed.chat).some((e) => e.t === 'transaction.completed'), 'no fee');
 });
 

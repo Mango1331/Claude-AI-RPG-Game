@@ -796,6 +796,8 @@
   },
   "movement": {
     "src": "A/B/C comparison, variant C (branch experiment/285c-open-arrival): \"open\" books a reported arrival of his own movement step where the report puts him; the end checks are diagnosis only (world.js openMoves). Absent or \"strict\": the product rule (.285).",
-    "authority": "open"
+    "authority": "open",
+    "identity_src": "A / C-offen / C-modified comparison, variant C-modified (branch experiment/abc2-reise): \"checked\" with authority \"open\": where the open authority books an arrival the .285 end checks refuse, the place must be the one the report evidences (world.js checkedEnd R1/R2). Absent: C-offen.",
+    "identity": "checked"
   }
 }

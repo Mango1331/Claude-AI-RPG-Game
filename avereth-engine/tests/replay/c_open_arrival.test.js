@@ -29,7 +29,9 @@ const ONE_CALL = { plan: ['plan'], extract: ['extract'] };
 /** Run fn under a movement policy of this content ("open" is this branch's, "strict" the product's). */
 async function under(policy, fn) {
     const before = content.rules.movement;
-    content.rules.movement = { ...(before || {}), authority: policy };
+    // C-modified (experiment/abc2-reise): this file checks C-offen – the identity check of C-modified stays off here
+    const { identity, ...rest } = before || {};
+    content.rules.movement = { ...rest, authority: policy };
     try { return await fn(); } finally { content.rules.movement = before; }
 }
 const both = async (fn) => ({ strict: await under('strict', fn), open: await under('open', fn) });

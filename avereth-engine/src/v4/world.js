@@ -354,6 +354,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // realizes), is counted (extract.applied moves.gate_alias). E4a: the I3 diagnosis "bound without its id" – by the gate's names
     // on his way in (the fallback E4a keeps, §6.2) or by the receipt of his way back out to it (movement.js reportPlaces, gateAlias)
     const moves = {};
+    // A/B/C comparison, variant C (experiment/285c-open-arrival; content/rules.json movement.authority "open"): where his turn has
+    // a movement step of his own, a reported arrival stands where the report puts him. The checks of which end his step may take
+    // (allowedArrival, localEnd, the continuation adapter's frames, the camp approach, R4) are still computed, as diagnosis only
+    // (extract.applied c_open, moves.c_open), never refusing. Binding stay: place identity (reportPlaces, resolvePlaceRef),
+    // mechanical obstacles (wayRefused: barred thresholds, seals, gates; a closed business), Dungeon parts and gates, the PULSE
+    // halt, combat, a step's own condition (after, guide: a deferred walk) and the firewall's no_go (no step of his own).
+    const openMoves = content?.rules?.movement?.authority === 'open';
+    const cOpen = [];
+    const openOverride = (d, no, to) => {
+        cOpen.push({ seq: d?.seq ?? 0, to: typeof to === 'string' ? to : null, cls: no?.cls || null, why: String(no?.why || no || '').slice(0, 240) });
+        moves.c_open = (moves.c_open || 0) + 1;
+    };
     answer = noRoleWords(reportPlaces(answer, state, invalid, content, moves));
     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
     const contractNotes = [];
@@ -1880,12 +1892,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         || ((!chosenTarget || continuation.choice.lodging || continuation.choice.within) && !nearby) || restricted(s.scene.at) || restricted(at.id) || !realmOf(s, s.scene.at)
                         || realmOf(s, s.scene.at) !== realmOf(s, at.id) || ['realm','region','settlement'].includes(s.places[at.id]?.kind)
                         || (settlementOf(s, at.id) && settlementOf(s, at.id) !== settlementOf(s, s.scene.at))) {
-                        unmake(); reject(d, 'passage', 'this route requires a travel action'); refusedArrival(d); break;
+                        if (openMoves) openOverride(d, { why: 'this route requires a travel action', cls: 'frame' }, at.id);
+                        else { unmake(); reject(d, 'passage', 'this route requires a travel action'); refusedArrival(d); break; }
                     }
                 }
                 if (camp?.approach && !ownLocal && auth.gos?.length === 1 && at.id !== camp.origin &&
                     (s.places[at.id]?.parent !== camp.origin || normText(s.places[at.id]?.name) !== normText(camp.name))) {
-                    unmake(); reject(d, 'passage', 'this camp approach reaches only the nearby site he inspected'); refusedArrival(d); break;
+                    if (openMoves) openOverride(d, { why: 'this camp approach reaches only the nearby site he inspected', cls: 'camp' }, at.id);
+                    else { unmake(); reject(d, 'passage', 'this camp approach reaches only the nearby site he inspected'); refusedArrival(d); break; }
                 }
                 if (at.id === s.scene.at && !(explicitTravel && s.places[at.id]?.kind === 'realm' && auth.gos?.length)) {
                     const k = goStepAt(at.id);
@@ -1945,6 +1959,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                                 : localEnd(s, content, localStep, at.id, { fresh, realizes: binding?.id || null, named, open, parentFresh, marked })
                                     // §4.6/6 (E3): a step the planner bound to a prerequisite or a guide arrives only with its evidence
                                     || condition(localStep, d);
+                    // variant C: the end of his own step is where the report puts him (a closed business and the condition stay)
+                    if (openMoves && no && !['condition', 'blocked'].includes(no.cls)) { openOverride(d, no, at.id); no = condition(localStep, d); }
                     // §3.5/2 (V6): his approach went up to a place whose inside the reply took him into: where that place is the
                     // outside of the inside's threshold, exists already and his approach may end there, he is there
                     let door = no?.cls === 'limit' && narratedEvent(prose, d.evidence || '').ok
@@ -2013,6 +2029,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         const unmet = owners.map((g) => condition(g, d));
                         if (owners.length && unmet.every(Boolean)) no = unmet[0];
                     }
+                    // variant C: the end of his way is where the report puts him, except in a Dungeon (its parts, its gate) and where
+                    // his way waits for its condition
+                    if (openMoves && no && !['condition', 'blocked'].includes(no.cls) && !dungeonOf(s, at.id) && !(no.gate && trueDungeonOf(s, no.gate) === no.gate)) {
+                        openOverride(d, no, at.id);
+                        // the ways this arrival may belong to keep their condition: where every one of them waits for it unshown, he stays
+                        const owners = steps.filter((g) => !arrivalWindow || arrivalWindow.has(String(g.seq)));
+                        const unmet = forcedHere ? [] : owners.map((g) => condition(g, d));
+                        no = owners.length && unmet.length && unmet.every(Boolean) ? unmet[0] : null;
+                    }
                     // past the gate of a step that ends at it: he did reach the gate (the way in is his next step)
                     // .285 (Fachplan Reise/Ort/Szene §3.5/2, V6, A11): also inside a Living Dungeon whose gate turns him back (its fee,
                     // how many are inside, who may enter) on a step whose way goes through that gate from outside: he did reach the gate
@@ -2061,7 +2086,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // §3.5/2 (V6): barred at the threshold of a place on his way: he is at its outside when that is an end of his
                 // way the reply's own arrival there tells (he got to the door), not where he was
                 const told = typeof d.evidence === 'string' && narratedEvent(prose, d.evidence).ok;
-                const barred = wayRefused(at.id, d, { forced: forcedHere, cut: !told ? null : (outside) => (localOwner
+                const barred = wayRefused(at.id, d, { forced: forcedHere, cut: !told ? null : (outside) => openMoves || (localOwner
                     ? !localEnd(s, content, localOwner, outside, {})
                     : explicitTravel && !allowedArrival(s, stepsOf(s, auth.gos).filter((g) => !arrivalWindow || arrivalWindow.has(String(g.seq))), outside, { reached: () => false })) });
                 if (barred?.cut) {
@@ -3419,7 +3444,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!s.scene.present.includes(who) && s.entities[who]?.name)
             corrections.push(`${s.entities[who].name} is absent from the confirmed scene.`);
     }
-    return { events, rejected, corrections, system, opened, state: s, arrivedHall, end: turnEnd(), ...(Object.keys(moves).length ? { moves } : {}) };
+    return { events, rejected, corrections, system, opened, state: s, arrivedHall, end: turnEnd(), ...(Object.keys(moves).length ? { moves } : {}), ...(cOpen.length ? { cOpen } : {}) };
 
     // ---------------------------------------------------------------------------------------------- the turn end
     /**

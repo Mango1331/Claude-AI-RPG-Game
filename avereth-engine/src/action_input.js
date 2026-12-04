@@ -142,7 +142,9 @@ export const SELECTION_TYPES = {
         },
         // the planner binds a travel step by its kind and destination only; gate, entry and stealth are the host's
         bound(s) { return s.move === 'continue' ? [{ seq: 1, type: 'journey.continue' }] : [{ seq: 1, type: 'go', to: s.to }]; },
-        ignored: ['within', 'manner', 'gateFirst'],
+        // Fachplan Reise/Ort/Szene §7.1 (E3): the go's optional planner fields (cmd-1.11) may stand in the bound step too; the
+        // host puts its own command back, its relation set by the HUD (travel_options.js)
+        ignored: ['within', 'manner', 'gateFirst', 'relation', 'mark', 'after', 'guide', 'alone'],
     },
     // E6 (UI masterplan §6.6, action catalog §3.1): the Guild's board and contracts as typed turns. The same fields as the
     // planner commands; lowered to them; the handler decides as for any planned command (a check here is only the

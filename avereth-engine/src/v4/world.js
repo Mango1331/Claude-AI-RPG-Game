@@ -6,7 +6,7 @@ import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, namedLevel, goesFrom, otherEnd, isRoom } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, samePlace } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, newPlaceScope, gateAlias, localReach, localRestricted, localEnd, marksOf, boundMark, scopeOf, inScope, placeSide } from './movement.js';
+import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, newPlaceScope, gateAlias, localReach, localRestricted, localEnd, marksOf, boundMark, scopeOf, inScope, placeSide, stepCondition, approachEnd, atApproachEnd } from './movement.js';
 import { reportedContinuation } from './travel_continuation.js';
 import { placeTrade, businessOf, tradeOpenNow, workOf } from './settlement.js';
 import { sectionsOf, sectionId } from './sections.js';
@@ -1426,6 +1426,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const roadMinutes = Math.min(Math.max(0, narrated - booked), Math.max(0, cap - booked));
     const arrivesAnyway = explicitArrival || Object.entries(outcome.expected_keys || {}).some(([k, type]) => type === 'go' && expected[k]?.arrived === true);
     let transit = null;
+    // §3.5/2 rule 1: the place a reported arrival of his ways in this reply booked him at (never the engine's own points)
+    let toldAt = null;
     // Patch 7: inside a dungeon he is where he was until the story has him arrive somewhere (no road to put him on)
     if (!explicitTravel && cPath && !arrivesAnyway && !s.encounter && !dungeonOf(s, startAt) && auth.timeCap > content.rules.time.default_cap_min
         && roadMinutes >= content.rules.time.engine_clock.go_min_elsewhere
@@ -1589,6 +1591,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (Number.isInteger(d?.step)) { const x = localSteps.find((g) => g.seq === d.step); if (x) return x; }
         return localSteps.length === 1 ? localSteps[0] : localSteps.find((g) => g.relation === 'search') || localSteps.at(-1);
     };
+    // §4.2 (E3, review round 2): in a message that also has ways (gos), an arrival is his local reach's or entry's where the report
+    // gives that step (arrive.step, rule 1) or the place realizes its anchor (rule 3) – its ends are that step's (localEnd), with
+    // its anchor's binding and its receipt; every other arrival keeps the proof of the ways
+    const localOf = (d) => {
+        if (!(auth.gos || []).length) return localStepOf(d);
+        const own = localSteps.filter((g) => ['reach', 'enter'].includes(g.relation));
+        if (Number.isInteger(d?.step)) return own.find((g) => g.seq === d.step) || null;
+        return typeof d?.realizes === 'string' ? own.find((g) => g.mark && g.mark === d.realizes) || null : null;
+    };
     // R4: one new place of its own per local step, its end – a later new place of the same step not bound to an anchor
     // that could itself be its end (§3.5/1: the last allowed arrival stands; one inside, or of another area, is no end)
     const couldEnd = (x, step) => {
@@ -1601,8 +1612,26 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         return !parent || parent === step.at || inScope(s, scopeOf(s, content, step.at), parent) || parent === scopeOf(s, content, step.at).realm;
     };
     const laterNewPlace = (d, step) => (answer.deltas || []).some((x) => x !== d && x?.type === 'arrive' && (x.seq ?? 0) > (d.seq ?? 0)
-        && !String(x.forced_by || '').trim() && x.at && typeof x.at === 'object' && x.at.new && typeof x.realizes !== 'string' && localStepOf(x) === step && couldEnd(x, step));
+        && !String(x.forced_by || '').trim() && x.at && typeof x.at === 'object' && x.at.new && typeof x.realizes !== 'string' && localOf(x) === step && couldEnd(x, step));
 
+    // E3 (§4.6/6): who of an arrival's companions (arrive.with) is with him to go along – the evidence a guided step needs
+    const going = (d) => (Array.isArray(d?.with) ? d.with : []).map((ref) => idOf(ref)).filter((id) => id && s.scene.present.includes(id));
+    // the condition is the step's (L9): met once an arrival of it carried its evidence, its later arrivals in this report stand
+    // on that (the street with the prerequisite told, then the shop)
+    const condMet = new Set();
+    const condition = (g, d) => {
+        if ((!g?.after && !g?.guide) || condMet.has(String(g.seq))) return null;
+        const no = stepCondition(s, g, d, prose, going(d), (id) => entityLabel(s, id));
+        if (!no) condMet.add(String(g.seq));
+        return no;
+    };
+    // E3 (§4.6/6, review round 2): a leg whose step waits for a prerequisite or a guide is one he set out on only where an arrival
+    // of that step in this report carries its evidence (stepCondition, as condition() reads it). Without it nothing of the road
+    // is booked for it – no halt or passing point, in the reply's order or at its end: what the reply tells without a place of
+    // its own stays where he was (§5.1), and an arrival beyond the halt meets its step's condition as any arrival (class condition)
+    const legWaits = !!(leg.go?.after || leg.go?.guide) && !(answer.deltas || []).some((x) => x?.type === 'arrive' && !String(x.forced_by || '').trim()
+        && (evidence.get(x)?.steps || [String(leg.seq)]).includes(String(leg.seq)) && !stepCondition(s, leg.go, x, prose, going(x), (id) => entityLabel(s, id)));
+    if (legWaits) { leg.pending.stop = false; leg.pending.passing = false; }
     // the anchor a new place of a local step realizes: the one the reply names (an open anchor of the area), else the step's
     const realizing = (step, realizes, named) => {
         const open = marksOf(s, content, step.at).map((x) => x.id);
@@ -1772,9 +1801,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             }
             case 'arrive': {
                 if (s.encounter) { reject(d, 'combat', 'no travel while combat is ACTIVE'); refusedArrival(d); break; }
+                // §4.2 (E3, review round 2): beside ways, the arrival of his local reach or entry (localOf) is that step's alone
+                const ownLocal = explicitTravel && (auth.gos || []).length && !(String(d.forced_by || '').trim() && !unprovenForced.has(d)) ? localOf(d) : null;
                 // §4.2 (P2): the ways this arrival may belong to – the evidenced one, else those story order leaves it, never
                 // one before a way an earlier arrival of the reply was found to be
-                const ev = evidence.get(d);
+                const ev = ownLocal ? null : evidence.get(d);
                 if (ev) {
                     const ways = (auth.gos || []).map((g) => String(g.seq));
                     const later = ev.steps.filter((k) => ways.indexOf(k) >= lastWay);
@@ -1801,10 +1832,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const onTheStop = (ref) => !!leg.window && (typeof ref === 'string'
                     ? samePlace(s, ref, leg.window, content) || (!!leg.booked.stop && samePlace(s, ref, leg.booked.stop, content))
                     : !!leg.booked.stop && stopAlias?.id === leg.booked.stop && JSON.stringify(ref) === stopAlias.key);
-                const halted = ((leg.halt && leg.usable) || leg.halted) && !staying;
+                // E3 (review round 2): a leg that waits for what its step did not show never set out – no halt on its road
+                const halted = ((leg.halt && leg.usable) || leg.halted) && !staying && !legWaits;
                 // the stop already booked (someone met there first), reported again: he is there
                 if ((leg.halt || leg.halted) && staying && leg.booked.stop && onTheStop(d.at) && !forcedNow) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
-                if (halted && !reachedBefore && !forcedNow) {
+                if (halted && !reachedBefore && !forcedNow && !(ownLocal && ownLocal.seq < leg.seq)) {
                     if (leg.pending.stop) bookLegPoint('stop', d.at);
                     if (leg.booked.stop && onTheStop(d.at)) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
                     const dest = leg.go;
@@ -1868,7 +1900,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // without such a narrated arrival nothing of it stands. Every further arrival of the walk is one of its ends too
                 // (§4.3 d), from wherever it ended (a street, a business)
                 const onWalk = walkEnd != null && walkEnd === s.scene.at;
-                if (auth.tradeWalk && (s.scene.at === startAt || onWalk) && at.id !== s.scene.at && !String(d.forced_by || '').trim()
+                if (auth.tradeWalk && !ownLocal && (s.scene.at === startAt || onWalk) && at.id !== s.scene.at && !String(d.forced_by || '').trim()
                     && (continuation?.delta === d || (auth.gos || []).some((g) => g.seq === auth.tradeWalk.seq))) {
                     const end = tradeWalkEnd(at.id, d, mark);
                     // on his walk already (out in a street of it, inside the business it ended in), an end that is none stays a
@@ -1886,7 +1918,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         walkedOut = { at: at.id, before: findQuote(prose, d.evidence).start };
                     }
                 }
-                if (camp?.approach && auth.gos?.length === 1 && at.id !== camp.origin &&
+                if (camp?.approach && !ownLocal && auth.gos?.length === 1 && at.id !== camp.origin &&
                     (s.places[at.id]?.parent !== camp.origin || normText(s.places[at.id]?.name) !== normText(camp.name))) {
                     unmake(); reject(d, 'passage', 'this camp approach reaches only the nearby site he inspected'); refusedArrival(d); break;
                 }
@@ -1902,14 +1934,22 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // Fachplan Reise/Ort/Szene §3.2/§4.3 (E1): an arrival of his local step (an approach, a search) ends where that
                 // step may end (movement.js localEnd): in its area; outside for an approach, at the place of the anchor it goes
                 // to; a find of his search out in the open; one new place of its own per step (R4). A way (gos) keeps its proof
-                const localStep = explicitTravel && !forcedHere && (continuation?.delta !== d || (approachMatched && !matchedEnd)) && !(auth.gos || []).length ? localStepOf(d) : null;
+                const localStep = explicitTravel && !forcedHere && (continuation?.delta !== d || (approachMatched && !matchedEnd)) ? ((auth.gos || []).length ? ownLocal : localStepOf(d)) : null;
                 // the local step this arrival ends (its followers, its time, a sneaking approach's check): also the approach the
                 // adapter matched it to
                 const localOwner = localStep || (matchedEnd ? localSteps.find((x) => x.relation === 'approach') : null);
                 if (localStep) {
                     const fresh = events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id);
+                    // E3 (§3.2 reach/enter): an inside whose place out in the open this same report makes (the den behind the mouth
+                    // he found): that outside place is the anchor's, the inside behind its threshold his end – made with this
+                    // arrival, or earlier in the report (its first stop, the way in it told)
+                    const reaching = ['reach', 'enter'].includes(localStep.relation);
+                    const parentFresh = reaching && events.some((e) => e.t === 'place.created' && e.d.place.id === s.places[at.id]?.parent);
                     const named = d.at?.new?.name || null;
-                    const binding = fresh ? realizing(localStep, d.realizes, named) : null;
+                    // §3.4 (E3, review round 2): the report says this place realizes his step's own open anchor – its place, also where
+                    // an earlier report made it and left it bound to nothing (bound once: a place bound to something is not rebound)
+                    const marked = reaching && !!localStep.mark && d.realizes === localStep.mark;
+                    const binding = fresh || parentFresh || (marked && !s.places[at.id]?.realizes) ? realizing(localStep, d.realizes, named) : null;
                     // §3.5/§3.6 (E2): the side of a site this arrival makes is the reply's open mark where it gives one (arrive.open),
                     // as on the trade walk; without it the kind and the settlement decide (placeSide)
                     const open = fresh && d.open === true && s.places[at.id]?.kind === 'site';
@@ -1917,15 +1957,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     // shows him in (any trade, N2); a private house, a closed shop or a building seen from outside is no end of it
                     const business = localStep.search?.trades && !open && placeSide(s, content, at.id) === 'inside' && inScope(s, scopeOf(s, content, localStep.at || s.scene.at), at.id, { fresh });
                     const shut = business ? businessEnd(at.id, d, localStep.seq) : null;
-                    const no = binding?.other ? { why: `${named || placeName(s, at.id)} is another shown place than the one he chose`, cls: 'chosen' }
+                    let no = binding?.other ? { why: `${named || placeName(s, at.id)} is another shown place than the one he chose`, cls: 'chosen' }
                         : fresh && !binding && laterNewPlace(d, localStep) ? { why: `${named || placeName(s, at.id)} lay on his way; a step makes one new place, its end`, cls: 'identity' }
                             // a closed business is barred (as on the trade walk, endClass); a house that is none is not what he chose
                             : business ? (shut ? { why: shut, cls: endClass('passage', shut) === 'blocked' ? 'blocked' : 'chosen' } : null)
-                                : localEnd(s, content, localStep, at.id, { fresh, realizes: binding?.id || null, named, open });
+                                : localEnd(s, content, localStep, at.id, { fresh, realizes: binding?.id || null, named, open, parentFresh, marked })
+                                    // §4.6/6 (E3): a step the planner bound to a prerequisite or a guide arrives only with its evidence
+                                    || condition(localStep, d);
                     // §3.5/2 (V6): his approach went up to a place whose inside the reply took him into: where that place is the
                     // outside of the inside's threshold, exists already and his approach may end there, he is there
-                    const door = no?.cls === 'limit' && narratedEvent(prose, d.evidence || '').ok
+                    let door = no?.cls === 'limit' && narratedEvent(prose, d.evidence || '').ok
                         ? linksAt(s, at.id).map((l) => otherEnd(l, at.id)).find((x) => x !== s.scene.at && state.places[x] && placeSide(s, content, x) === 'outside' && !localEnd(s, content, localStep, x, {})) : null;
+                    // §4.6/6 (E3, review round 2): the door is an arrival of his step – only with its prerequisite or guide
+                    const held = door ? condition(localStep, d) : null;
+                    if (held) { no = held; door = null; }
                     if (no && door) {
                         unmake();
                         reject(d, 'passage', no.why);
@@ -1941,15 +1986,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         travel.push({ seq: d.seq ?? 0, ok: false, away });
                         break;
                     }
-                    if (!door && binding?.id && !Object.values(s.places).some((p) => p.realizes === binding.id)) emit({ t: 'place.updated', d: { id: at.id, set: { realizes: binding.id } } });
+                    // the anchor goes to the place out in the open the inside opens onto only on his way to it (reach, enter) and
+                    // never against the report's own realizes on this arrival (§3.4; his search keeps E2's binding)
+                    const onFront = parentFresh && placeSide(s, content, at.id) === 'inside' && d.realizes !== binding?.id;
+                    if (!door && binding?.id && !Object.values(s.places).some((p) => p.realizes === binding.id)) emit({ t: 'place.updated', d: { id: onFront ? s.places[at.id].parent : at.id, set: { realizes: binding.id } } });
                 }
-                // .190 (A2): the movement proof – the place his step may end at, decided by the GO, not by the reply
-                if (explicitTravel) {
+                // .190 (A2): the movement proof – the place his step may end at, decided by the GO, not by the reply (an arrival
+                // of his local step has its own ends, above: §4.2, E3 review round 2)
+                if (explicitTravel && !localStep) {
                     const fresh = events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id);
                     const steps = stepsOf(s, auth.gos);
                     const ends = { fresh, forced: forcedHere, reached: (k) => expected[k]?.arrived === true &&
                         !reportedArrivals.some(later => later.seq > d.seq && samePlace(s,later.at,endpoints.get(String(k)),content)),
-                        shop: !auth.tradeWalk ? { start: startAt, open: d.open, content } : null };
+                        shop: !auth.tradeWalk ? { start: startAt, open: d.open, content } : null, content, open: d.open };
                     // §4.2/§4.3 d (E2, P2): the ends of the way this arrival belongs to: the evidenced way; else the one way of
                     // its window that takes it; several that all take it: it stands, crediting none; not all: no arrival. A
                     // way none takes: as before (its reason, the gate it stops at)
@@ -1972,19 +2021,41 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         else if (taking.length > 1) no = { why: `it is not clear which of his ways took him to ${placeName(s, at.id)}, and not every one of them goes there` };
                         else no = allowedArrival(s, steps, at.id, ends);
                     }
+                    // §4.6/6 (E3): where every way this arrival may belong to waits for a prerequisite or a guide (the planner's after,
+                    // guide) and none has its evidence in the report, it does not stand
+                    if (!no && !forcedHere) {
+                        const owners = steps.filter((g) => (arrivalAmbiguous ? arrivalAmbiguous.includes(String(g.seq)) : !arrivalWindow || arrivalWindow.has(String(g.seq)))
+                            && !allowedArrival(s, [g], at.id, ends));
+                        const unmet = owners.map((g) => condition(g, d));
+                        if (owners.length && unmet.every(Boolean)) no = unmet[0];
+                    }
                     // past the gate of a step that ends at it: he did reach the gate (the way in is his next step)
                     // .285 (Fachplan Reise/Ort/Szene §3.5/2, V6, A11): also inside a Living Dungeon whose gate turns him back (its fee,
                     // how many are inside, who may enter) on a step whose way goes through that gate from outside: he did reach the gate
                     const shut = !no && !forcedHere ? gateRefusal(at.id) : null;
                     const root = shut ? trueDungeonOf(s, at.id) : null;
-                    const gate = no?.gate && s.places[no.gate] && s.scene.at !== no.gate ? no.gate
+                    let gate = no?.gate && s.places[no.gate] && s.scene.at !== no.gate ? no.gate
                         : shut && s.scene.at !== root && steps.some((g) => g.enter?.root === root) ? root : null;
+                    if (gate && gate === no?.gate && !forcedHere) {
+                        // the steps whose end this cut is (the front of an approach, the place an exit goes out into)
+                        const cutBy = steps.filter((g) => allowedArrival(s, [g], at.id, ends)?.gate === gate);
+                        // §4.6/6 (E3, review round 2): a cut books him as an arrival of its step – only with that step's prerequisite
+                        // or guide; without it he stays where he was, refused for the condition as an arrival it would allow
+                        const unmet = cutBy.map((g) => condition(g, d));
+                        if (cutBy.length && unmet.every(Boolean)) { no = unmet[0]; gate = null; }
+                        // §3.5/2 rule 1 before rule 2 (review round 2): where an earlier arrival of this reply already has him at an end
+                        // of the planner's exit or approach out in the open (Tanner's Row), a later one past its limit leaves him there.
+                        // Final check of E3: only a reported arrival counts (toldAt), never the engine's own point of a PULSE leg
+                        // (a passing on the road does not stop his way, pulse.js); there rule 2 books the front
+                        else if (s.scene.at !== startAt && s.scene.at === toldAt && cutBy.some((g) => ['exit', 'approach'].includes(g.relation) && !g.enter?.root && !allowedArrival(s, [g], s.scene.at, { content }))) gate = null;
+                    }
                     if (gate) {
                         const why = no?.why || shut;
                         // the part the reply told him in, by its name (a section this reply made goes again with the cut)
                         const told = events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id) ? placeName(s, at.id) : null;
                         unmake();
                         reject(d, 'passage', why);
+                        if (no?.cls) rejected.at(-1).cls = no.cls;
                         if (told && typeof rejected.at(-1).to === 'string') rejected.at(-1).to = { name: told };
                         const fix = `Alaric is at ${placeName(s, gate)}: ${why}; he did not go in.`;
                         if (!corrections.includes(fix)) corrections.push(fix);
@@ -1993,6 +2064,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     } else if (no) {
                         unmake();
                         reject(d, 'passage', no.why);
+                        if (no.cls) rejected.at(-1).cls = no.cls;
                         const fix = `Alaric is still in ${placeName(s, s.scene.at)}: ${no.why}; he did not get there.`;
                         if (!corrections.includes(fix)) corrections.push(fix);
                         travel.push({ seq: d.seq ?? 0, ok: false, away });
@@ -2023,7 +2095,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     && events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id)) emit({ t: 'place.updated', d: { id: at.id, set: { open: d.open } } });
                 // .282 K8 (GPT-281-E2-04): the charge of the step this arrival ends (or of the leg on the way), never of every
                 // step of the message: a stretch together, then alone, takes nobody along on the second
-                const ends = !forcedHere ? goStepAt(at.id) : null;
+                const ends = !forcedHere && !localStep ? goStepAt(at.id) : null;
                 // .282 Gegenreview (area 3, no. 3): an escort charge that sets out with him (a later step's along) comes along
                 // from the first arrival on ("we walk to the guild hall and set off with Mira")
                 const along = (auth.gos || []).filter((g) => g.along && ends != null && Number(g.seq) > Number(ends));
@@ -2042,12 +2114,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     for (const w of told) if (!party.includes(w) && !droppedWith.includes(w)) droppedWith.push(w);
                     for (const k of arrivalAmbiguous) ambiguousWays.add(k);
                     ambiguousArrivals.push({ seq: d.seq ?? 0, ways: arrivalAmbiguous.map(Number) });
-                } else party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go ? [leg.go] : []);
+                } else party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go && !localStep ? [leg.go] : []);
                 perceiveAll(s, emit, seeing());
                 localRoute = localOwner;
                 arriveThrough(at.id, party, !forcedHere);
+                if (!forcedHere && !localStep) toldAt = s.scene.at;
                 localRoute = null;
                 if (localOwner) localBooked = s.scene.at;
+                // E3: a local reach or entry answers its receipt as a way does (expected.<seq>.arrived)
+                if (localOwner && outcome.expected_keys?.[String(localOwner.seq)] === 'go') reachedGoals.set(String(localOwner.seq), s.scene.at);
                 uncreditedAt = arrivalAmbiguous && !forcedHere ? s.scene.at : null;
                 if (arrivalWindow && !forcedHere) { const ways = (auth.gos || []).map((g) => String(g.seq)); lastWay = Math.max(lastWay, Math.min(...(arrivalAmbiguous || [...arrivalWindow]).map((k) => ways.indexOf(k)))); }
                 if (camp) {
@@ -2057,7 +2132,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 }
                 // NPC E2-A (R1): the known people this GO step's arrival shows here
                 if (explicitTravel) {
-                    const k = !forcedHere ? goStepAt(at.id) : null;
+                    const k = !forcedHere && !localStep ? goStepAt(at.id) : null;
                     if (k !== null) {
                         reachedGoals.set(k, at.id);
                         for (const m of expected[k]?.met || [])
@@ -2877,7 +2952,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (r.kind === 'way' && s.links[r.id] && !s.links[r.id].feature) emit(linkEvent({ ...s.links[r.id], feature: target }));
     }
 
-    // .181 (P2-2): the engine's road stop of a reply whose every local step was at the place he set out from
+    // .181 (P2-2): the engine's road stop of a reply whose every local step was at the place he set out from (E3: a leg that
+    // waits for what its step did not show keeps no point on the way: legWaits above)
     if (leg.pending.stop) bookLegPoint('stop');
     // .278 B1 (1A, GPT-B-01): a passing event and no arrival reported: he set off and is on the way, not back at the
     // place he left (never at his target: no arrival is made up)
@@ -2897,6 +2973,29 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     // 3. what the extractor answered about the player's commands
     step = { kind: 'expected' };
+    // E3 (§3.2, L10: standpoint or place is never alone a reason): his local reach or entry to a focus nothing identifies (no
+    // mark) that the report has reached (expected.<seq>.arrived) and that booked no place of its own ended where he was, at it:
+    // its receipt is answered – review round 2: every such step, also where a later step took him on. Its standpoint is booked
+    // as an approach's (below) for the last of them only, where he still stands at its place and no arrival moved or was refused
+    const reachedHere = explicitTravel && !s.encounter ? (auth.local || []).filter((x) => ['reach', 'enter'].includes(x.relation) && !x.mark && typeof x.focus === 'string'
+        && outcome.expected_keys?.[String(x.seq)] === 'go' && expected[String(x.seq)]?.arrived === true && !reachedGoals.has(String(x.seq))) : [];
+    for (const x of reachedHere) reachedGoals.set(String(x.seq), x.at || startAt);
+    const lastHere = reachedHere.at(-1);
+    const reachStand = lastHere && (lastHere.at || startAt) === s.scene.at && !localBooked && !travel.some((t) => !t.ok)
+        && !events.some((e) => e.t === 'scene.moved' && e.d?.at) ? lastHere : null;
+    // E3 (§3.2/§3.7, review round 2): an approach he chose to a building whose planned end (approachEnd: its front or a place out in
+    // the open within it, or where he is when the building he is in holds it) is where he stood and still stands ended as he chose
+    // – no goal of the turn end, its receipt answered without an arrive (a refused way in keeps its own line); no arrival of it
+    // brings anyone to him (met, below)
+    const stoodAtEnd = new Set();
+    if (explicitTravel && !s.encounter && s.scene.at === startAt) for (const g of auth.gos || []) {
+        const end = approachEnd(s, content, g, startAt);
+        if (end && atApproachEnd(s, content, end, startAt) && !reachedGoals.has(String(g.seq))) { reachedGoals.set(String(g.seq), startAt); stoodAtEnd.add(String(g.seq)); }
+    }
+    // ... and he stands at its door where the report has him reach it (arrived), where it ended and he still is, nothing refused
+    // and nothing waited for (§4.6/6: a standpoint is no arrival evidence)
+    const doorStep = explicitTravel && !s.encounter && !travel.some((t) => !t.ok) ? (auth.gos || []).find((g) => !g.after && !g.guide && approachEnd(s, content, g, startAt)
+        && reachedGoals.get(String(g.seq)) === s.scene.at && expected[String(g.seq)]?.arrived === true) || null : null;
     let standpoint = null;
     for (const [k, type] of Object.entries(outcome.expected_keys || {})) {
         const e = expected[k];
@@ -3177,7 +3276,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // NPC E2-A: a met of a GO step that brought him nowhere enters no one; the desk steps' actual handlers
     step = { kind: 'expected' };
     if (explicitTravel) for (const [k, type] of Object.entries(outcome.expected_keys || {})) {
-        if (type !== 'go' || reachedGoals.has(k) || !Array.isArray(expected[k]?.met)) continue;
+        if (type !== 'go' || (reachedGoals.has(k) && !stoodAtEnd.has(k)) || !Array.isArray(expected[k]?.met)) continue;
         for (const m of expected[k].met) reject({ seq: Number(k), type: 'expected', met: m }, 'met_without_arrival', `GO step ${k} did not bring him to its place in this reply`);
     }
     if (explicitTravel) deskHandlers();
@@ -3217,19 +3316,28 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const fix = `Alaric is still at ${placeName(s, s.scene.at)}: the last reply's way out into ${walk ? placeName(s, walk.town) : ''} is not confirmed by an arrival there, and where it showed him out there is not where he stands. The next reply continues at ${placeName(s, s.scene.at)}; he goes on out by his own next step.`;
         if (walk && !corrections.includes(fix)) corrections.push(fix);
     }
-    if (local) {
-        emit({t:'scene.focus', d:{text:standpoint}});
+    // E3 (§3.2): his reach or entry to a focus he got to where he is (reachStand) changes his standpoint as an approach does:
+    // to the focus he went to (a go receipt carries no standpoint of its own); of two such steps the later one's
+    const stood = reachStand && !s.encounter && (!local || reachStand.seq > approach.seq) ? reachStand : null;
+    // review round 2 (§3.7): his approach to a building that ended at it – the door the line had him stand at, unless a later
+    // standpoint of the message replaces it
+    const door = doorStep && !(stood && stood.seq > doorStep.seq) && !(local && approach.seq > doorStep.seq) ? doorStep : null;
+    const standStep = door || stood || (local ? approach : null);
+    if (standStep) {
+        emit({t:'scene.focus', d:{text:door ? `the door of ${placeName(s, door.to)}` : stood ? String(stood.focus).slice(0, 400) : standpoint}});
         for (const id of [...s.scene.present]) if (s.entities[id]?.sight_at && !namedHere.has(id)) {
             emit({t:'scene.left',d:{id}});
         }
     }
-    const localStealth = local && approach.stealth && s.scene.present.some(id => id !== 'pc' && statusOf(s,id) !== 'dead');
+    const localStealth = !!standStep && standStep.stealth && s.scene.present.some(id => id !== 'pc' && statusOf(s,id) !== 'dead');
     // Fachplan Reise/Ort/Szene §6.1 B (E1): his sneaking approach booked at the place it went to is checked there as a
     // sneaking way is at its end (the opposed Stealth check, observer awareness)
-    const approachArrived = !!approach?.stealth && !!localBooked && localBooked === s.scene.at && s.scene.at !== startAt && !s.encounter;
+    // E3: as his sneaking reach or entry of something here (a local way the planner chose)
+    const sneaking = approach?.stealth ? approach : (auth.local || []).find((x) => x.stealth && ['reach', 'enter'].includes(x.relation)) || null;
+    const approachArrived = !!sneaking && !!localBooked && localBooked === s.scene.at && s.scene.at !== startAt && !s.encounter;
     const arrivedStealth = (stealthGo && stealthAt === s.scene.at && s.scene.at !== startAt && s.scene.at !== transit && !s.encounter) || approachArrived;
     if (localStealth || arrivedStealth) {
-        const r = bookStealth(s, content, dice, emit, { what: localStealth ? 'local stealth' : 'arrival stealth', at: s.scene.at, turn: s.turn, seq: localStealth || approachArrived ? approach.seq : stealthGo.seq });
+        const r = bookStealth(s, content, dice, emit, { what: localStealth ? 'local stealth' : 'arrival stealth', at: s.scene.at, turn: s.turn, seq: localStealth ? standStep.seq : approachArrived ? sneaking.seq : stealthGo.seq });
         stealthSettled = true;
         if (r.check.success) {
             for (const p of [...s.pending_combat]) if (s.scene.present.includes(p.by) && s.scene.awareness[p.by] !== 'aware') {
@@ -3393,8 +3501,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const haltAt = (outcome.conditionals || []).find((c) => c.kind === 'spring' && c.success === false)?.at ?? null;
         const firstGo = Math.min(...steps.map((g) => g.seq).filter(Number.isInteger));
         // (a way his search for a trade may take, R1, is no goal he set out for: staying where he is ends it too)
+        // E3 (§4.9 source 3, T14): a way that waited for a prerequisite or a guide keeps its goal as any way does – a reply that
+        // told the arrival the report left out is never silent; its refused arrival keeps its own class (condition, source 1).
+        // A local way to something shown (reach, enter with its anchor) has that as its goal, as a way to a place has
         const goals = steps.filter((g) => !reachedGoals.has(String(g.seq)) && !g.journey && !(g.search && g.search.seq === g.seq) && (g.to ? s.places[g.to] && s.scene.approaching !== g.to : !moved.length && g.seq === firstGo && (g.name || g.newName)))
             .map((g) => ({ seq: g.seq, to: goalOf(g), cls: goalClass(g) }));
+        for (const g of auth.local || []) if (['reach', 'enter'].includes(g.relation) && g.mark && !localBooked && !reachedGoals.has(String(g.seq)))
+            goals.push({ seq: g.seq, to: { name: g.focus }, cls: 'unconfirmed' });
         for (const r of outcome.resolutions || []) {
             if (r.type !== 'go' || !['refused', 'clarify'].includes(r.status) || !Number.isInteger(r.seq)) continue;
             const stopped = r.reason === 'walk stopped';
@@ -3613,9 +3726,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (walk && endpoints.has(walk) && !reachedGoals.has(walk)) return walk;
         // §4.2 (P2): only the way this arrival belongs to (its window), only one; an ambiguous arrival credits none
         if (arrivalAmbiguous) return null;
+        // E3 (§3.2): a way out (exit) reached what it went out into at any place of it (the street of the town)
+        const out = (k) => (auth.gos || []).some((g) => String(g.seq) === k && g.relation === 'exit' && !g.search && typeof g.to === 'string' && lineage(s, id).includes(g.to));
+        // E3 (§3.2/§3.7, review round 2): an approach he chose to a building reached what he chose at its planned end – its front,
+        // or a place out in the open within it (the street at its door)
+        const front = (k) => (auth.gos || []).some((g) => String(g.seq) === k && atApproachEnd(s, content, approachEnd(s, content, g, startAt), id));
         const goal = (keys) => keys.filter(k => !reachedGoals.has(k)).sort((a, b) => Number(a) - Number(b)).filter((k) => {
             const endpoint = endpoints.get(k);
-            return endpoint && (typeof endpoint === 'string' ? endpoint === id : samePlace(s,id,endpoint,content));
+            return endpoint && (typeof endpoint === 'string' ? endpoint === id || out(k) || front(k) : samePlace(s,id,endpoint,content));
         });
         if (!arrivalWindow) return goal([...endpoints.keys()])[0] ?? null;
         // the way of this arrival whose goal it is; where the report's own evidence named another way, the one way (story

@@ -79,7 +79,9 @@ export function ordinaryChoice(s, input, boundary = null) {
 
 export function reportedContinuation(s, content, answer, prose) {
     const o = s.last?.outcome;
-    const approach = o?.auth?.approach;
+    // Fachplan Reise/Ort/Szene §3.9 (E3): an approach whose relation the planner chose itself is the local resolver's alone;
+    // this adapter keeps serving today's form (a focus without a relation) until E4b
+    const approach = o?.auth?.approach?.chosen ? null : o?.auth?.approach;
     const boundary = o?.auth?.continuation;
     const frame = approach && (!boundary || typeof boundary !== 'object') && boundary !== 'stay' && !holdPosition.test(s.last?.input || '') ?
         {to:approach.focus, approach:true} : ordinaryChoice(s,s.last?.input,boundary) ?? boundary;

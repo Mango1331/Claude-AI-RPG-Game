@@ -12,7 +12,7 @@ import { playerTurnV4 } from '../../src/v4/turn.js';
 import { applyWorld } from '../../src/v4/world.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { catalogText } from '../../src/v4/interpret.js';
-import { planContext, plannerUser } from '../../src/v4/planner.js';
+import { planContext, plannerUser, plannerSystem, RELATION_RULE } from '../../src/v4/planner.js';
 import { travelOptions, travelCommands } from '../../src/v4/travel_options.js';
 import { payCard } from './pay_card.js';
 import { fold } from '../../src/state.js';
@@ -119,10 +119,21 @@ test('B03/C05: planner, narrator and world read one local reach: a site of the t
     assert.match(lines(c), /LOCAL APPROACH — up the shepherd's track toward the gorse bank\. Follow the chosen movement; if the way takes him to a site of Glassmere, show his actual arrival there; he does not leave Glassmere in this reply\. Going beyond is a journey of its own/, 'until 6699fb75: "if the route takes him out to the selected local site, show his actual arrival"');
     const b = player(at('b389'), 389, R.b389.mes, R.b389.commands);
     assert.match(lines(b), /LOCAL APPROACH — the shaft head\. Follow the chosen movement; he stays at overland track above the tailrace: his standpoint changes within it, and no other place is reached in this reply\./);
-    const reach = (k) => plannerUser(planContext(at(k), content, buildCatalog(at(k), content)), 'x').split('\n').find((l) => l.startsWith('LOCAL REACH'));
-    // User24 plan-c0.5 (superseded wording): inside a building of the town the line also names the way out into the town itself
-    assert.equal(reach('c209'), 'LOCAL REACH: go.to {"scene": …} ends at most at a site of Glassmere; out of Adventurers\' Guild hall, Glassmere into Glassmere itself is go.to = the id of Glassmere, or a focus that names Glassmere. Setting out for a destination outside Glassmere is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.');
-    assert.equal(reach('b389'), 'LOCAL REACH: go.to {"scene": …} keeps him at overland track above the tailrace, a standpoint within it. Setting out for a destination beyond it is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.');
+    // .285 E3 (Fachplan Reise/Ort/Szene §7.1, plan-c0.6): one relation rule in place of the LOCAL REACH line (OR282, User24
+    // plan-c0.5). How far an approach reaches: up to its standpoint, he stays outside; the way out of the building into the
+    // town: exit, to the place he comes out into – the catalog names it (the hall's path, Glassmere's id). On the overland
+    // track (B M389, no town) the same rule holds: an approach is a standpoint, a way beyond is a journey (7b, reach).
+    // Review of E3: exit is the way out of a building, a room or a Dungeon's part (§3.2)
+    const prompt = (k) => { const ctx = planContext(at(k), content, buildCatalog(at(k), content)); return { system: plannerSystem(content.commandVocab), user: plannerUser(ctx, 'x').split('\n') }; };
+    const hall = prompt('c209'), track = prompt('b389');
+    for (const p of [hall, track]) {
+        assert.ok(!p.user.some((l) => /^(LOCAL REACH|CURRENT HABITAT)/.test(l)), 'until plan-c0.6: the LOCAL REACH line');
+        assert.ok(p.system.includes(RELATION_RULE));
+    }
+    assert.match(RELATION_RULE, /approach only when he sets a limit or goes to a standpoint \(up to it, he stays outside\)/);
+    assert.match(RELATION_RULE, /exit to go out of a building, room or Dungeon part \(to: the place he comes out into\)/);
+    assert.ok(hall.user.find((l) => l.startsWith('HERE:')).includes('Caelreth › Glassmere › Adventurers\' Guild hall (loc.glassmere.guild_hall)'));
+    assert.match(hall.user.find((l) => l.startsWith('PLACES:')), /loc\.glassmere \(Glassmere, city in Caelreth\)/, 'the town he comes out into, by its id');
     // the world's take-over is the one the lines name, unchanged: M210's gorse bank outside the town stays refused …
     const m210 = applyWorld(at('c210'), content, R.c210.raw, { msg: 210, prose: R.c210.mes });
     assert.equal(m210.state.scene.at, 'loc.glassmere.guild_hall');
@@ -146,7 +157,12 @@ test('B03/C05 protection: the known area (travel HUD) and a new destination in i
     const stay = player(at('c209'), 209, 'I stay here and wait for Corren.', [{ seq: 1, type: 'activity', kind: 'wait', what: 'wait for Corren', minutes: null, until: null, learn: null, teacher: null, material: null, quote: 'I stay here and wait for Corren.', tags: null, aspects: null, watch: null, shelter: null }]);
     assert.doesNotMatch(lines(stay), /LOCAL APPROACH|GOES/);
     assert.equal(stay.outcome.auth.gos.length, 0);
-    // in a population's land (C M269, the wolves' hollow below the shelf pasture) an approach is a standpoint, as the world has it
+    // in a population's land (C M269, the wolves' hollow below the shelf pasture) an approach is a standpoint, as the world has
+    // it; .285 E3 (plan-c0.6): the relation rule says it (approach up to it; search the area or follow a track here) in place
+    // of the LOCAL REACH and CURRENT HABITAT lines (until plan-c0.6: "keeps him at furze-choked hollow …", "uses within:").
+    // Review of E3: one search, never beside an activity search; looking around for sights is no search (the command list)
     const hollow = at('c269'); const lines269 = plannerUser(planContext(hollow, content, buildCatalog(hollow, content)), 'x').split('\n');
-    assert.ok(lines269.includes('LOCAL REACH: go.to {"scene": …} keeps him at furze-choked hollow below the shelf pasture, a standpoint within it. Setting out for a destination beyond it is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.'), lines269.find((l) => l.startsWith('LOCAL REACH')));
+    assert.ok(!lines269.some((l) => /^(LOCAL REACH|CURRENT HABITAT)/.test(l)), lines269.find((l) => /^(LOCAL REACH|CURRENT HABITAT)/.test(l)));
+    assert.match(RELATION_RULE, /search to search the area or follow a track here, also for a business \(never also an activity search\)/);
+    assert.doesNotMatch(RELATION_RULE, /look around/, 'until the review of E3: "search to look around"');
 });

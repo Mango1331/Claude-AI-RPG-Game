@@ -22,7 +22,7 @@ import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../sr
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { applyWorld } from '../../src/v4/world.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
-import { planContext, plannerUser } from '../../src/v4/planner.js';
+import { planContext, plannerUser, RELATION_RULE } from '../../src/v4/planner.js';
 import { carriedObjects } from '../../src/v4/trade.js';
 import { tradeDraft, localOffers, offerRows } from '../../src/trade_input.js';
 
@@ -141,9 +141,14 @@ test('R3 GO to the own town plus the same search: the search is done in that tur
     assert.deepEqual([inside.state.scene.at, inside.state.scene.present.includes(MERCHANT), coin(inside.state), inside.rejected, inside.corrections], [SHOP, true, 132, [], []]);
     const outside = await reply62(base, OUTSIDE, goX);
     assert.deepEqual([outside.state.scene.at, !!outside.state.entities[MERCHANT]], [TOWN, false]);
-    // the planner reads the same local reach: out of the building into the town itself
-    const reach = plannerUser(planContext(s61(), content, buildCatalog(s61(), content)), 'x').split('\n').find((l) => l.startsWith('LOCAL REACH'));
-    assert.match(reach, /ends at most at a site of Glassmere; out of bathhouse by the old laundry weir into Glassmere itself is go\.to = the id of Glassmere, or a focus that names Glassmere\./);
+    // the planner is told the way out of the building into the town itself: .285 E3 (plan-c0.6) by the relation rule (exit, to
+    // the place he comes out into) and the catalog that names it, in place of the LOCAL REACH line ("out of bathhouse by the
+    // old laundry weir into Glassmere itself is go.to = the id of Glassmere")
+    const user = plannerUser(planContext(s61(), content, buildCatalog(s61(), content)), 'x').split('\n');
+    assert.equal(user.find((l) => l.startsWith('LOCAL REACH')), undefined);
+    assert.match(RELATION_RULE, /exit to go out of a building, room or Dungeon part \(to: the place he comes out into\)/);
+    assert.ok(user.find((l) => l.startsWith('HERE:')).includes('Glassmere › bathhouse by the old laundry weir (loc.glassmere.bathhouse_by_the_old_laundry_weir)'));
+    assert.match(user.find((l) => l.startsWith('PLACES:')), /loc\.glassmere \(Glassmere, city in Caelreth\)/);
 });
 
 test('R3 counter-checks: an explicit stay, a fixed shop and a limit hold; a trade that does not fit or is closed keeps him out in the town', () => {

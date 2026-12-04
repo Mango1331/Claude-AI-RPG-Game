@@ -45,6 +45,8 @@ const WHY = {
     'no known way': 'kein bekannter Weg dorthin', 'already here': 'er ist schon dort', 'payment_unconfirmed': 'Zahlung nicht bestätigt',
     'not binding': 'nicht verbindlich vereinbart', 'unknown contract': 'kein passender Auftrag', 'no such contract': 'kein passender Auftrag',
     'no active contract': 'kein passender Auftrag', 'the contract outcome has not yet been established as achieved in the world': 'die Bedingungen sind noch nicht erfüllt',
+    // Fachplan Reise/Ort/Szene §4.6/6 (E3, second review, C1): his search that waits for a prerequisite is held in this turn
+    'waits for its prerequisite': 'wartet auf seine Voraussetzung',
 };
 const why = (r) => WHY[r?.reason] || (/^which\b/.test(r?.reason || '') ? 'unklar, was gemeint ist' : /^the engine counts\b/.test(r?.reason || '') ? 'die Bedingungen sind noch nicht erfüllt' : null);
 // a purchase, sale or registration still open is not done in this turn either (said with its reason)

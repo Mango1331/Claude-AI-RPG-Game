@@ -17,11 +17,13 @@ const REASON = {
     identity: 'it is no place of its own',
     way: 'his way does not lead there',
     unconfirmed: 'his arrival there is not confirmed',
+    // Fachplan Reise/Ort/Szene §4.6/6 (E3): a way he made wait for a prerequisite or a guide, without that in the reply
+    condition: 'what his way waited for did not happen first',
 };
 const GRUND = {
     blocked: 'versperrt', limit: 'nur bis dorthin gewählt', chosen: 'nicht sein gewähltes Ziel', area: 'außerhalb des Gebiets seines Wegs',
     not_chosen: 'nicht von ihm gewählt', combat: 'Kampf', halt: 'unterwegs aufgehalten', unclear: 'Ort unklar', identity: 'kein eigener Ort',
-    way: 'sein Weg führt nicht dorthin', unconfirmed: 'Ankunft nicht bestätigt',
+    way: 'sein Weg führt nicht dorthin', unconfirmed: 'Ankunft nicht bestätigt', condition: 'Bedingung nicht erfüllt',
 };
 export const endReason = (cls) => REASON[cls] || REASON.unconfirmed;
 export const endGrund = (cls) => GRUND[cls] || GRUND.unconfirmed;

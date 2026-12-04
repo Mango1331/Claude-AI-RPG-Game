@@ -1182,6 +1182,11 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     if (typeof o.auth?.continuation === 'object' && o.auth.continuation) actions += '\nChosen possible continuation: '+JSON.stringify(o.auth.continuation)+'. Report arrive only after the actual movement, with its participants. If conditional, after quotes its concrete subject in the actual fulfilled prerequisite before arrival; evidence quotes the PC at the stop. No fulfillment or no agreement means no move.';
     else if (o.auth?.c && !o.auth.gos?.length && ordinaryChoice(state,player,o.auth.continuation)?.assisted)
         actions += '\nVoluntary assistance: if he was actually carried to the requested place, report arrive with the participants and forced_by:null. A request or promise alone is not an arrival.';
+    // Fachplan Reise/Ort/Szene §4.6/6 (E3): a step of the planner that waits for a prerequisite or a guide is booked only with
+    // that evidence in the report (movement.js stepCondition); the receipt says which. The report gives the arrival the reply
+    // tells either way (§3.6): World decides, and an arrival it refuses is named at the turn end (§4.9), never left untold
+    for (const g of [...(o.auth?.gos || []), ...(o.auth?.local || [])].filter((x) => x.after || x.guide))
+        actions += `\nStep ${g.seq} waits for ${[g.after ? `"${g.after}"` : null, g.guide ? `${g.guide} to lead him` : null].filter(Boolean).join(' and ')}: report its arrive where the reply tells the actual movement${g.after ? '; after quotes the fulfilled prerequisite as the reply tells it, before the arrival' : ''}${g.guide ? `; with lists ${g.guide} when ${g.guide} goes along` : ''}. The engine decides whether it stands.`;
     for (const line of travelTargetLines(state,content,o)) actions += '\n'+line;
     for (const go of o.auth?.gos || []) {
         if (!go.section) continue;

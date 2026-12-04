@@ -2,7 +2,7 @@ import { tokenize, normText } from '../util.js';
 import { movementEvidence, visualDetail } from './narration_evidence.js';
 import { thresholdSlot } from './living.js';
 import { placeKey } from './place_refs.js';
-import { journeySection, newPlaceScope, reportedEndpoints, reportsEndpoint } from './movement.js';
+import { journeySection, newPlaceScope, reportedEndpoints, reportsEndpoint, approachEnd, atApproachEnd } from './movement.js';
 import { privateQuestsOf } from '../content.js';
 import { pcNamePart, REGARD_FACETS } from '../knowledge.js';
 import { PLAN_PARTS } from '../threads.js';
@@ -849,11 +849,20 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
         const arrivals = value.deltas.filter(d => d.type === 'arrive' && !d.forced_by);
         const used = new Set();
         const ends = state ? reportedEndpoints(value,state,content,[...invalid.values()]) : new Map();
+        // the movement steps of the message an arrive.step may name (§3.6: an unknown number is ignored)
+        const movers = new Set([...(state?.last?.outcome?.auth?.gos || []), ...(state?.last?.outcome?.auth?.local || [])].map((x) => String(x.seq)));
         for (const [key,type] of Object.entries(expectedKeys || {})) {
             if (type !== 'go') continue;
             const g = state?.last?.outcome?.auth?.gos?.find(g => String(g.seq) === key) || {seq:key};
             const end = ends.get(key) || exp[key]?.at;
-            const match = arrivals.find(d => !used.has(d) && reportsEndpoint(state,g,end,d.at,content));
+            // Fachplan Reise/Ort/Szene §3.1 (E3): a local way (reach, enter: auth.local) has no endpoint before World decides its
+            // ends (movement.js localEnd); an arrival of the reply answers its receipt. Review round 2: only a local reach or entry
+            // asks a go receipt (a search of the same seq is no way), and only an arrival of its own answers it – the one the report
+            // gives that step (arrive.step, §4.2 rule 1), else one that is no other step's endpoint
+            const local = !end ? (state?.last?.outcome?.auth?.local || []).find((x) => String(x.seq) === key && ['reach', 'enter'].includes(x.relation)) : null;
+            const named = (d) => Number.isInteger(d.step) && movers.has(String(d.step));
+            const own = (d) => (named(d) ? String(d.step) === key : ![...ends].some(([k, ref]) => k !== key && placeKey(state, d.at, content) === placeKey(state, ref, content)));
+            const match = arrivals.find(d => !used.has(d) && (local ? own(d) : reportsEndpoint(state,g,end,d.at,content)));
             if (match && exp[g.seq]?.arrived === true) used.add(match);
             // A free goal involving a known contact can have competing place identities.
             // Preserve the old continuity repair only when it can change that booked endpoint.
@@ -871,7 +880,12 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
                     }
                 }
             }
-            if (exp[g.seq]?.arrived === true && !match)
+            // §3.2 (E3): a local way to a focus no sign identifies may end where he is, at it (the counter he walked up to): reached
+            // without a place of its own; a way to a shown sign reaches its place, which the report gives. Review round 2: so does an
+            // approach he chose to a building whose planned end is where he is (its front or a place out in the open within it, or
+            // the building he is in holds it)
+            const front = approachEnd(state, content, g);
+            if (exp[g.seq]?.arrived === true && !match && !(local && !local.mark) && !(front && atApproachEnd(state, content, front, state?.scene?.at)))
                 semanticIssues.push({seq:g.seq,why:`GO ${g.seq} reports its objective reached without its corresponding arrive delta. Use the chosen target ${g.to || g.newName || end || g.seq} for its established access. If the reply stopped short, report that actual stop and arrived:false.`});
             else if (!arrivals.length && exp[g.seq]?.arrived === false && reply && movementEvidence(reply) &&
                 value.scene && placeKey(state,value.scene,content) !== startScene && value.scene !== 'here')

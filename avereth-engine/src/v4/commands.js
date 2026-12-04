@@ -46,7 +46,8 @@ import { journeyReady, knownAt, personLabel } from './catalog.js';
 import { continueOptions, setIntentEvents, endIntentEvents, activeIntents, goSetsGoal } from './intents.js';
 import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
-import { stepFields, GATE_WORDS, localReach, scopeOf, boundMark, marksOf, placeSide } from './movement.js';
+import { stepFields, GATE_WORDS, localReach, scopeOf, boundMark, marksOf, placeSide, exitOf, approachFront } from './movement.js';
+import { makeResolver } from '../delta.js';
 import { holdPosition } from './travel_continuation.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
 import { freeObjectId, useOf, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, gearProfile, wornPiece, pieceReturn } from './items.js';
@@ -399,6 +400,9 @@ function abandonGuild(s, content, q, c, ctx, emit) {
  * (an escort is not left at the roadside because the extractor did not list the charge again). Nobody else.
  */
 const travelsAlone = c => /\b(?:alone|on my own|by myself)\b/i.test(c.quote || '');
+// Fachplan Reise/Ort/Szene §7.2 (E3): whether he goes alone is the planner's field (go.alone); the words of his message stay
+// the fallback until E4b (an adapter never wins back what the planner said: alone false is not alone)
+const goesAlone = c => (typeof c?.alone === 'boolean' ? c.alone : travelsAlone(c));
 
 function companionOf(s, envx, alone = false) {
     if (!envx?.c) return {};
@@ -454,11 +458,11 @@ function stepCompany(s, go, c, envx) {
     const followers = following(s).filter(m=>m.standard).map(m=>m.who);
     if ((['local','travel','continue'].includes(go.mode) || (go.mode==='dungeon' && go.enter?.gate)) && followers.length) {
         go.followers=followers;
-        go.solo=travelsAlone(c);
+        go.solo=goesAlone(c);
     }
     if (go.mode==='dungeon' && !go.enter?.gate) {
         const company = entryCompany(s, { c: !!envx?.c });
-        if (company.length) { go.followers = company; go.solo = travelsAlone(c); }
+        if (company.length) { go.followers = company; go.solo = goesAlone(c); }
     }
 }
 const HALTED = (name) => ` On the way something stops him (THE ROAD below): ${name} is not reached in this reply, and nothing of his later steps happens.`;
@@ -662,7 +666,7 @@ function livingGo(s, content, c, ctx, emit, { known, envx, section = null }) {
     if (passing) {
         // he and whoever travels with him (an escort's charge) take places; .281 (Kanon R2-04, ENT-313): going in
         // explicitly alone, only he (who is counted goes in with him; until .280 his followers were counted all the same)
-        const group = entryGroup(s, { c: !!envx?.c, alone: travelsAlone(c) });
+        const group = entryGroup(s, { c: !!envx?.c, alone: goesAlone(c) });
         const g = gateCheck(s, content, dest, { group });
         // Patch 8.1 (§4): the gate's System card whenever it turns him back or waits for its fee
         if (g?.refuse || g?.fee) ctx.engineLines.push(...gateCard(s, content, dest, { group }));
@@ -739,6 +743,56 @@ function boardCard(s, content, rank, branch, listed) {
 // the engine's own commands (the camp's way); E3: the planner's. Free text keeps the adapters of today's forms until E3
 const RELATIONS = new Set(['approach', 'reach', 'enter', 'exit', 'search', 'continue']);
 const chosenRelation = (c) => (RELATIONS.has(c?.relation) ? c.relation : null);
+/**
+ * Fachplan Reise/Ort/Szene §3.1/§3.4/§4.6 (E3): the planner's fields of a step. mark: an open anchor of the area he sets out
+ * from (marksOf), else nothing (T7: an id that is none binds nothing; the area's one anchor rule stays). after, guide: what a
+ * conditional step waits for – a prerequisite, the person who leads him – stored on the step; its arrival stands only with
+ * that evidence (movement.js stepCondition). §4.6/1: before the reply its way is drawn as any (its PULSE leg, traps, the
+ * encounter ahead, its goal); §4.6/6 gates only its arrival. The guide is the one the record knows by these words, resolved
+ * as arrive.with is (guideOf): someone known who is not here stays a condition; words that name nobody known bind nothing,
+ * as an unknown mark binds nothing (T7) – the step is then a plain way
+ */
+function plannerMark(s, content, mark, at) {
+    return typeof mark === 'string' && marksOf(s, content, at).some((t) => t.id === mark) ? mark : null;
+}
+/** §4.6/6 (E3): the id of the one he follows, by the person resolver of arrive.with (delta.js makeResolver, as world.js idOf):
+ * an id, a name, a label or a descriptor of someone known, a handle in the vocabulary's form; else null (never his own) */
+function guideOf(s, content, ref) {
+    if (typeof ref !== 'string' || !ref.trim()) return null;
+    const resolve = makeResolver(s, new Map(), content);
+    const id = resolve(ref.trim()) || resolve(ref.trim().replace(/^(?:person|npc|creature|mon)\./i, ''));
+    return id && id !== 'pc' && s.entities?.[id] ? id : null;
+}
+function stepTerms(s, content, c) {
+    const after = typeof c.after === 'string' && c.after.trim() ? c.after.trim().slice(0, 120) : null;
+    const guide = guideOf(s, content, c.guide);
+    return { ...(after ? { after } : {}), ...(guide ? { guide } : {}) };
+}
+/** §4.6/6, §7.2 (E3): what the planner's go with relation search hands on to its search (the go handler): the steps the search
+ * makes carry its prerequisite, its guide (resolved) and whether he goes alone; the activity form keeps the steps of E2 */
+const searchTerms = (c) => (c?.relation === 'search' ? { ...(c.after ? { after: c.after } : {}), ...(c.guide ? { guide: c.guide } : {}) } : {});
+const searchSolo = (c) => (c?.relation === 'search' ? { solo: goesAlone(c) } : {});
+// §3.2/§3.4 (review round 2): and the anchor the planner chose for it (an open anchor of the area, plannerMark): what his search
+// finds realizes that one, another shown place is refused (T5, world.js realizing)
+const searchMark = (c) => (c?.relation === 'search' && c.mark ? { mark: c.mark } : {});
+/**
+ * §3.2 continue (E3): the known place his words for a destination name, by the identity a go reads them with (an id; the name
+ * of a place he knows: known.js knownByName, place_book.js resolvePlaceRef) – no word list; null where they name none
+ */
+function namedPlace(s, to) {
+    if (typeof to === 'string') return s.places[to] ? to : null;
+    const words = String(to?.new ?? to?.scene ?? '').trim();
+    if (!words) return null;
+    return knownByName(s, words, s.places[s.scene.at]?.realm || s.scene.location, { reportedOnly: false })?.id
+        || resolvePlaceRef(s, { new: words }, { from: s.scene.at }).existing || null;
+}
+/** §3.7 (V8): what the step line says of these fields, as World takes them over (stepCondition, bookArrival's solo). */
+function termsLine(s, terms, here, alone) {
+    const label = terms.guide ? entityLabel(s, terms.guide) : null;
+    return `${label ? ` Only with ${label} leading him: if ${label} does not go with him in this reply, he stays at ${placeName(s, here)}.` : ''}`
+        + `${terms.after ? ` Only after what he waits for (${terms.after}): unless the story shows it happen first, he stays at ${placeName(s, here)}.` : ''}`
+        + `${alone ? ` He goes alone: whoever follows him stays at ${placeName(s, here)}.` : ''}`;
+}
 
 // A manner belongs to this authorized leg, never a separate hide at its departure point.
 function travelManner(c, go, ctx) {
@@ -880,12 +934,15 @@ const HANDLERS = {
         // Patch 2: his own goals and the quest journey; with more than one, "I continue" is a question, never a pick
         const options = continueOptions(s, { c: !!envx?.c });
         if (options.length > 1) return { status: 'clarify', reason: 'which journey?', line: `CLARIFY — continue which: ${options.map((o) => (o.kind === 'intent' ? `${o.label} (${o.place ? placeName(s, o.place) : `somewhere: ${o.seek}`})` : o.label)).join(' or ')}?` };
+        // Fachplan Reise/Ort/Szene §4.6/6 (E3): the planner's go with relation continue that waits for a prerequisite or a guide
+        // (its after, guide) is a conditional step as any: stored with them, its way drawn as any (§4.6/1), its arrival gated
+        const cond = envx?.c && rulesetOf(s) >= 2 ? stepTerms(s, content, c) : {};
         const goal = options[0]?.kind === 'intent' ? options[0] : null;
         if (goal) {
             // Patch 5: a goal with no place yet (seek) goes on toward what he set off to find; his first words keep the
             // way he chose (a route is how he travels, never a destination)
             const name = goal.place ? placeName(s, goal.place) : goal.seek;
-            const go = { seq: c.seq, to: goal.place || null, name, hall: !!goal.place && !!hallOf(s, goal.place), newName: goal.place ? null : name, intent: goal.id, ...companionOf(s, envx, travelsAlone(c)), ...(chosenRelation(c) ? { relation: chosenRelation(c) } : {}) };
+            const go = { seq: c.seq, to: goal.place || null, name, hall: !!goal.place && !!hallOf(s, goal.place), newName: goal.place ? null : name, intent: goal.id, ...companionOf(s, envx, goesAlone(c)), ...(chosenRelation(c) ? { relation: chosenRelation(c) } : {}), ...cond };
             if (envx?.c && rulesetOf(s) >= 2) Object.assign(go, stepFields(s, go));
             // .281 (GPT-280-01, ENT-313): taking his leg up again is a step he walks: his followers go, unless he goes alone
             stepCompany(s, go, c, envx);
@@ -899,7 +956,7 @@ const HANDLERS = {
             const first = s.intents[goal.id]?.quote;
             const way = first && first !== c.quote ? ` He set off saying "${String(first).slice(0, 120)}": that is still his way.` : '';
             const leg = roadLeg(s, content, c, ctx, go, emit);
-            return { status: 'authorized', line: `CONTINUES — ${goal.place ? `toward ${name}` : `on his way to find ${name}`}, his own goal "${goal.label}" (${leg?.halt ? 'he does not get far' : 'the story decides how far he gets and whether he arrives; it does not move him further than this message does'}).${way}${leg?.halt ? HALTED(name) : ''}` };
+            return { status: 'authorized', line: `CONTINUES — ${goal.place ? `toward ${name}` : `on his way to find ${name}`}, his own goal "${goal.label}" (${leg?.halt ? 'he does not get far' : 'the story decides how far he gets and whether he arrives; it does not move him further than this message does'}).${way}${leg?.halt ? HALTED(name) : ''}${termsLine(s, cond, s.scene.at, c.alone === true && !!go.followers?.length)}` };
         }
         const ready = journeyReady(s, { c: !!envx?.c });
         if (!ready) {
@@ -916,7 +973,7 @@ const HANDLERS = {
         const q = s.quests[ready.id];
         if (q?.status === 'active' && !q.journey) emit({ t: 'quest.journey', d: { id: q.id, at: s.scene.at } });
         // 4.3.0-c.6.6.2: its companion travels with him, also where the road has not reached its end yet (world.js)
-        const go = { seq: c.seq, to: null, name: `the established journey for "${ready.label}"`, hall: false, newName: 'the established journey', journey: ready.label, with: ready.companion ? [ready.companion] : [], ...(envx?.c ? { along: true } : {}), ...(chosenRelation(c) ? { relation: chosenRelation(c) } : {}) };
+        const go = { seq: c.seq, to: null, name: `the established journey for "${ready.label}"`, hall: false, newName: 'the established journey', journey: ready.label, with: ready.companion ? [ready.companion] : [], ...(envx?.c ? { along: true } : {}), ...(chosenRelation(c) ? { relation: chosenRelation(c) } : {}), ...cond };
         if (envx?.c && rulesetOf(s) >= 2) Object.assign(go, stepFields(s, go));
         stepCompany(s, go, c, envx);
         ctx.auth.go = go;
@@ -925,22 +982,72 @@ const HANDLERS = {
         ctx.auth.roam = true;
         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, content.rules.time.travel_cap_min);
         const leg = roadLeg(s, content, c, ctx, go, emit);
-        if (leg?.halt) return { status: 'authorized', line: `DEPARTS/CONTINUES — the already-established journey of "${ready.label}"${ready.companion ? ` with ${entityLabel(s, ready.companion)}` : ''}.${HALTED('its destination')}` };
-        return { status: 'authorized', line: `DEPARTS/CONTINUES — the already-established journey of "${ready.label}"${ready.companion ? ` with ${entityLabel(s, ready.companion)}` : ''}; carry routine travel forward in THIS reply until they reach the destination or a concrete event creates a real decision/stop. Scenery, harmless conversation and uneventful road are not reasons to stop and ask the player to say "continue" again.` };
+        if (leg?.halt) return { status: 'authorized', line: `DEPARTS/CONTINUES — the already-established journey of "${ready.label}"${ready.companion ? ` with ${entityLabel(s, ready.companion)}` : ''}.${HALTED('its destination')}${termsLine(s, cond, s.scene.at, c.alone === true && !!go.followers?.length)}` };
+        return { status: 'authorized', line: `DEPARTS/CONTINUES — the already-established journey of "${ready.label}"${ready.companion ? ` with ${entityLabel(s, ready.companion)}` : ''}; carry routine travel forward in THIS reply until they reach the destination or a concrete event creates a real decision/stop. Scenery, harmless conversation and uneventful road are not reasons to stop and ask the player to say "continue" again.${termsLine(s, cond, s.scene.at, c.alone === true && !!go.followers?.length)}` };
     },
     go(s, content, c, ctx, emit, envx) {
         if (s.encounter) return { status: 'refused', reason: 'not during a fight', line: 'CANNOT GO — not while the fight runs.' };
+        // P1 (review round 2): this command of the message as planned – the search it hands on names it (via), so that the search
+        // counts every other way of the message as his own way, as in E2 (never another command of the same seq)
+        const self = c;
         // Fachplan Reise/Ort/Szene §3.9 (E2, B10): the relation the HUD or the engine chose for its step (reach, enter, continue;
         // approach = to a Dungeon's gate, below); the words of a free text keep their adapters until E3
-        const chosen = chosenRelation(c);
+        let chosen = chosenRelation(c);
         // .277 (User21 R2-08, M55 "*i walk towards the mound*"): a focus in this scene named "within" the place he is at (or
         // a place around it) says nothing more than the focus alone: the same local approach as without it. A focus
         // "within" another place stays refused below
         if (typeof c.to?.scene === 'string' && c.within && lineage(s, s.scene.at).includes(c.within)) c = { ...c, within: null };
+        // Fachplan Reise/Ort/Szene §3.1/§3.2/§3.9 (E3): on the planner path the relation the planner chose decides the step, with
+        // the authority of the HUD's: continue goes on along his stored way (the journey that stopped short of its destination,
+        // the one the planner's catalog names, else his stored journey or goal), search is the search of the area he is in
+        // (one search, the activity's: its check, its step, his search for a trade), exit goes out into the place around him.
+        // The destination the planner wrote stays his choice (L10: a relation it misread ends in a safe partial success, never
+        // in another destination or none): a continue or an exit to a place of its own is his way there (reach)
+        const plan = !!envx?.c && rulesetOf(s) >= 2;
+        const cond = plan ? stepTerms(s, content, c) : {};
+        const origin = ctx.auth.gos.at(-1)?.to || s.scene.at;
+        const asReach = () => { chosen = 'reach'; c = { ...c, relation: 'reach' }; };
+        if (plan && chosen === 'continue') {
+            // the stored way: only where `to` names no destination of its own or names that way's own destination
+            const stored = s.places[s.scene.approaching] ? s.scene.approaching : null;
+            const own = c.to == null ? null : namedPlace(s, c.to);
+            const goal = stored ? null : continueOptions(s, { c: true });
+            // review round 2: the place he is at names no destination of its own either (as exit reads it): the stored way
+            if (c.to == null || own === origin || (stored && own === stored)) {
+                if (!stored) return HANDLERS['journey.continue'](s, content, c, ctx, emit, envx);
+                c = { ...c, to: stored, within: null };
+            } else if (!stored && own && goal.length === 1 && goal[0].place === own) return HANDLERS['journey.continue'](s, content, c, ctx, emit, envx);
+            else asReach();
+        }
+        if (plan && chosen === 'search' && (typeof c.to !== 'string' || lineage(s, origin).includes(c.to))) {
+            const what = String(c.to?.scene ?? c.to?.new ?? '').trim() || null;
+            // §4.6/6, §7.2 (E3): the planner's prerequisite, guide and "alone" go with the step his search makes (its arrival
+            // gated, its followers left behind), and its line says so
+            const mark = plannerMark(s, content, c.mark, origin);
+            const r = HANDLERS.activity(s, content, { seq: c.seq, type: 'activity', kind: 'search', what, minutes: null, until: null, quote: c.quote, ...(c.needs != null ? { needs: c.needs } : {}),
+                relation: 'search', ...cond, ...(typeof c.alone === 'boolean' ? { alone: c.alone } : {}), ...(mark ? { mark } : {}), via: self }, ctx, emit, envx);
+            const step = [...(ctx.auth.local || []), ...ctx.auth.gos].find((x) => x.seq === c.seq);
+            const terms = step ? termsLine(s, cond, origin, c.alone === true && !!step.followers?.length) : '';
+            return terms && r.line && !r.line.includes(terms) ? { ...r, line: `${r.line}${terms}` } : r;
+        }
+        if (plan && chosen === 'exit') {
+            // §3.3: out into a place around him (a place of his own chain, below the land) is his exit to it; another known place
+            // is his way there; else the place around him he comes out into – where none is, the go as without a relation
+            const to = typeof c.to === 'string' && s.places[c.to] ? c.to : null;
+            const around = !!to && to !== origin && lineage(s, origin).includes(to) && !['realm', 'region'].includes(s.places[to].kind);
+            if (around) c = { ...c, within: null };
+            else if (to && to !== origin) asReach();
+            else {
+                const out = exitOf(s, content, origin);
+                if (out) c = { ...c, to: out, within: null };
+                else if (c.to == null || to === origin) return { status: 'refused', reason: 'nothing to go out of', done: true, line: `NOTHING TO DO — he is out in the open at ${placeName(s, origin)} already.` };
+                else { chosen = null; c = { ...c, relation: null }; }
+            }
+        }
         // A known doorway on the exterior site is a waypoint. When the
         // player explicitly enters the named destination, keep its entry rules.
         const approaching = approachingHere(s);
-        if (approaching && !c.within && typeof c.to === 'string' && lineage(s,c.to).includes(s.scene.at)) {
+        if (approaching && !chosen && !c.within && typeof c.to === 'string' && lineage(s,c.to).includes(s.scene.at)) {
             const entry = normText(c.quote).split(/\s+(?:via|through|down|using)\s+/i)[0];
             const name = placeName(s,approaching);
             if (entry.endsWith(normText(name)) && entersThisDungeon(entry,name)
@@ -957,38 +1064,75 @@ const HANDLERS = {
                 c={...c,to:{new:c.to.scene}};
 
         }
+        // §3.1 (E3): a step to something of the area he is in – a standpoint he goes up to (approach), something shown before (a
+        // MARKS anchor, reach or enter) – is a local step, whatever words name it; a place he knows, or a new place named for
+        // a way of his, stays a way (gos)
+        const mark = plan ? plannerMark(s, content, c.mark, origin) : null;
+        // §7.1 (review of E3): such a way without a relation is a reach, the default of a go that is no {scene} and no within
+        // (planner.js parsePlan takes a go to null with a sign of MARKS)
+        if (mark && !chosen && (c.to == null || c.to === origin)) asReach();
+        // §7.1 (E3): a way to an anchor of the area names no destination of its own – `to` null, or the place he is at, is that
+        // anchor (never "already here")
+        if (mark && ['approach', 'reach', 'enter'].includes(chosen) && c.to === origin) c = { ...c, to: null };
+        if (plan && typeof c.to !== 'string' && typeof c.to?.scene !== 'string' && !c.within && (chosen === 'approach' || (mark && ['reach', 'enter'].includes(chosen))))
+            c = { ...c, to: { scene: String(c.to?.new || s.threads?.[mark]?.text || '').trim().slice(0, 200) } };
         if (typeof c.to?.scene === 'string') {
             const focus = c.to.scene.trim();
             if (!focus || focus.length > 200) return {status:'refused', reason:'no local focus', line:'CANNOT GO — a local approach needs a focus in this scene.'};
             if (c.within) return {status:'refused', reason:'focus in another place', line:`CANNOT GO — a local approach stays in this scene; "${focus.slice(0, 80)}" was placed in ${s.places[c.within] ? placeName(s, c.within) : 'another place'}, where he is not. Nothing moved.`};
+            // §3.2/§3.7 (E3): reach or enter something here – an anchor he goes to (its place out in the open, the inside behind its
+            // way if nothing stops him), or a focus nothing identifies (out in the open only); a receipt as for any way of his
+            if (plan && (chosen === 'reach' || chosen === 'enter')) {
+                const scope = scopeOf(s, content, origin);
+                const step = { seq: c.seq, relation: chosen, at: origin, focus, scope: scope.id, ...(mark ? { mark } : {}),
+                    ...(following(s).some((m) => m.standard) ? { followers: following(s).filter((m) => m.standard).map((m) => m.who), solo: goesAlone(c) } : {}),
+                    stealth: c.manner?.kind === 'stealth' || !!c.sneak, ...cond };
+                const bound = boundMark(s, content, step);
+                if (bound) step.mark = bound;
+                ctx.auth.local = [...(ctx.auth.local || []), step];
+                ctx.expectedKeys[String(c.seq)] = 'go';
+                const sign = step.mark ? s.threads?.[step.mark] : null;
+                const bounds = sign ? `show where he actually gets – up to what was shown before (${String(sign.text).slice(0, 120)}), or in through its way if nothing stops him${chosen === 'enter' ? '; stopped before it, he is at it' : ''}`
+                    : scope.kind === 'dungeon' ? `he stays at ${placeName(s, origin)}: his standpoint changes within it`
+                        // §3.3/V8: out of the building only to the place his words name (movement.js localEnd), never another one
+                        : scope.kind === 'building' ? `show where he actually gets – up to it within ${placeName(s, scope.id)}, or out to it where it lies in the open of ${placeName(s, settlementOf(s, origin))}; no other place of ${placeName(s, settlementOf(s, origin))} instead, and going inside another place is not this step`
+                            : `show where he actually gets – up to it, out in the open of ${placeName(s, scope.id)}; going inside is not this step`;
+                return { status: 'authorized', line: `GOES — to ${focus}: ${bounds}; no other place is reached in this reply.${step.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}${termsLine(s, cond, origin, c.alone === true && !!step.followers?.length)}` };
+            }
             // The narration can cover several ordinary steps. Only its final standpoint persists.
             if (ctx.auth.approach) delete ctx.expectedKeys[String(ctx.auth.approach.seq)];
             const previous = ctx.auth.gos.at(-1);
             ctx.auth.approach = {seq:c.seq, at:previous ? previous.to : s.scene.at,
-                focus, ...(following(s).some(m=>m.standard) ? {followers:following(s).filter(m=>m.standard).map(m=>m.who), solo:travelsAlone(c)} : {}), stealth:c.manner?.kind === 'stealth' || !!c.sneak};
+                focus, ...(following(s).some(m=>m.standard) ? {followers:following(s).filter(m=>m.standard).map(m=>m.who), solo:goesAlone(c)} : {}), stealth:c.manner?.kind === 'stealth' || !!c.sneak};
             // Fachplan Reise/Ort/Szene §3.1/§3.9 (E1): the approach is a local step (outcome.auth.local); its anchor is the
             // planner's mark or the one shown sign of the area his words speak of (movement.js boundMark). Until E4a the
             // same step is kept as auth.approach for the readers that still use it. Only where the world resolves local
             // steps (the planner path of Ruleset 2): a campaign of before keeps its approach as it was, without authority
-            const local = envx?.c && rulesetOf(s) >= 2 ? { ...ctx.auth.approach, relation: 'approach', scope: scopeOf(s, content, ctx.auth.approach.at).id } : null;
+            // E3: the relation the planner chose itself (chosen: no adapter of today's form takes its arrival over, world.js), its
+            // conditions (after, guide) and its mark as far as it is an anchor of the area
+            const local = envx?.c && rulesetOf(s) >= 2 ? { ...ctx.auth.approach, relation: 'approach', scope: scopeOf(s, content, ctx.auth.approach.at).id, ...(chosen === 'approach' ? { chosen: true } : {}), ...cond } : null;
             if (local) {
-                const mark = boundMark(s, content, { ...local, mark: typeof c.mark === 'string' ? c.mark : null });
-                if (mark) local.mark = mark;
+                const bound = boundMark(s, content, { ...local, mark });
+                if (bound) local.mark = bound;
                 ctx.auth.local = [...(ctx.auth.local || []).filter((x) => x.relation !== 'approach'), local];
                 ctx.auth.approach = local;
             }
             ctx.expectedKeys[String(c.seq)] = 'approach';
             // OR282-B03/C05: the line promises only what the world takes over (movement.js localReach): a site of this
             // settlement, or no other place at all; a way beyond it is a journey of his own
-            const reach = localReach(s, ctx.auth.approach.at);
+            // E3: an approach the planner chose goes up to its standpoint or the anchor's place, never to another site (§3.2)
+            const reach = local?.chosen ? null : localReach(s, ctx.auth.approach.at);
             // Fachplan Reise/Ort/Szene §3.7 (E1): the line promises no more than the world takes over – the anchor's place
             // out in the open when his approach goes to a sign shown before (movement.js localEnd), never its inside
             const sign = local?.mark ? s.threads?.[local.mark] : null;
             const bounds = reach ? `if the way takes him to a site of ${placeName(s, reach)}, show his actual arrival there; he does not leave ${placeName(s, reach)} in this reply`
                 : sign ? `he may get to what was shown before (${String(sign.text).slice(0, 120)}) and stand at it, out in the open; going in or through is not this step, and no other place is reached in this reply`
                     : `he stays at ${placeName(s, ctx.auth.approach.at)}: his standpoint changes within it, and no other place is reached in this reply`;
-            return {status:'authorized', line:`LOCAL APPROACH — ${focus}. Follow the chosen movement; ${bounds}. Going beyond is a journey of its own, not this approach. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.${ctx.auth.approach.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}`};
+            return {status:'authorized', line:`LOCAL APPROACH — ${focus}. Follow the chosen movement; ${bounds}. Going beyond is a journey of its own, not this approach. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.${ctx.auth.approach.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}${local ? termsLine(s, cond, ctx.auth.approach.at, c.alone === true && !!local.followers?.length) : ''}`};
         }
+        // §7.1 (review of E3, L10): a go to null whose sign binds nothing where this step sets out from (a later step of his
+        // message, away from that sign) names no destination at all: no way to "somewhere"; a reply that moves him is refused
+        if (plan && c.to == null) return { status: 'refused', reason: 'no destination', line: 'CANNOT GO — this way names no destination here. Nothing moved.' };
         const wordsFor = typeof c.to?.new === 'string' ? c.to.new : ''; // his words for the place, before any resolution
         const guildTown = envx?.c && rulesetOf(s) >= 2 && guildJourney(s, c);
         if (guildTown) c = { ...c, to: { new: `Guild hall in ${s.places[guildTown].name}` } };
@@ -1031,17 +1175,21 @@ const HANDLERS = {
             c = {...c,to:roomRoot,relation:'approach'};
         }
         // Patch 8: at a Dungeon's gate, going "in" (the Dungeon he stands at) is the step past the gate into its first part
-        if (envx?.c && typeof c.to === 'string' && c.to === s.scene.at && s.places[c.to]?.dungeon?.real) c = { ...c, to: { new: `the way into ${placeName(s, c.to)}` } };
+        // (Fachplan Reise/Ort/Szene §7.2, E3: not where the relation chosen is approach – he stays on this side of the gate; review
+        // round 2: the conversion is marked – this step is the way in, whatever relation reads it below)
+        if (envx?.c && typeof c.to === 'string' && c.to === s.scene.at && s.places[c.to]?.dungeon?.real && chosen !== 'approach') c = { ...c, to: { new: `the way into ${placeName(s, c.to)}` }, wayIn: true };
         // .190 (B5, src/v4/sections.js): in a Living Dungeon a part he has not seen is the engine's next section of the
         // level's track (previewed now, made only by the confirmed arrival); a part he knows by his words for it first
         let section = null;
         if (c.gateFirst) c = { ...c, relation: 'approach' }; // the HUD's gate before .285 (travel_options.js)
         let crossing = false;
+        // E3 (§3.9, §7.2): the relation chosen (planner, HUD) decides between gate and entry; the words of his message only where
+        // none was chosen (entersThisDungeon, GATE_WORDS, ENTER: adapters until E4b)
         if (envx?.c && rulesetOf(s) >= 2 && roomRoot && c.to === roomRoot && c.relation !== 'approach'
-            && trueDungeonOf(s, s.scene.at) !== roomRoot && entersThisDungeon(c.quote, placeName(s, roomRoot))) {
+            && trueDungeonOf(s, s.scene.at) !== roomRoot && (chosen === 'enter' || (!chosen && entersThisDungeon(c.quote, placeName(s, roomRoot))))) {
             // An explicit crossing from outside uses the same gate and first section as entry from the gate.
             for (const event of establishEvents(s, content, roomRoot)) emit(event);
-            const terms = gateCheck(s,content,roomRoot,{group:entryGroup(s,{c:!!envx?.c,alone:travelsAlone(c)})});
+            const terms = gateCheck(s,content,roomRoot,{group:entryGroup(s,{c:!!envx?.c,alone:goesAlone(c)})});
             // He can still travel to a closed or unpaid gate. Its own offer is
             // established there, once arrival is confirmed, never out on the road.
             if (terms) c = {...c,relation:'approach'};
@@ -1050,9 +1198,12 @@ const HANDLERS = {
             if (first?.to) c = { ...c, to: first.to };
             else if (first?.preview) section = first.preview;
         }
-        // at its gate only going in is a step into it (the keeper's watch-house by the gate is the gate)
+        // at its gate only going in is a step into it (the keeper's watch-house by the gate is the gate). Review round 2 and final
+        // check (§7.2, §3.2, canon §1): the way in is his way to the Dungeon itself (wayIn, above: its reach or entry); a reach,
+        // continue or entry to another new place (the watermill's door) keeps the words of today's adapter as without a relation
+        // (ENTER, also the catalog's {new:"on"}) – a way to that place, never the step past the gate (an approach never is one)
         if (envx?.c && rulesetOf(s) >= 2 && typeof c.to?.new === 'string' && livingOf(s, trueDungeonOf(s, s.scene.at))
-            && (s.scene.at !== trueDungeonOf(s, s.scene.at) || ENTER.test(normText(`${c.to.new} ${c.quote || ''}`)))) {
+            && (s.scene.at !== trueDungeonOf(s, s.scene.at) || c.wayIn || (chosen !== 'approach' && ENTER.test(normText(`${c.to.new} ${c.quote || ''}`))))) {
             const named = dungeonGo(s, c);
             if (named.refuse) return named.refuse;
             if (!named.to) {
@@ -1091,19 +1242,20 @@ const HANDLERS = {
         // return to the inn"): its arrival is his step's, never one the story is free to tell
         if (known && c.to === s.scene.at && envx?.c && rulesetOf(s) >= 2 && ctx.auth.gos.some((g) => (g.seq ?? 0) < (c.seq ?? 0) && g.to !== c.to)) {
             const name = placeName(s, c.to);
-            const back = { seq: c.seq, to: c.to, name, hall: !!hallOf(s, c.to), newName: null, back: true };
+            // E3 (§4.6/6): with what it waits for, as any step of his
+            const back = { seq: c.seq, to: c.to, name, hall: !!hallOf(s, c.to), newName: null, back: true, ...cond };
             Object.assign(back, stepFields(s, back));
             // .281 (GPT-280-01, ENT-313): the way back is a step he walks too; whoever followed him there comes back with him
             stepCompany(s, back, c, envx);
             ctx.auth.gos.push(back);
             ctx.expectedKeys[String(c.seq)] = 'go';
             ctx.auth.timeCap = Math.max(ctx.auth.timeCap, ctx.auth.gos.some((g) => g.to && !sameSettlement(s, g.to, c.to)) ? content.rules.time.travel_cap_min : content.rules.time.default_cap_min);
-            return { status: 'authorized', line: `RETURNS — to ${name} after the steps before (the story decides whether he gets back).` };
+            return { status: 'authorized', line: `RETURNS — to ${name} after the steps before (the story decides whether he gets back).${plan ? termsLine(s, cond, origin, c.alone === true && !!back.followers?.length) : ''}` };
         }
         if (known && c.to === s.scene.at) return { status: 'refused', reason: 'already here', done: true, line: `NOTHING TO DO — he is already at ${placeName(s, c.to)}.` };
         if (envx?.c && rulesetOf(s) >= 2 && !ctx.auth.gos.length && c.within === s.scene.at && s.places[c.within]?.dungeon?.real) {
             const entry = section || (known && positionOf(s, c.to));
-            if (entry?.root === c.within && entry.level === 1 && entry.k === 1 && entersThisDungeon(c.quote, placeName(s, c.within)))
+            if (entry?.root === c.within && entry.level === 1 && entry.k === 1 && (chosen === 'enter' || c.wayIn || (chosen !== 'approach' && entersThisDungeon(c.quote, placeName(s, c.within)))))
                 c = { ...c, within: null };
         }
         if (c.within != null && (!envx?.c || rulesetOf(s) < 2 || known || !s.places[c.within]?.population || !lineage(s, s.scene.at).includes(c.within)))
@@ -1112,7 +1264,7 @@ const HANDLERS = {
         const t = content.rules.time;
         const inside = known && !!dungeonOf(s, s.scene.at) && dungeonOf(s, s.scene.at) === dungeonOf(s, c.to);
         const cap = !known ? t.unknown_place_cap_min : inside || sameSettlement(s, c.to, s.scene.at) ? t.default_cap_min : t.travel_cap_min;
-        const go = { seq: c.seq, to: known ? c.to : null, name, hall: known && !!hallOf(s, c.to), newName: known ? null : name, ...(chosen ? { relation: chosen } : {}),
+        const go = { seq: c.seq, to: known ? c.to : null, name, hall: known && !!hallOf(s, c.to), newName: known ? null : name, ...(chosen ? { relation: chosen } : {}), ...cond,
             ...((guildCandidate || (envx?.c && rulesetOf(s) >= 2 && known && guildDestination(s, name, settlementOf(s, c.to), { allowNew: true })?.candidate))
                 ? { guild_candidate: true, guild_settlement: guildSettlement || (known ? settlementOf(s, c.to) : null) } : {}) };
         if (c.within) {
@@ -1134,7 +1286,7 @@ const HANDLERS = {
             : ctx.pulse && known && settlementOf(s, s.scene.at) && !sameSettlement(s, legTo, s.scene.at)
                 && !(trueDungeonOf(s, legTo) && trueDungeonOf(s, legTo) !== legTo) ? 'leg' : null;
         if (startsJourney && ready.companion) go.with = [ready.companion];
-        if (roadKind === 'road' && !ctx.auth.journey && !startsJourney) Object.assign(go, companionOf(s, envx, travelsAlone(c)));
+        if (roadKind === 'road' && !ctx.auth.journey && !startsJourney) Object.assign(go, companionOf(s, envx, goesAlone(c)));
         // .278 B1 (1A/1B, Fachplan B V-a): the window of a leg is decided before anything that depends on the way: on the
         // way out from a town before the Dungeon is entered, its gate checked, its fee asked and its encounter reserved
         // (and before the traps of its way); a leg out of a Dungeon only after the traps of the way out (below)
@@ -1150,7 +1302,7 @@ const HANDLERS = {
         if (envx?.c && rulesetOf(s) >= 2) {
             // .285 (Fachplan Reise/Ort/Szene §3.9, E2): the relation of a step to a true Dungeon – to its gate (approach: it ends
             // there), in through it (enter: the crossing), else to it by its name (reach: its gate, or its first part, canon §1)
-            if (known && s.places[c.to]?.dungeon?.real) go.relation = c.relation === 'approach' || (GATE_WORDS.test(`${wordsFor} ${c.quote || ''}`) && !entersThisDungeon(c.quote,placeName(s,c.to))) ? 'approach' : crossing ? 'enter' : 'reach';
+            if (known && s.places[c.to]?.dungeon?.real) go.relation = c.relation === 'approach' || (!chosen && GATE_WORDS.test(`${wordsFor} ${c.quote || ''}`) && !entersThisDungeon(c.quote,placeName(s,c.to))) ? 'approach' : crossing ? 'enter' : 'reach';
             else if (crossing) go.relation = 'enter';
             if (section) go.section = section;
             Object.assign(go, stepFields(s, go));
@@ -1159,6 +1311,9 @@ const HANDLERS = {
             // .281 (GPT-280-01): the walk to its gate is a step out on the land like any other (until .280 nobody followed)
             stepCompany(s, go, c, envx);
         }
+        // §3.7 (E3): what the planner's fields add to every line of this step, as World takes them over (§4.6/6: its way is
+        // drawn as any, its arrival waits for what it waits for)
+        const only = plan ? termsLine(s, cond, origin, c.alone === true && !!go.followers?.length) : '';
         ctx.auth.go = go;
         ctx.auth.gos.push(go);
         travelManner(c, go, ctx);
@@ -1174,7 +1329,7 @@ const HANDLERS = {
         // booked (no gate, fee, reservation or trap), and every later step of the message is refused ('road halted')
         if (claim?.halt) {
             if (resumable(s, ctx, known, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
-            return { status: 'authorized', line: `GOES — toward ${name}: on the way something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.` };
+            return { status: 'authorized', line: `GOES — toward ${name}: on the way something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.${only}` };
         }
         // §5.8: what this authorized GO seeks (a local hunt exploration, a habitat, a hunt's place)
         if (ctx.pulse) for (const x of goSought(s, go, c)) pulseSought(ctx, x);
@@ -1237,7 +1392,7 @@ const HANDLERS = {
             const out = ctx.halt ? (pulseLeg(ctx, c, go, s), null) : pulseClaimLeg(s, content, ctx, emit, c, go, ctx.env.commands);
             if (out?.halt) {
                 if (resumable(s, ctx, known, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
-                return { status: 'authorized', line: `GOES — toward ${name}: he leaves ${placeName(s, trueDungeonOf(s, s.scene.at))} by the way he knows${passedTraps ? ' (the hidden danger told below springs on it)' : ''}; out on the land beyond its gate something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.` };
+                return { status: 'authorized', line: `GOES — toward ${name}: he leaves ${placeName(s, trueDungeonOf(s, s.scene.at))} by the way he knows${passedTraps ? ' (the hidden danger told below springs on it)' : ''}; out on the land beyond its gate something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.${only}` };
             }
         }
         // Patch 7: back through rooms he knows, every way open: told in passing, no new decision on the way
@@ -1251,14 +1406,23 @@ const HANDLERS = {
         if (there.length && rulesetOf(s) >= 2) ctx.knownAt[String(c.seq)] = there.map((p) => p.id);
         if (there.length) ctx.extra.push(`KNOWN AT ${name} (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): ${there.map((p) => `${p.label} (${p.id})`).join(' · ')}`);
         // Patch 8 (pacing): a way he chose is carried to its end, never stopped for what changes nothing
-        if (section) return { status: 'authorized', line: `GOES — on into ${section.down ? `level ${section.level} of ${placeName(s, section.root)}, down the way at the end of level ${section.level - 1}` : `part ${section.k} of level ${section.level} of ${placeName(s, section.root)}`} (the engine's next part: the story names and shapes it; it tells no other room, passage, stair or level). ${section.from === section.root ? 'Respect a stated stop outside. If he crosses, end the walk in this section.' : 'Stop in this section.'} Leave the next movement and any answer to Alaric.` };
+        if (section) return { status: 'authorized', line: `GOES — on into ${section.down ? `level ${section.level} of ${placeName(s, section.root)}, down the way at the end of level ${section.level - 1}` : `part ${section.k} of level ${section.level} of ${placeName(s, section.root)}`} (the engine's next part: the story names and shapes it; it tells no other room, passage, stair or level). ${section.from === section.root ? 'Respect a stated stop outside. If he crosses, end the walk in this section.' : 'Stop in this section.'} Leave the next movement and any answer to Alaric.${only}` };
         // R3a (UI-1): once the stop of this step is fixed, no line of it has him reach the destination in this reply
-        if (stopAt) return { status: 'authorized', line: `GOES — toward ${name}: the walk ends in ${placeName(s, stopAt)} (THE WAY below); ${name} is not reached in this reply. Leave the next movement to Alaric.` };
+        if (stopAt) return { status: 'authorized', line: `GOES — toward ${name}: the walk ends in ${placeName(s, stopAt)} (THE WAY below); ${name} is not reached in this reply. Leave the next movement to Alaric.${only}` };
         const knownDungeonWay = envx?.c && inside && trueDungeonOf(s, c.to);
         const pace = knownDungeonWay ? ' Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.' :
             envx?.c ? ' Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.' : '';
-        if (sought) return { status: 'authorized', line: `GOES — on to find a way to ${sought}: he knows of it, not of a way there; he gets there only by a way the story shows him find (a stair, a door, a passage), never straight.${pace}` };
-        return { status: 'authorized', line: `GOES — to ${name} (the story decides whether and where he arrives).${pace}` };
+        // §3.7 (E3): an exit says where it goes out into (out of a Dungeon's part it is the way back to its gate, the topology's:
+        // the line of any way there); an approach to a building he knows goes up to it and stops before it, where World's cut
+        // books him (movement.js stepsAllow, approachFront): the line promises no more (V8)
+        if (sought) return { status: 'authorized', line: `GOES — on to find a way to ${sought}: he knows of it, not of a way there; he gets there only by a way the story shows him find (a stair, a door, a passage), never straight.${pace}${only}` };
+        if (plan && go.relation === 'exit') return { status: 'authorized', line: `GOES — out into ${name}: show where he actually gets – out of where he is, into ${name} or a place of it out in the open; he goes into no other building in this reply.${pace}${only}` };
+        if (plan && go.relation === 'approach' && known && !go.enter?.root && placeSide(s, content, c.to) !== 'outside' && !lineage(s, s.scene.at).includes(c.to)) {
+            const front = approachFront(s, content, c.to);
+            const at = front && front !== s.scene.at ? `out in ${placeName(s, front)}` : `where he is, at ${placeName(s, s.scene.at)}`;
+            return { status: 'authorized', line: `GOES — up to ${name}: he may get to its door and stand at it, ${at}; going in is not this step, and no other place is reached in this reply.${pace}${only}` };
+        }
+        return { status: 'authorized', line: `GOES — to ${name} (the story decides whether and where he arrives).${pace}${only}` };
     },
     // Patch 2: his goals are his own decisions (src/v4/intents.js); setting one changes nothing in the world
     'intent.set'(s, content, c, ctx, emit) {
@@ -1304,11 +1468,11 @@ const HANDLERS = {
             const line = campLine(s, view);
             if (view.far) return { status: 'resolved', done: true, line };
             if (view.approach) {
-                if (ctx.env.commands.some(cmd => cmd.type === 'go')) {
+                if (ctx.env.commands.some(cmd => cmd.type === 'go' && cmd !== c.via)) {
                     ctx.camp = {...view, approach:false, far:true, free:false};
                     return {status:'resolved', line:'The separate travel step decides the route. No camp items are established from this viewpoint.'};
                 }
-                const go = HANDLERS.go(s, content, {seq:c.seq, type:'go', to:{new:view.name}, relation:'reach', quote:c.quote}, ctx, emit, envx);
+                const go = HANDLERS.go(s, content, {seq:c.seq, type:'go', to:{new:view.name}, relation:'reach', quote:c.quote, ...searchTerms(c), ...(c.relation === 'search' && typeof c.alone === 'boolean' ? { alone: c.alone } : {})}, ctx, emit, envx);
                 if (go.status !== 'authorized' || !ctx.auth.gos.length) {
                     ctx.camp = {...view, approach:false, far:true, free:false};
                     return go;
@@ -1340,11 +1504,11 @@ const HANDLERS = {
             // refusal or a postponement; a continuation bound to a guide or a prerequisite) or a direct veto of his own words
             // (holdPosition); a question is no command at all (the planner, agency.js). No receipt is asked of the extractor
             const here = s.scene.at, town = found.town, frame = envx?.frame;
-            const own = (ctx.env?.commands || []).some((x) => x !== c && ['go', 'journey.continue'].includes(x.type)) || ctx.auth.gos.length || ctx.auth.approach;
+            const own = (ctx.env?.commands || []).some((x) => x !== c && x !== c.via && ['go', 'journey.continue'].includes(x.type)) || ctx.auth.gos.length || ctx.auth.approach;
             const limit = frame === 'stay' || (!!frame && typeof frame === 'object' && !!(frame.with || frame.after)) || holdPosition.test(String(envx?.text || ''));
             const step = !own && !limit && rulesetOf(s) >= 2 && localReach(s, here) === town;
             if (step && here !== town && placeSide(s, content, here) === 'inside') {
-                const go = { seq: c.seq, to: town, name: placeName(s, town), hall: false, newName: null, relation: 'exit', search: { seq: c.seq } };
+                const go = { seq: c.seq, to: town, name: placeName(s, town), hall: false, newName: null, relation: 'exit', search: { seq: c.seq }, ...searchTerms(c), ...searchMark(c) };
                 Object.assign(go, stepFields(s, go));
                 stepCompany(s, go, c, envx);
                 ctx.auth.go = go;
@@ -1354,11 +1518,17 @@ const HANDLERS = {
             }
             if (step) {
                 ctx.auth.local = [...(ctx.auth.local || []), { seq: c.seq, relation: 'search', at: here, scope: town, search: { seq: c.seq, what: String(c.what || c.quote || '').slice(0, 120), trades: found.trades, open: found.open },
-                    ...(following(s).some((m) => m.standard) ? { followers: following(s).filter((m) => m.standard).map((m) => m.who) } : {}) }];
+                    ...(following(s).some((m) => m.standard) ? { followers: following(s).filter((m) => m.standard).map((m) => m.who), ...searchSolo(c) } : {}), ...searchTerms(c), ...searchMark(c) }];
                 return { status: 'resolved', reason: 'ordinary trade', line: `FINDS — ${found.line} Show the trades he can see or is pointed to as places he may go; ${FINDS_STEP}` };
             }
             return { status: 'resolved', reason: 'ordinary trade', done: true, line: `FINDS — ${found.line} Show the trades he can see or is pointed to as places he may go; he decides where to go, nothing is entered, bought or sold yet.` };
         }
+        // §4.6/6 (E3, review round 2): his go with relation search that waits for a prerequisite (after) is no search yet – its check,
+        // its find and its record would come before the story shows the prerequisite, which the story may never reach (E2's rule 1:
+        // a condition for later is no action now). It is held, and said in this turn: nothing rolled, found, recorded or stepped.
+        // His search for a trade keeps its way, which waits for the condition (above); with only a guide it runs (its arrival waits)
+        if (c.relation === 'search' && c.after && c.kind === 'search')
+            return { status: 'refused', reason: 'waits for its prerequisite', line: `SEARCHES ${c.what ? String(c.what).slice(0, 80) : 'here'} only once ${c.after}: not in this reply; nothing of it is found yet.` };
         // Prototype C: rest or sleep without a duration or an end is a question; nothing passes, nothing is recovered
         if (envx?.c && RESTING.has(c.kind) && !engineMinutes(content, s, c)) {
             return { status: 'clarify', reason: 'how long?', line: `CLARIFY — How long does he want to ${c.kind}? Name a duration ("for 2 hours") or an end ("until ${c.kind === 'sleep' ? 'morning' : 'evening'}").` };
@@ -1413,11 +1583,12 @@ const HANDLERS = {
         // Fachplan Reise/Ort/Szene §3.2/§3.9 (E1): a search, a gathering or an errand without a way of its own in this message
         // is a local step: it may find a place of the area he is in (the habitat, the settlement, the land around him),
         // never take him into another settlement, a Dungeon or a known place elsewhere (movement.js localEnd)
-        if (!view && ROAMING.has(c.kind) && envx?.c && rulesetOf(s) >= 2 && !(ctx.env?.commands || []).some((x) => ['go', 'journey.continue'].includes(x.type))) {
+        // (E3: a go whose relation is this search is the search itself, not another way of the message – that one command, c.via)
+        if (!view && ROAMING.has(c.kind) && envx?.c && rulesetOf(s) >= 2 && !(ctx.env?.commands || []).some((x) => x !== c.via && ['go', 'journey.continue'].includes(x.type))) {
             const at = s.scene.at;
             const scope = scopeOf(s, content, at);
             ctx.auth.local = [...(ctx.auth.local || []), { seq: c.seq, relation: 'search', at, scope: scope.id, search: { seq: c.seq, what: String(c.what || c.quote || '').slice(0, 120) },
-                ...(following(s).some((m) => m.standard) ? { followers: following(s).filter((m) => m.standard).map((m) => m.who) } : {}) }];
+                ...(following(s).some((m) => m.standard) ? { followers: following(s).filter((m) => m.standard).map((m) => m.who), ...searchSolo(c) } : {}), ...searchTerms(c), ...searchMark(c) }];
             // §3.7: where his search may lead him, as the world takes it over
             if (scope.kind !== 'dungeon' && scope.kind !== 'building') ctx.extra.push(`SEARCHES — ${String(c.what || 'around').slice(0, 80).replace(/[\s,;:.]+$/, '')} around ${placeName(s, scope.id)}: it may lead him to one place of it out in the open; no other settlement, Dungeon or known place elsewhere.`);
         }

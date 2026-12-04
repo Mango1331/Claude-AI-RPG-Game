@@ -113,7 +113,7 @@ test('"I Fire Lance Barkscorpion B": A books a silent Basic Attack; the planner 
     assert.equal(step.skill, 'mage.flame_lance');
     assert.equal(step.target, B);
     assert.equal(g.state().entities.pc.sheet.mp, mp - 16, 'the engine booked the cost');
-    assert.equal(g.last().plan.version, 'plan-c0.5'); // .281: plan-c0.3 (rule 8b, the camp's watch and shelter fields); .282 K9: plan-c0.4 (move sprint); User24: plan-c0.5 (LOCAL REACH way out)
+    assert.equal(g.last().plan.version, 'plan-c0.6'); // .281: plan-c0.3 (rule 8b, the camp's watch and shelter fields); .282 K9: plan-c0.4 (move sprint); User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation, mark, after, guide, alone in place of LOCAL REACH, CURRENT HABITAT, the gate hint and the travel_frame instruction; its stay a mark of rule 7d since the review of E3)
 });
 
 test('the safety catch: a planner that writes skill:null (Basic Attack) for "Fire Lance" or a typo gets a question, never a silent Basic Attack', async () => {

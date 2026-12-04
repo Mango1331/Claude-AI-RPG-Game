@@ -68,21 +68,51 @@ export const EXAMPLE_MESSAGES = [...EXAMPLES.matchAll(/^MESSAGE: (.*)$/gm)].map(
 const BED_SLEEP = '{"seq":2,"type":"activity","kind":"sleep","what":null,"minutes":null,"until":"morning","quote":"then sleep till morning"}';
 const BED_SLEEP_NEEDS = '{"seq":2,"type":"activity","kind":"sleep","what":null,"minutes":null,"until":"morning","needs":1,"quote":"then sleep till morning"}';
 
-function argSummary(args) {
-    const keys = Object.keys(args || {});
+// Fachplan Reise/Ort/Szene §7.1 (E3): the planner's contract is listed in the planner's prompt only (plan): the optional
+// arguments and the summary written with them (plan_summary). Runtime V4-A's prompt stays as before E3: an argument the
+// contract replaced (legacy: go.within) is listed there only. An unlisted argument is in no prompt (journey.continue takes
+// the go's fields without a word more in either)
+function argSummary(args, plan = false) {
+    const keys = Object.keys(args || {}).filter((k) => !args[k].unlisted && !(plan ? args[k].legacy : args[k].optional));
     return keys.length ? ` {${keys.join(', ')}}` : '';
 }
 
-/** The vocabulary part of the prompt: one line per command (the positive/negative lists are never used here). */
-export function vocabularyText(vocab) {
-    return vocab.commands.map((c) => `- ${c.type}${argSummary(c.args)}: ${c.summary}`).join('\n');
+/**
+ * Fachplan Reise/Ort/Szene §7.1 (E3): the optional arguments of a command (commands.json "optional": true, the go's
+ * relation, mark, after, guide and alone) are taken off it before the schema check; the caller puts the returned ones back
+ * after it. An answer without them is complete, and none of them is ever a reason for a repair. Left out, null or empty,
+ * the command does not carry it (an older answer stays the same command); a value outside its enum, or an alone that is no
+ * boolean, is dropped (the engine's reading of the form stands, as without it); any other value is kept as text – what
+ * names nothing binds nothing (T7: a mark of no shown sign binds no sign, a guide who is not present never goes along).
+ */
+export function optionalArgs(c, args) {
+    const kept = {};
+    for (const [k, spec] of Object.entries(args || {})) {
+        if (!spec.optional || !Object.hasOwn(c, k)) continue;
+        const v = c[k];
+        delete c[k];
+        if (v === null || v === undefined || (typeof v === 'string' && !v.trim())) continue;
+        if (spec.enum) { if (spec.enum.includes(v)) kept[k] = v; }
+        else if (spec.type === 'boolean') { if (typeof v === 'boolean') kept[k] = v; }
+        else kept[k] = typeof v === 'string' ? v : JSON.stringify(v);
+    }
+    return kept;
+}
+
+/**
+ * The vocabulary part of the prompt: one line per command (the positive/negative lists are never used here). plan: the
+ * planner's form (§7.1, E3: its optional arguments and plan_summary).
+ */
+export function vocabularyText(vocab, { plan = false } = {}) {
+    return vocab.commands.map((c) => `- ${c.type}${argSummary(c.args, plan)}: ${(plan && c.plan_summary) || c.summary}`).join('\n');
 }
 
 /**
  * System prompt of the interpreter (the same for every turn; the catalog goes into the user message). needs: the
- * planner's form of the examples (its steps carry "needs", src/v4/planner.js ORDER_RULES).
+ * planner's form of the examples (its steps carry "needs", src/v4/planner.js ORDER_RULES); plan: the planner's form of
+ * the vocabulary (vocabularyText).
  */
-export function interpreterSystem(vocab, { examples = true, needs = false } = {}) {
+export function interpreterSystem(vocab, { examples = true, needs = false, plan = false } = {}) {
     return [
         'You are the command interpreter of a text RPG engine. Translate the PLAYER MESSAGE into engine commands for Alaric, the player character. You decide no outcomes; the engine checks and books them.',
         '',
@@ -90,7 +120,7 @@ export function interpreterSystem(vocab, { examples = true, needs = false } = {}
         ...vocab.rules.map((r) => `- ${r}`),
         '',
         'Commands:',
-        vocabularyText(vocab),
+        vocabularyText(vocab, { plan }),
         '',
         ...(examples ? [needs ? EXAMPLES.replace(BED_SLEEP, BED_SLEEP_NEEDS) : EXAMPLES, ''] : []),
         'Answer with {"commands": [...]}; an empty list when the message contains no such action.',
@@ -215,14 +245,19 @@ function argSchema(spec, ids) {
     return spec.nullable ? N(s) : s;
 }
 
-/** Strict schema of the answer: a list of commands, a discriminated union with the catalog's ids as enums. */
-export function interpreterSchema(vocab, catalog) {
+/**
+ * Strict schema of the answer: a list of commands, a discriminated union with the catalog's ids as enums. toless: a go
+ * whose to may be null – the planner's go that names no destination of its own (§7.1, E3; planner.js parsePlan says when).
+ */
+export function interpreterSchema(vocab, catalog, { toless = false } = {}) {
     const ids = catalogIds(catalog);
     const variants = vocab.commands.map((c) => {
         const props = { seq: I(1), type: E([c.type]) };
         for (const [k, spec] of Object.entries(c.args || {})) {
+            // §7.1 (E3): an optional argument is off the command while it is checked (optionalArgs)
+            if (spec.optional) continue;
             const arg = argSchema(spec, ids);
-            props[k] = c.type === 'go' && k === 'to' ? { anyOf: [...(arg.anyOf || [arg]), O({ scene: S() })] } : arg;
+            props[k] = c.type === 'go' && k === 'to' ? { anyOf: [...(arg.anyOf || [arg]), O({ scene: S() }), ...(toless ? [{ type: 'null' }] : [])] } : arg;
         }
         props.quote = S();
         return O(props);
@@ -301,7 +336,11 @@ export function parseInterpretation(answer, vocab, catalog, { currency = null, t
     if (Array.isArray(value.commands)) {
         for (const c of value.commands) {
             if (!c || typeof c !== 'object') continue;
-            for (const [k, spec] of Object.entries(specs.get(c.type) || {})) if (spec.nullable && c[k] === undefined) c[k] = null;
+            // Fachplan Reise/Ort/Szene §7.1 (E3): the optional arguments are the planner's contract (the go's relation, mark,
+            // after, guide, alone; the same but mark on journey.continue); Runtime V4-A has none of it: they are taken off,
+            // never a repair, and not read – its engine path stays as before E3
+            optionalArgs(c, specs.get(c.type));
+            for (const [k, spec] of Object.entries(specs.get(c.type) || {})) if (spec.nullable && !spec.optional && c[k] === undefined) c[k] = null;
             // Build .144 (S1): words never confirm a payment card (cmd-1.9 dropped the field); an older answer still carrying
             // it is read as the plain pay it also is
             if (c.type === 'pay') delete c.confirmation;

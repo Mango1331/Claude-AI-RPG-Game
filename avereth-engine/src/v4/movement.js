@@ -16,6 +16,7 @@ import { sectionsOf, sectionId } from './sections.js';
 import { placeIdentity, samePlace } from './place_refs.js';
 import { townExposure, placeTrade } from './settlement.js';
 import { normText } from '../util.js';
+import { narratedEvent } from './narration_evidence.js';
 
 /**
  * The fixed fields of a step, decided by the GO handler at authorization.
@@ -282,6 +283,15 @@ export function sectionReport(state, root, id, ref) {
 /** Resolve an X receipt against the same destination/preview used by World. */
 export function reportsEndpoint(state, go, endpoint, ref, content) {
     if (endpoint && samePlace(state, endpoint, ref, content)) return true;
+    // Fachplan Reise/Ort/Szene §3.2 (E3): a way out (exit) reaches what it goes out into at any place of it (his search for a
+    // trade on it keeps the ends of E2, §2.1)
+    if (go?.relation === 'exit' && !go.search && typeof go.to === 'string') return typeof ref === 'string' ? lineage(state, ref).includes(go.to)
+        : typeof ref?.new?.parent === 'string' && lineage(state, ref.new.parent).includes(go.to);
+    // §3.2/§3.7 (E3, review round 2): an approach the planner chose to a building reaches what he chose at its planned end – its
+    // front, or a new place within the front that is no room (World decides its side: stepsAllow)
+    const end = approachEnd(state, content, go);
+    if (end) return typeof ref === 'string' ? atApproachEnd(state, content, end, ref)
+        : !!end.front && ref?.new?.kind !== 'interior' && typeof ref?.new?.parent === 'string' && lineage(state, ref.new.parent).includes(end.front);
     const root = go.section?.root || go.enter?.root;
     return !!root && !go.enter?.gate && (!!go.section || endpoint === firstSection(state,root)) &&
         sectionReport(state,root,endpoint,ref);
@@ -341,8 +351,8 @@ const norm = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
  * {why}. `fresh`: the place is new in this reply; `reached(seq)`: the reply's report says this step reached its target
  * (expected.<seq>.arrived). Dungeon ways (links, seals, gate fee, level) stay the topology's (world.js wayRefused).
  */
-export function allowedArrival(s, steps, to, { fresh = false, forced = false, reached = () => false, shop = null } = {}) {
-    const no = stepsAllow(s, steps, to, { fresh, forced, reached });
+export function allowedArrival(s, steps, to, { fresh = false, forced = false, reached = () => false, shop = null, content = null, open = null } = {}) {
+    const no = stepsAllow(s, steps, to, { fresh, forced, reached, content, open });
     if (no || forced || !shop) return no;
     // User24 (Fachplan §1, §6.2 E2: the otherShop rule, unchanged, as an end of a way): on his way to a place of the
     // settlement he set out in, another shop of it he goes into is no stop short of it (.181 P2-2 stays for a lane, a
@@ -357,17 +367,38 @@ function otherShop(s, steps, to, { fresh = false, start, open = null, content })
     const g = steps.find((x) => x.to && s.places[x.to] && s.places[x.to].kind !== 'settlement' && settlementOf(s, x.to) === town && !lineage(s, x.to).includes(to));
     return g ? `${placeName(s, to)} is another shop than ${placeName(s, g.to)}, where he set out for` : null;
 }
-function stepsAllow(s, steps, to, { fresh = false, forced = false, reached = () => false } = {}) {
+function stepsAllow(s, steps, to, { fresh = false, forced = false, reached = () => false, content = null, open = null } = {}) {
     if (forced || !steps.length || !s.places[to]) return null;
     const here = s.scene.at;
     const up = (id) => lineage(s, id);
     const p = s.places[to];
     // a room of a dungeon (or a building of rooms) he is not in: only by a step that sets out for it
     const roomElsewhere = isRoom(s, to) && dungeonOf(s, to) !== dungeonOf(s, here);
+    // a site this arrival makes is on the side the reply's open mark gives it (arrive.open), else on its kind's
+    const outside = (id) => (id === to && fresh && open === true && p.kind === 'site') || placeSide(s, content, id) === 'outside';
     for (const g of steps) {
         if (g.mode === 'continue' && !g.to) return null; // a stored journey goes on along its own road (canon §2)
         const target = g.to || g.meant || null;
+        // Fachplan Reise/Ort/Szene §3.2 (E3): an approach the planner chose to a place he knows (and is not inside of) goes up
+        // to it, never into it: the place out in the open it opens onto is where it stops (§3.5/2, V6) – where his way passes
+        // it: from inside the building the place belongs to he stays where he is; a true Dungeon's gate keeps its own step
+        if (g.relation === 'approach' && !g.enter?.root && target === to && !outside(to) && !up(here).includes(to)) {
+            const front = approachFront(s, content, to, here, outside);
+            return { why: `he went up to ${p.name}; going in is not this step`, cls: 'limit', ...(front && front !== here ? { gate: front } : {}) };
+        }
+        // §3.2/§3.7 (review round 2): its planned end – the front, or a place out in the open within it (the street at its door) –
+        // is where it ends as he chose, whatever its receipt says; a stop short of the front stays one (below)
+        if (target && target !== to && atApproachEnd(s, content, approachEnd(s, content, g, here), to, { outside: outside(to) }) && to !== here) return null;
         if (target === to || (g.stop && g.stop === to)) return null;
+        // §3.2 exit (E3): out into his surroundings – a place around him up to the one he goes out into, or a place out in the
+        // open of that one; never into another building or room (his search for a trade keeps its own ends, world.js)
+        if (g.relation === 'exit' && !g.search && target) {
+            if ((up(here).includes(to) && up(to).includes(target)) || (up(to).includes(target) && outside(to))) return null;
+            // §3.5/2 ("bei exit die Siedlung", V6): another building or room of the place he went out into is no end of his way
+            // out, the place itself is: World books the cut there, as at an approach's front
+            if (up(to).includes(target) && !up(here).includes(to)) return { why: `he went out into ${s.places[target]?.name || 'the place around him'}; going into ${p.name} is not this step`, cls: 'way', gate: target };
+            continue;
+        }
         if (g.mode === 'within') {
             // a local hunt exploration: the habitat and its parts, never an independent place beside it
             if (g.scope && (to === g.scope || up(to).includes(g.scope))) return null;
@@ -522,23 +553,75 @@ export function boundMark(s, content, step, named = null) {
 }
 
 /**
+ * §3.2/§3.3 exit (E3): the place he goes out into from `at` – a Dungeon's gate from its parts (the way back is its
+ * topology's), else the nearest place around him out in the open (the street or settlement around a building, the mouth
+ * before a den, the land around a hut); null where nothing but the land lies around him.
+ */
+export function exitOf(s, content, at = s.scene?.at) {
+    const root = trueDungeonOf(s, at);
+    if (root && root !== at) return root;
+    return lineage(s, at).slice(1).find((id) => placeSide(s, content, id) === 'outside' && !['realm', 'region'].includes(s.places[id]?.kind)) || null;
+}
+
+/**
+ * §3.5/2 (V6, E3): where an approach to a known place he is not inside of stops – the place out in the open it opens onto,
+ * where his way passes it; null where the building he is in holds it (he stays where he is). One reading for the cut
+ * (stepsAllow) and the line that names it (commands.js).
+ */
+export function approachFront(s, content, to, here = s.scene?.at, outside = (id) => placeSide(s, content, id) === 'outside') {
+    const mine = lineage(s, here);
+    const chain = lineage(s, to).slice(1);
+    const edge = chain.findIndex((id) => outside(id) && !['realm', 'region'].includes(s.places[id]?.kind));
+    return edge >= 0 && !chain.slice(0, edge).some((id) => mine.includes(id)) ? chain[edge] : null;
+}
+
+/**
+ * §3.2/§3.7 (E3, review round 2): the planned end of an approach the planner chose to a place he knows that is no place out in
+ * the open and that he is not inside of (a building) – {front, here}: its front (approachFront), where the line has him stand at
+ * its door; with no front (the building he is in holds it) where he is. null for every other step. One reading for the cut, the
+ * receipt (extract.js), the crediting and the turn end (world.js).
+ */
+export function approachEnd(s, content, g, here = s?.scene?.at) {
+    if (g?.relation !== 'approach' || g.enter?.root || typeof g.to !== 'string' || !s?.places?.[g.to]
+        || placeSide(s, content, g.to) === 'outside' || lineage(s, here).includes(g.to)) return null;
+    return { front: approachFront(s, content, g.to, here), here };
+}
+/** Is `id` that planned end: its front, a place out in the open within the front (the street at its door), else where he is? */
+export function atApproachEnd(s, content, end, id, { outside = placeSide(s, content, id) === 'outside' } = {}) {
+    if (!end || !id) return false;
+    if (!end.front) return id === end.here;
+    // integration of the second review (L10: naming and granularity are never alone a reason): a street an earlier report made
+    // is as much out in the front as one this report makes
+    return id === end.front || (outside && lineage(s, id).includes(end.front));
+}
+
+/**
  * §3.2 May this local step end at `to` (a place id; `fresh`: made by this reply's report)? null when it may, else
  * {why, cls}. cls (L10): 'limit' (his own limit: a standpoint, not inside), 'chosen' (another than the chosen place),
  * 'area' (beyond the area of the step), 'identity' (a place not bound to anything he chose).
  * `realizes`: the anchor the reply says this new place is (X arrive.realizes), `named`: its name in the report.
  */
-export function localEnd(s, content, step, to, { fresh = false, realizes = null, named = null, open = false } = {}) {
+export function localEnd(s, content, step, to, { fresh = false, realizes = null, named = null, open = false, parentFresh = false, marked = false } = {}) {
     const p = s.places?.[to];
     if (!p) return { why: 'the place is unclear', cls: 'identity' };
     const here = step.at || s.scene.at;
     if (to === here) return null; // where he is: a standpoint
     // the place around him is no standpoint of it: within the area it is one of its places (below), beyond it another area
     const scope = scopeOf(s, content, here);
-    if (!inScope(s, scope, to, { fresh })) return { why: `${p.name} lies beyond ${scope.kind === 'land' ? 'the place he is at' : s.places[scope.id]?.name || 'this area'}, which ${step.relation === 'search' ? 'his search' : 'his way'} does not leave`, cls: 'area' };
     // a site this arrival makes is on the side the reply's open mark gives it (§3.6, arrive.open; the caller says so)
     const side = open && fresh && p.kind === 'site' ? 'outside' : placeSide(s, content, to);
+    // E3 (§3.2, L9): a way he chose to something he names from inside a building (reach, enter) may also end out in the open of
+    // the settlement around it, where his way out leads – as his approach could until E3 (.282 B03/C05); never inside another.
+    // §3.3 (the area of a step in a building is the building): only at the place his own words name (the old well behind the
+    // hall), never at another place out there instead (R3, T12: no substitute)
+    const town = ['reach', 'enter'].includes(step.relation) && scope.kind === 'building' ? settlementOf(s, here) : null;
+    const outward = !!town && side === 'outside' && inScope(s, { kind: 'settlement', id: town, realm: scope.realm }, to, { fresh })
+        && !!step.focus && covers(step.focus, p.name);
+    if (!outward && !inScope(s, scope, to, { fresh })) return { why: `${p.name} lies beyond ${scope.kind === 'land' ? 'the place he is at' : s.places[scope.id]?.name || 'this area'}, which ${step.relation === 'search' ? 'his search' : 'his way'} does not leave`, cls: 'area' };
     const mark = boundMark(s, content, step, named);
-    const realizedHere = mark ? realizedBy(s, mark) : null;
+    // the anchor his step chose by its mark leads to the place it became, also where an earlier arrival of this report made
+    // that place (§3.4: once realized it is no open anchor any more)
+    const realizedHere = (step.mark && realizedBy(s, step.mark)) || (mark ? realizedBy(s, mark) : null);
     if (step.relation === 'approach') {
         if (side === 'inside') return { why: `he went up to ${step.focus || 'it'}; going inside is not this step`, cls: 'limit' };
         if (realizedHere && realizedHere === to) return null; // back to the place the anchor led to
@@ -551,5 +634,49 @@ export function localEnd(s, content, step, to, { fresh = false, realizes = null,
         if (side === 'inside') return { why: `${p.name} is inside a building; his search finds it, it does not take him in`, cls: 'chosen' };
         return null;
     }
+    if (step.relation === 'reach' || step.relation === 'enter') {
+        // §3.2 reach/enter (E3): the anchor his step goes to (the planner's mark, else the one open anchor his words name) is an
+        // identified target: its place out in the open – found now or the place it became – and the inside directly behind
+        // that place's threshold, the way in being World's (wayRefused); for enter its outside is the halt before it. A focus
+        // nothing identifies is reached out in the open only, a new place of the area (R3, one per step: R4 in World): never an
+        // inside it did not identify (the back room instead of the counter), never another place as a substitute
+        const found = !realizedHere && !!mark && (!realizes || realizes === mark);
+        // §3.4 (review round 2): the place the report says realizes his step's own anchor (`marked`: arrive.realizes = its mark) is
+        // the anchor's place – new, or one that stands bound to nothing (made by an earlier report), out in the open or inside, the
+        // way in being World's (wayRefused); bound once (§3.4), never against another anchor (T5)
+        if (marked && step.mark && (p.realizes === step.mark || (found && !p.realizes))) return null;
+        if (side === 'outside') {
+            if (realizedHere === to || (fresh && found)) return null;
+            if (!fresh && p.realizes && step.focus && (covers(step.focus, p.name) || covers(step.focus, s.threads?.[p.realizes]?.text))) return null;
+            if (fresh && !mark) return null;
+            return { why: `${p.name} is not the place he went to`, cls: fresh ? 'identity' : 'chosen' };
+        }
+        const front = p.parent;
+        if (front && (front === realizedHere || (found && parentFresh && placeSide(s, content, front) === 'outside'))) return null;
+        // an inside where his way went to an identified anchor is one past his limit (up to it, in through its own way), never
+        // another place than he chose; the inside of a focus nothing identifies is (the back room instead of the counter)
+        return { why: `${p.name} is inside, not where his way went${step.focus ? ` (${String(step.focus).slice(0, 80)})` : ''}`, cls: mark || realizedHere ? 'limit' : 'chosen' };
+    }
     return { why: `${p.name} is not where his step goes`, cls: 'chosen' };
+}
+
+/**
+ * Fachplan Reise/Ort/Szene §4.6/6 (E3): the evidence a step the planner bound to a prerequisite (after) or to a guide (guide)
+ * needs for its arrival – the report quotes the prerequisite (arrive.after) as the reply tells it, not after the arrival's own
+ * words (whether it is what he waited for is the extractor's reading, §3.6: the engine checks the quote and its order, never
+ * shared words); the guide (an id, resolved when the step was authorized) is among those who arrive with him (`going`: the ids
+ * of arrive.with who are with him). null when the arrival may stand, else {why, cls: 'condition'}. The step is met once one
+ * arrival of it carried this evidence (World, the step's later arrivals of the same report).
+ */
+export function stepCondition(s, step, d, prose = '', going = [], label = (id) => s.entities?.[id]?.name || 'his guide') {
+    if (step?.guide && !going.includes(step.guide))
+        return { why: `he went only with ${label(step.guide)} leading him, who does not go with him in this reply`, cls: 'condition' };
+    if (step?.after) {
+        const proof = normText(d?.after || '');
+        const story = normText(prose), first = proof ? story.indexOf(proof) : -1;
+        const arrival = d?.evidence ? normText(d.evidence) : '', last = arrival ? story.indexOf(arrival) : -1;
+        if (first < 0 || !narratedEvent(prose, d.after).ok || (last >= 0 && first > last + arrival.length))
+            return { why: `he waited for ${String(step.after).slice(0, 80)} before going, which the reply does not show happen first`, cls: 'condition' };
+    }
+    return null;
 }

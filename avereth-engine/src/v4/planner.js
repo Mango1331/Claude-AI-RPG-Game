@@ -34,7 +34,7 @@ import { dungeonOf, roomKnown } from './dungeon.js';
 import { localReach } from './movement.js';
 import { extractJsonObject } from './json.js';
 import { validate } from './schema.js';
-import { interpreterSystem, vocabularyText, catalogText, interpreterSchema, PLAIN_FORMAT, amountErrors, softMoney, financeHints } from './interpret.js';
+import { interpreterSystem, vocabularyText, catalogText, interpreterSchema, PLAIN_FORMAT, amountErrors, softMoney, financeHints, optionalArgs } from './interpret.js';
 import { travelFrame } from './travel_continuation.js';
 import { anchorQuote } from './agency.js';
 import { openGoals, goalText, inFight } from './growth.js';
@@ -60,7 +60,23 @@ import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
 // turn in a fight; absent or null: one step as before); its line in the command list and one fight rule. Nothing else.
 // User24 (Fachplan §1.2, ENT-400): plan-c0.5 – the LOCAL REACH line names the way out of the building he is in into the
 // settlement itself (its id, or a focus naming it), as the go rule says for leaving a building. Nothing else.
-export const PLANNER_VERSION = 'plan-c0.5';
+// Fachplan Reise/Ort/Szene §7.1 (E3): plan-c0.6 – the planner contract of a go (cmd-1.11): its optional relation, mark,
+// after, guide and alone; one relation rule (RELATION_RULE) in place of the catalog lines LOCAL REACH, CURRENT HABITAT and
+// the dungeon access hint and of the travel_frame instruction (a recorded travel_frame is still read, travelFrame, until
+// E4b); rule 7b no longer ties go.to {scene} to an approach; within is no longer listed. No other rule changed.
+// Review of E3 (within plan-c0.6): rule 1 sends a go that waits for something to 7d; 7d makes setting off once something
+// happens first a go with after ("whenever she is ready", until now no movement) and marks its no-movement cases, a refusal
+// among them, with travel_frame "stay": the veto of the planner substitutes kept until E4b (localApproach, the trade
+// search's limit, reportedContinuation); the object form stays replaced by go after/guide. 7b drops the two sentences the
+// go line says (to {scene}, looking takes no go); the relation rule narrows exit to a building, room or Dungeon part and
+// search to one search of the area or a track; mark is defined in the go line only, the way out of a building in the rule
+// only. A go that names no destination of its own may give to null (parsePlan); a campaign of Ruleset 1, whose engine reads
+// none of the fields, has no such contract (integration). The interpreter prompt of Runtime V4-A (interp-4.6) is the one
+// before E3 again (interpret.js, plan). Every planner prompt of Ruleset 2 stays shorter than with plan-c0.5.
+// Review of E3, round 2 (within plan-c0.6; fixes-4, parity-0): a campaign of Ruleset 1 keeps the whole prompt of plan-c0.5
+// (PLAN_C05: its rules 1, 7b and 7d, the travel_frame instruction, the go line {to, within}, LOCAL REACH, CURRENT HABITAT
+// and the dungeon access hint); the prompts of Ruleset 2 stay as they are, and so does the parse of both.
+export const PLANNER_VERSION = 'plan-c0.6';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];
 
@@ -75,7 +91,7 @@ export const MECH_RULES = [
     'Accepting an offer of help with selling, arranging a broker visit or discussing a future sale is conversation, not an immediate sell or a question demanding sale quantities. Preserve only independently authorized movement. A present decision to sell particular goods still uses sell/offer.accept and genuinely missing transaction details may use clarify.',
     'Private jobs: an actual go, work/craft/search/gather/errand activity, other deed, attempt, give or use_skill may carry optional job: the exact PRIVATE JOBS id whose work Alaric explicitly undertakes. This links intent, not success. Omit job for mere acceptance, questions about terms, unrelated travel/shopping, resting, wishes or future plans. "I push the cart all the way to the market" is one go with job, not a required extra work input. "I accept and start pushing" can contain quest.accept plus that go. Actually giving requested information is an other deed with job; talking about terms is not. Never mark quest.accept itself as work.',
     'Actions with skills, in fights and on things (commands of the same list; the engine decides what is possible now and every outcome):',
-    '1. Only Alaric\'s own deeds in this message. Not an action: a question ("Can I …?"), a wish, a thought, a plan or a condition for later ("if it moves, I\'ll …", "next time …"), a memory, ordinary dialogue or threats (except actually supplying requested private-job information), anything another character does. Such a message gets an empty list.',
+    '1. Only Alaric\'s own deeds in this message. Not an action: a question ("Can I …?"), a wish, a thought, a plan or a condition for later ("if it moves, I\'ll …", "next time …"; a go that waits for something: 7d), a memory, ordinary dialogue or threats (except actually supplying requested private-job information), anything another character does. Such a message gets an empty list.',
     '2. A thing he holds (OBJECTS held by Alaric: a tool, food, a potion) that he uses is the story command use with its id, never a skill: "I use the flint and steel to make a light" → use. Skills: use only the ids under KNOWN SKILLS. Players misspell and paraphrase skills: if exactly one known skill fits what he names or describes, use that skill. If he names a skill Alaric does not know, write {"new": "<the name he used>"}; never put a different skill in its place.',
     '3. An attack that names no skill and hints at none ("I strike the rat", "I hit it", "I shoot at it"): "skill": null; the engine uses his Basic Attack. Use the Basic Attack id only when he says "basic attack".',
     '4. Targets: opponents and people by their id. Resolve labels and parts of labels ("B" for "Cave Rat B"), descriptions against the catalog (wounded, ENGAGED = right in front of him, the farthest, a size or kind), pronouns, ENGINE FACTS and RECENT. A target who is not here: {"new": "<description>"}. An area skill needs no target (null). When he names no target at all, null.',
@@ -83,11 +99,11 @@ export const MECH_RULES = [
     '6. Ask instead of guessing: if, after the catalog, ENGINE FACTS and RECENT, two or more readings remain that would play out differently (another target, another skill, another kind of action), answer with one clarify about that point and nothing else. If exactly one reading fits, act and do not ask.',
     '7. Write what he means: in a fight, getting away from it is flee; outside a fight, getting away to another place (back the way he came, through a way he knows, to a room or place) is go, also when he calls it fleeing, backing away or withdrawing (7a and 7c say where "back" leads), and flee only when he names no place to go; stepping back or closing in during a fight is move (chasing one who runs: move "closer" with its target); going somewhere is go; waiting is activity with kind "wait". Write every action he intends, even if it may be impossible now: the engine decides what is possible.',
     '7a. Return words such as "back", "return", "the city", "where I came from" are semantic references, not names for new places. Use RECENT ROUTE and known PLACES to resolve them to an existing destination when one clearly fits; if more than one route destination genuinely fits, clarify instead of inventing a generic new place.',
-    '7b. Within this scene go.to = {"scene":"visible focus or standpoint"} for an actual approach. Observation alone needs no go. For a journey or crossing, go.to is the destination, never the way there. A route, path or way he names ("through the forests", "along the river", "not past the waystation", "by the coast road") is how he travels: to is the destination\'s known id (or {"new": "<the destination>"} when it is not known), and the route stays in his words for the story. A route is never a place of its own.',
+    '7b. For a journey or crossing, go.to is the destination, never the way there. A route, path or way he names ("through the forests", "along the river", "not past the waystation", "by the coast road") is how he travels: to is the destination\'s known id (or {"new": "<the destination>"} when it is not known), and the route stays in his words for the story. A route is never a place of its own.',
     '7b-route. A present route choice addressed to a guide ("Up the rocks on the left — we look first") is go when RECENT shows that guide just asked which way to proceed. Copy the known destination id; companions and route wording never become a new destination. A hypothetical route, a question or somebody else choosing remains no go.',
     '7b. Does Alaric choose to set out this turn? Accepting a guide, accompanying someone or helping them along a chosen stretch is go. Use RECENT to identify the offered destination or agreed short leg; quote his own decision. If he chooses to wait or work first and then set out, keep the chosen steps in order. If he promises a later errand but stays to ask and hear directions, keep his present actions and leave departure open. An invitation alone, a purchase discussion or a paused journey grants no movement. Never extend his choice to a farther destination.',
     '7c. In a dungeon (EXITS listed): going through a way is go with the id of the room it leads to, also when he names the door, stair or passage ("I take the stair down"); "back" or "the previous room" is the room he came from (RECENT ROUTE); a known room further on is go with its id (the engine checks the way). Going on into a part nobody has shown yet, or down where an EXITS line offers it, is go {"new": "<his words>"}. Opening or forcing what blocks a way is attempt on its FEATURES id; looking for another way is activity search.',
-    '7d. Setting off now is go: an announcement of his own movement in the present ("I\'m heading back to the Guild hall", "I head out"), a call to set off together now ("Let\'s go to …", "We head out to …"; "Let\'s walk the lines" is go plus the activity), a deed at another place he names ("I go check the traps" is go plus the activity), following someone to a place he names ("I follow her to the hall" is go there). No movement: a question ("Shall we go ask him now?"), a proposal ending in a question mark, "whenever she is ready", "later", a wish or a plan, someone else\'s offer or agreement alone. Before a fight, stepping toward or back from someone here is move; getting away from a fight is flee; once he is out of it, going somewhere is go.',
+    '7d. Setting off now is go: an announcement of his own movement in the present ("I\'m heading back to the Guild hall", "I head out"), a call to set off together now ("Let\'s go to …", "We head out to …"; "Let\'s walk the lines" is go plus the activity), a deed at another place he names ("I go check the traps" is go plus the activity), following someone to a place he names ("I follow her to the hall" is go there), once something happens first ("whenever she is ready": go with after). No movement (travel_frame: "stay"): a question ("Shall we go ask him now?"), a proposal ending in a question mark, a refusal, "later", a wish or a plan, someone else\'s offer or agreement alone. Before a fight, stepping toward or back from someone here is move; getting away from a fight is flee; once he is out of it, going somewhere is go.',
     '7e. Going to a room or bed of the place he is in is go there, also when he sleeps or rests there after it ("I go up to my room and sleep" is go {"new": "my room"} plus activity sleep). Resting, sleeping or waiting where he is ("I rest downstairs by the fire; I stay here") is the activity alone, no go; paying for a room is no go.',
     '8-trade. buy.max_cp and sell.min_cp are TOTAL limits for the selected quantity. Convert an explicit unit rate times qty; quote that item’s exact original price clause separately. Never sum prices of unrelated items. Select only positions bought and paid for now. A bed paid now and breakfast taken/paid tomorrow are separate transactions: accept only the bed now. Copy the payment clause as its quote. For separate current item prices, keep each price with its item; do not replace them with an invented total. A later meal is not prepaid merely because he mentions it.',
     '8. Several actions in one message: one command each, in his order. One trade is one buy/sell/offer.accept, including payment and goods: do not add a pay or give for it. Appraisal (check it and pay what it is worth) is sell with no agreed price, not a free give or acceptance of a provisional bid. A requested discount is a counteroffer, not acceptance of the old price. For an explicit sale followed by an independent question about other goods, use just the sale clause as its exact quote and leave the question to narration. Never substitute an open offer of another party. Something he does that no command fits: other.',
@@ -285,21 +301,48 @@ export const FIGHT_RULES = [
     '- (fight, the example catalog above) "I walk over to the rats so they crowd around me for one big blast" → {"commands":[{"seq":1,"type":"move","dir":"closer","target":null,"quote":"I walk over to the rats"}]}',
 ].join('\n');
 
+// Fachplan Reise/Ort/Szene §7.1 (E3): how he goes is the go's relation, one rule in place of the catalog lines LOCAL REACH,
+// CURRENT HABITAT and the dungeon access hint and of the travel_frame instruction (its "stay" for a question: no go and no
+// search, §3.2 N2; the frame's "stay" itself is kept by rule 7d, review of E3); mark, after, guide and alone are the go's
+// own fields (content/commands.json plan_summary). Story mode only: a fight has no go. Review of E3: exit is the way out
+// of a building, a room or a Dungeon's part (§3.2; "I leave the forest for X" is a reach to X); search is the one search
+// of the area or a track (§3.2), never beside an activity search of it, and no longer "look around" (sights alone are no
+// command, the command list's rule); the go line defines mark
+export const RELATION_RULE = 'go.relation: approach only when he sets a limit or goes to a standpoint (up to it, he stays outside); reach to go to a place or something shown; enter to go in through an entrance; exit to go out of a building, room or Dungeon part (to: the place he comes out into); search to search the area or follow a track here, also for a business (never also an activity search); continue to go on along his stored way. A question about a place, a way or a business is no go and no search.';
+
+// Fachplan Reise/Ort/Szene §7.1 (review of E3, round 2: fixes-4, parity-0): a campaign of Ruleset 1 has no planner contract
+// – its engine reads none of the go's fields, and parsePlan takes them off and keeps its to required (integration of the
+// first review) – so its planner keeps the prompt of plan-c0.5 (E2, 32da04dd) byte for byte: rules 1, 7b and 7d as they
+// were (a departure that waits for something is no movement, or a travel_frame; go.to {scene} is an approach here), the
+// travel_frame instruction where RELATION_RULE stands, the go line {to, within} (interpret.js, as for Runtime V4-A) and the
+// catalog lines LOCAL REACH, CURRENT HABITAT and the dungeon access hint (planC05Context, plannerUser). With the contract's
+// rules it was asked for go with after and go with relation search, whose fields its parse drops: a walk he made wait for
+// something was booked at once, a track he followed became a local approach without its search
+const PLAN_C05_RULES = [
+    ['1. ', '1. Only Alaric\'s own deeds in this message. Not an action: a question ("Can I …?"), a wish, a thought, a plan or a condition for later ("if it moves, I\'ll …", "next time …"), a memory, ordinary dialogue or threats (except actually supplying requested private-job information), anything another character does. Such a message gets an empty list.'],
+    ['7b. For a journey', '7b. Within this scene go.to = {"scene":"visible focus or standpoint"} for an actual approach. Observation alone needs no go. For a journey or crossing, go.to is the destination, never the way there. A route, path or way he names ("through the forests", "along the river", "not past the waystation", "by the coast road") is how he travels: to is the destination\'s known id (or {"new": "<the destination>"} when it is not known), and the route stays in his words for the story. A route is never a place of its own.'],
+    ['7d. ', '7d. Setting off now is go: an announcement of his own movement in the present ("I\'m heading back to the Guild hall", "I head out"), a call to set off together now ("Let\'s go to …", "We head out to …"; "Let\'s walk the lines" is go plus the activity), a deed at another place he names ("I go check the traps" is go plus the activity), following someone to a place he names ("I follow her to the hall" is go there). No movement: a question ("Shall we go ask him now?"), a proposal ending in a question mark, "whenever she is ready", "later", a wish or a plan, someone else\'s offer or agreement alone. Before a fight, stepping toward or back from someone here is move; getting away from a fight is flee; once he is out of it, going somewhere is go.'],
+];
+const PLAN_C05_FRAME = 'travel_frame: "stay" for directions only, refusal, postponement or an unaccepted proposal; "local" if ordinary scene details are unrestricted. For a chosen or requested continuation without unconditional GO: {"choice":"literal player words","to":"destination in choice","with":"present guide ID","after":"short literal subject of the prerequisite"}; use null for absent details. This books no departure. An actual walk to someone or to trade at a visible nearby business is GO to its established place; moving up to someone already present is ordinary scene action.';
+const MECH_RULES_C05 = MECH_RULES.split('\n').map((r) => PLAN_C05_RULES.find(([at]) => r.startsWith(at))?.[1] ?? r).join('\n');
+
 /**
  * The system prompt. Story mode: the interpreter's prompt as P0/S1 measured it, followed by the planner's types.
  * Fight mode (a running fight or one committed to): the planner role, rules, types and examples, the fight's rules,
- * with activity.
+ * with activity. ruleset: the campaign's (planContext); Ruleset 1 keeps the prompt of plan-c0.5 (PLAN_C05, review of E3).
  */
-export function plannerSystem(vocab, { fight = false, privateQuests = true } = {}) {
+export function plannerSystem(vocab, { fight = false, privateQuests = true, ruleset } = {}) {
     vocab = commandVocabFor(vocab, privateQuests);
-    const rules = privateQuests ? MECH_RULES : MECH_RULES.split('\n').filter(r => !r.startsWith('Private jobs:')).join('\n').replace('except actually supplying requested private-job information', 'except actually supplying requested information');
+    const contract = !(ruleset < 2);
+    const base = contract ? MECH_RULES : MECH_RULES_C05;
+    const rules = privateQuests ? base : base.split('\n').filter(r => !r.startsWith('Private jobs:')).join('\n').replace('except actually supplying requested private-job information', 'except actually supplying requested information');
     const help = privateQuests ? '' : 'FREE HELP: NPC requests, promises and paid work are ordinary world interactions. Do not create or accept private quests, attach job ids, or invent work/arrival/payment. Concrete actions use normal commands; conversation and agreement alone require no command.';
     const mech = [rules, help, '', 'Commands for that:', MECH_COMMANDS, '', MECH_EXAMPLES].join('\n');
     if (fight) {
-        const story = vocabularyText({ commands: vocab.commands.filter((c) => FIGHT_STORY_TYPES.has(c.type)) });
+        const story = vocabularyText({ commands: vocab.commands.filter((c) => FIGHT_STORY_TYPES.has(c.type)) }, { plan: contract });
         return [PLANNER_ROLE, '', mech, '', FIGHT_RULES, '', 'Story commands (the same list):', story, '', 'Answer with {"commands": [...]}; an empty list when the message contains no action of his.', '', PLAIN_FORMAT].join('\n');
     }
-    return [interpreterSystem(vocab, { needs: true }), '', 'travel_frame: "stay" for directions only, refusal, postponement or an unaccepted proposal; "local" if ordinary scene details are unrestricted. For a chosen or requested continuation without unconditional GO: {"choice":"literal player words","to":"destination in choice","with":"present guide ID","after":"short literal subject of the prerequisite"}; use null for absent details. This books no departure. An actual walk to someone or to trade at a visible nearby business is GO to its established place; moving up to someone already present is ordinary scene action.', '', CONTRACT_RULES, '', HANDOVER_RULES, '', ORDER_RULES, '', LEARNING_RULES, '', mech, '', PLAIN_FORMAT].join('\n');
+    return [interpreterSystem(vocab, { needs: true, plan: contract }), '', contract ? RELATION_RULE : PLAN_C05_FRAME, '', CONTRACT_RULES, '', HANDOVER_RULES, '', ORDER_RULES, '', LEARNING_RULES, '', mech, '', PLAIN_FORMAT].join('\n');
 }
 
 function skillText(skill) {
@@ -370,20 +413,35 @@ export function planContext(state, content, catalog) {
     const learning = rulesetOf(state) >= 2 ? openGoals(state).map((g) => ({ id: g.id, text: goalText(g) })) : [];
     const techniques = rulesetOf(state) >= 2 ? composerFunctions(content) : [];
     const jobs = privateQuestsOf(state) && rulesetOf(state) >= 2 ? Object.values(state.quests).filter(q => q.kind === 'private' && ['offered', 'active'].includes(q.status)) : [];
-    const habitat = lineage(state, state.scene.at).find(id => state.places[id].population);
-    // OR282-B03/C05: how far a go.to {scene} reaches from here (movement.js localReach, the same reading as the narrator's
-    // LOCAL APPROACH line and the world's take-over); outside a fight and a dungeon, where 7c and EXITS say it
-    const town = localReach(state, state.scene.at);
-    const reach = fight || dungeonOf(state, state.scene.at) || state.dungeons?.[state.scene.at] ? null : { here: placeName(state, state.scene.at), town: town ? placeName(state, town) : null };
+    // Fachplan Reise/Ort/Szene §7.1 (E3): how far he goes is the go's relation (RELATION_RULE); the catalog lines LOCAL REACH
+    // (OR282-B03/C05, User24), CURRENT HABITAT and the dungeon access hint are gone with their fields reach, habitat and
+    // atDungeonGate. Review of E3, round 2 (fixes-4, parity-0): a campaign of Ruleset 1, which has no planner contract, keeps
+    // them as plan-c0.5 computed them
+    const c05 = rulesetOf(state) < 2 ? planC05Context(state, fight) : {};
     // Build .138: the unit count each open bid's rate applies to (stacks of the same goods together)
     const bidUnits = Object.fromEntries(Object.values(state.offers || {}).filter((o) => o.bid && o.status === 'open').map((o) => [o.id, rateUnits(o.lines, (id) => state.objects[id])]));
-    return { journeyTarget: state.scene.approaching, reach, atDungeonGate:!!state.dungeons?.[state.scene.at], negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, habitat, bidUnits, tradeChecks: rulesetOf(state) >= 2, privateQuests: privateQuestsOf(state), fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), jobs };
+    return { journeyTarget: state.scene.approaching, negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, bidUnits, tradeChecks: rulesetOf(state) >= 2, ruleset: rulesetOf(state), privateQuests: privateQuestsOf(state), fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), jobs, ...c05 };
+}
+
+/**
+ * Review of E3, round 2 (fixes-4, parity-0; PLAN_C05): the catalog lines of plan-c0.5 a campaign of Ruleset 1 keeps, worked
+ * out as then: the habitat of a population around him (CURRENT HABITAT), how far a go.to {scene} reaches (LOCAL REACH,
+ * OR282-B03/C05: movement.js localReach, the same reading as the narrator's LOCAL APPROACH line and the world's take-over;
+ * outside a fight and a dungeon, where 7c and EXITS say it) and whether he stands at a dungeon's access.
+ */
+function planC05Context(state, fight) {
+    const habitat = lineage(state, state.scene.at).find(id => state.places[id].population);
+    const town = localReach(state, state.scene.at);
+    const reach = fight || dungeonOf(state, state.scene.at) || state.dungeons?.[state.scene.at] ? null : { here: placeName(state, state.scene.at), town: town ? placeName(state, town) : null };
+    return { reach, atDungeonGate: !!state.dungeons?.[state.scene.at], habitat };
 }
 
 /** The user message: the interpreter's CATALOG, then skills, opponents, engine facts, RECENT and the message. */
 export function plannerUser(ctx, text, { recent = '' } = {}) {
     const L = [catalogText(ctx.catalog)];
     if (ctx.journeyTarget && !ctx.fight) L.push(`His earlier journey stopped short of ${ctx.journeyTarget}. If he now chooses to travel on to that destination, book GO to that ID. A local stop, a different chosen destination or no movement does not resume the journey.`);
+    // review of E3, round 2 (fixes-4, parity-0): the catalog lines of plan-c0.5, each at its place of then, from the fields
+    // only a campaign of Ruleset 1 has (planC05Context)
     if (ctx.atDungeonGate) L.push('The current place is the dungeon access. Movement ending on this side is go to {scene: the local standpoint}. Choose the first section only for movement through the access.');
     // User24 (plan-c0.5): the way out of the building he is in, into the settlement itself, as the go rule has it ("out of a
     // building ... changes the location"): the settlement's id, or a focus that names it (commands.js tradeWalk)
@@ -417,7 +475,7 @@ export function recentText(reply, max = 600) {
 
 /** The messages of a planner call (and of its one repair). */
 export function plannerRequest(vocab, ctx, text, { recent = '', previous = null, errors = null } = {}) {
-    const system = plannerSystem(vocab, { fight: ctx.fight, privateQuests: ctx.privateQuests });
+    const system = plannerSystem(vocab, { fight: ctx.fight, privateQuests: ctx.privateQuests, ruleset: ctx.ruleset });
     const user = plannerUser(ctx, text, { recent });
     const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
     if (ctx.fight || ['attack','phase','sprint'].includes(ctx.actionInput?.selection.kind))
@@ -519,6 +577,10 @@ const PLAN_FORMAT_ERROR = `the answer must be ${PLAN_FORMAT}`;
 const bareEmptyArray = (answer) => /^\[\s*\]$/.test(String(answer ?? '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim()
     .replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1').trim());
 
+// Fachplan Reise/Ort/Szene §7.1 (review of E3): the relations whose go names no destination of its own – the search of the
+// area he is in, his stored way, the way out of where he is (commands.js go takes them from the state)
+const TO_FREE = new Set(['search', 'continue', 'exit']);
+
 /** The follow-up message of the planner's one repair: the errors, the form of the answer and a fresh look at his intent. */
 export function planRepairMessage(errors) {
     return `Your answer was not valid: ${errors.slice(0, 8).join('; ')}. Answer again with only the corrected JSON object: ${PLAN_FORMAT}. Read the PLAYER MESSAGE again: every mechanical action he takes in this message is planned as its command. Nothing else.`;
@@ -552,6 +614,12 @@ export function parsePlan(answer, vocab, ctx, message) {
     let tradeNote = null;
     const story = new Map((vocab.commands || []).map((c) => [c.type, c]));
     const schema = interpreterSchema(vocab, ctx.catalog);
+    // §7.1 (review of E3): the schema of a go whose to may be null, and the signs of MARKS a way may go to (catalog.js)
+    let tolessSchema = null;
+    const marks = new Set((ctx.catalog.marks || []).map((m) => m.id));
+    // §7.1 (E3, integration of its review): the planner's fields of a move are read where the engine reads them, on Ruleset 2
+    // (commands.js plan); a campaign of before takes them off as Runtime V4-A does – never a repair, not on the command
+    const contract = !(ctx.ruleset < 2);
     const people = new Set([...ctx.opponents.map((o) => o.id), ...(ctx.catalog.present || []).map((p) => p.id)]);
     const objects = new Set((ctx.catalog.objects || []).map((o) => o.id));
     // Patch 6: the obstacles and hazards here (src/v4/features.js): what attempt and ability_world may act on
@@ -627,8 +695,16 @@ export function parsePlan(answer, vocab, ctx, message) {
         if (type === 'guild.register' && /\bhow (?:I|we) (?:can |could |do |would |should )?(?:register|join|sign up)\b/i.test(c.quote || ''))
             errors.push(`${at}: this is an information question, not registration consent; preserve actual approach as GO to the known Guild hall, and leave the question as dialogue`);
         if (story.has(type)) {
+            // Fachplan Reise/Ort/Szene §7.1 (E3): the optional arguments (go: relation, mark, after, guide, alone) are checked
+            // apart (interpret.js optionalArgs) and put back after the schema: never a repair, never null on the command
+            const optional = optionalArgs(c, story.get(type).args);
+            // §7.1 (review of E3, L7): a go that names no destination of its own (relation search, continue or exit, or a mark
+            // that is a sign of MARKS) is complete with to null or left out, never a repair; any other go needs its to, as
+            // before. Runtime V4-A keeps its schema (parseInterpretation), and so does a campaign of before (contract)
+            const toless = contract && type === 'go' && c.to == null && (TO_FREE.has(optional.relation) || marks.has(optional.mark));
+            if (toless) c.to = null;
             // a story command: the interpreter's own schema, missing nullable arguments as null (as parseInterpretation)
-            for (const [k, spec] of Object.entries(story.get(type).args || {})) if (spec.nullable && c[k] === undefined) c[k] = null;
+            for (const [k, spec] of Object.entries(story.get(type).args || {})) if (spec.nullable && !spec.optional && c[k] === undefined) c[k] = null;
             // Build .144 (S1): words never confirm a payment card (cmd-1.9 dropped the field); an older answer still
             // carrying it is read as the plain pay it also is
             if (type === 'pay') delete c.confirmation;
@@ -639,7 +715,8 @@ export function parsePlan(answer, vocab, ctx, message) {
             delete c.needs;
             const craftUnits = type === 'activity' && c.kind === 'craft' ? c.qty : undefined;
             if (craftUnits !== undefined) delete c.qty;
-            const bad = validate({ commands: [c] }, schema);
+            const bad = validate({ commands: [c] }, toless ? (tolessSchema ??= interpreterSchema(vocab, ctx.catalog, { toless: true })) : schema);
+            if (contract) Object.assign(c, optional);
             if (c.learn_rank === null) delete c.learn_rank;
             if (craftUnits != null) {
                 if (Number.isSafeInteger(craftUnits) && craftUnits > 0 && typeof c.material === 'string') c.qty = craftUnits;
@@ -742,6 +819,8 @@ export function parsePlan(answer, vocab, ctx, message) {
     if (value.commands.some(c => c?.type === 'stealth') && (manners.size || value.commands.some(c => c?.type === 'journey.continue')))
         errors.push('A separate stealth competes with this travel. If it is a quiet approach, keep the travel command with manner and its scope; if an independent later hide was intended, clarify before acting. Never hide at the departure point instead of continuing.');
     if (errors.length) return { commands: null, errors: errors.slice(0, 8), tradeConflict: tradeErrors.length === errors.length && !ctx.fight, tradeNote };
+    // Fachplan Reise/Ort/Szene §6.2 (E3): the prompt no longer asks for travel_frame (its stay is no go, its {choice, to,
+    // with, after} a go with guide and after); a recorded answer that carries one is read as before until E4b
     const frame = ctx.fight ? null : travelFrame(value.travel_frame,message,ctx.presentIds || []);
     return { ...(frame ? {travel_frame:frame} : {}), ...(hud ? {hud_binding:value.hud_binding,hud_normalized:form.normalized} : {}), commands: [...value.commands].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0)), errors: [], hints: financeHints(value.commands, ctx.currency, message) };
 }

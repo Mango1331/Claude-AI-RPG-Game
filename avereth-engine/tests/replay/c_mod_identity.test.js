@@ -136,6 +136,20 @@ test('C-modified R1 (correction after the live runs, C2-s285b T127): a place nam
     assert.deepEqual(mods(a.checked.o), ['kept']);
 });
 
+test('C-modified R1 v3 (offline candidate after the live runs): a known place he has been at is a revisit by its id – no word evidence asked; a place known by report alone still needs it', async () => {
+    // the Guild hall, where he registered (no report-only mark): its id with evidence that never names it stands as under C-offen
+    // (v1/v2 refused it – the trade-off: a wrong id of a place he has been at is no longer caught; none in the 363 recorded arrival turns)
+    const HALL_G = 'loc.glassmere.guild_hall';
+    const back = arrive(HALL_G, 'stood under the lamps by the door');
+    const a = await three(() => turn(IN_BATH(), '*i walk over to the fish market*', 'He walked over and stood under the lamps by the door.', go('the fish market', 'i walk over to the fish market'), back));
+    assert.equal(a.strict.o.state.scene.at, BATH, '.285 refuses the end');
+    assert.equal(a.open.o.state.scene.at, HALL_G);
+    assert.equal(a.checked.o.state.scene.at, HALL_G);
+    assert.deepEqual(mods(a.checked.o), ['kept']);
+    // the physiker, known by report alone (the clerk told of it): the wrong-id case of the fish market stays refused (R1 test above)
+    assert.equal(a.strict.o.state.places[PHYSIKER].known, 'reported');
+});
+
 test('C-modified R2: a known place reported again under a near name is that place (no second id) – where his step names it; another place of a shared word is not', async () => {
     const near = arrive({ new: { name: "Tanner's Row physiker", kind: 'site', parent: GLASSMERE } }, "walked up to the physiker on Tanner's Row");
     const a = await three(() => turn(IN_BATH(), "*i walk up to the physiker on Tanner's Row*", "He walked up to the physiker on Tanner's Row.", go("the physiker on Tanner's Row", "i walk up to the physiker on Tanner's Row", { relation: 'approach' }), near));

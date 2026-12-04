@@ -1923,6 +1923,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         return { at: { id: known }, mod: 'revisit' };
                     }
                     if (typeof ref !== 'string' || ref === 'here') return { at, mod: 'kept' };
+                    // v3 (after the live runs): R1 asks evidence only of a place he has never stood at (known by report alone,
+                    // unknown or proved false); a place he has been at is a revisit by its id (Butchers' yard, the grain-yard, the
+                    // drying green in the long runs; the Milestone inn of the pilot was known by report alone)
+                    if (!['reported', 'unknown', 'false'].includes(s.places[at.id]?.known)) return { at, mod: 'kept' };
                     const r = evidencedPlace(d, at.id, steps.map((g) => g?.to).filter((x) => typeof x === 'string'));
                     if (r.ok) return { at, mod: 'kept' };
                     if (r.to) return { at: { id: r.to }, mod: 'rebound' };

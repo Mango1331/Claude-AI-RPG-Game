@@ -14,6 +14,7 @@ import { startCampaign, playerTurn, narratorReply, turnContext } from './engine.
 import { loreKeys, reportKeys } from './context.js';
 import { extractReport, tolerantJson } from './delta.js';
 import { turnPanel, NOT_ARRIVED_RULES } from './display.js';
+import { endHistoryMark, endBridge } from './v4/turn_end.js';
 import { AFTER_TRAVEL_TYPES } from './v4/commands.js';
 import { renderHud } from './hud.js';
 import { hash32, clone, normText, swapWords, hasTrackerBlocks, stripTrackerBlocks, ENGINE_VERSION } from './util.js';
@@ -317,6 +318,13 @@ export function prepareGeneration(chat, content, { type = 'normal', settings = {
     return { action: 'context', context, loreKeys: loreKeys(state, content), dirty, errors };
 }
 
+/** The turn end (§4.9) of the last story reply at or before reply index p, past System answers; null without one. */
+function lastStoryEnd(chat, p) {
+    let q = p;
+    while (q >= 0 && rec(chat[q])?.system_answer) q = lastReplyIndex(chat, q);
+    return q >= 0 ? rec(chat[q])?.end || null : null;
+}
+
 /** The engine block for player message u: the state after that message, the reply before it, the host's settings. */
 export function turnBlock(chat, u, content, settings = {}) {
     const r = rec(chat[u]);
@@ -336,7 +344,10 @@ export function turnBlock(chat, u, content, settings = {}) {
         hudSpeech: !!r?.action_input,
         corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}`] : []), ...notExecuted, ...paidCards, ...restCut, ...(prev && !prev.system_answer ? prev.corrections || [] : [])],
         // .190 (N1): what the last reply put him at that he never reached (its refused arrivals), for the WHERE header
-        notReached: prev && !prev.system_answer ? (prev.rejected || []).filter((x) => x.type === 'arrive' && NOT_ARRIVED_RULES.has(x.rule)).map((x) => x.to).filter(Boolean) : [],
+        notReached: prev && !prev.system_answer && !prev.end ? (prev.rejected || []).filter((x) => x.type === 'arrive' && NOT_ARRIVED_RULES.has(x.rule)).map((x) => x.to).filter(Boolean) : [],
+        // Fachplan Reise/Ort/Szene §4.9 (E1, AK3): the turn end of the last story reply, for WHERE and its bridge
+        // (src/v4/turn_end.js); a System answer asked in between (about that very line) does not take it away
+        lastEnd: lastStoryEnd(chat, p),
         lastReply: p >= 0 ? chat[p].mes : '',
         chronicle: state.meta?.runtime === 'v4' && (state.encounter || state.last?.outcome?.kind === 'combat') ? combatChronicle(chat.slice(0, u + 1), messageEvents) : null,
         // .281 Etappe 8 (F5a): "Kontextplan v2" (settings.contextPlan, on unless false) packs with its own flexible budget
@@ -724,6 +735,8 @@ export function projectPromptHistory(messages, { keepTurns = 4, currentInput = n
  * reach and who was not met there; everything else of the reply stands as the engine booked it. Null otherwise.
  */
 export function historyMark(r) {
+    // Fachplan Reise/Ort/Szene §4.9 (E1): a reply with a turn end is marked from it alone, whatever refused or left out its arrival
+    if (r?.end) return endHistoryMark(r.end);
     const refused = (r?.rejected || []).filter((x) => x.type === 'arrive' && NOT_ARRIVED_RULES.has(x.rule));
     if (!refused.length) return null;
     const words = (to) => (typeof to === 'string' ? to.replace(/^(?:loc|realm)\./, '').replace(/[._]/g, ' ') : to?.name || null);

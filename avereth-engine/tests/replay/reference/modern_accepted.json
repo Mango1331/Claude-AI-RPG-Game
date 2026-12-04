@@ -17,49 +17,143 @@
   }
  ],
  "cases": {
+  "aa-234#43": {
+   "entry": "53ccb021495d551baf1e7f01105fa323b7187a91631eb90d0c3fa6fe560d9367",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284."
+  },
+  "aj-235#22": {
+   "entry": "a8258ce9c3fad5638635cec4654d8aff9cf922216ba6f4c675e369874cfc48f9",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284."
+  },
   "cypress-250#69": {
-   "entry": "591c34315bcfd3e8550b6081ba94818c4ba777407a0fcb50b17c398ffe10f23e",
-   "reason": "OR282-C03: the conditional turn-in names the shares the engine pays on arrival (Ossen 35 cp, Alaric keeps 35 cp); narrator and plan prompts carry that line and LOCAL REACH; world differs only in last.outcome (the recorded action text)."
+   "entry": "b5908bde6a841eed2a452fdf78016088029d70f6a61fafbaf3487be4e1546310",
+   "reason": "OR282-C03: the conditional turn-in names the shares the engine pays on arrival (Ossen 35 cp, Alaric keeps 35 cp); narrator and plan prompts carry that line and LOCAL REACH; world differs only in last.outcome (the recorded action text). — .285 E1 (Fachplan 3.4, MARKS): the plan prompt lists the open sign thread.t27.1 (a wake in the reed bed) as a MARKS entry; output and world equal to .284."
   },
   "cypress-250#70": {
-   "entry": "ee20bd906df57a5adb83dd675b2f36fff814855970b7a3a5b456bf8e4db268ce",
-   "reason": "OR282-C03: the arrival settlement reports \"TURNED IN … Paid now: Ossen 35 cp … No outstanding shares.\" as system line; events and world unchanged."
+   "entry": "6b6db9d07cac3533020df28b12a3edea2108d00920a90e07d8b9f096b04705ac",
+   "reason": "OR282-C03: the arrival settlement reports \"TURNED IN … Paid now: Ossen 35 cp … No outstanding shares.\" as system line; events and world unchanged. — .285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the extract prompt also lists MARKS thread.t27.1; output and world equal to .284."
+  },
+  "elm-250#86": {
+   "entry": "fc9b043b8f5c65a936fbbc21c8b7e2fbdb410d0a2a15ad5bda9a0d2ef434f22f",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284."
+  },
+  "flint-243#44": {
+   "entry": "e2dbd564739c84b33db04728121e7491ffe34ab498ba298b4fb2a85a7ef54612",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284."
+  },
+  "flint-243#45": {
+   "entry": "5aff3d1ccd61b9ebb9df2432eb338921e22a279d4cee198d5b07750aa0adc40c",
+   "reason": ".285 E1 (Fachplan 4.2, local search): his search for movement deeper inside is recorded as a local step (outcome.auth.local: relation search, scope the Dungeon room loc.mossback_warrens.l1_s1); inside a Dungeon no SEARCHES line; prompts, events and the rest of the world unchanged against .284."
+  },
+  "hazel-248#22": {
+   "entry": "2e87c86e2e3226ed7f49e1f489837edf65341e03ab4ab463b268a91267e6aef7",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284. E1 review (§5.1/§5.3): a reply that reports an arrival has no global scene of place authority; what it told after the refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison; the same deltas are refused, the world is unchanged against .284."
+  },
+  "hazel-248#24": {
+   "entry": "eacf8a1f0a35340b992443d82fa5dd267e313b381bab6e3e6339c479697a3cd8",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284."
+  },
+  "hearth-243#54": {
+   "entry": "c49b55104cd406eaffe5c46171fe22d6bc9b373ced149ae7acd53fdb33cb7674",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284."
   },
   "hearth-243#57": {
    "entry": "4418211af46317333bd84a0634f7dafab99c73ae84098aeb8e0efe4dcddb112c",
    "reason": "OR282-C03: the conditional turn-in names the shares (Ossen 45 cp, Alaric keeps 45 cp); world differs only in last.outcome. User24: against 606540fb only the plan prompt changed (LOCAL REACH names the way out of market square into Alderwatch itself, plan-c0.5); output and world equal to 606540fb."
   },
   "hearth-243#58": {
-   "entry": "25f7fb021d03acc70723312737bb1e938e96edc1320a40b761d8a2dffa989d48",
-   "reason": "OR282-C03: the arrival settlement reports \"Paid now: no transfers … Outstanding: Ossen 45 cp\" (Ossen not at the counter: the claim stays open, as before); system line only, events and world unchanged."
+   "entry": "7690e4518c1e04c1b00a13e0ae12bd3836280d1ee4ea2c0d9e5477713ad35765",
+   "reason": "OR282-C03: the arrival settlement reports \"Paid now: no transfers … Outstanding: Ossen 45 cp\" (Ossen not at the counter: the claim stays open, as before); system line only, events and world unchanged. — .285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284."
+  },
+  "hearth-243#64": {
+   "entry": "4c8f2aaa00b185e92146c4af60422f6c3ad316be326b7c03c49ad43c337b9207",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284. E1 review (§5.1/§5.3): a reply that reports an arrival has no global scene of place authority; what it told after the refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison; the same deltas are refused, the world is unchanged against .284."
   },
   "hearth-243#81": {
-   "entry": "db83e32ecb0eb94cdf7becf801b176277133c07830b14051cd570e79721849f9",
-   "reason": "OR282-B03/C05: LOCAL APPROACH line names the reach (a site of Alderwatch; he does not leave it); plan prompt LOCAL REACH; world differs only in last.outcome. User24: against 606540fb only the plan prompt changed (LOCAL REACH names the way out of the upstairs room at The Slaked Lime into Alderwatch itself, plan-c0.5); output and world equal to 606540fb."
+   "entry": "e5d7868b509529075d26047480d8fba44004cb9468f7c2a489a05c2ebf1bd67b",
+   "reason": "OR282-B03/C05: LOCAL APPROACH line names the reach (a site of Alderwatch; he does not leave it); plan prompt LOCAL REACH; world differs only in last.outcome. User24: against 606540fb only the plan prompt changed (LOCAL REACH names the way out of the upstairs room at The Slaked Lime into Alderwatch itself, plan-c0.5); output and world equal to 606540fb. — .285 E1 (Fachplan 4.2, local approach): the approach is recorded as a local step (outcome.auth.local and approach.relation approach, approach.scope the upstairs room); prompts, events and the rest of the world unchanged against .284. E1 review (§3.3): the area of a step in a building is the whole building, its rooms with it: approach.scope and the local step's scope are now the inn (loc.alderwatch.the_slaked_lime) instead of the upstairs room; the world is otherwise unchanged against .284."
+  },
+  "hearth-243#82": {
+   "entry": "44e1a8c576d587c6e0af9f98e0ba972229f35b6304df2dbe1a8105750c16b854",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284; the summary of expected.approach names a separate place as the one a MARKS entry showed or a site he chose (shape still {standpoint})."
+  },
+  "hearth-243#84": {
+   "entry": "bb75d1bb17d1695d95402d061fb8f32744a6d1439f6783369366bee244ec4272",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284. E1 review (§5.1/§5.3): a reply that reports an arrival has no global scene of place authority; what it told after the refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison; the same deltas are refused, the world is unchanged against .284."
+  },
+  "heron-250#123": {
+   "entry": "566d2754b249c9d96df6a5667849a553e5c394f87c576f423a726ca84a2599f6",
+   "reason": ".285 E1 (Fachplan 4.2/3.4): his search for turtle signs is a local step (outcome.auth.local search, scope loc.foot_of_the_mill_bridge) and the narrator gets the SEARCHES line (one place of it out in the open, nothing elsewhere); the plan prompt lists MARKS thread.t51.1 (a wake in the millpond); events otherwise and the rest of the world unchanged against .284."
+  },
+  "juniper-249#82": {
+   "entry": "6a525f7b51ca8bf7c9582747a73a426f1f45dce52a35c678ab381894d9163c0c",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284."
+  },
+  "juniper-249#88": {
+   "entry": "0a9351270c32c5b9ec6dfb84a9d18b5681426c1eba059348b1f30cf857ca18f8",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284."
+  },
+  "lantern-244#80": {
+   "entry": "9ee770ee8cc92c6eac7c78e992504b654755b516dcd9bc3617e0333cd3d7144b",
+   "reason": "User24 (Fachplan §1.4): his own local approach (step 1: to the common room of The Slaked Lime, authorized) whose told arrival is not confirmed: the correction names his own way and where he is booked (\"Alaric set out by his own choice in the last reply (step 1: …), but the arrival it told is not confirmed; he remains where he was. He is still at Upstairs room at The Slaked Lime …\") instead of \"did not voluntarily travel\"; the only changed output field is corrections.0; events and world equal to 606540fb. — .285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284; the summary of expected.approach names a separate place as the one a MARKS entry showed or a site he chose (shape still {standpoint}). E1 review (§5.1/§5.3): a reply that reports an arrival has no global scene of place authority; what it told after the refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison; the same deltas are refused, the world is unchanged against .284."
+  },
+  "linden-246#78": {
+   "entry": "692510a804e89d8690b58d233ca0a5bd02130e3d510ab629c90ee5ccd9651201",
+   "reason": "User24 (Fachplan §1.4): his own local approach (step 2: upstairs, authorized) whose told arrival at Alaric's room is refused: the correction names his own way and that he is still at The Slaked Lime, not \"did not voluntarily travel\"; the only changed output field is corrections.0; events and world equal to 606540fb. — .285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284; the summary of expected.approach names a separate place as the one a MARKS entry showed or a site he chose (shape still {standpoint}). E1 review (§5.1/§5.3): a reply that reports an arrival has no global scene of place authority; what it told after the refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison; the same deltas are refused, the world is unchanged against .284."
+  },
+  "martin-251#13": {
+   "entry": "d1ea24cad25582cb9a29a82e7ef463e6ef3ebf7ccbb7e70155b750dd4280b35b",
+   "reason": ".285 E1 (Fachplan 4.2): his search for boot prints is a local step (outcome.auth.local search, scope loc.alderwatch) and the narrator gets the SEARCHES line around Alderwatch; events otherwise and the rest of the world unchanged against .284."
   },
   "moss-242#53": {
    "entry": "eb6ef16e695ff853e8e314d9d4c002a2e958315bba08cba77a17fdf64e551a69",
    "reason": "OR282-C03: the conditional turn-in names the shares (Ossen 45 cp, Alaric keeps 45 cp); world differs only in last.outcome."
   },
   "moss-242#54": {
-   "entry": "6e5c6965ae5b5b918286a19923d1ed2df5e12e26128743a74a1882c75fc3db27",
-   "reason": "OR282-C03: the arrival settlement reports \"TURNED IN … Paid now: Ossen 45 cp … No outstanding shares.\" as system line; events and world unchanged."
+   "entry": "6f105550769ac39292917d309367a4d4a51378537f4f937fd19b131a3a79e7d0",
+   "reason": "OR282-C03: the arrival settlement reports \"TURNED IN … Paid now: Ossen 45 cp … No outstanding shares.\" as system line; events and world unchanged. — .285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284."
+  },
+  "quill-244#86": {
+   "entry": "b0320735f716269fa9dee4182fb97a9aa5d8eca63b1a428249b7831ce63b314a",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284."
+  },
+  "rook-250#13": {
+   "entry": "142ce3970e7e60d7ec487443aab782b329669bd59791db3f1a95bf76779efd6f",
+   "reason": ".285 E1 (Fachplan 4.2): his search for boot prints is a local step (outcome.auth.local search, scope loc.old_bridge) and the narrator gets the SEARCHES line around old bridge; events otherwise and the rest of the world unchanged against .284."
   },
   "rook-250#15": {
-   "entry": "18ee6ebec7dd6765b85a2618eedb53a82d6efa32aa79a528880fa6caf60ce7b8",
-   "reason": "OR282-B03/C05: approach to \"the market\" from the old bridge outside any settlement: the line now says he stays at old bridge (until now it promised an arrival the world refuses there); plan/plan_repair prompts LOCAL REACH; world differs only in last.outcome."
-  },
-  "lantern-244#80": {
-   "entry": "8425ac87ed6f743222b49aa7518a95bb4b01bec78788eea7345e1b84d7e476e2",
-   "reason": "User24 (Fachplan §1.4): his own local approach (step 1: to the common room of The Slaked Lime, authorized) whose told arrival is not confirmed: the correction names his own way and where he is booked (\"Alaric set out by his own choice in the last reply (step 1: …), but the arrival it told is not confirmed; he remains where he was. He is still at Upstairs room at The Slaked Lime …\") instead of \"did not voluntarily travel\"; the only changed output field is corrections.0; events and world equal to 606540fb."
-  },
-  "linden-246#78": {
-   "entry": "c601bc988f20136e01758f7f95e089e1bb9dce39b185cf4aa3ea4d382ea020af",
-   "reason": "User24 (Fachplan §1.4): his own local approach (step 2: upstairs, authorized) whose told arrival at Alaric's room is refused: the correction names his own way and that he is still at The Slaked Lime, not \"did not voluntarily travel\"; the only changed output field is corrections.0; events and world equal to 606540fb."
+   "entry": "e92bc86a780ccaba13a4a175fbce633a1d1509adf0f3164a949d6f715892153e",
+   "reason": "OR282-B03/C05: approach to \"the market\" from the old bridge outside any settlement: the line now says he stays at old bridge (until now it promised an arrival the world refuses there); plan/plan_repair prompts LOCAL REACH; world differs only in last.outcome. — .285 E1 (Fachplan 4.2, local approach): the approach to the market from old bridge is recorded as a local step (outcome.auth.local and approach.relation approach, approach.scope loc.old_bridge); prompts, events and the rest of the world unchanged against .284."
   },
   "rook-250#16": {
-   "entry": "7b7c91a3495ce17347558d911d3a892d4d40597f3ad974e2014e6c30c0ae7ff6",
-   "reason": "User24 (Fachplan §1.4): his own local approach of rook-250#15 (step 1: the market, authorized; he stays at old bridge) whose told arrival in Alderwatch is refused: the correction names his own way and that he is still at old bridge, not \"did not voluntarily travel\"; the only changed output field is corrections.0; events and world equal to 606540fb."
+   "entry": "1aee4e56a3618f99315af705b620c36856fa813591ced316d79f696d205dc857",
+   "reason": "User24 (Fachplan §1.4): his own local approach of rook-250#15 (step 1: the market, authorized; he stays at old bridge) whose told arrival in Alderwatch is refused: the correction names his own way and that he is still at old bridge, not \"did not voluntarily travel\"; the only changed output field is corrections.0; events and world equal to 606540fb. — .285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284; the summary of expected.approach names a separate place as the one a MARKS entry showed or a site he chose (shape still {standpoint}). E1 review (§5.1/§5.3): a reply that reports an arrival has no global scene of place authority; what it told after the refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison; the same deltas are refused, the world is unchanged against .284."
+  },
+  "rook-250#8": {
+   "entry": "3d1a6187376eef9718ef1f959cf2dd316dfaf7b965a31a53cb68ebc72a89cc80",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284. E1 review (§5.1/§5.3): a reply that reports an arrival has no global scene of place authority; what it told after the refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison; the same deltas are refused, the world is unchanged against .284."
+  },
+  "rowan-244#62": {
+   "entry": "97622728291c0582d64756a74803b1ec86facd4a3399422f6fcd200db8edacf6",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284. E1 review (§5.1/§5.3): a reply that reports an arrival has no global scene of place authority; what it told after the refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison; the same deltas are refused, the world is unchanged against .284."
+  },
+  "vale-242#24": {
+   "entry": "7020da5721bef4938b95e1d081423aeb847f8bc5df8c14042a75f72d480039dc",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284. Known error case: its schema rejections (party without act) are the same as on .284.",
+   "known_error": true
+  },
+  "vale-242#34": {
+   "entry": "7a65dbb6ca80f35cfd2a22df8ce59f96d7e20c3b8cbddccb437ef18991445d39",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284. Known error case: its rejections (engine-owned fact, creature schema, party decision) are the same as on .284.",
+   "known_error": true
+  },
+  "vale-242#44": {
+   "entry": "689ae257eb5151ff79712e48ce2e0367b31017ce7aa82e7ac14623632245fc93",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); output and world equal to .284."
+  },
+  "willow-247#82": {
+   "entry": "ac5c71516115377264bb273c6dd89f3adc729065414ff9e077139ded2dff2fc6",
+   "reason": ".285 E1 (delta-1.22, extract-5.32): the extract prompt names arrive.realizes and arrive.step and carries one new FORMAT rule (an arrive at a building or interior only from inside it; realizes for what a MARKS entry showed; a dungeon access is the dungeon itself; arrive per stop in story order with step; top-level scene left null); the rejected arrive item now lists realizes/step as null (output events and world.last.rejected); reasons, events and the rest of the world unchanged against .284. E1 review (§5.1/§5.3): a reply that reports an arrival has no global scene of place authority; what it told after the refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison; the same deltas are refused, the world is unchanged against .284."
   }
  }
 }

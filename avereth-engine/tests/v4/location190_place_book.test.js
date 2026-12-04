@@ -122,9 +122,11 @@ test('.190 N2: a refused arrival is shown to the player as NOT ARRIVED with wher
     await say(g, '*I talk to the gatekeeper*');
     const r = await g.reply('He walked on to the smithy by the well.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the smithy by the well', kind: 'site', parent: 'loc.ashbridge' } }, forced_by: null, with: null }] });
     assert.ok(r.record.rejected.some((x) => x.rule === 'no_go' && x.to?.name === 'the smithy by the well'));
-    assert.match(r.record.panel, /NOT ARRIVED — Alaric remains at Ashbridge; the smithy by the well was not reached\./);
+    // .285 (Fachplan Reise/Ort/Szene §4.9, V9): the line comes from the reply's turn end – where he is, the place not
+    // reached with its reason, and that what was told there did not happen
+    assert.match(r.record.panel, /NOT ARRIVED — Alaric is at Ashbridge\. Not reached: the smithy by the well \(he did not choose to go there\)\. What the last reply told there did not happen\./);
     const seen = playerFacingLines(r.record.panel).join('\n');
-    assert.match(seen, /NOT ARRIVED — Alaric remains at Ashbridge/);
+    assert.match(seen, /NOT ARRIVED — Alaric is at Ashbridge/);
     assert.doesNotMatch(seen, /ENGINE REFUSED/);
 });
 

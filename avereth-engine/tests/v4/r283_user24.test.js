@@ -170,7 +170,9 @@ test('R3 counter-checks: an explicit stay, a fixed shop and a limit hold; a trad
     const fixedFocus = scripted("*i leave the bath and go to the lantern-stone seller's shop to sell my loot*", [{ seq: 1, type: 'go', to: { scene: "out of the bathhouse, to the lantern-stone seller's shop in Glassmere" }, quote: "i leave the bath and go to the lantern-stone seller's shop" }, search('a store to sell my loot at', 'to sell my loot')], X62, INSIDE);
     assert.equal(fixedFocus.t.outcome.auth.tradeWalk, undefined);
     assert.deepEqual([fixedFocus.at, fixedFocus.merchant], [BATH, false]);
-    assert.match(fixedFocus.corrections.join('\n'), /^Alaric set out by his own choice in the last reply \(step 1: /m);
+    // .285 (Fachplan Reise/Ort/Szene §3.2, §4.9): the approach out of the bath is a local step of his own; another shop is
+    // no end of it, and the turn end names what he did not get to (the next WHERE bridges), never "did not voluntarily travel"
+    assert.ok(fixedFocus.w.end.missed.some((m) => /physiker/.test(m.name)), JSON.stringify(fixedFocus.w.end));
     assert.doesNotMatch(fixedFocus.corrections.join('\n'), /did not voluntarily travel/);
     // a smith: the physiker's shop is no shop of what he looks for – out in Glassmere, no merchant
     const smith = scripted('*i leave the bath and look for a smith to sell my loot to*', [orig[0], search('a smith to sell my loot to', 'look for a smith to sell my loot to')], X62, INSIDE);

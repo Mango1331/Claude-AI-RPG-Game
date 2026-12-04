@@ -1,4 +1,5 @@
 import { encounterArea, placeName } from './v4/domain.js';
+import { endPanelLine } from './v4/turn_end.js';
 import { trueDungeonOf } from './v4/dungeon.js';
 import { offerAvailability } from './v4/trade.js';
 export const NOT_ARRIVED_RULES = new Set(['no_go', 'passage', 'place', 'combat']);
@@ -303,7 +304,10 @@ export function worldPanel(state, content, reply = {}) {
     if (reply.rejected?.length) lines.push(sys(`ENGINE REFUSED ${reply.rejected.length} reported change${reply.rejected.length > 1 ? 's' : ''} (${[...new Set(reply.rejected.map((r) => r.rule))].join(', ')}): see #audit or the event export`));
     // .190 (N2): the player sees in plain words that a told arrival did not happen (the ENGINE REFUSED line above is
     // bookkeeping and stays out of his panel): where Alaric is, and the place the reply claimed
-    const notArrived = (reply.rejected || []).find((r) => r.type === 'arrive' && NOT_ARRIVED_RULES.has(r.rule));
+    // Fachplan Reise/Ort/Szene §4.9 (E1): from the reply's turn end, whatever refused or left out the arrival (src/v4/turn_end.js)
+    const endLine = reply.end ? endPanelLine(reply.end, reply.state || state) : null;
+    if (endLine) lines.push(sys(endLine));
+    const notArrived = !reply.end && (reply.rejected || []).find((r) => r.type === 'arrive' && NOT_ARRIVED_RULES.has(r.rule));
     if (notArrived && reply.state) {
         const s = reply.state;
         const claimed = typeof notArrived.to === 'string' ? (s.places?.[notArrived.to] ? placeName(s, notArrived.to) : null) : notArrived.to?.name || null;

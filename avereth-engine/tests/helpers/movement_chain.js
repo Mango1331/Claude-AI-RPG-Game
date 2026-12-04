@@ -124,12 +124,17 @@ export function toldPlaces(report) {
 }
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-/** Whether a told place is where he stands or on his line (the same id, or a place of that name). */
-export function placeBooked(state, told) {
-    const line = lineage(state, state.scene.at) || [state.scene.at];
-    if (typeof told === 'string') return line.includes(told);
+/**
+ * Whether a told place is where he stands or on his line (the same id, or a place of that name). With the places the
+ * reply booked him at (`moved`), the place around him counts only once the reply moved him (the hall of the town he
+ * set out for); standing still inside it is not being out in it (the town around the guild hall he did not leave).
+ */
+export function placeBooked(state, told, moved = null) {
+    const line = moved && !moved.length ? [state.scene.at] : lineage(state, state.scene.at) || [state.scene.at];
+    const ids = [...line, ...(moved || [])];
+    if (typeof told === 'string') return ids.includes(told);
     const name = norm(told?.new?.name || told?.name);
-    return !!name && line.some((id) => norm(state.places?.[id]?.name) === name);
+    return !!name && ids.some((id) => norm(state.places?.[id]?.name) === name);
 }
 /** A told place as words. */
 export function toldName(state, told) {
@@ -194,7 +199,8 @@ export function assertAK2(o) {
 
 /** The told places of a report that the end state did not book. */
 export function missed(o, report) {
-    return toldPlaces(report).filter((t) => !placeBooked(o.state, t));
+    const moved = (o.record?.events || []).filter((e) => e.t === 'scene.moved' && e.d?.at).map((e) => e.d.at);
+    return toldPlaces(report).filter((t) => !placeBooked(o.state, t, moved));
 }
 
 /** No line the player or the next narrator reads says that the place he stands at was not reached. */

@@ -46,7 +46,7 @@ import { journeyReady, knownAt, personLabel } from './catalog.js';
 import { continueOptions, setIntentEvents, endIntentEvents, activeIntents, goSetsGoal } from './intents.js';
 import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
-import { stepFields, GATE_WORDS, localReach } from './movement.js';
+import { stepFields, GATE_WORDS, localReach, scopeOf, boundMark, marksOf } from './movement.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
 import { freeObjectId, useOf, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, gearProfile, wornPiece, pieceReturn } from './items.js';
 import { itemEffectOf, rulesetOf } from '../content.js';
@@ -91,7 +91,7 @@ const HELD_SLOTS = new Set(['weapon', 'offhand']);
 /** An empty resolution context for one player message. */
 export function newTurnContext(content) {
     return {
-        auth: { go: null, gos: [], roam: false, take: [], gather: false, rest: false, timeCap: content.rules.time.default_cap_min, journey: null },
+        auth: { go: null, gos: [], local: [], roam: false, take: [], gather: false, rest: false, timeCap: content.rules.time.default_cap_min, journey: null },
         conditionals: [], expectedKeys: {}, actions: [], extra: [], resolutions: [],
         // NPC E2-A (docs/NPC_E2A_INTEGRITY.md): the people KNOWN AT offered for a GO step, and the Guild desk steps whose
         // actual handler the extractor may name (expected.<seq>.handled_by); both only on the planner path
@@ -957,11 +957,27 @@ const HANDLERS = {
             const previous = ctx.auth.gos.at(-1);
             ctx.auth.approach = {seq:c.seq, at:previous ? previous.to : s.scene.at,
                 focus, ...(following(s).some(m=>m.standard) ? {followers:following(s).filter(m=>m.standard).map(m=>m.who), solo:travelsAlone(c)} : {}), stealth:c.manner?.kind === 'stealth' || !!c.sneak};
+            // Fachplan Reise/Ort/Szene §3.1/§3.9 (E1): the approach is a local step (outcome.auth.local); its anchor is the
+            // planner's mark or the one shown sign of the area his words speak of (movement.js boundMark). Until E4a the
+            // same step is kept as auth.approach for the readers that still use it. Only where the world resolves local
+            // steps (the planner path of Ruleset 2): a campaign of before keeps its approach as it was, without authority
+            const local = envx?.c && rulesetOf(s) >= 2 ? { ...ctx.auth.approach, relation: 'approach', scope: scopeOf(s, content, ctx.auth.approach.at).id } : null;
+            if (local) {
+                const mark = boundMark(s, content, { ...local, mark: typeof c.mark === 'string' ? c.mark : null });
+                if (mark) local.mark = mark;
+                ctx.auth.local = [...(ctx.auth.local || []).filter((x) => x.relation !== 'approach'), local];
+                ctx.auth.approach = local;
+            }
             ctx.expectedKeys[String(c.seq)] = 'approach';
             // OR282-B03/C05: the line promises only what the world takes over (movement.js localReach): a site of this
             // settlement, or no other place at all; a way beyond it is a journey of his own
             const reach = localReach(s, ctx.auth.approach.at);
-            const bounds = reach ? `if the way takes him to a site of ${placeName(s, reach)}, show his actual arrival there; he does not leave ${placeName(s, reach)} in this reply` : `he stays at ${placeName(s, ctx.auth.approach.at)}: his standpoint changes within it, and no other place is reached in this reply`;
+            // Fachplan Reise/Ort/Szene §3.7 (E1): the line promises no more than the world takes over – the anchor's place
+            // out in the open when his approach goes to a sign shown before (movement.js localEnd), never its inside
+            const sign = local?.mark ? s.threads?.[local.mark] : null;
+            const bounds = reach ? `if the way takes him to a site of ${placeName(s, reach)}, show his actual arrival there; he does not leave ${placeName(s, reach)} in this reply`
+                : sign ? `he may get to what was shown before (${String(sign.text).slice(0, 120)}) and stand at it, out in the open; going in or through is not this step, and no other place is reached in this reply`
+                    : `he stays at ${placeName(s, ctx.auth.approach.at)}: his standpoint changes within it, and no other place is reached in this reply`;
             return {status:'authorized', line:`LOCAL APPROACH — ${focus}. Follow the chosen movement; ${bounds}. Going beyond is a journey of its own, not this approach. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.${ctx.auth.approach.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}`};
         }
         const wordsFor = typeof c.to?.new === 'string' ? c.to.new : ''; // his words for the place, before any resolution
@@ -1353,6 +1369,17 @@ const HANDLERS = {
         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, cap);
         if (!view && YIELDING.has(c.kind)) ctx.auth.gather = true;
         if (!view && ROAMING.has(c.kind)) ctx.auth.roam = true;
+        // Fachplan Reise/Ort/Szene §3.2/§3.9 (E1): a search, a gathering or an errand without a way of its own in this message
+        // is a local step: it may find a place of the area he is in (the habitat, the settlement, the land around him),
+        // never take him into another settlement, a Dungeon or a known place elsewhere (movement.js localEnd)
+        if (!view && ROAMING.has(c.kind) && envx?.c && rulesetOf(s) >= 2 && !(ctx.env?.commands || []).some((x) => ['go', 'journey.continue'].includes(x.type))) {
+            const at = s.scene.at;
+            const scope = scopeOf(s, content, at);
+            ctx.auth.local = [...(ctx.auth.local || []), { seq: c.seq, relation: 'search', at, scope: scope.id, search: { seq: c.seq, what: String(c.what || c.quote || '').slice(0, 120) },
+                ...(following(s).some((m) => m.standard) ? { followers: following(s).filter((m) => m.standard).map((m) => m.who) } : {}) }];
+            // §3.7: where his search may lead him, as the world takes it over
+            if (scope.kind !== 'dungeon' && scope.kind !== 'building') ctx.extra.push(`SEARCHES — ${String(c.what || 'around').slice(0, 80).replace(/[\s,;:.]+$/, '')} around ${placeName(s, scope.id)}: it may lead him to one place of it out in the open; no other settlement, Dungeon or known place elsewhere.`);
+        }
         if (RESTING.has(c.kind)) ctx.auth.rest = true;
         ctx.expectedKeys[String(c.seq)] = 'activity';
         const span = c.until ? UNTIL[c.until] || `until ${c.until}` : c.minutes ? `for ${c.minutes} minutes` : 'for a while';
@@ -2420,6 +2447,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     }
     const lines = new Map();
     const happened = new Set();
+    const failed = new Set(); // V7: attempts of the message that failed (what builds on them did not happen)
     const uncertain = new Set();
     const lodged = new Set();
     for (const c of ordered) {
@@ -2508,7 +2536,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             : destinationBuy || (afterTravel ? { status: 'refused', reason: 'arrival pending', line: `NOT DONE — ${quoted}: the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.` }
             : waitingGive ? { status: 'refused', reason: 'handover still conditional', line: 'NOT DONE — the later journey waits for the handover at the first destination.' }
             : room ? { status: 'refused', reason: 'room not booked', line: `NOT DONE — ${quoted}: he would ${c.kind} in the room or bed of step ${room.seq}, and it is not his yet: ${roomWhy(ctx.resolutions.find((x) => x.seq === room.seq))}. He does not ${c.kind} in this reply; tell no ${c.kind === 'sleep' ? 'night' : 'rest'} in it.` }
-            : unmet ? { status: 'refused', reason: `needs step ${need}`, line: `NOT DONE — ${quoted}: it was to follow step ${need}, which did not happen; it does not happen in this reply (someone else's help does not do it for him).` }
+            : unmet ? { status: 'refused', reason: `needs step ${need}`, line: `NOT DONE — ${quoted}: it was to follow step ${need}, which ${failed.has(need) ? 'failed' : 'did not happen'}; it does not happen in this reply (someone else's help does not do it for him).` }
             : trades.has(c) && !trade ? { status: 'clarify', reason: 'ambiguous trade payment', line: 'NOT PAID — this payment could belong to several trades. Clarify which; no additional coin was booked.' }
             : overdrawn.has(c) && !trades.has(c) ? {status:'refused',reason:'insufficient whole units',line:`NOT ALLOCATED — these actions together require more ${s.objects[c.object].name} than he holds. None of those portions changed hands or were used; the rest of his turn may proceed.` }
             : trade?.bought ? { status: 'resolved', done: true, line: 'TRADE — the payment and goods above already complete this same transaction; nothing is booked again.' }
@@ -2521,7 +2549,13 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // 4.3.0-c.6.6.3: a step that builds on one the story still decides (a take from someone's keeping) follows it there
         if (!unmet && Number.isInteger(c.needs) && uncertain.has(c.needs) && r.line) r.line = `${r.line} Only once step ${c.needs} has happened in the story; if it does not, this does not happen either.`;
         if (r.uncertain) uncertain.add(c.seq);
-        if (r.done || !['refused', 'pending', 'clarify'].includes(r.status)) happened.add(c.seq);
+        // Fachplan Reise/Ort/Szene §4.6 (V7): a failed attempt on an obstacle did not happen for what builds on it (the way
+        // it was to open stays shut: world.js wayRefused), whatever its status says about the roll itself
+        const failedAttempt = c.type === 'attempt' && r.success === false;
+        if (failedAttempt) failed.add(c.seq);
+        // a later step of the message builds on it: it does not carry him onward in this reply (no other way is offered)
+        if (failedAttempt && r.line && ordered.some((x) => x.needs === c.seq)) r.line = r.line.replace(/This method fails\. A plausible alternative within his declared course may still carry him onward/, 'This method fails; he does not get past it in this reply').replace(/ another way, a tool or more care may still work\./, ' another way, a tool or more care may work another time.');
+        if (!failedAttempt && (r.done || !['refused', 'pending', 'clarify'].includes(r.status))) happened.add(c.seq);
         ctx.resolutions.push({ seq: c.seq, type: c.type, status: r.status, ...(r.reason ? { reason: r.reason } : {}), ...(r.cap ? { cap: r.cap } : {}), ...(r.condition ? { condition: r.condition } : {}), quote: c.quote ?? null,
             ...(envx.c && rulesetOf(s) >= 2 && c.job && jobAction(c) && jobOf(s, c.job) ? { job: c.job, ...(typeof r.success === 'boolean' ? { work_ok: r.success } : {}) } : {}) });
         if (ctx.resolutions.at(-1).job && r.line) r.line += ` For "${jobOf(s, c.job).title}": "${String(c.quote || '').slice(0, 200)}" is his chosen work action, not an automatic success or completion.`;

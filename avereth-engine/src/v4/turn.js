@@ -32,6 +32,8 @@ export function routeTurn(state, content, text) {
 function serializableAuth(auth) {
     return {
         go: auth.go, gos: auth.gos, ...(auth.approach ? { approach: auth.approach } : {}), roam: auth.roam, take: auth.take, takeNames: auth.takeNames || {},
+        // Fachplan Reise/Ort/Szene §3.1 (E1): his local steps (approach, search) beside the ways in gos, swipe-stable as they
+        ...(auth.local?.length ? { local: auth.local } : {}),
         // User24 (Fachplan §1): his way out into the settlement with his ordinary search there (commands.js tradeWalk)
         ...(auth.tradeWalk ? { tradeWalk: auth.tradeWalk } : {}),
         // .281 Etappe 5 (B15, ENT-358): the units a TAKE step of more than one takes (commands.js take), only when there are
@@ -146,8 +148,8 @@ export function* storySequence(state, content, text, { msg = null, commands = []
  * Apply the extractor's answer to the reply of a V4 campaign turn (story or V3-routed): the firewall, then the world.
  * @returns see world.js applyWorld; plus `extraction` for the record
  */
-export function replyTurnV4(state, content, answer, { msg = null, prose = '', ms = null, source = 'extractor', repaired = false, chronicle = null, invalid = [] } = {}) {
-    const r = applyWorld(state, content, answer, { msg, prose, chronicle, invalid });
+export function replyTurnV4(state, content, answer, { msg = null, prose = '', ms = null, source = 'extractor', repaired = false, chronicle = null, invalid = [], planned = [] } = {}) {
+    const r = applyWorld(state, content, answer, { msg, prose, chronicle, invalid, planned });
     const s = r.state;
     const summary = { t: 'extract.applied', d: { version: EXTRACTOR_VERSION, source, ms, repaired, deltas: (answer.deltas || []).length, rejected: r.rejected.length } };
     applyEvent(s, summary);

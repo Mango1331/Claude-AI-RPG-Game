@@ -1082,7 +1082,7 @@ export function restoreStoredReply(chat, id, content, projection) {
     if (before.errors.length) return false;
     const after = recipe.eventCount === null ? before : projection.before(chat, id + 1);
     if (after.errors.length) return false;
-    const reply = {state: after.state, system: recipe.system || r.system, rejected: r.rejected, opened: recipe.opened, failed: recipe.failed};
+    const reply = {state: after.state, system: recipe.system || r.system, rejected: r.rejected, opened: recipe.opened, failed: recipe.failed, ...(r.end ? {end: r.end} : {})};
     if (recipe.eventCount !== null) reply.events = r.events.slice(0, recipe.eventCount);
     const target = { mes: msg.mes, extra: {} };
     const view = display(target, content, before.state, reply, recipe.mode);
@@ -1352,7 +1352,11 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
             system,extraction:{status:'applied',version:EXTRACTOR_VERSION,ms,repaired,raw:reaction,llm:calls}});
         return {changed:true,applied:true};
     }
-    const res = replyTurnV4(state, content, parsed.value, { msg: id, prose: msg.mes, ms, repaired, invalid:parsed.rejected, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
+    // Fachplan Reise/Ort/Szene §4.9 (E1): the commands of the player's message, for the turn end's goals of the ways the
+    // engine refused before the reply (their goal is the command's, not the resolution's)
+    const player = chat.slice(0, id).findLast((m) => activeMessage(m) && m.is_user);
+    const planned = rec(player)?.events?.findLast((e) => e.t === 'cmd.interpreted')?.d?.commands || [];
+    const res = replyTurnV4(state, content, parsed.value, { msg: id, prose: msg.mes, ms, repaired, invalid:parsed.rejected, planned, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
     const corrections = [...res.corrections];
     if (movementReviewed && !res.events.some(e=>e.t === 'scene.moved')) corrections.push(`Movement was rechecked after empty extraction; no arrival was confirmed. ${stillAt(state) || ''}`);
     if (!parsed.complete) corrections.push(`Your last reply left open what happened to: ${parsed.missing.map((k) => `action ${k}`).join(', ')}; the engine treats it as not done.`);
@@ -1361,7 +1365,9 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
         v: RECORD_V4, events: res.events, text_hash: hash, corrections,
         extraction: { status: 'applied', version: EXTRACTOR_VERSION, ms, repaired, ...(movementReviewed ? { movement_reviewed: true } : {}), ...(recovery ? { recovery } : {}), deltas: (parsed.value.deltas || []).length, missing: parsed.missing.length ? parsed.missing : undefined, raw: parsed.value, ...(calls.length ? { llm: calls } : {}) },
         ...(r.narration ? { narration: r.narration } : {}),
-        rejected: res.rejected.length ? res.rejected : undefined, system: res.system.length ? res.system : undefined, ...view,
+        rejected: res.rejected.length ? res.rejected : undefined, system: res.system.length ? res.system : undefined,
+        // Fachplan Reise/Ort/Szene §4.9 (E1): the turn end, the one source of the player's line, the next WHERE and the history
+        ...(res.end ? { end: res.end } : {}), ...view,
     });
     return { changed: true, applied: true };
 }

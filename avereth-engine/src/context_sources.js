@@ -268,6 +268,8 @@ export const CATALOG_HEADS = Object.freeze([
     { head: 'OBJECTS', directory: 'objects' },
     { head: 'FEATURES', roles: ['P', 'X'], klasse: 'V', perspektive: { P: 'spieler', X: 'erzaehler' }, kappe: { regel: 'Hindernisse und Gefahren dieses Ortes' }, wachstum: 'Merkmale je Ort' },
     { head: 'EXITS', roles: ['P', 'X'], klasse: 'V', perspektive: { P: 'spieler', X: 'erzaehler' }, kappe: { regel: 'Wege von diesem Raum' }, wachstum: 'Wege je Raum' },
+    // .285 (Fachplan Reise/Ort/Szene §3.4): die gezeigten Zeichen ohne Ort dieses Gebiets; die Anzeige ist gekappt, jedes offene bleibt per ID gültig
+    { head: 'MARKS', roles: ['P', 'X'], klasse: 'V', perspektive: { P: 'spieler', X: 'erzaehler' }, kappe: { regel: 'höchstens 6 offene Zeichen (thread sign) des Gebiets ohne Ort; jedes offene bleibt per ID gültig' }, wachstum: 'offene Zeichen je Gebiet' },
     { head: 'DUNGEON', roles: ['P', 'X'], klasse: 'P', perspektive: { P: 'spieler', X: 'erzaehler' }, kappe: { regel: 'die Ebene des Living Dungeon hier; nie gekappt (GPT-DQ-07)' }, wachstum: 'Ebene, Roster, Etagen' },
     { head: 'OPEN DECISIONS', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { regel: 'offene Entscheidungen hier' }, wachstum: 'Entscheidungen der Szene' },
     { head: 'DUNGEON DESTINATION', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { lines: 1 }, wachstum: 'fest' },

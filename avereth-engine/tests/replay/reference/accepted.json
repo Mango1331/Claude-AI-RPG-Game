@@ -2,7 +2,20 @@
  "format": "avereth-replay-accepted-2",
  "reference_sha": "920d1d7b8e4e5bcf0927bbdf91431c52473b4310",
  "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again.",
- "rules": [],
+ "rules": [
+  {
+   "events": [
+    "delta.rejected"
+   ],
+   "reason": ".285 E1 (delta-1.22, Fachplan Reise/Ort/Szene §3.6): the item of a refused delta is normalized with the two new optional arrive fields realizes and step as null. Reviewed in all 19 cases of b17-mage, b17-rogue, b17-warrior, b18-rogue, b18-warrior, b19-mage and b19-warrior: only d.item.realizes and d.item.step differ; rule, reason and the world after the case are the same (class diagnostic)."
+  },
+  {
+   "events": [
+    "outcome.recorded"
+   ],
+   "reason": ".285 E1 (Fachplan Reise/Ort/Szene §3.1, §3.7): the recorded outcome of a turn with a search, a gathering or an errand without a way of its own carries its local step (auth.local) and the narrator line SEARCHES in extra. Reviewed in all 21 cases: only d.outcome.auth.local and d.outcome.extra differ; commands, resolutions, actions and the world after the case are the same (class diagnostic)."
+  }
+ ],
  "cases": {
   "b16-rogue-sale#22": {
    "fingerprint": "sha256:5f1247bc687d563a8c12f9b42f25bb2adb894fbd3f71a54d614508b86cbbf55c",
@@ -158,7 +171,87 @@
    "fingerprint": "sha256:47d3d71a46eed3387b3c36f310775671e011e6eca709cd9ff09586b13c79c819",
    "category": "protocol",
    "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
+  },
+  "b18-rogue#268": {
+   "fingerprint": "sha256:8a6d18e695b644538a820eaad4e790d3aeef4ac5d44e30730e793f0b289bef33",
+   "category": "protocol",
+   "reason": ".285 E1 (Fachplan Reise/Ort/Szene §5.1, V2): after the booked arrival the reply's global scene has no place authority; the seller's introduction stays refused for its own scene (person.new at), so her offer is now refused by the offer rule (\"the seller npc.marrows_woman is not present\") instead of scene_context. No purchase either way; corrections and system line name the new reason; the world after the case is the same (class diagnostic)."
+  },
+  "b17-rogue#100": {
+   "fingerprint": "sha256:84ac921b083ff78ee087e2cca6e25a878d89cf7ed10fde242b961c485363a532",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b17-rogue#278": {
+   "fingerprint": "sha256:bf8187b530aae2ea2bc78648547929ec4388642594d5507a6b3d0c2a7081afdd",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b17-warrior#42": {
+   "fingerprint": "sha256:720c108ecb4fee707394452bc54274dda282aed7a77666330f3417a6a344897f",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b17-warrior#266": {
+   "fingerprint": "sha256:c6bdbd9a541885103b05bc2420d75dbce1e54313a7068047270363ff4ef96ed7",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b18-rogue#90": {
+   "fingerprint": "sha256:6006ad6adde63ba6823625141dba6fc55dedb18b440d94e40c2b345d82e50f2e",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b18-rogue#138": {
+   "fingerprint": "sha256:9811e6512393526c3c2d6b475c7844cb6c03a296e59a3eb5a7bb7d742fdc7363",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b18-rogue#228": {
+   "fingerprint": "sha256:12e639e75b66e2f40f540e560b762ffc3d1f082b161e8ad2496cb7d7da92901b",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b18-rogue#388": {
+   "fingerprint": "sha256:03f90f894346400ad57a452b87d27519701ccaa07f4aac94f1b7cb0c96389e73",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b18-warrior#30": {
+   "fingerprint": "sha256:4bbeb05405ffe118f5cb40b7a9e7af13330377d87dd5f713f132d127be85d3b6",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b18-warrior#334": {
+   "fingerprint": "sha256:753833fb635c54341a8a4b25e1b7bf36654dc57c4efbaef08b2df6d05c4f8ae1",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b19-warrior#208": {
+   "fingerprint": "sha256:f03e0ce47c04ad1371e1e6f8d07b3ca71f08ee0809e405c670de7cdb53099069",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b19-warrior#262": {
+   "fingerprint": "sha256:f0438460f40363832396ddeb0acc4dde9595e9ab2a373314ae89ff58ae81a970",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b19-warrior#294": {
+   "fingerprint": "sha256:6f45d302637f5687389c22abc2f27139de009c96add6621e8237d4ed367bf320",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b19-warrior#314": {
+   "fingerprint": "sha256:ebb21bf1baf636d8496f5ca558bd1160284bac45d7af7f5a8e94224ca246d72e",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
+  },
+  "b19-warrior#390": {
+   "fingerprint": "sha256:6b984472bb5db487093a07fa14393b77e9331d87e53202fff36bc8003c2abeee",
+   "category": "protocol",
+   "reason": ".285 E1 review (Fachplan Reise/Ort/Szene §5.1/§5.3, V2): a reply that reports an arrival has no global scene of place authority, so what it told after its refused arrival is refused by the rule for a scene after an unconfirmed arrival (\"ambiguous local scene after an unconfirmed arrival\") instead of the scene comparison (\"the narrative setting is not the location reached at this step\"). Reviewed in all 15 records: the same deltas are refused (besides that reason text only the new optional arrive fields realizes/step as null); in 13 of them the second correction line \"Alaric remains at … The other scene was not reached …\" of the scene comparison is gone – the first correction (\"he remains where he was … continues at …\") and the turn end with its WHERE bridge (§4.9) say the same; every other field and the world after the record are the same (class diagnostic)."
   }
  },
- "engine": "4.3.0-c.6.6.283"
+ "engine": "4.3.0-c.6.6.285"
 }

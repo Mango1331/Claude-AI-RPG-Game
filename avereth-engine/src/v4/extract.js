@@ -71,7 +71,10 @@ const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // by the delta vocabulary's example of quest.ready alternative (delta-1.20 note: no strider, no flats); nothing else.
 // Note extended in .281 Gegenreview 2 Nr. 19 (ENT-354/360): in the CATALOG's OFFERS a lot part of which was bought shows
 // what is left and its price ("1 left, 3 cp for them", as TRADE HERE NOW); nothing else changed.
-export const EXTRACTOR_VERSION = 'extract-5.31';
+// Note extended in .285 (Fachplan Reise/Ort/Szene §3.6, E1; delta-1.22): arrive.realizes (the MARKS id a new place
+// realizes), arrive.step (the PLAYER ACTION of an arrival when the reply has several movement steps), arrive.open for
+// every new site, expected.approach.at; the catalog line MARKS; four sentences of the format rules. All optional.
+export const EXTRACTOR_VERSION = 'extract-5.32';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -135,7 +138,8 @@ const EXPECTED_SHAPES = {
         ...(Object.hasOwn(supplied,'met') ? {met:N(A(O({who:S(),evidence:S()})))} : {}),
     }),
     desk: () => O({ handled_by: N(S()) }),
-    approach: () => O({ standpoint: N(S()) }),
+    // .285 (Fachplan Reise/Ort/Szene §3.6): the separate place an approach reached (optional, never required)
+    approach: (refs, supplied = {}) => O({ standpoint: N(S()), ...(Object.hasOwn(supplied, 'at') ? { at: N(refs.place) } : {}) }),
     activity: () => O({ minutes: I(0), done: B() }),
     take: () => O({ taken: B() }),
     buy: () => O({ priced: B(), taken_anyway: B() }),
@@ -194,6 +198,8 @@ const fieldList = (d) => Object.entries(d.fields).map(([k, spec]) => `${k}:${fie
 const FORMAT_RULES = [
     'Fields shown with |null may be omitted when unknown; the engine fills them with null before validation. Other fields are required unless the delta description says otherwise.',
     'Report physical stops with arrive in story order. Local deltas without scene belong to the current stop, or the starting place before any arrival. Name scene only for a different location, including a remote sighting. In a Living Dungeon use the authorized section.',
+    // .285 (Fachplan Reise/Ort/Szene §3.6, E1): the side of an arrival, an anchor's place, the step of an arrival, no global scene
+    'An arrive at a building, room or interior only when the reply has him inside it; at its door he is at the surrounding place. A new place that is what a MARKS entry showed: realizes = that id. A dungeon\'s access is the dungeon\'s own id. Each stop with arrive in story order; when the reply has several movement steps, give step. Leave the top-level scene null; a delta\'s scene only for a place other than his current stop.',
     'SALES: Report an actual buyer price with bid (buyer, exact item ids and quantities, price, said). expected.sold is only a summary, never an independent payment. A current minimum-price instruction can accept a matching bid; a promise or appraisal is not an actual final bid.',
     'Trade evidence: said is required for every NEW financial claim, including each offer line and coin.gift; missing or unlocatable said leaves it unverified. pricing.quote/money.quote must occur inside its own said, never in unrelated narration. For offer/bid said copy one continuous clause from the party who actually offers, with the total, without ellipses. Report conditions only for prerequisites that must still be met before the offer binds. Explanations about resale or demand and the customer’s choice are compatible with a firm offer. Third-party price advice is fact/place.reported, not an offer or bid of the speaker. Price ranges, possible future prices and unaccepted discounts are not fixed prices. A price binds only as ONE total for exactly the line or the whole bid, in the reply\'s own words; a price per piece for several pieces, part prices without their sum or a count the reply leaves open is no binding price (pricing unknown, phase unclear). Never compute a total yourself. Never invent a seller commitment from a recommendation.',
     'string[] is always a JSON array, even when it contains only one value.',

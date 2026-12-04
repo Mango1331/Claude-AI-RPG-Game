@@ -85,13 +85,18 @@ for(const arm of Object.keys(sources)){
     const product=['src','content','index.js','lorebook','schemas','manifest.json'];
     const ref=fs.existsSync(reference)?JSON.parse(fs.readFileSync(reference)):null;
     const accepted=fs.existsSync(acceptedFile)?JSON.parse(fs.readFileSync(acceptedFile)):{cases:{},rules:[]};
-    const open=[], byRule=[], byCase=[], knownChanged=[];
+    const open=[], byRule=[], byCase=[], knownChanged=[], knownAccepted=[];
     if(ref) for(const id of new Set([...Object.keys(results),...Object.keys(ref.cases)])){
         const a=ref.cases[id], b=results[id];
         if(JSON.stringify(a)===JSON.stringify(b)) continue;
         const fields=changedFields(a,b);
         const k=(accepted.rules||[]).findIndex(r=>promptRuleCovers(r,a,b));
-        if(a && b && ref.classes?.[id]==='bekannter_fehler_akzeptiert') knownChanged.push({id,fields});
+        // .285: a known error's case that changed stays open unless it is reviewed one by one: its exact entry, a reason and
+        // the explicit known_error mark (an extractor contract change alters every extraction prompt, these included)
+        if(a && b && ref.classes?.[id]==='bekannter_fehler_akzeptiert'){
+            if(accepted.cases?.[id]?.entry===hash(b) && accepted.cases[id].reason && accepted.cases[id].known_error===true) knownAccepted.push(id);
+            else knownChanged.push({id,fields});
+        }
         else if(a && b && k>=0) byRule.push({id,rule:k});
         else if(a && b && accepted.cases?.[id]?.entry===hash(b) && accepted.cases[id].reason) byCase.push(id);
         else open.push({id,fields,...(fields.includes('prompts')?{purposes:changedPurposes(a,b)}:{}),...(!a?{missing:'new case'}:!b?{missing:'case gone'}:{})});
@@ -105,7 +110,7 @@ for(const arm of Object.keys(sources)){
     }
     if(ref){
         const kinds=open.reduce((n,d)=>{const k=d.missing||(d.fields.some(f=>f!=='prompts')?d.fields.filter(f=>f!=='prompts').join('+'):'prompts only');return {...n,[k]:(n[k]||0)+1};},{});
-        console.log(`reference ${ref.sha} (${ref.engine}): ${Object.keys(results).length} cases, ${open.length} open ${JSON.stringify(kinds)}, ${byRule.length} accepted by a prompt rule, ${byCase.length} accepted with their exact entry, ${stale.length} accepted but equal, known-error cases changed ${JSON.stringify(knownChanged.map(d=>d.id))}`);
+        console.log(`reference ${ref.sha} (${ref.engine}): ${Object.keys(results).length} cases, ${open.length} open ${JSON.stringify(kinds)}, ${byRule.length} accepted by a prompt rule, ${byCase.length} accepted with their exact entry, ${stale.length} accepted but equal, known-error cases changed ${JSON.stringify(knownChanged.map(d=>d.id))}${knownAccepted.length?`, known-error cases accepted one by one ${JSON.stringify(knownAccepted)}`:''}`);
         for(const d of open.slice(0,Number(opt('--show')||40)))console.log(JSON.stringify(d));
         if(open.length||stale.length||knownChanged.length)process.exitCode=1;
     }

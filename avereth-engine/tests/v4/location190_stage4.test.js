@@ -66,7 +66,8 @@ test('.190 4D (N1): after a refused arrival the engine block opens with WHERE, t
     const text = r.context.text;
     const head = text.indexOf('WHERE — Ashbridge');
     assert.ok(head > 0 && head < text.indexOf('CORRECTIONS') || !text.includes('CORRECTIONS'), 'at the head of the block');
-    assert.match(text, /WHERE — Ashbridge[^\n]*The last reply's the smithy by the well was not reached\. Only established observations from here carry forward\./);
+    // .285 (Fachplan Reise/Ort/Szene §4.9, V9): the turn end's bridge – the place not reached with its reason, then where he is
+    assert.match(text, /WHERE — Ashbridge[^\n]*He did not get to the smithy by the well \(he did not choose to go there\)\. Open by showing him where he actually is, in the story's own terms; nothing the last reply told of him at the smithy by the well happened\. Only established observations from here carry forward\./);
     assert.match(text, /TRAVEL THIS TURN — no booked route from Ashbridge; this turn has no continuation assessment/);
     assert.match(text, /Keep his established place unless actually displaced by an external cause/);
     assert.match(text, /NOT HERE — Werrin Hale[^\n]*: he speaks of them from where he is/);
@@ -82,7 +83,8 @@ test('.190 4E (N4): a reply whose arrival was refused carries one engine line in
     const copy = structuredClone(g.chat);
     const out = projectPromptHistory(copy, { keepTurns: 0 });
     assert.equal(out.marked, 1);
-    assert.match(copy.at(-1).mes, /\[ENGINE: in this reply Alaric did not reach the smithy by the well; he stayed where he was\. What it told there was not booked; everything else stands as the engine booked it\.\]$/);
+    // .285 (§4.9): from the turn end, with where he is
+    assert.match(copy.at(-1).mes, /\[ENGINE: in this reply Alaric did not reach the smithy by the well; he is at Ashbridge\. What it told there was not booked; everything else stands as the engine booked it\.\]$/);
     assert.equal(JSON.stringify(g.chat), saved, 'the saved chat is untouched');
     assert.equal(historyMark(rec(g.chat.findLast((m) => !m.is_user && rec(m) && !(rec(m).rejected || []).length))), null, 'a reply without a refused arrival carries nothing');
 });

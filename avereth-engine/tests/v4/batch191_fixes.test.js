@@ -200,9 +200,16 @@ test('P4 W T47: no booked GO distinguishes chosen continuation from a proposal o
     assert.match(go.res.context.text, /TRAVEL THIS TURN — GOES — to the long house by the mill/);
 });
 
-// ------------------------------------------------------------------------------------------------ P5 (decision: kept)
-test('P5 W T12 original: a parent scene (the hamlet) after the arrival in the long house stays refused – the tag cannot tell the long house from elsewhere in the hamlet', async () => {
+// ------------------------------------------------------------------------------------------------ P5 (.285: decision replaced)
+// .191 kept the reply's global scene (the hamlet) as the place of everything told after the arrival in the long house and
+// refused it. Fachplan Reise/Ort/Szene §5.1 (V2, B3): once an arrival of the reply is booked, the global scene has no
+// place authority; what has no place of its own is at the place he has reached, judged by its own rules (the ambient
+// newcomer stays refused as such)
+test('P5 W T12 original (.285 V2): after the arrival in the long house its told facts and thread stand there; no scene refusal from the global parent scene', async () => {
     const r = await reply191('w191', 24);
-    assert.equal(r.state().scene.at, 'loc.the_long_house_by_the_mill');
-    assert.deepEqual(r.record.rejected.filter((x) => x.rule === 'scene_context').map((x) => x.type), ['person.new', 'fact', 'fact', 'fact', 'thread']);
+    const s = r.state();
+    assert.equal(s.scene.at, 'loc.the_long_house_by_the_mill');
+    assert.deepEqual(r.record.rejected.filter((x) => x.rule === 'scene_context').map((x) => x.type), []);
+    assert.ok(Object.values(s.threads).some((x) => x.at === 'loc.the_long_house_by_the_mill' && /raids follow a pattern/.test(x.text)));
+    assert.deepEqual(r.record.end.missed, [], 'nothing to reconcile: he is where the reply put him');
 });

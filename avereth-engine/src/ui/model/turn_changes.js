@@ -13,6 +13,7 @@ import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { contractReady } from '../../v4/guild.js';
 import { skillOf } from '../../content.js';
 import { NOT_ARRIVED_RULES } from '../../display.js';
+import { endCardItems } from '../../v4/turn_end.js';
 import { VERB, refusalText } from './system_actions.js';
 import { AFTER_TRAVEL_TYPES } from '../../v4/commands.js';
 
@@ -88,7 +89,10 @@ export function turnChanges(before, after, player, answer, content) {
     // of a Dungeon), as a goal counts reached there (src/v4/intents.js)
     const reached = (to) => moved.includes(to) || lineage(after, after.scene.at).includes(to);
     if (after.scene.at !== before.scene.at && after.places[after.scene.at]) add('where', 'gold', `Ort: ${placeName(after, after.scene.at)}`);
-    if (settled) for (const g of o?.auth?.gos || []) {
+    // Fachplan Reise/Ort/Szene §4.9 (E1): a reply with a turn end says what was not reached from it alone (src/v4/turn_end.js)
+    const end = answer?.end || null;
+    if (settled && end) for (const i of endCardItems(end, after)) add('where', i.tone, i.text);
+    if (settled && !end) for (const g of o?.auth?.gos || []) {
         if (!g.to || g.to === before.scene.at) continue;
         if (reached(g.to)) continue;
         const name = after.places[g.to] ? placeName(after, g.to) : g.name || 'das Ziel';
@@ -101,7 +105,7 @@ export function turnChanges(before, after, player, answer, content) {
     // trap's room, GPR1)
     const firstGo = Math.min(...(o?.auth?.gos || []).map((g) => g.seq).filter(Number.isInteger));
     const laterWalk = (x) => x.type === 'go' && Number.isInteger(x.seq) && x.seq > firstGo && !HALT[x.reason] && (x.status === 'refused' || x.status === 'clarify');
-    if (settled) for (const r of (o?.resolutions || []).filter((x) => (x.type === 'go' && x.status === 'refused' && unconfirmed(x)) || laterWalk(x))) {
+    if (settled && !end) for (const r of (o?.resolutions || []).filter((x) => (x.type === 'go' && x.status === 'refused' && unconfirmed(x)) || laterWalk(x))) {
         const to = planned(r.seq)?.to;
         if (typeof to !== 'string' || to === before.scene.at || reached(to)) continue;
         add('where', 'warn', `Reise unterbrochen: ${after.places[to] ? placeName(after, to) : 'das Ziel'} nicht erreicht${after.scene.at !== before.scene.at ? ` (jetzt in ${placeName(after, after.scene.at)})` : ''}`);
@@ -117,7 +121,7 @@ export function turnChanges(before, after, player, answer, content) {
         add('where', 'warn', `Weiterreise nicht ausgeführt${quoteOf(r || c) ? `: ${quoteOf(r || c)}` : ''}`);
     });
     // .276 (review B3): a narrated arrival the world reading refused, also without a journey of the player's own
-    const notArrived = (answer?.events || []).some((e) => e.t === 'delta.rejected' && e.d.item?.type === 'arrive' && NOT_ARRIVED_RULES.has(e.d.rule));
+    const notArrived = !end && (answer?.events || []).some((e) => e.t === 'delta.rejected' && e.d.item?.type === 'arrive' && NOT_ARRIVED_RULES.has(e.d.rule));
     if (settled && notArrived && !items.some((i) => i.group === 'where' && i.tone === 'warn')) add('where', 'warn', `Nicht angekommen: bleibt in ${placeName(after, after.scene.at)}`);
     // when
     const dm = (after.clock?.minute ?? 0) - (before.clock?.minute ?? 0);

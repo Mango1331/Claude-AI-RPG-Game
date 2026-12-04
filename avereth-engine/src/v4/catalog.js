@@ -28,6 +28,7 @@ import { featuresAt, featureText } from './features.js';
 import { anchorsHere } from './anchors.js';
 import { dungeonOf, trueDungeonOf, roomKnown, exitsFrom, exitText, dungeonText, nearDungeons } from './dungeon.js';
 import { sectionExits } from './sections.js';
+import { marksOf } from './movement.js';
 import { catalogLines as livingLines, useJourneyCompanion } from './living.js';
 import { currentThreads } from '../threads.js';
 import { rulesetOf } from '../content.js';
@@ -536,6 +537,10 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
         // Patch 7: the ways from here (src/v4/dungeon.js); hidden ones only for the extractor
         exits: [...exitsFrom(state, at, { hidden: hiddenFeatures }).map((e) => ({ id: e.link.id, to: e.to, text: exitText(state, e) })),
             ...sectionExits(state, at).map((text) => ({ id: null, to: null, text }))],
+        // Fachplan Reise/Ort/Szene §3.4 (E1): the signs of this area shown before that have no place yet (MARKS): a way to
+        // one names its id (planner: mark), the new place that is what one showed names it (extractor: realizes). The
+        // display is cut short; every open one stays a valid id
+        marks: c && rulesetOf(state) >= 2 ? marksOf(state, content, at).slice(0, 6).map((t) => ({ id: t.id, text: t.text.length > 90 ? `${t.text.slice(0, 89)}…` : t.text, at: t.recall_at || t.at })) : [],
         // Patch 8: the level of a Living Dungeon he is on; the extractor also the encounter the engine placed (src/v4/living.js)
         dungeon: c ? livingLines(state, { extractor: hiddenFeatures }) : [],
         open: openDecisionTexts(state),

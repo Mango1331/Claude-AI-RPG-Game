@@ -14,6 +14,8 @@ import { aheadEvents, gateCheck, entryGroup } from './living.js';
 import { following } from '../party.js';
 import { sectionsOf, sectionId } from './sections.js';
 import { placeIdentity, samePlace } from './place_refs.js';
+import { townExposure } from './settlement.js';
+import { normText } from '../util.js';
 
 /**
  * The fixed fields of a step, decided by the GO handler at authorization.
@@ -330,3 +332,147 @@ function onTheWay(s, here, target, to) {
     return !!realm && (realm === realmOf(s, here) || realm === realmOf(s, target));
 }
 
+
+// ------------------------------------------------------------------------------------------------ local steps (E1)
+// Fachplan Reise/Ort/Szene §3.1–3.5 (main 1a055b4e): a local step (outcome.auth.local) is his choice of something of
+// the area he is in – a standpoint he walks up to (approach), the search of the area (search). Its area is an upper
+// bound, never a permission. Which ends a step may take is decided here, once, from the step and the place book; the
+// narrator's line, the world's take-over and the turn end read the same decision.
+
+/**
+ * §3.5 The side of a place: 'inside' (a room, a part of a Dungeon, a building) or 'outside' (open ground, a square, a
+ * site out on the land, a settlement, a realm, a Dungeon's gate). In a settlement the existing reading of the place
+ * (settlement.js townExposure: a street, an open place, a building); a site nothing marks is a building there (a shop,
+ * a hall), out on the land a site in the open (a den's mouth, a ford, a ruin).
+ */
+export function placeSide(s, content, id) {
+    const p = s.places?.[id];
+    if (!p) return null;
+    if (p.kind === 'interior' || isRoom(s, id)) return 'inside';
+    if (p.kind !== 'site') return 'outside';
+    if (settlementOf(s, id)) {
+        const exposure = content ? townExposure(s, content, id) : null;
+        if (exposure) return exposure === 'inside' ? 'inside' : 'outside';
+        return p.open === true || (p.tags || []).includes('open') ? 'outside' : 'inside';
+    }
+    return p.open === false ? 'inside' : 'outside';
+}
+
+/**
+ * §3.3 The area of a local step from where he stands: a true Dungeon (only a standpoint), the land of a population
+ * (the habitat with all its parts), a building of a settlement (its own standpoints), the settlement around open
+ * ground, or free land (where he is and new places out in the open of the same realm).
+ * @returns {{kind: 'dungeon'|'habitat'|'building'|'settlement'|'land', id: string, realm: string|null}}
+ */
+export function scopeOf(s, content, at = s.scene?.at) {
+    const realm = realmOf(s, at);
+    if (dungeonOf(s, at)) return { kind: 'dungeon', id: at, realm };
+    const habitat = lineage(s, at).find((id) => s.places[id]?.population);
+    if (habitat) return { kind: 'habitat', id: habitat, realm };
+    const town = settlementOf(s, at);
+    // a building is the whole building he is in (its rooms with it): the outermost place inside below the settlement
+    const building = town && at !== town && placeSide(s, content, at) === 'inside'
+        ? lineage(s, at).filter((id) => id !== town && settlementOf(s, id) === town && placeSide(s, content, id) === 'inside').at(-1) : null;
+    if (town) return building ? { kind: 'building', id: building, realm } : { kind: 'settlement', id: town, realm };
+    return { kind: 'land', id: at, realm };
+}
+
+/**
+ * Is a place (an id) within a step's area? A known place elsewhere, another settlement, a Dungeon's part or a room
+ * of another building is not. On free land (§3.3) the area is where he is (and what lies in it) and a place out in the
+ * open of the same realm that this reply makes (`fresh`), never a known place elsewhere.
+ */
+export function inScope(s, scope, id, { fresh = false } = {}) {
+    if (!scope || !id || !s.places?.[id]) return false;
+    const line = lineage(s, id);
+    switch (scope.kind) {
+        case 'dungeon': return id === scope.id;
+        case 'habitat': return line.includes(scope.id) && !trueDungeonOf(s, id);
+        case 'building': return line.includes(scope.id);
+        case 'settlement': return settlementOf(s, id) === scope.id && !trueDungeonOf(s, id);
+        case 'land': return line.includes(scope.id) || (fresh && realmOf(s, id) === scope.realm && !settlementOf(s, id) && !dungeonOf(s, id)
+            && (s.places[id].parent === scope.id || s.places[id].parent === scope.realm));
+        default: return false;
+    }
+}
+
+const SHORT = 4;
+const FUNCTION_WORDS = new Set(['from', 'into', 'onto', 'over', 'under', 'with', 'toward', 'towards', 'near', 'past', 'along', 'there', 'their', 'this', 'that', 'where', 'some', 'what']);
+const words = (t) => new Set(normText(String(t || '')).split(/[^a-z0-9]+/).map((w) => w.replace(/'s$/, '')).filter((w) => w.length >= SHORT && !FUNCTION_WORDS.has(w)));
+const has = (x, w) => x.has(w) || x.has(w.replace(/s$/, '')) || x.has(`${w}s`);
+/** Do two short texts speak of the same thing (a content word in common)? Never a reading of a meaning. */
+export function relatesTo(a, b) {
+    const x = words(a);
+    for (const w of words(b)) if (has(x, w)) return true;
+    return false;
+}
+/**
+ * Does a text name nothing but what another shows (every content word of `focus` in `text`)? His words for a standpoint
+ * bind the one sign of the area only so: "the den mouth upslope" is what the sign showed, "the dead wolf" beside it is
+ * not (one shared word is no binding, GPT-Abschlussprüfung R3). Words without content ("it", "there") name nothing else.
+ */
+export function covers(focus, text) {
+    const x = words(text);
+    return [...words(focus)].every((w) => has(x, w));
+}
+
+/** §3.4 The anchors of the area: open signs (threads of kind sign) found there that no place has realized yet. */
+export function marksOf(s, content, at = s.scene?.at) {
+    const scope = scopeOf(s, content, at);
+    if (scope.kind === 'dungeon') return []; // a Dungeon's ways are its topology's: a sign there is no place to realize
+    const realized = new Set(Object.values(s.places || {}).map((p) => p.realizes).filter(Boolean));
+    return Object.values(s.threads || {}).filter((t) => t.kind === 'sign' && t.status === 'open' && !realized.has(t.id)
+        && typeof (t.recall_at || t.at) === 'string' && s.places[t.recall_at || t.at]
+        && (scope.kind === 'land' ? (t.recall_at || t.at) === scope.id : inScope(s, scope, t.recall_at || t.at)));
+}
+
+/** The place an anchor led to, once a place realized it. */
+export const realizedBy = (s, mark) => Object.values(s.places || {}).find((p) => p.realizes === mark)?.id || null;
+
+/**
+ * The anchor a local step goes to: the planner's `mark` (an open anchor of the area), else the one open anchor of the
+ * area – but never against a focus that names something else (GPT-Abschlussprüfung, R3 note): his words for the
+ * standpoint and the anchor's text (or the place the reply names) speak of the same thing.
+ */
+export function boundMark(s, content, step, named = null) {
+    const marks = marksOf(s, content, step.at);
+    if (step.mark) return marks.find((t) => t.id === step.mark)?.id || null;
+    if (marks.length !== 1) return null;
+    const t = marks[0];
+    // a search binds what it found to the one sign only when the place it names is what the sign showed
+    if (step.relation === 'search') return named && relatesTo(named, t.text) ? t.id : null;
+    // an approach binds it when his words name nothing but it; the name the reply gives a place never binds against them
+    return !step.focus || covers(step.focus, t.text) ? t.id : null;
+}
+
+/**
+ * §3.2 May this local step end at `to` (a place id; `fresh`: made by this reply's report)? null when it may, else
+ * {why, cls}. cls (L10): 'limit' (his own limit: a standpoint, not inside), 'chosen' (another than the chosen place),
+ * 'area' (beyond the area of the step), 'identity' (a place not bound to anything he chose).
+ * `realizes`: the anchor the reply says this new place is (X arrive.realizes), `named`: its name in the report.
+ */
+export function localEnd(s, content, step, to, { fresh = false, realizes = null, named = null } = {}) {
+    const p = s.places?.[to];
+    if (!p) return { why: 'the place is unclear', cls: 'identity' };
+    const here = step.at || s.scene.at;
+    if (to === here) return null; // where he is: a standpoint
+    // the place around him is no standpoint of it: within the area it is one of its places (below), beyond it another area
+    const scope = scopeOf(s, content, here);
+    if (!inScope(s, scope, to, { fresh })) return { why: `${p.name} lies beyond ${scope.kind === 'land' ? 'the place he is at' : s.places[scope.id]?.name || 'this area'}, which ${step.relation === 'search' ? 'his search' : 'his way'} does not leave`, cls: 'area' };
+    const side = placeSide(s, content, to);
+    const mark = boundMark(s, content, step, named);
+    const realizedHere = mark ? realizedBy(s, mark) : null;
+    if (step.relation === 'approach') {
+        if (side === 'inside') return { why: `he went up to ${step.focus || 'it'}; going inside is not this step`, cls: 'limit' };
+        if (realizedHere && realizedHere === to) return null; // back to the place the anchor led to
+        // back to a place a sign of the area became, by his words for it (the old den mouth among newer signs, §10.3 T5)
+        if (!fresh && side === 'outside' && p.realizes && step.focus && (covers(step.focus, p.name) || covers(step.focus, s.threads?.[p.realizes]?.text))) return null;
+        if (fresh && mark && !realizedHere && (!realizes || realizes === mark)) return null; // the anchor's place, found now
+        return { why: `${p.name} is not the place he went up to`, cls: fresh ? 'identity' : 'chosen' };
+    }
+    if (step.relation === 'search') {
+        if (side === 'inside') return { why: `${p.name} is inside a building; his search finds it, it does not take him in`, cls: 'chosen' };
+        return null;
+    }
+    return { why: `${p.name} is not where his step goes`, cls: 'chosen' };
+}

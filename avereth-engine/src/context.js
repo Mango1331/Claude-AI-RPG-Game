@@ -29,6 +29,7 @@ import { featuresAt, featureText } from './v4/features.js';
 import { dungeonOf, trueDungeonOf, dungeonText, nearDungeons, exitsFrom, exitText, roomLabel, wayBetween } from './v4/dungeon.js';
 import { sectionExits } from './v4/sections.js';
 import { travelTargetLines } from './v4/movement.js';
+import { endBridge } from './v4/turn_end.js';
 import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt } from './v4/living.js';
 import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere } from './v4/domain.js';
 import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } from './util.js';
@@ -1697,8 +1698,10 @@ function whereLines(state, input, opts, content, notHere = null) {
             : !frame && ordinary ? `carry out the local movement he chose: ${ordinary.choice}. Keep the established site for furniture and ordinary steps within it`
             : !frame ? `no booked route from ${here}; this turn has no continuation assessment. Keep his established place unless actually displaced by an external cause`
             : `no booked route from ${here}. Ordinary movement within the present site may follow the current choice. Directions alone, an invitation, refusal or a deferred plan keeps him here. Actual external displacement remains possible`;
+    // Fachplan Reise/Ort/Szene §4.9 (E1): the last reply's turn end names what he did not get to and bridges to where he is
+    const bridge = opts.lastEnd ? endBridge(opts.lastEnd, state) : null;
     return [
-        `WHERE — ${here}${town && town !== here ? ` (${town})` : ''}.${missed.length ? ` The last reply's ${missed.join(', ')} ${missed.length > 1 ? 'were' : 'was'} not reached. Only established observations from here carry forward.` : ''}`,
+        `WHERE — ${here}${town && town !== here ? ` (${town})` : ''}.${bridge ? ` ${bridge} Only established observations from here carry forward.` : missed.length ? ` The last reply's ${missed.join(', ')} ${missed.length > 1 ? 'were' : 'was'} not reached. Only established observations from here carry forward.` : ''}`,
         state.scene.focus ? `Standpoint at this site: ${state.scene.focus}` : '',
         journeyLine(state, here),
         ...travelTargetLines(state,content,opts.outcome,true),

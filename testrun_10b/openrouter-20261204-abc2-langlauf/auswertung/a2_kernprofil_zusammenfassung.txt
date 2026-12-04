@@ -1,0 +1,8 @@
+not ok 1395 - B14: private facts and absent people retain existing knowledge and absence boundaries
+not ok 1396 - B15: combat, legacy and full detail unchanged; \#system only existing compact heads differ
+not ok 1397 - B16: every card <= old length, <= 4 rows of 170; unchanged body, slots and critical sections
+not ok 3239 - F5a switch off: the old packing, byte for byte the pre-stage block on representative turns of every profile
+not ok 3488 - P1 the prompt: one relation rule where travel_frame stood; the go lists relation, mark, after, guide, alone and no longer within; 7b no longer ties {scene} to an approach; V4-A keeps its prompt
+# tests 3680
+# pass 3675
+# fail 5

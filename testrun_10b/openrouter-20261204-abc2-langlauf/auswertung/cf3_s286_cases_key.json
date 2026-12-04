@@ -1,0 +1,100 @@
+{
+ "case-1": {
+  "run": "A2/20261204-210524Z-travel_abc2",
+  "turn": 28,
+  "P1": "checked",
+  "P2": "strict",
+  "P3": "open"
+ },
+ "case-2": {
+  "run": "A2/20261204-210524Z-travel_abc2",
+  "turn": 29,
+  "P1": "open",
+  "P2": "checked",
+  "P3": "strict"
+ },
+ "case-3": {
+  "run": "A2/20261204-210524Z-travel_abc2",
+  "turn": 41,
+  "P1": "strict",
+  "P2": "open",
+  "P3": "checked"
+ },
+ "case-4": {
+  "run": "A2/20261204-210524Z-travel_abc2",
+  "turn": 43,
+  "P1": "open",
+  "P2": "checked",
+  "P3": "strict"
+ },
+ "case-5": {
+  "run": "A2/20261204-210524Z-travel_abc2",
+  "turn": 45,
+  "P1": "strict",
+  "P2": "checked",
+  "P3": "open"
+ },
+ "case-6": {
+  "run": "A2/20261204-210524Z-travel_abc2",
+  "turn": 46,
+  "P1": "open",
+  "P2": "checked",
+  "P3": "strict"
+ },
+ "case-7": {
+  "run": "A2/20261204-210524Z-travel_abc2",
+  "turn": 84,
+  "P1": "checked",
+  "P2": "open",
+  "P3": "strict"
+ },
+ "case-8": {
+  "run": "A2/20261204-210524Z-travel_abc2",
+  "turn": 125,
+  "P1": "strict",
+  "P2": "checked",
+  "P3": "open"
+ },
+ "case-9": {
+  "run": "C2/20261204-210544Z-travel_abc2",
+  "turn": 83,
+  "P1": "strict",
+  "P2": "open",
+  "P3": "checked"
+ },
+ "case-10": {
+  "run": "C2/20261204-210544Z-travel_abc2",
+  "turn": 120,
+  "P1": "checked",
+  "P2": "open",
+  "P3": "strict"
+ },
+ "case-11": {
+  "run": "C2/20261204-210544Z-travel_abc2",
+  "turn": 133,
+  "P1": "checked",
+  "P2": "strict",
+  "P3": "open"
+ },
+ "case-12": {
+  "run": "C2/20261204-210544Z-travel_abc2",
+  "turn": 151,
+  "P1": "open",
+  "P2": "strict",
+  "P3": "checked"
+ },
+ "case-13": {
+  "run": "CM/20261204-210604Z-travel_abc2",
+  "turn": 24,
+  "P1": "checked",
+  "P2": "strict",
+  "P3": "open"
+ },
+ "case-14": {
+  "run": "CM/20261204-210604Z-travel_abc2",
+  "turn": 47,
+  "P1": "checked",
+  "P2": "strict",
+  "P3": "open"
+ }
+}

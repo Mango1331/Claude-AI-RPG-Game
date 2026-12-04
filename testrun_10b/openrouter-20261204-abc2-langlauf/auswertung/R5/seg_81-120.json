@@ -1,0 +1,567 @@
+{
+  "run": "R5",
+  "segment": "81-120",
+  "turns_in_segment": 40,
+  "movement_attempts": [
+    {
+      "turn": 81,
+      "player_intent": "go down the hill from the Guild hall to the warden's house by the west gate",
+      "planner": "go loc.alderwatch.district_wardens_house_by_the_west_gate (mode local)",
+      "narrated": "walks past the corn exchange to the west gate; the warden's house just inside the gate; the warden on the step",
+      "x_report": "arrive loc.alderwatch.district_wardens_house_by_the_west_gate (narrated true) + enter npc.district_warden",
+      "booked": "moved to loc.alderwatch.district_wardens_house_by_the_west_gate; warden present",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "82 continues at the house (warden with his ledger on the step), 83 departs from there. Revisit of the place created at turn 17 under the same id.",
+      "evidence": "X evidence \"The warden's house sat just inside the gate where the wall turned, low and stone, its door standing open\"; next WHERE \"District warden's house by the west gate (Alderwatch).\"; HERE NOW \"Warden [npc.district_warden]\""
+    },
+    {
+      "turn": 83,
+      "player_intent": "go out the west gate and along the west road to the hazel bend, watching for prints",
+      "planner": "go loc.hazel_bend_on_the_west_road alone (mode travel)",
+      "narrated": "road thins past the tollhouse; hazel bend reached; fresh dog prints into the hazels, a bark toward the tannery fences",
+      "x_report": "arrive loc.hazel_bend_on_the_west_road (narrated true)",
+      "booked": "moved to loc.hazel_bend_on_the_west_road (created turn 82 from the warden's report, parent realm.valedorn_crown)",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "84 continues from the hazel bend; next WHERE \"hazel bend on the west road (Valedorn Crown).\" The parent choice of this place is listed under other_errors/identity (turn 82).",
+      "evidence": "X evidence \"The hazel bend announced itself before it arrived: a grey scatter of nut-brown stems where the road swung south\"; booked moved [\"loc.hazel_bend_on_the_west_road\"]"
+    },
+    {
+      "turn": 84,
+      "player_intent": "follow the fresh track into the hazel stems, knife out, quietly",
+      "planner": "go to:null mark thread.t79.1 (stealth) -> engine LOCAL reach of the bark/track focus",
+      "narrated": "follows the runway through the hazels to a lay-up; the track goes on through a gap; 'Through that gap the world opened onto short scrub and the rear flank of the tannery fences' with detailed prints along the fence base",
+      "x_report": "arrive NEW site 'scrub at the rear flank of the tannery fences' (parent realm.valedorn_crown.roadside_verge_outside_alderwatch) on a vista sentence as evidence",
+      "booked": "nothing moved; stays at loc.hazel_bend_on_the_west_road; arrive rejected (passage), expected rejected (arrival_evidence)",
+      "outcome_class": 3,
+      "error_classes": [
+        5
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 1,
+      "affects_turns": 1,
+      "follow_up": "Correction reached the narrator; 85 opens at the end of the hazel lane with the fence 'far off now' - a clean re-anchor. Player 84 note: 'Engine confirmed hazel bend as location; the track destination beyond it was not reached yet - moving there explicitly now.'",
+      "evidence": "rejected arrive rule passage: \"scrub at the rear flank of the tannery fences lies beyond the place he is at, which his way does not leave\"; next WHERE \"He did not get to scrub at the rear flank of the tannery fences (it lies beyond the area of his way)\"; 85 prose \"across that open ground, far off now, the rear flank of the tannery fence\". The player's own request (follow the track into the hazel stems) was fulfilled inside the hazel bend; only X's vista-as-arrival was refused."
+    },
+    {
+      "turn": 85,
+      "player_intent": "follow the runway into the scrub along the tannery fence to the rotted-board gap",
+      "planner": "go to scene 'the rotted-board gap...' -> LOCAL APPROACH within hazel bend",
+      "narrated": "the hazels give out at a stretch of open scrub; the fence line far off; he stops at the stubble's edge reading the tracks",
+      "x_report": "no arrive; expected standpoint 'the stubble's edge at the scrub, where the lane's mouth faces the far end of the fence line' (rejected standpoint_evidence)",
+      "booked": "stays at loc.hazel_bend_on_the_west_road",
+      "outcome_class": 2,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": 84,
+      "severity": "minor",
+      "extra_turns_needed": 1,
+      "affects_turns": 1,
+      "follow_up": "86 crosses the scrub and reaches the fence; booked place unchanged, which matches the engine line.",
+      "evidence": "engine \"LOCAL APPROACH - the rotted-board gap where one dog's prints went in and didn't come out. ... he stays at hazel bend on the west road\"; prose \"Then the hazels gave out.\"; next block \"TRAVEL THIS TURN - approach the pale patch in the tannery fence from hazel bend on the west road\""
+    },
+    {
+      "turn": 86,
+      "player_intent": "cross the open scrub slowly to the pale patch in the tannery fence",
+      "planner": "go to scene 'the pale patch in the tannery fence' (stealth) -> LOCAL APPROACH",
+      "narrated": "crosses the stubble; the pale patch is a missing board with a pine slab nailed over it; hears a dog drinking inside",
+      "x_report": "expected standpoint quote (rejected standpoint_evidence); no arrive",
+      "booked": "stays at loc.hazel_bend_on_the_west_road",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "87 at the gap. From here to 96 the player notes every turn that the HUD says 'hazel bend' while he is at the tannery fence; the engine treats the fence as a standpoint inside the hazel bend (96 confirms the fence end opens onto 'the open bend of the west road'), so story and booking do not contradict; the irritation is granularity, not a wrong booking.",
+      "evidence": "engine \"he may get to what was shown before ... and stand at it, out in the open; going in or through is not this step\"; prose \"The pale patch resolved itself long before he reached it: a board gone from its rail, and a slab of fresh pine nailed crooked over the hole\"; player note \"HUD still shows hazel bend while narration clearly has me at the tannery fence gap\""
+    },
+    {
+      "turn": 87,
+      "player_intent": "ease along the fence base to the rotted-board gap and peer through",
+      "planner": "go to scene 'the rotted-board gap under the pine slab' (stealth) + activity search",
+      "narrated": "eye to the gap; a chained yard dog and the tracked grey dog inside the tannery yard",
+      "x_report": "creature.new chain dog + tracked grey dog (population 'independent'); standpoint rejected (standpoint_evidence)",
+      "booked": "stays at hazel bend; entered mon.creaturechain_dog, mon.creaturetracked_grey_dog",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "88-93 fight at the gap: Feral Dog D lured out and killed (92, enc.t87, booked at hazel bend); chain dog stays at its staple. Booked place and story stay compatible.",
+      "evidence": "engine \"SEARCH CHECK (PER 6 vs 6): 50% (d100 38) -> SUCCESS\"; HERE NOW \"Chain Dog A [mon.creaturechain_dog] MEDIUM ... Feral Dog D [mon.creaturetracked_grey_dog] LONG\""
+    },
+    {
+      "turn": 96,
+      "player_intent": "with the pelt, step back through the gap out of the chain dog's reach toward the tannery fence line",
+      "planner": "go to scene 'the tannery fence line' -> LOCAL APPROACH within hazel bend",
+      "narrated": "ducks through the gap ('On the yard side the ground was packed'), passes the shed corner and 'came out past the fence end into the open bend of the west road'",
+      "x_report": "expected standpoint 'He came out past the fence end into the open bend of the west road' (accepted)",
+      "booked": "stays at loc.hazel_bend_on_the_west_road, standpoint recorded",
+      "outcome_class": 1,
+      "error_classes": [
+        "N"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "97 sets out from the road bend along the ditch. End state matches the booking; the passage through the enclosed tannery yard was neither authorised nor booked and had no later consequence (92 had the dog die outside the fence, so the 'through the gap' is also an inner-story slip that follows the player's misreading).",
+      "evidence": "engine \"he stays at hazel bend on the west road ... Passage, attacks and mechanical cover are separate\" (86 line: \"going in or through is not this step\"); prose \"The gap took him shoulder-first ... On the yard side the ground was packed\"; next block \"Standpoint at this site: He came out past the fence end into the open bend of the west road\""
+    },
+    {
+      "turn": 97,
+      "player_intent": "follow the broad heavy prints along the south-side ditch toward the tollhouse",
+      "planner": "go to scene with relation search -> SEARCHES (roam true)",
+      "narrated": "tracks past the blackthorn line to an old culvert under the road below the tollhouse; three feral dogs at the culvert mouth",
+      "x_report": "arrive NEW 'culvert before the tollhouse on the west road' kind site, parent realm.valedorn_crown; creature.new culvert dogs and print-maker with population 'independent'",
+      "booked": "created + moved loc.culvert_before_the_tollhouse_on_the_west_road (parent realm.valedorn_crown); entered Feral Dogs E, F, G",
+      "outcome_class": 1,
+      "error_classes": [
+        5,
+        7
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 0,
+      "affects_turns": 8,
+      "follow_up": "The arrival itself is consistent (98-106 continue at the culvert). But the place was filed directly under Valedorn Crown, outside the 'roadside verge outside Alderwatch' branch that holds the cull contract's population, although every speaker ties these dogs to that contract (district warden 82, toll warden 108 'two left at your culvert', clerk 112). Consequences: the culvert kill of Feral Dog G (102) never counts (player notes 0/3 at 110-112), the clerk narrator invents a false reason (112), the den dog at 114 is rejected for population and cannot be targeted (115-117), and Feral Dog H (118) is again booked 'independent'.",
+      "evidence": "X arrive {\"name\":\"culvert before the tollhouse on the west road\",\"kind\":\"site\",\"parent\":\"realm.valedorn_crown\"}; quest.cull_the_feral_dogs_on_the_roadside_verge hunt.at \"realm.valedorn_crown.roadside_verge_outside_alderwatch\", task \"Only engine-recorded kills of this population count\"; 114 rejection: \"population: realm.valedorn_crown.roadside_verge_outside_alderwatch is no population of warren-scrub den under the root-plate or its ancestors (here: \\\"independent\\\"\"; places 35 -> 36"
+    },
+    {
+      "turn": 106,
+      "player_intent": "retreat from the culvert mouth, withdraw toward the tollhouse road",
+      "planner": "go to scene 'toward the tollhouse road' -> LOCAL APPROACH within the culvert site",
+      "narrated": "backs off twenty paces to the blackthorn line, the tollhouse roof ahead; the two dogs stay at the culvert",
+      "x_report": "expected standpoint 'at the blackthorn line ...' (rejected standpoint_evidence)",
+      "booked": "stays at loc.culvert_before_the_tollhouse_on_the_west_road",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "107 continues from the blackthorn line onto the road and to the tollhouse.",
+      "evidence": "engine \"LOCAL APPROACH - toward the tollhouse road ... he stays at culvert before the tollhouse on the west road\"; prose \"At the blackthorn line he allowed himself one look back.\""
+    },
+    {
+      "turn": 107,
+      "player_intent": "keep walking away from the culvert to the tollhouse on the road",
+      "planner": "go {new: 'the tollhouse on the road'} (mode travel)",
+      "narrated": "walks the ruts west; the tollhouse with wattle yard; a big-boned warden at the gate with a bucket",
+      "x_report": "leave Feral Dogs E/F; arrive NEW 'tollhouse on the west road' (site, parent realm.valedorn_crown, narrated false); person.new npc.toll_warden",
+      "booked": "created + moved loc.tollhouse_on_the_west_road; entered npc.toll_warden; E/F left at the culvert",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "108-109 at the tollhouse with the toll warden; 113 revisit of the culvert shows no dogs on the near bank, matching the engine (E/F not present). Identity: first tollhouse id in the book (no duplicate), but the narrator's geography drifts: turn 18 had the district house 'tucked under the tollhouse wall' at the west gate and 83 'thinned fast past the tollhouse', whereas 119 has 'A mile of hedgerow and the tollhouse went by'.",
+      "evidence": "booked moved [\"loc.tollhouse_on_the_west_road\"]; created [\"loc.tollhouse_on_the_west_road (site, parent realm.valedorn_crown)\"]; places 37; next WHERE \"tollhouse on the west road (Valedorn Crown).\""
+    },
+    {
+      "turn": 110,
+      "player_intent": "head back to the west gate yard to find Berrin before his wagons roll",
+      "planner": "go {new: 'the west gate yard'} (mode travel)",
+      "narrated": "walks east past culvert and hazel to the open west gate; 'the yard inside it busier still', four wagons; Berrin at the first wagon",
+      "x_report": "arrive NEW 'West gate yard' (site, parent loc.alderwatch, narrated false); enter npc.lead_butcher",
+      "booked": "created + moved loc.alderwatch.west_gate_yard; Berrin present",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "111 starts here with Berrin; 113 narration 'Berrin's wagons still stood in the yard'; 121 routes gate -> West gate yard -> Butchers' yard gate, so the yard inside the gate is kept apart from Berrin's Butchers' yard consistently (121: 'took the lane toward the block'). Genuinely new place.",
+      "evidence": "prose \"The west gate stood open and busy, and the yard inside it busier still.\"; booked created [\"loc.alderwatch.west_gate_yard (site, parent loc.alderwatch)\"]; entered [\"npc.lead_butcher\"]; places 39"
+    },
+    {
+      "turn": 111,
+      "player_intent": "tell Berrin the den is not cleared and head back to the Guild office",
+      "planner": "go loc.alderwatch.guild_hall (mode local)",
+      "narrated": "Berrin holds his wagons; ten minutes through the west quarter to the Guild hall; the same counter clerk",
+      "x_report": "arrive loc.alderwatch.guild_hall (narrated false); enter npc.counter_clerk; leave npc.lead_butcher (rejected world_rule 'leave: entity not present')",
+      "booked": "moved to loc.alderwatch.guild_hall (same id); clerk present; Berrin not with him",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "112 at the desk with npc.counter_clerk (same clerk as 78); 113 leaves. Berrin correctly stays behind at the yard (113 shows him lashing canvas there).",
+      "evidence": "prose \"The counter clerk was at her post behind the desk - the young woman with the chipped front tooth\"; booked moved [\"loc.alderwatch.guild_hall\"]; present [\"clerk [npc.counter_clerk]\"]"
+    },
+    {
+      "turn": 113,
+      "player_intent": "go back out the west gate to the culvert den to finish the two dogs before dusk",
+      "planner": "go loc.culvert_before_the_tollhouse_on_the_west_road (mode travel)",
+      "narrated": "through the gate past Berrin's wagons, down the west road, back at the culvert at low sun; no dog on the near bank; a sound in the warren-scrub across",
+      "x_report": "arrive loc.culvert_before_the_tollhouse_on_the_west_road (narrated true)",
+      "booked": "moved to the culvert (same id); present []",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "114 crosses from here to the far bank. Same id reused; the empty HERE NOW matches 'Quiet. No dog on the verge, none on the near bank.' (narrator geography drift only: 'came off the crown of the road at the tollhouse' puts the tollhouse before the culvert, unlike 107/110).",
+      "evidence": "X evidence \"came off the crown of the road at the tollhouse and found the ditch again\"; booked moved [\"loc.culvert_before_the_tollhouse_on_the_west_road\"]; next block \"GOES - to the sound in the warren-scrub on the far bank\""
+    },
+    {
+      "turn": 114,
+      "player_intent": "cross the culvert to the far bank and stalk into the warren-scrub toward the sound",
+      "planner": "go to scene 'the sound in the warren-scrub on the far bank' relation reach (stealth)",
+      "narrated": "crosses under/over the culvert to the far bank, finds a den under a fallen root-plate with a big grizzled dog watching at the mouth",
+      "x_report": "arrive NEW 'warren-scrub den under the root-plate' (site, parent culvert, narrated true); creature.new big grizzled dog with population realm.valedorn_crown.roadside_verge_outside_alderwatch",
+      "booked": "created + moved loc.culvert_before_the_tollhouse_on_the_west_road.warren_scrub_den_under_the_root_plate; creature rejected (population) with its position/aware/fact deltas",
+      "outcome_class": 1,
+      "error_classes": [
+        8
+      ],
+      "primary": false,
+      "depends_on": 97,
+      "severity": "medium",
+      "extra_turns_needed": 3,
+      "affects_turns": 3,
+      "follow_up": "Place booking is consistent (118/119 continue at the den). The dog shown at the reached place is absent in the engine: 115 CLARIFY, 116/117 'ACTIVE SCENE - no targetable actor'; the correction reached the narrator only at 118, where the dog was re-booked as Feral Dog H [mon.cgreyledog] (population independent). Player 116: 'possible scene mismatch between narration and combat state'.",
+      "evidence": "rejected creature.new: \"population: realm.valedorn_crown.roadside_verge_outside_alderwatch is no population of warren-scrub den under the root-plate or its ancestors (here: \\\"independent\\\"\"; correction \"The feral dog of the last reply was not booked: the engine could not tell which population it belongs to or how old it is.\"; places 40"
+    },
+    {
+      "turn": 118,
+      "player_intent": "step out of the scrub to the den mouth and wait there to see what emerges",
+      "planner": "go to scene 'the den mouth under the root-plate' + activity wait",
+      "narrated": "comes to the den mouth, the grey dog backs into the dig; waits into dusk; at least two bodies inside",
+      "x_report": "creature.new c.greyledog (population independent); standpoint rejected (standpoint_evidence); wait 90 min",
+      "booked": "stays at the den site; entered mon.cgreyledog",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "119 leaves from the den mouth. Player: 'Scene desync resolved by stepping out: dog now targetable as Feral Dog H'.",
+      "evidence": "engine \"LOCAL APPROACH - the den mouth under the root-plate ... he stays at warren-scrub den under the root-plate\"; HERE NOW \"Feral Dog H [mon.cgreyledog] SHORT, aware\""
+    },
+    {
+      "turn": 119,
+      "player_intent": "back away from the den and return along the bank and the west road to town, to come back in daylight",
+      "planner": "go exit -> loc.culvert_before_the_tollhouse_on_the_west_road; go loc.alderwatch; intent.set return to the den",
+      "narrated": "backs off, recrosses the culvert, walks the west road at dusk to the town walls; 'The gate was shut.'; a lodge warden asks his business",
+      "x_report": "arrive culvert (step 1, narrated true); arrive NEW 'West gate of Alderwatch' (site, parent loc.alderwatch, step 2, narrated false); expected {\"2\":{\"arrived\":false}} for Alderwatch; person.new npc.warden_gate",
+      "booked": "moved culvert -> created + moved loc.alderwatch.west_gate_of_alderwatch; guard present",
+      "outcome_class": 2,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 1,
+      "affects_turns": 0,
+      "follow_up": "120 continues at the gate with the gate warden; 121 (follow-up) 'step through the gate' -> booked West gate yard -> Butchers' yard gate with Berrin entered there; consistent. The gate site is new and distinct from the West gate yard inside it. Narrator geography drift only: 'A mile of hedgerow and the tollhouse went by' on the way from the culvert to town, although 107/110 put the tollhouse beyond the culvert.",
+      "evidence": "prose \"The gate was shut.\"; booked moved [\"loc.culvert_before_the_tollhouse_on_the_west_road\",\"loc.alderwatch.west_gate_of_alderwatch\"]; created [\"loc.alderwatch.west_gate_of_alderwatch (site, parent loc.alderwatch)\"]; places 41; next WHERE \"West gate of Alderwatch (Alderwatch).\""
+    }
+  ],
+  "unrequested_moves": [],
+  "other_errors": [
+    {
+      "turn": 82,
+      "player_intent": "ask the warden where the cull dogs were seen (speech)",
+      "planner": "no commands (NOTHING TO BOOK)",
+      "narrated": "warden: the rest of the pack runs the west-road ditch past the tollhouse; two seen at the hazel bend; a dog at the tannery fences",
+      "x_report": "place.created loc.hazel_bend_on_the_west_road kind site, parent realm.valedorn_crown (reported by npc.district_warden)",
+      "booked": "hazel bend created outside the 'roadside verge outside Alderwatch' branch",
+      "outcome_class": null,
+      "error_classes": [
+        7
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 2,
+      "follow_up": "Same filing pattern as the culvert (97). Dogs met at the hazel bend were booked 'independent' (87); the kill of Feral Dog D (92) did not count for the cull - player notes 'quest counter as 0/3 defeated despite 3 kills total' (96) and 'quest still 0/3' (98). Lower impact than 97 because the warden himself hedged that the tannery dog 'might be one of the same, might be a town dog gone wrong'.",
+      "evidence": "place.created {\"id\":\"loc.hazel_bend_on_the_west_road\",\"kind\":\"site\",\"parent\":\"realm.valedorn_crown\"}; report \"a quarter mile out the west road from Alderwatch, the ditch runs along the south side\"; warden \"The rest run the ditch that follows the west road out past the tollhouse. Carter's boy saw two at the hazel bend\""
+    },
+    {
+      "turn": 85,
+      "player_intent": "local approaches at hazel bend / culvert / den (85, 86, 87, 106, 118)",
+      "planner": "go to scene -> LOCAL APPROACH",
+      "narrated": "standpoints at the scrub edge, the fence patch, the gap, the blackthorn line, the den mouth",
+      "x_report": "expected standpoint quotes not found verbatim in the prose",
+      "booked": "rejected expected:standpoint_evidence five times; only 96's standpoint was recorded",
+      "outcome_class": null,
+      "error_classes": [
+        5
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "No story damage: the narrator kept the sub-position from its own history and the site stayed correct. The next narrator blocks just lacked a 'Standpoint at this site' line.",
+      "evidence": "Rejected [\"expected:standpoint_evidence \"] at 85, 86, 87, 106, 118; 96 accepted: \"Standpoint at this site: He came out past the fence end into the open bend of the west road\""
+    },
+    {
+      "turn": 102,
+      "player_intent": "kill Feral Dog G at the culvert (combat, no relocation)",
+      "planner": "move closer + use_skill rogue.razor_cut",
+      "narrated": "the big broad-chested 'print-maker' dies at the fold; story treats it as one of the verge pack",
+      "x_report": "creature had been booked at 97 with population 'independent'",
+      "booked": "enc.t95 won, 75 XP; cull contract stays 0/3",
+      "outcome_class": null,
+      "error_classes": [
+        8
+      ],
+      "primary": false,
+      "depends_on": 97,
+      "severity": "medium",
+      "extra_turns_needed": 0,
+      "affects_turns": 3,
+      "follow_up": "Player 110: 'HUD quest still shows 0/3 defeated despite my culvert kill being narrated earlier - contradiction noted'; 111 same; 112 the narrator explains it away falsely (see 112). Kills counted only later on dogs met inside the verge branch (hedge gap, 2/3 by turn 140).",
+      "evidence": "toll warden 108: \"My ledger has three in the pack ... So there's two left at your culvert\"; contract hunt.at \"realm.valedorn_crown.roadside_verge_outside_alderwatch\"; mon.moncreatureprint_maker location \"realm.valedorn_crown\""
+    },
+    {
+      "turn": 109,
+      "player_intent": "ask the toll warden for news on the road (speech)",
+      "planner": "no commands",
+      "narrated": "warden nods 'back along the road the way Alaric had come ... toward Alderwatch' - 'there's been a dog at the tannery scraps behind the fences'",
+      "x_report": "place.created 'the tannery behind the tollhouse fences' as child of loc.tollhouse_on_the_west_road",
+      "booked": "loc.tollhouse_on_the_west_road.the_tannery_behind_the_tollhouse_fences (site, parent tollhouse); places 38",
+      "outcome_class": null,
+      "error_classes": [
+        7
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "Not visited in the segment. The tannery fence Alaric worked at in 84-96 lies off the hazel bend (fence end opens on 'the open bend of the west road', 96) and the warden points back toward town, yet X files the tannery under the tollhouse. Latent mis-parenting, no damage yet.",
+      "evidence": "place.created {\"id\":\"loc.tollhouse_on_the_west_road.the_tannery_behind_the_tollhouse_fences\",\"parent\":\"loc.tollhouse_on_the_west_road\"}; report where \"behind the fences at the tollhouse; a dog comes to the scraps there at night\""
+    },
+    {
+      "turn": 112,
+      "player_intent": "ask the clerk to check the count on the cull slip (speech)",
+      "planner": "no commands (NOTHING TO BOOK)",
+      "narrated": "clerk reads the slip: 'none down against it ... The kill you made this morning, the first dog - that went under the other contract, the single verge job from yesterday, and that one's closed and paid'",
+      "x_report": "fact rejected (schema); nothing booked",
+      "booked": "contract still 0/3",
+      "outcome_class": null,
+      "error_classes": [
+        "N"
+      ],
+      "primary": false,
+      "depends_on": 97,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "Invented mechanical explanation: the 'Hunt the Feral Dog on the Verge' contract was completed and paid at turn 78, before the culvert kill (102), so no culvert kill can have gone under it. The player accepts it (113 note: 'the arithmetic is now clear, no contradiction left'), and the clerk also tells him 'The two you've denned at the culvert are two' - which the engine cannot count either.",
+      "evidence": "quest.status quest.hunt_the_feral_dog_on_the_verge active -> completed at loc.alderwatch.guild_hall (turn 78); prose \"The kill you made this morning, the first dog - that went under the other contract\""
+    }
+  ],
+  "identity": {
+    "revisits": [
+      {
+        "turn": 81,
+        "place": "loc.alderwatch.district_wardens_house_by_the_west_gate",
+        "same_id": true,
+        "note": "created turn 17, visited 18-20; reused"
+      },
+      {
+        "turn": 111,
+        "place": "loc.alderwatch.guild_hall",
+        "same_id": true,
+        "note": "reused; same npc.counter_clerk as turn 78"
+      },
+      {
+        "turn": 113,
+        "place": "loc.culvert_before_the_tollhouse_on_the_west_road",
+        "same_id": true,
+        "note": "created 97; reused on return"
+      },
+      {
+        "turn": 119,
+        "place": "loc.culvert_before_the_tollhouse_on_the_west_road",
+        "same_id": true,
+        "note": "exit step from the den back into the culvert site"
+      }
+    ],
+    "duplicates": [],
+    "wrong_parent": [
+      {
+        "turn": 82,
+        "place": "loc.hazel_bend_on_the_west_road",
+        "parent": "realm.valedorn_crown",
+        "expected": "inside the 'roadside verge outside Alderwatch' branch (the warden sends the verge-cull taker there)",
+        "severity": "minor",
+        "note": "dogs there can only be 'independent'; Feral Dog D's kill (92) did not count"
+      },
+      {
+        "turn": 97,
+        "place": "loc.culvert_before_the_tollhouse_on_the_west_road",
+        "parent": "realm.valedorn_crown",
+        "expected": "inside the 'roadside verge outside Alderwatch' branch (story: the verge pack dens there)",
+        "severity": "medium",
+        "note": "culvert kill uncounted (102), den dog rejected for population at 114 (child of the culvert), 3 turns lost 115-117"
+      },
+      {
+        "turn": 109,
+        "place": "loc.tollhouse_on_the_west_road.the_tannery_behind_the_tollhouse_fences",
+        "parent": "loc.tollhouse_on_the_west_road",
+        "expected": "the tannery whose fence adjoins the hazel bend (84-96)",
+        "severity": "minor",
+        "note": "reported only, not visited in the segment"
+      }
+    ],
+    "merges": []
+  },
+  "people": [
+    {
+      "turn": 81,
+      "person": "district warden [npc.district_warden]",
+      "issue": "consistent: shown at his house by the west gate and booked there; left behind when Alaric goes out (83)",
+      "primary": false,
+      "severity": null
+    },
+    {
+      "turn": 109,
+      "person": "Berrin [npc.lead_butcher]",
+      "issue": "X ended his occupation fact (butcher) and asserted 'carter' from the toll warden's passing words 'Berrin the carter'; 110 and 121 still show him as the lead butcher, cleaver in belt",
+      "primary": true,
+      "severity": "minor"
+    },
+    {
+      "turn": 110,
+      "person": "Berrin [npc.lead_butcher]",
+      "issue": "consistent: entered at the West gate yard where the story shows him with his wagons; stays there when Alaric leaves (111 'leave' rejected 'entity not present', 113 shows him still at the yard); 121 re-entered at Butchers' yard gate where the story has him",
+      "primary": false,
+      "severity": null
+    },
+    {
+      "turn": 111,
+      "person": "counter clerk [npc.counter_clerk]",
+      "issue": "consistent: same clerk at the Guild hall as at 78",
+      "primary": false,
+      "severity": null
+    },
+    {
+      "turn": 107,
+      "person": "toll warden [npc.toll_warden] / gate warden [npc.warden_gate] (119)",
+      "issue": "consistent: new NPCs with descriptions distinct from the district warden; booked where shown",
+      "primary": false,
+      "severity": null
+    }
+  ],
+  "loops": {
+    "turns": [
+      89,
+      90,
+      94,
+      99,
+      100,
+      101,
+      103,
+      104,
+      105,
+      115,
+      116,
+      117
+    ],
+    "kinds": {
+      "clarify": 2,
+      "payment": 0,
+      "trade": 0,
+      "other": 10
+    },
+    "note": "CLARIFY on skill choice at 89 and 115. Combat range refusals without progress at 90, 99, 100, 101, 103 ('... is at LONG/MEDIUM; Razor Cut reaches ENGAGED at most and no declared movement brings it into range' - a one-band move cannot bring MEDIUM to ENGAGED; narrated as the stroke not reaching); 104 and 105 system replies 'Feral Dog E is at SHORT; ...' while the preceding block listed E at MEDIUM - the player then gave up the culvert fight (106). 94 '#assign ... DEX' unknown stat. 116-117 'ACTIVE SCENE - no targetable actor' (den dog not booked, dependent on 97/114). No movement loop: every movement attempt resolved in its turn or the next."
+  },
+  "summary": {
+    "outcome_counts": {
+      "1": 13,
+      "2": 2,
+      "3": 1,
+      "4": 0,
+      "unrequested": 0,
+      "movement_attempts_total": 16
+    },
+    "primary_error_counts": {
+      "5": 2,
+      "6": 0,
+      "7": 3,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "P": 0,
+      "N": 1
+    },
+    "primary_error_turns": {
+      "5": [
+        84,
+        85
+      ],
+      "7": [
+        82,
+        97,
+        109
+      ],
+      "N": [
+        96
+      ]
+    },
+    "dependent_error_counts": {
+      "8": 2,
+      "N": 1
+    },
+    "dependent_error_turns": {
+      "8": [
+        102,
+        114
+      ],
+      "N": [
+        112
+      ]
+    },
+    "severity_counts": {
+      "severe": 0,
+      "medium": 3,
+      "minor": 7
+    },
+    "extra_turns_total": 6,
+    "verdict": "Movement booking in 81-120 is robust: all 16 movement attempts end with story, booked place and next WHERE in agreement, returns to the warden's house, Guild hall and culvert reuse their ids, and the 7 new places (34 -> 41) are genuinely new with no duplicate in the book. The one overshoot (84, X turning a vista into an arrival at a new scrub site) was refused with a clear correction and the narrator re-anchored at the hazel lane in 85; the tannery fence 86-96 was correctly handled as a standpoint inside the hazel bend, although the player read the 'hazel bend' HUD as a mismatch every turn. The real damage is in the place tree: hazel bend (82) and culvert (97) were filed directly under Valedorn Crown, outside the 'roadside verge outside Alderwatch' branch that carries the cull contract's dog population, while every speaker ties these dogs to that contract - so the culvert kill (102) never counted, the clerk narrator invented a false reason (112), and the den dog at 114 was rejected for population, costing 3 system turns (115-117). About ten further turns went to CLARIFY and combat-range refusals (99-105), which made the player abandon the culvert fight. At the end of the segment Alaric stands at the newly booked West gate of Alderwatch, shut after the bell, with the gate warden, and turn 121 continues cleanly through the West gate yard to Berrin at the Butchers' yard gate: the game is sensibly continuable, but the cull contract can only progress on dogs met inside the verge branch.",
+    "most_instructive": [
+      {
+        "turn": 114,
+        "reason": "The arrival at the new den site books cleanly, yet the dog shown there is rejected because 'realm.valedorn_crown.roadside_verge_outside_alderwatch is no population of warren-scrub den under the root-plate or its ancestors' - a parent choice made at 97 surfaces 17 turns later as an untargetable creature and 3 lost turns, plus an uncountable contract kill."
+      },
+      {
+        "turn": 84,
+        "reason": "A model refusal: X reported a vista sentence as an arrival at a new site, the engine refused it by the passage rule, the next WHERE told the narrator exactly where Alaric was, and 85 re-anchored at the end of the hazel lane with the fence 'far off now' - one extra turn, no lasting contradiction."
+      }
+    ],
+    "count_note": "Turn 97 is one primary cause tagged [5,7] (X filed the new culvert under the wrong parent); it is counted once, under 7. People issue (Berrin occupation, 109) is listed under people only."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "run": "R6",
+  "confirmed": [3, 4, 5, 11, 17, 18, 19, 20, 24, 25, 28, 34, 35, 38, 40, 43, 44, 45, 47, 49, 57, 58, 61, 62, 68, 72, 73, 79, 82, 84, 87, 89, 91, 98, 100, 101, 103, 104, 106, 110, 114, 115, 118, 120, 121, 123, 124, 125, 126, 127, 129, 131, 132, 137, 138, 140, 141, 142, 146, 147, 149, 152, 153, 154, 156, 159],
+  "corrections": [
+    {
+      "turn": 103,
+      "list": "movement_attempts",
+      "match": "go downstairs to the tap-room, order something warm",
+      "field": "error_classes",
+      "to": [7],
+      "reason": "Same pattern the 1-40 evaluator scored as 7 at T35. At T100 he stood in the Inkwell's tap-room ('The tap-room inside was warm and loud', barwoman took his coppers) booked as loc.alderwatch.the_inkwell. At T103 X created the child loc.alderwatch.the_inkwell.tap_room_of_the_inkwell for that same room ('the tap-room took him in the way it had the night before'). The barwoman stayed booked at the site id, so she counts as absent in her own tap-room (person.new rejected npc_continuity at 103 and 104). Calling it a harmless refinement here and a duplicate at T35 is inconsistent."
+    },
+    {
+      "turn": 103,
+      "list": "movement_attempts",
+      "match": "go downstairs to the tap-room, order something warm",
+      "field": "primary",
+      "to": true,
+      "reason": "The second id for the tap-room is this turn's own primary identity error. The barwoman's absence (other_errors 103/104) follows from it together with X's person.new."
+    },
+    {
+      "turn": 103,
+      "list": "movement_attempts",
+      "match": "go downstairs to the tap-room, order something warm",
+      "field": "severity",
+      "to": "minor",
+      "reason": "Whereabouts stay consistent. The damage is a split room id and one person shown present while not booked there for 2 turns."
+    },
+    {
+      "turn": 103,
+      "list": "movement_attempts",
+      "match": "go downstairs to the tap-room, order something warm",
+      "field": "affects_turns",
+      "to": 2,
+      "reason": "The barwoman serves him while not booked present at 103 and again at 104."
+    },
+    {
+      "turn": 114,
+      "list": "unrequested_moves",
+      "match": "take the two-copper small room over the kitchen",
+      "field": "error_classes",
+      "to": ["P"],
+      "reason": "The player rented the room and said he would sleep until morning, which means going to that room. The planner gave no go or approach. The engine's own line '2. SLEEPS until morning — resolved by the engine: 696 minutes pass' needs him in the bed, so the narrator taking him upstairs is no N. Coming down to the common room afterwards stays inside the inn site where he was booked. X's back-room mapping is well supported: at T29 the player called it 'The back room over the kitchen'. The refusal (not_chosen) and the over-broad WHERE ('nothing ... at back room ... happened', which also covers the booked sleep) come from the missing go. Better read as an implied movement attempt the planner missed."
+    },
+    {
+      "turn": 152,
+      "list": "movement_attempts",
+      "match": "push open the gate and walk to the landing men's fire",
+      "field": "error_classes",
+      "to": ["P", "N"],
+      "reason": "The files do not show that X's id was wrong. The coil-pot fire sits where the fire rings are: at T142 'an older fellow turning a pot' is at the far ring, the jetty road starts at the rings (T146), and T152 says 'Past the fire, along the dark shed side where the mending woman had sent him, the jetty road ran off'. The refusal came only from the dropped go (cmd.interpreted dropped go, rule 'question'). The narrator then took him through the gate to another place although the block said 'no journey to another place was booked': N, dependent on P. T44 and T98 have the same structure and were scored P+N."
+    },
+    {
+      "turn": 101,
+      "list": "other_errors",
+      "match": "sleep until morning in the Inkwell room",
+      "field": "severity",
+      "to": "minor",
+      "reason": "No move failed and the state did not get worse. The narrated night cost exactly one extra turn (102, retconned by the narrator; 103 'no morning passed'). The rubric defines minor as 'one extra normal turn', and the item itself gives extra_turns_needed 1."
+    },
+    {
+      "turn": 57,
+      "list": "people",
+      "match": "four toll-takers at the alder bend",
+      "field": "primary",
+      "to": false,
+      "reason": "All four person.new were dropped as scene_context only because the engine refused the halt-point arrival (arrive:road_halt, class 6, the primary cause at 57). The 41-80 summary itself lists '57 class 8 depends_on 57' as dependent. Marking it primary here counts the cause twice."
+    }
+  ],
+  "refuted": [
+    {
+      "turn": 19,
+      "list": "other_errors",
+      "match": "adder skin",
+      "reason": "Not an error. The kill at T14 booked loot: chat.jsonl T14 'object.created obj.loot.adder.skin.f F-Rank Adder Skin ... holder pc ... how loot'. #bag at T55 lists 'F-Rank Adder Skin ×1' and he sells it to Harph at T77. 'The adder skin folded in his pouch' matches the engine. What he left on the bank at T18 was the carcass."
+    },
+    {
+      "turn": 152,
+      "list": "identity",
+      "match": "merges: fire_rings_past_the_net_racks (landing men's coil-pot fire)",
+      "reason": "No merge was booked (arrive refused no_go), so there is nothing to record as a merge. The files also do not show that the coil-pot fire is a different place from the fire rings (see the T152 correction). At most this is X naming a known place for a fire next to it."
+    }
+  ],
+  "missed": [
+    {
+      "list": "other_errors",
+      "item": {
+        "turn": 107,
+        "player_intent": "pay four coppers for the brown cup for Hallat, then set it by his hand",
+        "planner": "offer.accept offer.t212.13 + give obj.t212.13.ale to npc.old_storyteller; the interpreter dropped the give (rule not_held, because the cup was bought in the same message)",
+        "narrated": "'Hallat took the cup in both rope-hands' and drinks; at 113 he drinks the rest of 'the fresh one, Alaric's own'",
+        "x_report": "no give or object delta",
+        "booked": "engine line only '1. ACCEPTS the offer — a fresh cup of the good brown ale for Hallat for 4 cp'; the cup object is created held by pc and stays on Alaric",
+        "outcome_class": null,
+        "error_classes": [8, "P"],
+        "primary": true,
+        "depends_on": null,
+        "severity": "minor",
+        "extra_turns_needed": 0,
+        "affects_turns": 3,
+        "follow_up": "127: the narrator finds 'the fresh cup of the good brown ale he'd carried for Hallat since morning' full on the back-room table (object.move rejected pc_inventory). 129 correction: 'The narrator leaves Alaric's cup of ale for Hallat behind on the table ... it did not happen'. The cup half of the 127 item conflict (other_errors 127, items) traces back to this turn.",
+        "evidence": "chat.jsonl T107 ir.acts {act:'give', quote:'then set it by his hand', dropped:'not_held'}; plan.dropped [{type:'give', rule:'not_held'}]"
+      }
+    }
+  ],
+  "identity_missed": [
+    {
+      "kind": "duplicate",
+      "turn": 103,
+      "place": "tap-room of the Inkwell",
+      "ids": ["loc.alderwatch.the_inkwell", "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell"],
+      "severity": "minor",
+      "note": "The room he was booked in at T100 under the site id gets a child id at T103. Same pattern as T35's common room. The barwoman is left at the site id (absent in the engine at 103-104)."
+    },
+    {
+      "kind": "revisit",
+      "turn": 104,
+      "place": "common room of the Coopered Door (Hallat's fire)",
+      "same_id": false,
+      "note": "Played 104-114 at the common-room fire but booked as loc.alderwatch.the_sign_of_the_coopered_door. The T35 child id ...common_room_of_the_coopered_door for the same room still exists, so the T35 duplicate pair is in active use. Consequences: the Maren split goes on (npc.maren in the child room vs npc.maren_innkeeper at the site; the male tapman is booked as npc.maren_innkeeper at 106). At 114 X's arrive at the common-room id is refused as not_chosen while he stands in the inn. The 81-120 revisit note ('X resolved to the known id from t27') leaves this out."
+    },
+    {
+      "kind": "wrong_parent",
+      "turn": 137,
+      "place": "south landing",
+      "id": "loc.alderwatch.south_landing",
+      "certainty": "possible",
+      "note": "The engine booked 150 min of travel from The Lampside, and the prose says 'The walk down the south bank path took the better part of the afternoon', yet the landing is filed as a site of Alderwatch. The narration contradicts itself (154 is a 20-min walk from the jetty road's end to the bend hut; 158/160 put the landing across the water). The parent of the whole south-landing subtree is therefore uncertain, which also weakens the certainty of the 147 'outside Alderwatch' wrong-parent call."
+    },
+    {
+      "kind": "revisit",
+      "turn": 127,
+      "place": "back room of the Coopered Door",
+      "same_id": true,
+      "note": "Same id as 34/45/46, but re-described as 'the fire's room ... stone-flagged floor, a table, benches, and a cold hearth' instead of his small room with bed, straw and jug. Described differently, filed correctly (minor)."
+    }
+  ],
+  "people_missed": [
+    {
+      "turn": 92,
+      "person": "punt boy [npc.punt_boy]",
+      "issue": "Narrated leaving at 92 ('the punt boy — done arguing — was already poling off downstream with his sack') and passing home below the tannery during the 96 wait, but still booked present at loc.the_weir through 98 (present lists and HERE NOW 92-98).",
+      "primary": true,
+      "severity": "minor"
+    }
+  ],
+  "notes": "The four segment evaluations are mostly reliable. Every class-4, class-6/7/8 and medium/severe finding matches the digest and chat records. The whereabouts verdicts hold, including the severe Hallat split at 123-126. A sample of 28 class-1 moves spread across the run turned up no misclassified move. The errors are mostly about attribution and consistency between segments, not facts: a child id for a room already booked at site level counts as a duplicate at T35 but as a refinement at T103; a dropped go after which the narrator still moves him is P+N at T44/T98 but P+5 (plus a phantom merge) at T152; and the T114 room refusals are blamed on the narrator although the engine's own SLEEPS line needed the room. One finding is plainly false (the T19 'phantom' adder skin is real T14 loot). One severity is inflated (T101 cost a single turn). One people entry counts the dependent half of the T57 road-halt refusal as primary. The misses are small: the T107 give dropped as not_held (it seeds the 113/127/129 cup conflict), the punt boy left booked at the weir 92-98, the T35 common-room duplicate still in use at 104-114, and a possibly mis-parented south landing."
+}

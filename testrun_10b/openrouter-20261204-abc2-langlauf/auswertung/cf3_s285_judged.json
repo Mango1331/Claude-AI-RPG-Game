@@ -1,0 +1,317 @@
+[
+ {
+  "case": "case-1",
+  "story_place": "In the Guild precinct yard by the well, which the story puts in Thornden (he comes down into Thornden and finds the yard past the track's end)",
+  "evidenced": "yes",
+  "evidence_quote": "caught sight of the stranger standing in the yard with a pair of boots on his shoulder",
+  "outcomes": {
+   "P1": {
+    "verdict": "acceptable",
+    "why": "Books the existing 'precinct yard by the well', the yard the boy described and the story ends in, but that record is filed under Alderwatch while the story puts the yard in Thornden (an inherited mismatch)."
+   },
+   "P2": {
+    "verdict": "acceptable",
+    "why": "Same booking as P1: the right yard record, carrying its old Alderwatch filing although the story has the yard in Thornden."
+   },
+   "P3": {
+    "verdict": "acceptable",
+    "why": "Same end place as the others; refusing the Thornden arrival as a passage changes nothing, and the yard keeps its Alderwatch filing against the story's Thornden."
+   }
+  },
+  "consequence": "No difference between the three; all carry forward a yard filed under Alderwatch while the story has it in Thornden, so places he reaches from it next keep resolving to Alderwatch records."
+ },
+ {
+  "case": "case-2",
+  "story_place": "Inside the Guild hall through the plank door, at the clerk's counter",
+  "evidenced": "yes",
+  "evidence_quote": "Inside the plank door the lamp-hung hall smelled of wax and wet wool.",
+  "outcomes": {
+   "P1": {
+    "verdict": "right",
+    "why": "Books the known Adventurers' Guild hall he walks into and reports at; the watch hall the clerk mentions is filed as a separate told-of place in the same town."
+   },
+   "P2": {
+    "verdict": "acceptable",
+    "why": "Refuses the entry as a passage and keeps him in the precinct yard, the outside of the building he went into."
+   },
+   "P3": {
+    "verdict": "right",
+    "why": "Same as P1: the Guild hall the story has him inside, at the counter."
+   }
+  },
+  "consequence": "P2 has him standing in the yard while he is at the clerk's desk, so the next turn's hall business (the clerk, leaving for the watch hall) is booked from outside and the hall visit is never logged."
+ },
+ {
+  "case": "case-3",
+  "story_place": "Inside the watch hall across the market, at the long table with the sergeant",
+  "evidenced": "yes",
+  "evidence_quote": "Inside, the hall was low-ceilinged and warm, with a long scrubbed table under a rack of cloak hooks",
+  "outcomes": {
+   "P1": {
+    "verdict": "acceptable",
+    "why": "He is inside the watch hall and the new place is filed under it, but 'watch hall interior' is the hall itself again, a redundant child node rather than a real part."
+   },
+   "P2": {
+    "verdict": "acceptable",
+    "why": "Same as P1: correct building and parent, but a redundant 'interior' node that duplicates the hall."
+   },
+   "P3": {
+    "verdict": "right",
+    "why": "Keeps him at the known watch hall, the building the story has him inside, without making a redundant place."
+   }
+  },
+  "consequence": "P1/P2 split one place into 'watch hall' and 'watch hall interior', so later mentions of the hall resolve to the parent while he is booked in the child, and a return visit may land on either."
+ },
+ {
+  "case": "case-4",
+  "story_place": "In the foldstead's kitchen (the boy's house), by the fire with the miller and the hamlet men",
+  "evidenced": "yes",
+  "evidence_quote": "The kitchen was full of men by the time the fire was stoked",
+  "outcomes": {
+   "P1": {
+    "verdict": "right",
+    "why": "Makes the foldstead kitchen under Harl foldstead and books him there, where he tells the miller the sign by the fire."
+   },
+   "P2": {
+    "verdict": "right",
+    "why": "Same as P1: the kitchen room of the foldstead, filed under it."
+   },
+   "P3": {
+    "verdict": "acceptable",
+    "why": "Refuses the kitchen as a passage and keeps him at Harl foldstead, the parent place of the room he went into."
+   }
+  },
+  "consequence": "P3 loses only the kitchen as a room; the next turn (breakfast, then the pool at first light) still starts from the right foldstead, so the cost is small."
+ },
+ {
+  "case": "case-5",
+  "story_place": "Off the trail, up-slope in the tumbled rocks, on the last slab a stone's throw below the marked boulder with the glowing bead",
+  "evidenced": "yes",
+  "evidence_quote": "He stopped on the last slab before the rise, out in the open, a stone's throw off, and looked.",
+  "outcomes": {
+   "P1": {
+    "verdict": "right",
+    "why": "Makes the glowing-bead boulder as a new spot beside the mist line under the same hillside-trail site and books him there, matching the climb that ends a stone's throw from it."
+   },
+   "P2": {
+    "verdict": "right",
+    "why": "Same as P1: the new boulder spot, filed beside the trail he left."
+   },
+   "P3": {
+    "verdict": "wrong",
+    "why": "Refuses the climb as a passage and leaves him on the ridge-trail mist line, which the story has him leave ('The broad tread had gone on without him')."
+   }
+  },
+  "consequence": "P3 has him still on the trail and never records the marked boulder, so the next turn's look at the marks or the light starts from the wrong place and the find has no place to return to."
+ },
+ {
+  "case": "case-6",
+  "story_place": "On the shingle just around the shoulder of the first bluff, west past the reed beds, out of sight of the city",
+  "evidenced": "yes",
+  "evidence_quote": "He came around the shoulder of the bluff that way, breathing harder than the walking asked, and stopped.",
+  "outcomes": {
+   "P1": {
+    "verdict": "acceptable",
+    "why": "Keeps him on 'the bank below the city', the same stretch of bank he walked west along; broader than the bluff bend the story ends at, but defensible."
+   },
+   "P2": {
+    "verdict": "right",
+    "why": "Makes the shingle bend below the first bluff and books him there, filed at realm level beside the bank below the city, which is filed there too."
+   },
+   "P3": {
+    "verdict": "right",
+    "why": "Same as P2: the new bluff bend where the story stops him."
+   }
+  },
+  "consequence": "P1 books him back by the kerchief and its watchers, so the search on past the bluff (alders, midwater stones) starts from the wrong end of the bank and the ground already searched is not marked."
+ },
+ {
+  "case": "case-7",
+  "story_place": "On the drying green in Meerley, off the drying racks, in view of the frieze man at the boatmen's house wall",
+  "evidenced": "yes",
+  "evidence_quote": "When Alaric came off the racks and onto the open green, the man's head turned",
+  "outcomes": {
+   "P1": {
+    "verdict": "right",
+    "why": "Makes the drying green under Meerley and books him there, where he walks up to and stands looking at the frieze man."
+   },
+   "P2": {
+    "verdict": "wrong",
+    "why": "Refuses the walk up as a passage and keeps him inside the low house with the upturned punt, which the story has him leave for the green."
+   },
+   "P3": {
+    "verdict": "right",
+    "why": "Same as P1: the drying green, filed under Meerley."
+   }
+  },
+  "consequence": "P2 keeps him indoors at the low house while he faces the frieze man on the green, so the next exchange is placed in the wrong spot and the drying green, which later turns use, is never recorded."
+ },
+ {
+  "case": "case-8",
+  "story_place": "Walking back up to the drying green with the rope, after fetching it from the backwater under the willows",
+  "evidenced": "yes",
+  "evidence_quote": "He worked along the willow line until the backwater showed itself",
+  "outcomes": {
+   "P1": {
+    "verdict": "right",
+    "why": "Ends at the drying green the story walks him back to ('the whole way'), treating the backwater errand as a passage on the round trip."
+   },
+   "P2": {
+    "verdict": "right",
+    "why": "Logs the backwater stop and ends at the drying green, matching the out-and-back the story tells."
+   },
+   "P3": {
+    "verdict": "right",
+    "why": "Same as P2: backwater then back to the green."
+   }
+  },
+  "consequence": "None for his whereabouts: all three end at the green; P1 only skips logging the visit to the backwater, a place already known."
+ },
+ {
+  "case": "case-9",
+  "story_place": "At the lip of the drying green beside Frike's lower weir, with Frike crouched over the shingle",
+  "evidenced": "yes",
+  "evidence_quote": "he did stop, at the lip of the green, and looked down at the shingle",
+  "outcomes": {
+   "P1": {
+    "verdict": "acceptable",
+    "why": "Keeps him at Frike's lower weir, the path they walked to the green's edge; the stop before the green, right beside it."
+   },
+   "P2": {
+    "verdict": "acceptable",
+    "why": "Same as P1: the weir he walked along, one step short of the green."
+   },
+   "P3": {
+    "verdict": "right",
+    "why": "Books the known drying green, at whose edge the story stops them."
+   }
+  },
+  "consequence": "P1/P2 leave him a few steps back on the weir, so the walk to the backwater 'behind the green' next turn is booked from the weir, a small offset."
+ },
+ {
+  "case": "case-10",
+  "story_place": "At the brown backwater behind the drying green, crouched by the furrow under the leaning willow",
+  "evidenced": "yes",
+  "evidence_quote": "Frike led him along the shingle's upper edge to where the backwater curled slow behind the green",
+  "outcomes": {
+   "P1": {
+    "verdict": "right",
+    "why": "Books the known brown backwater under the willows, where Frike leads him and they crouch over the furrow."
+   },
+   "P2": {
+    "verdict": "acceptable",
+    "why": "Refuses it as a passage and keeps him on the drying green the backwater lies just behind, the stop before the one the story reaches."
+   },
+   "P3": {
+    "verdict": "right",
+    "why": "Same as P1: the known backwater."
+   }
+  },
+  "consequence": "P2 puts him on the green while he is at the backwater with the furrow and mooring stone, so what he does with that evidence next turn is booked a step away from it."
+ },
+ {
+  "case": "case-11",
+  "story_place": "Inside the inn with the red lamp in the mill hamlet, at the bar with the innkeeper",
+  "evidenced": "yes",
+  "evidence_quote": "The door of the inn opened on warmth and lamplight",
+  "outcomes": {
+   "P1": {
+    "verdict": "right",
+    "why": "Makes the inn under the mill hamlet and books him in it, at the bar."
+   },
+   "P2": {
+    "verdict": "acceptable",
+    "why": "Refuses the entry as a passage and keeps him in the mill hamlet, the parent of the inn he went into."
+   },
+   "P3": {
+    "verdict": "right",
+    "why": "Same as P1: the new inn, filed under the hamlet."
+   }
+  },
+  "consequence": "P2 never records the inn where he takes supper, a bed and the morning loaf, so returning to it or sleeping there later has no place to resolve to and may spawn a duplicate."
+ },
+ {
+  "case": "case-12",
+  "story_place": "In the small back room up the stair at the Sign of the Coopered Door, sitting and waiting for supper",
+  "evidenced": "yes",
+  "evidence_quote": "the back room at the top was small and warm from the kitchen chimney below",
+  "outcomes": {
+   "P1": {
+    "verdict": "right",
+    "why": "Makes the back room under the Coopered Door and books him in it, where he sits out the hour."
+   },
+   "P2": {
+    "verdict": "right",
+    "why": "Same as P1: the back room, filed under the inn."
+   },
+   "P3": {
+    "verdict": "acceptable",
+    "why": "Refuses the climb as a passage and keeps him at the Coopered Door, the parent of the back room he went up to."
+   }
+  },
+  "consequence": "P3 leaves his rented room unrecorded, so going down to supper or back up to bed is booked within the inn as a whole; a minor loss."
+ },
+ {
+  "case": "case-13",
+  "story_place": "Inside the Coopered Door with his key, going up the stair to his back room for the night",
+  "evidenced": "partly",
+  "evidence_quote": "the stair up to the back room narrow and black, and the night's business, at last, was done",
+  "outcomes": {
+   "P1": {
+    "verdict": "right",
+    "why": "Books the known back room of the Coopered Door, which the closing line takes him up the stair to for the night."
+   },
+   "P2": {
+    "verdict": "right",
+    "why": "Same as P1: the known back room."
+   },
+   "P3": {
+    "verdict": "acceptable",
+    "why": "Keeps him at the Coopered Door itself, the parent of the back room; he is certainly inside, and the climb is only summarised."
+   }
+  },
+  "consequence": "P3 has him in the inn generally rather than in his room, which costs little: the next morning starts in the right building."
+ },
+ {
+  "case": "case-14",
+  "story_place": "Downstairs in the Inkwell's tap-room, at the end of the counter talking to the barwoman",
+  "evidenced": "yes",
+  "evidence_quote": "The stairs set him down at the edge of the light, and the tap-room took him in",
+  "outcomes": {
+   "P1": {
+    "verdict": "right",
+    "why": "Makes the tap-room under the Inkwell and books him there, at the counter."
+   },
+   "P2": {
+    "verdict": "right",
+    "why": "Same as P1: the new tap-room, filed under the Inkwell."
+   },
+   "P3": {
+    "verdict": "wrong",
+    "why": "Refuses the walk downstairs and keeps him in the upstairs room he left; it also files the told-of Hallat's hut and 'the Coopered Door' as new places, the latter a likely duplicate if a Sign of the Coopered Door record exists."
+   }
+  },
+  "consequence": "P3 has him in his bedroom while he orders spiced ale at the bar, so the next turn's purchase and talk are placed upstairs and the tap-room is never recorded."
+ },
+ {
+  "case": "case-15",
+  "story_place": "On the mud flats just through the fence gap behind the third coal stack, at the runnel edge where the bare-heel prints stop",
+  "evidenced": "yes",
+  "evidence_quote": "The gap took him through between two leaning fence posts, and the ground changed underfoot",
+  "outcomes": {
+   "P1": {
+    "verdict": "acceptable",
+    "why": "Keeps him at the coal stacks along the jetty road, a few paces back through the gap: the stop before the flats he walks onto."
+   },
+   "P2": {
+    "verdict": "wrong",
+    "why": "Books the right spot by name but files the new mud flats at the realm root, outside Alderwatch and its south landing, though the story has them just through a fence gap behind the coal stacks."
+   },
+   "P3": {
+    "verdict": "wrong",
+    "why": "Same as P2: right spot, but filed at the realm root, detached from the south landing it lies behind."
+   }
+  },
+  "consequence": "P2/P3 leave a lasting mud-flats record detached from the south landing, so following the runnel or stepping back through the gap is booked as travel between open country and the town; P1 only puts him a few paces back and leaves the prints' end unrecorded."
+ }
+]

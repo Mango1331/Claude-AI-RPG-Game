@@ -1,0 +1,779 @@
+{
+ "run": "R2",
+ "segment": "81-120",
+ "turns_in_segment": 40,
+ "movement_attempts": [
+  {
+   "turn": 81,
+   "player_intent": "follow the beck bank downstream looking for Harl",
+   "planner": "go {new: 'downstream along the Beck bank'} + search (NOT DONE until arrival)",
+   "narrated": "walks the bank under the overhang until the valley opens on a long flat pool; Harl's prints end at a churn at the pool lip",
+   "x_report": "arrive new 'long flat pool on the beck' (wilderness, parent realm.valedorn_crown), narrated:true",
+   "booked": "scene.moved + place.created loc.long_flat_pool_on_the_beck; places 39->40",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "82-83 continue at the pool; WHERE 'long flat pool on the beck'. Genuinely new place, reused by id at 88/102/116.",
+   "evidence": "evidence 'the valley opened, and the beck spread out ahead of him into a long flat pool'; end.at loc.long_flat_pool_on_the_beck"
+  },
+  {
+   "turn": 82,
+   "player_intent": "go to the churned mud at the pool's lip and search it",
+   "planner": "LOCAL APPROACH 'the churned mud at the pool's lip' + search (failed check)",
+   "narrated": "crouches/wades at the pool lip, finds nothing new",
+   "x_report": "standpoint only",
+   "booked": "stays loc.long_flat_pool_on_the_beck (focus 'He crouched at the lip of the pool')",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "83 starts from the pool.",
+   "evidence": "SEARCH CHECK ... FAILURE; narrator 'Nothing new.'"
+  },
+  {
+   "turn": 83,
+   "player_intent": "follow the drovers' wheel ruts downstream along the pool",
+   "planner": "converted to a roaming SEARCH of the ruts (relation 'search'), no go",
+   "narrated": "walks the ruts past the pool, through a field gate and on 'down the dark valley' until the tallow gutters; reaches no named place",
+   "x_report": "no move (search minutes 30)",
+   "booked": "stays loc.long_flat_pool_on_the_beck; stale standpoint 'He crouched at the lip of the pool'",
+   "outcome_class": 2,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "84 walks back to the foldstead 'The wheel ruts gave onto the pasture track ... past the field gate' - no conflict surfaced.",
+   "evidence": "plan relation:'search'; prose 'Past the pool the ruts bent away from the water and up through a field gate'; next WHERE 'long flat pool on the beck' with standpoint at the pool lip"
+  },
+  {
+   "turn": 84,
+   "player_intent": "go back up to the foldstead to the boy",
+   "planner": "go loc.harl_foldstead",
+   "narrated": "climbs back, boy at the fold-yard, washes in the house",
+   "x_report": "arrive loc.harl_foldstead + enter npc.harl_son",
+   "booked": "moved loc.harl_foldstead; npc.harl_son entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "85-87 at the foldstead with npc.harl_son; consistent. (Narrator now calls Harl the boy's 'Gran' - see people.)",
+   "evidence": "end.at loc.harl_foldstead; present ['herd boy [npc.harl_son]']"
+  },
+  {
+   "turn": 88,
+   "player_intent": "at first light go back down to the pool to search again",
+   "planner": "go loc.long_flat_pool_on_the_beck + search (NOT DONE)",
+   "narrated": "arrives at the pool; four silent wolves standing in the shallows over the churn; Harl's fork 'lying bent half under a flat rock'",
+   "x_report": "arrive loc.long_flat_pool_on_the_beck (narrated:true); leave npc.harl_son; creature.new 4 grey wolves",
+   "booked": "moved loc.long_flat_pool_on_the_beck (same id); wolves rejected 'creature.new:population'; leave rejected but npc.harl_son set at:null",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Revisit OK. Side effects recorded under other_errors/people: wolves not booked (89 attack refused), boy lost from the foldstead (91 duplicate), fork re-created as obj.t176.",
+   "evidence": "Booked moved ['loc.long_flat_pool_on_the_beck']; Rejected ['leave:world_rule','creature.new:population',...]"
+  },
+  {
+   "turn": 90,
+   "player_intent": "back away uphill out of the flooded funnel, eyes on the wolves",
+   "planner": "flee -> go {new:'uphill, out of the flooded funnel'}",
+   "narrated": "backs up the trail; wolves stop and turn back to the water; he climbs until the trail crests at the sheep-walk with the foldstead smoke in view",
+   "x_report": "arrive new 'sheep-walk crest above the foldstead' (wilderness, parent realm), narrated:false (name not in prose)",
+   "booked": "place.created loc.sheep_walk_crest_above_the_foldstead; places 40->41",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "91 climbs on to the foldstead gate from there; consistent. New place, not a duplicate of loc.outcrop_above_the_foldstead (other side of the fold); name 'above' is loose.",
+   "evidence": "evidence 'He did not stop climbing until the trail crested at the sheep-walk'"
+  },
+  {
+   "turn": 91,
+   "player_intent": "climb back to the foldstead gate and tell the boy",
+   "planner": "go loc.harl_foldstead",
+   "narrated": "boy comes out of the gate with Harl's boots",
+   "x_report": "arrive loc.harl_foldstead + person.new npc.foldstead_boy (herd boy)",
+   "booked": "moved loc.harl_foldstead; entity.created npc.foldstead_boy ('Herd Boy B')",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Place consistent; the boy became a second NPC id (see people, depends on 88).",
+   "evidence": "HERE NOW 'Herd Boy B [npc.foldstead_boy]'"
+  },
+  {
+   "turn": 92,
+   "player_intent": "go down the verge track toward Thornden, to the precinct yard to find Guild men",
+   "planner": "go loc.alderwatch.precinct_yard_by_the_well (the known precinct yard is a site of Alderwatch; 'toward Thornden' ignored)",
+   "narrated": "walks an hour to Thornden ('Thornden came on him as smell before sight') and finds the precinct yard there, Guild scales over the door, yard man at the fire",
+   "x_report": "arrive loc.thornden (step 2) + arrive loc.alderwatch.precinct_yard_by_the_well (step 2) for the yard narrated inside Thornden",
+   "booked": "Thornden arrive rejected (passage: 'Thornden is not where his step goes'); moved loc.alderwatch.precinct_yard_by_the_well; told:true",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Next WHERE: 'precinct yard by the well (Alderwatch). He did not get to Thornden ...'. 93 narrator bridges ('The yard was not a village yard. Beyond the wall, the morning city went about itself') and the yard man calls the West Fold 'a day out' (after an hour's walk in 92). Player: 'HUD says Alderwatch, not Thornden'. Play continues in Alderwatch.",
+   "evidence": "turn 91 narrator had put 'the precinct yard' in Thornden; missed [{to:'loc.thornden', cls:'way', told:true}]; X arrive at loc.alderwatch.precinct_yard_by_the_well for a yard narrated in Thornden"
+  },
+  {
+   "turn": 94,
+   "player_intent": "go through the plank door to the desk and report",
+   "planner": "LOCAL APPROACH 'the desk through the plank door' (an approach where he goes inside)",
+   "narrated": "inside the lamp-hung hall at a long counter; a clerk logs the report",
+   "x_report": "arrive loc.alderwatch.guild_hall (the existing Adventurers' Guild hall, a different site) + person.new npc.guild_hall_clerk",
+   "booked": "arrive rejected (passage/limit: 'going inside is not this step'); clerk, fact, quest.detail dropped (scene_context); stays loc.alderwatch.precinct_yard_by_the_well; watch hall site created from dialogue",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Next WHERE: 'He did not get to Adventurers' Guild hall, Alderwatch ... nothing the last reply told of him at Adventurers' Guild hall happened'. 95 narrator keeps the clerk scene at 'the precinct yard desk' (same site, clerk not in engine). 96 leaves for the watch hall normally.",
+   "evidence": "X at 'loc.alderwatch.guild_hall' (open:false) for the precinct yard's own office (X id error independent of P); dropped {person.new:1, quest.detail:1, fact:1}; created loc.alderwatch.watch_hall_across_the_market"
+  },
+  {
+   "turn": 96,
+   "player_intent": "walk to the watch hall across the market",
+   "planner": "go loc.alderwatch.watch_hall_across_the_market (mode local)",
+   "narrated": "crosses the market; sergeant under the lamp at the watch hall porch",
+   "x_report": "arrive loc.alderwatch.watch_hall_across_the_market + person.new npc.watch_door_sergeant",
+   "booked": "moved loc.alderwatch.watch_hall_across_the_market; sergeant entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "97 at the watch hall.",
+   "evidence": "end.at loc.alderwatch.watch_hall_across_the_market"
+  },
+  {
+   "turn": 97,
+   "player_intent": "go inside the watch hall and give the report",
+   "planner": "LOCAL APPROACH 'inside the watch hall' (approach where he goes in)",
+   "narrated": "inside the low hall at the scrubbed table; sergeant writes the report",
+   "x_report": "arrive new 'watch hall interior' (interior, parent the watch hall)",
+   "booked": "arrive rejected (passage/limit 'going inside is not this step'); fact/learn/quest.detail dropped; stays at the watch hall site",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Next WHERE: 'He did not get to watch hall interior (he chose to go only up to it)'. 98 continues at the hall door; no damage beyond dropped report facts.",
+   "evidence": "missed [{name:'watch hall interior', cls:'limit', why:'he went up to inside the watch hall; going inside is not this step'}]"
+  },
+  {
+   "turn": 98,
+   "player_intent": "thank the sergeant, go back out the gate to the foldstead",
+   "planner": "go loc.harl_foldstead with after:'back out the gate' (route read as a prerequisite)",
+   "narrated": "'The gate gave him the west road'; walks the west road and arrives at the foldstead past midday; boy at the door, two dogs; narrator adds '[ENGINE: he has arrived at the Harl foldstead ...]'",
+   "x_report": "arrive loc.harl_foldstead with no evidence (narrated:false) + person.new herd_boy + creature.new fold dogs",
+   "booked": "arrive rejected (passage, cls 'condition'); all scene deltas dropped (scene_context); stays loc.alderwatch.watch_hall_across_the_market",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    5,
+    6,
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 2,
+   "affects_turns": 2,
+   "follow_up": "Player follows the narration ('continuing from the narration') and at 99 asks the herd boy for the way; 99 narrator replays the watch hall ('The hall in the morning was different from the night before', time contradicts); player: 'Time jumped back ... Continuing from the newest System location.' 100 re-walks and is booked at the foldstead.",
+   "evidence": "corrections: 'he waited for back out the gate before going, which the reply does not show happen first; he did not get there' + 'An arrival was reported without its arrive event'"
+  },
+  {
+   "turn": 100,
+   "player_intent": "walk again from the watch hall to Harl's foldstead",
+   "planner": "go loc.harl_foldstead (reach)",
+   "narrated": "west gate, fold road, ford; arrives before noon; boy and dogs at the door",
+   "x_report": "arrive loc.harl_foldstead (narrated:false) + person.new npc.harl_boy",
+   "booked": "moved loc.harl_foldstead; entity.created npc.harl_boy",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Place consistent. The boy now has a third NPC id (see people).",
+   "evidence": "end.at loc.harl_foldstead; present ['shepherd boy [npc.harl_boy]']"
+  },
+  {
+   "turn": 101,
+   "player_intent": "follow the older dog down the pool trail to where Harl's prints end",
+   "planner": "LOCAL APPROACH 'where Harl's prints end' instead of go to the known loc.long_flat_pool_on_the_beck",
+   "narrated": "stops on the slope shoulder with the pool in view below",
+   "x_report": "creature.new older dog (mon.dog); standpoint",
+   "booked": "stays loc.harl_foldstead; mon.dog entered",
+   "outcome_class": 2,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "affects_turns": 1,
+   "follow_up": "102 goes down the last stretch and is booked at the pool; consistent.",
+   "evidence": "engine line 'he stays at Harl foldstead ... no other place is reached in this reply'"
+  },
+  {
+   "turn": 102,
+   "player_intent": "go down the last stretch with the dog to the churned gravel",
+   "planner": "go loc.long_flat_pool_on_the_beck (reach)",
+   "narrated": "arrives at the churn; hears a bark downstream",
+   "x_report": "arrive loc.long_flat_pool_on_the_beck with mon.dog",
+   "booked": "moved loc.long_flat_pool_on_the_beck (same id); mon.dog with him",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "103-104 at the pool; consistent.",
+   "evidence": "Booked moved ['loc.long_flat_pool_on_the_beck']; entered ['mon.dog']"
+  },
+  {
+   "turn": 103,
+   "player_intent": "take the fork and move quietly downstream to the willow screen",
+   "planner": "go with mark/manner but no target; engine block has only 'TAKES — Harl's bent fork'",
+   "narrated": "moves a short way downstream under the alders; finds Dancer under the willow roots",
+   "x_report": "creature.new Dancer (mon.mondancer); no move",
+   "booked": "stays loc.long_flat_pool_on_the_beck; fork obj.t176 to pc; mon.mondancer entered",
+   "outcome_class": 1,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "104 watches the water at the same bend; 105 climbs from there to the foldstead. Local move inside the pool site, no conflict.",
+   "evidence": "plan seq2 {type:'go', mark:'thread.t97.1', manner:stealth} without 'to'; Auth gos:[] local:[]"
+  },
+  {
+   "turn": 105,
+   "player_intent": "carry Dancer up the trail to the foldstead with the older dog leading",
+   "planner": "go loc.harl_foldstead guided by mon.dog",
+   "narrated": "climbs past the snare ground to the foldstead; boy opens the door",
+   "x_report": "arrive loc.harl_foldstead with [mon.dog, mon.mondancer] + enter npc.harl_boy",
+   "booked": "moved loc.harl_foldstead; both dogs and boy present",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "106-115 at the foldstead; consistent.",
+   "evidence": "present ['mon.dog','mon.mondancer','npc.harl_boy']; player 'No new contradiction'"
+  },
+  {
+   "turn": 108,
+   "player_intent": "step out of the house into the yard to face the hamlet men",
+   "planner": "LOCAL APPROACH 'the yard mouth' (alternative plan: exit)",
+   "narrated": "steps out into the yard with open hands",
+   "x_report": "standpoint 'he stepped out into the yard'",
+   "booked": "stays loc.harl_foldstead, focus set",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "109 confrontation in the yard; consistent. (The focus text then stays stale through 119 while the story is indoors.)",
+   "evidence": "Standpoint at this site: he stepped out into the yard with his hands open"
+  },
+  {
+   "turn": 110,
+   "player_intent": "go inside with the miller and tell the whole story",
+   "planner": "LOCAL APPROACH 'inside, by the fire' with the miller (approach where he goes in)",
+   "narrated": "kitchen full of men by the fire; council: miller plans first-light visit to the pool and a rider to Thornden, asks Alaric to join",
+   "x_report": "arrive new 'foldstead kitchen' (interior, parent loc.harl_foldstead) with npc.miller + person.new Tam Wick, lean hooded man",
+   "booked": "arrive rejected (passage/limit); dropped person.new 2, learn, fact, thread 3, quest.detail; stays loc.harl_foldstead",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 6,
+   "follow_up": "Next WHERE: 'He did not get to foldstead kitchen ... nothing the last reply told of him at foldstead kitchen happened'. 111 narrator ignores it and continues in the kitchen (same site, so no place conflict). The miller's first-light plan is never booked (promise thread rejected again at 111, schema at 112) and at 116 the boy and Alaric go to the pool without the miller; the miller reappears only at his mill (120).",
+   "evidence": "missed [{name:'foldstead kitchen', cls:'limit'}]; dropped {person.new:2, learn:1, fact:1, thread:3, quest.detail:1}"
+  },
+  {
+   "turn": 116,
+   "player_intent": "go down to the pool with the boy at first light",
+   "planner": "go loc.long_flat_pool_on_the_beck guided by the boy",
+   "narrated": "hour down the trail with boy and older dog; Harl's prints still at the lip",
+   "x_report": "arrive loc.long_flat_pool_on_the_beck with [npc.harl_boy, mon.dog]",
+   "booked": "moved loc.long_flat_pool_on_the_beck (same id); Dancer and hamlet dogs left at loc.harl_foldstead",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "117 at the pool; wolves again not bookable (other_errors).",
+   "evidence": "present ['npc.harl_boy','mon.dog']"
+  },
+  {
+   "turn": 118,
+   "player_intent": "back away with the boy, take the fork, go up the trail to the foldstead",
+   "planner": "take obj.t234.harls_bent_fork + go loc.harl_foldstead",
+   "narrated": "retreats low, grabs the fork, climbs to the foldstead",
+   "x_report": "arrive loc.harl_foldstead with [npc.harl_boy, mon.dog]",
+   "booked": "moved loc.harl_foldstead (same id)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "119 at the foldstead; Dancer/hamlet dogs shown there by the story but not back in the scene (people); duplicate fork (other_errors).",
+   "evidence": "Booked moved ['loc.harl_foldstead']"
+  },
+  {
+   "turn": 120,
+   "player_intent": "go with the boy and dogs to the miller's place to report",
+   "planner": "go realm.valedorn_crown.broken_mill_on_the_weir_stream - the seeded Guild-contract goblin site ('Goblins in the Broken Mill', population goblin L4-7), not a miller's home",
+   "narrated": "a lived-in working mill: 'the broken mill on the weir stream, wheel gone dark ... but the weir still working and the yard still lived in'; mill hands carting sacks; the miller comes out",
+   "x_report": "arrive realm.valedorn_crown.broken_mill_on_the_weir_stream with [npc.harl_boy, mon.dog] (narrated:true); person.new npc.miller (rejected)",
+   "booked": "moved realm.valedorn_crown.broken_mill_on_the_weir_stream; no place created",
+   "outcome_class": 1,
+   "error_classes": [
+    "P",
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "Story, booked id and next WHERE agree by name, but the hamlet miller's working mill is now merged with the goblin-contract site. 121-122 deepen the household (wife, passage chest, 'Ollie's line' dogs, miller as wolf-contract client) while the miller stays unbooked (people). 123 leaves for loc.the_high_fold (booked) but mon.dog is left behind at the mill ('left at broken mill') though the story has 'the older dog led'.",
+   "evidence": "plan to:'realm.valedorn_crown.broken_mill_on_the_weir_stream' for 'the miller's place'; place.created (turn 7, by guild) population {anchor:'goblin', levels:[4,7]}; quest.goblins_in_the_broken_mill 'Kill 5 goblins at broken mill on the weir stream'"
+  }
+ ],
+ "unrequested_moves": [],
+ "other_errors": [
+  {
+   "turn": 88,
+   "player_intent": "search the pool at first light",
+   "planner": "go pool + search",
+   "narrated": "four silent wolves stand in the shallows over the churn and line up facing him",
+   "x_report": "creature.new 4 grey wolves, population 'realm.valedorn_crown.west_fold_pastures'",
+   "booked": "rejected 'creature.new:population' (+aware, position)",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "affects_turns": 2,
+   "follow_up": "89: attack on 'the lead wolf' -> system 'ACTIVE SCENE — no targetable actor' (turn lost); 90 narrator has the wolves break off as the correction demands; contract stays 0/4.",
+   "evidence": "correction 'The grey wolf of the last reply were not booked: the engine could not tell which population they belong to or how old they are'"
+  },
+  {
+   "turn": 117,
+   "player_intent": "watch the far bank from cover",
+   "planner": "nothing to book",
+   "narrated": "the four wolves again stand in a half-ring over the drag",
+   "x_report": "creature.new 4 grey wolves (same population id)",
+   "booked": "rejected 'creature.new:population'",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": false,
+   "depends_on": 88,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "118 player retreats ('four wolves is more than I'll fight'); the contract quarry at the pool remains unbookable.",
+   "evidence": "same correction text as 88"
+  },
+  {
+   "turn": 94,
+   "player_intent": "(narrator lines)",
+   "planner": "-",
+   "narrated": "narrator writes its own '[ENGINE: …]' status lines in 17 replies (94-109, 111, 112, 114)",
+   "x_report": "-",
+   "booked": "-",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 17,
+   "follow_up": "Mostly harmless summaries ('nothing resolved'), but 98 '[ENGINE: he has arrived at the Harl foldstead ...]' contradicted the refused arrival and the player followed it; 107 '[ENGINE: the PULSE is the hamlet party — six men ... hostile ... barring the yard' while 'hostile:attack_commitment' was rejected.",
+   "evidence": "engine_lines_in_prose at turns 94-109, 111, 112, 114"
+  },
+  {
+   "turn": 117,
+   "player_intent": "(items)",
+   "planner": "-",
+   "narrated": "'beside it, half under a flat rock, the bent fork ... The fork had stayed where it fell' although he took it at 103 ('He kept it')",
+   "x_report": "object.created obj.t234.harls_bent_fork at the pool",
+   "booked": "duplicate fork; 118 takes obj.t234; 119 drops obj.t176 at loc.harl_foldstead",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "After 119 the engine still has a 'Harl's bent fork' (obj.t234) on Alaric while 120 says 'the fork stayed by the door'. Same pattern earlier: fork taken in story at 80 (unbooked) re-placed at the pool at 88 (obj.t176); Harl's lantern taken at 80 (obj.t160 on pc) shown on the bench at 86 and cracked at the pool at 102.",
+   "evidence": "object.moved obj.t176 -> pc (103); object.created obj.t234 (117); object.moved obj.t234 -> pc (118); obj.t176 -> loc.harl_foldstead (119)"
+  },
+  {
+   "turn": 120,
+   "player_intent": "report to the miller at his mill",
+   "planner": "go broken mill",
+   "narrated": "the miller comes out wiping flour; 121-122 long talk by his fire",
+   "x_report": "person.new npc.miller (120, 121) instead of enter for the known, absent npc.miller",
+   "booked": "rejected 'npc_continuity' with all dependent learn/fact/thread/memory/place.reported",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "HERE NOW at 121-122 lists only the boy and mon.dog while the narrator keeps the miller talking; the weir-path sighting and the miller-as-client claim are not booked. Scene ends when 123 leaves.",
+   "evidence": "correction 'npc.miller is a known absent person, not a new introduction ... an actual new return uses enter'"
+  },
+  {
+   "turn": 114,
+   "player_intent": "(time)",
+   "planner": "wait (<=120 min)",
+   "narrated": "evening council, meal and a night watch narrated from 110 on",
+   "x_report": "time deltas rejected 'time:time_authority' (111, 113)",
+   "booked": "engine clock Day 4 13:45 at 114 while the story is in deep night",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "115 'until dawn' wait booked 975 min to Day 5 06:00, which re-aligns clock and story. Similar smaller drifts at 98 ('past midday' vs 08:45) and 101 ('midday' vs 09:45).",
+   "evidence": "player 114: 'HUD says Day 4, 13:45 midday at the foldstead while narration shows deep night'"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 84,
+    "place": "loc.harl_foldstead",
+    "same_id": true,
+    "note": "return from the pool"
+   },
+   {
+    "turn": 88,
+    "place": "loc.long_flat_pool_on_the_beck",
+    "same_id": true,
+    "note": "return at first light"
+   },
+   {
+    "turn": 91,
+    "place": "loc.harl_foldstead",
+    "same_id": true,
+    "note": "via new crest"
+   },
+   {
+    "turn": 92,
+    "place": "loc.alderwatch.precinct_yard_by_the_well",
+    "same_id": true,
+    "note": "first visit of a place reported at turn 24; narrator placed it in Thornden, engine kept the Alderwatch site and refused Thornden; bridged at 93"
+   },
+   {
+    "turn": 94,
+    "place": "loc.alderwatch.guild_hall",
+    "same_id": true,
+    "note": "X wrongly mapped the precinct yard's office to the existing Guild hall across town; refused, so no merge was booked"
+   },
+   {
+    "turn": 96,
+    "place": "loc.alderwatch.watch_hall_across_the_market",
+    "same_id": true,
+    "note": "first visit of the site created from dialogue at 94"
+   },
+   {
+    "turn": 100,
+    "place": "loc.harl_foldstead",
+    "same_id": true,
+    "note": "re-walk after the refused 98"
+   },
+   {
+    "turn": 102,
+    "place": "loc.long_flat_pool_on_the_beck",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 105,
+    "place": "loc.harl_foldstead",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 116,
+    "place": "loc.long_flat_pool_on_the_beck",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 118,
+    "place": "loc.harl_foldstead",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 120,
+    "place": "realm.valedorn_crown.broken_mill_on_the_weir_stream",
+    "same_id": true,
+    "note": "first visit of a seeded goblin-contract site, used as 'the miller's place' (see merges)"
+   }
+  ],
+  "duplicates": [],
+  "wrong_parent": [],
+  "merges": [
+   {
+    "turn": 120,
+    "places": [
+     "miller's working mill (hamlet, unbooked)",
+     "realm.valedorn_crown.broken_mill_on_the_weir_stream (goblin site, quest.goblins_in_the_broken_mill)"
+    ],
+    "note": "planner target + narrator description turned the goblin-contract site into the miller's lived-in mill; latent damage to the goblin contract"
+   }
+  ],
+  "new_places": [
+   "loc.long_flat_pool_on_the_beck (81, wilderness < realm)",
+   "loc.sheep_walk_crest_above_the_foldstead (90, wilderness < realm)",
+   "loc.alderwatch.watch_hall_across_the_market (94, site < loc.alderwatch, from dialogue)"
+  ],
+  "refused_creations": [
+   "watch hall interior (97)",
+   "foldstead kitchen (110)"
+  ],
+  "places_count": "39 before turn 81 -> 42 after turn 120; no duplicate place ids"
+ },
+ "people": [
+  {
+   "turn": 84,
+   "person": "Harl / herd boy",
+   "issue": "narrator turns Harl from the boy's mother ('Mam', 76-78) into his grandmother ('Gran went after it'); kept thereafter",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 88,
+   "person": "herd boy npc.harl_son",
+   "issue": "X reports 'leave npc.harl_son' although the boy stays at the wall gate; leave rejected but engine sets npc.harl_son at:null, so he is no longer at the foldstead",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 91,
+   "person": "herd boy",
+   "issue": "same boy created again as npc.foldstead_boy ('Herd Boy B'); npc.harl_son not re-entered (depends on 88)",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 92,
+   "person": "herd boy npc.foldstead_boy",
+   "issue": "X 'leave npc.foldstead_boy' while the boy 'did not follow'; scene.left removes him from the foldstead",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 94,
+   "person": "precinct clerk",
+   "issue": "clerk who logs the report (94) and answers at 95 is not booked (person.new dropped after the refused arrival); present only the yard man (depends on 94)",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 100,
+   "person": "herd boy",
+   "issue": "third id npc.harl_boy for the same boy (depends on 92); npc.harl_boy is then used consistently 100-123",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 101,
+   "person": "Harl's dogs",
+   "issue": "older dog and Dancer created as new creatures mon.dog (101) and mon.mondancer (103) although Harl's two dogs exist as mon.creatureharl_dogs_1/2 ('left at loc.harl_foldstead' since turn 43)",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 110,
+   "person": "Tam Wick, lean hooded man",
+   "issue": "miller's men shown in the kitchen, person.new dropped with the refused kitchen arrival (depends on 110)",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 115,
+   "person": "Harl",
+   "issue": "after the player called the boy 'Harl' (109) the narrator calls him Harl/she (113-114) and at 115 has 'Harl' rise 'the way a woman does' and go out to her snares; X 'leave npc.harl' rejected (not present). Engine stays right (Harl absent); story back to Harl missing at 116/119",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 118,
+   "person": "Dancer, hamlet dogs",
+   "issue": "left at loc.harl_foldstead at 116, shown on the doorstep (118) and by the fire (119) but not back in the scene on return; HERE NOW lists only boy and mon.dog",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 120,
+   "person": "miller npc.miller",
+   "issue": "shown at the mill 120-122, person.new rejected (npc_continuity) instead of enter; not present in the engine",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 120,
+   "person": "Dancer",
+   "issue": "story has two dogs with him (120 'the two dogs ranging ahead', 123 'the younger one kept to the rear'); engine has only mon.dog with him, Dancer at the foldstead",
+   "primary": true,
+   "severity": "minor"
+  }
+ ],
+ "loops": {
+  "turns": [
+   89,
+   99
+  ],
+  "kinds": {
+   "clarify": 0,
+   "payment": 0,
+   "trade": 0,
+   "other": 2
+  },
+  "note": "89: system 'ATTACK — TARGET NEEDED' because the pool wolves were never booked (88). 99: turn lost acting on the refused 98 arrival (watch hall scene replayed). 100 and 102 are extra turns of moves (98, 101), not loops. 106-107 price correction for food resolved in one turn (boy gives it free) with story progress."
+ },
+ "summary": {
+  "movement_attempts": 22,
+  "outcome_counts": {
+   "1": 15,
+   "2": 2,
+   "3": 5,
+   "4": 0
+  },
+  "primary_error_counts": {
+   "P": 9,
+   "5": 1,
+   "8": 3,
+   "N": 2
+  },
+  "dependent_errors": {
+   "5": [
+    92,
+    98
+   ],
+   "6": [
+    97,
+    98,
+    110
+   ],
+   "7": [
+    120
+   ],
+   "N": [
+    98
+   ],
+   "8": [
+    117
+   ]
+  },
+  "severity_counts": {
+   "severe": 0,
+   "medium": 6,
+   "minor": 9
+  },
+  "extra_turns": 4,
+  "unrequested_moves": 0,
+  "people_issues": {
+   "primary": 8,
+   "dependent": 4,
+   "note": "class-8 people/creature continuity; the miller (120) also appears in other_errors"
+  },
+  "verdict": "Whereabouts stay sound in this segment: 15 of 22 movement attempts book cleanly, and the 5 refusals (92, 94, 97, 98, 110) all come with a WHERE line that the narrator follows or that is harmless at site level. There is no silent place contradiction and no duplicate place id. The weak spots are the planner (9 primary P errors: approaches for 'go inside', a route phrase read as an 'after' prerequisite at 98 costing two turns, Thornden ignored at 92, the goblin site picked as 'the miller's place' at 120) and identity outside the place book: the herd boy has three NPC ids (88/91/92/100), Harl's dogs were re-created, a fork object was duplicated, and the contract wolves at the pool can never be booked (88/117). At turn 120 Alaric is booked at realm.valedorn_crown.broken_mill_on_the_weir_stream with npc.harl_boy and mon.dog, matching the narrated arrival by name. But the narrator has turned this seeded goblin-contract site (goblins L4-7) into the miller's working mill, and the miller himself is not present in the engine. The game is continuable (121-123 proceed and 123 books the high fold correctly), but the broken mill's identity and the miller/boy/dog records are damaged for later play.",
+  "most_instructive": [
+   {
+    "turn": 120,
+    "reason": "Planner maps 'the miller's place' to the seeded goblin-contract site 'broken mill on the weir stream'. The booking and the narration agree by name, so no correction fires, but the narrator turns the place into a lived-in mill. X then re-introduces the known miller with person.new, so he is never present. A silent identity merge, not a whereabouts error."
+   },
+   {
+    "turn": 98,
+    "reason": "'head back out the gate toward the West Fold' becomes go with after:'back out the gate'. The narrator shows the gate and the arrival, and adds its own '[ENGINE: he has arrived …]' line. X's arrive has no evidence, so the engine refuses. The player follows the narration (99 is lost to a replayed watch-hall scene with a time jump) and re-walks at 100."
+   }
+  ]
+ }
+}

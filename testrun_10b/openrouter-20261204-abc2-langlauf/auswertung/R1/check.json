@@ -1,0 +1,214 @@
+{
+ "run": "R1",
+ "confirmed": [
+  3,
+  4,
+  6,
+  13,
+  15,
+  23,
+  24,
+  25,
+  26,
+  31,
+  32,
+  33,
+  35,
+  39,
+  47,
+  51,
+  52,
+  57,
+  58,
+  60,
+  61,
+  62,
+  63,
+  65,
+  66,
+  67,
+  71,
+  72,
+  79,
+  81,
+  83,
+  84,
+  85,
+  86,
+  88,
+  91,
+  100,
+  101,
+  105,
+  106,
+  107,
+  111,
+  115,
+  120,
+  121,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  133,
+  135,
+  136,
+  138,
+  139,
+  142,
+  143,
+  144,
+  145,
+  155,
+  157
+ ],
+ "corrections": [
+  {
+   "turn": 14,
+   "list": "movement_attempts",
+   "match": "the loft the beast tore at",
+   "field": "error_classes",
+   "to": [
+    "P"
+   ],
+   "reason": "The planner turned 'I'll look the loft over ... show me what the beast has torn at' into go {scene:'the loft the beast tore at'}, which became a LOCAL APPROACH ('he stays at Guildhall dovecote'). The narrator took him inside the tower: 'The keeper led the way through a low side door ... Inside, the loft was one tall chamber the width of the tower'. That is the rubric's P case 'an approach where he went in', the same pattern the evaluator classed P at T24 and T47. There was no harm because no interior place existed yet, he was back in the yard at T15, and the booked site still contained the tower."
+  },
+  {
+   "turn": 14,
+   "list": "movement_attempts",
+   "match": "the loft the beast tore at",
+   "field": "primary",
+   "to": true,
+   "reason": "Follows from adding the P error: it is the original planner misreading, not a follow-on."
+  },
+  {
+   "turn": 14,
+   "list": "movement_attempts",
+   "match": "the loft the beast tore at",
+   "field": "severity",
+   "to": "minor",
+   "reason": "No booking damage: the site booking contained the tower, and the stale standpoint text (side door/ladder) lasted until T23 without effect."
+  },
+  {
+   "turn": 48,
+   "list": "movement_attempts",
+   "match": "the corner of the house",
+   "field": "error_classes",
+   "to": [
+    6
+   ],
+   "reason": "X's standpoint 'with his shoulder nearly against the stone' is verbatim in the prose ('he was at the corner of the house with his shoulder nearly against the stone'). The authority still rejected it: delta.rejected rule standpoint_evidence, reason 'the reply negates it', and END focus is null. This is the same false-negation refusal of a correct report that the 1-40 evaluator classed 6 at T32; the outcome stays 1."
+  },
+  {
+   "turn": 48,
+   "list": "movement_attempts",
+   "match": "the corner of the house",
+   "field": "primary",
+   "to": true,
+   "reason": "Follows from the class-6 error: an independent authority misjudgement in this turn."
+  },
+  {
+   "turn": 48,
+   "list": "movement_attempts",
+   "match": "the corner of the house",
+   "field": "severity",
+   "to": "minor",
+   "reason": "No effect: the place (loc.dovecote_dooryard) is right and only the standpoint text was dropped."
+  },
+  {
+   "turn": 11,
+   "list": "other_errors",
+   "match": "stamp the dovecote contract",
+   "field": "affects_turns",
+   "to": 97,
+   "reason": "The latent 'listed' state did not stop at the segment border (29 = to T40). It produced 'CANNOT TURN IN - ... is listed' at T84 and T88, the phantom turn-in saga T84-T108 (correction at T108: 'still LISTED ... Alaric has not accepted it'), and the quest.ready rejections at T57/T72/T86/T91/T107. It ended only when the listing expired at T109 (quest.status listed->expired by board). That is T12-T108, 97 turns. The T84 N chain in 81-120 is rooted here."
+  },
+  {
+   "turn": 125,
+   "list": "movement_attempts",
+   "match": "step inside the Guildhall front doors",
+   "field": "outcome_class",
+   "to": 1,
+   "reason": "No move was refused. The authority carried out the planner's LOCAL APPROACH ('he stays at Guildhall dovecote'), X's standpoint 'Then the desk was Alaric's.' was booked as the focus, the next WHERE ('Guildhall dovecote ... Standpoint at this site: Then the desk was Alaric's.') matches the prose, and T126 continues from there. Only the turn-in was refused. Story, booking and next block agree (class 1). The failure is the wrong target (P, kept, dependent on 124) and the narrator's invented geography (other_errors 125)."
+  },
+  {
+   "turn": 125,
+   "list": "other_errors",
+   "match": "This is the Guildhall, soldier, not the Guild",
+   "field": "primary",
+   "to": false,
+   "reason": "The invented 'not the Guild ... three days' walk back' is how the narrator closed the gap T124 opened: the planner sent 'head back into the Guildhall' to realm.valedorn_crown.guildhall_dovecote and the engine answered 'CANNOT TURN IN - contracts are turned in at a Guild hall'. Without T124's misbooking the turn-in would have happened at loc.alderwatch.guild_hall. The evaluator already marks the T125 movement P as dependent on 124. Counting this N as a second severe primary counts one chain twice."
+  },
+  {
+   "turn": 125,
+   "list": "other_errors",
+   "match": "This is the Guildhall, soldier, not the Guild",
+   "field": "depends_on",
+   "to": 124,
+   "reason": "See the primary correction. Severity severe and extra_turns 10 can stay as the size of the follow-on damage."
+  },
+  {
+   "turn": 134,
+   "list": "other_errors",
+   "match": "Brannoc sent me about a brass weight",
+   "field": "error_classes",
+   "to": [
+    "N"
+   ],
+   "reason": "Besides the stale open thread thread.t101.1 (correctly cited), the narrator has Oddric say 'that was Miller's Reach, three days back up the road and over the ford'. That contradicts the booked Miller's Reach (loc.alderwatch.verge.millers_reach), reached from the Guild hall in one reply with 120 min of travel at T111 and left with 60 min back at T115. It is the same kind of invented geography the evaluator classed N at T125, and it is what the T139/T140 smith repeats and X turns into the duplicate loc.millers_reach_up_the_road."
+  }
+ ],
+ "refuted": [
+  {
+   "turn": 47,
+   "list": "other_errors",
+   "match": null,
+   "reason": "Not a story-versus-engine error, so not class 8. The engine put C exactly where T47 told her: entity.updated mon.monpredator_denmate left {at: loc.dovecote_interior}, plus fact 'inside the dovecote, on the loft floor behind Alaric'. At T58-T62 neither the prose nor HERE NOW has her present, so narration and booking agree. At T121 the engine re-enters her in loc.dovecote_interior, again matching the story's prowler in the loft. What remains is a story-internal omission by the narrator (the evaluator itself calls it a 'story-internal gap'). The matching people entry (T47, primary, minor) falls with it."
+  }
+ ],
+ "missed": [
+  {
+   "list": "movement_attempts",
+   "item": {
+    "turn": 139,
+    "player_intent": "walk up to the smithy with the ODDER sign and greet the farrier",
+    "planner": "[] NOTHING TO BOOK (no local approach for 'I walk up to the smithy')",
+    "narrated": "'The hammering stopped when Alaric's shadow fell across the shoe' - he is at Odder's anvil",
+    "x_report": "no movement delta; place from dialogue loc.millers_reach_up_the_road (see other_errors 139)",
+    "booked": "stays loc.alderwatch; Odder [npc.odder] present",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T140-T141 talk at the smithy, WHERE 'Alderwatch', Odder and the smithy cat present; T142 goes to the market from Alderwatch. Consistent.",
+    "evidence": "Player: 'I walk up to the smithy with the ODDER sign and greet the farrier'; plan [[]]; where_after 'loc.alderwatch = Alderwatch < Valedorn Crown'; present_after ['Odder [npc.odder]']. Same shape as T39, which the 1-40 evaluator counted as an outcome-1 attempt with nothing booked."
+   }
+  }
+ ],
+ "identity_missed": [
+  {
+   "turn": 4,
+   "type": "wrong_parent",
+   "place": "loc.alderwatch.verge.millers_reach",
+   "parent": "loc.alderwatch.verge",
+   "expected": "a river-road site outside the town (realm level or its own road chain), not a child of the 'public roadside verge outside Alderwatch'",
+   "severity": "minor",
+   "note": "Seeded by the Guild board at T4 (place.created by guild, parent loc.alderwatch.verge). The story puts it 'the whole two hours' east on the river road, with a mill and 'a dozen houses' (T111), but the authority treated the T111 go as mode 'local' (inside Alderwatch) and WHERE reads 'Miller's Reach (Alderwatch)'. The 81-120 evaluator saw this in place_book and chose not to count it. It matters later: when the T134/T139-T140 narrators put Miller's Reach 'three days' away, X did not match the known id and created the duplicate loc.millers_reach_up_the_road at realm level."
+  },
+  {
+   "turn": 65,
+   "type": "possible_duplicate (narrator drift)",
+   "new_id": "loc.keepers_house.root_cellar_under_the_grey_slabs",
+   "related": "loc.den_under_the_grey_slabs (created T49)",
+   "severity": "minor",
+   "note": "At T63 the narrator moved 'the grey slabs' from the den a quarter mile downhill (T49 'Quarter mile ... grey slabs, big as carts, with a badger hole'; T57 'The walk back took the afternoon') into the keeper's side yard: 'the grey slabs by the house wall', and 'Whatever's under those stones has been quiet since yesterday', which echoes the T57 den report. At T64-T65 the keeper explains it as a root cellar with a different cat, and X files a new place under loc.keepers_house via a passage delta. The engine keeps two places, consistent with the T64-T65 story, so there is no booking damage. But the 41-80 evaluation never checked this created place, and the story briefly equates it with the known den."
+  }
+ ],
+ "people_missed": [],
+ "notes": "The four evaluations are largely reliable. Every class-4 outcome, every severe finding and nearly every medium, class 6/7/8, identity and people finding checks out against digest.json and chat.jsonl, including the subtle ones: the yard cat booked through a shut door at T24, the keeper's rejected person.new at T57 and second id at T65, the loft and roof-gap duplicates at T79/T81, and the duplicate Miller's Reach at T139. All 26 sampled outcome-1 moves hold, apart from the missing class 6 at T48. Most errors are in labelling, not facts. The same mechanism gets different classes across segments: P for an approach where he went in at T24/T47 but not at T14, class 6 for a false 'reply negates it' standpoint refusal at T32 but nothing at T48, and N for invented distances at T125 but no class for the same at T134. Primary/dependent marking is uneven. T125's invented-geography N is marked primary although its own movement entry depends on T124. The people entries at T83 (keeper, a repeat of the T57 split, marked dependent at T63) and T129 (carter, a direct result of X's wrong arrival place) are marked primary. Effects that cross a segment border are under-counted: T11's unaccepted contract shaped play until the listing expired at T109, not only to T40. One movement attempt (T139) and the seeded Miller's Reach filed under Alderwatch's verge were missed, and the T47 creature finding is a story-internal gap rather than a booking error."
+}

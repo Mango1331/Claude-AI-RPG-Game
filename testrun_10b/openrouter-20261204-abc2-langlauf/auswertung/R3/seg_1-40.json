@@ -1,0 +1,662 @@
+{
+ "run": "R3",
+ "segment": "1-40",
+ "turns_in_segment": 40,
+ "movement_attempts": [
+  {
+   "turn": 3,
+   "player_intent": "walk into Alderwatch and look for the Guild hall",
+   "planner": "go loc.alderwatch + search 'the Guild hall' (NOT DONE until arrival)",
+   "narrated": "through the gate into town, down the main street to the square with the Guild building",
+   "x_report": "arrive loc.alderwatch, narrated:true",
+   "booked": "moved [loc.alderwatch]; end loc.alderwatch",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T4 next WHERE 'Alderwatch'; T4 enters the hall from there",
+   "evidence": "X evidence \"He passed under the arch with a wool merchant's wagon close at his back, and the noise of the town closed around him\"; where_after loc.alderwatch = Alderwatch < Valedorn Crown"
+  },
+  {
+   "turn": 4,
+   "player_intent": "enter the Guild hall, find the contract board",
+   "planner": "go loc.alderwatch.guild_hall + board.read",
+   "narrated": "inside the hall, reads the Novice board, clerk at the counter",
+   "x_report": "arrive loc.alderwatch.guild_hall (narrated:false, no evidence quote); person.new npc.guild_clerk",
+   "booked": "moved [loc.alderwatch.guild_hall]; entered [npc.guild_clerk]; end guild_hall",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T5-T7 continue at the counter with the clerk present (HERE NOW Clerk [npc.guild_clerk])",
+   "evidence": "\"Inside, the hall was cooler than the street\"; where_after loc.alderwatch.guild_hall = Adventurers' Guild hall < Alderwatch; places 23->27 (board places created by guild)"
+  },
+  {
+   "turn": 8,
+   "player_intent": "leave the Guild hall and take the river road south to the millrace ford",
+   "planner": "go {new:'out of the Guild hall'} + go realm.valedorn_crown.the_millrace_ford_below_alderwatch",
+   "narrated": "out the doors, river road, tannery, mill, reaches the ford",
+   "x_report": "arrive loc.alderwatch (step 1) + arrive realm.valedorn_crown.the_millrace_ford_below_alderwatch (step 2), both narrated:true",
+   "booked": "moved [loc.alderwatch, realm.valedorn_crown.the_millrace_ford_below_alderwatch]; end at the ford (same id as the board-reported place from T4)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T9/T10 search from the ford; next WHERE 'the millrace ford below Alderwatch (Valedorn Crown)'",
+   "evidence": "\"The ford lay just beyond it, a wide gravel shallow where the millrace rejoined the river\"; place.updated ford known:visited"
+  },
+  {
+   "turn": 9,
+   "player_intent": "follow the thin tracks from the far bank into the scrub",
+   "planner": "activity search (roam:true), no go",
+   "narrated": "into the scrub beside the ford, trail fails (search FAILURE d100 81)",
+   "x_report": "no move; minutes 30 done",
+   "booked": "no move; end stays realm.valedorn_crown.the_millrace_ford_below_alderwatch",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T10 narrator continues in the same scrub ('He widened out')",
+   "evidence": "engine 'SEARCH CHECK (PER 6 vs 6): 50% (d100 81) -> FAILURE'; prose 'The tracks left the mud and took to the dry gravel beyond'"
+  },
+  {
+   "turn": 10,
+   "player_intent": "wide slow circle through the scrub searching for wolf sign",
+   "planner": "activity search (roam:true) -> SUCCESS",
+   "narrated": "finds fur and print, follows the trail NE over a rise onto a rough pasture above the river bend, wolf feeding",
+   "x_report": "arrive {new:'Rough pasture above the river bend', wilderness, parent the ford}, narrated:true; creature.new wolf",
+   "booked": "created+moved loc.rough_pasture_above_the_river_bend (< the millrace ford below Alderwatch); entered mon.wolf_grey_fed; places 27->28",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T11-T13 stalking and kill stay on the pasture; wolf present in HERE NOW; T14 leaves from there",
+   "evidence": "\"He followed it up and over the rise, and there it opened out: a shelf of rough pasture above the river bend\""
+  },
+  {
+   "turn": 14,
+   "player_intent": "back over the ford and road to the Guild hall to turn in the wolf contract",
+   "planner": "go loc.alderwatch.guild_hall (travel) + quest.turn_in",
+   "narrated": "road back, west gate, into the hall, slip laid on the counter; clerk asks 'Shall I close it?'",
+   "x_report": "arrive loc.alderwatch (narrated:false) + arrive loc.alderwatch.guild_hall (narrated:true); enter npc.guild_clerk",
+   "booked": "moved [loc.alderwatch, loc.alderwatch.guild_hall]; revisit with same id; quest completed, +30 cp",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T15-T16 continue in the hall with the clerk; the turn-in itself was told late (see other_errors T14/T17)",
+   "evidence": "\"The Guild hall smelled of wax and old paper as it had at dawn\"; where_after loc.alderwatch.guild_hall"
+  },
+  {
+   "turn": 17,
+   "player_intent": "keep the pelt, go from the Guild hall down to Mousegate to find a furrier",
+   "planner": "go loc.alderwatch.mousegate (local)",
+   "narrated": "leaves the hall, walks downhill/east, low arch of Mousegate, Tolla's awning at the far end of the lane",
+   "x_report": "arrive loc.alderwatch.mousegate narrated:true; person.new npc.tolla at mousegate",
+   "booked": "moved [loc.alderwatch.mousegate]; created loc.alderwatch.mousegate.furriers_row (site, unused); entered npc.tolla",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T18-T21 trade at Tolla's, Tolla present; minor description drift only (clerk put Tolla on Furriers' Row, story/booking put her at the Mousegate lane)",
+   "evidence": "\"The gate itself was a low arch where a lane called Mousegate squeezed between plaster houses\"; clerk: \"Furriers' Row's the lane behind the gate arch ... Tolla's the one with the awning\""
+  },
+  {
+   "turn": 22,
+   "player_intent": "go down from Mousegate to the river bank below the city, look for the red kerchief",
+   "planner": "go loc.the_bank_below_the_city + search (NOT DONE until arrival)",
+   "narrated": "steps down to the bank; kerchief at the stairs end; wife on a punt, brother beside her; skiff hauled up; water stairs further off",
+   "x_report": "arrive loc.the_bank_below_the_city (narrated:false); person.new npc.watcher_woman, npc.watcher_man",
+   "booked": "moved [loc.the_bank_below_the_city]; entered npc.watcher_woman, npc.watcher_man",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T23 conversation there; this is the place that is later re-created under a new id (T32)",
+   "evidence": "\"It stood where the porter said it would, down by the stairs end of the bank\"; \"at the water stairs proper, a couple of idle boatmen sat mending net\""
+  },
+  {
+   "turn": 23,
+   "player_intent": "walk up to the woman by the red kerchief and her brother",
+   "planner": "LOCAL APPROACH (stays at the bank below the city)",
+   "narrated": "conversation at the punt; wife promises a silver; points west past the reeds",
+   "x_report": "standpoint null; no move; loc.meerley created as mentioned settlement",
+   "booked": "no move; end loc.the_bank_below_the_city",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T24 leaves west from here",
+   "evidence": "engine 'LOCAL APPROACH — the woman by the red kerchief and her brother'; wife: \"A silver, I said, if you find him, or find — anything of him\""
+  },
+  {
+   "turn": 24,
+   "player_intent": "head west past the reed beds along the shingle toward the first bluff, scanning",
+   "planner": "LOCAL APPROACH toward the first bluff + search (FAILURE d100 89, roam:true)",
+   "narrated": "through the reeds, along the shingle, around the shoulder of the bluff, out of sight of the city",
+   "x_report": "arrive {new:'Shingle bend below the first bluff, west of the reed beds', wilderness, parent realm}, narrated:true",
+   "booked": "created+moved loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds; places 32->33",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T25-T26 continue on this bend; the TRAVEL line had allowed 'an actual arrival at the chosen nearby site changes the scene', so the approach-to-arrival is sanctioned",
+   "evidence": "\"He came around the shoulder of the bluff that way, breathing harder than the walking asked, and stopped.\" / \"Beyond it the bank bent out of sight of the city entirely.\""
+  },
+  {
+   "turn": 25,
+   "player_intent": "keep walking west along the shingle under the alders, searching",
+   "planner": "go {new:'west along the shingle under the alders'} (travel) + search NOT DONE",
+   "narrated": "walks the alder tunnel, past it to 'a real bend, half a mile of grey stone', rowan, wood smoke over the next rise",
+   "x_report": "x_expected {1:{arrived:false}}; no arrive reported; time:travel_time rejected",
+   "booked": "no move; end stays loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds; missed {cls:'unconfirmed', told:false}",
+   "outcome_class": 2,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Next WHERE: 'He did not get to west along the shingle under the alders ... nothing the last reply told of him at west along the shingle under the alders happened.' T26 narrator ignores the retcon but continues on 'the bend' ('The bend gave up its shingle inch by inch'), which fits the booked 'Shingle bend' name; T26 player note: 'the engine refused a westward move as arrival pending even though narration placed me under the alders; the HUD later matched the bend, so positions caught up.' No lasting damage.",
+   "evidence": "prose \"past it the shingle widened into a real bend, half a mile of grey stone\"; X narrated walk not reported as an arrival or as staying-within; engine told the narrator the walk did not happen"
+  },
+  {
+   "turn": 26,
+   "player_intent": "keep west along the bend toward the wood smoke, watching the waterline",
+   "planner": "LOCAL APPROACH toward the wood smoke",
+   "narrated": "walks the bend to the windrow on the last spit, finds a willow comb; smoke still ahead",
+   "x_report": "standpoint 'the rise of the last spit of stones, where the shingle heaped against a windrow of old flood-sticks'; crow",
+   "booked": "no move; focus set; end shingle bend",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T27 takes the comb and goes on to the smoke",
+   "evidence": "turn end focus 'the rise of the last spit of stones, where the shingle heaped against a windrow of old flood-sticks'"
+  },
+  {
+   "turn": 27,
+   "player_intent": "take the comb, continue west to the wood smoke on the rise",
+   "planner": "take obj.t52.wooden_comb + go {new:'the wood smoke on the rise'}",
+   "narrated": "up the rise to a camp of three hurdle huts, eel men, two dogs, fisherman and lad; boy sent to fetch Maren",
+   "x_report": "arrive {new:'Eel camp on the rise', site, parent realm} narrated:true; person.new npc.eelman, npc.eelboy, npc.maren (present:false); dogs",
+   "booked": "created+moved loc.eel_camp_on_the_rise; entered npc.eelman, npc.eelboy, mon.moneeldog1/2; places 33->34",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T28-T30 talk at the camp (place consistent); people records here go wrong in T29/T30 (see people)",
+   "evidence": "\"the smoke resolved at last into a camp of round-topped hurdles roofed with sacking, three of them\""
+  },
+  {
+   "turn": 31,
+   "player_intent": "walk back down toward the water stairs side with the comb",
+   "planner": "go {new:'the water stairs side'} (travel)",
+   "narrated": "leaves the camp (Col goes the other way), walks the bank; 'Halfway down, where the bank narrowed between a willow stand and the water' a woman on the stones hails him",
+   "x_report": "x_expected {1:{arrived:false}} (correct for the goal) but no arrive/partial for the narrated halfway position; person.new npc.search_woman with at:null",
+   "booked": "no move; end stays loc.eel_camp_on_the_rise; npc.search_woman booked at the eel camp; missed {cls:'unconfirmed', told:false}",
+   "outcome_class": 2,
+   "error_classes": [
+    5,
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "affects_turns": 2,
+   "follow_up": "Next WHERE: 'Eel camp on the rise ... He did not get to the water stairs side ... nothing the last reply told of him at the water stairs side happened'; HERE NOW lists Villager E [npc.search_woman] at the camp. Player: 'Narrator moved me halfway down and met a woman, but the engine says NOT ARRIVED and HUD still shows eel camp; following the engine and re-walking the stretch.' T32 narrator ignores the WHERE and continues from the halfway point with the woman ('The woman's question hung on the air behind him, and he kept walking'); arrival booked at T32, so Alaric's position is consistent again after one turn, but npc.search_woman stays booked at the eel camp.",
+   "evidence": "prose \"Halfway down, where the bank narrowed between a willow stand and the water\" / \"A woman stood on the stones below the next willow\"; present_after includes 'villager [npc.search_woman]' at loc.eel_camp_on_the_rise"
+  },
+  {
+   "turn": 32,
+   "player_intent": "continue down the marked bank to the water stairs side",
+   "planner": "go {new:'the water stairs side'} relation continue (travel)",
+   "narrated": "woman walks with him; reaches the stairs, boats, the 'other sister' with an apron; 'at the waterline below ... a stick driven into the shingle with a red kerchief on it ... marking the stairs end of the searched bank'",
+   "x_report": "arrive {new:'the water stairs landing', site, parent realm.valedorn_crown} with [npc.woman_from_the_stairs] (narrated:false); person.new npc.sister_at_the_stairs",
+   "booked": "created+moved loc.the_water_stairs_landing (< Valedorn Crown); entered npc.woman_from_the_stairs, npc.sister_at_the_stairs; places 34->35",
+   "outcome_class": 1,
+   "error_classes": [
+    5,
+    7,
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "Story, booking and next WHERE agree on 'the water stairs landing', so Alaric's whereabouts are consistent. But the red-kerchief stretch is loc.the_bank_below_the_city (T22: kerchief 'down by the stairs end of the bank', water stairs next to it); the return got a new realm-level id, so the wife and brother booked there (npc.watcher_woman, npc.watcher_man) are not in HERE NOW and vanish from the story, replaced by 'the other sister'. The companion was booked as npc.woman_from_the_stairs (Maren's duplicate record from T29) instead of npc.search_woman (dependent on T29/T31). T33: narrator calls her 'Villager D' and gives her Maren's 'grey at the temples'; T33 'His boat hasn't come either' contradicts the skiff found at the kerchief in T23. T35 leaves from the landing; no return within the segment, so the damage is latent.",
+   "evidence": "T32 prose \"exactly as promised, a stick driven into the shingle with a red kerchief on it, wind-snapped but unmistakable, marking the stairs end of the searched bank\" vs T22 \"It stood where the porter said it would, down by the stairs end of the bank\"; place.created loc.the_water_stairs_landing parent realm.valedorn_crown; X with [\"npc.woman_from_the_stairs\"]"
+  },
+  {
+   "turn": 35,
+   "player_intent": "start up the towpath to Meerley's boatmen's house, watching for Cael's Bend",
+   "planner": "go loc.meerley.the_boatmens_house_at_the_slip (travel); engine halts on the road",
+   "narrated": "towpath half a mile to a landslip; three rivermen block the narrow path",
+   "x_report": "arrive {new:'landslip on the towpath', wilderness, parent realm} narrated:true; three rivermen person.new; hostile attack commitments rejected",
+   "booked": "created+moved loc.landslip_on_the_towpath; missed {cls:'halt', partial:'loc.landslip_on_the_towpath'}; entered npc.carrot_man, npc.wiry_one, npc.sling_woman",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 1,
+   "affects_turns": 0,
+   "follow_up": "T36 talk at the landslip (WHERE landslip on the towpath); next block 'CONTINUES — toward the boatmen's house at the slip, his own goal'; T37 completes the journey",
+   "evidence": "engine 'GOES — toward the boatmen's house at the slip: on the way something stops him (THE ROAD below)'; prose \"Half a mile on, the path swung inland around a landslip\"; corrections 'the riverman has not committed an attack' (X over-report, no effect)"
+  },
+  {
+   "turn": 37,
+   "player_intent": "set off up the towpath past the rivermen",
+   "planner": "journey.continue toward loc.meerley.the_boatmens_house_at_the_slip (roam:true)",
+   "narrated": "rivermen escort him to Cael's Bend mill race and leave him above the bend; on to Meerley and the boatmen's house",
+   "x_report": "arrive loc.the_mill_race_at_caels_bend with the 3 rivermen, leave x3, arrive loc.meerley, arrive loc.meerley.the_boatmens_house_at_the_slip (all narrated:true); person.new npc.boatman_speaker",
+   "booked": "moved [loc.the_mill_race_at_caels_bend, loc.meerley, loc.meerley.the_boatmens_house_at_the_slip] (all ids from earlier reports); present after only npc.boatman_speaker",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T38-T40 at the boatmen's house (WHERE matches); rivermen correctly left behind at the bend; T41 goes with the boatman to the mooring (booked loc.meerley.the_mooring_ring_stone_above_the_drying_green with npc.boatman_speaker), T43 inn new site under loc.meerley",
+   "evidence": "\"At Cael's Bend the path dropped toward the water and the mill race showed itself plain\" / \"Above the bend they left him\" / where_after loc.meerley.the_boatmens_house_at_the_slip < Meerley"
+  }
+ ],
+ "unrequested_moves": [],
+ "other_errors": [
+  {
+   "turn": 4,
+   "player_intent": "read the contract board",
+   "planner": "board.read",
+   "narrated": "sextant job 'lost on a place called the Haunted Larch Rise'",
+   "x_report": "guild board creation (not X)",
+   "booked": "place.created loc.alderwatch.verge.haunted_larch_rise (site, parent loc.alderwatch.verge)",
+   "outcome_class": null,
+   "error_classes": [
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Not visited in the segment; no play effect yet. Questionable parent: a named rise filed inside the 'public roadside verge outside Alderwatch' site.",
+   "evidence": "place.created {id: loc.alderwatch.verge.haunted_larch_rise, parent: loc.alderwatch.verge, by: guild}"
+  },
+  {
+   "turn": 14,
+   "player_intent": "turn in the wolf contract at the counter",
+   "planner": "go guild_hall + quest.turn_in (pays on arrival)",
+   "narrated": "clerk reads the slip and asks 'Shall I close it?' — no closing, no payout told",
+   "x_report": "quest.detail 'waits only for Alaric's word to close the contract' rejected (engine_owned_detail)",
+   "booked": "coin.changed +30 'Guild payout'; quest.status active->completed; slip marked 'COMPLETED — paid out by the Guild'",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "Player T14 note: 'Engine already confirmed the turn-in and 3 silver payout even though the clerk is still asking to close it'. T16 brokerage talk; T17 narrator closes it late (dependent entry).",
+   "evidence": "engine line 'TURNS IN, when he reaches the Guild hall ... on actual arrival the Guild pays 30 cp'; prose \"Shall I close it?\""
+  },
+  {
+   "turn": 17,
+   "player_intent": "leave the hall for Mousegate",
+   "planner": "go loc.alderwatch.mousegate",
+   "narrated": "clerk stamps the slip and counts out 'three silver, in a short stack, the wolf's posted reward paid at last' as he leaves",
+   "x_report": "coin.gift guild_payout rejected (recount)",
+   "booked": "no second payment; corrections sent",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": false,
+   "depends_on": 14,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T18 block carries CORRECTIONS ('The Guild pays a contract's reward only when Alaric turns it in ...'; 'Your last reply had Alaric decide something he had not decided ... it did not happen'); purse stays correct (60 cp).",
+   "evidence": "corrections T17; Rejected [\"coin.gift:guild_payout \"]"
+  },
+  {
+   "turn": 19,
+   "player_intent": "haggle with Tolla ('Eight copper for the lot')",
+   "planner": "nothing to book",
+   "narrated": "Tolla: 'Six copper the lot' ... 'Seven the lot — pelt, fangs, no more coming back for the horns of it'",
+   "x_report": "bid price_cp 7 rejected: rule offer, '7 cp is no sum the reply carries (currency_missing)'",
+   "booked": "no bid recorded; only Tolla's T18 offer (4 cp, offer.t36.2) stays open; PRICE CONTRACT correction",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "Leads to the T20 sale at the stale 4 cp price (dependent). Trade/price error; no movement class fits.",
+   "evidence": "delta.rejected bid 'Seven the lot' reason '7 cp is no sum the reply carries (currency_missing)' right after \"Six copper the lot\""
+  },
+  {
+   "turn": 20,
+   "player_intent": "accept 'Seven the lot', hand over pelt and fangs",
+   "planner": "offer.accept offer.t36.2 with agreed_cp 7 (offer.t36.2 = Tolla's 4 cp offer)",
+   "narrated": "Tolla pays four and says 'Seven was never offered. Four was my price' (retcons her own T19 words)",
+   "x_report": "coin.gift 4 cp recount rejected",
+   "booked": "SELLS pelt x1 + fang x2 to Tolla for 4 cp; coin 60->64",
+   "outcome_class": null,
+   "error_classes": [
+    "P"
+   ],
+   "primary": false,
+   "depends_on": 19,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Player: 'Engine confirmed +4 copper though I agreed at 7 — Tolla simply underpaid'; T21 'You shorted me three copper, Tolla — but keep it.' Story stays playable.",
+   "evidence": "engine '1. SELLS — F-Rank Wolf Pelt x1, F-Rank Wolf Fang x2 to Tolla for 4 cp'; offer.closed offer.t36.2 accepted"
+  },
+  {
+   "turn": 29,
+   "player_intent": "tell the fisherman where the comb was found",
+   "planner": "nothing to book",
+   "narrated": "the boy returns with a woman 'Broad in the apron, grey at the temples' — the Maren he was sent to fetch",
+   "x_report": "person.new npc.woman_from_the_stairs (new ref) although X had pre-registered npc.maren in T27; T30 then 'enter npc.maren'",
+   "booked": "after T30 both npc.woman_from_the_stairs and npc.maren present at loc.eel_camp_on_the_rise for one woman",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 4,
+   "follow_up": "Duplicate person record; in T32 the duplicate (npc.woman_from_the_stairs) is the one X moves to the stairs as his companion; T33 narrator gives the companion Maren's 'grey at the temples' and the label 'Villager D'.",
+   "evidence": "T27 X person.new npc.maren desc 'the one the man sends the boy to fetch'; T29 X person.new npc.woman_from_the_stairs; T30 present_after ['villager [npc.woman_from_the_stairs]', 'Maren [npc.maren]']"
+  },
+  {
+   "turn": 30,
+   "player_intent": "show Maren the comb",
+   "planner": "nothing to book",
+   "narrated": "Maren identifies the comb by 'Our own kitchen door' and says 'The silver I promised you stands, for him or for anything of him'",
+   "x_report": "enter npc.maren",
+   "booked": "npc.watcher_woman (the wife who made that promise) still booked at loc.the_bank_below_the_city",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 4,
+   "follow_up": "The narrator gives Maren (at the eel camp, hours west) the role of the wife at the red kerchief (T21 porter: the kerchief is the wife's; T23 she promised the silver). T32-T33 the sisters call the camp 'Maren's camp'; the original wife and brother never reappear (see T32).",
+   "evidence": "T23 wife: \"A silver, I said, if you find him, or find — anything of him\"; T30 Maren: \"The silver I promised you stands, for him or for anything of him.\""
+  },
+  {
+   "turn": 32,
+   "player_intent": "walk to the water stairs",
+   "planner": "go {new:'the water stairs side'}",
+   "narrated": "search woman: 'The boat's gone too'; T33 apron woman: 'His boat hasn't come either ... it's not been found'; T36 'no boat's come down'",
+   "x_report": "not tracked",
+   "booked": "skiff never booked",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 6,
+   "follow_up": "Story-only contradiction: in T23 the skiff was found and hauled up beside the wife at the kerchief. From T32 on the missing boat becomes the central clue (T38 'His came in. Nobody saw it go out'; T41 empty mooring). The engine has no record either way.",
+   "evidence": "T23 \"The boat was found this morning. That one.\" (skiff hauled up behind them) vs T33 \"His boat hasn't come either\""
+  },
+  {
+   "turn": 33,
+   "player_intent": "question the apron woman about Harl",
+   "planner": "nothing to book",
+   "narrated": "\"the woman in the grey at the temples — Villager D, who had walked the bank beside him\"",
+   "x_report": "none",
+   "booked": "present npc.woman_from_the_stairs, npc.sister_at_the_stairs",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": false,
+   "depends_on": 29,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Engine label 'Villager D' copied into prose; the narrator fused Maren's T29 description with the woman met in T31 to fit HERE NOW. Player T33 note: 'HUD says only Villager D and Villager F present; the apron woman may be F.'",
+   "evidence": "T33 prose quote above; next block HERE NOW 'Villager D [npc.woman_from_the_stairs]'"
+  },
+  {
+   "turn": 40,
+   "player_intent": "ask about the mooring and Frike the weir-walker",
+   "planner": "nothing to book",
+   "narrated": "Frike walks 'the lower weir', where whatever goes into the race at Cael's Bend comes out",
+   "x_report": "place.new frikes_lower_weir under loc.meerley",
+   "booked": "created loc.meerley.frikes_lower_weir (site, parent loc.meerley)",
+   "outcome_class": null,
+   "error_classes": [
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Possible wrong parent: T37 Cael's Bend is passed well before Meerley ('Above the bend they left him ... in the late afternoon Meerley came up'), T38 'the race runs past Cael's Bend and anything drowned in it comes out at the lower weir', follow-up T42 'there's a bend and a fall between here and the weir'. T41 sets the goal 'come back at first light for Frike's weir walk' to this id, so a walk downriver may later be treated as a hop inside Meerley. Not visited within the segment.",
+   "evidence": "place.created loc.meerley.frikes_lower_weir parent loc.meerley (T40)"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 8,
+    "place": "realm.valedorn_crown.the_millrace_ford_below_alderwatch",
+    "same_id": true,
+    "note": "first visit to the place the Guild board created in T4; same id used"
+   },
+   {
+    "turn": 14,
+    "place": "loc.alderwatch.guild_hall (via loc.alderwatch)",
+    "same_id": true,
+    "note": "return to the Guild hall booked on the content id"
+   },
+   {
+    "turn": 17,
+    "place": "loc.alderwatch.mousegate",
+    "same_id": true,
+    "note": "first visit to the district reported by the clerk in T16; same id"
+   },
+   {
+    "turn": 22,
+    "place": "loc.the_bank_below_the_city",
+    "same_id": true,
+    "note": "first visit to the place reported by the porter in T21; same id"
+   },
+   {
+    "turn": 32,
+    "place": "red-kerchief / water-stairs end of loc.the_bank_below_the_city",
+    "same_id": false,
+    "note": "return booked as new realm-level site loc.the_water_stairs_landing although the prose puts the wife's red kerchief at its waterline, 'marking the stairs end of the searched bank'"
+   },
+   {
+    "turn": 37,
+    "place": "loc.the_mill_race_at_caels_bend, loc.meerley, loc.meerley.the_boatmens_house_at_the_slip",
+    "same_id": true,
+    "note": "first visits to places reported in T23/T34; all reused their ids"
+   }
+  ],
+  "duplicates": [
+   {
+    "turn": 32,
+    "new_id": "loc.the_water_stairs_landing",
+    "existing_id": "loc.the_bank_below_the_city",
+    "note": "same red-kerchief spot by the water stairs (T22: kerchief 'down by the stairs end of the bank', water stairs next to it; T32: kerchief 'at the waterline below' the stairs). New id has parent realm.valedorn_crown. Consequence: npc.watcher_woman / npc.watcher_man left on the old id, absent from the story and HERE NOW. Places 34->35."
+   }
+  ],
+  "wrong_parent": [
+   {
+    "turn": 4,
+    "id": "loc.alderwatch.verge.haunted_larch_rise",
+    "parent": "loc.alderwatch.verge",
+    "note": "questionable: a named rise filed inside the roadside-verge site (created by the Guild board); not visited"
+   },
+   {
+    "turn": 40,
+    "id": "loc.meerley.frikes_lower_weir",
+    "parent": "loc.meerley",
+    "note": "possible: the weir is described below the Cael's Bend race, downriver of Meerley; not visited in segment"
+   }
+  ],
+  "merges": [],
+  "place_book": "23 at start -> 40 after T40. Created in segment: board places T4 (fernbole hollow, barrow flats, millrace ford, haunted larch rise); loc.rough_pasture_above_the_river_bend T10; loc.alderwatch.mousegate T16; loc.alderwatch.mousegate.furriers_row T17; loc.the_bank_below_the_city T21; loc.meerley T23; loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds T24; loc.eel_camp_on_the_rise T27; loc.the_water_stairs_landing T32 (duplicate); loc.meerley.the_boatmens_house_at_the_slip + loc.the_mill_race_at_caels_bend T34; loc.landslip_on_the_towpath T35; loc.meerley.the_mooring_ring_stone_above_the_drying_green + loc.meerley.frikes_lower_weir T40. No place merges; the only merge is a person-level one in the story (wife at the kerchief and Maren, see people)."
+ },
+ "people": [
+  {
+   "turn": 29,
+   "person": "Maren (npc.maren / npc.woman_from_the_stairs)",
+   "issue": "one woman recorded twice: X creates npc.woman_from_the_stairs for the woman the boy fetched, though npc.maren was pre-registered in T27; T30 enters npc.maren too; both present at loc.eel_camp_on_the_rise",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 30,
+   "person": "the wife at the red kerchief (npc.watcher_woman) / Maren",
+   "issue": "narrator has Maren at the eel camp say 'The silver I promised you stands' and identify the comb as her household's, so the wife's role moves to the eel camp while the engine (and T23 story) has the wife at loc.the_bank_below_the_city",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 31,
+   "person": "npc.search_woman",
+   "issue": "met halfway down the bank, but booked at loc.eel_camp_on_the_rise because the engine kept Alaric there; after she walks with him to the stairs (T32) she stays booked at the eel camp (consequence of the T31 missing partial arrival)",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 32,
+   "person": "companion woman (npc.search_woman vs npc.woman_from_the_stairs)",
+   "issue": "X books npc.woman_from_the_stairs (Maren's duplicate) as arriving with him at the stairs instead of npc.search_woman (depends on T29 duplicate and T31)",
+   "primary": false,
+   "severity": "medium"
+  },
+  {
+   "turn": 32,
+   "person": "npc.watcher_woman and npc.watcher_man (wife and brother at the kerchief)",
+   "issue": "on returning to the kerchief they are neither in HERE NOW (booked on loc.the_bank_below_the_city, the return got a new id) nor in the story (replaced by 'the other sister' npc.sister_at_the_stairs); quest giver stranded on the old id (depends on T32 duplicate and T30)",
+   "primary": false,
+   "severity": "medium"
+  },
+  {
+   "turn": 33,
+   "person": "Villager D (npc.woman_from_the_stairs)",
+   "issue": "narrator fuses Maren's 'grey at the temples' with the woman who walked the bank with him and prints the engine label 'Villager D' (depends on T29/T32)",
+   "primary": false,
+   "severity": "minor"
+  }
+ ],
+ "loops": {
+  "turns": [
+   7,
+   12,
+   19
+  ],
+  "kinds": {
+   "clarify": 0,
+   "payment": 0,
+   "trade": 1,
+   "other": 2
+  },
+  "note": "T7: repeated contract acceptance after T5 was refused for non-membership and T6 registered (one extra turn). T12: attack not started ('Wolf A is at SHORT; Piercing Thrust reaches ENGAGED at most'); T11's stealth approach had stopped at five paces, so the kill came only in T13. T19: haggle turn whose 7 cp bid was not recorded (currency_missing), then T20 sold at the stale 4 cp. No CLARIFY or payment loops; T1, T2 and T15 are creation/#assign system replies. Movement extra turns (T31, T35) are counted under movement_attempts."
+ },
+ "summary": {
+  "movement_attempts": 17,
+  "outcome_class_counts": {
+   "1": 14,
+   "2": 3,
+   "3": 0,
+   "4": 0
+  },
+  "unrequested_moves": 0,
+  "primary_error_counts": {
+   "5": 2,
+   "6": 0,
+   "7": 3,
+   "8": 2,
+   "9": 0,
+   "10": 0,
+   "P": 0,
+   "N": 1,
+   "unclassified": 2
+  },
+  "primary_error_note": "Counted once per primary cause: 5 = T25, T31 (X did not report the narrated walking; the T31 NPC misbooking is part of the same cause); 7 = T32 duplicate of the kerchief bank (X mechanism: new id instead of loc.the_bank_below_the_city), T4 and T40 questionable wrong parents; 8 = T29 duplicate Maren record, T30 wife role moved to Maren; N = T14 turn-in not narrated; unclassified = T19 X refused Tolla's 7 cp bid (trade), T32 skiff story contradiction. Dependent: T17 N (on 14), T20 P (on 19), T32 companion mix-up 8 (on 29/31), T33 N (on 29/32).",
+  "severity_counts": {
+   "severe": 0,
+   "medium": 4,
+   "minor": 9
+  },
+  "extra_turns": {
+   "movement": 2,
+   "movement_turns": [
+    31,
+    35
+   ],
+   "loop_turns": 3
+  },
+  "verdict": "Movement in turns 1-40 is mostly clean. Of 17 attempts, 14 were fully consistent and 3 were partial (T25, T31, T35). No move was refused or left a silent contradiction, and Alaric's booked position always matched the story within one turn. The segment ends consistently at loc.meerley.the_boatmens_house_at_the_slip with the boatman and Frike, and T41-T43 continue cleanly to the mooring and an inn. The weak spot in movement is X not reporting walking that did not reach the named goal (T25, T31): the engine then told the narrator 'nothing ... happened', and the narrator kept the story position anyway. That was harmless at T25, but at T31 it left the newly met woman booked at the eel camp. The real damage is to identity and people around the missing-man lead. X recorded Maren twice (T29). The narrator gave Maren the wife's promise (T30). The return to the red-kerchief end of the bank was filed as a new site, loc.the_water_stairs_landing, instead of loc.the_bank_below_the_city (T32), which hid the wife and brother booked there; the wrong ref was moved with him, and the skiff found in T23 became 'never found'. The game is sensibly continuable, but the riverside family's records are tangled, and that is likely to come up when he goes back to report, as is the questionable parent of Frike's lower weir (filed inside Meerley).",
+  "most_instructive": [
+   {
+    "turn": 32,
+    "reason": "A return to a known spot (the wife's red kerchief at the stairs end of loc.the_bank_below_the_city) was booked as a new realm-level site. The position looked consistent, but the quest giver and her brother were stranded on the old id, Maren's duplicate record was moved along as the companion, and the narrator filled the gap with new sisters and a contradicted boat."
+   },
+   {
+    "turn": 31,
+    "reason": "A partial journey (left the camp, met a woman halfway) was not reported. The engine kept Alaric at the eel camp, booked the new NPC there, and told the narrator nothing happened. The narrator ignored that and the player 're-walked', so the position recovered next turn, but the NPC misbooking persisted and fed the T32 companion mix-up."
+   }
+  ]
+ }
+}

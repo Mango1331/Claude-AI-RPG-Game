@@ -1,0 +1,678 @@
+{
+ "run": "R3",
+ "segment": "41-80",
+ "turns_in_segment": 40,
+ "movement_attempts": [
+  {
+   "turn": 41,
+   "player_intent": "thank Frike, then go with the boatman to see the ring-stone mooring above the drying green",
+   "planner": "intent.set (Frike's weir at first light) + go loc.meerley.the_mooring_ring_stone_above_the_drying_green, guide npc.boatman_speaker",
+   "narrated": "boatman leads him out the back, up the bank to the drying green and the ring-stone",
+   "x_report": "leave npc.frike; arrive loc.meerley.the_mooring_ring_stone_above_the_drying_green with npc.boatman_speaker",
+   "booked": "moved loc.meerley.the_mooring_ring_stone_above_the_drying_green; boatman entered; places 40",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T42 continues at the ring-stone with the boatman present; T43 leaves from the same id.",
+   "evidence": "\"Drying green,\" the boatman said, and there it was under the last of the light; end.at loc.meerley.the_mooring_ring_stone_above_the_drying_green"
+  },
+  {
+   "turn": 43,
+   "player_intent": "walk back up the street to find bed and supper at an inn",
+   "planner": "go {new: 'an inn in Meerley with a bed and supper'}",
+   "narrated": "boatman leaves at the corner; the only house with a sign, a painted eel around a tankard; innkeeper names 2 silver",
+   "x_report": "leave npc.boatman_speaker; arrive {new: 'the inn with the painted eel and tankard', site, parent loc.meerley}; person.new npc.innkeeper_woman",
+   "booked": "created + moved loc.meerley.the_inn_with_the_painted_eel_and_tankard (site < loc.meerley); innkeeper entered; places 41",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T44-T45 stay at the same inn id; T46 leaves from it.",
+   "evidence": "created ['loc.meerley.the_inn_with_the_painted_eel_and_tankard (site, parent loc.meerley)']; genuinely new place"
+  },
+  {
+   "turn": 45,
+   "player_intent": "latch the door and sleep in the back room he paid for (T44) until morning",
+   "planner": "activity sleep until morning only; no go/local move into the back room",
+   "narrated": "\"He never made the back room. The latch he turned was the passage door\" - sleeps on a straw mattress by the hearth",
+   "x_report": "no moves; sleep 850 min done",
+   "booked": "stays loc.meerley.the_inn_with_the_painted_eel_and_tankard; Day 2 08:00",
+   "outcome_class": 3,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Player note: \"the 'back room' never happened despite the purchase; I slept by the hearth instead.\" T46 leaves the inn normally; no lasting effect.",
+   "evidence": "Plan [[{type: activity, kind: sleep, until: morning}]]; next block from T44: \"He did not get to the back room (he did not choose to go there)\". Follows the refused unrequested move of T44."
+  },
+  {
+   "turn": 46,
+   "player_intent": "pay a copper for bread and walk down to the lower weir to find Frike",
+   "planner": "offer.accept bread (1 cp) + go loc.meerley.frikes_lower_weir",
+   "narrated": "down the street past the last house to the weir; Bess, not Frike, at the backwater; Frike due from the mill race in an hour",
+   "x_report": "arrive loc.meerley.frikes_lower_weir (narrated true); person.new npc.bess",
+   "booked": "moved loc.meerley.frikes_lower_weir (first visit of the place created T40); Bess entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T47 continues at the weir with Bess; T48 leaves from there.",
+   "evidence": "evidence \"Past the last house the ground opened into rough grass shelving down to the water\"; end.at loc.meerley.frikes_lower_weir"
+  },
+  {
+   "turn": 48,
+   "player_intent": "thank Bess and sit on the dry stone to wait for Frike at the mill race",
+   "planner": "go loc.the_mill_race_at_caels_bend + wait 60 min (NOT DONE until arrival)",
+   "narrated": "takes the bank upstream to the mill race at Cael's Bend, sits on the slab; Frike comes after the hour",
+   "x_report": "arrive loc.the_mill_race_at_caels_bend; enter npc.frike",
+   "booked": "moved loc.the_mill_race_at_caels_bend (known id from T34, parent realm.valedorn_crown); Frike entered; clock 08:15 -> 09:30",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T49 at the mill race with Frike; T50 leaves with him. Narration of the hour's wait vs 'no activity time was booked' is cosmetic.",
+   "evidence": "Bess T47: \"Mill race. An hour, like I said. There's dry stone to sit on\"; next WHERE \"the mill race at Cael's Bend (Valedorn Crown)\""
+  },
+  {
+   "turn": 50,
+   "player_intent": "walk the weir with Frike now, being shown the ring-stone on the way up to the crest",
+   "planner": "go {new: 'the ring-stone above the race'}, guide npc.frike - waypoint as a new place instead of the known ring-stone id; the stated goal (weir crest) not targeted",
+   "narrated": "Frike leads upstream through the hazels to the ring-stone above the drying green and reads the rope groove",
+   "x_report": "arrive loc.meerley.the_mooring_ring_stone_above_the_drying_green with npc.frike (known id reused)",
+   "booked": "moved loc.meerley.the_mooring_ring_stone_above_the_drying_green; created []; places 41",
+   "outcome_class": 2,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "affects_turns": 1,
+   "follow_up": "T51: player follows Frike onto the crest, booked loc.meerley.frikes_lower_weir - the goal is reached one ordinary turn later.",
+   "evidence": "Plan go to {\"new\":\"the ring-stone above the race\"}; X evidence \"The ring-stone stood where the ground flattened above the drying green\"; no duplicate created"
+  },
+  {
+   "turn": 51,
+   "player_intent": "follow Frike up to walk the wet crest of the lower weir",
+   "planner": "go loc.meerley.frikes_lower_weir, guide npc.frike + search (NOT DONE until arrival)",
+   "narrated": "Frike steps onto the crest; bare footprints out and back; tar smear on the stop-board",
+   "x_report": "arrive loc.meerley.frikes_lower_weir with npc.frike",
+   "booked": "moved loc.meerley.frikes_lower_weir; Frike entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T52-T55 continue at the weir id.",
+   "evidence": "\"Frike stepped down off the bank onto the crest itself\"; end.at loc.meerley.frikes_lower_weir"
+  },
+  {
+   "turn": 53,
+   "player_intent": "help Frike pole the backwater below the weir",
+   "planner": "NOTHING TO BOOK (scene-local; 'movement within this scene' allowed)",
+   "narrated": "punt from under the bank along the backwater under the willows; rope found coiled under the split willow root",
+   "x_report": "no move",
+   "booked": "stays loc.meerley.frikes_lower_weir",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T54-T55 in the punt at the split willow, still booked at the weir; T56 walks up the bank path to the ring-stone (booked). The same backwater is later booked as loc.the_bank_below_the_city (T59) and as new loc.the_brown_backwater_under_the_willows (T68) - see identity.",
+   "evidence": "engine line \"Narrate conversation, movement within this scene\"; end.at loc.meerley.frikes_lower_weir"
+  },
+  {
+   "turn": 56,
+   "player_intent": "walk with Frike up to the drying green to see the ring-stone with the tar",
+   "planner": "go loc.meerley.the_mooring_ring_stone_above_the_drying_green, guide npc.frike",
+   "narrated": "up the bank path out of the willow shade to the drying green; ring-stone with a drawn tar smear",
+   "x_report": "arrive loc.meerley.the_mooring_ring_stone_above_the_drying_green with npc.frike; creature.new dog (not present)",
+   "booked": "moved loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T57 leaves from the ring-stone into the village.",
+   "evidence": "\"They went up the bank path, Frike leading\"; same id as T41/T50"
+  },
+  {
+   "turn": 57,
+   "player_intent": "head into the village to find the herring man's family",
+   "planner": "go loc.meerley (alone)",
+   "narrated": "Frike stays at the green; Bess directs him to the low house with the upturned punt; Maren opens and talks with him inside",
+   "x_report": "arrive loc.meerley; leave npc.frike; enter npc.bess; arrive {new: 'the low house with the upturned punt', interior, parent loc.meerley}; person.new npc.maren (rejected npc_continuity) - no enter for the known Maren (extract repaired)",
+   "booked": "moved loc.meerley -> loc.meerley.the_low_house_with_the_upturned_punt (created, interior); present []; places 42",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "T58: Maren talks at length while present [] and the next block has no HERE NOW for her; her engine location stays loc.eel_camp_on_the_rise until T60, when X reports enter npc.maren (entity.updated at loc.meerley.the_low_house_with_the_upturned_punt).",
+   "evidence": "rejected 'person.new:npc_continuity'; correction \"npc.maren is a known absent person, not a new introduction ... an actual new return uses enter\"; present_after T57/T58 []"
+  },
+  {
+   "turn": 59,
+   "player_intent": "tell Maren he'll fetch the rope; head back down the bank path to the split willow below the lower weir",
+   "planner": "go loc.the_bank_below_the_city (wrong target: the Alderwatch-side bank of T22, not the split willow below Meerley's weir)",
+   "narrated": "down the same bank path past Frike's hazel mark to the split willow; wades in and frees the rope",
+   "x_report": "arrive loc.the_bank_below_the_city (evidence \"the root walked out over the water as Frike had said\") - wrong id copied from the go",
+   "booked": "moved loc.the_bank_below_the_city (< realm.valedorn_crown, home of npc.watcher_woman/npc.watcher_man); 60 min travel booked",
+   "outcome_class": 4,
+   "error_classes": [
+    "P",
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T60 next block: \"WHERE - the bank below the city (Valedorn Crown)\"; the narrator ignores it and walks him up past the drying green to Maren's; X books the known loc.meerley.the_low_house_with_the_upturned_punt, so the contradiction heals silently after one turn end (clock 11:15 -> 12:15 -> 13:25).",
+   "evidence": "engine extra \"KNOWN AT the bank below the city ...: villager, woman sitting on an upturned punt (npc.watcher_woman) · villager, man standing beside the punt (npc.watcher_man)\"; narrator: \"Nobody stood at it.\"; nothing told the player"
+  },
+  {
+   "turn": 60,
+   "player_intent": "carry the rope coil back up the bank path to Maren's house",
+   "planner": "take {new: mooring rope coil} + go {new: \"Maren's house\"} + give {new: Maren} (CANNOT GIVE)",
+   "narrated": "up the bank path past the drying green, lane by the smithy; Maren opens and reads the cut",
+   "x_report": "arrive loc.meerley.the_low_house_with_the_upturned_punt (known id); enter npc.maren",
+   "booked": "moved loc.meerley.the_low_house_with_the_upturned_punt; Maren entered; obj.t120.tarred_mooring_rope_coil created (pc) and moved to npc.maren",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Repairs T59's booking and T57's missing Maren. T61-T62 continue at the low house with Maren and Doret.",
+   "evidence": "{new: \"Maren's house\"} resolved to the known id, no duplicate; player note \"the rope is now with her per narration\""
+  },
+  {
+   "turn": 63,
+   "player_intent": "slip down the back lane past Frike's to watch which way the frieze fellow goes",
+   "planner": "NOTHING TO BOOK - explicit go dropped",
+   "narrated": "leaves the house by the lane behind the punt sheds; watches the frieze fellow at the boatmen's door and leaving",
+   "x_report": "arrive {new: 'the back lane behind the punt sheds', site, parent loc.meerley}; leave Maren/Doret; enter Frike; person.new frieze fellow",
+   "booked": "nothing booked: rejected arrive:no_go + 6 scene_context deltas; stays loc.meerley.the_low_house_with_the_upturned_punt",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    "N",
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 2,
+   "affects_turns": 2,
+   "follow_up": "T64 block: \"He did not get to the back lane behind the punt sheds (he did not choose to go there)\"; narrator bridges with Maren: \"You never left this kitchen\"; T65 player apologises for passing on what he \"didn't see\"; T66 moves on. The refusal is mechanically clean but the cause is the planner's miss.",
+   "evidence": "Plan [[]]; correction \"he has not reached the back lane behind the punt sheds, and what the last reply had happen to him there did not happen\"; end.missed cls not_chosen"
+  },
+  {
+   "turn": 64,
+   "player_intent": "slip back to Maren's and report the frieze man left by the drovers' road",
+   "planner": "NOTHING TO BOOK (engine already has him at the low house)",
+   "narrated": "\"You never left this kitchen,\" Maren said - in-story retcon of T63",
+   "x_report": "no moves",
+   "booked": "stays loc.meerley.the_low_house_with_the_upturned_punt",
+   "outcome_class": 3,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": 63,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T65 spent on the apology; consistent with the engine from here on.",
+   "evidence": "Maren: \"I put you at this table not a quarter hour gone, and here you stood.\""
+  },
+  {
+   "turn": 66,
+   "player_intent": "take the boatman up on his offer to walk him to the drying green and the ring-stone",
+   "planner": "go loc.meerley.the_mooring_ring_stone_above_the_drying_green, guide {new: 'the boatman'} (known npc.boatman_speaker not resolved; guide condition dropped from the engine line)",
+   "narrated": "Maren points him to Frike; Frike leads from the boatmen's house to the ring-stone (4th visit)",
+   "x_report": "leave Maren, Doret; enter npc.frike; arrive loc.meerley.the_mooring_ring_stone_above_the_drying_green with npc.frike",
+   "booked": "moved loc.meerley.the_mooring_ring_stone_above_the_drying_green; Frike present",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T67: Frike: \"We poled it this morning. You were in the stern ... don't ask me the thing we've done.\" Prompted by Doret's stale offer at T65 (thread.t39.2 never closed).",
+   "evidence": "Doret T65: \"The boatman's still to take you up to the ring-stone, if that offer stands\"; same id as T41/T50/T56"
+  },
+  {
+   "turn": 68,
+   "player_intent": "be poled by Frike back to the brown backwater under the willows to look again",
+   "planner": "go {new: 'the brown backwater under the willows'}, guide npc.frike",
+   "narrated": "punt from the slip past the weir into the backwater under the split willow",
+   "x_report": "arrive {new: 'the brown backwater under the willows', wilderness, parent realm.valedorn_crown} with npc.frike",
+   "booked": "created + moved loc.the_brown_backwater_under_the_willows; Frike present; places 43; 60 min booked (13:54 -> 14:54)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T69-T70 at the same id; rope with a sinker stone hauled up; T71 back to the ring-stone. Rope continuity issue recorded under other_errors (T68).",
+   "evidence": "player note T69: \"HUD confirms we're back at the backwater\"; revisit of the spot of T53-55/T59 under a third id (see identity)"
+  },
+  {
+   "turn": 71,
+   "player_intent": "take the stone and be poled back to the moorings",
+   "planner": "go loc.meerley.the_mooring_ring_stone_above_the_drying_green (relation reach), guide npc.frike",
+   "narrated": "poled back; the drying green and ring-stone come up; Frike sets the sinker stone on the flat stone above the ring",
+   "x_report": "arrive loc.meerley.the_mooring_ring_stone_above_the_drying_green with npc.frike",
+   "booked": "moved loc.meerley.the_mooring_ring_stone_above_the_drying_green; obj.t142.sinker_stone created at the ring-stone",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Player note: \"HUD confirms we're back at the mooring ring-stone, same name as before\"; T72 leaves from there.",
+   "evidence": "end.at loc.meerley.the_mooring_ring_stone_above_the_drying_green"
+  },
+  {
+   "turn": 72,
+   "player_intent": "pick up the sinker stone and walk down to the low house to find Maren",
+   "planner": "take obj.t142.sinker_stone + go loc.meerley.the_low_house_with_the_upturned_punt",
+   "narrated": "carries the stone down; Maren under the upturned punt reads the seizing",
+   "x_report": "arrive loc.meerley.the_low_house_with_the_upturned_punt; enter npc.maren",
+   "booked": "moved loc.meerley.the_low_house_with_the_upturned_punt; Maren entered; obj.t142.sinker_stone -> pc",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T73-T74 at the low house with Maren.",
+   "evidence": "same id as T57/T60"
+  },
+  {
+   "turn": 75,
+   "player_intent": "walk back up to the green to look at the frieze man",
+   "planner": "go {scene: 'the frieze man up at the green'} -> LOCAL APPROACH within Meerley",
+   "narrated": "up the path to the green; the frieze man against the end wall of the boatmen's house",
+   "x_report": "arrive {new: 'the drying green', site, parent loc.meerley}; person.new npc.frieze_man",
+   "booked": "created + moved loc.meerley.the_drying_green; frieze man entered; places 44",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T76-T78 continue on the drying green with the frieze man present.",
+   "evidence": "new site adjacent to (not a duplicate of) loc.meerley.the_mooring_ring_stone_above_the_drying_green"
+  },
+  {
+   "turn": 76,
+   "player_intent": "walk over to the frieze man and greet him",
+   "planner": "go {scene: 'the road-worn man'} -> LOCAL APPROACH",
+   "narrated": "last few paces across the green; conversation",
+   "x_report": "no move (expected standpoint; 'expected:standpoint_evidence' rejected)",
+   "booked": "stays loc.meerley.the_drying_green",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T77-T78 conversation on the green, frieze man present.",
+   "evidence": "end.at loc.meerley.the_drying_green"
+  },
+  {
+   "turn": 79,
+   "player_intent": "go back to Maren's (low house) to fetch the rope, return within a quarter hour",
+   "planner": "go to:null, mark thread.t52.1 (stale thread 'A coiled tarred-hemp rope, worked tight under a willow root ...') - Maren's house not targeted",
+   "narrated": "to the backwater below the weir; \"The rope was where it had been, coiled hard and tight in the fork of the root\"; back to the green",
+   "x_report": "arrive loc.the_brown_backwater_under_the_willows; arrive loc.meerley.the_drying_green; object.new rope for pc (rejected pc_inventory); no enter for the frieze man on return",
+   "booked": "moved loc.the_brown_backwater_under_the_willows -> loc.meerley.the_drying_green; present []; frieze man kept at loc.meerley.the_drying_green (entity.updated) but out of the scene",
+   "outcome_class": 1,
+   "error_classes": [
+    "P",
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "Whereabouts agree (story, booking, next WHERE = drying green). T80: the frieze man reads the knots while present [] and no HERE NOW; T81 player: \"HUD still lists the frieze man as not 'Present' though he clearly is\"; T82 X person.new npc.frieze_man re-enters him. Rope: see other_errors T79.",
+   "evidence": "engine line \"GOES - to A coiled tarred-hemp rope, worked tight under a willow root in the flooded backwater below the weir\"; player text \"I head back to Maren's to get the rope\""
+  },
+  {
+   "turn": 80,
+   "player_intent": "bring the rope back to the frieze man on the wall",
+   "planner": "go {scene: 'the frieze man on the wall at the house's end'} -> LOCAL APPROACH",
+   "narrated": "the frieze man takes his wrist and reads the knots",
+   "x_report": "no moves (standpoint null)",
+   "booked": "stays loc.meerley.the_drying_green; present []",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": false,
+   "depends_on": 79,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T81 still present [] (player flags it); T82 re-entered.",
+   "evidence": "present_after T80 []; next block has no HERE NOW"
+  }
+ ],
+ "unrequested_moves": [
+  {
+   "turn": 44,
+   "player_intent": "pay two silver for supper, ale and the back room (no move asked)",
+   "planner": "offer.accept bed and supper 20 cp",
+   "narrated": "after supper the innkeeper nods him down the passage to the back room; he lies down there",
+   "x_report": "arrive {new: 'the back room', interior, parent the inn} (narrated true)",
+   "booked": "nothing booked: rejected arrive:no_go (+ time:time_authority); stays at the inn",
+   "outcome_class": 3,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T45 block: \"He did not get to the back room (he did not choose to go there)\"; narrator: \"He never made the back room\" - sleeps by the hearth; player flags the lost paid room.",
+   "evidence": "correction \"He is still at the inn with the painted eel and tankard; he has not reached the back room\"; end.missed cls not_chosen"
+  }
+ ],
+ "other_errors": [
+  {
+   "turn": 61,
+   "player_intent": "(non-movement) take Maren's promised silver for the rope",
+   "planner": "NOTHING TO BOOK (T61); T62 'I take the silver' also NOTHING TO BOOK",
+   "narrated": "Maren \"came back with a silver ... pressed it into his hand\"",
+   "x_report": "coin.gift 10 cp from npc.maren - rejected coin_evidence",
+   "booked": "purse unchanged",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T62 block carries the correction, yet the narrator writes \"She glanced at the silver in his hand\" (dependent N); player note T61: \"Silver coin received and held.\" The purse stays 10 cp short of the story.",
+   "evidence": "correction \"Alaric's purse did not change: the 10 cp from npc.maren in the last reply were not booked (the reply does not show this amount handed over now)\""
+  },
+  {
+   "turn": 68,
+   "player_intent": "(non-movement) the rope's whereabouts",
+   "planner": "-",
+   "narrated": "Frike: \"Your rope's sitting lower than it was ... Still fast\" - the rope shown back under the willow root",
+   "x_report": "-",
+   "booked": "rope booked with Maren since T60 (obj.t120.tarred_mooring_rope_coil -> npc.maren); thread.t52.1 'A coiled tarred-hemp rope, worked tight under a willow root ... hidden where rising water would keep it fast' still open in the narrator context",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "T69-T70 haul 'the' rope with a sinker stone from the same root; T79 the planner uses thread.t52.1 as a go target and the rope is fished out a third time.",
+   "evidence": "Alaric freed the rope at T59 and Maren kept it indoors at T60 (\"This doesn't go back to the bank. This stays indoors.\"); T64 \"the rope coil still on the bench\""
+  },
+  {
+   "turn": 79,
+   "player_intent": "(non-movement) the rope and stone retrieved again",
+   "planner": "go mark thread.t52.1",
+   "narrated": "\"The rope was where it had been, coiled hard and tight in the fork of the root ... until the sinker stone hung at his fist\"",
+   "x_report": "object.new 'tarred-hemp rope' holder pc - rejected pc_inventory",
+   "booked": "engine: rope with npc.maren, sinker stone with pc; story: rope + stone in Alaric's hands",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": false,
+   "depends_on": 68,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T80 he holds the rope out to the frieze man - story/engine item state disagree at the segment end.",
+   "evidence": "T74: \"set it by the bench with the rope end coiled on top of it\" (rope and stone left at Maren's)"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 46,
+    "place": "loc.meerley.frikes_lower_weir",
+    "same_id": true,
+    "note": "first visit of the place created from mention at T40"
+   },
+   {
+    "turn": 48,
+    "place": "loc.the_mill_race_at_caels_bend",
+    "same_id": true,
+    "note": "known id from T34 (parent realm.valedorn_crown)"
+   },
+   {
+    "turn": 50,
+    "place": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+    "same_id": true,
+    "note": "planner target {new: 'the ring-stone above the race'}; X reused the known id, nothing created"
+   },
+   {
+    "turn": 51,
+    "place": "loc.meerley.frikes_lower_weir",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 56,
+    "place": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 59,
+    "place": "split willow / backwater below the lower weir",
+    "same_id": false,
+    "note": "visited T53-55 inside loc.meerley.frikes_lower_weir; T59 booked onto the existing far loc.the_bank_below_the_city (wrong existing id, class 5, no record merged)"
+   },
+   {
+    "turn": 60,
+    "place": "loc.meerley.the_low_house_with_the_upturned_punt",
+    "same_id": true,
+    "note": "planner {new: \"Maren's house\"}; X reused the known id"
+   },
+   {
+    "turn": 66,
+    "place": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+    "same_id": true,
+    "note": "4th visit"
+   },
+   {
+    "turn": 68,
+    "place": "split willow / backwater below the lower weir",
+    "same_id": false,
+    "note": "'pole me back to' - new id loc.the_brown_backwater_under_the_willows (wilderness < realm.valedorn_crown); third id for the same spot after loc.meerley.frikes_lower_weir (T53-55) and loc.the_bank_below_the_city (T59); not counted as a duplicate because the spot never had its own id before"
+   },
+   {
+    "turn": 71,
+    "place": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 72,
+    "place": "loc.meerley.the_low_house_with_the_upturned_punt",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 79,
+    "place": "loc.the_brown_backwater_under_the_willows",
+    "same_id": true,
+    "note": "same id as T68; then back to loc.meerley.the_drying_green"
+   }
+  ],
+  "duplicates": [],
+  "wrong_parent": [],
+  "merges": []
+ },
+ "people": [
+  {
+   "turn": 45,
+   "person": "Frike / weir-walker",
+   "issue": "innkeeper calls the weir-walker 'she' though Frike is a man; bridged at T46 by introducing Bess (\"I walk this weir for the miller's eels\"); narration only, no engine impact",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 57,
+   "person": "Maren [npc.maren]",
+   "issue": "hosts him at the low house in the story T57-T59, but X sent person.new (rejected npc_continuity) instead of enter: engine keeps her not present and located at loc.eel_camp_on_the_rise until T60 enter",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 79,
+   "person": "frieze man [npc.frieze_man]",
+   "issue": "waits on the green and reads the knots (T80-T81) but drops out of the scene's present list after Alaric's round trip (location kept at loc.meerley.the_drying_green); player flags it at T81; re-entered T82",
+   "primary": true,
+   "severity": "minor"
+  }
+ ],
+ "loops": {
+  "turns": [
+   64,
+   65,
+   66
+  ],
+  "kinds": {
+   "clarify": 0,
+   "payment": 0,
+   "trade": 0,
+   "other": 3
+  },
+  "note": "T64-T65: retcon and apology after the refused T63 back-lane move. T66: 4th ring-stone visit prompted by the stale boatman offer (thread.t39.2 never closed); T67 partly redundant (Frike: \"don't ask me the thing we've done\"). No CLARIFY/system replies. Payment noise without lost turns: T61 silver not booked (no retry); T67 offer:offer rejected with a PRICE CONTRACT correction for Frike's free punt trip."
+ },
+ "summary": {
+  "outcome_counts": {
+   "movement_attempts": {
+    "1": 17,
+    "2": 1,
+    "3": 3,
+    "4": 1,
+    "total": 22
+   },
+   "unrequested_moves": {
+    "3": 1,
+    "total": 1
+   }
+  },
+  "primary_errors_by_class": {
+   "5": 0,
+   "6": 0,
+   "7": 0,
+   "8": 4,
+   "9": 0,
+   "10": 0,
+   "P": 5,
+   "N": 1
+  },
+  "primary_error_turns": {
+   "P": [
+    45,
+    50,
+    59,
+    63,
+    79
+   ],
+   "N": [
+    44
+   ],
+   "8": [
+    57,
+    61,
+    68,
+    79
+   ]
+  },
+  "dependent_errors_by_class": {
+   "5": 1,
+   "6": 1,
+   "8": 2,
+   "N": 2
+  },
+  "dependent_error_turns": {
+   "5": [
+    59
+   ],
+   "6": [
+    63
+   ],
+   "8": [
+    79,
+    80
+   ],
+   "N": [
+    62,
+    63
+   ]
+  },
+  "counting_note": "Records T59 and T63 are primary because of their planner error; the class 5 in T59 and the N and 6 in T63 follow from that P in the same turn and are counted as dependent. In T79 both P (wrong target) and 8 (frieze man dropped from the scene) are new primaries; the rope part of T79 is a separate dependent record (depends_on 68). T62 N is the narrator ignoring the T61 coin correction.",
+  "severity_counts_primary_records": {
+   "severe": 0,
+   "medium": 6,
+   "minor": 3
+  },
+  "extra_turns": 3,
+  "verdict": "Whereabouts continuity in turns 41-80 is largely sound: 17 of 22 movement attempts booked exactly the narrated place, every return to the ring-stone, weir, low house and backwater reused its id, and the place book grew 40 -> 44 with four genuinely new places (inn, low house, backwater, drying green) and no duplicate or wrong-parent filing. The one silent place contradiction is T59, where the planner sent 'down the bank path toward the split willow' to the far loc.the_bank_below_the_city and X copied that id; the narrator stayed in Meerley and T60 healed it, at the cost of one wrong turn end and ~2 h of booked travel. Two refused moves (T44 unrequested back room, T63 back lane after the planner dropped an explicit go) were bridged by retcons that cost the player his paid room and two turns of apologising for a 'lie'. The real drift is in items and presence: thread.t52.1 kept the rope 'worked tight under a willow root' after it was booked to Maren (obj.t120.tarred_mooring_rope_coil), so the narrator found it there again (T68) and the planner turned 'head back to Maren's to get the rope' into a trip to that root (T79); Maren (T57-59), the frieze man (T79-81) and Maren's silver (T61) were missing from the engine for a while or for good. At T80 Alaric stands on loc.meerley.the_drying_green in both story and engine with the frieze man (scene presence restored at T82), so the game is sensibly continuable, but the rope and purse no longer match the story.",
+  "instructive_turns": [
+   {
+    "turn": 59,
+    "reason": "The only silent place contradiction: the planner picked a far existing place for a 200-pace walk, X echoed the planner's id instead of the narrated place, and the engine even handed the narrator the Alderwatch watchers as 'known at' the spot; only the narrator's own continuity (and X reusing the right id at T60) repaired it."
+   },
+   {
+    "turn": 79,
+    "reason": "A stale open thread became a movement target: 'head back to Maren's' was mapped to thread.t52.1, so the narrator fished an already-recovered rope out of the river again; whereabouts stayed consistent but the item state split (rope with Maren in the engine, in Alaric's hands in the story) and the frieze man fell out of the scene on return."
+   }
+  ]
+ }
+}

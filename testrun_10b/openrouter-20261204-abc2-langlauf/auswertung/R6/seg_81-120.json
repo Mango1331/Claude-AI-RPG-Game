@@ -1,0 +1,660 @@
+{
+  "run": "R6",
+  "segment": "81-120",
+  "turns_in_segment": 40,
+  "movement_attempts": [
+    {
+      "turn": 82,
+      "player_intent": "after the #pay of t81, walk on past the bend along the narrow path through the reed cut to the weir",
+      "planner": "pay toll (amount unknown, already paid by #pay t81) + go {new:'the weir'}; the P catalog listed loc.alderwatch.verge and loc.far_bank_of_the_weir but not loc.alderwatch.verge.riverside_weir",
+      "narrated": "through the reed cut; 'He came out the other side with the noise of the weir already in his ears'; weir spine with crossing stones, surveyor kneeling on it",
+      "x_report": "after extract_repair: arrive {new:'the reed cut past the tannery fence', wilderness, parent realm.valedorn_crown} + arrive {new:'the weir', site, parent realm.valedorn_crown}; person.new npc.weir_surveyor",
+      "booked": "moved loc.the_reed_cut_past_the_tannery_fence, loc.the_weir; both created; places 39 -> 41; next WHERE 'the weir (Valedorn Crown)'",
+      "outcome_class": 1,
+      "error_classes": [
+        7,
+        5
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 0,
+      "affects_turns": 12,
+      "follow_up": "t83-t86 and t91-t98 are all played at loc.the_weir; t84 the known Ostley (npc.ostley, met at Riverside Weir t24) is entered at loc.the_weir; t91 revisit reuses loc.the_weir; loc.alderwatch.verge.riverside_weir is never used again in the segment while next blocks still list 'Alaric completed contract Walk the Riverside Weir'. Story, booking and WHERE agree throughout; only the place book carries two weirs.",
+      "evidence": "Same weir as Riverside Weir: t61 'a low spine of stone and timber laid across the river'; t25 Ostley 'one of them middle stones was cocked like a loose tooth. Somebody's been at it'; t84 surveyor 'Cocked like a bad tooth since the spring floods ... Solid this morning'; t95 player 'I walked out from town this morning for a look at the weir'. P and X PLACES catalog at t82 lack loc.alderwatch.verge.riverside_weir. X repair prompt: 'GO 2 reports its objective reached without its corresponding arrive delta'. Side note: X flagged the narrated toll hand-over as overreach ('it did not happen') although '#pay dec.pay.t70.1' had booked it at t81 (wallet 129 -> 128); no later effect."
+    },
+    {
+      "turn": 84,
+      "player_intent": "pick his way out along the crossing stones to the old surveyor and crouch near him",
+      "planner": "go {scene:'the surveyor on the weir spine'} relation approach -> LOCAL APPROACH",
+      "narrated": "'He crouched at the slab, boots on a wet granite shoulder'",
+      "x_report": "expected standpoint 'He crouched at the slab, boots on a wet granite shoulder'; enter npc.ostley (from the surveyor's self-introduction)",
+      "booked": "stays loc.the_weir, focus set to the crouch standpoint",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "Movement fine; the people split it caused (surveyor + Ostley) is recorded under other_errors/people.",
+      "evidence": "turn end focus 'He crouched at the slab, boots on a wet granite shoulder'"
+    },
+    {
+      "turn": 87,
+      "player_intent": "go to the ferry-man Ostley named and cross/ask him",
+      "planner": "go loc.the_ferry_crossing (place reported at t86)",
+      "narrated": "'South bank path, then follow the water down. Twenty minutes'; willows end; 'a stage of planks driven into the bank'; grey-bearded ferryman",
+      "x_report": "arrive loc.the_ferry_crossing (narrated:false); person.new npc.ferryman",
+      "booked": "moved loc.the_ferry_crossing; ferryman entered",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t88 talk at the crossing, t89 leaves by ferry; consistent.",
+      "evidence": "where after 'loc.the_ferry_crossing = the ferry crossing < Valedorn Crown'; present ferryman [npc.ferryman]"
+    },
+    {
+      "turn": 89,
+      "player_intent": "pay the ferry copper and cross to the far side",
+      "planner": "offer.accept offer.t174.10 (1 cp) + go loc.far_bank_of_the_weir",
+      "narrated": "ferry crosses, 'the ferry ran its nose up on gravel'; path through willow scrub to a toll-taker 'by the tannery fence'",
+      "x_report": "arrive loc.far_bank_of_the_weir with npc.ferryman; leave npc.ferryman; enter npc.toll_taker_standing",
+      "booked": "moved loc.far_bank_of_the_weir (revisit, same id as t68); toll_taker_standing present",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t90 conversation with the toll-taker there, t91 continues to the weir. Prose geography of the river sides is fuzzy (tannery fence on the far bank as at t68, and on the near bank at t79/t82), but booking and WHERE agree.",
+      "evidence": "next WHERE 'far bank of the weir (Valedorn Crown)', HERE NOW 'Toll-Taker [npc.toll_taker_standing]'"
+    },
+    {
+      "turn": 91,
+      "player_intent": "pay the far-bank toll and take the path to the weir",
+      "planner": "offer.accept offer.t178.11 + go loc.the_weir",
+      "narrated": "'Then the trees thinned and the weir opened out whole'; surveyor on the spine, 'Ostley was on the bank — the warden, in his oiled coat'",
+      "x_report": "arrive loc.the_weir; enter npc.ostley, npc.weir_surveyor, npc.punt_boy",
+      "booked": "moved loc.the_weir (same id as t82); all three present",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t92-t98 continue at loc.the_weir; consistent revisit of the t82 id (the duplicate itself persists, see t82). Narrator here splits Ostley and the surveyor into two men, bridging the t84 people issue.",
+      "evidence": "player note 'HUD confirms the weir as location with Ostley, surveyor (unaware) and a villager present'"
+    },
+    {
+      "turn": 92,
+      "player_intent": "walk out onto the spine to the kneeling surveyor",
+      "planner": "go {scene:'the kneeling surveyor on the weir spine'} relation reach",
+      "narrated": "'Alaric came out onto the weir in the open of it'; surveyor makes room on the stone",
+      "x_report": "expected arrived:true, no delta needed",
+      "booked": "stays loc.the_weir; focus 'the kneeling surveyor on the weir spine'",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t93-t95 talk on the spine/tail stone; consistent.",
+      "evidence": "turn end focus 'the kneeling surveyor on the weir spine'"
+    },
+    {
+      "turn": 96,
+      "player_intent": "hide and watch the mark till dark, taking the mill road bank himself",
+      "planner": "stealth + activity wait until evening (watch); no local move to the mill road bank",
+      "narrated": "'Alaric went up the mill road bank alone'; hollow under the third gorse bush; watch until dusk",
+      "x_report": "no movement delta; wait 156 min done",
+      "booked": "time -> Day 2 18:00; stays loc.the_weir with standpoint still 'the kneeling surveyor on the weir spine'",
+      "outcome_class": 1,
+      "error_classes": [
+        "P"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 2,
+      "follow_up": "Next WHERE blocks for t97 and t98 still say 'Standpoint at this site: the kneeling surveyor on the weir spine' while the story has him in the gorse and then at the fence gap; the narrator ignores the stale standpoint without harm.",
+      "evidence": "plan [{stealth},{activity wait until evening}] — no go/approach for 'I'll take the mill road bank myself'"
+    },
+    {
+      "turn": 97,
+      "player_intent": "climb down through the gorse to Ostley at the fence gap",
+      "planner": "nothing to book (plan [[]])",
+      "narrated": "'The gorse gave him its scratches on the way down, and Ostley stood into the fence gap's shadow'",
+      "x_report": "no movement delta",
+      "booked": "stays loc.the_weir, focus unchanged 'the kneeling surveyor on the weir spine'",
+      "outcome_class": 1,
+      "error_classes": [
+        "P"
+      ],
+      "primary": false,
+      "depends_on": 96,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "t98 WHERE still carries the spine standpoint; harmless.",
+      "evidence": "Engine lines 'NOTHING TO BOOK'"
+    },
+    {
+      "turn": 98,
+      "player_intent": "agree to meet the ferry at first light, and head back to town tonight because of the cold",
+      "planner": "planner LLM output intent.set (ferry crossing) + go loc.alderwatch, but the go was dropped by the plan filter (dropped rule 'question', because the message continues '...shall I fetch you at dawn on the way?'); engine line only 'GOAL NOTED'",
+      "narrated": "'The walk back held nothing worse than the cold ... past the tannery the town showed its few late lamps'",
+      "x_report": "arrive loc.alderwatch (evidence 'past the tannery the town showed its few late lamps')",
+      "booked": "arrive rejected (arrive:no_go, missed cls 'not_chosen'); stays loc.the_weir; correction 'He is still at the weir; he has not reached Alderwatch'",
+      "outcome_class": 3,
+      "error_classes": [
+        "P",
+        "N"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 1,
+      "affects_turns": 1,
+      "follow_up": "Player note before t99: 'Engine result corrected me: ... I'm still at the weir, Day 2 18:05. Walking back now as an explicit separate move.' t99 narrator opens at the weir (goodnight to Ostley and the surveyor) and books the walk to Alderwatch.",
+      "evidence": "chat record: ir act go 'dropped':'question'; plan.dropped [{type:'go', rule:'question', quote:\"the cold's driving me back to town tonight\"}]; next WHERE 'He did not get to Alderwatch (he did not choose to go there)'. N: the narrator walked him to town although the engine block had no GOES."
+    },
+    {
+      "turn": 99,
+      "player_intent": "say goodnight and walk back into town along the mill road to find lodging",
+      "planner": "go loc.alderwatch",
+      "narrated": "mill road under the half-moon to the town wall; 'The gate was shut'; the warden at the wicket names the Inkwell and the Gilded Ewe",
+      "x_report": "arrive loc.alderwatch (narrated:false); warden person.new at new 'west gate of Alderwatch' (present:false)",
+      "booked": "moved loc.alderwatch (settlement level); created loc.alderwatch.west_gate_of_alderwatch; places 43",
+      "outcome_class": 2,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t100 narrator: 'The wicket creaked open and shut behind him' and he walks to the Inkwell; consistent. He stood at the shut gate while booked at town level; the new west-gate site was not used for him.",
+      "evidence": "next WHERE 'Alderwatch.', 'TRAVEL THIS TURN — GOES — to the Inkwell.'"
+    },
+    {
+      "turn": 100,
+      "player_intent": "through the wicket, walk to the Inkwell and pay two coppers for a bed",
+      "planner": "go {new:'the Inkwell'} + buy bed max 2 cp (at destination) + sleep (NOT DONE until arrival)",
+      "narrated": "'the Inkwell's sign hung glowing over its own door'; tap-room; barwoman takes two coppers and hands a key",
+      "x_report": "arrive {new:'The Inkwell', site, parent loc.alderwatch}; person.new npc.inkwell_barwoman",
+      "booked": "moved/created loc.alderwatch.the_inkwell; bed bought 2 cp after the reply; places 44",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t101 goes up to the room; consistent. (The key object was rejected: object.new:pc_inventory.)",
+      "evidence": "correction 'BOUGHT AFTER THE LAST REPLY — Alaric paid the innkeeper 2 cp for a bed for the night'"
+    },
+    {
+      "turn": 101,
+      "player_intent": "take the key, go up to the room, sleep until morning",
+      "planner": "go {new:'my room'} + sleep until morning (NOT DONE: 'the earlier journey has not arrived yet')",
+      "narrated": "'the second door on the right took the brass key'; cot; then a whole night to 'First light came in thin and cold'",
+      "x_report": "arrive {new:'upstairs room at the Inkwell', interior, parent loc.alderwatch.the_inkwell}; time/recover deltas rejected",
+      "booked": "moved/created loc.alderwatch.the_inkwell.upstairs_room_at_the_inkwell; no time passed (Day 2 19:37)",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "The move is consistent; the narrated sleep is an N error recorded under other_errors (t101).",
+      "evidence": "where after 'upstairs room at the Inkwell < The Inkwell < Alderwatch'"
+    },
+    {
+      "turn": 103,
+      "player_intent": "go downstairs to the tap-room, order something warm, ask about the ferryman",
+      "planner": "go {scene:'the tap-room downstairs'} -> LOCAL APPROACH + buy warm drink (no price)",
+      "narrated": "'The stairs set him down at the edge of the light, and the tap-room took him in'; the barwoman from last night serves him",
+      "x_report": "arrive {new:'tap-room of the Inkwell', interior, parent loc.alderwatch.the_inkwell}; person.new npc.inkwell_barwoman (rejected npc_continuity)",
+      "booked": "moved/created loc.alderwatch.the_inkwell.tap_room_of_the_inkwell; places 46; present after []",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t104 leaves for the Coopered Door; consistent. The tap-room is the room he was already in at t100 (booked then at the site level); the child interior is a refinement filed under the right parent. The barwoman's missing presence is recorded under other_errors.",
+      "evidence": "correction 'npc.inkwell_barwoman is a known absent person, not a new introduction'"
+    },
+    {
+      "turn": 104,
+      "player_intent": "buy spiced ale, then go out to the Coopered Door to look for Hallat",
+      "planner": "buy spiced ale <=2 cp + use (CANNOT USE) + go {new:'the Coopered Door'} (known id existed; resolved later by X)",
+      "narrated": "'The Coopered Door stood where it had stood when he first came to it'; old storyteller by the fire",
+      "x_report": "arrive loc.alderwatch.the_sign_of_the_coopered_door (known id); person.new npc.old_storyteller",
+      "booked": "moved loc.alderwatch.the_sign_of_the_coopered_door (revisit, same id as t27)",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t105-t114 stay at the Coopered Door; consistent.",
+      "evidence": "no new place created; places stay 46"
+    },
+    {
+      "turn": 105,
+      "player_intent": "approach the old storyteller by the fire and ask if he is Hallat",
+      "planner": "nothing to book (no local approach)",
+      "narrated": "he gets his question in at the fireside; Hallat answers",
+      "x_report": "no movement delta",
+      "booked": "stays at the Coopered Door",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "Conversation continues t106-t113; consistent.",
+      "evidence": "present after 'Hallat [npc.old_storyteller]'"
+    },
+    {
+      "turn": 115,
+      "player_intent": "hurry down to the water stairs to catch Hallat",
+      "planner": "go {new:'the water stairs'}",
+      "narrated": "'six stone steps down to a landing'; flat-bottomed ferry; 'Gulls argued on the weir upstream'; Hallat on the bollard (t114: 'the water stairs were a two-minute walk from the door')",
+      "x_report": "arrive loc.the_ferry_crossing (existing id); enter npc.old_storyteller",
+      "booked": "moved loc.the_ferry_crossing (< Valedorn Crown, i.e. outside Alderwatch); Hallat present",
+      "outcome_class": 1,
+      "error_classes": [
+        5,
+        7
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 3,
+      "follow_up": "t116-t117 continue at the landing under the name 'the ferry crossing'; t118 departs by boat; no contradiction surfaced to player or narrator (later, t124, the return also books loc.the_ferry_crossing).",
+      "evidence": "Probable merge of two places: t87 ferry crossing = from the weir 'South bank path, then follow the water down. Twenty minutes', 'a stage of planks driven into the bank', ferryman npc.ferryman 'a big man, grey in the beard'; t115 water stairs = in town, 'six stone steps down to a landing', Hallat's 'town stairs' (t107). X's GOALS line carried 'intent.7 (paused: meet the ferry at first light ... (loc.the_ferry_crossing))'."
+    },
+    {
+      "turn": 116,
+      "player_intent": "pay Hallat the copper, step aboard, 'Take me down to the bend'",
+      "planner": "pay npc.old_storyteller 1 cp + go {new:'the bend past the tannery fence'} needs 1",
+      "narrated": "Hallat: 'Not yet ... Coin in my hand, or on the boards there where I can see it. Then in with you and off we go'",
+      "x_report": "none",
+      "booked": "'NOT PAID — payment card dec.pay.t105.1' / 'NOT DONE — \"Take me down to the bend.\"'; stays loc.the_ferry_crossing",
+      "outcome_class": 3,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 2,
+      "affects_turns": 2,
+      "follow_up": "Player note 'Ferry payment is handled as an unpaid payment card — must be paid via #pay before boarding'; t117 '#pay dec.pay.t105.1'; t118 repeats the go and reaches the bend.",
+      "evidence": "Designed payment-card rule (words do not pay); turn end explained in story and engine."
+    },
+    {
+      "turn": 118,
+      "player_intent": "ride Hallat's boat down to the bend",
+      "planner": "go loc.alderwatch.bend_past_the_tannery_fence, guide npc.old_storyteller",
+      "narrated": "rowing past the tannery fence; 'Hallat brought her in to the mud-and-gravel shore ... \"Your bend,\"'",
+      "x_report": "arrive loc.alderwatch.bend_past_the_tannery_fence with npc.old_storyteller",
+      "booked": "moved loc.alderwatch.bend_past_the_tannery_fence (revisit, same id as t79-t81); Hallat entered",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t119-t120 Hallat with him at the bend; t121 new hut site under the bend, Hallat stays with the boat (not present at the hut) — consistent.",
+      "evidence": "player note 'HUD otherwise matches System: Bend Past the Tannery Fence, 10:00, fare paid (117 cp)'"
+    },
+    {
+      "turn": 119,
+      "player_intent": "climb out onto the shore and thank Hallat",
+      "planner": "go {scene:'the mud-and-gravel shore'} -> LOCAL APPROACH",
+      "narrated": "Hallat 'clambered out onto the gravel' beside him",
+      "x_report": "expected standpoint 'I climb out onto the shore' (rejected: expected:standpoint_evidence)",
+      "booked": "stays loc.alderwatch.bend_past_the_tannery_fence, focus null",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t120 continues on the shore with Hallat; consistent.",
+      "evidence": "present after 'Hallat [npc.old_storyteller]'"
+    }
+  ],
+  "unrequested_moves": [
+    {
+      "turn": 114,
+      "player_intent": "take the two-copper small room over the kitchen, pay, sleep until morning (no explicit go)",
+      "planner": "offer.accept offer.t226.15 (2 cp) + sleep until morning (planner rule: paying for a room is no go)",
+      "narrated": "up the creaking stairs to the small room (truckle bed); in the morning 'Down the stairs ... the common room stood washed and empty'",
+      "x_report": "arrive loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door (for 'small room over the kitchen') + arrive ...common_room_of_the_coopered_door",
+      "booked": "both arrivals rejected (arrive:no_go, not_chosen); sleep booked (696 min, Day 3 08:00); stays at The Sign of the Coopered Door (site)",
+      "outcome_class": 3,
+      "error_classes": [
+        "N"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "Next WHERE: 'He did not get to back room of the Coopered Door ...; common room ... nothing the last reply told of him at back room ... happened' — over-broad, since the engine did book the night's sleep; t115 narrator simply walks him from the inn to the water stairs, no visible conflict.",
+      "evidence": "Engine lines had no GOES ('SLEEPS until morning — resolved by the engine: 696 minutes pass'); X's mapping of 'small room over the kitchen' to the existing back-room id is questionable but had no effect."
+    }
+  ],
+  "other_errors": [
+    {
+      "turn": 101,
+      "player_intent": "sleep until morning in the Inkwell room",
+      "planner": "sleep marked 'NOT DONE — \"sleep until morning\": the earlier journey has not arrived yet'",
+      "narrated": "'The tap ran itself out below sometime in the night ... First light came in thin and cold through the shutter seam'",
+      "x_report": "time and recover deltas rejected (time:time_authority, recover:recover)",
+      "booked": "no time passed; Day 2 19:37",
+      "outcome_class": null,
+      "error_classes": [
+        "N"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 1,
+      "affects_turns": 2,
+      "follow_up": "Player note: 'Narrator described a full night passing, but HUD still reads Day 2 19:37'. t102 narrator retcons ('not grey morning but the last copper of evening ... sleep had folded the night he meant to skip into itself') and narrates a status check with 'the key to this room among his carried things' although the key object was rejected at t100; t103 note 'no morning passed'. The 2 cp Inkwell bed was never slept in; he paid another 2 cp at the Coopered Door (t114).",
+      "evidence": "Engine line 2 at t101: 'NOT DONE — \"sleep until morning\"'; narrator told the night anyway."
+    },
+    {
+      "turn": 84,
+      "player_intent": "(conversation on the spine)",
+      "planner": "local approach (see movement t84)",
+      "narrated": "the old surveyor introduces himself: '\"Ostley,\" he said ... \"Mill's surveyor, forty years on this water.\"'",
+      "x_report": "enter npc.ostley (the warden known from Riverside Weir, t24) instead of naming npc.weir_surveyor",
+      "booked": "present after: 'surveyor [npc.weir_surveyor]', 'Ostley [npc.ostley]' — two engine persons for one narrated man",
+      "outcome_class": null,
+      "error_classes": [
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 7,
+      "follow_up": "Player note: 'HUD now lists two present: the surveyor and Ostley ... the surveyor scene may have merged'. t85-t86 narrator keeps the old man as Ostley; t91 narrator splits them ('knelt the surveyor ... Ostley was on the bank — the warden, in his oiled coat'), after which story and engine agree; t95 Ostley still claims the surveyor's act ('Measured this weir at dawn like the desk asked').",
+      "evidence": "t24 Ostley = big man at the weir lean-to (X enter npc.ostley); t82 X person.new npc.weir_surveyor; t84 X enter npc.ostley."
+    },
+    {
+      "turn": 103,
+      "player_intent": "(served in the Inkwell tap-room)",
+      "planner": "local approach to the tap-room",
+      "narrated": "'The woman from the bar last night was there still' and quotes him prices",
+      "x_report": "person.new npc.inkwell_barwoman (rejected: known absent person) instead of enter",
+      "booked": "present after [] at loc.alderwatch.the_inkwell.tap_room_of_the_inkwell; the barwoman stays booked at the Inkwell site",
+      "outcome_class": null,
+      "error_classes": [
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "t104 X repeats person.new (rejected again) while she pulls his pint; he leaves the same turn, so no lasting effect.",
+      "evidence": "correction 'npc.inkwell_barwoman is a known absent person, not a new introduction' (t103 and t104)"
+    },
+    {
+      "turn": 106,
+      "player_intent": "buy Hallat a fresh cup from the tap",
+      "planner": "buy (no price) + give",
+      "narrated": "'the tapman — a thick-armed sort with a leather apron' names four coppers",
+      "x_report": "person.new npc.tapman_coopered_door (role innkeeper)",
+      "booked": "engine entered npc.maren_innkeeper (scene.entered maren; offer.t212.13 seller npc.maren_innkeeper) — the male tapman merged into Maren",
+      "outcome_class": null,
+      "error_classes": [
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 2,
+      "follow_up": "t107 narrator shows both 'the tapman's hand came off the cup' and 'Maren came around the bar with her flour to the elbows'; the engine holds one person; no play damage.",
+      "evidence": "Booked entered ['npc.maren_innkeeper'] for X's person.new tapman."
+    }
+  ],
+  "identity": {
+    "revisits": [
+      {
+        "turn": 82,
+        "place": "the weir (= Riverside Weir, visited t24, t61-t67)",
+        "same_id": false,
+        "note": "new loc.the_weir (site, parent realm.valedorn_crown) instead of loc.alderwatch.verge.riverside_weir; the known id was missing from the P/X PLACES catalog"
+      },
+      {
+        "turn": 89,
+        "place": "far bank of the weir",
+        "same_id": true,
+        "note": "loc.far_bank_of_the_weir from t68"
+      },
+      {
+        "turn": 91,
+        "place": "the weir",
+        "same_id": true,
+        "note": "reuses loc.the_weir from t82 (consistent with the duplicate)"
+      },
+      {
+        "turn": 99,
+        "place": "Alderwatch",
+        "same_id": true,
+        "note": "settlement level, story at the shut west gate"
+      },
+      {
+        "turn": 104,
+        "place": "The Sign of the Coopered Door",
+        "same_id": true,
+        "note": "planner used {new:'the Coopered Door'}, X resolved to the known id from t27"
+      },
+      {
+        "turn": 114,
+        "place": "back room / common room of the Coopered Door",
+        "same_id": true,
+        "note": "X used the known ids from t34/t35; arrivals refused (not chosen)"
+      },
+      {
+        "turn": 115,
+        "place": "the ferry crossing (reached as 'the water stairs')",
+        "same_id": true,
+        "note": "id reused, but probably a different place (see merges)"
+      },
+      {
+        "turn": 118,
+        "place": "Bend Past the Tannery Fence",
+        "same_id": true,
+        "note": "loc.alderwatch.bend_past_the_tannery_fence from t79"
+      }
+    ],
+    "duplicates": [
+      {
+        "turn": 82,
+        "new_id": "loc.the_weir",
+        "existing_id": "loc.alderwatch.verge.riverside_weir",
+        "note": "same weir (spine of stone and timber, crossing stones, the cocked middle stone, Ostley) created again under realm.valedorn_crown; used for 12 turns of play in the segment. Place book in segment: 39 (t81) -> 46 (t120); created t82 loc.the_reed_cut_past_the_tannery_fence (wilderness, realm) and loc.the_weir (site, realm), t86 loc.the_ferry_crossing (site, realm), t99 loc.alderwatch.west_gate_of_alderwatch, t100 loc.alderwatch.the_inkwell, t101 ...the_inkwell.upstairs_room_at_the_inkwell (interior), t103 ...the_inkwell.tap_room_of_the_inkwell (interior); all but loc.the_weir genuinely new."
+      }
+    ],
+    "wrong_parent": [
+      {
+        "turn": 115,
+        "place": "town water stairs booked as loc.the_ferry_crossing (parent realm.valedorn_crown)",
+        "note": "a landing 'a two-minute walk from the door' of the Coopered Door is filed outside Alderwatch; consequence of the merge below"
+      }
+    ],
+    "merges": [
+      {
+        "turn": 115,
+        "places": [
+          "town water stairs (Hallat's 'town stairs', six stone steps, landing)",
+          "loc.the_ferry_crossing (t86/t87: plank stage 20 minutes down the south bank path from the weir, ferryman npc.ferryman)"
+        ],
+        "note": "probable wrong merge by X, primed by the paused goal 'meet the ferry at first light (loc.the_ferry_crossing)'; no visible contradiction in play"
+      }
+    ]
+  },
+  "people": [
+    {
+      "turn": 84,
+      "person": "Ostley [npc.ostley] / surveyor [npc.weir_surveyor]",
+      "issue": "narrator named the new surveyor 'Ostley'; X entered the known warden npc.ostley, so the engine has two persons for one narrated man; narrator split them into warden and surveyor at t91",
+      "primary": true,
+      "severity": "minor"
+    },
+    {
+      "turn": 103,
+      "person": "Inkwell barwoman [npc.inkwell_barwoman]",
+      "issue": "serves him in the tap-room but X reported person.new (rejected) instead of enter; not present in the engine at the tap-room",
+      "primary": true,
+      "severity": "minor"
+    },
+    {
+      "turn": 104,
+      "person": "Inkwell barwoman [npc.inkwell_barwoman]",
+      "issue": "same, pulls his pint while not booked present",
+      "primary": false,
+      "severity": "minor"
+    },
+    {
+      "turn": 106,
+      "person": "tapman / Maren [npc.maren_innkeeper]",
+      "issue": "new male tapman booked as the known innkeeper Maren; t107 prose shows both as different people",
+      "primary": true,
+      "severity": "minor"
+    },
+    {
+      "turn": 110,
+      "person": "Hallat [npc.old_storyteller] / ferryman [npc.ferryman]",
+      "issue": "Hallat tells as his own the bandy-legged passenger story the t88 ferryman told (with a contradicting answer: t88 'it doesn't' vs t110 'you can cross the weir foot-stones in the dry months'); engine keeps two ferrymen; story-level blur, no booking conflict",
+      "primary": true,
+      "severity": "minor"
+    },
+    {
+      "turn": 120,
+      "person": "Ostley [npc.ostley]",
+      "issue": "Hallat: 'that hut's kept by Ostley's men, and Ostley's men are the ones paying coin for names' — contradicts t85-t95 (Ostley wary of the toll men); seeded by the player's own t111 'Ostley the toll-keeper'",
+      "primary": true,
+      "severity": "minor"
+    }
+  ],
+  "loops": {
+    "turns": [
+      81,
+      102,
+      107,
+      114,
+      116,
+      117
+    ],
+    "kinds": {
+      "clarify": 0,
+      "payment": 3,
+      "trade": 2,
+      "other": 1
+    },
+    "note": "Payment: t81 '#pay dec.pay.t70.1' for the t80 toll paid in words; t116 words-payment refused, t117 '#pay dec.pay.t105.1', t118 repeats the go. Trade: t106 cup not bought (no price) -> t107 accept; t113 bed unpriced -> t114 accept and sleep. Other: t102 spent on the t101 sleep/time confusion. Also: t108 Hallat said 'three coppers' while the engine recorded the bend trip at 1 cp; the t109 narrator bridged ('One copper the trip'). The 2 cp Inkwell bed (t100) was paid but never used."
+  },
+  "summary": {
+    "outcome_counts": {
+      "movement_attempts": {
+        "1": 16,
+        "2": 1,
+        "3": 2,
+        "4": 0
+      },
+      "unrequested_moves": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 0
+      },
+      "total_classified": 20
+    },
+    "primary_error_counts": {
+      "5": 2,
+      "6": 0,
+      "7": 2,
+      "8": 3,
+      "9": 0,
+      "10": 0,
+      "P": 2,
+      "N": 3
+    },
+    "primary_error_turns": {
+      "5": [
+        82,
+        115
+      ],
+      "7": [
+        82,
+        115
+      ],
+      "8": [
+        84,
+        103,
+        106
+      ],
+      "P": [
+        96,
+        98
+      ],
+      "N": [
+        98,
+        101,
+        114
+      ]
+    },
+    "dependent_errors": [
+      {
+        "turn": 97,
+        "class": "P",
+        "depends_on": 96
+      },
+      {
+        "turn": 104,
+        "class": 8,
+        "depends_on": 103
+      }
+    ],
+    "severity_counts": {
+      "severe": 0,
+      "medium": 3,
+      "minor": 6
+    },
+    "extra_turns": 4,
+    "verdict": "At the end of the segment (t120) Alaric stands at Bend Past the Tannery Fence (loc.alderwatch.bend_past_the_tannery_fence) with Hallat and the boat; story, engine and the next WHERE agree, and t121 continues cleanly to a new hut site under the bend, so the game is sensibly continuable. No move produced a silent whereabouts contradiction: the three refusals (t98 walk to town, t114 room/common room, t116 boarding before #pay) were each explained at the turn end and recovered within one or two turns. The damage is in place identity: t82 created loc.the_weir under the realm although the same weir already exists as loc.alderwatch.verge.riverside_weir (missing from the P/X catalog), and t115 booked the town's water stairs as loc.the_ferry_crossing, filing a landing two minutes from the inn outside Alderwatch. People continuity blurred (the surveyor named Ostley became two engine persons, the tapman was booked as Maren, Hallat absorbed the t88 ferryman's story), but the narrator smoothed each over. The clearest narrator lapse was t101, telling a full night's sleep the engine had marked NOT DONE, which cost a confused turn and an unused paid bed.",
+    "most_instructive_turns": [
+      {
+        "turn": 82,
+        "reason": "Return to a known place under a new id: the Riverside Weir was absent from the P/X PLACES catalog, so 'the weir' became loc.the_weir under the realm; play stays consistent but the place book now holds two weirs and Ostley moves to the duplicate (t84)."
+      },
+      {
+        "turn": 98,
+        "reason": "The planner's go to Alderwatch was dropped by the 'question' filter, the narrator walked Alaric to town anyway, and the engine refused the arrival with a clear WHERE correction; the player understood and re-issued the move at t99 — the refusal path working, at the cost of one turn."
+      }
+    ]
+  }
+}

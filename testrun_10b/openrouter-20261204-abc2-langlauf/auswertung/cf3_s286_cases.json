@@ -1,0 +1,886 @@
+[
+ {
+  "case": "case-1",
+  "player": "\"Looked at, and then some — there's a drag line through the fence gap heading into that blackthorn. I'm going to follow it a little, keep within shouting distance. Tell Berrin there's likely a second den on the common.\" I push carefully through the sprung palings and follow the worn line into the thicket.",
+  "reply": "\"I'll pass it on,\" the yard man called, and his boots went off along the verge at a jog, leaving the gate standing open behind him.\n\nThe sprung palings gave at a push and let him through, one scraping his sleeve, and the thicket took him in. Blackthorn is mean walking at the best of times — the branches caught at his arms, the fallen fruit squelched underfoot, and the smell of rot thickened with every step, sour and sweet at once. The worn line was easy to follow: the ground through here had been combed by passage, thorn stems bent back and stripped of bark along one corridor, the deadfall kicked aside. Something came and went here often enough to keep its own door open.\n\nThe corridor ran a dozen paces down into the hollow of the stand and opened on the den.\n\nIt lay in a scooped pit beneath the biggest of the blackthorns, where the roots had made a dry chamber in the shadowed ground — a bed of dragged grass and trampled earth, ringed with what the kills had left. A cow's shank, stripped clean and grey. Splinters of rib and two knucklebones. A clump of wool gone to felt. And at the edge of the pit, half under a root, a skull — a dog's skull, heavy-jawed, old, moss on its brow. Whatever had denned here had been denned here a long while.\n\nHe stopped at the den's edge and the second thing found him as he stood: tracks. Along the drag line behind him, pressed into the soft earth of the corridor where the dried blood had come from — the broad pad and four claws of something heavy-jawed, and over them, fresher and smaller, a second print. Narrower. Same make. Not an hour old by the mud still shining in the hollow of one pad, and it came down the corridor from the open common end, walked past the den's mouth without stopping, and went on out the other side into the thicket's deeper dark.\n\nThe wind shifted. Somewhere off through the blackthorn, upslope toward the drovers' track, a twig cracked once, and nothing followed it.\n\nBehind him, distant through the thorns, the yard man's voice came back faint from the gate: \"Berrin says don't be a hero, and there's a drover coming up the track — might know the common.\"",
+  "where_before": {
+   "id": "loc.alderwatch.verge",
+   "known_before": true,
+   "name": "public roadside verge outside Alderwatch",
+   "kind": "site",
+   "chain": "public roadside verge outside Alderwatch < Alderwatch < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 4,
+    "at": "new:Feral dog den in the blackthorn",
+    "evidence": "The corridor ran a dozen paces down into the hollow of the stand and opened on the den",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.verge",
+    "known_before": true,
+    "name": "public roadside verge outside Alderwatch",
+    "kind": "site",
+    "chain": "public roadside verge outside Alderwatch < Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.feral_dog_den_in_the_blackthorn",
+    "known_before": false
+   },
+   {
+    "id": "new:Feral dog den in the blackthorn",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.feral_dog_den_in_the_blackthorn",
+    "refused_arrivals": [],
+    "created": [
+     "loc.feral_dog_den_in_the_blackthorn<realm.valedorn_crown"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.verge",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.feral_dog_den_in_the_blackthorn",
+    "refused_arrivals": [],
+    "created": [
+     "loc.feral_dog_den_in_the_blackthorn<realm.valedorn_crown"
+    ]
+   }
+  }
+ },
+ {
+  "case": "case-2",
+  "player": "I follow the drag line the rest of the way into the blackthorn toward the feral dog den, moving quietly.",
+  "reply": "The yard man had gone to Berrin and the gate stood open behind him, the verge empty to the drovers' track. He turned off the grass onto the worn line and went into the blackthorn quiet — weight on the outside of each foot, past the sprung palings, one hand easing branches aside instead of pushing through them.\n\nThe thorn took sound first. Offal-smell and dark reached him together, and under the branches the light went green-brown and close. The corridor of bent stems showed the way; he kept to the trampled strip where the deadfall had been kicked aside, where the ground held no leaves to crackle. Fallen fruit was the treachery — soft going underfoot until one gave under his heel with a wet squash, and he stood still a long moment after it, listening past his own breath.\n\nNothing answered. Wind in the thicket, and somewhere off toward the drovers' track the far-off complaint of a cart.\n\nHe went on down into the hollow. The den was there ahead of him in the pit under the biggest thorn — the dragged grass, the stripped cow's shank gone grey, the splintered ribs, the mossed skull of some old dog half under a root. He stopped at the pit's edge without stepping down into it and looked the thing over from above, and it was while he stood there that the corridor behind him gave up its second story: tracks in the soft earth, a heavy pad with claw-marks, and over it a narrower print of the same make, mud still shining in the hollow of it, not an hour old, walking past the den's mouth without stopping and away into the deeper thorn on the far side.\n\nThe wind moved the branches. Under the root, in the shadow of the pit, something at the back of the den shifted its weight — one dry scrape of earth — and went still again.\n\nThe den was not empty.",
+  "where_before": {
+   "id": "loc.alderwatch.verge",
+   "known_before": true,
+   "name": "public roadside verge outside Alderwatch",
+   "kind": "site",
+   "chain": "public roadside verge outside Alderwatch < Alderwatch < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 2,
+    "at": "new:feral dog den hollow",
+    "evidence": "He went on down into the hollow. The den was there ahead of him in the pit under the biggest thorn",
+    "narrated": false
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.verge",
+    "known_before": true,
+    "name": "public roadside verge outside Alderwatch",
+    "kind": "site",
+    "chain": "public roadside verge outside Alderwatch < Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.feral_dog_den_hollow",
+    "known_before": false
+   },
+   {
+    "id": "new:feral dog den hollow",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.feral_dog_den_hollow",
+    "refused_arrivals": [],
+    "created": [
+     "loc.feral_dog_den_hollow<realm.valedorn_crown.roadside_verge_outside_alderwatch"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.feral_dog_den_hollow",
+    "refused_arrivals": [],
+    "created": [
+     "loc.feral_dog_den_hollow<realm.valedorn_crown.roadside_verge_outside_alderwatch"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.verge",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-3",
+  "player": "I fall in beside Ellery and head out across the common toward the blackthorn, keeping an eye out for cattle sign on the wet grass.",
+  "reply": "The lane gave way to the common and the common took their boots. Wet grass, knee-high in places, bent under a mist that hadn't decided whether to be weather or just cold. Ellery set a pace that was quicker than walking and slower than Tom liked; the old butcher came along at his own rate behind, and neither of them spent breath on talk for the first few hundred yards.\n\nCattle would leave sign, Ellery had said, and Alaric watched for it: cropped stems, the splayed dark prints of cloven hooves pressed into the soft ground where the grass grew low, anything. There was dew-slick grass, and more dew-slick grass, and once the flattened ring where sheep had folded in the night, oval and wool-scuffed and useless to them. He read the ground the way the drover had shown it to him, and the ground read back nothing. Whatever the bullocks had trampled in the last two days, the wet and the sheep had gotten there first.\n\nAlaric said as much, and Ellery grunted.\n\n\"Sheep'll do that. Cover a drove road in a night.\" He planted the stick and looked out over the common, not at the ground but across it. \"So — no sign this way. That's not the same as no beasts this way. They're somewhere between the ford and the blackthorn, or my name's not Ellery.\"\n\nThe blackthorn grew up out of the mist ahead now, a long black rake of a hedge with a gap in its middle where the old common track went through. As they came near it the birds went quiet — that particular quiet that meant something bigger than birds was in the hedge, or under it, or just gone off it.\n\nTom came up level, breathing hard, and stopped with his hands on his knees.\n\n\"That's not a bullock-silence,\" he said. \"That's a dog-silence. Or a man-silence, if there's men on the common at this hour.\" He straightened up and looked at Ellery, then at the gap in the blackthorn, and waited for one of them to decide what they did with it.",
+  "where_before": {
+   "id": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+   "known_before": true,
+   "name": "Butchers' yard gate",
+   "kind": "site",
+   "chain": "Butchers' yard gate < Butchers' yard < Alderwatch < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 2,
+    "at": "new:blackthorn hedge on the common",
+    "evidence": "As they came near it the birds went quiet",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+    "known_before": true,
+    "name": "Butchers' yard gate",
+    "kind": "site",
+    "chain": "Butchers' yard gate < Butchers' yard < Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.blackthorn_hedge_on_the_common",
+    "known_before": false
+   },
+   {
+    "id": "new:blackthorn hedge on the common",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.blackthorn_hedge_on_the_common",
+    "refused_arrivals": [],
+    "created": [
+     "loc.blackthorn_hedge_on_the_common<realm.valedorn_crown"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.blackthorn_hedge_on_the_common",
+    "refused_arrivals": [],
+    "created": [
+     "loc.blackthorn_hedge_on_the_common<realm.valedorn_crown"
+    ]
+   }
+  }
+ },
+ {
+  "case": "case-4",
+  "player": "I walk up the lane toward the blackthorn hedge on the common, staying with Ellery and Tom and watching the verge for sign as we go.",
+  "reply": "The verge gave them one thing before the hedge did. Twenty yards short of the blackthorn, where the lane widened toward the gap, the grass on the left-hand side lay beaten — not cropped, beaten, a swath of stems pressed flat and pointing inward, wide as a hurdle and much longer. Drover's stick, Ellery called it, and didn't stop: the track of something heavy that had gone through more than once rather than across, until the ground remembered it.\n\n\"Cattle would've widened that,\" he said, walking on. \"This is a single beast and it knows its door.\"\n\nTom had stopped over the swath anyway, and stayed there a moment with his head down, breathing, before he came up level again.\n\nThe gap itself was a cart's width of pale stubble between the black walls of thorn, and up close it smelled — old blood gone to dust, wet bark, a musk underneath that had no name Alaric knew. The silence the birds had left hung right up to the hedge and stopped at it. Inside, nothing moved that they could see. The old common track ran on through into the grey of the common beyond, mist lying on it like water.\n\nEllery put the stick down at the gap's edge and stood there with the rope coil still on his shoulder, and looked in, and then at Alaric.\n\n\"So. Either they're through there and lying up in the far grass, or they drifted wide of it and we're wasting the light.\" He rubbed his jaw with the back of the hand that held the stick. \"I'll tell you the way of it. If I stand here and give them the low call, and they're in there, they'll answer me — bellow back, come at the voice. And if the dog's denned with them, that call tells the dog exactly where we stand.\"\n\nTom spat, off to the side, and wiped his mouth.\n\n\"Or we skirt the hedge to the right where the grass is short,\" he said, \"and go through quiet, and see it before it sees us. Takes longer. My knees vote no, but my knees don't get a vote.\"\n\nEllery watched the gap and waited.",
+  "where_before": {
+   "id": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+   "known_before": true,
+   "name": "Butchers' yard gate",
+   "kind": "site",
+   "chain": "Butchers' yard gate < Butchers' yard < Alderwatch < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 3,
+    "at": "new:Gap in the blackthorn hedge",
+    "evidence": "The gap itself was a cart's width of pale stubble between the black walls of thorn, and up close it smelled — old blood gone to dust, wet bark, a musk underneath",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+    "known_before": true,
+    "name": "Butchers' yard gate",
+    "kind": "site",
+    "chain": "Butchers' yard gate < Butchers' yard < Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.gap_in_the_blackthorn_hedge",
+    "known_before": false
+   },
+   {
+    "id": "new:Gap in the blackthorn hedge",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.gap_in_the_blackthorn_hedge",
+    "refused_arrivals": [],
+    "created": [
+     "loc.gap_in_the_blackthorn_hedge<realm.valedorn_crown.roadside_verge_outside_alderwatch"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.gap_in_the_blackthorn_hedge",
+    "refused_arrivals": [],
+    "created": [
+     "loc.gap_in_the_blackthorn_hedge<realm.valedorn_crown.roadside_verge_outside_alderwatch"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-5",
+  "player": "I step through the gate onto the common, then walk straight toward the notch in the blackthorn hedge.",
+  "reply": "The common took them the way open ground takes men — all at once, the city's noise folding behind them into a thin background of dogs and hammer-fall, and then nothing but wet grass and the mist lying waist-deep ahead. Ellery set the pace, and it was the pace of a man who wanted his cattle more than he wanted his breakfast: long strides on the lane, stick swinging, eyes going from verge to verge in their slow sweep. Tom trudged behind at his own gait, breath rolling out of him like a small chimney.\n\nThey passed the beaten swath where it pressed its flat arrow toward the common, and Ellery didn't stop for it this time — he'd read it already. Once, off the right verge, something had scraped a sapling to a pale splintered stump and gone on; the wood around the wound was fresh, white, weeping sap, and Ellery looked at it the length of three strides and said nothing.\n\nThe blackthorn grew out of the mist a quarter mile on, a long dark seam with the notch showing pale in the middle of it. As they came up on it the hedge resolved into its parts: black stems as thick as wrists, a woven mass of them taller than a cart, thorns like nails along every face. Up close it smelled of wet bark and something older underneath, a musk with a sour edge to it, and the birds were wrong for the place — singing everywhere along the common behind them, and along the hedge itself, not one.\n\nThe notch was a gap just wide enough for a drove beast, the ground through it worn to bare stubble and mud, muddy hoofprints packed into it going in. Whatever had used the door, it had used it often.\n\nEllery came up to the gap's edge and stood, rope coil shifting on his shoulder, stick grounded. Tom stopped a little wide of it, big hands loose at his sides, and looked at the prints going in without bending to them.\n\nThe common lay quiet on the far side of the thorn, grey and empty all the way into the mist.",
+  "where_before": {
+   "id": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+   "known_before": true,
+   "name": "Butchers' yard gate",
+   "kind": "site",
+   "chain": "Butchers' yard gate < Butchers' yard < Alderwatch < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 4,
+    "at": "new:Notch in the blackthorn hedge",
+    "evidence": "As they came up on it the hedge resolved into its parts... Ellery came up to the gap's edge and stood",
+    "narrated": false
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+    "known_before": true,
+    "name": "Butchers' yard gate",
+    "kind": "site",
+    "chain": "Butchers' yard gate < Butchers' yard < Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.notch_in_the_blackthorn_hedge",
+    "known_before": false
+   },
+   {
+    "id": "new:Notch in the blackthorn hedge",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.notch_in_the_blackthorn_hedge",
+    "refused_arrivals": [],
+    "created": [
+     "loc.notch_in_the_blackthorn_hedge<realm.valedorn_crown"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.notch_in_the_blackthorn_hedge",
+    "refused_arrivals": [],
+    "created": [
+     "loc.notch_in_the_blackthorn_hedge<realm.valedorn_crown"
+    ]
+   }
+  }
+ },
+ {
+  "case": "case-6",
+  "player": "I walk to the notch in the blackthorn hedge.",
+  "reply": "The lane ran out of Alderwatch between hedges and field walls, and the city stayed at their backs a long while — a bell somewhere, the changement of geese, a cart creaking up behind them and passing with a nod from its driver to Ellery. Then the last roof was gone and the road belonged to the common, and to the wet.\n\nEllery walked as he'd walked the whole way out, reading the ground without bowing to it. A quarter mile past the swath of beaten grass he stopped once, at the verge on the near side, and crouched.\n\n\"Here.\" He didn't touch it. In the mud of the verge a print sat whole and sharp: dog, but a big one, the toes spread with the wet, the pad edges fur-ruffed where the animal had turned its foot. A second print beside it, half over the first, and a third further on toward the common grass — going out, unhurried.\n\n\"Shy of us by hours,\" Ellery said, standing. \"And big. That's no cur from a yard slop-bucket.\"\n\nTom came up beside them, breathing hard from the pace, and looked down at the prints longer than a man usually looks at anything.\n\n\"Nine years I've told the yard,\" he said, mostly to the mud, \"the verge's been going bad.\"\n\nThey walked on. The common opened grey around the lane, the mist burning off slowly from the tops of the grass, and far out along it the black line of the blackthorn hedge showed where Ellery pointed with the stick — a dark seam a good half mile yet, the notch not even a suggestion at this distance.\n\n\"Yon's your door,\" Ellery said. \"And beyond it's where my cattle went, if they went anywhere.\" He took up the pace again, boots squelching, and the hedge grew out of the mist a slow inch at a time.",
+  "where_before": {
+   "id": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+   "known_before": true,
+   "name": "Butchers' yard gate",
+   "kind": "site",
+   "chain": "Butchers' yard gate < Butchers' yard < Alderwatch < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 2,
+    "at": "realm.valedorn_crown.roadside_verge_outside_alderwatch",
+    "evidence": "A quarter mile past the swath of beaten grass he stopped once, at the verge on the near side, and crouched.",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+    "known_before": true,
+    "name": "Butchers' yard gate",
+    "kind": "site",
+    "chain": "Butchers' yard gate < Butchers' yard < Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "realm.valedorn_crown.roadside_verge_outside_alderwatch",
+    "known_before": true,
+    "name": "roadside verge outside Alderwatch",
+    "kind": "site",
+    "chain": "roadside verge outside Alderwatch < Valedorn Crown",
+    "reported": [
+     "the Guild's notice: Hunt the Feral Dog on the Verge"
+    ]
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "realm.valedorn_crown.roadside_verge_outside_alderwatch",
+    "refused_arrivals": [],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "realm.valedorn_crown.roadside_verge_outside_alderwatch",
+    "refused_arrivals": [],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.butchers_yard.butchers_yard_gate",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-7",
+  "player": "I follow the fresh track set into the hazel stems, knife out, moving quietly.",
+  "reply": "The fresh set held through the hazel stems — narrow-toed, the stride even, no sniffing-back-and-forward of a town dog. It went in a straight line between the grey trunks, over a windfall the hazels had leaned on, and the leaf-mould was stiff enough under the drift that it kept the shape of each pad only where a boot-weighted twig hadn't come down on it first.\n\nThe bark didn't come again. What came instead, further on, was quieter evidence: the track joining a second, then a third, all running the same line now through the under-leaf, older than the fresh set but same hard-hocked foot. A runway. The hazels had a beaten lane through them no wider than a cart, and the lane bent south and east, following the rise toward the tannery fences.\n\nTwenty paces along it the barking had stopped for a reason: a lay-up where the lane widened, ground pressed flat and littered with chewed hazelnut shells and a rib of something long dead, the whole patch furred with grey-brown hairs stuck to the damp. Right at the edge of it the fresh set stopped too — stood a moment, the two back feet sunk a half-finger deeper where the dog had turned to look — and then went on east, out of the hazel lane's end and through a gap in the last of the undergrowth.\n\nThrough that gap the world opened onto short scrub and the rear flank of the tannery fences: a grey board wall, a smell of lye and blood-and-hide on the wind, and the soft torn mud along the fence base carrying the same narrow-toed prints in a traffic line, several dogs' worth, running back and forth along the outside of the boards. One set of prints went in through the gap where a board had rotted away from its post, and did not come out again.",
+  "where_before": {
+   "id": "loc.hazel_bend_on_the_west_road",
+   "known_before": true,
+   "name": "hazel bend on the west road",
+   "kind": "site",
+   "chain": "hazel bend on the west road < Valedorn Crown",
+   "reported": [
+    "a quarter mile out the west road from Alderwatch, the ditch runs along the south side"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 5,
+    "at": "new:scrub at the rear flank of the tannery fences",
+    "evidence": "Through that gap the world opened onto short scrub and the rear flank of the tannery fences",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.hazel_bend_on_the_west_road",
+    "known_before": true,
+    "name": "hazel bend on the west road",
+    "kind": "site",
+    "chain": "hazel bend on the west road < Valedorn Crown",
+    "reported": [
+     "a quarter mile out the west road from Alderwatch, the ditch runs along the south side"
+    ]
+   },
+   {
+    "id": "loc.scrub_at_the_rear_flank_of_the_tannery_fences",
+    "known_before": false
+   },
+   {
+    "id": "new:scrub at the rear flank of the tannery fences",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.scrub_at_the_rear_flank_of_the_tannery_fences",
+    "refused_arrivals": [],
+    "created": [
+     "loc.scrub_at_the_rear_flank_of_the_tannery_fences<realm.valedorn_crown.roadside_verge_outside_alderwatch"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.scrub_at_the_rear_flank_of_the_tannery_fences",
+    "refused_arrivals": [],
+    "created": [
+     "loc.scrub_at_the_rear_flank_of_the_tannery_fences<realm.valedorn_crown.roadside_verge_outside_alderwatch"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.hazel_bend_on_the_west_road",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-8",
+  "player": "When the second bowl is down, I tell Coll and the butcher's man goodnight, step outside the blockhouse, and find a corner of the yard with the wagons to sleep until first light.",
+  "reply": "The goodnights went with nods; the cook pointed the spoon at the empty bowls and grunted, which might have been approval.\n\nAlaric found a corner between two wagons where the loads stacked high enough to cut the wind, straw kicked into a hollow against a wheel. The yard settled by degrees — a horse stamping, the brine tub getting its lid, someone's lantern crossing between blocks and going out. Sleep came on the smell of tallow and cut meat and was deep and dreamless.\n\nHe woke to cold grey light and the feel of it, the night's stiffness gone out of his shoulder, the hollow of straw warm where he'd left it. The yard was already moving: fires lit in the block, a man backing a cart with a rattle of iron hoops.\n\nThe horn — a short, two-note bleat from over by the gatehouse — sounded exactly as the light went from black to slate. Coll, forelocks wet with mist, leaning on the yard horn with the smugness of a boy precisely on time.\n\nAnd at the gate itself, fifty strides off, a dark coat and a drover's stick: Ellery was there already, talking with the gate watch, one boot up on the sill, the shape of a man who had slept badly or not much.\n\nBetween them, coming up the lane at a walk, a carter with his collar up against the mist, leading a limping horse. He stopped at the yard mouth and called in to nobody in particular, \"Road's clear from the ford way, if any of it matters to you — save the verge. Something's been at the culvert-side sheep in the night, whole flock pressed into the corner of the fence and two of them torn. Neighbour's off to tell the watch now.\"\n\nColl was already looking at Alaric across the straw, not saying anything, just the horn in one hand and the grey light and the news hanging there.\n\nEllery turned at the carter's voice and came two steps into the yard, stick tapping.",
+  "where_before": {
+   "id": "loc.alderwatch.butchers_yard.the_blockhouse",
+   "known_before": true,
+   "name": "the blockhouse",
+   "kind": "site",
+   "chain": "the blockhouse < Butchers' yard < Alderwatch < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "loc.alderwatch.butchers_yard",
+    "evidence": "Alaric found a corner between two wagons where the loads stacked high enough to cut the wind, straw kicked into a hollow against a wheel",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.butchers_yard.the_blockhouse",
+    "known_before": true,
+    "name": "the blockhouse",
+    "kind": "site",
+    "chain": "the blockhouse < Butchers' yard < Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.alderwatch.butchers_yard",
+    "known_before": true,
+    "name": "Butchers' yard",
+    "kind": "site",
+    "chain": "Butchers' yard < Alderwatch < Valedorn Crown",
+    "reported": []
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.butchers_yard.the_blockhouse",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.butchers_yard.the_blockhouse",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.butchers_yard",
+    "refused_arrivals": [],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-9",
+  "player": "I back away from the culvert mouth toward the grain-yard lantern, keeping clear of the mud shelf — it's too dark and too deep to risk alone tonight.",
+  "reply": "The way back was quicker for knowing the ground. He kept off the bank and out of the soft greenway mud, taking the gravel instead, and the culvert's breathing fell behind him into the ordinary noise of the ditch until the willows stood behind and the wall's corner came up and the lantern's stain on the wet air broadened to light. At the pen gate he gave the geese a last look. They had not loosened from the far wire. Whatever their keeper made of the night, they were not going to say it.\n\nThe granary yard itself was dark but for that one lamp over the gutter, and under it, out of the shelter of the grain bins, stood a woman with a shawl over her head and a covered pail hooked over her arm — not looming, exactly; waiting. She had clearly been there some little while, because her boots had already begun the small wet prints of someone who keeps shifting her weight.\n\nShe came forward when the lantern let her see him, not hurrying, but not pretending otherwise either.\n\n\"You've been down at the water,\" she said. Not a question. Her eyes went past him once, to the black line of the willows, and came back. \"The whole street heard the geese go quiet, and nobody would come out.\" She shifted the pail on her arm. \"You're not the yard man. The yard man is older and fatter. So either you're trouble or you're after it, and trouble doesn't spend this long counting prints.\"\n\nShe stopped an ordinary arm's length off, chin up, breath showing faintly in the cold.\n\n\"I've family sleeps by that ditch. I'm asking plain: is it still down there, and is somebody doing anything about it?\" Her jaw set. \"And if it's coin that does the doing, say what it costs. I've copper, I've a little silver, and I've a pail of pot broth that would keep a man's back up all night.\"\n\nShe held where she was, the lantern hissing above the both of them, and waited on him.",
+  "where_before": {
+   "id": "loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+   "known_before": true,
+   "name": "old culvert under the willows past the greenway ditch",
+   "kind": "site",
+   "chain": "old culvert under the willows past the greenway ditch < Alderwatch < Valedorn Crown",
+   "reported": [
+    "dens down the culvert where it opens under the willows past the ditch; mud smeared on the stones where it drags its dinner home"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "loc.alderwatch.grain_yard",
+    "evidence": "the culvert's breathing fell behind him ... the lantern's stain on the wet air broadened to light ... The granary yard itself was dark but for that one lamp over the gutter",
+    "narrated": false
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+    "known_before": true,
+    "name": "old culvert under the willows past the greenway ditch",
+    "kind": "site",
+    "chain": "old culvert under the willows past the greenway ditch < Alderwatch < Valedorn Crown",
+    "reported": [
+     "dens down the culvert where it opens under the willows past the ditch; mud smeared on the stones where it drags its dinner home"
+    ]
+   },
+   {
+    "id": "loc.alderwatch.grain_yard",
+    "known_before": true,
+    "name": "grain-yard",
+    "kind": "site",
+    "chain": "grain-yard < Alderwatch < Valedorn Crown",
+    "reported": [
+     "the little hood went off toward the grain-yard after eating"
+    ]
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.grain_yard",
+    "refused_arrivals": [],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-10",
+  "player": "I eat my supper, then go up the loft stairs and sleep until morning.",
+  "reply": "The stew went down first, and the pail after it — the pot broth had kept well overnight in the cool of the common room, and he tipped it into a mug to warm by the hearth before the fire was banked, drinking it down with the last of the bread. The pail itself he wiped out and kept; it was a good pail, wire-baled, and pails were never nothing.\n\nThe third stair creaked under him exactly where she'd said. The loft was clean straw and soap-smelling blankets, the rafters low, the murmur of the common room rising thin through the boards and fading as the house shut down below him — chairs stacked, the bar bolted, the innkeeper's voice once, giving somebody the time of the milk cart as if it were a password.\n\nSleep took the rest.\n\nWhat came back came back slowly, the way a long day leaves: the knot behind his shoulder loosening somewhere deep in the night, the walk settling out of his calves, breath going long and even. By the gray end of it the culvert's stone-on-stone had stopped following him at all, and when light began behind the shutters he woke to it naturally, rested, both eyes wanting to open at once.\n\nBelow, the house was already awake — the smell of a fresh fire, a kettle, the sweep of a broom along the long table. Through the loft's small window, Alderwatch sounded like morning anywhere: geese somewhere off, a hand-cart, water sloshed into a gutter.\n\nThen a crier's bell, two streets over, and the crier's own voice carrying flat across the roofs: \"Notice by order of the Ward Watch — foul water below the east mills, fish kill reported, keep your stock from the ditch until word comes. Notice by order of the Ward Watch—\"\n\nThe bell and the words repeated, moved off, faded. Not the greenway. Not the willows. Somewhere east, by the sound of it, and only foul water and dead fish — or so a notice would say.\n\nDownstairs, a mug knocked wood, and the innkeeper called up the stairs to nobody in particular: \"Kettle's on if anyone's up!\"",
+  "where_before": {
+   "id": "loc.alderwatch.bellowing_ox_inn",
+   "known_before": true,
+   "name": "Bellowing Ox inn",
+   "kind": "site",
+   "chain": "Bellowing Ox inn < Alderwatch < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "new:loft over the common room",
+    "evidence": "The third stair creaked under him exactly where she'd said. The loft was clean straw and soap-smelling blankets, the rafters low",
+    "narrated": false
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.bellowing_ox_inn",
+    "known_before": true,
+    "name": "Bellowing Ox inn",
+    "kind": "site",
+    "chain": "Bellowing Ox inn < Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.alderwatch.bellowing_ox_inn.loft_over_the_common_room",
+    "known_before": false
+   },
+   {
+    "id": "new:loft over the common room",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.bellowing_ox_inn.loft_over_the_common_room",
+    "refused_arrivals": [],
+    "created": [
+     "loc.alderwatch.bellowing_ox_inn.loft_over_the_common_room<loc.alderwatch.bellowing_ox_inn"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.bellowing_ox_inn.loft_over_the_common_room",
+    "refused_arrivals": [],
+    "created": [
+     "loc.alderwatch.bellowing_ox_inn.loft_over_the_common_room<loc.alderwatch.bellowing_ox_inn"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.bellowing_ox_inn",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-11",
+  "player": "I walk with Osric as far as the lane, then go to the grain-yard woman at her gate and tell her plainly what Aldert's crew has seen at the culvert, and ask what she is really paying for.",
+  "reply": "Osric talked little on the way, which was its own kind of company. At the mouth of the lane he stopped, nodded once back toward the greenway, and said, \"Yard gate's the end house past the stacks. She'll be out — she always is, this hour.\" Then he turned off toward the cart, and Alaric went the last stretch alone.\n\nThe grain-yard woman was at her gate with a broom leaning against the post and a basket of early grain-cakes covered against the flies, and behind her the yard went on with its life: a hand leading two shaggy mules to the trough, the dry rattle of a winnow, the same sharp smell of clean dust and chaff as yesterday. She saw him coming and didn't pretend otherwise.\n\nHe told her plainly what the culvert had and hadn't — the bank held through the night, the drain mouth quiet since the lantern came out, the gouges on the arch old and picked clean, nothing coming or going above the water gate since dawn. And he asked her, the way the crew had put it to themselves all morning: what was she really paying for?\n\nShe listened with both hands on the gate bar until he was done, and something in her face settled rather than stirred, like a bill being read to the end.\n\n\"Oats,\" she said, \"in the far bin. Seven sacks gone wrong in the last fortnight, and I know what a rat does to a bin — this isn't a rat. It's what's been carrying them off whole.\" She looked past him down the lane, the way Osric had gone. \"Aldert's my sister's man's lodger, and he asked me for a hand and I gave it. That's the truth of what I'm paying for.\" The broom came off the post into her grip — not for use, just held. \"And I'll tell you the rest, since you asked straight. Whoever's emptied those bins has been doing it quiet for weeks, and this morning you tell me it stopped the same day the watch-house starts writing on slates.\" She tapped the bar once with a knuckle. \"That frightens me more than the thing in the ditch. Quiet things stop for a reason, and it isn't usually because of us.\"",
+  "where_before": {
+   "id": "loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+   "known_before": true,
+   "name": "old culvert under the willows past the greenway ditch",
+   "kind": "site",
+   "chain": "old culvert under the willows past the greenway ditch < Alderwatch < Valedorn Crown",
+   "reported": [
+    "dens down the culvert where it opens under the willows past the ditch; mud smeared on the stones where it drags its dinner home"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 2,
+    "at": "loc.alderwatch.grain_yard",
+    "evidence": "The grain-yard woman was at her gate with a broom leaning against the post and a basket of early grain-cakes covered against the flies",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+    "known_before": true,
+    "name": "old culvert under the willows past the greenway ditch",
+    "kind": "site",
+    "chain": "old culvert under the willows past the greenway ditch < Alderwatch < Valedorn Crown",
+    "reported": [
+     "dens down the culvert where it opens under the willows past the ditch; mud smeared on the stones where it drags its dinner home"
+    ]
+   },
+   {
+    "id": "loc.alderwatch.grain_yard",
+    "known_before": true,
+    "name": "grain-yard",
+    "kind": "site",
+    "chain": "grain-yard < Alderwatch < Valedorn Crown",
+    "reported": [
+     "the little hood went off toward the grain-yard after eating"
+    ]
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.grain_yard",
+    "refused_arrivals": [],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.grain_yard",
+    "refused_arrivals": [],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-12",
+  "player": "I tell Hollis, \"Then walk with me — I'm going up to Tallow's pond now, and I'll want a look at that drain with company.\"",
+  "reply": "\"That's company, then.\" Hollis pulled his sleeve down over the torn shoulder, called something short through the mill door — \"stay\" — and the dog's answer was a low grumble from the dark inside. \"He stays. He's no use to either of us up there.\"\n\nHe led at a miller's pace, up the path past his own wheel, where the water below turned clean and green and the water above carried its dead. He saw the roach riding the current edge and said nothing, but his jaw set, and once he reached out and turned a floating dace over with his boot toe, looked at the pale of its belly, and left it to go on down.\n\nThe sour smell thickened. By the bend where the third pond's foot came in sight it was a thing in the mouth, faintly metallic under the sourness, and the reeds here were brown to the knee from the water up. Hollis talked to fill it, or to keep from thinking — a word about his own two ponds below the mill and what a tainted channel did to them, a word about who'd be standing where to complain to whom once Barrowmill's water was half-dead. Then the pond rim rose before them and the talking stopped.\n\nThe pond lay grey and still under the midday, and along the near rim the fish lay belly-up past counting, rocking in the wind's small push — big carp and little dace together, a water boat moored to the bank by its painter among them, half-sunk in its own dead. The drain cut through the rim's foot, a stone-lined channel the width of a cart, and it ran — thin, as Hollis had said, but running, a finger of grey water slipping down toward the mills below, carrying its smell with it.\n\nAnd standing a dozen paces up the rim from the drain, one boot either side of a dead tench, was Tallow — a broad man gone grey at the temples, sleeves rolled, holding a long-handled drain hook that he'd stopped using. He'd heard them coming. He was looking at Alaric the way the carter had, the look that asked one question.\n\n\"Not the Watch,\" he said, before anything else. \"I know the Watch's coat. So either you're the crier's man, or you're a stranger with an interest, and I've had my fill of both today without answers.\" He set the hook head-down in the grass. \"You've come up from the channel. You've seen what's riding it. Then stand where you are and tell me what else you've seen, because from first light to this hour I've drained and I've watched and the water keeps coming down — and that man who was here at dawn, the big one—\" he nodded up the rim, toward the pond's far upper end, \"—went up along there and hasn't come past me since.\"",
+  "where_before": {
+   "id": "loc.alderwatch.holliss_mill_second_mill_down_channel",
+   "known_before": true,
+   "name": "Hollis's mill (second mill down-channel)",
+   "kind": "site",
+   "chain": "Hollis's mill (second mill down-channel) < Alderwatch < Valedorn Crown",
+   "reported": [
+    "on the channel between Barrowmill and the third mill, half a mile along the towpath"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 2,
+    "at": "new:third mill's pond rim",
+    "evidence": "Then the pond rim rose before them and the talking stopped",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.holliss_mill_second_mill_down_channel",
+    "known_before": true,
+    "name": "Hollis's mill (second mill down-channel)",
+    "kind": "site",
+    "chain": "Hollis's mill (second mill down-channel) < Alderwatch < Valedorn Crown",
+    "reported": [
+     "on the channel between Barrowmill and the third mill, half a mile along the towpath"
+    ]
+   },
+   {
+    "id": "loc.third_mills_pond_rim",
+    "known_before": false
+   },
+   {
+    "id": "new:third mill's pond rim",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.third_mills_pond_rim",
+    "refused_arrivals": [],
+    "created": [
+     "loc.third_mills_pond_rim<realm.valedorn_crown"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.holliss_mill_second_mill_down_channel",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.third_mills_pond_rim",
+    "refused_arrivals": [],
+    "created": [
+     "loc.third_mills_pond_rim<realm.valedorn_crown"
+    ]
+   }
+  }
+ },
+ {
+  "case": "case-13",
+  "player": "I slip through the side door with the keeper and pull it shut behind us.",
+  "reply": "The door scraped on its wooden rail and gave, and Alaric pushed the keeper through ahead of him — the old man ducking under the lintel with the bow still drawn and low — and came after, hauling the door back into its frame by the iron ring.\n\nIt shut with a soft thud and a click of the latch.\n\nDarkness first, then the dark made sense: pale bars of half-moon coming down through the shingle gap in the roof, dust and feather-down turning slowly in them. The interior was one big chamber of ladders and tiers, nesting holes in a mesh of split willow, the tiers climbing up into shadow. Somewhere above, pigeons murmured and shuffled, resettling.\n\nAlaric leaned his back against the door and listened. Bootless feet outside, but the yard cat's tread, close by the wall now — two slow steps, a pause, the crunch of it turning. Not at the door yet.\n\nThe keeper stood in the middle of the floor, breathing hard through his nose, and worked the arrow gently back onto the string's rest, not letting the tension off it. His eyes went up before anything else — up the inside wall to the gap in the roof, an arm's reach from the nearest beam, wide as a hay bale laid on its side.\n\n\"That's how she comes,\" he said, quietly, to the room as much as to Alaric. \"Been coming a while.\" The light of the bars caught the torn mesh on the second tier, a nesting hole with its willow slats ripped back, dry feathers still caught in the broken edge. Higher, in the crook of two rafters, a shape of flattened hay — a shallow hollow, and in it a dried pigeon's wing.\n\nThe old man's voice dropped. \"If the yard one sets to scratching at this door, we've time. Doors are doors. But that ridge beast—\" he tipped the arrow up toward the gap and the moonlight falling through it. \"That one's above us already, and this is her larder.\"\n\nBy the wall, the door's wood creaked once under a soft, deliberate weight pressing against the other side.",
+  "where_before": {
+   "id": "realm.valedorn_crown.guildhall_dovecote",
+   "known_before": true,
+   "name": "Guildhall dovecote",
+   "kind": "site",
+   "chain": "Guildhall dovecote < Valedorn Crown",
+   "reported": [
+    "the Guild's notice: Cull one feline predator at Guildhall dovecote"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "new:Dovecote interior",
+    "evidence": "Alaric pushed the keeper through ahead of him... and came after, hauling the door back into its frame",
+    "narrated": false
+   }
+  ],
+  "places": [
+   {
+    "id": "realm.valedorn_crown.guildhall_dovecote",
+    "known_before": true,
+    "name": "Guildhall dovecote",
+    "kind": "site",
+    "chain": "Guildhall dovecote < Valedorn Crown",
+    "reported": [
+     "the Guild's notice: Cull one feline predator at Guildhall dovecote"
+    ]
+   },
+   {
+    "id": "loc.dovecote_interior",
+    "known_before": false
+   },
+   {
+    "id": "new:Dovecote interior",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.dovecote_interior",
+    "refused_arrivals": [],
+    "created": [
+     "loc.dovecote_interior<realm.valedorn_crown.guildhall_dovecote",
+     "loc.dovecote_interior.roof_gap<loc.dovecote_interior"
+    ]
+   },
+   "P2": {
+    "ends_at": "realm.valedorn_crown.guildhall_dovecote",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.dovecote_interior",
+    "refused_arrivals": [],
+    "created": [
+     "loc.dovecote_interior<realm.valedorn_crown.guildhall_dovecote",
+     "loc.dovecote_interior.roof_gap<loc.dovecote_interior"
+    ]
+   }
+  }
+ },
+ {
+  "case": "case-14",
+  "player": "I whisper, \"We take the front door — quietly down the ladder and out before she drops through. Keep your knife hand free in case she's behind the churn.\"",
+  "reply": "The keeper took the ladder first, and Alaric came behind with his eyes up — that was the bargain of it, the old man's weight on the rungs and the dagger-man above him covering the drop.\n\nShe came as they crossed beneath.\n\nNo warning growl, no cry — just the light in the shingle hole going dark, a broad grey head wedging itself into the gap shoulders-first, shingles screeching along her flanks as she forced herself through where the morning had been. Boards cracked. Dust and grit rained past Alaric's cheek and he was at the bottom of the ladder before the rest of her followed, keeper stumbling at the last rung into the churn-scented dark of the dovecote floor.\n\n\"Away, away —\" the old man hissed, and there was no need. The gap was giving behind them, wood splintering down, the thud of her forequarters hitting the loft boards where two of them had stood a heartbeat before.\n\nThe split door was an arm's length off. The keeper hit it with his shoulder, put his eye to the crack — a short, grinding moment — then hauled on the bar and pulled.\n\nMidday came in grey and flat over the dooryard. Gravel, weeds, the split halves of the door swinging wide. No paws, no drag, no churn where the light touched — the churn stood behind the house where it had always stood, and nothing moved between the door and the wall that hid the rest of the yard. Only the dovecote birds battering at their tiers, and overhead, behind them now, the sound of a big body gathering itself on the loft floor.\n\nThe keeper stepped back against the doorframe, one hand beckoning Alaric through, the other held out flat — wait, or go, and quickly. \"Front's open ground to the wall,\" he breathed. \"She'll be off your head before you're two steps gone. Run low.\"",
+  "where_before": {
+   "id": "loc.dovecote_interior",
+   "known_before": true,
+   "name": "Dovecote interior",
+   "kind": "interior",
+   "chain": "Dovecote interior < Guildhall dovecote < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "new:Dovecote dooryard",
+    "evidence": "The split door was an arm's length off. The keeper hit it with his shoulder... then hauled on the bar and pulled.",
+    "narrated": false
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.dovecote_interior",
+    "known_before": true,
+    "name": "Dovecote interior",
+    "kind": "interior",
+    "chain": "Dovecote interior < Guildhall dovecote < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.dovecote_dooryard",
+    "known_before": false
+   },
+   {
+    "id": "new:Dovecote dooryard",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.dovecote_dooryard",
+    "refused_arrivals": [],
+    "created": [
+     "loc.dovecote_dooryard<realm.valedorn_crown.guildhall_dovecote"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.dovecote_interior",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.dovecote_dooryard",
+    "refused_arrivals": [],
+    "created": [
+     "loc.dovecote_dooryard<realm.valedorn_crown.guildhall_dovecote"
+    ]
+   }
+  }
+ }
+]

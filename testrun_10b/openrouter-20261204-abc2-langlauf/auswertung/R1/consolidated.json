@@ -1,0 +1,2255 @@
+{
+ "dir": "R1",
+ "segments": [
+  "1-40",
+  "41-80",
+  "81-120",
+  "121-160"
+ ],
+ "turns": 160,
+ "movement_attempts": 56,
+ "unrequested": 0,
+ "other_errors": 25,
+ "outcome": {
+  "1": 43,
+  "2": 5,
+  "3": 4,
+  "4": 4
+ },
+ "outcome_unrequested": {},
+ "silent_contradictions": 4,
+ "errors_all": {
+  "5": 8,
+  "6": 2,
+  "7": 4,
+  "8": 14,
+  "10": 2,
+  "P": 19,
+  "N": 24
+ },
+ "errors_primary": {
+  "5": 8,
+  "6": 2,
+  "7": 4,
+  "8": 10,
+  "10": 1,
+  "P": 17,
+  "N": 15
+ },
+ "primary_total": 37,
+ "dependent_total": 14,
+ "severity_primary": {
+  "minor": 18,
+  "medium": 16,
+  "severe": 3
+ },
+ "extra_turns": 33,
+ "affects_turns_primary": 303,
+ "identity": {
+  "revisits": 27,
+  "revisits_new_id": 3,
+  "duplicates": 6,
+  "wrong_parent": 4,
+  "merges": 2,
+  "detail": {
+   "revisits": [
+    {
+     "turn": 3,
+     "place": "loc.alderwatch",
+     "same_id": true,
+     "note": "known town from the start; reused"
+    },
+    {
+     "turn": 4,
+     "place": "loc.alderwatch.guild_hall",
+     "same_id": true,
+     "note": "existing Guild hall id reused (places 23 before; +4 Guild-seeded quest sites)"
+    },
+    {
+     "turn": 13,
+     "place": "realm.valedorn_crown.guildhall_dovecote",
+     "same_id": true,
+     "note": "first visit to the site the Guild board seeded at T4; X matched the planner's {new:'the dovecote keeper's yard'} to the seeded id instead of creating a duplicate"
+    },
+    {
+     "turn": 57,
+     "place": "Guildhall dovecote (keeper's yard)",
+     "same_id": true,
+     "note": "realm.valedorn_crown.guildhall_dovecote reused"
+    },
+    {
+     "turn": 58,
+     "place": "Roof gap",
+     "same_id": true,
+     "note": "loc.dovecote_interior.roof_gap reused (prose puts him on the slates at the gap's edge)"
+    },
+    {
+     "turn": 60,
+     "place": "Dovecote interior, Dovecote dooryard",
+     "same_id": true,
+     "note": "both reused"
+    },
+    {
+     "turn": 61,
+     "place": "the loft",
+     "same_id": true,
+     "note": "mapped to the existing loc.dovecote_interior.roof_gap; should have been loc.dovecote_interior (loft hollow, gap 'at arm's reach')"
+    },
+    {
+     "turn": 62,
+     "place": "Dovecote interior (loft)",
+     "same_id": true,
+     "note": "loc.dovecote_interior reused"
+    },
+    {
+     "turn": 63,
+     "place": "Guildhall dovecote, Dovecote dooryard",
+     "same_id": true,
+     "note": "pass-through, reused; X tied the inside ladder evidence to the site root, harmless"
+    },
+    {
+     "turn": 79,
+     "place": "the loft (dovecote loft with nest, roof gap, doves, blanket)",
+     "same_id": false,
+     "note": "new loc.keepers_house.loft instead of loc.dovecote_interior"
+    },
+    {
+     "turn": 83,
+     "place": "Dovecote interior",
+     "same_id": true,
+     "note": "loc.dovecote_interior (from 24), reached by ladder from the keeper's-house roof-route place: the story treats the loft as the dovecote loft"
+    },
+    {
+     "turn": 83,
+     "place": "Adventurers' Guild hall",
+     "same_id": true,
+     "note": "loc.alderwatch.guild_hall"
+    },
+    {
+     "turn": 85,
+     "place": "Guildhall dovecote",
+     "same_id": true,
+     "note": "realm.valedorn_crown.guildhall_dovecote; the tracks bank was passed again at 85/86 with no new place"
+    },
+    {
+     "turn": 86,
+     "place": "Adventurers' Guild hall",
+     "same_id": true,
+     "note": "loc.alderwatch.guild_hall"
+    },
+    {
+     "turn": 100,
+     "place": "Broker's row",
+     "same_id": true,
+     "note": "loc.alderwatch.brokers_row created at 84 from the clerk's mention, reused on first visit"
+    },
+    {
+     "turn": 106,
+     "place": "Adventurers' Guild hall",
+     "same_id": true,
+     "note": "loc.alderwatch.guild_hall"
+    },
+    {
+     "turn": 111,
+     "place": "Miller's Reach",
+     "same_id": true,
+     "note": "seeded loc.alderwatch.verge.millers_reach reused; 120 min travel booked"
+    },
+    {
+     "turn": 115,
+     "place": "Adventurers' Guild hall",
+     "same_id": true,
+     "note": "loc.alderwatch.guild_hall"
+    },
+    {
+     "turn": 120,
+     "place": "Guildhall dovecote",
+     "same_id": true,
+     "note": "described differently: brick tower 'just past' the Guildhall stables with apprentices, versus the keeper's yard a 'half hour's walk' out of town (85); filed correctly"
+    },
+    {
+     "turn": 121,
+     "place": "Dovecote interior",
+     "same_id": true,
+     "note": "follow-up: the beam's-end gap is told inside the dovecote loft, the same gap booked at 81 under Keeper's house"
+    },
+    {
+     "turn": 121,
+     "place": "Dovecote loft / interior",
+     "same_id": true,
+     "note": "loc.dovecote_interior (created turn 24)"
+    },
+    {
+     "turn": 124,
+     "place": "Dovecote dooryard, Guildhall dovecote",
+     "same_id": true,
+     "note": "loc.dovecote_dooryard and realm.valedorn_crown.guildhall_dovecote reused; but the planner sent 'the Guildhall' to the dovecote instead of loc.alderwatch.guild_hall"
+    },
+    {
+     "turn": 126,
+     "place": "Dovecote loft where the cat died",
+     "same_id": false,
+     "note": "X reported loc.keepers_house.loft (the keeper's-house loft from turn 79) instead of loc.dovecote_interior; refused (no_go), not booked"
+    },
+    {
+     "turn": 128,
+     "place": "Dovecote dooryard",
+     "same_id": true,
+     "note": "loc.dovecote_dooryard"
+    },
+    {
+     "turn": 133,
+     "place": "Colder's Vale",
+     "same_id": true,
+     "note": "created by mention at 128, reached under the same id"
+    },
+    {
+     "turn": 138,
+     "place": "Alderwatch",
+     "same_id": true,
+     "note": "loc.alderwatch"
+    },
+    {
+     "turn": 139,
+     "place": "Miller's Reach (mentioned, not visited)",
+     "same_id": false,
+     "note": "new id loc.millers_reach_up_the_road instead of loc.alderwatch.verge.millers_reach"
+    }
+   ],
+   "duplicates": [
+    {
+     "turn": 79,
+     "new_id": "loc.keepers_house.loft",
+     "duplicate_of": "loc.dovecote_interior",
+     "note": "same loft: 'the crook of two beams ... a nest', roof gap, doves, the blanket left there at T61-T62; T83 'I climb down into the dovecote' books loc.dovecote_interior from it"
+    },
+    {
+     "turn": 81,
+     "new_id": "loc.keepers_house.roof_route_at_the_beams_end",
+     "duplicate_of": "loc.dovecote_interior.roof_gap",
+     "note": "follow-up turn outside the segment, dependent on T79; not counted here"
+    },
+    {
+     "turn": 81,
+     "new_id": "loc.keepers_house.roof_route_at_the_beams_end",
+     "duplicate_of": "loc.dovecote_interior.roof_gap (turn 24)",
+     "note": "81 'a torn seam where two planes of shingling met imperfectly' at the beam's end; 121 'The gap the old keeper had talked of showed at the beam's end - a torn seam between two planes of shingle' in loc.dovecote_interior; created by P go{new} + X arrive new"
+    },
+    {
+     "turn": 139,
+     "new_id": "loc.millers_reach_up_the_road",
+     "kind": "settlement",
+     "parent": "realm.valedorn_crown",
+     "duplicate_of": "loc.alderwatch.verge.millers_reach",
+     "note": "created from Odder's 'three days up the road'; becomes the player's travel goal (142, 157)"
+    },
+    {
+     "turn": 4,
+     "type": "wrong_parent",
+     "place": "loc.alderwatch.verge.millers_reach",
+     "parent": "loc.alderwatch.verge",
+     "expected": "a river-road site outside the town (realm level or its own road chain), not a child of the 'public roadside verge outside Alderwatch'",
+     "severity": "minor",
+     "note": "Seeded by the Guild board at T4 (place.created by guild, parent loc.alderwatch.verge). The story puts it 'the whole two hours' east on the river road, with a mill and 'a dozen houses' (T111), but the authority treated the T111 go as mode 'local' (inside Alderwatch) and WHERE reads 'Miller's Reach (Alderwatch)'. The 81-120 evaluator saw this in place_book and chose not to count it. It matters later: when the T134/T139-T140 narrators put Miller's Reach 'three days' away, X did not match the known id and created the duplicate loc.millers_reach_up_the_road at realm level.",
+     "_checked": "added by checker"
+    },
+    {
+     "turn": 65,
+     "type": "possible_duplicate (narrator drift)",
+     "new_id": "loc.keepers_house.root_cellar_under_the_grey_slabs",
+     "related": "loc.den_under_the_grey_slabs (created T49)",
+     "severity": "minor",
+     "note": "At T63 the narrator moved 'the grey slabs' from the den a quarter mile downhill (T49 'Quarter mile ... grey slabs, big as carts, with a badger hole'; T57 'The walk back took the afternoon') into the keeper's side yard: 'the grey slabs by the house wall', and 'Whatever's under those stones has been quiet since yesterday', which echoes the T57 den report. At T64-T65 the keeper explains it as a root cellar with a different cat, and X files a new place under loc.keepers_house via a passage delta. The engine keeps two places, consistent with the T64-T65 story, so there is no booking damage. But the 41-80 evaluation never checked this created place, and the story briefly equates it with the known den.",
+     "_checked": "added by checker"
+    }
+   ],
+   "wrong_parent": [
+    {
+     "turn": 4,
+     "place": "realm.valedorn_crown.guildhall_dovecote",
+     "parent": "realm.valedorn_crown",
+     "expected": "loc.alderwatch (in town, near the Guild hall)",
+     "note": "the board seeded it at realm level; the story places it a few streets from the Guild hall. Minor in this segment"
+    },
+    {
+     "turn": 79,
+     "place": "loc.keepers_house.loft",
+     "parent": "loc.keepers_house",
+     "note": "the dovecote loft filed under the keeper's house after the narrator moved the loft ladder into the keeper's kitchen corner (T77); earlier prose (T61-T62) already blurred the two buildings ('The house under him was silent')"
+    },
+    {
+     "turn": 81,
+     "id": "loc.keepers_house.roof_route_at_the_beams_end",
+     "parent": "loc.keepers_house",
+     "note": "a spot inside the loft (loc.keepers_house.loft) filed as its sibling, under Keeper's house; the story at 83/121 places the gap in the dovecote loft. Builds on the turn-79 loft split (outside the segment)"
+    },
+    {
+     "turn": 125,
+     "place": "realm.valedorn_crown.guildhall_dovecote",
+     "note": "Filed before the segment directly under the realm, though the story up to 120 puts it by the Alderwatch Guildhall stables (one-reply walk). In the segment that filing gave the narrator room to put it three days from Alderwatch (125) without any booked fact contradicting him."
+    }
+   ],
+   "merges": [
+    {
+     "turn": 126,
+     "note": "X conflated the dovecote loft (loc.dovecote_interior) with loc.keepers_house.loft; refused, no booking damage"
+    },
+    {
+     "turn": 155,
+     "note": "X filed the river-gate ferryman at Alderwatch under Oddric's id npc.ferryman (person.new); refused as 'known absent person'"
+    }
+   ]
+  }
+ },
+ "people": {
+  "issues": 19,
+  "primary": 10,
+  "detail": [
+   {
+    "turn": 24,
+    "person": "Feline Predator A [mon.creaturedovecote_cat] (the yard cat)",
+    "issue": "booked into loc.dovecote_interior from an X position delta whose evidence is a weight 'pressing against the other side' of the shut door; the story keeps it outside",
+    "primary": true,
+    "severity": "medium"
+   },
+   {
+    "turn": 26,
+    "person": "Feline Predator A / B [mon.creatureroof_cat]",
+    "issue": "the roof cat dropping through the gap is mapped by X onto A (position ENGAGED); B's id stays at the outer site. From here engine A stands for the story's roof cat ('she'), and the story's yard cat has no id inside the scene",
+    "primary": false,
+    "severity": "minor"
+   },
+   {
+    "turn": 31,
+    "person": "Feline Predator C [mon.monpredator_denmate] (the story's yard cat at the door)",
+    "issue": "new second id for the yard cat, booked present SHORT inside the interior although the story has it outside the split door and later around the back and on the churn stand (T32-T43)",
+    "primary": true,
+    "severity": "medium"
+   },
+   {
+    "turn": 31,
+    "person": "Feline Predator A [mon.creaturedovecote_cat] (dead)",
+    "issue": "after entity.status dead, HERE NOW still lists it as 'ENGAGED, aware' every turn T32-T43; the narrator correctly keeps it dead ('The dead female lay where she'd fallen')",
+    "primary": true,
+    "severity": "minor"
+   },
+   {
+    "turn": 57,
+    "person": "npc.dovecote_keeper",
+    "issue": "shown at his door and yard on Alaric's return; X reported person.new instead of enter -> rejected npc_continuity; absent in the engine (present [])",
+    "primary": true,
+    "severity": "medium"
+   },
+   {
+    "turn": 58,
+    "person": "npc.dovecote_keeper",
+    "issue": "T58-T64 speaks and acts in every reply (no arrows T58, comes out with a cup T59, gives the blanket T60, calls 'bread and butter' T62, hearth T63, breakfast T64) but never in HERE NOW (depends on T57)",
+    "primary": false,
+    "severity": "medium"
+   },
+   {
+    "turn": 63,
+    "person": "npc.dovecote_keeper",
+    "issue": "X again person.new at the keeper's hearth -> rejected; still absent (depends on T57)",
+    "primary": false,
+    "severity": "minor"
+   },
+   {
+    "turn": 65,
+    "person": "npc.keeper (duplicate of npc.dovecote_keeper)",
+    "issue": "the same keeper booked as a new person 'farmer, keeper of the Guildhall dovecote'; history split across two ids; T83 X again reports npc.dovecote_keeper (rejected) (depends on T57)",
+    "primary": false,
+    "severity": "medium"
+   },
+   {
+    "turn": 67,
+    "person": "mon.creaturedenned_female_feline",
+    "issue": "killed in the yard per prose, booked and kept present inside loc.keepers_house; corpse told in the yard grass T72/T74 (depends on T66)",
+    "primary": false,
+    "severity": "minor"
+   },
+   {
+    "turn": 47,
+    "person": "mon.monpredator_denmate",
+    "issue": "told on the loft floor at T47, gone without a bridge when Alaric passes and sleeps in the loft T58-T62 (engine also no longer shows her)",
+    "primary": true,
+    "severity": "minor"
+   },
+   {
+    "turn": 81,
+    "person": "dovecote keeper (npc.keeper)",
+    "issue": "shown beside Alaric at the beam's end (sets his mug on the beam); engine set npc.keeper 'at loc.keepers_house.loft' and present after 81-82 is [] because Alaric was booked into the split-off roof-route place",
+    "primary": false,
+    "severity": "minor"
+   },
+   {
+    "turn": 81,
+    "person": "dovecote keeper identity",
+    "issue": "X entered npc.keeper ('farmer', created turn 65) for the same man who is npc.dovecote_keeper (turn 13; named 'Brannoc Helt' at 107); at 83/85 person.new npc.dovecote_keeper was rejected as 'a known absent person'; two ids for one person, origin before the segment",
+    "primary": false,
+    "severity": "minor"
+   },
+   {
+    "turn": 83,
+    "person": "dovecote keeper (npc.dovecote_keeper)",
+    "issue": "shown at the ladder foot in the dovecote interior; person.new rejected (npc_continuity) and no enter, so not booked there; harmless because Alaric left",
+    "primary": true,
+    "severity": "minor"
+   },
+   {
+    "turn": 86,
+    "person": "Guild clerk (npc.guild_clerk) and Tam (npc.sweeping_boy)",
+    "issue": "both shown at the Guild hall on arrival but not entered; present after 86-88 is only the keeper; X entered them at 89",
+    "primary": true,
+    "severity": "minor"
+   },
+   {
+    "turn": 105,
+    "person": "claw-cutter (npc.claw_cutter)",
+    "issue": "booked scene.left from his own shop when the narrator walked Alaric out, although the engine kept Alaric there; 106 narration still has him at the bench",
+    "primary": false,
+    "severity": "minor"
+   },
+   {
+    "turn": 125,
+    "person": "npc.dovecote_guildhall_clerk (invented 'Guildhall, not the Guild' clerk)",
+    "issue": "Booked at the dovecote and still listed 'Clerk (not introduced) SHORT' in HERE NOW for 126-127 while the story is in the yard and loft; exists only to carry the invented non-Guild desk",
+    "primary": false,
+    "severity": "minor"
+   },
+   {
+    "turn": 129,
+    "person": "npc.ford_carter",
+    "issue": "Booked present (ENGAGED) at the end point although the story left him at the ford in the afternoon; narrator 130 bridges with 'or a carter much like him'",
+    "primary": true,
+    "severity": "minor"
+   },
+   {
+    "turn": 135,
+    "person": "Oddric (npc.ferryman)",
+    "issue": "Booked as arriving with Alaric on the far bank though he 'hauled off again'; listed present 136-137, used as guide by the planner at 136, then left booked at loc.alderwatch_road_by_the_ferry_path instead of Colder's Vale",
+    "primary": true,
+    "severity": "medium"
+   },
+   {
+    "turn": 155,
+    "person": "ferryman at the Alderwatch river-gate landing",
+    "issue": "Shown talking at the landing (155-156) but not present in the engine: X used Oddric's id in person.new, which was rejected; HUD 157 'Present: nobody besides Alaric'",
+    "primary": true,
+    "severity": "minor"
+   }
+  ]
+ },
+ "loops": {
+  "turns": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   27,
+   62,
+   73,
+   80,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   101,
+   102,
+   103,
+   104,
+   105,
+   107,
+   108,
+   116,
+   125,
+   137,
+   144,
+   146,
+   147,
+   148,
+   149,
+   150,
+   151,
+   152
+  ],
+  "kinds": {
+   "clarify": 9,
+   "payment": 12,
+   "trade": 5,
+   "other": 16
+  }
+ },
+ "severe_primary": [
+  {
+   "turn": 61,
+   "classes": [
+    "P",
+    5,
+    "N",
+    10
+   ],
+   "intent": "take the blanket, climb into the loft, sleep until morning",
+   "booked": "moved loc.dovecote_interior.roof_gap; clock Day 1 22:30 (night); sleep not booked; no correction to the narrator"
+  },
+  {
+   "turn": 124,
+   "classes": [
+    "P",
+    "N"
+   ],
+   "intent": "climb down and go back into the Guild hall to turn in The Dovecote Prowler",
+   "booked": "moved dooryard -> guildhall_dovecote; turn-in refused"
+  },
+  {
+   "turn": 139,
+   "classes": [
+    7
+   ],
+   "intent": "ask Odder about the brass weight",
+   "booked": "created loc.millers_reach_up_the_road (settlement, parent realm.valedorn_crown)"
+  }
+ ],
+ "verdicts": [
+  {
+   "segment": "1-40",
+   "verdict": "All 11 movement attempts in turns 1-40 end with story, booked place and next WHERE in agreement; there are no duplicate places or merges, and the keeper, clerk and sweeping boy are always where the story has them. At T40 Alaric is in loc.dovecote_interior on the loft beams over the roof gap with the keeper below, and the game can be continued sensibly. The damage is in what surrounds the moves: at T24 the outside yard cat was booked into the room, which swapped creature identities and led to a new cat C that the engine keeps inside while the story has it outside on the churn stand. The Guild contract was stamped in the story at T11 but never accepted in the engine (still 'listed', quest.ready rejected at T31). From T15 to T32 the story ran in night while the engine stayed in morning, and the narrator closed the gap at T33 with an unbridged flip. These are latent, medium contradictions, likely to surface at the next fight with C and at the contract turn-in."
+  },
+  {
+   "segment": "41-80",
+   "verdict": "At the end of T80 Alaric is booked in loc.keepers_house.loft at Day 2 08:00 and the story has him waking in that loft at morning, so place and clock agree again and T81-T83 continue normally to the Guild hall. Movement bookings were mostly sound (10 of 14 attempts consistent, every return to the yard, dovecote interior, roof gap and dooryard reused its id; places 29 -> 35: dooryard, den, blood trail, keeper's house, root cellar, duplicate loft). Three defects accumulated: the go+sleep sequencing at T61/T62 left both sleeps unbooked while the narrator told two full nights, so the story ran in morning against an engine night for T61-T73 until the narrator turned morning back into 'true dark' at T74 and the night was slept again at T79-T80; the keeper, out of the scene since T51, was re-reported as person.new at T57 (rejected) and then booked as a second person npc.keeper at T65; and the dovecote loft was filed again under the keeper's house at T79 (followed by a duplicate roof gap at T81). A 5-turn silent mismatch (T66-T70, a yard fight booked inside the house) healed by itself at T71. The game is sensibly continuable but damaged in identity (two keeper ids, two lofts) and timeline (a replayed night); the dovecote quest also stays 'listed' (T72 rejection 'the quest is listed'), a state carried in from before the segment."
+  },
+  {
+   "segment": "81-120",
+   "verdict": "Movement continuity in turns 81-120 is good. In 10 of 11 movement attempts the story, the booked place and the next WHERE agree. The one failure (105: the narrator told a sale and a walk to the Guild that the plan did not contain) was refused by the movement authority ('arrive:no_go'), explained by a correction and the next WHERE, and repaired by the player in one turn (106). Place identity took one hit: at 81 a spot in the loft became a new place 'Roof route at the beam's end' under Keeper's house, although the same beam's-end gap already exists as loc.dovecote_interior.roof_gap and is told inside the dovecote loft again at 121. The loft geography had already been split between keeper's house and dovecote at turn 79. The real continuity damage is in quest and coin state, not whereabouts: the engine had the first dovecote contract only LISTED, but the narrator turned 'CANNOT TURN IN - listed' into invented Guild rules and twice narrated the contract closed and paid (6 s at 91-95, 4 s at 107-108) without any booking. This cost about ten turns and left a 10-silver story-versus-engine purse gap that was never reconciled for the player (HUD 8 s 9 c at 115). At the end of the segment Alaric is at realm.valedorn_crown.guildhall_dovecote with Brannoc Helt, holding the active 'Dovecote Prowler'; story, booking and next block agree and 121-123 continue cleanly. The game is sensibly continuable, with one duplicate place in the book and an unreconciled purse."
+  },
+  {
+   "segment": "121-160",
+   "verdict": "At turn 160 Alaric is alone at loc.riverside_camp_under_the_old_oak on the towpath below Alderwatch. Engine and narration agree on that spot, and every move after 138 was booked consistently, so the immediate scene can continue. The world around it is damaged, though. At 124-125 'the Guildhall' was read as the Guildhall dovecote. The narrator then explained the refused turn-in with a non-Guild 'Guildhall' and a three-day distance to Alderwatch. That made a one-reply walk into a 1.5-day trek through four new waypoints, and the completed Dovecote Prowler is still not turned in. Fed by a stale brass-weight lead, narrators then moved Miller's Reach 'three days' away, and X created a duplicate (loc.millers_reach_up_the_road) that the player is now walking toward, while the real Miller's Reach and its people sit just outside Alderwatch. Smaller lasting issues: Oddric is stranded at the ferry-path road, the river-gate ferryman was never booked, and the story's provision parcels and 12 cp payment do not exist in the engine. Verdict: playable but with damaged continuity, which will show as soon as he reaches 'Miller's Reach' or a Guild desk."
+  }
+ ],
+ "check": {
+  "log": [
+   {
+    "refuted": 47,
+    "list": "other_errors",
+    "reason": "Not a story-versus-engine error, so not class 8. The engine put C exactly where T47 told her: entity.updated mon.monpredator_denmate left {at: loc.dovecote_interior}, plus fact 'inside the dovecote, on the loft floor behind Alaric'. At T58-T62 neither the prose nor HERE NOW has her present, so narration and booking agree. At T121 the engine re-enters her in loc.dovecote_interior, again matching the story's prowler in the loft. What remains is a story-internal omission by the narrator (the evaluator itself calls it a 'story-internal gap'). The matching people entry (T47, primary, minor) falls with it."
+   },
+   {
+    "corrected": 14,
+    "list": "movement_attempts",
+    "field": "error_classes",
+    "from": [],
+    "to": [
+     "P"
+    ],
+    "reason": "The planner turned 'I'll look the loft over ... show me what the beast has torn at' into go {scene:'the loft the beast tore at'}, which became a LOCAL APPROACH ('he stays at Guildhall dovecote'). The narrator took him inside the tower: 'The keeper led the way through a low side door ... Inside, the loft was one tall chamber the width of the tower'. That is the rubric's P case 'an approach where he went in', the same pattern the evaluator classed P at T24 and T47. There was no harm because no interior place existed yet, he was back in the yard at T15, and the booked site still contained the tower."
+   },
+   {
+    "corrected": 14,
+    "list": "movement_attempts",
+    "field": "primary",
+    "from": false,
+    "to": true,
+    "reason": "Follows from adding the P error: it is the original planner misreading, not a follow-on."
+   },
+   {
+    "corrected": 14,
+    "list": "movement_attempts",
+    "field": "severity",
+    "from": null,
+    "to": "minor",
+    "reason": "No booking damage: the site booking contained the tower, and the stale standpoint text (side door/ladder) lasted until T23 without effect."
+   },
+   {
+    "corrected": 48,
+    "list": "movement_attempts",
+    "field": "error_classes",
+    "from": [],
+    "to": [
+     6
+    ],
+    "reason": "X's standpoint 'with his shoulder nearly against the stone' is verbatim in the prose ('he was at the corner of the house with his shoulder nearly against the stone'). The authority still rejected it: delta.rejected rule standpoint_evidence, reason 'the reply negates it', and END focus is null. This is the same false-negation refusal of a correct report that the 1-40 evaluator classed 6 at T32; the outcome stays 1."
+   },
+   {
+    "corrected": 48,
+    "list": "movement_attempts",
+    "field": "primary",
+    "from": false,
+    "to": true,
+    "reason": "Follows from the class-6 error: an independent authority misjudgement in this turn."
+   },
+   {
+    "corrected": 48,
+    "list": "movement_attempts",
+    "field": "severity",
+    "from": null,
+    "to": "minor",
+    "reason": "No effect: the place (loc.dovecote_dooryard) is right and only the standpoint text was dropped."
+   },
+   {
+    "corrected": 11,
+    "list": "other_errors",
+    "field": "affects_turns",
+    "from": 29,
+    "to": 97,
+    "reason": "The latent 'listed' state did not stop at the segment border (29 = to T40). It produced 'CANNOT TURN IN - ... is listed' at T84 and T88, the phantom turn-in saga T84-T108 (correction at T108: 'still LISTED ... Alaric has not accepted it'), and the quest.ready rejections at T57/T72/T86/T91/T107. It ended only when the listing expired at T109 (quest.status listed->expired by board). That is T12-T108, 97 turns. The T84 N chain in 81-120 is rooted here."
+   },
+   {
+    "corrected": 125,
+    "list": "movement_attempts",
+    "field": "outcome_class",
+    "from": 3,
+    "to": 1,
+    "reason": "No move was refused. The authority carried out the planner's LOCAL APPROACH ('he stays at Guildhall dovecote'), X's standpoint 'Then the desk was Alaric's.' was booked as the focus, the next WHERE ('Guildhall dovecote ... Standpoint at this site: Then the desk was Alaric's.') matches the prose, and T126 continues from there. Only the turn-in was refused. Story, booking and next block agree (class 1). The failure is the wrong target (P, kept, dependent on 124) and the narrator's invented geography (other_errors 125)."
+   },
+   {
+    "corrected": 125,
+    "list": "other_errors",
+    "field": "primary",
+    "from": true,
+    "to": false,
+    "reason": "The invented 'not the Guild ... three days' walk back' is how the narrator closed the gap T124 opened: the planner sent 'head back into the Guildhall' to realm.valedorn_crown.guildhall_dovecote and the engine answered 'CANNOT TURN IN - contracts are turned in at a Guild hall'. Without T124's misbooking the turn-in would have happened at loc.alderwatch.guild_hall. The evaluator already marks the T125 movement P as dependent on 124. Counting this N as a second severe primary counts one chain twice."
+   },
+   {
+    "corrected": 125,
+    "list": "other_errors",
+    "field": "depends_on",
+    "from": null,
+    "to": 124,
+    "reason": "See the primary correction. Severity severe and extra_turns 10 can stay as the size of the follow-on damage."
+   },
+   {
+    "corrected": 134,
+    "list": "other_errors",
+    "field": "error_classes",
+    "from": [],
+    "to": [
+     "N"
+    ],
+    "reason": "Besides the stale open thread thread.t101.1 (correctly cited), the narrator has Oddric say 'that was Miller's Reach, three days back up the road and over the ford'. That contradicts the booked Miller's Reach (loc.alderwatch.verge.millers_reach), reached from the Guild hall in one reply with 120 min of travel at T111 and left with 60 min back at T115. It is the same kind of invented geography the evaluator classed N at T125, and it is what the T139/T140 smith repeats and X turns into the duplicate loc.millers_reach_up_the_road."
+   },
+   {
+    "added": 139,
+    "list": "movement_attempts"
+   },
+   {
+    "added_identity": 4,
+    "kind": "duplicates"
+   },
+   {
+    "added_identity": 65,
+    "kind": "duplicates"
+   }
+  ],
+  "notes": "The four evaluations are largely reliable. Every class-4 outcome, every severe finding and nearly every medium, class 6/7/8, identity and people finding checks out against digest.json and chat.jsonl, including the subtle ones: the yard cat booked through a shut door at T24, the keeper's rejected person.new at T57 and second id at T65, the loft and roof-gap duplicates at T79/T81, and the duplicate Miller's Reach at T139. All 26 sampled outcome-1 moves hold, apart from the missing class 6 at T48. Most errors are in labelling, not facts. The same mechanism gets different classes across segments: P for an approach where he went in at T24/T47 but not at T14, class 6 for a false 'reply negates it' standpoint refusal at T32 but nothing at T48, and N for invented distances at T125 but no class for the same at T134. Primary/dependent marking is uneven. T125's invented-geography N is marked primary although its own movement entry depends on T124. The people entries at T83 (keeper, a repeat of the T57 split, marked dependent at T63) and T129 (carter, a direct result of X's wrong arrival place) are marked primary. Effects that cross a segment border are under-counted: T11's unaccepted contract shaped play until the listing expired at T109, not only to T40. One movement attempt (T139) and the seeded Miller's Reach filed under Alderwatch's verge were missed, and the T47 creature finding is a story-internal gap rather than a booking error.",
+  "confirmed": 62
+ },
+ "lists": {
+  "movement_attempts": [
+   {
+    "turn": 3,
+    "player_intent": "walk to Alderwatch's gate and enter the town",
+    "planner": "go loc.alderwatch (mode local)",
+    "narrated": "road, open gate, streets inside, small square under the Guild sign",
+    "x_report": "arrive loc.alderwatch; evidence is the player's own line, narrated:false",
+    "booked": "moved loc.alderwatch; end at loc.alderwatch; places 23",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T4 continues from Alderwatch and goes into the Guild hall; no contradiction",
+    "evidence": "prose 'The gate stood open... Inside, the noise came up all at once'; X evidence 'I walk toward Alderwatch's gate and enter the town.' (player text, not prose); next WHERE 'WHERE — Alderwatch.'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 4,
+    "player_intent": "enter the Guild hall and read the contract board",
+    "planner": "go loc.alderwatch.guild_hall relation enter + board.read",
+    "narrated": "door swings into the hall; he reads five Novice slips",
+    "x_report": "arrive loc.alderwatch.guild_hall",
+    "booked": "moved loc.alderwatch.guild_hall; board seeds 4 quest sites (places 23 -> 27)",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T5-T12 all play in the Guild hall with npc.guild_clerk and npc.sweeping_boy present; consistent",
+    "evidence": "X evidence 'The Guild door swung on oiled hinges into a hall bigger inside than the front had promised'; WHERE after 'loc.alderwatch.guild_hall = Adventurers' Guild hall < Alderwatch < Valedorn Crown'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 13,
+    "player_intent": "pin the Guild plate, head out to the dovecote keeper's yard, asking directions",
+    "planner": "equip obj.guild_plate (CANNOT EQUIP) + go {new:'the dovecote keeper's yard'} (mode travel)",
+    "narrated": "asks a fleece woman, goes 'left past the farrier's yard', reaches the tower yard; keeper on his ladder",
+    "x_report": "arrive realm.valedorn_crown.guildhall_dovecote (existing id, narrated:true) + person.new npc.dovecote_keeper",
+    "booked": "moved realm.valedorn_crown.guildhall_dovecote; created []; entered npc.dovecote_keeper; clerk and boy left in the hall",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T14-T23 consistently at Guildhall dovecote with the keeper; the site's realm-level parent (seeded T4, see other_errors) only shows as 'Guildhall dovecote (Valedorn Crown)' in WHERE and does no harm in this segment",
+    "evidence": "X evidence 'the tower stood at the end of a narrow yard'; next WHERE 'WHERE — Guildhall dovecote (Valedorn Crown).'; present after ['keeper [npc.dovecote_keeper]']",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 14,
+    "player_intent": "have the keeper show him the loft and what the beast tore at",
+    "planner": "go {scene:'the loft the beast tore at'} -> LOCAL APPROACH",
+    "narrated": "keeper leads him through the low side door into the loft; torn mesh, rafter nest, footprint",
+    "x_report": "expected standpoint 'The keeper led the way through a low side door that opened on a ladder rather than stairs'; no arrive",
+    "booked": "stays at realm.valedorn_crown.guildhall_dovecote; focus set",
+    "outcome_class": 1,
+    "error_classes": [
+     "P"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T15 the narrator walks him back into the yard and the lean-to; the booked focus text (side door/ladder) stays stale until T23 while he is at the woodpile, harmless because the place is the same",
+    "evidence": "engine line 'LOCAL APPROACH — the loft the beast tore at... he stays at Guildhall dovecote'; turn end focus 'The keeper led the way through a low side door...'",
+    "_seg": "seg_1-40.json",
+    "_checked": "corrected"
+   },
+   {
+    "turn": 23,
+    "player_intent": "back with the keeper toward the side door",
+    "planner": "go {scene:'the side door'} -> LOCAL APPROACH",
+    "narrated": "they back across the yard to the wall beside the door; 'The door was at their shoulders now'",
+    "x_report": "expected standpoint 'came up against the wall beside the door'",
+    "booked": "stays at realm.valedorn_crown.guildhall_dovecote; focus updated",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T24 goes in through that door",
+    "evidence": "turn end focus 'came up against the wall beside the door'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 24,
+    "player_intent": "slip through the side door with the keeper and pull it shut",
+    "planner": "go {scene:'inside the dovecote'} relation enter; the authority made it a local step: 'show where he actually gets – up to it... going inside is not this step'",
+    "narrated": "both go in, the door shuts ('It shut with a soft thud and a click of the latch'); the yard cat is heard outside ('the yard cat's tread, close by the wall now... Not at the door yet')",
+    "x_report": "arrive {new 'Dovecote interior', interior, parent realm.valedorn_crown.guildhall_dovecote} with npc.dovecote_keeper; passage to new 'Roof gap'; position mon.creaturedovecote_cat SHORT with evidence 'the door's wood creaked once under a soft, deliberate weight pressing against the other side'",
+    "booked": "moved loc.dovecote_interior; created loc.dovecote_interior and loc.dovecote_interior.roof_gap (a roof opening filed as an interior place); entered npc.dovecote_keeper AND mon.creaturedovecote_cat; places 27 -> 29",
+    "outcome_class": 1,
+    "error_classes": [
+     "P",
+     "N",
+     8
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 7,
+    "follow_up": "The place is consistent: T25 WHERE 'Dovecote interior' and the narrator continues inside. But the yard cat (Feline Predator A) is now booked inside: T25 HERE NOW 'Feline Predator A [mon.creaturedovecote_cat] SHORT' while the story has it 'pressed close to the far side' of the door. T26 X maps the roof cat dropping through the gap onto A ('scene.position mon.creaturedovecote_cat ENGAGED'), the real roof-cat id mon.creatureroof_cat stays at the outer site, and T27's thread still says 'The yard cat heard the feline's fall: a heavy deliberate shove at the dovecote door'. Engine A is killed T30-T31 as the story's roof cat, so the yard cat has no id left and is created again as C at T31. The new place itself is not a duplicate: the loft visited at T14 was only a standpoint, and the 'Roof gap' place is never entered.",
+    "evidence": "engine line '1. GOES — to inside the dovecote: show where he actually gets – up to it, out in the open of Guildhall dovecote; going inside is not this step; no other place is reached in this reply.'; engine events 'entity.updated mon.creaturedovecote_cat left at realm.valedorn_crown.guildhall_dovecote' then 'scene.entered mon.creaturedovecote_cat SHORT' in the interior",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 25,
+    "player_intent": "move to the foot of the ladder under the roof gap",
+    "planner": "LOCAL APPROACH 'the foot of the nearest ladder beneath the roof gap'",
+    "narrated": "'He set his back against the rungs at the foot of it, dagger low'",
+    "x_report": "expected standpoint (same words)",
+    "booked": "stays at loc.dovecote_interior; focus set",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T26-T31 the fight plays at the ladder foot; consistent",
+    "evidence": "turn end focus 'He set his back against the rungs at the foot of it, dagger low'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 32,
+    "player_intent": "back to the keeper by the ladder",
+    "planner": "LOCAL APPROACH 'the keeper by the ladder'",
+    "narrated": "'heel first, never turning — and reached the ladder. The rungs pressed cold against his spine'",
+    "x_report": "expected standpoint 'reached the ladder. The rungs pressed cold against his spine' (verbatim)",
+    "booked": "standpoint rejected (expected:standpoint_evidence, 'part \"reached the ladder\": the reply negates it'); focus stays the old ladder-foot text",
+    "outcome_class": 1,
+    "error_classes": [
+     6
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "No effect: the old focus is the same ladder foot; T33 continues from there",
+    "evidence": "delta.rejected rule standpoint_evidence, reason 'part \"reached the ladder\": the reply negates it' (a false negation, probably from 'never turning')",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 33,
+    "player_intent": "climb to the loft beams to cover the keeper",
+    "planner": "LOCAL APPROACH 'the loft beams'",
+    "narrated": "'Alaric went up the near ladder... up to where the rafters converged under the shingle slope'; 'Alaric held his place above the tiers'",
+    "x_report": "expected standpoint 'up to where the rafters converged under the shingle slope ... he held his place above the tiers' (stitched with '...' and 'he' put in for 'Alaric')",
+    "booked": "standpoint rejected ('its words are not in the reply'); focus stays 'He set his back against the rungs at the foot of it, dagger low'",
+    "outcome_class": 1,
+    "error_classes": [
+     5
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 1,
+    "follow_up": "T34 narrator block still says 'Standpoint at this site: He set his back against the rungs at the foot of it' while the story has him on the beams. The narrator ignores it ('So Alaric held the beams'), and T35 books the new focus 'he stood over the shingle hole...'",
+    "evidence": "delta.rejected expected:standpoint_evidence reason 'part \"he held his place above the tiers\": its words are not in the reply'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 35,
+    "player_intent": "edge along the beam to the roof gap, dagger ready",
+    "planner": "LOCAL APPROACH 'the roof gap'",
+    "narrated": "'he stood over the shingle hole with the whole grey world of the roof slope beneath him'",
+    "x_report": "expected standpoint (same words); extraction repaired:true",
+    "booked": "stays at loc.dovecote_interior; focus set; correctly not moved to loc.dovecote_interior.roof_gap",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T36-T40 he holds the gap; the focus text matches the story",
+    "evidence": "turn end focus 'he stood over the shingle hole with the whole grey world of the roof slope beneath him'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 39,
+    "player_intent": "shift along the beam to see past the shingle hole",
+    "planner": "nothing booked (NOTHING TO BOOK); no local approach",
+    "narrated": "'The beam took his weight as he eased along it, board by board'",
+    "x_report": "none",
+    "booked": "stays at loc.dovecote_interior; focus unchanged (over the shingle hole)",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T40-T43 continue from the beam by the gap; the planner's missing local approach does no harm",
+    "evidence": "Plan [[]]; turn end focus 'he stood over the shingle hole...'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 47,
+    "player_intent": "leave the dovecote by the front door with the keeper, quietly, before the roof cat drops through",
+    "planner": "go {scene:'out the front door before she drops through'}, guide npc.dovecote_keeper, stealth -> turned into LOCAL APPROACH ('he stays at Dovecote interior')",
+    "narrated": "down the ladder as the roof cat forces the gap; keeper unbars the split door onto the dooryard; reply ends with Alaric still at the doorway, keeper beckoning him through ('Run low')",
+    "x_report": "arrive {new: Dovecote dooryard, kind site, parent realm.valedorn_crown.guildhall_dovecote} with keeper, narrated:false",
+    "booked": "place.created + scene.moved loc.dovecote_dooryard, keeper entered; correction 'ARRIVAL STEALTH - Dovecote dooryard: FAILURE'; next WHERE 'Dovecote dooryard'",
+    "outcome_class": 2,
+    "error_classes": [
+     "P",
+     5
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 1,
+    "follow_up": "T48 'I bolt through the open door' - narrator takes him out ('Gravel gave under his boots, two strides of open ground') to the house corner while WHERE stays Dovecote dooryard; consistent from T48 on. Booking ran one threshold ahead of the prose, then the story caught up.",
+    "evidence": "Engine line: 'LOCAL APPROACH - out the front door before she drops through ... he stays at Dovecote interior'; prose end: 'The keeper stepped back against the doorframe, one hand beckoning Alaric through'; X arrive narrated:false; booked moved ['loc.dovecote_dooryard'], created 'loc.dovecote_dooryard (site, parent realm.valedorn_crown.guildhall_dovecote)'. P: approach where he went out.",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 48,
+    "player_intent": "bolt out through the open door to the corner of the house",
+    "planner": "go {scene:'the corner of the house'} -> LOCAL APPROACH within Dovecote dooryard",
+    "narrated": "two strides over gravel to the house corner; sees the blood drag line leaving through the fence gap",
+    "x_report": "no move (standpoint expectation rejected: 'the reply negates it')",
+    "booked": "stays loc.dovecote_dooryard, keeper present",
+    "outcome_class": 1,
+    "error_classes": [
+     6
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T49-T50 talk and roof search from the corner; WHERE Dovecote dooryard, keeper SHORT; consistent.",
+    "evidence": "'he was at the corner of the house with his shoulder nearly against the stone'; where_after loc.dovecote_dooryard",
+    "_seg": "seg_41-80.json",
+    "_checked": "corrected"
+   },
+   {
+    "turn": 51,
+    "player_intent": "go through the back yard and out the cat's fence gap onto the blood trail, keeper along",
+    "planner": "go {new:'the blood trail past the east fence gap'}, guide keeper, stealth -> GOES",
+    "narrated": "keeper leads across the torn yard and through the fence gap, crouches where the trail leaves the yard, den visible 'A stone's throw and half' below; keeper stays: 'That's as far as an old man's knees want to carry him'",
+    "x_report": "arrive {new: Blood trail past the east fence gap, wilderness, parent realm.valedorn_crown} with keeper (narrated:false, evidence elided), then leave npc.dovecote_keeper",
+    "booked": "created + moved loc.blood_trail_past_the_east_fence_gap; keeper scene.entered then scene.left; present []",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "Player: 'Keeper stayed behind at the fence; now alone on the trail.' T52: 'The keeper's whisper of a nod was the last thing behind him'. Consistent. (The keeper's later return is where T57 goes wrong.)",
+    "evidence": "booked moved ['loc.blood_trail_past_the_east_fence_gap']; created '(wilderness, parent realm.valedorn_crown)'; events scene.entered/scene.left npc.dovecote_keeper",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 52,
+    "player_intent": "follow the blood trail downhill toward the rocks, watching the bracken before the den",
+    "planner": "go {scene:'down the blood trail toward the grey slabs'} -> LOCAL APPROACH + search (FAILURE)",
+    "narrated": "down the trail, stops 'where the trail bent around a boulder', rocks close, den not reached, nothing found",
+    "x_report": "standpoint only",
+    "booked": "stays loc.blood_trail_past_the_east_fence_gap, standpoint at the boulder",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T53 search success (she is in the den), T54 wait 120 min; the prose drifts toward the slabs (see T55).",
+    "evidence": "'He stopped where the trail bent around a boulder no bigger than a cart-horse, crouched with the dagger low' = turn end focus",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 55,
+    "player_intent": "go up to the den mouth, jab a stick in, peer inside",
+    "planner": "other (jab stick) + search (peer inside, FAILURE); no approach to the known place loc.den_under_the_grey_slabs (created T49)",
+    "narrated": "at the hole in the biggest slab: 'Then he lowered himself to the hole ... put his face near the mouth'",
+    "x_report": "no move; facts filed on loc.den_under_the_grey_slabs (den mouth, stick probe, smell)",
+    "booked": "stays loc.blood_trail_past_the_east_fence_gap, standpoint still at the boulder",
+    "outcome_class": 2,
+    "error_classes": [
+     "P"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 1,
+    "follow_up": "T57 block still gives the boulder standpoint; the narrator starts at the den mouth ('The X he cut with his dagger into the flat face of the biggest slab') and the GO home books correctly. No lasting damage; the den place itself was never visited in the engine.",
+    "evidence": "X facts with s 'loc.den_under_the_grey_slabs' while where_after = loc.blood_trail_past_the_east_fence_gap; next standpoint 'He stopped where the trail bent around a boulder'",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 57,
+    "player_intent": "mark the den, walk back to the dovecote and report to the keeper",
+    "planner": "other, other, go realm.valedorn_crown.guildhall_dovecote -> GOES",
+    "narrated": "walk back 'then open grass, then the keeper's yard with its crooked churn stand and the low stone house'; the keeper opens his door and talks with Alaric",
+    "x_report": "arrive realm.valedorn_crown.guildhall_dovecote (narrated:true, correct known id); keeper reported as person.new npc.dovecote_keeper instead of enter",
+    "booked": "moved realm.valedorn_crown.guildhall_dovecote (same id); person.new rejected npc_continuity plus 5 dependent deltas; present_after []",
+    "outcome_class": 1,
+    "error_classes": [
+     8
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 23,
+    "follow_up": "T58-T64 the keeper talks in every reply but never appears in HERE NOW; T63 X repeats person.new (rejected); T65 X introduces a second id npc.keeper ('farmer', 'keeper of the Guildhall dovecote') which the engine accepts and uses to T80; T83 X again reports person.new npc.dovecote_keeper (rejected).",
+    "evidence": "Rejected 'person.new: npc_continuity - npc.dovecote_keeper is a known absent person, not a new introduction'; prose 'The old keeper heard him coming ... and opened before he reached it'; present_after []",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 58,
+    "player_intent": "climb to the loft and check the roof through the ragged gap",
+    "planner": "go loc.dovecote_interior.roof_gap + search (search NOT DONE until arrival)",
+    "narrated": "through the pigeons, up the ladder, along the beam, pulls himself out onto the slates at the gap's edge; reports the roof empty",
+    "x_report": "arrive loc.dovecote_interior.roof_gap (narrated:true); thread t30.1 resolved 'no sign of the second predator'",
+    "booked": "moved loc.dovecote_interior.roof_gap (same id)",
+    "outcome_class": 1,
+    "error_classes": [
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T59 waits there till dark (219 min booked, Day 1 22:00); consistent. Player: 'narration moved me onto the roof anyway; HUD now confirms Roof gap.'",
+    "evidence": "Engine line '2. NOT DONE - check the roof through the ragged gap ... no local check ... was booked'; prose 'Whatever the second predator was, it gave him nothing - no shape on the slates' (search result without a check)",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 60,
+    "player_intent": "climb down through the gap and out of the dovecote, tell the keeper, ask to sleep in the loft",
+    "planner": "go loc.dovecote_interior, go loc.dovecote_dooryard",
+    "narrated": "down through the gap, loft, ladder, 'then the yard's cold and the seam of yellow light in the keeper's door'",
+    "x_report": "arrive loc.dovecote_interior, arrive loc.dovecote_dooryard (both narrated:true)",
+    "booked": "moved both (same ids), 22:15",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "The keeper answers and offers the blanket but is not in the engine (see T57). T61 starts from the dooryard.",
+    "evidence": "booked moved ['loc.dovecote_interior','loc.dovecote_dooryard']; where_after loc.dovecote_dooryard",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 61,
+    "player_intent": "take the blanket, climb into the loft, sleep until morning",
+    "planner": "take blanket; go {new:'the loft'} (known loft loc.dovecote_interior not used); sleep -> NOT DONE ('the earlier journey has not arrived yet')",
+    "narrated": "climbs into the dovecote loft, beds in the hollow 'in the crook of two beams', roof gap 'at arm's reach'; the whole night passes, 'morning arrived by degrees'",
+    "x_report": "arrive loc.dovecote_interior.roof_gap (narrated:false, wrong sub-place for the loft); time 480 min rejected (time_authority)",
+    "booked": "moved loc.dovecote_interior.roof_gap; clock Day 1 22:30 (night); sleep not booked; no correction to the narrator",
+    "outcome_class": 4,
+    "error_classes": [
+     "P",
+     5,
+     "N",
+     10
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "severe",
+    "extra_turns_needed": 1,
+    "affects_turns": 13,
+    "follow_up": "Player: 'HUD still shows Roof gap at 22:30 despite narration of climbing down and morning arriving ... I retry from the loft location.' T62 repeats go+sleep: place fixed (Dovecote interior), sleep NOT DONE and narrated again. T63-T73 the narrator tells morning (frost, breakfast, a fight 'in morning light') although every header says Day 1 22:45-23:20 (night). T74 rest books Day 2 01:20 and the narrator turns the story's morning into 'true dark'; the night is slept again at T79-T80.",
+    "evidence": "Engine line '3. NOT DONE - \"sleep there until morning\": the earlier journey has not arrived yet'; rejected 'time: time_authority - Event minutes need an open event and a narrated delay' (480 min); X arrive at 'loc.dovecote_interior.roof_gap' narrated:false; prose 'Nothing woke him ... and morning arrived by degrees'",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 62,
+    "player_intent": "workaround: climb down from the gap into the loft, sleep on the blanket until morning",
+    "planner": "go loc.dovecote_interior; sleep -> NOT DONE again",
+    "narrated": "down into the loft hollow, sleeps, morning, keeper calls 'There's bread and butter if you want it hot'",
+    "x_report": "arrive loc.dovecote_interior (narrated:true); no time delta",
+    "booked": "moved loc.dovecote_interior (same id); Day 1 22:45 (night)",
+    "outcome_class": 1,
+    "error_classes": [
+     "N",
+     10
+    ],
+    "primary": false,
+    "depends_on": 61,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "Player: 'Second sleep-refusal (arrival pending) though narration twice played out the night to morning ... Acting on the narrated morning now.' Place now right, clock still night.",
+    "evidence": "Engine line '2. NOT DONE - settle on the blanket, and sleep there until morning'; prose 'morning arrived by slow grey and then gold along the ragged edge of the gap'",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 63,
+    "player_intent": "climb down, leave the dovecote, go into the keeper's house for breakfast",
+    "planner": "go loc.dovecote_interior (exit), go loc.dovecote_dooryard (exit), go {new:'the keeper's house'}",
+    "narrated": "down the ladder, out into the frosty dooryard, into the keeper's kitchen at the hearth",
+    "x_report": "arrive realm.valedorn_crown.guildhall_dovecote (ladder evidence, pass-through), arrive loc.dovecote_dooryard, arrive {new: Keeper's house, interior, parent realm.valedorn_crown.guildhall_dovecote}; keeper again person.new (rejected)",
+    "booked": "moved guildhall_dovecote -> loc.dovecote_dooryard -> created loc.keepers_house; Day 1 23:10; present []",
+    "outcome_class": 1,
+    "error_classes": [
+     8
+    ],
+    "primary": false,
+    "depends_on": 57,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "Keeper's house used consistently T64-T78. The narrator was given 'Day 1, 22:45 (night) ... binding' and wrote 'the dovecote's cool morning hush ... frost still stiff in the grass' (clock desync, see other_errors T63).",
+    "evidence": "booked moved ['realm.valedorn_crown.guildhall_dovecote','loc.dovecote_dooryard','loc.keepers_house']; rejected 'person.new: npc_continuity'; player 'HUD again stuck in the past: Day 1, 23:10 Keeper's house'",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 66,
+    "player_intent": "go out to the proud slab by the house wall, lift it and stand ready at the hatch mouth",
+    "planner": "attempt {new:'the proud slab'} aim pass; no go/exit out of the house",
+    "narrated": "goes out into the side yard with the keeper, lifts the slab, 'the dew cold through his boots'",
+    "x_report": "no arrival reported",
+    "booked": "stays loc.keepers_house (interior); next WHERE 'Keeper's house' through T71",
+    "outcome_class": 4,
+    "error_classes": [
+     "P",
+     5
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 4,
+    "follow_up": "T67-T70 the whole fight is told in the yard grass ('dropped to the grass two full paces short', 'the yard held only the dovecote's cooing', 'From the house the door scraped, and the keeper came out') while every block says Keeper's house and Feline Predator D is booked there; X itself wrote 'killed in the dooryard fight' (T70 thread, rejected for schema). T71 'I follow the keeper inside' ends the gap silently. Corpse stays booked in the house (see other_errors T67).",
+    "evidence": "Prose 'The keeper pushed back his chair and came with him, giving the yard a wide, careful berth until he had his back to the doorframe'; where_after loc.keepers_house; next block 'WHERE - Keeper's house (Valedorn Crown)'",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 71,
+    "player_intent": "follow the keeper inside to the water and the table",
+    "planner": "go {scene:'inside the keeper's house, the water and the table'} guide npc.keeper -> LOCAL APPROACH within Keeper's house",
+    "narrated": "into the low warm kitchen, stool, wound care",
+    "x_report": "standpoint 'he pulled a stool from under the table'",
+    "booked": "stays loc.keepers_house",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "Story and engine agree again; T72-T78 indoors (door barred, rest, skinning, talk).",
+    "evidence": "'The keeper's kitchen was low and warm'; turn end loc.keepers_house, focus 'he pulled a stool from under the table'",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 79,
+    "player_intent": "climb up to the loft where the blanket is and sleep till the doves wake him",
+    "planner": "go {new:'the loft'} (known dovecote loft loc.dovecote_interior not used); sleep -> NOT DONE",
+    "narrated": "ladder (put in the keeper's kitchen corner by the T77 narrator) up to a loft with 'the crook of two beams with old hay packed flat in it - a nest', 'the roof gap overhead', six doves and the grey blanket; falls asleep",
+    "x_report": "arrive {new: Loft, interior, parent loc.keepers_house} (narrated:true)",
+    "booked": "created + moved loc.keepers_house.loft; places 34 -> 35",
+    "outcome_class": 1,
+    "error_classes": [
+     7,
+     "P"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 4,
+    "follow_up": "T80 sleep booked separately (265 min -> Day 2 08:00). T81 (outside segment) adds a second duplicate, loc.keepers_house.roof_route_at_the_beams_end, for the roof gap; T83 'I climb down into the dovecote' books loc.dovecote_interior straight from that duplicate. Play continues, but the place book now holds two lofts and two roof gaps.",
+    "evidence": "T77 keeper 'tipping his head toward the ladder in the corner. Loft's warm, blanket up there already - pigeons won't trouble you'; the nest/roof gap/blanket are the ones of loc.dovecote_interior (T58, T61-T62); created 'loc.keepers_house.loft (interior, parent loc.keepers_house)'",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 81,
+    "player_intent": "climb down the ladder, then look at the shingles from the beam and check the roof route (self-contradictory: down, then the beam in the loft)",
+    "planner": "go loc.keepers_house + go {new:'the roof route at the beam's end'} + search, which was deferred ('NOT DONE ... the earlier journey has not arrived yet')",
+    "narrated": "does not climb down; crosses the loft to the beam's-end gap ('a torn seam where two planes of shingling met imperfectly'); keeper's head comes up through the floor gap and he sets his mug on the beam beside Alaric",
+    "x_report": "arrive loc.keepers_house step 1 with the keeper's evidence 'feet found the stairs under the loft' (narrated:false) + arrive new 'Roof route at the beam's end' (interior, parent loc.keepers_house) step 2; enter npc.keeper",
+    "booked": "scene.moved loc.keepers_house -> loc.keepers_house.roof_route_at_the_beams_end (created), 15 min travel; npc.keeper set at loc.keepers_house.loft; present after []",
+    "outcome_class": 1,
+    "error_classes": [
+     5,
+     7,
+     "P"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 1,
+    "affects_turns": 2,
+    "follow_up": "82: player repeats the search from the gap (the deferred search cost one turn); booking and narration agree on the beam's end, but the keeper narrated beside him is not present in the engine. 83: from this keeper's-house place the ladder goes 'down into the dovecote' and is booked as loc.dovecote_interior. 121: the same gap ('The gap the old keeper had talked of showed at the beam's end - a torn seam between two planes of shingle') is told inside the dovecote loft (loc.dovecote_interior), so the 81 place duplicates the dovecote roof gap.",
+    "evidence": "P: 'I'm having a look at the shingles from the beam' (a spot in the loft he was already in) became a travel go to a new place. X: arrive at 'loc.keepers_house' with evidence 'feet found the stairs under the loft' (the keeper's feet). Created 'loc.keepers_house.roof_route_at_the_beams_end (interior, parent loc.keepers_house)', a sibling of 'loc.keepers_house.loft', although 'loc.dovecote_interior.roof_gap' (turn 24) exists. Places 35 -> 36. Underlying split: the loft was booked as loc.keepers_house.loft at turn 79 (outside this segment), while turns 58-62 used loc.dovecote_interior(.roof_gap).",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 83,
+    "player_intent": "climb down into the dovecote, take leave of the keeper, go to the Guild hall",
+    "planner": "go loc.dovecote_interior; go loc.alderwatch.guild_hall",
+    "narrated": "ladder down, keeper at the bottom, out the gate, fresh four-toed tracks at a roadside bank half a mile out, into town, Guild hall with the sweeping boy and the clerk",
+    "x_report": "arrive loc.dovecote_interior (narrated); person.new npc.dovecote_keeper at dovecote interior; thread at new scene 'Roadside bank on the Alderwatch road'; arrive loc.alderwatch.guild_hall with [npc.sweeping_boy, npc.guild_clerk]; enter both",
+    "booked": "dovecote_interior -> loc.roadside_bank_on_the_alderwatch_road (created, wilderness, parent realm.valedorn_crown, passing point) -> guild_hall; 'with' rejected ('arrive.with: npc.sweeping_boy was not with Alaric'), arrival booked; person.new keeper rejected ('npc.dovecote_keeper is a known absent person'); boy and clerk entered",
+    "outcome_class": 1,
+    "error_classes": [
+     5,
+     8
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "84 continues at the Guild hall counter (WHERE Guild hall, HERE NOW boy and clerk). 85/86 the narrator passes 'the bank [that] held yesterday's strange tracks' again and no second place is created. The keeper, unbooked at the dovecote interior, has no effect because Alaric left.",
+    "evidence": "X listed the two NPCs already at the Guild hall as travel companions ('with':['npc.sweeping_boy','npc.guild_clerk']), rejected 2x 'arrive:world_rule'. The keeper was shown ('the keeper met him at the bottom with the mug still in hand') but was not booked there. moved ['loc.dovecote_interior','loc.roadside_bank_on_the_alderwatch_road',null,'loc.alderwatch.guild_hall']; places 37.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 85,
+    "player_intent": "go back to the dovecote and ask the keeper to come to the Guild and give his word (a requirement the narrator invented at 84)",
+    "planner": "go realm.valedorn_crown.guildhall_dovecote",
+    "narrated": "road past the tracks (a carter looking at them), the gate, keeper in the yard by the split door; he agrees to come",
+    "x_report": "arrive realm.valedorn_crown.guildhall_dovecote (narrated:false, evidence stitched from two sentences); person.new npc.dovecote_keeper (rejected npc_continuity) plus enter npc.dovecote_keeper",
+    "booked": "moved guildhall_dovecote; keeper entered; present ['keeper [npc.dovecote_keeper]']",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "86 leaves with the keeper. The move itself is clean, but the whole trip (85-86) was only made because of 84's invented Guild rule (see other_errors, turn 84).",
+    "evidence": "Where after 'realm.valedorn_crown.guildhall_dovecote = Guildhall dovecote < Valedorn Crown'; next WHERE 'Guildhall dovecote (Valedorn Crown)'.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 86,
+    "player_intent": "walk with the keeper up to the Guild hall",
+    "planner": "go loc.alderwatch.guild_hall, guide npc.dovecote_keeper",
+    "narrated": "walk together past the tracks (market woman), Guild hall, sweeping boy and clerk look up, keeper gives his word at the counter",
+    "x_report": "arrive loc.alderwatch.guild_hall with [npc.dovecote_keeper] (narrated); market woman (rejected ambient); tracks thread (rejected scene_context); no enter for clerk or boy",
+    "booked": "moved guild_hall; keeper entered; present after: keeper only",
+    "outcome_class": 1,
+    "error_classes": [
+     8
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 2,
+    "follow_up": "87-88 continue at the counter with the clerk speaking while the engine lists only the keeper; X enters npc.guild_clerk and npc.sweeping_boy at 89. Dropping the passing tracks thread produced a player-facing banner 'NOT ARRIVED - Alaric is at Adventurers' Guild hall, Alderwatch. Part of the last reply was told at a place he did not reach.' after a booked arrival. The player noted 'Engine said NOT ARRIVED last turn though we were already in the Guild hall' and continued correctly.",
+    "evidence": "Corrections: 'Part of the last reply took place in a scene the engine did not book ... Alaric is at Adventurers' Guild hall, Alderwatch; continue from there.' and 'The engine's fights have killed none of the big feline lies' (against the keeper's 'The big one's dead in my woodpile'; that kill mismatch originates before the segment). end.dropped {thread:1}.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 100,
+    "player_intent": "go with the keeper to Broker's row and point out the claw-cutter's bench shop",
+    "planner": "go loc.alderwatch.brokers_row (local), guide npc.dovecote_keeper",
+    "narrated": "down the hill to Broker's row; they stop in front of the claw-cutter's window",
+    "x_report": "arrive loc.alderwatch.brokers_row (narrated:false) + arrive new 'Claw-cutter's bench shop' (site, parent loc.alderwatch.brokers_row), both with keeper",
+    "booked": "brokers_row -> loc.alderwatch.brokers_row.claw_cutters_bench_shop (created); keeper with him",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "Next block 'approach inside the claw-cutter's shop from Claw-cutter's bench shop'; 101 continues there. Broker's row (created at 84 from the clerk's mention) is reused with the same id.",
+    "evidence": "Places 38 -> 39; present ['keeper [npc.dovecote_keeper]'].",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 101,
+    "player_intent": "step inside the shop with the keeper and ask a price",
+    "planner": "local approach 'inside the claw-cutter's shop'",
+    "narrated": "door scrapes, inside at the bench with the cutter",
+    "x_report": "no move; standpoint receipt rejected (expected:standpoint_evidence); person.new npc.claw_cutter",
+    "booked": "stays at loc.alderwatch.brokers_row.claw_cutters_bench_shop; claw-cutter entered",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "102-104 trade at the same place, keeper and cutter present; consistent.",
+    "evidence": "Where after 'Claw-cutter's bench shop < Broker's row < Alderwatch'; present keeper + 'merchant [npc.claw_cutter]'.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 105,
+    "player_intent": "let the keeper keep his claw, sell my pair for four copper, 'and I'll walk with you up to the Guild after' (player intent: 'then head to the Guild together')",
+    "planner": "only sell 2 claws (NOT AGREED, conditional bid); the spoken walk to the Guild got no go",
+    "narrated": "cutter says 'Done', counts four copper, they leave the shop and climb the hill toward the Guild",
+    "x_report": "leave npc.claw_cutter; arrive loc.alderwatch.guild_hall with keeper (narrated:false); bid rejected",
+    "booked": "arrive rejected 'arrive:no_go'; stays at claw_cutters_bench_shop; claw-cutter scene.left; no coin",
+    "outcome_class": 3,
+    "error_classes": [
+     "N",
+     "P"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 1,
+    "affects_turns": 1,
+    "follow_up": "The correction and next WHERE say: 'He did not get to Adventurers' Guild hall ... nothing the last reply told of him at Adventurers' Guild hall happened'. Player: 'HUD still shows me at the claw-cutter's shop ... so I repeat the move'. At 106 the narrator opens at the bench ('The four copper never touched the bench wood'), then walks to the Guild, and this is booked. Player: 'Contradiction resolved by the newest result'.",
+    "evidence": "N: engine line was 'NOT AGREED ... Nothing changes hands', yet the narrator wrote 'Done ... he counted the copper out' and a walk with no GOES line. P (borderline): the spoken 'I'll walk with you up to the Guild after' was not planned as a go with 'after'. end.missed [{to:'loc.alderwatch.guild_hall', cls:'not_chosen', told:true}].",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 106,
+    "player_intent": "take the four copper and go up to the Guild hall with the keeper",
+    "planner": "take 'four copper' (not there); go loc.alderwatch.guild_hall, guide keeper",
+    "narrated": "no coin on the bench, claws stay unsold; walk; Guild hall, Tam and the clerk",
+    "x_report": "arrive guild_hall with keeper (narrated); enter Tam and clerk; taken:false",
+    "booked": "moved guild_hall; keeper, Tam, clerk present",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "107 continues at the counter with all three present.",
+    "evidence": "present ['keeper [npc.dovecote_keeper]','Tam [npc.sweeping_boy]','clerk [npc.guild_clerk]'].",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 111,
+    "player_intent": "go to Miller's Reach with Tam as guide",
+    "planner": "go loc.alderwatch.verge.millers_reach (local), guide npc.sweeping_boy",
+    "narrated": "two hours east on the river road with Tam; mill, dog, miller's wife; Brannoc not mentioned (left at the Guild hall)",
+    "x_report": "arrive loc.alderwatch.verge.millers_reach with [npc.sweeping_boy] (narrated); person.new npc.millers_wife",
+    "booked": "moved millers_reach, 120 min travel; Tam and miller's wife entered",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "112-114 searches at the Reach with Tam, the wife and the dog present; the weight is found at 113. Consistent.",
+    "evidence": "Seeded place reused (places stay 39); time.advanced 120 'travel'.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 115,
+    "player_intent": "eat with Tam, then go back to the Guild hall and turn in the weight",
+    "planner": "use butter crock; go loc.alderwatch.guild_hall; quest.turn_in on arrival",
+    "narrated": "meal; Tam walks to the river bend and turns back; an hour of road; Guild hall evening; clerk pays six silver",
+    "x_report": "leave npc.sweeping_boy; arrive guild_hall (narrated:false, no evidence); enter clerk",
+    "booked": "moved guild_hall (60 min); Tam left; quest completed, coin +60 -> 89 cp",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "116-119 at the Guild hall; player: 'Level 3 confirmed, 8 Silver 9 Copper on hand'.",
+    "evidence": "coin.changed {value:89, delta:60, why:'Guild payout: The Miller's brass wool-scale weight'}; quest.status active->completed.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 120,
+    "player_intent": "go to the dovecote 'by the Guildhall stables' to hunt the prowler",
+    "planner": "go realm.valedorn_crown.guildhall_dovecote",
+    "narrated": "Guildhall stables; 'the dovecote stood just past them, a brick tower with its tiers of nesting boxes'; two apprentices; Brannoc at a coop",
+    "x_report": "arrive guildhall_dovecote (narrated); enter npc.dovecote_keeper",
+    "booked": "moved guildhall_dovecote (60 min); Brannoc Helt present",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "121: ladder to the loft is booked as loc.dovecote_interior (same id), with mon.monpredator_denmate (booked there since turn 31) present; 122-123 the fight resolves and she is killed. Consistent.",
+    "evidence": "Same id, but described differently (no error class): at 85 it was 'a half hour's walk' out of town with the keeper's yard and split door; here it is 'down by the Guildhall stables' (clerk at 119), a brick tower with apprentices and 'a few hundred pigeons'.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 121,
+    "player_intent": "climb the ladder into the dovecote loft to hunt the prowler",
+    "planner": "go loc.dovecote_interior",
+    "narrated": "climbs ladder, into the loft, cat drops through the roof seam",
+    "x_report": "arrive loc.dovecote_interior (narrated:false, evidence stitched from two sentences); creature.new creature.dovecote_feline",
+    "booked": "moved loc.dovecote_interior; entered mon.monpredator_denmate (existing den-mate creature reused)",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "122-123 combat in the loft, WHERE stays Dovecote interior; consistent.",
+    "evidence": "where_after 'loc.dovecote_interior = Dovecote interior < Guildhall dovecote < Valedorn Crown'; same id as created at turn 24. Creature label is a truncated fragment 'grey paw and muzzle pressed through the ' (cosmetic).",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 124,
+    "player_intent": "climb down and go back into the Guild hall to turn in The Dovecote Prowler",
+    "planner": "go loc.dovecote_dooryard; go realm.valedorn_crown.guildhall_dovecote for 'head back into the Guildhall'; quest.turn_in -> CANNOT TURN IN (not a Guild hall)",
+    "narrated": "down the ladder, Brannoc to the gate, 'came out by the road along the front of the Guildhall, where the doors stood open to the evening traffic of the branch: the front desk just inside'",
+    "x_report": "arrive loc.dovecote_dooryard (step 1), arrive realm.valedorn_crown.guildhall_dovecote (step 2); guild.branch at the dovecote (rejected, guild_branch)",
+    "booked": "moved dooryard -> guildhall_dovecote; turn-in refused",
+    "outcome_class": 4,
+    "error_classes": [
+     "P",
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "severe",
+    "extra_turns_needed": 1,
+    "affects_turns": 14,
+    "follow_up": "125: second turn-in refused; narrator invents a non-Guild 'Guildhall' and a three-day distance to Alderwatch; 126-138 spent sleeping at the dovecote and trekking back to Alderwatch; contract still not turned in at 160 (HUD 157: 'The Dovecote Prowler - 1/1 defeated').",
+    "evidence": "P: player 'head back into the Guildhall to turn in' (he accepted the contract at loc.alderwatch.guild_hall, 119) mapped to {\"type\":\"go\",\"to\":\"realm.valedorn_crown.guildhall_dovecote\",\"quote\":\"head back into the Guildhall\"} instead of loc.alderwatch.guild_hall. N: engine line 'CANNOT TURN IN - contracts are turned in at a Guild hall' ignored; narrator put a Guild 'branch' desk at the dovecote. Engine correctly refused the guild.branch delta. Player note 125: 'Engine refused turn-in as not at a Guild hall while narration described me already at the front desk - location mismatch; HUD still says dovecote.'",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 125,
+    "player_intent": "step inside the Guildhall front doors to the desk clerk and turn in",
+    "planner": "local approach {scene:'inside the Guildhall, to the desk clerk'} at the dovecote; quest.turn_in -> CANNOT TURN IN",
+    "narrated": "a clerk says 'This is the Guildhall, soldier, not the Guild'; contracts pay 'at the branch back in Alderwatch', 'three days' ordinary walk back'",
+    "x_report": "standpoint 'Then the desk was Alaric's.'; person.new npc.dovecote_guildhall_clerk; fact 'nearest branch ... back in Alderwatch' (rejected guild_canon)",
+    "booked": "stays realm.valedorn_crown.guildhall_dovecote; new clerk booked there",
+    "outcome_class": 1,
+    "error_classes": [
+     "P"
+    ],
+    "primary": false,
+    "depends_on": 124,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 13,
+    "follow_up": "Engine and narration agree on the dovecote standpoint, but the narrated distance (see other_errors 125, N) drives the trek 128-138.",
+    "evidence": "Same misreading as 124: 'Guildhall' treated as part of the Guildhall dovecote, so no go to loc.alderwatch.guild_hall was planned. Player note: 'clerk says this is the Valedorn Crown Guildhall, contracts pay at the branch in Alderwatch - three days' walk back.'",
+    "_seg": "seg_121-160.json",
+    "_checked": "corrected"
+   },
+   {
+    "turn": 126,
+    "player_intent": "take Brannoc's bed for the night and settle in at the dovecote (go to the loft pallet)",
+    "planner": "[] - NOTHING TO BOOK (no go)",
+    "narrated": "back to the yard, up into the dovecote loft where the dead cat lies, straw pallet between the roost boxes",
+    "x_report": "arrive loc.keepers_house.loft with npc.dovecote_keeper (wrong id: the loft where she died is loc.dovecote_interior)",
+    "booked": "arrive rejected (no_go, not_chosen); stays realm.valedorn_crown.guildhall_dovecote; 7 more deltas dropped (scene_context)",
+    "outcome_class": 3,
+    "error_classes": [
+     "P",
+     5
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 1,
+    "affects_turns": 1,
+    "follow_up": "Correction and next WHERE: 'He did not get to Loft (he did not choose to go there)'. 127: narrator ignores it and narrates sleep in the loft (outcome 4). 128: 'I climb down the ladder' -> dooryard, story and engine converge again.",
+    "evidence": "Turn end missed [{to: loc.keepers_house.loft, cls: not_chosen, why: 'Alaric arrives somewhere only after his own travel/roaming action...'}]. X used the keeper's-house loft (created turn 79) for the dovecote loft (prose: 'She lay where she'd fallen in the trampled chaff'). Player note: \"engine last said 'NOT ARRIVED - loft' though narration put me there.\"",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 127,
+    "player_intent": "lie down on the straw pallet in the dovecote loft and sleep (implies being in the loft)",
+    "planner": "sleep only, no go",
+    "narrated": "sleeps in the loft; 'light coming grey through the loft door', 'Brannoc's voice came up the ladder hole'",
+    "x_report": "time only; no movement",
+    "booked": "sleep 804 min at realm.valedorn_crown.guildhall_dovecote; standpoint still 'Then the desk was Alaric's.'",
+    "outcome_class": 4,
+    "error_classes": [
+     "N",
+     "P"
+    ],
+    "primary": false,
+    "depends_on": 126,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 1,
+    "follow_up": "128: player climbs down the ladder, booked at loc.dovecote_dooryard; contradiction ends there.",
+    "evidence": "Next WHERE from 126 said 'nothing the last reply told of him at Loft happened. Open by showing him where he actually is'; narrator opened in the loft anyway. Engine WHERE after 127 keeps the stale desk standpoint from 125.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 128,
+    "player_intent": "climb down the ladder, eat porridge with Brannoc before leaving",
+    "planner": "go loc.dovecote_dooryard",
+    "narrated": "down the ladder into the yard, porridge at the bench, Brannoc names ferryman Oddric at Colder's Vale",
+    "x_report": "arrive loc.dovecote_dooryard with npc.dovecote_keeper (narrated:false)",
+    "booked": "moved loc.dovecote_dooryard; created loc.colders_vale (site, parent realm.valedorn_crown) from dialogue",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "129 departs from the dooryard; Colder's Vale reached under the same id at 133.",
+    "evidence": "where_after 'loc.dovecote_dooryard = Dovecote dooryard < Guildhall dovecote'; same id as turn 47.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 129,
+    "player_intent": "set out on the road toward Colder's Vale and Alderwatch",
+    "planner": "go loc.colders_vale",
+    "narrated": "full day's walk; asks a carter the way at a ford in the afternoon; ends at evening on a low hill above a river village, 'The ferry at Colder's Vale was a morning's walk still'",
+    "x_report": "arrive new 'Ford on the river road' (the mid-way ford, not the evening stop); person.new npc.ford_carter at the ford, ENGAGED",
+    "booked": "created+moved loc.ford_on_the_river_road (wilderness, realm); carter present; missed Colder's Vale (partial)",
+    "outcome_class": 2,
+    "error_classes": [
+     5,
+     8
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 1,
+    "follow_up": "130: narrator bridges - camp in the field-edge ditch, 'The carter from the ford yesterday was there again, or a carter much like him', second bridge a quarter mile downstream; 131 continues normally.",
+    "evidence": "X evidence 'He asked the way once, at a ford where a carter watered his team' is an intermediate waypoint; the reply ends 'Evening came on the shoulder of a low hill'. Carter booked with him though left at the ford hours earlier.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 131,
+    "player_intent": "walk on past the second stone bridge toward Colder's Vale",
+    "planner": "go loc.colders_vale",
+    "narrated": "engine-set halt: fallen alder blocks the road, choice of ways",
+    "x_report": "arrive new 'Fallen alder on the river road' (narrated:false)",
+    "booked": "created+moved loc.fallen_alder_on_the_river_road; moved list ['loc.fallen_alder_on_the_river_road', null]; missed cls halt",
+    "outcome_class": 2,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 1,
+    "affects_turns": 0,
+    "follow_up": "132 obstacle attempt, 133 arrival at Colder's Vale.",
+    "evidence": "Engine line 'GOES - toward Colder's Vale: on the way something stops him (THE ROAD below)'; next WHERE 'Fallen alder on the river road'. The null in moved is a booking artifact without visible effect.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 132,
+    "player_intent": "climb over the fallen alder at the crown end using the root-plate",
+    "planner": "attempt feat.2 aim pass (STR)",
+    "narrated": "slips off at the crown end, then crosses via the root-plate onto the road beyond",
+    "x_report": "none",
+    "booked": "FAILS (d100 46 vs 45.45%); place unchanged",
+    "outcome_class": 2,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "133 walks on and arrives at Colder's Vale; no contradiction.",
+    "evidence": "Engine: 'This method fails. A plausible alternative within his declared course may still carry him onward'. Borderline: the root-plate the narrator used to succeed was named in the failed declared method; no continuity effect.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 133,
+    "player_intent": "walk on to the ferry landing at Colder's Vale",
+    "planner": "go loc.colders_vale",
+    "narrated": "arrives at Colder's Vale landing; ferryman on a barrel",
+    "x_report": "arrive loc.colders_vale (narrated:true); person.new npc.ferryman; turnip carter (rejected ambient)",
+    "booked": "moved loc.colders_vale; entered npc.ferryman",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "134 talk with Oddric at the landing; consistent.",
+    "evidence": "Reuses loc.colders_vale created at 128 - correct identity.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 135,
+    "player_intent": "pay one copper and take the ferry to the Alderwatch side",
+    "planner": "offer.accept offer.t266.6 (1 cp); go {new:'the far bank, the Alderwatch road'}",
+    "narrated": "Oddric ferries him over, lands him, 'then hauled off again, the big pulleys ticking'; path up to the Alderwatch road",
+    "x_report": "arrive new 'Alderwatch road by the ferry path' with ['npc.ferryman']",
+    "booked": "paid 1 cp; created+moved loc.alderwatch_road_by_the_ferry_path; entered npc.ferryman (Oddric present, SHORT)",
+    "outcome_class": 1,
+    "error_classes": [
+     8
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 2,
+    "follow_up": "136: planner uses Oddric as guide -> arrival blocked; 137 HERE NOW still lists 'Oddric ... SHORT'; Oddric stays booked at the ferry-path road (not back at Colder's Vale) for the rest of the segment.",
+    "evidence": "Player note 138: 'Oddric is listed as present in the HUD despite the ferry having left.'",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 136,
+    "player_intent": "walk north along the Alderwatch road to town, 'following the farrier Odder lead'",
+    "planner": "go loc.alderwatch with guide npc.ferryman",
+    "narrated": "half a day's walk, through the west gate into Alderwatch, market square, ODDER smithy in view",
+    "x_report": "arrive loc.alderwatch (narrated:false, evidence with '...')",
+    "booked": "arrive rejected (passage / expected:arrival_evidence); stays loc.alderwatch_road_by_the_ferry_path; missed cls condition",
+    "outcome_class": 3,
+    "error_classes": [
+     "P"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 2,
+    "affects_turns": 2,
+    "follow_up": "Next WHERE: 'He did not get to Alderwatch... nothing the last reply told of him at Alderwatch happened.' 137 narrator bridges ('No smithy showed itself... the ringing of hammers... had been the wind'); 138 reaches Alderwatch.",
+    "evidence": "Planner read 'lead' (clue) as being led: guide 'npc.ferryman'; engine: 'Only with Oddric leading him'. Story and X agreed on the arrival; the block came only from the planner's condition, which turn 135's wrong 'with' made possible. Player note 137: 'the engine said NOT ARRIVED ... but the narration put me inside Alderwatch at the smithy.'",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 137,
+    "player_intent": "walk over to the ODDER smithy (seen in the voided narration)",
+    "planner": "local approach {scene:'the smithy with the ODDER sign'} at the ferry-path road",
+    "narrated": "still on the road, no smithy; three men (bandits) at a fork demand a toll",
+    "x_report": "standpoint (rejected expected:standpoint_evidence); person.new npc.roadman_tall",
+    "booked": "stays loc.alderwatch_road_by_the_ferry_path; bandit entered",
+    "outcome_class": 3,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": 136,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "Next block 'CONTINUES - toward Alderwatch'; 138 arrives.",
+    "evidence": "Player note 138: 'this turn the HUD agrees I'm still on the road.'",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 138,
+    "player_intent": "toss the bandits a copper and walk on to Alderwatch",
+    "planner": "pay npc.roadman_tall 1 cp (card, NOT PAID); journey.continue",
+    "narrated": "passes the bandits, walks the day, enters Alderwatch by the west gate, ODDER smithy",
+    "x_report": "arrive loc.alderwatch (narrated:false); person.new npc.smith_odder",
+    "booked": "moved loc.alderwatch; entered npc.odder",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "139-141 at the smithy, WHERE Alderwatch; consistent. He never goes on to loc.alderwatch.guild_hall to turn in the contract.",
+    "evidence": "Revisit of loc.alderwatch under the same id. Player note 139: 'Now genuinely arrived in Alderwatch per HUD'.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 139,
+    "player_intent": "walk up to the smithy with the ODDER sign and greet the farrier",
+    "planner": "[] NOTHING TO BOOK (no local approach for 'I walk up to the smithy')",
+    "narrated": "'The hammering stopped when Alaric's shadow fell across the shoe' - he is at Odder's anvil",
+    "x_report": "no movement delta; place from dialogue loc.millers_reach_up_the_road (see other_errors 139)",
+    "booked": "stays loc.alderwatch; Odder [npc.odder] present",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T140-T141 talk at the smithy, WHERE 'Alderwatch', Odder and the smithy cat present; T142 goes to the market from Alderwatch. Consistent.",
+    "evidence": "Player: 'I walk up to the smithy with the ODDER sign and greet the farrier'; plan [[]]; where_after 'loc.alderwatch = Alderwatch < Valedorn Crown'; present_after ['Odder [npc.odder]']. Same shape as T39, which the 1-40 evaluator counted as an outcome-1 attempt with nothing booked.",
+    "_checked": "added by checker"
+   },
+   {
+    "turn": 142,
+    "player_intent": "go to the market to buy provisions",
+    "planner": "go {new:'the market'}; buy refused (arrival pending)",
+    "narrated": "arrives at the market square; general store open; bone button by the well",
+    "x_report": "arrive new 'Alderwatch market square' (site, parent loc.alderwatch)",
+    "booked": "created+moved loc.alderwatch.alderwatch_market_square",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "143 continues from the square.",
+    "evidence": "No earlier market place under loc.alderwatch in the place book - genuinely new.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 143,
+    "player_intent": "pick up the button and step into the general store",
+    "planner": "take obj.t284.plain_bone_button; local approach 'the general store'",
+    "narrated": "goes through the store door, shopkeeper quotes provisions",
+    "x_report": "arrive new 'general store' (site, parent loc.alderwatch); person.new npc.general_store_shopkeeper",
+    "booked": "created+moved loc.alderwatch.general_store",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "144 trade at the store (see other_errors 144).",
+    "evidence": "Engine line allowed arrival at a site of Alderwatch. Filed under the city rather than the square (story: 'on the square's east side') - acceptable.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 145,
+    "player_intent": "look for an inn near the river gate and ask the price of a bed",
+    "planner": "activity search 'an inn near the river gate' -> engine GOES out into Alderwatch to find it",
+    "narrated": "down to the river gate, inn with the coiled-towrope sign, landlady quotes cot/room/supper",
+    "x_report": "arrive new 'Inn at the river gate (the coiled towrope sign)'; person.new landlady",
+    "booked": "created+moved loc.alderwatch.inn_at_the_river_gate_the_coiled_towrope_sign",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "146-152 clarify/payment loop for the cot (see loops); 153 pint bought.",
+    "evidence": "where_after 'Inn at the river gate ... < Alderwatch'.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 155,
+    "player_intent": "drink up and go to the river to find the ferryman and pass on Odder's greeting",
+    "planner": "other 'drinks the pint'; go {new:'the river to find the ferryman'}",
+    "narrated": "out the river gate, guidewall, ferry landing; a grey-bearded ferryman mending a crate takes Odder's greeting",
+    "x_report": "arrive new 'Ferry landing at the river gate' (narrated:false); person.new npc.ferryman (Oddric's id)",
+    "booked": "created+moved loc.alderwatch.ferry_landing_at_the_river_gate; person.new rejected (npc_continuity: 'known absent person'); present []",
+    "outcome_class": 1,
+    "error_classes": [
+     8
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 1,
+    "follow_up": "156: narrator continues the dialogue with the ferryman while the engine has nobody present (HUD at 157: 'Present: nobody besides Alaric'); the 'greeting delivered' thread resolution was also rejected, so the HUD keeps Odder's request open.",
+    "evidence": "Correction: 'npc.ferryman is a known absent person, not a new introduction... an actual new return uses enter'. The place itself is consistent with the story.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 157,
+    "player_intent": "set off downstream along the towpath searching the verges",
+    "planner": "go {new:'downstream along the towpath'} alone; search NOT DONE (arrival pending)",
+    "narrated": "towpath out of Alderwatch, two miles, camp under an old oak with a fire-ring",
+    "x_report": "arrive new 'Riverside camp under the old oak' (wilderness, realm)",
+    "booked": "created+moved loc.riverside_camp_under_the_old_oak",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "158-160 sleep/wait/sleep at the same camp, WHERE unchanged; 160 ends with a flood rising toward the camp; consistent.",
+    "evidence": "where_after 'loc.riverside_camp_under_the_old_oak = Riverside camp under the old oak < Valedorn Crown'.",
+    "_seg": "seg_121-160.json"
+   }
+  ],
+  "unrequested_moves": [],
+  "other_errors": [
+   {
+    "turn": 4,
+    "player_intent": "read the Guild board",
+    "planner": "board.read",
+    "narrated": "board slip: 'a feline predator at the dovecote of this very hall'; T13 the dovecote is a short walk inside the town ('back the way you came, left past the farrier's yard')",
+    "x_report": "n/a (seeded by the Guild board)",
+    "booked": "place.created realm.valedorn_crown.guildhall_dovecote, kind site, parent realm.valedorn_crown (not loc.alderwatch)",
+    "outcome_class": null,
+    "error_classes": [
+     7
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "Every WHERE from T13 says 'Guildhall dovecote (Valedorn Crown)', and the T13 go was treated as mode 'travel'. Nothing breaks in this segment; it may matter when he walks back to the Guild hall",
+    "evidence": "place.created {id realm.valedorn_crown.guildhall_dovecote, parent realm.valedorn_crown, by guild}",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 6,
+    "player_intent": "put two silver on the counter, register, then accept the dovecote contract",
+    "planner": "guild.register -> pay 20 cp (needs 1) -> quest.accept (needs 1)",
+    "narrated": "clerk explains the fee and the stone and waits",
+    "x_report": "person.new npc.sweeping_boy",
+    "booked": "'REGISTERS — pending... stop there: he has not agreed to pay'; '2. NOT DONE — \"two silver on the counter\"'; '3. NOT DONE' accept",
+    "outcome_class": null,
+    "error_classes": [
+     "P"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 4,
+    "affects_turns": 5,
+    "follow_up": "An explicit payment was not carried out, so a payment loop followed (T7 #bag, T8 name, T9 palm, T10 refused accept). It ends only at T11, when the planner uses offer.accept offer.registration: 'PAYS — the Guild registration fee, 20 cp... Paid: 2 Silver'",
+    "evidence": "player observation T6->T7 'Registration is a multi-step purchase'; T11 coin.changed 50 -> 30 'Guild registration fee'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 8,
+    "player_intent": "write his name on the slip",
+    "planner": "guild.register (pending again)",
+    "narrated": "'The two silver still sat on the counter where they'd been laid... That's the fee, so we'll call that settled once the stone's done its part.'",
+    "x_report": "no relevant delta",
+    "booked": "engine line 'stop there: he has not agreed to pay'; nothing paid",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 3,
+    "follow_up": "This leads to the T9 completion and the T10 invented fee (dependents below)",
+    "evidence": "T8 narrator vs engine line '1. REGISTERS — pending... he has not agreed to pay'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 9,
+    "player_intent": "lay his palm on the measuring stone",
+    "planner": "other (DOES, books nothing)",
+    "narrated": "clerk reads 'F', writes 'Alaric, F, Novice', 'There. You're in the rolls.'",
+    "x_report": "no relevant delta",
+    "booked": "not registered; correction issued",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": false,
+    "depends_on": 8,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 1,
+    "follow_up": "Correction: 'The clerk completed Alaric's Guild registration... although the due 20 cp fee was never acc[epted]; it did not happen.' T10 has to bridge it",
+    "evidence": "Corrections T9",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 10,
+    "player_intent": "accept the contract ('Stamp it, please') and take the slip",
+    "planner": "quest.accept (CANNOT ACCEPT, not a member) + take slip",
+    "narrated": "clerk invents an extra fee: 'there's twenty copper on top — the stamp itself', while 'the two silver, which still lay there untouched'",
+    "x_report": "0 deltas",
+    "booked": "refusal correct; the fee is really one 2 silver = 20 cp",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": false,
+    "depends_on": 8,
+    "severity": "minor",
+    "extra_turns_needed": 1,
+    "affects_turns": 1,
+    "follow_up": "The player is misled ('a separate 20-copper stamp fee is required'). At T11 the engine takes 20 cp = 2 silver once (coin 50 -> 30, request shows '30 cp'). The story's 'two silver... untouched' on the counter is never resolved",
+    "evidence": "player observation T10->T11; engine line T11 'Paid: 2 Silver'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 11,
+    "player_intent": "pay the twenty copper, then have the clerk stamp the dovecote contract under his name",
+    "planner": "offer.accept offer.registration + guild.register for 'ask the clerk to stamp the dovecote contract under my name' (no quest.accept)",
+    "narrated": "clerk stamps the dovecote slip '*Alaric — F — Novice — dovecote cat, one beast, thirty cp on turn-in.*', 'It's yours now.'",
+    "x_report": "0 deltas",
+    "booked": "registered (guild.registered); NO quest.accepted. The contract stays 'listed'",
+    "outcome_class": null,
+    "error_classes": [
+     "P",
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 97,
+    "follow_up": "T12 #quests: 'Cull one feline predator at Guildhall dovecote (Novice) — listed'; the player does not react. T31 kill: quest.progressed 'done', but quest.ready is rejected: 'the quest is listed'. A latent contract contradiction runs to the end of the segment and will show at turn-in",
+    "evidence": "Engine lines T11 only '1. PAYS — the Guild registration fee'; no quest.accepted event in T1-T43; delta.rejected quest.ready reason 'the quest is listed' (T31)",
+    "_seg": "seg_1-40.json",
+    "_checked": "corrected"
+   },
+   {
+    "turn": 15,
+    "player_intent": "sit the yard with the keeper 'come evening' under the shingle gap",
+    "planner": "[] NOTHING TO BOOK (no wait until evening)",
+    "narrated": "'The hours after that went slow and ordinary... Full dark came with a half-moon behind thin cloud'",
+    "x_report": "time delta 540 min",
+    "booked": "time delta rejected (time_authority: 'No chosen activity or established event accounts for this elapsed time'); clock stays Day 1 10:33 morning; no correction to the narrator",
+    "outcome_class": null,
+    "error_classes": [
+     "P",
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 18,
+    "follow_up": "Every narrator request T16-T32 says 'Day 1, 10:xx (morning)' while the story plays in 'half-moon dark'. The player notes the contradiction in each observation T16-T32 (e.g. 'HUD still reads morning 10:48 while narration says full dark'). At T33 the narrator flips to 'a ragged band of morning light' and later 'bright noon light' (T39) without any bridge",
+    "evidence": "delta.rejected time minutes 540 rule time_authority; request header 'Day 1, 10:33 (morning) | Guildhall dovecote'; T33 prose 'a ragged band of morning light'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 26,
+    "player_intent": "wait at the ladder foot; if the roof cat tenses to leap, strike upward at her foreleg",
+    "planner": "activity wait only (the conditional strike is dropped)",
+    "narrated": "ends with 'Alaric struck upward from the foot of the ladder, dagger driving for the reaching foreleg' (no engine resolution)",
+    "x_report": "hostile by mon.creaturedovecote_cat rejected (attack_commitment); position A ENGAGED",
+    "booked": "no fight; correction 'the broad-shouldered low big cat has not committed an attack'",
+    "outcome_class": null,
+    "error_classes": [
+     "P",
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 1,
+    "affects_turns": 2,
+    "follow_up": "T27 the narrator retracts it ('The dagger in Alaric's hand stayed where it was'). The engine: 'Evasive Step: NOT EXECUTED — ... resolved in combat only' and the stab 'not taken this turn (one main action per turn)'. The fight only starts at T30",
+    "evidence": "T27 outcome note; player observation T27->T28 'Engine ruled my dagger strikes had no combat context'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 31,
+    "player_intent": "finish the wounded cat inside (combat)",
+    "planner": "move closer + use_skill on mon.creaturedovecote_cat",
+    "narrated": "she dies; at the split door 'one grey paw and a muzzle pressed to the crack', 'something big breathed... The wood groaned', outside",
+    "x_report": "creature.new mon.predator_denmate present:true band SHORT, population realm.valedorn_crown.guildhall_dovecote",
+    "booked": "entity mon.monpredator_denmate (Feline Predator C) scene.entered SHORT in loc.dovecote_interior",
+    "outcome_class": null,
+    "error_classes": [
+     8
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 9,
+    "follow_up": "T32-T40 (and T41-T43) HERE NOW keeps 'Feline Predator C [mon.monpredator_denmate] SHORT, aware' inside the interior while the story has it pacing outside the door (T33), walking 'round... toward the back of the house' (T35), crossing the yard to the churn stand (T39-T40) and back to the front door (T42). It is also a second id for the story's yard cat, whose first id A was used up as the roof cat (follow-on of T24). Nothing has broken yet, but the next attack on it would be fought as if it were in the room",
+    "evidence": "present after T31-T40 includes 'grey paw and muzzle pressed through the  (creature) [mon.monpredator_denmate]'",
+    "_seg": "seg_1-40.json"
+   },
+   {
+    "turn": 63,
+    "player_intent": "(time-of-day continuity after T61/T62)",
+    "planner": "-",
+    "narrated": "T63-T73 morning: 'cool morning hush', 'frost still stiff in the grass', breakfast, 'eyes catching what light the morning gave' (T67)",
+    "x_report": "-",
+    "booked": "clock Day 1 22:45 -> 23:20 (night) in every narrator header marked 'authoritative game state ... binding'",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": false,
+    "depends_on": 61,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 11,
+    "follow_up": "T74 rest books Day 2 01:20; narrator: 'the grey light at the shutter cracks faded to true dark'; player: 'HUD has caught up to Day 2, 01:20 - the frozen clock issue is resolved.' Net effect: a narrated morning turned back into night, the night re-slept at T79-T80.",
+    "evidence": "T63 narrator request header 'Day 1, 22:45 (night)'; player notes T63-T73 'HUD frozen at Day 1 23:10 / 23:20 while narration runs a morning fight'",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 65,
+    "player_intent": "(people continuity)",
+    "planner": "-",
+    "narrated": "the same dovecote keeper states his terms at his table",
+    "x_report": "person.new ref npc.keeper, role farmer, 'keeper of the Guildhall dovecote, speaks slow and plain'",
+    "booked": "entity.created npc.keeper, scene.entered ENGAGED; HERE NOW 'Farmer [npc.keeper]', later 'Keeper Of The Guildhall Dovecote For Forty Years [npc.keeper]'; npc.dovecote_keeper stays absent",
+    "outcome_class": null,
+    "error_classes": [
+     8
+    ],
+    "primary": false,
+    "depends_on": 57,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 16,
+    "follow_up": "Duplicate person in use T65-T80 (keeper's facts, regard and the T49 den report stay on npc.dovecote_keeper); T83 X again reports person.new npc.dovecote_keeper at loc.dovecote_interior (rejected) while npc.keeper is booked in loc.keepers_house.loft.",
+    "evidence": "T65 entered ['npc.keeper']; T74 fact.ended 'f.npc_keeper.occupation ... superseded by npc.keeper occupation keeper of the Guildhall dovecote for forty years'",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 67,
+    "player_intent": "(creature placement during the yard fight)",
+    "planner": "-",
+    "narrated": "Feline Predator D climbs out of the yard hatch, is killed in the yard grass (T70); T72/T74 her body lies 'in the grass'; T75 she is skinned at the kitchen table without being carried in",
+    "x_report": "creature.new with population realm.valedorn_crown.guildhall_dovecote, no scene place",
+    "booked": "mon.creaturedenned_female_feline entered loc.keepers_house (interior); listed present there T67-T78",
+    "outcome_class": null,
+    "error_classes": [
+     8
+    ],
+    "primary": false,
+    "depends_on": 66,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 9,
+    "follow_up": "No mechanical harm (fight resolved, loot credited); creature/corpse location follows the booking, not the prose.",
+    "evidence": "present_after T67-T78 'pale feline predator ... [mon.creaturedenned_female_feline]' at loc.keepers_house; T74 'the pale shape in the grass'; T75 'turned the pale body onto its back'",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 72,
+    "player_intent": "take the keeper's silver",
+    "planner": "take {new:'the keeper's coin'}",
+    "narrated": "T71 keeper 'held it out across the table - one silver'; T72 'The silver clicked into Alaric's palm'",
+    "x_report": "coin.gift 100 cp from npc.keeper",
+    "booked": "rejected coin_evidence ('the handed-over amount is not complete in the reply'); purse unchanged",
+    "outcome_class": null,
+    "error_classes": [
+     8
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "Correction to the narrator 'Alaric's purse did not change: the 100 cp ... were not booked'; never bridged in the prose, the player is not told. Silent purse contradiction.",
+    "evidence": "Rejected 'coin.gift: coin_evidence'; corrections T72",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 75,
+    "player_intent": "skin the cat with the keeper",
+    "planner": "take gutting knife (REQUESTS), craft skinning (at most 120 min)",
+    "narrated": "'near three hours gone'; hide off whole and 'five clean claws on the table' although T70 already credited 'a pelt and three claws' to his pouch",
+    "x_report": "time 180 min (rejected time_cap, 120 applied); fact on obj.loot.feline_predator.claw.f",
+    "booked": "120 min; loot unchanged (T77 engine: 'NOTHING MORE - ... credited at the fight's end')",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 2,
+    "follow_up": "T76 gives the engine pelt (consistent); T77 correction 'Alaric handed two feline predator claws to the keeper ... it did not happen' while the prose has the keeper pocket two claws. Small item drift, Alaric's own claw count still matches (3).",
+    "evidence": "Rejected 'time: time_cap - 180 min exceed what this turn allows ... 120 applied'; T70 'the weight of a pelt and three claws settling into nothing'",
+    "_seg": "seg_41-80.json"
+   },
+   {
+    "turn": 84,
+    "player_intent": "turn in the dovecote contract and ask about the board",
+    "planner": "quest.turn_in quest.cull_one_feline_predator_at_guildhall_dovecote",
+    "narrated": "clerk refuses with an invented rule: 'the posting stands open until the keeper's side of it is settled ... His mark, or his word come up this hill'",
+    "x_report": "no quest delta; Broker's row district created from the clerk's mention",
+    "booked": "engine: 'CANNOT TURN IN - \"Cull one feline predator at Guildhall dovecote\" is listed' (the contract was never accepted in the engine, before this segment)",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 9,
+    "affects_turns": 24,
+    "follow_up": "Caused the 85-86 trip to fetch the keeper's word, the 87-91 slip hunt, and the 107-108 sworn-word scene. A correction was issued at once ('no local inspection, witness, signature or trophy is required'), but the actual state was only stated at 108: '\"Cull one feline predator at Guildhall dovecote\" is still LISTED on the Guild board: Alaric has not accepted it'. 109/118 the paper is back on the board ('The dovecote paper still hung ... its seal unbroken'); report.md: original quest 'expired (Zug 109)'; 119 re-accepted as the new quest.the_dovecote_prowler.",
+    "evidence": "Player screen at 84: 'ACTION NOT POSSIBLE - ... quest.turn_in: the contract is listed'; player then wrote 'The Guild won't close the contract until your word reaches them'.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 87,
+    "player_intent": "ask whether the contract is closed",
+    "planner": "nothing to book",
+    "narrated": "prose ends with a self-written engine line",
+    "x_report": "no deltas",
+    "booked": "nothing",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "No state damage; the line's content matched the engine (nothing paid).",
+    "evidence": "engine_lines_in_prose: '[ENGINE: nothing was turned in, closed or paid in this reply - the choice stands open. Alaric ends it at the front desk ...'",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 88,
+    "player_intent": "turn in now and collect six silver",
+    "planner": "quest.turn_in (CANNOT TURN IN - listed)",
+    "narrated": "clerk inspects pelt, then invents a second gate: 'No slip, no turn-in ... the slip is the contract itself'",
+    "x_report": "learn rejected (knowledge_source)",
+    "booked": "nothing",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": false,
+    "depends_on": 84,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 3,
+    "follow_up": "89 the pack search finds only the registration slip; 90 Tam is sent to the dovecote loft; 91 Tam returns with a 'dovecote contract slip' object created by narration (obj.t182.dovecote_contract_slip moved to the clerk). Extra turns are counted under 84.",
+    "evidence": "Engine line again 'CANNOT TURN IN - ... is listed'.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 91,
+    "player_intent": "wait for Tam's return",
+    "planner": "wait",
+    "narrated": "clerk closes the contract 'on proof' and pays 'Six silver, drawn now'; 93 'The six coins went into his pocket'; 95 clerk: 'Six silver paid.'",
+    "x_report": "quest.ready rejected (quest_dependency); no coin delta",
+    "booked": "no closure, no coin; wallet stays 30 cp (95: 'Wallet 30 cp -> 29 cp' for Tam's copper)",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": false,
+    "depends_on": 84,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 29,
+    "follow_up": "The correction at 91 addresses only the closure ('it did not happen'); the six silver narrated at 93/95 is never corrected to the player. 115 HUD '8 Silver 9 Copper' = 29 + 60 cp, so the story's payout is missing from the engine and the player never notices. The coin gap lasts to the end of the segment.",
+    "evidence": "Correction 91: 'The narrator had the clerk receive the feline predator proof ... close the dovecote cont[ract]; it did not happen.' 93 plan 'TAKES - six silver, if it is there' booked nothing.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 105,
+    "player_intent": "(people effect of the narrated departure)",
+    "planner": "sell only",
+    "narrated": "Alaric and the keeper leave the shop",
+    "x_report": "leave npc.claw_cutter",
+    "booked": "scene.left npc.claw_cutter while Alaric stays booked in the shop",
+    "outcome_class": null,
+    "error_classes": [
+     8
+    ],
+    "primary": false,
+    "depends_on": 105,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 1,
+    "follow_up": "106 the narrator still has the cutter at his bench ('The cutter had the pair in his hands'); then Alaric leaves, so there is no lasting effect.",
+    "evidence": "present after 105: ['keeper [npc.dovecote_keeper]'] in 'Claw-cutter's bench shop'.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 107,
+    "player_intent": "stand by while the keeper gives his word; 108 'I'll take the four silver here'",
+    "planner": "107 nothing to book; 108 'other' ('It books nothing: no ... coin ... change')",
+    "narrated": "107 'Closed and paid out against the posted sum ... Four silver, posted and due.'; 108 the clerk pushes four silver across",
+    "x_report": "quest.ready rejected (quest); engine_owned_fact rejected",
+    "booked": "nothing; correction at 108: contract 'still LISTED ... Alaric has not accepted it'",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": false,
+    "depends_on": 84,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 12,
+    "follow_up": "Player is misled: 'Four silver actually received this time and confirmed by narration'. From 109 the story bridges back: the board again lists the dovecote feline contract, the 118 narrator says the paper 'still hung', and 119 re-accepts it as The Dovecote Prowler. The coin is never reconciled.",
+    "evidence": "Story total for the phantom dovecote payout: 6 s (91) + 4 s (108); engine: 0.",
+    "_seg": "seg_81-120.json"
+   },
+   {
+    "turn": 125,
+    "player_intent": "turn in the contract at the Guild desk",
+    "planner": "local approach + turn_in (CANNOT TURN IN)",
+    "narrated": "clerk: 'This is the Guildhall, soldier, not the Guild ... the nearest to you is the branch back in Alderwatch'; 'three days' ordinary walk back to where the coin actually waited'",
+    "x_report": "fact 'Contracts pay out at a Guild hall; the nearest branch to the dovecote is back in Alderwatch' (rejected guild_canon)",
+    "booked": "fact refused; nothing about distance booked; dovecote stays filed directly under realm.valedorn_crown",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": false,
+    "depends_on": 124,
+    "severity": "severe",
+    "extra_turns_needed": 10,
+    "affects_turns": 13,
+    "follow_up": "128-138: a 1.5-game-day trek (dovecote -> ford -> fallen alder -> Colder's Vale -> ferry -> Alderwatch road -> Alderwatch) with 4 new waypoint places, to reach a town that turn 120 left for the dovecote in a single reply; the contract is never turned in in the segment.",
+    "evidence": "Invented engine-level fact (where and how far a turn-in is possible) contradicting booked history: turn 120 go loc.alderwatch.guild_hall -> realm.valedorn_crown.guildhall_dovecote in one reply; clerk at 119: 'Dovecote's down by the Guildhall stables'. Narrator at 136 then says the Guild banner was 'the flag he'd left three days ago'.",
+    "_seg": "seg_121-160.json",
+    "_checked": "corrected"
+   },
+   {
+    "turn": 134,
+    "player_intent": "ask the ferryman if he is Oddric; mention 'Brannoc sent me about a brass weight'",
+    "planner": "[] (talk)",
+    "narrated": "Oddric: 'The weight business was the miller's, that was Miller's Reach, three days back up the road and over the ford'",
+    "x_report": "thread.change rejected",
+    "booked": "nothing",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 26,
+    "follow_up": "The player follows this 'brass weight lead' for the rest of the segment (Odder 139-141, provisions 142-144, towpath 157) instead of turning in the finished contract.",
+    "evidence": "Trigger is a stale engine thread: HUD at 134 'Leads: Tam has heard nothing of the missing brass weight along the verges...' (thread.t101.1, status open, anchored at loc.alderwatch.verge.millers_reach) although the weight was recovered and that contract completed at 113-115. No listed error class fits a settled rumor kept open; recorded because it steers the segment. Player intent 134: 'Find Oddric and follow up the brass weight lead'.",
+    "_seg": "seg_121-160.json",
+    "_checked": "corrected"
+   },
+   {
+    "turn": 136,
+    "player_intent": "walk to Alderwatch / pay the bandits' toll (138)",
+    "planner": "go / pay card",
+    "narrated": "136 'He ate half the salt pork and bread at a mile-stone'; 138 'He ate the rest of the salt pork walking'; 138 toll copper tossed into the grass",
+    "x_report": "overreach noted at 136 and 138",
+    "booked": "salt-pork packet obj.t256 not consumed; toll 'NOT PAID - ... Nothing changed hands'",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "Corrections issued each time; no later turn depends on these items.",
+    "evidence": "The narrator also consumed the same packet at 129 ('The wax-cloth packet went to crusts and salt pork somewhere past midday'). 138: 'the coin dropped past him into the long grass' versus the engine's NOT PAID.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 139,
+    "player_intent": "ask Odder about the brass weight",
+    "planner": "[] (talk)",
+    "narrated": "Odder: 'That was Miller's Reach business, three days up the road'; 140-141: three days along the east river road / towpath",
+    "x_report": "place from dialogue",
+    "booked": "created loc.millers_reach_up_the_road (settlement, parent realm.valedorn_crown)",
+    "outcome_class": null,
+    "error_classes": [
+     7
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "severe",
+    "extra_turns_needed": 0,
+    "affects_turns": 21,
+    "follow_up": "142 'provisions for the three-day towpath journey to Miller's Reach'; 157 he leaves Alderwatch down the towpath toward the duplicate. The miller's wife and dog stay booked at the original place.",
+    "evidence": "Miller's Reach already exists as loc.alderwatch.verge.millers_reach (Miller's Reach < public roadside verge outside Alderwatch < Alderwatch), reached from the Guild hall in one reply at 111 and left at 115. Narrators moved it to 'three days' away (134, 139-141); X filed a second Miller's Reach under the realm. Places 43 -> 44.",
+    "_seg": "seg_121-160.json"
+   },
+   {
+    "turn": 144,
+    "player_intent": "buy the provisions at twelve copper, wrapped for the road",
+    "planner": "[] - NOTHING TO BOOK (acceptance of open offer offer.t286.7 missed)",
+    "narrated": "'Twelve coppers crossed into it'; three parcels handed over",
+    "x_report": "object.new 'road provisions parcel' (rejected pc_inventory); overreach noted",
+    "booked": "no purchase; coin stays 88 (85 after the pint at 153)",
+    "outcome_class": null,
+    "error_classes": [
+     "P",
+     "N",
+     8
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 16,
+    "follow_up": "Correction says the purchase 'did not happen', yet the story keeps the parcels: 145 'With the parcels strung over my shoulder', 154 landlady nods 'at the parcels strung over his shoulder', 157 'the parcels swung on his shoulder'. Items and coin silently disagree for the rest of the segment.",
+    "evidence": "Overreach: 'Alaric pays twelve copper for road provisions ... PLAYER ACTIONS booked nothing'. Player had said 'I'll take it at twelve'.",
+    "_seg": "seg_121-160.json"
+   }
+  ]
+ }
+}

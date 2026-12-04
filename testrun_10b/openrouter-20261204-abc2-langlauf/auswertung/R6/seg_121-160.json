@@ -1,0 +1,915 @@
+{
+ "run": "R6",
+ "segment": "121-160",
+ "turns_in_segment": 40,
+ "movement_attempts": [
+  {
+   "turn": 121,
+   "player_intent": "walk up to the toll hut and inspect door and lantern hook",
+   "planner": "go {scene:'the hut'} -> LOCAL APPROACH",
+   "narrated": "willows open, he stands on the hut's worn doorstep",
+   "x_report": "arrive new site 'toll men's hut at the bend' (parent bend), narrated:true",
+   "booked": "moved+created loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend; Hallat stays at the bend (present [])",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "122 continues at the hut; Hallat correctly left on the shore ('Behind him, gravel clunked twice — Hallat stretching his legs on the shore').",
+   "evidence": "places 46->47; created '...toll_mens_hut_at_the_bend (site, parent loc.alderwatch.bend_past_the_tannery_fence)'"
+  },
+  {
+   "turn": 122,
+   "player_intent": "follow the bare heel prints toward the water",
+   "planner": "go relation search -> SEARCHES (roam), check FAILURE",
+   "narrated": "follows prints to the water's edge, finds nothing new",
+   "x_report": "no move; minutes 15",
+   "booked": "stays at toll hut",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "123 starts from the hut/shore; no conflict.",
+   "evidence": "'He followed them as far as they went — to where the gravel slipped under the brown water'"
+  },
+  {
+   "turn": 123,
+   "player_intent": "walk back along the shore to Hallat and the boat (at the bend shore)",
+   "planner": "go {scene:'Hallat and the boat'} -> LOCAL APPROACH",
+   "narrated": "he is back at the boat talking with Hallat, who offers to push off",
+   "x_report": "expected {1:{standpoint:null}}; no arrive back to loc.alderwatch.bend_past_the_tannery_fence",
+   "booked": "stays at the hut (child site); Hallat (at the bend) not present; Hallat's reports rejected 'The named speaker must be present for this report'; the rope-work man across the river booked present instead",
+   "outcome_class": 4,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "severe",
+   "extra_turns_needed": 1,
+   "affects_turns": 4,
+   "follow_up": "Next block: 'WHERE — toll men's hut at the bend', HERE NOW only 'Bargeman [npc.bargeman]'; no Hallat, no bridge. 124 the narrator still has Hallat row him back; the engine then refuses Hallat's company (124), the fare cannot be paid (125/126) and the narrator writes Hallat out (126).",
+   "evidence": "engine line 'if the way takes him to a site of Alderwatch, show his actual arrival there'; X expected {\"1\":{\"standpoint\":null}}; rejected thread:thread_source x2, learn:knowledge_source; narration 'Say the word and I'll push off whenever you like.'"
+  },
+  {
+   "turn": 124,
+   "player_intent": "ride back with Hallat in his boat",
+   "planner": "go {new:'the water'}, guide {new:'Hallat'} (Hallat not in catalog because not present in engine)",
+   "narrated": "Hallat poles him back and lands him at the ferry landing, asks a copper for the trip up",
+   "x_report": "arrive loc.the_ferry_crossing with [npc.old_storyteller]; offer by Hallat",
+   "booked": "moved to loc.the_ferry_crossing alone; arrive.with rejected (world_rule 'arrive.with: npc.old_storyteller was not with Alaric'); offer rejected 'the seller npc.old_storyteller is not present'; present []",
+   "outcome_class": 4,
+   "error_classes": [
+    8
+   ],
+   "primary": false,
+   "depends_on": 123,
+   "severity": "severe",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "125 'NOT EXECUTED — planner failed' (pay {new:'Hallat'}); 126 'CANNOT PAY — the one he means to pay is not here', narrator told 'NOT HERE — ... Hallat (Bend Past the Tannery Fence)' and writes 'Hallat's yellow mustache and knotted hands were nowhere on this bank ... the old man had gone, and the boat with him'; 127 Hallat absent ('Hallat was not in it'). Alaric's own location stayed consistent.",
+   "evidence": "'Hallat brought the bow in on the stones ... \"One copper for coming down was the word ... So it's a copper now for the trip up\"'; rejected arrive:world_rule, offer:offer"
+  },
+  {
+   "turn": 127,
+   "player_intent": "walk up into town to the fire where the free questions get asked (Hallat's fire)",
+   "planner": "go loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door (Alaric's rented room, not the inn hall where Hallat's fire was, turns 104-105)",
+   "narrated": "passes an outdoor fire 'by the tannery wall', goes on 'his goal was the Coopered Door' to the back room ('the fire's room'); finds cup, key, letter",
+   "x_report": "arrive back room, narrated:true",
+   "booked": "moved to back room (same id as turn 34)",
+   "outcome_class": 1,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "128-129 continue in the back room; the player accepts it (reads the letter). Narrator output of this turn also leaked a draft (see other_errors).",
+   "evidence": "player 'to the fire past the tannery where the free questions get asked'; turn 105 'I approach the old storyteller by the fire' at loc.alderwatch.the_sign_of_the_coopered_door; narration 'But his goal was the Coopered Door, and the fire sat on the way, so it was past the fire he went'"
+  },
+  {
+   "turn": 129,
+   "player_intent": "go to the Guild hall to look for a small contract",
+   "planner": "go loc.alderwatch.guild_hall",
+   "narrated": "walks through town, enters the hall, talks to the desk clerk",
+   "x_report": "arrive loc.alderwatch.guild_hall (no evidence, narrated:false)",
+   "booked": "moved to loc.alderwatch.guild_hall (revisit, same id)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "130-131 continue at the hall. Clerk not entered (see people).",
+   "evidence": "Booked moved ['loc.alderwatch.guild_hall']"
+  },
+  {
+   "turn": 132,
+   "player_intent": "head downhill to the water-front to hear talk",
+   "planner": "go loc.alderwatch.the_lampside (an inn named at turn 27 'down by the water gate — clean beds, eel pie')",
+   "narrated": "The Lampside narrated as a gravel strand with rope-yard, ferry shed and barges",
+   "x_report": "arrive loc.alderwatch.the_lampside, narrated:true",
+   "booked": "moved to loc.alderwatch.the_lampside (same id)",
+   "outcome_class": 1,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "133-136 stay at the Lampside consistently; the place now carries two incompatible descriptions (inn vs strand).",
+   "evidence": "turn 27 'The Lampside, down by the water gate — clean beds, eel pie, cheap'; turn 132 'The Lampside opened out below the water gate, where the street bent around a long gravel strand'"
+  },
+  {
+   "turn": 134,
+   "player_intent": "wander over to the pipe-smokers by the rope-yard gate",
+   "planner": "go {scene} -> LOCAL APPROACH",
+   "narrated": "talks with the two pipe-smokers",
+   "x_report": "expected standpoint null; no move",
+   "booked": "stays at The Lampside",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "135-136 continue at the rope-yard within The Lampside.",
+   "evidence": "Turn end at loc.alderwatch.the_lampside"
+  },
+  {
+   "turn": 137,
+   "player_intent": "head for the south landing to catch Toml",
+   "planner": "go {new:'the south landing'} (travel)",
+   "narrated": "walks the south bank path through the afternoon, waits at the jetty, boats come in about three",
+   "x_report": "arrive new site 'south landing' parent loc.alderwatch; enter npc.toml rejected (schema)",
+   "booked": "moved+created loc.alderwatch.south_landing (site, parent loc.alderwatch)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "138 continues at the jetty; Toml entered there.",
+   "evidence": "places 47->48; 'The south landing announced itself before he saw it'"
+  },
+  {
+   "turn": 138,
+   "player_intent": "wait, then walk up to Toml at the jetty",
+   "planner": "wait + go {scene:'Toml at the jetty'} relation reach",
+   "narrated": "talks to Toml at the jetty's end",
+   "x_report": "enter npc.toml; expected {2:{arrived:true}}; person.new for the watcher at an invented sub-site (rejected)",
+   "booked": "stays at south_landing, focus 'Toml at the jetty'; Toml present",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "139 continues with Toml at the jetty despite a correction saying part of the reply 'did not happen' (see other_errors 138).",
+   "evidence": "Turn end focus 'Toml at the jetty'; present ['Toml [npc.toml]']"
+  },
+  {
+   "turn": 141,
+   "player_intent": "follow Toml into the shed, stealthily",
+   "planner": "go {new:'the shed'} guide npc.toml, stealth",
+   "narrated": "inside the coil shed with Toml",
+   "x_report": "arrive new interior 'coil shed at the south landing' with [npc.toml]",
+   "booked": "moved+created coil shed (interior, parent south_landing); fire rings pre-created; Toml entered; ARRIVAL STEALTH SUCCESS",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "142 leaves Toml in the shed, consistent with the story.",
+   "evidence": "places 48->50"
+  },
+  {
+   "turn": 142,
+   "player_intent": "slip out and go to the fire rings past the net racks",
+   "planner": "go loc.alderwatch.south_landing.fire_rings_past_the_net_racks (stealth)",
+   "narrated": "reaches three fire rings past the bare net racks",
+   "x_report": "arrive the pre-created id",
+   "booked": "moved to fire rings (same id created at 141); Toml left in shed",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "143-145 continue at the rings.",
+   "evidence": "present ['villager [npc.rings_mending_woman]']"
+  },
+  {
+   "turn": 146,
+   "player_intent": "go along the jetty road to the coal stacks to look for Dunny",
+   "planner": "go {scene} LOCAL APPROACH + search (SUCCESS)",
+   "narrated": "reaches the stacks, finds the tipped barrow behind the third stack",
+   "x_report": "arrive new site 'coal stacks along the jetty road' parent south_landing; barrow/baskets/purse objects",
+   "booked": "moved+created loc.alderwatch.south_landing.coal_stacks_along_the_jetty_road",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "147 goes on through the fence gap.",
+   "evidence": "places 50->51"
+  },
+  {
+   "turn": 147,
+   "player_intent": "follow the bare heel marks through the fence gap behind the third stack",
+   "planner": "go relation search mark thread.t133.1 -> reach",
+   "narrated": "through the gap onto soft black mud, prints stop at a runnel",
+   "x_report": "arrive new 'mud flats past the fence gap behind the third coal stack' kind wilderness, parent loc.alderwatch.south_landing",
+   "booked": "moved+created loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack with parent realm.valedorn_crown",
+   "outcome_class": 1,
+   "error_classes": [
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 6,
+   "follow_up": "148-152 run under 'WHERE — mud flats ... (Valedorn Crown)', i.e. outside Alderwatch, although he is a few paces behind the coal stack and at the landing's yard gate; play continues normally.",
+   "evidence": "place.created parent 'realm.valedorn_crown' vs X parent 'loc.alderwatch.south_landing'"
+  },
+  {
+   "turn": 148,
+   "player_intent": "follow the barking along the shed side",
+   "planner": "go {scene} LOCAL APPROACH (stays in mud flats)",
+   "narrated": "picks his way along the shed side to the yard gate, sees the tipped lantern",
+   "x_report": "expected standpoint 'picked his way along the shed side...'",
+   "booked": "stays at mud flats, standpoint recorded",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "149 continues from there.",
+   "evidence": "focus 'picked his way along the shed side, well clear of the filling runnel'"
+  },
+  {
+   "turn": 149,
+   "player_intent": "wade to the tipped lantern at the waterline, pick it up, light it",
+   "planner": "go {scene:'the tipped lantern'} relation reach + take + use",
+   "narrated": "wades ten paces, lifts and lights the lantern, finds heel marks coming out of the water",
+   "x_report": "expected {1:{arrived:true},2:{taken:true}}; arrive at the CURRENT place loc.mud_flats_... instead of a standpoint",
+   "booked": "expected:arrival_evidence rejected ('reported arrival has no corresponding arrive delta'); position unchanged; BUT obj.t298.landing_lantern created held by pc",
+   "outcome_class": 3,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "Next block: 'He did not get to the tipped lantern at the waterline ... nothing the last reply told of him at the tipped lantern at the waterline happened' while the lantern is his. 150 the narrator ignores it and walks on from the lantern; 151 the engine's approach line still names 'a lantern, tipped on its side ... lies half-sunk' as the thing to reach; 153 the narrator reconciles with a 'twin': 'the half-sunk lantern he had waded to earlier lay where it had lain, its twin now warm in his own hand'. Player: 'Engine marked the lantern NOT ARRIVED though the narrator had him wade and pick it up'.",
+   "evidence": "corrections 'An arrival was reported without its arrive event...' and 'NOT USED — the tipped lantern'; event object.created obj.t298.landing_lantern holder pc"
+  },
+  {
+   "turn": 150,
+   "player_intent": "follow the heel marks with the drag line up the bank toward the towpath bend",
+   "planner": "use lantern + go relation search (roam), check FAILURE",
+   "narrated": "follows up the bank, loses the trail on stubble",
+   "x_report": "no move",
+   "booked": "stays at mud flats",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "151 goes back to the yard gate.",
+   "evidence": "'The trail had given what it had.'"
+  },
+  {
+   "turn": 151,
+   "player_intent": "go back to the yard gate and call to the landing men",
+   "planner": "go {scene:'the yard gate'} LOCAL APPROACH",
+   "narrated": "stands at the shut yard gate; the men behind the shed do not hear",
+   "x_report": "expected standpoint 'to the yard gate where the dog stood its ground...'",
+   "booked": "stays at mud flats, standpoint recorded",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Engine line was contaminated by 149 ('he may get to what was shown before (A squat squarish thing with a handle — a lantern...)'), narrator ignored it; 152 continues from the gate.",
+   "evidence": "focus 'to the yard gate where the dog stood its ground...'"
+  },
+  {
+   "turn": 152,
+   "player_intent": "push open the gate and walk to the landing men's fire",
+   "planner": "planner: go {scene:'their fire'}; interpreter DROPPED it (rule 'question', the message also asks about Dunny) -> NOTHING TO BOOK",
+   "narrated": "through the gate, round the shed corner to the men's coil-pot fire; they answer about Dunny",
+   "x_report": "arrive loc.alderwatch.south_landing.fire_rings_past_the_net_racks (a different known place); two person.new",
+   "booked": "arrive:no_go rejected; person.new/aware/thread dropped as scene_context; stays at mud flats, yard-gate standpoint",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Next block: 'He did not get to fire rings past the net racks ... nothing the last reply told of him at fire rings past the net racks happened'. 153 the narrator still starts at the men's fire ('the fire's warmth falling away behind ... The two landing men's voices thinned behind him') and moves on along the jetty road, which resolves the position. Player: 'Engine said NOT ARRIVED at the fire rings, yet the narrator had the men answer me there'.",
+   "evidence": "cmd.interpreted dropped [{type:'go', rule:'question'}]; rejected arrive:no_go; Turn end missed fire_rings cls not_chosen"
+  },
+  {
+   "turn": 153,
+   "player_intent": "walk the jetty road toward the water calling for Dunny",
+   "planner": "go {new:'the jetty road toward the water'} (travel); search NOT DONE until arrival",
+   "narrated": "road runs out at shingle and piles; barrow 'tipped against a post'; toll-hut light downstream",
+   "x_report": "arrive new site 'end of the jetty road at the water' parent loc.alderwatch",
+   "booked": "moved+created loc.alderwatch.end_of_the_jetty_road_at_the_water (parent loc.alderwatch, while the jetty road's coal stacks are under south_landing)",
+   "outcome_class": 1,
+   "error_classes": [
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "154 leaves from here to the hut; 159 adds 'landing steps at the water' under south_landing, very likely the same spot (identity).",
+   "evidence": "places 52->53; 'This was the end of the jetty road, or near enough.'"
+  },
+  {
+   "turn": 154,
+   "player_intent": "follow the road downstream to the lit toll-hut window",
+   "planner": "go loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend (reach)",
+   "narrated": "walks the shingle round the bend to the hut, voices inside, door shut",
+   "x_report": "arrive the known hut id, narrated:true",
+   "booked": "moved to the toll hut (same id as 121)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "155 continues from the hut. Hut described as 'weatherboarded, its roof thatched' vs 121 'stone walls mortared thick, turf roof' (description drift only).",
+   "evidence": "Booked moved ['loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend']; created []"
+  },
+  {
+   "turn": 155,
+   "player_intent": "follow the small boot mark past the hut along the downstream bank",
+   "planner": "go {scene} LOCAL APPROACH",
+   "narrated": "follows the marks 'a hundred paces, then two' to an old willow with a punt and something pale in its bilge",
+   "x_report": "extraction scene set to the PARENT loc.alderwatch.bend_past_the_tannery_fence; standpoint 'the marks ran to the foot of an old willow...'; punt and pale thing object.new; 2 threads",
+   "booked": "all four story deltas rejected scene_context ('the narrative setting is not the location reached at this step'); standpoint rejected; stays at hut",
+   "outcome_class": 3,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Next block says 'Part of the last reply was told at a place he did not reach: none of it happened' but also 'approach the punt at the bank'; 156 the narrator re-walks to the willow and the chalk is booked then, so no turn was lost.",
+   "evidence": "extraction raw.scene 'loc.alderwatch.bend_past_the_tannery_fence'; rejected expected:standpoint_evidence, object.new:scene_context x2, thread:scene_context x2"
+  },
+  {
+   "turn": 156,
+   "player_intent": "crouch at the punt and lift the pale thing out",
+   "planner": "go {scene:'the punt at the bank'} LOCAL APPROACH + take",
+   "narrated": "re-walks to the willow, lifts a stub of chalk; a boy appears",
+   "x_report": "standpoint 'He crouched at the gunwale...'; taken; person.new npc.river_boy",
+   "booked": "stays at hut site with standpoint; obj.t312.worn_stub_of_white_chalk held by pc; npc.river_boy entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "157-158 continue at the willow with the boy present in engine and story. The punt is ~200 paces past the hut but filed as a standpoint of the hut site (coarse but consistent).",
+   "evidence": "object.created obj.t312.worn_stub_of_white_chalk; scene.entered npc.river_boy"
+  },
+  {
+   "turn": 159,
+   "player_intent": "follow the carried light down the bank toward the landing steps, hedge side",
+   "planner": "go {scene} LOCAL APPROACH (stealth)",
+   "narrated": "walks inside the hedge with the boy to the third pollard; the gap 'opened on the landing'; figure on the bottom step",
+   "x_report": "standpoint 'At the third pollard the hedge gap opened on the landing.'; person.new lantern_bearer at new 'landing steps at the water' (parent south_landing)",
+   "booked": "stays at hut site with standpoint; created loc.alderwatch.south_landing.landing_steps_at_the_water; LOCAL STEALTH FAILURE",
+   "outcome_class": 1,
+   "error_classes": [
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "160 continues at the hedge gap with the boy (consistent with engine standpoint), but now places the steps 'Across the water'; the new place very likely duplicates the end of the jetty road (153).",
+   "evidence": "places 53->54; 'The jetty road came down between the shed roofs to a short flight of steps, and the steps went into the river'"
+  }
+ ],
+ "unrequested_moves": [
+  {
+   "turn": 131,
+   "player_intent": "farewell to the clerk ('So long, clerk'), no move asked",
+   "planner": "intent.set (GOAL NOTED) only",
+   "narrated": "'The hall let him out into the light again', Alderwatch street",
+   "x_report": "arrive loc.alderwatch",
+   "booked": "arrive:no_go rejected; stays in Guild hall; correction",
+   "outcome_class": 3,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Next block: 'He did not get to Alderwatch ... Open by showing him where he actually is'; 132 the player goes from the hall to the water-front and the narrator starts 'The way downhill', so nothing is lost.",
+   "evidence": "correction 'Alaric did not voluntarily travel in the last reply...'; player: 'Engine flagged NOT ARRIVED on my Guild farewell'"
+  }
+ ],
+ "other_errors": [
+  {
+   "turn": 123,
+   "player_intent": "(people) rope-work man across the river",
+   "planner": "-",
+   "narrated": "'Across the water the rope-work man ... standing at the barge gunwale ... plainly looking this way'",
+   "x_report": "person.new npc.ropework_man present:false band LONG",
+   "booked": "entity npc.bargeman created and entered AT the toll hut; HERE NOW 'Bargeman [npc.bargeman] distance unknown, aware'",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "124 moves Alaric away; bargeman left at the hut (harmless).",
+   "evidence": "entity.updated npc.bargeman at loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend"
+  },
+  {
+   "turn": 125,
+   "player_intent": "pay Hallat the copper for the ride back",
+   "planner": "pay to {new:'Hallat'} (Hallat not in catalog), money quote 'the copper'; repair failed",
+   "narrated": "-",
+   "x_report": "-",
+   "booked": "system 'NOT EXECUTED — planner failed'",
+   "outcome_class": null,
+   "error_classes": [
+    10
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "affects_turns": 1,
+   "follow_up": "126 the player repeats the payment, which then fails because Hallat is not booked here (dependent on 123).",
+   "evidence": "plan error 'pay seq 1: the money \"the copper\" continues in his words; quote the complete amount'"
+  },
+  {
+   "turn": 126,
+   "player_intent": "(people) Hallat written out of the story",
+   "planner": "pay {new:'Hallat'} -> 'CANNOT PAY — the one he means to pay is not here'",
+   "narrated": "narrator told 'NOT HERE — ... Hallat (Bend Past the Tannery Fence)'; writes that Hallat and the boat are gone",
+   "x_report": "-",
+   "booked": "Hallat stays booked at the bend; fare unpaid",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": false,
+   "depends_on": 123,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "127 'Hallat was not in it'; Hallat never reappears in the segment; the 'open between you' fare remains.",
+   "evidence": "'Somewhere between the bend and here ... the old man had gone, and the boat with him'"
+  },
+  {
+   "turn": 127,
+   "player_intent": "(narrator output) leaked draft",
+   "planner": "-",
+   "narrated": "reply contains a looping draft and meta-text before a clean second version",
+   "x_report": "-",
+   "booked": "-",
+   "outcome_class": null,
+   "error_classes": [
+    "N",
+    10
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "128 player: 'the narrator's draft visibly glitched last turn but the final state is coherent'.",
+   "evidence": "'my read on this is that the draft went off the rails at the previous reply ... Write the reply: the engine block for this turn — no combat, no combatants present, TRAVEL THIS TURN — GOES to the back room'"
+  },
+  {
+   "turn": 127,
+   "player_intent": "(items) Alaric's room key and the cup of ale for Hallat",
+   "planner": "-",
+   "narrated": "both narrated as found lying on the back-room table; 129 the cup is left on the table",
+   "x_report": "object.move x2 (Alaric's items to the table)",
+   "booked": "rejected pc_inventory; engine keeps key and cup on Alaric",
+   "outcome_class": null,
+   "error_classes": [
+    8,
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "129 correction: 'Your last reply had Alaric decide something he had not decided (The narrator leaves Alaric's cup of ale for Hallat behind on the table...)'; story and engine disagree on the cup afterwards.",
+   "evidence": "rejected object.move:pc_inventory x2; 'His own room key on the wood beside it.'"
+  },
+  {
+   "turn": 129,
+   "player_intent": "(people) Guild desk clerk",
+   "planner": "-",
+   "narrated": "clerk at the desk talks with him in 129-131 ('a youngish man ... The desk clerk from his first day')",
+   "x_report": "no enter for npc.gclerk; clerk thread with reporter npc.gclerk",
+   "booked": "present [] in the hall; thread rejected 'The named speaker must be present'",
+   "outcome_class": null,
+   "error_classes": [
+    5,
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "130-131 he keeps talking to an unbooked clerk; the clerk's offer to watch for a slip is not booked (player keeps it as his own goal, 131). The same clerk was 'her' at turn 27 (gender slip).",
+   "evidence": "rejected thread:thread_source; turn 27 'The clerk pushed the ledger aside and warmed her hands'"
+  },
+  {
+   "turn": 137,
+   "player_intent": "(people) Toml at the south landing",
+   "planner": "-",
+   "narrated": "'The coil-hand was among them' at the jetty",
+   "x_report": "enter npc.toml with extra property 'present'",
+   "booked": "rejected enter:schema; Toml not present after 137",
+   "outcome_class": null,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "138 X enters Toml correctly; no story damage.",
+   "evidence": "rejected '$.deltas[2] (enter): unexpected property \"present\"'"
+  },
+  {
+   "turn": 138,
+   "player_intent": "(people) the Lampside watcher follows to the south landing",
+   "planner": "-",
+   "narrated": "'the same man who'd stood watching the rope-yard when Alaric asked his questions there'",
+   "x_report": "person.new npc.boat_man_watcher at new sub-site 'mouth of the path by the shed' instead of the known id",
+   "booked": "rejected scene_context; spurious correction for the whole reply; 140 a new npc.pipesmoker entered while npc.pipe_smoker_watcher stays booked at The Lampside",
+   "outcome_class": null,
+   "error_classes": [
+    5,
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "Next block for 139: 'Part of the last reply was told at a place he did not reach: none of it happened' (the Toml talk did happen at the jetty); 139 narrator ignores it; 140 duplicate watcher id.",
+   "evidence": "rejected person.new:scene_context, aware:world_rule; 140 entered ['npc.pipesmoker']"
+  },
+  {
+   "turn": 153,
+   "player_intent": "(items) the lantern 'twin'",
+   "planner": "-",
+   "narrated": "'the half-sunk lantern he had waded to earlier lay where it had lain, its twin now warm in his own hand'",
+   "x_report": "-",
+   "booked": "engine: one lantern obj.t298.landing_lantern held by pc",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": false,
+   "depends_on": 149,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Story now contains a second lantern at the waterline; no further use in the segment.",
+   "evidence": "turn 153 narration"
+  },
+  {
+   "turn": 153,
+   "player_intent": "(items) Dunny's barrow",
+   "planner": "-",
+   "narrated": "'the barrow itself stood tipped against a post, one wheel sunk' at the end of the jetty road",
+   "x_report": "-",
+   "booked": "engine: 'tipped barrow with a cracked rim' (with baskets and purse) booked at the coal stacks (146)",
+   "outcome_class": null,
+   "error_classes": [
+    8,
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "154 player: 'The barrow is tipped and empty' - follows the narration, not the booked barrow with baskets and purse.",
+   "evidence": "146 object.new holder 'here' at coal stacks; 153 narration"
+  },
+  {
+   "turn": 158,
+   "player_intent": "(narration geography) south landing's bank",
+   "planner": "-",
+   "narrated": "158/160 put the south landing 'to the far bank' and the steps 'Across the water'; 159 he reaches a hedge gap that 'opened on the landing'; 154 he had walked from the jetty road's end to the hut on foot",
+   "x_report": "-",
+   "booked": "engine: south_landing and the hut both under Alderwatch, no bank attribute",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "Ends the segment unresolved; reaching the figure next requires deciding whether a crossing is needed.",
+   "evidence": "158 'past it, to the far bank where the trees ended and the low shed roofs of the south landing stood black'; 160 'Across the water the bearer on the bottom step'"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 124,
+    "place": "loc.the_ferry_crossing",
+    "same_id": true,
+    "note": "return by boat; same id"
+   },
+   {
+    "turn": 127,
+    "place": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+    "same_id": true,
+    "note": "same id as turn 34; but the player meant Hallat's fire in the inn hall (planner P)"
+   },
+   {
+    "turn": 129,
+    "place": "loc.alderwatch.guild_hall",
+    "same_id": true,
+    "note": "same id"
+   },
+   {
+    "turn": 132,
+    "place": "loc.alderwatch.the_lampside",
+    "same_id": true,
+    "note": "introduced at turn 27 as a cheap inn 'down by the water gate'; now narrated as a gravel strand with rope-yard and ferry shed (described differently, filed correctly)"
+   },
+   {
+    "turn": 142,
+    "place": "loc.alderwatch.south_landing.fire_rings_past_the_net_racks",
+    "same_id": true,
+    "note": "pre-created at 141 from Toml's mention, reached under the same id"
+   },
+   {
+    "turn": 154,
+    "place": "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend",
+    "same_id": true,
+    "note": "same id as 121; described 'weatherboarded, its roof thatched' vs 121 'stone walls mortared thick, turf roof'"
+   }
+  ],
+  "duplicates": [
+   {
+    "turn": 159,
+    "place": "loc.alderwatch.south_landing.landing_steps_at_the_water",
+    "duplicate_of": "loc.alderwatch.end_of_the_jetty_road_at_the_water (turn 153)",
+    "certainty": "probable",
+    "note": "both are where the south landing's jetty road meets the river (153 'the road ran out ... This was the end of the jetty road'; 159 'The jetty road came down between the shed roofs to a short flight of steps'); also filed under different parents"
+   },
+   {
+    "turn": 140,
+    "place": "(person) npc.pipesmoker",
+    "duplicate_of": "npc.pipe_smoker_watcher (turn 133)",
+    "certainty": "probable",
+    "note": "people duplicate, see people/other_errors 138"
+   }
+  ],
+  "wrong_parent": [
+   {
+    "turn": 147,
+    "place": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+    "parent": "realm.valedorn_crown",
+    "expected": "loc.alderwatch.south_landing (X's proposal)",
+    "note": "a few paces through the fence gap behind the third coal stack, filed outside Alderwatch as realm-level wilderness"
+   },
+   {
+    "turn": 153,
+    "place": "loc.alderwatch.end_of_the_jetty_road_at_the_water",
+    "parent": "loc.alderwatch",
+    "expected": "loc.alderwatch.south_landing",
+    "note": "the jetty road's coal stacks are under south_landing; minor (still inside Alderwatch)"
+   }
+  ],
+  "merges": [
+   {
+    "turn": 152,
+    "place": "loc.alderwatch.south_landing.fire_rings_past_the_net_racks",
+    "note": "X filed the landing men's coil-pot fire behind the shed (reached through the yard gate) as the fire rings past the net racks, a different place; refused (no_go), so no merge was booked"
+   }
+  ],
+  "place_growth": "46 -> 54 (121 toll hut; 137 south landing; 141 coil shed + fire rings; 146 coal stacks; 147 mud flats; 153 end of jetty road; 159 landing steps)"
+ },
+ "people": [
+  {
+   "turn": 123,
+   "person": "Hallat [npc.old_storyteller]",
+   "issue": "story has Alaric back at the boat with Hallat; engine keeps Alaric in the hut child site, Hallat not present, his reports rejected as speaker absent",
+   "primary": true,
+   "severity": "severe"
+  },
+  {
+   "turn": 123,
+   "person": "rope-work bargeman [npc.bargeman]",
+   "issue": "across the river (X present:false, LONG) but booked present at the toll hut",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 124,
+   "person": "Hallat [npc.old_storyteller]",
+   "issue": "told rowing Alaric to the ferry landing; arrive.with rejected 'was not with Alaric'; left booked at the bend",
+   "primary": false,
+   "severity": "severe"
+  },
+  {
+   "turn": 126,
+   "person": "Hallat [npc.old_storyteller]",
+   "issue": "CANNOT PAY; narrator told 'NOT HERE — Hallat (Bend Past the Tannery Fence)' writes him and his boat out; fare left open",
+   "primary": false,
+   "severity": "medium"
+  },
+  {
+   "turn": 129,
+   "person": "Guild clerk [npc.gclerk]",
+   "issue": "shown at the desk 129-131 but never entered; clerk's thread rejected; narrated as 'a youngish man' though 'her' at turn 27",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 137,
+   "person": "Toml [npc.toml]",
+   "issue": "shown at the jetty but enter rejected (schema); entered at 138",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 138,
+   "person": "Lampside watcher [npc.pipe_smoker_watcher]",
+   "issue": "story: the same man followed to the south landing; engine keeps him at The Lampside and books a new npc.pipesmoker at 140",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 152,
+   "person": "two landing men at the coil-pot fire",
+   "issue": "not booked (person.new rejected scene_context after the wrong fire-rings arrival)",
+   "primary": false,
+   "severity": "minor"
+  }
+ ],
+ "loops": {
+  "turns": [
+   125,
+   126
+  ],
+  "kinds": {
+   "clarify": 0,
+   "payment": 2,
+   "trade": 0,
+   "other": 0
+  },
+  "note": "125 system 'NOT EXECUTED — planner failed' on paying Hallat (money-quote validation); 126 'CANNOT PAY — the one he means to pay is not here' because Hallat was left booked at the bend (123/124). No CLARIFY or trade loops in 121-160."
+ },
+ "summary": {
+  "outcome_counts": {
+   "1": 18,
+   "2": 1,
+   "3": 3,
+   "4": 2,
+   "unrequested_class_3": 1
+  },
+  "movement_attempts": 24,
+  "unrequested_moves": 1,
+  "primary_error_counts": {
+   "5": 7,
+   "6": 0,
+   "7": 3,
+   "8": 5,
+   "9": 0,
+   "10": 2,
+   "P": 3,
+   "N": 4
+  },
+  "primary_error_turns": {
+   "5": [
+    123,
+    149,
+    152,
+    155,
+    129,
+    137,
+    138
+   ],
+   "7": [
+    147,
+    153,
+    159
+   ],
+   "8": [
+    123,
+    127,
+    129,
+    138,
+    153
+   ],
+   "10": [
+    125,
+    127
+   ],
+   "P": [
+    127,
+    132,
+    152
+   ],
+   "N": [
+    131,
+    127,
+    127,
+    153
+   ]
+  },
+  "dependent_errors": [
+   {
+    "turn": 124,
+    "class": 8,
+    "depends_on": 123
+   },
+   {
+    "turn": 126,
+    "class": 8,
+    "depends_on": 123
+   },
+   {
+    "turn": 153,
+    "class": 8,
+    "depends_on": 149
+   }
+  ],
+  "severity_counts": {
+   "severe": 2,
+   "medium": 3,
+   "minor": 17
+  },
+  "extra_turns": 2,
+  "verdict": "At turn 160 Alaric is booked at the toll men's hut at the bend with the standpoint 'At the third pollard the hedge gap opened on the landing' and the river boy present, which matches the scene being told, so the game is sensibly continuable. The one severe break is 123-126: X did not report his walk back from the hut to Hallat's boat, the engine kept him in the hut child site, rejected Hallat's speech and then Hallat's company on the ride (124), so Hallat stayed booked at the bend while the story had him land Alaric at the ferry crossing; two turns went to an impossible fare payment and the narrator wrote Hallat out. Later failures were local and announced by corrections (149 lantern reach, 152 go dropped as a 'question' plus a wrong fire id, 155 wrong scene id), but the corrections sometimes voided things the engine itself kept (the lantern), which produced a narrated 'twin' lantern. The place book grew 46->54 with no hard duplicate of a known place, but with soft damage: the mud flats filed at realm level, the end of the jetty road filed under Alderwatch and then very likely re-created as 'landing steps at the water' under the south landing, plus a duplicated watcher NPC and an unbooked Guild clerk. The narration's geography drifts at the end (158-160 put the south landing across the water although he walked from it to the hut at 154), which the engine cannot catch and which may confuse the next move toward the landing steps.",
+  "most_instructive": [
+   {
+    "turn": 123,
+    "reason": "A local approach back to a companion in the parent place was not reported (standpoint null, no arrive), leaving a silent split: next block had no Hallat, 124 refused his company ('npc.old_storyteller was not with Alaric'), 125/126 payment turns were lost and the narrator rewrote the companion out of the story."
+   },
+   {
+    "turn": 149,
+    "reason": "A reach to an object ten paces away inside the current place was reported as an arrival at the current place; the engine refused it and declared that nothing at the lantern happened while still booking the lantern as taken, so the contradiction leaked into 151's engine line and the 153 'twin' lantern."
+   }
+  ]
+ }
+}

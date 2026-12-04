@@ -1,0 +1,604 @@
+{
+ "run": "R4",
+ "segment": "41-80",
+ "turns_in_segment": 40,
+ "movement_attempts": [
+  {
+   "turn": 41,
+   "player_intent": "follow the old woman's directions to the water gate, look for Hask and the red-bearded man",
+   "planner": "go loc.alderwatch.water_gate (known place, reported at T40)",
+   "narrated": "walks down from the grain-yard; 'the wall turned and the gate showed itself. The water gate was a broad arch in the city wall'",
+   "x_report": "arrive loc.alderwatch.water_gate",
+   "booked": "moved loc.alderwatch.water_gate; nothing created; places 35",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T42 starts from the water gate along the towpath; next WHERE 'water gate (Alderwatch).'",
+   "evidence": "turn end at=loc.alderwatch.water_gate; where_after 'water gate < Alderwatch < Valedorn Crown'; first visit of the T40 place, same id"
+  },
+  {
+   "turn": 42,
+   "player_intent": "follow the towpath east, tracking the two sets of boot prints toward the alders",
+   "planner": "go {new:'down the towpath toward the alders'} (travel) + search activity; engine: tracking NOT DONE (arrival pending)",
+   "narrated": "walks the towpath past the sand wharf, 'Past the wharf the city thinned to hedged paddocks', reaches 'a stand of them crowding the bank where the canal widened into a reed-rimmed pool'; prints stop, four-toed tracks lead to the culvert",
+   "x_report": "arrive new {name:'alder stand by the reed-rimmed pool', kind:wilderness, parent:loc.alderwatch}, narrated:true",
+   "booked": "created+moved loc.alder_stand_by_the_reed_rimmed_pool (wilderness, parent realm.valedorn_crown; engine re-parented X's loc.alderwatch); places 35->36",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T43 continues from the pool to the culvert. The narrator told the tracking although the search line was NOT DONE, but it is the walk itself (player: 'Track refused once for wording (arrival pending), but following happened'); no consequence.",
+   "evidence": "next WHERE 'alder stand by the reed-rimmed pool (Valedorn Crown).'; genuinely new place, no duplicate"
+  },
+  {
+   "turn": 43,
+   "player_intent": "follow the four-toed tracks to the old culvert mouth and examine the entrance",
+   "planner": "go loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch (relation search, travel) + examine (NOT DONE: arrival pending)",
+   "narrated": "crosses the dry greenway ditch: 'The old drain opened there under the roots. An arch of dark stone'; 'No prints came back out.'",
+   "x_report": "arrive loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+   "booked": "moved to the old culvert (reported at T22; first physical visit, same id)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T44 continues at the culvert; WHERE 'old culvert under the willows past the greenway ditch (Alderwatch).'",
+   "evidence": "where_before loc.alder_stand_by_the_reed_rimmed_pool -> after loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch"
+  },
+  {
+   "turn": 44,
+   "player_intent": "draw blade and step onto the silt ledge into the culvert mouth, listening",
+   "planner": "no command (NOTHING TO BOOK); treated as movement within the scene",
+   "narrated": "goes a few paces in on the ledge: 'A body-length in, the light behind him shrank to a grey coin'; hears breathing past the bend",
+   "x_report": "no move",
+   "booked": "stays loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch (no interior sub-place exists)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Consistent; WHERE stays the culvert. Because no inside position exists, the next turn's 'back out ... to the drain mouth' had no in-place target and the planner matched it to another known drain (T45).",
+   "evidence": "engine line 'NOTHING TO BOOK ... Narrate conversation, movement within this scene'; turn end at the old culvert"
+  },
+  {
+   "turn": 45,
+   "player_intent": "back quietly out along the silt ledge to the drain mouth (the mouth of the culvert he stood in)",
+   "planner": "go loc.alderwatch.big_drain_mouth, relation exit, stealth: wrong target, the separate drain arch created at T34 behind the tanners' rows, not the mouth of the old culvert",
+   "narrated": "comes out of the culvert into daylight: 'The greenway ditch ran between him and the alder stand'; 'He was not alone at the pool.' Hask is cutting reeds 'at the reed margin downstream', i.e. he is still at the old culvert by the alder pool",
+   "x_report": "arrive loc.alderwatch.big_drain_mouth (narrated:true, evidence 'came out of the drain mouth into full daylight ... the willows busy with small wind'); enter npc.hask; X's own learn delta in the same reply reads p:'entered the old culvert'",
+   "booked": "moved loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch -> loc.alderwatch.big_drain_mouth; Hask entered with at=loc.alderwatch.big_drain_mouth; 'ARRIVAL STEALTH - big drain mouth: FAILURE'",
+   "outcome_class": 4,
+   "error_classes": [
+    "P",
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "T46 (system CLARIFY) carries 'WHERE - big drain mouth (Alderwatch).'; T47-T48 the narrator keeps the pool and greenway-ditch scene with Hask ('started up the greenway ditch', 'Halfway to the alders he stopped') while WHERE and the player's HUD read 'Location: Alderwatch, Valedorn Crown - big drain mouth'; nobody bridges it. Hask's promise thread.t43.1 (created T47) is anchored at=loc.alderwatch.big_drain_mouth. Healed at T49: the walk 'along the greenway' and 'through the water gate' to the cookshop is booked from big_drain_mouth to Alderwatch and the cookshop, so story and engine agree again.",
+   "evidence": "T34 narrated the big drain mouth 'where the lane dipped to the stream-cut' behind the tanner's rows; T45 where_before loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch -> where_after loc.alderwatch.big_drain_mouth; X 5 depends on the planner's go target (X reported the authorized target, not the narrated spot)"
+  },
+  {
+   "turn": 49,
+   "player_intent": "walk back into Alderwatch along the greenway and go to the cookshop on Marrow Street to wait for Hask",
+   "planner": "go loc.alderwatch, then go loc.alderwatch.cookshop_on_marrow_street",
+   "narrated": "'Alderwatch took him in through the water gate with the evening traffic'; 'The cookshop stood at the bend with its hatch open'",
+   "x_report": "arrive loc.alderwatch (step 1, narrated:true), arrive cookshop (step 2), enter npc.cookshop_woman",
+   "booked": "moved loc.alderwatch and loc.alderwatch.cookshop_on_marrow_street; cookshop woman entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T50-T54 continue at the cookshop consistently; ends the T45 mismatch.",
+   "evidence": "where_before loc.alderwatch.big_drain_mouth -> after loc.alderwatch.cookshop_on_marrow_street (revisit, same id as T24/T39)"
+  },
+  {
+   "turn": 55,
+   "player_intent": "step out to the lamplit circle by the hatch to watch for Hask",
+   "planner": "go {scene:'the lamplit circle by the hatch'} -> LOCAL APPROACH + wait",
+   "narrated": "'He stood where the light met the shadow'; at full lamp-dark Hask comes up the lane",
+   "x_report": "expected standpoint 'He stood where the light met the shadow'; enter npc.hask; place.reported 'lower old run under the culvert'",
+   "booked": "no move (focus set at the cookshop); Hask entered; created loc.lower_old_run_under_the_culvert (wilderness, realm.valedorn_crown)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T56-T58 continue at the lamplit circle with Hask; next block 'Standpoint at this site: He stood where the light met the shadow'.",
+   "evidence": "turn end at=loc.alderwatch.cookshop_on_marrow_street, focus 'He stood where the light met the shadow'"
+  },
+  {
+   "turn": 59,
+   "player_intent": "tell Hask he will look at the stone mouth himself and head for the culvert drain by the greenway",
+   "planner": "go loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+   "narrated": "'Marrow Street funneled him down toward the greenway'; 'The greenway ran north out of the tanners' rows'; 'The culvert mouth opened on the ditch bank under the willows'",
+   "x_report": "arrive old culvert (narrated:true)",
+   "booked": "moved loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch (revisit, same id)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T60 searches at the mouth from the same place; T61 leaves for the cookshop. The route is described differently from T42-T43 (towpath east from the water gate past the alder stand), but the place is filed correctly.",
+   "evidence": "where_after loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch; Hask left at the cookshop ('already melting back toward the hatch's warmth')"
+  },
+  {
+   "turn": 61,
+   "player_intent": "back away quietly from the culvert and go to the cookshop to meet Hask 'at the agreed spot'",
+   "planner": "go loc.alderwatch.cookshop_on_marrow_street (stealth)",
+   "narrated": "'The greenway took him back past the tanners' frames'; at the cookshop 'Hask was there. Sitting on the upturned half of a barrel'",
+   "x_report": "arrive cookshop with:['npc.hask'] (wrong: Hask did not travel with him); enter npc.hask, npc.cookshop_woman",
+   "booked": "X arrive rejected ('arrive.with: npc.hask was not with Alaric'), but scene.moved to the cookshop was booked; Hask and cookshop woman entered; 'ARRIVAL STEALTH - cookshop on Marrow Street: SUCCESS'",
+   "outcome_class": 1,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Location and presence correct (Hask had stayed at the cookshop). The narrator however re-staged the lamp-lighting meeting (see other_errors T61).",
+   "evidence": "delta.rejected arrive/world_rule 'arrive.with: npc.hask was not with Alaric'; where_after loc.alderwatch.cookshop_on_marrow_street"
+  },
+  {
+   "turn": 70,
+   "player_intent": "take the one-copper common room at the Weft past the ropewalk, pay, sleep until first light",
+   "planner": "go {new:'the Weft on the corner past the ropewalk'} + buy (max 1 cp) + sleep until dawn; engine: GOES, pay and sleep NOT DONE (arrival pending)",
+   "narrated": "'past it the Weft showed one window lit'; inside, pays a copper and sleeps to first light",
+   "x_report": "arrive {new:{name:'The Weft', kind:site, parent:loc.alderwatch}}; person.new npc.weft_keeper, npc.weft_lodger",
+   "booked": "moved loc.alderwatch.the_weft, resolved to the place reported at T69 (created [], places 42 -> 42); keeper and lodger entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T71 stays at the Weft. The move and the identity are fine; the narrated payment and sleep are errors of their own (other_errors T70/T71).",
+   "evidence": "Booked: moved ['loc.alderwatch.the_weft']; created []; place created at T69 as 'loc.alderwatch.the_weft (site, parent loc.alderwatch)'"
+  },
+  {
+   "turn": 72,
+   "player_intent": "after the porridge, head out north toward the north end and the Exchange roads, watching for thin men",
+   "planner": "offer.accept porridge + go loc.alderwatch.hunters_exchange",
+   "narrated": "'Marrow Street took him north'; 'The Exchange road opened wide and lamplit, and Hunter's Exchange showed its evening face'",
+   "x_report": "arrive loc.alderwatch.hunters_exchange",
+   "booked": "moved loc.alderwatch.hunters_exchange (revisit, same id); porridge 1 cp booked",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T73-T74 continue at the Exchange. The shop of T4 ('The door ... swung on a bell', a counter) is now described as a market hall with troughs, stalls, a tavern and a money-taker's window: described differently, filed correctly.",
+   "evidence": "where_before loc.alderwatch.the_weft -> after loc.alderwatch.hunters_exchange; next block 'approach the two figures weighing the carcass under the tavern awning'"
+  },
+  {
+   "turn": 73,
+   "player_intent": "walk under the tavern awning to the two figures weighing the carcass",
+   "planner": "go {scene:'the two figures weighing the carcass under the tavern awning'} -> LOCAL APPROACH",
+   "narrated": "talks to the tall woman and the short man under the awning",
+   "x_report": "expected standpoint (rejected: standpoint_evidence); person.new ref npc.exchange_woman (re-entered the known NPC) and npc.exchange_short_man",
+   "booked": "no move; stays loc.alderwatch.hunters_exchange; created loc.alderwatch.north_road_arch_toll (reported)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T74 continues at the Exchange; see people T73 for the re-used exchange woman.",
+   "evidence": "turn end at=loc.alderwatch.hunters_exchange; places 42 -> 43"
+  },
+  {
+   "turn": 74,
+   "player_intent": "(spoken) 'I'll try the toll-keeper at the north arch. Good weighing to you both.'",
+   "planner": "intent.set goal toward loc.alderwatch.north_road_arch_toll ('GOAL NOTED ... nothing happens until he acts on it')",
+   "narrated": "'The Exchange woman looked up once more as he turned to go'; the arch 'waited up the dark end of Marrow Street'",
+   "x_report": "no move",
+   "booked": "stays loc.alderwatch.hunters_exchange; next block 'TRAVEL THIS TURN - CONTINUES - toward north road arch toll'",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 1,
+   "affects_turns": 0,
+   "follow_up": "T75 (journey.continue) reaches the arch. Borderline attempt (mostly speech); counted because the planner turned the stated departure into a goal.",
+   "evidence": "Engine line '1. GOAL NOTED - \"find out who the man is, via the toll-keeper at the north road arch\"'"
+  },
+  {
+   "turn": 75,
+   "player_intent": "head north up Marrow Street to the north road arch and its toll-keeper",
+   "planner": "journey.continue (gos to loc.alderwatch.north_road_arch_toll)",
+   "narrated": "'The arch announced itself before it showed itself'; 'The toll-keeper's post grew out of the arch's flank'",
+   "x_report": "arrive loc.alderwatch.north_road_arch_toll; person.new npc.toll_keeper",
+   "booked": "moved loc.alderwatch.north_road_arch_toll (reported at T73, same id); toll-keeper entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T76-T78 continue at the arch with Marget.",
+   "evidence": "where_before loc.alderwatch.hunters_exchange -> after loc.alderwatch.north_road_arch_toll"
+  },
+  {
+   "turn": 79,
+   "player_intent": "head back down Marrow Street to the grain-yard to see the torn pen gate",
+   "planner": "go loc.alderwatch.grain_yard",
+   "narrated": "'The grain-yard was quiet at this hour. A single horn lantern hung from the granary's eaves'; pens with a gate hanging by one hinge",
+   "x_report": "arrive loc.alderwatch.grain_yard (narrated:true)",
+   "booked": "moved loc.alderwatch.grain_yard (revisit, same id as T40)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T80 searches at the grain-yard; follow-up T81 goes to the old culvert (same id) and T83 back to the grain-yard (booked as arrival): all consistent. The pens tableau is Berrin's cooper's-yard scene (other_errors T79).",
+   "evidence": "where_before loc.alderwatch.north_road_arch_toll -> after loc.alderwatch.grain_yard"
+  }
+ ],
+ "unrequested_moves": [],
+ "other_errors": [
+  {
+   "turn": 48,
+   "player_intent": "place one copper in Hask's open palm and accept his terms (one copper for asking Rop)",
+   "planner": "pay npc.hask 1 cp (correct)",
+   "narrated": "'The coin dropped into Hask's palm and his fingers closed over it'",
+   "x_report": "leave npc.hask; thread update rejected (schema), Ranter's Rest place report rejected (schema)",
+   "booked": "engine refused: 'NOT PAID - ... the engine finds no hand-over of it to the seller now' (cmd.resolved pending, 'payment not recognised'); correction 'Alaric pays Hask one copper ... it did not happen'",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 7,
+   "follow_up": "Player believed it booked ('Payment finally booked after explicit one-copper wording'). T56 the narrator reconciles with 'his fingers closed on nothing, because the coin wasn't there'; payment demands go on (T56, T57, T61, T63) until the player settles a card with '#pay dec.pay.t58.1' at T64. Root: the engine's payment check refused an explicit hand-over; the narrator then told a hand-over the engine had not booked.",
+   "evidence": "player text 'I place one copper coin in Hask's open palm'; engine 'NOT PAID'; T64 'PAID - 1 cp to Hask ... Wallet 62 cp -> 61 cp'"
+  },
+  {
+   "turn": 57,
+   "player_intent": "'I'm paying you two coppers now, in your hand.'",
+   "planner": "pay npc.hask 2 cp, dropped by rule 'not_paying'; engine 'NOTHING TO BOOK'",
+   "narrated": "Hask 'took only one of the coins ... it vanished into his sleeve'",
+   "x_report": "thread.t51.2 resolve rejected (schema: missing kind)",
+   "booked": "no coin change",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Player wrongly notes 'engine booked the 1-cp price as standing'; adds to the T61-T65 payment loop. Story has about 2 cp more paid to Hask than the engine (T48, T57).",
+   "evidence": "cmd.interpreted dropped [{type:'pay', rule:'not_paying'}]"
+  },
+  {
+   "turn": 61,
+   "player_intent": "return to the cookshop to meet Hask 'at the agreed spot' (the HUD still listed the promise)",
+   "planner": "go cookshop (see movement T61)",
+   "narrated": "narrator re-stages the lamp-lighting meeting as new: 'There you are ... Lamp-lighting, like I said. Cooper's yard first, and no luck there, so I came the long way'; Hask asks a copper for Rop's 'second' answer",
+   "x_report": "X resolves thread.t43.1 (accepted now)",
+   "booked": "thread.t43.1 (Hask's promise) stayed status 'open' from T55 to T61 although X reported it 'resolved' at T55 ('Hask brought back Rop's answer'); the engine stored it open with a report",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 5,
+   "follow_up": "The repeated meeting leads into the payment loop T62-T65 (planner failure, NOT PAID card, #pay). No rubric class fits (thread state, plus narrator replay); story stays continuable.",
+   "evidence": "T55 X raw {type:'thread', id:'thread.t43.1', status:'resolved'} vs engine thread.set status 'open'; T60 player note 'HUD confirms Hask promised an answer by lamp-lighting at the cooper's yard or cookshop - heading there next'; T59 'Hask ... already melting back toward the hatch's warmth'"
+  },
+  {
+   "turn": 70,
+   "player_intent": "pay one copper and sleep at the Weft until first light (same message as the go)",
+   "planner": "buy + sleep marked NOT DONE (arrival pending)",
+   "narrated": "'A woman behind a barrel of a desk took his copper'; 'sleep took Alaric the rest of the way to first light'",
+   "x_report": "time 480 min rejected (time_authority: 'Event minutes need an open event and a narrated delay')",
+   "booked": "no payment, no sleep; HUD Day 1, 20:55; correction only for the copper",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "Player: 'Narration says I paid a copper and slept to dawn, but the HUD still reads Day 1, 20:55 at the Weft'; the lodging copper is never booked.",
+   "evidence": "engine lines '2. NOT DONE - \"pay the copper\" ... 3. NOT DONE - \"sleep there until first light\"'"
+  },
+  {
+   "turn": 71,
+   "player_intent": "settle on the straw strip and sleep until first light",
+   "planner": "no command (raw {\"commands\": []}): missed the sleep activity it had parsed at T70",
+   "narrated": "'He woke to grey light and the smell of porridge'",
+   "x_report": "time 600 min rejected (time_authority: 'No chosen activity or established event accounts for this elapsed time')",
+   "booked": "nothing booked; clock stays Day 1 evening",
+   "outcome_class": null,
+   "error_classes": [
+    "P",
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "affects_turns": 1,
+   "follow_up": "T72 the narrator snaps the story back to the engine clock: 'The door gave onto evening, not morning'; the night's rest is lost mechanically; player: 'earlier sleep ran one clock-day behind'. Dawn was narrated twice, then retconned.",
+   "evidence": "T71 engine 'NOTHING TO BOOK'; T72 HUD 'Day 1, 21:10'"
+  },
+  {
+   "turn": 79,
+   "player_intent": "see the torn pen gate at the grain-yard",
+   "planner": "go loc.alderwatch.grain_yard",
+   "narrated": "grain-yard pens: 'Two of the low pens stood open'; 'The gate hung by its lower hinge'; straw 'flattened in a patch longer than a man's boot and wider than a dog'",
+   "x_report": "arrive grain_yard; origin thread.t64.1 (T70) 'night raid on the pens by the grain-yard'",
+   "booked": "location booked correctly; the engine holds no pen state",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "This is Berrin's cooper's-yard tableau (T19: 'three low pens, two of them standing empty ... The third pen's gate hung by one hinge. Beside it, the flattened patch of straw'; T28: 'longer than a man's boot and wider than a dog'), moved by the narrator to the grain-yard (first at T70: lodgers 'Grain-yard pays for its own mischief'; T40 grain-yard had no pens). T80 searches there; T83 a grain-yard woman asks about it. Narration-only drift of an event's place; play continues.",
+   "evidence": "T40 grain-yard narration: 'a broad yard of threshing floors and covered stores' (no pens)"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 41,
+    "place": "loc.alderwatch.water_gate",
+    "same_id": true,
+    "note": "first visit of the place reported at T40"
+   },
+   {
+    "turn": 43,
+    "place": "loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+    "same_id": true,
+    "note": "first visit of the place reported at T22"
+   },
+   {
+    "turn": 45,
+    "place": "loc.alderwatch.big_drain_mouth",
+    "same_id": true,
+    "note": "existing T34 id reused, but for the wrong spot: the story stands at the old culvert mouth by the alder pool"
+   },
+   {
+    "turn": 49,
+    "place": "loc.alderwatch.cookshop_on_marrow_street",
+    "same_id": true,
+    "note": "also loc.alderwatch passed through"
+   },
+   {
+    "turn": 59,
+    "place": "loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+    "same_id": true,
+    "note": "route described differently (via Marrow Street and the greenway 'north out of the tanners' rows' vs towpath east past the alder stand at T42-T43); filed correctly"
+   },
+   {
+    "turn": 61,
+    "place": "loc.alderwatch.cookshop_on_marrow_street",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 70,
+    "place": "loc.alderwatch.the_weft",
+    "same_id": true,
+    "note": "planner and X used {new}, engine resolved to the T69 id; no duplicate"
+   },
+   {
+    "turn": 72,
+    "place": "loc.alderwatch.hunters_exchange",
+    "same_id": true,
+    "note": "described differently (T4 shop with bell and counter; T72 market hall with troughs, tavern, money-taker's window)"
+   },
+   {
+    "turn": 75,
+    "place": "loc.alderwatch.north_road_arch_toll",
+    "same_id": true,
+    "note": "first visit of the place reported at T73"
+   },
+   {
+    "turn": 79,
+    "place": "loc.alderwatch.grain_yard",
+    "same_id": true,
+    "note": "now narrated with Berrin's pens (see other_errors T79)"
+   }
+  ],
+  "duplicates": [
+   {
+    "turn": 45,
+    "place": "loc.alderwatch.big_drain_mouth (T34) vs loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch (T22)",
+    "note": "suspected duplicate from before the segment: both narrated as an old stone arch with a silt ledge, four-toed prints going in and none out; in this segment it shows as the T45 conflation. No new duplicate was created in the segment: places 35 -> 44, nine new distinct ids (alder stand, lower old run, coopered_cask, shed_behind_the_mast_makers, the_weft, cord_line, stable_loft_over_marrow_bridge, north_road_arch_toll, bakehouse_on_the_south_side)."
+   }
+  ],
+  "wrong_parent": [
+   {
+    "turn": 55,
+    "place": "loc.lower_old_run_under_the_culvert",
+    "note": "X reported kind wilderness with parent the old culvert; engine filed it as wilderness directly under realm.valedorn_crown, losing the 'under the culvert / under the city' link. Reported only, not visited; minor"
+   },
+   {
+    "turn": 42,
+    "place": "loc.alder_stand_by_the_reed_rimmed_pool",
+    "note": "X parent loc.alderwatch, engine realm.valedorn_crown; fits the narration (outside the city), but the old culvert just beyond it is filed under Alderwatch (T22), so the chain water gate (Alderwatch) -> alder stand (realm) -> culvert (Alderwatch) is uneven; no play effect"
+   }
+  ],
+  "merges": [
+   {
+    "turn": 45,
+    "place": "old culvert mouth booked as loc.alderwatch.big_drain_mouth",
+    "note": "conflation in the booking (no record merge): the planner matched 'the drain mouth' to the other drain place"
+   }
+  ]
+ },
+ "people": [
+  {
+   "turn": 45,
+   "person": "Hask (npc.hask)",
+   "issue": "booked at loc.alderwatch.big_drain_mouth (entity.updated at=big_drain_mouth) while the story shows him cutting reeds at the reed margin by the alder pool and old culvert; dependent on the T45 mis-booking; he leaves at T48",
+   "primary": false,
+   "severity": "minor",
+   "depends_on": 45
+  },
+  {
+   "turn": 61,
+   "person": "Hask (npc.hask)",
+   "issue": "the narrator re-stages his lamp-lighting arrival ('Cooper's yard first, and no luck there, so I came the long way') although he met Alaric at T55-T58 and stayed at the cookshop at T59; X also reported him travelling with Alaric (rejected). Engine presence itself is correct",
+   "primary": true,
+   "severity": "minor",
+   "depends_on": null
+  },
+  {
+   "turn": 73,
+   "person": "Exchange woman (npc.exchange_woman)",
+   "issue": "a game-weighing woman described anew ('forearms like a plowman's and blood to the elbow') was re-entered as the T4 counter merchant ('grey-streaked braids'); she shows no recognition of Alaric, whom she served at T4-T5 and T16-T18: possible merge of two persons, or the narrator forgot her",
+   "primary": true,
+   "severity": "minor",
+   "depends_on": null
+  },
+  {
+   "turn": 68,
+   "person": "Rop (not present)",
+   "issue": "his drinking place is 'the Ranter's Rest' at T48 and 'the Coopered Cask' at T68; only the latter booked (loc.alderwatch.coopered_cask); inconsistency only in the narration",
+   "primary": true,
+   "severity": "minor",
+   "depends_on": null
+  }
+ ],
+ "loops": {
+  "turns": [
+   46,
+   47,
+   48,
+   50,
+   51,
+   52,
+   56,
+   57,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   71
+  ],
+  "kinds": {
+   "clarify": 1,
+   "payment": 7,
+   "trade": 5,
+   "other": 2
+  },
+  "note": "clarify T46 (system CLARIFY on paying Hask). Payment to Hask T47 (amount unknown), T48 (NOT PAID despite hand-over), T56 (amount unknown), T57 (pay dropped 'not_paying'), T63 (NOT PAID, card made), T64 (#pay command), T65 (re-ask after paying). Trade: soup and bread T50-T52 (no price, soup only, bread), barley T66-T67. Other: T62 'NOT EXECUTED - planner failed', T71 sleep re-request booked nothing. No story progress at all in T46, T62 and T64 (system replies); most other loop turns carried conversation."
+ },
+ "summary": {
+  "movement_attempts": 15,
+  "unrequested_moves": 0,
+  "outcome_counts": {
+   "1": 13,
+   "2": 1,
+   "3": 0,
+   "4": 1
+  },
+  "primary_error_counts": {
+   "movement": {
+    "P": 1,
+    "5": 1
+   },
+   "other": {
+    "N": 3,
+    "P": 1,
+    "8": 1,
+    "thread_state_no_class": 1
+   },
+   "people_minor": 3,
+   "note": "people: 3 minor primaries (T61, T68, T73) plus 1 dependent (T45 Hask)"
+  },
+  "dependent_errors": [
+   {
+    "turn": 45,
+    "class": 5,
+    "depends_on": 45,
+    "note": "X reported the planner's wrong target"
+   },
+   {
+    "turn": 71,
+    "class": "N",
+    "depends_on": 71,
+    "note": "narrated a night's sleep the engine did not book"
+   },
+   {
+    "turn": 45,
+    "class": 8,
+    "depends_on": 45,
+    "note": "Hask booked at big_drain_mouth"
+   }
+  ],
+  "severity_counts": {
+   "severe": 0,
+   "medium": 4,
+   "minor": 4,
+   "note": "primaries in movement_attempts and other_errors (medium: T45, T48, T70, T71; minor: T57, T61 X with, T61 replay, T79 pens); people adds 3 more minor primaries"
+  },
+  "extra_turns": {
+   "movement": 1,
+   "other": 1,
+   "loop_turns": 15,
+   "no_story_progress": [
+    46,
+    62,
+    64
+   ]
+  },
+  "verdict": "Spatially the segment holds well: 13 of 15 movement attempts book exactly the narrated place, every return reuses its id (water gate, old culvert twice, cookshop twice, Hunter's Exchange, grain-yard, toll arch), The Weft was resolved to its T69 id instead of being created again, and the nine new places are distinct. The one location fault is T45: backing out of the old culvert 'to the drain mouth' was planned and booked as the separate T34 place loc.alderwatch.big_drain_mouth, so for T46-T48 WHERE and the HUD said 'big drain mouth' while the story stood at the culvert by the alder pool. It did no further damage and healed at T49. The larger continuity costs are not about place: two explicit payments to Hask were refused by the engine but narrated as made (T48, T57); a promise thread stayed open after delivery (T55), which brought a replayed meeting and a payment loop that only '#pay' settled (T61-T64); and a night's sleep was narrated twice but never booked (T70-T71), then taken back at T72 with 'evening, not morning'. The narrator also moved Berrin's raided-pens scene to the grain-yard (T70/T79). At the end of T80 Alaric is at loc.alderwatch.grain_yard at night, with story and engine agreed and nobody present, so the game is sensibly continuable. What remains damaged: a lost night's rest, a purse about 2-3 cp richer than the story, and a pens scene in two places.",
+  "instructive_turns": [
+   {
+    "turn": 45,
+    "reason": "An in-scene exit ('back out ... to the drain mouth') was matched by name to another known drain id. X reported that target even though its own learn delta said 'entered the old culvert', and the result was a silent location contradiction (class 4) visible only in the HUD/WHERE. It shows the risk of two near-identical culvert places."
+   },
+   {
+    "turn": 70,
+    "reason": "A compound go+pay+sleep message: the engine's arrival-pending rule marked pay and sleep NOT DONE, the narrator told both anyway, the planner then missed the re-sent sleep at T71, and the story had to be taken back at T72 ('evening, not morning'). The location was right throughout, but the time state was lost."
+   }
+  ]
+ }
+}

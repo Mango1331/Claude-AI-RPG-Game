@@ -1,0 +1,240 @@
+{
+ "run": "R4",
+ "confirmed": [
+  3,
+  4,
+  6,
+  8,
+  10,
+  12,
+  13,
+  16,
+  19,
+  22,
+  24,
+  28,
+  32,
+  36,
+  37,
+  39,
+  40,
+  41,
+  42,
+  43,
+  45,
+  49,
+  55,
+  59,
+  61,
+  68,
+  70,
+  71,
+  72,
+  73,
+  75,
+  79,
+  81,
+  83,
+  87,
+  90,
+  98,
+  100,
+  101,
+  102,
+  104,
+  107,
+  109,
+  114,
+  118,
+  119,
+  120,
+  121,
+  123,
+  127,
+  128,
+  132,
+  133,
+  144,
+  145,
+  146,
+  149,
+  150,
+  151,
+  153,
+  155,
+  156,
+  157,
+  160
+ ],
+ "corrections": [
+  {
+   "turn": 89,
+   "list": "movement_attempts",
+   "match": "go to the mud's edge at the culvert with Aldert",
+   "field": "error_classes",
+   "to": [
+    "P",
+    "N",
+    6
+   ],
+   "reason": "Rubric 6 is met: narration and X agree on the arrival at the old culvert (X arrive loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch with Aldert, Osric, boy) and the engine refused it with arrive:no_go ('Alaric arrives somewhere only after his own travel/roaming action'). Segment 121-160 rates the identical no_go pattern at 154/156 with 6. P stays the primary cause; 6 is its dependent mechanism."
+  },
+  {
+   "turn": 96,
+   "list": "movement_attempts",
+   "match": "go into the culvert along the left bank",
+   "field": "error_classes",
+   "to": [
+    "P",
+    6
+   ],
+   "reason": "6 is met as at 89: X arrive {new:'inside the old culvert'} matches the narration and was refused arrive:no_go; the correction then voided the find ('nothing the last reply told of him at inside the old culvert happened'), which the T97 narrator did not bridge (oc 4 stands). N is doubtful: the engine block itself allowed 'movement within this scene', and the same step into this culvert at T44 (no plan, 20 paces in) is rated oc 1 without error; 50 paces into the booked culvert site is movement within the scene."
+  },
+  {
+   "turn": 154,
+   "list": "movement_attempts",
+   "match": "follow the man's prints up the bank into the alders",
+   "field": "error_classes",
+   "to": [
+    "P",
+    "N",
+    6
+   ],
+   "reason": "The engine block was 'NOTHING TO BOOK ... no journey to another place was booked. He ends this reply at WHERE' and the narrator walked the three of them up the bank and along the old leat cutting to a new place (X arrive {new:'old leat cutting'}); the same evaluator rates the identical case at 156 (and 81-120 at 89) with N."
+  },
+  {
+   "turn": 113,
+   "list": "movement_attempts",
+   "match": "go to the culvert mouth where the lantern was left",
+   "field": "error_classes",
+   "to": [
+    "P",
+    5,
+    8
+   ],
+   "reason": "X reported arrive loc.alderwatch.big_drain_mouth (narrated:true) although the narrated place is the willow culvert (path past the grain-yard pens and the sheep-fence, the watch's lantern, Aldert's rope, 'the willows stood still along the far ditch'): wrong id reported, rated 5 for the identical case at 45. The T101 goal (P) stays the primary cause."
+  },
+  {
+   "turn": 48,
+   "list": "other_errors",
+   "match": "place one copper in Hask's open palm",
+   "field": "error_classes",
+   "to": [
+    10,
+    "N"
+   ],
+   "reason": "The player's line holds an explicit hand-over ('I place one copper coin in Hask's open palm') and the planner booked pay 1 cp correctly; the engine's check answered 'NOT PAID ... finds no hand-over of it to the seller now'. The player only got out of the resulting payment loop with '#pay dec.pay.t58.1' at T64, a technical work-around (class 10). The narrator's shown hand-over (N) is the dependent follow-on; the item's own follow_up names the engine check as the root."
+  },
+  {
+   "turn": 34,
+   "list": "people",
+   "match": "bucket-woman",
+   "field": "issue",
+   "to": "shown at the drain mouth T34-T35 but person.new rejected (schema: 'unexpected property \"aware\"'); her told facts dropped as dependents (npc_continuity); not a known person",
+   "reason": "The rejection reason in the files is '$.deltas[3] (person.new): : unexpected property \"aware\"', not 'role null'; the finding itself stands."
+  }
+ ],
+ "refuted": [
+  {
+   "turn": 143,
+   "list": "movement_attempts",
+   "match": "I'll walk the mill road east and see it myself",
+   "reason": "Not a movement attempt: future-tense intent spoken to the hat man and Dek, read as a goal (GOAL NOTED); nothing was refused, and the player himself keeps talking at 144 and only leaves at 145 ('I leave the Coopered Cask'). Rated like the uncounted future lines at 84, 126, 148, 159. An oc 3 'refused move' is wrong in any case."
+  },
+  {
+   "turn": 45,
+   "list": "identity",
+   "match": "loc.alderwatch.big_drain_mouth (T34) vs loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch (T22)",
+   "reason": "Not a duplicate: two ends of one drain system. Hask (22) 'a drain cut runs under the tanners' row and out to the greenway ditch ... It dens down the culvert where it opens under the willows past the ditch'; Berrin (32) 'Culvert lane runs behind the tanner's rows ... Big drain mouth this end'; T34 arch 'where the lane dipped to the stream-cut' behind the tanners' rows; T43 arch beyond the alder pool past the greenway ditch. The real error is the booking conflation at 45 (and 113), already listed."
+  },
+  {
+   "turn": 160,
+   "list": "identity",
+   "match": "loc.alderwatch.west_gate_of_alderwatch vs loc.alderwatch.north_road_arch_toll",
+   "reason": "Not a probable duplicate: the west gate is the gate narrated at T3 ('The west gate stood open, the old watchtower looming over it', never booked), reached from the Barrow road that runs west of the mills (155 'west toward the Barrow road'); the north road arch is at the north end of Marrow Street (75). What is wrong is Marget and her toll bench placed at the west gate (people/8 at 160, already listed). Applies to the 160 revisit entry 'toll arch with Marget's toll post' as well; error 7 at 160 then rests only on the possible watch-house duplicate."
+  },
+  {
+   "turn": 61,
+   "list": "people",
+   "match": "re-stages his lamp-lighting arrival",
+   "reason": "Not a presence error: the entry itself says 'Engine presence itself is correct' (Hask and the cook entered at the cookshop); the narrator's replay of the meeting is already counted under other_errors 61, so it is listed twice."
+  }
+ ],
+ "missed": [
+  {
+   "list": "movement_attempts",
+   "item": {
+    "turn": 91,
+    "player_intent": "start the waterline walk with Osric now ('Osric and I take the waterline with one lantern ... Two hundred paces downstream, no further, then we turn back')",
+    "planner": "no command (plan []), 'NOTHING TO BOOK'",
+    "narrated": "rope tied round Osric and Alaric, lantern handed over; 'He waited on the stranger's boot to move first' - no step taken",
+    "x_report": "no deltas",
+    "booked": "stays loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+    "outcome_class": 2,
+    "error_classes": [
+     "P"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 1,
+    "affects_turns": 1,
+    "follow_up": "T92 the player re-issues it ('I start along the mud shelf ... counting paces to two hundred') and the walk is told; consistent (its own approach-focus problem is listed at 92)",
+    "evidence": "T91 plan []; prose ends 'He waited on the stranger's boot to move first'; T92 player 'I start along the mud shelf'"
+   }
+  },
+  {
+   "list": "movement_attempts",
+   "item": {
+    "turn": 152,
+    "player_intent": "walk up to the upper end of the pond with Tallow and Hollis ('Will you walk up to his last end of the pond with me and Hollis?')",
+    "planner": "no command, 'NOTHING TO BOOK'",
+    "narrated": "'Hollis fell in behind Alaric, and the three of them went up along the water'; they stop when the sheen at the bare bank comes in sight",
+    "x_report": "no move",
+    "booked": "stays loc.third_mills_pond_rim",
+    "outcome_class": 2,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T153 'move slowly toward the pale sheen' is booked as loc.third_mills_pond_rim.upper_bends_bare_bank; consistent",
+    "evidence": "T152 prose 'the three of them went up along the water ... Then Alaric saw the light'; where_after loc.third_mills_pond_rim"
+   }
+  },
+  {
+   "list": "other_errors",
+   "item": {
+    "turn": 132,
+    "player_intent": "head to the culvert to find Aldert (the move itself is booked correctly)",
+    "planner": "go loc.alderwatch.old_culvert_under_the_willows_past_the_greenway_ditch",
+    "narrated": "'The culvert showed itself the way he'd left it: Aldert's rope coiled neat by the drain mouth, the pitchfork standing in the bank where it had been stuck'",
+    "x_report": "-",
+    "booked": "obj.t226.tarred_hemp_rope and obj.t226.yard_pitchfork held by pc since T114 (object.moved to {entity: pc})",
+    "outcome_class": null,
+    "error_classes": [
+     8
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "never referred to again; no play effect",
+    "evidence": "T114 'The rope came up ... he slung it over one shoulder. The pitchfork ... went with him'; T115 player 'I have rope and a pitchfork'; T132 shows both left at the culvert"
+   }
+  }
+ ],
+ "identity_missed": [
+  {
+   "turn": 105,
+   "kind": "wrong_parent",
+   "id": "loc.alderwatch.marrow_street",
+   "related": "loc.alderwatch.cookshop_on_marrow_street",
+   "note": "Marrow Street (reported by the plum seller) was created as a site sibling of the known cookshop on Marrow Street (T24) instead of containing it. From T107 he is booked on 'Marrow Street' with the cookshop outside the scene, so stepping up to its hatch on that street at T109 reaches nobody ('the seller npc.cookshop_woman is not present'): the place-book root of the T109-T112 loss. The 81-120 evaluation mentions the sibling only in a revisit note."
+  }
+ ],
+ "people_missed": [],
+ "notes": "The four segment evaluations are thorough and mostly reliable: every flagged turn (22, 36, 61, 83, 89, 96, 119, 120, 133, 151, 154, 156) and the clarify turn 46 are covered correctly, the quoted ids, rejections and corrections match the files, and all sampled class-1 moves (3, 4, 6, 10, 12, 19, 24, 28, 37, 41-43, 49, 59, 72, 75, 79, 81, 83, 90, 98, 102, 104, 107, 114, 118, 120, 121, 123, 128, 132, 133, 149, 153, 155) check out. The most frequent fault is inconsistent error classes across segments for identical patterns: 6 for no_go refusals at 154/156 but not at 89/96, N at 156 but not at 154, X 5 at 45 but not at 113. The evaluators also over-call identity problems: the big drain mouth and the old culvert are two ends of one drain, and the T160 west gate is the T3 gate, not a duplicate of the north road arch. One future-tense line (143) was counted as a refused move, one people entry (61) is not a presence error, and the T48 payment loop is rooted in the engine, not the narrator. Missed items are small (an ignored group walk at 91, a walk along the pond at 152, carried rope and pitchfork put back at the culvert at 132, the Marrow Street split behind the T109 failure), and the severity verdicts (45, 96, 109, 113 medium; 144-146 severe) hold."
+}

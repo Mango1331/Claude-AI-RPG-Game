@@ -1,0 +1,297 @@
+{
+ "run": "R2",
+ "confirmed": [
+  3,
+  5,
+  9,
+  11,
+  12,
+  16,
+  19,
+  21,
+  25,
+  27,
+  29,
+  30,
+  33,
+  36,
+  38,
+  39,
+  40,
+  42,
+  43,
+  45,
+  46,
+  48,
+  49,
+  50,
+  51,
+  59,
+  67,
+  74,
+  76,
+  79,
+  81,
+  84,
+  88,
+  90,
+  94,
+  96,
+  97,
+  98,
+  100,
+  102,
+  105,
+  110,
+  116,
+  117,
+  118,
+  120,
+  121,
+  123,
+  130,
+  134,
+  135,
+  144,
+  145,
+  146,
+  148,
+  151,
+  152,
+  154,
+  158,
+  159
+ ],
+ "corrections": [
+  {
+   "turn": 15,
+   "list": "unrequested_moves",
+   "match": "take the Serpent slip",
+   "field": "error_classes",
+   "to": [
+    "N",
+    5
+   ],
+   "reason": "The narrator moves him out on a turn that only accepted a contract ('What the hall spilled him into ... Down the front steps and along the terrace'). X reported no move, so the engine kept loc.alderwatch.guild_hall. The prose places him outside, so this is a small unbooked, unrequested move, not an error-free one. T16's 'The Guild doors gave onto the terrace' bridges it."
+  },
+  {
+   "turn": 15,
+   "list": "unrequested_moves",
+   "match": "take the Serpent slip",
+   "field": "severity",
+   "to": "minor",
+   "reason": "With the N/5 errors above, the item needs a severity. It is minor because no turn was lost and T16 bridges it at once."
+  },
+  {
+   "turn": 28,
+   "list": "movement_attempts",
+   "match": "west gate road past the tanner's fields",
+   "field": "severity",
+   "to": "minor",
+   "reason": "The T28 move itself is consistent: story, booking (loc.harl_foldstead) and next WHERE agree. The only error on it is the dependent filing of loc.the_high_fold under the realm. 'Severe' and the six affected turns repeat the T27 chain (wolves refused T36-T41), which is already booked as severe on the T27 item. Nothing about the saved world contradicts the story at T28."
+  },
+  {
+   "turn": 49,
+   "list": "movement_attempts",
+   "match": "walk back from Verrec's forge",
+   "field": "error_classes",
+   "to": [
+    "N",
+    8
+   ],
+   "reason": "The story has the Guildhall clerk at the counter handing over the slip. X reported him only as arrive.with, which the engine rejected ('npc.thornden_clerk was not with Alaric'), and gave no enter. So present_after is [] and the next block has no HERE NOW. The segment's own people list records this, so it belongs on the move as class 8 (a known person shown at the reached place but not present in the engine)."
+  },
+  {
+   "turn": 52,
+   "list": "movement_attempts",
+   "match": "climb the slope toward the shape",
+   "field": "error_classes",
+   "to": [
+    7
+   ],
+   "reason": "X proposed parent loc.harl_foldstead, but the engine filed loc.outcrop_above_the_foldstead directly under realm.valedorn_crown, outside the contract site realm.valedorn_crown.west_fold_pastures. The segment's identity.wrong_parent lists this, and other_errors T62 names it as why the T55 wolves were refused for population. The move item should carry the error."
+  },
+  {
+   "turn": 52,
+   "list": "movement_attempts",
+   "match": "climb the slope toward the shape",
+   "field": "depends_on",
+   "to": 27,
+   "reason": "This is the same structural filing as loc.harl_foldstead at T27: even under the foldstead, the population check would fail."
+  },
+  {
+   "turn": 72,
+   "list": "movement_attempts",
+   "match": "go up the trail together with Harl",
+   "field": "error_classes",
+   "to": [
+    7
+   ],
+   "reason": "X proposed parent loc.harl_foldstead, but the snare site was created under realm.valedorn_crown, outside west_fold_pastures. The identity.wrong_parent entry for T72 says a wolf taken there cannot count for the contract, and that is what happens at T134-T138. The move item omits the error it documents elsewhere."
+  },
+  {
+   "turn": 72,
+   "list": "movement_attempts",
+   "match": "go up the trail together with Harl",
+   "field": "depends_on",
+   "to": 27,
+   "reason": "This filing has the same root as the T27 foldstead."
+  },
+  {
+   "turn": 53,
+   "list": "other_errors",
+   "match": "set the snare on the dead ewe",
+   "field": "error_classes",
+   "to": [
+    8,
+    10,
+    "P"
+   ],
+   "reason": "Class 5 covers Alaric's arrival reports. Here X's creature.new for the wolves failed the schema ('missing required anchor', T53/T54/T60), which is an extractor failure (10). The result is creatures narrated present and fighting but absent from the engine (8). The P part (empty plans for the T55/T59 attacks) stands."
+  },
+  {
+   "turn": 62,
+   "list": "other_errors",
+   "match": "fight the West Fold wolves",
+   "field": "primary",
+   "to": false,
+   "reason": "The item's own evidence says 'Structural root predates the segment'. The kills count 0/4 because no West Fold hunting ground was filed under realm.valedorn_crown.west_fold_pastures, first at T27. X booking them as 'independent' at T62 is the engine-suggested workaround for that rejection, not a new cause."
+  },
+  {
+   "turn": 62,
+   "list": "other_errors",
+   "match": "fight the West Fold wolves",
+   "field": "depends_on",
+   "to": 27,
+   "reason": "The primary cause is the T27 filing of loc.harl_foldstead outside the contract site, as segment 1-40 records."
+  },
+  {
+   "turn": 88,
+   "list": "other_errors",
+   "match": "search the pool at first light",
+   "field": "primary",
+   "to": false,
+   "reason": "The rejection reason is 'realm.valedorn_crown.west_fold_pastures is no population of long flat pool on the beck or its ancestors'. That is the same structural cause as T36-T41, T55 and T62, not a new primary."
+  },
+  {
+   "turn": 88,
+   "list": "other_errors",
+   "match": "search the pool at first light",
+   "field": "depends_on",
+   "to": 27,
+   "reason": "The primary cause is T27 (with the same filing repeated for every West Fold place)."
+  },
+  {
+   "turn": 117,
+   "list": "other_errors",
+   "match": "watch the far bank",
+   "field": "depends_on",
+   "to": 27,
+   "reason": "T88 is itself dependent, so a dependent error should name the primary cause, which is the T27 filing."
+  },
+  {
+   "turn": 124,
+   "list": "other_errors",
+   "match": "wait in cover for the wolves at dusk",
+   "field": "depends_on",
+   "to": 28,
+   "reason": "The refusal names 'the high fold'. loc.the_high_fold was filed under the realm at T28 (dependent on T27), and T117 at the pool is not its cause. The item's own follow_up already calls the root 'pre-segment'."
+  },
+  {
+   "turn": 135,
+   "list": "other_errors",
+   "match": "kill the snared contract wolf",
+   "field": "depends_on",
+   "to": 27,
+   "reason": "The T134 rejection ('no population of snare set among the boulders ...') comes from the snare site being filed outside west_fold_pastures, which traces to T27 (and T72), not to T117 at the pool."
+  },
+  {
+   "turn": 92,
+   "list": "movement_attempts",
+   "match": "toward Thornden",
+   "field": "error_classes",
+   "to": [
+    "P",
+    5,
+    "N"
+   ],
+   "reason": "The split starts with the narrator. At T91 the boy puts 'the precinct yard' in Thornden ('Thornden's the village down the verge track ... the precinct yard is there'), although the place was established at T24 as an Alderwatch site ('across the precinct yard ... over the wall by the well', created under loc.alderwatch). At T92 the narrator walks him an hour into a Thornden village yard. The planner's choice of the only known precinct yard agrees with the world, so N must be added (see missed other_errors T91)."
+  },
+  {
+   "turn": 130,
+   "list": "other_errors",
+   "match": "go down to the fold and find the farmer",
+   "field": "error_classes",
+   "to": [
+    8,
+    "N"
+   ],
+   "reason": "Harl reappearing alive at the foldstead ('Harl filled the doorway with the lamp held high') is first of all a narrator continuity break. The story through T121 had her taken ('Whatever took your gran'), and the engine had her at:null with the open thread 'never came up from the pool trail'. The engine only booked what the narrator showed."
+  },
+  {
+   "turn": 143,
+   "list": "movement_attempts",
+   "match": "taking the ledge slow",
+   "field": "severity",
+   "to": "minor",
+   "reason": "The correction and next WHERE explain the refusal, and the player redoes the move in one normal turn (T144 booked). Only one fact was dropped. The rubric's minor is 'one extra normal turn', and the equivalent planner-caused refusals T94/T97 were rated minor."
+  },
+  {
+   "turn": 150,
+   "list": "movement_attempts",
+   "match": "follow the wolf prints back down",
+   "field": "error_classes",
+   "to": [
+    "P",
+    "N",
+    5
+   ],
+   "reason": "X reported the narrated descent out of the hollow as a local standpoint, quoting the narrator's own [ENGINE] line 'on the ridge trail above the foldsteads, below the mist line'. The engine stored it as scene.focus inside the high round hollow above the mist line. That misreport is what makes the next block contradict itself (WHERE hollow vs. 'Standpoint: below the mist line' vs. correction 'it did not happen')."
+  }
+ ],
+ "refuted": [],
+ "missed": [
+  {
+   "list": "other_errors",
+   "item": {
+    "turn": 91,
+    "player_intent": "climb back to the foldstead gate and ask the boy who could help hunt the wolves",
+    "planner": "go loc.harl_foldstead",
+    "narrated": "boy: 'Thornden's the village down the verge track. An hour's walk ... They've a miller with a blade and the ferryman, and the precinct yard is there — that's where the Guild men come.'",
+    "x_report": "arrive loc.harl_foldstead; person.new npc.foldstead_boy; no place report",
+    "booked": "moved loc.harl_foldstead; loc.alderwatch.precinct_yard_by_the_well (created T24 as a site of Alderwatch) unchanged",
+    "outcome_class": null,
+    "error_classes": [
+     "N"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "medium",
+    "extra_turns_needed": 0,
+    "affects_turns": 2,
+    "follow_up": "T92: the player heads 'down the verge track toward Thornden ... for the precinct yard', and the narrator walks him an hour to a Thornden village yard. The engine books the Alderwatch yard and refuses Thornden (passage). T93: the narrator re-sets the scene in the city ('The yard was not a village yard ... the morning city'), and the player notes 'HUD says Alderwatch, not Thornden'.",
+    "evidence": "T24 healer: 'I took a parcel across the precinct yard to him, over the wall by the well' -> place.created loc.alderwatch.precinct_yard_by_the_well (parent loc.alderwatch); T92 missed [{to:'loc.thornden', cls:'way', told:true}]"
+   }
+  }
+ ],
+ "identity_missed": [
+  {
+   "kind": "merges",
+   "turn": 123,
+   "places": [
+    "loc.the_high_fold"
+   ],
+   "note": "Probable merge of two narrated spots under one id. The 'high fold' reported at T28 is the walled pasture Harl shows him at T29 right by the yard ('walked him along the inside of [the high fold walls]', tea at the yard gate T30, outcrop 'forty yards up the slope'), booked then as loc.harl_foldstead with a standpoint. At T123 the 'high west edge' an hour's climb above the stead, past the snare, is booked as loc.the_high_fold. Segment 121-159 calls T123 a 'first visit', but the id now covers both the T29 wall gap beside the stead and a far top-grazing. Minor; play stays coherent."
+  }
+ ],
+ "people_missed": [
+  {
+   "turn": 111,
+   "person": "miller npc.miller and hamlet dogs mon.creaturehamlet_dog_a_1/2",
+   "issue": "The story has the miller's party leave at T111 (player: 'Miller's group left the foldstead; present list still shows Miller and Hamlet Dogs'), the miller let back in at T112, and gone at T113 ('the miller himself had left no word about staying'). The engine keeps npc.miller present until X's leave at T114. T114 sends the hamlet dogs home with him ('two dogs at his heels'), but the engine keeps both at the foldstead (player note T114: 'present list still includes Hamlet Dogs'). T116's narrator then has them asleep in the byre, contradicting T114.",
+   "primary": true,
+   "severity": "minor"
+  }
+ ],
+ "notes": "The four segment evaluations are largely reliable. Every flagged turn (33, 48, 49, 51, 52, 76, 92, 94, 97, 98, 110, 143, 146, 158) and the T63 CLARIFY are covered, the place-book growth 23->45 is fully accounted for, no duplicate place id was missed, and the 29 sampled class-1 moves hold up against digest.json and chat.jsonl. The most frequent fault is primary/dependent attribution of the West Fold population chain. Segments 41-159 mark T62 and T88 as fresh primaries and point T117/T124/T135 at T88 or T117, although every 'no population of <place> or its ancestors' refusal comes from the same structural filing outside realm.valedorn_crown.west_fold_pastures first made at T27 (T28 for loc.the_high_fold). Second, error classes are sometimes incomplete or out of step with the evaluators' own identity and people sections. The T52 and T72 wrong parents appear only in identity, the T49 clerk absence only under people, the narrator causes at T91/T92 and T130 are left out, and X's misreport of the T150 descent as a standpoint is not listed. Severity is applied unevenly: T143 is rated medium while the equivalent T94/T97 are minor, and the consistent T28 move is rated 'severe'. The class-4 calls (T150-151, T158-159) are defensible. The T27/T28 'duplicates' are better described as wrong parents (a farm and its pasture filed beside, not under, the contract site) than as copies of west_fold_pastures."
+}

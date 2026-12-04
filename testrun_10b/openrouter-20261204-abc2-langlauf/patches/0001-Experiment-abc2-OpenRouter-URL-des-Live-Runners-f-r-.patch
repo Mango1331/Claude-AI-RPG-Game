@@ -1,0 +1,39 @@
+From d846988fe547ab94590545a7b1e4cb40c9c8479a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 19:48:54 +0000
+Subject: [PATCH 1/5] =?UTF-8?q?Experiment=20abc2:=20OpenRouter-URL=20des?=
+ =?UTF-8?q?=20Live-Runners=20f=C3=BCr=20den=20Messw=C3=A4chter=20=C3=BCber?=
+ =?UTF-8?q?schreibbar=20(Harness,=20kein=20Produkt)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Vertiefter OpenRouter-Vergleich A / C-offen / C-modified. Der Live-Runner
+liest AVERETH_OPENROUTER_URL (Standard unverändert https://openrouter.ai/api/v1),
+damit ein lokaler Messwächter (budget_guard2.mjs, archiviert auf main) vor
+OpenRouter stehen kann: Kostenobergrenze, feste Route, Ledger. Im Pilot war
+dieselbe Zeile ein uncommitteter Overlay; hier ist sie Teil des Versuchsstands.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01PT9rq1p7uxBCaQXpznFySW
+---
+ avereth-engine/tools/st_live/live/openrouter.mjs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/avereth-engine/tools/st_live/live/openrouter.mjs b/avereth-engine/tools/st_live/live/openrouter.mjs
+index da3b76b3..881888d5 100644
+--- a/avereth-engine/tools/st_live/live/openrouter.mjs
++++ b/avereth-engine/tools/st_live/live/openrouter.mjs
+@@ -3,7 +3,8 @@
+ // endpoint, proxy, model, include-body and player overrides are not reused.
+ import { routeOf } from './import_profile.mjs';
+ 
+-export const OPENROUTER_URL = 'https://openrouter.ai/api/v1';
++// A / C-offen / C-modified comparison (experiment/abc2-reise): a local metering guard may stand in front of OpenRouter.
++export const OPENROUTER_URL = process.env.AVERETH_OPENROUTER_URL || 'https://openrouter.ai/api/v1';
+ export const OPENROUTER_MODEL = 'z-ai/glm-5.3-flash';
+ export const OPENROUTER_PROVIDER = 'wafer/us';
+ export const OPENROUTER_REASONING_EFFORT = 'low';
+-- 
+2.43.0
+

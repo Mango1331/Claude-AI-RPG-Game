@@ -1,0 +1,1008 @@
+[
+ {
+  "case": "case-1",
+  "player": "I pick up Harl's boots and set off down the verge track toward Thornden, heading for the precinct yard to find the Guild men.",
+  "reply": "The boy put the latch back and took a step clear of the gate as if to follow, and did not follow — only stood with his hands empty of anything now and watched him go down the wet hill with Harl's boots carried by their laces.\n\nThe verge track ran long and soggy below the fold, the beck loud somewhere left of it behind its willows. An hour on soaked legs made its own small inventory of the morning: a heron flapping up out of the marsh flat, a hurdle cart stopped in a puddle with the carter under it fixing a wheel and never once looking up, and once, high on the ridge, a smudge of sheep moving off a skyline in silence. He passed nothing that meant harm.\n\nThornden came on him as smell before sight — woodsmoke and wet meal from the mill — and then the roofs showed through the drizzle over the track's last rise: low stone houses, a millwheel turning brown and heavy, hens under the eaves of a byre, and one street of them all running down to where the ground levelled by the well.\n\nThe precinct yard stood where the boy had said, over the wall past the track's end: a flagged court around a covered well-head, a stable wing, a fenced paddock where a dun mare stood with her head low against the rain, and above the yard door a carved slab with the Guild's scales worn nearly smooth by weather. There was oil smoke on the air, and the sound of grinding steel from an open shed where a man in a leather apron worked a whetstone. A second figure — grey-haired, drying at the fire in the doorway — caught sight of the stranger standing in the yard with a pair of boots on his shoulder and straightened, waiting to hear his business.\n\nThe rain ticked steady on the yard flags. The man at the fire looked at the boots first, then up at Alaric's face, and said nothing yet.",
+  "where_before": {
+   "id": "loc.harl_foldstead",
+   "known_before": true,
+   "name": "Harl foldstead",
+   "kind": "site",
+   "chain": "Harl foldstead < Valedorn Crown",
+   "reported": [
+    "west gate road past the tanner's fields, then follow the low stone walls"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 3,
+    "at": "loc.thornden",
+    "evidence": "Thornden came on him as smell before sight — woodsmoke and wet meal from the mill",
+    "narrated": true
+   },
+   {
+    "seq": 4,
+    "at": "loc.alderwatch.precinct_yard_by_the_well",
+    "evidence": "The precinct yard stood where the boy had said, over the wall past the track's end",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.harl_foldstead",
+    "known_before": true,
+    "name": "Harl foldstead",
+    "kind": "site",
+    "chain": "Harl foldstead < Valedorn Crown",
+    "reported": [
+     "west gate road past the tanner's fields, then follow the low stone walls"
+    ]
+   },
+   {
+    "id": "loc.alderwatch.precinct_yard_by_the_well",
+    "known_before": true,
+    "name": "precinct yard by the well",
+    "kind": "site",
+    "chain": "precinct yard by the well < Alderwatch < Valedorn Crown",
+    "reported": [
+     "over the wall past the track, where the boy carried a parcel for the mare's rider"
+    ]
+   },
+   {
+    "id": "loc.thornden",
+    "known_before": true,
+    "name": "Thornden",
+    "kind": "settlement",
+    "chain": "Thornden < Valedorn Crown",
+    "reported": [
+     null
+    ]
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.precinct_yard_by_the_well",
+    "refused_arrivals": [],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.precinct_yard_by_the_well",
+    "refused_arrivals": [],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.precinct_yard_by_the_well",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-2",
+  "player": "I go through the plank door to the desk, show my contract slip and Guild plate, and report first that Harl's prints end at the pool below the West Fold foldstead, then that four wolves stood over that spot this morning, guarding it, not feeding.",
+  "reply": "Inside the plank door the lamp-hung hall smelled of wax and wet wool. A long counter ran to the right, and behind it a clerk with ink-stained cuffs was already looking up from her ledger — the plate and slip came first, as the yard man had said they would, and she took the slip across the counter and read it under the lamp, turning it to catch the seal.\n\n\"Wolves on the West Fold,\" she said. \"Novice contract, active. That's yours, then.\" She set it back down on the counter, not yet given over. \"Now the rest. In order, as you like, but start with what you came to say.\"\n\nHe did. The boots on the counter first, and the clerk's eyes going to them, then down to her ledger as he told it — Harl's prints ending at the pool below the foldstead, the four wolves standing over that spot this morning, guarding it, not feeding.\n\nHer pen had stopped.\n\n\"Guarding it,\" she repeated. \"You're certain there were four, and that they weren't at a kill.\" She was not arguing; she was writing. \"Standing watch over the place a woman went down. That's the part I'll put in the book, because that's the part that isn't wolf.\" She wrote a long line of it, blotting the ink carefully. \"A missing shepherd is a matter for the watch or the fold's lord, not the Guild — but a report of beasts behaving wrong on an active contract, that's ours to keep, and it goes up with the day's papers.\"\n\nShe glanced toward the shed-side door where the yard man's whetstone still ground.\n\n\"With the rain up, a party would be a day out and back in this. What the desk can tell you is what's posted, and nothing else.\" She turned the ledger toward him, unbidden but only so far. \"Your slip's yours. Four heads wanted, and you've none yet. The watch hall is across the market if you mean to report the woman to them proper — I can point you to it, but I can't send anyone for you.\"\n\nShe looked at Harl's boots once more.\n\n\"You'll want to decide whether you're staying a Guild hand on this contract or going off it to the pool again. The desk doesn't chase you either way.\"\n\nThe lamp hissed. Somewhere behind the counter a bell rang once, distant, and she half turned toward the sound, then back to him, waiting.\n\n[ENGINE: the report is logged as told; the slip remains his, active; nothing was paid, assigned or refused; the choice before him is his own.]",
+  "where_before": {
+   "id": "loc.alderwatch.precinct_yard_by_the_well",
+   "known_before": true,
+   "name": "precinct yard by the well",
+   "kind": "site",
+   "chain": "precinct yard by the well < Alderwatch < Valedorn Crown",
+   "reported": [
+    "over the wall past the track, where the boy carried a parcel for the mare's rider"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "loc.alderwatch.guild_hall",
+    "evidence": "Inside the plank door the lamp-hung hall smelled of wax and wet wool.",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.precinct_yard_by_the_well",
+    "known_before": true,
+    "name": "precinct yard by the well",
+    "kind": "site",
+    "chain": "precinct yard by the well < Alderwatch < Valedorn Crown",
+    "reported": [
+     "over the wall past the track, where the boy carried a parcel for the mare's rider"
+    ]
+   },
+   {
+    "id": "loc.alderwatch.guild_hall",
+    "known_before": true,
+    "name": "Adventurers' Guild hall",
+    "kind": "site",
+    "chain": "Adventurers' Guild hall < Alderwatch < Valedorn Crown",
+    "reported": []
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.guild_hall",
+    "refused_arrivals": [],
+    "created": [
+     "loc.alderwatch.watch_hall_across_the_market<loc.alderwatch"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.precinct_yard_by_the_well",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": [
+     "loc.alderwatch.watch_hall_across_the_market<loc.alderwatch"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.guild_hall",
+    "refused_arrivals": [],
+    "created": [
+     "loc.alderwatch.watch_hall_across_the_market<loc.alderwatch"
+    ]
+   }
+  }
+ },
+ {
+  "case": "case-3",
+  "player": "I go inside and give the report slow to the sergeant: Harl of the West Fold, last seen dusk yesterday by the herd boy, her prints ending at the pool where four wolves stood watch without feeding.",
+  "reply": "Inside, the hall was low-ceilinged and warm, with a long scrubbed table under a rack of cloak hooks and a brazier tickling in the corner. Two men-at-arms at the far end looked up once over their bread and looked back down. The sergeant shut the door on the rain and pulled a stool to the table's end on his way past, settling the short bill against his knee.\n\n\"Slow, as you said it. A woman — Harl, of the West Fold foldstead.\" He said the name back to it like he was testing the weight of it. \"Last seen at dusk yesterday, by the herd boy, going down to the pool with her fork. Never came back. Her prints end at the pool.\" He waited until the last of it was out — the four wolves standing over that spot through to morning, guarding it, not feeding — before he reached for the ink-horn on the table.\n\nHe wrote it all out without hurry, the quill scraping in the quiet, and asked nothing while he did. When he finished he blotted the page with the heel of his scarred hand.\n\n\"Harl of the West Fold.\" He looked up. \"You knew her name to give it. That's more than a road tale usually carries.\" He did not press it. He squared the page against the table's edge instead. \"I'll tell you what the ink buys, and no more than that. First, it goes up with the morning papers, and the watch captain reads a wrongness like this over his bread, not over his cup at night. Second —\" he tapped the page once — \"wolves don't post sentries. Dogs do. Men do. Whatever stood at that pool, it knew what a pool at the bottom of a fold is worth, and that's not wolf thinking.\"\n\nHe rose, taking the stool with him, and set it by the door.\n\n\"Third. The wall line and the fold road end my reach. If you're going back out that gate for her, the watch can give you no man and no paper — but it can give you the truth of this.\" He held the inked page up briefly before setting it on a spike. \"It's on record that a Guild hand reported it before noon on the day after. If she's found and something's amiss, that hour matters. If she's not —\" he shrugged the rain off his shoulders, \"— it still mattered.\"\n\nFrom the far table, one of the men-at-arms had stopped chewing and was looking at the door, listening to the rain come harder against it.\n\n[ENGINE: the report is taken and recorded in full; nothing was assigned, promised or refused. The sergeant holds the record; whether Alaric goes back out the gate for her, and when, remains his own choice.]",
+  "where_before": {
+   "id": "loc.alderwatch.watch_hall_across_the_market",
+   "known_before": true,
+   "name": "watch hall across the market",
+   "kind": "site",
+   "chain": "watch hall across the market < Alderwatch < Valedorn Crown",
+   "reported": [
+    "\"The watch hall is across the market\" — the place to report the missing woman properly",
+    "Out of the yard, left along the well, past the bend by the bakehouse, across the market square — the long stone building on the far side, dark lintel, a lamp bu"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "new:watch hall interior",
+    "evidence": "Inside, the hall was low-ceilinged and warm, with a long scrubbed table under a rack of cloak hooks",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.watch_hall_across_the_market",
+    "known_before": true,
+    "name": "watch hall across the market",
+    "kind": "site",
+    "chain": "watch hall across the market < Alderwatch < Valedorn Crown",
+    "reported": [
+     "\"The watch hall is across the market\" — the place to report the missing woman properly",
+     "Out of the yard, left along the well, past the bend by the bakehouse, across the market square — the long stone building on the far side, dark lintel, a lamp bu"
+    ]
+   },
+   {
+    "id": "loc.alderwatch.watch_hall_across_the_market.watch_hall_interior",
+    "known_before": false
+   },
+   {
+    "id": "new:watch hall interior",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.watch_hall_across_the_market.watch_hall_interior",
+    "refused_arrivals": [],
+    "created": [
+     "loc.alderwatch.watch_hall_across_the_market.watch_hall_interior<loc.alderwatch.watch_hall_across_the_market"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.watch_hall_across_the_market.watch_hall_interior",
+    "refused_arrivals": [],
+    "created": [
+     "loc.alderwatch.watch_hall_across_the_market.watch_hall_interior<loc.alderwatch.watch_hall_across_the_market"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.watch_hall_across_the_market",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-4",
+  "player": "I go inside with the miller and give him the whole story slow — the drag-mark, the fork on the gravel, and the long-toed prints that went into the water and didn't come out.",
+  "reply": "The kitchen was full of men by the time the fire was stoked, and the boy's mutton and bread went around cut small, because there was not enough to be proud of. Rain worked at the thatch overhead. The older dog had taken the warm place by the hearth and nobody moved her, and the two hamlet dogs lay in the doorway dripping, their chins on their paws.\n\nAlaric gave it slow, as promised. The drag furrow over the stile stones. The churned patch on the slope where the ewe's carcass had ended and only heel-prints went on. The bent fork half under the flat rock, the woman's prints stopping at the lip of the pool, the long bare heel-shape pressed deeper than a man that size should press, going into the water and not coming back out. He said the last of it plainly, the way the miller had asked: the splashing that moved off unhurried, downstream, and no edge on the far bank to read.\n\nThe miller listened with his hat off and the water drying out of his collar, and he did not interrupt until the heel-shape.\n\n\"Bare feet,\" he said. \"In that rain.\"\n\n\"Pressed deep,\" Alaric said. \"Like it carries more than its own weight.\"\n\nThe miller sat with that, turning his cup on its rim. Tam Wick had stopped chewing. The lean man with the wet hood said quietly, \"That's not wolf sign, and we all know it isn't.\"\n\n\"No.\" The miller looked around the fire, at each of them once. \"It's not. And it's not me saying it. It's the Guild man saying it, and the boy's already said it, and the dogs knew it before any of us.\" He set the cup down. \"So. The water took her or something off the water took her, and either way she's not coming home for supper. What's to be done is this — someone goes down to the pool at first light with me and sees the far side for ourselves. And someone rides to Thornden, to the Guild, and tells them plain what the sign says, because I'll not have a hamlet of crook-carriers hunting a two-legged thing in the dark on say-so.\"\n\nHe turned to Alaric last.\n\n\"You're Guild. You've a wolf contract running on the west fold, and I'll not ask you to set that aside — that's yours to weigh. But if you're willing to stand at the pool with us at first light and read that bank again, we'd take your eyes for it. And if you'd rather see to your wolves, that's fair too, and no ill feeling either way.\" He rubbed a thumb along the cup's rim. \"Choice is yours, and I'll hear it over breakfast.\"\n\nThe boy stood in the corner with his crook and watched Alaric, saying nothing.",
+  "where_before": {
+   "id": "loc.harl_foldstead",
+   "known_before": true,
+   "name": "Harl foldstead",
+   "kind": "site",
+   "chain": "Harl foldstead < Valedorn Crown",
+   "reported": [
+    "west gate road past the tanner's fields, then follow the low stone walls"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "new:foldstead kitchen",
+    "evidence": "The kitchen was full of men by the time the fire was stoked",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.harl_foldstead",
+    "known_before": true,
+    "name": "Harl foldstead",
+    "kind": "site",
+    "chain": "Harl foldstead < Valedorn Crown",
+    "reported": [
+     "west gate road past the tanner's fields, then follow the low stone walls"
+    ]
+   },
+   {
+    "id": "loc.harl_foldstead.foldstead_kitchen",
+    "known_before": false
+   },
+   {
+    "id": "new:foldstead kitchen",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.harl_foldstead.foldstead_kitchen",
+    "refused_arrivals": [],
+    "created": [
+     "loc.harl_foldstead.foldstead_kitchen<loc.harl_foldstead"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.harl_foldstead.foldstead_kitchen",
+    "refused_arrivals": [],
+    "created": [
+     "loc.harl_foldstead.foldstead_kitchen<loc.harl_foldstead"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.harl_foldstead",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-5",
+  "player": "I leave the trail and climb up-slope toward the greenish glow among the rocks.",
+  "reply": "He left the tread where it crossed the turn and went up through the heather, and the mist closed behind him the way water closes behind a wading man. The glow gave him something to steer by long before the ground steepened — a soft green smear through the grey, breathing its slow brightness, gone and there and gone again as the fog shelves moved.\n\nThe slope was kind at first and then wasn't. Heather gave way to wet stone, and the stone to a litter of broken rock tumbled down from some old fall, slabs and chunks half-sunk in peat, each one furred and treacherous. He picked his way with his weight low, and the bite on his forearm pulled at every reach, and twice he heard his own boots scrape louder than he meant them to and stopped to listen. Nothing answered. The wind was behind the mist here, or the mist had swallowed it; the quiet was the kind that has a substance, that sits on the ears.\n\nThe glow's source came to him a slab at a time. It lay among the rocks up a last short rise — not on the ground but close to it, hovering a hand's width above a flat-topped boulder, a shape like a slow bead of light the size of a man's two fists together, green as deep water, brightening and dimming with no rhythm he could count. It cast nothing. The boulder under it stayed dark; the wet stone beside it threw no shine. His own shadow fell away behind him, thin and grey, belonging only to what little light the mist itself allowed.\n\nHe stopped on the last slab before the rise, out in the open, a stone's throw off, and looked.\n\nThe boulder was old and cracked, and in its top face someone had cut marks — worn nearly flat, lichen-eaten, older than any drystele wall or foldstead he had seen down in the folds. They might have been letters. They might have been older than letters. The bead of light hung above them, patient as a lamp in an empty room, and the mist drifted through the broken rocks all around, and nothing anywhere made a sound.\n\nThe broad tread had gone on without him, up toward the deep of the mist. This had not moved at all.",
+  "where_before": {
+   "id": "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail",
+   "known_before": true,
+   "name": "mist line on the ridge trail",
+   "kind": "wilderness",
+   "chain": "mist line on the ridge trail < snare set among the boulders on the hillside trail < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "new:glowing bead above the marked boulder",
+    "evidence": "He stopped on the last slab before the rise, out in the open, a stone's throw off, and looked.",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail",
+    "known_before": true,
+    "name": "mist line on the ridge trail",
+    "kind": "wilderness",
+    "chain": "mist line on the ridge trail < snare set among the boulders on the hillside trail < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.snare_set_among_the_boulders_on_the_hillside_trail.glowing_bead_above_the_marked_boulder",
+    "known_before": false
+   },
+   {
+    "id": "new:glowing bead above the marked boulder",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.glowing_bead_above_the_marked_boulder",
+    "refused_arrivals": [],
+    "created": [
+     "loc.snare_set_among_the_boulders_on_the_hillside_trail.glowing_bead_above_the_marked_boulder<loc.snare_set_among_the_boulders_on_the_hillside_trail"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.glowing_bead_above_the_marked_boulder",
+    "refused_arrivals": [],
+    "created": [
+     "loc.snare_set_among_the_boulders_on_the_hillside_trail.glowing_bead_above_the_marked_boulder<loc.snare_set_among_the_boulders_on_the_hillside_trail"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-6",
+  "player": "I head west past the reed beds, walking the shingle toward the first bluff and scanning the bank and water's edge for any sign of him.",
+  "reply": "The reeds took him first. They stood higher than his waist off the shingle, dry heads rattling in the wind, and the path through them was a boat-hauler's track more than a path — flattened stems, a smell of stagnant mud and broken reed. Passing through, the bank noise fell away behind him: the gulls, the woman's voice saying something to her brother, all of it thinned to nothing, and it was just his boots on the stones and the water sliding past on his left.\n\nPast the reeds the shingle opened out again, wider here, folding away west toward the bluff in a long grey curve. He walked it slowly and looked hard at the water's edge the whole way.\n\nThe river told him nothing. No boat. No body, no coat, no wading track coming out of the shallows — the sand at the lip of the water showed only the regular stitch-marks of birds and one long smooth slide of a pike or an otter going in, old enough that the edges had already run. Driftwood lay along the high-tide line in a scatter of grey beams, and he turned over the two or three pieces that sat wrong in their shapes, and they were only wood. Halfway along, a hurdle and a snapped willow stake — the remnant of some old fisherman's hide — leaned half-buried in the bank, and a moorhen went off it with a clatter that put his hand to his dagger before he could stop it.\n\nHe came around the shoulder of the bluff that way, breathing harder than the walking asked, and stopped.\n\nBeyond it the bank bent out of sight of the city entirely. The shingle went on, narrower, running under a darker stand of alders along the far side, and the river widened and shallowed toward some midwater stones. Behind him, the red fleck of the kerchief had shrunk to the size of a pinhead against the grey, the two watchers beside it no bigger than crows.\n\nNothing yet. A day and a night of river in either direction, and the ground under his feet gave him not one mark of the man.",
+  "where_before": {
+   "id": "loc.the_bank_below_the_city",
+   "known_before": true,
+   "name": "the bank below the city",
+   "kind": "wilderness",
+   "chain": "the bank below the city < Valedorn Crown",
+   "reported": [
+    "walk the bank below the city; look for a red kerchief on a stick where the wife last saw him wave"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 2,
+    "at": "new:Shingle bend below the first bluff, west of the reed beds",
+    "evidence": "He came around the shoulder of the bluff that way, breathing harder than the walking asked, and stopped.",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.the_bank_below_the_city",
+    "known_before": true,
+    "name": "the bank below the city",
+    "kind": "wilderness",
+    "chain": "the bank below the city < Valedorn Crown",
+    "reported": [
+     "walk the bank below the city; look for a red kerchief on a stick where the wife last saw him wave"
+    ]
+   },
+   {
+    "id": "loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds",
+    "known_before": false
+   },
+   {
+    "id": "new:Shingle bend below the first bluff, west of the reed beds",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.the_bank_below_the_city",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds",
+    "refused_arrivals": [],
+    "created": [
+     "loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds<realm.valedorn_crown"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds",
+    "refused_arrivals": [],
+    "created": [
+     "loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds<realm.valedorn_crown"
+    ]
+   }
+  }
+ },
+ {
+  "case": "case-7",
+  "player": "I walk back up to the green to have a look at the frieze man for myself.",
+  "reply": "The path back up from the low house followed the drainage of the bank, mud giving way to the worn grass of the rise, and by the time Alaric came up level with the eel-smoke smell of the camp the green lay open ahead in the afternoon grey. Smoke from the boatmen's chimneys leaned with the river wind. Damp had come into everything while he'd been below; his cloak had taken on the smell of tar and cold wool.\n\nHe kept to the edge first, where the drying racks stood, and looked across the green.\n\nThe frieze man was there. He'd found himself a place against the end wall of the boatmen's house, out of the wind, where the wall's corner broke the weather — a spot with the whole green in view and the slip below it, and the mooring reach above the drying green besides. A man could stand there an hour and see everything worth seeing on this river.\n\nHe was narrower than Frike, and younger than the dust on him made him look, with a coat of frieze the colour of wet sand gone stiff at the shoulders from road wear. Boots muddied to the knee, but the mud was dried in layers, different colours, days of it. He wasn't smoking, wasn't whittling, wasn't doing anything with his hands — they hung at his sides, and he watched the water.\n\nWhen Alaric came off the racks and onto the open green, the man's head turned, the way a man's turns when movement crosses the corner of his eye, and he took Alaric in once, boots to cloak, unhurried. His eyes came back to the river. Whatever he made of him, he kept it.\n\nThe green had its afternoon life around them both. A woman beat a rug over a rail. Two boys worked a hoop down toward the slip and got shouted at from a window for it. Somewhere behind the boatmen's house an adze rang slow against something.\n\nThe frieze man shifted his weight off the wall — not toward Alaric, just off it — and looked out at the grey water past the weir, and stood.",
+  "where_before": {
+   "id": "loc.meerley.the_low_house_with_the_upturned_punt",
+   "known_before": true,
+   "name": "the low house with the upturned punt",
+   "kind": "interior",
+   "chain": "the low house with the upturned punt < Meerley < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "new:the drying green",
+    "evidence": "He kept to the edge first, where the drying racks stood, and when Alaric came off the racks and onto the open green",
+    "narrated": false
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.meerley.the_low_house_with_the_upturned_punt",
+    "known_before": true,
+    "name": "the low house with the upturned punt",
+    "kind": "interior",
+    "chain": "the low house with the upturned punt < Meerley < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.meerley.the_drying_green",
+    "known_before": false
+   },
+   {
+    "id": "new:the drying green",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.meerley.the_drying_green",
+    "refused_arrivals": [],
+    "created": [
+     "loc.meerley.the_drying_green<loc.meerley"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.meerley.the_low_house_with_the_upturned_punt",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.meerley.the_drying_green",
+    "refused_arrivals": [],
+    "created": [
+     "loc.meerley.the_drying_green<loc.meerley"
+    ]
+   }
+  }
+ },
+ {
+  "case": "case-8",
+  "player": "\"Fair enough — I'll fetch it. Give me a quarter hour and you can read the knots where you stand.\" I head back to Maren's to get the rope.",
+  "reply": "The bank below the weir was soft going, each bootprint filling as soon as his weight left it. He worked along the willow line until the backwater showed itself — a brown pocket of slack water pinched behind the flood, willow roots writhing down into it like knuckles. The water had dropped a hand's width since morning, and the root it had been tucked under stood out of the current now, streaming.\n\nThe rope was where it had been, coiled hard and tight in the fork of the root, dark with tar and silt. He leaned in and worked it free a turn at a time; it came stiff, wanting to hold its coil, heavy with the water it had drunk. The end lay against his palm — cut clean, as clean as a knife leaves anything, no fraying, no worry of a snapped line. He shook what water he could out of it, loops slapping the mud, and wound it round his forearm until the sinker stone hung at his fist.\n\nThe knots rode just above the stone. Small, close, deliberate things — the same careful pinches Maren's fingers had traced that afternoon.\n\nThe green was a short walk back up, the man on the wall still a shape at the house's end, waiting where he'd said he'd stand. The rope was wet and heavy and it left a dark band across Alaric's sleeve the whole way.",
+  "where_before": {
+   "id": "loc.meerley.the_drying_green",
+   "known_before": true,
+   "name": "the drying green",
+   "kind": "site",
+   "chain": "the drying green < Meerley < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 2,
+    "at": "loc.the_brown_backwater_under_the_willows",
+    "evidence": "the backwater showed itself — a brown pocket of slack water pinched behind the flood",
+    "narrated": true
+   },
+   {
+    "seq": 6,
+    "at": "loc.meerley.the_drying_green",
+    "evidence": null,
+    "narrated": false
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.meerley.the_drying_green",
+    "known_before": true,
+    "name": "the drying green",
+    "kind": "site",
+    "chain": "the drying green < Meerley < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.the_brown_backwater_under_the_willows",
+    "known_before": true,
+    "name": "the brown backwater under the willows",
+    "kind": "wilderness",
+    "chain": "the brown backwater under the willows < Valedorn Crown",
+    "reported": []
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.meerley.the_drying_green",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.meerley.the_drying_green",
+    "refused_arrivals": [],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.meerley.the_drying_green",
+    "refused_arrivals": [],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-9",
+  "player": "I follow Frike along the dry side of the weir and ask, \"Doret's been asking about coin and passengers — what do you make of that?\"",
+  "reply": "\"Coin and passengers.\" Frike said it the way he'd read a knot — naming the parts before the whole. \"A man looking for coin and passengers isn't looking for Harl the fisher. Harl's got no cargo worth a punt ride and no reason to run. But a herring seller who was gone before light, with two days' catch and somebody else's silver in his purse—\" He stepped over a seam of wet stone without looking down at it. \"That man has a reason to be a passenger.\"\n\nThe drying green came up on their right, the shingle shelf pale and glistening, the river running past it in two voices — the deep one out in the channel, the thin one where water worried at the edge of the gravel.\n\n\"Here's what I make of it,\" Frike went on, and now he did stop, at the lip of the green, and looked down at the shingle the way other men read a page. \"Doret asks Maren about coin and passengers. Fine. Doret's got an upturned punt and a hungry household, and a ferryman's coin is coin. That's one reading and I won't shame it.\"\n\nHe crouched, not quite touching the shingle, and turned his face along it toward the ring-stone standing out in the brown water.\n\n\"But the frieze man asked Doret the same questions. Second day running, near enough. And Doret doesn't keep a secret well enough for that to be his own idea — he's a poor man repeating what somebody paid him to wonder about.\" He straightened, knees cracking, unhurried about it. \"So either the frieze man suspects his herring seller took a boat out of here, and is counting passengers the way you'd count hoofprints. Or he knows it, and he's asking the village so the village will tell him yes, and then he'll know who saw it too.\"\n\nHe looked at Alaric then, flat and even as ever.\n\n\"You carried the coin for the crossing the day the carter wanted half a silver off Marow. You were on the bank morning the punt went missing.\" A pause, no weight in it, just an accounting. \"So when the frieze man finishes counting passengers, he'll have a short list, and I'd wager you're on it, same as Doret is. Which is a long way of saying: I make of it that you want to find the herring man before he does.\"\n\nHe turned back to the water. \"Now. Two nights past the backwater gave something up. Come and see before the light goes flat on it.\"",
+  "where_before": {
+   "id": "loc.meerley.frikes_lower_weir",
+   "known_before": true,
+   "name": "Frike's lower weir",
+   "kind": "site",
+   "chain": "Frike's lower weir < Meerley < Valedorn Crown",
+   "reported": [
+    "the lower weir Frike walks; below it the race comes out at the far side where the backwater eddies"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 2,
+    "at": "loc.meerley.the_drying_green",
+    "evidence": "he did stop, at the lip of the green, and looked down at the shingle the way other men read a page",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.meerley.frikes_lower_weir",
+    "known_before": true,
+    "name": "Frike's lower weir",
+    "kind": "site",
+    "chain": "Frike's lower weir < Meerley < Valedorn Crown",
+    "reported": [
+     "the lower weir Frike walks; below it the race comes out at the far side where the backwater eddies"
+    ]
+   },
+   {
+    "id": "loc.meerley.the_drying_green",
+    "known_before": true,
+    "name": "the drying green",
+    "kind": "site",
+    "chain": "the drying green < Meerley < Valedorn Crown",
+    "reported": []
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.meerley.frikes_lower_weir",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.meerley.frikes_lower_weir",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.meerley.the_drying_green",
+    "refused_arrivals": [],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-10",
+  "player": "I follow Frike onto the drying green and crouch to look at what the backwater gave up.",
+  "reply": "Frike led him along the shingle's upper edge to where the backwater curled slow behind the green, a slack brown eye of water ringed with silt the freshet had left like a bath mark.\n\n\"This,\" he said, and stopped.\n\nThe willow that leaned over it had a rope under its root — the coil Alaric knew, still where it had been found, since no one had claimed it and the boatmen had nothing to say about it. But Frike's hand went past the rope, out over the slack water, and came down pointing at the shelf beneath the surface.\n\n\"Look at the mud, not the water.\"\n\nThe silt had settled in a long low fan, and through it, plain as a ledger line, ran a furrow. It started at the deep edge where the backwater met the current and drew up onto the shelf, a dragged cut wider than a man's shoulder, with a ridged hump of silt pushed along its right side like the leavings of a plow. Halfway along it the shingle showed a pale splinter — wood, waterlogged grey, long soaked — and near the end of the furrow lay a small flat stone worn smooth, the kind of moorings weight a punt ties to, with the ghost of a rope groove worn into it.\n\n\"Two nights back something came round that corner with the freshet and ground its way up my backwater.\" Frike crouched beside him at last, elbows on knees, and studied the furrow with no hurry at all. \"The watchmen took it for a log. Logs don't push a stone uphill of themselves, and logs don't leave a plank behind. That's a boat's keel-skid, dragged, and a mooring stone that came off it.\"\n\nHe reached out, lifted the worn stone dripping, turned it once in the light, and set it down again exactly where it had lain.\n\n\"Harl's punt had a moorings stone like any punt. But this one sat where the stern seat sits, not where a bow-line ties. A man doesn't weight his bow-stone inside the boat.\" He looked at Alaric, flat. \"Or he does, if the weight's meant to hold something else down.\"",
+  "where_before": {
+   "id": "loc.meerley.the_drying_green",
+   "known_before": true,
+   "name": "the drying green",
+   "kind": "site",
+   "chain": "the drying green < Meerley < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "loc.the_brown_backwater_under_the_willows",
+    "evidence": "Frike led him along the shingle's upper edge to where the backwater curled slow behind the green, a slack brown eye of water ringed with silt the freshet had left",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.meerley.the_drying_green",
+    "known_before": true,
+    "name": "the drying green",
+    "kind": "site",
+    "chain": "the drying green < Meerley < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.the_brown_backwater_under_the_willows",
+    "known_before": true,
+    "name": "the brown backwater under the willows",
+    "kind": "wilderness",
+    "chain": "the brown backwater under the willows < Valedorn Crown",
+    "reported": []
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.the_brown_backwater_under_the_willows",
+    "refused_arrivals": [],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.meerley.the_drying_green",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.the_brown_backwater_under_the_willows",
+    "refused_arrivals": [],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-11",
+  "player": "I go into the inn with the red lamp, meaning to ask for supper, a bed, and bread for the bag in the morning.",
+  "reply": "The door of the inn opened on warmth and lamplight and the smell of a goose or something like it browning somewhere behind. The room was small and low-beamed, half a dozen tables, most of them empty at this hour — two farmhands at the nearest playing at knucklebones without much interest, an old man asleep sitting up in the chimney corner with his pipe gone out in his hand. A miller's man by the flour still on his sleeve sat near the window with a jug, watching the door the way people do who are waiting for someone in particular.\n\nBehind the bar was a lean man with grey side-whiskers and an apron tied twice around, drawing off the last of a cask into a jug for one of the farmhands. He set the jug down, wiped his hands, and gave Alaric the once-over — the dust of a day's walking, the coil under his arm.\n\n\"Traveler,\" he said, in the tone of a man naming a breed. \"Road's quiet this time of evening. You'll be wanting the river traffic come morning, then.\"\n\nSupper he could do — the goose, bread, whatever greens were left. A bed he had, one room over the kitchen, warm from the cooking below, though he said it plain that the mattress was nothing to boast of. For the bread-for-the-bag he gave a nod toward the kitchen door. \"My wife bakes before first light. Tell her in the morning and she'll cut you a loaf meant for walking on.\"\n\nThen he named the price, supper and bed and the loaf together, a figure in silver with a small copper on top, and stood with his hand flat on the bar, waiting. It came to more than Alaric had on him in copper alone; the silver would have to come out of the purse.\n\nThe miller's man by the window had stopped pretending not to listen somewhere in the middle of it, and now turned his jug a slow half-circle on the wood, eyes on the middle distance, doing arithmetic of his own.",
+  "where_before": {
+   "id": "loc.mill_hamlet_on_the_river_bend",
+   "known_before": true,
+   "name": "mill hamlet on the river bend",
+   "kind": "settlement",
+   "chain": "mill hamlet on the river bend < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "new:the inn with the red lamp",
+    "evidence": "The door of the inn opened on warmth and lamplight and the smell of a goose or something like it browning somewhere behind.",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.mill_hamlet_on_the_river_bend",
+    "known_before": true,
+    "name": "mill hamlet on the river bend",
+    "kind": "settlement",
+    "chain": "mill hamlet on the river bend < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.mill_hamlet_on_the_river_bend.the_inn_with_the_red_lamp",
+    "known_before": false
+   },
+   {
+    "id": "new:the inn with the red lamp",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.mill_hamlet_on_the_river_bend.the_inn_with_the_red_lamp",
+    "refused_arrivals": [],
+    "created": [
+     "loc.mill_hamlet_on_the_river_bend.the_inn_with_the_red_lamp<loc.mill_hamlet_on_the_river_bend"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.mill_hamlet_on_the_river_bend",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.mill_hamlet_on_the_river_bend.the_inn_with_the_red_lamp",
+    "refused_arrivals": [],
+    "created": [
+     "loc.mill_hamlet_on_the_river_bend.the_inn_with_the_red_lamp<loc.mill_hamlet_on_the_river_bend"
+    ]
+   }
+  }
+ },
+ {
+  "case": "case-12",
+  "player": "I take the key and climb the little stair past the kitchen door to the back room, planning to wait there until the supper bell.",
+  "reply": "The stair was narrow and smelled of bread and thyme, and the back room at the top was small and warm from the kitchen chimney below. A low bed with a woven cover, a stool, a shuttered window that looked down over the yard. He set the key on the sill and sat, and the muffled life of the inn went on beneath him — Maren's voice reading off a bill, the clatter of a pan, the mule being told its business.\n\nThe light through the shutter slats slid slowly across the floor as he waited. Once, through the gap over the yard, two women came in with a handcart of split firewood and argued up to the woodpile and back down again, the quarrel more habit than heat.\n\nToward the end of the hour, voices carried up from the kitchen — the cook talking to Maren through the door.\n\n\"—Harph says the reed beds are full of them again. Comes after the tannery lamps after dark, they say. Eels so bold they'll nose right up the sluice run if the light's low.\"\n\n\"Then Harph can sleep with brighter lamps,\" Maren said, and a spoon rattled somewhere, and that was the end of it.\n\nThe smell of the ham strengthened. Down in the yard the cart creaked, the mule snorted, and the afternoon wore itself down toward supper.",
+  "where_before": {
+   "id": "loc.alderwatch.the_sign_of_the_coopered_door",
+   "known_before": true,
+   "name": "The Sign of the Coopered Door",
+   "kind": "site",
+   "chain": "The Sign of the Coopered Door < Alderwatch < Valedorn Crown",
+   "reported": [
+    "up the hill a street past the chandlery"
+   ]
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "new:back room of the Coopered Door",
+    "evidence": "He set the key on the sill and sat",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.the_sign_of_the_coopered_door",
+    "known_before": true,
+    "name": "The Sign of the Coopered Door",
+    "kind": "site",
+    "chain": "The Sign of the Coopered Door < Alderwatch < Valedorn Crown",
+    "reported": [
+     "up the hill a street past the chandlery"
+    ]
+   },
+   {
+    "id": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+    "known_before": false
+   },
+   {
+    "id": "new:back room of the Coopered Door",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+    "refused_arrivals": [],
+    "created": [
+     "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door<loc.alderwatch.the_sign_of_the_coopered_door"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+    "refused_arrivals": [],
+    "created": [
+     "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door<loc.alderwatch.the_sign_of_the_coopered_door"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.the_sign_of_the_coopered_door",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-13",
+  "player": "I head to the Sign of the Coopered Door, and once there I ask Maren for my room key and a bed for the night.",
+  "reply": "The walk back took him the length of two quiet streets and a third that smelled of the bakery's dead ovens, and then the Coopered Door's lamp was hanging over its own door as it should have been all along, and his knuckles on the wood sounded twice in the cold.\n\nLong quiet. Then a board creak above, slippers on the flags, a shutter sliding — and this time when the bolt went back, Maren opened it properly, candle in one hand, the cloth still over her shoulder, her shawl thrown crooked against the chill.\n\n\"Twice tonight I've been dragged to that door,\" she said, and then, looking past his shoulder at the empty street and back to him, \"though first time I suppose I dreamed it. Grief, I'm more than half asleep. In.\"\n\nShe stood aside. The common room was banked and dark, the long tables bare, one ember still living under the ash. She fetched the key off the hook by the bar and put it in his hand, and held his hand a half-second longer to turn it toward the candlelight — the swollen bite across the heel of the thumb, the brown of dried blood.\n\n\"Eels,\" she said, flat. \"I said the wall's safe side, mind.\"\n\nShe glanced at it a moment more, then shrugged her shawl straight and nodded toward the stair past the kitchen door.\n\n\"Bed's made, has been since you left it. There's clean water in the jug and a cloth if you're wanting that hand seen to. I'll not fetch the apothecary at this hour and you'll not make me — rinse it, is what I'm saying.\" She was already moving back toward her own dark, candle guttering. \"Quiet on the stair. Some of us are sleeping.\"\n\nThe key was warm from her apron, the stair up to the back room narrow and black, and the night's business, at last, was done.",
+  "where_before": {
+   "id": "loc.alderwatch",
+   "known_before": true,
+   "name": "Alderwatch",
+   "kind": "settlement",
+   "chain": "Alderwatch < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 2,
+    "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+    "evidence": "the Coopered Door's lamp was hanging over its own door ... when the bolt went back, Maren opened it properly",
+    "narrated": false
+   },
+   {
+    "seq": 3,
+    "at": "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+    "evidence": "She stood aside. The common room was banked and dark",
+    "narrated": false
+   },
+   {
+    "seq": 10,
+    "at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+    "evidence": "the stair up to the back room narrow and black, and the night's business, at last, was done",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch",
+    "known_before": true,
+    "name": "Alderwatch",
+    "kind": "settlement",
+    "chain": "Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.alderwatch.the_sign_of_the_coopered_door",
+    "known_before": true,
+    "name": "The Sign of the Coopered Door",
+    "kind": "site",
+    "chain": "The Sign of the Coopered Door < Alderwatch < Valedorn Crown",
+    "reported": [
+     "up the hill a street past the chandlery"
+    ]
+   },
+   {
+    "id": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+    "known_before": true,
+    "name": "back room of the Coopered Door",
+    "kind": "interior",
+    "chain": "back room of the Coopered Door < The Sign of the Coopered Door < Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+    "known_before": true,
+    "name": "common room of the Coopered Door",
+    "kind": "interior",
+    "chain": "common room of the Coopered Door < The Sign of the Coopered Door < Alderwatch < Valedorn Crown",
+    "reported": []
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+    "refused_arrivals": [
+     "world_rule"
+    ],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+    "refused_arrivals": [
+     "world_rule"
+    ],
+    "created": []
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.the_sign_of_the_coopered_door",
+    "refused_arrivals": [
+     "passage",
+     "passage"
+    ],
+    "created": []
+   }
+  }
+ },
+ {
+  "case": "case-14",
+  "player": "I go downstairs to the tap-room, order something warm, and ask the innkeeper whether the ferry runs at first light and where to find the ferryman.",
+  "reply": "The stairs set him down at the edge of the light, and the tap-room took him in the way it had the night before — heat from the fire, the fiddle going somewhere south of the chimney, the dog under the same table in the same spot as if it had never left. A couple of cards were laid on a bench near the window, half played and half forgotten. The woman from the bar last night was there still, wiping and sorting at once, and she caught his eye briefly without making anything of it.\n\nHe found a place at the end of the counter where the wood was clear and asked her for something warm.\n\n\"Warm.\" She sized him up over the bar rag. \"Ale's a copper cold from the barrel, or I can set a pint of the spiced by the fire — clove and whatever winter's left in it — two coppers. There's pottage on if food's what you mean, but that's Maren's pot and she'll want talking to first.\" She nodded at a door behind the counter, which explained the smell of onions and nothing else about the room.\n\nThe spiced ale was plainly what the fire's warmth was built around; she wasn't pouring any herself yet, waiting on him saying so. Two coppers, said once, plainly, and no coin had moved.\n\nThe ferryman, though — that she answered like a woman who'd been asked worse questions more times. \"Runs when the water lets it. First light most days this season, if the fog's not sat on the ford so thick they daren't push out.\" She worked the rag into a corner of the counter. \"You'll want Hallat — that's the older of the two, the one who talks. His hut's on the near bank, a stilt-house with a boat pulled up alongside, you can't miss the smell of tar on it. But if it's him you're after, my money's on the Coopered Door of an evening — he sleeps less than he drinks and drinks less than he talks.\"\n\nShe tipped her chin toward the tap-room at large. \"Not that he's here tonight. But if you're up and dressed at first light, the ford'll have him.\"",
+  "where_before": {
+   "id": "loc.alderwatch.the_inkwell.upstairs_room_at_the_inkwell",
+   "known_before": true,
+   "name": "upstairs room at the Inkwell",
+   "kind": "interior",
+   "chain": "upstairs room at the Inkwell < The Inkwell < Alderwatch < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "new:tap-room of the Inkwell",
+    "evidence": "The stairs set him down at the edge of the light, and the tap-room took him in the way it had the night before",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.the_inkwell.upstairs_room_at_the_inkwell",
+    "known_before": true,
+    "name": "upstairs room at the Inkwell",
+    "kind": "interior",
+    "chain": "upstairs room at the Inkwell < The Inkwell < Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell",
+    "known_before": false
+   },
+   {
+    "id": "new:tap-room of the Inkwell",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell",
+    "refused_arrivals": [],
+    "created": [
+     "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell<loc.alderwatch.the_inkwell"
+    ]
+   },
+   "P2": {
+    "ends_at": "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell",
+    "refused_arrivals": [],
+    "created": [
+     "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell<loc.alderwatch.the_inkwell"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.alderwatch.the_inkwell.upstairs_room_at_the_inkwell",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": [
+     "loc.the_ferry_crossing.hallats_stilt_house_on_the_near_bank<loc.the_ferry_crossing",
+     "loc.alderwatch.the_coopered_door<loc.alderwatch"
+    ]
+   }
+  }
+ },
+ {
+  "case": "case-15",
+  "player": "I leave the barrow and purse untouched and follow the bare heel marks through the fence gap behind the third stack, calling quietly: Dunny? I have your letter.",
+  "reply": "The gap took him through between two leaning fence posts, and the ground changed underfoot — cinder giving way to soft black mud shaded from the wind, where every print held its shape.\n\nThe bare heels went straight through, none of the wandering a boy at play would leave. Ten paces, fifteen, and the heel marks deepened at the toe the way prints do when someone has begun to hurry. Then they stopped.\n\nNot faded. Stopped. One last pair pressed deep, heels down hard, at the near edge of a dark runnel where the tide had been and gone, and past that the mud lay smooth and unmarked all the way to the water's slack edge.\n\n\"Dunny.\" It went out quiet across the flats. \"I have your letter.\"\n\nNothing answered but the water slapping somewhere below, and off behind him the far-off squeal of the barrow's wheel still ticking as the wind found it.\n\nHe stood a moment over that last print. A lad barefoot on cold mud, running from the road, stopping hard at the water — and the tide tables of a landing are the first thing every soul here learns. The runnel was filling already, a thin tongue of water working its way up the old channel, slow but certain, edging toward the deep heel marks.\n\nThe letter sat folded against his chest where he'd put it. Behind him, through the gap, the coal stacks and the road and the toll hut's light were all still there. Ahead, low toward the bend, the flats ran dark and wide, and somewhere along the shed side a dog was barking at something, flat and steady, the way dogs do when they've found where a thing went but not the thing.",
+  "where_before": {
+   "id": "loc.alderwatch.south_landing.coal_stacks_along_the_jetty_road",
+   "known_before": true,
+   "name": "coal stacks along the jetty road",
+   "kind": "site",
+   "chain": "coal stacks along the jetty road < south landing < Alderwatch < Valedorn Crown",
+   "reported": []
+  },
+  "arrivals": [
+   {
+    "seq": 1,
+    "at": "new:mud flats past the fence gap behind the third coal stack",
+    "evidence": "The gap took him through between two leaning fence posts, and the ground changed underfoot — cinder giving way to soft black mud",
+    "narrated": true
+   }
+  ],
+  "places": [
+   {
+    "id": "loc.alderwatch.south_landing.coal_stacks_along_the_jetty_road",
+    "known_before": true,
+    "name": "coal stacks along the jetty road",
+    "kind": "site",
+    "chain": "coal stacks along the jetty road < south landing < Alderwatch < Valedorn Crown",
+    "reported": []
+   },
+   {
+    "id": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+    "known_before": false
+   },
+   {
+    "id": "new:mud flats past the fence gap behind the third coal stack",
+    "known_before": false
+   }
+  ],
+  "outcomes": {
+   "P1": {
+    "ends_at": "loc.alderwatch.south_landing.coal_stacks_along_the_jetty_road",
+    "refused_arrivals": [
+     "passage"
+    ],
+    "created": []
+   },
+   "P2": {
+    "ends_at": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+    "refused_arrivals": [],
+    "created": [
+     "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack<realm.valedorn_crown"
+    ]
+   },
+   "P3": {
+    "ends_at": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+    "refused_arrivals": [],
+    "created": [
+     "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack<realm.valedorn_crown"
+    ]
+   }
+  }
+ }
+]

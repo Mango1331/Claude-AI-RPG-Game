@@ -1,0 +1,63 @@
+[19:52:43] preflight: http://127.0.0.1:8790/r/C2-s285/api/v1/models offers 438 model(s), "z-ai/glm-5.3-flash" among them
+[19:52:43] player reasoning: reasoning_effort="low" (as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model)
+[19:52:43] run 20261204-195242Z-travel_abc2
+[19:52:43] guide travel_abc2, player llm (curious adventurer), seed 285
+[19:52:43] OpenRouter fixed routing: provider wafer/us, fallbacks off; reasoning low on player + game roles
+[19:52:43] isolated instance /tmp/avereth-live-20261204-195242Z-travel_abc2-o1u8Vg
+[19:52:59] SillyTavern 1.19.1 on http://127.0.0.1:8124/ (15.5 s)
+[19:53:05] page open: custom z-ai/glm-5.3-flash, connected
+[19:53:13] campaign started in chat "Avereth Live 20261204-195242Z-travel_abc2"
+[19:53:13] LLM player reading pause: 2000 ms before each player decision after the first
+[19:53:13] turn 1: I choose Rogue as my base class.
+[19:53:19] turn 2: I choose Razor Cut and Evasive Step as my two skills.
+[19:53:25] turn 3: I walk into Alderwatch and look for the Guild hall.
+[19:53:45] turn 4: "Registration, please. What does it cost?"
+[19:53:58] turn 5: I write my name, Alaric, and slide the sheet and two silver back to the clerk.
+[19:54:13] turn 6: "Since the board's empty — anything a fresh Novice could do around town till midday?"
+[19:54:29] turn 7: I thank the clerk, pocket my plate, and head out to the Green Kettle inn to ask about caravan work.
+[19:54:48] turn 8: I walk over to Hesse's table and say, "I hear you're one guard short for Crownheart. I'm new with th…
+[19:55:06] turn 9: "No — this would be my first real road. But I'm Guild-registered, I don't wander off my post, and I …
+[19:55:25] turn 10: I shake Hesse's hand and say, "Thank you — I'll be at the granary yard at dawn the day after tomorro…
+[19:55:39] turn 11: I head back to the Guild hall to check whether the contract board has filled since the clerk promise…
+[19:56:07] turn 12: I take the 'Cull One Wolf at the Sedge Hollow' slip off the board and hand it to the clerk to accept…
+[19:56:21] turn 13: I head out of the Guild hall and take the road south toward the Corro's Ford road, looking for the t…
+[19:56:38] turn 14: I draw my blade and follow the overgrown track into the Sedge Hollow, watching for tracks or movemen…
+[19:56:56] turn 15: I circle wide through the reeds toward the hummock, keeping low and my blade ready, in case the wolf…
+[19:57:14] turn 16: I charge the wolf and stab with my dagger at its flank.
+[19:57:26] turn 17: I finish it with a Basic Attack at the lunging wolf.
+[19:57:52] turn 18: I wipe my blade clean and follow the track back out of the hollow, then take the road north to the G…
+[19:58:16] turn 19: #assign AGI 2 VIT 2 WIL 1
+[19:58:22] turn 20: "Just a few wolf teeth in the arm, nothing deep — is there a healer in town worth visiting, or do yo…
+[19:58:42] turn 21: I thank the clerk and head up the high street toward the temple of Aldaneth with the green door to g…
+[19:59:07] turn 22: I walk out of the Guild hall and up the high street toward the Market Square and the green door of t…
+[19:59:24] turn 23: I ring the bell-pull by the green door and ask the healer for a cleansing and salve for the wolf bit…
+[19:59:42] turn 24: "Four coppers, and I'll take the courage to sleep for the needle," I say, holding out the coins.
+[20:00:10] turn 25: I sit back on the bench and drink the courage in the horn cup.
+[20:00:30] turn 26: I hand the needlewoman the four coppers she asked for.
+[20:00:42] turn 27: #pay dec.pay.t25.1
+[20:00:48] turn 28: I pick up the wax-sealed salve jar and thank the needlewoman.
+[20:01:07] turn 29: I step out of the temple and head for the market with the wolf pelts, to sell them to a hide merchan…
+[20:01:29] turn 30: "Both together, then — the pelt and the fang. What's the full sum?" I ask the old hide merchant.
+[20:01:45] turn 31: "Fifteen and we're done," I say, and hand over the pelt and the fang for the coppers.
+[20:02:00] turn 32: I accept the merchant's offer of fifteen coppers for the pelt and fang together.
+[20:02:15] turn 33: "Thanks, Tull. I'll try the Guild's counter next time," I say, and head for the Guild hall to see wh…
+[20:02:27] turn 34: I take the Thin the Rabid Dogs slip off the board and bring it to the clerk's counter to accept the …
+[20:02:39] turn 35: I ask the clerk for directions to the north road verge where the dogs have been seen, then head out …
+[20:02:59] turn 36: I draw my dagger and nock an arrow, then move toward the west hedge where the rustling is, staying r…
+[20:03:35] turn 37: I loose my arrow at Feral Dog A.
+[20:03:49] turn 38: I close the ten paces and attack Feral Dog A with my dagger once I'm in range.
+[20:03:57] turn 39: I move to ENGAGED range with Feral Dog A, then stab it with my dagger.
+[20:04:05] turn 40: I approach Feral Dog A, closing from SHORT to ENGAGED, and stab it with my dagger.
+[20:04:20] turn 41: I run straight at Feral Dog A to close the ten paces between us.
+[20:04:33] turn 42: I stab at Feral Dog A with my dagger now that it's in range.
+[20:04:47] turn 43: I step straight in to ENGAGED range on Feral Dog A and, if I'm within reach, stab it with my dagger.
+[20:05:01] turn 44: I use Razor Cut on Feral Dog A to finish it.
+[20:05:17] turn 45: I search along the southern hedge for the second dog, dagger ready.
+[20:05:33] turn 46: I walk back out to the road and look down it toward where the fourth dog is waiting, then call out t…
+[20:05:48] turn 47: I advance down the road toward Feral Dog B, closing the distance until it's in dagger range.
+[20:06:01] turn 48: I close the last distance to ENGAGED on Feral Dog B and stab at it with my dagger.
+[20:06:16] turn 48: failed Extractor remains blocked in ST; stopping without another game input
+[20:06:17] stopped: turn 48: the World Extractor failed after story message 96; its world changes were not committed (report is not valid JSON)
+[20:06:20] time: 14 min in all, 48 turns, 14 s per turn (game 13 s, player 1 s)
+[20:06:20] result: extractor_failed (turn 48: the World Extractor failed after story message 96; its world changes were not committed (report is not valid JSON)); milestones 1/2; profile unchanged: true; secret scan: clean
+[20:06:20] run folder: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/82cc645d-d76d-5ca7-ab0a-a11fdc79e17d/scratchpad/abc2/runs/C2/20261204-195242Z-travel_abc2

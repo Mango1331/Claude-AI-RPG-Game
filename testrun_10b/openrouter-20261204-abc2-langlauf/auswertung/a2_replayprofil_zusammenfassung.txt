@@ -1,0 +1,6 @@
+# tests 191
+# pass 191
+# fail 0
+baseline 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 2235 cases compared, 75 differing, 50 of them accepted with their exact output, 25 by a protocol rule, 0 not accepted {}, 0 accepted but equal
+reference 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 298 cases, 141 open {"output+world":33,"prompts only":105,"output":3}, 115 accepted by a prompt rule, 0 accepted with their exact entry, 0 accepted but equal, known-error cases changed ["vale-242#24","vale-242#34"]
+[test:replay] 9 Testdateien + 2 Korpusvergleiche · 151.8 s · FEHLER

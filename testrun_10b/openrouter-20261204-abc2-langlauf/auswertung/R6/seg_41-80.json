@@ -1,0 +1,550 @@
+{
+ "run": "R6",
+ "segment": "41-80",
+ "turns_in_segment": 40,
+ "movement_attempts": [
+  {
+   "turn": 43,
+   "player_intent": "slip away from the sluice wall, quiet and low, back to town (leave the two live eels)",
+   "planner": "go loc.alderwatch, manner stealth",
+   "narrated": "walks north through the reeds and along the road, 'under the arch with the watchman's brazier', into the night streets; eels stay behind in the channel",
+   "x_report": "arrive loc.alderwatch (narrated:true)",
+   "booked": "scene.moved loc.alderwatch; but scene.entered mon.eellampseeker_2 and _3 (SHORT) at Alderwatch and an arrival-stealth check vs the eels at loc.alderwatch (failed)",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "44: next block 'HERE NOW — Eel B [mon.eellampseeker_2] SHORT, aware · Eel C [mon.eellampseeker_3] SHORT, suspicious' while he stands in the town streets; player: \"HUD 'Present' still lists Eel B and Eel C while I'm in town.\" 45: moving into the inn leaves both eels booked at loc.alderwatch (entity.updated left.at loc.alderwatch). Narrator ignored them, so the story stayed playable.",
+   "evidence": "engine: entity.updated mon.eellampseeker_2/_3 left.at loc.alderwatch.sluice_wall_by_the_reed_beds, then scene.entered both at loc.alderwatch; check 'Stealth (AGI 6) vs Detection of brown eels rolling along the sluice's ed (PER 5)' at loc.alderwatch success:false; correction 'ARRIVAL STEALTH — Alderwatch: FAILURE; use the engine observer awareness.' Prose: 'He left the carcass to its eaters ... The water sounds sank.'"
+  },
+  {
+   "turn": 44,
+   "player_intent": "knock at the Coopered Door and ask Maren for the room key (back to the inn for the night)",
+   "planner": "[] (no go) -> 'NOTHING TO BOOK ... He ends this reply at WHERE'",
+   "narrated": "at the inn's door: Maren opens it to arm's width, hands him the key, does not let him past the threshold",
+   "x_report": "arrive loc.alderwatch.the_sign_of_the_coopered_door (evidence = player text 'I knock softly at the Coopered Door', narrated:false); enter npc.maren; object.new room key",
+   "booked": "nothing; rejected arrive:no_go plus enter/object.new/object.move/learn/memory:scene_context; turn end loc.alderwatch",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "affects_turns": 2,
+   "follow_up": "Correction and next WHERE: 'Alderwatch. He did not get to The Sign of the Coopered Door (he did not choose to go there) ... nothing the last reply told of him at The Sign of the Coopered Door happened.' Player: 'Engine said NOT ARRIVED at the Coopered Door despite narrated knock'. 45: player repeats with an explicit 'I head to the Sign'; narrator bridges: Maren 'Twice tonight I've been dragged to that door ... though first time I suppose I dreamed it'; key booked then (obj.t90.room_key to pc).",
+   "evidence": "P: knocking at the inn door implies going there, planner produced no go (primary). N (follows from P): engine block said 'no journey to another place was booked. He ends this reply at WHERE', narrator still put him at the inn's door with Maren and the key. Turn end missed: {to: loc.alderwatch.the_sign_of_the_coopered_door, cls: not_chosen, told: true}."
+  },
+  {
+   "turn": 45,
+   "player_intent": "head to the Sign of the Coopered Door, ask Maren for key and bed",
+   "planner": "go loc.alderwatch.the_sign_of_the_coopered_door",
+   "narrated": "two streets, knock, Maren lets him in, key; 'the stair up to the back room narrow and black, and the night's business, at last, was done'",
+   "x_report": "arrive the Sign; arrive common room (with npc.maren -> rejected world_rule 'npc.maren was not with Alaric'); arrive back room (narrated:true); enter/leave npc.maren",
+   "booked": "moved the Sign -> common_room_of_the_coopered_door -> back_room_of_the_coopered_door (same ids as turns 34/35); room key to pc",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "46: narrator continues in the back room ('then the back room had him'); player's 'I climb the narrow stair to the back room' fits the booking. The back-room booking came from a one-clause hint, but nothing contradicted it.",
+   "evidence": "where_after 'loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door'; player: 'Engine now confirms arrival at the Coopered Door and room key in inventory'."
+  },
+  {
+   "turn": 46,
+   "player_intent": "climb the stair to the back room, rinse the hand, sleep till morning",
+   "planner": "activity sleep until morning (no go: already booked in the back room)",
+   "narrated": "stair, back room, sleep, wakes at morning",
+   "x_report": "no moves",
+   "booked": "stays in back_room_of_the_coopered_door; 542 min, Day 2 08:00",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "47 continues from the back room down to the common room.",
+   "evidence": "next WHERE 'back room of the Coopered Door (Alderwatch)'."
+  },
+  {
+   "turn": 47,
+   "player_intent": "go downstairs to the common room, order breakfast, ask where to sell hides",
+   "planner": "go common_room_of_the_coopered_door + buy breakfast (engine: 'NOT DONE — ... the earlier journey has not arrived yet')",
+   "narrated": "down the stair into the busy common room; Maren offers porridge",
+   "x_report": "arrive common room (narrated:true); enter npc.maren",
+   "booked": "moved loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door (same id); Maren present",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "48: breakfast bought on a second try (counted under loops); 48 X creates loc.alderwatch.furrier_off_the_market_square from Maren's directions.",
+   "evidence": "player: \"Engine refused 'order breakfast' as arrival-pending buy despite being in the common room; retrying as a purchase.\""
+  },
+  {
+   "turn": 49,
+   "player_intent": "eat, then go find the furrier off the market square with the red awning",
+   "planner": "go {new: 'the furrier off the market square with the red awning'} although the catalog listed loc.alderwatch.furrier_off_the_market_square (created turn 48)",
+   "narrated": "market square, side street by the farrier's, red awning, inside the dim front room; the furrier greets him",
+   "x_report": "arrive loc.alderwatch.furrier_off_the_market_square (existing id, narrated:false); person.new npc.furrier",
+   "booked": "moved loc.alderwatch.furrier_off_the_market_square (same id as created 48); npc.furrier entered",
+   "outcome_class": 1,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "50-56 stay at the furrier's; no duplicate place resulted because X/engine resolved the existing id.",
+   "evidence": "planner catalog at turn 49 contained 'loc.alderwatch.furrier_off_the_market_square (furrier off the market square — known only by report (told, Maren ...))', plan used {\"new\": ...}; auth to:null mode travel. No consequence."
+  },
+  {
+   "turn": 57,
+   "player_intent": "take the scales, leave the furrier, head south past the last houses to Harph's tannery yard",
+   "planner": "take (refused: already held) + journey.continue toward Harph's tannery yard; engine PULSE rolled DANGER with halt:'road' ('a real stop short of Harph's tannery yard')",
+   "narrated": "south out of the market lanes to where the walls end; at the road bend through the alders four toll-takers (big man with cudgel, two knife men, girl with fish-gaff): 'Toll road ... Copper a head for going south past the alders.'",
+   "x_report": "arrive {new: 'Road bend through the alders at the reed flats', wilderness < realm.valedorn_crown} (narrated:true) + 4 person.new bandits + toll thread",
+   "booked": "nothing: arrive rejected road_halt ('no arrival beyond it in this reply'), all 4 persons/aware/position/thread rejected scene_context, time rejected travel_time; turn end at loc.alderwatch.furrier_off_the_market_square",
+   "outcome_class": 3,
+   "error_classes": [
+    6,
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "affects_turns": 2,
+   "follow_up": "Next WHERE: 'furrier off the market square ... He did not get to Road bend through the alders ... nothing the last reply told of him at Road bend ... happened.' Player: 'System still had me at the shop while narration moved me to the road bend; noted contradiction.' 58: his copper for 'the big man' is planned to npc.furrier -> NOT PAID; narrator restarts from the furrier's door and 'this time the road simply went on' to the yard without bandits. The toll group survives only as talk (60 Josper: 'there's men sitting there this morning taking a toll') and resurfaces as two men at other spots (68, 79).",
+   "evidence": "The engine's own halt point was reported correctly and refused (6); its own DANGER group was dropped (8, same cause): pulse.outcome 'narrated: none ... persisted persons 0'. Correction contradicts itself: 'He is on the road (furrier off the market square)'. Engine line: 'THE ROAD — PULSE ... ONE group ... bars his way with hostile intent ... It is a real stop short of Harph's tannery yard'."
+  },
+  {
+   "turn": 58,
+   "player_intent": "toss the big man one copper for the toll and walk on south past the alders to the reed flats",
+   "planner": "pay npc.furrier 1 cp ('the big man') -> NOT PAID; journey.continue toward Harph's tannery yard",
+   "narrated": "'The copper stayed in the traveler's palm; the furrier's door was already swinging shut behind him'; walks south again, no bandits, reaches the yard; dog 'Rust' and an aproned man at the gate",
+   "x_report": "arrive loc.alderwatch.harphs_tannery_yard (narrated:false); man and dog not reported",
+   "booked": "moved loc.alderwatch.harphs_tannery_yard (first visit of the place created turn 36; same id)",
+   "outcome_class": 1,
+   "error_classes": [
+    "P"
+   ],
+   "primary": false,
+   "depends_on": 57,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "59: Josper and the dog booked one turn late (entered npc.josper, mon.npcjosperdog); 'CANNOT SELL — Harph is not here' then Josper explains Harph is at the weir. Player: 'narration still had the toll man blocking the alder bend — System confirms arrival, continuing from the yard.'",
+   "evidence": "P (dependent on 57): with the bandits unbooked, 'the big man' was mapped to npc.furrier; engine '1. NOT PAID — his words hand this coin to someone else ...'. The move itself is consistent: story, booked place and next WHERE 'Harph's tannery yard (Alderwatch)' agree."
+  },
+  {
+   "turn": 61,
+   "player_intent": "take the long way: back through the streets to the river gate, then the towpath west to the weir",
+   "planner": "go loc.alderwatch.river_gate; go loc.alderwatch.verge.riverside_weir (needs 1)",
+   "narrated": "clay lanes, streets, 'The river gate stood open between its stumps', towpath a mile west, the weir; a broad woman with a ledger on the spine",
+   "x_report": "arrive river_gate (narrated:true), arrive loc.alderwatch.verge.riverside_weir (narrated:true), person.new npc.weir_ledger_woman",
+   "booked": "moved loc.alderwatch.river_gate -> loc.alderwatch.verge.riverside_weir; Josper and dog left at the yard; ledger keeper entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "62-66 continue at the weir with the ledger keeper; place ids consistent. Riverside Weir revisit uses the same id as turn 24.",
+   "evidence": "player: 'HUD confirms arrival at Riverside Weir'. The weir id loc.alderwatch.verge.riverside_weir was in the planner catalog only at turns 60-61."
+  },
+  {
+   "turn": 68,
+   "player_intent": "walk the middle of the weir spine, checking the crossing stones",
+   "planner": "go {new: 'across the weir along the spine'}, relation continue, mode travel",
+   "narrated": "crosses the spine to the far bank, follows the bank path; 'brought the tannery yards in sight across the water' and then two men 'on the fence-rail of the tannery fence, by a waymark stone' demand 'Copper a head'",
+   "x_report": "arrive {new: 'far bank of the weir', wilderness < realm.valedorn_crown} (narrated:true, evidence 'then came the far bank'); person.new npc.toll_taker_standing, npc.toll_taker_seated",
+   "booked": "created+moved loc.far_bank_of_the_weir; both toll-takers entered; ledger keeper left at the weir",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "69-71 continue at the toll post by the waymark stone (consistent with the booked place). 71-72 he walks on 'past the tannery fence' to Harph's yard without crossing back. The same toll post gets a second id at 79 (see 79).",
+   "evidence": "The narrator ran beyond the requested spine walk and its geography is unclear (on the far bank, yet at the tannery fence that was 'across the water'). X filed what the prose said first ('then came the far bank'). Places 37 -> 38."
+  },
+  {
+   "turn": 72,
+   "player_intent": "walk on past the tannery toward Harph's yard and ask at the gate about selling skins",
+   "planner": "go loc.alderwatch.harphs_tannery_yard (mode travel)",
+   "narrated": "'The bend gave the path to the tannery yard'; closed gate, a yellow bitch, an aproned man (Josper): 'Harph's not here'",
+   "x_report": "arrive loc.alderwatch.harphs_tannery_yard (narrated:false); creature.new tannery bitch; enter npc.josper",
+   "booked": "moved loc.alderwatch.harphs_tannery_yard (same id as 58); npc.toll_taker_standing left at loc.far_bank_of_the_weir; mon.creaturetannery_bitch created, npc.josper entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "73-78 stay at the yard (wait, Harph arrives, sale). Josper and dog continuity are listed under people.",
+   "evidence": "next WHERE 'Harph's tannery yard (Alderwatch)'; HERE NOW 'Yellow Bitch (tannery Yard Dog) A [mon.creaturetannery_bitch] ... Josper [npc.josper]'."
+  },
+  {
+   "turn": 79,
+   "player_intent": "leave the yard by the path toward the bend past the tannery fence (to pay the toll)",
+   "planner": "go {new: 'the bend past the tannery fence'}",
+   "narrated": "path along the tannery fence to where it narrows at the fence corner; two toll men (a big man sitting on a lime-basket, a younger one standing with a reed); a lime-carter behind",
+   "x_report": "arrive {new: 'Bend Past the Tannery Fence', site < loc.alderwatch} with npc.carter.lime (narrated:false); person.new npc.toll_taker_sitting; person.new npc.toll_taker_standing; person.new carter",
+   "booked": "created+moved loc.alderwatch.bend_past_the_tannery_fence (arrive.with rejected 'unknown person npc.carter.lime', the arrival was still booked); entered npc.toll_taker_sitting, npc.carterlime; person.new npc.toll_taker_standing rejected npc_continuity ('known absent person')",
+   "outcome_class": 1,
+   "error_classes": [
+    7,
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "80: narrator drops the man the engine lacks ('The standing one wasn't there anymore') and ties the post to the morning's: 'Two of my sort had that post this morning. You'll have noticed the company's thinned.' npc.toll_taker_standing stays booked at loc.far_bank_of_the_weir. The play stays continuable.",
+   "evidence": "7: the toll post at the tannery fence narrated at 68-71 (filed loc.far_bank_of_the_weir, wilderness < realm) is created again as loc.alderwatch.bend_past_the_tannery_fence (site < Alderwatch). Bren 78: 'past the bend, by the tannery fence ... Two of them set up there since morning'. X itself reused ref npc.toll_taker_standing. 8 (dependent): a narrated toll man is not present in the engine. Correction: 'npc.toll_taker_standing is a known absent person, not a new introduction.' Places 38 -> 39."
+  },
+  {
+   "turn": 80,
+   "player_intent": "pay the seated bandit one copper and walk past the bend toward the weir",
+   "planner": "pay npc.toll_taker_sitting 1 cp -> payment card dec.pay.t70.1 ('NOT PAID ... Only the player's own message \"#pay dec.pay.t70.1\" ... pays'); go {new: 'the weir'} (the planner catalog had no id for the known Riverside Weir)",
+   "narrated": "stays at the bend: Alaric holds out the copper, the bandit waits with his hand over it; no walking on",
+   "x_report": "expected {2: arrived:false}; no moves",
+   "booked": "nothing; turn end loc.alderwatch.bend_past_the_tannery_fence; missed 'the weir' (unconfirmed, told:false)",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 2,
+   "affects_turns": 0,
+   "follow_up": "81: '#pay dec.pay.t70.1' (system). Next WHERE 'Bend Past the Tannery Fence ... He did not get to the weir'. 82 (outside segment): the walk is repeated and X/engine create loc.the_reed_cut_past_the_tannery_fence and loc.the_weir (site < realm.valedorn_crown), a second id for the known Riverside Weir (loc.alderwatch.verge.riverside_weir, visited 24 and 61-68), with a new npc.weir_surveyor kneeling on the spine (eel-men 75/77: 'old Ostley on his knees measuring'). 83 continues at loc.the_weir. The seed is in this turn: the go target {new:'the weir'}. Its cause is the engine catalog, not a planner misreading.",
+   "evidence": "Planner PLACES catalog at turn 80 lists loc.alderwatch.verge but not loc.alderwatch.verge.riverside_weir (it is in the catalog only at turns 60-61). The narrator correctly held him at the unpaid toll, so the stop is consistent."
+  }
+ ],
+ "unrequested_moves": [
+  {
+   "turn": 71,
+   "player_intent": "(none: only pays the toll) 'I hand over the copper properly.'",
+   "planner": "offer.accept toll 1 cp (no go)",
+   "narrated": "'The path was his again. The tannery fence slid by on his left ... Ahead the path bent with the river, toward the bend ... Harph's yard somewhere past the tannery walls'",
+   "x_report": "leave npc.toll_taker_seated; no arrival",
+   "booked": "stays at loc.far_bank_of_the_weir",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "72: the player's 'I walk on past the tannery toward Harph's yard' picks up the narrated walk; the booking catches up (moved loc.alderwatch.harphs_tannery_yard). No contradiction remained.",
+   "evidence": "next block 'WHERE — far bank of the weir ... TRAVEL THIS TURN — GOES — to Harph's tannery yard'."
+  }
+ ],
+ "other_errors": [
+  {
+   "turn": 50,
+   "player_intent": "sell two wolf pelts to the furrier (Alaric holds none)",
+   "planner": "sell {new:'wolf pelts'} x2 -> engine 'NOTHING TO BOOK'",
+   "narrated": "the furrier examines 'Two of them, and matched' wolf pelts on the counter and offers 'nine copper for the pair'",
+   "x_report": "bid rejected (offer)",
+   "booked": "nothing",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 6,
+   "follow_up": "51 CLARIFY ('Which pair of pelts ...? Options: the adder skin and one eel scale · two of the eel scales'), 52 scales refused, 53 'NOT EXECUTED — planner failed', 54 'CANNOT SELL — he does not hold that' and the narrator turns the pelts into eel scales ('That's not wolf.'), 55 #bag shows no pelts, 56 the furrier has no scale rate. Player 55: 'no wolf pelt in bag at all — my \"wolf loot\" never existed'.",
+   "evidence": "The test player brought the error in himself (47: 'sell eel hides and wolf pelts'). The narrator made the pelts physically present, which the bag (55) and the engine (54) contradict. No movement effect."
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 43,
+    "place": "Alderwatch",
+    "same_id": true,
+    "note": "loc.alderwatch"
+   },
+   {
+    "turn": 45,
+    "place": "The Sign of the Coopered Door / common room / back room",
+    "same_id": true,
+    "note": "loc.alderwatch.the_sign_of_the_coopered_door, ...common_room_of_the_coopered_door, ...back_room_of_the_coopered_door (created 27/34/35)"
+   },
+   {
+    "turn": 47,
+    "place": "common room of the Coopered Door",
+    "same_id": true,
+    "note": "same id"
+   },
+   {
+    "turn": 49,
+    "place": "furrier off the market square",
+    "same_id": true,
+    "note": "first visit of a place created 48 from Maren's report; planner said {new}, X resolved the existing id"
+   },
+   {
+    "turn": 58,
+    "place": "Harph's tannery yard",
+    "same_id": true,
+    "note": "first visit of loc.alderwatch.harphs_tannery_yard (created 36 from report)"
+   },
+   {
+    "turn": 61,
+    "place": "river gate",
+    "same_id": true,
+    "note": "loc.alderwatch.river_gate created 60 from Josper's directions, visited 61"
+   },
+   {
+    "turn": 61,
+    "place": "Riverside Weir",
+    "same_id": true,
+    "note": "loc.alderwatch.verge.riverside_weir, same id as turn 24"
+   },
+   {
+    "turn": 72,
+    "place": "Harph's tannery yard",
+    "same_id": true,
+    "note": "same id as 58"
+   },
+   {
+    "turn": 79,
+    "place": "toll post at the tannery-fence bend",
+    "same_id": false,
+    "note": "narrated at 68-71 and booked as loc.far_bank_of_the_weir; at 79 new id loc.alderwatch.bend_past_the_tannery_fence ('Two of my sort had that post this morning')"
+   },
+   {
+    "turn": 82,
+    "place": "the weir (Riverside Weir)",
+    "same_id": false,
+    "note": "follow-up outside the segment: new loc.the_weir (site < realm) instead of loc.alderwatch.verge.riverside_weir; seeded by the go target {new:'the weir'} at 80"
+   }
+  ],
+  "duplicates": [
+   {
+    "turn": 79,
+    "place": "toll post at the tannery-fence bend",
+    "ids": [
+     "loc.far_bank_of_the_weir",
+     "loc.alderwatch.bend_past_the_tannery_fence"
+    ],
+    "primary": true,
+    "severity": "minor",
+    "note": "Same post in the story (68: two men 'on the fence-rail of the tannery fence, by a waymark stone'; 78 Bren: 'past the bend, by the tannery fence ... Two of them set up there since morning'; 80: 'Two of my sort had that post this morning'). Filed under different kinds and parents (wilderness < realm vs site < Alderwatch). npc.toll_taker_standing remains booked at the first id."
+   },
+   {
+    "turn": 82,
+    "place": "the weir",
+    "ids": [
+     "loc.alderwatch.verge.riverside_weir",
+     "loc.the_weir"
+    ],
+    "primary": true,
+    "severity": "medium",
+    "note": "Outside the segment (follow-up). Seeded at 80, where the planner catalog lacked the known weir and planned go {new:'the weir'}. At 82 X reported {new:'the weir', site, parent realm.valedorn_crown}. Places 39 -> 41 (also loc.the_reed_cut_past_the_tannery_fence)."
+   }
+  ],
+  "wrong_parent": [],
+  "merges": [],
+  "place_book": "34 at turn 41 -> 39 after turn 80. Created in segment: loc.alderwatch.furrier_off_the_market_square (48, site < Alderwatch), loc.alderwatch.river_gate (60, site < Alderwatch), loc.alderwatch.smokehouse (66, site < Alderwatch, from talk), loc.far_bank_of_the_weir (68, wilderness < realm.valedorn_crown), loc.alderwatch.bend_past_the_tannery_fence (79, site < Alderwatch). The road bend through the alders (57) was refused, so no place was created."
+ },
+ "people": [
+  {
+   "turn": 43,
+   "person": "Eel B / Eel C (mon.eellampseeker_2, _3)",
+   "issue": "Told left behind in the sluice channel, but booked into Alderwatch with him (scene.entered SHORT, arrival-stealth check against them). HERE NOW at 44 shows them in the town streets; at 45 they remain booked at loc.alderwatch.",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 44,
+   "person": "Maren (npc.maren)",
+   "issue": "Narrated answering the inn door and giving the key, but rejected (enter/object.new scene_context) because the arrival was refused. Repeated at 45 with a narrator bridge ('first time I suppose I dreamed it').",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 57,
+   "person": "four toll-takers at the alder bend (engine PULSE DANGER group)",
+   "issue": "All four person.new rejected scene_context together with the refused halt-point arrival; never booked. At 58 his toll copper goes to npc.furrier (NOT PAID) and the narrator erases them; later the toll men reappear as two at other spots (68, 79).",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 58,
+   "person": "Josper and yard dog 'Rust'",
+   "issue": "Narrated at the yard gate at 58 but not reported by X; booked one turn later (59 entered npc.josper, mon.npcjosperdog).",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 62,
+   "person": "Harph / ledger keeper (npc.weir_ledger_woman)",
+   "issue": "Josper (59-60) says his daughter Harph is at the weir, 'the one with the scales and the ledger'; the ledger woman says at 62 'In my own yard he tells people I'm not here'. The engine keeps her as the unnamed 'ledger keeper' (X even records thread 'The Ledger Keeper resents Josper: in her own yard he tells people she is not here') and never links her to Harph.",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 73,
+   "person": "Harph (npc.harph)",
+   "issue": "Harph arrives at the yard as a second, new person ('broad woman in a leather apron'). 72 Josper speaks of 'the ledger keeper' as someone else and 75 Harph says 'so he told the ledger keeper too': one person is now two. Player and HUD show stale Harph scale requests (77, 79).",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 72,
+   "person": "Josper (npc.josper) and the yard dog",
+   "issue": "Josper greets Alaric like a stranger ('Not for strangers ... You'll be the one the ledger keeper passed on this morning') although they talked at 59-61. The yard dog Rust (mon.npcjosperdog, 'big rough-coated bitch, grey about the muzzle', left booked at the yard) is not restored, and a different 'yellow bitch with her ribs showing' is created (mon.creaturetannery_bitch).",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 79,
+   "person": "toll-takers (npc.toll_taker_standing / _seated / _sitting)",
+   "issue": "The standing toll-taker narrated at the bend is not present in the engine (person.new rejected npc_continuity; he stays at loc.far_bank_of_the_weir). A new npc.toll_taker_sitting is created, although the seated one of 68 walked off at 71. At 80 the narrator removes the standing man.",
+   "primary": false,
+   "severity": "minor"
+  }
+ ],
+ "loops": {
+  "turns": [
+   48,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   67,
+   71,
+   74,
+   76,
+   81
+  ],
+  "kinds": {
+   "clarify": 1,
+   "payment": 2,
+   "trade": 5,
+   "other": 4
+  },
+  "note": "clarify: 51 (pelts misread). payment: 71 (70's thrown copper named no complete amount, so it was paid again), 81 (#pay card required after 80's 'NOT PAID'). trade: 48 (breakfast re-bought after 47's 'NOT DONE ... journey has not arrived'), 52/54/56 (furrier loop over non-existent wolf pelts and scales he does not buy), 76 (Harph's piece prices had no binding total, so the sale was accepted again at 77). other: 53 ('NOT EXECUTED — planner failed'), 55/67/74 (#bag checks). The furrier loop 51-56 (6 turns) traces back to the player's false belief in wolf pelts, which the narrator confirmed at 50. Movement-related extra turns (44->45, 57->58, 80->81/82) are counted in movement_attempts."
+ },
+ "summary": {
+  "movement_attempts": 13,
+  "outcome_classes": {
+   "1": 10,
+   "2": 1,
+   "3": 2,
+   "4": 0
+  },
+  "unrequested_moves": {
+   "count": 1,
+   "outcome_classes": {
+    "2": 1
+   }
+  },
+  "primary_errors_by_class": {
+   "5": 0,
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "P": 2,
+   "N": 1
+  },
+  "primary_error_turns": {
+   "6": [
+    57
+   ],
+   "7": [
+    79
+   ],
+   "8": [
+    43
+   ],
+   "P": [
+    44,
+    49
+   ],
+   "N": [
+    50
+   ]
+  },
+  "dependent_errors": [
+   {
+    "turn": 44,
+    "class": "N",
+    "depends_on": 44,
+    "note": "narrated the inn door after P gave no go"
+   },
+   {
+    "turn": 57,
+    "class": 8,
+    "depends_on": 57,
+    "note": "engine's own DANGER group dropped along with the refused halt-point arrival"
+   },
+   {
+    "turn": 58,
+    "class": "P",
+    "depends_on": 57,
+    "note": "toll paid to npc.furrier"
+   },
+   {
+    "turn": 79,
+    "class": 8,
+    "depends_on": 79,
+    "note": "standing toll man not booked at the duplicate post"
+   }
+  ],
+  "severity_counts": {
+   "severe": 0,
+   "medium": 3,
+   "minor": 6
+  },
+  "severity_note": "Counted over movement_attempts, unrequested_moves and other_errors. medium = 43, 44, 57; minor = 49, 58, 79, 80, 71 (unrequested), 50 (other). People: 2 medium (43, 57, the same causes as above), 6 minor.",
+  "extra_turns": {
+   "movement": 4,
+   "movement_turns": {
+    "44": 1,
+    "57": 1,
+    "80": 2
+   },
+   "loops": 12
+  },
+  "verdict": "Over turns 41-80 Alaric's whereabouts in the story and in the engine agree at every turn end. The two refused moves were both told to narrator and player and repaired the next turn: 44 (no go for the inn knock) and 57 (the engine refused its own road-halt point and dropped its own toll bandits, so the story was rolled back to the furrier's). The damage is in identity and occupancy, not whereabouts: two aquatic eels are booked in the streets of Alderwatch (43); the toll post at the tannery fence exists under two ids (loc.far_bank_of_the_weir and loc.alderwatch.bend_past_the_tannery_fence, 79); Harph is split into an unnamed 'ledger keeper' and a later npc.harph; the yard dog was re-created. At the end of the segment he stands at loc.alderwatch.bend_past_the_tannery_fence with the seated bandit and a carter, the toll on a pending payment card and a go toward a new-named 'the weir'. The game is sensibly continuable, but identity debt is growing: the follow-up shows that go becoming a duplicate weir (loc.the_weir) and a new surveyor at 82. 12 of 40 turns went to clarify, payment or trade loops and #bag checks, and two more repeated a refused move (45, 58).",
+  "most_instructive_turns": [
+   {
+    "turn": 57,
+    "reason": "The engine ordered a PULSE danger halt 'on the road', the narrator delivered exactly that, and X reported the halt point and the four bandits. The engine then refused the halt-point arrival (road_halt), dropped all four bandits (scene_context) and booked him back inside the furrier's shop ('He is on the road (furrier off the market square)'). Its own event was lost, and the player's toll payment at 58 went to the furrier."
+   },
+   {
+    "turn": 80,
+    "reason": "This shows the identity risk at its source. The planner catalog no longer listed the known Riverside Weir (only at 60-61), so the go became {new:'the weir'}; at 82 this becomes a duplicate weir under the realm with a duplicate of its keeper figure, right after 79 had already re-created the tannery-fence toll post under a second id."
+   }
+  ]
+ }
+}

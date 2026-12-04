@@ -1,0 +1,95 @@
+From 610361360f59d6ac6cc8cf1972f30d4908814f60 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 21:18:01 +0000
+Subject: [PATCH 5/5] =?UTF-8?q?Experiment=20abc2=20C-modified=20v2:=20R1?=
+ =?UTF-8?q?=20=E2=80=93=20ein=20nach=20einem=20bekannten=20Ort=20benannter?=
+ =?UTF-8?q?=20Ort=20ist=20kein=20Rivale=20seiner=20W=C3=B6rter=20(nur=20of?=
+ =?UTF-8?q?fline=20gepr=C3=BCft)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Korrektur nach den Langläufen (nicht live getestet; die C-modified-Läufe
+beider Seeds liefen auf bd870c47). Befund C-offen2, Seed 285, Zug 127:
+X meldet die bekannte ID loc.meerley.the_drying_green mit dem Beleg "he
+did stop, at the lip of the green" – erzählt und richtig. C-modified v1
+lehnte ab: "the mooring ring-stone above the drying green" trägt beide
+Wörter von "drying green", so blieb dem Trockenplatz kein eigenes Wort.
+
+R1 jetzt: Ein bekannter Ort, dessen eigener Name den ganzen eigenen
+Namen des gemeldeten Orts enthält ("X above the drying green"), ist für
+dessen Wörter kein Rivale; und ein Beleg, der den ganzen eigenen Namen
+nennt, belegt den Ort immer. Sonst unverändert (kein Wortverzeichnis,
+kein Modellaufruf).
+
+Prüfung: tests/replay/c_mod_identity.test.js 7/7 (neu: Bank vor dem
+Physikerladen – v1 rot, v2 grün), c_open_arrival 6/6; Gegenprobe der 52
+Pilotzüge unverändert (vier nützliche Übernahmen bleiben, Wegstein→
+Gasthaus abgelehnt); auf dem Lauf C2-s285b bucht v2 Zug 127 wie C-offen.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01PT9rq1p7uxBCaQXpznFySW
+---
+ avereth-engine/src/v4/world.js                     |  9 ++++++---
+ avereth-engine/tests/replay/c_mod_identity.test.js | 12 ++++++++++++
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/avereth-engine/src/v4/world.js b/avereth-engine/src/v4/world.js
+index e96f3e97..fc2ff775 100644
+--- a/avereth-engine/src/v4/world.js
++++ b/avereth-engine/src/v4/world.js
+@@ -500,7 +500,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     // own words are those of its record (its name, the name it is known by, where it was told to be) without the names of the
+     // places it lies in ("Alderwatch" in "Alderwatch smithy" tells no smithy from the square). No word list, no model call:
+     // R1 a known place the report gives by its id stands only with evidence that speaks of it (relatesTo, its own words that no
+-    //    other known place of its area has in its name); else
++    //    other known place of its area has in its name, a place named after it aside; or its whole own name); else
+     //    the one known place of the area whose own name the evidence names in full (covers) is where he is; else the .285
+     //    refusal stands (a stone on a plinth is not the inn of that name);
+     // R2 a new place whose own name and a known place's of the same area lie one within the other, where his step names that
+@@ -520,14 +520,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         && !['realm', 'region', 'settlement'].includes(s.places[k].kind) && !dungeonOf(s, k) && !trueDungeonOf(s, k));
+     const hasWords = (t) => !!t && relatesTo(t, t);
+     /** a known place's own words that no other known place of its area has in its own name ("shop" tells no shop apart) */
++    // a place named after this one ("the ring-stone above the drying green") is no rival for its words (review of the live
++    // runs, C2-s285b T127: the drying green had no word of its own left)
+     const placeMarks = (id) => {
+-        const others = knownIn(new Set([areaKey(id)]), id).map(placeOwnName).join(' . ');
++        const mine = placeOwnName(id);
++        const others = knownIn(new Set([areaKey(id)]), id).map(placeOwnName).filter((n) => !(hasWords(mine) && covers(mine, n))).join(' . ');
+         return placeOwnRecord(id).split(/\s+/).filter((t) => hasWords(t) && !relatesTo(t, others)).join(' ');
+     };
+     /** R1: the known place `id` with this arrival's evidence – {ok} it speaks of it; {to} the one place it names; {} neither */
+     const evidencedPlace = (d, id, near = []) => {
+         const ev = String(d?.evidence || '');
+-        if (ev && relatesTo(ev, placeMarks(id))) return { ok: true };
++        if (ev && (relatesTo(ev, placeMarks(id)) || (hasWords(placeOwnName(id)) && covers(placeOwnName(id), ev)))) return { ok: true };
+         const areas = new Set([id, s.scene.at, ...near].map(areaKey).filter(Boolean));
+         const named = ev ? knownIn(areas, id).filter((k) => hasWords(placeOwnName(k)) && covers(placeOwnName(k), ev)) : [];
+         return named.length === 1 ? { to: named[0] } : {};
+diff --git a/avereth-engine/tests/replay/c_mod_identity.test.js b/avereth-engine/tests/replay/c_mod_identity.test.js
+index eddc0ed3..b03e16e5 100644
+--- a/avereth-engine/tests/replay/c_mod_identity.test.js
++++ b/avereth-engine/tests/replay/c_mod_identity.test.js
+@@ -124,6 +124,18 @@ test('C-modified R1: a known place the report gives by a wrong id – the .285 r
+     for (const x of Object.values(c)) assert.equal(x.o.state.scene.at, PHYSIKER);
+ });
+ 
++test('C-modified R1 (correction after the live runs, C2-s285b T127): a place named after a known place is no rival for its words – the known place by its id stands with evidence that names it', async () => {
++    // "the bench outside the physiker's shop on Tanner's Row" holds every word of the physiker's own name; it took them all
++    const BENCH = { id: 'loc.glassmere.the_bench_outside_the_physikers_shop_on_tanners_row', name: "the bench outside the physiker's shop on Tanner's Row", kind: 'site', parent: GLASSMERE, realm: 'realm.caelreth', tags: [], by: 'reply' };
++    const chat = () => { const c = structuredClone(IN_BATH()); c.at(-1).extra.avereth.events.push({ t: 'place.created', d: { place: BENCH } }); return c; };
++    const back = arrive(PHYSIKER, "crossed the lane into the physiker's shop");
++    const a = await three(() => turn(chat(), '*i walk over to the bench*', "He crossed the lane into the physiker's shop.", go('the bench', 'i walk over to the bench'), back));
++    assert.notEqual(a.strict.o.state.scene.at, PHYSIKER, '.285 refuses the end');
++    assert.equal(a.open.o.state.scene.at, PHYSIKER);
++    assert.equal(a.checked.o.state.scene.at, PHYSIKER, 'the evidence names the physiker: the bench takes none of its words');
++    assert.deepEqual(mods(a.checked.o), ['kept']);
++});
++
+ test('C-modified R2: a known place reported again under a near name is that place (no second id) – where his step names it; another place of a shared word is not', async () => {
+     const near = arrive({ new: { name: "Tanner's Row physiker", kind: 'site', parent: GLASSMERE } }, "walked up to the physiker on Tanner's Row");
+     const a = await three(() => turn(IN_BATH(), "*i walk up to the physiker on Tanner's Row*", "He walked up to the physiker on Tanner's Row.", go("the physiker on Tanner's Row", "i walk up to the physiker on Tanner's Row", { relation: 'approach' }), near));
+-- 
+2.43.0
+

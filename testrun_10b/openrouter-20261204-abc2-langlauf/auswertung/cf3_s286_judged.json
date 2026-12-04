@@ -1,0 +1,170 @@
+[
+  {
+    "case": "case-1",
+    "story_place": "at the edge of the feral dog den in the blackthorn thicket, through the fence gap off the verge",
+    "evidenced": "yes",
+    "evidence_quote": "The corridor ran a dozen paces down into the hollow of the stand and opened on the den. ... He stopped at the den's edge",
+    "outcomes": {
+      "P1": {"verdict": "right", "why": "Books him at a new den place, which is where the story leaves him; it is filed under the realm, coarse but not misplaced, since the thicket is outside town."},
+      "P2": {"verdict": "wrong", "why": "Keeps him on the roadside verge although the story takes him through the palings and a dozen paces down the thicket corridor to the den's edge."},
+      "P3": {"verdict": "right", "why": "Same as P1: a new den place where the story has him standing, filed coarsely under the realm."}
+    },
+    "consequence": "With P2 the engine thinks he is still on the public verge while the story has him at the den with fresh tracks, so the den is never recorded and the next turn (a den encounter) gets booked on the verge."
+  },
+  {
+    "case": "case-2",
+    "story_place": "at the edge of the den pit in the hollow of the blackthorn thicket",
+    "evidenced": "yes",
+    "evidence_quote": "He went on down into the hollow. The den was there ahead of him in the pit under the biggest thorn ... He stopped at the pit's edge without stepping down into it",
+    "outcomes": {
+      "P1": {"verdict": "right", "why": "Books him at a new den-hollow place filed under the roadside verge outside Alderwatch, the place the thicket opens off, which is where the story leaves him."},
+      "P2": {"verdict": "right", "why": "Identical to P1: the den hollow where he stands at the pit's edge, filed under the adjacent verge."},
+      "P3": {"verdict": "wrong", "why": "Refuses the arrival and leaves him on the verge, though the story walks him into the thicket and down to the den with something stirring inside it."}
+    },
+    "consequence": "With P3 the imminent fight at an occupied den is booked on the public verge and the den never becomes a place, so later returns to it have nothing to attach to."
+  },
+  {
+    "case": "case-3",
+    "story_place": "out on the common, come up near the blackthorn hedge and facing its gap",
+    "evidenced": "yes",
+    "evidence_quote": "The blackthorn grew up out of the mist ahead now ... As they came near it the birds went quiet",
+    "outcomes": {
+      "P1": {"verdict": "wrong", "why": "Keeps him at the Butchers' yard gate in town although the story walks him a few hundred yards across the common to the blackthorn hedge."},
+      "P2": {"verdict": "right", "why": "Books him at a new 'blackthorn hedge on the common' place, which is where the story has him standing, filed under the realm outside town."},
+      "P3": {"verdict": "right", "why": "Same as P2: the hedge on the common where the story leaves him."}
+    },
+    "consequence": "With P1 he stays booked inside Alderwatch at the yard gate while the story is out on the common, so the next turn's narrator context is wrong and anything found at the hedge is filed in town."
+  },
+  {
+    "case": "case-4",
+    "story_place": "at the gap in the blackthorn hedge at the end of the lane, with Ellery and Tom",
+    "evidenced": "yes",
+    "evidence_quote": "The gap itself was a cart's width of pale stubble between the black walls of thorn, and up close it smelled ... Ellery put the stick down at the gap's edge and stood",
+    "outcomes": {
+      "P1": {"verdict": "right", "why": "Books him at a new 'gap in the blackthorn hedge' place, filed under the roadside verge it lies at the end of, which matches where the story stops him."},
+      "P2": {"verdict": "right", "why": "Identical to P1: the hedge gap where the story has him standing up close."},
+      "P3": {"verdict": "wrong", "why": "Leaves him at the Butchers' yard gate in town though the story walks him up the lane to the hedge gap on the common."}
+    },
+    "consequence": "With P3 the engine has him back in the town yard while the party stands at the hedge deciding how to go through, so the next move through the gap starts from the wrong place."
+  },
+  {
+    "case": "case-5",
+    "story_place": "at the notch (gap) in the blackthorn hedge on the common, with Ellery and Tom",
+    "evidenced": "yes",
+    "evidence_quote": "As they came up on it the hedge resolved into its parts ... Up close it smelled of wet bark",
+    "outcomes": {
+      "P1": {"verdict": "wrong", "why": "Keeps him at the Butchers' yard gate though the story takes him out across the common a quarter mile to the notch."},
+      "P2": {"verdict": "right", "why": "Books him at a new notch place, filed under the realm outside town, which is where the story leaves the party."},
+      "P3": {"verdict": "right", "why": "Same as P2: the notch in the hedge where the story stops him."}
+    },
+    "consequence": "With P1 he is booked in the town yard while the story has him at the notch, so the next turn's push through the hedge has no booked starting point and the notch is never recorded."
+  },
+  {
+    "case": "case-6",
+    "story_place": "on the lane across the common outside Alderwatch, past the verge stop, still walking toward the distant hedge",
+    "evidenced": "yes",
+    "evidence_quote": "A quarter mile past the swath of beaten grass he stopped once, at the verge on the near side, and crouched. ... They walked on.",
+    "outcomes": {
+      "P1": {"verdict": "acceptable", "why": "Books him at the existing roadside verge outside Alderwatch, the last stop the story actually brings him to (with Ellery) before walking on toward a hedge still half a mile off."},
+      "P2": {"verdict": "acceptable", "why": "Identical to P1: the stop before the notch the player named, on the road the story leaves him on."},
+      "P3": {"verdict": "wrong", "why": "Keeps him at the Butchers' yard gate although the story says the last roof of Alderwatch is gone behind him."}
+    },
+    "consequence": "With P3 he stays booked in town while the story is out on the verge lane, so the feral-dog prints at the verge (the notice's place) are not tied to his location and the next arrival at the notch jumps from the town yard."
+  },
+  {
+    "case": "case-7",
+    "story_place": "at the far end of the hazel runway, at the gap onto the scrub behind the tannery fences",
+    "evidenced": "partly",
+    "evidence_quote": "went on east, out of the hazel lane's end and through a gap in the last of the undergrowth. ... Through that gap the world opened onto short scrub and the rear flank of the tannery fences",
+    "outcomes": {
+      "P1": {"verdict": "acceptable", "why": "Books him at a new scrub-behind-the-tannery place where the scene ends and he can read the fence-base prints, though stepping out of the gap is only implied and the filing under the roadside verge is loose."},
+      "P2": {"verdict": "acceptable", "why": "Identical to P1: a defensible reading of the gap view as arrival on the scrub, loosely filed under the verge."},
+      "P3": {"verdict": "acceptable", "why": "Keeps him at the hazel bend, the stand he followed the runway through and is still at the edge of, which is conservative but loses how far along it he got."}
+    },
+    "consequence": "The gap is small: P3 leaves him a runway's length back at the road bend so the tannery-fence scrub where the dog trail leads is not recorded, while P1/P2 may be a step ahead of a story that only shows the scrub through the gap."
+  },
+  {
+    "case": "case-8",
+    "story_place": "in the Butchers' yard, in a straw hollow between two wagons, waking at first light",
+    "evidenced": "yes",
+    "evidence_quote": "Alaric found a corner between two wagons where the loads stacked high enough to cut the wind ... The yard settled by degrees",
+    "outcomes": {
+      "P1": {"verdict": "wrong", "why": "Refuses the move and keeps him inside the blockhouse, which the story has him leave to sleep out in the yard among the wagons."},
+      "P2": {"verdict": "wrong", "why": "Same as P1: books him in the building he stepped out of rather than the yard where he sleeps and wakes."},
+      "P3": {"verdict": "right", "why": "Books him at the existing Butchers' yard, where the story has him sleep between the wagons and wake to the horn."}
+    },
+    "consequence": "With P1/P2 he is booked indoors in the blockhouse while the story has him in the open yard; the cost is small since it is the same yard, but the next move to the gate and Ellery starts from the wrong building."
+  },
+  {
+    "case": "case-9",
+    "story_place": "in the grain-yard under its lantern, facing the woman with the pail",
+    "evidenced": "yes",
+    "evidence_quote": "The granary yard itself was dark but for that one lamp over the gutter ... the lantern hissing above the both of them",
+    "outcomes": {
+      "P1": {"verdict": "wrong", "why": "Keeps him at the culvert, which the story says fell behind him as he walked back past the willows and the wall to the lamp."},
+      "P2": {"verdict": "right", "why": "Books him at the existing grain-yard, where he stands under the lantern talking with the woman."},
+      "P3": {"verdict": "wrong", "why": "Same as P1: books him at the den culvert he deliberately backed away from."}
+    },
+    "consequence": "With P1/P3 the engine keeps him at the culvert den while he negotiates in the grain-yard, so the woman's offer and any job taken would be filed at the beast's den and threats there could be applied to him."
+  },
+  {
+    "case": "case-10",
+    "story_place": "in the loft over the common room of the Bellowing Ox inn, waking in the morning",
+    "evidenced": "yes",
+    "evidence_quote": "The third stair creaked under him exactly where she'd said. The loft was clean straw and soap-smelling blankets ... Through the loft's small window",
+    "outcomes": {
+      "P1": {"verdict": "right", "why": "Books him at a new loft place filed under the Bellowing Ox inn, exactly where the story has him sleep and wake."},
+      "P2": {"verdict": "right", "why": "Identical to P1: the loft over the common room, correctly made a part of the inn."},
+      "P3": {"verdict": "acceptable", "why": "Keeps him at the Bellowing Ox inn, the parent place of the loft he is actually in."}
+    },
+    "consequence": "Minor: with P3 he is still correctly in the inn, only the loft is not recorded, so a later return to his bed or a scene upstairs has no place of its own."
+  },
+  {
+    "case": "case-11",
+    "story_place": "at the grain-yard gate, talking with the grain-yard woman",
+    "evidenced": "yes",
+    "evidence_quote": "Alaric went the last stretch alone. ... The grain-yard woman was at her gate ... She listened with both hands on the gate bar until he was done",
+    "outcomes": {
+      "P1": {"verdict": "right", "why": "Books him at the existing grain-yard, where he stands at the woman's gate."},
+      "P2": {"verdict": "wrong", "why": "Keeps him at the culvert although the story walks him up the lane and the last stretch alone to the grain-yard gate."},
+      "P3": {"verdict": "right", "why": "Same as P1: the grain-yard where the conversation takes place."}
+    },
+    "consequence": "With P2 the conversation about the emptied oat bins and her pay is booked at the culvert den, so the next turn's look at the far bin starts from the wrong place."
+  },
+  {
+    "case": "case-12",
+    "story_place": "on the rim of Tallow's pond (the third mill's pond) near the drain, facing Tallow, with Hollis",
+    "evidenced": "yes",
+    "evidence_quote": "Then the pond rim rose before them and the talking stopped. ... He'd heard them coming.",
+    "outcomes": {
+      "P1": {"verdict": "right", "why": "Books him at a new pond-rim place, where the story has him meet Tallow; it is filed under the realm rather than with the Alderwatch mills, coarse but not misplaced."},
+      "P2": {"verdict": "wrong", "why": "Keeps him at Hollis's mill although the story walks him up past the wheel and the bend to the third pond's rim."},
+      "P3": {"verdict": "right", "why": "Same as P1: the pond rim where he stands with Hollis and Tallow, coarsely filed under the realm."}
+    },
+    "consequence": "With P2 he stays booked at Hollis's mill while the story has him at the fouled pond and drain, so the investigation up the rim toward the missing man starts from the wrong mill and the pond is never recorded."
+  },
+  {
+    "case": "case-13",
+    "story_place": "inside the Guildhall dovecote, back against the shut side door, with the keeper",
+    "evidenced": "yes",
+    "evidence_quote": "Alaric pushed the keeper through ahead of him ... and came after, hauling the door back into its frame by the iron ring. ... Alaric leaned his back against the door",
+    "outcomes": {
+      "P1": {"verdict": "right", "why": "Books him at a new dovecote-interior place under the Guildhall dovecote, where the story shuts him in; the extra roof-gap child is a real feature of that interior, correctly filed under it."},
+      "P2": {"verdict": "acceptable", "why": "Keeps him at the Guildhall dovecote, the building he went into, rather than its interior."},
+      "P3": {"verdict": "right", "why": "Identical to P1: the dovecote interior, with the roof gap filed as a part of it."}
+    },
+    "consequence": "With P2 the inside/outside distinction is lost, which matters here because the shut door between him and the cat outside is the scene's hinge and the next turn's exit to the dooryard needs the interior as its starting place."
+  },
+  {
+    "case": "case-14",
+    "story_place": "still inside the dovecote on the ground floor, at the just-opened front door, being beckoned out",
+    "evidenced": "no",
+    "evidence_quote": "The keeper stepped back against the doorframe, one hand beckoning Alaric through ... She'll be off your head before you're two steps gone. Run low.",
+    "outcomes": {
+      "P1": {"verdict": "wrong", "why": "Books him in the dooryard although the story only opens the door and shows the yard; he has not stepped out and the run across open ground is still ahead."},
+      "P2": {"verdict": "right", "why": "Keeps him in the dovecote interior, where the story leaves him at the open door with the cat on the loft above."},
+      "P3": {"verdict": "wrong", "why": "Same as P1: moves him outside before the story does."}
+    },
+    "consequence": "With P1/P3 the engine treats the escape as done, so if the cat drops on him in the doorway or he turns back, the fight is filed in the dooryard and the dash across open ground can be skipped."
+  }
+]

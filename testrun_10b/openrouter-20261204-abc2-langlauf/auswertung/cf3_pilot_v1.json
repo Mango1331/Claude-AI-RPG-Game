@@ -1,0 +1,2129 @@
+[
+ {
+  "run": "A/20261204-172230Z-travel_abc",
+  "own": "strict",
+  "turns": [
+   {
+    "turn": 3,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk along the road to the gates of Alderwatch.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "new:West Gate of Alderwatch",
+      "evidence": "The west gate stood open ... A warden with a leather cap looked Alaric up and down",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.west_gate_of_alderwatch",
+     "places": 25,
+     "created": [
+      "loc.old_chapel_ruin<realm.valedorn_crown",
+      "loc.alderwatch.west_gate_of_alderwatch<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.west_gate_of_alderwatch",
+     "places": 25,
+     "created": [
+      "loc.old_chapel_ruin<realm.valedorn_crown",
+      "loc.alderwatch.west_gate_of_alderwatch<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.west_gate_of_alderwatch",
+     "places": 25,
+     "created": [
+      "loc.old_chapel_ruin<realm.valedorn_crown",
+      "loc.alderwatch.west_gate_of_alderwatch<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 4,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank the warden and walk through the gate into the market square.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Alderwatch market square",
+      "evidence": "Then the lane opened out and the market square took him.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 26,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 26,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 26,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 5,
+    "reproduced": true,
+    "differs": false,
+    "player": "I cross the square to the smith's with the crossed shield and cheap sword sign, and step inside to look at daggers.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:Smithy of Alderwatch",
+      "evidence": "The shield-and-sword hung above a door left open to the warmth",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.smithy_of_alderwatch",
+     "places": 27,
+     "created": [
+      "loc.alderwatch.smithy_of_alderwatch<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.smithy_of_alderwatch",
+     "places": 27,
+     "created": [
+      "loc.alderwatch.smithy_of_alderwatch<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.smithy_of_alderwatch",
+     "places": 27,
+     "created": [
+      "loc.alderwatch.smithy_of_alderwatch<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 8,
+    "reproduced": true,
+    "differs": false,
+    "player": "I leave the dagger on the bench and head back out into the market square, then walk over to the eel-man's stall to see what he's selling and whether he buys anything.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.alderwatch_market_square",
+      "evidence": null,
+      "narrated": false
+     },
+     {
+      "seq": 2,
+      "at": "new:Eel-man's stall",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square.eel_mans_stall",
+     "places": 28,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square.eel_mans_stall<loc.alderwatch.alderwatch_market_square"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square.eel_mans_stall",
+     "places": 28,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square.eel_mans_stall<loc.alderwatch.alderwatch_market_square"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square.eel_mans_stall",
+     "places": 28,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square.eel_mans_stall<loc.alderwatch.alderwatch_market_square"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 12,
+    "reproduced": true,
+    "differs": false,
+    "player": "I eat the eel strips on the spot, then walk across the square to the long shed with the antler over the door and ask for Hedda at the long table.",
+    "arrivals": [
+     {
+      "seq": 4,
+      "at": "loc.alderwatch.alderwatch_market_square.hunters_exchange_hall",
+      "evidence": "the north side was easy enough to find. The shed with the antler over the door",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square.hunters_exchange_hall",
+     "places": 29,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square.hunters_exchange_hall",
+     "places": 29,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square.hunters_exchange_hall",
+     "places": 29,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 15,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank Hedda and head out of the hall, taking the north road toward the old watchtower on the bald hill where the forest starts.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.old_watchtower_on_the_bald_hill",
+      "evidence": "the hill fit it — a bald swell of grass and bracken rising out of the treeline, with the road bending around its foot",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.old_watchtower_on_the_bald_hill",
+     "places": 33,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.old_watchtower_on_the_bald_hill",
+     "places": 33,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.old_watchtower_on_the_bald_hill",
+     "places": 33,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 16,
+    "reproduced": true,
+    "differs": false,
+    "player": "I step through the doorway into the tower and look around the dark interior, listening and sniffing for whatever denning under the foundation makes that wet animal smell.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.old_watchtower_on_the_bald_hill",
+      "evidence": "He stood in the doorway's light with the hollow breathing warmth up at him",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.old_watchtower_on_the_bald_hill",
+     "places": 33,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.old_watchtower_on_the_bald_hill",
+     "places": 33,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.old_watchtower_on_the_bald_hill",
+     "places": 33,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 19,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the torn bowstring and the broken arrow with the horn nock, then follow the worn run downhill toward the tree-line at a careful walk.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "new:tree-line of the birch stand",
+      "evidence": "the tree-line came up out of a shallow fold — birch first... He stood at the first shade, the broken arrow still flat in his hand",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.tree_line_of_the_birch_stand",
+     "places": 34,
+     "created": [
+      "loc.tree_line_of_the_birch_stand<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.tree_line_of_the_birch_stand",
+     "places": 34,
+     "created": [
+      "loc.tree_line_of_the_birch_stand<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.tree_line_of_the_birch_stand",
+     "places": 34,
+     "created": [
+      "loc.tree_line_of_the_birch_stand<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 25,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Agreed — let's get off the run. Lead the way wherever you go when the light goes; I'll walk with you.\"",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Wren's stead",
+      "evidence": "the path brought them to her door: a low turfed-roof stead in a fold of the hill",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.wrens_stead",
+     "places": 35,
+     "created": [
+      "loc.wrens_stead<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.wrens_stead",
+     "places": 35,
+     "created": [
+      "loc.wrens_stead<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.wrens_stead",
+     "places": 35,
+     "created": [
+      "loc.wrens_stead<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 29,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Ready. Lead us up the hill to the watchtower — I'll walk with you and keep eyes on the mist line.\"",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.tree_line_of_the_birch_stand",
+      "evidence": "Wren stopped where the lane bent toward the bald hill, and he nearly walked into her.",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.tree_line_of_the_birch_stand",
+     "places": 35,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.tree_line_of_the_birch_stand",
+     "places": 35,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.tree_line_of_the_birch_stand",
+     "places": 35,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   }
+  ],
+  "turns_with_arrive": 10,
+  "reproduced": 10,
+  "strict_open_differ": 0,
+  "open_checked_differ": 0,
+  "strict_checked_differ": 0
+ },
+ {
+  "run": "A/20261204-173519Z-travel_abc",
+  "own": "strict",
+  "turns": [
+   {
+    "turn": 3,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk along the road toward Alderwatch's gate and head into the town.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch",
+      "evidence": "the road reached the west gate",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 5,
+    "reproduced": true,
+    "differs": false,
+    "player": "I go into the general store and ask what travel rations and a tin lamp cost.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.general_store_of_alderwatch",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.general_store_of_alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.general_store_of_alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.general_store_of_alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 21,
+    "reproduced": true,
+    "differs": false,
+    "player": "I pick up the lamp and the oil flask, thank the merchant, and leave the store.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch",
+      "evidence": "Alaric stepped down off the shop's single flag and into the street's slow current",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 22,
+    "reproduced": true,
+    "differs": true,
+    "player": "I follow the sound of the hammer to the smithy off the east side of the square.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:Alderwatch smithy",
+      "evidence": "The smithy stood where the street widened: an open front with a great set of doors folded back, the forge's glow inside fighting the morning sun.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_smithy",
+     "places": 28,
+     "created": [
+      "loc.alderwatch.alderwatch_smithy<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": [
+      "identity@loc.alderwatch.alderwatch_smithy"
+     ]
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_smithy",
+     "places": 28,
+     "created": [
+      "loc.alderwatch.alderwatch_smithy<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": [
+      "identity:kept@loc.alderwatch.alderwatch_smithy"
+     ]
+    }
+   },
+   {
+    "turn": 23,
+    "reproduced": true,
+    "differs": false,
+    "player": "I greet the older man by the grindstone and ask what finished blades he has for sale, and at what price.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:Alderwatch smithy",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 25,
+    "reproduced": true,
+    "differs": false,
+    "player": "The horn-handled working knife — the belt knife at five coppers, I'll take that one.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:Smith front off the east street",
+      "evidence": "partway along, where the lane widened, an open smith front with its doors folded back and a red glow inside",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 26,
+    "reproduced": true,
+    "differs": false,
+    "player": "Four coppers agreed — I hand over four coppers and take the horn-handled belt knife.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:Smithy on the east street",
+      "evidence": "the lane widened at the open smith front — doors folded back, forge glow against the morning",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 30,
+    "reproduced": true,
+    "differs": false,
+    "player": "I can't afford the horn-handled knife — I step away from the smith front and head for the market to see if I can sell my wolf pelts or pick up coppers some other way.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Alderwatch market square",
+      "evidence": "The square opened out wide and loud. Stalls in crooked rows, awnings bleached pale, a fountain at the center",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 29,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square<loc.alderwatch",
+      "loc.alderwatch.stags_head_hide_buyers_shop<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 29,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square<loc.alderwatch",
+      "loc.alderwatch.stags_head_hide_buyers_shop<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 29,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square<loc.alderwatch",
+      "loc.alderwatch.stags_head_hide_buyers_shop<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 31,
+    "reproduced": true,
+    "differs": false,
+    "player": "I enter the hide-buyer's shop and ask the woman in the bloodstained apron whether she buys monster parts, and what she'd pay for them — or whether she knows any way a newcomer could earn a few coppers",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.stags_head_hide_buyers_shop",
+      "evidence": "he ducked in past the tallow-fat strips; the room ran long and low with hides to the rafters",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.stags_head_hide_buyers_shop",
+     "places": 29,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.stags_head_hide_buyers_shop",
+     "places": 29,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.stags_head_hide_buyers_shop",
+     "places": 29,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 33,
+    "reproduced": true,
+    "differs": false,
+    "player": "I have time before noon — I head out of the shop toward the west side to find the guild hall and have a look at its contract board.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "Inside, cool and smelling of beeswax and boot-leather, the room spread broad under a dark raftered roof",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 32,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 32,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 32,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 34,
+    "reproduced": true,
+    "differs": false,
+    "player": "I can't afford the 2-silver registration yet — I leave the hall and walk down toward the Fisher's Stair and the sheep pens to scout the route to the tannery before the noon pickup.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Fisher's Stair",
+      "evidence": "a rush of water falling over stone steps... women knelt along the edges with bundles of laundry",
+      "narrated": false
+     },
+     {
+      "seq": 3,
+      "at": "loc.alderwatch.the_tannery",
+      "evidence": "a low yard walled in timber, where pits lay open to the sky... He found the wash-yard without asking: the first troughs of the lean-to",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_tannery",
+     "places": 33,
+     "created": [
+      "loc.alderwatch.fishers_stair<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_tannery",
+     "places": 33,
+     "created": [
+      "loc.alderwatch.fishers_stair<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_tannery",
+     "places": 33,
+     "created": [
+      "loc.alderwatch.fishers_stair<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 35,
+    "reproduced": true,
+    "differs": false,
+    "player": "I hurry back up the Fisher's Stair to the hide buyer's shop, to reach her back sill before the noon bell.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.stags_head_hide_buyers_shop",
+      "evidence": "The back sill stood in a narrow yard of sawdust and barrel staves. He waited... near enough the bell when the side door opened",
+      "narrated": false
+     },
+     {
+      "seq": 6,
+      "at": "loc.alderwatch.the_tannery",
+      "evidence": "along the fish channel to the pens, into the reek of the tannery yard",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_tannery",
+     "places": 33,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_tannery",
+     "places": 33,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_tannery",
+     "places": 33,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 36,
+    "reproduced": true,
+    "differs": true,
+    "player": "With the copper earned, I leave the tannery and walk back up toward the market to find the Milestone the contracts mentioned.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.alderwatch_market_square",
+      "evidence": null,
+      "narrated": false
+     },
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.the_milestone",
+      "evidence": "the old stone stood on a plinth at the meeting of three roads",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 33,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_milestone",
+     "places": 33,
+     "created": [],
+     "refused": [],
+     "c_open": [
+      "null@loc.alderwatch.the_milestone"
+     ]
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 33,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": [
+      "null:refused@loc.alderwatch.the_milestone"
+     ]
+    }
+   },
+   {
+    "turn": 37,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk to the Milestone and read the carved road names and distances, looking for the nearest village or ruin worth a walk.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.the_milestone",
+      "evidence": "he had to walk the plinth's circle twice to get the sides in order",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 39,
+     "created": [
+      "loc.ferrow_bridge<realm.valedorn_crown",
+      "loc.little_harwood<realm.valedorn_crown",
+      "loc.coldharne<realm.valedorn_crown",
+      "loc.dentons_cross<realm.valedorn_crown",
+      "loc.tumbledown_ford<realm.valedorn_crown",
+      "loc.alderwatch.taproom_by_the_west_gate<loc.alderwatch"
+     ],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 39,
+     "created": [
+      "loc.ferrow_bridge<realm.valedorn_crown",
+      "loc.little_harwood<realm.valedorn_crown",
+      "loc.coldharne<realm.valedorn_crown",
+      "loc.dentons_cross<realm.valedorn_crown",
+      "loc.tumbledown_ford<realm.valedorn_crown",
+      "loc.alderwatch.taproom_by_the_west_gate<loc.alderwatch"
+     ],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 39,
+     "created": [
+      "loc.ferrow_bridge<realm.valedorn_crown",
+      "loc.little_harwood<realm.valedorn_crown",
+      "loc.coldharne<realm.valedorn_crown",
+      "loc.dentons_cross<realm.valedorn_crown",
+      "loc.tumbledown_ford<realm.valedorn_crown",
+      "loc.alderwatch.taproom_by_the_west_gate<loc.alderwatch"
+     ],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 38,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the west road out of the watchman's square toward Tumbledown Ford, two leagues away.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.tumbledown_ford",
+      "evidence": "The land tilted down in the last half-league ... and the ford took its name honestly: a tumble of old stones laid across the shallows in a rough ramp",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.tumbledown_ford",
+     "places": 39,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.tumbledown_ford",
+     "places": 39,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.tumbledown_ford",
+     "places": 39,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 39,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk toward the roofed, smoking house and call a greeting to whoever is inside, the dog barking notwithstanding.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Roofed smoking house at Tumbledown Ford",
+      "evidence": "The path to the roofed house ran past the wellhead ... Alaric stands at the roofed house's open door",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.tumbledown_ford.roofed_smoking_house_at_tumbledown_ford",
+     "places": 40,
+     "created": [
+      "loc.tumbledown_ford.roofed_smoking_house_at_tumbledown_ford<loc.tumbledown_ford"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.tumbledown_ford.roofed_smoking_house_at_tumbledown_ford",
+     "places": 40,
+     "created": [
+      "loc.tumbledown_ford.roofed_smoking_house_at_tumbledown_ford<loc.tumbledown_ford"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.tumbledown_ford.roofed_smoking_house_at_tumbledown_ford",
+     "places": 40,
+     "created": [
+      "loc.tumbledown_ford.roofed_smoking_house_at_tumbledown_ford<loc.tumbledown_ford"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   }
+  ],
+  "turns_with_arrive": 16,
+  "reproduced": 16,
+  "strict_open_differ": 2,
+  "open_checked_differ": 1,
+  "strict_checked_differ": 1
+ },
+ {
+  "run": "C/20261204-180739Z-travel_abc",
+  "own": "open",
+  "turns": [
+   {
+    "turn": 3,
+    "reproduced": true,
+    "differs": false,
+    "player": "I set off along the road toward Alderwatch's gate.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "new:Alderwatch gate",
+      "evidence": "the tally stick clicked once and the gate was in front of him, the street beyond",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_gate",
+     "places": 24,
+     "created": [
+      "loc.alderwatch.alderwatch_gate<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_gate",
+     "places": 24,
+     "created": [
+      "loc.alderwatch.alderwatch_gate<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_gate",
+     "places": 24,
+     "created": [
+      "loc.alderwatch.alderwatch_gate<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 4,
+    "reproduced": true,
+    "differs": false,
+    "player": "I pass through the gate and walk down the main street toward the market.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:Alderwatch market square",
+      "evidence": "The main street ran downhill toward the market square, and the closer he came the louder it got — The square opened out all at once.",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 25,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 25,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 25,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 5,
+    "reproduced": true,
+    "differs": false,
+    "player": "I pass the quarrelling pair and browse the stalls for a merchant who sells daggers or light armour.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Tam Hesketh's smithy and armory",
+      "evidence": "the smithy announced itself before it showed: the ring of the hammer and the coal-smell rolling out of an open front",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 26,
+     "created": [
+      "loc.alderwatch.tam_heskeths_smithy_and_armory<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 26,
+     "created": [
+      "loc.alderwatch.tam_heskeths_smithy_and_armory<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 26,
+     "created": [
+      "loc.alderwatch.tam_heskeths_smithy_and_armory<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 9,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank Tam, put on the jerkin, and head back down the lane toward the well and the market square.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.alderwatch_market_square",
+      "evidence": "Then the square opened out — the market in full stride now",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 26,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 26,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 26,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 10,
+    "reproduced": true,
+    "differs": false,
+    "player": "I leave the square and walk to the Alderwatch Guild hall to ask about the north road escort work Tam mentioned.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "He knew it by the sign before he read it: a long building of grey timber and stone, wide doors standing open",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 26,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 26,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 26,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 14,
+    "reproduced": true,
+    "differs": false,
+    "player": "Then I need the two silver first. I thank the clerk, leave the slip on the counter, and head out of the Guild hall toward the north gate and the roadside verge east of it, to scout where the wolves ar",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.verge",
+      "evidence": "passed through the north gate; the verge began where the cobbles ended",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.verge",
+     "places": 30,
+     "created": [
+      "loc.alderwatch.drovers_yard<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.verge",
+     "places": 30,
+     "created": [
+      "loc.alderwatch.drovers_yard<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.verge",
+     "places": 30,
+     "created": [
+      "loc.alderwatch.drovers_yard<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 17,
+    "reproduced": true,
+    "differs": false,
+    "player": "I back away from the culvert slowly and return to the drovers' yard, telling the drover the wolf is there now, and ask whether any of his men will stand with me to drive it off — I can offer them a co",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.drovers_yard",
+      "evidence": "fell in beside him for the walk, full of questions... all the way to the wagons",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.drovers_yard",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.drovers_yard",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.drovers_yard",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 20,
+    "reproduced": true,
+    "differs": true,
+    "player": "I walk out with Pi and Tommo to the culvert hedge break and face the rope-necked wolf while the two men make noise at the hedge ends.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:culvert hedge break",
+      "evidence": "Alaric walked the middle of the grass with his hands easy and his weight low, toward the hedge break where the rope-necked wolf had been sunning",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.drovers_yard",
+     "places": 30,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.verge.culvert_hedge_break",
+     "places": 31,
+     "created": [
+      "loc.alderwatch.verge.culvert_hedge_break<loc.alderwatch.verge"
+     ],
+     "refused": [
+      "world_rule",
+      "world_rule"
+     ],
+     "c_open": [
+      "identity@loc.alderwatch.verge.culvert_hedge_break"
+     ]
+    },
+    "checked": {
+     "at": "loc.alderwatch.verge.culvert_hedge_break",
+     "places": 31,
+     "created": [
+      "loc.alderwatch.verge.culvert_hedge_break<loc.alderwatch.verge"
+     ],
+     "refused": [
+      "world_rule",
+      "world_rule"
+     ],
+     "c_open": [
+      "identity:kept@loc.alderwatch.verge.culvert_hedge_break"
+     ]
+    }
+   },
+   {
+    "turn": 24,
+    "reproduced": true,
+    "differs": false,
+    "player": "One copper to each of them. I pay Pi one copper and Tommo one copper, then walk back with them to Tam's yard to collect and have my arm seen to.",
+    "arrivals": [
+     {
+      "seq": 5,
+      "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+      "evidence": "Tommo pushed the door with his shoulder. 'Tam! Your leather's back'",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 27,
+    "reproduced": true,
+    "differs": false,
+    "player": "Debt settled, I thank Tam for the bandage and step out of the smithy, then walk to the market square to see what's there.",
+    "arrivals": [
+     {
+      "seq": 4,
+      "at": "loc.alderwatch.alderwatch_market_square",
+      "evidence": "the square opened out, stalls in rows with canvas between them",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 30,
+    "reproduced": true,
+    "differs": false,
+    "player": "Eight silver is beyond my purse just now — I thank the tinkler and step away, then cross toward the Guild hall to see what work is posted there.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "the double doors standing open to let out the noise of boots and argument from inside",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 32,
+    "reproduced": true,
+    "differs": false,
+    "player": "Two silver is more than I have in hand — I thank the clerk and step back from the counter, then head out of the Guild hall and back toward Tam Hesketh's smithy to see if that drover debt on my record ",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 35,
+    "reproduced": true,
+    "differs": false,
+    "player": "I wash my arms at the pump, thank Tam, and head to the Guild hall to pay the two silver registration fee.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "the Guild hall when he came into it was busier than it had been at midday",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 37,
+    "reproduced": true,
+    "differs": false,
+    "player": "I head back out of the Guild hall and return to Tam's smithy, telling Tam the two silver never made it into my pouch and asking whether I left them on the anvil's edge — or whether there's more strike",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+      "evidence": "the smithy yard gate stood open with the bell-boy still on his stool",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 39,
+    "reproduced": true,
+    "differs": false,
+    "player": "I pocket the two silver high in the pouch like Tam said, hurry back to the Guild hall, and lay the two silver on the counter to complete my registration.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "The Guild hall had filled while he was gone",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   }
+  ],
+  "turns_with_arrive": 15,
+  "reproduced": 15,
+  "strict_open_differ": 1,
+  "open_checked_differ": 0,
+  "strict_checked_differ": 1
+ },
+ {
+  "run": "C/20261204-182008Z-travel_abc",
+  "own": "open",
+  "turns": [
+   {
+    "turn": 3,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk to the town gate of Alderwatch and enter the town.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.alderwatch",
+      "evidence": "Then he was inside.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 4,
+    "reproduced": true,
+    "differs": true,
+    "player": "I walk to the market square ahead and look around the stalls.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:Alderwatch market square",
+      "evidence": "the street let out into the square",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 24,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": [
+      "identity@loc.alderwatch.alderwatch_market_square"
+     ]
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 24,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": [
+      "identity:kept@loc.alderwatch.alderwatch_market_square"
+     ]
+    }
+   },
+   {
+    "turn": 5,
+    "reproduced": true,
+    "differs": true,
+    "player": "I walk to the shop with the crossed hunting horns sign and look at the cards pegged along its board.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:The Tallying Horn",
+      "evidence": "He walks to the shop with the crossed hunting horns sign, stopping at the board beside its open doorway",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 28,
+     "created": [
+      "loc.marden_farm<realm.valedorn_crown",
+      "loc.alderwatch.the_east_ford<loc.alderwatch",
+      "loc.harrow<realm.valedorn_crown",
+      "loc.alderwatch.alderwatch_market_square.the_tallying_horn<loc.alderwatch.alderwatch_market_square"
+     ],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square.the_tallying_horn",
+     "places": 28,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square.the_tallying_horn<loc.alderwatch.alderwatch_market_square",
+      "loc.marden_farm<realm.valedorn_crown",
+      "loc.alderwatch.the_east_ford<loc.alderwatch",
+      "loc.harrow<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": [
+      "identity@loc.alderwatch.alderwatch_market_square.the_tallying_horn"
+     ]
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square.the_tallying_horn",
+     "places": 28,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square.the_tallying_horn<loc.alderwatch.alderwatch_market_square",
+      "loc.marden_farm<realm.valedorn_crown",
+      "loc.alderwatch.the_east_ford<loc.alderwatch",
+      "loc.harrow<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": [
+      "identity:kept@loc.alderwatch.alderwatch_market_square.the_tallying_horn"
+     ]
+    }
+   },
+   {
+    "turn": 6,
+    "reproduced": true,
+    "differs": false,
+    "player": "I step inside The Tallying Horn and browse the hides and trade goods, looking for anything a traveller might need.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.alderwatch_market_square.the_tallying_horn",
+      "evidence": "I step inside The Tallying Horn and browse the hides and trade goods",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square.the_tallying_horn",
+     "places": 28,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square.the_tallying_horn",
+     "places": 28,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square.the_tallying_horn",
+     "places": 28,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 14,
+    "reproduced": true,
+    "differs": false,
+    "player": "I step away from the board and cross to the chandlery, stepping inside to look over what the girl's candle shop sells.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:the chandlery",
+      "evidence": "the chandlery's door stood open to the shade",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square.the_chandlery",
+     "places": 32,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square.the_chandlery<loc.alderwatch.alderwatch_market_square"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square.the_chandlery",
+     "places": 32,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square.the_chandlery<loc.alderwatch.alderwatch_market_square"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.alderwatch_market_square.the_chandlery",
+     "places": 32,
+     "created": [
+      "loc.alderwatch.alderwatch_market_square.the_chandlery<loc.alderwatch.alderwatch_market_square"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 19,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank the board-keeper and head over to the Feathersmost tavern to look for Tam Broadhurst — it's as good a time as any to find him.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.the_feathersmost_tavern",
+      "evidence": "the door stood propped open with a keg stave",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_feathersmost_tavern",
+     "places": 32,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_feathersmost_tavern",
+     "places": 32,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_feathersmost_tavern",
+     "places": 32,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 22,
+    "reproduced": true,
+    "differs": false,
+    "player": "I accept — four copper for the wrapped bread and cheese — pay, take the bundle, and set out west from Alderwatch on the road toward Marden farm.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "new:road fork on the west road",
+      "evidence": "the bread and cheese sat wrapped in his hand, and the dark would not be long about coming",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.road_fork_on_the_west_road",
+     "places": 35,
+     "created": [
+      "loc.twosprings_ford<realm.valedorn_crown",
+      "loc.road_fork_on_the_west_road<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.road_fork_on_the_west_road",
+     "places": 35,
+     "created": [
+      "loc.twosprings_ford<realm.valedorn_crown",
+      "loc.road_fork_on_the_west_road<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.road_fork_on_the_west_road",
+     "places": 35,
+     "created": [
+      "loc.twosprings_ford<realm.valedorn_crown",
+      "loc.road_fork_on_the_west_road<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 23,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the south fork toward the lit farmhouse, hoping for a bed for the night before the dark catches me.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:stone and turf farmhouse with a byre",
+      "evidence": "the farmhouse stood up out of the dusk — a long low house, stone below and turf above the eaves",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.stone_and_turf_farmhouse_with_a_byre",
+     "places": 36,
+     "created": [
+      "loc.stone_and_turf_farmhouse_with_a_byre<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.stone_and_turf_farmhouse_with_a_byre",
+     "places": 36,
+     "created": [
+      "loc.stone_and_turf_farmhouse_with_a_byre<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.stone_and_turf_farmhouse_with_a_byre",
+     "places": 36,
+     "created": [
+      "loc.stone_and_turf_farmhouse_with_a_byre<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 25,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the three-copper rate — corner by the fire, supper meat and the loft — and hand Grel three copper.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:inside the stone and turf farmhouse",
+      "evidence": "Grel turned for the door: 'In, then.' The farmwife had the door held wide.",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.stone_and_turf_farmhouse_with_a_byre",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.stone_and_turf_farmhouse_with_a_byre",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.stone_and_turf_farmhouse_with_a_byre",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 33,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank the farmwife for supper, take the blanket she offers, and ask if I may sleep in the loft until morning.",
+    "arrivals": [
+     {
+      "seq": 4,
+      "at": "new:farmhouse loft",
+      "evidence": "The ladder creaked under him, and the second rung from the top gave its little sway and held.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.stone_and_turf_farmhouse_with_a_byre",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.stone_and_turf_farmhouse_with_a_byre",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.stone_and_turf_farmhouse_with_a_byre",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 36,
+    "reproduced": true,
+    "differs": false,
+    "player": "I point out the tracks to the boy. \"Your stray stood in this yard last night — prints right there by the trough, heading north off the gravel.\" Then I take the west road toward Marden.",
+    "arrivals": [
+     {
+      "seq": 7,
+      "at": "loc.marden_farm",
+      "evidence": "the road came down toward a stone bridge over a shallow ford, and past it, set in a fold of the hills... Marden farm",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.marden_farm",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.marden_farm",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.marden_farm",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   }
+  ],
+  "turns_with_arrive": 11,
+  "reproduced": 11,
+  "strict_open_differ": 2,
+  "open_checked_differ": 0,
+  "strict_checked_differ": 2
+ }
+]

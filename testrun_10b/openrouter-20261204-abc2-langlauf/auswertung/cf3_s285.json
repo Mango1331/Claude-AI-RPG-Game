@@ -1,0 +1,6667 @@
+[
+ {
+  "run": "A2/20261204-195223Z-travel_abc2",
+  "own": "strict",
+  "turns": [
+   {
+    "turn": 3,
+    "reproduced": true,
+    "differs": false,
+    "player": "I set off down the road toward the Alderwatch town gate.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch",
+      "evidence": "The gate came into view between the fields",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 5,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk into the Guild hall and go up to the counter, asking the clerk what I need to register as a novice adventurer.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "Alaric walks into the Guild hall and up to the counter",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 9,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tuck the stamped slip into my pouch and head out the doors, making for the eastern side of town and the carters' relay yard.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch",
+      "evidence": null,
+      "narrated": false
+     },
+     {
+      "seq": 3,
+      "at": "loc.alderwatch.carters_relay_yard",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.carters_relay_yard",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.carters_relay_yard",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.carters_relay_yard",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 11,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank her and head through the eastern wall gate, taking the left fork at the first fork toward the old ford.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.verge.old_crossing_stone",
+      "evidence": "The old crossing stone was a grey block taller than a man ... He had reached it.",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.verge.old_crossing_stone",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.verge.old_crossing_stone",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.verge.old_crossing_stone",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 12,
+    "reproduced": true,
+    "differs": false,
+    "player": "I look the stone over closely for the worn carvings and anything unusual nearby, then head back along the left-hand track toward town to turn in the slip.",
+    "arrivals": [
+     {
+      "seq": 6,
+      "at": "loc.alderwatch",
+      "evidence": "Alderwatch took him back through the eastern gate into its noise",
+      "narrated": true
+     },
+     {
+      "seq": 7,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "the Guild hall rose ahead with its doors open and the low churn of its hall spilling out; the front desk waited inside",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 16,
+    "reproduced": true,
+    "differs": false,
+    "player": "I head out of the Guild hall and walk south to the Well Path tenements to find the drain behind them.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "realm.valedorn_crown.well_path_drain_behind_the_tenements",
+      "evidence": "Behind the rows the ground dropped to a back lane, and the drain ran along it",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "realm.valedorn_crown.well_path_drain_behind_the_tenements",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "realm.valedorn_crown.well_path_drain_behind_the_tenements",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "realm.valedorn_crown.well_path_drain_behind_the_tenements",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 19,
+    "reproduced": true,
+    "differs": false,
+    "player": "I pocket the loot and head back north to the Guild hall to report the adder defeated at the desk.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "the Guild terrace came in sight... Inside, the hall was warmer than the street",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 21,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the clerk's note, thank her, and walk east along Chantry Lane to the low building with the green door, looking for the day-warden.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.alderwatch.healer_ward_house_on_chantry_lane",
+      "evidence": "the low building set against the temple precinct wall, with a green door left open; inside he finds the cots and the day-warden",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.healer_ward_house_on_chantry_lane",
+     "places": 29,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.healer_ward_house_on_chantry_lane",
+     "places": 29,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.healer_ward_house_on_chantry_lane",
+     "places": 29,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 25,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank them both, pull my boot back on with loose lacing, and head back to the Guild hall to tell the clerk about the scored token and the barefoot rider at the crossing stone.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "Inside, the hall smelled of tallow and old paper.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 28,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the slip and head out the west gate road toward the Harl foldstead, past the tanner's fields.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.harl_foldstead",
+      "evidence": "the walls drew together into a gate and the dogs started... A woman came to the gate rail",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 32,
+     "created": [
+      "loc.the_high_fold<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 32,
+     "created": [
+      "loc.the_high_fold<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 32,
+     "created": [
+      "loc.the_high_fold<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 33,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"I'll hunt them at dusk, Harl — but I've a dagger and wits, not a bow. Anything in the stead you'd lend — a bow, snares, or a hunting spear?\"",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:Harl's kitchen",
+      "evidence": "Harl said, and took him inside anyway",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 32,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 32,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 32,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 43,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Harl I'll be back before dusk, then take the road to Thornden and head for the Guildhall to register the wolves contract in my name.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.thornden",
+      "evidence": "Thornden came up out of the low ground just past the noon bell",
+      "narrated": true
+     },
+     {
+      "seq": 4,
+      "at": "loc.thornden.guildhall_at_thornden",
+      "evidence": "The Guildhall sat on the market square, a long building of dark timber with a green door",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.thornden.guildhall_at_thornden",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.thornden.guildhall_at_thornden",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.thornden.guildhall_at_thornden",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 45,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk two doors up from the well to Merta's shop and look over her blades, asking what she'd have for a wolf hunt.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.thornden.mertas_knife_shop",
+      "evidence": "The shop was narrow and dim, one window, the smell of oil and leather and wood shavings under it.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.thornden.mertas_knife_shop",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.thornden.mertas_knife_shop",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.thornden.mertas_knife_shop",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 46,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Merta honestly that eight silver is more than my purse holds, thank her for the advice, and head for Verrec's forge by the south gate to ask about a spearhead for the wolf hunt.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.thornden.verrecs_forge",
+      "evidence": "Verrec's forge was the last building before the wall",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.thornden.verrecs_forge",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.thornden.verrecs_forge",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.thornden.verrecs_forge",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 48,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Verrec I'll take nothing today — I'll be back for the whole spear once the West Fold paper pays out.",
+    "arrivals": [
+     {
+      "seq": 4,
+      "at": "loc.thornden",
+      "evidence": "Alaric walked back up the smiths' street past the cart tire and the squeaking axle, into the square",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.thornden.verrecs_forge",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.thornden.verrecs_forge",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.thornden.verrecs_forge",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 49,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk back to the Thornden Guildhall and ask the clerk to register the wolves contract in my name.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.thornden.guildhall_at_thornden",
+      "evidence": "He came into the Guildhall with rain on his shoulders and found the counter clerk already looking up from a ledger.",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.thornden.guildhall_at_thornden",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.thornden.guildhall_at_thornden",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.thornden.guildhall_at_thornden",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 50,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the slip, thank the clerk, and head out the west gate toward Harl's foldstead in the rain.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.harl_foldstead",
+      "evidence": "it took the better part of two hours more to reach it",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 51,
+    "reproduced": true,
+    "differs": false,
+    "player": "I knock on the door of Harl's house and call out that I'm the Guild's wolf hunter, come for the dusk work.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:Harl's low room",
+      "evidence": "He tried the latch... It gave: not barred. Inside was a low room, hearth banked but warm",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 36,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 52,
+    "reproduced": true,
+    "differs": false,
+    "player": "I climb the slope toward the shape near the outcrop, calling the two-note call back so she knows it's me.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:outcrop above the foldstead",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.outcrop_above_the_foldstead",
+     "places": 37,
+     "created": [
+      "loc.outcrop_above_the_foldstead<realm.valedorn_crown"
+     ],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.outcrop_above_the_foldstead",
+     "places": 37,
+     "created": [
+      "loc.outcrop_above_the_foldstead<realm.valedorn_crown"
+     ],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.outcrop_above_the_foldstead",
+     "places": 37,
+     "created": [
+      "loc.outcrop_above_the_foldstead<realm.valedorn_crown"
+     ],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 67,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Harl to set the snare on the hillside trail where they crossed, and I follow her down to the foldstead to wash and wrap my arm.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.harl_foldstead",
+      "evidence": "the foldstead's low roof and the smell of peat smoke rose to meet them through the downpour. Inside, the single room held heat like a held breath",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 37,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 37,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 37,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 72,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take up my gear and tell Harl: \"Let's go up the trail together and check that snare before the rain covers the prints.\"",
+    "arrivals": [
+     {
+      "seq": 4,
+      "at": "new:snare set among the boulders on the hillside trail",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail",
+     "places": 38,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail",
+     "places": 38,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail",
+     "places": 38,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 76,
+    "reproduced": true,
+    "differs": false,
+    "player": "I follow Harl down the trail to the foldstead, knife out, keeping close behind her toward the wall gate.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.harl_foldstead",
+      "evidence": "he came down behind her into the fold's first smell of byre and wet wool",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 38,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 38,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 38,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 79,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell the boy: \"Blow the horn twice for help — I'm going over the stile after your mother,\" then cross the stile and follow Harl's trail down toward the beck.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Beck bank below the foldstead",
+      "evidence": "the bank dropped to black running water; her tracks came down the slope in a run and went straight to the bank's edge",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 39,
+     "created": [
+      "loc.beck_bank_below_the_foldstead<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 39,
+     "created": [
+      "loc.beck_bank_below_the_foldstead<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 39,
+     "created": [
+      "loc.beck_bank_below_the_foldstead<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 81,
+    "reproduced": true,
+    "differs": false,
+    "player": "I follow the bank downstream with the lantern and the fork, watching the mud for any trace of Harl — footprints, blood, or drag marks.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:long flat pool on the beck",
+      "evidence": "the valley opened, and the beck spread out ahead of him into a long flat pool — slow water for the first time all night, maybe forty paces of it",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 40,
+     "created": [
+      "loc.long_flat_pool_on_the_beck<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 40,
+     "created": [
+      "loc.long_flat_pool_on_the_beck<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 40,
+     "created": [
+      "loc.long_flat_pool_on_the_beck<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 84,
+    "reproduced": true,
+    "differs": false,
+    "player": "I give up the search for tonight and head back up to the foldstead to tell the boy what happened and get my wounds washed as Harl offered.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.harl_foldstead",
+      "evidence": "under it, small and square-shouldered in a sodden coat, the boy stood among the pressed faces of the ewes",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 40,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 40,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 40,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 88,
+    "reproduced": true,
+    "differs": false,
+    "player": "At first light I take Harl's lantern and follow the drovers' ruts back down to the pool to search for her again — tracks, blood, or her fork on the bank.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.long_flat_pool_on_the_beck",
+      "evidence": "Then the willows thinned and the pool lay flat ahead in the early grey",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 40,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 40,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 40,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 90,
+    "reproduced": true,
+    "differs": false,
+    "player": "I back away uphill out of the flooded funnel, keeping my bow raised and my eyes on the wolves, not turning my back.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "new:sheep-walk crest above the foldstead",
+      "evidence": "He did not stop climbing until the trail crested at the sheep-walk",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.sheep_walk_crest_above_the_foldstead",
+     "places": 41,
+     "created": [
+      "loc.sheep_walk_crest_above_the_foldstead<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.sheep_walk_crest_above_the_foldstead",
+     "places": 41,
+     "created": [
+      "loc.sheep_walk_crest_above_the_foldstead<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.sheep_walk_crest_above_the_foldstead",
+     "places": 41,
+     "created": [
+      "loc.sheep_walk_crest_above_the_foldstead<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 91,
+    "reproduced": true,
+    "differs": false,
+    "player": "I climb back to the foldstead gate and tell the boy what I saw at the pool, asking whether anyone else from the fold is near who could help hunt those wolves.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.harl_foldstead",
+      "evidence": "The boy came out past the gate",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 92,
+    "reproduced": true,
+    "differs": true,
+    "player": "I pick up Harl's boots and set off down the verge track toward Thornden, heading for the precinct yard to find the Guild men.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.thornden",
+      "evidence": "Thornden came on him as smell before sight — woodsmoke and wet meal from the mill",
+      "narrated": true
+     },
+     {
+      "seq": 4,
+      "at": "loc.alderwatch.precinct_yard_by_the_well",
+      "evidence": "The precinct yard stood where the boy had said, over the wall past the track's end",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.precinct_yard_by_the_well",
+     "places": 41,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.precinct_yard_by_the_well",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": [
+      "null@loc.thornden"
+     ]
+    },
+    "checked": {
+     "at": "loc.alderwatch.precinct_yard_by_the_well",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": [
+      "null:kept@loc.thornden"
+     ]
+    }
+   },
+   {
+    "turn": 94,
+    "reproduced": true,
+    "differs": true,
+    "player": "I go through the plank door to the desk, show my contract slip and Guild plate, and report first that Harl's prints end at the pool below the West Fold foldstead, then that four wolves stood over that",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "Inside the plank door the lamp-hung hall smelled of wax and wet wool.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.precinct_yard_by_the_well",
+     "places": 42,
+     "created": [
+      "loc.alderwatch.watch_hall_across_the_market<loc.alderwatch"
+     ],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 42,
+     "created": [
+      "loc.alderwatch.watch_hall_across_the_market<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit@loc.alderwatch.guild_hall"
+     ]
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 42,
+     "created": [
+      "loc.alderwatch.watch_hall_across_the_market<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit:kept@loc.alderwatch.guild_hall"
+     ]
+    }
+   },
+   {
+    "turn": 96,
+    "reproduced": true,
+    "differs": false,
+    "player": "I leave the yard and walk to the watch hall across the market, then tell the sergeant on the door that a shepherd's gone missing off the West Fold — her prints end at water — with the hour she was las",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.watch_hall_across_the_market",
+      "evidence": "The watch hall showed its lamp before its lintel",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.watch_hall_across_the_market",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.watch_hall_across_the_market",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.watch_hall_across_the_market",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 97,
+    "reproduced": true,
+    "differs": true,
+    "player": "I go inside and give the report slow to the sergeant: Harl of the West Fold, last seen dusk yesterday by the herd boy, her prints ending at the pool where four wolves stood watch without feeding.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:watch hall interior",
+      "evidence": "Inside, the hall was low-ceilinged and warm, with a long scrubbed table under a rack of cloak hooks",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.watch_hall_across_the_market",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.watch_hall_across_the_market.watch_hall_interior",
+     "places": 43,
+     "created": [
+      "loc.alderwatch.watch_hall_across_the_market.watch_hall_interior<loc.alderwatch.watch_hall_across_the_market"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit@loc.alderwatch.watch_hall_across_the_market.watch_hall_interior"
+     ]
+    },
+    "checked": {
+     "at": "loc.alderwatch.watch_hall_across_the_market.watch_hall_interior",
+     "places": 43,
+     "created": [
+      "loc.alderwatch.watch_hall_across_the_market.watch_hall_interior<loc.alderwatch.watch_hall_across_the_market"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit:kept@loc.alderwatch.watch_hall_across_the_market.watch_hall_interior"
+     ]
+    }
+   },
+   {
+    "turn": 98,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank the sergeant and head back out the gate toward the West Fold to hunt the wolves on my contract — starting with the foldstead and the pool below it.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.harl_foldstead",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.watch_hall_across_the_market",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.watch_hall_across_the_market",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.watch_hall_across_the_market",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 100,
+    "reproduced": true,
+    "differs": false,
+    "player": "I set out again from the watch hall — west gate, tanner's fields, the fold road past the wall — and walk back to Harl's foldstead on the West Fold.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.harl_foldstead",
+      "evidence": "He came up on it before noon. The long house sat under its hill with the sheep bunched in the near pasture, and the foldstead door stood open, as promised.",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 102,
+    "reproduced": true,
+    "differs": false,
+    "player": "I go down the last stretch of the trail with the dog, to the churned gravel at the pool's far end, and search where Harl's fork lies bent under the rock.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.long_flat_pool_on_the_beck",
+      "evidence": "The dog led him down the last of the trail at a slower walk, nose lower now, and stopped at the edge of the churn",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 105,
+    "reproduced": true,
+    "differs": false,
+    "player": "I lift Dancer carefully in my arms and start up the pool trail with the older dog leading, before the water takes the bank.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.harl_foldstead",
+      "evidence": "the foldstead came out of the weather; the older dog ran ahead and a door opened before he reached the wall",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 110,
+    "reproduced": true,
+    "differs": true,
+    "player": "I go inside with the miller and give him the whole story slow — the drag-mark, the fork on the gravel, and the long-toed prints that went into the water and didn't come out.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:foldstead kitchen",
+      "evidence": "The kitchen was full of men by the time the fire was stoked",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead.foldstead_kitchen",
+     "places": 43,
+     "created": [
+      "loc.harl_foldstead.foldstead_kitchen<loc.harl_foldstead"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit@loc.harl_foldstead.foldstead_kitchen"
+     ]
+    },
+    "checked": {
+     "at": "loc.harl_foldstead.foldstead_kitchen",
+     "places": 43,
+     "created": [
+      "loc.harl_foldstead.foldstead_kitchen<loc.harl_foldstead"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit:kept@loc.harl_foldstead.foldstead_kitchen"
+     ]
+    }
+   },
+   {
+    "turn": 116,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take my gear and tell the boy we're going down to the pool now while it's still first light — keep behind the crook and low at the water's edge like we agreed.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.long_flat_pool_on_the_beck",
+      "evidence": "The pool came up out of the mist the way it had yesterday — flat, wide, patient",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.long_flat_pool_on_the_beck",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 118,
+    "reproduced": true,
+    "differs": false,
+    "player": "I signal the boy to back away with me, low and slow behind the crook, then take Harl's bent fork and start up the trail before the rising pool cuts off our way back — four wolves is more than I'll fig",
+    "arrivals": [
+     {
+      "seq": 4,
+      "at": "loc.harl_foldstead",
+      "evidence": "The foldstead came out of the mist at last with its chimney smoking",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 120,
+    "reproduced": true,
+    "differs": false,
+    "player": "I gather my gear and head down the trail with the boy and the dogs to the miller's place, to report what we found at the pool — the drag, the fork, the wolves that wouldn't feed.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "realm.valedorn_crown.broken_mill_on_the_weir_stream",
+      "evidence": "The mill came up out of the mist before the sound of it did — the broken mill on the weir stream",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "realm.valedorn_crown.broken_mill_on_the_weir_stream",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "realm.valedorn_crown.broken_mill_on_the_weir_stream",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "realm.valedorn_crown.broken_mill_on_the_weir_stream",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 123,
+    "reproduced": true,
+    "differs": false,
+    "player": "I set out up the hillside trail with the boy and the dogs, making for the high west grazing under the ridge line where the wolves are pulling the flocks.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.the_high_fold",
+      "evidence": "They came up onto the high west edge by late morning",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.the_high_fold",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_high_fold",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_high_fold",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 130,
+    "reproduced": true,
+    "differs": false,
+    "player": "I ease back down the track to the fold and find the farmer to tell him the four wolves have gone up toward the ridge and the snare wire, and ask whether anyone will watch the breach tonight.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.harl_foldstead",
+      "evidence": "the fold's lights firmed up as the hill fell away behind him",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 134,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Harl I'll take the watching — I'll walk up to the wire this morning and report what the iron did — then shoulder my gear and start up the hill toward the snare wire.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail",
+      "evidence": "The snire lay on the straight where they'd set it, between two stones the size of milking stools",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 143,
+    "reproduced": true,
+    "differs": false,
+    "player": "I climb the hillside trail toward the ridge, taking the boot-width ledge slow with the drop on my left.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:ridge side of the hillside trail",
+      "evidence": "The slump passed at his right shoulder and then the ground opened. The ridge side came up gentle after that",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 144,
+    "reproduced": true,
+    "differs": false,
+    "player": "I climb on past the slump along the hillside trail toward the ridge side.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:ridge side of the hillside trail",
+      "evidence": "the ground opened. The ridge side came up gentle after that — a peat-and-heather stair with boulders scattered down it like dropped crockery",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.ridge_side_of_the_hillside_trail",
+     "places": 43,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail.ridge_side_of_the_hillside_trail<loc.snare_set_among_the_boulders_on_the_hillside_trail"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.ridge_side_of_the_hillside_trail",
+     "places": 43,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail.ridge_side_of_the_hillside_trail<loc.snare_set_among_the_boulders_on_the_hillside_trail"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.ridge_side_of_the_hillside_trail",
+     "places": 43,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail.ridge_side_of_the_hillside_trail<loc.snare_set_among_the_boulders_on_the_hillside_trail"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 145,
+    "reproduced": true,
+    "differs": false,
+    "player": "I follow the broad tread up along the ridge trail toward the mist line, watching for the pack.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:mist line on the ridge trail",
+      "evidence": "The mist line reached him before he reached it — a cold thickening, then a grey he could stand in.",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail",
+     "places": 44,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail<loc.snare_set_among_the_boulders_on_the_hillside_trail"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail",
+     "places": 44,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail<loc.snare_set_among_the_boulders_on_the_hillside_trail"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail",
+     "places": 44,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail<loc.snare_set_among_the_boulders_on_the_hillside_trail"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 146,
+    "reproduced": true,
+    "differs": true,
+    "player": "I leave the trail and climb up-slope toward the greenish glow among the rocks.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:glowing bead above the marked boulder",
+      "evidence": "He stopped on the last slab before the rise, out in the open, a stone's throw off, and looked.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail",
+     "places": 44,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.glowing_bead_above_the_marked_boulder",
+     "places": 45,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail.glowing_bead_above_the_marked_boulder<loc.snare_set_among_the_boulders_on_the_hillside_trail"
+     ],
+     "refused": [],
+     "c_open": [
+      "area@loc.snare_set_among_the_boulders_on_the_hillside_trail.glowing_bead_above_the_marked_boulder"
+     ]
+    },
+    "checked": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.glowing_bead_above_the_marked_boulder",
+     "places": 45,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail.glowing_bead_above_the_marked_boulder<loc.snare_set_among_the_boulders_on_the_hillside_trail"
+     ],
+     "refused": [],
+     "c_open": [
+      "area:kept@loc.snare_set_among_the_boulders_on_the_hillside_trail.glowing_bead_above_the_marked_boulder"
+     ]
+    }
+   },
+   {
+    "turn": 148,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk on up the ridge trail, past the old cairn and its carved ring, following the broad tread into the deep of the mist.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:high round hollow above the mist line",
+      "evidence": "The lane of rock narrowed, and turned, and opened. The hollow was round and shallow, ringed all the way around by standing slabs",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail.high_round_hollow_above_the_mist_line",
+     "places": 45,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail.high_round_hollow_above_the_mist_line<loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail.high_round_hollow_above_the_mist_line",
+     "places": 45,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail.high_round_hollow_above_the_mist_line<loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail.high_round_hollow_above_the_mist_line",
+     "places": 45,
+     "created": [
+      "loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail.high_round_hollow_above_the_mist_line<loc.snare_set_among_the_boulders_on_the_hillside_trail.mist_line_on_the_ridge_trail"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 152,
+    "reproduced": true,
+    "differs": false,
+    "player": "I head down the trail to the foldsteads and find Harl to report the snare line untouched and ask if she's seen any wolves.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.harl_foldstead",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.harl_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.harl_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.harl_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 154,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"I'll follow where it took Dancer — down by the beck — and see what I can find before dark. Show me where the boy saw it.\"",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.beck_bank_below_the_foldstead",
+      "evidence": "Harl led him... The ground flattened toward the water... Alaric and Harl arrived at the beck bank below the foldstead",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 157,
+    "reproduced": true,
+    "differs": false,
+    "player": "I wade in only as deep as feels safe along the gravel bar, following the fur trail toward the deep water to see what lies under the surface.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.beck_bank_below_the_foldstead",
+      "evidence": "the fur line guided him — a wisp on a stone, then another, the trail a dragged shoulder would leave, straight out toward where the bar went down into dark",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 158,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"I'll take the watching tonight and check the wire come first light — but I want a look up that ridge after, so keep the broth hot when I come down.\"",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.snare_set_among_the_boulders_on_the_hillside_trail",
+      "evidence": "First light found the hill cold and clear... The wire ran where Harl had set it on the hillside trail",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.beck_bank_below_the_foldstead",
+     "places": 45,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   }
+  ],
+  "turns_with_arrive": 52,
+  "reproduced": 52,
+  "strict_open_differ": 5,
+  "open_checked_differ": 0,
+  "strict_checked_differ": 5
+ },
+ {
+  "run": "C2/20261204-200722Z-travel_abc2",
+  "own": "open",
+  "turns": [
+   {
+    "turn": 3,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk into Alderwatch town and look for the Guild hall.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch",
+      "evidence": "He passed under the arch with a wool merchant's wagon close at his back, and the noise of the town closed around him",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 4,
+    "reproduced": true,
+    "differs": false,
+    "player": "I enter the Guild hall and look for the contract board.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 8,
+    "reproduced": true,
+    "differs": false,
+    "player": "I head out of the Guild hall and take the river road south toward the millrace ford.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch",
+      "evidence": "The doors of the Guild hall let him out into a morning that smelled of smoke and wet wool",
+      "narrated": true
+     },
+     {
+      "seq": 4,
+      "at": "realm.valedorn_crown.the_millrace_ford_below_alderwatch",
+      "evidence": "The ford lay just beyond it, a wide gravel shallow where the millrace rejoined the river",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "realm.valedorn_crown.the_millrace_ford_below_alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "realm.valedorn_crown.the_millrace_ford_below_alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "realm.valedorn_crown.the_millrace_ford_below_alderwatch",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 10,
+    "reproduced": true,
+    "differs": false,
+    "player": "I make a wide slow circle through the scrub, listening and sniffing the air for wolf sign rather than following tracks.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Rough pasture above the river bend",
+      "evidence": "He followed it up and over the rise, and there it opened out: a shelf of rough pasture above the river bend",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.rough_pasture_above_the_river_bend",
+     "places": 28,
+     "created": [
+      "loc.rough_pasture_above_the_river_bend<realm.valedorn_crown.the_millrace_ford_below_alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.rough_pasture_above_the_river_bend",
+     "places": 28,
+     "created": [
+      "loc.rough_pasture_above_the_river_bend<realm.valedorn_crown.the_millrace_ford_below_alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.rough_pasture_above_the_river_bend",
+     "places": 28,
+     "created": [
+      "loc.rough_pasture_above_the_river_bend<realm.valedorn_crown.the_millrace_ford_below_alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 14,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the ford and follow the road back toward Alderwatch, heading for the Guild hall to turn in the wolf contract at the counter.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch",
+      "evidence": "the road beyond it ran dry and white through the scrub, back the way the morning had come — the walls of Alderwatch rising ahead. The west gate stood open to late-morning traffic",
+      "narrated": false
+     },
+     {
+      "seq": 4,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "He crossed to the counter and laid the slip down",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 17,
+    "reproduced": true,
+    "differs": false,
+    "player": "I keep the pelt and fangs myself and head out of the Guild hall down toward Mousegate to find a furrier.",
+    "arrivals": [
+     {
+      "seq": 9,
+      "at": "loc.alderwatch.mousegate",
+      "evidence": "The gate itself was a low arch where a lane called Mousegate squeezed between plaster houses",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.mousegate",
+     "places": 30,
+     "created": [
+      "loc.alderwatch.mousegate.furriers_row<loc.alderwatch.mousegate"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.mousegate",
+     "places": 30,
+     "created": [
+      "loc.alderwatch.mousegate.furriers_row<loc.alderwatch.mousegate"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.mousegate",
+     "places": 30,
+     "created": [
+      "loc.alderwatch.mousegate.furriers_row<loc.alderwatch.mousegate"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 22,
+    "reproduced": true,
+    "differs": false,
+    "player": "I head out of Mousegate down toward the river bank below the city, looking for the red kerchief on a stick.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.the_bank_below_the_city",
+      "evidence": "The kerchief showed first as a fleck of colour. It stood where the porter said it would, down by the stairs end of the bank",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.the_bank_below_the_city",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_bank_below_the_city",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_bank_below_the_city",
+     "places": 31,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 24,
+    "reproduced": true,
+    "differs": true,
+    "player": "I head west past the reed beds, walking the shingle toward the first bluff and scanning the bank and water's edge for any sign of him.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Shingle bend below the first bluff, west of the reed beds",
+      "evidence": "He came around the shoulder of the bluff that way, breathing harder than the walking asked, and stopped.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.the_bank_below_the_city",
+     "places": 32,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds",
+     "places": 33,
+     "created": [
+      "loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": [
+      "identity@loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds"
+     ]
+    },
+    "checked": {
+     "at": "loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds",
+     "places": 33,
+     "created": [
+      "loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": [
+      "identity:kept@loc.shingle_bend_below_the_first_bluff_west_of_the_reed_beds"
+     ]
+    }
+   },
+   {
+    "turn": 27,
+    "reproduced": true,
+    "differs": false,
+    "player": "I pick up the wooden comb and take it, then continue west toward the wood smoke on the rise.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "new:Eel camp on the rise",
+      "evidence": "the smoke resolved at last into a camp of round-topped hurdles roofed with sacking, three of them",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.eel_camp_on_the_rise",
+     "places": 34,
+     "created": [
+      "loc.eel_camp_on_the_rise<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.eel_camp_on_the_rise",
+     "places": 34,
+     "created": [
+      "loc.eel_camp_on_the_rise<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.eel_camp_on_the_rise",
+     "places": 34,
+     "created": [
+      "loc.eel_camp_on_the_rise<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 32,
+    "reproduced": true,
+    "differs": false,
+    "player": "I continue down the bank along the marked stretch, toward the water stairs side.",
+    "arrivals": [
+     {
+      "seq": 5,
+      "at": "new:the water stairs landing",
+      "evidence": "The stairs came up on them faster than the walking promised",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.the_water_stairs_landing",
+     "places": 35,
+     "created": [
+      "loc.the_water_stairs_landing<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_water_stairs_landing",
+     "places": 35,
+     "created": [
+      "loc.the_water_stairs_landing<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_water_stairs_landing",
+     "places": 35,
+     "created": [
+      "loc.the_water_stairs_landing<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 35,
+    "reproduced": true,
+    "differs": false,
+    "player": "I start up the towpath toward Meerley to ask at the boatmen's house there, keeping an eye out for Cael's Bend mill race on the way.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:landslip on the towpath",
+      "evidence": "the ground rose away from the water into rough grazing, and that was where the road stopped being empty",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.landslip_on_the_towpath",
+     "places": 38,
+     "created": [
+      "loc.landslip_on_the_towpath<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.landslip_on_the_towpath",
+     "places": 38,
+     "created": [
+      "loc.landslip_on_the_towpath<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.landslip_on_the_towpath",
+     "places": 38,
+     "created": [
+      "loc.landslip_on_the_towpath<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 37,
+    "reproduced": true,
+    "differs": false,
+    "player": "I nod. \"A missing man, first — the coin's his sister's, not the Guild's. I'll be going, then, unless you want to walk with me.\" I set off up the towpath past them.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.the_mill_race_at_caels_bend",
+      "evidence": "At Cael's Bend the path dropped toward the water and the mill race showed itself plain",
+      "narrated": true
+     },
+     {
+      "seq": 7,
+      "at": "loc.meerley",
+      "evidence": "in the late afternoon Meerley came up out of the river's haze — two streets, a drying green hung with nets, and a long grey slip running into the water",
+      "narrated": true
+     },
+     {
+      "seq": 8,
+      "at": "loc.meerley.the_boatmens_house_at_the_slip",
+      "evidence": "The boatmen's house stood where the woman had said, tar-smell and a slate roof, a wide door standing open on lamplight",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 38,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 38,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 38,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 41,
+    "reproduced": true,
+    "differs": false,
+    "player": "I stand and thank Frike, telling him I'll come back at first light for his weir walk, then go with the boatman to see the ring-stone mooring above the drying green before dark.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+      "evidence": "\"Drying green,\" the boatman said, and there it was under the last of the light",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 40,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 40,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 40,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 43,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank the boatman and walk back up the street to find a bed and supper at an inn before dark, since I mean to be at Frike's weir at first light.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "new:the inn with the painted eel and tankard",
+      "evidence": "the inn was the only house with a sign — a painted eel curled around a tankard — and the door stood open",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 41,
+     "created": [
+      "loc.meerley.the_inn_with_the_painted_eel_and_tankard<loc.meerley"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 41,
+     "created": [
+      "loc.meerley.the_inn_with_the_painted_eel_and_tankard<loc.meerley"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 41,
+     "created": [
+      "loc.meerley.the_inn_with_the_painted_eel_and_tankard<loc.meerley"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 44,
+    "reproduced": true,
+    "differs": false,
+    "player": "I put two silver on the table. \"That's mine — ale with the supper, and the back room.\"",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:the back room",
+      "evidence": "the innkeeper nodded him down the passage at the end of the room",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 41,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 41,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 41,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 46,
+    "reproduced": true,
+    "differs": false,
+    "player": "I leave a copper for the bread and walk down to the lower weir to find Frike for the weir walk.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.meerley.frikes_lower_weir",
+      "evidence": "Past the last house the ground opened into rough grass shelving down to the water, and the sound of the weir grew from a mutter into a steady pouring talk.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 48,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank Bess and sit on the dry stone by the bank to wait for Frike at the mill race.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.the_mill_race_at_caels_bend",
+      "evidence": "The mill race at Cael's Bend announced itself before the mill did ... He found the dry stone Bess had promised, a flat slab in the sun above the race, and sat",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.the_mill_race_at_caels_bend",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_mill_race_at_caels_bend",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_mill_race_at_caels_bend",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 50,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Frike I'll walk it with him now if he'll lead, and ask him to show me the ring-stone on the way up to the crest.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+      "evidence": "The ring-stone stood where the ground flattened above the drying green",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 51,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Frike I'm ready and follow him up to walk the wet crest of the lower weir, watching for the footprints he mentioned and anything the slime gives up.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.meerley.frikes_lower_weir",
+      "evidence": "Frike stepped down off the bank onto the crest itself... Alaric went behind him",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 56,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Frike I'm ready, and walk with him up to the drying green to see the ring-stone with the tar on it.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+      "evidence": "They went up the bank path, Frike leading",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 41,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 57,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank Frike and head into the village to find the herring man's family and tell them what I saw: the rope under the split willow, tied off when it went in, end cut.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.meerley",
+      "evidence": "The village opened up past the green rails — wet cobbles, a woman scrubbing a doorstep, gulls working the fish waste behind the covered market",
+      "narrated": true
+     },
+     {
+      "seq": 5,
+      "at": "new:the low house with the upturned punt",
+      "evidence": "down a lane that smelled of coal smoke and fish scales to the house with the punt overhead — a woman opened to his knock",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 42,
+     "created": [
+      "loc.meerley.the_low_house_with_the_upturned_punt<loc.meerley"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 42,
+     "created": [
+      "loc.meerley.the_low_house_with_the_upturned_punt<loc.meerley"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 42,
+     "created": [
+      "loc.meerley.the_low_house_with_the_upturned_punt<loc.meerley"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 59,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Maren I'll fetch the rope up if it can be fetched, and I head back down the bank path toward the split willow to try it.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.the_bank_below_the_city",
+      "evidence": "the root walked out over the water as Frike had said",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.the_bank_below_the_city",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_bank_below_the_city",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_bank_below_the_city",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 60,
+    "error": "Decision Ownership: object.move wrote pc.inventory (object.moved) without passing its gate envelope.give or player.take or player.give"
+   },
+   {
+    "turn": 63,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Maren I'll keep off the green and slip down the back lane past Frike's to watch from there which way the frieze fellow goes when he gives up.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:the back lane behind the punt sheds",
+      "evidence": "Go on. The lane behind the punt sheds won't put you in anyone's eye.",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 66,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Maren plainly that I'll take the boatman up on his offer to walk me to the drying green and point out the ring-stone mooring.",
+    "arrivals": [
+     {
+      "seq": 4,
+      "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+      "evidence": "He stopped where the ground lifted above the green, where a line of great flat stones ran out toward the water — the drovers' moorings",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 68,
+    "reproduced": true,
+    "differs": false,
+    "player": "I choose going out now, while the water's up — pole me back to the brown backwater under the willows and I'll look again.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:the brown backwater under the willows",
+      "evidence": "the brown backwater opened off to the side under the willows",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.the_brown_backwater_under_the_willows",
+     "places": 43,
+     "created": [
+      "loc.the_brown_backwater_under_the_willows<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_brown_backwater_under_the_willows",
+     "places": 43,
+     "created": [
+      "loc.the_brown_backwater_under_the_willows<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_brown_backwater_under_the_willows",
+     "places": 43,
+     "created": [
+      "loc.the_brown_backwater_under_the_willows<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 71,
+    "reproduced": true,
+    "differs": false,
+    "player": "We'll take the stone with us — pole us back to the moorings, Frike; Maren should see this before we talk about the weir walk.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+      "evidence": "He brought the punt alongside the step",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 43,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 43,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+     "places": 43,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 72,
+    "reproduced": true,
+    "differs": false,
+    "player": "I pick up the sinker stone and walk down to the low house with the upturned punt to find Maren.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+      "evidence": "The low house sat close to the bank, one side of it given over to the upturned punt leaning on its posts",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 43,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 43,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 43,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 75,
+    "reproduced": true,
+    "differs": true,
+    "player": "I walk back up to the green to have a look at the frieze man for myself.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:the drying green",
+      "evidence": "He kept to the edge first, where the drying racks stood, and when Alaric came off the racks and onto the open green",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 43,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_drying_green",
+     "places": 44,
+     "created": [
+      "loc.meerley.the_drying_green<loc.meerley"
+     ],
+     "refused": [],
+     "c_open": [
+      "area@loc.meerley.the_drying_green"
+     ]
+    },
+    "checked": {
+     "at": "loc.meerley.the_drying_green",
+     "places": 44,
+     "created": [
+      "loc.meerley.the_drying_green<loc.meerley"
+     ],
+     "refused": [],
+     "c_open": [
+      "area:kept@loc.meerley.the_drying_green"
+     ]
+    }
+   },
+   {
+    "turn": 79,
+    "reproduced": true,
+    "differs": true,
+    "player": "\"Fair enough — I'll fetch it. Give me a quarter hour and you can read the knots where you stand.\" I head back to Maren's to get the rope.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.the_brown_backwater_under_the_willows",
+      "evidence": "the backwater showed itself — a brown pocket of slack water pinched behind the flood",
+      "narrated": true
+     },
+     {
+      "seq": 6,
+      "at": "loc.meerley.the_drying_green",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_drying_green",
+     "places": 44,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_drying_green",
+     "places": 44,
+     "created": [],
+     "refused": [],
+     "c_open": [
+      "area@loc.the_brown_backwater_under_the_willows"
+     ]
+    },
+    "checked": {
+     "at": "loc.meerley.the_drying_green",
+     "places": 44,
+     "created": [],
+     "refused": [],
+     "c_open": [
+      "area:kept@loc.the_brown_backwater_under_the_willows"
+     ]
+    }
+   },
+   {
+    "turn": 85,
+    "error": "Decision Ownership: object.move wrote pc.inventory (object.moved) without passing its gate envelope.give or player.take or player.give"
+   },
+   {
+    "turn": 90,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the horn lantern and the half loaf from the shelf, thank Maren softly, and slip out to find a bed for the night.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 93,
+    "reproduced": true,
+    "differs": false,
+    "player": "I head out to the slip and knock soft on Maren's door before the fog is fully gone.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_boatmens_house_at_the_slip",
+      "evidence": "He knocked soft, twice, on the doorframe.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 94,
+    "reproduced": true,
+    "differs": false,
+    "player": "I finish the bowl and thank her, then walk up to the weir face to find Frike before the light is fully on him — and tell her I'm minded to walk the weir this morning.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.meerley.frikes_lower_weir",
+      "evidence": "Frike was at the weir face as Maren had said — broad figure bent at the crest",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 95,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell Frike I'll walk the backwater under the willows — that's where the watcher's been sitting, and where a rope might show what it's for.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.the_brown_backwater_under_the_willows",
+      "evidence": "the backwater came into view through the willow stems as a brown mirror",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.the_brown_backwater_under_the_willows",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_brown_backwater_under_the_willows",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_brown_backwater_under_the_willows",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 98,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the rope back off the sill and carry it down the bank path to the boatmen's house at the slip, to have them count the spool against it.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.meerley.the_boatmens_house_at_the_slip",
+      "evidence": "until the slip opened ahead — the low house, the upturned punt in the yard",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 102,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Then the errand's done without the walk — I'll tell Frike: the frieze man watches the weir face, south side, the flat stone above the reeds. And if the kitchen's firing, this man says he pays for a m",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "new:the kitchen of the boatmen's house",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 104,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank Maren for the meal and set out to find Frike at the lower weir, to tell him myself: the frieze man watches the weir face, south side, flat stone above the reeds — and he says whatever's sunk u",
+    "arrivals": [
+     {
+      "seq": 5,
+      "at": "loc.meerley.frikes_lower_weir",
+      "evidence": "The lower weir was a walk along the bank past the moorings",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 106,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"I'll go and see the green now, since low water won't wait — thanks for the pointing. See you at first light, Frike.\" I walk upstream past the second bend of willows to the drying green and examine th",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_drying_green",
+      "evidence": "the bank opened onto the shingle shelf, broad and pale, strewn with nets hung over pegs",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_drying_green",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_drying_green",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_drying_green",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 108,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the two oilskin bags from under the stern seat, then leave the punt where it lies and head back out to Frike to tell him about the hidden punt and the cut line.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.meerley.frikes_lower_weir",
+      "evidence": "Frike was still at the sill when Alaric came down the bank",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 109,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Give me that rope spool, Frike, and I'll take it to the boatmen's house at the slip now for the tally count.\" I hold out my hand for the spool.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.meerley.the_boatmens_house_at_the_slip",
+      "evidence": "The walk up to the slip took the path along the bank... and the boatmen's house stood where it always stood, door open to the river for the heat",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 112,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"I'll head back to Frike now with that word about the stone — and I'll keep an eye out for the frieze man on my way up the bank.\" I take the tarred rope coil from its nail? No — I leave it, and go.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.frikes_lower_weir",
+      "evidence": "The lower weir came to him out of the trees the way it had yesterday: the long sloping lip of it, the race running brown and fast",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 114,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"I'll walk the race with you at first light, Frike — and I'll eat at Maren's before, since you say so. Meanwhile I'll go up the bank from the willow side and mark which stone he's on, without coming d",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_willow_bank_above_the_backwater",
+      "evidence": "He kept to the willow side as Frike had said, low among the roots",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_willow_bank_above_the_backwater",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_willow_bank_above_the_backwater",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_willow_bank_above_the_backwater",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 115,
+    "reproduced": true,
+    "differs": false,
+    "player": "I mark the wide grey slab near the top as his watching stone and slip back down the willow side unseen, then head for Maren's to eat and wait out the night.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley",
+      "evidence": "the track to the stakes, and the stakes to the long grass slope that runs down into Meerley",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 116,
+    "reproduced": true,
+    "differs": false,
+    "player": "I knock at Maren's door and ask her for supper and a bed for the night before first light.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Maren's house",
+      "evidence": "She unhooked the chain",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 117,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"He was turned toward the race and the weir face, sitting with his back to a wind-bent thorn on the wide grey slab near the top of the bank — same spot three nights running, by his feet.\" I finish the",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.frikes_lower_weir",
+      "evidence": "Frike was at the weir face when he came down the last of the path",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 120,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Understood — I'll come to Maren's now to eat, take the horn lantern, and sleep there. First light tomorrow I meet you at the race, and I stay off that flat stone if the frieze man comes early.\"",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+      "evidence": "Maren's was the inn with the washed stone step and the smell of fish stew and woodsmoke that reached him before the door did. Inside it was dim and warm",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 122,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Twelve copper it is — I take the bed with the stew and breakfast included.\" I hand her the coin and take the lantern up to the room.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:the end room upstairs",
+      "evidence": "he goes up the narrow stairs to the room at the top, end of the hall, and enters; he sets the horn lantern on the hook",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard.the_end_room_upstairs",
+     "places": 48,
+     "created": [
+      "loc.meerley.the_inn_with_the_painted_eel_and_tankard.the_end_room_upstairs<loc.meerley.the_inn_with_the_painted_eel_and_tankard"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard.the_end_room_upstairs",
+     "places": 48,
+     "created": [
+      "loc.meerley.the_inn_with_the_painted_eel_and_tankard.the_end_room_upstairs<loc.meerley.the_inn_with_the_painted_eel_and_tankard"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard.the_end_room_upstairs",
+     "places": 48,
+     "created": [
+      "loc.meerley.the_inn_with_the_painted_eel_and_tankard.the_end_room_upstairs<loc.meerley.the_inn_with_the_painted_eel_and_tankard"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 125,
+    "reproduced": true,
+    "differs": false,
+    "player": "I pull on my boots and go downstairs for the breakfast Maren promised, then head for Frike's lower weir to meet him as agreed.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+      "evidence": "I pull on my boots and go downstairs for the breakfast Maren promised",
+      "narrated": false
+     },
+     {
+      "seq": 6,
+      "at": "loc.meerley.frikes_lower_weir",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 127,
+    "reproduced": true,
+    "differs": true,
+    "player": "I follow Frike along the dry side of the weir and ask, \"Doret's been asking about coin and passengers — what do you make of that?\"",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_drying_green",
+      "evidence": "he did stop, at the lip of the green, and looked down at the shingle the way other men read a page",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 48,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_drying_green",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": [
+      "area@loc.meerley.the_drying_green"
+     ]
+    },
+    "checked": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 48,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": [
+      "area:refused@loc.meerley.the_drying_green"
+     ]
+    }
+   },
+   {
+    "turn": 128,
+    "reproduced": true,
+    "differs": true,
+    "player": "I follow Frike onto the drying green and crouch to look at what the backwater gave up.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.the_brown_backwater_under_the_willows",
+      "evidence": "Frike led him along the shingle's upper edge to where the backwater curled slow behind the green, a slack brown eye of water ringed with silt the freshet had left",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_drying_green",
+     "places": 48,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_brown_backwater_under_the_willows",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": [
+      "area@loc.the_brown_backwater_under_the_willows"
+     ]
+    },
+    "checked": {
+     "at": "loc.the_brown_backwater_under_the_willows",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": [
+      "area:kept@loc.the_brown_backwater_under_the_willows"
+     ]
+    }
+   },
+   {
+    "turn": 130,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the rope from indoors and head to the boatmen's house at the slip to have them count the spool against the tallies.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_boatmens_house_at_the_slip",
+      "evidence": "the boatmen's house at the slip sat low against the bank, tar-black beams and a door worn pale at shoulder height",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 133,
+    "reproduced": true,
+    "differs": false,
+    "player": "I leave the rope with the boatmen and head down the bank to Doret's low house to look for the frieze-coated stranger.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+      "evidence": "the low house with the upturned punt came into view — a squat roof of river reeds",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_low_house_with_the_upturned_punt",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 136,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Seen first — but not here and not by us alone. We take it up the bank shut, and it's opened at the eel with Maren there and Frike watching, so no hand at this house is left standing next to a mystery",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+      "evidence": "The inn's smoke stood up straight... through the open door came the smell of the hearth-plate",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+     "places": 48,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 141,
+    "reproduced": true,
+    "differs": false,
+    "player": "We step out and take the green path toward the lower weir — passing the frieze man, if he shows, as two neighbors out to look at a weir — and give Frike the three things whole: Harl sold the punt at W",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.frikes_lower_weir",
+      "evidence": "The lower weir came on them by sound before sight — water going over the gate in a flat brown sheet",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 49,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 49,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.frikes_lower_weir",
+     "places": 49,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 142,
+    "reproduced": true,
+    "differs": false,
+    "player": "We go on down to the backwater to find Frike — that's where he meant to walk this morning. Keep the Wickmoor telling till we're alone with him.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.the_brown_backwater_under_the_willows",
+      "evidence": "Then the backwater opened out, brown and glass-flat under the willows, and Frike was there.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.the_brown_backwater_under_the_willows",
+     "places": 49,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_brown_backwater_under_the_willows",
+     "places": 49,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_brown_backwater_under_the_willows",
+     "places": 49,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 148,
+    "reproduced": true,
+    "differs": false,
+    "player": "I cross the ford below the weir if Frike reads the stones as showing, and take the rope on to the boatmen's house at the slip — telling them the spool's end was cut by a knife from the aground punt, a",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_boatmens_house_at_the_slip",
+      "evidence": "The boatmen's house showed its smoke first, then its open door.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "realm.valedorn_crown",
+     "places": 49,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "realm.valedorn_crown",
+     "places": 49,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "realm.valedorn_crown",
+     "places": 49,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 149,
+    "reproduced": true,
+    "differs": false,
+    "player": "I cross the ford at the white stones and go on to the boatmen's house at the slip, where I tell them the rope was cut from the aground punt by a knife and name Doret as the source of the reading.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.meerley.the_boatmens_house_at_the_slip",
+      "evidence": "the slip came into view with its boatmen's house sitting above the water, door open, smoke standing straight",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 49,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 49,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.meerley.the_boatmens_house_at_the_slip",
+     "places": 49,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 153,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the coil of tarred rope as proof, then leave the slip for the market to buy bread and something for the bag before setting out down the water.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:market in Meerley",
+      "evidence": "Meerley opened out around it — the smell of woodsmoke giving way to the smell of the market square",
+      "narrated": true
+     },
+     {
+      "seq": 4,
+      "at": "new:mill hamlet on the river bend",
+      "evidence": "the bank path came down to a hamlet strung along a bend — a mill with its wheel turning slow, three houses, and an inn with a red lamp",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.mill_hamlet_on_the_river_bend",
+     "places": 51,
+     "created": [
+      "loc.meerley.market_in_meerley<loc.meerley",
+      "loc.mill_hamlet_on_the_river_bend<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.mill_hamlet_on_the_river_bend",
+     "places": 51,
+     "created": [
+      "loc.meerley.market_in_meerley<loc.meerley",
+      "loc.mill_hamlet_on_the_river_bend<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.mill_hamlet_on_the_river_bend",
+     "places": 51,
+     "created": [
+      "loc.meerley.market_in_meerley<loc.meerley",
+      "loc.mill_hamlet_on_the_river_bend<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 154,
+    "reproduced": true,
+    "differs": true,
+    "player": "I go into the inn with the red lamp, meaning to ask for supper, a bed, and bread for the bag in the morning.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:the inn with the red lamp",
+      "evidence": "The door of the inn opened on warmth and lamplight and the smell of a goose or something like it browning somewhere behind.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.mill_hamlet_on_the_river_bend",
+     "places": 51,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.mill_hamlet_on_the_river_bend.the_inn_with_the_red_lamp",
+     "places": 52,
+     "created": [
+      "loc.mill_hamlet_on_the_river_bend.the_inn_with_the_red_lamp<loc.mill_hamlet_on_the_river_bend"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit@loc.mill_hamlet_on_the_river_bend.the_inn_with_the_red_lamp"
+     ]
+    },
+    "checked": {
+     "at": "loc.mill_hamlet_on_the_river_bend.the_inn_with_the_red_lamp",
+     "places": 52,
+     "created": [
+      "loc.mill_hamlet_on_the_river_bend.the_inn_with_the_red_lamp<loc.mill_hamlet_on_the_river_bend"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit:kept@loc.mill_hamlet_on_the_river_bend.the_inn_with_the_red_lamp"
+     ]
+    }
+   }
+  ],
+  "turns_with_arrive": 60,
+  "reproduced": 58,
+  "strict_open_differ": 6,
+  "open_checked_differ": 1,
+  "strict_checked_differ": 5
+ },
+ {
+  "run": "CM/20261204-195302Z-travel_abc2",
+  "own": "checked",
+  "turns": [
+   {
+    "turn": 3,
+    "reproduced": true,
+    "differs": false,
+    "player": "I start walking along the road toward Alderwatch's gates, keeping an eye out for travelers or a handy notice board.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch",
+      "evidence": "The gate stood open.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 4,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk through the western gate and ask one of the wardens where the local Guild hall is.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:Fountain square with the spear",
+      "evidence": "The second crossing opened into a wider square with the promised fountain at its middle",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 5,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk into the Guild hall and look for the contract board.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 11,
+    "reproduced": true,
+    "differs": false,
+    "player": "I shake my head at the woman: 'Came up the west road myself, but saw no tall man with a red scarf. Sorry.' Then I agree to the hunter's plan — he walks me to the ford with the stave.",
+    "arrivals": [
+     {
+      "seq": 4,
+      "at": "realm.valedorn_crown.thornwell_ford",
+      "evidence": "Thornwell Ford was a wide stony shallowing of the river",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "realm.valedorn_crown.thornwell_ford",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "realm.valedorn_crown.thornwell_ford",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "realm.valedorn_crown.thornwell_ford",
+     "places": 27,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 18,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tell the big ferry-man I'll take the one-and-a-half copper crossing alone, and leave the adder on the bank for the crows.",
+    "arrivals": [
+     {
+      "seq": 6,
+      "at": "new:Thornwell Ford, north bank",
+      "evidence": "The keel ground shingle on the far side",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.thornwell_ford_north_bank",
+     "places": 28,
+     "created": [
+      "loc.thornwell_ford_north_bank<realm.valedorn_crown.thornwell_ford"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.thornwell_ford_north_bank",
+     "places": 28,
+     "created": [
+      "loc.thornwell_ford_north_bank<realm.valedorn_crown.thornwell_ford"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.thornwell_ford_north_bank",
+     "places": 28,
+     "created": [
+      "loc.thornwell_ford_north_bank<realm.valedorn_crown.thornwell_ford"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 19,
+    "reproduced": true,
+    "differs": false,
+    "player": "I step off onto the gravel, thank the ferry-man, and head north along the road toward Alderwatch.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch",
+      "evidence": "The west gate stood open yet",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 20,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk through the west gate and head for the Guild hall to turn in the adder contract.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "The Guild hall stood a few doors past the watering trough",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 24,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the slip and head out through the river gate, west along the towpath past the tanneries toward Riverside Weir.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.verge.riverside_weir",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.verge.riverside_weir",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.verge.riverside_weir",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.verge.riverside_weir",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 25,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"I walked it — the crossing's sound, dry-shod all the way across.\" I show Ostley the Guild slip, then turn back east along the towpath to the Guild hall to hand in the weir contract.",
+    "arrivals": [
+     {
+      "seq": 8,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 28,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 28,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the clerk's advice and head up the hill to the Sign of the Coopered Door to ask Maren for a bed for the night.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+      "evidence": "The Coopered Door announced itself by its sign",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 34,
+    "reproduced": true,
+    "differs": true,
+    "player": "I take the key and climb the little stair past the kitchen door to the back room, planning to wait there until the supper bell.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:back room of the Coopered Door",
+      "evidence": "He set the key on the sill and sat",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+     "places": 30,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+     "places": 31,
+     "created": [
+      "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door<loc.alderwatch.the_sign_of_the_coopered_door"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit@loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door"
+     ]
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+     "places": 31,
+     "created": [
+      "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door<loc.alderwatch.the_sign_of_the_coopered_door"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit:kept@loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door"
+     ]
+    }
+   },
+   {
+    "turn": 35,
+    "reproduced": true,
+    "differs": false,
+    "player": "When the supper bell rings, I go back down to the common room and take my ham supper.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:common room of the Coopered Door",
+      "evidence": "The bell was a handbell, rung three times in the yard, and the common room had filled while he waited.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+     "places": 32,
+     "created": [
+      "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door<loc.alderwatch.the_sign_of_the_coopered_door"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+     "places": 32,
+     "created": [
+      "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door<loc.alderwatch.the_sign_of_the_coopered_door"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+     "places": 32,
+     "created": [
+      "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door<loc.alderwatch.the_sign_of_the_coopered_door"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 38,
+    "reproduced": true,
+    "differs": false,
+    "player": "Maren, I'll take the lantern — a candle of tallow for it. Then I head south out of town toward the reed beds and Harph's tannery yard.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "new:sluice wall by the reed beds",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.sluice_wall_by_the_reed_beds",
+     "places": 34,
+     "created": [
+      "loc.alderwatch.sluice_wall_by_the_reed_beds<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.sluice_wall_by_the_reed_beds",
+     "places": 34,
+     "created": [
+      "loc.alderwatch.sluice_wall_by_the_reed_beds<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.sluice_wall_by_the_reed_beds",
+     "places": 34,
+     "created": [
+      "loc.alderwatch.sluice_wall_by_the_reed_beds<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 43,
+    "reproduced": true,
+    "differs": false,
+    "player": "I leave the carcass to the other two eels and slip away from the wall, quiet and low, heading back toward town.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch",
+      "evidence": "he was under the arch with the watchman's brazier guttering and the smell of the town closing round him again",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 44,
+    "reproduced": true,
+    "differs": false,
+    "player": "I knock softly at the Coopered Door and ask Maren for my room key — I'm back for the night.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+      "evidence": "I knock softly at the Coopered Door",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 34,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 34,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 34,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 45,
+    "reproduced": true,
+    "differs": true,
+    "player": "I head to the Sign of the Coopered Door, and once there I ask Maren for my room key and a bed for the night.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+      "evidence": "the Coopered Door's lamp was hanging over its own door ... when the bolt went back, Maren opened it properly",
+      "narrated": false
+     },
+     {
+      "seq": 3,
+      "at": "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+      "evidence": "She stood aside. The common room was banked and dark",
+      "narrated": false
+     },
+     {
+      "seq": 10,
+      "at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+      "evidence": "the stair up to the back room narrow and black, and the night's business, at last, was done",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+     "places": 34,
+     "created": [],
+     "refused": [
+      "passage",
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+     "places": 34,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": [
+      "null@loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+      "null@loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door"
+     ]
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+     "places": 34,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": [
+      "null:kept@loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+      "null:kept@loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door"
+     ]
+    }
+   },
+   {
+    "turn": 47,
+    "reproduced": true,
+    "differs": false,
+    "player": "I head downstairs to the common room, order breakfast from Maren, and ask her the best place in town to sell eel hides and wolf pelts.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+      "evidence": "The stair let him down into the smell of frying pork",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 49,
+    "reproduced": true,
+    "differs": false,
+    "player": "I eat my porridge, thank Maren, and head out to find the furrier off the market square with the red awning to sell my wolf pelts.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.alderwatch.furrier_off_the_market_square",
+      "evidence": "two doors past the farrier's, the red awning over a low front with a rack of hides on trestles; inside, the dim front room",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.furrier_off_the_market_square",
+     "places": 35,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.furrier_off_the_market_square",
+     "places": 35,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.furrier_off_the_market_square",
+     "places": 35,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 57,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the three scales back off the counter and thank him, then head south past the last houses toward Harph's tannery yard on the reed flats.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Road bend through the alders at the reed flats",
+      "evidence": "Where the walls ended and the reed flats began, the road bent through a screen of stunted alders, and the men were in it",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.furrier_off_the_market_square",
+     "places": 35,
+     "created": [],
+     "refused": [
+      "road_halt"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.furrier_off_the_market_square",
+     "places": 35,
+     "created": [],
+     "refused": [
+      "road_halt"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.furrier_off_the_market_square",
+     "places": 35,
+     "created": [],
+     "refused": [
+      "road_halt"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 58,
+    "reproduced": true,
+    "differs": false,
+    "player": "I toss the big man one copper for the toll and walk south past the alders toward the reed flats.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.harphs_tannery_yard",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.harphs_tannery_yard",
+     "places": 35,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.harphs_tannery_yard",
+     "places": 35,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.harphs_tannery_yard",
+     "places": 35,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 61,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"The scales are this morning's, still damp — tell her that.\" Then I take the long way: back through the streets to the river gate, and follow the towpath west toward the weir.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.river_gate",
+      "evidence": "The river gate stood open between its stumps",
+      "narrated": true
+     },
+     {
+      "seq": 4,
+      "at": "loc.alderwatch.verge.riverside_weir",
+      "evidence": "the weir showed itself: a low spine of stone and timber laid across the river",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.verge.riverside_weir",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.verge.riverside_weir",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.verge.riverside_weir",
+     "places": 36,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 68,
+    "reproduced": true,
+    "differs": false,
+    "player": "Since I have no pelts to sell, I walk the middle of the spine as she told me, checking the crossing stones as I go.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:far bank of the weir",
+      "evidence": "then came the far bank, mud and reed and a heron standing in the shallows",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.far_bank_of_the_weir",
+     "places": 38,
+     "created": [
+      "loc.far_bank_of_the_weir<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.far_bank_of_the_weir",
+     "places": 38,
+     "created": [
+      "loc.far_bank_of_the_weir<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.far_bank_of_the_weir",
+     "places": 38,
+     "created": [
+      "loc.far_bank_of_the_weir<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 72,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk on past the tannery toward Harph's yard and ask at the gate about selling eel skins.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.harphs_tannery_yard",
+      "evidence": "The bend gave the path to the tannery yard the way the standing one must have meant it: a low gate of split oak rails in a mud-brick wall",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.harphs_tannery_yard",
+     "places": 38,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.harphs_tannery_yard",
+     "places": 38,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.harphs_tannery_yard",
+     "places": 38,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 79,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Then I'll walk by and pay my copper, or the hands, whichever they prefer. Good day, Bren.\" I leave the yard by the path toward the bend past the tannery fence.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:Bend Past the Tannery Fence",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence",
+     "places": 39,
+     "created": [
+      "loc.alderwatch.bend_past_the_tannery_fence<loc.alderwatch"
+     ],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence",
+     "places": 39,
+     "created": [
+      "loc.alderwatch.bend_past_the_tannery_fence<loc.alderwatch"
+     ],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence",
+     "places": 39,
+     "created": [
+      "loc.alderwatch.bend_past_the_tannery_fence<loc.alderwatch"
+     ],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 82,
+    "reproduced": true,
+    "differs": false,
+    "player": "Toll paid, I walk on past the bend along the narrow path toward the weir, watching the reed cut as I go.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:the reed cut past the tannery fence",
+      "evidence": "the path thinned into the reed cut, and Alaric went into it at a walk",
+      "narrated": true
+     },
+     {
+      "seq": 6,
+      "at": "new:the weir",
+      "evidence": "He came out the other side with the noise of the weir already in his ears",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.the_weir",
+     "places": 41,
+     "created": [
+      "loc.the_reed_cut_past_the_tannery_fence<realm.valedorn_crown",
+      "loc.the_weir<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_weir",
+     "places": 41,
+     "created": [
+      "loc.the_reed_cut_past_the_tannery_fence<realm.valedorn_crown",
+      "loc.the_weir<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_weir",
+     "places": 41,
+     "created": [
+      "loc.the_reed_cut_past_the_tannery_fence<realm.valedorn_crown",
+      "loc.the_weir<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 87,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"A use for it, aye. Point me at that ferry-man — I'll cross and ask who's been poling strangers up this bend since the toll went up.\"",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.the_ferry_crossing",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.the_ferry_crossing",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_ferry_crossing",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_ferry_crossing",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 89,
+    "reproduced": true,
+    "differs": false,
+    "player": "I place a copper in his flat palm and cross to the far side.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.far_bank_of_the_weir",
+      "evidence": "the ferry ran its nose up on gravel with a bump",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.far_bank_of_the_weir",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.far_bank_of_the_weir",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.far_bank_of_the_weir",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 91,
+    "reproduced": true,
+    "differs": false,
+    "player": "I pay the copper and take the path toward the weir.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.the_weir",
+      "evidence": "Then the trees thinned and the weir opened out whole.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.the_weir",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_weir",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_weir",
+     "places": 42,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 98,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Agreed — I'll meet the ferry at first light and ask him about the bandy-legged man's return trip. But the cold's driving me back to town tonight; shall I fetch you at dawn on the way?\"",
+    "arrivals": [
+     {
+      "seq": 5,
+      "at": "loc.alderwatch",
+      "evidence": "past the tannery the town showed its few late lamps — a tap-room's window, a watch light at the gate",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.the_weir",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_weir",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_weir",
+     "places": 42,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 99,
+    "reproduced": true,
+    "differs": false,
+    "player": "I say goodnight to Ostley and the surveyor, then walk back into town along the mill road to find lodging for the night.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch",
+      "evidence": "the town came up out of the dark by pieces … the wall itself with its one late lamp burning over the gate",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 43,
+     "created": [
+      "loc.alderwatch.west_gate_of_alderwatch<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch",
+     "places": 43,
+     "created": [
+      "loc.alderwatch.west_gate_of_alderwatch<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch",
+     "places": 43,
+     "created": [
+      "loc.alderwatch.west_gate_of_alderwatch<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 100,
+    "reproduced": true,
+    "differs": false,
+    "player": "I ask the warden to open the wicket, then walk to the Inkwell and pay two coppers for a bed for the night.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:The Inkwell",
+      "evidence": "the Inkwell's sign hung glowing over its own door before he'd gone half the block",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_inkwell",
+     "places": 44,
+     "created": [
+      "loc.alderwatch.the_inkwell<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_inkwell",
+     "places": 44,
+     "created": [
+      "loc.alderwatch.the_inkwell<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_inkwell",
+     "places": 44,
+     "created": [
+      "loc.alderwatch.the_inkwell<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 101,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the key, go up to the room, and sleep until morning.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:upstairs room at the Inkwell",
+      "evidence": "the second door on the right took the brass key with a grumble of an old lock. Inside: a cot, a chair, a jug of water on the sill",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_inkwell.upstairs_room_at_the_inkwell",
+     "places": 45,
+     "created": [
+      "loc.alderwatch.the_inkwell.upstairs_room_at_the_inkwell<loc.alderwatch.the_inkwell"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_inkwell.upstairs_room_at_the_inkwell",
+     "places": 45,
+     "created": [
+      "loc.alderwatch.the_inkwell.upstairs_room_at_the_inkwell<loc.alderwatch.the_inkwell"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_inkwell.upstairs_room_at_the_inkwell",
+     "places": 45,
+     "created": [
+      "loc.alderwatch.the_inkwell.upstairs_room_at_the_inkwell<loc.alderwatch.the_inkwell"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 103,
+    "reproduced": true,
+    "differs": true,
+    "player": "I go downstairs to the tap-room, order something warm, and ask the innkeeper whether the ferry runs at first light and where to find the ferryman.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:tap-room of the Inkwell",
+      "evidence": "The stairs set him down at the edge of the light, and the tap-room took him in the way it had the night before",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_inkwell.upstairs_room_at_the_inkwell",
+     "places": 47,
+     "created": [
+      "loc.the_ferry_crossing.hallats_stilt_house_on_the_near_bank<loc.the_ferry_crossing",
+      "loc.alderwatch.the_coopered_door<loc.alderwatch"
+     ],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell",
+     "places": 46,
+     "created": [
+      "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell<loc.alderwatch.the_inkwell"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit@loc.alderwatch.the_inkwell.tap_room_of_the_inkwell"
+     ]
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell",
+     "places": 46,
+     "created": [
+      "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell<loc.alderwatch.the_inkwell"
+     ],
+     "refused": [],
+     "c_open": [
+      "limit:kept@loc.alderwatch.the_inkwell.tap_room_of_the_inkwell"
+     ]
+    }
+   },
+   {
+    "turn": 104,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the spiced ale for two coppers, then once I've drunk it I head out to the Coopered Door to look for Hallat this evening.",
+    "arrivals": [
+     {
+      "seq": 4,
+      "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+      "evidence": "The Coopered Door stood where it had stood when he first came to it",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+     "places": 46,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+     "places": 46,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+     "places": 46,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 114,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the two-copper small room over the kitchen and pay the two coppers, then sleep until morning.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+      "evidence": "The stairs creaked... The room was small as promised: a truckle bed, a stool, a hook for his belt",
+      "narrated": false
+     },
+     {
+      "seq": 4,
+      "at": "loc.alderwatch.the_sign_of_the_coopered_door.common_room_of_the_coopered_door",
+      "evidence": "Down the stairs, through the warm bread smell, the common room stood washed and empty, chairs up on tables",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+     "places": 46,
+     "created": [],
+     "refused": [
+      "no_go",
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+     "places": 46,
+     "created": [],
+     "refused": [
+      "no_go",
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+     "places": 46,
+     "created": [],
+     "refused": [
+      "no_go",
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 115,
+    "reproduced": true,
+    "differs": false,
+    "player": "I hurry down to the water stairs, hoping to catch Hallat before he leaves without me.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.the_ferry_crossing",
+      "evidence": "six stone steps down to a landing where the river ran fast",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.the_ferry_crossing",
+     "places": 46,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_ferry_crossing",
+     "places": 46,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_ferry_crossing",
+     "places": 46,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 118,
+    "reproduced": true,
+    "differs": false,
+    "player": "I take the bow seat and hold on as Hallat pushes off. \"Down to the bend, then.\"",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.bend_past_the_tannery_fence",
+      "evidence": "\"Your bend,\" he said. \"I'll keep the boat warm a while yet, if the water's kind.\"",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence",
+     "places": 46,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence",
+     "places": 46,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence",
+     "places": 46,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 121,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk up to the hut and look closely at the door and the empty lantern-hook with its charred wick, without touching anything.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:toll men's hut at the bend",
+      "evidence": "the willows opened and the hut stood before him",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend",
+     "places": 47,
+     "created": [
+      "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend<loc.alderwatch.bend_past_the_tannery_fence"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend",
+     "places": 47,
+     "created": [
+      "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend<loc.alderwatch.bend_past_the_tannery_fence"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend",
+     "places": 47,
+     "created": [
+      "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend<loc.alderwatch.bend_past_the_tannery_fence"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 124,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Let's be off, Hallat. I'll ride with you — best not to let that one study my face any longer.\"",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.the_ferry_crossing",
+      "evidence": "The ferry landing came up plain ahead — the gravel shallows, the Coopered Door's chimneys beyond the trees",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.the_ferry_crossing",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.the_ferry_crossing",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.the_ferry_crossing",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "world_rule"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 127,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk up from the crossing into town, to the fire past the tannery where the free questions get asked.",
+    "arrivals": [
+     {
+      "seq": 4,
+      "at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+      "evidence": "he went in out of the morning and through the dim taproom",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_sign_of_the_coopered_door.back_room_of_the_coopered_door",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 129,
+    "reproduced": true,
+    "differs": false,
+    "player": "I tuck the letter away, take the room key from the table since it looks like mine, and head out to the Guild hall to see if there's a small contract worth doing before dusk.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 131,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Keep an eye out for a slip in my band then — I'll come back before dusk to check. So long, clerk.\"",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch",
+      "evidence": "The hall let him out into the light again.",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 47,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 132,
+    "reproduced": true,
+    "differs": false,
+    "player": "I head downhill to the water-front and see what talk is going there — the weir, the rope, anything about Ostley.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.the_lampside",
+      "evidence": "The Lampside opened out below the water gate, where the street bent around a long gravel strand",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.the_lampside",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_lampside",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.the_lampside",
+     "places": 47,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 137,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank the coil-hand and head for the south landing to catch Toml when the eel boats come in around three.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "new:south landing",
+      "evidence": "The south landing announced itself before he saw it: the smell of eels and river mud… a wooden jetty worn pale and slick with use",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.south_landing",
+     "places": 48,
+     "created": [
+      "loc.alderwatch.south_landing<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.south_landing",
+     "places": 48,
+     "created": [
+      "loc.alderwatch.south_landing<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.south_landing",
+     "places": 48,
+     "created": [
+      "loc.alderwatch.south_landing<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 141,
+    "reproduced": true,
+    "differs": false,
+    "player": "I follow Toml into the shed, keeping well back from the two men on the path, and find Dunny quietly among the baskets to ask about the chalk marks and the dark-hulled barge's unpaid coils.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:coil shed at the south landing",
+      "evidence": "The shed door stood open on its leather hinges. Inside it smelled of hemp and tar and river damp",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.south_landing.coil_shed_at_the_south_landing",
+     "places": 50,
+     "created": [
+      "loc.alderwatch.south_landing.coil_shed_at_the_south_landing<loc.alderwatch.south_landing",
+      "loc.alderwatch.south_landing.fire_rings_past_the_net_racks<loc.alderwatch.south_landing"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.south_landing.coil_shed_at_the_south_landing",
+     "places": 50,
+     "created": [
+      "loc.alderwatch.south_landing.coil_shed_at_the_south_landing<loc.alderwatch.south_landing",
+      "loc.alderwatch.south_landing.fire_rings_past_the_net_racks<loc.alderwatch.south_landing"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.south_landing.coil_shed_at_the_south_landing",
+     "places": 50,
+     "created": [
+      "loc.alderwatch.south_landing.coil_shed_at_the_south_landing<loc.alderwatch.south_landing",
+      "loc.alderwatch.south_landing.fire_rings_past_the_net_racks<loc.alderwatch.south_landing"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 142,
+    "reproduced": true,
+    "differs": false,
+    "player": "I slip out of the shed the quiet way I came and head for the fire rings past the net racks to find Dunny.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.south_landing.fire_rings_past_the_net_racks",
+      "evidence": "past them the ground opened to the river again, low and weedy, where three fire rings sat in the trodden grass",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.south_landing.fire_rings_past_the_net_racks",
+     "places": 50,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.south_landing.fire_rings_past_the_net_racks",
+     "places": 50,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.south_landing.fire_rings_past_the_net_racks",
+     "places": 50,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 146,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank her softly, say she was never a woman at a fire, and head along the jetty road toward the coal stacks to look for Dunny.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:coal stacks along the jetty road",
+      "evidence": "Ahead, the coal stacks rose up black and heavy in the failing light",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.south_landing.coal_stacks_along_the_jetty_road",
+     "places": 51,
+     "created": [
+      "loc.alderwatch.south_landing.coal_stacks_along_the_jetty_road<loc.alderwatch.south_landing"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.south_landing.coal_stacks_along_the_jetty_road",
+     "places": 51,
+     "created": [
+      "loc.alderwatch.south_landing.coal_stacks_along_the_jetty_road<loc.alderwatch.south_landing"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.south_landing.coal_stacks_along_the_jetty_road",
+     "places": 51,
+     "created": [
+      "loc.alderwatch.south_landing.coal_stacks_along_the_jetty_road<loc.alderwatch.south_landing"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 147,
+    "reproduced": true,
+    "differs": true,
+    "player": "I leave the barrow and purse untouched and follow the bare heel marks through the fence gap behind the third stack, calling quietly: Dunny? I have your letter.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:mud flats past the fence gap behind the third coal stack",
+      "evidence": "The gap took him through between two leaning fence posts, and the ground changed underfoot — cinder giving way to soft black mud",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.south_landing.coal_stacks_along_the_jetty_road",
+     "places": 51,
+     "created": [],
+     "refused": [
+      "passage"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+     "places": 52,
+     "created": [
+      "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": [
+      "area@loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack"
+     ]
+    },
+    "checked": {
+     "at": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+     "places": 52,
+     "created": [
+      "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack<realm.valedorn_crown"
+     ],
+     "refused": [],
+     "c_open": [
+      "area:kept@loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack"
+     ]
+    }
+   },
+   {
+    "turn": 149,
+    "reproduced": true,
+    "differs": false,
+    "player": "I wade the last few paces to the tipped lantern at the waterline and pick it up, checking whether it will light.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+      "evidence": "the water was at his shins, cold biting through the boot leather, and he bent and got both hands under the squat body of the thing and lifted it out of the muck",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+     "places": 52,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+     "places": 52,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+     "places": 52,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 152,
+    "reproduced": true,
+    "differs": false,
+    "player": "I push open the gate and walk toward their fire so they can see me, calling: hello there — have either of you seen Dunny this evening, the boy who works the coil-pots?",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.south_landing.fire_rings_past_the_net_racks",
+      "evidence": "when he cleared the shed's corner the two landing men were there",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+     "places": 52,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+     "places": 52,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.mud_flats_past_the_fence_gap_behind_the_third_coal_stack",
+     "places": 52,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 153,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk onto the jetty road past the shed and follow it toward the water, calling out for Dunny.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:end of the jetty road at the water",
+      "evidence": "the road ran out where the landing's day had run out; the barrow itself stood tipped against a post",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.end_of_the_jetty_road_at_the_water",
+     "places": 53,
+     "created": [
+      "loc.alderwatch.end_of_the_jetty_road_at_the_water<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.end_of_the_jetty_road_at_the_water",
+     "places": 53,
+     "created": [
+      "loc.alderwatch.end_of_the_jetty_road_at_the_water<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.end_of_the_jetty_road_at_the_water",
+     "places": 53,
+     "created": [
+      "loc.alderwatch.end_of_the_jetty_road_at_the_water<loc.alderwatch"
+     ],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 154,
+    "reproduced": true,
+    "differs": false,
+    "player": "The barrow is tipped and empty, so I follow the road downstream toward the lit toll hut window, lantern in hand.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend",
+      "evidence": "the toll hut stood out of the dark the way a boat does",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend",
+     "places": 53,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend",
+     "places": 53,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend",
+     "places": 53,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   }
+  ],
+  "turns_with_arrive": 52,
+  "reproduced": 52,
+  "strict_open_differ": 4,
+  "open_checked_differ": 0,
+  "strict_checked_differ": 4
+ },
+ {
+  "run": "C2/20261204-195242Z-travel_abc2",
+  "own": "open",
+  "turns": [
+   {
+    "turn": 3,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk into Alderwatch and look for the Guild hall.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch",
+      "evidence": "The road into Alderwatch ran under alders first, then past them.",
+      "narrated": true
+     },
+     {
+      "seq": 4,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "The Guild hall was not hard to find ... the double doors stood open on a long front room with a counter",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 23,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 7,
+    "reproduced": true,
+    "differs": false,
+    "player": "I thank the clerk, pocket my plate, and head out to the Green Kettle inn to ask about caravan work.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.green_kettle_inn",
+      "evidence": null,
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.green_kettle_inn",
+     "places": 26,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.green_kettle_inn",
+     "places": 26,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.green_kettle_inn",
+     "places": 26,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 11,
+    "error": "Decision Ownership: leave wrote memory (memory.recorded), which it does not own and has no gate for"
+   },
+   {
+    "turn": 13,
+    "reproduced": true,
+    "differs": false,
+    "player": "I head out of the Guild hall and take the road south toward the Corro's Ford road, looking for the turnoff to Sedge Hollow.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "realm.valedorn_crown.the_sedge_hollow_a_reedy_wet_ground_south_of_the_corros_ford_road",
+      "evidence": "Alaric stood at the mouth of the Sedge Hollow, the contract slip dry in his shirt",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "realm.valedorn_crown.the_sedge_hollow_a_reedy_wet_ground_south_of_the_corros_ford_road",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "realm.valedorn_crown.the_sedge_hollow_a_reedy_wet_ground_south_of_the_corros_ford_road",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "realm.valedorn_crown.the_sedge_hollow_a_reedy_wet_ground_south_of_the_corros_ford_road",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 18,
+    "reproduced": true,
+    "differs": false,
+    "player": "I wipe my blade clean and follow the track back out of the hollow, then take the road north to the Guild hall in Valedorn Crown to turn in the wolf contract.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch",
+      "evidence": "the walls of Alderwatch came up out of the afternoon haze",
+      "narrated": true
+     },
+     {
+      "seq": 4,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "its front room warm with lamplight and smelling of boot grease and old paper",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 30,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 22,
+    "reproduced": true,
+    "differs": false,
+    "player": "I walk out of the Guild hall and up the high street toward the Market Square and the green door of the temple of Aldaneth, keeping an eye on anyone loitering under shop awnings.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch",
+      "evidence": "The Guild hall door closed behind him on the second try, and the high street took him back up the hill",
+      "narrated": true
+     },
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+      "evidence": "The temple of Aldaneth sat where the clerk had said, off the square's far corner",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 23,
+    "reproduced": true,
+    "differs": false,
+    "player": "I ring the bell-pull by the green door and ask the healer for a cleansing and salve for the wolf bite on my arm.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "new:temple healing hall",
+      "evidence": "The green door opened... Come in before you stand there bleeding on the step.",
+      "narrated": false
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+     "places": 34,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+     "places": 34,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+     "places": 34,
+     "created": [],
+     "refused": [
+      "no_go"
+     ],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 29,
+    "reproduced": true,
+    "differs": false,
+    "player": "I step out of the temple and head for the market with the wolf pelts, to sell them to a hide merchant.",
+    "arrivals": [
+     {
+      "seq": 1,
+      "at": "loc.alderwatch.market_square",
+      "evidence": "The Market Square opened ahead of him between the gables",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.market_square",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.market_square",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.market_square",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 33,
+    "reproduced": true,
+    "differs": false,
+    "player": "\"Thanks, Tull. I'll try the Guild's counter next time,\" I say, and head for the Guild hall to see what contracts are posted.",
+    "arrivals": [
+     {
+      "seq": 2,
+      "at": "loc.alderwatch.guild_hall",
+      "evidence": "he came out into the small gravelled forecourt of the Guild hall",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.guild_hall",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   },
+   {
+    "turn": 35,
+    "reproduced": true,
+    "differs": false,
+    "player": "I ask the clerk for directions to the north road verge where the dogs have been seen, then head out along the north road.",
+    "arrivals": [
+     {
+      "seq": 3,
+      "at": "loc.alderwatch.verge",
+      "evidence": "the verge west of the second mile-stone spread wide and torn",
+      "narrated": true
+     }
+    ],
+    "strict": {
+     "at": "loc.alderwatch.verge",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.verge",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    },
+    "checked": {
+     "at": "loc.alderwatch.verge",
+     "places": 34,
+     "created": [],
+     "refused": [],
+     "c_open": []
+    }
+   }
+  ],
+  "turns_with_arrive": 10,
+  "reproduced": 9,
+  "strict_open_differ": 0,
+  "open_checked_differ": 0,
+  "strict_checked_differ": 0
+ }
+]

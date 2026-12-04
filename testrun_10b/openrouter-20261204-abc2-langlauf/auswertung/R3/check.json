@@ -1,0 +1,202 @@
+{
+ "run": "R3",
+ "confirmed": [
+  3,
+  8,
+  14,
+  17,
+  22,
+  23,
+  24,
+  26,
+  27,
+  29,
+  30,
+  31,
+  32,
+  33,
+  35,
+  37,
+  41,
+  43,
+  44,
+  45,
+  46,
+  48,
+  51,
+  56,
+  57,
+  59,
+  60,
+  61,
+  63,
+  64,
+  66,
+  68,
+  71,
+  72,
+  75,
+  79,
+  80,
+  81,
+  85,
+  90,
+  93,
+  94,
+  98,
+  99,
+  100,
+  102,
+  104,
+  106,
+  109,
+  111,
+  112,
+  114,
+  116,
+  117,
+  120,
+  122,
+  125,
+  127,
+  128,
+  130,
+  133,
+  136,
+  137,
+  139,
+  141,
+  142,
+  147,
+  148,
+  149,
+  153,
+  154,
+  156
+ ],
+ "corrections": [
+  {
+   "turn": 97,
+   "list": "movement_attempts",
+   "match": "haul the coil up the bank path to Frike at the weir face",
+   "field": "severity",
+   "to": "medium",
+   "reason": "This is a class-4 silent contradiction. The prose has him climb to the crest ('Alaric laid it across the flat sill-stones'), but the turn end and the next WHERE are 'the brown backwater under the willows', and Frike is booked as entered at the backwater. No correction or WHERE line bridges it. 'Minor' fits only a place described differently but filed correctly, and here the place is filed wrong. T59 has the same pattern (a silent contradiction healed the next turn) and was graded medium."
+  },
+  {
+   "turn": 68,
+   "list": "movement_attempts",
+   "match": "be poled by Frike back to the brown backwater under the willows",
+   "field": "error_classes",
+   "to": [
+    7
+   ],
+   "reason": "The new place loc.the_brown_backwater_under_the_willows was created with parent realm.valedorn_crown. The story puts it right below Frike's lower weir in Meerley: T53 'pole the backwater below the weir', T68 'The weir came on ... and then the brown backwater opened off to the side', T128 'where the backwater curled slow behind the green'. Its neighbour loc.meerley.the_willow_bank_above_the_backwater (T86) is filed under loc.meerley. See identity_missed."
+  },
+  {
+   "turn": 68,
+   "list": "movement_attempts",
+   "match": "be poled by Frike back to the brown backwater under the willows",
+   "field": "primary",
+   "to": true,
+   "reason": "The wrong parent originates here and nothing earlier caused it."
+  },
+  {
+   "turn": 68,
+   "list": "movement_attempts",
+   "match": "be poled by Frike back to the brown backwater under the willows",
+   "field": "severity",
+   "to": "minor",
+   "reason": "Whereabouts stay consistent. The visible effects are small: at T128 the engine line said 'he does not leave Meerley in this reply' but the booking left the Meerley subtree, and the T147 road halt between the backwater and the boatmen's house booked him at the bare realm 'Valedorn Crown'."
+  }
+ ],
+ "refuted": [
+  {
+   "turn": 4,
+   "list": "other_errors",
+   "match": "read the contract board",
+   "reason": "The wrong parent of loc.alderwatch.verge.haunted_larch_rise is speculation. The place was authored by the Guild board (place.created by:'guild', parent loc.alderwatch.verge, known:'unknown'). The only text about it is 'a warden's brass sextant, lost on a place called the Haunted Larch Rise', which gives no location, and it is never visited. Nothing in the files shows it lies elsewhere, so it should not count as a primary class-7 error. The same applies to the identity.wrong_parent entry for T4."
+  },
+  {
+   "turn": 40,
+   "list": "other_errors",
+   "match": "ask about the mooring and Frike the weir-walker",
+   "reason": "Filing loc.meerley.frikes_lower_weir under loc.meerley is borne out by the files. At T46 the weir is reached 'Past the last house the ground opened into rough grass shelving down to the water, and the sound of the weir grew'. At T104 it is 'a walk along the bank past the moorings'. The narrator's Cael's Bend geography drifts (T37 below Meerley, T42 'can't go upriver past Cael's Bend'), so it does not show the weir lies away from Meerley. This is not a wrong parent. The same applies to the identity.wrong_parent entry for T40."
+  }
+ ],
+ "missed": [
+  {
+   "list": "movement_attempts",
+   "item": {
+    "turn": 92,
+    "player_intent": "climb into the little room and sleep until morning",
+    "planner": "activity sleep until morning only; the 'climb into the little room' move dropped (same pattern as T45)",
+    "narrated": "wakes in 'the little room' with no window, comes down the stairs to the kitchen",
+    "x_report": "no moves",
+    "booked": "stays loc.meerley.the_inn_with_the_painted_eel_and_tankard; Day 3 08:00",
+    "outcome_class": 1,
+    "error_classes": [
+     "P"
+    ],
+    "primary": true,
+    "depends_on": null,
+    "severity": "minor",
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T93 leaves the inn normally. The room has no own id, so filing at inn level is consistent and harmless. The 81-120 segment does not count it, although 41-80 counted the identical T45.",
+    "evidence": "Plan [[{type: activity, kind: sleep, until: morning, quote: 'I climb into the little room and sleep until morning'}]]; prose 'Morning came up through the floorboards ... because the little room had none'"
+   }
+  },
+  {
+   "list": "unrequested_moves",
+   "item": {
+    "turn": 91,
+    "player_intent": "take bed and supper, settle by the fire while the room is made up (no move asked)",
+    "planner": "activity wait only",
+    "narrated": "after supper she 'pointed with her chin at the stair behind the kitchen. The little room was warm as promised, low over the hearth'",
+    "x_report": "no moves",
+    "booked": "stays loc.meerley.the_inn_with_the_painted_eel_and_tankard",
+    "outcome_class": 1,
+    "error_classes": [],
+    "primary": false,
+    "depends_on": null,
+    "severity": null,
+    "extra_turns_needed": 0,
+    "affects_turns": 0,
+    "follow_up": "T92 player continues 'I climb into the little room'. This in-building move is consistent with the inn booking. Unlike T44 (back room, refused no_go), X did not report it, so nothing was retracted.",
+    "evidence": "T91 prose quoted above; Booked moved []"
+   }
+  }
+ ],
+ "identity_missed": [
+  {
+   "turn": 68,
+   "kind": "wrong_parent",
+   "id": "loc.the_brown_backwater_under_the_willows",
+   "parent": "realm.valedorn_crown",
+   "expected_parent": "loc.meerley (sibling of loc.meerley.frikes_lower_weir and loc.meerley.the_willow_bank_above_the_backwater)",
+   "primary": true,
+   "severity": "minor",
+   "note": "The 41-80 identity says wrong_parent [] and 'no duplicate or wrong-parent filing'. The 81-120 segment noticed it at T95 but did not count it, and 121-160 lists none. Effects: T128 local approach under 'he does not leave Meerley in this reply' booked a place outside the Meerley subtree. At T147 the road halt between the backwater and the boatmen's house ended at the bare realm (WHERE 'Valedorn Crown', reset presence), which drives the companion loss counted at T147-T148."
+  },
+  {
+   "turn": 75,
+   "kind": "duplicates (soft overlap)",
+   "new_id": "loc.meerley.the_drying_green",
+   "existing_id": "loc.meerley.the_mooring_ring_stone_above_the_drying_green",
+   "primary": true,
+   "severity": "minor",
+   "note": "From T41 to T71 the booked ring-stone site was where the story reached 'the drying green'. At T41 \"'Drying green,' the boatman said, and there it was\", and the T56 player's 'walk ... up to the drying green to see the ring-stone' was booked to the ring-stone id. T75 created a separate drying-green site. From then on the ring-stone id is never used again. At T106 the player examines 'the iron ring-stone' (tar, rope-wear) under the drying-green id, so a return to a known spot went to a different id. There was no visible conflict, but the two ids overlap. The 41-80 and 81-120 segments both called it acceptable or 'adjacent'."
+  }
+ ],
+ "people_missed": [
+  {
+   "turn": 141,
+   "person": "fisherwoman Marow (npc.marow) re-created as npc.fisherwoman",
+   "issue": "The same fisherwoman is in the same toll quarrel with the same carter at the weir (T108: the carter says 'Half a silver, Marow'; T127: Frike mentions 'the day the carter wanted half a silver off Marow'). At T141 X sends person.new npc.fisherwoman instead of enter npc.marow, while it correctly re-enters npc.carter. The result is a duplicate person record. The 121-160 segment lists T141 as class 1 with no error.",
+   "primary": true,
+   "severity": "minor"
+  }
+ ],
+ "notes": "The evaluation is largely reliable. Every class-4, class-6/7/8 and medium finding I checked against digest.json and chat.jsonl is supported (T31, T32, T57, T59, T63, T79, T93, T97, T100, T114, T116, T120, T147, T148). A sample of more than 30 class-1 moves across all four segments holds up: story, booked id and next WHERE agree. The most frequent fault is uneven identity checking. Two speculative wrong parents (T4 Haunted Larch Rise, T40 lower weir) were counted as primary class-7 errors without file evidence, and later narration refutes the T40 one. The one real wrong parent (the brown backwater under the willows filed under the realm at T68) was declared absent in 41-80, and it explains the realm-level halt at T147. Smaller misses are a duplicate person record for Marow at T141, the in-inn room move at T91/T92 (counted at T45 but skipped here), and the drying-green/ring-stone id overlap (T75/T106). Severity grading of silent contradictions was inconsistent (T59 medium, T97 minor)."
+}

@@ -500,7 +500,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // own words are those of its record (its name, the name it is known by, where it was told to be) without the names of the
     // places it lies in ("Alderwatch" in "Alderwatch smithy" tells no smithy from the square). No word list, no model call:
     // R1 a known place the report gives by its id stands only with evidence that speaks of it (relatesTo, its own words that no
-    //    other known place of its area has in its name); else
+    //    other known place of its area has in its name, a place named after it aside; or its whole own name); else
     //    the one known place of the area whose own name the evidence names in full (covers) is where he is; else the .285
     //    refusal stands (a stone on a plinth is not the inn of that name);
     // R2 a new place whose own name and a known place's of the same area lie one within the other, where his step names that
@@ -520,14 +520,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         && !['realm', 'region', 'settlement'].includes(s.places[k].kind) && !dungeonOf(s, k) && !trueDungeonOf(s, k));
     const hasWords = (t) => !!t && relatesTo(t, t);
     /** a known place's own words that no other known place of its area has in its own name ("shop" tells no shop apart) */
+    // a place named after this one ("the ring-stone above the drying green") is no rival for its words (review of the live
+    // runs, C2-s285b T127: the drying green had no word of its own left)
     const placeMarks = (id) => {
-        const others = knownIn(new Set([areaKey(id)]), id).map(placeOwnName).join(' . ');
+        const mine = placeOwnName(id);
+        const others = knownIn(new Set([areaKey(id)]), id).map(placeOwnName).filter((n) => !(hasWords(mine) && covers(mine, n))).join(' . ');
         return placeOwnRecord(id).split(/\s+/).filter((t) => hasWords(t) && !relatesTo(t, others)).join(' ');
     };
     /** R1: the known place `id` with this arrival's evidence – {ok} it speaks of it; {to} the one place it names; {} neither */
     const evidencedPlace = (d, id, near = []) => {
         const ev = String(d?.evidence || '');
-        if (ev && relatesTo(ev, placeMarks(id))) return { ok: true };
+        if (ev && (relatesTo(ev, placeMarks(id)) || (hasWords(placeOwnName(id)) && covers(placeOwnName(id), ev)))) return { ok: true };
         const areas = new Set([id, s.scene.at, ...near].map(areaKey).filter(Boolean));
         const named = ev ? knownIn(areas, id).filter((k) => hasWords(placeOwnName(k)) && covers(placeOwnName(k), ev)) : [];
         return named.length === 1 ? { to: named[0] } : {};

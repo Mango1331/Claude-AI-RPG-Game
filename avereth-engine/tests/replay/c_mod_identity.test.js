@@ -124,6 +124,18 @@ test('C-modified R1: a known place the report gives by a wrong id – the .285 r
     for (const x of Object.values(c)) assert.equal(x.o.state.scene.at, PHYSIKER);
 });
 
+test('C-modified R1 (correction after the live runs, C2-s285b T127): a place named after a known place is no rival for its words – the known place by its id stands with evidence that names it', async () => {
+    // "the bench outside the physiker's shop on Tanner's Row" holds every word of the physiker's own name; it took them all
+    const BENCH = { id: 'loc.glassmere.the_bench_outside_the_physikers_shop_on_tanners_row', name: "the bench outside the physiker's shop on Tanner's Row", kind: 'site', parent: GLASSMERE, realm: 'realm.caelreth', tags: [], by: 'reply' };
+    const chat = () => { const c = structuredClone(IN_BATH()); c.at(-1).extra.avereth.events.push({ t: 'place.created', d: { place: BENCH } }); return c; };
+    const back = arrive(PHYSIKER, "crossed the lane into the physiker's shop");
+    const a = await three(() => turn(chat(), '*i walk over to the bench*', "He crossed the lane into the physiker's shop.", go('the bench', 'i walk over to the bench'), back));
+    assert.notEqual(a.strict.o.state.scene.at, PHYSIKER, '.285 refuses the end');
+    assert.equal(a.open.o.state.scene.at, PHYSIKER);
+    assert.equal(a.checked.o.state.scene.at, PHYSIKER, 'the evidence names the physiker: the bench takes none of its words');
+    assert.deepEqual(mods(a.checked.o), ['kept']);
+});
+
 test('C-modified R2: a known place reported again under a near name is that place (no second id) – where his step names it; another place of a shared word is not', async () => {
     const near = arrive({ new: { name: "Tanner's Row physiker", kind: 'site', parent: GLASSMERE } }, "walked up to the physiker on Tanner's Row");
     const a = await three(() => turn(IN_BATH(), "*i walk up to the physiker on Tanner's Row*", "He walked up to the physiker on Tanner's Row.", go("the physiker on Tanner's Row", "i walk up to the physiker on Tanner's Row", { relation: 'approach' }), near));

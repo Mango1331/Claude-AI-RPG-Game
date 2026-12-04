@@ -1,0 +1,151 @@
+[
+ {
+  "run": "A/20261204-172230Z-travel_abc",
+  "turns": 40,
+  "turns_with_arrive": 10,
+  "reproduced": 10,
+  "policy_same": 10,
+  "diffs": []
+ },
+ {
+  "run": "A/20261204-173519Z-travel_abc",
+  "turns": 40,
+  "turns_with_arrive": 16,
+  "reproduced": 16,
+  "policy_same": 14,
+  "diffs": [
+   {
+    "turn": 22,
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 27,
+     "refused": [
+      "passage"
+     ],
+     "open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_smithy",
+     "places": 28,
+     "refused": [],
+     "open": [
+      "identity"
+     ]
+    }
+   },
+   {
+    "turn": 36,
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 33,
+     "refused": [
+      "passage"
+     ],
+     "open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.the_milestone",
+     "places": 33,
+     "refused": [],
+     "open": [
+      null
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "run": "C/20261204-180739Z-travel_abc",
+  "turns": 40,
+  "turns_with_arrive": 15,
+  "reproduced": 15,
+  "policy_same": 14,
+  "diffs": [
+   {
+    "turn": 20,
+    "strict": {
+     "at": "loc.alderwatch.drovers_yard",
+     "places": 30,
+     "refused": [
+      "passage"
+     ],
+     "open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.verge.culvert_hedge_break",
+     "places": 31,
+     "refused": [
+      "world_rule",
+      "world_rule"
+     ],
+     "open": [
+      "identity"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "run": "C/20261204-182008Z-travel_abc",
+  "turns": 40,
+  "turns_with_arrive": 11,
+  "reproduced": 10,
+  "policy_same": 9,
+  "diffs": [
+   {
+    "turn": 4,
+    "strict": {
+     "at": "loc.alderwatch",
+     "places": 23,
+     "refused": [
+      "passage"
+     ],
+     "open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 24,
+     "refused": [],
+     "open": [
+      "identity"
+     ]
+    }
+   },
+   {
+    "turn": 5,
+    "strict": {
+     "at": "loc.alderwatch.alderwatch_market_square",
+     "places": 28,
+     "refused": [
+      "passage"
+     ],
+     "open": []
+    },
+    "open": {
+     "at": "loc.alderwatch.alderwatch_market_square.the_tallying_horn",
+     "places": 28,
+     "refused": [],
+     "open": [
+      "identity"
+     ]
+    }
+   },
+   {
+    "turn": 33,
+    "note": "own policy does not reproduce the record",
+    "recorded": {
+     "at": "loc.stone_and_turf_farmhouse_with_a_byre",
+     "refused": [
+      "no_go"
+     ]
+    },
+    "own": {
+     "at": "loc.stone_and_turf_farmhouse_with_a_byre",
+     "places": 36,
+     "refused": [],
+     "open": []
+    }
+   }
+  ]
+ }
+]

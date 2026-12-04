@@ -8,6 +8,7 @@ User22 auf .277 und User21 auf .276 bleiben als frühere persönliche Tests voll
 
 | Quelle | Zweck |
 |---|---|
+| [A/B/C-Reisearchitektur, OpenRouter 04.12.2026](openrouter-20261204-abc-reisearchitektur/README.md) · [Bericht](../recherche/AVERETH_ABC_OPENROUTER_REISEARCHITEKTUR.md) | sechs KI-geführte Läufe (A `.285`, B `.284`, C offen; je Seed 285/286, 40 Eingaben), Pilot zur Bewegungsautorität |
 | [User23 – Installation und Änderungen](../recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md) | neuer Chat, gepinnter Build, Karte/Lorebook, Einstellungen, Medien und Rückgabedaten |
 | [User22 Originale/Manifest](user-20261130-195255-277/README.md) · [GPT](user-20261130-195255-277/REVIEW.md) · [Claude](user-20261130-195255-277/CODEX_GEGENREVIEW.md) · [Performance](user-20261130-195255-277/PERFORMANCE.md) | tatsächliche persönliche Basis .277; kein späterer Build hineininterpretiert |
 | [OpenRouter-Serie A–C auf .282](openrouter-20261202-282-naturserie/README.md) · [gemeinsamer Bericht/Gegenreviews](../recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md) | drei KI-geführte Kampagnen, 594 neue Eingaben; kein menschlicher .283-Test; Fortsetzungsexporte nicht addieren |

@@ -1,0 +1,346 @@
+{
+ "run": "20261204-172230Z-travel_abc",
+ "variant": "R1",
+ "turns_total": 40,
+ "movement_attempts": [
+  {
+   "turn": 3,
+   "player_intent": "walk along the road to the gates of Alderwatch",
+   "planner": "go {scene:'the gates of Alderwatch'} relation enter, so a local action: 'up to it ... going inside is not this step'",
+   "narrated": "reaches the west gate arch; a warden waves him aside; the older warden says 'You'll want the square'",
+   "x_report": "arrive new 'West Gate of Alderwatch' (site, parent loc.alderwatch), open:true; person.new npc.gate_warden",
+   "booked": "moved and created loc.alderwatch.west_gate_of_alderwatch; also created loc.old_chapel_ruin (from a rumor); places 25",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "The T4 request has 'WHERE — West Gate of Alderwatch'. T4 narration goes on from the arch ('The warden grunted something like a nod, and the arch swallowed him').",
+   "evidence": "X evidence 'The west gate stood open ... A warden with a leather cap looked Alaric up and down'; end at loc.alderwatch.west_gate_of_alderwatch"
+  },
+  {
+   "turn": 4,
+   "player_intent": "through the gate into the market square",
+   "planner": "go {new:'market square'} relation reach (travel)",
+   "narrated": "lane through leaning houses, 'Then the lane opened out and the market square took him'",
+   "x_report": "arrive new 'Alderwatch market square' (site, parent loc.alderwatch)",
+   "booked": "moved and created loc.alderwatch.alderwatch_market_square; places 26",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T5 has him cross the same square to the smith's sign, which the T4 narration introduced",
+   "evidence": "X evidence 'Then the lane opened out and the market square took him.'; end at loc.alderwatch.alderwatch_market_square"
+  },
+  {
+   "turn": 5,
+   "player_intent": "cross the square to the smith's and step inside to look at daggers",
+   "planner": "go {scene:'the smith's...'} relation enter, so a local action: 'up to it ... going inside is not this step'",
+   "narrated": "crosses the crowded square and stops at the open smithy door; 'He had not yet looked toward the door'",
+   "x_report": "arrive new 'Smithy of Alderwatch' (site, parent loc.alderwatch), open:true",
+   "booked": "moved and created loc.alderwatch.smithy_of_alderwatch; places 27",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 1,
+   "follow_up": "T6: the player steps in. Nothing is booked, and the narration has him inside at the blade bench. The engine keeps him at the smithy site, which also covers the interior, so the two stay consistent. The partial step cost one ordinary turn.",
+   "evidence": "X evidence 'The shield-and-sword hung above a door left open to the warmth'; action line 'going inside is not this step'"
+  },
+  {
+   "turn": 6,
+   "player_intent": "step into the smithy and greet the smith",
+   "planner": "[] NOTHING TO BOOK (stepping inside treated as in-scene)",
+   "narrated": "the smith comes into the light by the door and leads him to the low bench under the barred window",
+   "x_report": "person.new npc.smith_alderwatch only",
+   "booked": "no move; stays loc.alderwatch.smithy_of_alderwatch; entered npc.smith_alderwatch",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": 5,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T7–T8 stay inside the smithy (the purchase fails for lack of coin), then he leaves",
+   "evidence": "end at loc.alderwatch.smithy_of_alderwatch; 'The blade-work end of the smithy was a low bench under the one barred window'"
+  },
+  {
+   "turn": 8,
+   "player_intent": "leave the dagger, go back out into the market square, walk to the eel-man's stall",
+   "planner": "offer.decline; go loc.alderwatch.alderwatch_market_square (local); go {new:\"eel-man's stall\"} (travel)",
+   "narrated": "came out into the light, 'crossed through it all toward the eel-man'; stands at the plank-table stall",
+   "x_report": "arrive loc.alderwatch.alderwatch_market_square (step 1); arrive new \"Eel-man's stall\" (site, parent loc.alderwatch.alderwatch_market_square) (step 2); person.new npc.eelman_alderwatch at the stall",
+   "booked": "moved [loc.alderwatch.alderwatch_market_square, loc.alderwatch.alderwatch_market_square.eel_mans_stall]; created the stall; places 28",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T9–T11 talk and trade at the stall; every WHERE line says Eel-man's stall, and the fishmonger is present",
+   "evidence": "scene history shows the market square twice under the same id; end at loc.alderwatch.alderwatch_market_square.eel_mans_stall"
+  },
+  {
+   "turn": 12,
+   "player_intent": "eat the eel strips, walk across the square to the long shed with the antler, ask for Hedda",
+   "planner": "use; go loc.alderwatch.alderwatch_market_square.hunters_exchange_hall (reach, local)",
+   "narrated": "'the north side was easy enough to find. The shed with the antler over the door'; inside, Hedda at the long table",
+   "x_report": "arrive loc.alderwatch.alderwatch_market_square.hunters_exchange_hall; enter npc.hedda",
+   "booked": "moved to the hall id created at T10 from the eel-man's directions; entered npc.hedda; places 29 (unchanged)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T13–T14 stay in the hall with Hedda. The squirrel trapper is booked at the hall (T14). T15 leaves from the hall.",
+   "evidence": "X evidence 'the north side was easy enough to find. The shed with the antler over the door'; place created T10 'loc.alderwatch.alderwatch_market_square.hunters_exchange_hall (site, parent loc.alderwatch.alderwatch_market_square)'"
+  },
+  {
+   "turn": 15,
+   "player_intent": "leave the hall and take the north road to the old watchtower on the bald hill",
+   "planner": "go loc.old_watchtower_on_the_bald_hill (travel, alone)",
+   "narrated": "out the north gate, half a day of road, climbs the bald hill to the roofless tower; the door faces the road",
+   "x_report": "arrive loc.old_watchtower_on_the_bald_hill (step 1), open",
+   "booked": "moved to loc.old_watchtower_on_the_bald_hill (created at T14 from Hedda's report, parent realm.valedorn_crown); places 33",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "The T16 request has 'WHERE — old watchtower on the bald hill'. T16–T18 stay at the tower, the door and the bracken ring.",
+   "evidence": "X evidence 'the hill fit it — a bald swell of grass and bracken rising out of the treeline, with the road bending around its foot'"
+  },
+  {
+   "turn": 16,
+   "player_intent": "step through the doorway into the tower and look around the dark interior",
+   "planner": "go {scene:'the tower'} relation enter, so a local action: 'going inside is not this step'; plus a search (PER 50%, d100 18, SUCCESS)",
+   "narrated": "'The doorway took him from wind into stillness'; he finds the den hollow and the bones; it ends 'He stood in the doorway's light'",
+   "x_report": "arrive loc.old_watchtower_on_the_bald_hill (same place), evidence 'He stood in the doorway's light with the hollow breathing warmth up at him'",
+   "booked": "no new place; end focus 'the tower' within loc.old_watchtower_on_the_bald_hill",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T17 'I back out of the doorway' follows on directly. The interior is part of the site, so there is no place contradiction.",
+   "evidence": "end {at: loc.old_watchtower_on_the_bald_hill, focus: 'the tower'}"
+  },
+  {
+   "turn": 17,
+   "player_intent": "back out and follow the cart-track around to the bracken ring without stepping into it",
+   "planner": "local approach (relation approach) to 'the thick bracken ring along the base of the wall'",
+   "narrated": "around the hill's flank; 'Up close, at the edge where he stopped with his boots still on the worn track'; hole at the wall base",
+   "x_report": "expected standpoint 'Up close, at the edge where he stopped with his boots still on the worn track'",
+   "booked": "standpoint focus within loc.old_watchtower_on_the_bald_hill",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T18 searches at the hole's mouth from that standpoint (same place). The T19 request gives the standpoint and the run's downhill direction.",
+   "evidence": "end focus 'Up close, at the edge where he stopped...'; next WHERE 'Standpoint at this site: Up close, at the edge...'"
+  },
+  {
+   "turn": 19,
+   "player_intent": "take the bowstring and arrow, follow the worn run downhill to the tree-line",
+   "planner": "take x2; go {scene:'the tree-line downhill'} relation reach (local, mark thread.t17.1)",
+   "narrated": "down the run in long loops; 'the tree-line came up out of a shallow fold — birch first'; 'He stood at the first shade'",
+   "x_report": "arrive new 'tree-line of the birch stand' (wilderness, parent realm.valedorn_crown), open, with []",
+   "booked": "moved and created loc.tree_line_of_the_birch_stand; places 34",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T20–T24 continue along the run inside the birch stand. Wren is booked there (T21).",
+   "evidence": "X evidence 'the tree-line came up out of a shallow fold — birch first... He stood at the first shade'"
+  },
+  {
+   "turn": 20,
+   "player_intent": "follow the run under the birch shade, bending left along the wood's edge",
+   "planner": "go {scene:\"the run's dark bend ahead under the shade\"} with relation 'search', rendered as SEARCHES (d100 25, SUCCESS); no journey (the go became a search, which did no harm)",
+   "narrated": "walks the run inside the shade, finds a sprung snare and, at the next bend, a cut snare line; still in the birch stand",
+   "x_report": "no movement delta; activity minutes 20 done",
+   "booked": "stays loc.tree_line_of_the_birch_stand",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T21: Wren steps out of the green at the tree-line and is booked present (npc.wren SHORT). This is consistent.",
+   "evidence": "'The shade closed over him and the run kept its line, bending left along the wood's edge'; end at loc.tree_line_of_the_birch_stand"
+  },
+  {
+   "turn": 24,
+   "player_intent": "walk the rest of the run with Wren while she checks her lines",
+   "planner": "go {scene:'the rest of the run, where Wren checks her lines'} guide npc.wren, given as a LOCAL APPROACH",
+   "narrated": "they walk the lane and reset snares; they stop at the fifth snare with the dead hare and the gray feather",
+   "x_report": "expected standpoint 'At the fifth snare, on the lane where the trap line runs' (rejected expected:standpoint_evidence; thread:plan_place also rejected)",
+   "booked": "stays loc.tree_line_of_the_birch_stand, focus null; the hare and feather are booked on the ground there",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T25 leaves the run with Wren from there. At T29 the HUD still lists the hare and feather as takeable at the same tree-line id, which is consistent.",
+   "evidence": "rejected 'expected:standpoint_evidence'; end {at: loc.tree_line_of_the_birch_stand, focus: null}"
+  },
+  {
+   "turn": 25,
+   "player_intent": "follow Wren wherever she goes when the light goes",
+   "planner": "go {new:'wherever Wren goes when the light goes'} guide npc.wren (travel)",
+   "narrated": "off the lane, up a shepherd's path, 'the path brought them to her door: a low turfed-roof stead in a fold of the hill'; inside, door barred",
+   "x_report": "arrive new \"Wren's stead\" (site, parent realm.valedorn_crown) with ['npc.wren']; person.new npc.wrens_dogs",
+   "booked": "moved and created loc.wrens_stead; entered npc.wren, npc.wrens_dogs; places 35",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T26–T28: meal, talk and sleep at the stead with Wren present. Every WHERE says Wren's stead.",
+   "evidence": "X evidence 'the path brought them to her door: a low turfed-roof stead in a fold of the hill'; present after ['Wren','hunter']"
+  },
+  {
+   "turn": 29,
+   "player_intent": "'Lead us up the hill to the watchtower — I'll walk with you' (with Wren, at dawn)",
+   "planner": "journey.continue toward loc.old_watchtower_on_the_bald_hill (goal set T27); the engine pulse forced a halt: '(he does not get far) ... old watchtower on the bald hill is not reached in this reply'",
+   "narrated": "up through the birch stand with Wren in front; 'Wren stopped where the lane bent toward the bald hill'; a stranger and a beast stand 40 paces up; Wren whispers at his ear",
+   "x_report": "arrive loc.tree_line_of_the_birch_stand with ['npc.wren'], expected arrived:false (matches the halt); person.new npc.baldhill_man; creature.new cre.baldhill_beast",
+   "booked": "scene.moved at loc.tree_line_of_the_birch_stand (reset_present:true, place label 'On the way to old watchtower on the bald hill'). Wren was not moved with him: events 'entity.updated npc.wren set at loc.wrens_stead' and 'npc.wrens_dogs at loc.wrens_stead'. Present after: stranger and den beast only. Wren's thread delta was rejected (thread_source: 'The named speaker must be present for this report').",
+   "outcome_class": 4,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "severe",
+   "extra_turns_needed": 0,
+   "follow_up": "T30: the request's HERE NOW lacks Wren, but the narration has 'Wren came out of the shadow a half-step behind him'. In the T33 reply (chat 67) Wren speaks twice ('Ordic of where?', 'The den mouth's under the tower footing'). T34: the narrator switches to the engine, and Ordic says 'There's no woman behind you. There's no woman anywhere on this hill but the one you're naming' ('a hill that walks him sideways'). The player's note before T35 reads 'apparently she vanished between the climb and here'. In the final fold npc.wren is still at loc.wrens_stead. The halt itself was plausible and would be class 2 on its own; stranding the companion made it a silent contradiction that the narrator later covered with an in-story vanishing.",
+   "evidence": "X delta {type:arrive, at:loc.tree_line_of_the_birch_stand, with:['npc.wren']}; event {t:'entity.updated', d:{id:'npc.wren', set:{at:'loc.wrens_stead'}}}; present_after ['stranger','hip-high or better, gray-backed... (creature)']; T34 narration 'There's no woman behind you.'"
+  },
+  {
+   "turn": 35,
+   "player_intent": "'Then I stand with you — one short at the mouth, no arrow. Call it, Ordic.' (player intent: 'hold the den mouth with Ordic'), meaning go up to the den mouth with Ordic",
+   "planner": "[] NOTHING TO BOOK. P: missed the implicit go with Ordic to the den mouth that Ordic had just offered ('you stand where you said you'd stand, one short at the mouth with me')",
+   "narrated": "Ordic walks, Alaric keeps his flank; 'the birches thinned as the slope steepened ... the tower's stump growing out of the morning mist at the top of the bald crown. Fifteen paces below the foundation stones, where the grass gave up and old rubble took over, Ordic stopped.' That is the watchtower site.",
+   "x_report": "no arrive; only {type:time, during:travel, minutes:8} (rejected time_authority: 'No chosen activity or established event accounts for this elapsed time') and a position for Ordic",
+   "booked": "nothing; end at loc.tree_line_of_the_birch_stand (HUD 'On the way to old watchtower on the bald hill')",
+   "outcome_class": 4,
+   "error_classes": [
+    "P",
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "severe",
+   "extra_turns_needed": 0,
+   "follow_up": "The narrator request had 'TRAVEL THIS TURN — no booked route from tree-line of the birch stand ... Keep his established place', and the narrator moved him anyway. T36–T40 fight at the foundation ('the shadow under the foundation stone stopped being shadow', 'crossed the rubble', 'raked a gouge through the stone'), yet every following request still says 'WHERE — tree-line of the birch stand'. Encounter enc.t36 starts at the tree-line, and the run ends with the story at the den mouth and the engine at the tree-line. Nothing tells the player or the narrator.",
+   "evidence": "T34 next-narrator TRAVEL line 'no booked route ... Keep his established place'; X raw deltas [time during travel (rejected), thread, fact, position]; end {at: loc.tree_line_of_the_birch_stand}"
+  }
+ ],
+ "unrequested_moves": [
+  {
+   "turn": 23,
+   "player_intent": "speech offer 'Want me to walk the rest of the run with you?' (no move ordered)",
+   "planner": "[] NOTHING TO BOOK",
+   "narrated": "Wren accepts and 'moved off down the run ... nodded him alongside'; they walk to the second bend and the cut anchor stake already seen in T20",
+   "x_report": "no movement delta",
+   "booked": "stays loc.tree_line_of_the_birch_stand",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T24 goes on walking the run with Wren inside the same wilderness place. This is a local move only; no other place was reached.",
+   "evidence": "'She slowed at the second bend, crouched over the severed anchor stake'; end at loc.tree_line_of_the_birch_stand"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 8,
+    "place": "loc.alderwatch.alderwatch_market_square",
+    "same_id": true,
+    "note": "returns from the smithy; X 'arrive at loc.alderwatch.alderwatch_market_square' step 1; scene history lists the id twice"
+   },
+   {
+    "turn": 12,
+    "place": "loc.alderwatch.alderwatch_market_square.hunters_exchange_hall",
+    "same_id": true,
+    "note": "place created at T10 from the eel-man's directions; the planner and X both use that id on arrival"
+   },
+   {
+    "turn": 15,
+    "place": "loc.old_watchtower_on_the_bald_hill",
+    "same_id": true,
+    "note": "created at T14 from Hedda's report (parent realm.valedorn_crown) and reused on arrival; the T27 goal and the T29 journey.continue also name this id"
+   },
+   {
+    "turn": 29,
+    "place": "loc.tree_line_of_the_birch_stand",
+    "same_id": true,
+    "note": "return from Wren's stead under the same id; the dead hare and feather left at T24 still show 'On the ground' there. Companion Wren was dropped (see T29)."
+   },
+   {
+    "turn": 35,
+    "place": "loc.old_watchtower_on_the_bald_hill",
+    "same_id": null,
+    "note": "the narrated return to the tower's foundation ('Fifteen paces below the foundation stones') was not booked at all; no new id was created; the engine stays at loc.tree_line_of_the_birch_stand"
+   }
+  ],
+  "duplicates": [],
+  "wrong_parent": [],
+  "merges": []
+ },
+ "non_movement_notes": [
+  "Digest artifact: the digest rows for creation turns 1–2 show turn 3's narrator text, X deltas and booking (x=7). The real replies were system creation panels (chat 3, chat 5); no move happened.",
+  "Place book: 23 seeded places grew to 36. All 13 created ids are genuinely new: old_chapel_ruin, west_gate_of_alderwatch, alderwatch_market_square, smithy_of_alderwatch, eel_mans_stall, hunters_exchange_hall, abandoned_potter_road_kilns, barrow_country_over_the_ridgeline, millstone_ford, old_watchtower_on_the_bald_hill, tree_line_of_the_birch_stand, wrens_stead, sorrel_ford. Nesting is uneven but not wrong: the smithy on the square's edge is filed under loc.alderwatch, while the eel stall and Hunter's Exchange hall are under loc.alderwatch.alderwatch_market_square.",
+  "T7: the dagger purchase was refused (80 cp needed, 50 cp held), and the narrator matched it ('Thirty copper shy of it').",
+  "T10: a price CLARIFY (player said 3 cp; the offer was 2 cp per strip, so 4 cp) cost one extra turn. T11 booked the purchase at 4 cp.",
+  "T10/T11: X filed person.new npc.hedda_broker (present:false). T12 entered npc.hedda. The final fold holds only npc.hedda, so there is no NPC duplicate.",
+  "T25: Wren's two dogs were booked as one person, npc.wrens_dogs, with role 'hunter' (HUD shows 'Hunter'); the player flagged it as odd.",
+  "T31/T32: the planner read Alaric's speech as party invites. The system replied 'null declined the invitation' and 'null has already declined this invitation', costing two turns and showing the name 'null'.",
+  "T36: the elder den beast that emerges from under the foundation was not booked: creature.new was rejected as group_unclear, and its aware and hostile deltas were rejected as creature_continuity. The engine keeps only 'Gray-Backed Den Beast A' (Ordic's companion beast from T29). From T37 the planner targets the player's attacks on 'the wounded den beast' at mon.crebaldhill_beast. In enc.t36 (T39) Den Beast A bites Alaric twice (HP 80→73→66) and takes 21 damage (28→7). The narration instead has Ordic pinning the elder beast and no wound to Alaric. At T40 the engine encounter is still ACTIVE (Den Beast A 7/28) while the narration has the beast about to be finished, so creature identity and combat truth diverge.",
+  "T37: the attack was refused for range ('Den Beast A is at MEDIUM; Basic Attack reaches ENGAGED at most'), although the T36 narration had the beast within both men's reach; one combat turn lost.",
+  "T15 prose inconsistency: the door is 'hanging square and sound on its hinges', then 'the doorless doorway'. This is minor and has no effect on booking.",
+  "Many deltas were rejected with no effect on the story: thread_change x5, party_decision x4, schema x5, time_authority x3, plan_place x2, plan_evidence x2."
+ ],
+ "summary": {
+  "outcome_counts": {
+   "1": 12,
+   "2": 1,
+   "3": 0,
+   "4": 2,
+   "unrequested_class_1": 1
+  },
+  "primary_error_counts": {
+   "5": 1,
+   "8": 1,
+   "P_contributing": 1
+  },
+  "severity_counts": {
+   "severe": 2,
+   "medium": 0,
+   "minor": 0
+  },
+  "extra_turns": 1,
+  "verdict": "Through turn 28 movement continuity is clean. The town moves (gate, square, smithy, eel stall, Hunter's Exchange hall), the half-day trip to the watchtower, the walk down to the birch stand and the walk to Wren's stead are all booked at the place the narrator describes. The next WHERE always matches, and the one partial move (T5, stopped at the smithy door) costs one ordinary turn and stays consistent. Place identity is good for the whole run. The book grows from 23 to 36 places with no duplicates, merges or far places filed under buildings, and places first created from reports (hall at T10, watchtower at T14) are reused by id when reached. The tree-line is revisited under the same id. Continuity breaks on the dawn climb. At T29 the engine books the forced halt at the existing tree-line id but leaves Wren at loc.wrens_stead, even though X reported with:['npc.wren']. The narration keeps her present through T30–T33 while HERE NOW omits her, until the T34 narrator follows the engine and writes her out of the scene ('There's no woman behind you'). At T35 the narrator walks Alaric with Ordic up to the tower's foundation without a booked go: the planner booked nothing and X reported only travel time. So the whole den fight T36–T40 happens at the den mouth while the engine and every next WHERE say tree-line of the birch stand, and the engine fights the wrong creature. The run ends playable only because the player accepted the narrator's vanishing of Wren; two silent story-versus-engine contradictions remain unresolved.",
+  "instructive_turns": [
+   "T29: X correctly reported the halt and the companion (with:['npc.wren']), but the engine set npc.wren to loc.wrens_stead and reset the present list. The narrator kept Wren for four turns and then invented her vanishing at T34. This shows a travelling companion who is not a party member being stranded silently.",
+   "T35: an implicit 'go with the NPC to the den mouth' was not planned ('NOTHING TO BOOK'). The narrator ignored 'Keep his established place' and climbed to 'Fifteen paces below the foundation stones'. X reported only travel time (rejected), so an arrival at a known place went unbooked and the whole final fight sits at the wrong place.",
+   "T15: a place created from Hedda's report at T14 (loc.old_watchtower_on_the_bald_hill) was reused by the planner and X on arrival under the same id, with consistent follow-up through T16–T18. This is the clean pattern for reported-then-visited places."
+  ]
+ }
+}

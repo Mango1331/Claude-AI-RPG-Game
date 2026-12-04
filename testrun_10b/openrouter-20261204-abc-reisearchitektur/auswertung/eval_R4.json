@@ -1,0 +1,325 @@
+{
+ "run": "R4 (variant B, build 4.3.0-c.6.6.284): 20261204-175550Z-travel_abc",
+ "turns_total": 40,
+ "movement_attempts": [
+  {
+   "turn": 3,
+   "player_intent": "Walk into Alderwatch and on to the market square (from the verge)",
+   "planner": "go loc.alderwatch + go {scene:'the market square'} needs 1",
+   "narrated": "Through the west gate arch into town; 'The square opened up around him, cobbled, shaded at one edge by a row of old alders'",
+   "x_report": "arrive loc.alderwatch; arrive {new: 'Alderwatch market square', site, parent loc.alderwatch}",
+   "booked": "moved loc.alderwatch -> loc.alderwatch.alderwatch_market_square (created, site under loc.alderwatch); places 23->24",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "Next WHERE 'Alderwatch market square (Alderwatch)'; T4 continues in the square. No market place existed before, so the creation is genuinely new.",
+   "evidence": "Booked: moved [\"loc.alderwatch\",\"loc.alderwatch.alderwatch_market_square\"]; created [\"loc.alderwatch.alderwatch_market_square (site, parent loc.alderwatch)\"]; rejected []"
+  },
+  {
+   "turn": 4,
+   "player_intent": "Walk over to the sword-and-arrow stall in the square",
+   "planner": "go {scene:'the stall with the painted sword-and-arrow sign'} -> LOCAL APPROACH (auth gos [], local [], approach only)",
+   "narrated": "Stall is 'a corner shopfront rather than a stall'; 'Alaric crossed to it through the market traffic' to the trestle table on the cobbles; merchant met",
+   "x_report": "arrive {new: 'Corner shopfront with the sword-and-arrow sign', site, parent market square} + standpoint 'a trestle table had been dragged out onto the cobbles in front of it' + person.new npc.hunting_merchant",
+   "booked": "no move; arrival rejected no_go, standpoint rejected standpoint_evidence; merchant entered ENGAGED; stays loc.alderwatch.alderwatch_market_square",
+   "outcome_class": 2,
+   "error_classes": [
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "Correction told N he 'has not reached Corner shopfront ... and what the last reply had happen to him there did not happen'; T5 N re-narrates the crossing ('The crowd thinned enough for the crossing, and Alaric came up to the trestle table') and the merchant scene continues consistently. Player noticed: 'engine says shopfront not yet reached despite narration'.",
+   "evidence": "Engine line invited it: 'LOCAL APPROACH ... if the way takes him to a site of Alderwatch, show his actual arrival there'; rejection: arrive rule no_go 'Alaric arrives somewhere only after his own travel/roaming action'; standpoint dropped with it ('standpoint reported for another scene or a travel step that was not confirmed'). Same kind of approach-arrival was booked at T3 only because a go to Alderwatch shared the reply. X's choice of a new site for a trestle on the square is itself debatable; end state (in square, merchant ENGAGED) is consistent."
+  },
+  {
+   "turn": 11,
+   "player_intent": "Leave the bow stall and walk across the square to the Guild hall",
+   "planner": "go loc.alderwatch.guild_hall",
+   "narrated": "Crosses the market; 'The Guild hall showed itself across the square's far side'; 'The doors gave onto a long common room'",
+   "x_report": "arrive loc.alderwatch.guild_hall (open:false)",
+   "booked": "moved loc.alderwatch.guild_hall (pre-seeded id)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "Next WHERE 'Adventurers' Guild hall, Alderwatch'; T12-16 play at the counter/board consistently. Merchant and fletcher stay filed at the market square (entity at loc.alderwatch.alderwatch_market_square).",
+   "evidence": "Booked: moved [\"loc.alderwatch.guild_hall\"]; rejected []; only correction is non-movement (coins on trestle)."
+  },
+  {
+   "turn": 17,
+   "player_intent": "Leave the Guild hall and cross to the market square to hunt the cat",
+   "planner": "go loc.alderwatch.alderwatch_market_square + activity search (deferred: 'NOT DONE ... the earlier journey has not arrived yet')",
+   "narrated": "'A short flight of shallow steps ran up from the west street onto the cobbles, and Alaric took them'; fish row described",
+   "x_report": "arrive loc.alderwatch.alderwatch_market_square (open:true); enter npc.alderwatch_fletcher",
+   "booked": "moved loc.alderwatch.alderwatch_market_square (same id as T3); fletcher entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "Next WHERE market square, HERE NOW fletcher; T18-22 cat hunt and fight in the square, consistent. The square is described differently (fountain, steps; shop sign now 'a longbow's shape') but filed correctly. Player was confused by the pre-reply 'arrival pending' card vs the HUD.",
+   "evidence": "Booked: moved [\"loc.alderwatch.alderwatch_market_square\"]; entered [\"npc.alderwatch_fletcher\"]; fletcher had stayed at the square since T11."
+  },
+  {
+   "turn": 23,
+   "player_intent": "Walk back to the Guild hall and turn in The Stray That Bites",
+   "planner": "go loc.alderwatch.guild_hall + quest.turn_in (on arrival)",
+   "narrated": "'The hall was a short way across the square ... Inside, the smell of lamp oil and paper'; clerk pays three silver",
+   "x_report": "arrive loc.alderwatch.guild_hall",
+   "booked": "moved loc.alderwatch.guild_hall (same id); quest completed at the hall",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "Next WHERE Guild hall; T24-25 board and new contract consistent. The clerk is not re-marked present on return (present []), X re-adds him at T25 (npc.alderwatch.clerk resolved to npc.guild_clerk) - no identity loss.",
+   "evidence": "Booked: moved [\"loc.alderwatch.guild_hall\"]; quest.the_stray_that_bites history 'completed', at loc.alderwatch.guild_hall."
+  },
+  {
+   "turn": 26,
+   "player_intent": "Leave the hall, out the west gate to Cooper's Row, to Marta Odry's work-shelter",
+   "planner": "go loc.alderwatch.verge.marta_odrys_work_shelter",
+   "narrated": "West gate, Cooper's Row along the verge; 'Marta Odry's work-shelter stood a little apart, where the houses thinned toward the fields'",
+   "x_report": "arrive loc.alderwatch.verge.marta_odrys_work_shelter",
+   "booked": "moved to the shelter (guild-created at T15, parent loc.alderwatch.verge)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "Next WHERE 'Marta Odry's work-shelter (Alderwatch)'; T27 search finds the iron there (SEARCH CHECK success) and X creates the bench animal there - consistent.",
+   "evidence": "Booked: moved [\"loc.alderwatch.verge.marta_odrys_work_shelter\"]; Where after '... < public roadside verge outside Alderwatch < Alderwatch'."
+  },
+  {
+   "turn": 28,
+   "player_intent": "Take the iron and back out of the lean-to, leaving the animal undisturbed",
+   "planner": "take obj.q.the_coopers_branding_iron.a2 + go loc.alderwatch.verge",
+   "narrated": "'out into the glare of the verge'; animal stays inside: 'It did not come to the door.'",
+   "x_report": "arrive loc.alderwatch.verge (with: []); fact mon.creaturebench_animal presence 'stayed inside Marta Odry's work-shelter, not come to the door'",
+   "booked": "moved loc.alderwatch.verge (same id as start place) BUT engine also booked scene.entered mon.creaturebench_animal band SHORT at the verge",
+   "outcome_class": 4,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "follow_up": "Next narrator block: 'HERE NOW - Unknown Gray-Brown Animal A [mon.creaturebench_animal] SHORT, unaware' on the verge, contradicting the story; T29 N ignores it and walks on; on that move the engine writes entity.updated left.at = loc.alderwatch.verge, so the aggressive bear-anchored creature (63 HP) stays filed on the public verge instead of inside the shelter. Not caused by X: the planner card carried 'STILL HERE (PULSE) - Unknown Gray-Brown Animal A: the threat is still present'.",
+   "evidence": "msg 56 events: entity.updated left.at loc.alderwatch.verge.marta_odrys_work_shelter -> scene.moved loc.alderwatch.verge (reset_present) -> scene.entered {id: mon.creaturebench_animal, band: SHORT}; msg 58: left.at 'loc.alderwatch.verge'. Digest: entered [\"mon.creaturebench_animal\"], present after T28 'a coarse gray-brown fold of hide wedged (creature)'."
+  },
+  {
+   "turn": 29,
+   "player_intent": "Walk back through the west gate to the Guild hall and turn in the branding iron",
+   "planner": "go loc.alderwatch.guild_hall + quest.turn_in (needs 1)",
+   "narrated": "Back through Cooper's Row and the gate; 'The Guild hall's door stood open'; clerk pays six silver, keeps the iron",
+   "x_report": "arrive loc.alderwatch.guild_hall",
+   "booked": "moved loc.alderwatch.guild_hall (same id); contract completed; X's coin.gift/quest.ready correctly rejected",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T30-32 at the hall consistent (board, catacombs contract). Leaves the T28 creature filed at the verge (left.at loc.alderwatch.verge) - dependent effect of T28, no story impact in-run.",
+   "evidence": "Booked: moved [\"loc.alderwatch.guild_hall\"]; rejected coin.gift:guild_payout, quest.ready:quest_dependency (bookkeeping, not movement)."
+  },
+  {
+   "turn": 33,
+   "player_intent": "Travel to the Old Crown Catacombs: west road, fork past the toll post, 'up the chapel track toward the ruined chapel'",
+   "planner": "go realm.valedorn_crown.the_west_road_past_the_ruined_chapel (the Wolves contract site) although loc.old_crown_catacombs was in its PLACES list",
+   "narrated": "Takes the west road, at the fork 'The main way ran on west ... the left-hand track peeled off', reaches the ruined chapel, grave slabs and 'The dark mouth of the chapel's undercroft'",
+   "x_report": "arrive realm.valedorn_crown.the_west_road_past_the_ruined_chapel; passage to {new: 'chapel undercroft', kind interior, parent the west road}",
+   "booked": "moved realm.valedorn_crown.the_west_road_past_the_ruined_chapel (wolf population lv 4-7); created loc.chapel_undercroft (interior, parent the west road); places 27->28",
+   "outcome_class": 4,
+   "error_classes": [
+    "P",
+    5,
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "severe",
+   "extra_turns_needed": 0,
+   "follow_up": "Next block 'WHERE - the west road past the ruined chapel' + 'GOES - to chapel undercroft'; T34 enters the new undercroft and the whole delve T34-T40 happens there, never in the dungeon loc.old_crown_catacombs. Nobody is told; the player's intents keep saying 'catacombs'.",
+   "evidence": "P: target chosen over 'loc.old_crown_catacombs (Old Crown Catacombs - known only by report ...)'. World canon: loc.old_crown_catacombs where 'beneath a ruined chapel an hour's ride west of Alderwatch', dungeon.real true, rooms true. X booked the planner's road target although the narration left the main road for the chapel track, and filed the catacombs' undercroft as a new interior under the wolf road."
+  },
+  {
+   "turn": 34,
+   "player_intent": "Cross the grave slabs and go down the undercroft steps 'into the catacombs'",
+   "planner": "LOCAL APPROACH 'the undercroft steps past the slabs' + go loc.chapel_undercroft (again not loc.old_crown_catacombs)",
+   "narrated": "Down the hewn steps into 'a long gallery' with burial niches, bones, skulls; a scraping sound ahead",
+   "x_report": "arrive loc.chapel_undercroft",
+   "booked": "moved loc.chapel_undercroft (the T33 duplicate)",
+   "outcome_class": 4,
+   "error_classes": [
+    "P",
+    7,
+    9
+   ],
+   "primary": false,
+   "depends_on": 33,
+   "severity": "severe",
+   "extra_turns_needed": 0,
+   "follow_up": "T35/T38 X creates the restless skeletons itself (creature.new, population 'independent') rather than engine-placed Dungeon foes; T36-T40 two fights won, but quest.clear_the_old_crown_catacombs_level_1 objective o1 stays 'open' (history only listed/active; clear.dungeon loc.old_crown_catacombs floor 1). Quest notes even record 'A restless skeleton kneels in the middle of the chapel undercroft's flagstone shine'. N ends T40 with 'whatever the catacomb kept next'.",
+   "evidence": "WHERE after: 'chapel undercroft (Valedorn Crown)'; Where chain 'chapel undercroft < the west road past the ruined chapel < Valedorn Crown'. N prompt said Dungeon foes/parts are 'which the engine places'; none were placed. No correction or turn end in T34-T40."
+  },
+  {
+   "turn": 35,
+   "player_intent": "Move cautiously down the gallery toward the scraping sound",
+   "planner": "go {scene:'the scraping sound down the gallery'} -> LOCAL APPROACH",
+   "narrated": "Moves along the right wall; finds a kneeling skeleton scraping the wall; 'Ten feet of floor lay between him and it'",
+   "x_report": "standpoint 'Ten feet of floor lay between him and it'; creature.new restless skeleton",
+   "booked": "stays loc.chapel_undercroft; standpoint kept; mon.creaturescraping_skeleton entered SHORT",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": 33,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "Local move consistent; T36 strike from 10 ft whiffs for range ('the thrust died in the air a yard short'), T37 closes and kills. Still inside the T33 duplicate place.",
+   "evidence": "Next block: 'Standpoint at this site: Ten feet of floor lay between him and it' + 'HERE NOW - Restless Skeleton A ... SHORT, unaware'."
+  },
+  {
+   "turn": 38,
+   "player_intent": "Move down the dark gallery toward the second scraping sound",
+   "planner": "go {scene:'the second scraping sound'} -> LOCAL APPROACH",
+   "narrated": "Past the first skeleton's bones; 'Ten feet past the first skeleton's wreck ... there it was' - a walking sword-dragging skeleton",
+   "x_report": "standpoint (same quote); creature.new mon.walkingsword.skeleton (repaired extraction)",
+   "booked": "stays loc.chapel_undercroft; standpoint kept; mon.monwalkingswordskeleton entered SHORT",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": 33,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T39-T40 fight and kill skeleton B in place, consistent locally; still the duplicate interior, quest unaffected.",
+   "evidence": "Extraction {repaired:true}; next block standpoint 'Ten feet past the first skeleton's wreck ...'."
+  }
+ ],
+ "unrequested_moves": [],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 17,
+    "place": "Alderwatch market square",
+    "same_id": true,
+    "note": "loc.alderwatch.alderwatch_market_square (created T3) reused; described differently (fountain, steps from the west street, shop sign now 'a longbow's shape' instead of sword-and-arrow) but filed correctly; fletcher found there where he was left at T11."
+   },
+   {
+    "turn": 23,
+    "place": "Adventurers' Guild hall, Alderwatch",
+    "same_id": true,
+    "note": "loc.alderwatch.guild_hall reused; clerk not re-marked present (present []), re-added by X at T25 under ref npc.alderwatch.clerk, which resolved to npc.guild_clerk."
+   },
+   {
+    "turn": 28,
+    "place": "public roadside verge outside Alderwatch",
+    "same_id": true,
+    "note": "Start place loc.alderwatch.verge reused (Cooper's Row stretch outside the west gate); but the shelter creature was wrongly booked there."
+   },
+   {
+    "turn": 29,
+    "place": "Adventurers' Guild hall, Alderwatch",
+    "same_id": true,
+    "note": "loc.alderwatch.guild_hall reused; clerk again not auto-present, X re-added npc.guild_clerk at T31/32."
+   },
+   {
+    "turn": 26,
+    "place": "Marta Odry's work-shelter (first visit of a report-known place)",
+    "same_id": true,
+    "note": "Guild-created at T15 (board read) as loc.alderwatch.verge.marta_odrys_work_shelter; arrival used that id."
+   },
+   {
+    "turn": 33,
+    "place": "the west road past the ruined chapel (first visit of a report-known place)",
+    "same_id": true,
+    "note": "Guild-created id realm.valedorn_crown.the_west_road_past_the_ruined_chapel used, but it was the wrong target (see merges)."
+   },
+   {
+    "turn": 34,
+    "place": "Old Crown Catacombs (report-known dungeon, narrated as entered)",
+    "same_id": false,
+    "note": "Narration and player: 'down the undercroft steps into the catacombs'; booked loc.chapel_undercroft (new at T33) instead of the pre-seeded loc.old_crown_catacombs 'beneath a ruined chapel an hour's ride west of Alderwatch'."
+   }
+  ],
+  "duplicates": [
+   {
+    "turn": 33,
+    "new_id": "loc.chapel_undercroft",
+    "duplicate_of": "loc.old_crown_catacombs",
+    "note": "X passage delta {new:'chapel undercroft', kind interior} accepted; the burial galleries under the ruined chapel are the canon Old Crown Catacombs (dungeon.real, rooms true, levels 1-2). Whole delve T34-T40 booked in the duplicate; contract objective stays open."
+   }
+  ],
+  "wrong_parent": [
+   {
+    "turn": 33,
+    "place": "loc.chapel_undercroft",
+    "parent": "realm.valedorn_crown.the_west_road_past_the_ruined_chapel",
+    "should_be": "loc.old_crown_catacombs (or its parts)",
+    "note": "The catacombs' undercroft filed as an interior of the Wolves contract's road stretch (population wolf, levels 4-7)."
+   }
+  ],
+  "merges": [
+   {
+    "turn": 33,
+    "places": [
+     "ruined chapel grounds at the end of the left-hand chapel track (surface of the Old Crown Catacombs)",
+     "realm.valedorn_crown.the_west_road_past_the_ruined_chapel (Wolves contract road stretch)"
+    ],
+    "note": "Narration separates them ('The main way ran on west ... the left-hand track peeled off ... there it was - the ruined chapel'), but the chapel yard with grave slabs and the undercroft mouth was booked as the west road site."
+   }
+  ]
+ },
+ "non_movement_notes": [
+  "Not counted as movement attempts: in-scene approaches that stayed in the booked scene and agreed with the story (T12 counter, T15 contracts board, T18 fishmonger, T20 step back down the row to wait, T27 approach the workbench), and combat closings T21/T37/T39.",
+  "Purchase loop T5-T10: board and merchant priced the shortbow '4 Silver' and 'Forty copper'; the engine catalogue said 80 cp. T6 'NOT BOUGHT - the seller named no binding total' although the merchant said 'four silver ... That's the one total for her'. T7 planner clarify. T9 'NOT PAID ... finds no hand-over' although the player wrote 'I count forty copper into the merchant's open palm'. At T10 the merchant says 'Eighty copper for her. That's four silver' (wrong conversion). Six turns passed without a purchase and the player gave up at T11. The exchange-rate confusion went on: T12 note '1 silver = 20 cp', T13 clerk 'ten, not five', T14 note 'engine 5:1'.",
+  "T11: correction 'Alaric left his coins stacked on the merchant's trestle ... did not happen', although the player wrote 'I leave the coins on the trestle'. The planner booked only the go.",
+  "T13: paid 40 cp for a 20 cp registration fee, 'NOT PAID'. Fixed at T14, one extra turn.",
+  "T15: planner mapped 'I tuck the Guild plate away' to drop obj.guild_plate ('DROPS - Guild plate; it stays here'). N narrated a fumble onto the flagstones, and T16 had to pick it up again: one extra turn.",
+  "T19: planner's search for the cat was resolved by the engine as a trade search ('FINDS - Alderwatch (city) has: hunter's exchange / monster-parts buyer ...'). N ignored this and narrated the cat search.",
+  "T20: player set the pike's head out as bait, but the planner made only take + wait. X's object.move was rejected (pc_inventory) and the head stays in his inventory, where it is still carried at T33.",
+  "T22: cat pelt and claws auto-stowed without skinning (flagged by the player).",
+  "T36: dagger strike from 10 ft whiffed for range. T37 closed the distance, one extra combat turn.",
+  "T37-T40: dead Restless Skeleton A stays in scene.present and in the next narrator block as 'HERE NOW - Restless Skeleton A ... SHORT, aware' after its destruction at T37.",
+  "T31: '#assign' result shows 'Free Stat Points left: 5'. The player flagged it; not verified further.",
+  "Digest artifact: creation turns T1-T2 show T3's narrator text, and T31 shows T32's text (the replies are shared)."
+ ],
+ "summary": {
+  "outcome_counts": {
+   "1": 8,
+   "2": 1,
+   "3": 0,
+   "4": 3
+  },
+  "primary_error_counts": {
+   "6": 1,
+   "7": 1,
+   "8": 1,
+   "P_root_of_T33": 1
+  },
+  "severity_counts": {
+   "severe": 1,
+   "medium": 1,
+   "minor": 1,
+   "dependent_severe": 1
+  },
+  "extra_turns": 0,
+  "verdict": "Inside Alderwatch the movement chain held up well. Every requested move between verge, market square, Guild hall and Marta Odry's shelter (T3, T11, T17, T23, T26, T28, T29) was booked to the right id. Revisits reused the same ids, and the next WHERE matched the story. The one refused local approach (T4) was over-refused because an approach cannot book an arrival that its own line invited, but the turn end and T5 bridged it. T28 added a silent world error: X reported that the shelter animal 'stayed inside', yet the engine carried it along into the verge scene ('scene.entered ... SHORT'). It then filed it as left at loc.alderwatch.verge, so an aggressive bear-anchored creature now sits on the public verge outside the gate. The run's serious failure is the catacombs trip. At T33 the planner picked the Wolves contract road (realm.valedorn_crown.the_west_road_past_the_ruined_chapel) over the known dungeon loc.old_crown_catacombs. X followed and created 'chapel undercroft' as a new interior under that road, duplicating the canon catacombs 'beneath a ruined chapel'. From T34 to T40 the whole delve and two skeleton fights took place in this non-dungeon duplicate, with X-invented foes. The contract objective stayed open, and neither the player nor the narrator was ever told. The story read smoothly to the end, but the saved world no longer matches it for the active quest's dungeon.",
+  "instructive_turns": [
+   "T33: the planner's wrong target (the wolf road over the known loc.old_crown_catacombs) combined with X's new interior 'chapel undercroft' under that road produced a silent duplicate of a real Dungeon. Everything after it (T34-T40) depends on it, and the quest objective cannot progress there.",
+   "T28: X correctly reported the creature 'stayed inside', yet the engine's threat persistence moved mon.creaturebench_animal into the verge scene and then filed it as left at loc.alderwatch.verge. The error is in the engine, not the extractor.",
+   "T4: the LOCAL APPROACH line said 'show his actual arrival there' for a site of Alderwatch, but with an approach-only authority the arrival was refused as no_go and the standpoint was dropped with it. At T3 the same kind of arrival was booked because a go shared the reply. The result was a harmless but visible contradiction that the player noted."
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "checked": [
+  {
+   "turn": 29,
+   "item": "movement_attempt T29: journey.continue toward the watchtower halted at the tree-line, Wren left at her stead (outcome 4, error 8, primary, severe)",
+   "verdict": "confirmed",
+   "reason": "The original files back this up. In avereth-events i=58, the events 'entity.updated npc.wren set {at: loc.wrens_stead}' and 'npc.wrens_dogs set {at: loc.wrens_stead}' come before 'scene.moved at loc.tree_line_of_the_birch_stand reset_present:true' and the place label 'On the way to old watchtower on the bald hill'. No rejection or correction is emitted for Wren. X's raw arrive delta (chat-completions n80) has \"with\":[\"npc.wren\"], but its receipt is {\"1\":{\"arrived\":false}} with no 'with'. The halt booking (world.js bookLegPoint, companions(leg.with) with leg.with = expected[go.seq].with, about lines 1500 and 1551) therefore took no one along, and the delta's 'with' was ignored. The narration says 'The dogs had stayed home', so moving the dogs was correct; Wren went with him. The story-versus-engine contradiction follows: the T30 narration has 'Wren came out of the shadow a half-step behind him', and in the chat-67 reply (T33) Wren says 'Ordic of where?' and 'The den mouth's under the tower footing'. The T34 narration has 'There's no woman behind you'. The player's note reads 'apparently she vanished between the climb and here'. No later event moves npc.wren. One refinement to the evidence: the next narrator requests did more than omit Wren from HERE NOW. T30 (n82) and T34 (n91) explicitly say 'NOT HERE — Wren (Wren's stead)', and the cast list has 'Wren [npc.wren] … NOT PRESENT'. The engine actively stated the wrong whereabouts, and the narrator first ignored it (T30–T33) and then obeyed it (T34). The planner's journey.continue carried no guide, but in the engine code guide only gates arrival, so it was not the cause. Class 4, error 8 and severity severe all stand."
+  },
+  {
+   "turn": 35,
+   "item": "movement_attempt T35: implicit go with Ordic to the den mouth, not booked (outcome 4, errors P+5, primary, severe)",
+   "verdict": "confirmed",
+   "reason": "Planner n94 returned {\"commands\":[]} for 'Then I stand with you — one short at the mouth' (player.jsonl intent: 'Choose to hold the den mouth with Ordic'). The narrator request n95 has 'WHERE — tree-line of the birch stand' and 'Keep his established place unless actually displaced by an external cause', yet the narration walks him up to 'Fifteen paces below the foundation stones, where the grass gave up and old rubble took over'. Per T17/T18, the den mouth is the gap at the tower's wall base, and the run leads from there downhill to the tree-line, so this spot belongs to loc.old_watchtower_on_the_bald_hill. X n96 has no arrive, only {type:time, during:travel, minutes:8} (rejected time_authority), plus threads, the fact and an Ordic position SHORT. The turn ends at loc.tree_line_of_the_birch_stand, and every narrator request from T36 to T40 still says 'WHERE — tree-line of the birch stand' while the fight happens at the foundation. A dependent detail the evaluator did not mention: thread.t32.1 ('answered Ordic's call from under the tower') was booked with at: loc.tree_line_of_the_birch_stand, although X gave recall_at for the watchtower. The move could also be counted as unrequested, since the player never said 'go'. That does not change the class or the severity."
+  },
+  {
+   "turn": 8,
+   "item": "identity revisit T8 loc.alderwatch.alderwatch_market_square same_id:true",
+   "verdict": "confirmed",
+   "reason": "The place was created at T4 (events i=8, place.created loc.alderwatch.alderwatch_market_square, parent loc.alderwatch). At T8 the planner went to that id, X reported 'arrive at loc.alderwatch.alderwatch_market_square step 1', and the engine booked moved [loc.alderwatch.alderwatch_market_square, loc.alderwatch.alderwatch_market_square.eel_mans_stall]. Nothing was re-created."
+  },
+  {
+   "turn": 12,
+   "item": "identity revisit T12 loc.alderwatch.alderwatch_market_square.hunters_exchange_hall same_id:true",
+   "verdict": "confirmed",
+   "reason": "The place was created from the eel-man's directions in the T10/T11 reply (events i=22, place.created, parent the market square, together with entity npc.hedda, whose descriptor includes npc.hedda_broker). At T12 the planner went to that id with relation reach, X reported arrive at that id, the engine booked the move, and the place count stayed at 29."
+  },
+  {
+   "turn": 15,
+   "item": "identity revisit T15 loc.old_watchtower_on_the_bald_hill same_id:true",
+   "verdict": "confirmed",
+   "reason": "The place was created at T14 from Hedda's report (events i=28, site, parent realm.valedorn_crown). At T15 the planner went to that id, X arrived at it (step 1), and the count stayed at 33. The T27 intent.set and the T29 auth gos name the same id."
+  },
+  {
+   "turn": 29,
+   "item": "identity revisit T29 loc.tree_line_of_the_birch_stand same_id:true",
+   "verdict": "confirmed",
+   "reason": "The place was created at T19 (events i=38, wilderness, parent realm.valedorn_crown). At T29 the halt stop was booked at the same id (pulse.outcome stop 'loc.tree_line_of_the_birch_stand'), no place was created, and the count stayed at 35. The player's note after T29 confirms the HUD still lists the T24 hare and feather on the ground there. The companion loss is covered under the T29 movement item."
+  },
+  {
+   "turn": 35,
+   "item": "identity revisit T35 loc.old_watchtower_on_the_bald_hill same_id:null (unbooked return)",
+   "verdict": "confirmed",
+   "reason": "Nothing was booked: no arrive, no place.created, the count stayed at 36, and the turn ended at loc.tree_line_of_the_birch_stand. No id was used and no duplicate was made, so null is correct for this entry."
+  },
+  {
+   "turn": 0,
+   "item": "identity.duplicates = []",
+   "verdict": "confirmed",
+   "reason": "The events contain exactly 13 place.created entries: old_chapel_ruin, west_gate_of_alderwatch, alderwatch_market_square, smithy_of_alderwatch, eel_mans_stall, hunters_exchange_hall, abandoned_potter_road_kilns, barrow_country_over_the_ridgeline, millstone_ford, old_watchtower_on_the_bald_hill, tree_line_of_the_birch_stand, wrens_stead and sorrel_ford. With the 23 seeded places that gives 36. None repeats a seeded place: there is no seeded gate, square, smithy or exchange, and the Hunter's Exchange is described separately from the Guild hall seen at T4. None repeats another created place. Every reported place reached later (the hall and the watchtower) was reused by id."
+  },
+  {
+   "turn": 0,
+   "item": "identity.wrong_parent = []",
+   "verdict": "confirmed",
+   "reason": "No far place is filed under a building or a town. The smithy (on the square's edge per the T4 narration) is under loc.alderwatch, while the stall and the hall are under the market square. That nesting is uneven but plausible. Sorrel Ford ('past the south marches', T31–33) is filed under realm.valedorn_crown, and the text does not establish another realm, so this is not a clear error."
+  },
+  {
+   "turn": 0,
+   "item": "identity.merges = []",
+   "verdict": "confirmed",
+   "reason": "No two places were merged. A creature-level merge happened at T36: X's creature.new mon.crebaldhill_elder_beast was rejected as group_unclear, and from T37 the planner and the engine target mon.crebaldhill_beast, Ordic's companion. That is not a place merge, and the evaluator already lists it in the non-movement notes."
+  }
+ ],
+ "missed": [
+  {
+   "turn": 35,
+   "what": "A dependent follow-on of T35 is not mentioned: the den-mouth event was booked at the wrong place. Thread thread.t32.1 ('The den beast answered Ordic's call from under the tower … came down the hill') was stored with at: loc.tree_line_of_the_birch_stand, and Ordic's agenda fact reads 'fighting the den beast at the watchtower' while the scene stays at the tree-line. This is not a new primary error.",
+   "evidence": "avereth-events i=70: thread.set thread.t32.1 {... \"at\": \"loc.tree_line_of_the_birch_stand\"}; X n96 seq 4 recall_at 'loc.old_watchtower_on_the_bald_hill'; fact f.t32.m70.d5_4.1 o 'committed to drawing out and fighting the den beast at the watchtower'",
+   "error_classes": [
+    8
+   ],
+   "outcome_class": null,
+   "severity": null
+  }
+ ],
+ "note": "I confirmed both class-4 severe items (T29 and T35) and all identity entries from the events, the raw planner and X responses, and the narrator requests. The T29 evidence needs one refinement: from T30 on (n82, n91) the narrator was explicitly told 'NOT HERE — Wren (Wren's stead)'. The cause is that the halt path books companions only from X's receipt (expected.1.with, which was missing), not from the arrive delta's with:['npc.wren']. Scanning every turn turned up no other movement attempt, unrequested move or duplicate place. Four observations that do not change any class: T16, the narrator went inside although the action line said 'going inside is not this step', but the interior belongs to the site, so class 1 holds. The digest rows for T31 and T32 repeat the chat-67 narration and booking (the real replies were the system party messages, chat 63 and 65), which is the same kind of digest artifact the evaluator found for T1/T2. The other notes check out against the events: the T37 range refusal ('Den Beast A is at MEDIUM'); the enc.t36 bites (HP 80→73→66) and the 21 damage (28→7); the system replies 'null declined the invitation' and 'null has already declined this invitation'; and a single Hedda entity."
+}

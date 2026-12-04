@@ -1,0 +1,490 @@
+{
+ "run": "20261204-182008Z-travel_abc",
+ "variant": "C (run label R6)",
+ "turns_total": 40,
+ "movement_attempts": [
+  {
+   "turn": 3,
+   "player_intent": "walk to the town gate and enter Alderwatch",
+   "planner": "go loc.alderwatch relation enter (GOES)",
+   "narrated": "through the gate past the warden, 'Then he was inside.'",
+   "x_report": "arrive loc.alderwatch step 1, evidence 'Then he was inside.'",
+   "booked": "moved loc.alderwatch.verge -> loc.alderwatch; places 23",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T4 WHERE 'Alderwatch.'; narrator continues in the street toward the square.",
+   "evidence": "Booked moved [\"loc.alderwatch\"]; turn end at loc.alderwatch. (Turns 1-2 are creation turns; the digest shows narrator message 7 for them, which belongs to T3.)"
+  },
+  {
+   "turn": 4,
+   "player_intent": "walk to the market square ahead",
+   "planner": "go {scene:'the market square ahead'} -> LOCAL APPROACH",
+   "narrated": "'the street let out into the square', stalls described",
+   "x_report": "arrive new 'Alderwatch market square' (site, parent loc.alderwatch)",
+   "booked": "created+moved loc.alderwatch.alderwatch_market_square; places 24 (c_open identity flag 'is not the place he went up to', still booked)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T5 WHERE 'Alderwatch market square (Alderwatch)'; narrator continues at the square.",
+   "evidence": "X evidence 'the street let out into the square'; Booked moved [\"loc.alderwatch.alderwatch_market_square\"]."
+  },
+  {
+   "turn": 5,
+   "player_intent": "walk to the shop with the crossed hunting horns sign and read its card board",
+   "planner": "go {scene:'the shop with the crossed hunting horns sign'} -> LOCAL APPROACH",
+   "narrated": "stands at the card board beside the door, 'out in the square's noise', looks in through the doorway",
+   "x_report": "arrive new 'The Tallying Horn' (site, parent market square), paraphrased evidence",
+   "booked": "created+moved loc.alderwatch.alderwatch_market_square.the_tallying_horn; also created loc.marden_farm, loc.alderwatch.the_east_ford, loc.harrow from the cards; places 28",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "Reached the shop front only, but booked as at the shop site; consistent for T5 itself. Knock-on: T6 'step inside' could no longer change the booked place and produced a no_go refusal (see T6).",
+   "evidence": "'The cards were pegged along a board beside the door, out in the square's noise.'; c_open {cls:identity, why:'The Tallying Horn is not the place he went up to'}."
+  },
+  {
+   "turn": 6,
+   "player_intent": "step inside The Tallying Horn and browse",
+   "planner": "[] (NOTHING TO BOOK); planner reasoning 'Browsing shop ... no command', 'step inside' ignored",
+   "narrated": "inside the shop: hides, trade goods, counter with old man and huntress",
+   "x_report": "arrive loc.alderwatch.alderwatch_market_square.the_tallying_horn (the current id)",
+   "booked": "nothing; arrive:no_go rejected; huntress/old man person.new dropped (scene_context); correction 'He is still at The Tallying Horn'",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "Next WHERE 'The Tallying Horn ... Part of the last reply was told at a place he did not reach: none of it happened.' T7 narrator ignores this and continues inside at the counter; place id unchanged, so no real damage. Player (before T8): 'the earlier NOT ARRIVED was resolved by re-entering' - a false NOT ARRIVED was shown.",
+   "evidence": "Plan [[]]; Rejected [\"arrive:no_go \"]; Corrections 'Alaric did not voluntarily travel ... He is still at The Tallying Horn.'"
+  },
+  {
+   "turn": 7,
+   "player_intent": "go up to the old man at the counter",
+   "planner": "LOCAL APPROACH 'the old man at the counter'",
+   "narrated": "at the counter, old man lists hide prices; huntress leaves",
+   "x_report": "standpoint 'up at the old man's counter in the Tallying Horn' (paraphrase); person.new npc.old_hide_buyer",
+   "booked": "no place change; standpoint rejected (expected:standpoint_evidence); npc.old_hide_buyer entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T8 continues at the counter; consistent.",
+   "evidence": "Rejected [\"leave:world_rule \",\"learn:knowledge_source \",\"expected:standpoint_evidence \"]; turn end at the_tallying_horn."
+  },
+  {
+   "turn": 9,
+   "player_intent": "buy wire set and shift between the apron man and the drover",
+   "planner": "offer.accept (8 cp) + LOCAL APPROACH 'between the smith-apron man and the drover at the tar barrel'",
+   "narrated": "'walked the few quiet steps that put him between the apron man and the tar barrel'",
+   "x_report": "standpoint quote (literal)",
+   "booked": "standpoint at The Tallying Horn (turn end focus)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T10 continues in the shop from that standpoint.",
+   "evidence": "Turn end focus 'walked the few quiet steps that put him between the apron man and the tar barrel'."
+  },
+  {
+   "turn": 11,
+   "player_intent": "step out of The Tallying Horn and cross the square to the board-keeper",
+   "planner": "go {scene:'the square to find the board-keeper'} -> LOCAL APPROACH; P reasoned 'go to market square (exit ...)' but did not target known loc.alderwatch.alderwatch_market_square",
+   "narrated": "bell clicks behind him, out into the square, at the board-keeper's table under the eaves, word left for Tam",
+   "x_report": "standpoint only 'The board-keeper was a broad, patient woman at a small table under the eaves'; person.new board-keeper at loc.alderwatch.alderwatch_market_square; no arrive (X: 'same site, moves within market square ... standpoint only')",
+   "booked": "no move; person.new dropped (scene_context); correction 'Alaric remains at The Tallying Horn. The other scene was not reached'; turn end at the_tallying_horn with focus = board-keeper standpoint",
+   "outcome_class": 3,
+   "error_classes": [
+    5,
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "follow_up": "Next WHERE contradicts itself: 'The Tallying Horn ... none of it happened' plus 'Standpoint at this site: The board-keeper was ... under the eaves'. Player repeats the move in T12 ('the NOT ARRIVED reply was still narrated at the board, so I repeat the move once more').",
+   "evidence": "X expected {\"1\":{\"standpoint\":\"The board-keeper was a broad, patient woman at a small table under the eaves\"}}; Corrections 'Alaric remains at The Tallying Horn.'"
+  },
+  {
+   "turn": 12,
+   "player_intent": "(repeat) step out into the square and go to the board-keeper's table",
+   "planner": "LOCAL APPROACH 'the board-keeper's table in the square'",
+   "narrated": "'the square took him back', apron man in the doorway shade, board-keeper's table 'across the square', she asks for a name",
+   "x_report": "standpoint only 'The board-keeper's table stood under the eaves across the square'; X request carried 'LOCAL STANDPOINT (same site): The board-keeper was ...' left over from T11",
+   "booked": "nothing; no correction; turn end at the_tallying_horn, focus = board-keeper's table",
+   "outcome_class": 4,
+   "error_classes": [
+    5,
+    8
+   ],
+   "primary": false,
+   "depends_on": 11,
+   "severity": "severe",
+   "extra_turns_needed": 0,
+   "follow_up": "T13 (talk at the table) books the board-keeper npc.board_keeper_slate as present inside The Tallying Horn (present [trader, pickpocket, clerk]); player: 'HUD again contradicts narration ... though the narration twice had me leave' and 'the board-keeper is now listed as present in the shop'. Only T14's GO to the chandlery clears the location; npc.board_keeper_slate stays filed at the_tallying_horn in the final state.",
+   "evidence": "X moves []; Corrections []; Turn end {at:'loc.alderwatch.alderwatch_market_square.the_tallying_horn', focus:'The board-keeper's table stood under the eaves across the square'}."
+  },
+  {
+   "turn": 14,
+   "player_intent": "cross to the chandlery and step inside",
+   "planner": "go {new:'the chandlery'} relation enter (GOES)",
+   "narrated": "crosses the square, chandlery door open, 'Inside it was cooler'",
+   "x_report": "arrive new 'the chandlery' (site, parent market square)",
+   "booked": "moved the_tallying_horn -> loc.alderwatch.alderwatch_market_square.the_chandlery (created); npc.chandlery_keeper entered; places 32",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T15 player: 'HUD finally shows me in the chandlery ... location tracking caught up after many mismatched turns.' Narrator continues in the chandlery.",
+   "evidence": "Booked moved [\"loc.alderwatch.alderwatch_market_square.the_chandlery\"]; present [\"shopkeeper\"]."
+  },
+  {
+   "turn": 18,
+   "player_intent": "step out of the chandlery and cross the square to the board-keeper",
+   "planner": "go {scene:'out of the chandlery, across the square to the board-keeper'} -> LOCAL APPROACH (no target loc.alderwatch.alderwatch_market_square)",
+   "narrated": "at the board-keeper's stool and board, slate updated 'Equipped and after the trap-line card. Alaric.'",
+   "x_report": "standpoint 'when he came up'; person.new npc.board_keeper (no at); repair reasoning 'same site (market square). Same site: standpoint only. So no arrive.'",
+   "booked": "no move; npc.board_keeper entered at the chandlery; no correction; turn end at the_chandlery",
+   "outcome_class": 4,
+   "error_classes": [
+    5,
+    "P",
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "follow_up": "Next WHERE 'the chandlery' with HERE NOW Board-Keeper; T19 narrator starts from the square ('The square gave him up') while the engine moves chandlery -> Feathersmost, which clears the contradiction after one turn. npc.board_keeper remains filed at the chandlery (final state).",
+   "evidence": "present after [\"shopkeeper\",\"board-keeper\"]; turn end {at:'loc.alderwatch.alderwatch_market_square.the_chandlery', focus:'when he came up'}."
+  },
+  {
+   "turn": 19,
+   "player_intent": "head to the Feathersmost tavern to find Tam",
+   "planner": "go loc.alderwatch.the_feathersmost_tavern (known by report since T10)",
+   "narrated": "two streets off the square, sign with goose, inside the quiet taproom",
+   "x_report": "arrive loc.alderwatch.the_feathersmost_tavern",
+   "booked": "moved the_chandlery -> loc.alderwatch.the_feathersmost_tavern (same id); npc.feathersmost_bartender entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T20 player: 'HUD confirms I'm at the Feathersmost, tavern keeper only present'.",
+   "evidence": "Booked moved [\"loc.alderwatch.the_feathersmost_tavern\"]; created []."
+  },
+  {
+   "turn": 21,
+   "player_intent": "buy bread and cheese, then head west to Marden farm",
+   "planner": "buy (no price) + go loc.marden_farm",
+   "narrated": "keeper wraps bread and cheese, 'Four copper', waits; no departure told",
+   "x_report": "expected {2:{arrived:false}}; no moves",
+   "booked": "nothing; NOT BOUGHT correction; turn end missed loc.marden_farm cls 'unconfirmed'",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "follow_up": "Next WHERE 'He did not get to Marden farm ... CONTINUES — toward Marden farm'; T22 pays and sets out. Narrator did not carry the GO because the purchase stopped at the price.",
+   "evidence": "Turn end {missed:[{to:'loc.marden_farm',cls:'unconfirmed',told:false}]}."
+  },
+  {
+   "turn": 22,
+   "player_intent": "pay and set out west toward Marden farm",
+   "planner": "offer.accept 4 cp + journey.continue (roam)",
+   "narrated": "out via the square and Westgate, a day's walk west, fork at a fingerpost at dusk, lit farmhouse to the south",
+   "x_report": "arrive new 'road fork on the west road' (wilderness, parent realm.valedorn_crown), step 2",
+   "booked": "moved Feathersmost -> loc.road_fork_on_the_west_road (created; also loc.twosprings_ford); missed Marden partial",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T23 WHERE 'road fork on the west road (Valedorn Crown)'; player takes the south fork. Stop at a real choice of way.",
+   "evidence": "Turn end {at:'loc.road_fork_on_the_west_road', missed:[{to:'loc.marden_farm',partial:'loc.road_fork_on_the_west_road'}]}."
+  },
+  {
+   "turn": 23,
+   "player_intent": "take the south fork to the lit farmhouse for a bed",
+   "planner": "go {new:'the lit farmhouse to the south'} relation reach",
+   "narrated": "lane to a stone-and-turf farmhouse with byre, dog Rust, farmer Grel at the gate",
+   "x_report": "arrive new 'stone and turf farmhouse with a byre' (site, parent realm)",
+   "booked": "moved -> loc.stone_and_turf_farmhouse_with_a_byre (created); mon.dog, npc.farmer_greybeard entered; places 36",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T24 continues at the gate. Not a merge with Marden: T35 Grel says 'West is Marden way'.",
+   "evidence": "Booked moved [\"loc.stone_and_turf_farmhouse_with_a_byre\"]."
+  },
+  {
+   "turn": 34,
+   "player_intent": "climb the ladder into the byre loft and sleep",
+   "planner": "attempt feat.1 (ladder rung, AGI success) + sleep until morning; no go",
+   "narrated": "in the loft, sleeps, morning; tracks seen in the yard",
+   "x_report": "no arrive (expected only sleep minutes)",
+   "booked": "stays loc.stone_and_turf_farmhouse_with_a_byre; 778 min sleep",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "Loft is part of the farmhouse site (T33's separate loft was refused), so story and booked site agree; T35 'climb down and join Grel' continues correctly.",
+   "evidence": "Engine lines 'GETS PAST — loft ladder rung ... SUCCESS' / 'SLEEPS ... Day 2, 08:00'; turn end at the farmhouse."
+  },
+  {
+   "turn": 35,
+   "player_intent": "climb down and join Grel in the yard",
+   "planner": "LOCAL APPROACH 'Grel in the yard'",
+   "narrated": "gravel underfoot, Grel by the tracks",
+   "x_report": "standpoint 'the gravel took his boots'; Havel and two horses at the gate",
+   "booked": "standpoint at the farmhouse",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T36 continues in the yard and then leaves.",
+   "evidence": "Turn end focus 'the gravel took his boots'."
+  },
+  {
+   "turn": 36,
+   "player_intent": "point out tracks, then take the west road to Marden",
+   "planner": "go loc.marden_farm",
+   "narrated": "farmwife gives bread, a long day's walk west, stone bridge, 'Marden farm' at dusk",
+   "x_report": "arrive loc.marden_farm (known since T5)",
+   "booked": "moved farmhouse -> loc.marden_farm (same id); Grel, farmwife, Havel stay at the farmhouse",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T37 WHERE 'Marden farm'; steward Ulf Hobb introduced there. Header-less fold gives at loc.marden_farm, present [pc, npc.ulf_hobb] after T37. (The digest Where/present column for T29-T40 is stale, see notes.)",
+   "evidence": "Booked moved [\"loc.marden_farm\"], created []; turn end {at:'loc.marden_farm'}; player: 'Travel ... to Marden confirmed by HUD (Day 2, 18:30, Marden farm)'."
+  },
+  {
+   "turn": 38,
+   "player_intent": "edge back inside the gate beside Hobb",
+   "planner": "LOCAL APPROACH 'inside the gate beside Hobb'",
+   "narrated": "'shoulder to shoulder now at the inside of the wall, both of them low behind the gatepost'",
+   "x_report": "standpoint (literal); wolves creature.new",
+   "booked": "standpoint at Marden farm; three wolves entered at LONG",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T39 continues at the yard.",
+   "evidence": "Turn end focus 'shoulder to shoulder now at the inside of the wall, both of them low behind the gatepost'."
+  },
+  {
+   "turn": 39,
+   "player_intent": "run to the fire-drum by the far gable, light it, rattle the pen hurdles",
+   "planner": "two 'other' (DOES) commands; no local approach",
+   "narrated": "lights the drum at the gable, runs the pen-ends with a rattle; wolves withdraw",
+   "x_report": "no movement; farm dogs creature.new",
+   "booked": "place unchanged; standpoint stays 'behind the gatepost'",
+   "outcome_class": 1,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "T40 narrator block still says 'Standpoint at this site: shoulder to shoulder ... behind the gatepost'; narrator ignores it and continues at the fire-drum. Place-level agreement kept.",
+   "evidence": "Plan [{type:'other', what:'run to the fire-drum by the far gable ...'}]; turn end focus unchanged."
+  },
+  {
+   "turn": 40,
+   "player_intent": "join Hobb by the fire and talk terms",
+   "planner": "[] NOTHING TO BOOK",
+   "narrated": "by the fire-drum with Hobb, stew, terms",
+   "x_report": "no moves",
+   "booked": "place unchanged; stale gatepost standpoint",
+   "outcome_class": 1,
+   "error_classes": [
+    "P"
+   ],
+   "primary": false,
+   "depends_on": 39,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "Run ends after T40; no follow-up turn.",
+   "evidence": "Plan [[]]; turn end focus 'shoulder to shoulder now at the inside of the wall, both of them low behind the gatepost'."
+  }
+ ],
+ "unrequested_moves": [
+  {
+   "turn": 25,
+   "player_intent": "accept the 3-copper lodging rate (no move asked)",
+   "planner": "offer.accept; engine booked the 2 cp offer",
+   "narrated": "Grel: 'In, then.' — inside the house, hearth, stool, supper pot",
+   "x_report": "arrive new 'inside the stone and turf farmhouse' (interior, parent the farmhouse) with Grel and farmwife",
+   "booked": "arrive:no_go rejected; correction 'he has not reached inside the stone and turf farmhouse, and what the last reply had happen to him there did not happen'; turn end at the farmhouse, missed cls not_chosen",
+   "outcome_class": 3,
+   "error_classes": [
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "T26-T28 had no narration (planner failed / CLARIFY). The next narration (chat 59, T29) continues inside at the hearth despite the WHERE 'nothing the last reply told of him at inside the stone and turf farmhouse happened'. Because the interior is not a separate booked place, the farmhouse site still matches; player before T26: 'HUD location ... matches narration'.",
+   "evidence": "Rejected [\"arrive:no_go \"]; Turn end missed [{name:'inside the stone and turf farmhouse', cls:'not_chosen'}]."
+  },
+  {
+   "turn": 33,
+   "player_intent": "take the blanket and ask if he may sleep in the loft",
+   "planner": "take blanket only",
+   "narrated": "through the byre door and up the ladder into the loft",
+   "x_report": "arrive new 'farmhouse loft' (interior, parent the farmhouse)",
+   "booked": "arrive:no_go rejected; correction 'he has not reached farmhouse loft'",
+   "outcome_class": 3,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T34 the player climbs the ladder himself; narrator re-tells the rung and the loft; booked place stays the farmhouse; consistent.",
+   "evidence": "Corrections 'He is still at stone and turf farmhouse with a byre; he has not reached farmhouse loft'; next WHERE 'He did not get to farmhouse loft (he did not choose to go there).'"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 7,
+    "place": "loc.alderwatch.alderwatch_market_square.the_tallying_horn",
+    "same_id": true,
+    "note": "after the T6 no_go refusal the narration continues inside the same booked shop id"
+   },
+   {
+    "turn": 11,
+    "place": "loc.alderwatch.alderwatch_market_square (narrated return from The Tallying Horn)",
+    "same_id": null,
+    "note": "return to the square never booked (X standpoint only); no duplicate created"
+   },
+   {
+    "turn": 12,
+    "place": "loc.alderwatch.alderwatch_market_square (narrated return, repeat)",
+    "same_id": null,
+    "note": "again not booked; engine kept the_tallying_horn"
+   },
+   {
+    "turn": 18,
+    "place": "loc.alderwatch.alderwatch_market_square (narrated return from the chandlery)",
+    "same_id": null,
+    "note": "not booked; engine kept the_chandlery"
+   },
+   {
+    "turn": 19,
+    "place": "loc.alderwatch.the_feathersmost_tavern",
+    "same_id": true,
+    "note": "known by report since T10 ('not seen yet'); first visit reused the id"
+   },
+   {
+    "turn": 22,
+    "place": "Alderwatch square / Westgate (traversal)",
+    "same_id": null,
+    "note": "passed through on the way out; no booking needed, nothing duplicated"
+   },
+   {
+    "turn": 36,
+    "place": "loc.marden_farm",
+    "same_id": true,
+    "note": "created from the T5 card; arrival reused it rather than the duplicate loc.the_farm_out_west"
+   }
+  ],
+  "duplicates": [
+   {
+    "turn": 7,
+    "place": "loc.the_farm_out_west (site, parent realm.valedorn_crown)",
+    "duplicate_of": "loc.marden_farm",
+    "note": "created from the old man's 'there's a farm out west paying ten a head' = the T5 card 'Marden farm, two days west ... ten silver a head'; never visited or used; non-movement turn"
+   }
+  ],
+  "wrong_parent": [],
+  "merges": []
+ },
+ "non_movement_notes": [
+  "Digest artefact: digest.mjs folds chat.jsonl including the ST header line as message 0, so the payment card at message 58 (source.message 57) fails with 'payment card source no longer matches its player message'. As a result the digest Where/present for T29-T40 are stale and still show the farmhouse with Grel. Folding without the header is clean (at loc.marden_farm from chat 73; present [pc, npc.ulf_hobb, 3 wolves, 2 dogs] at the end), and report.md says 'Final saved-state integrity: OK (0 fold errors)'.",
+  "Digest artefact: T1-T2 (creation) and T26-T28 / T30-T31 (system replies only: planner failed, CLARIFY, PAY) show a later narrator message (chat 7, 59 or 65). Those turns had no narration of their own.",
+  "T24-T32 payment loop over a 1 cp bacon slice. T25 booked 2 cp although the player said 'three-copper rate', because the 3 cp option was not recorded as an offer. T26 planner failed ('money ... continues in his words'). T27 and T28 got CLARIFY 'which one?' because both Grel and the farmwife are labelled 'farmer'. T29 opened a payment card that was NOT PAID, T30 paid it with '#pay', T31 planner failed ('a copper' money_not_found), and only T32 was narrated. That is about 6 extra turns.",
+  "Purchases needed extra turns under the price contract: wire T8-T9, lantern T15-T17 (a total had to be asked for) and bread T21-T22.",
+  "T10: narration has the pickpocket walk out of the shop, but X reported nothing, so he stayed booked present and ENGAGED in The Tallying Horn through T13 (the player flagged this at T11-T14). His T14 leave was rejected (world_rule).",
+  "Board-keeper has three NPC ids: npc.boardkeeper_alderwatch (T11, dropped scene_context), npc.board_keeper_slate (T13, booked inside The Tallying Horn) and npc.board_keeper (T18, booked inside the chandlery). Both live ids are filed at the wrong places in the final state.",
+  "Other NPC/creature duplicates: the old man is npc.merchant (from T5's npc.tallying_horn_shopkeeper) and also npc.old_hide_buyer (T7). The wolves are mon.group_the_wolves_1-3 (T37) and also mon.creaturewolves_in_home_field_1-3 (T38). After T39 'their shapes went ... to gone', but the wolves remain present at LONG in T40's HERE NOW and in the final state.",
+  "Narrator naming slip: Grel's yard dog 'Rust' (T23-T25) reappears by name as Marden farm's dog (T37 'Rust's chain rang', T39, T40). The engine kept separate creatures: mon.dog at the farmhouse and mon.creaturemarden_farm_guard_dogs_1 'rust, a big baying farm dog' at Marden.",
+  "T35/T36: X named the trader's boy 'Havel' (npc.havel), but T36 narration says Havel is the mule's name. In T36 the narrator also had Alaric eat the bread, which was corrected ('it did not happen'), and the farmwife's gift of bread was rejected (pc_inventory).",
+  "loc.alderwatch.the_east_ford (T5, from 'Last seen at the east ford') is filed under the town Alderwatch without textual support. It was never visited, so it is not counted as a wrong parent."
+ ],
+ "summary": {
+  "outcome_counts": {
+   "movement_attempts": {
+    "1": 13,
+    "2": 3,
+    "3": 2,
+    "4": 2
+   },
+   "unrequested_moves": {
+    "3": 2
+   },
+   "total_evaluated": 22
+  },
+  "primary_error_counts": {
+   "5": 2,
+   "6": 1,
+   "7": 0,
+   "8": 0,
+   "9": 0,
+   "10": 0,
+   "P": 2,
+   "dependent": {
+    "5": 1,
+    "6": 1,
+    "8": 2,
+    "P": 1
+   },
+   "identity_duplicate_outside_moves": 1
+  },
+  "severity_counts": {
+   "severe": 1,
+   "medium": 2,
+   "minor": 5
+  },
+  "extra_turns": 2,
+  "verdict": "Of 40 turns (2 creation), 20 were movement attempts and 2 were narrator-led moves. Actual travel stayed continuous: the town entry, the square, the chandlery, the Feathersmost, the westward journey (a sensible stop at the fork, then the farmhouse) and the arrival at Marden farm were all booked consistently. Both places known only by report (Feathersmost, Marden farm) were reached under their existing ids. The recurring failure is leaving a building back into its parent square (T11, T12, T18). The planner turned each exit into a scene-focus local approach, and X reported only a standpoint, reasoning 'same site (market square)'. So the engine kept Alaric in The Tallying Horn or the chandlery while the story had him at the board-keeper's table. T11 was at least corrected, but T12 and T18 were silent, and the board-keeper was booked inside the shop (T13) and inside the chandlery (T18); only the next real GO (T14, T19) cleared each contradiction. Moves inside one place (stepping into the shop T6, being invited into the farmhouse T25, the loft T33) drew over-strict no_go refusals with 'none of it happened' corrections. The narrator ignored them, but because interiors are not separate places the booked site still matched the story. The place book grew cleanly from 23 to 36 with sensible parents; the one duplicate, loc.the_farm_out_west for Marden farm, was never used, and no barrier, combat or shop protection was violated.",
+  "instructive_turns": [
+   "T12: a repeated exit to the square is silently not booked. T11's refused standpoint was passed to X as 'LOCAL STANDPOINT (same site)', X again reported only a standpoint, and T13 then booked the board-keeper inside The Tallying Horn. This is the only severe case.",
+   "T18: the same exit-to-parent failure from the chandlery. X's repair reasoning says 'same site (market square). Same site: standpoint only. So no arrive.' The board-keeper is filed in the chandlery and the mismatch is cleared only by T19's GO.",
+   "T6: the planner returned no command for 'step inside', and X's arrive to the current id was refused as no_go. The engine then told narrator and player 'none of it happened' / NOT ARRIVED although the place id never changed, which shows that moves within one place create false refusal signals."
+  ]
+ }
+}

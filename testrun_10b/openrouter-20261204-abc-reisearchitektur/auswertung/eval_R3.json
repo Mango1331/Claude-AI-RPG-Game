@@ -1,0 +1,492 @@
+{
+ "run": "20261204-174509Z-travel_abc (R3, engine 4.3.0-c.6.6.284)",
+ "turns_total": 40,
+ "movement_attempts": [
+  {
+   "turn": 3,
+   "player_intent": "walk from the roadside verge into Alderwatch and head for the market street",
+   "planner": "go loc.alderwatch + go {scene:'the market street'} (local approach)",
+   "narrated": "through the west gate, up the market street; ends 'where he stood at the mouth of the square'",
+   "x_report": "arrive loc.alderwatch; expected standpoint 'where he stood at the mouth of the square'",
+   "booked": "moved loc.alderwatch.verge -> loc.alderwatch; standpoint kept",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T4 block: 'WHERE — Alderwatch. Standpoint at this site: where he stood at the mouth of the square'; T4 narration continues on the street.",
+   "evidence": "Digest T1-T3 all show reply msg 7 (T1/T2 were creation turns answered by SYSTEM). scene.moved at loc.alderwatch, places 23."
+  },
+  {
+   "turn": 4,
+   "player_intent": "walk up to the general store on the corner and step inside",
+   "planner": "go {scene:'the general store on the corner'} -> LOCAL APPROACH (auth.gos [], approach set)",
+   "narrated": "inside the store: 'inside the air smelled of lamp oil, dried thyme and canvas', shopkeeper behind counter",
+   "x_report": "arrive {new:'General Store on the Corner', site, parent loc.alderwatch}",
+   "booked": "nothing; arrive rejected 'no_go' ('Alaric arrives somewhere only after his own travel/roaming action...'); shopkeeper, facts, dispute thread rejected scene_context",
+   "outcome_class": 3,
+   "error_classes": [
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "follow_up": "Correction + T5 block: 'WHERE — Alderwatch. The last reply's General Store on the Corner was not reached.' Player noted: 'Contradiction: ENGINE RESULT said the general store was not reached, yet the narrator described me inside it'. T5 narration restarts in the street ('The crowd carried him uphill between the stalls'); the store visit is simply lost.",
+   "evidence": "Engine line told the narrator 'if the way takes him to a site of Alderwatch, show his actual arrival there'; narrator and X agreed; delta.rejected rule no_go. 6 of 6 deltas rejected."
+  },
+  {
+   "turn": 5,
+   "player_intent": "step back out and walk up to the square where the crier reads the Guild notice",
+   "planner": "go {scene:'the square where the crier is reading the Guild notice'} -> LOCAL APPROACH",
+   "narrated": "'the square opened out around him'; crier on mounting block; Guild hall door and board across the square",
+   "x_report": "arrive {new:'Alderwatch market square', site, parent loc.alderwatch}",
+   "booked": "no move; arrive rejected no_go; crier + 2 threads rejected scene_context; only loc.wexley (settlement, realm) created from the crier's mention",
+   "outcome_class": 3,
+   "error_classes": [
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "follow_up": "T6 block: 'WHERE — Alderwatch. The last reply's Alderwatch market square was not reached.' Player: 'Narrator repeatedly describes places as reached while the ENGINE RESULT says NOT ARRIVED'. T6 walk to the Guild hall works; the square id is only created at T16 (no duplicate arises). T6 narrator still references the 'patched-gear adventurers he'd seen on the steps' from the unbooked T5 scene (harmless).",
+   "evidence": "Same no_go rule as T4 on an authorized local approach; separate attempt, so counted as its own primary."
+  },
+  {
+   "turn": 6,
+   "player_intent": "walk across the square to the Guild hall and go in to read the board",
+   "planner": "go loc.alderwatch.guild_hall + board.read",
+   "narrated": "reads the board 'beside the door' with 'the big room beyond' (inside the hall)",
+   "x_report": "arrive loc.alderwatch.guild_hall (evidence quoted the player's own input, not the narration)",
+   "booked": "moved loc.alderwatch -> loc.alderwatch.guild_hall (content place, first visit); places 27 (+3 guild quest places)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T7-T9 continue at counter/back room of the same hall; WHERE 'Adventurers' Guild hall, Alderwatch'.",
+   "evidence": "x_moves evidence: 'I walk across the square to the Guild hall and go in to read the notice board by the door.' (player text); booking nevertheless matches the story."
+  },
+  {
+   "turn": 8,
+   "player_intent": "pay registration and step to the measuring stone in the back room",
+   "planner": "guild.register + pay; approach 'the measuring stone in the back room'",
+   "narrated": "Kell leads him to the back room stone; ends 'the clerk looked up when they came through' (back at the counter)",
+   "x_report": "standpoint 'The measuring stone sat in the back room like a millstone stood on end'",
+   "booked": "no move (stays loc.alderwatch.guild_hall); standpoint = measuring stone; npc.kell entered",
+   "outcome_class": 1,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "T9 and T10 blocks still say 'Standpoint at this site: The measuring stone sat in the back room' although he is at the counter; T9/T10 narrators correctly play at the counter, so no damage.",
+   "evidence": "X picked a mid-reply sentence as standpoint instead of the end position ('when they came through')."
+  },
+  {
+   "turn": 9,
+   "player_intent": "return to the counter and have the clerk stamp the contract",
+   "planner": "quest.accept only (no approach needed inside the same booked hall)",
+   "narrated": "at the counter, slip stamped",
+   "x_report": "no movement deltas",
+   "booked": "stays loc.alderwatch.guild_hall",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T10 starts at the counter ('The clerk took his thanks with a nod').",
+   "evidence": "Intra-hall reposition; only the stale standpoint from T8 lingers."
+  },
+  {
+   "turn": 10,
+   "player_intent": "leave the Guild hall into the square, take the river road north to the ferry landing",
+   "planner": "go loc.alderwatch + go loc.wexley.river_landing_hut (travel, needs 1)",
+   "narrated": "crosses square, river road, 'The landing came up within the hour'; hut stands back among the willows, door closed",
+   "x_report": "arrive loc.wexley.river_landing_hut (seq 2); 'expected' arrived for seq 1 without an arrive",
+   "booked": "moved -> loc.wexley.river_landing_hut (60 min travel); quest objective reach met",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T11 block 'WHERE — River landing hut (Wexley)'; T11 narrator continues at the landing. The correction 'An arrival was reported without its arrive event... no implicit travel was booked' was misleading (travel was booked) but harmless.",
+   "evidence": "delta.rejected expected:arrival_evidence for seq 1 only. Hut is a guild-created place under loc.wexley; loc.wexley marked 'visited' though he never entered Wexley town (side effect, not a contradiction in play)."
+  },
+  {
+   "turn": 11,
+   "player_intent": "walk up to the landing hut, open the door, search for the ledger",
+   "planner": "go {scene:'the landing hut'} (approach, roam true) + other + search",
+   "narrated": "door swings inward; 'Inside was one low room'; ledger found under the mat",
+   "x_report": "arrive loc.wexley.river_landing_hut (already there)",
+   "booked": "no move needed; standpoint 'Inside was one low room...'",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": 10,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T12 takes the ledger from inside and leaves the hut; consistent.",
+   "evidence": "Same id loc.wexley.river_landing_hut; only quest.progress:schema rejected."
+  },
+  {
+   "turn": 12,
+   "player_intent": "take the ledger, leave the hut, walk back to Alderwatch to the Guild",
+   "planner": "take + go loc.alderwatch (travel) + quest.turn_in (needs 2)",
+   "narrated": "back through the gate to the square; 'The Guild hall door stood open across the way'; clerk 'at the counter still'",
+   "x_report": "arrive loc.alderwatch; person.new npc.clerk at loc.alderwatch, present SHORT",
+   "booked": "moved -> loc.alderwatch (return, same id); npc.clerk created and entered at loc.alderwatch",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "T13 block: 'HERE NOW — Clerk [npc.clerk] SHORT' although she is inside the hall; T13 X carries her 'with' him into loc.alderwatch.guild_hall, so the end state is right again.",
+   "evidence": "Clerk narrated inside the Guild hall at the counter, booked present beside him in the open city."
+  },
+  {
+   "turn": 13,
+   "player_intent": "walk into the Guild hall and turn in the ledger",
+   "planner": "go loc.alderwatch.guild_hall + quest.turn_in",
+   "narrated": "'The hall was cooler than the street'; ledger handed over, six silver paid",
+   "x_report": "arrive loc.alderwatch.guild_hall with [npc.clerk]",
+   "booked": "moved -> loc.alderwatch.guild_hall (revisit, same id); quest completed +60 cp",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T16 (after two #assign commands) leaves the same hall; coin purse booked on the hall floor (holder loc.alderwatch.guild_hall) and picked up there.",
+   "evidence": "Revisit uses the same id as T6."
+  },
+  {
+   "turn": 16,
+   "player_intent": "pick up the purse, leave the hall and walk to Alderwatch's market square to find a merchant",
+   "planner": "take + go {new:'Alderwatch's market square'} (mode travel)",
+   "narrated": "'Out in the square, midday had brought it to its fullest'; general goods man under an awning; apothecary 'on the far side of the square, half hidden by the fish stalls'",
+   "x_report": "arrive {new:'Alderwatch market square', site, parent loc.alderwatch}; merchant at the new square",
+   "booked": "created + moved loc.alderwatch.alderwatch_market_square; also created reported loc.alderwatch.alderwatch_market_square.apothecarys_shop; npc.market_general_goods_merchant entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T17-T19 trade at the stall in the square; WHERE 'Alderwatch market square'.",
+   "evidence": "Digest T14-T16 all show reply msg 33. The square was refused at T5 and never booked, so this is the first id, not a duplicate. Places 27 -> 29."
+  },
+  {
+   "turn": 20,
+   "player_intent": "buy flint and steel, head toward the east gate to find the hunter's exchange",
+   "planner": "offer.accept + go {new:'the east gate'} (travel)",
+   "narrated": "walks to the east gate; exchange 'a few paces from the gate arch'; 'He looked up as Alaric came in'",
+   "x_report": "arrive {new:'Hunter's exchange by the east gate', site, parent loc.alderwatch}",
+   "booked": "created + moved loc.alderwatch.hunters_exchange_by_the_east_gate; npc.exchange_counter_young_man entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T21 conversation inside the exchange; consistent.",
+   "evidence": "Narrative only: T3 had described 'A hunter's exchange stood where a side lane met the main road' on the west-gate market street; that was never booked, so no id duplicate."
+  },
+  {
+   "turn": 22,
+   "player_intent": "leave the exchange and go through the east gate to see where the road leads",
+   "planner": "go loc.alderwatch.verge (the start verge) for 'through the east gate'",
+   "narrated": "through the east arch, ~30 min along the east road past a milestone, a boy with cows 'grazed the verge', then beyond the bend a plank bridge and a fork: 'a smaller track branching north toward the wood line'",
+   "x_report": "arrive loc.alderwatch.verge, evidence 'he was through the arch into the smell of open country'; boy as person.new",
+   "booked": "moved -> loc.alderwatch.verge (start place, child of loc.alderwatch); 30 min travel; npc.boy_with_switch entered there",
+   "outcome_class": 1,
+   "error_classes": [
+    "P",
+    7,
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "T23 block 'WHERE — public roadside verge outside Alderwatch' and the narrator continues from the fork without friction. But the verge had been established at the west gate (T3 'The road to the west gate', T6 adder 'at the roadside verge outside the gate he had come through that morning'), and the actual end point (the fork) was never booked; at T29 the same junction is created as a new id (loc.where_the_north_track_meets_the_road).",
+   "evidence": "auth gos to 'public roadside verge outside Alderwatch' mode local; scene.moved at loc.alderwatch.verge. Wrong merge of the east-road fork into the west-side start verge, caused by planner target choice; X evidence is the gate passage, not the end position."
+  },
+  {
+   "turn": 23,
+   "player_intent": "take the smaller track north toward the wood line",
+   "planner": "go {new:'the smaller track branching north toward the wood line'} (travel)",
+   "narrated": "half way up the track the boy and cows follow; 'At the gorse thicket he finally spoke'; boy not allowed past the gorse",
+   "x_report": "arrive {new:'gorse thicket on the north track', wilderness, parent realm.valedorn_crown} with [npc.boy_with_switch]",
+   "booked": "created + moved loc.gorse_thicket_on_the_north_track; boy moved with him",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": 22,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T24 boy stays at the gorse ('Mind the bog strip,' the boy said behind him); present after T24 empty, boy remains booked at the gorse thicket.",
+   "evidence": "places 30 -> 31."
+  },
+  {
+   "turn": 24,
+   "player_intent": "walk on past the gorse into the wood along the track",
+   "planner": "go {new:'the wood along the north track'} (travel)",
+   "narrated": "'Then the wood took him in'; tracks of horses and dog; a voice upslope",
+   "x_report": "arrive {new:'wood along the north track', wilderness, parent realm.valedorn_crown}",
+   "booked": "created + moved loc.wood_along_the_north_track; boy left at gorse",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T25 block 'WHERE — wood along the north track' with approach toward the voice; consistent. Player: 'The boy stayed at the gorse; HUD correctly shows nobody else present.'",
+   "evidence": "places 31 -> 32."
+  },
+  {
+   "turn": 25,
+   "player_intent": "follow the dog tracks uphill toward the voice, quietly",
+   "planner": "go {scene:'the voice upslope, following the dog tracks'} stealth -> local approach",
+   "narrated": "'Alaric reached the edge of the rise and stopped where a fallen beech made a low dark screen'; poacher, dog, two hobbled horses in the hollow; the man notices him",
+   "x_report": "standpoint at the fallen beech; person.new dog catcher, creature.new dog and horses",
+   "booked": "no place change; standpoint booked; npc.dog_catcher, mon.creaturefarm_guard_dog, two horses entered; stealth FAILURE",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T26-T27 negotiation in the same hollow, same standpoint in the blocks; consistent.",
+   "evidence": "Correction 'LOCAL STEALTH — wood along the north track: FAILURE'; narrator: 'And now there's two of them.'"
+  },
+  {
+   "turn": 28,
+   "player_intent": "pay, take the rope and lead the dog back down the track to the farm",
+   "planner": "pay 2 cp (conditional) + take (refused, already held) + go {new:'the farm on the north track'} (travel)",
+   "narrated": "leads the dog downhill; 'the farm came into view past the gorse bend'; the boy runs from the cart-shaft: 'Bram! Bram!'",
+   "x_report": "leave npc.dog_catcher (seq 3); person.new npc.farm_boy_bram_owner at the farm (seq 6); arrive {new:'farm on the north track', site, parent loc.wood_along_the_north_track} (seq 8)",
+   "booked": "created + moved loc.wood_along_the_north_track.farm_on_the_north_track; dog moved with him; boy rejected scene_context ('the narrative setting is not the location reached at this step'); horses left at the wood; dog catcher 'left' with no location",
+   "outcome_class": 1,
+   "error_classes": [
+    8,
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "follow_up": "T29 block has nobody but the dog present; the give to the boy is refused 'CANNOT GIVE — there is no such person here' while the narrator still hands over the rope; X then creates a new npc.farm_boy, so the same boy exists twice (npc.boy_with_switch stays booked at the gorse thicket). Correction sent to the T29 narrator 'Part of the last reply took place in a scene the engine did not book... Alaric is at farm on the north track' contradicts itself.",
+   "evidence": "X ordered the boy (seq 6) before the arrival (seq 8). The farm was filed as a child of the wood although T28 places it 'past the gorse bend' outside the wood, where the boy is 'not allowed past the gorse' (wrong parent, minor). npc.dog_catcher ends with location realm.valedorn_crown, at null, though narrated staying with his horses in the hollow."
+  },
+  {
+   "turn": 29,
+   "player_intent": "hand the boy the rope and walk back down the north track to the road",
+   "planner": "give to {new:'the boy'} (refused: nobody to give it to) + go {new:'back down the north track toward the road'} (travel)",
+   "narrated": "hands rope over; walks 'Gorse, then beech, then the long slope down'; 'The track met the road as the afternoon leaned long', Alderwatch 'a quarter hour's walk on'",
+   "x_report": "person.new npc.farm_boy; arrive {new:'where the north track meets the road', wilderness, parent realm}",
+   "booked": "created + moved loc.where_the_north_track_meets_the_road (90 min); npc.farm_boy filed at the farm; dog left at the farm",
+   "outcome_class": 1,
+   "error_classes": [
+    7
+   ],
+   "primary": false,
+   "depends_on": 22,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "T30 block 'WHERE — where the north track meets the road... GOES — to Alderwatch'; T30 travel works. The new id is the same fork where T22 ended (booked then as loc.alderwatch.verge): same spot, two ids in the visit history.",
+   "evidence": "Correction 'Alaric remains at where the north track meets the road'. Player saw 'ACTION NOT POSSIBLE — give: nobody to give it to' but noted 'dog and rope are gone'; final state still has obj.t54 and obj.t56 'the farm guard dog, rope and all' held by pc. T29 narration route (back through gorse, beech and the hollow) contradicts T28's farm 'past the gorse bend' (narrator geography only)."
+  },
+  {
+   "turn": 30,
+   "player_intent": "walk the quarter hour into Alderwatch and head for the market street to find a fur buyer or salves",
+   "planner": "go loc.alderwatch (travel) + go {scene:'the market street'} + search (refused: arrival pending)",
+   "narrated": "enters past 'the western gate'; ends 'Alaric stood in the middle of the market street... the fur trader's rack on one side and the apothecary's green window on the other'",
+   "x_report": "arrive loc.alderwatch; standpoint in the market street",
+   "booked": "moved -> loc.alderwatch (return, same id); scene.focus standpoint",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T31 block keeps the standpoint and authorizes the go to the known apothecary id.",
+   "evidence": "Narrator slip only: he left by the east gate and returned along the east road, yet enters by the 'western gate'; the engine was told 'where the north track meets the road', so no engine contradiction."
+  },
+  {
+   "turn": 31,
+   "player_intent": "step into the apothecary's shop and ask for salves",
+   "planner": "go loc.alderwatch.alderwatch_market_square.apothecarys_shop (local)",
+   "narrated": "two shop-fronts short a dray with a cracked axle blocks the lane; ways round: the jannie behind the fish stalls or back round the square",
+   "x_report": "person.new drayman; feature obstacle 'dray with a cracked axle'",
+   "booked": "no move (engine pulse obstacle, halt: 'on the way something stops him'); intent.3 'reach apothecary's shop' active; drayman entered",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 1,
+   "follow_up": "T32 block 'TRAVEL THIS TURN — CONTINUES — toward apothecary's shop'; next turn arrives.",
+   "evidence": "pulse.rolled kind 'obstacle', halt true, at loc.alderwatch (frame travel) for a two-doors walk; narrator stopped exactly as instructed."
+  },
+  {
+   "turn": 32,
+   "player_intent": "slip through the jannie toward the square and into the apothecary's shop",
+   "planner": "journey.continue (intent.3)",
+   "narrated": "comes out in the square, 'The apothecary's green window was three doors along on this side, and the door opened at a touch'; inside with the apothecary and a cat",
+   "x_report": "arrive loc.alderwatch.alderwatch_market_square.apothecarys_shop",
+   "booked": "moved -> apothecary's shop (known since T16, first entry, same id); npc.apothecary entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": 31,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T33-T39 all in the shop, WHERE 'apothecary's shop (Alderwatch)'.",
+   "evidence": "The narration bridges T30's market-street apothecary with the square's apothecary id created at T16; identity held."
+  },
+  {
+   "turn": 40,
+   "player_intent": "take the salve, thank the apothecary, leave and walk toward the market square",
+   "planner": "offer.accept lines l1,l3,l4,l5 for 21 cp (misread) + go loc.alderwatch.alderwatch_market_square (local)",
+   "narrated": "buys 'the lot'; walks back past the fish stalls; 'The square opened out broad and half-lit'; general goods man at his awning stacking knives",
+   "x_report": "arrive loc.alderwatch.alderwatch_market_square (seq 4)",
+   "booked": "moved -> loc.alderwatch.alderwatch_market_square (revisit, same id); but npc.market_general_goods_merchant re-entered while the scene was still the shop: entity.updated at loc.alderwatch.alderwatch_market_square.apothecarys_shop, then scene.moved with reset_present",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "follow_up": "Run ends here. Final state: merchant saved inside the apothecary's shop (before T40 he was at loc.alderwatch.alderwatch_market_square), present after T40 empty although the story shows him at his stall in the square.",
+   "evidence": "msg 81 events: 'scene.entered npc.market_general_goods_merchant' -> 'entity.updated ... at loc.alderwatch.alderwatch_market_square.apothecarys_shop' -> 'scene.moved at loc.alderwatch.alderwatch_market_square'."
+  }
+ ],
+ "unrequested_moves": [],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 11,
+    "place": "loc.wexley.river_landing_hut",
+    "same_id": true,
+    "note": "approach from the landing into the hut resolves to the already booked hut; no new place"
+   },
+   {
+    "turn": 12,
+    "place": "loc.alderwatch",
+    "same_id": true,
+    "note": "return from the landing to the city, correct id"
+   },
+   {
+    "turn": 13,
+    "place": "loc.alderwatch.guild_hall",
+    "same_id": true,
+    "note": "second entry to the Guild hall (first T6), correct id"
+   },
+   {
+    "turn": 22,
+    "place": "loc.alderwatch.verge",
+    "same_id": true,
+    "note": "start verge reused for the east-road walk beyond the east gate, though T3/T6 narration put the verge on the west-gate road: same id but wrong merge (see merges)"
+   },
+   {
+    "turn": 30,
+    "place": "loc.alderwatch",
+    "same_id": true,
+    "note": "return from the north-track junction, correct id (narrator says 'western gate')"
+   },
+   {
+    "turn": 32,
+    "place": "loc.alderwatch.alderwatch_market_square.apothecarys_shop",
+    "same_id": true,
+    "note": "first entry of the apothecary reported at T16; T30 described it on the market street, the planner and the jannie narration matched it to the existing id"
+   },
+   {
+    "turn": 40,
+    "place": "loc.alderwatch.alderwatch_market_square",
+    "same_id": true,
+    "note": "return to the square created at T16, correct id"
+   }
+  ],
+  "duplicates": [
+   {
+    "turn": 29,
+    "place": "loc.where_the_north_track_meets_the_road",
+    "duplicate_of": "T22 end point (the fork beyond the plank bridge), booked then as loc.alderwatch.verge",
+    "note": "dependent on the T22 merge; the same junction is in the visit history under two ids (verge at T22, new wilderness id at T29)"
+   }
+  ],
+  "wrong_parent": [
+   {
+    "turn": 28,
+    "place": "loc.wood_along_the_north_track.farm_on_the_north_track",
+    "parent": "loc.wood_along_the_north_track",
+    "note": "T28 narration: 'the farm came into view past the gorse bend', i.e. outside the wood on the road side of the gorse; filed as a site inside the wood. Minor: never revisited; T29 narration's route is itself contradictory"
+   }
+  ],
+  "merges": [
+   {
+    "turn": 22,
+    "place": "loc.alderwatch.verge",
+    "merged": "east-road verge and fork ~30 min beyond the east gate",
+    "with": "start verge 'outside the gate he had come through that morning' (west gate, T3/T6)",
+    "cause": "planner resolved 'through the east gate to see where the road leads' to loc.alderwatch.verge; X booked the arrival with gate-passage evidence and did not report the fork"
+   }
+  ]
+ },
+ "non_movement_notes": [
+  "T27/T28 dog purchase booked twice: 2 cp after the T27 reply (obj.t54.the_farm_guard_dog_rope_and_all_wound_and_all) and again 2 cp at T28 from the narrated 'Two copper it is' (obj.t56.the_farm_guard_dog_rope_and_all); coin 88 -> 84. Player: 'double-booked across two turns (paid 4 cp total)'.",
+  "T29 give to the boy refused ('nobody to give it to') because the boy was not booked at the farm at T28; the narrator narrated the hand-over anyway. Final state: both dog objects still held by pc, while mon.creaturefarm_guard_dog is left at the farm; the player believes the dog and rope are gone.",
+  "Boy identity split: npc.boy_with_switch (T22, left at the gorse thicket T24, still there at run end) and npc.farm_boy (T29, at the farm) are the same narrated boy; a third attempt npc.farm_boy_bram_owner was rejected at T28.",
+  "T28 npc.dog_catcher booked as 'leave' and ends without a place (location realm.valedorn_crown, at null) although narrated staying with his horses in the hollow; horses correctly left at the wood.",
+  "T34-T38 purchase loop: five SYSTEM CLARIFY replies ('Do you buy or sell, which goods, with whom, and at what total price?') to fully specified purchases of the 4 cp yarrow salve (offer.t64.6 l2) until T39 'I buy line l2'.",
+  "T40 planner misread 'I take the salve bundle' as offer.accept of lines l1,l3,l4,l5 for 21 cp (unrequested purchase, coin 80 -> 59); the narrator invented 'when he pointed at the others besides'.",
+  "T17 merchant named pepper without a total; offer/gear_offer/bid deltas rejected; flint and steel at T19/T20 booked correctly (2 cp).",
+  "T13 ledger object.move and quest.ready deltas rejected, but the engine turn-in completed (+60 cp, 300 XP, two level-ups). T14 '#assign ... ROG 1' refused (invalid stat, player error), T15 succeeded.",
+  "T6 X arrive evidence quoted the player's input instead of the narration; T10 correction 'no implicit travel was booked' was misleading since the hut arrival was booked. Neither changed play.",
+  "Narrator-only geography slips, not booked: hunter's exchange on the west-gate market street (T3) vs by the east gate (T20); a separate 'fur trader's front' on the market street (T30); return through the 'western gate' after leaving east (T30); T29 route from the farm back through the wood vs T28 farm 'past the gorse bend'."
+ ],
+ "summary": {
+  "outcome_counts": {
+   "1": 19,
+   "2": 1,
+   "3": 2,
+   "4": 0,
+   "total_movement_attempts": 22,
+   "unrequested_moves": 0
+  },
+  "primary_error_counts": {
+   "5": 1,
+   "6": 2,
+   "7": 1,
+   "8": 3,
+   "P": 0,
+   "note": "T22 primary is 7 (wrong merge) caused by a planner target choice (P) plus incomplete X report (5); dependent: T29 (7, duplicate junction id, depends on T22)"
+  },
+  "severity_counts": {
+   "severe": 0,
+   "medium": 4,
+   "minor": 4,
+   "note": "medium: T4, T5, T28, T40; minor: T8, T12, T22, T29 (dependent)"
+  },
+  "extra_turns": 1,
+  "verdict": "Movement continuity in R3 is good overall. 19 of 22 movement attempts end with the story, the booked place and the next WHERE block in agreement. There is no silent class-4 contradiction and no unrequested move. Both failures are early local approaches (T4 general store, T5 market square). The engine told the narrator to 'show his actual arrival there', the narrator did, X reported the arrival correctly, and the engine refused it as no_go. The corrections and next WHERE lines kept play coherent, but the player saw the contradiction and the store visit was simply lost. Place identity mostly held: Alderwatch, the Guild hall, the market square, the landing hut and the apothecary were re-entered under their existing ids. The one identity defect is T22, where 'through the east gate' was booked at the start verge (established at the west gate) and the fork actually reached was never booked; T29 later created a second id for that same junction. The most frequent defect is NPC placement around moves. The clerk was booked beside him in the city (T12). The farm boy was rejected at the farm because X ordered him before the arrival (T28), which led to a refused give, a boy with two ids and two dog objects still in inventory. At T40 the square's merchant was saved inside the apothecary's shop. Non-movement friction (a five-turn CLARIFY loop, a double dog purchase, an unrequested 21 cp purchase) cost more play than movement did.",
+  "instructive_turns": [
+   "T4 (with T5): a local approach was authorized with 'show his actual arrival there', the narrator and X agreed on entering the store/square, and the movement authority still rejected it as no_go. The player noticed: 'ENGINE RESULT said the general store was not reached, yet the narrator described me inside it'.",
+   "T22 -> T29: P resolved 'through the east gate to see where the road leads' to the start verge (loc.alderwatch.verge), and X booked it from the gate passage while the story ran 30 minutes on to a fork. At T29 that fork became a new id, loc.where_the_north_track_meets_the_road, so a merge and a duplicate came from one target choice.",
+   "T28 -> T29: the arrival at the farm was booked, but X put the boy (seq 6) before the arrive (seq 8), so the engine rejected him as scene_context. The next turn's give was refused while the narrator handed the dog over anyway, and the boy was then split into npc.boy_with_switch (stranded at the gorse) and npc.farm_boy. It shows how one ordering slip at a move spreads into people and inventory."
+  ]
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "checked": [
+  {
+   "turn": 22,
+   "item": "movement attempt T22 (local approach to the smithy): outcome 3, errors [6,8,10], primary, severe, extra 4",
+   "verdict": "confirmed",
+   "reason": "X reported arrive {new:'Alderwatch smithy', site, parent loc.alderwatch, open:true}, which agrees with the narration. The engine rejected it: delta.rejected arrive rule passage, cls identity, 'Alderwatch smithy is not the place he went up to'. Turn end missed cls 'identity' and dropped 2 person.new and 2 aware. The panel at chat 45 reads 'NOT ARRIVED — Alaric is at Alderwatch. Not reached: Alderwatch smithy (it is no place of its own)'. Code check: movement.js 646 namesPlace -> covers (636) needs every content word of the focus ('smithy','east','side','square') in the name. The archivedTown branch (742-745) therefore fails, and with no sign anchor (the first sign thread is thread.t23.1 at chat 76) the approach branch returns the identity refusal (764). The T21 next block had promised 'an actual arrival at the chosen nearby site changes the scene'. Four turns (T23-T26) were lost before the T27 workaround, so severe fits. Classes 8 and 10 are dependent consequences (dropped smiths and offers, the player's workaround), not independent causes."
+  },
+  {
+   "turn": 35,
+   "item": "movement attempt T35 (back up to the hide buyer's back sill): outcome 3, errors ['P',6], primary, medium",
+   "verdict": "corrected",
+   "reason": "P is confirmed. The planner set after:'before the noon bell' (plan n=86), and the engine line reads 'Only after what he waits for (before the noon bell)'. The secondary class 6 is not accurate. The rejection 'he waited for before the noon bell before going, which the reply does not show happen first' comes from stepCondition (movement.js 803-812): it requires X's arrive.after to appear verbatim in the prose. X gave after:'the bin came out near enough the bell', and the prose reads 'it was near enough the bell when the side door opened' ('The bin wasn't out yet'), so indexOf fails. X's report was flawed (5), so this was not a correct report blocked by the end rule. The panel at chat 71 says NOT ARRIVED, the next WHERE is the tannery, and the T36 narrator opens at the tannery. Outcome 3 and severity medium stand.",
+   "corrected_error_classes": [
+    "P",
+    5
+   ],
+   "corrected_outcome_class": 3,
+   "corrected_severity": "medium"
+  },
+  {
+   "turn": 36,
+   "item": "movement attempt T36 (tannery -> market, find the Milestone): outcome 3, errors ['P',7], primary, medium, extra 1",
+   "verdict": "corrected",
+   "reason": "P is confirmed. The planner reasoning (n=90) reads 'Find the Milestone is intent ... Just go to market square'. The engine booked the market square and rejected arrive loc.alderwatch.the_milestone (passage, cls way). The panel at chat 73 says NOT ARRIVED and the next WHERE retcons him to the market square. Class 7 did not occur: no merge was booked. X's id also follows the engine's own quest binding. quest.cull_the_feral_dog_at_the_milestone and the ledger anchor (chat 65) are bound to loc.alderwatch.the_milestone, and the narrator called the stone 'the Milestone the contracts mentioned'. The conflict is the narrator describing The Milestone first as an inn sign (T4) and then as a road stone (T36): a latent identity conflict, not a booked wrong merge. Outcome 3, medium and extra 1 stand. Note: the T37 narrator ignored the retcon and stayed at the stone.",
+   "corrected_error_classes": [
+    "P"
+   ],
+   "corrected_outcome_class": 3,
+   "corrected_severity": "medium"
+  },
+  {
+   "turn": 37,
+   "item": "movement attempt T37 ('I walk to the Milestone'): outcome 3, errors ['P'], dependent on 36, medium",
+   "verdict": "confirmed",
+   "reason": "The plan is [] with planner reasoning (n=93) 'he's already there per ENGINE? RECENT says he has reached Alderwatch market square and found the Milestone'. That line is the narrator-written '[ENGINE: Alaric has reached Alderwatch market square and found the Milestone ...]' in chat 73. X's arrive at the_milestone was rejected (no_go). The panel at chat 75 says NOT ARRIVED (he did not choose to go there), and the T38 block retcons to the market square. The booked T38 travel resolves the split."
+  },
+  {
+   "turn": 23,
+   "item": "unrequested move T23 (narrator re-walks him to the smithy): outcome 3, errors [6], dependent on 22, severe",
+   "verdict": "confirmed",
+   "reason": "The player only greets the smith and the plan is [] (n=48: 'Present list shows nobody besides Alaric, but RECENT has a smith scene'). The narrator writes 'The square held him still ... He crossed to it as before'. X reported arrive new 'Alderwatch smithy', rejected no_go. person.new, fact and offer were dropped (scene_context). The panel at chat 47 says NOT ARRIVED. The T24 clarify then asks about a knife price that exists only in the story. Severe is defensible as part of the T22 cluster."
+  },
+  {
+   "turn": 25,
+   "item": "unrequested move T25 (third walk, 'Smith front off the east street'): outcome 3, errors [6], dependent on 22, severe",
+   "verdict": "confirmed",
+   "reason": "The player only buys. The narrator writes 'The east street off the square took him ... an open smith front'. X reported arrive new 'Smith front off the east street', rejected no_go, and 7 deltas were dropped. The panel at chat 51 reads 'NOT BOUGHT ... (ambiguous local scene after an unconfirmed arrival)' plus NOT ARRIVED."
+  },
+  {
+   "turn": 26,
+   "item": "unrequested move T26 (fourth walk, 'Smithy on the east street'): outcome 3, errors [6], dependent on 22, medium",
+   "verdict": "confirmed",
+   "reason": "The narrator writes 'The east street ran narrow past the cooper's yard ... until the lane widened at the open smith front'. X used a third name, 'Smithy on the east street', rejected no_go. The panel at chat 53 says NOT BOUGHT and NOT ARRIVED. The player's next note reads 'Engine has refused arrived and bought three times despite matching narration', and the T27 workaround resolves it, so medium fits."
+  },
+  {
+   "turn": 35,
+   "item": "unrequested move T35 (haul leg back down to the tannery): outcome 3, errors [6], dependent on 35, medium",
+   "verdict": "corrected",
+   "reason": "The movement authority blocked nothing on this leg. X's arrive at loc.alderwatch.the_tannery (seq 6) is not among the rejected deltas, because he was booked there already. The lost consequences came from other rules. coin.gift was rejected under coin_evidence ('the handed-over amount is not complete in the reply'; the prose says only 'The copper crossed her palm'). The thread was rejected under world_rule ('thread.t17.1 is the agreement of npc.hide_buyer; a report naming npc.margit is another matter'). Only the bin object.new/object.move were dropped as a dependent of the refused arrival (scene_context). So class 6 does not apply: the leg is a dependent of the T35 refusal. The verdict's phrase 'refused ... arrival and with it the haul's copper and the promise's settlement' overstates the causation. Outcome 3 and medium stand: the T36 narrator bridged the purse ('held what it had held that morning'), and the open promise stays visible in the HUD Leads through chat 81.",
+   "corrected_error_classes": [],
+   "corrected_outcome_class": 3,
+   "corrected_severity": "medium"
+  },
+  {
+   "turn": 21,
+   "item": "identity revisit T21 loc.alderwatch same_id true",
+   "verdict": "confirmed",
+   "reason": "scene.moved at chat 42 at:'loc.alderwatch', from loc.alderwatch.general_store_of_alderwatch."
+  },
+  {
+   "turn": 30,
+   "item": "identity revisit T30 loc.alderwatch.alderwatch_market_square same_id null (first creation)",
+   "verdict": "confirmed",
+   "reason": "The place was created at chat 60, and the 23 seeded places contain no market square. T4 booked only a focus ('The square opened ahead where four streets met'). X's reasoning (n=71) treats the general store as already catalogued and creates no duplicate. Places go 27 -> 29 (square plus stag's-head shop)."
+  },
+  {
+   "turn": 33,
+   "item": "identity revisit T33 loc.alderwatch.guild_hall same_id true",
+   "verdict": "confirmed",
+   "reason": "The id is seeded at start and scene.moved at chat 66. The description differs from T3 ('green shield' where the market began vs 'antler over the door' up the west side) but it is filed under the same id: minor."
+  },
+  {
+   "turn": 34,
+   "item": "identity revisit T34 loc.alderwatch.the_tannery same_id true",
+   "verdict": "confirmed",
+   "reason": "Created at chat 64 from the hide buyer's directions; scene.moved at chat 68 reuses it. Fisher's Stair is a new site (parent loc.alderwatch)."
+  },
+  {
+   "turn": 35,
+   "item": "identity T35 stags_head_hide_buyers_shop same_id true (refused)",
+   "verdict": "confirmed",
+   "reason": "The rejected arrive item has to:'loc.alderwatch.stags_head_hide_buyers_shop', the same id created at chat 60."
+  },
+  {
+   "turn": 36,
+   "item": "identity revisit T36 alderwatch_market_square same_id true",
+   "verdict": "confirmed",
+   "reason": "scene.moved at chat 72 at:'loc.alderwatch.alderwatch_market_square'; no new place (places stay at 33)."
+  },
+  {
+   "turn": 27,
+   "item": "identity T27 smith front (no id) same_id null",
+   "verdict": "confirmed",
+   "reason": "Turn-end focus 'the lane widened and the smith front opened out before him ...' at loc.alderwatch. No place.created for any smithy in the whole event log."
+  },
+  {
+   "turn": 38,
+   "item": "identity revisit T38 loc.tumbledown_ford same_id true; Crownheart mapped to loc.crownheart",
+   "verdict": "confirmed",
+   "reason": "loc.tumbledown_ford was created at chat 74 (wilderness, parent realm.valedorn_crown) and reused by scene.moved at chat 76. At chat 74 place.updated loc.crownheart set known:reported, with no new Crownheart id."
+  },
+  {
+   "turn": 0,
+   "item": "identity duplicates [] and wrong_parent []",
+   "verdict": "confirmed",
+   "reason": "The place book grows 23 seeded + 4 (T4) + 2 (T30) + 1 (T32) + 2 guild quest sites + 1 (T34) + 6 (T37) + 1 (T39) + 1 (T40) = 41. No name is repeated under another id. Parents fit: town sites under loc.alderwatch, far places under realm.valedorn_crown, the house and the ferry meadow under loc.tumbledown_ford."
+  },
+  {
+   "turn": 36,
+   "item": "identity merge T36 loc.alderwatch.the_milestone (stone onto inn id)",
+   "verdict": "corrected",
+   "reason": "No merge was booked: the arrive was rejected (passage, cls way). Both guild quests are anchored to loc.alderwatch.the_milestone (chat 65), and the narrator itself called the stone the contracts' Milestone, so X's id choice followed the engine's binding. This is a latent identity conflict from the narrator's redescription (T4 inn sign vs T36 road stone), not a booked wrong merge (no class 7)."
+  },
+  {
+   "turn": 37,
+   "item": "identity merge T37 loc.alderwatch.the_milestone (stone onto inn id)",
+   "verdict": "corrected",
+   "reason": "The arrive was rejected (no_go) and nothing was merged. Same latent conflict as T36; it should be recorded as a latent or attempted mapping, not as a merge in the place book."
+  }
+ ],
+ "missed": [
+  {
+   "turn": 35,
+   "what": "Engine clock not advanced for the narrated haul. The story has the noon bell ring and the bin carried to the tannery, but both time deltas were rejected, so the HUD clock stays before noon while later narration is past noon.",
+   "evidence": "T35 rejected 'time:travel_time' x2 ('No travelled leg was established for these minutes'). HUD time is 11:10 at chat 71 (T35), 11:25 at chat 73 (T36) and 11:35 at chat 75 (T37). Prose: T35 'The noon bell started somewhere over the roofs'; T36 'The crowd had thinned with the noon hour'; T37 'The square went on about its dinner hour'. Dependent on the T35 refusal.",
+   "error_classes": [],
+   "outcome_class": null,
+   "severity": "minor"
+  },
+  {
+   "turn": 37,
+   "what": "The engine refused the arrival at the Milestone and told the narrator that nothing told there happened, yet it booked the six places read off that unreached stone. The engine's own record is internally inconsistent; for continuity this was benign, since it enabled the T38 trip.",
+   "evidence": "Chat 74: delta.rejected arrive loc.alderwatch.the_milestone (no_go), and the stone fact was dropped as scene_context. The next block reads 'nothing the last reply told of him at The Milestone happened'. In the same record, place.created loc.ferrow_bridge, loc.little_harwood, loc.coldharne, loc.dentons_cross, loc.tumbledown_ford and loc.alderwatch.taproom_by_the_west_gate, each with report 'per the Milestone' or 'on a side face of the Milestone'.",
+   "error_classes": [
+    8
+   ],
+   "outcome_class": null,
+   "severity": "minor"
+  },
+  {
+   "turn": 33,
+   "what": "The engine's guild quests give the hide buyer and the watchman an identity and location that differ from the narrated ones: the engine's ledger client is 'Master Ferrin Hobbe', while the narrated and booked hide buyer is a woman. The feral-dog client is the 'Watchman ... Alderwatch market square', while the narrator later puts the watchman at a separate 'watchman's square'.",
+   "evidence": "Chat 65 quest.created: client 'Master Ferrin Hobbe, Stag's-head hide buyer's shop', anchor desc 'missing from Master Ferrin's satchel'; client 'Watchman Hobbe Alderwatch market square'. T31 npc.hide_buyer is 'woman, grey braid'. T33 narrator: 'The same woman with the braid and the salt bin'. T36 narrator: 'A wide street ran out of the market's west corner, and where it crossed the watchman's square'.",
+   "error_classes": [],
+   "outcome_class": null,
+   "severity": "minor"
+  }
+ ],
+ "note": "All sources were checked against digest.md/json, chat.jsonl (panels, HUD, the narrator's [ENGINE] lines), chat-completions.jsonl (planner and X reasoning at n=44-101), avereth-events.json and the engine's movement.js.\n\nConfirmed:\n- The movement-attempt list (15) and the class counts: 11 in class 1 and 4 in class 3 (T22, T35, T36, T37).\n- The T22 mechanism (namesPlace -> covers, no sign anchor) and the T39 contrast (realizes thread.t23.1).\n- The narrator-written [ENGINE] lines from chat 53 (T26) on, including the three false ones (T35, T36, T38). They misled the T37 planner (n=93). They also misled the player at T36 about the copper and about reaching the Milestone ('reached the Milestone cleanly').\n- The identity book: 41 places, no duplicates, no wrong parents.\n\nCorrections:\n- T35: the secondary class is 5, not 6. X's arrive.after was a paraphrase that is not in the prose, so stepCondition failed.\n- T35 haul leg: no class 6. The leg was not blocked. The copper and the promise were lost under the independent coin_evidence and thread-identity rules; only the bin objects were dropped as dependents.\n- T36: no class 7, and both merge entries are latent, not booked. X's id choice matches the engine's quest binding to loc.alderwatch.the_milestone.\n\nThe evaluator's summary counts are internally inconsistent with its own entries:\n- Secondary 6 appears 5 times (T35, T23, T25, T26, T35 leg), not 4.\n- Secondary P appears once (T37), not 2.\n- 'All entries with errors' gives medium 5 (T35, T36, T37, T26, T35 leg), not 6.\n- The per-entry extra_turns of 1 on T23/T25/T26 overlap T22's 4. The total of 5 counts them only once, so they double-count if summed."
+}

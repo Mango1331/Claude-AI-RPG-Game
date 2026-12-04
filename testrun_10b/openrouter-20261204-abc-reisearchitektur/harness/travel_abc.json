@@ -1,0 +1,34 @@
+{
+  "id": "travel_abc",
+  "title": "A/B/C travel comparison — natural movement, revisits and new places",
+  "openRun": {
+    "minTurns": 40
+  },
+  "brief": "Start a genuine Level-1 campaign. Base class for this run: Rogue; select it through the normal creation menu and choose your own two starter skills. This test is about getting around the world. Play a curious traveller who keeps moving: after creation, nearly every message should take you somewhere you choose. Walk to a specific building or spot in a town (a shop, the market, an inn, the Guild hall, a gate), leave buildings again, look for a merchant who buys or sells what you need, follow roads and paths to nearby villages, farms, woods, ruins or caves you hear about or see, enter an entrance you found earlier, and return to places you have already visited (the same inn, the same shop, the same clearing). Take a companion along if someone offers or agrees to come. Name where you go in one short concrete action; a related small action on arrival may share the message, conditional on arriving. Never narrate an arrival yourself: the newest System result and the HUD say where you are. If a move was refused or you ended somewhere else, continue sensibly from where the game says you are and try another route or another nearby place; do not repeat the same refused move more than twice. Keep conversations, haggling and fights short; step away from danger you cannot handle. Quests, levels and gear are not goals of this test; a short purchase or sale is welcome when it fits a shop visit.",
+  "milestones": [
+    {
+      "id": "creation_complete",
+      "goal": "Create a genuine Level-1 Rogue through the ordinary creation menu; choose your own two starter skills.",
+      "maxTurns": 8
+    },
+    {
+      "id": "open_run_duration",
+      "goal": "Travel and explore by your own choices for the whole observation window: moves inside towns, between buildings and out into the land, merchant searches, new places, revisits of known places, cave/ruin/dungeon entrances when you find them, and continuing sensibly after a refused or partial move."
+    }
+  ],
+  "focus": [
+    "Where am I really? After every move compare the narration with the System result and the HUD location; note any contradiction in observations.",
+    "Revisits: when you return to a place you already know, note whether the game treats it as the same place (same name in the HUD) or as a new one.",
+    "People and events: note when someone or something you met seems to be in the wrong place afterwards.",
+    "After a refused or partial move, note whether the game told you clearly where you are and whether you could continue."
+  ],
+  "limits": {
+    "maxTurns": 40,
+    "maxMinutes": 300,
+    "sameFailure": 3
+  },
+  "personas": [
+    "curious traveller: always on the move, eager to see the next street, building, road or landmark, returns to places that were useful or interesting, keeps actions short and concrete"
+  ],
+  "exampleMilestone": "open_run_duration"
+}

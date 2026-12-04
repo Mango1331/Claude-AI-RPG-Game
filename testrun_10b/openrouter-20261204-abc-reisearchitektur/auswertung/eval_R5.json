@@ -1,0 +1,442 @@
+{
+ "run": "20261204-180739Z-travel_abc",
+ "variant": "C (R5, build 4.3.0-c.6.6.285, branch experiment/285c-open-arrival)",
+ "turns_total": 40,
+ "movement_attempts": [
+  {
+   "turn": 3,
+   "player_intent": "set off along the road toward Alderwatch's gate",
+   "planner": "go {new: \"Alderwatch's gate\"} (mode travel)",
+   "narrated": "walks the road, warden with tally stick at the arch, 'the gate was in front of him'",
+   "x_report": "arrive at {new: Alderwatch gate, site, parent loc.alderwatch} (seq 3); person.new npc.warden_tally at {new: Alderwatch gate} listed as seq 1, before the arrive",
+   "booked": "moved+created loc.alderwatch.alderwatch_gate; warden rejected (scene_context); player panel 'NOT ARRIVED — Alaric is at Alderwatch gate … did not happen'",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "T4 narrator block: 'WHERE — Alderwatch gate … Part of the last reply was told at a place he did not reach: none of it happened.' The narrator ignores that and continues correctly from the gate ('The gate swallowed him…', 'as the warden had said'). Player note: 'ENGINE RESULT said NOT ARRIVED while the HUD places me at Alderwatch gate'. The arrival is right, but the warden never exists in the world.",
+   "evidence": "delta.rejected person.new npc.warden_tally rule scene_context 'the narrative setting is not the location reached at this step'; end.dropped {person.new:1}; place.created loc.alderwatch.alderwatch_gate (turn 3); places 24"
+  },
+  {
+   "turn": 4,
+   "player_intent": "pass through the gate, walk down the main street to the market",
+   "planner": "go {scene: the market} → LOCAL APPROACH",
+   "narrated": "walks downhill past smith, apothecary, stable yard; 'The square opened out all at once'; cloth seller and buyer quarrel",
+   "x_report": "arrive at {new: Alderwatch market square, site, parent loc.alderwatch}; person.new npc.cloth_merchant, npc.cloth_buyer",
+   "booked": "moved+created loc.alderwatch.alderwatch_market_square; entered both; places 25",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T5 block: WHERE market square, with both NPCs HERE NOW. The search starts from there.",
+   "evidence": "X evidence 'The square opened out all at once.'; scene.moved loc.alderwatch.alderwatch_market_square"
+  },
+  {
+   "turn": 5,
+   "player_intent": "pass the quarrelling pair and browse the stalls for a dagger/light-armour merchant (search by walking)",
+   "planner": "go {scene: stalls selling daggers or light armour} relation search → FINDS blacksmith/armorer, food and market stalls",
+   "narrated": "bean-seller says 'Armorer's off the square, up the lane past the well. Tam Hesketh.' He walks up the lane to the open smithy front and Tam comes to the doorway",
+   "x_report": "arrive at {new: Tam Hesketh's smithy and armory, site, parent loc.alderwatch} (open:false); person.new Tam Hesketh",
+   "booked": "moved+created loc.alderwatch.tam_heskeths_smithy_and_armory; entered npc.tam_hesketh; places 26",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T6–T8 haggling and the purchase take place at the smithy with Tam HERE NOW. The common leather armor is bought for 48 cp. Consistent.",
+   "evidence": "engine line 'FINDS — Alderwatch (city) has: blacksmith / armorer · food and market stalls'; place.created tam_heskeths_smithy_and_armory (turn 5)"
+  },
+  {
+   "turn": 9,
+   "player_intent": "thank Tam, put on jerkin, head back down the lane to the well and market square",
+   "planner": "equip + go loc.alderwatch.alderwatch_market_square (local)",
+   "narrated": "lane past the well, 'Then the square opened out'; the same cloth pair is still arguing",
+   "x_report": "arrive at loc.alderwatch.alderwatch_market_square (step 2)",
+   "booked": "moved loc.alderwatch.alderwatch_market_square (same id, nothing created); present []",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T10 block: WHERE market square → GOES guild hall. The narrated cloth pair (filed at the square since T5) were not re-entered as present. Ambient only, no consequence.",
+   "evidence": "X 'Then the square opened out — the market in full stride now'; no place.created"
+  },
+  {
+   "turn": 10,
+   "player_intent": "leave the square, walk to the Alderwatch Guild hall",
+   "planner": "go loc.alderwatch.guild_hall (local)",
+   "narrated": "'The Guild hall sat three streets off the square', grey timber and stone, clerk at an oak counter",
+   "x_report": "arrive at loc.alderwatch.guild_hall; person.new clerk",
+   "booked": "moved loc.alderwatch.guild_hall (pre-existing engine place, no duplicate); entered npc.guildhall_clerk",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T11–T13 take place at the hall: registration fee, board read, wolf slip refused 'not a Guild member'. The T12 board read creates 3 far sites with correct parents under realm.valedorn_crown (places 29).",
+   "evidence": "scene.moved loc.alderwatch.guild_hall; T12 place.created realm.valedorn_crown.tallyford_pool / the_ashfelds / old_chapel_of_the_ashfelds (by guild)"
+  },
+  {
+   "turn": 14,
+   "player_intent": "leave the hall toward the north gate and the roadside verge east of it, to scout the wolves",
+   "planner": "go loc.alderwatch.verge + activity search (deferred: 'NOT DONE … the earlier journey has not arrived yet')",
+   "narrated": "through the north gate; 'The verge itself began where the cobbles ended'; drovers' wagons a quarter mile on; a wagon man watches at fifty paces",
+   "x_report": "arrive at loc.alderwatch.verge ('passed through the north gate; the verge began where the cobbles ended'); person.new npc.drover_watcher at loc.alderwatch.verge band LONG",
+   "booked": "moved loc.alderwatch.verge (start place, same id); created loc.alderwatch.drovers_yard (site, parent loc.alderwatch, known 'reported'); entered npc.drover_watcher; places 30",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T15 continues at the verge. The gate is passed in a clause; no second gate place is created. The drover is booked with Alaric at the verge although the story puts him at the wagons, which sets up the T15/T17 drift.",
+   "evidence": "scene.moved loc.alderwatch.verge; place.created loc.alderwatch.drovers_yard (turn 13 internal)"
+  },
+  {
+   "turn": 15,
+   "player_intent": "walk over to the drover watching him and ask where the wolves are seen",
+   "planner": "[] — NOTHING TO BOOK ('movement within this scene')",
+   "narrated": "'The drover watched him come the last ten paces'; 'Behind him the yard went on — a wagon lowering its tailgate'; the boy 'skidded into the yard'",
+   "x_report": "no arrive; person.new npc.yard_boy (no at)",
+   "booked": "stays loc.alderwatch.verge; present drover_watcher, yard_boy",
+   "outcome_class": 2,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "T16 block: WHERE verge, approach the culvert from the verge. The narrator continues smoothly ('The drover watched him go'). T17 'return to the drovers' yard' books loc.alderwatch.drovers_yard, so the story treats T15's spot as the yard while the engine kept him on the verge. As a result the drover stays filed at the verge (T17) and is duplicated at T19.",
+   "evidence": "T15 Booked moved []; X moves only person.new npc.yard_boy; narration 'skidded into the yard'"
+  },
+  {
+   "turn": 16,
+   "player_intent": "walk along the verge toward the culvert to see the wolf from a safe distance",
+   "planner": "go {scene: the culvert} mark thread.t14.1 alone → LOCAL APPROACH",
+   "narrated": "'From twenty paces out, where the verge still gave him the open grass'; rope-necked wolf lies at the culvert stone",
+   "x_report": "standpoint (expected {1:{standpoint}}); creature.new ropenecked_wolf_verge population loc.alderwatch.verge",
+   "booked": "stays loc.alderwatch.verge with focus = standpoint; entered mon.ropenecked_wolf_verge ('Rope-Necked Wolf A')",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T17 block: WHERE verge + standpoint, GOES drovers' yard, Wolf A HERE NOW. Consistent.",
+   "evidence": "turn end focus 'From twenty paces out, where the verge still gave him the open grass…'"
+  },
+  {
+   "turn": 17,
+   "player_intent": "back away from the culvert and return to the drovers' yard to recruit help",
+   "planner": "go loc.alderwatch.drovers_yard (local)",
+   "narrated": "backs away, the boy walks with him 'all the way to the wagons'; 'At the yard the drover had gathered two of his fellows'",
+   "x_report": "arrive at loc.alderwatch.drovers_yard with [npc.yard_boy]; person.new npc.wagon_man_goad at drovers_yard",
+   "booked": "moved loc.alderwatch.drovers_yard (the T14 reported site, same id); entered yard_boy and wagon_man_goad; npc.drover_watcher set at=loc.alderwatch.verge (left behind)",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": false,
+   "depends_on": 15,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "T19 HERE NOW shows only Messenger and Wagon Man, so X creates npc.drover_chief ('the head drover of the yard') as a new person, shown as 'Drover B [npc.drover_chief]' in T20's block. The original drover stays at the verge to the end. The hiring of Pi and Tommo still works.",
+   "evidence": "entity.updated npc.drover_watcher at loc.alderwatch.verge; T19 entered npc.drover_chief; final state drover_watcher at verge, drover_chief at drovers_yard"
+  },
+  {
+   "turn": 20,
+   "player_intent": "walk out with Pi and Tommo to the culvert hedge break and face the wolf",
+   "planner": "go {scene: the culvert hedge break where the rope-necked wolf sits sunning} → LOCAL APPROACH",
+   "narrated": "Pi and Tommo take the hedge ends; Alaric walks the middle of the grass; the wolf rises at the hedge break",
+   "x_report": "arrive {new: culvert hedge break, wilderness, parent loc.alderwatch.verge} with [Pi, Tommo] (extract repaired); enter Pi, Tommo; creature.new creature.ropenecked_wolf population verge",
+   "booked": "moved+created loc.alderwatch.verge.culvert_hedge_break. The arrive was rejected twice (world_rule 'arrive.with: npc.wagon_man_goad/npc.tommo was not with Alaric'), but the C open arrival booked it anyway (c_open cls identity 'culvert hedge break is not the place he went up to'). Entered Pi, Tommo and mon.creatureropenecked_wolf ('Rope-Necked Wolf B'); places 31",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "follow_up": "T21–T22: the fight with Wolf B at the hedge break is consistent and ends with the kill ('That's the whole thing gone. Cutpurse himself.'). Wolf A mon.ropenecked_wolf_verge (T16, the same animal) is never referenced again and is still status 'alive' in the final folded state, so a second live rope-necked wolf silently remains on the verge.",
+   "evidence": "extract.applied moves {c_open:1}; entity.created mon.creatureropenecked_wolf (msg 40); final state mon.ropenecked_wolf_verge alive, mon.creatureropenecked_wolf dead"
+  },
+  {
+   "turn": 23,
+   "player_intent": "pay Pi and Tommo the two coppers, then walk back with them to Tam's yard",
+   "planner": "clarify: 'How do the two coppers owed fall between Pi and Tommo — one each, or all to one of them?' (the go was not executed)",
+   "narrated": "none (system CLARIFY panel: 'Nothing was spent or rolled; answer and send your message again.')",
+   "x_report": "none",
+   "booked": "nothing; stays loc.alderwatch.verge.culvert_hedge_break",
+   "outcome_class": 3,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "follow_up": "T24: the player answers 'One copper to each of them…' and repeats the walk, which is then booked.",
+   "evidence": "chat line 47 '[SYSTEM // CLARIFY] How do the two coppers owed fall between Pi and Tommo'; T23 Auth null"
+  },
+  {
+   "turn": 24,
+   "player_intent": "pay Pi and Tommo one copper each, walk back with them to Tam's yard",
+   "planner": "pay ×2 (NOT PAID cards) + go loc.alderwatch.tam_heskeths_smithy_and_armory guide npc.tommo alone:false",
+   "narrated": "Pi refuses the coin; Tommo leads back along the verge, past the gate, into the city; 'Tommo pushed the door with his shoulder. \"Tam! Your leather's back\"'",
+   "x_report": "arrive at smithy with [npc.tommo] step 3; enter npc.tam_hesketh",
+   "booked": "moved loc.alderwatch.tam_heskeths_smithy_and_armory (same id); entered Tommo and Tam; Pi (npc.wagon_man_goad) stays at loc.alderwatch.verge.culvert_hedge_break",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "T25 at the smithy is consistent (arm treated, pelt and fangs given). But the story has Pi just outside ('Tommo's voice came through the wall, telling Pi…') while the engine keeps Pi at the culvert hedge break to the end. No further consequence.",
+   "evidence": "engine line 'Only with Tommo leading him: if Tommo does not go with him … he stays at culvert hedge break'; final state npc.wagon_man_goad at loc.alderwatch.verge.culvert_hedge_break"
+  },
+  {
+   "turn": 27,
+   "player_intent": "thank Tam, step out of the smithy, walk to the market square",
+   "planner": "pay (no card: 'names no complete amount') + go loc.alderwatch.alderwatch_market_square",
+   "narrated": "Tommo says goodbye at the door; the lane widens; 'the square opened out', fountain, the cloth pair still arguing",
+   "x_report": "leave npc.tommo; arrive at market square; enter cloth_merchant and cloth_buyer",
+   "booked": "moved loc.alderwatch.alderwatch_market_square (same id); entered both",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T28 approaches the tinkler's cart from the square. Consistent.",
+   "evidence": "X 'the square opened out, stalls in rows with canvas between them'"
+  },
+  {
+   "turn": 28,
+   "player_intent": "walk over to the tinkler's cart",
+   "planner": "go {scene: the tinkler's cart} → LOCAL APPROACH",
+   "narrated": "at the three-wheeled cart, the tinkler lists his stock",
+   "x_report": "standpoint; person.new npc.tinkler band ENGAGED",
+   "booked": "stays at the market square with focus = standpoint; entered npc.tinkler",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "The T29 price talk happens at the cart and the standpoint carries into the next block. Consistent.",
+   "evidence": "T29 block 'Standpoint at this site: The tinkler's cart stood on three wheels…'"
+  },
+  {
+   "turn": 30,
+   "player_intent": "decline the knife, cross to the Guild hall and read the board",
+   "planner": "offer.decline + go loc.alderwatch.guild_hall + board.read (on arrival)",
+   "narrated": "'The walk to the Guild hall crossed half the city'; 'a wide front, pale stone'; the board is read",
+   "x_report": "arrive at loc.alderwatch.guild_hall; enter npc.guildhall_clerk",
+   "booked": "moved loc.alderwatch.guild_hall (same id); entered clerk",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T31's quest.accept is refused at the hall (not a member), which is consistent. The description drifts from T10 ('three streets off the square', 'grey timber and stone'), but the place keeps the same id.",
+   "evidence": "scene.moved loc.alderwatch.guild_hall; no place.created"
+  },
+  {
+   "turn": 32,
+   "player_intent": "leave the hall, back to Tam's smithy to ask about the debt and work",
+   "planner": "go loc.alderwatch.tam_heskeths_smithy_and_armory",
+   "narrated": "back past the apothecary and the square; Tam's yard with barrel-men and a yellow dog; Tam at the anvil turns around",
+   "x_report": "arrive at smithy; enter npc.tam_hesketh; creature.new yard dog",
+   "booked": "moved smithy (same id); entered Tam and mon.crtam_yard_dog",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T33–T34 talk and the striker's day take place at the smithy with Tam HERE NOW. Place-consistent.",
+   "evidence": "T33 block 'HERE NOW — Tam Hesketh [npc.tam_hesketh] … aware · Short-Haired Yellow Yard Dog A'"
+  },
+  {
+   "turn": 35,
+   "player_intent": "wash at the pump, go to the Guild hall to pay registration",
+   "planner": "other (wash) + go loc.alderwatch.guild_hall",
+   "narrated": "the hall is busier, with a rain-cloak woman and a red-bearded man; 'At the counter the clerk looked up … \"Back so soon.\"'",
+   "x_report": "arrive at guild_hall (open:false); 2 ambient person.new; no enter for the clerk",
+   "booked": "moved loc.alderwatch.guild_hall (same id); ambient people rejected; present []",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "The next block has no HERE NOW. Player note: 'narration shows the hall busy yet HUD says nobody present besides Alaric — minor panel mismatch'. At T36, X's person.new npc.guild_clerk_alderwatch is merged into npc.guildhall_clerk (entered), so it fixes itself.",
+   "evidence": "folded T35 present []; T36 Booked entered ['npc.guildhall_clerk']"
+  },
+  {
+   "turn": 37,
+   "player_intent": "return to Tam's smithy about the missing two silver",
+   "planner": "go loc.alderwatch.tam_heskeths_smithy_and_armory",
+   "narrated": "bell-boy on his stool at the yard gate; 'Tam was at the trough … straightened when Alaric came in'; Tam searches the anvil and offers work or a loan",
+   "x_report": "arrive at smithy; no enter for Tam; learn/thread.change rejected because Tam is not 'here'",
+   "booked": "moved smithy (same id); present [] (Tam not present although narrated)",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "severe",
+   "extra_turns_needed": 0,
+   "follow_up": "T38 block has no HERE NOW. In the story Tam counts the loaned 2 silver into Alaric's palm, but X's coin.gift is rejected (pc_inventory: 'coin nobody here hands him…'; world.js accepts an NPC's gift only if s.scene.present includes the giver). 'leave npc.tam_hesketh' is rejected as 'entity not present' and Tam's at is set to null. Correction: 'Alaric's purse did not change: the 20 cp from npc.tam_hesketh … were not booked'. At T40 registration fails 'NOT BOUGHT … he has 0 cp' and the narrator invents a second disappearance of the coins.",
+   "evidence": "line 75 delta.rejected learn 'A direct report needs its speaker and listener here'; line 77 delta.rejected coin.gift rule pc_inventory; entity.updated npc.tam_hesketh at null; final state Tam at None"
+  },
+  {
+   "turn": 39,
+   "player_intent": "hurry back to the Guild hall and pay the registration",
+   "planner": "go loc.alderwatch.guild_hall + guild.register + pay (NOT DONE)",
+   "narrated": "'The Guild hall had filled while he was gone'; the clerk looks up as the door swings and explains the fee",
+   "x_report": "arrive at guild_hall with []; no enter for the clerk",
+   "booked": "moved loc.alderwatch.guild_hall (same id); present []",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "follow_up": "The next block has no HERE NOW. At T40, X's person.new npc.guild_clerk is merged into npc.guildhall_clerk (entered). The place stays consistent. Registration fails for the coin reason from T37/T38, not because of where he is.",
+   "evidence": "folded T39 present []; T40 Booked entered ['npc.guildhall_clerk']"
+  }
+ ],
+ "unrequested_moves": [],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 9,
+    "place": "loc.alderwatch.alderwatch_market_square",
+    "same_id": true,
+    "note": "first return to the square created at T4"
+   },
+   {
+    "turn": 10,
+    "place": "loc.alderwatch.guild_hall",
+    "same_id": true,
+    "note": "first visit to a pre-existing engine place; the existing id was reused and no 'Alderwatch Guild hall' duplicate was created"
+   },
+   {
+    "turn": 14,
+    "place": "loc.alderwatch.verge",
+    "same_id": true,
+    "note": "return to the start place; the 'north gate' was only passed in narration and no second gate place was created next to loc.alderwatch.alderwatch_gate"
+   },
+   {
+    "turn": 17,
+    "place": "loc.alderwatch.drovers_yard",
+    "same_id": true,
+    "note": "first physical arrival at the site reported/created at T14"
+   },
+   {
+    "turn": 24,
+    "place": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+    "same_id": true,
+    "note": "led by Tommo; passes the gate in a clause"
+   },
+   {
+    "turn": 27,
+    "place": "loc.alderwatch.alderwatch_market_square",
+    "same_id": true,
+    "note": "cloth pair re-entered explicitly"
+   },
+   {
+    "turn": 30,
+    "place": "loc.alderwatch.guild_hall",
+    "same_id": true,
+    "note": "described differently ('crossed half the city', 'pale stone' vs T10 'three streets off the square', 'grey timber and stone') but filed correctly"
+   },
+   {
+    "turn": 32,
+    "place": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+    "same_id": true,
+    "note": "Tam re-entered explicitly"
+   },
+   {
+    "turn": 35,
+    "place": "loc.alderwatch.guild_hall",
+    "same_id": true,
+    "note": "clerk not re-entered (present [])"
+   },
+   {
+    "turn": 37,
+    "place": "loc.alderwatch.tam_heskeths_smithy_and_armory",
+    "same_id": true,
+    "note": "Tam not re-entered (present []), which caused the T38 loan rejection"
+   },
+   {
+    "turn": 39,
+    "place": "loc.alderwatch.guild_hall",
+    "same_id": true,
+    "note": "clerk not re-entered; merged back at T40"
+   }
+  ],
+  "duplicates": [],
+  "wrong_parent": [],
+  "merges": []
+ },
+ "non_movement_notes": [
+  "Digest artefact: the digest's 'Where' lines from T23/T24 on stay stuck at loc.alderwatch.verge.culvert_hedge_break. digest.mjs folds chat.jsonl including the SillyTavern header line, which shifts message indices, so foldChat stops at line 48 with 'payment card source no longer matches its player message'. Folding without the header gives 0 errors, and the per-turn states match the turn ends (report.md: 'Final saved-state integrity: OK'). The digest rows for T1–T2 (character creation) repeat T3's reply and booking.",
+  "Economy loop, the most damaging non-movement problem: at T34 Tam 'counted out two bright silver. \"There's your Guild fee.\"' but the coin.gift was rejected (coin_evidence), with correction 'the 20 cp from npc.tam_hesketh … were not booked'. T36 registration was NOT BOUGHT (0 cp) and the narrator invented a pickpocket. Tam's T38 loan was rejected again (pc_inventory, see movement T37) and T40 was NOT BOUGHT again, with a second invented loss. The run ends unregistered; the wolf slip was refused twice (T13, T31: 'not a Guild member').",
+  "Debt confusion: the drover's noise deal (T18–T19) became an engine card to Tam (T25), and '#pay dec.pay.t22.3' paid Tam 2 cp at T26. Pi had said 'the drover settles it'. At T33 Tam still says the drover's two coppers are owed ('I stood surety for it'), and the player saw the drover debt in the HUD at T30–T31.",
+  "Entity duplicates (not places): npc.drover_chief (T19) duplicates npc.drover_watcher (T14), so there are two drovers in the final state. mon.creatureropenecked_wolf (Wolf B, T20, killed T22) duplicates mon.ropenecked_wolf_verge (Wolf A, T16, still alive). At T18/T19 an earlier wolf creature.new was rejected (rule population) with the correction 'Nothing of it acts … until the story establishes it again'.",
+  "The guild clerk was re-introduced by person.new at T36 (npc.guild_clerk_alderwatch) and T40 (npc.guild_clerk); both were correctly merged into npc.guildhall_clerk.",
+  "Minor X data errors: at T32 the yard dog was created with anchor 'feline'. At T22 quest.ready was rejected because the wolf contract was never accepted (rules-consistent: no credit for the kill).",
+  "The fight at T21–T22 was clean: two exchanges, wolf killed with Piercing Thrust, pelt and fangs given to Tam at T25 (GIVES booked).",
+  "Player-side: 16/40 player JSON answers were invalid at first (report.md); planner repairs at T19, T24, T27, T34, T39; extractor repair at T20."
+ ],
+ "summary": {
+  "outcome_counts": {
+   "1": 17,
+   "2": 1,
+   "3": 1,
+   "4": 0
+  },
+  "primary_error_counts": {
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 6,
+   "9": 0,
+   "10": 0,
+   "P": 1
+  },
+  "severity_counts": {
+   "severe": 1,
+   "medium": 1,
+   "minor": 7
+  },
+  "extra_turns": 1,
+  "verdict": "Place continuity in R5 was strong. Of 19 movement attempts, 17 were booked consistently with the story and the next narrator block, one was a plausible partial (T15) and one was held by a payment clarification that cost one extra turn (T23). There were no silent place contradictions and no unrequested moves. The place book grew from 24 to 31 with only genuinely new places: gate, market square and smithy (T3–T5), three guild sites correctly under the realm (T12), drovers' yard (T14) and culvert hedge break under the verge (T20). All 11 returns to known places reused the existing ids. At T20, variant C's open arrival booked the move even though both arrive deltas were rejected for 'with', and that matched the story. The weak spot is people and creatures across place changes. The gate warden was dropped and the player got a false 'NOT ARRIVED' panel (T3). The drover stayed filed at the verge and was later duplicated (T15/T17/T19). Pi was left at the culvert (T24). The rope-necked wolf was split into a live Wolf A at the verge and a killed Wolf B (T20). Resident NPCs were not re-entered on revisits (T35, T37, T39). The T37 omission had a severe effect: Tam was missing from scene.present, so his T38 loan was rejected and the narrator had to invent a second coin loss at T40. Together with the unbooked T34 wage (not a movement problem), the run ends with the Guild registration impossible.",
+  "instructive_turns": [
+   "T37→T38→T40: the place was booked correctly, but Tam was not re-entered as present at his own smithy. world.js accepts an NPC's coin gift only if the giver is in scene.present, so the narrated loan was rejected ('coin nobody here hands him') and the story had to explain a second vanishing of the coins. NPC presence on revisits is a hidden dependency of correct place booking.",
+   "T20: the new sub-place loc.alderwatch.verge.culvert_hedge_break was booked through C's open arrival despite two rejected arrive.with deltas, and it matched the story. But X created a new creature instead of reusing mon.ropenecked_wolf_verge, so a live duplicate of the killed 'Cutpurse' silently remains at the verge.",
+   "T3: a correct arrival at loc.alderwatch.alderwatch_gate came with a person.new at {new: gate} sequenced before the arrive. It was rejected as scene_context and produced a false 'NOT ARRIVED … did not happen' panel and narrator note. The narrator and the player sensibly ignored it, but the gate warden was lost."
+  ]
+ }
+}

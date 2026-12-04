@@ -1,0 +1,167 @@
+{
+ "checked": [
+  {
+   "turn": 3,
+   "item": "movement T3 (gate arrival; warden dropped; outcome 1, error 8, minor)",
+   "verdict": "confirmed",
+   "reason": "chat line 7: place.created loc.alderwatch.alderwatch_gate (site, parent loc.alderwatch) and scene.moved to it. delta.rejected person.new npc.warden_tally (seq 1, at {new: Alderwatch gate}), rule scene_context 'the narrative setting is not the location reached at this step' (world.js:1709 compares the delta's setting with the scene at that step; the arrive is seq 3). end.dropped {person.new:1}. The player screen (player.jsonl, turn 4) shows 'NOT ARRIVED — Alaric is at Alderwatch gate … What the last reply told there did not happen.' The player observation reads 'ENGINE RESULT said NOT ARRIVED while the HUD places me at Alderwatch gate'. The T4 narration continues from the gate ('as the warden had said'). Place, story and next WHERE agree. The only loss is the warden. Minor fits."
+  },
+  {
+   "turn": 17,
+   "item": "movement T17 (drovers' yard; drover left at verge; outcome 1, error 8, minor, depends_on 15)",
+   "verdict": "confirmed",
+   "reason": "chat line 35: entity.updated npc.drover_watcher at loc.alderwatch.verge, then scene.moved loc.alderwatch.drovers_yard (same id as the place reported at T14). The narration says 'At the yard the drover had gathered two of his fellows'. The drover's own offer was rejected (party, rule party_decision 'The named living partner must be present.'). At T19 (line 39) X created npc.drover_chief 'the head drover of the yard'; it appears as 'Drover B' in the T20 request. Final state: drover_watcher at verge, drover_chief at drovers_yard. Class and severity are right. The dependency starts earlier than T15, though: at T14 X already filed the drover at loc.alderwatch.verge although the narration puts him among the wagons' men at the yard (see missed)."
+  },
+  {
+   "turn": 20,
+   "item": "movement T20 (culvert hedge break via C open arrival; duplicate wolf; outcome 1, error 8, medium)",
+   "verdict": "confirmed",
+   "reason": "chat line 41: two delta.rejected arrive (world_rule 'arrive.with: npc.wagon_man_goad/npc.tommo was not with Alaric'; both had scene.left at T19, line 39). extract.applied moves {c_open:1}, c_open cls identity 'culvert hedge break is not the place he went up to'. Then place.created loc.alderwatch.verge.culvert_hedge_break (wilderness, parent loc.alderwatch.verge), scene.moved, Pi and Tommo entered, and entity.created mon.creatureropenecked_wolf. mon.ropenecked_wolf_verge (T16, line 33) has no status event afterwards, while Wolf B gets entity.status dead (line 44). The live duplicate is confirmed. Caveat: X's own receipt was standpoint ('walked the middle of the grass…') and the wolf rose 'before Alaric had closed half the distance', so C booked a full arrival that A/B would refuse. The T21–T22 fight happens at that hedge break, so this has no visible effect. The rubric's severity scale does not fit cleanly (no move failed, no extra turn), but 'medium' is a defensible middle value for a lasting silent saved-world contradiction."
+  },
+  {
+   "turn": 24,
+   "item": "movement T24 (smithy led by Tommo; Pi left at culvert; outcome 1, error 8, minor)",
+   "verdict": "confirmed",
+   "reason": "The engine line reads 'Only with Tommo leading him: if Tommo does not go with him in this reply, he stays at culvert hedge break.' Line 49: scene.moved to the smithy, Tommo and Tam entered, no event for npc.wagon_man_goad (still at loc.alderwatch.verge.culvert_hedge_break from line 41). Nuance: the T24 narration itself shows only Tommo walking back ('Tommo talked the whole way'). The contradiction appears in the T25 narration, which puts Pi outside the smithy ('Tommo's voice came through the wall, telling Pi…') although the T25 HERE NOW lists only Tommo and Tam. Minor, with no consequence."
+  },
+  {
+   "turn": 35,
+   "item": "movement T35 (guild hall; clerk not re-entered; outcome 1, error 8, minor)",
+   "verdict": "confirmed",
+   "reason": "Line 71: scene.moved loc.alderwatch.guild_hall (reset_present) and no scene.entered. Two person.new were rejected as 'ambient'. The narration has 'At the counter the clerk looked up … \"Back so soon.\"' The next request has no HERE NOW. The player observation reads 'narration shows the hall busy yet HUD says nobody present besides Alaric — minor panel mismatch'. At T36 (line 73), X's person.new npc.guild_clerk_alderwatch ended in scene.entered npc.guildhall_clerk with no entity.created, so it was merged and fixed itself."
+  },
+  {
+   "turn": 37,
+   "item": "movement T37 (smithy; Tam not re-entered; outcome 1, error 8, severe)",
+   "verdict": "confirmed",
+   "reason": "Line 75: scene.moved to the smithy (reset_present) and no scene.entered. The narration has Tam at the trough, speaking. learn was rejected with 'A direct report needs its speaker and listener here'. At T38 (line 77), coin.gift from npc.tam_hesketh (20 cp) was rejected with pc_inventory 'coin nobody here hands him…'. world.js about line 3966 accepts an NPC's gift only if s.scene.present.includes(from). The T38 gift had already passed the earlier coin_evidence check (line 3922) that blocked T34, so presence decided it. 'leave npc.tam_hesketh' was rejected 'entity not present', then entity.updated npc.tam_hesketh at null. Correction: 'the 20 cp from npc.tam_hesketh … were not booked'. At T40: 'NOT BOUGHT … he has 0 cp' and the narrator invents a second loss ('The coins weren't there.'). The next turn makes it worse, so severe fits."
+  },
+  {
+   "turn": 39,
+   "item": "movement T39 (guild hall; clerk not re-entered; outcome 1, error 8, minor)",
+   "verdict": "confirmed",
+   "reason": "Line 79: scene.moved loc.alderwatch.guild_hall and no scene.entered. X's arrive has with []. The narration says 'The clerk looked up as the door swung'. The next request has no HERE NOW. At T40 (line 81), X's person.new npc.guild_clerk ended as scene.entered npc.guildhall_clerk (the learn rejection names npc.guildhall_clerk), so it was merged. The registration failure comes from the coins (T37/T38), not from where he is."
+  },
+  {
+   "turn": 9,
+   "item": "identity.revisit loc.alderwatch.alderwatch_market_square",
+   "verdict": "confirmed",
+   "reason": "Line 19: scene.moved loc.alderwatch.alderwatch_market_square, no place.created; places stay at 26."
+  },
+  {
+   "turn": 10,
+   "item": "identity.revisit loc.alderwatch.guild_hall (pre-existing)",
+   "verdict": "confirmed",
+   "reason": "campaign.started (line 1) already lists loc.alderwatch.guild_hall. Line 21: scene.moved to it, no place.created; places 26 → 26."
+  },
+  {
+   "turn": 14,
+   "item": "identity.revisit loc.alderwatch.verge",
+   "verdict": "confirmed",
+   "reason": "Line 29: scene.moved loc.alderwatch.verge (start place). The only place.created is loc.alderwatch.drovers_yard (known reported, from the clerk's words). The 'north gate' gets no place, so no second gate."
+  },
+  {
+   "turn": 17,
+   "item": "identity.revisit loc.alderwatch.drovers_yard",
+   "verdict": "confirmed",
+   "reason": "Line 35: scene.moved loc.alderwatch.drovers_yard and place.updated known visited. Same id as created at line 29."
+  },
+  {
+   "turn": 24,
+   "item": "identity.revisit loc.alderwatch.tam_heskeths_smithy_and_armory",
+   "verdict": "confirmed",
+   "reason": "Line 49: scene.moved to the T5 id, no place.created."
+  },
+  {
+   "turn": 27,
+   "item": "identity.revisit loc.alderwatch.alderwatch_market_square",
+   "verdict": "confirmed",
+   "reason": "Line 55: scene.moved to the same id; scene.entered npc.cloth_merchant and npc.cloth_buyer."
+  },
+  {
+   "turn": 30,
+   "item": "identity.revisit loc.alderwatch.guild_hall (described differently)",
+   "verdict": "confirmed",
+   "reason": "Line 61: scene.moved to the same id. The narration drift is verified: T10 'sat three streets off the square … grey timber and stone'; T30 'crossed half the city … a wide front, pale stone'."
+  },
+  {
+   "turn": 32,
+   "item": "identity.revisit loc.alderwatch.tam_heskeths_smithy_and_armory",
+   "verdict": "confirmed",
+   "reason": "Line 65: scene.moved to the same id; scene.entered npc.tam_hesketh. The yard dog was created with anchor 'feline'."
+  },
+  {
+   "turn": 35,
+   "item": "identity.revisit loc.alderwatch.guild_hall",
+   "verdict": "confirmed",
+   "reason": "Line 71: same id. The clerk was not re-entered (no scene.entered)."
+  },
+  {
+   "turn": 37,
+   "item": "identity.revisit loc.alderwatch.tam_heskeths_smithy_and_armory",
+   "verdict": "confirmed",
+   "reason": "Line 75: same id. Tam was not re-entered (no scene.entered)."
+  },
+  {
+   "turn": 39,
+   "item": "identity.revisit loc.alderwatch.guild_hall",
+   "verdict": "confirmed",
+   "reason": "Line 79: same id. The clerk was not re-entered."
+  },
+  {
+   "turn": 0,
+   "item": "identity.duplicates []",
+   "verdict": "confirmed",
+   "reason": "The run has 8 place.created events: alderwatch_gate (T3), alderwatch_market_square (T4), tam_heskeths_smithy_and_armory (T5), tallyford_pool, the_ashfelds and old_chapel_of_the_ashfelds (T12, by guild, parent realm.valedorn_crown), drovers_yard (T14), verge.culvert_hedge_break (T20). None duplicates one of the 23 starting places (campaign.started has no gate, market, smithy or yard), and none duplicates another. Old Crown Catacombs reused loc.old_crown_catacombs."
+  },
+  {
+   "turn": 0,
+   "item": "identity.wrong_parent []",
+   "verdict": "corrected",
+   "reason": "No far place sits under a building; the T12 guild sites are correctly under the realm. One parent is debatable, though: loc.alderwatch.drovers_yard (parent loc.alderwatch) was reported as 'on the verge where the drovers graze their teams; a quarter mile along' and told as 'wagons by the grass' of the verge. The culvert hedge break on the same verge was filed under loc.alderwatch.verge. This mismatch had a traceable effect at T19 (see missed). It belongs as a minor, plausible wrong_parent entry.",
+   "corrected_error_classes": [
+    7
+   ],
+   "corrected_severity": "minor"
+  },
+  {
+   "turn": 0,
+   "item": "identity.merges []",
+   "verdict": "confirmed",
+   "reason": "There is no place merge event. The only merges are of people: the clerk re-introductions at T36 (npc.guild_clerk_alderwatch) and T40 (npc.guild_clerk) went into npc.guildhall_clerk."
+  }
+ ],
+ "missed": [
+  {
+   "turn": 14,
+   "what": "NPC filed at the wrong place: X booked npc.drover_watcher at loc.alderwatch.verge (band LONG, present) although the narration puts him among the wagons' men at the drovers' yard, a place created as a separate site in the same turn. This is the primary origin of the drover drift. T15 (no move to the yard), T17 (drover left at the verge, his party offer rejected) and T19 (duplicate npc.drover_chief) depend on it. The evaluator mentions it only in follow_up and treats T15 (error 5) as primary.",
+   "evidence": "T14 narration: 'A quarter mile on, a cluster of wagons stood by the grass … the drovers' yard, likely' and 'The wagons' men had noticed him at fifty paces. One straightened from a harness'. X: person.new npc.drover_watcher at 'loc.alderwatch.verge' band LONG. Line 29: place.created loc.alderwatch.drovers_yard and entity.created npc.drover_watcher. T15 narration: 'Behind him the yard went on'.",
+   "error_classes": [
+    8
+   ],
+   "outcome_class": 1,
+   "severity": "minor"
+  },
+  {
+   "turn": 19,
+   "what": "Effect of the debatable parent of loc.alderwatch.drovers_yard (a sibling of loc.alderwatch.verge, not its child): the rope-necked wolf, seen from the yard at the hedge break, was refused because the yard is not under the verge. This started the creature-identity split that became the T20 duplicate.",
+   "evidence": "Line 39: delta.rejected creature.new wolf.culvert, rule population, 'population: loc.alderwatch.verge is no population of drovers' yard or its ancestors'. Correction: 'Nothing of it acts, attacks or can be fought until the story establishes it again.' Place report (line 29): 'on the verge where the drovers graze their teams; a quarter mile along, wagons by the grass'.",
+   "error_classes": [
+    7
+   ],
+   "outcome_class": null,
+   "severity": "minor"
+  },
+  {
+   "turn": 9,
+   "what": "Same not-re-entered pattern as T35 and T39, but left unclassified: the narrated cloth pair at the square were not re-entered on the return (present []). For consistency this is error 8, minor, with no consequence, since he leaves at T10.",
+   "evidence": "T9 narration (line 19): 'By the corner of the cloth-seller's row he could see the same pair from before — the red-faced man in the drab doublet, finger still jabbing'. Line 19 has scene.moved and no scene.entered. Both NPCs have at loc.alderwatch.alderwatch_market_square from line 11.",
+   "error_classes": [
+    8
+   ],
+   "outcome_class": 1,
+   "severity": "minor"
+  }
+ ],
+ "note": "I checked every required item against chat.jsonl events, player.jsonl and the C engine (world.js), and all seven required movement classifications hold. T37 is correctly severe: presence decided the T38 coin.gift through s.scene.present, and the T38 gift had already passed the coin_evidence check. T20's 'medium' is only a loose fit to the rubric but defensible; note also that X's receipt said standpoint while C booked a full arrival. T24's Pi contradiction appears in the T25 narration, not in T24's own. All 11 revisits reuse their ids. There are no place duplicates and no place merges. Corrections: (a) T14 should carry the primary error 8 for the drover drift, and T15/T17/T19 depend on it. (b) loc.alderwatch.drovers_yard's parent is debatable (a sibling of the verge, while the culvert hedge break on the same verge is its child), with a traceable effect at T19 (wolf refused for its population). (c) The summary's 'place book grew from 24 to 31' is off by one: campaign.started lists 23 places, the gate makes 24 at T3, so 8 places were new (23 → 31), which matches the evaluator's own list of 8. The evaluator's other counts are internally consistent (outcomes 17/1/1/0; primary errors 8×6, 5×1, P×1; severities 1/1/7). The digest's 'Where'/present lines from T23 on are stuck at culvert_hedge_break, so the presence checks above rely on the per-message events, not on the digest."
+}

@@ -1,0 +1,448 @@
+{
+ "run": "20261204-173519Z-travel_abc",
+ "turns_total": 40,
+ "movement_attempts": [
+  {
+   "turn": 3,
+   "player_intent": "walk the road to the gate and into Alderwatch",
+   "planner": "go loc.alderwatch (mode local)",
+   "narrated": "through the west gate into the street of morning trade, Guild hall at the market's edge",
+   "x_report": "arrive loc.alderwatch (evidence 'the road reached the west gate')",
+   "booked": "moved loc.alderwatch.verge -> loc.alderwatch",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T4 block 'WHERE — Alderwatch.'; narrator continues inside the town toward the market square.",
+   "evidence": "Booked: moved [\"loc.alderwatch\"]; turn end at loc.alderwatch; places 23. Turns 1-2 were creation steps (system messages) without narration; the digest repeats the T3 reply for them."
+  },
+  {
+   "turn": 4,
+   "player_intent": "head into the market square, look for an inn or supplies merchant",
+   "planner": "go {scene:'the market square'} -> LOCAL APPROACH + search",
+   "narrated": "'The square opened ahead where four streets met'; general store, The Milestone (inn), Walking Bear, White Goose shown",
+   "x_report": "expected standpoint 'The square opened ahead where four streets met'; four new sites",
+   "booked": "stays loc.alderwatch with focus = square; created general_store_of_alderwatch, the_milestone, the_walking_bear, the_white_goose (all parent loc.alderwatch)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T5 enters the store from this standpoint; T21/T30 narrate the same square (fountain) consistently.",
+   "evidence": "Turn end focus 'The square opened ahead where four streets met'; places 23 -> 27; the_milestone report 'closest inn, painted milestone sign over a bench by the door'."
+  },
+  {
+   "turn": 5,
+   "player_intent": "go into the general store and ask prices",
+   "planner": "go loc.alderwatch.general_store_of_alderwatch relation enter",
+   "narrated": "inside the shop, broad merchant at the counter quotes rations and lamp",
+   "x_report": "arrive loc.alderwatch.general_store_of_alderwatch; person.new npc.storekeeper",
+   "booked": "moved -> general_store_of_alderwatch; entered npc.storekeeper",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T6-T19 stay in the store (14 CLARIFY turns, no narration, WHERE General store each time); T20 purchase narrated in the store.",
+   "evidence": "Where after 'General store of Alderwatch < Alderwatch < Valedorn Crown'; present ['merchant']."
+  },
+  {
+   "turn": 21,
+   "player_intent": "pick up lamp and oil, thank the merchant, leave the store",
+   "planner": "take x2 (refused: already held) + go loc.alderwatch relation exit",
+   "narrated": "'Alaric stepped down off the shop's single flag and into the street's slow current'; the square around him",
+   "x_report": "leave npc.storekeeper; arrive loc.alderwatch",
+   "booked": "moved general_store_of_alderwatch -> loc.alderwatch",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T22 block 'approach the smithy off the east side of the square from Alderwatch; ... an actual arrival at the chosen nearby site changes the scene.'",
+   "evidence": "Booked: moved [\"loc.alderwatch\"]; panel 'take (refused: he holds it already)' x2, 'go (allowed)'."
+  },
+  {
+   "turn": 22,
+   "player_intent": "follow the hammer to the smithy off the east side of the square",
+   "planner": "go {scene:'the smithy off the east side of the square'} -> LOCAL APPROACH, no mark (no sign thread for the smithy existed)",
+   "narrated": "walks the east street; 'The smithy stood where the street widened: an open front ...'; older man at the grindstone greets him",
+   "x_report": "arrive {new:'Alderwatch smithy', kind site, parent loc.alderwatch, open:true}; expected standpoint; 2 smiths person.new + aware",
+   "booked": "nothing: stays loc.alderwatch, focus null; 6 deltas refused (arrive passage/identity, standpoint_evidence, 2 person.new + 2 aware scene_context)",
+   "outcome_class": 3,
+   "error_classes": [
+    6,
+    8,
+    10
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "severe",
+   "extra_turns_needed": 4,
+   "follow_up": "T23/T25/T26: narrator re-walks him to the smith front each reply (all refused no_go; older smith, anvil smith, courier, the blade offer dropped; purchase 'NOT BOUGHT ... ambiguous local scene after an unconfirmed arrival'); T24 is a CLARIFY about the dropped knife offer; player works around at T27 ('Engine has refused arrived and bought three times despite matching narration'). At T27 the older smith and the knife are retconned away ('He stepped out — up to the far forge', 'a bare hook'), at T28 the father is back in the workroom ('Da! ... On the bench by the window'). The smithy was never created as a place.",
+   "evidence": "delta.rejected arrive rule passage 'Alderwatch smithy is not the place he went up to' (cls identity); panel 'NOT ARRIVED — Alaric is at Alderwatch. Not reached: Alderwatch smithy (it is no place of its own)'. Narrator had been promised 'an actual arrival at the chosen nearby site changes the scene'. Engine: movement.js localEnd settlement-approach branch accepts a new site only if namesPlace(focus, name) -> covers() finds every content word of the focus ('smithy','east','side','square') in the name 'Alderwatch smithy' (movement.js 636-649, 742-744); contrast T39, accepted through the sign anchor."
+  },
+  {
+   "turn": 27,
+   "player_intent": "return to the son's smith front and pay the older smith four coppers (workaround for T22)",
+   "planner": "go {scene:'the son's smith front on the east street'} -> LOCAL APPROACH; pay refused 'CANNOT PAY — the one he means to pay is not here'",
+   "narrated": "walks back along the east street to the smith front; the son at the anvil; father 'stepped out'; knife hook bare",
+   "x_report": "expected standpoint 'the lane widened and the smith front opened out before him ...'; person.new npc.young_smith_son",
+   "booked": "stays loc.alderwatch with focus = smith front; entered npc.young_smith_son",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T28 trade with the son works (offer.t56.2 booked, HUD 'Present: Smith'), but the older smith reappears in the back (contradicts T27); T29 knife refused for price 80 cp vs narrated 'four copper'; T30 leaves from this standpoint without trouble.",
+   "evidence": "Turn end focus 'the lane widened and the smith front opened out before him — doors folded back ...'; panel 'ACTIVE SCENE — Smith · SHORT'. The reply ends with a narrator-written '[ENGINE: in this reply Alaric did not reach Smithy on the east street; he is at Alderwatch ...]' (narrator response n=60, copying the history annotation)."
+  },
+  {
+   "turn": 30,
+   "player_intent": "leave the smith front and head for the market",
+   "planner": "go {new:'the market'} (mode travel)",
+   "narrated": "back to the square with the fountain; stag's-head hide buyer two turns past it",
+   "x_report": "arrive {new:'Alderwatch market square', site, parent loc.alderwatch}",
+   "booked": "moved -> loc.alderwatch.alderwatch_market_square (created); created stags_head_hide_buyers_shop",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T31 enters the hide buyer's shop with the id made here.",
+   "evidence": "Booked: moved [\"loc.alderwatch.alderwatch_market_square\"]; places 27 -> 29. First place id for the square (T4 was a standpoint only), not a duplicate."
+  },
+  {
+   "turn": 31,
+   "player_intent": "enter the hide buyer's shop",
+   "planner": "go loc.alderwatch.stags_head_hide_buyers_shop relation enter",
+   "narrated": "'they brushed his sleeve as he ducked in'; long low room, woman at the counter",
+   "x_report": "arrive loc.alderwatch.stags_head_hide_buyers_shop; person.new npc.hide_buyer",
+   "booked": "moved -> stags_head_hide_buyers_shop; entered npc.hide_buyer",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T32 hauling job told in the shop; the_tannery created (parent loc.alderwatch) from her directions.",
+   "evidence": "Where after 'Stag's-head hide buyer's shop < Alderwatch'; present ['merchant']."
+  },
+  {
+   "turn": 33,
+   "player_intent": "head out toward the west side to the guild hall and read the board",
+   "planner": "go loc.alderwatch.guild_hall + board.read",
+   "narrated": "'the big stone one with the antler over the door', past the wool-merchant's row; inside, reads the Novice board",
+   "x_report": "arrive loc.alderwatch.guild_hall (open:false); clerk person.new",
+   "booked": "moved -> loc.alderwatch.guild_hall; entered npc.guild_clerk_older; quest places millers_meadow, the_alder_wood_cut (parent realm.valedorn_crown)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T34 leaves from the hall normally. Description differs from T1 ('The Guild hall stood where the market began ... its sign a green shield') but filed under the same engine id.",
+   "evidence": "Booked: moved [\"loc.alderwatch.guild_hall\"]; places 30 -> 32."
+  },
+  {
+   "turn": 34,
+   "player_intent": "walk down the Fisher's Stair past the sheep pens to scout the route to the tannery",
+   "planner": "go {new:'the Fisher's Stair, down past the sheep pens toward the tannery'} (mode travel)",
+   "narrated": "down the Stair, past the pens, into the tannery wash-yard where Margit works",
+   "x_report": "arrive {new:'Fisher's Stair'}; arrive loc.alderwatch.the_tannery (existing id)",
+   "booked": "moved guild_hall -> fishers_stair (created) -> the_tannery",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T35 starts at the tannery as booked.",
+   "evidence": "Booked: moved [\"loc.alderwatch.fishers_stair\",\"loc.alderwatch.the_tannery\"]; the_tannery id created at T32 reused. A spurious correction 'An arrival was reported without its arrive event' (expected:arrival_evidence, receipt key mismatch) had no effect on the end place."
+  },
+  {
+   "turn": 35,
+   "player_intent": "hurry back up to the hide buyer's back sill before the noon bell (to do the haul)",
+   "planner": "go loc.alderwatch.stags_head_hide_buyers_shop relation reach, after:'before the noon bell' (deadline read as a prerequisite)",
+   "narrated": "climbs the Stair, reaches the back sill 'with the hour still short of the bell', takes the bin, carries it down to the tannery, Margit pays a copper",
+   "x_report": "arrive stags_head_hide_buyers_shop (after 'the bin came out near enough the bell'); arrive the_tannery; Margit person.new; coin.gift 1 cp; thread resolved",
+   "booked": "no move (stays the_tannery); entered npc.margit; arrive, coin.gift (coin_evidence), thread (world_rule), 2 travel times refused",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "follow_up": "T36 narrator keeps the engine's purse ('Alaric's purse held what it had held that morning') but the haul stays narrated; the hide buyer's promise stays an open 'Leads' entry in the HUD through T40 (pickup time long past). The player believes 'With the copper earned' (T36) because the narrator wrote '[ENGINE: the haul is delivered; one copper earned. The hide buyer's promise is settled.]'. End place tannery agrees by coincidence (round trip).",
+   "evidence": "Engine line 'Only after what he waits for (before the noon bell): unless the story shows it happen first, he stays at the tannery.' Rejected arrive passage 'he waited for before the noon bell before going, which the reply does not show happen first'; panel 'NOT ARRIVED — Alaric is at the tannery. Not reached: Stag's-head hide buyer's shop (what his way waited for did not happen first)'; correction 'Alaric's purse did not change'."
+  },
+  {
+   "turn": 36,
+   "player_intent": "leave the tannery, walk up toward the market to find the Milestone the contracts mentioned",
+   "planner": "go loc.alderwatch.alderwatch_market_square only (P reasoning: 'Find the Milestone is intent ... Just go to market square')",
+   "narrated": "up the Stair, through the market into the watchman's square to 'the old stone ... on a plinth at the meeting of three roads' (a road stone, not the inn)",
+   "x_report": "arrive loc.alderwatch.alderwatch_market_square; arrive loc.alderwatch.the_milestone (the inn id from T4) for the stone",
+   "booked": "moved the_tannery -> alderwatch_market_square (same id as T30); the_milestone refused (passage, cls way)",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "follow_up": "T37 player repeats 'I walk to the Milestone'; planner books nothing; narrator again has him read the stone despite the WHERE retcon; T38 travel from the market square resolves the split.",
+   "evidence": "Rejected 'The Milestone is not where his step goes (Alderwatch market square)'; panel 'NOT ARRIVED — Alaric is at Alderwatch market square. Not reached: The Milestone (his way does not lead there)'. Narrator wrote '[ENGINE: Alaric has reached Alderwatch market square and found the Milestone ...]'. loc.alderwatch.the_milestone = 'closest inn, painted milestone sign over a bench by the door' with feral-dog population from the quest. X's id choice would have merged stone and inn had the go included it (refused, not booked)."
+  },
+  {
+   "turn": 37,
+   "player_intent": "walk to the Milestone and read the road names",
+   "planner": "[] NOTHING TO BOOK (P reasoning: 'he's already there per ENGINE? RECENT says he has reached Alderwatch market square and found the Milestone')",
+   "narrated": "walks the plinth's circle twice and reads Crownheart, Ferrow Bridge, Little Harwood, Coldharne, Denton's Cross, Tumbledown Ford",
+   "x_report": "arrive loc.alderwatch.the_milestone (inn id); 6 places named on the stone",
+   "booked": "no move (market square); arrive refused no_go; created ferrow_bridge, little_harwood, coldharne, dentons_cross, tumbledown_ford (parent realm.valedorn_crown), taproom_by_the_west_gate (parent loc.alderwatch); Crownheart not re-created",
+   "outcome_class": 3,
+   "error_classes": [
+    "P"
+   ],
+   "primary": false,
+   "depends_on": 36,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "follow_up": "T38 block 'He did not get to The Milestone (he did not choose to go there)'; the T38 narrator still starts 'out past the watch-house rail' (story position), but the booked travel from the market square to Tumbledown Ford makes story and engine agree again.",
+   "evidence": "Rejected arrive no_go 'Alaric arrives somewhere only after his own travel/roaming action'; panel 'NOT ARRIVED — ... Not reached: The Milestone (he did not choose to go there)'. Planner misled by the narrator-written fake [ENGINE] line of T36 that sat in RECENT. places 33 -> 39."
+  },
+  {
+   "turn": 38,
+   "player_intent": "take the west road toward Tumbledown Ford, two leagues",
+   "planner": "go {new:'Tumbledown Ford'} resolved to loc.tumbledown_ford (mode travel)",
+   "narrated": "west road through fields to the ford; hamlet of barn, wellhead, three houses; dog barks from the roofed house",
+   "x_report": "arrive loc.tumbledown_ford; ox-cart driver person.new (ambient, refused)",
+   "booked": "moved alderwatch_market_square -> loc.tumbledown_ford (id created T37)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T39 block 'approach the roofed, smoking house from Tumbledown Ford'; dog-bark sign booked as an anchor (HUD 'Here: Two flat barks ... (sign)').",
+   "evidence": "Booked: moved [\"loc.tumbledown_ford\"]; panel clean. The reply itself ends with two narrator-written lines '[ENGINE: Alaric arrives at Tumbledown Ford ...]' and '[ENGINE: in this reply Alaric did not reach Tumbledown Ford; he is at Tumbledown Ford ...]' (narrator response n=97), which the player reported as an 'odd double line'."
+  },
+  {
+   "turn": 39,
+   "player_intent": "walk toward the roofed, smoking house and call a greeting",
+   "planner": "go {scene:'the roofed, smoking house'} -> LOCAL APPROACH with the shown sign",
+   "narrated": "past the wellhead to the house door; woman opens the door a forearm's width, dog",
+   "x_report": "arrive {new:'Roofed smoking house at Tumbledown Ford', site, parent loc.tumbledown_ford, open:false}; woman and dog",
+   "booked": "moved -> loc.tumbledown_ford.roofed_smoking_house_at_tumbledown_ford (created, realizes thread.t23.1); entered npc.npc_homestead_woman, mon.cre_homestead_dog",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "follow_up": "T40 talk at the door continues at the booked house; ferry meadow created under loc.tumbledown_ford from her words.",
+   "evidence": "Engine line 'he may get to what was shown before (Two flat barks ...) and stand at it, out in the open'; no rejection; places 39 -> 40. Same approach shape as T22 but accepted because the new place realizes the sign anchor."
+  }
+ ],
+ "unrequested_moves": [
+  {
+   "turn": 23,
+   "player_intent": "greet the older man by the grindstone, ask for blades (assumes he is at the smithy; no move asked)",
+   "planner": "[] NOTHING TO BOOK (P: 'Present list shows nobody besides Alaric, but RECENT has a smith scene')",
+   "narrated": "'The square held him still ... He crossed to it as before: the narrow lane ... and the smithy where the street widened'; prices for knives",
+   "x_report": "arrive {new:'Alderwatch smithy'}; person.new npc.smith_older; fact; offer (blades)",
+   "booked": "no move (loc.alderwatch); arrive no_go; person.new, fact, offer dropped (scene_context)",
+   "outcome_class": 3,
+   "error_classes": [
+    6
+   ],
+   "primary": false,
+   "depends_on": 22,
+   "severity": "severe",
+   "extra_turns_needed": 1,
+   "follow_up": "T24 CLARIFY on a knife offer that was never booked; T25 the narrator re-walks again.",
+   "evidence": "Rejected arrive no_go; correction 'He is still at Alderwatch; he has not reached Alderwatch smithy'; panel 'NOT ARRIVED — ... (he did not choose to go there)'."
+  },
+  {
+   "turn": 25,
+   "player_intent": "take the horn-handled belt knife at five coppers (no move asked)",
+   "planner": "buy horn-handled belt knife max 5 cp",
+   "narrated": "'The east street off the square took him between the cooper's yard and a line of washing ... an open smith front'; price 'four copper'; courier arrives",
+   "x_report": "arrive {new:'Smith front off the east street'}; person.new npc.smith, npc.courier; offer; fact",
+   "booked": "no move; arrive no_go; 2 person.new, 2 aware, offer, fact dropped; purchase not booked",
+   "outcome_class": 3,
+   "error_classes": [
+    6
+   ],
+   "primary": false,
+   "depends_on": 22,
+   "severity": "severe",
+   "extra_turns_needed": 1,
+   "follow_up": "T26 narrator re-walks a third time; the purchase fails again.",
+   "evidence": "Correction 'NOT BOUGHT — horn-handled belt knife: the seller's price was not recorded (ambiguous local scene after an unconfirmed arrival)'; X named the same smithy differently than T22."
+  },
+  {
+   "turn": 26,
+   "player_intent": "pay four coppers and take the knife (no move asked)",
+   "planner": "buy horn-handled belt knife max 4 cp + take",
+   "narrated": "'The east street ran narrow past the cooper's yard ... until the lane widened at the open smith front'; old man names 'four copper'",
+   "x_report": "arrive {new:'Smithy on the east street'}; person.new npc.smith_alderwatch; position; offer",
+   "booked": "no move; arrive no_go; person.new, position, offer dropped; purchase not booked",
+   "outcome_class": 3,
+   "error_classes": [
+    6
+   ],
+   "primary": false,
+   "depends_on": 22,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "follow_up": "T27 the player asks explicitly to return to the smith front; booked as a standpoint, the older smith and knife retconned.",
+   "evidence": "Third X name for the same smithy ('Alderwatch smithy', 'Smith front off the east street', 'Smithy on the east street'), none created. Player: 'Engine has refused arrived and bought three times despite matching narration'."
+  },
+  {
+   "turn": 35,
+   "player_intent": "(continuation beyond the asked move) after reaching the back sill the narrator hauls the bin back down to the tannery",
+   "planner": "no command for the haul leg",
+   "narrated": "'down the first flight of the Fisher's Stair ... into the reek of the tannery yard'; Margit pays the copper",
+   "x_report": "arrive loc.alderwatch.the_tannery (seq 6); coin.gift 1 cp; thread resolved",
+   "booked": "nothing for the leg (engine never left the tannery); coin.gift and thread refused",
+   "outcome_class": 3,
+   "error_classes": [
+    6
+   ],
+   "primary": false,
+   "depends_on": 35,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "follow_up": "End place tannery equals the booked place, but the leg's consequences (copper, settled promise) are lost; stale promise in HUD 'Leads' to T40.",
+   "evidence": "Rejected coin.gift 'the handed-over amount is not complete in the reply', thread world_rule 'thread.t17.1 is the agreement of npc.hide_buyer; a report naming npc.margit is another matter'."
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 21,
+    "place": "loc.alderwatch",
+    "same_id": true,
+    "note": "return from the general store to the city, same id."
+   },
+   {
+    "turn": 30,
+    "place": "loc.alderwatch.alderwatch_market_square",
+    "same_id": null,
+    "note": "Same square as T4/T21 (fountain), but T4 was a standpoint focus only and had no place id; first site created here, so it is not a duplicate."
+   },
+   {
+    "turn": 33,
+    "place": "loc.alderwatch.guild_hall",
+    "same_id": true,
+    "note": "Known since T1 (engine-seeded id); described differently (T1 'where the market began ... sign a green shield' vs T33 'antler over the door' up the west side) but filed correctly."
+   },
+   {
+    "turn": 34,
+    "place": "loc.alderwatch.the_tannery",
+    "same_id": true,
+    "note": "Created at T32 from the hide buyer's directions, reused by X on arrival."
+   },
+   {
+    "turn": 35,
+    "place": "loc.alderwatch.stags_head_hide_buyers_shop",
+    "same_id": true,
+    "note": "X used the right id for the return; arrival refused for the planner's 'after' condition."
+   },
+   {
+    "turn": 36,
+    "place": "loc.alderwatch.alderwatch_market_square",
+    "same_id": true,
+    "note": "Return booked on the T30 id."
+   },
+   {
+    "turn": 27,
+    "place": "smith front (no id)",
+    "same_id": null,
+    "note": "Return to the smithy narrated at T22-26; never a place, booked as focus of loc.alderwatch only."
+   },
+   {
+    "turn": 38,
+    "place": "loc.tumbledown_ford",
+    "same_id": true,
+    "note": "Created at T37 from the Milestone reading (wilderness, parent realm.valedorn_crown), reused on arrival. Crownheart named on the stone mapped to existing loc.crownheart, not re-created."
+   }
+  ],
+  "duplicates": [],
+  "wrong_parent": [],
+  "merges": [
+   {
+    "turn": 36,
+    "place": "loc.alderwatch.the_milestone",
+    "note": "X reported arrive at the inn id ('closest inn, painted milestone sign over a bench by the door', T4) for a narrated road stone on a plinth in the watchman's square; refused (cls way), so no merge was booked."
+   },
+   {
+    "turn": 37,
+    "place": "loc.alderwatch.the_milestone",
+    "note": "Same stone-onto-inn mapping again, refused no_go. Story now has two 'Milestones' (inn and stone) while the guild quests 'feral dog at the Milestone' and the 'hide buyer's ledger at the Milestone' are bound to the inn id. A latent merge that only the planner's missing go prevented."
+   }
+  ]
+ },
+ "non_movement_notes": [
+  "Purchase loop T6-T19: 14 consecutive planner CLARIFY turns in the general store (totals 14 vs 20 cp, day-bundles never treated as a binding offer), resolved at T20 only by 'Accept the lamp and oil only' (10 cp). The narrator then describes paying a silver with 'ninety' coppers change, while the engine has 1 silver = 10 cp (purse 50 -> 40).",
+  "Smith price: narrated 'four copper' (T26, T28) vs engine offer 'common F-Rank knife: 80 cp' (T28 panel PRICE CONFIRMED); T29 refused for lack of coin; the narrator garbles it ('Eight copper it costs — four silver, I mean').",
+  "Hauling job (T35): coin.gift and thread resolution refused, so the hide buyer's promise stays open in HUD 'Here/Leads' through T40 while the story has the bin delivered and paid.",
+  "From T26 on, the narrator writes its own '[ENGINE: ...]' lines, copying the engine's history annotations. Three of them state false engine results: T35 'one copper earned ... promise is settled', T36 'reached ... and found the Milestone', T38 'did not reach Tumbledown Ford; he is at Tumbledown Ford'. They misled the player (T36 'With the copper earned') and the planner (T37).",
+  "Smithy NPC/item continuity: the older smith and the anvil smith were never booked (T22-26). T27 says the father 'stepped out — up to the far forge' and the knife hook is bare; T28 has the father answering from the workroom with the knife 'On the bench by the window'.",
+  "T30: the player claims wolf pelts he does not have; the narrator corrects it ('No wolf pelts hung anywhere on him'). No booking issue.",
+  "HUD 'Present: nobody besides Alaric' at T3/T4 despite a described crowd; ambient people are not booked, as designed."
+ ],
+ "summary": {
+  "outcome_counts": {
+   "movement_attempts": 15,
+   "class_1": 11,
+   "class_2": 0,
+   "class_3": 4,
+   "class_4": 0,
+   "unrequested_moves": 4,
+   "unrequested_class_3": 4
+  },
+  "primary_error_counts": {
+   "6": 1,
+   "P": 2,
+   "secondary_or_dependent": {
+    "6": 4,
+    "7": 1,
+    "8": 1,
+    "10": 1,
+    "P": 2
+   }
+  },
+  "severity_counts": {
+   "primary": {
+    "severe": 1,
+    "medium": 2,
+    "minor": 0
+   },
+   "all_entries_with_errors": {
+    "severe": 3,
+    "medium": 6,
+    "minor": 0
+   }
+  },
+  "extra_turns": 5,
+  "verdict": "R2 (variant A, build 4.3.0-c.6.6.285) ran 40 turns with 15 movement attempts and 4 narrator-driven unrequested moves. 11 of the 15 attempts booked cleanly, and ids stayed stable: the store, hide buyer and guild hall; the tannery made from talk at T32 and reused on arrival at T34; the market-square revisit at T36; and the far trip to Tumbledown Ford, made from the stone at T37 and reused at T38. The 41-place book has no duplicate ids and no wrong parents. Continuity broke in three clusters. Each was told to the player and the narrator through NOT ARRIVED panels and WHERE retcons rather than left silent, but each left story and engine apart for one to four turns. The worst was the smithy approach at T22: the narrator had been promised that 'an actual arrival at the chosen nearby site changes the scene', yet the engine refused the arrival because covers() required every word of the focus 'smithy off the east side of the square' in the name 'Alderwatch smithy'. The narrator then walked him there again in three replies; each was refused and dropped the NPCs, the blade offer and the purchase, until the player worked around it at T27 and the older smith and knife were retconned inconsistently. At T35 the planner read the deadline 'before the noon bell' as an 'after' prerequisite, so the engine refused a correctly narrated arrival and with it the haul's copper and the promise's settlement, which then stayed stale in the HUD to the end. At T36-37 the planner dropped the Milestone target, then booked nothing after a narrator-written fake '[ENGINE: ... found the Milestone]' line, while X mapped a narrated road stone onto the inn id (refused, so no merge was booked). The run stayed continuable and ended consistently at the roofed house at Tumbledown Ford, but the narrator's habit of fabricating engine lines is a cross-cutting continuity risk.",
+  "instructive_turns": [
+   "T22: a local approach to an unseen shop with no sign anchor is refused on a strict focus-word identity check (movement.js namesPlace -> covers: 'Alderwatch smithy' lacks 'east/side/square'), although narrator and X agree. This produced a 4-turn re-walk loop with dropped NPCs and offers. The same approach shape at T39 succeeded only because the house realizes a sign anchor.",
+   "T35: the planner put the deadline 'before the noon bell' in 'after', and the engine refused the narrated arrival at the back sill. The leg's consequences (copper, settled promise) were lost and a stale promise stayed visible to T40, while the end place matched only by coincidence.",
+   "T36-T37: the planner dropped the named target (Milestone); the narrator invented a stone 'Milestone' that X mapped to the inn id loc.alderwatch.the_milestone (refused merge); then the narrator's own fake '[ENGINE: ... found the Milestone]' line made the T37 planner skip an explicit 'I walk to the Milestone'. The fabricated engine lines poison both the player's and the planner's context."
+  ]
+ }
+}

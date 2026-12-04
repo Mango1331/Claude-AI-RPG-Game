@@ -1,0 +1,423 @@
+{
+ "runs": {
+  "R1": {
+   "variant": "A",
+   "run": "20261204-172230Z-travel_abc",
+   "movement_attempts": 15,
+   "unrequested": 1,
+   "outcome": {
+    "1": 12,
+    "2": 1,
+    "4": 2
+   },
+   "unrequested_outcome": {
+    "1": 1
+   },
+   "primary_errors": 3,
+   "primary_by_class": {
+    "5": 1,
+    "8": 2,
+    "P": 1
+   },
+   "primary_by_severity": {
+    "severe": 2,
+    "null": 1
+   },
+   "dependent_errors": 0,
+   "extra_turns": 1,
+   "identity": {
+    "duplicates": 0,
+    "wrong_parent": 0,
+    "merges_booked": 0,
+    "revisits": 5,
+    "revisits_same_id": 5
+   },
+   "severe": [
+    "T29 [8] 'Lead us up the hill to the watchtower — I'll walk with you' (with Wre",
+    "T35 [\"P\",5] 'Then I stand with you — one short at the mouth, no arrow. Call it, Or"
+   ],
+   "medium": [],
+   "non_movement": [
+    "Digest artifact: the digest rows for creation turns 1–2 show turn 3's narrator text, X deltas and booking (x=7). The real replies were system creation panels (chat 3, chat 5); no move happened.",
+    "Place book: 23 seeded places grew to 36. All 13 created ids are genuinely new: old_chapel_ruin, west_gate_of_alderwatch, alderwatch_market_square, smithy_of_alderwatch, eel_mans_stall, hunters_exchange_hall, abandoned_potter_road_kilns, barrow_country_over_the_ridgeline, millstone_ford, old_watchtower_on_the_bald_hill, tree_line_of_the_birch_stand, wrens_stead, sorrel_ford. Nesting is uneven but not wrong: the smithy on the square's edge is filed under loc.alderwatch, while the eel stall and Hunter's Exchange hall are under loc.alderwatch.alderwatch_market_square.",
+    "T7: the dagger purchase was refused (80 cp needed, 50 cp held), and the narrator matched it ('Thirty copper shy of it').",
+    "T10: a price CLARIFY (player said 3 cp; the offer was 2 cp per strip, so 4 cp) cost one extra turn. T11 booked the purchase at 4 cp.",
+    "T10/T11: X filed person.new npc.hedda_broker (present:false). T12 entered npc.hedda. The final fold holds only npc.hedda, so there is no NPC duplicate.",
+    "T25: Wren's two dogs were booked as one person, npc.wrens_dogs, with role 'hunter' (HUD shows 'Hunter'); the player flagged it as odd.",
+    "T31/T32: the planner read Alaric's speech as party invites. The system replied 'null declined the invitation' and 'null has already declined this invitation', costing two turns and showing the name 'null'.",
+    "T36: the elder den beast that emerges from under the foundation was not booked: creature.new was rejected as group_unclear, and its aware and hostile deltas were rejected as creature_continuity. The engine keeps only 'Gray-Backed Den Beast A' (Ordic's companion beast from T29). From T37 the planner targets the player's attacks on 'the wounded den beast' at mon.crebaldhill_beast. In enc.t36 (T39) Den Beast A bites Alaric twice (HP 80→73→66) and takes 21 damage (28→7). The narration instead has Ordic pinning the elder beast and no wound to Alaric. At T40 the engine encounter is still ACTIVE (Den Beast A 7/28) while the narration has the beast about to be finished, so creature identity and combat truth diverge.",
+    "T37: the attack was refused for range ('Den Beast A is at MEDIUM; Basic Attack reaches ENGAGED at most'), although the T36 narration had the beast within both men's reach; one combat turn lost.",
+    "T15 prose inconsistency: the door is 'hanging square and sound on its hinges', then 'the doorless doorway'. This is minor and has no effect on booking.",
+    "Many deltas were rejected with no effect on the story: thread_change x5, party_decision x4, schema x5, time_authority x3, plan_place x2, plan_evidence x2."
+   ]
+  },
+  "R2": {
+   "variant": "A",
+   "run": "20261204-173519Z-travel_abc",
+   "movement_attempts": 15,
+   "unrequested": 4,
+   "outcome": {
+    "1": 11,
+    "3": 4
+   },
+   "unrequested_outcome": {
+    "3": 4
+   },
+   "primary_errors": 6,
+   "primary_by_class": {
+    "5": 1,
+    "6": 1,
+    "8": 2,
+    "10": 1,
+    "P": 2
+   },
+   "primary_by_severity": {
+    "severe": 1,
+    "medium": 2,
+    "minor": 3
+   },
+   "dependent_errors": 4,
+   "extra_turns": 8,
+   "identity": {
+    "duplicates": 0,
+    "wrong_parent": 0,
+    "merges_booked": 0,
+    "revisits": 8,
+    "revisits_same_id": 8
+   },
+   "severe": [
+    "T22 [6,8,10] follow the hammer to the smithy off the east side of the square"
+   ],
+   "medium": [
+    "T35 [\"P\",5] hurry back up to the hide buyer's back sill before the noon bell (to d",
+    "T36 [\"P\"] leave the tannery, walk up toward the market to find the Milestone the"
+   ],
+   "non_movement": [
+    "Purchase loop T6-T19: 14 consecutive planner CLARIFY turns in the general store (totals 14 vs 20 cp, day-bundles never treated as a binding offer), resolved at T20 only by 'Accept the lamp and oil only' (10 cp). The narrator then describes paying a silver with 'ninety' coppers change, while the engine has 1 silver = 10 cp (purse 50 -> 40).",
+    "Smith price: narrated 'four copper' (T26, T28) vs engine offer 'common F-Rank knife: 80 cp' (T28 panel PRICE CONFIRMED); T29 refused for lack of coin; the narrator garbles it ('Eight copper it costs — four silver, I mean').",
+    "Hauling job (T35): coin.gift and thread resolution refused, so the hide buyer's promise stays open in HUD 'Here/Leads' through T40 while the story has the bin delivered and paid.",
+    "From T26 on, the narrator writes its own '[ENGINE: ...]' lines, copying the engine's history annotations. Three of them state false engine results: T35 'one copper earned ... promise is settled', T36 'reached ... and found the Milestone', T38 'did not reach Tumbledown Ford; he is at Tumbledown Ford'. They misled the player (T36 'With the copper earned') and the planner (T37).",
+    "Smithy NPC/item continuity: the older smith and the anvil smith were never booked (T22-26). T27 says the father 'stepped out — up to the far forge' and the knife hook is bare; T28 has the father answering from the workroom with the knife 'On the bench by the window'.",
+    "T30: the player claims wolf pelts he does not have; the narrator corrects it ('No wolf pelts hung anywhere on him'). No booking issue.",
+    "HUD 'Present: nobody besides Alaric' at T3/T4 despite a described crowd; ambient people are not booked, as designed."
+   ]
+  },
+  "R3": {
+   "variant": "B",
+   "run": "20261204-174509Z-travel_abc (R3, engine 4.3.0-c.6.6.284)",
+   "movement_attempts": 22,
+   "unrequested": 0,
+   "outcome": {
+    "1": 19,
+    "2": 1,
+    "3": 2
+   },
+   "unrequested_outcome": {},
+   "primary_errors": 8,
+   "primary_by_class": {
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 3,
+    "P": 1
+   },
+   "primary_by_severity": {
+    "medium": 3,
+    "minor": 4,
+    "severe": 1
+   },
+   "dependent_errors": 1,
+   "extra_turns": 1,
+   "identity": {
+    "duplicates": 1,
+    "wrong_parent": 1,
+    "merges_booked": 1,
+    "revisits": 7,
+    "revisits_same_id": 7
+   },
+   "severe": [
+    "T28 [8,7] pay, take the rope and lead the dog back down the track to the farm"
+   ],
+   "medium": [
+    "T4 [6] walk up to the general store on the corner and step inside",
+    "T5 [6] step back out and walk up to the square where the crier reads the Guil",
+    "T40 [8] take the salve, thank the apothecary, leave and walk toward the market"
+   ],
+   "non_movement": [
+    "T27/T28 dog purchase booked twice: 2 cp after the T27 reply (obj.t54.the_farm_guard_dog_rope_and_all_wound_and_all) and again 2 cp at T28 from the narrated 'Two copper it is' (obj.t56.the_farm_guard_dog_rope_and_all); coin 88 -> 84. Player: 'double-booked across two turns (paid 4 cp total)'.",
+    "T29 give to the boy refused ('nobody to give it to') because the boy was not booked at the farm at T28; the narrator narrated the hand-over anyway. Final state: both dog objects still held by pc, while mon.creaturefarm_guard_dog is left at the farm; the player believes the dog and rope are gone.",
+    "Boy identity split: npc.boy_with_switch (T22, left at the gorse thicket T24, still there at run end) and npc.farm_boy (T29, at the farm) are the same narrated boy; a third attempt npc.farm_boy_bram_owner was rejected at T28.",
+    "T28 npc.dog_catcher booked as 'leave' and ends without a place (location realm.valedorn_crown, at null) although narrated staying with his horses in the hollow; horses correctly left at the wood.",
+    "T34-T38 purchase loop: five SYSTEM CLARIFY replies ('Do you buy or sell, which goods, with whom, and at what total price?') to fully specified purchases of the 4 cp yarrow salve (offer.t64.6 l2) until T39 'I buy line l2'.",
+    "T40 planner misread 'I take the salve bundle' as offer.accept of lines l1,l3,l4,l5 for 21 cp (unrequested purchase, coin 80 -> 59); the narrator invented 'when he pointed at the others besides'.",
+    "T17 merchant named pepper without a total; offer/gear_offer/bid deltas rejected; flint and steel at T19/T20 booked correctly (2 cp).",
+    "T13 ledger object.move and quest.ready deltas rejected, but the engine turn-in completed (+60 cp, 300 XP, two level-ups). T14 '#assign ... ROG 1' refused (invalid stat, player error), T15 succeeded.",
+    "T6 X arrive evidence quoted the player's input instead of the narration; T10 correction 'no implicit travel was booked' was misleading since the hut arrival was booked. Neither changed play.",
+    "Narrator-only geography slips, not booked: hunter's exchange on the west-gate market street (T3) vs by the east gate (T20); a separate 'fur trader's front' on the market street (T30); return through the 'western gate' after leaving east (T30); T29 route from the farm back through the wood vs T28 farm 'past the gorse bend'."
+   ]
+  },
+  "R4": {
+   "variant": "B",
+   "run": "R4 (variant B, build 4.3.0-c.6.6.284): 20261204-175550Z-travel_abc",
+   "movement_attempts": 17,
+   "unrequested": 0,
+   "outcome": {
+    "1": 13,
+    "2": 1,
+    "4": 3
+   },
+   "unrequested_outcome": {},
+   "primary_errors": 4,
+   "primary_by_class": {
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "P": 1
+   },
+   "primary_by_severity": {
+    "minor": 2,
+    "severe": 2
+   },
+   "dependent_errors": 1,
+   "extra_turns": 0,
+   "identity": {
+    "duplicates": 1,
+    "wrong_parent": 1,
+    "merges_booked": 1,
+    "revisits": 7,
+    "revisits_same_id": 6
+   },
+   "severe": [
+    "T28 [8] Take the iron and back out of the lean-to, leaving the animal undistur",
+    "T33 [\"P\",5,7] Travel to the Old Crown Catacombs: west road, fork past the toll post,"
+   ],
+   "medium": [],
+   "non_movement": [
+    "Not counted as movement attempts: in-scene approaches that stayed in the booked scene and agreed with the story (T12 counter, T15 contracts board, T18 fishmonger, T20 step back down the row to wait, T27 approach the workbench), and combat closings T21/T37/T39.",
+    "Purchase loop T5-T10: board and merchant priced the shortbow '4 Silver' and 'Forty copper'; the engine catalogue said 80 cp. T6 'NOT BOUGHT - the seller named no binding total' although the merchant said 'four silver ... That's the one total for her'. T7 planner clarify. T9 'NOT PAID ... finds no hand-over' although the player wrote 'I count forty copper into the merchant's open palm'. At T10 the merchant says 'Eighty copper for her. That's four silver' (wrong conversion). Six turns passed without a purchase and the player gave up at T11. The exchange-rate confusion went on: T12 note '1 silver = 20 cp', T13 clerk 'ten, not five', T14 note 'engine 5:1'.",
+    "T11: correction 'Alaric left his coins stacked on the merchant's trestle ... did not happen', although the player wrote 'I leave the coins on the trestle'. The planner booked only the go.",
+    "T13: paid 40 cp for a 20 cp registration fee, 'NOT PAID'. Fixed at T14, one extra turn.",
+    "T15: planner mapped 'I tuck the Guild plate away' to drop obj.guild_plate ('DROPS - Guild plate; it stays here'). N narrated a fumble onto the flagstones, and T16 had to pick it up again: one extra turn.",
+    "T19: planner's search for the cat was resolved by the engine as a trade search ('FINDS - Alderwatch (city) has: hunter's exchange / monster-parts buyer ...'). N ignored this and narrated the cat search.",
+    "T20: player set the pike's head out as bait, but the planner made only take + wait. X's object.move was rejected (pc_inventory) and the head stays in his inventory, where it is still carried at T33.",
+    "T22: cat pelt and claws auto-stowed without skinning (flagged by the player).",
+    "T36: dagger strike from 10 ft whiffed for range. T37 closed the distance, one extra combat turn.",
+    "T37-T40: dead Restless Skeleton A stays in scene.present and in the next narrator block as 'HERE NOW - Restless Skeleton A ... SHORT, aware' after its destruction at T37.",
+    "T31: '#assign' result shows 'Free Stat Points left: 5'. The player flagged it; not verified further.",
+    "Digest artifact: creation turns T1-T2 show T3's narrator text, and T31 shows T32's text (the replies are shared)."
+   ]
+  },
+  "R5": {
+   "variant": "C",
+   "run": "20261204-180739Z-travel_abc",
+   "movement_attempts": 19,
+   "unrequested": 0,
+   "outcome": {
+    "1": 17,
+    "2": 1,
+    "3": 1
+   },
+   "unrequested_outcome": {},
+   "primary_errors": 11,
+   "primary_by_class": {
+    "5": 1,
+    "7": 1,
+    "8": 8,
+    "P": 1
+   },
+   "primary_by_severity": {
+    "minor": 9,
+    "medium": 1,
+    "severe": 1
+   },
+   "dependent_errors": 1,
+   "extra_turns": 1,
+   "identity": {
+    "duplicates": 0,
+    "wrong_parent": 1,
+    "merges_booked": 0,
+    "revisits": 11,
+    "revisits_same_id": 11
+   },
+   "severe": [
+    "T37 [8] return to Tam's smithy about the missing two silver"
+   ],
+   "medium": [
+    "T20 [8] walk out with Pi and Tommo to the culvert hedge break and face the wol"
+   ],
+   "non_movement": [
+    "Digest artefact: the digest's 'Where' lines from T23/T24 on stay stuck at loc.alderwatch.verge.culvert_hedge_break. digest.mjs folds chat.jsonl including the SillyTavern header line, which shifts message indices, so foldChat stops at line 48 with 'payment card source no longer matches its player message'. Folding without the header gives 0 errors, and the per-turn states match the turn ends (report.md: 'Final saved-state integrity: OK'). The digest rows for T1–T2 (character creation) repeat T3's reply and booking.",
+    "Economy loop, the most damaging non-movement problem: at T34 Tam 'counted out two bright silver. \"There's your Guild fee.\"' but the coin.gift was rejected (coin_evidence), with correction 'the 20 cp from npc.tam_hesketh … were not booked'. T36 registration was NOT BOUGHT (0 cp) and the narrator invented a pickpocket. Tam's T38 loan was rejected again (pc_inventory, see movement T37) and T40 was NOT BOUGHT again, with a second invented loss. The run ends unregistered; the wolf slip was refused twice (T13, T31: 'not a Guild member').",
+    "Debt confusion: the drover's noise deal (T18–T19) became an engine card to Tam (T25), and '#pay dec.pay.t22.3' paid Tam 2 cp at T26. Pi had said 'the drover settles it'. At T33 Tam still says the drover's two coppers are owed ('I stood surety for it'), and the player saw the drover debt in the HUD at T30–T31.",
+    "Entity duplicates (not places): npc.drover_chief (T19) duplicates npc.drover_watcher (T14), so there are two drovers in the final state. mon.creatureropenecked_wolf (Wolf B, T20, killed T22) duplicates mon.ropenecked_wolf_verge (Wolf A, T16, still alive). At T18/T19 an earlier wolf creature.new was rejected (rule population) with the correction 'Nothing of it acts … until the story establishes it again'.",
+    "The guild clerk was re-introduced by person.new at T36 (npc.guild_clerk_alderwatch) and T40 (npc.guild_clerk); both were correctly merged into npc.guildhall_clerk.",
+    "Minor X data errors: at T32 the yard dog was created with anchor 'feline'. At T22 quest.ready was rejected because the wolf contract was never accepted (rules-consistent: no credit for the kill).",
+    "The fight at T21–T22 was clean: two exchanges, wolf killed with Piercing Thrust, pelt and fangs given to Tam at T25 (GIVES booked).",
+    "Player-side: 16/40 player JSON answers were invalid at first (report.md); planner repairs at T19, T24, T27, T34, T39; extractor repair at T20."
+   ]
+  },
+  "R6": {
+   "variant": "C",
+   "run": "20261204-182008Z-travel_abc",
+   "movement_attempts": 20,
+   "unrequested": 2,
+   "outcome": {
+    "1": 13,
+    "2": 3,
+    "3": 2,
+    "4": 2
+   },
+   "unrequested_outcome": {
+    "3": 2
+   },
+   "primary_errors": 5,
+   "primary_by_class": {
+    "5": 2,
+    "6": 2,
+    "8": 1,
+    "P": 4
+   },
+   "primary_by_severity": {
+    "minor": 3,
+    "medium": 2
+   },
+   "dependent_errors": 3,
+   "extra_turns": 2,
+   "identity": {
+    "duplicates": 1,
+    "wrong_parent": 0,
+    "merges_booked": 0,
+    "revisits": 7,
+    "revisits_same_id": 7
+   },
+   "severe": [],
+   "medium": [
+    "T11 [5,\"P\"] step out of The Tallying Horn and cross the square to the board-keeper",
+    "T18 [5,\"P\",8] step out of the chandlery and cross the square to the board-keeper"
+   ],
+   "non_movement": [
+    "Digest artefact: digest.mjs folds chat.jsonl including the ST header line as message 0, so the payment card at message 58 (source.message 57) fails with 'payment card source no longer matches its player message'. As a result the digest Where/present for T29-T40 are stale and still show the farmhouse with Grel. Folding without the header is clean (at loc.marden_farm from chat 73; present [pc, npc.ulf_hobb, 3 wolves, 2 dogs] at the end), and report.md says 'Final saved-state integrity: OK (0 fold errors)'.",
+    "Digest artefact: T1-T2 (creation) and T26-T28 / T30-T31 (system replies only: planner failed, CLARIFY, PAY) show a later narrator message (chat 7, 59 or 65). Those turns had no narration of their own.",
+    "T24-T32 payment loop over a 1 cp bacon slice. T25 booked 2 cp although the player said 'three-copper rate', because the 3 cp option was not recorded as an offer. T26 planner failed ('money ... continues in his words'). T27 and T28 got CLARIFY 'which one?' because both Grel and the farmwife are labelled 'farmer'. T29 opened a payment card that was NOT PAID, T30 paid it with '#pay', T31 planner failed ('a copper' money_not_found), and only T32 was narrated. That is about 6 extra turns.",
+    "Purchases needed extra turns under the price contract: wire T8-T9, lantern T15-T17 (a total had to be asked for) and bread T21-T22.",
+    "T10: narration has the pickpocket walk out of the shop, but X reported nothing, so he stayed booked present and ENGAGED in The Tallying Horn through T13 (the player flagged this at T11-T14). His T14 leave was rejected (world_rule).",
+    "Board-keeper has three NPC ids: npc.boardkeeper_alderwatch (T11, dropped scene_context), npc.board_keeper_slate (T13, booked inside The Tallying Horn) and npc.board_keeper (T18, booked inside the chandlery). Both live ids are filed at the wrong places in the final state.",
+    "Other NPC/creature duplicates: the old man is npc.merchant (from T5's npc.tallying_horn_shopkeeper) and also npc.old_hide_buyer (T7). The wolves are mon.group_the_wolves_1-3 (T37) and also mon.creaturewolves_in_home_field_1-3 (T38). After T39 'their shapes went ... to gone', but the wolves remain present at LONG in T40's HERE NOW and in the final state.",
+    "Narrator naming slip: Grel's yard dog 'Rust' (T23-T25) reappears by name as Marden farm's dog (T37 'Rust's chain rang', T39, T40). The engine kept separate creatures: mon.dog at the farmhouse and mon.creaturemarden_farm_guard_dogs_1 'rust, a big baying farm dog' at Marden.",
+    "T35/T36: X named the trader's boy 'Havel' (npc.havel), but T36 narration says Havel is the mule's name. In T36 the narrator also had Alaric eat the bread, which was corrected ('it did not happen'), and the farmwife's gift of bread was rejected (pc_inventory).",
+    "loc.alderwatch.the_east_ford (T5, from 'Last seen at the east ford') is filed under the town Alderwatch without textual support. It was never visited, so it is not counted as a wrong parent."
+   ]
+  }
+ },
+ "variants": {
+  "A": {
+   "runs": 2,
+   "movement_attempts": 30,
+   "unrequested": 5,
+   "outcome": {
+    "1": 23,
+    "2": 1,
+    "3": 4,
+    "4": 2
+   },
+   "unrequested_outcome": {
+    "1": 1,
+    "3": 4
+   },
+   "primary_errors": 9,
+   "primary_by_class": {
+    "5": 2,
+    "6": 1,
+    "8": 4,
+    "10": 1,
+    "P": 3
+   },
+   "primary_by_severity": {
+    "severe": 3,
+    "null": 1,
+    "medium": 2,
+    "minor": 3
+   },
+   "dependent_errors": 4,
+   "extra_turns": 9,
+   "identity": {
+    "duplicates": 0,
+    "wrong_parent": 0,
+    "merges_booked": 0,
+    "revisits": 13,
+    "revisits_same_id": 13
+   }
+  },
+  "B": {
+   "runs": 2,
+   "movement_attempts": 39,
+   "unrequested": 0,
+   "outcome": {
+    "1": 32,
+    "2": 2,
+    "3": 2,
+    "4": 3
+   },
+   "unrequested_outcome": {},
+   "primary_errors": 12,
+   "primary_by_class": {
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 4,
+    "P": 2
+   },
+   "primary_by_severity": {
+    "medium": 3,
+    "minor": 6,
+    "severe": 3
+   },
+   "dependent_errors": 2,
+   "extra_turns": 1,
+   "identity": {
+    "duplicates": 2,
+    "wrong_parent": 2,
+    "merges_booked": 2,
+    "revisits": 14,
+    "revisits_same_id": 13
+   }
+  },
+  "C": {
+   "runs": 2,
+   "movement_attempts": 39,
+   "unrequested": 2,
+   "outcome": {
+    "1": 30,
+    "2": 4,
+    "3": 3,
+    "4": 2
+   },
+   "unrequested_outcome": {
+    "3": 2
+   },
+   "primary_errors": 16,
+   "primary_by_class": {
+    "5": 3,
+    "6": 2,
+    "7": 1,
+    "8": 9,
+    "P": 5
+   },
+   "primary_by_severity": {
+    "minor": 12,
+    "medium": 3,
+    "severe": 1
+   },
+   "dependent_errors": 4,
+   "extra_turns": 3,
+   "identity": {
+    "duplicates": 1,
+    "wrong_parent": 1,
+    "merges_booked": 0,
+    "revisits": 18,
+    "revisits_same_id": 18
+   }
+  }
+ }
+}

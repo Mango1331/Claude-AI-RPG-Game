@@ -1,0 +1,111 @@
+{
+ "checked": [
+  {
+   "turn": 11,
+   "item": "movement_attempt T11 (leave The Tallying Horn for the board-keeper in the square): outcome 3, errors [5,P], primary, medium, extra 1",
+   "verdict": "confirmed",
+   "reason": "Planner (completion line 26) reasoned 'go to market square (exit tavern)' but emitted go {scene:'the square to find the board-keeper'}, although its PLACES list held loc.alderwatch.alderwatch_market_square, so P is correct. X (line 28) reasoned 'same site, moves within market square ... standpoint only, no arrive' and returned expected {1:{standpoint:'The board-keeper was a broad, patient woman at a small table under the eaves'}}, so error 5 is correct. person.new npc.boardkeeper_alderwatch at the square was rejected (scene_context). The correction says 'Alaric remains at The Tallying Horn. The other scene was not reached'. The next block says 'WHERE — The Tallying Horn ... none of it happened' and also 'Standpoint at this site: The board-keeper was ...', so it contradicts itself, but the state is explained. The player repeated the move in T12 ('so I repeat the move once more'). Outcome 3 / medium / 1 extra turn fit."
+  },
+  {
+   "turn": 12,
+   "item": "movement_attempt T12 (repeat exit to the board-keeper's table): outcome 4, errors [5,8], dependent on 11, severe",
+   "verdict": "corrected",
+   "corrected_error_classes": [
+    5,
+    "P",
+    8
+   ],
+   "corrected_outcome_class": 4,
+   "corrected_severity": "severe",
+   "reason": "Outcome 4 and severe stand. X request (line 31) carried 'LOCAL STANDPOINT (same site): The board-keeper was a broad, patient woman at a small table under the eaves'. X returned only {standpoint:'The board-keeper's table stood under the eaves across the square'}, moves [], corrections []. The turn ended at the_tallying_horn while the narration had him across the square. In T13, npc.board_keeper_slate was entered there, and chat 29 has entity.updated at the_tallying_horn. The player saw the contradiction ('the board-keeper is now listed as present in the shop'). The P error is missing, though: the planner (line 29) reasoned 'she's the local standpoint ... just go to the square/her table' and again emitted go {scene:\"the board-keeper's table in the square\"} instead of the known loc.alderwatch.alderwatch_market_square. This is the same planner failure the evaluator flagged in T11 and T18. depends_on 11 is defensible because the leftover T11 standpoint misled both P and X."
+  },
+  {
+   "turn": 18,
+   "item": "movement_attempt T18 (out of the chandlery to the board-keeper): outcome 4, errors [5,P,8], primary, medium",
+   "verdict": "confirmed",
+   "reason": "Planner (line 47) reasoned 'Step out of chandlery → go to market square ... could be one go to market square' but emitted go {scene:'out of the chandlery, across the square to the board-keeper'} (P). X repair (line 50) reasoned 'same site (market square). \"Same site: standpoint only.\" So no arrive' (5). npc.board_keeper was entered with no correction, and chat 39 sets it at the_chandlery (8). The fold of the final state still has npc.board_keeper at the_chandlery. The next block says WHERE the chandlery with HERE NOW Board-Keeper. The T19 narrator starts 'The square gave him up', and the engine moved the_chandlery -> loc.alderwatch.the_feathersmost_tavern, so the place mismatch cleared after one turn and was not made worse. Medium is the closest fit."
+  },
+  {
+   "turn": 33,
+   "item": "unrequested_move T33 (narrator puts him in the farmhouse loft): outcome 3, errors [], no severity",
+   "verdict": "corrected",
+   "corrected_error_classes": [
+    6
+   ],
+   "corrected_outcome_class": 3,
+   "corrected_severity": "minor",
+   "reason": "This is the same pattern the evaluator classified as error 6 / minor in T25. The narration took him 'through the byre door ... The ladder creaked under him ... The loft was what he'd paid for'. X reported arrive {new:'farmhouse loft', kind interior, parent loc.stone_and_turf_farmhouse_with_a_byre}, which matches the story. The engine rejected it (arrive:no_go, missed cls 'not_chosen'), corrected with 'he has not reached farmhouse loft ... did not happen', and the next WHERE says 'nothing the last reply told of him at farmhouse loft happened'. Under the rubric, a story/X-agreed arrival blocked by the end rule is error 6. It is minor because T34's own ladder climb re-tells it and no extra turn was needed."
+  },
+  {
+   "turn": 7,
+   "item": "identity revisit T7 the_tallying_horn same_id true",
+   "verdict": "confirmed",
+   "reason": "There was no scene.moved or place.created for the shop after T5, and the turn end stays at loc.alderwatch.alderwatch_market_square.the_tallying_horn. He never left, so this is a continuation rather than a revisit, but the id is the same."
+  },
+  {
+   "turn": 11,
+   "item": "identity revisit T11 market square not booked, same_id null",
+   "verdict": "confirmed",
+   "reason": "Chat 23 has no scene.moved or place.created. No duplicate square was created, and the place count stays 31."
+  },
+  {
+   "turn": 12,
+   "item": "identity revisit T12 market square not booked, same_id null",
+   "verdict": "confirmed",
+   "reason": "Chat 25 events contain no scene.moved or place.created, and the turn end is at the_tallying_horn."
+  },
+  {
+   "turn": 18,
+   "item": "identity revisit T18 market square not booked, same_id null",
+   "verdict": "confirmed",
+   "reason": "Chat 37 has no scene.moved or place.created, and the turn end is at the_chandlery with places 32."
+  },
+  {
+   "turn": 19,
+   "item": "identity revisit T19 Feathersmost same_id true",
+   "verdict": "confirmed",
+   "reason": "loc.alderwatch.the_feathersmost_tavern was created in T10 (chat 21, known 'reported'). Chat 39 has scene.moved to that id with no place.created, and the final place book shows it as 'visited'."
+  },
+  {
+   "turn": 22,
+   "item": "identity revisit T22 square/Westgate traversal, same_id null",
+   "verdict": "confirmed",
+   "reason": "Chat 45 creates only loc.twosprings_ford and loc.road_fork_on_the_west_road (parent realm). Nothing for the square or the gate was duplicated."
+  },
+  {
+   "turn": 36,
+   "item": "identity revisit T36 loc.marden_farm same_id true",
+   "verdict": "confirmed",
+   "reason": "Chat 73 has scene.moved at loc.marden_farm with no place.created. The final place book shows loc.marden_farm 'visited' and loc.the_farm_out_west still 'reported'."
+  },
+  {
+   "turn": 7,
+   "item": "identity duplicate loc.the_farm_out_west = loc.marden_farm",
+   "verdict": "confirmed",
+   "reason": "Chat 15 has place.created loc.the_farm_out_west (site, parent realm.valedorn_crown, report 'a farm out west paying ten a head for wolves'). It repeats the T5 card 'Marden farm, two days west ... ten silver a head', which already existed as loc.marden_farm (chat 11). It was never visited or used."
+  },
+  {
+   "turn": 0,
+   "item": "identity wrong_parent [] and merges []",
+   "verdict": "confirmed",
+   "reason": "The final fold lists all 14 places created in the run: the square under loc.alderwatch, the Tallying Horn and the chandlery under the square, the Feathersmost under loc.alderwatch, and the far sites under realm.valedorn_crown. No far site is filed under a building, and no two narrated places share an id. loc.alderwatch.the_east_ford under the city is unsupported but plausible and never visited."
+  },
+  {
+   "turn": 36,
+   "item": "non-movement note: digest Where/present stale for T29-T40 (fold artefact)",
+   "verdict": "confirmed",
+   "reason": "Folding chat.jsonl with the header line with the C engine gives the error 'message 58: decision.opened: payment card source no longer matches its player message' and ends at the farmhouse. Folding without the header gives 0 errors, scene.at loc.marden_farm, and present [pc, npc.ulf_hobb, 3 creaturewolves_in_home_field, 2 marden guard dogs]. npc.board_keeper is at the_chandlery and npc.board_keeper_slate at the_tallying_horn, as the evaluator states."
+  }
+ ],
+ "missed": [
+  {
+   "turn": 26,
+   "what": "Player turns T26/T27 also asked him to 'settle on the stool by the hearth' / 'sit on the stool by the hearth to eat supper'. This was a within-site move inside the house after the T25 'not inside' correction. The planner dropped it ('Sitting on stool is no command', line 74), and both turns ended as system replies (NOT EXECUTED / CLARIFY) with nothing booked. The interior is not a separate place, so there is no effect on state.",
+   "evidence": "chat 52/54 player text; chat 53 'NOT EXECUTED — planner failed', chat 55 'CLARIFY — which one?'; planner reasoning T26 'Sitting on stool is no command.'",
+   "outcome_class": 3,
+   "error_classes": [],
+   "severity": null
+  }
+ ],
+ "note": "I re-checked from chat.jsonl events, chat-completions.jsonl (planner and X requests, responses and reasoning) and a fold of the final state with the C engine (wt/C/avereth-engine/src/host.js). Two corrections, both about how the errors are labelled; the outcome and severity of T11, T12 and T18 do not change. (1) T12 should also carry P: the planner again chose a scene focus over the known square id, misled by the leftover T11 standpoint ('she's the local standpoint'). (2) T33 should carry error 6 / minor, to match the evaluator's own T25 classification of the same no_go/not_chosen interior refusal. Every identity entry checks out: the only duplicate is loc.the_farm_out_west for loc.marden_farm, and there are no wrong parents or merges. The final place book has 36 places. The digest's stale Where/present for T29-T40 is confirmed as an artefact of folding the chat header line. I found no other missed relocations, contradictions or duplicate places. With T33 corrected, the summary counts shift: error 6 appears on 2 unrequested moves (T25, T33), and the minor severity count goes from 5 to 6."
+}

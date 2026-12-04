@@ -1,0 +1,131 @@
+{
+ "checked": [
+  {
+   "turn": 4,
+   "item": "movement T4 general store: outcome 3, error 6, primary, medium",
+   "verdict": "confirmed",
+   "reason": "msg 9 delta.rejected arrive {new:'General Store on the Corner', parent loc.alderwatch} rule no_go ('Alaric arrives somewhere only after his own travel/roaming action...'). All 6 deltas were rejected. The engine line had told the narrator 'if the way takes him to a site of Alderwatch, show his actual arrival there'. firewall.js:438 refuses any arrive when !auth.go && !auth.roam, and auth was approach-only (gos [], roam false). Story and X agreed, so error 6 fits. The correction and the T5 WHERE line ('General Store on the Corner was not reached') explain the state, and the T5 narrator restarts in the street. Medium is right."
+  },
+  {
+   "turn": 5,
+   "item": "movement T5 market square: outcome 3, error 6, primary, medium",
+   "verdict": "confirmed",
+   "reason": "msg 11: arrive {new:'Alderwatch market square'} was rejected no_go, the crier and threads were rejected scene_context, and only loc.wexley was created (place.created by reply). The T6 block says 'Alderwatch market square was not reached', with standpoint 'where he stood at the mouth of the square'. The player noted 'Narrator repeatedly describes places as reached while the ENGINE RESULT says NOT ARRIVED'. It was a separate player attempt, so counting it as its own primary is defensible. The square id is first created at T16 (msg 33), so no duplicate arises."
+  },
+  {
+   "turn": 12,
+   "item": "movement T12 return to Alderwatch: outcome 1, error 8, minor",
+   "verdict": "confirmed",
+   "reason": "msg 25: scene.moved loc.alderwatch. entity.created npc.clerk has location loc.alderwatch, plus scene.entered SHORT, although the narration has her 'at the counter still' inside the Guild hall seen 'across the way'. T13 X arrive loc.alderwatch.guild_hall with ['npc.clerk'], and msg 33 entity.updated npc.clerk at loc.alderwatch.guild_hall, so the error was repaired the next turn. Minor fits."
+  },
+  {
+   "turn": 22,
+   "item": "movement T22 east gate to verge: outcome 1, errors P/7/5, primary, minor",
+   "verdict": "confirmed",
+   "reason": "msg 44 cmd.interpreted go to 'loc.alderwatch.verge' for 'through the east gate to see where the road leads', with auth mode local. msg 45 scene.moved loc.alderwatch.verge, and X evidence is 'he was through the arch into the smell of open country', while the reply ends ~30 min out at the plank-bridge fork (time.advanced 30). The verge had been narrated at the west gate: T3 'The road to the west gate', and the T6 board's 'roadside verge outside the gate he had come through that morning'. The content defines the verge only as a generic 'public roadside verge outside the city' (campaign_start.json), so the next block 'WHERE — public roadside verge outside Alderwatch' did not stop the T23 narrator. That supports outcome 1 / minor."
+  },
+  {
+   "turn": 28,
+   "item": "movement T28 to the farm: outcome 1, errors 8/7, primary, medium",
+   "verdict": "corrected",
+   "corrected_outcome_class": 1,
+   "corrected_error_classes": [
+    8,
+    7
+   ],
+   "corrected_severity": "severe",
+   "reason": "Facts confirmed: msg 57 delta.rejected person.new npc.farm_boy_bram_owner (seq 6) rule scene_context 'the narrative setting is not the location reached at this step', before place.created and scene.moved to loc.wood_along_the_north_track.farm_on_the_north_track (arrive seq 8). npc.dog_catcher only gets scene.left, with no 'at'. Severity is wrong, though. By the rubric, severe means 'the saved world contradicts the story and the next turn makes it worse', and that is what happened. At T29 the give was refused ('CANNOT GIVE — there is no such person here'). The narrator handed the rope over anyway (overreach.noted). X created a second id npc.farm_boy at the farm (entity.updated at farm_on_the_north_track), while npc.boy_with_switch stays at the gorse thicket (msg 49). obj.t54 and obj.t56 ('the farm guard dog, rope and all') are never moved and stay held by pc to run end, while the dog creature is left at the farm and the player believes 'dog and rope are gone'. The definition of 'medium' (a move fails, the turn end explains it) does not fit: the move succeeded and the person/item damage spread the next turn."
+  },
+  {
+   "turn": 29,
+   "item": "movement T29 farm to road junction: outcome 1, error 7 dependent on T22, minor",
+   "verdict": "confirmed",
+   "reason": "msg 59 place.created loc.where_the_north_track_meets_the_road (wilderness, parent realm), scene.moved there, time.advanced 90. The narrated spot ('The track met the road') is the junction T22 ended at ('a smaller track branching north'), which T22 had booked as loc.alderwatch.verge, and from which T23 started up the north track. So the same junction has two ids in the visit history, as a consequence of the T22 merge. The T30 block 'WHERE — where the north track meets the road... GOES — to Alderwatch' was continued without friction."
+  },
+  {
+   "turn": 40,
+   "item": "movement T40 shop to market square: outcome 1, error 8, medium",
+   "verdict": "confirmed",
+   "reason": "msg 81 order: scene.entered npc.market_general_goods_merchant -> entity.updated npc.market_general_goods_merchant at loc.alderwatch.alderwatch_market_square.apothecarys_shop -> scene.moved loc.alderwatch.alderwatch_market_square reset_present true (pulse.outcome npc_reentries 1). msg 41 had him at loc.alderwatch.alderwatch_market_square before. present after T40 is empty although the story shows him at his awning in the square. There is no correction and no next turn, so medium is a reasonable call."
+  },
+  {
+   "turn": 11,
+   "item": "identity revisit T11 loc.wexley.river_landing_hut same id",
+   "verdict": "confirmed",
+   "reason": "T11 X arrive at 'loc.wexley.river_landing_hut'. Booked moved [], no new place, places stay at 27. Already in that scene since msg 21 scene.moved."
+  },
+  {
+   "turn": 12,
+   "item": "identity revisit T12 loc.alderwatch same id",
+   "verdict": "confirmed",
+   "reason": "msg 25 scene.moved at loc.alderwatch, with no place.created."
+  },
+  {
+   "turn": 13,
+   "item": "identity revisit T13 loc.alderwatch.guild_hall same id",
+   "verdict": "confirmed",
+   "reason": "msg 27 scene.moved loc.alderwatch.guild_hall, the same id as T6 (msg 13), with no new place."
+  },
+  {
+   "turn": 22,
+   "item": "identity revisit T22 loc.alderwatch.verge same id (wrong merge)",
+   "verdict": "confirmed",
+   "reason": "msg 45 scene.moved at loc.alderwatch.verge, the campaign start place (campaign.started place list). The same id is reused, but for the east-road fork, while the narration had established the verge on the west-gate road (T3, T6)."
+  },
+  {
+   "turn": 30,
+   "item": "identity revisit T30 loc.alderwatch same id",
+   "verdict": "confirmed",
+   "reason": "msg 61 scene.moved loc.alderwatch, with no place.created. The narrator's 'western gate' after leaving by the east road is narration only."
+  },
+  {
+   "turn": 32,
+   "item": "identity revisit T32 apothecary's shop same id",
+   "verdict": "confirmed",
+   "reason": "msg 33 created loc.alderwatch.alderwatch_market_square.apothecarys_shop (known reported, parent square). msg 65 scene.moved to that id with no new place. The T32 narration ('came out ... into the part of the square... green window was three doors along on this side') bridges T30's market-street apothecary to the square id."
+  },
+  {
+   "turn": 40,
+   "item": "identity revisit T40 loc.alderwatch.alderwatch_market_square same id",
+   "verdict": "confirmed",
+   "reason": "msg 81 scene.moved loc.alderwatch.alderwatch_market_square, the T16 id, with no place.created. Places stay at 34."
+  },
+  {
+   "turn": 29,
+   "item": "identity duplicate T29 loc.where_the_north_track_meets_the_road = T22 junction booked as loc.alderwatch.verge",
+   "verdict": "confirmed",
+   "reason": "T22 narration ends at the fork where 'a smaller track branching north toward the wood line' leaves the road, booked as loc.alderwatch.verge, and T23 starts up that track from there. T29 returns to 'The track met the road' and creates a new wilderness id (msg 59). The duplicate depends on the T22 merge: the new id is itself a more accurate place, and the defect is that the same junction carries two ids."
+  },
+  {
+   "turn": 28,
+   "item": "identity wrong_parent T28 farm filed under loc.wood_along_the_north_track",
+   "verdict": "confirmed",
+   "reason": "msg 57 place.created loc.wood_along_the_north_track.farm_on_the_north_track parent loc.wood_along_the_north_track. The T28 arrival narration ('The track downhill was quicker work... the farm came into view past the gorse bend') and T23 ('I'm not allowed past the gorse') put the farm outside the wood on the road side of the gorse. The evidence is mixed: the T29 route from the farm ('Gorse, then beech, then the long slope down') would put the farm beyond the wood. Minor; the farm is never revisited."
+  },
+  {
+   "turn": 22,
+   "item": "identity merge T22 east-road fork merged into start verge",
+   "verdict": "confirmed",
+   "reason": "P resolved 'through the east gate to see where the road leads' to loc.alderwatch.verge (msg 44). The verge was narratively outside the west gate (T3 'The road to the west gate...'; T6 adder contract 'at the roadside verge outside the gate he had come through that morning'). X booked it from the gate-passage evidence and did not report the fork actually reached. Cause as stated."
+  }
+ ],
+ "missed": [
+  {
+   "turn": 29,
+   "what": "Misleading correction sent to the T30 narrator: 'Alaric remains at where the north track meets the road. The other scene was not reached... Continue from the canonical location; do not invent a completed journey.' The T29 journey to the junction had been booked (scene.moved, 90 min travel). The correction came from the rejected memory delta (scene_context), not from a refused move. Harmless: T30 travelled on from the junction. This is like the T10 'no implicit travel was booked' correction the evaluator did note.",
+   "evidence": "digest T29 corrections[1]; msg 59 delta.rejected memory rule scene_context 'the narrative setting is not the location reached at this step'; msg 59 scene.moved loc.where_the_north_track_meets_the_road.",
+   "error_classes": [],
+   "outcome_class": null,
+   "severity": "minor"
+  },
+  {
+   "turn": 40,
+   "what": "Narrator-only geography slip: leaving the apothecary's shop (filed under loc.alderwatch.alderwatch_market_square and narrated at T32 as in the square, 'three doors along on this side') the narrator has him take 'The market street... back the way he'd come' until 'The square opened out'. Booking (square) and story end agree, so no engine contradiction.",
+   "evidence": "T40 narration 'The market street took him back the way he'd come — past the fish stalls... The square opened out broad and half-lit'; T32 narration 'came out where the stalls ended, into the part of the square... The apothecary's green window was three doors along on this side'.",
+   "error_classes": [],
+   "outcome_class": null,
+   "severity": null
+  }
+ ],
+ "note": "The run files support almost everything the evaluator reported: the place list (23 -> 34; T5 wexley, T6 +3 guild places, T16 +2, T20, T23, T24, T28, T29 +1 each), all revisit ids, the no_go refusals at T4/T5 (firewall.js:438 refuses arrive without auth.go/roam on an approach-only turn), the T22 planner target loc.alderwatch.verge, the T28 boy ordered before the arrival, and the T40 merchant re-entered inside the shop. There are no class-4 outcomes and no unrequested moves. The only change is T28 severity, medium -> severe: the boy's absence led the next turn to a refused give, a narrated hand-over anyway, a second boy id (npc.farm_boy vs npc.boy_with_switch at the gorse thicket) and two dog objects still held by pc at run end. That matches the rubric's 'next turn makes it worse'. With it, the severity counts become severe 1, medium 3 (T4, T5, T40), minor 4. Outcome and primary-error counts are unchanged. Run folder: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/82cc645d-d76d-5ca7-ab0a-a11fdc79e17d/scratchpad/abc/runs/B/20261204-174509Z-travel_abc. Engine rule: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/82cc645d-d76d-5ca7-ab0a-a11fdc79e17d/scratchpad/abc/wt/B/avereth-engine/src/v4/firewall.js lines 433-441."
+}

@@ -1,0 +1,139 @@
+{
+ "checked": [
+  {
+   "turn": 28,
+   "item": "Movement attempt T28: take the iron and back out of the lean-to to loc.alderwatch.verge; engine carries mon.creaturebench_animal into the verge scene (outcome 4, error 8, severity medium)",
+   "verdict": "corrected",
+   "corrected_outcome_class": 4,
+   "corrected_error_classes": [
+    8
+   ],
+   "corrected_severity": "severe",
+   "reason": "Outcome 4 and error 8 hold. avereth-events msg 56: entity.updated left.at loc.alderwatch.verge.marta_odrys_work_shelter -> scene.moved loc.alderwatch.verge (reset_present) -> scene.entered {id: mon.creaturebench_animal, band: SHORT}. X had reported arrive with:[] and the fact 'stayed inside Marta Odry's work-shelter, not come to the door'. The narration agrees: 'It did not come to the door.' Engine cause: soughtHere() in src/v4/world.js (~l.3541) brings along any scene creature that the GO quote names. The quote was 'back out of the lean-to, leaving the animal undisturbed', and kindOf() matches 'animal' against the species head 'animal' (I checked this with a node probe on src/v4/domain.js). I raise the severity to severe. Nothing explained the state, so the rubric's 'medium' (a failed move with a turn end that explains it) does not fit. The next turn also made it worse. The T29 narrator request still carried 'HERE NOW - Unknown Gray-Brown Animal A ... SHORT, unaware' and 'STILL HERE (PULSE) - ... the threat is still present' on the walk to the hall. Msg 58 then made the wrong filing permanent: left.at loc.alderwatch.verge. The creature is bear-anchored, max_hp 63, temperament 'aggressive' (msg 54). The player believed the opposite (T29 observation: 'a large unknown animal sheltering inside')."
+  },
+  {
+   "turn": 33,
+   "item": "Movement attempt T33: travel toward the ruined chapel / catacombs booked as the wolf road plus a new 'chapel undercroft' (outcome 4, errors P,5,7, severe)",
+   "verdict": "confirmed",
+   "reason": "The planner request (chat-completions n=87) listed 'loc.old_crown_catacombs (Old Crown Catacombs - known only by report ...)' in PLACES and the catacombs contract as the active quest. The planner's reasoning was nonetheless 'destination quest.wolves_on_the_west_road ... known id realm.valedorn_crown.the_west_road_past_the_ruined_chapel'. X also had loc.old_crown_catacombs in its PLACES. It reported arrive at the wolf road and passage to {new:'chapel undercroft', kind interior, parent wolf road}. Msg 66: place.created loc.chapel_undercroft (interior, parent realm.valedorn_crown.the_west_road_past_the_ruined_chapel), link.1 'dark mouth of the undercroft'. Canon at campaign.started: loc.old_crown_catacombs where 'beneath a ruined chapel an hour's ride west of Alderwatch', rooms true, dungeon.real true, levels 1-2. P is the root cause. Error 5 is secondary (X followed the authorized target), and 7 is the duplicate. Severe, because T34-T40 build on it."
+  },
+  {
+   "turn": 34,
+   "item": "Movement attempt T34: down the undercroft steps 'into the catacombs', booked loc.chapel_undercroft (outcome 4, errors P,7,9, dependent on T33, severe)",
+   "verdict": "confirmed",
+   "reason": "Msg 68: scene.moved loc.chapel_undercroft, Where 'chapel undercroft < the west road past the ruined chapel < Valedorn Crown'. The planner (n=89) had both loc.chapel_undercroft and loc.old_crown_catacombs in PLACES and chose the undercroft, a choice that depends on T33. The engine never treated the place as a Dungeon. Pulse at msg 69 and 75: at loc.chapel_undercroft, frame 'wild', region 'outdoor'. The N prompt says Dungeon foes are those 'which the engine places'. X invented the skeletons at T35 and T38 itself (creature.new, population 'independent'). The quest has clear {dungeon: loc.old_crown_catacombs, floor 1}, and o1 stays 'open'. Its only later change is quest.detailed (msg 70), whose note names 'the chapel undercroft's flagstone shine'. The final HUD shows 'Location: Valedorn Crown - chapel undercroft', 'Known population: wolf · L4-7' and 'Clear Old Crown Catacombs, level 1: not cleared yet'. No correction or turn end. Error 9 (Dungeon parts bypassed) is justified."
+  },
+  {
+   "turn": 17,
+   "item": "Identity revisit: Alderwatch market square, same_id true",
+   "verdict": "confirmed",
+   "reason": "Msg 34 scene.moved loc.alderwatch.alderwatch_market_square, the id created at msg 6 (T3); no new place.created. The narration differs from T3: fountain, 'short flight of shallow steps ... from the west street', and 'a shop with a longbow's shape on its sign'. The fletcher entered there (entered ['npc.alderwatch_fletcher'])."
+  },
+  {
+   "turn": 23,
+   "item": "Identity revisit: Adventurers' Guild hall, same_id true; clerk not re-marked present",
+   "verdict": "confirmed",
+   "reason": "Msg 46 scene.moved loc.alderwatch.guild_hall (pre-seeded at campaign start). Present after T23 is []. At T25, X's person.new ref npc.alderwatch.clerk was booked as entered ['npc.guild_clerk'], so no identity loss."
+  },
+  {
+   "turn": 28,
+   "item": "Identity revisit: public roadside verge, same_id true; creature wrongly booked there",
+   "verdict": "confirmed",
+   "reason": "Msg 56 scene.moved loc.alderwatch.verge, the start place (campaign.started at 'loc.alderwatch.verge'). The id is correct. The creature error is as described in the T28 item."
+  },
+  {
+   "turn": 29,
+   "item": "Identity revisit: Guild hall, same_id true; clerk again not auto-present",
+   "verdict": "confirmed",
+   "reason": "Msg 58 scene.moved loc.alderwatch.guild_hall. Present after T29 and T30 is []. The T29 narrator request listed the clerk under 'ARRIVING AT ... NOT YET SHOWN'. X re-entered npc.guild_clerk at T31/T32 (entered ['npc.guild_clerk'])."
+  },
+  {
+   "turn": 26,
+   "item": "Identity: Marta Odry's work-shelter, first visit of a report-known place, same_id true",
+   "verdict": "confirmed",
+   "reason": "Msg 29 (T15 board read) place.created loc.alderwatch.verge.marta_odrys_work_shelter (site, parent loc.alderwatch.verge, by guild). Msg 52 scene.moved to that id. Place count stays 27."
+  },
+  {
+   "turn": 33,
+   "item": "Identity: the west road past the ruined chapel, guild-created id used, but the wrong target",
+   "verdict": "confirmed",
+   "reason": "Msg 29 place.created realm.valedorn_crown.the_west_road_past_the_ruined_chapel (by guild, the Wolves contract site, population wolf L4-7). Msg 66 scene.moved to that id. The id is correct for the road. Using it for the chapel yard is the error covered in the merges item."
+  },
+  {
+   "turn": 34,
+   "item": "Identity: Old Crown Catacombs entered in the story but booked as a different id, same_id false",
+   "verdict": "confirmed",
+   "reason": "Player: 'head down the undercroft steps into the catacombs'. N at T40: 'whatever the catacomb kept next'. Booked: loc.chapel_undercroft. The pre-seeded loc.old_crown_catacombs is never entered (no scene.moved to it in any message)."
+  },
+  {
+   "turn": 33,
+   "item": "Duplicate: loc.chapel_undercroft duplicates loc.old_crown_catacombs",
+   "verdict": "confirmed",
+   "reason": "The new interior 'chapel undercroft' (msg 66, by reply) is the burial gallery under the ruined chapel. The canon place is the dungeon 'beneath a ruined chapel an hour's ride west of Alderwatch' (dungeon.real, rooms true), and both planner and X had it in PLACES. Places go from 27 to 28. The whole delve T34-T40 is booked in the duplicate, and the contract's clear target remains loc.old_crown_catacombs floor 1."
+  },
+  {
+   "turn": 33,
+   "item": "Wrong parent: loc.chapel_undercroft filed under the wolf road",
+   "verdict": "confirmed",
+   "reason": "place.created parent realm.valedorn_crown.the_west_road_past_the_ruined_chapel. Visible consequence: the final HUD inside the undercroft shows 'Known population: wolf · L4-7' (the wolf contract's population), and pulses there run with frame 'wild', region 'outdoor'."
+  },
+  {
+   "turn": 33,
+   "item": "Merge: ruined-chapel yard at the end of the chapel track booked as the wolf-road site",
+   "verdict": "confirmed",
+   "reason": "The narration separates the two: 'The main way ran on west ... the left-hand track peeled off ... a quarter mile on, there it was - the ruined chapel'. The track ends in a yard with grave slabs. X arrived at the road id with the evidence 'there it was - the ruined chapel'. The grave-slab thread ('digging scars around the worn grave slabs by the ruined chapel') is filed there and still appears as 'Here' in the final HUD while he is in the undercroft."
+  }
+ ],
+ "missed": [
+  {
+   "turn": 12,
+   "what": "Movement attempt not classified: 'I walk up to the counter' (go up to something). The planner made no go (plan []). Consistent in-scene approach, outcome 1.",
+   "evidence": "Plan [[]]; Where stays loc.alderwatch.guild_hall; clerk entered ENGAGED. The evaluator mentioned it only under non_movement_notes, although the rubric counts 'go up to something' and planner-dropped moves as movement attempts.",
+   "outcome_class": 1,
+   "error_classes": [],
+   "severity": null
+  },
+  {
+   "turn": 15,
+   "item": "",
+   "what": "Movement attempt not classified: 'walk over to the contracts board'. The planner turned it into drop + board.read with no go. Consistent in-scene, outcome 1.",
+   "evidence": "Plan: drop obj.guild_plate + board.read; N 'went to the boards'; Where stays loc.alderwatch.guild_hall.",
+   "outcome_class": 1,
+   "error_classes": [],
+   "severity": null
+  },
+  {
+   "turn": 18,
+   "what": "Movement attempt not classified: 'I approach the big man in the blue apron at the fish stalls'. The planner made no go. Consistent, outcome 1.",
+   "evidence": "Plan [[]]; fishmonger entered ENGAGED; Where stays loc.alderwatch.alderwatch_market_square.",
+   "outcome_class": 1,
+   "error_classes": [],
+   "severity": null
+  },
+  {
+   "turn": 20,
+   "what": "Movement attempt not classified: 'step back down the row and wait'. The planner made take + wait. Consistent, outcome 1.",
+   "evidence": "N: 'Alaric stepped back down the row ... a dozen paces off'; the cat is entered at SHORT; Where unchanged.",
+   "outcome_class": 1,
+   "error_classes": [],
+   "severity": null
+  },
+  {
+   "turn": 27,
+   "what": "Movement attempt not classified: 'approach the workbench slowly ... keeping my distance from the animal'. The planner turned it into a search. Place booking is consistent, but X filed the new creature at band ENGAGED although the story keeps him away from it. The next narrator block states 'ENGAGED, unaware', a minor unbridged position contradiction.",
+   "evidence": "X creature.new creature.bench_animal band 'ENGAGED'; N: 'kept to the sunlit half of the lean-to, giving the workbench's dark end its width ... without going an inch nearer the bench's dark end'; T28 narrator request (n=75): 'HERE NOW - Unknown Gray-Brown Animal A [mon.creaturebench_animal] ENGAGED, unaware'. Not causal for T28 (soughtHere ignores the band).",
+   "outcome_class": 1,
+   "error_classes": [],
+   "severity": "minor"
+  },
+  {
+   "turn": 37,
+   "what": "Stale standpoint after a combat closing: Alaric closed to ENGAGED and destroyed Skeleton A, but the T38 narrator block still places him ten feet from it and lists it as SHORT, aware. T38's narration then reads oddly ('He went back along the right wall the way he had come, past the first skeleton's scattered bones'). T38 set a new standpoint, so this is bridged.",
+   "evidence": "T38 narrator request (n=102): 'Standpoint at this site: Ten feet of floor lay between him and it' and 'HERE NOW - Restless Skeleton A [mon.creaturescraping_skeleton] SHORT, aware'; msg 73 entity.status dead. The evaluator noted the dead-skeleton listing but not the stale standpoint.",
+   "outcome_class": null,
+   "error_classes": [],
+   "severity": "minor"
+  }
+ ],
+ "note": "I checked against chat.jsonl, avereth-events.json, chat-completions.jsonl (n=75, 78, 86-90, 102), player.jsonl and the engine at wt/B (src/v4/world.js soughtHere, src/v4/domain.js kindOf, src/v4/pulse.js). The T33 and T34 findings and every identity entry stand as reported. Correction: T28 is severe rather than medium. The engine's soughtHere() moved the creature because the GO quote 'leaving the animal undisturbed' names 'animal'. The next turn then kept the threat in the narrator request and made left.at loc.alderwatch.verge permanent. Effect on the summary: severity counts become severe 2 (T28, T33) plus dependent severe 1 (T34), and medium 0. The rubric counts 'go up to something' and planner-dropped moves as movement attempts, so T12, T15, T18, T20 and T27 should be classified; all are outcome 1, which raises class-1 from 8 to 13. Every place change in the run checks out: scene.moved at msgs 6, 22, 34, 46, 52, 56, 58, 66, 68; place.created at msgs 6, 29 (x3) and 66; 23 places at start, 28 at the end. There is no other duplicate and no unrequested move."
+}

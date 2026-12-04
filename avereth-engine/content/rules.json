@@ -793,5 +793,9 @@
         }
       }
     }
+  },
+  "movement": {
+    "src": "A/B/C comparison, variant C (branch experiment/285c-open-arrival): \"open\" books a reported arrival of his own movement step where the report puts him; the end checks are diagnosis only (world.js openMoves). Absent or \"strict\": the product rule (.285).",
+    "authority": "open"
   }
 }

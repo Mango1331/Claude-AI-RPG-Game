@@ -232,6 +232,53 @@ test('D1: a rest or sleep after his granted way to a place of the town is booked
     assert.ok(!rested(hammock, 'sleep'), 'no night on an unsettled bed');
 });
 
+// GPT-286-01 (GPT counter-review of .286, main: recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md §13.4): his granted way
+// to a known room of the town whose way in a locked door bars (an active obstacle on the recorded way, which the go handler
+// leaves to the arrival check, world.js wayRefused) booked the night with his message – 1355 minutes and the pause – while
+// the reply's arrival was refused and he stayed in the hall. The rest waits for the arrival where the way in is barred
+// (movement.js thresholdBar, the arrival check's own rule); an open door or an open way round keeps "go and sleep" one turn.
+test('GPT-286-01: a sleep after his way to a room behind a locked door waits for the arrival – no night, no pause, he stays; an open door, an open way round and a sleep where he stands are booked as told, once', async () => {
+    const DORM = 'loc.ashbridge.guild_hall.dormitory';
+    const SIDE = 'loc.ashbridge.guild_hall.side_passage';
+    const since = { turn: 1, minute: 0 };
+    const room = (id, name) => ({ t: 'place.created', d: { place: { id, name, kind: 'interior', parent: HALL, realm: 'realm.duskreach', tags: [], by: 'reply' } } });
+    const door = (status) => ({ t: 'feature.set', d: { feature: { id: 'feat.dorm_door', at: HALL, name: 'locked dormitory door', kind: 'obstacle', hidden: false, status, trigger: null, on: null, stat: null, difficulty: null, harm: null, since } } });
+    const way = (id, a, b, name, feature = null) => ({ t: 'link.set', d: { link: { id, a, b, name, both: true, hidden: false, feature, dir: null, since, found: { ...since, how: 'seen' }, by: 'reply' } } });
+    const hall = (status, ...more) => withEvents(U22.slice(0, 15), room(DORM, 'the dormitory'), door(status), way('link.dorm', HALL, DORM, 'dormitory door', 'feat.dorm_door'), ...more);
+    const SLEEP = { seq: 2, type: 'activity', kind: 'sleep', what: null, minutes: null, until: 'morning', watch: null, shelter: null, quote: 'sleep until morning' };
+    const intoDorm = [arrive(DORM, 'Alaric went into the dormitory')];
+    const play = (chat, deltas, cmds = [{ seq: 1, type: 'go', to: DORM, quote: 'i go to the dormitory' }, SLEEP]) =>
+        turn(chat, '*i go to the dormitory and sleep until morning*', 'Alaric went to the dormitory and slept until morning.', cmds, { scene: null, expected: {}, deltas });
+    const nights = (r) => [...playerEvents(r.t), ...(r.o.record?.events || [])].filter((e) => e.t === 'time.advanced' && e.d.why === 'sleep');
+    const pause = (r) => playerEvents(r.t).some((e) => e.t === 'pulse.rolled' && e.d.exposure === 'pause');
+    // the door open: his way and his night in one turn, booked once, where the story has him
+    const open = await play(hall('resolved'), intoDorm);
+    assert.ok(resolved(open.t).includes('activity:resolved'), resolved(open.t).join(' '));
+    assert.equal(nights(open).length, 1, 'one night');
+    assert.equal(open.o.state.scene.at, DORM);
+    // the door locked – the reply has him go in, the arrival check refuses it: no night, no pause, he is in the hall
+    for (const [label, deltas] of [['arrival reported', intoDorm], ['no arrival reported', []]]) {
+        const locked = await play(hall('active'), deltas);
+        assert.ok(resolved(locked.t).includes('activity:refused(arrival pending)'), `${label}: ${resolved(locked.t).join(' ')}`);
+        assert.equal(nights(locked).length, 0, `${label}: no night before he is in`);
+        assert.ok(!pause(locked), `${label}: no pause rolled`);
+        assert.equal(locked.o.state.clock.minute, locked.o.before.clock.minute, `${label}: no time of the night`);
+        assert.equal(locked.o.state.scene.at, HALL, `${label}: he stays in the hall`);
+        assert.deepEqual(locked.o.errors, []);
+        assert.equal(JSON.stringify(locked.o.reloaded), JSON.stringify(locked.o.state), `${label}: the save round trip`);
+        if (deltas.length) assert.ok(locked.o.record.rejected.some((x) => x.type === 'arrive' && x.rule === 'passage' && /barred by locked dormitory door/.test(x.why)));
+    }
+    // an open way round from the hall (the side passage) – the locked door bars nothing: one turn, as told
+    const round = await play(hall('active', room(SIDE, 'side passage'), way('link.side_a', HALL, SIDE, 'archway'), way('link.side_b', SIDE, DORM, 'back door')), intoDorm);
+    assert.ok(resolved(round.t).includes('activity:resolved'), resolved(round.t).join(' '));
+    assert.equal(nights(round).length, 1);
+    assert.equal(round.o.state.scene.at, DORM);
+    // a sleep where he stands, no way of his: the locked door elsewhere holds up nothing
+    const here = await turn(hall('active'), '*i sleep here until morning*', 'Alaric slept on a bench of the hall until morning.', [{ ...SLEEP, seq: 1, quote: 'i sleep here until morning' }], { scene: null, expected: {}, deltas: [] });
+    assert.ok(resolved(here.t).includes('activity:resolved'), resolved(here.t).join(' '));
+    assert.equal(nights(here).length, 1);
+});
+
 // ------------------------------------------------------------------------------------------------ D2 (GPT-OPT-01)
 const HIDDEN = { t: 'feature.set', d: { feature: { id: 'feat.gate_loose_stone', at: GATE, name: 'a loose stone in the gatehouse wall', kind: 'obstacle', hidden: true, status: 'active', trigger: null, on: null, stat: null, difficulty: null, harm: null, since: 1, found: null, history: [] } } };
 const D2_PLAN = (to) => [

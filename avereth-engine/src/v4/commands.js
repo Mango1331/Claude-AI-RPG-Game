@@ -46,7 +46,7 @@ import { journeyReady, knownAt, personLabel } from './catalog.js';
 import { continueOptions, setIntentEvents, endIntentEvents, activeIntents, goSetsGoal } from './intents.js';
 import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
-import { stepFields, GATE_WORDS, settlementArea, approachOf, scopeOf, boundMark, marksOf, placeSide, exitOf, approachFront } from './movement.js';
+import { stepFields, GATE_WORDS, settlementArea, approachOf, scopeOf, boundMark, marksOf, placeSide, exitOf, approachFront, thresholdBar } from './movement.js';
 import { makeResolver } from '../delta.js';
 import { holdPosition } from './travel_continuation.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
@@ -2729,9 +2729,14 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // (room, below). On a way out of the settlement it waits for the arrival, as every other step
         // (a way to a place by words only is one of the town where its words mean a place of it – the step's own mode local – or
         // where it goes up to the room or bed this message booked; another new name may lie leagues away: review K4, finding 1)
+        // GPT-286-01: a way whose way in an obstacle bars that he has not got past (a locked door to the room, a barred
+        // threshold: movement.js thresholdBar, the rule world.js wayRefused applies to the reply's arrival) may not get him
+        // there – the rest or sleep there waits for the arrival as every step after a way; an open way round goes
         const town = settlementOf(s, s.scene.at);
+        const startOf = (g) => ctx.auth.gos.slice(0, ctx.auth.gos.indexOf(g)).map((x) => x.to).filter((x) => typeof x === 'string' && s.places[x]).at(-1) || s.scene.at;
         const inTown = (g) => !g.journey && !g.intent && !g.along && !g.after && !g.guide
             && (typeof g.to === 'string' ? !!s.places[g.to] && settlementOf(s, g.to) === town && !dungeonOf(s, g.to) && !trueDungeonOf(s, g.to)
+                && !thresholdBar(s, content, startOf(g), g.to)
                 : !!g.newName && (g.mode === 'local' || lodged.size > 0));
         // (a step it builds on that is not settled yet keeps it waiting too – a bed bought only on arrival, its price still to be
         // named, as the hammock in Marrow's drying loft of b18-rogue#267; a room he only asks about does not hold up a sleep he

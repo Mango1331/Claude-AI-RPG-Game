@@ -78,3 +78,20 @@ Einzelheiten, geänderte Testerwartungen und Zahlen: Abnahmebericht auf main §8
 - ST isoliert (SillyTavern 1.19.1, Mockprovider): `campaign_current` **70/70** (Reload, Swipe, Regenerate, Edit, gespeicherte Revisionen), `--mode travel271` **53/53**.
 - Speicher-/Lade-/Revisionssuiten (`fold_integrity`, `action_persistence`, `campaign_current`, `continuity211_revisions`, `fix145_payment_persistence`, `bench_extract_revision`) mit den .286-Tests: 71/71; der moderne Korpus prüft je Fall gespeicherten JSON-Zustand gegen den Fold und die Eingaberevisionen der HUD-Quittungen.
 - Keine OpenRouter-Läufe, keine Providerkosten.
+
+## K6 · GPT-286-01: Rast trotz verhinderter Ankunft (nach dem GPT-Gegenreview, main §13.4)
+
+**Bestätigt.** Ein Weg zu einem bekannten Ort der Siedlung, dessen erfasster Zugang ein aktives Hindernis sperrt, wird mit der Nachricht gewährt; der Go-Handler überlässt die Schwelle der Ankunftsprüfung (`world.js wayRefused`), sobald Zugänge zum Ziel erfasst sind. D1 buchte die Rast trotzdem sofort.
+- Gegenprobe: Gildenhalle Ashbridge, Schlafsaal hinter verschlossener Tür, „*i go to the dormitory and sleep until morning*“.
+- Am Stand `a29a6e04`: Weg gewährt, Schlaf `resolved`, 1355 Minuten und PULSE-Pause gebucht. Die Ankunft wurde verworfen (`passage`: „barred by locked dormitory door“), er blieb in der Halle. Ohne Ankunftsmeldung war das Ergebnis dasselbe.
+
+**Korrektur:**
+- Die Schwellenregel von `wayRefused` steht unverändert als `movement.js thresholdBar` (mit `openWay`); `wayRefused` ruft sie auf.
+- D1 (`commands.js inTown`) zählt einen Weg nicht als Rast im selben Zug, wenn `thresholdBar` vom Ausgangspunkt dieses Wegs einen versperrten Zugang zum Ziel meldet. Die Rast wartet dann wie jeder Schritt nach einem Weg auf die Ankunft (`arrival pending`).
+- Unverändert bleiben: offene Tür, offener Umweg, Rast ohne Weg, Zimmer-, `needs`-, `after`/`guide`-, PULSE- und Kampfgrenzen. Eine fehlende Ankunftsmeldung allein hält keinen Schlaf auf.
+
+**Prüfung:**
+- Neuer Test `GPT-286-01` in `r286_continuity`: Rot an `a29a6e04`, Grün jetzt. Er prüft offene Tür (eine Nacht), verschlossene Tür mit und ohne Ankunftsmeldung (keine Nacht, keine Pause, keine Zeit, er bleibt, Speicherrunde gleich), offenen Umweg (eine Nacht) und Schlaf ohne Weg (eine Nacht).
+- 79 betroffene Testdateien (Schwellen, versperrte Wege, Unterkunft, Rast, .286): 1157/1157.
+- `replay:check` 2.235 Fälle, 0 abweichend gegen die Referenz `851cb84a`; `replay:modern` 298 Fälle, 0 offen. Die herausgelöste Schwellenregel ist damit verhaltensgleich; die Referenz bleibt gültig, kein Rebase nötig.
+- Keine Hoständerung, daher kein erneuter ST-Lauf. Version bleibt `4.3.0-c.6.6.286`.

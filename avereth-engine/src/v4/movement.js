@@ -9,7 +9,7 @@
 // and – for a step to a place not known yet – the one new place that becomes it, inside the step's scope. A scope is
 // never a destination: another place of the same town or realm is not reached because it lies there.
 import { lineage, sameSettlement, settlementOf, realmOf, approachingHere, placeName } from './domain.js';
-import { dungeonOf, trueDungeonOf, isRoom } from './dungeon.js';
+import { dungeonOf, trueDungeonOf, isRoom, linksAt, goesFrom, otherEnd, blockerOf } from './dungeon.js';
 import { aheadEvents, gateCheck, entryGroup } from './living.js';
 import { following } from '../party.js';
 import { sectionsOf, sectionId } from './sections.js';
@@ -579,6 +579,59 @@ export function placeSide(s, content, id) {
         return p.open === true || (p.tags || []).includes('open') ? 'outside' : 'inside';
     }
     return p.open === false ? 'inside' : 'outside';
+}
+
+/**
+ * .190 (G2): an open way he knows from one place to another, through known rooms – over the recorded ways (links) that can
+ * be taken from their end and that no active obstacle bars (a bounded search). Moved here from world.js with .286
+ * (GPT-286-01) to serve thresholdBar.
+ */
+export function openWay(s, from, to) {
+    const seen = new Set([from]);
+    const queue = [from];
+    while (queue.length && seen.size < 64) {
+        const cur = queue.shift();
+        for (const l of linksAt(s, cur)) {
+            if (!goesFrom(l, cur) || blockerOf(s, l)) continue;
+            const next = otherEnd(l, cur);
+            if (next === to) return true;
+            if (!seen.has(next)) { seen.add(next); queue.push(next); }
+        }
+    }
+    return false;
+}
+
+/**
+ * Fachplan Reise/Ort/Szene §3.5/§4.6.2 (E2) – outside a Dungeon, the barred threshold on his way from `from` into `to`, the
+ * rule of world.js wayRefused moved here unchanged with .286 (GPT-286-01) so that the planner path reads it too: a place
+ * inside a building he is not in is reached through its threshold – a barred way into it, or into a part of it on the way in,
+ * bars every place behind it (also a room a reply makes there); a threshold barred from outside (the slab at a den's mouth)
+ * is a way out of that outside place into its inside, from its inside his way out. An open way round from where he can
+ * start goes. Returns {bar: the obstacle, link: the barred way, id: the place it bars} or null.
+ */
+export function thresholdBar(s, content, from, to) {
+    if (to === from) return null;
+    const mine = new Set(lineage(s, from));
+    const chain = lineage(s, to).filter((x) => x !== to && !mine.has(x) && placeSide(s, content, x) === 'inside').reverse();
+    // the way in starts where the building opens onto open ground (the den's mouth below the road: no link, an open front)
+    const entry = chain.length ? s.places[chain[0]]?.parent : null;
+    const starts = [from, ...(entry && entry !== from && placeSide(s, content, entry) === 'outside' ? [entry] : [])];
+    for (const id of chain) {
+        // a way into it from outside it; a way from one of its own rooms is no way in (a blocked inner passage bars
+        // only the room behind it)
+        const ways = linksAt(s, id).filter((l) => goesFrom(l, otherEnd(l, id)) && !lineage(s, otherEnd(l, id)).includes(id));
+        const blocked = ways.filter((l) => blockerOf(s, l));
+        const bar = blocked.length && !starts.some((x) => openWay(s, x, id)) ? blockerOf(s, blocked[0]) : null;
+        if (bar) return { bar, link: blocked[0], id };
+    }
+    // .190 (D1b): in a building no longer explored room by room, a way nobody showed is no refusal; a room a known way
+    // into which is blocked is reached only by an open way from where he is (review of .190, G2)
+    const inside = (x) => mine.has(x) || (placeSide(s, content, from) === 'inside' && openWay(s, from, x));
+    const ways = linksAt(s, to).filter((l) => goesFrom(l, otherEnd(l, to))
+        && !(placeSide(s, content, to) === 'outside' && placeSide(s, content, otherEnd(l, to)) === 'inside' && !inside(otherEnd(l, to))));
+    const blocked = ways.filter((l) => blockerOf(s, l));
+    const bar = blocked.length && !openWay(s, from, to) ? blockerOf(s, blocked[0]) : null;
+    return bar ? { bar, link: blocked[0], id: to } : null;
 }
 
 /**

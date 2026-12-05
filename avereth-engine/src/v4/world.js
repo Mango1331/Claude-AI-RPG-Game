@@ -6,7 +6,7 @@ import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, namedLevel, goesFrom, otherEnd, isRoom } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, samePlace, localKind } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, reportPlaces, gateAlias, approachOf, storedAuth, localEnd, localStepFor, settlementArea, marksOf, boundMark, scopeOf, inScope, placeSide, stepCondition, approachEnd, atApproachEnd } from './movement.js';
+import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, reportPlaces, gateAlias, approachOf, storedAuth, localEnd, localStepFor, settlementArea, marksOf, boundMark, scopeOf, inScope, placeSide, stepCondition, approachEnd, atApproachEnd, thresholdBar } from './movement.js';
 import { reportedContinuation } from './travel_continuation.js';
 import { placeTrade, businessOf, tradeOpenNow, workOf } from './settlement.js';
 import { sectionsOf, sectionId } from './sections.js';
@@ -4114,45 +4114,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const from = s.scene.at;
         if (to === from) return null;
         if (!dungeonOf(s, from) && !dungeonOf(s, to)) {
-            // Fachplan Reise/Ort/Szene §3.5/§4.6.2 (E2): a place inside a building (a den, a house) he is not in is reached
-            // through its threshold: a barred way into it, or into a part of it on the way in, bars every place behind it –
-            // also a room this reply makes there. Where the barred threshold's outside lies on his chosen way and he is not
-            // there yet, the way is cut short there (§3.5/2, V6: cut(outside) says whether it may end there)
-            const mine = new Set(lineage(s, from));
-            const chain = lineage(s, to).filter((x) => x !== to && !mine.has(x) && placeSide(s, content, x) === 'inside').reverse();
-            // the way in starts where the building opens onto open ground (the den's mouth below the road: no link, an open front)
-            const entry = chain.length ? s.places[chain[0]]?.parent : null;
-            const starts = [from, ...(entry && entry !== from && placeSide(s, content, entry) === 'outside' ? [entry] : [])];
-            for (const id of chain) {
-                // a way into it from outside it; a way from one of its own rooms is no way in (a blocked inner passage bars
-                // only the room behind it)
-                const ways = linksAt(s, id).filter((l) => goesFrom(l, otherEnd(l, id)) && !lineage(s, otherEnd(l, id)).includes(id));
-                const blocked = ways.filter((l) => blockerOf(s, l));
-                const bar = blocked.length && !starts.some((x) => openWay(x, id)) ? blockerOf(s, blocked[0]) : null;
-                if (!bar || forced) continue;
-                const why = `the way to ${placeName(s, to)} is barred by ${bar.name} (${bar.id}), which he has not got past`;
-                const outside = otherEnd(blocked[0], id);
-                reject(d, 'passage', why);
-                if (cut && outside !== from && state.places[outside] && placeSide(s, content, outside) === 'outside' && cut(outside)) return { why, cut: outside };
-                const fix = `Alaric is still in ${placeName(s, from)}: ${why}; he did not get there.`;
-                if (!corrections.includes(fix)) corrections.push(fix);
-                return why;
-            }
-            // .190 (D1b): in a building no longer explored room by room, a way nobody showed is no refusal; a room a
-            // known way into which is blocked is reached only by an open way from where he is (review of .190, G2: an
-            // open hatch from a storeroom he cannot get into does not undo the locked door from here)
-            // .285 (Fachplan Reise/Ort/Szene §3.5, E2): a threshold barred from outside (the slab at a den's mouth before the way in)
-            // is a way out of that outside place into its inside, no way into the outside place for one who is not inside it;
-            // from its inside (that place, a room under it, a room with an open way to it) it is his way out and bars it (B16)
-            const inside = (x) => mine.has(x) || (placeSide(s, content, from) === 'inside' && openWay(from, x));
-            const ways = linksAt(s, to).filter((l) => goesFrom(l, otherEnd(l, to))
-                && !(placeSide(s, content, to) === 'outside' && placeSide(s, content, otherEnd(l, to)) === 'inside' && !inside(otherEnd(l, to))));
-            const blocked = ways.filter((l) => blockerOf(s, l));
-            const bar = blocked.length && !openWay(from, to) ? blockerOf(s, blocked[0]) : null;
-            if (!bar || forced) return null;
-            const why = `the way to ${placeName(s, to)} is barred by ${bar.name} (${bar.id}), which he has not got past`;
+            // Fachplan Reise/Ort/Szene §3.5/§4.6.2 (E2): a place inside a building he is not in is reached through its
+            // threshold; a threshold barred from outside is a way out of that outside place into its inside (movement.js
+            // thresholdBar, the rule moved there unchanged with .286, GPT-286-01). Where the barred threshold's outside lies
+            // on his chosen way and he is not there yet, the way is cut short there (§3.5/2, V6: cut(outside) says whether
+            // it may end there)
+            const bar = forced ? null : thresholdBar(s, content, from, to);
+            if (!bar) return null;
+            const why = `the way to ${placeName(s, to)} is barred by ${bar.bar.name} (${bar.bar.id}), which he has not got past`;
+            const outside = otherEnd(bar.link, bar.id);
             reject(d, 'passage', why);
-            const outside = otherEnd(blocked[0], to);
             if (cut && outside !== from && state.places[outside] && placeSide(s, content, outside) === 'outside' && cut(outside)) return { why, cut: outside };
             const fix = `Alaric is still in ${placeName(s, from)}: ${why}; he did not get there.`;
             if (!corrections.includes(fix)) corrections.push(fix);
@@ -4198,22 +4169,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const fix = `Alaric is still in ${placeName(s, from)}: ${why}; he did not get there.`;
         if (!corrections.includes(fix)) corrections.push(fix);
         return why;
-    }
-
-    /** .190 (G2): an open way he knows from here to there, through known rooms (no blocker on any of its ways). */
-    function openWay(from, to) {
-        const seen = new Set([from]);
-        const queue = [from];
-        while (queue.length && seen.size < 64) {
-            const cur = queue.shift();
-            for (const l of linksAt(s, cur)) {
-                if (!goesFrom(l, cur) || blockerOf(s, l)) continue;
-                const next = otherEnd(l, cur);
-                if (next === to) return true;
-                if (!seen.has(next)) { seen.add(next); queue.push(next); }
-            }
-        }
-        return false;
     }
 
     /**

@@ -73,4 +73,8 @@ Engine `4.3.0-c.6.6.286` (`src/util.js`, `manifest.json`, `package.json`). Neun 
 
 Einzelheiten, geänderte Testerwartungen und Zahlen: Abnahmebericht auf main §8–§11.
 
-- Replay (`634ad0cd`): Batch 2.235 Fälle, 83 abweichend, 58 mit exakter Ausgabe, 25 per Protokollregel, 0 offen; Modern 298 Fälle, 0 offen (219 per Promptregel, 37 per Eintrag, 2 bekannte Fehlerfälle einzeln). Danach Rebase beider Referenzen auf `851cb84a` (die Kette seit .282 endet), Abnahmelisten leer.
+- Replay (`634ad0cd`): Batch 2.235 Fälle, 83 abweichend, 58 mit exakter Ausgabe, 25 per Protokollregel, 0 offen; Modern 298 Fälle, 0 offen (219 per Promptregel, 37 per Eintrag, 2 bekannte Fehlerfälle einzeln). Danach Rebase beider Referenzen auf `851cb84a` (die Kette seit .282 endet), Abnahmelisten leer (`487ca6ad`).
+- `npm run test:release` an `487ca6ad` (Produkt `851cb84a`): core, ui, replay, host **4181/4181**; `replay:check` 2.235 Fälle, 0 abweichend; `replay:modern` 298 Fälle, 0 offen, unvollständige physische Pfade unverändert die sechs der Referenz; Exit 0.
+- ST isoliert (SillyTavern 1.19.1, Mockprovider): `campaign_current` **70/70** (Reload, Swipe, Regenerate, Edit, gespeicherte Revisionen), `--mode travel271` **53/53**.
+- Speicher-/Lade-/Revisionssuiten (`fold_integrity`, `action_persistence`, `campaign_current`, `continuity211_revisions`, `fix145_payment_persistence`, `bench_extract_revision`) mit den .286-Tests: 71/71; der moderne Korpus prüft je Fall gespeicherten JSON-Zustand gegen den Fold und die Eingaberevisionen der HUD-Quittungen.
+- Keine OpenRouter-Läufe, keine Providerkosten.

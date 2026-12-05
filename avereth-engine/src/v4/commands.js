@@ -1538,7 +1538,7 @@ const HANDLERS = {
         }
         // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second roll
         // and nothing more to find (src/v4/features.js); another focus or method is a new search
-        const before = envx?.c && envx.dice && c.kind === 'search' ? searchedBefore(s, s.scene.at, String(c.what || c.quote || 'the area')) : null;
+        const before = envx?.c && envx.dice && c.kind === 'search' ? searchedBefore(s, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')) : null;
         if (before) {
             return { status: 'resolved', reason: 'searched already', done: true, line: `SEARCHED ALREADY — he searched ${c.what || 'here'} here before (turn ${before.turn}: ${before.success ? 'found what there was to find' : 'found nothing'}), and nothing here has changed since: the same search yields nothing new, no roll, nothing more to take. Looking elsewhere, another way or with a tool is a new search; say plainly that this one is done.` };
         }
@@ -1638,7 +1638,13 @@ const HANDLERS = {
         if (c.kind === 'search' && envx?.dice) {
             // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second
             // roll (src/v4/features.js); another focus or method is a new search
-            const place = s.scene.at;
+            // .286 (OPT D2): after his ways to a known place nearby, his search is the search of that place (commandSequence
+            // ctx.searchAt) – rolled now, so the story tells it, but what it finds and records there is held as a conditional and
+            // booked only on his arrival there (world.js bookArrival); without it, it expires with nothing found or recorded
+            const there = ctx.searchAt && ctx.searchAt !== s.scene.at ? ctx.searchAt : null;
+            const place = there || s.scene.at;
+            const held = there ? [] : null;
+            const out = held ? (e) => held.push(e) : emit;
             const focus = String(c.what || c.quote || 'the area');
             const actor = s.entities.pc?.sheet ? effectiveStats(s.entities.pc.sheet, content).PER ?? 5 : 5;
             const opposition = content.rules.checks?.difficulty_scores?.moderate ?? 6;
@@ -1659,20 +1665,21 @@ const HANDLERS = {
             const bound = thing ? bindAnchorEvents(s, thing.id, { how: 'search', at: place, turn: s.turn, seq: c.seq ?? null, evidence: focus, contract: thing.contract,
                 halted: ctx.pulse?.haltedAt != null && ctx.pulse.haltedAt <= (c.seq ?? 0) }) : null;
             const anchored = bound && !bound.error && bound.events.length ? { ...thing, ref: bound.ref } : null;
-            if (anchored) bound.events.forEach(emit);
+            if (anchored) bound.events.forEach(out);
             const found = anchored ? null : wayFirst ? null : pick;
             const way = anchored ? null : wayFirst ? hiddenWay.link : null;
-            if (way) emit(linkEvent({ ...way, hidden: false, found: { turn: s.turn, minute: s.clock.minute, how: 'search' } }));
+            if (way) out(linkEvent({ ...way, hidden: false, found: { turn: s.turn, minute: s.clock.minute, how: 'search' } }));
             // what it found is found before the search is remembered: the place as this search left it (placeState)
-            if (found) emit(featureEvent({ ...found, hidden: false, found: { turn: s.turn, minute: s.clock.minute, how: 'search' }, history: [...(found.history || []), { turn: s.turn, minute: s.clock.minute, what: 'found by his search' }] }));
+            if (found) out(featureEvent({ ...found, hidden: false, found: { turn: s.turn, minute: s.clock.minute, how: 'search' }, history: [...(found.history || []), { turn: s.turn, minute: s.clock.minute, what: 'found by his search' }] }));
             const record = {
                 what: String(c.what || 'search the area').slice(0, 80), stat: 'PER', actor: check.actor_score,
                 opposition: check.opposition, chance: check.chance, roll: check.roll, success: check.success,
                 claimed: check.success, by: 'engine', seq: c.seq,
                 ...(envx.c ? { search: true, at: place, focus: keyOf(focus), found: found?.id || way?.id || anchored?.ref || null, sig: placeState(s, place) } : {}),
             };
-            emit({ t: 'check.recorded', d: record });
+            out({ t: 'check.recorded', d: record });
             ctx.searchChecks.push(record);
+            if (held) ctx.conditionals.push({ seq: c.seq, kind: 'search', condition: 'arrive', at: place, events: held });
             // §5.8: only a search the engine resolved with success seeks a population or a contract's target
             if (check.success && ctx.pulse) for (const x of searchSought(s, content, focus)) pulseSought(ctx, x);
             const result = anchored
@@ -1690,7 +1697,8 @@ const HANDLERS = {
                     : envx.c
                         ? 'FAILURE — he finds nothing new this way: say so plainly (no false lead, nothing he wrongly believes, no interchangeable hint); what is there stays as it is, and another place, method or tool may still find it'
                         : 'FAILURE — resolve it concretely as no relevant find, a false lead, danger/complication, or this avenue being exhausted; do not repeat an interchangeable hint';
-            return { status: 'authorized', success: check.success, cap, line: `SEARCHES ${c.what ? `${c.what} ` : ''}${span}. SEARCH CHECK (PER ${check.actor_score} vs ${check.opposition}): ${check.chance}% (d100 ${check.roll}) → ${result}.` };
+            const where = there ? ` at ${placeName(s, there)}, once he is there (his way of this message): if the reply does not take him there, he does not search there and finds nothing of it` : '';
+            return { status: 'authorized', success: check.success, cap, line: `SEARCHES ${c.what ? `${c.what} ` : ''}${span}${where}. SEARCH CHECK (PER ${check.actor_score} vs ${check.opposition}): ${check.chance}% (d100 ${check.roll}) → ${result}.` };
         }
         return { status: 'authorized', cap, line: `${VERBS[c.kind] || String(c.kind).toUpperCase()} ${c.what ? `${c.what} ` : ''}${span} (at most ${cap} minutes; the story decides how long it takes and what it yields).` };
     },
@@ -2714,8 +2722,29 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // arrival, and on a real journey so does this one
         const outInto = (g) => !!g.to && g.to !== s.scene.at && g.to === settlementArea(s, content, s.scene.at);
         const tradeSearch = envx.c && c.type === 'activity' && c.kind === 'search' && shopSearch(content, `${c.what || ''} ${c.quote || ''}`);
-        const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0
+        // .286 (OPT D1; CM-s285 T101, C2-s285b T120): a rest or sleep after his ways within the settlement he stands in (a room, an
+        // inn, a loft of the town), each one granted, none of them a journey, a goal of his, a walk that waits for a prerequisite
+        // or a guide, or into a Dungeon, is booked now as it is told – the time passes and he recovers wherever the short way ends
+        // in the town (the same PULSE ground); a room of this message he does not hold yet still keeps him from sleeping in it
+        // (room, below). On a way out of the settlement it waits for the arrival, as every other step
+        const town = settlementOf(s, s.scene.at);
+        const inTown = (g) => !g.journey && !g.intent && !g.along && !g.after && !g.guide
+            && (typeof g.to === 'string' ? !!s.places[g.to] && settlementOf(s, g.to) === town && !dungeonOf(s, g.to) && !trueDungeonOf(s, g.to) : !!g.newName);
+        const restInTown = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && RESTING.has(c.kind) && !!town && ctx.auth.gos.length > 0 && ctx.auth.gos.every(inTown);
+        // .286 (OPT D2; K1-s287 T29–T40): his search after his ways to known places of the settlement he stands in (or, out of one,
+        // to a known place next to where he stands: a part of it, the place it is part of, a sibling) is the search of the place
+        // the last way goes to – rolled now, booked only on his arrival there (activity, world.js bookArrival); a way to a new or
+        // a far place, into a whole town or a Dungeon, and a search for a trade, still wait for the arrival
+        const here = s.scene.at;
+        const nearby = (id) => !!s.places[id] && (town ? settlementOf(s, id) === town
+            : !settlementOf(s, id) && (lineage(s, id).includes(here) || lineage(s, here).includes(id) || (!!s.places[here] && s.places[id].parent === s.places[here].parent)));
+        const lastTo = ctx.auth.gos.at(-1)?.to;
+        const searchThere = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && c.kind === 'search' && !tradeSearch && ctx.auth.gos.length > 0
+            && ctx.auth.gos.every((g) => !g.journey && !g.intent && typeof g.to === 'string' && nearby(g.to))
+            && typeof lastTo === 'string' && !dungeonOf(s, lastTo) && !trueDungeonOf(s, lastTo) && !['settlement', 'region', 'realm'].includes(s.places[lastTo]?.kind);
+        const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0 && !restInTown && !searchThere
             && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && ctx.auth.gos.every(outInto));
+        ctx.searchAt = searchThere ? lastTo : null;
         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them
         // .278 B1 (1A, GPT-B-02): what halted him on the road came before every later step of the message, the same way
@@ -2802,6 +2831,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     if (envx.c && !(envx.panelUnlessOpen && !ctx.auth.pulse?.open)) hintFinish(s, content, ctx, { on: envx.hintSlot !== false });
     delete ctx.pulse;
     delete ctx.env;
+    delete ctx.searchAt;
     return ctx;
 }
 

@@ -6,6 +6,17 @@ import { knownByName } from './known.js';
 import { entranceOf } from './living.js';
 import { resolvePlaceRef } from './place_book.js';
 
+/**
+ * .286 (OPT G1; CM-s285 T147, C2-s286 T151, T55): a piece of open country the report hangs in a place of a settlement (the mud
+ * flats past the fence gap of the landing, the pond rim of a mill of the town) is an open site there, not wilderness climbed
+ * out to the realm. Hung in the settlement itself it stays wilderness: country "east of Glassmere" lies out past its gate
+ * (Run16 T35), filed in the realm as before.
+ */
+export function localKind(s, kind, parent, c = false) {
+    if (!c || kind !== 'wilderness' || !parent || !s.places?.[parent]) return kind;
+    return ['site', 'district', 'interior'].includes(s.places[parent].kind) && settlementOf(s, parent) ? 'site' : kind;
+}
+
 export function placeParent(s, kind, id, c = false) {
     // A named part of an established habitat keeps that population's ancestry.
     if (c && kind === 'wilderness' && s.places[id]?.kind === 'site'
@@ -26,9 +37,10 @@ export function placeIdentity(s, ref, content, { c = true, reported = false, dep
     if (hall?.id || hall?.error) return hall.id || null;
     const gate = c && content ? entranceOf(s, content, ref) : null;
     if (gate) return gate;
-    const parent = placeParent(s, n.kind, rawParent, c);
+    const kind = localKind(s, n.kind, rawParent, c);
+    const parent = placeParent(s, kind, rawParent, c);
     if (!parent || !s.places[parent]) return null;
-    const dun = ['interior', 'site'].includes(n.kind) ? dungeonOf(s, parent) : null;
+    const dun = ['interior', 'site'].includes(kind) ? dungeonOf(s, parent) : null;
     if (dun) {
         const room = roomByName(s, dun, n, s.scene.at);
         return room?.ambiguous ? null : room?.id || null;
@@ -41,8 +53,8 @@ export function placeIdentity(s, ref, content, { c = true, reported = false, dep
     if (known) return known.id;
     // .190 (place book): a place he knows under its own or a closer name is that place wherever the report hangs it
     // (one identity for arrivals, scenes and new places; rooms keep their parent: two cellars are two rooms)
-    if (c && ['site', 'settlement', 'wilderness'].includes(n.kind)) {
-        const book = resolvePlaceRef(s, { new: { name: n.name, kind: n.kind } }, { from: parent });
+    if (c && ['site', 'settlement', 'wilderness'].includes(kind)) {
+        const book = resolvePlaceRef(s, { new: { name: n.name, kind } }, { from: parent });
         if (book.existing) return book.existing;
     }
     const label = normText(n.name).replace(/^the /, '');
@@ -56,7 +68,8 @@ export function placeKey(s, ref, content) {
     const n = ref?.new;
     if (!n || typeof n !== 'object') return ref;
     const raw = n.parent == null ? s?.scene.at ?? null : placeKey(s, n.parent, content);
-    const parent = s?.places[raw] ? placeParent(s, n.kind, raw, true) : raw;
-    return JSON.stringify([normText(n.name || ''), n.kind, parent]);
+    const kind = s?.places[raw] ? localKind(s, n.kind, raw, true) : n.kind;
+    const parent = s?.places[raw] ? placeParent(s, kind, raw, true) : raw;
+    return JSON.stringify([normText(n.name || ''), kind, parent]);
 }
 export const samePlace = (s, a, b, content) => placeKey(s, a, content) === placeKey(s, b, content);

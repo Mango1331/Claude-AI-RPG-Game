@@ -1,0 +1,300 @@
+// .286 continuity rules taken over from the OPT candidate K2 (branch experiment/abc2-reise, 337acff1; main:
+// recherche/AVERETH_OPT_REISEKONTINUITAET.md §4, GPT counter-review §15) as plain product rules, without switches. Each rule
+// has its positive case from the natural runs and the protection cases of the GPT review (GPT-OPT-01 to 04) over the full data
+// path (planner answer, reply, extractor answer, fold, save round trip). Not taken over: W1 (a room change without his own
+// step: player sovereignty, user12_travel) and B1 (visited places in the catalog: no own benefit shown, deferred).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { content, loadChat, playTurn, observe, PLAN, EXTRACT } from '../helpers/movement_chain.js';
+import { guardCommands } from '../../src/v4/agency.js';
+import { tolerantJson } from '../../src/delta.js';
+import { resolvePlaceRef } from '../../src/v4/place_book.js';
+import { foldChat } from '../../src/host.js';
+
+const U22 = loadChat(new URL('../v4/fixtures/user22_277.jsonl.gz', import.meta.url));
+const HALL = 'loc.ashbridge.guild_hall';
+const GATE = 'loc.ashbridge.east_gate';
+const rejected = (o) => (o.record?.rejected || []).map((x) => `${x.type}:${x.rule}`);
+const created = (o) => (o.record?.events || []).filter((e) => e.t === 'place.created').map((e) => e.d.place);
+const playerEvents = (t) => t.chat[t.u].extra?.avereth?.events || [];
+const resolved = (t) => playerEvents(t).filter((e) => e.t === 'cmd.resolved').map((e) => `${e.d.type}:${e.d.status}${e.d.reason ? `(${e.d.reason})` : ''}`);
+const turn = async (chat, player, prose, commands, report) => {
+    const t = await playTurn(chat, player, prose, { plan: [PLAN(commands)], extract: [EXTRACT(report)] });
+    return { t, o: await observe(t.chat, t.x) };
+};
+const arrive = (at, evidence, extra = {}) => ({ seq: 1, type: 'arrive', at, evidence, open: true, forced_by: null, with: null, realizes: null, step: null, ...extra });
+/** A copy of a chat whose last record carries some more events (a place, a feature, a person the case needs). */
+const withEvents = (chat, ...events) => { const c = structuredClone(chat); c.findLast((m) => Array.isArray(m.extra?.avereth?.events)).extra.avereth.events.push(...events); return c; };
+const site = (id, name, parent, extra = {}) => ({ t: 'place.created', d: { place: { id, name, kind: 'site', parent, realm: 'realm.duskreach', tags: [], by: 'reply', ...extra } } });
+
+// ------------------------------------------------------------------------------------------------ Q1, let's
+test('Q1: a question in a later clause keeps the way quoted before it; a way asked, weighed or set on a condition stays dropped, and so does every other deed beside a question', () => {
+    const go = (m, q) => guardCommands(m, [{ seq: 1, type: 'go', to: 'loc.x', quote: q }], { present: [] });
+    // the natural cases (CM-s285 T98, T152)
+    for (const [m, q] of [
+        ['"Agreed. But the cold\'s driving me back to town tonight; shall I fetch you at dawn on the way?"', "the cold's driving me back to town tonight"],
+        ['I push open the gate and walk toward their fire so they can see me, calling: hello there — have either of you seen Dunny this evening?', 'I push open the gate and walk toward their fire so they can see me'],
+        ['I go back to the inn: is the cook still up?', 'I go back to the inn'],
+    ]) assert.equal(go(m, q).kept.length, 1, m);
+    // protection: the deed's own clause is the question, carries the question mark, or opens with a question word
+    for (const [m, q] of [
+        ['Shall we go to the mill; or should we wait here?', 'go to the mill'],
+        ['Can I walk with you to the hall - is it far?', 'walk with you to the hall'],
+        ['I head to the market, right?', 'I head to the market'],
+        ['Should I go back to the inn?', 'go back to the inn'],
+        ['Do I go back to the inn: or stay?', 'go back to the inn'],
+    ]) assert.equal(go(m, q).dropped[0]?.rule, 'question', m);
+    // a condition and a negation are no deed now, as before
+    assert.equal(go("If the rain stops I'll go to the mill; is that wise?", "I'll go to the mill").kept.length, 0);
+    assert.equal(go("I won't go to the mill; shall we wait?", 'go to the mill').kept.length, 0);
+    // only his ways: an acceptance with a question beside it keeps the whole sentence's protection (.185 T22)
+    const accept = guardCommands('I wonder whether I should accept the Mossback contract — and what does it pay?', [{ seq: 1, type: 'quest.accept', quest: 'quest.x', quote: 'I wonder whether I should accept the Mossback contract' }], { present: [] });
+    assert.equal(accept.kept.length, 0);
+});
+
+test("let's is his own first person: his proposal to go is his step; the same words in someone else's mouth or asked are not", () => {
+    const present = [{ id: 'npc.maren', names: ['maren', 'clerk'] }];
+    const go = (m, q) => guardCommands(m, [{ seq: 1, type: 'go', to: 'loc.x', quote: q }], { present });
+    assert.equal(go("Let's head down to the mill before it gets dark.", "Let's head down to the mill").kept.length, 1);
+    assert.equal(go('"Let\'s head down to the mill," says Maren.', "Let's head down to the mill").kept.length, 0, 'her words');
+    assert.equal(go("Let's head down to the mill?", "Let's head down to the mill").dropped[0]?.rule, 'question');
+});
+
+// ------------------------------------------------------------------------------------------------ JSON balancer
+test('the JSON balancer drops a stray closer of the other kind (live C2-s285 T48); the repaired answer is validated as any other', () => {
+    const raw = '{"scene":null,"expected":{},"deltas":[{"seq":1,"type":"fact","s":"pc","p":"saw","o":"the weir","evidence":"he saw the weir"}}]}';
+    const a = tolerantJson(raw).value;
+    assert.equal(a.deltas.length, 1);
+    assert.equal(a.deltas[0].o, 'the weir');
+    // a well-formed answer is unchanged; strings keep their brackets
+    const ok = '{"scene":null,"expected":{},"deltas":[{"seq":1,"type":"fact","s":"pc","p":"saw","o":"a sign: ]} closed","evidence":"x"}]}';
+    assert.deepEqual(tolerantJson(ok).value, JSON.parse(ok));
+});
+
+// ------------------------------------------------------------------------------------------------ G1
+test('G1: open country the report hangs in a place of the town is an open site there; hung in the town itself or in the realm it stays wilderness of the realm (Run16 T35)', async () => {
+    const go = [{ seq: 1, type: 'go', to: { new: 'the mud flats behind the hall' }, quote: 'i walk out to the mud flats behind the hall' }];
+    const told = 'Alaric went round the back of the hall and down the slope to the mud flats behind the hall, where the reeds began.';
+    const play = (parent) => turn(U22.slice(0, 7), '*i walk out to the mud flats behind the hall*', told, go,
+        { scene: null, expected: {}, deltas: [arrive({ new: { name: 'mud flats behind the hall', kind: 'wilderness', parent } }, 'down the slope to the mud flats behind the hall')] });
+    const inHall = await play(HALL);
+    const p = created(inHall.o).find((x) => /mud flats/.test(x.name));
+    assert.deepEqual([p.kind, p.parent], ['site', HALL]);
+    assert.equal(inHall.o.state.scene.at, p.id);
+    for (const parent of ['loc.ashbridge', 'realm.duskreach']) {
+        const x = await play(parent);
+        const w = created(x.o).find((q) => /mud flats/.test(q.name));
+        assert.deepEqual([w.kind, w.parent], ['wilderness', 'realm.duskreach'], parent);
+    }
+});
+
+// ------------------------------------------------------------------------------------------------ B2, B3 (GPT-OPT-04)
+test('B3: a known place\'s full name with a locative tail is that place; its landmark, another class (a settlement, a place by the town), two candidates stay new (GPT-OPT-04)', async () => {
+    const chat = U22.slice(0, 21); // the east gate is known (reported by Maren)
+    const play = (c, name, kind = 'site', parent = 'loc.ashbridge') => turn(c, `*i walk over to the ${name}*`, `Alaric crossed the square and came to the ${name}, where carts queued for the toll.`,
+        [{ seq: 1, type: 'go', to: { new: name }, quote: `i walk over to the ${name}` }],
+        { scene: null, expected: {}, deltas: [arrive({ new: { name, kind, parent } }, `came to the ${name}`)] });
+    const head = await play(chat, 'east gate by the toll house');
+    assert.equal(head.o.state.scene.at, GATE);
+    assert.ok(!created(head.o).length, 'no second place');
+    // its landmark: a place that names the gate only as where it lies
+    const landmark = await play(chat, 'toll house by the east gate');
+    assert.equal(landmark.o.state.scene.at, 'loc.ashbridge.toll_house_by_the_east_gate');
+    // a place by the town is never the town (no settlement for a site)
+    const byTown = await play(chat, 'Ashbridge by the river', 'site', 'realm.duskreach');
+    assert.notEqual(byTown.o.state.scene.at, 'loc.ashbridge');
+    // two known places with that head: neither is taken
+    const two = withEvents(chat, site('loc.ashbridge.mill_row', 'Mill Row', 'loc.ashbridge'), site('loc.ashbridge.the_tannery.mill_row', 'Mill Row', 'loc.ashbridge.the_tannery'));
+    const amb = await play(two, 'Mill Row by the river');
+    assert.ok(!['loc.ashbridge.mill_row', 'loc.ashbridge.the_tannery.mill_row'].includes(amb.o.state.scene.at));
+});
+
+test('B3 and B2 at the place book (resolvePlaceRef): a new settlement is only a known settlement of the realm, never a site of that name; two places of one head or of one report name are neither (GPT-OPT-04)', () => {
+    const state = (...places) => ({ scene: { at: 'loc.ashbridge.guild_hall', present: ['pc'] }, places: Object.fromEntries([
+        { id: 'realm.duskreach', name: 'Duskreach', kind: 'realm', parent: null, realm: 'realm.duskreach' },
+        { id: 'loc.ashbridge', name: 'Ashbridge', kind: 'settlement', parent: 'realm.duskreach', realm: 'realm.duskreach' },
+        { id: 'loc.ashbridge.guild_hall', name: 'Guild hall', kind: 'site', parent: 'loc.ashbridge', realm: 'realm.duskreach' },
+        ...places].map((p) => [p.id, { tags: [], ...p }])) });
+    const reach = (kind) => ({ id: 'loc.millers_reach', name: "Miller's Reach", kind, parent: 'realm.duskreach', realm: 'realm.duskreach' });
+    const town = { new: { name: "Miller's Reach up the road", kind: 'settlement' } };
+    assert.deepEqual(resolvePlaceRef(state(reach('settlement')), town, { from: 'realm.duskreach' }), { existing: 'loc.millers_reach' });
+    assert.ok(resolvePlaceRef(state(reach('site')), town, { from: 'realm.duskreach' }).new, 'a site of that name is another class');
+    // a place by the town is never the town
+    assert.ok(resolvePlaceRef(state(), { new: { name: 'Ashbridge by the river', kind: 'site' } }, { from: 'realm.duskreach' }).new);
+    // two places of the one head: neither
+    const row = (id, parent) => ({ id, name: 'Mill Row', kind: 'site', parent, realm: 'realm.duskreach' });
+    const two = state(row('loc.ashbridge.mill_row', 'loc.ashbridge'), { id: 'loc.ashbridge.tannery', name: 'the tannery', kind: 'site', parent: 'loc.ashbridge', realm: 'realm.duskreach' }, row('loc.ashbridge.tannery.mill_row', 'loc.ashbridge.tannery'));
+    const amb = resolvePlaceRef(two, { new: { name: 'Mill Row by the river', kind: 'site' } }, { from: 'loc.ashbridge' });
+    assert.ok(!amb.existing, JSON.stringify(amb));
+    // B2: one place whose report leads with the name is that place; two are neither
+    const told = (id, where) => ({ id, name: `the place ${id}`, kind: 'site', parent: 'loc.ashbridge', realm: 'realm.duskreach', reports: [{ where, by: 'npc.maren', turn: 1 }] });
+    const wick = { new: { name: 'the Wickmill', kind: 'site' } };
+    assert.deepEqual(resolvePlaceRef(state(told('loc.ashbridge.a', 'the Wickmill, half a mile down the west bank')), wick, { from: 'loc.ashbridge' }), { existing: 'loc.ashbridge.a' });
+    assert.ok(!resolvePlaceRef(state(told('loc.ashbridge.a', 'the Wickmill, half a mile down the west bank'), told('loc.ashbridge.b', 'the Wickmill, by the old weir')), wick, { from: 'loc.ashbridge' }).existing);
+    assert.ok(!resolvePlaceRef(state(told('loc.ashbridge.a', 'half a mile down the west bank from the mill')), wick, { from: 'loc.ashbridge' }).existing, 'a description is no name');
+});
+
+test('B2: the proper name a report of a known place leads with names that place later; a description does not', async () => {
+    const TANNERY = 'realm.duskreach.tannery_run_west_bank_of_ashbridge';
+    const chat0 = U22.slice(0, 15); // Maren at the counter
+    const report = (chat, where, place = TANNERY) => turn(chat, '*i ask Maren about the tannery run*', 'Maren tapped the notice. "The Wickmill, half a mile down the west bank. That is where the tannery run starts."', [],
+        { scene: null, expected: {}, deltas: [{ seq: 1, type: 'place.reported', place, by: 'npc.maren', how: 'told', where, false: null }] });
+    const visit = (chat) => turn(chat, '*i walk down to the Wickmill*', 'Alaric walked down the west bank road until the Wickmill came up out of the willows.',
+        [{ seq: 1, type: 'go', to: { new: 'the Wickmill' }, quote: 'i walk down to the Wickmill' }],
+        { scene: null, expected: {}, deltas: [arrive({ new: { name: 'Wickmill', kind: 'site', parent: 'realm.duskreach' } }, 'the Wickmill came up out of the willows')] });
+    const named = await report(chat0, 'the Wickmill, half a mile down the west bank');
+    assert.equal((await visit(named.t.chat)).o.state.scene.at, TANNERY);
+    const described = await report(chat0, 'half a mile down the west bank from the mill');
+    assert.notEqual((await visit(described.t.chat)).o.state.scene.at, TANNERY);
+});
+
+// ------------------------------------------------------------------------------------------------ A1, A3 (GPT-OPT-03)
+const MAREN_NEW = { seq: 1, type: 'person.new', ref: 'npc.maren', name: 'Maren', role: 'clerk', desc: ['desk clerk'], armed: null, present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null, unseen: null };
+const recordsRoom = (chat) => turn(chat, '*i go through into the records room*', 'Alaric followed the clerk\'s nod through the door behind the counter into the records room, where ledgers stood in rows.',
+    [{ seq: 1, type: 'go', to: { new: 'the records room' }, relation: 'enter', quote: 'i go through into the records room' }],
+    { scene: null, expected: {}, deltas: [arrive({ new: { name: 'records room', kind: 'interior', parent: HALL } }, 'through the door behind the counter into the records room')] });
+const lampMarket = (chat) => turn(chat, '*i walk out to the lamp market*', 'Alaric walked out of the hall and stood at the lamp market among the stalls.',
+    [{ seq: 1, type: 'go', to: { new: 'the lamp market' }, quote: 'i walk out to the lamp market' }],
+    { scene: null, expected: {}, deltas: [arrive({ new: { name: 'the lamp market', kind: 'site', parent: 'loc.ashbridge' } }, 'walked out of the hall and stood at the lamp market')] });
+
+test('A1 (narrow): a known person booked at the building he is in, reported as new, is entered – her return, not a second person; out at another place of the town the refusal stays (ENT-323, protect107)', async () => {
+    const chat0 = U22.slice(0, 15); // Maren present at the hall counter
+    const room = await recordsRoom(chat0);
+    assert.equal(room.o.state.scene.at, `${HALL}.records_room`);
+    assert.ok(!room.o.state.scene.present.includes('npc.maren'));
+    const back = await turn(room.t.chat, '*i read the ledgers*', 'Maren came in after him with a candle and set it on the shelf beside the ledgers.', [], { scene: null, expected: {}, deltas: [MAREN_NEW] });
+    assert.ok(back.o.state.scene.present.includes('npc.maren'));
+    assert.ok(!rejected(back.o).includes('person.new:npc_continuity'));
+    assert.equal(Object.values(back.o.state.entities).filter((e) => e.name === 'Maren').length, 1, 'no second Maren');
+    const out = await lampMarket(chat0);
+    const far = await turn(out.t.chat, '*i wait at the stall*', 'Maren came out of the hall after him, a sheet of paper in her hand, and stopped at the stall beside him.', [], { scene: null, expected: {}, deltas: [MAREN_NEW] });
+    assert.ok(!far.o.state.scene.present.includes('npc.maren'));
+    assert.ok(rejected(far.o).includes('person.new:npc_continuity'));
+    // the dead do not come back that way either
+    const dead = withEvents(room.t.chat, { t: 'entity.status', d: { id: 'npc.maren', status: 'dead' } });
+    const ghost = await turn(dead, '*i read the ledgers*', 'Maren came in after him with a candle.', [], { scene: null, expected: {}, deltas: [MAREN_NEW] });
+    assert.ok(!ghost.o.state.scene.present.includes('npc.maren'));
+});
+
+test('A3: someone the report has "with" him whose recorded place is the destination is there when he arrives; the dead, one waiting elsewhere in his party, one bound to another place stay as they are (GPT-OPT-03)', async () => {
+    const chat0 = U22.slice(0, 15);
+    const out = await lampMarket(chat0);
+    const hall = (chat) => turn(chat, '*i walk back to the hall*', 'Alaric walked back into the hall; Maren was at the counter again, sorting the morning notices.',
+        [{ seq: 1, type: 'go', to: HALL, quote: 'i walk back to the hall' }],
+        { scene: null, expected: {}, deltas: [arrive(HALL, 'walked back into the hall', { with: ['npc.maren'] })] });
+    const a3 = await hall(out.t.chat);
+    assert.equal(a3.o.state.scene.at, HALL);
+    assert.ok(a3.o.state.scene.present.includes('npc.maren'));
+    assert.ok(!rejected(a3.o).includes('arrive:world_rule'));
+    // the dead
+    const dead = await hall(withEvents(out.t.chat, { t: 'entity.status', d: { id: 'npc.maren', status: 'dead' } }));
+    assert.ok(!dead.o.state.scene.present.includes('npc.maren'));
+    // booked elsewhere (the report's "with" is no move of hers): refused as before
+    const moved = await hall(withEvents(out.t.chat, { t: 'entity.updated', d: { id: 'npc.maren', set: { at: 'loc.ashbridge.the_lamp_market' } } }));
+    assert.ok(!moved.o.state.scene.present.includes('npc.maren'));
+    assert.ok(rejected(moved.o).includes('arrive:world_rule'));
+});
+
+// ------------------------------------------------------------------------------------------------ D1 (GPT-OPT-02)
+test('D1: a rest or sleep after his granted way within the town is booked as told; a way out of the town, one that waits for a prerequisite, a refused way keep it waiting (GPT-OPT-02)', async () => {
+    const sleep = { seq: 2, type: 'activity', kind: 'sleep', what: null, minutes: null, until: 'morning', watch: null, shelter: null, quote: 'sleep until morning' };
+    const play = (go) => playTurn(U22.slice(0, 15), '*i go up to my room and sleep until morning*', 'Alaric went up and slept.', { plan: [PLAN([{ seq: 1, type: 'go', quote: 'i go up to my room', ...go }, sleep])], extract: [EXTRACT({ scene: null, expected: {}, deltas: [] })] });
+    const room = await play({ to: { new: 'my room' } });
+    assert.ok(resolved(room).some((x) => /^activity:resolved/.test(x)), resolved(room).join(' '));
+    assert.ok(playerEvents(room).some((e) => e.t === 'time.advanced' && e.d.why === 'sleep'), 'the night passes');
+    const away = await play({ to: 'realm.duskreach.tannery_run_west_bank_of_ashbridge' });
+    assert.ok(resolved(away).some((x) => /^activity:refused\((?:arrival pending|road halted)\)$/.test(x)), resolved(away).join(' '));
+    const waits = await play({ to: { new: 'my room' }, after: 'the maid brings the key' });
+    assert.ok(resolved(waits).includes('activity:refused(arrival pending)'), resolved(waits).join(' '));
+    assert.ok(!playerEvents(waits).some((e) => e.t === 'time.advanced' && e.d.why === 'sleep'), 'no night before the arrival');
+});
+
+// ------------------------------------------------------------------------------------------------ D2 (GPT-OPT-01)
+const HIDDEN = { t: 'feature.set', d: { feature: { id: 'feat.gate_loose_stone', at: GATE, name: 'a loose stone in the gatehouse wall', kind: 'obstacle', hidden: true, status: 'active', trigger: null, on: null, stat: null, difficulty: null, harm: null, since: 1, found: null, history: [] } } };
+const D2_PLAN = (to) => [
+    { seq: 1, type: 'go', to, quote: 'i walk over to the east gate' },
+    { seq: 2, type: 'activity', kind: 'search', what: 'the gatehouse wall for a loose stone', minutes: null, until: null, quote: 'search the gatehouse wall there' },
+];
+const d2 = (chat, to, deltas, prose = 'Alaric walked over to the east gate and ran his hands along the gatehouse wall.') =>
+    turn(chat, '*i walk over to the east gate and search the gatehouse wall there*', prose, D2_PLAN(to), { scene: null, expected: {}, deltas });
+/** Run fn with the check's moderate opposition set (SURE: every search succeeds; the content's own afterwards). */
+async function sure(fn) {
+    const was = content.rules.checks.difficulty_scores.moderate;
+    content.rules.checks.difficulty_scores.moderate = 0.0001;
+    try { return await fn(); } finally { content.rules.checks.difficulty_scores.moderate = was; }
+}
+
+test('D2: his search after his way to a known place of the town is rolled with his message and booked on his arrival there – the hidden stone found, the search recorded there; without the arrival nothing is found or recorded, the next reply hears it, the place can be searched again (GPT-OPT-01)', async () => {
+    const chat = withEvents(U22.slice(0, 21), HIDDEN);
+    // arrival at the gate: the find and the record are booked in the reply, at the gate
+    const there = await sure(() => d2(chat, GATE, [arrive(GATE, 'Alaric walked over to the east gate')]));
+    assert.deepEqual(resolved(there.t).filter((x) => x.startsWith('activity')), ['activity:authorized']);
+    assert.ok(!playerEvents(there.t).some((e) => e.t === 'check.recorded' || e.t === 'feature.set'), 'nothing booked with his message');
+    assert.equal(there.o.state.scene.at, GATE);
+    const searched = (there.o.state.searches || []).filter((x) => x.at === GATE);
+    assert.equal(searched.length, 1, 'the search is recorded at the gate');
+    assert.equal(there.o.state.features['feat.gate_loose_stone'].hidden, false, 'the stone is found there');
+    assert.ok((there.o.record.events || []).some((e) => e.t === 'cmd.completed' && e.d.seq === 2 && e.d.ok));
+    assert.match(there.t.prep.context.text, /SEARCHES .* at east gate, once he is there/i);
+    // no arrival (the reply leaves him at the hall): nothing found, nothing recorded, the step expires and is said
+    const none = await sure(() => d2(chat, GATE, [], 'Alaric meant to go to the gate, but the clerk called him back to the counter.'));
+    assert.notEqual(none.o.state.scene.at, GATE);
+    assert.equal((none.o.state.searches || []).filter((x) => x.at === GATE).length, 0);
+    assert.equal(none.o.state.features['feat.gate_loose_stone'].hidden, true, 'the stone stays hidden');
+    assert.ok((none.o.record.events || []).some((e) => e.t === 'cmd.expired' && e.d.seq === 2));
+    assert.ok(none.o.record.corrections.some((l) => /did not get to east gate.*search there did not happen/i.test(l)), none.o.record.corrections.join(' | '));
+    // the same search later is a new one (no "searched already" for a search that never happened)
+    const again = await d2(none.t.chat, GATE, [arrive(GATE, 'Alaric walked over to the east gate')]);
+    assert.ok(!resolved(again.t).some((x) => /searched already/.test(x)), resolved(again.t).join(' '));
+    // an arrival somewhere else than the gate books nothing of it either
+    const elsewhere = await sure(() => d2(chat, GATE, [arrive({ new: { name: 'the lamp market', kind: 'site', parent: 'loc.ashbridge' } }, 'Alaric walked over')]));
+    assert.notEqual(elsewhere.o.state.scene.at, GATE);
+    assert.equal((elsewhere.o.state.searches || []).filter((x) => x.at === GATE).length, 0);
+    assert.ok(!(elsewhere.o.state.searches || []).some((x) => x.at === elsewhere.o.state.scene.at), 'not booked where he did get either');
+});
+
+test('D2 protections: a way to a new place, a far place, a whole town or a trade search still wait for the arrival; the save round trip keeps the held search', async () => {
+    const chat = withEvents(U22.slice(0, 21), HIDDEN);
+    for (const to of [{ new: 'the old tannery' }, 'realm.duskreach.tannery_run_west_bank_of_ashbridge', 'loc.ashbridge']) {
+        const x = await d2(chat, to, []);
+        assert.ok(resolved(x.t).filter((v) => v.startsWith('activity')).every((v) => /^activity:refused\((?:arrival pending|road halted)\)$/.test(v)), `${JSON.stringify(to)}: ${resolved(x.t)}`);
+    }
+    // the held search is part of the player's record: a reload between his message and the reply keeps it
+    const t = await playTurn(chat, '*i walk over to the east gate and search the gatehouse wall there*', 'Alaric walked over to the east gate.', { plan: [PLAN(D2_PLAN(GATE))], extract: [EXTRACT({ scene: null, expected: {}, deltas: [arrive(GATE, 'Alaric walked over to the east gate')] })] });
+    const outcome = t.chat[t.u].extra.avereth.events.find((e) => e.t === 'outcome.recorded').d.outcome;
+    const held = outcome.conditionals.find((k) => k.kind === 'search');
+    assert.equal(held?.at, GATE);
+    assert.deepEqual(JSON.parse(JSON.stringify(held)), held, 'plain data');
+    const s = foldChat(t.chat).state;
+    assert.equal(s.scene.at, GATE);
+    assert.equal((s.searches || []).filter((x) => x.at === GATE).length, 1);
+});
+
+// ------------------------------------------------------------------------------------------------ A4 (GPT-OPT-03)
+test('A4: who joins him in this reply by an answer the party rules accept walks the road with him to a PULSE halt; a raw "accept" without his open offer brings no one along (GPT-OPT-03)', async () => {
+    const DOLE = 'npc.dole';
+    const PARTY = { object: null, qty: null, loot: null, goods: null, claim: null, due: null, priority: null, target: null, quest: null, combat: null, share: null, amount: null, money: null };
+    const offer = { t: 'party.agreement', d: { id: 'party.npc.dole.r286', who: DOLE, phase: 'open', terms: { quest: null, combat: true, text: 'split fifty-fifty and we can team up' }, proposer: 'pc', standard: true, source: { actor: 'pc', quote: 'split fifty-fifty and we can team up', turn: 18, at: HALL }, previous: 0 } };
+    const prose = '"Agreed, fifty-fifty," Dole said, and shook his hand. They left the hall together and took the west bank road. Half a mile on, two grey wolves came out of the ditch and blocked the road.';
+    const report = { scene: HALL, expected: { 1: { arrived: false } }, deltas: [
+        { seq: 1, type: 'party', act: 'accept', who: DOLE, ...PARTY, agreement: 'party.npc.dole.r286', quote: 'Agreed, fifty-fifty,', scene: HALL },
+        { seq: 2, type: 'creature.new', ref: 'the wolves', species: 'wolf', anchor: 'wolf', desc: ['two grey wolves'], count: 2, present: true, band: 'MEDIUM', life_stage: 'adult', population: 'independent', threat: true, evidence: 'two grey wolves came out of the ditch', scene: null }] };
+    const play = async (chat) => {
+        const force = content.rules.pulse.force;
+        content.rules.pulse.force = { open: true, kind: 'danger' };
+        try { return await turn(chat, '*i set off down the west bank road to the tannery run*', prose, [{ seq: 1, type: 'go', to: 'realm.duskreach.tannery_run_west_bank_of_ashbridge', quote: 'i set off down the west bank road to the tannery run' }], report); }
+        finally { content.rules.pulse.force = force; }
+    };
+    const base = U22.slice(0, 19);
+    assert.ok(foldChat(base).state.scene.present.includes(DOLE), 'Dole is with him at the start');
+    const agreed = await play(withEvents(base, offer));
+    assert.equal(outcomeOf(agreed.t).auth.pulse?.halt, true, 'the road halts');
+    assert.notEqual(agreed.o.state.scene.at, HALL);
+    assert.equal(agreed.o.state.party?.members?.[DOLE]?.mode, 'follow');
+    assert.ok(agreed.o.state.scene.present.includes(DOLE), 'Dole walked with him to the halt');
+    const raw = await play(base);
+    assert.notEqual(raw.o.state.scene.at, HALL);
+    assert.ok(!raw.o.state.party?.members?.[DOLE], 'no agreement booked');
+    assert.ok(!raw.o.state.scene.present.includes(DOLE), 'a raw accept takes no one along');
+});
+const outcomeOf = (t) => t.chat[t.u].extra.avereth.events.find((e) => e.t === 'outcome.recorded').d.outcome;

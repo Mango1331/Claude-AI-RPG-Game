@@ -4,7 +4,7 @@ import { following, partyDecision, bindPartyEquipment } from '../party.js';
 import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
 import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, namedLevel, goesFrom, otherEnd, isRoom } from './dungeon.js';
-import { placeParent, placeIdentity, placeKey, samePlace } from './place_refs.js';
+import { placeParent, placeIdentity, placeKey, samePlace, localKind } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
 import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, reportPlaces, gateAlias, approachOf, storedAuth, localEnd, localStepFor, settlementArea, marksOf, boundMark, scopeOf, inScope, placeSide, stepCondition, approachEnd, atApproachEnd } from './movement.js';
 import { reportedContinuation } from './travel_continuation.js';
@@ -226,7 +226,7 @@ export function roleReading(text) {
 /** Resolve a place ref; {new: {name, kind, parent}} creates it (the same name under the same parent is the same place). */
 function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } = {}) {
     if (typeof ref === 'string') return s.places[ref] ? { id: ref } : { error: `unknown place ${ref}` };
-    const n = ref?.new;
+    let n = ref?.new;
     if (!n || typeof n !== 'object' || !n.name) return { error: 'a place needs an id or {new: {name, kind, parent}}' };
     if (depth > 1) return { error: 'at most one level of new parents' };
     const town = typeof n.parent === 'string' ? settlementOf(s, n.parent) : settlementOf(s, s.scene.at);
@@ -242,6 +242,9 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } =
         if (known.ambiguous) return { error: `more than one known place "${String(n.name).slice(0, 60)}": ${known.ambiguous.join(', ')}; name it by its id` };
     }
     let pid = parent.id;
+    // .286 (OPT G1, place_refs.js localKind): open country hung in a place of a settlement is an open site there
+    const kind0 = localKind(s, n.kind, pid, c);
+    if (kind0 !== n.kind) n = { ...n, kind: kind0 };
     // a kind that cannot lie in its parent climbs to the first ancestor where it can (a hamlet named inside a site of
     // the town lies in the realm or region, not in the site). Prototype C (4.3.0-c.6): the wild has insides too, a den,
     // a cave, a chamber (live 04.10.2026 16:35: "Boar den chamber" refused in the Root-Hollow)
@@ -404,11 +407,23 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     let step = { kind: 'engine' };
     // a gate the current delta passed (src/v4/ownership.js): only then may it reach the engine-owned kind behind it
     const grant = (gate) => step.granted?.add(gate);
+    // .286 (GPT-OPT-05, C2-s286 T132: "leave wrote memory"): the engine's perception – who sees him first, its knowledge and the
+    // meeting memory (engine.js perceiveAll) – is the engine's own bookkeeping, never a write of the delta at whose step it runs
+    const perceive = () => { const was = step; step = { kind: 'engine' }; try { perceiveAll(s, emit, seeing()); } finally { step = was; } };
     const settledAt = []; // .282 K3: the contracts settled on arriving at a hall in this reply (their report, below)
     // .282 K4: who goes and who comes in this reply as a whole (the plan's hearing reads them, not the delta order)
     const leavesInReply = new Set((answer?.deltas || []).filter((x) => x?.type === 'leave' && typeof x.who === 'string').map((x) => x.who));
     const entersInReply = new Set((answer?.deltas || []).filter((x) => (x?.type === 'enter' || (x?.type === 'person.new' && x.present === true)) && typeof (x.who || x.ref) === 'string').map((x) => x.who || x.ref));
     const companyAt = new Map(); // .282 K3: who went with him at each move of this reply (emit below, latch)
+    const metAtArrival = new Set(); // .286 (OPT A3): who the report has "with" him at the place the world keeps them (companions)
+    // .286 (OPT A1, narrow): someone booked at this place or at a place above or within it (never a whole settlement, region or
+    // realm above it: the town is no meeting point) may be met here again
+    const nearHere = (at) => {
+        const here = s.scene.at;
+        if (!at || !s.places[at]) return false;
+        if (at === here) return true;
+        return !['settlement', 'realm', 'region'].includes(s.places[at].kind) && (lineage(s, here).includes(at) || lineage(s, at).includes(here));
+    };
     let companyMove = null;
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
@@ -1428,7 +1443,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const at = viaStop(arrivalPlace(reportedTarget(s, auth, expected, e.at, k, sceneOf()) || e.at || go?.to || null));
         if (!at.error && at.id !== s.scene.at && !wayRefused(at.id, { seq: Number(k), type: 'expected' })) {
             const party = companions(e.with, { seq: Number(k), type: 'expected' });
-            perceiveAll(s, emit, seeing());
+            perceive();
             arriveThrough(at.id, party);
             travel.push({ seq: 0, ok: true });
         }
@@ -1469,7 +1484,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const said = expected[String(destination.seq)]?.with;
             const party = [...new Set([...(destination.with || []), ...(Array.isArray(said) ? said.map(idOf) : [])])]
                 .filter((id) => id && id !== 'pc' && s.scene.present.includes(id) && s.entities[id]?.status !== 'dead');
-            perceiveAll(s, emit, seeing());
+            perceive();
             bookArrival(via, party);
             transit = via;
             if (far) emit({ t: 'scene.moved', d: { place: `On the way to ${destination.journey || destination.name || destination.newName || 'the destination'}` } });
@@ -1579,8 +1594,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (kind === 'stop' && haltIndex === null) haltIndex = events.length; // .281 D1a: nothing latches at or after the halt
         const previousStep = step;
         step = { kind: 'engine' };
-        const party = companions(leg.with, { seq: leg.seq, type: 'expected' }, [leg.go]);
-        perceiveAll(s, emit, seeing());
+        // .286 (OPT A4; C2-s285b T147: Doret and Frike, who joined him on the way, gone at the road's halt): who joins or follows
+        // him in this reply walks the road with him to the halt, as the leg's own "with" does – only one the engine's own party
+        // rules take: already following him by this reply's booked decision, or whose party decision of this reply they accept
+        // (partyDecision on a copy: the quoted, addressed answer to his open offer); with him at the start, not waiting or gone.
+        // A raw report is no consent (GPT-OPT-03)
+        const joiners = (answer?.deltas || []).filter((x) => x?.type === 'party' && ['accept', 'follow'].includes(x.act) && typeof x.who === 'string')
+            .filter((x) => { const id = idOf(x.who); return id && !leg.with.includes(id) && s.entities[id]?.kind === 'npc' && state.scene.present.includes(id) && s.scene.present.includes(id)
+                && statusOf(s, id) !== 'dead' && cPath && rulesetOf(s) >= 2
+                && (following(s).some((m) => m.who === id) || (!s.party?.members?.[id] && !!partyDecision(clone(s), content, { ...x, who: id }, prose, id, () => {}, contractReady)?.done)); })
+            .map((x) => idOf(x.who));
+        const party = companions([...leg.with, ...new Set(joiners)], { seq: leg.seq, type: 'expected' }, [leg.go]);
+        perceive();
         const at = stopPlaceFor(ref);
         bookArrival(at, party, true, leg.go);
         transit = at;
@@ -2137,10 +2162,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     for (const w of told) if (!party.includes(w) && !droppedWith.includes(w)) droppedWith.push(w);
                     for (const k of arrivalAmbiguous) ambiguousWays.add(k);
                     ambiguousArrivals.push({ seq: d.seq ?? 0, ways: arrivalAmbiguous.map(Number) });
-                } else party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go && !localStep ? [leg.go] : []);
-                perceiveAll(s, emit, seeing());
+                } else party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go && !localStep ? [leg.go] : [], at.id);
+                perceive();
                 localRoute = localOwner;
                 arriveThrough(at.id, party, !forcedHere);
+                // .286 (OPT A3): who was already at this place comes into the scene with his arrival, as the recorded state allows
+                // (only where he actually is now: an arrival cut short of their place leaves them there, the claim refused as before)
+                for (const id of [...metAtArrival]) {
+                    metAtArrival.delete(id);
+                    if (s.scene.present.includes(id)) continue;
+                    if (s.entities[id]?.at === s.scene.at) admitPresence(id, d);
+                    else reject(d, 'world_rule', `arrive.with: ${id} was not with Alaric`);
+                }
                 if (!forcedHere && !localStep) toldAt = s.scene.at;
                 localRoute = null;
                 if (localOwner) localBooked = s.scene.at;
@@ -2179,7 +2212,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         const go = (auth.gos || []).find((g) => String(g.seq) === String(k));
                         const next = viaStop(arrivalPlace(reportedTarget(s, auth, expected, expected[k].at, k, sceneOf()) || expected[k].at || go?.to || null));
                         if (next.error || next.id === s.scene.at || wayRefused(next.id, { seq: k, type: 'expected' })) break;
-                        perceiveAll(s, emit, seeing());
+                        perceive();
                         arriveThrough(next.id, party);
                     }
                 }
@@ -2241,6 +2274,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         if (d.present !== false && !s.scene.present.includes(known.id)) {
                             if (known.at === s.scene.at && statusOf(s, known.id) !== 'dead')
                                 v3({ enter: [known.id] }, d);
+                            // .286 (OPT A1, narrow; CM-s285 T103/T104: the barmaid of the inn reported as new in its tap room): a known
+                            // person the reply shows here again, reported with their known id or name, has come back – their return,
+                            // never a second person, the recorded state still deciding whether they may be here (admitPresence: the
+                            // dead, one waiting elsewhere in his party, one bound to a fight elsewhere); nothing of the report's
+                            // description is taken over. Only where the world keeps them: booked at this place or a place above or
+                            // within it. Elsewhere the refusal stays: a reported "return" from another place of the town or farther is
+                            // the reintroduction the product refuses (ENT-323, protect107, Run 13/14, npc209); their typed return is enter
+                            else if (statusOf(s, known.id) !== 'dead' && nearHere(known.at)) admitPresence(known.id, d);
                             else refusePerson('npc_continuity', `${known.id} is a known absent person, not a new introduction`, [known.id]);
                         }
                         break;
@@ -2372,7 +2413,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             }
             case 'leave': {
                 const who = mapRef(d.who);
-                perceiveAll(s, emit, seeing());
+                perceive();
                 v3({ leave: [who] }, d);
                 // who walks off is not waiting at this place when Alaric comes back
                 if (s.entities[who]?.at && !s.scene.present.includes(who)) emit({ t: 'entity.updated', d: { id: who, set: { at: null } } });
@@ -3034,7 +3075,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const at = viaStop(arrivalPlace(reportedTarget(s, auth, expected, e.at, k, sceneOf()) || e.at || go?.to || null));
             if (!at.error && at.id !== s.scene.at && !wayRefused(at.id, { seq: Number(k), type: 'expected' })) {
                 const party = companions(e.with, { seq: Number(k), type: 'expected' });
-                perceiveAll(s, emit, seeing());
+                perceive();
                 arriveThrough(at.id, party);
             }
         }
@@ -3294,7 +3335,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!r.ok) system.push(`TURN-IN REFUSED — ${q?.title || k.quest}: ${r.reason}`);
     }
     // a trap of a place he did not get into does not spring (no expiry of his GO for it: the GO stands as it went)
-    for (const c of conditionals.filter((x) => !x.done && x.kind !== 'spring')) emit({ t: 'cmd.expired', d: { seq: c.seq, reason: 'the condition did not happen in this reply' } });
+    for (const c of conditionals.filter((x) => !x.done && x.kind !== 'spring')) {
+        emit({ t: 'cmd.expired', d: { seq: c.seq, reason: 'the condition did not happen in this reply' } });
+        // .286 (OPT D2): the search of a place he did not get to did not happen – the next reply hears it
+        if (c.kind === 'search' && s.places[c.at]) {
+            const fix = `Alaric did not get to ${placeName(s, c.at)} in the last reply: his search there did not happen and found nothing.`;
+            if (!corrections.includes(fix)) corrections.push(fix);
+        }
+    }
 
     // NPC E2-A: a met of a GO step that brought him nowhere enters no one; the desk steps' actual handlers
     step = { kind: 'expected' };
@@ -3374,7 +3422,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     else if (stealthGos.some(g => g.manner?.scope === 'destination')) {
         system.push(`DESTINATION STEALTH NOT RESOLVED — current location: ${placeName(s, s.scene.at)}. The voluntary target arrival was not confirmed; no destination Detection result or future stealth permission was granted.`);
     }
-    perceiveAll(s, emit, seeing());
+    // .286 (GPT-OPT-05, C2-s286 T132): what follows is the engine's own turn end (perception, his introduction, the episode
+    // memory of the reply), never a write of the reply's last delta (a leave does not write memory: Decision Ownership)
+    step = { kind: 'engine' };
+    perceive();
     selfIntro(s, emit, content.start.pc.full_name);
     const ep = episode(s, msg);
     if (ep) emit({ t: 'memory.recorded', d: { memory: ep } });
@@ -3824,7 +3875,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
 
     /** The people an arrival brings along (arrive.with, an expected go's with): known, alive, here before the move. */
-    function companions(list, d, gos = auth.gos || []) {
+    function companions(list, d, gos = auth.gos || [], dest = null) {
         // Patch 5: the charge of a quest journey he travels on (the GO's with, along: the journey is under way) arrives
         // with him unless the story parted them; a GO that only might start it (still in town) takes no one along
         // .281 (GPT-280-01): at a point on the way of the leg, only the leg's own step (gos: [leg.go]) takes its charge along
@@ -3834,6 +3885,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const id = idOf(ref);
             const e = id && id !== 'pc' ? s.entities[id] : null;
             if (!e || !['npc', 'creature'].includes(e.kind) || e.status === 'dead') { reject(d, 'world_rule', `arrive.with: unknown person ${String(ref).slice(0, 40)}`); continue; }
+            // .286 (OPT A3; Berrin the cooper, the Thornden scribe, the hostess, the Guild clerk): someone the report has "with" him
+            // at the place the world keeps them (their recorded place is this destination) did not travel with him – they are
+            // there when he arrives (admitPresence after the arrival: the dead, one waiting elsewhere in his party, one bound
+            // to a fight elsewhere stay as they are)
+            if (!s.scene.present.includes(id) && dest && e.kind === 'npc' && e.at === dest) { metAtArrival.add(id); continue; }
             if (!s.scene.present.includes(id)) { reject(d, 'world_rule', `arrive.with: ${id} was not with Alaric`); continue; }
             if (['wait','left'].includes(s.party?.members?.[id]?.mode)) { reject(d,'party_wait','Not travelling with Alaric.'); continue; }
             if (!out.includes(id)) out.push(id);
@@ -4572,6 +4628,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             grant('conditional');
             applySpring(s, content, emit, k);
         }
+        // .286 (OPT D2, GPT-OPT-01): his search of the place his way went to, rolled with his message, is booked on his arrival
+        // there (at it or at a place within it): what it found, the way it opened, the contract's thing and its record; without
+        // such an arrival it expires below with nothing found or recorded where he never got
+        for (const k of conditionals.filter((x) => !x.done && x.kind === 'search' && lineage(s, id).includes(x.at))) {
+            k.done = true;
+            grant('conditional');
+            for (const e of k.events || []) emit(e);
+            emit({ t: 'cmd.completed', d: { seq: k.seq, ok: true, reason: null } });
+        }
         for (const dec of s.decisions.filter(x => explicitTravel && x.kind === 'purchase' && x.turn === s.turn && !x.at && x.destination?.name)) {
             if (normText(dec.destination.name) === normText(s.places[id]?.name || '')) emit({ t: 'decision.opened', d: { decision: { ...dec, at: id } } });
         }
@@ -4908,6 +4973,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             grant('player.give');
             transferCargo(s, content, emit, o, to, handOver.qty, handOver.seq);
             emit({ t: 'cmd.completed', d: { seq: handOver.seq, ok: true, reason: null } });
+            return;
+        }
+        // .286 (GPT-OPT-05; C2-s285b T60/T85: the rope he had just taken, reported as {new: "coiled tarred rope"} moved to Maren):
+        // what he holds leaves his hands only by his own command (give, drop, sell, use) or a coercion – the firewall's rule
+        // (pc_inventory), here on the object the report's words resolve to, also where the report names it as new
+        if (o.holder?.entity === 'pc' && to.entity !== 'pc') {
+            reject(d, 'pc_inventory', 'what Alaric holds leaves him only through his own command (give, drop, sell, use) or a coercion');
+            const fix = 'What Alaric holds stays his unless he gives, drops, sells or uses it himself; nothing of his changed hands in the last reply.';
+            if (!corrections.includes(fix)) corrections.push(fix);
             return;
         }
         if (camp && to.entity === 'pc' && o.holder?.loc &&

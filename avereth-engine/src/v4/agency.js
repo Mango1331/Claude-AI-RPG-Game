@@ -115,7 +115,8 @@ const QUESTION_START = /^(?:(?:could|can|may|might|should|shall|would|will|do|do
 const WISH = /\b(?:(?:i'd|id|i would|we'd|we would) (?:really )?(?:like|love|want) to|(?:i|we) (?:really )?(?:want|wish|hope|wanna) to|i wish i could|if only i could|wanna|(?:please )?teach me|show me how)\s+(?:[a-z']+\s+){0,3}?(?:learn|learning|train|training|study|studying|practi[sc]e|practi[sc]ing|be taught|master|how|the|a|an|your|that|this)\b|\b(?:please )?teach me\b/;
 const LEARNING_KINDS = new Set(['train', 'study']);
 const NEGATOR = "(?:not|never|n't|won't|wont|don't|dont|didn't|didnt|cannot|can't|cant|no longer|refuse to|refuses to|decline to)";
-const FIRST_PERSON = new Set(['i', "i'm", 'im', "i'll", 'ill', "i've", 'ive', "i'd", 'we', "we're", "we'll"]);
+// .286 (OPT, C2-s286 T154: "Let's …" dropped as an NPC's deed): "let's" is his own first person too
+const FIRST_PERSON = new Set(['i', "i'm", 'im', "i'll", 'ill', "i've", 'ive', "i'd", 'we', "we're", "we'll", "let's"]);
 const SPEECH_VERB = /\b(?:says|said|asks|asked|replies|replied|shouts|calls|calls out|whispers|adds|mutters|offers|tells|answers|insists|demands|suggests|orders|snaps|grunts|yells|murmurs|explains|repeats|continues|warns|promises|sighs|laughs|growls|barks)\b/;
 const DETERMINERS = new Set(['the', 'a', 'an', 'his', 'her', 'their', 'that', 'this']);
 const PRONOUNS = new Set(['he', 'she', 'they']);
@@ -211,6 +212,24 @@ function overlap(a, b) {
 }
 
 const isQuestion = (s) => s.question || QUESTION_START.test(s.text);
+// .286 (OPT Q1; CM-s285 T98, T152): the question mark of a sentence belongs to its last clause. Where a clause break (";", ":",
+// a spaced dash) follows the quoted deed before the question, the question asks something beside the deed ("… back to town
+// tonight; shall I fetch you at dawn?", "I walk toward their fire, calling: have you seen Dunny?"); the deed stands unless its
+// own clause opens as a question or carries the question mark itself
+// (a deed whose own clause sets a condition – "if the rain stops I'll go …" – or weighs it – "I wonder whether I should …" – is
+// no deed now either way). Only for his ways (go): the natural cases were all ways; an acceptance, a payment or a handover
+// with a question beside it keeps the protection of the whole sentence (.185 T22)
+const CLAUSE_SEP = /;|:|\s-+\s|\s-+$/;
+const CONDITIONAL = /^(?:if|when|whenever|once|unless|in case|as soon as|should)\b/;
+const WEIGHING = /\b(?:whether|wonder(?:ing)?|might|maybe|perhaps|consider(?:ing)?|thinking about)\b/;
+function questionBeside(text, q) {
+    const at = q ? text.indexOf(q) : -1;
+    if (at < 0) return false;
+    const before = text.slice(0, at).split(CLAUSE_SEP).pop().trim();
+    const after = text.slice(at + q.length);
+    const own = `${before} ${q}`.trim();
+    return CLAUSE_SEP.test(after) && !QUESTION_START.test(own) && !CONDITIONAL.test(own) && !WEIGHING.test(own) && !/\?/.test(after.split(CLAUSE_SEP)[0]);
+}
 
 /** Heads of the labels and names of the people present ("Guild clerk" → clerk; "Reeve Aldous" → reeve, aldous). */
 // where a label's name part ends: "Steward of the Eelmongers' Walk", "woman with a bait barrel" (live 30.09.2026 14:56:
@@ -347,7 +366,7 @@ export function guardCommands(message, commands, context = {}, { language = true
         // imperative with a question mark is a request too ("Register me, please?")
         // … and so is asking the listener to do it for him ("Can you register me?", "could you sign me up for the dog?")
         const request = (p) => new RegExp(`^(?:(?:can|could|would|will) you (?:please )?)?(?:${lemmaRe(type) || '$^'})\\b.*(?:\\bme\\b|\\bplease\\b)`).test(p.text);
-        if (type !== 'buy' && parts.every((p) => isQuestion(p) && !request(p))) { drop(c, 'question', 'the evidence is a question'); continue; }
+        if (type !== 'buy' && parts.every((p) => isQuestion(p) && !request(p) && !(type === 'go' && questionBeside(p.text, evidence)))) { drop(c, 'question', 'the evidence is a question'); continue; }
         // "I walk back the way I came from" is a current GO; only drop an actual
         // retrospective travel claim, not a subordinate route description.
         if (type === 'go' && CAME_FROM.test(evidence) && !/\b(?:walk|walking|head|heading|go|going|travel|travelling|traveling|return|returning|leave|leaving|ride|riding|set off)\b/.test(evidence.replace(/\bcame (?:here |over |in |down |up )?from\b/g, ''))) {

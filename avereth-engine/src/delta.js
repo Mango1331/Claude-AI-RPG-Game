@@ -60,6 +60,10 @@ function balanced(s) {
         else if (ch === '{' || ch === '[') open.push(ch === '{' ? '}' : ']');
         else if (ch === '}' || ch === ']') {
             if (!open.length || (open.length === 1 && /^\s*,/.test(s.slice(i + 1)))) continue;
+            // .286 (OPT, live C2-s285 turn 48: "…\"evidence\": \"…\"}}]" – a surplus brace inside the deltas list ended the
+            // run as extractor_failed): a closer of the other kind than the innermost open bracket is a stray one, dropped; the
+            // repaired answer is parsed and validated as any other (parseExtraction)
+            if (open[open.length - 1] !== ch) continue;
             open.pop();
         }
         out += ch;

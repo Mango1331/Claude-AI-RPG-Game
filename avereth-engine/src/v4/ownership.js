@@ -230,7 +230,9 @@ export const DELTA_WRITES = {
     // hall, which take a listing off its board and show the board
     // Patch 2: and reaches a goal of his there (player.goal: the place his own goal leads to)
     // Patch 8: and counts a new part of a Living Dungeon toward its level (dungeons)
-    arrive: { writes: ['features', 'pc.location', 'scene', 'entities', 'places', 'quests', 'trade', 'knowledge', 'facts', 'memory', 'objects'], gates: { party:'conditional', 'pc.vitals': 'conditional', dungeons: 'dungeon.part', intents: 'player.goal', 'quest.status': 'conditional', 'pc.coin': 'conditional', 'pc.progress': 'conditional', 'pc.inventory': 'conditional', 'guild.standing': 'conditional', 'guild.board': 'conditional' } },
+    // .286 (OPT D2): and books the search of the place his way went to, held for his arrival there (its contract thing's binding:
+    // anchors, through the conditional gate)
+    arrive: { writes: ['features', 'pc.location', 'scene', 'entities', 'places', 'quests', 'trade', 'knowledge', 'facts', 'memory', 'objects'], gates: { party:'conditional', 'pc.vitals': 'conditional', dungeons: 'dungeon.part', intents: 'player.goal', 'quest.status': 'conditional', 'pc.coin': 'conditional', 'pc.progress': 'conditional', 'pc.inventory': 'conditional', 'guild.standing': 'conditional', 'guild.board': 'conditional', anchors: 'conditional' } },
     'person.new': { writes: ['entities', 'scene', 'facts', 'places', 'knowledge'], gates: { skills: 'npc.signature' } },
     'person.named': { writes: ['entities'] },
     // Patch 8: a creature of the encounter the engine placed ahead is that slot's individual (dungeons)

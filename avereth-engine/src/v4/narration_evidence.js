@@ -72,7 +72,7 @@ export function visualDetail(prose, descriptor) {
  * Is `quote` a literal clause of the reply's narration that states an actual event?
  * @returns {{ok: true} | {ok: false, why: string}}
  */
-export function narratedEvent(prose, quote, { minWords = 3 } = {}) {
+export function narratedEvent(prose, quote, { minWords = 3, unreal = true } = {}) {
     const q = tokens(quote).filter((t) => t !== ',');
     if (q.length < minWords) return { ok: false, why: 'no quoted clause of the reply' };
     if (!has(flat(prose), q.join(' '))) return { ok: false, why: 'its words are not in the reply' };
@@ -89,7 +89,9 @@ export function narratedEvent(prose, quote, { minWords = 3 } = {}) {
     const clause = [...lead.slice(lead.lastIndexOf(',') + 1), ...q].join(' ');
     const sentence = [...lead, ...q].join(' ');
     if (NEGATED.test(clause)) return { ok: false, why: 'the reply negates it' };
-    if (UNREAL.test(clause)) return { ok: false, why: 'it is planned, threatened or hypothetical, not happening' };
+    // continuity candidate W1 (world.js withinBuilding) reads a room's description without this check ("the loft was what
+    // she'd promised" describes where he is); every other caller keeps it
+    if (unreal && UNREAL.test(clause)) return { ok: false, why: 'it is planned, threatened or hypothetical, not happening' };
     if (RECALLED.test(sentence)) return { ok: false, why: 'it is remembered or imagined, not happening now' };
     if (HEARSAY.test(sentence)) return { ok: false, why: 'it is reported, not shown' };
     // the quote's own words, then the rest of its sentence (where the story tells what the event did)
@@ -186,15 +188,15 @@ export function narratedPresence(prose, quote, labels) {
  * is confirmed: a part that is missing, out of order or far apart rejects the whole standpoint.
  * @returns {{ok: boolean, parts?: string[], why?: string}}
  */
-export function narratedSummary(prose, quote) {
-    const whole = narratedEvent(prose, quote);
+export function narratedSummary(prose, quote, opts = {}) {
+    const whole = narratedEvent(prose, quote, opts);
     if (whole.ok) return { ok: true, parts: [String(quote)] };
     const parts = String(quote || '').split(/\s*(?:,\s*(?:and|then)\s+|;\s*|\.\s+)/i).map((x) => x.trim()).filter(Boolean);
     if (parts.length < 2) return whole;
     const sentences = narrationOnly(prose).split(/[.!?\u2026\n|]+/).map(tokens);
     let last = null;
     for (const part of parts) {
-        const ev = narratedEvent(prose, part);
+        const ev = narratedEvent(prose, part, opts);
         if (!ev.ok) return { ok: false, why: `part "${part.slice(0, 60)}": ${ev.why}` };
         const q = tokens(part).filter((t) => t !== ',');
         const k = sentences.findIndex((t, i) => (last == null || i >= last) && locate(t, q));

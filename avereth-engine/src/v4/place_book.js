@@ -87,6 +87,17 @@ export function dungeonByHeadWord(s, name, from) {
     return hits.length === 1 ? hits[0].id : hits.length > 1 ? { ambiguous: hits.map((p) => p.id) } : null;
 }
 const LOCATIVE = /^(?:behind|beside|by|near|at|on|in|off|past|beyond|under|below|above|over|along|across|outside|opposite|between|(?:north|south|east|west)(?:east|west)? of)\b/;
+// continuity candidate (experiment/abc2-reise, OPT; content/rules.json continuity, set by place_refs.js placeRules; off =
+// C-offen2). report_names (B2): the proper name a report of a known place leads with ("the Barrowmill, half a mile down
+// the channel towpath") names that place. head_name (B3): a new name that is a known place's full name and a locative
+// tail ("Miller's Reach up the road") is that place – its head, never its landmark ("the eel carts behind X" stays new);
+// a new settlement is looked for in the whole realm he is in (the known place may be filed under another town)
+export const PLACE_RULES = { report_names: false, head_name: false };
+const reportName = (where) => {
+    const seg = String(where || '').split(',')[0].trim().replace(/^the\s+/i, '');
+    const words = seg.split(/\s+/).filter(Boolean);
+    return words.length && words.length <= 4 && words.every((w) => /^[A-Z]/.test(w) || /^(?:of|the)$/.test(w)) ? label(seg) : null;
+};
 const GATE_WORDS = new Set(['mouth', 'entrance', 'gate', 'gates', 'door', 'doors', 'opening', 'cleft', 'portal']);
 
 /**
@@ -118,6 +129,16 @@ export function resolvePlaceRef(s, ref, { from = s.scene?.at, kind = null } = {}
     // catalog any more; named exactly, it is refused with that reason, never made a second place of that name
     const refuted = Object.keys(s.places).filter((id) => s.places[id].known === 'false' && inScope(s, id, from) && label(s.places[id].name) === q);
     if (refuted.length) return { invalid: `${s.places[refuted[0]].name}: the report of it proved false` };
+    if (PLACE_RULES.report_names) {
+        const named = pool.filter((id) => (s.places[id].reports || []).some((r) => reportName(r.where) === q));
+        if (named.length === 1) return { existing: named[0] };
+    }
+    if (PLACE_RULES.head_name) {
+        const realm = s.places[from]?.realm;
+        const wide = (n.kind || kind) === 'settlement' ? Object.keys(s.places).filter((id) => id !== from && s.places[id].kind !== 'realm' && s.places[id].realm === realm && knownPlace(s, id) && !isRoom(s, id)) : pool;
+        const heads = wide.filter((id) => { const k = label(s.places[id].name); return (significant(k).length >= 2 || k.length >= 8) && q.startsWith(`${k} `) && (LOCATIVE.test(q.slice(k.length + 1)) || /^(?:up|down)\b/.test(q.slice(k.length + 1))); });
+        if (heads.length === 1) return { existing: heads[0] };
+    }
     const gate = dungeonByHeadWord(s, n.name, from);
     if (typeof gate === 'string') return { existing: gate };
     if (gate?.ambiguous) return { ambiguous: gate.ambiguous };

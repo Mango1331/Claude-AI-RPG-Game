@@ -29,6 +29,7 @@ import { anchorsHere } from './anchors.js';
 import { dungeonOf, trueDungeonOf, roomKnown, exitsFrom, exitText, dungeonText, nearDungeons } from './dungeon.js';
 import { sectionExits } from './sections.js';
 import { marksOf } from './movement.js';
+import { placeRules } from './place_refs.js';
 import { catalogLines as livingLines, useJourneyCompanion } from './living.js';
 import { currentThreads } from '../threads.js';
 import { rulesetOf } from '../content.js';
@@ -122,7 +123,7 @@ const KIN = 9;
  * which group of the ranked tier the others are in. mentions (tiered only): the known places his message or the last
  * reply names, protected; perspective is the caller's (knownPlaceIds) and fits/unknown here, as for every other place.
  */
-function placeCandidates(state, extra = [], { hidden = false, mentions = null } = {}) {
+function placeCandidates(state, extra = [], { hidden = false, mentions = null, visited = false } = {}) {
     const at = state.scene.at;
     const ids = [];
     const tier = new Map(); // id → 'p' (protected) | group number of the ranked tier
@@ -166,6 +167,14 @@ function placeCandidates(state, extra = [], { hidden = false, mentions = null } 
     add(town && hallOfSettlement(state, town));
     // the places play created in this settlement (the reedbeds, the inn), newest first, a few
     if (town) Object.values(state.places).filter((p) => p.by === 'reply' && settlementOf(state, p.id) === town).slice(-6).reverse().forEach((p) => add(p.id, false, 1));
+    // continuity candidate B1 (catalog_visited): the places he has stood at in this settlement (or out in this realm), the
+    // latest visit first – a return to one of them keeps its id; the directory cap ranks them by their last visit
+    if (visited) {
+        const realm0 = realmOf(state, at);
+        const area = (id) => (town ? settlementOf(state, id) === town : !settlementOf(state, id) && realmOf(state, id) === realm0);
+        const seen = [...new Set([...(state.scene.history || [])].reverse())].filter((id) => state.places[id] && area(id));
+        seen.forEach((id) => add(id, false, 1));
+    }
     const realm = realmOf(state, at);
     const towns = realm ? Object.values(state.places).filter((p) => p.kind === 'settlement' && p.parent === realm).slice(0, 4) : [];
     towns.forEach((p) => add(p.id, false, 2));
@@ -440,6 +449,7 @@ export function journeyReady(state, { c = false } = {}) {
  *   (a go target of this turn, for the extractor); known: the contracts listed on a Guild board elsewhere (Prototype C)
  */
 export function buildCatalog(state, content, { extraPlaces = [], known = false, c = false, hiddenFeatures = false, caps = true, mentions = '', player = '', outcome = null } = {}) {
+    placeRules(content); // continuity candidate G1
     const at = state.scene.at;
     // .281 Etappe 9 Teil B (F5b; Fachplan F §3.3.5): the tiered directories of the semantic path (switch "Verzeichniskappen",
     // settings.catalogCaps, on unless false). mentions: his message and the last reply (the planner's) or the reply read
@@ -448,7 +458,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
     const tiered = !!c && caps !== false;
     const validPlaces = c ? knownPlaceIds(state) : null;
     const scan = tiered ? normText(mentions || '') : '';
-    const placeTiers = tiered ? placeCandidates(state, extraPlaces, { hidden: hiddenFeatures, mentions: namedPlaces(state, validPlaces, scan, at) }) : null;
+    const placeTiers = tiered ? placeCandidates(state, extraPlaces, { hidden: hiddenFeatures, mentions: namedPlaces(state, validPlaces, scan, at), visited: !!content?.rules?.continuity?.catalog_visited }) : null;
     const present = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && statusOf(state, id) !== 'dead')
         .map((id) => ({ id, handle: sceneHandle(state, content, id), label: personLabel(state, content, id) }));
     const activeRaw = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active' || q.status === 'offered'
@@ -664,5 +674,7 @@ export function guardContext(state, content, catalog = buildCatalog(state, conte
         member: !!membership(state),
         // Build .138: the payment guard reads the amount of each act (src/v4/agency.js)
         currency: content.rules?.currency || null,
+        // continuity candidate Q1 (agency.js questionBeside)
+        clauseQuestions: !!content.rules?.continuity?.clause_question,
     };
 }

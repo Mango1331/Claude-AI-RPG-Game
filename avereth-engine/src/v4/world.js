@@ -4,9 +4,9 @@ import { following, partyDecision, bindPartyEquipment } from '../party.js';
 import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
 import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, namedLevel, goesFrom, otherEnd, isRoom } from './dungeon.js';
-import { placeParent, placeIdentity, placeKey, samePlace } from './place_refs.js';
+import { placeParent, placeIdentity, placeKey, samePlace, placeRules, localKind } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, reportPlaces, gateAlias, approachOf, storedAuth, localEnd, localStepFor, settlementArea, marksOf, boundMark, scopeOf, inScope, placeSide, stepCondition, approachEnd, atApproachEnd, relatesTo, covers } from './movement.js';
+import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, reportPlaces, gateAlias, approachOf, storedAuth, localEnd, localStepFor, settlementArea, marksOf, boundMark, scopeOf, inScope, placeSide, stepCondition, approachEnd, atApproachEnd } from './movement.js';
 import { reportedContinuation } from './travel_continuation.js';
 import { placeTrade, businessOf, tradeOpenNow, workOf } from './settlement.js';
 import { sectionsOf, sectionId } from './sections.js';
@@ -226,7 +226,7 @@ export function roleReading(text) {
 /** Resolve a place ref; {new: {name, kind, parent}} creates it (the same name under the same parent is the same place). */
 function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } = {}) {
     if (typeof ref === 'string') return s.places[ref] ? { id: ref } : { error: `unknown place ${ref}` };
-    const n = ref?.new;
+    let n = ref?.new;
     if (!n || typeof n !== 'object' || !n.name) return { error: 'a place needs an id or {new: {name, kind, parent}}' };
     if (depth > 1) return { error: 'at most one level of new parents' };
     const town = typeof n.parent === 'string' ? settlementOf(s, n.parent) : settlementOf(s, s.scene.at);
@@ -242,6 +242,9 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } =
         if (known.ambiguous) return { error: `more than one known place "${String(n.name).slice(0, 60)}": ${known.ambiguous.join(', ')}; name it by its id` };
     }
     let pid = parent.id;
+    // continuity candidate G1 (place_refs.js localKind): open country hung in a settlement is an open site there
+    const kind0 = localKind(s, n.kind, pid, c);
+    if (kind0 !== n.kind) n = { ...n, kind: kind0 };
     // a kind that cannot lie in its parent climbs to the first ancestor where it can (a hamlet named inside a site of
     // the town lies in the realm or region, not in the site). Prototype C (4.3.0-c.6): the wild has insides too, a den,
     // a cave, a chamber (live 04.10.2026 16:35: "Boar den chamber" refused in the Root-Hollow)
@@ -361,12 +364,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // mechanical obstacles (wayRefused: barred thresholds, seals, gates; a closed business), Dungeon parts and gates, the PULSE
     // halt, combat, a step's own condition (after, guide: a deferred walk) and the firewall's no_go (no step of his own).
     const openMoves = content?.rules?.movement?.authority === 'open';
+    // continuity candidate (experiment/abc2-reise, OPT cycle 1; content/rules.json continuity, each switch off by default =
+    // C-offen2): people and places carried through moves as the story shows them
+    const cont = content?.rules?.continuity || {};
     const cOpen = [];
-    const openOverride = (d, no, to, mod = null) => {
-        cOpen.push({ seq: d?.seq ?? 0, to: typeof to === 'string' ? to : null, cls: no?.cls || null, why: String(no?.why || no || '').slice(0, 240), ...(mod ? { mod } : {}) });
-        if (mod !== 'refused') moves.c_open = (moves.c_open || 0) + 1;
-        if (mod && mod !== 'kept') moves[`c_mod_${mod}`] = (moves[`c_mod_${mod}`] || 0) + 1;
+    const openOverride = (d, no, to) => {
+        cOpen.push({ seq: d?.seq ?? 0, to: typeof to === 'string' ? to : null, cls: no?.cls || null, why: String(no?.why || no || '').slice(0, 240) });
+        moves.c_open = (moves.c_open || 0) + 1;
     };
+    placeRules(content); // continuity candidate G1
     answer = noRoleWords(reportPlaces(answer, state, invalid, content, moves));
     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
     const contractNotes = [];
@@ -391,6 +397,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const leavesInReply = new Set((answer?.deltas || []).filter((x) => x?.type === 'leave' && typeof x.who === 'string').map((x) => x.who));
     const entersInReply = new Set((answer?.deltas || []).filter((x) => (x?.type === 'enter' || (x?.type === 'person.new' && x.present === true)) && typeof (x.who || x.ref) === 'string').map((x) => x.who || x.ref));
     const companyAt = new Map(); // .282 K3: who went with him at each move of this reply (emit below, latch)
+    const metAtArrival = new Set(); // continuity candidate A3
+    // continuity candidate A1: someone booked at this place or at a place above or within it (never a whole settlement or
+    // realm above it: the town is no meeting point) may be met here now
+    const nearHere = (at) => {
+        const here = s.scene.at;
+        if (!at || !s.places[at]) return false;
+        if (at === here) return true;
+        const kindOk = !['settlement', 'realm', 'region'].includes(s.places[at].kind);
+        return kindOk && (lineage(s, here).includes(at) || lineage(s, at).includes(here));
+    };
     let companyMove = null;
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
@@ -495,58 +511,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const sceneOf = d => cPath && rulesetOf(s) >= 2
         ? (d?.type === 'person.new' ? d.at : null) ?? d?.scene ?? (!explicitTravel || d?.seq >= finalArrival ? globalScene : null) : null;
     const tag = msg !== null && msg !== undefined ? msg : s.turn;
-    // A/B/C deepened comparison, variant C-modified (content/rules.json movement.identity "checked" beside authority "open"): where
-    // the open authority books an arrival the .285 end checks refuse, the place must be the one the report evidences. A place's
-    // own words are those of its record (its name, the name it is known by, where it was told to be) without the names of the
-    // places it lies in ("Alderwatch" in "Alderwatch smithy" tells no smithy from the square). No word list, no model call:
-    // R1 a known place the report gives by its id stands only with evidence that speaks of it (relatesTo, its own words that no
-    //    other known place of its area has in its name, a place named after it aside; or its whole own name); else
-    //    the one known place of the area whose own name the evidence names in full (covers) is where he is; else the .285
-    //    refusal stands (a stone on a plinth is not the inn of that name);
-    // R2 a new place whose own name and a known place's of the same area lie one within the other, where his step names that
-    //    known place (its target, or his words name the shorter of the two names in full), is that known place: a revisit keeps
-    //    its id, no second one.
-    const checkedIds = content?.rules?.movement?.authority === 'open' && content?.rules?.movement?.identity === 'checked';
-    const stem = (w) => w.replace(/'s$/, '').replace(/s$/, '');
-    const placeOwnText = (text, id) => {
-        const drop = new Set(normText(lineage(s, id).slice(1).map((x) => s.places[x]?.name || '').join(' ')).split(/[^a-z0-9']+/).filter(Boolean).map(stem));
-        return normText(String(text || '')).split(/[^a-z0-9']+/).filter((w) => w && !drop.has(stem(w))).join(' ');
-    };
-    const placeOwnName = (id) => placeOwnText(s.places[id]?.name, id);
-    const placeOwnRecord = (id) => { const p = s.places[id]; return p ? placeOwnText([p.name, p.known_name, ...(Array.isArray(p.reports) ? p.reports.map((r) => r?.where) : [])].filter(Boolean).join(' . '), id) : ''; };
-    const areaKey = (id) => (s.places[id] ? settlementOf(s, id) || `realm:${realmOf(s, id)}` : null);
-    // the known places (before this reply) of the areas given, no realm, region, settlement or Dungeon part
-    const knownIn = (areas, but) => Object.keys(state.places || {}).filter((k) => k !== but && s.places[k] && areas.has(areaKey(k))
-        && !['realm', 'region', 'settlement'].includes(s.places[k].kind) && !dungeonOf(s, k) && !trueDungeonOf(s, k));
-    const hasWords = (t) => !!t && relatesTo(t, t);
-    /** a known place's own words that no other known place of its area has in its own name ("shop" tells no shop apart) */
-    // a place named after this one ("the ring-stone above the drying green") is no rival for its words (review of the live
-    // runs, C2-s285b T127: the drying green had no word of its own left)
-    const placeMarks = (id) => {
-        const mine = placeOwnName(id);
-        const others = knownIn(new Set([areaKey(id)]), id).map(placeOwnName).filter((n) => !(hasWords(mine) && covers(mine, n))).join(' . ');
-        return placeOwnRecord(id).split(/\s+/).filter((t) => hasWords(t) && !relatesTo(t, others)).join(' ');
-    };
-    /** R1: the known place `id` with this arrival's evidence – {ok} it speaks of it; {to} the one place it names; {} neither */
-    const evidencedPlace = (d, id, near = []) => {
-        const ev = String(d?.evidence || '');
-        if (ev && (relatesTo(ev, placeMarks(id)) || (hasWords(placeOwnName(id)) && covers(placeOwnName(id), ev)))) return { ok: true };
-        const areas = new Set([id, s.scene.at, ...near].map(areaKey).filter(Boolean));
-        const named = ev ? knownIn(areas, id).filter((k) => hasWords(placeOwnName(k)) && covers(placeOwnName(k), ev)) : [];
-        return named.length === 1 ? { to: named[0] } : {};
-    };
-    /** R2: the known place a new place `id` of this reply is, by its own name and his steps' words or targets, or null */
-    const revisitOf = (id, steps) => {
-        const mine = placeOwnName(id);
-        if (!mine) return null;
-        const words = steps.flatMap((g) => [g?.focus, g?.name, g?.quote]).filter(Boolean).join(' . ');
-        const found = knownIn(new Set([areaKey(id)]), id).filter((k) => {
-            const theirs = placeOwnName(k);
-            const inner = !hasWords(theirs) || !hasWords(mine) ? null : covers(mine, theirs) ? mine : covers(theirs, mine) ? theirs : null;
-            return !!inner && (steps.some((g) => g?.to === k) || (!!words && covers(inner, placeOwnText(words, k))));
-        });
-        return found.length === 1 ? found[0] : null;
-    };
 
     // Preserve the historical Rule-1 first-contact exception; Rule 2 checks every reached Dungeon.
     const livingBefore = new Set(Object.keys(s.dungeons || {}));
@@ -575,7 +539,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!ev.ok) unprovenForced.set(d, ev.why);
     }
     const continuation = explicitTravel ? reportedContinuation(s, content, answer, prose) : null;
-    const fw = firewall(answer.deltas, { ...firewallContext(s, content, chronicle, excludedFoes), unprovenForced, continuation:continuation?.delta });
+    // continuity candidate W1 (content/rules.json continuity.within_building): a step the reply narrates (its arrival's
+    // evidence is a narrated clause) from where he stands into another room of the same building, or back out into the
+    // building's own floor, is part of the scene he is in, as a standpoint is: no go of his own is needed for it. Never out
+    // of the building, into a Dungeon, in a fight or by a forced move
+    const withinBuilding = new Set();
+    if (cont.within_building && cPath && rulesetOf(s) >= 2 && !s.encounter) {
+        const home = complexOf(s, s.scene.at);
+        if (home && !dungeonOf(s, s.scene.at)) for (const d of Array.isArray(answer.deltas) ? answer.deltas : []) {
+            if (d?.type !== 'arrive' || String(d.forced_by || '').trim() || typeof d.evidence !== 'string' || !narratedSummary(prose, d.evidence, { unreal: false }).ok) continue;
+            const ref = d.at;
+            const parent = ref?.new ? (ref.new.parent == null || ref.new.parent === 'here' ? s.scene.at : typeof ref.new.parent === 'string' && s.places[ref.new.parent] ? ref.new.parent : null) : null;
+            const inside = ref?.new ? ref.new.kind === 'interior' && !!parent && complexOf(s, parent) === home && !dungeonOf(s, parent)
+                : typeof ref === 'string' && ref !== s.scene.at && !!s.places[ref] && complexOf(s, ref) === home && !dungeonOf(s, ref);
+            if (inside) withinBuilding.add(d);
+        }
+    }
+    const within = (d) => withinBuilding.has(d);
+    const fw = firewall(answer.deltas, { ...firewallContext(s, content, chronicle, excludedFoes), unprovenForced, continuation:continuation?.delta, within });
     const privateMode = cPath && rulesetOf(s) >= 2 && privateQuestsOf(s);
     const acceptanceOnly = privateMode && outcome.resolutions?.length > 0 && outcome.resolutions.every(r => r.type === 'quest.accept');
     const inventedWorkTime = acceptanceOnly && fw.accept.some(d => d.type === 'quest.close' && d.status === 'completed'
@@ -1613,7 +1594,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (kind === 'stop' && haltIndex === null) haltIndex = events.length; // .281 D1a: nothing latches at or after the halt
         const previousStep = step;
         step = { kind: 'engine' };
-        const party = companions(leg.with, { seq: leg.seq, type: 'expected' }, [leg.go]);
+        // continuity candidate A4 (continuity.halt_party): who joins or follows him in this reply (party accept/follow of
+        // someone with him at the start) walks the road with him to the halt, as the leg's own "with" does
+        const joiners = cont.halt_party ? (answer?.deltas || []).filter((x) => x?.type === 'party' && ['accept', 'follow'].includes(x.act) && typeof x.who === 'string')
+            .map((x) => idOf(x.who)).filter((id) => id && s.entities[id]?.kind === 'npc' && s.scene.present.includes(id) && statusOf(s, id) !== 'dead' && !['wait', 'left'].includes(s.party?.members?.[id]?.mode)) : [];
+        const party = companions([...leg.with, ...joiners.filter((id) => !leg.with.includes(id))], { seq: leg.seq, type: 'expected' }, [leg.go]);
         perceiveAll(s, emit, seeing());
         const at = stopPlaceFor(ref);
         bookArrival(at, party, true, leg.go);
@@ -1722,7 +1707,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         step = { kind: 'delta', type: d.type, seq: d.seq ?? 0, granted: new Set() };
         // Authority is checked again at the actual story step: earlier deltas may have changed its context.
-        const stepFw = firewall([d], { ...firewallContext(s, content, chronicle, excludedFoes), unprovenForced, continuation: s.scene.at === startAt ? continuation?.delta : null });
+        const stepFw = firewall([d], { ...firewallContext(s, content, chronicle, excludedFoes), unprovenForced, continuation: s.scene.at === startAt ? continuation?.delta : null, within });
         if (!stepFw.accept.length) {
             for (const x of stepFw.reject) { reject(x.delta, x.rule, x.why); refusedArrival(x.delta); if (x.delta?.type === 'creature.new') blockCreature(x.delta); }
             for (const x of stepFw.corrections.map((c) => (c === STAY && ownWay ? stayFix(null) : c))) if (!corrections.includes(x)) corrections.push(x);
@@ -1911,27 +1896,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const part = gate ? {id:gate} : explicitTravel ? sectionArrival(ref) : null;
                 if (part?.refuse) { reject(d, 'passage', part.refuse); const fix = `Alaric is still in ${placeName(s, s.scene.at)}: ${part.refuse}.`; if (!corrections.includes(fix)) corrections.push(fix); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
                 let at = part?.id ? { id: part.id } : viaStop(arrivalPlace(ref));
-                // C-modified (R1/R2 above): where the open authority would book this arrival against the .285 end checks, the place it
-                // books – {at}: this one, the known place the evidence names (rebound), the known place a new one is (revisit) – or
-                // null: the .285 refusal stands. A place the report names (not by an id) is the place book's own identity (kept)
-                const checkedEnd = (steps) => {
-                    if (!checkedIds || !at?.id) return { at };
-                    if (events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id)) {
-                        const known = revisitOf(at.id, steps);
-                        if (!known) return { at, mod: 'kept' };
-                        unmake();
-                        return { at: { id: known }, mod: 'revisit' };
-                    }
-                    if (typeof ref !== 'string' || ref === 'here') return { at, mod: 'kept' };
-                    // v3 (after the live runs): R1 asks evidence only of a place he has never stood at (known by report alone,
-                    // unknown or proved false); a place he has been at is a revisit by its id (Butchers' yard, the grain-yard, the
-                    // drying green in the long runs; the Milestone inn of the pilot was known by report alone)
-                    if (!['reported', 'unknown', 'false'].includes(s.places[at.id]?.known)) return { at, mod: 'kept' };
-                    const r = evidencedPlace(d, at.id, steps.map((g) => g?.to).filter((x) => typeof x === 'string'));
-                    if (r.ok) return { at, mod: 'kept' };
-                    if (r.to) return { at: { id: r.to }, mod: 'rebound' };
-                    return null;
-                };
                 // I3 diagnosis (moves.gate_alias, E4a: "bound without its id"): the gate reached by the report's own way back out
                 // (gateAlias) or by other words than its id and its own name (an entrance's or the gate's name of the content)
                 if (explicitTravel && (gate || (!part && at.id && typeof ref !== 'string' && trueDungeonOf(s, at.id) === at.id
@@ -1966,16 +1930,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         || ((!chosenTarget || continuation.choice.lodging || continuation.choice.within) && !nearby) || restricted(s.scene.at) || restricted(at.id) || !realmOf(s, s.scene.at)
                         || realmOf(s, s.scene.at) !== realmOf(s, at.id) || ['realm','region','settlement'].includes(s.places[at.id]?.kind)
                         || (settlementOf(s, at.id) && settlementOf(s, at.id) !== settlementOf(s, s.scene.at))) {
-                        const end = openMoves ? checkedEnd([]) : null;
-                        if (end) { at = end.at; openOverride(d, { why: 'this route requires a travel action', cls: 'frame' }, at.id, end.mod); }
-                        else { if (openMoves) openOverride(d, { why: 'this route requires a travel action', cls: 'frame' }, at.id, 'refused'); unmake(); reject(d, 'passage', 'this route requires a travel action'); refusedArrival(d); break; }
+                        if (openMoves) openOverride(d, { why: 'this route requires a travel action', cls: 'frame' }, at.id);
+                        else { unmake(); reject(d, 'passage', 'this route requires a travel action'); refusedArrival(d); break; }
                     }
                 }
                 if (camp?.approach && !ownLocal && auth.gos?.length === 1 && at.id !== camp.origin &&
                     (s.places[at.id]?.parent !== camp.origin || normText(s.places[at.id]?.name) !== normText(camp.name))) {
-                    const end = openMoves ? checkedEnd([]) : null;
-                    if (end) { at = end.at; openOverride(d, { why: 'this camp approach reaches only the nearby site he inspected', cls: 'camp' }, at.id, end.mod); }
-                    else { if (openMoves) openOverride(d, { why: 'this camp approach reaches only the nearby site he inspected', cls: 'camp' }, at.id, 'refused'); unmake(); reject(d, 'passage', 'this camp approach reaches only the nearby site he inspected'); refusedArrival(d); break; }
+                    if (openMoves) openOverride(d, { why: 'this camp approach reaches only the nearby site he inspected', cls: 'camp' }, at.id);
+                    else { unmake(); reject(d, 'passage', 'this camp approach reaches only the nearby site he inspected'); refusedArrival(d); break; }
                 }
                 if (at.id === s.scene.at && !(explicitTravel && s.places[at.id]?.kind === 'realm' && auth.gos?.length)) {
                     const k = goStepAt(at.id);
@@ -2020,7 +1982,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     // §3.4 (E3, review round 2): the report says this place realizes his step's own open anchor – its place, also where
                     // an earlier report made it and left it bound to nothing (bound once: a place bound to something is not rebound)
                     const marked = reaching && !!localStep.mark && d.realizes === localStep.mark;
-                    let binding = fresh || parentFresh || (marked && !s.places[at.id]?.realizes) ? realizing(localStep, d.realizes, named) : null;
+                    const binding = fresh || parentFresh || (marked && !s.places[at.id]?.realizes) ? realizing(localStep, d.realizes, named) : null;
                     // §3.5/§3.6 (E2): the side of a site this arrival makes is the reply's open mark where it gives one (arrive.open),
                     // as on the trade walk; without it the kind and the settlement decide (placeSide)
                     const open = fresh && d.open === true && s.places[at.id]?.kind === 'site';
@@ -2036,19 +1998,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                                     // §4.6/6 (E3): a step the planner bound to a prerequisite or a guide arrives only with its evidence
                                     || condition(localStep, d);
                     // variant C: the end of his own step is where the report puts him (a closed business and the condition stay)
-                    // C-modified: only at the place the report evidences (checkedEnd); another place than its own takes no anchor of the
-                    // step (binding) and keeps a closed business's bar; without one the .285 refusal stands
-                    const end = openMoves && no && !['condition', 'blocked'].includes(no.cls) ? checkedEnd([localStep]) : null;
-                    if (openMoves && no && !['condition', 'blocked'].includes(no.cls) && !end) openOverride(d, no, at.id, 'refused');
-                    if (end) {
-                        if (end.at.id !== at.id) {
-                            at = end.at;
-                            binding = null;
-                            const bar = localStep.search?.trades && placeSide(s, content, at.id) === 'inside' ? businessEnd(at.id, d, localStep.seq) : null;
-                            if (bar && endClass('passage', bar) === 'blocked') no = { why: bar, cls: 'blocked' };
-                        }
-                        if (no.cls !== 'blocked') { openOverride(d, no, at.id, end.mod); no = condition(localStep, d); }
-                    }
+                    if (openMoves && no && !['condition', 'blocked'].includes(no.cls)) { openOverride(d, no, at.id); no = condition(localStep, d); }
                     // §3.5/2 (V6): his approach went up to a place whose inside the reply took him into: where that place is the
                     // outside of the inside's threshold, exists already and his approach may end there, he is there
                     let door = no?.cls === 'limit' && narratedEvent(prose, d.evidence || '').ok
@@ -2119,18 +2069,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     }
                     // variant C: the end of his way is where the report puts him, except in a Dungeon (its parts, its gate) and where
                     // his way waits for its condition
-                    // C-modified: only at the place the report evidences (checkedEnd); another place than its own keeps a closed business's
-                    // bar and a Dungeon's gate; without one the .285 refusal stands
-                    const overridable = openMoves && no && !['condition', 'blocked'].includes(no.cls) && !dungeonOf(s, at.id) && !(no.gate && trueDungeonOf(s, no.gate) === no.gate);
-                    const end = overridable ? checkedEnd(steps.filter((g) => !arrivalWindow || arrivalWindow.has(String(g.seq)))) : null;
-                    if (overridable && !end) openOverride(d, no, at.id, 'refused');
-                    if (end && end.at.id !== at.id) {
-                        at = end.at;
-                        const again = allowedArrival(s, steps, at.id, { ...ends, fresh: false });
-                        if (again && (['condition', 'blocked'].includes(again.cls) || (again.gate && trueDungeonOf(s, again.gate) === again.gate))) no = again;
-                    }
-                    if (end && !['condition', 'blocked'].includes(no?.cls) && !(no?.gate && trueDungeonOf(s, no.gate) === no.gate)) {
-                        openOverride(d, no, at.id, end.mod);
+                    if (openMoves && no && !['condition', 'blocked'].includes(no.cls) && !dungeonOf(s, at.id) && !(no.gate && trueDungeonOf(s, no.gate) === no.gate)) {
+                        openOverride(d, no, at.id);
                         // the ways this arrival may belong to keep their condition: where every one of them waits for it unshown, he stays
                         const owners = steps.filter((g) => !arrivalWindow || arrivalWindow.has(String(g.seq)));
                         const unmet = forcedHere ? [] : owners.map((g) => condition(g, d));
@@ -2218,10 +2158,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     for (const w of told) if (!party.includes(w) && !droppedWith.includes(w)) droppedWith.push(w);
                     for (const k of arrivalAmbiguous) ambiguousWays.add(k);
                     ambiguousArrivals.push({ seq: d.seq ?? 0, ways: arrivalAmbiguous.map(Number) });
-                } else party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go && !localStep ? [leg.go] : []);
+                } else party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go && !localStep ? [leg.go] : [], at.id);
                 perceiveAll(s, emit, seeing());
                 localRoute = localOwner;
                 arriveThrough(at.id, party, !forcedHere);
+                // continuity candidate A3: who was already at this place comes into the scene with his arrival
+                for (const id of [...metAtArrival]) { metAtArrival.delete(id); if (!s.scene.present.includes(id) && statusOf(s, id) !== 'dead') enterKnown(id, d); }
                 if (!forcedHere && !localStep) toldAt = s.scene.at;
                 localRoute = null;
                 if (localOwner) localBooked = s.scene.at;
@@ -2322,6 +2264,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         if (d.present !== false && !s.scene.present.includes(known.id)) {
                             if (known.at === s.scene.at && statusOf(s, known.id) !== 'dead')
                                 v3({ enter: [known.id] }, d);
+                            // continuity candidate A1 (person_return): a known person the reply shows here again, reported with
+                            // their known id or name, has come back – their return (an enter), never a second person; the recorded
+                            // state still decides whether they may be here (admitPresence: the dead, one waiting elsewhere in his
+                            // party, one bound to a fight elsewhere). Nothing of the report's description is taken over.
+                            // Only where the world keeps them: booked at this place or a place above or within it (the inn's
+                            // barmaid while he is in its tap room). Whereabouts unknown, another place of the town or farther
+                            // keep the refusal: a reported "return" there is the reintroduction the product refuses (ENT-323,
+                            // protect107, Run 13/14, npc209: a departed or elsewhere person is not brought back by person.new;
+                            // their typed return is enter)
+                            else if (cont.person_return && statusOf(s, known.id) !== 'dead' && nearHere(known.at)) admitPresence(known.id, d);
                             else refusePerson('npc_continuity', `${known.id} is a known absent person, not a new introduction`, [known.id]);
                         }
                         break;
@@ -3905,7 +3857,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
 
     /** The people an arrival brings along (arrive.with, an expected go's with): known, alive, here before the move. */
-    function companions(list, d, gos = auth.gos || []) {
+    function companions(list, d, gos = auth.gos || [], dest = null) {
         // Patch 5: the charge of a quest journey he travels on (the GO's with, along: the journey is under way) arrives
         // with him unless the story parted them; a GO that only might start it (still in town) takes no one along
         // .281 (GPT-280-01): at a point on the way of the leg, only the leg's own step (gos: [leg.go]) takes its charge along
@@ -3915,6 +3867,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const id = idOf(ref);
             const e = id && id !== 'pc' ? s.entities[id] : null;
             if (!e || !['npc', 'creature'].includes(e.kind) || e.status === 'dead') { reject(d, 'world_rule', `arrive.with: unknown person ${String(ref).slice(0, 40)}`); continue; }
+            // continuity candidate A3 (met_at_arrival): someone the report has "with" him at a place where the world keeps them
+            // (their recorded place is that destination) did not travel with him – they are there when he arrives (entered then)
+            if (!s.scene.present.includes(id) && cont.met_at_arrival && dest && e.kind === 'npc' && e.at === dest) { metAtArrival.add(id); continue; }
             if (!s.scene.present.includes(id)) { reject(d, 'world_rule', `arrive.with: ${id} was not with Alaric`); continue; }
             if (['wait','left'].includes(s.party?.members?.[id]?.mode)) { reject(d,'party_wait','Not travelling with Alaric.'); continue; }
             if (!out.includes(id)) out.push(id);

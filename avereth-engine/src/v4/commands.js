@@ -2714,7 +2714,13 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // arrival, and on a real journey so does this one
         const outInto = (g) => !!g.to && g.to !== s.scene.at && g.to === settlementArea(s, content, s.scene.at);
         const tradeSearch = envx.c && c.type === 'activity' && c.kind === 'search' && shopSearch(content, `${c.what || ''} ${c.quote || ''}`);
-        const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0
+        // continuity candidate D1 (content/rules.json continuity.rest_in_town): a rest or sleep after his ways within the
+        // settlement he stands in (a room, an inn, a loft of the town) is booked now, as it is told – the time passes
+        // wherever the short way ends; on a journey out of the settlement it still waits for the arrival
+        const town = settlementOf(s, s.scene.at);
+        const restInTown = !!content.rules?.continuity?.rest_in_town && c.type === 'activity' && RESTING.has(c.kind) && !!town
+            && ctx.auth.gos.every((g) => !g.journey && !g.intent && !g.along && (g.to ? s.places[g.to] && settlementOf(s, g.to) === town : !!g.newName));
+        const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0 && !restInTown
             && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && ctx.auth.gos.every(outInto));
         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them

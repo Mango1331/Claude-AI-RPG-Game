@@ -796,8 +796,19 @@
   },
   "movement": {
     "src": "A/B/C comparison, variant C (branch experiment/285c-open-arrival): \"open\" books a reported arrival of his own movement step where the report puts him; the end checks are diagnosis only (world.js openMoves). Absent or \"strict\": the product rule (.285).",
-    "authority": "open",
-    "identity_src": "A / C-offen / C-modified comparison, variant C-modified (branch experiment/abc2-reise): \"checked\" with authority \"open\": where the open authority books an arrival the .285 end checks refuse, the place must be the one the report evidences (world.js checkedEnd R1/R2). Absent: C-offen.",
-    "identity": "checked"
+    "authority": "open"
+  },
+  "continuity": {
+    "src": "Continuity candidate (experiment/abc2-reise, OPT): people and places carried through moves as the story shows them. Each switch off = C-offen2 (caff68c4). person_return: a known absent person reported as new with their id, while booked at this place or a place above or within it, is their return (enter); elsewhere the refusal stays (ENT-323, protect107). met_at_arrival: someone reported with him whose recorded place is the destination is there when he arrives. catalog_visited: the places he has stood at in this settlement (or out in this realm) are offered to planner and extractor by their ids. clause_question: a question in a later clause of the sentence does not void the deed quoted before it. within_building (shipped off: player sovereignty, user12_travel): a narrated step into another room of the building he stands in needs no go. local_wild: open country the report hangs in a place of a settlement is an open site there, not wilderness climbed out to the realm. halt_party: who joins or follows him in the reply walks with him to a PULSE halt on the road. report_names: the proper name a report of a known place leads with names that place. head_name: a known place's full name with a locative tail is that place. rest_in_town: a rest or sleep after his ways within the settlement he stands in is booked as told, not held back until the arrival.",
+    "person_return": true,
+    "met_at_arrival": true,
+    "catalog_visited": true,
+    "clause_question": true,
+    "within_building": false,
+    "local_wild": true,
+    "halt_party": true,
+    "report_names": true,
+    "head_name": true,
+    "rest_in_town": true
   }
 }

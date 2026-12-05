@@ -519,3 +519,91 @@ Die roten Prüfungen von `caff68c4` selbst (49, unter anderem `continuity211_tra
 - `consolidate3.mjs` → `aggregate3.mjs`.
 
 **Abnahme:** `npm run test:release`, `npm run smoke:st:isolated` und `npm run smoke:st:isolated -- --mode travel271` im Checkout `337acff1`; Logs unter `auswertung/abnahme/`.
+
+---
+
+## 15. GPT-Gegenreview vom 05.12.2026 – Abschlussbewertung und Konsolidierung
+
+**Eigenständige Gegenprüfung; Claudes Bericht oben bleibt unverändert.** Geprüfte Referenzen: main `71fe8412`, Entwicklungsbranch `fcb0343e` (.285), C-offen2 `caff68c4`, K1 `53b5b8c5`, K2 `337acff1`. Quellen: vollständiger Abschlussbericht, Runarchiv, aggregierte Einzelauswertung, Abnahmeprotokolle, Gegenprobenwerkzeuge, K2-Diff und betroffene Produktmodule. Vergleich mit dem zuvor geprüften ABC2-Langlauf. Keine Produktänderung durch dieses Review.
+
+### 15.1 Ergebnis und Aussagekraft
+
+**Zustimmung zur Architekturentscheidung als Empfehlung, nicht zur pauschalen Übernahme von K2.** C-offen2 ist die bestbelegte Grundlage für natürliches Reisen. K2 enthält nützliche Einzelkorrekturen, zeigt aber keinen nachgewiesenen Vorteil als Gesamtpaket. Keine weitere große Architektur-Messreihe erforderlich; die drei Versuche umfassen zusammen über 2.100 natürliche Spielzüge einschließlich abgebrochener Läufe.
+
+| Abschlussvergleich | C-offen2 | K2 |
+|---|---:|---:|
+| Bewegungsversuche | 137 | 144 |
+| Konsistent (Klasse 1+2) | 125 / 137 (91,2 %) | 117 / 144 (81,3 %) |
+| Klasse 3 (erklärte Ablehnung) | 8 | 24 |
+| Stille Widersprüche insgesamt | 4 | 5 |
+| Zusatzzüge | 23 | 46 |
+| Verschiedene Probleme | 95 | 94 |
+| Reise/Ort/Person | 43 | 40 |
+| Schwere Probleme | 1 | 3 |
+| Dauer >10 Züge | 40 | 36 |
+
+Die Zahlen sind mit `auswertung/final/aggregate.json` abgeglichen. Kleine Präzisierungen: Dort stehen für C2-s290 146 Eingaben, davon 145 mit abgeschlossenem Zug (Harness-Abbruch); bei K2 zählen drei Klasse-4-Befunde aus verlangten Bewegungen und insgesamt fünf stille Widersprüche einschließlich unverlangter Bewegungen. Die konsistente Quote Klasse 1+2 darf nicht direkt mit der reinen Klasse-1-Quote des ABC2-Berichts verglichen werden.
+
+Die getrennte Problemliste verbessert die vorherige Doppelzählungsproblematik. Die Modellurteile bleiben keine lückenlose unabhängige Neuzählung. Der ausgewiesene Verbrauch 2,1784 USD liegt unter der genehmigten Grenze; ein Nachladen ist für die empfohlene Konsolidierung nicht erforderlich.
+
+Zwei frische Seeds je Variante, ein verkürzter Referenzlauf und nichtdeterministische Geschichten erlauben weder den Schluss, K2 verursache den schlechteren Spielfluss, noch den Ausschluss einer solchen Wirkung. Die 23 Unterschiede auf identischen Modellantworten sind nützliche gezielte Evidenz, aber kein Beweis für allgemeinen Schutzbesitzstand oder bessere Langzeitspielbarkeit. Die Replay-Signaturen prüfen ausgewählte Felder; die Planner-/Extractor-Gegenproben sind nicht kumulativ und erfassen nicht alle Folgewirkungen, z. B. Zeit, Inventar, Questanker, geänderte Modellantworten oder zusätzliche Katalogeinträge. B1 und D2 können indirekt andere Modellentscheidungen verursachen. Die Erklärung der Ablehnungsketten durch unveränderte Pfade ist plausibel, kein kausaler Ausschluss indirekter Effekte.
+
+### 15.2 Einzelentscheidungen – Empfehlung für die Konsolidierung
+
+| Baustein | GPT-Empfehlung |
+|---|---|
+| C-offen2 | Grundlage; gemeinsame Modellanweisungen und eigentliche offene Bewegungsautorität berücksichtigen. Keine Rückkehr zu A oder C-modified v1–v3. |
+| A3 met_at_arrival | Bevorzugt übernehmen, wenn Zielidentität und NPC-Schutz (insbesondere Party-/Kampfbindung) erhalten bleiben. |
+| G1 local_wild | Übernehmen: richtige lokale Geografie statt automatisches Hochstufen ins Reich; keine neuen falschen Eltern, Habitat-/Questbezug erhalten. |
+| B2 report_names, B3 head_name | Nutzen belegt; vor Übernahme gezielte Gegenproben zu falschen Verschmelzungen und unterschiedlichen Ortstypen, siehe OPT-04. |
+| Q1 clause_question | Übernehmen, sofern echte Fragen, Bedingungen, Negation und bloße Absichten weiterhin korrekt behandelt werden. |
+| A1 person_return (eng) | Bevorzugt enge Fassung; nicht breit öffnen. Code prüft Hierarchiebeziehung, nicht zwingend einen Gebäudekern: Grenzen der tatsächlichen Wirkung prüfen. |
+| A4 halt_party | Nutzen plausibel; erst nach OPT-03. |
+| D1 rest_in_town | Nutzerfreundliches Ziel beibehalten, vor Übernahme OPT-02 prüfen. |
+| D2 search_there | Nutzerfreundliches Ziel beibehalten, vor Übernahme OPT-01 prüfen. |
+| B1 catalog_visited | Zurückstellen, sofern kein eigenständiger Nutzen nachgewiesen; Verdrängung relevanter Katalogeinträge/Promptkosten berücksichtigen. |
+| W1 within_building | Nicht übernehmen; kein vom Spieler nicht gewählter Ortswechsel allein aufgrund Erzählertextes. |
+| JSON-Klammerausgleich | Bevorzugt übernehmen nach Originalgegenprobe; reparierte Antwort weiterhin vollständig validieren. |
+| let's / first person | Bevorzugt übernehmen nach Schutzprobe zu Vorschlag, Frage und NPC-Rede. |
+
+Die Schalter sind Experimentierhilfen, keine notwendige permanente Produktkonfiguration. Konsolidierung soll eine klare, möglichst einfache Produktpolitik ergeben. Keine neuen Listen von Ortsnamen, keine regelmäßig zusätzlichen Modellaufrufe und kein Übertragen sämtlicher historischer Ausnahmeregeln.
+
+### 15.3 Konkrete Codebefunde und Schutzanforderungen
+
+Die folgenden Punkte sind statisch begründete Reviewbefunde bzw. zu prüfende Risiken, keine bereits von GPT ausgeführten Rot-Grün-Tests. Claude soll sie am tatsächlichen Datenpfad unabhängig prüfen, bestätigen, präzisieren oder mit reproduzierbarem Gegenbeleg widerlegen; bestätigte relevante Defekte beheben.
+
+**GPT-OPT-01 – D2: Suchfolgen vor bestätigter Ankunft.**  
+`src/v4/commands.js`, commandSequence (um Z. 2721–2739) und activity/search (um Z. 1641–1690): `searchThere` deaktiviert `afterTravel`; `ctx.searchAt` setzt den Suchort auf das geplante Ziel. Bereits vor dem Narrator können `bindAnchorEvents`, `featureEvent`, `linkEvent` und `check.recorded` dauerhafte Folgen auslösen. Der positive Test in `tests/replay/continuity_candidate.test.js` verwendet sogar eine leere Ankunftsextraktion. Prüfen: Ziel erreicht/nicht erreicht, anderer zulässiger Endort, Abbruch, echter Halt/Schwelle, verborgener Weg, Questgegenstand, Wiederholungssuche und RNG/Fold. Gewünschte Spielhandlung „hingehen und dort suchen“ in einem Zug ermöglichen, aber keine Entdeckung oder Suchbuchung am unerreichten Ort. Keine Pflicht für einen zweiten Spielerzug oder zusätzlichen LLM-Aufruf. Ist eine einfache sichere Lösung nicht möglich, D2 zurückstellen statt Schutz zu verlieren.
+
+**GPT-OPT-02 – D1: Rast und Schlaf vor bestätigter Ankunft.**  
+`src/v4/commands.js`, `restInTown`/activity: die allgemeine Zurückstellung wird für lokale Ziele, auch neue Ortsnamen, aufgehoben. Prüfen, ob Rastzeit, HP/MP-Regeneration und weitere Rastfolgen trotz nicht erfolgter Ankunft, falschem Endort oder nicht erfüllter Schlafplatzbedingung gebucht werden. Die geänderten Lodging-Erwartungen und der neue positive Test belegen nicht allein den Schutz. Ziel ist „ins Zimmer gehen und schlafen“ im selben Zug, unter Erhalt der tatsächlich notwendigen Bedingungen, nicht eine neue restriktive Rastprüfung. Bei fehlender sicherer Lösung D1 nicht übernehmen.
+
+**GPT-OPT-03 – A4: Rohmeldung über Begleiter als Bewegungsautorität.**  
+`src/v4/world.js`, `bookLegPoint` (um Z. 1599): `joiners` liest rohe `answer.deltas` mit party accept/follow. Diese können noch ungeprüft, später im Zug oder abgelehnt sein. Prüfen tatsächliche Zustimmung, Reihenfolge, Ablehnung, wartende/zurückgelassene Personen, ausdrücklich allein gewählter Weg und PULSE-Halt. Nur rechtmäßig mitgehende Personen mitnehmen; eine rohe Extraktion darf keine Zustimmung ersetzen. A3 nutzt ebenfalls den Entry-Pfad; dort gezielt bestehende Präsenz-/Party-/Kampfschutzfälle prüfen.
+
+**GPT-OPT-04 – B2/B3: Identität und Namensähnlichkeit.**  
+`src/v4/place_book.js`, `reportName` und `resolvePlaceRef`: Regeln lösen anhand von Berichtskopf bzw. Namenspräfix mit lokativem Zusatz auf. Die positiven Fälle (Barrowmill, Miller's Reach) tragen eine gezielte Korrektur, aber nicht eine allgemeine Verschmelzungsautorität. Prüfen: gleichartige Namen an verschiedenen Orten, Siedlung versus eigener Ortsteil/Anlage, anderes Ortstypziel, mehrdeutiger Bericht, berichteter gegenüber besuchtem Ort, Dungeon-/Questidentität. B3 weitet bei neuen Siedlungen die Suche auf das Reich aus; ein eindeutiger sprachlicher Treffer ist nicht zwingend eindeutige Identität. Keine neue pauschale Wortprüfung für Ankünfte. G1/B2/B3 werden über veränderliche Modulschalter in placeRules/PLACE_RULES gesetzt; beim Konsolidieren einheitliche Auflösung und stabile Einstellungen in allen Pfaden sicherstellen.
+
+### 15.4 Pflichtbefund Spielerhoheit – Inventartor
+
+**GPT-OPT-05 (aus Claudes §3):** C2-s285b T60/T85, object.move mit {new}-Referenz auf einen bereits gehaltenen Gegenstand. Nach Namensauflösung wird laut dokumentierter Gegenprobe ein Spielerobjekt ohne autorisierte Übergabe zum NPC verschoben. Die Ownership-Assertion ist im Produkt deaktiviert; ihr Ausschalten beseitigt nur den Replay-Abbruch, nicht die unzulässige Übergabe. Schutz muss auf der tatsächlich aufgelösten Objektidentität beruhen. Originalfälle und eng passende legitime Übergabe-/Aufnahme-/Handelsfälle prüfen; bei Bestätigung vor dem persönlichen Test korrigieren. Den dritten Assertion-Befund leave → memory.recorded separat als Tabellen-/Vertragsfrage prüfen, nicht durch allgemeine Abschaltung von Schutzregeln beheben. Eine vollständige Inventar-Neugestaltung ist nicht erforderlich.
+
+### 15.5 Technische Abnahme – keine pauschale Grünfreigabe
+
+Bestätigt aus archivierten Protokollen: K2-Kandidatentests 10/10 (laut Implementierer), isolierte Standardkampagne 70/70, Reise-Smoke 53/53. `release_k2_vs_ref.txt` weist jedoch 49 rote Erwartungen in C-offen2 und 50 in K2 aus; die 17 zusätzlichen nicht akzeptierten Batch-Abweichungen und die offene moderne Replay-Referenz sind keine produktseitige Grünabnahme. Claudes Formulierung „technische Abnahme bestanden“ ist im Sinne des relativen Experimentvergleichs zu verstehen.
+
+Bei Konsolidierung alle relevanten Unterschiede gegen den regulären .285-Ausgangsstand und aktuelle Referenzen sachlich klassifizieren: gewollte neue Bewegungssemantik, echter Schutzverlust, Test-/Referenzproblem oder vorbestehender Fehler. Keine blanket acceptance und kein Grünmachen durch Abschwächen bestehender Schutztests. Erwartete Änderungen mit konkretem Fall und Begründung abnehmen. Aktuelle Release-Abnahme am Abschlussstand, gezielte Tests während der Umsetzung, keine vollständige Suite für jeden Teilcommit. Keine Altspielstandmigration beauftragt.
+
+### 15.6 Antworten auf die Fragen aus §13
+
+1. Gezielte deterministische Evidenz genügt für eine klar abgegrenzte, nachweislich sichere Einzelkorrektur. Sie ersetzt nicht die natürliche Spielabnahme des Gesamtprodukts. Keine neue große Messreihe für jede Einzelregel.
+2. §7.4 erklärt die Ablehnungsketten plausibel; indirekte Prompt-/Verlaufswirkungen sind nicht ausgeschlossen. Kein Anlass, B1 blind einzuschalten oder D2 allein anhand der Live-Quote zu verwerfen.
+3. D1: gewünschte Spielhandlung in einem Zug ermöglichen, sichere Reihenfolge und tatsächliche Voraussetzungen wahren; konkrete technische Ausgestaltung nach Gegenprobe.
+4. A1: enge, belegte Rückkehr bevorzugen; keine breite automatische Rückkehr anhand bloßer Namensähnlichkeit, Schutzfälle Run13/14 und ENT-323 bewahren.
+5. Keine weitere große Forschungsrunde. Erst C-offen2 mit belegten geeigneten K2-Bausteinen konsolidieren; gezielte Modellvertragskorrekturen nur bei klarer Ursache und nachgewiesenem Nutzen. Danach persönliche Spielpraxis als Maßstab.
+
+### 15.7 Schlussfolgerung und anschließender Nutzerauftrag
+
+**Empfehlung:** Konsolidierung auf dem regulären Entwicklungsbranch als nächste Engine-Version .286. C-offen2 als Bewegungsgrundlage, die besten sicheren Einzelkorrekturen aus K2, bestätigte relevante Reviewbefunde und Inventartor beheben. Der Nutzer hat anschließend ausdrücklich die Zusammenführung beauftragt und Claude die eigenständige fachlich-technische Entscheidung über die Gültigkeit der Regelverstöße/Feedbackbefunde und deren zweckmäßige Korrektur übertragen. Die Empfehlungen dieses Reviews sind keine blind abzuarbeitende Fixliste; begründete Abweichungen sind ausdrücklich möglich. Spielerhoheit, tatsächliche Hindernisse, Dungeon/Kampf, Quest-, Eigentums- und Zustandsintegrität bleiben verbindlich. Keine neue bezahlte Langlaufserie, keine Kanonneugestaltung, keine automatische persönliche Freigabe. E4b nicht nebenbei abarbeiten; Rückbau erst nach gesondertem Nachweis des Gates.
+
+**Prüfgrenze:** GPT hat Berichte, aggregierte Daten, Protokolle, Gegenprobenwerkzeuge und den tatsächlichen Code statisch über GitHub geprüft; die vollständigen xz-Originalarchive nicht eigenständig dekodiert und keine eigenen Node-/ST-Tests ausgeführt. Die Implementierergebnisse sind als solche gekennzeichnet. Die Reviewbefunde müssen im Konsolidierungsauftrag dynamisch gegengeprüft werden.

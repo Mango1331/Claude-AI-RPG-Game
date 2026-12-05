@@ -48,6 +48,7 @@ function balanced(s) {
     let out = '';
     const open = [];
     let quote = false;
+    let closed = false; // the last character outside a string closed a bracket of its own kind
     for (let i = 0; i < s.length; i++) {
         const ch = s[i];
         if (quote) {
@@ -61,11 +62,14 @@ function balanced(s) {
         else if (ch === '}' || ch === ']') {
             if (!open.length || (open.length === 1 && /^\s*,/.test(s.slice(i + 1)))) continue;
             // .286 (OPT, live C2-s285 turn 48: "…\"evidence\": \"…\"}}]" – a surplus brace inside the deltas list ended the
-            // run as extractor_failed): a closer of the other kind than the innermost open bracket is a stray one, dropped; the
-            // repaired answer is parsed and validated as any other (parseExtraction)
-            if (open[open.length - 1] !== ch) continue;
-            open.pop();
+            // run as extractor_failed): a closer of the other kind than the innermost open bracket, right after a closer that
+            // matched, is a surplus one and dropped. Anywhere else the innermost bracket's own closer is missing: no guess (the
+            // rest would move into the wrong container, review K4 finding 4), the answer stays invalid and goes to the repair
+            if (open[open.length - 1] !== ch) {
+                if (closed) continue;
+            } else { open.pop(); out += ch; closed = true; continue; }
         }
+        if (!/\s/.test(ch)) closed = false;
         out += ch;
     }
     return out + open.reverse().join('');

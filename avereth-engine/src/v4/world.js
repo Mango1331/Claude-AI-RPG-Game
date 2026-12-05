@@ -55,7 +55,7 @@ import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits
 import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
 import { reportPlace, knownByName, reportedTarget, visitEvents, boardPlaceEvents } from './known.js';
 import { reachedEvents, setIntentEvents } from './intents.js';
-import { featureNamed, featureEvent, applySpring, featuresAt } from './features.js';
+import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
 import { freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
@@ -388,6 +388,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         moves.c_open = (moves.c_open || 0) + 1;
         return true;
     };
+    /** The arrival opensEnd let pass is refused after all (its step's condition): no override to count (review K4, finding 8). */
+    const unOpen = () => { cOpen.pop(); moves.c_open -= 1; if (!moves.c_open) delete moves.c_open; };
     answer = noRoleWords(reportPlaces(answer, state, invalid, content, moves));
     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
     const contractNotes = [];
@@ -2004,7 +2006,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     // .286 open authority: the end of his own step is where the report puts him (opensEnd: what stays binding) –
                     // except an approach the planner chose for his words: up to a standpoint and no further is his own limit (own)
                     if (no && typeof no === 'object' && localStep.relation === 'approach' && localStep.chosen) no = { ...no, own: true };
-                    if (opensEnd(d, no, at.id)) no = condition(localStep, d);
+                    if (opensEnd(d, no, at.id)) { no = condition(localStep, d); if (no) unOpen(); }
                     // §3.5/2 (V6): his approach went up to a place whose inside the reply took him into: where that place is the
                     // outside of the inside's threshold, exists already and his approach may end there, he is there
                     let door = no?.cls === 'limit' && narratedEvent(prose, d.evidence || '').ok
@@ -2079,6 +2081,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         const owners = steps.filter((g) => !arrivalWindow || arrivalWindow.has(String(g.seq)));
                         const unmet = forcedHere ? [] : owners.map((g) => condition(g, d));
                         no = owners.length && unmet.length && unmet.every(Boolean) ? unmet[0] : null;
+                        if (no) unOpen();
                     }
                     // past the gate of a step that ends at it: he did reach the gate (the way in is his next step)
                     // .285 (Fachplan Reise/Ort/Szene §3.5/2, V6, A11): also inside a Living Dungeon whose gate turns him back (its fee,
@@ -4634,7 +4637,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         for (const k of conditionals.filter((x) => !x.done && x.kind === 'search' && lineage(s, id).includes(x.at))) {
             k.done = true;
             grant('conditional');
-            for (const e of k.events || []) emit(e);
+            // its record keeps the place as this search left it (placeState after its find, as a search here does: commands.js),
+            // so the same search there again is no new roll (review K4, finding 2)
+            for (const e of k.events || []) emit(e.t === 'check.recorded' && e.d?.search ? { ...e, d: { ...e.d, sig: placeState(s, e.d.at) } } : e);
             emit({ t: 'cmd.completed', d: { seq: k.seq, ok: true, reason: null } });
         }
         for (const dec of s.decisions.filter(x => explicitTravel && x.kind === 'purchase' && x.turn === s.turn && !x.at && x.destination?.name)) {

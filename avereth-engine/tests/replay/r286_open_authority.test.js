@@ -176,6 +176,9 @@ test('.286 keeps his sovereignty: a question is no step (no_go), a step that wai
         assert.equal(x.o.state.scene.at, BATH, 'he waited for his boots: no arrival without them');
         assert.deepEqual(x.o.record.end.missed.map((m) => m.cls), ['condition']);
     }
+    // an end the condition refuses after all is no override (review K4, finding 8): nothing counted as opened
+    assert.equal(applied(w.open.o).c_open, undefined);
+    assert.equal(applied(w.open.o).moves?.c_open, undefined);
     assert.equal(world(w.open.o), world(w.strict.o));
     hard(w.open.o, toPhysiker);
 });

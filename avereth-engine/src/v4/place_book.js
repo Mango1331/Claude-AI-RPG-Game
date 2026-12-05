@@ -88,12 +88,6 @@ export function dungeonByHeadWord(s, name, from) {
 }
 const LOCATIVE = /^(?:behind|beside|by|near|at|on|in|off|past|beyond|under|below|above|over|along|across|outside|opposite|between|(?:north|south|east|west)(?:east|west)? of)\b/;
 const GATE_WORDS = new Set(['mouth', 'entrance', 'gate', 'gates', 'door', 'doors', 'opening', 'cleft', 'portal']);
-/** .286 (OPT B2): the proper name a report's place description leads with ("the Barrowmill, half a mile down …"), or null. */
-const reportName = (where) => {
-    const seg = String(where || '').split(',')[0].trim().replace(/^the\s+/i, '');
-    const words = seg.split(/\s+/).filter(Boolean);
-    return words.length && words.length <= 4 && words.every((w) => /^[A-Z]/.test(w) || /^(?:of|the)$/.test(w)) ? label(seg) : null;
-};
 
 /**
  * Resolve a reference to a place: a known id, or {new: name} / {new: {name, kind, parent}}.
@@ -124,10 +118,6 @@ export function resolvePlaceRef(s, ref, { from = s.scene?.at, kind = null } = {}
     // catalog any more; named exactly, it is refused with that reason, never made a second place of that name
     const refuted = Object.keys(s.places).filter((id) => s.places[id].known === 'false' && inScope(s, id, from) && label(s.places[id].name) === q);
     if (refuted.length) return { invalid: `${s.places[refuted[0]].name}: the report of it proved false` };
-    // .286 (OPT B2; C2-s286 T144): the proper name a report of a known place leads with ("the Barrowmill, half a mile down the
-    // channel towpath") names that place – one such place in scope, never two
-    const named = pool.filter((id) => (s.places[id].reports || []).some((r) => reportName(r.where) === q));
-    if (named.length === 1) return { existing: named[0] };
     // .286 (OPT B3; CM-s286 T139): a new name that is a known place's full name and a locative tail ("Miller's Reach up the
     // road") is that place – its head, never its landmark ("the eel carts behind X" stays new). Only within one class: a new
     // settlement is one of the settlements of the realm he is in (the known one may be filed under another town), any other
@@ -139,7 +129,10 @@ export function resolvePlaceRef(s, ref, { from = s.scene?.at, kind = null } = {}
         : pool.filter((id) => s.places[id].kind !== 'settlement')).filter((id) => {
         const k = label(s.places[id].name);
         const tail = q.slice(k.length + 1);
-        return (significant(k).length >= 2 || k.length >= 8) && q.startsWith(`${k} `) && (LOCATIVE.test(tail) || /^(?:up|down)\b/.test(tail));
+        // a name of its own, never a generic head: two significant words or one long one ("the old well" is one short one, and
+        // the old well behind the chapel is another well: review K4, finding 6)
+        const own = significant(k);
+        return (own.length >= 2 || own.join(' ').length >= 8) && q.startsWith(`${k} `) && (LOCATIVE.test(tail) || /^(?:up|down)\b/.test(tail));
     });
     if (heads.length === 1) return { existing: heads[0] };
     const gate = dungeonByHeadWord(s, n.name, from);

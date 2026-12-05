@@ -2727,9 +2727,12 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // or a guide, or into a Dungeon, is booked now as it is told – the time passes and he recovers wherever the short way ends
         // in the town (the same PULSE ground); a room of this message he does not hold yet still keeps him from sleeping in it
         // (room, below). On a way out of the settlement it waits for the arrival, as every other step
+        // (a way to a place by words only is one of the town where its words mean a place of it – the step's own mode local – or
+        // where it goes up to the room or bed this message booked; another new name may lie leagues away: review K4, finding 1)
         const town = settlementOf(s, s.scene.at);
         const inTown = (g) => !g.journey && !g.intent && !g.along && !g.after && !g.guide
-            && (typeof g.to === 'string' ? !!s.places[g.to] && settlementOf(s, g.to) === town && !dungeonOf(s, g.to) && !trueDungeonOf(s, g.to) : !!g.newName);
+            && (typeof g.to === 'string' ? !!s.places[g.to] && settlementOf(s, g.to) === town && !dungeonOf(s, g.to) && !trueDungeonOf(s, g.to)
+                : !!g.newName && (g.mode === 'local' || lodged.size > 0));
         // (a step it builds on that is not settled yet keeps it waiting too – a bed bought only on arrival, its price still to be
         // named, as the hammock in Marrow's drying loft of b18-rogue#267; a room he only asks about does not hold up a sleep he
         // places elsewhere himself, .51 review 7)
@@ -2739,9 +2742,13 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // to a known place next to where he stands: a part of it, the place it is part of, a sibling) is the search of the place
         // the last way goes to – rolled now, booked only on his arrival there (activity, world.js bookArrival); a way to a new or
         // a far place, into a whole town or a Dungeon, and a search for a trade, still wait for the arrival
+        // (out on the open road or in a region nothing is near by kinship: a sibling under the realm may lie across it – review K4,
+        // finding 7)
         const here = s.scene.at;
+        const wide = (id) => ['realm', 'region'].includes(s.places[id]?.kind);
         const nearby = (id) => !!s.places[id] && (town ? settlementOf(s, id) === town
-            : !settlementOf(s, id) && (lineage(s, id).includes(here) || lineage(s, here).includes(id) || (!!s.places[here] && s.places[id].parent === s.places[here].parent)));
+            : !settlementOf(s, id) && !wide(here) && (lineage(s, id).includes(here) || lineage(s, here).includes(id)
+                || (!!s.places[here] && s.places[id].parent === s.places[here].parent && !wide(s.places[here].parent))));
         const lastTo = ctx.auth.gos.at(-1)?.to;
         const searchThere = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && c.kind === 'search' && !tradeSearch && ctx.auth.gos.length > 0
             && ctx.auth.gos.every((g) => !g.journey && !g.intent && typeof g.to === 'string' && nearby(g.to))

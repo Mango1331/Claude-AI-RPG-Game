@@ -228,7 +228,11 @@ function questionBeside(text, q) {
     const before = text.slice(0, at).split(CLAUSE_SEP).pop().trim();
     const after = text.slice(at + q.length);
     const own = `${before} ${q}`.trim();
-    return CLAUSE_SEP.test(after) && !QUESTION_START.test(own) && !CONDITIONAL.test(own) && !WEIGHING.test(own) && !/\?/.test(after.split(CLAUSE_SEP)[0]);
+    // the question beside it must ask something else: one that weighs the deed itself – an alternative ("; or should I stay?"),
+    // or about it ("is that wise?", "would it be better …") – keeps the whole sentence a question (review K4, finding 5)
+    const asked = after.split(CLAUSE_SEP).filter((x) => x.trim()).join(' ').trim().toLowerCase();
+    return CLAUSE_SEP.test(after) && !QUESTION_START.test(own) && !CONDITIONAL.test(own) && !WEIGHING.test(own) && !/\?/.test(after.split(CLAUSE_SEP)[0])
+        && !/^(?:or|is (?:that|it)|would (?:that|it)|should i|do you think)\b/.test(asked);
 }
 
 /** Heads of the labels and names of the people present ("Guild clerk" → clerk; "Reeve Aldous" → reeve, aldous). */

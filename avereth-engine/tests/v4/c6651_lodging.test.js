@@ -143,8 +143,9 @@ test('.51 (4): the other "needs" stay as they were: the ferry (go after the pay,
     // a sleep after a go: as ever; a training before a pending room: on its own
     const g = await atInn(null);
     await say(g, '*i go up to the hayloft and sleep until morning*', { type: 'go', to: { new: 'the hayloft' }, quote: 'i go up to the hayloft' }, SLEEP({ needs: 1, quote: 'sleep until morning' }));
-    // .286 (OPT D1): a sleep after his way within the town is booked as told (until .285 it waited for the arrival, refused)
-    assert.deepEqual(statuses(g).map((x) => x.slice(0, 2)), [['go', 'authorized'], ['activity', 'resolved']]);
+    // .286 (OPT D1): a sleep after his way to a place of the town is booked as told; the hayloft is words only, nothing known and
+    // no bed booked in this message – it may lie anywhere, so the sleep still waits for the arrival (review K4, finding 1)
+    assert.deepEqual(statuses(g).map((x) => x.slice(0, 2)), [['go', 'authorized'], ['activity', 'refused']]);
 });
 
 // ------------------------------------------------------------------------------------------------ 5 budgets and prompts
@@ -192,9 +193,9 @@ test('.51 review (7): a room he asks for does not hold up a sleep he places else
         const h = await atInn(null);
         await say(h, '*i ask about a room, then go out to the stable and sleep there until morning*', { ...BUY, quote: 'i ask about a room' },
             { type: 'go', to: { new: 'the stable' }, quote: 'go out to the stable' }, SLEEP({ ...(needs ? { needs } : {}), quote: 'sleep there until morning' }));
-        // .286 (OPT D1): the sleep out in the stable, his own way within the town, is booked as told (until .285 it waited for
-        // the arrival); the room he only asked about still holds up nothing of it
-        assert.deepEqual(statuses(h).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'authorized'], ['activity', 'resolved']], String(needs));
+        // .286 (OPT D1): the stable is words only, nothing known and no bed booked – the sleep waits for the arrival as before
+        // (review K4, finding 1); the room he only asked about holds up nothing of it
+        assert.deepEqual(statuses(h).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'authorized'], ['activity', 'refused']], String(needs));
     }
     // up to the room he asked for: still that room, still waiting for it
     const k = await atInn(null);

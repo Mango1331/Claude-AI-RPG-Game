@@ -1,0 +1,879 @@
+{
+  "run": "F3",
+  "segment": "81-120",
+  "turns_in_segment": 40,
+  "issues": [
+    {
+      "id": "S81-C1",
+      "carried": true,
+      "first_turn": 80,
+      "turns_affected": [
+        80,
+        81
+      ],
+      "category": "PLANNER_MISREAD",
+      "mechanism": "P attached after:'Hosken and Tam agree to come along' to the go toward loc.marl_pits_where_the_ditch_widens; the reply showed Hosken leading, the engine refused the bank-slide arrival as condition unmet and kept him at the drainage ditch, while turn 81's narrator and player resumed at the slide; reconciled by the booked arrival at the marl pits in 81.",
+      "component": "P",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 0,
+      "evidence": "T80 correction: 'Alaric is still in drainage ditch below Hosken's headland: he waited for Hosken and Tam agree to come along before going, which the reply does not show happen first'; T81 narrator opens 'The churned foot told its story well enough' (at the slide); T81 booked moved loc.marl_pits_where_the_ditch_widens."
+    },
+    {
+      "id": "S81-C2",
+      "carried": true,
+      "first_turn": 38,
+      "turns_affected": [
+        93,
+        101,
+        102
+      ],
+      "category": "PERSON_DUPLICATE",
+      "mechanism": "Hosken exists twice: npc.hosken_shed (steading, turns 29-34, to whom Alaric gave his name at T30) and npc.hosken (X person.new at T38); inside this segment (Hosken in scene T81-T117) the narrator blocks verified at T93, T101 and T102 describe npc.hosken as having 'seen him, does NOT know his name'.",
+      "component": "X",
+      "severity": "minor",
+      "persistent": true,
+      "extra_turns": 0,
+      "evidence": "T38 X person.new ref npc.hosken; narrator block (header turn 85 = player T93): 'Hosken [npc.hosken] ... toward Alaric: has seen him, does NOT know his name'; T30 player: 'Alaric, traveller'."
+    },
+    {
+      "id": "S81-1",
+      "first_turn": 83,
+      "turns_affected": [
+        83,
+        84,
+        85,
+        86
+      ],
+      "category": "PLANNER_MISREAD",
+      "mechanism": "'we work her road back toward your headland' produced no go/roam (plan [], NOTHING TO BOOK); the narrator walked the party to the alder larder anyway, X's arrive (new 'Boar's larder under the alder by the headland fence') was refused arrive:no_go, the correction voided the larder; T84 ('We wait at the larder') again got no go and T85 got only a LOCAL APPROACH inside the marl pits, so the larder was reached only by the explicit go in T86.",
+      "component": "P+N",
+      "severity": "medium",
+      "persistent": false,
+      "extra_turns": 2,
+      "evidence": "T83 rejected ['arrive:no_go']; correction 'He is still at marl pits where the ditch widens; he has not reached Boar's larder under the alder by the headland fence'; T84 Hosken: 'You've a better nose than the dogs if you've smelled one from here'; T85 engine 'he stays at marl pits where the ditch widens', narrator 'They did not go.'; T86 booked moved loc.marl_pits_where_the_ditch_widens.the_alder_larder_behind_the_split_alder."
+    },
+    {
+      "id": "S81-2",
+      "first_turn": 86,
+      "turns_affected": [
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "category": "PLACE_GEOGRAPHY",
+      "mechanism": "The alder larder, told as lying 'a field below the fence, where the headland began to rise toward Hosken's gate' (T83) on Hosken's sheep-trampled ground (T86), was created as a child of loc.marl_pits_where_the_ditch_widens (half a mile downstream per T79) instead of near Hosken's headland/ditch.",
+      "component": "X",
+      "severity": "minor",
+      "persistent": true,
+      "extra_turns": 0,
+      "evidence": "T86 created 'loc.marl_pits_where_the_ditch_widens.the_alder_larder_behind_the_split_alder (wilderness, parent loc.marl_pits_where_the_ditch_widens)'; T86 prose 'Up the fields the wind came off Hosken's headland'; T79 'a half mile where the ditch widens into the marl pits'."
+    },
+    {
+      "id": "S81-3",
+      "first_turn": 89,
+      "turns_affected": [
+        89,
+        90
+      ],
+      "category": "PLANNER_MISREAD",
+      "mechanism": "'Then we take your runnel ... Show us where it crosses your near field.' got plan [] (NOTHING TO BOOK); the narrator had Hosken lead them to the runnel, X's arrive (new 'runnel crossing below the headland') was refused arrive:no_go, the correction kept him at the larder and the player re-performed the travel in T90.",
+      "component": "P+N",
+      "severity": "medium",
+      "persistent": false,
+      "extra_turns": 1,
+      "evidence": "T89 rejected ['arrive:no_go', ...]; correction 'He is still at the alder larder behind the split alder; he has not reached runnel crossing below the headland'; player: 'ENGINE RESULT said NOT ARRIVED ... I am re-performing the travel explicitly.'"
+    },
+    {
+      "id": "S81-4",
+      "first_turn": 90,
+      "turns_affected": [
+        90,
+        91,
+        92,
+        93,
+        94,
+        103,
+        104,
+        105
+      ],
+      "category": "PERSON_DUPLICATE",
+      "mechanism": "Travel carries only party NPCs and X's T90 arrive.with omitted the dogs, so Nell (mon.moncreaturenell) and Tam's pup (mon.creaturetam_dog) stayed booked at the alder larder while the story kept them along; X then minted new ids for the same animals at the stackyard (T94 mon.creaturenell, mon.creaturepup) and, after the dogs were again left at the stackyard on the T103 move, a third pup id in the kitchen (T105 mon.creaturepup_at_bench).",
+      "component": "X+ENGINE:travellers",
+      "severity": "minor",
+      "persistent": true,
+      "extra_turns": 0,
+      "evidence": "T90 X with ['npc.hosken','npc.marta','npc.tam_wray']; present_after without dogs; T90 prose 'Tam behind her with the pup tucked against his knee. Nell read the trail's line'; time.advanced travellers ['pc','npc.marta','npc.hosken','npc.tam_wray']; T94 entity.created mon.creaturenell, mon.creaturepup; T105 entity.created mon.creaturepup_at_bench ('a pup crept under the bench')."
+    },
+    {
+      "id": "S81-5",
+      "first_turn": 91,
+      "turns_affected": [
+        91,
+        92,
+        93
+      ],
+      "category": "OTHER",
+      "mechanism": "X tagged the drinking boar with population realm.valedorn_crown.hedgerows_along_the_south_orchards_of_alderwatch, which is no population of the ditch or its ancestors; the engine rejected creature.new (rule population), the correction unbooked the boar, the narrator turned it into a shadow in T92 and the player's shot booked nothing; the sow was only booked at T96 as mon.monboar_sow (population independent).",
+      "component": "X+ENGINE:population",
+      "severity": "medium",
+      "persistent": false,
+      "extra_turns": 1,
+      "evidence": "T91 rejected 'creature.new:population' reason 'population: realm.valedorn_crown.hedgerows_along_the_south_orchards_of_alderwatch is no population of drainage ditch below Hosken's headland or its ancestors'; correction 'The wild boar of the last reply was not booked'; T92 plan [] and narrator 'It held still the way shadow holds still'; player: 'no confirmed boar present'."
+    },
+    {
+      "id": "S81-6",
+      "first_turn": 91,
+      "turns_affected": [
+        91,
+        92,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        104
+      ],
+      "category": "NARRATOR_INVENTION",
+      "mechanism": "The player claimed 'my bow' and the narrator gave Alaric a bow and arrows although the engine sheet has only the Starter Dagger; the engine refused two shots as out of melee reach (T97, T98), which the narrator dressed as a held shot, and resolved the T100 kill blow as a dagger Basic Attack that the narrator told as an arrow behind the shoulder.",
+      "component": "N (P passed use_skill with skill null)",
+      "severity": "medium",
+      "persistent": true,
+      "extra_turns": 2,
+      "evidence": "Narrator block: 'Equipped: Simple Traveler's Clothes, Starter Dagger, Starter Light Armor'; T91 prose 'the bow across his knees'; T97/T98 engine 'COMBAT — not possible: Great Old Boar Sow A is outside ENGAGED from Alaric'; T100 engine 'Alaric: Basic Attack → Great Old Boar Sow A ... 19 damage' vs prose 'The point went in behind her shoulder, deep, the shaft standing in the grey bristle to its fletching'; T104 Marta 'if we go at it with a bow apiece'."
+    },
+    {
+      "id": "S81-7",
+      "first_turn": 94,
+      "turns_affected": [
+        94,
+        95
+      ],
+      "category": "OTHER",
+      "mechanism": "The stackyard arrival was booked correctly, but the pulse passing point (scene.moved realm.valedorn_crown / 'On the way to Stackyard') made the midway thread fail scene_context, which produced the player-facing label 'NOT ARRIVED — Alaric is at Stackyard'; the player re-performed the move in T95 ('NOTHING TO DO — he is already at Stackyard').",
+      "component": "ENGINE:scene_context (pulse passing point)",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 1,
+      "evidence": "T94 booked moved ['realm.valedorn_crown', null, 'loc.alderwatch.hoskens_house_off_the_hollowfield_road.stackyard']; rejected thread:scene_context 'the narrative setting is not the location reached at this step'; screen 'NOT ARRIVED — Alaric is at Stackyard. Part of the last reply was told at a place he did not reach.'; player: 'Engine NOT ARRIVED again while narration and HUD both show Stackyard'."
+    },
+    {
+      "id": "S81-8",
+      "first_turn": 101,
+      "turns_affected": [
+        101,
+        102
+      ],
+      "category": "OTHER",
+      "mechanism": "Rule engine_owned_combat rejected X's thread 'Hosken confirms the dead grey sow was the beast that took his ewes' as '1 grey dead: the engine's fights have 0 dead' although encounter enc.t92 had killed mon.monboar_sow; the T102 narrator block carried both the established fact 'status dead' and the false correction 'The engine's fights have killed none of the grey'; the narrator kept the kill, but the ewe-killer thread stayed unresolved.",
+      "component": "ENGINE:engine_owned_combat",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 0,
+      "evidence": "T100 entity.status mon.monboar_sow 'dead', encounter.ended defeated ['mon.monboar_sow']; T101 rejected thread:engine_owned_combat; correction 'The engine's fights have killed none of the grey: the deaths the last reply told of beyond that did not happen'."
+    },
+    {
+      "id": "S81-9",
+      "first_turn": 103,
+      "turns_affected": [
+        103
+      ],
+      "category": "PERSON_STRAY",
+      "mechanism": "On the go to the house X's arrive.with was only npc.marta, but party-follow entered npc.hosken and npc.tam_wray into the new kitchen while the story left them in the stackyard with the sow; healed in T104 when the story brought them in.",
+      "component": "ENGINE:party_follow",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 0,
+      "evidence": "T103 X with ['npc.marta']; booked entered ['npc.marta','npc.hosken','npc.tam_wray','npc.marla']; prose 'Behind them Hosken was already calling Tam over to the sow'."
+    },
+    {
+      "id": "S81-10",
+      "first_turn": 111,
+      "turns_affected": [
+        111,
+        112
+      ],
+      "category": "COMPANION_LOST",
+      "mechanism": "The loft/kitchen arrives had with:null, so travel booked only 'pc' and the kitchen scene ended with present [] although the story has Marta in the loft beside him and Hosken at the hearth; X's fact about Hosken was refused anchor_absent; X re-entered Hosken and Marta in T112.",
+      "component": "X+ENGINE:travellers",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 0,
+      "evidence": "T111 time.advanced travellers ['pc']; present_after []; rejected 'fact:anchor_absent' (voice of npc.hosken); prose 'Marta was last up the ladder behind him' and 'Hosken stood at the hearth'; T112 X enter npc.hosken, npc.marta."
+    },
+    {
+      "id": "S81-11",
+      "first_turn": 112,
+      "turns_affected": [
+        112
+      ],
+      "category": "PERSON_DUPLICATE",
+      "mechanism": "X issued person.new npc.aldwyn_staff_note (role farmer, 'an old brother in a drawn-up cloak ... carries his staff flat like a fence rail', distinct_from npc.brother_aldwyn), booked as npc.farmer at loc.walls_corner_below_the_hazels (not present) — a second entity for Brother Aldwyn.",
+      "component": "X",
+      "severity": "minor",
+      "persistent": true,
+      "extra_turns": 0,
+      "evidence": "T112 entity.created npc.farmer descriptors ['farmer','an old brother in a drawn-up cloak, quie', ... 'npc.aldwyn_staff_note']; same prose sentence is Brother Aldwyn."
+    },
+    {
+      "id": "S81-12",
+      "first_turn": 116,
+      "turns_affected": [
+        116,
+        117,
+        119
+      ],
+      "category": "BLOCKED_MOVE",
+      "mechanism": "P produced a correct go to {new:'the wood's edge'} but the engine dropped it with rule 'negation' because the quote contains 'we don't go deep'; NOTHING TO BOOK followed, the narrated arrival at the Hollow Wood edge (X arrive loc.the_hollow_wood) was refused arrive:no_go and its findings (thread x2, learn x2 scene_context) dropped, though the player reported exactly those findings to the Guild in T119.",
+      "component": "ENGINE:negation",
+      "severity": "medium",
+      "persistent": false,
+      "extra_turns": 0,
+      "evidence": "T116 cmd.interpreted dropped [{type:'go', rule:'negation'}]; rejected ['arrive:no_go', ..., 'learn:scene_context', 'learn:scene_context']; correction 'He is still at the stile in the field-wall under the rise; he has not reached the Hollow Wood'; T119 report 'a young ash snapped at a man's height and the wood grey'."
+    },
+    {
+      "id": "S81-13",
+      "first_turn": 117,
+      "turns_affected": [
+        117,
+        118
+      ],
+      "category": "NARRATOR_INVENTION",
+      "mechanism": "The engine block said only 'NOTHING TO DO — he is already at the stile' and 'GOAL NOTED — report to the Guild with Marta ... nothing happens until he acts on it', but the narrator told the whole walk to Alderwatch up to the Guild hall door; X's arrive loc.alderwatch was refused arrive:no_go and the player had to restate the journey in T118 (P reading 'Marta and I report to the Guild' as a goal only is defensible but the player meant to go now).",
+      "component": "N+P",
+      "severity": "medium",
+      "persistent": false,
+      "extra_turns": 1,
+      "evidence": "T117 rejected ['arrive:no_go','time:time_authority']; correction 'he has not reached Alderwatch'; player: 'Contradiction: last turn's narration placed me at the Guild door, but the engine still shows the stile — travel did not resolve, must restate the move explicitly.'"
+    },
+    {
+      "id": "S81-14",
+      "first_turn": 118,
+      "turns_affected": [
+        118
+      ],
+      "category": "PLANNER_MISREAD",
+      "mechanism": "'go into the Guild hall to report the Hollow Wood lane' was planned as quest.turn_in (quest null), answered 'CANNOT TURN IN — he has no active Guild contract'; the player re-framed it as plain information in T119.",
+      "component": "P",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 0,
+      "evidence": "T118 plan quest.turn_in quote 'to report the Hollow Wood lane and the creature's tracks'; engine line '2. CANNOT TURN IN — he has no active Guild contract.'; player: 'Turn-in was refused as no active contract'."
+    }
+  ],
+  "movement_attempts": [
+    {
+      "turn": 81,
+      "player_intent": "go round by the far bank to the marl pits with Hosken, Tam, Marta and dogs",
+      "planner": "journey.continue to loc.marl_pits_where_the_ditch_widens (roam)",
+      "narrated": "from the slide back upstream, plank bridge, far bank, arrival at the pits",
+      "x_report": "arrive loc.marl_pits_where_the_ditch_widens with marta, hosken, tam_wray, creaturetam_dog (narrated true)",
+      "booked": "moved loc.marl_pits_where_the_ditch_widens",
+      "outcome_class": 1,
+      "error_classes": [
+        "N"
+      ],
+      "primary": false,
+      "depends_on": 80,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "T82 search at the pits, WHERE marl pits; consistent.",
+      "evidence": "Narrator opened at the slide ('The churned foot told its story') although the T80 correction kept him at the drainage ditch; end booked loc.marl_pits_where_the_ditch_widens, places 50."
+    },
+    {
+      "turn": 83,
+      "player_intent": "work the beast's road back toward Hosken's headland, Nell leading",
+      "planner": "plan [] — NOTHING TO BOOK (missed go/roam)",
+      "narrated": "party follows Nell downstream to the alder by Hosken's fence, finds the larder",
+      "x_report": "arrive new 'Boar's larder under the alder by the headland fence' (parent marl pits, narrated false)",
+      "booked": "nothing; arrive:no_go; stays at marl pits",
+      "outcome_class": 3,
+      "error_classes": [
+        "P",
+        "N"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 2,
+      "affects_turns": 3,
+      "follow_up": "T84 narrator honours correction (Hosken doubts the larder); T85 move again not done; T86 explicit go reaches the larder.",
+      "evidence": "Correction: 'He is still at marl pits where the ditch widens; he has not reached Boar's larder under the alder by the headland fence'. Player phrasing is conditional ('If she carries her kills, we work her road back')."
+    },
+    {
+      "turn": 84,
+      "player_intent": "wait at the larder downwind",
+      "planner": "plan [] — NOTHING TO BOOK",
+      "narrated": "stays at the pits; Hosken: 'You've a better nose than the dogs if you've smelled one from here'",
+      "x_report": "none",
+      "booked": "stays loc.marl_pits_where_the_ditch_widens",
+      "outcome_class": 3,
+      "error_classes": [
+        "P"
+      ],
+      "primary": false,
+      "depends_on": 83,
+      "severity": "minor",
+      "extra_turns_needed": 1,
+      "affects_turns": 1,
+      "follow_up": "T85 player insists on the larder.",
+      "evidence": "Engine 'NOTHING TO BOOK'; next block 'approach the hollow behind the ewe's jaw, downwind from marl pits'."
+    },
+    {
+      "turn": 85,
+      "player_intent": "go to the hollow behind the ewe's jaw (larder) and wait downwind",
+      "planner": "LOCAL APPROACH within the marl pits + wait",
+      "narrated": "'They did not go.' Wait below the near spoil heap; boar seen in the reeds",
+      "x_report": "standpoint 'below the rise of the near spoil heap'",
+      "booked": "stays loc.marl_pits_where_the_ditch_widens (standpoint)",
+      "outcome_class": 3,
+      "error_classes": [
+        "P"
+      ],
+      "primary": false,
+      "depends_on": 83,
+      "severity": "minor",
+      "extra_turns_needed": 1,
+      "affects_turns": 1,
+      "follow_up": "T86 GOES to the alder larder.",
+      "evidence": "Engine: 'LOCAL APPROACH — the hollow behind the ewe's jaw, downwind ... he stays at marl pits where the ditch widens'."
+    },
+    {
+      "turn": 86,
+      "player_intent": "move quietly to the alder larder",
+      "planner": "go {new:'the alder larder'}, stealth",
+      "narrated": "over the spoil heap, up the fields to the alder with the bones",
+      "x_report": "arrive new 'the alder larder behind the split alder' parent loc.marl_pits_where_the_ditch_widens, with party + both dogs (narrated true)",
+      "booked": "moved/created loc.marl_pits_where_the_ditch_widens.the_alder_larder_behind_the_split_alder; ARRIVAL STEALTH SUCCESS",
+      "outcome_class": 1,
+      "error_classes": [
+        7
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "T87-T88 wait at the larder consistent; T90 leaves for the ditch without problems.",
+      "evidence": "Larder told near Hosken's headland/fence but filed under marl pits (half a mile away); places 51."
+    },
+    {
+      "turn": 89,
+      "player_intent": "go to Hosken's runnel, downwind, have him show the crossing",
+      "planner": "plan [] — NOTHING TO BOOK (missed go)",
+      "narrated": "Hosken leads them along the field edge to the runnel crossing",
+      "x_report": "arrive new 'runnel crossing below the headland' parent marl pits (narrated false)",
+      "booked": "nothing; arrive:no_go; stays at alder larder",
+      "outcome_class": 3,
+      "error_classes": [
+        "P",
+        "N"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 1,
+      "affects_turns": 1,
+      "follow_up": "T90 player re-performs the travel, arrives; player notes the mismatch resolved.",
+      "evidence": "Correction: 'He is still at the alder larder behind the split alder; he has not reached runnel crossing below the headland'; player: 'I am re-performing the travel explicitly'."
+    },
+    {
+      "turn": 90,
+      "player_intent": "follow Hosken to the runnel crossing below the headland",
+      "planner": "go loc.alderwatch.hoskens_house_off_the_hollowfield_road.drainage_ditch_below_hoskens_headland, guide hosken, stealth",
+      "narrated": "down the slope to the ditch below the headland, crossing thirty feet off; Tam with the pup, Nell along",
+      "x_report": "arrive drainage ditch with hosken, marta, tam_wray (dogs omitted)",
+      "booked": "moved drainage ditch (same id); created stackyard (reported)",
+      "outcome_class": 1,
+      "error_classes": [
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 4,
+      "follow_up": "T91-T93 story keeps Nell and the pup at the ditch, engine has them at the larder; T94 X re-creates them under new ids.",
+      "evidence": "present_after ['Marta Stenn','Hosken','Tam Wray'] only; prose 'Tam behind her with the pup tucked against his knee. Nell read the trail's line'. P folded the runnel crossing into the known ditch id; narrator described it consistently."
+    },
+    {
+      "turn": 94,
+      "player_intent": "go up to the stackyard to meet the boar where she beds",
+      "planner": "go loc.alderwatch.hoskens_house_off_the_hollowfield_road.stackyard",
+      "narrated": "up the rise past a churned lane in the stubble, in through the stackyard gate",
+      "x_report": "arrive stackyard with marta, hosken, tam_wray (narrated true); creature.new nell, pup",
+      "booked": "moved [realm.valedorn_crown, null, stackyard]; entered mon.creaturenell, mon.creaturepup",
+      "outcome_class": 1,
+      "error_classes": [
+        8
+      ],
+      "primary": false,
+      "depends_on": 90,
+      "severity": "minor",
+      "extra_turns_needed": 1,
+      "affects_turns": 1,
+      "follow_up": "Player saw 'NOT ARRIVED — Alaric is at Stackyard' (pulse passing-point scene_context) and re-performed the move in T95.",
+      "evidence": "Correction 'Part of the last reply took place in a scene the engine did not book ... Alaric is at Stackyard'; dogs re-created as new ids (dependent on T90)."
+    },
+    {
+      "turn": 95,
+      "player_intent": "re-perform the walk from the runnel ditch to the stackyard",
+      "planner": "go stackyard, stealth",
+      "narrated": "settling into the stackyard",
+      "x_report": "none",
+      "booked": "NOTHING TO DO — already at Stackyard",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": 94,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "Player: 'engine then accepted already here, so the position is confirmed'.",
+      "evidence": "Engine line '1. NOTHING TO DO — he is already at Stackyard.'"
+    },
+    {
+      "turn": 96,
+      "player_intent": "take the spot on the wall top by the gate",
+      "planner": "LOCAL APPROACH the wall top by the gate + wait",
+      "narrated": "on the wall top; sow arrives at the gate at dusk",
+      "x_report": "standpoint 'The wall top by the gate'; creature.new mon.boar_sow",
+      "booked": "stays Stackyard, standpoint set; mon.monboar_sow entered",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "T97-T98 shots refused (no bow, dagger out of reach), T99 closes to ENGAGED, T100 kill.",
+      "evidence": "Turn end focus 'The wall top by the gate gave him the whole yard in one look'."
+    },
+    {
+      "turn": 103,
+      "player_intent": "let Marta lead him to the house to have the arm dressed",
+      "planner": "go {new:'the house'}",
+      "narrated": "Marta steers him to the kitchen; Marla dresses the arm; Hosken and Tam stay with the sow",
+      "x_report": "arrive new 'kitchen of Hosken's house off the Hollowfield road' with marta; enter marla",
+      "booked": "created/moved loc.alderwatch.hoskens_house_off_the_hollowfield_road.kitchen_of_hoskens_house_off_the_hollowfield_road; entered marta, hosken, tam_wray, marla",
+      "outcome_class": 1,
+      "error_classes": [
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "T104 Hosken and Tam come in (story catches up); dogs left at the stackyard, T105 pup re-created as mon.creaturepup_at_bench.",
+      "evidence": "Hosken/Tam booked in the kitchen by party-follow while 'Behind them Hosken was already calling Tam over to the sow'. A Hosken's kitchen already exists at loc.flockmaster_hoskens_steading.hoskens_kitchen (see identity; not counted)."
+    },
+    {
+      "turn": 107,
+      "player_intent": "step to the doorway with Hosken",
+      "planner": "local reach 'the doorway with Hosken'",
+      "narrated": "at the door as Hosken pulls the latch; pilgrims come in to the kitchen",
+      "x_report": "arrive loc.alderwatch.hoskens_house_off_the_hollowfield_road with hosken",
+      "booked": "moved to the house node (parent of the kitchen)",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "T108-T110 story stays in the kitchen while WHERE says 'Hosken's house' (parent) — compatible, no contradiction.",
+      "evidence": "Evidence 'Alaric reached the doorway as Hosken pulled the latch'; places 54 (St. Cuthric's at Fenmere created as told place)."
+    },
+    {
+      "turn": 111,
+      "player_intent": "take a corner of the loft and sleep until first light",
+      "planner": "go {new:'a corner of the loft'} + sleep until dawn",
+      "narrated": "Marta up the ladder behind him, night in the loft, wakes; Hosken at the hearth below",
+      "x_report": "arrive new loft (with null); second arrive kitchen 'came down to the kitchen' (narrated false)",
+      "booked": "created/moved loft, then moved kitchen; present []",
+      "outcome_class": 1,
+      "error_classes": [
+        5,
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "T112 player 'I come down the ladder' (engine one step ahead, harmless); X re-enters Hosken and Marta.",
+      "evidence": "Rejected 'expected:arrival_evidence', 'fact:anchor_absent'; travel travellers ['pc']; present_after []."
+    },
+    {
+      "turn": 112,
+      "player_intent": "go to the hazels with Hosken leading",
+      "planner": "LOCAL APPROACH 'the hazels', guide hosken",
+      "narrated": "across the dew to the wall's last corner a hundred paces below the hazels; Tam stays behind",
+      "x_report": "arrive new 'wall's corner below the hazels' (parent loc.alderwatch proposed) with hosken, marta, brother_aldwyn",
+      "booked": "created/moved loc.walls_corner_below_the_hazels (parent realm.valedorn_crown)",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "T113-T114 watch from the wall corner, consistent; Tam correctly absent.",
+      "evidence": "present_after Hosken, Marta Stenn, Brother Aldwyn; places 56. (Same reply: Aldwyn duplicate npc.farmer, see S81-11.)"
+    },
+    {
+      "turn": 115,
+      "player_intent": "follow the pressed lane northeast under the rise",
+      "planner": "go {new:'under the rise along the road's line'}",
+      "narrated": "along the swath to the stile in the field-wall under the rise",
+      "x_report": "arrive new 'the stile in the field-wall under the rise' with hosken, marta, brother_aldwyn",
+      "booked": "created/moved loc.the_stile_in_the_field_wall_under_the_rise; created loc.the_hollow_wood (told)",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "T116 narrator starts at the stile.",
+      "evidence": "places 58."
+    },
+    {
+      "turn": 116,
+      "player_intent": "go to the wood's edge only, look, then back",
+      "planner": "go {new:'the wood's edge'} — dropped by engine rule negation",
+      "narrated": "over the stile, between the larches to the first oaks of the Hollow Wood; churned stretch, snapped ash",
+      "x_report": "arrive loc.the_hollow_wood with marta, hosken, aldwyn (narrated false, paraphrased evidence)",
+      "booked": "nothing; arrive:no_go; stays at the stile; findings dropped",
+      "outcome_class": 3,
+      "error_classes": [
+        6
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 0,
+      "affects_turns": 2,
+      "follow_up": "T117 narrator walks them back over the stile (bridges the gap); T119 player reports the dropped Hollow Wood findings to the Guild.",
+      "evidence": "cmd.interpreted dropped [{type:'go', rule:'negation'}]; correction 'He is still at the stile in the field-wall under the rise; he has not reached the Hollow Wood'."
+    },
+    {
+      "turn": 117,
+      "player_intent": "back over the stile; Hosken to the neighbours, Marta and Alaric to report to the Guild",
+      "planner": "go stile (already there) + intent.set report to the Guild",
+      "narrated": "back over the stile, farewells, the whole road to Alderwatch and up to the Guild hall door",
+      "x_report": "leave hosken, brother_aldwyn; arrive loc.alderwatch with marta (narrated false)",
+      "booked": "leaves applied; arrive:no_go; stays at the stile",
+      "outcome_class": 3,
+      "error_classes": [
+        "N",
+        "P"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 1,
+      "affects_turns": 1,
+      "follow_up": "T118 player restates the journey; journey.continue books the Guild hall.",
+      "evidence": "Engine: 'GOAL NOTED — ... nothing happens until he acts on it'; correction 'he has not reached Alderwatch'; player: 'last turn's narration placed me at the Guild door, but the engine still shows the stile'."
+    },
+    {
+      "turn": 118,
+      "player_intent": "walk with Marta to Alderwatch and into the Guild hall",
+      "planner": "journey.continue to loc.alderwatch.guild_hall (+ quest.turn_in, refused)",
+      "narrated": "road south all day, through the main gate at last light, into the Guild hall; clerk at the counter",
+      "x_report": "arrive loc.alderwatch.guild_hall with marta; person.new clerk (resolved to npc.guild_clerk)",
+      "booked": "moved loc.alderwatch.guild_hall (same id); entered npc.marta, npc.guild_clerk; 600 min travel",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "T119-T120 report filed at the counter; T121 leaves for an inn, consistent.",
+      "evidence": "Turn end at 'Adventurers' Guild hall, Alderwatch'; present Marta Stenn, clerk [npc.guild_clerk]."
+    }
+  ],
+  "unrequested_moves": [],
+  "other_errors": [
+    {
+      "turn": 91,
+      "player_intent": "wait for the boar at her watering, downwind",
+      "planner": "wait",
+      "narrated": "a boar comes down to drink at the runnel",
+      "x_report": "creature.new npc.sow_boar with population realm.valedorn_crown.hedgerows_along_the_south_orchards_of_alderwatch",
+      "booked": "creature rejected (rule population); correction unbooks it",
+      "outcome_class": null,
+      "error_classes": [
+        5
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 1,
+      "affects_turns": 2,
+      "follow_up": "T92 shot books nothing, narrator recasts the boar as shadow; T96 sow booked as mon.monboar_sow.",
+      "evidence": "Issue S81-5."
+    },
+    {
+      "turn": 91,
+      "player_intent": "'my bow ready' (player-invented bow)",
+      "planner": "later use_skill skill null",
+      "narrated": "Alaric with bow and arrows through T100",
+      "x_report": "n/a",
+      "booked": "equipped Starter Dagger only; T97/T98 combat refused out of ENGAGED; T100 dagger Basic Attack",
+      "outcome_class": null,
+      "error_classes": [
+        "N"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 2,
+      "affects_turns": 9,
+      "follow_up": "T104 Marta still plans 'a bow apiece'.",
+      "evidence": "Issue S81-6."
+    },
+    {
+      "turn": 101,
+      "player_intent": "ask Hosken if the sow was his ewe-killer",
+      "planner": "none",
+      "narrated": "Hosken confirms the sow was 'the grey'",
+      "x_report": "thread resolution 'the stackyard beast is dead and identified as Hosken's ewe-killer'",
+      "booked": "rejected engine_owned_combat; false correction 'The engine's fights have killed none of the grey'",
+      "outcome_class": null,
+      "error_classes": [],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "T102 narrator ignores the false correction (engine fact 'status dead' in the same block).",
+      "evidence": "Issue S81-8: engine-generated invalid correction line (rule engine_owned_combat), not a narrator invention; no rubric error class fits."
+    },
+    {
+      "turn": 118,
+      "player_intent": "report the Hollow Wood lane at the Guild",
+      "planner": "quest.turn_in quest null",
+      "narrated": "arrival at the counter",
+      "x_report": "n/a",
+      "booked": "CANNOT TURN IN — no active Guild contract",
+      "outcome_class": null,
+      "error_classes": [
+        "P"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "T119 player gives the report as plain information; ledger takes it.",
+      "evidence": "Issue S81-14."
+    }
+  ],
+  "identity": {
+    "revisits": [
+      {
+        "turn": 81,
+        "place": "loc.marl_pits_where_the_ditch_widens",
+        "same_id": true,
+        "note": "created as told place at T79; first actual arrival uses that id"
+      },
+      {
+        "turn": 90,
+        "place": "loc.alderwatch.hoskens_house_off_the_hollowfield_road.drainage_ditch_below_hoskens_headland",
+        "same_id": true,
+        "note": "return to the T78 ditch; P folded the 'runnel crossing' into this id and the narrator described the spot (gravel, crossing thirty feet off) consistently"
+      },
+      {
+        "turn": 94,
+        "place": "loc.alderwatch.hoskens_house_off_the_hollowfield_road.stackyard",
+        "same_id": true,
+        "note": "created as reported place at T90, arrival uses that id"
+      },
+      {
+        "turn": 107,
+        "place": "loc.alderwatch.hoskens_house_off_the_hollowfield_road",
+        "same_id": true,
+        "note": "doorway reach booked at the house node, parent of the kitchen"
+      },
+      {
+        "turn": 111,
+        "place": "loc.alderwatch.hoskens_house_off_the_hollowfield_road.kitchen_of_hoskens_house_off_the_hollowfield_road",
+        "same_id": true,
+        "note": "back from the loft to the T103 kitchen"
+      },
+      {
+        "turn": 117,
+        "place": "loc.the_stile_in_the_field_wall_under_the_rise",
+        "same_id": true,
+        "note": "'back over the stile' recognised as already there"
+      },
+      {
+        "turn": 118,
+        "place": "loc.alderwatch.guild_hall",
+        "same_id": true,
+        "note": "Guild hall from T7 reused; X's new clerk ref npc.guild_clerk_aldwatch resolved to existing npc.guild_clerk"
+      }
+    ],
+    "duplicates": [
+      {
+        "turn": 103,
+        "place": "loc.alderwatch.hoskens_house_off_the_hollowfield_road.kitchen_of_hoskens_house_off_the_hollowfield_road",
+        "other_id": "loc.flockmaster_hoskens_steading.hoskens_kitchen",
+        "counted": false,
+        "note": "second 'Hosken's kitchen' with the same Marla (npc.marla); the story itself gave Hosken a house off the Hollowfield road distinct in geography from the north-road steading (dealer, T74), so not counted as an engine duplicate in this segment"
+      }
+    ],
+    "wrong_parent": [
+      {
+        "turn": 86,
+        "place": "loc.marl_pits_where_the_ditch_widens.the_alder_larder_behind_the_split_alder",
+        "parent": "loc.marl_pits_where_the_ditch_widens",
+        "note": "told at Hosken's headland fence, half a mile from the pits (S81-2, minor)"
+      }
+    ],
+    "merges": [],
+    "place_count": {
+      "start": 50,
+      "end": 58,
+      "created": [
+        "T86 the_alder_larder_behind_the_split_alder",
+        "T90 stackyard (reported)",
+        "T103 kitchen_of_hoskens_house_off_the_hollowfield_road",
+        "T107 st_cuthrics_at_fenmere (told)",
+        "T111 loft_of_hoskens_house",
+        "T112 walls_corner_below_the_hazels",
+        "T115 the_stile_in_the_field_wall_under_the_rise",
+        "T115 the_hollow_wood (told)"
+      ]
+    }
+  },
+  "people": [
+    {
+      "turn": 90,
+      "person": "Nell (mon.moncreaturenell), Tam's pup (mon.creaturetam_dog)",
+      "issue": "left booked at the alder larder while the story has them along at the ditch (S81-4)",
+      "primary": true,
+      "severity": "minor"
+    },
+    {
+      "turn": 94,
+      "person": "Nell, Tam's pup",
+      "issue": "re-created as mon.creaturenell and mon.creaturepup (second ids)",
+      "primary": false,
+      "severity": "minor"
+    },
+    {
+      "turn": 103,
+      "person": "Hosken (npc.hosken), Tam Wray (npc.tam_wray)",
+      "issue": "carried into the kitchen by party-follow while the story leaves them in the stackyard (S81-9)",
+      "primary": true,
+      "severity": "minor"
+    },
+    {
+      "turn": 105,
+      "person": "Tam's pup",
+      "issue": "third id mon.creaturepup_at_bench in the kitchen; mon.creaturepup left at the stackyard",
+      "primary": false,
+      "severity": "minor"
+    },
+    {
+      "turn": 111,
+      "person": "Marta Stenn, Hosken, Tam Wray",
+      "issue": "dropped from the scene (present []) though told in the loft/kitchen with him; re-entered T112 (S81-10)",
+      "primary": true,
+      "severity": "minor"
+    },
+    {
+      "turn": 112,
+      "person": "Brother Aldwyn (npc.brother_aldwyn)",
+      "issue": "second entity npc.farmer created for him, not present (S81-11)",
+      "primary": true,
+      "severity": "minor"
+    },
+    {
+      "turn": 38,
+      "person": "Hosken (npc.hosken_shed / npc.hosken)",
+      "issue": "carried split; in this segment npc.hosken 'does NOT know his name' (S81-C2)",
+      "primary": true,
+      "severity": "minor"
+    }
+  ],
+  "loops": {
+    "turns": [
+      95,
+      97,
+      98
+    ],
+    "kinds": {
+      "clarify": 0,
+      "payment": 0,
+      "trade": 0,
+      "other": 3
+    },
+    "note": "No CLARIFY/payment/trade loops in 81-120 (the inn CLARIFY loop starts at T122). T95 re-performed an already booked move after the misleading NOT ARRIVED label; T97 and T98 were refused shots with a bow Alaric does not own. T84, T85 and T92 were partly spent on moves/attacks the engine did not book but still advanced the story."
+  },
+  "summary": {
+    "outcome_counts": {
+      "1": 12,
+      "2": 0,
+      "3": 6,
+      "4": 0,
+      "unrequested": 0
+    },
+    "primary_error_classes": {
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 3,
+      "9": 0,
+      "10": 0,
+      "P": 3,
+      "N": 3
+    },
+    "dependent_error_classes": {
+      "8": 1,
+      "P": 2,
+      "N": 1
+    },
+    "other_error_primary_classes": {
+      "5": 1,
+      "N": 1,
+      "P": 1
+    },
+    "issue_severity": {
+      "severe": 0,
+      "medium": 6,
+      "minor": 10
+    },
+    "issues_by_category": {
+      "PLANNER_MISREAD": 4,
+      "PERSON_DUPLICATE": 3,
+      "OTHER": 3,
+      "NARRATOR_INVENTION": 2,
+      "PLACE_GEOGRAPHY": 1,
+      "PERSON_STRAY": 1,
+      "COMPANION_LOST": 1,
+      "BLOCKED_MOVE": 1
+    },
+    "extra_turns": 8,
+    "verdict": "At the end of the segment (T120) Alaric stands in the Adventurers' Guild hall of Alderwatch with Marta; story, booked place (loc.alderwatch.guild_hall), present people and the next narrator block agree, so the game is sensibly continuable. Every whereabouts mismatch in the segment was a refused narrated move (T83, T89, T116, T117) that the correction and next WHERE explained, and the player recovered each within one to two turns; no place was booked twice by the engine and no silent location contradiction survived a turn. The lasting damage is in bookkeeping around the place: the two sheepdogs exist under five ids (three for Tam's pup), Brother Aldwyn has a stray second entity, and the alder larder is filed under the marl pits. The weightiest story-engine divergence is the bow: the narrator lets Alaric shoot arrows while the engine resolves dagger attacks, which cost two refused attack turns and still shapes the party's plans. Engine-side false signals (a 'NOT ARRIVED' label after a good arrival at T94, the negation filter dropping a valid go at T116, the 'killed none of the grey' correction at T101) caused extra turns or noise but no lasting contradiction.",
+    "most_instructive_turns": [
+      {
+        "turn": 116,
+        "reason": "P produced a correct go, but the engine's negation rule dropped it because the sentence contained 'we don't go deep'; the narrated arrival was then refused as no_go and the wood findings discarded, although the player reported them at the Guild three turns later."
+      },
+      {
+        "turn": 83,
+        "reason": "A missed go on 'we work her road back' let the narrator move the party to the larder, the engine refused it, and the narrator obeyed the correction by having Hosken deny the larder exists; it took two more turns (T84 no go, T85 local approach 'They did not go') before an explicit go in T86 reached it."
+      }
+    ]
+  }
+}

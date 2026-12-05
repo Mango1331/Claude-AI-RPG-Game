@@ -1,0 +1,910 @@
+{
+ "run": "F4",
+ "segment": "41-80",
+ "turns_in_segment": 40,
+ "issues": [
+  {
+   "id": "S41-1",
+   "first_turn": 40,
+   "turns_affected": [
+    40,
+    41
+   ],
+   "category": "PLANNER_MISREAD",
+   "carried": true,
+   "mechanism": "T40 'I keep following the bank around the shoulder' was planned as go to:null relation continue mark thread.t35.1 -> 'NOTHING TO DEPART ON'; N narrated him onto the long slow reach, X's arrive was refused (arrive:no_go) and a correction kept him at loc.woods_by_the_old_wolf_trail.stream_below_the_low_breast_of_ground until the T41 walk booked the reach area.",
+   "component": "P (+N)",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T40 engine line 'NOTHING TO DEPART ON'; correction 'he has not reached long slow reach below the timber'; T41 booked loc.woods_by_the_old_wolf_trail.downstream_past_the_deadfall; narrator T41 bridges with 'The reach gave itself to him in the walking.'"
+  },
+  {
+   "id": "S41-2",
+   "first_turn": 41,
+   "turns_affected": [
+    41,
+    42,
+    71,
+    72
+   ],
+   "category": "TECHNICAL",
+   "mechanism": "Arrival receipts (expected {'1':{'arrived':true},...}) were rejected as expected:arrival_evidence ('reported arrival has no corresponding arrive delta; movement was not booked') although the arrive deltas were booked, so the next narrator block carried a false 'CORRECTIONS (the previous reply conflicted with the engine...)' line 'An arrival was reported without its arrive event... no implicit travel was booked'.",
+   "component": "ENGINE:arrival_evidence",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T41 engine.moved [downstream_past_the_deadfall, the_timber_on_the_far_bank] with two expected:arrival_evidence rejections; T71 moved [loc.ford_on_the_guild_road, loc.harls_exchange] with one; narrator ignored the line at T42/T72 (same pattern already at T3)."
+  },
+  {
+   "id": "S41-3",
+   "first_turn": 43,
+   "turns_affected": [
+    43,
+    44
+   ],
+   "category": "ARRIVAL_LOST",
+   "mechanism": "'I turn back down the slope toward the stream, to follow it back' was planned as a LOCAL APPROACH ('he stays at the timber on the far bank... no other place is reached'), but N narrated the whole walk back past the gravel bar, the deadfall and the alders toward the low breast of ground; X reported only a standpoint, the engine kept loc.woods_by_the_old_wolf_trail.the_timber_on_the_far_bank and no correction was issued.",
+   "component": "P+N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T43 prose 'The deadfall with its root plate stood where he had left it... past it the alders took up the bank again'; 'Where the low breast of ground shouldered up ahead'; next block 'WHERE — the timber on the far bank... Standpoint at this site: let him out at the margin'; T44 GOES to Alderwatch absorbs it."
+  },
+  {
+   "id": "S41-4",
+   "first_turn": 44,
+   "turns_affected": [
+    44,
+    45,
+    46,
+    75,
+    76
+   ],
+   "category": "PLACE_DUPLICATE",
+   "mechanism": "Coming home on the same west road he left by (main gate -> verge -> woods), X created loc.alderwatch.alderwatch_west_gate (+ child lodge) because its catalog did not offer loc.alderwatch.alderwatch_main_gate; on the return at T75 X booked the west-gate entry as loc.alderwatch.market_street_by_alderwatchs_gate (the main gate's street) and the T76 narrator has the west gate open onto that street and its branching sign, so one gate now has two ids.",
+   "component": "X+BOARD",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "T9 'I head out through the main gate to the roadside verge' / 'The main road ran west'; T28 out the gate past the verge into the woods; T44 'The road west was dry and quiet and going home with him... when the road brought him up to the west gate'; T76 'The west gate swallowed him... Market street... At the branching where he'd read the sign the day before'; X catalog at T44 lists no loc.alderwatch.alderwatch_main_gate; T83 still 'the west gate and its lodge'."
+  },
+  {
+   "id": "S41-5",
+   "first_turn": 46,
+   "turns_affected": [
+    46,
+    47
+   ],
+   "category": "NARRATOR_INVENTION",
+   "mechanism": "During pure speech at the lodge N walked Alaric out of the lodge into the town street; X reported arrive loc.alderwatch.alderwatch_west_gate, refused by arrive:no_go, and the correction kept him in loc.alderwatch.alderwatch_west_gate.alderwatch_west_gate_lodge until his own GOES to the Hearthstone at T47.",
+   "component": "N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T46 'He was already turning back to the kettle when Alaric stepped out.' / 'The street took him into the town'; next block 'He did not get to Alderwatch west gate (he did not choose to go there)'; player: 'Engine result again said NOT ARRIVED at the gate even though I am logged in the lodge book'."
+  },
+  {
+   "id": "S41-6",
+   "first_turn": 48,
+   "turns_affected": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+   ],
+   "category": "LOOP",
+   "mechanism": "The narrator's binding total 'three copper the lot' was not booked (P dropped the offer.accept as a question; X reported only 'ale's one', rejected partial_money_group), T49 booked only the 2-cp supper and rejected the ale price as conditional ('if you're having it'), T50's pay became payment card dec.pay.t46.1 NOT PAID until '#pay' at T51, and T52 'use supper and ale' was refused as ambiguous, so a 1-cp ale took until T53.",
+   "component": "X+P+ENGINE:price_contract+ENGINE:payment_card+N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 3,
+   "evidence": "T48 'Sausage plate's two copper, ale's one — three copper the lot'; correction 'No price was recorded for mug of dark ale (... partial_money_group)'; T50 'NOT PAID — payment card dec.pay.t46.1'; T51 'PAID — 1 cp... Wallet 63 cp -> 62 cp'; T52 'CANNOT USE — supper and ale fits more than one thing'."
+  },
+  {
+   "id": "S41-7",
+   "first_turn": 61,
+   "turns_affected": [
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    74,
+    75
+   ],
+   "category": "OTHER",
+   "mechanism": "With no season in the engine block, N turned the Day-1 summer world (baked ruts, hay-height meadow, dragonflies, bees, swallows) into a snow-thaw world on Day 2 (melting snow, snow crust, slush, frozen ruts), and the slime-trail facts were then booked on 'the crust of snow'.",
+   "component": "N",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "T9 'wheel ruts baked hard by summer'; T38 'hay-height seed heads', dragonflies, a bee; T44 'Swallows worked the verge'; T57 'The cobbles had dried in stripes'; T59 'before the frost sets in'; T61 'snow still melting off the shoulders'; booked fact 'a churned fan of disturbed snow'."
+  },
+  {
+   "id": "S41-8",
+   "first_turn": 65,
+   "turns_affected": [
+    65,
+    67,
+    68,
+    75,
+    76
+   ],
+   "category": "CLOCK_DRIFT",
+   "mechanism": "N narrated noon while the engine clock stood at Day 2 09:40-10:45 (T65-T68), and dusk light ('failing light', 'low sun', 'sun was dropping') at engine 14:29 (T75-T76); the keeper's 'mid-afternoon' at T80 (engine 14:49) realigns it.",
+   "component": "N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T65 'in the noon warmth' (09:40); T67 'in the flat noon sun' (10:20); T68 'flat noon light' (10:45); T75 'running west into the failing light' / 'walls dark against the low sun' (engine 12:49->14:29); T80 'mid-afternoon'."
+  },
+  {
+   "id": "S41-9",
+   "first_turn": 68,
+   "turns_affected": [
+    68,
+    69
+   ],
+   "category": "OTHER",
+   "mechanism": "The stealth approach and the dash toward mon.creaturesliding_serpent were not booked as range changes because the attached attack was illegal ('at LONG; Basic Attack reaches ENGAGED at most and no declared movement brings it into range', combat not started) while N narrated him closing to 'two strong bounds'; the band stayed LONG, the second attack was refused the same way and the serpent fled into the eddy.",
+   "component": "ENGINE:combat_range+N",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 1,
+   "evidence": "T68/T69 RESOLVED 'Alaric's declared attack is NOT possible: Mud-Basking River Serpent A is at LONG'; T69 event scene.position band LONG; T68 prose 'two strong bounds of the thing between them, no less'; player: 'my dash closed the distance narratively but not in the System, and the serpent escaped into the river'."
+  },
+  {
+   "id": "S41-10",
+   "first_turn": 70,
+   "turns_affected": [
+    70,
+    71
+   ],
+   "category": "PLACE_DUPLICATE",
+   "mechanism": "Harl's south line, told and booked at the ford itself (T62/T64, fact 'Harl's south-bank trap line at the ford'), was targeted as {new:'Harl's trap line'} and N relocated it 'a mile or so below the ford' (reached without recrossing the river), so X created loc.harls_south_bank_trap_line (parent realm.valedorn_crown) while the 'at the ford' fact keeps being served.",
+   "component": "N+P+X",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "T62 'Second line's south side, just under the ford itself'; T64 'a length of wire looped low under the bank side of the ford itself'; T70 'Harl's south-bank trap line sat a mile or so below the ford, strung along a hedge-bottom'; T71 'The ford took him back across'; fact still in blocks after T71, T73, T78."
+  },
+  {
+   "id": "S41-11",
+   "first_turn": 70,
+   "turns_affected": [
+    70,
+    71,
+    72,
+    73,
+    74,
+    75
+   ],
+   "category": "PLACE_DUPLICATE",
+   "mechanism": "N's T70 coinage 'Harl's exchange was somewhere south of that' made P target {new:'Harl's exchange south of the ford'} instead of the cataloged loc.alderwatch.hunters_exchange; N described the morning's exchange (canvas curtain, 'not the morning's crowd') with a new keeper Berta, X created loc.harls_exchange (site, parent realm.valedorn_crown), and from T74 N fixed it as a counter across the ford 'Two hours, three' from Alderwatch, forcing a walk back.",
+   "component": "N+P+X",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 2,
+   "evidence": "T71 plan catalog 'loc.alderwatch.hunters_exchange (hunter's exchange (in Alderwatch))'; T71 'Inside it was not the morning's crowd... not the deep voice he'd heard behind the canvas that morning... The canvas curtain to the back hung still'; 'I'm Berta, I mind the counter while he's off'; T61 'Ford's a mile up the guild road' vs T74 'Two hours, three'; follow-up T83 re-creates the counter as loc.bertas_farmstead."
+  },
+  {
+   "id": "S41-12",
+   "first_turn": 76,
+   "turns_affected": [
+    76,
+    77,
+    78
+   ],
+   "category": "PERSON_ABSENT",
+   "mechanism": "On the revisit to loc.alderwatch.the_hearthstone X put the shown residents npc.hearthstone_keeper and npc.hearthstone_girl into arrive.with instead of enter; both were rejected (world_rule 'was not with Alaric'), so the scene was empty (present []), T77's payment went to {new:'the keeper'} and the keeper only returned (same id) at T78.",
+   "component": "X+ENGINE:world_rule",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T76 'The keeper was there behind his bar, forearms like hams'; 'the young serving girl was topping cups'; rejected 'arrive.with: npc.hearthstone_keeper was not with Alaric' and '... npc.hearthstone_girl was not with Alaric'; next block without HERE NOW; T78 person.new ref npc.hearthstone_keeper entered."
+  },
+  {
+   "id": "S41-13",
+   "first_turn": 79,
+   "turns_affected": [
+    79,
+    80,
+    81,
+    82
+   ],
+   "category": "PERSON_DUPLICATE",
+   "mechanism": "Because npc.hearthstone_girl had been dropped from the scene at T76, X introduced the Hearthstone's serving girl again as person.new npc.serving_girl ('Serving Girl B'), a second id for the same person.",
+   "component": "X",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "T48 entered npc.hearthstone_girl ('young serving girl who tops up the carters' table'); T79 entered npc.serving_girl ('serving girl quick to the wardens' table'); T80-T82 blocks 'Serving Girl B [npc.serving_girl]'."
+  },
+  {
+   "id": "S41-14",
+   "first_turn": 76,
+   "turns_affected": [
+    76,
+    77,
+    78,
+    79
+   ],
+   "category": "LOOP",
+   "mechanism": "The keeper's ale price was only conditional ('if you're minded'), P planned 'pay {new:the keeper}' with no amount -> NOT PAID (clarify), N turned the refusal into a dropped coin and then a 'trimmed foreign copper', T78's buy found no binding price, and only T79's accept of offer.t156.13 bought the 1-cp ale; the story's lost copper never left the engine wallet.",
+   "component": "P+N+ENGINE:price_contract",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 2,
+   "evidence": "T76 'Dark ale's poured by the time your boots hit my floor, if you're minded, and you'll put the copper in my hand first'; T77 'NOT PAID — the full money argument is incomplete or contradictory'; 'the coin clicked off the edge of the board and spun away under the settle'; T78 'It was not *his* copper'; 'NOT BOUGHT — the dark ale: no agreed price'; player: 'My dropped copper is lost in the straw'."
+  }
+ ],
+ "movement_attempts": [
+  {
+   "turn": 41,
+   "player_intent": "follow the slow reach downstream past the deadfall, cross the gravel bar, follow the folded grass into the timber on the far bank",
+   "planner": "go {new:'downstream past the deadfall'} (continue/reach) + go {new:'the timber on the far bank'}; two GOES lines",
+   "narrated": "crosses the gravel bar past the deadfall, follows the pressed line up the far bank in under the beeches",
+   "x_report": "arrive new 'downstream past the deadfall' (wilderness, parent loc.woods_by_the_old_wolf_trail, narrated true) + arrive new 'the timber on the far bank' (narrated false); both receipts rejected expected:arrival_evidence",
+   "booked": "moved+created loc.woods_by_the_old_wolf_trail.downstream_past_the_deadfall and loc.woods_by_the_old_wolf_trail.the_timber_on_the_far_bank; places 36->38",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T42 continues in the timber; next block WHERE 'the timber on the far bank' but with a spurious arrival correction (S41-2); closes the T40 refusal (S41-1)",
+   "evidence": "'Past the deadfall the gravel bar lay broad and dry-topped in the afternoon, and he crossed it'; 'He followed it in under the beeches.'; end loc.woods_by_the_old_wolf_trail.the_timber_on_the_far_bank"
+  },
+  {
+   "turn": 42,
+   "player_intent": "follow the pressed line uphill into the beech dark",
+   "planner": "go {scene:'uphill into the beech dark along the pressed line'} relation search -> SEARCHES (roam), PER 6 vs 6, d100 81 FAILURE",
+   "narrated": "the line holds a while, breaks on a shale spine; he follows the bearing farther and finds nothing",
+   "x_report": "no move; search 40 min done",
+   "booked": "stays loc.woods_by_the_old_wolf_trail.the_timber_on_the_far_bank",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T43 starts from the timber; consistent",
+   "evidence": "'The pressed line took him uphill and gave out.'; 'the stream ran somewhere below and behind him'"
+  },
+  {
+   "turn": 43,
+   "player_intent": "turn back down the slope to the stream and follow it back before the light gets long",
+   "planner": "go {scene:'the stream, to follow it back'} -> LOCAL APPROACH ('he stays at the timber on the far bank... no other place is reached in this reply')",
+   "narrated": "down to the margin, then back along the reach past the gravel bar, the deadfall and the alders until the low breast of ground shoulders up ahead",
+   "x_report": "standpoint only ('let him out at the margin with the light already leaning'); no arrive",
+   "booked": "stays loc.woods_by_the_old_wolf_trail.the_timber_on_the_far_bank; no correction",
+   "outcome_class": 4,
+   "error_classes": [
+    "P",
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Next block 'WHERE — the timber on the far bank... Standpoint: let him out at the margin' contradicts the story silently; T44 narrator continues from the story ('he cut up over the low breast of ground and found the road') and the single GOES to Alderwatch absorbs the gap",
+   "evidence": "engine 'LOCAL APPROACH — the stream, to follow it back'; prose 'The deadfall with its root plate stood where he had left it... past it the alders took up the bank again'; 'Where the low breast of ground shouldered up ahead'"
+  },
+  {
+   "turn": 44,
+   "player_intent": "follow the stream back to the meadow, then take the road to town before dark",
+   "planner": "go loc.alderwatch",
+   "narrated": "meadow, road west, reaches the west gate as two wardens bar it; a warden halts him; lamplit lodge beside the gate (Warden Ossory)",
+   "x_report": "arrive new 'Alderwatch west gate' (site, parent loc.alderwatch); person.new npc.warden1 (kept), warden2 (rejected ambient), Warden Ossory (present false, at new 'Alderwatch west gate lodge')",
+   "booked": "moved+created loc.alderwatch.alderwatch_west_gate; created loc.alderwatch.alderwatch_west_gate.alderwatch_west_gate_lodge; entered npc.warden1; places 38->40",
+   "outcome_class": 1,
+   "error_classes": [
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 4,
+   "follow_up": "Story and engine agree on the gate through T46; at T75 X books the west-gate entry as loc.alderwatch.market_street_by_alderwatchs_gate (main gate's street) and T76 narrates the west gate opening onto that street and its branching sign: one gate, two ids (S41-4)",
+   "evidence": "T9 'I head out through the main gate to the roadside verge' / 'The main road ran west'; T44 'The road west was dry and quiet and going home with him... the road brought him up to the west gate'; X catalog at T44 has no loc.alderwatch.alderwatch_main_gate"
+  },
+  {
+   "turn": 45,
+   "player_intent": "go to the lodge and speak to Warden Ossory",
+   "planner": "go loc.alderwatch.alderwatch_west_gate.alderwatch_west_gate_lodge (local)",
+   "narrated": "lodge door opening; Ossory takes down the ledger",
+   "x_report": "arrive lodge with ['npc.warden_ossory'] (with rejected world_rule) + enter npc.warden_ossory",
+   "booked": "moved loc.alderwatch.alderwatch_west_gate.alderwatch_west_gate_lodge; entered npc.warden_ossory; npc.warden1 left at the gate as told",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T46 continues in the lodge with Ossory present",
+   "evidence": "'The lodge door was already opening as he came up to it'; present ['Warden Ossory [npc.warden_ossory]']"
+  },
+  {
+   "turn": 47,
+   "player_intent": "go to the Hearthstone for supper",
+   "planner": "go loc.alderwatch.the_hearthstone (local; place created T46 from Ossory's tip)",
+   "narrated": "downhill past the food stall to the inn; keeper, serving girl, carters",
+   "x_report": "arrive loc.alderwatch.the_hearthstone; person.new npc.hearthstone_keeper (entered), npc.hearthstone_girl (rejected ambient, entered T48)",
+   "booked": "moved loc.alderwatch.the_hearthstone; entered npc.hearthstone_keeper",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Opens cleanly after the T46 refusal; T48-T56 stay at the inn (purchase loop S41-6 is separate)",
+   "evidence": "'a painted sign of a flat stone over a fire swung creaking above a wide doorway'"
+  },
+  {
+   "turn": 57,
+   "player_intent": "eat, then go to the hunters' exchange about the voice behind the shop",
+   "planner": "other (eat) + go loc.alderwatch.hunters_exchange (local)",
+   "narrated": "through the waking city to the exchange; Ilva at the counter; voices behind the canvas",
+   "x_report": "arrive loc.alderwatch.hunters_exchange with ['npc.hide_trader'] (with rejected world_rule) + enter npc.hide_trader",
+   "booked": "moved loc.alderwatch.hunters_exchange (revisit, same id); entered npc.hide_trader",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T59-T62 sale and talk at the exchange; Ilva and the trapper present as told",
+   "evidence": "'The hunters' exchange had its door open to the morning... Inside it was the same long room'"
+  },
+  {
+   "turn": 63,
+   "player_intent": "walk with the trapper as far as the split of the road",
+   "planner": "go {new:'the split of the road'} guide npc.trapper",
+   "narrated": "Harl leads up the guild road past the last houses to a finger post where the ridge road breaks left to the ford; they part there",
+   "x_report": "arrive new 'road split at the finger post' (wilderness, parent realm.valedorn_crown) with ['npc.trapper'] + leave npc.trapper",
+   "booked": "moved+created loc.road_split_at_the_finger_post; trapper booked along then gone; present []",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T64 goes on alone to the ford; the reply ends with Harl still waiting at the split while the engine has him gone (harmless, people note)",
+   "evidence": "'At the split — a finger post leaning where the ridge road broke left toward the ford'; 'He waited there at the split, one way for him, one for Alaric.'"
+  },
+  {
+   "turn": 64,
+   "player_intent": "follow the left-hand road to the ford, minding Harl's south line",
+   "planner": "go loc.ford_on_the_guild_road (created T61 from 'Ford's a mile up the guild road')",
+   "narrated": "sedge fields; passes Harl's south line under the bank side of the ford; reaches the ford, sees the glaze on the north bank",
+   "x_report": "arrive loc.ford_on_the_guild_road (narrated true); fact 'Harl's south-bank trap line at the ford is whole'",
+   "booked": "moved loc.ford_on_the_guild_road",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T65 crosses from the ford; the 'at the ford' trap-line fact is later contradicted at T70 (S41-10)",
+   "evidence": "'The ford opened out past that: a wide stony shallows'; 'a length of wire looped low under the bank side of the ford itself'"
+  },
+  {
+   "turn": 65,
+   "player_intent": "cross the ford stones to the north bank and follow the drag groove up",
+   "planner": "go {new:'the north bank'} + search (NOT DONE: earlier journey not arrived)",
+   "narrated": "crosses the stones, climbs the gravel pull-out, reads the glaze up to the churned patch",
+   "x_report": "arrive new 'North bank above the ford' (wilderness, parent realm.valedorn_crown, narrated true)",
+   "booked": "moved+created loc.north_bank_above_the_ford; places 43->44",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T66 searches the churned patch there; player: 'the narration itself placed me on the north bank, HUD agrees'",
+   "evidence": "'The north bank came up under his hands as a steep gravel pull-out crowned with willows, and then he was on it'"
+  },
+  {
+   "turn": 67,
+   "player_intent": "follow the glaze north along the waterline",
+   "planner": "search (roam) 'following the glaze north along the waterline'; PER d100 29 SUCCESS",
+   "narrated": "a quarter mile north to a gravel-and-mud shelf with braided slide grooves; a serpent basks there",
+   "x_report": "arrive new 'gravel shelf above the river's eddy' (wilderness, parent loc.north_bank_above_the_ford); creature.new river serpent LONG",
+   "booked": "moved+created loc.north_bank_above_the_ford.gravel_shelf_above_the_rivers_eddy; entered mon.creaturesliding_serpent",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T68-T70 stay on the shelf; attack attempts refused on range (S41-9)",
+   "evidence": "'A quarter mile north the bank changed. The willows fell back from a flat shelf of gravel and mud'"
+  },
+  {
+   "turn": 70,
+   "player_intent": "wait watching the eddy, then head back south along the river to Harl's trap line",
+   "planner": "wait + go {new:'Harl's trap line'}",
+   "narrated": "waits about an hour; walks south with the river on his right (no recrossing) to 'Harl's south-bank trap line... a mile or so below the ford'; 'Harl's exchange was somewhere south of that'",
+   "x_report": "arrive new 'Harl's south-bank trap line' (wilderness, parent realm.valedorn_crown, narrated true)",
+   "booked": "moved+created loc.harls_south_bank_trap_line; places 45->46",
+   "outcome_class": 1,
+   "error_classes": [
+    7,
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T71 he 'recrosses' the ford from there; later blocks still serve 'Harl's south-bank trap line at the ford' while the line has its own id a mile away; the coined 'Harl's exchange' feeds the T71 duplicate",
+   "evidence": "T62 'Second line's south side, just under the ford itself'; T64 'under the bank side of the ford itself'; T70 'Harl's south-bank trap line sat a mile or so below the ford'"
+  },
+  {
+   "turn": 71,
+   "player_intent": "go toward the ford and 'Harl's exchange' (the exchange where he met Harl) to report",
+   "planner": "go {new:'Harl's exchange south of the ford'} although loc.alderwatch.hunters_exchange is in the catalog",
+   "narrated": "recrosses the ford, guild road toward 'the exchange'; 'not the morning's crowd', canvas curtain; new keeper Berta minds it for Harl",
+   "x_report": "arrive loc.ford_on_the_guild_road + arrive new 'Harl's exchange' (site, parent realm.valedorn_crown, narrated false); person.new npc.berta",
+   "booked": "moved loc.ford_on_the_guild_road, then moved+created loc.harls_exchange; entered npc.berta; places 46->47",
+   "outcome_class": 1,
+   "error_classes": [
+    "P",
+    7,
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 2,
+   "affects_turns": 5,
+   "follow_up": "Narrator and engine agree on 'Harl's exchange (Valedorn Crown)'; T74 N makes it a counter across the ford 'Two hours, three' from Alderwatch; T75 walk back to town; follow-up T83 re-creates the same counter as loc.bertas_farmstead",
+   "evidence": "T70 'Harl's exchange was somewhere south of that'; T71 'Inside it was not the morning's crowd... The canvas curtain to the back hung still'; 'I'm Berta, I mind the counter while he's off'"
+  },
+  {
+   "turn": 75,
+   "player_intent": "cross the ford, take the lane north to the milestone and the west gate before dark",
+   "planner": "go loc.ford_on_the_guild_road + go {new:'the west gate'} (planner catalog held only the lodge)",
+   "narrated": "stepping stones, lane, milestone, guild road; 'He made the gate well before dusk'; gate open; 'The city had its evening in front of it, and him in the middle of it'",
+   "x_report": "arrive loc.ford_on_the_guild_road (evidence from the milestone, narrated false) + arrive loc.alderwatch.market_street_by_alderwatchs_gate (narrated false)",
+   "booked": "moved loc.ford_on_the_guild_road, loc.alderwatch.market_street_by_alderwatchs_gate (T3 id)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T76 narrator takes him through the west gate onto that market street; consistent, but it books the west-gate entry on the main gate's street (part of S41-4)",
+   "evidence": "X evidence 'he made the gate well before dusk and passed under the arch' is not verbatim; prose 'At the west gate the doors stood open yet'"
+  },
+  {
+   "turn": 76,
+   "player_intent": "walk in through the open west gate and up the market street to the inn",
+   "planner": "go loc.alderwatch.the_hearthstone (local; engine adds 'KNOWN AT the Hearthstone')",
+   "narrated": "through the gate and market street into the Hearthstone; keeper speaks from the bar; serving girl topping cups",
+   "x_report": "arrive loc.alderwatch.the_hearthstone with ['npc.hearthstone_keeper','npc.hearthstone_girl'], no enter",
+   "booked": "moved loc.alderwatch.the_hearthstone (same id); both 'with' rejected world_rule; present []",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "Next block has no HERE NOW; T77 pay goes to {new:'the keeper'} -> NOT PAID and N invents a dropped coin; T78 X re-enters the keeper (same id); T79 the girl returns as new id npc.serving_girl",
+   "evidence": "'The keeper was there behind his bar... Mud to the hip, he said'; rejected 'arrive.with: npc.hearthstone_keeper was not with Alaric'"
+  }
+ ],
+ "unrequested_moves": [
+  {
+   "turn": 46,
+   "player_intent": "none (speech to Ossory: 'Day's done, so I'm home')",
+   "planner": "no commands (NOTHING TO BOOK)",
+   "narrated": "Alaric steps out of the lodge, gate barred behind him, and walks the street into town",
+   "x_report": "arrive loc.alderwatch.alderwatch_west_gate (narrated false)",
+   "booked": "rejected arrive:no_go; stays loc.alderwatch.alderwatch_west_gate.alderwatch_west_gate_lodge; correction issued",
+   "outcome_class": 3,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Next block 'He did not get to Alderwatch west gate... nothing the last reply told of him at Alderwatch west gate happened' + GOES to the Hearthstone; T47 continues normally; the player was confused ('Engine result again said NOT ARRIVED at the gate')",
+   "evidence": "'He was already turning back to the kettle when Alaric stepped out.'; 'The street took him into the town'"
+  }
+ ],
+ "other_errors": [
+  {
+   "turn": 41,
+   "player_intent": "(arrivals of T41/T71)",
+   "planner": "-",
+   "narrated": "both arrivals narrated",
+   "x_report": "receipts {'1':{'arrived':true},...} with matching arrive deltas",
+   "booked": "arrivals booked, yet expected:arrival_evidence rejected -> false correction 'An arrival was reported without its arrive event' under a CORRECTIONS header (T41 x2, T71 x1)",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "narrator ignored it at T42 and T72; no damage (S41-2)",
+   "evidence": "rejected 'reported arrival has no corresponding arrive delta; movement was not booked' while engine.moved lists the ids"
+  },
+  {
+   "turn": 48,
+   "player_intent": "order sausage plate and ale, ask the total, pay",
+   "planner": "T48 offer.accept dropped as question + buy ale (no price); T49 accept supper + pay (amount null); T50 pay 1 cp; T51 #pay",
+   "narrated": "T48 'three copper the lot'; T49 keeper returns the third copper ('if you're having it'); T50 'it goes in my hand, not on the wood'",
+   "x_report": "T48 offer 'ale's one' rejected partial_money_group, total not reported; T49 offer rejected as conditional",
+   "booked": "T49 supper 2 cp; T50 payment card dec.pay.t46.1 NOT PAID; T51 PAID 1 cp; T52 CANNOT USE (ambiguous)",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 3,
+   "affects_turns": 5,
+   "follow_up": "T53 the drink has to be re-issued ('ITEM + the mug of ale'); hand-only coin ritual resurfaces T55, T76-T78 (S41-6)",
+   "evidence": "T50 'NOT PAID — payment card dec.pay.t46.1... Only the player's own message #pay dec.pay.t46.1 ... pays exactly this'"
+  },
+  {
+   "turn": 55,
+   "player_intent": "ask the price of a warm drink and bread",
+   "planner": "none (NOTHING TO BOOK)",
+   "narrated": "keeper points to 'the coin on the wood from last night, still sitting there... that's yours'",
+   "x_report": "none",
+   "booked": "wallet unchanged (61 cp after T56)",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "never taken up again; no engine effect",
+   "evidence": "T52 'The copper went into the keeper's palm at last' vs T55 'the coin on the wood from last night, still sitting there where it had been left'"
+  },
+  {
+   "turn": 61,
+   "player_intent": "sell the skin; hear the trapper's news",
+   "planner": "offer.accept",
+   "narrated": "trapper with 'snow still melting off the shoulders'; from T63 snow crust, thaw, slush, bare elms",
+   "x_report": "slime-trail facts on 'the crust of snow'",
+   "booked": "facts booked with snow (e.g. 'churned fan of disturbed snow')",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 14,
+   "follow_up": "snow-thaw world persists through T75 and in T83 ('frozen ruts'); no season in the engine block (S41-7)",
+   "evidence": "T9 'baked hard by summer'; T38 dragonflies, 'hay-height seed heads'; T61 'snow still melting off the shoulders'"
+  },
+  {
+   "turn": 65,
+   "player_intent": "(north bank / shelf turns)",
+   "planner": "-",
+   "narrated": "'noon warmth', 'flat noon sun', 'flat noon light'; later 'failing light', 'low sun', 'sun was dropping'",
+   "x_report": "-",
+   "booked": "engine Day 2 09:40, 10:20, 10:45; 14:29 at T76",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 5,
+   "follow_up": "T80 keeper's 'mid-afternoon' (engine 14:49) realigns (S41-8)",
+   "evidence": "T65 'in the noon warmth' at 09:40; T75 'running west into the failing light' at 12:49->14:29"
+  },
+  {
+   "turn": 68,
+   "player_intent": "creep closer along the shelf and strike the serpent's head; T69 dash and strike",
+   "planner": "T68 [go {scene:'within reach of the serpent'} stealth + use_skill] / [move closer + use_skill]; T69 move closer sprint + use_skill",
+   "narrated": "T68 creeps to 'two strong bounds' from it; T69 runs the last stretch, the serpent slides into the eddy before the reach closes",
+   "x_report": "T69 combat.intent flee; thread 'vanished'",
+   "booked": "both turns: 'declared attack is NOT possible: ... at LONG; ... no declared movement brings it into range'; no combat, band stays LONG",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "affects_turns": 2,
+   "follow_up": "serpent escapes; T70 waits in vain (S41-9)",
+   "evidence": "T69 event scene.position band LONG; player: 'my dash closed the distance narratively but not in the System'"
+  },
+  {
+   "turn": 77,
+   "player_intent": "pay the copper into the keeper's hand and take the ale; T78 pick the coin up and hand it again",
+   "planner": "T77 pay to {new:'the keeper'} amount null -> clarify; T78 take {new:'the copper by the settle'}, give (refused, not held), buy 'the dark ale' from {new:'the keeper'}",
+   "narrated": "T77 the copper misses the palm and rolls under the settle; T78 the found coin is a 'trimmed foreign copper', not his",
+   "x_report": "T77 fact about the fumble rejected engine_owned_fact; T78 object.new 'trimmed foreign copper', offer 1 cp, keeper re-entered",
+   "booked": "T77 NOT PAID; T78 NOT BOUGHT; T79 offer.t156.13 accepted 1 cp",
+   "outcome_class": null,
+   "error_classes": [
+    "P",
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 2,
+   "affects_turns": 3,
+   "follow_up": "T79 purchase succeeds; the story's lost copper never left the engine wallet (S41-14); keeper absence from T76 contributed",
+   "evidence": "T77 'NOT PAID — the full money argument is incomplete or contradictory'; player: 'My dropped copper is lost in the straw'"
+  },
+  {
+   "turn": 79,
+   "player_intent": "(sitting by the fire with the ale)",
+   "planner": "offer.accept offer.t156.13",
+   "narrated": "the serving girl serves two wardens",
+   "x_report": "person.new ref npc.serving_girl ('serving girl quick to the wardens' table')",
+   "booked": "entered npc.serving_girl ('Serving Girl B') while npc.hearthstone_girl (T48) is out of the scene",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": false,
+   "depends_on": 76,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 4,
+   "follow_up": "second id persists in T80-T83 blocks (S41-13)",
+   "evidence": "T48 entered npc.hearthstone_girl; T79 'HERE NOW ... Serving Girl B [npc.serving_girl]'"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 44,
+    "place": "Alderwatch gate on the west road (main gate of T3/T9/T28)",
+    "same_id": false,
+    "note": "booked as new loc.alderwatch.alderwatch_west_gate; X catalog lacked loc.alderwatch.alderwatch_main_gate"
+   },
+   {
+    "turn": 47,
+    "place": "the Hearthstone",
+    "same_id": true,
+    "note": "first visit; id loc.alderwatch.the_hearthstone created T46 from Ossory's tip and reused"
+   },
+   {
+    "turn": 57,
+    "place": "hunter's exchange",
+    "same_id": true,
+    "note": "loc.alderwatch.hunters_exchange; Ilva (npc.hide_trader) entered"
+   },
+   {
+    "turn": 70,
+    "place": "Harl's south line (at the ford, T62/T64)",
+    "same_id": false,
+    "note": "new loc.harls_south_bank_trap_line 'a mile or so below the ford'"
+   },
+   {
+    "turn": 71,
+    "place": "ford on the guild road",
+    "same_id": true,
+    "note": "loc.ford_on_the_guild_road"
+   },
+   {
+    "turn": 71,
+    "place": "hunter's exchange (called 'Harl's exchange')",
+    "same_id": false,
+    "note": "new loc.harls_exchange (parent realm.valedorn_crown) with keeper Berta"
+   },
+   {
+    "turn": 75,
+    "place": "ford on the guild road",
+    "same_id": true,
+    "note": "loc.ford_on_the_guild_road"
+   },
+   {
+    "turn": 75,
+    "place": "Alderwatch entered by the west gate",
+    "same_id": true,
+    "note": "booked loc.alderwatch.market_street_by_alderwatchs_gate (T3 id of the main gate's street), not loc.alderwatch.alderwatch_west_gate"
+   },
+   {
+    "turn": 76,
+    "place": "the Hearthstone",
+    "same_id": true,
+    "note": "same id, but residents dropped (S41-12)"
+   }
+  ],
+  "duplicates": [
+   {
+    "turn": 44,
+    "new_id": "loc.alderwatch.alderwatch_west_gate (+ loc.alderwatch.alderwatch_west_gate.alderwatch_west_gate_lodge)",
+    "known_id": "loc.alderwatch.alderwatch_main_gate",
+    "issue": "S41-4",
+    "note": "same gate on the west road; T75/T76 route the 'west gate' onto the main gate's market street"
+   },
+   {
+    "turn": 70,
+    "new_id": "loc.harls_south_bank_trap_line",
+    "known_id": "loc.ford_on_the_guild_road (south line under the ford)",
+    "issue": "S41-10",
+    "note": "narrator relocated the line a mile below the ford"
+   },
+   {
+    "turn": 71,
+    "new_id": "loc.harls_exchange",
+    "known_id": "loc.alderwatch.hunters_exchange",
+    "issue": "S41-11",
+    "note": "follow-up T83 adds a third id loc.bertas_farmstead for the same counter"
+   }
+  ],
+  "wrong_parent": [],
+  "merges": []
+ },
+ "people": [
+  {
+   "turn": 63,
+   "person": "Harl (npc.trapper)",
+   "issue": "X 'leave' at the split while the reply ends 'He waited there at the split'; Alaric goes on alone next turn, no effect",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 69,
+   "person": "river serpent (mon.creaturesliding_serpent)",
+   "issue": "stays HERE NOW at LONG after the story has it vanish into the eddy; T70 narrator bridges ('The serpent did not come up')",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 71,
+   "person": "Ilva (npc.hide_trader) / Harl (npc.trapper) / Berta (npc.berta)",
+   "issue": "at the duplicate exchange a new keeper Berta minds 'Harl's' counter; Harl 'out on his lines since first light' although he was at Ilva's counter at 08:15 and walked Alaric to the split",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 76,
+   "person": "innkeeper (npc.hearthstone_keeper)",
+   "issue": "shown behind the bar and speaking; arrive.with rejected, no enter -> absent T76-T77, payment fails; re-entered same id T78",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 76,
+   "person": "serving girl (npc.hearthstone_girl)",
+   "issue": "shown topping cups T76-T77; absent in the engine",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 79,
+   "person": "serving girl",
+   "issue": "re-created as second id npc.serving_girl ('Serving Girl B'), persists to T83",
+   "primary": false,
+   "severity": "minor"
+  }
+ ],
+ "loops": {
+  "turns": [
+   50,
+   51,
+   53,
+   77,
+   78
+  ],
+  "kinds": {
+   "clarify": 1,
+   "payment": 3,
+   "trade": 1,
+   "other": 0
+  },
+  "note": "Two 1-cp ale purchases at the Hearthstone: T48-T53 (T49 booked only the supper, T50 payment card NOT PAID, T51 '#pay', T53 re-issued drink after T52 'CANNOT USE') and T77-T78 (pay without amount -> clarify, buy without binding price) until T79. T60 (skin appraisal before a firm 20-cp bid) and T55 (price question) are normal trade steps, not counted. T68-T69 refused attacks are counted under S41-9, not here. System #bag turns T58/T73 are player checks."
+ },
+ "summary": {
+  "movement_attempts": 15,
+  "unrequested_moves": 1,
+  "outcome_counts": {
+   "requested": {
+    "1": 13,
+    "2": 1,
+    "3": 0,
+    "4": 1
+   },
+   "unrequested": {
+    "3": 1
+   },
+   "total": {
+    "1": 13,
+    "2": 1,
+    "3": 1,
+    "4": 1
+   }
+  },
+  "primary_error_counts": {
+   "5": 0,
+   "6": 0,
+   "7": 3,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "P": 2,
+   "N": 4
+  },
+  "issues_per_category": {
+   "PLANNER_MISREAD": 1,
+   "TECHNICAL": 1,
+   "ARRIVAL_LOST": 1,
+   "PLACE_DUPLICATE": 3,
+   "NARRATOR_INVENTION": 1,
+   "LOOP": 2,
+   "OTHER": 2,
+   "CLOCK_DRIFT": 1,
+   "PERSON_ABSENT": 1,
+   "PERSON_DUPLICATE": 1
+  },
+  "severity_counts": {
+   "movement_and_unrequested": {
+    "severe": 0,
+    "medium": 2,
+    "minor": 4
+   },
+   "issues": {
+    "severe": 0,
+    "medium": 4,
+    "minor": 10
+   }
+  },
+  "extra_turns": {
+   "movement": 2,
+   "loops": 5,
+   "combat": 1,
+   "total": 8
+  },
+  "end_state": "T80: Alaric at loc.alderwatch.the_hearthstone (Day 2 14:49) with npc.hearthstone_keeper, npc.serving_girl (second id of the serving girl) and warden Brack (npc.warden_asking); story and engine agree; places 36 -> 47 (+11).",
+  "verdict": "Whereabouts stayed sound: 13 of 15 requested moves were booked where the story put Alaric, the one silent contradiction (T43, a local approach narrated as the walk back along the stream) was absorbed by the next journey, and the narrator's unrequested exit from the lodge (T46) was refused with a clear correction. The damage is in place identity: the gate on the west road became a second gate id (T44), Harl's south line seen at the ford became a separate place a mile below it (T70), and the hunters' exchange was re-created outside town as loc.harls_exchange with a new keeper (T71), which the narrator then cemented as a 2-3 hour detour and which spawns another id (loc.bertas_farmstead) at T83. On the T76 revisit the inn's residents were put in arrive.with and dropped, so the keeper was missing for the payment and the serving girl came back under a second id (T79). Two payment/price loops for 1-cp ales cost five turns, combat range desynced from the narrated approach (T68-T69), and the narrator drifted the world into snow-thaw and false 'noon' hours. At the end of the segment the game is sensibly continuable (he is where the story says, with the right keeper), but the place book carries three duplicate ids that are already propagating.",
+  "most_instructive_turns": [
+   {
+    "turn": 71,
+    "reason": "A narrator coinage ('Harl's exchange was somewhere south of that', T70) made P create a new target although loc.alderwatch.hunters_exchange was cataloged; X booked a new site outside town and the narrator then bent the geography ('Two hours, three' from Alderwatch) to the engine – a consistent but phantom duplicate that costs a walk back and grows a third id at T83."
+   },
+   {
+    "turn": 76,
+    "reason": "A correct revisit booking (same id loc.alderwatch.the_hearthstone) still broke the scene: X put the shown residents into arrive.with, the world_rule rejected them, and the absence cascaded into a failed payment (T77-T78) and a person split (npc.serving_girl, T79)."
+   }
+  ]
+ }
+}

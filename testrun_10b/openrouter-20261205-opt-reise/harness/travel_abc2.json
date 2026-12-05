@@ -1,0 +1,34 @@
+{
+  "id": "travel_abc2",
+  "title": "A / C-offen / C-modified — natural long play: getting around, places, people, dungeons",
+  "openRun": {
+    "minTurns": 160
+  },
+  "brief": "Start a genuine Level-1 campaign. Base class for this run: Rogue; select it through the normal creation menu and choose your own two starter skills. Then simply play this world for a long session the way a curious player would, in your own varied way. Get around a lot: walk to particular buildings and spots in town (shops, the market, an inn, the Guild hall, a gate, a yard), go inside and come back out again, leave town along roads and paths, explore the countryside, farms, woods, ruins and caves you hear about or come across, and go into a cave, ruin or dungeon when you find one (step back out when it gets too dangerous). Return now and then to places and people you already know (the same inn, the same shop, the same clearing, someone who helped you). Talk to people, take a small job or a Guild contract if one appeals to you, and take a companion along when someone offers or agrees. Write one short concrete action per message, the way a player types it; a related small action on arrival may share the message. Never narrate an arrival or its result yourself: the newest System result and the HUD say where you are and what happened. If a move was refused or you ended up somewhere else, continue sensibly from where the game says you are. Keep buying, selling, haggling, paying and questions the game asks back short: if one of them has not worked after two tries, drop it and do something else instead of trying again. Keep fights short and step away from danger you cannot handle. Levels and gear are not goals of this session.",
+  "milestones": [
+    {
+      "id": "creation_complete",
+      "goal": "Create a genuine Level-1 Rogue through the ordinary creation menu; choose your own two starter skills.",
+      "maxTurns": 8
+    },
+    {
+      "id": "open_run_duration",
+      "goal": "Play naturally by your own choices for the whole observation window: moves inside towns, into and out of buildings and out into the land, new places and returns to known ones, people and companions, a cave, ruin or dungeon when you find one, and continuing sensibly after a refused or partial move."
+    }
+  ],
+  "focus": [
+    "Where am I really? After every move compare the narration with the System result and the HUD location; note any contradiction in observations.",
+    "Revisits: when you return to a place you already know, note whether the game treats it as the same place (same name in the HUD) or as a new one.",
+    "People and events: note when someone you met seems to be in the wrong place afterwards, or is missing where you left them.",
+    "After a refused or partial move, note whether the game told you clearly where you are and whether you could continue."
+  ],
+  "limits": {
+    "maxTurns": 160,
+    "maxMinutes": 300,
+    "sameFailure": 3
+  },
+  "personas": [
+    "curious adventurer: likes to see new streets, buildings, roads and wild places, talks to the people he meets, takes up small jobs and leads that promise something interesting, goes back to places and people that were useful or friendly, keeps actions short and concrete"
+  ],
+  "exampleMilestone": "open_run_duration"
+}

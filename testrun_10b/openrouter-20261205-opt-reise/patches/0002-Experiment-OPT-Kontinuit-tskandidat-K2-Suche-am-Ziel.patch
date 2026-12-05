@@ -1,0 +1,140 @@
+From 337acff1e907799acb4b30d8de3d136192b6114d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 01:18:03 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?Experiment=20OPT=20Kontinuit=C3=A4tskandida?=
+ =?UTF-8?q?t=20K2:=20Suche=20am=20Ziel=20bekannter=20naher=20Wege=20(Zyklu?=
+ =?UTF-8?q?s=202,=20kein=20Produkt)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Nach zwei explorativen Läufen mit K1 (Seeds 287, 288): "zum bekannten Ort X gehen und dort
+suchen" in einer Nachricht verschob die Suche ("arrival pending"); der Testspieler brauchte
+dafür in K-s287 die Züge 29–40 mehrfach einen eigenen Zug.
+
+- search_there (D2, content/rules.json continuity): seine Suche nach Wegen zu bekannten
+  Orten der Siedlung, in der er steht (außerhalb: zu einem bekannten Ort direkt daneben –
+  Teil, Oberort, Geschwister), ist die Suche am Ziel des letzten Wegs, jetzt aufgelöst
+  (Wurf, Fund dort). Neue oder ferne Ziele, eine ganze Siedlung, ein Dungeon und
+  Händlersuchen warten wie bisher auf die Ankunft.
+- Planner-Gegenprobe auf allen 15 Läufen: 16 Züge, in denen die Suche statt "NOT DONE"
+  jetzt am Ziel gewürfelt wird; sonst gleich zu K1.
+- Release-Profil: wie K1 (einzige zusätzliche rote Prüfung gegenüber caff68c4 bleibt die
+  Replay-Referenz der Schnellläufe); Batch-Korpus +1 erklärte Abweichung (b17-mage#121).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01PT9rq1p7uxBCaQXpznFySW
+---
+ avereth-engine/content/rules.json             |  5 +++--
+ avereth-engine/src/v4/commands.js             | 18 +++++++++++++---
+ .../tests/replay/continuity_candidate.test.js | 21 ++++++++++++++++++-
+ 3 files changed, 38 insertions(+), 6 deletions(-)
+
+diff --git a/avereth-engine/content/rules.json b/avereth-engine/content/rules.json
+index 7cd4ee2f..ad740960 100644
+--- a/avereth-engine/content/rules.json
++++ b/avereth-engine/content/rules.json
+@@ -799,7 +799,7 @@
+     "authority": "open"
+   },
+   "continuity": {
+-    "src": "Continuity candidate (experiment/abc2-reise, OPT): people and places carried through moves as the story shows them. Each switch off = C-offen2 (caff68c4). person_return: a known absent person reported as new with their id, while booked at this place or a place above or within it, is their return (enter); elsewhere the refusal stays (ENT-323, protect107). met_at_arrival: someone reported with him whose recorded place is the destination is there when he arrives. catalog_visited: the places he has stood at in this settlement (or out in this realm) are offered to planner and extractor by their ids. clause_question: a question in a later clause of the sentence does not void the deed quoted before it. within_building (shipped off: player sovereignty, user12_travel): a narrated step into another room of the building he stands in needs no go. local_wild: open country the report hangs in a place of a settlement is an open site there, not wilderness climbed out to the realm. halt_party: who joins or follows him in the reply walks with him to a PULSE halt on the road. report_names: the proper name a report of a known place leads with names that place. head_name: a known place's full name with a locative tail is that place. rest_in_town: a rest or sleep after his ways within the settlement he stands in is booked as told, not held back until the arrival.",
++    "src": "Continuity candidate (experiment/abc2-reise, OPT): people and places carried through moves as the story shows them. Each switch off = C-offen2 (caff68c4). person_return: a known absent person reported as new with their id, while booked at this place or a place above or within it, is their return (enter); elsewhere the refusal stays (ENT-323, protect107). met_at_arrival: someone reported with him whose recorded place is the destination is there when he arrives. catalog_visited: the places he has stood at in this settlement (or out in this realm) are offered to planner and extractor by their ids. clause_question: a question in a later clause of the sentence does not void the deed quoted before it. within_building (shipped off: player sovereignty, user12_travel): a narrated step into another room of the building he stands in needs no go. local_wild: open country the report hangs in a place of a settlement is an open site there, not wilderness climbed out to the realm. halt_party: who joins or follows him in the reply walks with him to a PULSE halt on the road. report_names: the proper name a report of a known place leads with names that place. head_name: a known place's full name with a locative tail is that place. rest_in_town: a rest or sleep after his ways within the settlement he stands in is booked as told, not held back until the arrival. search_there (cycle 2): his search after his ways to known places of the settlement (or next to where he stands, out of one) is the search of the place the last way goes to, resolved now.",
+     "person_return": true,
+     "met_at_arrival": true,
+     "catalog_visited": true,
+@@ -809,6 +809,7 @@
+     "halt_party": true,
+     "report_names": true,
+     "head_name": true,
+-    "rest_in_town": true
++    "rest_in_town": true,
++    "search_there": true
+   }
+ }
+diff --git a/avereth-engine/src/v4/commands.js b/avereth-engine/src/v4/commands.js
+index 4a0acfd6..88953ce0 100644
+--- a/avereth-engine/src/v4/commands.js
++++ b/avereth-engine/src/v4/commands.js
+@@ -1538,7 +1538,7 @@ const HANDLERS = {
+         }
+         // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second roll
+         // and nothing more to find (src/v4/features.js); another focus or method is a new search
+-        const before = envx?.c && envx.dice && c.kind === 'search' ? searchedBefore(s, s.scene.at, String(c.what || c.quote || 'the area')) : null;
++        const before = envx?.c && envx.dice && c.kind === 'search' ? searchedBefore(s, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')) : null;
+         if (before) {
+             return { status: 'resolved', reason: 'searched already', done: true, line: `SEARCHED ALREADY — he searched ${c.what || 'here'} here before (turn ${before.turn}: ${before.success ? 'found what there was to find' : 'found nothing'}), and nothing here has changed since: the same search yields nothing new, no roll, nothing more to take. Looking elsewhere, another way or with a tool is a new search; say plainly that this one is done.` };
+         }
+@@ -1638,7 +1638,7 @@ const HANDLERS = {
+         if (c.kind === 'search' && envx?.dice) {
+             // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second
+             // roll (src/v4/features.js); another focus or method is a new search
+-            const place = s.scene.at;
++            const place = ctx.searchAt || s.scene.at; // continuity candidate D2: the place his last way goes to
+             const focus = String(c.what || c.quote || 'the area');
+             const actor = s.entities.pc?.sheet ? effectiveStats(s.entities.pc.sheet, content).PER ?? 5 : 5;
+             const opposition = content.rules.checks?.difficulty_scores?.moderate ?? 6;
+@@ -2720,8 +2720,20 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
+         const town = settlementOf(s, s.scene.at);
+         const restInTown = !!content.rules?.continuity?.rest_in_town && c.type === 'activity' && RESTING.has(c.kind) && !!town
+             && ctx.auth.gos.every((g) => !g.journey && !g.intent && !g.along && (g.to ? s.places[g.to] && settlementOf(s, g.to) === town : !!g.newName));
+-        const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0 && !restInTown
++        // continuity candidate D2 (continuity.search_there): his search after his ways to known places of the settlement he
++        // stands in (or, out of one, to a known place next to where he stands: a part of it, the place it is part of, a
++        // sibling) is the search of the place the last way goes to – resolved there now (the check, what it finds there),
++        // not held back until the arrival; a way to a new or a far place, or into a whole town, still waits
++        const here = s.scene.at;
++        const nearby = (id) => !!s.places[id] && (town ? settlementOf(s, id) === town
++            : !settlementOf(s, id) && (lineage(s, id).includes(here) || lineage(s, here).includes(id) || (!!s.places[here] && s.places[id].parent === s.places[here].parent)));
++        const lastTo = ctx.auth.gos.at(-1)?.to;
++        const searchThere = !!content.rules?.continuity?.search_there && c.type === 'activity' && c.kind === 'search' && !tradeSearch
++            && ctx.auth.gos.length > 0 && ctx.auth.gos.every((g) => !g.journey && !g.intent && !!g.to && nearby(g.to)) && !!lastTo && !dungeonOf(s, lastTo)
++            && !['settlement', 'region', 'realm'].includes(s.places[lastTo]?.kind); // a whole town is no place to search ("look for the Guild hall")
++        const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0 && !restInTown && !searchThere
+             && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && ctx.auth.gos.every(outInto));
++        ctx.searchAt = searchThere ? lastTo : null;
+         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
+         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them
+         // .278 B1 (1A, GPT-B-02): what halted him on the road came before every later step of the message, the same way
+diff --git a/avereth-engine/tests/replay/continuity_candidate.test.js b/avereth-engine/tests/replay/continuity_candidate.test.js
+index bb732544..9c3f8fa5 100644
+--- a/avereth-engine/tests/replay/continuity_candidate.test.js
++++ b/avereth-engine/tests/replay/continuity_candidate.test.js
+@@ -10,7 +10,7 @@ import { foldChat } from '../../src/host.js';
+ 
+ const U22 = loadChat(new URL('../v4/fixtures/user22_277.jsonl.gz', import.meta.url));
+ const HALL = 'loc.ashbridge.guild_hall';
+-const SWITCHES = ['person_return', 'met_at_arrival', 'catalog_visited', 'clause_question', 'within_building', 'local_wild', 'halt_party', 'report_names', 'head_name', 'rest_in_town'];
++const SWITCHES = ['person_return', 'met_at_arrival', 'catalog_visited', 'clause_question', 'within_building', 'local_wild', 'halt_party', 'report_names', 'head_name', 'rest_in_town', 'search_there'];
+ // within_building (W1) is shipped off: a narrated room change without his own step also moved him where his words kept him
+ // ("I only want to pay. I stay here.", user12_travel; review of .190 G3) – player sovereignty first
+ const SHIPPED_OFF = ['within_building'];
+@@ -177,6 +177,25 @@ test('D1 rest_in_town: a sleep after his way within the town is booked as told;
+     assert.ok(resolved(away).some((x) => /^activity:refused\((?:arrival pending|road halted)\)$/.test(x)), resolved(away).join(' '));
+ });
+ 
++test('D2 search_there (cycle 2): a search after his way to a known place of the town is resolved there now; after a way to a new place or out of the town it waits for the arrival', async () => {
++    const chat = U22.slice(0, 21); // the east gate is known (reported by Maren)
++    const plan = (to) => [
++        { seq: 1, type: 'go', to, quote: 'i walk over to the east gate' },
++        { seq: 2, type: 'activity', kind: 'search', what: 'the gatehouse ground for tracks', minutes: null, until: null, quote: 'search the ground there for tracks' },
++    ];
++    const play = (commands) => playTurn(chat, '*i walk over to the east gate and search the ground there for tracks*', 'Alaric walked over.', { plan: [PLAN(commands)], extract: [EXTRACT({ scene: null, expected: {}, deltas: [] })] });
++    const r = await pair('search_there', () => play(plan('loc.ashbridge.east_gate')));
++    const search = (t) => (t.chat[t.u].extra?.avereth?.events || []).filter((e) => e.t === 'cmd.resolved' && e.d.type === 'activity').map((e) => `${e.d.status}${e.d.reason ? `(${e.d.reason})` : ''}`);
++    const checks = (t) => (t.chat[t.u].extra?.avereth?.events || []).filter((e) => e.t === 'check.recorded' && e.d.search);
++    assert.deepEqual(search(r.on), ['authorized']);
++    assert.equal(checks(r.on)[0]?.d.at, 'loc.ashbridge.east_gate', 'the search is of the place his way goes to');
++    assert.deepEqual(search(r.off), ['refused(arrival pending)']);
++    for (const to of [{ new: 'the old tannery' }, 'realm.duskreach.tannery_run_west_bank_of_ashbridge']) {
++        const x = await cont({ search_there: true }, () => play(plan(to)));
++        assert.ok(search(x).every((v) => /^refused\((?:arrival pending|road halted)\)$/.test(v)), `${JSON.stringify(to)}: ${search(x)}`);
++    }
++});
++
+ test('candidate off = C-offen2: every switch off folds the W1 and G1 turns exactly as with the switches absent', async () => {
+     const allOff = Object.fromEntries(SWITCHES.map((k) => [k, false]));
+     const run = () => turn(U22.slice(0, 7), '*i wait by the counter*', 'Alaric followed the clerk\'s nod through the door behind the counter into the records room.', [],
+-- 
+2.43.0
+

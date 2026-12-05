@@ -1,0 +1,783 @@
+{
+ "run": "F3",
+ "segment": "41-80",
+ "turns_in_segment": 40,
+ "issues": [
+  {
+   "id": "S41-1",
+   "first_turn": 42,
+   "turns_affected": [
+    42,
+    43,
+    44,
+    45
+   ],
+   "category": "PERSON_ABSENT",
+   "mechanism": "X emitted {type:leave, who:npc.etta_gray} at the causeway stop although the prose has her stay there as witness; engine scene.left npc.etta_gray, present [] at loc.causeway_two_hundred_paces_from_the_drowned_tower.",
+   "component": "X",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "'I'll stand here and be your witness from a distance.' (T42); 'Etta's voice followed him the last stretch' (T43); T46 'had turned back toward the ferry landing'."
+  },
+  {
+   "id": "S41-2",
+   "first_turn": 47,
+   "turns_affected": [
+    47,
+    50
+   ],
+   "category": "PLACE_DUPLICATE",
+   "mechanism": "X booked a place report 'Marlow's Folly' as new loc.marlows_folly (site, realm) instead of naming loc.old_drowned_chapel_at_the_marsh_edge, where Alaric stands.",
+   "component": "X",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "T47 'I didn't think the Guild had business at Marlow's Folly'; T50 'or have you done with Marlow's Folly?'; place.created loc.marlows_folly by npc.mage; never travelled to in T47-T83."
+  },
+  {
+   "id": "S41-3",
+   "first_turn": 56,
+   "turns_affected": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "category": "LOOP",
+   "mechanism": "Training request bounced between CLARIFY 'name the skill' and 'name a duration' (T56-T58, second plan at T58 dropped the named skill), then at T60 the train activity was dropped by rule npc_actor; the narrated 2 hours were rejected (time_authority), so neither time nor progress was booked and the clock ran 2 h behind the story until the T65 sleep.",
+   "component": "P+ENGINE:clarify/npc_actor/time_authority",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 4,
+   "evidence": "T58 player: 'the Marsh Station counter-melody, line three, for 2 hours' -> 'What does he train or study?'; T59 '#skills'; T60 dropped rule npc_actor; no skill.progress event; T60 prose 'For two hours they worked'."
+  },
+  {
+   "id": "S41-4",
+   "first_turn": 65,
+   "turns_affected": [
+    65,
+    66
+   ],
+   "category": "BLOCKED_MOVE",
+   "mechanism": "X arrive in new 'small rented room upstairs at the oak-sucker inn' (the paid bed) refused by arrive:no_go; correction says the upstairs events did not happen although the engine booked the sleep in the same turn.",
+   "component": "ENGINE:no_go",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "Correction T65 '...he has not reached small rented room upstairs...'; T66 'Downstairs, the innkeeper was stacking bowls' bridges it."
+  },
+  {
+   "id": "S41-5",
+   "first_turn": 66,
+   "turns_affected": [
+    66,
+    67,
+    68,
+    69,
+    70
+   ],
+   "category": "LOOP",
+   "mechanism": "Sale deferred at T66 ('NOT DONE ... earlier journey has not arrived yet'); at T68 the engine did not accept 'ten silver six the lot' as a 106 cp bid (bid:offer, expected:sale_evidence, coin.gift:engine_booked) and annulled the narrated payment; at T69 the narrator, pushed by the PRICE CONTRACT correction, silently re-priced the same goods to 36 cp, which was booked at T70.",
+   "component": "ENGINE:offer+N",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 3,
+   "evidence": "T68 'ten silver six the lot, one price, all of it mine' + coins handed over; correction 'the last reply's words do not carry the price 106 cp'; T69 'Thirty-six copper total for the lot.'; T70 coin +36."
+  },
+  {
+   "id": "S41-6",
+   "first_turn": 67,
+   "turns_affected": [
+    67,
+    70
+   ],
+   "category": "NARRATOR_INVENTION",
+   "mechanism": "Narrator accepted the player's 'two wolf pelts' and showed two pelts inspected and sold, while the engine held and sold one (obj.loot.feral_wolf.pelt.f x1).",
+   "component": "N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T67 'took the top pelt off the pile ... Then the second one'; T70 engine 'Pelt ×1', prose 'the two skins'."
+  },
+  {
+   "id": "S41-7",
+   "first_turn": 73,
+   "turns_affected": [
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+   ],
+   "category": "PLANNER_MISREAD",
+   "mechanism": "P mapped 'I leave the old boots with her' to drop obj.t143.journeymans_boot_calf_hide (the new boots); engine moved them to npc.tanner_woman; narrator T73 followed the engine, T74 again shows him in new boots.",
+   "component": "P",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "T73 engine '1. DROPS — Journeyman's Boot, calf hide; it stays here'; prose 'the calf-hide boots stayed in her keeping'; T74 prose 'the new-looking boots'; player notes T73/T74; no later object.moved back to pc."
+  },
+  {
+   "id": "S41-8",
+   "first_turn": 74,
+   "turns_affected": [
+    74,
+    76,
+    77,
+    78,
+    79,
+    80
+   ],
+   "category": "PLACE_DUPLICATE",
+   "mechanism": "Narrator (dealer) gave Hosken a new address and X created loc.alderwatch.hoskens_house_off_the_hollowfield_road (site, parent loc.alderwatch) instead of loc.flockmaster_hoskens_steading; P routed T76 to it; from T77 the story treats it as the same household, and new sub-places (drainage ditch T78) and a new dog id hang on the duplicate.",
+   "component": "N+X",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "T74 'Keeps a house off the Hollowfield road ... Half a mile past where the road forks at the millstone'; T29 steading via the north road two miles; T77 'older and broader in daylight than he had been at his own table', 'Even the dog remembers you', thread quote 'the table again, and Marla's kettle'; mon.creaturehosken_yard_dog new while mon.creaturesheepdog stays at the steading."
+  },
+  {
+   "id": "S41-9",
+   "first_turn": 80,
+   "turns_affected": [
+    80,
+    81
+   ],
+   "category": "BLOCKED_MOVE",
+   "mechanism": "P turned the invitations into a prerequisite (after:'Hosken and Tam agree to come along'); the engine's condition check refused X's correctly evidenced arrival at the engine-scripted stop 'bank slide on the ditch-run' (arrive:passage), plus the dependent creature, slide-sign thread, tuft fact and 15 min travel.",
+   "component": "P+ENGINE:passage(condition)",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "Correction 'he waited for Hosken and Tam agree to come along before going, which the reply does not show happen first'; prose 'Hosken ... turned downstream along the bank. Tam whistled the pup in close and followed'; T81 bridged and booked loc.marl_pits_where_the_ditch_widens."
+  },
+  {
+   "id": "S41-10",
+   "first_turn": 77,
+   "turns_affected": [
+    77
+   ],
+   "category": "OTHER",
+   "mechanism": "Thread with Hosken's ewe deaths rejected (engine_owned_combat) and the narrator told that no ewes were killed, contradicting the three-ewe loss established T27-T34; narrator ignored it.",
+   "component": "ENGINE:engine_owned_combat",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "Correction T77 'The engine's fights have killed none of the ewe...'; T78 'Two of the three came down to drink of a morning and didn't come up again.'"
+  },
+  {
+   "id": "S41-11",
+   "first_turn": 38,
+   "turns_affected": [
+    77,
+    78,
+    79,
+    80
+   ],
+   "category": "PERSON_DUPLICATE",
+   "carried": true,
+   "mechanism": "X person.new npc.hosken ('Hosken', flockmaster) at T38 although the same man was already npc.hosken_shed (farmer, T29); in this segment npc.hosken enters at the duplicate house (T77) and joins the party (T80).",
+   "component": "X",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "entity.created npc.hosken_shed (turn 26 engine) and npc.hosken (turn 35 engine); T77 entered ['npc.hosken']; T80 'PARTY — Hosken joined the party.'"
+  },
+  {
+   "id": "S41-12",
+   "first_turn": 76,
+   "turns_affected": [
+    76,
+    77
+   ],
+   "category": "PERSON_DUPLICATE",
+   "mechanism": "X creature.new creature.hosken_yard_dog -> mon.creaturehosken_yard_dog for the bitch that recognises him from the steading (mon.creaturesheepdog), a consequence of moving Hosken's household to the duplicate place.",
+   "component": "X",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "T77 'She knew him ... some old kitchen-smell of pan fat and two days gone still on his coat'; T37 eggs 'fried in the pan fat' at the steading."
+  }
+ ],
+ "movement_attempts": [
+  {
+   "turn": 42,
+   "player_intent": "walk out by the causeway path to the tower with Etta guiding",
+   "planner": "go loc.old_drowned_chapel_at_the_marsh_edge, relation reach, guide npc.etta_gray",
+   "narrated": "walked the causeway with Etta; she stopped 200 paces short and stayed as witness; he stands before the open archway",
+   "x_report": "arrive new 'Causeway two hundred paces from the drowned tower' (wilderness, realm) with Etta, then leave npc.etta_gray",
+   "booked": "partial: loc.causeway_two_hundred_paces_from_the_drowned_tower (new); missed chapel cls unconfirmed; present []",
+   "outcome_class": 2,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "affects_turns": 1,
+   "follow_up": "T43 walks the last 200 paces and is booked in the chapel; narrator still has Etta calling from the causeway (T43-T45) although the engine dropped her at T42; T46 story sends her back toward the ferry, re-aligning story and engine.",
+   "evidence": "Prose: 'Etta stopped two hundred paces out and would come no closer.' / 'I'll stand here and be your witness from a distance.' X: {type:leave, who:npc.etta_gray}; events scene.entered + scene.left npc.etta_gray; present_after []; next WHERE 'Causeway two hundred paces from the drowned tower' + 'GOES — to Old drowned chapel'."
+  },
+  {
+   "turn": 43,
+   "player_intent": "walk the last 200 paces alone and go in through the archway",
+   "planner": "go loc.old_drowned_chapel_at_the_marsh_edge relation enter, alone; search",
+   "narrated": "through the archway into the roofless round nave; finds crypt lid, prints, bell",
+   "x_report": "arrive loc.old_drowned_chapel_at_the_marsh_edge (existing id from T39)",
+   "booked": "loc.old_drowned_chapel_at_the_marsh_edge (same id as the reported place)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T44-T61 all play in the chapel; narrator and WHERE agree throughout.",
+   "evidence": "X arrive at 'loc.old_drowned_chapel_at_the_marsh_edge', evidence 'The archway was tall enough to stoop through. Inside, the tower opened wider...'; places 40 (no new id for the 'drowned tower')."
+  },
+  {
+   "turn": 45,
+   "player_intent": "crouch at the waterline to examine the temple-road seal (borderline local move toward the flooded shaft)",
+   "planner": "nothing (plan []), NOTHING TO BOOK",
+   "narrated": "examines the seal 'up close' from the crypt mouth; no descent into the shaft narrated",
+   "x_report": "no move",
+   "booked": "stays loc.old_drowned_chapel_at_the_marsh_edge (shaft loc...flooded_crypt_shaft not entered)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T46 'the man crouched at a crypt', T47 'step away from the shaft': story keeps him in the nave, as booked.",
+   "evidence": "Narrator T45: 'The seal sat under his eye'; booked moved []; next WHERE 'Old drowned chapel at the marsh edge'."
+  },
+  {
+   "turn": 47,
+   "player_intent": "step away from the shaft and keep to the wall",
+   "planner": "go {scene:'the wall, away from the shaft'} -> LOCAL APPROACH",
+   "narrated": "puts a fallen block of the nave between himself and the shaft",
+   "x_report": "standpoint only (expected standpoint)",
+   "booked": "same place, focus 'put a fallen block of the nave between himself and the shaft'",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Standpoint carried in every WHERE block T48-T61.",
+   "evidence": "Turn end focus: 'put a fallen block of the nave between himself and the shaft'."
+  },
+  {
+   "turn": 62,
+   "player_intent": "agree tomorrow's lesson, walk back to town, lodge at the inn, sleep",
+   "planner": "go loc.alderwatch; buy bed; sleep until morning",
+   "narrated": "leaves the chapel, walks back; reaches Alderwatch west gate at dusk; warden asks his business",
+   "x_report": "arrive loc.alderwatch.alderwatch_west_gate (narrated true)",
+   "booked": "loc.alderwatch.alderwatch_west_gate (existing id from T28); lodging and sleep NOT DONE",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "affects_turns": 1,
+   "follow_up": "T63 he enters the town and reaches an inn; player understood the deferral.",
+   "evidence": "Engine: '2. NOT DONE — \"lodging at the inn\": the earlier journey has not arrived yet.' Player note: 'Lodging refused because I was still on the road — arrival pending; must enter town first, then buy lodging.' Next WHERE 'Alderwatch west gate (Alderwatch)'."
+  },
+  {
+   "turn": 63,
+   "player_intent": "come in through the gate before the bar goes up, back to the inn",
+   "planner": "go loc.alderwatch relation enter",
+   "narrated": "through the gate, through evening streets, into the oak-sucker inn ('The inn he knew from the day before')",
+   "x_report": "arrive loc.alderwatch; arrive new 'oak-sucker inn on the lane below the tower' (interior, parent loc.alderwatch)",
+   "booked": "loc.alderwatch -> loc.alderwatch.oak_sucker_inn_on_the_lane_below_the_tower (new); also created hunter's exchange (reported)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T64-T65 stay in the inn; no earlier inn id existed, so no duplicate (the 'knew from the day before' line is unfounded narrator colour without engine effect).",
+   "evidence": "Created 'loc.alderwatch.oak_sucker_inn_on_the_lane_below_the_tower (interior, parent loc.alderwatch)'; places 42->44."
+  },
+  {
+   "turn": 66,
+   "player_intent": "go to the hunter's exchange on Greenlane and ask the dealer's price",
+   "planner": "go loc.alderwatch.hunters_exchange_on_greenlane; sell pelt qty 2 (deferred)",
+   "narrated": "walks to Greenlane, enters the long low hall; dealer greets him",
+   "x_report": "arrive loc.alderwatch.hunters_exchange_on_greenlane",
+   "booked": "loc.alderwatch.hunters_exchange_on_greenlane (same id created as reported at T63)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "The sale part was deferred ('NOT DONE ... the earlier journey has not arrived yet') and had to be re-asked at T67 (counted under loops, not as a move error).",
+   "evidence": "Player note: 'Last turn the sell was refused as arrival pending though the HUD already placed me at the exchange'."
+  },
+  {
+   "turn": 71,
+   "player_intent": "step out and go two doors down to the tanner's, boots sold out the back",
+   "planner": "go loc.alderwatch.tanners_shop_two_doors_down_from_the_exchange",
+   "narrated": "into the shop front, sent through to the back yard to the tanner woman",
+   "x_report": "arrive tanner's shop (existing, reported T68); arrive new 'tanner's back yard' (site, parent the shop)",
+   "booked": "loc.alderwatch.tanners_shop_two_doors_down_from_the_exchange.tanners_back_yard",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T72 purchase at the same place; consistent.",
+   "evidence": "Created 'tanners_back_yard (site, parent loc.alderwatch.tanners_shop_two_doors_down_from_the_exchange)'; present tanner [npc.tanner_woman]."
+  },
+  {
+   "turn": 73,
+   "player_intent": "leave old boots with her and head back to Greenlane",
+   "planner": "drop obj.t143.journeymans_boot_calf_hide (the NEW boots); go loc.alderwatch.hunters_exchange_on_greenlane",
+   "narrated": "back two doors to the Exchange; dealer and Marta there",
+   "x_report": "arrive loc.alderwatch.hunters_exchange_on_greenlane",
+   "booked": "loc.alderwatch.hunters_exchange_on_greenlane (same id)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Move itself consistent; the boot misread of this turn is recorded under other_errors (T73).",
+   "evidence": "Booked moved ['loc.alderwatch.hunters_exchange_on_greenlane']; present dealer + Marta."
+  },
+  {
+   "turn": 76,
+   "player_intent": "set off with Marta along the Hollowfield road to Hosken's place",
+   "planner": "go loc.alderwatch.hoskens_house_off_the_hollowfield_road, guide npc.marta",
+   "narrated": "out under the wall arch, Hollowfield road, millstone fork, a quarter mile on Hosken's house",
+   "x_report": "arrive loc.alderwatch.hoskens_house_off_the_hollowfield_road with npc.marta; creature.new yard dog",
+   "booked": "loc.alderwatch.hoskens_house_off_the_hollowfield_road (the T74 id) with Marta",
+   "outcome_class": 1,
+   "error_classes": [
+    7
+   ],
+   "primary": false,
+   "depends_on": 74,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 5,
+   "follow_up": "T77-T80 the story treats this house as the farm he visited T29-T37 (dog remembers him, Hosken 'at his own table', 'Marla's kettle'), while the engine keeps loc.flockmaster_hoskens_steading as a separate place; sub-places (drainage ditch) now hang under the duplicate.",
+   "evidence": "Story/booking/WHERE agree on 'Hosken's house off the Hollowfield road (Alderwatch)'; duplicate of loc.flockmaster_hoskens_steading (see other_errors T74)."
+  },
+  {
+   "turn": 77,
+   "player_intent": "walk up to the gate, let the dog smell his hand, call out",
+   "planner": "go {scene:'the gate'} -> LOCAL APPROACH",
+   "narrated": "at the gate's latch-side; Hosken comes round the house",
+   "x_report": "enter npc.hosken",
+   "booked": "same place, focus 'up the path to the gate's latch-side'; present Marta Stenn, Hosken [npc.hosken]",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T78 continues from the gate.",
+   "evidence": "Turn end focus 'up the path to the gate's latch-side'."
+  },
+  {
+   "turn": 78,
+   "player_intent": "walk in and have Hosken show where the ewe died",
+   "planner": "go {new:'inside Hosken's, where the ewes are'} relation enter",
+   "narrated": "led past the fold along the headland to the trampled bank of a drainage ditch; Tam Wray arrives over the stile",
+   "x_report": "arrive new 'drainage ditch below Hosken's headland' (wilderness, parent Hosken's house) with Marta, Hosken",
+   "booked": "loc.alderwatch.hoskens_house_off_the_hollowfield_road.drainage_ditch_below_hoskens_headland (new site under the duplicate house)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T79 narrator keeps them at the trampled bank; WHERE agrees.",
+   "evidence": "X evidence 'He stopped where the bank was trampled bare. \"There.\"'; places 48->49; present Marta, Hosken, Tam Wray, pup."
+  },
+  {
+   "turn": 80,
+   "player_intent": "walk the ditch-run with Hosken and Tam toward the marl pits",
+   "planner": "party invite Hosken, invite Tam; go loc.marl_pits_where_the_ditch_widens with after:'Hosken and Tam agree to come along', guide npc.hosken",
+   "narrated": "Hosken leads downstream, Tam and Marta follow; halfway a fresh bank slide blocks the track (engine had scripted 'on the way something stops him')",
+   "x_report": "arrive new 'bank slide on the ditch-run' (wilderness, realm) step 3, after 'Hosken turned downstream along the bank and led the walk, Tam and Marta following', with Hosken, Tam, Marta",
+   "booked": "REFUSED arrive:passage (condition) -> stays at drainage ditch below Hosken's headland; also rejected creature.new mon.hosken_bitch, thread (slide sign), fact (fence_wire_tuft), time travel_time",
+   "outcome_class": 3,
+   "error_classes": [
+    6,
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Next WHERE: 'He did not get to bank slide on the ditch-run (what his way waited for did not happen first)... Open by showing him where he actually is'; T81 player speaks from the slide, narrator bridges ('led them back up to the field edge, then along the headland to a gate') and the marl pits arrival is booked with all companions. The slide clue and the old dog stay unbooked.",
+   "evidence": "Correction: 'he waited for Hosken and Tam agree to come along before going, which the reply does not show happen first; he did not get there.' Engine line 1-2: 'PARTY — Hosken joined the party. / PARTY — Tam Wray joined the party.' Prose: 'Hosken ... turned downstream along the bank. Tam whistled the pup in close and followed'."
+  }
+ ],
+ "unrequested_moves": [
+  {
+   "turn": 65,
+   "player_intent": "(not requested) pay for stew, eat, sleep until morning — narrator puts him in his rented room upstairs",
+   "planner": "offer.accept supper 1 cp; sleep until morning (845 min booked)",
+   "narrated": "in the small room upstairs: girl brings the tray, he eats, sleeps, wakes on Day 3",
+   "x_report": "arrive new 'small rented room upstairs at the oak-sucker inn' (interior, parent the inn), narrated true; person.new serving girl",
+   "booked": "REFUSED arrive:no_go -> stays loc.alderwatch.oak_sucker_inn_on_the_lane_below_the_tower; sleep booked (Day 3 08:00)",
+   "outcome_class": 3,
+   "error_classes": [
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T66 narrator bridges smoothly ('Downstairs, the innkeeper was stacking bowls'); no lasting effect. The correction wrongly says what happened upstairs 'did not happen' although the engine itself booked the sleep.",
+   "evidence": "Correction: 'he has not reached small rented room upstairs at the oak-sucker inn, and what the last reply had happen to him there did not happen.' Player bought 'bed and supper brought up' (T64) and wrote 'when the girl brings it up, I eat and then sleep'."
+  }
+ ],
+ "other_errors": [
+  {
+   "turn": 47,
+   "player_intent": "(no move) elder names the tower 'Marlow's Folly'",
+   "planner": "-",
+   "narrated": "elder: 'I didn't think the Guild had business at Marlow's Folly.'",
+   "x_report": "place reported 'Marlow's Folly' (by npc.mage, how told)",
+   "booked": "created loc.marlows_folly (site, parent realm.valedorn_crown) — a second id for the chapel he stands in",
+   "outcome_class": null,
+   "error_classes": [
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Dormant: never used as a travel target in T47-T83; T50 elder again uses the name for this tower.",
+   "evidence": "T50: 'will you go down that shaft again, or have you done with Marlow's Folly?'; place.created loc.marlows_folly; places 41->42."
+  },
+  {
+   "turn": 56,
+   "player_intent": "(no move) book the counter-melody training",
+   "planner": "T56 train, learn null -> CLARIFY skill; T57 learn 'ward', minutes null -> CLARIFY duration; T58 second plan drops the named skill -> CLARIFY skill again; T60 activity dropped by rule npc_actor",
+   "narrated": "T60 'For two hours they worked' (lines four to six learned)",
+   "x_report": "time 120 min (rejected time_authority)",
+   "booked": "nothing: no train activity, no skill progress, no time",
+   "outcome_class": null,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 4,
+   "affects_turns": 5,
+   "follow_up": "Story believes two hours of training and six of eight lines learned; engine has neither the time (clock 2 h behind story until the T65 sleep) nor any progress; no correction told narrator or player.",
+   "evidence": "System T58: 'What does he train or study? Name the Skill or the technique.' after the player wrote 'the Marsh Station counter-melody, line three, for 2 hours'; T59 '#skills'; T60 cmd.interpreted dropped [{type:activity, rule:npc_actor, quote:'he trains me in the Marsh Station counter-melody for 2 hours'}]; delta.rejected time_authority 'No chosen activity or established event accounts for this elapsed time.'"
+  },
+  {
+   "turn": 67,
+   "player_intent": "(no move) sell 'two wolf pelts'",
+   "planner": "sell pelt qty 2 at T66, qty 1 at T68",
+   "narrated": "dealer inspects 'the top pelt ... Then the second one' and at T70 hangs 'the two skins'",
+   "x_report": "-",
+   "booked": "engine holds and sells only 1 pelt (obj.loot.feral_wolf.pelt.f; the other was sold to npc.hunter_stall at T25)",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Inventory mismatch ends with the sale at T70; no later effect read.",
+   "evidence": "T70 engine: 'SELLS — F-Rank Feral Wolf Pelt ×1, F-Rank Feral Wolf Fang ×6'; T70 prose: 'the two skins carried hanging to the rail'."
+  },
+  {
+   "turn": 68,
+   "player_intent": "(no move) accept the dealer's 'ten silver six' for pelts and fangs",
+   "planner": "sell fangs min 36 + pelt min 70; engine: pelt SELLS if buyer pays at least 106 cp",
+   "narrated": "dealer says 'ten silver six the lot, one price, all of it mine' and pays out the coins",
+   "x_report": "expected sold price_cp 106",
+   "booked": "REFUSED (bid:offer, coin.gift:engine_booked, expected:sale_evidence, object.move:pc_inventory x2): nothing sold; T69 dealer re-prices to 36 cp; T70 sold for 36 cp",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 3,
+   "affects_turns": 3,
+   "follow_up": "The engine did not read 'ten silver six' as 106 cp; under the PRICE CONTRACT correction the T69 narrator silently replaced the agreed 106 cp with 'Thirty-six copper total for the lot', which the player then accepted (T70).",
+   "evidence": "Correction T68: 'the last reply's words do not carry the price 106 cp. Nothing was sold'; T69 prose: 'twenty-two copper for the pair of pelts and fourteen for the fangs. Thirty-six copper total for the lot.'; coin.changed +36."
+  },
+  {
+   "turn": 73,
+   "player_intent": "(no move part) leave the OLD boots with the tanner",
+   "planner": "drop obj.t143.journeymans_boot_calf_hide (the new boots bought at T72)",
+   "narrated": "'the calf-hide boots stayed in her keeping' (following the engine line), contradicting T72 where he put them on; T74 Marta sees 'the new-looking boots'",
+   "x_report": "-",
+   "booked": "object.moved obj.t143.journeymans_boot_calf_hide -> tanners_back_yard -> npc.tanner_woman",
+   "outcome_class": null,
+   "error_classes": [
+    8,
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 8,
+   "follow_up": "Player confused (T73/T74 notes) and plans to 'call for them'; the boots never return to him in the event log.",
+   "evidence": "Plan quote 'I leave the old boots with her'; engine '1. DROPS — Journeyman's Boot, calf hide; it stays here'; player note T74: 'Note contradiction ... she kept the new ones? Will call for boots before leaving town.'"
+  },
+  {
+   "turn": 74,
+   "player_intent": "(no move) ask whether Hosken keeps a house or yard in town",
+   "planner": "nothing",
+   "narrated": "dealer: 'Keeps a house off the Hollowfield road ... Half a mile past where the road forks at the millstone.'",
+   "x_report": "place new (reported)",
+   "booked": "created loc.alderwatch.hoskens_house_off_the_hollowfield_road (site, parent loc.alderwatch) although Hosken's home is loc.flockmaster_hoskens_steading (T24/T29-T37)",
+   "outcome_class": null,
+   "error_classes": [
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 7,
+   "follow_up": "T76 he is booked there; T77 the story makes it the same farm (dog remembers him, Hosken 'at his own table', 'Marla's kettle'); T78/T79 new ditch and marl-pits places hang on the duplicate.",
+   "evidence": "T29 steading: 'walk the north road two miles to the kink at the split-rail fence and stone trough, then take the steading off the left'; T77: 'older and broader in daylight than he had been at his own table'; 'Even the dog remembers you'; rejected thread T77 quote '...then it's the table again, and Marla's kettle'."
+  },
+  {
+   "turn": 77,
+   "player_intent": "(no move) Hosken offers to show where the ewe died",
+   "planner": "-",
+   "narrated": "Hosken's ewe losses (premise of the Guild contract since T7-T34)",
+   "x_report": "thread request (rejected rule engine_owned_combat)",
+   "booked": "correction to narrator that no ewes were killed",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Narrator ignores the correction at T78 ('Two of the three came down to drink ... and didn't come up again'); no player-visible effect.",
+   "evidence": "Correction: 'The engine's fights have killed none of the ewe: the deaths the last reply told of beyond that did not happen, and nothing remembers them.'"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 43,
+    "place": "Old drowned chapel at the marsh edge (the 'drowned tower')",
+    "same_id": true,
+    "note": "reported at T39, reached under the same id loc.old_drowned_chapel_at_the_marsh_edge"
+   },
+   {
+    "turn": 62,
+    "place": "Alderwatch west gate",
+    "same_id": true,
+    "note": "loc.alderwatch.alderwatch_west_gate from T28"
+   },
+   {
+    "turn": 63,
+    "place": "Alderwatch",
+    "same_id": true,
+    "note": "loc.alderwatch"
+   },
+   {
+    "turn": 66,
+    "place": "hunter's exchange on Greenlane",
+    "same_id": true,
+    "note": "reported T63, reached under the same id"
+   },
+   {
+    "turn": 71,
+    "place": "tanner's shop two doors down",
+    "same_id": true,
+    "note": "reported T68, reached under the same id"
+   },
+   {
+    "turn": 73,
+    "place": "hunter's exchange on Greenlane",
+    "same_id": true,
+    "note": "return to loc.alderwatch.hunters_exchange_on_greenlane"
+   },
+   {
+    "turn": 76,
+    "place": "Hosken's home/farm (visited T29-T37 as Flockmaster Hosken's steading)",
+    "same_id": false,
+    "note": "booked as new loc.alderwatch.hoskens_house_off_the_hollowfield_road (created T74); story at T77 treats it as the same household (dog, table, Marla)"
+   },
+   {
+    "turn": 81,
+    "place": "marl pits where the ditch widens",
+    "same_id": true,
+    "note": "follow-up: reported T79, reached under the same id"
+   }
+  ],
+  "duplicates": [
+   {
+    "turn": 47,
+    "new_id": "loc.marlows_folly",
+    "existing_id": "loc.old_drowned_chapel_at_the_marsh_edge",
+    "note": "elder's name for the tower he stands in; dormant"
+   },
+   {
+    "turn": 74,
+    "new_id": "loc.alderwatch.hoskens_house_off_the_hollowfield_road",
+    "existing_id": "loc.flockmaster_hoskens_steading",
+    "note": "active from T76; sub-place drainage_ditch_below_hoskens_headland created under it at T78"
+   }
+  ],
+  "wrong_parent": [
+   {
+    "turn": 74,
+    "id": "loc.alderwatch.hoskens_house_off_the_hollowfield_road",
+    "parent": "loc.alderwatch",
+    "note": "story places it outside the walls ('out under the wall arch', half a mile past the millstone fork); part of the T74 duplicate, not a separate issue"
+   }
+  ],
+  "merges": []
+ },
+ "people": [
+  {
+   "turn": 42,
+   "person": "Etta Gray [npc.etta_gray]",
+   "issue": "story keeps her standing on the causeway as witness (T42-T45); X 'leave' removed her from the causeway scene; T46 story walks her back toward the ferry",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 46,
+   "person": "elder [npc.mage] and junior [npc.companion]",
+   "issue": "booked into the chapel scene while still halfway along the causeway (X said present false, at the causeway); LONG band bridges it and they reach the forecourt at T47; harmless",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 77,
+   "person": "Hosken [npc.hosken] vs farmer [npc.hosken_shed]",
+   "issue": "carried person duplicate from T38; npc.hosken now appears at the duplicate house and joins the party (T80) while npc.hosken_shed remains the steading's farmer",
+   "primary": false,
+   "severity": "medium"
+  },
+  {
+   "turn": 76,
+   "person": "Hosken's dog [mon.creaturehosken_yard_dog] vs [mon.creaturesheepdog]",
+   "issue": "same bitch that 'knew him' (pan-fat smell from Marla's breakfast) gets a new creature id at the duplicate house",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 80,
+   "person": "Hosken's old bitch (Belle)",
+   "issue": "narrated with the party at the slide; creature.new mon.hosken_bitch rejected (scene_context) as a consequence of the refused arrival",
+   "primary": false,
+   "severity": "minor"
+  }
+ ],
+ "loops": {
+  "turns": [
+   56,
+   57,
+   58,
+   59,
+   67,
+   68,
+   69
+  ],
+  "kinds": {
+   "clarify": 3,
+   "payment": 0,
+   "trade": 3,
+   "other": 1
+  },
+  "note": "T56-T58 CLARIFY alternated between skill name and duration (T58 re-asked the already named skill); T59 '#skills' spent by the player to diagnose; T60 the training was then dropped (npc_actor). Trade: T66 sale deferred until arrival, T67 re-ask, T68 narrated 106 cp sale refused, T69 re-priced to 36 cp, T70 sold. T64/T65 bed (2 cp) and supper (1 cp) booked separately but without an extra turn."
+ },
+ "summary": {
+  "outcome_counts": {
+   "movement_attempts": {
+    "1": 10,
+    "2": 2,
+    "3": 1,
+    "4": 0
+   },
+   "unrequested": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 0
+   }
+  },
+  "primary_error_counts": {
+   "5": 0,
+   "6": 2,
+   "7": 2,
+   "8": 2,
+   "9": 0,
+   "10": 0,
+   "P": 3,
+   "N": 2
+  },
+  "dependent_error_counts": {
+   "7": 1
+  },
+  "severity_counts_issues": {
+   "severe": 0,
+   "medium": 6,
+   "minor": 6
+  },
+  "severity_counts_movement": {
+   "severe": 0,
+   "medium": 2,
+   "minor": 3
+  },
+  "extra_turns": {
+   "movement": 2,
+   "loops": 7,
+   "total": 9
+  },
+  "places_book": "39 -> 50 places; 11 created in segment, 2 of them duplicates (loc.marlows_folly, loc.alderwatch.hoskens_house_off_the_hollowfield_road)",
+  "verdict": "Movement itself was mostly clean: 10 of 13 attempts booked consistently, the two partials (causeway stop T42, west gate T62) were explained by the WHERE block and resolved in one normal turn, and the only refused move (T80) was bridged by the next narrator and booked at the marl pits in T81. The damage is in identity and bookkeeping rather than whereabouts: the tower gained a dormant second id (Marlow's Folly, T47), and at T74-T76 Hosken's household was re-created as a new site under Alderwatch while the story treats it as the same farm (dog, table, Marla), on top of the carried double Hosken id. Side systems cost turns and coherence: a 4-turn CLARIFY loop ended with the 2-hour training silently unbooked, an annulled 106 cp sale was silently re-priced to 36 cp, and a planner misread left the new boots with the tanner. At the end of T80 Alaric is booked at the drainage ditch below the duplicate Hosken's house with Hosken, Tam Wray, Marta and the pup while the story has the group at a bank slide halfway down the ditch-run; the game is sensibly continuable but the place and person book around Hosken is split.",
+  "instructive_turns": [
+   {
+    "turn": 80,
+    "reason": "Planner turned an invitation into an 'after' prerequisite; the engine then refused an evidenced, engine-scripted stop and dropped the clue thread, fact and dog with it; the next narrator had to bridge."
+   },
+   {
+    "turn": 77,
+    "reason": "Shows the T74 duplicate: the narrator writes the Hollowfield house as the same household (dog remembers him, 'his own table', 'Marla's kettle') while the engine holds it as a new site beside loc.flockmaster_hoskens_steading."
+   }
+  ]
+ }
+}

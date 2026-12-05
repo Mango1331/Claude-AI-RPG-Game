@@ -1,0 +1,893 @@
+{
+ "run": "F1",
+ "segment": "121-160",
+ "turns_in_segment": 40,
+ "issues": [
+  {
+   "id": "S121-1",
+   "first_turn": 127,
+   "turns_affected": [
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140
+   ],
+   "category": "PERSON_ABSENT",
+   "mechanism": "T127 LOCAL APPROACH to the cook's counter (X receipt 'standpoint') was extracted as arrive {new: 'cook's counter of the taproom', interior, parent loc.cutters_rest.taproom_of_cutters_rest} and booked, so the scene emptied (present []) although npc.taproom_woman, npc.taproom_boy, npc.hooded_bench (and npc.grey_cloak) stay in the same room in the story; the hearth gentleman shown since T126 was only booked at T132 (X person.new npc.big_man rejected for schema at T131); on leaving (T140) npc.cook and npc.grey_gentleman are filed at the counter sub-place.",
+   "component": "X+ENGINE:scene (local approach booked as a sub-place arrival)",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": [
+    "T127 engine line: 'LOCAL APPROACH — the cook's counter. Follow the chosen movement; he stays at taproom of Cutter's Rest: his standpoint changes within it, and no other place is reached in this reply.'",
+    "T127 X expected {'1':{'standpoint':'The cook had whatever it was already coming off the pan by the time Alaric reached her'}} but X move arrive at {new:'cook's counter of the taproom'}; booked created+moved loc.cutters_rest.taproom_of_cutters_rest.cooks_counter_of_the_taproom; present []",
+    "T128 correction: 'NOT BOUGHT — ... the seller's price was not recorded (the seller npc.cook is not present)'",
+    "player note after T131: 'present list shows only Cook B, though the big man and hooded figure are narratively in the room'",
+    "T131 rejected person.new npc.big_man: '.role: expected string, got null'; T132 person.new npc.grey_gentleman",
+    "T140 entity.updated npc.cook / npc.grey_gentleman at -> ...cooks_counter_of_the_taproom"
+   ]
+  },
+  {
+   "id": "S121-2",
+   "first_turn": 128,
+   "turns_affected": [
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140
+   ],
+   "category": "PERSON_DUPLICATE",
+   "mechanism": "With the cook outside the counter scene (S121-1), P named the seller {new:'the cook'} (T128/T129) and X booked person.new npc.cook at the counter (T130, distinct_from null): a second id for the taproom cook npc.taproom_woman (role cook since T115, 'broad woman ... flour on her forearms').",
+   "component": "P+X",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": [
+    "T115/T126 present: 'cook [npc.taproom_woman]'",
+    "T128 plan buy from {'new':'the cook'}",
+    "T130 X person.new ref npc.cook role cook 'woman at the cook's counter of the taproom, kettle at hand'",
+    "T130-139 present 'cook [npc.cook]'"
+   ]
+  },
+  {
+   "id": "S121-3",
+   "first_turn": 128,
+   "turns_affected": [
+    128,
+    129,
+    130,
+    131
+   ],
+   "category": "LOOP",
+   "mechanism": "Pie-and-cup purchase took three player turns: T128 refused (seller npc.cook not present, dependent on S121-1), T129 refused because the 3 cp limit had no coin word ('pie and cup for three, as you priced it'; P repair dropped the price evidence), booked only at T130; at T131 the engine then corrected the narrator for showing the very hand-over it had ordered.",
+   "component": "P+ENGINE:offer/price_limit+X",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 2,
+   "evidence": [
+    "T129 engine: 'NOT AGREED IN ADVANCE — pie and cup: the limit of 3 cp is not carried by his own words in this message (or not unambiguously)'",
+    "T130 correction: 'BOUGHT AFTER THE LAST REPLY — Alaric paid the cook 3 cp ... Show the hand-over now if the last reply did not'",
+    "T131 correction: 'Your last reply had Alaric decide something he had not decided (the narrator has Alaric's coins taken for the pie and cup — 'Three the lot, then' — a payment not booked in PLAYER ACTIO); it did not happen.'",
+    "player note after T130: 'Purchase finally booked at 3 cp; engine wanted the exact price repeated before confirming.'"
+   ]
+  },
+  {
+   "id": "S121-4",
+   "first_turn": 127,
+   "turns_affected": [
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140
+   ],
+   "category": "COMPANION_LOST",
+   "mechanism": "npc.grey_cloak travelled with Alaric (arrive with ['npc.grey_cloak'] at T121 and T126) and was in the T127 HERE NOW, but the T127 narrator never mentions him and the counter sub-place removed him from every later HERE NOW; he stays filed at loc.cutters_rest.taproom_of_cutters_rest and the story never accounts for him (Alaric leaves for the quarry at T140 without a word about him).",
+   "component": "N+X",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": [
+    "T127 narrator block HERE NOW: 'Young Man [npc.grey_cloak] SHORT, awareness unknown · Serving Boy ... · Cook ... · Villager E [npc.hooded_bench]'",
+    "T127 prose has no young man/grey cloak",
+    "T127 entity.updated npc.grey_cloak at -> loc.cutters_rest.taproom_of_cutters_rest",
+    "player T135 counts 'you, me, the cook, the quiet hood' — the grey cloak is gone from play"
+   ]
+  },
+  {
+   "id": "S121-5",
+   "first_turn": 147,
+   "turns_affected": [
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160
+   ],
+   "category": "OTHER",
+   "mechanism": "Ottel's wage offer was booked backwards: X created offer.t294.7 with seller npc.ottel for 'standing the dark watch ... 20 cp' (T147); P offer.accept (T148) made the engine charge Alaric ('he pays Ottel', coin.changed pc 90 -> 70) while the narrator has Ottel owe Alaric the 20 cp after the watch; nothing reconciles it.",
+   "component": "X+ENGINE:offer (narrator narrated the opposite of the engine line)",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": [
+    "T147 offer said: 'twenty copper the night, and I'll put a hot meal and a dry corner of the shed behind it. That's my worth, out of my own keep, not Master Hobb's purse.'",
+    "T148 engine: 'ACCEPTS the offer — standing the dark watch ... for 20 cp (2 Silver); he pays Ottel.'",
+    "T148 player screen: 'PURCHASE COMPLETE · -20 copper ... COIN: 90 → 70 copper'",
+    "T148 narrator: 'Twenty from my keep when the dark watch's stood, not before — I pay for work, not for word.'",
+    "T160 engine block 'Coin 7 Silver' (T142: 'Coin 9 Silver')"
+   ]
+  },
+  {
+   "id": "S121-6",
+   "first_turn": 142,
+   "turns_affected": [
+    142,
+    143
+   ],
+   "category": "PERSON_ABSENT",
+   "mechanism": "The narrator shows the stable lad npc.gap_road_lad 'still there' at the quarry wall bottom and Ottel sends him off with a new message, although he left at T113 (scene.left) and was reported passing Cutter's Rest at T118; the engine has no presence for him.",
+   "component": "N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": [
+    "T113 prose: 'then touched his hood and went — out along the wall bottom, boots squelching, at a loping run'",
+    "T142 prose: 'At the wall bottom, the boy was still there — the wet one, hood down now, hair stuck flat'",
+    "T142 present after: gate_woman, ottel, master_hobb (no lad)"
+   ]
+  },
+  {
+   "id": "S121-7",
+   "first_turn": 153,
+   "turns_affected": [
+    153
+   ],
+   "category": "NARRATOR_INVENTION",
+   "mechanism": "Narrator had Alaric eat the bowl B brought ('and the bowl emptied'); the engine corrected it as an undecided PC action.",
+   "component": "N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": [
+    "T153 correction: 'Your last reply had Alaric decide something he had not decided (ate the gifted bowl of barley and lamb grease and the heel of bread per Ottel's orders); it did not happen.'"
+   ]
+  },
+  {
+   "id": "S121-8",
+   "first_turn": 148,
+   "turns_affected": [
+    148,
+    149
+   ],
+   "category": "OTHER",
+   "mechanism": "X fact npc.ottel agenda '... until the cart matter is dead or paid' was rejected by engine_owned_fact ('1 cart matter dead: the engine's fights have 0 dead'), which pushed a nonsense death correction into the T149 narrator block; the narrator ignored it, no lasting effect.",
+   "component": "ENGINE:engine_owned_fact",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": [
+    "T148 correction: 'The engine's fights have killed none of the cart matter: the deaths the last reply told of beyond that did not happen, and nothing remembers them.'"
+   ]
+  },
+  {
+   "id": "S121-9",
+   "first_turn": 128,
+   "turns_affected": [
+    128,
+    130,
+    132,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160
+   ],
+   "category": "OTHER",
+   "mechanism": "Item double-booking: T128 TAKES moved the counter objects obj.t254.hot_pie_in_a_warmed_cloth and obj.t254.small_dark_hot_cup to pc although the purchase was refused (story: 'both of them hers until the word was said'); T130 booked the purchase as a new object obj.t260.hot_pie_in_the_cloth_and_the_cup_as_it_stands; T132/T140 consumed the obj.t254 items, so a second, never-eaten pie-and-cup portion stays 'Carried' to T160.",
+   "component": "P+ENGINE:take/buy",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": [
+    "T128 object.moved obj.t254.hot_pie_in_a_warmed_cloth -> pc; object.moved obj.t254.small_dark_hot_cup -> pc",
+    "T130 object.created obj.t260.hot_pie_in_the_cloth_and_the_cup_as_it_stands holder pc, coin 93 -> 90",
+    "T132 object.consumed obj.t254.hot_pie...; T140 object.consumed obj.t254.small_dark_hot_cup",
+    "T160 engine block Carried: '... hot pie in the cloth and the cup as it stands (portion)'"
+   ]
+  },
+  {
+   "id": "S121-10",
+   "first_turn": 160,
+   "turns_affected": [
+    160
+   ],
+   "category": "BLOCKED_MOVE",
+   "mechanism": "X arrive at loc.wickhorn_quarry_yard.low_shed_by_the_inner_wall_of_the_quarry_yard (after: 'when the light's gone') was refused by rule passage because 'the reply does not show [the light gone] happen first', though the reply opens the walk with 'When the light was well and truly gone'; the shed scene (npc.traveller_2, Hobb heard in the dry shed) was dropped as scene_context and the turn ended in the open yard with 'he did not get there'.",
+   "component": "ENGINE:passage (after-condition matcher)",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": [
+    "T160 prose: 'When the light was well and truly gone, Alaric came down the inside of the cut ... and crossed the yard floor toward the low shed by the inner wall.' / 'he looked up when Alaric came under the overhang'",
+    "rejected arrive rule passage: 'he waited for when the light's gone before going, which the reply does not show happen first'",
+    "correction: 'Alaric is still in Wickhorn quarry yard: he waited for when the light's gone before going, which the reply does not show happen first; he did not get there.'",
+    "turn end at loc.wickhorn_quarry_yard, missed low shed cls 'condition', dropped {enter:2, aware:1, fact:1, thread:1}"
+   ]
+  },
+  {
+   "id": "S121-11",
+   "first_turn": 160,
+   "turns_affected": [
+    160
+   ],
+   "category": "CLOCK_DRIFT",
+   "mechanism": "After T159 had already waited until Day 3 18:00, P read 'I keep the far-side watch till dark' as wait until 'dark' (repair: 'evening') and the engine resolved it to the NEXT evening (1440 minutes, Day 4 18:00); the narrator told the same evening ('The evening came down in its own time'), so the engine clock runs 24 h ahead of the story at the end of the run.",
+   "component": "P+ENGINE:wait_until",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": [
+    "T159 engine: '146 minutes pass; it is now Day 3, 18:00 (evening)'",
+    "T160 engine: 'WAITS keeping the far-side watch until evening — resolved by the engine: 1440 minutes pass; it is now Day 4, 18:00 (evening).'",
+    "T160 time.advanced minutes 1440 why wait",
+    "T160 X time 1440 rejected travel_time"
+   ]
+  },
+  {
+   "id": "S121-12",
+   "first_turn": 115,
+   "turns_affected": [
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    160
+   ],
+   "category": "PERSON_DUPLICATE",
+   "carried": true,
+   "mechanism": "The young grey-cloaked asker exists twice: npc.traveller_2 (created T102 at the quarry, 'young man in a soaked grey cloak and road boots, came up the drowned ford road') and npc.grey_cloak (created T115 at Cutter's Rest); the story makes them one man, the player notices the tangle at T122, and at T160 X maps the grey-cloaked young man at the shed to npc.traveller_2.",
+   "component": "X",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": [
+    "T124 grey cloak: 'I asked at the lower yard, that's true.'",
+    "player note after T122: 'Grey cloak is SHORT-tagged and was at the quarry yard by daylight per the lead; now he arrived with me on the gap road — noted possible identity/location tangle.'",
+    "T160 X enter who npc.traveller_2 'He was young, cloaked in soaked grey...'"
+   ]
+  },
+  {
+   "id": "S121-13",
+   "first_turn": 102,
+   "turns_affected": [
+    160
+   ],
+   "category": "PERSON_STRAY",
+   "carried": true,
+   "mechanism": "npc.traveller_2 was filed at loc.wickhorn_quarry_yard.low_shed_by_the_inner_wall_of_the_quarry_yard at T102 although he stood at the gate and walked back down the road (T104); at T160 the narrator was handed him as 'known there' and seated a grey-cloaked young man under the shed overhang who greets Alaric as a stranger, while the story's grey cloak was last with Alaric at Cutter's Rest.",
+   "component": "X+ENGINE",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": [
+    "T102 entity.updated npc.traveller_2 at -> loc.wickhorn_quarry_yard.low_shed_by_the_inner_wall_of_the_quarry_yard",
+    "T160 narrator block: 'ARRIVING AT low shed by the inner wall of the quarry yard — people known there ... Traveller B [npc.traveller_2] — person, traveller; young man in a soaked grey cloak and road boots'",
+    "T160 prose: '\"Evening,\" the young man said. \"Shed's public, seemingly.\"'"
+   ]
+  }
+ ],
+ "movement_attempts": [
+  {
+   "turn": 121,
+   "player_intent": "leave the taproom with the grey cloak to look at the glow toward the gap road",
+   "planner": "go loc.the_gap_on_the_gap_road (travel)",
+   "narrated": "half a mile down the flooded gap road with the grey cloak to the cutting/verge (dog churned away), the barrow at the gap just below",
+   "x_report": "arrive loc.the_gap_on_the_gap_road with [npc.grey_cloak] (narrated:false, stitched evidence)",
+   "booked": "moved loc.the_gap_on_the_gap_road (revisit, id from T106); entered npc.grey_cloak; places 50",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T122 continues from the cutting to the barrow 'only a scatter of long paces away'; WHERE 'the gap on the gap road' matches; Ansel (filed at the gap) entered at T122",
+   "evidence": [
+    "'Down at the gap itself, where the road squeezed between its banks, a barrow stood tilt against the bank-side'",
+    "next WHERE: 'the gap on the gap road (Valedorn Crown).'"
+   ]
+  },
+  {
+   "turn": 122,
+   "player_intent": "walk up to the barrow and speak to the injured man",
+   "planner": "go {scene:'the barrow tilted against the bank-side'} relation reach (local)",
+   "narrated": "crosses a few paces to the barrow; Ansel in it; the grey cloak stops three paces short",
+   "x_report": "arrive {new:'Ansel's barrow against the bank-side', site, parent loc.the_gap_on_the_gap_road} with [npc.grey_cloak]; enter npc.ansel_marsh",
+   "booked": "created+moved loc.the_gap_on_the_gap_road.ansels_barrow_against_the_bank_side; entered grey_cloak, ansel_marsh; places 51",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T123-125 talk at the barrow with both present; T126 leaves; new sub-site is genuinely new and correctly parented (a stationary barrow), harmless",
+   "evidence": [
+    "'the barrow was only a scatter of long paces away across the drowned stones, and he came to it out in the open'",
+    "X expected {'1':{'arrived':true}}"
+   ]
+  },
+  {
+   "turn": 126,
+   "player_intent": "go to Cutter's Rest with the grey cloak to look at the gentleman",
+   "planner": "go loc.cutters_rest.taproom_of_cutters_rest (travel)",
+   "narrated": "Ansel stays at the barrow; two-mile walk with the young man; gentleman seen through the window; 'Alaric had the latch up when the boy reached him'",
+   "x_report": "leave npc.ansel_marsh; arrive taproom with [npc.grey_cloak] (narrated:false); enter taproom_boy, taproom_woman; person.new npc.hooded_bench",
+   "booked": "moved loc.cutters_rest.taproom_of_cutters_rest (revisit, id from T115); entered grey_cloak, taproom_boy, taproom_woman, hooded_bench; Ansel at:null",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T127 player 'I push the door open' and the narrator continues inside ('The door swung shut behind him'); booked inside one beat early, harmless; player: 'Narration and HUD now agree I'm inside the taproom'",
+   "evidence": [
+    "'Alaric had the latch up when the boy reached him'",
+    "Ansel: 'I'll sit where the gorse screens me and listen for wheels.'"
+   ]
+  },
+  {
+   "turn": 127,
+   "player_intent": "go in and walk slowly to the cook's counter, order food",
+   "planner": "go {scene:'the cook's counter'} relation approach (LOCAL APPROACH) + buy",
+   "narrated": "walks along the counter to the cook inside the same room; gentleman at the hearth, serving girl and hooded bench around him; the young man not mentioned",
+   "x_report": "receipt 'standpoint', but move arrive {new:'cook's counter of the taproom', interior, parent taproom} (narrated:false)",
+   "booked": "created+moved loc.cutters_rest.taproom_of_cutters_rest.cooks_counter_of_the_taproom; present []; places 52",
+   "outcome_class": 1,
+   "error_classes": [
+    5,
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "affects_turns": 13,
+   "follow_up": "T128 purchase refused ('the seller npc.cook is not present'); T130 X creates npc.cook (second id of the cook); T131 player: 'present list shows only Cook B, though the big man and hooded figure are narratively in the room'; T140 cook and gentleman filed at the counter sub-place (issues S121-1, -2, -3, -4)",
+   "evidence": [
+    "engine: 'LOCAL APPROACH — the cook's counter. ... he stays at taproom of Cutter's Rest: his standpoint changes within it, and no other place is reached in this reply.'",
+    "X expected {'1':{'standpoint':'The cook had whatever it was already coming off the pan by the time Alaric reached her'}}",
+    "Where after: present []"
+   ]
+  },
+  {
+   "turn": 128,
+   "player_intent": "pay, take pie and cup, sit on a stool facing the room",
+   "planner": "buy from {new:'the cook'} max 3 cp; take obj.t254 pie and cup; go {scene:'a stool facing the room'} (LOCAL APPROACH)",
+   "narrated": "takes the stool at the counter's end and turns to face the room",
+   "x_report": "receipt standpoint accepted; no arrive; offer by npc.cook rejected",
+   "booked": "no move; focus 'the stool stood at the counter's end ...'; purchase NOT BOUGHT; takes booked (object.moved -> pc)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "focus line carried in every WHERE block T129-139; the move itself is clean (purchase problems in S121-3, items in S121-9)",
+   "evidence": [
+    "turn end focus: 'the stool stood at the counter's end, and Alaric took it and turned, the room spreading out before him in the firelight'"
+   ]
+  },
+  {
+   "turn": 140,
+   "player_intent": "drink the cup and head back to the quarry yard",
+   "planner": "use cup; go loc.wickhorn_quarry_yard (travel)",
+   "narrated": "road back, through the gate into the yard; gate woman, Ottel at the watch post, Hobb's voice from the dry shed",
+   "x_report": "arrive loc.wickhorn_quarry_yard (narrated:true); enter gate_woman, ottel, master_hobb",
+   "booked": "moved loc.wickhorn_quarry_yard (revisit, id from T17); entered 3",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T141-T159 all continue in the yard with Ottel/Hobb; player wrote 'head out of the Valedorn Crown' (read the realm label in WHERE as the inn), P still targeted the right place",
+   "evidence": [
+    "'Then the gate — a low stone throat in the palisade — and the yard opened out below'",
+    "next WHERE: 'Wickhorn quarry yard (Valedorn Crown).'"
+   ]
+  },
+  {
+   "turn": 141,
+   "player_intent": "walk up to Ottel at the watch post",
+   "planner": "none (same place, no booking)",
+   "narrated": "Ottel at the post weighs the offer",
+   "x_report": "none",
+   "booked": "stays loc.wickhorn_quarry_yard",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T142 continues with Ottel; consistent",
+   "evidence": [
+    "'Ottel took his weight off the post by degrees'"
+   ]
+  },
+  {
+   "turn": 144,
+   "player_intent": "take up the watch at the gate wall",
+   "planner": "go {scene:'the gate wall'} (LOCAL APPROACH) + wait (watch, <=120 min)",
+   "narrated": "at the hip-high gate wall watching the road for an hour",
+   "x_report": "receipt standpoint rejected (standpoint_evidence); leave npc.ottel; person.new sled man -> npc.quarryman_2",
+   "booked": "stays loc.wickhorn_quarry_yard, focus null",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "no standpoint line in later WHERE blocks, but narrator keeps him at the gate wall T145-159; no effect",
+   "evidence": [
+    "rejected expected standpoint: 'it is planned, threatened or hypothetical, not happening'"
+   ]
+  },
+  {
+   "turn": 160,
+   "player_intent": "finish the watch till dark, then climb down and go to the dry shed to hear Hobb",
+   "planner": "wait until 'dark' (repair 'evening') + go loc.wickhorn_quarry_yard.low_shed_by_the_inner_wall_of_the_quarry_yard after 'when the light's gone', alone",
+   "narrated": "after full dark he crosses the yard; the dry shed (Hobb and the merchant) shown as a separate lit shed; he comes under the low shed's overhang where a young man in soaked grey sits",
+   "x_report": "arrive low shed (after 'when the light's gone', narrated:false); enter npc.traveller_2, npc.master_hobb; time 1440 as travel",
+   "booked": "nothing: arrive rejected (passage), expected:arrival_evidence, time:travel_time, enters dropped as scene_context; turn end loc.wickhorn_quarry_yard, missed low shed (condition, told)",
+   "outcome_class": 3,
+   "error_classes": [
+    6,
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "run ends at T160, no later narrator; the correction 'he did not get there' would undo the shed scene. Class 8 is carried: the young man is the stray npc.traveller_2 card from T102 (S121-13). Narrator also redescribed the low shed ('a lean-to of planking and tarpaulin ... a cold forge'; T94: 'a lintel of dressed stone and a floor swept clean') and split it from 'the dry shed' (minor, same id)",
+   "evidence": [
+    "prose: 'When the light was well and truly gone, Alaric came down the inside of the cut ...'",
+    "rejected arrive rule passage: 'he waited for when the light's gone before going, which the reply does not show happen first'",
+    "correction: 'Alaric is still in Wickhorn quarry yard: ... he did not get there.'"
+   ]
+  }
+ ],
+ "unrequested_moves": [],
+ "other_errors": [
+  {
+   "turn": 127,
+   "player_intent": "(people) walk in with the grey cloak",
+   "planner": "-",
+   "narrated": "young man never mentioned again",
+   "x_report": "-",
+   "booked": "npc.grey_cloak left at the taproom, out of every HERE NOW from T128",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 14,
+   "follow_up": "never reappears; Alaric leaves at T140 without him (S121-4)",
+   "evidence": [
+    "T127 HERE NOW listed 'Young Man [npc.grey_cloak] SHORT'"
+   ]
+  },
+  {
+   "turn": 128,
+   "player_intent": "buy pie and cup from the cook",
+   "planner": "seller {new:'the cook'} instead of npc.taproom_woman",
+   "narrated": "cook names 'Three the pair'",
+   "x_report": "offer seller npc.cook rejected (not present); T130 person.new npc.cook",
+   "booked": "NOT BOUGHT; later second id npc.cook",
+   "outcome_class": null,
+   "error_classes": [
+    "P"
+   ],
+   "primary": false,
+   "depends_on": 127,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "affects_turns": 12,
+   "follow_up": "T129 retry, T130 booked with npc.cook (S121-2, S121-3)",
+   "evidence": [
+    "T128 correction: '(the seller npc.cook is not present)'"
+   ]
+  },
+  {
+   "turn": 129,
+   "player_intent": "accept the cook's price",
+   "planner": "buy max_cp 3, repair dropped price evidence",
+   "narrated": "cook repeats 'Three the lot'",
+   "x_report": "offer rejected",
+   "booked": "NOT AGREED IN ADVANCE",
+   "outcome_class": null,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "affects_turns": 1,
+   "follow_up": "T130 player repeats with 'Three copper' and it is booked (S121-3)",
+   "evidence": [
+    "engine: 'the limit of 3 cp is not carried by his own words in this message (or not unambiguously)'"
+   ]
+  },
+  {
+   "turn": 131,
+   "player_intent": "talk to the gentleman",
+   "planner": "none",
+   "narrated": "cook pockets the coins as ordered by the T130 correction",
+   "x_report": "payment claim flagged",
+   "booked": "correction 'it did not happen' against a booked purchase",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "no visible effect; T132 eats the pie (S121-3)",
+   "evidence": [
+    "T131 correction: 'a payment not booked in PLAYER ACTIO); it did not happen.'"
+   ]
+  },
+  {
+   "turn": 132,
+   "player_intent": "eat the pie (and T140 drink the cup)",
+   "planner": "use obj.t254 pie / cup (the counter objects taken at T128)",
+   "narrated": "eats / drinks",
+   "x_report": "-",
+   "booked": "obj.t254 consumed; bought obj.t260 portion stays carried",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 29,
+   "follow_up": "T160 inventory still shows 'hot pie in the cloth and the cup as it stands (portion)' (S121-9)",
+   "evidence": [
+    "T128 object.moved obj.t254.* -> pc while NOT BOUGHT; T130 object.created obj.t260..."
+   ]
+  },
+  {
+   "turn": 142,
+   "player_intent": "(people) look at what the dogs stand at",
+   "planner": "search",
+   "narrated": "the departed stable lad is 'still there' at the wall bottom",
+   "x_report": "no enter",
+   "booked": "not present in the engine",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "T143 player: 'the boy has been sent back with his answer' (S121-6)",
+   "evidence": [
+    "'At the wall bottom, the boy was still there — the wet one'"
+   ]
+  },
+  {
+   "turn": 148,
+   "player_intent": "accept Ottel's 20 cp night-watch wage",
+   "planner": "offer.accept offer.t294.7 agreed_cp 20",
+   "narrated": "Ottel will pay 'Twenty from my keep when the dark watch's stood'",
+   "x_report": "T147 offer seller npc.ottel",
+   "booked": "coin.changed pc 90 -> 70 ('he pays Ottel')",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 13,
+   "follow_up": "never reconciled to T160 (Coin 7 Silver) (S121-5)",
+   "evidence": [
+    "engine: '... for 20 cp (2 Silver); he pays Ottel.'",
+    "screen: 'PURCHASE COMPLETE · -20 copper'"
+   ]
+  },
+  {
+   "turn": 148,
+   "player_intent": "(engine correction)",
+   "planner": "-",
+   "narrated": "'till this cart matter's dead or paid'",
+   "x_report": "fact agenda rejected engine_owned_fact",
+   "booked": "nonsense death correction to T149",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T149 narrator ignores it (S121-8)",
+   "evidence": [
+    "'The engine's fights have killed none of the cart matter'"
+   ]
+  },
+  {
+   "turn": 153,
+   "player_intent": "keep watch at the gate wall",
+   "planner": "wait (watch)",
+   "narrated": "narrator has Alaric eat B's bowl",
+   "x_report": "-",
+   "booked": "correction: did not happen",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "no later effect (S121-7)",
+   "evidence": [
+    "'(ate the gifted bowl of barley and lamb grease and the heel of bread per Ottel's orders); it did not happen.'"
+   ]
+  },
+  {
+   "turn": 160,
+   "player_intent": "keep the far-side watch till dark",
+   "planner": "wait until 'dark' -> repair 'evening' at Day 3 18:00",
+   "narrated": "the same evening comes down",
+   "x_report": "time 1440 (as travel) rejected",
+   "booked": "time.advanced 1440 -> Day 4, 18:00",
+   "outcome_class": null,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "end of run: engine 24 h ahead of the story (S121-11)",
+   "evidence": [
+    "engine: '1440 minutes pass; it is now Day 4, 18:00 (evening)'"
+   ]
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 121,
+    "place": "loc.the_gap_on_the_gap_road",
+    "same_id": true,
+    "note": "created T106; prose stops at the cutting just above the gap, last paces walked at T122; no new id"
+   },
+   {
+    "turn": 126,
+    "place": "loc.cutters_rest.taproom_of_cutters_rest",
+    "same_id": true,
+    "note": "created T115"
+   },
+   {
+    "turn": 140,
+    "place": "loc.wickhorn_quarry_yard",
+    "same_id": true,
+    "note": "created T17"
+   },
+   {
+    "turn": 160,
+    "place": "loc.wickhorn_quarry_yard.low_shed_by_the_inner_wall_of_the_quarry_yard",
+    "same_id": true,
+    "note": "existing id (T94) targeted for the player's 'dry shed'; arrival refused; narrator split 'the dry shed' (Hobb) from the low shed and redescribed it (lean-to with cold forge vs T94 stone lintel) - described differently, no new id"
+   }
+  ],
+  "duplicates": [],
+  "wrong_parent": [],
+  "merges": []
+ },
+ "people": [
+  {
+   "turn": 121,
+   "person": "Dan [npc.cart_sitter]",
+   "issue": "carded 'known there' at the gap but not shown; T122 story has four men take 'the cart' and Ansel 'left'; Dan unaccounted for, engine still files him at loc.the_gap_on_the_gap_road (not in scene)",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 126,
+   "person": "Ansel Marsh [npc.ansel_marsh]",
+   "issue": "left at the barrow in the story; X leave set at:null, so only 'last witnessed at Ansel's barrow' remains, not a location",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 127,
+   "person": "cook [npc.taproom_woman], serving boy [npc.taproom_boy], hooded drinker [npc.hooded_bench], gentleman (unbooked until T132)",
+   "issue": "shown in the room T127-139, absent from the engine scene after the counter sub-place booking (S121-1)",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 127,
+   "person": "Young Man [npc.grey_cloak]",
+   "issue": "travelling companion dropped by the narrator and from HERE NOW; left filed at the taproom, never accounted for (S121-4)",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 130,
+   "person": "cook [npc.cook] = [npc.taproom_woman]",
+   "issue": "second id for the cook (S121-2)",
+   "primary": false,
+   "severity": "medium"
+  },
+  {
+   "turn": 140,
+   "person": "npc.cook, npc.grey_gentleman",
+   "issue": "filed at the 'cook's counter' sub-place when Alaric leaves (story: gentleman in his hearth chair)",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 142,
+   "person": "stable lad [npc.gap_road_lad]",
+   "issue": "shown 'still there' at the quarry wall bottom though he left at T113; not in the engine (S121-6)",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 148,
+   "person": "Ottel [npc.ottel]",
+   "issue": "his wage to Alaric booked as Alaric paying him 20 cp (S121-5)",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 160,
+   "person": "young man in grey [npc.traveller_2 / npc.grey_cloak]",
+   "issue": "stray T102 card puts a grey-cloaked stranger at the low shed; X maps him to npc.traveller_2 while the story's grey cloak (npc.grey_cloak) was last at Cutter's Rest (S121-12, S121-13, carried)",
+   "primary": false,
+   "severity": "medium"
+  }
+ ],
+ "loops": {
+  "turns": [
+   128,
+   129,
+   130
+  ],
+  "kinds": {
+   "clarify": 0,
+   "payment": 2,
+   "trade": 1,
+   "other": 0
+  },
+  "note": "One pie-and-cup purchase took three player turns: T128 refused because the seller id npc.cook was not present (dependent on the T127 sub-place), T129 refused for a price limit without a coin word, T130 booked; T131 then carried a contradictory 'payment ... did not happen' correction. No CLARIFY panels and no other lost turns in 121-160."
+ },
+ "summary": {
+  "outcome_classes": {
+   "1": 8,
+   "2": 0,
+   "3": 1,
+   "4": 0
+  },
+  "primary_error_classes_movement": {
+   "5": 1,
+   "6": 1,
+   "7": 0,
+   "8": 1,
+   "9": 0,
+   "10": 0,
+   "P": 0,
+   "N": 0
+  },
+  "primary_error_classes_all": {
+   "5": 1,
+   "6": 1,
+   "7": 0,
+   "8": 4,
+   "9": 0,
+   "10": 0,
+   "P": 2,
+   "N": 1,
+   "unclassified": 3
+  },
+  "severity_counts_issues": {
+   "severe": 0,
+   "medium": 7,
+   "minor": 6
+  },
+  "severity_counts_errors": {
+   "severe": 0,
+   "medium": 5,
+   "minor": 7
+  },
+  "extra_turns": 2,
+  "unrequested_moves": 0,
+  "places": "50 -> 52: T122 loc.the_gap_on_the_gap_road.ansels_barrow_against_the_bank_side (genuinely new sub-site, correct parent); T127 loc.cutters_rest.taproom_of_cutters_rest.cooks_counter_of_the_taproom (a spot inside the same room booked as its own interior); no duplicates, no wrong parents, no merges",
+  "verdict": "Travel itself held up: the three real journeys (T121 to the gap, T126 back to the taproom, T140 to the quarry yard) were booked on their existing ids and the next narrator always continued from the booked place, with no duplicate or misparented place. The damage came from bookkeeping around the moves: the T127 local approach was booked as a separate 'cook's counter' place, which emptied the engine scene of the taproom's people for 13 turns, cost a three-turn purchase loop, gave the cook a second id (npc.cook) and let the travelling grey cloak vanish silently. In the quarry yard (T140-160) the place stayed clean, but the engine booked Ottel's 20 cp night-watch wage as a purchase by Alaric (T148, coin 90 -> 70) while the story has Ottel owing him, and nothing reconciles it. T160 ends the run damaged: the movement authority refused a correctly narrated walk to the low shed (it missed 'When the light was well and truly gone'), the clock jumped 24 h to Day 4 18:00 against a same-evening story, and a stale npc.traveller_2 card put a grey-cloaked stranger at the shed. The game is still continuable because the correction names his place (the open yard), but time, money and the grey-cloak identity (npc.traveller_2 vs npc.grey_cloak) would need repair before the next scene.",
+  "most_instructive_turns": [
+   {
+    "turn": 127,
+    "reason": "A LOCAL APPROACH whose own receipt said 'standpoint' was booked as an arrival at a new sub-place; place-wise consistent, but it removed every person in the same room from the engine scene and cascaded into a refused purchase, a duplicate cook and a lost companion."
+   },
+   {
+    "turn": 160,
+    "reason": "Class-6 refusal: story and X agree on the arrival after dark, yet the after-condition matcher rejects it; the same turn shows the wait-until rule advancing a full day when the target time had already been reached."
+   }
+  ]
+ }
+}

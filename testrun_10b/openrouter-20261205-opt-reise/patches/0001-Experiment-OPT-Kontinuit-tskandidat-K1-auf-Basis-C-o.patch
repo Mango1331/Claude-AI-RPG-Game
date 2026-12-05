@@ -1,0 +1,1148 @@
+From 53b5b8c5cc38d0d5646171449f87d89f56159d09 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 00:14:14 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?Experiment=20OPT=20Kontinuit=C3=A4tskandida?=
+ =?UTF-8?q?t=20K1=20auf=20Basis=20C-offen2=20(kein=20Produkt)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Abschließende Optimierung der offenen Reisearchitektur. Inhalt dieses Commits = C-offen2
+(caff68c4) plus Kandidat; die Änderungen von C-modified v1–v3 (bd870c47..2510b130) sind
+hier verworfen. Jede Regel hat einen Schalter in content/rules.json continuity; alle aus
+ergibt das Verhalten von caff68c4 (bis auf die zwei Punkte ohne Schalter unten).
+
+- person_return (A1): eine bekannte, abwesende Person, die X mit ihrer Id als person.new
+  meldet, kehrt zurück (enter), wenn sie an diesem Ort oder einem Ort darüber/darin gebucht
+  ist; sonst bleibt die Abweisung (ENT-323, protect107, Run 13/14, npc209).
+- met_at_arrival (A3): jemand "with" ihm, dessen Ort das Ziel ist, ist bei der Ankunft dort.
+- catalog_visited (B1): besuchte Orte der Siedlung (bzw. draußen des Reichs) bleiben im
+  PLACES-Katalog von Planner und Extractor.
+- clause_question (Q1): eine Frage in einem späteren Satzteil hebt die zitierte Tat davor
+  nicht auf.
+- local_wild (G1): offenes Gelände, das der Bericht an einen Ort einer Siedlung hängt, wird
+  dort offener Ort statt ins Reich gehoben (nicht unter die Siedlung selbst: Run16 T35).
+- halt_party (A4): wer sich im Zug anschließt oder folgt, geht mit zum PULSE-Halt.
+- report_names (B2) / head_name (B3): Eigenname eines Ortsberichts und voller Name mit
+  Ortsangabe benennen den bekannten Ort.
+- rest_in_town (D1): Rast/Schlaf nach Wegen innerhalb der Siedlung wird gebucht, nicht bis
+  zur Ankunft zurückgehalten (c6651_lodging prüft beide Fassungen).
+- within_building (W1): implementiert, ausgeliefert AUS – ein erzählter Raumwechsel ohne
+  eigenen Schritt bewegte ihn auch gegen "I stay here" (user12_travel, Review .190 G3).
+- ohne Schalter: "let's" als erste Person (agency.js); JSON-Klammerausgleich verwirft eine
+  Schließklammer der falschen Art (delta.js; gleiche Buchung, ein Reparaturaufruf weniger).
+
+Tests: tests/replay/continuity_candidate.test.js (9 Fälle, an/aus je Schalter). Release-
+Profil gegenüber caff68c4: einzige zusätzliche rote Prüfung ist die Replay-Referenz der vier
+Schnellläufe (erklärte Abweichungen aus B3, D1 und dem Klammerausgleich).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01PT9rq1p7uxBCaQXpznFySW
+---
+ avereth-engine/content/rules.json             |  17 +-
+ avereth-engine/src/delta.js                   |   3 +
+ avereth-engine/src/v4/agency.js               |  16 +-
+ avereth-engine/src/v4/catalog.js              |  16 +-
+ avereth-engine/src/v4/commands.js             |   8 +-
+ avereth-engine/src/v4/firewall.js             |   2 +
+ avereth-engine/src/v4/narration_evidence.js   |  12 +-
+ avereth-engine/src/v4/place_book.js           |  21 ++
+ avereth-engine/src/v4/place_refs.js           |  34 +++-
+ avereth-engine/src/v4/world.js                | 189 +++++++----------
+ .../tests/replay/c_mod_identity.test.js       | 190 -----------------
+ .../tests/replay/c_open_arrival.test.js       |   4 +-
+ .../tests/replay/continuity_candidate.test.js | 191 ++++++++++++++++++
+ avereth-engine/tests/v4/c6651_lodging.test.js |   8 +-
+ 14 files changed, 379 insertions(+), 332 deletions(-)
+ delete mode 100644 avereth-engine/tests/replay/c_mod_identity.test.js
+ create mode 100644 avereth-engine/tests/replay/continuity_candidate.test.js
+
+diff --git a/avereth-engine/content/rules.json b/avereth-engine/content/rules.json
+index ff0a1bc5..7cd4ee2f 100644
+--- a/avereth-engine/content/rules.json
++++ b/avereth-engine/content/rules.json
+@@ -796,8 +796,19 @@
+   },
+   "movement": {
+     "src": "A/B/C comparison, variant C (branch experiment/285c-open-arrival): \"open\" books a reported arrival of his own movement step where the report puts him; the end checks are diagnosis only (world.js openMoves). Absent or \"strict\": the product rule (.285).",
+-    "authority": "open",
+-    "identity_src": "A / C-offen / C-modified comparison, variant C-modified (branch experiment/abc2-reise): \"checked\" with authority \"open\": where the open authority books an arrival the .285 end checks refuse, the place must be the one the report evidences (world.js checkedEnd R1/R2). Absent: C-offen.",
+-    "identity": "checked"
++    "authority": "open"
++  },
++  "continuity": {
++    "src": "Continuity candidate (experiment/abc2-reise, OPT): people and places carried through moves as the story shows them. Each switch off = C-offen2 (caff68c4). person_return: a known absent person reported as new with their id, while booked at this place or a place above or within it, is their return (enter); elsewhere the refusal stays (ENT-323, protect107). met_at_arrival: someone reported with him whose recorded place is the destination is there when he arrives. catalog_visited: the places he has stood at in this settlement (or out in this realm) are offered to planner and extractor by their ids. clause_question: a question in a later clause of the sentence does not void the deed quoted before it. within_building (shipped off: player sovereignty, user12_travel): a narrated step into another room of the building he stands in needs no go. local_wild: open country the report hangs in a place of a settlement is an open site there, not wilderness climbed out to the realm. halt_party: who joins or follows him in the reply walks with him to a PULSE halt on the road. report_names: the proper name a report of a known place leads with names that place. head_name: a known place's full name with a locative tail is that place. rest_in_town: a rest or sleep after his ways within the settlement he stands in is booked as told, not held back until the arrival.",
++    "person_return": true,
++    "met_at_arrival": true,
++    "catalog_visited": true,
++    "clause_question": true,
++    "within_building": false,
++    "local_wild": true,
++    "halt_party": true,
++    "report_names": true,
++    "head_name": true,
++    "rest_in_town": true
+   }
+ }
+diff --git a/avereth-engine/src/delta.js b/avereth-engine/src/delta.js
+index 826440ac..bbaedb62 100644
+--- a/avereth-engine/src/delta.js
++++ b/avereth-engine/src/delta.js
+@@ -60,6 +60,9 @@ function balanced(s) {
+         else if (ch === '{' || ch === '[') open.push(ch === '{' ? '}' : ']');
+         else if (ch === '}' || ch === ']') {
+             if (!open.length || (open.length === 1 && /^\s*,/.test(s.slice(i + 1)))) continue;
++            // continuity candidate E (live C2-s285 turn 48: "…\"evidence\": \"…\"}}]" – a surplus brace inside the deltas list
++            // stopped the whole run): a closer of the other kind than the innermost open bracket is a stray one, dropped
++            if (open[open.length - 1] !== ch) continue;
+             open.pop();
+         }
+         out += ch;
+diff --git a/avereth-engine/src/v4/agency.js b/avereth-engine/src/v4/agency.js
+index 660d8eba..dbb901be 100644
+--- a/avereth-engine/src/v4/agency.js
++++ b/avereth-engine/src/v4/agency.js
+@@ -115,7 +115,7 @@ const QUESTION_START = /^(?:(?:could|can|may|might|should|shall|would|will|do|do
+ const WISH = /\b(?:(?:i'd|id|i would|we'd|we would) (?:really )?(?:like|love|want) to|(?:i|we) (?:really )?(?:want|wish|hope|wanna) to|i wish i could|if only i could|wanna|(?:please )?teach me|show me how)\s+(?:[a-z']+\s+){0,3}?(?:learn|learning|train|training|study|studying|practi[sc]e|practi[sc]ing|be taught|master|how|the|a|an|your|that|this)\b|\b(?:please )?teach me\b/;
+ const LEARNING_KINDS = new Set(['train', 'study']);
+ const NEGATOR = "(?:not|never|n't|won't|wont|don't|dont|didn't|didnt|cannot|can't|cant|no longer|refuse to|refuses to|decline to)";
+-const FIRST_PERSON = new Set(['i', "i'm", 'im', "i'll", 'ill', "i've", 'ive', "i'd", 'we', "we're", "we'll"]);
++const FIRST_PERSON = new Set(['i', "i'm", 'im', "i'll", 'ill', "i've", 'ive', "i'd", 'we', "we're", "we'll", "let's"]);
+ const SPEECH_VERB = /\b(?:says|said|asks|asked|replies|replied|shouts|calls|calls out|whispers|adds|mutters|offers|tells|answers|insists|demands|suggests|orders|snaps|grunts|yells|murmurs|explains|repeats|continues|warns|promises|sighs|laughs|growls|barks)\b/;
+ const DETERMINERS = new Set(['the', 'a', 'an', 'his', 'her', 'their', 'that', 'this']);
+ const PRONOUNS = new Set(['he', 'she', 'they']);
+@@ -211,6 +211,18 @@ function overlap(a, b) {
+ }
+ 
+ const isQuestion = (s) => s.question || QUESTION_START.test(s.text);
++// continuity candidate Q1 (experiment/abc2-reise, OPT; content/rules.json continuity.clause_question): the question mark of
++// a sentence belongs to its last clause. Where a clause break (";", ":", a spaced dash) follows the quoted deed before the
++// question, the question asks something beside the deed ("… back to town tonight; shall I fetch you at dawn?", "I walk
++// toward their fire, calling: have you seen Dunny?"); the deed stands unless its own clause opens as a question
++const CLAUSE_SEP = /;|:|\s-+\s|\s-+$/;
++function questionBeside(text, q) {
++    const at = q ? text.indexOf(q) : -1;
++    if (at < 0) return false;
++    const before = text.slice(0, at).split(CLAUSE_SEP).pop().trim();
++    const after = text.slice(at + q.length);
++    return CLAUSE_SEP.test(after) && !QUESTION_START.test(`${before} ${q}`.trim()) && !/\?/.test(after.split(CLAUSE_SEP)[0]);
++}
+ 
+ /** Heads of the labels and names of the people present ("Guild clerk" → clerk; "Reeve Aldous" → reeve, aldous). */
+ // where a label's name part ends: "Steward of the Eelmongers' Walk", "woman with a bait barrel" (live 30.09.2026 14:56:
+@@ -347,7 +359,7 @@ export function guardCommands(message, commands, context = {}, { language = true
+         // imperative with a question mark is a request too ("Register me, please?")
+         // … and so is asking the listener to do it for him ("Can you register me?", "could you sign me up for the dog?")
+         const request = (p) => new RegExp(`^(?:(?:can|could|would|will) you (?:please )?)?(?:${lemmaRe(type) || '$^'})\\b.*(?:\\bme\\b|\\bplease\\b)`).test(p.text);
+-        if (type !== 'buy' && parts.every((p) => isQuestion(p) && !request(p))) { drop(c, 'question', 'the evidence is a question'); continue; }
++        if (type !== 'buy' && parts.every((p) => isQuestion(p) && !request(p) && !(context.clauseQuestions && questionBeside(p.text, evidence)))) { drop(c, 'question', 'the evidence is a question'); continue; }
+         // "I walk back the way I came from" is a current GO; only drop an actual
+         // retrospective travel claim, not a subordinate route description.
+         if (type === 'go' && CAME_FROM.test(evidence) && !/\b(?:walk|walking|head|heading|go|going|travel|travelling|traveling|return|returning|leave|leaving|ride|riding|set off)\b/.test(evidence.replace(/\bcame (?:here |over |in |down |up )?from\b/g, ''))) {
+diff --git a/avereth-engine/src/v4/catalog.js b/avereth-engine/src/v4/catalog.js
+index 7878a73f..dd77780c 100644
+--- a/avereth-engine/src/v4/catalog.js
++++ b/avereth-engine/src/v4/catalog.js
+@@ -29,6 +29,7 @@ import { anchorsHere } from './anchors.js';
+ import { dungeonOf, trueDungeonOf, roomKnown, exitsFrom, exitText, dungeonText, nearDungeons } from './dungeon.js';
+ import { sectionExits } from './sections.js';
+ import { marksOf } from './movement.js';
++import { placeRules } from './place_refs.js';
+ import { catalogLines as livingLines, useJourneyCompanion } from './living.js';
+ import { currentThreads } from '../threads.js';
+ import { rulesetOf } from '../content.js';
+@@ -122,7 +123,7 @@ const KIN = 9;
+  * which group of the ranked tier the others are in. mentions (tiered only): the known places his message or the last
+  * reply names, protected; perspective is the caller's (knownPlaceIds) and fits/unknown here, as for every other place.
+  */
+-function placeCandidates(state, extra = [], { hidden = false, mentions = null } = {}) {
++function placeCandidates(state, extra = [], { hidden = false, mentions = null, visited = false } = {}) {
+     const at = state.scene.at;
+     const ids = [];
+     const tier = new Map(); // id → 'p' (protected) | group number of the ranked tier
+@@ -166,6 +167,14 @@ function placeCandidates(state, extra = [], { hidden = false, mentions = null }
+     add(town && hallOfSettlement(state, town));
+     // the places play created in this settlement (the reedbeds, the inn), newest first, a few
+     if (town) Object.values(state.places).filter((p) => p.by === 'reply' && settlementOf(state, p.id) === town).slice(-6).reverse().forEach((p) => add(p.id, false, 1));
++    // continuity candidate B1 (catalog_visited): the places he has stood at in this settlement (or out in this realm), the
++    // latest visit first – a return to one of them keeps its id; the directory cap ranks them by their last visit
++    if (visited) {
++        const realm0 = realmOf(state, at);
++        const area = (id) => (town ? settlementOf(state, id) === town : !settlementOf(state, id) && realmOf(state, id) === realm0);
++        const seen = [...new Set([...(state.scene.history || [])].reverse())].filter((id) => state.places[id] && area(id));
++        seen.forEach((id) => add(id, false, 1));
++    }
+     const realm = realmOf(state, at);
+     const towns = realm ? Object.values(state.places).filter((p) => p.kind === 'settlement' && p.parent === realm).slice(0, 4) : [];
+     towns.forEach((p) => add(p.id, false, 2));
+@@ -440,6 +449,7 @@ export function journeyReady(state, { c = false } = {}) {
+  *   (a go target of this turn, for the extractor); known: the contracts listed on a Guild board elsewhere (Prototype C)
+  */
+ export function buildCatalog(state, content, { extraPlaces = [], known = false, c = false, hiddenFeatures = false, caps = true, mentions = '', player = '', outcome = null } = {}) {
++    placeRules(content); // continuity candidate G1
+     const at = state.scene.at;
+     // .281 Etappe 9 Teil B (F5b; Fachplan F §3.3.5): the tiered directories of the semantic path (switch "Verzeichniskappen",
+     // settings.catalogCaps, on unless false). mentions: his message and the last reply (the planner's) or the reply read
+@@ -448,7 +458,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false,
+     const tiered = !!c && caps !== false;
+     const validPlaces = c ? knownPlaceIds(state) : null;
+     const scan = tiered ? normText(mentions || '') : '';
+-    const placeTiers = tiered ? placeCandidates(state, extraPlaces, { hidden: hiddenFeatures, mentions: namedPlaces(state, validPlaces, scan, at) }) : null;
++    const placeTiers = tiered ? placeCandidates(state, extraPlaces, { hidden: hiddenFeatures, mentions: namedPlaces(state, validPlaces, scan, at), visited: !!content?.rules?.continuity?.catalog_visited }) : null;
+     const present = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && statusOf(state, id) !== 'dead')
+         .map((id) => ({ id, handle: sceneHandle(state, content, id), label: personLabel(state, content, id) }));
+     const activeRaw = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active' || q.status === 'offered'
+@@ -664,5 +674,7 @@ export function guardContext(state, content, catalog = buildCatalog(state, conte
+         member: !!membership(state),
+         // Build .138: the payment guard reads the amount of each act (src/v4/agency.js)
+         currency: content.rules?.currency || null,
++        // continuity candidate Q1 (agency.js questionBeside)
++        clauseQuestions: !!content.rules?.continuity?.clause_question,
+     };
+ }
+diff --git a/avereth-engine/src/v4/commands.js b/avereth-engine/src/v4/commands.js
+index 8bba253e..4a0acfd6 100644
+--- a/avereth-engine/src/v4/commands.js
++++ b/avereth-engine/src/v4/commands.js
+@@ -2714,7 +2714,13 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
+         // arrival, and on a real journey so does this one
+         const outInto = (g) => !!g.to && g.to !== s.scene.at && g.to === settlementArea(s, content, s.scene.at);
+         const tradeSearch = envx.c && c.type === 'activity' && c.kind === 'search' && shopSearch(content, `${c.what || ''} ${c.quote || ''}`);
+-        const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0
++        // continuity candidate D1 (content/rules.json continuity.rest_in_town): a rest or sleep after his ways within the
++        // settlement he stands in (a room, an inn, a loft of the town) is booked now, as it is told – the time passes
++        // wherever the short way ends; on a journey out of the settlement it still waits for the arrival
++        const town = settlementOf(s, s.scene.at);
++        const restInTown = !!content.rules?.continuity?.rest_in_town && c.type === 'activity' && RESTING.has(c.kind) && !!town
++            && ctx.auth.gos.every((g) => !g.journey && !g.intent && !g.along && (g.to ? s.places[g.to] && settlementOf(s, g.to) === town : !!g.newName));
++        const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0 && !restInTown
+             && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && ctx.auth.gos.every(outInto));
+         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
+         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them
+diff --git a/avereth-engine/src/v4/firewall.js b/avereth-engine/src/v4/firewall.js
+index f617362d..5404cc72 100644
+--- a/avereth-engine/src/v4/firewall.js
++++ b/avereth-engine/src/v4/firewall.js
+@@ -431,6 +431,8 @@ export function firewall(deltas, ctx = {}) {
+             }
+             case 'arrive': {
+                 if (ctx.lodgedHere && ctx.roomOfHere?.(d.at)) break;
++                // continuity candidate W1 (world.js withinBuilding): a narrated step within the building he is in
++                if (ctx.within?.(d)) break;
+                 // Prototype C (4.3.0-c.6.6.4): going up to the room he has just paid for here is part of that booking
+                 // (live 15.10.2026: "a proper room" bought, the reply took him up, no_go kept him in the taproom)
+                 // Build .107: a forced_by the reply does not narrate as a happening relocation is no cause (world.js)
+diff --git a/avereth-engine/src/v4/narration_evidence.js b/avereth-engine/src/v4/narration_evidence.js
+index 06c32e27..1cafdf0c 100644
+--- a/avereth-engine/src/v4/narration_evidence.js
++++ b/avereth-engine/src/v4/narration_evidence.js
+@@ -72,7 +72,7 @@ export function visualDetail(prose, descriptor) {
+  * Is `quote` a literal clause of the reply's narration that states an actual event?
+  * @returns {{ok: true} | {ok: false, why: string}}
+  */
+-export function narratedEvent(prose, quote, { minWords = 3 } = {}) {
++export function narratedEvent(prose, quote, { minWords = 3, unreal = true } = {}) {
+     const q = tokens(quote).filter((t) => t !== ',');
+     if (q.length < minWords) return { ok: false, why: 'no quoted clause of the reply' };
+     if (!has(flat(prose), q.join(' '))) return { ok: false, why: 'its words are not in the reply' };
+@@ -89,7 +89,9 @@ export function narratedEvent(prose, quote, { minWords = 3 } = {}) {
+     const clause = [...lead.slice(lead.lastIndexOf(',') + 1), ...q].join(' ');
+     const sentence = [...lead, ...q].join(' ');
+     if (NEGATED.test(clause)) return { ok: false, why: 'the reply negates it' };
+-    if (UNREAL.test(clause)) return { ok: false, why: 'it is planned, threatened or hypothetical, not happening' };
++    // continuity candidate W1 (world.js withinBuilding) reads a room's description without this check ("the loft was what
++    // she'd promised" describes where he is); every other caller keeps it
++    if (unreal && UNREAL.test(clause)) return { ok: false, why: 'it is planned, threatened or hypothetical, not happening' };
+     if (RECALLED.test(sentence)) return { ok: false, why: 'it is remembered or imagined, not happening now' };
+     if (HEARSAY.test(sentence)) return { ok: false, why: 'it is reported, not shown' };
+     // the quote's own words, then the rest of its sentence (where the story tells what the event did)
+@@ -186,15 +188,15 @@ export function narratedPresence(prose, quote, labels) {
+  * is confirmed: a part that is missing, out of order or far apart rejects the whole standpoint.
+  * @returns {{ok: boolean, parts?: string[], why?: string}}
+  */
+-export function narratedSummary(prose, quote) {
+-    const whole = narratedEvent(prose, quote);
++export function narratedSummary(prose, quote, opts = {}) {
++    const whole = narratedEvent(prose, quote, opts);
+     if (whole.ok) return { ok: true, parts: [String(quote)] };
+     const parts = String(quote || '').split(/\s*(?:,\s*(?:and|then)\s+|;\s*|\.\s+)/i).map((x) => x.trim()).filter(Boolean);
+     if (parts.length < 2) return whole;
+     const sentences = narrationOnly(prose).split(/[.!?\u2026\n|]+/).map(tokens);
+     let last = null;
+     for (const part of parts) {
+-        const ev = narratedEvent(prose, part);
++        const ev = narratedEvent(prose, part, opts);
+         if (!ev.ok) return { ok: false, why: `part "${part.slice(0, 60)}": ${ev.why}` };
+         const q = tokens(part).filter((t) => t !== ',');
+         const k = sentences.findIndex((t, i) => (last == null || i >= last) && locate(t, q));
+diff --git a/avereth-engine/src/v4/place_book.js b/avereth-engine/src/v4/place_book.js
+index a893685b..b5ba84f7 100644
+--- a/avereth-engine/src/v4/place_book.js
++++ b/avereth-engine/src/v4/place_book.js
+@@ -87,6 +87,17 @@ export function dungeonByHeadWord(s, name, from) {
+     return hits.length === 1 ? hits[0].id : hits.length > 1 ? { ambiguous: hits.map((p) => p.id) } : null;
+ }
+ const LOCATIVE = /^(?:behind|beside|by|near|at|on|in|off|past|beyond|under|below|above|over|along|across|outside|opposite|between|(?:north|south|east|west)(?:east|west)? of)\b/;
++// continuity candidate (experiment/abc2-reise, OPT; content/rules.json continuity, set by place_refs.js placeRules; off =
++// C-offen2). report_names (B2): the proper name a report of a known place leads with ("the Barrowmill, half a mile down
++// the channel towpath") names that place. head_name (B3): a new name that is a known place's full name and a locative
++// tail ("Miller's Reach up the road") is that place – its head, never its landmark ("the eel carts behind X" stays new);
++// a new settlement is looked for in the whole realm he is in (the known place may be filed under another town)
++export const PLACE_RULES = { report_names: false, head_name: false };
++const reportName = (where) => {
++    const seg = String(where || '').split(',')[0].trim().replace(/^the\s+/i, '');
++    const words = seg.split(/\s+/).filter(Boolean);
++    return words.length && words.length <= 4 && words.every((w) => /^[A-Z]/.test(w) || /^(?:of|the)$/.test(w)) ? label(seg) : null;
++};
+ const GATE_WORDS = new Set(['mouth', 'entrance', 'gate', 'gates', 'door', 'doors', 'opening', 'cleft', 'portal']);
+ 
+ /**
+@@ -118,6 +129,16 @@ export function resolvePlaceRef(s, ref, { from = s.scene?.at, kind = null } = {}
+     // catalog any more; named exactly, it is refused with that reason, never made a second place of that name
+     const refuted = Object.keys(s.places).filter((id) => s.places[id].known === 'false' && inScope(s, id, from) && label(s.places[id].name) === q);
+     if (refuted.length) return { invalid: `${s.places[refuted[0]].name}: the report of it proved false` };
++    if (PLACE_RULES.report_names) {
++        const named = pool.filter((id) => (s.places[id].reports || []).some((r) => reportName(r.where) === q));
++        if (named.length === 1) return { existing: named[0] };
++    }
++    if (PLACE_RULES.head_name) {
++        const realm = s.places[from]?.realm;
++        const wide = (n.kind || kind) === 'settlement' ? Object.keys(s.places).filter((id) => id !== from && s.places[id].kind !== 'realm' && s.places[id].realm === realm && knownPlace(s, id) && !isRoom(s, id)) : pool;
++        const heads = wide.filter((id) => { const k = label(s.places[id].name); return (significant(k).length >= 2 || k.length >= 8) && q.startsWith(`${k} `) && (LOCATIVE.test(q.slice(k.length + 1)) || /^(?:up|down)\b/.test(q.slice(k.length + 1))); });
++        if (heads.length === 1) return { existing: heads[0] };
++    }
+     const gate = dungeonByHeadWord(s, n.name, from);
+     if (typeof gate === 'string') return { existing: gate };
+     if (gate?.ambiguous) return { ambiguous: gate.ambiguous };
+diff --git a/avereth-engine/src/v4/place_refs.js b/avereth-engine/src/v4/place_refs.js
+index ebf32859..466367f7 100644
+--- a/avereth-engine/src/v4/place_refs.js
++++ b/avereth-engine/src/v4/place_refs.js
+@@ -4,7 +4,25 @@ import { PLACE_PARENTS, guildDestination, settlementOf, lineage } from './domain
+ import { dungeonOf, trueDungeonOf, roomByName } from './dungeon.js';
+ import { knownByName } from './known.js';
+ import { entranceOf } from './living.js';
+-import { resolvePlaceRef } from './place_book.js';
++import { resolvePlaceRef, PLACE_RULES } from './place_book.js';
++
++// continuity candidate G1 (experiment/abc2-reise, OPT; content/rules.json continuity.local_wild): a piece of open country the
++// report hangs in a place of a settlement (mud flats past the fence gap of the landing, the pond rim of a mill of the town)
++// is an open site there, not wilderness climbed out to the realm. Set from the content by the
++// engine's entry points (world.js applyWorld, catalog.js buildCatalog); off = C-offen2
++let LOCAL_WILD = false;
++export function placeRules(content) {
++    const cont = content?.rules?.continuity || {};
++    LOCAL_WILD = !!cont.local_wild;
++    PLACE_RULES.report_names = !!cont.report_names;
++    PLACE_RULES.head_name = !!cont.head_name;
++}
++export function localKind(s, kind, parent, c = false) {
++    if (!c || !LOCAL_WILD || kind !== 'wilderness' || !parent || !s.places[parent]) return kind;
++    // hung in a place of the settlement (a landing, a mill, a yard), never in the settlement itself: country "east of
++    // Glassmere" the report hangs in the town is out past its gate (Run16 T35), filed in the realm as before
++    return ['site', 'district', 'interior'].includes(s.places[parent].kind) && settlementOf(s, parent) ? 'site' : kind;
++}
+ 
+ export function placeParent(s, kind, id, c = false) {
+     // A named part of an established habitat keeps that population's ancestry.
+@@ -26,9 +44,10 @@ export function placeIdentity(s, ref, content, { c = true, reported = false, dep
+     if (hall?.id || hall?.error) return hall.id || null;
+     const gate = c && content ? entranceOf(s, content, ref) : null;
+     if (gate) return gate;
+-    const parent = placeParent(s, n.kind, rawParent, c);
++    const kind = localKind(s, n.kind, rawParent, c);
++    const parent = placeParent(s, kind, rawParent, c);
+     if (!parent || !s.places[parent]) return null;
+-    const dun = ['interior', 'site'].includes(n.kind) ? dungeonOf(s, parent) : null;
++    const dun = ['interior', 'site'].includes(kind) ? dungeonOf(s, parent) : null;
+     if (dun) {
+         const room = roomByName(s, dun, n, s.scene.at);
+         return room?.ambiguous ? null : room?.id || null;
+@@ -41,8 +60,8 @@ export function placeIdentity(s, ref, content, { c = true, reported = false, dep
+     if (known) return known.id;
+     // .190 (place book): a place he knows under its own or a closer name is that place wherever the report hangs it
+     // (one identity for arrivals, scenes and new places; rooms keep their parent: two cellars are two rooms)
+-    if (c && ['site', 'settlement', 'wilderness'].includes(n.kind)) {
+-        const book = resolvePlaceRef(s, { new: { name: n.name, kind: n.kind } }, { from: parent });
++    if (c && ['site', 'settlement', 'wilderness'].includes(kind)) {
++        const book = resolvePlaceRef(s, { new: { name: n.name, kind } }, { from: parent });
+         if (book.existing) return book.existing;
+     }
+     const label = normText(n.name).replace(/^the /, '');
+@@ -56,7 +75,8 @@ export function placeKey(s, ref, content) {
+     const n = ref?.new;
+     if (!n || typeof n !== 'object') return ref;
+     const raw = n.parent == null ? s?.scene.at ?? null : placeKey(s, n.parent, content);
+-    const parent = s?.places[raw] ? placeParent(s, n.kind, raw, true) : raw;
+-    return JSON.stringify([normText(n.name || ''), n.kind, parent]);
++    const kind = s?.places[raw] ? localKind(s, n.kind, raw, true) : n.kind;
++    const parent = s?.places[raw] ? placeParent(s, kind, raw, true) : raw;
++    return JSON.stringify([normText(n.name || ''), kind, parent]);
+ }
+ export const samePlace = (s, a, b, content) => placeKey(s, a, content) === placeKey(s, b, content);
+diff --git a/avereth-engine/src/v4/world.js b/avereth-engine/src/v4/world.js
+index 5d7b2c84..9f3d18ad 100644
+--- a/avereth-engine/src/v4/world.js
++++ b/avereth-engine/src/v4/world.js
+@@ -4,9 +4,9 @@ import { following, partyDecision, bindPartyEquipment } from '../party.js';
+ import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
+ import { encounterHumanLevel } from '../npcgen.js';
+ import { floorRefusal, namedLevel, goesFrom, otherEnd, isRoom } from './dungeon.js';
+-import { placeParent, placeIdentity, placeKey, samePlace } from './place_refs.js';
++import { placeParent, placeIdentity, placeKey, samePlace, placeRules, localKind } from './place_refs.js';
+ import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
+-import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, reportPlaces, gateAlias, approachOf, storedAuth, localEnd, localStepFor, settlementArea, marksOf, boundMark, scopeOf, inScope, placeSide, stepCondition, approachEnd, atApproachEnd, relatesTo, covers } from './movement.js';
++import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, reportPlaces, gateAlias, approachOf, storedAuth, localEnd, localStepFor, settlementArea, marksOf, boundMark, scopeOf, inScope, placeSide, stepCondition, approachEnd, atApproachEnd } from './movement.js';
+ import { reportedContinuation } from './travel_continuation.js';
+ import { placeTrade, businessOf, tradeOpenNow, workOf } from './settlement.js';
+ import { sectionsOf, sectionId } from './sections.js';
+@@ -226,7 +226,7 @@ export function roleReading(text) {
+ /** Resolve a place ref; {new: {name, kind, parent}} creates it (the same name under the same parent is the same place). */
+ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } = {}) {
+     if (typeof ref === 'string') return s.places[ref] ? { id: ref } : { error: `unknown place ${ref}` };
+-    const n = ref?.new;
++    let n = ref?.new;
+     if (!n || typeof n !== 'object' || !n.name) return { error: 'a place needs an id or {new: {name, kind, parent}}' };
+     if (depth > 1) return { error: 'at most one level of new parents' };
+     const town = typeof n.parent === 'string' ? settlementOf(s, n.parent) : settlementOf(s, s.scene.at);
+@@ -242,6 +242,9 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } =
+         if (known.ambiguous) return { error: `more than one known place "${String(n.name).slice(0, 60)}": ${known.ambiguous.join(', ')}; name it by its id` };
+     }
+     let pid = parent.id;
++    // continuity candidate G1 (place_refs.js localKind): open country hung in a settlement is an open site there
++    const kind0 = localKind(s, n.kind, pid, c);
++    if (kind0 !== n.kind) n = { ...n, kind: kind0 };
+     // a kind that cannot lie in its parent climbs to the first ancestor where it can (a hamlet named inside a site of
+     // the town lies in the realm or region, not in the site). Prototype C (4.3.0-c.6): the wild has insides too, a den,
+     // a cave, a chamber (live 04.10.2026 16:35: "Boar den chamber" refused in the Root-Hollow)
+@@ -361,12 +364,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     // mechanical obstacles (wayRefused: barred thresholds, seals, gates; a closed business), Dungeon parts and gates, the PULSE
+     // halt, combat, a step's own condition (after, guide: a deferred walk) and the firewall's no_go (no step of his own).
+     const openMoves = content?.rules?.movement?.authority === 'open';
++    // continuity candidate (experiment/abc2-reise, OPT cycle 1; content/rules.json continuity, each switch off by default =
++    // C-offen2): people and places carried through moves as the story shows them
++    const cont = content?.rules?.continuity || {};
+     const cOpen = [];
+-    const openOverride = (d, no, to, mod = null) => {
+-        cOpen.push({ seq: d?.seq ?? 0, to: typeof to === 'string' ? to : null, cls: no?.cls || null, why: String(no?.why || no || '').slice(0, 240), ...(mod ? { mod } : {}) });
+-        if (mod !== 'refused') moves.c_open = (moves.c_open || 0) + 1;
+-        if (mod && mod !== 'kept') moves[`c_mod_${mod}`] = (moves[`c_mod_${mod}`] || 0) + 1;
++    const openOverride = (d, no, to) => {
++        cOpen.push({ seq: d?.seq ?? 0, to: typeof to === 'string' ? to : null, cls: no?.cls || null, why: String(no?.why || no || '').slice(0, 240) });
++        moves.c_open = (moves.c_open || 0) + 1;
+     };
++    placeRules(content); // continuity candidate G1
+     answer = noRoleWords(reportPlaces(answer, state, invalid, content, moves));
+     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
+     const contractNotes = [];
+@@ -391,6 +397,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     const leavesInReply = new Set((answer?.deltas || []).filter((x) => x?.type === 'leave' && typeof x.who === 'string').map((x) => x.who));
+     const entersInReply = new Set((answer?.deltas || []).filter((x) => (x?.type === 'enter' || (x?.type === 'person.new' && x.present === true)) && typeof (x.who || x.ref) === 'string').map((x) => x.who || x.ref));
+     const companyAt = new Map(); // .282 K3: who went with him at each move of this reply (emit below, latch)
++    const metAtArrival = new Set(); // continuity candidate A3
++    // continuity candidate A1: someone booked at this place or at a place above or within it (never a whole settlement or
++    // realm above it: the town is no meeting point) may be met here now
++    const nearHere = (at) => {
++        const here = s.scene.at;
++        if (!at || !s.places[at]) return false;
++        if (at === here) return true;
++        const kindOk = !['settlement', 'realm', 'region'].includes(s.places[at].kind);
++        return kindOk && (lineage(s, here).includes(at) || lineage(s, at).includes(here));
++    };
+     let companyMove = null;
+     const emit = (e) => {
+         if (dice.n !== s.rng.n) e.rng_to = dice.n;
+@@ -495,58 +511,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     const sceneOf = d => cPath && rulesetOf(s) >= 2
+         ? (d?.type === 'person.new' ? d.at : null) ?? d?.scene ?? (!explicitTravel || d?.seq >= finalArrival ? globalScene : null) : null;
+     const tag = msg !== null && msg !== undefined ? msg : s.turn;
+-    // A/B/C deepened comparison, variant C-modified (content/rules.json movement.identity "checked" beside authority "open"): where
+-    // the open authority books an arrival the .285 end checks refuse, the place must be the one the report evidences. A place's
+-    // own words are those of its record (its name, the name it is known by, where it was told to be) without the names of the
+-    // places it lies in ("Alderwatch" in "Alderwatch smithy" tells no smithy from the square). No word list, no model call:
+-    // R1 a known place the report gives by its id stands only with evidence that speaks of it (relatesTo, its own words that no
+-    //    other known place of its area has in its name, a place named after it aside; or its whole own name); else
+-    //    the one known place of the area whose own name the evidence names in full (covers) is where he is; else the .285
+-    //    refusal stands (a stone on a plinth is not the inn of that name);
+-    // R2 a new place whose own name and a known place's of the same area lie one within the other, where his step names that
+-    //    known place (its target, or his words name the shorter of the two names in full), is that known place: a revisit keeps
+-    //    its id, no second one.
+-    const checkedIds = content?.rules?.movement?.authority === 'open' && content?.rules?.movement?.identity === 'checked';
+-    const stem = (w) => w.replace(/'s$/, '').replace(/s$/, '');
+-    const placeOwnText = (text, id) => {
+-        const drop = new Set(normText(lineage(s, id).slice(1).map((x) => s.places[x]?.name || '').join(' ')).split(/[^a-z0-9']+/).filter(Boolean).map(stem));
+-        return normText(String(text || '')).split(/[^a-z0-9']+/).filter((w) => w && !drop.has(stem(w))).join(' ');
+-    };
+-    const placeOwnName = (id) => placeOwnText(s.places[id]?.name, id);
+-    const placeOwnRecord = (id) => { const p = s.places[id]; return p ? placeOwnText([p.name, p.known_name, ...(Array.isArray(p.reports) ? p.reports.map((r) => r?.where) : [])].filter(Boolean).join(' . '), id) : ''; };
+-    const areaKey = (id) => (s.places[id] ? settlementOf(s, id) || `realm:${realmOf(s, id)}` : null);
+-    // the known places (before this reply) of the areas given, no realm, region, settlement or Dungeon part
+-    const knownIn = (areas, but) => Object.keys(state.places || {}).filter((k) => k !== but && s.places[k] && areas.has(areaKey(k))
+-        && !['realm', 'region', 'settlement'].includes(s.places[k].kind) && !dungeonOf(s, k) && !trueDungeonOf(s, k));
+-    const hasWords = (t) => !!t && relatesTo(t, t);
+-    /** a known place's own words that no other known place of its area has in its own name ("shop" tells no shop apart) */
+-    // a place named after this one ("the ring-stone above the drying green") is no rival for its words (review of the live
+-    // runs, C2-s285b T127: the drying green had no word of its own left)
+-    const placeMarks = (id) => {
+-        const mine = placeOwnName(id);
+-        const others = knownIn(new Set([areaKey(id)]), id).map(placeOwnName).filter((n) => !(hasWords(mine) && covers(mine, n))).join(' . ');
+-        return placeOwnRecord(id).split(/\s+/).filter((t) => hasWords(t) && !relatesTo(t, others)).join(' ');
+-    };
+-    /** R1: the known place `id` with this arrival's evidence – {ok} it speaks of it; {to} the one place it names; {} neither */
+-    const evidencedPlace = (d, id, near = []) => {
+-        const ev = String(d?.evidence || '');
+-        if (ev && (relatesTo(ev, placeMarks(id)) || (hasWords(placeOwnName(id)) && covers(placeOwnName(id), ev)))) return { ok: true };
+-        const areas = new Set([id, s.scene.at, ...near].map(areaKey).filter(Boolean));
+-        const named = ev ? knownIn(areas, id).filter((k) => hasWords(placeOwnName(k)) && covers(placeOwnName(k), ev)) : [];
+-        return named.length === 1 ? { to: named[0] } : {};
+-    };
+-    /** R2: the known place a new place `id` of this reply is, by its own name and his steps' words or targets, or null */
+-    const revisitOf = (id, steps) => {
+-        const mine = placeOwnName(id);
+-        if (!mine) return null;
+-        const words = steps.flatMap((g) => [g?.focus, g?.name, g?.quote]).filter(Boolean).join(' . ');
+-        const found = knownIn(new Set([areaKey(id)]), id).filter((k) => {
+-            const theirs = placeOwnName(k);
+-            const inner = !hasWords(theirs) || !hasWords(mine) ? null : covers(mine, theirs) ? mine : covers(theirs, mine) ? theirs : null;
+-            return !!inner && (steps.some((g) => g?.to === k) || (!!words && covers(inner, placeOwnText(words, k))));
+-        });
+-        return found.length === 1 ? found[0] : null;
+-    };
+ 
+     // Preserve the historical Rule-1 first-contact exception; Rule 2 checks every reached Dungeon.
+     const livingBefore = new Set(Object.keys(s.dungeons || {}));
+@@ -575,7 +539,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         if (!ev.ok) unprovenForced.set(d, ev.why);
+     }
+     const continuation = explicitTravel ? reportedContinuation(s, content, answer, prose) : null;
+-    const fw = firewall(answer.deltas, { ...firewallContext(s, content, chronicle, excludedFoes), unprovenForced, continuation:continuation?.delta });
++    // continuity candidate W1 (content/rules.json continuity.within_building): a step the reply narrates (its arrival's
++    // evidence is a narrated clause) from where he stands into another room of the same building, or back out into the
++    // building's own floor, is part of the scene he is in, as a standpoint is: no go of his own is needed for it. Never out
++    // of the building, into a Dungeon, in a fight or by a forced move
++    const withinBuilding = new Set();
++    if (cont.within_building && cPath && rulesetOf(s) >= 2 && !s.encounter) {
++        const home = complexOf(s, s.scene.at);
++        if (home && !dungeonOf(s, s.scene.at)) for (const d of Array.isArray(answer.deltas) ? answer.deltas : []) {
++            if (d?.type !== 'arrive' || String(d.forced_by || '').trim() || typeof d.evidence !== 'string' || !narratedSummary(prose, d.evidence, { unreal: false }).ok) continue;
++            const ref = d.at;
++            const parent = ref?.new ? (ref.new.parent == null || ref.new.parent === 'here' ? s.scene.at : typeof ref.new.parent === 'string' && s.places[ref.new.parent] ? ref.new.parent : null) : null;
++            const inside = ref?.new ? ref.new.kind === 'interior' && !!parent && complexOf(s, parent) === home && !dungeonOf(s, parent)
++                : typeof ref === 'string' && ref !== s.scene.at && !!s.places[ref] && complexOf(s, ref) === home && !dungeonOf(s, ref);
++            if (inside) withinBuilding.add(d);
++        }
++    }
++    const within = (d) => withinBuilding.has(d);
++    const fw = firewall(answer.deltas, { ...firewallContext(s, content, chronicle, excludedFoes), unprovenForced, continuation:continuation?.delta, within });
+     const privateMode = cPath && rulesetOf(s) >= 2 && privateQuestsOf(s);
+     const acceptanceOnly = privateMode && outcome.resolutions?.length > 0 && outcome.resolutions.every(r => r.type === 'quest.accept');
+     const inventedWorkTime = acceptanceOnly && fw.accept.some(d => d.type === 'quest.close' && d.status === 'completed'
+@@ -1613,7 +1594,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         if (kind === 'stop' && haltIndex === null) haltIndex = events.length; // .281 D1a: nothing latches at or after the halt
+         const previousStep = step;
+         step = { kind: 'engine' };
+-        const party = companions(leg.with, { seq: leg.seq, type: 'expected' }, [leg.go]);
++        // continuity candidate A4 (continuity.halt_party): who joins or follows him in this reply (party accept/follow of
++        // someone with him at the start) walks the road with him to the halt, as the leg's own "with" does
++        const joiners = cont.halt_party ? (answer?.deltas || []).filter((x) => x?.type === 'party' && ['accept', 'follow'].includes(x.act) && typeof x.who === 'string')
++            .map((x) => idOf(x.who)).filter((id) => id && s.entities[id]?.kind === 'npc' && s.scene.present.includes(id) && statusOf(s, id) !== 'dead' && !['wait', 'left'].includes(s.party?.members?.[id]?.mode)) : [];
++        const party = companions([...leg.with, ...joiners.filter((id) => !leg.with.includes(id))], { seq: leg.seq, type: 'expected' }, [leg.go]);
+         perceiveAll(s, emit, seeing());
+         const at = stopPlaceFor(ref);
+         bookArrival(at, party, true, leg.go);
+@@ -1722,7 +1707,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         }
+         step = { kind: 'delta', type: d.type, seq: d.seq ?? 0, granted: new Set() };
+         // Authority is checked again at the actual story step: earlier deltas may have changed its context.
+-        const stepFw = firewall([d], { ...firewallContext(s, content, chronicle, excludedFoes), unprovenForced, continuation: s.scene.at === startAt ? continuation?.delta : null });
++        const stepFw = firewall([d], { ...firewallContext(s, content, chronicle, excludedFoes), unprovenForced, continuation: s.scene.at === startAt ? continuation?.delta : null, within });
+         if (!stepFw.accept.length) {
+             for (const x of stepFw.reject) { reject(x.delta, x.rule, x.why); refusedArrival(x.delta); if (x.delta?.type === 'creature.new') blockCreature(x.delta); }
+             for (const x of stepFw.corrections.map((c) => (c === STAY && ownWay ? stayFix(null) : c))) if (!corrections.includes(x)) corrections.push(x);
+@@ -1911,27 +1896,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 const part = gate ? {id:gate} : explicitTravel ? sectionArrival(ref) : null;
+                 if (part?.refuse) { reject(d, 'passage', part.refuse); const fix = `Alaric is still in ${placeName(s, s.scene.at)}: ${part.refuse}.`; if (!corrections.includes(fix)) corrections.push(fix); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
+                 let at = part?.id ? { id: part.id } : viaStop(arrivalPlace(ref));
+-                // C-modified (R1/R2 above): where the open authority would book this arrival against the .285 end checks, the place it
+-                // books – {at}: this one, the known place the evidence names (rebound), the known place a new one is (revisit) – or
+-                // null: the .285 refusal stands. A place the report names (not by an id) is the place book's own identity (kept)
+-                const checkedEnd = (steps) => {
+-                    if (!checkedIds || !at?.id) return { at };
+-                    if (events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id)) {
+-                        const known = revisitOf(at.id, steps);
+-                        if (!known) return { at, mod: 'kept' };
+-                        unmake();
+-                        return { at: { id: known }, mod: 'revisit' };
+-                    }
+-                    if (typeof ref !== 'string' || ref === 'here') return { at, mod: 'kept' };
+-                    // v3 (after the live runs): R1 asks evidence only of a place he has never stood at (known by report alone,
+-                    // unknown or proved false); a place he has been at is a revisit by its id (Butchers' yard, the grain-yard, the
+-                    // drying green in the long runs; the Milestone inn of the pilot was known by report alone)
+-                    if (!['reported', 'unknown', 'false'].includes(s.places[at.id]?.known)) return { at, mod: 'kept' };
+-                    const r = evidencedPlace(d, at.id, steps.map((g) => g?.to).filter((x) => typeof x === 'string'));
+-                    if (r.ok) return { at, mod: 'kept' };
+-                    if (r.to) return { at: { id: r.to }, mod: 'rebound' };
+-                    return null;
+-                };
+                 // I3 diagnosis (moves.gate_alias, E4a: "bound without its id"): the gate reached by the report's own way back out
+                 // (gateAlias) or by other words than its id and its own name (an entrance's or the gate's name of the content)
+                 if (explicitTravel && (gate || (!part && at.id && typeof ref !== 'string' && trueDungeonOf(s, at.id) === at.id
+@@ -1966,16 +1930,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                         || ((!chosenTarget || continuation.choice.lodging || continuation.choice.within) && !nearby) || restricted(s.scene.at) || restricted(at.id) || !realmOf(s, s.scene.at)
+                         || realmOf(s, s.scene.at) !== realmOf(s, at.id) || ['realm','region','settlement'].includes(s.places[at.id]?.kind)
+                         || (settlementOf(s, at.id) && settlementOf(s, at.id) !== settlementOf(s, s.scene.at))) {
+-                        const end = openMoves ? checkedEnd([]) : null;
+-                        if (end) { at = end.at; openOverride(d, { why: 'this route requires a travel action', cls: 'frame' }, at.id, end.mod); }
+-                        else { if (openMoves) openOverride(d, { why: 'this route requires a travel action', cls: 'frame' }, at.id, 'refused'); unmake(); reject(d, 'passage', 'this route requires a travel action'); refusedArrival(d); break; }
++                        if (openMoves) openOverride(d, { why: 'this route requires a travel action', cls: 'frame' }, at.id);
++                        else { unmake(); reject(d, 'passage', 'this route requires a travel action'); refusedArrival(d); break; }
+                     }
+                 }
+                 if (camp?.approach && !ownLocal && auth.gos?.length === 1 && at.id !== camp.origin &&
+                     (s.places[at.id]?.parent !== camp.origin || normText(s.places[at.id]?.name) !== normText(camp.name))) {
+-                    const end = openMoves ? checkedEnd([]) : null;
+-                    if (end) { at = end.at; openOverride(d, { why: 'this camp approach reaches only the nearby site he inspected', cls: 'camp' }, at.id, end.mod); }
+-                    else { if (openMoves) openOverride(d, { why: 'this camp approach reaches only the nearby site he inspected', cls: 'camp' }, at.id, 'refused'); unmake(); reject(d, 'passage', 'this camp approach reaches only the nearby site he inspected'); refusedArrival(d); break; }
++                    if (openMoves) openOverride(d, { why: 'this camp approach reaches only the nearby site he inspected', cls: 'camp' }, at.id);
++                    else { unmake(); reject(d, 'passage', 'this camp approach reaches only the nearby site he inspected'); refusedArrival(d); break; }
+                 }
+                 if (at.id === s.scene.at && !(explicitTravel && s.places[at.id]?.kind === 'realm' && auth.gos?.length)) {
+                     const k = goStepAt(at.id);
+@@ -2020,7 +1982,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                     // §3.4 (E3, review round 2): the report says this place realizes his step's own open anchor – its place, also where
+                     // an earlier report made it and left it bound to nothing (bound once: a place bound to something is not rebound)
+                     const marked = reaching && !!localStep.mark && d.realizes === localStep.mark;
+-                    let binding = fresh || parentFresh || (marked && !s.places[at.id]?.realizes) ? realizing(localStep, d.realizes, named) : null;
++                    const binding = fresh || parentFresh || (marked && !s.places[at.id]?.realizes) ? realizing(localStep, d.realizes, named) : null;
+                     // §3.5/§3.6 (E2): the side of a site this arrival makes is the reply's open mark where it gives one (arrive.open),
+                     // as on the trade walk; without it the kind and the settlement decide (placeSide)
+                     const open = fresh && d.open === true && s.places[at.id]?.kind === 'site';
+@@ -2036,19 +1998,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                                     // §4.6/6 (E3): a step the planner bound to a prerequisite or a guide arrives only with its evidence
+                                     || condition(localStep, d);
+                     // variant C: the end of his own step is where the report puts him (a closed business and the condition stay)
+-                    // C-modified: only at the place the report evidences (checkedEnd); another place than its own takes no anchor of the
+-                    // step (binding) and keeps a closed business's bar; without one the .285 refusal stands
+-                    const end = openMoves && no && !['condition', 'blocked'].includes(no.cls) ? checkedEnd([localStep]) : null;
+-                    if (openMoves && no && !['condition', 'blocked'].includes(no.cls) && !end) openOverride(d, no, at.id, 'refused');
+-                    if (end) {
+-                        if (end.at.id !== at.id) {
+-                            at = end.at;
+-                            binding = null;
+-                            const bar = localStep.search?.trades && placeSide(s, content, at.id) === 'inside' ? businessEnd(at.id, d, localStep.seq) : null;
+-                            if (bar && endClass('passage', bar) === 'blocked') no = { why: bar, cls: 'blocked' };
+-                        }
+-                        if (no.cls !== 'blocked') { openOverride(d, no, at.id, end.mod); no = condition(localStep, d); }
+-                    }
++                    if (openMoves && no && !['condition', 'blocked'].includes(no.cls)) { openOverride(d, no, at.id); no = condition(localStep, d); }
+                     // §3.5/2 (V6): his approach went up to a place whose inside the reply took him into: where that place is the
+                     // outside of the inside's threshold, exists already and his approach may end there, he is there
+                     let door = no?.cls === 'limit' && narratedEvent(prose, d.evidence || '').ok
+@@ -2119,18 +2069,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                     }
+                     // variant C: the end of his way is where the report puts him, except in a Dungeon (its parts, its gate) and where
+                     // his way waits for its condition
+-                    // C-modified: only at the place the report evidences (checkedEnd); another place than its own keeps a closed business's
+-                    // bar and a Dungeon's gate; without one the .285 refusal stands
+-                    const overridable = openMoves && no && !['condition', 'blocked'].includes(no.cls) && !dungeonOf(s, at.id) && !(no.gate && trueDungeonOf(s, no.gate) === no.gate);
+-                    const end = overridable ? checkedEnd(steps.filter((g) => !arrivalWindow || arrivalWindow.has(String(g.seq)))) : null;
+-                    if (overridable && !end) openOverride(d, no, at.id, 'refused');
+-                    if (end && end.at.id !== at.id) {
+-                        at = end.at;
+-                        const again = allowedArrival(s, steps, at.id, { ...ends, fresh: false });
+-                        if (again && (['condition', 'blocked'].includes(again.cls) || (again.gate && trueDungeonOf(s, again.gate) === again.gate))) no = again;
+-                    }
+-                    if (end && !['condition', 'blocked'].includes(no?.cls) && !(no?.gate && trueDungeonOf(s, no.gate) === no.gate)) {
+-                        openOverride(d, no, at.id, end.mod);
++                    if (openMoves && no && !['condition', 'blocked'].includes(no.cls) && !dungeonOf(s, at.id) && !(no.gate && trueDungeonOf(s, no.gate) === no.gate)) {
++                        openOverride(d, no, at.id);
+                         // the ways this arrival may belong to keep their condition: where every one of them waits for it unshown, he stays
+                         const owners = steps.filter((g) => !arrivalWindow || arrivalWindow.has(String(g.seq)));
+                         const unmet = forcedHere ? [] : owners.map((g) => condition(g, d));
+@@ -2218,10 +2158,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                     for (const w of told) if (!party.includes(w) && !droppedWith.includes(w)) droppedWith.push(w);
+                     for (const k of arrivalAmbiguous) ambiguousWays.add(k);
+                     ambiguousArrivals.push({ seq: d.seq ?? 0, ways: arrivalAmbiguous.map(Number) });
+-                } else party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go && !localStep ? [leg.go] : []);
++                } else party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go && !localStep ? [leg.go] : [], at.id);
+                 perceiveAll(s, emit, seeing());
+                 localRoute = localOwner;
+                 arriveThrough(at.id, party, !forcedHere);
++                // continuity candidate A3: who was already at this place comes into the scene with his arrival
++                for (const id of [...metAtArrival]) { metAtArrival.delete(id); if (!s.scene.present.includes(id) && statusOf(s, id) !== 'dead') enterKnown(id, d); }
+                 if (!forcedHere && !localStep) toldAt = s.scene.at;
+                 localRoute = null;
+                 if (localOwner) localBooked = s.scene.at;
+@@ -2322,6 +2264,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                         if (d.present !== false && !s.scene.present.includes(known.id)) {
+                             if (known.at === s.scene.at && statusOf(s, known.id) !== 'dead')
+                                 v3({ enter: [known.id] }, d);
++                            // continuity candidate A1 (person_return): a known person the reply shows here again, reported with
++                            // their known id or name, has come back – their return (an enter), never a second person; the recorded
++                            // state still decides whether they may be here (admitPresence: the dead, one waiting elsewhere in his
++                            // party, one bound to a fight elsewhere). Nothing of the report's description is taken over.
++                            // Only where the world keeps them: booked at this place or a place above or within it (the inn's
++                            // barmaid while he is in its tap room). Whereabouts unknown, another place of the town or farther
++                            // keep the refusal: a reported "return" there is the reintroduction the product refuses (ENT-323,
++                            // protect107, Run 13/14, npc209: a departed or elsewhere person is not brought back by person.new;
++                            // their typed return is enter)
++                            else if (cont.person_return && statusOf(s, known.id) !== 'dead' && nearHere(known.at)) admitPresence(known.id, d);
+                             else refusePerson('npc_continuity', `${known.id} is a known absent person, not a new introduction`, [known.id]);
+                         }
+                         break;
+@@ -3905,7 +3857,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     }
+ 
+     /** The people an arrival brings along (arrive.with, an expected go's with): known, alive, here before the move. */
+-    function companions(list, d, gos = auth.gos || []) {
++    function companions(list, d, gos = auth.gos || [], dest = null) {
+         // Patch 5: the charge of a quest journey he travels on (the GO's with, along: the journey is under way) arrives
+         // with him unless the story parted them; a GO that only might start it (still in town) takes no one along
+         // .281 (GPT-280-01): at a point on the way of the leg, only the leg's own step (gos: [leg.go]) takes its charge along
+@@ -3915,6 +3867,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+             const id = idOf(ref);
+             const e = id && id !== 'pc' ? s.entities[id] : null;
+             if (!e || !['npc', 'creature'].includes(e.kind) || e.status === 'dead') { reject(d, 'world_rule', `arrive.with: unknown person ${String(ref).slice(0, 40)}`); continue; }
++            // continuity candidate A3 (met_at_arrival): someone the report has "with" him at a place where the world keeps them
++            // (their recorded place is that destination) did not travel with him – they are there when he arrives (entered then)
++            if (!s.scene.present.includes(id) && cont.met_at_arrival && dest && e.kind === 'npc' && e.at === dest) { metAtArrival.add(id); continue; }
+             if (!s.scene.present.includes(id)) { reject(d, 'world_rule', `arrive.with: ${id} was not with Alaric`); continue; }
+             if (['wait','left'].includes(s.party?.members?.[id]?.mode)) { reject(d,'party_wait','Not travelling with Alaric.'); continue; }
+             if (!out.includes(id)) out.push(id);
+diff --git a/avereth-engine/tests/replay/c_mod_identity.test.js b/avereth-engine/tests/replay/c_mod_identity.test.js
+deleted file mode 100644
+index 26a3f897..00000000
+--- a/avereth-engine/tests/replay/c_mod_identity.test.js
++++ /dev/null
+@@ -1,190 +0,0 @@
+-// A / C-offen / C-modified comparison, variant C-modified (branch experiment/abc2-reise, content/rules.json movement
+-// {authority: "open", identity: "checked"}): offline protection and positive cases. C-modified differs from C-offen only where
+-// C-offen books an arrival the .285 end checks refuse (extract.applied c_open); there the place must be the one the report
+-// evidences (world.js checkedEnd):
+-//   R1 a known place given by its id stands with evidence that speaks of it (its own words no other known place of its area
+-//      has in its name); else the one known place of the area the evidence names in full; else the .285 refusal stands;
+-//   R2 a new place whose own name and a known place's of the same area lie one within the other, where his step names that
+-//      known place, is that known place (a revisit, no second id).
+-// Where .285 books, all three policies are the same world; the mechanics and his sovereignty stay those of .285.
+-import test from 'node:test';
+-import assert from 'node:assert/strict';
+-import fs from 'node:fs';
+-import zlib from 'node:zlib';
+-import {
+-    content, loadChat, playTurn, observe, archivedAnswers, archivedReport, proseOf,
+-    assertAK1, assertAK2, assertAK3, assertAK4, assertNoSelfContradiction, PLAN, EXTRACT,
+-} from '../helpers/movement_chain.js';
+-import { placeName } from '../../src/v4/domain.js';
+-
+-const U25 = loadChat(new URL('./movement/user25_284.jsonl.gz', import.meta.url));
+-const U24 = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user24_originals.json.gz', import.meta.url)))).chat.slice(1);
+-const U22 = loadChat(new URL('../v4/fixtures/user22_277.jsonl.gz', import.meta.url));
+-const GLASSMERE = 'loc.glassmere';
+-const BATH = 'loc.glassmere.bathhouse_by_the_old_laundry_weir';
+-const PHYSIKER = 'loc.glassmere.physikers_shop_on_tanners_row';
+-const LAMPS = 'loc.glassmere.lantern_stone_sellers_shop';
+-const HALL = 'loc.ashbridge.guild_hall';
+-
+-const POLICY = { strict: { authority: 'strict' }, open: { authority: 'open' }, checked: { authority: 'open', identity: 'checked' } };
+-/** Run fn under one movement policy of this content. */
+-async function under(policy, fn) {
+-    const before = content.rules.movement;
+-    content.rules.movement = { ...POLICY[policy] };
+-    try { return await fn(); } finally { content.rules.movement = before; }
+-}
+-const three = async (fn) => ({ strict: await under('strict', fn), open: await under('open', fn), checked: await under('checked', fn) });
+-const hard = (o, report, opts = {}) => { assertAK1(o, opts); assertAK2(o); assertAK3(o, report); assertAK4(o, report); };
+-/** A rebound or revisited arrival is booked at the place it is (not at the id or name the report gave): AK1, AK2, and the next
+- * block names that place without telling a place he did not reach (AK3/AK4 would ask for the report's own reference). */
+-const held = (o) => {
+-    assertAK1(o); assertAK2(o); assertNoSelfContradiction(o);
+-    const here = placeName(o.state, o.state.scene.at);
+-    assert.ok(o.where.some((l) => l.startsWith('WHERE') && l.includes(here)), `WHERE does not name ${here}: ${o.where.join(' | ')}`);
+-    assert.ok(!o.where.some((l) => /not reached/i.test(l)), `no place is told as not reached: ${o.where.join(' | ')}`);
+-};
+-const rejectedRules = (o) => (o.record?.rejected || []).map((x) => `${x.type}:${x.rule}`);
+-const applied = (o) => (o.record?.events || []).find((e) => e.t === 'extract.applied')?.d || {};
+-const mods = (o) => (applied(o).c_open || []).map((x) => x.mod || null);
+-const turn = async (chat, player, prose, commands, report) => {
+-    const t = await playTurn(chat, player, prose, { plan: commands ? [PLAN(commands)] : null, extract: [EXTRACT(report)] });
+-    return { t, o: await observe(t.chat, t.x) };
+-};
+-const world = (o) => JSON.stringify({ at: o.state.scene.at, places: o.state.places, links: o.state.links, present: o.state.scene.present, features: o.state.features, threads: o.state.threads });
+-const places = (o) => Object.keys(o.state.places).length;
+-const arrive = (at, evidence, expected = { 1: { standpoint: null } }) => ({ scene: null, expected, deltas: [{ seq: 1, type: 'arrive', at, evidence }] });
+-const go = (scene, quote, extra = {}) => [{ seq: 1, type: 'go', to: { scene }, quote, ...extra }];
+-const IN_BATH = () => U24.slice(0, 61);
+-
+-test('C-modified policy: this branch ships movement {authority: "open", identity: "checked"}', () => {
+-    assert.deepEqual({ authority: content.rules.movement?.authority, identity: content.rules.movement?.identity }, POLICY.checked);
+-});
+-
+-test('C-modified identity: where .285 books every arrival, all three policies are the same world – User25 den (A1a), User24 physiker (A4), User22 counter (A5)', async () => {
+-    const chains = [
+-        ['U25 M21/M22', () => playTurn(U25.slice(0, 21), U25[21], proseOf(U25[22], 1), { extract: archivedAnswers(U25[22], 1) })],
+-        ['U24 M61/M62', () => playTurn(U24.slice(0, 61), U24[61], U24[62].mes, { extract: archivedAnswers(U24[62]) })],
+-        ['U22 M7/M8', () => playTurn(U22.slice(0, 7), U22[7], U22[8].mes, { extract: archivedAnswers(U22[8]) })],
+-    ];
+-    for (const [label, play] of chains) {
+-        const r = await three(async () => { const t = await play(); return observe(t.chat, t.x); });
+-        assert.equal(world(r.checked), world(r.strict), label);
+-        assert.deepEqual(rejectedRules(r.checked), rejectedRules(r.strict), label);
+-        assert.equal(applied(r.checked).moves?.c_open ?? 0, 0, `${label}: nothing overridden`);
+-    }
+-});
+-
+-test('C-modified keeps what C-offen gains: a new place plausibly reached is booked where the report puts him – the lamp market for "the inn", the cellar with its rats, a known warren named by its id and the evidence', async () => {
+-    const lamp = { scene: null, expected: { 1: { standpoint: null } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the lamp market', kind: 'site', parent: 'loc.ashbridge' } }, open: true, evidence: 'stood at the lamp market' }] };
+-    const a = await three(() => turn(U22.slice(0, 7), '*i walk over to the inn*', 'Alaric walked out of the hall and stood at the lamp market.', go('the inn', 'i walk over to the inn'), lamp));
+-    assert.equal(a.strict.o.state.scene.at, HALL);
+-    assert.equal(a.checked.o.state.scene.at, 'loc.ashbridge.the_lamp_market');
+-    assert.equal(world(a.checked.o), world(a.open.o));
+-    assert.deepEqual(mods(a.checked.o), ['kept']);
+-    hard(a.checked.o, lamp);
+-    const cellar = { scene: null, expected: { 1: { standpoint: null } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the cellar', kind: 'interior', parent: HALL } }, evidence: 'went down the narrow steps into the cellar' },
+-        { seq: 2, type: 'creature.new', scene: null, ref: 'the rats', species: 'rat', anchor: 'rat', desc: ['two big rats'], count: 2, present: true, band: 'SHORT', life_stage: 'adult', population: 'independent', threat: true, evidence: 'Two big rats scuttled out from behind a barrel' }] };
+-    const b = await three(() => turn(U22.slice(0, 7), '*i head down to the cellar*', 'Alaric crossed the hall and went down the narrow steps into the cellar. Two big rats scuttled out from behind a barrel.',
+-        go('the cellar', 'i head down to the cellar', { relation: 'approach' }), cellar));
+-    assert.equal(b.checked.o.state.places[b.checked.o.state.scene.at]?.name, 'the cellar');
+-    assert.ok(b.checked.o.state.scene.present.some((id) => b.checked.o.state.entities[id]?.kind === 'creature'), 'the rats are with him in the cellar');
+-    assert.equal(world(b.checked.o), world(b.open.o));
+-    hard(b.checked.o, cellar);
+-    const RATS = { id: 'loc.glassmere.the_rat_warren_under_tanners_row', name: "the rat warren under Tanner's Row", kind: 'site', parent: GLASSMERE, realm: 'realm.caelreth', tags: [], by: 'reply', population: { anchor: 'rat', species: 'rat', levels: [1, 1] } };
+-    const chat = () => { const c = structuredClone(IN_BATH()); c.at(-1).extra.avereth.events.push({ t: 'place.created', d: { place: RATS } }); return c; };
+-    const warren = arrive(RATS.id, `He went down into ${RATS.name}`, { 1: { arrived: false } });
+-    const c = await three(() => turn(chat(), '*i leave the bath*', `He left the bath. He went down into ${RATS.name}.`, [{ seq: 1, type: 'go', to: null, relation: 'exit', quote: 'i leave the bath' }], warren));
+-    assert.equal(c.strict.o.state.scene.at, GLASSMERE);
+-    assert.equal(c.checked.o.state.scene.at, RATS.id);
+-    assert.deepEqual(mods(c.checked.o), ['kept']);
+-    hard(c.checked.o, warren);
+-});
+-
+-test('C-modified R1: a known place the report gives by a wrong id – the .285 refusal stands where the evidence names no known place; the one known place it names is where he is; a word every shop shares is no evidence', async () => {
+-    // the fish market told, the physiker's id reported: C-offen books him into the physiker's shop
+-    const fish = arrive(PHYSIKER, 'stood among the gutting tables');
+-    const a = await three(() => turn(IN_BATH(), '*i walk over to the fish market*', 'He walked down to the fish market and stood among the gutting tables.', go('the fish market', 'i walk over to the fish market'), fish));
+-    assert.equal(a.open.o.state.scene.at, PHYSIKER);
+-    assert.equal(a.checked.o.state.scene.at, BATH);
+-    assert.equal(world(a.checked.o), world(a.strict.o));
+-    assert.deepEqual(rejectedRules(a.checked.o), rejectedRules(a.strict.o));
+-    assert.deepEqual(mods(a.checked.o), ['refused']);
+-    assert.ok(a.checked.o.record.end, 'the turn end tells where he is');
+-    // the lantern-stone seller's shop told, the physiker's id reported: "shop" is in both names, only the lantern seller is named
+-    const lamps = arrive(PHYSIKER, "stopped at the lantern-stone seller's shop");
+-    const b = await three(() => turn(IN_BATH(), '*i walk over to the lamp seller*', "He walked across the square and stopped at the lantern-stone seller's shop.", go('the lamp seller', 'i walk over to the lamp seller'), lamps));
+-    assert.equal(b.open.o.state.scene.at, PHYSIKER);
+-    assert.equal(b.checked.o.state.scene.at, LAMPS);
+-    assert.deepEqual(mods(b.checked.o), ['rebound']);
+-    assert.equal(places(b.checked.o), places(b.strict.o), 'no new place');
+-    held(b.checked.o);
+-    // the right id with evidence that speaks of it stands (as under C-offen)
+-    const right = arrive(PHYSIKER, "walked down Tanner's Row to the physiker's shop");
+-    const c = await three(() => turn(IN_BATH(), '*i walk over to the physiker*', "He walked down Tanner's Row to the physiker's shop.", go('the physiker', 'i walk over to the physiker'), right));
+-    for (const x of Object.values(c)) assert.equal(x.o.state.scene.at, PHYSIKER);
+-});
+-
+-test('C-modified R1 (correction after the live runs, C2-s285b T127): a place named after a known place is no rival for its words – the known place by its id stands with evidence that names it', async () => {
+-    // "the bench outside the physiker's shop on Tanner's Row" holds every word of the physiker's own name; it took them all
+-    const BENCH = { id: 'loc.glassmere.the_bench_outside_the_physikers_shop_on_tanners_row', name: "the bench outside the physiker's shop on Tanner's Row", kind: 'site', parent: GLASSMERE, realm: 'realm.caelreth', tags: [], by: 'reply' };
+-    const chat = () => { const c = structuredClone(IN_BATH()); c.at(-1).extra.avereth.events.push({ t: 'place.created', d: { place: BENCH } }); return c; };
+-    const back = arrive(PHYSIKER, "crossed the lane into the physiker's shop");
+-    const a = await three(() => turn(chat(), '*i walk over to the bench*', "He crossed the lane into the physiker's shop.", go('the bench', 'i walk over to the bench'), back));
+-    assert.notEqual(a.strict.o.state.scene.at, PHYSIKER, '.285 refuses the end');
+-    assert.equal(a.open.o.state.scene.at, PHYSIKER);
+-    assert.equal(a.checked.o.state.scene.at, PHYSIKER, 'the evidence names the physiker: the bench takes none of its words');
+-    assert.deepEqual(mods(a.checked.o), ['kept']);
+-});
+-
+-test('C-modified R1 v3 (offline candidate after the live runs): a known place he has been at is a revisit by its id – no word evidence asked; a place known by report alone still needs it', async () => {
+-    // the Guild hall, where he registered (no report-only mark): its id with evidence that never names it stands as under C-offen
+-    // (v1/v2 refused it – the trade-off: a wrong id of a place he has been at is no longer caught; none in the 363 recorded arrival turns)
+-    const HALL_G = 'loc.glassmere.guild_hall';
+-    const back = arrive(HALL_G, 'stood under the lamps by the door');
+-    const a = await three(() => turn(IN_BATH(), '*i walk over to the fish market*', 'He walked over and stood under the lamps by the door.', go('the fish market', 'i walk over to the fish market'), back));
+-    assert.equal(a.strict.o.state.scene.at, BATH, '.285 refuses the end');
+-    assert.equal(a.open.o.state.scene.at, HALL_G);
+-    assert.equal(a.checked.o.state.scene.at, HALL_G);
+-    assert.deepEqual(mods(a.checked.o), ['kept']);
+-    // the physiker, known by report alone (the clerk told of it): the wrong-id case of the fish market stays refused (R1 test above)
+-    assert.equal(a.strict.o.state.places[PHYSIKER].known, 'reported');
+-});
+-
+-test('C-modified R2: a known place reported again under a near name is that place (no second id) – where his step names it; another place of a shared word is not', async () => {
+-    const near = arrive({ new: { name: "Tanner's Row physiker", kind: 'site', parent: GLASSMERE } }, "walked up to the physiker on Tanner's Row");
+-    const a = await three(() => turn(IN_BATH(), "*i walk up to the physiker on Tanner's Row*", "He walked up to the physiker on Tanner's Row.", go("the physiker on Tanner's Row", "i walk up to the physiker on Tanner's Row", { relation: 'approach' }), near));
+-    assert.equal(a.open.o.state.scene.at, 'loc.glassmere.tanners_row_physiker', 'C-offen makes a second physiker');
+-    assert.equal(places(a.open.o), places(a.strict.o) + 1);
+-    assert.equal(a.checked.o.state.scene.at, PHYSIKER);
+-    assert.equal(places(a.checked.o), places(a.strict.o), 'no new place');
+-    assert.deepEqual(mods(a.checked.o), ['revisit']);
+-    held(a.checked.o);
+-    // a new shop of its own beside the known ones ("shop" alone ties it to none): booked as new, as under C-offen
+-    const other = arrive({ new: { name: "the cooper's shop", kind: 'site', parent: GLASSMERE } }, "stopped at the cooper's shop");
+-    const b = await three(() => turn(IN_BATH(), "*i walk over to the cooper's shop*", "He walked across the square and stopped at the cooper's shop.", go("the cooper's shop", "i walk over to the cooper's shop", { relation: 'approach' }), other));
+-    assert.equal(b.checked.o.state.scene.at, b.open.o.state.scene.at);
+-    assert.equal(b.checked.o.state.places[b.checked.o.state.scene.at]?.name, "the cooper's shop");
+-});
+-
+-test('C-modified keeps the mechanics and his sovereignty: a barred threshold, a closed business, a question (no_go), a step waiting for its prerequisite – the same world as .285', async () => {
+-    const den = await turn(U25.slice(0, 21), U25[21], proseOf(U25[22], 1), null, archivedReport(U25[22], 1));
+-    const IN = `${den.o.state.scene.at}.wolf_den_interior`;
+-    const inside = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: IN, evidence: 'squeezed past the slab into the dark of the den' }] };
+-    const a = await three(() => turn(den.t.chat, '*i go into the den*', 'He squeezed past the slab into the dark of the den.', [{ seq: 1, type: 'go', to: IN, quote: 'i go into the den' }], inside));
+-    assert.equal(world(a.checked.o), world(a.strict.o));
+-    const late = structuredClone(IN_BATH());
+-    late.at(-1).extra.avereth.events.push({ t: 'time.advanced', d: { minutes: 600, why: 'test' } });
+-    const SHOP = { scene: null, expected: { 1: { minutes: 10, done: true } }, deltas: [{ seq: 1, type: 'arrive', at: PHYSIKER, evidence: "He pushed open the physiker's door and stepped inside" }] };
+-    const LOOK = { seq: 1, type: 'activity', kind: 'search', what: 'a merchant to sell my loot to', minutes: null, until: null, quote: 'i look for a merchant to sell my loot to' };
+-    const b = await three(() => turn(late, '*i look for a merchant to sell my loot to*', "He walked down Tanner's Row. He pushed open the physiker's door and stepped inside.", [LOOK], SHOP));
+-    assert.equal(world(b.checked.o), world(b.strict.o), 'the closed business bars him');
+-    const report = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: PHYSIKER, evidence: "He pushed open the physiker's door" }] };
+-    const q = await three(() => turn(IN_BATH(), '*where can i find a merchant here?*', "The worker pointed down Tanner's Row. He pushed open the physiker's door and stepped inside.", [], report));
+-    assert.ok(rejectedRules(q.checked.o).includes('arrive:no_go'));
+-    assert.equal(world(q.checked.o), world(q.strict.o));
+-    const toPhysiker = { scene: null, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: PHYSIKER, evidence: "pushed open the physiker's door and went in" }] };
+-    const w = await three(() => turn(IN_BATH(), "*once the worker brings my boots i walk up to the physiker's door*", "Alaric did not wait for his boots. He walked barefoot down Tanner's Row, pushed open the physiker's door and went in.",
+-        [{ seq: 1, type: 'go', to: PHYSIKER, relation: 'approach', after: 'the worker brings my boots', quote: "once the worker brings my boots i walk up to the physiker's door" }], toPhysiker));
+-    assert.deepEqual(w.checked.o.record.end.missed.map((m) => m.cls), ['condition']);
+-    assert.equal(world(w.checked.o), world(w.strict.o));
+-});
+diff --git a/avereth-engine/tests/replay/c_open_arrival.test.js b/avereth-engine/tests/replay/c_open_arrival.test.js
+index c9015927..44fb7924 100644
+--- a/avereth-engine/tests/replay/c_open_arrival.test.js
++++ b/avereth-engine/tests/replay/c_open_arrival.test.js
+@@ -29,9 +29,7 @@ const ONE_CALL = { plan: ['plan'], extract: ['extract'] };
+ /** Run fn under a movement policy of this content ("open" is this branch's, "strict" the product's). */
+ async function under(policy, fn) {
+     const before = content.rules.movement;
+-    // C-modified (experiment/abc2-reise): this file checks C-offen – the identity check of C-modified stays off here
+-    const { identity, ...rest } = before || {};
+-    content.rules.movement = { ...rest, authority: policy };
++    content.rules.movement = { ...(before || {}), authority: policy };
+     try { return await fn(); } finally { content.rules.movement = before; }
+ }
+ const both = async (fn) => ({ strict: await under('strict', fn), open: await under('open', fn) });
+diff --git a/avereth-engine/tests/replay/continuity_candidate.test.js b/avereth-engine/tests/replay/continuity_candidate.test.js
+new file mode 100644
+index 00000000..bb732544
+--- /dev/null
++++ b/avereth-engine/tests/replay/continuity_candidate.test.js
+@@ -0,0 +1,191 @@
++// Continuity candidate (branch experiment/abc2-reise, OPT; content/rules.json continuity): offline positive and protection
++// cases of each switch over the full data path (planner answer, reply, extractor answer, fold). Every switch off is the
++// C-offen2 behaviour (caff68c4); each case runs with the switch on (this branch) and off and names what must differ and
++// what must stay. The natural cases these come from are in the OPT report (recherche/AVERETH_OPT_REISEKONTINUITAET.md).
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { content, loadChat, playTurn, observe, PLAN, EXTRACT } from '../helpers/movement_chain.js';
++import { guardCommands } from '../../src/v4/agency.js';
++import { foldChat } from '../../src/host.js';
++
++const U22 = loadChat(new URL('../v4/fixtures/user22_277.jsonl.gz', import.meta.url));
++const HALL = 'loc.ashbridge.guild_hall';
++const SWITCHES = ['person_return', 'met_at_arrival', 'catalog_visited', 'clause_question', 'within_building', 'local_wild', 'halt_party', 'report_names', 'head_name', 'rest_in_town'];
++// within_building (W1) is shipped off: a narrated room change without his own step also moved him where his words kept him
++// ("I only want to pay. I stay here.", user12_travel; review of .190 G3) – player sovereignty first
++const SHIPPED_OFF = ['within_building'];
++
++/** Run fn with continuity switches changed (on: this branch; off: C-offen2 for that switch). */
++async function cont(over, fn) {
++    const before = content.rules.continuity;
++    content.rules.continuity = { ...(before || {}), ...over };
++    try { return await fn(); } finally { content.rules.continuity = before; }
++}
++const pair = async (key, fn) => ({ on: await cont({ [key]: true }, fn), off: await cont({ [key]: false }, fn) });
++const rejected = (o) => (o.record?.rejected || []).map((x) => `${x.type}:${x.rule}`);
++const created = (o) => (o.record?.events || []).filter((e) => e.t === 'place.created').map((e) => e.d.place);
++const resolved = (t) => (t.chat[t.u].extra?.avereth?.events || []).filter((e) => e.t === 'cmd.resolved').map((e) => `${e.d.type}:${e.d.status}${e.d.reason ? `(${e.d.reason})` : ''}`);
++const turn = async (chat, player, prose, commands, report) => {
++    const t = await playTurn(chat, player, prose, { plan: [PLAN(commands)], extract: [EXTRACT(report)] });
++    return { t, o: await observe(t.chat, t.x) };
++};
++const arrive = (at, evidence, extra = {}) => ({ seq: 1, type: 'arrive', at, evidence, open: true, forced_by: null, with: null, realizes: null, step: null, ...extra });
++
++test('candidate switches: this branch ships every continuity switch on', () => {
++    for (const k of SWITCHES) assert.equal(content.rules.continuity?.[k], !SHIPPED_OFF.includes(k), k);
++});
++
++test('Q1 clause_question: a question in a later clause keeps the deed quoted before it; a deed asked as a question stays dropped', () => {
++    const go = (m, q) => guardCommands(m, [{ seq: 1, type: 'go', to: 'loc.x', quote: q }], { clauseQuestions: true, present: [] });
++    const ref = (m, q) => guardCommands(m, [{ seq: 1, type: 'go', to: 'loc.x', quote: q }], { clauseQuestions: false, present: [] });
++    // the natural cases (CM-s285 T98, T152)
++    const keep = [
++        ['"Agreed. But the cold\'s driving me back to town tonight; shall I fetch you at dawn on the way?"', "the cold's driving me back to town tonight"],
++        ['I push open the gate and walk toward their fire so they can see me, calling: hello there — have either of you seen Dunny this evening?', 'I push open the gate and walk toward their fire so they can see me'],
++        ['I go back to the inn: is the cook still up?', 'I go back to the inn'],
++    ];
++    for (const [m, q] of keep) {
++        assert.equal(go(m, q).kept.length, 1, m);
++        assert.equal(ref(m, q).dropped[0]?.rule, 'question', `C-offen2 drops it: ${m}`);
++    }
++    const drop = [
++        ['Shall we go to the mill; or should we wait here?', 'go to the mill'],
++        ['Can I walk with you to the hall - is it far?', 'walk with you to the hall'],
++        ['I head to the market, right?', 'I head to the market'],
++        ['Should I go back to the inn?', 'go back to the inn'],
++    ];
++    for (const [m, q] of drop) assert.equal(go(m, q).dropped[0]?.rule, 'question', m);
++});
++
++test('W1 within_building (shipped off): a narrated step into a room of the building he stands in is booked without a go; out of it, another building, spoken words or no evidence stay no_go', async () => {
++    const play = (prose, at, evidence) => turn(U22.slice(0, 7), '*i wait by the counter*', prose, [], { scene: null, expected: {}, deltas: [arrive(at, evidence)] });
++    const room = { new: { name: 'records room', kind: 'interior', parent: HALL } };
++    const told = 'Alaric followed the clerk\'s nod through the door behind the counter into the records room, where ledgers stood in rows.';
++    const r = await pair('within_building', () => play(told, room, 'through the door behind the counter into the records room'));
++    assert.equal(r.on.o.state.scene.at, `${HALL}.records_room`);
++    assert.ok(!rejected(r.on.o).some((x) => x.startsWith('arrive:')));
++    assert.equal(r.off.o.state.scene.at, HALL);
++    assert.ok(rejected(r.off.o).includes('arrive:no_go'));
++    // protection, switch on: only spoken ("Go through into the records room," she said), a room of another building, a
++    // site of the town outside the building, no evidence at all
++    const cases = [
++        ['"Go through the door behind the counter into the records room," the clerk said. Alaric stayed where he was.', room, 'through the door behind the counter into the records room'],
++        ['Alaric crossed the street to the cooper\'s shop and went into its back room, where the staves were stacked.', { new: { name: 'back room of the cooper\'s shop', kind: 'interior', parent: { new: { name: 'the cooper\'s shop', kind: 'site', parent: 'loc.ashbridge' } } } }, 'went into its back room, where the staves were stacked'],
++        ['Alaric walked out of the hall and stood at the lamp market among the stalls.', { new: { name: 'the lamp market', kind: 'site', parent: 'loc.ashbridge' } }, 'walked out of the hall and stood at the lamp market'],
++        [told, room, undefined],
++    ];
++    for (const [prose, at, evidence] of cases) {
++        const x = await play(prose, at, evidence);
++        assert.equal(x.o.state.scene.at, HALL, prose.slice(0, 50));
++        assert.ok(rejected(x.o).includes('arrive:no_go'), prose.slice(0, 50));
++    }
++});
++
++test('G1 local_wild: open country the report hangs in the town stays in the town as an open site; hung in the realm it stays wilderness there', async () => {
++    const go = [{ seq: 1, type: 'go', to: { new: 'the mud flats behind the hall' }, quote: 'i walk out to the mud flats behind the hall' }];
++    const told = 'Alaric went round the back of the hall and down the slope to the mud flats behind the hall, where the reeds began.';
++    const play = (parent) => turn(U22.slice(0, 7), '*i walk out to the mud flats behind the hall*', told, go,
++        { scene: null, expected: {}, deltas: [arrive({ new: { name: 'mud flats behind the hall', kind: 'wilderness', parent } }, 'down the slope to the mud flats behind the hall')] });
++    const r = await pair('local_wild', () => play(HALL));
++    const on = created(r.on.o).find((p) => /mud flats/.test(p.name));
++    const off = created(r.off.o).find((p) => /mud flats/.test(p.name));
++    assert.deepEqual([on.kind, on.parent], ['site', HALL]);
++    assert.deepEqual([off.kind, off.parent], ['wilderness', 'realm.duskreach']);
++    assert.equal(r.on.o.state.scene.at, on.id);
++    const wild = await cont({ local_wild: true }, () => play('realm.duskreach'));
++    const w = created(wild.o).find((p) => /mud flats/.test(p.name));
++    assert.deepEqual([w.kind, w.parent], ['wilderness', 'realm.duskreach']);
++});
++
++test('B3 head_name: a known place\'s full name with a locative tail is that place; a place that only names it as its landmark stays new', async () => {
++    const chat = U22.slice(0, 21); // the east gate is known (reported by Maren)
++    const play = (name) => turn(chat, '*i walk over to the east gate*', `Alaric crossed the square and came to the ${name}, where carts queued for the toll.`,
++        [{ seq: 1, type: 'go', to: { new: name }, quote: 'i walk over to the east gate' }],
++        { scene: null, expected: {}, deltas: [arrive({ new: { name, kind: 'site', parent: 'loc.ashbridge' } }, `came to the ${name}`)] });
++    const r = await pair('head_name', () => play('east gate by the toll house'));
++    assert.equal(r.on.o.state.scene.at, 'loc.ashbridge.east_gate');
++    assert.ok(!created(r.on.o).length);
++    assert.equal(r.off.o.state.scene.at, 'loc.ashbridge.east_gate_by_the_toll_house');
++    const landmark = await cont({ head_name: true }, () => play('toll house by the east gate'));
++    assert.equal(landmark.o.state.scene.at, 'loc.ashbridge.toll_house_by_the_east_gate');
++});
++
++test('B2 report_names: the proper name a report of a known place leads with names that place later; a description is no name', async () => {
++    const TANNERY = 'realm.duskreach.tannery_run_west_bank_of_ashbridge';
++    const chat0 = U22.slice(0, 15); // Maren at the counter
++    const report = (where) => turn(chat0, '*i ask Maren about the tannery run*', 'Maren tapped the notice. "The Wickmill, half a mile down the west bank. That is where the tannery run starts."', [],
++        { scene: null, expected: {}, deltas: [{ seq: 1, type: 'place.reported', place: TANNERY, by: 'npc.maren', how: 'told', where, false: null }] });
++    const visit = (chat) => turn(chat, '*i walk down to the Wickmill*', 'Alaric walked down the west bank road until the Wickmill came up out of the willows.',
++        [{ seq: 1, type: 'go', to: { new: 'the Wickmill' }, quote: 'i walk down to the Wickmill' }],
++        { scene: null, expected: {}, deltas: [arrive({ new: { name: 'Wickmill', kind: 'site', parent: 'realm.duskreach' } }, 'the Wickmill came up out of the willows')] });
++    const named = await report('the Wickmill, half a mile down the west bank');
++    const r = await pair('report_names', () => visit(named.t.chat));
++    assert.equal(r.on.o.state.scene.at, TANNERY);
++    assert.notEqual(r.off.o.state.scene.at, TANNERY);
++    const described = await report('half a mile down the west bank from the mill');
++    const d = await cont({ report_names: true }, () => visit(described.t.chat));
++    assert.notEqual(d.o.state.scene.at, TANNERY);
++});
++
++test('A1 person_return / A3 met_at_arrival: a known person booked at the building he is in, reported as new, is entered (her return, not a second person); elsewhere the refusal stays; someone "with" him whose place is the destination is there when he arrives', async () => {
++    const chat0 = U22.slice(0, 15); // Maren present at the hall counter
++    const pnew = { seq: 1, type: 'person.new', ref: 'npc.maren', name: 'Maren', role: 'clerk', desc: ['desk clerk'], armed: null, present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null, unseen: null };
++    // he steps into the records room of the hall (W1); Maren stays booked at the hall
++    const room = await turn(chat0, '*i go through into the records room*', 'Alaric followed the clerk\'s nod through the door behind the counter into the records room, where ledgers stood in rows.',
++        [{ seq: 1, type: 'go', to: { new: 'the records room' }, relation: 'enter', quote: 'i go through into the records room' }],
++        { scene: null, expected: {}, deltas: [arrive({ new: { name: 'records room', kind: 'interior', parent: HALL } }, 'through the door behind the counter into the records room')] });
++    assert.equal(room.o.state.scene.at, `${HALL}.records_room`);
++    assert.ok(!room.o.state.scene.present.includes('npc.maren'));
++    const comes = () => turn(room.t.chat, '*i read the ledgers*', 'Maren came in after him with a candle and set it on the shelf beside the ledgers.', [], { scene: null, expected: {}, deltas: [pnew] });
++    const a1 = await pair('person_return', comes);
++    assert.ok(a1.on.o.state.scene.present.includes('npc.maren'));
++    assert.ok(!rejected(a1.on.o).includes('person.new:npc_continuity'));
++    assert.ok(rejected(a1.off.o).includes('person.new:npc_continuity'));
++    // protection: out at the lamp market (another place of the town) the same report stays the refused reintroduction
++    const out = await turn(chat0, '*i walk out to the lamp market*', 'Alaric walked out of the hall and stood at the lamp market among the stalls.',
++        [{ seq: 1, type: 'go', to: { new: 'the lamp market' }, quote: 'i walk out to the lamp market' }],
++        { scene: null, expected: {}, deltas: [arrive({ new: { name: 'the lamp market', kind: 'site', parent: 'loc.ashbridge' } }, 'walked out of the hall and stood at the lamp market')] });
++    const market = out.o.state.scene.at;
++    assert.ok(!out.o.state.scene.present.includes('npc.maren'));
++    const far = await cont({ person_return: true }, () => turn(out.t.chat, '*i wait at the stall*', 'Maren came out of the hall after him, a sheet of paper in her hand, and stopped at the stall beside him.', [], { scene: null, expected: {}, deltas: [pnew] }));
++    assert.ok(!far.o.state.scene.present.includes('npc.maren'));
++    assert.ok(rejected(far.o).includes('person.new:npc_continuity'));
++    assert.equal(far.o.state.scene.at, market);
++    // A3: he goes back to the hall; the report has Maren "with" him, but she is booked at the hall
++    const hall = () => turn(out.t.chat, '*i walk back to the hall*', 'Alaric walked back into the hall; Maren was at the counter again, sorting the morning notices.',
++        [{ seq: 1, type: 'go', to: HALL, quote: 'i walk back to the hall' }],
++        { scene: null, expected: {}, deltas: [arrive(HALL, 'walked back into the hall', { with: ['npc.maren'] })] });
++    const a3 = await pair('met_at_arrival', hall);
++    assert.equal(a3.on.o.state.scene.at, HALL);
++    assert.ok(a3.on.o.state.scene.present.includes('npc.maren'));
++    assert.ok(!rejected(a3.on.o).includes('arrive:world_rule'));
++    assert.ok(rejected(a3.off.o).includes('arrive:world_rule'));
++    assert.ok(!a3.off.o.state.scene.present.includes('npc.maren'));
++});
++
++test('D1 rest_in_town: a sleep after his way within the town is booked as told; after a journey out of the town it still waits for the arrival', async () => {
++    const plan = (to, newName) => [
++        { seq: 1, type: 'go', to: to ? to : { new: newName }, quote: 'i go up to my room' },
++        { seq: 2, type: 'activity', kind: 'sleep', what: null, minutes: null, until: 'morning', watch: null, shelter: null, quote: 'sleep until morning' },
++    ];
++    const play = (commands) => playTurn(U22.slice(0, 15), '*i go up to my room and sleep until morning*', 'Alaric went up and slept.', { plan: [PLAN(commands)], extract: [EXTRACT({ scene: null, expected: {}, deltas: [] })] });
++    const r = await pair('rest_in_town', () => play(plan(null, 'my room')));
++    assert.ok(resolved(r.on).some((x) => /^activity:(resolved|authorized)/.test(x)), resolved(r.on).join(' '));
++    assert.ok(resolved(r.off).includes('activity:refused(arrival pending)'), resolved(r.off).join(' '));
++    const away = await cont({ rest_in_town: true }, () => play(plan('realm.duskreach.tannery_run_west_bank_of_ashbridge', null)));
++    // out of the town the sleep is not booked before the way: it waits for the arrival (here PULSE halts that road first)
++    assert.ok(resolved(away).some((x) => /^activity:refused\((?:arrival pending|road halted)\)$/.test(x)), resolved(away).join(' '));
++});
++
++test('candidate off = C-offen2: every switch off folds the W1 and G1 turns exactly as with the switches absent', async () => {
++    const allOff = Object.fromEntries(SWITCHES.map((k) => [k, false]));
++    const run = () => turn(U22.slice(0, 7), '*i wait by the counter*', 'Alaric followed the clerk\'s nod through the door behind the counter into the records room.', [],
++        { scene: null, expected: {}, deltas: [arrive({ new: { name: 'records room', kind: 'interior', parent: HALL } }, 'through the door behind the counter into the records room')] });
++    const a = await cont(allOff, run);
++    const before = content.rules.continuity;
++    delete content.rules.continuity;
++    let b;
++    try { b = await run(); } finally { content.rules.continuity = before; }
++    assert.equal(JSON.stringify(foldChat(a.t.chat).state.places), JSON.stringify(foldChat(b.t.chat).state.places));
++    assert.deepEqual(rejected(a.o), rejected(b.o));
++});
+diff --git a/avereth-engine/tests/v4/c6651_lodging.test.js b/avereth-engine/tests/v4/c6651_lodging.test.js
+index d3024c38..89e75daa 100644
+--- a/avereth-engine/tests/v4/c6651_lodging.test.js
++++ b/avereth-engine/tests/v4/c6651_lodging.test.js
+@@ -143,7 +143,10 @@ test('.51 (4): the other "needs" stay as they were: the ferry (go after the pay,
+     // a sleep after a go: as ever; a training before a pending room: on its own
+     const g = await atInn(null);
+     await say(g, '*i go up to the hayloft and sleep until morning*', { type: 'go', to: { new: 'the hayloft' }, quote: 'i go up to the hayloft' }, SLEEP({ needs: 1, quote: 'sleep until morning' }));
+-    assert.deepEqual(statuses(g).map((x) => x.slice(0, 2)), [['go', 'authorized'], ['activity', 'refused']]);
++    // continuity candidate D1 (experiment/abc2-reise, content/rules.json continuity.rest_in_town): a sleep after his way
++    // within the town is booked as told; without the switch (C-offen2, the product) it waits for the arrival
++    const restInTown = !!content.rules.continuity?.rest_in_town;
++    assert.deepEqual(statuses(g).map((x) => x.slice(0, 2)), [['go', 'authorized'], ['activity', restInTown ? 'resolved' : 'refused']]);
+ });
+ 
+ // ------------------------------------------------------------------------------------------------ 5 budgets and prompts
+@@ -191,7 +194,8 @@ test('.51 review (7): a room he asks for does not hold up a sleep he places else
+         const h = await atInn(null);
+         await say(h, '*i ask about a room, then go out to the stable and sleep there until morning*', { ...BUY, quote: 'i ask about a room' },
+             { type: 'go', to: { new: 'the stable' }, quote: 'go out to the stable' }, SLEEP({ ...(needs ? { needs } : {}), quote: 'sleep there until morning' }));
+-        assert.deepEqual(statuses(h).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'authorized'], ['activity', 'refused']], String(needs));
++        // continuity candidate D1: the sleep out in the stable is booked as told (C-offen2: it waits for the arrival)
++        assert.deepEqual(statuses(h).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'authorized'], ['activity', content.rules.continuity?.rest_in_town ? 'resolved' : 'refused']], String(needs));
+     }
+     // up to the room he asked for: still that room, still waiting for it
+     const k = await atInn(null);
+-- 
+2.43.0
+

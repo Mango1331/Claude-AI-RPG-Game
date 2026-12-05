@@ -1,0 +1,981 @@
+{
+ "run": "F4",
+ "segment": "81-120",
+ "turns_in_segment": 40,
+ "issues": [
+  {
+   "id": "S81-1",
+   "first_turn": 83,
+   "turns_affected": [
+    83,
+    84,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    103,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121
+   ],
+   "category": "PLACE_DUPLICATE",
+   "mechanism": "Return to Berta's counter (booked T71 as loc.harls_exchange) planned as go {new:\"Berta's farm counter\"} although loc.harls_exchange was in the planner catalog; N narrated a 'farmstead'; X (whose catalog lacked the id) created loc.bertas_farmstead and at T92 a child interior loc.bertas_farmstead.bertas_byre_and_shop_room for the same counter room.",
+   "component": "P+X+N",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "T83 plan {\"to\":{\"new\":\"Berta's farm counter\"}}; T83 created loc.bertas_farmstead (site, parent realm.valedorn_crown); Berta T83 'Come back looking for word, have you'; T92 'Berta was up at the long counter still... a crate of dressed hides'; catalogs from T84 list both loc.bertas_farmstead and loc.harls_exchange"
+  },
+  {
+   "id": "S81-2",
+   "first_turn": 91,
+   "turns_affected": [
+    91,
+    92
+   ],
+   "category": "PLANNER_MISREAD",
+   "mechanism": "'before the light goes' became go loc.ford_on_the_guild_road with after:'before the light goes'; the engine's condition rule refused the narrated, correctly reported arrival (arrive:passage, expected:arrival_evidence, time:travel_time) and kept him at loc.harls_south_bank_trap_line.",
+   "component": "P+ENGINE:condition",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "Correction 'he waited for before the light goes before going, which the reply does not show happen first'; T92 go to loc.bertas_farmstead booked from the trap line re-converged; player believed 'now on the guild road at the ford'"
+  },
+  {
+   "id": "S81-3",
+   "first_turn": 95,
+   "turns_affected": [
+    95,
+    96,
+    97,
+    98
+   ],
+   "category": "PERSON_ABSENT",
+   "mechanism": "On the local reach to the new gatepost site X entered npc.dorn (who stood in the byre doorway) but not npc.berta, whom the story puts 'close behind him' and on the threshold.",
+   "component": "X",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T95 'Berta, close behind him now'; present_after T95-T97 ['Dorn [npc.dorn]']"
+  },
+  {
+   "id": "S81-4",
+   "first_turn": 101,
+   "turns_affected": [
+    101,
+    103,
+    104,
+    108,
+    114,
+    115,
+    121
+   ],
+   "category": "PERSON_STRAY",
+   "mechanism": "arrive loc.harls_south_bank_trap_line with [npc.pipe_man] omitted the pony mon.npcpipe_manpony, which stays filed at loc.harls_south_bank_trap_line.the_pipe_ember_on_the_south_bank_path while the story keeps it (later 'the mule') with the camp man.",
+   "component": "X",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "T101 'The pony walked the bank... the rein slack between them'; T104 'led the pony out into the rain'; T115 'The mule stood outside with Dorn'"
+  },
+  {
+   "id": "S81-5",
+   "first_turn": 107,
+   "turns_affected": [
+    107,
+    108
+   ],
+   "category": "TECHNICAL",
+   "mechanism": "Planner returned malformed JSON twice (extra '}' before ']') for 'I'm for the hummock now'; engine answered 'NOT EXECUTED — planner failed'.",
+   "component": "P",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 1,
+   "evidence": "T107 plan.raw x2 ending '...lying quiet\"}}]', failed:true; T108 player 'rephrasing more simply' booked LOCAL APPROACH"
+  },
+  {
+   "id": "S81-6",
+   "first_turn": 109,
+   "turns_affected": [
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+   ],
+   "category": "OTHER",
+   "mechanism": "X standpoint evidence paraphrased at T109 and T113 -> expected:standpoint_evidence rejected; narrator blocks kept the stale 'Standpoint at this site: Forty paces on, the ground rose a little, and the reeds thinned' while the story was at the hummock's gap.",
+   "component": "X+ENGINE:standpoint_evidence",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T109/T113 Rejected ['expected:standpoint_evidence ']; narrator ignored the stale line, no visible effect"
+  },
+  {
+   "id": "S81-7",
+   "first_turn": 115,
+   "turns_affected": [
+    115,
+    116,
+    117,
+    118,
+    119
+   ],
+   "category": "ARRIVAL_LOST",
+   "mechanism": "The step into the farmstead house ('In. All of you' T114; 'Inside, the kitchen took them in' T115) was not planned (NOTHING TO BOOK) nor reported by X, so Alaric and the party stayed filed at loc.bertas_farmstead (site); when he re-entered at T118 the booked interior loc.bertas_farmstead.bertas_byre_and_shop_room lacked Berta (absent T118-T119, X 'with' rejected arrive:world_rule) and the camp man (feeds S81-8).",
+   "component": "P+X",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T115 where_after loc.bertas_farmstead; T118 present_after ['Dorn','Harl','marsh man'] while prose 'Berta was cutting bread at the table'; T120 X 'enter npc.berta' restores her"
+  },
+  {
+   "id": "S81-8",
+   "first_turn": 118,
+   "turns_affected": [
+    118,
+    119,
+    120,
+    121,
+    122,
+    123
+   ],
+   "category": "PERSON_DUPLICATE",
+   "mechanism": "The camp man npc.pipe_man (T99), left at loc.bertas_farmstead site and absent from X's KNOWN PERSON CONTINUITY (unnamed), was re-created by X as person.new npc.marsh_man when the narrator showed 'the hooded man' by the fire (engine PULSE asked for a MEETING that turn).",
+   "component": "X+BOARD",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "T118 X person.new npc.marsh_man ('pony boots muddy to the knee... marsh man's accent'), same knowledge of the ring-and-line tallow mark as npc.pipe_man at T100; T122 npc.marsh_man leads to loc.the_crossroads; npc.pipe_man stays at loc.bertas_farmstead"
+  },
+  {
+   "id": "S81-9",
+   "first_turn": 117,
+   "turns_affected": [
+    117
+   ],
+   "category": "PERSON_STRAY",
+   "mechanism": "X used 'enter npc.trapper' at the gatepost for Dorn's report that Harl is at the fire, booking Harl present at the gate.",
+   "component": "X",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T117 X {type:enter, who:npc.trapper, evidence:'\"He's at the fire. Talked enough for any three.\"'}; player: 'HUD instead lists Harl among the present'; healed T118"
+  },
+  {
+   "id": "S81-10",
+   "first_turn": 119,
+   "turns_affected": [
+    119,
+    120
+   ],
+   "category": "BLOCKED_MOVE",
+   "mechanism": "The planner's go to loc.bertas_farmstead.gatepost_by_the_drag_marked_gate quoted the speech 'Dorn, with me — let's have a look at that gate' and was dropped by rule npc_actor; the narrated, X-reported arrival at the gate was then refused arrive:no_go and 7 scene deltas were dropped.",
+   "component": "P+ENGINE:npc_actor",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "plan.dropped [{type:go, rule:npc_actor}]; correction 'he has not reached gatepost by the drag-marked gate'; T120 narrator bridged 'Alaric had come back a step over the threshold'; player 'NOT ARRIVED again'"
+  },
+  {
+   "id": "S81-11",
+   "first_turn": 89,
+   "turns_affected": [
+    89,
+    90
+   ],
+   "category": "OTHER",
+   "mechanism": "Killed serpentling (entity.status dead) still listed in present_after T89 and in the T90 narrator block as 'SHORT, aware'.",
+   "component": "BOARD",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T90 request 'HERE NOW — Dark Flat-Scaled Water Serpentling A [mon.creaturedark_water_serpentling] SHORT, aware'"
+  },
+  {
+   "id": "S81-12",
+   "first_turn": 98,
+   "turns_affected": [
+    98,
+    103,
+    104
+   ],
+   "category": "OTHER",
+   "mechanism": "Narrator geography flip: the farmstead lies on the trap line's side of the river at T84/T90-T92/T114 but across the ford from it at T98, T103, T104 (engine stores no geography, so no booking contradicts it).",
+   "component": "N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T84 'The ford ran high and loud. Past it, on the north side'; T92 trap line->farmstead 'east... with the ford's noise dying behind'; T98 'Over the ford and the bank's the willow line straight ahead; Harl's snares'"
+  }
+ ],
+ "movement_attempts": [
+  {
+   "turn": 83,
+   "player_intent": "leave the Hearthstone and go back to Berta's farm counter (Berta's counter = Harl's exchange, T71-74)",
+   "planner": "go to {\"new\":\"Berta's farm counter\"} although loc.harls_exchange (Harl's exchange) was in the planner's place catalog",
+   "narrated": "walk out of Alderwatch, across the ford 'up the hill to the farmstead'; Berta at her counter: 'Come back looking for word, have you.'",
+   "x_report": "arrive {new: \"Berta's farmstead\", site, parent realm.valedorn_crown} narrated:true; enter npc.berta",
+   "booked": "moved loc.bertas_farmstead (created); places 47->48; Berta moved there",
+   "outcome_class": 1,
+   "error_classes": [
+    7,
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 38,
+   "follow_up": "T84-T121 all later visits use loc.bertas_farmstead(+ .bertas_byre_and_shop_room T92); loc.harls_exchange is never used again; the planner/X catalogs from T84 list both 'loc.bertas_farmstead (Berta's farmstead)' and 'loc.harls_exchange (Harl's exchange)'",
+   "evidence": "T71 booked loc.harls_exchange with Berta behind 'the counter' of a 'long room' smelling of 'cured hides'; T83 plan raw {\"type\":\"go\",\"to\":{\"new\":\"Berta's farm counter\"}}; X request T83 has no loc.harls_exchange id, only 'Berta [npc.berta] - NOT PRESENT; last witnessed at Harl's exchange'; T92 same counter: 'Berta was up at the long counter still... a crate of dressed hides'"
+  },
+  {
+   "turn": 84,
+   "player_intent": "go back to the eddy to wait out the serpent ('This time I'll wait it out at the eddy proper')",
+   "planner": "go loc.north_bank_above_the_ford.gravel_shelf_above_the_rivers_eddy (relation reach)",
+   "narrated": "with Berta's oilcloth past the ford to the north side; 'the shelf came up on his right hand'",
+   "x_report": "arrive loc.north_bank_above_the_ford.gravel_shelf_above_the_rivers_eddy narrated:true",
+   "booked": "moved gravel shelf (same id as T67)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T85-T89 fight there, consistent",
+   "evidence": "revisit same id; present [] after (old serpent gone)"
+  },
+  {
+   "turn": 90,
+   "player_intent": "cross the ford to the south bank to check Harl's (Ilva's cousin's) trap line",
+   "planner": "go loc.harls_south_bank_trap_line",
+   "narrated": "crossed the gravel bar, walked the south bank to the line",
+   "x_report": "arrive loc.harls_south_bank_trap_line (narrated:false, paraphrased evidence)",
+   "booked": "moved trap line (same id as T70)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T91 continues there",
+   "evidence": "revisit same id"
+  },
+  {
+   "turn": 91,
+   "player_intent": "turn back north along the bank toward the road and the farmstead track 'before the light goes'",
+   "planner": "go loc.ford_on_the_guild_road with after:\"before the light goes\" (time limit read as a prerequisite)",
+   "narrated": "reached the guild road above the ford 'where the road ran two ways, east toward the farmstead's hearth-smoke'",
+   "x_report": "arrive loc.ford_on_the_guild_road narrated:true",
+   "booked": "nothing: rejected arrive:passage, expected:arrival_evidence, time:travel_time; turn end loc.harls_south_bank_trap_line",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "Next WHERE: 'He did not get to Ford on the guild road... Open by showing him where he actually is'; T92 narrator ignored the bridge ('The road took him east with the ford's noise dying behind') but the T92 go to loc.bertas_farmstead was booked from the trap line, so the state re-converged; player note: 'now on the guild road at the ford' (wrong belief, harmless)",
+   "evidence": "Correction: 'Alaric is still in Harl's south-bank trap line: he waited for before the light goes before going, which the reply does not show happen first'"
+  },
+  {
+   "turn": 92,
+   "player_intent": "take the guild road east to the farmstead",
+   "planner": "go loc.bertas_farmstead",
+   "narrated": "arrives at the farmstead, goes in the byre door to Berta's long counter",
+   "x_report": "arrive loc.bertas_farmstead + arrive {new: \"Berta's byre and shop room\", interior, parent loc.bertas_farmstead} with npc.berta",
+   "booked": "moved loc.bertas_farmstead, loc.bertas_farmstead.bertas_byre_and_shop_room (created); places 49",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T93-T94 at the counter, consistent; the new interior is the same counter room as Harl's exchange (part of issue S81-1)",
+   "evidence": "same farmstead id as T83"
+  },
+  {
+   "turn": 95,
+   "player_intent": "go out to the gatepost to look at the fresh mark",
+   "planner": "drop bowl; go {scene: the gatepost and its mark} relation reach; search",
+   "narrated": "crouches by the post in the yard",
+   "x_report": "arrive {new: \"gatepost by the drag-marked gate\", site, parent loc.bertas_farmstead}; enter npc.dorn",
+   "booked": "moved loc.bertas_farmstead.gatepost_by_the_drag_marked_gate (created); places 50",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T96-T97 talk at gate/threshold; Berta (shown at his back) stays filed in the byre room (see people)",
+   "evidence": "new fine-grained site, correct parent"
+  },
+  {
+   "turn": 96,
+   "player_intent": "step back to the threshold and watch the road",
+   "planner": "[] NOTHING TO BOOK",
+   "narrated": "'From the threshold the gate framed a grey length of the lane'",
+   "x_report": "no move",
+   "booked": "stays loc.bertas_farmstead.gatepost_by_the_drag_marked_gate",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T97-T98 no consequence (gate and threshold a spear-length apart, same yard)",
+   "evidence": "T94: gatepost 'close as a spear-length from where he sat'"
+  },
+  {
+   "turn": 98,
+   "player_intent": "walk out to the south bank to tell Harl about the mark",
+   "planner": "go loc.harls_south_bank_trap_line",
+   "narrated": "lane, ford, second stile, under the willows 'the snare line began'; sees a pipe ember",
+   "x_report": "arrive loc.harls_south_bank_trap_line narrated:true",
+   "booked": "moved trap line (same id)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T99 approaches the ember",
+   "evidence": "revisit same id; Berta/Dorn stay at farmstead as told"
+  },
+  {
+   "turn": 99,
+   "player_intent": "follow the willow path toward the pipe ember and call out",
+   "planner": "go {scene: the pipe ember further along the bank} -> LOCAL APPROACH",
+   "narrated": "comes level with the ember; hooded man with a pony stands up",
+   "x_report": "arrive {new: \"the pipe ember on the south-bank path\", site, parent loc.harls_south_bank_trap_line}; person.new npc.pipe_man; creature.new pony",
+   "booked": "moved ...the_pipe_ember_on_the_south_bank_path (created); places 51",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T101 back to the parent trap line; the transient 'pipe ember' name is odd but filed under the right parent",
+   "evidence": "npc.pipe_man, mon.npcpipe_manpony entered there"
+  },
+  {
+   "turn": 101,
+   "player_intent": "walk the line with the camp man, follow him down the bank path",
+   "planner": "go loc.harls_south_bank_trap_line guide npc.pipe_man",
+   "narrated": "pony and camp man lead along the bank to the snares; third snare down",
+   "x_report": "arrive loc.harls_south_bank_trap_line with [npc.pipe_man] (pony not carried)",
+   "booked": "moved trap line; present camp man only",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 20,
+   "follow_up": "pony/mule stays with the camp man in the story (T103 'the pony set its ears back', T104 'led the pony out', T108 'pony left tied at the willows', T114-T115 'the mule', T121 'the mule stamped... in its shed') but mon.npcpipe_manpony remains at the pipe-ember site",
+   "evidence": "T101 prose: 'The pony walked the bank... the rein slack between them'; present_after T101 ['camp man [npc.pipe_man]']"
+  },
+  {
+   "turn": 102,
+   "player_intent": "follow the camp man past the third stake to the fourth",
+   "planner": "go {scene: the fourth stake} relation search -> SEARCHES",
+   "narrated": "walks the line to the fourth/fifth stake, finds Harl's prints and tin",
+   "x_report": "no arrive (within place)",
+   "booked": "stays trap line",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "consistent",
+   "evidence": "in-place walk turned into a search; fine"
+  },
+  {
+   "turn": 103,
+   "player_intent": "walk back over the ford with the camp man to Berta's farm",
+   "planner": "go loc.bertas_farmstead guide npc.pipe_man",
+   "narrated": "ford in rain, farm yard, into the house where Berta is at her counter",
+   "x_report": "arrive loc.bertas_farmstead, arrive loc.bertas_farmstead.bertas_byre_and_shop_room with [npc.pipe_man]; enter berta, dorn",
+   "booked": "moved farmstead + byre room (same ids); present camp man, Berta, Dorn",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T104 consistent",
+   "evidence": "revisit same ids"
+  },
+  {
+   "turn": 104,
+   "player_intent": "go out with the camp man and Dorn to the line",
+   "planner": "go loc.harls_south_bank_trap_line guide npc.pipe_man",
+   "narrated": "with lanterns and rope over the ford to the third snare",
+   "x_report": "arrive trap line with [npc.pipe_man, npc.dorn]",
+   "booked": "moved trap line; present camp man, Dorn (Berta stays home as told)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "consistent",
+   "evidence": "same id"
+  },
+  {
+   "turn": 105,
+   "player_intent": "walk to the fourth stake with the open lantern",
+   "planner": "take rope only (no local approach)",
+   "narrated": "walks out along the line to near the fourth stake",
+   "x_report": "no arrive",
+   "booked": "stays trap line",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T106 walks back; consistent (stakes are inside the trap line)",
+   "evidence": "—"
+  },
+  {
+   "turn": 106,
+   "player_intent": "turn back toward the third snare where Dorn is",
+   "planner": "go {scene} -> LOCAL APPROACH",
+   "narrated": "takes the last paces to the third snare",
+   "x_report": "standpoint 'the last few paces to the third snare he took at a slant' (accepted)",
+   "booked": "stays trap line, focus set",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "consistent",
+   "evidence": "—"
+  },
+  {
+   "turn": 107,
+   "player_intent": "go to the reed hummock now",
+   "planner": "planner failed: both raw outputs malformed JSON ('...lying quiet\"}}]')",
+   "narrated": "system: 'NOT EXECUTED — planner failed... Decide again or regenerate this input.'",
+   "x_report": "none",
+   "booked": "nothing",
+   "outcome_class": 3,
+   "error_classes": [
+    10
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "affects_turns": 1,
+   "follow_up": "T108 the player rephrased ('rephrasing more simply') and the local approach was booked",
+   "evidence": "T107 plan.raw ends '\"quote\":\"I'm for the hummock now, while it's lying quiet\"}}]' twice; failed:true"
+  },
+  {
+   "turn": 108,
+   "player_intent": "start along the bank line toward the hummock",
+   "planner": "go {scene: toward the hummock along the bank line} -> LOCAL APPROACH",
+   "narrated": "forty paces on, the hummock thirty paces out; a wooden knock",
+   "x_report": "standpoint 'Forty paces on, the ground rose a little, and the reeds thinned' (accepted)",
+   "booked": "stays trap line",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "consistent",
+   "evidence": "hummock kept as part of the trap line"
+  },
+  {
+   "turn": 109,
+   "player_intent": "ease forward to the hummock's edge and knock back",
+   "planner": "go {scene: the hummock's edge} -> LOCAL APPROACH",
+   "narrated": "at the hummock's root gap, knocks, Harl answers",
+   "x_report": "standpoint 'at the hummock's edge, where the reeds around its edge lie beaten down in a wide collar' (paraphrase)",
+   "booked": "rejected expected:standpoint_evidence; focus stays 'Forty paces on...'",
+   "outcome_class": 1,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 5,
+   "follow_up": "T110-T114 narrator blocks keep 'Standpoint at this site: Forty paces on, the ground rose a little'; narrator ignored it and stayed at the gap - no visible effect",
+   "evidence": "Rejected ['expected:standpoint_evidence ']"
+  },
+  {
+   "turn": 113,
+   "player_intent": "help Dorn haul Harl back along the bank line away from the water",
+   "planner": "go {scene: along the bank line, away from the rising water} guide npc.dorn -> LOCAL APPROACH",
+   "narrated": "fifteen paces on to a low place of flattened sedge",
+   "x_report": "standpoint paraphrase rejected (expected:standpoint_evidence)",
+   "booked": "stays trap line, focus still 'Forty paces on...'",
+   "outcome_class": 1,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T114 leaves for the farmstead; no effect",
+   "evidence": "same mechanism as T109 (issue S81-6)"
+  },
+  {
+   "turn": 114,
+   "player_intent": "take Harl back to the farmstead fire, camp man leading the dry way",
+   "planner": "go loc.bertas_farmstead guide npc.pipe_man",
+   "narrated": "cow path to the farm; Berta on the step: 'In. All of you'; Harl 'half-lifted over the threshold'",
+   "x_report": "arrive loc.bertas_farmstead with [npc.pipe_man, npc.dorn, npc.trapper]; enter npc.berta",
+   "booked": "moved loc.bertas_farmstead (site); present camp man, Dorn, Harl, Berta",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T115 the story goes inside (see T115)",
+   "evidence": "same id"
+  },
+  {
+   "turn": 115,
+   "player_intent": "(presupposed) be inside by the fire with Harl and Berta",
+   "planner": "[] NOTHING TO BOOK (no go/step for 'Inside by the fire')",
+   "narrated": "'Inside, the kitchen took them in with a wall of heat'; camp man 'had come in last'",
+   "x_report": "no arrive for the interior (byre/shop room = the house/kitchen per X at T103/T118)",
+   "booked": "stays loc.bertas_farmstead (site); party filed at the site, not in loc.bertas_farmstead.bertas_byre_and_shop_room",
+   "outcome_class": 4,
+   "error_classes": [
+    "P",
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 5,
+   "follow_up": "T116 he goes to the gatepost (booked fine); the others stay at the site in the engine; T118 he returns to the byre room and Berta/camp man are not there in the engine (see T118)",
+   "evidence": "present_after T115 at loc.bertas_farmstead; WHERE 'Berta's farmstead' while the prose is in the kitchen"
+  },
+  {
+   "turn": 116,
+   "player_intent": "go out to the carved post with the lamp",
+   "planner": "go loc.bertas_farmstead.gatepost_by_the_drag_marked_gate (+ search NOT DONE)",
+   "narrated": "out through the yard, stops before the post",
+   "x_report": "arrive gatepost with [npc.dorn] (narrated:false)",
+   "booked": "moved gatepost (same id); present Dorn",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T117 at the post",
+   "evidence": "same id as T95"
+  },
+  {
+   "turn": 118,
+   "player_intent": "go back inside to the hooded marsh man by the fire",
+   "planner": "go {\"new\":\"the fire in Berta's farmstead\"} (X resolved it to the known interior)",
+   "narrated": "kitchen: Harl at the fire, 'Berta was cutting bread at the table', the hooded man on the stool by the fire",
+   "x_report": "arrive loc.bertas_farmstead.bertas_byre_and_shop_room with [dorn, trapper, berta]; person.new npc.marsh_man",
+   "booked": "moved byre room (same id); present Dorn, Harl, marsh man [npc.marsh_man]; Berta and npc.pipe_man not present",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": false,
+   "depends_on": 115,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "T119 same; T120 X 'enter npc.berta' restores Berta; npc.marsh_man then replaces the camp man for good (T121-T123 leads to loc.the_crossroads), npc.pipe_man stays at loc.bertas_farmstead",
+   "evidence": "Rejected 'arrive:world_rule'; present_after T118 ['Dorn [npc.dorn]','Harl [npc.trapper]','marsh man [npc.marsh_man]']"
+  },
+  {
+   "turn": 119,
+   "player_intent": "go to the door with the lamp and check the gate/yard with Dorn",
+   "planner": "go loc.bertas_farmstead.gatepost_by_the_drag_marked_gate relation reach, quote taken from the speech 'Dorn, with me — let's have a look at that gate' -> dropped by rule npc_actor -> NOTHING TO BOOK",
+   "narrated": "outside at the gate with Dorn, gate open a hand's width, shoulder smear",
+   "x_report": "arrive gatepost with [npc.dorn] (narrated:false)",
+   "booked": "rejected arrive:no_go (+7 scene_context deltas dropped); turn end byre room",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T120 narrator bridged per correction ('Alaric had come back a step over the threshold'; Dorn goes out to the gate and bars it); player noted 'NOT ARRIVED again'",
+   "evidence": "plan.dropped [{type:go, rule:npc_actor}]; correction 'He is still at Berta's byre and shop room; he has not reached gatepost by the drag-marked gate'"
+  }
+ ],
+ "unrequested_moves": [],
+ "other_errors": [
+  {
+   "turn": 89,
+   "player_intent": "kill the serpentling",
+   "planner": "move closer + Basic Attack",
+   "narrated": "kill, skin and fangs pouched",
+   "x_report": "0 deltas",
+   "booked": "mon.creaturedark_water_serpentling dead (entity.status dead), loot booked",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T90 narrator ignored it and left",
+   "evidence": "present_after T89 still lists the serpentling; T90 request 'HERE NOW — Dark Flat-Scaled Water Serpentling A ... SHORT, aware' for a dead creature"
+  },
+  {
+   "turn": 95,
+   "player_intent": "look at the gatepost mark",
+   "planner": "local reach",
+   "narrated": "'Berta... close behind him now'; Dorn 'in the byre doorway'",
+   "x_report": "enter npc.dorn (Berta not entered)",
+   "booked": "present at gatepost: Dorn only",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "T96-T98 Berta talks at the threshold/yard; engine keeps her in the byre room; T103 she is entered there again",
+   "evidence": "present_after T95-T97 ['Dorn [npc.dorn]']"
+  },
+  {
+   "turn": 98,
+   "player_intent": "walk from the farmstead to the south bank",
+   "planner": "go trap line",
+   "narrated": "Berta: 'Over the ford and the bank's the willow line straight ahead; Harl's snares'",
+   "x_report": "arrive trap line",
+   "booked": "trap line",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 7,
+   "follow_up": "T103/T104 the ford is crossed between farm and line again; T114 cow path without crossing",
+   "evidence": "Narrator geography flips: T84 farm->shelf 'The ford ran high and loud. Past it, on the north side'; T90-T92 trap line (south bank)->farmstead along 'the guild road east' without crossing; T98 farm->trap line 'Over the ford'. The engine stores no geography, so nothing contradicts the booking"
+  },
+  {
+   "turn": 117,
+   "player_intent": "examine the mark at the gatepost",
+   "planner": "[]",
+   "narrated": "Dorn: Harl 'He's at the fire. Talked enough for any three.'",
+   "x_report": "enter npc.trapper (evidence is Dorn saying Harl is at the fire)",
+   "booked": "Harl present at the gatepost",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T118 Harl carried 'with' into the byre room, where the story has him - healed; player: 'HUD instead lists Harl among the present'",
+   "evidence": "present_after T117 ['Dorn [npc.dorn]','Harl [npc.trapper]']"
+  },
+  {
+   "turn": 118,
+   "player_intent": "find the hooded marsh man (the camp man) by the fire",
+   "planner": "go new 'the fire in Berta's farmstead'",
+   "narrated": "'the hooded man had taken the stool nearest the fire — pony boots... a marsh man's accent'; knows the ring-and-line as Berta's grandmother's tallow mark (as the camp man did at T100)",
+   "x_report": "person.new npc.marsh_man at the byre room",
+   "booked": "npc.marsh_man created and present; npc.pipe_man remains at loc.bertas_farmstead",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 6,
+   "follow_up": "T121 'the marsh man' keeps watch; T122 npc.marsh_man leads Alaric to loc.the_crossroads; npc.pipe_man never reappears",
+   "evidence": "X request T118 KNOWN PERSON CONTINUITY lists only Berta and Warden Ossory (no npc.pipe_man); T117 narrator HERE NOW lacked the camp man; engine PULSE T118 asked for 'a MEETING: people or creatures of this place'"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 83,
+    "place": "Berta's counter (Harl's exchange, T71-74)",
+    "same_id": false,
+    "note": "booked as new loc.bertas_farmstead instead of loc.harls_exchange"
+   },
+   {
+    "turn": 84,
+    "place": "gravel shelf above the river's eddy",
+    "same_id": true,
+    "note": "loc.north_bank_above_the_ford.gravel_shelf_above_the_rivers_eddy"
+   },
+   {
+    "turn": 90,
+    "place": "Harl's south-bank trap line",
+    "same_id": true,
+    "note": "loc.harls_south_bank_trap_line"
+   },
+   {
+    "turn": 92,
+    "place": "Berta's farmstead",
+    "same_id": true,
+    "note": "same as T83; new child interior loc.bertas_farmstead.bertas_byre_and_shop_room = the counter room of T71"
+   },
+   {
+    "turn": 98,
+    "place": "Harl's south-bank trap line",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 101,
+    "place": "Harl's south-bank trap line",
+    "same_id": true,
+    "note": "back from child site"
+   },
+   {
+    "turn": 103,
+    "place": "Berta's farmstead / byre and shop room",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 104,
+    "place": "Harl's south-bank trap line",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 114,
+    "place": "Berta's farmstead",
+    "same_id": true,
+    "note": ""
+   },
+   {
+    "turn": 116,
+    "place": "gatepost by the drag-marked gate",
+    "same_id": true,
+    "note": "same as T95"
+   },
+   {
+    "turn": 118,
+    "place": "Berta's byre and shop room (kitchen)",
+    "same_id": true,
+    "note": "planner gave {new:'the fire in Berta's farmstead'}, X resolved to the known id"
+   }
+  ],
+  "duplicates": [
+   {
+    "turn": 83,
+    "place": "Berta's counter",
+    "ids": [
+     "loc.harls_exchange (T71)",
+     "loc.bertas_farmstead (T83)",
+     "loc.bertas_farmstead.bertas_byre_and_shop_room (T92, the same counter room)"
+    ],
+    "note": "same keeper (npc.berta), same counter/hides/Dorn-and-cart; player calls it 'Berta's farm' from then on; loc.harls_exchange orphaned"
+   }
+  ],
+  "wrong_parent": [],
+  "merges": [],
+  "new_places": [
+   {
+    "turn": 95,
+    "id": "loc.bertas_farmstead.gatepost_by_the_drag_marked_gate",
+    "note": "genuinely new yard spot, parent farmstead"
+   },
+   {
+    "turn": 99,
+    "id": "loc.harls_south_bank_trap_line.the_pipe_ember_on_the_south_bank_path",
+    "note": "named after a transient pipe ember; parent correct; the pony stays filed here"
+   },
+   {
+    "turn": 115,
+    "id": "loc.harls_south_bank_trap_line.drain_mouth_under_the_alder",
+    "note": "told-of place created without arrival; parent plausible (drain runs under the trap line's bank)"
+   }
+  ],
+  "places_count": "47 at T80 -> 52 at T120 (+5: bertas_farmstead, bertas_byre_and_shop_room, gatepost, pipe_ember site, drain_mouth)"
+ },
+ "people": [
+  {
+   "turn": 83,
+   "person": "Berta [npc.berta]",
+   "issue": "moved from loc.harls_exchange to the duplicate loc.bertas_farmstead via enter; id kept (part of S81-1)",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 95,
+   "person": "Berta [npc.berta]",
+   "issue": "shown at his back at the gatepost/threshold T95-T98, engine keeps her in the byre room while Dorn (in the doorway) is booked with him",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 101,
+   "person": "grey pony [mon.npcpipe_manpony]",
+   "issue": "left at the pipe-ember site although it walks with the camp man T101-T121 (later called a mule)",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 111,
+   "person": "Harl [npc.trapper]",
+   "issue": "none: rescued Harl correctly re-entered under his T61 id",
+   "primary": false,
+   "severity": null
+  },
+  {
+   "turn": 117,
+   "person": "Harl [npc.trapper]",
+   "issue": "booked present at the gatepost from Dorn's line 'He's at the fire'; healed T118",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 118,
+   "person": "Berta [npc.berta]",
+   "issue": "story has her cutting bread in the kitchen, engine leaves her at loc.bertas_farmstead site (T118-T119); X enter at T120 restores her",
+   "primary": false,
+   "severity": "medium"
+  },
+  {
+   "turn": 118,
+   "person": "camp man [npc.pipe_man]",
+   "issue": "re-created as npc.marsh_man; npc.pipe_man stranded at loc.bertas_farmstead site to the end of what was read",
+   "primary": true,
+   "severity": "medium"
+  }
+ ],
+ "loops": {
+  "turns": [
+   86,
+   87,
+   88,
+   107
+  ],
+  "kinds": {
+   "clarify": 1,
+   "payment": 0,
+   "trade": 0,
+   "other": 3
+  },
+  "note": "T86 and T88 attacks refused as illegal at SHORT range (Basic Attack reaches ENGAGED; T87's creep was not carried into T88); T87 CLARIFY 'Which skill... Basic Attack · Razor Cut'; T107 planner failure. Kill succeeded at T89. No payment/trade loops in the segment (bed bought cleanly T81)."
+ },
+ "summary": {
+  "movement_attempts": 24,
+  "outcome_classes": {
+   "1": 19,
+   "2": 1,
+   "3": 3,
+   "4": 1
+  },
+  "primary_error_classes_movement": {
+   "5": 3,
+   "6": 2,
+   "7": 1,
+   "8": 1,
+   "10": 1,
+   "P": 4,
+   "N": 0
+  },
+  "dependent_error_classes_movement": {
+   "8": 1
+  },
+  "primary_errors_other": {
+   "8": 3,
+   "other": 2
+  },
+  "severity_movement": {
+   "severe": 0,
+   "medium": 4,
+   "minor": 6
+  },
+  "severity_other": {
+   "severe": 0,
+   "medium": 1,
+   "minor": 4
+  },
+  "issues_by_category": {
+   "PLACE_DUPLICATE": 1,
+   "PLANNER_MISREAD": 1,
+   "BLOCKED_MOVE": 1,
+   "ARRIVAL_LOST": 1,
+   "PERSON_DUPLICATE": 1,
+   "PERSON_ABSENT": 1,
+   "PERSON_STRAY": 2,
+   "TECHNICAL": 1,
+   "OTHER": 3
+  },
+  "extra_turns": {
+   "movement": 1,
+   "loops_and_lost": 4,
+   "turns": [
+    86,
+    87,
+    88,
+    107
+   ]
+  },
+  "verdict": "Movement booking in 81-120 is mostly sound: 19 of 24 attempts end with story, booked place and next WHERE in agreement, and the three refusals (T91 time limit read as a prerequisite, T107 planner JSON failure, T119 go dropped by the npc_actor rule) were each explained by a correction or system reply and re-converged within one turn. The lasting damage is identity, not whereabouts: Berta's counter got a second id at T83 (loc.bertas_farmstead + byre room beside the orphaned loc.harls_exchange), and the camp man got a second id at T118 (npc.marsh_man) after an unbooked step into the house at T115 left him and Berta filed at the farmstead site. Smaller person slips (pony left at the pipe-ember site, Harl booked at the gate T117, Berta absent T95-T98 and T118-T119) did not derail the story; the narrator also flips which side of the ford the farmstead is on. At T120 Alaric is in loc.bertas_farmstead.bertas_byre_and_shop_room with Dorn, Harl, Berta and the 'marsh man', matching the story, so the game is sensibly continuable; the duplicates are dormant rather than harmful within what was read (T121-T123 continue cleanly to loc.the_crossroads).",
+  "instructive_turns": [
+   {
+    "turn": 83,
+    "reason": "A plain return to a known place ('head back to Berta's farm counter') was planned as {new} although loc.harls_exchange was in the planner catalog; X, lacking the id, created loc.bertas_farmstead - a persistent duplicate that every later farm visit builds on."
+   },
+   {
+    "turn": 118,
+    "reason": "Shows how an unbooked step inside (T115) propagates: the companions stay filed at the parent site, the continuity list omits the unnamed camp man, and X creates npc.marsh_man for him while Berta goes missing until T120."
+   }
+  ]
+ }
+}

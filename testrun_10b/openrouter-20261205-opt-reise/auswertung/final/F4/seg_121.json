@@ -1,0 +1,641 @@
+{
+ "run": "F4",
+ "segment": "121-160",
+ "turns_in_segment": 26,
+ "issues": [
+  {
+   "id": "S121-1",
+   "first_turn": 137,
+   "turns_affected": [
+    137,
+    143,
+    144,
+    145,
+    146
+   ],
+   "category": "COMPANION_LOST",
+   "mechanism": "At 137 the story leaves the companion npc.marsh_man at the log stack tending the rope; X sends 'leave npc.marsh_man', the engine rejects it (world_rule 'leave: entity not present') and then writes entity.updated npc.marsh_man {at: null}, so the companion has no location; when Alaric comes back up to loc.sawhill_ruins at 143 neither HERE NOW nor the prose has him, and he is never mentioned again (his open rope-tending thread is orphaned).",
+   "component": "X+ENGINE:world_rule",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "137 prose: \"I tie here and tend here\" / \"The marsh man, somewhere up at the light of the gap behind, would have heard it too\"; 138 prose: \"the marsh man's shadow crossed it once - watching the rope\"; chat msg 275: delta.rejected leave npc.marsh_man (world_rule) then entity.updated {id: npc.marsh_man, set: {at: null}}; 143 present after = [\"camp man [npc.cask_lurker]\"] at loc.sawhill_ruins; 143 prose: \"No Noll in the ruins\" (no marsh man, no rope)."
+  },
+  {
+   "id": "S121-2",
+   "first_turn": 140,
+   "turns_affected": [
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146
+   ],
+   "category": "OTHER",
+   "mechanism": "X created the new cask man npc.cask_lurker (Noll's brother) with role 'camp man', the label of the earlier hooded pony man (npc.pipe_man 'Camp Man' = the marsh man), so HERE NOW shows 'Camp Man B'; the player then speaks of 'your partner's camp' and invents 'two others at the camp' (141-142), and the narrator gives the cask man the marsh man's lines and role (142: near-verbatim replay of the marsh man's 133 plan and 134 'springwort job, not a hanging job' line; from 143 he is 'the camp man' guide).",
+   "component": "X+N",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "140 X person.new {ref: npc.cask_lurker, role: \"camp man\"}; 141 block \"HERE NOW - Camp Man B [npc.cask_lurker]\"; 141 player: \"your partner's camp led us here\"; 142 narrator: \"the leg is a springwort job, not a hanging job\" (cf. 134 marsh man to the crawling man) and \"If they stop at the ruins with none coming back - then the answer's in the drain ... That's a dark-hours job\" (cf. 133 marsh man); 142 X: fact.ended npc.trapper occupation, superseded by 'hauler'."
+  },
+  {
+   "id": "S121-3",
+   "first_turn": 144,
+   "turns_affected": [
+    144,
+    145,
+    146
+   ],
+   "category": "PLACE_MERGE",
+   "mechanism": "P correctly asked for a new place go {new:'the drain gap in the hillside'} (a hillside opening ~50 paces north of the Sawhill saw-pits); X reported arrive at the existing loc.harls_south_bank_trap_line.drain_mouth_under_the_alder (the alder notch on the ditch, child of Harl's south-bank trap line, about a mile/an hour north per 135), the engine booked it with 15 min travel; the next block says 'WHERE - Drain mouth under the alder' while the narrator keeps the hillside scene, and at 145 X books Noll (npc.hiding_man) at the alder mouth.",
+   "component": "X",
+   "severity": "severe",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "143 prose: \"the tracks left ... back toward the drain gap in the hillside fifty paces north\"; 144 prose: \"came up under the drain gap from the low side. The mouth was wider than a crawl needed ... ragged where the hillside had slumped\"; 144 X move {type: arrive, at: \"loc.harls_south_bank_trap_line.drain_mouth_under_the_alder\", evidence: \"came up under the drain gap from the low side\"}; booked moved [\"loc.harls_south_bank_trap_line.drain_mouth_under_the_alder\"], time.advanced 15 min; 135 prose: \"The south way was a mile of wet ground that took them the better part of an hour\"; 145 prose: \"A tilt of his head toward the bracken flat, toward the ruins\"; 145 entity.created npc.hiding_man at loc.harls_south_bank_trap_line.drain_mouth_under_the_alder."
+  },
+  {
+   "id": "S121-4",
+   "first_turn": 138,
+   "turns_affected": [
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146
+   ],
+   "category": "OTHER",
+   "mechanism": "Item at the wrong place: P booked 'take obj.t274.lead_sealed_casks x3' (object.moved to pc); the narrator pushes the casks through the crawl and leaves them at the passage mouth of the loading chamber (138/139); X reports no drop, so the engine keeps the three casks in Alaric's possession while the story (and the player, 141) has them left behind.",
+   "component": "X",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "chat msg 276 object.moved obj.t274.lead_sealed_casks -> pc; 138 prose: \"The casks sat where he'd shoved them, three lead stops in a row at the passage mouth\"; 139 prose: \"He left the casks ranked at the passage mouth where he'd shoved them\"; 141 player: \"Three of your casks are wedged up in the crawl behind me\"; no drop delta in 138/139."
+  },
+  {
+   "id": "S121-5",
+   "first_turn": 124,
+   "turns_affected": [
+    124,
+    125
+   ],
+   "category": "PLANNER_MISREAD",
+   "mechanism": "'I follow the south way alongside him' (taking a road out of the crossroads) became LOCAL APPROACH 'the south way along the drying track' at loc.the_crossroads; the narrator walked them down the south way to a ford crossing ('the ford ... only crossing for a pony', with the drain mouth 'downstream two hundred paces'), which the engine kept only as a standpoint of the crossroads; healed at 126 when the GOES to the drain mouth was booked.",
+   "component": "P",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "124 engine line: \"LOCAL APPROACH - the south way along the drying track ... he stays at the crossroads\"; turn end focus \"Where the reeds fell back from a drainage ditch the prints left the soft ground for a stretch of stony ford-bottom\"; 125 prose: \"He stepped down onto the ford-bottom ... Ford's the only crossing for a pony\"; 126 prose: \"The marsh man led them off the ford's near bank\"."
+  },
+  {
+   "id": "S121-6",
+   "first_turn": 127,
+   "turns_affected": [
+    127
+   ],
+   "category": "PLANNER_MISREAD",
+   "mechanism": "'wade into the notch under the alder's roots' (the notch is the drain mouth he was already booked at) became go {new:'the tunnel under the alder's roots'} relation enter, so the search was again marked NOT DONE (arrival pending); X resolved the arrival to the current place, no damage, but the player perceived repeated 'arrival pending' refusals.",
+   "component": "P",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "127 plan: go {new: \"the tunnel under the alder's roots\"} relation enter; engine line 3: \"NOT DONE - look for signs ... the earlier journey has not arrived yet\"; X arrive at loc.harls_south_bank_trap_line.drain_mouth_under_the_alder (no move); player note: \"Wade-in eventually confirmed by narration despite repeated 'arrival pending' refusals.\""
+  },
+  {
+   "id": "S121-7",
+   "first_turn": 143,
+   "turns_affected": [
+    143,
+    144
+   ],
+   "category": "CLOCK_DRIFT",
+   "mechanism": "Story says midday at the Sawhill ruins while the engine clock (time.advanced sums from Day 3 06:00) stands at about 10:37-10:52; nothing corrects it.",
+   "component": "N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "143 prose: \"Midday yet,\" he said. \"Light to spare.\"; 144 player: \"Midday and light to spare\"; engine: 121 wait ends Day 3 06:00, +15+12+10+15+40+60+15+25+30+15+40 min = 10:37 after 143 (msg 283 minute 3477 = 09:57 at 141; msg 291 minute 3533 = 10:53 at 145)."
+  },
+  {
+   "id": "S121-8",
+   "first_turn": 146,
+   "turns_affected": [
+    146
+   ],
+   "category": "TECHNICAL",
+   "mechanism": "The run was aborted by the test runner (report: 'page.evaluate: Target crashed'); turn 146's narrator reply exists but its extraction stayed pending, so nothing of 146 (Noll's surrender terms) was booked.",
+   "component": "runner (harness, not the game)",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "146 Extraction: {\"status\":\"pending\",\"calls\":[]}; Turn end: null; calls.json n=438 extract turn 146 ms=None; report.md: \"abgebrochen: Fehler im Runner - page.evaluate: Target crashed\"."
+  }
+ ],
+ "movement_attempts": [
+  {
+   "turn": 121,
+   "player_intent": "wait by the fire until first light, then walk to the crossroads with the marsh man",
+   "planner": "activity wait until dawn (395 min); the walk 'at first light' left as a plan for later (no go)",
+   "narrated": "night watch passes; at dawn the marsh man at the gate: 'Crossroads is a short walk, if you're coming'",
+   "x_report": "no move; wait 395 min done",
+   "booked": "stays loc.bertas_farmstead.bertas_byre_and_shop_room; Day 3 06:00",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "affects_turns": 0,
+   "follow_up": "122: player re-asks ('Lead on to the crossroads'), arrival booked. Player note: 'HUD still reports Berta's byre as location, so waiting for the engine to confirm the walk.'",
+   "evidence": "engine line: 'WAITS keeping by the fire and the barred gate until dawn - 395 minutes pass; it is now Day 3, 06:00'"
+  },
+  {
+   "turn": 122,
+   "player_intent": "take the stew and follow the marsh man to the crossroads",
+   "planner": "take obj.t188 stew; go {new:'the crossroads'} guide npc.marsh_man",
+   "narrated": "'The crossroads came up as a rise, then a worn green riding ground with a leaning waypost'; Dorn stays with the cart",
+   "x_report": "arrive new 'the crossroads' (wilderness, parent realm.valedorn_crown) with npc.marsh_man, narrated true",
+   "booked": "created+moved loc.the_crossroads; marsh man entered; places 52->53",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "123-125 continue at the crossroads with the marsh man; Harl stays at Berta's in engine (entity.updated npc.trapper at the byre) and story. Cosmetic: prose passes 'the reed bed where Harl's snares had been' on the way although the snares lie on the south bank.",
+   "evidence": "X evidence 'The crossroads came up as a rise...'; Turn end at loc.the_crossroads; next block 'WHERE - the crossroads ... HERE NOW - Marsh Man'"
+  },
+  {
+   "turn": 124,
+   "player_intent": "follow the south way with the marsh man, tracking the pony",
+   "planner": "go {scene:'the south way along the drying track'} -> LOCAL APPROACH, stays at the crossroads",
+   "narrated": "walks down the south way to where the prints cross 'a stretch of stony ford-bottom'; 125: 'Ford's the only crossing for a pony', drain mouth 'downstream two hundred paces'",
+   "x_report": "standpoint only (no arrive)",
+   "booked": "stays loc.the_crossroads, focus = the ford-bottom sentence",
+   "outcome_class": 2,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "125 block: 'WHERE - the crossroads ... Standpoint at this site: ... stony ford-bottom'; 126 starts 'led them off the ford's near bank' and the GOES to the drain mouth is booked, healing the gap.",
+   "evidence": "engine line 'LOCAL APPROACH ... he stays at the crossroads ... no other place is reached in this reply'"
+  },
+  {
+   "turn": 126,
+   "player_intent": "be shown the drain mouth under the alder (wade in afterwards)",
+   "planner": "go loc.harls_south_bank_trap_line.drain_mouth_under_the_alder (reach) guide npc.marsh_man; search NOT DONE until arrival",
+   "narrated": "200 paces along the ditch's north side; 'The marsh man stopped on the north bank at a level with it and pointed with his chin. There.'",
+   "x_report": "arrive at existing loc.harls_south_bank_trap_line.drain_mouth_under_the_alder with npc.marsh_man (narrated false only because the evidence spans a paragraph break)",
+   "booked": "moved to loc.harls_south_bank_trap_line.drain_mouth_under_the_alder (created 115 from Harl's report); places 54",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Alaric stands on the opposite bank; 127 wades across into the notch, 128 back; place reused with same id through 134.",
+   "evidence": "Turn end at drain_mouth_under_the_alder; Harl 115: 'It opens on the south bank, downstream of the ford - maybe two hundred paces ... under the roots of an alder'"
+  },
+  {
+   "turn": 127,
+   "player_intent": "pull off boots, wade into the notch under the alder's roots and search",
+   "planner": "drop boots; go {new:'the tunnel under the alder's roots'} relation enter; search NOT DONE",
+   "narrated": "'Then he was under the leaning crown and into the notch'; sees the tunnel mouth, does not enter; finds a pipe-clay knuckle",
+   "x_report": "arrive loc.harls_south_bank_trap_line.drain_mouth_under_the_alder (the current place)",
+   "booked": "no move; stays at the drain mouth",
+   "outcome_class": 1,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "128 takes obj.t256.pipe_clay_knuckle and wades back (local approach), consistent.",
+   "evidence": "player note: 'Wade-in eventually confirmed by narration despite repeated arrival pending refusals'"
+  },
+  {
+   "turn": 128,
+   "player_intent": "wade back out of the notch to the marsh man",
+   "planner": "LOCAL APPROACH 'back out of the notch, onto the bank by the marsh man'",
+   "narrated": "'He came up the north bank dripping to the thigh and crouched by his boots'",
+   "x_report": "standpoint 'crouched by his boots'",
+   "booked": "stays at the drain mouth",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "129-133 conversation and the crawling man scene at the same place; consistent.",
+   "evidence": "Turn end focus 'crouched by his boots'"
+  },
+  {
+   "turn": 134,
+   "player_intent": "help the crawling man out of the mud and behind the bank",
+   "planner": "go {scene:'behind the bank'} and intent.set ruins both dropped (rule npc_speech); NOTHING TO BOOK",
+   "narrated": "carried him 'Behind the rise ... into old sedge'",
+   "x_report": "no move",
+   "booked": "stays at the drain mouth (standpoint still 'crouched by his boots')",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "135 leaves him there; engine sets npc.crawling_man at loc.harls_south_bank_trap_line.drain_mouth_under_the_alder; consistent.",
+   "evidence": "cmd.interpreted dropped [{type: go, rule: npc_speech}, {type: intent.set, rule: npc_speech}]"
+  },
+  {
+   "turn": 135,
+   "player_intent": "leave the crawling man with the flask; go south with the marsh man to the Sawhill ruins",
+   "planner": "give flask; go loc.sawhill_ruins guide npc.marsh_man",
+   "narrated": "'The south way was a mile of wet ground ... the better part of an hour'; 'Then they were among it - a long collapse of the old pit-shed'",
+   "x_report": "arrive loc.sawhill_ruins with npc.marsh_man, narrated true",
+   "booked": "moved loc.sawhill_ruins (created 132 from the crawling man's report); crawling man left at the drain mouth; 60 min",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "136 reads the tracks at the log stack with the marsh man present.",
+   "evidence": "entity.updated npc.crawling_man at loc.harls_south_bank_trap_line.drain_mouth_under_the_alder; scene.entered npc.marsh_man"
+  },
+  {
+   "turn": 137,
+   "player_intent": "go down through the door-sized gap with a light, marsh man minding the rope",
+   "planner": "use lantern; go {new:'the slope under the Sawhill through the door-sized gap'} relation enter",
+   "narrated": "marsh man: 'I tie here and tend here'; Alaric descends the sled slope into a tunnel and a 'low chamber where the drip came loud'",
+   "x_report": "arrive new 'tunnel under the Sawhill' (parent loc.sawhill_ruins); leave npc.marsh_man; arrive new 'low drip chamber under the Sawhill'",
+   "booked": "created tunnel_under_the_sawhill + low_drip_chamber_under_the_sawhill, moved to the chamber; leave rejected (world_rule), then npc.marsh_man {at: null}",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 4,
+   "follow_up": "138 prose still has the marsh man tending the rope; 143 back at loc.sawhill_ruins he is absent in engine and prose. Also a receipt rejection (arrival_evidence) produced a 'CORRECTIONS (the previous reply conflicted with the engine...)' header in the 138 block although story and engine agreed - harmless.",
+   "evidence": "msg 275: delta.rejected {leave npc.marsh_man} 'leave: entity not present'; entity.updated {npc.marsh_man, at: null}"
+  },
+  {
+   "turn": 138,
+   "player_intent": "take the three casks and squeeze into the knee-high crawlspace",
+   "planner": "take obj.t274.lead_sealed_casks x3; go {new:'the knee-high crawlspace behind the worked wall'} enter",
+   "narrated": "pushes the casks through; 'Twenty body-lengths in, the passage widened ... A worked room ... A second sledge'; casks left at the passage mouth",
+   "x_report": "arrive new 'worked loading chamber with the second sledge' (parent tunnel); passage to new 'true road under the chamber'",
+   "booked": "created worked_loading_chamber_with_the_second_sledge + true_road_under_the_chamber (child of the chamber); moved to the loading chamber; casks moved to pc",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "139 continues from the loading chamber; cask location issue see other_errors.",
+   "evidence": "Turn end at worked_loading_chamber_with_the_second_sledge; places 57->59"
+  },
+  {
+   "turn": 139,
+   "player_intent": "inspect the marks and sledge, then follow the slope down",
+   "planner": "search (PER check failed, d100 100); go loc...true_road_under_the_chamber",
+   "narrated": "search finds nothing; 'At the bottom the stair set him out onto level ground, and the lantern opened the true road under'",
+   "x_report": "arrive true_road_under_the_chamber, narrated true",
+   "booked": "moved true_road_under_the_chamber",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "140 follows the corridor from there.",
+   "evidence": "Turn end at ...true_road_under_the_chamber"
+  },
+  {
+   "turn": 140,
+   "player_intent": "follow the corridor toward the boot print and the knocking",
+   "planner": "go {new:'down the corridor toward where the boot print and knocking went'}",
+   "narrated": "'A hundred paces, and the corridor ended ... in a worked chamber'; cask man with a pry-bar",
+   "x_report": "arrive new 'worked chamber at the corridor's end' (parent tunnel); person.new npc.cask_lurker role 'camp man'",
+   "booked": "created+moved worked_chamber_at_the_corridors_end; npc.cask_lurker entered ('Camp Man B')",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "141-142 talk there consistently; label issue see other_errors/S121-2.",
+   "evidence": "Turn end at worked_chamber_at_the_corridors_end; places 60"
+  },
+  {
+   "turn": 143,
+   "player_intent": "go south to the Sawhill ruins with the cask man, lantern first",
+   "planner": "go loc.sawhill_ruins guide npc.cask_lurker",
+   "narrated": "gallery south, 'opened into the flood-shaft'; 'The sawhill ruins sat two hundred paces off'; tracks to the first saw-pit; 'No Noll in the ruins'",
+   "x_report": "arrive loc.sawhill_ruins.old_flood_shaft, then arrive loc.sawhill_ruins, both with npc.cask_lurker",
+   "booked": "moved old_flood_shaft (created 141 from report) -> loc.sawhill_ruins (same id as 135); 40 min",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": false,
+   "depends_on": 137,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 4,
+   "follow_up": "Same id reused for the ruins (re-described as gable end and saw-pits); the marsh man left there at 137 is absent from HERE NOW and prose; 144 heads for 'the drain gap in the hillside fifty paces north'.",
+   "evidence": "present after 143: ['camp man [npc.cask_lurker]']; next block 'WHERE - Sawhill ruins ... HERE NOW - Camp Man B'"
+  },
+  {
+   "turn": 144,
+   "player_intent": "walk to the drain gap in the hillside near the ruins and look into its mouth",
+   "planner": "go {new:'the drain gap in the hillside'}",
+   "narrated": "'came up under the drain gap from the low side ... ragged where the hillside had slumped'; pony inside on fresh straw",
+   "x_report": "arrive at existing loc.harls_south_bank_trap_line.drain_mouth_under_the_alder with npc.cask_lurker, narrated true",
+   "booked": "moved to loc.harls_south_bank_trap_line.drain_mouth_under_the_alder (child of Harl's south-bank trap line, ~a mile north); 15 min",
+   "outcome_class": 4,
+   "error_classes": [
+    5,
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "severe",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "145 block 'WHERE - Drain mouth under the alder' while the narrator keeps the hillside scene ('toward the bracken flat, toward the ruins'); X books Noll (npc.hiding_man) at the alder mouth; 146 never extracted (runner crash) - unresolved at run end.",
+   "evidence": "144 X evidence 'came up under the drain gap from the low side'; 143 prose 'the drain gap in the hillside fifty paces north'; 135 prose 'a mile of wet ground ... the better part of an hour'"
+  }
+ ],
+ "unrequested_moves": [],
+ "other_errors": [
+  {
+   "turn": 138,
+   "player_intent": "(item) take the three casks",
+   "planner": "take obj.t274.lead_sealed_casks x3",
+   "narrated": "casks pushed through the crawl and left 'in a row at the passage mouth' (138), 'He left the casks ranked at the passage mouth' (139)",
+   "x_report": "no drop delta at 138/139",
+   "booked": "casks held by pc (object.moved -> pc) to the end",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 8,
+   "follow_up": "141: player and cask man both treat the casks as left behind; engine still has them carried.",
+   "evidence": "msg 276 object.moved obj.t274.lead_sealed_casks to pc"
+  },
+  {
+   "turn": 140,
+   "player_intent": "(person) cask man appears",
+   "planner": "-",
+   "narrated": "new hooded marsh-pale man with pry-bar (Noll's brother)",
+   "x_report": "person.new npc.cask_lurker role 'camp man' (role of the earlier hooded pony man)",
+   "booked": "HERE NOW 'Camp Man B [npc.cask_lurker]'",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 7,
+   "follow_up": "141 player: 'your partner's camp'; 142 player invents 'Two others at the camp'; from 143 the narrator calls him 'the camp man'.",
+   "evidence": "entity.created npc.cask_lurker descriptors ['camp man', ...]"
+  },
+  {
+   "turn": 142,
+   "player_intent": "(narrator) cask man answers about Noll",
+   "planner": "NOTHING TO BOOK",
+   "narrated": "cask man replays the marsh man's 133 plan and 134 'springwort job, not a hanging job' line and credits Alaric with carrying 'Harl' up through the sedge (that was the crawling man, 134)",
+   "x_report": "claims/facts booked; fact.ended npc.trapper occupation -> 'hauler'",
+   "booked": "no place change",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": 140,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 5,
+   "follow_up": "143-146: the cask man acts as the companion/guide in the marsh man's place.",
+   "evidence": "142 prose: 'You pulled Harl out of a drain ... carried him up through the sedge with a leg that wouldn't bend'"
+  },
+  {
+   "turn": 145,
+   "player_intent": "(person) listen at the mouth; Noll coughs inside",
+   "planner": "search 1 min, PER check success",
+   "narrated": "Noll is twenty paces inside the hillside gap near the ruins",
+   "x_report": "person.new npc.tunnel_man at loc.harls_south_bank_trap_line.drain_mouth_under_the_alder (engine id npc.hiding_man)",
+   "booked": "npc.hiding_man booked at the alder drain mouth",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": false,
+   "depends_on": 144,
+   "severity": "severe",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "146: Noll agrees to come out; extraction never ran (runner crash).",
+   "evidence": "msg 291 entity.created {id: npc.hiding_man, at: loc.harls_south_bank_trap_line.drain_mouth_under_the_alder}"
+  },
+  {
+   "turn": 146,
+   "player_intent": "(technical) talk Noll out",
+   "planner": "NOTHING TO BOOK",
+   "narrated": "Noll offers terms",
+   "x_report": "extraction pending, never run",
+   "booked": "nothing booked; run aborted",
+   "outcome_class": null,
+   "error_classes": [
+    10
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "end of run",
+   "evidence": "Extraction {status: pending}; report: 'page.evaluate: Target crashed'"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 126,
+    "place": "loc.harls_south_bank_trap_line.drain_mouth_under_the_alder",
+    "same_id": true,
+    "note": "created at 115 from Harl's report (south bank, ~200 paces downstream of the ford, under an alder); first reached here; reused through 134."
+   },
+   {
+    "turn": 135,
+    "place": "loc.sawhill_ruins",
+    "same_id": true,
+    "note": "created at 132 from the crawling man's report; reached with the marsh man."
+   },
+   {
+    "turn": 143,
+    "place": "loc.sawhill_ruins.old_flood_shaft",
+    "same_id": true,
+    "note": "created at 141 from the cask man's report; passed through on the way up."
+   },
+   {
+    "turn": 143,
+    "place": "loc.sawhill_ruins",
+    "same_id": true,
+    "note": "return from the tunnel; re-described (gable end, saw-pits) but filed under the same id; the marsh man left there at 137 is gone (S121-1)."
+   },
+   {
+    "turn": 144,
+    "place": "'the drain gap in the hillside' (~50 paces north of the Sawhill saw-pits)",
+    "same_id": false,
+    "note": "not a revisit: a new opening wrongly booked as the existing loc.harls_south_bank_trap_line.drain_mouth_under_the_alder (see merges)."
+   }
+  ],
+  "duplicates": [],
+  "wrong_parent": [],
+  "merges": [
+   {
+    "turn": 144,
+    "places": [
+     "the drain gap in the hillside near loc.sawhill_ruins (story)",
+     "loc.harls_south_bank_trap_line.drain_mouth_under_the_alder"
+    ],
+    "booked_as": "loc.harls_south_bank_trap_line.drain_mouth_under_the_alder",
+    "note": "two different openings of the drain system about a mile apart booked as one id (S121-3). New places of the segment otherwise genuine: loc.the_crossroads (122; never booked before, narration treats it as a first visit; a leaning post also stands at loc.road_split_at_the_finger_post (63) but the files do not show they are the same junction), loc.north_side_of_the_deep_water (123, told), loc.sawhill_ruins (132, told), tunnel_under_the_sawhill + low_drip_chamber (137), worked_loading_chamber + true_road_under_the_chamber (138; the corridor filed under the chamber, matching its name 'under the chamber'), worked_chamber_at_the_corridors_end (140), old_flood_shaft (141, told); places 52 -> 61."
+   }
+  ]
+ },
+ "people": [
+  {
+   "turn": 118,
+   "person": "hooded pony man: npc.pipe_man ('camp man') = npc.marsh_man",
+   "issue": "carried from before the segment: re-created as npc.marsh_man at 118 while npc.pipe_man stays booked at loc.bertas_farmstead; in 121-146 only npc.marsh_man is used, no direct effect beyond the 'camp man' role still being taken (new cask man shown as 'Camp Man B').",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 137,
+   "person": "marsh man (npc.marsh_man, companion)",
+   "issue": "story leaves him at the log stack tending the rope; engine sets his location to null after a rejected leave delta.",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 143,
+   "person": "marsh man (npc.marsh_man)",
+   "issue": "absent at loc.sawhill_ruins on return, in engine and prose; never mentioned again (depends on 137).",
+   "primary": false,
+   "severity": "medium"
+  },
+  {
+   "turn": 140,
+   "person": "cask man (npc.cask_lurker, Noll's brother)",
+   "issue": "given the role label 'camp man' of the earlier hooded pony man; HERE NOW 'Camp Man B'.",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 142,
+   "person": "cask man / Harl / crawling man",
+   "issue": "narrator hands the cask man the marsh man's lines and merges the crawling man's rescue into Harl; X re-books npc.trapper's occupation as 'hauler' (depends on 140).",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 145,
+   "person": "Noll (npc.hiding_man)",
+   "issue": "booked at the alder drain mouth although the story has him inside the hillside gap near the Sawhill ruins (depends on 144).",
+   "primary": false,
+   "severity": "severe"
+  }
+ ],
+ "loops": {
+  "turns": [],
+  "kinds": {
+   "clarify": 0,
+   "payment": 0,
+   "trade": 0,
+   "other": 0
+  },
+  "note": "No system replies, CLARIFY, payment or trade loops in 121-146; the waiting/listening turns (121, 129-130, 145) advanced the story. Player-side JSON repairs (121, 125, 134, 136-140, 144) are test-player issues, not game loops."
+ },
+ "summary": {
+  "segment_actual": "121-146 (run ends at turn 146: runner crash, extraction of 146 pending)",
+  "movement_attempts": 14,
+  "unrequested_moves": 0,
+  "outcome_counts": {
+   "1": 11,
+   "2": 2,
+   "3": 0,
+   "4": 1
+  },
+  "primary_error_classes": {
+   "5": 1,
+   "6": 0,
+   "7": 1,
+   "8": 2,
+   "9": 0,
+   "10": 1,
+   "P": 2,
+   "N": 0
+  },
+  "dependent_errors": {
+   "8": 2
+  },
+  "severity_counts_movement": {
+   "severe": 1,
+   "medium": 2,
+   "minor": 3
+  },
+  "severity_counts_issues": {
+   "severe": 1,
+   "medium": 1,
+   "minor": 6
+  },
+  "issues_by_category": {
+   "COMPANION_LOST": 1,
+   "PLACE_MERGE": 1,
+   "PLANNER_MISREAD": 2,
+   "CLOCK_DRIFT": 1,
+   "TECHNICAL": 1,
+   "OTHER": 2
+  },
+  "extra_turns": 1,
+  "verdict": "For most of the segment the investigation chain is tracked well: Berta's byre -> crossroads -> drain mouth under the alder -> Sawhill ruins -> four new tunnel chambers -> back up through the flood-shaft, with 11 of 14 movement attempts consistent, every new place genuinely new and sensibly parented, and people left behind handled right (Dorn/Harl/Berta at Berta's, the crawling man at the drain mouth). Two real breaks happen late. At 137 the engine nulls the location of the companion marsh man whom the story left tending the rope at the log stack, so when Alaric returns to the ruins (143) the companion has silently vanished, and the new cask man (labelled 'camp man' by X) takes over his role and even his lines. At 144 X books the 'drain gap in the hillside' fifty paces from the saw-pits as the existing drain mouth under the alder, about a mile north, and the next turn makes it worse: the narrator keeps the hillside scene while the block says 'Drain mouth under the alder', and Noll is booked at the alder. At the end of the segment (run end, 146 never extracted) the game is damaged: the saved location is wrong by a mile, a companion is missing, and three casks are booked as carried though left in the tunnel; play could only go on sensibly after a location correction.",
+  "most_instructive_turns": [
+   {
+    "turn": 144,
+    "why": "P correctly asked for a new place; X matched it by name ('drain gap' ~ 'drain mouth') to a far existing id, and the engine accepted it with 15 minutes of travel although the story's distance was an hour - a silent contradiction that the next turn deepened (Noll booked at the wrong mouth)."
+   },
+   {
+    "turn": 137,
+    "why": "A rejected 'leave' delta was followed by entity.updated {at: null} for a companion who was explicitly left behind; the loss stays invisible underground and only shows six turns later, when he is simply missing at the place where the story left him."
+   }
+  ]
+ }
+}

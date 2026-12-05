@@ -1,0 +1,44 @@
+baseline 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 2235 cases compared, 75 differing, 50 of them accepted with their exact output, 25 by a protocol rule, 0 not accepted {}, 0 accepted but equal
+reference 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 298 cases, 141 open {"output+world":33,"prompts only":105,"output":3}, 115 accepted by a prompt rule, 0 accepted with their exact entry, 0 accepted but equal, known-error cases changed ["vale-242#24","vale-242#34"]
+{"id":"aa-234#42","fields":["output","world","prompts"],"purposes":["narrator","plan"]}
+{"id":"aa-234#43","fields":["output","world","prompts"],"purposes":["extract","extract_repair"]}
+{"id":"aa-234#44","fields":["output","world","prompts"],"purposes":["narrator","plan"]}
+{"id":"aj-235#19","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"aj-235#21","fields":["output","world","prompts"],"purposes":["narrator","plan"]}
+{"id":"aj-235#22","fields":["output","world","prompts"],"purposes":["extract"]}
+{"id":"ak-235#70","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"ak-235#72","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"ak-235#74","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"birch-247#77","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"birch-247#81","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"birch-247#83","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"birch-247#87","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"cypress-250#59","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"cypress-250#61","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"cypress-250#63","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"cypress-250#65","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"cypress-250#67","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"cypress-250#69","fields":["output","world","prompts"],"purposes":["narrator","plan"]}
+{"id":"cypress-250#70","fields":["output","prompts"],"purposes":["extract"]}
+{"id":"elm-250#81","fields":["output","world","prompts"],"purposes":["narrator"]}
+{"id":"elm-250#85","fields":["output","world","prompts"],"purposes":["narrator"]}
+{"id":"elm-250#86","fields":["prompts"],"purposes":["extract","extract_repair"]}
+{"id":"fern-250#23","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"flint-243#43","fields":["output","world","prompts"],"purposes":["narrator","plan"]}
+{"id":"flint-243#44","fields":["prompts"],"purposes":["extract","extract_repair"]}
+{"id":"flint-243#45","fields":["output","world","prompts"],"purposes":["narrator","plan"]}
+{"id":"hazel-248#17","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"hazel-248#19","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"hazel-248#21","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"hazel-248#22","fields":["output","world","prompts"],"purposes":["extract"]}
+{"id":"hazel-248#23","fields":["output","world","prompts"],"purposes":["narrator","plan"]}
+{"id":"hazel-248#24","fields":["output","world","prompts"],"purposes":["extract"]}
+{"id":"hearth-243#53","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"hearth-243#54","fields":["prompts"],"purposes":["extract","extract_repair"]}
+{"id":"hearth-243#57","fields":["output","world","prompts"],"purposes":["narrator","plan"]}
+{"id":"hearth-243#58","fields":["output","prompts"],"purposes":["extract"]}
+{"id":"hearth-243#59","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"hearth-243#63","fields":["prompts"],"purposes":["narrator","plan"]}
+{"id":"hearth-243#64","fields":["output","world","prompts"],"purposes":["extract"]}
+[test:release] 405 Testdateien + 2 Korpusvergleiche · 350.4 s · FEHLER
+[test:release] Hostintegration zusätzlich und gezielt: npm run smoke:st:isolated

@@ -1,0 +1,8 @@
+
+> avereth-engine@4.3.0-c.6.6.285 smoke:st:isolated
+> node tools/st_live/isolated.mjs --mode travel271
+
+[st-isolated] smoke travel271: node tools/st_live/run_c.mjs (1 switches) → /tmp/avereth-st-sandbox/out/2026-12-05T02-23-14-139Z/travel271
+[st-isolated] travel271: OK 53/53 – /tmp/avereth-st-sandbox/out/2026-12-05T02-23-14-139Z/travel271/run.log
+[st-isolated] report: /tmp/avereth-st-sandbox/out/2026-12-05T02-23-14-139Z/report.json (and report.md)
+[st-isolated] ST SMOKE ISOLATED: OK (travel271 53/53)

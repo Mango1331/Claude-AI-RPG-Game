@@ -1,0 +1,8 @@
+
+> avereth-engine@4.3.0-c.6.6.285 smoke:st:isolated
+> node tools/st_live/isolated.mjs
+
+[st-isolated] smoke campaign_current: node tools/st_live/run_c.mjs (1 switches) → /tmp/avereth-st-sandbox/out/2026-12-05T02-21-12-078Z/campaign_current
+[st-isolated] campaign_current: OK 70/70 – /tmp/avereth-st-sandbox/out/2026-12-05T02-21-12-078Z/campaign_current/run.log
+[st-isolated] report: /tmp/avereth-st-sandbox/out/2026-12-05T02-21-12-078Z/report.json (and report.md)
+[st-isolated] ST SMOKE ISOLATED: OK (campaign_current 70/70)

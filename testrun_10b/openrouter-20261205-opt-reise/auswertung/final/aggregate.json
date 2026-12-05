@@ -1,0 +1,687 @@
+{
+ "rows": [
+  {
+   "key": "C2-s289",
+   "variant": "C2",
+   "seed": "289",
+   "label": "F1",
+   "folder": "C2/20261205-011856Z-travel_abc2",
+   "end": "done",
+   "turns": 160,
+   "movement_attempts": 64,
+   "unrequested": 1,
+   "class1": 56,
+   "class2": 4,
+   "class3": 4,
+   "class4": 0,
+   "consistent_share": 0.938,
+   "class1_share": 0.875,
+   "silent_contradictions": 0,
+   "primary_total": 40,
+   "dependent_total": 6,
+   "severity_primary": {
+    "medium": 14,
+    "minor": 26
+   },
+   "errors_primary": {
+    "5": 4,
+    "6": 1,
+    "7": 5,
+    "8": 19,
+    "N": 9,
+    "P": 9
+   },
+   "extra_turns": 7,
+   "affects_turns_primary": 160,
+   "issues": {
+    "total": 50,
+    "by_category": {
+     "PLACE_DUPLICATE": 3,
+     "PLACE_GEOGRAPHY": 2,
+     "PERSON_ABSENT": 4,
+     "PERSON_DUPLICATE": 5,
+     "OTHER": 9,
+     "PERSON_STRAY": 6,
+     "NARRATOR_INVENTION": 5,
+     "PLANNER_MISREAD": 6,
+     "QUEST_PLACE": 1,
+     "LOOP": 4,
+     "COMPANION_LOST": 2,
+     "CLOCK_DRIFT": 2,
+     "BLOCKED_MOVE": 1
+    },
+    "by_severity": {
+     "minor": 32,
+     "medium": 18
+    },
+    "persistent": 26,
+    "extra_turns": 14
+   },
+   "loops": {
+    "clarify": 2,
+    "payment": 7,
+    "trade": 3,
+    "other": 2
+   },
+   "loop_turns": 14,
+   "auto": {
+    "arrive_deltas": 45,
+    "moves_booked": 45,
+    "revisits": 16,
+    "arrive_refusals": {
+     "arrive:world_rule": 2,
+     "arrive:no_go": 2,
+     "arrive:passage": 1
+    },
+    "places_created": 25,
+    "system_replies": 10,
+    "clarify": 2,
+    "extraction": {
+     "status": {
+      "applied": 150
+     },
+     "repaired": 10
+    },
+    "corrections_turns": 31
+   },
+   "cost": 0.37905,
+   "cost_per_turn": 0.00237,
+   "roles": {
+    "plan": {
+     "calls": 153,
+     "cost": 0.09466,
+     "prompt": 2213881,
+     "completion": 19718,
+     "reasoning": 11542,
+     "avg_ms": 1326
+    },
+    "narrator": {
+     "calls": 150,
+     "cost": 0.09864,
+     "prompt": 1986290,
+     "completion": 89203,
+     "reasoning": 21374,
+     "avg_ms": 4184
+    },
+    "extract": {
+     "calls": 152,
+     "cost": 0.13541,
+     "prompt": 2494030,
+     "completion": 177894,
+     "reasoning": 109120,
+     "avg_ms": 5893
+    },
+    "extract+repair": {
+     "calls": 8,
+     "cost": 0.00644,
+     "prompt": 135788,
+     "completion": 4694,
+     "reasoning": 1869,
+     "avg_ms": 2712
+    },
+    "plan+repair": {
+     "calls": 7,
+     "cost": 0.00439,
+     "prompt": 102817,
+     "completion": 928,
+     "reasoning": 206,
+     "avg_ms": 1276
+    },
+    "board": {
+     "calls": 1,
+     "cost": 0.00052,
+     "prompt": 3474,
+     "completion": 2034,
+     "reasoning": 620,
+     "avg_ms": 6540
+    },
+    "player": {
+     "calls": 200,
+     "cost": 0.039,
+     "prompt": 849917,
+     "completion": 20378,
+     "reasoning": 4404,
+     "avg_ms": 991
+    }
+   },
+   "minutes": 57,
+   "sec_per_turn": 16.5
+  },
+  {
+   "key": "K-s289",
+   "variant": "K",
+   "seed": "289",
+   "label": "F3",
+   "folder": "K/20261205-011831Z-travel_abc2",
+   "end": "done",
+   "turns": 160,
+   "movement_attempts": 71,
+   "unrequested": 2,
+   "class1": 50,
+   "class2": 6,
+   "class3": 14,
+   "class4": 1,
+   "consistent_share": 0.789,
+   "class1_share": 0.704,
+   "silent_contradictions": 1,
+   "primary_total": 45,
+   "dependent_total": 18,
+   "severity_primary": {
+    "minor": 25,
+    "medium": 18,
+    "severe": 2
+   },
+   "errors_primary": {
+    "5": 3,
+    "6": 5,
+    "7": 5,
+    "8": 13,
+    "P": 16,
+    "N": 13
+   },
+   "extra_turns": 36,
+   "affects_turns_primary": 107,
+   "issues": {
+    "total": 48,
+    "by_category": {
+     "PLACE_DUPLICATE": 3,
+     "NARRATOR_INVENTION": 7,
+     "LOOP": 6,
+     "OTHER": 6,
+     "PLANNER_MISREAD": 8,
+     "CLOCK_DRIFT": 1,
+     "PERSON_DUPLICATE": 5,
+     "PERSON_ABSENT": 1,
+     "BLOCKED_MOVE": 4,
+     "PLACE_GEOGRAPHY": 1,
+     "PERSON_STRAY": 4,
+     "COMPANION_LOST": 1,
+     "ARRIVAL_LOST": 1
+    },
+    "by_severity": {
+     "minor": 29,
+     "severe": 2,
+     "medium": 17
+    },
+    "persistent": 18,
+    "extra_turns": 33
+   },
+   "loops": {
+    "clarify": 10,
+    "payment": 1,
+    "trade": 5,
+    "other": 6
+   },
+   "loop_turns": 22,
+   "auto": {
+    "arrive_deltas": 56,
+    "moves_booked": 48,
+    "revisits": 15,
+    "arrive_refusals": {
+     "arrive:world_rule": 1,
+     "arrive:no_go": 8,
+     "arrive:passage": 1
+    },
+    "places_created": 38,
+    "system_replies": 15,
+    "clarify": 10,
+    "extraction": {
+     "status": {
+      "applied": 145
+     },
+     "repaired": 10
+    },
+    "corrections_turns": 25
+   },
+   "cost": 0.37191,
+   "cost_per_turn": 0.00232,
+   "roles": {
+    "plan": {
+     "calls": 157,
+     "cost": 0.09837,
+     "prompt": 2281740,
+     "completion": 24586,
+     "reasoning": 15362,
+     "avg_ms": 1285
+    },
+    "narrator": {
+     "calls": 146,
+     "cost": 0.09432,
+     "prompt": 1924940,
+     "completion": 78876,
+     "reasoning": 17737,
+     "avg_ms": 3772
+    },
+    "extract": {
+     "calls": 145,
+     "cost": 0.12173,
+     "prompt": 2376346,
+     "completion": 129778,
+     "reasoning": 72470,
+     "avg_ms": 4840
+    },
+    "board": {
+     "calls": 1,
+     "cost": 0.00052,
+     "prompt": 3473,
+     "completion": 2054,
+     "reasoning": 555,
+     "avg_ms": 8550
+    },
+    "extract+repair": {
+     "calls": 10,
+     "cost": 0.00825,
+     "prompt": 171178,
+     "completion": 6670,
+     "reasoning": 1791,
+     "avg_ms": 3416
+    },
+    "plan+repair": {
+     "calls": 16,
+     "cost": 0.01064,
+     "prompt": 240412,
+     "completion": 4216,
+     "reasoning": 2523,
+     "avg_ms": 1827
+    },
+    "other": {
+     "calls": 3,
+     "cost": 0.00006,
+     "prompt": 809,
+     "completion": 142,
+     "reasoning": 47,
+     "avg_ms": 493
+    },
+    "player": {
+     "calls": 202,
+     "cost": 0.03801,
+     "prompt": 838629,
+     "completion": 17687,
+     "reasoning": 3119,
+     "avg_ms": 932
+    }
+   },
+   "minutes": 53,
+   "sec_per_turn": 14.9
+  },
+  {
+   "key": "C2-s290",
+   "variant": "C2",
+   "seed": "290",
+   "label": "F4",
+   "folder": "C2/20261205-011946Z-travel_abc2",
+   "end": "harness",
+   "turns": 146,
+   "movement_attempts": 73,
+   "unrequested": 1,
+   "class1": 61,
+   "class2": 4,
+   "class3": 4,
+   "class4": 4,
+   "consistent_share": 0.89,
+   "class1_share": 0.836,
+   "silent_contradictions": 4,
+   "primary_total": 37,
+   "dependent_total": 5,
+   "severity_primary": {
+    "minor": 24,
+    "medium": 12,
+    "severe": 1
+   },
+   "errors_primary": {
+    "5": 3,
+    "6": 3,
+    "7": 6,
+    "8": 9,
+    "10": 2,
+    "P": 14,
+    "N": 13
+   },
+   "extra_turns": 16,
+   "affects_turns_primary": 152,
+   "issues": {
+    "total": 45,
+    "by_category": {
+     "TECHNICAL": 3,
+     "PLACE_GEOGRAPHY": 2,
+     "NARRATOR_INVENTION": 3,
+     "OTHER": 7,
+     "PERSON_ABSENT": 4,
+     "LOOP": 5,
+     "PLANNER_MISREAD": 6,
+     "ARRIVAL_LOST": 3,
+     "PLACE_DUPLICATE": 3,
+     "CLOCK_DRIFT": 2,
+     "PERSON_DUPLICATE": 2,
+     "PERSON_STRAY": 2,
+     "BLOCKED_MOVE": 1,
+     "COMPANION_LOST": 1,
+     "PLACE_MERGE": 1
+    },
+    "by_severity": {
+     "minor": 33,
+     "medium": 11,
+     "severe": 1
+    },
+    "persistent": 14,
+    "extra_turns": 19
+   },
+   "loops": {
+    "clarify": 4,
+    "payment": 5,
+    "trade": 3,
+    "other": 3
+   },
+   "loop_turns": 15,
+   "auto": {
+    "arrive_deltas": 63,
+    "moves_booked": 58,
+    "revisits": 23,
+    "arrive_refusals": {
+     "arrive:world_rule": 6,
+     "arrive:no_go": 3,
+     "arrive:passage": 1
+    },
+    "places_created": 35,
+    "system_replies": 11,
+    "clarify": 3,
+    "extraction": {
+     "status": {
+      "applied": 134,
+      "pending": 1
+     },
+     "repaired": 13
+    },
+    "corrections_turns": 21
+   },
+   "cost": 0.33191,
+   "cost_per_turn": 0.00227,
+   "roles": {
+    "plan": {
+     "calls": 140,
+     "cost": 0.0869,
+     "prompt": 2020488,
+     "completion": 20813,
+     "reasoning": 11629,
+     "avg_ms": 1318
+    },
+    "narrator": {
+     "calls": 135,
+     "cost": 0.08369,
+     "prompt": 1716716,
+     "completion": 68913,
+     "reasoning": 14741,
+     "avg_ms": 3488
+    },
+    "extract": {
+     "calls": 135,
+     "cost": 0.10758,
+     "prompt": 2164863,
+     "completion": 100482,
+     "reasoning": 53342,
+     "avg_ms": 3902
+    },
+    "extract+repair": {
+     "calls": 13,
+     "cost": 0.01042,
+     "prompt": 217478,
+     "completion": 8148,
+     "reasoning": 2696,
+     "avg_ms": 3048
+    },
+    "board": {
+     "calls": 1,
+     "cost": 0.0005,
+     "prompt": 3512,
+     "completion": 1936,
+     "reasoning": 479,
+     "avg_ms": 6051
+    },
+    "plan+repair": {
+     "calls": 14,
+     "cost": 0.0088,
+     "prompt": 205928,
+     "completion": 1903,
+     "reasoning": 794,
+     "avg_ms": 1166
+    },
+    "player": {
+     "calls": 184,
+     "cost": 0.03304,
+     "prompt": 726242,
+     "completion": 16025,
+     "reasoning": 3042,
+     "avg_ms": 883
+    }
+   },
+   "minutes": 43,
+   "sec_per_turn": 13.2
+  },
+  {
+   "key": "K-s290",
+   "variant": "K",
+   "seed": "290",
+   "label": "F2",
+   "folder": "K/20261205-011921Z-travel_abc2",
+   "end": "done",
+   "turns": 160,
+   "movement_attempts": 73,
+   "unrequested": 6,
+   "class1": 58,
+   "class2": 3,
+   "class3": 10,
+   "class4": 2,
+   "consistent_share": 0.836,
+   "class1_share": 0.795,
+   "silent_contradictions": 4,
+   "primary_total": 43,
+   "dependent_total": 9,
+   "severity_primary": {
+    "medium": 13,
+    "minor": 29,
+    "severe": 1
+   },
+   "errors_primary": {
+    "5": 7,
+    "6": 4,
+    "7": 7,
+    "8": 13,
+    "P": 14,
+    "N": 13,
+    "OTHER:coin": 1
+   },
+   "extra_turns": 10,
+   "affects_turns_primary": 129,
+   "issues": {
+    "total": 46,
+    "by_category": {
+     "NARRATOR_INVENTION": 8,
+     "LOOP": 2,
+     "OTHER": 7,
+     "PERSON_STRAY": 2,
+     "PLACE_DUPLICATE": 5,
+     "PERSON_ABSENT": 5,
+     "PLANNER_MISREAD": 6,
+     "CLOCK_DRIFT": 2,
+     "TECHNICAL": 1,
+     "PLACE_MERGE": 1,
+     "PERSON_DUPLICATE": 5,
+     "BLOCKED_MOVE": 1,
+     "PLACE_GEOGRAPHY": 1
+    },
+    "by_severity": {
+     "minor": 30,
+     "medium": 15,
+     "severe": 1
+    },
+    "persistent": 18,
+    "extra_turns": 18
+   },
+   "loops": {
+    "clarify": 4,
+    "payment": 7,
+    "trade": 2,
+    "other": 7
+   },
+   "loop_turns": 20,
+   "auto": {
+    "arrive_deltas": 66,
+    "moves_booked": 49,
+    "revisits": 18,
+    "arrive_refusals": {
+     "arrive:no_go": 13,
+     "arrive:road_halt": 1,
+     "arrive:passage": 1
+    },
+    "places_created": 35,
+    "system_replies": 7,
+    "clarify": 4,
+    "extraction": {
+     "status": {
+      "applied": 153
+     },
+     "repaired": 5
+    },
+    "corrections_turns": 38
+   },
+   "cost": 0.38215,
+   "cost_per_turn": 0.00239,
+   "roles": {
+    "plan": {
+     "calls": 158,
+     "cost": 0.09781,
+     "prompt": 2274750,
+     "completion": 23211,
+     "reasoning": 13343,
+     "avg_ms": 1196
+    },
+    "narrator": {
+     "calls": 153,
+     "cost": 0.09977,
+     "prompt": 2000128,
+     "completion": 92619,
+     "reasoning": 24565,
+     "avg_ms": 4144
+    },
+    "extract": {
+     "calls": 154,
+     "cost": 0.13592,
+     "prompt": 2506635,
+     "completion": 177864,
+     "reasoning": 106170,
+     "avg_ms": 6795
+    },
+    "plan+repair": {
+     "calls": 8,
+     "cost": 0.00501,
+     "prompt": 116619,
+     "completion": 1242,
+     "reasoning": 643,
+     "avg_ms": 1239
+    },
+    "board": {
+     "calls": 1,
+     "cost": 0.00051,
+     "prompt": 3505,
+     "completion": 1982,
+     "reasoning": 530,
+     "avg_ms": 7356
+    },
+    "extract+repair": {
+     "calls": 4,
+     "cost": 0.00326,
+     "prompt": 69279,
+     "completion": 2269,
+     "reasoning": 144,
+     "avg_ms": 2092
+    },
+    "player": {
+     "calls": 205,
+     "cost": 0.03986,
+     "prompt": 874619,
+     "completion": 19561,
+     "reasoning": 4001,
+     "avg_ms": 945
+    }
+   },
+   "minutes": 60,
+   "sec_per_turn": 17.4
+  }
+ ],
+ "totals": {
+  "K": {
+   "runs": 2,
+   "turns": 320,
+   "movement_attempts": 144,
+   "class1": 108,
+   "class2": 9,
+   "class3": 24,
+   "class4": 3,
+   "silent_contradictions": 5,
+   "primary_total": 88,
+   "severe": 3,
+   "medium": 31,
+   "extra_turns": 46,
+   "issues": 94,
+   "issues_severe": 3,
+   "issues_persistent": 36,
+   "issues_by_category": {
+    "ARRIVAL_LOST": 1,
+    "BLOCKED_MOVE": 5,
+    "CLOCK_DRIFT": 3,
+    "COMPANION_LOST": 1,
+    "LOOP": 8,
+    "NARRATOR_INVENTION": 15,
+    "OTHER": 13,
+    "PERSON_ABSENT": 6,
+    "PERSON_DUPLICATE": 10,
+    "PERSON_STRAY": 6,
+    "PLACE_DUPLICATE": 8,
+    "PLACE_GEOGRAPHY": 2,
+    "PLACE_MERGE": 1,
+    "PLANNER_MISREAD": 14,
+    "QUEST_PLACE": 0,
+    "TECHNICAL": 1
+   },
+   "cost": 0.7541,
+   "loop_turns": 42
+  },
+  "C2": {
+   "runs": 2,
+   "turns": 306,
+   "movement_attempts": 137,
+   "class1": 117,
+   "class2": 8,
+   "class3": 8,
+   "class4": 4,
+   "silent_contradictions": 4,
+   "primary_total": 77,
+   "severe": 1,
+   "medium": 26,
+   "extra_turns": 23,
+   "issues": 95,
+   "issues_severe": 1,
+   "issues_persistent": 40,
+   "issues_by_category": {
+    "ARRIVAL_LOST": 3,
+    "BLOCKED_MOVE": 2,
+    "CLOCK_DRIFT": 4,
+    "COMPANION_LOST": 3,
+    "LOOP": 9,
+    "NARRATOR_INVENTION": 8,
+    "OTHER": 16,
+    "PERSON_ABSENT": 8,
+    "PERSON_DUPLICATE": 7,
+    "PERSON_STRAY": 8,
+    "PLACE_DUPLICATE": 6,
+    "PLACE_GEOGRAPHY": 4,
+    "PLACE_MERGE": 1,
+    "PLANNER_MISREAD": 12,
+    "QUEST_PLACE": 1,
+    "TECHNICAL": 3
+   },
+   "cost": 0.711,
+   "loop_turns": 29
+  }
+ }
+}

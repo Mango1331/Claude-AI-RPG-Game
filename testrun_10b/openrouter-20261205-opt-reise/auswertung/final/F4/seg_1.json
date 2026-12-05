@@ -1,0 +1,755 @@
+{
+ "run": "F4",
+ "segment": "1-40",
+ "turns_in_segment": 40,
+ "issues": [
+  {
+   "id": "S1-1",
+   "first_turn": 6,
+   "turns_affected": [
+    6
+   ],
+   "category": "PLACE_GEOGRAPHY",
+   "mechanism": "The Guild board read (T6, board.refreshed) created realm.valedorn_crown.overgrown_yards_behind_wagon_makers_row with parent realm.valedorn_crown although the notice places it 'behind Wagon Makers' Row' inside the town and loc.alderwatch.wagon_makers_row (district of Alderwatch) had been booked at T5.",
+   "component": "BOARD",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "place.created {id: realm.valedorn_crown.overgrown_yards_behind_wagon_makers_row, parent: realm.valedorn_crown, by: guild, population boar}; T5 created loc.alderwatch.wagon_makers_row (district, parent loc.alderwatch). Latent only: no one goes there in T1-40, so the board place was never used in play."
+  },
+  {
+   "id": "S1-2",
+   "first_turn": 10,
+   "turns_affected": [
+    10,
+    11,
+    12
+   ],
+   "category": "NARRATOR_INVENTION",
+   "mechanism": "The player claimed a shortbow he does not own (engine block: 'Equipped: Simple Traveler's Clothes, Starter Dagger, Starter Light Armor'). N wrote 'The bow came off his shoulder' (T10). At T11/T12 the engine resolved 'Alaric's declared attack is NOT possible: Serpent A is at SHORT; Basic Attack reaches ENGAGED at most', and N explained this as the bow being too close to fire instead of saying he has no bow.",
+   "component": "N",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 2,
+   "evidence": "T10 'The bow came off his shoulder without a sound. An arrow lay on the rest'; T11 outcome.recorded illegal, not_started; N: 'the bow could not be loosed from here'; T12 same illegal; N: 'The step never came. Something in the distance refused him'; the player adapted at T13 ('Combat worked only after I declared closing to ENGAGED; earlier bow shots at SHORT were refused')."
+  },
+  {
+   "id": "S1-3",
+   "first_turn": 14,
+   "turns_affected": [
+    14,
+    15
+   ],
+   "category": "PERSON_ABSENT",
+   "mechanism": "On the return to loc.alderwatch.guild_hall, X put the desk clerk into the arrival's travel company (arrive.with:[npc.guild_clerk_alderwatch]). The engine rejected that delta (world_rule 'arrive.with: npc.guild_clerk_alderwatch was not with Alaric'), and scene.moved with reset_present:true then left the clerk out of the scene, although the story shows her stamping the slip and paying.",
+   "component": "X+ENGINE:world_rule",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T14 delta.rejected rule world_rule; present_after [] at T14 and T15; the T16 narrator block has no HERE NOW clerk; prose: 'The clerk was at the desk... counted out coins across the scarred oak'. The turn-in itself was booked (coin 30->60, quest completed, level 2). No effect after Alaric leaves at T16."
+  },
+  {
+   "id": "S1-4",
+   "first_turn": 17,
+   "turns_affected": [
+    17,
+    18,
+    19,
+    20
+   ],
+   "category": "LOOP",
+   "mechanism": "Wound care plus salve took 4 turns. The apothecary's salve price had been stored as conditional ('if he wants it offered'), so the T17 two-line accept of offer.t32.3 (l1+l2, 11 cp) drew a CLARIFY. T18 booked only l1 (1 cp), although N narrated 'a silver and a copper' paid and the salve applied. T19 'NOT AGREED — numbing weed salve: the price is conditional'. The jar was bought at T20 (offer.t38.4, 10 cp).",
+   "component": "ENGINE:offer(conditional price)+P+N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 3,
+   "evidence": "T17 [SYSTEM // CLARIFY] 'Do you buy or sell, which goods...'; T18 coin.changed 60->59 'wound cleaning and binding' vs prose 'The coins were counted out — a silver and a copper from the purse'; T19 engine line NOT AGREED; T20 coin.changed 59->49 jar. The story has him pay 21 cp at the shop; the engine booked 11 cp."
+  },
+  {
+   "id": "S1-5",
+   "first_turn": 21,
+   "turns_affected": [
+    21,
+    22,
+    23,
+    27,
+    28,
+    29
+   ],
+   "category": "NARRATOR_INVENTION",
+   "mechanism": "The player hallucinated 'two wolf pelts' (the engine holds only obj.loot.serpent.skin.f and fang.f). N materialized them, 'taken off the pack outside town'. X object.new was rejected (pc_inventory) and the bid was rejected (offer: '{new: wolf pelt} is not his'). The T22 planner failed (NOT EXECUTED); at T23 P dropped the sell (not_held, NOTHING TO BOOK), but N narrated the sale and 16 cp (coin.gift rejected engine_booked, with a correction). N then built a fictitious morning wolf hunt into the woods trip (T28/T29).",
+   "component": "N (player-introduced premise; engine inventory/trade protections held)",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 2,
+   "evidence": "T21 'He laid the two wolf pelts on the table — winter coats in good shape, taken off the pack outside town'; T22 system 'NOT EXECUTED — planner failed'; T23 'counted out sixteen coppers onto the wood', correction 'the hide trader bought Alaric's two wolf pelts ... it did not happen'; T27 merchant 'You'd just sold me the two pelts you had'; T28 'The path ran in under the low boughs where he'd tracked the wolves that morning'; T29 'Where the wolves had run that morning ... they'd made in dying'. The engine never booked pelts or a wolf fight. The woods expedition T28-40 rests on that invented history (only stale wolf sign is ever found)."
+  },
+  {
+   "id": "S1-6",
+   "first_turn": 24,
+   "turns_affected": [
+    24,
+    26,
+    27
+   ],
+   "category": "PLANNER_MISREAD",
+   "mechanism": "P turned the player's acknowledgement of the (phantom) pelt payment, '\"Sixteen coppers it is.\" I pocket the coin, then ask if she has any hunting knives', into sell obj.loot.serpent.fang.f qty 1 min_cp 16. The engine booked the sale (offer.t48.5, coin 49->65, fang moved to npc.hide_trader). The duplicate X object.move and coin.gift deltas were rejected (pc_inventory/engine_booked), and their correction text then told the T26 narrator that nothing had changed hands. The T27 narrator gave a wrong purse.",
+   "component": "P+ENGINE:engine_booked/pc_inventory correction text+N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T24 cmd.interpreted sell obj.loot.serpent.fang.f; coin.changed value 65 'sold F-Rank Serpent Fang'; T26 narrator block CORRECTIONS: 'nothing of his changed hands in the last reply' / 'Alaric's purse did not change: the 16 cp ... were not booked', while the same block says 'he has 65 cp'; T27 N: 'You've fifty-five on the belt'; player note T24: 'so the earlier pelt sale seems to have been honoured too'."
+  },
+  {
+   "id": "S1-7",
+   "first_turn": 25,
+   "turns_affected": [
+    25,
+    26
+   ],
+   "category": "LOOP",
+   "mechanism": "offer.t48.6 stored the narrated 'Fine hunting knife' and 'Fine skinner, sheathed' both as what:'fine F-Rank knife' at 140 cp. The player's 'the fine hunting knife for 140 coppers' therefore matched neither line uniquely, and the engine replied with a CLARIFY. At T26 he had to say 'the first of the two 140-copper ones' (then NOT BOUGHT for lack of coin).",
+   "component": "ENGINE:offer line naming/CLARIFY",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 1,
+   "evidence": "T25 [SYSTEM // CLARIFY] 'fine F-Rank knife for 140 cp ...; fine F-Rank knife for 140 cp ...; his words choose none of them'; offer.t48.6 l2/l3 appearance 'Fine hunting knife ...' / 'Fine skinner, sheathed ...'."
+  },
+  {
+   "id": "S1-8",
+   "first_turn": 37,
+   "turns_affected": [
+    37,
+    38
+   ],
+   "category": "ARRIVAL_LOST",
+   "mechanism": "P mapped 'down through the rock saddle to the far side of the ridge' to the existing near-side id loc.woods_by_the_old_wolf_trail.low_oak_ridge_on_the_old_wolf_trail (go to: existing id). N carried him down the far slope to an unseen meadow ringed by timber. X reported an arrival at the P target (narrated:false), so the engine booked him back at the near-side ridge (parent of the deadfall and high ground) and never booked the meadow.",
+   "component": "P+X",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T37 prose 'he was on ground no part of him had seen today ... a long meadow of it, waist high and rippling, ringed on every side by timber'; scene.moved at low_oak_ridge_on_the_old_wolf_trail; next WHERE 'low oak ridge on the old wolf trail'; T38 narrator continues 'He waded the meadow' and the T38 booking of loc.woods_by_the_old_wolf_trail.stream_below_the_low_breast_of_ground (child of the woods) restores a consistent position."
+  },
+  {
+   "id": "S1-9",
+   "first_turn": 40,
+   "turns_affected": [
+    40,
+    41
+   ],
+   "category": "PLANNER_MISREAD",
+   "mechanism": "P turned 'I keep following the bank around the shoulder where the timber thickens' into go {to:null, relation:continue, mark:thread.t35.1}. The engine refused it ('no established journey' -> 'NOTHING TO DEPART ON'), but N walked him around the shoulder to a long slow reach anyway. X's correct arrive {new:'long slow reach below the timber'} was rejected (no_go), the facts and threads from there were dropped (scene_context), and a correction kept him at the stream.",
+   "component": "P (+N narrated a not-done move, ENGINE:no_go)",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "T40 cmd.resolved go status refused reason 'no established journey'; delta.rejected arrive rule no_go; end missed [{name:'long slow reach below the timber', cls:'not_chosen', told:true}]; correction 'He is still at stream below the low breast of ground; he has not reached long slow reach below the timber'; player note 'The last engine refusal was contradicted by narration ... HUD still shows the earlier spot at 15:57'. T41: the player re-declares ('I follow the slow reach downstream past the deadfall ...') and the engine books loc.woods_by_the_old_wolf_trail.downstream_past_the_deadfall and .the_timber_on_the_far_bank."
+  }
+ ],
+ "movement_attempts": [
+  {
+   "turn": 3,
+   "player_intent": "head to Alderwatch's main gate, look for Guild hall/notice board",
+   "planner": "go {new:'Alderwatch's main gate'}; search NOT DONE until arrival",
+   "narrated": "passes under the gate arch onto a cobbled market street inside the city",
+   "x_report": "arrive new 'Alderwatch main gate' (narrated:false) + arrive new 'Market street by Alderwatch's gate' (narrated:true); extraction repaired",
+   "booked": "created+moved loc.alderwatch.alderwatch_main_gate -> loc.alderwatch.market_street_by_alderwatchs_gate; end market street",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T4 continues on the market street to the sign post. The spurious correction 'An arrival was reported without its arrive event' (rejected expected:arrival_evidence) reached the T4 narrator with no visible effect.",
+   "evidence": "'Alaric passed under. The gate let out onto a cobbled market street'; places 23->25"
+  },
+  {
+   "turn": 4,
+   "player_intent": "walk to the branching and read the sign",
+   "planner": "go {scene:'the branching with the sign'} -> LOCAL APPROACH",
+   "narrated": "stands at the stone sign post, reads the three arms",
+   "x_report": "standpoint 'The branching opened where two cobbled streets met at a squat stone post'",
+   "booked": "stays loc.alderwatch.market_street_by_alderwatchs_gate, focus set",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T5 departs from the branching down Wagon Makers' Row.",
+   "evidence": "Turn end focus 'The branching opened where two cobbled streets met...'"
+  },
+  {
+   "turn": 5,
+   "player_intent": "follow Wagon Makers' Row to the Guild hall and go inside",
+   "planner": "go {new:'Wagon Makers' Row'} + go loc.alderwatch.guild_hall",
+   "narrated": "walks the Row, enters the hall, clerk at desk",
+   "x_report": "arrive new 'Wagon Makers' Row' (district, parent loc.alderwatch) + arrive loc.alderwatch.guild_hall + person.new npc.guild_clerk_alderwatch",
+   "booked": "moved wagon_makers_row -> guild_hall; clerk entered ENGAGED",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T6-T8 registration and contract with the clerk present (HERE NOW Clerk ENGAGED).",
+   "evidence": "'Inside, the hall was cooler and smelled of lamp oil'; content id loc.alderwatch.guild_hall reused"
+  },
+  {
+   "turn": 9,
+   "player_intent": "go out through the main gate to the roadside verge, look for a serpent",
+   "planner": "go loc.alderwatch.verge; search NOT DONE",
+   "narrated": "through the gate, a quarter hour along the wall to the verge; shed skin and a shape on the stone pile",
+   "x_report": "arrive loc.alderwatch.verge (narrated:true)",
+   "booked": "moved loc.alderwatch.verge (start place, same id)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T10 approaches the stone pile on the verge.",
+   "evidence": "'He walked maybe a quarter hour along the outside of the wall'"
+  },
+  {
+   "turn": 10,
+   "player_intent": "creep closer to the stone pile downwind",
+   "planner": "go {scene:'the stone pile'} approach, stealth -> LOCAL APPROACH",
+   "narrated": "five paces from the coiled serpent, which wakes",
+   "x_report": "standpoint (rejected expected:standpoint_evidence) + creature.new serpent.verge.1 SHORT",
+   "booked": "stays at verge; mon.serpentverge1 entered SHORT; focus null",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T11-T13 fight at the verge, consistent place. Separately N invented a shortbow in this reply (see S1-2 / other_errors).",
+   "evidence": "HERE NOW 'Serpent A [mon.serpentverge1] SHORT, suspicious'"
+  },
+  {
+   "turn": 14,
+   "player_intent": "return to the Alderwatch Guild hall and turn in the slip",
+   "planner": "go loc.alderwatch.guild_hall + quest.turn_in conditional on arrival",
+   "narrated": "limps back through the gate to the hall; clerk stamps the slip and pays 3 silver",
+   "x_report": "arrive loc.alderwatch.guild_hall with:[npc.guild_clerk_alderwatch] (rejected world_rule)",
+   "booked": "scene.moved guild_hall (reset_present); turn-in paid 30 cp, level 2; present []",
+   "outcome_class": 1,
+   "error_classes": [
+    5,
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T15 #assign (present []); T16 he leaves for the apothecary, so the absent clerk has no further effect.",
+   "evidence": "delta.rejected 'arrive.with: npc.guild_clerk_alderwatch was not with Alaric'; prose 'The clerk was at the desk'"
+  },
+  {
+   "turn": 16,
+   "player_intent": "go to the apothecary on Cooper's Row for the leg wound",
+   "planner": "go loc.alderwatch.apothecary_on_coopers_row (reported by clerk T14); buy NOT DONE",
+   "narrated": "walks over, enters the shop, young apothecary at the mortar",
+   "x_report": "arrive apothecary_on_coopers_row + person.new npc.apothecary",
+   "booked": "moved to the reported id (same id); npc.apothecary entered SHORT",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T17-T20 purchases at the shop; when Alaric leaves at T21 the apothecary is set at his shop (entity.updated at loc.alderwatch.apothecary_on_coopers_row).",
+   "evidence": "place created T14 from the clerk's report, visited T16 under the same id"
+  },
+  {
+   "turn": 21,
+   "player_intent": "go to the hunter's exchange to sell pelts",
+   "planner": "go loc.alderwatch.hunters_exchange (reported T14)",
+   "narrated": "asks the way, finds the stag-head door, hide trader inside",
+   "x_report": "arrive hunters_exchange + person.new npc.hide_trader (object.new wolf pelt rejected pc_inventory)",
+   "booked": "moved to the reported id; npc.hide_trader entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T22-T27 trading at the same place, trader present throughout. The phantom-pelt invention (S1-5) is an item/history error, not a movement error.",
+   "evidence": "place reported T14, same id at T21"
+  },
+  {
+   "turn": 28,
+   "player_intent": "leave the exchange, out of Alderwatch along the road to 'the woods where I hunted the wolves before'",
+   "planner": "go {new:'outside Alderwatch, along the road'} + go {new:'the woods where I hunted the wolves before'}",
+   "narrated": "through the gate, along the verge, into an oak/beech wood 'the way they had before'",
+   "x_report": "arrive loc.alderwatch.verge (narrated) + arrive new 'Woods by the old wolf trail' (wilderness, parent realm.valedorn_crown); repaired",
+   "booked": "moved verge -> loc.woods_by_the_old_wolf_trail (created); places 31->32",
+   "outcome_class": 1,
+   "error_classes": [
+    "N"
+   ],
+   "primary": false,
+   "depends_on": 21,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T29 continues deeper on the same trail and books a child place. The move is consistent, but N invented a morning wolf hunt as the woods' history (part of S1-5).",
+   "evidence": "'The path ran in under the low boughs where he'd tracked the wolves that morning'; correction 'An arrival was reported without its arrive event' x2 (spurious, both arrivals booked)"
+  },
+  {
+   "turn": 29,
+   "player_intent": "follow the trail deeper, watching for wolf sign",
+   "planner": "go {new:'deeper into the woods along the old wolf trail'}; search NOT DONE",
+   "narrated": "through beech wood up onto a low oak ridge, a hollow ahead",
+   "x_report": "arrive new 'low oak ridge on the old wolf trail' (parent loc.woods_by_the_old_wolf_trail, narrated:false)",
+   "booked": "created+moved loc.woods_by_the_old_wolf_trail.low_oak_ridge_on_the_old_wolf_trail",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T30 approaches the hollow from the ridge.",
+   "evidence": "player note 'the trail move itself succeeded — I'm on a low oak ridge'"
+  },
+  {
+   "turn": 30,
+   "player_intent": "head down into the fern-choked hollow quietly",
+   "planner": "go {scene:'the fern-choked hollow...'} stealth -> LOCAL APPROACH",
+   "narrated": "descends partway, along the deer trail to where the hollow floors into a runnel",
+   "x_report": "standpoint 'below him the hollow floored out into a runnel...'",
+   "booked": "stays at low oak ridge, focus set",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T31 goes along the runnel to the deadfall, booked as a child of the ridge. The hollow is treated as part of the ridge site, which is consistent with the engine's local model.",
+   "evidence": "Turn end focus 'below him the hollow floored out into a runnel'"
+  },
+  {
+   "turn": 31,
+   "player_intent": "move quietly along the runnel to the deadfall where the crow calls",
+   "planner": "go {scene:'the deadfall and bramble...'} relation reach",
+   "narrated": "comes up to the edge of the deadfall in the open; crow flees; green glimmer",
+   "x_report": "arrive new 'deadfall and bramble stretch' (site, parent low oak ridge, narrated:true)",
+   "booked": "created+moved ...low_oak_ridge_on_the_old_wolf_trail.deadfall_and_bramble_stretch; ARRIVAL STEALTH SUCCESS",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T32-T33 stay at the deadfall site, T34 leaves to the ridge.",
+   "evidence": "'He came up to the edge of it where the bank shallowed and stood in the open'"
+  },
+  {
+   "turn": 32,
+   "player_intent": "edge closer and peer under the trunk",
+   "planner": "go {scene:'the deadfall, to peer...'} -> LOCAL APPROACH",
+   "narrated": "shoulder to the trunk, sees the dead doe with the glowing thing inside",
+   "x_report": "standpoint 'he put his shoulder to the edge of it and looked in'",
+   "booked": "stays at deadfall_and_bramble_stretch, focus set",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T33 backs off within the same site.",
+   "evidence": "Turn end focus 'he put his shoulder to the edge of it and looked in'"
+  },
+  {
+   "turn": 33,
+   "player_intent": "back away a few paces and watch",
+   "planner": "move dir:away (combat-style) -> NOTHING TO BOOK",
+   "narrated": "four paces back to the fern at the bank top, watches the pulse",
+   "x_report": "no move",
+   "booked": "stays at deadfall_and_bramble_stretch; standpoint stays 'he put his shoulder to the edge of it and looked in' (stale)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Harmless: the T34 narrator starts from the fern ('A last look back from the fern') and he leaves the site at T34.",
+   "evidence": "Engine line 'NOTHING TO BOOK'; next block 'Standpoint at this site: he put his shoulder to the edge of it and looked in'"
+  },
+  {
+   "turn": 34,
+   "player_intent": "leave the doe, go back to the old wolf trail",
+   "planner": "go exit to loc...low_oak_ridge_on_the_old_wolf_trail; search NOT DONE",
+   "narrated": "climbs out of the hollow onto the ridge spine",
+   "x_report": "arrive low_oak_ridge_on_the_old_wolf_trail (narrated:true)",
+   "booked": "moved back to the same ridge id (revisit)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T35 continues up the spine.",
+   "evidence": "'He came out onto the low ridge proper where the oaks stood older'"
+  },
+  {
+   "turn": 35,
+   "player_intent": "follow the wolf trail up the ridge spine to the high ground",
+   "planner": "go {new:'the high ground along the ridge spine'}",
+   "narrated": "climbs to the crest, wide view, saddle ahead",
+   "x_report": "arrive new 'high ground of the low oak ridge' (parent low oak ridge)",
+   "booked": "created+moved ...low_oak_ridge_on_the_old_wolf_trail.high_ground_of_the_low_oak_ridge",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T36 search from the crest (failure, said plainly).",
+   "evidence": "'He came up the last pull to the high ground'"
+  },
+  {
+   "turn": 37,
+   "player_intent": "follow the trail down through the rock saddle to the far side of the ridge",
+   "planner": "go loc.woods_by_the_old_wolf_trail.low_oak_ridge_on_the_old_wolf_trail (existing near-side id)",
+   "narrated": "over the saddle, down the unseen far slope through beech to a hay-height meadow ringed by timber",
+   "x_report": "arrive low_oak_ridge_on_the_old_wolf_trail (narrated:false), no new place",
+   "booked": "scene.moved to the near-side ridge id (parent of deadfall and high ground); next WHERE 'low oak ridge'",
+   "outcome_class": 4,
+   "error_classes": [
+    "P",
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "T38: the narrator ignores the WHERE and continues in the meadow ('He waded the meadow'). T38 books the stream as a child of the woods, which heals the position; the meadow is never booked.",
+   "evidence": "'he was on ground no part of him had seen today'; 'a long meadow of it ... ringed on every side by timber'"
+  },
+  {
+   "turn": 38,
+   "player_intent": "cross the meadow on the deer trail to the stream",
+   "planner": "go {new:'the stream over the low breast of ground'}; search NOT DONE",
+   "narrated": "wades the meadow, tops the rise, stream with alders below",
+   "x_report": "arrive new 'stream below the low breast of ground' (wilderness, parent loc.woods_by_the_old_wolf_trail)",
+   "booked": "created+moved loc.woods_by_the_old_wolf_trail.stream_below_the_low_breast_of_ground",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T39 follows the bank within this site.",
+   "evidence": "'He topped the low breast of ground and the stream was there below him'"
+  },
+  {
+   "turn": 39,
+   "player_intent": "follow the near bank downstream along the alders",
+   "planner": "go {scene:'downstream along the alders'} relation reach (local)",
+   "narrated": "walks the gravel margin to where the stream bends around a shoulder",
+   "x_report": "no arrive (expected arrived:true), standpoint recorded",
+   "booked": "stays at stream site, focus 'downstream along the alders'",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "T40 tries to continue around the shoulder.",
+   "evidence": "Turn end focus 'downstream along the alders'"
+  },
+  {
+   "turn": 40,
+   "player_intent": "keep following the bank around the shoulder where the timber thickens",
+   "planner": "go {to:null, relation:continue, mark:thread.t35.1} -> refused 'no established journey' -> 'NOTHING TO DEPART ON'",
+   "narrated": "walks around the shoulder to a long slow reach, sees a deadfall and folded grass on the far bank",
+   "x_report": "arrive new 'long slow reach below the timber' (narrated:true) -> rejected no_go; fact/thread dropped (scene_context)",
+   "booked": "stays at stream_below_the_low_breast_of_ground (focus 'downstream along the alders'); missed told:true; correction",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    "N",
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "The player sees the contradiction ('it said not arrived, then narrated him well along the reach anyway'). At T41 he re-declares, and the engine books downstream_past_the_deadfall and the_timber_on_the_far_bank. The T41 narrator bridges with 'The reach gave itself to him in the walking'. Consistent again from T41. N and 6 depend on the same-turn P misread.",
+   "evidence": "cmd.resolved go refused 'no established journey'; delta.rejected arrive no_go; correction 'He is still at stream below the low breast of ground; he has not reached long slow reach below the timber'"
+  }
+ ],
+ "unrequested_moves": [],
+ "other_errors": [
+  {
+   "turn": 6,
+   "player_intent": "read the Novice board",
+   "planner": "board.read",
+   "narrated": "five contracts incl. 'Boars Wrecking the Wagon Yards' behind Wagon Makers' Row",
+   "x_report": "-",
+   "booked": "board created realm.valedorn_crown.overgrown_yards_behind_wagon_makers_row (parent realm, not Alderwatch)",
+   "outcome_class": null,
+   "error_classes": [
+    7
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "Latent wrong parent (S1-1); the place is not visited in T1-40.",
+   "evidence": "place.created parent realm.valedorn_crown; loc.alderwatch.wagon_makers_row exists since T5"
+  },
+  {
+   "turn": 10,
+   "player_intent": "ready 'my shortbow' / shoot the serpent (T10-T12)",
+   "planner": "use_skill (skill null) at SHORT; T12 move away + use_skill",
+   "narrated": "bow 'came off his shoulder'; T11/T12 the bow 'could not be loosed from here', 'The step never came'",
+   "x_report": "-",
+   "booked": "combat illegal, not_started at T11 and T12 (Basic Attack reaches ENGAGED at most)",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 2,
+   "affects_turns": 2,
+   "follow_up": "T13 he closes to ENGAGED with the dagger; the fight is booked consistently (Bite 80->75 HP, serpent dead, loot skin+fang, slip READY) (S1-2).",
+   "evidence": "engine block 'Equipped: ... Starter Dagger'; 'Alaric's declared attack is NOT possible: Serpent A is at SHORT; Basic Attack reaches ENGAGED at most'"
+  },
+  {
+   "turn": 18,
+   "player_intent": "buy cleaning+binding (1 cp) and salve (10 cp), 11 cp total",
+   "planner": "offer.accept offer.t32.3 l1+l2 agreed 11 -> engine accepted l1 only",
+   "narrated": "'a silver and a copper from the purse'; the salve applied",
+   "x_report": "-",
+   "booked": "coin 60->59 (cleaning only)",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "T19 NOT AGREED for the salve; T20 the jar is bought for 10 cp. The story counts 21 cp spent at the shop, the engine 11 cp (part of S1-4).",
+   "evidence": "engine line '1. ACCEPTS the offer — wound cleaning and binding for 1 cp'"
+  },
+  {
+   "turn": 21,
+   "player_intent": "sell 'my two wolf pelts' (T21-T23)",
+   "planner": "T21 go only; T22 planner failed; T23 sell dropped not_held -> NOTHING TO BOOK",
+   "narrated": "pelts laid on the table (T21), sold for 16 cp (T23); later a morning wolf hunt (T28/T29)",
+   "x_report": "object.new wolf pelt x2 (rejected pc_inventory); bid (rejected offer); coin.gift 16 (rejected engine_booked)",
+   "booked": "nothing booked; corrections at T23",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 2,
+   "affects_turns": 8,
+   "follow_up": "The engine protections held, but the invented pelts and wolf hunt stay in the story: T27 'You'd just sold me the two pelts you had', T28 'where he'd tracked the wolves that morning', T29 'Where the wolves had run that morning' (S1-5).",
+   "evidence": "'He laid the two wolf pelts on the table — winter coats in good shape, taken off the pack outside town'"
+  },
+  {
+   "turn": 24,
+   "player_intent": "'Sixteen coppers it is.' pocket the coin, ask about knives",
+   "planner": "sell obj.loot.serpent.fang.f qty 1 min_cp 16",
+   "narrated": "merchant buys 'this one alone, as it sits — sixteen coppers', shows three knives",
+   "x_report": "object.move fang (rejected pc_inventory), coin.gift 16 (rejected engine_booked)",
+   "booked": "sale booked: coin 49->65, fang to npc.hide_trader",
+   "outcome_class": null,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "The correction text sent to the T26 narrator ('nothing of his changed hands', 'purse did not change') contradicts the booked sale. T27 N: 'You've fifty-five on the belt' (engine 65 cp) (S1-6).",
+   "evidence": "coin.changed value 65 'sold F-Rank Serpent Fang'; player note 'so the earlier pelt sale seems to have been honoured too'"
+  },
+  {
+   "turn": 27,
+   "player_intent": "buy the common knife at 80 cp",
+   "planner": "offer.accept l1 80 -> NOT BOUGHT (65 cp, 15 short)",
+   "narrated": "merchant: 'You've fifty-five on the belt ... you put twenty of those into the fang'",
+   "x_report": "-",
+   "booked": "nothing bought",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": false,
+   "depends_on": 24,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "No further effect: the HUD and engine lines keep 65 cp.",
+   "evidence": "engine line 'he has 65 cp (6 Silver 5 Copper), 15 cp (1 Silver 5 Copper) short'"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 9,
+    "place": "loc.alderwatch.verge",
+    "same_id": true,
+    "note": "start place, returned for the serpent contract"
+   },
+   {
+    "turn": 14,
+    "place": "loc.alderwatch.guild_hall",
+    "same_id": true,
+    "note": "return for turn-in; place correct, clerk presence lost (S1-3)"
+   },
+   {
+    "turn": 16,
+    "place": "loc.alderwatch.apothecary_on_coopers_row",
+    "same_id": true,
+    "note": "created at T14 from the clerk's report (known: reported), visited under the same id"
+   },
+   {
+    "turn": 21,
+    "place": "loc.alderwatch.hunters_exchange",
+    "same_id": true,
+    "note": "created at T14 from the clerk's report, visited under the same id"
+   },
+   {
+    "turn": 28,
+    "place": "loc.alderwatch.verge",
+    "same_id": true,
+    "note": "passed through on the way to the woods"
+   },
+   {
+    "turn": 34,
+    "place": "loc.woods_by_the_old_wolf_trail.low_oak_ridge_on_the_old_wolf_trail",
+    "same_id": true,
+    "note": "back from the deadfall to the ridge"
+   },
+   {
+    "turn": 37,
+    "place": "loc.woods_by_the_old_wolf_trail.low_oak_ridge_on_the_old_wolf_trail",
+    "same_id": true,
+    "note": "id reused for the unseen far side; the narrated meadow below the far slope was never booked (S1-8)"
+   }
+  ],
+  "duplicates": [],
+  "wrong_parent": [
+   {
+    "turn": 6,
+    "place": "realm.valedorn_crown.overgrown_yards_behind_wagon_makers_row",
+    "parent": "realm.valedorn_crown",
+    "note": "board place 'behind Wagon Makers' Row' filed under the realm instead of Alderwatch / loc.alderwatch.wagon_makers_row; latent, not visited in T1-40 (S1-1)"
+   }
+  ],
+  "merges": []
+ },
+ "people": [
+  {
+   "turn": 14,
+   "person": "npc.guild_clerk_alderwatch (Guild clerk)",
+   "issue": "The story shows her at the desk stamping the slip and paying 3 silver, but she is not present in the engine after the arrival: X's arrive.with:[clerk] was rejected (world_rule) and scene.moved reset_present left her out (present [] at T14/T15, no HERE NOW in the T16 block).",
+   "primary": true,
+   "severity": "minor"
+  }
+ ],
+ "loops": {
+  "turns": [
+   17,
+   18,
+   19,
+   22,
+   23,
+   25
+  ],
+  "kinds": {
+   "clarify": 2,
+   "payment": 2,
+   "trade": 2,
+   "other": 0
+  },
+  "note": "T17 CLARIFY (two-line accept of a conditional price); T18 only the cleaning booked; T19 salve NOT AGREED (conditional price); T20 bought. T22 'NOT EXECUTED — planner failed' and T23 NOTHING TO BOOK while trying to sell nonexistent wolf pelts. T25 CLARIFY because two 140-cp knives were stored with the same name. T26/T27 NOT BOUGHT (not enough coin) are correct refusals with story progress and are not counted. T15 (#assign) is a normal system command."
+ },
+ "summary": {
+  "movement_attempts": 20,
+  "unrequested_moves": 0,
+  "outcome_classes": {
+   "1": 18,
+   "2": 0,
+   "3": 1,
+   "4": 1
+  },
+  "primary_error_classes": {
+   "movement": {
+    "5": 1,
+    "P": 2
+   },
+   "all_records": {
+    "5": 1,
+    "7": 1,
+    "P": 3,
+    "N": 3
+   },
+   "dependent": {
+    "8": 1,
+    "5": 1,
+    "6": 1,
+    "N": 3
+   }
+  },
+  "issues_by_category": {
+   "PLACE_GEOGRAPHY": 1,
+   "NARRATOR_INVENTION": 2,
+   "PERSON_ABSENT": 1,
+   "LOOP": 2,
+   "PLANNER_MISREAD": 2,
+   "ARRIVAL_LOST": 1
+  },
+  "severity": {
+   "severe": 0,
+   "medium": 3,
+   "minor": 6
+  },
+  "extra_turns": 8,
+  "verdict": "Movement continuity in turns 1-40 is good. 18 of 20 movement attempts are consistent bookings, every return (verge, Guild hall, and the apothecary and hunter's exchange the clerk reported) reuses its id, and the place book grows 23->36 with no duplicate. The two movement faults come from the planner and were short-lived: at T37 'the far side of the ridge' was booked as the existing near-side ridge id while the story reached an unseen meadow (silent, healed by the T38 stream booking), and at T40 a continue command without a target was refused while the narrator walked him on anyway (correction, player-visible contradiction, re-declared and booked at T41). The larger continuity damage is in items and history: the narrator gave substance to a player-hallucinated shortbow (T10-12, two lost turns) and to two wolf pelts and a morning wolf hunt (T21-29). The engine's inventory and trade protections refused these correctly, but they stay in the prose and drive the whole woods expedition. A planner misread sold the serpent fang (T24), after which correction text told the narrator nothing had changed hands, and the Guild clerk dropped out of engine presence on the T14 return. At the end of T40 Alaric is booked at 'stream below the low breast of ground' while the prose ran ahead to the reach; the correction explains it and T41 resolves it, so the game is sensibly continuable.",
+  "most_instructive": [
+   {
+    "turn": 40,
+    "reason": "Shows a whole chain with one root: the planner turned 'keep following the bank' into a target-less continue (thread mark), the engine had nothing to depart on, the narrator ignored the not-done line and moved him, X reported the arrival correctly, and the engine refused it (no_go). The result was a correction and a contradiction the player saw, even though every later component did its own job."
+   },
+   {
+    "turn": 21,
+    "reason": "Shows the limits of engine protections against narrator invention. Pelts that do not exist were refused by every engine gate (pc_inventory, offer, planner not_held), yet the narrator narrated them, sold them for 16 cp and later built a fictitious wolf hunt into the woods (T28/29). At T24 the planner then sold a real item to pay the invented price, and the correction text contradicted the booked sale."
+   }
+  ]
+ }
+}

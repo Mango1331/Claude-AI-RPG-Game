@@ -1,0 +1,21 @@
+T65 new "small rented room upstairs at the oak-sucker inn"
+T83 new "Boar's larder under the alder by the headland fence"
+T89 new "runnel crossing below the headland"
+T116 known loc.the_hollow_wood | in X catalog with B1: true, without: true
+T117 known loc.alderwatch | in X catalog with B1: true, without: true
+T128 new "low room over the kitchen"
+T158 new "the bend at the sow's wallow"
+T160 known loc.ditch_end_where_the_dog_sits | in X catalog with B1: true, without: true
+T16 new "Harl Dunn's barge at the fish-market quay"
+T34 new "Tammas' byre"
+T45 new "the bottom gate"
+T55 new "the first break in the fence line"
+T90 known loc.the_slip_bridge | in X catalog with B1: true, without: true
+T90 known loc.the_slip_bridge.the_drowned_eel_stows | in X catalog with B1: true, without: true
+T91 known loc.the_slip_bridge.the_drowned_eel_stows | in X catalog with B1: true, without: true
+T104 new "the fire end of the net racks"
+T108 known loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut | in X catalog with B1: true, without: true
+T110 new "inside the old eel-man's watch-hut"
+T113 known loc.the_net_racks | in X catalog with B1: true, without: false
+T140 new "old eel-man's hut room"
+T140 known loc.the_slip_bridge.the_drowned_eel_stows | in X catalog with B1: true, without: false

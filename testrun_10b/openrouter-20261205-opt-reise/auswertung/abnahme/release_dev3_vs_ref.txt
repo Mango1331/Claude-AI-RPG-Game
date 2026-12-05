@@ -1,0 +1,58 @@
+failing: ref 49 cand 50
+ONLY IN CANDIDATE:
+   0|reference: the four quick runs replay exactly as the reference, from whole and valid states, apart from the accepted records
+ONLY IN REFERENCE:
+
+== release_ref.log 
+# Subtest: A17 thread updates and resolutions are accepted booking signals
+ok 3568 - A17 thread updates and resolutions are accepted booking signals
+# Subtest: F4a Stufe 1: the replay corpus, the modern corpus and User22 pass the linear Prüfer at every player boundary
+ok 3791 - F4a Stufe 1: the replay corpus, the modern corpus and User22 pass the linear Prüfer at every player boundary
+# Subtest: journey: an accepted escort or delivery is no journey until he sets off on it; alone in another town, "we go on" continues nothing
+ok 4023 - journey: an accepted escort or delivery is no journey until he sets off on it; alone in another town, "we go on" continues nothing
+# Subtest: User10 publishes the first four immediately; the next day rotates unaccepted contracts
+ok 4129 - User10 publishes the first four immediately; the next day rotates unaccepted contracts
+# tests 4164
+# pass 4115
+# fail 49
+# cancelled 0
+# skipped 0
+b16-rogue-sale: player 41 (board 1, forge 0, control 5, planner failed 0) · reply 35 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 498 events, 0 fold errors, 0 validation problems · vs original build 31 same / 45 different
+b17-mage: player 106 (board 3, forge 0, control 14, planner failed 0) · reply 90 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 1436 events, 0 fold errors, 0 validation problems · vs original build 57 same / 139 different
+b17-rogue: player 140 (board 3, forge 0, control 13, planner failed 0) · reply 122 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 1914 events, 0 fold errors, 0 validation problems · vs original build 88 same / 174 different
+b17-warrior: player 168 (board 7, forge 1, control 14, planner failed 3) · reply 141 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 2206 events, 0 fold errors, 0 validation problems · vs original build 95 same / 214 different
+b18-mage: player 22 (board 1, forge 0, control 4, planner failed 0) · reply 17 (extraction failed 1, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 283 events, 0 fold errors, 0 validation problems · vs original build 11 same / 28 different
+b18-rogue: player 200 (board 1, forge 0, control 10, planner failed 4) · reply 181 (extraction failed 1, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 2278 events, 0 fold errors, 0 validation problems · vs original build 122 same / 259 different
+b18-warrior: player 200 (board 3, forge 1, control 16, planner failed 0) · reply 173 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 2229 events, 0 fold errors, 0 validation problems · vs original build 161 same / 212 different
+b19-mage: player 94 (board 2, forge 0, control 8, planner failed 0) · reply 74 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 1115 events, 0 fold errors, 0 validation problems · vs original build 48 same / 120 different
+b19-rogue: player 32 (board 1, forge 0, control 3, planner failed 0) · reply 29 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 456 events, 0 fold errors, 0 validation problems · vs original build 16 same / 45 different
+b19-warrior: player 200 (board 3, forge 1, control 13, planner failed 0) · reply 170 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 2352 events, 0 fold errors, 0 validation problems · vs original build 130 same / 240 different
+baseline 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 2235 cases compared, 75 differing, 50 of them accepted with their exact output, 25 by a protocol rule, 0 not accepted {}, 0 accepted but equal
+reference 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 298 cases, 141 open {"output+world":33,"prompts only":105,"output":3}, 115 accepted by a prompt rule, 0 accepted with their exact entry, 0 accepted but equal, known-error cases changed ["vale-242#24","vale-242#34"]
+
+== release_dev3.log 
+ok 3577 - A17 thread updates and resolutions are accepted booking signals
+# Subtest: F4a Stufe 1: the replay corpus, the modern corpus and User22 pass the linear Prüfer at every player boundary
+ok 3800 - F4a Stufe 1: the replay corpus, the modern corpus and User22 pass the linear Prüfer at every player boundary
+# Subtest: journey: an accepted escort or delivery is no journey until he sets off on it; alone in another town, "we go on" continues nothing
+ok 4032 - journey: an accepted escort or delivery is no journey until he sets off on it; alone in another town, "we go on" continues nothing
+# Subtest: User10 publishes the first four immediately; the next day rotates unaccepted contracts
+ok 4138 - User10 publishes the first four immediately; the next day rotates unaccepted contracts
+# tests 4173
+# pass 4123
+# fail 50
+# cancelled 0
+# skipped 0
+b16-rogue-sale: player 41 (board 1, forge 0, control 5, planner failed 0) · reply 35 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 498 events, 0 fold errors, 0 validation problems · vs original build 31 same / 45 different
+b17-mage: player 106 (board 3, forge 0, control 14, planner failed 0) · reply 90 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 1436 events, 0 fold errors, 0 validation problems · vs original build 57 same / 139 different
+b17-rogue: player 140 (board 3, forge 0, control 13, planner failed 0) · reply 122 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 1914 events, 0 fold errors, 0 validation problems · vs original build 88 same / 174 different
+b17-warrior: player 168 (board 7, forge 1, control 14, planner failed 3) · reply 141 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 2206 events, 0 fold errors, 0 validation problems · vs original build 95 same / 214 different
+b18-mage: player 22 (board 1, forge 0, control 4, planner failed 0) · reply 17 (extraction failed 1, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 283 events, 0 fold errors, 0 validation problems · vs original build 11 same / 28 different
+b18-rogue: player 200 (board 1, forge 0, control 10, planner failed 4) · reply 181 (extraction failed 1, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 2278 events, 0 fold errors, 0 validation problems · vs original build 122 same / 259 different
+b18-warrior: player 200 (board 3, forge 1, control 16, planner failed 0) · reply 173 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 2229 events, 0 fold errors, 0 validation problems · vs original build 161 same / 212 different
+b19-mage: player 94 (board 2, forge 0, control 8, planner failed 0) · reply 74 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 1115 events, 0 fold errors, 0 validation problems · vs original build 48 same / 120 different
+b19-rogue: player 32 (board 1, forge 0, control 3, planner failed 0) · reply 29 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 456 events, 0 fold errors, 0 validation problems · vs original build 16 same / 45 different
+b19-warrior: player 200 (board 3, forge 1, control 13, planner failed 0) · reply 170 (extraction failed 0, empty 0) · skipped {"campaign start":1} · replay errors 0 · fold 2352 events, 0 fold errors, 0 validation problems · vs original build 130 same / 240 different
+baseline 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 2235 cases compared, 90 differing, 49 of them accepted with their exact output, 25 by a protocol rule, 16 not accepted {"diagnostic":9,"state:mechanical":6,"state:narrative":1}, 0 accepted but equal
+{"id":"b18-rogue#268","event":4,"baseline":"delta.rejected","now":"delta.rejected","accepted_record_changed":{"expected":"sha256:8a6d18e695b644538a820eaad4e790d3aeef4ac5d44e30730e793f0b289bef33","now":"sha256:13d497bf273cf3681a3318c16540050d1e463684a1baae1e3f539cc5ae6ed6e4"},"class":"diagnostic","paths":["last.rejected"]}
+reference 920d1d7b8e4e5bcf0927bbdf91431c52473b4310 (4.3.0-c.6.6.282): 298 cases, 141 open {"output+world":33,"prompts only":105,"output":3}, 115 accepted by a prompt rule, 0 accepted with their exact entry, 0 accepted but equal, known-error cases changed ["vale-242#24","vale-242#34"]

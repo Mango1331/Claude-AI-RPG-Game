@@ -1,0 +1,958 @@
+{
+  "run": "F1",
+  "segment": "41-80",
+  "turns_in_segment": 40,
+  "issues": [
+    {
+      "id": "S41-1",
+      "first_turn": 41,
+      "turns_affected": [
+        41,
+        42
+      ],
+      "category": "PLANNER_MISREAD",
+      "mechanism": "P turned 'We run now, down to Wickhorn' into a clarify that claims he is already in Wickhorn (the quarry yard) and offers only the known Wickhorn-named places (walled orchard / 'somewhere else in Wickhorn'); the village Wickhorn had no id, so the player was steered to the orchard.",
+      "component": "P",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 1,
+      "evidence": "t41 CLARIFY: 'You're already in the Wickhorn quarry yard — do you mean the walled orchard south of Alderwatch, or somewhere else?'; player note: 'my earlier run to Wickhorn phrasing was wrong'; t42 narration still has 'A dog barking somewhere far off in Wickhorn'."
+    },
+    {
+      "id": "S41-2",
+      "first_turn": 42,
+      "turns_affected": [
+        42,
+        43,
+        45
+      ],
+      "category": "QUEST_PLACE",
+      "mechanism": "The arrival at the quest place realm.valedorn_crown.wickhorn_walled_orchard_a_half_hours_walk_south_of_alderwatch was booked as a new realm-level sibling loc.wickhorn_orchard_wall_outside (partial), so at t43 the orchard boar with population = the orchard id was rejected (creature.new:population) and at t45 the boar was booked as mon.boarwickhorndoorway with population 'independent', outside the 'Boars in the Wickhorn Orchard' hunt population.",
+      "component": "X+ENGINE:population",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 0,
+      "evidence": "t43 rejected 'creature.new:population'; correction 'The young orchard boar of the last reply was not booked: the engine could not tell which population it belongs to'; t45 X creature.new population 'independent' → entered mon.boarwickhorndoorway; Guild notice 'Boars in the Wickhorn Orchard' hunt at the orchard id (count_rule killed). Contract not taken, boar not fought, so no visible play damage yet."
+    },
+    {
+      "id": "S41-3",
+      "first_turn": 47,
+      "turns_affected": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        66,
+        67,
+        68
+      ],
+      "category": "PLACE_GEOGRAPHY",
+      "mechanism": "X booked the village street the story calls Wickhorn as loc.well_yard_at_the_far_end_of_the_lower_street (parent realm.valedorn_crown) and the widow's house under it without any Wickhorn settlement; the WHERE line never named Wickhorn, the player later set out 'to Wickhorn' from inside it, and at t67 X created loc.wickhorn as a brand-new settlement that does not contain the lower-street places.",
+      "component": "X",
+      "severity": "medium",
+      "persistent": true,
+      "extra_turns": 0,
+      "evidence": "t46 narration 'Wickhorn announced itself... The village lay quiet below... one shutter stood open on a lower street'; t47 created 'loc.well_yard_at_the_far_end_of_the_lower_street (site, parent realm.valedorn_crown)'; next WHERE 'well yard at the far end of the lower street (Valedorn Crown)'; t53 Ottel 'I hold the incline watch at Wickhorn'; t57 player 'I'll carry it to Wickhorn myself'; t67 created 'loc.wickhorn (settlement, parent realm.valedorn_crown)'."
+    },
+    {
+      "id": "S41-4",
+      "first_turn": 49,
+      "turns_affected": [
+        49,
+        50
+      ],
+      "category": "OTHER",
+      "mechanism": "A person.new for the man inside the widow's house ('Tam', at loc.well_yard_at_the_far_end_of_the_lower_street.fenner_widows_house) was rejected for scene_context and the engine then told the narrator that part of the reply happened at a place he did not reach ('none of it happened'), although Alaric only spoke through the shutter from the booked well yard.",
+      "component": "ENGINE:scene_context",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 0,
+      "evidence": "t49 rejected 'person.new:scene_context'; correction 'Alaric remains at well yard... The other scene was not reached'; next WHERE 'Part of the last reply was told at a place he did not reach: none of it happened'; player note 'HUD confirmed my earlier shutter action didn't count from the well yard; now repeating it from my real position'. Narrator ignored it at t50 and continued the conversation; the man later appears as npc.villager (t52)."
+    },
+    {
+      "id": "S41-5",
+      "first_turn": 52,
+      "turns_affected": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "category": "PERSON_STRAY",
+      "mechanism": "On the move into the barred widow's house X's 'leave npc.torchbearer' was rejected (world_rule) and the engine carried npc.torchbearer into the house; at t54 X also entered npc.ottel (same man) from 'Ottel's knuckles found the door', so the man knocking outside and then walking off up the street was listed HERE NOW inside the house through t56 and stayed booked there when the party left, while the story has Ottel at the quarry gate (t57-58).",
+      "component": "X+ENGINE:world_rule",
+      "severity": "medium",
+      "persistent": true,
+      "extra_turns": 0,
+      "evidence": "t52 X move seq 9 'leave npc.torchbearer' → rejected 'leave:world_rule'; booked entered [..., 'npc.torchbearer']; present_after t52-56 includes 'quarry man [npc.torchbearer]' and from t54 'Ottel [npc.ottel]'; t53 next block 'Quarry Man [npc.torchbearer] ... SHORT'; t55 narration 'Then the light moved off... the next knock came faint and far'; t58 'Ottel, singing to himself at the gate'. No later event moves either id."
+    },
+    {
+      "id": "S41-6",
+      "first_turn": 53,
+      "turns_affected": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "category": "PERSON_DUPLICATE",
+      "mechanism": "The torchbearer booked at t51 as npc.torchbearer introduces himself as Ottel at t53; X created a new person npc.ottel (distinct_from null) instead of naming npc.torchbearer, so one man has two ids, both present.",
+      "component": "X",
+      "severity": "medium",
+      "persistent": true,
+      "extra_turns": 0,
+      "evidence": "t51 person.new npc.torchbearer 'torchbearer turned square to the street'; t53 narration 'the torchlight came through the horn pane... Name's Ottel. I hold the incline watch at Wickhorn'; t53 X person.new 'npc.ottel' (distinct_from null); t54 entered 'npc.ottel'; present t54-56 lists both 'quarry man [npc.torchbearer]' and 'Ottel [npc.ottel]'."
+    },
+    {
+      "id": "S41-7",
+      "first_turn": 57,
+      "turns_affected": [
+        57
+      ],
+      "category": "PLANNER_MISREAD",
+      "mechanism": "P read 'I'll carry it to Wickhorn myself — ... tell me the worst of that road first, Sarel' as journey.continue (roam) toward the stale goal realm.valedorn_crown.wickhorn_walled_orchard..., so the narrator moved the party out of the village to the orchard wall in the same reply; target (Wickhorn vs orchard) and timing ('first') were both misread.",
+      "component": "P",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 0,
+      "evidence": "t57 plan 'journey.continue'; engine line 'CONTINUES — toward Wickhorn walled orchard... his own goal'; narration ends 'the orchard wall was there in the dark'; player accepted at t58 ('push the barrow on past Ottel's gate lantern')."
+    },
+    {
+      "id": "S41-8",
+      "first_turn": 57,
+      "turns_affected": [
+        57,
+        58
+      ],
+      "category": "PERSON_STRAY",
+      "mechanism": "X's arrive at loc.wickhorn_orchard_wall_outside carried npc.sarel along ('with': sarel, ansel) although the story only shows him fetching the barrow; at t58 the arrive at the side gap names only Ansel, so Sarel stays booked at the orchard wall and is never seen again; obj.t114.garden_barrow is held by npc.sarel while Alaric pushes it.",
+      "component": "X",
+      "severity": "minor",
+      "persistent": true,
+      "extra_turns": 0,
+      "evidence": "t57 X arrive with ['npc.sarel','npc.ansel_marsh']; player note 'HUD now shows Wickhorn orchard wall outside with Sarel and Ansel present'; t58 narration 'Neither of them said anything' (Alaric+Ansel), X with ['npc.ansel_marsh'], present_after only Ansel; object.created obj.t114.garden_barrow holder npc.sarel."
+    },
+    {
+      "id": "S41-9",
+      "first_turn": 59,
+      "turns_affected": [
+        59,
+        60,
+        61,
+        62,
+        64
+      ],
+      "category": "PLACE_DUPLICATE",
+      "mechanism": "After N placed the quarry yard's gate and Hobb's hut along/inside the orchard wall (t57-59), X created loc.quarry_workings (pit head, shed, fire ring past Hobb's hut) as a new site under the walled orchard instead of resolving it to loc.wickhorn_quarry_yard (+ loc.wickhorn_quarry_yard.quarry_hut); t60 booked the arrival there and marked the orchard 'visited'; at t64 the quarry yard's gate became a third, separate realm-level id loc.ottels_gate.",
+      "component": "N+X",
+      "severity": "medium",
+      "persistent": true,
+      "extra_turns": 0,
+      "evidence": "t57 narration 'the gate lantern of the quarry yard burned small and yellow a furlong on — Ottel's gate'; t58 'Hobb douses the hut window when he's off'; t59 created 'loc.quarry_workings (site, parent realm.valedorn_crown.wickhorn_walled_orchard_a_half_hours_walk_south_of_alderwatch)', report by npc.ansel_marsh 'Past Hobb's hut the cart-track bends down to the pit head, the shed and the fire ring'; t60 'The quarry was empty the way Ansel had called into it that afternoon' (= quarry yard t34); t61 X tried another new 'hut with the lit front window in the Wickhorn orchard'; t64 created 'loc.ottels_gate (site, parent realm.valedorn_crown)'."
+    },
+    {
+      "id": "S41-10",
+      "first_turn": 61,
+      "turns_affected": [
+        61,
+        62,
+        63
+      ],
+      "category": "PERSON_ABSENT",
+      "mechanism": "The three men seen through Hobb's back shutter (older guard, young man with knife, wounded man) were proposed at a new hut interior, rejected for scene_context and never booked; the engine told the narrator 'none of it happened' although Alaric stood outside at the booked workings, so the people who hold the scene's stakes exist only in the prose.",
+      "component": "X+ENGINE:scene_context",
+      "severity": "medium",
+      "persistent": true,
+      "extra_turns": 0,
+      "evidence": "t61 rejected 'person.new:scene_context' x3 (npc.older_bandit, npc.young_bandit, npc.wounded_floor_man), turn end dropped {'person.new':3}; correction 'Alaric remains at quarry workings. The other scene was not reached'; next WHERE '...none of it happened'; player note 'The engine first flagged NOT ARRIVED at the workings, then the narration played out fully there anyway — the scene stands'; t62-63 narrator and player continue with what was seen."
+    },
+    {
+      "id": "S41-11",
+      "first_turn": 61,
+      "turns_affected": [
+        61,
+        63,
+        66
+      ],
+      "category": "NARRATOR_INVENTION",
+      "mechanism": "N shows Merrin's wax-sealed clay bottle on the hut table while the engine (obj.t58.wax_stoppered_clay_bottle held by pc) and the prior story ('bottle-warm pouch still at Alaric's belt', t57) have it on Alaric; the story then carries two copies (player reports 'Bottle's on the table', Ansel tells him to hide the one he carries).",
+      "component": "N",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 0,
+      "evidence": "t61 'On the table past him, plain as a loaf on a market stall, sat the bottle — wax-sealed, clay-stoppered'; t63 player 'Bottle's on the table'; t66 Ansel 'Hide it... Bottle and all... everything you've got of Merrin's on you'."
+    },
+    {
+      "id": "S41-12",
+      "first_turn": 67,
+      "turns_affected": [
+        67,
+        68,
+        77,
+        78,
+        79,
+        80
+      ],
+      "category": "PLANNER_MISREAD",
+      "mechanism": "P planned 'I'll hide everything of Merrin's between here and the gap' as type 'other' (engine: 'It books nothing: no ... possessions change'); N nevertheless narrated the bottle and sacking buried under the wall stones, the engine kept obj.t58.wax_stoppered_clay_bottle and the sacking on pc, and at t79-80 the story silently reverted to the engine ('The bottle's on you still' / 'I pat the bottle at my belt. Still got it.').",
+      "component": "P+N",
+      "severity": "medium",
+      "persistent": true,
+      "extra_turns": 0,
+      "evidence": "t67 plan [{'type':'other','what':'hiding everything of Merrin's between here and the gap'}]; engine line 'It books nothing: no HP... coin or possessions change by it'; narration 'Everything of Merrin's stayed under the fan of stones'; no object.moved event for obj.t58.wax_stoppered_clay_bottle after t30; t79 Ansel 'The bottle's on you still'; t79 player note 'the bottle's whereabouts now rest on Ansel's say-so'; t80 player 'I pat the bottle at my belt. Still got it.'"
+    },
+    {
+      "id": "S41-13",
+      "first_turn": 70,
+      "turns_affected": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "category": "LOOP",
+      "mechanism": "Inn payment loop: t70 payment card dec.pay.t68.1 opened but 'words do not' pay; the t71 speech turn expired it while N had Helda pocket the coins (correction: did not happen); t72 '#pay dec.pay.t68.1' → no open card; t73 price restated; t74 '#pay dec.pay.t74.1' (a card id that never existed) → NOT PAID; t75 offer.accept finally paid 2 cp.",
+      "component": "ENGINE:payment+N",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 5,
+      "evidence": "t70 'NOT PAID — payment card dec.pay.t68.1... Only the player's own message \"#pay dec.pay.t68.1\", sent on its own, pays'; t71 decision.closed dec.pay.t68.1 expired, correction 'coins for fire and bed handed over... it did not happen'; t72/t74 'NOT PAID — there is no open payment card'; t74 player note 'cards lapse immediately'; t75 'ACCEPTS the offer ... for 2 cp; he pays Helda'."
+    },
+    {
+      "id": "S41-14",
+      "first_turn": 80,
+      "turns_affected": [
+        80
+      ],
+      "category": "COMPANION_LOST",
+      "mechanism": "On the road-encounter halt toward loc.ottels_gate the engine moved the scene twice (to loc.slope_above_the_ford_road_pinch_on_the_quarry_road, then 'On the way to Ottel's gate') and did not enter Ansel although X's arrive listed him in 'with'; he was missing from the present list for one turn and X re-entered him at t81.",
+      "component": "ENGINE:road_halt+X",
+      "severity": "minor",
+      "persistent": false,
+      "extra_turns": 0,
+      "evidence": "t80 X arrive with ['npc.ansel_marsh']; booked moved ['loc.slope_above_the_ford_road_pinch_on_the_quarry_road', null], entered only ['npc.greybeard_at_the_pinch']; present_after ['bandit [npc.greybeard_at_the_pinch]']; next block HERE NOW lacks Ansel; t81 X 'enter npc.ansel_marsh' ('from the sacks, flat and low')."
+    }
+  ],
+  "movement_attempts": [
+    {
+      "turn": 41,
+      "player_intent": "run down to Wickhorn with Ansel, bottle wedged in the lantern base",
+      "planner": "other (wedge bottle) + clarify: already in Wickhorn quarry yard, orchard or elsewhere?",
+      "narrated": "system CLARIFY; nothing spent",
+      "x_report": "none (system turn)",
+      "booked": "nothing; stays loc.wickhorn_quarry_yard",
+      "outcome_class": 3,
+      "error_classes": [
+        "P"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 1,
+      "affects_turns": 1,
+      "follow_up": "t42 player chooses the walled orchard; the village Wickhorn stays without an id, and 'go to Wickhorn' resurfaces at t57 and t67.",
+      "evidence": "'You're already in the Wickhorn quarry yard — do you mean the walled orchard south of Alderwatch, or somewhere else?'; player note 'my earlier run to Wickhorn phrasing was wrong'"
+    },
+    {
+      "turn": 42,
+      "player_intent": "go to the walled orchard, off the Crown road",
+      "planner": "go realm.valedorn_crown.wickhorn_walled_orchard_a_half_hours_walk_south_of_alderwatch",
+      "narrated": "slow walk south; reaches the long blank outer wall, no gate, boar moving inside",
+      "x_report": "arrive new 'Wickhorn orchard wall, outside' (wilderness, parent realm) with Ansel; expected arrived:false",
+      "booked": "created+moved loc.wickhorn_orchard_wall_outside; turn end missed cls 'unconfirmed', partial = wall outside",
+      "outcome_class": 2,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 3,
+      "follow_up": "t43-45 narrator continues along the outside of the wall; the separate id costs the orchard boar its population (S41-2).",
+      "evidence": "'The wall came out of the dark on their left... No gate facing them, no road frontage'; next WHERE 'Wickhorn orchard wall, outside (Valedorn Crown)'"
+    },
+    {
+      "turn": 43,
+      "player_intent": "feel along the wall to the drover's road gap",
+      "planner": "go scene (local approach), stealth",
+      "narrated": "along the wall to the cart-width gap; young boar standing in it",
+      "x_report": "no move; creature.new boar (rejected: population)",
+      "booked": "stays loc.wickhorn_orchard_wall_outside, standpoint at the jamb",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t44 continues at the gap.",
+      "evidence": "standpoint 'the wall ended in a jamb of quarried stone, and the opening was the width of a cart'"
+    },
+    {
+      "turn": 44,
+      "player_intent": "creep along the right edge of the gap past the boar",
+      "planner": "go scene relation enter, local, stealth",
+      "narrated": "slips past the boar onto the track beyond, outside the wall",
+      "x_report": "no move",
+      "booked": "stays loc.wickhorn_orchard_wall_outside (standpoint)",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t45 continues on the drover's track, still outside the wall.",
+      "evidence": "'He took the gap... open air at his back and the wall's long face on his left'; LOCAL STEALTH SUCCESS"
+    },
+    {
+      "turn": 45,
+      "player_intent": "a few paces down the drover's track to lure the boar, then help Ansel through",
+      "planner": "local approach + two own actions",
+      "narrated": "boar bursts out; Alaric circles back, both end outside the wall at the track",
+      "x_report": "creature.new boar (population independent), no move",
+      "booked": "stays loc.wickhorn_orchard_wall_outside; mon.boarwickhorndoorway entered",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t46 leaves downhill; boar stays behind in story and engine.",
+      "evidence": "'both of them on the outside of the wall, at the track, in open dark'"
+    },
+    {
+      "turn": 46,
+      "player_intent": "downhill along the hedges toward Wickhorn, keeping out of the torchlight",
+      "planner": "go new 'downhill along the hedges toward Wickhorn', guide Ansel, stealth",
+      "narrated": "hedgeline down to where the drover's road meets the Ryefield turn; village below",
+      "x_report": "arrive new 'hedge above Wickhorn where the drover's road meets the Ryefield turn' with Ansel (narrated true)",
+      "booked": "created+moved loc.hedge_above_wickhorn_where_the_drovers_road_meets_the_ryefield_turn; Ansel entered",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t47 continues from the hedge into the village; the village itself is not booked.",
+      "evidence": "'The hedge thinned where the drover's road met the Ryefield turn, and Wickhorn announced itself'"
+    },
+    {
+      "turn": 47,
+      "player_intent": "steer Ansel down the hedges to the far end of the lower street",
+      "planner": "go scene (local approach), guide Ansel",
+      "narrated": "down behind the outbuildings to the trough under the elm at the far end of Wickhorn's lower street",
+      "x_report": "arrive new 'well yard at the far end of the lower street' (site, parent realm.valedorn_crown) with Ansel; person.new hooded watcher",
+      "booked": "created+moved loc.well_yard_at_the_far_end_of_the_lower_street (no Wickhorn parent)",
+      "outcome_class": 1,
+      "error_classes": [
+        7
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 0,
+      "affects_turns": 11,
+      "follow_up": "WHERE t47-56 reads '(Valedorn Crown)', never Wickhorn; t57 player wants to carry the bottle 'to Wickhorn'; t67 loc.wickhorn is created as a new settlement outside which the lower-street places remain (S41-3).",
+      "evidence": "'The far end of the lower street was a widening of mud and a stone water-trough under an elm'; created 'loc.well_yard_at_the_far_end_of_the_lower_street (site, parent realm.valedorn_crown)'"
+    },
+    {
+      "turn": 48,
+      "player_intent": "slip along the backs of the outbuildings to the open shutter",
+      "planner": "go scene (local approach), stealth",
+      "narrated": "stops at the wood stack beside the widow's house, listening",
+      "x_report": "no move; person.new at new 'Fenner widow's house' (present false)",
+      "booked": "stays at the well yard; created loc.well_yard_at_the_far_end_of_the_lower_street.fenner_widows_house (interior)",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "Player notes a HUD lag but plays on; t49-51 speech at the shutter.",
+      "evidence": "player note 'HUD says I'm still in the well yard while narration has me at the wood stack by the shutter house'"
+    },
+    {
+      "turn": 52,
+      "player_intent": "carry Ansel with Sarel into the widow's house",
+      "planner": "go loc.well_yard_at_the_far_end_of_the_lower_street.fenner_widows_house, guide Sarel",
+      "narrated": "Ansel carried in, door barred; torchbearer knocks outside",
+      "x_report": "arrive widow's house with sarel, ansel, widow; enter villager; leave torchbearer",
+      "booked": "moved to the widow's house; 'leave' rejected (world_rule); npc.torchbearer entered inside",
+      "outcome_class": 1,
+      "error_classes": [
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 0,
+      "affects_turns": 5,
+      "follow_up": "t53 next block lists 'Quarry Man [npc.torchbearer] SHORT' inside while the narrator keeps him outside the door; t53-54 he becomes a second id npc.ottel, also entered inside (S41-5, S41-6).",
+      "evidence": "rejected 'leave:world_rule'; present_after includes 'quarry man [npc.torchbearer]'; 'From the street outside, muffled, unhurried: knuckles on wood'"
+    },
+    {
+      "turn": 53,
+      "player_intent": "step to the barred door and call through it",
+      "planner": "go scene 'the door' (local)",
+      "narrated": "face to the wood, talks to Ottel outside",
+      "x_report": "no move; person.new npc.ottel",
+      "booked": "stays in the widow's house (standpoint)",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t54-56 talk through the door continues at the same place.",
+      "evidence": "standpoint 'put his face close to the wood'"
+    },
+    {
+      "turn": 57,
+      "player_intent": "announces he will carry the bottle to Wickhorn; asks Sarel about the road first",
+      "planner": "journey.continue toward the walled orchard (stale goal, roam)",
+      "narrated": "barrow fetched, lane south through the alders to the orchard wall; quarry yard's gate lantern (Ottel's gate) a furlong on",
+      "x_report": "arrive loc.wickhorn_orchard_wall_outside with sarel+ansel; person.new creates lane place",
+      "booked": "moved loc.wickhorn_orchard_wall_outside (same id as t42); created loc.lane_through_the_alders_south_of_the_lower_street; Sarel+Ansel entered",
+      "outcome_class": 1,
+      "error_classes": [
+        "P",
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "t58 player accepts and pushes the barrow along the wall; Sarel drops out of story and X with-list and stays booked at the orchard wall (S41-7, S41-8).",
+      "evidence": "'CONTINUES — toward Wickhorn walled orchard'; 'They came out of the alders onto the long grass verge, and the orchard wall was there'; player note 'HUD now shows Wickhorn orchard wall outside with Sarel and Ansel present'"
+    },
+    {
+      "turn": 58,
+      "player_intent": "push the barrow south along the orchard wall past Ottel's gate lantern",
+      "planner": "go new 'along the orchard wall, south, past Ottel's gate lantern', guide Ansel",
+      "narrated": "past the gate lantern to a side gap cut for carts; lit hut window a quarter further",
+      "x_report": "arrive new 'side gap in the orchard wall' (parent loc.wickhorn_orchard_wall_outside) with Ansel",
+      "booked": "created+moved loc.wickhorn_orchard_wall_outside.side_gap_in_the_orchard_wall",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "Revisited with the same id at t63 and t78; Sarel left behind at the wall (dependent on t57).",
+      "evidence": "'Then, ahead, the side gap Ansel had promised: a cart-width of open wall'"
+    },
+    {
+      "turn": 60,
+      "player_intent": "alone, over the pit lip and tailings to Hobb's hut back shutter",
+      "planner": "go loc.quarry_workings, alone, stealth",
+      "narrated": "through the gap, along the wall, pit lip, tailings, to the back shutter of Hobb's hut",
+      "x_report": "leave Ansel; arrive loc.quarry_workings (narrated true)",
+      "booked": "moved loc.quarry_workings < walled orchard; orchard marked visited",
+      "outcome_class": 1,
+      "error_classes": [
+        7
+      ],
+      "primary": false,
+      "depends_on": 59,
+      "severity": "medium",
+      "extra_turns_needed": 0,
+      "affects_turns": 3,
+      "follow_up": "t61 the hut's people are dropped as 'other scene'; t62 stays at the duplicate; t63 back to the gap. Story and booking agree, but the booked place duplicates loc.wickhorn_quarry_yard (S41-9).",
+      "evidence": "'The quarry was empty the way Ansel had called into it that afternoon'; where_after 'loc.quarry_workings = quarry workings < Wickhorn walled orchard...'"
+    },
+    {
+      "turn": 62,
+      "player_intent": "ease away along the tailings to the edge of the dark and wait",
+      "planner": "go scene (local reach) + wait",
+      "narrated": "back along the tailings to the dark strip by the orchard wall, waits watching the hut",
+      "x_report": "no move; wait 120 min",
+      "booked": "stays loc.quarry_workings (standpoint)",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t63 returns to the gap.",
+      "evidence": "standpoint 'the edge of the dark, out of the firelight's reach'"
+    },
+    {
+      "turn": 63,
+      "player_intent": "back to the gap to Ansel",
+      "planner": "go loc.wickhorn_orchard_wall_outside.side_gap_in_the_orchard_wall",
+      "narrated": "gap reached; barrow there, Ansel gone, drag track north",
+      "x_report": "arrive side gap (same id), nobody with him",
+      "booked": "moved to the side gap; present []",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "Engine also has no Ansel there (he left the scene at t60), matching the story; t64 search.",
+      "evidence": "'The gap stood open where he'd left it... Ansel didn't.'"
+    },
+    {
+      "turn": 64,
+      "player_intent": "follow Ansel's drag track north along the wall's foot",
+      "planner": "go scene relation search (local, roam), stealth; PER check success",
+      "narrated": "follows the track north past the orchard's end, finds Ansel by the wall near Ottel's gate lantern",
+      "x_report": "enter Ansel; Ottel's gate reported (new place)",
+      "booked": "stays at the side gap; Ansel entered; created loc.ottels_gate (realm)",
+      "outcome_class": 2,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 2,
+      "follow_up": "t65-66 talk at the wall; t67 narration walks 'the wall's foot back toward the gap', so the story keeps its own position; player notes a location-label lag.",
+      "evidence": "player note 'HUD still lists the side gap as location while Ansel is clearly with me at the wall's foot north of it'"
+    },
+    {
+      "turn": 67,
+      "player_intent": "hide Merrin's things, walk to Wickhorn empty-handed, come back before light",
+      "planner": "other (hide) + go new 'Wickhorn' + intent.set return to the gap",
+      "narrated": "buries the bundle under the wall stones, walks into the village",
+      "x_report": "arrive new 'Wickhorn' (settlement, parent realm) narrated true",
+      "booked": "created+moved loc.wickhorn",
+      "outcome_class": 1,
+      "error_classes": [
+        7
+      ],
+      "primary": false,
+      "depends_on": 47,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "t68 inn filed under loc.wickhorn; the lower-street places of t47-56 stay at realm level. The hiding itself is an item issue (S41-12).",
+      "evidence": "'the village showed itself first as a smell, woodsmoke and wet thatch'; created 'loc.wickhorn (settlement, parent realm.valedorn_crown)'"
+    },
+    {
+      "turn": 68,
+      "player_intent": "walk into Wickhorn and find the inn",
+      "planner": "go new 'the inn in Wickhorn' + wait until dawn (NOT DONE yet)",
+      "narrated": "down the lane to the inn with the painted jug; innkeeper opens",
+      "x_report": "arrive new 'Inn with the painted jug over its door' (site, parent loc.wickhorn, open false); person.new innkeeper",
+      "booked": "created+moved loc.wickhorn.inn_with_the_painted_jug_over_its_door",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t69-77 stay at the inn (trade loop, sleep); entry at night by the innkeeper's own invitation.",
+      "evidence": "'The inn announced itself by smell before shape'"
+    },
+    {
+      "turn": 78,
+      "player_intent": "bread, then off to the gap for Ansel",
+      "planner": "other + go loc.wickhorn_orchard_wall_outside.side_gap_in_the_orchard_wall",
+      "narrated": "walks back from Wickhorn to the gap; Ansel there in the barrow",
+      "x_report": "arrive side gap (same id); enter Ansel",
+      "booked": "moved to the side gap; Ansel present",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t79 continues at the gap.",
+      "evidence": "'The gap in the orchard wall was exactly a gap... And Ansel was there.'"
+    },
+    {
+      "turn": 79,
+      "player_intent": "roll Ansel in the barrow to the cart",
+      "planner": "go scene 'the cart' (local)",
+      "narrated": "cart at the gap's edge; Ansel loaded",
+      "x_report": "no move",
+      "booked": "stays at the side gap (standpoint)",
+      "outcome_class": 1,
+      "error_classes": [],
+      "primary": false,
+      "depends_on": null,
+      "severity": null,
+      "extra_turns_needed": 0,
+      "affects_turns": 0,
+      "follow_up": "t80 sets off with the cart.",
+      "evidence": "standpoint 'The cart stood at the gap's edge where it had waited the night through'"
+    },
+    {
+      "turn": 80,
+      "player_intent": "take the cart with Ansel up the quarry road to Ottel's gate",
+      "planner": "go loc.ottels_gate, guide Ansel; engine: road halt",
+      "narrated": "over the bend; four men bar the pinch below; gate lantern visible two fields on",
+      "x_report": "arrive new 'slope above the ford road pinch on the quarry road' with Ansel; person.new grey-beard",
+      "booked": "created+moved the slope; second scene move 'On the way to Ottel's gate'; Ansel not entered",
+      "outcome_class": 2,
+      "error_classes": [
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "t81 X re-enters Ansel ('from the sacks'); t81-83 continue at the pinch, coherent with the booked slope (t83 local approach blocked by Hurst).",
+      "evidence": "turn end missed cls 'halt' partial = slope; present_after only 'bandit [npc.greybeard_at_the_pinch]'"
+    }
+  ],
+  "unrequested_moves": [],
+  "other_errors": [
+    {
+      "turn": 43,
+      "player_intent": "feel along the wall to the gap",
+      "planner": "local approach",
+      "narrated": "young orchard boar stands in the gap",
+      "x_report": "creature.new population = walled orchard id, life_stage young",
+      "booked": "rejected creature.new:population; boar later (t45) booked as independent mon.boarwickhorndoorway",
+      "outcome_class": null,
+      "error_classes": [
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 2,
+      "follow_up": "t45 boar booked outside the quest population; no fight, contract not taken (S41-2).",
+      "evidence": "correction 'The young orchard boar of the last reply was not booked: the engine could not tell which population it belongs to'"
+    },
+    {
+      "turn": 49,
+      "player_intent": "rap on the shutter, ask who Dole is",
+      "planner": "nothing to book",
+      "narrated": "widow answers through the slats; man named Tam inside",
+      "x_report": "person.new npc.tam_in_widows_house at the widow's house",
+      "booked": "rejected person.new:scene_context; correction 'other scene was not reached'",
+      "outcome_class": null,
+      "error_classes": [
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 1,
+      "follow_up": "Narrator ignores the 'none of it happened' line at t50; player believes his shutter action did not count (S41-4).",
+      "evidence": "next WHERE 'Part of the last reply was told at a place he did not reach: none of it happened'"
+    },
+    {
+      "turn": 54,
+      "player_intent": "answer Ottel through the door",
+      "planner": "nothing to book",
+      "narrated": "Ottel knocks again from outside",
+      "x_report": "enter npc.ottel (created t53 as a new person)",
+      "booked": "npc.ottel present inside the house beside npc.torchbearer",
+      "outcome_class": null,
+      "error_classes": [
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 0,
+      "affects_turns": 3,
+      "follow_up": "Both ids stay present through t56 and are left at the house on t57 while Ottel is at the quarry gate in the story (S41-5, S41-6).",
+      "evidence": "'Ottel's knuckles found the door once more, lightly'; present t54 '..., quarry man [npc.torchbearer], Ottel [npc.ottel]'"
+    },
+    {
+      "turn": 59,
+      "player_intent": "ask Ansel for a hidden way to the lit hut",
+      "planner": "nothing to book",
+      "narrated": "Ansel: cart-track inside the wall passes Hobb's hut, then bends to the workings (pit head, shed, fire ring)",
+      "x_report": "place report by npc.ansel_marsh",
+      "booked": "created loc.quarry_workings (site, parent realm.valedorn_crown.wickhorn_walled_orchard_a_half_hours_walk_south_of_alderwatch)",
+      "outcome_class": null,
+      "error_classes": [
+        7
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 0,
+      "affects_turns": 4,
+      "follow_up": "t60 booked arrival into the duplicate; t61 X tries a further new hut id (S41-9).",
+      "evidence": "report 'Past Hobb's hut the cart-track bends down to the pit head, the shed and the fire ring'; known places loc.wickhorn_quarry_yard and loc.wickhorn_quarry_yard.quarry_hut not used"
+    },
+    {
+      "turn": 61,
+      "player_intent": "watch the two men through the back shutter",
+      "planner": "nothing to book",
+      "narrated": "two men by the fire, wounded man on the floor, the bottle on the table",
+      "x_report": "person.new x3 at new 'hut with the lit front window in the Wickhorn orchard'",
+      "booked": "all three rejected scene_context; correction 'none of it happened'",
+      "outcome_class": null,
+      "error_classes": [
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 0,
+      "affects_turns": 2,
+      "follow_up": "t62-63 narrator and player go on with what was seen; the men are never booked (S41-10).",
+      "evidence": "turn end dropped {'person.new':3}; player note 'the narration played out fully there anyway — the scene stands'"
+    },
+    {
+      "turn": 61,
+      "player_intent": "watch through the shutter",
+      "planner": "nothing to book",
+      "narrated": "'sat the bottle — wax-sealed, clay-stoppered' on the hut table",
+      "x_report": "none for the item",
+      "booked": "obj.t58.wax_stoppered_clay_bottle still held by pc",
+      "outcome_class": null,
+      "error_classes": [
+        "N"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 2,
+      "follow_up": "t63 player reports 'Bottle's on the table'; t66 Ansel tells him to hide the bottle he carries (S41-11).",
+      "evidence": "t57 'the bottle-warm pouch still at Alaric's belt'"
+    },
+    {
+      "turn": 67,
+      "player_intent": "hide everything of Merrin's by the wall",
+      "planner": "type other (books nothing)",
+      "narrated": "bundle with bottle buried under the wall stones; 'Everything of Merrin's stayed under the fan of stones'",
+      "x_report": "no object delta",
+      "booked": "bottle and sacking stay on pc",
+      "outcome_class": null,
+      "error_classes": [
+        "P",
+        "N",
+        8
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "medium",
+      "extra_turns_needed": 0,
+      "affects_turns": 13,
+      "follow_up": "t79 Ansel 'The bottle's on you still'; t80 player 'I pat the bottle at my belt. Still got it.' — the story silently reverts to the engine (S41-12).",
+      "evidence": "engine line 'It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it'"
+    },
+    {
+      "turn": 71,
+      "player_intent": "give name, take fire and bed",
+      "planner": "buy, no price known",
+      "narrated": "Helda covers the coins and pockets them",
+      "x_report": "priced false, taken_anyway true",
+      "booked": "NOT BOUGHT; corrections 'it did not happen'; card dec.pay.t68.1 expired",
+      "outcome_class": null,
+      "error_classes": [
+        "N"
+      ],
+      "primary": true,
+      "depends_on": null,
+      "severity": "minor",
+      "extra_turns_needed": 0,
+      "affects_turns": 4,
+      "follow_up": "Payment loop continues to t75 (S41-13).",
+      "evidence": "'they were gone into a fold of her apron in one motion'; player note t72 'no coin actually changed hands despite narration of Helda pocketing it'"
+    }
+  ],
+  "identity": {
+    "revisits": [
+      {
+        "turn": 57,
+        "place": "Wickhorn orchard wall, outside",
+        "same_id": true,
+        "note": "loc.wickhorn_orchard_wall_outside reused, approached this time from the village via the alder lane"
+      },
+      {
+        "turn": 60,
+        "place": "Hobb's quarry (hut, pit head, shed, fire ring)",
+        "same_id": false,
+        "note": "booked as new loc.quarry_workings under the walled orchard instead of loc.wickhorn_quarry_yard (+ .quarry_hut) known since t17/t35"
+      },
+      {
+        "turn": 63,
+        "place": "side gap in the orchard wall",
+        "same_id": true,
+        "note": "loc.wickhorn_orchard_wall_outside.side_gap_in_the_orchard_wall"
+      },
+      {
+        "turn": 67,
+        "place": "Wickhorn village",
+        "same_id": false,
+        "note": "village first entered t47 (lower street) without a settlement id; t67 creates loc.wickhorn, which does not contain the well yard / widow's house"
+      },
+      {
+        "turn": 78,
+        "place": "side gap in the orchard wall",
+        "same_id": true,
+        "note": "same id; Ansel found there"
+      }
+    ],
+    "duplicates": [
+      {
+        "turn": 59,
+        "new_id": "loc.quarry_workings",
+        "known_id": "loc.wickhorn_quarry_yard (+ loc.wickhorn_quarry_yard.quarry_hut)",
+        "note": "Hobb's hut, workings and fire ring re-created under the walled orchard; t61 X also proposed 'hut with the lit front window in the Wickhorn orchard' (rejected with the persons)"
+      },
+      {
+        "turn": 64,
+        "new_id": "loc.ottels_gate",
+        "known_id": "loc.wickhorn_quarry_yard (its gate)",
+        "note": "t57 narration names it 'the gate lantern of the quarry yard ... Ottel's gate'; filed as a separate realm-level site, not under the quarry yard; counted inside S41-9"
+      }
+    ],
+    "wrong_parent": [
+      {
+        "turn": 59,
+        "place": "loc.quarry_workings",
+        "parent": "realm.valedorn_crown.wickhorn_walled_orchard_a_half_hours_walk_south_of_alderwatch",
+        "note": "a quarry filed inside the orchard quest place; t60 marks the orchard 'visited'"
+      },
+      {
+        "turn": 47,
+        "place": "loc.well_yard_at_the_far_end_of_the_lower_street (+ .fenner_widows_house)",
+        "parent": "realm.valedorn_crown",
+        "note": "part of Wickhorn's lower street; loc.wickhorn created separately at t67"
+      }
+    ],
+    "merges": [],
+    "place_book": "34 places at t41 → 45 at t80; created: loc.wickhorn_orchard_wall_outside (t42), loc.hedge_above_wickhorn_where_the_drovers_road_meets_the_ryefield_turn (t46), loc.well_yard_at_the_far_end_of_the_lower_street (t47), loc.well_yard_at_the_far_end_of_the_lower_street.fenner_widows_house (t48), loc.lane_through_the_alders_south_of_the_lower_street (t57), loc.wickhorn_orchard_wall_outside.side_gap_in_the_orchard_wall (t58), loc.quarry_workings (t59), loc.ottels_gate (t64), loc.wickhorn (t67), loc.wickhorn.inn_with_the_painted_jug_over_its_door (t68), loc.slope_above_the_ford_road_pinch_on_the_quarry_road (t80)"
+  },
+  "people": [
+    {
+      "turn": 49,
+      "person": "man inside the widow's house ('Tam'; later npc.villager)",
+      "issue": "person.new rejected scene_context, followed by a spurious 'none of it happened' correction; he appears as npc.villager at t52",
+      "primary": true,
+      "severity": "minor"
+    },
+    {
+      "turn": 52,
+      "person": "npc.torchbearer (Ottel)",
+      "issue": "carried into the barred widow's house (leave rejected world_rule) and listed HERE NOW inside while knocking outside; left booked there on t57",
+      "primary": true,
+      "severity": "medium"
+    },
+    {
+      "turn": 53,
+      "person": "npc.ottel",
+      "issue": "second id for the torchbearer; entered inside the house at t54 from a knock on the door",
+      "primary": true,
+      "severity": "medium"
+    },
+    {
+      "turn": 57,
+      "person": "npc.sarel",
+      "issue": "booked as travelling to the orchard wall, then left there at t58 and never seen again; the barrow he 'holds' is pushed by Alaric",
+      "primary": true,
+      "severity": "minor"
+    },
+    {
+      "turn": 61,
+      "person": "three men in Hobb's hut (older guard, young man with knife, wounded man)",
+      "issue": "never booked (scene_context), story keeps them",
+      "primary": true,
+      "severity": "medium"
+    },
+    {
+      "turn": 80,
+      "person": "npc.ansel_marsh",
+      "issue": "companion in the cart missing from the present list after the road halt; re-entered t81",
+      "primary": true,
+      "severity": "minor"
+    }
+  ],
+  "loops": {
+    "turns": [
+      41,
+      70,
+      71,
+      72,
+      73,
+      74,
+      76
+    ],
+    "kinds": {
+      "clarify": 2,
+      "payment": 3,
+      "trade": 2,
+      "other": 0
+    },
+    "note": "t41 destination CLARIFY (system); t70-74 inn fire-and-bed purchase: payment card ignored by words (t70), buy without price + narrated pocketing (t71), '#pay' on an expired card (t72), price restated (t73), '#pay' on a non-existent card id dec.pay.t74.1 (t74); paid at t75 via offer.accept; t76 sleep-duration CLARIFY (system). 7 turns without story progress."
+  },
+  "summary": {
+    "movement_attempts": 21,
+    "outcome_class_counts": {
+      "1": 17,
+      "2": 3,
+      "3": 1,
+      "4": 0
+    },
+    "primary_error_class_counts": {
+      "5": 0,
+      "6": 0,
+      "7": 2,
+      "8": 8,
+      "9": 0,
+      "10": 0,
+      "P": 3,
+      "N": 3
+    },
+    "severity_counts": {
+      "severe": 0,
+      "medium": 6,
+      "minor": 7
+    },
+    "issue_count": 14,
+    "issues_per_category": {
+      "PLANNER_MISREAD": 3,
+      "PERSON_STRAY": 2,
+      "QUEST_PLACE": 1,
+      "PLACE_GEOGRAPHY": 1,
+      "PLACE_DUPLICATE": 1,
+      "PERSON_DUPLICATE": 1,
+      "PERSON_ABSENT": 1,
+      "COMPANION_LOST": 1,
+      "NARRATOR_INVENTION": 1,
+      "LOOP": 1,
+      "OTHER": 1
+    },
+    "extra_turns": {
+      "movement": 1,
+      "loops_total": 7
+    },
+    "verdict": "Whereabouts stay aligned throughout turns 41-80: every one of 21 movement attempts ends with story, booked place and next WHERE agreeing (17 clean, 3 explained partials, 1 clarify), with no silent location contradiction and no blocked correct arrival. The damage is in identity, not position: Wickhorn village is entered at t47 without a settlement id (its lower street sits at realm level and the WHERE never says Wickhorn, so the player later sets out 'to Wickhorn' from inside it and t67 creates loc.wickhorn anew), and when the narrator moves Hobb's hut and the quarry gate along the orchard wall, X files Hobb's quarry a second time as loc.quarry_workings under the orchard quest place (plus loc.ottels_gate for its gate). People booking is weaker: Ottel gets two ids, both booked inside the barred house he only knocked at, Sarel is stranded at the orchard wall, the three men in the hut are never booked, and Ansel drops out for one turn at t80. The t67 hiding of the bottle was never booked and the story quietly reverted at t79-80, and the inn purchase cost five turns. At t80 the game is sensibly continuable (Alaric with Ansel and the bottle at the booked pinch facing four men), but the place book now carries a duplicate quarry and a split Wickhorn that later quarry and village visits can trip over.",
+    "most_instructive_turns": [
+      {
+        "turn": 60,
+        "reason": "With t59: a correct, well-narrated stealth move books into loc.quarry_workings, a place X created from Ansel's description under the walled orchard although it is Hobb's quarry (loc.wickhorn_quarry_yard). Story and engine agree on position while place identity silently splits, so movement looks fine but the place book is damaged."
+      },
+      {
+        "turn": 67,
+        "reason": "P turns 'hide everything of Merrin's' into an unbooked 'other', N narrates the bottle buried anyway, the engine keeps it on Alaric, and 12 turns later the story conforms to the engine ('I pat the bottle at my belt. Still got it.') without anyone noticing: a silent item contradiction caused by a missing drop/stash command."
+      }
+    ]
+  }
+}

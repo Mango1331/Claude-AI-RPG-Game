@@ -1,0 +1,866 @@
+{
+ "run": "F2",
+ "segment": "81-120",
+ "turns_in_segment": 40,
+ "issues": [
+  {
+   "id": "S81-1",
+   "first_turn": 83,
+   "turns_affected": [
+    83,
+    84,
+    85
+   ],
+   "category": "OTHER",
+   "mechanism": "X reported coin.gift 12 cp from npc.wharf_foreman for the narrated full-day wage hand-over ('one silver piece laid flat, then two coppers on top of it ... pushed it along the rail'), the engine refused it (rule coin_evidence) and told the narrator the purse did not change, so the story's paid wage is missing from the engine purse.",
+   "component": "ENGINE:coin_evidence",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "Turn 83 Rejected coin.gift:coin_evidence; correction 'Alaric's purse did not change: the 12 cp from npc.wharf_foreman in the last reply were not booked'; next coin event is coin.changed -3 (beer, turn 85), no +12 ever booked"
+  },
+  {
+   "id": "S81-2",
+   "first_turn": 86,
+   "turns_affected": [
+    85,
+    86
+   ],
+   "category": "OTHER",
+   "mechanism": "The engine booked the beer purchase at 85 (coin -3) and told the narrator to 'Show the hand-over now'; when the 86 reply showed it, the decision check flagged the same hand-over as an undecided payment that 'did not happen' - two contradictory corrections about one booked payment (purse itself correct).",
+   "component": "ENGINE:decision_check",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "85 correction 'BOUGHT AFTER THE LAST REPLY — Alaric paid the innkeeper 3 cp ... Show the hand-over now'; 86 correction 'The reply has Alaric pay three coppers for the good beer; no PLAYER ACTION books this payment); it did not happen'"
+  },
+  {
+   "id": "S81-3",
+   "first_turn": 90,
+   "turns_affected": [
+    90,
+    91,
+    92,
+    93
+   ],
+   "category": "NARRATOR_INVENTION",
+   "mechanism": "With nothing booked (player only advised where to look), N walked the party past the slip bridge to the drowned eel-stows; X reported both arrivals, the engine refused them (arrive:no_go) and set WHERE = net racks; at 91 N ignored that WHERE and played the stows again (coat recovered), refused again; at 92 N rewound to the racks and the coat find vanished from the story; 93 the explicit walk was booked.",
+   "component": "N",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 2,
+   "evidence": "90/91 Rejected arrive:no_go (loc.the_slip_bridge, loc.the_slip_bridge.the_drowned_eel_stows); 92 narrator 'from the net racks the black water was only a story'; player 91 'HUD still says the net racks while narration places us at the drowned eel-stows with the coat already recovered'"
+  },
+  {
+   "id": "S81-4",
+   "first_turn": 98,
+   "turns_affected": [
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+   ],
+   "category": "PERSON_DUPLICATE",
+   "mechanism": "On the rejoin at the slip bridge X filed person.new npc.neta, npc.fisherman_a and npc.fisherman_b for the girl and the two net-rack men already booked as npc.keeper_girl_wend (86; ref named after the missing uncle, the name Neta from 87 never attached), npc.net_rack_man and npc.net_rack_man2 (89); the engine created all three, the old ids stay stranded at loc.the_slip_bridge.the_drowned_eel_stows with the facts and threads recorded under them, the new ids travel on.",
+   "component": "X",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "98 X seq3-5 person.new npc.neta 'head came up from the creel', npc.fisherman_a, npc.fisherman_b; chat 193 entity.updated npc.keeper_girl_wend / npc.net_rack_man / npc.net_rack_man2 at loc.the_slip_bridge.the_drowned_eel_stows; 89-97 narrator blocks 'Villager B [npc.keeper_girl_wend]', 'Fisherman A [npc.net_rack_man]', 'Fisherman B [npc.net_rack_man2]'"
+  },
+  {
+   "id": "S81-5",
+   "first_turn": 90,
+   "turns_affected": [
+    91,
+    93,
+    94,
+    95,
+    101,
+    105,
+    107,
+    114,
+    115,
+    116,
+    117
+   ],
+   "category": "PERSON_DUPLICATE",
+   "mechanism": "The third, younger net-rack man was created at 90 as npc.fisherman (X ref npc.net_rack_man3, present:false) and never entered while the story had him working the stows with the party (91-95); at 101 X created him again as npc.young_fisher with distinct_from npc.fisherman (N greeted him as a stranger), and at 114 X entered both ids for two figures, so the block lists 'Fisherman C [npc.fisherman]' and 'Fisher C [npc.young_fisher]'.",
+   "component": "X",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "chat 181 entity.created npc.fisherman 'the third one, younger, gone up to the shacks ... to fetch rope and lanterns'; 101 X person.new npc.young_fisher 'younger man with a coil of rope ... three lanterns' distinct_from 'npc.fisherman'; 114 enter npc.fisherman 'a fisher with mud to the knee' + npc.young_fisher"
+  },
+  {
+   "id": "S81-6",
+   "first_turn": 98,
+   "turns_affected": [
+    98,
+    99,
+    100,
+    101,
+    105,
+    110,
+    111,
+    113,
+    114,
+    118,
+    119
+   ],
+   "category": "OTHER",
+   "mechanism": "Item whereabouts diverge (class 8): the engine keeps obj.t192.horn_handled_knife and obj.t192.tarred_leather_water_flask in Alaric's pack since 97 (object.move pc_inventory refused at 98/99 and 111, coerce confiscation by npc.big_man_downriver refused at 113) while N puts them back on the hut floor (110, 111, 118) and in Rennick's coat (113); the creel obj.t188 stays booked at the drowned eel-stows (dropped 96) while the story has Neta carry it to the racks (101) and hold its rope (105, 114, 118) with no X object move.",
+   "component": "N+X",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "97 'TAKES — horn-handled knife along. / TAKES — tarred leather water flask along'; 110 narrator 'On the floor by the pallet, placed not dropped, a horn-handled gutter's knife ... and beside it the tarred flask'; 113 'wrapped it in a scrap of sacking ... put it away inside his coat'; 118 'The knife and the flask sat where they'd sat'; Rejected object.move:pc_inventory x2 (111), coerce:coerce (113)"
+  },
+  {
+   "id": "S81-7",
+   "first_turn": 108,
+   "turns_affected": [
+    108,
+    109
+   ],
+   "category": "PLANNER_MISREAD",
+   "mechanism": "'when there's light enough I stand and say ... Ready to walk you up now' was planned only as WAITS 60 min; N walked Alaric, Rennick and Hallard to the hut door, X reported arrive at loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut, the engine refused it (arrive:no_go) and kept him at the net racks; the player redid the walk.",
+   "component": "P+N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 1,
+   "evidence": "108 plan raw only activity wait; Rejected arrive:no_go; correction 'He is still at the net racks; he has not reached old eel-man's watch-hut'; player 'treating the System as authoritative and redoing the walk'"
+  },
+  {
+   "id": "S81-8",
+   "first_turn": 109,
+   "turns_affected": [
+    109,
+    110,
+    111
+   ],
+   "category": "BLOCKED_MOVE",
+   "mechanism": "P turned 'Fisher B showing the way as far as he'll come' into guide npc.fisherman_b (engine line 'Only with the fisher leading him'); the story had Fisher B stop at the path foot and Alaric reach the hut with Rennick and Hallard, X reported that arrival correctly, and the engine refused it (arrive:passage, guide condition); the player then followed the narration, N played the hut interior at 110 against WHERE = net racks and X proposed a new child place 'inside the old eel-man's watch-hut' (refused no_go); resolved by the explicit go at 111.",
+   "component": "P+ENGINE:passage",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 2,
+   "evidence": "109 Rejected arrive:passage; correction 'he went only with the fisher leading him, who does not go with him in this reply'; player 109 'going with the newer narration flow now'; 110 player 'Third NOT ARRIVED for the hut while narration already had me inside'; 111 player 'HUD location now matches narration'"
+  },
+  {
+   "id": "S81-9",
+   "first_turn": 113,
+   "turns_affected": [
+    113
+   ],
+   "category": "PLANNER_MISREAD",
+   "mechanism": "P planned go 'down while the crossing holds' + attempt feat.4, but the engine dropped both as speech (plan.dropped rule npc_speech) and booked nothing; N took the party down to the crossing, X reported arrive loc.the_net_racks on a far bank only seen 'twenty uncertain strides away' (refused arrive:no_go), WHERE stayed the hut and the explicit crossing at 114 booked the racks.",
+   "component": "ENGINE:npc_speech+X",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "113 plan.dropped [{type:'go', rule:'npc_speech'}]; engine line 'NOTHING TO BOOK'; X evidence 'the far bank — Fisher B, the fires, the barge — twenty uncertain strides away'; Rejected arrive:no_go"
+  },
+  {
+   "id": "S81-10",
+   "first_turn": 114,
+   "turns_affected": [
+    114,
+    115,
+    116
+   ],
+   "category": "PERSON_ABSENT",
+   "mechanism": "Fisher B (npc.fisherman_b, scene.left at 111 when he stayed at the path foot) waits on the far bank, speaks at 114 and his lantern picks out the newcomers at 115, but X filed him as new npc.fisher_b (refused person.new:ambient) instead of entering npc.fisherman_b, so the net-racks scene has no Fisher B.",
+   "component": "X",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "114 Rejected person.new:ambient (ref npc.fisher_b 'waiting with his lantern held high on the bank'); present after 114-116 without npc.fisherman_b; 115 narrator 'It was Fisher B's lantern that caught them first'"
+  },
+  {
+   "id": "S81-11",
+   "first_turn": 117,
+   "turns_affected": [
+    117
+   ],
+   "category": "NARRATOR_INVENTION",
+   "mechanism": "With nothing booked, N ended the reply with the column, Alaric included, setting off up the path to the hut; the engine flagged the undecided departure, no arrival was reported and the explicit walk at 118 was booked.",
+   "component": "N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "117 correction 'Your last reply had Alaric decide something he had not decided (the loose column ... set off up the path toward the old eel-man's hut with A); it did not happen.'"
+  }
+ ],
+ "movement_attempts": [
+  {
+   "turn": 84,
+   "player_intent": "eat the stew, then walk down the quay to the Boatman's Rest (green lamp)",
+   "planner": "WAITS eating + GOES to loc.alderwatch.boatmans_rest (known by report since 82)",
+   "narrated": "walks past the chandlery, enters the Rest; keeper, dog",
+   "x_report": "arrive loc.alderwatch.boatmans_rest (narrated:false, paraphrased evidence); keeper and dog new",
+   "booked": "moved loc.alderwatch.boatmans_rest (same id as the place created from the foreman's report at 82)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "85-86 continue in the Rest with the keeper; WHERE 'Boatman's Rest (Alderwatch)'",
+   "evidence": "Booked moved ['loc.alderwatch.boatmans_rest']; created [] at 84; place created at 82 'loc.alderwatch.boatmans_rest (site, parent loc.alderwatch)'"
+  },
+  {
+   "turn": 87,
+   "player_intent": "walk the towpath with the girl toward the nets to look for her uncle",
+   "planner": "GOES to 'the towpath between here and the nets', guide npc.keeper_girl_wend",
+   "narrated": "Neta leads him out along the towpath to the narrow bend under the alders",
+   "x_report": "arrive new 'narrow towpath bend under the alders' (wilderness, parent loc.alderwatch), with npc.keeper_girl_wend",
+   "booked": "moved+created loc.narrow_towpath_bend_under_the_alders (parent realm.valedorn_crown); girl entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "88 search at the bend continues there with Neta; WHERE 'narrow towpath bend under the alders (Valedorn Crown)'",
+   "evidence": "X: 'the path did narrow, to barely a man's width between the water and the bank'; places 48->50"
+  },
+  {
+   "turn": 89,
+   "player_intent": "follow Neta along the smear to the net racks, watching the river",
+   "planner": "GOES loc.the_net_racks (guide npc.keeper_girl_wend) + SEARCH (failed check)",
+   "narrated": "they reach the racks on the shingle; three men sorting floats",
+   "x_report": "arrive loc.the_net_racks with the girl; person.new npc.net_rack_man, npc.net_rack_man2",
+   "booked": "moved loc.the_net_racks (created by report at 88); two fishermen entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "90: narrator moves the party on unasked (see unrequested 90)",
+   "evidence": "Booked moved ['loc.the_net_racks']; evidence 'the net racks stood ahead on posts'"
+  },
+  {
+   "turn": 93,
+   "player_intent": "walk with the men and Neta past the slip bridge to the drowned eel-stows",
+   "planner": "GOES loc.the_slip_bridge.the_drowned_eel_stows (second planner pass fixed the id)",
+   "narrated": "ten minutes of towpath, past the bridge to the three arched stow mouths; hooking starts",
+   "x_report": "arrive loc.the_slip_bridge.the_drowned_eel_stows with girl + 2 fishermen (narrated:false)",
+   "booked": "moved loc.the_slip_bridge.the_drowned_eel_stows (same id as created by report at 89)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "94-95 at the stows (creel drawn out, taken); player: 'HUD location now matches the narration: the drowned eel-stows.'",
+   "evidence": "Booked moved ['loc.the_slip_bridge.the_drowned_eel_stows']; entered npc.keeper_girl_wend, npc.net_rack_man, npc.net_rack_man2"
+  },
+  {
+   "turn": 96,
+   "player_intent": "drop the creel and follow the bare prints/smear to where the carrier went",
+   "planner": "DROPS creel + go {scene:'where the footprints and the smear lead'} relation search (roam, check success)",
+   "narrated": "trail leaves the bank into the alder stand below the slip bridge to a watch-hut on a knoll; he stands inside its threshold, nest, flask, knife",
+   "x_report": "arrive new 'alder stand below the slip bridge' (wilderness, parent loc.the_slip_bridge) + new 'old eel-man's watch-hut' (interior)",
+   "booked": "moved+created loc.alder_stand_below_the_slip_bridge (parent realm) and loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut; party left at the stows",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "97 inside the hut (takes knife and flask; flood rising); WHERE 'old eel-man's watch-hut'",
+   "evidence": "places 53->55; present after []"
+  },
+  {
+   "turn": 98,
+   "player_intent": "take the towpath over the slip bridge to rejoin Neta and the men with the creel",
+   "planner": "GOES {new:'Neta and the men with the creel'}",
+   "narrated": "crosses the bridge; stows flooded; comes off the bridge to Neta and the two fishers by the creel",
+   "x_report": "arrive loc.the_slip_bridge; person.new npc.neta, npc.fisherman_a, npc.fisherman_b (the known girl and net-rack men)",
+   "booked": "moved loc.the_slip_bridge; created/entered npc.neta, npc.fisherman_a, npc.fisherman_b; old ids npc.keeper_girl_wend, npc.net_rack_man, npc.net_rack_man2 remain at loc.the_slip_bridge.the_drowned_eel_stows",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 22,
+   "follow_up": "99-120: all later scenes use the new ids; old ids never reappear (stranded at the flooded stows); place itself consistent",
+   "evidence": "X moves seq3-5 person.new npc.neta/npc.fisherman_a/npc.fisherman_b at loc.the_slip_bridge; chat 193 entity.updated npc.keeper_girl_wend/net_rack_man/net_rack_man2 at loc.the_slip_bridge.the_drowned_eel_stows; issue S81-4"
+  },
+  {
+   "turn": 101,
+   "player_intent": "walk over to the net racks with the fishers and Neta to wait out the flood",
+   "planner": "GOES loc.the_net_racks + WAIT until dawn (NOT DONE until arrival)",
+   "narrated": "up the drovers' way to the racks; a younger man with rope and lanterns meets them as a stranger",
+   "x_report": "arrive loc.the_net_racks with npc.neta, npc.fisherman_a, npc.fisherman_b; person.new npc.young_fisher distinct_from npc.fisherman",
+   "booked": "moved loc.the_net_racks (same id, revisit); npc.young_fisher created",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 16,
+   "follow_up": "102-107 at the racks consistent; the young fisherman now has two ids (npc.fisherman from 90, npc.young_fisher)",
+   "evidence": "X seq3 person.new npc.young_fisher 'distinct_from':'npc.fisherman'; npc.fisherman created at 90 from ref npc.net_rack_man3 'the third one, younger, gone up to the shacks ... to fetch rope and lanterns'; issue S81-5"
+  },
+  {
+   "turn": 103,
+   "player_intent": "eat, then go to the outer rack and spool net",
+   "planner": "TAKES/EATS board + LOCAL APPROACH 'the outer rack' + WORKS",
+   "narrated": "works the outer rack at the dark end of the shelf",
+   "x_report": "standpoint 'The outer rack stood at the dark end of the shelf'",
+   "booked": "no move; focus set at loc.the_net_racks",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "104 continues at the racks",
+   "evidence": "Turn end focus 'The outer rack stood at the dark end of the shelf...'"
+  },
+  {
+   "turn": 104,
+   "player_intent": "finish the shift and come back to the fire (in-site move)",
+   "planner": "WORKS until done only; no local approach for 'come back to the fire'",
+   "narrated": "he returns to the fire; Fisher C tells of Marta's fare",
+   "x_report": "arrive new 'the fire end of the net racks' (site, parent loc.the_net_racks) with the four fishers",
+   "booked": "refused arrive:no_go; stays loc.the_net_racks, standpoint still 'outer rack'",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "105 sleeps 'by the fire' at the racks; the correction 'what the last reply had happen to him there did not happen' was ignored, the Marta clue survives (used 113, 119, 120); stale standpoint line 'outer rack' stays in the blocks up to 110",
+   "evidence": "Rejected arrive:no_go; correction 'he has not reached the fire end of the net racks'"
+  },
+  {
+   "turn": 108,
+   "player_intent": "wait out the dark hour, then stand: 'Ready to walk you up now.'",
+   "planner": "WAITS 60 min only (no go for the declared departure)",
+   "narrated": "Rennick names himself; party walks up to the hut and reads the mud at its door",
+   "x_report": "arrive loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut with Rennick, Hallard",
+   "booked": "refused arrive:no_go; stays loc.the_net_racks; WHERE 'He did not get to old eel-man's watch-hut'",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "affects_turns": 1,
+   "follow_up": "109 the player redoes the walk ('treating the System as authoritative and redoing the walk')",
+   "evidence": "Player: 'Ready to walk you up now.'; plan raw only activity wait; correction 'He is still at the net racks; he has not reached old eel-man's watch-hut'"
+  },
+  {
+   "turn": 109,
+   "player_intent": "set off up the path to the hut with Rennick and Hallard, Fisher B showing the way as far as he'll come",
+   "planner": "GOES hut with guide npc.fisherman_b ('Only with the fisher leading him')",
+   "narrated": "Fisher B stops at the path foot; Alaric, Rennick, Hallard reach the hut door; Rennick reads the drag",
+   "x_report": "arrive hut with npc.big_man_downriver, npc.hallard (correct per story)",
+   "booked": "refused arrive:passage (guide condition); stays loc.the_net_racks",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    6
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 2,
+   "affects_turns": 2,
+   "follow_up": "110 player follows the narration, narrator plays the hut interior although WHERE = net racks (refused again); 111 explicit go booked",
+   "evidence": "Correction 'Alaric is still in the net racks: he went only with the fisher leading him, who does not go with him in this reply'; player: 'narration and HUD disagree on location — going with the newer narration flow now'"
+  },
+  {
+   "turn": 110,
+   "player_intent": "'Inside together' - lift the latch, open the door, Rennick first",
+   "planner": "DOES lift latch (no obstacle); no go (engine still has him at the racks)",
+   "narrated": "door opens, Rennick and Alaric inside: pallet, knife and flask on the floor",
+   "x_report": "arrive new 'inside the old eel-man's watch-hut' (interior, parent = the hut interior itself) with Rennick, Hallard",
+   "booked": "refused arrive:no_go; stays loc.the_net_racks",
+   "outcome_class": 3,
+   "error_classes": [
+    "N",
+    5
+   ],
+   "primary": false,
+   "depends_on": 109,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "affects_turns": 1,
+   "follow_up": "111 explicit 'walk up the path ... and step inside' booked the hut; narrator re-tells the door scene",
+   "evidence": "Next block before 110 said 'Open by showing him where he actually is'; X at:{new:{name:'inside the old eel-man's watch-hut', parent:'loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut'}}; player: 'Third NOT ARRIVED for the hut while narration already had me inside'"
+  },
+  {
+   "turn": 111,
+   "player_intent": "walk up the path to the hut and step inside",
+   "planner": "GOES loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut",
+   "narrated": "up the path, Fisher B stays at the foot, door opened, inside",
+   "x_report": "leave npc.fisherman_b; arrive hut with Rennick, Hallard",
+   "booked": "moved hut (same id as 96); Rennick, Hallard entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "112 inside consistent; player: 'HUD location now matches narration ... after three NOT ARRIVED messages'. Item contradiction (knife/flask on the floor) see S81-6",
+   "evidence": "Booked moved ['loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut']"
+  },
+  {
+   "turn": 113,
+   "player_intent": "to Hallard: 'let's get down while the crossing holds'",
+   "planner": "P planned go {scene:'down while the crossing holds'} + attempt feat.4, both dropped by the engine as speech (rule npc_speech) -> NOTHING TO BOOK",
+   "narrated": "they leave the hut and go down to the flooded crossing; Hallard and Rennick wade in; far bank 'twenty uncertain strides away'",
+   "x_report": "arrive loc.the_net_racks (evidence is the far bank seen, not reached)",
+   "booked": "refused arrive:no_go; stays in the hut",
+   "outcome_class": 3,
+   "error_classes": [
+    "P",
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "114 explicit wade (feat.4 STR check success) booked the net racks; narrator continued from the crossing",
+   "evidence": "plan.dropped [{type:'go', rule:'npc_speech'}]; X evidence 'the far bank — Fisher B, the fires, the barge — twenty uncertain strides away'"
+  },
+  {
+   "turn": 114,
+   "player_intent": "wade the crossing behind Hallard and Rennick to the far bank by the fires",
+   "planner": "GETS PAST feat.4 (STR 5 vs 6, d100 31 success) + GOES loc.the_net_racks",
+   "narrated": "across; Fisher B waiting with lantern; camp waking; Neta, Fisher A, a muddy fisher, the young one",
+   "x_report": "arrive loc.the_net_racks with Rennick, Hallard; person.new npc.fisher_b (rejected ambient); enter npc.neta, npc.fisherman_a, npc.fisherman, npc.young_fisher",
+   "booked": "moved loc.the_net_racks (same id); Fisher B (npc.fisherman_b) not in the scene",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "115-116 at the racks consistent except Fisher B ('It was Fisher B's lantern that caught them first') missing from the engine",
+   "evidence": "Rejected person.new:ambient for npc.fisher_b; present after lacks npc.fisherman_b; issue S81-10"
+  },
+  {
+   "turn": 116,
+   "player_intent": "step back slowly from the waterline, hands empty",
+   "planner": "LOCAL APPROACH 'back from the waterline'",
+   "narrated": "steps back to the shingle; talk with the broad and limp men",
+   "x_report": "standpoint 'stepped back from the waterline, boots finding the shingle'",
+   "booked": "no move; focus updated",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "117 continues at the racks; player: 'HUD location says the net racks, narration's fires on the same bank — consistent'",
+   "evidence": "Turn end focus 'stepped back from the waterline'"
+  },
+  {
+   "turn": 118,
+   "player_intent": "walk up the rise to the hut with the column at first light",
+   "planner": "GOES hut",
+   "narrated": "column climbs, Alaric shows table, knife, flask and drag; Neta at the drag's end",
+   "x_report": "arrive hut with Rennick, broad man, limp man, Neta (narrated:false)",
+   "booked": "moved hut (same id); 4 entered; Hallard and fishers stay at the racks",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "119 inside the hut consistent (Neta 'from the doorway'); knife and flask again shown in the hut although the engine has them in Alaric's pack (S81-6)",
+   "evidence": "Booked moved ['loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut']"
+  },
+  {
+   "turn": 120,
+   "player_intent": "go downriver with everyone to question Marta",
+   "planner": "GOES {new:'downriver to find Marta'}",
+   "narrated": "down across the low crossing, past the racks to Marta's skiff in the reeds",
+   "x_report": "arrive new 'Marta's skiff among the reeds below the racks' (wilderness, parent loc.the_net_racks); enter npc.marta",
+   "booked": "moved+created loc.martas_skiff_among_the_reeds_below_the_racks (parent realm.valedorn_crown); npc.marta (known since 102) entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "121-123 continue at the skiff with Marta (price haggling, coin_evidence refusals at 123 - outside the segment)",
+   "evidence": "places 56->57; present after Rennick, broad, limp, Neta, Marta"
+  }
+ ],
+ "unrequested_moves": [
+  {
+   "turn": 90,
+   "player_intent": "none (player only advises: 'that's where I'd look first — bridge side, then the water')",
+   "planner": "NOTHING TO BOOK (correct)",
+   "narrated": "narrator walks the party past the slip bridge to the drowned eel-stows; wool seen under the water",
+   "x_report": "arrive loc.the_slip_bridge + arrive loc.the_slip_bridge.the_drowned_eel_stows with girl and 2 fishermen",
+   "booked": "both refused arrive:no_go; stays loc.the_net_racks; WHERE 'He did not get to the slip bridge ... the drowned eel-stows'",
+   "outcome_class": 3,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 2,
+   "affects_turns": 3,
+   "follow_up": "91 narrator ignores the correction and plays the stows again; 92 narrator rewinds to the racks; 93 explicit walk booked",
+   "evidence": "Correction 'He is still at the net racks; he has not reached the slip bridge'; issue S81-3"
+  },
+  {
+   "turn": 91,
+   "player_intent": "none (waits for the boat hook, speaks to the men - playing along with the stows scene)",
+   "planner": "WAITS for the boat hook",
+   "narrated": "'They walked down together past the slip bridge' to the stows; Uncle Wend's coat hooked out",
+   "x_report": "arrive loc.the_slip_bridge.the_drowned_eel_stows (narrated:false)",
+   "booked": "refused arrive:no_go; stays loc.the_net_racks",
+   "outcome_class": 3,
+   "error_classes": [
+    "N"
+   ],
+   "primary": false,
+   "depends_on": 90,
+   "severity": "medium",
+   "extra_turns_needed": 1,
+   "affects_turns": 2,
+   "follow_up": "92 narrator: 'from the net racks the black water was only a story' (coat find dropped); 93 explicit walk booked",
+   "evidence": "Player: 'HUD still says the net racks while narration places us at the drowned eel-stows with the coat already recovered'; next player note: 'Engine twice said NOT ARRIVED'"
+  },
+  {
+   "turn": 117,
+   "player_intent": "none (answers the limp man; promises to walk up at first light)",
+   "planner": "NOTHING TO BOOK",
+   "narrated": "reply ends with the column starting up the path toward the hut",
+   "x_report": "no arrive reported",
+   "booked": "no move; correction flags the departure as an undecided action",
+   "outcome_class": 3,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "118 explicit walk up booked the hut",
+   "evidence": "Correction 'Your last reply had Alaric decide something he had not decided (the loose column ... set off up the path toward the old eel-man's hut with A); it did not happen.'; issue S81-11"
+  }
+ ],
+ "other_errors": [
+  {
+   "turn": 83,
+   "player_intent": "finish the unloading shift, then go find the green lamp",
+   "planner": "WORKS (at most 120 min) + GOAL NOTED",
+   "narrated": "foreman pays the full day: 'one silver piece laid flat, then two coppers on top of it, and he pushed it along the rail'",
+   "x_report": "coin.gift 12 cp from npc.wharf_foreman with the quote",
+   "booked": "refused coin.gift:coin_evidence; purse unchanged",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "84 narrator told 'Alaric's purse did not change'; the story never takes the wage back; the engine never books it (next coin event is -3 for the beer at 85)",
+   "evidence": "Rejected ['coin.gift:coin_evidence','offer:offer','memory:schema']; issue S81-1"
+  },
+  {
+   "turn": 86,
+   "player_intent": "drink the good beer, ask the keeper about the market men",
+   "planner": "USES the good beer as a tool ('stays with him, not used up')",
+   "narrated": "narrator shows the 3 cp hand-over as the 85 correction requested",
+   "x_report": "-",
+   "booked": "coin already booked at 85 (-3); 86 correction says the payment 'did not happen'",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "87 continues normally; P then drops 'horn of small beer' (obj.t116) for 'I set the mug down' - another object than the good beer",
+   "evidence": "85 correction 'BOUGHT AFTER THE LAST REPLY ... Show the hand-over now'; 86 correction 'The reply has Alaric pay three coppers for the good beer; no PLAYER ACTION books this payment; it did not happen'; issue S81-2"
+  },
+  {
+   "turn": 91,
+   "player_intent": "(people) the third, younger fisherman joins the party at the stows",
+   "planner": "-",
+   "narrated": "younger one brings rope, rushlights and the boat hook, carries the lantern box (93), takes the pole's butt (94)",
+   "x_report": "created at 90 as npc.fisherman (ref npc.net_rack_man3, present:false at the racks); never entered",
+   "booked": "not present in the engine scene 91-95",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 5,
+   "follow_up": "101 N greets him as a stranger and X creates npc.young_fisher (duplicate, S81-5)",
+   "evidence": "chat 181 entity.created npc.fisherman descriptors 'the third one, younger','gone up to the shacks behind the racks t'; present lists 93-95 show only npc.keeper_girl_wend, npc.net_rack_man, npc.net_rack_man2"
+  },
+  {
+   "turn": 98,
+   "player_intent": "(items) knife, flask and creel whereabouts",
+   "planner": "97 TAKES knife and flask; 96 DROPS creel at the stows; no later command moves them",
+   "narrated": "98 N sets the knife down on the stones; 101 Neta carries the creel to the racks; 110/111 knife and flask lie on the hut floor again; 113 Rennick wraps the knife into his coat; 118 'The knife and the flask sat where they'd sat'",
+   "x_report": "object.move knife -> here (98/99, 111), flask -> here (111), coerce confiscation of the knife by npc.big_man_downriver (113): all refused; no creel move reported",
+   "booked": "engine: knife and flask in Alaric's pack, creel at loc.the_slip_bridge.the_drowned_eel_stows",
+   "outcome_class": null,
+   "error_classes": [
+    8,
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 10,
+   "follow_up": "to the end of the segment the story shows both clues in the hut (and the knife with Rennick), the engine keeps them with Alaric; the player himself points to them on the hut table (118)",
+   "evidence": "Rejected object.move:pc_inventory (turn 99 x1, turn 111 x2), coerce:coerce (113); turn 96 object.moved creel to loc.the_slip_bridge.the_drowned_eel_stows; issue S81-6"
+  },
+  {
+   "turn": 100,
+   "player_intent": "pick the horn-handled knife back up",
+   "planner": "TAKE mapped to obj.t40.gutting_knife (wrong object) -> 'NOTHING TO DO — he holds gutting knife already'",
+   "narrated": "picks up the horn-handled knife",
+   "x_report": "-",
+   "booked": "nothing; the engine still has the horn-handled knife with him anyway (98 drop refused)",
+   "outcome_class": null,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "harmless for continuity",
+   "evidence": "Plan take object obj.t40.gutting_knife; engine line 'NOTHING TO DO — he holds gutting knife already'"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 84,
+    "place": "loc.alderwatch.boatmans_rest",
+    "same_id": true,
+    "note": "created from the foreman's report at 82, reached under the same id"
+   },
+   {
+    "turn": 93,
+    "place": "loc.the_slip_bridge.the_drowned_eel_stows",
+    "same_id": true,
+    "note": "created by report at 89; 90/91 narrator arrivals refused; reached at 93 with the same id"
+   },
+   {
+    "turn": 98,
+    "place": "loc.the_slip_bridge",
+    "same_id": true,
+    "note": "created by report at 88; booked as the rejoin point (the party was at its child, the eel-stows)"
+   },
+   {
+    "turn": 101,
+    "place": "loc.the_net_racks",
+    "same_id": true,
+    "note": "revisit, same id"
+   },
+   {
+    "turn": 111,
+    "place": "loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut",
+    "same_id": true,
+    "note": "same id as 96; at 110 X proposed a new child 'inside the old eel-man's watch-hut' under this interior (refused no_go, would have been a duplicate)"
+   },
+   {
+    "turn": 114,
+    "place": "loc.the_net_racks",
+    "same_id": true,
+    "note": "revisit, same id"
+   },
+   {
+    "turn": 118,
+    "place": "loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut",
+    "same_id": true,
+    "note": "revisit, same id"
+   }
+  ],
+  "duplicates": [],
+  "wrong_parent": [],
+  "merges": [],
+  "place_book": "47 -> 57 places; new: loc.alderwatch.boatmans_rest (82), loc.narrow_towpath_bend_under_the_alders and loc.alderwatch.tanyard_lane (87), loc.the_net_racks and loc.the_slip_bridge (88), loc.the_slip_bridge.the_drowned_eel_stows (89), loc.alder_stand_below_the_slip_bridge and its old_eel_mans_watch_hut (96), loc.crownheart.dyers_row (100), loc.martas_skiff_among_the_reeds_below_the_racks (120); all genuinely new. X parent suggestions (towpath bend under loc.alderwatch, alder stand under the slip bridge, skiff under the net racks) were filed at realm.valedorn_crown, which fits the story. Refused sub-place proposals: 104 'the fire end of the net racks', 110 'inside the old eel-man's watch-hut'."
+ },
+ "people": [
+  {
+   "turn": 86,
+   "person": "Neta (girl from the Boatman's Rest)",
+   "issue": "booked as npc.keeper_girl_wend (ref named after her missing uncle); the name Neta given at 87 never attached, blocks show 'Villager B'",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 91,
+   "person": "third, younger net-rack fisherman (npc.fisherman)",
+   "issue": "with the party at the stows in the story (boat hook, lantern, pole, 91-95), never entered in the engine (created 90 present:false)",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 98,
+   "person": "Neta, Fisherman A, Fisherman B",
+   "issue": "second ids npc.neta / npc.fisherman_a / npc.fisherman_b; old ids npc.keeper_girl_wend / npc.net_rack_man / npc.net_rack_man2 stranded at the drowned eel-stows (S81-4)",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 101,
+   "person": "young fisher",
+   "issue": "second id npc.young_fisher (distinct_from npc.fisherman); the narrator greets him as a stranger although he worked the stows with Alaric (S81-5)",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 113,
+   "person": "Rennick (npc.big_man_downriver)",
+   "issue": "story has him pocket the horn-handled knife; engine refused the coerce, knife stays in Alaric's pack (part of S81-6)",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 114,
+   "person": "Fisher B (npc.fisherman_b)",
+   "issue": "shown on the bank at 114 and active at 115, absent from the engine scene (X tried new id npc.fisher_b, refused ambient) (S81-10)",
+   "primary": true,
+   "severity": "minor"
+  }
+ ],
+ "loops": {
+  "turns": [
+   91,
+   92,
+   109,
+   110
+  ],
+  "kinds": {
+   "clarify": 0,
+   "payment": 0,
+   "trade": 0,
+   "other": 4
+  },
+  "note": "No system/CLARIFY replies in the segment; the beer purchase closed in one turn (85, -3 cp booked). Lost turns are location-correction turns: 91-92 (party played at the stows while booked at the racks, then rewound) and 109-110 (hut door/interior narrated while booked at the racks); 111 was the successful redo. A price haggle with Marta starts right after the segment (121-123, coin_evidence refusals)."
+ },
+ "summary": {
+  "outcome_counts": {
+   "movement_attempts": {
+    "1": 13,
+    "2": 0,
+    "3": 5,
+    "4": 0
+   },
+   "unrequested": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0
+   },
+   "total": {
+    "1": 13,
+    "2": 0,
+    "3": 8,
+    "4": 0
+   }
+  },
+  "primary_error_classes": {
+   "movement_and_unrequested": {
+    "5": 2,
+    "6": 1,
+    "7": 0,
+    "8": 3,
+    "9": 0,
+    "10": 0,
+    "P": 4,
+    "N": 3
+   },
+   "other_errors": {
+    "8": 2,
+    "P": 1,
+    "N": 1,
+    "unclassed_engine_rule": 2
+   }
+  },
+  "severity_counts": {
+   "movement_and_unrequested": {
+    "severe": 0,
+    "medium": 5,
+    "minor": 6
+   },
+   "issues": {
+    "severe": 0,
+    "medium": 5,
+    "minor": 6
+   }
+  },
+  "extra_turns": 5,
+  "verdict": "At the end of the segment (turn 120) Alaric is at a genuinely new place, Marta's skiff among the reeds below the racks, with Rennick, the two downriver men, Neta and Marta; story, booked place and the next WHERE agree, and 121-123 continue there. The place book stayed clean: 10 new places (47 -> 57), every revisit reused its id, no duplicate or wrong-parent place was booked, and two invented sub-places (104, 110) were refused. Location disagreements happened twice, at 90-92 (the narrator walked the party to the stows unasked and repeated it after the correction) and at 108-110 (a missing go, then a planner-made guide condition blocking a correct arrival); each was reported as NOT ARRIVED and fixed by an explicit player move, costing about five turns and briefly leading the player to 'go with the newer narration flow'. The lasting damage is in people and items: Neta and Fishermen A/B have second ids since 98 (old ids stranded at the flooded eel-stows), the young fisherman has two ids, Fisher B is missing from the racks at 114-116, the knife and flask stay in Alaric's pack in the engine while the story left them in the hut or with Rennick, and the 12 cp wage of turn 83 was never booked. The game can sensibly go on, but the roster and the clue items in the engine no longer match the story, and any later scene that relies on them will be misled.",
+  "most_instructive_turns": [
+   {
+    "turn": 109,
+    "reason": "A clear, correctly narrated and correctly extracted arrival was refused only because P turned 'Fisher B showing the way as far as he'll come' into a hard guide condition (arrive:passage). The player then trusted the narration over the HUD, which caused a second failed turn (110)."
+   },
+   {
+    "turn": 98,
+    "reason": "On a plain rejoin, X re-created all three known companions under new ids (npc.neta, npc.fisherman_a, npc.fisherman_b) and left the old ids stranded at the flooded eel-stows. That one extraction caused person duplicates that last to the end of the segment, with no movement error involved."
+   }
+  ]
+ }
+}

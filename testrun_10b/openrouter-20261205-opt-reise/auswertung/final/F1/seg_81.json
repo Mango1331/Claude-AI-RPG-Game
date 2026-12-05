@@ -1,0 +1,735 @@
+{
+ "run": "F1",
+ "segment": "81-120",
+ "turns_in_segment": 40,
+ "issues": [
+  {
+   "id": "S81-1",
+   "first_turn": 80,
+   "turns_affected": [
+    80,
+    81
+   ],
+   "category": "COMPANION_LOST",
+   "carried": true,
+   "mechanism": "t80 arrive delta at the new slope carried with:[npc.ansel_marsh] but only npc.greybeard_at_the_pinch was booked present (t80 HERE NOW 'Bandit E' only); X 'enter npc.ansel_marsh' at t81 set him at loc.slope_above_the_ford_road_pinch_on_the_quarry_road again.",
+   "component": "X+ENGINE",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t80 present_after ['bandit [npc.greybeard_at_the_pinch]']; t81 X enter npc.ansel_marsh 'from the sacks, flat and low'; t81 entity.updated npc.ansel_marsh at=loc.slope_above_the_ford_road_pinch_on_the_quarry_road"
+  },
+  {
+   "id": "S81-2",
+   "first_turn": 82,
+   "turns_affected": [
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ],
+   "category": "LOOP",
+   "mechanism": "Toll/payment loop at the pinch: Corb's named toll offer was rejected (rule offer, 'a price the reply does not name') although the reply says 'Three coppers for the road'; spoken handovers at t83/t86 became NOT PAID cards (dec.pay.t78.1, t80.1, t80.2) that only standalone '#pay' messages settle; t85 the planner failed twice (pay amount_cp 100 for 'One silver', 1 silver = 10 cp) -> 'NOT EXECUTED — planner failed'; t87/t88 spent on #pay; t89 X flagged the already-paid handovers as overreach and the correction says they 'did not happen'.",
+   "component": "P+ENGINE:pay_card/offer+X",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 3,
+   "evidence": "t82 CORR 'PRICE CONTRACT: Corb named no binding total'; t85 plan.error 'amount_cp 100 is not the coin his words \"One silver\" hand over (10 cp)'; t87 'PAID — 10 cp (1 Silver) to Hurst ... Wallet 108 cp → 98 cp'; t88 'PAID — 3 cp to Corb ... Wallet 98 cp → 95 cp'; t89 CORR 'the silver handed palm to palm to Hurst ... it did not happen'"
+  },
+  {
+   "id": "S81-3",
+   "first_turn": 97,
+   "turns_affected": [
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    120,
+    121
+   ],
+   "category": "OTHER",
+   "mechanism": "X tags deltas with the parent place as scene (loc.wickhorn_quarry_yard, loc.cutters_rest) while Alaric is booked in the sub-place (low shed / taproom); ENGINE:scene_context rejects them ('the narrative setting is not the location reached at this step') and the next WHERE says 'Part of the last reply was told at a place he did not reach: none of it happened' although he never left; lost: t97 sign thread (singing block in the cutting), t99 bottle hand-off to npc.ottels_woman, t101 bottle object.move, t120 glow sign thread (the hook the player follows at t121); the engine keeps the bottle with npc.ottel while the story hides it under the back-house floor slab (t99/t101/t104) and later 'in the shed' (t108/t110).",
+   "component": "X+ENGINE:scene_context",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "t97/t99/t101 CORR 'Alaric remains at low shed by the inner wall of the quarry yard. The other scene was not reached'; t120 CORR 'Alaric remains at taproom of Cutter's Rest. The other scene was not reached'; player notes t97 'Engine noted a NOT ARRIVED last turn but the narration now places me correctly in the shed', t101 'Engine keeps flagging NOT ARRIVED at the shed', t120 'the odd engine refusal seems a location slip'"
+  },
+  {
+   "id": "S81-4",
+   "first_turn": 104,
+   "turns_affected": [
+    104,
+    105
+   ],
+   "category": "OTHER",
+   "mechanism": "X reported arrive at loc.ottels_gate for an in-yard step ('crossed the yard low and quick and put his back to the wall beside Ottel's doorway'); ENGINE:no_go refused it correctly (cls not_chosen), but scene_context then dropped 5 learn, 1 fact (bottle hiding place) and 2 thread deltas (Ottel's plan 'come first light that barrow rolls', renewed paid offer thread.t90.1) as 'ambiguous local scene after an unconfirmed arrival', and the correction tells the narrator 'what the last reply had happen to him there did not happen'.",
+   "component": "X+ENGINE:no_go/scene_context",
+   "severity": "medium",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t104 X arrive at loc.ottels_gate narrated:true; rejected arrive:no_go + 8x scene_context; end.dropped {learn:5, fact:1, thread:2}; next WHERE 'He did not get to Ottel's gate ... nothing the last reply told of him at Ottel's gate happened'; player note 'Engine again flagged NOT ARRIVED at the gate even though narration shows the talk landing'"
+  },
+  {
+   "id": "S81-5",
+   "first_turn": 99,
+   "turns_affected": [
+    99,
+    100,
+    101,
+    102,
+    103,
+    104
+   ],
+   "category": "CLOCK_DRIFT",
+   "mechanism": "t99 narrator ran the day from morning to mid-afternoon inside an intent.set turn; X time delta 240 min rejected by ENGINE:time_authority (engine stays 11:12); t102 narrates 'full dark' inside a 120-min wait (engine 15:07); drift of about 4-5 h until the t105 'wait until dawn' (878 min -> Day 3 06:00) re-synchronised.",
+   "component": "N+ENGINE:time_authority",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t99 rejected time:time_authority 'No chosen activity or established event accounts for this elapsed time'; HUD Day 2 15:07/15:22 at t103/t104; player note at t104 'HUD time reads 15:22 afternoon while narration runs full dark — persistent time conflict'; t105 'it is now Day 3, 06:00'"
+  },
+  {
+   "id": "S81-6",
+   "first_turn": 102,
+   "turns_affected": [
+    102,
+    103,
+    104,
+    105,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+   ],
+   "category": "PERSON_DUPLICATE",
+   "mechanism": "The grey-cloaked young watcher gets three ids: t97 X person.new npc.grey_cloak_traveller -> entity npc.traveller (present:false, at realm); t102 the same man returning ('Cloak man didn't come back alone' t100) is created again as npc.road_walker -> npc.traveller_2; t115 the grey cloak at Cutter's Rest becomes a third id npc.grey_cloak (story leaves this one open at t113 'two of them — or one', but t123 Ansel and the player treat him as the yard asker); facts, awareness and threads are split over the ids.",
+   "component": "X",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "entity.created npc.traveller (descriptor npc.grey_cloak_traveller) t97; entity.created npc.traveller_2 (descriptor npc.road_walker) t102; entity.created npc.grey_cloak t115 'first saw {pc} at taproom of Cutter's Rest'; t123 player note 'grey cloak matches the unnamed yard asker'"
+  },
+  {
+   "id": "S81-7",
+   "first_turn": 102,
+   "turns_affected": [
+    102,
+    103,
+    104,
+    105
+   ],
+   "category": "PERSON_STRAY",
+   "mechanism": "npc.traveller_2 was entered into the scene and set at loc.wickhorn_quarry_yard.low_shed_by_the_inner_wall_of_the_quarry_yard although the story has him outside at Ottel's gate; the engine records 'first saw {pc} at low shed' and pc appearance as witnessed although t103 keeps Alaric hidden (aware->unaware delta rejected by world_rule); no leave delta when he walks off at t104 ('Gone.'), so he stays in HERE NOW through t105.",
+   "component": "X+ENGINE:world_rule",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t102 entity.updated npc.traveller_2 at=low shed; t104 rejected aware:world_rule 'already noticed Alaric (suspicious); only declared stealth can make it lose track'; t104/t105 present_after still lists 'traveller [npc.traveller_2]'"
+  },
+  {
+   "id": "S81-8",
+   "first_turn": 110,
+   "turns_affected": [
+    110,
+    111,
+    112,
+    113
+   ],
+   "category": "PERSON_DUPLICATE",
+   "mechanism": "Ottel's woman (npc.ottels_woman) was left in the low-shed sub-place at t106 ('his woman at the gate'), so she is not in the yard's HERE NOW at t109; 'the woman from the gate ... with a basket of last night's bread' at t110 is created as new npc.gate_woman (probable same person).",
+   "component": "X+BOARD",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t106 entity.updated npc.ottels_woman at=low shed; t109 'the gate hung open ... with a woman already gone back to her work somewhere inside'; t110 X person.new npc.gate_woman 'a woman from the quarry gate with a basket of last night's bread'"
+  },
+  {
+   "id": "S81-9",
+   "first_turn": 94,
+   "turns_affected": [
+    94,
+    95,
+    98,
+    104,
+    109,
+    110
+   ],
+   "category": "OTHER",
+   "mechanism": "Narrator shows the missing Master Hobb at work in the yard at t94 (X enter npc.master_hobb at loc.wickhorn_quarry_yard; Ottel: 'Four days nobody's seen him'), then t95-t104 dialogue treats Hobb as still missing/taken; t109-t110 Hobb is at work again with nobody remarking; the shed sub-place HERE NOW never lists Hobb, so the narrator is not reminded.",
+   "component": "N+BOARD",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t94 'Master Hobb stood over the levers'; t95 Ottel 'Hobb walks out of my quarry and doesn't come back'; t104 woman 'Hobb's either run from them or been taken by them, and nobody in this yard knows which'; t109 present_after 'Master Hobb [npc.master_hobb]'"
+  },
+  {
+   "id": "S81-10",
+   "first_turn": 96,
+   "turns_affected": [
+    96,
+    97
+   ],
+   "category": "OTHER",
+   "mechanism": "Ottel 'counted out four copper into Alaric's palm'; X coin.gift 4 cp rejected by ENGINE:coin_evidence ('a gift needs the exact words of a current handover with its full amount'); correction tells the narrator 'Alaric's purse did not change' — story and purse differ by 4 cp from here on.",
+   "component": "ENGINE:coin_evidence",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "t96 prose 'counted out four copper into Alaric's palm — old coins, worn thin, the count plain: four'; rejected coin.gift:coin_evidence; CORR 'the 4 cp from npc.ottel in the last reply were not booked'"
+  },
+  {
+   "id": "S81-11",
+   "first_turn": 118,
+   "turns_affected": [
+    118,
+    119
+   ],
+   "category": "NARRATOR_INVENTION",
+   "mechanism": "Narrator had Alaric's coin go to the cook for the milk ('near his ear as the coin went') without a player action; X overreach -> correction; t119 the player pays explicitly (offer.accept 2 cp).",
+   "component": "N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t118 CORR 'Your last reply had Alaric decide something he had not decided (two coppers for the cup of milk ...)'; t119 'ACCEPTS the offer — hot milk ... for 2 cp; he pays the cook'"
+  },
+  {
+   "id": "S81-12",
+   "first_turn": 115,
+   "turns_affected": [
+    115
+   ],
+   "category": "PLANNER_MISREAD",
+   "mechanism": "'I stroll in out of the rain' was planned as a local scene target {scene:'into the taproom'} (relation enter) and the authority line read 'going inside is not this step'; narrator went in anyway, X reported the new interior and the engine booked it, so no consequence.",
+   "component": "P+ENGINE:local_template",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t115 engine line 'GOES — to into the taproom: show where he actually gets – up to it, out in the open of Cutter's Rest; going inside is not this step'; booked moved loc.cutters_rest.taproom_of_cutters_rest"
+  }
+ ],
+ "movement_attempts": [
+  {
+   "turn": 83,
+   "player_intent": "toss 3 cp to Corb and roll the cart past the pinch",
+   "planner": "pay card dec.pay.t78.1 (NOT PAID) + LOCAL APPROACH 'past the pinch' (stays at slope)",
+   "narrated": "Hurst steps into the lane and refuses the coin; 'The coin sat in Alaric's palm. The lane sat blocked.'",
+   "x_report": "no move; standpoint 'The coin sat in Alaric's palm. The lane sat blocked.'",
+   "booked": "stays loc.slope_above_the_ford_road_pinch_on_the_quarry_road",
+   "outcome_class": 2,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "t84-t89 negotiation at the same slope (payment loop S81-2); t90 continues to Ottel's gate.",
+   "evidence": "Turn end focus 'The lane sat blocked.'; next WHERE 'slope above the ford road pinch on the quarry road', Hurst ENGAGED"
+  },
+  {
+   "turn": 90,
+   "player_intent": "push the cart on down the lane to Ottel's gate",
+   "planner": "journey.continue to loc.ottels_gate (roam)",
+   "narrated": "past the pinch and the loose cobbles, 'then the gate was there in front of them ... a lantern with a horn pane'",
+   "x_report": "leave npc.hurst, leave npc.greybeard_at_the_pinch; arrive loc.ottels_gate with [npc.ansel_marsh]",
+   "booked": "moved loc.ottels_gate (existing id, created t64); Ansel entered; bandits stay at the slope",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "t91 Ottel and his woman come out at the gate (npc.ottel same id, npc.ottels_woman new); t92-t93 bottle handed over at the gate.",
+   "evidence": "Booked moved ['loc.ottels_gate']; next WHERE 'Ottel's gate (Valedorn Crown)'"
+  },
+  {
+   "turn": 94,
+   "player_intent": "follow Ottel through the gate into the yard and report",
+   "planner": "go loc.wickhorn_quarry_yard guided by npc.ottel",
+   "narrated": "through the plank gate into the quarry yard (Hobb at the levers), Ottel steers him into a low shed against the inner wall; bottle into a niche",
+   "x_report": "arrive loc.wickhorn_quarry_yard with [ottel, ansel, ottels_woman]; enter npc.master_hobb; arrive new interior 'low shed by the inner wall of the quarry yard' (parent loc.wickhorn_quarry_yard)",
+   "booked": "moved loc.wickhorn_quarry_yard -> loc.wickhorn_quarry_yard.low_shed_by_the_inner_wall_of_the_quarry_yard (created); places 45->46",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "t95-t105 continue in the shed consistently; Hobb stays in the parent yard and drops out of the narrator's view (S81-9).",
+   "evidence": "Booked moved ['loc.wickhorn_quarry_yard','loc.wickhorn_quarry_yard.low_shed_by_the_inner_wall_of_the_quarry_yard']; next WHERE 'low shed by the inner wall of the quarry yard'"
+  },
+  {
+   "turn": 98,
+   "player_intent": "after the grey cloak leaves, step back to Ottel and report",
+   "planner": "wait only",
+   "narrated": "waits in the shed dark; Ottel crosses to the shed door and they talk there",
+   "x_report": "no move",
+   "booked": "stays in the low shed",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "t99 talk continues in the shed.",
+   "evidence": "'Alaric waited in the shed dark ... until Ottel's flat hand dropped and he crossed the yard's mud to the shed door'"
+  },
+  {
+   "turn": 101,
+   "player_intent": "find Ottel in the yard and report the two walkers",
+   "planner": "nothing to book",
+   "narrated": "Ottel under the back-house eave, then 'came under the shed roof proper'",
+   "x_report": "no move; bottle object.move tagged scene loc.wickhorn_quarry_yard (rejected scene_context)",
+   "booked": "stays in the low shed; false 'other scene was not reached' correction (S81-3)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "t102 player settles back into the shed corner; narrator continues there.",
+   "evidence": "t101 CORR 'Alaric remains at low shed by the inner wall of the quarry yard. The other scene was not reached'"
+  },
+  {
+   "turn": 104,
+   "player_intent": "wait for the grey cloak to leave, then slip over to Ottel and share the tell",
+   "planner": "wait only (no local approach)",
+   "narrated": "'crossed the yard low and quick and put his back to the wall beside Ottel's doorway'; long talk with Ottel, Ansel and the woman",
+   "x_report": "arrive loc.ottels_gate (wrong place: Ottel's doorway inside the yard is not Ottel's gate)",
+   "booked": "arrive refused arrive:no_go (not_chosen); 5 learn, 1 fact, 2 thread deltas dropped by scene_context; stays in the low shed",
+   "outcome_class": 3,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "t105 narrator resumes 'He kept the watch from the shed corner'; the barrow plan is carried by the prose though its thread was dropped; player confused ('Engine again flagged NOT ARRIVED at the gate').",
+   "evidence": "X {type:arrive, at:loc.ottels_gate, evidence:'crossed the yard low and quick and put his back to the wall beside Ottel's doorway'}; end.missed cls not_chosen; dropped {learn:5, fact:1, thread:2}"
+  },
+  {
+   "turn": 106,
+   "player_intent": "through the gate onto the gap road, pushing Ansel's barrow with Ottel",
+   "planner": "go {new:'the gap road'}",
+   "narrated": "gap road, flooded dip, 'They came up on the gap ... and the cart was there'; Dan sitting by the cart",
+   "x_report": "arrive new 'the gap on the gap road' (wilderness, parent realm.valedorn_crown) with [npc.ottel, npc.ansel_marsh]; person.new npc.cart_sitter (extraction repaired)",
+   "booked": "moved loc.the_gap_on_the_gap_road (created), places 47->48; Ottel's woman stays (set at the low shed)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "t107-t108 talk with Dan at the gap; t109 leaves Ansel and Dan there.",
+   "evidence": "Booked moved ['loc.the_gap_on_the_gap_road']; present_after Ottel, Ansel, npc.cart_sitter"
+  },
+  {
+   "turn": 109,
+   "player_intent": "go up the quarry road to the sheds with Ottel",
+   "planner": "go loc.wickhorn_quarry_yard guided by npc.ottel",
+   "narrated": "wall, open gate, yard waking, Hobb calling the heave, prints at the low shed door",
+   "x_report": "arrive loc.wickhorn_quarry_yard with [npc.ottel]; enter npc.master_hobb",
+   "booked": "moved loc.wickhorn_quarry_yard (same id); npc.ansel_marsh and npc.cart_sitter set at loc.the_gap_on_the_gap_road",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "t110-t113 in the yard; Ottel's woman re-created as npc.gate_woman (S81-8). After the segment: t121 back at the gap the HERE NOW lists only the grey cloak, t122 Ansel re-entered at a new sub-place and the narrator blends Dan's cart story into Ansel.",
+   "evidence": "t109 entity.updated npc.ansel_marsh at=loc.the_gap_on_the_gap_road; next WHERE 'Wickhorn quarry yard'"
+  },
+  {
+   "turn": 111,
+   "player_intent": "walk down to the wall bottom to look at the waiting lad",
+   "planner": "local reach 'the wall bottom, the lad waiting there'",
+   "narrated": "down the yard path along the inner wall; lad a stone's throw off",
+   "x_report": "person.new npc.gap_road_lad",
+   "booked": "stays loc.wickhorn_quarry_yard, standpoint 'the wall bottom, the lad waiting there'",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "t112-t113 talk; lad leaves (leave delta).",
+   "evidence": "Turn end focus 'the wall bottom, the lad waiting there'"
+  },
+  {
+   "turn": 114,
+   "player_intent": "walk down to the Cutter's Rest to see the grey-cloak gentleman",
+   "planner": "go loc.cutters_rest",
+   "narrated": "gap road down, the cutting half a mile on, 'The Cutter's Rest sat where the road leveled beside the water-meadows'",
+   "x_report": "arrive loc.cutters_rest (open:false)",
+   "booked": "moved via realm.valedorn_crown to loc.cutters_rest (id created t112 from the boy's report); Ottel/Hobb stay in the yard",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "t115 goes inside; player note 'Made it to the Cutter's Rest within the bell'.",
+   "evidence": "Booked moved ['realm.valedorn_crown', null, 'loc.cutters_rest']; next WHERE 'Cutter's Rest'"
+  },
+  {
+   "turn": 115,
+   "player_intent": "stroll into the taproom and sit near the fire",
+   "planner": "local {scene:'into the taproom'} relation enter; authority line 'going inside is not this step'",
+   "narrated": "'The taproom took him in with a shift of air'",
+   "x_report": "arrive new interior 'taproom of Cutter's Rest' (parent loc.cutters_rest); person.new cook, serving boy, npc.grey_cloak",
+   "booked": "moved loc.cutters_rest.taproom_of_cutters_rest (created), places 49->50",
+   "outcome_class": 1,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "t116-t120 consistent in the taproom; grey cloak gets a third id (S81-6).",
+   "evidence": "engine line 'show where he actually gets – up to it, out in the open of Cutter's Rest; going inside is not this step'; booked created loc.cutters_rest.taproom_of_cutters_rest"
+  }
+ ],
+ "unrequested_moves": [],
+ "other_errors": [
+  {
+   "turn": 85,
+   "player_intent": "pay 1 silver to Hurst and Corb's toll",
+   "planner": "failed twice: pay amount_cp 100 for 'One silver' (1 silver = 10 cp) and 100 cp toll to Corb",
+   "narrated": "system reply 'NOT EXECUTED — planner failed'",
+   "x_report": "none",
+   "booked": "nothing",
+   "outcome_class": null,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "affects_turns": 0,
+   "follow_up": "t86 player rephrases with 'one silver' and 'three coppers'; NOT PAID cards issued.",
+   "evidence": "plan.failed true, error 'amount_cp 100 is not the coin his words \"One silver\" hand over (10 cp)'"
+  },
+  {
+   "turn": 89,
+   "player_intent": "hand the silver to Hurst man to man, toll to Corb",
+   "planner": "take 'the silver' + pay with incomplete money -> NOT PAID",
+   "narrated": "silver palm to palm to Hurst, three coppers into Corb's hand (both already paid by #pay at t87/t88)",
+   "x_report": "overreach x2 (payment)",
+   "booked": "corrections: 'it did not happen' for both handovers, contradicting the paid cards dec.pay.t80.1/t80.2",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": 86,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "t90 narrator ignores the correction and the cart rolls on; money state (108->95 cp) matches the story.",
+   "evidence": "t89 CORR 'Your last reply had Alaric decide something he had not decided (the silver handed palm to palm to Hurst ...)'"
+  },
+  {
+   "turn": 96,
+   "player_intent": "describe the four men to Ottel",
+   "planner": "nothing to book",
+   "narrated": "Ottel 'counted out four copper into Alaric's palm'",
+   "x_report": "coin.gift 4 cp from npc.ottel",
+   "booked": "rejected coin.gift:coin_evidence; correction 'Alaric's purse did not change'",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "never re-mentioned; purse 4 cp below the story.",
+   "evidence": "rejected 'a gift needs the exact words of a current handover with its full amount'"
+  },
+  {
+   "turn": 97,
+   "player_intent": "watch the gate from the shed",
+   "planner": "wait",
+   "narrated": "grey cloak at the gate observed from the shed; a block in the cutting 'began faintly to sing'",
+   "x_report": "thread (sign) tagged scene loc.wickhorn_quarry_yard",
+   "booked": "rejected scene_context; next WHERE 'Part of the last reply was told at a place he did not reach: none of it happened' (recurs t99, t101 bottle object.move; t120 glow thread tagged loc.cutters_rest)",
+   "outcome_class": null,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 4,
+   "follow_up": "narrator keeps continuity each time (t98, t100, t102, t121); player notices 'NOT ARRIVED' flags.",
+   "evidence": "t97 end.dropped {thread:1}; t99 dropped {object.move:1}; t101 dropped {object.move:1}; t120 dropped {thread:1}"
+  },
+  {
+   "turn": 99,
+   "player_intent": "stay about the yard and watch",
+   "planner": "intent.set (no activity)",
+   "narrated": "morning to mid-afternoon storm in one reply; t102 'full dark' in a 120-min wait",
+   "x_report": "time 240 min",
+   "booked": "rejected time:time_authority; engine 11:12 -> 15:22 by t104 while story is night",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 5,
+   "follow_up": "t105 wait until dawn (878 min) re-synchronises to Day 3 06:00.",
+   "evidence": "player note t104 'HUD time reads 15:22 afternoon while narration runs full dark'"
+  },
+  {
+   "turn": 102,
+   "player_intent": "long watch from the shed",
+   "planner": "wait 120 min",
+   "narrated": "the same grey-cloaked young man walks up to Ottel's gate and questions the yard; Alaric hidden in the shed",
+   "x_report": "person.new npc.road_walker at loc.ottels_gate (present:false) instead of the t97 id npc.grey_cloak_traveller",
+   "booked": "new id npc.traveller_2, entered and set at the low shed; 'first saw {pc} at low shed'; not removed when he leaves at t104",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "t103-t105 he stays in HERE NOW; t115 the Cutter's Rest grey cloak becomes a third id npc.grey_cloak.",
+   "evidence": "entity.created npc.traveller_2; entity.updated at=low shed; t104/t105 present_after 'traveller [npc.traveller_2]'"
+  },
+  {
+   "turn": 110,
+   "player_intent": "introduce himself to Hobb",
+   "planner": "nothing to book",
+   "narrated": "'the woman from the gate came back up the yard path with a basket of last night's bread'",
+   "x_report": "person.new npc.gate_woman",
+   "booked": "new id npc.gate_woman while npc.ottels_woman stays booked in the low shed",
+   "outcome_class": null,
+   "error_classes": [],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "t111-t113 npc.gate_woman in HERE NOW as 'Villager D'.",
+   "evidence": "t106 entity.updated npc.ottels_woman at=low shed; t110 entered npc.gate_woman"
+  },
+  {
+   "turn": 94,
+   "player_intent": "(context of the yard arrival)",
+   "planner": "go loc.wickhorn_quarry_yard",
+   "narrated": "Master Hobb shown at work in the yard, then t95-t104 dialogue treats him as missing/taken",
+   "x_report": "enter npc.master_hobb at loc.wickhorn_quarry_yard",
+   "booked": "Hobb present in the yard (outside the shed sub-place, never in the shed HERE NOW)",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 10,
+   "follow_up": "t109-t110 Hobb at work in the yard again, consistent with the engine; nobody remarks on his return.",
+   "evidence": "t104 'Then Hobb's either run from them or been taken by them, and nobody in this yard knows which'"
+  },
+  {
+   "turn": 118,
+   "player_intent": "tell the grey cloak about the dead dog",
+   "planner": "nothing to book",
+   "narrated": "the cook brings the milk and 'the coin went'",
+   "x_report": "offer (2 cp) + overreach payment",
+   "booked": "offer booked; payment refused; correction",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "t119 player pays via offer.accept 2 cp; consistent.",
+   "evidence": "t118 CORR 'two coppers for the cup of milk the cook brought him); it did not happen'"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 90,
+    "place": "loc.ottels_gate",
+    "same_id": true,
+    "note": "created t64 as a seen site; first reached now, same id"
+   },
+   {
+    "turn": 94,
+    "place": "loc.wickhorn_quarry_yard",
+    "same_id": true,
+    "note": "Ottel's yard filed as the existing quarry yard (created t17); narration matches its t18 description (Hobb at the levers, cutting); new child loc.wickhorn_quarry_yard.low_shed_by_the_inner_wall_of_the_quarry_yard is distinct from the t35 quarry_hut"
+   },
+   {
+    "turn": 109,
+    "place": "loc.wickhorn_quarry_yard",
+    "same_id": true,
+    "note": "return from the gap; same id; the narrator's 'lower yard' wording (t108/t113) never produced a second id"
+   },
+   {
+    "turn": 114,
+    "place": "loc.cutters_rest",
+    "same_id": true,
+    "note": "created t112 from the stable boy's report ('down the gap road a mile'); reached with the same id"
+   }
+  ],
+  "duplicates": [],
+  "wrong_parent": [],
+  "merges": [],
+  "note": "Places 45 -> 50; created: t94 low shed (interior < quarry yard), t102 loc.alders_at_the_ford_road_bend (seen only, < realm), t106 loc.the_gap_on_the_gap_road (< realm; a flooded pass on the gap road, distinct from the t58 side gap in the orchard wall), t112 loc.cutters_rest (< realm), t115 taproom (< Cutter's Rest). No duplicates, merges or wrong parents found."
+ },
+ "people": [
+  {
+   "turn": 81,
+   "person": "Ansel Marsh (npc.ansel_marsh)",
+   "issue": "missing from the scene after the t80 arrival although told with him; restored by X enter at t81 (carried S81-1)",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 90,
+   "person": "Corb, Hurst, knife-man",
+   "issue": "none: left at the slope when the cart rolls on (leave deltas), as told",
+   "primary": false,
+   "severity": null
+  },
+  {
+   "turn": 94,
+   "person": "Master Hobb (npc.master_hobb)",
+   "issue": "booked in the yard as shown at t94, but t95-t104 dialogue treats him as missing (S81-9)",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 99,
+   "person": "Ansel Marsh",
+   "issue": "story moves him to the back house for the splint; engine keeps him present in the shed; he keeps speaking 'from inside' within earshot — no continuity effect",
+   "primary": false,
+   "severity": null
+  },
+  {
+   "turn": 102,
+   "person": "grey-cloaked young man (npc.traveller / npc.traveller_2 / npc.grey_cloak)",
+   "issue": "second id at t102, booked inside the shed though at the gate and credited with seeing the hidden Alaric; stays present after leaving (t104-t105); third id at t115 (S81-6, S81-7)",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 106,
+   "person": "Ottel's woman (npc.ottels_woman)",
+   "issue": "stays at the yard as told (set at the low shed)",
+   "primary": false,
+   "severity": null
+  },
+  {
+   "turn": 109,
+   "person": "Ansel Marsh, Dan (npc.cart_sitter)",
+   "issue": "left at loc.the_gap_on_the_gap_road as told; Ottel with him to the yard",
+   "primary": false,
+   "severity": null
+  },
+  {
+   "turn": 110,
+   "person": "Ottel's woman",
+   "issue": "re-created as npc.gate_woman (S81-8)",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 114,
+   "person": "Ottel, Hobb",
+   "issue": "stay in the quarry yard as told when Alaric goes to Cutter's Rest",
+   "primary": false,
+   "severity": null
+  }
+ ],
+ "loops": {
+  "turns": [
+   85,
+   87,
+   88
+  ],
+  "kinds": {
+   "clarify": 0,
+   "payment": 2,
+   "trade": 0,
+   "other": 1
+  },
+  "note": "Toll at the pinch: t85 planner failure on a payment message (silver read as 100 cp), t87 '#pay dec.pay.t80.1' and t88 '#pay dec.pay.t80.2' as standalone system turns; t82/t83/t86/t89 also carried NOT PAID cards or payment corrections but advanced the story. The t118/t119 milk payment cost no extra turn."
+ },
+ "summary": {
+  "outcome_counts": {
+   "1": 9,
+   "2": 1,
+   "3": 1,
+   "4": 0
+  },
+  "movement_attempts": 11,
+  "unrequested_moves": 0,
+  "primary_error_classes": {
+   "5": 2,
+   "6": 0,
+   "7": 0,
+   "8": 2,
+   "9": 0,
+   "10": 0,
+   "P": 2,
+   "N": 2
+  },
+  "primary_error_classes_note": "5: t104 wrong arrive (movement), t97 parent-scene tags (other); 8: t102 grey cloak placed in the shed, t94 Hobb; P: t115 (movement), t85 (other); N: t99 clock, t118 milk payment.",
+  "severity_counts_issues": {
+   "severe": 0,
+   "medium": 2,
+   "minor": 10
+  },
+  "severity_counts_movement": {
+   "severe": 0,
+   "medium": 1,
+   "minor": 1
+  },
+  "extra_turns": 3,
+  "verdict": "Place continuity in turns 81-120 is good: all 11 movement attempts end where the story puts Alaric, every revisit (Ottel's gate t90, Wickhorn quarry yard t94/t109, Cutter's Rest t114) reuses its id, and the five new places are genuinely new with sensible parents. The one refused arrival (t104) was a wrong X report (Ottel's doorway inside the yard read as loc.ottels_gate) that the engine rightly refused, but the refusal also dropped eight unrelated knowledge/plan deltas and told the narrator the conversation did not happen. The weak side is people and bookkeeping: the grey-cloaked watcher is split over three ids and was booked inside the shed as having seen the hidden Alaric, Ottel's woman is re-created as npc.gate_woman, X's parent-scene tags trigger recurring false 'not reached' corrections (t97, t99, t101, t120) that the player notices, the clock trails the narration by 4-5 hours (t99-t104), and the toll at the pinch costs three spent turns (t85, t87, t88). At the end of the segment Alaric sits in the taproom of Cutter's Rest with the cook, the serving boy and the grey cloak; story, saved location and next WHERE agree, Ottel and Hobb are in the quarry yard and Ansel and Dan at the gap as told, so the game is sensibly continuable. Follow-up t121-t122: the gap revisit reuses loc.the_gap_on_the_gap_road, but Ansel and Dan are missing from its HERE NOW and the narrator blends Dan's cart story into Ansel.",
+  "end_state": "t120: loc.cutters_rest.taproom_of_cutters_rest < loc.cutters_rest < realm.valedorn_crown; present npc.taproom_woman, npc.taproom_boy, npc.grey_cloak; places 50",
+  "most_instructive_turns": [
+   {
+    "turn": 104,
+    "reason": "An in-yard step to 'Ottel's doorway' was reported by X as arrive loc.ottels_gate; no_go correctly refused it, but scene_context then discarded 5 learn, 1 fact and 2 thread deltas from a conversation that really happened and the correction told the narrator it 'did not happen' — one wrong arrive delta poisons the whole turn's bookings."
+   },
+   {
+    "turn": 102,
+    "reason": "The returning grey cloak was created as a second id (npc.traveller_2), set inside the shed although he stood outside the gate, and credited with seeing the hidden Alaric; the split identity carries on to a third id npc.grey_cloak at t115, while the story (t123) treats them as one man."
+   }
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+T34 new "Quarry hut"
+T104 known loc.ottels_gate | in X catalog with B1: false, without: false
+T40 new "long slow reach below the timber"
+T46 known loc.alderwatch.alderwatch_west_gate | in X catalog with B1: true, without: true
+T119 known loc.bertas_farmstead.gatepost_by_the_drag_marked_gate | in X catalog with B1: true, without: true

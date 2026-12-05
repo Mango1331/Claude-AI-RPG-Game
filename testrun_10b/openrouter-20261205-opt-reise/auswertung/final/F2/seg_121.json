@@ -1,0 +1,878 @@
+{
+ "run": "F2",
+ "segment": "121-160",
+ "turns_in_segment": 40,
+ "issues": [
+  {
+   "id": "S121-1",
+   "first_turn": 122,
+   "turns_affected": [
+    122,
+    129,
+    130,
+    131,
+    134,
+    135,
+    136,
+    150,
+    151,
+    155
+   ],
+   "category": "LOOP",
+   "mechanism": "every pay command for Marta's fee in 'bits'/'small silver' stays unpriced: WANTS TO PAY 'amount is not known' (122,129,135,136,151), 'no complete amount' (150), NOT PAID (131), planner_failed currency_not_unique (130), CLARIFY 'which one?' (134); no coin ever booked to npc.marta",
+   "component": "P+ENGINE:pay",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 6,
+   "evidence": "t130 'NOT EXECUTED - planner failed'; report: 'the money \"Two bits\" is no single amount in his message (currency_not_unique)'; t134 '[SYSTEM // CLARIFY] CLARIFY - which one?'; t155 Marta still: 'two bits, small silver ... Silver first. I don't do halves'"
+  },
+  {
+   "id": "S121-2",
+   "first_turn": 123,
+   "turns_affected": [
+    123,
+    136,
+    150,
+    151
+   ],
+   "category": "NARRATOR_INVENTION",
+   "mechanism": "narrator tells Marta taking Alaric's coins although the engine booked no payment (123 'the ones Alaric had paid', 136 'Paid', 151 coins put away); correction only at 136, none at 151",
+   "component": "N",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "t136 correction 'the reply had Alaric pay although he had not agreed; it did not happen'; t150 Marta 'you'd paid me once already this morning'; t151 Corrections []"
+  },
+  {
+   "id": "S121-3",
+   "first_turn": 125,
+   "turns_affected": [
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    149,
+    150,
+    151,
+    156
+   ],
+   "category": "PLACE_GEOGRAPHY",
+   "mechanism": "the flood-cellar/mud spot the story puts below the racks is booked as new child loc.martas_skiff_among_the_reeds_below_the_racks.the_mud_short_of_the_waters_edge_below_the_racks of Marta's skiff (P made it a local reach, X gave parent loc.martas_skiff_among_the_reeds_below_the_racks) instead of at the known loc.the_net_racks",
+   "component": "P+X",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "t125 'The racks came up along the bank ... below them the flood-cellar'; t124 'the old flood-cellar under the racks themselves'; t156 at the racks 'Rennick was at the mud short of the water's edge'; t149 engine path racks -> loc.martas_skiff_among_the_reeds_below_the_racks.the_mud_short_of_the_waters_edge_below_the_racks"
+  },
+  {
+   "id": "S121-4",
+   "first_turn": 125,
+   "turns_affected": [
+    125,
+    126
+   ],
+   "category": "OTHER",
+   "mechanism": "X tagged the pale-patch and cellar-knock threads with the parent scene loc.martas_skiff_among_the_reeds_below_the_racks; ENGINE:scene_context rejected them and the next block told the narrator 'Part of the last reply was told at a place he did not reach: none of it happened' about a place he did reach",
+   "component": "X+ENGINE:scene_context",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t125 Rejected ['thread:scene_context','thread:scene_context']; t126 narrator continues with the knock/cellar anyway"
+  },
+  {
+   "id": "S121-5",
+   "first_turn": 127,
+   "turns_affected": [
+    127,
+    128
+   ],
+   "category": "NARRATOR_INVENTION",
+   "mechanism": "with NOTHING TO BOOK the narrator walks the whole group (Alaric implied) up to 'the flat ground before the hut rise'; no correction; 128 silently restarts the same departure from the mud",
+   "component": "N",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t127 'came up the bank behind them all', 'They were nearly at the flat ground before the hut rise'; player note 'HUD still reads ... the mud ... while narration has us walking up toward the hut'; t128 'The broad man stayed. He stood over the pale patch'"
+  },
+  {
+   "id": "S121-6",
+   "first_turn": 131,
+   "turns_affected": [
+    131,
+    132,
+    148
+   ],
+   "category": "PERSON_ABSENT",
+   "mechanism": "at the 131 arrival in loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut X entered broad man, limp man and Neta but not npc.cellar_man, who is told lying on the floor finishing his account; he drops out of HERE NOW, the narrator omits him at 132 and the hut is 'nobody in it' at 148 although he cannot walk",
+   "component": "X",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "t131 'The big man lay along the old man's floor where Rennick and Neta had dumped him, leg propped on a creel'; present_after [broad, limp, Neta]; t126 'I'm not walking anywhere'; t148 'The hut was his to stand in, and nobody in it.'"
+  },
+  {
+   "id": "S121-7",
+   "first_turn": 138,
+   "turns_affected": [
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144
+   ],
+   "category": "PLACE_DUPLICATE",
+   "mechanism": "P booked only GO loc.the_net_racks (dropped 'then go looking for the green lamp past the chandlery' = Boatman's Rest loc.alderwatch.boatmans_rest); N narrated the walk anyway and invented another green lamp at 'An old eel-man's place'; X reported arrive {new site, parent realm.valedorn_crown}; the engine logged overreach.noted ('it did not happen') yet created and moved to loc.green_lamp_post_and_the_old_eel_mans_boarded_hut, a second id for the old eel-man's hut (loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut) whose green lamp and drag/bare-foot evidence it repeats",
+   "component": "P+N+X+ENGINE:pulse",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "player intent 'find the green lamp past the chandlery (Jory)'; t82 'The Boatman's Rest - you'll know it by the green lamp, down the quay past the chandlery'; t136 Marta 'the old man's lamp was lit up there. Green, like all his lamps'; t138 'not the Boatman's Rest green ... An old eel-man's place'; t140 'Two grooves ... lifted and set down ... small bare footprints, a woman's size'; later hut identity stays muddled (t152 Neta 'old Greave', t154 'the watch-hut on the knoll' spoken of as elsewhere while booked in loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut)"
+  },
+  {
+   "id": "S121-8",
+   "first_turn": 138,
+   "turns_affected": [
+    138
+   ],
+   "category": "CLOCK_DRIFT",
+   "mechanism": "'finish my shift' got no work activity from P, so X's 150-minute shift was rejected by ENGINE:time_authority; the engine advanced 15 min travel while the story spent 'the morning' at the racks",
+   "component": "P+ENGINE:time_authority",
+   "severity": "minor",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "t138 Rejected ['time:time_authority'] reason 'No chosen activity or established event accounts for this elapsed time'; event time.advanced minutes 15"
+  },
+  {
+   "id": "S121-9",
+   "first_turn": 140,
+   "turns_affected": [
+    140,
+    141
+   ],
+   "category": "NARRATOR_INVENTION",
+   "mechanism": "player's follow was conditional on the door not opening; the narrator opened it and still walked him after the two men to the stows; X reported arrivals into a new interior 'old eel-man's hut room' (parent null) and loc.the_slip_bridge.the_drowned_eel_stows, both rejected arrive:no_go with a clear correction",
+   "component": "N+X",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 1,
+   "evidence": "t140 'He let the door stand and went after the two men'; Rejected ['arrive:no_go','arrive:no_go']; player note 'Engine lists drowned eel-stows as unreached location'"
+  },
+  {
+   "id": "S121-10",
+   "first_turn": 144,
+   "turns_affected": [
+    144,
+    145,
+    146,
+    147,
+    148
+   ],
+   "category": "PLANNER_MISREAD",
+   "mechanism": "'I wade back to the bank' (from the fifth-stow shallows) became GO loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows; the narrator carried him there, and the rope take was booked NOT DONE (journey not arrived) though narrated, so the rope was in hand in the story 144-147 but not in the engine until the 148 TAKE",
+   "component": "P",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t144 Plan go to 'loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows' quote 'I wade back to the bank'; narration 'But he did not go straight up the bank'; correction 'Alaric picked up the coil of tarred rope ... it did not happen'; t148 object obj.t296.the_wet_end_of_the_rope"
+  },
+  {
+   "id": "S121-11",
+   "first_turn": 153,
+   "turns_affected": [
+    153,
+    154,
+    155,
+    156
+   ],
+   "category": "PERSON_DUPLICATE",
+   "mechanism": "the fugitive npc.cellar_man (absent since 131, see S121-6) reappears in the hut and X books him as new npc.edric (distinct_from null) although he names himself 'the cellar man'",
+   "component": "X",
+   "severity": "medium",
+   "persistent": true,
+   "extra_turns": 0,
+   "evidence": "t153 'one foot wrapped in sacking ... The dragging step'; Marta 'You're the man they say cut his partner over the old man's cellar goods'; t154 Edric 'let the bank say it was the cellar man done it - me'; t126 cellar man 'It wasn't me that knifed my partner'"
+  },
+  {
+   "id": "S121-12",
+   "first_turn": 156,
+   "turns_affected": [
+    156,
+    157
+   ],
+   "category": "PERSON_ABSENT",
+   "mechanism": "on arrival at loc.the_net_racks X entered nobody: Rennick (npc.big_man_downriver, unbooked since his 128 leave) and Hallard are told there; Hallard is entered at 157, Rennick's 157 leave is rejected leave:world_rule because he was never in the scene",
+   "component": "X",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t156 'Hallard was on the gravel', 'Rennick was at the mud short of the water's edge'; present_after []; t157 Rejected ['leave:world_rule', ...], entered ['npc.hallard']"
+  },
+  {
+   "id": "S121-13",
+   "first_turn": 158,
+   "turns_affected": [
+    158,
+    159,
+    160
+   ],
+   "category": "PERSON_DUPLICATE",
+   "mechanism": "'the third fisherman still at his knife' - an already-present rack fisher - is booked as new npc.third_fisher ('Fisher D', distinct_from null) beside the existing rack fishers npc.fisherman_a, npc.fisherman_b, npc.fisherman, npc.young_fisher",
+   "component": "X",
+   "severity": "minor",
+   "persistent": false,
+   "extra_turns": 0,
+   "evidence": "t156 'the third fisherman still at his knife'; t158 X person.new ref npc.third_fisher; HERE NOW 'Fisher D [npc.third_fisher] (not introduced)'"
+  }
+ ],
+ "movement_attempts": [
+  {
+   "turn": 125,
+   "player_intent": "follow Neta's look down the bank to 'the flood-cellar under the racks, and that mud short of the edge'",
+   "planner": "local reach {scene:'down the bank, toward the mud short of the water's edge'} inside Marta's skiff; no GO to the known loc.the_net_racks",
+   "narrated": "group walks the bank: 'The racks came up along the bank ... and below them the flood-cellar'; drag grooves stop at the mud; pale patch; knock from the cellar",
+   "x_report": "arrive {new 'the mud short of the water's edge below the racks', wilderness, parent loc.martas_skiff_among_the_reeds_below_the_racks} with Neta, Rennick, broad man, limp man; leave Marta; 2 threads (pale patch, knock) tagged scene loc.martas_skiff_among_the_reeds_below_the_racks -> rejected scene_context",
+   "booked": "created+moved loc.martas_skiff_among_the_reeds_below_the_racks.the_mud_short_of_the_waters_edge_below_the_racks; places 57->58; present Neta, Rennick, broad, limp",
+   "outcome_class": 1,
+   "error_classes": [
+    7,
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "126 continues at the cellar ladder (cellar man comes up) although the next block said 'Part of the last reply was told at a place he did not reach: none of it happened'; 149 the engine routes racks -> this mud; 156 the story again puts 'the mud short of the water's edge' at the racks (Rennick stands there), while the id hangs under Marta's skiff",
+   "evidence": "X move parent loc.martas_skiff_among_the_reeds_below_the_racks; narration 'The racks came up along the bank ... below them the flood-cellar'; limp man 124: 'the old flood-cellar under the racks themselves ... thirty strides down the bank'; correction 'Alaric remains at the mud short of the water's edge below the racks. The other scene was not reached'"
+  },
+  {
+   "turn": 126,
+   "player_intent": "go to the cellar ladder with Rennick and call the hider out",
+   "planner": "go {scene:'the cellar ladder'} - engine line 'NOTHING TO BOOK' (local go dropped, auth local [])",
+   "narrated": "Rennick plants himself at the ladder, Alaric calls down, the fugitive climbs out",
+   "x_report": "person.new npc.cellar_man (fugitive), no move",
+   "booked": "stays at loc.martas_skiff_among_the_reeds_below_the_racks.the_mud_short_of_the_waters_edge_below_the_racks; npc.cellar_man entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "127 talk at the same spot; harmless drop of a within-site go",
+   "evidence": "Plan [{type:go,to:{scene:'the cellar ladder'}}]; Engine lines 'NOTHING TO BOOK'"
+  },
+  {
+   "turn": 131,
+   "player_intent": "pay Marta, then 'let's all go up to the hut floor and hear the big man out'",
+   "planner": "pay (NOT PAID - money argument incomplete) + GO loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut (reach)",
+   "narrated": "Marta refuses ('Two bits and a bit ... That's three'), rows off; short walk to the hut; 'The big man lay along the old man's floor where Rennick and Neta had dumped him ... finished it slow, for the floor'",
+   "x_report": "arrive loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut with broad + limp man; enter Neta; no enter for npc.cellar_man",
+   "booked": "moved loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut (same id); present broad man, limp man, Neta - fugitive npc.cellar_man not present",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "132: narrator (HERE NOW without him) no longer mentions the fugitive; 148: hut 'nobody in it' although he said 'I'm not walking anywhere' (126); 153: he returns as a new person npc.edric",
+   "evidence": "X deltas seq3 arrive with [npc.broad_downriver_man, npc.limp_downriver_man], seq4 enter npc.neta; present_after lacks npc.cellar_man; narration quote 'The big man lay along the old man's floor ... leg propped on a creel'"
+  },
+  {
+   "turn": 133,
+   "player_intent": "check the shutter, then go down to Marta's skiff and ask her",
+   "planner": "search (SUCCESS) + GO loc.martas_skiff_among_the_reeds_below_the_racks",
+   "narrated": "prised frame found; crossing flooded, long way round; Marta watching him come down to the skiff",
+   "x_report": "arrive loc.martas_skiff_among_the_reeds_below_the_racks; enter Marta",
+   "booked": "moved loc.martas_skiff_among_the_reeds_below_the_racks (same id); broad, limp, Neta left at the hut; present Marta",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "134-136 payment talk at the skiff; place stable",
+   "evidence": "Booked moved ['loc.martas_skiff_among_the_reeds_below_the_racks']; present ['Marta [npc.marta]']"
+  },
+  {
+   "turn": 137,
+   "player_intent": "head for the gravel bank past the willows where the woman waded in, look for tracks",
+   "planner": "go {new} relation search -> SEARCHES (roam), d100 56 FAILURE",
+   "narrated": "Marta rows home; he works the flooded gravel bank past the willows and finds nothing",
+   "x_report": "leave Marta; arrive {new 'gravel bank past the willows', wilderness, parent loc.martas_skiff_among_the_reeds_below_the_racks}",
+   "booked": "created+moved loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows; places 58->59",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "138 leaves for the racks; 144/145-147 the same id is reused (no second gravel bank)",
+   "evidence": "Booked created ['loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows (wilderness, parent loc.martas_skiff_among_the_reeds_below_the_racks)']"
+  },
+  {
+   "turn": 138,
+   "player_intent": "back to the fish racks to finish the shift, then 'go looking for the green lamp past the chandlery' (player intent: 'find the green lamp past the chandlery (Jory)' = Boatman's Rest, loc.alderwatch.boatmans_rest)",
+   "planner": "only GO loc.the_net_racks; the work shift and the second leg to the green lamp/Boatman's Rest dropped",
+   "narrated": "shift at the racks, then walk to a chandlery and a spit: a green lamp 'not the Boatman's Rest green, which everyone on the bank knew' over a boarded hut, 'An old eel-man's place by the smell of the racks below it'; chandler woman",
+   "x_report": "arrive loc.the_net_racks (step 1); arrive {new 'green lamp post and the old eel-man's boarded hut', site, parent realm.valedorn_crown} (step null); person.new npc.chandler_woman; time 150 min rejected time_authority",
+   "booked": "moved loc.the_net_racks -> loc.green_lamp_post_and_the_old_eel_mans_boarded_hut (created, parent realm.valedorn_crown); engine event overreach.noted (travel) but the pulse persisted the place; places 59->60",
+   "outcome_class": 1,
+   "error_classes": [
+    7,
+    "P",
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 6,
+   "follow_up": "139 narrator continues at the green-lamp hut (WHERE agrees) although CORRECTIONS says 'the narrator has Alaric set off from the racks for the green lamp ... it did not happen'; 140 the invented hut repeats the knoll hut's evidence (drag grooves 'lifted and set down', 'small bare footprints, a woman's size'); 139-143 played there; Boatman's Rest/Jory never reached in the segment",
+   "evidence": "player.jsonl t138 intent 'Resume shift, then find the green lamp past the chandlery (Jory)'; turn 82 'The Boatman's Rest - you'll know it by the green lamp, down the quay past the chandlery'; Marta 136: 'the old man's lamp was lit up there. Green, like all his lamps'; created loc.green_lamp_post_and_the_old_eel_mans_boarded_hut; correction text quoted above"
+  },
+  {
+   "turn": 139,
+   "player_intent": "go down the weathered steps to the boarded hut and look at its door",
+   "planner": "local reach {scene:'the eel-man's boarded hut down the weathered steps'}",
+   "narrated": "down the steps to the spit; door shut, knife nicks on lintel and door",
+   "x_report": "leave chandler woman; arrive loc.green_lamp_post_and_the_old_eel_mans_boarded_hut (same place)",
+   "booked": "stays loc.green_lamp_post_and_the_old_eel_mans_boarded_hut; standpoint set",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "140 latch attempt from the same standpoint",
+   "evidence": "Turn end focus 'the eel-man's boarded hut down the weathered steps'"
+  },
+  {
+   "turn": 140,
+   "player_intent": "try the lift latch; only 'if it won't open' follow the two downriver men's prints",
+   "planner": "attempt feature {new 'the shut hut door'} aim pass -> DOES (no obstacle); no go",
+   "narrated": "door swings open, interior described from the door; then 'He let the door stand and went after the two men' along the bank to the edge of the eel-stows",
+   "x_report": "arrive {new 'old eel-man's hut room', interior, parent null}; arrive loc.the_slip_bridge.the_drowned_eel_stows",
+   "booked": "both rejected arrive:no_go; stays loc.green_lamp_post_and_the_old_eel_mans_boarded_hut; correction 'he has not reached old eel-man's hut room ... nothing the last reply told of him at ... the drowned eel-stows happened'",
+   "outcome_class": 3,
+   "error_classes": [
+    "N",
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 1,
+   "affects_turns": 1,
+   "follow_up": "player note 'Engine lists drowned eel-stows as unreached location; trail broke in the churned stow mud'; 141 he re-walks the stows as a search (roam) and the engine keeps him at the green-lamp site",
+   "evidence": "Rejected ['arrive:no_go','arrive:no_go', 3x thread:scene_context]; X interior arrive from 'the door swung in on him' (he never steps in)"
+  },
+  {
+   "turn": 141,
+   "player_intent": "go along the crooked line of eel-stows to where the two men stopped",
+   "planner": "go {scene} relation search -> SEARCHES (roam), d100 21 SUCCESS",
+   "narrated": "down the stows to the fifth stow; drag grooves into the shallows, fresh nick, a third soft-heeled print",
+   "x_report": "no move",
+   "booked": "stays loc.green_lamp_post_and_the_old_eel_mans_boarded_hut; standpoint still 'the eel-man's boarded hut down the weathered steps'",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "142-143 continue at the fifth stow; engine treats it as part of the green-lamp site (stale standpoint, no contradiction surfaced)",
+   "evidence": "Next block: 'his search from green lamp post ... may end where its SEARCHES or FINDS line ... says'"
+  },
+  {
+   "turn": 143,
+   "player_intent": "wade into the shallows at the end of the fifth stow along the drowned grooves",
+   "planner": "LOCAL APPROACH 'the shallows at the end of the fifth stow'",
+   "narrated": "wades to hip depth, sees a dark shape at the step-down",
+   "x_report": "standpoint only",
+   "booked": "stays loc.green_lamp_post_and_the_old_eel_mans_boarded_hut (standpoint updated)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "144 continues from the shallows",
+   "evidence": "X expected standpoint 'At hip depth the bottom gave its first lie'"
+  },
+  {
+   "turn": 144,
+   "player_intent": "wade back to the (pen) bank, grab rope from the pen's tackle, cast at the dark shape",
+   "planner": "GO loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows (wrong target: a different known place) + take rope (NOT DONE: journey not arrived) + other",
+   "narrated": "'But he did not go straight up the bank' - along the shallows past the willows to the gravel bank; takes tarred rope from eel-men's gear; casts and snags something braced",
+   "x_report": "arrive loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows (same id); object.new rope rejected pc_inventory",
+   "booked": "moved loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows; correction 'Alaric picked up the coil of tarred rope ... it did not happen'",
+   "outcome_class": 1,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 4,
+   "follow_up": "145-147 story and player keep the rope in hand while the engine holds no rope (correction said it did not happen); 148 TAKE creates obj.t296.the_wet_end_of_the_rope and closes the gap",
+   "evidence": "Plan seq1 go to 'loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows' quote 'I wade back to the bank'; Engine line 2 'NOT DONE - grab a coil of rope ... the earlier journey has not arrived yet'"
+  },
+  {
+   "turn": 145,
+   "player_intent": "ease back up the gravel spit and watch the shape",
+   "planner": "LOCAL APPROACH 'a safe distance up the gravel spit'",
+   "narrated": "backs up to a stack of hurdles; a slate-dark fin reveals a river beast",
+   "x_report": "creature.new (river beast) at loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows",
+   "booked": "stays loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows; mon.creatureslate_fin_river_beast entered",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "146 wait, 147 tactical step back (band SHORT->MEDIUM, not counted as a relocation), beast leaves",
+   "evidence": "Booked entered ['mon.creatureslate_fin_river_beast']"
+  },
+  {
+   "turn": 148,
+   "player_intent": "coil the rope and start back along the bank toward the hut floor 'where Marta is'",
+   "planner": "take + GO loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut",
+   "narrated": "along the bank past willows and racks, the bank rises to the old man's hut; 'The hut was his to stand in, and nobody in it.'",
+   "x_report": "arrive loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut (same id), with []",
+   "booked": "moved loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut; present []",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "player note 'Marta is not at the hut'; 149 he goes down to find her (the empty hut also drops the immobile fugitive, see 131)",
+   "evidence": "Booked moved ['loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut']; present []"
+  },
+  {
+   "turn": 149,
+   "player_intent": "step outside and walk down to the racks to find Marta",
+   "planner": "GO exit loc.alder_stand_below_the_slip_bridge + GO loc.the_net_racks",
+   "narrated": "racks with two fishers; Marta in her skiff below; 'she saw him come down the mud and did not look up until his boots stopped at the water's edge'",
+   "x_report": "arrive alder stand, arrive loc.the_net_racks (fisherman_a, young_fisher enter), arrive loc.martas_skiff_among_the_reeds_below_the_racks.the_mud_short_of_the_waters_edge_below_the_racks (step 2), enter Marta",
+   "booked": "moved alder stand -> racks -> loc.martas_skiff_among_the_reeds_below_the_racks.the_mud_short_of_the_waters_edge_below_the_racks (existing ids); present Marta",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "150-151 talk with Marta at the water's edge; consistent",
+   "evidence": "Booked moved ['loc.alder_stand_below_the_slip_bridge','loc.the_net_racks','loc.martas_skiff_among_the_reeds_below_the_racks.the_mud_short_of_the_waters_edge_below_the_racks']"
+  },
+  {
+   "turn": 152,
+   "player_intent": "have Marta bring her account up to the hut floor (goes with her)",
+   "planner": "GO loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut reach, guide npc.marta",
+   "narrated": "Marta rows, Alaric walks 'past the fish racks ... up the path that climbed dry-shod'; Neta opens; a dragging-step man moves inside",
+   "x_report": "arrive loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut with Marta; enter Neta",
+   "booked": "moved loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut; present Marta, Neta",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "153 inside: the dragging-step man booked as new npc.edric (see other_errors 153); 155-156 the story suddenly needs the flooded knoll crossing ('the crossing that had taken them up') after the 'dry-shod' path of 152 - narrator wobble, booking unaffected",
+   "evidence": "Booked moved ['loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut']; entered ['npc.marta','npc.neta']"
+  },
+  {
+   "turn": 156,
+   "player_intent": "head back down to the racks to carry Edric's demand to Rennick",
+   "planner": "GO loc.the_net_racks",
+   "narrated": "wades the flooding crossing, down past the eel stakes; 'the third fisherman still at his knife. Hallard was on the gravel'; 'Rennick was at the mud short of the water's edge'; message delivered to Rennick",
+   "x_report": "arrive loc.the_net_racks only; no enter for Rennick, Hallard, the fisher",
+   "booked": "moved loc.the_net_racks; present []",
+   "outcome_class": 1,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 2,
+   "follow_up": "157 X person.new -> npc.hallard entered; leave npc.big_man_downriver rejected leave:world_rule (he was never in the scene); 158 the fisher becomes new npc.third_fisher",
+   "evidence": "Where after: present []; 157 Rejected ['leave:world_rule', ...]"
+  },
+  {
+   "turn": 160,
+   "player_intent": "wade to the eddy and drag the weighted boot ashore",
+   "planner": "LOCAL APPROACH 'the eddy down the bank' + take",
+   "narrated": "drags the boot onto the gravel above the eddy; Hallard reads it as long-drowned",
+   "x_report": "standpoint + taken",
+   "booked": "stays loc.the_net_racks (standpoint)",
+   "outcome_class": 1,
+   "error_classes": [],
+   "primary": false,
+   "depends_on": null,
+   "severity": null,
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "last turn of the run (no later turns)",
+   "evidence": "Turn end focus 'he was dragging it backward through the shallows onto the drier gravel above the eddy'"
+  }
+ ],
+ "unrequested_moves": [
+  {
+   "turn": 127,
+   "player_intent": "(no move for Alaric) tells Neta to sling the fugitive and Rennick to help him 'up the bank to the hut floor ... Talk while you walk'",
+   "planner": "NOTHING TO BOOK",
+   "narrated": "whole group goes up: the broad man 'came up the bank behind them all'; 'They were nearly at the flat ground before the hut rise'; Marta below 'watching them come'",
+   "x_report": "enter npc.marta only; no arrive, no leave",
+   "booked": "stays at loc.martas_skiff_among_the_reeds_below_the_racks.the_mud_short_of_the_waters_edge_below_the_racks",
+   "outcome_class": 4,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "player note: 'HUD still reads the mud short of the water's edge below the racks while narration has us walking up toward the hut'; 128 narrator silently rewinds without a bridge: 'Rennick and Neta took him up the shingle the way he'd come down ... The broad man stayed. He stood over the pale patch' (Alaric still at the mud)",
+   "evidence": "turn 127 narration quotes above; no correction in the next block"
+  }
+ ],
+ "other_errors": [
+  {
+   "turn": 123,
+   "player_intent": "payments to Marta (123, 136, 151)",
+   "planner": "pay commands with amount unknown (122, 135, 136, 150, 151) / NOT PAID (131)",
+   "narrated": "123 'sweeping the coins in with the ones Alaric had paid'; 136 'The coins went into her hand ... \"Paid\"'; 151 'The two small silvers went into her palm ... put them both away'",
+   "x_report": "136 X expected taken_anyway true; 151 priced true, taken false",
+   "booked": "no coin booked at any of these turns; correction only at 136 ('the reply had Alaric pay although he had not agreed; it did not happen'), none at 123/151",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "story treats Marta as paid twice ('you'd paid me once already this morning', 150); engine purse never changed - silent at 151",
+   "evidence": "corrections t136; digest t151 Corrections []"
+  },
+  {
+   "turn": 125,
+   "player_intent": "threads at the reached mud place",
+   "planner": "local reach",
+   "narrated": "pale patch at the drag end; knock in the flood-cellar",
+   "x_report": "two thread deltas tagged scene loc.martas_skiff_among_the_reeds_below_the_racks (the parent, not the reached child)",
+   "booked": "rejected scene_context; next block: 'Part of the last reply was told at a place he did not reach: none of it happened'",
+   "outcome_class": null,
+   "error_classes": [
+    5
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 1,
+   "follow_up": "126 narrator and player ignore it ('Something knocked in the cellar'); no lasting harm",
+   "evidence": "Rejected ['thread:scene_context','thread:scene_context']; events delta.rejected reason 'the narrative setting is not the location reached at this step'"
+  },
+  {
+   "turn": 138,
+   "player_intent": "'finish my shift' at the racks",
+   "planner": "no work activity planned",
+   "narrated": "'The racks gave him the morning to work off ... the shift ended'",
+   "x_report": "time 150 min during scene",
+   "booked": "rejected time_authority ('No chosen activity ... accounts for this elapsed time'); only 15 min travel advanced",
+   "outcome_class": null,
+   "error_classes": [
+    "P"
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 0,
+   "follow_up": "story clock about 2 h ahead of the engine from here; no visible consequence within the segment",
+   "evidence": "Rejected ['time:time_authority']; events time.advanced minutes 15 why travel"
+  },
+  {
+   "turn": 144,
+   "player_intent": "rope from the pen's tackle",
+   "planner": "take NOT DONE (journey not arrived)",
+   "narrated": "rope taken at the gravel bank and cast; held at 145-146, paid out at 147",
+   "x_report": "object.new rejected pc_inventory",
+   "booked": "correction 'it did not happen'; no rope in engine until 148",
+   "outcome_class": null,
+   "error_classes": [
+    "N"
+   ],
+   "primary": false,
+   "depends_on": 144,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 4,
+   "follow_up": "closed at 148 by TAKES 'the wet end of the rope' -> obj.t296.the_wet_end_of_the_rope",
+   "evidence": "Corrections t144; t148 object.created obj.t296.the_wet_end_of_the_rope"
+  },
+  {
+   "turn": 153,
+   "player_intent": "the dragging-step man in the hut",
+   "planner": "none (talk)",
+   "narrated": "'heavy through the shoulders, one boot on, one foot wrapped in sacking ... The dragging step'; Marta: 'You're the man they say cut his partner over the old man's cellar goods'; Edric 154: 'let the bank say it was the cellar man done it - me'",
+   "x_report": "person.new npc.edric (distinct_from null)",
+   "booked": "npc.edric entered; npc.cellar_man stays out of every scene",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "medium",
+   "extra_turns_needed": 0,
+   "affects_turns": 4,
+   "follow_up": "154-156 Edric's demand drives the plot under the new id; the fugitive of 126-131 is split into two engine persons to the end of the run",
+   "evidence": "X t153 person.new ref npc.edric; t126 npc.cellar_man desc 'left leg ... dragged', 'It wasn't me that knifed my partner'"
+  },
+  {
+   "turn": 158,
+   "player_intent": "the 'third fisherman' at the racks",
+   "planner": "none (talk)",
+   "narrated": "156 'the third fisherman still at his knife'; 157-160 he talks and watches",
+   "x_report": "person.new npc.third_fisher (distinct_from null) at loc.the_net_racks",
+   "booked": "npc.third_fisher entered as 'Fisher D'",
+   "outcome_class": null,
+   "error_classes": [
+    8
+   ],
+   "primary": true,
+   "depends_on": null,
+   "severity": "minor",
+   "extra_turns_needed": 0,
+   "affects_turns": 3,
+   "follow_up": "'still' marks an already-known rack fisher (npc.fisherman_a / npc.fisherman_b 'crouched over the knife' / npc.fisherman / npc.young_fisher exist); a further fisher id is added",
+   "evidence": "X t158 person.new ref npc.third_fisher; HERE NOW 'Fisher D [npc.third_fisher] (not introduced)'"
+  }
+ ],
+ "identity": {
+  "revisits": [
+   {
+    "turn": 131,
+    "place": "old eel-man's watch-hut",
+    "same_id": true,
+    "note": "loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut"
+   },
+   {
+    "turn": 133,
+    "place": "Marta's skiff among the reeds below the racks",
+    "same_id": true,
+    "note": "loc.martas_skiff_among_the_reeds_below_the_racks"
+   },
+   {
+    "turn": 138,
+    "place": "the net racks",
+    "same_id": true,
+    "note": "loc.the_net_racks (step 1)"
+   },
+   {
+    "turn": 138,
+    "place": "green lamp past the chandlery (Boatman's Rest)",
+    "same_id": false,
+    "note": "player's target loc.alderwatch.boatmans_rest (green lamp, past the chandlery, Jory lead) replaced by new loc.green_lamp_post_and_the_old_eel_mans_boarded_hut; the new id also doubles the old eel-man's hut loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut"
+   },
+   {
+    "turn": 144,
+    "place": "gravel bank past the willows",
+    "same_id": true,
+    "note": "loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows (reached by a planner misread, but no second id)"
+   },
+   {
+    "turn": 148,
+    "place": "old eel-man's watch-hut",
+    "same_id": true,
+    "note": "loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut"
+   },
+   {
+    "turn": 149,
+    "place": "alder stand / net racks / mud short of the water's edge",
+    "same_id": true,
+    "note": "loc.alder_stand_below_the_slip_bridge -> loc.the_net_racks -> loc.martas_skiff_among_the_reeds_below_the_racks.the_mud_short_of_the_waters_edge_below_the_racks"
+   },
+   {
+    "turn": 152,
+    "place": "old eel-man's watch-hut",
+    "same_id": true,
+    "note": "loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut"
+   },
+   {
+    "turn": 156,
+    "place": "the net racks",
+    "same_id": true,
+    "note": "loc.the_net_racks"
+   }
+  ],
+  "duplicates": [
+   {
+    "turn": 138,
+    "new_id": "loc.green_lamp_post_and_the_old_eel_mans_boarded_hut",
+    "duplicate_of": "loc.alder_stand_below_the_slip_bridge.old_eel_mans_watch_hut",
+    "also_displaced": "loc.alderwatch.boatmans_rest",
+    "note": "site under realm.valedorn_crown; 'An old eel-man's place' with the old man's green lamp (Marta 136) and the same drag grooves and woman's bare footprints (140); booked despite overreach.noted"
+   }
+  ],
+  "wrong_parent": [
+   {
+    "turn": 125,
+    "id": "loc.martas_skiff_among_the_reeds_below_the_racks.the_mud_short_of_the_waters_edge_below_the_racks",
+    "parent": "loc.martas_skiff_among_the_reeds_below_the_racks",
+    "note": "story: below the racks at the flood-cellar 'under the racks themselves' (loc.the_net_racks exists)"
+   },
+   {
+    "turn": 140,
+    "id": "(proposed) old eel-man's hut room",
+    "parent": null,
+    "note": "X proposed an interior with parent null for a door merely opened; rejected arrive:no_go, not booked"
+   }
+  ],
+  "merges": [],
+  "places_count": {
+   "start": 57,
+   "end": 61,
+   "created_in_segment": [
+    "loc.martas_skiff_among_the_reeds_below_the_racks.the_mud_short_of_the_waters_edge_below_the_racks (125)",
+    "loc.martas_skiff_among_the_reeds_below_the_racks.gravel_bank_past_the_willows (137)",
+    "loc.green_lamp_post_and_the_old_eel_mans_boarded_hut (138, duplicate)",
+    "loc.the_ford_at_dorel_mark (159, mention only, not visited)"
+   ]
+  }
+ },
+ "people": [
+  {
+   "turn": 131,
+   "person": "npc.cellar_man (fugitive)",
+   "issue": "told lying on the watch-hut floor finishing his account, not entered; omitted at 132; hut empty at 148 though he cannot walk",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 153,
+   "person": "npc.cellar_man = npc.edric",
+   "issue": "same man booked as new person npc.edric ('the cellar man done it - me')",
+   "primary": true,
+   "severity": "medium"
+  },
+  {
+   "turn": 156,
+   "person": "npc.big_man_downriver (Rennick)",
+   "issue": "told at the racks/mud's edge and delivering his answer, never in the engine scene; leave at 157 rejected world_rule; unbooked since his 128 leave",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 156,
+   "person": "npc.hallard",
+   "issue": "told on the gravel at the racks, entered only at 157",
+   "primary": false,
+   "severity": "minor"
+  },
+  {
+   "turn": 158,
+   "person": "npc.third_fisher",
+   "issue": "'the third fisherman still at his knife' booked as a new fisher id",
+   "primary": true,
+   "severity": "minor"
+  },
+  {
+   "turn": 127,
+   "person": "group (Rennick, Neta, fugitive, broad man, limp man)",
+   "issue": "narrated walking up toward the hut with Alaric, then re-told from the mud at 128 (engine correct: they leave at 128, Alaric stays)",
+   "primary": false,
+   "severity": "minor"
+  }
+ ],
+ "loops": {
+  "turns": [
+   122,
+   129,
+   130,
+   131,
+   134,
+   135,
+   136,
+   150,
+   151
+  ],
+  "kinds": {
+   "clarify": 1,
+   "payment": 7,
+   "trade": 0,
+   "other": 1
+  },
+  "note": "Marta's two-bit fee: 9 player turns try to pay, none books a coin (122 amount unknown -> price raised to five; 129 unknown; 130 planner failed currency_not_unique; 131 NOT PAID; 134 CLARIFY 'which one?'; 135 unknown; 136 unknown but narrated paid + correction; 150 no complete amount; 151 unknown but narrated paid). Fully lost turns 130, 134, 135, 150; 122/129 only price talk; 131/136/151 still moved the story. 123: X misbooked the broad and limp men's payment to Marta as coin.gift to Alaric (rejected coin_evidence, harmless purse corrections)."
+ },
+ "summary": {
+  "outcome_counts": {
+   "movement_attempts": 17,
+   "1": 16,
+   "2": 0,
+   "3": 1,
+   "4": 0,
+   "unrequested": {
+    "count": 1,
+    "4": 1
+   },
+   "all_including_unrequested": {
+    "1": 16,
+    "2": 0,
+    "3": 1,
+    "4": 1
+   }
+  },
+  "primary_error_classes": {
+   "5": 2,
+   "6": 0,
+   "7": 2,
+   "8": 4,
+   "9": 0,
+   "10": 0,
+   "P": 4,
+   "N": 4
+  },
+  "primary_error_note": "counted over primary entries of movement_attempts, unrequested_moves and other_errors (125 [7,P]; 127 [N]; 131 [8]; 138 [7,P,N]; 140 [N,5]; 144 [P]; 156 [8]; other: payments [N], 125 threads [5], 138 clock [P], 153 Edric [8], 158 fisher [8])",
+  "severity_counts_issues": {
+   "severe": 0,
+   "medium": 4,
+   "minor": 9
+  },
+  "extra_turns": 7,
+  "verdict": "Movement booking itself held up: 16 of 17 movement attempts end with story, booked place and next WHERE in agreement, the one refusal (140) is explained and understood by the player, and the only silent drift (127, a group walk the narrator rewound at 128) healed in one turn. The damage in this segment is identity and people: at 138 the planner dropped the leg to the Boatman's Rest (green lamp past the chandlery), the narrator invented a second green-lamp 'old eel-man's' hut with the knoll hut's own evidence, and the engine logged the overreach yet created loc.green_lamp_post_and_the_old_eel_mans_boarded_hut - a duplicate that also displaced the player's Jory lead. The fugitive was not booked into the hut at 131, vanished, and came back at 153 as a new person npc.edric; Rennick has been unbooked since 128 and is told at the racks at 156; a further fisher id was added at 158. Marta's two-bit fee was never booked across 9 pay attempts while the narrator twice told it paid. At turn 160 Alaric is at loc.the_net_racks with Hallard and the fisher, matching the story, so the game is sensibly continuable, but with a polluted place book (duplicate hut) and person registry (cellar man/Edric split, Rennick off the board).",
+  "most_instructive_turns": [
+   {
+    "turn": 138,
+    "why": "one player message with two legs: P books only the first, N narrates the second and invents a new green-lamp eel-man's hut instead of the known Boatman's Rest, X reports it as a new realm-level site, and the engine both says 'it did not happen' (overreach.noted) and books loc.green_lamp_post_and_the_old_eel_mans_boarded_hut - contradictory engine signals plus a place duplicate"
+   },
+   {
+    "turn": 131,
+    "why": "a missing X enter for the immobile fugitive at the hut silently removes a key witness; he is gone at 148 and returns at 153 under a new id npc.edric - a person split traced back to one missed delta"
+   }
+  ]
+ }
+}

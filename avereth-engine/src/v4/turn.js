@@ -154,7 +154,7 @@ export function replyTurnV4(state, content, answer, { msg = null, prose = '', ms
     // Fachplan Reise/Ort/Szene §4.1 (E2): the diagnosis of this reply's movement (moves: the parser's and the world's counts)
     const counted = { ...(moves || {}) };
     for (const [k, n] of Object.entries(r.moves || {})) counted[k] = (counted[k] || 0) + n;
-    const summary = { t: 'extract.applied', d: { version: EXTRACTOR_VERSION, source, ms, repaired, deltas: (answer.deltas || []).length, rejected: r.rejected.length, ...(Object.keys(counted).length ? { moves: counted } : {}) } };
+    const summary = { t: 'extract.applied', d: { version: EXTRACTOR_VERSION, source, ms, repaired, deltas: (answer.deltas || []).length, rejected: r.rejected.length, ...(Object.keys(counted).length ? { moves: counted } : {}), ...(r.cOpen?.length ? { c_open: r.cOpen } : {}) } };
     applyEvent(s, summary);
     return { ...r, events: [...r.events, summary] };
 }

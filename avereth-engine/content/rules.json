@@ -793,5 +793,9 @@
         }
       }
     }
+  },
+  "movement": {
+    "src": ".286 (tested as variant C of the A/B/C, ABC2 and OPT comparisons): \"open\" books a reported arrival of his own movement step where the report puts him; the end checks are diagnosis only, place identity, real obstacles, Dungeon, PULSE, combat and a step's condition stay binding (world.js opensEnd). Any other value: the strict rule of .285.",
+    "authority": "open"
   }
 }

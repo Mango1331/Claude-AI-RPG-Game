@@ -115,8 +115,12 @@ test('same unmodified arrive protocol, local room reached without a positive P m
             if (!input.includes('?')) assert.equal(play(b3.start,{...turn,frame:'local',input}).state.scene.at,b3.start.scene.at);
         }
         assert.equal(play(b3.start,{...turn,prose:'Alaric studied a map of the storeroom.'}).state.scene.at,b3.start.scene.at);
+        // .286 (open movement authority): the report's storeroom out in the realm, his own step's end where the story has him, stands;
+        // until .285 the adapter's frame refused it ("this route requires a travel action", kept as diagnosis)
         const otherSite = {new:{name:'storeroom',kind:'site',parent:'realm.duskreach'}};
-        assert.equal(play(b3.start,{...turn,report:{scene:otherSite,expected:{},deltas:[{seq:1,type:'arrive',at:otherSite,with:[dann]}]}}).state.scene.at,b3.start.scene.at);
+        const far = play(b3.start,{...turn,report:{scene:otherSite,expected:{},deltas:[{seq:1,type:'arrive',at:otherSite,with:[dann]}]}});
+        assert.equal(far.state.places[far.state.scene.at].parent,'realm.duskreach');
+        assert.ok(far.x.events.some(e=>e.t==='extract.applied' && e.d.c_open?.some(x=>x.cls==='frame')));
     }
 });
 

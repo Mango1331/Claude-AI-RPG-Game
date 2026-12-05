@@ -128,7 +128,7 @@ test('No approach for a hypothetical or a failed plan. No look from an unrelated
     assert.equal(mixed.outcome.search_checks.length,0);assert.ok(mixed.outcome.extra.some(x=>x.includes('REMAINS ALREADY LOOTED')));
 });
 
-test('An unseen or unrelated destination never makes stock at the lookout. Search for a lost person remains uncertain', () => {
+test('An unseen or unrelated destination never makes stock at the lookout or the camp (.286: the story\'s other place stands). Search for a lost person remains uncertain', () => {
     const s=location('rise above the forest camp');
     s.facts.camp={s:site,p:'camp',o:'the camp below the rise sits empty'};
     const input=player(s).state;
@@ -136,8 +136,12 @@ test('An unseen or unrelated destination never makes stock at the lookout. Searc
     const other={new:{name:'unrelated quarry',kind:'site',parent:site}};
     const r=replyTurnV4(input,content,{scene:other,expected:{1:{arrived:true,at:other}},deltas:[
         {seq:1,type:'arrive',at:other},{...bowl,seq:2}]},{prose:'He walks into a different quarry. '+prose});
-    assert.equal(r.state.scene.at,site);assert.equal(local(r.state).length,0);
-    assert.ok(!Object.values(r.state.places).some(p=>p.name==='unrelated quarry'));
+    // .286 (open movement authority): the different quarry the story has him walk into is where his step ends (until .285 he
+    // stayed: "this camp approach reaches only the nearby site he inspected", now the diagnosis); the camp he inspected gets no
+    // stock from it, and the lookout none either
+    assert.equal(r.state.places[r.state.scene.at].name,'unrelated quarry');
+    assert.equal(r.state.places[site].camp_stock,undefined);
+    assert.ok(r.cOpen?.some(x=>x.cls==='camp'),JSON.stringify(r.cOpen));
     assert.equal(player(location(),'I search the camp for a missing child.').outcome.search_checks.length,1);
     const legacy=location(); legacy.meta.ruleset=1;
     assert.equal(player(legacy,view,[]).outcome.search_checks.length,0);

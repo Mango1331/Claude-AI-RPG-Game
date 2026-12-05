@@ -330,14 +330,18 @@ test('F5a switch: "Kontextplan v2" on by default with 2.400 flexible tokens; con
 // #9, #71, b17-mage#87, b17-rogue#19, user21#25, #49, both budgets) are captured again: the line names the cause the
 // engine books since Etappe 11 C-1 ("harm or hostility in deed", until here "an insult, a threat, harm"), of the same
 // length; with the old words all digests of the list before are met again (checked), so nothing else of a block changed
+// .286 (shared prompt patch A2 of the ABC2 comparison): the narrator's OUTPUT line (context.js V4_OUTPUT_LINE, section report)
+// carries one sentence more (no line of the engine's own, no mechanical result against the block); 24 of the 26 blocks are
+// captured again for it. With the OUTPUT line of .285 all 26 digests of the list before are met again (checked), so nothing
+// else of a block changed
 const LEGACY = {
-    'b16-rogue-sale#1@1400': '4c53f364b95b81e3', 'b16-rogue-sale#1@600': 'ae9d923440feb4fa', 'b16-rogue-sale#5@1400': 'f6abd37e3a7cfd5c', 'b16-rogue-sale#5@600': '691d6e52612e7dbf', // .282 K12c (E3-C): the start city's compact introduction (until .282 e15d14555823dd41 / 71e4851e27ab4902, its short form)
-    'b16-rogue-sale#7@1400': 'ce2002a5b599351f', 'b16-rogue-sale#7@600': '8d3a94037d9e81c9', 'b16-rogue-sale#9@1400': '4dede04cdf1165e0', 'b16-rogue-sale#9@600': 'a69478166b5219d8',
-    'b16-rogue-sale#35@1400': '1a8b953aa34ba7b6', 'b16-rogue-sale#35@600': '2cc0d896a8ac72e2', 'b16-rogue-sale#71@1400': 'b422461972741eec', 'b16-rogue-sale#71@600': 'aeeeffb7265795b1',
-    'b17-mage#33@1400': '200c03fcb89ae179', 'b17-mage#33@600': '74df4eba0a6caf03', 'b17-mage#87@1400': '9be368316a3b4f44', 'b17-mage#87@600': 'a288d317eee075fd',
-    'b17-mage#109@1400': '9ee521e4d4e7f921', 'b17-mage#109@600': '585a026e22651fac', 'b17-rogue#19@1400': '8cfefc3860dd5b67', 'b17-rogue#19@600': '58c086363aa1b91d',
-    'user21#25@1400': '6b463ad90805945d', 'user21#25@600': '32ed8d25985485a9', 'user21#49@1400': '53ec32f1457dffd1', 'user21#49@600': '38a5b280cc8df4b5',
-    'user21#57@1400': '57b8a88e73cf31cb', 'user21#57@600': '2784e87a0d77acfa',
+    'b16-rogue-sale#1@1400': '4c53f364b95b81e3', 'b16-rogue-sale#1@600': 'ae9d923440feb4fa', 'b16-rogue-sale#5@1400': '6e33fc3518149ba5', 'b16-rogue-sale#5@600': '6bb17bcdc4262d4c', // .282 K12c (E3-C): the start city's compact introduction (until .282 e15d14555823dd41 / 71e4851e27ab4902, its short form)
+    'b16-rogue-sale#7@1400': '85fd2ec6e842487f', 'b16-rogue-sale#7@600': 'd8ad2c20c33ed1d5', 'b16-rogue-sale#9@1400': '4d9c06de021fcee0', 'b16-rogue-sale#9@600': 'a0498328df1b2405',
+    'b16-rogue-sale#35@1400': 'd926934deff4a05e', 'b16-rogue-sale#35@600': '954fe83727fcca9c', 'b16-rogue-sale#71@1400': '34ab5193249ecb8f', 'b16-rogue-sale#71@600': 'cb447ed90d9ec43c',
+    'b17-mage#33@1400': '691770c59855b3fc', 'b17-mage#33@600': '0480295309b6ed5c', 'b17-mage#87@1400': 'fb655873e69d5a49', 'b17-mage#87@600': 'cbff9bfbf0f68f90',
+    'b17-mage#109@1400': 'ec740cc97e253275', 'b17-mage#109@600': 'c6313dff090c21da', 'b17-rogue#19@1400': '281fe6b5885e548e', 'b17-rogue#19@600': '7d7859ce0a641333',
+    'user21#25@1400': '45c14bd426cb84b6', 'user21#25@600': '397e95f83453e33b', 'user21#49@1400': '3e7b2b1336033147', 'user21#49@600': '99b2b6edd02e227f',
+    'user21#57@1400': '9504bbcbead7c171', 'user21#57@600': 'f8399eb96bafaded',
 };
 test('F5a switch off: the old packing, byte for byte the pre-stage block on representative turns of every profile', () => {
     const digest = (c) => createHash('sha256').update(JSON.stringify(c)).digest('hex').slice(0, 16);

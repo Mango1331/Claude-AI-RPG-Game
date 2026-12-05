@@ -483,7 +483,8 @@ function stepsAllow(s, steps, to, { fresh = false, forced = false, reached = () 
         // it: from inside the building the place belongs to he stays where he is; a true Dungeon's gate keeps its own step
         if (g.relation === 'approach' && !g.enter?.root && target === to && !outside(to) && !up(here).includes(to)) {
             const front = approachFront(s, content, to, here, outside);
-            return { why: `he went up to ${p.name}; going in is not this step`, cls: 'limit', ...(front && front !== here ? { gate: front } : {}) };
+            // .286: his own limit (the relation the planner chose for his words) stays binding under the open authority (world.js opensEnd)
+            return { why: `he went up to ${p.name}; going in is not this step`, cls: 'limit', own: true, ...(front && front !== here ? { gate: front } : {}) };
         }
         // §3.2/§3.7 (review round 2): its planned end – the front, or a place out in the open within it (the street at its door) –
         // is where it ends as he chose, whatever its receipt says; a stop short of the front stays one (below)

@@ -160,7 +160,7 @@ test('R3 GO to the own town plus the same search: the search is done in that tur
     assert.match(user.find((l) => l.startsWith('PLACES:')), /loc\.glassmere \(Glassmere, city in Caelreth\)/);
 });
 
-test('R3 counter-checks: an explicit stay, a fixed shop and a limit hold; a trade that does not fit or is closed keeps him out in the town', () => {
+test('R3 counter-checks: an explicit stay and a limit hold; a fixed shop is the diagnosis of the end the story gives (.286); a trade that is closed keeps him out in the town', () => {
     const T = '*after i finish cleaning and washing my clothes i leave the Bath and look for a store to sell my loot at*';
     const orig = JSON.parse(PLAN61).commands;
     const search = (what, quote) => ({ ...SEARCH, what, quote });
@@ -170,24 +170,26 @@ test('R3 counter-checks: an explicit stay, a fixed shop and a limit hold; a trad
     assert.equal(stay.t.outcome.auth.tradeWalk, undefined);
     assert.match(stay.lines, /FINDS — .*he decides where to go, nothing is entered, bought or sold yet/);
     assert.deepEqual([stay.at, stay.merchant], [BATH, false]);
-    // a fixed shop of his own (GO): the physiker's shop is another shop, not a stop on the way – he did not get there,
-    // whether the extractor reports the step arrived or (as the archived answer does) only a standpoint
+    // a fixed shop of his own (GO): the physiker's shop is another shop, not a stop on the way – until .285 he did not get there,
+    // whether the extractor reports the step arrived or (as the archived answer does) only a standpoint. .286 (open movement
+    // authority): his own way ends where the story has him, in the physiker's shop with its merchant; the check is the diagnosis
     const fixed = [{ seq: 1, type: 'go', to: 'loc.glassmere.lantern_stone_sellers_shop', quote: "i leave the bath and go to the lantern-stone seller's shop" }, search('a store to sell my loot at', 'to sell my loot')];
     const fixedText = "*i leave the bath and go to the lantern-stone seller's shop to sell my loot*";
     const fixedGo = scripted(fixedText, fixed, X62, INSIDE);
     assert.equal(fixedGo.t.outcome.auth.tradeWalk, undefined);
-    assert.deepEqual([fixedGo.at, fixedGo.merchant], [BATH, false], 'until 606540fb: the physiker\'s shop booked as a stop on the way');
-    assert.ok(fixedGo.rejected.some((x) => /^arrive:passage:physiker's shop on Tanner's Row is another shop than lantern-stone seller's shop/.test(x)), fixedGo.rejected.join('\n'));
+    const openWhy = (r) => (r.w.cOpen || []).map((x) => x.why).join('\n');
+    assert.deepEqual([fixedGo.at, fixedGo.merchant], [SHOP, true]);
+    assert.match(openWhy(fixedGo), /^physiker's shop on Tanner's Row is another shop than lantern-stone seller's shop/m);
     const fixedArrived = scripted(fixedText, fixed, { ...X62, expected: { 1: { arrived: true } } }, INSIDE);
-    assert.deepEqual([fixedArrived.at, fixedArrived.merchant], [BATH, false]);
-    assert.ok(fixedArrived.rejected.some((x) => /^arrive:passage:physiker's shop on Tanner's Row is not where his step goes/.test(x)), fixedArrived.rejected.join('\n'));
+    assert.deepEqual([fixedArrived.at, fixedArrived.merchant], [SHOP, true]);
+    assert.match(openWhy(fixedArrived), /^physiker's shop on Tanner's Row is not where his step goes/m);
     // the same fixed shop as a focus: no open search, the old local approach; his own way is named, not "did not travel"
     const fixedFocus = scripted("*i leave the bath and go to the lantern-stone seller's shop to sell my loot*", [{ seq: 1, type: 'go', to: { scene: "out of the bathhouse, to the lantern-stone seller's shop in Glassmere" }, quote: "i leave the bath and go to the lantern-stone seller's shop" }, search('a store to sell my loot at', 'to sell my loot')], X62, INSIDE);
     assert.equal(fixedFocus.t.outcome.auth.tradeWalk, undefined);
-    assert.deepEqual([fixedFocus.at, fixedFocus.merchant], [BATH, false]);
-    // .285 (Fachplan Reise/Ort/Szene §3.2, §4.9): the approach out of the bath is a local step of his own; another shop is
-    // no end of it, and the turn end names what he did not get to (the next WHERE bridges), never "did not voluntarily travel"
-    assert.ok(fixedFocus.w.end.missed.some((m) => /physiker/.test(m.name)), JSON.stringify(fixedFocus.w.end));
+    // .285 (Fachplan Reise/Ort/Szene §3.2, §4.9): the approach out of the bath is a local step of his own; another shop was no
+    // end of it (the turn end named it). .286: its end is where the story has him (diagnosis), never "did not voluntarily travel"
+    assert.deepEqual([fixedFocus.at, fixedFocus.merchant], [SHOP, true]);
+    assert.ok(fixedFocus.w.cOpen?.length, JSON.stringify(fixedFocus.w.end));
     assert.doesNotMatch(fixedFocus.corrections.join('\n'), /did not voluntarily travel/);
     // a smith: .285 (Fachplan §3.2 N2, V5): any open business he is met in ends his search – the physiker's shop is booked
     const smith = scripted('*i leave the bath and look for a smith to sell my loot to*', [orig[0], search('a smith to sell my loot to', 'look for a smith to sell my loot to')], X62, INSIDE);
@@ -204,7 +206,9 @@ test('R3 counter-checks: an explicit stay, a fixed shop and a limit hold; a trad
     assert.equal(scripted('*i look for a store to sell my loot at*', [search('a store to sell my loot at', 'look for a store to sell my loot at')], X62, INSIDE).at, SHOP);
     const only = scripted('*i leave the bath*', [orig[0]], X62, INSIDE);
     assert.equal(only.t.outcome.auth.tradeWalk, undefined);
-    assert.equal(only.at, BATH);
+    // .286: until .285 he stayed in the bath (the old approach's end); now his way out ends where the story has him (diagnosis)
+    assert.equal(only.at, SHOP);
+    assert.ok(only.w.cOpen?.length);
 });
 
 // ------------------------------------------------------------------------------------------------ H1

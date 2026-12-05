@@ -97,9 +97,11 @@ test('P1 the prompt: one relation rule where travel_frame stood; the go lists re
     assert.equal(interpreterSystem(vocab), interpreterSystem(vocab, { plan: false }));
     assert.deepEqual([a.length, interpreterRequest(vocab, { ...catalog, privateQuests: false }, 'x').system.length], [20127, 19960], 'E2: 20127 and 19960 characters (with and without private quests)');
     // §8 E3 "Promptzuwachs kompensiert": no planner prompt is longer than with plan-c0.5 (E2: story 51004, without private
-    // quests 50441, fight 21344 and 20948 characters)
+    // quests 50441, fight 21344 and 20948 characters). .286: plus the one sentence block of the shared prompt patch A2 in the
+    // relation rule (every message in which he himself changes where he is has its go; measured in the ABC2 and OPT runs),
+    // 500 characters in the story prompts, none in a fight's
     const sizes = [plannerSystem(vocab), plannerSystem(vocab, { privateQuests: false }), plannerSystem(vocab, { fight: true }), plannerSystem(vocab, { fight: true, privateQuests: false })].map((p) => p.length);
-    for (const [n, max] of sizes.map((n, i) => [n, [51004, 50441, 21344, 20948][i]])) assert.ok(n <= max, `${n} > ${max}`);
+    for (const [n, max] of sizes.map((n, i) => [n, [51504, 50941, 21344, 20948][i]])) assert.ok(n <= max, `${n} > ${max}`);
 });
 
 test('P2 the catalog: MARKS names the shown sign the rule refers to; LOCAL REACH, CURRENT HABITAT and the gate hint are gone (they were there until plan-c0.6)', () => {

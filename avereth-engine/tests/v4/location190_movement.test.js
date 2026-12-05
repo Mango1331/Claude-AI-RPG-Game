@@ -55,7 +55,7 @@ test('.190 movement .186 Mage #63/#64: a step to the Grotto mouth ends at the ga
     assert.ok(r.corrections.some((x) => /Alaric is at Glimmerdeep Grotto: he set out for the gate of Glimmerdeep Grotto; going in is his next step; he did not go in\./.test(x)));
 });
 
-test('.190 movement: a scope is no destination – "reached" at another place of the town is refused; a stop short of the target stays a stop', async () => {
+test('.190 movement: a scope is no destination – "reached" at another place of the town is no arrival at the target (.286: the place the story has him at stands, diagnosis); a stop short of the target stays a stop', async () => {
     const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
     await walk(g, 'loc.ashbridge', { text: '*i walk to ashbridge*', prose: 'Ashbridge.' });
     const s = g.state();
@@ -63,9 +63,12 @@ test('.190 movement: a scope is no destination – "reached" at another place of
     const lane = { new: { name: 'the cooper lane', kind: 'site', parent: 'loc.ashbridge' } };
     const t = turn(s, 'I go to the Guild hall', [{ seq: 1, type: 'go', to: hall, quote: 'I go to the Guild hall' }]);
     const claimed = replyTurnV4(t.state, content, arriveAt(lane, true), { prose: 'He reaches the cooper lane.' });
-    assert.equal(claimed.state.scene.at, 'loc.ashbridge');
-    assert.ok(claimed.rejected.some((x) => x.rule === 'passage' && /is not where his step goes/.test(x.why)));
-    assert.ok(!Object.values(claimed.state.places).some((p) => p.name === 'the cooper lane'), 'not made');
+    // .286 (open movement authority): the lane the story has him reach stands, the receipt's "reached" for the hall is not his
+    // place; until .285 refused as not where his step goes – the check is the diagnosis now
+    assert.equal(claimed.state.places[claimed.state.scene.at].name, 'the cooper lane');
+    assert.ok(!claimed.rejected.some((x) => x.type === 'arrive' && x.rule === 'passage'));
+    assert.ok(claimed.cOpen?.some((x) => /is not where his step goes/.test(x.why)), JSON.stringify(claimed.cOpen));
+    assert.notEqual(claimed.state.scene.at, hall);
     const stop = replyTurnV4(t.state, content, { scene: lane, expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: lane, with: null, forced_by: null, scene: lane }] }, { prose: 'Halfway, a cart blocks the cooper lane.' });
     assert.equal(stop.state.places[stop.state.scene.at].name, 'the cooper lane', 'a stop on the way (.181 P2-2)');
 });

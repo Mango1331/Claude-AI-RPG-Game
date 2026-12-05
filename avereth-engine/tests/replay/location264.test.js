@@ -190,7 +190,7 @@ test('a local stop before crossing and a direct entry from the original roadside
     assert.equal(atGate.scene.at,dungeon);
 });
 
-test('a different wayside shrine can be a real halt, including after a corrected objective receipt',async()=>{
+test('a different wayside shrine can be a real halt, including after a corrected objective receipt (.286 also beside the uncorrected one)',async()=>{
     const {applyWorld}=await import('../../src/v4/world.js');
     const {parseExtraction}=await import('../../src/v4/extract.js');
     const {extractorCatalog}=await import('../../src/v4/catalog.js');
@@ -209,7 +209,10 @@ test('a different wayside shrine can be a real halt, including after a corrected
         assert(wrong.issues.some(issue=>issue.why.includes('corresponding arrive')));
         const refused=applyWorld(state,content,answer,{prose});
         assert.notEqual(refused.state.scene.at,dungeon);
-        assert(!Object.values(refused.state.places).some(p=>p.name===estate.new.name));
+        // .286 (open movement authority): the stop the story tells stands beside the receipt's slip ("arrived" at the catacombs);
+        // until .285 it was refused for that receipt – the check is the diagnosis now
+        assert.equal(refused.state.places[refused.state.scene.at].name,estate.new.name);
+        assert.equal(refused.cOpen?.length,1);
         assert.deepEqual(check(false).issues,[]);
         const halt=applyWorld(state,content,answer,{prose}).state;
         assert.equal(halt.places[halt.scene.at].name,estate.new.name);

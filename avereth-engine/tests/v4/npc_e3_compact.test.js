@@ -231,11 +231,17 @@ test('B13: routine memory below significance threshold creates no meaningful mom
 // absent person, lore, retrieval). Everything else must stay as captured: every other section present with the same size
 // and nothing else dropped
 const SOCIAL = new Set(['npc_compact', 'npc_arrival', 'roster', 'companions', 'present', 'npc_continuity', 'named', 'relevant', 'lore', 'private_recall']);
+// .286: the narrator's OUTPUT line (context.js V4_OUTPUT_LINE, section report) carries the sentence of the shared prompt patch A2
+// (no line of the engine's own, no mechanical result against the block): 56 tokens more than the captured .199 measure
+const REPORT_GROWTH = 56;
 function sameOutsidePeople(m, b, key) {
-    // (sizes too, except the resolved section: its .201 length adjustment above is the measure's own, as before)
-    const own = (xs) => xs.filter((x) => !SOCIAL.has(x.name ?? x)).map((x) => (x.name ? (x.name === 'resolved' ? [x.name] : [x.name, x.tokens]) : x));
-    assert.deepEqual(own(m.sections), own(b.sections), `${key}: the other sections and their size`);
-    assert.deepEqual(own(m.dropped), own(b.dropped), `${key}: nothing else dropped`);
+    // (sizes too, except the resolved section: its .201 length adjustment above is the measure's own, as before; the report
+    // section of a V4 block by the .286 growth of its OUTPUT line, a legacy (V3) block as captured)
+    const grown = render(cases[key]).text.includes("Never write a line of the engine's own") ? REPORT_GROWTH : 0;
+    const own = (xs) => xs.filter((x) => !SOCIAL.has(x.name ?? x)).map((x) => (x.name ? (x.name === 'resolved' ? [x.name] : [x.name, x.name === 'report' ? x.tokens - grown : x.tokens]) : x));
+    const base = (xs) => xs.filter((x) => !SOCIAL.has(x.name ?? x)).map((x) => (x.name ? (x.name === 'resolved' ? [x.name] : [x.name, x.tokens]) : x));
+    assert.deepEqual(own(m.sections), base(b.sections), `${key}: the other sections and their size`);
+    assert.deepEqual(own(m.dropped), base(b.dropped), `${key}: nothing else dropped`);
     assert.deepEqual(m.focus, b.focus, key); assert.deepEqual(m.arrival, b.arrival, key);
 }
 test('B14: private facts and absent people retain existing knowledge and absence boundaries', () => {

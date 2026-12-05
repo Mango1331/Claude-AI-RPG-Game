@@ -74,6 +74,10 @@ const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // Note extended in .285 (Fachplan Reise/Ort/Szene §3.6, E1; delta-1.22): arrive.realizes (the MARKS id a new place
 // realizes), arrive.step (the PLAYER ACTION of an arrival when the reply has several movement steps), arrive.open for
 // every new site, expected.approach.at; the catalog line MARKS; four sentences of the format rules. All optional.
+// Note extended in .286 (shared prompt patch A2 of the ABC2 comparison, with the open movement authority): two rules of the
+// delta vocabulary say more – getting into or out of a building, room or yard, or across to another place, is an arrival at
+// that place, a known place is given by its id only when the reply shows that very place; a known person the reply shows at
+// the reached place is entered after the arrive. No field, schema or answer format changed.
 export const EXTRACTOR_VERSION = 'extract-5.32';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];

@@ -3,7 +3,8 @@
 // endpoint, proxy, model, include-body and player overrides are not reused.
 import { routeOf } from './import_profile.mjs';
 
-export const OPENROUTER_URL = 'https://openrouter.ai/api/v1';
+// A / C-offen / C-modified comparison (experiment/abc2-reise): a local metering guard may stand in front of OpenRouter.
+export const OPENROUTER_URL = process.env.AVERETH_OPENROUTER_URL || 'https://openrouter.ai/api/v1';
 export const OPENROUTER_MODEL = 'z-ai/glm-5.3-flash';
 export const OPENROUTER_PROVIDER = 'wafer/us';
 export const OPENROUTER_REASONING_EFFORT = 'low';

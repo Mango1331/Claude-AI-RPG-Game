@@ -76,6 +76,10 @@ import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
 // Review of E3, round 2 (within plan-c0.6; fixes-4, parity-0): a campaign of Ruleset 1 keeps the whole prompt of plan-c0.5
 // (PLAN_C05: its rules 1, 7b and 7d, the travel_frame instruction, the go line {to, within}, LOCAL REACH, CURRENT HABITAT
 // and the dungeon access hint); the prompts of Ruleset 2 stay as they are, and so does the parse of both.
+// Note extended in .286 (shared prompt patch A2 of the ABC2 comparison, with the open movement authority): the relation rule
+// adds that every message in which he himself changes where he is has its go (in, out, over to something shown, along with
+// a guide), an exit then a go for "out of X and across to Y", and that after is never a time limit. No field, schema or
+// answer format changed.
 export const PLANNER_VERSION = 'plan-c0.6';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];
@@ -308,7 +312,7 @@ export const FIGHT_RULES = [
 // of a building, a room or a Dungeon's part (§3.2; "I leave the forest for X" is a reach to X); search is the one search
 // of the area or a track (§3.2), never beside an activity search of it, and no longer "look around" (sights alone are no
 // command, the command list's rule); the go line defines mark
-export const RELATION_RULE = 'go.relation: approach only when he sets a limit or goes to a standpoint (up to it, he stays outside); reach to go to a place or something shown; enter to go in through an entrance; exit to go out of a building, room or Dungeon part (to: the place he comes out into); search to search the area or follow a track here, also for a business (never also an activity search); continue to go on along his stored way. A question about a place, a way or a business is no go and no search.';
+export const RELATION_RULE = 'go.relation: approach only when he sets a limit or goes to a standpoint (up to it, he stays outside); reach to go to a place or something shown; enter to go in through an entrance; exit to go out of a building, room or Dungeon part (to: the place he comes out into); search to search the area or follow a track here, also for a business (never also an activity search); continue to go on along his stored way. A question about a place, a way or a business is no go and no search. Every message in which he himself changes where he is now has its go, however short: stepping in or back out (enter, exit, also through the door right here), walking, running or climbing over to something or someone shown (reach or approach), going along with someone he agrees to follow (guide). "I step out of X and cross to Y" is exit out of X, then a go to Y. What he does on getting there is a command of its own. after is only something he waits for, never a time limit ("before the bell", "by noon").';
 
 // Fachplan Reise/Ort/Szene §7.1 (review of E3, round 2: fixes-4, parity-0): a campaign of Ruleset 1 has no planner contract
 // – its engine reads none of the go's fields, and parsePlan takes them off and keeps its to required (integration of the

@@ -27,11 +27,16 @@ test('K6a original T61: after the arrival at the crossroads the correction no lo
     assert.ok(r.corrections.some((c) => /took place in a scene the engine did not book: its people, objects and quest outcomes there were not recorded\. Alaric is at crossroads cairn on the south road; continue from there\./.test(c)));
 });
 
-test('.190 A2/D2 original T61: going to the yard and asking the carter for his seat is no ride; the crossroads stay unreached', async () => {
+test('.190 A2/D2 original T61: going to the yard and asking the carter for his seat – .286 the ride he asked for ("Ready for that seat to the crossroads?") ends where the story has him, the check of his step kept as diagnosis', async () => {
+    // .190–.285: no ride, the crossroads unreached (refused: not where his step goes, the Woolpack yard). .286: his own step's end
+    // is where the report puts him – at the crossroads cairn with the carter, the place made once
     const { chat, r } = await replyCase(content, 122);
-    assert.equal(valid(chat, content).scene.at, 'loc.ashbridge.the_woolpack');
-    assert.ok(r.rejected.some((x) => x.type === 'arrive' && x.rule === 'passage' && /not where his step goes \(the Woolpack yard\)/.test(x.why)));
-    assert.ok(!Object.values(valid(chat, content).places).some((p) => p.name === 'crossroads cairn on the south road'), 'no place made by the refused arrival');
+    const s = valid(chat, content);
+    assert.equal(s.places[s.scene.at].name, 'crossroads cairn on the south road');
+    assert.ok(!r.rejected.some((x) => x.type === 'arrive' && x.rule === 'passage'));
+    // (the carter X sends along is not with him: he waited at the yard the report never booked him at – arrive.with refused as before)
+    const open = (r.events || []).find((e) => e.t === 'extract.applied')?.d?.c_open || [];
+    assert.ok(open.some((x) => /not where his step goes \(the Woolpack yard\)/.test(x.why)), JSON.stringify(open));
 });
 
 test('K6a counter: a refused scene without a later arrival keeps the old correction, once', async () => {

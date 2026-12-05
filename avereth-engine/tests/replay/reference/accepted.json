@@ -173,9 +173,9 @@
    "reason": "OR282-C03: a contract settled on his arrival at the hall (deferred turn-in) now reports its settlement as the desk does: system line \"TURNED IN — <title>: the Guild paid N cp.\" with wallet, paid shares and outstanding shares (guild.js settlementSplit). Reviewed: the only difference of this record is that one added system line; events, world and every other field are unchanged."
   },
   "b18-rogue#268": {
-   "fingerprint": "sha256:8a6d18e695b644538a820eaad4e790d3aeef4ac5d44e30730e793f0b289bef33",
+   "fingerprint": "sha256:b91599ba1907a69fa4ec5fca13e028d0fbb831b871b8759408d3d1f9668cf722",
    "category": "protocol",
-   "reason": ".285 E1 (Fachplan Reise/Ort/Szene §5.1, V2): after the booked arrival the reply's global scene has no place authority; the seller's introduction stays refused for its own scene (person.new at), so her offer is now refused by the offer rule (\"the seller npc.marrows_woman is not present\") instead of scene_context. No purchase either way; corrections and system line name the new reason; the world after the case is the same (class diagnostic)."
+   "reason": ".286 K1 open authority: the reply's arrival at Marrow's smokehouse instead of the step's Marrow's on Fishery Row is booked by the open authority and recorded as diagnosis (extract.applied moves.c_open, c_open with seq/to/cls/why); the offer's refusal reason (seller not present) is the same as in the accepted .285 record apart from the item. No purchase either way; the world after the case is the same as the previously accepted .285 output (class diagnostic)."
   },
   "b17-rogue#100": {
    "fingerprint": "sha256:84ac921b083ff78ee087e2cca6e25a878d89cf7ed10fde242b961c485363a532",
@@ -266,7 +266,47 @@
    "fingerprint": "sha256:176631b4a26e4fa0f327bfa0e052a93f0ae01ffdcc72ab273f78f1fb236fc50f",
    "category": "protocol",
    "reason": ".285 E2 (Fachplan Reise/Ort/Szene §3.1/§3.9): the step into Glimmerdeep Grotto names its relation in auth.go/gos (as decided from the same words as before); lines, events, PULSE and the world after the record are the same (class diagnostic)."
+  },
+  "b16-rogue-sale#79": {
+   "fingerprint": "sha256:075e5f4261d4e60c6dc98af661a090aebc4b8eabbc92b68e964b33df936db722",
+   "category": "protocol",
+   "reason": ".286 D1 (restInTown): the sleep after a go to a new lodging whose bed was not yet paid stays refused; its reason now names the missing room (\"room not booked\") instead of \"arrival pending\", and the outcome line says so. Reviewed: commands, statuses, events and the world after the case are the same (class diagnostic)."
+  },
+  "b17-mage#121": {
+   "fingerprint": "sha256:46b15e8db6903ea775052efe48045aeb875bb7d74a4e28362e157c6233865493",
+   "category": "mechanical",
+   "reason": ".286 D2 (searchThere): \"head half a mile south to the osier beds … and search the willow stools\" – a search at the nearby place his own go reaches is authorized there (cap 120) instead of refused \"arrival pending\"; its roll is held as a conditional until the reply books his arrival there (bookArrival; otherwise it expires with a correction). The SEARCHES line names the place (\"at X, once he is there\"). Go, PULSE and the rest of the record unchanged."
+  },
+  "b17-rogue#220": {
+   "fingerprint": "sha256:87bf788b3802b8225366d54c92b47a2b6c9a39d6e99eadbc6afcc3fc4a3e96b3",
+   "category": "mechanical",
+   "reason": ".286 A1 (nearHere): Marta, known and alive, introduced again by the reply at the guild hall where the scene is – the reply's person.new of her known id is now her return (scene.entered, entity.updated at the hall) instead of the npc_continuity rejection with a correction; the clerk's two facts and the memory are the same (ids renumbered by the delta index)."
+  },
+  "b17-warrior#187": {
+   "fingerprint": "sha256:fee5b0f9d501c53254d020caa390191b8be8e29cebb3ecdc56709bd9b25348fb",
+   "category": "mechanical",
+   "reason": ".286 D1 (restInTown): \"Both together … bed and breakfast plus supper, 42 copper. Then I eat, go up, and sleep until morning\" – after the accepted room offer and a granted local go within the inn, the sleep is resolved this turn (691 min, hp/sta restored, PULSE as a pause at night) instead of refused \"arrival pending\" and lost; the room check (lodging paid) is unchanged. Offer, payment and the refused use of the supper are the same."
+  },
+  "b18-rogue#267": {
+   "fingerprint": "sha256:aac4597bcad8a769614501e0e32f7647708a530f8f75ada46f4cdc5594a52309",
+   "category": "mechanical",
+   "reason": ".286 B3 (place_book, same-class only): \"Marrow's on Fishery Row\" resolves to the known Marrow's (loc.alderwatch.marrows) of the town; the go therefore sets an intent and runs a travel window across the town (PULSE exposure travel, same roll, no event), and the purchase decision names its place. The buy stays conditional on arrival and price, the sleep waits (\"arrival pending\"). No world change beyond the intent and the decision's place."
+  },
+  "b19-mage#30": {
+   "fingerprint": "sha256:8da5fd0870d7d79961a055b12658f86a37c82aa82ff4e5a089bc3515d241cc7d",
+   "category": "semantic",
+   "reason": ".286 JSON balance (delta.js balanced): the extractor's first answer, cut by a stray closer after a matched one, is now repaired by the balancer instead of a second (repair) call; the same five deltas are booked, the second wolf's traits text comes from the first answer (\"holding the second terrace overhang …\") instead of the repair answer. No other difference; no extra model call."
+  },
+  "b19-rogue#45": {
+   "fingerprint": "sha256:1055cced4e92bb35fc4be1b9e7649d851dd16f7c13dc01f770d3424826de1646",
+   "category": "mechanical",
+   "reason": ".286 B3 (place_book, same-class only): \"the Iron Scale near the market\" resolves to the known loc.ashbridge.iron_scale; the go sets an intent and runs a travel window in town (PULSE exposure travel, leg 3: the same roll 0.98 opens a meeting with cue offer instead of a life cue), the GOES line names the place. Sale and the rest of the record are unchanged."
+  },
+  "b19-warrior#247": {
+   "fingerprint": "sha256:6bb2c602a311b21c709a817259be2eae21f0053db7b9d5f546867d100e1c6a40",
+   "category": "mechanical",
+   "reason": ".286 D1 (restInTown): \"I buy the room upstairs … then go up and sleep until morning\" – after the accepted room offer and the granted local go upstairs the sleep is resolved this turn (627 min, hp/sta restored, PULSE as a pause at night) instead of refused \"arrival pending\"; the room check is unchanged. Offer and payment are the same."
   }
  },
- "engine": "4.3.0-c.6.6.285"
+ "engine": "4.3.0-c.6.6.286"
 }

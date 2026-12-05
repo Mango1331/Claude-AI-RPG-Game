@@ -10,7 +10,7 @@ import { foldChat } from '../../src/host.js';
 
 const U22 = loadChat(new URL('../v4/fixtures/user22_277.jsonl.gz', import.meta.url));
 const HALL = 'loc.ashbridge.guild_hall';
-const SWITCHES = ['person_return', 'met_at_arrival', 'catalog_visited', 'clause_question', 'within_building', 'local_wild', 'halt_party', 'report_names', 'head_name', 'rest_in_town'];
+const SWITCHES = ['person_return', 'met_at_arrival', 'catalog_visited', 'clause_question', 'within_building', 'local_wild', 'halt_party', 'report_names', 'head_name', 'rest_in_town', 'search_there'];
 // within_building (W1) is shipped off: a narrated room change without his own step also moved him where his words kept him
 // ("I only want to pay. I stay here.", user12_travel; review of .190 G3) – player sovereignty first
 const SHIPPED_OFF = ['within_building'];
@@ -175,6 +175,25 @@ test('D1 rest_in_town: a sleep after his way within the town is booked as told; 
     const away = await cont({ rest_in_town: true }, () => play(plan('realm.duskreach.tannery_run_west_bank_of_ashbridge', null)));
     // out of the town the sleep is not booked before the way: it waits for the arrival (here PULSE halts that road first)
     assert.ok(resolved(away).some((x) => /^activity:refused\((?:arrival pending|road halted)\)$/.test(x)), resolved(away).join(' '));
+});
+
+test('D2 search_there (cycle 2): a search after his way to a known place of the town is resolved there now; after a way to a new place or out of the town it waits for the arrival', async () => {
+    const chat = U22.slice(0, 21); // the east gate is known (reported by Maren)
+    const plan = (to) => [
+        { seq: 1, type: 'go', to, quote: 'i walk over to the east gate' },
+        { seq: 2, type: 'activity', kind: 'search', what: 'the gatehouse ground for tracks', minutes: null, until: null, quote: 'search the ground there for tracks' },
+    ];
+    const play = (commands) => playTurn(chat, '*i walk over to the east gate and search the ground there for tracks*', 'Alaric walked over.', { plan: [PLAN(commands)], extract: [EXTRACT({ scene: null, expected: {}, deltas: [] })] });
+    const r = await pair('search_there', () => play(plan('loc.ashbridge.east_gate')));
+    const search = (t) => (t.chat[t.u].extra?.avereth?.events || []).filter((e) => e.t === 'cmd.resolved' && e.d.type === 'activity').map((e) => `${e.d.status}${e.d.reason ? `(${e.d.reason})` : ''}`);
+    const checks = (t) => (t.chat[t.u].extra?.avereth?.events || []).filter((e) => e.t === 'check.recorded' && e.d.search);
+    assert.deepEqual(search(r.on), ['authorized']);
+    assert.equal(checks(r.on)[0]?.d.at, 'loc.ashbridge.east_gate', 'the search is of the place his way goes to');
+    assert.deepEqual(search(r.off), ['refused(arrival pending)']);
+    for (const to of [{ new: 'the old tannery' }, 'realm.duskreach.tannery_run_west_bank_of_ashbridge']) {
+        const x = await cont({ search_there: true }, () => play(plan(to)));
+        assert.ok(search(x).every((v) => /^refused\((?:arrival pending|road halted)\)$/.test(v)), `${JSON.stringify(to)}: ${search(x)}`);
+    }
 });
 
 test('candidate off = C-offen2: every switch off folds the W1 and G1 turns exactly as with the switches absent', async () => {

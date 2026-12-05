@@ -799,7 +799,7 @@
     "authority": "open"
   },
   "continuity": {
-    "src": "Continuity candidate (experiment/abc2-reise, OPT): people and places carried through moves as the story shows them. Each switch off = C-offen2 (caff68c4). person_return: a known absent person reported as new with their id, while booked at this place or a place above or within it, is their return (enter); elsewhere the refusal stays (ENT-323, protect107). met_at_arrival: someone reported with him whose recorded place is the destination is there when he arrives. catalog_visited: the places he has stood at in this settlement (or out in this realm) are offered to planner and extractor by their ids. clause_question: a question in a later clause of the sentence does not void the deed quoted before it. within_building (shipped off: player sovereignty, user12_travel): a narrated step into another room of the building he stands in needs no go. local_wild: open country the report hangs in a place of a settlement is an open site there, not wilderness climbed out to the realm. halt_party: who joins or follows him in the reply walks with him to a PULSE halt on the road. report_names: the proper name a report of a known place leads with names that place. head_name: a known place's full name with a locative tail is that place. rest_in_town: a rest or sleep after his ways within the settlement he stands in is booked as told, not held back until the arrival.",
+    "src": "Continuity candidate (experiment/abc2-reise, OPT): people and places carried through moves as the story shows them. Each switch off = C-offen2 (caff68c4). person_return: a known absent person reported as new with their id, while booked at this place or a place above or within it, is their return (enter); elsewhere the refusal stays (ENT-323, protect107). met_at_arrival: someone reported with him whose recorded place is the destination is there when he arrives. catalog_visited: the places he has stood at in this settlement (or out in this realm) are offered to planner and extractor by their ids. clause_question: a question in a later clause of the sentence does not void the deed quoted before it. within_building (shipped off: player sovereignty, user12_travel): a narrated step into another room of the building he stands in needs no go. local_wild: open country the report hangs in a place of a settlement is an open site there, not wilderness climbed out to the realm. halt_party: who joins or follows him in the reply walks with him to a PULSE halt on the road. report_names: the proper name a report of a known place leads with names that place. head_name: a known place's full name with a locative tail is that place. rest_in_town: a rest or sleep after his ways within the settlement he stands in is booked as told, not held back until the arrival. search_there (cycle 2): his search after his ways to known places of the settlement (or next to where he stands, out of one) is the search of the place the last way goes to, resolved now.",
     "person_return": true,
     "met_at_arrival": true,
     "catalog_visited": true,
@@ -809,6 +809,7 @@
     "halt_party": true,
     "report_names": true,
     "head_name": true,
-    "rest_in_town": true
+    "rest_in_town": true,
+    "search_there": true
   }
 }

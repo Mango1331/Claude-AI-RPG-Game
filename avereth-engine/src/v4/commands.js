@@ -1538,7 +1538,7 @@ const HANDLERS = {
         }
         // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second roll
         // and nothing more to find (src/v4/features.js); another focus or method is a new search
-        const before = envx?.c && envx.dice && c.kind === 'search' ? searchedBefore(s, s.scene.at, String(c.what || c.quote || 'the area')) : null;
+        const before = envx?.c && envx.dice && c.kind === 'search' ? searchedBefore(s, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')) : null;
         if (before) {
             return { status: 'resolved', reason: 'searched already', done: true, line: `SEARCHED ALREADY — he searched ${c.what || 'here'} here before (turn ${before.turn}: ${before.success ? 'found what there was to find' : 'found nothing'}), and nothing here has changed since: the same search yields nothing new, no roll, nothing more to take. Looking elsewhere, another way or with a tool is a new search; say plainly that this one is done.` };
         }
@@ -1638,7 +1638,7 @@ const HANDLERS = {
         if (c.kind === 'search' && envx?.dice) {
             // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second
             // roll (src/v4/features.js); another focus or method is a new search
-            const place = s.scene.at;
+            const place = ctx.searchAt || s.scene.at; // continuity candidate D2: the place his last way goes to
             const focus = String(c.what || c.quote || 'the area');
             const actor = s.entities.pc?.sheet ? effectiveStats(s.entities.pc.sheet, content).PER ?? 5 : 5;
             const opposition = content.rules.checks?.difficulty_scores?.moderate ?? 6;
@@ -2720,8 +2720,20 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const town = settlementOf(s, s.scene.at);
         const restInTown = !!content.rules?.continuity?.rest_in_town && c.type === 'activity' && RESTING.has(c.kind) && !!town
             && ctx.auth.gos.every((g) => !g.journey && !g.intent && !g.along && (g.to ? s.places[g.to] && settlementOf(s, g.to) === town : !!g.newName));
-        const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0 && !restInTown
+        // continuity candidate D2 (continuity.search_there): his search after his ways to known places of the settlement he
+        // stands in (or, out of one, to a known place next to where he stands: a part of it, the place it is part of, a
+        // sibling) is the search of the place the last way goes to – resolved there now (the check, what it finds there),
+        // not held back until the arrival; a way to a new or a far place, or into a whole town, still waits
+        const here = s.scene.at;
+        const nearby = (id) => !!s.places[id] && (town ? settlementOf(s, id) === town
+            : !settlementOf(s, id) && (lineage(s, id).includes(here) || lineage(s, here).includes(id) || (!!s.places[here] && s.places[id].parent === s.places[here].parent)));
+        const lastTo = ctx.auth.gos.at(-1)?.to;
+        const searchThere = !!content.rules?.continuity?.search_there && c.type === 'activity' && c.kind === 'search' && !tradeSearch
+            && ctx.auth.gos.length > 0 && ctx.auth.gos.every((g) => !g.journey && !g.intent && !!g.to && nearby(g.to)) && !!lastTo && !dungeonOf(s, lastTo)
+            && !['settlement', 'region', 'realm'].includes(s.places[lastTo]?.kind); // a whole town is no place to search ("look for the Guild hall")
+        const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0 && !restInTown && !searchThere
             && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && ctx.auth.gos.every(outInto));
+        ctx.searchAt = searchThere ? lastTo : null;
         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them
         // .278 B1 (1A, GPT-B-02): what halted him on the road came before every later step of the message, the same way

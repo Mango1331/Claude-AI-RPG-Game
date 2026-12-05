@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-12-03",
+  "stand": "2026-12-05",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
@@ -3158,7 +3158,7 @@
     "durch": "Nutzer",
     "hinweis": ".190–.265"
    },
-   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung; .277 (R2-08): redundantes within eines lokalen Szenenfokus kanonisiert, fremder Ort als CANNOT GO OR282-B03/C05: eine lokale Reichweite (movement.js localReach) für Planner (LOCAL REACH), Erzähler (LOCAL APPROACH) und Weltübernahme: ein Ort der Siedlung oder ein Standpunkt hier; darüber hinaus eine Reise. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35)",
+   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung; .277 (R2-08): redundantes within eines lokalen Szenenfokus kanonisiert, fremder Ort als CANNOT GO OR282-B03/C05: eine lokale Reichweite (movement.js localReach) für Planner (LOCAL REACH), Erzähler (LOCAL APPROACH) und Weltübernahme: ein Ort der Siedlung oder ein Standpunkt hier; darüber hinaus eine Reise. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35) .285 (fcb0343e): einheitliche Reise-, Orts- und Szenenbuchung nach Fachplan 3.1 (E0–E4a). .286 (851cb84a): offene Bewegungsautorität mit verbindlichen Ausnahmen (ENT-402) und Kontinuitätsregeln ohne Schalter (ENT-403).",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -3172,7 +3172,11 @@
     "ENT-311",
     "ENT-313",
     "ENT-400",
-    "ENT-401"
+    "ENT-401",
+    "ENT-402",
+    "ENT-403",
+    "ENT-404",
+    "ENT-405"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3249,10 +3253,18 @@
     [
      "User24: Spielerentscheidung nach dem technischen Fixreview",
      "testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md#weggrenze"
+    ],
+    [
+     "Abnahme .286 (offene Reisearchitektur)",
+     "recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md"
+    ],
+    [
+     "Optimierung und GPT-Gegenreview OPT",
+     "recherche/AVERETH_OPT_REISEKONTINUITAET.md"
     ]
    ],
    "quellen_d": "K10, U05C–U20, O1/O2",
-   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt. .280 (502b4c76): F2, F3 und F7 behoben (Fortsetzung, Etappe nach lokalem Schritt, folgende Begleiter gehen auf jedem Schritt mit, ENT-313). GPT-280-01/02: bei mehrteiliger Reise, vorangehender nicht bestätigter Etappe, benanntem Halt, Fortsetzung und ausdrücklich alleingehen dieselbe tatsächliche Etappe für Ziel, Mitreise und Ankunft verwenden. Nur statisch geprüft; Host-/Rot-Grün-Gegenproben ausstehend. .281 (Etappen 2/3, ENT-313): Mitreise nach einer Regel für GO, Rückweg, Fortsetzung und Torgang; „allein weiter“ nimmt keine Folgenden mit; beim ausdrücklichen Alleingehen zählt das Tor nur Alaric; ob ein lokaler Ansatz zu nahen Orten außerhalb einer Siedlung führen darf, ist offene Fachfrage (OR282; heute Reise) User24 (.283), M61/M62: ausdrücklich aus dem Bad hinausgehen und Händler suchen; Erzähler betritt den nur gemeldeten Laden, die Ortsprüfung verwirft den Eintritt und der Fold behält das Bad. Der gewählte Ausgang geht verloren. Mit Originalantwort reproduziert und unabhängig gegengeprüft. Nutzerklarstellung ENT-400: Der erzählte Eintritt ist hier zulässig. Der belegte Fehler ist der im Bad verbliebene Spielstand. User24: Ladeneintritt trotz ausdrücklicher Weggrenze in einer technischen Gegenprobe. Auf Spielerentscheidung im natürlichen Spiel beobachten (ENT-401)."
+   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt. .280 (502b4c76): F2, F3 und F7 behoben (Fortsetzung, Etappe nach lokalem Schritt, folgende Begleiter gehen auf jedem Schritt mit, ENT-313). GPT-280-01/02: bei mehrteiliger Reise, vorangehender nicht bestätigter Etappe, benanntem Halt, Fortsetzung und ausdrücklich alleingehen dieselbe tatsächliche Etappe für Ziel, Mitreise und Ankunft verwenden. Nur statisch geprüft; Host-/Rot-Grün-Gegenproben ausstehend. .281 (Etappen 2/3, ENT-313): Mitreise nach einer Regel für GO, Rückweg, Fortsetzung und Torgang; „allein weiter“ nimmt keine Folgenden mit; beim ausdrücklichen Alleingehen zählt das Tor nur Alaric; ob ein lokaler Ansatz zu nahen Orten außerhalb einer Siedlung führen darf, ist offene Fachfrage (OR282; heute Reise) User24 (.283), M61/M62: ausdrücklich aus dem Bad hinausgehen und Händler suchen; Erzähler betritt den nur gemeldeten Laden, die Ortsprüfung verwirft den Eintritt und der Fold behält das Bad. Der gewählte Ausgang geht verloren. Mit Originalantwort reproduziert und unabhängig gegengeprüft. Nutzerklarstellung ENT-400: Der erzählte Eintritt ist hier zulässig. Der belegte Fehler ist der im Bad verbliebene Spielstand. User24: Ladeneintritt trotz ausdrücklicher Weggrenze in einer technischen Gegenprobe. Auf Spielerentscheidung im natürlichen Spiel beobachten (ENT-401). .286: im persönlichen Spiel beobachten – falsche ferne bekannte Id innerhalb einer Siedlung oder eines Landes (nur Drittsiedlungsgrenze), Schlaf ohne needs-Verknüpfung, Aufnahme und Weitergabe desselben neuen Gegenstands in einer Nachricht (Abnahme .286 §11)."
   },
   {
    "id": "WELT-10",
@@ -25340,6 +25352,118 @@
     [
      "User24: Spielerentscheidung nach dem technischen Fixreview",
      "testrun_10b/user-20261202-204327-283/USER_FEEDBACK_REVIEW.md#weggrenze"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-402",
+   "titel": "Offene Bewegungsautorität mit verbindlichen Ausnahmen als Produktregel",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag .286 nach dem GPT-Gegenreview OPT §15, 05.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Ein berichtetes Ende seines eigenen Schritts steht dort, wo die Geschichte ihn hinstellt. Die Endprüfungen von .285 bleiben als Diagnose (c_open). Verbindlich bleiben Ortsidentität, ein neuer Ort je Schritt (unterwegs passierte Orte entstehen nicht), sein eigenes Limit (vom Planner gewähltes approach), eine bekannte dritte Siedlung, Hindernisse (blocked), jedes Ende in oder aus einem Dungeon, PULSE-Halt, Kampf, Bedingungen und no_go. Grundlage: C-offen2 als bestbelegte Variante der ABC2- und OPT-Läufe; .285 verwarf strittige richtige Ankünfte deutlich häufiger. Umgesetzt in .286 (851cb84a).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "05.12.2026 (.286)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-09",
+    "ENT-400",
+    "ENT-401",
+    "ENT-403"
+   ],
+   "belege": [
+    [
+     "Abnahme .286 §3",
+     "recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md"
+    ],
+    [
+     "GPT-Gegenreview OPT §15.2",
+     "recherche/AVERETH_OPT_REISEKONTINUITAET.md"
+    ],
+    [
+     "Langlaufvergleich ABC2",
+     "recherche/AVERETH_ABC2_OPENROUTER_LANGLAUF.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-403",
+   "titel": "Kontinuitätsregeln der Reise ohne Schalter: A1 eng, A3, A4, G1, B3, Q1, „let's“, JSON-Ausgleich, D1, D2",
+   "art": "festgelegt",
+   "entscheider": "Implementierer im Nutzerauftrag .286 (übertragene fachliche Entscheidung, 05.12.2026); GPT-Gegenreview .286 ausstehend",
+   "gueltig": "gilt",
+   "grund": "Bekannte Person am selben Ort kehrt zurück statt doppelt zu entstehen (A1 eng). Wer mit ihm am Ziel ankommt, ist nur am tatsächlich erreichten Ort da (A3). Zum PULSE-Halt geht nur mit, wer nach den Partyregeln folgt (A4). Gelände an einem Ort der Siedlung bleibt dort (G1). Ein voller Name mit Ortsangabe trifft nur einen eindeutigen Ort derselben Klasse (B3). Eine spätere Frage hebt nur einen Weg nicht auf, nicht Abwägen oder Bedingung (Q1). Rast nach gewährten Wegen in der Siedlung im selben Zug mit allen tatsächlichen Voraussetzungen (D1). Suche am nahen Ziel wird gewürfelt, Fund und Aufzeichnung aber erst bei bestätigter Ankunft gebucht (D2). Keine Schalter, keine neuen Wortlisten, keine zusätzlichen Modellaufrufe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "05.12.2026 (.286)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-09",
+    "NPC-02",
+    "ENT-323",
+    "ENT-402",
+    "ENT-404"
+   ],
+   "belege": [
+    [
+     "Abnahme .286 §4–§6",
+     "recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md"
+    ],
+    [
+     "Kandidat K2 und Schutzprüfungen, OPT §4",
+     "recherche/AVERETH_OPT_REISEKONTINUITAET.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-404",
+   "titel": "Kein Raumwechsel ohne seinen Schritt (W1) und kein Ortsname aus dem Berichtskopf (B2)",
+   "art": "verworfen",
+   "entscheider": "Implementierer im Nutzerauftrag .286 (W1 nach GPT §15.2, B2 nach unabhängiger Codeprüfung, 05.12.2026)",
+   "gueltig": "gilt",
+   "grund": "W1 bewegte ihn auch gegen seine Worte („I only want to pay. I stay here.“); Spielerhoheit geht vor. B2: Wegbeschreibungen beginnen oft mit Straße oder Tor, der führende Eigenname ist nicht verlässlich der Ortsname. Der Katalog besuchter Orte (B1) bleibt zurückgestellt, bis ein eigenständiger Nutzen belegt ist.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "05.12.2026 (.286)",
+   "reaktivierung": "B1 nur mit eigenständig belegtem Nutzen ohne Verdrängung relevanter Katalogeinträge.",
+   "siehe": [
+    "WELT-09",
+    "ENT-403"
+   ],
+   "belege": [
+    [
+     "Abnahme .286 §4",
+     "recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md"
+    ],
+    [
+     "OPT §4.1",
+     "recherche/AVERETH_OPT_REISEKONTINUITAET.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-405",
+   "titel": "Inventartor am aufgelösten Objekt; Wahrnehmung als Engine-Schritt",
+   "art": "festgelegt",
+   "entscheider": "Implementierer im Nutzerauftrag .286 (GPT-OPT-05, 05.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Was er hält, verlässt ihn nur durch seine eigene Tat. Das gilt auch, wenn ein Bericht den Gegenstand über einen neuen Namen verschiebt (C2-s285b T60/T85); sonst Ablehnung und eine Korrektur für den nächsten Erzähler. Eigene Übergabe, Geschenk an ihn und eigene Aufnahme bleiben. Wahrnehmung und Episodenerinnerung am Zugende sind Engine-Aufzeichnungen (C2-s286 T132); keine Schutzregel abgeschaltet.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "05.12.2026 (.286)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-403"
+   ],
+   "belege": [
+    [
+     "Abnahme .286 §5",
+     "recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md"
+    ],
+    [
+     "GPT-Gegenreview OPT §15.4",
+     "recherche/AVERETH_OPT_REISEKONTINUITAET.md"
     ]
    ]
   }

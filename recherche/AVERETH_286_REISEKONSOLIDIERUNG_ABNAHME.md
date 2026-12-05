@@ -1,0 +1,204 @@
+# Avereth .286 · Konsolidierung der offenen Reisearchitektur – Umsetzung und technische Abnahme (05.12.2026)
+
+**Technische Abnahme des Implementierers, keine persönliche Spielfreigabe.** Nächster Schritt: GPT-Gegenreview von .286; die persönliche Spielfreigabe folgt gesondert. E4b bleibt gesperrt. Keine Kanonänderung, keine OpenRouter-Läufe, keine Providerkosten.
+
+**Produktstand: [`851cb84a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/851cb84aa6415250316eb94f26fe902821a4330a)** auf `experiment/211-openrouter-helper-single-runner`, Engine `4.3.0-c.6.6.286`. Planner `plan-c0.6`, Extractor `extract-5.32` (nur Versionsnotizen), Erzählerkarte .282 unverändert. Abschlusscommit des Branches mit Referenzen und Protokoll: [`a29a6e04`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/a29a6e0445fb3e0953893027377b131d6780c8ce) (seit `851cb84a` nur Tests, Referenzen und Dokumentation).
+
+Grundlage: [Bericht OPT](AVERETH_OPT_REISEKONTINUITAET.md) (main `71fe8412`) mit GPT-Gegenreview [§15](AVERETH_OPT_REISEKONTINUITAET.md#15-gpt-gegenreview-vom-05122026--abschlussbewertung-und-konsolidierung) (main `b9c61a0f`). Ausgangsstände: `.285` `fcb0343e`, C-offen2 `caff68c4`, K2 `337acff1` (Branch `experiment/abc2-reise`, unverändert, nicht gelöscht). Etappenprotokoll am Entwicklungsbranch: `avereth-engine/docs/BUILD_286_REISEKONSOLIDIERUNG.md`.
+
+## 1. Ergebnis in Kürze
+
+- **C-offen2 ist die Bewegungsgrundlage**: Ein berichtetes Ende seines eigenen Schritts steht, wo die Geschichte ihn hinstellt. Die Endprüfungen von .285 laufen weiter, aber als Diagnose (`c_open`). Eine Regel (`world.js opensEnd`) entscheidet jede Übersteuerung.
+- **Verbindlich bleiben** Ortsidentität, Hindernisse, Dungeon, Kampf, PULSE-Halt, Bedingungen, `no_go`. Neu verbindlich gegenüber C-offen2: sein eigenes Limit (vom Planner gewähltes `approach`), eine bekannte dritte Siedlung, unterwegs passierte neue Orte, `blocked` ohne eigene Klasse, ein Ende aus einem Dungeon heraus. Belege aus den natürlichen Läufen: keine dieser Grenzen wurde dort je zu Recht übersteuert.
+- **K2-Bausteine ohne Schalter übernommen:** A1 eng, A3, A4, G1, B3, Q1, „let's“, JSON-Klammerausgleich, D1, D2 – jeweils nach eigener Gegenprobe geschärft. **Nicht übernommen:** W1 (Spielerhoheit), B1 (zurückgestellt), B2 (nach Codeprüfung verworfen).
+- **GPT-OPT-01 bis -05 alle bestätigt** (OPT-04 teilweise) und behoben, mit Rot/Grün-Tests. D2 bucht Fund und Suche erst bei bestätigter Ankunft; D1 nur mit den tatsächlichen Voraussetzungen; A4 nur Partyentscheidungen, die die Regeln annehmen; B3 nur innerhalb einer Ortsklasse; das Inventartor prüft das aufgelöste Objekt.
+- **Unabhängige Codeprüfung:** neun Befunde, alle bestätigt, alle behoben (§6).
+- **Abnahme:** Release-Profil vollständig grün; Replay beider Korpora 0 offen, jede Abweichung einzeln geprüft, danach Rebase der seit .282 gewachsenen Referenzkette; isolierte ST-Standardkampagne 70/70, Reise-Smoke 53/53; Speicher-/Lade-/Revisionspfade grün (§8–§10).
+
+## 2. Umsetzung in Commits
+
+| Commit | Etappe | Inhalt |
+|---|---|---|
+| `f9dee252` | K1 | offene Bewegungsautorität als Produktregel, Promptpatch A2, Harness-URL; kontrolliert aus `d846988f`, `61de352f`, `caff68c4` (kein Gesamtmerge) |
+| `49f7fd14` | K2/K3 | Kontinuitätsregeln ohne Schalter; Inventartor; Wahrnehmung als Engine-Schritt |
+| `c34f74d6` | K4a | Version `4.3.0-c.6.6.286`; D1 wartet auf unerledigten `needs`-Schritt |
+| **`851cb84a`** | K4b | neun Befunde der unabhängigen Codeprüfung – **Produktstand** |
+| `634ad0cd` | K5a | Replay-Abnahme, jede Abweichung einzeln mit Fingerabdruck |
+| `487ca6ad` | K5b | Rebase beider Replay-Referenzen auf `851cb84a`, Abnahmelisten leer, Referenztest/README/TESTS.md |
+| `a29a6e04` | K5c | Abschlussabnahme im Protokoll – **Abschlusscommit des Branches** |
+
+## 3. Bewegungsgrundlage: C-offen2 mit verbindlichen Ausnahmen
+
+`content/rules.json movement.authority = "open"`. Jeder andere Wert ist die strenge Regel von .285 (Test `.286 policy`). Ist ein Ende nur nach .285 unzulässig, wird es gebucht und die Prüfung als `extract.applied` → `moves.c_open` und `c_open[] {seq, to, cls, why}` vermerkt. Verweigert die Bedingungsprüfung die Ankunft danach doch, nimmt `unOpen()` die Diagnose zurück.
+
+| Bleibt verbindlich | Prüfung | Beleg / Herkunft |
+|---|---|---|
+| Ortsidentität | `reportPlaces`, `resolvePlaceRef`; bekannter Ort bei Id und eigenem Namen derselbe Ort | C-offen2; Test `.286 revisit` |
+| ein neuer Ort je Schritt; unterwegs passierte neue Orte entstehen nicht | `laterNewPlace` mit `passed: true` | R4/T13; keine Übersteuerung in 31 natürlichen Fällen |
+| sein eigenes Limit | `movement.js allowedArrival` → `own: true`; jede Ablehnung eines vom Planner gewählten `approach` | 8 gewählte `approach` in ~1000 natürlichen Zügen, vom Erzähler nie überschritten; die 6 „limit“-Übersteuerungen der Läufe kamen aus relationslosen Wegen, bei denen er hinein wollte – diese bleiben offen |
+| bekannte dritte Siedlung | weder Start-, Szenen- noch Zielsiedlung eines `go` | keine natürliche Übersteuerung dorthin; eigene Reise mit Straße und PULSE (A14/T3) |
+| Hindernisse | Klasse `condition`/`blocked`, auch ohne eigene Klasse über `endClass('passage', why)` | Lücke in C-offen2 geschlossen; Test `.286 keeps the mechanics` |
+| Dungeon | jedes Ende in oder aus einem Dungeon (`dungeonOf`/`trueDungeonOf`), Dungeontor, auch für Rahmen | C-offen2 nur Ziel; .286 auch heraus |
+| PULSE-Halt, Kampf, Bedingungen (`after`/`guide`), `no_go` | unverändert | Test `.286 keeps his sovereignty` |
+
+Promptpatch A2 (aus ABC2): vier angehängte Sätze – Relationsregel eines `go`, zwei X-Regeln, OUTPUT-Zeile des Erzählers. Gemessen am vollen Promptauszug des modernen Korpus gegen .285: 400 Prompts, 17 unverändert, 382 nur um diese Sätze verschieden, einer zusätzlich um die neue D2-Zeile.
+
+## 4. K2-Bausteine: übernommen, geändert, verworfen
+
+| Baustein | GPT §15.2 | Entscheidung .286 | Änderung gegenüber K2 und Beleg |
+|---|---|---|---|
+| A3 `met_at_arrival` | bevorzugt, wenn Zielidentität und NPC-Schutz erhalten | **übernommen, geändert** | über `admitPresence` statt Rohbuchung; nur am tatsächlich erreichten Ort (`s.entities[id].at === s.scene.at` nach `arriveThrough`, sonst `world_rule`); Tote, anderswo wartende Partymitglieder, Kampfgebundene bleiben |
+| G1 `local_wild` | übernehmen | **übernommen** | `place_refs.js localKind(s, kind, parent, c)` als Funktion statt Modulvariable; gilt in `placeIdentity`, `placeKey`, `resolvePlace` gleich; Gelände an der Siedlung selbst bleibt im Reich (Run16 T35) |
+| B2 `report_names` | erst nach Gegenprobe | **verworfen** | Codeprüfung Befund 3: Wegbeschreibungen beginnen oft mit Straße oder Tor; der führende Eigenname ist nicht verlässlich der Ortsname. `reportName` entfernt |
+| B3 `head_name` | erst nach Gegenprobe | **übernommen, geschärft** | nur innerhalb einer Ortsklasse (neue Siedlung nur zu bekannter Siedlung des Reichs, sonst keine Siedlung), eindeutig, ≥ 2 bedeutsame Wörter oder ein langes (Befund 6: „the old well“ ist generisch), lokative oder up/down-Angabe |
+| Q1 `clause_question` | übernehmen, wenn Fragen, Bedingungen, Negation, Absichten korrekt | **übernommen, eingeschränkt** | nur für `go`; nicht bei Bedingung, Abwägen der Tat selbst (Befund 5), gefragtem Weg; Annahme, Zahlung, Übergabe behalten den Schutz des ganzen Satzes (der erste Entwurf brach .185 T22) |
+| A1 `person_return` | enge Fassung | **übernommen, eng** | `nearHere`: lebende bekannte Person, an diesem Ort oder darüber/darin gebucht; Rückkehr über `admitPresence`; sonst bleibt die Ablehnung (ENT-323, protect107, Run13/14) |
+| A4 `halt_party` | erst nach OPT-03 | **übernommen, geändert** | GPT-OPT-03, §5 |
+| D1 `rest_in_town` | erst nach OPT-02 | **übernommen, geschärft** | GPT-OPT-02, §5 |
+| D2 `search_there` | erst nach OPT-01 | **übernommen, neu gebaut** | GPT-OPT-01, §5 |
+| B1 `catalog_visited` | zurückstellen | **zurückgestellt** | kein eigenständiger Nutzen belegt, Promptkosten |
+| W1 `within_building` | nicht übernehmen | **verworfen** | kein Ortswechsel ohne seinen Schritt allein aus Erzählertext |
+| JSON-Klammerausgleich | nach Originalgegenprobe | **übernommen, geschärft** | eine Schließklammer der falschen Art nur direkt nach einer passenden verworfen (Befund 4), sonst Reparatur wie bisher; Ergebnis vollständig validiert; Original C2-s285 T48 und Batch b19-mage#30 |
+| „let's“ | nach Schutzprobe | **übernommen** | erste Person nur in seinem Mund; in NPC-Rede oder als Frage nicht |
+
+Keine Schalter mehr (`content/rules.json continuity` entfällt); keine neuen Wortlisten über die vorhandenen Satzteilmuster hinaus, keine zusätzlichen Modellaufrufe.
+
+## 5. GPT-Befunde GPT-OPT-01 bis -05
+
+**GPT-OPT-01 – D2, Suchfolgen vor bestätigter Ankunft: bestätigt, behoben.** K2 buchte `check.recorded`, Feature-, Link- und Ankerereignisse mit der Spielernachricht am geplanten Ziel; der Positivtest nutzte eine leere Ankunftsextraktion. Neu:
+- Gewürfelt wird mit der Nachricht (RNG-Reihenfolge und Fold unverändert deterministisch). Die Ereignisse liegen als Konditional `{kind:'search', condition:'arrive', at, events}` im Spielerdatensatz.
+- `bookArrival` bucht sie erst, wenn die Antwort seine Ankunft dort (oder darin) bucht, mit der Ortssignatur nach dem Fund (`placeState`). Sonst `cmd.expired` und eine Korrektur für den nächsten Erzähler („did not get to X … his search there did not happen and found nothing“).
+- Ownership-Gate `anchors: 'conditional'` bei arrive.
+- Geprüft: Ziel erreicht (Stein gefunden, Suche dort verzeichnet); nicht erreicht (nichts gefunden oder verzeichnet, Korrektur, später neu durchsuchbar); Ankunft anderswo (nichts gebucht, auch nicht dort); neuer, ferner, ganzer Ort, Händlersuche, Dungeon (warten wie bisher); PULSE-Halt („road halted“); Wiederholung („searched already“, kein zweiter Fund, Befund 2); Speichern/Laden zwischen Nachricht und Antwort; draußen nur echte Nachbarschaft (Befund 7).
+
+**GPT-OPT-02 – D1, Rast vor bestätigter Ankunft: bestätigt (zwei Lücken), behoben.**
+- Lücke 1: Ein Weg nur mit Worten zu einem unbekannten Ort („the old watchtower on the north ridge“) hob die Zurückstellung auf. Jetzt nur bei Modus `local` oder einem in dieser Nachricht gebuchten Zimmer (Befund 1).
+- Lücke 2: Batch b18-rogue#267 – der Kauf der Hängematte war erst bei Ankunft und Preis möglich, die Nacht wurde trotzdem gebucht. Jetzt wartet D1 auf einen unerledigten `needs`-Schritt.
+- Weiter geprüft: Zimmerbuchung (`room not booked`), PULSE-Halt, Reise/Absicht/`after`/`guide`, Dungeon, Wege aus der Siedlung.
+- Bewusst gelassen: Innerhalb der Siedlung bucht die offene Autorität sein Ende ohnehin dort, wo die Geschichte ihn hinstellt. Rast nach seinem eigenen, gewährten Weg mit allen tatsächlichen Voraussetzungen ist damit die gewünschte Spielhandlung „ins Zimmer gehen und schlafen“ in einem Zug – ohne zusätzliche Bestätigung.
+
+**GPT-OPT-03 – A4, Rohmeldung als Bewegungsautorität: bestätigt, behoben.** `bookLegPoint` las rohe `answer.deltas`. Jetzt nimmt der Halt nur mit, wer ihm nach den Partyregeln folgt: `following(s)` nach der Partybuchung oder ein `partyDecision`-Trockenlauf auf `clone(s)`. Eine rohe Zustimmung ohne sein offenes Angebot nimmt niemanden mit. Der erste Entwurf scheiterte am Trockenlauf nach bereits gebuchter Partyänderung; daher beide Wege. A3 siehe §4.
+
+**GPT-OPT-04 – B2/B3, Identität und Namensähnlichkeit: teilweise bestätigt, behoben.**
+- B3 weitete bei neuen Siedlungen auf das Reich aus und konnte eine Anlage als Siedlung treffen: jetzt nur gleiche Klasse, eindeutig, bedeutsame Wörter.
+- B2 verworfen.
+- Die Modulschalter `placeRules`/`PLACE_RULES` sind entfernt; eine Auflösung in allen Pfaden.
+- Geprüft: gleiche Namen an verschiedenen Orten (zwei Kandidaten bleiben neu), Siedlung gegen Anlage, Wahrzeichen („toll house by the east gate“ bleibt neu), generischer Kopf, Ortsklasse.
+- Dungeon- und Questidentität: Die Auflösung ändert keine Zugangsregel; ein aufgelöster Dungeon bleibt über `opensEnd` verbindlich.
+
+**GPT-OPT-05 – Inventartor: bestätigt, behoben.**
+- C2-s285b T60/T85: ein Seil, das er gerade genommen hatte, wurde per `{new: "coiled tarred rope"}` zu Maren verschoben.
+- `objectMove` prüft jetzt nach der Auflösung: Was er hält, verlässt ihn nur durch seine eigene Tat. Sonst Ablehnung `pc_inventory` und eine Korrektur für den nächsten Erzähler.
+- Legitime Wege bleiben grün, auch unter der Decision-Ownership-Assertion: eigene Übergabe, Geschenk an ihn, eigene Aufnahme.
+- Der dritte Befund (C2-s286 T132, `leave` → `memory.recorded`) war eine Zuordnungsfrage, kein Schutzfehler. Die Wahrnehmung (`perceiveAll`) und die Episodenerinnerung am Zugende sind Engine-Aufzeichnungen und laufen jetzt als Engine-Schritt (`perceive()`). Keine Schutzregel abgeschaltet.
+- Alle drei Originalzüge laufen mit eingeschalteter Assertion ohne Befund.
+
+## 6. Unabhängige Codeprüfung (K4)
+
+Eine getrennte Prüfung des gesamten Diffs `fcb0343e..c34f74d6` ergab neun Befunde. Alle wurden am Datenpfad bestätigt und in `851cb84a` behoben. Sechs neue Tests sind am Vorstand rot und am Produktstand grün.
+
+| # | Befund | Korrektur |
+|---|---|---|
+| 1 | D1: Weg nur mit Worten zu Unbekanntem hob die Zurückstellung auf | nur Modus `local` oder gebuchtes Zimmer |
+| 2 | D2: gehaltene Suche ohne Ortssignatur – „searched already“ griff nicht | `sig: placeState(s, at)` beim Buchen |
+| 3 | B2: führender Name nicht verlässlich | B2 nicht übernommen |
+| 4 | JSON-Ausgleich verwarf fremde Klammern überall | nur direkt nach passender |
+| 5 | Q1: Abwägen der Tat („; or should I …?“) verlor den Fragewurf | Abwägungsmuster im gefragten Satzteil |
+| 6 | B3: generische Köpfe („the old well“) | ≥ 2 bedeutsame Wörter oder ein langes |
+| 7 | D2 draußen: Geschwister unter Reich/Region galten als nah | ausgeschlossen, auch Standort Reich |
+| 8 | `c_open` zählte von der Bedingung verweigerte Ankünfte | `unOpen()` |
+| 9 | Extraktorhinweis „Search began at“ nannte den Ausgangsort | Ort der gehaltenen Suche |
+
+## 7. Zusätzliche Korrekturen und Laufbefunde
+
+- **Aus den OpenRouter-Läufen:**
+  - JSON-Ausgleich (C2-s285 T48 `extractor_failed`): ein Reparaturaufruf weniger.
+  - „let's“ (C2-s286 T154).
+  - Q1 (CM-s285 T98, T152).
+  - A1 (CM-s285 T103/T104).
+  - A3 (Böttcher, Schreiber, Wirtin).
+  - G1 (CM-s285 T147, C2-s286 T151).
+  - B3 (CM-s286 T139).
+  - D1 (CM-s285 T101, C2-s285b T120).
+  - A4 (C2-s285b T147).
+- **Über K2 und C-offen2 hinaus:** dritte Siedlung, eigenes Limit, `passed`, `blocked` über `endClass`, Ende aus dem Dungeon, Wahrnehmung als Engine-Schritt, D1 `settled`, Rücknahme der Diagnose (`unOpen`).
+- **Prompt:** keine neuen Regeln über A2 hinaus. Die D2-Zeile „SEARCHES … at X, once he is there“ nennt den Ort der gehaltenen Suche.
+
+## 8. Geänderte Testerwartungen
+
+Grundsatz: Keine Schutzprüfung abgeschwächt. Jede geänderte Erwartung betrifft ein Ende seines eigenen Schritts, das .285 verwarf und .286 an der erzählten Stelle bucht. Die alte Prüfung wird jeweils als Diagnose (`c_open`, mit Klasse und Begründung) weiter erwartet. Ausnahmen sind ausdrücklich genannt.
+
+| Test | .285 | .286 | Klasse |
+|---|---|---|---|
+| `movement_chain` (26 Fälle mit der Prüfhilfe `opened()`), u. a. A5, A12, A15, A16, T2, T5, T10b, E1/E2/E3/E4a-Reviewfälle | Ende verworfen, Ort nicht angelegt, Person nicht dabei | Ende steht, wo die Geschichte ihn hat; `c_open` mit der .285-Klasse (`way`, `limit`, `area`, `chosen`, `camp`, P1 …) | gewollte Bewegungssemantik |
+| `movement_chain` Schutzfälle A14/T3, E1 „global scene“, T8, E3 `approach`, E4a Dungeon/geschlossenes Geschäft, AK5 | verbindlich | **unverändert verbindlich**, ergänzt um den Grund (dritte Siedlung, eigenes Limit) | Schutz erhalten |
+| `location264` andere Wegkapelle | Halt neben verrutschter Quittung verworfen | steht, `c_open` 1 | Bewegungssemantik |
+| `location190_movement` „reached“ an anderem Ort der Stadt | verworfen (passage) | Gasse steht, Ziel nicht als erreicht gebucht, Diagnose | Bewegungssemantik |
+| `continuity211_travel` Lagerraum im Reich | Rahmen verworfen | steht, `c_open` Klasse `frame` | Bewegungssemantik |
+| `patch_run19` Marrowbridge-Gildenhalle | blieb in Marrowbridge | Gebäude als Ort von Marrowbridge, **nie Gildenfiliale** (kein Filialstatus, keine Auszahlung) | Bewegungssemantik, Gildenkanon geschützt |
+| `pilot01_k6_k8` T61 Fuhrmannssitz | nicht erreicht | Wegkreuzung erreicht, einmal angelegt; der Fuhrmann bleibt am Hof (`arrive.with` verworfen wie bisher) | Bewegungssemantik |
+| `r283_user24` R3 Physiker-Laden | blieb im Bad | im Laden mit Händler, Diagnose; ausdrückliches Bleiben und Limit bleiben verbindlich | Bewegungssemantik |
+| `user07_camp` fremder Steinbruch | blieb am Lager | Steinbruch steht; **kein Lagerbestand** für Lager oder Aussichtspunkt | Bewegungssemantik, Bestand geschützt |
+| `c6651_lodging` Heuboden/Stall | Schlaf wartet | **unverändert** (nur Kommentar: Wege nur mit Worten, Befund 1) | Schutz erhalten |
+| `npc_e3_compact` Größenmaß | gemessene .199-Größe | Berichtsabschnitt +56 Token (A2-OUTPUT-Zeile), sonst unverändert | Prompt |
+| `r281_context_register` Blockdigests | 26 Digests | 24 neu erfasst; mit der .285-OUTPUT-Zeile treffen alle 26 alten wieder zu (geprüft) | Prompt |
+| `r285_planner_contract` Promptgrößen | 51004/50441 | 51504/50941 Zeichen (+500, ein A2-Satz); Kampfprompts unverändert | Prompt |
+
+Neue Tests: `r286_open_authority` (6), `r286_continuity` (14), `r286_inventory` (3).
+
+## 9. Replay-Abnahme
+
+**Batch-Korpus** (Referenz `920d1d7b`, .282; 2.235 Fälle): 83 Abweichungen, 58 mit exaktem Fingerabdruck, 25 über Protokollregeln, **0 offen**. Neu geprüft:
+
+| Fall | Kategorie | Grund |
+|---|---|---|
+| b17-warrior#187, b19-warrior#247 | mechanical | D1: Schlaf nach angenommenem Zimmerangebot und gewährtem Weg im Haus im selben Zug (Zeit, HP/Ausdauer, PULSE als Pause) statt „arrival pending“ |
+| b17-mage#121 | mechanical | D2: Suche am nahen Ziel genehmigt, Würfel gehalten bis zur Ankunft |
+| b17-rogue#220 | mechanical | A1: Marta in der Gildenhalle kehrt zurück statt Ablehnung mit Korrektur |
+| b18-rogue#267, b19-rogue#45 | mechanical | B3: bekannter Ort aufgelöst → Absicht und Reisefenster in der Stadt; Kauf bleibt bedingt, Schlaf wartet |
+| b16-rogue-sale#79 | protocol | D1: Ablehnungsgrund „room not booked“ statt „arrival pending“, Welt gleich |
+| b18-rogue#268 | protocol | offene Autorität: `c_open`-Diagnose; Welt wie das abgenommene .285-Ergebnis |
+| b19-mage#30 | semantic | JSON-Ausgleich statt Reparaturaufruf; dieselben fünf Deltas, Beschreibung aus der ersten Antwort |
+
+**Moderner Korpus** (298 Fälle): **0 offen**.
+- 219 Fälle über Promptregeln, davon neue Regel 3: A2, siehe §3.
+- 37 Fälle mit exaktem Eintrag. 36 davon sind laut Audit beider Engines in Ausgabe und Welt gleich .285 und unterscheiden sich nur im Prompt.
+- `reed-251#19`: D2, „go to the old bridge … look along the bank for him“.
+- Die bekannten Fehlerfälle `vale-242#24/#34` sind einzeln abgenommen, mit unveränderten Ablehnungen.
+
+**Rebase:** Die Referenzen standen seit .282; .283–.285 haben die Abnahmelisten fortgeschrieben. Mit 0 offenen Fällen sind beide Referenzen auf `851cb84a` neu geschrieben; `accepted.json` und `modern_accepted.json` sind leer und tragen `reference_sha 851cb84a`. Die Prüfungen der neuen Referenzen stehen in §10.
+
+## 10. Technische Abnahme am Abschlussstand
+
+Produkt `851cb84a`; geprüfter Checkout `487ca6ad` (seitdem nur das Protokoll, `a29a6e04`).
+
+| Prüfung | Ergebnis |
+|---|---|
+| `npm run test:release` (core, ui, replay, host; danach `replay:check` und `replay:modern`) | **4181/4181**; Batch 2.235 Fälle gegen die neue Referenz **0 abweichend**; Modern 298 Fälle **0 offen**, unvollständige physische Pfade unverändert die sechs der Referenz; Exit 0 |
+| Isolierter ST-Smoke der Standardkampagne `npm run smoke:st:isolated` (SillyTavern 1.19.1, Mockprovider, Sandbox) | **OK 70/70**, 0 Seitenfehler; darin Reload gleicher Zustand, Fortsetzung nach Reload, Swipe (neue Version, kein neuer Planneraufruf, zurück gleicher Zustand), Regenerate, Edit, gespeicherte und neu geladene Revisionen |
+| Reise-Smoke `npm run smoke:st:isolated -- --mode travel271` | **OK 53/53** (Wege und Ziele, typisierte Reise, `#go`) |
+| Speicher-, Lade- und Revisionspfade (Node): `fold_integrity`, `action_persistence`, `campaign_current`, `continuity211_revisions`, `fix145_payment_persistence`, `bench_extract_revision` zusammen mit `r286_*` | **71/71** |
+| Je Fall des modernen Korpus | gespeicherter JSON-Zustand gleich dem Fold, Eingaberevisionen der HUD-Quittungen gültig, keine neuen Validierungsprobleme |
+| D2 über Speichern/Laden | gehaltene Suche als reine Daten im Spielerdatensatz; nach Reload zwischen Nachricht und Antwort gebucht (Test `D2 protections`) |
+| Gezielte Rot/Grün-Prüfungen | GPT-OPT-05: Seilfall (T60/T85) und Wahrnehmungsfall (T132) ohne die Korrektur rot, mit ihr grün; die legitimen Übergaben auf beiden Ständen grün. Codeprüfung: sechs neue Tests an `c34f74d6` rot, an `851cb84a` grün |
+
+Keine OpenRouter-Läufe, keine bezahlten Modellaufrufe in dieser Etappe. ST nur über `smoke:st:check`/`smoke:st:isolated`, nie über ein persönliches Profil.
+
+## 11. Zurückgestellt und Beobachtung
+
+Seltene, fortsetzbare Fälle – keine Korrektur in .286, Beobachtung im persönlichen Spiel:
+- **Falsche ferne bekannte Id innerhalb derselben Siedlung oder desselben Landes:** Unter der offenen Autorität greift dort nur die Drittsiedlungsgrenze. Die Diagnose `c_open` macht den Fall sichtbar.
+- **Hängematte/Bett ohne `needs`-Verknüpfung:** Verknüpft der Planner Kauf und Schlaf nicht, kann der Schlaf vor dem Preis gebucht werden. Die Zimmerprüfung greift bei Unterkünften weiter.
+- **PULSE `searchSought` am aktuellen Ort:** Der Motivhinweis einer gehaltenen D2-Suche bezieht sich auf den Ausgangsort.
+- **`c_open`-Zählung bei späterem `wayRefused`:** Nur die Diagnose zählt eine Ankunft mit, die ein späterer Wegabbruch verwirft; die Welt ist richtig.
+- **Aufnahme und Weitergabe desselben neuen Gegenstands in einer Nachricht:** Die Weitergabe per `{new}`-Namen kann am Inventartor scheitern; die Korrektur erreicht den nächsten Zug, der Spieler gibt erneut.
+
+Weiter offen: B1 (nur mit eigenständig belegtem Nutzen); E4b (gesperrt, eigener Nachweis des Gates); die in OPT §4.1 nicht umgesetzten Ideen (Angestellte am Arbeitsplatz, `present:false`, Namensenthaltung, gleichartige Raumkinder, vollständige Ankunftsbuchung aller Tätigkeiten).
+
+## 12. Für den GPT-Gegenreview
+
+- `world.js opensEnd`/`unOpen` und die verbindlichen Ausnahmen (§3), insbesondere dritte Siedlung und eigenes Limit.
+- D2-Konditional in `commands.js` (`searchThere`, `ctx.searchAt`) und `world.js bookArrival`; D1 `restInTown`/`settled`.
+- `objectMove` (Inventartor) und `perceive()`.
+- Die geänderten Testerwartungen (§8): jede gegen die Begründung prüfen.
+- Grenzen: keine natürlichen Läufe auf .286 selbst. Die Messungen stammen von C-offen2/K2 (OPT); .286 ist C-offen2 plus geprüfte Einzelregeln, nicht K2 als Paket.

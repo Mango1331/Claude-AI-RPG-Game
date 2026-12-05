@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-03:** 182 Einträge (41 umgesetzt, 57 teilweise, 83 nicht umgesetzt, 1 ungeklärt) · 401 Entscheidungen.
+**Stand 2026-12-05:** 182 Einträge (41 umgesetzt, 57 teilweise, 83 nicht umgesetzt, 1 ungeklärt) · 405 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -644,6 +644,10 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-399](ideenregister/REGISTER.md#ent-399) | Gasthaus über belegten Wirt nur kosmetisch erkennen | festgelegt | Nutzer (Restkorrekturauftrag IMM .283 nach dem GPT-Diffreview, 02.12.2026) | gilt |
 | [ENT-400](ideenregister/REGISTER.md#ent-400) | Offene Händlersuche erlaubt einen passenden erzählten Ladeneintritt | festgelegt | Nutzer (Klarstellung nach dem User24-Gegenreview, 03.12.2026) | gilt |
 | [ENT-401](ideenregister/REGISTER.md#ent-401) | Ausdrücklich begrenzten Weg bei lokaler Händlersuche vorerst beobachten | festgelegt | Nutzer (nach dem User24-Fixreview, 03.12.2026) | gilt |
+| [ENT-402](ideenregister/REGISTER.md#ent-402) | Offene Bewegungsautorität mit verbindlichen Ausnahmen als Produktregel | festgelegt | Nutzer (Auftrag .286 nach dem GPT-Gegenreview OPT §15, 05.12.2026) | gilt |
+| [ENT-403](ideenregister/REGISTER.md#ent-403) | Kontinuitätsregeln der Reise ohne Schalter: A1 eng, A3, A4, G1, B3, Q1, „let's“, JSON-Ausgleich, D1, D2 | festgelegt | Implementierer im Nutzerauftrag .286 (übertragene fachliche Entscheidung, 05.12.2026); GPT-Gegenreview .286 ausstehend | gilt |
+| [ENT-404](ideenregister/REGISTER.md#ent-404) | Kein Raumwechsel ohne seinen Schritt (W1) und kein Ortsname aus dem Berichtskopf (B2) | verworfen | Implementierer im Nutzerauftrag .286 (W1 nach GPT §15.2, B2 nach unabhängiger Codeprüfung, 05.12.2026) | gilt |
+| [ENT-405](ideenregister/REGISTER.md#ent-405) | Inventartor am aufgelösten Objekt; Wahrnehmung als Engine-Schritt | festgelegt | Implementierer im Nutzerauftrag .286 (GPT-OPT-05, 05.12.2026) | gilt |
 
 ## Historische Quellen
 

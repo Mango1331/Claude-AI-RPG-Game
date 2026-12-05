@@ -8,6 +8,7 @@ User22 auf .277 und User21 auf .276 bleiben als frühere persönliche Tests voll
 
 | Quelle | Zweck |
 |---|---|
+| [Optimierung der offenen Reisearchitektur OPT, OpenRouter 05.12.2026](openrouter-20261205-opt-reise/README.md) · [Bericht](../recherche/AVERETH_OPT_REISEKONTINUITAET.md) | explorative Läufe K1 (Seeds 287/288) und Abschlussvergleich K2 gegen C-offen2 (zwei frische Seeds × 160 Eingaben), Gegenproben auf identischen Modellantworten; Grundlage der Konsolidierung [.286](../recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md) |
 | [A / C-offen / C-modified, OpenRouter-Langläufe 04.12.2026](openrouter-20261204-abc2-langlauf/README.md) · [Bericht](../recherche/AVERETH_ABC2_OPENROUTER_LANGLAUF.md) | sechs KI-geführte Langläufe mit je 160 Eingaben (A2, C-offen2, C-modified; Seeds 285/286) plus ein technisch abgebrochener Lauf; gemeinsamer Promptpatch; Gegenprobe unter drei Politiken |
 | [A/B/C-Reisearchitektur, OpenRouter 04.12.2026](openrouter-20261204-abc-reisearchitektur/README.md) · [Bericht](../recherche/AVERETH_ABC_OPENROUTER_REISEARCHITEKTUR.md) | sechs KI-geführte Läufe (A `.285`, B `.284`, C offen; je Seed 285/286, 40 Eingaben), Pilot zur Bewegungsautorität |
 | [User23 – Installation und Änderungen](../recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md) | neuer Chat, gepinnter Build, Karte/Lorebook, Einstellungen, Medien und Rückgabedaten |

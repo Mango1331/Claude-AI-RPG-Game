@@ -1,60 +1,73 @@
 # Avereth Engine – aktueller Projektstand
 
-**02.12.2026 · Engine .283 auf `606540fb`, Erzählervertrag .282. IMM und OR282 einschließlich C01-Unterkunft technisch unabhängig geprüft. User23-Korrekturen R1/S14 samt R1-Rest sind ebenfalls unabhängig bestätigt: technisches GO, kein weiterer Pflichtpatch. Ein P3-Anzeigehinweis im historischen `#quests`-Eintrag bleibt Beobachtung. Replay-Referenz-Rebase und neue Installationsreferenz noch offen; keine neue persönliche Spielfreigabe.**
+**05.12.2026 · Engine .286 auf Produkt `851cb84a`: Konsolidierung der offenen Reisearchitektur.**
+- C-offen2 ist die Bewegungsgrundlage, ergänzt um geprüfte Kontinuitätsregeln aus K2 und das Inventartor.
+- Technische Abnahme des Implementierers liegt vor: Release grün, Replay 0 offen und neu basiert, ST-Standardkampagne 70/70, Reise-Smoke 53/53.
+- **Nächster Schritt: GPT-Gegenreview von .286.** Die persönliche Spielfreigabe folgt gesondert.
+- E4b bleibt gesperrt.
 
-[Neuinstallation und alle wesentlichen Änderungen seit User22](recherche/AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md) · [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](02_DESIGN_KANON.md) · [Register](ideenregister/REGISTER.md)
+[Abnahme .286](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md) · [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](02_DESIGN_KANON.md) · [Register](ideenregister/REGISTER.md)
 
 ## Verifizierte Referenzen
 
-Remote-Abgleich für diese Übergabe: main `af1851067ad786263956e17bdd664857cba17146`, Entwicklungsbranch `606540fb841791beb6498a2f0c5109d1f349f640`. Der neue Dokumentationscommit ändert den Produktstand nicht.
+Remote-Abgleich für diese Übergabe: main vor diesem Dokumentationscommit `b9c61a0f`, Entwicklungsbranch `a29a6e04`. Der Dokumentationscommit ändert den Produktstand nicht.
 
 | Zweck | Belegter Stand |
 |---|---|
-| Einziger fortlaufender Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` · [`606540fb`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/606540fb841791beb6498a2f0c5109d1f349f640) (User23-Korrekturen R1/S14 und R1-Rest auf `8e94fc35`; Engine weiterhin `4.3.0-c.6.6.283`) |
-| Technisch gegengeprüfter aktueller Produktstand | `606540fb`; User23 R1/S14 einschließlich Restkorrektur technisch bestätigt. Engine .283, Narratorrevision .282. Keine persönliche Spieltestfreigabe daraus |
-| Bisherige Installationsanleitung für User23 | `8e94fc35`; eine neue gepinnte Anleitung nach Replay-Referenz-Rebase noch offen |
-| Vorheriger reiner IMM-Korrekturstand | `6699fb75`, Produkt `9c25d4ea`; vollständig im neuen Gesamtstand enthalten |
-| Mechanische Basis vor IMM/OR282 | `.282` mit GPT-282-R1/R2 · `920d1d7b` |
-| Vorheriger persönlicher Test | **User22 auf .277**, Produkt `cd5a9536`, Werkzeug-HEAD `27bd6846`; [Originale/Manifest](testrun_10b/user-20261130-195255-277/README.md), [GPT-Review](testrun_10b/user-20261130-195255-277/REVIEW.md), [Claude-Gegenreview](testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md) |
-| Letzter archivierter persönlicher Test | **User23 .283**, M0–M44, Seed 1729107970, [Originale und GPT-Review](testrun_10b/user-20261202-141141-283/README.md); installierter Commit nicht eindeutig belegt |
-| Zuvor ausdrücklich freigegebener persönlicher Teststand | `.276`, `d2a4ba58`, User21; historisch, keine aktuelle Installationsempfehlung |
-| Tatsächlich aktuell im persönlichen SillyTavern installiert | Build .283 im User23-Export belegt; exakter installierter Commit unbekannt, Anleitung `8e94fc35` |
-| Fester Kontinuitätsvergleich | `experiment/211-scene-continuity`, `c2ddc780`; keine fortlaufende Entwicklung |
+| Einziger fortlaufender Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` · `a29a6e04` (Replay-Referenzen und Protokoll .286 auf Produkt `851cb84a`) |
+| Technisch abgenommener Produktstand (Implementierer) | **.286 · [`851cb84a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/851cb84aa6415250316eb94f26fe902821a4330a)**, Engine `4.3.0-c.6.6.286`, Planner `plan-c0.6`, Extractor `extract-5.32`, Erzählerkarte .282; GPT-Gegenreview ausstehend; keine persönliche Spielfreigabe |
+| Vorheriger Produktstand | .285 · `fcb0343e` (Reise/Ort/Szene E0–E4a); .284 · `0fe1ba53` (F12-1) mit User24-Korrektur `2dcdcd7a` |
+| Aktive Replay-Referenz | Produkt .286 `851cb84a` (Batch 2.235, Modern 298 Fälle); die Kette seit .282 ist beendet |
+| Experimentstände (unverändert, nicht gelöscht) | `experiment/abc2-reise`: A2 `61de352f`, C-offen2 `caff68c4`, C-modified `bd870c47`/`2510b130`, K1 `53b5b8c5`, K2 `337acff1`; `experiment/285c-open-arrival` `a22d03a5` |
+| Letzter archivierter persönlicher Test | **User25 .284**, Alderwatch/Wolfsbau, M0–M22, Seed `3285751711`, [Originale und Review](testrun_10b/user-20261203-033638-284/README.md) |
+| Davor | User24 .283 (Glassmere, M0–M62), [Originale, Reviews, Fixpatch](testrun_10b/user-20261202-204327-283/README.md); User23 .283 (Ashbridge, M0–M44) |
+| Tatsächlich im persönlichen SillyTavern installiert | aus Git nicht ableitbar; zuletzt belegt Build .284 im User25-Export |
 | main | Dokumentation und Originalarchive; Produktcode ausschließlich auf dem Entwicklungsbranch |
 
 <a id="stand"></a>
 
-## Abgeschlossene Etappen seit User22
+## Abgeschlossene Etappen seit .283
 
-- **.278/.279/.280:** Reisefenster, offene Stadtorte, Wache/Unterstand und NPC-Geschichte; User22-Korrekturen bei Namen, Partyverhandlung und erreichbaren Kampfzielen; konsolidierte technische Gegenreviewkorrekturen. [Etappenindex](06_PATCH10B_MASTERPLAN_UND_REVIEWS.md).
-- **.281:** konsolidierte Implementierung in 15 Etappen mit gestuftem Kontext/Katalog, B Paket 2, C-1 bis C-3 im beauftragten Umfang, Ankerkern/D1a, G-K2/I-P3, Handel, Kampf, Reise und Lernen. Claude-/GPT-Gegenreviews gemeinsam abgeglichen; Rest in .282 bearbeitet. [Abnahme](recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md), [konsolidierter Restabgleich](recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md).
-- **.282:** K1–K13, S1–S15, E1-B/E2-A/E3-C und GPT-282-01–04 umgesetzt bzw. geschützt; GPT-Diffreview positiv, GPT-282-R1/R2 in `920d1d7b` korrigiert. [Abnahme/Installation](recherche/AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md).
-- **Repository-Konsolidierung:** drei dauerhafte Branches, Archivierung, aktuelle Testprofile, aktive Replay-Referenz .282 und Standardkampagne `campaign_current`. GPT-verifiziert, kein weiterer Bereinigungsauftrag. [Bericht](recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md), [Branch-/Tagbelege](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md).
-- **IMM .283:** automatische Hintergründe, Musik/Umgebung, Audioleiste und lokaler Medieninstaller. R1–R7 und Gasthaus über belegten Wirt korrigiert; unabhängiger Abschlussreview mit eigenen 37/37 Tests, vier neuen Regressionen am alten Code rot und beiden ursprünglichen Gegenproben grün. **Technisches GO**, reale Medien/Windows/Autoplay noch offen. [Abnahme und offene A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md), [GPT-Abschluss §7](recherche/AVERETH_283_IMM_GPT_DIFFREVIEW.md#7-abschlussreview-r6r7-am-02122026).
-- **OpenRouter-Serie .282:** A–C mit zusammen 594 neuen Eingaben und 1,361789736 USD, Originale unverändert archiviert. Drei GPT-Einzelreviews, gemeinsamer Abgleich, menschliche Spielweise/HUD und KI-Runner-Effekte getrennt bewertet. [Serie](recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md), [Archive](testrun_10b/openrouter-20261202-282-naturserie/README.md).
-- **OR282 auf .283:** Registrierungszahlung, Paketidentität/Unterkunft, Partyabrechnung und lokaler Bewegungsvertrag korrigiert (`825860c6`, C01-Rest `8e94fc35`); Auswertung getrennt (`643fc298`). GPT-Gegenreview zunächst 103/103 gezielte Tests, ein C01-Rest; Abschluss 25/25, Rotprobe und Originalgegenproben einschließlich Fold/Unterkunft/Rast grün. **Technisches GO, kein weiterer Pflichtrest.** [Review §15–§17](recherche/AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md#17-unabhängige-gpt-restabnahme-c01).
-
-Die abschließende Core-Suite 3654/3654 und der Replaylauf für `8e94fc35` sind Implementiererangaben (§16); GPT führte die genannten gezielten Gegenprüfungen selbst aus. Technische Abnahmen und die .282-OpenRouter-Serie belegen keinen persönlichen .283-Test und keine natürlich gemessene Verbesserung nach OR282.
+- **User24 und .284:**
+  - Lokale Händlersuche und Handels-HUD (`2dcdcd7a`, ENT-400); ausdrücklich begrenzter Weg zur Beobachtung zurückgestellt (ENT-401).
+  - F12-1 kompakte Speicherform (`0fe1ba53`, Build .284).
+  - Performance-Forschung .283 mit GPT-Gegenreview.
+  - [User24](testrun_10b/user-20261202-204327-283/README.md).
+- **User25 .284 und Reise-/Ortsuntersuchung:**
+  - Persönlicher Run.
+  - Grundsatzuntersuchung über neun Runs mit Gegenreviews von Claude und GPT Work.
+  - [Fachplan Reise/Ort/Szene 3.1](recherche/AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE.md) nach drei GPT-Reviewrunden (`1a055b4e`).
+- **.285 (`fcb0343e`):**
+  - Einheitliche Reise-, Orts- und Szenenbuchung in E0–E4a: Abnahmegerüst AK1–AK5, lokaler Auflöser, Szenenbindung, Planner-Vertrag `relation/mark/after/guide/alone`, Rückbau der Engine-Sonderwege.
+  - E4b nur nach eigenem Gate.
+  - Protokoll `avereth-engine/docs/BUILD_285_REISE_ORT_SZENE.md` am Entwicklungsbranch.
+- **ABC und ABC2 (OpenRouter, keine Produktänderung):**
+  - [A/B/C-Pilot](recherche/AVERETH_ABC_OPENROUTER_REISEARCHITEKTUR.md): 0,4838 USD.
+  - [Langläufe A2 / C-offen2 / C-modified](recherche/AVERETH_ABC2_OPENROUTER_LANGLAUF.md): 959 Züge, 2,2419 USD.
+  - Ergebnis: Die strenge Endprüfung verwarf strittige richtige Ankünfte; die offene Autorität ist die bestbelegte Grundlage.
+- **OPT ([Bericht](recherche/AVERETH_OPT_REISEKONTINUITAET.md), 2,1784 USD):**
+  - Kandidat K2 (C-offen2 plus Kontinuitätsregeln) gegen C-offen2.
+  - GPT-Gegenreview §15 empfiehlt C-offen2 als Grundlage und einzelne geprüfte K2-Bausteine statt des Gesamtpakets; GPT-OPT-01–05.
+- **.286 ([Abnahme](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md)):**
+  - Offene Bewegungsautorität als Produktregel mit verbindlichen Ausnahmen (ENT-402): Ortsidentität, eigenes Limit, dritte Siedlung, passierte Orte, Hindernisse, Dungeon, PULSE-Halt, Kampf, Bedingungen, `no_go`.
+  - Übernommen: A1 eng, A3, A4, G1, B3, Q1, „let's“, JSON-Ausgleich, D1, D2 – ohne Schalter (ENT-403).
+  - Nicht übernommen: W1, B2; B1 zurückgestellt (ENT-404).
+  - Inventartor am aufgelösten Objekt (ENT-405).
+  - GPT-OPT-01–05 bestätigt und behoben; neun Befunde der unabhängigen Codeprüfung behoben.
 
 ## Nächste Schritte
 
-1. **User23-Korrekturen abgeschlossen:** [GPT-Restabnahme](testrun_10b/user-20261202-141141-283/KORREKTUR_R1_S14.md#gpt-restabnahme), Produkt [`606540fb`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/606540fb841791beb6498a2f0c5109d1f349f640).
-   - R1: formaler Zielstand für READY; gemeinsame Notizprojektion für Narrator und `#quests`, auch nach erneutem Offen. S14: gültige vorhandene Einstiegsjagd vor vermeidbarer Reparatur.
-   - GPT: eigene Restprobe unverändert Rot auf `63c3aaf9`, Grün auf `606540fb`; 25 gezielte Prüfungen grün, zuvor 38 zum ersten Korrekturstand. Technisches GO, kein weiterer Pflichtrest.
-   - P3-Beobachtung: `#quests` kann bei bereits korrekt abgeschlossener Bergung eine alte Fortschrittsnotiz als „open again“ zeigen; Abschluss und einmalige Auszahlung bleiben korrekt. Keine weitere Korrekturschleife dafür.
+1. **GPT-Gegenreview .286:** Prüfpunkte in [Abnahme §12](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#12-für-den-gpt-gegenreview). Danach gesondert über eine Installationsanleitung und die persönliche Spielfreigabe entscheiden.
+2. **Persönliches Spiel als Maßstab:** natürlicher Reisefluss, wenige Zusatzzüge, NPC-Kontinuität. Beobachtungspunkte in [Abnahme §11](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#11-zurückgestellt-und-beobachtung). Keine neue große Messreihe für Einzelregeln.
+3. **E4b** bleibt gesperrt, bis das Gate gesondert nachgewiesen ist.
+4. **IMM** [A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) bleiben bis zu tatsächlichen Nutzerbelegen offen. Die Performance (sperrende Extraktion, Ziel unter 60 s) bleibt gesonderter Forschungsauftrag.
 
-   Nächster Schritt: dokumentierten Replay-Referenz-Rebase abschließen und neue Installationsreferenz pinnen; keine neue Vollabnahme nur dafür. Performance (sperrende Extraktion, Ziel unter 60 s bis zur nächsten Eingabe) bleibt gesonderter Forschungsauftrag.
-2. **IMM im Spiel praktisch prüfen:** Dateien/Installer, erster Ton, Bild-/Klangeindruck, Titelwechsel, Stumm/Sperre, Dynamic Audio, Reload/Revision. Funktionierende Bilder/Musik sind in User23 persönlich berichtet, die offenen [A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) bleiben bis zu tatsächlichen Nutzerbelegen offen.
-3. **Beobachtung statt neuer Patchschleife:** natürliches Reise-/Spieltempo, lokale Bewegung vs. Reise, NPC-Kontinuität, Handel/Unterkunft und Partyabrechnung. §13/§17 trennt KI-Wachschleifen, erfundene Ausrüstung und fortsetzbare Prosaabweichungen von belegten Zustandsfehlern. Neue Wortlaute allein eröffnen keine weitere Korrekturrunde.
-4. **Technischer Dokumentationsrest:** Replay-Referenz-Rebase nach OR282 durch den Implementierer noch nicht veröffentlicht. Keine Spielstands-/Installationsvoraussetzung. Keine neue Vollabnahme nur dafür und keine kostenpflichtige Providerprobe ohne aktuellen Auftrag/Budget.
-5. **Nächster Upload:** weitere User23-Zwischenstände im bestehenden Runordner nach [01](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf); tatsächlichen Commit, Originale und spontanes Feedback sichern, kumulative Zwischenstände nicht doppelt zählen.
-
-Keine allgemeine Produktfreigabe, keine Beta, kein Produktmerge. Spielstandskompatibilität/Migration über Builds hinweg bleibt vor Beta nicht erforderlich. Budget und etwaige neue Produktarbeiten werden nicht aus alten Chats fortgeschrieben.
+Keine allgemeine Produktfreigabe, keine Beta, kein Produktmerge. Spielstandskompatibilität über Builds hinweg bleibt vor Beta nicht erforderlich. Budget und neue Produktarbeiten werden nicht aus alten Chats fortgeschrieben.
 
 <a id="maßgebliche-quellen"></a>
 
 ## Späterer Vorrat
 
-Weiterhin nur nach gesondertem Auftrag: E2 mit oberen F-Dungeons, D1b–D3 nach Bewährung von D1a, F12/F6 nach Hostmessung, B Paket 3, C-3 Schritt 3.4/C-4 und weitere G-/I-Pakete. [Register](ideenregister/REGISTER.md) enthält den getrennten Entscheidungs- und Umsetzungsstand, [07](07_ROADMAP_NACH_10B_ENTWURF.md) die strategischen Richtungen.
+Weiterhin nur nach gesondertem Auftrag: E2 mit oberen F-Dungeons, D1b–D3, F12/F6 nach Hostmessung, B Paket 3, C-3 Schritt 3.4/C-4 und weitere G-/I-Pakete. [Register](ideenregister/REGISTER.md) enthält den getrennten Entscheidungs- und Umsetzungsstand, [07](07_ROADMAP_NACH_10B_ENTWURF.md) die strategischen Richtungen.
 
-Die ausführliche Übergabefassung vor dieser gebündelten Aktualisierung bleibt unter [48905068](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/48905068a000f1920d2296b120106befb1903815/03_AKTUELLER_PROJEKTSTAND.md) erhalten, die ältere .276–.281-Fassung unter [d5707a88](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d5707a88ac8ef0fe29cbc9b34376a0b475171f1c/03_AKTUELLER_PROJEKTSTAND.md). Originalpfade, Prüfbelege und frühere Entscheidungen bleiben unverändert erreichbar.
+Die vorige Fassung (Stand .283, 02.12.2026) bleibt unter [b9c61a0f](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b9c61a0f/03_AKTUELLER_PROJEKTSTAND.md) erhalten, ältere Fassungen unter [48905068](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/48905068a000f1920d2296b120106befb1903815/03_AKTUELLER_PROJEKTSTAND.md) und [d5707a88](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d5707a88ac8ef0fe29cbc9b34376a0b475171f1c/03_AKTUELLER_PROJEKTSTAND.md).

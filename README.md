@@ -2,7 +2,7 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen.
 
-**Aktuelle persönliche Testphase:** Nach den großen Produktetappen .281/.282 und anschließenden Fixes werden neue Builds im persönlichen Spiel erprobt. Letzter auf `main` archivierter Lauf: [User24 .283 – Originale, Reviews und Entscheidungen](testrun_10b/user-20261202-204327-283/README.md). Der tatsächlich laufende, gegebenenfalls noch nicht archivierte Test und der exakte lokale Installationscommit sind aus Git nicht ableitbar.
+**Aktuelle persönliche Testphase:** Nach den großen Produktetappen .281/.282 und anschließenden Fixes werden neue Builds im persönlichen Spiel erprobt. Letzter auf `main` archivierter Lauf: [User25 .284 – Originale und Review](testrun_10b/user-20261203-033638-284/README.md). Aktueller technisch abgenommener Stand: [.286, GPT-Gegenreview ausstehend](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md). Der tatsächlich laufende, gegebenenfalls noch nicht archivierte Test und der exakte lokale Installationscommit sind aus Git nicht ableitbar.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|

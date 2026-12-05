@@ -202,3 +202,76 @@ Weiter offen: B1 (nur mit eigenständig belegtem Nutzen); E4b (gesperrt, eigener
 - `objectMove` (Inventartor) und `perceive()`.
 - Die geänderten Testerwartungen (§8): jede gegen die Begründung prüfen.
 - Grenzen: keine natürlichen Läufe auf .286 selbst. Die Messungen stammen von C-offen2/K2 (OPT); .286 ist C-offen2 plus geprüfte Einzelregeln, nicht K2 als Paket.
+
+---
+
+## 13. GPT-Gegenreview vom 05.12.2026 – .286
+
+**Bewertung:** Zustimmung zur konsolidierten offenen Reisearchitektur; ein eng begrenzter technischer Restprüfpunkt vor der persönlichen Spielfreigabe. Der ursprüngliche Implementiererbericht bleibt unverändert.
+
+### 13.1 Prüfgrundlage und Stand
+
+- main vor diesem Review: `bbe759cd`.
+- Produkt: `851cb84a` (Engine `4.3.0-c.6.6.286`); regulärer Entwicklungsbranch HEAD `a29a6e04`.
+- Versionskennungen in package.json, manifest.json und src/util.js abgeglichen. Erzählervertrag weiterhin .282.
+- Geprüft: Implementierungsbericht, Commitfolge und wesentliche Produktdiffs, relevante Codepfade und neue Tests, geänderte Testerwartungen; Vergleich mit GPT-OPT-01–05.
+- Technische Abnahme **laut Implementierer**: 4181/4181 Release-Tests, Batch 2235 Fälle 0 abweichend nach Rebase, Modern 298 Fälle 0 offen, ST campaign_current 70/70, Reise-Smoke 53/53, Speicher-/Revisionssuiten einschließlich .286-Tests 71/71. Dokumentierte Einzelabnahme vor Rebase ist sachgerecht; kein pauschales Umschreiben der Erwartungen allein zum Grünmachen.
+- Keine eigenen Node-/ST-Testläufe im GPT-Review. Kein natürlicher Spieltest auf .286 selbst. Keine Produktänderung durch GPT.
+
+### 13.2 Architektur und Konsolidierungsentscheidungen
+
+Die offene Bewegungsautorität ist als zukünftige Grundlage bestätigt. Der kontrollierte Aufbau auf dem regulären Entwicklungsbranch ist einem Gesamtmerge der Experimente vorzuziehen. Die verbindlichen Schutzgrenzen (eigene Bewegung, tatsächliche Hindernisse, Dungeon, Kampf, PULSE, Schrittbedingungen, eigenes Limit, bekannte dritte Siedlung) bleiben grundsätzlich erhalten; die allgemeine Endprüfung ist Diagnose statt pauschaler Sperre.
+
+Zustimmung zur Entfernung experimenteller Schalter und zur Auswahl der K2-Bausteine:
+
+| Baustein | Gegenreview |
+|---|---|
+| A1 eng, A3 | Zustimmung zur eingeschränkten Personenrückkehr und Präsenz am erreichten Ziel. |
+| A4 | Verbesserte Validierung der Parteientscheidung statt Übernahme roher Extractor-Meldungen. |
+| G1 | Zustimmung zur einheitlicheren lokalen Geografie. |
+| B2 | Verwerfen sachgerecht: führender Name eines Ortsberichts ist nicht zwingend dessen Identität. |
+| B3 | Zustimmung zur geschärften Auflösung innerhalb der Ortsklasse, keine allgemeine Identitätsgarantie. |
+| Q1, let's | Zustimmung zur gezielten Korrektur des Handlungsverständnisses bei erhaltenen Frage-/Bedingungsschutzfällen. |
+| D1 | Sinnvolle Spielhandlung, verbleibende Vorabbuchung siehe GPT-286-01. |
+| D2 | Wesentliche Schutzlücke durch gehaltene Suchfolgen geschlossen. |
+| B1 | Zurückstellung sachgerecht; kein nachgewiesener eigenständiger Nutzen. |
+| W1 | Verwerfen sachgerecht; Spielerhoheit. |
+| JSON-Klammerausgleich | Zustimmung zum begrenzten Ausgleich mit anschließender vollständiger Validierung. |
+
+### 13.3 Gegenprüfung GPT-OPT-01 bis -05
+
+| Befund | Ergebnis |
+|---|---|
+| GPT-OPT-01 (D2) | Wesentliche Beanstandung behoben. commands.js hält die Suchereignisse als Konditional; world.js bookArrival bucht sie am erreichten Ort bzw. lässt sie verfallen. Wiederholungssuche und Ortssignatur berücksichtigt. |
+| GPT-OPT-02 (D1) | Verbesserte Voraussetzungen: inTown, settled, Unterkunft und bekannte Hindernisse. Die Vorabbuchung selbst bleibt bestehen; GPT-286-01 ist noch gezielt zu prüfen. |
+| GPT-OPT-03 (A4) | Verbesserung bestätigt: partyDecision bzw. bestehende Following-Entscheidung statt unvalidierter Rohmeldung. |
+| GPT-OPT-04 (Ortsidentität) | Zustimmung zu B2-Verwerfung, B3-Einschränkung und Entfernung der Modulschalter. |
+| GPT-OPT-05 (Inventartor) | Wesentliche Korrektur bestätigt: objectMove schützt nach Auflösung des tatsächlichen Gegenstands; autorisierte Übergaben werden gesondert behandelt. Tests in r286_inventory.test.js. Wahrnehmung als Engine-Schritt ist dokumentiert. |
+
+### 13.4 GPT-286-01 – Rast trotz tatsächlich verhinderter Ankunft
+
+**Status: statisch begründeter Restprüfpunkt, dynamische Bestätigung erforderlich.** Kein bereits ausgeführter GPT-Rot-Grün-Test.
+
+Belege am Produktstand `851cb84a`:
+
+- [commands.js: restInTown/settled](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/851cb84a/avereth-engine/src/v4/commands.js#L2721): gewährter lokaler Weg kann die allgemeine Zurückstellung bis zur Ankunft aufheben.
+- [commands.js: Zeit und Regeneration](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/851cb84a/avereth-engine/src/v4/commands.js#L1599): geplante Rast wird im Spielerrecord vor dem Narrator mechanisch gebucht.
+- [D1-Test](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/851cb84a/avereth-engine/tests/replay/r286_continuity.test.js#L200): bestätigt ausdrücklich die sofortige Rastbuchung für einen gewährten lokalen Weg bei leerer Ankunftsextraktion. Der Test belegt den beabsichtigten Normalfall, nicht die Korrektheit bei einem tatsächlich erst in der Ankunftsauswertung greifenden Hindernis.
+
+**Fragestellung:** Kann ein zunächst gewährter lokaler Weg an einer realen mechanischen Grenze (z. B. versperrter Zugang) scheitern, während Schlaf/Rastzeit und Regeneration bereits vollständig gebucht sind, obwohl der gewählte Schlafplatz nicht erreicht und die Rast tatsächlich nicht durchgeführt wurde?
+
+Prüfung anhand eines minimalen reproduzierbaren Falls über den vollständigen Datenpfad. Normalfall und Schutzfall gegenüberstellen:
+
+1. Gewährter lokaler Weg, rechtmäßig erreichter Schlafplatz, tatsächlicher Schlaf im selben Spielerzug: weiterhin möglich, genau einmal gebucht.
+2. Tatsächliches mechanisches Hindernis greift erst in der Ankunftsauswertung; der Zielort bleibt unerreicht und die dort gewählte Rast findet nicht statt: keine unberechtigte vollständige Rast/Regeneration, keine falschen Zeit- oder PULSE-Folgen. Eine unabhängig davon tatsächlich erfolgte, zulässige Rast ist davon zu unterscheiden.
+3. Bereits bestehende Unterkunfts-, needs-, after-/guide-, PULSE- und Kampfgrenzen erhalten. Eine fehlende oder ungenaue Ankunftsmeldung allein ist kein Anlass, jeden gewöhnlichen Schlaf wieder zu verweigern.
+
+Falls reproduzierbar, nur diesen Mechanismus verhältnismäßig korrigieren, mit gezieltem Rot-Grün-Test und passenden Gegenproben. Falls nicht reproduzierbar oder bereits wirksam verhindert, konkreten Gegenbeleg dokumentieren. Keine generelle Neugestaltung der Rastarchitektur, keine zusätzliche Spielerbestätigung und kein weiterer Modellaufruf. Kein Automatismus, der jeden lokalen Weg wieder vorab blockiert.
+
+### 13.5 Beobachtung und Abschluss
+
+Die in §11 bewusst zurückgestellten seltenen, fortsetzbaren Fälle bleiben grundsätzlich Beobachtungsgegenstand im persönlichen Spiel. Kein weiterer allgemeiner Architektur- oder OpenRouter-Auftrag; keine zusätzliche Korrekturschleife für hypothetische Sonderfälle.
+
+**Gesamturteil:** Architektur und Konsolidierung bestätigt. Nach belastbarer Klärung von GPT-286-01 und gegebenenfalls gezielter Korrektur ist der Stand für die gesonderte persönliche Spielfreigabe vorzubereiten. E4b bleibt gesperrt. Keine automatische Produkt- oder persönliche Freigabe durch diesen Review.
+
+**Prüfgrenze:** Statischer unabhängiger Code- und Dokumentenreview über GitHub; Testergebnisse stammen vom Implementierer. Die vollständige Testsuite wurde von GPT nicht erneut ausgeführt. Es ist ausdrücklich nicht behauptet, GPT-286-01 bereits dynamisch bestätigt zu haben.

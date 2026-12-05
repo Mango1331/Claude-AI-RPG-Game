@@ -2730,7 +2730,11 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const town = settlementOf(s, s.scene.at);
         const inTown = (g) => !g.journey && !g.intent && !g.along && !g.after && !g.guide
             && (typeof g.to === 'string' ? !!s.places[g.to] && settlementOf(s, g.to) === town && !dungeonOf(s, g.to) && !trueDungeonOf(s, g.to) : !!g.newName);
-        const restInTown = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && RESTING.has(c.kind) && !!town && ctx.auth.gos.length > 0 && ctx.auth.gos.every(inTown);
+        // (a step it builds on that is not settled yet keeps it waiting too – a bed bought only on arrival, its price still to be
+        // named, as the hammock in Marrow's drying loft of b18-rogue#267; a room he only asks about does not hold up a sleep he
+        // places elsewhere himself, .51 review 7)
+        const settled = !Number.isInteger(c.needs) || ['resolved', 'authorized'].includes(ctx.resolutions.find((r) => r.seq === c.needs)?.status);
+        const restInTown = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && RESTING.has(c.kind) && !!town && ctx.auth.gos.length > 0 && ctx.auth.gos.every(inTown) && settled;
         // .286 (OPT D2; K1-s287 T29–T40): his search after his ways to known places of the settlement he stands in (or, out of one,
         // to a known place next to where he stands: a part of it, the place it is part of, a sibling) is the search of the place
         // the last way goes to – rolled now, booked only on his arrival there (activity, world.js bookArrival); a way to a new or

@@ -207,6 +207,13 @@ test('D1: a rest or sleep after his granted way within the town is booked as tol
     const waits = await play({ to: { new: 'my room' }, after: 'the maid brings the key' });
     assert.ok(resolved(waits).includes('activity:refused(arrival pending)'), resolved(waits).join(' '));
     assert.ok(!playerEvents(waits).some((e) => e.t === 'time.advanced' && e.d.why === 'sleep'), 'no night before the arrival');
+    // a bed of this message not settled yet (b18-rogue#267: a hammock bought on arrival, its price to be named) keeps it waiting
+    const hammock = await playTurn(U22.slice(0, 15), "*i head to Marrow's and pay one copper for a hammock in the drying loft, then sleep until morning*", 'Alaric went.',
+        { plan: [PLAN([{ seq: 1, type: 'go', to: { new: "Marrow's" }, quote: "i head to Marrow's" },
+            { seq: 2, type: 'buy', what: 'a hammock in the drying loft', from: { new: "Marrow's" }, qty: null, max_cp: 1, any_price: false, quote: 'pay one copper for a hammock in the drying loft' },
+            { ...sleep, seq: 3, needs: 2, quote: 'then sleep until morning' }])], extract: [EXTRACT({ scene: null, expected: {}, deltas: [] })] });
+    assert.ok(resolved(hammock).some((x) => /^activity:refused/.test(x)), resolved(hammock).join(' '));
+    assert.ok(!playerEvents(hammock).some((e) => e.t === 'time.advanced' && e.d.why === 'sleep'), 'no night on an unsettled bed');
 });
 
 // ------------------------------------------------------------------------------------------------ D2 (GPT-OPT-01)

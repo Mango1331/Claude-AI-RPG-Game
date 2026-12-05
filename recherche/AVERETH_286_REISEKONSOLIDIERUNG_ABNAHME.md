@@ -332,3 +332,31 @@ Die herausgelöste Schwellenregel ist auf beiden Korpora verhaltensgleich, und k
 | Replay-Referenz | `851cb84a`, gilt unverändert auch für `bcfd7a58` |
 
 E4b bleibt gesperrt. Die persönliche Spielfreigabe erfolgt nach dem abschließenden GPT-Gegenreview.
+
+---
+
+## 15. Abschließender GPT-Gegenreview und Vorbereitung User26 (06.12.2026)
+
+**GPT-GO für den nächsten persönlichen Spieltest auf .286, Produkt `bcfd7a58`.** Der Gegenreview des Restpatches aus §14 ist abgeschlossen. Auf Nutzerauftrag wird die Dokumentation für User26 vorbereitet. Keine allgemeine Produkt-/Beta-Freigabe; tatsächliche Installation, Start und Spielverlauf von User26 sind noch nicht belegt.
+
+GPT prüfte den vollständigen Diff `a29a6e04..bcfd7a58`, Versionskennungen, neue Testfälle und Remote-HEAD. Zustimmung zur Korrektur GPT-286-01: gemeinsame Schwellenregel `movement.js thresholdBar` für D1 und `world.js wayRefused`. Keine voreilige Rast bei einem bereits erfassten versperrten Zugang; offene Tür, offener Umweg, lokale Rast ohne Weg und die normale Ein-Zug-Handlung bleiben erhalten. Die fünf Fälle im neuen Test passen zum Restauftrag. Kein weiterer Pflichtfix vor User26 identifiziert.
+
+| Technische Evidenz | Stand und Ergebnis |
+|---|---|
+| Gesamtabnahme .286 (§10) | Produkt `851cb84a`, Checkout `487ca6ad`: Release 4181/4181; ST-Standardkampagne 70/70, Reise-Smoke 53/53 |
+| Restkorrektur (§14) | `bcfd7a58`: neuer Rot-Grün-Fall, 79 betroffene Dateien 1157/1157; Batch 2235 ohne Abweichung, Modern 298 ohne offenen Fall |
+| GPT-Gegenreview | statische Code-/Diffprüfung; dynamische Testergebnisse vom Implementierer, nicht durch GPT erneut ausgeführt |
+
+Gezielte Nachprüfung genügt nach der Abnahmestrategie; die vollständige Suite wurde nicht nochmals verlangt. Die aktive Replay-Referenz bleibt `851cb84a`. Frühere Experimente sind keine natürliche Abnahme des finalen .286-Stands. E4b bleibt bis zur gesonderten natürlichen Bewährung und Entscheidung gesperrt.
+
+### Installation für User26 (von .284/.283 mit aktueller Karte)
+
+- Einziger Downloadbranch: [experiment/211-openrouter-helper-single-runner](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/211-openrouter-helper-single-runner), geprüfter Produktcommit [`bcfd7a58`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/bcfd7a58ceea147e98042579f993fde5d3c99a9f).
+- [ZIP des exakten Teststands](https://github.com/Mango1331/Claude-AI-RPG-Game/archive/bcfd7a58ceea147e98042579f993fde5d3c99a9f.zip). SillyTavern beenden; bisherigen Ordner `data/default-user/extensions/avereth-engine` sichern, vollständig durch den entpackten Ordner `avereth-engine/` ersetzen (nicht Dateien darüberkopieren). Nicht das Repo-Wurzelverzeichnis installieren.
+- Engine `4.3.0-c.6.6.286`, Planner `plan-c0.6`, Extractor `extract-5.32`, Erzählervertrag unverändert `4.3.0-c.6.6.282`. Der Git-Dateivergleich von .284 `0fe1ba53` bis `bcfd7a58` zeigt keine Änderungen an Character Description, Lorebook `Avereth_World_Lore_v0.14.json`, Preset `Avereth Narrator V4.json`, Regex oder Medienkatalog. Bei bereits korrekt eingerichtetem .283/.284-Stand **nur Engine aktualisieren**; keine erneuten Importe. Auch die lokal in `backgrounds/`, `assets/bgm/`, `assets/ambient/` installierten Medien bleiben erhalten. [Medienanleitung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/bcfd7a58ceea147e98042579f993fde5d3c99a9f/avereth-engine/docs/ATMOSPHAERE_MEDIEN.md).
+- SillyTavern starten, Versionsanzeige kontrollieren und mit vorhandener Avereth-Karte eine **neue Kampagne** beginnen. Keine Save-Migration vor Beta. Lokalen Installationscommit dokumentieren.
+- Die Engine-README im Produktbranch nennt noch .284 und alte Installationsreferenzen; die vorliegende Anleitung ist der maßgebliche aktuelle Stand auf main. Kein Produktbranch-Edit im Rahmen dieser Dokumentationspflege.
+
+### Natürliche Spielbeobachtung
+
+User26 ist ein normaler persönlicher Run, kein künstlicher Katalog von Grenzfällen. Freitext und HUD nach persönlicher Vorliebe verwenden. Bei auffälligem Verhalten insbesondere Reisefluss, tatsächlichen Standort, erneute Ortsbesuche, Begleiter/NPCs, Questfortsetzung und dauerhafte widersprüchliche Zustände beachten. Seltene fortsetzbare Fehler nach §11 nicht automatisch zum Pflichtpatch machen. IMM (echte Medien) und Wartezeiten dürfen im selben Spiel beobachtet werden, ohne zusätzliche Testpflichten. Chat-JSONL, Eventexport, ST-Log und ursprüngliches Feedback beim nächsten Upload nach [01](../01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) archivieren. Keine weitere große OpenRouter-Messreihe beauftragt.

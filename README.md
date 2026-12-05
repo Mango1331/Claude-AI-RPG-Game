@@ -2,7 +2,7 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen.
 
-**Aktuelle persönliche Testphase:** Nach den großen Produktetappen .281/.282 und anschließenden Fixes werden neue Builds im persönlichen Spiel erprobt. Letzter auf `main` archivierter Lauf: [User25 .284 – Originale und Review](testrun_10b/user-20261203-033638-284/README.md). Aktueller technisch abgenommener Stand: [.286, GPT-Gegenreview ausstehend](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md). Der tatsächlich laufende, gegebenenfalls noch nicht archivierte Test und der exakte lokale Installationscommit sind aus Git nicht ableitbar.
+**Aktuelle persönliche Testphase:** .286 · GPT-GO für User26 auf [`bcfd7a58`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/bcfd7a58ceea147e98042579f993fde5d3c99a9f). [Installation und abschließender Review](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#15-abschließender-gpt-gegenreview-und-vorbereitung-user26-06122026) – bei bestehendem .283/.284-Setup nur Engine ersetzen, neue Kampagne. Letzter archivierter Run: [User25 .284](testrun_10b/user-20261203-033638-284/README.md). Lokale Installation und Start von User26 sind noch nicht belegt.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
@@ -15,7 +15,7 @@
 | Ideen, Umsetzungs- und Entscheidungsstand, spätere Features | [Ideen- und Entscheidungsregister](ideenregister/REGISTER.md) (Quelle `ideenregister/register.json`) · [04 · Übersicht](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [07 · Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) |
 | Historische Originale ohne aktuelle Funktion | [archiv/](archiv/ursprung_v1/README.md) (Ursprungspakete v1.23/v1.24, frühe Chatexporte, Verweise auf entfernte Altbestände) |
 
-**Aufbau von `main`:** `01`–`07` im Wurzelverzeichnis sind die aktive Arbeitsgrundlage. Dazu kommen `ideenregister/` (Register), `recherche/` (Forschung, Reviews, Abnahmen), `testrun_10b/` (Originale der Spieltests), `patch_plans_10b/` (historische Fachpläne bis .209, unverändert am Ort), `archiv/` und `tools/maintenance/` (Branchbereinigung, Import der Helfer-ZIPs). Der Produktcode liegt nur auf dem Entwicklungsbranch.
+**Aufbau von `main`:** `01`–`07` im Wurzelverzeichnis sind die aktive Arbeitsgrundlage. Dazu kommen `ideenregister/` (Register), `recherche/` (Forschung, Reviews, Abnahmen), `testrun_10b/` (Originale der Spieltests), `patch_plans_10b/` (Fachplanarchiv mit Verweisen auf ältere und abgeschlossene neuere Pläne; Originalpfade erhalten), `archiv/` und `tools/maintenance/` (Branchbereinigung, Import der Helfer-ZIPs). Der Produktcode liegt nur auf dem Entwicklungsbranch.
 
 ## Einstieg eines neuen GPT-Chats
 

@@ -4,6 +4,17 @@ Historische Hauptfachpläne und Spezialreviews, keine konkurrierenden aktuellen 
 
 Historische Pläne und Gegenreviews behalten Inhalt und Pfad. Keine Duplikate; die Originale bilden gemeinsam die Entscheidungsgeschichte. [Gepinnter Vorzustand](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/5138718a53cae6eac92eeb695ebbba660f4cca2a/patch_plans_10b).
 
+## Neuere abgeschlossene Fachpläne
+
+Die folgenden Pläne sind aus der aktiven Arbeitsliste genommen, ohne ihre belegrelevanten Originale zu löschen oder zu verschieben. Offene Restanteile sind keine neuen Aufträge.
+
+| Planung | Historische Quellen und Abschluss |
+|---|---|
+| Reise/Ort/Szene 3.1 | [Originalplan und drei GPT-Reviews](../recherche/archiv/README.md#reise-ort-szene-285286); .285 E0–E4a und .286 Konsolidierung abgeschlossen, E4b bleibt gesperrt |
+| IMM | [Originalplan](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md) · [.283-Abnahme](../recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md); reale Medienbeobachtung offen |
+| .281 Gesamtauftrag und .282 Restpatchplan | [Historische Plan-/Abnahmequellen](../recherche/archiv/README.md#konsolidierung-281284) |
+| B–J | [Fachquellen für spätere Aufträge](../recherche/README.md#fachquellen-für-spätere-aufträge). **Nicht pauschal abgeschlossen**; verbleibende Pakete und Entscheidungen im Register. |
+
 ## Handel, Zahlungen und Markt
 
 - [DESIGN BATCH22 COMBAT PROGRESS SHOPS](DESIGN_BATCH22_COMBAT_PROGRESS_SHOPS.md)

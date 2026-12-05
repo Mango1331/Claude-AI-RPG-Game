@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-12-05",
+  "stand": "2026-12-06",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
@@ -3158,7 +3158,7 @@
     "durch": "Nutzer",
     "hinweis": ".190–.265"
    },
-   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung; .277 (R2-08): redundantes within eines lokalen Szenenfokus kanonisiert, fremder Ort als CANNOT GO OR282-B03/C05: eine lokale Reichweite (movement.js localReach) für Planner (LOCAL REACH), Erzähler (LOCAL APPROACH) und Weltübernahme: ein Ort der Siedlung oder ein Standpunkt hier; darüber hinaus eine Reise. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35) .285 (fcb0343e): einheitliche Reise-, Orts- und Szenenbuchung nach Fachplan 3.1 (E0–E4a). .286 (851cb84a): offene Bewegungsautorität mit verbindlichen Ausnahmen (ENT-402) und Kontinuitätsregeln ohne Schalter (ENT-403).",
+   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung; .277 (R2-08): redundantes within eines lokalen Szenenfokus kanonisiert, fremder Ort als CANNOT GO OR282-B03/C05: eine lokale Reichweite (movement.js localReach) für Planner (LOCAL REACH), Erzähler (LOCAL APPROACH) und Weltübernahme: ein Ort der Siedlung oder ein Standpunkt hier; darüber hinaus eine Reise. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35) .285 (fcb0343e): einheitliche Reise-, Orts- und Szenenbuchung nach Fachplan 3.1 (E0–E4a). .286 (851cb84a): offene Bewegungsautorität mit verbindlichen Ausnahmen (ENT-402) und Kontinuitätsregeln ohne Schalter (ENT-403). Restkorrektur GPT-286-01 in bcfd7a58: gemeinsame Schwellenprüfung für Ankunft und D1, keine vorzeitige Rast hinter bereits versperrtem Zugang; gewöhnliche lokale Ein-Zug-Rast bleibt. Abschließender GPT-Gegenreview: GO für User26.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -3261,6 +3261,10 @@
     [
      "Optimierung und GPT-Gegenreview OPT",
      "recherche/AVERETH_OPT_REISEKONTINUITAET.md"
+    ],
+    [
+     "Abschließender GPT-Gegenreview .286 und User26-Installation",
+     "recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#15-abschließender-gpt-gegenreview-und-vorbereitung-user26-06122026"
     ]
    ],
    "quellen_d": "K10, U05C–U20, O1/O2",
@@ -25391,9 +25395,9 @@
    "id": "ENT-403",
    "titel": "Kontinuitätsregeln der Reise ohne Schalter: A1 eng, A3, A4, G1, B3, Q1, „let's“, JSON-Ausgleich, D1, D2",
    "art": "festgelegt",
-   "entscheider": "Implementierer im Nutzerauftrag .286 (übertragene fachliche Entscheidung, 05.12.2026); GPT-Gegenreview .286 ausstehend",
+   "entscheider": "Implementierer im Nutzerauftrag .286 (übertragene fachliche Entscheidung, 05.12.2026); GPT-Gegenreview .286 einschließlich Restprüfung abgeschlossen",
    "gueltig": "gilt",
-   "grund": "Bekannte Person am selben Ort kehrt zurück statt doppelt zu entstehen (A1 eng). Wer mit ihm am Ziel ankommt, ist nur am tatsächlich erreichten Ort da (A3). Zum PULSE-Halt geht nur mit, wer nach den Partyregeln folgt (A4). Gelände an einem Ort der Siedlung bleibt dort (G1). Ein voller Name mit Ortsangabe trifft nur einen eindeutigen Ort derselben Klasse (B3). Eine spätere Frage hebt nur einen Weg nicht auf, nicht Abwägen oder Bedingung (Q1). Rast nach gewährten Wegen in der Siedlung im selben Zug mit allen tatsächlichen Voraussetzungen (D1). Suche am nahen Ziel wird gewürfelt, Fund und Aufzeichnung aber erst bei bestätigter Ankunft gebucht (D2). Keine Schalter, keine neuen Wortlisten, keine zusätzlichen Modellaufrufe.",
+   "grund": "Bekannte Person am selben Ort kehrt zurück statt doppelt zu entstehen (A1 eng). Wer mit ihm am Ziel ankommt, ist nur am tatsächlich erreichten Ort da (A3). Zum PULSE-Halt geht nur mit, wer nach den Partyregeln folgt (A4). Gelände an einem Ort der Siedlung bleibt dort (G1). Ein voller Name mit Ortsangabe trifft nur einen eindeutigen Ort derselben Klasse (B3). Eine spätere Frage hebt nur einen Weg nicht auf, nicht Abwägen oder Bedingung (Q1). Rast nach gewährten Wegen in der Siedlung im selben Zug mit allen tatsächlichen Voraussetzungen (D1). Suche am nahen Ziel wird gewürfelt, Fund und Aufzeichnung aber erst bei bestätigter Ankunft gebucht (D2). Keine Schalter, keine neuen Wortlisten, keine zusätzlichen Modellaufrufe. D1-Restkorrektur GPT-286-01: Ein bereits erfasster versperrter Zugang hält Rast bis zur Ankunft zurück; dieselbe Schwellenregel wie bei der Ankunftsauswertung. Produkt bcfd7a58, GPT-GO für User26.",
    "aliase": [],
    "kennungen": [],
    "seit": "05.12.2026 (.286)",
@@ -25413,6 +25417,10 @@
     [
      "Kandidat K2 und Schutzprüfungen, OPT §4",
      "recherche/AVERETH_OPT_REISEKONTINUITAET.md"
+    ],
+    [
+     "Restkorrektur und GPT-Abschlussreview .286",
+     "recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#15-abschließender-gpt-gegenreview-und-vorbereitung-user26-06122026"
     ]
    ]
   },

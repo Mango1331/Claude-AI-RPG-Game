@@ -140,6 +140,63 @@ Abgeschlossene Planungs- und Umsetzungsetappe E0–E10, abgelöst als Teststand 
 | Meilensteine | [E0 ST](../abnahme_271/E0_ST_1191.md) · [M1 .271](../abnahme_271/M1_ABNAHME_271.md) · [M2 .272](../abnahme_272/M2_ABNAHME_272.md) · [M3 .273](../abnahme_273/M3_ABNAHME_273.md) · [M4 .274](../abnahme_274/M4_ABNAHME_274.md) · [M5 .275](../abnahme_275/M5_ABNAHME_275.md) |
 | Abschlussprüfung | [Gesamtabnahme .275](../AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md) · [damaliges GPT-Reviewpaket](../AVERETH_275_GPT_GESAMTREVIEW_PAKET.md) · [Fable-/Opus-Gegenreview](../AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md) · [Matrix und Belege](../gegenreview_275/README.md) |
 
-Die früheren Installations- und Save-Kompatibilitätshinweise sind historische Aussagen, keine aktuelle Migrationspflicht. [Aktueller Stand .276](../../03_AKTUELLER_PROJEKTSTAND.md).
+Die früheren Installations- und Save-Kompatibilitätshinweise sind historische Aussagen, keine aktuelle Migrationspflicht. [Aktueller Stand](../../03_AKTUELLER_PROJEKTSTAND.md).
 
 [Vorheriger vollständiger Forschungsindex bis .276](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/37c3cefbfe6528ecbd04af2c41e5068149e68556/recherche/README.md).
+
+## Konsolidierung .276–.280
+
+Abgeschlossene technische Etappen; ältere Angaben zur damaligen Freigabe und ausstehenden Reviews nicht als heutigen Arbeitsstand lesen. Unveränderte Originale und Belege:
+
+| Etappe | Originalquellen |
+|---|---|
+| .276 | [Konsolidierung](../AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [GPT-Diffreview](../AVERETH_276_GPT_DIFFREVIEW.md) · [Belege](../abnahme_276/README.md) |
+| .277 | [User21-Korrekturen](../AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md) · [Belege](../abnahme_277/README.md) |
+| .278 | [B1/C0](../AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md) · [Belege](../abnahme_278/README.md) |
+| .279 | [User22/Konsolidierung](../AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Fable-Code-Review](../AVERETH_279_FABLE_CODE_REVIEW.md) |
+| .280 | [Technische Restkorrekturen](../AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md) · [GPT-Diffreview](../AVERETH_280_GPT_DIFFREVIEW.md) |
+| Spezialreviews | [Dungeons/Quests/Ereignisse](../AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md) · [Wirtschaft/Gegenstände/Progression](../AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md) |
+
+### Forschung A–J: historische Erhebungen und Entscheidungsgrundlagen
+
+Die Teilumsetzungen und offenen Ideen stehen im [Register](../../ideenregister/REGISTER.md). Keine erneute Durchführung der Grunduntersuchungen allein aufgrund eines Plankopfes.
+
+| ID | Ursprüngliche Berichte und Entscheidungen |
+|---|---|
+| A | [UI-Gesamtprüfung](../AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md) |
+| B | [Forschung](../AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Nutzerentscheidungen](../AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md) |
+| C | [Forschung](../AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidungen](../AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md) |
+| D | [Forschung](../AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidungen](../AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md) |
+| E | [Forschung](../AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidungen](../AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md) |
+| F | [Forschung](../AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md) · [Vertiefung Claude](../AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md) · [GPT](../AVERETH_283_PERFORMANCE_VERTIEFUNG_GPT.md) |
+| G | [Forschung](../AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Nutzerentscheidungen](../AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md) |
+| H | [Konsolidierung](../AVERETH_276_FORSCHUNG_H_KONSOLIDIERUNG.md) · [Historische Ideen](../AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md) · [Inventur](../AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR.md) · [Katalogpflege](../AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md) |
+| I | [Forschung](../AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md) |
+| J | [Forschung](../AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md) |
+
+[Fachpläne mit Restumfang](../README.md#fachquellen-für-spätere-aufträge).
+
+## Konsolidierung .281–.284
+
+| Phase | Historische Quellen |
+|---|---|
+| .281 | [Gesamtauftrag](../AVERETH_281_OPUS_GESAMTAUFTRAG_KONSOLIDIERTE_IMPLEMENTIERUNG.md) · [Abnahme](../AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Belege](../abnahme_281/README.md) |
+| .282 | [Restabgleich/Patchplan](../AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md) · [Abnahme](../AVERETH_282_KONSOLIDIERTE_KORREKTUREN_ABNAHME_UND_INSTALLATION.md) · [Belege](../abnahme_282/README.md) |
+| OR282 | [Natürliche KI-Serie mit Korrektur/Gegenreviews](../AVERETH_282_NATUERLICHE_OPENROUTER_SPIELTESTSERIE.md) · [Originale](../../testrun_10b/openrouter-20261202-282-naturserie/README.md) |
+| IMM .283 | [Historischer Fachplan](../AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md) · [Planungsbelege/Assetkatalog](../AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE/README.md) · [Abnahme](../AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md) · [GPT-Diffreview](../AVERETH_283_IMM_GPT_DIFFREVIEW.md) |
+| User23/24, .284 | [Historische User23-Installation](../AVERETH_283_USER23_INSTALLATION_UND_AENDERUNGEN.md) · [User23](../../testrun_10b/user-20261202-141141-283/README.md) · [User24](../../testrun_10b/user-20261202-204327-283/README.md) · [.284 Speicherform](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0fe1ba53/avereth-engine/docs/BUILD_284_SPEICHERFORM.md) |
+
+## Reise, Ort, Szene .285–.286
+
+Abgeschlossene Grundsatzuntersuchung, Planungsphase und experimentelle Vergleichsreihe. E0–E4a umgesetzt in .285; .286 konsolidiert die offene Bewegungsautorität und geprüfte Kontinuitätsbausteine. **E4b bleibt gesperrt.** Nicht den historischen Fachplan nochmals implementieren; nächste Evidenz ist persönliches Spiel.
+
+| Phase | Unveränderte Quellen |
+|---|---|
+| Ausgangspunkt | [User25 .284](../../testrun_10b/user-20261203-033638-284/README.md) |
+| Zwei unabhängige Architekturberichte | [Claude](../AVERETH_REISE_ORT_ARCHITEKTUR_CLAUDE.md) · [GPT Work](../AVERETH_REISE_ORT_ARCHITEKTUR_WORK.md) · [Gegenreview des Claude-Berichts](../AVERETH_REISE_ORT_ARCHITEKTUR_WORK_REVIEW_CLAUDE.md) · [Gegenreview des Work-Berichts](../AVERETH_REISE_ORT_ARCHITEKTUR_CLAUDE_REVIEW_WORK.md) |
+| Fachplan 3.1 | [Plan](../AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE.md) · [Review](../AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE_GPT_REVIEW.md) · [Restreview](../AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE_GPT_RESTREVIEW.md) · [Abschlussreview](../AVERETH_FACHPLAN_EINHEITLICHE_REISE_ORT_SZENE_GPT_ABSCHLUSSREVIEW.md) · [.285 Protokoll](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/fcb0343e/avereth-engine/docs/BUILD_285_REISE_ORT_SZENE.md) |
+| ABC/ABC2 | [Pilot](../AVERETH_ABC_OPENROUTER_REISEARCHITEKTUR.md) · [Originale](../../testrun_10b/openrouter-20261204-abc-reisearchitektur/README.md) · [Langlauf](../AVERETH_ABC2_OPENROUTER_LANGLAUF.md) · [Originale](../../testrun_10b/openrouter-20261204-abc2-langlauf/README.md) |
+| OPT | [Abschlussbericht mit GPT §15](../AVERETH_OPT_REISEKONTINUITAET.md) · [Originale](../../testrun_10b/openrouter-20261205-opt-reise/README.md) |
+| .286 | [Konsolidierung, Gegenreviews, GPT-286-01 und abschließendes GO](../AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md) |
+
+[Ausführlicher vollständiger Vorindex 05.12.2026](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/383a19d464f20c25dd07a2bf338735b6b9607f98/recherche/README.md) hält auch sämtliche dortigen Detailbelege, historischen Commitlinks, alten Indextexte und Zwischenstatus auffindbar. Originalpfade wurden absichtlich nicht verschoben; Referenzen im Register, in historischen Berichten und Tests bleiben verwendbar.

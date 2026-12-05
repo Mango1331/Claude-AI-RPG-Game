@@ -1,6 +1,6 @@
 # Avereth – Branch- und Archivstrategie
 
-**Stand 02.12.2026 (Repository-Konsolidierung vollständig abgeschlossen).** Der lokale Nutzerlauf um 03:38 MEZ hat sieben historische Remote-Branches nach Sicherung gelöscht und zehn Tags angelegt. GPT hat die verbleibenden drei Branches und sämtliche zehn Tag-Ziele direkt auf GitHub verifiziert. Die ursprüngliche Cloud-Sitzung konnte wegen HTTP 403 keine Tags anlegen; dieser Hinderungsgrund ist durch den lokalen Lauf erledigt. Keine weitere Bereinigung beauftragt. [Originalprotokoll](recherche/konsolidierung_20261202/branch_cleanup.json) · [Bericht §3](recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md#3-branches)
+**Historische Branchbereinigung abgeschlossen am 02.12.2026; Rollenabgleich 06.12.2026.** Der damalige lokale Nutzerlauf löschte sieben historische Remote-Branches nach Sicherung und legte zehn Tags an. GPT verifizierte die damaligen drei Branches und zehn Tag-Ziele. Der anfängliche HTTP-403-Hinderungsgrund war damit erledigt. [Originalprotokoll](recherche/konsolidierung_20261202/branch_cleanup.json) · [Bericht §3](recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md#3-branches).
 
 ## Drei dauerhafte Branches
 
@@ -9,6 +9,18 @@
 | **`main`** | Dokumentation, Projektverwaltung, Originalarchiv (Testläufe, Forschung, Reviews) |
 | **`experiment/211-openrouter-helper-single-runner`** | einziger fortlaufender Entwicklungs- und Testbranch; Implementierungen direkt hier |
 | **`experiment/211-scene-continuity`** | eingefrorene historische Referenz [`c2ddc780`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c2ddc780d4c57b219f9cd7a1d134efceca7e459d); nicht bewegen |
+
+## Weitere vorhandene Referenzbranches
+
+Keine neuen aktiven Entwicklungsbranches. Die nach der Bereinigung ausdrücklich beauftragten Reiseexperimente sind beendet; ihre Originale und Commitreferenzen bleiben erhalten.
+
+| Branch | Rolle |
+|---|---|
+| `experiment/285c-open-arrival` | historischer C-Pilot `a22d03a5`; nicht weiterentwickeln |
+| `experiment/abc2-reise` | ABC2/OPT, letzter Experimentcommit `337acff1`; nicht als Produktdownload verwenden |
+| `claude/ecstatic-tesla-y7f14h` | vorhandener Claude-Arbeits-/Dokumentationsbranch, beim Abgleich auf `383a19d4` (damaliger main); kein Produktbranch |
+
+Diese Dokumentationspflege löscht, bewegt oder erzeugt keine weiteren Branches oder Tags. Künftige Löschungen ausschließlich nach gesondertem Auftrag, geprüfter Sicherung und SHA-gebundener Löschung.
 
 ## Archivierte Branches (Inventur und Abschluss 02.12.2026)
 
@@ -40,7 +52,7 @@ Der erste Aufruf ist ein Dry Run; er prüft und ändert nichts. Das Werkzeug (No
 - ein zu löschender Branch nicht mehr auf dem erwarteten SHA steht;
 - ein vorhandener Tag anders zeigt.
 
-Es überschreibt keinen Tag. Es löscht erst, wenn alle Tags remote verifiziert sind, und jede Löschung ist an den erwarteten SHA gebunden. Danach bestehen genau die drei dauerhaften Branches. Das [Protokoll des erfolgreichen lokalen Laufs](recherche/konsolidierung_20261202/branch_cleanup.json) ist archiviert. Die Befehle sind nur noch historischer Nachweis und müssen nicht erneut ausgeführt werden.
+Es überschreibt keinen Tag. Es löscht erst, wenn alle Tags remote verifiziert sind, und jede Löschung ist an den erwarteten SHA gebunden. Nach dem damaligen Lauf bestanden genau die drei dauerhaften Branches. Das [Protokoll des erfolgreichen lokalen Laufs](recherche/konsolidierung_20261202/branch_cleanup.json) ist archiviert. Die Befehle sind nur noch historischer Nachweis und müssen nicht erneut ausgeführt werden.
 
 ## Grundsätze
 

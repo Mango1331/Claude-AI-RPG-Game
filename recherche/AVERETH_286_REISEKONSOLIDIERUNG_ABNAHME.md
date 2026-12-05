@@ -275,3 +275,60 @@ Die in §11 bewusst zurückgestellten seltenen, fortsetzbaren Fälle bleiben gru
 **Gesamturteil:** Architektur und Konsolidierung bestätigt. Nach belastbarer Klärung von GPT-286-01 und gegebenenfalls gezielter Korrektur ist der Stand für die gesonderte persönliche Spielfreigabe vorzubereiten. E4b bleibt gesperrt. Keine automatische Produkt- oder persönliche Freigabe durch diesen Review.
 
 **Prüfgrenze:** Statischer unabhängiger Code- und Dokumentenreview über GitHub; Testergebnisse stammen vom Implementierer. Die vollständige Testsuite wurde von GPT nicht erneut ausgeführt. Es ist ausdrücklich nicht behauptet, GPT-286-01 bereits dynamisch bestätigt zu haben.
+
+## 14. Bewertung GPT-286-01 durch den Implementierer (05.12.2026)
+
+**Ergebnis: bestätigt und verhältnismäßig korrigiert.** **Endgültiger Produktcommit für den persönlichen Spieltest: [`bcfd7a58`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/bcfd7a58ceea147e98042579f993fde5d3c99a9f)**, Engine unverändert `4.3.0-c.6.6.286`, Erzählervertrag .282.
+
+### 14.1 Ursache am Code
+
+- Der Go-Handler prüft ein Hindernis vor dem Ziel außerhalb eines Dungeons nur, solange zum Ziel keine Zugänge erfasst sind (`commands.js`, `blockingHere`). Sind Zugänge erfasst, entscheidet erst die Ankunftsauswertung (`world.js wayRefused`): Ein versperrter Zugang (aktives Hindernis auf dem Link, an dem er nicht vorbei ist) verwirft die Ankunft.
+- Diese Aufteilung ist gewollt: Ein versperrter Weg kann im selben Zug durch seinen eigenen Versuch geöffnet werden.
+- D1 (`restInTown`) prüfte diesen Zugang nicht. Ein solcher Weg galt als lokaler Weg in der Siedlung, und die Rast wurde mit der Nachricht gebucht.
+
+### 14.2 Gegenprobe über den vollen Datenpfad
+
+Aufbau: Gildenhalle Ashbridge (User22-Original bis M14), bekannter Schlafsaal in der Halle, Zugang „dormitory door“ mit dem aktiven Hindernis „locked dormitory door“. Spieler: „*i go to the dormitory and sleep until morning*“, Planner `go` plus `activity sleep`.
+
+| Fall | Stand `a29a6e04` | Stand `bcfd7a58` |
+|---|---|---|
+| Tür offen, Ankunft gemeldet | Weg gewährt, Schlaf gebucht (1355 min, PULSE-Pause), im Schlafsaal | **unverändert** – eine Nacht, im Schlafsaal |
+| Tür verschlossen, Ankunft gemeldet | Schlaf gebucht (1355 min, Pause); Ankunft verworfen („barred by locked dormitory door“), **blieb in der Halle** | Schlaf `refused (arrival pending)`, keine Zeit, keine Pause, bleibt in der Halle, Ankunft wie bisher verworfen |
+| Tür verschlossen, keine Ankunft gemeldet | Schlaf gebucht, blieb in der Halle | wie oben: keine Nacht |
+| Tür verschlossen, offener Umweg über einen Seitengang | – | Schlaf im selben Zug, eine Nacht, im Schlafsaal |
+| Schlaf ohne Weg in der Halle | – | Schlaf gebucht, eine Nacht |
+
+### 14.3 Korrektur
+
+- `movement.js thresholdBar` (mit `openWay`): die Schwellenregel von `wayRefused` **unverändert herausgelöst**. `wayRefused` ruft sie auf, die Ankunftsprüfung ist dieselbe.
+- `commands.js` D1: Ein Weg, dessen Zugang `thresholdBar` vom Ausgangspunkt dieses Wegs als versperrt meldet, zählt nicht als lokaler Weg für die Rast im selben Zug. Die Rast wartet dann wie jeder andere Schritt nach einem Weg auf die Ankunft.
+- **Nicht geändert:** „Zum Zimmer gehen und schlafen“ bei offenem Zugang bleibt ein Zug. Eine fehlende oder ungenaue Ankunftsmeldung hält keinen Schlaf auf. Es gibt keine allgemeine Zurückstellung lokaler Handlungen, keinen Modellaufruf und keine Spielerbestätigung. Zimmer-, `needs`-, `after`/`guide`-, PULSE- und Kampfgrenzen sind unverändert.
+- **Abgrenzung:** Andere bei der Ankunft greifende Grenzen erreichen D1 nicht.
+  - Dungeon, Dungeontor und Siegel schließt D1 ohnehin aus.
+  - Geschlossene Geschäfte betreffen nur die Händlersuche.
+  - Bedingungen (`after`/`guide`) schließt D1 aus.
+  - Ein PULSE-Halt verweigert die Rast schon mit der Nachricht („road halted“).
+  - Eine dritte Siedlung liegt nicht in der Siedlung.
+  - D2 hält seine Suchfolgen ohnehin bis zur Ankunft.
+
+### 14.4 Prüfung nach der Abnahmestrategie (einzelner mechanischer Fehler)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Neuer Test `GPT-286-01` (`tests/replay/r286_continuity.test.js`), alle fünf Fälle aus §14.2, mit Speicherrunde | **Rot an `a29a6e04`** (Schlaf hinter verschlossener Tür gebucht), **Grün an `bcfd7a58`** |
+| 79 betroffene Testdateien (Schwellen, versperrte Wege, Unterkunft, Rast, Reise, .286-Tests), `npm run test:quick` | **1157/1157** |
+| `npm run replay:check` gegen die Referenz `851cb84a` | 2.235 Fälle, **0 abweichend** |
+| `npm run replay:modern` gegen die Referenz `851cb84a` | 298 Fälle, **0 offen** |
+
+Die herausgelöste Schwellenregel ist auf beiden Korpora verhaltensgleich, und kein aufgezeichneter Fall ändert sich. Die Replay-Referenz `851cb84a` bleibt deshalb gültig; ein Rebase ist nicht nötig. Weil sich am Host nichts geändert hat, gibt es keinen neuen ST-Lauf; es gilt die Abnahme in §10. Keine OpenRouter-Läufe. Die übrigen in §11 zurückgestellten Fälle bleiben unberührt.
+
+### 14.5 Stände
+
+| Zweck | Commit |
+|---|---|
+| Endgültiger Produktcommit für den persönlichen Spieltest | **`bcfd7a58`** (Engine `4.3.0-c.6.6.286`) |
+| Regulärer Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` | `bcfd7a58` |
+| Vorheriger Produktstand (§1–§12) | `851cb84a`, mit Referenzen und Protokoll bis `a29a6e04` |
+| Replay-Referenz | `851cb84a`, gilt unverändert auch für `bcfd7a58` |
+
+E4b bleibt gesperrt. Die persönliche Spielfreigabe erfolgt nach dem abschließenden GPT-Gegenreview.

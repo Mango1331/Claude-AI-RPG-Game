@@ -1,21 +1,22 @@
 # Avereth Engine – aktueller Projektstand
 
-**05.12.2026 · Engine .286 auf Produkt `851cb84a`: Konsolidierung der offenen Reisearchitektur.**
+**05.12.2026 · Engine .286, endgültiger Produktcommit für den persönlichen Spieltest `bcfd7a58`: Konsolidierung der offenen Reisearchitektur.**
 - C-offen2 ist die Bewegungsgrundlage, ergänzt um geprüfte Kontinuitätsregeln aus K2 und das Inventartor.
 - Technische Abnahme des Implementierers liegt vor: Release grün, Replay 0 offen und neu basiert, ST-Standardkampagne 70/70, Reise-Smoke 53/53.
-- **Nächster Schritt: GPT-Gegenreview von .286.** Die persönliche Spielfreigabe folgt gesondert.
+- GPT-Gegenreview §13: Architektur und Umsetzung bestätigt; Restbefund GPT-286-01 (Rast trotz versperrtem Zugang) bestätigt und in `bcfd7a58` korrigiert ([§14](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#14-bewertung-gpt-286-01-durch-den-implementierer-05122026)).
+- **Nächster Schritt: abschließender GPT-Gegenreview.** Die persönliche Spielfreigabe folgt danach.
 - E4b bleibt gesperrt.
 
 [Abnahme .286](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md) · [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](02_DESIGN_KANON.md) · [Register](ideenregister/REGISTER.md)
 
 ## Verifizierte Referenzen
 
-Remote-Abgleich für diese Übergabe: main vor diesem Dokumentationscommit `b9c61a0f`, Entwicklungsbranch `a29a6e04`. Der Dokumentationscommit ändert den Produktstand nicht.
+Remote-Abgleich für diese Übergabe: main vor diesem Dokumentationscommit `3ac91176`, Entwicklungsbranch `bcfd7a58`. Der Dokumentationscommit ändert den Produktstand nicht.
 
 | Zweck | Belegter Stand |
 |---|---|
-| Einziger fortlaufender Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` · `a29a6e04` (Replay-Referenzen und Protokoll .286 auf Produkt `851cb84a`) |
-| Technisch abgenommener Produktstand (Implementierer) | **.286 · [`851cb84a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/851cb84aa6415250316eb94f26fe902821a4330a)**, Engine `4.3.0-c.6.6.286`, Planner `plan-c0.6`, Extractor `extract-5.32`, Erzählerkarte .282; GPT-Gegenreview ausstehend; keine persönliche Spielfreigabe |
+| Einziger fortlaufender Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` · `bcfd7a58` (GPT-286-01 korrigiert; Replay-Referenz `851cb84a` gilt unverändert) |
+| Technisch abgenommener Produktstand (Implementierer) | **.286 · [`bcfd7a58`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/bcfd7a58ceea147e98042579f993fde5d3c99a9f)** (= `851cb84a` plus GPT-286-01), Engine `4.3.0-c.6.6.286`, Planner `plan-c0.6`, Extractor `extract-5.32`, Erzählerkarte .282; abschließender GPT-Gegenreview ausstehend; keine persönliche Spielfreigabe |
 | Vorheriger Produktstand | .285 · `fcb0343e` (Reise/Ort/Szene E0–E4a); .284 · `0fe1ba53` (F12-1) mit User24-Korrektur `2dcdcd7a` |
 | Aktive Replay-Referenz | Produkt .286 `851cb84a` (Batch 2.235, Modern 298 Fälle); die Kette seit .282 ist beendet |
 | Experimentstände (unverändert, nicht gelöscht) | `experiment/abc2-reise`: A2 `61de352f`, C-offen2 `caff68c4`, C-modified `bd870c47`/`2510b130`, K1 `53b5b8c5`, K2 `337acff1`; `experiment/285c-open-arrival` `a22d03a5` |
@@ -57,7 +58,7 @@ Remote-Abgleich für diese Übergabe: main vor diesem Dokumentationscommit `b9c6
 
 ## Nächste Schritte
 
-1. **GPT-Gegenreview .286:** Prüfpunkte in [Abnahme §12](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#12-für-den-gpt-gegenreview). Danach gesondert über eine Installationsanleitung und die persönliche Spielfreigabe entscheiden.
+1. **Abschließender GPT-Gegenreview .286** zu [§14](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#14-bewertung-gpt-286-01-durch-den-implementierer-05122026) (GPT-286-01). Danach gesondert über eine Installationsanleitung und die persönliche Spielfreigabe auf `bcfd7a58` entscheiden.
 2. **Persönliches Spiel als Maßstab:** natürlicher Reisefluss, wenige Zusatzzüge, NPC-Kontinuität. Beobachtungspunkte in [Abnahme §11](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#11-zurückgestellt-und-beobachtung). Keine neue große Messreihe für Einzelregeln.
 3. **E4b** bleibt gesperrt, bis das Gate gesondert nachgewiesen ist.
 4. **IMM** [A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) bleiben bis zu tatsächlichen Nutzerbelegen offen. Die Performance (sperrende Extraktion, Ziel unter 60 s) bleibt gesonderter Forschungsauftrag.

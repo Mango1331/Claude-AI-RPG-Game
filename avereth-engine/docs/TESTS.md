@@ -23,7 +23,7 @@ Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `t
 
 ## Replay
 
-- Aktive Referenz: `tests/replay/reference/` (Produkt .282, `920d1d7b`); Herkunft, Einordnung der Abweichungen (`state:mechanical`, `state:narrative`, `diagnostic`, `protocol`, `structure`), Regeln und `--rebase`: [README](../tests/replay/reference/README.md).
+- Aktive Referenz: `tests/replay/reference/` (Produkt .286, `851cb84a`; zuvor .282, `920d1d7b`); Herkunft, Einordnung der Abweichungen (`state:mechanical`, `state:narrative`, `diagnostic`, `protocol`, `structure`), Regeln und `--rebase`: [README](../tests/replay/reference/README.md).
 - `npm run replay:check` vergleicht den Batch-Korpus (2.235 Fälle, rund 75 s); `npm run replay:modern` den Modern-Korpus (298 Fälle, rund 15 s).
 - Nach einem Patch mit beabsichtigten Änderungen schreibt `--rebase` am Abschlussstand die nächste Referenz. Das geht nur, wenn nichts offen oder veraltet ist. Danach beginnt die Abnahmeliste leer; es entsteht keine Kette.
 - Die historische Vollprüfung gegen .126 mit allen Abnahmelisten bleibt am Commit `920d1d7b` verfügbar (Befehl in der README) und ist keine reguläre Pflicht.

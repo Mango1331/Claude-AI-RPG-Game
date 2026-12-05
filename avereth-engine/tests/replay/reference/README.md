@@ -4,12 +4,18 @@ Seit der Repository-Konsolidierung vom 02.12.2026 vergleichen die Replays gegen 
 
 | Datei | Inhalt |
 |---|---|
-| `batch.json.gz` | Ausgaben aller 2.235 Fälle des Batch-Korpus (`tests/replay/corpus`, Batch16–19) am Produkt .282 mit GPT-282-R1/R2, Commit `920d1d7b`; Feld `previous` nennt die abgelöste .126-Baseline |
+| `batch.json.gz` | Ausgaben aller 2.235 Fälle des Batch-Korpus (`tests/replay/corpus`, Batch16–19) am Produkt .286, Commit `851cb84a`; Feld `previous` nennt die abgelöste Referenz .282 (`920d1d7b`) |
 | `accepted.json` | geprüfte Abweichungen des laufenden Patches gegen `batch.json.gz`: je Fall mit exaktem Fingerabdruck und Begründung, oder begründete Regeln nur für Protokoll-/Diagnoseabweichungen |
 | `modern.json` | Einträge (Ausgabe, Welt, Prompt-Fingerabdrücke) der 298 Fälle des Modern-Korpus (`tests/replay/modern`, natürliche OpenRouter-Läufe .232–.251) am selben Commit |
 | `modern_accepted.json` | geprüfte Änderungen gegen `modern.json`: je Fall mit exaktem Eintrag oder Regel nur für geänderte Prompt-Fingerabdrücke eines Zwecks |
 
-## Herkunft der Referenz .282
+## Herkunft der Referenz .286
+
+- **Batch:** `node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json --rebase tests/replay/reference/batch.json.gz --sha 851cb84a…` am unveränderten Produktstand .286. Gegen die Referenz .282: 2.235 Fälle, 83 abweichend, 58 mit exaktem Fingerabdruck und 25 über Protokollregeln abgenommen, 0 offen, 0 veraltet. Die Liste mit allen Begründungen aus .283–.286 liegt am Commit `634ad0cd` (`tests/replay/reference/accepted.json`).
+- **Modern:** `node tools/replay/modern.mjs --rebase --sha 851cb84a…`. Gegen .282: 298 Fälle, 0 offen; 219 über Promptregeln, 37 mit exaktem Eintrag, die bekannten Fehlerfälle `vale-242#24/#34` einzeln (`modern_accepted.json` am Commit `634ad0cd`). Die Anmerkungen zu den 293 nicht einzeln geprüften Fällen aus .276–.281 gelten weiter.
+- Abnahmebericht: `recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md` auf main, §9.
+
+## Herkunft der Referenz .282 (abgelöst)
 
 - **Batch:** `node tools/replay/replay.mjs --check <.126-Baseline> --accepted accepted_r282.json --rebase reference/batch.json.gz --sha 920d1d7b…` am unveränderten Produktstand. Die gesamte Kette zeigte 2.235 verglichene Fälle, 1.482 abweichend, alle 1.482 mit exaktem Fingerabdruck abgenommen, 0 offen, 0 veraltet. `--rebase` schreibt nur in diesem Zustand. Die Fälle sind identisch mit einer Aufzeichnung am unveränderten Checkout `920d1d7b`.
 - **Modern:** Einträge von `920d1d7b`, gleich denen von `c31c7847` (0/298 Abweichungen); die .282-Änderungen gegenüber .281 sind im Abnahmebericht .282 §5.3 nach Ursache geprüft. **293 Fälle** unterscheiden sich von der zuletzt einzeln geprüften Kette (.269; .270 und .275 ohne Änderung). Ihre Änderungen aus .276–.281 sind nicht Fall für Fall abgenommen. Für sie ist die Referenz ein **Beobachtungsstand**: Sie erkennt jede weitere Änderung, bestätigt aber nicht die bisherige (`notes.changed_since_reviewed_chain`). Die sechs unvollständigen physischen Pfade und die Klassen `vale-242#24/#34` (bekannter Fehler aus .269, seither verändert) sind in `notes` benannt.

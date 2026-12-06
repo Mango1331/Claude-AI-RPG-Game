@@ -1,0 +1,77 @@
+tokenizer for the budget: cl100k_base+6 (js-tiktoken); budget 1800, depth 2
+
+== /tmp/claude-0/s/852638095768/scratchpad/v015/v014_head.json: 50 entries, constant ≈ 362 tok, 1117 generations
+   WI block (chars/4.3): avg 810, p50 683, p95 1477, min 525, max 1971; cl100k avg 733, max 1773
+   active entries avg 4.12; generations with a budget cut 1 (1 entries dropped)
+   travel       n= 226 avg   921 max  1971 cut-gens 0
+   guild        n= 115 avg  1386 max  1955 cut-gens 1
+   guild_board  n=  28 avg  1384 max  1898 cut-gens 0
+   wilderness   n= 283 avg   622 max  1389 cut-gens 0
+   combat       n= 111 avg   605 max  1044 cut-gens 0
+   dungeon      n= 126 avg   673 max  1878 cut-gens 0
+   town         n= 228 avg   746 max  1745 cut-gens 0
+   probe ok   realm change: Valedorn road toward Ashbridge: 988 tok; REALM — Valedorn Crown [Valedorn]; REALM — Duskreach [Duskreach]; LOCATION SEED — Alderwatch [Alderwatch]; LOCATION SEED — Ashbridge [Ashbridge]
+   probe FAIL arrival Ashbridge with landmark: 667 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge] | missing LEGEND — The Ash of the Bridge
+   probe FAIL realm change: Glassmere to Asterhall: 525 tok; REALM — Caelreth [Caelreth] | missing SUBCULTURE — Colleges
+   probe FAIL monster realm: Verdant Fang Court: 678 tok; REALM — Verdant Fang Court [Verdant Fang Court]; WORLD — Law, authority, jurisdiction [court] | unwanted WORLD — Law
+   probe FAIL monster realm: Ashen Scale Dominion: 542 tok; REALM — Ashen Scale Dominion [Ashen Scale Dominion] | missing SPECIES — Kobolds
+   probe FAIL guild registration: 1173 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge]; GUILD — Adventurers' Guild and rank systems [Adventurers' Guild] | missing GUILD — Emblem
+   probe FAIL guild heavy load: register, board, prices: 1856 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge]; GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]; GUILD — Contract boards and Quest Ranks [contract board]; POWER — Rank, Level, Evolution [power rank]; WORLD — Currency and everyday economy [prices] | missing GUILD — Emblem
+   probe ok   guild hall ordinary talk: 1190 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]; GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]
+   probe FAIL combat goblins in a warren: 542 tok; REALM — Duskreach [Duskreach] | missing SPECIES — Goblins
+   probe FAIL combat skeletons in catacombs: 562 tok; REALM — Valedorn Crown [Valedorn] | missing WORLD — The restless dead
+   probe FAIL crystal beetles in a grotto: 525 tok; REALM — Caelreth [Caelreth] | missing SPECIES — Crystal beetles
+   probe FAIL wolves on the moor: 667 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge] | missing SPECIES — Wolves
+   probe FAIL ghoul hunt in a graveyard: 770 tok; REALM — Valedorn Crown [Valedorn]; WORLD — Religion and belief scaffold [temple] | missing WORLD — The restless dead,SUBCULTURE — Temple wardens
+   probe FAIL temple wardens at dusk: 891 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]; WORLD — Religion and belief scaffold [temple] | missing SUBCULTURE — Temple wardens
+   probe FAIL border market: 542 tok; REALM — Duskreach [Duskreach] | missing SUBCULTURE — Border markets,SPECIES — Kobolds
+   probe FAIL minstrel in an inn (L2 hook): 683 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch] | missing LEGEND — The Grey Ford Company
+   probe FAIL earth weekday slip: 683 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch] | missing CALENDAR — The common week
+   probe FAIL festival question: 827 tok; REALM — Caelreth [Caelreth]; LOCATION SEED — Glassmere [Glassmere]; WORLD — Culture and local identity scaffold [festival] | missing CUSTOM — Feasts
+   probe FAIL counter: beast and animal in a fight: 761 tok; REALM — Valedorn Crown [Valedorn]; WORLD — Monster ecology [beast] | unwanted WORLD — Monster ecology
+   probe ok   counter: high spirits and strong spirits at an inn: 683 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]
+   probe ok   counter: barrow of turnips: 683 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]
+   probe FAIL counter: academy gate-warden: 968 tok; REALM — Caelreth [Caelreth]; LOCATION SEED — Glassmere [Glassmere]; POWER — Skills, learning, access [academy] | missing GUILD — Emblem | unwanted POWER — Skills
+   probe FAIL counter: wagon in town: 917 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]; WORLD — Material culture, travel, communication [wagon] | unwanted WORLD — Material culture
+   probe ok   counter: guards carry pikes: 833 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge]; WORLD — Law, authority, jurisdiction [guards]
+   probe ok   counter: tanner and yard: 667 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge]
+   probe ok   counter: ordinary walk in the market: 804 tok; REALM — Caelreth [Caelreth]; LOCATION SEED — Glassmere [Glassmere]; WORLD — Currency and everyday economy [prices]
+   probe FAIL counter: royal court talk in Verdant Fang Court realm: 678 tok; REALM — Verdant Fang Court [Verdant Fang Court]; WORLD — Law, authority, jurisdiction [court] | missing SUBCULTURE — Border groves,SPECIES — Wolves | unwanted WORLD — Law
+
+== lorebook/Avereth_World_Lore_v0.15.json: 75 entries, constant ≈ 337 tok, 1117 generations
+   WI block (chars/4.3): avg 826, p50 701, p95 1453, min 577, max 1880; cl100k avg 762, max 1785
+   active entries avg 4.35; generations with a budget cut 6 (6 entries dropped)
+   travel       n= 226 avg   907 max  1695 cut-gens 0
+   guild        n= 115 avg  1360 max  1880 cut-gens 6
+   guild_board  n=  28 avg  1288 max  1724 cut-gens 0
+   wilderness   n= 283 avg   658 max  1199 cut-gens 0
+   combat       n= 111 avg   682 max   862 cut-gens 0
+   dungeon      n= 126 avg   701 max  1877 cut-gens 0
+   town         n= 228 avg   766 max  1530 cut-gens 0
+   probe ok   realm change: Valedorn road toward Ashbridge: 1102 tok; REALM — Valedorn Crown [Valedorn]; REALM — Duskreach [Duskreach]; LOCATION SEED — Alderwatch [Alderwatch]; LOCATION SEED — Ashbridge [Ashbridge]
+   probe ok   arrival Ashbridge with landmark: 902 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge]; LEGEND — The Ash of the Bridge (L1) [blackened beam]
+   probe ok   realm change: Glassmere to Asterhall: 719 tok; REALM — Caelreth [Caelreth]; SUBCULTURE — Colleges and mage houses [college]
+   probe ok   monster realm: Verdant Fang Court: 594 tok; REALM — Verdant Fang Court [Verdant Fang Court]
+   probe ok   monster realm: Ashen Scale Dominion: 802 tok; REALM — Ashen Scale Dominion [Ashen Scale Dominion]; SPECIES — Kobolds [kobold]
+   probe ok   guild registration: 1258 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge]; GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]; GUILD — Emblem, plate and hall customs [register]
+   probe ok   guild heavy load: register, board, prices: 1843 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge]; GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]; GUILD — Contract boards and Quest Ranks [contract board]; GUILD — Emblem, plate and hall customs [register]; POWER — Rank, Level, Evolution [power rank]; WORLD — Currency and everyday economy [prices]
+   probe ok   guild hall ordinary talk: 1072 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]; GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]
+   probe ok   combat goblins in a warren: 757 tok; REALM — Duskreach [Duskreach]; SPECIES — Goblins [goblin]
+   probe ok   combat skeletons in catacombs: 738 tok; REALM — Valedorn Crown [Valedorn]; WORLD — The restless dead [skeleton]
+   probe ok   crystal beetles in a grotto: 684 tok; REALM — Caelreth [Caelreth]; SPECIES — Crystal beetles and mineral slimes [crystal beetle]
+   probe ok   wolves on the moor: 850 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge]; SPECIES — Wolves [wolves]
+   probe ok   ghoul hunt in a graveyard: 1077 tok; REALM — Valedorn Crown [Valedorn]; SUBCULTURE — Temple wardens [temple warden]; WORLD — The restless dead [ghoul]; WORLD — Religion and belief scaffold [temple]
+   probe ok   temple wardens at dusk: 1039 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]; SUBCULTURE — Temple wardens [temple warden]; WORLD — Religion and belief scaffold [temple]
+   probe ok   border market: 895 tok; REALM — Duskreach [Duskreach]; SPECIES — Kobolds [kobold]; SUBCULTURE — Border markets and oath-stones [border market]
+   probe ok   minstrel in an inn (L2 hook): 845 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]; LEGEND — The Grey Ford Company (L2) [minstrel]
+   probe ok   earth weekday slip: 823 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]; CALENDAR — The common week [Tuesday]
+   probe ok   festival question: 1048 tok; REALM — Caelreth [Caelreth]; LOCATION SEED — Glassmere [Glassmere]; CUSTOM — Feasts of the year [festival]; WORLD — Culture and local identity scaffold [festival]
+   probe ok   counter: beast and animal in a fight: 602 tok; REALM — Valedorn Crown [Valedorn]
+   probe ok   counter: high spirits and strong spirits at an inn: 701 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]
+   probe ok   counter: barrow of turnips: 701 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]
+   probe ok   counter: academy gate-warden: 842 tok; REALM — Caelreth [Caelreth]; LOCATION SEED — Glassmere [Glassmere]; GUILD — Emblem, plate and hall customs [guild plaque]
+   probe ok   counter: wagon in town: 701 tok; REALM — Valedorn Crown [Valedorn]; LOCATION SEED — Alderwatch [Alderwatch]
+   probe ok   counter: guards carry pikes: 905 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge]; WORLD — Law, authority, jurisdiction [guards]
+   probe ok   counter: tanner and yard: 738 tok; REALM — Duskreach [Duskreach]; LOCATION SEED — Ashbridge [Ashbridge]
+   probe ok   counter: ordinary walk in the market: 856 tok; REALM — Caelreth [Caelreth]; LOCATION SEED — Glassmere [Glassmere]; WORLD — Currency and everyday economy [prices]
+   probe ok   counter: royal court talk in Verdant Fang Court realm: 834 tok; REALM — Verdant Fang Court [Verdant Fang Court]; SPECIES — Wolves [wolf]; SUBCULTURE — Border groves of the Court [border grove]

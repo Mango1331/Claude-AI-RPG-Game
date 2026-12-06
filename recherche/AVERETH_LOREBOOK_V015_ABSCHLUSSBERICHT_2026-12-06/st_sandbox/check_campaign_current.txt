@@ -1,0 +1,8 @@
+  1 block ok  sim ok  [public roadside verge outside Alderwatch, Valedorn Crown] Class framework; Alderwatch; Valedorn Crown; Canon, blank space, invention boundary; Avereth world identity  ← I climb down into the old burrow.
+  2 block ok  sim ok  [the old burrow, Valedorn Crown] Valedorn Crown; Canon, blank space, invention boundary; Avereth world identity  ← I Fire Lance Barkscorpion B
+  3 block ok  sim ok  [the old burrow, Valedorn Crown] Valedorn Crown; Canon, blank space, invention boundary; Avereth world identity  ← I Flame Lance the cracked floor to drop them into the hollow
+  4 block ok  sim ok  [the old burrow, Valedorn Crown] Valedorn Crown; Canon, blank space, invention boundary; Avereth world identity  ← I Flame Lance the cracked floor to drop them into the hollow
+  5 block ok  sim ok  [the old burrow, Valedorn Crown] Valedorn Crown; Canon, blank space, invention boundary; Avereth world identity  ← I look for a way out
+  6 block ok  sim ok  [the old burrow, Valedorn Crown] Valedorn Crown; Canon, blank space, invention boundary; Avereth world identity  ← I cast Arcane Wave at Barkscorpion A
+
+6 narrator requests: World Info block rebuilt from lorebook entries 6/6; identical to tools/wi_sim.mjs 6/6

@@ -1,0 +1,1240 @@
+[
+ {
+  "run": "U25-284",
+  "kind": "personal",
+  "st": "1.19.1",
+  "commit": "unknown (build .284; review pin 0fe1ba53)",
+  "chat": "user-20261203-033638-284/originals/chat.jsonl",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.284",
+  "seed": 3285751711,
+  "firstDate": "2026-12-03",
+  "messages": 23,
+  "narratorReplies": 9,
+  "swipesExtra": 2,
+  "generationsStored": 11,
+  "generationsUnstored": 0,
+  "requests": 28,
+  "narratorRequests": 11,
+  "narratorRequestsWithWI": 11,
+  "gensWithActualWI": 11,
+  "sceneClasses": {
+   "travel": 2,
+   "guild": 3,
+   "guild_board": 1,
+   "wilderness": 4,
+   "combat": 1
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 11,
+   "histCountEqual": 11,
+   "bridgeOK": 11,
+   "bridgeStrictOK": 11,
+   "wiExactV014": 11
+  }
+ },
+ {
+  "run": "U24-283",
+  "kind": "personal",
+  "st": "1.19.1",
+  "commit": "unknown (build .283)",
+  "chat": "user-20261202-204327-283/originals/chat.jsonl",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.283",
+  "seed": 777704589,
+  "firstDate": "2026-12-02",
+  "messages": 63,
+  "narratorReplies": 25,
+  "swipesExtra": 0,
+  "generationsStored": 25,
+  "generationsUnstored": 0,
+  "requests": 61,
+  "narratorRequests": 25,
+  "narratorRequestsWithWI": 25,
+  "gensWithActualWI": 25,
+  "sceneClasses": {
+   "travel": 5,
+   "guild": 6,
+   "guild_board": 2,
+   "dungeon": 5,
+   "combat": 4,
+   "town": 3
+  },
+  "realmSequence": [
+   "Caelreth"
+  ],
+  "dungeons": [
+   "Glimmerdeep Grotto"
+  ],
+  "towns": [
+   "Glassmere"
+  ],
+  "checks": {
+   "histFull": 25,
+   "histCountEqual": 25,
+   "bridgeOK": 25,
+   "bridgeStrictOK": 25,
+   "wiExactV014": 25,
+   "scanTextDiffersFromStored": 1
+  }
+ },
+ {
+  "run": "U23-283",
+  "kind": "personal",
+  "st": "1.19.1",
+  "commit": "unknown (build .283)",
+  "chat": "user-20261202-141141-283/originals/chat.jsonl",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.283",
+  "seed": 1729107970,
+  "firstDate": "2026-12-02",
+  "messages": 45,
+  "narratorReplies": 19,
+  "swipesExtra": 0,
+  "generationsStored": 19,
+  "generationsUnstored": 0,
+  "requests": 48,
+  "narratorRequests": 19,
+  "narratorRequestsWithWI": 19,
+  "gensWithActualWI": 19,
+  "sceneClasses": {
+   "travel": 6,
+   "guild": 6,
+   "guild_board": 2,
+   "town": 1,
+   "dungeon": 1,
+   "combat": 3
+  },
+  "realmSequence": [
+   "Duskreach"
+  ],
+  "dungeons": [
+   "Mossback Warrens"
+  ],
+  "towns": [
+   "Ashbridge"
+  ],
+  "checks": {
+   "histFull": 19,
+   "histCountEqual": 19,
+   "bridgeOK": 19,
+   "bridgeStrictOK": 19,
+   "wiExactV014": 19,
+   "scanTextDiffersFromStored": 2
+  }
+ },
+ {
+  "run": "U22-277",
+  "kind": "personal",
+  "st": "1.19.1",
+  "commit": "unknown (build .277)",
+  "chat": "user-20261130-195255-277/originals/chat.jsonl",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.277",
+  "seed": 1426990816,
+  "firstDate": "2026-11-30",
+  "messages": 63,
+  "narratorReplies": 24,
+  "swipesExtra": 0,
+  "generationsStored": 24,
+  "generationsUnstored": 1,
+  "requests": 58,
+  "narratorRequests": 25,
+  "narratorRequestsWithWI": 0,
+  "gensWithActualWI": 0,
+  "sceneClasses": {
+   "travel": 2,
+   "guild": 8,
+   "guild_board": 1,
+   "dungeon": 6,
+   "combat": 7
+  },
+  "realmSequence": [
+   "Duskreach"
+  ],
+  "dungeons": [
+   "Mossback Warrens"
+  ],
+  "towns": [
+   "Ashbridge"
+  ],
+  "checks": {
+   "histFull": 25,
+   "histCountEqual": 25,
+   "bridgeOK": 25,
+   "bridgeStrictOK": 25
+  }
+ },
+ {
+  "run": "U21-276",
+  "kind": "personal",
+  "st": "1.19.1",
+  "commit": "unknown (build .276)",
+  "chat": "user-20261130-143042-276/originals/chat.jsonl",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.276",
+  "seed": 2636968305,
+  "firstDate": "2026-11-30",
+  "messages": 49,
+  "narratorReplies": 17,
+  "swipesExtra": 0,
+  "generationsStored": 17,
+  "generationsUnstored": 0,
+  "requests": 44,
+  "narratorRequests": 15,
+  "narratorRequestsWithWI": 0,
+  "gensWithActualWI": 0,
+  "sceneClasses": {
+   "travel": 2,
+   "guild": 6,
+   "guild_board": 1,
+   "dungeon": 5,
+   "combat": 3
+  },
+  "realmSequence": [
+   "Caelreth"
+  ],
+  "dungeons": [
+   "Glimmerdeep Grotto"
+  ],
+  "towns": [
+   "Glassmere"
+  ],
+  "checks": {
+   "histFull": 15,
+   "histCountEqual": 15,
+   "bridgeOK": 15,
+   "bridgeStrictOK": 15
+  }
+ },
+ {
+  "run": "U20-270",
+  "kind": "personal",
+  "st": "1.19.0",
+  "commit": "unknown (build .270)",
+  "chat": "user-20261129-173129-270/originals/chat.jsonl",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.270",
+  "seed": 1234055574,
+  "firstDate": "2026-11-29",
+  "messages": 53,
+  "narratorReplies": 21,
+  "swipesExtra": 0,
+  "generationsStored": 21,
+  "generationsUnstored": 0,
+  "requests": 55,
+  "narratorRequests": 21,
+  "narratorRequestsWithWI": 0,
+  "gensWithActualWI": 0,
+  "sceneClasses": {
+   "travel": 2,
+   "guild": 3,
+   "guild_board": 1,
+   "dungeon": 8,
+   "combat": 7
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [
+   "Old Crown Catacombs"
+  ],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 21,
+   "histCountEqual": 21,
+   "bridgeOK": 21,
+   "bridgeStrictOK": 21
+  }
+ },
+ {
+  "run": "U17-263",
+  "kind": "personal",
+  "st": "1.19.0",
+  "commit": "unknown (build .263)",
+  "chat": "user-20261128-051828-263/originals/chat.jsonl",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.263",
+  "seed": 717544094,
+  "firstDate": "2026-11-28",
+  "messages": 23,
+  "narratorReplies": 9,
+  "swipesExtra": 0,
+  "generationsStored": 9,
+  "generationsUnstored": 0,
+  "requests": 28,
+  "narratorRequests": 9,
+  "narratorRequestsWithWI": 0,
+  "gensWithActualWI": 0,
+  "sceneClasses": {
+   "travel": 5,
+   "guild": 3,
+   "guild_board": 1
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 9,
+   "histCountEqual": 9,
+   "bridgeOK": 9,
+   "bridgeStrictOK": 9
+  }
+ },
+ {
+  "run": "NAT282-A-warrior",
+  "kind": "ai-natural",
+  "st": "1.19.0",
+  "commit": "920d1d7b (.282)",
+  "chat": "openrouter-20261202-282-naturserie/a3-warrior-fortsetzung/vollarchiv.tar.xz::openrouter-20261202-282-naturserie-a3-warrior-fortsetzung/runner/20261202-042338Z-npc_pulse_test/chat.jsonl",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.282",
+  "seed": 1574082458,
+  "firstDate": "2026-12-02",
+  "messages": 349,
+  "narratorReplies": 156,
+  "swipesExtra": 0,
+  "generationsStored": 156,
+  "generationsUnstored": 0,
+  "requests": 503,
+  "narratorRequests": 156,
+  "narratorRequestsWithWI": 156,
+  "gensWithActualWI": 156,
+  "sceneClasses": {
+   "travel": 16,
+   "guild": 13,
+   "guild_board": 3,
+   "wilderness": 96,
+   "combat": 20,
+   "town": 8
+  },
+  "realmSequence": [
+   "Caelreth"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Glassmere"
+  ],
+  "checks": {
+   "histFull": 156,
+   "histCountEqual": 156,
+   "bridgeOK": 156,
+   "bridgeStrictOK": 156,
+   "wiExactV014": 156,
+   "scanTextDiffersFromStored": 7
+  }
+ },
+ {
+  "run": "NAT282-B-mage",
+  "kind": "ai-natural",
+  "st": "1.19.0",
+  "commit": "920d1d7b (.282)",
+  "chat": "openrouter-20261202-282-naturserie/b3-mage-fortsetzung/vollarchiv.tar.xz::openrouter-20261202-282-naturserie-b3-mage-fortsetzung/runner/20261202-045345Z-npc_pulse_test/chat.jsonl",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.282",
+  "seed": 3152697114,
+  "firstDate": "2026-12-02",
+  "messages": 421,
+  "narratorReplies": 198,
+  "swipesExtra": 0,
+  "generationsStored": 198,
+  "generationsUnstored": 0,
+  "requests": 620,
+  "narratorRequests": 198,
+  "narratorRequestsWithWI": 198,
+  "gensWithActualWI": 198,
+  "sceneClasses": {
+   "travel": 23,
+   "town": 41,
+   "guild": 12,
+   "guild_board": 2,
+   "combat": 5,
+   "dungeon": 87,
+   "wilderness": 28
+  },
+  "realmSequence": [
+   "Caelreth"
+  ],
+  "dungeons": [
+   "Glimmerdeep Grotto"
+  ],
+  "towns": [
+   "Glassmere"
+  ],
+  "checks": {
+   "histFull": 198,
+   "histCountEqual": 198,
+   "bridgeOK": 198,
+   "bridgeStrictOK": 198,
+   "wiExactV014": 198,
+   "scanTextDiffersFromStored": 22
+  }
+ },
+ {
+  "run": "NAT282-C-rogue",
+  "kind": "ai-natural",
+  "st": "1.19.0",
+  "commit": "920d1d7b (.282)",
+  "chat": "openrouter-20261202-282-naturserie/c3-rogue-fortsetzung/vollarchiv.tar.xz::openrouter-20261202-282-naturserie-c3-rogue-fortsetzung/runner/20261202-052858Z-npc_pulse_test/chat.jsonl",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.282",
+  "seed": 2021866412,
+  "firstDate": "2026-12-02",
+  "messages": 421,
+  "narratorReplies": 182,
+  "swipesExtra": 0,
+  "generationsStored": 182,
+  "generationsUnstored": 0,
+  "requests": 604,
+  "narratorRequests": 182,
+  "narratorRequestsWithWI": 182,
+  "gensWithActualWI": 182,
+  "sceneClasses": {
+   "travel": 35,
+   "guild": 30,
+   "guild_board": 3,
+   "wilderness": 69,
+   "combat": 24,
+   "town": 21
+  },
+  "realmSequence": [
+   "Caelreth"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Glassmere"
+  ],
+  "checks": {
+   "histFull": 182,
+   "histCountEqual": 182,
+   "bridgeOK": 182,
+   "bridgeStrictOK": 182,
+   "wiExactV014": 182,
+   "scanTextDiffersFromStored": 29
+  }
+ },
+ {
+  "run": "ABC-A-285-seed285",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "fcb0343e (.285)",
+  "chat": "openrouter-20261204-abc-reisearchitektur/A-285-seed285/chat.jsonl.gz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 2899957495,
+  "firstDate": "2026-12-04",
+  "messages": 81,
+  "narratorReplies": 35,
+  "swipesExtra": 0,
+  "generationsStored": 35,
+  "generationsUnstored": 0,
+  "requests": 111,
+  "narratorRequests": 35,
+  "narratorRequestsWithWI": 35,
+  "gensWithActualWI": 35,
+  "sceneClasses": {
+   "town": 8,
+   "travel": 6,
+   "wilderness": 18,
+   "combat": 3
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 35,
+   "histCountEqual": 35,
+   "bridgeOK": 35,
+   "bridgeStrictOK": 35,
+   "wiExactV014": 35
+  }
+ },
+ {
+  "run": "ABC-A-285-seed286",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "fcb0343e (.285)",
+  "chat": "openrouter-20261204-abc-reisearchitektur/A-285-seed286/chat.jsonl.gz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 817624650,
+  "firstDate": "2026-12-04",
+  "messages": 81,
+  "narratorReplies": 23,
+  "swipesExtra": 0,
+  "generationsStored": 23,
+  "generationsUnstored": 0,
+  "requests": 104,
+  "narratorRequests": 23,
+  "narratorRequestsWithWI": 23,
+  "gensWithActualWI": 23,
+  "sceneClasses": {
+   "travel": 10,
+   "town": 11,
+   "wilderness": 2
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 23,
+   "histCountEqual": 23,
+   "bridgeOK": 23,
+   "bridgeStrictOK": 23,
+   "wiExactV014": 23,
+   "scanTextDiffersFromStored": 9
+  }
+ },
+ {
+  "run": "ABC-B-284-seed285",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "0fe1ba53 (.284)",
+  "chat": "openrouter-20261204-abc-reisearchitektur/B-284-seed285/chat.jsonl.gz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.284",
+  "seed": 448718142,
+  "firstDate": "2026-12-04",
+  "messages": 81,
+  "narratorReplies": 30,
+  "swipesExtra": 0,
+  "generationsStored": 30,
+  "generationsUnstored": 0,
+  "requests": 106,
+  "narratorRequests": 30,
+  "narratorRequestsWithWI": 30,
+  "gensWithActualWI": 30,
+  "sceneClasses": {
+   "travel": 16,
+   "town": 8,
+   "guild": 3,
+   "wilderness": 3
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch",
+   "Wexley"
+  ],
+  "checks": {
+   "histFull": 30,
+   "histCountEqual": 30,
+   "bridgeOK": 30,
+   "bridgeStrictOK": 30,
+   "wiExactV014": 30,
+   "scanTextDiffersFromStored": 3
+  }
+ },
+ {
+  "run": "ABC-B-284-seed286",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "0fe1ba53 (.284)",
+  "chat": "openrouter-20261204-abc-reisearchitektur/B-284-seed286/chat.jsonl.gz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.284",
+  "seed": 3362945041,
+  "firstDate": "2026-12-04",
+  "messages": 81,
+  "narratorReplies": 36,
+  "swipesExtra": 0,
+  "generationsStored": 36,
+  "generationsUnstored": 0,
+  "requests": 111,
+  "narratorRequests": 36,
+  "narratorRequestsWithWI": 36,
+  "gensWithActualWI": 36,
+  "sceneClasses": {
+   "travel": 9,
+   "town": 10,
+   "guild": 6,
+   "guild_board": 3,
+   "combat": 6,
+   "wilderness": 2
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 36,
+   "histCountEqual": 36,
+   "bridgeOK": 36,
+   "bridgeStrictOK": 36,
+   "wiExactV014": 36,
+   "scanTextDiffersFromStored": 2
+  }
+ },
+ {
+  "run": "ABC-C-open-seed285",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "a22d03a5 (.285+open)",
+  "chat": "openrouter-20261204-abc-reisearchitektur/C-open-seed285/chat.jsonl.gz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 2528888906,
+  "firstDate": "2026-12-04",
+  "messages": 81,
+  "narratorReplies": 34,
+  "swipesExtra": 0,
+  "generationsStored": 34,
+  "generationsUnstored": 0,
+  "requests": 112,
+  "narratorRequests": 34,
+  "narratorRequestsWithWI": 34,
+  "gensWithActualWI": 34,
+  "sceneClasses": {
+   "travel": 12,
+   "town": 14,
+   "guild": 5,
+   "guild_board": 1,
+   "combat": 2
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 34,
+   "histCountEqual": 34,
+   "bridgeOK": 34,
+   "bridgeStrictOK": 34,
+   "wiExactV014": 34,
+   "scanTextDiffersFromStored": 2
+  }
+ },
+ {
+  "run": "ABC-C-open-seed286",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "a22d03a5 (.285+open)",
+  "chat": "openrouter-20261204-abc-reisearchitektur/C-open-seed286/chat.jsonl.gz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 2006109285,
+  "firstDate": "2026-12-04",
+  "messages": 81,
+  "narratorReplies": 33,
+  "swipesExtra": 0,
+  "generationsStored": 33,
+  "generationsUnstored": 0,
+  "requests": 112,
+  "narratorRequests": 33,
+  "narratorRequestsWithWI": 33,
+  "gensWithActualWI": 33,
+  "sceneClasses": {
+   "travel": 7,
+   "town": 15,
+   "wilderness": 11
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 33,
+   "histCountEqual": 33,
+   "bridgeOK": 33,
+   "bridgeStrictOK": 33,
+   "wiExactV014": 33,
+   "scanTextDiffersFromStored": 10
+  }
+ },
+ {
+  "run": "ABC2-A2-seed285",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "61de352f (experiment/abc2-reise)",
+  "chat": "openrouter-20261204-abc2-langlauf/A2-seed285/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 2374855330,
+  "firstDate": "2026-12-04",
+  "messages": 319,
+  "narratorReplies": 147,
+  "swipesExtra": 0,
+  "generationsStored": 147,
+  "generationsUnstored": 0,
+  "requests": 463,
+  "narratorRequests": 147,
+  "narratorRequestsWithWI": 147,
+  "gensWithActualWI": 147,
+  "sceneClasses": {
+   "travel": 42,
+   "town": 13,
+   "guild": 7,
+   "guild_board": 2,
+   "wilderness": 75,
+   "combat": 8
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch",
+   "Thornden"
+  ],
+  "checks": {
+   "histFull": 147,
+   "histCountEqual": 147,
+   "bridgeOK": 147,
+   "bridgeStrictOK": 147,
+   "wiExactV014": 147,
+   "scanTextDiffersFromStored": 26
+  }
+ },
+ {
+  "run": "ABC2-A2-seed286",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "61de352f (experiment/abc2-reise)",
+  "chat": "openrouter-20261204-abc2-langlauf/A2-seed286/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 3918350195,
+  "firstDate": "2026-12-04",
+  "messages": 321,
+  "narratorReplies": 142,
+  "swipesExtra": 0,
+  "generationsStored": 142,
+  "generationsUnstored": 0,
+  "requests": 455,
+  "narratorRequests": 142,
+  "narratorRequestsWithWI": 142,
+  "gensWithActualWI": 142,
+  "sceneClasses": {
+   "travel": 30,
+   "town": 35,
+   "guild": 7,
+   "guild_board": 2,
+   "combat": 19,
+   "wilderness": 49
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 142,
+   "histCountEqual": 142,
+   "bridgeOK": 142,
+   "bridgeStrictOK": 142,
+   "wiExactV014": 142,
+   "scanTextDiffersFromStored": 20
+  }
+ },
+ {
+  "run": "ABC2-C2-seed285b",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "caff68c4 (experiment/abc2-reise)",
+  "chat": "openrouter-20261204-abc2-langlauf/C2-seed285b/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 3360050530,
+  "firstDate": "2026-12-04",
+  "messages": 321,
+  "narratorReplies": 156,
+  "swipesExtra": 0,
+  "generationsStored": 156,
+  "generationsUnstored": 0,
+  "requests": 483,
+  "narratorRequests": 156,
+  "narratorRequestsWithWI": 156,
+  "gensWithActualWI": 156,
+  "sceneClasses": {
+   "travel": 52,
+   "guild": 4,
+   "wilderness": 22,
+   "combat": 2,
+   "town": 76
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch",
+   "Meerley",
+   "mill hamlet on the river bend"
+  ],
+  "checks": {
+   "histFull": 156,
+   "histCountEqual": 156,
+   "bridgeOK": 156,
+   "bridgeStrictOK": 156,
+   "wiExactV014": 156,
+   "scanTextDiffersFromStored": 14
+  }
+ },
+ {
+  "run": "ABC2-C2-seed286",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "caff68c4 (experiment/abc2-reise)",
+  "chat": "openrouter-20261204-abc2-langlauf/C2-seed286/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 1246496806,
+  "firstDate": "2026-12-04",
+  "messages": 321,
+  "narratorReplies": 152,
+  "swipesExtra": 0,
+  "generationsStored": 152,
+  "generationsUnstored": 0,
+  "requests": 479,
+  "narratorRequests": 152,
+  "narratorRequestsWithWI": 152,
+  "gensWithActualWI": 152,
+  "sceneClasses": {
+   "travel": 45,
+   "town": 96,
+   "guild": 3,
+   "guild_board": 1,
+   "wilderness": 7
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 152,
+   "histCountEqual": 152,
+   "bridgeOK": 152,
+   "bridgeStrictOK": 152,
+   "wiExactV014": 152,
+   "scanTextDiffersFromStored": 15
+  }
+ },
+ {
+  "run": "ABC2-CM-seed285",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "bd870c47 (experiment/abc2-reise)",
+  "chat": "openrouter-20261204-abc2-langlauf/CM-seed285/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 2492438004,
+  "firstDate": "2026-12-04",
+  "messages": 321,
+  "narratorReplies": 145,
+  "swipesExtra": 0,
+  "generationsStored": 145,
+  "generationsUnstored": 0,
+  "requests": 473,
+  "narratorRequests": 145,
+  "narratorRequestsWithWI": 145,
+  "gensWithActualWI": 145,
+  "sceneClasses": {
+   "travel": 41,
+   "town": 64,
+   "guild": 9,
+   "wilderness": 27,
+   "combat": 3,
+   "guild_board": 1
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 145,
+   "histCountEqual": 145,
+   "bridgeOK": 145,
+   "bridgeStrictOK": 145,
+   "wiExactV014": 145,
+   "scanTextDiffersFromStored": 22
+  }
+ },
+ {
+  "run": "ABC2-CM-seed286",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "bd870c47 (experiment/abc2-reise)",
+  "chat": "openrouter-20261204-abc2-langlauf/CM-seed286/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 3637497866,
+  "firstDate": "2026-12-04",
+  "messages": 321,
+  "narratorReplies": 139,
+  "swipesExtra": 0,
+  "generationsStored": 139,
+  "generationsUnstored": 0,
+  "requests": 462,
+  "narratorRequests": 139,
+  "narratorRequestsWithWI": 139,
+  "gensWithActualWI": 139,
+  "sceneClasses": {
+   "travel": 33,
+   "guild": 19,
+   "wilderness": 62,
+   "combat": 8,
+   "town": 15,
+   "guild_board": 2
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 139,
+   "histCountEqual": 139,
+   "bridgeOK": 139,
+   "bridgeStrictOK": 139,
+   "wiExactV014": 139,
+   "scanTextDiffersFromStored": 8
+  }
+ },
+ {
+  "run": "ABC2-C2-seed285-abbruch",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "caff68c4 (experiment/abc2-reise)",
+  "chat": "openrouter-20261204-abc2-langlauf/C2-seed285-abbruch/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 1691952135,
+  "firstDate": "2026-12-04",
+  "messages": 97,
+  "narratorReplies": 42,
+  "swipesExtra": 0,
+  "generationsStored": 42,
+  "generationsUnstored": 0,
+  "requests": 136,
+  "narratorRequests": 42,
+  "narratorRequestsWithWI": 42,
+  "gensWithActualWI": 42,
+  "sceneClasses": {
+   "travel": 10,
+   "guild": 6,
+   "town": 16,
+   "wilderness": 2,
+   "combat": 8
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 42,
+   "histCountEqual": 42,
+   "bridgeOK": 42,
+   "bridgeStrictOK": 42,
+   "wiExactV014": 42,
+   "scanTextDiffersFromStored": 4
+  }
+ },
+ {
+  "run": "OPT-K2-seed289",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "337acff1 (experiment/abc2-reise)",
+  "chat": "openrouter-20261205-opt-reise/K2-seed289/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 2614798846,
+  "firstDate": "2026-12-05",
+  "messages": 321,
+  "narratorReplies": 145,
+  "swipesExtra": 0,
+  "generationsStored": 145,
+  "generationsUnstored": 1,
+  "requests": 478,
+  "narratorRequests": 146,
+  "narratorRequestsWithWI": 146,
+  "gensWithActualWI": 146,
+  "sceneClasses": {
+   "travel": 35,
+   "town": 37,
+   "guild": 5,
+   "combat": 7,
+   "wilderness": 61
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch",
+   "Ferry hamlet past the crossroads"
+  ],
+  "checks": {
+   "histFull": 146,
+   "histCountEqual": 146,
+   "bridgeOK": 146,
+   "bridgeStrictOK": 146,
+   "wiExactV014": 146,
+   "scanTextDiffersFromStored": 17
+  }
+ },
+ {
+  "run": "OPT-K2-seed290",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "337acff1 (experiment/abc2-reise)",
+  "chat": "openrouter-20261205-opt-reise/K2-seed290/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 3326576044,
+  "firstDate": "2026-12-05",
+  "messages": 321,
+  "narratorReplies": 153,
+  "swipesExtra": 0,
+  "generationsStored": 153,
+  "generationsUnstored": 0,
+  "requests": 478,
+  "narratorRequests": 153,
+  "narratorRequestsWithWI": 153,
+  "gensWithActualWI": 153,
+  "sceneClasses": {
+   "travel": 39,
+   "town": 28,
+   "guild": 3,
+   "wilderness": 83
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 153,
+   "histCountEqual": 153,
+   "bridgeOK": 153,
+   "bridgeStrictOK": 153,
+   "wiExactV014": 153,
+   "scanTextDiffersFromStored": 29
+  }
+ },
+ {
+  "run": "OPT-C2-seed289",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "caff68c4 (experiment/abc2-reise)",
+  "chat": "openrouter-20261205-opt-reise/C2-seed289/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 531043393,
+  "firstDate": "2026-12-05",
+  "messages": 321,
+  "narratorReplies": 150,
+  "swipesExtra": 0,
+  "generationsStored": 150,
+  "generationsUnstored": 0,
+  "requests": 471,
+  "narratorRequests": 150,
+  "narratorRequestsWithWI": 150,
+  "gensWithActualWI": 150,
+  "sceneClasses": {
+   "travel": 34,
+   "town": 7,
+   "guild": 5,
+   "guild_board": 1,
+   "wilderness": 102,
+   "combat": 1
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch",
+   "Wickhorn"
+  ],
+  "checks": {
+   "histFull": 150,
+   "histCountEqual": 150,
+   "bridgeOK": 150,
+   "bridgeStrictOK": 150,
+   "wiExactV014": 150,
+   "scanTextDiffersFromStored": 18
+  }
+ },
+ {
+  "run": "OPT-K1-seed287-explorativ",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "53b5b8c5 (experiment/abc2-reise)",
+  "chat": "openrouter-20261205-opt-reise/K1-seed287-explorativ/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 2357960197,
+  "firstDate": "2026-12-05",
+  "messages": 321,
+  "narratorReplies": 141,
+  "swipesExtra": 0,
+  "generationsStored": 141,
+  "generationsUnstored": 0,
+  "requests": 464,
+  "narratorRequests": 141,
+  "narratorRequestsWithWI": 141,
+  "gensWithActualWI": 141,
+  "sceneClasses": {
+   "travel": 43,
+   "town": 54,
+   "guild_board": 4,
+   "guild": 6,
+   "wilderness": 9,
+   "combat": 11,
+   "dungeon": 14
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [
+   "Old Crown Catacombs"
+  ],
+  "towns": [
+   "Alderwatch",
+   "the coster's village"
+  ],
+  "checks": {
+   "histFull": 141,
+   "histCountEqual": 141,
+   "bridgeOK": 141,
+   "bridgeStrictOK": 141,
+   "wiExactV014": 141,
+   "scanTextDiffersFromStored": 15
+  }
+ },
+ {
+  "run": "OPT-K1-seed288-explorativ",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "53b5b8c5 (experiment/abc2-reise)",
+  "chat": "openrouter-20261205-opt-reise/K1-seed288-explorativ/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 3102413134,
+  "firstDate": "2026-12-05",
+  "messages": 321,
+  "narratorReplies": 144,
+  "swipesExtra": 0,
+  "generationsStored": 144,
+  "generationsUnstored": 0,
+  "requests": 463,
+  "narratorRequests": 144,
+  "narratorRequestsWithWI": 144,
+  "gensWithActualWI": 144,
+  "sceneClasses": {
+   "town": 55,
+   "travel": 51,
+   "guild": 9,
+   "guild_board": 2,
+   "wilderness": 26,
+   "combat": 1
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch",
+   "Crownheart",
+   "Merrowfield"
+  ],
+  "checks": {
+   "histFull": 144,
+   "histCountEqual": 144,
+   "bridgeOK": 144,
+   "bridgeStrictOK": 144,
+   "wiExactV014": 144,
+   "scanTextDiffersFromStored": 13
+  }
+ },
+ {
+  "run": "OPT-C2-seed290-abbruch145",
+  "kind": "ai-travel",
+  "st": "1.19.1",
+  "commit": "caff68c4 (experiment/abc2-reise)",
+  "chat": "openrouter-20261205-opt-reise/C2-seed290-abbruch145/chat.jsonl.xz",
+  "runtime": "v4",
+  "campaignBuild": "4.3.0-c.6.6.285",
+  "seed": 1321730996,
+  "firstDate": "2026-12-05",
+  "messages": 293,
+  "narratorReplies": 135,
+  "swipesExtra": 0,
+  "generationsStored": 135,
+  "generationsUnstored": 0,
+  "requests": 438,
+  "narratorRequests": 135,
+  "narratorRequestsWithWI": 135,
+  "gensWithActualWI": 135,
+  "sceneClasses": {
+   "travel": 46,
+   "town": 28,
+   "guild_board": 1,
+   "guild": 2,
+   "combat": 8,
+   "wilderness": 50
+  },
+  "realmSequence": [
+   "Valedorn Crown"
+  ],
+  "dungeons": [],
+  "towns": [
+   "Alderwatch"
+  ],
+  "checks": {
+   "histFull": 135,
+   "histCountEqual": 135,
+   "bridgeOK": 135,
+   "bridgeStrictOK": 135,
+   "wiExactV014": 135,
+   "scanTextDiffersFromStored": 8
+  }
+ }
+]

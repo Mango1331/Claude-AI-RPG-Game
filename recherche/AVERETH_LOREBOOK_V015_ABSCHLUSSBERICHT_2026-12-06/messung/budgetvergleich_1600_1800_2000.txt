@@ -1,0 +1,24 @@
+== budget 1600
+== lorebook/Avereth_World_Lore_v0.14.json: 50 entries, constant ≈ 362 tok, 2646 generations
+   WI block (chars/4.3): avg 770, p50 683, p95 1397, min 525, max 1763; cl100k avg 698, max 1593
+   active entries avg 3.99; generations with a budget cut 26 (35 entries dropped)
+== /tmp/claude-0/s/852638095768/scratchpad/v015/draft3.json: 75 entries, constant ≈ 337 tok, 2646 generations
+   WI block (chars/4.3): avg 790, p50 701, p95 1385, min 577, max 1724; cl100k avg 730, max 1590
+   active entries avg 4.19; generations with a budget cut 34 (62 entries dropped)
+== budget 1800
+== lorebook/Avereth_World_Lore_v0.14.json: 50 entries, constant ≈ 362 tok, 2646 generations
+   WI block (chars/4.3): avg 773, p50 683, p95 1397, min 525, max 1979; cl100k avg 700, max 1783
+   active entries avg 4; generations with a budget cut 6 (9 entries dropped)
+== /tmp/claude-0/s/852638095768/scratchpad/v015/draft3.json: 75 entries, constant ≈ 337 tok, 2646 generations
+   WI block (chars/4.3): avg 793, p50 701, p95 1386, min 577, max 1937; cl100k avg 733, max 1785
+   active entries avg 4.21; generations with a budget cut 13 (20 entries dropped)
+== budget 2000
+== lorebook/Avereth_World_Lore_v0.14.json: 50 entries, constant ≈ 362 tok, 2646 generations
+   WI block (chars/4.3): avg 774, p50 683, p95 1397, min 525, max 2144; cl100k avg 701, max 1941
+   active entries avg 4; generations with a budget cut 3 (3 entries dropped)
+== /tmp/claude-0/s/852638095768/scratchpad/v015/draft3.json: 75 entries, constant ≈ 337 tok, 2646 generations
+   WI block (chars/4.3): avg 794, p50 701, p95 1386, min 577, max 2131; cl100k avg 734, max 1992
+   active entries avg 4.22; generations with a budget cut 3 (6 entries dropped)
+== budget 2200
+
+[killed]

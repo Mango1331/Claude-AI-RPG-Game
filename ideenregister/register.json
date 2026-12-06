@@ -3968,10 +3968,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
      "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ],
+    [
+     "Abschlussbericht Lorebook v0.15 §3, §10",
+     "recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#10-offene-fragen-und-spätere-optionen"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Forschung G: G03: reisende Händler als reine Fahrplanfunktion (deterministisch, ohne Zustand) möglich; Fest in einer Tagessitzung 2–7 % sichtbar, Händler-Wiedersehen nach 10–30 Spieltagen; Siedlungseigenart (WELT-25) zuerst empfohlen. Fachplan I §4.5: Wochentage Hearthday bis Restday als reine Funktion des Spieltags; keine automatische Händler-Schließung."
+   "beobachtung": "Forschung G: G03: reisende Händler als reine Fahrplanfunktion (deterministisch, ohne Zustand) möglich; Fest in einer Tagessitzung 2–7 % sichtbar, Händler-Wiedersehen nach 10–30 Spieltagen; Siedlungseigenart (WELT-25) zuerst empfohlen. Fachplan I §4.5: Wochentage Hearthday bis Restday als reine Funktion des Spieltags; keine automatische Händler-Schließung. Lorebook-Kandidat v0.15 (8d6c0d52, nicht installiert): Wochentage und Feste nur als Erzählerwissen (CALENDAR, CUSTOM); Day 1 ist ein Hearthday, Feste bleiben Erinnerung oder Vorbereitung; kein Siedlungskalender, keine Engine-Zeile."
   },
   {
    "id": "WELT-22",
@@ -13589,21 +13593,23 @@
    "id": "WELT-29",
    "domaene": "WELT",
    "titel": "Reichsrichtungen, Teilkulturen und Kulturkarten als Lore",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Forschung I, 30.11.2026)",
     "hinweis": "I-K1, I-K2, I-K3, I-K4, I-K5, I-K6, GPT-I-08 bestätigt; Planungsrichtung, keine Implementierungsfreigabe."
    },
-   "besitzstand": "",
-   "rest": "Je Reich eine gewählte Gestaltungsrichtung mit Teilkulturen (Hauptstadt, Provinz, Grenze, Berufsgruppen) als schlüsselwortgetriggerte Lorebook-Einträge; Kulturkarte (Werte, Tabus, Anrede, Dienstleistung, Haltung zu Rang/Gilde/Monstern, Namen, Baustoffe, Spannungen) ohne Enginefunktion.",
+   "besitzstand": "Kandidat Lorebook v0.15 auf experiment/211 8d6c0d52 (Basis .286 bcfd7a58), nicht abgenommen und nicht installiert; GPT-Gegenreview ausstehend, Installation erst nach User26. Jedes der fünf Reiche hat im REALM-Eintrag einen WAYS-Absatz als Tendenz: Bauweise, Gültigkeit von Versprechen, Fragen an Fremde, Haltung zu Abenteurern, Namensmuster; +65 bis +136 Token je Reich. Dazu neun Teilkulturen mit engen eigenen Schlüsseln (Tempelwächter, Flussvolk, große Häuser, Kollegien, Grenzhaine, Marken/Ostforts, Moor- und Hügelvolk, Jägerlogen, Grenzmärkte/Eidsteine), Landfrömmigkeit, Feste als Erinnerung, Gildenwappen/Guild plate nach ENT-278 und die gemeinsame Woche nach ENT-279 (nur Lore). Kein neuer konstanter Eintrag; Reichs- und Stadtnamen lösen keine Detailkarte aus. Gemessen: +33 Token je Erzählergeneration (cl100k, 2.646 Generationen).",
+   "rest": "Abnahme und Installation von v0.15; Engine-Zeile für den Wochentag (ENT-279); verbindliche Namensregel nur über den Vertrag und mit eigener Freigabe; weitere Teilkulturen nur bei Bedarf.",
    "beobachtung": "Fachplan I §4: kurze Reichszusätze, enge Teilkultur-Schlüssel; Lore Bridge macht Reichseinträge faktisch häufig/konstant, tatsächliche Gesamtkontextkosten prüfen. Einheitliche Gildensymbole, größere reichsbezogene Namenspools, Stadttext bestätigt.",
    "bedingung": "Konkrete Kulturkarten und Tokenmessung am Host; Wappen/Plakette und Kalendernamen ausarbeiten.",
    "leitplanke": "Keine Monokultur und kein Einzelklischee je Reich; keine Ruf- oder Haltungszahl (ENT-09, ENT-20); keine politische Hintergrundsimulation (ENT-08, ENT-66).",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "I",
-   "codebelege": [],
+   "codebelege": [
+    "lorebook/Avereth_World_Lore_v0.15.json (experiment/211 8d6c0d52)"
+   ],
    "siehe": [
     "WELT-25",
     "WELT-08",
@@ -13640,6 +13646,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
      "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ],
+    [
+     "Abschlussbericht Lorebook v0.15 §3–§4",
+     "recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#3-neue-inhalte"
     ]
    ]
   },
@@ -13647,21 +13657,23 @@
    "id": "WELT-30",
    "domaene": "WELT",
    "titel": "Legendeninhalte als Überlieferungen vor dem Legendenanker",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Forschung I, 30.11.2026)",
     "hinweis": "I-L1, I-L2, GPT-I-05, GPT-I-06 bestätigt; Planungsrichtung, keine Implementierungsfreigabe."
    },
-   "besitzstand": "",
-   "rest": "Konkrete Legenden (z. B. L0–L6) zunächst nur als Überlieferungen mit Trägern im Lorebook; Weltwahrheit erst mit G-L2/D3 als geheimer Fakt; Überreste als Weltanker (G-M1).",
+   "besitzstand": "Kandidat Lorebook v0.15 auf experiment/211 8d6c0d52 (Basis .286 bcfd7a58), nicht abgenommen und nicht installiert; GPT-Gegenreview ausstehend, Installation erst nach User26. L1 The Ash of the Bridge und L2 The Grey Ford Company als Überlieferungen mit mehreren Versionen und Trägern, enge Schlüssel (z. B. blackened beam, minstrel, ballad), Order 180; Schutzsatz: kein Relikt, Erbe, Überlebender, Beweis, Schatz oder Ort, bevor das Spiel ihn etabliert.",
+   "rest": "L0 und L3 mit I-P6; L4–L6 in Reserve; Weltwahrheit erst über G-L2/D3-Anker; Überreste als Weltanker (G-M1).",
    "beobachtung": "Forschung I: Es gibt heute keine einzige konkrete Legende im Bestand; Architektur G-L2/D3/B 3A ist geplant. Fachplan I §7: drei Stufen Überlieferung, Überreste und Legendenanker über D/G. L1/L2 früh, L0/L3 mit I-P6; keine automatische Hauptquest.",
    "bedingung": "Überlieferung zuerst L0–L3; tatsächliche Weltwahrheiten und einmalige Funde erst über D/G-Anker.",
    "leitplanke": "Keine automatisch ausgelöste Hauptquest (ENT-02), keine Pflichtkette (ENT-159), keine Engine-Verfälschung (ENT-20), unauflösbare Legenden erlaubt.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "I",
-   "codebelege": [],
+   "codebelege": [
+    "lorebook/Avereth_World_Lore_v0.15.json (experiment/211 8d6c0d52)"
+   ],
    "siehe": [
     "WELT-24",
     "QUEST-12",
@@ -13690,6 +13702,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
      "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ],
+    [
+     "Abschlussbericht Lorebook v0.15 §3",
+     "recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#3-neue-inhalte"
     ]
    ]
   },
@@ -13697,14 +13713,14 @@
    "id": "MON-09",
    "domaene": "MON",
    "titel": "Artkarten als Lore mit Sapienzstufe, getrennt vom Körperplan",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Forschung I, 30.11.2026)",
     "hinweis": "I-M1, I-M2, I-M3, I-M4, GPT-I-04 bestätigt; Planungsrichtung, keine Implementierungsfreigabe."
    },
-   "besitzstand": "",
-   "rest": "Für wiederkehrende Arten eine Lore-Karte (Körperplan, Sapienzstufe S0–S5, Sozialform, Habitat, Bedarf, Zeichen, Verhältnis zu Menschen, Gründe gegen Kampf, Rangtendenz); keine Werte, keine Datenbank, kein Event.",
+   "besitzstand": "Kandidat Lorebook v0.15 auf experiment/211 8d6c0d52 (Basis .286 bcfd7a58), nicht abgenommen und nicht installiert; GPT-Gegenreview ausstehend, Installation erst nach User26. Acht Artkarten als Lore (Goblins, Kobolds, Ogres, Wolves, Boars, Crystal beetles and mineral slimes, River pike and eels, Snappers and water serpents) sowie The restless dead und Spirits: Körper, Sapienz als Tendenz getrennt vom Kampf, Sozialform, Bedarf, Zeichen, Verhältnis zu Menschen, Gründe gegen Kampf. Keine Werte, kein Event, Starterdungeons unverändert; Wildschweinkarte mit NOT_ANY boar's head gegen den Bridge-Ort.",
+   "rest": "Abnahme und Installation; Brettschutz I-M4 Stufe 1 und mechanische Sapienz (M-S1/M-S2) nur mit eigenem Auftrag; weitere Arten bei Bedarf.",
    "beobachtung": "Fachplan I §9: mechanische Sapienz bei Bedarf, getrennt von Kampfverhalten und Körperplan; Starterdungeons mechanisch unverändert. Enger Board-Schutz als Vorstufe, keine Speziesimmunität.",
    "bedingung": "Lore zuerst bei wiederkehrenden Arten; mechanische M-S1/M-S2 bei natürlichem Bedarf und gesondertem Auftrag.",
    "leitplanke": "Kein Bestiarium als Inhaltsdatenbank, keine Ökosimulation, keine Moral-/Temperamentzahl (ENT-22); Bestiarium bleibt Spielerwissen (UI-I4).",
@@ -13712,7 +13728,8 @@
    "spielerwunsch": "",
    "forschung": "I",
    "codebelege": [
-    "src/v4/envelope.js actorTraits (sapient = kind !== 'creature')"
+    "src/v4/envelope.js actorTraits (sapient = kind !== 'creature')",
+    "lorebook/Avereth_World_Lore_v0.15.json (experiment/211 8d6c0d52)"
    ],
    "siehe": [
     "WELT-08",
@@ -13750,6 +13767,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
      "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ],
+    [
+     "Abschlussbericht Lorebook v0.15 §3, §6",
+     "recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#3-neue-inhalte"
     ]
    ]
   },

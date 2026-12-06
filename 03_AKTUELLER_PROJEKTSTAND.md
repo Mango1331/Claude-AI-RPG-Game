@@ -12,6 +12,7 @@ Remote-Abgleich: main vor dieser Dokumentationskonsolidierung `383a19d4`, einzig
 |---|---|
 | Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` |
 | Technisch abgenommener und GPT-geprüfter Testkandidat | **[`.286 · bcfd7a58`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/bcfd7a58ceea147e98042579f993fde5d3c99a9f)** |
+| Lorebook-Kandidat v0.15 | [`8d6c0d52`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8d6c0d521d20e26d9a7a4a93b5c092c63becf7bc) auf dem Entwicklungsbranch, direkt auf `bcfd7a58`: nur Lorebook, Tests, Messwerkzeuge und Doku, Engine unverändert `.286`. Nicht abgenommen und nicht installiert; GPT-Gegenreview ausstehend. User26 bleibt auf `bcfd7a58` mit Lorebook v0.14. [Abschlussbericht](recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md) |
 | Persönlicher Test | User26 auf `bcfd7a58` vorgesehen; GPT-GO, Nutzerauftrag zur Vorbereitung. Installation/Runbeginn noch nicht belegt. Keine allgemeine Produkt-/Beta-Freigabe. |
 | Engine / Verträge | `4.3.0-c.6.6.286`; Planner `plan-c0.6`, Extractor `extract-5.32`, Erzählerkarte `4.3.0-c.6.6.282` |
 | Replay-Referenz | `851cb84a` (.286), durch Restpatch unverändert gültig; 2235 Batch-/298 Modern-Fälle |
@@ -34,7 +35,8 @@ Remote-Abgleich: main vor dieser Dokumentationskonsolidierung `383a19d4`, einzig
 1. **User26:** [ZIP des geprüften .286-Stands](https://github.com/Mango1331/Claude-AI-RPG-Game/archive/bcfd7a58ceea147e98042579f993fde5d3c99a9f.zip), nur Engine-Ordner vollständig ersetzen. Bestehende Karte .282, Lorebook v0.14, Preset V4, Regex und lokale Bilder/Audio bleiben. Neue Kampagne beginnen; normale Spielweise statt erzwungener Grenzfälle.
 2. Beobachtung: natürliche Freitext-/HUD-Reise, Ankunft und Ortsidentität, NPCs/Begleiter, Quest- und Weltkontinuität, unnötige Zusatzzüge. [Bekannte Restbeobachtungen](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#11-zurückgestellt-und-beobachtung) sind keine pauschalen Pflichtfixes. E4b bleibt gesperrt, bis das Gate gesondert nachgewiesen und freigegeben ist.
 3. IMM: tatsächliche Medien-/Windows-/Browsererfahrung nach [A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) weiter offen, einzelne positive Nutzerberichte vorhanden. Performance: sperrende Extraktion und Wartezeiten (Ziel unter 60 s) getrennt beobachten.
-4. Bei Upload der Testdaten: Originale und Feedback sichern, GPT-Review nach [01](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf), unabhängigen Claude-/Codex-Gegenreview und Nutzerentscheidung zum nächsten Patch. Kein automatischer Implementierungsauftrag.
+4. Lorebook v0.15: GPT-Gegenreview des Kandidaten; Installation erst nach User26 ([Bericht §9](recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#9-tests-werkzeuge-installation)).
+5. Bei Upload der Testdaten: Originale und Feedback sichern, GPT-Review nach [01](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf), unabhängigen Claude-/Codex-Gegenreview und Nutzerentscheidung zum nächsten Patch. Kein automatischer Implementierungsauftrag.
 
 Keine Save-Migration vor Beta. Keine neue kostenpflichtige Modellserie oder weitere Produktarbeit aus historischen Aufträgen ableiten.
 

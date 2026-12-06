@@ -1,0 +1,16 @@
+Ergänzende Messungen zum Abschlussbericht Lorebook v0.15 (06.12.2026), Korpus corpus_all.jsonl (2.646 Generationen).
+Arbeitsverzeichnis avereth-engine auf 8d6c0d52; v014_head.json = lorebook/Avereth_World_Lore_v0.14.json aus bcfd7a58.
+
+1) Simulator gegen den aufgezeichneten World-Info-Block der Läufe (ohne Cap, wie in den Läufen)
+   node tools/lorebook_corpus_audit.mjs --corpus corpus_all.jsonl --book v014_head.json --validate
+   validation vs actualWI (uncapped): 2574/2574 byte-identical
+   (2.574 Generationen haben einen aufgezeichneten Block; die übrigen stammen aus Läufen ohne verknüpftes Lorebook)
+
+2) Scan Depth 3 statt 2 (Budget 1.800, cl100k + 6)
+   node tools/lorebook_corpus_audit.mjs --corpus corpus_all.jsonl --book v014_head.json,lorebook/Avereth_World_Lore_v0.15.json --depth 3 --probes probes.jsonl
+   v0.14: WI block (chars/4.3) avg 783, p50 683, p95 1436, max 1979; cl100k avg 709, max 1783
+          active entries avg 4.03; generations with a budget cut 10 (14 entries dropped); guild cut-gens 9
+   v0.15: WI block (chars/4.3) avg 802, p50 701, p95 1394, max 1937; cl100k avg 742, max 1787
+          active entries avg 4.25; generations with a budget cut 18 (28 entries dropped); guild cut-gens 17
+   Proben: v0.15 27/27 wie bei Tiefe 2 (die Proben sind Zwei-Nachrichten-Fenster), v0.14 unverändert mit denselben Fehlern.
+   Vergleich Tiefe 2 (final_all.txt): v0.14 cl100k avg 700, Schnitte 6; v0.15 cl100k avg 733, Schnitte 13.

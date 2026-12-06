@@ -2,7 +2,7 @@
 
 **Endkandidat nach dem GPT-Gegenreview, nicht installiert und nicht freigegeben.** Der laufende User26-Test auf `bcfd7a58` bleibt unberührt. Das erste GPT-Gegenreview (GPT-L15-01 bis -03) und die Nutzerbewertung der offenen Fragen sind eingearbeitet (§10, §11). Nächster Schritt: abschließendes GPT-Gegenreview des Endkandidaten. Danach folgt die persönliche Installation, frühestens nach User26. Keine Mechanikänderung, keine Engine-Events, keine Modellaufrufe mit Kosten.
 
-**Endkandidat:** `avereth-engine/lorebook/Avereth_World_Lore_v0.15.json` auf `experiment/211-openrouter-helper-single-runner`, Commit [`23f1dbff`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/23f1dbff69b5218aaf512ac63ebaeb74ad446bcb) (§11), Basis .286 `bcfd7a58`. Erster Kandidat: [`8d6c0d52`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8d6c0d521d20e26d9a7a4a93b5c092c63becf7bc); §2–§9 beschreiben ihn, §11 die Änderungen und die Messung der Endfassung.
+**Endkandidat:** `avereth-engine/lorebook/Avereth_World_Lore_v0.15.json` auf `experiment/211-openrouter-helper-single-runner`, Commit [`d847e975`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d847e9751d08ce7ad946064c18e2214652d85322) (§11), Basis .286 `bcfd7a58`. Erster Kandidat: [`8d6c0d52`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8d6c0d521d20e26d9a7a4a93b5c092c63becf7bc); §2–§9 beschreiben ihn, §11 die Änderungen und die Messung der Endfassung.
 - Die Datei ersetzt v0.14 im Branch (Umbenennung). v0.14 bleibt über `bcfd7a58` erreichbar; so gibt es keine zwei aktiven Fassungen.
 - Engine-Version bleibt `4.3.0-c.6.6.286`. Lore Bridge, Erzählervertrag (Karte .282) und Preset sind unverändert.
 
@@ -24,8 +24,10 @@ Belege und Skripte: [Belegordner](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12
   - ruhelose Tote und Geister;
   - acht Artkarten für wiederkehrende Monster;
   - die Legenden L1 und L2 als widersprüchliche Erzählungen.
-- **Lastziel weit unterschritten:** +33 Token je Erzählergeneration im Mittel (cl100k, 2.646 echte Generationen). Ziel waren ≤ 100–150.
-  - Der Höchstwert bleibt gleich: 1.785 gegenüber 1.783.
+Die folgenden Zahlen zu Last und Prüfung gelten für den ersten Kandidaten `8d6c0d52`; die Zahlen der Endfassung stehen im letzten Punkt und in §11.6.
+
+- **Lastziel weit unterschritten (Kandidat):** +33 Token je Erzählergeneration im Mittel (cl100k, 2.646 echte Generationen). Ziel waren ≤ 100–150.
+  - Der Höchstwert bleibt fast gleich: 1.785 gegenüber 1.783.
   - Neue Inhalte kosten +113 Token. Das wird durch −80 Token aus Korrekturen am Bestand fast ausgeglichen.
 - **Bestand gegen Vertrag und Engine .286 bereinigt.** Behoben sind 14 sachliche Widersprüche (C1–C14), darunter:
   - Gildennachweis, Brett je Gildentag, Registrierung als Novice;
@@ -33,13 +35,13 @@ Belege und Skripte: [Belegordner](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12
   - ein Dungeonbeispiel, das fast dem Content-Dungeon Mossback Warrens glich;
   - vier Doppelungen;
   - sechs Fehlauslöser: `court`, `wagon`, `academy`, `beast`, `animal`, `quest board`.
-- **Prüfung:**
+- **Prüfung (Kandidat):**
   - Der Simulator ist an SillyTavern 1.19.1 angeglichen. Er gibt den in den Läufen aufgezeichneten World-Info-Block in 2.574 von 2.574 Generationen bytegleich wieder.
   - 27 von 27 Proben bestehen, darunter Reichswechsel, Gilde, Kampf, Dungeon, Gespräch und neun Gegenproben.
-  - Echter SillyTavern 1.19.1 in isolierter Sandbox mit Mock-Provider: `campaign_current` 70/70 in vier Läufen. Der gesendete World-Info-Block ist in 18 von 18 Erzähleranfragen identisch mit der Simulation, auch mit Probesätzen für neue Karten und die Sekundärschlüssel-Sperre.
+  - Echter SillyTavern 1.19.1 in isolierter Sandbox mit Mock-Provider: `campaign_current` 70/70 in vier Läufen. Der gesendete World-Info-Block ist in 18 von 18 Erzähleranfragen identisch mit der Simulation, auch mit Probesätzen für neue Karten und die Sekundärschlüssel-Sperre des Kandidaten (in der Endfassung durch einen Regex-Schlüssel ersetzt, §11.3).
   - Gezielte Tests: 264 von 264.
 - **Einstellungen bleiben.** Begründete Ausnahmen und Präzisierungen stehen in §7. Das Preset „Card before Lore“ wird **nicht** gewechselt (§8).
-- **Endfassung nach GPT-Gegenreview (§11):** Bräuche ohne Anspruch oder Garantie (zwölf Sätze), Power Rank als objektives, vom Level bestimmtes Evolutionsband, Trigger für Wildschwein und Legenden mit organischem Erstanlass, #15–#19 als Klassenwissen. Ø 735 Token je Generation (+2 gegenüber dem Kandidaten, +35 gegenüber v0.14), 37 von 37 Proben, echter SillyTavern in zwei Probeläufen je 6/6 identisch, gezielte Tests 264 von 264.
+- **Endfassung nach GPT-Gegenreview (§11):** Bräuche ohne Anspruch oder Garantie (zwölf Sätze), Power Rank als objektives, vom Level bestimmtes Evolutionsband, Trigger für Wildschwein und Legenden mit organischem Erstanlass, #15–#19 als Klassenwissen. Ø 735, max 1.791 Token je Generation (+2 gegenüber dem Kandidaten, +35 gegenüber v0.14), 37 von 37 Proben, echter SillyTavern in zwei Probeläufen je 6/6 identisch, gezielte Tests 264 von 264.
 
 ## 2. Regeln, nach denen gemessen wurde
 
@@ -127,7 +129,7 @@ Nicht umgesetzt, weil es Mechanik oder eine eigene Freigabe braucht:
 - **Bewusst ausgelassene Allerweltswörter:** `ghost`, `spirit`, `wisp`, `eel`, `peat`, `beast`, `animal`, `court`, `market`, `legend`, `trade`, `rank`.
   - Sie feuerten im Korpus auf bildhafte Sprache („ghost of a smile“, „high spirits“) oder auf Bridge-Orte („old eel-man's watch-hut“).
 - **Bridge-Ort mit Tiernamen:** Das Wirtshaus „with the painted boar's head“ ist ein Bridge-Ort. Im Kandidaten `8d6c0d52` hatte die Wildschweinkarte deshalb den Sekundärschlüssel NOT_ANY `boar's head`; die Endfassung nutzt stattdessen einen Regex-Schlüssel, damit ein echtes Wildschwein an diesem Wirtshaus die Karte auslöst (§11.3). Beides im echten SillyTavern geprüft.
-- **Order als Vorrang:** Konkretes vor Gerüst. Gilde 275–290, Wardens 240, Welt 230–235, Arten 210–225, Teilkulturen 195–215, Legenden 180, Religionsgerüst 175.
+- **Order als Vorrang:** Konkretes vor Gerüst. Gilde 275–290, Wardens 240, Welt 230–235, Arten 210–225, Teilkulturen 195–215, Legenden und Religionsgerüst 180, Geschichts-, Kultur- und Reisegerüst 175.
   - Reicht das Budget nicht, fällt zuerst das allgemeine Gerüst weg, nicht die Szene.
 - Keine Rekursion, keine Mindestaktivierung, kein Umgehen des Budgets (`ignoreBudget` bleibt aus).
 
@@ -213,7 +215,7 @@ Nach Szene (Engine-Schätzung, Ø / max, Generationen mit Schnitt):
 
 **Verdrängte Einträge**
 - Alle Schnitte liegen in Alderwatch-Gildenszenen, in denen die letzte Erzählung ein Brett mit fünf Aufträgen vorliest. Wölfe, Wildschweine, Marsh adder, Tempelwächter und Fährmann lösen dann mehrere Karten zugleich aus.
-- Verdrängt werden der Religionsrahmen #5 (11×, Order 175) und einzelne Artkarten. Der Dungeon-Kanon #35, den v0.14 dreimal verlor, bleibt jetzt drin.
+- Verdrängt werden der Religionsrahmen #5 (11×, Order 180) und einzelne Artkarten, je einmal auch Gerüchte #38 und Flussvolk #51. Der Dungeon-Kanon #35, den v0.14 dreimal verlor, bleibt jetzt drin.
 - Mit Budget 2.000 blieben 3 Schnitt-Generationen bei +1 Token im Mittel ([Vergleich](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/messung/budgetvergleich_1600_1800_2000.txt)).
 
 **Unerwünschte Trigger** ([Bridge-Prüfung](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/messung/bridgecheck.mjs)): neue Schlüssel gegen 2.646 Chats und 390 Bridge-Texte geprüft.
@@ -325,11 +327,11 @@ Die Bewertung folgte dem GPT-Gegenreview. Die Fragen mit ihrer Begründung stehe
 
 Das unabhängige GPT-Gegenreview hat Weltgestaltung, Triggerarchitektur und Tokenoptimierung von `8d6c0d52` bestätigt. Es meldet drei Punkte, GPT-L15-01 bis -03. Ich habe sie unabhängig geprüft:
 - mit einer eigenen Durchsicht;
-- mit zwei adversarialen Prüfläufen ([Belege](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/gegenreview/README.md)). Lauf 1 prüfte Bräuche, Kanon und Trigger des Kandidaten. Lauf 2 prüfte den Entwurf der Endfassung unter vier Gesichtspunkten.
+- mit zwei adversarialen Prüfläufen ([Belege](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/gegenreview/README.md)). Lauf 1 prüfte Bräuche, Kanon und Trigger des Kandidaten. Lauf 2 prüfte den Entwurf der Endfassung unter vier Gesichtspunkten. Lauf 3 prüfte diesen Bericht, `docs/LOREBOOK.md`, Projektstand und Register gegen Endfassung, Engine und Messung (§11.7).
 
 Jeder Befund wurde einzeln gegengeprüft, die Entscheidung habe ich danach selbst getroffen. Dazu kommt die Bereinigung von #15–#19 nach der Nutzerbewertung (§10, Punkt 1).
 
-**Endkandidat:** Commit [`23f1dbff`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/23f1dbff69b5218aaf512ac63ebaeb74ad446bcb) auf `experiment/211-openrouter-helper-single-runner`, dieselbe Datei `lorebook/Avereth_World_Lore_v0.15.json`.
+**Endkandidat:** Commit [`d847e975`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d847e9751d08ce7ad946064c18e2214652d85322) auf `experiment/211-openrouter-helper-single-runner`, dieselbe Datei `lorebook/Avereth_World_Lore_v0.15.json`. Er folgt auf `23f1dbff` und ergänzt nach Prüflauf 3 nur den L1-Schlüssel `blackened old beam` (§11.3), einen Test und Korrekturen in `docs/LOREBOOK.md`.
 - 75 Einträge; 22 gegenüber `8d6c0d52` geändert, keiner hinzugekommen oder entfallen.
 - Lorebook v0.15, Engine `4.3.0-c.6.6.286`, Lore Bridge, Erzählervertrag, Charakterbeschreibung und Preset unverändert.
 - Scan-Tiefe 2 und Budget 1.800 bleiben.
@@ -379,7 +381,12 @@ Geprüft und bewusst belassen. Diese Stellen sind schon als Tendenz formuliert, 
 
 Endfassung #26: „POWER RANK (F / E / D / C / B / A / S) is a person's objective Evolution band, set by Level, with or without membership; the Guild cannot grant it.“
 
-Eine Zwischenfassung mit dem Zusatz „the Guild measures it“ habe ich verworfen. Sie verdrängte in einer Gildenszene mit Brettlesung den Dungeon-Kanon #35 (§11.6), und die Engine sagt das bei der Registrierung ohnehin selbst. Die Engine-Zeile („the crystal reads his Power Rank: F (his measured strength, a separate scale the Guild reads but never grants)“) bleibt unverändert, denn Engine-Änderungen liegen außerhalb des Auftrags. Sie passt zur Lore: Die Gilde liest einen objektiven Rang ab. Wird die Zeile je ohnehin überarbeitet, wäre „his Level-set Power Rank“ die passende Wortwahl. Ein Auftrag folgt daraus nicht.
+Eine Zwischenfassung mit dem Zusatz „the Guild measures it“ habe ich verworfen. Sie verdrängte in einer Gildenszene mit Brettlesung den Dungeon-Kanon #35 (§11.6), und die Engine sagt das bei der Registrierung ohnehin selbst. Drei Engine-Zeilen sprechen von „measured strength“. Sie bleiben unverändert, denn Engine-Änderungen liegen außerhalb des Auftrags:
+- Registrierung, `src/v4/commands.js:2111`: „the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks)“;
+- Gildenkanon, `src/v4/guild.js:86`: „Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants“;
+- Firewall-Korrektur, `src/v4/firewall.js:423`: „… a person's measured strength, a separate scale the Guild never grants.“
+
+Sie passen zur Lore: Der Kristall liest einen objektiven Rang ab, die Gilde verleiht ihn nicht. Wird die Wortwahl je ohnehin überarbeitet, wäre „Level-set“ statt „measured strength“ passend. Ein Auftrag folgt daraus nicht.
 
 ### 11.3 GPT-L15-03: Trigger und organische Entdeckung
 
@@ -388,7 +395,7 @@ Eine Zwischenfassung mit dem Zusatz „the Guild measures it“ habe ich verworf
 | Punkt | Lösung | Begründung |
 |---|---|---|
 | a) Wildschwein am Wirtshaus „with the painted boar's head“ | Sekundärschlüssel NOT_ANY entfernt. Schlüssel jetzt: ein Regex `/\bboars?\b(?!['’]s head)/i` sowie `tusker(s)`. Der Klartextschlüssel `wild boar` ist entfallen; er hätte ein Wirtshaus „Wild Boar's Head“ wieder ausgelöst (Prüflauf 2) | Die Ganzwortsuche behandelt „boar's“ wie „boar“. Ohne Ausnahme liefe die Karte in jedem Zug an diesem Bridge-Ort mit (≈ 110 Token). Mit NOT_ANY liefe sie nie, auch nicht bei einem echten Wildschwein. Ein einzelner Regex-Schlüssel ist hier die kleinste korrekte Lösung, keine Kette. Er ist natives SillyTavern (`parseRegexFromString`) und im echten SillyTavern 1.19.1 geprüft |
-| b) `old timber bridge` | gestrichen. L1 hört auf `blackened beam`, `scorched beam`, `burned/burnt bridge`, `Ash of the Bridge`, `called/named Ashbridge` | Die erste Entdeckung bleibt organisch: Das Wahrzeichen von Ashbridge in `lore.json` ist „the stone bridge with a blackened old beam set into its parapet“. Auch die Frage nach dem Stadtnamen zählt |
+| b) `old timber bridge` | gestrichen. L1 hört auf `blackened beam`, `blackened old beam`, `scorched beam`, `burned/burnt bridge`, `Ash of the Bridge`, `called/named Ashbridge` | Die erste Entdeckung bleibt organisch über Wahrzeichen und Brauch von Ashbridge in `lore.json`: „the stone bridge with a blackened old beam set into its parapet“ (`blackened old beam`, nach Prüflauf 3 ergänzt, weil ein Schlüssel aus mehreren Wörtern nur als zusammenhängende Zeichenfolge passt) und „returning hunters touch the blackened beam for luck“ (`blackened beam`). Die Engine gibt beide mit der SETTLEMENT-Zeile bei der Ankunft an den Erzähler. Auch die Frage nach dem Stadtnamen zählt |
 | c) `bard`, `minstrel` | gestrichen. L2 hört auf `Grey Ford (Company)`, `Lantern That Did Not Go Out`, `lost/missing company`, `ballad(s)`, `old song(s)`, `roll of the lost`, `roll of the fallen` | Ein Sänger allein ist kein Anlass, eine Ballade schon. #60 nennt jetzt die „roll of the lost“ der Gildenhallen; dort steht die Kompanie noch als vermisst. Gelegentliche Mehrfachaktivierung bei Balladen ist harmlos und bleibt. Den Legendennamen muss niemand kennen |
 
 ### 11.4 #15–#19: Klassenwissen statt Evolutionsgerüst (§10, Punkt 1)
@@ -451,14 +458,16 @@ Die Messung folgt §6: 2.646 echte Generationen, SillyTavern-1.19.1-Regeln, Budg
 | Generationen mit Budgetschnitt | 6 (9 Einträge) | 13 (20) | 14 (21) |
 | Proben bestanden | 10 / 37 | 30 / 37 | **37 / 37** |
 
+Gemessen auf `23f1dbff` und auf `d847e975` wiederholt: Die Ergebnisse sind bytegleich, weil `blackened old beam` in den Tiefe-2-Fenstern des Korpus nicht vorkommt.
+
 Nach Szene (Engine-Schätzung, Ø; Kandidat → Endfassung): Stadt 762 → 764, Reise 839 → 843, Wildnis 655 → 656, Kampf 687 → 688, Gilde 1.377 → 1.383, Gildenbrett 1.300 → 1.308, Dungeon 701 → 701.
 
 - **Last:** Die Endfassung kostet +2 Token je Generation mehr als der Kandidat, also **+35 gegenüber v0.14**. Das Ziel lag bei ≤ 100–150.
-- **Budgetschnitte:** Der einzige zusätzliche Schnitt liegt in einer Gildenszene mit Brettlesung ([Vergleich](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/messung/schnittvergleich_kandidat_endfassung.txt)). Der Kandidat nutzte dort 1.791 von 1.800 Token, die Endfassung braucht 9 mehr. Verdrängt wird deshalb das allgemeine Religionsgerüst #5 (Order 175). Das ist ein Schnitt der Art, die nach §10, Punkt 2 akzeptiert ist.
+- **Budgetschnitte:** Der einzige zusätzliche Schnitt liegt in einer Gildenszene mit Brettlesung ([Vergleich](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/messung/schnittvergleich_kandidat_endfassung.txt)). Der Kandidat nutzte dort 1.791 von 1.800 Token, die Endfassung braucht 9 mehr. Verdrängt wird deshalb das allgemeine Religionsgerüst #5 (Order 180). Insgesamt fallen in den 14 Schnitt-Generationen 21 Einträge weg: #5 12×, Wildschweine #69 3×, Wölfe #68 2×, je einmal Goblins #65, Snapper #72, Gerüchte #38 und Flussvolk #51. Das ist ein Schnitt der Art, die nach §10, Punkt 2 akzeptiert ist.
 - **Dungeon-Kanon:** Eine Zwischenfassung (längere Power-Rank-Formel, „roll of the lost for members who died“) verdrängte dort den Dungeon-Kanon #35. Die Endfassung hält #26 und #60 deshalb knapp; #35 bleibt in allen 2.646 Generationen erhalten.
 - **Kandidat und v0.14:** v0.14 fehlen die neuen Karten. Der Kandidat scheitert an den sieben Proben zu GPT-L15-03 und zu den Klassenkarten.
 
-**Echter SillyTavern 1.19.1** (isolierte Sandbox, Mock-Provider, keine Schlüssel; [Belege](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/st_sandbox/)): zwei Läufe mit der Endfassung und den Probesätzen zum Review, je `campaign_current` 70/70. In beiden Läufen sind 6 von 6 World-Info-Blöcken aus den Einträgen rekonstruiert und identisch mit dem Simulator.
+**Echter SillyTavern 1.19.1** (isolierte Sandbox, Mock-Provider, keine Schlüssel; [Belege](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/st_sandbox/)): zwei Läufe mit der Endfassung und den Probesätzen zum Review, je `campaign_current` 70/70. In beiden Läufen sind 6 von 6 World-Info-Blöcken aus den Einträgen rekonstruiert und identisch mit dem Simulator. Beide Läufe habe ich auf `d847e975` wiederholt, mit denselben Aktivierungen.
 - **Aktiv:**
   - L2 über „roll of the lost“;
   - L1 über „called Ashbridge“;
@@ -470,7 +479,7 @@ Nach Szene (Engine-Schätzung, Ø; Kandidat → Endfassung): Stadt 762 → 764, 
 
 **Gezielte Tests** (keine vollständige Engine-Regression): `tests/unit/*`, `board_1021`, `patch9a`, `live_runner/preflight`, `live_runner/live_runner`: **264 von 264**. `tests/unit/lorebook.test.js` prüft zusätzlich:
 - das Wildschwein am Wirtshaus, „Wild Boar's Head“ ohne Auslösung;
-- Holzbrücke, Barde und Spielmann ohne Legende; Wahrzeichen, Stadtname, Ballade und „roll of the lost“ mit Legende;
+- Holzbrücke, Barde und Spielmann ohne Legende; mit Legende: Wahrzeichen und Brauch von Ashbridge im genauen Wortlaut von `content/lore.json`, die Frage nach dem Stadtnamen, eine Ballade und „roll of the lost“;
 - die Klassenkarten bei Registrierung und Pfadfrage, nicht bei „rogue wolf“;
 - die Power-Rank-Definition;
 - keine Zollmarke als Durchfahrtsrecht, keine Garantie gegen Spuk, Restday ohne geschlossene Gildenhalle;
@@ -479,7 +488,8 @@ Nach Szene (Engine-Schätzung, Ø; Kandidat → Endfassung): Stadt 762 → 764, 
 
 ### 11.7 Für das abschließende GPT-Gegenreview
 
-- **Endfassung:** `avereth-engine/lorebook/Avereth_World_Lore_v0.15.json` in Commit [`23f1dbff`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/23f1dbff69b5218aaf512ac63ebaeb74ad446bcb).
-- **Änderungen gegenüber dem ersten Kandidaten:** `git diff 8d6c0d52 23f1dbff -- avereth-engine/lorebook avereth-engine/tests/unit/lorebook.test.js avereth-engine/docs/LOREBOOK.md`.
+- **Endfassung:** `avereth-engine/lorebook/Avereth_World_Lore_v0.15.json` in Commit [`d847e975`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d847e9751d08ce7ad946064c18e2214652d85322) auf `experiment/211-openrouter-helper-single-runner` (Git-Blob `09a48c83`). Das ist der verifizierte endgültige Commit für das abschließende GPT-Gegenreview.
+- **Änderungen gegenüber dem ersten Kandidaten:** `git diff 8d6c0d52 d847e975 -- avereth-engine/lorebook avereth-engine/tests/unit/lorebook.test.js avereth-engine/docs/LOREBOOK.md`.
+- **Faktenprüfung (Prüflauf 3):** 20 Befunde zu Bericht, `docs/LOREBOOK.md`, Projektstand und Register, 10 bestätigt und behoben: das Engine-Zitat in §11.2, Order 180 für #5 (§4, §6, §11.6), die Kennzeichnung der Kandidatenzahlen in §1, der Wahrzeichen-Schlüssel für L1, die Liste der verdrängten Einträge, Ø 735 in der Einrichtungstabelle, die Remote-Zeile im Projektstand und ein Quellkommentar ([Ergebnis](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/gegenreview/pruefung3_dokumentation.json)).
 - **Bausteine:** [Quellen](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/quellen/); `build.py` erzeugt die Datei bytegleich aus v0.14 `bcfd7a58`. Messung, Proben und Prüfläufe liegen im [Belegordner](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/README.md).
 - **Status:** nicht installiert und nicht freigegeben. Der laufende User26-Test bleibt unberührt.

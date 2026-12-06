@@ -7,7 +7,7 @@ Aktuelle Quellen zuerst. Dieser Index enthält keine zweite Aufgabenliste. Abges
 | Zweck | Maßgebliche Quelle |
 |---|---|
 | .286 · Abschluss der Reisekonsolidierung; GPT-GO User26 auf `bcfd7a58` | [Umsetzung, Abnahme, GPT-Gegenreviews und Installation](AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md) |
-| Lorebook v0.15 · Endkandidat auf `experiment/211…` `23f1dbff` nach GPT-Gegenreview, nicht installiert (erst nach User26 und abschließendem GPT-Gegenreview) | [Abschlussbericht Weltlore v0.15](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md) (§11 Endfassung) · [Belege](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/README.md) |
+| Lorebook v0.15 · Endkandidat auf `experiment/211…` `d847e975` nach GPT-Gegenreview, nicht installiert (erst nach User26 und abschließendem GPT-Gegenreview) | [Abschlussbericht Weltlore v0.15](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md) (§11 Endfassung) · [Belege](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/README.md) |
 | Persönliche Spielbeobachtung | [Letzter Originalrun User25](../testrun_10b/user-20261203-033638-284/README.md) · [Runindex](../testrun_10b/README.md) |
 | IMM · technisch umgesetzt, reale Medienbelege noch unvollständig | [Abnahme §6](AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) · [GPT-Abgleich](AVERETH_283_IMM_GPT_DIFFREVIEW.md) |
 | Performance/Langzeit | [.283 Vertiefung Claude](AVERETH_283_PERFORMANCE_VERTIEFUNG_CLAUDE.md) · [GPT](AVERETH_283_PERFORMANCE_VERTIEFUNG_GPT.md) · Fachplan F unten; Beobachtung statt neuer Auftrag |

@@ -6,13 +6,13 @@
 
 ## Verifizierte Referenzen
 
-Remote-Abgleich: main vor dieser Dokumentationskonsolidierung `383a19d4`, einziger fortlaufender Entwicklungsbranch `bcfd7a58`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
+Remote-Abgleich (06.12.2026): main vor dieser Dokumentation `c1eb0dc7`; einziger fortlaufender Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` auf `d847e975` (Lorebook-Endkandidat v0.15, nur Lorebook, Tests und Doku über `bcfd7a58`). Testkandidat für User26 bleibt `bcfd7a58`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
 
 | Zweck | Belegter Stand |
 |---|---|
 | Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` |
 | Technisch abgenommener und GPT-geprüfter Testkandidat | **[`.286 · bcfd7a58`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/bcfd7a58ceea147e98042579f993fde5d3c99a9f)** |
-| Lorebook-Endkandidat v0.15 | [`23f1dbff`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/23f1dbff69b5218aaf512ac63ebaeb74ad446bcb) auf dem Entwicklungsbranch (über dem ersten Kandidaten `8d6c0d52`, Basis `bcfd7a58`): nur Lorebook, Tests und Doku, Engine unverändert `.286`. GPT-Gegenreview GPT-L15-01–03 und Nutzerbewertung der offenen Fragen eingearbeitet; nicht abgenommen und nicht installiert; abschließendes GPT-Gegenreview ausstehend. User26 bleibt auf `bcfd7a58` mit Lorebook v0.14. [Abschlussbericht §11](recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#11-abschluss-nach-dem-gpt-gegenreview-06122026) |
+| Lorebook-Endkandidat v0.15 | [`d847e975`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d847e9751d08ce7ad946064c18e2214652d85322) auf dem Entwicklungsbranch (über `23f1dbff` und dem ersten Kandidaten `8d6c0d52`, Basis `bcfd7a58`): nur Lorebook, Tests und Doku, Engine unverändert `.286`. GPT-Gegenreview GPT-L15-01–03 und Nutzerbewertung der offenen Fragen eingearbeitet; nicht abgenommen und nicht installiert; abschließendes GPT-Gegenreview ausstehend. User26 bleibt auf `bcfd7a58` mit Lorebook v0.14. [Abschlussbericht §11](recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#11-abschluss-nach-dem-gpt-gegenreview-06122026) |
 | Persönlicher Test | User26 auf `bcfd7a58` vorgesehen; GPT-GO, Nutzerauftrag zur Vorbereitung. Installation/Runbeginn noch nicht belegt. Keine allgemeine Produkt-/Beta-Freigabe. |
 | Engine / Verträge | `4.3.0-c.6.6.286`; Planner `plan-c0.6`, Extractor `extract-5.32`, Erzählerkarte `4.3.0-c.6.6.282` |
 | Replay-Referenz | `851cb84a` (.286), durch Restpatch unverändert gültig; 2235 Batch-/298 Modern-Fälle |
@@ -35,7 +35,7 @@ Remote-Abgleich: main vor dieser Dokumentationskonsolidierung `383a19d4`, einzig
 1. **User26:** [ZIP des geprüften .286-Stands](https://github.com/Mango1331/Claude-AI-RPG-Game/archive/bcfd7a58ceea147e98042579f993fde5d3c99a9f.zip), nur Engine-Ordner vollständig ersetzen. Bestehende Karte .282, Lorebook v0.14, Preset V4, Regex und lokale Bilder/Audio bleiben. Neue Kampagne beginnen; normale Spielweise statt erzwungener Grenzfälle.
 2. Beobachtung: natürliche Freitext-/HUD-Reise, Ankunft und Ortsidentität, NPCs/Begleiter, Quest- und Weltkontinuität, unnötige Zusatzzüge. [Bekannte Restbeobachtungen](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#11-zurückgestellt-und-beobachtung) sind keine pauschalen Pflichtfixes. E4b bleibt gesperrt, bis das Gate gesondert nachgewiesen und freigegeben ist.
 3. IMM: tatsächliche Medien-/Windows-/Browsererfahrung nach [A1–A12](recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) weiter offen, einzelne positive Nutzerberichte vorhanden. Performance: sperrende Extraktion und Wartezeiten (Ziel unter 60 s) getrennt beobachten.
-4. Lorebook v0.15: abschließendes GPT-Gegenreview des Endkandidaten `23f1dbff` ([Bericht §11.7](recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#117-für-das-abschließende-gpt-gegenreview)); Installation erst nach User26 ([§9](recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#9-tests-werkzeuge-installation)).
+4. Lorebook v0.15: abschließendes GPT-Gegenreview des Endkandidaten `d847e975` ([Bericht §11.7](recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#117-für-das-abschließende-gpt-gegenreview)); Installation erst nach User26 ([§9](recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#9-tests-werkzeuge-installation)).
 5. Bei Upload der Testdaten: Originale und Feedback sichern, GPT-Review nach [01](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf), unabhängigen Claude-/Codex-Gegenreview und Nutzerentscheidung zum nächsten Patch. Kein automatischer Implementierungsauftrag.
 
 Keine Save-Migration vor Beta. Keine neue kostenpflichtige Modellserie oder weitere Produktarbeit aus historischen Aufträgen ableiten.

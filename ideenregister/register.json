@@ -3975,7 +3975,7 @@
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Forschung G: G03: reisende Händler als reine Fahrplanfunktion (deterministisch, ohne Zustand) möglich; Fest in einer Tagessitzung 2–7 % sichtbar, Händler-Wiedersehen nach 10–30 Spieltagen; Siedlungseigenart (WELT-25) zuerst empfohlen. Fachplan I §4.5: Wochentage Hearthday bis Restday als reine Funktion des Spieltags; keine automatische Händler-Schließung. Lorebook-Endkandidat v0.15 (23f1dbff, nicht installiert): Wochentage und Feste nur als Erzählerwissen (CALENDAR, CUSTOM); Day 1 ist ein Hearthday, Feste bleiben Erinnerung oder Vorbereitung; kein Siedlungskalender, keine Engine-Zeile; Restday schließt weder Händler noch Gildenhalle. Nutzerbewertung 06.12.2026 (Lorebook-Bericht §10): Feste und Jahreszeiten bleiben vorerst erzählerische Weltgestaltung, der Wochentag als Engine-Zeile eine spätere kleine Erweiterung (ENT-279); kein Auftrag."
+   "beobachtung": "Forschung G: G03: reisende Händler als reine Fahrplanfunktion (deterministisch, ohne Zustand) möglich; Fest in einer Tagessitzung 2–7 % sichtbar, Händler-Wiedersehen nach 10–30 Spieltagen; Siedlungseigenart (WELT-25) zuerst empfohlen. Fachplan I §4.5: Wochentage Hearthday bis Restday als reine Funktion des Spieltags; keine automatische Händler-Schließung. Lorebook-Endkandidat v0.15 (d847e975, nicht installiert): Wochentage und Feste nur als Erzählerwissen (CALENDAR, CUSTOM); Day 1 ist ein Hearthday, Feste bleiben Erinnerung oder Vorbereitung; kein Siedlungskalender, keine Engine-Zeile; Restday schließt weder Händler noch Gildenhalle. Nutzerbewertung 06.12.2026 (Lorebook-Bericht §10): Feste und Jahreszeiten bleiben vorerst erzählerische Weltgestaltung, der Wochentag als Engine-Zeile eine spätere kleine Erweiterung (ENT-279); kein Auftrag."
   },
   {
    "id": "WELT-22",
@@ -13599,7 +13599,7 @@
     "durch": "Nutzer (Forschung I, 30.11.2026)",
     "hinweis": "I-K1, I-K2, I-K3, I-K4, I-K5, I-K6, GPT-I-08 bestätigt; Planungsrichtung, keine Implementierungsfreigabe."
    },
-   "besitzstand": "Endkandidat Lorebook v0.15 auf experiment/211 23f1dbff (Basis .286 bcfd7a58; erster Kandidat 8d6c0d52, GPT-Gegenreview GPT-L15-01–03 eingearbeitet), nicht abgenommen und nicht installiert; abschließendes GPT-Gegenreview ausstehend, Installation erst nach User26. Jedes der fünf Reiche hat im REALM-Eintrag einen WAYS-Absatz als Tendenz: Bauweise, Gültigkeit von Versprechen, Fragen an Fremde, Haltung zu Abenteurern, Namensmuster; +65 bis +136 Token je Reich. Dazu neun Teilkulturen mit engen eigenen Schlüsseln (Tempelwächter, Flussvolk, große Häuser, Kollegien, Grenzhaine, Marken/Ostforts, Moor- und Hügelvolk, Jägerlogen, Grenzmärkte/Eidsteine), Landfrömmigkeit, Feste als Erinnerung, Gildenwappen/Guild plate nach ENT-278 und die gemeinsame Woche nach ENT-279 (nur Lore). Kein neuer konstanter Eintrag; Reichs- und Stadtnamen lösen keine Detailkarte aus. Bräuche als Gewohnheit ohne Anspruch, Garantie oder neues Hindernis (GPT-L15-01: z. B. Zollmarke, Gastrecht, Marktfrieden). Gemessen: +35 Token je Erzählergeneration gegenüber v0.14 (cl100k, 2.646 Generationen).",
+   "besitzstand": "Endkandidat Lorebook v0.15 auf experiment/211 d847e975 (Basis .286 bcfd7a58; erster Kandidat 8d6c0d52, GPT-Gegenreview GPT-L15-01–03 eingearbeitet), nicht abgenommen und nicht installiert; abschließendes GPT-Gegenreview ausstehend, Installation erst nach User26. Jedes der fünf Reiche hat im REALM-Eintrag einen WAYS-Absatz als Tendenz: Bauweise, Gültigkeit von Versprechen, Fragen an Fremde, Haltung zu Abenteurern, Namensmuster; +65 bis +136 Token je Reich. Dazu neun Teilkulturen mit engen eigenen Schlüsseln (Tempelwächter, Flussvolk, große Häuser, Kollegien, Grenzhaine, Marken/Ostforts, Moor- und Hügelvolk, Jägerlogen, Grenzmärkte/Eidsteine), Landfrömmigkeit, Feste als Erinnerung, Gildenwappen/Guild plate nach ENT-278 und die gemeinsame Woche nach ENT-279 (nur Lore). Kein neuer konstanter Eintrag; Reichs- und Stadtnamen lösen keine Detailkarte aus. Bräuche als Gewohnheit ohne Anspruch, Garantie oder neues Hindernis (GPT-L15-01: z. B. Zollmarke, Gastrecht, Marktfrieden). Gemessen: +35 Token je Erzählergeneration gegenüber v0.14 (cl100k, 2.646 Generationen).",
    "rest": "Abnahme und Installation von v0.15; Engine-Zeile für den Wochentag als spätere kleine Erweiterung (ENT-279, kein Auftrag); regionale Namensmuster zunächst natürlich erproben, keine Namensregel im Vertrag (Nutzerbewertung 06.12.2026); weitere Teilkulturen nur bei Bedarf.",
    "beobachtung": "Fachplan I §4: kurze Reichszusätze, enge Teilkultur-Schlüssel; Lore Bridge macht Reichseinträge faktisch häufig/konstant, tatsächliche Gesamtkontextkosten prüfen. Einheitliche Gildensymbole, größere reichsbezogene Namenspools, Stadttext bestätigt.",
    "bedingung": "Konkrete Kulturkarten und Tokenmessung am Host; Wappen/Plakette und Kalendernamen ausarbeiten.",
@@ -13608,7 +13608,7 @@
    "spielerwunsch": "",
    "forschung": "I",
    "codebelege": [
-    "lorebook/Avereth_World_Lore_v0.15.json (experiment/211 23f1dbff)"
+    "lorebook/Avereth_World_Lore_v0.15.json (experiment/211 d847e975)"
    ],
    "siehe": [
     "WELT-25",
@@ -13667,7 +13667,7 @@
     "durch": "Nutzer (Forschung I, 30.11.2026)",
     "hinweis": "I-L1, I-L2, GPT-I-05, GPT-I-06 bestätigt; Planungsrichtung, keine Implementierungsfreigabe."
    },
-   "besitzstand": "Endkandidat Lorebook v0.15 auf experiment/211 23f1dbff (Basis .286 bcfd7a58; erster Kandidat 8d6c0d52, GPT-Gegenreview GPT-L15-01–03 eingearbeitet), nicht abgenommen und nicht installiert; abschließendes GPT-Gegenreview ausstehend, Installation erst nach User26. L1 The Ash of the Bridge und L2 The Grey Ford Company als Überlieferungen mit mehreren Versionen und Trägern, enge Schlüssel mit organischem Erstanlass ohne Legendennamen (z. B. blackened beam, called Ashbridge, ballad, roll of the lost; nicht old timber bridge, bard, minstrel), Order 180; Schutzsatz: kein Relikt, Erbe, Überlebender, Beweis, Schatz oder Ort, bevor das Spiel ihn etabliert.",
+   "besitzstand": "Endkandidat Lorebook v0.15 auf experiment/211 d847e975 (Basis .286 bcfd7a58; erster Kandidat 8d6c0d52, GPT-Gegenreview GPT-L15-01–03 eingearbeitet), nicht abgenommen und nicht installiert; abschließendes GPT-Gegenreview ausstehend, Installation erst nach User26. L1 The Ash of the Bridge und L2 The Grey Ford Company als Überlieferungen mit mehreren Versionen und Trägern, enge Schlüssel mit organischem Erstanlass ohne Legendennamen (z. B. blackened beam und blackened old beam aus Brauch und Wahrzeichen von Ashbridge, called Ashbridge, ballad, roll of the lost; nicht old timber bridge, bard, minstrel), Order 180; Schutzsatz: kein Relikt, Erbe, Überlebender, Beweis, Schatz oder Ort, bevor das Spiel ihn etabliert.",
    "rest": "L0 und L3 mit I-P6; L4–L6 in Reserve; Weltwahrheit erst über G-L2/D3-Anker; Überreste als Weltanker (G-M1).",
    "beobachtung": "Forschung I: Es gibt heute keine einzige konkrete Legende im Bestand; Architektur G-L2/D3/B 3A ist geplant. Fachplan I §7: drei Stufen Überlieferung, Überreste und Legendenanker über D/G. L1/L2 früh, L0/L3 mit I-P6; keine automatische Hauptquest.",
    "bedingung": "Überlieferung zuerst L0–L3; tatsächliche Weltwahrheiten und einmalige Funde erst über D/G-Anker.",
@@ -13676,7 +13676,7 @@
    "spielerwunsch": "",
    "forschung": "I",
    "codebelege": [
-    "lorebook/Avereth_World_Lore_v0.15.json (experiment/211 23f1dbff)"
+    "lorebook/Avereth_World_Lore_v0.15.json (experiment/211 d847e975)"
    ],
    "siehe": [
     "WELT-24",
@@ -13727,7 +13727,7 @@
     "durch": "Nutzer (Forschung I, 30.11.2026)",
     "hinweis": "I-M1, I-M2, I-M3, I-M4, GPT-I-04 bestätigt; Planungsrichtung, keine Implementierungsfreigabe."
    },
-   "besitzstand": "Endkandidat Lorebook v0.15 auf experiment/211 23f1dbff (Basis .286 bcfd7a58; erster Kandidat 8d6c0d52, GPT-Gegenreview GPT-L15-01–03 eingearbeitet), nicht abgenommen und nicht installiert; abschließendes GPT-Gegenreview ausstehend, Installation erst nach User26. Acht Artkarten als Lore (Goblins, Kobolds, Ogres, Wolves, Boars, Crystal beetles and mineral slimes, River pike and eels, Snappers and water serpents) sowie The restless dead und Spirits: Körper, Sapienz als Tendenz getrennt vom Kampf, Sozialform, Bedarf, Zeichen, Verhältnis zu Menschen, Gründe gegen Kampf. Keine Werte, kein Event, Starterdungeons unverändert; Wildschweinkarte mit einem Regex-Schlüssel, der den Bridge-Ort „boar's head“ auslässt, ein echtes Wildschwein dort aber erkennt (GPT-L15-03).",
+   "besitzstand": "Endkandidat Lorebook v0.15 auf experiment/211 d847e975 (Basis .286 bcfd7a58; erster Kandidat 8d6c0d52, GPT-Gegenreview GPT-L15-01–03 eingearbeitet), nicht abgenommen und nicht installiert; abschließendes GPT-Gegenreview ausstehend, Installation erst nach User26. Acht Artkarten als Lore (Goblins, Kobolds, Ogres, Wolves, Boars, Crystal beetles and mineral slimes, River pike and eels, Snappers and water serpents) sowie The restless dead und Spirits: Körper, Sapienz als Tendenz getrennt vom Kampf, Sozialform, Bedarf, Zeichen, Verhältnis zu Menschen, Gründe gegen Kampf. Keine Werte, kein Event, Starterdungeons unverändert; Wildschweinkarte mit einem Regex-Schlüssel, der den Bridge-Ort „boar's head“ auslässt, ein echtes Wildschwein dort aber erkennt (GPT-L15-03).",
    "rest": "Abnahme und Installation; Brettschutz I-M4 Stufe 1 und mechanische Sapienz (M-S1/M-S2) nur mit eigenem Auftrag; weitere Arten bei Bedarf.",
    "beobachtung": "Fachplan I §9: mechanische Sapienz bei Bedarf, getrennt von Kampfverhalten und Körperplan; Starterdungeons mechanisch unverändert. Enger Board-Schutz als Vorstufe, keine Speziesimmunität.",
    "bedingung": "Lore zuerst bei wiederkehrenden Arten; mechanische M-S1/M-S2 bei natürlichem Bedarf und gesondertem Auftrag.",
@@ -13737,7 +13737,7 @@
    "forschung": "I",
    "codebelege": [
     "src/v4/envelope.js actorTraits (sapient = kind !== 'creature')",
-    "lorebook/Avereth_World_Lore_v0.15.json (experiment/211 23f1dbff)"
+    "lorebook/Avereth_World_Lore_v0.15.json (experiment/211 d847e975)"
    ],
    "siehe": [
     "WELT-08",

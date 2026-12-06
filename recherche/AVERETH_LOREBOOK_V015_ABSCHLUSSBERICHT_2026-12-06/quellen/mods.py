@@ -30,7 +30,8 @@ CONTENT = {
     20: R(("teachers, Skill Stones, rewards/Evolution, established self-development", "teachers, Skill Stones, rewards, established self-development")),
     # C2/C6/S11/S12: proof is what the engine names; one Guild settlement, no client bonus; private work is FREE HELP's
     # GPT-L15-02: Power Rank is the objective Evolution band, set by Level (canon, #11; engine rankOf), not fighting strength;
-    # the engine's registration line adds that the crystal reads it ("measured strength"); same length as before
+    # the engine's registration line adds that the crystal reads it ("measured strength"); +5 tokens against the candidate
+    # (a longer draft with "the Guild measures it" pushed the Dungeon canon #35 out of one guild scene and was dropped)
     26: R(
         ("is a person's objective Evolution state, with or without membership; the Guild cannot grant it.", "is a person's objective Evolution band, set by Level, with or without membership; the Guild cannot grant it."),
         ("""1. TAKING at a Guild front desk makes it active.

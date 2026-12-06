@@ -136,8 +136,9 @@ Millponds, ditches and slow rivers hold snapping turtles that lie still in the m
 # ---------------- legends (S1 tales only, ENT-216/291) ----------------
 dict(comment="LEGEND — The Ash of the Bridge (L1)", order=180,
  # GPT-L15-03: no "old timber bridge" (any wooden bridge; Ashbridge's bridge is stone with a blackened old beam, lore.json);
- # first discovery stays open through the landmark and through asking about the town's name
- keys=["blackened beam", "scorched beam", "burned bridge", "burnt bridge", "Ash of the Bridge", "called Ashbridge", "named Ashbridge"],
+ # first discovery stays open through the landmark (lore.json: "a blackened old beam", custom "the blackened beam") and through
+ # asking about the town's name
+ keys=["blackened beam", "blackened old beam", "scorched beam", "burned bridge", "burnt bridge", "Ash of the Bridge", "called Ashbridge", "named Ashbridge"],
  content="""LEGEND — THE ASH OF THE BRIDGE [TALES, NOT TRUTH]
 Ashbridge tells the story of its burned bridge in several ways. The town chronicle and the garrison say the defenders held the old timber bridge against the Dominion. Hunters and taverns say a dragon burned it, which is why returning hunters touch the blackened beam. Kobold traders say the ash was strewn on the river as an oath-sign. A visiting scholar insists the town is named for ash trees on the bank. No one agrees, and some questions may have no answer. A version comes up only when someone has a reason to tell it.
 No relic, heir, survivor, proof, treasure or place of this tale exists until play establishes it in the world; do not present one."""),

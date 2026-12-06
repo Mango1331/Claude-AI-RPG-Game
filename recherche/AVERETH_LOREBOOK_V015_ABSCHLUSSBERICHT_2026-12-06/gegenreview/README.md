@@ -1,16 +1,19 @@
 # Prüfläufe zum GPT-Gegenreview (GPT-L15-01 bis -03)
 
-Bericht §11. Beide Läufe arbeiteten gleich:
+Bericht §11. Alle drei Läufe arbeiteten gleich:
 - Unabhängige Prüfer suchen Befunde aus verschiedenen Blickwinkeln.
 - Ein eigener Gegenprüfer versucht jeden Befund zu widerlegen und schlägt „ändern“ oder „belassen“ vor.
 - Die Entscheidung habe ich danach selbst getroffen. Ich bin in einigen Fällen begründet abgewichen.
 
 Es gab keine Modellaufrufe mit Kosten im Produkt; die Prüfer lasen Lorebook, Vertrag, Engine-Code .286 und den Korpus.
 
+Lauf 3 fand eine echte Lücke im Lorebook: Das Wahrzeichen von Ashbridge in `lore.json` („a blackened old beam“) löste L1 nicht aus, weil ein Schlüssel aus mehreren Wörtern nur als zusammenhängende Zeichenfolge passt. `d847e975` ergänzt den Schlüssel `blackened old beam`. Die übrigen neun bestätigten Befunde betrafen nur die Dokumentation.
+
 | Datei | Gegenstand | Ergebnis der Gegenprüfung |
 |---|---|---|
 | `pruefung1_braeuche_kanon_trigger.json` | Kandidat `8d6c0d52`: Bräuche (Zugang, Gastrecht, Eide, Abgaben, Monsterverhalten, Religion), Power Rank, Trigger | 23 Befunde: 12 bestätigt, 11 widerlegt |
 | `pruefung2_endfassung.json` | Entwurf der Endfassung: Kanon/Engine, Trigger, Sprachqualität, Vollständigkeit | 8 Befunde: 4 bestätigt, 4 widerlegt |
+| `pruefung3_dokumentation.json` | Faktenprüfung von Bericht, `docs/LOREBOOK.md`, Projektstand und Register gegen Endfassung `23f1dbff`, Engine .286 und Messung | 20 Befunde: 10 bestätigt, 10 widerlegt; alle bestätigten behoben in `d847e975` und in diesem Bericht (§11.7) |
 
 Meine Entscheidungen, wo ich vom Vorschlag der Gegenprüfung abweiche oder ihn anders umsetze:
 

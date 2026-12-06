@@ -5,6 +5,7 @@ def p(label, bridge, narr, user, expect=(), forbid=(), cls='probe'):
                 messages=[dict(name=N, is_user=False, mes=narr), dict(name=A, is_user=True, mes=user)],
                 expect=list(expect), forbid=list(forbid))
 G = "Adventurers' Guild hall"
+B = "Inn with the painted boar's head"
 P = [
 # --- realm changes and arrivals ---
 p('realm change: Valedorn road toward Ashbridge', ['Valedorn Crown', "the King's road east of Alderwatch"],
@@ -93,7 +94,38 @@ p('counter: ordinary walk in the market', ['Caelreth', 'Glassmere', 'Glassmere m
 p('counter: royal court talk in Verdant Fang Court realm', ['Verdant Fang Court', 'border grove'],
   "A grey wolf watches from the notched stones at the edge of the border grove.", "I raise empty hands.",
   ['SUBCULTURE — Border groves', 'SPECIES — Wolves'], ['WORLD — Law', 'SUBCULTURE — The great houses'], 'counter'),
+# --- final pass after the GPT counter-review (GPT-L15-03) and §10.1 (class lore) ---
+p("L15-03 boar at the boar's head inn", ['Valedorn Crown', 'Alderwatch', B],
+  "A young boar has got into the inn yard; it scatters the hens and roots under the trough.", "I grab a stool and drive the boar out of the yard.",
+  ['SPECIES — Boars'], [], 'l15'),
+p("L15-03 counter: boar's head inn, no boar", ['Valedorn Crown', 'Alderwatch', B],
+  "The common room under the painted boar's head is warm; a girl brings bread and a jug of ale.", "I order stew and ask for a room.",
+  [], ['SPECIES — Boars'], 'l15'),
+p("L15-03 counter: boar's head named in a hunt", ['Valedorn Crown', 'Miller\'s Meadow'],
+  "Back at the Boar's Head they said three wild boars root in this meadow; turned earth runs along the hedge.", "I follow the turned earth.",
+  ['SPECIES — Boars'], [], 'l15'),
+p('L15-03 counter: any old timber bridge', ['Valedorn Crown', 'the old timber bridge over the Fenwater'],
+  "The old timber bridge creaks under the cart wheels; moss grows thick on its rails.", "I cross the old timber bridge carefully.",
+  [], ['LEGEND'], 'l15'),
+p('L15-03 counter: a bard in the common room', ['Valedorn Crown', 'Alderwatch', 'the Hearthstone'],
+  "The bard by the hearth finishes a drinking song and calls for more ale; the minstrel's boy passes the cap.", "I toss the bard a copper and ask about the road north.",
+  [], ['LEGEND'], 'l15'),
+p('L15-03 organic L2: a ballad of a company', ['Valedorn Crown', 'Alderwatch', 'the Hearthstone'],
+  "The minstrel lowers her voice for an old ballad about a company that rode west and never came home.", "Who were they?",
+  ['LEGEND — The Grey Ford Company'], ['LEGEND — The Ash'], 'l15'),
+p('L15-03 organic L2: roll of the lost in the Guild hall', ['Valedorn Crown', 'Alderwatch', G],
+  "Beside the board hangs a roll of the lost, names in faded ink; one block of names shares a single date.", "I ask the clerk about the names that share a date.",
+  ['LEGEND — The Grey Ford Company'], [], 'l15'),
+p("L15-03 organic L1: asking about the town's name", ['Duskreach', 'Ashbridge', 'Ashbridge gate'],
+  "Carts queue at the gate of Ashbridge; the bridge beyond is grey stone.", "Why is it called Ashbridge, anyway?",
+  ['LEGEND — The Ash of the Bridge'], [], 'l15'),
+p('class lore: asking about the Rogue path', ['Valedorn Crown', 'Alderwatch', G],
+  "An older adventurer with two knives at her belt watches Alaric practise in the yard.", "What does the Rogue path usually look like for someone who keeps at it?",
+  ['CLASS LORE — Rogues'], ['POWER — Class Evolution'], 'l15'),
+p('class lore counter: rogue wolf and a warrior at the gate', ['Duskreach', 'Ashbridge', 'Ashbridge gate'],
+  "A rogue wolf has been taking sheep; the warrior at the gate shrugs and points east.", "I ask the warrior where the wolf was last seen.",
+  ['SPECIES — Wolves'], ['CLASS LORE'], 'l15'),
 ]
-with open('/tmp/claude-0/s/852638095768/scratchpad/v015/probes.jsonl', 'w') as f:
+with open('/tmp/claude-0/s/852638095768/scratchpad/v015f/probes.jsonl', 'w') as f:
     for x in P: f.write(json.dumps(x, ensure_ascii=False) + '\n')
 print(len(P))

@@ -121,11 +121,11 @@ Nicht umgesetzt, weil es Mechanik oder eine eigene Freigabe braucht:
 ## 4. Triggerarchitektur
 
 - **Kein neuer konstanter Eintrag.** Die Kultur der Reiche steckt in den REALM-Einträgen, die die Bridge ohnehin auslöst (ENT-282).
-- **Detailkarten nur über eigene, natürliche Wörter**, nie über Reichs- oder Stadtnamen: `temple warden`, `ferryman`, `toll-keeper`, `oath-stone`, `border market`, `wayside shrine`, `magister`, `beacon`, `moot`, `Guild plate`, `registration`, Artnamen, `skeleton`, `ghoul`, `blackened beam`, `minstrel`, `ballad`.
+- **Detailkarten nur über eigene, natürliche Wörter**, nie über Reichs- oder Stadtnamen: `temple warden`, `ferryman`, `toll-keeper`, `oath-stone`, `border market`, `wayside shrine`, `magister`, `beacon`, `moot`, `Guild plate`, `registration`, Artnamen, `skeleton`, `ghoul`, `blackened beam`, `ballad` (Endfassung: ohne `minstrel`, `bard`, `old timber bridge`, §11.3).
   - Ein neuer Test sichert das ab: Bridge-Namen lösen nur Realm, Stadt und den Gildeneintrag aus.
 - **Bewusst ausgelassene Allerweltswörter:** `ghost`, `spirit`, `wisp`, `eel`, `peat`, `beast`, `animal`, `court`, `market`, `legend`, `trade`, `rank`.
   - Sie feuerten im Korpus auf bildhafte Sprache („ghost of a smile“, „high spirits“) oder auf Bridge-Orte („old eel-man's watch-hut“).
-- **Bridge-Ort mit Tiernamen:** Das Wirtshaus „with the painted boar's head“ ist ein Bridge-Ort. Die Wildschweinkarte hat deshalb den Sekundärschlüssel NOT_ANY `boar's head`. Im echten SillyTavern geprüft (§6).
+- **Bridge-Ort mit Tiernamen:** Das Wirtshaus „with the painted boar's head“ ist ein Bridge-Ort. Im Kandidaten `8d6c0d52` hatte die Wildschweinkarte deshalb den Sekundärschlüssel NOT_ANY `boar's head`; die Endfassung nutzt stattdessen einen Regex-Schlüssel, damit ein echtes Wildschwein an diesem Wirtshaus die Karte auslöst (§11.3). Beides im echten SillyTavern geprüft.
 - **Order als Vorrang:** Konkretes vor Gerüst. Gilde 275–290, Wardens 240, Welt 230–235, Arten 210–225, Teilkulturen 195–215, Legenden 180, Religionsgerüst 175.
   - Reicht das Budget nicht, fällt zuerst das allgemeine Gerüst weg, nicht die Szene.
 - Keine Rekursion, keine Mindestaktivierung, kein Umgehen des Budgets (`ignoreBudget` bleibt aus).
@@ -140,7 +140,7 @@ Geprüft wurde jeder der 50 Einträge gegen den Vertrag (`content/narrator/Avere
 
 | Eintrag | Befund | Änderung |
 |---|---|---|
-| #26 Guild (feuert in jedem Gildenhallen-Zug) | C2: Zeugen und Behörden „examine trophies and sign, seal or issue proof“. C6: Kundenbonus. S11/S12 doppelt | Ein Absatz: aktiv durch Annahme; niemand außerhalb der Gilde schließt oder zahlt; Abgabe an jeder Filiale; „checks the proof the engine names for it“; Gebühr 2 Silber. Power Rank „measured strength“ (Wortwahl der Gilde). −580 Zeichen |
+| #26 Guild (feuert in jedem Gildenhallen-Zug) | C2: Zeugen und Behörden „examine trophies and sign, seal or issue proof“. C6: Kundenbonus. S11/S12 doppelt | Ein Absatz: aktiv durch Annahme; niemand außerhalb der Gilde schließt oder zahlt; Abgabe an jeder Filiale; „checks the proof the engine names for it“; Gebühr 2 Silber. Power Rank im Kandidaten „measured strength“ (Wortwahl der Engine), in der Endfassung „objective Evolution band, set by Level“ (§11.2). −580 Zeichen |
 | #27 Promotion | C3: Späteinstieg mit Einstufungsprüfung, Ausnahmebeförderung | „Every new member registers as Novice … no placement examination and no shortcut“; Grundregel bleibt (die Engine nennt sie nur auf Nachfrage) |
 | #28 Boards | C1: Brett bleibt über Tage, andere nehmen Aufträge. C5/S13: Darstellungsregel gegen READS. C13: Auftragsarten | Brett je Gildentag, andere nehmen seine Aushänge nie, Arten wie die Engine (Jagd, Räumung, Ort erreichen, Gegenstand bergen) |
 | #22 Quest generation | C11: Erzähler erzeugt keine verfolgte Quest mehr (FREE HELP; Brett ist eine eigene Engine-Anfrage) | Auf NPC-Anliegen gekürzt; Schlüssel `quest board`/`job board` entfernt (feuerten in den knappsten Szenen) |
@@ -153,7 +153,7 @@ Geprüft wurde jeder der 50 Einträge gegen den Vertrag (`content/narrator/Avere
 
 Geprüft und belassen:
 - Doppelte Schutzsätze in #13, #21, #23, #24, #31, #36–#39 (S3, S5, S8, S14, S16–S20). Diese Einträge feuern im Korpus fast nie; die Ersparnis läge unter 1 Token je Generation. Ein naher Schutzsatz kann zudem verstärken.
-- #15–#19 (Evolutionskörper, feuern nie): Entscheidung offen (§10).
+- #15–#19 (Evolutionskörper, feuern nie): im Kandidaten belassen; in der Endfassung nach Nutzerbewertung zu Klassenwissen umgeschrieben (§10, §11.4).
 - Die Lücke der Stadt-Seeds (Spezialität, Wahrzeichen und Brauch nur im Ankunftszug) ist eine Designfrage und kein Widerspruch (ENT-380).
 
 ## 6. Messung v0.14 gegen v0.15
@@ -303,13 +303,17 @@ Gemessene Grundlage: SillyTavern 1.19.1, Preset „Avereth Narrator V4“, Konte
 
 Die Extension-Dateien selbst ändern sich nicht. Laufende Kampagnen brauchen nichts weiter; v0.15 wirkt ab dem nächsten Zug.
 
-## 10. Offene Fragen und spätere Optionen
+## 10. Offene Fragen: Bewertung durch den Nutzer (06.12.2026)
 
-1. **#15–#19 (Evolutionskörper Warrior, Mage, Guardian, Duelist, Ranger):** Sie dienten der Erzeugung von Evolutionsoptionen, die nur noch die Engine macht. Guardian, Duelist und Ranger sind keine Klassen von Regelwerk 2. Optionen: umformulieren zu Weltwissen über NPC-Pfade, oder streichen. Sie feuern im Korpus nie und kosten nichts.
-2. **Brettszenen:** Vorgelesene Bretter lösen mehrere Artkarten zugleich aus (13 Schnitte in 2.646 Generationen). Falls das stört: Budget 2.000 oder Artkarten erst ab der Spielernachricht (Sekundärschlüssel). Beides ist bewusst nicht umgesetzt.
-3. **Engine-Wochentag (ENT-279):** Heute rechnet das Modell den Wochentag aus „Day N“. Eine Engine-Zeile wäre verlässlicher und ist ein eigener Auftrag.
-4. **Festdaten (WELT-21):** Feste bleiben Erinnerung, bis die Engine eine Jahreszeit kennt.
-5. **Legenden L0/L3 (mit I-P6), L4–L6; Überreste als Weltanker (G-M1):** Reserve.
-6. **Namensregel im Vertrag:** Die Namensmuster stehen als Tendenz im Lorebook. Eine verbindliche Regel gegen wiederholte Modellnamen gehörte in den Vertrag und bräuchte eine eigene Freigabe.
-7. **Stadt-Seeds #47–#49:** Spezialität, Wahrzeichen und Brauch stehen nur im Ankunftszug (SETTLEMENT-Zeile). Ob die Seeds sie kurz wiederholen sollen, ist eine Designentscheidung (ENT-380).
-8. **Vertrag und Engine, außerhalb des Lorebooks** ([Teilbericht 03](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/teilberichte/03_bestand_gegen_vertrag_und_engine_286.md) N3): Die System-Brettkarte zeigt „quest level N“, während Lorebook und Vertrag das Level verborgen halten.
+Die Bewertung folgte dem GPT-Gegenreview. Die Fragen mit ihrer Begründung stehen in der [Kandidatenfassung dieses Berichts](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/c1eb0dc7/recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#10-offene-fragen-und-spätere-optionen). Nur Punkt 1 war ein Umsetzungsauftrag (§11.4); die Punkte 2–8 begründen keinen weiteren Implementierungsauftrag.
+
+| # | Frage | Bewertung | Folge |
+|---|---|---|---|
+| 1 | #15–#19 (Evolutionskörper Warrior, Mage, Guardian, Duelist, Ranger) | Bereinigen. Erzählerische Inhalte zu Kampfstilen, Spezialisierungen und möglichen Entwicklungspfaden erhalten; überholte Basisklassenregeln und Anweisungen zur eigenständigen Erzeugung von Evolutionsoptionen entfernen; keine Doppelung mit dem Klassenrahmen | umgesetzt im Endkandidaten (§11.4) |
+| 2 | Budgetschnitte in Brettszenen | Budget 1.800 und die bisherige Triggerarchitektur bleiben. Seltene Budgetschnitte unwichtiger Detailkarten sind akzeptabel | keine Änderung |
+| 3 | Wochentag als Engine-Zeile (ENT-279) | Bleibt eine spätere kleine Erweiterung gemäß ENT-279 | kein Auftrag |
+| 4 | Festdaten und Jahreszeiten (WELT-21) | Bleiben vorerst erzählerische Weltgestaltung | kein Auftrag |
+| 5 | Legenden L0/L3 (mit I-P6), L4–L6, Überreste als Weltanker (G-M1) | Entsprechend der bisherigen Fachplanung zurückgestellt | kein Auftrag |
+| 6 | Namensregel im Vertrag | Regionale Namensmuster zunächst natürlich erproben; keine zusätzliche Regel im Erzählervertrag | kein Auftrag |
+| 7 | Stadt-Seeds #47–#49 und SETTLEMENT-Zeile | Gemäß ENT-380 unverändert | keine Änderung |
+| 8 | „quest level N“ in der System-Brettkarte (Teilbericht 03, N3) | Das Questlevel darf dem Spieler im HUD als mechanische Information angezeigt werden. Erzählerische Aushänge und NPC-Dialoge verwenden weiterhin Quest Rank und qualitative Gefahrenbeschreibungen | keine Änderung erforderlich |

@@ -94,9 +94,25 @@ test('v0.15: the Lore Bridge names fire only realm, town and the Guild hall entr
     for (const e of entries.filter((x) => !/^(REALM|LOCATION SEED|CORE) — /.test(x.comment))) {
         for (const k of e.key) assert.ok(![...names].some((n) => n.toLowerCase() === k.toLowerCase()), `${e.comment}: "${k}" is a bridge name`);
     }
-    // a bridge site named after a creature: the inn's sign is no boar (selective NOT_ANY), a boar in the story is
+    // a bridge site named after a creature: the inn's sign is no boar (one regex key), a boar in the story is, at that inn too
+    const boar = (text) => fires(text).some((e) => e.comment === 'SPECIES — Boars');
     assert.deepEqual(fires("Alderwatch\nInn with the painted boar's head").map((e) => e.comment), ['REALM — Valedorn Crown', 'LOCATION SEED — Alderwatch']);
-    assert.ok(fires('A wild boar breaks from the brush.').some((e) => e.comment === 'SPECIES — Boars'));
+    assert.ok(!boar("We met at the Boar’s Head.") && boar('A wild boar breaks from the brush.') && boar('Boars root along the hedge.'));
+    assert.ok(boar("Alderwatch\nInn with the painted boar's head\nA young boar has got into the inn yard."), 'a boar at the inn of that name');
+    assert.ok(!boar("The Wild Boar's Head") && boar('a wild boar') && boar('An old tusker.'), 'no plain key undoes the exception');
+    // legends (GPT-L15-03): no wooden bridge or singer alone; the landmark, the town's name, a ballad or the Guild's roll of the lost
+    const legend = (text) => fires(text).filter((e) => e.comment.startsWith('LEGEND — ')).map((e) => e.comment);
+    assert.deepEqual(legend('The old timber bridge creaks. The bard by the hearth calls for ale; the minstrel passes the cap.'), []);
+    assert.deepEqual(legend('Why is it called Ashbridge?'), ['LEGEND — The Ash of the Bridge (L1)']);
+    assert.deepEqual(legend('an old blackened beam set into the parapet'), ['LEGEND — The Ash of the Bridge (L1)']);
+    assert.deepEqual(legend('She sings an old ballad.'), ['LEGEND — The Grey Ford Company (L2)']);
+    assert.deepEqual(legend('Beside the board hangs a roll of the lost.'), ['LEGEND — The Grey Ford Company (L2)']);
+    // class lore needs a class word: a rogue wolf or a warrior at the gate is no question about paths
+    assert.deepEqual(fires('A rogue wolf; the warrior at the gate; a mage light; a ranger of the woods.').filter((e) => e.comment.startsWith('CLASS LORE')), []);
+    assert.ok(fires('What does the Rogue path look like?').some((e) => e.comment === 'CLASS LORE — Rogues and duelists'));
+    // registration is where a class is named aloud (corpus: "register me as a Rogue")
+    assert.ok(fires('I ask the clerk to register me as a Rogue.').some((e) => e.comment === 'CLASS LORE — Rogues and duelists'));
+    assert.ok(fires('Sign me in as a Mage.').some((e) => e.comment === 'CLASS LORE — Mages'));
     // figurative words stay quiet: ghost of a smile, high spirits, a beast of a day, an animal noise
     assert.deepEqual(fires('the ghost of a smile, high spirits, a beast of a day, an animal noise, a wagon, the academy gate').map((e) => e.comment), []);
 });
@@ -121,4 +137,21 @@ test('v0.15: culture is tendency, legends are tales, and the Guild and board tex
     assert.match(entry('GUILD — Contract boards and Quest Ranks'), /never take a listing Alaric is shown/);
     assert.match(entry('GUILD — Promotion and placement'), /Every new member registers as Novice/);
     assert.doesNotMatch(entry('POWER — Class Evolution generation body'), /generate 2-4 plausible options/);
+    // GPT-L15-02: Power Rank is the objective Evolution band set by Level (canon, #11), not fighting strength
+    assert.match(entry("GUILD — Adventurers' Guild and rank systems"), /POWER RANK \(F \/ E \/ D \/ C \/ B \/ A \/ S\) is a person's objective Evolution band, set by Level, with or without membership; the Guild cannot grant it\./);
+    // GPT-L15-01: customs stay customs: no chit that passes the next toll, no curfew on the dead, no guaranteed outcome of a rite
+    assert.doesNotMatch(entry('SUBCULTURE — River folk: tolls, barges, ferries'), /lets a carter pass/);
+    assert.doesNotMatch(entry('WORLD — The restless dead'), /for good/);
+    assert.match(entry('CALENDAR — The common week'), /no trader or Guild hall need close/);
+    assert.doesNotMatch(entry('REALM — Valedorn Crown'), /without papers suspect/);
+    // the Guild's roll of the lost leaves the Grey Ford Company's fate open (L2: "marks them missing")
+    assert.doesNotMatch(entry('GUILD — Emblem, plate and hall customs'), /who died/);
+    // #15-#19 are world knowledge about fighting traditions, no evolution-option scaffolds and no Base Class rules (#13 has them)
+    const classLore = entries.filter((e) => e.comment.startsWith('CLASS LORE — '));
+    assert.equal(classLore.length, 5);
+    for (const e of classLore) {
+        assert.match(e.content, /\[WORLD KNOWLEDGE\]/, e.comment);
+        assert.doesNotMatch(e.content, /SCAFFOLD|Plausible axes|options|Favored Stats|STR\/|AGI\/|INT\/|VIT\/|druid/, e.comment);
+    }
+    assert.ok(!entries.some((e) => /EVOLUTION SEED BODY/.test(e.content)));
 });

@@ -304,8 +304,8 @@ Die Einträge stehen auf Position „Before Char Defs“ (0), also vor der Karte
 | Teilkulturen | Temple wardens, River folk, Great houses, Colleges and mage houses, Border groves, Marchers and east forts, Moor and hill folk, Hunters' lodges, Border markets and oath-stones; Custom: Country faith, Feasts of the year | eigene Wörter (`temple warden`, `ferryman`, `oath-stone`, `wayside shrine` …), nie Reichs- oder Stadtnamen |
 | Gilde und Kalender | Emblem, plate and hall customs (ENT-278; die Plakette ist das `Guild plate` der Engine); The common week (ENT-279, Day 1 = Hearthday, nur als Erzählwissen) | `registration`, `register`, `Guild plate` …; Wochentagsnamen, auch die irdischen |
 | Welt | The restless dead, Spirits | `skeleton`, `ghoul`, `undead` …; `ghosts`, `will-o'-the-wisp`, `apparition` … (nicht `ghost`, `spirit`, `wisp`) |
-| Arten | Goblins, Kobolds, Ogres, Wolves, Boars, Crystal beetles and mineral slimes, River pike and eels, Snappers and water serpents (ENT-299: Tendenzen; ENT-300: Sapienz getrennt vom Kampf) | Artnamen; Boars mit Sekundärschlüssel NOT_ANY `boar's head`, damit das Wirtshaus „with the painted boar's head“ der Bridge die Karte nicht auslöst |
-| Legenden | L1 The Ash of the Bridge, L2 The Grey Ford Company (ENT-291), als widersprüchliche Erzählungen, mit Schutzsatz „No relic, heir, survivor, proof, treasure or place of this tale exists until play establishes it in the world; do not present one.“ | `blackened beam`, `burned bridge` …; `Grey Ford`, `ballad`, `minstrel`, `bard` (natürlicher Anlass, kein Zwang) |
+| Arten | Goblins, Kobolds, Ogres, Wolves, Boars, Crystal beetles and mineral slimes, River pike and eels, Snappers and water serpents (ENT-299: Tendenzen; ENT-300: Sapienz getrennt vom Kampf) | Artnamen; Boars mit einem Regex-Schlüssel `/\bboars?\b(?!['’]s head)/i`: der Wirtshausname „with the painted boar's head“ (Bridge-Ort) löst die Karte nicht aus, ein echtes Wildschwein im selben Text schon, auch an diesem Wirtshaus |
+| Legenden | L1 The Ash of the Bridge, L2 The Grey Ford Company (ENT-291), als widersprüchliche Erzählungen, mit Schutzsatz „No relic, heir, survivor, proof, treasure or place of this tale exists until play establishes it in the world; do not present one.“ | `blackened beam`, `burned bridge`, `called Ashbridge` …; `Grey Ford`, `ballad`, `old song`, `roll of the lost` … (natürlicher Anlass ohne Kenntnis des Legendennamens; nicht `old timber bridge`, `bard`, `minstrel`) |
 
 L0, L3 und L4–L6 bleiben in Reserve (L0/L3 erst mit I-P6). Kein Eintrag ist konstant, rekursiv oder an Mindestaktivierungen gebunden.
 
@@ -317,11 +317,11 @@ L0, L3 und L4–L6 bleiben in Reserve (L0/L3 erst mit I-P6). Kein Eintrag ist ko
 | #1 CORE canon | „Quest or Class/Evolution theme“ → „an NPC's request“ | FREE HELP: nur Gildenverträge sind Quests; Klassen vergibt nur CLASS EVOLVED |
 | #6 Law | Schlüssel `court` → `law court`, `court of law`, `magistrate(s)` | `court` feuerte in jeder Szene im Verdant Fang Court (Bridge) |
 | #8 Material culture | Schlüssel `wagon` und der Satz über Briefe/Boten gestrichen | Straßenszenen ohne Bezug; Header nennt Briefe und Boten |
-| #14 Class Evolution | Generierungsanleitung für eigene Evolutionsoptionen gestrichen; beide Regelwerk-Sätze (Patch 9A) bleiben | Vertrag: nur CLASS EVOLVED gewährt eine Klasse; Regelwerk 1 kann nicht entwickeln (`state.js`) |
+| #14 Class Evolution | Generierungsanleitung für eigene Evolutionsoptionen gestrichen; beide Regelwerk-Sätze (Patch 9A) bleiben; POSSIBLE CLASS/CLASS EVOLVED nur genannt, nicht als zweite Vertragsregel | Vertrag: nur CLASS EVOLVED gewährt eine Klasse; Regelwerk 1 kann nicht entwickeln (`state.js`) |
 | #20 Skills | Schlüssel `academy`; „rewards/Evolution“ → „rewards“ | feuerte an Glassmere-Orten; Klassenevolution gibt keine Skills |
 | #22 Quest generation | auf NPC-Anliegen gekürzt; Schlüssel `quest board`/`job board` entfernt | der Erzähler legt keine verfolgte Quest an; das Brett erzeugt die Engine in einer eigenen Anfrage |
 | #25 Private work | Gildenauszahlungs- und XP-Sätze gestrichen, „unless the Guild evaluates or lists it“ gestrichen | doppelt (Vertrag, Engine-Zeilen) bzw. ohne Engine-Pfad |
-| #26 Guild | Abschnitt GUILD CONTRACTS von sechs Punkten auf einen Absatz; Nachweis ist, was die Engine nennt; keine Kundenboni; Power Rank „measured strength“ | Vertrag: „ask for nothing it does not name“; Bretter haben keine Bonuszeilen; feuert in jedem Gildenhallen-Zug (−580 Zeichen) |
+| #26 Guild | Abschnitt GUILD CONTRACTS von sechs Punkten auf einen Absatz; Nachweis ist, was die Engine nennt; keine Kundenboni; Power Rank ist das objektive, vom Level bestimmte Evolutionsband, das die Gilde nicht verleiht (GPT-L15-02) | Vertrag: „ask for nothing it does not name“; Bretter haben keine Bonuszeilen; feuert in jedem Gildenhallen-Zug (−580 Zeichen) |
 | #27 Promotion | Späteinstieg mit Einstufungsprüfung und Ausnahmebeförderung gestrichen; „Every new member registers as Novice“ | Engine registriert immer als Novice; Beförderung nur fünf volle Verträge + Power-Rang |
 | #28 Boards | neues Brett je Gildentag, andere nehmen seine Aushänge nie; Auftragsarten der Engine; Darstellungssatz gestrichen | `runtime.js`/`commands.js` (.281), `taken_by_others_pct_per_day: 0`, READS-Zeile |
 | #32 Monster ecology | Schlüssel `beast`, `animal` → `tame monster`, `Monster population` | feuerten auf gewöhnliche Prosa (74×/60× im Korpus) |
@@ -329,24 +329,41 @@ L0, L3 und L4–L6 bleiben in Reserve (L0/L3 erst mit I-P6). Kein Eintrag ist ko
 | #37 Loot | „Beyond the engine's LOOT, …“ | LOOT schreibt die Engine nach dem Kampf selbst gut |
 | #41 Travel | Satz zur Begegnungshäufigkeit gestrichen | Reiseereignisse entscheidet PULSE |
 | #47 Alderwatch | Erfindung eines Wirtschaftszwecks/Drucks gestrichen (ENT-380: nur bei Widerspruch) | Zweck und Druck liefert `lore.json` über die SETTLEMENT-Zeile |
+| #15–#19 Klassenkörper → CLASS LORE | Evolutions-Erzeugungsgerüste (Basisklasse, Lieblingswerte, „Plausible axes“, Anweisungen für Optionen) ersetzt durch Weltwissen: wer so kämpft, wofür erfahrene Kämpfer bekannt sind, wo man es lernt; #18 deckt Rogue und Duelist ab. Schlüssel: Klassenwort mit `class`/`path`/`evolution` oder `as a <Klasse>` (Registrierung: „register me as a Rogue“), nie das bloße Wort | Nutzerentscheidung nach dem GPT-Gegenreview; Optionen und Klassen vergibt nur die Engine (#14, Vertrag) |
 
-Geprüft und belassen: weitere doppelte Schutzsätze in #13, #21, #23, #24, #31, #36–#39 (feuern im Korpus fast nie; Ersparnis unter einem Token je Generation). #15–#19 (Evolutionskörper) bleiben bis zu einer eigenen Entscheidung.
+Geprüft und belassen: weitere doppelte Schutzsätze in #13, #21, #23, #24, #31, #36–#39 (feuern im Korpus fast nie; Ersparnis unter einem Token je Generation).
+
+### Abschluss nach dem GPT-Gegenreview (GPT-L15-01 bis -03)
+
+Gegenüber dem ersten Kandidaten `8d6c0d52` sind 22 Einträge geändert; Zahl, Order und Engine bleiben gleich. Ausführlich im Abschlussbericht §11.
+- **Bräuche ohne Anspruch, Garantie oder neues Hindernis (L15-01):**
+  - #51: Eine Zollmarke wird am nächsten Posten vorgezeigt und oft bestritten, berechtigt aber nicht zur Durchfahrt.
+  - #57: Gastrecht ist eine Erwartung, kein Kampfverbot.
+  - #42: Fremde ohne Papiere ernten misstrauische Blicke, keine Sperre.
+  - #50, #53, #54, #59, #61, #63, #67, #70: Gewohnheit oder mögliche Folge statt Regel bzw. Garantie.
+  - #14: kein Doppel der Vertragszeile 23.
+- **Power Rank (L15-02):** #26 „objective Evolution band, set by Level“. Die Registrierungszeile der Engine („measured strength“) bleibt und passt dazu: Die Gilde liest den Rang ab.
+- **Trigger (L15-03):**
+  - Wildschwein über einen Regex-Schlüssel statt NOT_ANY, ohne den Klartextschlüssel `wild boar` (er hätte „Wild Boar's Head“ wieder ausgelöst).
+  - L1 ohne `old timber bridge`, mit `called/named Ashbridge`.
+  - L2 ohne `bard`/`minstrel`, mit `old song(s)` und `roll of the lost`. #60 nennt die „roll of the lost“ der Gildenhallen, und „lost“ lässt das Schicksal der Kompanie offen.
 
 ### Messung (`tools/lorebook_corpus_audit.mjs`, SillyTavern-1.19.1-Regeln, Budget 1.800, Tiefe 2, cl100k + 6)
 
-Korpus: 2.646 echte Erzähler-Generationen aus 29 Läufen .263–.285 (Nutzerläufe U17–U25, ABC/OPT/NAT-Serien), mit Chat nach `projectPromptHistory` und den Bridge-Schlüsseln. Der Simulator gibt den echten World-Info-Block in 1.054 von 1.054 geprüften Generationen bytegleich wieder.
+Korpus: 2.646 echte Erzähler-Generationen aus 29 Läufen .263–.285 (Nutzerläufe U17–U25, ABC/OPT/NAT-Serien), mit Chat nach `projectPromptHistory` und den Bridge-Schlüsseln. Der Simulator gibt den in den Läufen aufgezeichneten World-Info-Block (v0.14, ohne Cap) in 2.574 von 2.574 Generationen bytegleich wieder.
 
-| | v0.14 | v0.15 |
-|---|---|---|
-| Einträge / konstant | 50 / ≈ 362 Token | 75 / ≈ 337 Token |
-| World Info je Generation (cl100k) | Ø 700, max 1.783 | Ø 733, max 1.785 |
-| dasselbe in Engine-Schätzung (Zeichen/4,3) | Ø 773, p95 1.397, max 1.979 | Ø 793, p95 1.386, max 1.937 |
-| aktive Einträge | Ø 4,00 | Ø 4,21 |
-| Generationen mit Budgetschnitt | 6 (9 Einträge) | 13 (20 Einträge), alle in Gildenszenen mit Brettlesung |
+| | v0.14 | Kandidat `8d6c0d52` | v0.15 Endfassung |
+|---|---|---|---|
+| Einträge / konstant | 50 / ≈ 362 Token | 75 / ≈ 337 Token | 75 / ≈ 337 Token |
+| World Info je Generation (cl100k) | Ø 700, max 1.783 | Ø 733, max 1.785 | Ø 735, max 1.791 |
+| dasselbe in Engine-Schätzung (Zeichen/4,3) | Ø 773, p95 1.397, max 1.979 | Ø 793, p95 1.386, max 1.937 | Ø 795, p95 1.390, max 1.940 |
+| aktive Einträge | Ø 4,00 | Ø 4,21 | Ø 4,21 |
+| Generationen mit Budgetschnitt | 6 (9 Einträge) | 13 (20 Einträge) | 14 (21 Einträge), alle in Gildenszenen mit Brettlesung |
+| Proben (37) | 10 | 30 | 37 |
 
-Mehrlast **+33 Token je Generation** (cl100k): Reichsbräuche +66, neue Karten +47, Einsparungen −80 (Kern −20, Schlüsselkorrekturen −36, Gilde/Quest −24). Verdrängt werden in den 13 Schnitt-Generationen der Religionsrahmen (#5, Order 175) und einzelne Artkarten. Der Dungeon-Kanon (#35), den v0.14 dreimal verlor, bleibt jetzt drin. 27 Proben (Reichswechsel, Gilde, Kampf, Dungeon, Gespräch, Gegenproben) bestehen alle. Mit Budget 2.000 bleiben 3 Schnitt-Generationen, bei +1 Token im Mittel.
+Mehrlast des Kandidaten **+33 Token je Generation** (cl100k): Reichsbräuche +66, neue Karten +47, Einsparungen −80 (Kern −20, Schlüsselkorrekturen −36, Gilde/Quest −24). Die Endfassung kostet +2 Token mehr (Bräuche ohne Anspruch, Power-Rank-Definition), also **+35** gegenüber v0.14. Verdrängt werden in den Schnitt-Generationen der Religionsrahmen (#5, Order 175, 12×) und einzelne Artkarten. Der Dungeon-Kanon (#35), den v0.14 dreimal verlor, bleibt drin. Mit Budget 2.000 blieben im Kandidaten 3 Schnitt-Generationen, bei +1 Token im Mittel. Die 37 Proben: Reichswechsel, Gilde, Kampf, Dungeon, Gespräch und Gegenproben, dazu zehn zum GPT-Gegenreview (Wildschwein am Wirtshaus „Boar's Head“, Holzbrücke, Barde, Ballade, „roll of the lost“, Frage nach dem Stadtnamen Ashbridge, Rogue-Pfad, „rogue wolf“). v0.14 kennt die neuen Karten nicht; der Kandidat scheitert an den sieben Fällen, die GPT-L15-03 und die Klassenkarten betreffen.
 
-Echter SillyTavern 1.19.1 (isolierte Sandbox, Mock-Provider, `campaign_current` 70/70): Der gesendete World-Info-Block entspricht in jeder Erzähleranfrage den Einträgen in Einfügereihenfolge und ist identisch mit `tools/wi_sim.mjs` (`tools/lorebook_st_check.mjs`). Das gilt auch mit Probesätzen für Art-, Kultur-, Kalender- und Legendenkarten und für die Sperre „boar's head“.
+Echter SillyTavern 1.19.1 (isolierte Sandbox, Mock-Provider, `campaign_current` 70/70): Der gesendete World-Info-Block entspricht in jeder Erzähleranfrage den Einträgen in Einfügereihenfolge und ist identisch mit `tools/wi_sim.mjs` (`tools/lorebook_st_check.mjs`). Das gilt auch mit Probesätzen für Art-, Kultur-, Kalender-, Legenden- und Klassenkarten und für den Regex-Schlüssel der Wildschweinkarte (Wirtshausschild allein still, Wildschwein am Wirtshaus aktiv).
 
 ### Werkzeuge
 
@@ -390,12 +407,12 @@ Echter SillyTavern 1.19.1 (isolierte Sandbox, Mock-Provider, `campaign_current` 
 - die Welt von v0.14/v0.15 (Produktinhalte): fünf Großmächte, drei Startstädte, Ortsbaum einer neuen Kampagne, Dungeon-Kanon, höchstens 80 Einträge;
 - keine Allerweltsschlüssel;
 - Realm und Stadt in jedem echten Zug in Ashbridge, keine Gildenregeln im Wald, der Brett-Eintrag am Aushang (Testruns 2–4, mit `tests/legacy_world.json`);
-- v0.15: Bridge-Namen lösen nur Realm, Stadt und den Gildeneintrag aus; kein Detail-Eintrag hat einen Reichs- oder Stadtnamen als Schlüssel; das Wirtshaus „boar's head“ löst keine Artkarte aus; bildhafte Wörter bleiben still;
-- v0.15: Reichsbräuche als Tendenz, Legenden mit Schutzsatz, keine irdischen Wochentage, Gilden- und Bretttext passend zur Engine .286.
+- v0.15: Bridge-Namen lösen nur Realm, Stadt und den Gildeneintrag aus; kein Detail-Eintrag hat einen Reichs- oder Stadtnamen als Schlüssel; das Wirtshaus „boar's head“ löst keine Artkarte aus, ein Wildschwein an diesem Wirtshaus schon; Holzbrücke, Barde und Spielmann allein lösen keine Legende aus, Wahrzeichen, Stadtname, Ballade und „roll of the lost“ schon; Klassenkarten brauchen ein Klassenwort mit `path`/`class` oder „as a …“; bildhafte Wörter bleiben still;
+- v0.15: Reichsbräuche als Tendenz, Legenden mit Schutzsatz, keine irdischen Wochentage, Gilden- und Bretttext passend zur Engine .286, Power Rank als vom Level bestimmtes Evolutionsband, Bräuche ohne Anspruch oder Garantie (GPT-L15-01), Klassenkarten ohne Evolutionsgerüst und Basisklassenwerte.
 
 ## Bewusst offen
 
 - ~~**Aushang als Engine-Zustand**~~: in Runtime V4 (4.0) gebaut: Aushänge sind kanonische Quests der Engine, vom Board-Generator erzeugt, bevor sie gezeigt werden (`src/v4/guild.js`).
 - ~~**Gilden-Rang als Zustand und Beförderungsprüfung**~~: in Runtime V4 gebaut: Mitgliedschaft, Rang und abgeleitete Eignung (fünf Verträge des Rangs, Power-Rang-Minimum) in `src/v4/guild.js`.
 - **Themen-Schlüssel in der Bridge:** erst, wenn Einträge nachweislich fehlen.
-- **v0.15, spätere Optionen mit Mechanik:** Wochentag als Engine-Zeile (ENT-279), Festdaten mit Jahreszeiten (WELT-21), Brettschutz I-M4 Stufe 1, Legenden L0/L3 mit I-P6, Namensregel im Vertrag; #15–#19 als Weltwissen über NPC-Pfade oder streichen.
+- **v0.15, nach Nutzerbewertung vom 06.12.2026 kein Auftrag:** Wochentag als Engine-Zeile bleibt eine spätere kleine Erweiterung (ENT-279); Feste und Jahreszeiten bleiben Erzählwissen (WELT-21); Legenden L0/L3 (mit I-P6) und L4–L6 nach Fachplan zurückgestellt; regionale Namensmuster werden zuerst natürlich erprobt, keine Namensregel im Vertrag; Budget 1.800 und Triggerarchitektur bleiben, seltene Schnitte unwichtiger Detailkarten sind akzeptiert; Stadt-Seeds und SETTLEMENT-Zeile unverändert (ENT-380); das Questlevel darf im HUD stehen, Aushänge und NPC-Dialoge sprechen von Quest Rank und Gefahr. Brettschutz I-M4 Stufe 1 und mechanische Sapienz bleiben spätere Optionen mit eigenem Auftrag.

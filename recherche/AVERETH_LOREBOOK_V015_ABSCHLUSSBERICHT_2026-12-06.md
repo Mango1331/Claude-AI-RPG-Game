@@ -24,6 +24,7 @@ Belege und Skripte: [Belegordner](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12
   - ruhelose Tote und Geister;
   - acht Artkarten für wiederkehrende Monster;
   - die Legenden L1 und L2 als widersprüchliche Erzählungen.
+
 Die folgenden Zahlen zu Last und Prüfung gelten für den ersten Kandidaten `8d6c0d52`; die Zahlen der Endfassung stehen im letzten Punkt und in §11.6.
 
 - **Lastziel weit unterschritten (Kandidat):** +33 Token je Erzählergeneration im Mittel (cl100k, 2.646 echte Generationen). Ziel waren ≤ 100–150.
@@ -129,7 +130,7 @@ Nicht umgesetzt, weil es Mechanik oder eine eigene Freigabe braucht:
 - **Bewusst ausgelassene Allerweltswörter:** `ghost`, `spirit`, `wisp`, `eel`, `peat`, `beast`, `animal`, `court`, `market`, `legend`, `trade`, `rank`.
   - Sie feuerten im Korpus auf bildhafte Sprache („ghost of a smile“, „high spirits“) oder auf Bridge-Orte („old eel-man's watch-hut“).
 - **Bridge-Ort mit Tiernamen:** Das Wirtshaus „with the painted boar's head“ ist ein Bridge-Ort. Im Kandidaten `8d6c0d52` hatte die Wildschweinkarte deshalb den Sekundärschlüssel NOT_ANY `boar's head`; die Endfassung nutzt stattdessen einen Regex-Schlüssel, damit ein echtes Wildschwein an diesem Wirtshaus die Karte auslöst (§11.3). Beides im echten SillyTavern geprüft.
-- **Order als Vorrang:** Konkretes vor Gerüst. Gilde 275–290, Wardens 240, Welt 230–235, Arten 210–225, Teilkulturen 195–215, Legenden und Religionsgerüst 180, Geschichts-, Kultur- und Reisegerüst 175.
+- **Order als Vorrang:** Konkretes vor Gerüst. Gilde 260–290, Wardens 240, neue Weltkarten (Tote, Geister, Woche) 230–235, Arten 210–225, Teilkulturen 200–215, Landfrömmigkeit und Feste 190–195, Legenden und Religionsgerüst 180, Geschichts-, Kultur- und Reisegerüst 175.
   - Reicht das Budget nicht, fällt zuerst das allgemeine Gerüst weg, nicht die Szene.
 - Keine Rekursion, keine Mindestaktivierung, kein Umgehen des Budgets (`ignoreBudget` bleibt aus).
 
@@ -491,5 +492,9 @@ Nach Szene (Engine-Schätzung, Ø; Kandidat → Endfassung): Stadt 762 → 764, 
 - **Endfassung:** `avereth-engine/lorebook/Avereth_World_Lore_v0.15.json` in Commit [`d847e975`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d847e9751d08ce7ad946064c18e2214652d85322) auf `experiment/211-openrouter-helper-single-runner` (Git-Blob `09a48c83`). Das ist der verifizierte endgültige Commit für das abschließende GPT-Gegenreview.
 - **Änderungen gegenüber dem ersten Kandidaten:** `git diff 8d6c0d52 d847e975 -- avereth-engine/lorebook avereth-engine/tests/unit/lorebook.test.js avereth-engine/docs/LOREBOOK.md`.
 - **Faktenprüfung (Prüflauf 3):** 20 Befunde zu Bericht, `docs/LOREBOOK.md`, Projektstand und Register, 10 bestätigt und behoben: das Engine-Zitat in §11.2, Order 180 für #5 (§4, §6, §11.6), die Kennzeichnung der Kandidatenzahlen in §1, der Wahrzeichen-Schlüssel für L1, die Liste der verdrängten Einträge, Ø 735 in der Einrichtungstabelle, die Remote-Zeile im Projektstand und ein Quellkommentar ([Ergebnis](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/gegenreview/pruefung3_dokumentation.json)).
+- **Abschlussprüfung (Prüflauf 4):** Zwei unabhängige Prüfer gingen über `d847e975` und die Doku-Korrekturen, jeder Befund wurde gegengeprüft ([Ergebnis](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/gegenreview/pruefung4_endkandidat.json)).
+  - Bestätigt: Der Lorebook-Diff gegenüber `23f1dbff` betrifft nur die Schlüssel von #73. Der neue Schlüssel löst L1 auf dem Wahrzeichen aus und sonst nichts. Der Test prüft, was er nennt. Engine-Zitate, Order-Werte, Schnittzahlen, Commits, Git-Blobs, Links und die Herkunft der ST-Läufe stimmen. `src/` und `content/` sind gegenüber `bcfd7a58` unverändert. Ein Prüfer ließ zusätzlich die vollständige Testsuite laufen: 4.176 von 4.176.
+  - Behoben: Umfangssatz im Projektstand (der Branch enthält auch die Messwerkzeuge in `tools/`), eine fehlende Leerzeile in §1, zwei ältere Order-Bereiche in §4.
+  - Widerlegt: zwei Befunde, begründet im [Belegordner](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/gegenreview/README.md).
 - **Bausteine:** [Quellen](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/quellen/); `build.py` erzeugt die Datei bytegleich aus v0.14 `bcfd7a58`. Messung, Proben und Prüfläufe liegen im [Belegordner](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/README.md).
 - **Status:** nicht installiert und nicht freigegeben. Der laufende User26-Test bleibt unberührt.

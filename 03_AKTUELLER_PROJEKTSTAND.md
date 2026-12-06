@@ -6,13 +6,13 @@
 
 ## Verifizierte Referenzen
 
-Remote-Abgleich (06.12.2026): main vor dieser Dokumentation `c1eb0dc7`; einziger fortlaufender Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` auf `d847e975` (Lorebook-Endkandidat v0.15, nur Lorebook, Tests und Doku über `bcfd7a58`). Testkandidat für User26 bleibt `bcfd7a58`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
+Remote-Abgleich (06.12.2026): main vor dieser Dokumentation `c1eb0dc7`; einziger fortlaufender Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` auf `d847e975` (Lorebook-Endkandidat v0.15; über `bcfd7a58` nur Lorebook, Tests, Messwerkzeuge in `tools/` und Doku, `src/` und `content/` unverändert). Testkandidat für User26 bleibt `bcfd7a58`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
 
 | Zweck | Belegter Stand |
 |---|---|
 | Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` |
 | Technisch abgenommener und GPT-geprüfter Testkandidat | **[`.286 · bcfd7a58`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/bcfd7a58ceea147e98042579f993fde5d3c99a9f)** |
-| Lorebook-Endkandidat v0.15 | [`d847e975`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d847e9751d08ce7ad946064c18e2214652d85322) auf dem Entwicklungsbranch (über `23f1dbff` und dem ersten Kandidaten `8d6c0d52`, Basis `bcfd7a58`): nur Lorebook, Tests und Doku, Engine unverändert `.286`. GPT-Gegenreview GPT-L15-01–03 und Nutzerbewertung der offenen Fragen eingearbeitet; nicht abgenommen und nicht installiert; abschließendes GPT-Gegenreview ausstehend. User26 bleibt auf `bcfd7a58` mit Lorebook v0.14. [Abschlussbericht §11](recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#11-abschluss-nach-dem-gpt-gegenreview-06122026) |
+| Lorebook-Endkandidat v0.15 | [`d847e975`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d847e9751d08ce7ad946064c18e2214652d85322) auf dem Entwicklungsbranch (über `23f1dbff` und dem ersten Kandidaten `8d6c0d52`, Basis `bcfd7a58`): nur Lorebook, Tests, Messwerkzeuge in `tools/` und Doku; `src/` und `content/` unverändert, Engine `.286`. GPT-Gegenreview GPT-L15-01–03 und Nutzerbewertung der offenen Fragen eingearbeitet; nicht abgenommen und nicht installiert; abschließendes GPT-Gegenreview ausstehend. User26 bleibt auf `bcfd7a58` mit Lorebook v0.14. [Abschlussbericht §11](recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md#11-abschluss-nach-dem-gpt-gegenreview-06122026) |
 | Persönlicher Test | User26 auf `bcfd7a58` vorgesehen; GPT-GO, Nutzerauftrag zur Vorbereitung. Installation/Runbeginn noch nicht belegt. Keine allgemeine Produkt-/Beta-Freigabe. |
 | Engine / Verträge | `4.3.0-c.6.6.286`; Planner `plan-c0.6`, Extractor `extract-5.32`, Erzählerkarte `4.3.0-c.6.6.282` |
 | Replay-Referenz | `851cb84a` (.286), durch Restpatch unverändert gültig; 2235 Batch-/298 Modern-Fälle |

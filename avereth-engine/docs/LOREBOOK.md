@@ -1,4 +1,6 @@
-# Welt-Lore als SillyTavern-Lorebook (v0.14)
+# Welt-Lore als SillyTavern-Lorebook (v0.15)
+
+**Aktuell:** `lorebook/Avereth_World_Lore_v0.15.json` (75 Einträge, Kandidat seit Build-Basis .286). Was v0.15 ändert, steht unter [Änderungen v0.14 → v0.15](#änderungen-v014--v015-weltlore-build-basis-286). v0.14 bleibt über ihre Git-Referenz erhalten (`git show bcfd7a58:avereth-engine/lorebook/Avereth_World_Lore_v0.14.json`). Die Abschnitte bis v0.14 sind Entstehungsgeschichte.
 
 **Ausgangspunkt:** ChatGPTs Architekturvorschlag v0.10b (66 World-Info-Einträge und ein Handoff mit 7 Architekturfragen). Er wurde als externe Review behandelt und gegen drei Quellen geprüft:
 - den Engine-Code;
@@ -13,7 +15,7 @@
 |---|---|
 | **Engine** (`content/`, `src/`) | Mechanik, Zustand, Würfe, NPC-Wissen, Quests, Coin, XP. Dazu der **strukturelle Welt-Index** in `lore.json`: Orte und Realms mit ID, Name, Art und Realm-Zuordnung. Ihn braucht der Code: Startort, Reisen, Namensauflösung, Header, Validierung. |
 | **Lorebook** (Character Lore der Erzähler-Karte) | beschreibende Welt: Grundlagen, Realms, Städte, Gesellschaft, Rang-Systeme der Gilde. Dazu Generierungsgerüste für Quests, Siedlungen, NPCs, Monster, Dungeons und Klassen-Evolutionen. Es ist **Erzählerwissen**, kein NPC-Wissen. |
-| **Erzähler / Megumin** | konkrete Prosa und lokale Erfindung innerhalb dieser Grenzen |
+| **Erzähler** | konkrete Prosa und lokale Erfindung innerhalb dieser Grenzen |
 
 Der Erzählervertrag und der Engine-Block gehen dem Lorebook vor. Eintrag „CORE — Canon“ sagt das in jedem Zug.
 
@@ -22,14 +24,14 @@ Der Erzählervertrag und der Engine-Block gehen dem Lorebook vor. Eintrag „COR
 **Keine doppelte Lore.** Ist an der Erzähler-Karte ein Lorebook verknüpft (SillyTavern speichert es in `data.extensions.world`), lässt die Engine ihre eigene LORE-Sektion weg. Einstellung „World lore“: `Auto` (Standard), `Card lorebook` oder `Engine`. Die Statuszeile zeigt die aktive Quelle. Die 17 Engine-Texte (Lore v0.8, in v0.14 an die kleinere Welt angepasst) bleiben als Rückfall für Setups ohne Lorebook erhalten.
 
 **Lore-Bridge (0 Token).** Vor jeder Generierung setzt die Extension einen zweiten Extension-Prompt:
-- Inhalt: nur der Name des aktuellen Realms und der aktuellen Stadt, etwa `Duskreach` und `Ashbridge`;
+- Inhalt: der Name des aktuellen Realms, der aktuellen Stadt und (seit V4) des aktuellen Ortes, etwa `Valedorn Crown`, `Alderwatch`, `Adventurers' Guild hall` (`src/context.js` `loreKeys`); ein Extension-Prompt, die Namen durch Zeilenumbrüche getrennt;
 - Position `NONE` (−1): SillyTavern fügt ihn **nie** in den Prompt ein;
 - `scan = true`: World Info durchsucht ihn trotzdem (`checkWorldInfo` → `buffer.addInject`).
 
 Belege aus dem Quellcode: `getExtensionPromptByName` liefert den Text unabhängig von der Position, und `openai.js` fügt nur IN_CHAT, BEFORE_PROMPT und IN_PROMPT ein. Die Interceptors laufen vor dem World-Info-Scan; die Schlüssel sind also aktuell. Realm und Stadt sind damit in jedem Zug aktiv, auch wenn keine Tracker-Box den Ort nennt (in Testrun 3 fehlten die Boxen in 5 von 14 Antworten). Themen-Schlüssel kommen weiter aus Spielernachricht und Erzählung. Die Bridge schickt keinen Engine-Zustand, weil Wörter wie Rank, Quest oder Coin sonst dauernd Einträge auslösen würden.
 
 **Quest-XP und Quest Rank** (der „kritische Konflikt“ des Handoffs): gewählt ist Option B mit Rang-Prüfung.
-- Core #25 bleibt unverändert (Quest-XP = Recommended Level × 10 × Typ).
+- Core #25 bleibt unverändert (Stand v0.11: Quest-XP = Recommended Level × 10 × Typ; heute `content/rules.json` `quest_base_per_level` × Typ).
 - Das Level ist die **versteckte XP-Basis** im Fakten-Report. Es erscheint nie in der Geschichte, auf Aushängen oder in NPC-Sätzen.
 - Gilden-Aufträge tragen zusätzlich `rank` (Novice … Legend). Die Engine speichert und zeigt ihn (`QUEST OFFERED — … (Novice · Hesta)`, `#quests`).
 - Die Engine prüft, dass das Level im Band des Rangs liegt: Novice = Power Rank F = Level 1–14 … Legend = S = 90+. Beispiel: „Novice“ mit Level 20 wird mit Korrektur abgelehnt.
@@ -288,24 +290,90 @@ Nach jedem Patch beginnt ein neuer Lauf. Deshalb gibt es keine Kompatibilität f
 
 Die Einträge stehen auf Position „Before Char Defs“ (0), also vor der Kartenbeschreibung mit dem Erzählervertrag, und wechseln von Zug zu Zug. Der Prompt-Cache eines Anbieters bricht deshalb schon an dieser Stelle ab. v0.14 senkt nur die Last. Die Einträge hinter den Vertrag zu legen, wäre ein eigener Umbau mit Messung.
 
+**v0.15-Prüfung (06.12.2026):** Das Preset „Avereth Narrator V4 - Card before Lore“ tauscht nur World Info und Kartenbeschreibung. Der gemeinsame Präfix benachbarter Erzähleranfragen stiege dadurch von etwa 25 % auf 72 %. Auf der genutzten Featherless-Route melden aber alle 94 Erzähleranfragen mit Nutzungsblock aus .276–.284 `cached_tokens: 0`, auch bei stabilem Präfix. Deshalb bleibt das Standard-Preset. Ein Wechsel kommt nur nach einer ENT-257-Messung auf einer Route mit echten Cache-Treffern in Frage, dann per Umsortieren im Prompt Manager, nicht per Import (der Import setzt Streaming und andere Profilwerte zurück).
+
+## Änderungen v0.14 → v0.15 (Weltlore, Build-Basis .286)
+
+**Ziel:** Die Welt um die fünf Großmächte erweitern (Kultur, Lebensweise, Bauweise, Namen, Glaube, Teilkulturen, Arten wiederkehrender Monster, zwei frühe Legenden), ohne Mechanik zu ändern. Pro Generation soll im Mittel kaum mehr Lore geladen werden. Grundlage sind Fachplan I und die Entscheidungen ENT-278 bis ENT-301 (Register WELT-29, WELT-30, MON-09). Engine, Lore Bridge, Erzählervertrag und Preset bleiben unverändert. Der Abschlussbericht mit allen Messungen liegt im Dokumentationsrepository: `recherche/AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md`.
+
+### Neue Inhalte (25 Einträge, uid 50–74)
+
+| Art | Einträge | Auslöser |
+|---|---|---|
+| Reichsbräuche | in den fünf REALM-Einträgen je ein Absatz „WAYS (tendencies, not rules)“: Bauweise, was ein Versprechen gültig macht, wonach Fremde gefragt werden, Haltung zu Abenteurern, Namensmuster mit Beispielen | wie bisher die Bridge (Realm); kein neuer konstanter Eintrag |
+| Teilkulturen | Temple wardens, River folk, Great houses, Colleges and mage houses, Border groves, Marchers and east forts, Moor and hill folk, Hunters' lodges, Border markets and oath-stones; Custom: Country faith, Feasts of the year | eigene Wörter (`temple warden`, `ferryman`, `oath-stone`, `wayside shrine` …), nie Reichs- oder Stadtnamen |
+| Gilde und Kalender | Emblem, plate and hall customs (ENT-278; die Plakette ist das `Guild plate` der Engine); The common week (ENT-279, Day 1 = Hearthday, nur als Erzählwissen) | `registration`, `register`, `Guild plate` …; Wochentagsnamen, auch die irdischen |
+| Welt | The restless dead, Spirits | `skeleton`, `ghoul`, `undead` …; `ghosts`, `will-o'-the-wisp`, `apparition` … (nicht `ghost`, `spirit`, `wisp`) |
+| Arten | Goblins, Kobolds, Ogres, Wolves, Boars, Crystal beetles and mineral slimes, River pike and eels, Snappers and water serpents (ENT-299: Tendenzen; ENT-300: Sapienz getrennt vom Kampf) | Artnamen; Boars mit Sekundärschlüssel NOT_ANY `boar's head`, damit das Wirtshaus „with the painted boar's head“ der Bridge die Karte nicht auslöst |
+| Legenden | L1 The Ash of the Bridge, L2 The Grey Ford Company (ENT-291), als widersprüchliche Erzählungen, mit Schutzsatz „No relic, heir, survivor, proof, treasure or place of this tale exists until play establishes it in the world; do not present one.“ | `blackened beam`, `burned bridge` …; `Grey Ford`, `ballad`, `minstrel`, `bard` (natürlicher Anlass, kein Zwang) |
+
+L0, L3 und L4–L6 bleiben in Reserve (L0/L3 erst mit I-P6). Kein Eintrag ist konstant, rekursiv oder an Mindestaktivierungen gebunden.
+
+### Korrekturen am Bestand (geprüft gegen Vertrag und Engine .286)
+
+| Eintrag | Änderung | Grund |
+|---|---|---|
+| #0 CORE identity | Satz „Material culture …“ gestrichen | steht jeden Zug in der Setting-Zeile des Engine-Headers (`src/context.js`) |
+| #1 CORE canon | „Quest or Class/Evolution theme“ → „an NPC's request“ | FREE HELP: nur Gildenverträge sind Quests; Klassen vergibt nur CLASS EVOLVED |
+| #6 Law | Schlüssel `court` → `law court`, `court of law`, `magistrate(s)` | `court` feuerte in jeder Szene im Verdant Fang Court (Bridge) |
+| #8 Material culture | Schlüssel `wagon` und der Satz über Briefe/Boten gestrichen | Straßenszenen ohne Bezug; Header nennt Briefe und Boten |
+| #14 Class Evolution | Generierungsanleitung für eigene Evolutionsoptionen gestrichen; beide Regelwerk-Sätze (Patch 9A) bleiben | Vertrag: nur CLASS EVOLVED gewährt eine Klasse; Regelwerk 1 kann nicht entwickeln (`state.js`) |
+| #20 Skills | Schlüssel `academy`; „rewards/Evolution“ → „rewards“ | feuerte an Glassmere-Orten; Klassenevolution gibt keine Skills |
+| #22 Quest generation | auf NPC-Anliegen gekürzt; Schlüssel `quest board`/`job board` entfernt | der Erzähler legt keine verfolgte Quest an; das Brett erzeugt die Engine in einer eigenen Anfrage |
+| #25 Private work | Gildenauszahlungs- und XP-Sätze gestrichen, „unless the Guild evaluates or lists it“ gestrichen | doppelt (Vertrag, Engine-Zeilen) bzw. ohne Engine-Pfad |
+| #26 Guild | Abschnitt GUILD CONTRACTS von sechs Punkten auf einen Absatz; Nachweis ist, was die Engine nennt; keine Kundenboni; Power Rank „measured strength“ | Vertrag: „ask for nothing it does not name“; Bretter haben keine Bonuszeilen; feuert in jedem Gildenhallen-Zug (−580 Zeichen) |
+| #27 Promotion | Späteinstieg mit Einstufungsprüfung und Ausnahmebeförderung gestrichen; „Every new member registers as Novice“ | Engine registriert immer als Novice; Beförderung nur fünf volle Verträge + Power-Rang |
+| #28 Boards | neues Brett je Gildentag, andere nehmen seine Aushänge nie; Auftragsarten der Engine; Darstellungssatz gestrichen | `runtime.js`/`commands.js` (.281), `taken_by_others_pct_per_day: 0`, READS-Zeile |
+| #32 Monster ecology | Schlüssel `beast`, `animal` → `tame monster`, `Monster population` | feuerten auf gewöhnliche Prosa (74×/60× im Korpus) |
+| #35 Dungeons | Beispiel „Goblin Warrens F–D … third level“ → Spinnennest; Gebührensatz gestrichen | glich dem Content-Dungeon Mossback Warrens (F–E, zwei Ebenen) |
+| #37 Loot | „Beyond the engine's LOOT, …“ | LOOT schreibt die Engine nach dem Kampf selbst gut |
+| #41 Travel | Satz zur Begegnungshäufigkeit gestrichen | Reiseereignisse entscheidet PULSE |
+| #47 Alderwatch | Erfindung eines Wirtschaftszwecks/Drucks gestrichen (ENT-380: nur bei Widerspruch) | Zweck und Druck liefert `lore.json` über die SETTLEMENT-Zeile |
+
+Geprüft und belassen: weitere doppelte Schutzsätze in #13, #21, #23, #24, #31, #36–#39 (feuern im Korpus fast nie; Ersparnis unter einem Token je Generation). #15–#19 (Evolutionskörper) bleiben bis zu einer eigenen Entscheidung.
+
+### Messung (`tools/lorebook_corpus_audit.mjs`, SillyTavern-1.19.1-Regeln, Budget 1.800, Tiefe 2, cl100k + 6)
+
+Korpus: 2.646 echte Erzähler-Generationen aus 29 Läufen .263–.285 (Nutzerläufe U17–U25, ABC/OPT/NAT-Serien), mit Chat nach `projectPromptHistory` und den Bridge-Schlüsseln. Der Simulator gibt den echten World-Info-Block in 1.054 von 1.054 geprüften Generationen bytegleich wieder.
+
+| | v0.14 | v0.15 |
+|---|---|---|
+| Einträge / konstant | 50 / ≈ 362 Token | 75 / ≈ 337 Token |
+| World Info je Generation (cl100k) | Ø 700, max 1.783 | Ø 733, max 1.785 |
+| dasselbe in Engine-Schätzung (Zeichen/4,3) | Ø 773, p95 1.397, max 1.979 | Ø 793, p95 1.386, max 1.937 |
+| aktive Einträge | Ø 4,00 | Ø 4,21 |
+| Generationen mit Budgetschnitt | 6 (9 Einträge) | 13 (20 Einträge), alle in Gildenszenen mit Brettlesung |
+
+Mehrlast **+33 Token je Generation** (cl100k): Reichsbräuche +66, neue Karten +47, Einsparungen −80 (Kern −20, Schlüsselkorrekturen −36, Gilde/Quest −24). Verdrängt werden in den 13 Schnitt-Generationen der Religionsrahmen (#5, Order 175) und einzelne Artkarten. Der Dungeon-Kanon (#35), den v0.14 dreimal verlor, bleibt jetzt drin. 27 Proben (Reichswechsel, Gilde, Kampf, Dungeon, Gespräch, Gegenproben) bestehen alle. Mit Budget 2.000 bleiben 3 Schnitt-Generationen, bei +1 Token im Mittel.
+
+Echter SillyTavern 1.19.1 (isolierte Sandbox, Mock-Provider, `campaign_current` 70/70): Der gesendete World-Info-Block entspricht in jeder Erzähleranfrage den Einträgen in Einfügereihenfolge und ist identisch mit `tools/wi_sim.mjs` (`tools/lorebook_st_check.mjs`). Das gilt auch mit Probesätzen für Art-, Kultur-, Kalender- und Legendenkarten und für die Sperre „boar's head“.
+
+### Werkzeuge
+
+- `tools/wi_sim.mjs`: an SillyTavern 1.19.1 angeglichen (Namenspräfix, System-Nachrichten außerhalb der Tiefe, Bridge als ein Extension-Prompt, Sekundärschlüssel, Budget mit Tokenzähler und Overhead, Gruppen, Mindestaktivierungen).
+- `tools/lorebook_audit.mjs`: scannt wie SillyTavern (Namen, versteckte `#`-Befehle und System-Panels zählen nicht).
+- `tools/lorebook_corpus_audit.mjs` (neu): v0.14 gegen v0.15 über einen Korpus echter Generationen und Proben; cl100k über `js-tiktoken`, falls installiert (keine Abhängigkeit der Engine).
+- `tools/lorebook_st_check.mjs` (neu) mit den Schaltern `AVERETH_LOREBOOK_DUMP=1` und `AVERETH_LOREBOOK_PROBE=<json>` in `tools/st_live/run_c.mjs`: vergleicht den echten World-Info-Block der Mock-Smokes mit dem Simulator.
+
 ## Einrichtung in SillyTavern
 
-1. World Info → Import → `lorebook/Avereth_World_Lore_v0.14.json` (eine ältere Version vorher löschen).
+1. World Info → Import → `lorebook/Avereth_World_Lore_v0.15.json`. Die ältere Version vorher löschen oder von der Karte lösen, damit nicht zwei Fassungen aktiv sind.
 2. Charakterkarte → Globus-Symbol → das Lorebook als **Character Lore** verknüpfen, also nicht global aktivieren.
 3. World-Info-Einstellungen:
 
-   | Einstellung | Wert |
-   |---|---|
-   | Scan Depth | 2 |
-   | Budget Cap | 1.800 Token |
-   | Context % | unkritisch, weil der Cap greift |
-   | Recursive Scan | aus |
-   | Match whole words | an |
-   | Case-sensitive | aus |
-   | Alert on overflow | im Test an |
-   | Vektor-Suche | aus |
+   | Einstellung | Wert | Begründung (SillyTavern 1.19.1) |
+   |---|---|---|
+   | Scan Depth | 2 | Spielernachricht und letzte Erzählung; die Bridge zählt nicht zur Tiefe |
+   | Budget Cap | 1.800 Token | gezählt mit cl100k + 6 je Eintrag; Mittel ≈ 733, Schnitte in 0,5 % der Generationen; 2.000 wäre die geprüfte Alternative |
+   | Context % | 25 (Standard) | Budget = min(25 % von (Kontext − Antwort), Cap); bei 4.096 Antwort-Token erst unter ≈ 11.300 Token Kontext kleiner als der Cap |
+   | Min Activations | 0 | ab 3 kann es das Budget überschreiten und tiefer scannen |
+   | Recursive Scan | aus | ohne Wirkung: alle Einträge haben „Prevent further recursion“ |
+   | Match whole words / Case-sensitive | an / aus | ohne Wirkung: jeder Eintrag setzt beides selbst |
+   | Include Names | an (Standard) | die Proben und Messungen setzen die Namenspräfixe voraus |
+   | Alert on overflow | im Test an | |
+   | Vektor-Suche | aus | |
 
-4. Avereth-Einstellung „World lore“ auf `Auto` lassen. Die Statuszeile zeigt dann `lore: World Info (Avereth World Lore v0.14)`.
+4. Avereth-Einstellung „World lore“ auf `Auto` lassen. Die Statuszeile zeigt dann `lore: World Info (Avereth World Lore v0.15)`.
 5. Ab v0.14 in der Begrüßung (First Message v0.4) die Ortszeile auf die drei Startstädte kürzen:
 
    ```
@@ -316,15 +384,18 @@ Die Einträge stehen auf Position „Before Char Defs“ (0), also vor der Karte
 
 ## Nach Änderungen am Lorebook
 
-`node tools/lorebook_audit.mjs [budget] [depth]` zeigt je Zug, welche Einträge feuern (mit auslösendem Schlüssel) und was das Budget abschneidet. `tests/unit/lorebook.test.js` prüft fünf Dinge:
+`node tools/lorebook_audit.mjs [budget] [depth] [lorebook]` zeigt je Zug der Testrun-Fixtures, welche Einträge feuern (mit auslösendem Schlüssel) und was das Budget abschneidet. `node tools/lorebook_corpus_audit.mjs --corpus <jsonl> --book alt.json,neu.json [--probes <jsonl>]` vergleicht zwei Fassungen über echte Generationen. `tests/unit/lorebook.test.js` prüft:
 - keine Rekursion;
 - Namen passend zur Bridge;
-- die Welt von v0.14 (Produktinhalte): fünf Großmächte, drei Startstädte, Ortsbaum einer neuen Kampagne, Dungeon-Kanon, höchstens 55 Einträge;
+- die Welt von v0.14/v0.15 (Produktinhalte): fünf Großmächte, drei Startstädte, Ortsbaum einer neuen Kampagne, Dungeon-Kanon, höchstens 80 Einträge;
 - keine Allerweltsschlüssel;
-- Realm und Stadt in jedem echten Zug in Ashbridge, keine Gildenregeln im Wald, Quest-Gerüste am Aushang (Testruns 2–4, mit `tests/legacy_world.json`).
+- Realm und Stadt in jedem echten Zug in Ashbridge, keine Gildenregeln im Wald, der Brett-Eintrag am Aushang (Testruns 2–4, mit `tests/legacy_world.json`);
+- v0.15: Bridge-Namen lösen nur Realm, Stadt und den Gildeneintrag aus; kein Detail-Eintrag hat einen Reichs- oder Stadtnamen als Schlüssel; das Wirtshaus „boar's head“ löst keine Artkarte aus; bildhafte Wörter bleiben still;
+- v0.15: Reichsbräuche als Tendenz, Legenden mit Schutzsatz, keine irdischen Wochentage, Gilden- und Bretttext passend zur Engine .286.
 
 ## Bewusst offen
 
 - ~~**Aushang als Engine-Zustand**~~: in Runtime V4 (4.0) gebaut: Aushänge sind kanonische Quests der Engine, vom Board-Generator erzeugt, bevor sie gezeigt werden (`src/v4/guild.js`).
 - ~~**Gilden-Rang als Zustand und Beförderungsprüfung**~~: in Runtime V4 gebaut: Mitgliedschaft, Rang und abgeleitete Eignung (fünf Verträge des Rangs, Power-Rang-Minimum) in `src/v4/guild.js`.
 - **Themen-Schlüssel in der Bridge:** erst, wenn Einträge nachweislich fehlen.
+- **v0.15, spätere Optionen mit Mechanik:** Wochentag als Engine-Zeile (ENT-279), Festdaten mit Jahreszeiten (WELT-21), Brettschutz I-M4 Stufe 1, Legenden L0/L3 mit I-P6, Namensregel im Vertrag; #15–#19 als Weltwissen über NPC-Pfade oder streichen.

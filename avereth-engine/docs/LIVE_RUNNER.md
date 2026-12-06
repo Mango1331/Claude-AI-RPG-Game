@@ -347,7 +347,7 @@ Eine URL mit Zugangsdaten (`user:pw@`, `?key=`) bricht den Import ab, ob `custom
 - In die Instanz kommen:
   - die Erweiterung aus diesem Repo;
   - die Karte: Name und Begrüßung aus dem Profil, als Beschreibung der Erzählervertrag dieses Builds;
-  - Lorebook v0.14 und Preset dieses Builds;
+  - Lorebook v0.15 und Preset dieses Builds;
   - `settings.json` aus den Standardwerten der Instanz plus dem Import;
   - `secrets.json` mit dem Schlüssel aus der Umgebungsvariable.
 - **Streaming ist aus**, damit SillyTavern jede Antwort loggt. Die Inhalte ändert das nicht, nur die Anzeige.

@@ -36,7 +36,7 @@ import { pilot01Turns, pilot01Smoke } from './pilot01_smoke.mjs';
 import { continuityTurns, continuitySmoke, continuityAnswer } from './continuity_smoke.mjs';
 // Live SillyTavern smoke for prototype C (docs/PROTOTYPE_C.md): the planner path in a real SillyTavern (tested with
 // 1.19.0), set up as tools/st_live/run_v4.mjs sets up Runtime V4 (card with the V4 contract, preset "Avereth Narrator V4",
-// Lorebook v0.14, Chat Completion source "Custom" in front of a mock provider on port 5001, a dummy key in SillyTavern's
+// Lorebook v0.15, Chat Completion source "Custom" in front of a mock provider on port 5001, a dummy key in SillyTavern's
 // secrets file). The run switches the planner on in the extension's settings panel, as a player does, and plays a Mage
 // into a fight with three barkscorpions through the known failure classes: "I Fire Lance Barkscorpion B" (an alias A
 // books as a silent Basic Attack), a misspelled skill the planner left without a skill (the safety catch asks), a skill
@@ -69,10 +69,11 @@ const ST = process.env.AVERETH_ST_DIR;
 assertSandbox(ST);
 const ENGINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const USER = path.join(ST, 'data/default-user');
+const lorebookProbe = { n: 0, lines: process.env.AVERETH_LOREBOOK_PROBE ? JSON.parse(fs.readFileSync(process.env.AVERETH_LOREBOOK_PROBE, 'utf8')) : [] };
 const HERE = outputDir(ST, process.env.AVERETH_ST_OUT, path.join(ST, 'avereth_live_smoke_c')); // inside the sandbox only
 fs.mkdirSync(HERE, { recursive: true });
 const CARD = 'Avereth V4';
-const WORLD = 'Avereth World Lore v0.14';
+const WORLD = 'Avereth World Lore v0.15';
 const PRESET = 'Avereth Narrator V4';
 const DUMMY_KEY = 'smoke-not-a-real-key';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -126,7 +127,7 @@ fs.writeFileSync(path.join(USER, `characters/${CARD}.png`), Buffer.concat([
     chunk('IDAT', zlib.deflateSync(Buffer.from([0, 60, 60, 90, 255]))), chunk('IEND', Buffer.alloc(0)),
 ]));
 fs.rmSync(path.join(USER, 'chats', CARD), { recursive: true, force: true }); // a fresh campaign chat
-fs.copyFileSync(path.join(ENGINE, 'lorebook/Avereth_World_Lore_v0.14.json'), path.join(USER, 'worlds', `${WORLD}.json`));
+fs.copyFileSync(path.join(ENGINE, 'lorebook/Avereth_World_Lore_v0.15.json'), path.join(USER, 'worlds', `${WORLD}.json`));
 fs.copyFileSync(path.join(ENGINE, `presets/${PRESET}.json`), path.join(USER, `OpenAI Settings/${PRESET}.json`));
 const ext = path.join(USER, 'extensions/avereth-engine');
 fs.rmSync(ext, { recursive: true, force: true });
@@ -221,6 +222,10 @@ const mock = http.createServer(async (req, res) => {
         text = t ? (n > 1 && t.swipe ? t.swipe : t.reply || 'The world waits.') : 'The world waits.';
     }
     text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? growthResponse(purpose,j) ?? peopleResponse(purpose,j) ?? fixResponse(purpose,j) ?? campaign277Response(purpose,j) ?? campaign278Response(purpose,j) ?? line279Response(purpose,j) ?? campaignBaseResponse(purpose,j) ?? text;
+    // Lorebook probe (v0.15, tools/lorebook_st_check.mjs): AVERETH_LOREBOOK_PROBE names a JSON list of sentences; the k-th
+    // narrator answer ends with sentence k (round robin), so the next request's World Info scan meets their keys. Only for
+    // that check: the smoke's own text checks may then fail.
+    if (process.env.AVERETH_LOREBOOK_PROBE && purpose === 'narrator' && text) { lorebookProbe.n += 1; text = `${text}\n\n${lorebookProbe.lines[(lorebookProbe.n - 1) % lorebookProbe.lines.length]}`; }
     if (process.env.AVERETH_SMOKE_EMPTY_NARRATOR === '1' && purpose === 'narrator' && lastUser.includes(TURNS[0].player) && narrated.get('burrow') === 1) text = '';
     const probe = probeMode || financeMode || fetchProbeMode || stealthProbeMode;
     if (probeMode && ((purpose === 'plan' && users.includes('FAILSOFT_PLANNER')) || purpose === 'extract')) text='{bad';
@@ -849,6 +854,9 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
 // a check without a boolean result (an undefined drops out of the JSON) is reported as failed by its name
 for (const [k, v] of Object.entries(checks)) if (typeof v !== 'boolean') { console.log(`CHECK WITHOUT A BOOLEAN RESULT: ${k}=${String(v)} (counted as failed)`); checks[k] = false; }
 fs.writeFileSync(path.join(HERE, 'result.json'), JSON.stringify({ checks, toggle, steps, status, calls: calls.map((c) => ({ purpose: c.purpose, mockMs: c.durationMs, finished: c.finished, stream: c.stream, temperature: c.temperature, max_tokens: c.maxTokens, auth: c.auth ? 'Bearer <dummy>' : null, n: c.messages.length, lastUser: c.lastUser.slice(-80) })), keyInBrowser, pageErrors, injectedSaveErrors }, null, 1));
+// Lorebook check (v0.15): with AVERETH_LOREBOOK_DUMP=1 (not an AVERETH_SMOKE_ switch: isolated.mjs passes it through) the narrator requests as SillyTavern sent them (World Info
+// block included) go to narrator_prompts.json in the sandbox output, for tools/lorebook_st_check.mjs
+if (process.env.AVERETH_LOREBOOK_DUMP === '1') fs.writeFileSync(path.join(HERE, 'narrator_prompts.json'), JSON.stringify(narr.map((c) => ({ lastUser: c.lastUser, messages: c.messages })), null, 1));
 fs.writeFileSync(path.join(HERE, 'planner_alias_request.json'), JSON.stringify(plans[1]?.messages || [], null, 1));
 fs.writeFileSync(path.join(HERE, 'narrator_world_request.json'), JSON.stringify(narratorFor('world')[0]?.messages || [], null, 1));
 console.log(JSON.stringify(checks, null, 1));

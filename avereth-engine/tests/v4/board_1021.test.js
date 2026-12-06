@@ -73,7 +73,7 @@ test('World Info 21.10: in the Guild hall the Lore Bridge names realm, town and 
     const keys = loreKeys(s, content);
     assert.deepEqual(keys, ['Valedorn Crown', 'Alderwatch', "Adventurers' Guild hall"]);
     // the board turn as SillyTavern scans it (depth 2, cap 1,800, the recommended settings in docs/LOREBOOK.md)
-    const book = loadLorebook(path.join(ROOT, 'lorebook/Avereth_World_Lore_v0.14.json'));
+    const book = loadLorebook(path.join(ROOT, 'lorebook/Avereth_World_Lore_v0.15.json'));
     const msgs = [...fx.messages.map((m) => m.mes), '*i nod and then walk over to the quest board and look at it*'];
     const r = activate(book, msgs, { depth: 2, budget: 1800, inject: keys });
     const kept = r.kept.map((x) => x.e.comment);

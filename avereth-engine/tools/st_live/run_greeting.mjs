@@ -36,7 +36,7 @@ const HERE = outputDir(ST, process.env.AVERETH_ST_OUT, path.join(ST, 'avereth_gr
 const CHATS = Number(process.env.AVERETH_GREETING_CHATS || 3);
 fs.mkdirSync(HERE, { recursive: true });
 const CARD = 'Avereth Macro Greeting';
-const WORLD = 'Avereth World Lore v0.14';
+const WORLD = 'Avereth World Lore v0.15';
 const PRESET = 'Avereth Narrator V4';
 const USERNAME = 'Alaric Red';
 const DUMMY_KEY = 'smoke-not-a-real-key';
@@ -61,7 +61,7 @@ fs.writeFileSync(path.join(USER, `characters/${CARD}.png`), Buffer.concat([
     chunk('IDAT', zlib.deflateSync(Buffer.from([0, 60, 60, 90, 255]))), chunk('IEND', Buffer.alloc(0)),
 ]));
 fs.rmSync(path.join(USER, 'chats', CARD), { recursive: true, force: true });
-fs.copyFileSync(path.join(ENGINE, 'lorebook/Avereth_World_Lore_v0.14.json'), path.join(USER, 'worlds', `${WORLD}.json`));
+fs.copyFileSync(path.join(ENGINE, 'lorebook/Avereth_World_Lore_v0.15.json'), path.join(USER, 'worlds', `${WORLD}.json`));
 fs.copyFileSync(path.join(ENGINE, `presets/${PRESET}.json`), path.join(USER, `OpenAI Settings/${PRESET}.json`));
 const ext = path.join(USER, 'extensions/avereth-engine');
 fs.rmSync(ext, { recursive: true, force: true });

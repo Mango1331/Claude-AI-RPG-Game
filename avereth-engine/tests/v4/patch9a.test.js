@@ -479,7 +479,7 @@ test('9A review: in a legacy campaign a person established elsewhere is created 
 
 test('9A review: the lorebook class entries tell the rulesets apart by the engine\'s mark; a legacy campaign\'s PC line carries none, so its five-class milestones stand', async () => {
     const { pcLine } = await import('../../src/context.js');
-    const book = JSON.parse(fs.readFileSync(path.join(ROOT, 'lorebook/Avereth_World_Lore_v0.14.json'), 'utf8'));
+    const book = JSON.parse(fs.readFileSync(path.join(ROOT, 'lorebook/Avereth_World_Lore_v0.15.json'), 'utf8'));
     const entry = (c) => Object.values(book.entries).find((e) => e.comment === c).content;
     const frame = entry('POWER — Class framework');
     const evo = entry('POWER — Class Evolution generation body');

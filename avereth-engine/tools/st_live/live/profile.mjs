@@ -12,8 +12,8 @@ import { Guard, ENGINE } from './lib.mjs';
 import { secretKeyOf, PRESET_TO_SETTINGS } from './import_profile.mjs';
 
 export const DEFAULT_CARD = 'Avereth V4';
-export const WORLD = 'Avereth World Lore v0.14';
-export const WORLD_FILE = path.join(ENGINE, 'lorebook', 'Avereth_World_Lore_v0.14.json');
+export const WORLD = 'Avereth World Lore v0.15';
+export const WORLD_FILE = path.join(ENGINE, 'lorebook', 'Avereth_World_Lore_v0.15.json');
 export const CONTRACT_FILE = path.join(ENGINE, 'content', 'narrator', 'Avereth_Narrator_Contract_v4.txt');
 // the runner's own greeting when the profile has no Avereth card (the selftest; README: First Message v0.4 sets the city
 // by its Location line)

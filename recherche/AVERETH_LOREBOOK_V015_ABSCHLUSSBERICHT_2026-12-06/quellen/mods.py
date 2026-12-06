@@ -29,9 +29,10 @@ CONTENT = {
     # N2: a class evolution grants no extra Skill (contract)
     20: R(("teachers, Skill Stones, rewards/Evolution, established self-development", "teachers, Skill Stones, rewards, established self-development")),
     # C2/C6/S11/S12: proof is what the engine names; one Guild settlement, no client bonus; private work is FREE HELP's
-    # N1: Power Rank is measured strength (the Guild's own words)
+    # GPT-L15-02: Power Rank is the objective Evolution band, set by Level (canon, #11; engine rankOf), not fighting strength;
+    # the engine's registration line adds that the crystal reads it ("measured strength"); same length as before
     26: R(
-        ("is a person's objective Evolution state, with or without membership", "is a person's measured strength, with or without membership"),
+        ("is a person's objective Evolution state, with or without membership; the Guild cannot grant it.", "is a person's objective Evolution band, set by Level, with or without membership; the Guild cannot grant it."),
         ("""1. TAKING at a Guild front desk makes it active.
 2. THE WORK happens in the world; clients, witnesses and local authorities may inform, grant access, examine trophies and sign, seal or issue proof.
 3. LOCAL CONFIRMATION IS PROOF, NOT COMPLETION: nobody outside the Guild closes a Guild contract or pays its reward.
@@ -75,7 +76,7 @@ EXCEPTIONAL PROMOTION of an existing member may reduce the Quest count only for 
 # C4: the engine offers and confirms class evolutions; the narrator generates no options (contract: only CLASS EVOLVED
 # grants a class; ruleset 1 cannot evolve, state.js class.evolved). The two ruleset sentences stay (Patch 9A, legacy #class).
 CONTENT[14] = {'content': """CLASS EVOLUTION [CANON FRAME]
-Under the three-class rules (the engine's line for Alaric marks his class "(three-class rules)") Class Evolution is due at Power Rank milestones. Only F to E at Level 15 is implemented: the engine offers alternatives as POSSIBLE CLASS, the player alone chooses, and only CLASS EVOLVED confirms one. In a campaign without that mark (begun with the five older Base Classes) the standard milestones are Levels 15/30/45/60/75/90 for E/D/C/B/A/S; there, too, nothing evolves until the engine block names it. Never invent options, acquired classes, traits, free Skills or free stats for him.
+Under the three-class rules (the engine's line for Alaric marks his class "(three-class rules)") Class Evolution is due at Power Rank milestones. Only F to E at Level 15 is implemented, through the engine's POSSIBLE CLASS and CLASS EVOLVED. In a campaign without that mark (begun with the five older Base Classes) the standard milestones are Levels 15/30/45/60/75/90 for E/D/C/B/A/S; there, too, nothing evolves until the engine block names it. Never invent options, acquired classes, traits, free Skills or free stats for him.
 
 In the world, Evolutions are not a fixed prewritten tree: a path deepens from what a person actually trained, used and survived, stays recognizably descended from it, and a rare path needs rare established conditions."""}
 
@@ -103,3 +104,30 @@ for _uid, _m in CONTENT.items():
             MODS[_uid].setdefault('replace', []).extend(_v)
         else:
             MODS[_uid][_k] = _v
+
+# ---- final pass (06.12.2026): user decision on report §10.1 — #15-#19 become world knowledge about fighting traditions ----
+# keys: a class word with class/path/evolution, or "as a <Class>" (registration: "register me as a Rogue"); never the bare word
+CLASS_LORE = {
+15: dict(comment="CLASS LORE — Warriors", order=210,
+ keys=["Warrior class", "Warrior path", "Warrior evolution", "as a Warrior"],
+ content="""CLASS LORE — WARRIORS [WORLD KNOWLEDGE]
+Warriors are the most common trained fighters: soldiers, guards, house sword-lines, mercenaries and monster hunters. Seasoned ones are known for what they kept doing: holding a line with shield and formation, mastering one weapon family, breaking lines with momentum, outlasting a stronger foe, turning force back with guard-breaking counters, or leading others, a name only those others can give. Valedorn drills in companies, Duskreach learns in garrisons and on hunts. A worn grip or an old wound says more than a title."""),
+16: dict(comment="CLASS LORE — Mages", order=210,
+ keys=["Mage class", "Mage path", "Mage evolution", "as a Mage"],
+ content="""CLASS LORE — MAGES [WORLD KNOWLEDGE]
+Mages shape mana by will and study. Many learn in Caelreth's colleges and mage houses, others from a single master, a few alone and badly. A mage is known for what they practised for years, not for one spell: a favoured element or force, wards and barriers, control of a battlefield and of space, casting on the move, or ritual and research. Tells: a focus never put down, ink on the fingers, a held breath before casting, grey exhaustion after heavy work."""),
+17: dict(comment="CLASS LORE — Guardians and protectors", order=210,
+ keys=["Guardian class", "Guardian path", "Guardian evolution", "as a Guardian"],
+ content="""CLASS LORE — GUARDIANS AND PROTECTORS [WORLD KNOWLEDGE]
+Protecting is a calling of its own: bodyguards, caravan and temple guards, wall wardens and shield-bearers who stand where others shelter. Seasoned protectors differ in how they protect: sheer endurance, keeping one charge alive, punishing whoever strikes past them, mastery of shield and armour, blocking a way, or wards for the few with magic. Their reputation rests on who came home, not on what they killed."""),
+18: dict(comment="CLASS LORE — Rogues and duelists", order=210,
+ keys=["Rogue class", "Rogue path", "Rogue evolution", "as a Rogue", "Duelist class", "Duelist path", "Duelist evolution", "as a Duelist", "fencing school", "fencing salle"],
+ content="""CLASS LORE — ROGUES AND DUELISTS [WORLD KNOWLEDGE]
+Light blades and footwork serve scouts, couriers, thief-takers, salle fencers, sellswords and thieves alike; the word "Rogue" says nothing about honesty. Seasoned ones are known for precision at weak points, slipping in and out of reach, counters and parries, feints and tempo, or a flurry of quick cuts. Caelreth and Valedorn keep fencing salles for the well-born; in Duskreach the same skills are learned in alleys, on patrol and in the hunt."""),
+19: dict(comment="CLASS LORE — Archers, rangers and scouts", order=225,
+ keys=["Ranger class", "Ranger path", "Ranger evolution", "as a Ranger", "archer evolution", "hunter evolution"],
+ content="""CLASS LORE — ARCHERS, RANGERS AND SCOUTS [WORLD KNOWLEDGE]
+Bows are everywhere: village hunters, Duskreach's lodges, border scouts and garrison archers. Seasoned shooters are known for long deliberate shots, shooting on the move, tracking and studying their quarry, volleys that keep heads down, or arrows and techniques learned from a teacher. In common speech a ranger is a scout or forest warden; animal companions and nature magic are rare paths, not what the word means."""),
+}
+for _uid, _d in CLASS_LORE.items():
+    MODS.setdefault(_uid, {}).update(keys=_d['keys'], comment=_d['comment'], content=_d['content'], order=_d['order'])

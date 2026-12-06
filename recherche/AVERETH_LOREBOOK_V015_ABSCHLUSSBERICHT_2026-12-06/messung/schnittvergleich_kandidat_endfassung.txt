@@ -1,0 +1,1 @@
+ABC-B-284-seed286 15 guild | A budget used 1791 cut  | B budget used 1622 cut 5 | B kept (uid, cl100k+6): 0(203) 1(113) 42(256) 47(98) 26(369) 60(147) 68(123) 69(110) 72(105) 51(152) | B cut: 5(184)

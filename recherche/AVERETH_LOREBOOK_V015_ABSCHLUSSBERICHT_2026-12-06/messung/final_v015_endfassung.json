@@ -1,0 +1,1828 @@
+{
+ "budget": 1800,
+ "depth": 2,
+ "tokenizer": "cl100k_base+6 (js-tiktoken)",
+ "books": [
+  {
+   "path": "/tmp/claude-0/s/852638095768/scratchpad/v015/v014_head.json",
+   "entries": 50,
+   "constantEst": 362,
+   "gens": 2646,
+   "est": {
+    "avg": 773,
+    "p50": 683,
+    "p95": 1397,
+    "max": 1979,
+    "min": 525
+   },
+   "cl100k": {
+    "avg": 700,
+    "max": 1783
+   },
+   "activeAvg": 4,
+   "gensWithCut": 6,
+   "cutEntries": 9,
+   "byClass": {
+    "town": {
+     "n": 664,
+     "avg": 741,
+     "max": 1745,
+     "cuts": 0
+    },
+    "travel": {
+     "n": 659,
+     "avg": 828,
+     "max": 1971,
+     "cuts": 1
+    },
+    "wilderness": {
+     "n": 808,
+     "avg": 624,
+     "max": 1408,
+     "cuts": 0
+    },
+    "combat": {
+     "n": 161,
+     "avg": 630,
+     "max": 1044,
+     "cuts": 0
+    },
+    "guild": {
+     "n": 190,
+     "avg": 1385,
+     "max": 1979,
+     "cuts": 5
+    },
+    "guild_board": {
+     "n": 38,
+     "avg": 1402,
+     "max": 1898,
+     "cuts": 0
+    },
+    "dungeon": {
+     "n": 126,
+     "avg": 673,
+     "max": 1878,
+     "cuts": 0
+    }
+   },
+   "fires": {
+    "0 CORE — Avereth world identity": 2646,
+    "1 CORE — Canon, blank space, invention boundary": 2646,
+    "42 REALM — Valedorn Crown": 2024,
+    "47 LOCATION SEED — Alderwatch": 953,
+    "43 REALM — Caelreth": 586,
+    "26 GUILD — Adventurers' Guild and rank systems": 421,
+    "32 WORLD — Monster ecology": 326,
+    "48 LOCATION SEED — Glassmere": 243,
+    "5 WORLD — Religion and belief scaffold": 134,
+    "7 WORLD — Currency and everyday economy": 106,
+    "8 WORLD — Material culture, travel, communication": 79,
+    "20 POWER — Skills, learning, access": 62,
+    "28 GUILD — Contract boards and Quest Ranks": 61,
+    "44 REALM — Duskreach": 45,
+    "38 GENERATOR — Rumors, knowledge, provenance": 44,
+    "6 WORLD — Law, authority, jurisdiction": 43,
+    "37 GENERATOR — Loot and materials body": 32,
+    "49 LOCATION SEED — Ashbridge": 30,
+    "13 POWER — Class framework": 29,
+    "11 POWER — Rank, Level, Evolution": 23,
+    "35 WORLD — Dungeons": 18,
+    "3 WORLD — Historical layering scaffold": 14,
+    "41 GENERATOR — Travel and route body": 10,
+    "4 WORLD — Culture and local identity scaffold": 4,
+    "10 WORLD — Death and resurrection": 1,
+    "30 GENERATOR — Organization body": 1,
+    "36 GENERATOR — Dungeon body": 1
+   },
+   "cuts": {
+    "5 WORLD — Religion and belief scaffold": 3,
+    "35 WORLD — Dungeons": 3,
+    "7 WORLD — Currency and everyday economy": 1,
+    "32 WORLD — Monster ecology": 1,
+    "38 GENERATOR — Rumors, knowledge, provenance": 1
+   },
+   "probes": [
+    {
+     "label": "realm change: Valedorn road toward Ashbridge",
+     "est": 988,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "LOCATION SEED — Ashbridge [Ashbridge]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "arrival Ashbridge with landmark",
+     "est": 667,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "LEGEND — The Ash of the Bridge"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "realm change: Glassmere to Asterhall",
+     "est": 525,
+     "active": [
+      "REALM — Caelreth [Caelreth]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SUBCULTURE — Colleges"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "monster realm: Verdant Fang Court",
+     "est": 678,
+     "active": [
+      "REALM — Verdant Fang Court [Verdant Fang Court]",
+      "WORLD — Law, authority, jurisdiction [court]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [],
+     "unwanted": [
+      "WORLD — Law"
+     ]
+    },
+    {
+     "label": "monster realm: Ashen Scale Dominion",
+     "est": 542,
+     "active": [
+      "REALM — Ashen Scale Dominion [Ashen Scale Dominion]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SPECIES — Kobolds"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "guild registration",
+     "est": 1173,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "GUILD — Emblem"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "guild heavy load: register, board, prices",
+     "est": 1856,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]",
+      "GUILD — Contract boards and Quest Ranks [contract board]",
+      "POWER — Rank, Level, Evolution [power rank]",
+      "WORLD — Currency and everyday economy [prices]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "GUILD — Emblem"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "guild hall ordinary talk",
+     "est": 1190,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "combat goblins in a warren",
+     "est": 542,
+     "active": [
+      "REALM — Duskreach [Duskreach]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SPECIES — Goblins"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "combat skeletons in catacombs",
+     "est": 562,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "WORLD — The restless dead"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "crystal beetles in a grotto",
+     "est": 525,
+     "active": [
+      "REALM — Caelreth [Caelreth]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SPECIES — Crystal beetles"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "wolves on the moor",
+     "est": 667,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SPECIES — Wolves"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "ghoul hunt in a graveyard",
+     "est": 770,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "WORLD — Religion and belief scaffold [temple]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "WORLD — The restless dead",
+      "SUBCULTURE — Temple wardens"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "temple wardens at dusk",
+     "est": 891,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "WORLD — Religion and belief scaffold [temple]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SUBCULTURE — Temple wardens"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "border market",
+     "est": 542,
+     "active": [
+      "REALM — Duskreach [Duskreach]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SUBCULTURE — Border markets",
+      "SPECIES — Kobolds"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "minstrel in an inn (L2 hook)",
+     "est": 683,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "LEGEND — The Grey Ford Company"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "earth weekday slip",
+     "est": 683,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "CALENDAR — The common week"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "festival question",
+     "est": 827,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "LOCATION SEED — Glassmere [Glassmere]",
+      "WORLD — Culture and local identity scaffold [festival]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "CUSTOM — Feasts"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "counter: beast and animal in a fight",
+     "est": 761,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "WORLD — Monster ecology [beast]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [],
+     "unwanted": [
+      "WORLD — Monster ecology"
+     ]
+    },
+    {
+     "label": "counter: high spirits and strong spirits at an inn",
+     "est": 683,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: barrow of turnips",
+     "est": 683,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: academy gate-warden",
+     "est": 968,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "LOCATION SEED — Glassmere [Glassmere]",
+      "POWER — Skills, learning, access [academy]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "GUILD — Emblem"
+     ],
+     "unwanted": [
+      "POWER — Skills"
+     ]
+    },
+    {
+     "label": "counter: wagon in town",
+     "est": 917,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "WORLD — Material culture, travel, communication [wagon]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [],
+     "unwanted": [
+      "WORLD — Material culture"
+     ]
+    },
+    {
+     "label": "counter: guards carry pikes",
+     "est": 833,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "WORLD — Law, authority, jurisdiction [guards]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: tanner and yard",
+     "est": 667,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: ordinary walk in the market",
+     "est": 804,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "LOCATION SEED — Glassmere [Glassmere]",
+      "WORLD — Currency and everyday economy [prices]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: royal court talk in Verdant Fang Court realm",
+     "est": 678,
+     "active": [
+      "REALM — Verdant Fang Court [Verdant Fang Court]",
+      "WORLD — Law, authority, jurisdiction [court]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SUBCULTURE — Border groves",
+      "SPECIES — Wolves"
+     ],
+     "unwanted": [
+      "WORLD — Law"
+     ]
+    },
+    {
+     "label": "L15-03 boar at the boar's head inn",
+     "est": 683,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SPECIES — Boars"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 counter: boar's head inn, no boar",
+     "est": 683,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 counter: boar's head named in a hunt",
+     "est": 562,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SPECIES — Boars"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 counter: any old timber bridge",
+     "est": 562,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 counter: a bard in the common room",
+     "est": 683,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 organic L2: a ballad of a company",
+     "est": 683,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "LEGEND — The Grey Ford Company"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 organic L2: roll of the lost in the Guild hall",
+     "est": 1190,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "LEGEND — The Grey Ford Company"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 organic L1: asking about the town's name",
+     "est": 667,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "LEGEND — The Ash of the Bridge"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "class lore: asking about the Rogue path",
+     "est": 1190,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "CLASS LORE — Rogues"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "class lore counter: rogue wolf and a warrior at the gate",
+     "est": 667,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SPECIES — Wolves"
+     ],
+     "unwanted": []
+    }
+   ]
+  },
+  {
+   "path": "/tmp/claude-0/s/852638095768/scratchpad/v015f/cand_8d6c0d52.json",
+   "entries": 75,
+   "constantEst": 337,
+   "gens": 2646,
+   "est": {
+    "avg": 793,
+    "p50": 701,
+    "p95": 1386,
+    "max": 1937,
+    "min": 577
+   },
+   "cl100k": {
+    "avg": 733,
+    "max": 1785
+   },
+   "activeAvg": 4.21,
+   "gensWithCut": 13,
+   "cutEntries": 20,
+   "byClass": {
+    "town": {
+     "n": 664,
+     "avg": 762,
+     "max": 1554,
+     "cuts": 0
+    },
+    "travel": {
+     "n": 659,
+     "avg": 839,
+     "max": 1872,
+     "cuts": 1
+    },
+    "wilderness": {
+     "n": 808,
+     "avg": 655,
+     "max": 1290,
+     "cuts": 0
+    },
+    "combat": {
+     "n": 161,
+     "avg": 687,
+     "max": 974,
+     "cuts": 0
+    },
+    "guild": {
+     "n": 190,
+     "avg": 1377,
+     "max": 1937,
+     "cuts": 12
+    },
+    "guild_board": {
+     "n": 38,
+     "avg": 1300,
+     "max": 1724,
+     "cuts": 0
+    },
+    "dungeon": {
+     "n": 126,
+     "avg": 701,
+     "max": 1877,
+     "cuts": 0
+    }
+   },
+   "fires": {
+    "0 CORE — Avereth world identity": 2646,
+    "1 CORE — Canon, blank space, invention boundary": 2646,
+    "42 REALM — Valedorn Crown": 2024,
+    "47 LOCATION SEED — Alderwatch": 953,
+    "43 REALM — Caelreth": 586,
+    "68 SPECIES — Wolves": 434,
+    "26 GUILD — Adventurers' Guild and rank systems": 421,
+    "48 LOCATION SEED — Glassmere": 243,
+    "5 WORLD — Religion and belief scaffold": 126,
+    "60 GUILD — Emblem, plate and hall customs": 121,
+    "7 WORLD — Currency and everyday economy": 107,
+    "69 SPECIES — Boars": 94,
+    "51 SUBCULTURE — River folk: tolls, barges, ferries": 67,
+    "6 WORLD — Law, authority, jurisdiction": 65,
+    "28 GUILD — Contract boards and Quest Ranks": 61,
+    "61 CALENDAR — The common week": 60,
+    "72 SPECIES — Snappers and water serpents": 46,
+    "44 REALM — Duskreach": 45,
+    "38 GENERATOR — Rumors, knowledge, provenance": 44,
+    "50 SUBCULTURE — Temple wardens": 41,
+    "63 WORLD — The restless dead": 39,
+    "65 SPECIES — Goblins": 33,
+    "37 GENERATOR — Loot and materials body": 32,
+    "49 LOCATION SEED — Ashbridge": 30,
+    "13 POWER — Class framework": 29,
+    "11 POWER — Rank, Level, Evolution": 23,
+    "35 WORLD — Dungeons": 21,
+    "8 WORLD — Material culture, travel, communication": 17,
+    "70 SPECIES — Crystal beetles and mineral slimes": 17,
+    "3 WORLD — Historical layering scaffold": 14,
+    "53 SUBCULTURE — Colleges and mage houses": 12,
+    "41 GENERATOR — Travel and route body": 10,
+    "64 WORLD — Spirits": 5,
+    "4 WORLD — Culture and local identity scaffold": 4,
+    "20 POWER — Skills, learning, access": 4,
+    "55 CUSTOM — Country faith": 4,
+    "62 CUSTOM — Feasts of the year": 3,
+    "56 SUBCULTURE — Marchers and the east forts": 2,
+    "71 SPECIES — River pike and eels": 2,
+    "73 LEGEND — The Ash of the Bridge (L1)": 2,
+    "10 WORLD — Death and resurrection": 1,
+    "30 GENERATOR — Organization body": 1,
+    "36 GENERATOR — Dungeon body": 1,
+    "57 SUBCULTURE — Moor and hill folk": 1,
+    "58 SUBCULTURE — Hunters' lodges and the hide trade": 1,
+    "67 SPECIES — Ogres": 1
+   },
+   "cuts": {
+    "5 WORLD — Religion and belief scaffold": 11,
+    "69 SPECIES — Boars": 3,
+    "68 SPECIES — Wolves": 2,
+    "38 GENERATOR — Rumors, knowledge, provenance": 1,
+    "51 SUBCULTURE — River folk: tolls, barges, ferries": 1,
+    "65 SPECIES — Goblins": 1,
+    "72 SPECIES — Snappers and water serpents": 1
+   },
+   "probes": [
+    {
+     "label": "realm change: Valedorn road toward Ashbridge",
+     "est": 1102,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "LOCATION SEED — Ashbridge [Ashbridge]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "arrival Ashbridge with landmark",
+     "est": 902,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "LEGEND — The Ash of the Bridge (L1) [blackened beam]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "realm change: Glassmere to Asterhall",
+     "est": 719,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "SUBCULTURE — Colleges and mage houses [college]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "monster realm: Verdant Fang Court",
+     "est": 594,
+     "active": [
+      "REALM — Verdant Fang Court [Verdant Fang Court]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "monster realm: Ashen Scale Dominion",
+     "est": 802,
+     "active": [
+      "REALM — Ashen Scale Dominion [Ashen Scale Dominion]",
+      "SPECIES — Kobolds [kobold]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "guild registration",
+     "est": 1258,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]",
+      "GUILD — Emblem, plate and hall customs [register]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "guild heavy load: register, board, prices",
+     "est": 1843,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]",
+      "GUILD — Contract boards and Quest Ranks [contract board]",
+      "GUILD — Emblem, plate and hall customs [register]",
+      "POWER — Rank, Level, Evolution [power rank]",
+      "WORLD — Currency and everyday economy [prices]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "guild hall ordinary talk",
+     "est": 1072,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "combat goblins in a warren",
+     "est": 757,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "SPECIES — Goblins [goblin]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "combat skeletons in catacombs",
+     "est": 738,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "WORLD — The restless dead [skeleton]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "crystal beetles in a grotto",
+     "est": 684,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "SPECIES — Crystal beetles and mineral slimes [crystal beetle]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "wolves on the moor",
+     "est": 850,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "SPECIES — Wolves [wolves]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "ghoul hunt in a graveyard",
+     "est": 1077,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "SUBCULTURE — Temple wardens [temple warden]",
+      "WORLD — The restless dead [ghoul]",
+      "WORLD — Religion and belief scaffold [temple]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "temple wardens at dusk",
+     "est": 1039,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "SUBCULTURE — Temple wardens [temple warden]",
+      "WORLD — Religion and belief scaffold [temple]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "border market",
+     "est": 895,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "SPECIES — Kobolds [kobold]",
+      "SUBCULTURE — Border markets and oath-stones [border market]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "minstrel in an inn (L2 hook)",
+     "est": 845,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "LEGEND — The Grey Ford Company (L2) [minstrel]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "earth weekday slip",
+     "est": 823,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "CALENDAR — The common week [Tuesday]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "festival question",
+     "est": 1048,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "LOCATION SEED — Glassmere [Glassmere]",
+      "CUSTOM — Feasts of the year [festival]",
+      "WORLD — Culture and local identity scaffold [festival]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: beast and animal in a fight",
+     "est": 602,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: high spirits and strong spirits at an inn",
+     "est": 701,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: barrow of turnips",
+     "est": 701,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: academy gate-warden",
+     "est": 842,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "LOCATION SEED — Glassmere [Glassmere]",
+      "GUILD — Emblem, plate and hall customs [guild plaque]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: wagon in town",
+     "est": 701,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: guards carry pikes",
+     "est": 905,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "WORLD — Law, authority, jurisdiction [guards]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: tanner and yard",
+     "est": 738,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: ordinary walk in the market",
+     "est": 856,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "LOCATION SEED — Glassmere [Glassmere]",
+      "WORLD — Currency and everyday economy [prices]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: royal court talk in Verdant Fang Court realm",
+     "est": 834,
+     "active": [
+      "REALM — Verdant Fang Court [Verdant Fang Court]",
+      "SPECIES — Wolves [wolf]",
+      "SUBCULTURE — Border groves of the Court [border grove]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 boar at the boar's head inn",
+     "est": 701,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SPECIES — Boars"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 counter: boar's head inn, no boar",
+     "est": 701,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 counter: boar's head named in a hunt",
+     "est": 602,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "SPECIES — Boars"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 counter: any old timber bridge",
+     "est": 766,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LEGEND — The Ash of the Bridge (L1) [old timber bridge]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [],
+     "unwanted": [
+      "LEGEND"
+     ]
+    },
+    {
+     "label": "L15-03 counter: a bard in the common room",
+     "est": 845,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "LEGEND — The Grey Ford Company (L2) [minstrel]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [],
+     "unwanted": [
+      "LEGEND"
+     ]
+    },
+    {
+     "label": "L15-03 organic L2: a ballad of a company",
+     "est": 845,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "LEGEND — The Grey Ford Company (L2) [ballad]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 organic L2: roll of the lost in the Guild hall",
+     "est": 1072,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "LEGEND — The Grey Ford Company"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 organic L1: asking about the town's name",
+     "est": 738,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "LEGEND — The Ash of the Bridge"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "class lore: asking about the Rogue path",
+     "est": 1072,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]"
+     ],
+     "cut": [],
+     "ok": false,
+     "missing": [
+      "CLASS LORE — Rogues"
+     ],
+     "unwanted": []
+    },
+    {
+     "label": "class lore counter: rogue wolf and a warrior at the gate",
+     "est": 850,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "SPECIES — Wolves [wolf]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    }
+   ]
+  },
+  {
+   "path": "lorebook/Avereth_World_Lore_v0.15.json",
+   "entries": 75,
+   "constantEst": 337,
+   "gens": 2646,
+   "est": {
+    "avg": 795,
+    "p50": 703,
+    "p95": 1390,
+    "max": 1940,
+    "min": 577
+   },
+   "cl100k": {
+    "avg": 735,
+    "max": 1791
+   },
+   "activeAvg": 4.21,
+   "gensWithCut": 14,
+   "cutEntries": 21,
+   "byClass": {
+    "town": {
+     "n": 664,
+     "avg": 764,
+     "max": 1560,
+     "cuts": 0
+    },
+    "travel": {
+     "n": 659,
+     "avg": 843,
+     "max": 1878,
+     "cuts": 1
+    },
+    "wilderness": {
+     "n": 808,
+     "avg": 656,
+     "max": 1297,
+     "cuts": 0
+    },
+    "combat": {
+     "n": 161,
+     "avg": 688,
+     "max": 976,
+     "cuts": 0
+    },
+    "guild": {
+     "n": 190,
+     "avg": 1383,
+     "max": 1940,
+     "cuts": 13
+    },
+    "guild_board": {
+     "n": 38,
+     "avg": 1308,
+     "max": 1731,
+     "cuts": 0
+    },
+    "dungeon": {
+     "n": 126,
+     "avg": 701,
+     "max": 1886,
+     "cuts": 0
+    }
+   },
+   "fires": {
+    "0 CORE — Avereth world identity": 2646,
+    "1 CORE — Canon, blank space, invention boundary": 2646,
+    "42 REALM — Valedorn Crown": 2024,
+    "47 LOCATION SEED — Alderwatch": 953,
+    "43 REALM — Caelreth": 586,
+    "68 SPECIES — Wolves": 434,
+    "26 GUILD — Adventurers' Guild and rank systems": 421,
+    "48 LOCATION SEED — Glassmere": 243,
+    "5 WORLD — Religion and belief scaffold": 125,
+    "60 GUILD — Emblem, plate and hall customs": 121,
+    "7 WORLD — Currency and everyday economy": 107,
+    "69 SPECIES — Boars": 94,
+    "51 SUBCULTURE — River folk: tolls, barges, ferries": 67,
+    "6 WORLD — Law, authority, jurisdiction": 65,
+    "28 GUILD — Contract boards and Quest Ranks": 61,
+    "61 CALENDAR — The common week": 60,
+    "72 SPECIES — Snappers and water serpents": 46,
+    "44 REALM — Duskreach": 45,
+    "38 GENERATOR — Rumors, knowledge, provenance": 44,
+    "50 SUBCULTURE — Temple wardens": 41,
+    "63 WORLD — The restless dead": 39,
+    "65 SPECIES — Goblins": 33,
+    "37 GENERATOR — Loot and materials body": 32,
+    "49 LOCATION SEED — Ashbridge": 30,
+    "13 POWER — Class framework": 29,
+    "11 POWER — Rank, Level, Evolution": 23,
+    "35 WORLD — Dungeons": 21,
+    "8 WORLD — Material culture, travel, communication": 17,
+    "70 SPECIES — Crystal beetles and mineral slimes": 17,
+    "3 WORLD — Historical layering scaffold": 14,
+    "53 SUBCULTURE — Colleges and mage houses": 12,
+    "41 GENERATOR — Travel and route body": 10,
+    "64 WORLD — Spirits": 5,
+    "4 WORLD — Culture and local identity scaffold": 4,
+    "20 POWER — Skills, learning, access": 4,
+    "55 CUSTOM — Country faith": 4,
+    "18 CLASS LORE — Rogues and duelists": 3,
+    "62 CUSTOM — Feasts of the year": 3,
+    "56 SUBCULTURE — Marchers and the east forts": 2,
+    "71 SPECIES — River pike and eels": 2,
+    "73 LEGEND — The Ash of the Bridge (L1)": 2,
+    "10 WORLD — Death and resurrection": 1,
+    "30 GENERATOR — Organization body": 1,
+    "36 GENERATOR — Dungeon body": 1,
+    "57 SUBCULTURE — Moor and hill folk": 1,
+    "58 SUBCULTURE — Hunters' lodges and the hide trade": 1,
+    "67 SPECIES — Ogres": 1
+   },
+   "cuts": {
+    "5 WORLD — Religion and belief scaffold": 12,
+    "69 SPECIES — Boars": 3,
+    "68 SPECIES — Wolves": 2,
+    "38 GENERATOR — Rumors, knowledge, provenance": 1,
+    "51 SUBCULTURE — River folk: tolls, barges, ferries": 1,
+    "65 SPECIES — Goblins": 1,
+    "72 SPECIES — Snappers and water serpents": 1
+   },
+   "probes": [
+    {
+     "label": "realm change: Valedorn road toward Ashbridge",
+     "est": 1104,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "LOCATION SEED — Ashbridge [Ashbridge]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "arrival Ashbridge with landmark",
+     "est": 902,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "LEGEND — The Ash of the Bridge (L1) [blackened beam]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "realm change: Glassmere to Asterhall",
+     "est": 721,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "SUBCULTURE — Colleges and mage houses [college]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "monster realm: Verdant Fang Court",
+     "est": 594,
+     "active": [
+      "REALM — Verdant Fang Court [Verdant Fang Court]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "monster realm: Ashen Scale Dominion",
+     "est": 802,
+     "active": [
+      "REALM — Ashen Scale Dominion [Ashen Scale Dominion]",
+      "SPECIES — Kobolds [kobold]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "guild registration",
+     "est": 1259,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]",
+      "GUILD — Emblem, plate and hall customs [register]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "guild heavy load: register, board, prices",
+     "est": 1844,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]",
+      "GUILD — Contract boards and Quest Ranks [contract board]",
+      "GUILD — Emblem, plate and hall customs [register]",
+      "POWER — Rank, Level, Evolution [power rank]",
+      "WORLD — Currency and everyday economy [prices]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "guild hall ordinary talk",
+     "est": 1079,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "combat goblins in a warren",
+     "est": 757,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "SPECIES — Goblins [goblin]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "combat skeletons in catacombs",
+     "est": 742,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "WORLD — The restless dead [skeleton]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "crystal beetles in a grotto",
+     "est": 682,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "SPECIES — Crystal beetles and mineral slimes [crystal beetle]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "wolves on the moor",
+     "est": 850,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "SPECIES — Wolves [wolves]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "ghoul hunt in a graveyard",
+     "est": 1083,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "SUBCULTURE — Temple wardens [temple warden]",
+      "WORLD — The restless dead [ghoul]",
+      "WORLD — Religion and belief scaffold [temple]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "temple wardens at dusk",
+     "est": 1044,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "SUBCULTURE — Temple wardens [temple warden]",
+      "WORLD — Religion and belief scaffold [temple]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "border market",
+     "est": 898,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "SPECIES — Kobolds [kobold]",
+      "SUBCULTURE — Border markets and oath-stones [border market]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "minstrel in an inn (L2 hook)",
+     "est": 847,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "LEGEND — The Grey Ford Company (L2) [old song]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "earth weekday slip",
+     "est": 828,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "CALENDAR — The common week [Tuesday]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "festival question",
+     "est": 1048,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "LOCATION SEED — Glassmere [Glassmere]",
+      "CUSTOM — Feasts of the year [festival]",
+      "WORLD — Culture and local identity scaffold [festival]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: beast and animal in a fight",
+     "est": 604,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: high spirits and strong spirits at an inn",
+     "est": 703,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: barrow of turnips",
+     "est": 703,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: academy gate-warden",
+     "est": 838,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "LOCATION SEED — Glassmere [Glassmere]",
+      "GUILD — Emblem, plate and hall customs [guild plaque]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: wagon in town",
+     "est": 703,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: guards carry pikes",
+     "est": 905,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "WORLD — Law, authority, jurisdiction [guards]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: tanner and yard",
+     "est": 738,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: ordinary walk in the market",
+     "est": 856,
+     "active": [
+      "REALM — Caelreth [Caelreth]",
+      "LOCATION SEED — Glassmere [Glassmere]",
+      "WORLD — Currency and everyday economy [prices]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "counter: royal court talk in Verdant Fang Court realm",
+     "est": 833,
+     "active": [
+      "REALM — Verdant Fang Court [Verdant Fang Court]",
+      "SPECIES — Wolves [wolf]",
+      "SUBCULTURE — Border groves of the Court [border grove]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 boar at the boar's head inn",
+     "est": 801,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "SPECIES — Boars [/\\bboars?\\b(?!['’]s head)/i]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 counter: boar's head inn, no boar",
+     "est": 703,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 counter: boar's head named in a hunt",
+     "est": 702,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "SPECIES — Boars [/\\bboars?\\b(?!['’]s head)/i]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 counter: any old timber bridge",
+     "est": 604,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 counter: a bard in the common room",
+     "est": 703,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 organic L2: a ballad of a company",
+     "est": 847,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "LEGEND — The Grey Ford Company (L2) [ballad]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 organic L2: roll of the lost in the Guild hall",
+     "est": 1224,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]",
+      "LEGEND — The Grey Ford Company (L2) [roll of the lost]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "L15-03 organic L1: asking about the town's name",
+     "est": 902,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "LEGEND — The Ash of the Bridge (L1) [called Ashbridge]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "class lore: asking about the Rogue path",
+     "est": 1194,
+     "active": [
+      "REALM — Valedorn Crown [Valedorn]",
+      "LOCATION SEED — Alderwatch [Alderwatch]",
+      "GUILD — Adventurers' Guild and rank systems [Adventurers' Guild]",
+      "CLASS LORE — Rogues and duelists [Rogue path]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    },
+    {
+     "label": "class lore counter: rogue wolf and a warrior at the gate",
+     "est": 850,
+     "active": [
+      "REALM — Duskreach [Duskreach]",
+      "LOCATION SEED — Ashbridge [Ashbridge]",
+      "SPECIES — Wolves [wolf]"
+     ],
+     "cut": [],
+     "ok": true,
+     "missing": [],
+     "unwanted": []
+    }
+   ]
+  }
+ ]
+}

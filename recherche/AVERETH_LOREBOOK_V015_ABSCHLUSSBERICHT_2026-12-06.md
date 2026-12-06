@@ -1,8 +1,8 @@
 # Avereth · Lorebook v0.15 – Erweiterung und Optimierung der Weltlore (06.12.2026)
 
-**Abnahmefähiger Kandidat, nicht installiert und nicht freigegeben.** Der laufende User26-Test auf `bcfd7a58` bleibt unberührt. Nächster Schritt: unabhängiges GPT-Gegenreview. Danach folgt die persönliche Installation, frühestens nach User26. Keine Mechanikänderung, keine Engine-Events, keine Modellaufrufe mit Kosten.
+**Endkandidat nach dem GPT-Gegenreview, nicht installiert und nicht freigegeben.** Der laufende User26-Test auf `bcfd7a58` bleibt unberührt. Das erste GPT-Gegenreview (GPT-L15-01 bis -03) und die Nutzerbewertung der offenen Fragen sind eingearbeitet (§10, §11). Nächster Schritt: abschließendes GPT-Gegenreview des Endkandidaten. Danach folgt die persönliche Installation, frühestens nach User26. Keine Mechanikänderung, keine Engine-Events, keine Modellaufrufe mit Kosten.
 
-**Kandidat:** `avereth-engine/lorebook/Avereth_World_Lore_v0.15.json` auf `experiment/211-openrouter-helper-single-runner`, Commit [`8d6c0d52`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8d6c0d521d20e26d9a7a4a93b5c092c63becf7bc), Basis .286 `bcfd7a58`.
+**Endkandidat:** `avereth-engine/lorebook/Avereth_World_Lore_v0.15.json` auf `experiment/211-openrouter-helper-single-runner`, Commit [`23f1dbff`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/23f1dbff69b5218aaf512ac63ebaeb74ad446bcb) (§11), Basis .286 `bcfd7a58`. Erster Kandidat: [`8d6c0d52`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8d6c0d521d20e26d9a7a4a93b5c092c63becf7bc); §2–§9 beschreiben ihn, §11 die Änderungen und die Messung der Endfassung.
 - Die Datei ersetzt v0.14 im Branch (Umbenennung). v0.14 bleibt über `bcfd7a58` erreichbar; so gibt es keine zwei aktiven Fassungen.
 - Engine-Version bleibt `4.3.0-c.6.6.286`. Lore Bridge, Erzählervertrag (Karte .282) und Preset sind unverändert.
 
@@ -39,6 +39,7 @@ Belege und Skripte: [Belegordner](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12
   - Echter SillyTavern 1.19.1 in isolierter Sandbox mit Mock-Provider: `campaign_current` 70/70 in vier Läufen. Der gesendete World-Info-Block ist in 18 von 18 Erzähleranfragen identisch mit der Simulation, auch mit Probesätzen für neue Karten und die Sekundärschlüssel-Sperre.
   - Gezielte Tests: 264 von 264.
 - **Einstellungen bleiben.** Begründete Ausnahmen und Präzisierungen stehen in §7. Das Preset „Card before Lore“ wird **nicht** gewechselt (§8).
+- **Endfassung nach GPT-Gegenreview (§11):** Bräuche ohne Anspruch oder Garantie (zwölf Sätze), Power Rank als objektives, vom Level bestimmtes Evolutionsband, Trigger für Wildschwein und Legenden mit organischem Erstanlass, #15–#19 als Klassenwissen. Ø 735 Token je Generation (+2 gegenüber dem Kandidaten, +35 gegenüber v0.14), 37 von 37 Proben, echter SillyTavern in zwei Probeläufen je 6/6 identisch, gezielte Tests 264 von 264.
 
 ## 2. Regeln, nach denen gemessen wurde
 
@@ -172,6 +173,8 @@ Realmwechsel kommen in den Archiven nicht vor. Sie und Duskreach (wenig Material
 
 **Messgröße:** Budget 1.800, Tiefe 2, cl100k + 6 wie SillyTavern für ein GLM-Modell über Custom/OpenRouter. Zusätzlich die Engine-Schätzung Zeichen/4,3.
 
+Die Zahlen dieses Abschnitts gelten für den Kandidaten `8d6c0d52`; den Fassungsvergleich mit der Endfassung enthält §11.6.
+
 **Gültigkeit der Simulation:** Für v0.14 ohne Cap (wie in den Läufen) stimmt der simulierte Block mit dem aufgezeichneten in 2.574 von 2.574 Generationen bytegleich überein ([Messung](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/messung/validierung_und_tiefe3.txt)).
 
 | | v0.14 | v0.15 | Δ |
@@ -294,7 +297,7 @@ Gemessene Grundlage: SillyTavern 1.19.1, Preset „Avereth Narrator V4“, Konte
 - „inn with the painted boar's head“ löst keine Wildschweinkarte aus;
 - bildhafte Probe ohne Treffer.
 
-**Installation, erst nach User26 und nach dem GPT-Gegenreview**
+**Installation, erst nach User26 und nach dem abschließenden GPT-Gegenreview des Endkandidaten (§11.7)**
 1. In SillyTavern unter World Info v0.14 löschen oder von der Karte lösen.
 2. `avereth-engine/lorebook/Avereth_World_Lore_v0.15.json` importieren.
 3. An der Erzählerkarte als Character Lore verknüpfen.
@@ -317,3 +320,166 @@ Die Bewertung folgte dem GPT-Gegenreview. Die Fragen mit ihrer Begründung stehe
 | 6 | Namensregel im Vertrag | Regionale Namensmuster zunächst natürlich erproben; keine zusätzliche Regel im Erzählervertrag | kein Auftrag |
 | 7 | Stadt-Seeds #47–#49 und SETTLEMENT-Zeile | Gemäß ENT-380 unverändert | keine Änderung |
 | 8 | „quest level N“ in der System-Brettkarte (Teilbericht 03, N3) | Das Questlevel darf dem Spieler im HUD als mechanische Information angezeigt werden. Erzählerische Aushänge und NPC-Dialoge verwenden weiterhin Quest Rank und qualitative Gefahrenbeschreibungen | keine Änderung erforderlich |
+
+## 11. Abschluss nach dem GPT-Gegenreview (06.12.2026)
+
+Das unabhängige GPT-Gegenreview hat Weltgestaltung, Triggerarchitektur und Tokenoptimierung von `8d6c0d52` bestätigt. Es meldet drei Punkte, GPT-L15-01 bis -03. Ich habe sie unabhängig geprüft:
+- mit einer eigenen Durchsicht;
+- mit zwei adversarialen Prüfläufen ([Belege](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/gegenreview/README.md)). Lauf 1 prüfte Bräuche, Kanon und Trigger des Kandidaten. Lauf 2 prüfte den Entwurf der Endfassung unter vier Gesichtspunkten.
+
+Jeder Befund wurde einzeln gegengeprüft, die Entscheidung habe ich danach selbst getroffen. Dazu kommt die Bereinigung von #15–#19 nach der Nutzerbewertung (§10, Punkt 1).
+
+**Endkandidat:** Commit [`23f1dbff`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/23f1dbff69b5218aaf512ac63ebaeb74ad446bcb) auf `experiment/211-openrouter-helper-single-runner`, dieselbe Datei `lorebook/Avereth_World_Lore_v0.15.json`.
+- 75 Einträge; 22 gegenüber `8d6c0d52` geändert, keiner hinzugekommen oder entfallen.
+- Lorebook v0.15, Engine `4.3.0-c.6.6.286`, Lore Bridge, Erzählervertrag, Charakterbeschreibung und Preset unverändert.
+- Scan-Tiefe 2 und Budget 1.800 bleiben.
+
+### 11.1 GPT-L15-01: Bräuche ohne Anspruch, Garantie oder neues Hindernis
+
+**Bewertung: berechtigt.** Der Erzählervertrag deckt das meiste schon ab: Die Engine bucht Handlungen, Kämpfe und Übergaben, und NPCs dürfen ablehnen. Ein Brauch in der Weltlore sollte trotzdem nicht als Regel lesbar sein, die einen Anspruch, ein sicheres Ergebnis oder eine Sperre erzeugt.
+
+Geprüft habe ich alle neuen und geänderten Kultur-, Arten-, Welt-, Kalender- und Gildentexte. Die Gesichtspunkte waren Zugangsrechte, Gastrecht, Eide, Abgaben, Monsterverhalten und religiöse Handlungen.
+
+Ergebnis: Zwölf Sätze sind umformuliert, ohne neue Schutzsätze und ohne den Vertrag zu wiederholen. Der Charakter des Brauchs bleibt; aus der Regel wird eine Gewohnheit, eine Erwartung oder eine mögliche Folge.
+
+| Eintrag | vorher | jetzt |
+|---|---|---|
+| #51 River folk | „a sealed toll-chit lets a carter pass the next post“ | „a sealed toll-chit from one post is shown, and often argued over, at the next“ (das Beispiel des Reviews) |
+| #50 Temple wardens | „Wardens ring gates shut at dusk, ask a stranger's name … and grant access …“ | „At dusk wardens ring their gates shut and ask latecomers their name and business, not their Rank; they open the way to what they guard rather than sell it.“ Das Läuten bleibt, weil `lore.json` es als SETTLEMENT-Brauch von Alderwatch führt |
+| #42 Valedorn | „armed strangers without papers suspect“ | „armed strangers without papers draw wary looks“ |
+| #53 Colleges | „Refusal is normal: knowledge is not sold …“ | „Refusal is common: a house's knowledge …“ (gilt für die Häuser, nicht für die Kollegien mit Gebühren und Prüfungen) |
+| #54 Border groves | „breaks the agreement for the whole village“ | „can cost the whole village its agreement“ |
+| #57 Moor and hill folk | Gastrecht: „may not be harmed there, and may not harm“ | „is owed safety there and owes it back, and a breach is long remembered“ (Erwartung statt Kampfverbot) |
+| #59 Border markets | Bruch des Marktfriedens „closes the market to it“ | „the witness may close the market to it“ |
+| #61 The common week | „though no trader must close“ | „though no trader or Guild hall need close“ (Restday sperrt keine Abgabe) |
+| #63 Restless dead | Bestattung, Weihe … „can end a haunting for good“ | „folk trust burial, consecration … to lay a haunting to rest“ (Volksglaube, keine Garantie) |
+| #67 Ogres | „one blow can kill a novice“ | „one blow can fell an ox“ (keine Schadensaussage über Spielfiguren) |
+| #70 Crystal beetles | „both leave alone those who keep away from nest and queen“ | „the nearer nest and queen, the fiercer the defence“ (kein Freibrief) |
+| #14 Class Evolution | wiederholte Vertragszeile 23 („the player alone chooses …“) | „Only F to E at Level 15 is implemented, through the engine's POSSIBLE CLASS and CLASS EVOLVED.“ |
+
+Geprüft und bewusst belassen. Diese Stellen sind schon als Tendenz formuliert, betreffen nur NPCs oder geben Kanon wieder:
+- #46 „crossing it asks leave“ (unter „WAYS (tendencies, not rules)“);
+- #54 „Entering a grove may ask a small rite“ (Kann-Formulierung ohne Folge);
+- #56 „an order in an emergency is obeyed first“ (Soldaten der Mark);
+- #58 der Jagdanteil für die Familien der Toten (Logenmitglieder);
+- #64 „not hostile by nature“ (öffentliches Wissen, kein Reaktionsgesetz);
+- #69 „a big tusker can open a leg to the bone“ (Bauernwissen);
+- #42 „hunting and dungeon licences“: Dungeon-Lizenzen sind Kanon in `lore.json` und #35. „Rights“ hätte nur das Wilderer-Motiv eingeführt, und der Erzähler liest „licensed“ im Korpus als gildenregistriert;
+- #62 der Festschutzsatz;
+- #28 und #36, Altbestand ohne konkreten Fehlerfall.
+
+### 11.2 GPT-L15-02: Power Rank
+
+**Bewertung: berechtigt, mit einer Präzisierung.** Im Kanon ist Power Rank ein objektives Evolutionsband, das am Level hängt:
+- 02_DESIGN_KANON: „F→E bei Level 15: Power-Rank steigt“;
+- #11: Rangschwellen nach Level;
+- Engine: `rankOf(level)` in Registrierung und Beförderung; `class_growth.js`: „Power Rank still follows Level“.
+
+„Measured strength“ lädt dazu ein, den Rang mit tatsächlicher Kampfkraft zu verwechseln. Ein F-Magier mit gutem Plan kann einen stärkeren Gegner schlagen, ohne dass sein Rang sich ändert. Die ursprüngliche Formulierung „objective Evolution state“ ist ihrerseits ungenau: Der Rang steigt bei Level 15, bevor CLASS EVOLVED eine Klasse bestätigt.
+
+Endfassung #26: „POWER RANK (F / E / D / C / B / A / S) is a person's objective Evolution band, set by Level, with or without membership; the Guild cannot grant it.“
+
+Eine Zwischenfassung mit dem Zusatz „the Guild measures it“ habe ich verworfen. Sie verdrängte in einer Gildenszene mit Brettlesung den Dungeon-Kanon #35 (§11.6), und die Engine sagt das bei der Registrierung ohnehin selbst. Die Engine-Zeile („the crystal reads his Power Rank: F (his measured strength, a separate scale the Guild reads but never grants)“) bleibt unverändert, denn Engine-Änderungen liegen außerhalb des Auftrags. Sie passt zur Lore: Die Gilde liest einen objektiven Rang ab. Wird die Zeile je ohnehin überarbeitet, wäre „his Level-set Power Rank“ die passende Wortwahl. Ein Auftrag folgt daraus nicht.
+
+### 11.3 GPT-L15-03: Trigger und organische Entdeckung
+
+**Bewertung: alle drei Punkte berechtigt.** Die neuen Gegenproben scheitern auf `8d6c0d52` genau an diesen Stellen.
+
+| Punkt | Lösung | Begründung |
+|---|---|---|
+| a) Wildschwein am Wirtshaus „with the painted boar's head“ | Sekundärschlüssel NOT_ANY entfernt. Schlüssel jetzt: ein Regex `/\bboars?\b(?!['’]s head)/i` sowie `tusker(s)`. Der Klartextschlüssel `wild boar` ist entfallen; er hätte ein Wirtshaus „Wild Boar's Head“ wieder ausgelöst (Prüflauf 2) | Die Ganzwortsuche behandelt „boar's“ wie „boar“. Ohne Ausnahme liefe die Karte in jedem Zug an diesem Bridge-Ort mit (≈ 110 Token). Mit NOT_ANY liefe sie nie, auch nicht bei einem echten Wildschwein. Ein einzelner Regex-Schlüssel ist hier die kleinste korrekte Lösung, keine Kette. Er ist natives SillyTavern (`parseRegexFromString`) und im echten SillyTavern 1.19.1 geprüft |
+| b) `old timber bridge` | gestrichen. L1 hört auf `blackened beam`, `scorched beam`, `burned/burnt bridge`, `Ash of the Bridge`, `called/named Ashbridge` | Die erste Entdeckung bleibt organisch: Das Wahrzeichen von Ashbridge in `lore.json` ist „the stone bridge with a blackened old beam set into its parapet“. Auch die Frage nach dem Stadtnamen zählt |
+| c) `bard`, `minstrel` | gestrichen. L2 hört auf `Grey Ford (Company)`, `Lantern That Did Not Go Out`, `lost/missing company`, `ballad(s)`, `old song(s)`, `roll of the lost`, `roll of the fallen` | Ein Sänger allein ist kein Anlass, eine Ballade schon. #60 nennt jetzt die „roll of the lost“ der Gildenhallen; dort steht die Kompanie noch als vermisst. Gelegentliche Mehrfachaktivierung bei Balladen ist harmlos und bleibt. Den Legendennamen muss niemand kennen |
+
+### 11.4 #15–#19: Klassenwissen statt Evolutionsgerüst (§10, Punkt 1)
+
+Die fünf Einträge waren Gerüste zur Erzeugung von Evolutionsoptionen. Sie enthielten Kernidentität, Lieblingswerte (STR/VIT …), „Plausible axes“ und Anweisungen wie „Build from observed behavior“. Optionen und Klassen vergibt nur die Engine (#14, Vertragszeile 23). Die Basisklassenregeln stehen in #13.
+
+| uid | jetzt | Schlüssel |
+|---|---|---|
+| 15 | CLASS LORE — Warriors | Warrior class/path/evolution, `as a Warrior` |
+| 16 | CLASS LORE — Mages | Mage class/path/evolution, `as a Mage` |
+| 17 | CLASS LORE — Guardians and protectors | Guardian class/path/evolution, `as a Guardian` |
+| 18 | CLASS LORE — Rogues and duelists | Rogue/Duelist class/path/evolution, `as a Rogue`, `as a Duelist`, `fencing school`, `fencing salle` |
+| 19 | CLASS LORE — Archers, rangers and scouts | Ranger class/path/evolution, `as a Ranger`, archer/hunter evolution |
+
+- **Erhalten:** Kampfstile und Spezialisierungen als Weltwissen: wofür erfahrene Kämpfer bekannt sind („known for what they kept doing“), wo man es lernt, woran man sie erkennt.
+- **Entfernt:** Basisklassenregeln, Werte und jede Anweisung, Optionen zu erzeugen.
+- **Guardian, Duelist, Ranger:** Sie sind keine Klassen von Regelwerk 2. Ich habe sie deshalb als Berufe und Traditionen geschrieben, sie gelten so in beiden Regelwerken. #18 deckt den Rogue von Regelwerk 2 mit ab.
+- **Gegen Klischees:**
+  - „the word "Rogue" says nothing about honesty“;
+  - umgangssprachlich ist ein Ranger Späher oder Forstwart; Tierbegleiter und Naturmagie sind seltene Pfade;
+  - der Begriff „druid“ ist gestrichen, weil der Kanon ihn nicht kennt.
+- **Trigger:**
+  - Ein Klassenwort mit class/path/evolution, oder `as a <Klasse>` wie bei der Registrierung („register me as a Rogue“). Nie das bloße Wort: „a rogue wolf“ oder „the warrior at the gate“ lösen nichts aus.
+  - Die alten Schlüssel feuerten im Korpus nie. Mit `as a …` feuert #18 in den drei Registrierungszügen des Korpus, bei +0,1 Token im Mittel.
+  - Prüflauf 2 hielt diese Ergänzung für entbehrlich. Ich habe sie trotzdem aufgenommen, weil der erhaltene Inhalt sonst nie erreicht würde.
+- **Länge:** zusammen 19 Token kürzer als die Gerüste.
+
+### 11.5 Eigenprüfung der übrigen neuen Lore
+
+Prüflauf 2 ging über die ganze Endfassung (Kanon/Engine, Trigger, Sprachqualität, Vollständigkeit) und fand nur Kleinigkeiten. Übernommen:
+- **#60:** „roll of the lost for members who died“ hätte die Grey Ford Company zu Toten erklärt, obwohl L2 sie als vermisst führt. Jetzt heißt es „a roll of the lost“: Das umfasst tot und vermisst und ist kürzer als der Vorschlag der Gegenprüfung.
+- **#19:** „not a druid“ ist gestrichen.
+- **#18:** „on the march“ wird zu „in Duskreach“, weil die Wendung im Englischen als Truppenmarsch gelesen wird.
+- **#69:** Der Schlüssel `wild boar` ist entfallen (§11.3).
+- **#50:** Wortstellung, wie oben.
+
+Belassen nach Gegenprüfung:
+- #15 „or leading others, a name only those others can give“: elliptisch, aber lesbar, und es bewahrt die Nuance, dass nur die Gefolgschaft einen Anführer so nennt;
+- #42 „licences“ (§11.1).
+
+Meine eigene Suche nach weiteren Anspruchs- und Pflichtwörtern („licence“, „permit“, „papers“, „must“, „only with“, „never“, „always“, „toll“, „fee“) über alle neuen Texte fand nichts Weiteres. Die Treffer beschreiben NPCs, Tendenzen oder Kanon.
+
+### 11.6 Gegenproben und Fassungsvergleich
+
+Die Messung folgt §6: 2.646 echte Generationen, SillyTavern-1.19.1-Regeln, Budget 1.800, Tiefe 2, cl100k + 6. Zu den bisherigen 27 Proben kommen zehn neue:
+- ein Wildschwein am Wirtshaus „Boar's Head“ sowie das Wirtshaus allein;
+- „Boar's Head“ in einer Jagdszene;
+- eine Holzbrücke und ein Barde;
+- eine Ballade und die „roll of the lost“;
+- „Why is it called Ashbridge?“;
+- die Frage nach dem Rogue-Pfad;
+- eine Gegenprobe mit „rogue wolf“ und „warrior“.
+
+| | v0.14 | Kandidat `8d6c0d52` | **Endfassung** |
+|---|---|---|---|
+| Einträge / konstant | 50 / ≈ 362 | 75 / ≈ 337 | 75 / ≈ 337 |
+| World Info je Generation, cl100k | Ø 700, max 1.783 | Ø 733, max 1.785 | **Ø 735, max 1.791** |
+| Engine-Schätzung | Ø 773, p50 683, p95 1.397, max 1.979 | Ø 793, p50 701, p95 1.386, max 1.937 | Ø 795, p50 703, p95 1.390, max 1.940 |
+| aktive Einträge | Ø 4,00 | Ø 4,21 | Ø 4,21 |
+| Generationen mit Budgetschnitt | 6 (9 Einträge) | 13 (20) | 14 (21) |
+| Proben bestanden | 10 / 37 | 30 / 37 | **37 / 37** |
+
+Nach Szene (Engine-Schätzung, Ø; Kandidat → Endfassung): Stadt 762 → 764, Reise 839 → 843, Wildnis 655 → 656, Kampf 687 → 688, Gilde 1.377 → 1.383, Gildenbrett 1.300 → 1.308, Dungeon 701 → 701.
+
+- **Last:** Die Endfassung kostet +2 Token je Generation mehr als der Kandidat, also **+35 gegenüber v0.14**. Das Ziel lag bei ≤ 100–150.
+- **Budgetschnitte:** Der einzige zusätzliche Schnitt liegt in einer Gildenszene mit Brettlesung ([Vergleich](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/messung/schnittvergleich_kandidat_endfassung.txt)). Der Kandidat nutzte dort 1.791 von 1.800 Token, die Endfassung braucht 9 mehr. Verdrängt wird deshalb das allgemeine Religionsgerüst #5 (Order 175). Das ist ein Schnitt der Art, die nach §10, Punkt 2 akzeptiert ist.
+- **Dungeon-Kanon:** Eine Zwischenfassung (längere Power-Rank-Formel, „roll of the lost for members who died“) verdrängte dort den Dungeon-Kanon #35. Die Endfassung hält #26 und #60 deshalb knapp; #35 bleibt in allen 2.646 Generationen erhalten.
+- **Kandidat und v0.14:** v0.14 fehlen die neuen Karten. Der Kandidat scheitert an den sieben Proben zu GPT-L15-03 und zu den Klassenkarten.
+
+**Echter SillyTavern 1.19.1** (isolierte Sandbox, Mock-Provider, keine Schlüssel; [Belege](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/st_sandbox/)): zwei Läufe mit der Endfassung und den Probesätzen zum Review, je `campaign_current` 70/70. In beiden Läufen sind 6 von 6 World-Info-Blöcken aus den Einträgen rekonstruiert und identisch mit dem Simulator.
+- **Aktiv:**
+  - L2 über „roll of the lost“;
+  - L1 über „called Ashbridge“;
+  - die Wildschweinkarte über „a young boar … in the inn yard“ am „Boar's Head“;
+  - „Rogues and duelists“ über die Frage nach dem Rogue-Pfad.
+- **Still:**
+  - das Wirtshausschild allein;
+  - Holzbrücke, Barde und Spielmann.
+
+**Gezielte Tests** (keine vollständige Engine-Regression): `tests/unit/*`, `board_1021`, `patch9a`, `live_runner/preflight`, `live_runner/live_runner`: **264 von 264**. `tests/unit/lorebook.test.js` prüft zusätzlich:
+- das Wildschwein am Wirtshaus, „Wild Boar's Head“ ohne Auslösung;
+- Holzbrücke, Barde und Spielmann ohne Legende; Wahrzeichen, Stadtname, Ballade und „roll of the lost“ mit Legende;
+- die Klassenkarten bei Registrierung und Pfadfrage, nicht bei „rogue wolf“;
+- die Power-Rank-Definition;
+- keine Zollmarke als Durchfahrtsrecht, keine Garantie gegen Spuk, Restday ohne geschlossene Gildenhalle;
+- „roll of the lost“ ohne „who died“;
+- Klassenkarten ohne Gerüst, Werte und „druid“.
+
+### 11.7 Für das abschließende GPT-Gegenreview
+
+- **Endfassung:** `avereth-engine/lorebook/Avereth_World_Lore_v0.15.json` in Commit [`23f1dbff`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/23f1dbff69b5218aaf512ac63ebaeb74ad446bcb).
+- **Änderungen gegenüber dem ersten Kandidaten:** `git diff 8d6c0d52 23f1dbff -- avereth-engine/lorebook avereth-engine/tests/unit/lorebook.test.js avereth-engine/docs/LOREBOOK.md`.
+- **Bausteine:** [Quellen](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/quellen/); `build.py` erzeugt die Datei bytegleich aus v0.14 `bcfd7a58`. Messung, Proben und Prüfläufe liegen im [Belegordner](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/README.md).
+- **Status:** nicht installiert und nicht freigegeben. Der laufende User26-Test bleibt unberührt.

@@ -12,6 +12,7 @@ import { seedPlaces } from '../../src/v4/domain.js';
 const content = await loadContent(); // with the world of the recorded runs (tests/legacy_world.json)
 const product = await loadProductContent(); // the world the extension plays
 const book = await readJson(LOREBOOK);
+const loreJson = await readJson('content/lore.json'); // the world text the engine's SETTLEMENT line quotes
 const entries = lorebookEntries(book);
 const SETTINGS = { depth: 2, budget: 1800 }; // the recommended SillyTavern settings (docs/LOREBOOK.md)
 
@@ -105,6 +106,9 @@ test('v0.15: the Lore Bridge names fire only realm, town and the Guild hall entr
     assert.deepEqual(legend('The old timber bridge creaks. The bard by the hearth calls for ale; the minstrel passes the cap.'), []);
     assert.deepEqual(legend('Why is it called Ashbridge?'), ['LEGEND — The Ash of the Bridge (L1)']);
     assert.deepEqual(legend('an old blackened beam set into the parapet'), ['LEGEND — The Ash of the Bridge (L1)']);
+    // Ashbridge's landmark and custom exactly as content/lore.json gives them to the engine's SETTLEMENT line
+    const ashbridge = loreJson.locations.find((l) => l.name === 'Ashbridge').character;
+    for (const t of [ashbridge.landmark, ashbridge.custom]) assert.deepEqual(legend(t), ['LEGEND — The Ash of the Bridge (L1)'], t);
     assert.deepEqual(legend('She sings an old ballad.'), ['LEGEND — The Grey Ford Company (L2)']);
     assert.deepEqual(legend('Beside the board hangs a roll of the lost.'), ['LEGEND — The Grey Ford Company (L2)']);
     // class lore needs a class word: a rogue wolf or a warrior at the gate is no question about paths

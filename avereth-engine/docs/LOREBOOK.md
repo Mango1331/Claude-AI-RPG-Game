@@ -305,7 +305,7 @@ Die Einträge stehen auf Position „Before Char Defs“ (0), also vor der Karte
 | Gilde und Kalender | Emblem, plate and hall customs (ENT-278; die Plakette ist das `Guild plate` der Engine); The common week (ENT-279, Day 1 = Hearthday, nur als Erzählwissen) | `registration`, `register`, `Guild plate` …; Wochentagsnamen, auch die irdischen |
 | Welt | The restless dead, Spirits | `skeleton`, `ghoul`, `undead` …; `ghosts`, `will-o'-the-wisp`, `apparition` … (nicht `ghost`, `spirit`, `wisp`) |
 | Arten | Goblins, Kobolds, Ogres, Wolves, Boars, Crystal beetles and mineral slimes, River pike and eels, Snappers and water serpents (ENT-299: Tendenzen; ENT-300: Sapienz getrennt vom Kampf) | Artnamen; Boars mit einem Regex-Schlüssel `/\bboars?\b(?!['’]s head)/i`: der Wirtshausname „with the painted boar's head“ (Bridge-Ort) löst die Karte nicht aus, ein echtes Wildschwein im selben Text schon, auch an diesem Wirtshaus |
-| Legenden | L1 The Ash of the Bridge, L2 The Grey Ford Company (ENT-291), als widersprüchliche Erzählungen, mit Schutzsatz „No relic, heir, survivor, proof, treasure or place of this tale exists until play establishes it in the world; do not present one.“ | `blackened beam`, `burned bridge`, `called Ashbridge` …; `Grey Ford`, `ballad`, `old song`, `roll of the lost` … (natürlicher Anlass ohne Kenntnis des Legendennamens; nicht `old timber bridge`, `bard`, `minstrel`) |
+| Legenden | L1 The Ash of the Bridge, L2 The Grey Ford Company (ENT-291), als widersprüchliche Erzählungen, mit Schutzsatz „No relic, heir, survivor, proof, treasure or place of this tale exists until play establishes it in the world; do not present one.“ | `blackened beam`, `blackened old beam`, `burned bridge`, `called Ashbridge` …; `Grey Ford`, `ballad`, `old song`, `roll of the lost` … (natürlicher Anlass ohne Kenntnis des Legendennamens; nicht `old timber bridge`, `bard`, `minstrel`) |
 
 L0, L3 und L4–L6 bleiben in Reserve (L0/L3 erst mit I-P6). Kein Eintrag ist konstant, rekursiv oder an Mindestaktivierungen gebunden.
 
@@ -342,10 +342,10 @@ Gegenüber dem ersten Kandidaten `8d6c0d52` sind 22 Einträge geändert; Zahl, O
   - #42: Fremde ohne Papiere ernten misstrauische Blicke, keine Sperre.
   - #50, #53, #54, #59, #61, #63, #67, #70: Gewohnheit oder mögliche Folge statt Regel bzw. Garantie.
   - #14: kein Doppel der Vertragszeile 23.
-- **Power Rank (L15-02):** #26 „objective Evolution band, set by Level“. Die Registrierungszeile der Engine („measured strength“) bleibt und passt dazu: Die Gilde liest den Rang ab.
+- **Power Rank (L15-02):** #26 „objective Evolution band, set by Level“. Die Engine-Zeilen mit „measured strength“ (Registrierung `commands.js`, Gildenkanon `guild.js`, Firewall `firewall.js`) bleiben unverändert und passen dazu: Der Kristall liest den Rang ab, die Gilde verleiht ihn nicht.
 - **Trigger (L15-03):**
   - Wildschwein über einen Regex-Schlüssel statt NOT_ANY, ohne den Klartextschlüssel `wild boar` (er hätte „Wild Boar's Head“ wieder ausgelöst).
-  - L1 ohne `old timber bridge`, mit `called/named Ashbridge`.
+  - L1 ohne `old timber bridge`, mit `called/named Ashbridge`. Wahrzeichen und Brauch aus `content/lore.json` lösen L1 im genauen Wortlaut aus: `blackened old beam` und `blackened beam`. Die SETTLEMENT-Zeile der Engine nennt beide.
   - L2 ohne `bard`/`minstrel`, mit `old song(s)` und `roll of the lost`. #60 nennt die „roll of the lost“ der Gildenhallen, und „lost“ lässt das Schicksal der Kompanie offen.
 
 ### Messung (`tools/lorebook_corpus_audit.mjs`, SillyTavern-1.19.1-Regeln, Budget 1.800, Tiefe 2, cl100k + 6)
@@ -361,7 +361,7 @@ Korpus: 2.646 echte Erzähler-Generationen aus 29 Läufen .263–.285 (Nutzerlä
 | Generationen mit Budgetschnitt | 6 (9 Einträge) | 13 (20 Einträge) | 14 (21 Einträge), alle in Gildenszenen mit Brettlesung |
 | Proben (37) | 10 | 30 | 37 |
 
-Mehrlast des Kandidaten **+33 Token je Generation** (cl100k): Reichsbräuche +66, neue Karten +47, Einsparungen −80 (Kern −20, Schlüsselkorrekturen −36, Gilde/Quest −24). Die Endfassung kostet +2 Token mehr (Bräuche ohne Anspruch, Power-Rank-Definition), also **+35** gegenüber v0.14. Verdrängt werden in den Schnitt-Generationen der Religionsrahmen (#5, Order 175, 12×) und einzelne Artkarten. Der Dungeon-Kanon (#35), den v0.14 dreimal verlor, bleibt drin. Mit Budget 2.000 blieben im Kandidaten 3 Schnitt-Generationen, bei +1 Token im Mittel. Die 37 Proben: Reichswechsel, Gilde, Kampf, Dungeon, Gespräch und Gegenproben, dazu zehn zum GPT-Gegenreview (Wildschwein am Wirtshaus „Boar's Head“, Holzbrücke, Barde, Ballade, „roll of the lost“, Frage nach dem Stadtnamen Ashbridge, Rogue-Pfad, „rogue wolf“). v0.14 kennt die neuen Karten nicht; der Kandidat scheitert an den sieben Fällen, die GPT-L15-03 und die Klassenkarten betreffen.
+Mehrlast des Kandidaten **+33 Token je Generation** (cl100k): Reichsbräuche +66, neue Karten +47, Einsparungen −80 (Kern −20, Schlüsselkorrekturen −36, Gilde/Quest −24). Die Endfassung kostet +2 Token mehr (Bräuche ohne Anspruch, Power-Rank-Definition), also **+35** gegenüber v0.14. Verdrängt werden in den 14 Schnitt-Generationen (21 Einträge) der Religionsrahmen (#5, Order 180, 12×), Wildschweine #69 (3×), Wölfe #68 (2×) und je einmal Goblins #65, Snapper #72, Gerüchte #38 und Flussvolk #51. Der Dungeon-Kanon (#35), den v0.14 dreimal verlor, bleibt drin. Mit Budget 2.000 blieben im Kandidaten 3 Schnitt-Generationen, bei +1 Token im Mittel. Die 37 Proben: Reichswechsel, Gilde, Kampf, Dungeon, Gespräch und Gegenproben, dazu zehn zum GPT-Gegenreview (Wildschwein am Wirtshaus „Boar's Head“, Holzbrücke, Barde, Ballade, „roll of the lost“, Frage nach dem Stadtnamen Ashbridge, Rogue-Pfad, „rogue wolf“). v0.14 kennt die neuen Karten nicht; der Kandidat scheitert an den sieben Fällen, die GPT-L15-03 und die Klassenkarten betreffen.
 
 Echter SillyTavern 1.19.1 (isolierte Sandbox, Mock-Provider, `campaign_current` 70/70): Der gesendete World-Info-Block entspricht in jeder Erzähleranfrage den Einträgen in Einfügereihenfolge und ist identisch mit `tools/wi_sim.mjs` (`tools/lorebook_st_check.mjs`). Das gilt auch mit Probesätzen für Art-, Kultur-, Kalender-, Legenden- und Klassenkarten und für den Regex-Schlüssel der Wildschweinkarte (Wirtshausschild allein still, Wildschwein am Wirtshaus aktiv).
 
@@ -381,7 +381,7 @@ Echter SillyTavern 1.19.1 (isolierte Sandbox, Mock-Provider, `campaign_current` 
    | Einstellung | Wert | Begründung (SillyTavern 1.19.1) |
    |---|---|---|
    | Scan Depth | 2 | Spielernachricht und letzte Erzählung; die Bridge zählt nicht zur Tiefe |
-   | Budget Cap | 1.800 Token | gezählt mit cl100k + 6 je Eintrag; Mittel ≈ 733, Schnitte in 0,5 % der Generationen; 2.000 wäre die geprüfte Alternative |
+   | Budget Cap | 1.800 Token | gezählt mit cl100k + 6 je Eintrag; Mittel ≈ 735, Schnitte in 0,5 % der Generationen; 2.000 wäre die geprüfte Alternative |
    | Context % | 25 (Standard) | Budget = min(25 % von (Kontext − Antwort), Cap); bei 4.096 Antwort-Token erst unter ≈ 11.300 Token Kontext kleiner als der Cap |
    | Min Activations | 0 | ab 3 kann es das Budget überschreiten und tiefer scannen |
    | Recursive Scan | aus | ohne Wirkung: alle Einträge haben „Prevent further recursion“ |
@@ -407,7 +407,7 @@ Echter SillyTavern 1.19.1 (isolierte Sandbox, Mock-Provider, `campaign_current` 
 - die Welt von v0.14/v0.15 (Produktinhalte): fünf Großmächte, drei Startstädte, Ortsbaum einer neuen Kampagne, Dungeon-Kanon, höchstens 80 Einträge;
 - keine Allerweltsschlüssel;
 - Realm und Stadt in jedem echten Zug in Ashbridge, keine Gildenregeln im Wald, der Brett-Eintrag am Aushang (Testruns 2–4, mit `tests/legacy_world.json`);
-- v0.15: Bridge-Namen lösen nur Realm, Stadt und den Gildeneintrag aus; kein Detail-Eintrag hat einen Reichs- oder Stadtnamen als Schlüssel; das Wirtshaus „boar's head“ löst keine Artkarte aus, ein Wildschwein an diesem Wirtshaus schon; Holzbrücke, Barde und Spielmann allein lösen keine Legende aus, Wahrzeichen, Stadtname, Ballade und „roll of the lost“ schon; Klassenkarten brauchen ein Klassenwort mit `path`/`class` oder „as a …“; bildhafte Wörter bleiben still;
+- v0.15: Bridge-Namen lösen nur Realm, Stadt und den Gildeneintrag aus; kein Detail-Eintrag hat einen Reichs- oder Stadtnamen als Schlüssel; das Wirtshaus „boar's head“ löst keine Artkarte aus, ein Wildschwein an diesem Wirtshaus schon; Holzbrücke, Barde und Spielmann allein lösen keine Legende aus, Wahrzeichen und Brauch von Ashbridge im Wortlaut von `lore.json`, Stadtname, Ballade und „roll of the lost“ schon; Klassenkarten brauchen ein Klassenwort mit `path`/`class` oder „as a …“; bildhafte Wörter bleiben still;
 - v0.15: Reichsbräuche als Tendenz, Legenden mit Schutzsatz, keine irdischen Wochentage, Gilden- und Bretttext passend zur Engine .286, Power Rank als vom Level bestimmtes Evolutionsband, Bräuche ohne Anspruch oder Garantie (GPT-L15-01), Klassenkarten ohne Evolutionsgerüst und Basisklassenwerte.
 
 ## Bewusst offen

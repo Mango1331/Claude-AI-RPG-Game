@@ -254,3 +254,52 @@ test('a reached visit admits its local effects when an absent companion is refus
     assert.equal(bowlIn(state)?.holder.loc, physiker);
     assert.ok(state.scene.present.some(id => state.entities[id]?.descriptors?.includes('lean man in spectacles')));
 });
+
+test('Thornhollow #74: keep only the words actually heard in the village while the lodging remains unreached', async () => {
+    const E = await engineAt();
+    const run = loadRun('b19-warrior'), index = 74;
+    const original = JSON.parse(run.answers[index][0].content);
+    // The full old-format extract is retained. The variants alter only the source evidence.
+    const { rec } = E.host;
+    async function replay(change, barred = false) {
+        const chat = run.chat.slice(0,index + 1);
+        chat[index] = structuredClone(chat[index]);
+        delete chat[index].extra.avereth;
+        if (barred) {
+            chat[index - 1] = structuredClone(chat[index - 1]);
+            const player = rec(chat[index - 1]);
+            const town = 'loc.thornhollow', room = 'loc.thornhollow.guest_room';
+            const since = { turn: 1, minute: 0 };
+            player.events.unshift(
+                {t:'place.created',d:{place:{id:town,name:'Thornhollow',kind:'settlement',parent:'realm.valedorn_crown'}}},
+                {t:'place.created',d:{place:{id:room,name:'Guest room',kind:'interior',parent:town}}},
+                {t:'feature.set',d:{feature:{id:'feat.bolt',name:'Bolted door',at:room,kind:'obstacle',status:'active',hidden:false,since,history:[]}}},
+                {t:'link.set',d:{link:{id:'link.door',name:'Bolted door',a:town,b:room,both:true,hidden:false,feature:'feat.bolt',by:'reply',since}}});
+            Object.assign(player.events.find(e=>e.t==='outcome.recorded').d.outcome.auth.gos[1], {to:room,newName:null});
+        }
+        const report = structuredClone(original);
+        chat[index].mes = change?.(chat[index].mes, report) || chat[index].mes;
+        E.runtime.processReplyAny(chat,index,E.content,{});
+        await E.runtime.runExtraction(chat,index,E.content,async () => JSON.stringify(report));
+        const record = rec(chat[index]);
+        const state = foldChat(JSON.parse(JSON.stringify(chat))).state;
+        assert.equal(state.places[state.scene.at].name, 'Thornhollow');
+        assert.ok(!state.scene.present.includes('npc.npcthornhollow_water_woman'));
+        return record.events.find(e => e.t === 'thread.set' && e.d.thread.text.includes('fourth one this season'))?.d.thread;
+    }
+    const heard = await replay();
+    assert.equal(heard?.kind,'rumor');
+    assert.match(heard.text,/fourth one this season/);
+    assert.doesNotMatch(heard.text,/argument|boots scraped/,'no invented knowledge from the annotation around the actual words');
+    for (const change of [
+        p => p.replace("From the inn's doorway a man's voice carried out mid-argument", 'Behind the shut door, where nobody outside heard them, two men spoke quietly'),
+        p => p.replace("From the inn's doorway a man's voice carried out mid-argument", 'He imagined that a voice carried out of the doorway'),
+        p => p.replace("From the inn's doorway a man's voice carried out mid-argument", 'From the doorway a man said that earlier a voice carried out'),
+        (p, r) => {r.deltas.at(-1).scene = r.deltas.find(d=>d.type==='place.reported').place; return p;},
+        (p, r) => {r.deltas.at(-1).text = '“fourth one this season and tomorrow the guild will pay twenty.”'; return p;},
+        (p, r) => {r.expected[2].arrived = true; return p;},
+    ]) assert.equal(await replay(change),undefined,String(change));
+    assert.equal(await replay(null, true), undefined, 'a mechanically blocked next threshold supplies no source');
+    // The same evidence structure in another voice need not describe a doorway or a man.
+    assert.equal((await replay(p => p.replace("From the inn's doorway a man's voice carried out mid-argument", 'At the pump Alaric heard a woman say')))?.kind,'rumor');
+});

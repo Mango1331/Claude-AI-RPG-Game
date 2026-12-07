@@ -4,7 +4,7 @@
 // offers are spoken), not negated, not hypothetical or planned, not a memory, a thought or hearsay. This is a narrow
 // literal check of the extractor's own quote, no reading of the story: a clause it cannot confirm is refused, and the
 // story goes on as the engine has it (the person not here, Alaric where he was).
-import { findQuote } from './finance_evidence.js';
+import { findQuote, speechPassages } from './finance_evidence.js';
 import { normText } from '../util.js';
 
 // Build .108: contractions are read before the apostrophes go ("they'll haul him" is a plan). 'll is will, n't not;
@@ -94,6 +94,28 @@ export function narratedEvent(prose, quote, { minWords = 3 } = {}) {
     if (HEARSAY.test(sentence)) return { ok: false, why: 'it is reported, not shown' };
     // the quote's own words, then the rest of its sentence (where the story tells what the event did)
     return { ok: true, quote: found.t.slice(found.i, found.end), rest: found.t.slice(found.end) };
+}
+
+/** Retain only the quoted speech the reply actually brings to the observer at this place.
+ * Quotation alone also occurs in memories, conversations behind a barrier and imagined dialogue. */
+export function overheardWords(prose, text, listener) {
+    const reported = speechPassages(String(text || ''));
+    if (reported.length !== 1) return null;
+    const words = text.slice(reported[0].start, reported[0].end);
+    const source = findQuote(prose, words);
+    if (source.state !== 'found') return null;
+    const speech = speechPassages(prose).find(p => p.start <= source.start && p.end >= source.end);
+    if (!speech) return null;
+    const frame = flat(speech.before.split(/[.!?;]/).at(-1));
+    const self = flat(listener || '');
+    const heard = self && ` ${frame} `.includes(` ${self} heard `);
+    // For outward speech, the annotation must independently locate the same source. A voice
+    // in another scene merely quoted by the reply supplies no words to this observer.
+    const origin = flat(reported[0].before).split(' ').slice(0, 4);
+    const carries = origin.length === 4 && origin[0] === 'from' && frame.startsWith(origin.join(' ') + ' ') && /\bvoice (?:carries|carried) out\b/.test(frame);
+    if (!(heard || carries) || NEGATED.test(frame) || UNREAL.test(frame) || RECALLED.test(frame)
+        || HEARSAY.test(heard ? frame.replace(`${flat(listener)} heard `, '') : frame)) return null;
+    return prose.slice(source.start, source.end);
 }
 
 // Build .108: what moves someone by itself (carried, dragged, swept, fell, swallowed …), and what only seizes or sets

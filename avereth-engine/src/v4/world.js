@@ -65,7 +65,7 @@ import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '.
 import { entranceOf, sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, witnessedOccupants, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
 import { refusedCreatureInThread, unbookedDungeonThreat } from './run9_evidence.js';
 import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
-import { forcedRelocation, visualDetail, narratedEvent, narratedSummary } from './narration_evidence.js';
+import { overheardWords, forcedRelocation, visualDetail, narratedEvent, narratedSummary } from './narration_evidence.js';
 import { threadById, planWindow } from '../threads.js';
 
 // Decision Ownership as an assertion (tests/helpers.js switches it on for the whole suite): every event of an extractor
@@ -1752,6 +1752,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             reject(d, subject.type === 'person.new' ? 'npc_continuity' : 'creature_continuity', 'the reported subject is not available here');
             continue;
         }
+        let overheard = null;
         let openedPassingVisit = false;
         const nextScene = d.scene ?? globalScene;
         // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
@@ -1806,7 +1807,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const who = {enter:d.who, offer:d.seller, fact:d.s}[d.type];
             const localContact = !unresolved && answer.scene === s.scene.at && visits.get(lastTravel?.seq) === sceneEpoch
                 && s.entities[who]?.kind === 'npc' && s.scene.present.includes(who);
-            if (!localContact) {
+            // A heard rumor neither puts the speaker here nor makes its contents a fact. The
+            // reported setting has to be this actual arrival; no claimed or blocked next visit can supply it.
+            if (!unresolved && d.type === 'thread' && d.kind === 'rumor' && d.status === 'open' && !d.id && !d.reporter && !d.who?.length && !d.recall_at && !d.resolution
+                && answer.scene && answer.scene !== 'here' && sceneMatches(answer.scene) && visits.get(lastTravel?.seq) === sceneEpoch) {
+                const remaining = (auth.gos || []).filter(g => !reachedGoals.has(String(g.seq)));
+                if (remaining.length && remaining.every(g => expected[g.seq]?.arrived === false && !(g.to && thresholdBar(s, content, s.scene.at, g.to))))
+                    overheard = overheardWords(prose, d.text, s.entities.pc.name);
+            }
+            if (!localContact && !overheard) {
                 refusedScene = true;
                 reject(d, 'scene_context', 'ambiguous local scene after an unconfirmed arrival');
                 continue;
@@ -2757,7 +2766,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // Patch 2: an id from the catalog's THREADS updates or resolves that thread (src/threads.js)
                 // Patch 7.2C: no death the engine has not booked, in its text or its resolution; a rumour is someone's claim
                 const rumour = d.kind === 'rumor';
-                const text = rumour ? { text: d.text, refused: [] } : trueDeaths(d.text);
+                const text = rumour ? { text: overheard || d.text, refused: [] } : trueDeaths(d.text);
                 const resolution = rumour || !d.resolution ? { text: d.resolution || null, refused: [] } : trueDeaths(d.resolution);
                 if ((text.refused.length && !text.text) || (resolution.refused.length && !resolution.text && d.status === 'resolved')) {
                     reject(d, 'engine_owned_combat', `a thread of deaths the engine has not booked (${[...text.refused, ...resolution.refused].map((x) => x.why).join('; ')})`);

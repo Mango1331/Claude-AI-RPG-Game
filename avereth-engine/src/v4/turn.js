@@ -1,3 +1,4 @@
+import { quotedContact } from './contact_probe.js';
 // Runtime V4: one turn (docs/RUNTIME_V4_PLAN.md §3.1). The router sends '#' commands, character creation, combat
 // (a running fight, a commitment to be resolved, a declared attack) and declared stealth to the V3 engine, unchanged;
 // every other message of a V4 campaign is a story turn:
@@ -155,6 +156,8 @@ export function replyTurnV4(state, content, answer, { msg = null, prose = '', ms
     const counted = { ...(moves || {}) };
     for (const [k, n] of Object.entries(r.moves || {})) counted[k] = (counted[k] || 0) + n;
     const summary = { t: 'extract.applied', d: { version: EXTRACTOR_VERSION, source, ms, repaired, deltas: (answer.deltas || []).length, rejected: r.rejected.length, ...(Object.keys(counted).length ? { moves: counted } : {}), ...(r.cOpen?.length ? { c_open: r.cOpen } : {}) } };
+    const contact = quotedContact(s, answer, prose);
+    if (contact) summary.d.quoted_contact = contact;
     applyEvent(s, summary);
     return { ...r, events: [...r.events, summary] };
 }

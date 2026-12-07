@@ -1,0 +1,196 @@
+{
+  "archive": "788b31791a7d10d31b2a8e01cf0b85d5c01a7f3e",
+  "prototype": true,
+  "rows": [
+    {
+      "id": "C2-286 T109",
+      "here": "loc.alderwatch.marrow_street",
+      "actor": "npc.cookshop_woman",
+      "at": "loc.alderwatch.cookshop_on_marrow_street",
+      "physical": false,
+      "tactical": false,
+      "say": true,
+      "narrator_addition_chars": 144,
+      "blanket_correction": true,
+      "actor_offers": 0,
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        "offer:scene_context",
+        "object.new:scene_context",
+        "memory:scene_context",
+        "expected:standpoint_evidence"
+      ],
+      "reload": true
+    },
+    {
+      "id": "C2-286 T110 after T109",
+      "here": "loc.alderwatch.marrow_street",
+      "actor": "npc.cookshop_woman",
+      "at": "loc.alderwatch.cookshop_on_marrow_street",
+      "physical": false,
+      "tactical": false,
+      "say": true,
+      "narrator_addition_chars": 144,
+      "blanket_correction": true,
+      "actor_offers": 0,
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        "person.new:scene_context",
+        "offer:offer"
+      ],
+      "reload": true
+    },
+    {
+      "id": "T109 control: passerby quotes the absent cook",
+      "here": "loc.alderwatch.marrow_street",
+      "actor": "npc.cookshop_woman",
+      "at": "loc.alderwatch.cookshop_on_marrow_street",
+      "physical": false,
+      "tactical": false,
+      "say": true,
+      "narrator_addition_chars": 144,
+      "blanket_correction": true,
+      "actor_offers": 0,
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        "offer:scene_context",
+        "object.new:scene_context",
+        "memory:scene_context",
+        "expected:standpoint_evidence"
+      ],
+      "reload": true
+    },
+    {
+      "id": "C2-289 T49",
+      "here": "loc.well_yard_at_the_far_end_of_the_lower_street",
+      "actor": "npc.sarel",
+      "at": "loc.well_yard_at_the_far_end_of_the_lower_street.fenner_widows_house",
+      "physical": false,
+      "tactical": false,
+      "say": false,
+      "narrator_addition_chars": 0,
+      "blanket_correction": true,
+      "actor_offers": 0,
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        "person.new:scene_context",
+        "thread.change:thread_change",
+        "quest.progress:quest_dependency"
+      ],
+      "reload": true
+    },
+    {
+      "id": "C2-289 T61",
+      "here": "loc.quarry_workings",
+      "actor": "npc.older_bandit",
+      "at": null,
+      "physical": false,
+      "tactical": false,
+      "say": false,
+      "narrator_addition_chars": 0,
+      "blanket_correction": true,
+      "actor_offers": 0,
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        "person.new:scene_context",
+        "person.new:scene_context",
+        "person.new:scene_context",
+        "aware:world_rule",
+        "fact:entity_fact",
+        "thread.change:thread_change",
+        "thread:plan_people"
+      ],
+      "reload": true
+    }
+  ],
+  "revision": "closed ↔ original; T110 deactivated and restored",
+  "direct_edges": 0,
+  "actual_T110_T111_payment": false,
+  "guards": {
+    "pay": {
+      "action": "context",
+      "reason": null,
+      "requests": [
+        "plan"
+      ],
+      "resolutions": [
+        [
+          "pay",
+          "refused",
+          "nobody to pay"
+        ]
+      ],
+      "events": [
+        "turn.begun",
+        "cmd.interpreted",
+        "cmd.resolved",
+        "outcome.recorded"
+      ]
+    },
+    "give": {
+      "action": "context",
+      "reason": null,
+      "requests": [
+        "plan"
+      ],
+      "resolutions": [
+        [
+          "give",
+          "refused",
+          "nobody to give it to"
+        ]
+      ],
+      "events": [
+        "turn.begun",
+        "cmd.interpreted",
+        "cmd.resolved",
+        "outcome.recorded"
+      ]
+    },
+    "attack": {
+      "action": "not_executed",
+      "reason": "commands[0] (use_skill): target must be an id from OPPONENTS or PRESENT, {\"new\": \"<description>\"} or null",
+      "requests": [
+        "plan",
+        "plan_repair"
+      ],
+      "resolutions": [],
+      "events": []
+    }
+  }
+}

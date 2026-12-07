@@ -1,3 +1,4 @@
+import { contactContext } from './v4/contact_probe.js';
 import { partySummary } from './party.js';
 import {negotiationPrompt} from './v4/surrender.js';
 import { eventCue } from './v4/pulse.js';
@@ -1048,7 +1049,8 @@ export function buildContext(state, content, opts = {}) {
         const person = state.entities[id], weapon = person.sheet.equipment?.weapon?.name;
         return [person.name || id, person.sheet.class, weapon, state.party.members[id].mode, state.party.members[id].combat ? 'combat ready' : 'traveller'].filter(Boolean).join(' · ');
     });
-    add('header', `[AVERETH ENGINE — authoritative game state, turn ${state.turn}. Numbers, rolls, positions and knowledge below are binding; narrate, never recalculate.]\n${formatClock(state.clock.minute)} | ${loc ? `${loc.name}${realm && (!v4 || normText(realm) !== normText(loc.name)) ? `, ${realm}` : ''}` : 'unknown location'}${placeSuffix} | mode: ${state.mode}${locStatus !== 'exists' && locStatus !== 'alive' ? ` | LOCATION STATUS: ${String(locStatus).toUpperCase()}` : ''}\nSetting: Western-fantasy medieval material culture with mana/high magic; letters and messengers for distance; no modern technology.${companions.length ? '\nPresent companions (actual class and equipped weapon): '+companions.join('; ') : ''}`, 0);
+    const contact = contactContext(state);
+    add('header', `[AVERETH ENGINE — authoritative game state, turn ${state.turn}. Numbers, rolls, positions and knowledge below are binding; narrate, never recalculate.]\n${formatClock(state.clock.minute)} | ${loc ? `${loc.name}${realm && (!v4 || normText(realm) !== normText(loc.name)) ? `, ${realm}` : ''}` : 'unknown location'}${placeSuffix} | mode: ${state.mode}${locStatus !== 'exists' && locStatus !== 'alive' ? ` | LOCATION STATUS: ${String(locStatus).toUpperCase()}` : ''}\nSetting: Western-fantasy medieval material culture with mana/high magic; letters and messengers for distance; no modern technology.${contact ? '\n' + contact : ''}${companions.length ? '\nPresent companions (actual class and equipped weapon): '+companions.join('; ') : ''}`, 0);
     // what Alaric's line carries depends on the turn: items and coin only when trade, loot or items are in play
     const itemScan = `${input} ${lastReply}`;
     const skillNamed = Object.keys(state.entities.pc.sheet?.skills || {}).some((id) => mentioned(skillOf(content, id, state)?.name || id, normText(input)));

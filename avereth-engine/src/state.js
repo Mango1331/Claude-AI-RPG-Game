@@ -220,6 +220,7 @@ export function applyEvent(state, e) {
             state.scene.focus = d.text;
             break;
         case 'scene.moved': {
+            delete state.scene.quoted_contact;
             const from = state.scene.at;
             if (d.reset_present || (d.at && d.at !== from)) {
                 delete state.scene.focus;

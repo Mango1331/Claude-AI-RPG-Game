@@ -492,12 +492,16 @@ export function applyDomainEvent(state, e) {
         case 'cmd.resolved':
         case 'cmd.completed':
         case 'cmd.expired':
+            break;
         case 'extract.applied':
+            if (d.quoted_contact) state.scene.quoted_contact = { ...d.quoted_contact };
+            else delete state.scene.quoted_contact;
             break;
         // Patch 10A.3: these were previously throwaway audit-only events, leaving #audit
         // empty despite a failed world report or a narrator-invented player commitment.
         // They do not change the canonical world, only the latest turn's diagnostic record.
         case 'extract.failed':
+            delete state.scene.quoted_contact;
             state.last.extract_error = String(d.error || 'unknown').slice(0, 200);
             break;
         case 'overreach.noted':

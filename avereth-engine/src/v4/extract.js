@@ -2,7 +2,7 @@ import { tokenize, normText } from '../util.js';
 import { movementEvidence, visualDetail } from './narration_evidence.js';
 import { thresholdSlot } from './living.js';
 import { placeKey } from './place_refs.js';
-import { journeySection, reportPlaces, reportedEndpoints, reportsEndpoint, approachEnd, atApproachEnd, approachOf } from './movement.js';
+import { journeySection, reportPlaces, reportedEndpoints, reportsEndpoint, approachEnd, atApproachEnd, approachOf, standsAtMark } from './movement.js';
 import { privateQuestsOf } from '../content.js';
 import { pcNamePart, REGARD_FACETS } from '../knowledge.js';
 import { PLAN_PARTS } from '../threads.js';
@@ -78,7 +78,7 @@ const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // delta vocabulary say more – getting into or out of a building, room or yard, or across to another place, is an arrival at
 // that place, a known place is given by its id only when the reply shows that very place; a known person the reply shows at
 // the reached place is entered after the arrive. No field, schema or answer format changed.
-export const EXTRACTOR_VERSION = 'extract-5.32';
+export const EXTRACTOR_VERSION = 'extract-5.33';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -209,7 +209,7 @@ const FORMAT_RULES = [
     'string[] is always a JSON array, even when it contains only one value.',
     `place-ref is an exact known place id from the CATALOG, or {"new":{"name":"...","kind":"...","parent":...}}. For a new place, kind must be exactly one of: ${PLACE_KINDS.join(', ')}. Use settlement for a city, town, village or hamlet; site for a building, inn or Guild hall; interior for a room; wilderness for natural outdoor terrain.`,
     'AREA LEVELS: when an outdoor area’s danger is actually established, report area once with a fixed supported {ranks} window. Copy existing area/population levels from the catalog; never adapt to Alaric, overwrite them, or use a mere rumour. A local population’s body plan is authoritative over a free species-name guess. A newly reached local part keeps its genuine geographic parent; never infer a remote relationship merely to inherit levels.',
-    'LOCAL HUNT EXPLORATION is an authorized continuation inside an existing habitat: a newly reached den, quarry hollow or other part keeps the stated habitat id as parent, not the realm. A separate journey does not inherit a population just because its species sounds similar. Arrive is still required.',
+    'LOCAL HUNT EXPLORATION is an authorized continuation inside an existing habitat: a newly reached den, quarry hollow or other part keeps the stated habitat id as parent, not the realm. A separate journey does not inherit a population just because its species sounds similar.',
     'When the CATALOG already contains the place, quest or object, copy its id exactly. Never rewrite an id, invent another id for it, or substitute its title/name.',
     'quest-ref and object-ref mean the exact matching CATALOG id; use {"new":"..."} only when the thing is genuinely new and that reference type permits it.',
     'A real handover or return of an existing item uses object.move with its catalog ID at the transfer scene, even for a loan or a shorter spoken name. For a requested loan or gift set expected.taken true only on receipt and move that ID. For an offer alone omit the receipt or report false, and no move. Record voluntary receipt, actual quantity and holder; identify a different source for a second namesake. A TAKE boolean alone does not identify a loan. For a newly created object use object.new {name:"bread",holder:"npc.giver",...} then object.move {object:{new:"bread"},to:"pc",...}. object.new has no ref field. Never invent an obj.* id. The new-name reference must identify exactly one earlier created object; otherwise distinguish the actual objects by their established descriptions.',
@@ -889,7 +889,7 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
             // approach he chose to a building whose planned end is where he is (its front or a place out in the open within it, or
             // the building he is in holds it)
             const front = approachEnd(state, content, g);
-            if (exp[g.seq]?.arrived === true && !match && !(local && !local.mark) && !(front && atApproachEnd(state, content, front, state?.scene?.at)))
+            if (exp[g.seq]?.arrived === true && !match && !(local && (!local.mark || standsAtMark(state, content, local))) && !(front && atApproachEnd(state, content, front, state?.scene?.at)))
                 semanticIssues.push({seq:g.seq,why:`GO ${g.seq} reports its objective reached without its corresponding arrive delta. Use the chosen target ${g.to || g.newName || end || g.seq} for its established access. If the reply stopped short, report that actual stop and arrived:false.`});
             else if (!arrivals.length && exp[g.seq]?.arrived === false && reply && movementEvidence(reply) &&
                 value.scene && placeKey(state,value.scene,content) !== startScene && value.scene !== 'here')

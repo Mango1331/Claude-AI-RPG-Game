@@ -654,6 +654,41 @@ export function scopeOf(s, content, at = s.scene?.at) {
 }
 
 /**
+ * .287 (GPT-U26-05): how a place stands to where he is – one reading for the World's meeting someone again (world.js
+ * nearHere) and for the scene a report gives a step (world.js inScene). null: unrelated, or a whole settlement, region or
+ * realm (never a meeting point, never a scene); else {dir: 'same'|'above'|'below', scene}. `scene`: both lie in one
+ * contiguous scene out in the open – the place itself, or an enclosing place out in the open he stands in with no threshold,
+ * district, settlement or true Dungeon between (the verge around the culvert he stands at). Never a place below him (a spot
+ * he has not reached), a room, a building, a Dungeon's part or a sibling. It moves no one: it says where the reply's scene
+ * is, not where he goes or stands.
+ */
+export function sceneRelation(s, content, id, here = s.scene?.at) {
+    const p = typeof id === 'string' ? s.places?.[id] : null;
+    if (!p || !here || !s.places?.[here]) return null;
+    if (id === here) return { dir: 'same', scene: true };
+    if (['settlement', 'region', 'realm'].includes(p.kind)) return null;
+    const chain = lineage(s, here);
+    const up = chain.indexOf(id);
+    if (up < 0) return lineage(s, id).includes(here) ? { dir: 'below', scene: false } : null;
+    const open = chain.slice(0, up + 1).every((x) => placeSide(s, content, x) === 'outside'
+        && !['settlement', 'district', 'region', 'realm'].includes(s.places[x]?.kind) && !trueDungeonOf(s, x));
+    return { dir: 'above', scene: open };
+}
+
+/**
+ * .287 (GPT-U26-07): his reach (no entry) to an anchor shown in the scene he is in – the drag marks at the culvert of the verge
+ * he walks along – is reached where he is, as a reach to a focus no sign identifies (§3.2): a report that gives no place for
+ * it leaves him at his place with the anchor as his standpoint, and the anchor stays one (a later step or report may still
+ * make it a place). A way into it (enter), an anchor below him or elsewhere keeps its arrival.
+ */
+export function standsAtMark(s, content, step) {
+    if (!step?.mark || step.relation !== 'reach') return false;
+    const t = s.threads?.[step.mark];
+    const at = t ? t.recall_at || t.at : null;
+    return typeof at === 'string' && !!sceneRelation(s, content, at, step.at || s.scene?.at)?.scene;
+}
+
+/**
  * Is a place (an id) within a step's area? A known place elsewhere, another settlement, a Dungeon's part or a room
  * of another building is not. On free land (§3.3) the area is where he is (and what lies in it) and a place out in the
  * open of the same realm that this reply makes (`fresh`), never a known place elsewhere.

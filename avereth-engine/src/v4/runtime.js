@@ -1197,9 +1197,10 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
         actions += '\nAfter recording the standpoint, separately account for what is visible: individually distinguishable creatures at the threshold must be addressable via creature.new with across, desc per individual and band. A fact about the observer cannot record the individuals. For signs or voices alone use ordinary observations.';
     if (o.booked?.registration) actions += '\nThe measuring stone is part of the completed in-hall service. Report no arrival or escort for its routine movements; separate authorized travel still uses normal arrivals.';
     if (o.auth?.roam && o.search_checks?.some(check => check.success)) {
-        // .286 (OPT D2): a search held for the place his way goes to began there (review K4, finding 9)
-        const began = o.search_checks.find((check) => check.success)?.at || state.scene.at;
-        actions += `\nSearch began at ${began}. Set scene on evidence observed there before an arrival. At the sighting, use only a population established there or in its ancestry; otherwise independent.`;
+        // .286 (OPT D2): a search held for the place his way goes to began there (review K4, finding 9). .287 (V1): only then;
+        // a search where he stands needs no line (local deltas without scene belong to his current stop, FORMAT_RULES)
+        const began = o.search_checks.find((check) => check.success)?.at;
+        if (began && began !== state.scene.at) actions += `\nSearch began at ${began}. Set scene on evidence observed there before an arrival. At the sighting, use only a population established there or in its ancestry; otherwise independent.`;
     }
     if (state.encounter || o.kind === 'combat') actions += `\n${chronicleLine(combatChronicle(chat.slice(0, id), messageEvents))}`;
     const expectedKeys = o.expected_keys || {};

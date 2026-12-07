@@ -1,6 +1,25 @@
 {
  "format": "avereth-modern-accepted-1",
  "reference_sha": "851cb84aa6415250316eb94f26fe902821a4330a",
- "rules": [],
- "cases": {}
+ "rules": [
+  {
+   "prompts": [
+    "extract",
+    "extract_repair"
+   ],
+   "reason": ".287 Paket B (extract-5.33; GPT-U26-07, V1): the FORMAT rule LOCAL HUNT EXPLORATION without its last sentence \"Arrive is still required.\" (rule 38 of the vocabulary says when an arrive is needed: a spot within his place is a standpoint), and the line \"Search began at <place>. …\" only for a search begun at another place than where he stands. Checked prompt by prompt against d847e975 (product equal to bcfd7a58) with a full prompt dump of this corpus: 282 prompts, 138 differ (128 extract, 10 extract_repair) in 126 cases; in all 138 the only changed line is that FORMAT rule (−26 characters); in 2 of them (martin-251#14, rook-250#14) also the search line is gone, both searches began where he stood (HERE = the search place). No other line removed, added or moved; output and world equal for all 298 cases."
+  }
+ ],
+ "cases": {
+  "vale-242#24": {
+   "entry": "79846092b30be09e0e72d8de005f851781aa38cfc3532a896b04d099c91bf35b",
+   "reason": ".287 Paket B (extract-5.33): only its extract prompt differs from the reference 851cb84a, by the shortened FORMAT rule LOCAL HUNT EXPLORATION (rule above, prompt dump); output and world equal. Known error case unchanged: the same rejections as on .286.",
+   "known_error": true
+  },
+  "vale-242#34": {
+   "entry": "db6847758378680a2f756f4010d85115a44159f15e5333b3ec57b9ce4fe326f1",
+   "reason": ".287 Paket B (extract-5.33): only its extract prompt differs from the reference 851cb84a, by the shortened FORMAT rule LOCAL HUNT EXPLORATION (rule above, prompt dump); output and world equal. Known error case unchanged: the same rejections as on .286.",
+   "known_error": true
+  }
+ }
 }

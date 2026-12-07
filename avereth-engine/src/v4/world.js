@@ -6,7 +6,7 @@ import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, namedLevel, goesFrom, otherEnd, isRoom } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, samePlace, localKind } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, reportPlaces, gateAlias, approachOf, storedAuth, localEnd, localStepFor, settlementArea, marksOf, boundMark, scopeOf, inScope, placeSide, stepCondition, approachEnd, atApproachEnd, thresholdBar } from './movement.js';
+import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, reportPlaces, gateAlias, approachOf, storedAuth, localEnd, localStepFor, settlementArea, marksOf, boundMark, scopeOf, inScope, placeSide, stepCondition, approachEnd, atApproachEnd, thresholdBar, sceneRelation, standsAtMark } from './movement.js';
 import { reportedContinuation } from './travel_continuation.js';
 import { placeTrade, businessOf, tradeOpenNow, workOf } from './settlement.js';
 import { sectionsOf, sectionId } from './sections.js';
@@ -419,13 +419,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const companyAt = new Map(); // .282 K3: who went with him at each move of this reply (emit below, latch)
     const metAtArrival = new Set(); // .286 (OPT A3): who the report has "with" him at the place the world keeps them (companions)
     // .286 (OPT A1, narrow): someone booked at this place or at a place above or within it (never a whole settlement, region or
-    // realm above it: the town is no meeting point) may be met here again
-    const nearHere = (at) => {
-        const here = s.scene.at;
-        if (!at || !s.places[at]) return false;
-        if (at === here) return true;
-        return !['settlement', 'realm', 'region'].includes(s.places[at].kind) && (lineage(s, here).includes(at) || lineage(s, at).includes(here));
-    };
+    // realm above it: the town is no meeting point) may be met here again. .287 (GPT-U26-05): the one place relation of World
+    // (movement.js sceneRelation), here in every direction
+    const nearHere = (at) => !!sceneRelation(s, content, at);
+    // .287 (GPT-U26-05): the scene a report gives a step lies where he is when it is his place or the open ground around it
+    // (movement.js sceneRelation `scene`): the creature at the pool of the verge he searches is met at his culvert, at its
+    // band; no one moves. Only where no arrival of this reply is unconfirmed at that step (caller): after a refused or
+    // missing arrival the place told is the one he did not reach
+    const inScene = (ref) => sceneMatches(ref) || (typeof ref === 'string' && !!sceneRelation(s, content, ref)?.scene);
     let companyMove = null;
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
@@ -1749,8 +1750,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         const origin = sceneOf(d);
         const remote = ['person.new', 'creature.new'].includes(d.type) && d.present === false;
+        // .287 (GPT-U26-05): the open ground around his place is his scene, unless an arrival of this reply before the step is
+        // unconfirmed (then the place told is the one he did not reach, as the cascade above)
+        const unconfirmed = missingArrival || lastTravel?.ok === false || !!lastTravel?.cut;
         if (cPath && rulesetOf(s) >= 2 && origin != null && !remote
-            && !['time', 'arrive', 'overreach', 'place.reported', 'dungeon', 'guild.branch'].includes(d.type) && !sceneMatches(origin)) {
+            && !['time', 'arrive', 'overreach', 'place.reported', 'dungeon', 'guild.branch'].includes(d.type) && !(unconfirmed ? sceneMatches(origin) : inScene(origin))) {
             refusedScene = true;
             reject(d, 'scene_context', 'the narrative setting is not the location reached at this step');
             // K6a (pilot 01 B7, .177): the correction names where he is at the end of this reply (written once, below),
@@ -3044,7 +3048,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // mark) that the report has reached (expected.<seq>.arrived) and that booked no place of its own ended where he was, at it:
     // its receipt is answered – review round 2: every such step, also where a later step took him on. Its standpoint is booked
     // as an approach's (below) for the last of them only, where he still stands at its place and no arrival moved or was refused
-    const reachedHere = explicitTravel && !s.encounter ? (auth.local || []).filter((x) => ['reach', 'enter'].includes(x.relation) && !x.mark && typeof x.focus === 'string'
+    // .287 (GPT-U26-07): also his reach to an anchor of the open scene he is in (movement.js standsAtMark)
+    const reachedHere = explicitTravel && !s.encounter ? (auth.local || []).filter((x) => ['reach', 'enter'].includes(x.relation) && (!x.mark || standsAtMark(s, content, x)) && typeof x.focus === 'string'
         && outcome.expected_keys?.[String(x.seq)] === 'go' && expected[String(x.seq)]?.arrived === true && !reachedGoals.has(String(x.seq))) : [];
     for (const x of reachedHere) reachedGoals.set(String(x.seq), x.at || startAt);
     const lastHere = reachedHere.at(-1);

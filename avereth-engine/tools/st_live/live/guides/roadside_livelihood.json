@@ -1,0 +1,16 @@
+{
+  "id": "roadside_livelihood",
+  "title": "Making a living in Avereth",
+  "openRun": { "minTurns": 80 },
+  "brief": "You have just arrived with little money and want to earn a living as an adventurer. Find your footing, get to know people and pursue a worthwhile job. Let the Guild, merchants, rumours and people you meet suggest what to do. Prepare for the work you choose, and return to people you promised to help. A hunt, a shared journey or a dungeon expedition is worthwhile when the prospect and the danger suit you. Stop, speak, scout, trade, fight or turn back according to what happens. Respect refusals. Make your own choices and leave the world's response to the game. If an approach stalls, try an ordinary alternative.",
+  "milestones": [
+    { "id": "creation_complete", "goal": "Choose the class named in your persona in the ordinary creation menu and pick two legal starter skills." },
+    { "id": "open_run_duration", "goal": "Keep living this character's story over 80 inputs, including setbacks and time to recover." }
+  ],
+  "limits": { "maxTurns": 80, "maxMinutes": 150, "sameFailure": 3 },
+  "personas": [
+    "Warrior: a practical traveller who likes dependable companions and wants to repay an early kindness.",
+    "Mage: a curious newcomer who listens to witnesses, follows promising leads and prepares for danger.",
+    "Rogue: a resourceful scout who remembers names, keeps a budget and prefers to see the ground before committing."
+  ]
+}

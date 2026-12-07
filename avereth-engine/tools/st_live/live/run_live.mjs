@@ -1,6 +1,6 @@
 import { loadContentPack } from '../../../src/content.js';
 import { validateState } from '../../../src/validate.js';
-import { foldChat } from '../../../src/host.js';
+import { ensureCampaign, foldChat } from '../../../src/host.js';
 import { makeClassFixture, CLASS_FIXTURES } from './class_fixture.mjs';
 // Automated live test in a real SillyTavern (docs/LIVE_RUNNER.md): the player's own SillyTavern program on an
 // isolated instance, the configuration taken read-only from the player's profile, the real provider, a player that
@@ -13,6 +13,7 @@ import { makeClassFixture, CLASS_FIXTURES } from './class_fixture.mjs';
 //
 // Options (also in tools/st_live/live.config.json, see live.config.example.json): --st <SillyTavern dir> --user
 // <handle> --card <name> --preset profile|repo --guide <id|file> --player llm|scripted --seed <n> --max-turns <n>
+// --campaign-seed <uint32> uses a fresh, reproducible Glassmere opening in the isolated test chat.
 // --headed --browser auto|chromium|msedge|chrome --port <n> --runs <dir> --keep-profile --st-data <data root>
 // --read-pause-ms <0..60000> (natural batch defaults to 5000; single runs default to 0)
 import fs from 'node:fs';
@@ -24,7 +25,7 @@ import { ENGINE, stamp, pick, isInside, changedSince, treeStat, treeDiff, sha256
 import { importProfile, describeImport, routeOf, routeText, modelKeyOf } from './import_profile.mjs';
 import { OPENROUTER_URL, OPENROUTER_MODEL, OPENROUTER_PROVIDER, OPENROUTER_REASONING_EFFORT, openRouterPlayerExtraBody, useOpenRouter } from './openrouter.mjs';
 import { probeModels, probeRows, probeBlocks, probePlayer, playerRows } from './preflight.mjs';
-import { createInstance, writeConfig, seedProfile, chatFiles, removeKey, removeInstance, WORLD_FILE } from './profile.mjs';
+import { createInstance, writeConfig, seedProfile, chatFiles, removeKey, removeInstance, WORLD_FILE, FALLBACK_GREETING } from './profile.mjs';
 import { startServer, freePort } from './server.mjs';
 import { loadPlaywright, launchBrowser, Driver } from './driver.mjs';
 import { llmPlayer, scriptedPlayer, screenText, playerReasoning } from './players.mjs';
@@ -39,6 +40,23 @@ import { startStub, STUB_MODEL } from './stub_provider.mjs';
 import { npcPulseExports, npcPulseFailed, withAnalysisReport } from './npc_pulse.mjs';
 
 export const CONFIG_FILE = path.join(ENGINE, 'tools', 'st_live', 'live.config.json');
+
+/** Recreate only the unplayed greeting via the normal V4 start. The paired arms share city, rules and world RNG;
+ * --seed alone selects the player persona. No player action, character choice or outcome is installed.
+ */
+export function pairedOpening(chat, content, seed) {
+    if (chat.length !== 1 || chat[0].is_user || chat[0].is_system
+        || chat[0].extra?.avereth?.events?.some(event => event.t !== 'campaign.started'))
+        throw new Error('A paired start requires a fresh, unplayed greeting');
+    if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('invalid campaign seed');
+    const first = structuredClone(chat[0]);
+    first.mes = FALLBACK_GREETING;
+    delete first.extra?.avereth;
+    const opening = [first];
+    if (ensureCampaign(opening, content, { seed, runtime: 'v4', planner: true }) !== 'created')
+        throw new Error('Could not create the paired campaign start');
+    return opening;
+}
 
 /** The terminal fixture check uses the same restored chat as the start, never a fresh welcome-screen campaign. */
 export async function verifyFixtureReload(driver, chat) {
@@ -109,6 +127,12 @@ export function options(argv = process.argv.slice(2), env = process.env) {
     if (arg('--scenario')) o.scenario = arg('--scenario');
     if (o.scenario) { scenarioById(o.scenario); if (o.fixture || o.player.type !== 'llm') throw new Error('scenarios require the LLM player and no fixture'); }
     if (arg('--seed')) o.seed = Number(arg('--seed'));
+    if (flag('--campaign-seed') || o.campaignSeed != null) {
+        const value = flag('--campaign-seed') ? arg('--campaign-seed') : o.campaignSeed;
+        if (!/^\d+$/.test(String(value)) || Number(value) > 0xffffffff || o.fixture)
+            throw new Error('--campaign-seed requires a uint32 and a fresh campaign without --fixture');
+        o.campaignSeed = Number(value);
+    }
     // A configured default must not silently shorten a guide's explicit open-world observation window.
     // Only the --max-turns CLI flag is a deliberate per-run override of that guide's horizon.
     o.maxTurnsExplicit = arg('--max-turns') !== null;
@@ -369,6 +393,13 @@ export async function run(o) {
         if (!conn.connected) { end = { kind: 'ui', why: `no connection to the provider (status "${conn.status}"); a provider without /models needs "Bypass status check" in the profile` }; throw new Error('stop'); }
         if (conn.source !== imp.source || conn.stream) driver.setupNotes.push(`the page shows source ${conn.source}, streaming ${conn.stream}`);
         opened = await driver.openCard(setup.card, { chatName: `Avereth Live ${runId}` });
+        if (o.campaignSeed != null) {
+            validationContent = await loadContentPack(async name => JSON.parse(fs.readFileSync(path.join(ENGINE,'content',name),'utf8')));
+            const opening = pairedOpening(await driver.chat(), validationContent, o.campaignSeed);
+            await driver.installFixture(opening);
+            opened.started = true;
+            setup.pairedStart = { seed: o.campaignSeed, location: opening[0].extra.avereth.events[0].d.location };
+        }
         if (!opened.started) {
             await driver.screenshot(g.check(path.join(runDir, 'screens', 'greeting-no-campaign.png')));
             log('no campaign at the greeting: noted; the engine starts it with the first message');

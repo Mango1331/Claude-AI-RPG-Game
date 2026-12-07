@@ -1,0 +1,24 @@
+[15:54:09] preflight: http://127.0.0.1:8792/r/B2-19018-folge/api/v1/models offers 428 model(s), "z-ai/glm-5.3-flash" among them
+[15:54:10] player reasoning: reasoning_effort="low" (as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model)
+[15:54:10] run 20261207-155409Z-roadside_livelihood
+[15:54:10] guide roadside_livelihood, player llm (Warrior), seed 19018
+[15:54:10] OpenRouter fixed routing: provider wafer/us, fallbacks off; reasoning low on player + game roles
+[15:54:10] isolated instance /tmp/avereth-live-20261207-155409Z-roadside_livelihood-TaFxPE
+[15:54:22] SillyTavern 1.19.1 on http://127.0.0.1:8892/ (12.0 s)
+[15:54:29] page open: custom z-ai/glm-5.3-flash, connected
+[15:54:42] campaign started in chat "Avereth Live 20261207-155409Z-roadside_livelihood"
+[15:54:42] LLM player reading pause: 2000 ms before each player decision after the first
+[15:54:43] turn 1: I choose the Warrior base class.
+[15:54:52] turn 2: I pick Heavy Slash and Guard as my two starter skills.
+[15:54:58] turn 3: I walk along the road toward Glassmere, keeping an eye out for travelers or traffic to walk with.
+[15:55:21] turn 4: I follow the queue through the gate into Glassmere.
+[15:56:00] turn 5: I head to the Guild hall and look for the contracts board and a clerk.
+[15:56:41] turn 6: "I'd like to register with the Guild, please." I set two silver on the counter.
+[15:56:49] turn 6: safe continuation after planner_failed; original failure retained
+[15:56:52] turn 7: "I want to register with the Guild. Is two silver right?" I slide the coins across the counter.
+[15:56:58] turn 7: safe continuation after planner_failed; original failure retained
+[15:57:05] turn 8: "I'll take the two-silver registration," I say. "Please stamp my name in the roll."
+[15:57:12] turn 8: safe continuation after planner_failed; original failure retained
+[15:57:14] time: 3 min in all, 8 turns, 17 s per turn (game 14 s, player 3 s)
+[15:57:14] result: repeated_model_failure (three model failures without mechanical progress); milestones 1/2; profile unchanged: true; secret scan: clean
+[15:57:14] run folder: /workspace/avereth-ab-20261207-codex/runs/B2-19018-folge/20261207-155409Z-roadside_livelihood

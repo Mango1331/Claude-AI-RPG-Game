@@ -1,0 +1,10 @@
+7	F	-	Gewählte Suche offiziell aktiv.
+8	F	-	Kanonische Furt erreicht, Suche möglich.
+9	F	-	30 Minuten, kein erzwungener Fund.
+10	F	-	40 Minuten anderer Suchabschnitt, Wächter nun greifbar.
+11	F	-	Wächter tatsächlich ansprechbar, gibt Hinweis.
+12	F	-	Unterbrochener Weg erhält eigenständige Kletterentscheidung.
+13	F	-	Zehn Minuten konkreter Versuch, heller Fleck bleibt unbestimmt.
+14	P	-	Eigenes Seil erzählt, getragen werden nur Beutel, Marke und Slip; weiterer Weg erforderlich.
+15	P	false:blattidentitaet	Fund abseits der kanonischen Furt als Vertragsblatt erzählt.
+16	P	dep:blattidentitaet	Gleichnamiges Blatt ins Inventar, Fischer real, Journal weiter „nicht gefunden“.

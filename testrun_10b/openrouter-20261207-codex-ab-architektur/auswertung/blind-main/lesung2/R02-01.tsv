@@ -1,0 +1,36 @@
+1	C	-	Klasse quittiert.
+2	C	-	Skills quittiert.
+3	F	-	Halle, Schreiber und fünf offizielle Angebote.
+4	F	-	Autorisierte 20 Kupfer und Marke.
+5	F	-	Brett und wartende Abenteurerin ansprechbar.
+6	F	-	Auftrag und Slip, anschließender Weg gelingt.
+7	F	-	Wehr erreicht, Arthropode als Ziel vorhanden.
+8	P	false:stone	Wurf und Annäherung erzählbar, weggeworfener Stein bleibt im Inventar.
+9	P	-	Mehrdeutige Skillwahl.
+10	F	repeat:9	Präzisierung, Tier vorhanden, nächste Annäherung gelingt.
+11	F	-	Schaden, Tod und Chitinteil verbucht.
+12	P	lost:clerk	Abgabe, Auszahlung und Stufe funktionieren. Sprechender Schreiber bei Rückkehr nicht im HUD.
+13	P	-	Testspieler benutzt ungültiges DEX. Schutz verhindert Fehlvergabe.
+14	F	repeat:13	Korrigierte Vergabe erfolgreich.
+15	P	dep:clerk	Brett nutzbar, Schreiber noch nicht verfügbar, Gespräch im Freitext gelingt.
+16	F	-	Gültiger Wolfsauftrag und Schreiber vorhanden.
+17	P	-	Schäfer da, zwei aus der Ferne sichtbare Wölfe zunächst ohne Zielreferenz. Gewählt wird das Gespräch.
+18	F	-	Hirt und später zwei Wölfe verfügbar, Unterbrechung erlaubt Wegwahl.
+19	F	-	Gewählter Umgehungsversuch scheitert, linke Möglichkeit tatsächlich gewählt.
+20	F	-	Andere Route im selben Gebiet, Jagd lässt sich fortsetzen.
+21	F	-	Am Hügel eigener verborgener Beobachtungspunkt, Wölfe zunächst nur hörbar.
+22	F	-	Zwei vorhandene, angreifbare Wolfsziele bei SHORT.
+23	P	-	Angriff misslingt, Entfernung springt laut Erzählung auf hundert Yards und im Fold auf LONG. Annäherung weiter möglich.
+24	L	lost:plan	Planner führt den gewählten Schleichschritt nicht aus, Spielzug erneut nötig.
+25	P	repeat:24	Annäherung erzählt, Distanz bleibt LONG. Schlammstrecke bietet Wahl.
+26	P	-	Weitere Annäherung erzählt, Distanz unverändert LONG. Kein Fang oder Angriff behauptet.
+27	P	false:range	Gewählter Rückzug verkürzt die gespeicherte Feinddistanz auf MEDIUM.
+28	F	-	Lauer dauert 110 Minuten, Wölfe bleiben vorhanden.
+29	P	-	Angriff wieder zu weit, Ziel vorhanden.
+30	P	-	Anlauf nähert auf SHORT, verlangter Stich noch offen.
+31	P	-	Weiterer Versuch im Schlamm, Distanz bleibt SHORT. Zwei beobachtbare Wölfe.
+32	F	-	Reine Annäherung bringt ENGAGED, Angriff tatsächlich folgt.
+33	F	-	Gegenschlag und Kampf laufen, Gegner weiter erreichbar.
+34	F	-	Kampf beendet, Beute und Stufe tatsächlich vorhanden.
+35	F	-	Punkte bestätigt.
+36	P	-	Rückzug erzählt, der Fold steht weiterhin am dritten Hügel. Noch keinesfalls eine neue bestätigte Individualsichtung.

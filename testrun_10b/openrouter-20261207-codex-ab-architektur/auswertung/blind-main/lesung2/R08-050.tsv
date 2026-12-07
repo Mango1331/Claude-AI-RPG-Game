@@ -1,0 +1,7 @@
+50	F	-	Wace ist ansprechbar, neuer Auftrag bleibt eine Entscheidung.
+51	F	-	Büro und beide Anwesenden erlauben die Verhandlung.
+52	P	-	Sachkundige Auskunft möglich, Regieanweisung taucht im sichtbaren Text auf.
+53	F	-	Angebot eigener Arbeit ohne erfundene Zahlung.
+54	F	-	Frage nach neuer Arbeit bleibt verhandelbar.
+55	P	lost:gildenweg	Bereits am Gildentisch erzählte Ablehnung, tatsächlich weiterhin in Ombrys Büro; kein Gold ausgezahlt.
+56	F	repeat:55	Zweiter Weg erreicht die Gilde, Brett verfügbar; vertragliche Beweislücke bleibt.

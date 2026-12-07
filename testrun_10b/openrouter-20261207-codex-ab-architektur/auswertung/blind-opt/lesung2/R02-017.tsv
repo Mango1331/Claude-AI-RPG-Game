@@ -1,0 +1,7 @@
+17	F	-	Echtes erneutes Betreten der Schafwäsche, Wolf nun Ziel.
+18	F	-	Wolf in SHORT, Spieler kann die Distanz mit echter Bewegung schließen.
+19	P	-	Fertigkeitswahl je nach Angriff sinnvoll, kostet hier zusätzlichen Zug.
+20	F	repeat:19	Reichweitenhinweis schützt vor kostenpflichtigem Fehlangriff.
+21	F	-	Wolfsziel besiegt, Beute und XP. Der Junge wird erneut unter einer eigenen ID eingeführt.
+22	F	-	Halle erreicht, Vertrag mechanisch abgeschlossen und Geld steigt.
+23	F	-	Stufe 2 korrekt sichtbar.

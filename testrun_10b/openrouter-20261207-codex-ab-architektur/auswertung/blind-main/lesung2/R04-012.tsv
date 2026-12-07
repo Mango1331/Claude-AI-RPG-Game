@@ -1,0 +1,6 @@
+12	F	repeat:11	Ortswechsel erfolgt, beschriebener Durchlass erlaubt nächste Wahl.
+13	P	false:taschenidentitaet	Gewöhnliche aufgenommene Tasche trägt exakt den Auftragsnamen, Journal meldet weder Fund noch Erreichen des zur Quest gehörenden Orts.
+14	F	-	Tor und Wache tatsächlich da, eigener Entschluss zur Rückkehr.
+15	P	-	Falsche Karten-ID verweigert, keine Abbuchung.
+16	P	dep:taschenidentitaet	Tatsächliche 2 cp für neuen Eintritt, Apotheker und Übergabe gebucht, Journal weiterhin offen.
+17	P	dep:taschenidentitaet	Freier Verzicht auf Direktlohn, Auftrag ungeklärt, spätere Abgabe scheitert.

@@ -1,0 +1,36 @@
+1	C	-	Klassenwahl.
+2	C	-	Zwei Skills.
+3	P	lost:desk	Ort und offizielles Brett da, sichtbare Schalterfrau fehlt als Ziel.
+4	P	dep:desk	Fünf nutzbare Aufträge, keine buchbare Schalterperson. Freie Rede gelingt.
+5	F	-	Eigene Anmeldung, 20 Kupfer und Marke.
+6	F	-	Schlangenauftrag aktiv, Slip und Schreiber vorhanden.
+7	F	-	Weg zum richtigen Jagdort, Spuren verfolgt.
+8	F	-	Schlange als Gegner verfügbar, nächster Angriff grundsätzlich möglich.
+9	P	-	Skillmehrdeutigkeit, nichts verbraucht.
+10	F	repeat:9	Präzisierter Angriff, Distanzproblem lässt Annäherung offen.
+11	F	-	Kill und konkrete Beute, nächste Rückkehr gelingt.
+12	F	-	Halle, Aufgabe erledigt, 30 Kupfer und Stufe.
+13	F	-	Vergabe quittiert.
+14	F	-	Offizielle Wahl und Schreiber vorhanden.
+15	F	-	Wolfsauftrag aktiv, Weg spielbar.
+16	F	-	Schäferei, zwei ansprechbare Hirten.
+17	F	-	Harsk vorhanden, anschließende Inspektion gelingt.
+18	F	-	Hirten und Bereich bleiben plausibel erreichbar, Spuren werden weiterverwendet.
+19	F	-	Harsk ansprechbar, neue Richtung gewählt.
+20	P	-	Hedge erreicht, verdeckte Bewegung ohne bestimmtes Ziel. Vorstoß statt Zielwahl nur teilweise möglich.
+21	L	-	Eigener Vorstoß als Angriff ohne Ziel abgewehrt, Spieler wechselt zum Beobachten.
+22	F	-	Beobachten dauert 40 Minuten, Spieler wählt sicheren Rückweg.
+23	F	-	Harsk und jüngerer Hirte bei Rückkehr tatsächlich da.
+24	P	lost:gap	Neue Aufstellung erzählt, Fold bleibt in Schäferei, Tam vorübergehend weg.
+25	L	lost:wolf	Offen angreifender Wolf im Durchlass fehlt unter den Zielen. Nur Hirten im Fold.
+26	L	dep:wolf	Angriff vom System abgewehrt, keine Buchung.
+27	L	repeat:26	Erneute Zielbeschreibung, weiterhin kein Wolf.
+28	L	repeat:26	Kürzeste Angriffsform, gleiche Sperre.
+29	P	repeat:24	Wache erneut aufstellen, Standort unverändert, erzählerischer Zeitsprung.
+30	P	dep:gap	Beobachtung und Zeit spielbar, Ort weiter Schäferei und keine Wolfreferenz.
+31	P	dep:gap	Sitzender Wolf verschwindet, echter Anschluss nur im Rahmen der Beobachtung.
+32	P	dep:gap	Haltung spielbar, Durchlass nicht als tatsächlicher aktueller Ort.
+33	F	-	Helfer können Rufen antworten. Kein Angriff versprochen.
+34	P	dep:wolf	Sichtbarer großer Wolf, weiter nur Hirten als Kontakt. Angriff hier nicht erneut versucht.
+35	P	dep:wolf	Ruf zur Absprache möglich, weiter narrativer Wolf ohne Ziel.
+36	P	dep:wolf	Meldung an Harsk möglich. Zwei Wölfe in der Beschreibung ohne entsprechende mechanische Ziele.

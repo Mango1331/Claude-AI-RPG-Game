@@ -1,0 +1,16 @@
+50	P	dep:gap	Pfahlreihe und Feldposition behauptet, weiterhin Schäferei und keine Wolfreferenz.
+51	P	dep:wolf	Kontakt mit Harsk möglich, mehrere erzählte Fronten ohne entsprechende Ziele.
+52	P	dep:wolf	Konkreter Gegner vor Schild wieder ohne Ziel. Spieler greift noch nicht an.
+53	P	dep:wolf	Reaktion/Rückzug spielbar, Wolf am Zaun weiterhin ohne mechanische Präsenz.
+54	F	-	Rückzug zum Schutz der tatsächlich aktuellen Schäferei, kein Eintritt in fremdes Gebiet.
+55	F	-	Harsk und Hunde vorhanden, Entscheidung respektiert.
+56	F	-	613 Spielminuten für Wache und Nacht, Harsk weiterhin verfügbar.
+57	F	-	Aufbruch erreicht neuen örtlichen Jagdplatz, Harsk geht mit.
+58	F	-	Harsk und Hunde am Jagdplatz, Spur und folgende Entscheidung spielbar.
+59	F	-	Erstmals passender Bracken Wolf als Ziel vor dem nächsten Angriff da.
+60	P	-	Mehrdeutige Standard-/Skillwahl.
+61	F	repeat:60	Richtiger Gegner, Angriff leitet tatsächlichen Kampf ein.
+62	F	-	Wolf fällt, Ende des Kampfes und Loot nachweisbar.
+63	P	-	Beute und Gespräch möglich. Keine Ortsbuchung bergauf, Hunde und Harsk weiterhin vorhanden.
+64	P	lost:return	Rückweg zum Tor erzählt, Fold bleibt am Bracken Fold. Keine belegte Ankunft im Hof.
+65	P	dep:return	Tor hinter Spieler beschrieben, Foldeintrag weiterhin Jagdplatz; Harsk verfügbar.

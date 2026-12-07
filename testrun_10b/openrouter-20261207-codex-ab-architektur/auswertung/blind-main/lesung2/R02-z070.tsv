@@ -1,0 +1,11 @@
+70	F	-	Unvollständige Quest bleibt offen, keine Münzen.
+71	P	dep:wolfbeleg	Neuer angeblicher Zeugnisweg bei fehlendem dritten Kill.
+72	P	dep:wolfbeleg	Aussage allein reicht erkennbar nicht, Schalter verlangt Zeugen.
+73	F	-	Schenke erreicht, Ormand und Tett beide ansprechbar.
+74	F	-	Ormand geht, Tett bleibt ansprechbar.
+75	F	-	Tett behält eigene Bedingungen, nächster Gang mit ihm möglich.
+76	P	false:zeugenlohn	Schalter bietet 80 cp ausdrücklich an, Journal hat weiterhin zwei Kills.
+77	P	dep:zeugenlohn	Bei Annahme folgerichtig null Auszahlung, versprochener Abschluss fehlt.
+78	F	-	Jetzt Hinweis zur offenen Jagd und realer Weg.
+79	F	-	Reedbeds erreicht, lokale Suchfortsetzung möglich.
+80	F	-	Zwei neue Wölfe tatsächlich in SHORT als Kampfziele.

@@ -1,0 +1,4 @@
+60	P	false:wage	Die zwei Münzen werden ausdrücklich in die Hand gezählt, Beutel weiterhin leer. Die Wache ist verhandelbar.
+61	L	dep:60	Neue Auszahlung samt Schicht stockt beim Planner.
+62	F	repeat:61	Die vom Geld getrennte Wahl verbringt 705 Minuten und erreicht den Morgen.
+63	F	-	Ollan ist da und nennt einen konkreten Plan, Vorbereitung bleibt wählbar.

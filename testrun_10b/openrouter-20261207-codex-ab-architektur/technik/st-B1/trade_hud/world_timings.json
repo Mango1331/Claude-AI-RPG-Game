@@ -1,0 +1,86 @@
+[
+  {
+    "at": 1796656596588,
+    "id": 6,
+    "committed_at_ms": 13438.39999999851,
+    "persisted_at_ms": 13485.89999999851,
+    "extraction_validation_wait_ms": 370,
+    "save_readback_ms": 48,
+    "total_ms": 417,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656599567,
+    "id": 8,
+    "committed_at_ms": 16416.89999999851,
+    "persisted_at_ms": 16465.699999999255,
+    "extraction_validation_wait_ms": 341,
+    "save_readback_ms": 49,
+    "total_ms": 389,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656604968,
+    "id": 12,
+    "committed_at_ms": 21816.39999999851,
+    "persisted_at_ms": 21866.39999999851,
+    "extraction_validation_wait_ms": 348,
+    "save_readback_ms": 50,
+    "total_ms": 398,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656607970,
+    "id": 12,
+    "committed_at_ms": 24814.5,
+    "persisted_at_ms": 24868.099999997765,
+    "extraction_validation_wait_ms": 350,
+    "save_readback_ms": 54,
+    "total_ms": 404,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656609813,
+    "id": 14,
+    "committed_at_ms": 26629.699999999255,
+    "persisted_at_ms": 26697.300000000745,
+    "extraction_validation_wait_ms": 352,
+    "save_readback_ms": 68,
+    "total_ms": 419,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656612797,
+    "id": 16,
+    "committed_at_ms": 29637,
+    "persisted_at_ms": 29695.5,
+    "extraction_validation_wait_ms": 355,
+    "save_readback_ms": 59,
+    "total_ms": 413,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656618919,
+    "id": 62,
+    "committed_at_ms": 35713.699999999255,
+    "persisted_at_ms": 35817.699999999255,
+    "extraction_validation_wait_ms": 361,
+    "save_readback_ms": 104,
+    "total_ms": 465,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  }
+]

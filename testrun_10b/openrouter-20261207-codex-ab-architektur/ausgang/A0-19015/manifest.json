@@ -1,0 +1,217 @@
+{
+  "key": "A0-19015",
+  "variant": "A0",
+  "cohort": "Hauptvergleich",
+  "runId": "20261207-143426Z-roadside_livelihood",
+  "commit": "851f6278268222d7be73aa454c069f900884486c",
+  "productTree": "b47aa98a62c1b12a188838a921e7d7303afeaf67",
+  "worldContentTree": "420b10e1640e9a79c60735c3199eac4cb134562b",
+  "runtime": "4.3.0-c.6.6.287",
+  "seed": 19015,
+  "persona": "Mage: a curious newcomer who listens to witnesses, follows promising leads and prepares for danger.",
+  "campaignStart": {
+    "seed": 19015,
+    "location": "loc.glassmere"
+  },
+  "model": "z-ai/glm-5.3-flash",
+  "providerOrder": [
+    "wafer/us"
+  ],
+  "allowFallbacks": false,
+  "reasoningEffort": "low",
+  "stream": false,
+  "readPauseMs": 2000,
+  "maxInputs": 80,
+  "maxMinutes": 150,
+  "shareUSD": 0.36,
+  "hardCapUSD": 3,
+  "hardReserveUSD": 0.03,
+  "newTurnReserveUSD": 0.028,
+  "ST": "1.19.1",
+  "ST_commit": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17",
+  "hashes": {
+    "card": "cef124a48146d350a2b16a4ef060ccb0358d2e1b6aa263cf041ddb8f270e326f",
+    "lore": "a9be393518334e3a5512b782dca83fab2f909df4d8f49c0f48419287344a39ff",
+    "preset": "50aac6f63f44215d58bc9ec502aced7c57e5e236e88e044c73f2fdce32cfd1b7",
+    "harness": {
+      "run_live.mjs": "aba59399f210f8fc780d0c5fe4b6635da9ccc7285352d1f0c9c6cdde60adb9f9",
+      "driver.mjs": "73dc2dd1f564b0f71653a1d3ad31e7cf27b2eec8fec36f95e53f09f18c918ba1",
+      "openrouter.mjs": "2ce869a72225479018f3582f4f4b1f7dcdb7b661231467543cf5a364ec52f678",
+      "players.mjs": "164af761681d24e4ab7a5d736b21f048c55a13c2c8fa48401a812d3cccc19f7b",
+      "blind_playability.mjs": "232a245f8b6e4d24813de6a002c9f7e45ade629a7f8c6efce38033709fc2e270",
+      "guides/roadside_livelihood.json": "3c0651898912206f5a9d2a4a75eb46cb0b955f7ed7400f60aa509edc23c440f3"
+    }
+  },
+  "inputs": 59,
+  "end": {
+    "kind": "repeated_model_failure",
+    "why": "three model failures without mechanical progress",
+    "turn": 59
+  },
+  "billedUSD": 0.13339921600000004,
+  "openReservationUSD": 2.3852447794681098e-17,
+  "files": {
+    "affordances.jsonl": {
+      "stored": "affordances.jsonl.xz",
+      "bytes": 56776,
+      "sha256_uncompressed": "4c0b3909a34733b8a5eeee22d3fb13dc9381f5428c5ff41ad8a5f0bcd7d61faa",
+      "sha256_stored": "d4bc3e5f3277782aadb9ec7477f96f5078f3b89ebaa29d6f67577bf3fb6bc086"
+    },
+    "avereth-events.json": {
+      "stored": "avereth-events.json.xz",
+      "bytes": 468172,
+      "sha256_uncompressed": "7a4c7cbacf3af5b189f20b32fd665bf2cbc71e5aeabd9af1f26509b9a2b1d204",
+      "sha256_stored": "d51d9a21935e7f8d8b4009054e676d507ef1b491fd6ffa3517b106fae745f7f0"
+    },
+    "calls.json": {
+      "stored": "calls.json.xz",
+      "bytes": 143144,
+      "sha256_uncompressed": "a18cfdf066b9f97e1d6a495b410ddc17a1cf962b6cb0b8c8a744a00a18b43913",
+      "sha256_stored": "5502b12c6d111c1e560473106862f1bda013bce4495930ddc6a9157065bedb09"
+    },
+    "campaign-check.json": {
+      "stored": "campaign-check.json.xz",
+      "bytes": 14272,
+      "sha256_uncompressed": "b5cb94715e21e125419322f184d49ac1985a1d80dffa4f14f3394c8c66b05cd8",
+      "sha256_stored": "f3ebd6b136361beb8fa37caf93fb52d72d8a31062a9c66aad355b3d76f48c6c8"
+    },
+    "chat-completions.jsonl": {
+      "stored": "chat-completions.jsonl.xz",
+      "bytes": 11604605,
+      "sha256_uncompressed": "950600915e0f99a6b02f611e85a415624e7994ff78d18db3ffcd36e5441a76dd",
+      "sha256_stored": "eec9b82c94542ce46079e731a2f573a7efb8dce082c5e82936f5384dee3375b4"
+    },
+    "chat.jsonl": {
+      "stored": "chat.jsonl.xz",
+      "bytes": 1573531,
+      "sha256_uncompressed": "f0ad10e67b12d8426cc67beb130f7238844ed5c7ed05e5b2172a324575aaa5ef",
+      "sha256_stored": "f11769ebdc43ace5d3da6464e4c993ffc1aa3fe2e3891650c5b46f2a36602c3e"
+    },
+    "digest.json": {
+      "stored": "digest.json.xz",
+      "bytes": 279428,
+      "sha256_uncompressed": "b768de8a3aa70d9fc3082a2ced6a2cb97e8aaa695748a5c74941921861511c3d",
+      "sha256_stored": "39d08aadbdb1b427b98d956b17cfecf735c3009a40fa124299933b5210de7582"
+    },
+    "digest.md": {
+      "stored": "digest.md.xz",
+      "bytes": 234269,
+      "sha256_uncompressed": "aecfceee6a4a255bc7f145f3f1b4978057662a8ef4fe2aca3c49068d354cd91c",
+      "sha256_stored": "2ebf38a1b7a1730dcbd2d9e10ab28ed3506abb38316efd7906a9423bfe4387dd"
+    },
+    "domain.jsonl": {
+      "stored": "domain.jsonl.xz",
+      "bytes": 59069,
+      "sha256_uncompressed": "8f12f2fca87b145d5a7cc1a5f27f5fedf52f3ad46b3666cbb79dfb17b3ed77dd",
+      "sha256_stored": "e6b9bfe18a9cbc18cb86e16e6ed1a37357118db184b19695e6c2289eec24d76f"
+    },
+    "evaluation.json": {
+      "stored": "evaluation.json.xz",
+      "bytes": 88438,
+      "sha256_uncompressed": "f2a3fce88ec765c3d25a0ce636d1f2f2189a16425e00f53db29caf46c235583c",
+      "sha256_stored": "9e3bb05c9439bdfce1f85309426993447eb10f40f6c7d6151518b94a83d357a4"
+    },
+    "import.json": {
+      "stored": "import.json.xz",
+      "bytes": 12596,
+      "sha256_uncompressed": "4f86ff7c77ba7a39e19013c2540a7c1361e317e4b9db198f123cf666dc61f2db",
+      "sha256_stored": "e55c068a229a579ff6aca354c5df132e84a0fdaac735ca32411f0e602d5ce3d6"
+    },
+    "mechanics.jsonl": {
+      "stored": "mechanics.jsonl.xz",
+      "bytes": 54914,
+      "sha256_uncompressed": "090a5ec8c4e6f4472f6d7983dce1c8ebea0422b1d47a298e2d8de482e6e83961",
+      "sha256_stored": "809e85bc25ecab4d243f966533b9c557c4385b8326d329f292d3dbc99b038a18"
+    },
+    "metrics.json": {
+      "stored": "metrics.json",
+      "bytes": 13842,
+      "sha256_uncompressed": "f96854c2775d72357d7f3b229f622489a5da8ecdc527451c4bb1e6f8ae392d7d",
+      "sha256_stored": "f96854c2775d72357d7f3b229f622489a5da8ecdc527451c4bb1e6f8ae392d7d"
+    },
+    "player.jsonl": {
+      "stored": "player.jsonl.xz",
+      "bytes": 510998,
+      "sha256_uncompressed": "4b8abe3d31a988eaf658256cadfa558e520826484d7199de57b52324a6f50c84",
+      "sha256_stored": "712b9f3ae80beeaa16f71e413a5fb750c6ed6ab577a3c274fb31bcff4bf12312"
+    },
+    "provider-attempts.jsonl": {
+      "stored": "provider-attempts.jsonl.xz",
+      "bytes": 92014,
+      "sha256_uncompressed": "05eae1492bfc1b4ec736375fda5aecdb6ffc420b547596b7264f3037904e4523",
+      "sha256_stored": "d25fe8f00077dea24477f7debb0db6aacffee272947b18059eb2281662ba2afa"
+    },
+    "report.md": {
+      "stored": "report.md",
+      "bytes": 44559,
+      "sha256_uncompressed": "98f7e3998909b515ebf2d09c8a58b16efdce06e982297e25747e176f5ce3b77c",
+      "sha256_stored": "98f7e3998909b515ebf2d09c8a58b16efdce06e982297e25747e176f5ce3b77c"
+    },
+    "run.json": {
+      "stored": "run.json",
+      "bytes": 43313,
+      "sha256_uncompressed": "63e0e5e71e7ae20142e7dfc75c6be20d5d9030cdcb352152db3758c976d365c9",
+      "sha256_stored": "63e0e5e71e7ae20142e7dfc75c6be20d5d9030cdcb352152db3758c976d365c9"
+    },
+    "screens/final.png": {
+      "stored": "screens/final.png",
+      "bytes": 161338,
+      "sha256_uncompressed": "92c298c845eea49c089ef8e3ba072d76c2aa11afbb4f8f5115c17f1222c32c1a",
+      "sha256_stored": "92c298c845eea49c089ef8e3ba072d76c2aa11afbb4f8f5115c17f1222c32c1a"
+    },
+    "server.log": {
+      "stored": "server.log.xz",
+      "bytes": 12270843,
+      "sha256_uncompressed": "06d2302c9d181e4cd5182509dba3666a2b8e4193582b6afef64263b430ca723d",
+      "sha256_stored": "da76c1d10188318cdaa11ccdfeef95f18d5cf12fdcffd9a9e76a9f88d75fba2f"
+    },
+    "server.timed.log": {
+      "stored": "server.timed.log.xz",
+      "bytes": 13282383,
+      "sha256_uncompressed": "4dfe29a9c973fbe52e1eee8f29e8f8ce4699377a7c5683e7287a78d67b920540",
+      "sha256_stored": "6c5bfc4080afd56ca294f1a32d00243d6cbd1d67adb0ce441acdcf08044dd7ca"
+    },
+    "tactics.jsonl": {
+      "stored": "tactics.jsonl.xz",
+      "bytes": 77589,
+      "sha256_uncompressed": "634d53b4756f2cc7007642363f0ee3363cbabe2f8ad83e0f69672516a87c1afe",
+      "sha256_stored": "0a3b0bfa397431e2339dc5573bb918076965b6a6fe988ba6502d37c92b415704"
+    },
+    "visits.json": {
+      "stored": "visits.json.xz",
+      "bytes": 73,
+      "sha256_uncompressed": "d1d6872de25cca3a13f2a4173b0ae9890415389218b22a12dd93eca7bf31f7da",
+      "sha256_stored": "be7dcedbf89cf852d31a33a469a8ff797019a5a6e1c4965605cc2cdf523536f0"
+    },
+    "provider-exchange.jsonl": {
+      "stored": "provider-exchange.jsonl.xz",
+      "bytes": 14354364,
+      "sha256_uncompressed": "e8a1bd0fd29e6a3229052eaf3ad7ebe381031666b08ff87409c6902295624cd1",
+      "sha256_stored": "6924b8c034945288eeae654b857e7268e1ece734651b8d3e283c8f3ffe0b311e"
+    },
+    "budget-ledger.jsonl": {
+      "stored": "budget-ledger.jsonl.xz",
+      "bytes": 115785,
+      "sha256_uncompressed": "ebdc7af97c9c7ae33f1cb7de9277cf11e913726edfc1763d42f04e38e1ab48be",
+      "sha256_stored": "0eeca51193bc23700e16d57149cd5fe3907ffb94a57db3413e92cb68df326bc6"
+    },
+    "transport.jsonl": {
+      "stored": "transport.jsonl.xz",
+      "bytes": 36383,
+      "sha256_uncompressed": "9ec3475ad09cc330211e6b9aa051103ef8badbb9760efb3a232690c4c8ff34aa",
+      "sha256_stored": "0c04e1352eea7fac0641b3b2ad1a90fe229bf21da890510d5ec72dd158028a81"
+    },
+    "runner.log": {
+      "stored": "runner.log",
+      "bytes": 8388,
+      "sha256_uncompressed": "ba5f7c716cc8db01f4dc43be3713ece96b8b85f24641a3cae45c184c56047378",
+      "sha256_stored": "ba5f7c716cc8db01f4dc43be3713ece96b8b85f24641a3cae45c184c56047378"
+    },
+    "runner.exit": {
+      "stored": "runner.exit",
+      "bytes": 2,
+      "sha256_uncompressed": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "sha256_stored": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    }
+  }
+}

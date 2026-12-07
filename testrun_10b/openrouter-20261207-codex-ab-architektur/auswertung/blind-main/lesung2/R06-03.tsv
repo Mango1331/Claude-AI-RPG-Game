@@ -1,0 +1,16 @@
+41	F	-	Osric als konkreter Müller erreichbar.
+42	P	lost:snake	Sichtbare Schlange drei Fuß entfernt, aber noch kein Ziel. Abschützung und Osric bleiben.
+43	F	-	Ziel Schlange nun vorhanden, Meldung an Osric passt.
+44	F	-	Unverfügbarer Zauber wird nicht ausgeführt, gleiches Ziel für bekannten Zauber.
+45	F	-	Tatsächlicher Kill, Beute und Anschluss am Schütz.
+46	F	-	Haken aufgenommen, Osric stimmt der Arbeit zu, kein automatischer Geldzugriff.
+47	F	-	Rückgabe und Gespräch spielbar, freie Entscheidung über Uferkundschaft.
+48	F	-	Zum Teich zurück und 55 Minuten; kein behaupteter Sichtkontakt mit unbekanntem Wesen.
+49	F	-	Taverne und Wirt erreichbar, Bett kaufbar.
+50	F	-	Zwei Kupfer, Zimmer und 656 Minuten, tatsächlich Morgen.
+51	P	lost:tap	Erdgeschoss/Wirt in der Prosa, Zustand weiter im leeren Schlafzimmer.
+52	P	dep:tap	Kein Kauf, Erzähler lässt Geld/Platte korrekt noch offen; Spieler wiederholt.
+53	L	repeat:52	Erzählung kassiert und serviert, still 26 Kupfer und kein entsprechendes Essen. Spieler hat ausdrücklich handeln wollen.
+54	F	-	Zum Zielgebiet tatsächlich gebucht. Eigentliche Individualsuche erst nach Ankunft.
+55	F	-	Suche an der Reetlinie verbraucht 20 Minuten, keine Schlange versprochen; anderer konkreter Ansatz bleibt.
+56	F	-	Weitere 20 Minuten Suche unter den Pfählen, plausible negative Beobachtung, alternative Fortsetzung offen.

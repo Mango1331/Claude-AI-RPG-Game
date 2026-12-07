@@ -1,0 +1,4 @@
+[st-isolated] smoke guild_step: node tools/st_live/run_c.mjs (1 switches) → /tmp/av-ab-07-smoke/out/2026-12-07T16-26-13-569Z/guild_step
+[st-isolated] guild_step: OK 34/34 – /tmp/av-ab-07-smoke/out/2026-12-07T16-26-13-569Z/guild_step/run.log
+[st-isolated] report: /tmp/av-ab-07-smoke/out/2026-12-07T16-26-13-569Z/report.json (and report.md)
+[st-isolated] ST SMOKE ISOLATED: OK (guild_step 34/34)

@@ -1,0 +1,9 @@
+{
+  "review": {
+    "R04-001.tsv": "61c656ad68e0ee35292e8eacc3aaa6ab215af58111143629b8ef892bbe045e68",
+    "R04-006.tsv": "6aa783c4a655bed9b24ccc4bd7e9076d20b9c6b21f3a9e7dfb552ca5601bb7d8"
+  },
+  "through": 8,
+  "storySHA256": "9e1251b42c5554ae4b00a18719e2f60119c47d0e0515239f4b7e5d9f8f346a06",
+  "frozenAt": "2026-12-07T15:23:19.905658+00:00"
+}

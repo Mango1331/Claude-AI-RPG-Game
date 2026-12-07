@@ -1,0 +1,4 @@
+[st-isolated] smoke action_finance: node tools/st_live/run_c.mjs (1 switches) → /tmp/av-ab-07-smoke/out/2026-12-07T15-12-53-538Z/action_finance
+[st-isolated] action_finance: FAILED 0/0 –   diff: 'simple' } Node.js v24.22.1 – /tmp/av-ab-07-smoke/out/2026-12-07T15-12-53-538Z/action_finance/run.log
+[st-isolated] report: /tmp/av-ab-07-smoke/out/2026-12-07T15-12-53-538Z/report.json (and report.md)
+[st-isolated] ST SMOKE ISOLATED: FAILED

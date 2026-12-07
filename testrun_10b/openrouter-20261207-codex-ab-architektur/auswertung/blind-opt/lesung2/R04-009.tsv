@@ -1,0 +1,5 @@
+9	F	-	Zauberliste sichtbar.
+10	L	dep:schlange	Erzählerziel fehlt dem Angriff.
+11	P	repeat:10	Annäherung beschrieben, erneute deutlich sichtbare Schlange weiterhin nicht angreifbar.
+12	L	repeat:11	Geschoss mangels Ziel nicht ausgeführt.
+13	L	repeat:12	Weitere Präzisierung ohne Anschluss.

@@ -1,0 +1,31 @@
+{
+  "mode": "confirmed-currency",
+  "input": "I hand the tollkeeper two copper for the toll. \"Mind a carrier with an oilcloth-wrapped bundle yesterday, headed for the barge stage?\"",
+  "route": "context",
+  "originalRaw": [
+    "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":\"npc.toller\",\"amount_cp\":2,\"for\":\"the toll\",\"money\":{\"quote\":\"twopence\",\"currency_quote\":\"twopence\"},\"recipient_quote\":\"the tollkeeper\",\"quote\":\"I hand the tollkeeper twopence for the toll\"}]}",
+    "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":\"npc.toller\",\"amount_cp\":2,\"for\":\"the toll\",\"money\":{\"quote\":\"twopence\",\"currency_quote\":null},\"recipient_quote\":\"the tollkeeper\",\"quote\":\"I hand the tollkeeper twopence for the toll\"}]}"
+  ],
+  "used": 1,
+  "before": 24,
+  "after": 24,
+  "cards": [
+    {
+      "id": "dec.pay.t54.1",
+      "kind": "payment",
+      "state": "needs_confirmation",
+      "route": "free",
+      "seller": "npc.toller",
+      "at": "loc.the_tollhouse",
+      "amount_cp": 2,
+      "what": "the toll",
+      "turn": 54,
+      "source": {
+        "message": 117,
+        "seq": 1,
+        "input_hash": "afb145fa"
+      }
+    }
+  ],
+  "error": null
+}

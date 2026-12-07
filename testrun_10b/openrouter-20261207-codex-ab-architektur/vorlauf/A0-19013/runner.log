@@ -1,0 +1,18 @@
+[13:48:44] preflight: http://127.0.0.1:8791/r/A0-19013/api/v1/models offers 428 model(s), "z-ai/glm-5.3-flash" among them
+[13:48:44] player reasoning: reasoning_effort="low" (as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model)
+[13:48:44] run 20261207-134843Z-roadside_livelihood
+[13:48:44] guide roadside_livelihood, player llm (Warrior), seed 19013
+[13:48:44] OpenRouter fixed routing: provider wafer/us, fallbacks off; reasoning low on player + game roles
+[13:48:44] isolated instance /tmp/avereth-live-20261207-134843Z-roadside_livelihood-YuaqtW
+[13:48:57] SillyTavern 1.19.1 on http://127.0.0.1:8133/ (13.1 s)
+[13:49:04] page open: custom z-ai/glm-5.3-flash, connected
+[13:49:15] campaign started in chat "Avereth Live 20261207-134843Z-roadside_livelihood"
+[13:49:16] LLM player reading pause: 2000 ms before each player decision after the first
+[13:49:16] turn 1: I choose Warrior as my base class.
+[13:49:23] turn 2: I choose Heavy Slash and Guard.
+[13:49:28] turn 3: I walk into Glassmere and head for the Guild hall to look for a suitable first contract.
+[13:50:13] turn 4: I approach the clerk at the counter. "I'm a new adventurer looking for my first contract — what's st…
+[13:50:35] stopped: turn 4: the semantic Planner failed before story generation (Remote completion is unknown. No automatic retry was sent.)
+[13:50:36] time: 2 min in all, 4 turns, 18 s per turn (game 17 s, player 1 s)
+[13:50:36] result: planner_failed (turn 4: the semantic Planner failed before story generation (Remote completion is unknown. No automatic retry was sent.)); milestones 1/2; profile unchanged: true; secret scan: clean
+[13:50:36] run folder: /workspace/avereth-ab-20261207-codex/runs/A0-19013/20261207-134843Z-roadside_livelihood

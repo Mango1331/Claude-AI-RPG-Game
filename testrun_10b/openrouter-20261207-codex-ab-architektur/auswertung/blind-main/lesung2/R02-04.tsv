@@ -1,0 +1,6 @@
+64	F	-	Beide namentlichen Zeugen vorhanden.
+65	F	-	Gespräch und selbst gestellte Bedingung, gemeinsame Rückkehr wann frei.
+66	P	lost:desk66	65 Minuten, kein Abzug für erzählte Sechserrunde und noch in der Taverne, obwohl Erzähler die Gruppe am Gildenschalter schildert.
+67	P	dep:desk66	Spieler setzt am erzählten Schalter an. Geschichte fällt tatsächlich an den Tavernentisch zurück.
+68	P	repeat:66	Gemeinsamer Weg nun tatsächlich gebucht, beide Zeugen kommen mit. Sprechender Schreiber fehlt in der Halle.
+69	P	dep:credit	15 Minuten Warten; beide Zeugen verlassen die Szene, kein Abschluss. Keine unzulässige Auszahlung.

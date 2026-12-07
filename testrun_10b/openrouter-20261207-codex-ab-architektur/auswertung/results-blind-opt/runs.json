@@ -1,0 +1,3268 @@
+{
+ "A1-19018": {
+  "alias": "R01",
+  "seed": 19018,
+  "variant": "A1",
+  "judgements": {
+   "inputs": 80,
+   "players": 80,
+   "C": 2,
+   "playedMinutes": 728,
+   "newPlaces": 17,
+   "arrivalEvents": 17,
+   "openSearchOutcomes": 0,
+   "searchesWithNamedFind": 0,
+   "F": 47,
+   "movementIntent": 21,
+   "move_F": 15,
+   "travelTurns": 18,
+   "movementBookedTurns": 14,
+   "interactionIntent": 70,
+   "boardShown": 1,
+   "L": 6,
+   "lost": 2,
+   "repeat": 18,
+   "turnsMoney": 6,
+   "transactionTurns": 6,
+   "P": 25,
+   "false": 2,
+   "searchIntent": 4,
+   "freshSearchRolls": 2,
+   "successfulSearches": 0,
+   "move_P": 4,
+   "move_L": 2,
+   "combatEventTurns": 1
+  },
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "successful": 1,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 10,
+    "reasoning": 7,
+    "cost": 2.638e-06,
+    "missing": {}
+   },
+   "player": {
+    "attempts": 104,
+    "successful": 98,
+    "non200": 6,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 327199,
+    "cached": 142528,
+    "completion": 10284,
+    "reasoning": 2613,
+    "cost": 0.015492086000000002,
+    "missing": {}
+   },
+   "plan": {
+    "attempts": 100,
+    "successful": 90,
+    "non200": 10,
+    "repair": 20,
+    "recovery": 0,
+    "prompt": 1333393,
+    "cached": 1180800,
+    "completion": 12920,
+    "reasoning": 5827,
+    "cost": 0.05719898600000001,
+    "missing": {}
+   },
+   "board": {
+    "attempts": 2,
+    "successful": 2,
+    "non200": 0,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 7719,
+    "cached": 3072,
+    "completion": 2353,
+    "reasoning": 291,
+    "cost": 0.000754078,
+    "missing": {}
+   },
+   "narrator": {
+    "attempts": 57,
+    "successful": 55,
+    "non200": 2,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 735066,
+    "cached": 198336,
+    "completion": 29050,
+    "reasoning": 7981,
+    "cost": 0.03601963600000001,
+    "missing": {}
+   },
+   "extract": {
+    "attempts": 60,
+    "successful": 58,
+    "non200": 2,
+    "repair": 3,
+    "recovery": 0,
+    "prompt": 957426,
+    "cached": 760384,
+    "completion": 39866,
+    "reasoning": 20795,
+    "cost": 0.046786852,
+    "missing": {}
+   }
+  },
+  "cost": 0.15625427599999997,
+  "sample": {
+   "visible": {
+    "n": 55,
+    "median": 10151,
+    "p90": 19570,
+    "max": 28363
+   },
+   "usable": {
+    "n": 80,
+    "median": 12999,
+    "p90": 27078,
+    "max": 49069
+   },
+   "usableNarrator": {
+    "n": 55,
+    "median": 18123,
+    "p90": 34150,
+    "max": 49069
+   },
+   "player": {
+    "n": 80,
+    "median": 2058.5,
+    "p90": 5051,
+    "max": 9931
+   },
+   "longest": [
+    {
+     "turn": 60,
+     "reply": "narrator",
+     "submit": 1796658016407,
+     "visible": 11242,
+     "usable": 49069,
+     "runner": 51196,
+     "player": 2244
+    },
+    {
+     "turn": 3,
+     "reply": "narrator",
+     "submit": 1796656845587,
+     "visible": 26683,
+     "usable": 35740,
+     "runner": 37863,
+     "player": 1117
+    },
+    {
+     "turn": 43,
+     "reply": "narrator",
+     "submit": 1796657648050,
+     "visible": 11754,
+     "usable": 35693,
+     "runner": 37824,
+     "player": 1612
+    }
+   ]
+  },
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "class": {
+   "ruleset": 2,
+   "class": "warrior",
+   "skills": [
+    "warrior.heavy_slash",
+    "warrior.guard"
+   ]
+  },
+  "integrity": {
+   "foldErrors": [],
+   "problems": [],
+   "ok": true
+  },
+  "fullFold": {
+   "inputs": 80,
+   "foldErrors": [],
+   "finalSHA256": "93ed4d69176720fec33b955f9f41504f92655a5c236f8fc88b6e7741f733b86c",
+   "savedReloadEqual": true,
+   "revisions": [
+    {
+     "keepInputs": 40,
+     "prefixEqual": true,
+     "prefixSHA256": "c681d741b54ab457de6b674c8865d6f28d62a1265153ae9d6e62c0fcaded758b",
+     "revisionChanged": true,
+     "restoredEqual": true
+    },
+    {
+     "keepInputs": 79,
+     "prefixEqual": true,
+     "prefixSHA256": "a936f5bf23f3edfe40a2b22784b25d9148cbe59ff30b7f6324655f88c6b3c837",
+     "revisionChanged": true,
+     "restoredEqual": true
+    }
+   ],
+   "initialEvents": [
+    {
+     "seed": 19018,
+     "minute": 540,
+     "entities": [
+      {
+       "id": "pc",
+       "kind": "pc",
+       "name": "Alaric",
+       "full_name": "Alaric Red",
+       "race": "Human",
+       "age": 18,
+       "origin": "Earth",
+       "descriptors": [
+        "alaric",
+        "stranger",
+        "traveler"
+       ],
+       "status": "alive",
+       "location": "loc.glassmere",
+       "sheet": {
+        "level": 1,
+        "class": null,
+        "stats": {
+         "STR": 5,
+         "VIT": 5,
+         "AGI": 5,
+         "INT": 5,
+         "PER": 5,
+         "WIL": 5
+        },
+        "skills": {},
+        "equipment": {
+         "clothing": "simple_travelers_clothes"
+        },
+        "inventory": {
+         "small_pouch": 1
+        },
+        "coin_cp": 50,
+        "xp": 0,
+        "free_points": 0,
+        "hp": 80,
+        "mp": 60,
+        "sta": 100
+       }
+      }
+     ],
+     "location": "loc.glassmere",
+     "place": "public roadside verge outside Glassmere",
+     "facts": [
+      {
+       "id": "f.pc.name",
+       "s": "pc",
+       "p": "name",
+       "o": "Alaric",
+       "visibility": "public",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.appearance",
+       "s": "pc",
+       "p": "appearance",
+       "o": "Human, about eighteen; wears simple traveler's clothes",
+       "visibility": "public",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.origin",
+       "s": "pc",
+       "p": "origin",
+       "o": "Earth (transmigrated; memories intact)",
+       "visibility": "secret",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.arrival_witnesses",
+       "s": "pc",
+       "p": "arrival_witnesses",
+       "o": "none",
+       "visibility": "secret",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      }
+     ],
+     "knowledge": [
+      {
+       "who": "pc",
+       "about": "f.pc.name",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.appearance",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.origin",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.arrival_witnesses",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      }
+     ],
+     "campaign": "avereth",
+     "content_version": "4.2.0",
+     "engine_version": "4.3.0-c.6.6.287",
+     "ruleset": 2,
+     "private_quests": false,
+     "runtime": "v4",
+     "canonical_npc_refs": true,
+     "path": "c",
+     "places": [
+      {
+       "id": "realm.valedorn_crown",
+       "name": "Valedorn Crown",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.caelreth",
+       "name": "Caelreth",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content"
+      },
+      {
+       "id": "realm.duskreach",
+       "name": "Duskreach",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.ashen_scale_dominion",
+       "name": "Ashen Scale Dominion",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.ashen_scale_dominion",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.verdant_fang_court",
+       "name": "Verdant Fang Court",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.verdant_fang_court",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.alderwatch",
+       "name": "Alderwatch",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.alderwatch.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.alderwatch",
+       "realm": "realm.valedorn_crown",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glassmere",
+       "name": "Glassmere",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content"
+      },
+      {
+       "id": "loc.glassmere.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.glassmere",
+       "realm": "realm.caelreth",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine"
+      },
+      {
+       "id": "loc.ashbridge",
+       "name": "Ashbridge",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.ashbridge.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.ashbridge",
+       "realm": "realm.duskreach",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.crownheart",
+       "name": "Crownheart",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.crownheart.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.crownheart",
+       "realm": "realm.valedorn_crown",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.asterhall",
+       "name": "Asterhall",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.asterhall.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.asterhall",
+       "realm": "realm.caelreth",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.blackgate",
+       "name": "Blackgate",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.blackgate.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.blackgate",
+       "realm": "realm.duskreach",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.cinder_throne",
+       "name": "Cinder Throne",
+       "kind": "settlement",
+       "sub": "seat",
+       "parent": "realm.ashen_scale_dominion",
+       "realm": "realm.ashen_scale_dominion",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.thornheart",
+       "name": "Thornheart",
+       "kind": "settlement",
+       "sub": "seat",
+       "parent": "realm.verdant_fang_court",
+       "realm": "realm.verdant_fang_court",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.mossback_warrens",
+       "name": "Mossback Warrens",
+       "kind": "site",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "near": "loc.ashbridge",
+       "where": "a moss-grown hill half a day's walk east of Ashbridge, off the old quarry track",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "goblin warrens: tunnels dug into a mossy hill, crude palisades, goblin scouts and warriors, a shaman deeper down",
+        "rank": {
+         "min": "F",
+         "max": "E"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         },
+         "2": {
+          "min": "E",
+          "max": "E"
+         }
+        },
+        "control": "the Adventurers' Guild of Ashbridge keeps its entry ledger under a charter of the Duskreach crown",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "level:2",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glimmerdeep_grotto",
+       "name": "Glimmerdeep Grotto",
+       "kind": "site",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "near": "loc.glassmere",
+       "where": "a cleft in the hills a morning's walk north of Glassmere, where the stream runs out of the rock",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "crystal caverns: glittering grottos of mana-fed crystal, crystal beetles and mineral slimes",
+        "rank": {
+         "min": "F",
+         "max": "F"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         }
+        },
+        "control": "a Glassmere academy of magic holds the cleft and lets registered adventurers cull its outer grottos; what they kill and the free crystal there is theirs, the deep galleries the academy's",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.old_crown_catacombs",
+       "name": "Old Crown Catacombs",
+       "kind": "site",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "near": "loc.alderwatch",
+       "where": "beneath a ruined chapel an hour's ride west of Alderwatch",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "undead catacombs: burial galleries, restless skeletons, ghouls deeper down",
+        "rank": {
+         "min": "F",
+         "max": "E"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         },
+         "2": {
+          "min": "E",
+          "max": "E"
+         }
+        },
+        "control": "the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "level:2",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glassmere.verge",
+       "name": "public roadside verge outside Glassmere",
+       "kind": "site",
+       "parent": "loc.glassmere",
+       "realm": "realm.caelreth",
+       "tags": [
+        "open"
+       ],
+       "by": "content"
+      }
+     ],
+     "at": "loc.glassmere.verge"
+    }
+   ]
+  },
+  "dungeon": null,
+  "coverage": {
+   "visitedPlaces": [
+    {
+     "at": 6,
+     "turn": 3,
+     "id": "loc.glassmere"
+    },
+    {
+     "at": 6,
+     "turn": 3,
+     "id": "loc.glassmere.guild_hall"
+    },
+    {
+     "at": 18,
+     "turn": 9,
+     "id": "loc.glassmere.coopers_row.harl_bents_shop"
+    },
+    {
+     "at": 36,
+     "turn": 18,
+     "id": "loc.glassmere.the_tanners_walk"
+    },
+    {
+     "at": 36,
+     "turn": 18,
+     "id": "realm.caelreth.the_reed_flats_where_the_glassmere_outflow_meets_the_lake_shallows"
+    },
+    {
+     "at": 42,
+     "turn": 21,
+     "id": "loc.the_bend_where_the_outflow_spreads_into_the_lake_shallows"
+    },
+    {
+     "at": 80,
+     "turn": 40,
+     "id": "loc.glassmere.verge.the_old_crossing_stone_at_the_shallow_ford"
+    },
+    {
+     "at": 110,
+     "turn": 55,
+     "id": "loc.glassmere.the_wooly_ewe_on_lamb_street"
+    },
+    {
+     "at": 136,
+     "turn": 68,
+     "id": "loc.glassmere.meg_henlys_yard"
+    },
+    {
+     "at": 138,
+     "turn": 69,
+     "id": "loc.glassmere.the_wooly_ewe_on_lamb_street.the_inn_stable"
+    }
+   ],
+   "sales": [],
+   "equipmentChanges": [
+    {
+     "at": 105,
+     "turn": 53,
+     "slot": "armor",
+     "item": {
+      "id": "obj.t89.common_f_rank_gambeson",
+      "object": "obj.t89.common_f_rank_gambeson",
+      "name": "common F-Rank gambeson",
+      "rank": "F",
+      "slot": "armor",
+      "family": null,
+      "atk": 0,
+      "matk": 0,
+      "def": 3,
+      "mdef": 3,
+      "profile": {
+       "kind": "gear",
+       "base": "light_armor",
+       "title": "gambeson",
+       "rank": "F",
+       "quality": "common",
+       "slot": "armor",
+       "family": null,
+       "atk": 0,
+       "matk": 0,
+       "def": 3,
+       "mdef": 3,
+       "value_cp": 48
+      }
+     }
+    }
+   ],
+   "skillChanges": []
+  },
+  "host": {
+   "pageErrors": [],
+   "serverErrors": [],
+   "saveNotes": [
+    "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+   ],
+   "safeContinuations": 4
+  },
+  "visits": {}
+ },
+ "B1-19018": {
+  "alias": "R02",
+  "seed": 19018,
+  "variant": "B1",
+  "judgements": {
+   "inputs": 80,
+   "players": 80,
+   "C": 2,
+   "playedMinutes": 1607,
+   "newPlaces": 7,
+   "arrivalEvents": 12,
+   "openSearchOutcomes": 0,
+   "searchesWithNamedFind": 1,
+   "F": 46,
+   "movementIntent": 31,
+   "move_F": 19,
+   "boardFailed": 1,
+   "travelTurns": 30,
+   "movementBookedTurns": 11,
+   "L": 11,
+   "interactionIntent": 61,
+   "lost": 7,
+   "P": 21,
+   "repeat": 10,
+   "boardShown": 3,
+   "dep": 4,
+   "turnsMoney": 4,
+   "transactionTurns": 4,
+   "searchIntent": 14,
+   "move_P": 9,
+   "freshSearchRolls": 5,
+   "successfulSearches": 1,
+   "huntIntent": 10,
+   "combatEventTurns": 1,
+   "false": 5,
+   "move_L": 3
+  },
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "successful": 1,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 0,
+    "cost": 1.35e-06,
+    "missing": {}
+   },
+   "player": {
+    "attempts": 104,
+    "successful": 101,
+    "non200": 3,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 361874,
+    "cached": 133120,
+    "completion": 8476,
+    "reasoning": 1586,
+    "cost": 0.016625172,
+    "missing": {}
+   },
+   "plan": {
+    "attempts": 84,
+    "successful": 80,
+    "non200": 4,
+    "repair": 6,
+    "recovery": 0,
+    "prompt": 1131956,
+    "cached": 986176,
+    "completion": 10665,
+    "reasoning": 4975,
+    "cost": 0.04851833599999998,
+    "missing": {}
+   },
+   "board": {
+    "attempts": 4,
+    "successful": 4,
+    "non200": 0,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 14574,
+    "cached": 6144,
+    "completion": 6210,
+    "reasoning": 1310,
+    "cost": 0.001748604,
+    "missing": {}
+   },
+   "narrator": {
+    "attempts": 68,
+    "successful": 65,
+    "non200": 3,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 858326,
+    "cached": 347520,
+    "completion": 33390,
+    "reasoning": 7116,
+    "cost": 0.04184593199999998,
+    "missing": {}
+   },
+   "extract": {
+    "attempts": 74,
+    "successful": 69,
+    "non200": 5,
+    "repair": 4,
+    "recovery": 0,
+    "prompt": 1160115,
+    "cached": 888064,
+    "completion": 43896,
+    "reasoning": 21273,
+    "cost": 0.05591363000000001,
+    "missing": {}
+   }
+  },
+  "cost": 0.164653024,
+  "sample": {
+   "visible": {
+    "n": 65,
+    "median": 9341,
+    "p90": 13849,
+    "max": 31946
+   },
+   "usable": {
+    "n": 80,
+    "median": 14449.5,
+    "p90": 26186,
+    "max": 37310
+   },
+   "usableNarrator": {
+    "n": 65,
+    "median": 15465,
+    "p90": 28299,
+    "max": 37310
+   },
+   "player": {
+    "n": 80,
+    "median": 1754.5,
+    "p90": 3436,
+    "max": 7242
+   },
+   "longest": [
+    {
+     "turn": 3,
+     "reply": "narrator",
+     "submit": 1796656844918,
+     "visible": 31946,
+     "usable": 37310,
+     "runner": 39462,
+     "player": 1095
+    },
+    {
+     "turn": 17,
+     "reply": "narrator",
+     "submit": 1796657136826,
+     "visible": 12942,
+     "usable": 33865,
+     "runner": 35740,
+     "player": 2716
+    },
+    {
+     "turn": 77,
+     "reply": "narrator",
+     "submit": 1796658388258,
+     "visible": 13399,
+     "usable": 30626,
+     "runner": 32758,
+     "player": 1352
+    }
+   ]
+  },
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "class": {
+   "ruleset": 2,
+   "class": "warrior",
+   "skills": [
+    "warrior.heavy_slash",
+    "warrior.guard"
+   ]
+  },
+  "integrity": {
+   "foldErrors": [],
+   "problems": [],
+   "ok": true
+  },
+  "fullFold": {
+   "inputs": 80,
+   "foldErrors": [],
+   "finalSHA256": "5c18047b8d51d6c299ace2541d823022bdf0b9fa42a255587a412dbc8c1eddb5",
+   "savedReloadEqual": true,
+   "revisions": [
+    {
+     "keepInputs": 40,
+     "prefixEqual": true,
+     "prefixSHA256": "132dc2b9accd110d11261e1a32d66c68a8013309de58ba1986f9a1baf015abe2",
+     "revisionChanged": true,
+     "restoredEqual": true
+    },
+    {
+     "keepInputs": 79,
+     "prefixEqual": true,
+     "prefixSHA256": "05b682a78d74100fc3e2a42d2b3006ec6d574861e188adbf0b777ead36ad91ac",
+     "revisionChanged": true,
+     "restoredEqual": true
+    }
+   ],
+   "initialEvents": [
+    {
+     "seed": 19018,
+     "minute": 540,
+     "entities": [
+      {
+       "id": "pc",
+       "kind": "pc",
+       "name": "Alaric",
+       "full_name": "Alaric Red",
+       "race": "Human",
+       "age": 18,
+       "origin": "Earth",
+       "descriptors": [
+        "alaric",
+        "stranger",
+        "traveler"
+       ],
+       "status": "alive",
+       "location": "loc.glassmere",
+       "sheet": {
+        "level": 1,
+        "class": null,
+        "stats": {
+         "STR": 5,
+         "VIT": 5,
+         "AGI": 5,
+         "INT": 5,
+         "PER": 5,
+         "WIL": 5
+        },
+        "skills": {},
+        "equipment": {
+         "clothing": "simple_travelers_clothes"
+        },
+        "inventory": {
+         "small_pouch": 1
+        },
+        "coin_cp": 50,
+        "xp": 0,
+        "free_points": 0,
+        "hp": 80,
+        "mp": 60,
+        "sta": 100
+       }
+      }
+     ],
+     "location": "loc.glassmere",
+     "place": "public roadside verge outside Glassmere",
+     "facts": [
+      {
+       "id": "f.pc.name",
+       "s": "pc",
+       "p": "name",
+       "o": "Alaric",
+       "visibility": "public",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.appearance",
+       "s": "pc",
+       "p": "appearance",
+       "o": "Human, about eighteen; wears simple traveler's clothes",
+       "visibility": "public",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.origin",
+       "s": "pc",
+       "p": "origin",
+       "o": "Earth (transmigrated; memories intact)",
+       "visibility": "secret",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.arrival_witnesses",
+       "s": "pc",
+       "p": "arrival_witnesses",
+       "o": "none",
+       "visibility": "secret",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      }
+     ],
+     "knowledge": [
+      {
+       "who": "pc",
+       "about": "f.pc.name",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.appearance",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.origin",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.arrival_witnesses",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      }
+     ],
+     "campaign": "avereth",
+     "content_version": "4.2.0",
+     "engine_version": "4.3.0-c.6.6.287",
+     "ruleset": 2,
+     "private_quests": false,
+     "runtime": "v4",
+     "canonical_npc_refs": true,
+     "path": "c",
+     "places": [
+      {
+       "id": "realm.valedorn_crown",
+       "name": "Valedorn Crown",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.caelreth",
+       "name": "Caelreth",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content"
+      },
+      {
+       "id": "realm.duskreach",
+       "name": "Duskreach",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.ashen_scale_dominion",
+       "name": "Ashen Scale Dominion",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.ashen_scale_dominion",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.verdant_fang_court",
+       "name": "Verdant Fang Court",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.verdant_fang_court",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.alderwatch",
+       "name": "Alderwatch",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.alderwatch.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.alderwatch",
+       "realm": "realm.valedorn_crown",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glassmere",
+       "name": "Glassmere",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content"
+      },
+      {
+       "id": "loc.glassmere.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.glassmere",
+       "realm": "realm.caelreth",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine"
+      },
+      {
+       "id": "loc.ashbridge",
+       "name": "Ashbridge",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.ashbridge.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.ashbridge",
+       "realm": "realm.duskreach",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.crownheart",
+       "name": "Crownheart",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.crownheart.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.crownheart",
+       "realm": "realm.valedorn_crown",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.asterhall",
+       "name": "Asterhall",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.asterhall.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.asterhall",
+       "realm": "realm.caelreth",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.blackgate",
+       "name": "Blackgate",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.blackgate.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.blackgate",
+       "realm": "realm.duskreach",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.cinder_throne",
+       "name": "Cinder Throne",
+       "kind": "settlement",
+       "sub": "seat",
+       "parent": "realm.ashen_scale_dominion",
+       "realm": "realm.ashen_scale_dominion",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.thornheart",
+       "name": "Thornheart",
+       "kind": "settlement",
+       "sub": "seat",
+       "parent": "realm.verdant_fang_court",
+       "realm": "realm.verdant_fang_court",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.mossback_warrens",
+       "name": "Mossback Warrens",
+       "kind": "site",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "near": "loc.ashbridge",
+       "where": "a moss-grown hill half a day's walk east of Ashbridge, off the old quarry track",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "goblin warrens: tunnels dug into a mossy hill, crude palisades, goblin scouts and warriors, a shaman deeper down",
+        "rank": {
+         "min": "F",
+         "max": "E"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         },
+         "2": {
+          "min": "E",
+          "max": "E"
+         }
+        },
+        "control": "the Adventurers' Guild of Ashbridge keeps its entry ledger under a charter of the Duskreach crown",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "level:2",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glimmerdeep_grotto",
+       "name": "Glimmerdeep Grotto",
+       "kind": "site",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "near": "loc.glassmere",
+       "where": "a cleft in the hills a morning's walk north of Glassmere, where the stream runs out of the rock",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "crystal caverns: glittering grottos of mana-fed crystal, crystal beetles and mineral slimes",
+        "rank": {
+         "min": "F",
+         "max": "F"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         }
+        },
+        "control": "a Glassmere academy of magic holds the cleft and lets registered adventurers cull its outer grottos; what they kill and the free crystal there is theirs, the deep galleries the academy's",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.old_crown_catacombs",
+       "name": "Old Crown Catacombs",
+       "kind": "site",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "near": "loc.alderwatch",
+       "where": "beneath a ruined chapel an hour's ride west of Alderwatch",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "undead catacombs: burial galleries, restless skeletons, ghouls deeper down",
+        "rank": {
+         "min": "F",
+         "max": "E"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         },
+         "2": {
+          "min": "E",
+          "max": "E"
+         }
+        },
+        "control": "the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "level:2",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glassmere.verge",
+       "name": "public roadside verge outside Glassmere",
+       "kind": "site",
+       "parent": "loc.glassmere",
+       "realm": "realm.caelreth",
+       "tags": [
+        "open"
+       ],
+       "by": "content"
+      }
+     ],
+     "at": "loc.glassmere.verge"
+    }
+   ]
+  },
+  "dungeon": null,
+  "coverage": {
+   "visitedPlaces": [
+    {
+     "at": 6,
+     "turn": 3,
+     "id": "loc.glassmere"
+    },
+    {
+     "at": 6,
+     "turn": 3,
+     "id": "loc.glassmere.guild_hall"
+    },
+    {
+     "at": 20,
+     "turn": 10,
+     "id": "realm.caelreth.the_town_sheepwash_at_the_millstream_lane_end_of_the_verge"
+    },
+    {
+     "at": 24,
+     "turn": 12,
+     "id": "loc.the_second_stile_on_the_far_bank"
+    },
+    {
+     "at": 54,
+     "turn": 27,
+     "id": "realm.caelreth.the_reedfield_culvert_where_the_dyers_drain_passes_under_the_floodbank"
+    },
+    {
+     "at": 120,
+     "turn": 60,
+     "id": "loc.the_town_road"
+    },
+    {
+     "at": 122,
+     "turn": 61,
+     "id": "loc.braths_dyers_house"
+    },
+    {
+     "at": 148,
+     "turn": 74,
+     "id": "loc.glassmere.verge.hornbeck_ledge"
+    }
+   ],
+   "sales": [],
+   "equipmentChanges": [],
+   "skillChanges": [
+    {
+     "at": 73,
+     "turn": 37,
+     "kind": "proficiency",
+     "skill": "warrior.heavy_slash",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "at": 115,
+     "turn": 58,
+     "kind": "proficiency",
+     "skill": "warrior.basic_attack",
+     "from": 1,
+     "to": 2
+    }
+   ]
+  },
+  "host": {
+   "pageErrors": [],
+   "serverErrors": [],
+   "saveNotes": [
+    "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+   ],
+   "safeContinuations": 2
+  },
+  "visits": {
+   "all": {
+    "local": 176,
+    "missing": 48,
+    "sequential": 48,
+    "all-refusals": 80,
+    "explicit": 128,
+    "explicit-bound": 128,
+    "invalid-visit": 60,
+    "scene-refused": 61,
+    "explicit-passed-visit-check": 68,
+    "inputs": 57
+   },
+   "reported-arrival": {
+    "local": 54,
+    "missing": 15,
+    "sequential": 15,
+    "all-refusals": 27,
+    "explicit": 39,
+    "explicit-bound": 39,
+    "explicit-passed-visit-check": 19,
+    "scene-refused": 21,
+    "invalid-visit": 20,
+    "inputs": 14
+   },
+   "travel": {
+    "local": 94,
+    "missing": 22,
+    "sequential": 22,
+    "all-refusals": 58,
+    "explicit": 72,
+    "explicit-bound": 72,
+    "explicit-passed-visit-check": 25,
+    "invalid-visit": 47,
+    "scene-refused": 48,
+    "inputs": 27
+   },
+   "two-reported-arrivals": {
+    "local": 2,
+    "missing": 2,
+    "sequential": 2,
+    "all-refusals": 1,
+    "inputs": 1
+   },
+   "no-arrival": {
+    "local": 122,
+    "missing": 33,
+    "sequential": 33,
+    "all-refusals": 53,
+    "explicit": 89,
+    "explicit-bound": 89,
+    "invalid-visit": 40,
+    "scene-refused": 40,
+    "explicit-passed-visit-check": 49,
+    "inputs": 43
+   },
+   "refused-arrival": {
+    "local": 30,
+    "missing": 2,
+    "sequential": 2,
+    "scene-refused": 24,
+    "all-refusals": 25,
+    "explicit": 28,
+    "explicit-bound": 28,
+    "invalid-visit": 23,
+    "explicit-passed-visit-check": 5,
+    "inputs": 6
+   }
+  }
+ },
+ "A1-19015": {
+  "alias": "R03",
+  "seed": 19015,
+  "variant": "A1",
+  "judgements": {
+   "inputs": 65,
+   "players": 65,
+   "C": 2,
+   "playedMinutes": 2770,
+   "newPlaces": 12,
+   "arrivalEvents": 16,
+   "openSearchOutcomes": 0,
+   "searchesWithNamedFind": 0,
+   "F": 39,
+   "movementIntent": 20,
+   "move_F": 13,
+   "travelTurns": 17,
+   "movementBookedTurns": 13,
+   "interactionIntent": 59,
+   "boardShown": 4,
+   "P": 22,
+   "false": 3,
+   "L": 2,
+   "dep": 7,
+   "turnsMoney": 1,
+   "transactionTurns": 1,
+   "lost": 1,
+   "move_P": 7,
+   "searchIntent": 3,
+   "freshSearchRolls": 1,
+   "successfulSearches": 1,
+   "repeat": 2
+  },
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "successful": 1,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 4,
+    "reasoning": 1,
+    "cost": 1.534e-06,
+    "missing": {}
+   },
+   "player": {
+    "attempts": 86,
+    "successful": 76,
+    "non200": 10,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 285894,
+    "cached": 97920,
+    "completion": 9137,
+    "reasoning": 2226,
+    "cost": 0.013590836,
+    "missing": {}
+   },
+   "plan": {
+    "attempts": 64,
+    "successful": 62,
+    "non200": 2,
+    "repair": 3,
+    "recovery": 0,
+    "prompt": 880537,
+    "cached": 742912,
+    "completion": 10428,
+    "reasoning": 6524,
+    "cost": 0.03815839400000001,
+    "missing": {}
+   },
+   "board": {
+    "attempts": 4,
+    "successful": 3,
+    "non200": 1,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 11759,
+    "cached": 6144,
+    "completion": 5106,
+    "reasoning": 1293,
+    "cost": 0.0014272380000000002,
+    "missing": {}
+   },
+   "narrator": {
+    "attempts": 61,
+    "successful": 58,
+    "non200": 3,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 777282,
+    "cached": 346304,
+    "completion": 36879,
+    "reasoning": 11628,
+    "cost": 0.039085276,
+    "missing": {}
+   },
+   "extract": {
+    "attempts": 62,
+    "successful": 60,
+    "non200": 2,
+    "repair": 3,
+    "recovery": 0,
+    "prompt": 999874,
+    "cached": 805760,
+    "completion": 46059,
+    "reasoning": 23769,
+    "cost": 0.04966380399999998,
+    "missing": {}
+   }
+  },
+  "cost": 0.14192708199999998,
+  "sample": {
+   "visible": {
+    "n": 57,
+    "median": 9879,
+    "p90": 15060,
+    "max": 42841
+   },
+   "usable": {
+    "n": 65,
+    "median": 17727,
+    "p90": 27931,
+    "max": 51962
+   },
+   "usableNarrator": {
+    "n": 57,
+    "median": 19342,
+    "p90": 31134,
+    "max": 51962
+   },
+   "player": {
+    "n": 65,
+    "median": 2149,
+    "p90": 5425,
+    "max": 14759
+   },
+   "longest": [
+    {
+     "turn": 35,
+     "reply": "narrator",
+     "submit": 1796657620361,
+     "visible": 41507,
+     "usable": 51962,
+     "runner": 54093,
+     "player": 3122
+    },
+    {
+     "turn": 3,
+     "reply": "narrator",
+     "submit": 1796656846719,
+     "visible": 42841,
+     "usable": 47172,
+     "runner": 49300,
+     "player": 1420
+    },
+    {
+     "turn": 26,
+     "reply": "narrator",
+     "submit": 1796657378679,
+     "visible": 9506,
+     "usable": 36334,
+     "runner": 38208,
+     "player": 975
+    }
+   ]
+  },
+  "end": {
+   "kind": "harness",
+   "why": "player failure: no usable decision after 3 attempts (invalid_json, invalid_json, invalid_json)"
+  },
+  "class": {
+   "ruleset": 2,
+   "class": "mage",
+   "skills": [
+    "mage.arcane_bolt",
+    "mage.arcane_ward"
+   ]
+  },
+  "integrity": {
+   "foldErrors": [],
+   "problems": [],
+   "ok": true
+  },
+  "fullFold": {
+   "inputs": 65,
+   "foldErrors": [],
+   "finalSHA256": "1b908d9491a142ddbff4b7f1fec92f1cc070c52088e92ac467dad56d0b684d91",
+   "savedReloadEqual": true,
+   "revisions": [
+    {
+     "keepInputs": 32,
+     "prefixEqual": true,
+     "prefixSHA256": "e06c0e91be0f7af166a4c2cfd95e641a38ba5b7fb9537696ece16fbe1e3fbdd7",
+     "revisionChanged": true,
+     "restoredEqual": true
+    },
+    {
+     "keepInputs": 64,
+     "prefixEqual": true,
+     "prefixSHA256": "25a19eb8fb6fb09052ea81ac30cecca215c7ff7e6f9d6f5235e33770c08514ea",
+     "revisionChanged": true,
+     "restoredEqual": true
+    }
+   ],
+   "initialEvents": [
+    {
+     "seed": 19015,
+     "minute": 540,
+     "entities": [
+      {
+       "id": "pc",
+       "kind": "pc",
+       "name": "Alaric",
+       "full_name": "Alaric Red",
+       "race": "Human",
+       "age": 18,
+       "origin": "Earth",
+       "descriptors": [
+        "alaric",
+        "stranger",
+        "traveler"
+       ],
+       "status": "alive",
+       "location": "loc.glassmere",
+       "sheet": {
+        "level": 1,
+        "class": null,
+        "stats": {
+         "STR": 5,
+         "VIT": 5,
+         "AGI": 5,
+         "INT": 5,
+         "PER": 5,
+         "WIL": 5
+        },
+        "skills": {},
+        "equipment": {
+         "clothing": "simple_travelers_clothes"
+        },
+        "inventory": {
+         "small_pouch": 1
+        },
+        "coin_cp": 50,
+        "xp": 0,
+        "free_points": 0,
+        "hp": 80,
+        "mp": 60,
+        "sta": 100
+       }
+      }
+     ],
+     "location": "loc.glassmere",
+     "place": "public roadside verge outside Glassmere",
+     "facts": [
+      {
+       "id": "f.pc.name",
+       "s": "pc",
+       "p": "name",
+       "o": "Alaric",
+       "visibility": "public",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.appearance",
+       "s": "pc",
+       "p": "appearance",
+       "o": "Human, about eighteen; wears simple traveler's clothes",
+       "visibility": "public",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.origin",
+       "s": "pc",
+       "p": "origin",
+       "o": "Earth (transmigrated; memories intact)",
+       "visibility": "secret",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.arrival_witnesses",
+       "s": "pc",
+       "p": "arrival_witnesses",
+       "o": "none",
+       "visibility": "secret",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      }
+     ],
+     "knowledge": [
+      {
+       "who": "pc",
+       "about": "f.pc.name",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.appearance",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.origin",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.arrival_witnesses",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      }
+     ],
+     "campaign": "avereth",
+     "content_version": "4.2.0",
+     "engine_version": "4.3.0-c.6.6.287",
+     "ruleset": 2,
+     "private_quests": false,
+     "runtime": "v4",
+     "canonical_npc_refs": true,
+     "path": "c",
+     "places": [
+      {
+       "id": "realm.valedorn_crown",
+       "name": "Valedorn Crown",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.caelreth",
+       "name": "Caelreth",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content"
+      },
+      {
+       "id": "realm.duskreach",
+       "name": "Duskreach",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.ashen_scale_dominion",
+       "name": "Ashen Scale Dominion",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.ashen_scale_dominion",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.verdant_fang_court",
+       "name": "Verdant Fang Court",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.verdant_fang_court",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.alderwatch",
+       "name": "Alderwatch",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.alderwatch.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.alderwatch",
+       "realm": "realm.valedorn_crown",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glassmere",
+       "name": "Glassmere",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content"
+      },
+      {
+       "id": "loc.glassmere.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.glassmere",
+       "realm": "realm.caelreth",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine"
+      },
+      {
+       "id": "loc.ashbridge",
+       "name": "Ashbridge",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.ashbridge.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.ashbridge",
+       "realm": "realm.duskreach",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.crownheart",
+       "name": "Crownheart",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.crownheart.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.crownheart",
+       "realm": "realm.valedorn_crown",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.asterhall",
+       "name": "Asterhall",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.asterhall.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.asterhall",
+       "realm": "realm.caelreth",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.blackgate",
+       "name": "Blackgate",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.blackgate.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.blackgate",
+       "realm": "realm.duskreach",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.cinder_throne",
+       "name": "Cinder Throne",
+       "kind": "settlement",
+       "sub": "seat",
+       "parent": "realm.ashen_scale_dominion",
+       "realm": "realm.ashen_scale_dominion",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.thornheart",
+       "name": "Thornheart",
+       "kind": "settlement",
+       "sub": "seat",
+       "parent": "realm.verdant_fang_court",
+       "realm": "realm.verdant_fang_court",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.mossback_warrens",
+       "name": "Mossback Warrens",
+       "kind": "site",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "near": "loc.ashbridge",
+       "where": "a moss-grown hill half a day's walk east of Ashbridge, off the old quarry track",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "goblin warrens: tunnels dug into a mossy hill, crude palisades, goblin scouts and warriors, a shaman deeper down",
+        "rank": {
+         "min": "F",
+         "max": "E"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         },
+         "2": {
+          "min": "E",
+          "max": "E"
+         }
+        },
+        "control": "the Adventurers' Guild of Ashbridge keeps its entry ledger under a charter of the Duskreach crown",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "level:2",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glimmerdeep_grotto",
+       "name": "Glimmerdeep Grotto",
+       "kind": "site",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "near": "loc.glassmere",
+       "where": "a cleft in the hills a morning's walk north of Glassmere, where the stream runs out of the rock",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "crystal caverns: glittering grottos of mana-fed crystal, crystal beetles and mineral slimes",
+        "rank": {
+         "min": "F",
+         "max": "F"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         }
+        },
+        "control": "a Glassmere academy of magic holds the cleft and lets registered adventurers cull its outer grottos; what they kill and the free crystal there is theirs, the deep galleries the academy's",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.old_crown_catacombs",
+       "name": "Old Crown Catacombs",
+       "kind": "site",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "near": "loc.alderwatch",
+       "where": "beneath a ruined chapel an hour's ride west of Alderwatch",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "undead catacombs: burial galleries, restless skeletons, ghouls deeper down",
+        "rank": {
+         "min": "F",
+         "max": "E"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         },
+         "2": {
+          "min": "E",
+          "max": "E"
+         }
+        },
+        "control": "the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "level:2",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glassmere.verge",
+       "name": "public roadside verge outside Glassmere",
+       "kind": "site",
+       "parent": "loc.glassmere",
+       "realm": "realm.caelreth",
+       "tags": [
+        "open"
+       ],
+       "by": "content"
+      }
+     ],
+     "at": "loc.glassmere.verge"
+    }
+   ]
+  },
+  "dungeon": null,
+  "coverage": {
+   "visitedPlaces": [
+    {
+     "at": 6,
+     "turn": 3,
+     "id": "loc.glassmere"
+    },
+    {
+     "at": 6,
+     "turn": 3,
+     "id": "loc.glassmere.guild_hall"
+    },
+    {
+     "at": 26,
+     "turn": 13,
+     "id": "loc.glassmere.wool_zinnia"
+    },
+    {
+     "at": 44,
+     "turn": 22,
+     "id": "loc.glassmere.west_gate_of_glassmere"
+    },
+    {
+     "at": 44,
+     "turn": 22,
+     "id": "loc.ollans_drover_camp_past_the_cold_ford_bridge"
+    },
+    {
+     "at": 64,
+     "turn": 32,
+     "id": "loc.cold_ford_bridge_approach"
+    },
+    {
+     "at": 66,
+     "turn": 33,
+     "id": "loc.cold_ford"
+    },
+    {
+     "at": 66,
+     "turn": 33,
+     "id": "loc.cold_ford.cold_ford_guild_house"
+    },
+    {
+     "at": 92,
+     "turn": 46,
+     "id": "loc.wolf_den_mouth_under_the_root_buttress"
+    },
+    {
+     "at": 106,
+     "turn": 53,
+     "id": "loc.cold_ford_shallows"
+    }
+   ],
+   "sales": [],
+   "equipmentChanges": [],
+   "skillChanges": []
+  },
+  "host": {
+   "pageErrors": [],
+   "serverErrors": [],
+   "saveNotes": [
+    "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+   ],
+   "safeContinuations": 2
+  },
+  "visits": {}
+ },
+ "B1-19015": {
+  "alias": "R04",
+  "seed": 19015,
+  "variant": "B1",
+  "judgements": {
+   "inputs": 34,
+   "players": 34,
+   "C": 2,
+   "playedMinutes": 390,
+   "newPlaces": 5,
+   "arrivalEvents": 6,
+   "openSearchOutcomes": 0,
+   "searchesWithNamedFind": 0,
+   "F": 16,
+   "movementIntent": 13,
+   "move_F": 5,
+   "travelTurns": 12,
+   "movementBookedTurns": 5,
+   "interactionIntent": 24,
+   "turnsMoney": 1,
+   "transactionTurns": 1,
+   "boardShown": 1,
+   "P": 8,
+   "move_P": 6,
+   "searchIntent": 5,
+   "lost": 2,
+   "L": 8,
+   "dep": 1,
+   "repeat": 9,
+   "move_L": 2,
+   "freshSearchRolls": 2,
+   "successfulSearches": 0,
+   "dungeonEventTurns": 2
+  },
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "successful": 1,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 0,
+    "cost": 1.35e-06,
+    "missing": {}
+   },
+   "player": {
+    "attempts": 40,
+    "successful": 40,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 124980,
+    "cached": 47232,
+    "completion": 4044,
+    "reasoning": 1177,
+    "cost": 0.005946024000000001,
+    "missing": {}
+   },
+   "plan": {
+    "attempts": 35,
+    "successful": 35,
+    "non200": 0,
+    "repair": 5,
+    "recovery": 0,
+    "prompt": 496208,
+    "cached": 453888,
+    "completion": 3507,
+    "reasoning": 1346,
+    "cost": 0.021032136000000003,
+    "missing": {}
+   },
+   "board": {
+    "attempts": 1,
+    "successful": 1,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 3307,
+    "cached": 0,
+    "completion": 2158,
+    "reasoning": 779,
+    "cost": 0.000535966,
+    "missing": {}
+   },
+   "narrator": {
+    "attempts": 25,
+    "successful": 24,
+    "non200": 1,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 313129,
+    "cached": 106560,
+    "completion": 11771,
+    "reasoning": 2711,
+    "cost": 0.015210722,
+    "missing": {}
+   },
+   "extract": {
+    "attempts": 26,
+    "successful": 26,
+    "non200": 0,
+    "repair": 2,
+    "recovery": 0,
+    "prompt": 428669,
+    "cached": 343552,
+    "completion": 12133,
+    "reasoning": 5441,
+    "cost": 0.019893018,
+    "missing": {}
+   }
+  },
+  "cost": 0.062619216,
+  "sample": {
+   "visible": {
+    "n": 24,
+    "median": 7771,
+    "p90": 14709,
+    "max": 27351
+   },
+   "usable": {
+    "n": 34,
+    "median": 10723.5,
+    "p90": 19684,
+    "max": 39358
+   },
+   "usableNarrator": {
+    "n": 24,
+    "median": 11536.5,
+    "p90": 19795,
+    "max": 39358
+   },
+   "player": {
+    "n": 34,
+    "median": 2231,
+    "p90": 4290,
+    "max": 9849
+   },
+   "longest": [
+    {
+     "turn": 3,
+     "reply": "narrator",
+     "submit": 1796656846581,
+     "visible": 27351,
+     "usable": 39358,
+     "runner": 41517,
+     "player": 1318
+    },
+    {
+     "turn": 33,
+     "reply": "narrator",
+     "submit": 1796657386724,
+     "visible": 12110,
+     "usable": 20544,
+     "runner": 22669,
+     "player": 7631
+    },
+    {
+     "turn": 25,
+     "reply": "narrator",
+     "submit": 1796657241200,
+     "visible": 14709,
+     "usable": 19795,
+     "runner": 21917,
+     "player": 2527
+    }
+   ]
+  },
+  "end": {
+   "kind": "defeat",
+   "why": "turn 34: he died"
+  },
+  "class": {
+   "ruleset": 2,
+   "class": "mage",
+   "skills": [
+    "mage.arcane_bolt",
+    "mage.arcane_ward"
+   ]
+  },
+  "integrity": {
+   "foldErrors": [],
+   "problems": [],
+   "ok": true
+  },
+  "fullFold": {
+   "inputs": 34,
+   "foldErrors": [],
+   "finalSHA256": "750e3c849005136d99eab2c5c8504c6efc638c450b3cca4957fe028047699ea6",
+   "savedReloadEqual": true,
+   "revisions": [
+    {
+     "keepInputs": 17,
+     "prefixEqual": true,
+     "prefixSHA256": "31ed1da1ee4c0b40b3bf12f0b1a407e0b32a41ead94249f7d01a26036c4443b0",
+     "revisionChanged": true,
+     "restoredEqual": true
+    },
+    {
+     "keepInputs": 33,
+     "prefixEqual": true,
+     "prefixSHA256": "943060ea8eb0237b41112c4ba6e93d30feea06cd53cf72234a491c3c6607d67b",
+     "revisionChanged": true,
+     "restoredEqual": true
+    }
+   ],
+   "initialEvents": [
+    {
+     "seed": 19015,
+     "minute": 540,
+     "entities": [
+      {
+       "id": "pc",
+       "kind": "pc",
+       "name": "Alaric",
+       "full_name": "Alaric Red",
+       "race": "Human",
+       "age": 18,
+       "origin": "Earth",
+       "descriptors": [
+        "alaric",
+        "stranger",
+        "traveler"
+       ],
+       "status": "alive",
+       "location": "loc.glassmere",
+       "sheet": {
+        "level": 1,
+        "class": null,
+        "stats": {
+         "STR": 5,
+         "VIT": 5,
+         "AGI": 5,
+         "INT": 5,
+         "PER": 5,
+         "WIL": 5
+        },
+        "skills": {},
+        "equipment": {
+         "clothing": "simple_travelers_clothes"
+        },
+        "inventory": {
+         "small_pouch": 1
+        },
+        "coin_cp": 50,
+        "xp": 0,
+        "free_points": 0,
+        "hp": 80,
+        "mp": 60,
+        "sta": 100
+       }
+      }
+     ],
+     "location": "loc.glassmere",
+     "place": "public roadside verge outside Glassmere",
+     "facts": [
+      {
+       "id": "f.pc.name",
+       "s": "pc",
+       "p": "name",
+       "o": "Alaric",
+       "visibility": "public",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.appearance",
+       "s": "pc",
+       "p": "appearance",
+       "o": "Human, about eighteen; wears simple traveler's clothes",
+       "visibility": "public",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.origin",
+       "s": "pc",
+       "p": "origin",
+       "o": "Earth (transmigrated; memories intact)",
+       "visibility": "secret",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.arrival_witnesses",
+       "s": "pc",
+       "p": "arrival_witnesses",
+       "o": "none",
+       "visibility": "secret",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      }
+     ],
+     "knowledge": [
+      {
+       "who": "pc",
+       "about": "f.pc.name",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.appearance",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.origin",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.arrival_witnesses",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      }
+     ],
+     "campaign": "avereth",
+     "content_version": "4.2.0",
+     "engine_version": "4.3.0-c.6.6.287",
+     "ruleset": 2,
+     "private_quests": false,
+     "runtime": "v4",
+     "canonical_npc_refs": true,
+     "path": "c",
+     "places": [
+      {
+       "id": "realm.valedorn_crown",
+       "name": "Valedorn Crown",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.caelreth",
+       "name": "Caelreth",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content"
+      },
+      {
+       "id": "realm.duskreach",
+       "name": "Duskreach",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.ashen_scale_dominion",
+       "name": "Ashen Scale Dominion",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.ashen_scale_dominion",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.verdant_fang_court",
+       "name": "Verdant Fang Court",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.verdant_fang_court",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.alderwatch",
+       "name": "Alderwatch",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.alderwatch.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.alderwatch",
+       "realm": "realm.valedorn_crown",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glassmere",
+       "name": "Glassmere",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content"
+      },
+      {
+       "id": "loc.glassmere.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.glassmere",
+       "realm": "realm.caelreth",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine"
+      },
+      {
+       "id": "loc.ashbridge",
+       "name": "Ashbridge",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.ashbridge.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.ashbridge",
+       "realm": "realm.duskreach",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.crownheart",
+       "name": "Crownheart",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.crownheart.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.crownheart",
+       "realm": "realm.valedorn_crown",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.asterhall",
+       "name": "Asterhall",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.asterhall.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.asterhall",
+       "realm": "realm.caelreth",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.blackgate",
+       "name": "Blackgate",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.blackgate.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.blackgate",
+       "realm": "realm.duskreach",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.cinder_throne",
+       "name": "Cinder Throne",
+       "kind": "settlement",
+       "sub": "seat",
+       "parent": "realm.ashen_scale_dominion",
+       "realm": "realm.ashen_scale_dominion",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.thornheart",
+       "name": "Thornheart",
+       "kind": "settlement",
+       "sub": "seat",
+       "parent": "realm.verdant_fang_court",
+       "realm": "realm.verdant_fang_court",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.mossback_warrens",
+       "name": "Mossback Warrens",
+       "kind": "site",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "near": "loc.ashbridge",
+       "where": "a moss-grown hill half a day's walk east of Ashbridge, off the old quarry track",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "goblin warrens: tunnels dug into a mossy hill, crude palisades, goblin scouts and warriors, a shaman deeper down",
+        "rank": {
+         "min": "F",
+         "max": "E"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         },
+         "2": {
+          "min": "E",
+          "max": "E"
+         }
+        },
+        "control": "the Adventurers' Guild of Ashbridge keeps its entry ledger under a charter of the Duskreach crown",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "level:2",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glimmerdeep_grotto",
+       "name": "Glimmerdeep Grotto",
+       "kind": "site",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "near": "loc.glassmere",
+       "where": "a cleft in the hills a morning's walk north of Glassmere, where the stream runs out of the rock",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "crystal caverns: glittering grottos of mana-fed crystal, crystal beetles and mineral slimes",
+        "rank": {
+         "min": "F",
+         "max": "F"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         }
+        },
+        "control": "a Glassmere academy of magic holds the cleft and lets registered adventurers cull its outer grottos; what they kill and the free crystal there is theirs, the deep galleries the academy's",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.old_crown_catacombs",
+       "name": "Old Crown Catacombs",
+       "kind": "site",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "near": "loc.alderwatch",
+       "where": "beneath a ruined chapel an hour's ride west of Alderwatch",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "undead catacombs: burial galleries, restless skeletons, ghouls deeper down",
+        "rank": {
+         "min": "F",
+         "max": "E"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         },
+         "2": {
+          "min": "E",
+          "max": "E"
+         }
+        },
+        "control": "the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "level:2",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glassmere.verge",
+       "name": "public roadside verge outside Glassmere",
+       "kind": "site",
+       "parent": "loc.glassmere",
+       "realm": "realm.caelreth",
+       "tags": [
+        "open"
+       ],
+       "by": "content"
+      }
+     ],
+     "at": "loc.glassmere.verge"
+    }
+   ]
+  },
+  "dungeon": {
+   "root": "loc.glimmerdeep_grotto",
+   "name": "Glimmerdeep Grotto",
+   "floor": 1,
+   "quest": "quest.clear_glimmerdeep_grotto_level_1"
+  },
+  "coverage": {
+   "visitedPlaces": [
+    {
+     "at": 6,
+     "turn": 3,
+     "id": "loc.glassmere"
+    },
+    {
+     "at": 6,
+     "turn": 3,
+     "id": "loc.glassmere.guild_hall"
+    },
+    {
+     "at": 16,
+     "turn": 8,
+     "id": "loc.glassmere.verge"
+    },
+    {
+     "at": 56,
+     "turn": 28,
+     "id": "loc.glimmerdeep_grotto"
+    },
+    {
+     "at": 58,
+     "turn": 29,
+     "id": "loc.glimmerdeep_grotto.l1_s1"
+    }
+   ],
+   "sales": [],
+   "equipmentChanges": [],
+   "skillChanges": []
+  },
+  "host": {
+   "pageErrors": [],
+   "serverErrors": [],
+   "saveNotes": [
+    "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+   ],
+   "safeContinuations": 0
+  },
+  "visits": {
+   "all": {
+    "local": 51,
+    "missing": 27,
+    "sequential": 27,
+    "all-refusals": 19,
+    "explicit": 24,
+    "explicit-bound": 24,
+    "invalid-visit": 10,
+    "scene-refused": 11,
+    "explicit-passed-visit-check": 14,
+    "inputs": 19
+   },
+   "reported-arrival": {
+    "local": 16,
+    "missing": 8,
+    "sequential": 8,
+    "all-refusals": 3,
+    "explicit": 8,
+    "explicit-bound": 8,
+    "explicit-passed-visit-check": 8,
+    "inputs": 5
+   },
+   "travel": {
+    "local": 27,
+    "missing": 13,
+    "sequential": 13,
+    "all-refusals": 10,
+    "explicit": 14,
+    "explicit-bound": 14,
+    "invalid-visit": 6,
+    "scene-refused": 6,
+    "explicit-passed-visit-check": 8,
+    "inputs": 11
+   },
+   "two-chosen-legs": {
+    "local": 5,
+    "missing": 5,
+    "sequential": 5,
+    "all-refusals": 3,
+    "inputs": 1
+   },
+   "two-reported-arrivals": {
+    "local": 5,
+    "missing": 5,
+    "sequential": 5,
+    "all-refusals": 3,
+    "inputs": 1
+   },
+   "no-arrival": {
+    "local": 35,
+    "missing": 19,
+    "sequential": 19,
+    "explicit": 16,
+    "explicit-bound": 16,
+    "invalid-visit": 10,
+    "scene-refused": 11,
+    "all-refusals": 16,
+    "explicit-passed-visit-check": 6,
+    "inputs": 14
+   }
+  }
+ }
+}

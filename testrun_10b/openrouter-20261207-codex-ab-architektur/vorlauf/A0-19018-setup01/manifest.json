@@ -1,0 +1,47 @@
+{
+  "id": "A0-19018-setup01",
+  "commit": "851f6278268222d7be73aa454c069f900884486c",
+  "seed": 19018,
+  "inputs": 0,
+  "calls": 1,
+  "billedUSD": 0,
+  "end": "HTTP 429 in Wafer fixed-route preflight; before ST/chat creation",
+  "accountedIn": "A0-19018",
+  "attempt": "A0-19018#1796651278918",
+  "budget": [
+    {
+      "at": "2026-12-07T13:49:12.059Z",
+      "run": "A0-19018",
+      "role": "preflight",
+      "attempt": "A0-19018#1796651278918",
+      "status": 429,
+      "ms": 382,
+      "retries": 0,
+      "id": null,
+      "model": null,
+      "provider": null,
+      "prompt": null,
+      "completion": null,
+      "reasoning": null,
+      "cached": null,
+      "cost": null,
+      "est": 0.000152,
+      "finish": null,
+      "max_tokens": 300,
+      "key_delta_before": 0,
+      "error": "Provider returned error",
+      "hold": 0.00015234599999999998
+    },
+    {
+      "at": "2026-12-07T14:00:47.619Z",
+      "run": "A0-19018",
+      "releases": "A0-19018#1796651278918",
+      "role": "preflight",
+      "cost": null,
+      "hold": -0.00015234599999999998,
+      "accountDelta": 0.13944177599999996,
+      "reason": "explicit Wafer 429 before generation; key cumulative billing cross-check"
+    }
+  ],
+  "sha256_exchange": "7bf18556687e2a6d80ad21f03bd3b877298dfd267233e0091f68ffc21055059a"
+}

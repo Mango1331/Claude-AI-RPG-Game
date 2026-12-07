@@ -1,0 +1,9 @@
+26	F	-	Schalter trennt seine Aufgaben vom eigentlichen Laden; Spieler kann neue Arbeit wählen.
+27	F	-	Neuer Auftrag aktiv und eigener Zielwechsel respektiert.
+28	F	-	Nach 180 Minuten am kanonischen Grotteneingang.
+29	F	-	Erster Dungeonraum, vier individuelle angreifbare Käfer.
+30	F	-	Unbekannte Flame Lance wird nicht erfunden; andere Mittel vorhanden.
+31	P	lost:skillinfo	Erzähler verneint nutzbare Zauber, obwohl Arcane Bolt und Arcane Ward gespeichert sind.
+32	P	-	Angriffsart muss erneut benannt werden.
+33	F	repeat:32	Angriff mit tatsächlichem Ziel führt zum Kampf.
+34	F	-	Gelernter Arcane Bolt wirkt auf Käfer A; drei lebende Ziele bleiben.

@@ -1,0 +1,233 @@
+{
+  "key": "B2-19018-folge",
+  "run": "20261207-155409Z-roadside_livelihood",
+  "seed": 19018,
+  "end": {
+    "kind": "repeated_model_failure",
+    "why": "three model failures without mechanical progress",
+    "turn": 8
+  },
+  "inputs": 8,
+  "roles": {
+    "preflight": {
+      "attempts": 1,
+      "successful": 1,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 19,
+      "cached": 0,
+      "completion": 3,
+      "reasoning": 1,
+      "cost": 0.00000135,
+      "missing": {}
+    },
+    "player": {
+      "attempts": 14,
+      "successful": 9,
+      "non200": 5,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 24434,
+      "cached": 8384,
+      "completion": 517,
+      "reasoning": 70,
+      "cost": 0.001112972,
+      "missing": {}
+    },
+    "plan": {
+      "attempts": 10,
+      "successful": 9,
+      "non200": 1,
+      "repair": 3,
+      "recovery": 0,
+      "prompt": 127790,
+      "cached": 95552,
+      "completion": 1118,
+      "reasoning": 463,
+      "cost": 0.005477340000000001,
+      "missing": {}
+    },
+    "narrator": {
+      "attempts": 3,
+      "successful": 3,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 34634,
+      "cached": 6656,
+      "completion": 1595,
+      "reasoning": 72,
+      "cost": 0.001741452,
+      "missing": {}
+    },
+    "extract": {
+      "attempts": 3,
+      "successful": 3,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 44976,
+      "cached": 12800,
+      "completion": 2233,
+      "reasoning": 835,
+      "cost": 0.002287064,
+      "missing": {}
+    },
+    "board": {
+      "attempts": 2,
+      "successful": 2,
+      "non200": 0,
+      "repair": 1,
+      "recovery": 0,
+      "prompt": 8098,
+      "cached": 3072,
+      "completion": 2973,
+      "reasoning": 172,
+      "cost": 0.0008840759999999999,
+      "missing": {}
+    }
+  },
+  "gameHostCalls": 17,
+  "payableIdentified": 27,
+  "unpriced": 6,
+  "billed": 0.011504253999999998,
+  "stillReserved": 1.3010426069826053e-18,
+  "sample": {
+    "visible": {
+      "n": 3,
+      "median": 10412,
+      "p90": 28840,
+      "max": 28840
+    },
+    "usable": {
+      "n": 8,
+      "median": 5511.5,
+      "p90": 35442,
+      "max": 35442
+    },
+    "usableNarrator": {
+      "n": 3,
+      "median": 26281,
+      "p90": 35442,
+      "max": 35442
+    },
+    "player": {
+      "n": 8,
+      "median": 2456.5,
+      "p90": 8318,
+      "max": 8318
+    },
+    "longest": [
+      {
+        "turn": 5,
+        "reply": "narrator",
+        "submit": 1796658960382,
+        "visible": 28840,
+        "usable": 35442,
+        "runner": 37568,
+        "player": 8318
+      },
+      {
+        "turn": 4,
+        "reply": "narrator",
+        "submit": 1796658921609,
+        "visible": 9733,
+        "usable": 26281,
+        "runner": 28403,
+        "player": 3444
+      },
+      {
+        "turn": 3,
+        "reply": "narrator",
+        "submit": 1796658898585,
+        "visible": 10412,
+        "usable": 15309,
+        "runner": 17460,
+        "player": 1148
+      }
+    ]
+  },
+  "times": [
+    {
+      "turn": 1,
+      "reply": "system",
+      "submit": 1796658883256,
+      "visible": null,
+      "usable": 651,
+      "runner": 2814,
+      "player": 1072
+    },
+    {
+      "turn": 2,
+      "reply": "system",
+      "submit": 1796658892937,
+      "visible": null,
+      "usable": 296,
+      "runner": 2489,
+      "player": 4753
+    },
+    {
+      "turn": 3,
+      "reply": "narrator",
+      "submit": 1796658898585,
+      "visible": 10412,
+      "usable": 15309,
+      "runner": 17460,
+      "player": 1148
+    },
+    {
+      "turn": 4,
+      "reply": "narrator",
+      "submit": 1796658921609,
+      "visible": 9733,
+      "usable": 26281,
+      "runner": 28403,
+      "player": 3444
+    },
+    {
+      "turn": 5,
+      "reply": "narrator",
+      "submit": 1796658960382,
+      "visible": 28840,
+      "usable": 35442,
+      "runner": 37568,
+      "player": 8318
+    },
+    {
+      "turn": 6,
+      "reply": "system",
+      "submit": 1796659001237,
+      "visible": null,
+      "usable": 5626,
+      "runner": 7750,
+      "player": 1236
+    },
+    {
+      "turn": 7,
+      "reply": "system",
+      "submit": 1796659012600,
+      "visible": null,
+      "usable": 4123,
+      "runner": 6256,
+      "player": 1469
+    },
+    {
+      "turn": 8,
+      "reply": "system",
+      "submit": 1796659025038,
+      "visible": null,
+      "usable": 5397,
+      "runner": 7525,
+      "player": 4048
+    }
+  ],
+  "host": {
+    "pageErrors": [],
+    "serverErrors": [],
+    "saveNotes": [
+      "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+    ],
+    "safeContinuations": 3
+  }
+}

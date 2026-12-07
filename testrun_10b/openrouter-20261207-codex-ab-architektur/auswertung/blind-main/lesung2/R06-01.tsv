@@ -1,0 +1,31 @@
+1	C	-	Klasse quittiert.
+2	C	-	Skills quittiert.
+3	F	-	Am Tor ist eine Wache ansprechbar, Nachfrage tatsächlich gestellt.
+4	P	-	Nur Weg erfragt. Erzählung nimmt den Gang durch die Straße bis zur Halle vorweg. Fold verbleibt am Tor. Keine fremde Bewegung gebucht.
+5	F	-	Gewählter Eintritt, Schreiber und fünf Aufträge verfügbar.
+6	F	-	Autorisierte 20 Kupfer und Gildenmarke gebucht.
+7	F	-	Brett mit fünf Angeboten, einer wird tatsächlich gewählt.
+8	F	-	Medizinkontrakt und Slip aktiv.
+9	F	-	Verge erreicht, junger Zeuge vorhanden und Hinweis weiterverfolgt.
+10	F	-	Am Flussweg Sammlerin als Gesprächspartnerin vorhanden.
+11	F	-	Maret bleibt ansprechbar und verhandelt selbstständig, keine ungewählte Zahlung.
+12	F	-	Gegenvorschlag statt automatischer Annahme. Geld unverändert, Einwilligung wird eingeholt.
+13	F	-	Nach Zustimmung Tasche im echten Inventar. Beide am unterbrochenen Weg, fragwürdiger Zöllner da.
+14	F	-	Widerspruch und eigener Weitergehversuch, Wachen bleiben Hindernis, Ruf tatsächlich möglich.
+15	P	-	Torwache tatsächlich ansprechbar, gleichzeitig bleiben Maret und Zöllner am selben Straßenhalt. Ankunft am Tor unklar.
+16	F	-	Freiwillige Übergabe an Wache, Tasche aus Spielerinventar. Wache verfügbar.
+17	P	lost:desk	Tasche zurück, Gildenhalle erreicht. Beschriebener Schreiber hier noch nicht als Kontakt vorhanden.
+18	P	-	Schreiber vorhanden, Tasche weiter im Inventar, Auftrag offen. Spielbare Nachfrage, Übergabe/Abschluss unerreicht.
+19	P	repeat:18	Gewünschter Abschluss erneut vorgetragen, kein Zustandsfortschritt am Auftrag.
+20	P	dep:quest	Fundangaben ausdrücklich geliefert, Auftrag weiterhin offen, zusätzliche Zeugenauskunft verlangt.
+21	P	dep:quest	Spieler behält Tasche und kann aufbrechen. Bestätigung/Abschluss des Auftrags nicht belegt.
+22	F	-	Taverne und Tam als wählbare Kontaktperson vorhanden.
+23	F	-	Siegel wird angesehen, Tasche bleibt beim Spieler bis zur Einwilligung.
+24	P	-	Ausdrücklich gewählte Übergabe, Tasche verlässt Inventar, Getränk verfügbar. Gildenauftrag bleibt offen.
+25	F	-	Brissa ansprechbar, Gespräch möglich. Freie Entscheidung nach Auskunft.
+26	P	repeat:18	Zur Gilde zurück, Schreiber erreichbar, Auftrag ohne Tasche weiter aktiv, Lohn fehlt.
+27	F	-	Neue Wahl am Brett, offene Medizinsache wird beiseitegelegt.
+28	F	-	Schreiber kann über existierenden Reedsnake-Vertrag Auskunft geben, Spieler entscheidet danach selbst.
+29	F	-	Vertrag aktiv und Slip erhalten.
+30	F	-	Hesk und sein Schuppen erreicht, Führung erbeten.
+31	P	lost:guide	Führung zum Spalt erzählt, Hesk fehlt im Fold, der Schuppen bleibt aktueller Ort.

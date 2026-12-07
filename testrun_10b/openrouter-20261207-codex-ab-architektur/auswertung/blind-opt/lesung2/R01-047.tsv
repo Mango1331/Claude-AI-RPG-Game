@@ -1,0 +1,8 @@
+47	F	-	Der befragte Junge ist vor Ort und kann handeln.
+48	P	-	Uneindeutige Referenz sperrt den Entwurf bis zur Klärung.
+49	P	repeat:48	Der Junge verhandelt, Vorschuss unverändert im Beutel.
+50	L	repeat:49	Trotz ausdrücklich genannter Bedingungen kein ausgeführter Schritt.
+51	F	-	Aktuelle Ausrüstung ist einsehbar.
+52	F	-	Besitz, Speer, Gambeson und vier Kupfer sind einsehbar.
+53	P	-	Gambeson ist tatsächlich ausgerüstet; die Zahlung bleibt offen.
+54	P	repeat:53	Der Junge geht, der Kontakt bleibt über die Straße möglich; er erhielt nichts.

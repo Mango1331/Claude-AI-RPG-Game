@@ -1,0 +1,203 @@
+{
+  "key": "A0-19013",
+  "run": "20261207-134843Z-roadside_livelihood",
+  "seed": 19013,
+  "end": {
+    "kind": "planner_failed",
+    "why": "turn 4: the semantic Planner failed before story generation (Remote completion is unknown. No automatic retry was sent.)",
+    "turn": 4
+  },
+  "inputs": 4,
+  "roles": {
+    "preflight": {
+      "attempts": 1,
+      "successful": 1,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 19,
+      "cached": 0,
+      "completion": 3,
+      "reasoning": 1,
+      "cost": 0.00000135,
+      "missing": {}
+    },
+    "player": {
+      "attempts": 4,
+      "successful": 4,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 9155,
+      "cached": 3840,
+      "completion": 246,
+      "reasoning": 8,
+      "cost": 0.000425934,
+      "missing": {}
+    },
+    "plan": {
+      "attempts": 2,
+      "successful": 1,
+      "non200": 1,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 13103,
+      "cached": 0,
+      "completion": 114,
+      "reasoning": 39,
+      "cost": 0.000571302,
+      "missing": {}
+    },
+    "board": {
+      "attempts": 2,
+      "successful": 2,
+      "non200": 0,
+      "repair": 1,
+      "recovery": 0,
+      "prompt": 7665,
+      "cached": 3072,
+      "completion": 2574,
+      "reasoning": 795,
+      "cost": 0.000792474,
+      "missing": {}
+    },
+    "narrator": {
+      "attempts": 1,
+      "successful": 1,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 11292,
+      "cached": 0,
+      "completion": 450,
+      "reasoning": 33,
+      "cost": 0.000557064,
+      "missing": {}
+    },
+    "extract": {
+      "attempts": 1,
+      "successful": 1,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 14807,
+      "cached": 0,
+      "completion": 508,
+      "reasoning": 123,
+      "cost": 0.000715366,
+      "missing": {}
+    }
+  },
+  "gameHostCalls": 6,
+  "payableIdentified": 10,
+  "unpriced": 1,
+  "billed": 0.0030634900000000003,
+  "stillReserved": 0,
+  "sample": {
+    "visible": {
+      "n": 1,
+      "median": 32536,
+      "p90": 32536,
+      "max": 32536
+    },
+    "usable": {
+      "n": 3,
+      "median": 588,
+      "p90": 38964,
+      "max": 38964
+    },
+    "usableNarrator": {
+      "n": 1,
+      "median": 38964,
+      "p90": 38964,
+      "max": 38964
+    },
+    "player": {
+      "n": 4,
+      "median": 1208.5,
+      "p90": 2078,
+      "max": 2078
+    },
+    "longest": [
+      {
+        "turn": 3,
+        "reply": "narrator",
+        "submit": 1796651368745,
+        "visible": 32536,
+        "usable": 38964,
+        "runner": 40858,
+        "player": 883
+      },
+      {
+        "turn": 1,
+        "reply": "system",
+        "submit": 1796651356926,
+        "visible": null,
+        "usable": 588,
+        "runner": 2714,
+        "player": 918
+      },
+      {
+        "turn": 2,
+        "reply": "system",
+        "submit": 1796651363162,
+        "visible": null,
+        "usable": 542,
+        "runner": 2676,
+        "player": 1499
+      }
+    ]
+  },
+  "times": [
+    {
+      "turn": 1,
+      "reply": "system",
+      "submit": 1796651356926,
+      "visible": null,
+      "usable": 588,
+      "runner": 2714,
+      "player": 918
+    },
+    {
+      "turn": 2,
+      "reply": "system",
+      "submit": 1796651363162,
+      "visible": null,
+      "usable": 542,
+      "runner": 2676,
+      "player": 1499
+    },
+    {
+      "turn": 3,
+      "reply": "narrator",
+      "submit": 1796651368745,
+      "visible": 32536,
+      "usable": 38964,
+      "runner": 40858,
+      "player": 883
+    },
+    {
+      "turn": 4,
+      "reply": "none",
+      "submit": 1796651413761,
+      "visible": null,
+      "usable": null,
+      "runner": 21067,
+      "player": 2078
+    }
+  ],
+  "host": {
+    "pageErrors": [],
+    "serverErrors": [
+      {
+        "at": 1796651414408,
+        "which": "err",
+        "line": "Chat completion request error:  Too Many Requests {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Wafer\",\"is_byok\":false,\"provider_error_code\":\"server_overloaded\",\"limit_source"
+      }
+    ],
+    "saveNotes": [
+      "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+    ],
+    "safeContinuations": 0
+  }
+}

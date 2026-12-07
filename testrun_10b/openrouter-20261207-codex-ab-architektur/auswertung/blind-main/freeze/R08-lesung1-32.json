@@ -1,0 +1,11 @@
+{
+  "review": {
+    "R08-001.tsv": "b48150832ec5a6ab8a379d3c6d36557b91c9c63ea1e410258486342aa2f3efd2",
+    "R08-007.tsv": "304700f0ddcc8824ad9772ce263acb4e197c8f0d4b6254374c8b68f4a38fc42a",
+    "R08-017.tsv": "5fddd3bac22a32d87fd9fa32bf4ecd5ba636bc0c9bb77d8d2ef517fd142742b2",
+    "R08-025.tsv": "ef0a3f911dfcbb77dffb403e1f8a1d31aa57fe541eccbbfdbfff9782c4c7f566"
+  },
+  "through": 32,
+  "storySHA256": "0d83612071f3b9ebc9ed0937f840d749090e99b1caf59d382deb56f77b913014",
+  "frozenAt": "2026-12-07T14:53:08.956008+00:00"
+}

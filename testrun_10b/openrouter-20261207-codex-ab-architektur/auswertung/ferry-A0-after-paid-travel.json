@@ -1,0 +1,44 @@
+{
+  "turn": 27,
+  "mode": "after-paid-travel",
+  "input": "Now that the toll is paid, I board the ferry, cross back, and once across follow the river road west to Glassmere.",
+  "sha256OriginalP": "b92bee379b803ca62466192e936002eaef9bdf1d7d9f0993617f7341cc3ac112",
+  "repairPrompt": null,
+  "unusedAnswers": 0,
+  "recordedOffer": "offer.t50.6",
+  "alternatives": [
+    {
+      "id": "offer.t50.6",
+      "at": "loc.far_landing_at_kestrel_ford",
+      "lines": [
+        {
+          "id": "l1",
+          "what": "return crossing of the Aldwater",
+          "price_cp": 2
+        }
+      ]
+    }
+  ],
+  "asked": [
+    "plan"
+  ],
+  "cpBefore": 36,
+  "cpAfter": 36,
+  "newGoods": [],
+  "observed": [
+    {
+      "t": "cmd.resolved",
+      "d": {
+        "seq": 1,
+        "type": "go",
+        "status": "authorized",
+        "quote": "once across follow the river road west to Glassmere"
+      }
+    }
+  ],
+  "planFailed": false,
+  "diagnostics": [],
+  "dropped": [],
+  "mapped": "v4",
+  "interp": null
+}

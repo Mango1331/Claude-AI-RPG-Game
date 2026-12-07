@@ -1,0 +1,26 @@
+[
+  {
+    "at": 1796656391623,
+    "id": 6,
+    "committed_at_ms": 13884.199999999255,
+    "persisted_at_ms": 13921,
+    "extraction_validation_wait_ms": 682,
+    "save_readback_ms": 37,
+    "total_ms": 719,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656394741,
+    "id": 8,
+    "committed_at_ms": 17005.199999999255,
+    "persisted_at_ms": 17038.60000000149,
+    "extraction_validation_wait_ms": 336,
+    "save_readback_ms": 33,
+    "total_ms": 369,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  }
+]

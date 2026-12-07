@@ -1,0 +1,18 @@
+[13:50:22] preflight: http://127.0.0.1:8791/r/A0-19018/api/v1/models offers 428 model(s), "z-ai/glm-5.3-flash" among them
+[13:50:23] player reasoning: reasoning_effort="low" (as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model)
+[13:50:23] run 20261207-135022Z-roadside_livelihood
+[13:50:23] guide roadside_livelihood, player llm (Warrior), seed 19018
+[13:50:23] OpenRouter fixed routing: provider wafer/us, fallbacks off; reasoning low on player + game roles
+[13:50:23] isolated instance /tmp/avereth-live-20261207-135022Z-roadside_livelihood-hRiWhh
+[13:50:33] SillyTavern 1.19.1 on http://127.0.0.1:8136/ (9.5 s)
+[13:50:38] page open: custom z-ai/glm-5.3-flash, connected
+[13:50:50] campaign started in chat "Avereth Live 20261207-135022Z-roadside_livelihood"
+[13:50:50] LLM player reading pause: 2000 ms before each player decision after the first
+[13:50:52] turn 1: I choose Warrior as my base class.
+[13:50:57] turn 2: I pick Heavy Slash and Guard as my two starter skills.
+[13:51:03] turn 3: I shoulder my pack and walk along the road toward Glassmere's gate, looking for travelers or a notic…
+[13:51:37] turn 4: I pay the five coppers and enter the city, heading for the notice board by the guildhall door.
+[13:52:06] stopped before player request: Remoteabschluss unbekannt – kein automatischer neuer Versuch
+[13:52:08] time: 2 min in all, 4 turns, 17 s per turn (game 16 s, player 1 s)
+[13:52:08] result: engine_blocked (Remoteabschluss unbekannt – kein automatischer neuer Versuch); milestones 1/2; profile unchanged: true; secret scan: clean
+[13:52:08] run folder: /workspace/avereth-ab-20261207-codex/runs/A0-19018/20261207-135022Z-roadside_livelihood

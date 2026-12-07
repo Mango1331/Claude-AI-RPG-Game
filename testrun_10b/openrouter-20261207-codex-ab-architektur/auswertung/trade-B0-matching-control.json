@@ -1,0 +1,41 @@
+{
+  "turn": 37,
+  "mode": "matching-control",
+  "input": "I buy a cup of that ale for a copper, then turn to Drehwen: \"Fresh shed skin at the launch-slip, and the gap under the third dock breathes like a den — but nothing came out at dusk. Tell me what you know about where they go when the water's dark.\"",
+  "sha256OriginalP": "ee6e2ca7032a5086dff4b91d861ef53fc9bc9b1412121d6aa72c0580ba4fd071",
+  "unusedAnswers": 0,
+  "recordedOffer": "offer.t48.5",
+  "alternatives": [
+    {
+      "id": "offer.t48.5",
+      "at": "loc.the_yellow_oar",
+      "lines": [
+        {
+          "id": "l1",
+          "what": "bread to go with the ale",
+          "price_cp": 1
+        }
+      ]
+    },
+    {
+      "id": "offer.t72.6",
+      "at": "loc.the_yellow_oar",
+      "lines": [
+        {
+          "id": "l1",
+          "what": "cup of dark ale",
+          "price_cp": 1
+        }
+      ]
+    }
+  ],
+  "asked": [
+    "plan",
+    "plan_repair"
+  ],
+  "cpBefore": 30,
+  "cpAfter": 30,
+  "newGoods": [],
+  "observed": [],
+  "planFailed": true
+}

@@ -1,0 +1,4 @@
+[st-isolated] smoke trade_hud: node tools/st_live/run_c.mjs (1 switches) → /tmp/av-ab-07-smoke/out/2026-12-07T15-15-05-812Z/trade_hud
+[st-isolated] trade_hud: FAILED 0/0 –   name: 'TimeoutError' } Node.js v24.22.1 – /tmp/av-ab-07-smoke/out/2026-12-07T15-15-05-812Z/trade_hud/run.log
+[st-isolated] report: /tmp/av-ab-07-smoke/out/2026-12-07T15-15-05-812Z/report.json (and report.md)
+[st-isolated] ST SMOKE ISOLATED: FAILED

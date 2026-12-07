@@ -1,0 +1,12 @@
+40	F	-	Gewünschte Fürsorge und freiwillige Begleitung, Gesprächspartner bleibt.
+41	F	-	Furt mit demselben gebundenen Mann erreicht, Wegwahl bleibt möglich.
+42	P	-	Aufklärung gelingt; Erzählung suggeriert gekreuzt, Fold bleibt an derselben Furt und Folgeturn schildert Überquerung nochmal.
+43	F	repeat:42	Mühle mit Carter, Hedley und Müllerfrau tatsächlich erreicht.
+44	P	-	Aufbruch zur Suche möglich, abgesetzte Ledertasche laut Inventar weiterhin getragen.
+45	F	-	Lager und Marta erreicht, ansprechbar.
+46	F	-	Marta und Hund dort, Wagen untersuchbar.
+47	F	-	Handlungsgrenze vor Berühren gewahrt, Plane im Folgeturn tatsächlich geöffnet.
+48	P	-	Schatulle als Bodenobjekt da. Freitextaufnahme gelingt später, fachliche Questbindung noch offen.
+49	P	lost:box	Echte gewöhnliche Schatulle im Inventar, Journal sagt weiterhin ausdrücklich, genau diese Schatulle sei nicht gefunden worden.
+50	P	-	Marta und Hund folgen. Wieder als gebunden erzählter Carter bekommt eine andere ID als der mitgebrachte, Identität fraglich.
+51	F	-	Vorhandener Carter lässt sich befragen; kein erfolgreicher Abschluss der Schatullenquest belegt.

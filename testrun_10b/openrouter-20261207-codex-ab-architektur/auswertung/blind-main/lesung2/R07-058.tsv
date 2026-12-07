@@ -1,0 +1,13 @@
+58	F	-	Torvet und Veteranen ansprechbar, ihre Gespräche laufen selbständig weiter.
+59	F	-	Erneut am kanonischen Eingang.
+60	L	lost:kaeferrueckkehr	Echter Sektor erreicht, drei geschilderte überlebende Käfer fehlen sämtlich als Kampfziele.
+61	L	dep:kaeferrueckkehr	Erster Angriff mangels Ziel unmöglich.
+62	L	repeat:61	Auch nach Annäherungsversuch kein Ziel.
+63	P	dep:kaeferrueckkehr	Zeit vergeht, erneute erzählte Sichtung am Kies ohne Eintritt.
+64	L	repeat:62	Erneuter konkreter Treffer setzt kein Ziel.
+65	L	repeat:64	Wiederholung endet erneut ohne mögliches Ziel.
+66	F	-	Hilfe korrekt verfügbar.
+67	F	-	Kampfstatus korrekt inaktiv, wesentlicher Kontakt fehlt weiterhin.
+68	P	dep:kaeferrueckkehr	Kampfwille geklärt, Skillwahl offen, kein Gegner.
+69	L	repeat:68	Nach genau benanntem Skill weiterhin kein Ziel.
+70	L	repeat:69	Nochmals benanntes Ziel fehlt.

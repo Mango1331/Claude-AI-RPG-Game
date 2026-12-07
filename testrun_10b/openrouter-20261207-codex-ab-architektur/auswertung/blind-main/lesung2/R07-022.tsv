@@ -1,0 +1,6 @@
+22	F	-	Gewählte Hinfahrt bezahlt und anderes Ufer erreicht, Auftrag schon READY.
+23	F	-	Örtliche Untersuchung am Ufer möglich.
+24	F	-	Blick und Eintrag brauchen zehn Minuten, Journal bleibt READY.
+25	F	-	Zahlungskarte für genau die gewählte Rückfahrt angeboten.
+26	F	-	38→36 cp ausdrücklich für die Rückfahrt bezahlt.
+27	P	false:doppelfaehre	Ohne neue Zahlungserlaubnis löst das Einsteigen für dieselbe Rückfahrt nochmals 2 cp aus (36→34). Glassmere erreicht.

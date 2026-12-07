@@ -1,0 +1,324 @@
+{
+  "error": "TimeoutError: locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#chat .mes').last().locator('details.avereth-skill-detail,details.custom-avereth-skill-detail').first().locator('xpath=ancestor::details[1]')\u001b[22m\n",
+  "screen": {
+    "url": "http://127.0.0.1:8123/",
+    "text": "ng held inside it, the armoured bone, and the dead mail heaped by the dais, which no sane man would haul out for its weight in scrap.\n\nThe braziers burned on regardless, low and red, lighting a room that held no secret for him tonight.\n\nHe stood a while among the wreckage, wiping the dust from his fingers on his robe, and the cracked seal over the stair down still hung pale in the wall, its chalk lines flaking away by degrees, the stair behind it descending into dark and colder air.\n\nWAS HAT SICH GEÄNDERT?\n◷ +20 min · Day 1, 18:30\n⚄ Probe misslungen: extra loot in the room\nDetails (1)\nAlaric\nNovember 22, 2026 12:00 AM\n\ni turn around and walk back to the exit of the dungeon. i leave the dungeon and make my way back to the guild hall to turn in the quest\n\nAvereth V4\nNovember 22, 2026 12:00 AM\n\nThe way back up was quieter than the way down. He passed through the round chamber, where the two piles of bone he had made still lay where they had fallen, and down the galleries with the staff light before him, and the cold breathed at his back the whole climb. At the mouth of the catacombs the evening air met him, damp with coming dark, and the ruined chapel stood grey against a sky going orange in the west.\n\nThe hour's walk west to Alderwatch passed without event. Crows called over stubble fields; a carter nodded from his seat and rolled by; the road turned to mud-rutted lane and the lane to street, and the town received him with lamp-lighters working their way along the gutters and the smell of woodsmoke and onions from the evening kitchens. The Guild hall's windows still glowed when he came up its steps.\n\nInside, the counter was quiet at this hour. The clerk sat over a ledger, pen scratching, and looked up as the door closed behind him.\n\n\"Back already,\" the clerk said, in the flat tone of a man who had expected to file a death notice by the weekend. He put down the pen and held out a hand. \"The slip, then.\"\n\nHe took it, turned it toward the lamp, and squinted at the seal. His eyebrows moved a fraction.\n\n\"Huh. READY.\" He set the slip on the counter, drew the ledger toward him, and copied out the entry in short strokes. \"Level 1 clear, solo, same day. That'll please the temple wardens—they've been at the Guild to keep that place culled since before I sat at this desk.\" He reached under the counter, counted out a small stack of copper, and slid it across the wood. \"Ninety, as posted. Count it if you like.\"\n\nThe coin was warm from the strongbox. He pushed the ledger aside, dipped his pen again, and paused with it over the page, looking up at Alaric for the first time with something a shade better than boredom.\n\n\"Anything else, or are you done for the day?\"\n\nWAS HAT SICH GEÄNDERT?\n⌖ Ort: Adventurers' Guild hall, Alderwatch\n◷ +1 h 20 min · Day 1, 19:50\n✦ XP +450\n✦ Stufe 6 erreicht · 5 freie Attributpunkte\n◎ Münzen +9 Silver\n⚱ − Guild contract slip: Clear the Old Crown Catacombs, Level 1\n✉ Auftrag abgeschlossen: Clear the Old Crown Catacombs, Level 1\nDetails (3)\nAlaric\nNovember 22, 2026 12:00 AM\n\nnothing else i say and then go to the market distric to look for shops to sell my loot at\n\nAvereth V4\nNovember 22, 2026 12:00 AM\n\n\"Done for the day,\" the clerk said, and bent back over the ledger, and the pen resumed its scratching behind him as the door swung shut.\n\nThe market district lay two streets east, and it was a place already folding itself up for the night. Canvas came down from stalls with wet slaps; a fishwife slopped a bucket across cobbles that glistened with scale and brine; a chandler's boy turned a hand-lamp over his shoulder and shuttered a window against the dark. Lamps hung at the corner posts made little yellow pools where the lamplighter had reached, and between them the lanes went blue with dusk. Signs still swung and creaked overhead—a horseshoe, a sheaf of wheat, a mortar and pestle—and one door at the narrow end of the square still stood open, spilling warm light: a low-fronted shop with a painted board showing a boar's tusk and a bundle of herbs. A buyer of hides and monster parts, by the smell that reached the street, tallow and smoke and something sharp.\n\nBehind the counter, a broad woman with sawdust in her grey hair was weighing strips of dried root on a hand scale. She glanced up as his shadow crossed the doorway.\n\n\"Open five minutes more, no more,\" she said. \"If you're selling, put it on the counter.\"\n\nThe scales clicked down. She wiped her palms on her apron and waited, eyes already drifting to the pouch at his belt.\n\nWAS HAT SICH GEÄNDERT?\n⌖ Ort: Alderwatch market district\n◷ +15 min · Day 1, 20:05\nAlaric\nNovember 22, 2026 12:00 AM\n\ni pull out everything i looted besieds the Skill stone i want to sell all of this. and if you have a recommendation on where to sell skill stones best that would be appreciated aswell\n\nAvereth V4\nNovember 22, 2026 12:00 AM\n\nHe laid the pieces out on the counter one by one: the pale bones in two lots, the two little packets of grave dust, and last the armoured bone, which clicked down heavier than the rest, its surface ridged and grey as old slate.\n\nShe came around the scale, took up each piece in turn, sniffed the dust packets, tapped a tooth against one of the plain bones and held the armoured piece up to the lamp, turning it.\n\n\"Undead, all of it,\" she said. \"Fresh, too—haven't been sitting in some cellar six years.\" She set the pieces in a row. \"Bones I'll take at four copper each, so twelve for the six. Dust, a silver each—apothecaries want it clean, and this is clean. Armoured bone now.\" She weighed it in her hand once more. \"That's the good stuff. Two silver for it, maybe two and a half, but two and a half's my ceiling and I won't pretend otherwise.\"\n\nShe straightened, wiped her hands again.\n\n\"So: thirty-four silver and twelve copper the lot, if you're selling it all here and now.\" She folded her arms. \"You won't get better tonight. Most of this street's shuttered.\"\n\nAt the question of the stone she snorted softly.\n\n\"Skill Stones? Not here, lad. I buy parts, not magic.\" She nodded vaguely eastward, in the direction of the richer streets. \"You want a caster, or a stone-broker. There's Mirela's on Candlemakers' Row—green door, buys and trades stones, honest enough by her standards. Or the mages' hall in Vessa takes them by post, but that's weeks. For one F-rank stone, Candlemakers' Row's your answer.\" She glanced back at the row of bones on her counter. \"Well? The thirty-four twelve—yes or no? I've a kettle and a fire waiting.\"\n\nWAS HAT SICH GEÄNDERT?\n! Verkauf nicht erfolgt: „i pull out everything i looted besieds the Skill stone“ – Preis noch nicht vereinbart\n! Verkauf nicht erfolgt: „i want to sell all of this“ – Preis noch nicht vereinbart\n! Verkauf nicht erfolgt: „i want to sell all of this“ – Preis noch nicht vereinbart\n! Verkauf nicht erfolgt: „i want to sell all of this“ – Preis noch nicht vereinbart\n! Verkauf nicht erfolgt: „i want to sell all of this“ – Preis noch nicht vereinbart\nAlaric\nDecember 7, 2026 4:15 PM\n\nI buy 2 × Rations, 3 × Bandages from buyer of hides and monster parts, broad woman with sawdust in her grey hair for 21 cp in total.\n\nAuswahl + Rollenspiel\n\nAvereth V4\nDecember 7, 2026 4:15 PM\nPURCHASE COMPLETE · -21 copper · 2 Rations, 3 Bandages\nCOIN: 120 → 99 copper\n\nThe merchant counts the rations and bandages into Alaric’s bag and receives the agreed payment.\n\nWorld — Day 1, 20:05 · Alderwatch — Alderwatch market district · 1 present\n\nWAS HAT SICH GEÄNDERT?\n◎ Münzen −2 Silver 1 Copper\n⚱ + Rations ×2\n⚱ + Bandages ×3\n1​/​1\nAlaric\nStufe 6 · Mage · Rang F · Gilde Novice\nHP\n43/105\nMP\n105/168\nSTA\n100/100\nXP\n0/600\n9 Silver 9 Copper\nAlderwatch market district · Alderwatch\nDay 1, 20:05 · Abend\n5 freie Attributpunkte\n♫\nkeine Datei gefunden – Einstellungen › Mediendateien prüfen\n·\nStadt\n🔈\n⏭\n🔓\n│\n≋\nkeine Datei gefunden – Einstellungen › Mediendateien prüfen\n·\nSiedlung\n🔈\n🔓\n▾\n➶Wege & Ziele13\n✉Aufträge\n☉Anwesende1\n⚱Inventar10\n⚑Party\n⚖Handel1\n☾Rasten\n✦Charakter\nBereit\nKampf beginnen\nGegenstände",
+    "chat": [
+      {
+        "user": false,
+        "system": false,
+        "text": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still t"
+      },
+      {
+        "user": true,
+        "system": true,
+        "text": "Mage"
+      },
+      {
+        "user": false,
+        "system": true,
+        "text": "```\n[SYSTEM // CHARACTER CREATION — STEP 2/2]\nCLASS SELECTED: MAGE — favored INT +1, WIL +1 · Basic Attack granted (P1)\n"
+      },
+      {
+        "user": true,
+        "system": true,
+        "text": "Flame Lance + Arcane Wave"
+      },
+      {
+        "user": false,
+        "system": true,
+        "text": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Arcane Wave (P1)\nSTARTER GEAR EQUIPPED: S"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i walk into the city ahead and make my way over to the adventurers guild*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The verge let him go without comment. The road ran straight toward the walls of Alderwatch, and by the time Alaric reach"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "Hello my Name is Alaric and im here to register *i say smiling as i offer my hand*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "She looked at the offered hand a moment longer than politeness wanted, then took it with a brief, dry grip. Her hands we"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "Alaric Red is the full name *i say. i then pay the 2 silver and put my hand on the stone finishing the registration*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "\"Alaric Red.\" She wrote it in a careful hand, then held out her palm for the fee. Two silver crossed the counter; she bi"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i walk over to the questboard and look at it*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The board was a board of papers, nothing more—pinned contracts in several hands, some fresh, some gone grey at the edges"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "Annehmen: Clear the Old Crown Catacombs, Level 1"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "He pulled the notice from the board and carried it back to the counter. The clerk read it upside down, took it from him,"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i shake my head and then make my way over towards teh Catacombs*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The road west out of Alderwatch was packed dirt, rutted by cartwheels and drying from yesterday's rain. Farm traffic thi"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i ignore the ditch and keep on the path to the catacombs entrance*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The ditch stayed where it was, bones and cut straps and all. The road climbed, and the bones slid out of view behind the"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i enter the dungeon*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The chapel held him where he stood. Wind came through the roofless nave and stirred the grass growing between the thresh"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i enter the catacombs*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The stair took him down in long, worn curves, each step dished in the middle by centuries of feet. The light from above "
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "Arcane Wave → SHORT · trifft: Risen Bones A, Risen Bones B"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The wave went out from him before the bones finished standing—a ring of pale force that rolled through the chamber and t"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "Arcane Wave → ENGAGED · trifft: Risen Bones A, Risen Bones B"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "He let it go from where he stood.\n\nThe ring of force swept out through the chamber and the nearer skeleton came apart as"
+      },
+      {
+        "user": true,
+        "system": true,
+        "text": "#assign int 5"
+      },
+      {
+        "user": false,
+        "system": true,
+        "text": "```\n[SYSTEM // ASSIGN]\nINT +5 -> 11\nFree Stat Points left: 0 (current HP/MP/STA are not refilled)\n```"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i sit down and rest for 2 hours*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "He picked the cleanest stretch of wall, out of the bone-scatter, and lowered himself against it with the staff across hi"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i continue deeper into the catacombs*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "He shouldered the staff and went on.\n\nThe passage beyond the far wall narrowed, then opened again into a longer stretch "
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "Arcane Wave → SHORT · trifft: Restless Skeleton A, Restless Skeleton B"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The wave went out from where he stood, before either of them closed.\n\nIt caught the jawless one mid-stride and rang thro"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "Arcane Wave → ENGAGED · trifft: Restless Skeleton A, Restless Skeleton B"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "He let it go from where he lay against the niche wall—no room, no aim needed, only the word and the will.\n\nThe wave brok"
+      },
+      {
+        "user": true,
+        "system": true,
+        "text": "#assign int 5 wil 2 agi 3 "
+      },
+      {
+        "user": false,
+        "system": true,
+        "text": "```\n[SYSTEM // ASSIGN]\nINT +5 -> 16\nWIL +2 -> 8\nAGI +3 -> 8\nFree Stat Points left: 0 (current HP/MP/STA are not refilled"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i rest for 3 hours*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "He did not go far. Three hours in a place like this argued for a corner with a wall at his back, and he found one where "
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i continue deeper*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The passage past the far wall was a low throat of stone, and he went through it bent, one hand on the wall, the staff he"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i walk forward and insepct the offering for any traps*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "He came at it slowly, the way he would have circled a snare in a hedgerow. First from a pace off, then closer, reading t"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i ignore the offerings and walk to the door and open it walking deeper inside*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The slab had no handle, no ring, no hinge he could find—but when he set his shoulder to its edge and pushed, it gave wit"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "Flame Lance → Gallery Warden"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The lance left his staff before the helm finished turning—a spear of fire that crossed the hall with a hiss like a kettl"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "Basic Attack → Gallery Warden"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The bolt left his staff as a hard point of blue-white light, and it crossed the hall flat and fast, under the raised shi"
+      },
+      {
+        "user": true,
+        "system": true,
+        "text": "#assign agi 2 wil 2 per 1"
+      },
+      {
+        "user": false,
+        "system": true,
+        "text": "```\n[SYSTEM // ASSIGN]\nAGI +2 -> 10\nWIL +2 -> 10\nPER +1 -> 6\nFree Stat Points left: 0 (current HP/MP/STA are not refille"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i look around the room for any extra loot*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "He went along the walls first, boots crunching on old shields and dry bone, and bent to the braziers, but the red flames"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i turn around and walk back to the exit of the dungeon. i leave the dungeon and make my way back to the guild hall to t"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "The way back up was quieter than the way down. He passed through the round chamber, where the two piles of bone he had m"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "nothing else *i say and then go to the market distric to look for shops to sell my loot at*"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "\"Done for the day,\" the clerk said, and bent back over the ledger, and the pen resumed its scratching behind him as the "
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "*i pull out everything i looted besieds the Skill stone* i want to sell all of this. and if you have a recommendation on"
+      },
+      {
+        "user": false,
+        "system": false,
+        "text": "He laid the pieces out on the counter one by one: the pale bones in two lots, the two little packets of grave dust, and "
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "I buy 2 × Rations, 3 × Bandages from buyer of hides and monster parts, broad woman with sawdust in her grey hair for 21 "
+      },
+      {
+        "user": false,
+        "text": "The merchant counts the rations and bandages into Alaric’s bag and receives the agreed payment."
+      }
+    ]
+  },
+  "pageErrors": []
+}

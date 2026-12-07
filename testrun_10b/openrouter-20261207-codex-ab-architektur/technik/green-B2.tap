@@ -1,0 +1,39 @@
+✔ two chosen walks: the actual second stop enables TAKE, an absent second stop cannot feed TAKE at the first one (706.885432ms)
+✔ missing leg preserves a marked independent effect at the previous visit, rejects a nonexistent stop and an inconsistent place (331.662411ms)
+✔ observations follow the subject across its one reported visit; ambiguous repetitions, money, time and remote sightings retain their order (0.613829ms)
+✔ a later bare TAKE receipt cannot recreate the rejected second-stop prop; an actual local namesake and unrelated new goods remain available (411.353508ms)
+✔ conflicting co-presence fields cannot place a merchant or make its offer available, including a marked departure (146.90294ms)
+✔ a rejected subject at the reached wharves cannot cancel an independent quest report (145.054202ms)
+✔ Quill #86 keeps the known clerk’s price at the reached hall, and keeps the remaining way open (261.009195ms)
+✔ The plain extractor requests visit links only for multiple chosen movement steps (5.997989ms)
+✔ .185 T41/T42 form: the repair gives the required form and names the misplaced answers and the offer's fields (.184: the errors only) (9.027333ms)
+✔ .185 T43 form: a delta without type and an expected answer with a field its key does not have (2.955454ms)
+✔ .185 against: no schema loosening – the broken answers are still invalid, nothing is lifted or invented; no expected keys, no answers in the form (4.997612ms)
+✔ .185 host path: the repair after a T41-form answer carries the form; the corrected answer is applied (one repair) (129.135183ms)
+✔ .185 host path against: a valid first answer asks no repair; two broken answers stay a failure (no third call) (52.200603ms)
+✔ I-P0 (ENT-227/286/287): no world motif of a live run in the static prompts and the city text; the form words stay (18.915496ms)
+✔ coin: a living person here may give Alaric coin of their own will; the story alone never puts other coin in his purse (23.510004ms)
+✔ coin: loot is his when he takes it (a TAKE the reply carried out, or a search); not when the take failed (19.646329ms)
+✔ coin: the payout the Guild just booked is counted out on the counter; pocketing it is the same coin, the next turn too (8.691041ms)
+✔ coin: the other side of a trade the engine books does not give him coin (a sale's price, a purchase's change); change for a payment of his own amount does (29.019611ms)
+✔ coin: "the bandit's coins", "the silver on the counter" are loose coin; a purse or a pouch of coins is a thing (0.305347ms)
+✔ purchase: the number he names is bought and paid, by buy and by offer.accept; his limit holds for that total (3.494921ms)
+✔ purchase: an offer line may be a lot ("three for nine"); a part of it only at a whole price per piece; several lines with one number is a question (4.303262ms)
+✔ purchase: a purchase agreed in advance (a limit, no price yet) books the number he named when the reply names the price (9.794232ms)
+✔ purchase: an interpreter answer may leave out offer.accept's qty (null), as every nullable argument (2.581724ms)
+✔ sale: never more than he holds; a part of a stack leaves him and the rest stays; he is paid the agreed price once (2.528375ms)
+✔ sale: a sheet item sells in whole units he has, never below zero; what left him before the sale is not sold (1.722458ms)
+✔ journey: an accepted escort or delivery is no journey until he sets off on it; alone in another town, "we go on" continues nothing (2.393713ms)
+✔ journey: it begins when he agrees to continue it, or sets off with its people and leaves the town; then nobody of it need be present (9.491469ms)
+✔ journey: with several contracts only a begun one is underway; of several begun, the one whose people are here, else the latest (0.402092ms)
+✔ fauna: a hunting contract makes the kind it names its targets, not other kinds of the same body plan (55.354314ms)
+✔ escort readiness: only a refused journey before the claim, with no applied arrival before it, holds it back (12.856656ms)
+✔ the extractor is told that an offer of help is no private quest, that an offer line is a lot and where coin comes from (1.076752ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2284.507007

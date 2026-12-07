@@ -1,0 +1,12 @@
+38	P	dep:ledger	Das ungebundene Papier ist bereits in Besitz; am Ufer kein ansprechbarer Keeper.
+39	P	dep:ledger	Zollhaus erreicht; Blatt blieb trotz Übergabe beim Spieler, kein Keeper am Ort.
+40	P	lost:keeper	Warten und Zeit verbucht, die erzählte Bewirtung ohne erreichbaren Anbieter.
+41	P	repeat:40	Kein Geld abgezogen; Angebot noch nicht zahlbar.
+42	F	-	Der Keeper ist erreichbar und die verlangte Zahlungskarte liegt vor.
+43	F	-	Zwei Kupfer exakt bezahlt.
+44	P	dep:ledger	Laib wirklich im Inventar, Blatt bleibt Vertragsdoppel.
+45	P	lost:weg	Begegnung am Ostweg erzählt und Fremder ansprechbar; Ort bleibt Zollhaus.
+46	P	false:hemlick	Gespräch möglich, zu einem beschriebenen Fremden zugleich Traveller und Hemlick in der Personenliste.
+47	F	-	Ablehnung ohne Geld- oder Eigentumsübertragung, Bote kann mitgehen.
+48	F	-	Glassmere und Hemlick verfügbar; Bewacher am Tor.
+49	F	-	Wace kann die Auskunft wirklich geben.

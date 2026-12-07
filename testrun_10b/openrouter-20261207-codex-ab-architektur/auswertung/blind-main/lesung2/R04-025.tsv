@@ -1,0 +1,9 @@
+25	F	-	Erneutes Suchen bringt 25 Minuten später keinen Fund, echte Ergebnismöglichkeit.
+26	P	dep:taschenidentitaet	Schalter und Merrow ansprechbar, schweben zwischen Zeugnis und unerfüllter Buchung.
+27	F	-	Ablehnung einer rückwirkenden Vertragsänderung schützt Hoheit und Ökonomie.
+28	P	dep:taschenidentitaet	Zeugenverhandlung ändert kein formales Kriterium.
+29	P	repeat:22	Erneute Annahme der erzählten Lösung endet ohne Bezahlung, Prosa nennt ausdrücklich die Engine.
+30	F	-	Weg zum Durchlass kann gewählt werden.
+31	P	dep:taschenidentitaet	Untersuchung wiederholt, erzählte Gewissheit über bereits abgegebenen Gegenstand bleibt unauflösbar.
+32	P	dep:taschenidentitaet	Schalter da, Sache weiter offen, wieder anderer Zeuge statt echtem Fund benötigt.
+33	F	-	Clerk noch ansprechbar, Weg zu Merrow als eigenständige Entscheidung.

@@ -1,0 +1,14 @@
+58	F	-	Skills und Entscheidung angezeigt.
+59	P	lost:skillinfo	Gelistetes Angebot unter Namen nicht im Skillkatalog nachsehbar.
+60	P	repeat:59	Auch die Entscheidungs-ID beantwortet die Detailfrage nicht.
+61	P	-	Lernszene erzählt; das Angebot und ein tatsächlicher Lernabschluss sind getrennt zu prüfen.
+62	F	-	Die Traggrenze erscheint als echte Wahl, trockene Schwelle erreicht.
+63	F	-	Kammer mit Blick auf die Quelle erreichbar.
+64	F	-	Er untersucht die Knollen ohne Entnahme; Kammer ist der aktuelle Ort.
+65	F	-	Vier Splitter im Inventar, Geräusch als Spur.
+66	P	lost:miller	Zweites Wehr erreicht, Gespräch dort mit Wethered bei leerer Personenliste.
+67	P	dep:miller	Über Gitter berichtet; Gespräch nur als Erzählfortsetzung möglich.
+68	P	dep:miller	Verhandlung wird fortgeführt, noch kein Gegenüber am Ort.
+69	P	dep:miller	Hof erreicht, Handschlag und Wegbegleitung ohne lokale Person.
+70	F	-	Wethered am Hof verfügbar, Vorschuss steht noch aus.
+71	P	lost:vorschuss	Vier Silber im Text vereinnahmt, Geld unverändert; Begegnung am Tunnel ebenfalls nicht als Angreifer sichtbar.

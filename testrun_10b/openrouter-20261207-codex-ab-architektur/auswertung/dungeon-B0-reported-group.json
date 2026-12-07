@@ -1,0 +1,52 @@
+{
+  "mode": "reported-group",
+  "source": "I enter the Glimmerdeep Grotto, keeping to the near-wall gravel as Torvet advised.",
+  "following": "I stay on the near-wall gravel and attack the nearest beetle with my blade, keeping clear of the wet stone.",
+  "arrival": "loc.glimmerdeep_grotto.l1_s1",
+  "quote": "And three more of them worked the bank downstream of the fall",
+  "alive": [
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3",
+    "mon.glimmerdeep_grotto_c1_l1_e1_4"
+  ],
+  "targets": [],
+  "followingRoute": "panels",
+  "followingPanels": [
+    "[SYSTEM // ATTACK — TARGET NEEDED]\nAlaric's Basic Attack: \"the nearest beetle\" is not a valid target in the active scene. Nothing was spent or rolled.\nACTIVE SCENE — no targetable actor"
+  ],
+  "sameHP": true,
+  "events": [
+    {
+      "t": "delta.rejected",
+      "d": {
+        "item": {
+          "scene": null,
+          "seq": 3,
+          "type": "creature.new",
+          "ref": "glimmerdeep_grotto_c1_l1_e1",
+          "species": "crystal beetle",
+          "anchor": "arthropod",
+          "count": 3,
+          "present": true,
+          "band": "MEDIUM",
+          "population": "independent",
+          "life_stage": "adult",
+          "across": "And three more of them worked the bank downstream of the fall",
+          "desc": [
+            "shells catching the light in oily green-black"
+          ],
+          "threat": null,
+          "bands": null,
+          "cluster": null,
+          "stronger": null,
+          "more": null,
+          "armed": null,
+          "unseen": null
+        },
+        "rule": "dungeon_sight",
+        "reason": "A threshold sighting needs a view of identifiable individuals of the entrance encounter and their actual distance."
+      }
+    }
+  ],
+  "synthetic": true
+}

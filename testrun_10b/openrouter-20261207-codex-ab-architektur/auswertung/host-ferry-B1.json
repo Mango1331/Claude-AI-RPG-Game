@@ -1,0 +1,29 @@
+{
+  "before": {
+    "blocked": false,
+    "coin": 38,
+    "hasCard": true,
+    "quote": "open",
+    "receipts": 0
+  },
+  "paid": {
+    "blocked": false,
+    "coin": 36,
+    "hasCard": false,
+    "quote": "accepted",
+    "receipts": 1
+  },
+  "restored": {
+    "blocked": false,
+    "coin": 36,
+    "hasCard": false,
+    "quote": "accepted",
+    "receipts": 1
+  },
+  "checks": {
+    "originalCard": true,
+    "exactSingleDebit": true,
+    "reloadAndRepeat": true,
+    "nativeOnceNoModel": true
+  }
+}

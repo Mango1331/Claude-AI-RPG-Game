@@ -1,0 +1,17 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.evaluate: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#chat .mes').last().locator('details.avereth-skill-detail,details.custom-avereth-skill-detail').first().locator('xpath=ancestor::details[1]')[22m
+
+    at tradeHudSmoke (/workspace/av287-control/avereth-engine/tools/st_live/trade_hud_smoke.mjs:97:27)
+    at async file:///workspace/av287-control/avereth-engine/tools/st_live/run_c.mjs:638:21 {
+  log: [
+    "  - waiting for locator('#chat .mes').last().locator('details.avereth-skill-detail,details.custom-avereth-skill-detail').first().locator('xpath=ancestor::details[1]')"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1

@@ -1,0 +1,74 @@
+[
+  {
+    "at": 1796656831765,
+    "id": 6,
+    "committed_at_ms": 30216.5,
+    "persisted_at_ms": 30268.60000000149,
+    "extraction_validation_wait_ms": 373,
+    "save_readback_ms": 52,
+    "total_ms": 425,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656835301,
+    "id": 8,
+    "committed_at_ms": 33752.699999999255,
+    "persisted_at_ms": 33804.39999999851,
+    "extraction_validation_wait_ms": 352,
+    "save_readback_ms": 52,
+    "total_ms": 404,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656841208,
+    "id": 12,
+    "committed_at_ms": 39661.699999999255,
+    "persisted_at_ms": 39712,
+    "extraction_validation_wait_ms": 351,
+    "save_readback_ms": 50,
+    "total_ms": 401,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656844426,
+    "id": 12,
+    "committed_at_ms": 42876,
+    "persisted_at_ms": 42929.800000000745,
+    "extraction_validation_wait_ms": 346,
+    "save_readback_ms": 54,
+    "total_ms": 400,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656846219,
+    "id": 14,
+    "committed_at_ms": 44675.10000000149,
+    "persisted_at_ms": 44723.199999999255,
+    "extraction_validation_wait_ms": 344,
+    "save_readback_ms": 48,
+    "total_ms": 392,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  },
+  {
+    "at": 1796656849327,
+    "id": 16,
+    "committed_at_ms": 47781.300000000745,
+    "persisted_at_ms": 47830.10000000149,
+    "extraction_validation_wait_ms": 347,
+    "save_readback_ms": 49,
+    "total_ms": 395,
+    "record_changed": true,
+    "persisted": true,
+    "extraction_status": "applied"
+  }
+]

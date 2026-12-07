@@ -1,0 +1,4 @@
+[st-isolated] smoke action_finance: node tools/st_live/run_c.mjs (1 switches) → /tmp/av-ab-07-smoke/out/2026-12-07T15-19-51-712Z/action_finance
+[st-isolated] action_finance: OK 30/30 – /tmp/av-ab-07-smoke/out/2026-12-07T15-19-51-712Z/action_finance/run.log
+[st-isolated] report: /tmp/av-ab-07-smoke/out/2026-12-07T15-19-51-712Z/report.json (and report.md)
+[st-isolated] ST SMOKE ISOLATED: OK (action_finance 30/30)

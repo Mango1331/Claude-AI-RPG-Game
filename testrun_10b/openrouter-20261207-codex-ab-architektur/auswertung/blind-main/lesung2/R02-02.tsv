@@ -1,0 +1,12 @@
+37	P	-	Villagegabel erzählt, Fold kehrt ins Reetgebiet zurück. Letzte Strecke wird erneut verlangt.
+38	P	lost:inn	Gasthaus und Wartende erzählt, keine Person und noch keine Wirtschaft erreicht.
+39	F	repeat:38	Gasthaus samt Maren endlich erreicht, nach Bett/Mahl fragen möglich.
+40	P	-	Autorisierter Gesamtwunsch in Bett (zwei Kupfer) und offene Mahlzeit geteilt.
+41	F	-	Preis nicht akzeptiert, Geld bleibt, Verkäuferin stellt Gegenangebot.
+42	F	-	Gesondert ausdrücklicher Preis, zwei Kupfer abgebucht und Mahlzeit vorhanden.
+43	P	-	Essen verbraucht und Schlafraum erreicht. Nur 15 Minuten, obwohl bereits Morgen beschrieben.
+44	F	repeat:43	Erneute Schlafhandlung bucht 644 Minuten, Morgen und Aufbruch möglich.
+45	P	lost:journey	Essen und Weg erzählt, Fold bleibt im Schlafraum ohne Zeitverbrauch.
+46	P	repeat:45	Neue Bestellung und Weg, zumindest Bau jetzt buchbar. Keine bestätigte zweite Essenszahlung.
+47	F	-	Bau und Laute passend, noch keine visuelle Zielgarantie.
+48	F	-	Zwei echte Wolfsziele entstehen, eines laut Erzählung schon auf dem Rückzug. Eines bleibt sicher angreifbar.

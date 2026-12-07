@@ -1,0 +1,7 @@
+32	P	-	Beute ist bereits im Besitz, Text vertagt die Entnahme und deutet weitere Tiere nur an.
+33	F	repeat:32	Zeit vergeht, vorhandene Schuppen und Zähne bleiben ohne doppelte Beute.
+34	P	-	Andeutung und freier Rückzug, noch kein angreifbares Folgetier.
+35	F	-	Nach 30 Minuten ist ein lebender zweiter Egel als Kampfziel vorhanden.
+36	F	-	Zweiter Egel bleibt nach dem ersten Heavy Slash verwundet erreichbar.
+37	F	-	Ziel stirbt, Kampf endet und Stufe sowie weitere Beute sind verbucht.
+38	F	-	Das Häuten kostet Zeit, zweite Beute bleibt einmal im Inventar.

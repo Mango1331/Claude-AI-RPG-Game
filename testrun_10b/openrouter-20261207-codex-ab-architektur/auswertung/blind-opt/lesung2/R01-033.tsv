@@ -1,0 +1,7 @@
+33	F	-	Der volle Preis übersteigt den Beutel, Alternativen bleiben verhandelbar.
+34	P	-	Die gewünschte günstigere Ware wird trotz konkret genanntem Preis nicht gebucht.
+35	P	repeat:34	Erneute Annahme führt zur selben Rückfrage.
+36	F	repeat:34	Der Speer für 48 liegt im Inventar, 22 Kupfer bleiben.
+37	F	-	Das Brett zeigt den Status und weitere mögliche Aufträge.
+38	F	-	Ortswechsel und Schalterzugang gelingen, bereits gezahlter Lohn bleibt geschützt.
+39	F	-	Der gewählte Furtauftrag ist aktiv, der Vertragszettel liegt im Inventar.

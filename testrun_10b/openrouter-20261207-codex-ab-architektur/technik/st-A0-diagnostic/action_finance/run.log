@@ -1,0 +1,22 @@
+restore observed {"index":7,"original":"I leave five copper on the counter for Nell.","matching":{"text":"I leave five copper on the counter for Nell.","index":7},"blocked":false}
+restore observed {"index":9,"original":"#pay dec.pay.t4.1","matching":{"text":"#status","index":9},"blocked":true}
+restore after save {"coin":50,"turn":4,"blocked":true,"at":"loc.alderwatch.verge","nell":"npc.nell","cards":[{"id":"dec.pay.t4.1","kind":"payment","state":"needs_confirmation","route":"free","seller":"npc.nell","at":"loc.alderwatch.verge","amount_cp":5,"what":"a payment","turn":4,"source":{"message":7,"seq":1,"input_hash":"32e59ee2"}}],"native":1,"users":[{"text":"Mage","index":1},{"text":"Flame Lance + Arcane Wave","index":3},{"text":"I wait one minute by the roadside.","index":5},{"text":"I leave five copper on the counter for Nell.","index":7},{"text":"#status","index":9},{"text":"#pay dec.pay.t4.1","index":11},{"text":"#bag","index":13}]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at financeSmoke (file:///workspace/avereth-ab-20261207-codex/A0/avereth-engine/tools/st_live/finance_smoke.mjs:83:16)
+    at async file:///workspace/avereth-ab-20261207-codex/A0/avereth-engine/tools/st_live/run_c.mjs:442:25 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

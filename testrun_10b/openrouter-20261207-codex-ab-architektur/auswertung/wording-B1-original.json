@@ -1,0 +1,15 @@
+{
+  "mode": "original",
+  "input": "I hand the tollkeeper twopence for the toll. \"Mind a carrier with an oilcloth-wrapped bundle yesterday, headed for the barge stage?\"",
+  "route": "not_executed",
+  "notice": "NOT EXECUTED — planner failed (ask for the price in copper, silver or gold, or name the agreed amount in those coins): the engine could not safely understand this input. No action, time or combat round was booked. Decide again or regenerate this input.",
+  "originalRaw": [
+    "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":\"npc.toller\",\"amount_cp\":2,\"for\":\"the toll\",\"money\":{\"quote\":\"twopence\",\"currency_quote\":\"twopence\"},\"recipient_quote\":\"the tollkeeper\",\"quote\":\"I hand the tollkeeper twopence for the toll\"}]}",
+    "{\"commands\":[{\"seq\":1,\"type\":\"pay\",\"to\":\"npc.toller\",\"amount_cp\":2,\"for\":\"the toll\",\"money\":{\"quote\":\"twopence\",\"currency_quote\":null},\"recipient_quote\":\"the tollkeeper\",\"quote\":\"I hand the tollkeeper twopence for the toll\"}]}"
+  ],
+  "used": 2,
+  "before": 24,
+  "after": 24,
+  "cards": [],
+  "error": "pay seq 1: the money \"twopence\" is no single amount in his message (no_amount); quote his exact coin words, or null when he names none"
+}

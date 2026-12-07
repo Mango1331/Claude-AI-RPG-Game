@@ -1,0 +1,13 @@
+37	P	dep:wolf	Harsks Antwort und Wache spielbar, keine zwei Wolfsziele.
+38	F	-	Harsk verweigert Einsatz der Hunde, die Hunde sind als eigene Akteure da.
+39	F	-	Harsk und Tam können tatsächlich antworten.
+40	F	-	Wechselruf und Helfer bleiben verfügbar, keine unerbetene Buchung nachgewiesen.
+41	F	-	Beide Stimmen kommen von vorhandenen Figuren.
+42	L	dep:wolf	Unmittelbar sprungbereiter Wolf ist kein Ziel. Nächster Angriff bestätigt die Sperre.
+43	L	dep:wolf	Erster neuer Angriffsversuch nach längerer Wache, stattdessen vier unzutreffende Ziele.
+44	L	repeat:43	Benannter Skill und präzisierte Kreatur lösen nichts aus.
+45	L	repeat:43	Spieler weicht auf Harsks Gegner aus, wiederum keine Ausführung.
+46	F	-	Taktische Frage an vorhandenen Harsk, seine Verweigerung bleibt wirksam.
+47	F	-	Gespräch und Beobachtung ergeben neue Pfähle, keine Gefahr als bekämpfbar bewertet.
+48	F	-	Harsk bietet Stellungswechsel, er ist als Kontakt vorhanden.
+49	P	dep:gap	Pfahlreihe gewählt und erzählt, Aufenthaltsort und Personen unverändert Schäferei.

@@ -1,0 +1,99 @@
+{
+  "key": "B0-19015",
+  "run": "20261207-135007Z-roadside_livelihood",
+  "seed": 19015,
+  "end": {
+    "kind": "harness",
+    "why": "player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent."
+  },
+  "inputs": 1,
+  "roles": {
+    "preflight": {
+      "attempts": 2,
+      "successful": 1,
+      "non200": 1,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 19,
+      "cached": 0,
+      "completion": 3,
+      "reasoning": 0,
+      "cost": 0.00000135,
+      "missing": {}
+    },
+    "player": {
+      "attempts": 2,
+      "successful": 1,
+      "non200": 1,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 1606,
+      "cached": 1024,
+      "completion": 50,
+      "reasoning": 11,
+      "cost": 0.000075628,
+      "missing": {}
+    }
+  },
+  "gameHostCalls": 0,
+  "payableIdentified": 2,
+  "unpriced": 2,
+  "billed": 0.00007697800000000001,
+  "stillReserved": 0,
+  "sample": {
+    "visible": {
+      "n": 0,
+      "median": null,
+      "p90": null,
+      "max": null
+    },
+    "usable": {
+      "n": 1,
+      "median": 770,
+      "p90": 770,
+      "max": 770
+    },
+    "usableNarrator": {
+      "n": 0,
+      "median": null,
+      "p90": null,
+      "max": null
+    },
+    "player": {
+      "n": 1,
+      "median": 848,
+      "p90": 848,
+      "max": 848
+    },
+    "longest": [
+      {
+        "turn": 1,
+        "reply": "system",
+        "submit": 1796651436301,
+        "visible": null,
+        "usable": 770,
+        "runner": 2954,
+        "player": 848
+      }
+    ]
+  },
+  "times": [
+    {
+      "turn": 1,
+      "reply": "system",
+      "submit": 1796651436301,
+      "visible": null,
+      "usable": 770,
+      "runner": 2954,
+      "player": 848
+    }
+  ],
+  "host": {
+    "pageErrors": [],
+    "serverErrors": [],
+    "saveNotes": [
+      "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+    ],
+    "safeContinuations": 0
+  }
+}

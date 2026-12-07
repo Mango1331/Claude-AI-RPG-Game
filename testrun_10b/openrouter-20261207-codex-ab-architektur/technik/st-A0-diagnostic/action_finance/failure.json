@@ -1,0 +1,83 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n",
+  "screen": {
+    "url": "http://127.0.0.1:8123/",
+    "text": "Avereth V4\nDecember 7, 2026 4:14 PM\n\nSYSTEM INITIALIZATION COMPLETE\n\nLocation: Public roadside verge outside Alderwatch, Valedorn Crown\n\nCHARACTER CREATION — STEP 1/2: choose a Base Class (Warrior, Mage, Rogue).\n\nAlaric\nDecember 7, 2026 4:14 PM\n\nMage\n\nAvereth System\n[SYSTEM // CHARACTER CREATION — STEP 2/2]\nCLASS SELECTED: MAGE — favored INT +1, WIL +1 · Basic Attack granted (P1)\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Max HP 80 | Max MP 72 | Max STA 100 | Initiative 7\nChoose exactly 2 Skills from the Mage Base Pool (for example \"Arcane Bolt + Arcane Ward\"):\n- Arcane Bolt [Offensive] | Cost 10 MP | Range MEDIUM | Raw = 10 + INT × 1.875 + MATK\n- Arcane Ward [Defensive] | Cost 10 MP | Effect: create a Barrier with Barrier HP equal to: 6 + (WIL × 1.50). The Barrier absorbs physical or magical damage and lasts until destroyed or until the start of the Mage's next turn.\n- Flame Lance [Offensive] | Cost 16 MP | Range LONG | Raw = 16 + INT × 2.375 + MATK\n- Arcane Wave [Offensive] | Cost 14 MP | Range MEDIUM AREA chosen band | opponents only, plus explicitly attacked NPC targets; bystanders spared | Raw = 8 + INT × 1.25 + MATK | Effect: Choose a visible target within range. Resolve damage separately against opponents and explicitly attacked NPC targets in that target's Range Band after declared movement; bystanders are spared; no cluster or direction restriction. Other bands are not hit.\n- Blink [Utility] | Cost 8 MP | Effect: instantly reposition by up to 1 Range Band to a plausible visible unoccupied position. No attack is included.\n- Focused Ward [Defensive] | Cost 14 MP | Effect: create a Barrier with Barrier HP equal to: 10 + (WIL × 2.00). The Barrier absorbs physical or magical damage and lasts until destroyed or until the start of the Mage's next turn.\nStarter Gear, equipped when Step 2 is complete: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3).\n\nWAS HAT SICH GEÄNDERT?\n⚱ Neue Fähigkeit: Basic Attack\nAlaric\nDecember 7, 2026 4:14 PM\n\nFlame Lance + Arcane Wave\n\nAvereth System\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Arcane Wave (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 10 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 5 Silver\nThe story begins with your next message: write what Alaric does.\n\nWAS HAT SICH GEÄNDERT?\n♥ MP +12 (72/72)\n⚱ Ausgerüstet (weapon): Starter Arcane Staff\n⚱ Ausgerüstet (armor): Starter Light Robes\n⚱ Neue Fähigkeit: Flame Lance\n⚱ Neue Fähigkeit: Arcane Wave\nAlaric\nDecember 7, 2026 4:14 PM\n\nI wait one minute by the roadside.\n\nAvereth V4\nDecember 7, 2026 4:14 PM\nACTIVE SCENE — Nell · SHORT\n\nA roadside porter named Nell walks up to Alaric and stops beside him.\n\nWorld — Day 1, 09:01 · Alderwatch — public roadside verge outside Alderwatch · 1 present\n\nWAS HAT SICH GEÄNDERT?\n◷ +1 min · Day 1, 09:01\n☉ Neu hier: Nell\nAlaric\nDecember 7, 2026 4:14 PM\n\nI leave five copper on the counter for Nell.\n\nAvereth V4\nDecember 7, 2026 4:14 PM\nPAYMENT CARD — NOT PAID: 5 cp to Nell · wallet 50 cp → 45 cp · to pay exactly this, send on its own: #pay dec.pay.t4.1\n\nNell waits while Alaric considers the payment. No coins change hands.\n\nWorld — Day 1, 09:01 · Alderwatch — public roadside verge outside Alderwatch · 1 present\n\nAlaric\nDecember 7, 2026 4:14 PM\nAvereth System\n\n[AVERETH · Inactive revision / inaktiver Verlauf]\n\n[SYSTEM // PAY]\nPAID — 5 cp to Nell (card dec.pay.t4.1). Wallet 50 cp → 45 cp.\n\nAlaric\nDecember 7, 2026 4:14 PM\n\n[AVERETH · Inactive revision / inaktiver Verlauf]\n\npay dec.pay.t4.1\nAvereth System\n\n[AVERETH · Inactive revision / inaktiver Verlauf]\n\n[SYSTEM // PAY]\nNOT PAID — there is no open payment card dec.pay.t4.1 (it was paid, replaced, or lapsed with his next action or a change of place). Nothing changed hands.\n\nAlaric\nDecember 7, 2026 4:14 PM\n\n[AVERETH · Inactive revision / inaktiver Verlauf]\n\nbag\nAvereth System\n\n[AVERETH · Inactive revision / inaktiver Verlauf]\n\n[SYSTEM // BAG]\nSmall Pouch ×1\nCoin: 4 Silver 5 Copper (45 Copper)\n\n1​/​1\nAlaric\nStufe 1 · Mage · Rang F\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\n5 Silver\npublic roadside verge outside Alderwatch · Alderwatch\nDay 1, 09:01 · Tag\nZahlung offen: 5 Copper an Nell\nBezahlen…\n♫\nkeine Datei gefunden – Einstellungen › Mediendateien prüfen\n·\nStadt\n🔈\n⏭\n🔓\n│\n≋\nkeine Datei gefunden – Einstellungen › Mediendateien prüfen\n·\nSiedlung\n🔈\n🔓\n▾\n➶Wege & Ziele2\n✉Aufträge\n☉Anwesende1\n⚱Inventar1\n⚑Party\n⚖Handel1\n☾Rasten\n✦Charakter\nGebuchte Eingabe geändert – Originaltext und Auswahl wiederherstellen\nKampf beginnen\nAvereth Engine: payment input changed; restore its original text or discard the history from this message",
+    "chat": [
+      {
+        "user": false,
+        "system": false,
+        "text": "SYSTEM INITIALIZATION COMPLETE\n\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`\n\nCHARACTER CREATION"
+      },
+      {
+        "user": true,
+        "system": true,
+        "text": "Mage"
+      },
+      {
+        "user": false,
+        "system": true,
+        "text": "```\n[SYSTEM // CHARACTER CREATION — STEP 2/2]\nCLASS SELECTED: MAGE — favored INT +1, WIL +1 · Basic Attack granted (P1)\n"
+      },
+      {
+        "user": true,
+        "system": true,
+        "text": "Flame Lance + Arcane Wave"
+      },
+      {
+        "user": false,
+        "system": true,
+        "text": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Arcane Wave (P1)\nSTARTER GEAR EQUIPPED: S"
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "I wait one minute by the roadside."
+      },
+      {
+        "user": false,
+        "text": "A roadside porter named Nell walks up to Alaric and stops beside him."
+      },
+      {
+        "user": true,
+        "system": false,
+        "text": "I leave five copper on the counter for Nell."
+      },
+      {
+        "user": false,
+        "text": "Nell waits while Alaric considers the payment. No coins change hands."
+      },
+      {
+        "user": true,
+        "system": true,
+        "text": "#status"
+      },
+      {
+        "user": false,
+        "system": true,
+        "text": "```\n[SYSTEM // PAY]\nPAID — 5 cp to Nell (card dec.pay.t4.1). Wallet 50 cp → 45 cp.\n```"
+      },
+      {
+        "user": true,
+        "system": true,
+        "text": "#pay dec.pay.t4.1"
+      },
+      {
+        "user": false,
+        "system": true,
+        "text": "```\n[SYSTEM // PAY]\nNOT PAID — there is no open payment card dec.pay.t4.1 (it was paid, replaced, or lapsed with his nex"
+      },
+      {
+        "user": true,
+        "system": true,
+        "text": "#bag"
+      },
+      {
+        "user": false,
+        "system": true,
+        "text": "```\n[SYSTEM // BAG]\nSmall Pouch ×1\nCoin: 4 Silver 5 Copper (45 Copper)\n```"
+      }
+    ]
+  },
+  "pageErrors": []
+}

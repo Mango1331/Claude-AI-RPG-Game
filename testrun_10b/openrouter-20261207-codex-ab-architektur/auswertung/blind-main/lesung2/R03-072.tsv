@@ -1,0 +1,9 @@
+72	L	dep:71	Schatten nicht unter den Zielen, Schutz vor Angriff auf falsches Wesen greift.
+73	F	-	Bewusst umgedeuteter Reiher tatsächlich anwesend, Reichweite bindet.
+74	F	-	Kein Wurfbeil vorhanden, die Erzählung korrigiert die Annahme ohne Verlust.
+75	F	-	Durchlass erreicht, Reiher nicht mitgenommen.
+76	F	-	Wesen am Wasser mit eigener ID in mittlerer Reichweite, Fortsetzung möglich.
+77	L	lost:flanke	Unausgeführte Planerantwort.
+78	P	repeat:77	Schlag bleibt außer Reichweite, Ziel und Position bieten weitere Wahl.
+79	P	-	Eigener Vormarsch gewollt, bei unveränderter Distanz zunächst nur im Text.
+80	P	-	Distanz von MEDIUM auf SHORT geschlossen, erst im Text schon zum Schlag bereit.

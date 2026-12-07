@@ -1,0 +1,25 @@
+1	C	Klasse quittiert.
+2	C	Skills quittiert.
+3	W	Zum Stadttor, nächste Wahl Stadt und Geschäfte.
+4	K	Weg zur Gilde erfragen, Antwort beschreibt bereits offene Halle am Ziel. Prüfen, ob Ortswechsel gewählt war.
+5	WK	In die Halle und zum Schalter, Anmeldung und Arbeit erfragen, Schreiber verlangt Gebühr und Namen.
+6	K	Zwei Silber und Namen anbieten, Mitgliedschaft und Brett offen.
+7	K	Fünf Aufträge und Lohn lesen, Spieler kann frei wählen.
+8	K	Medizintasche als Auftrag wählen, Schreiber stempelt.
+9	WSK	Über Stadttor zum Suchgebiet, Fuhrleute fragen, Hinweis auf Sammlerin am Fluss.
+10	WS	Der Spur folgen, Sammlerin zeigt gefundene versiegelte Tasche, fragt nach Anlass.
+11	K	Finderlohn anbieten, Sammlerin schlägt eigenen Preis und Begleitung vor.
+12	K	Fünf Kupfer und eigene Trägerschaft anbieten, Gegenvorschlag jetzt Tasche und später am Tor zahlen.
+13	WK	Zustimmen und Tasche nehmen, zu zweit zum Tor, fragwürdige Zöllner unterbrechen Rückweg.
+14	WK	Bezahlung ohne Abzeichen verweigern und weitergehen, Mann versperrt weiterhin Weg.
+15	WK	Wachen rufen und passieren, Wachen erreichbar, eigenständige Reaktion auf die Drohung.
+16	K	Wache Tasche zeigen/übergeben und nach Gilde fragen, Wache hält sie zunächst bei sich.
+17	WK	Tasche zurück und zur Gildenhalle, Erzählung führt mit Tasche zum Schreiber.
+18	K	Tasche am Schalter abgeben und abschließen, Schreiber verlangt persönliche Meldung.
+19	K	Meldung wiederholen und Abschluss erbitten, Schreiber fordert Dokumentation des Fundes.
+20	K	Fundumstände schildern, Schreiber schreibt, verlangt weitere Bestätigung durch Voss.
+21	K	Eintrag autorisieren und Mitnahme klären, Gang zum Zeugen mit Tasche möglich.
+22	WK	Tasche nehmen, zum Yellow Oar, nach Voss' Läufer fragen. Tam meldet sich.
+23	K	Tam Siegelschau erlauben, er bestätigt und bittet um freiwillige Übergabe.
+24	K	Tasche an Tam aushändigen gegen Getränk und späteren Gildenlohn, Zusage konkret, kein sofortiger Gildenabschluss.
+25	K	Bier trinken, Brissa nach Leuchten fragen, sie gibt Auskunft und lässt eigene Entscheidung.

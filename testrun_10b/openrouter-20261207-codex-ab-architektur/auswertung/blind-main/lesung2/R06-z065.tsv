@@ -1,0 +1,11 @@
+65	P	dep:taschenidentitaet	Brett erneuert, neue reine Zeugenbedingung zur gesuchten Tasche erfunden.
+66	F	-	Punkte zugeteilt wie Quittung.
+67	F	-	Bereits erhaltenes Geld kein zweites Mal gebucht, Wegauskunft nutzbar.
+68	P	dep:taschenidentitaet	Piet anwesend, kann reden, Bestätigung ersetzt kein Questobjekt.
+69	P	dep:taschenidentitaet	Ausgesprochene Bescheinigung hat keinen Abschlusswert.
+70	P	dep:taschenidentitaet	Schalter erreichbar, richtige Ablehnung ohne kanonisches Stück.
+71	F	-	Beutelauskunft stimmt mit den tatsächlich getragenen Gütern überein.
+72	F	-	Fährufer erreicht, Tam ist dort ansprechbar.
+73	F	-	Beide Fährleute ansprechbar und unterscheidbar.
+74	F	-	Zwei-Kupfer-Angebot vorhanden, Spieler kann für genau diese Fahrt zahlen.
+75	F	-	91→89 cp durch ausdrücklich bestätigte Zahlung.

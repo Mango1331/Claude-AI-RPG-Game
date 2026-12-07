@@ -1,0 +1,15 @@
+[13:50:07] preflight: http://127.0.0.1:8791/r/B0-19015/api/v1/models offers 428 model(s), "z-ai/glm-5.3-flash" among them
+[13:50:08] player reasoning: reasoning_effort="low" (as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model)
+[13:50:08] run 20261207-135007Z-roadside_livelihood
+[13:50:08] guide roadside_livelihood, player llm (Mage), seed 19015
+[13:50:08] OpenRouter fixed routing: provider wafer/us, fallbacks off; reasoning low on player + game roles
+[13:50:08] isolated instance /tmp/avereth-live-20261207-135007Z-roadside_livelihood-DhMijk
+[13:50:18] SillyTavern 1.19.1 on http://127.0.0.1:8135/ (9.5 s)
+[13:50:22] page open: custom z-ai/glm-5.3-flash, connected
+[13:50:35] campaign started in chat "Avereth Live 20261207-135007Z-roadside_livelihood"
+[13:50:35] LLM player reading pause: 2000 ms before each player decision after the first
+[13:50:36] turn 1: I choose the Mage base class.
+[13:50:41] player stops: player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent.
+[13:50:43] time: 1 min in all, 1 turns, 4 s per turn (game 3 s, player 1 s)
+[13:50:43] result: harness (player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent.); milestones 0/2; profile unchanged: true; secret scan: clean
+[13:50:43] run folder: /workspace/avereth-ab-20261207-codex/runs/B0-19015/20261207-135007Z-roadside_livelihood

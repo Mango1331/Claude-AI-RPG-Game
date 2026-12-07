@@ -1,0 +1,11 @@
+49	F	-	Nacht und 885 Minuten verbucht, Morgenhandlung möglich.
+50	F	-	Frühstück und Auskunft führen zur benannten Apotheke.
+51	F	-	Laden und Assistentin erreichbar.
+52	F	-	Wache und Lehrling für Intervention anwesend.
+53	F	-	Beide erreichbar, Informationen erhalten.
+54	F	-	Beteiligte ziehen ab, Shopfrau bleibt ansprechbar.
+55	F	-	Neue Spur mit freier Wahl.
+56	F	-	Zollhaus erreicht, Zöllner anwesend.
+57	L	lost:zoll	Zahlung und Auskunft scheitern schon im Planner.
+58	L	repeat:57	Neu formulierte Bitte scheitert ohne Fortschritt.
+59	L	repeat:57	Dritter Versuch ohne Zeit oder Zahlung.

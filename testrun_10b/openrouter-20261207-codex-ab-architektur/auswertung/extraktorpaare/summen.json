@@ -1,0 +1,40 @@
+{
+  "B1": {
+    "pairs": 10,
+    "local": 36,
+    "explicit": 24,
+    "missing": 12,
+    "invalid": 11,
+    "rawStops": 31,
+    "calls": 11,
+    "repairs": 1,
+    "recoveries": 0,
+    "applied": 10,
+    "cost": 0.009020182,
+    "attempts": 11,
+    "non200": 0,
+    "prompt": 181231,
+    "completion": 8404,
+    "cached": 137856,
+    "reasoning": 3779
+  },
+  "B2": {
+    "pairs": 10,
+    "local": 38,
+    "explicit": 0,
+    "missing": 38,
+    "invalid": 0,
+    "rawStops": 0,
+    "calls": 11,
+    "repairs": 1,
+    "recoveries": 0,
+    "applied": 10,
+    "cost": 0.00892838,
+    "attempts": 11,
+    "non200": 0,
+    "prompt": 177682,
+    "completion": 8791,
+    "cached": 151808,
+    "reasoning": 3898
+  }
+}

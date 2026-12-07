@@ -1,0 +1,7 @@
+11	F	-	Drei erreichbare Waschfrauen geben Auskunft über die nächste Suchstelle.
+12	P	-	Die gewählte Richtung ist spielbar, 30 Minuten, die drei Frauen bleiben am Suchplatz präsent.
+13	F	-	Neunzig Minuten Lauer bringen eine echte Viper auf mittlere Distanz.
+14	P	-	Angriff aus der Distanz verbraucht nichts, nach dem gewählten Ansturm steht das Tier sogar weiter weg.
+15	P	repeat:14	Der Spieler verlangt Annähern vor dem Stich, bleibt ohne Treffer auf langer Distanz.
+16	P	repeat:15	Der reine Bewegungsschritt bringt das Tier auf mittlere Distanz, noch nicht wie gewählt in Nahdistanz.
+17	P	repeat:16	Wieder erreichbares Tier, aber kein Treffer und kein weiterer Distanzfortschritt.

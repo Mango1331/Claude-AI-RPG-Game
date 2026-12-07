@@ -1,0 +1,161 @@
+diff --git a/avereth-engine/tools/st_live/live/driver.mjs b/avereth-engine/tools/st_live/live/driver.mjs
+index b9d054b2..9604cf9b 100644
+--- a/avereth-engine/tools/st_live/live/driver.mjs
++++ b/avereth-engine/tools/st_live/live/driver.mjs
+@@ -251,7 +251,13 @@ export class Driver {
+             const stop = document.querySelector('#mes_stop');
+             const busy = !!stop && getComputedStyle(stop).display !== 'none';
+             const i = c.chat.findLastIndex((m) => !m.is_user && !m.is_system);
+-            return { busy, engineBlocked:status?.dataset.blocked === 'true', engineStatus:status?.textContent, len: c.chat.length, lastUser: c.chat.findLastIndex((m) => m.is_user), extraction: c.chat[i]?.extra?.avereth?.extraction?.status || null, dialogs: document.querySelectorAll('dialog[open]').length,
++            const el = document.querySelector('#chat .mes[mesid="' + i + '"] .mes_text');
++            let visible = el?.getClientRects().length ? el.innerText : '';
++            for (const panel of el?.querySelectorAll('details, .avereth-system-panel, .custom-avereth-system-panel, .avereth-board, .custom-avereth-board') || [])
++                visible = visible.replace(panel.innerText || '', '');
++            const send = document.querySelector('#send_but');
++            const input = document.querySelector('#send_textarea');
++            return { sampledReply: i, renderedProse: /[\p{L}\p{N}]{2}/u.test(visible), sendEnabled: !!(send?.getClientRects().length && getComputedStyle(send).visibility !== 'hidden' && !input?.disabled && !input?.readOnly), busy, engineBlocked:status?.dataset.blocked === 'true', engineStatus:status?.textContent, len: c.chat.length, lastUser: c.chat.findLastIndex((m) => m.is_user), extraction: c.chat[i]?.extra?.avereth?.extraction?.status || null, dialogs: document.querySelectorAll('dialog[open]').length,
+                 online: c.onlineStatus, chatId: c.getCurrentChatId(), avatar: c.characters[c.characterId]?.avatar };
+         });
+     }
+@@ -265,11 +271,13 @@ export class Driver {
+         const t0 = Date.now();
+         if (this.persistenceBlocked) return { ok: false, problem: 'chat persistence failed', ms: 0 };
+         const before = await this.probe();
++        this.uiSample = {submittedAt:null, visibleMs:null, usableMs:null};
+         const failuresBefore = this.saveFailures.length;
+         if (requireReady && before.engineBlocked) return {ok:false, problem:before.engineStatus, ms:0};
+         if (before.busy) return { ok: false, problem: 'busy before sending', ms: 0 };
+         if (!before.online || before.online === 'no_connection') return { ok: false, problem: 'API disconnected before sending; no message entered', ms: 0 };
+         if (!before.chatId || (this.testChat && (before.chatId !== this.testChat.chatId || before.avatar !== this.testChat.avatar))) return { ok: false, problem: 'wrong test chat before sending; no message entered', ms: 0 };
++        this.uiSample.submittedAt = Date.now();
+         await p.evaluate((t) => { $('#send_textarea').val(t).trigger('input'); $('#send_but').trigger('click'); }, text);
+         const arrived = await p.waitForFunction((n) => SillyTavern.getContext().chat.length > n, before.len, { timeout: 30000 }).then(() => true).catch(() => false);
+         if (!arrived) return { ok: false, problem: 'the message did not arrive in the chat', ms: Date.now() - t0 };
+@@ -284,6 +292,12 @@ export class Driver {
+             const answered = last.len > last.lastUser + 1;
+             if (answered && !replyAt) replyAt = Date.now();
+             const done = !last.busy && last.extraction !== 'pending' && this.pendingSaves.size === 0;
++            const elapsed = Date.now() - this.uiSample.submittedAt;
++            if (answered && last.lastUser >= before.len && last.sampledReply > last.lastUser && last.renderedProse && this.uiSample.visibleMs === null)
++                this.uiSample.visibleMs = elapsed;
++            if (answered && last.lastUser >= before.len && done && !last.engineBlocked && last.sendEnabled && !last.dialogs)
++                this.uiSample.usableMs ??= elapsed;
++            else this.uiSample.usableMs = null;
+             if (done) quietSince = quietSince ?? Date.now(); else quietSince = null;
+             if (done && answered && Date.now() - quietSince >= this.quietMs) break;
+             if (done && !answered && Date.now() - quietSince >= 20000) return { ok: false, problem: 'no reply after the message', ms: Date.now() - t0 };
+diff --git a/avereth-engine/tools/st_live/live/run_live.mjs b/avereth-engine/tools/st_live/live/run_live.mjs
+index d08094bb..4b5ea032 100644
+--- a/avereth-engine/tools/st_live/live/run_live.mjs
++++ b/avereth-engine/tools/st_live/live/run_live.mjs
+@@ -1,6 +1,6 @@
+ import { loadContentPack } from '../../../src/content.js';
+ import { validateState } from '../../../src/validate.js';
+-import { foldChat } from '../../../src/host.js';
++import { ensureCampaign, foldChat } from '../../../src/host.js';
+ import { makeClassFixture, CLASS_FIXTURES } from './class_fixture.mjs';
+ // Automated live test in a real SillyTavern (docs/LIVE_RUNNER.md): the player's own SillyTavern program on an
+ // isolated instance, the configuration taken read-only from the player's profile, the real provider, a player that
+@@ -13,6 +13,7 @@ import { makeClassFixture, CLASS_FIXTURES } from './class_fixture.mjs';
+ //
+ // Options (also in tools/st_live/live.config.json, see live.config.example.json): --st <SillyTavern dir> --user
+ // <handle> --card <name> --preset profile|repo --guide <id|file> --player llm|scripted --seed <n> --max-turns <n>
++// --campaign-seed <uint32> uses a fresh, reproducible Glassmere opening in the isolated test chat.
+ // --headed --browser auto|chromium|msedge|chrome --port <n> --runs <dir> --keep-profile --st-data <data root>
+ // --read-pause-ms <0..60000> (natural batch defaults to 5000; single runs default to 0)
+ import fs from 'node:fs';
+@@ -24,7 +25,7 @@ import { ENGINE, stamp, pick, isInside, changedSince, treeStat, treeDiff, sha256
+ import { importProfile, describeImport, routeOf, routeText, modelKeyOf } from './import_profile.mjs';
+ import { OPENROUTER_URL, OPENROUTER_MODEL, OPENROUTER_PROVIDER, OPENROUTER_REASONING_EFFORT, openRouterPlayerExtraBody, useOpenRouter } from './openrouter.mjs';
+ import { probeModels, probeRows, probeBlocks, probePlayer, playerRows } from './preflight.mjs';
+-import { createInstance, writeConfig, seedProfile, chatFiles, removeKey, removeInstance, WORLD_FILE } from './profile.mjs';
++import { createInstance, writeConfig, seedProfile, chatFiles, removeKey, removeInstance, WORLD_FILE, FALLBACK_GREETING } from './profile.mjs';
+ import { startServer, freePort } from './server.mjs';
+ import { loadPlaywright, launchBrowser, Driver } from './driver.mjs';
+ import { llmPlayer, scriptedPlayer, screenText, playerReasoning } from './players.mjs';
+@@ -40,6 +41,23 @@ import { npcPulseExports, npcPulseFailed, withAnalysisReport } from './npc_pulse
+ 
+ export const CONFIG_FILE = path.join(ENGINE, 'tools', 'st_live', 'live.config.json');
+ 
++/** Recreate only the unplayed greeting via the normal V4 start. The paired arms share city, rules and world RNG;
++ * --seed alone selects the player persona. No player action, character choice or outcome is installed.
++ */
++export function pairedOpening(chat, content, seed) {
++    if (chat.length !== 1 || chat[0].is_user || chat[0].is_system
++        || chat[0].extra?.avereth?.events?.some(event => event.t !== 'campaign.started'))
++        throw new Error('A paired start requires a fresh, unplayed greeting');
++    if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('invalid campaign seed');
++    const first = structuredClone(chat[0]);
++    first.mes = FALLBACK_GREETING;
++    delete first.extra?.avereth;
++    const opening = [first];
++    if (ensureCampaign(opening, content, { seed, runtime: 'v4', planner: true }) !== 'created')
++        throw new Error('Could not create the paired campaign start');
++    return opening;
++}
++
+ /** The terminal fixture check uses the same restored chat as the start, never a fresh welcome-screen campaign. */
+ export async function verifyFixtureReload(driver, chat) {
+     const before = foldChat(chat).state;
+@@ -109,6 +127,12 @@ export function options(argv = process.argv.slice(2), env = process.env) {
+     if (arg('--scenario')) o.scenario = arg('--scenario');
+     if (o.scenario) { scenarioById(o.scenario); if (o.fixture || o.player.type !== 'llm') throw new Error('scenarios require the LLM player and no fixture'); }
+     if (arg('--seed')) o.seed = Number(arg('--seed'));
++    if (flag('--campaign-seed') || o.campaignSeed != null) {
++        const value = flag('--campaign-seed') ? arg('--campaign-seed') : o.campaignSeed;
++        if (!/^\d+$/.test(String(value)) || Number(value) > 0xffffffff || o.fixture)
++            throw new Error('--campaign-seed requires a uint32 and a fresh campaign without --fixture');
++        o.campaignSeed = Number(value);
++    }
+     // A configured default must not silently shorten a guide's explicit open-world observation window.
+     // Only the --max-turns CLI flag is a deliberate per-run override of that guide's horizon.
+     o.maxTurnsExplicit = arg('--max-turns') !== null;
+@@ -194,16 +218,20 @@ export async function check(o) {
+         for (const w of imp.warnings) ok(true, 'Hinweis', w);
+         for (const d of imp.dropped) ok(true, 'nicht übernommen', `${d.key}: ${d.why}`);
+     }
+-    const key = process.env[o.keyEnv];
+-    ok(!!key, `API-Schlüssel in ${o.keyEnv}`, key ? `gesetzt (${key.length} Zeichen)` : `nicht gesetzt: PowerShell  $env:${o.keyEnv}="…"`);
+-    if (o.player.type === 'llm' && o.player.keyEnv && o.player.keyEnv !== o.keyEnv) ok(!!process.env[o.player.keyEnv], `Spieler-Schlüssel in ${o.player.keyEnv}`, process.env[o.player.keyEnv] ? 'gesetzt' : 'nicht gesetzt');
++    if (o.stub) {
++        ok(true, 'Lokaler Testprovider', 'Der Runner startet seinen eigenen Stub.');
++    } else {
++        const key = process.env[o.keyEnv];
++        ok(!!key, `API-Schlüssel in ${o.keyEnv}`, key ? `gesetzt (${key.length} Zeichen)` : `nicht gesetzt: PowerShell  $env:${o.keyEnv}="…"`);
++        if (o.player.type === 'llm' && o.player.keyEnv && o.player.keyEnv !== o.keyEnv) ok(!!process.env[o.player.keyEnv], `Spieler-Schlüssel in ${o.player.keyEnv}`, process.env[o.player.keyEnv] ? 'gesetzt' : 'nicht gesetzt');
++    }
+     try { const g = loadGuide(o.guide); ok(true, 'Leitfaden', `${g.chain.join(' → ')} (${g.milestones.length} Etappen)`); } catch (e) { ok(false, 'Leitfaden', e.message); }
+     try { const p = await freePort(o.port); ok(true, 'Port', p === o.port ? `${p} frei` : `${o.port} belegt, nehme ${p}`); } catch (e) { ok(false, 'Port', String(e.message)); }
+     if (imp) { try { const d = runsDirFor(o, imp); ok(true, 'Laufordner', d); } catch (e) { ok(false, 'Laufordner', e.message); } }
+-    if (o.ping && imp) for (const r of await preflight(o, imp, key)) ok(r.good, r.what, r.detail);
++    if (o.ping && imp && !o.stub) for (const r of await preflight(o, imp, process.env[o.keyEnv])) ok(r.good, r.what, r.detail);
+     for (const r of rows) console.log(`${r.good ? '✔' : '✖'} ${r.what}${r.detail ? ` — ${r.detail}` : ''}`);
+     const bad = rows.filter((r) => !r.good);
+-    console.log(bad.length ? `\n${bad.length} Voraussetzung(en) fehlen.` : '\nAlles bereit für einen Live-Lauf.');
++    console.log(bad.length ? `\n${bad.length} Voraussetzung(en) fehlen.` : o.stub ? '\nLokaler Testlauf bereit.' : '\nAlles bereit für einen Live-Lauf.');
+     return bad.length ? 1 : 0;
+ }
+ 
+@@ -369,6 +397,13 @@ export async function run(o) {
+         if (!conn.connected) { end = { kind: 'ui', why: `no connection to the provider (status "${conn.status}"); a provider without /models needs "Bypass status check" in the profile` }; throw new Error('stop'); }
+         if (conn.source !== imp.source || conn.stream) driver.setupNotes.push(`the page shows source ${conn.source}, streaming ${conn.stream}`);
+         opened = await driver.openCard(setup.card, { chatName: `Avereth Live ${runId}` });
++        if (o.campaignSeed != null) {
++            validationContent = await loadContentPack(async name => JSON.parse(fs.readFileSync(path.join(ENGINE,'content',name),'utf8')));
++            const opening = pairedOpening(await driver.chat(), validationContent, o.campaignSeed);
++            await driver.installFixture(opening);
++            opened.started = true;
++            setup.pairedStart = { seed: o.campaignSeed, location: opening[0].extra.avereth.events[0].d.location };
++        }
+         if (!opened.started) {
+             await driver.screenshot(g.check(path.join(runDir, 'screens', 'greeting-no-campaign.png')));
+             log('no campaign at the greeting: noted; the engine starts it with the first message');
+@@ -438,7 +473,7 @@ export async function run(o) {
+             log(`turn ${turn}: ${clip(d.message, 100)}`);
+             sends.push({ turn, at: Date.now() });
+             const r = await driver.send(d.message,{requireReady:true});
+-            turnsLog.push({ turn, text: d.message, decision: d, decideMs, ...r });
++            turnsLog.push({ turn, text: d.message, decision: d, decideMs, ...r, uiSample: driver.uiSample });
+             if (!r.ok && interrupted) { end = { kind: 'harness', why: `interrupted (Ctrl+C) in turn ${turn}` }; break; }
+             if (!r.ok) {
+                 // The browser may time out with a Planner abort (no assistant

@@ -1,0 +1,652 @@
+TAP version 13
+# Subtest: two chosen walks: the actual second stop enables TAKE, an absent second stop cannot feed TAKE at the first one
+ok 1 - two chosen walks: the actual second stop enables TAKE, an absent second stop cannot feed TAKE at the first one
+  ---
+  duration_ms: 725.440129
+  type: 'test'
+  ...
+# Subtest: missing leg preserves a marked independent effect at the previous visit, rejects a nonexistent stop and an inconsistent place
+ok 2 - missing leg preserves a marked independent effect at the previous visit, rejects a nonexistent stop and an inconsistent place
+  ---
+  duration_ms: 446.699915
+  type: 'test'
+  ...
+# Subtest: observations follow the subject across its one reported visit; ambiguous repetitions, money, time and remote sightings retain their order
+ok 3 - observations follow the subject across its one reported visit; ambiguous repetitions, money, time and remote sightings retain their order
+  ---
+  duration_ms: 0.665314
+  type: 'test'
+  ...
+# Subtest: a later bare TAKE receipt cannot recreate the rejected second-stop prop; an actual local namesake and unrelated new goods remain available
+ok 4 - a later bare TAKE receipt cannot recreate the rejected second-stop prop; an actual local namesake and unrelated new goods remain available
+  ---
+  duration_ms: 429.717169
+  type: 'test'
+  ...
+# Subtest: conflicting co-presence fields cannot place a merchant or make its offer available, including a marked departure
+ok 5 - conflicting co-presence fields cannot place a merchant or make its offer available, including a marked departure
+  ---
+  duration_ms: 201.603359
+  type: 'test'
+  ...
+# Subtest: a rejected subject at the reached wharves cannot cancel an independent quest report
+ok 6 - a rejected subject at the reached wharves cannot cancel an independent quest report
+  ---
+  duration_ms: 174.341082
+  type: 'test'
+  ...
+# Subtest: Quill \#86 keeps the known clerk’s price at the reached hall, and keeps the remaining way open
+ok 7 - Quill \#86 keeps the known clerk’s price at the reached hall, and keeps the remaining way open
+  ---
+  duration_ms: 261.528668
+  type: 'test'
+  ...
+# Subtest: The plain extractor catalog and targeted repair advertise the same local stop as the schema
+ok 8 - The plain extractor catalog and targeted repair advertise the same local stop as the schema
+  ---
+  duration_ms: 2.263529
+  type: 'test'
+  ...
+# Subtest: edit an older player input: the next input and P/N/X use only the surviving branch; restoring swaps the complete branches
+ok 9 - edit an older player input: the next input and P/N/X use only the surviving branch; restoring swaps the complete branches
+  ---
+  duration_ms: 138.726634
+  type: 'test'
+  ...
+# Subtest: editing assistant prose selects the prefix and re-extracts only the new text, even after later turns
+ok 10 - editing assistant prose selects the prefix and re-extracts only the new text, even after later turns
+  ---
+  duration_ms: 21.919346
+  type: 'test'
+  ...
+# Subtest: native swipe identity distinguishes equal text and read-back restores the old suffix without rolling twice
+ok 11 - native swipe identity distinguishes equal text and read-back restores the old suffix without rolling twice
+  ---
+  duration_ms: 17.296554
+  type: 'test'
+  ...
+# Subtest: an edited incomplete native stream stays blocked; an X answer after the origin was detached cannot commit
+ok 12 - an edited incomplete native stream stays blocked; an X answer after the origin was detached cannot commit
+  ---
+  duration_ms: 15.1165
+  type: 'test'
+  ...
+# Subtest: restoring a loaded historical suffix supports system rows without extras and preserves foreign display text
+ok 13 - restoring a loaded historical suffix supports system rows without extras and preserves foreign display text
+  ---
+  duration_ms: 17.321581
+  type: 'test'
+  ...
+# Subtest: deleting a revision pivot cannot resurrect its orphaned archived suffix, even after reload
+ok 14 - deleting a revision pivot cannot resurrect its orphaned archived suffix, even after reload
+  ---
+  duration_ms: 30.322501
+  type: 'test'
+  ...
+# Subtest: ST shallow prompt copy taken before explicit regeneration carries the newly booked edited player text
+ok 15 - ST shallow prompt copy taken before explicit regeneration carries the newly booked edited player text
+  ---
+  duration_ms: 18.833689
+  type: 'test'
+  ...
+# Subtest: a generated native swipe belongs to the edited input even if ST carries the old extras forward
+ok 16 - a generated native swipe belongs to the edited input even if ST carries the old extras forward
+  ---
+  duration_ms: 41.762932
+  type: 'test'
+  ...
+# Subtest: .142 host: a clear purchase is booked at once and stays booked after reload
+ok 17 - .142 host: a clear purchase is booked at once and stays booked after reload
+  ---
+  duration_ms: 157.962048
+  type: 'test'
+  ...
+# Subtest: .142 host: a false pay report beside a goods price moves no coin; the open decision is stored
+ok 18 - .142 host: a false pay report beside a goods price moves no coin; the open decision is stored
+  ---
+  duration_ms: 30.357844
+  type: 'test'
+  ...
+# Subtest: .142 host: a conditional offer is stored but cannot be bought; a later firm offer can
+ok 19 - .142 host: a conditional offer is stored but cannot be bought; a later firm offer can
+  ---
+  duration_ms: 108.294413
+  type: 'test'
+  ...
+# Subtest: .142 host: a sale through its bid pays once; a thanks beside it pays, the narrated proceeds do not; the same acceptance twice sells once
+ok 20 - .142 host: a sale through its bid pays once; a thanks beside it pays, the narrated proceeds do not; the same acceptance twice sells once
+  ---
+  duration_ms: 64.460731
+  type: 'test'
+  ...
+# Subtest: The requested article at the same counter is a different offer, even when both lines are l1
+ok 21 - The requested article at the same counter is a different offer, even when both lines are l1
+  ---
+  duration_ms: 57.21627
+  type: 'test'
+  ...
+# Subtest: A confirmed payment closes only its own contemporaneous plain service quote
+ok 22 - A confirmed payment closes only its own contemporaneous plain service quote
+  ---
+  duration_ms: 20.26799
+  type: 'test'
+  ...
+# Subtest: An unreadable quoted amount identifies the supported currency in the failed input panel
+ok 23 - An unreadable quoted amount identifies the supported currency in the failed input panel
+  ---
+  duration_ms: 0.450803
+  type: 'test'
+  ...
+# Subtest: .143 Q3/Q4: one payment source is one card and pays once; a second act to him waits for its own message
+ok 24 - .143 Q3/Q4: one payment source is one card and pays once; a second act to him waits for its own message
+  ---
+  duration_ms: 37.350805
+  type: 'test'
+  ...
+# Subtest: .143 G1-G3: goods and cut money groups pay nothing; whole groups are one card that pays once
+ok 25 - .143 G1-G3: goods and cut money groups pay nothing; whole groups are one card that pays once
+  ---
+  duration_ms: 16.266546
+  type: 'test'
+  ...
+# Subtest: .143 Z1 (.144): no words pay a card – a "yes" neither; the card lapses with his next acting message
+ok 26 - .143 Z1 (.144): no words pay a card – a "yes" neither; the card lapses with his next acting message
+  ---
+  duration_ms: 10.572626
+  type: 'test'
+  ...
+# Subtest: .143 Q5 (.144): confirmation words plus a direct pay, either order and any purpose, book nothing; one card, one \#pay, one debit
+ok 27 - .143 Q5 (.144): confirmation words plus a direct pay, either order and any purpose, book nothing; one card, one \#pay, one debit
+  ---
+  duration_ms: 10.804562
+  type: 'test'
+  ...
+# Subtest: .143 Z2: registration purpose never creates a free payment proposal
+ok 28 - .143 Z2: registration purpose never creates a free payment proposal
+  ---
+  duration_ms: 1.494891
+  type: 'test'
+  ...
+# Subtest: .143 Q1/Q2: money outside the stated act cannot be a price or gift
+ok 29 - .143 Q1/Q2: money outside the stated act cannot be a price or gift
+  ---
+  duration_ms: 30.28131
+  type: 'test'
+  ...
+# Subtest: .143 (.144) a paid card does not suppress a later independent payment
+ok 30 - .143 (.144) a paid card does not suppress a later independent payment
+  ---
+  duration_ms: 2.292744
+  type: 'test'
+  ...
+# Subtest: .143 G3 split commands never book a partial mixed payment
+ok 31 - .143 G3 split commands never book a partial mixed payment
+  ---
+  duration_ms: 1.566339
+  type: 'test'
+  ...
+# Subtest: .144 S1 Q5: confirming words plus a direct pay with another purpose, either order: nothing from words, one card, one \#pay, one debit
+ok 32 - .144 S1 Q5: confirming words plus a direct pay with another purpose, either order: nothing from words, one card, one \#pay, one debit
+  ---
+  duration_ms: 27.921617
+  type: 'test'
+  ...
+# Subtest: .144 S1: every normal way to say a payment makes the same card; no wording pays at once
+ok 33 - .144 S1: every normal way to say a payment makes the same card; no wording pays at once
+  ---
+  duration_ms: 9.77175
+  type: 'test'
+  ...
+# Subtest: .144 S1: two people get two cards, paid one after the other; the same payment reported twice is one card; different payments to one person are a question
+ok 34 - .144 S1: two people get two cards, paid one after the other; the same payment reported twice is one card; different payments to one person are a question
+  ---
+  duration_ms: 6.649277
+  type: 'test'
+  ...
+# Subtest: .144 S1: \#pay refuses a card without amount, a gate fee, a closed or unknown id, another place, an absent payee and too little coin
+ok 35 - .144 S1: \#pay refuses a card without amount, a gate fee, a closed or unknown id, another place, an absent payee and too little coin
+  ---
+  duration_ms: 13.233979
+  type: 'test'
+  ...
+# Subtest: .144 S1: the planner learns the card by its id, words never confirm it; an old answer with confirmation is read as the plain pay
+ok 36 - .144 S1: the planner learns the card by its id, words never confirm it; an old answer with confirmation is read as the plain pay
+  ---
+  duration_ms: 4.533878
+  type: 'test'
+  ...
+# Subtest: .144 S1 B15: an open registration alone does not make a tip of another amount the fee; the fee itself still is
+ok 37 - .144 S1 B15: an open registration alone does not make a tip of another amount the fee; the fee itself still is
+  ---
+  duration_ms: 1.418708
+  type: 'test'
+  ...
+# Subtest: .144 S2: "four each" or part prices for fourteen plates are no bid and ask for the total; the named total binds
+ok 38 - .144 S2: "four each" or part prices for fourteen plates are no bid and ask for the total; the named total binds
+  ---
+  duration_ms: 33.814125
+  type: 'test'
+  ...
+# Subtest: .144 S2: agreeing without the sum binds nothing; agreeing with the sum said again binds it
+ok 39 - .144 S2: agreeing without the sum binds nothing; agreeing with the sum said again binds it
+  ---
+  duration_ms: 5.852096
+  type: 'test'
+  ...
+# Subtest: .144 S2 extractor contract delta-1.14: pricing is a total or unknown; an old unit price of one unit is its total, else unknown without a repair
+ok 40 - .144 S2 extractor contract delta-1.14: pricing is a total or unknown; an old unit price of one unit is its total, else unknown without a repair
+  ---
+  duration_ms: 7.424635
+  type: 'test'
+  ...
+# Subtest: .144 S2 B9: his acceptance is not priced again from his words; an explicit other total, a limit or a discount still stops it
+ok 41 - .144 S2 B9: his acceptance is not priced again from his words; an explicit other total, a limit or a discount still stops it
+  ---
+  duration_ms: 19.345933
+  type: 'test'
+  ...
+# Subtest: .144 S2: engine arithmetic of stored prices stays (3 × 6 = 18, 260 + 160 = 420); one quantity for several positions is a question
+ok 42 - .144 S2: engine arithmetic of stored prices stays (3 × 6 = 18, 260 + 160 = 420); one quantity for several positions is a question
+  ---
+  duration_ms: 0.291164
+  type: 'test'
+  ...
+# Subtest: .144 S2: a limit is his total; a price per unit for several units stops the booking and asks for the total (no limit, no consent in advance)
+ok 43 - .144 S2: a limit is his total; a price per unit for several units stops the booking and asks for the total (no limit, no consent in advance)
+  ---
+  duration_ms: 3.097454
+  type: 'test'
+  ...
+# Subtest: .144 S2: the narrator hears the one price contract wherever a trade is in play, without displacing scene sections
+ok 44 - .144 S2: the narrator hears the one price contract wherever a trade is in play, without displacing scene sections
+  ---
+  duration_ms: 42.161397
+  type: 'test'
+  ...
+# Subtest: ENT-346 B1/V5: after a flight the survivor stays where he left it: named in the catalog there, the walk back in goes to it, its kind means it (same individual, same HP, no new creature, no XP or loot for the return); the level is cleared to its guardian
+ok 45 - ENT-346 B1/V5: after a flight the survivor stays where he left it: named in the catalog there, the walk back in goes to it, its kind means it (same individual, same HP, no new creature, no XP or loot for the return); the level is cleared to its guardian
+  ---
+  duration_ms: 437.829702
+  type: 'test'
+  ...
+# Subtest: ENT-346 B1: a wandering minion he got away from stays at the place it met him: the line ahead says where, the walk back there goes to it, and its kind there means it
+ok 46 - ENT-346 B1: a wandering minion he got away from stays at the place it met him: the line ahead says where, the walk back there goes to it, and its kind there means it
+  ---
+  duration_ms: 187.581029
+  type: 'test'
+  ...
+# Subtest: ENT-347 B2: the reset expires the survivor of the renewed level: one note, no death, flight, surrender, loot, XP or clear; no danger on the way through its room, no roster, no return by its kind
+ok 47 - ENT-347 B2: the reset expires the survivor of the renewed level: one note, no death, flight, surrender, loot, XP or clear; no danger on the way through its room, no roster, no return by its kind
+  ---
+  duration_ms: 222.155949
+  type: 'test'
+  ...
+# Subtest: ENT-348 B5: the level he stands on at its reset keeps its instance: what is met and cleared there is of that instance; leaving it renews it as a new instance, and its second clear is a clear of another instance
+ok 48 - ENT-348 B5: the level he stands on at its reset keeps its instance: what is met and cleared there is of that instance; leaving it renews it as a new instance, and its second clear is a clear of another instance
+  ---
+  duration_ms: 408.503321
+  type: 'test'
+  ...
+# Subtest: ENT-347/348 R8: the forced renewal of the level he stands on brings a new instance; a foe before his eyes stays while he sees it and expires once he is apart from it; a waiting companion stays as she is
+ok 49 - ENT-347/348 R8: the forced renewal of the level he stands on brings a new instance; a foe before his eyes stays while he sees it and expires once he is apart from it; a waiting companion stays as she is
+  ---
+  duration_ms: 117.324381
+  type: 'test'
+  ...
+# Subtest: ENT-348: every level instance is drawn once; the reducer reads an older save's run and event from the calendar cycle (nothing rewritten)
+ok 50 - ENT-348: every level instance is drawn once; the reducer reads an older save's run and event from the calendar cycle (nothing rewritten)
+  ---
+  duration_ms: 0.433207
+  type: 'test'
+  ...
+# Subtest: GR1 ENT-358: the USE after his TAKE uses what that TAKE got him, never what a purchase of the reply handed him
+ok 51 - GR1 ENT-358: the USE after his TAKE uses what that TAKE got him, never what a purchase of the reply handed him
+  ---
+  duration_ms: 61.557586
+  type: 'test'
+  ...
+# Subtest: GR1 ENT-355: a companion whose purse is not booked is no trader of the story: no purchase from them, no sale to them
+ok 52 - GR1 ENT-355: a companion whose purse is not booked is no trader of the story: no purchase from them, no sale to them
+  ---
+  duration_ms: 37.927436
+  type: 'test'
+  ...
+# Subtest: GR1 ENT-360/361: a buy at the destination of a GO of the same message binds his limit as the buy handler does
+ok 53 - GR1 ENT-360/361: a buy at the destination of a GO of the same message binds his limit as the buy handler does
+  ---
+  duration_ms: 79.71236
+  type: 'test'
+  ...
+# Subtest: GR1 ENT-354: a position he sells of a bid priced per line is settled; the others stay open at their own prices
+ok 54 - GR1 ENT-354: a position he sells of a bid priced per line is settled; the others stay open at their own prices
+  ---
+  duration_ms: 14.56776
+  type: 'test'
+  ...
+# Subtest: GR1 Etappe 7: only a bare "I keep training" goes on with the open goal; an activity with a thing of its own does not
+ok 55 - GR1 Etappe 7: only a bare "I keep training" goes on with the open goal; an activity with a thing of its own does not
+  ---
+  duration_ms: 66.783728
+  type: 'test'
+  ...
+# Subtest: GR1 ENT-359: a trailing "and a half" is the coin's only where it ends the coin's phrase
+ok 56 - GR1 ENT-359: a trailing "and a half" is the coin's only where it ends the coin's phrase
+  ---
+  duration_ms: 0.826724
+  type: 'test'
+  ...
+# Subtest: Nr. 2/18 (§3.3, N12, GPT-D-02): the thing to recover he wears is his: the contract stays active and READY; the turn-in takes it off and the Guild takes it; the Prüfer refuses a worn thing as a cause of impossibility
+ok 57 - Nr. 2/18 (§3.3, N12, GPT-D-02): the thing to recover he wears is his: the contract stays active and READY; the turn-in takes it off and the Guild takes it; the Prüfer refuses a worn thing as a cause of impossibility
+  ---
+  duration_ms: 193.06053
+  type: 'test'
+  ...
+# Subtest: Nr. 4 (§6.3, GPT-FG-01, O2-B): the thing is bound only where he finds it: with him, with a person here, or lying in its search area where he is; a report of it elsewhere binds nothing; the Prüfer refuses a binding away from the area
+ok 58 - Nr. 4 (§6.3, GPT-FG-01, O2-B): the thing is bound only where he finds it: with him, with a person here, or lying in its search area where he is; a report of it elsewhere binds nothing; the Prüfer refuses a binding away from the area
+  ---
+  duration_ms: 69.671961
+  type: 'test'
+  ...
+# Subtest: Nr. 5 (§8.4, §5.3; ENT-174, ENT-117): a new notice of a thing the Guild already took, or of one gone for good, is no valid offer: its slot takes the fallback hunt; a thing sold or lying somewhere can still be recovered
+ok 59 - Nr. 5 (§8.4, §5.3; ENT-174, ENT-117): a new notice of a thing the Guild already took, or of one gone for good, is no valid offer: its slot takes the fallback hunt; a thing sold or lying somewhere can still be recovered
+  ---
+  duration_ms: 86.341328
+  type: 'test'
+  ...
+# Subtest: Nr. 7 (ENT-351, §4, §6.2): a listing he takes without having read it is read with the acceptance, in event order before it is his; its places are known by that written notice; on arriving at the hall after the arrival
+ok 60 - Nr. 7 (ENT-351, §4, §6.2): a listing he takes without having read it is read with the acceptance, in event order before it is his; its places are known by that written notice; on arriving at the hall after the arrival
+  ---
+  duration_ms: 69.877827
+  type: 'test'
+  ...
+# Subtest: C1 as played (U26 M24 → next turn): the find the story claimed and the engine did not book is not used up – "I continue looking for more" ten minutes later rolls again (until d847e975)
+ok 61 - C1 as played (U26 M24 → next turn): the find the story claimed and the engine did not book is not used up – "I continue looking for more" ten minutes later rolls again (until d847e975)
+  ---
+  duration_ms: 103.19143
+  type: 'test'
+  ...
+# Subtest: C2 several animals of the population one after another: B found and killed, the same search later finds a third that is booked from the verge's population; the contract keeps its count and its one objective
+ok 62 - C2 several animals of the population one after another: B found and killed, the same search later finds a third that is booked from the verge's population; the contract keeps its count and its one objective
+  ---
+  duration_ms: 189.264192
+  type: 'test'
+  ...
+# Subtest: C1 after a failure the hunt goes on with its time; GPT-287-02: a hunt searched without minutes in the reply takes the engine's minimum, so the next goes on; the same search twice in one message is no free roll (until fc7a5c4d: the second without minutes locked the third)
+ok 63 - C1 after a failure the hunt goes on with its time; GPT-287-02: a hunt searched without minutes in the reply takes the engine's minimum, so the next goes on; the same search twice in one message is no free roll (until fc7a5c4d: the second without minutes locked the third)
+  ---
+  duration_ms: 102.115679
+  type: 'test'
+  ...
+# Subtest: GPT-287-02: no minutes for a search not done – a static search again (searched already), a search held for an arrival the reply does not bring; the minimum is never on top of the reply's own minutes
+ok 64 - GPT-287-02: no minutes for a search not done – a static search again (searched already), a search held for an arrival the reply does not bring; the minimum is never on top of the reply's own minutes
+  ---
+  duration_ms: 100.728708
+  type: 'test'
+  ...
+# Subtest: C1 a static search stays Patch 6's: a carter coming by changes nothing at the culvert – the same search for something hidden there is no new roll; the hunt is no way round it
+ok 65 - C1 a static search stays Patch 6's: a carter coming by changes nothing at the culvert – the same search for something hidden there is no new roll; the hunt is no way round it
+  ---
+  duration_ms: 124.302544
+  type: 'test'
+  ...
+# Subtest: C1 a hunt that goes on finds only what it seeks: a hidden snare at the culvert stays hidden (another search there still finds it)
+ok 66 - C1 a hunt that goes on finds only what it seeks: a hidden snare at the culvert stays hidden (another search there still finds it)
+  ---
+  duration_ms: 215.33829
+  type: 'test'
+  ...
+# Subtest: GPT-287-03: a hunt is one from its first try – a new search for the serpents at the changed culvert finds no hidden snare; one that names the snare beside them finds it; a search for what is hidden there finds it (until fc7a5c4d: the first try found the snare)
+ok 67 - GPT-287-03: a hunt is one from its first try – a new search for the serpents at the changed culvert finds no hidden snare; one that names the snare beside them finds it; a search for what is hidden there finds it (until fc7a5c4d: the first try found the snare)
+  ---
+  duration_ms: 86.625962
+  type: 'test'
+  ...
+# Subtest: C1 the rule itself: a population its words name and time since; never in a true Dungeon, never for what no population or contract is, never without time
+ok 68 - C1 the rule itself: a population its words name and time since; never in a true Dungeon, never for what no population or contract is, never without time
+  ---
+  duration_ms: 20.812042
+  type: 'test'
+  ...
+# Subtest: C1 save and revision: the search memory and its minutes fold the same after a save round trip; a revision of the hunt turn takes its search and its minutes with it
+ok 69 - C1 save and revision: the search memory and its minutes fold the same after a save round trip; a revision of the hunt turn takes its search and its minutes with it
+  ---
+  duration_ms: 89.666923
+  type: 'test'
+  ...
+# Subtest: V4 (U26 M24): the refused changed flag of a sign thread stays out of the panel's count; \#audit keeps it
+ok 70 - V4 (U26 M24): the refused changed flag of a sign thread stays out of the panel's count; \#audit keeps it
+  ---
+  duration_ms: 24.632787
+  type: 'test'
+  ...
+# Subtest: B1 as played (U26 M24): the second serpent at the open verge around the culvert is booked where he stands; nobody moves (until d847e975)
+ok 71 - B1 as played (U26 M24): the second serpent at the open verge around the culvert is booked where he stands; nobody moves (until d847e975)
+  ---
+  duration_ms: 128.958455
+  type: 'test'
+  ...
+# Subtest: B1 protections: dungeon, Guild hall and settlement stay refused, a remote sighting stays remote, a place below him is no scene (the equivalence line until d847e975)
+ok 72 - B1 protections: dungeon, Guild hall and settlement stay refused, a remote sighting stays remote, a place below him is no scene (the equivalence line until d847e975)
+  ---
+  duration_ms: 423.395626
+  type: 'test'
+  ...
+# Subtest: B1 protection (GPT-U26-05): after a refused arrival the parent named explicitly is not his scene
+ok 73 - B1 protection (GPT-U26-05): after a refused arrival the parent named explicitly is not his scene
+  ---
+  duration_ms: 51.311308
+  type: 'test'
+  ...
+# Subtest: B1 people and things: a person and a thing told at the open verge around him are booked here (until d847e975)
+ok 74 - B1 people and things: a person and a thing told at the open verge around him are booked here (until d847e975)
+  ---
+  duration_ms: 48.994329
+  type: 'test'
+  ...
+# Subtest: B2 as played (U26 M18): the reach to the sign at his own verge needs no arrive – one extractor call, no new place (until d847e975)
+ok 75 - B2 as played (U26 M18): the reach to the sign at his own verge needs no arrive – one extractor call, no new place (until d847e975)
+  ---
+  duration_ms: 37.546537
+  type: 'test'
+  ...
+# Subtest: B2 protections: a sign at a place below him and a real GO without an arrive still ask for it (no arrival from expected alone)
+ok 76 - B2 protections: a sign at a place below him and a real GO without an arrive still ask for it (no arrival from expected alone)
+  ---
+  duration_ms: 46.318183
+  type: 'test'
+  ...
+# Subtest: B3 (V1): the extractor hears "Search began at" only for a search begun at another place (until d847e975)
+ok 77 - B3 (V1): the extractor hears "Search began at" only for a search begun at another place (until d847e975)
+  ---
+  duration_ms: 28.581572
+  type: 'test'
+  ...
+# Subtest: a search at a later destination never cancels the independent window and matches only the target population
+ok 78 - a search at a later destination never cancels the independent window and matches only the target population
+  ---
+  duration_ms: 183.212446
+  type: 'test'
+  ...
+# Subtest: a free find needs a playable result; an open success survives reload and can be completed using the same die
+ok 79 - a free find needs a playable result; an open success survives reload and can be completed using the same die
+  ---
+  duration_ms: 107.035775
+  type: 'test'
+  ...
+# Subtest: a grounded sign and remote sighting can carry the next action without an attackable animal
+ok 80 - a grounded sign and remote sighting can carry the next action without an attackable animal
+  ---
+  duration_ms: 61.58729
+  type: 'test'
+  ...
+# Subtest: no extractor answer leaves only the already executed free success open, without materialising a target
+ok 81 - no extractor answer leaves only the already executed free success open, without materialising a target
+  ---
+  duration_ms: 19.898048
+  type: 'test'
+  ...
+# Subtest: the original one-object hunt has its prebooked result even when extraction fails
+ok 82 - the original one-object hunt has its prebooked result even when extraction fails
+  ---
+  duration_ms: 23.573094
+  type: 'test'
+  ...
+# Subtest: a search for scouts can find both; an explicit receipt for one can identify just that one
+ok 83 - a search for scouts can find both; an explicit receipt for one can identify just that one
+  ---
+  duration_ms: 44.792075
+  type: 'test'
+  ...
+# Subtest: an accepted encounter with a different scout cannot answer a search for a known individual
+ok 84 - an accepted encounter with a different scout cannot answer a search for a known individual
+  ---
+  duration_ms: 41.999155
+  type: 'test'
+  ...
+# Subtest: a scout met and seen leaving is a historical sighting; the next scene cannot act on her as present
+ok 85 - a scout met and seen leaving is a historical sighting; the next scene cannot act on her as present
+  ---
+  duration_ms: 22.915828
+  type: 'test'
+  ...
+# Subtest: an open success belongs to its next explicit continuation; another intervening decision does not carry its die forward
+ok 86 - an open success belongs to its next explicit continuation; another intervening decision does not carry its die forward
+  ---
+  duration_ms: 62.3641
+  type: 'test'
+  ...
+# Subtest: CX03 a static search carries its success once, including a failed second extraction; later repeats cost no time and roll no dice
+ok 87 - CX03 a static search carries its success once, including a failed second extraction; later repeats cost no time and roll no dice
+  ---
+  duration_ms: 200.080726
+  type: 'test'
+  ...
+# Subtest: CX03 an open static search does not bypass the ordinary same-place rule after a real round trip or earlier steps this turn
+ok 88 - CX03 an open static search does not bypass the ordinary same-place rule after a real round trip or earlier steps this turn
+  ---
+  duration_ms: 82.186855
+  type: 'test'
+  ...
+# Subtest: CX03 a different intervening focus gives no free reroll of the old static focus
+ok 89 - CX03 a different intervening focus gives no free reroll of the old static focus
+  ---
+  duration_ms: 45.172185
+  type: 'test'
+  ...
+# Subtest: CX03 a living quarry can be hunted again at normal time and RNG cost after its open result has been continued
+ok 90 - CX03 a living quarry can be hunted again at normal time and RNG cost after its open result has been continued
+  ---
+  duration_ms: 50.259894
+  type: 'test'
+  ...
+# Subtest: CX03 a later action in the very turn that first searched leaves no immediately reusable die
+ok 91 - CX03 a later action in the very turn that first searched leaves no immediately reusable die
+  ---
+  duration_ms: 36.548748
+  type: 'test'
+  ...
+# Subtest: CX03 two failed extractions during an actual hunt still allow another timed fresh hunt
+ok 92 - CX03 two failed extractions during an actual hunt still allow another timed fresh hunt
+  ---
+  duration_ms: 56.437768
+  type: 'test'
+  ...
+# Subtest: CX03 editing the original player search or switching its narrator swipe drops its open result and successors; restoration recovers the exact fold
+ok 93 - CX03 editing the original player search or switching its narrator swipe drops its open result and successors; restoration recovers the exact fold
+  ---
+  duration_ms: 58.175725
+  type: 'test'
+  ...
+# Subtest: CX03 a refused rest or an unfulfilled request to travel after the search still allows its immediate completion
+ok 94 - CX03 a refused rest or an unfulfilled request to travel after the search still allows its immediate completion
+  ---
+  duration_ms: 78.835896
+  type: 'test'
+  ...
+# Subtest: CX03 failed extraction charges only a hunt that was actually executed and still lacks time
+ok 95 - CX03 failed extraction charges only a hunt that was actually executed and still lacks time
+  ---
+  duration_ms: 47.16402
+  type: 'test'
+  ...
+# Subtest: CX03 a saved legacy reply that reopened a previously resumed check cannot give it a third use
+ok 96 - CX03 a saved legacy reply that reopened a previously resumed check cannot give it a third use
+  ---
+  duration_ms: 50.949102
+  type: 'test'
+  ...
+# Subtest: CX03 a clarification before the direct continuation does not consume the old check
+ok 97 - CX03 a clarification before the direct continuation does not consume the old check
+  ---
+  duration_ms: 38.954461
+  type: 'test'
+  ...
+# Subtest: CX03 a real round trip after the original search in the same reply consumes its continuation
+ok 98 - CX03 a real round trip after the original search in the same reply consumes its continuation
+  ---
+  duration_ms: 35.556617
+  type: 'test'
+  ...
+# Subtest: User08 Guild primers use the same panel and prices as local merchant goods
+ok 99 - User08 Guild primers use the same panel and prices as local merchant goods
+  ---
+  duration_ms: 12.08276
+  type: 'test'
+  ...
+# Subtest: an inventory price enquiry cannot turn the same carried template into goods offered for purchase
+ok 100 - an inventory price enquiry cannot turn the same carried template into goods offered for purchase
+  ---
+  duration_ms: 73.87809
+  type: 'test'
+  ...
+# Subtest: User08 M61 direct acceptance reproduces the physical sale, purse and original reply without a Planner
+ok 101 - User08 M61 direct acceptance reproduces the physical sale, purse and original reply without a Planner
+  ---
+  duration_ms: 266.25485
+  type: 'test'
+  ...
+# Subtest: M59 mixed price request with the Skill Stone question preserves the actual bid and locations
+ok 102 - M59 mixed price request with the Skill Stone question preserves the actual bid and locations
+  ---
+  duration_ms: 84.572427
+  type: 'test'
+  ...
+# Subtest: a pure enquiry against the existing 352 cp bid never accepts it, including an Extractor sale claim
+ok 103 - a pure enquiry against the existing 352 cp bid never accepts it, including an Extractor sale claim
+  ---
+  duration_ms: 56.867363
+  type: 'test'
+  ...
+# Subtest: a settlement disguised as a gift does not pay for the retained stock; an independent tip can coexist
+ok 104 - a settlement disguised as a gift does not pay for the retained stock; an independent tip can coexist
+  ---
+  duration_ms: 49.183522
+  type: 'test'
+  ...
+# Subtest: renegotiating an existing bid leaves both sides free until a separate explicit acceptance
+ok 105 - renegotiating an existing bid leaves both sides free until a separate explicit acceptance
+  ---
+  duration_ms: 66.789266
+  type: 'test'
+  ...
+# Subtest: an extra acceptance from a mixed enquiry planner is refused before any action
+ok 106 - an extra acceptance from a mixed enquiry planner is refused before any action
+  ---
+  duration_ms: 15.309527
+  type: 'test'
+  ...
+# Subtest: stale, ill-priced, wrong-location and incomplete HUD terms have no authority
+ok 107 - stale, ill-priced, wrong-location and incomplete HUD terms have no authority
+  ---
+  duration_ms: 23.94502
+  type: 'test'
+  ...
+1..107
+# tests 107
+# suites 0
+# pass 107
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5975.072194

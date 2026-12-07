@@ -1,0 +1,877 @@
+{
+  "paare": [
+    {
+      "serie": "Folgeprobe",
+      "seed": 19018,
+      "laeufe": [
+        "B1-19018-folge",
+        "B2-19018-folge"
+      ],
+      "identisch": {
+        "erste_Welt": true,
+        "Spielerprofil": true,
+        "Karte": true,
+        "Lore": true,
+        "Preset": true,
+        "Weltinhalte": true,
+        "ST": true,
+        "Modell": true,
+        "Reasoning": true,
+        "Route": true,
+        "Eingabegrenze": true,
+        "Zeitgrenze": true,
+        "Budget": true,
+        "Lesepause": true,
+        "Runner": true
+      }
+    },
+    {
+      "serie": "Gegenprobe",
+      "seed": 19015,
+      "laeufe": [
+        "A1-19015",
+        "B1-19015"
+      ],
+      "identisch": {
+        "erste_Welt": true,
+        "Spielerprofil": true,
+        "Karte": true,
+        "Lore": true,
+        "Preset": true,
+        "Weltinhalte": true,
+        "ST": true,
+        "Modell": true,
+        "Reasoning": true,
+        "Route": true,
+        "Eingabegrenze": true,
+        "Zeitgrenze": true,
+        "Budget": true,
+        "Lesepause": true,
+        "Runner": true
+      }
+    },
+    {
+      "serie": "Gegenprobe",
+      "seed": 19018,
+      "laeufe": [
+        "A1-19018",
+        "B1-19018"
+      ],
+      "identisch": {
+        "erste_Welt": true,
+        "Spielerprofil": true,
+        "Karte": true,
+        "Lore": true,
+        "Preset": true,
+        "Weltinhalte": true,
+        "ST": true,
+        "Modell": true,
+        "Reasoning": true,
+        "Route": true,
+        "Eingabegrenze": true,
+        "Zeitgrenze": true,
+        "Budget": true,
+        "Lesepause": true,
+        "Runner": true
+      }
+    },
+    {
+      "serie": "Hauptvergleich",
+      "seed": 19013,
+      "laeufe": [
+        "A0-19013-r1",
+        "B0-19013"
+      ],
+      "identisch": {
+        "erste_Welt": true,
+        "Spielerprofil": true,
+        "Karte": true,
+        "Lore": true,
+        "Preset": true,
+        "Weltinhalte": true,
+        "ST": true,
+        "Modell": true,
+        "Reasoning": true,
+        "Route": true,
+        "Eingabegrenze": true,
+        "Zeitgrenze": true,
+        "Budget": true,
+        "Lesepause": true,
+        "Runner": true
+      }
+    },
+    {
+      "serie": "Hauptvergleich",
+      "seed": 19014,
+      "laeufe": [
+        "A0-19014",
+        "B0-19014-r1"
+      ],
+      "identisch": {
+        "erste_Welt": true,
+        "Spielerprofil": true,
+        "Karte": true,
+        "Lore": true,
+        "Preset": true,
+        "Weltinhalte": true,
+        "ST": true,
+        "Modell": true,
+        "Reasoning": true,
+        "Route": true,
+        "Eingabegrenze": true,
+        "Zeitgrenze": true,
+        "Budget": true,
+        "Lesepause": true,
+        "Runner": true
+      }
+    },
+    {
+      "serie": "Hauptvergleich",
+      "seed": 19015,
+      "laeufe": [
+        "A0-19015",
+        "B0-19015-r1"
+      ],
+      "identisch": {
+        "erste_Welt": true,
+        "Spielerprofil": true,
+        "Karte": true,
+        "Lore": true,
+        "Preset": true,
+        "Weltinhalte": true,
+        "ST": true,
+        "Modell": true,
+        "Reasoning": true,
+        "Route": true,
+        "Eingabegrenze": true,
+        "Zeitgrenze": true,
+        "Budget": true,
+        "Lesepause": true,
+        "Runner": true
+      }
+    },
+    {
+      "serie": "Hauptvergleich",
+      "seed": 19018,
+      "laeufe": [
+        "A0-19018-r1",
+        "B0-19018"
+      ],
+      "identisch": {
+        "erste_Welt": true,
+        "Spielerprofil": true,
+        "Karte": true,
+        "Lore": true,
+        "Preset": true,
+        "Weltinhalte": true,
+        "ST": true,
+        "Modell": true,
+        "Reasoning": true,
+        "Route": true,
+        "Eingabegrenze": true,
+        "Zeitgrenze": true,
+        "Budget": true,
+        "Lesepause": true,
+        "Runner": true
+      }
+    }
+  ],
+  "laeufe": [
+    {
+      "lauf": "A0-19013",
+      "serie": "Vorlauf",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 2,
+          "prefixEqual": true,
+          "prefixSHA256": "a1dbfb9ed16623830c73b993051057549025e9ac1dce5c8d60e239bc2c007880",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 3,
+          "prefixEqual": true,
+          "prefixSHA256": "13368ad163ece660bf2c638c83534f66b39acea30ed5fb107fa2f61996f27694",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [
+          {
+            "at": 1796651414408,
+            "which": "err",
+            "line": "Chat completion request error:  Too Many Requests {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Wafer\",\"is_byok\":false,\"provider_error_code\":\"server_overloaded\",\"limit_source"
+          }
+        ],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "planner_failed",
+        "why": "turn 4: the semantic Planner failed before story generation (Remote completion is unknown. No automatic retry was sent.)",
+        "turn": 4
+      }
+    },
+    {
+      "lauf": "A0-19013-r1",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 40,
+          "prefixEqual": true,
+          "prefixSHA256": "b0556af420239e69220a93849a1e0928c1ce7298a7336e828a027388ed4f8aeb",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 79,
+          "prefixEqual": true,
+          "prefixSHA256": "7678d53db2c4d4ba5992ee60a6f2e17c157dc472c699d349dad17145a09a1287",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "done",
+        "why": null
+      }
+    },
+    {
+      "lauf": "A0-19014",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 40,
+          "prefixEqual": true,
+          "prefixSHA256": "4af99c43d31547f13079b1c45f3c6a90508d481daa8b244eddb05ca934131805",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 79,
+          "prefixEqual": true,
+          "prefixSHA256": "ab12390d77cd1867a540be5dc0dd7aee51bee9493a497533dd90915864eeefc6",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "done",
+        "why": null
+      }
+    },
+    {
+      "lauf": "A0-19015",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 29,
+          "prefixEqual": true,
+          "prefixSHA256": "7260a8043df49f4477c5752df6ff848b9fe7963bfaf02e6b5440148825e9a858",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 58,
+          "prefixEqual": true,
+          "prefixSHA256": "8a4060083abf1b65bbebeefae3a0746adc85ee0ca50797826e9f11a33a08c155",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 4
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "repeated_model_failure",
+        "why": "three model failures without mechanical progress",
+        "turn": 59
+      }
+    },
+    {
+      "lauf": "A0-19018",
+      "serie": "Vorlauf",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 2,
+          "prefixEqual": true,
+          "prefixSHA256": "3b47a224782c94c2e844edecc87ed4c9e9176b55c53ff4c05aa78a3dad94e1e6",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 3,
+          "prefixEqual": true,
+          "prefixSHA256": "199241a726955b86d65129e9f1b1b0e63a32de4ec0f1232b1c719372d279ec2b",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [
+          {
+            "at": 1796651521680,
+            "which": "err",
+            "line": "Chat completion request error:  Too Many Requests {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Wafer\",\"is_byok\":false,\"provider_error_code\":\"server_overloaded\",\"limit_source"
+          }
+        ],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "engine_blocked",
+        "why": "Remoteabschluss unbekannt – kein automatischer neuer Versuch",
+        "turn": 5
+      }
+    },
+    {
+      "lauf": "A0-19018-r1",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 40,
+          "prefixEqual": true,
+          "prefixSHA256": "d883ccb4f5497dae843f6b7bdae84f85521ab974196ff07495f33c55d25ebcc1",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 79,
+          "prefixEqual": true,
+          "prefixSHA256": "fdc40535732a7f276265d9161e92417b09ffc5f49cf106e7827373e3451213a9",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "done",
+        "why": null
+      }
+    },
+    {
+      "lauf": "A1-19015",
+      "serie": "Gegenprobe",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 32,
+          "prefixEqual": true,
+          "prefixSHA256": "e06c0e91be0f7af166a4c2cfd95e641a38ba5b7fb9537696ece16fbe1e3fbdd7",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 64,
+          "prefixEqual": true,
+          "prefixSHA256": "25a19eb8fb6fb09052ea81ac30cecca215c7ff7e6f9d6f5235e33770c08514ea",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 2
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "harness",
+        "why": "player failure: no usable decision after 3 attempts (invalid_json, invalid_json, invalid_json)"
+      }
+    },
+    {
+      "lauf": "A1-19018",
+      "serie": "Gegenprobe",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 40,
+          "prefixEqual": true,
+          "prefixSHA256": "c681d741b54ab457de6b674c8865d6f28d62a1265153ae9d6e62c0fcaded758b",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 79,
+          "prefixEqual": true,
+          "prefixSHA256": "a936f5bf23f3edfe40a2b22784b25d9148cbe59ff30b7f6324655f88c6b3c837",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 4
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "done",
+        "why": null
+      }
+    },
+    {
+      "lauf": "B0-19013",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 40,
+          "prefixEqual": true,
+          "prefixSHA256": "bc48d52e2eb907a06f26d11a7082d2ce17c4e1dae069116e2ede6ee7494fb4cb",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 79,
+          "prefixEqual": true,
+          "prefixSHA256": "7fb68043bc8ffa27a0477d3eba0e388236db52ac338a3670358ae3262f25ee0e",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 1
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "done",
+        "why": null
+      }
+    },
+    {
+      "lauf": "B0-19014",
+      "serie": "Vorlauf",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 1,
+          "prefixEqual": true,
+          "prefixSHA256": "ca404c930499048bfd355c36e40a89095df4b4fb3f9d7758d3517e2d6db7489c",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "harness",
+        "why": "player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent."
+      }
+    },
+    {
+      "lauf": "B0-19014-r1",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 40,
+          "prefixEqual": true,
+          "prefixSHA256": "c26ae3334c1eafdec70e80db22a92a08c4ecaf4e9466fec54c1b9ad910c44d3b",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 79,
+          "prefixEqual": true,
+          "prefixSHA256": "c2ec2eef0a2f60601dddbc9a47c3d049cd10f10b6398ad9bfe0c0dc6ae9216de",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 1
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "done",
+        "why": null
+      }
+    },
+    {
+      "lauf": "B0-19015",
+      "serie": "Vorlauf",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "harness",
+        "why": "player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent."
+      }
+    },
+    {
+      "lauf": "B0-19015-r1",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 40,
+          "prefixEqual": true,
+          "prefixSHA256": "a2fd9ebcae2d71b87ec68760ce8a3e6eb5809ad2f51489e0e7d5ef8d36c9d487",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 79,
+          "prefixEqual": true,
+          "prefixSHA256": "b9dc11388441e601dac5d4d8c2812f26b6f977ef617c31a3643ccc2bd05630da",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "done",
+        "why": null
+      }
+    },
+    {
+      "lauf": "B0-19018",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 29,
+          "prefixEqual": true,
+          "prefixSHA256": "1d035201ab3bd0e54ed342e9a9be6a9a3271e6c7716b272e2e552ce5b1a96fd4",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 58,
+          "prefixEqual": true,
+          "prefixSHA256": "c7b296611b288b95931fcf9af55ffa83f0df8638d111d130d593c9b93c3a7fcf",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "harness",
+        "why": "player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent."
+      }
+    },
+    {
+      "lauf": "B1-19015",
+      "serie": "Gegenprobe",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 17,
+          "prefixEqual": true,
+          "prefixSHA256": "31ed1da1ee4c0b40b3bf12f0b1a407e0b32a41ead94249f7d01a26036c4443b0",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 33,
+          "prefixEqual": true,
+          "prefixSHA256": "943060ea8eb0237b41112c4ba6e93d30feea06cd53cf72234a491c3c6607d67b",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "defeat",
+        "why": "turn 34: he died"
+      }
+    },
+    {
+      "lauf": "B1-19018",
+      "serie": "Gegenprobe",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 40,
+          "prefixEqual": true,
+          "prefixSHA256": "132dc2b9accd110d11261e1a32d66c68a8013309de58ba1986f9a1baf015abe2",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 79,
+          "prefixEqual": true,
+          "prefixSHA256": "05b682a78d74100fc3e2a42d2b3006ec6d574861e188adbf0b777ead36ad91ac",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 2
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "done",
+        "why": null
+      }
+    },
+    {
+      "lauf": "B1-19018-folge",
+      "serie": "Folgeprobe",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 40,
+          "prefixEqual": true,
+          "prefixSHA256": "7450c6d2dcb73b5ad3523281ebb516c8d637bc5ec3aab5c238b65f272851f944",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 79,
+          "prefixEqual": true,
+          "prefixSHA256": "22d6c21c1e938aa319960cd4ecdd53a96286e3b308c46e9364ce730b35e639f5",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "done",
+        "why": null
+      }
+    },
+    {
+      "lauf": "B2-19018-folge",
+      "serie": "Folgeprobe",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 4,
+          "prefixEqual": true,
+          "prefixSHA256": "28eb119ecb97a134c6055bf366e294484ef17062109d5b5e741a2361a86d54f3",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 7,
+          "prefixEqual": true,
+          "prefixSHA256": "0241ad7a5459424e76e237dae74f01e3920908de15a96038bb80c084612db567",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 3
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "end": {
+        "kind": "repeated_model_failure",
+        "why": "three model failures without mechanical progress",
+        "turn": 8
+      }
+    }
+  ]
+}

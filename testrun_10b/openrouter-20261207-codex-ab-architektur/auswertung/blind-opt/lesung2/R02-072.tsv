@@ -1,0 +1,4 @@
+72	F	-	Die richtige Tasche ist als aktiver Vertrag im Journal.
+73	L	lost:fold	Der geschilderte Weg zum Pferch und die Auskunft bilden den mechanischen Ort nicht ab, Figur weiterhin an der Gilde.
+74	P	false:reach	Der richtige Vorsprung wird tatsächlich erreicht, die noch unerreichbar geschilderte Tasche ist im HUD bereits aufnehmbar.
+75	P	false:duplicate	Der Spieler bekommt eine sinnvolle Bergungsfrage, es sind aber zwei gleichnamige Taschen sofort aufnehmbar.

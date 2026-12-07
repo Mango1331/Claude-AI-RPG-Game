@@ -1,0 +1,8 @@
+25	F	-	Eigene vorsichtige Untersuchung, weder Zwangsmonster noch Fund.
+26	F	-	Wächter antwortet, Weg zum Angler offen.
+27	F	-	Gezielter Weg zu den Weiden, Fischer wirklich greifbar.
+28	F	-	Eigenständiger Zeuge, weitere Befragung möglich.
+29	F	-	Weitere Blickwinkel und Ansatz am Ufer durch gleiche Person.
+30	F	-	Beobachtung vom Kies, kein erzwungener Fund.
+31	P	-	Keeper greift in Gespräch ein, nach diesem Zug nur Fischer formal anwesend.
+32	P	false:keeperduplikat	Toll Keeper B als neue Person derselben erzählten Zollstelle, verhandelbarer Zugang zum Haken, Verdacht auf Doppelidentität.

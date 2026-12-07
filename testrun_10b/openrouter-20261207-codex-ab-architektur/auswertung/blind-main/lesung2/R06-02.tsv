@@ -1,0 +1,9 @@
+32	F	-	Beobachten kostet Zeit. Drehwen wird tatsächlich ansprechbar.
+33	P	-	Drehwen antwortet, verschwindet aus lokaler Auswahl, Rascheln ist noch kein konkreter Fund.
+34	P	lost:skin	Haut liegt laut Erzählung im Schlamm, aber kein wählbares Bodenobjekt. Freitextaufnahme gelingt im Folgezug.
+35	F	-	Haut danach wirklich im Inventar, neuer Ort und Rückweg vorhanden. Kein Schlangenfund behauptet.
+36	F	-	Taverne, Brissa und Drehwen erreichbar.
+37	P	false:bread	Ein Kupfer autorisiert für Bier. Kauf bucht stattdessen Brot; Erzählung nennt Brot. Gespräch möglich, Warenwahl verfehlt.
+38	F	-	Auskunft erteilt, neue Ausflugsentscheidung sinnvoll.
+39	P	-	Mühle als Ziel gewählt, Spieler bleibt in Taverne, Laterne als Vorbereitung angeboten.
+40	F	repeat:39	Laterne freiwillig gegen ein Kupfer, im Inventar, Mühle samt Müller erreicht.

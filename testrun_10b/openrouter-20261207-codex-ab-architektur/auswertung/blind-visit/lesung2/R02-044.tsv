@@ -1,0 +1,9 @@
+44	F	-	Abschluss, Teilvergütung und Stufenaufstieg sind im Zustand wirksam. Die Empfängerin darf das Original behalten.
+45	P	-	Die Preisauskunft gelingt, doch der Spieler steht weiter in der Gilde, während die Erzählung ihn bestellen lässt.
+46	P	dep:45	Das Gasthaus wird verspätet erreicht. Für das erzählte Bezahlen und die Übernachtung vergehen nur die 15 Reiseminuten, der Geldstand bleibt gleich.
+47	P	dep:46	Wirtin und Besitzabfrage sind jetzt greifbar. Das erneut offene Konto widerspricht dem erzählten Abend.
+48	L	repeat:46	Nach erneuter ausdrücklicher Einigung steigen die vier Kupfer auf sieben. Weder Essen noch Zahlung.
+49	L	repeat:48	Auch den zum neuen Preis erteilten Auftrag führt die Wirtin nicht aus. Drittes Angebot über ein Kupfer.
+50	F	repeat:49	Ein Kupfer wird tatsächlich abgebucht. Das Frühstück und das freiwillige Gespräch schließen die Schleife.
+51	F	-	Gilde und Schalter erreicht. Der Spieler kann frei berichten oder das Brett nutzen.
+52	F	-	Das lebende Brett bleibt verfügbar, die Besprechung verschiedener Aufträge bindet die Figur noch an keinen.

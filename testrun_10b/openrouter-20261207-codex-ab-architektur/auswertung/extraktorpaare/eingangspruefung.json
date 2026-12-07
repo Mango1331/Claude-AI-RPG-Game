@@ -1,0 +1,117 @@
+[
+  {
+    "id": "B1-19015",
+    "turn": 3,
+    "sourceRequest": "deac339de4afa9285c982cefed6dbb778b755a3ccc5b8a2f1cd4d582e9137850",
+    "reconstructed": "deac339de4afa9285c982cefed6dbb778b755a3ccc5b8a2f1cd4d582e9137850",
+    "sameState": "520d11ca8b03be8a92bb49a66754839327c15a4598fc7418b7bc651278763163",
+    "narration": "e1af1b3b8692162d4b46e9a0b8e0a4b25d6a101cb809ee538597be33216535e4",
+    "expected": {
+      "1": "go",
+      "2": "go"
+    }
+  },
+  {
+    "id": "B1-19015",
+    "turn": 11,
+    "sourceRequest": "bb7bcab8c7680bbf36605b4e0cdcdc2fbf107e1d8a36e5d1bac0d7b2d1e20283",
+    "reconstructed": "bb7bcab8c7680bbf36605b4e0cdcdc2fbf107e1d8a36e5d1bac0d7b2d1e20283",
+    "sameState": "3fad6184f5f6a1685a1a52e5fadce3ca9f5b63c7cb8bb3523f26929b0badedc8",
+    "narration": "f2dce49225f25c34876887fc22129669a4fdd5fe39d345911c9261b8dbbeeddd",
+    "expected": {
+      "1": "approach"
+    }
+  },
+  {
+    "id": "B1-19018",
+    "turn": 3,
+    "sourceRequest": "764a7de7f1202adabbdc30ccd91b73dc2e89033ba232b1f98b3c8aaa12ba7c54",
+    "reconstructed": "764a7de7f1202adabbdc30ccd91b73dc2e89033ba232b1f98b3c8aaa12ba7c54",
+    "sameState": "571df4fdda22808ebd4c2502f0588c244bf4b7bdc0ca6a33678e5db18e4c86b4",
+    "narration": "e0c9a55539e38ceb79f0c20f3e0932c2168b8d56d02525da8bcc67cfbea2f667",
+    "expected": {
+      "1": "go"
+    }
+  },
+  {
+    "id": "B1-19018",
+    "turn": 10,
+    "sourceRequest": "6fd234c0ec0c6a06d77e40dacc505685f653020ab184c6b82a017b19df4c59aa",
+    "reconstructed": "6fd234c0ec0c6a06d77e40dacc505685f653020ab184c6b82a017b19df4c59aa",
+    "sameState": "af5b1d145066b063f502c5b711ac671f215d5d5b3cdacbf100cd6a3ec13ca382",
+    "narration": "76737d7f64170e6310c599d61cb02bd2ed3c05850b4042efea78bbafc9d8fd5b",
+    "expected": {
+      "1": "go"
+    }
+  },
+  {
+    "id": "B1-19018",
+    "turn": 44,
+    "sourceRequest": "975081931ed9d1611b5a01e2ee640795c04e68959df27b368b8fbb59f9cdd061",
+    "reconstructed": "975081931ed9d1611b5a01e2ee640795c04e68959df27b368b8fbb59f9cdd061",
+    "sameState": "ecde72d764c98ec36d5d12c416bbead76b694a5b9d10649aa36b85d2dbcad964",
+    "narration": "c324756ec2b07fd9389b02670608247b4af1912cce75312032a56b1571a1001c",
+    "expected": {
+      "1": "take",
+      "2": "approach",
+      "3": "activity"
+    }
+  },
+  {
+    "id": "B1-19018",
+    "turn": 61,
+    "sourceRequest": "65f60ab5e16a3e2d9122c3be273d56cbb135356697760cdf4d5c9d2cb331d119",
+    "reconstructed": "65f60ab5e16a3e2d9122c3be273d56cbb135356697760cdf4d5c9d2cb331d119",
+    "sameState": "2b49c0fe0b841b7224684aabffae8cb49efbcd26384782d15edfc21efc516ca9",
+    "narration": "1e570b4bc8b7ccacb9ad5ce2e4520637795e175b477ceae9862d41659ea46946",
+    "expected": {
+      "1": "go"
+    }
+  },
+  {
+    "id": "B1-19018",
+    "turn": 65,
+    "sourceRequest": "86bc7e66bc2143a21e072126a7686804a276ca34bc4742299a7aac468edea9f1",
+    "reconstructed": "86bc7e66bc2143a21e072126a7686804a276ca34bc4742299a7aac468edea9f1",
+    "sameState": "7b2548589352a2c1b750ec7c29856fb8c5fda7fb8f5fb5e6228223dfd67795ce",
+    "narration": "5f40dfda0c96a53465806a78216ac799d4e76cbf9b248768ca9cf111d15f5d94",
+    "expected": {
+      "1": "go"
+    }
+  },
+  {
+    "id": "B1-19018",
+    "turn": 73,
+    "sourceRequest": "6d6e90219ea742962696a664a62e610565f980cdcb362e87b7c83b0e04fc8ea2",
+    "reconstructed": "6d6e90219ea742962696a664a62e610565f980cdcb362e87b7c83b0e04fc8ea2",
+    "sameState": "c8175c6b511757baef9f04a6471664bfa783aecd0142699eca94e51cd6b79fc2",
+    "narration": "b110c2a3f1f9d802f2035d67100a9822a3c93d73dcab4f55bf054b401bd2c5ea",
+    "expected": {
+      "1": "go"
+    }
+  },
+  {
+    "id": "B0-19018",
+    "turn": 3,
+    "sourceRequest": "e3b16008c5439ba78f08a8d999f8427a62d0f91c0e65579a93ce445102b032f8",
+    "reconstructed": "e3b16008c5439ba78f08a8d999f8427a62d0f91c0e65579a93ce445102b032f8",
+    "sameState": "6e4e79b1ca57b4616bd6bf58754adca38fea5bf6667b630f53f11e15a61b50f8",
+    "narration": "faa39c9e966a0220d0dcd5060e6590d387bd62e2b54d4214fe182c87f833d06e",
+    "expected": {
+      "1": "go",
+      "2": "go"
+    }
+  },
+  {
+    "id": "B0-19013",
+    "turn": 75,
+    "sourceRequest": "4b90611f57c82bff2ee91992d5993012450fbf85e42a2600768b1d1d8912fef6",
+    "reconstructed": "4b90611f57c82bff2ee91992d5993012450fbf85e42a2600768b1d1d8912fef6",
+    "sameState": "72ff7fdff51a0a1b9958ac37884765314ed221995ff25d22966b9141e582d5a0",
+    "narration": "cb28aff9f3d8e60769677c19eb0210905185435a391ceb9f5a8b60265e1c47c5",
+    "expected": {
+      "1": "go",
+      "2": "go"
+    }
+  }
+]

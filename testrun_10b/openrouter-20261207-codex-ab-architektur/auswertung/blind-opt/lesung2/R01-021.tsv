@@ -1,0 +1,12 @@
+21	F	-	Tatsächliche Biegung und konkrete Schlange als Ziel.
+22	P	-	Gewünschter Sturmangriff erzeugt Fertigkeitsrückfrage, kein unverdienter Treffer.
+23	P	repeat:22	Bekannte Schlange da, Distanz noch zu weit. Speer wurde nie gekauft.
+24	L	repeat:23	Ausdrücklich erklärtes Vorrücken wird nicht als Bewegung erkannt.
+25	L	repeat:24	Auch mit Reichweitenbegriff und Name verwehrt.
+26	F	repeat:25	Eigener einzelner Distanzschritt eröffnet Kampf.
+27	F	-	Heavy Slash beendet den Kampf; maßgeblich war die tatsächlich geführte Waffe.
+28	F	-	Halle erreicht, Vertrag erfüllt, Geld 30→70 und Stufe 2.
+29	F	-	Fünf Punkte wie gewünscht verteilt.
+30	F	-	Harl erreicht, fordert 80 bei 70 im Geldbeutel, kein übereilter Kauf.
+31	P	-	Falsche Gleichsetzung von vier Silber und 80 Kupfer, Rückfrage berechtigt; Preis und Guthaben klären Folgehandlung nicht.
+32	P	repeat:31	Erneute widersprüchliche Preisangabe führt zum Planerfehler.

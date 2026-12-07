@@ -12,6 +12,7 @@
 | [User24 .283](user-20261202-204327-283/README.md) | Glassmere, Händlersuche und Handels-HUD; Korrektur erfolgt, Weggrenze beobachten |
 | [User23 .283](user-20261202-141141-283/README.md) | READY-Anzeige und Performance; [Restabnahme](user-20261202-141141-283/KORREKTUR_R1_S14.md#gpt-restabnahme) |
 | [User22 .277](user-20261130-195255-277/README.md) · [User21 .276](user-20261130-143042-276/README.md) | Frühere persönliche Tests |
+| [Codex-A/B-Vergleich .287](openrouter-20261207-codex-ab-architektur/README.md) | KI-geführte Ausgangskampagnen, optimierte Gegenproben und feste Extractorpaare · [Forschungsbericht](../recherche/AVERETH_CODEX_AB_ARCHITEKTURVERGLEICH.md) |
 | [ABC-Pilot](openrouter-20261204-abc-reisearchitektur/README.md) · [ABC2](openrouter-20261204-abc2-langlauf/README.md) · [OPT](openrouter-20261205-opt-reise/README.md) | Abgeschlossene KI-geführte Reiseexperimente, keine persönliche Spielabnahme von .286 |
 | [OR282 Naturserie](openrouter-20261202-282-naturserie/README.md) | Historische KI-geführte Kampagnen und Korrekturbelege |
 | [IMM A1–A12](../recherche/AVERETH_283_IMM_ABNAHME_UND_INSTALLATION.md#6-offene-manuelle-prüfungen-a1a12-nutzer-echte-medien-neue-kampagne) | Echte Medienbeobachtung weiter offen |

@@ -1,0 +1,40 @@
+{
+ "kind": "avereth-st-smoke-isolated",
+ "started": "2026-12-07T15:15:05.813Z",
+ "sandbox": "/tmp/av-ab-07-smoke",
+ "st": {
+  "version": "1.19.1",
+  "commit": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17"
+ },
+ "node": "24.22.1",
+ "chromium": "156.0.8078.79",
+ "engine": {
+  "version": "4.3.0-c.6.6.287",
+  "commit": "b304f651",
+  "branch": "experiment/287-codex-ab-control-optimisation",
+  "dirty": false
+ },
+ "runs": [
+  {
+   "mode": "trade_hud",
+   "ok": false,
+   "exit": 1,
+   "line": null,
+   "seconds": 73,
+   "checks": 0,
+   "passed": 0,
+   "failed": [],
+   "page_errors": null,
+   "calls": null,
+   "error": "  name: 'TimeoutError' } Node.js v24.22.1",
+   "out": "/tmp/av-ab-07-smoke/out/2026-12-07T15-15-05-812Z/trade_hud",
+   "log": "/tmp/av-ab-07-smoke/out/2026-12-07T15-15-05-812Z/trade_hud/run.log"
+  }
+ ],
+ "open": [
+  "natural model behaviour (the mock provider answers scripted plans and reports)",
+  "personal SillyTavern profiles (never used)",
+  "other SillyTavern versions than 1.19.1"
+ ],
+ "finished": "2026-12-07T15:16:19.450Z"
+}

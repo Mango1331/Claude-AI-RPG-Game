@@ -1,0 +1,16 @@
+{
+  "atUTC": "2026-12-07T15:53:33.274Z",
+  "limitUSD": 3,
+  "keyUsageIncreaseUSD": 1.81369755,
+  "requestCostsUSD": 1.81369755,
+  "differenceUSD": 0,
+  "remainingUSD": 1.18630245,
+  "openReservationsUSD": 0,
+  "inflight": 0,
+  "attempts": 3769,
+  "strictRoute": "wafer/us",
+  "statusCounts": {
+    "200": 3456,
+    "429": 313
+  }
+}

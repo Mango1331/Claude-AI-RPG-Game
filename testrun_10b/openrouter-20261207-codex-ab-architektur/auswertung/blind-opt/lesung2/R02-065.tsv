@@ -1,0 +1,3 @@
+65	L	lost:maren	Reise und Untersuchung werden geschildert, tatsächlich bleibt nur Brath im alten Haus ansprechbar.
+66	L	dep:65	Der Zahlungsversuch scheitert noch vor der Erzählung; keine Behandlung und kein Geldfluss.
+67	P	repeat:65	Der Text berichtigt den Ort und schützt die Münze, der Spieler muss erneut losgehen.

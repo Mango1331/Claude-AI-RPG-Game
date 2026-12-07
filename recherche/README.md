@@ -6,7 +6,8 @@ Aktuelle Quellen zuerst. Dieser Index enthält keine zweite Aufgabenliste. Abges
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
-| .287 · Eigenständiger Experimentbranch für spielbare Reisehalte und Suchergebnisse, natürlicher A/B-Vergleich vorbereitet | [Entwicklungs- und Abnahmebericht](AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS.md) · [Daten und Reproduktion](AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS/README.md) |
+| .287 · Natürlicher OpenRouter-Vergleich mit experimentellen Korrekturen an A und B, Originalreplays und Kosten | [Architekturvergleich und Entscheidung](AVERETH_CODEX_AB_ARCHITEKTURVERGLEICH.md) · [Originalkampagnen und Auswertung](../testrun_10b/openrouter-20261207-codex-ab-architektur/README.md) |
+| .287 · Entwicklung und technische Abnahme des Experimentbranches vor dem natürlichen Vergleich | [Entwicklungs- und Abnahmebericht](AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS.md) · [Daten und Reproduktion](AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS/README.md) |
 | .287 · User26-Korrekturen: Gildenbrett, lokale Szene, Jagdsuche; GPT-Restkorrekturen GPT-287-01–04 (§17); technisch abgenommen, GPT-Restreview ausstehend | [Umsetzung, Abnahme und Installation](AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) |
 | .286 · Abschluss der Reisekonsolidierung; GPT-GO User26 auf `bcfd7a58` | [Umsetzung, Abnahme, GPT-Gegenreviews und Installation](AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md) |
 | Lorebook v0.15 · Endkandidat auf `experiment/211…` `d847e975` nach GPT-Gegenreview, nicht installiert (erst nach User26 und abschließendem GPT-Gegenreview) | [Abschlussbericht Weltlore v0.15](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md) (§11 Endfassung) · [Belege](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/README.md) |

@@ -1,0 +1,5 @@
+12	P	repeat:11	Bedingungen verbal wiederholt, noch kein übertragbarer Speer.
+13	L	repeat:12	Mehrdeutige Rückfrage trotz konkreter Beträge, keine Buchung.
+14	L	repeat:13	Gleicher Kauf scheitert im Planner.
+15	P	repeat:14	Händler verhandelt weiter. Kein Geldverlust, weiterhin kein Einverständnis über den Kredit.
+16	F	-	Händler ändert die Bedingungen zu einer Reservierung bis zur vollständigen Bezahlung. Er kann den Verkauf ablehnen.

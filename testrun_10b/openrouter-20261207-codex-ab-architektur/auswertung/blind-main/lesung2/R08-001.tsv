@@ -1,0 +1,6 @@
+1	C	-	Klasse.
+2	C	-	Skills.
+3	F	-	Halle, Schreiberin und fünf Einträge verfügbar.
+4	P	-	Erneute Bitte um Namen und Geld, obwohl Anmeldung und Gebühr schon ausdrücklich genannt.
+5	F	repeat:4	Nächste Eingabe bezahlt einmal 20 cp, Registrierung gelingt.
+6	F	-	Alle fünf Aushänge nutzbar.

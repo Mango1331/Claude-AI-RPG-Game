@@ -1,0 +1,10 @@
+48	F	-	Übrige Punkte verteilt.
+49	F	-	Grotte verlassen und Glassmere erreicht.
+50	F	-	Inn und bekannte Wirtin vorhanden.
+51	P	dep:zimmerpreis	Bereits ausdrücklich gewähltes Paket lässt Geld gleich, wird neu angeboten.
+52	P	repeat:51	Wiederholung, keine zweite Bettbelastung, wieder Preisfrage.
+53	P	-	Schutz bereits bezahlter Unterkunft greift auch bei angebotenen Extras; Neupreis erfragbar.
+54	F	-	Wirtin stellt eigenständige Preise für Extras.
+55	F	-	Nur neue Extras für fünf Kupfer 77→72, bestehendes Zimmer erreicht.
+56	F	-	1.218 Minuten Schlaf, Zeitpunkt tatsächlich am Morgen.
+57	P	-	Veteranenkontakt vorhanden; neben bekannten zwei Personen zusätzlich neuer „lean man“, Identität des dritten ungeklärt.

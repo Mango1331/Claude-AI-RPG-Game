@@ -1,0 +1,118 @@
+✔ .142 host: a clear purchase is booked at once and stays booked after reload (198.013055ms)
+✔ .142 host: a false pay report beside a goods price moves no coin; the open decision is stored (42.200259ms)
+✔ .142 host: a conditional offer is stored but cannot be bought; a later firm offer can (141.760763ms)
+✔ .142 host: a sale through its bid pays once; a thanks beside it pays, the narrated proceeds do not; the same acceptance twice sells once (90.543759ms)
+✖ The requested article at the same counter is a different offer, even when both lines are l1 (49.658492ms)
+✖ A confirmed payment closes only its own contemporaneous plain service quote (11.852822ms)
+✖ An unreadable quoted amount identifies the supported currency in the failed input panel (0.447648ms)
+✖ ENT-346 B1/V5: after a flight the survivor stays where he left it: named in the catalog there, the walk back in goes to it, its kind means it (same individual, same HP, no new creature, no XP or loot for the return); the level is cleared to its guardian (269.50609ms)
+✔ ENT-346 B1: a wandering minion he got away from stays at the place it met him: the line ahead says where, the walk back there goes to it, and its kind there means it (339.464617ms)
+✔ ENT-347 B2: the reset expires the survivor of the renewed level: one note, no death, flight, surrender, loot, XP or clear; no danger on the way through its room, no roster, no return by its kind (233.989361ms)
+✔ ENT-348 B5: the level he stands on at its reset keeps its instance: what is met and cleared there is of that instance; leaving it renews it as a new instance, and its second clear is a clear of another instance (523.826573ms)
+✔ ENT-347/348 R8: the forced renewal of the level he stands on brings a new instance; a foe before his eyes stays while he sees it and expires once he is apart from it; a waiting companion stays as she is (133.912583ms)
+✔ ENT-348: every level instance is drawn once; the reducer reads an older save's run and event from the calendar cycle (nothing rewritten) (0.48897ms)
+✖ Nr. 2/18 (§3.3, N12, GPT-D-02): the thing to recover he wears is his: the contract stays active and READY; the turn-in takes it off and the Guild takes it; the Prüfer refuses a worn thing as a cause of impossibility (155.248185ms)
+✔ Nr. 4 (§6.3, GPT-FG-01, O2-B): the thing is bound only where he finds it: with him, with a person here, or lying in its search area where he is; a report of it elsewhere binds nothing; the Prüfer refuses a binding away from the area (93.412865ms)
+✔ Nr. 5 (§8.4, §5.3; ENT-174, ENT-117): a new notice of a thing the Guild already took, or of one gone for good, is no valid offer: its slot takes the fallback hunt; a thing sold or lying somewhere can still be recovered (138.312867ms)
+✔ Nr. 7 (ENT-351, §4, §6.2): a listing he takes without having read it is read with the acceptance, in event order before it is his; its places are known by that written notice; on arriving at the hall after the arrival (96.500971ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 12
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1784.715987
+
+✖ failing tests:
+
+test at tests/v4/fix142_trade_host.test.js:103:1
+✖ The requested article at the same counter is a different offer, even when both lines are l1 (49.658492ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  49 !== 50
+  
+      at TestContext.<anonymous> (file:///workspace/av287-control/avereth-engine/tests/v4/fix142_trade_host.test.js:112:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 49,
+    expected: 50,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/v4/fix142_trade_host.test.js:121:1
+✖ A confirmed payment closes only its own contemporaneous plain service quote (11.852822ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'open' !== 'accepted'
+  
+      at TestContext.<anonymous> (file:///workspace/av287-control/avereth-engine/tests/v4/fix142_trade_host.test.js:139:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'open',
+    expected: 'accepted',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/v4/fix142_trade_host.test.js:149:1
+✖ An unreadable quoted amount identifies the supported currency in the failed input panel (0.447648ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /copper, silver or gold/i. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///workspace/av287-control/avereth-engine/tests/v4/fix142_trade_host.test.js:151:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /copper, silver or gold/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/v4/r281_dungeon_instance.test.js:93:1
+✖ ENT-346 B1/V5: after a flight the survivor stays where he left it: named in the catalog there, the walk back in goes to it, its kind means it (same individual, same HP, no new creature, no XP or loot for the return); the level is cleared to its guardian (269.50609ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /enter.{0,90}existing ID/i. Input:
+  
+  'level 1 (F): 0 of ? threats dealt with; 2 risen bones — 1 of 2 alive; 1 dead\n' +
+    'If an authorized advance reaches a new chamber, use {new:{name,kind:"interior",parent:"loc.old_crown_catacombs"}} in arrive.at. The departure room ID means the party stayed there. A glimpse alone is no arrival.\n' +
+    'ENGINE ENCOUNTER old_crown_catacombs_c1_l1_e1: mon.old_crown_catacombs_c1_l1_e1_1 · risen bones · dead · 0 HP · Bony strike; mon.old_crown_catacombs_c1_l1_e1_2 · risen bones · alive, last seen at loc.old_crown_catacombs.l1_s1 · 30 HP · Bony strike. Use existing IDs; no new group.'
+  
+      at file:///workspace/av287-control/avereth-engine/tests/v4/r281_dungeon_instance.test.js:107:16
+      at async withForce (file:///workspace/av287-control/avereth-engine/tests/v4/r281_dungeon_instance.test.js:31:126)
+      at async TestContext.<anonymous> (file:///workspace/av287-control/avereth-engine/tests/v4/r281_dungeon_instance.test.js:94:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'level 1 (F): 0 of ? threats dealt with; 2 risen bones — 1 of 2 alive; 1 dead\nIf an authorized advance reaches a new chamber, use {new:{name,kind:"interior",parent:"loc.old_crown_catacombs"}} in arrive.at. The departure room ID means the party stayed there. A glimpse alone is no arrival.\nENGINE ENCOUNTER old_crown_catacombs_c1_l1_e1: mon.old_crown_catacombs_c1_l1_e1_1 · risen bones · dead · 0 HP · Bony strike; mon.old_crown_catacombs_c1_l1_e1_2 · risen bones · alive, last seen at loc.old_crown_catacombs.l1_s1 · 30 HP · Bony strike. Use existing IDs; no new group.',
+    expected: /enter.{0,90}existing ID/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/v4/r281_gr2_anchor.test.js:107:1
+✖ Nr. 2/18 (§3.3, N12, GPT-D-02): the thing to recover he wears is his: the contract stays active and READY; the turn-in takes it off and the Guild takes it; the Prüfer refuses a worn thing as a cause of impossibility (155.248185ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /first discovery.*the old mill ruin/i. Input:
+  
+  `- CONTRACT "The Miller's Sword" (ACTIVE): RECOVER the miller's heirloom sword (not yet found) — partial tier: none | payout 90 cp for the full goal; paid only by the Guild at his turn-in`
+  
+      at file:///workspace/av287-control/avereth-engine/tests/v4/r281_gr2_anchor.test.js:112:16
+      at async withForce (file:///workspace/av287-control/avereth-engine/tests/v4/r281_gr2_anchor.test.js:38:126)
+      at async TestContext.<anonymous> (file:///workspace/av287-control/avereth-engine/tests/v4/r281_gr2_anchor.test.js:108:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `- CONTRACT "The Miller's Sword" (ACTIVE): RECOVER the miller's heirloom sword (not yet found) — partial tier: none | payout 90 cp for the full goal; paid only by the Guild at his turn-in`,
+    expected: /first discovery.*the old mill ruin/i,
+    operator: 'match',
+    diff: 'simple'
+  }

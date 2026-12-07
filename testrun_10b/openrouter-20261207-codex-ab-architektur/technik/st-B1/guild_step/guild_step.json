@@ -1,0 +1,46 @@
+{
+  "archive": "testrun_10b/openrouter-20261205-opt-reise/K1-seed288-explorativ/chat.jsonl.xz",
+  "arrival": {
+    "at": "loc.alderwatch.guild_hall",
+    "inScene": true,
+    "nameSource": null,
+    "end": "applied",
+    "lastPlayer": "\"Thanks,\" I say, and head out of the inn toward the market square to find the Guild hall.",
+    "moves": [
+      "loc.alderwatch.main_street_of_alderwatch",
+      "loc.alderwatch.guild_hall"
+    ],
+    "errors": 0
+  },
+  "loaded": {
+    "at": "loc.alderwatch.guild_hall",
+    "inScene": true,
+    "nameSource": null,
+    "end": "applied",
+    "lastPlayer": "\"Thanks,\" I say, and head out of the inn toward the market square to find the Guild hall.",
+    "moves": [
+      "loc.alderwatch.main_street_of_alderwatch",
+      "loc.alderwatch.guild_hall"
+    ],
+    "errors": 0
+  },
+  "after": {
+    "at": "loc.alderwatch.guild_hall",
+    "inScene": true,
+    "nameSource": "told:pc",
+    "end": "applied",
+    "lastPlayer": "My name is Alaric Red. I speak to Clerk. (Target: Clerk, npc.alderwatch_guild_scribe.)",
+    "moves": [],
+    "errors": 0
+  },
+  "checks": {
+    "originalOrder": true,
+    "twoMoves": true,
+    "originalExtraction": true,
+    "clerkAtDestination": true,
+    "reloadBeforeMeeting": true,
+    "addressableAfterReload": true,
+    "correctTarget": true,
+    "introductionReachedClerk": true
+  }
+}

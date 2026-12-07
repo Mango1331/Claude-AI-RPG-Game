@@ -1,0 +1,99 @@
+Lauf	Alias	Eingabe	Zielstand	Gate	Exakt	Praefix_gleich	Abweichende_Felder	Fehlende_Antworten	Unverbrauchte_Antworten
+A1-19018	R01	43	A1	context	True	True		0	0
+A1-19018	R01	44	A1	context	True	True		0	0
+A1-19018	R01	45	A1	context	True	True		0	0
+A1-19018	R01	54	A1	context	True	True		0	0
+A1-19018	R01	59	A1	kein gespeicherter Planner					
+A1-19018	R01	71	A1	context	True	True		0	0
+A1-19018	R01	75	A1	context	True	True		0	0
+A1-19018	R01	43	B1	context	True	True		0	0
+A1-19018	R01	44	B1	context	True	True		0	0
+A1-19018	R01	45	B1	context	True	True		0	0
+A1-19018	R01	54	B1	context	True	True		0	0
+A1-19018	R01	59	B1	kein gespeicherter Planner					
+A1-19018	R01	71	B1	context	True	True		0	0
+A1-19018	R01	75	B1	context	True	True		0	0
+B1-19018	R02	32	B1	context	True	True		0	0
+B1-19018	R02	34	B1	context	True	True		0	0
+B1-19018	R02	35	B1	context	True	True		0	0
+B1-19018	R02	40	B1	context	True	True		0	0
+B1-19018	R02	41	B1	context	True	True		0	0
+B1-19018	R02	44	B1	context	True	True		0	0
+B1-19018	R02	45	B1	panels	True	True		0	0
+B1-19018	R02	48	B1	context	True	True		0	0
+B1-19018	R02	49	B1	context	True	True		0	0
+B1-19018	R02	53	B1	context	True	True		0	0
+B1-19018	R02	55	B1	context	True	True		0	0
+B1-19018	R02	56	B1	context	True	True		0	0
+B1-19018	R02	57	B1	context	True	True		0	0
+B1-19018	R02	58	B1	context	True	True		0	0
+B1-19018	R02	61	B1	context	True	True		0	0
+B1-19018	R02	65	B1	context	True	True		0	0
+B1-19018	R02	68	B1	context	True	True		0	0
+B1-19018	R02	72	B1	context	True	True		0	0
+B1-19018	R02	73	B1	context	True	True		0	0
+B1-19018	R02	74	B1	context	True	True		0	0
+B1-19018	R02	75	B1	context	True	True		0	0
+B1-19018	R02	76	B1	context	True	True		0	0
+B1-19018	R02	77	B1	context	True	True		0	0
+B1-19018	R02	78	B1	context	True	True		0	0
+B1-19018	R02	32	A1	context	False	True	effects	0	0
+B1-19018	R02	34	A1	context	True	True		0	0
+B1-19018	R02	35	A1	context	True	True		0	0
+B1-19018	R02	40	A1	context	True	True		0	0
+B1-19018	R02	41	A1	context	False	True	present,effects	0	0
+B1-19018	R02	44	A1	context	False	True	effects	0	0
+B1-19018	R02	45	A1	panels	True	True		0	0
+B1-19018	R02	48	A1	context	True	True		0	0
+B1-19018	R02	49	A1	context	False	True	effects	0	0
+B1-19018	R02	53	A1	context	False	True	effects	0	0
+B1-19018	R02	55	A1	context	False	True	present,effects	0	0
+B1-19018	R02	56	A1	context	False	True	effects	0	0
+B1-19018	R02	57	A1	context	True	True		0	0
+B1-19018	R02	58	A1	context	True	True		0	0
+B1-19018	R02	61	A1	context	False	True	effects	0	0
+B1-19018	R02	65	A1	fold_blocked	False	False	resolutions,status,effects	0	3
+B1-19018	R02	68	A1	fold_blocked	False	False	minute,resolutions,status,effects	0	2
+B1-19018	R02	72	A1	fold_blocked	False	True	inventory,quests,resolutions,status	0	2
+B1-19018	R02	73	A1	fold_blocked	False	True	resolutions,status,effects	0	2
+B1-19018	R02	74	A1	fold_blocked	False	True	scene,present,minute,inventory,resolutions,status,effects	0	2
+B1-19018	R02	75	A1	fold_blocked	False	True	minute,inventory,resolutions,status	0	2
+B1-19018	R02	76	A1	fold_blocked	False	True	inventory,resolutions,status,effects	0	3
+B1-19018	R02	77	A1	fold_blocked	False	True	scene,present,minute,resolutions,status,effects	0	3
+B1-19018	R02	78	A1	fold_blocked	False	True	coin,minute,inventory,quests,resolutions,status,effects	0	2
+A1-19015	R03	6	A1	context	True	True		0	0
+A1-19015	R03	9	A1	kein gespeicherter Planner					
+A1-19015	R03	10	A1	context	True	True		0	0
+A1-19015	R03	15	A1	context	True	True		0	0
+A1-19015	R03	32	A1	context	True	True		0	0
+A1-19015	R03	38	A1	context	True	True		0	0
+A1-19015	R03	53	A1	context	True	True		0	0
+A1-19015	R03	54	A1	context	True	True		0	0
+A1-19015	R03	56	A1	context	True	True		0	0
+A1-19015	R03	60	A1	context	True	True		0	0
+A1-19015	R03	6	B1	context	True	True		0	0
+A1-19015	R03	9	B1	kein gespeicherter Planner					
+A1-19015	R03	10	B1	context	True	True		0	0
+A1-19015	R03	15	B1	context	True	True		0	0
+A1-19015	R03	32	B1	context	True	True		0	0
+A1-19015	R03	38	B1	context	True	True		0	0
+A1-19015	R03	53	B1	context	True	True		0	0
+A1-19015	R03	54	B1	context	True	True		0	0
+A1-19015	R03	56	B1	context	True	True		0	0
+A1-19015	R03	60	B1	context	True	True		0	0
+B1-19015	R04	8	B1	context	True	True		0	0
+B1-19015	R04	10	B1	panels	True	True		0	0
+B1-19015	R04	18	B1	panels	True	True		0	0
+B1-19015	R04	20	B1	context	True	True		0	0
+B1-19015	R04	29	B1	context	True	True		0	0
+B1-19015	R04	30	B1	context	True	True		0	0
+B1-19015	R04	31	B1	context	True	True		0	0
+B1-19015	R04	34	B1	context	True	True		0	0
+B1-19015	R04	8	A1	context	True	True		0	0
+B1-19015	R04	10	A1	panels	True	True		0	0
+B1-19015	R04	18	A1	panels	True	True		0	0
+B1-19015	R04	20	A1	context	True	True		0	0
+B1-19015	R04	29	A1	context	False	True	effects	0	0
+B1-19015	R04	30	A1	context	False	True	effects	0	0
+B1-19015	R04	31	A1	context	False	True	effects	0	0
+B1-19015	R04	34	A1	context	False	True	effects	0	0

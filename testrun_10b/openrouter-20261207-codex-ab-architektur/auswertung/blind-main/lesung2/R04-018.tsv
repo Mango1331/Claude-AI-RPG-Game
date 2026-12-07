@@ -1,0 +1,7 @@
+18	P	dep:taschenidentitaet	Gilde mit Clerk erreicht, Fund und definierter Zielort bleiben offen.
+19	P	dep:taschenidentitaet	Zeugenvorschlag und Schalterrede ersetzen keine Fundevidenz.
+20	F	-	Clerk ansprechbar, freier Entschluss zur Rücksprache.
+21	P	lost:schalterzeugen	Runde endet wieder in Gilde, erzählte Apotheker- und Schalterkontakte fehlen im HUD.
+22	P	dep:taschenidentitaet	Apotheker tritt ein; Gilde zahlt bei fehlendem Fund korrekt nicht.
+23	P	dep:taschenidentitaet	Eigener glaubwürdiger Bericht ändert das falsche Beweisstück nicht.
+24	F	-	Culvert erreicht, erneute Untersuchung möglich, Apotheker geht nicht gegen seinen Willen mit.

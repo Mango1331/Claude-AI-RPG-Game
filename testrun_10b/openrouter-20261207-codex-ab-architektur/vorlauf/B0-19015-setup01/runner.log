@@ -1,0 +1,3 @@
+[13:49:11] preflight: http://127.0.0.1:8791/r/B0-19015/api/v1/models offers 428 model(s), "z-ai/glm-5.3-flash" among them
+Fehler: OpenRouter fixed-route preflight failed (HTTP 429: Provider returned error). No fallback or degraded reasoning was enabled.
+(Voraussetzungen prüfen: npm run live:st:check)

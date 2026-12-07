@@ -1,0 +1,7 @@
+40	F	-	Gewählte Furt ist erreicht, der sichtbare Zustand des Steins lässt sich melden.
+41	F	-	Bericht am alten Schalter schließt Auftrag ab und bringt 30 Kupfer.
+42	F	-	Spuren können als Zusatz berichtet werden, kein zweiter Lohn.
+43	P	-	Laden und Händler werden erreicht, der zweite Speer ist bei 52 Kupfern nicht erworben.
+44	P	false:spear	Der Text behauptet ausdrücklich die schon bezahlte Übergabe, im Besitz ist nur der frühere 48er-Speer. Rüstungsangebot eröffnet eine echte Wahl.
+45	F	-	Der Gambeson ist getragenes Eigentum und einmalig für 48 abgerechnet.
+46	F	-	Der Streit endet, der Junge bleibt für ein Gespräch vor Ort.

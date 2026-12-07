@@ -1,0 +1,117 @@
+{
+  "key": "B0-19014",
+  "run": "20261207-134950Z-roadside_livelihood",
+  "seed": 19014,
+  "end": {
+    "kind": "harness",
+    "why": "player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent."
+  },
+  "inputs": 2,
+  "roles": {
+    "preflight": {
+      "attempts": 2,
+      "successful": 1,
+      "non200": 1,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 19,
+      "cached": 0,
+      "completion": 3,
+      "reasoning": 0,
+      "cost": 0.00000135,
+      "missing": {}
+    },
+    "player": {
+      "attempts": 3,
+      "successful": 2,
+      "non200": 1,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 3782,
+      "cached": 1024,
+      "completion": 90,
+      "reasoning": 9,
+      "cost": 0.00017438,
+      "missing": {}
+    }
+  },
+  "gameHostCalls": 0,
+  "payableIdentified": 3,
+  "unpriced": 2,
+  "billed": 0.00017573,
+  "stillReserved": 0,
+  "sample": {
+    "visible": {
+      "n": 0,
+      "median": null,
+      "p90": null,
+      "max": null
+    },
+    "usable": {
+      "n": 2,
+      "median": 600,
+      "p90": 652,
+      "max": 652
+    },
+    "usableNarrator": {
+      "n": 0,
+      "median": null,
+      "p90": null,
+      "max": null
+    },
+    "player": {
+      "n": 2,
+      "median": 879,
+      "p90": 883,
+      "max": 883
+    },
+    "longest": [
+      {
+        "turn": 1,
+        "reply": "system",
+        "submit": 1796651420789,
+        "visible": null,
+        "usable": 652,
+        "runner": 2845,
+        "player": 875
+      },
+      {
+        "turn": 2,
+        "reply": "system",
+        "submit": 1796651426538,
+        "visible": null,
+        "usable": 548,
+        "runner": 2681,
+        "player": 883
+      }
+    ]
+  },
+  "times": [
+    {
+      "turn": 1,
+      "reply": "system",
+      "submit": 1796651420789,
+      "visible": null,
+      "usable": 652,
+      "runner": 2845,
+      "player": 875
+    },
+    {
+      "turn": 2,
+      "reply": "system",
+      "submit": 1796651426538,
+      "visible": null,
+      "usable": 548,
+      "runner": 2681,
+      "player": 883
+    }
+  ],
+  "host": {
+    "pageErrors": [],
+    "serverErrors": [],
+    "saveNotes": [
+      "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+    ],
+    "safeContinuations": 0
+  }
+}

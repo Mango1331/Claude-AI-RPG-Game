@@ -1,0 +1,359 @@
+{
+ "B2": {
+  "judgements": {
+   "inputs": 8,
+   "players": 8,
+   "C": 2,
+   "playedMinutes": 40,
+   "newPlaces": 3,
+   "arrivalEvents": 2,
+   "openSearchOutcomes": 0,
+   "searchesWithNamedFind": 0,
+   "P": 1,
+   "movementIntent": 3,
+   "move_P": 1,
+   "searchIntent": 2,
+   "travelTurns": 3,
+   "F": 2,
+   "move_F": 2,
+   "movementBookedTurns": 2,
+   "boardShown": 1,
+   "L": 3,
+   "interactionIntent": 3,
+   "repeat": 2
+  },
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "successful": 1,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 1,
+    "cost": 1.35e-06
+   },
+   "player": {
+    "attempts": 14,
+    "successful": 9,
+    "non200": 5,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 24434,
+    "cached": 8384,
+    "completion": 517,
+    "reasoning": 70,
+    "cost": 0.001112972
+   },
+   "plan": {
+    "attempts": 10,
+    "successful": 9,
+    "non200": 1,
+    "repair": 3,
+    "recovery": 0,
+    "prompt": 127790,
+    "cached": 95552,
+    "completion": 1118,
+    "reasoning": 463,
+    "cost": 0.005477340000000001
+   },
+   "narrator": {
+    "attempts": 3,
+    "successful": 3,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 34634,
+    "cached": 6656,
+    "completion": 1595,
+    "reasoning": 72,
+    "cost": 0.001741452
+   },
+   "extract": {
+    "attempts": 3,
+    "successful": 3,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 44976,
+    "cached": 12800,
+    "completion": 2233,
+    "reasoning": 835,
+    "cost": 0.002287064
+   },
+   "board": {
+    "attempts": 2,
+    "successful": 2,
+    "non200": 0,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 8098,
+    "cached": 3072,
+    "completion": 2973,
+    "reasoning": 172,
+    "cost": 0.0008840759999999999
+   }
+  },
+  "visits": {
+   "all": {
+    "local": 13,
+    "missing": 13,
+    "sequential": 13,
+    "all-refusals": 7,
+    "inputs": 2
+   },
+   "reported-arrival": {
+    "local": 13,
+    "missing": 13,
+    "sequential": 13,
+    "all-refusals": 7,
+    "inputs": 2
+   },
+   "travel": {
+    "local": 13,
+    "missing": 13,
+    "sequential": 13,
+    "all-refusals": 7,
+    "inputs": 2
+   }
+  },
+  "cost": 0.011504254,
+  "samples": {
+   "visible": {
+    "n": 3,
+    "median": 10412,
+    "p90": 28840,
+    "max": 28840
+   },
+   "usable": {
+    "n": 8,
+    "median": 5511.5,
+    "p90": 35442,
+    "max": 35442
+   },
+   "narratorUsable": {
+    "n": 3,
+    "median": 26281,
+    "p90": 35442,
+    "max": 35442
+   },
+   "player": {
+    "n": 8,
+    "median": 2456.5,
+    "p90": 8318,
+    "max": 8318
+   }
+  }
+ },
+ "B1": {
+  "judgements": {
+   "inputs": 80,
+   "players": 80,
+   "C": 3,
+   "playedMinutes": 1613,
+   "newPlaces": 11,
+   "arrivalEvents": 19,
+   "openSearchOutcomes": 0,
+   "searchesWithNamedFind": 1,
+   "F": 54,
+   "movementIntent": 42,
+   "move_F": 23,
+   "searchIntent": 17,
+   "travelTurns": 32,
+   "movementBookedTurns": 17,
+   "interactionIntent": 51,
+   "boardShown": 4,
+   "turnsMoney": 5,
+   "transactionTurns": 5,
+   "freshSearchRolls": 8,
+   "successfulSearches": 1,
+   "P": 18,
+   "move_P": 17,
+   "repeat": 15,
+   "dep": 5,
+   "L": 5,
+   "dungeonEventTurns": 6,
+   "false": 1,
+   "move_L": 2
+  },
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "successful": 1,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 13,
+    "reasoning": 11,
+    "cost": 3.19e-06
+   },
+   "player": {
+    "attempts": 108,
+    "successful": 98,
+    "non200": 10,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 348302,
+    "cached": 104576,
+    "completion": 8838,
+    "reasoning": 1770,
+    "cost": 0.016150299999999996
+   },
+   "plan": {
+    "attempts": 82,
+    "successful": 77,
+    "non200": 5,
+    "repair": 2,
+    "recovery": 0,
+    "prompt": 1077617,
+    "cached": 857152,
+    "completion": 10445,
+    "reasoning": 5015,
+    "cost": 0.04632464200000001
+   },
+   "board": {
+    "attempts": 3,
+    "successful": 3,
+    "non200": 0,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 11657,
+    "cached": 0,
+    "completion": 4764,
+    "reasoning": 910,
+    "cost": 0.0013661699999999999
+   },
+   "narrator": {
+    "attempts": 80,
+    "successful": 72,
+    "non200": 8,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 942725,
+    "cached": 330368,
+    "completion": 33705,
+    "reasoning": 7109,
+    "cost": 0.045465802000000013
+   },
+   "extract": {
+    "attempts": 77,
+    "successful": 74,
+    "non200": 3,
+    "repair": 2,
+    "recovery": 0,
+    "prompt": 1213671,
+    "cached": 929472,
+    "completion": 47426,
+    "reasoning": 27919,
+    "cost": 0.05877109400000001
+   }
+  },
+  "visits": {
+   "all": {
+    "local": 157,
+    "explicit": 86,
+    "explicit-bound": 86,
+    "invalid-visit": 16,
+    "scene-refused": 16,
+    "all-refusals": 35,
+    "explicit-passed-visit-check": 70,
+    "missing": 71,
+    "sequential": 71,
+    "inputs": 58
+   },
+   "no-arrival": {
+    "local": 115,
+    "explicit": 47,
+    "explicit-bound": 47,
+    "invalid-visit": 9,
+    "scene-refused": 9,
+    "all-refusals": 26,
+    "explicit-passed-visit-check": 38,
+    "missing": 68,
+    "sequential": 68,
+    "inputs": 43
+   },
+   "reported-arrival": {
+    "local": 42,
+    "explicit": 39,
+    "explicit-bound": 39,
+    "explicit-passed-visit-check": 32,
+    "all-refusals": 9,
+    "invalid-visit": 7,
+    "scene-refused": 7,
+    "missing": 3,
+    "sequential": 3,
+    "inputs": 15
+   },
+   "travel": {
+    "local": 78,
+    "explicit": 61,
+    "explicit-bound": 61,
+    "explicit-passed-visit-check": 48,
+    "missing": 17,
+    "sequential": 17,
+    "all-refusals": 17,
+    "invalid-visit": 13,
+    "scene-refused": 13,
+    "inputs": 26
+   },
+   "two-chosen-legs": {
+    "local": 6,
+    "explicit": 6,
+    "explicit-bound": 6,
+    "explicit-passed-visit-check": 6,
+    "all-refusals": 1,
+    "inputs": 2
+   },
+   "two-reported-arrivals": {
+    "local": 6,
+    "explicit": 6,
+    "explicit-bound": 6,
+    "explicit-passed-visit-check": 6,
+    "all-refusals": 1,
+    "inputs": 2
+   },
+   "refused-arrival": {
+    "local": 8,
+    "explicit": 8,
+    "explicit-bound": 8,
+    "invalid-visit": 6,
+    "scene-refused": 6,
+    "all-refusals": 6,
+    "explicit-passed-visit-check": 2,
+    "inputs": 3
+   }
+  },
+  "cost": 0.16808119800000004,
+  "samples": {
+   "visible": {
+    "n": 72,
+    "median": 8588.0,
+    "p90": 15929,
+    "max": 55194
+   },
+   "usable": {
+    "n": 80,
+    "median": 13272.5,
+    "p90": 29182,
+    "max": 61279
+   },
+   "narratorUsable": {
+    "n": 72,
+    "median": 15283.5,
+    "p90": 29845,
+    "max": 61279
+   },
+   "player": {
+    "n": 80,
+    "median": 1875.0,
+    "p90": 3956,
+    "max": 8055
+   }
+  }
+ }
+}

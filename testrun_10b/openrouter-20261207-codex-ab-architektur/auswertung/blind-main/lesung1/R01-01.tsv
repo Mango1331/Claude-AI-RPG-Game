@@ -1,0 +1,26 @@
+1	C	Klasse gewählt, Skills offen.
+2	C	Skills bestätigt, Aufbruch frei.
+3	WS	Halle gesucht und erreicht, Schalter und Brett warten.
+4	WK	Zum Schalter und nach Anmeldung/Arbeit fragen, mehrere konkrete Aufträge werden lesbar.
+5	K	Gebühr für Mitgliedschaft selbst angeboten, Register und Gildenstatus erwarten.
+6	K	Schlangenauftrag annehmen, Weg zum Jagdgebiet frei.
+7	W	Zum Straßenrand über das Kanalviertel, frische Spuren am Graben.
+8	WSJ	Spur bis Graben verfolgen, erste Schlange sichtbar. Keine fortgesetzte Individualsichtung.
+9	K	Schlag vom Ufer, System fragt nach Skill, muss erneut gesendet werden.
+10	K	Basic Attack vom Ufer, zu weit entfernt. Distanz schließen ist eine echte neue Wahl.
+11	WK	Abstand schließen und angreifen, Schlange erledigt, Fangzahn und Rückkehr angeboten.
+12	WK	Zur Halle und Auftrag abgeben, Schreiber zahlt drei Silber.
+13	K	Freie Attributpunkte verteilen, STR und VIT bestätigt.
+14	K	Schreiber nach weiteren Aufträgen fragen, Wolfsjagd oder Mühle werden angeboten.
+15	K	Wolfsauftrag annehmen und nach Weg fragen, Fernway und Osttor sind nächste Ziele.
+16	W	Über Osttor zur Schäferei, Harsk bittet um den Gildenschein.
+17	K	Schein zeigen und nach Fundort fragen, Harsk erklärt die Spuren am Steinwall.
+18	WSJ	Wall abgehen und Wolfszeichen prüfen, Farnspur und Antwort an Harsk. Suche nach Spuren.
+19	K	Harsk zu Herde und Wolfsrevier befragen, die Hunde zeigen Bewegung am anderen Ende.
+20	WSKJ	Harsk Bescheid geben und mit Schild dem Lauf folgen, Körper im Farn bleibt verdeckt. Erste Suche nach diesem Rudel.
+21	WK	In den bewegten Farn vorstoßen, System fordert Angriffsziel. Spieler muss das Vorgehen wechseln.
+22	SJ	Abwarten und beobachten, verborgenes Tier scheint sich zu entfernen. Noch kein Abschuss.
+23	WK	Zur Schäferei und Lauerplatz besprechen, ein jüngerer Schäfer bietet Hilfe unter Bedingungen.
+24	WK	Hilfe annehmen, mit Lampe und Horn Stellung am Durchlass beziehen. Beider Aufgaben sind erzählerisch verständlich.
+25	SJ	Auf Horn und Wölfe warten, zweiter Wolf tritt in den Durchlass und kommt direkt auf ihn zu. Angreifbares Tier erwartet.
+26	KSJ	Den nahenden Wolf angreifen, danach falls möglich nach weiteren sehen. System nennt nur zwei Menschen als Ziele. Eindeutige erzählte Nähe und verlorener Angriff. Bedingte Folgesuche vor belegtem örtlichem Abschuss.

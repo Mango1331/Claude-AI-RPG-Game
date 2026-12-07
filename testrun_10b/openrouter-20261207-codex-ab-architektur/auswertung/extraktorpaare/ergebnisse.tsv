@@ -1,0 +1,21 @@
+source	turn	arm	go	local	explicit	missing	invalid	rawStops	calls	repairs	recoveries	applied	cost	scene	present	targets
+B0-19013	75	B1	2	4	3	1	2	8	2	1	0	1	0.0016828519999999999	loc.the_second_weir_culvert.culvert_tunnel	pc	
+B0-19013	75	B2	2	5	0	5	0	0	1	0	0	1	0.000894522	loc.the_second_weir_culvert.culvert_tunnel	pc	
+B0-19018	3	B1	2	2	2	0	0	2	1	0	0	1	0.000684838	loc.glassmere.guild_hall	pc	
+B0-19018	3	B2	2	2	0	2	0	0	1	0	0	1	0.000714786	loc.glassmere.guild_hall	pc npc.glassmeredesk_clerk	npc.glassmeredesk_clerk
+B1-19015	11	B1	0	4	1	3	2	1	1	0	0	1	0.000777504	loc.glassmere.verge	pc	
+B1-19015	11	B2	0	3	0	3	0	0	2	1	0	1	0.00152488	loc.glassmere.verge	pc	
+B1-19015	3	B1	2	5	2	3	0	2	1	0	0	1	0.000727734	loc.glassmere.guild_hall	pc npc.glassmere_counter_clerk	
+B1-19015	3	B2	2	4	0	4	0	0	1	0	0	1	0.000747138	loc.glassmere.guild_hall	pc npc.glassmere_clerk	npc.glassmere_clerk
+B1-19018	10	B1	1	2	0	2	0	0	1	0	0	1	0.00084066	realm.caelreth.the_town_sheepwash_at_the_millstream_lane_end_of_the_verge	pc	
+B1-19018	10	B2	1	2	0	2	0	0	1	0	0	1	0.000802812	realm.caelreth.the_town_sheepwash_at_the_millstream_lane_end_of_the_verge	pc npc.sheepwash_boy	
+B1-19018	3	B1	1	5	5	0	0	6	1	0	0	1	0.000744522	loc.glassmere.guild_hall	pc npc.glassmere_clerk	npc.glassmere_clerk
+B1-19018	3	B2	1	5	0	5	0	0	1	0	0	1	0.000753378	loc.glassmere.guild_hall	pc npc.glassmereclerk	npc.glassmereclerk
+B1-19018	44	B1	0	3	0	3	0	0	1	0	0	1	0.00090787	realm.caelreth.the_reedfield_culvert_where_the_dyers_drain_passes_under_the_floodbank	pc mon.leech_sill mon.c1 mon.monc3 mon.c_leech4	mon.c_leech4
+B1-19018	44	B2	0	4	0	4	0	0	1	0	0	1	0.00088851	realm.caelreth.the_reedfield_culvert_where_the_dyers_drain_passes_under_the_floodbank	pc mon.leech_sill mon.c1 mon.monc3 mon.monleech4	mon.monleech4
+B1-19018	61	B1	1	5	5	0	5	5	1	0	0	1	0.000835462	loc.braths_place	pc	
+B1-19018	61	B2	1	6	0	6	0	0	1	0	0	1	0.000883446	loc.braths_dyers_house	pc npc.hask npc.brath	npc.brath
+B1-19018	65	B1	1	4	4	0	0	5	1	0	0	1	0.000856578	loc.marens_house	pc npc.maren	npc.maren
+B1-19018	65	B2	1	3	0	3	0	0	1	0	0	1	0.000788066	loc.braths_dyers_house.marens_physicker_house	pc npc.maren	npc.maren
+B1-19018	73	B1	1	2	2	0	2	2	1	0	0	1	0.000962162	loc.the_first_fold_past_the_town_verge	pc	
+B1-19018	73	B2	1	4	0	4	0	0	1	0	0	1	0.000930842	loc.the_first_fold_past_the_verge	pc npc.foldfarmer	npc.foldfarmer

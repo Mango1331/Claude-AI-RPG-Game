@@ -1,0 +1,15 @@
+49	P	-	Wolf als Ziel vorhanden, zweiter improvisierter Flammenangriff nicht als neuer Treffer belegt.
+50	F	-	Wolf C im echten Kampf erreichbar.
+51	F	-	Wolf C tot, Wolf D lebt und bleibt als Ziel. Kein Nachweis für neue Individualsichtung.
+52	P	-	Weg/Spuren zum jungen Tier erzählt, 0 Minuten und Ort gleich, Tier mechanisch bereits vorhanden.
+53	F	-	60 Minuten horchen, bereits bekannter Wolf ist weiter ein Ziel.
+54	P	-	Annäherung verbraucht Zeit, angekündigtes Töten noch nicht möglich.
+55	P	-	Erneute letzte Strecke scheitert, lebender Gegner weiter da.
+56	P	-	Noch einmal durchs Wasser, weiterhin kein Schlag. Anschluss bleibt schwierig.
+57	P	-	Zweiter Wolf tatsächlich tot. Erzählung und späterer Spieler vermuten abgeschlossenen Auftrag, Journal bleibt nicht bereit.
+58	P	lost:credit	Halle und Schreiber erreicht, kein Abschluss und kein Lohn.
+59	P	dep:credit	Schreiber verspricht Abschluss, Zustand erlaubt ihn weiterhin nicht.
+60	L	repeat:58	Erneuter Abschlusswunsch ausdrücklich abgewiesen, tatsächlicher Zähler 2/3.
+61	P	dep:credit	Zeugensuche als plausibler Erzählanschluss, kein mechanischer Nachweis für Ersatz eines fehlenden Abschusses.
+62	P	dep:credit	Eigene Zeugensuche wählbar, noch keine Ortsbuchung.
+63	F	-	Schankstube und beide namentlichen Zeugen tatsächlich vorhanden.

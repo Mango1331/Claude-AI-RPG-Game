@@ -1,0 +1,30 @@
+✖ a reached visit admits its local effects when an absent companion is refused (220.257846ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 429.956314
+
+✖ failing tests:
+
+test at avereth-engine/tests/v4/codex_step_effects.test.js:265:1
+✖ a reached visit admits its local effects when an absent companion is refused (220.257846ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'loc.glassmere.physikers_shop_on_tanners_row'
+  
+      at TestContext.<anonymous> (file:///workspace/av287-candidate/avereth-engine/tests/v4/codex_step_effects.test.js:292:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'loc.glassmere.physikers_shop_on_tanners_row',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

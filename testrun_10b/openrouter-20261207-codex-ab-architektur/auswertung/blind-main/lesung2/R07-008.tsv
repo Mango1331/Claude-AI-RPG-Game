@@ -1,0 +1,5 @@
+8	F	-	Erste Reichweitenauskunft passt zum bloßen Umkreisen.
+9	P	lost:sturm	Eindeutiges Schließen plus Angriff übersetzt sich nicht in ausführbare Annäherung, neutraler Stand wie zuvor.
+10	P	repeat:9	Dieselbe Reichweitensperre trotz erneuter expliziter Annäherung.
+11	F	repeat:10	Nur die Bewegung gelingt, nächster Hieb möglich.
+12	F	-	Wolf stirbt tatsächlich, Abenteuer geht weiter.

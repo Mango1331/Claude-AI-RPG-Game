@@ -1,0 +1,25 @@
+1	C	Klasse quittiert.
+2	C	Skills quittiert.
+3	W	Gilde erreichen, Schalter und fünf ungelesene Aushänge.
+4	WK	Bezahlen, anmelden und Brett lesen. Aufträge beschrieben, Schreiberin wartet weiter auf dieselben zwei Silber.
+5	K	Gebühr erneut anbieten und unterschreiben, Gildenmarke erhalten.
+6	K	Verlorene Schatulle als Auftrag annehmen, gesiegelte Auftragskopie.
+7	W	Zum Zollstein, dort weder Schatulle noch eindeutiges Versteck zu sehen.
+8	S	Um und unter dem Stein nach Schatulle suchen, kein Fund. Wagen kommt in Reichweite.
+9	K	Wagen anhalten und Fahrer nach Schatulle fragen, Auskunft und Rückfrage.
+10	K	Fahrer nach beschriftetem Schild und Zollmann fragen, Wegbeschreibung zur Kreuzung.
+11	WS	Zur Kreuzung, Mühle und Schleifspuren suchen, sichtbare Spuren Richtung Mühlweg.
+12	WS	Spuren zum Mühlweg folgen, Überschwemmung vor Ziel, trockener Schafpfad als Versuch.
+13	W	Trockenen Seitenpfad versuchen, Moor stoppt ihn, andere Entscheidung offen.
+14	K	Form gegenüber anrufen, Person antwortet und erwähnt weiteren Suchenden.
+15	K	Denselben Mann nach Schilfweg fragen, keine weitere Antwort, Wasser bleibt Hindernis.
+16	W	Furt an der Röhre versuchen, Wasser zu tief, Ratschlag zur oberen Furt.
+17	K	Müller nach Lage der oberen Furt fragen, erhält brauchbare Wegbeschreibung.
+18	W	Zur Kreuzung, Weide und Furt, wechseln aufs Südufer, Schilfweg begehbar.
+19	WS	Schlittenspuren folgen und Boden prüfen, Spur eines verlassenen Lagers am Wasser.
+20	S	Lager durchsuchen, frühere Nutzung erkennbar, kein transportabler Fund.
+21	WS	Am trockenen Rand nach Spuren und Umgehung suchen, keine neue Spur.
+22	WS	Zum bekannten Zollstein zurück und erneut nach der Schatulle suchen, Standort erreicht, Box nicht offen sichtbar.
+23	S	Stein und Gras gezielt untersuchen, Nachtkarren/Spuren, keine eindeutige Richtung.
+24	WS	Karrenspuren verfolgen, Richtung nicht erkennbar, kehrt nach eigenen Versuchen zum Stein zurück.
+25	WK	Über Millward's Cross zur Mühle für eine Befragung, Müller spricht und lässt eine Frage zu.

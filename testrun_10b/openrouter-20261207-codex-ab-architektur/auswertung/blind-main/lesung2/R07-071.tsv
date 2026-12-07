@@ -1,0 +1,10 @@
+71	F	-	Status zeigt korrekt den inaktiven Kampf.
+72	L	dep:60,repeat:60	Erneuter Angriff ohne mechanisch anwesenden Käfer.
+73	F	-	Ausgang erreicht.
+74	P	dep:60,	false:schlag Kammer erreicht, erzählter Erstschlag ohne verfügbares Opfer oder Kampfrunde.
+75	L	repeat:74	Zweiter Schlag an erzählter Wunde bleibt ohne Ziel.
+76	L	repeat:74	Präzisierung repariert das fehlende Ziel nicht.
+77	F	-	Der Kampfstatus zeigt die tatsächliche Lage.
+78	L	repeat:74	Erneuter Anlauf endet in Fertigkeitsrückfrage.
+79	L	repeat:78	Klärung beantwortet, weiterhin kein Ziel.
+80	L	repeat:79	Auch mit dem benannten Raum kein Ziel.

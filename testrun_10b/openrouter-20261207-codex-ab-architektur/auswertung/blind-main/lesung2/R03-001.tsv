@@ -1,0 +1,8 @@
+1	C	-	Klasse.
+2	C	-	Skills.
+3	F	-	Halle und fünf Einträge, Spieler wollte zum Brett.
+4	F	-	Fünf Verträge, tatsächlich zwei ausgewählt.
+5	F	-	Clerk vorhanden, berechtigte Registrierungsschranke.
+6	P	-	Bereits ausdrücklich angebotene zwei Silber bleiben ungebucht, Erzähler verlangt sie nochmals.
+7	F	repeat:6	Explizite Übergabe nun 50→30, Registrierung und Marke.
+8	F	-	Beide Quests aktiv und damit fortsetzbar.

@@ -1,0 +1,4 @@
+8	P	dep:gebuehr	Bezahlkarte möglich, Auftrag selbst ist weiterhin gelistet.
+9	P	dep:gebuehr	Ausdrücklich bestätigte 50 Kupfer verlassen den Beutel, Auftrag dadurch nicht angenommen.
+10	P	dep:gebuehr	Schreiberin erreichbar, Gespräch über vermeintliche zweite Gebühr statt Arbeitsauftrag.
+11	F	-	Tasche und nun leerer Geldbeutel ablesbar.

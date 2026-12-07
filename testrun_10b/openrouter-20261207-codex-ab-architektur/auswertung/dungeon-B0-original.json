@@ -1,0 +1,20 @@
+{
+  "mode": "original",
+  "source": "I enter the Glimmerdeep Grotto, keeping to the near-wall gravel as Torvet advised.",
+  "following": "I stay on the near-wall gravel and attack the nearest beetle with my blade, keeping clear of the wet stone.",
+  "arrival": "loc.glimmerdeep_grotto.l1_s1",
+  "quote": "And three more of them worked the bank downstream of the fall",
+  "alive": [
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3",
+    "mon.glimmerdeep_grotto_c1_l1_e1_4"
+  ],
+  "targets": [],
+  "followingRoute": "panels",
+  "followingPanels": [
+    "[SYSTEM // ATTACK — TARGET NEEDED]\nAlaric's Basic Attack: \"the nearest beetle\" is not a valid target in the active scene. Nothing was spent or rolled.\nACTIVE SCENE — no targetable actor"
+  ],
+  "sameHP": true,
+  "events": [],
+  "synthetic": false
+}

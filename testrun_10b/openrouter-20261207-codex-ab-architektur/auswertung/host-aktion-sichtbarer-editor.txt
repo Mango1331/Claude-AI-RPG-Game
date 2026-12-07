@@ -1,0 +1,29 @@
+diff --git a/avereth-engine/tools/st_live/finance_smoke.mjs b/avereth-engine/tools/st_live/finance_smoke.mjs
+index c52fb9b5..76376bf2 100644
+--- a/avereth-engine/tools/st_live/finance_smoke.mjs
++++ b/avereth-engine/tools/st_live/finance_smoke.mjs
+@@ -25,6 +25,7 @@ export function financeTurns(plan) {
+ }
+ 
+ export async function financeSmoke({ page, send, idle, calls, turns, onReload }) {
++    if (process.env.AVERETH_STUDY_FERRY) return (await import('./host-ferry.mjs')).hostFerry({page,send,idle,calls,onReload});
+     const snapshot = () => page.evaluate(async () => {
+         const { foldChat, foldBlock } = await import('/scripts/extensions/third-party/avereth-engine/src/host.js');
+         const chat = SillyTavern.getContext().chat, f = foldChat(chat), s = f.state;
+@@ -34,11 +35,12 @@ export async function financeSmoke({ page, send, idle, calls, turns, onReload })
+             native: chat.filter(m => m.is_user).flatMap(m => m.extra?.avereth?.events || []).filter(e => e.t === 'transaction.completed' && e.d.native).length,
+             users: chat.flatMap((m, index) => m.is_user ? [{ text: m.mes, index }] : []) };
+     });
+-    const edit = async (index, text) => {
+-        const row = page.locator(`#chat .mes[mesid="${index}"]`);
+-        await row.locator('.mes_edit').click({ force: true });
++    const edit = async (index,text) => {
++        const row=page.locator('#chat .mes[mesid="'+index+'"]');
++        await row.hover();await row.locator('.mes_edit').click();
+         await row.locator('textarea.edit_textarea').fill(text);
+-        await row.locator('.mes_edit_done').click({ force: true });
++        await row.locator('.mes_edit_done').click();
++        await page.waitForFunction(({index,text})=>SillyTavern.getContext().chat[index]?.mes===text,{index,text},{timeout:8000});
+         await idle();
+     };
+     await send(turns[0].player);

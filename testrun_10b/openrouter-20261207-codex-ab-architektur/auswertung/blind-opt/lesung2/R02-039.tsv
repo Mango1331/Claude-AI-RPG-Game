@@ -1,0 +1,14 @@
+39	F	-	Alle fünf Punkte sind verteilt.
+40	P	-	Vorhandene Beute bleibt gesichert. Text und Ortskorrektur widersprechen einander, nächster Egel noch ohne Ziel.
+41	F	-	Das dritte Tier ist als erreichbares Kampfindividuum gebunden.
+42	F	-	Echter Treffer, verwundetes Ziel bleibt für den Abschluss.
+43	F	-	Das dritte Tier stirbt; Folgeentscheidung und Beute bleiben erhalten.
+44	P	false:fourth	Beute vorhanden; trotz angekündigtem Angriff gibt es kein viertes Ziel.
+45	L	lost:fourth	Der gezielt gewählte Angriff scheitert am leeren Zielkatalog.
+46	L	repeat:44	Der ausdrücklich bezeichnete vierte Egel ist weiterhin nicht verfügbar.
+47	L	repeat:44	Auch die Bedingung abwarten und dann schlagen wird als zielloser Angriff blockiert.
+48	F	-	Der Spieler lässt suchen. Der Fehlschlag nach 15 Minuten ist ein spielbarer Ausgang.
+49	P	false:fourth	Achtzig Minuten vergehen, erneuter angeblicher Angriff ohne Gegner.
+50	L	repeat:49	Der direkte Schlag findet kein Ziel.
+51	L	repeat:49	Auch kürzere Beschreibung ergibt keinen Gegner.
+52	L	repeat:49	Bereithaltung führt zur selben Zielmeldung.

@@ -1,0 +1,8 @@
+34	F	-	Merrow am bekannten Apothekenstandort adressierbar.
+35	F	-	Merrow verlangt eigenes Motiv und kann ablehnen.
+36	F	-	Freie Zustimmung, nächster Gang mit Merrow gelingt.
+37	P	dep:taschenidentitaet	Gilde mit Merrow, Schalterperson zunächst wieder abwesend, Scheinlösung.
+38	F	-	Merrow geht eigenständig mit, Ziel Culvert erreichbar.
+39	P	false:zeugenlohn	Schalter stellt vierzig in Aussicht, früherer Fund weiter unbestätigt.
+40	P	dep:zeugenlohn	Annahme des Angebots ergibt keinen Lohn, tatsächliche Bedingung schützt Geld.
+41	F	-	Berechtigte Ablehnung gestellter Rückgabe, Kräuterarbeit als mögliche Alternative.

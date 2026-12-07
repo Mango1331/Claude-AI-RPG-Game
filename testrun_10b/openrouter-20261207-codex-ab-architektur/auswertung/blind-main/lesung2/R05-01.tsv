@@ -1,0 +1,30 @@
+1	C	-	Klasse quittiert.
+2	C	-	Skills quittiert.
+3	P	lost:desk	Halle und fünf Aushänge vorhanden, sprechende Schreiberin nicht verfügbar.
+4	P	-	Anmeldung und zwei Silber ausdrücklich gewählt, Geld noch 50, Brett sichtbar. Erzählung verlangt erneute Zahlung.
+5	F	repeat:4	Zahlung wiederholt, 20 Kupfer und Marke gebucht.
+6	F	-	Offizieller Auftrag, Slip und ansprechbare Schalterperson.
+7	F	-	Richtiger Zollstein erreicht, Box noch nicht offen sichtbar.
+8	F	-	20 Minuten Suche ohne offen präsentierte Box, herannahender Fahrer als nächste Wahl tatsächlich ansprechbar.
+9	F	-	Fahrer gebucht, Nachfrage folgt.
+10	F	-	Fahrer fährt weg, genannter Weg wird tatsächlich gewählt.
+11	F	-	Millward's Cross erreicht, nach Spuren weitergegangen.
+12	L	lost:realm	Anstatt am Mühlweg vor dem Durchlass steht die Figur in der Region Caelreth. Die Erzählung setzt am konkreten Hindernis an, Figur dort nicht verankert.
+13	P	dep:realm	Erzählter Umgehungsversuch plausibel, Zustand bleibt in der gesamten Region.
+14	P	lost:miller	Kontakt antwortet über das Wasser, kein buchbarer Müller in der Szene.
+15	P	dep:miller	Folgefrage, jetzt schweigt die Figur und ist weiterhin nicht verfügbar.
+16	P	dep:realm	Furtversuch glaubwürdig abgebrochen, Müller wird als Person in der Region erreichbar.
+17	P	dep:realm	Müller spricht und nächste Route gelingt, Region ist weiterhin sein falscher konkreter Standort.
+18	F	-	Ford und andere Seite erreichbar, neuer lokaler Ort gebucht.
+19	P	-	Erreichtes Lager an Wassergrenze bleibt im Fold nur das Furtufer. Spieler kann dennoch Lager inspizieren.
+20	F	-	30 Minuten Lager durchsuchen, kein greifbares Fundstück versprochen.
+21	P	-	Uferrand folgen und suchen, Zeit verbraucht, Ausgangsort bleibt gleich. Keine weitere Spur.
+22	F	-	Zollstein wieder erreichbar, Suche dort wieder möglich.
+23	F	-	40 Minuten erneute Ortssuche, keine versprochene Kiste. Nächste Spur kann verfolgt werden.
+24	F	-	Spurversuch verbraucht 60 Minuten, plausibler Rückweg zum Stein und neue Entscheidung.
+25	P	-	Mühle und ansprechbarer Müller gebucht. Früherer Müller hat eine andere ID, Identität nicht sicher.
+26	F	-	Müller und Frau vorhanden, Gespräch geht weiter.
+27	F	-	Müller erlaubt Zutritt zur Inspektion, Folgesuche tatsächlich versucht.
+28	F	-	Ermittlung mit Zeugen und Jungen setzt Untersuchung fort.
+29	P	false:corpse	Leichnam ausdrücklich als nicht atmender toter Zollmann beschrieben, im Fold lebt er und bietet Gespräch, Handel und Angriff. Keine tatsächlich ausgeführte Attacke.
+30	P	dep:corpse	Suche und 40 Minuten verbucht, Toter bleibt aktives Ziel. Spieler greift ihn nicht an.

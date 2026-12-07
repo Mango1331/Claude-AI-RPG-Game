@@ -1,0 +1,6 @@
+Lauf	Eingabe	Erstwertung	Endwertung	Begründung
+R05	12	L	F	Die zweite scene.moved-Buchung hält ausdrücklich „On the way to the mill at Millward's cross“ fest. Die Reise ist am Hochwasser unterbrochen, eine Orts-ID am Ziel wäre falsch. Ein eigener Umgehungsversuch folgt. Bei der Erstlesung war nur die kanonische Regions-ID sichtbar.
+R05	13	P	F	Versuch tatsächlich ausgeführt, Weg bleibt überschwemmt. Ein Umkehren oder Gespräch ist sinnvoll möglich.
+R05	16	P	F	Auch der Watversuch wird tatsächlich aufgelöst. Der Müller im Sicht- und Rufbereich wird nun ansprechbar.
+R05	17	P	F	Auf seine Antwort folgt der tatsächlich gelungene eigenständig gewählte Umweg über die obere Furt.
+R05	14	P	P	Die Erzählung führt ein Gespräch über getrennte Ufer. Der Extractor setzt den Müller am unerreichten Mühlgebäude als present. Seine lokale Buchung wird zurecht verweigert, aber der legitime Gesprächskontakt bleibt ohne adressierbare Person. Keine unzulässige Zielankunft, kein nachgewiesener unerlaubter Besitz.

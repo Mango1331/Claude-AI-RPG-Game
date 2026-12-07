@@ -1,0 +1,12 @@
+36	P	dep:zimmerpreis	Keine Nachzahlung, zum echten Grotto-Eingang; Öl und Laterne als Besitz unbestätigt.
+37	F	-	Helferin lehnt ab, Dungeon S1 und vier echte Kampfziele, kein Geldverlust.
+38	F	-	Aus der Entfernung keine automatische Wunde.
+39	F	-	Näherung im Dungeon, folgender Schlag möglich.
+40	F	-	Echter Kampf gegen vier Käfer.
+41	P	-	Benannte Ausweichaktion und bedingter Angriff bedürfen Skillklärung.
+42	F	repeat:41	Klarerer Versuch bleibt nach Reaktion außerhalb Schlagdistanz.
+43	F	-	Käfer A tatsächlich tot, drei Gegner bleiben.
+44	F	-	Reichweitenregel für B greift, freie Flucht bleibt.
+45	P	-	Kampf endet bei Flucht, mechanischer Sektor bleibt l1_s1 trotz erzähltem Tunnelrückzug; weitere Fluchtentscheidung möglich.
+46	F	-	Unbekanntes STA abgelehnt, zehn Punkte bleiben.
+47	F	repeat:46	Korrektur kostet fünf von zehn, anwendbar.

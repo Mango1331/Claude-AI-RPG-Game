@@ -1,0 +1,2 @@
+Lauf	Eingabe	Erstwertung	Endwertung	Begründung
+R03	61	P	F	Die gespeicherte Fertigkeit dyn.guarded_iron_strike trägt den Anzeigenamen Warded Iron Riposte. Beide Ereignisse skill.defined und skill.learned und die geschlossene Entscheidung bestätigen den unmittelbaren Lernabschluss.

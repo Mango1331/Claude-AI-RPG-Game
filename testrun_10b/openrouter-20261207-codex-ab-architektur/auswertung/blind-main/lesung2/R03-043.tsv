@@ -1,0 +1,7 @@
+43	P	-	Farm erreicht, gewählter Wethered schon zuvor fort; Erzählung setzt Müller als Führung ein, kein lokal ansprechbarer Gastgeber.
+44	P	-	Unterkunft, Essen und Hund da; es vergehen nur 15 Minuten, gewählter Schlaf noch offen.
+45	F	repeat:44	777 Minuten Schlaf gebucht, Morgen erreicht.
+46	F	-	Zweites Wehr erreicht, eigener Befund für Bericht.
+47	P	lost:wetheredlohn	Farm erreicht, geschilderter Zahlender weder als Person noch die hingehaltenen zwei Silber im HUD gebucht.
+48	P	dep:wetheredlohn	Privater Auftrag spielbar, Wethered formell erst im folgenden Zug verfügbar.
+49	F	-	Begutachtung ohne Eintritt, Wethered als Kontakt, kein erzwungener Abstieg.

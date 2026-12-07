@@ -1,0 +1,8 @@
+50	F	-	Verhandlung möglich, zwei Silber erst angeboten, Wethered da.
+51	P	lost:privatlohn	Zwei Silber ausdrücklich genommen, 105 cp unverändert, weitere Untersuchung erreichbar.
+52	F	-	Gewählter Eintritt, echtes Ziel im Tunnel.
+53	F	-	Distanz bleibt nach abgewehrtem Vorstoß, neuer Schritt möglich.
+54	P	-	Nahkampfbereitschaft erzählt, nächster Hieb noch zu kurz.
+55	P	dep:abstand	Erzählter Stich reicht nicht bis zum Ziel.
+56	F	repeat:55	Annäherung mit Treffer eröffnet wirklichen Kampf.
+57	F	-	Sieg gebucht, kein weiteres Ziel im Abschnitt.

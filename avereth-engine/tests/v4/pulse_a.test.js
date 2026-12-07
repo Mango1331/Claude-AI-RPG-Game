@@ -391,12 +391,16 @@ test('PULSE A6: the seeking is registered only by what the engine authorized or 
     s.places['loc.wood.glade'] = { id: 'loc.wood.glade', name: 'Oak glade', kind: 'site', parent: 'loc.wood', realm: REALM, tags: [] };
     // a GO to the habitat, authorized: sought (it is the leg as well); a refused GO beside it adds nothing
     const t = turn(s, [GO('loc.nowhere', 'to nowhere'), GO('loc.wood', 'I head into the Hartwood to hunt boar')]);
-    assert.deepEqual(t.pulse.sought, [{ population: 'loc.wood' }]);
+    assert.deepEqual(t.pulse.sought_at, [{ population: 'loc.wood', at: 'loc.wood', go: 2 }]);
+    assert.equal(t.pulse.sought, undefined);
     // a place below the habitat is no hunt by itself; it is within a hunt he has taken on
     assert.equal(turn(s, [GO('loc.wood.glade', 'I walk to the oak glade')]).pulse.sought, undefined);
     const hunting = clone(s);
     hunting.quests['quest.boar'] = { id: 'quest.boar', status: 'active', taker: 'pc', title: 'Boar cull', hunt: { at: 'loc.wood', age: 'adult' }, objectives: [{ verb: 'DEFEAT', what: 'wild boar', qty: 2 }] };
-    assert.deepEqual(turn(hunting, [GO('loc.wood.glade', 'I walk to the oak glade')]).pulse.sought, [{ population: 'loc.wood' }]);
+    const visit = turn(hunting, [GO('loc.wood.glade', 'I walk to the oak glade')]);
+    assert.deepEqual(visit.pulse.sought_at, [{ population: 'loc.wood', hunt: 'quest.boar', at: 'loc.wood.glade', go: 1 }]);
+    assert.equal(visit.pulse.sought, undefined);
+    assert.equal(visit.pulse.rolled, true);
     const refused = turn(s, [GO('loc.nowhere', 'to the boar wood')]);
     assert.equal(refused.pulse.sought, undefined);
     // a failed search registers nothing; a successful one at the habitat does (and has no window: his seeking is the event)

@@ -948,7 +948,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // actively sought this turn (an authorized GO or a successful search, §5.8), at the place he actually reached:
         // it follows the envelope as ever, before any road or window rule. Whoever was there before is not touched.
         if (pulse?.governs && (bornHere.has(id) || pulseArrivedNpcs.has(id)) && !s.encounter && !aheadBorn.has(id)) {
-            if (!soughtMatch(s, content, [...(pulse.sought || []), ...(pulse.hunts || [])], id)) {
+            const arrivedContacts = (pulse.sought_at || []).filter((x) => lineage(s, s.scene.at).includes(x.at)
+                && (x.search != null ? conditionals.some((k) => k.kind === 'search' && k.seq === x.search && k.done)
+                    : reachedGoals.has(String(x.go))));
+            if (!soughtMatch(s, content, [...(pulse.sought || []), ...(pulse.hunts || []), ...arrivedContacts], id)) {
                 const g = s.entities[id].group || (s.entities[id].kind === 'npc' ? 'people' : id);
                 if (!(pulse.open && pulse.kind === 'danger' && (!pulseHostile.size || pulseHostile.has(g)))) {
                     const travel = pulse.exposure === 'travel';

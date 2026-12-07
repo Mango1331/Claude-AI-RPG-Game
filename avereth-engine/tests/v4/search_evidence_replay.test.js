@@ -78,3 +78,14 @@ for (const label of ['martin-251', 'rook-250'])
         assert.match(state.facts[result.ref].p, /^boot_prints/);
         assert.equal((await replay(label, 14, d => !(d.type === 'fact' && d.p.startsWith('boot prints')))).result.kind, 'open');
     });
+
+test('B19 #368: the full chosen focus separates the boar’s wallow from an unattributed sound in the same orchard', async () => {
+    const { result, state, before } = await replay('b19-warrior', 368);
+    const check = before.last.outcome.search_checks[0];
+    assert.ok(check.focus.includes('boar') && !check.what.includes('boar'), 'only the displayed check is truncated');
+    assert.equal(result.kind, 'lead');
+    assert.match(state.threads[result.ref].text, /big boar bedded/);
+    const branch = Object.values(state.threads).find(t => t.text.includes('downslope a branch cracked'));
+    assert.equal(branch.status, 'open', 'the surrounding world keeps the separately heard sound');
+    assert.equal((await replay('b19-warrior', 368, d => d.type === 'time' || d.seq === 5)).result.kind, 'open');
+});

@@ -89,9 +89,11 @@ export function finishSearches(trace, before, state, content, answer, conditiona
         if (held && !held.done) continue;
         const since = held ? events.findIndex((e) => e.t === 'check.recorded' && e.d.search && e.d.seq === c.seq) : -1;
         const cited = answer.expected?.[c.seq]?.result_delta;
-        const quarry = searchSought(before, content, c.what, c.at).flatMap((q) => q.population ? [state.places[q.population].population.species]
+        // The displayed check description is capped at 80 characters. Its recorded
+        // focus retains the full search, including the quarry named at the end.
+        const want = c.focus?.length ? c.focus : keyOf(c.what);
+        const quarry = searchSought(before, content, want.join(' '), c.at).flatMap((q) => q.population ? [state.places[q.population].population.species]
             : (state.quests?.[q.contract]?.objectives || []).filter((o) => o.what).map((o) => o.what));
-        const want = keyOf(c.what);
         const people = Object.values(before.entities).filter(e => e.kind === 'npc' && want.includes(keyOf(e.known_name ?? e.name ?? '')[0]));
         const inStep = (w) => w.index > since && (w.search === c.seq || sceneRelation(state, content, c.at, w.at)?.scene);
         const facts = witnessed.filter(w => w.predicate?.length && inStep(w) && w.predicate.every(k => want.includes(k)));

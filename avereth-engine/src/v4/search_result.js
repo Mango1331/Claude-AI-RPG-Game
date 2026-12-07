@@ -28,11 +28,20 @@ export function arrivedSearch(trace, state, content, from, local, auth, delta) {
 
 const openRoll = (check) => ({ actor_score: check.actor, opposition: check.opposition, chance: check.chance, roll: check.roll, success: true });
 
+// A successful check may bridge one immediate follow-up. A later action the player
+// actually took or a second answer without a find ends that opportunity.
+function unwitnessed(check, state, lastCompleted = 0) {
+    const laterAction = state.last.outcome.resolutions?.some(r => r.seq > check.seq && r.status === 'resolved');
+    const laterSearch = state.searches?.some(s => s.turn === state.turn && s.seq > check.seq);
+    if (check.resumed != null || lastCompleted > check.seq || laterAction || laterSearch) return { kind: 'unconfirmed' };
+    return { kind: 'open', open: openRoll(check) };
+}
+
 // A failed extraction cannot confirm arrival. Only an already executed, otherwise free success stays resumable.
 export function missingSearchResults(state) {
     const held = state.last?.outcome?.conditionals || [];
     return (searchWitnesses(state)?.checks || []).filter((c) => !held.some((k) => k.kind === 'search' && k.seq === c.seq))
-        .map((c) => ({ t: 'search.outcome', d: { seq: c.seq, turn: state.turn, at: c.at, focus: c.focus || keyOf(c.what), kind: 'open', open: openRoll(c) } }));
+        .map((c) => ({ t: 'search.outcome', d: { seq: c.seq, turn: state.turn, at: c.at, focus: c.focus || keyOf(c.what), ...unwitnessed(c, state) } }));
 }
 
 function candidate(e, delta, state, before, content, observer, prose, present) {
@@ -71,9 +80,11 @@ function candidate(e, delta, state, before, content, observer, prose, present) {
     return null;
 }
 
-export function finishSearches(trace, before, state, content, answer, conditionals, events, emit, prose) {
+export function finishSearches(trace, before, state, content, answer, conditionals, events, emit, prose, reachedGoals) {
     if (!trace) return [];
     const notices = [];
+    // A proposed way or a held action only interrupts an earlier search if World booked it.
+    const lastCompleted = Math.max(0, ...reachedGoals.keys(), ...conditionals.filter(k => k.done).map(k => k.seq ?? 0));
     const reports = new Map();
     for (const delta of answer.deltas || []) reports.set(delta.seq, reports.has(delta.seq) ? null : delta);
     const witnessed = [];
@@ -117,15 +128,16 @@ export function finishSearches(trace, before, state, content, answer, conditiona
     for (const { c, matches } of possible) {
         const distinct = matches.filter((w) => !possible.some((other) => other.c !== c && other.matches.some((x) => x.ref === w.ref)));
         const result = distinct.find((w) => w.kind === 'contact') || distinct[0];
-        const d = { seq: c.seq, turn: state.turn, at: c.at, focus: c.focus || keyOf(c.what), kind: result?.kind || 'open' };
+        const d = { seq: c.seq, turn: state.turn, at: c.at, focus: c.focus || keyOf(c.what), ...(result ? { kind: result.kind } : unwitnessed(c, state, lastCompleted)) };
         if (result) {
             // One search may genuinely turn up several people. Keep all equally actionable handles without choosing for the player.
             const refs = [...new Set(distinct.filter(w => w.kind === result.kind).map(w => w.ref))];
             if (refs.length === 1) d.ref = result.ref;
             else d.refs = refs;
-        } else {
-            d.open = openRoll(c);
+        } else if (d.open) {
             notices.push(`SEARCH RESULT OPEN — ${c.what}: the search succeeded, but its concrete result is unconfirmed. Keep the existing scene; following up this same search here as the next action keeps its successful roll.`);
+        } else {
+            notices.push(`SEARCH RESULT UNCONFIRMED — ${c.what}: no concrete find was confirmed for this search. Its roll does not carry forward.`);
         }
         emit({ t: 'search.outcome', d });
     }

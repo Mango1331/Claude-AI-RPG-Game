@@ -2,7 +2,140 @@
  "format": "avereth-replay-accepted-2",
  "reference_sha": "851cb84aa6415250316eb94f26fe902821a4330a",
  "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again.",
- "rules": [],
- "cases": {},
+ "rules": [
+  {
+   "events": [
+    "board.failed"
+   ],
+   "reason": ".287 Paket A (QUEST-06, GPT-U26-01): a player turn whose authorized way leads to a Guild hall whose board of the day is not posted yet now asks the generator before the narrator (runtime.js arrivalBoard). The corpus has no recorded answer for that new call; the replay's unscripted request is a transport failure to the product, which books nothing and records board.failed (audit) – no quest, no board, no knowledge, the narrator told \"not confirmed\". Checked for all 12 cases against the reference (b17-mage#211, b17-warrior#5/#123, b18-mage#5, b18-rogue#269/#319/#357, b19-mage#7/#129/#137, b19-rogue#7, b19-warrior#5): one board.failed event more, every other event equal. The reading turns of these runs replay on their original prefixes and generate as before."
+  }
+ ],
+ "cases": {
+  "b16-rogue-sale#5": {
+   "fingerprint": "sha256:85a1ee02c50c321c57855c36134eb9c6fb2890c2d0e9ec4bd21c5eef14590049",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-mage#5": {
+   "fingerprint": "sha256:7237ba5eb4ef92c88480fe3d03ba77c45ff26f47c56c141c051d455333f38658",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-mage#71": {
+   "fingerprint": "sha256:25361362b1a62406655e7a7a35e17319abc34be7d429f20c3fa52ba0105a46f0",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-mage#141": {
+   "fingerprint": "sha256:fb519788c52896e2c0d43a4881d1b1900ad7cdbce2baa7754ef94b4b43d70f85",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-rogue#5": {
+   "fingerprint": "sha256:99a7a8f7402d8237613c104abe6cca4a35a393c1a125d586145e26890472f0c0",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-rogue#97": {
+   "fingerprint": "sha256:1c636944bc0c801119e0e6af1891f71a169756d115cbe5b898428617547bc3f7",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-rogue#219": {
+   "fingerprint": "sha256:dbed3e19a15bc1bf479332b86f10bfa3e0806fa22aec2a6ac2545b6784341c7d",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-warrior#11": {
+   "fingerprint": "sha256:c614eea98c7d92c53f30b04d86f6e2c018182d53f1343230a598636527691dbb",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-warrior#25": {
+   "fingerprint": "sha256:73d5e5022b94950d7c46bc9e1082f4d94d63e9405ae891bdbe05d5e4f61d4cd5",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-warrior#135": {
+   "fingerprint": "sha256:d1dd32fdd48983a40c30275a9379478c848ba214e1edf6ecfc723b6ddbe19bf5",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-warrior#159": {
+   "fingerprint": "sha256:e01ca5d388c366c0b84ab8baae8f4dddc9198519f81c82a93112954832c8cdbe",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-warrior#217": {
+   "fingerprint": "sha256:378d2a444db742db5a349bf589c34604f728ca9f1508efb6a2d458e95534cc60",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-warrior#261": {
+   "fingerprint": "sha256:a71b34a9449925866a9d5014d4abd424bb8860a78e1078688fda5d48adf669e7",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b17-warrior#295": {
+   "fingerprint": "sha256:0425d0367dddbd3b07a06e256135e6a99e3fcd7410223c11198275b45cdb7d4b",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b18-mage#7": {
+   "fingerprint": "sha256:8de473a2c8a5d26ad41d852ba24aff344abc745d6bb7567b35c5eec3f70c7f4e",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b18-rogue#5": {
+   "fingerprint": "sha256:f583b2760b9b0b86abc3c0a16d8b14956d54c4a0de8e03878230f8c56e9f5001",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b18-warrior#5": {
+   "fingerprint": "sha256:8c906355c10fc9a2c11a4d64b6151c9c59c346a5a74ce1c5247132a2f408cbe4",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b18-warrior#191": {
+   "fingerprint": "sha256:486a6c59025734b2474d35477ab73b0531420cc35fb5412d744462f2288c5de6",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b18-warrior#325": {
+   "fingerprint": "sha256:45a10a37f12c701a33a5e809a548380e725f8671c0983a426cb4609d9b95b9ed",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b19-mage#13": {
+   "fingerprint": "sha256:62e53ef9e24c09789cc2310b152e33a144959c01483f2843e1b58a735412aa0b",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b19-mage#167": {
+   "fingerprint": "sha256:9537da1ea8d640db479994495fdccd2a50ff7580e252e1d7e3832876019b9c03",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b19-rogue#13": {
+   "fingerprint": "sha256:9252c76dfcea53b67dba3eb8f5a52b35ccc0690af3be19e03e33af2c61a1630a",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b19-warrior#7": {
+   "fingerprint": "sha256:9967b9c731892ca3f54ed4b32310b2b0e18eb90665e21ac44967554d30347062",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b19-warrior#171": {
+   "fingerprint": "sha256:09249d7d5fef108e61377c4b64740480b272054a554ce721855562712d447493",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  },
+  "b19-warrior#351": {
+   "fingerprint": "sha256:446f991b937274edd3ba74c4c2db3e62c0134db1335bdd3400c0cd866b5f018b",
+   "category": "protocol",
+   "reason": ".287 Paket A (GPT-U26-03): a board reading; the only difference to the reference is its READS line in outcome.actions (world otherwise equal): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\". Checked for all 25 by substituting exactly these two phrases: the outputs are then identical."
+  }
+ },
  "engine": "4.3.0-c.6.6.286"
 }

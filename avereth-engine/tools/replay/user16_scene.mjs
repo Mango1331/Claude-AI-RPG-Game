@@ -57,6 +57,10 @@ function adapted(i, raw, at) {
     return raw;
 }
 const counts = {};
+// .287 (QUEST-06): the day's board is asked where the engine asks for it (on his way to the hall, before the reading the
+// run recorded it at): the run's board answers in their order, for whichever message asks
+const boards = Object.keys(answers).sort((a, b) => a - b).flatMap((k) => (answers[k] || []).filter((a) => /^board/.test(a.purpose)));
+const boardAt = {};
 for (let i = 1; i < chat.length; i++) {
     const rec = host.rec(original[i]);
     if (!rec?.input_hash && !rec?.extraction) continue;
@@ -65,9 +69,10 @@ for (let i = 1; i < chat.length; i++) {
     delete current.extra.avereth;
     if (current.extra.avereth_action_input) current.extra.avereth_action_input.base_revision = actionPrefix(prefix,i);
     const at = host.foldChat(prefix.slice(0,-1)).state.scene.at;
-    const queue = structuredClone(answers[i] || []);
+    const queue = structuredClone(answers[i] || []).filter((a) => !/^board/.test(a.purpose));
     const llm = async ({purpose}) => {
-        const entry = queue.shift();
+        const entry = /^board/.test(purpose) && boards.length ? boards.shift() : queue.shift();
+        if (/^board/.test(purpose)) boardAt[i] = (boardAt[i] || 0) + 1;
         assert.equal(entry?.purpose, purpose, 'unexpected mock call at M'+i);
         counts[purpose] = (counts[purpose] || 0) + 1;
         if (![15,20,22,35,36,37,38].includes(i)) return entry.content;
@@ -98,6 +103,7 @@ for (let i = 1; i < chat.length; i++) {
     }
 }
 assert.deepEqual(host.foldChat(chat).errors,[]);
+assert.deepEqual(Object.keys(boardAt), ['5'], '.287: the board of the day on his way to the hall (M5), none at the reading (M11)');
 console.log({counts,at:state().scene.at,standpoint:state().scene.focus});
 if (output) fs.writeFileSync(output, JSON.stringify(chat));
 

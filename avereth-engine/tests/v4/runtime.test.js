@@ -125,7 +125,8 @@ test('arriving at a Guild hall does not preload its board; the first explicit bo
     assert.equal(p.action, 'context');
     assert.equal(g.calls.filter((x) => x.purpose === 'board').length, 1, 'board generation is on-demand');
     assert.ok(Object.values(g.state().quests).some((q) => q.status === 'listed'));
-    assert.match(p.context.text, /these listings now become canonical because Alaric actually reads them/);
+    assert.match(p.context.text, /these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up/);
+    assert.doesNotMatch(p.context.text, /become canonical|JUST become available/, '.287 (GPT-U26-03): reading does not make posted notices exist');
 });
 
 test('an interpreter transport/schema failure aborts narration and is asked again on Regenerate (no cache)', async () => {

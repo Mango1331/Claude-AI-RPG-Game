@@ -83,8 +83,8 @@ test('160 same-day reread uses the same reference-only catalogue without fresh-b
     const s = before(73), input = 'I read the board again.';
     const r = playerTurnV4(s, content, input, { c: true, commands: [{ seq: 1, type: 'board.read', rank: null, quote: input }] });
     assert.match(r.outcome.actions.join('\n'), /REFERENCE ONLY/);
-    assert.match(r.outcome.actions.join('\n'), /posted earlier today/);
-    assert.doesNotMatch(r.outcome.actions.join('\n'), /JUST become available/);
+    assert.match(r.outcome.actions.join('\n'), /posted earlier today, the same as before, nothing new/);
+    assert.doesNotMatch(r.outcome.actions.join('\n'), /reading makes them known|first display|JUST become available/);
     assert.equal((boardView(r.state, content, r.outcome.board).match(/avereth-board-card/g) || []).length, 5);
 });
 test('160 unavailable board keeps failure semantics and never promises cards', () => {

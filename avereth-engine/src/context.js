@@ -31,7 +31,7 @@ import { sectionExits } from './v4/sections.js';
 import { travelTargetLines, approachOf } from './v4/movement.js';
 import { endBridge } from './v4/turn_end.js';
 import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt } from './v4/living.js';
-import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere } from './v4/domain.js';
+import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere, boardKey, today } from './v4/domain.js';
 import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } from './util.js';
 import { objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory, contractShortLine, contractSceneLines, CONTRACT_V2_RULES, questNotes } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
@@ -969,6 +969,33 @@ function tradeHere(state, content) {
  * contextPlan === false (and every V3 campaign) keeps the old packing byte for byte (budget default 1.400).
  */
 /**
+ * .287 (QUEST-06, ENT-351, GPT-U26-02): today's board of a Guild hall as the narrator may know it before Alaric reads it –
+ * posted and not read (how many, of which kinds; never a title, client, goal or reward), read with nothing left, or not
+ * confirmed by the engine (none posted today, or its generation failed). null where he has read what is up (the listing
+ * lines name it). reading: the notices this turn's reading shows on his arrival. later: his way there may end on a later day (its
+ * time cap passes midnight, as runtime.js arrivalBoard reads it): that day's board is not posted yet; known: notices of today
+ * he has read are in the listing lines above (they may be down by then).
+ */
+function boardState(state, hall, reading, later = false, known = false) {
+    const rank = state.guild?.membership?.rank || 'Novice';
+    const b = state.guild?.boards?.[boardKey(settlementOf(state, hall), rank)];
+    const up = !later && b && b.day >= today(state) ? (b.listings || []).map(id => state.quests?.[id]).filter(q => q && listedToday(state, q)) : null;
+    const head = later ? `${rank} BOARD at ${placeName(state, hall)} on the day he gets there` : `TODAY'S ${rank} BOARD at ${placeName(state, hall)}`;
+    if (!up) return `${head}: not confirmed by the engine${later && known ? ' (the notices listed above are of today and may be down by a later day)' : ''}. Do not describe it as empty, thin, cleared, picked over or closed, and invent no notice on it; he can read it.`;
+    const unread = up.filter(q => !q.shown && !reading.has(q.id));
+    if (!up.length) return `${head}: no further listings today.`;
+    if (!unread.length) return null;
+    const kind = (q) => q.clear ? 'Dungeon clearance' : (q.objectives || []).some(o => o.verb === 'DELIVER') ? 'delivery'
+        : (q.objectives || []).some(o => o.verb === 'DEFEAT') ? 'hunt' : 'other job';
+    const count = new Map();
+    for (const q of up) count.set(kind(q), (count.get(kind(q)) || 0) + 1);
+    const plural = { hunt: 'hunts', delivery: 'deliveries', 'Dungeon clearance': 'Dungeon clearances', 'other job': 'other jobs' };
+    const kinds = [...count].map(([k, n]) => `${n} ${n > 1 ? plural[k] : k}`).join(', ');
+    const read = unread.length === up.length ? 'Alaric has read none of them yet' : `${unread.length} of them not yet read by Alaric`;
+    return `${head}: ${up.length} notice${up.length > 1 ? 's' : ''} posted today (${kinds}); ${read}. What an unread notice says is unknown to him until an engine READS line shows it: the board carries them, never empty, thin or picked over; name, word or invent no notice, title, client, goal or reward.`;
+}
+
+/**
  * .281 Etappe 12 Teil C (D1a): whether this turn's scene pursues a contract v2, from booked facts only: he is at one of
  * its sites or under it, a GO of this turn leads there, this turn accepts or turns it in, or his message names it.
  */
@@ -1104,7 +1131,10 @@ export function buildContext(state, content, opts = {}) {
     if (state.party) add('party','PARTY AGREEMENTS (engine)\n'+partySummary(state).join('\n'),1);
     if (v4 && !npcFight && (opts.outcome?.c || opts.outcome?.auth?.c)) {
         const known = Object.values(state.quests || {}).filter(q => q.kind === 'guild_contract');
-        const branch = settlementOf(state, state.scene.at);
+        // .287 (QUEST-06, GPT-U26-02): the hall he is in, or the one this turn's authorized way leads to (outcome.auth.gos, the
+        // GO handler's own resolution): its board as the engine has it before the story tells his arrival
+        const hall = hallOf(state, state.scene.at) || (opts.outcome?.auth?.gos || []).filter(g => g.hall && typeof g.to === 'string').map(g => hallOf(state, g.to)).filter(Boolean).at(-1) || null;
+        const branch = settlementOf(state, hall || state.scene.at);
         const register = state.guild?.membership;
         if (register?.registered_name && register.branch === branch && hallOf(state, state.scene.at)) add('branch_register', 'Local Guild register: ' + register.registered_name + ' (available at this desk).', 0);
         // .281 Etappe 12 (R1, ENT-351): a listing only once a confirmed reading showed it to him (q.shown, board.shown), or the
@@ -1113,10 +1143,13 @@ export function buildContext(state, content, opts = {}) {
         const reading = new Set((opts.outcome?.conditionals || []).filter((k) => k?.kind === 'board').flatMap((k) => k.listings || []));
         const official = [...known.filter(q => q.status === 'active' || ((q.shown || reading.has(q.id)) && listedToday(state, q) && q.source?.branch === branch)),
             ...known.filter(q => ['completed','expired','abandoned'].includes(q.status) && (q.status !== 'expired' || q.shown) && (hallOf(state, state.scene.at) || mentioned(q.title, normText(input)))).slice(-3)];
-        if (hallOf(state,state.scene.at) || QUEST_RE.test(input) || known.some(q => mentioned(q.title,normText(input))) ||
+        if (hall || QUEST_RE.test(input) || known.some(q => mentioned(q.title,normText(input))) ||
             opts.outcome?.resolutions?.some(r => /^(?:quest|guild|board)\./.test(r.type))) {
             const guildRule = "OFFICIAL GUILD OFFERS — ENGINE AUTHORITY: Only [listed] contracts are selectable. Active, completed and expired offers are unavailable. Any [listed] contract stays available when an NPC takes the paper copy. With no listings invite a board reading; invent none. Private NPC jobs and rumours remain possible, clearly separate from official listings. A [listed] contract becomes Alaric's only by an ACCEPTS line of the engine; until then nobody stamps, logs or hands it to him, and nobody calls it his or active, also when he asks whether it is. Novice and Floor One are rank/depth labels, not promises of solo safety; describe only established risks, otherwise uncertainty.";
-            const listing = official.map(q => `- ${q.id}: ${q.title} [${q.status}]`);
+            const cap = Number.isFinite(opts.outcome?.auth?.timeCap) ? opts.outcome.auth.timeCap : content.rules.time.default_cap_min;
+            const later = !hallOf(state, state.scene.at) && today({ clock: { minute: state.clock.minute + cap } }) !== today(state);
+            const posted = hall ? boardState(state, hall, reading, later, official.some((q) => q.status === 'listed')) : null;
+            const listing = [...official.map(q => `- ${q.id}: ${q.title} [${q.status}]`), ...(posted ? [`- ${posted}`] : [])];
             // .281 F5a (§3.3.2): the rule text in the rules allowance; the listing (mandatory) keeps its authority sentence
             if (plan2) {
                 add('guild_rules', guildRule, 0);

@@ -312,14 +312,16 @@ test('B10/B17 offline host: current/arrival E3 choice survives save, swipe and r
         const commands = arriving ? rec(u1[61]).events.find(e => e.t === 'cmd.interpreted').d.commands : [];
         chat.push({ is_user: true, mes: input, name: 'Alaric', extra: {} });
         const calls = [];
-        const llm = async ({ purpose }) => { calls.push(purpose); assert.match(purpose, /^plan/); return JSON.stringify({ commands }); };
+        // .287 (QUEST-06): the way back to the hall on the next morning posts that day's board before the story; unanswered
+        // here (not confirmed), its record kept by swipe and regenerate
+        const llm = async ({ purpose }) => { calls.push(purpose); if (purpose === 'board') return null; assert.match(purpose, /^plan/); return JSON.stringify({ commands }); };
         const opts = { type: 'normal', settings: { planner: true }, llm };
         const first = await prepareGenerationAsync(chat, content, opts);
         const head = cards(first.context)[id]?.[0];
         assert.ok(head?.includes(`; interest: ${INTEREST}`), head);
         if (arriving) assert.ok(head.endsWith('; NOT YET SHOWN'));
         const saved = JSON.parse(JSON.stringify(chat)), before = foldChat(saved).state, count = calls.length;
-        assert.equal(count, 1, 'one scripted planner call, no extractor/narrator/provider');
+        assert.deepEqual(calls, arriving ? ['plan', 'board'] : ['plan'], 'one scripted planner call (arriving: and the day\'s board), no extractor/narrator/provider');
         for (const type of ['swipe', 'regenerate']) {
             const again = await prepareGenerationAsync(saved, content, { ...opts, type });
             assert.deepEqual(again.context, first.context, type);

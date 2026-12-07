@@ -18,7 +18,7 @@ import { rankOf, rankIndex } from '../derived.js';
 import { slug, normText, hash32 } from '../util.js';
 import { itemProfile, pieceReturn } from './items.js';
 import { placeLabel } from './place_book.js';
-import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey } from './domain.js';
+import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey } from './domain.js';
 import { isV2, VARIABLE_BOARD_PROFILE, FAMILIES, normalizeVariable, variableListingWhy, bookTerms, activeObjectiveConflict, recoverableWhy } from './contract_terms.js';
 import { goalState, perfBase } from './objectives.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
@@ -42,7 +42,7 @@ export const PLATE_ID = 'obj.guild_plate';
 // <name>, <role>, <exact place> instead of Fenwick, the toll clerk, Quarry Gate Toll Station, Gretha at Thornhollow and
 // the Receiving Shed; the form words (task, desired_end_state, delivery:{v:1,mode:"give",…}, "<role> at <place>",
 // "deposit at") and every rule are unchanged.
-export const BOARD_VERSION = 'board-5.7';
+export const BOARD_VERSION = 'board-5.8'; // .287 A3: a counted board is not asked for task and end state; A2: habitat copies dropped
 export const HUNT_BOARD_PROFILE = 'hunt_clear'; // cached historical board answers
 export const COUNT_BOARD_PROFILE = 'count_hunt_clear';
 export { VARIABLE_BOARD_PROFILE };
@@ -936,6 +936,12 @@ export function listingSchema(content) {
 
 const progressive = (content, need) => need.c && need.progression && !!content.rules.guild.outdoor_boards[need.rank];
 const openDifficulty = (content, need) => progressive(content, need) && counted(need.profile);
+/**
+ * .287 A3 (V3, User26 review §3.4): a counted board (boardProfile countOnly) gets the task and end state of each of its
+ * notices from the engine – a numbered hunt from its DEFEAT objective (bookBoard count_rule), a Dungeon clearance from its
+ * level (simpleListingWhy) – so its generator writes neither; the variable contract keeps its own (VARIABLE_SHAPE).
+ */
+const leanBoard = (s, need) => !!(s && need.c && counted(need.profile) && deliveryRuleset(s) >= 2);
 
 /** Identity is local to the branch's land; an ambiguous or already incompatible place is never overwritten. */
 /**
@@ -1138,6 +1144,7 @@ export function boardRequest(s, content, need, repair = null) {
     const town = s.places[need.branch];
     const realm = town?.realm && s.places[town.realm] ? s.places[town.realm].name : null;
     const profile = boardProfile(s, content, need);
+    const lean = !!profile?.countOnly; // .287 A3: no task or end state asked of a counted board (leanBoard)
     const noviceProfile = !profile && need.rank === 'Novice' ? [
         'NOVICE TEST PROFILE:',
         '- Keep Novice work practical and immediately playable. For a fresh five-listing board: at least 2 listings are explicit Monster culling/clearance jobs whose obvious intended route can lead directly to combat; at least 1 is an escort whose route leaves the settlement; at least 1 is a delivery/courier job whose destination leaves the settlement; the fifth is another culling, escort or delivery job.',
@@ -1157,8 +1164,10 @@ export function boardRequest(s, content, need, repair = null) {
         'Rules:',
         '- A contract is a concrete request to change a current situation in the world. Build it from: cause (why now), stakeholder/client, current problem, desired end state, 1–4 useful objective memories, and reward. Verification is optional story guidance, not a mandatory token.',
         ...(need.c && deliveryRuleset(s) >= 2 ? ['- No duplicate counted hunts: do not offer targets already assigned to an ACTIVE HUNT or another retained/new notice. A different title, client, quantity, day or Guild branch does not make the same population new work. Mechanically distinct targets (such as regular Dungeon foes and its named boss) remain independent; a Dungeon clearance is separate.'] : []),
-        '- task is what the notice asks the adventurer to do, one imperative sentence the board shows ("Hunt the <creature> at <place> so <what the client needs> can go on again."). desired_end_state is the COMPLETE outcome the Guild recognizes when it is reached ("The <creature> are culled and <what the client needs> goes on again."). Keep the two apart.',
-        '- desired_end_state is the single semantic completion gate and MUST cover every substantive result the contract actually requires. Never leave required work only in objectives. Objectives may remember useful route/work detail, but may not secretly add required results.',
+        ...(lean ? [`- The engine writes the task and end state of each listing${profile.variable ? ' in "listings" and of the fallback hunt' : ''} from its objectives: write neither there (title, client and objectives carry its situation).`,
+            ...(profile.variable ? ['- The variable contract keeps its own task and desired_end_state (its shape below).'] : [])] : [
+            '- task is what the notice asks the adventurer to do, one imperative sentence the board shows ("Hunt the <creature> at <place> so <what the client needs> can go on again."). desired_end_state is the COMPLETE outcome the Guild recognizes when it is reached ("The <creature> are culled and <what the client needs> goes on again."). Keep the two apart.',
+            '- desired_end_state is the single semantic completion gate and MUST cover every substantive result the contract actually requires. Never leave required work only in objectives. Objectives may remember useful route/work detail, but may not secretly add required results.']),
         hunt,
         ...(need.c && deliveryRuleset(s) >= 2 ? ['- DELIVER/GIVE objectives name physical cargo (a parcel, ledger, written letter), never spoken news, warnings or abstract services. Use TALK for a spoken message or warning; do not invent a cargo object for it.'] : []),
         '- Rank limits scope, risk and complexity — not whether the subject is mundane or fantastical. Low-rank work may involve a manageable Monster, minor magic or a minor ruin, one dangerous animal, or a small clearly defined weak group such as wolves, goblins or feral dogs.',
@@ -1189,19 +1198,19 @@ export function boardRequest(s, content, need, repair = null) {
             // .282 K3 (S14, ENT-377/384): the first board of a new campaign asks for its introductory hunt in every profile
             ...(outdoorBoard?.introduction && !openDifficulty(content, need) ? [outdoorBoard.introduction] : []),
             ...(outdoorBoard?.introduction && openDifficulty(content, need) && startBoard(s, need) ? ['- Start board: one hunt is an introductory single-foe job (qty 1, level 1, qtype minor, one weak ordinary animal or Monster).'] : []),
-            '- Dungeon clearance has one DEFEAT objective with qty null, where naming the exact known Dungeon and level number. proof is []. Include a short explicit danger/risk warning in task; a rank-compatible floor is not automatically safe for a fresh solo adventurer.',
+            `- Dungeon clearance has one DEFEAT objective with qty null, where naming the exact known Dungeon and level number. proof is [].${lean ? '' : ' Include a short explicit danger/risk warning in task; a rank-compatible floor is not automatically safe for a fresh solo adventurer.'}`,
         ] : []),
         `- rank is "${need.rank}"; level is the quest level, an integer from ${lo} to ${hi}; qtype is minor, standard, dangerous or major.`,
         ...(outdoorBoard ? [outdoorBoard.payout] : []),
         `- payout_cp is the Guild's one fixed payout in copper (1 silver = 10 copper)${guide ? `; for ${need.rank} work ${guide[0]}–${guide[1]} cp is usual (a guide, not a limit)` : ''}.`,
-        '- A cull names how many its notice asks for: the DEFEAT objective\'s qty (4 wolves; 1 for a single beast). A clearance of a Dungeon level names the level ("level 1") and no number: the level is cleared when its threats are. One listing is one of the two, never both: a cull\'s desired_end_state is that number of them dealt with, not a cleared level or place; a clearance\'s is the level cleared, with no number. Its title says the same: a clearance is titled by what is cleared ("Clear …", "Purge …", "Secure …"), never "Cull" or "Thin", which promise a number.',
+        `- A cull names how many its notice asks for: the DEFEAT objective's qty (4 wolves; 1 for a single beast). A clearance of a Dungeon level names the level ("level 1") and no number: the level is cleared when its threats are. One listing is one of the two, never both${lean ? '' : ": a cull's desired_end_state is that number of them dealt with, not a cleared level or place; a clearance's is the level cleared, with no number"}. Its title says the same: a clearance is titled by what is cleared ("Clear …", "Purge …", "Secure …"), never "Cull" or "Thin", which promise a number.`,
         '- 1 to 4 objectives: {verb, what, qty, unit, where, delivery}; verb is one of GO, FIND, TALK, GET, GATHER, GIVE, DELIVER, USE, REPAIR, DEFEND, ESCORT, ATTACK, DEFEAT. These are continuity memories for play, not a rigid checklist the narrator must force in order.',
         '- proof contains 0–2 optional verification examples the Guild could recognize. Prefer [] when return, witnesses or a credible report can establish the outcome naturally. If used, EVERY entry must be an object with all fields present: {"kind":"object"|"mark","what":"...","qty":integer>=1|null,"unit":string|null,"on":string|null,"consume":true|false|null}. These are story guidance, NOT exclusive completion tokens.',
         '- Do not use GO merely as a travel checklist item. Objectives should describe meaningful work/outcomes (find, rescue, repair, defend, escort, investigate through FIND/TALK/GET, defeat, deliver, etc.); travel itself is normally just how play reaches them. Do not invent paperwork solely to make verification possible.',
         '- client is who posted the work (a person, a trade, a hamlet); titles differ from the listings already on the board.',
         ...(profile?.countOnly ? ['- Each numbered hunt has EXACTLY ONE DEFEAT objective with integer qty and destination in where, delivery:null. No GO/FIND objectives or additional duties. Engine-recorded kills of that population count; flight and narrative alternatives do not. Task and end state are generated from this objective.'] : profile?.noDelivery ? ['- Only GO/FIND guidance and one DEFEAT objective; delivery:null on these objectives. No delivery, retrieval, repair, escort or service duties.'] : []),
         '',
-        `Return only one JSON object, no prose before or after it, no code fences: ${repair ? '{"slot":' + repair.slot + ',"listing":' : '{"listings": ['}{"title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "...", "payout_cp": 0, "task": "...", "desired_end_state": "...", "objectives": [...], "proof": [...], "habitat": null}${repair ? '}' : profile?.variable && !repair ? `], "variable": ${VARIABLE_SHAPE}, "fallback_hunt": {one hunt listing with the same fields as a listing}}` : ']}'}. Every field is required; null where a field allows it and does not apply.`,
+        `Return only one JSON object, no prose before or after it, no code fences: ${repair ? '{"slot":' + repair.slot + ',"listing":' : '{"listings": ['}{"title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "...", "payout_cp": 0, ${lean ? '' : '"task": "...", "desired_end_state": "...", '}"objectives": [...], "proof": [...], "habitat": null}${repair ? '}' : profile?.variable && !repair ? `], "variable": ${VARIABLE_SHAPE}, "fallback_hunt": {one hunt listing with the same fields as a listing}}` : ']}'}. Every field is required; null where a field allows it and does not apply.`,
     ].join('\n');
     // review of Patch 7: the known Dungeons near this branch, by their names (the same places on every board); work
     // there is clearance of a part whose Rank this board's work fits (a Novice board: the F-Rank part), one listing
@@ -1214,7 +1223,7 @@ export function boardRequest(s, content, need, repair = null) {
         : need.have.some(t => dungeonNamed(s, near, t));
     // a Dungeon of mixed Ranks: the work must name its fitting level by number (the check reads "level N")
     const levelRule = near.map((id) => [id, fittingLevels(s, content, need.rank, id)]).filter(([, ns]) => ns?.length)
-        .map(([id, ns]) => ` In ${s.places[id].name} that part is ${levelWords(ns)}: write it with its number in the task or an objective's where ("upper galleries" alone names no level).`).join('');
+        .map(([id, ns]) => ` In ${s.places[id].name} that part is ${levelWords(ns)}: write it with its number in ${lean ? 'its objective\'s where' : 'the task or an objective\'s where'} ("upper galleries" alone names no level).`).join('');
     const user = [
         `BRANCH: ${town?.name || need.branch}${realm ? `, ${realm}` : ''} (${town?.sub || 'settlement'})`,
         ...(need.c && deliveryRuleset(s) >= 2 ? [`ACTIVE HUNTS (already assigned counted targets): ${Object.values(s.quests).filter(q => q.status === 'active' && (q.taker || 'pc') === 'pc' && huntTargets(s, content, q).size).map(q => `${q.id}: ${(q.objectives || []).filter(o => KILL_WORK.has(o.verb)).map(o => `${o.what} at ${q.hunt?.at ? placeName(s, q.hunt.at) : o.where}`).join('; ')}`).join(' · ') || 'none'}`] : []),
@@ -1293,17 +1302,25 @@ function noCullWhy(s, content, need, at, l, text) {
 }
 
 /** A listing's missing nullable fields as null (the generator may leave them out), in place. */
-function normalizeListing(l) {
+function normalizeListing(l, lean = false) {
     if (!l || typeof l !== 'object') return;
     // a listing without its board text is still a listing: the board then shows the desired end state (as before 4.1.2)
     if (l.task === undefined) l.task = null;
+    // .287 A3 (V3): a counted board's hunt or clearance is not asked for its end state (leanBoard): the engine writes it
+    // (bookBoard count_rule, simpleListingWhy); one the answer gives anyway is replaced there as before
+    if (lean && l.desired_end_state === undefined) l.desired_end_state = '';
     if (l.habitat === undefined) l.habitat = null;
     // Package C (.132): a hunt's age, stated by the generator; none stated is a hunt of the grown animals
     const h = l.habitat;
     if (h && typeof h === 'object' && !Array.isArray(h)) {
         if (h.life_stage === undefined) h.life_stage = null;
         const hunts = Array.isArray(l.objectives) ? l.objectives.filter(o => o?.verb === 'DEFEAT') : [];
-        if (hunts.length === 1 && typeof h.place === 'string' && h.place.trim() && h.place.trim() === hunts[0].where) delete h.place;
+        // .287 A2 (User24, User26 M11): the hunting site repeated in the habitat (place, where) and an empty or repeated
+        // species_id say nothing the listing does not say already; the engine reads neither. Only these copies go, before
+        // the schema check: another site, another species id or any other field still refuses the listing
+        const same = (a, b) => typeof a === 'string' && typeof b === 'string' && !!a.trim() && normText(a) === normText(b);
+        for (const k of ['place', 'where']) if (hunts.length === 1 && same(h[k], hunts[0].where)) delete h[k];
+        if ('species_id' in h && (h.species_id === null || same(h.species_id, h.anchor) || same(h.species_id, h.species))) delete h.species_id;
     }
     for (const o of Array.isArray(l.objectives) ? l.objectives : []) if (o && typeof o === 'object' && o.delivery === undefined) o.delivery = null;
 }
@@ -1315,7 +1332,8 @@ export function parseBoard(answer, content, need, s = null, { intro = false } = 
     // .281 Etappe 12 Teil B (board-5.6, D1a; Fachplan D §5.2): the variable slot and its fallback hunt are fields of the
     // same answer beside the listings; the listings keep their schema
     const { variable: slotAnswer, fallback_hunt: fallbackAnswer, ...board } = value;
-    for (const l of Array.isArray(board.listings) ? board.listings : []) normalizeListing(l);
+    const lean = leanBoard(s, need);
+    for (const l of Array.isArray(board.listings) ? board.listings : []) normalizeListing(l, lean);
     const errors = validate(board, listingSchema(content));
     if (errors.length) return { listings: null, errors: errors.slice(0, 8) };
     for (const l of board.listings) for (const o of l.objectives) if (o.delivery === null) delete o.delivery;
@@ -1399,7 +1417,7 @@ export function parseBoard(answer, content, need, s = null, { intro = false } = 
         else {
             refused.push({ title: v?.title || 'variable', why: r.why, slot: 'variable' });
             const fb = fallbackAnswer && typeof fallbackAnswer === 'object' && !Array.isArray(fallbackAnswer) ? structuredClone(fallbackAnswer) : null;
-            if (fb) normalizeListing(fb);
+            if (fb) normalizeListing(fb, lean);
             const fbErrors = fb ? validate({ listings: [fb] }, listingSchema(content)) : ['no fallback hunt offered'];
             if (fb && !fbErrors.length) for (const o of fb.objectives) if (o.delivery === null) delete o.delivery;
             const fbWhy = fbErrors.length ? fbErrors.slice(0, 3).join('; ') : boardFamily(s, content, fb) !== 'hunt' ? 'the fallback is a hunt' : check(fb).why;
@@ -1832,6 +1850,17 @@ export function bookBoard(s, content, need, listings, emit) {
     const before = (s.guild.boards[key]?.listings || []).filter((id) => s.quests[id]?.status === 'listed');
     emit({ t: 'board.refreshed', d: { key, branch: need.branch, rank: need.rank, day: need.day, listings: [...before, ...ids] } });
     return ids;
+}
+
+/**
+ * .287 (QUEST-06, ENT-351): the day's new board goes up at its hall – the notices of an earlier day nobody took come down
+ * (expired: remembered, no longer to be taken), the new ones are filed (bookBoard). World stock only: nobody has read them
+ * (board.shown and the knowledge of their places are the reading's). The one way a board is posted, at a reading
+ * (commands.js board.read) or on the way to its hall (runtime.js arrivalBoard). expire: false keeps the V3 path's own.
+ */
+export function postBoard(s, content, gen, emit, { expire = true } = {}) {
+    if (expire) listingsGone(s, listingsOf(s, gen.branch, gen.rank).filter((x) => !listedToday(s, x)).map((q) => q.id), 'expired', 'board', emit, { refile: false });
+    return bookBoard(s, content, gen, gen.listings, emit);
 }
 
 /**

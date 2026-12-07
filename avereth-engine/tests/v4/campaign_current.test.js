@@ -121,10 +121,12 @@ function whole(g, label) {
 test('.282 campaign (Gesamtabnahme): start city, start board with its introductory hunt, a solo fight with sprints, anchor ownership, a partial settlement with swipe and regenerate, a merchant\'s standing price with an edit, save and load; only the expected model calls', async () => {
     await withForce(QUIET, async () => {
         const g = await newCampaign();
-        assert.deepEqual([BOARD_VERSION, PLANNER_VERSION], ['board-5.7', 'plan-c0.6']); // User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract replaces it)
+        assert.deepEqual([BOARD_VERSION, PLANNER_VERSION], ['board-5.8', 'plan-c0.6']); // .287 A3: board-5.8; User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract replaces it)
 
         // ---- 1. the first story turn: the start city once, compactly (E3-C); registration at the desk the next turn
-        const first = await act(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall'));
+        // .287 (QUEST-06): the day's board goes up before the story tells his arrival (one generator call, here)
+        const first = await only(g, ['plan', 'board'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
+        assert.match(first.context.text, /^- TODAY'S Novice BOARD at .*: 5 notices posted today .*; Alaric has read none of them yet\./m);
         assert.deepEqual(lines(first.context?.text, /where his story begins/).length, 1);
         assert.match(lines(first.context?.text, /^SETTLEMENT — /)[0], /^SETTLEMENT — Alderwatch, where his story begins: known for [^.]+\. Landmark: .+ Custom: .+ Use where the story has not already shown otherwise\.$/);
         assert.doesNotMatch(first.context.text, /first visit/);
@@ -136,9 +138,10 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         await answer(g, 'Maren takes the fee and records the registration.');
         assert.deepEqual(active(g, 'guild.registered').map((e) => [e.d.rank, e.d.power_rank]), [['Novice', 'F']]);
 
-        // ---- 2. the start board: the engine's introductory hunt in place of one notice, in the one board call (S14)
-        await only(g, ['plan', 'board'], () => say(g, 'I read the Guild board.', { type: 'board.read', rank: null }));
-        await answer(g, 'The board hangs by the desk; Maren pins a fresh notice.');
+        // ---- 2. the start board: the engine's introductory hunt in place of one notice, in the one board call (S14) of his
+        // arrival; .287 (QUEST-06): reading it asks no generator
+        await only(g, ['plan'], () => say(g, 'I read the Guild board.', { type: 'board.read', rank: null }));
+        await answer(g, 'The board hangs by the desk; Alaric reads the notices.');
         let s = g.state();
         const listed = Object.values(s.quests).filter((q) => q.kind === 'guild_contract' && q.status === 'listed');
         const intro = listed.filter((q) => q.level === 1 && q.qtype === 'minor' && q.objectives?.some((o) => o.verb === 'DEFEAT' && o.qty === 1) && q.hunt);

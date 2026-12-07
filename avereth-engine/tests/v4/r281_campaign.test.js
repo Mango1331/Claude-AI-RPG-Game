@@ -128,18 +128,20 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         assert.equal(sheet(g).coin_cp, 50);
 
         // ---- 1. registration at the desk (paid, not injected)
-        await go(g, HALL, { text: 'I walk to the Alderwatch Guild hall.', prose: 'Alaric enters the Guild hall. Maren, the clerk, looks up.',
-            deltas: [{ seq: 2, type: 'person.new', ref: 'Maren', name: 'Maren', role: 'guild clerk', desc: ['guild clerk'], present: true, relevant: true, band: 'SHORT', scene: HALL }] });
+        // .287 (QUEST-06): the day's board goes up before the story tells his arrival (its one generator call, here)
+        await only(g, ['plan', 'board', 'extract'], () => walk(g, HALL, { text: 'I walk to the Alderwatch Guild hall.', prose: 'Alaric enters the Guild hall. Maren, the clerk, looks up.',
+            deltas: [{ seq: 2, type: 'person.new', ref: 'Maren', name: 'Maren', role: 'guild clerk', desc: ['guild clerk'], present: true, relevant: true, band: 'SHORT', scene: HALL }] }));
         const clerk = who(g, 'Maren');
         await act(g, 'I pay two silver to register at the Guild.', { type: 'pay', to: clerk, amount_cp: 20, for: 'Guild registration' });
         await answer(g, 'Maren takes the fee and records the registration.');
         assert.deepEqual(active(g, 'guild.registered').map((e) => [e.d.rank, e.d.power_rank]), [['Novice', 'F']]);
         assert.equal(sheet(g).coin_cp, 30);
 
-        // ---- 2. the board (board-5.6, the switch at its default): one generator call, the contract v2 from the same answer
-        await only(g, ['plan', 'board'], () => say(g, 'I read the Guild board.', { type: 'board.read', rank: null }));
-        await answer(g, 'The board hangs by the desk; Maren pins a fresh notice.');
-        assert.equal(BOARD_VERSION, 'board-5.7'); // .282 K3 (S14)
+        // ---- 2. the board (board-5.6, the switch at its default): one generator call, the contract v2 from the same answer;
+        // .287 (QUEST-06): the call of his arrival, the reading asks none
+        await only(g, ['plan'], () => say(g, 'I read the Guild board.', { type: 'board.read', rank: null }));
+        await answer(g, 'The board hangs by the desk; Alaric reads the notices.');
+        assert.equal(BOARD_VERSION, 'board-5.8'); // .282 K3 (S14); .287 A3
         assert.match(g.seen.board[0].content, /THE VARIABLE CONTRACT \("variable"\)/, 'the variable profile: boardVariable is on by default');
         let s = g.state();
         const listed = Object.values(s.quests).filter((q) => q.kind === 'guild_contract' && q.status === 'listed');

@@ -484,11 +484,11 @@ test('R3. the C Board generator asks no trophies of a hunt (proof [], the slip s
 test('c.6.2: the second reading of the day shows the same notices, not as new; the first posts them as new (A unchanged)', async () => {
     const g = await member();
     await read(g);
-    assert.match(outcomeOf(g).actions[0], /these official listings have JUST become available/);
+    assert.match(outcomeOf(g).actions[0], /these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: .*during this first display/);
     await read(g);
     const again = outcomeOf(g).actions[0];
     assert.match(again, /^1\. READS the Novice board — BOARD \(System cards .*these are the notices posted earlier today, the same as before, nothing new: do not call them new, fresh or just posted/);
-    assert.ok(!/JUST become available|first display|now become canonical/.test(again));
+    assert.ok(!/reading makes them known|JUST become available|first display|now become canonical/.test(again));
     for (const l of DAY1) assert.ok(again.includes(`**${l.title}**`), l.title);
     // A, planner off: every reading as before
     const a = planner(new Chat4(content, { listings: DAY1 }));
@@ -498,7 +498,7 @@ test('c.6.2: the second reading of the day shows the same notices, not as new; t
     await a.reply('He reached the hall.', arrives([1, HALL]));
     for (let i = 0; i < 2; i++) {
         await say(a, '*i read the board*', [], { planner: false, commands: [{ seq: 1, type: 'board.read', rank: null, quote: 'i read the board' }] });
-        assert.match(outcomeOf(a).actions[0], /these listings now become canonical because Alaric actually reads them; .*these official listings have JUST become available/);
+        assert.match(outcomeOf(a).actions[0], /these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: .*during this first display/);
         await a.reply('He read the board.');
     }
 });

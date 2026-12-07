@@ -20,15 +20,19 @@ test('User16: both sides of the observed doorway, the original scouts, Guild rec
     execFileSync(process.execPath,[root+'tools/replay/user16_scene.mjs'],{stdio:'pipe'});
 });
 
-async function run(prefix, index, replies, delay = 0) {
+// .287 (QUEST-06): the day's board is asked where the engine asks for it (on his way to the hall, before the reading the
+// run recorded it at): the run's board answers in their order, for whichever message asks
+const BOARDS = Object.keys(fixture.answers).sort((a, b) => a - b).flatMap((k) => (fixture.answers[k] || []).filter((a) => /^board/.test(a.purpose)));
+async function run(prefix, index, replies, delay = 0, boards = []) {
     const msg = structuredClone(fixture.messages[index]);
     const saved = host.rec(msg);
     delete msg.extra.avereth;
     const chat = [...prefix,msg];
     if (msg.extra.avereth_action_input) msg.extra.avereth_action_input.base_revision = actionPrefix(chat,index);
     const asked = [];
+    let next = 0;
     const llm = async ({purpose}) => {
-        const entry = replies[asked.length];
+        const entry = /^board/.test(purpose) && boards.length ? boards.shift() : replies[next++];
         asked.push(purpose);
         assert.equal(entry?.purpose,purpose,'unexpected request at M'+index);
         if (delay) await new Promise(resolve=>setTimeout(resolve,delay));
@@ -43,7 +47,7 @@ async function run(prefix, index, replies, delay = 0) {
             await runtime.runExtraction(chat,index,content,llm);
         }
     }
-    assert.ok(asked.length<=replies.length,'unmatched model request at M'+index);
+    assert.ok(next<=replies.length,'unmatched model request at M'+index);
     const folded = host.foldChat(chat);
     assert.deepEqual(folded.errors,[]);
     return {chat,state:folded.state,asked,events:host.rec(msg)?.events || []};
@@ -51,14 +55,17 @@ async function run(prefix, index, replies, delay = 0) {
 
 test('User17: interrupted journey, the same gate, the closed threshold and actual entry',async()=>{
     let chat = [structuredClone(fixture.messages[0])];
+    const boards = [...BOARDS];
     for (let i=1;i<fixture.messages.length;i++) {
-        const replies = [...(fixture.answers[i] || [])];
+        const replies = (fixture.answers[i] || []).filter((a) => !/^board/.test(a.purpose));
         // The archived M20 references a phantom parent that a corrected M18 never created.
         // Supply the current contract's repair for the original prose stopping BEFORE the closed door.
         if (i===20) replies.push({purpose:'extract_repair',content:JSON.stringify({
             expected:{1:{arrived:false}},deltas:[{seq:1,type:'arrive',at:dungeon}]
         })});
-        const result=await run(chat,i,replies);
+        const result=await run(chat,i,replies,0,boards);
+        if (i===5) assert.deepEqual(result.asked,['plan','board'],'.287: the board of the day on his way to the hall');
+        if (i===11) assert.deepEqual(result.asked,['plan'],'.287: the reading asks no generator');
         chat=result.chat;
         const {state,events}=result;
         if (i===16) {

@@ -106,7 +106,7 @@ test('ENT-351 (R1): a board booked for a hall the reply never reached is no know
         // arrival and reading in one reply: no extra turn, the same notices, new to him
         await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
         assert.equal(g.calls.filter((c) => c.purpose === 'board').length, 1, 'no second generator call');
-        assert.match(outcomeOf(g).actions[1], /these official listings have JUST become available/, 'until .280: "the notices posted earlier today, the same as before, nothing new"');
+        assert.match(outcomeOf(g).actions[1], /these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up/, '.287 (GPT-U26-03): already posted, new to him only; until .280: "the notices posted earlier today, the same as before, nothing new"');
         const at = g.chat.length;
         const r = await g.reply('He walks into the hall and reads the board.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
         const t = r.record.events.map((e) => e.t);

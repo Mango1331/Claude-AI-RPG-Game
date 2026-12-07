@@ -11,11 +11,12 @@ import { loadProductContent, ROOT } from '../helpers.js';
 import { rec, foldChat, foldBlock } from '../../src/host.js';
 import { prepareGenerationAsync, processReplyAny, extractionRequest, runExtraction, applyExtraction } from '../../src/v4/runtime.js';
 import { createWorldJobs } from '../../src/v4/world_jobs.js';
-import { loadRun, recordOutput, DEFAULT_BASELINE } from '../../tools/replay/replay.mjs';
+import { loadRun, recordOutput, recordFingerprint, DEFAULT_BASELINE, DEFAULT_ACCEPTED } from '../../tools/replay/replay.mjs';
 
 const content = await loadProductContent();
 const run = loadRun('b19-mage');
 const baseline = JSON.parse(zlib.gunzipSync(fs.readFileSync(DEFAULT_BASELINE)).toString('utf8'));
+const ACCEPTED = JSON.parse(fs.readFileSync(DEFAULT_ACCEPTED, 'utf8'));
 const BOARD_TURN = 13; // "I walk to the board and read the posted …" (planner, board.read)
 const BOARD_REPLY = 14;
 const GHOST = { t: 'entity.updated', d: { id: 'npc.ghost_of_a_deleted_message', set: { note: 'x' } } };
@@ -166,7 +167,12 @@ test('A2: after loading a valid state the same turn and reply are processed exac
     // the reference holds this build's output, events included; unused_answers is the replay's own bookkeeping of the
     // recorded model answers (the .282 board turn leaves one unasked), not part of the product's record
     const { unused_answers, ...output } = baseline.runs['b19-mage'].cases[`b19-mage#${BOARD_TURN}`];
-    assert.deepEqual(recordOutput(rec(turn[BOARD_TURN]), { kind: 'player', action: r.action }), output, 'as in the reference, events included');
+    const now = recordOutput(rec(turn[BOARD_TURN]), { kind: 'player', action: r.action });
+    // .287: a difference the current patch was accepted for against the reference (its exact output, accepted.json) is
+    // compared by that fingerprint, with the replay's own bookkeeping; the next rebase makes it the reference again
+    const accepted = ACCEPTED.cases[`b19-mage#${BOARD_TURN}`];
+    if (accepted) assert.equal(recordFingerprint({ ...now, unused_answers }), accepted.fingerprint, 'as accepted against the reference, events included');
+    else assert.deepEqual(now, output, 'as in the reference, events included');
     const ctl = pending(prefix(BOARD_REPLY), BOARD_REPLY);
     await runExtraction(ctl, BOARD_REPLY, content, counting(run.answers[BOARD_REPLY]).llm);
     const reply = repair(damage(pending(prefix(BOARD_REPLY), BOARD_REPLY)));

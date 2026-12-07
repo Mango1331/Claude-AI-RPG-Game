@@ -165,5 +165,5 @@ test('8.4.1 board: a clearance of a level is titled by clearing, never "Cull"; a
     assert.match(req.messages[0].content, /a clearance is titled by what is cleared \("Clear …", "Purge …", "Secure …"\), never "Cull" or "Thin"/);
     // .281 Etappe 12 Teil B (D1a; Fachplan D §5, ENT-117): the variable slot changed the board prompt once (board-5.6); the
     // clearance title rule above is the same text
-    assert.equal(BOARD_VERSION, 'board-5.7'); // .282 K3 (S14): the start board's intro line
+    assert.equal(BOARD_VERSION, 'board-5.8'); // .282 K3 (S14): the start board's intro line; .287 A3: no task or end state asked of a counted board
 });

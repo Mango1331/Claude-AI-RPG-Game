@@ -70,7 +70,7 @@ import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed
 import { livingOf, establishEvents, gateCheck, entryGroup, entryCompany, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents, openEncountersAt, encounterOnWay } from './living.js';
 import {
     REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
-    promotion, takenByOthers, listingsGone, bookBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement, settlementSplit,
+    promotion, takenByOthers, postBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement, settlementSplit,
 } from './guild.js';
 import { goalState } from './objectives.js';
 
@@ -2320,9 +2320,8 @@ const HANDLERS = {
         if (gen?.listings?.length) {
             // Prototype C (4.3.0-c.6): the first reading of a new day finds a new board; the notices nobody took came
             // down (expired: remembered, no longer to be taken). A board that could not be renewed is not taken down
-            // .281 (ENT-344, V4): through the one way a listing leaves its board; bookBoard files the new day's board
-            if (envx.c) listingsGone(s, listingsOf(s, branch, rank).filter((x) => !listedToday(s, x)).map((q) => q.id), 'expired', 'board', emit, { refile: false });
-            bookBoard(s, content, gen, gen.listings, emit);
+            // .281 (ENT-344, V4): through the one way a listing leaves its board; .287: guild.js postBoard, also on the way
+            postBoard(s, content, gen, emit, { expire: !!envx.c });
         } else if (gen?.failed) emit({ t: 'board.failed', d: { branch, rank, error: gen.failed } }); // on record for #audit
         const listed = listingsOf(s, branch, rank).filter((q) => !envx.c || listedToday(s, q));
         const when = ahead ? ', when he reaches the Guild hall' : '';
@@ -2342,13 +2341,14 @@ const HANDLERS = {
         ctx.boardShown = { branch, rank, listings: listed.map((q) => q.id) };
         // Patch 8: a cull's number and a Dungeon level to clear show on the board (src/v4/guild.js goalText)
         const rows = listed.map((q) => `**${q.title}**${envx?.c ? goalText(s, content, q, { board: true, danger: true }) : ''} — client: ${q.client || 'unspecified'} · reward: ${q.payout_cp} cp · ${q.task || q.desired_end_state || objectiveText(q)}`).join('\n');
-        // Prototype C (4.3.0-c.6.2): only the reading that posts the day's board shows new notices; a later reading that
-        // day shows the same ones again, not as new
+        // Prototype C (4.3.0-c.6.2): only the first reading of the day's notices shows them as new to him; a later reading
+        // that day shows the same ones again, not as new. .287 (QUEST-06, GPT-U26-03): new to him, not to the world – the
+        // notices hang on the board from the day's posting (its arrival generation or the reading's own), reading shows them
         const fresh = !envx.c || !!gen?.listings?.length || unread;
         const presentation = envx.c
             ? 'System cards display the official catalogue once this read is confirmed. Tell the reading briefly, atmosphere and NPC reactions; do not reproduce the catalogue or repeat every title, objective, reward and risk line. Discussing an individual contract or answering requested details is allowed. Invent no other official contract; '
             : 'show exactly these, invent no other official contract; present the notices in the existing title-first readable format; ';
-        const line = `READS the ${rank} board${when} — BOARD (${fresh ? 'these listings now become canonical because Alaric actually reads them; ' : ''}${presentation}${fresh ? 'these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display' : 'these are the notices posted earlier today, the same as before, nothing new: do not call them new, fresh or just posted, and do not claim, withdraw or remove any of them during this display'}):\n${envx.c ? 'REFERENCE ONLY — authoritative contract data, not a prose catalogue:\n' : ''}${rows}\nStored objectives and any verification examples are continuity memory only.`;
+        const line = `READS the ${rank} board${when} — BOARD (${presentation}${fresh ? 'these notices already hang on today\'s board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads, and do not claim, withdraw or retroactively remove any of them during this first display' : 'these are the notices posted earlier today, the same as before, nothing new: do not call them new, fresh or just posted, and do not claim, withdraw or remove any of them during this display'}):\n${envx.c ? 'REFERENCE ONLY — authoritative contract data, not a prose catalogue:\n' : ''}${rows}\nStored objectives and any verification examples are continuity memory only.`;
         if (ahead) return { status: 'conditional', condition: 'arrive_guild_hall', line: `${line}\nIf the reply does not reach the hall, he sees none of it.` };
         // Patch 8.1 (§11): the official listings as the engine has them, in the System card (the story may word the
         // notices; their number, client, reward, Rank and goal are these)

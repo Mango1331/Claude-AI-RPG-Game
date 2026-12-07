@@ -37,10 +37,17 @@ test('I-P0 (ENT-227/286/287): no world motif of a live run in the static prompts
         extractor: extractorSystem(content.deltaVocab), planner: plannerSystem(content.commandVocab), interpreter: interpreterSystem(content.commandVocab),
         'city text': JSON.stringify(content.rules.settlements.crowd) };
     for (const [name, text] of Object.entries(prompts)) assert.deepEqual(motifs(text), [], `until .280: ${name} carries a live run's world motif`);
-    // the form words: task and desired_end_state apart, in every board profile, the A and C prompts alike
-    for (const [name, sys] of Object.entries(boards)) {
+    // the form words: task and desired_end_state apart where the generator writes them, the A and C prompts alike;
+    // .287 A3 (V3): a counted board gets both from the engine (count and variable), the variable contract keeps its own
+    for (const name of ['A', 'C']) {
+        const sys = boards[name];
         assert.match(sys, /- task is what the notice asks the adventurer to do, one imperative sentence the board shows \("Hunt the <creature> at <place> so <what the client needs> can go on again\."\)\. desired_end_state is the COMPLETE outcome the Guild recognizes when it is reached \("The <creature> are culled and <what the client needs> goes on again\."\)\. Keep the two apart\./, name);
     }
+    for (const name of ['count', 'variable']) {
+        assert.doesNotMatch(boards[name], /- task is what the notice asks|desired_end_state is the single semantic completion gate/, name);
+        assert.match(boards[name], /- The engine writes the task and end state of each listing.* from its objectives: write neither there/, name);
+    }
+    assert.match(boards.variable, /- The variable contract keeps its own task and desired_end_state \(its shape below\)\./);
     // the delivery examples (unreachable in the product's count profiles, D2a): the parser's forms "<who> at <place>" and
     // "deposit at" and the typed delivery object, with placeholders
     assert.match(boards.C, /delivery:\{v:1,mode:"give",recipient_kind:"name" or "role",recipient:"<name>" or "<role>",place:"<exact place>"\}/);

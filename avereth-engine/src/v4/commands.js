@@ -1336,7 +1336,7 @@ const HANDLERS = {
             return { status: 'authorized', line: `GOES — toward ${name}: on the way something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.${only}` };
         }
         // §5.8: what this authorized GO seeks (a local hunt exploration, a habitat, a hunt's place)
-        if (ctx.pulse) for (const x of goSought(s, go, c)) pulseSought(ctx, x);
+        if (ctx.pulse) for (const x of goSought(s, go, c)) pulseSought(ctx, x, go.to ? { at: go.to, go: go.seq } : null);
         // Patch 6: a hidden hazard at the place he goes into springs as he enters it (src/v4/features.js), the engine's roll;
         // review of 32c7d2c: booked only where the reply's arrival there is confirmed (a conditional of the arrival)
         // Patch 7: and one across the way he takes there (the tripwire on that doorway); review of a5035f0: a walk
@@ -1688,7 +1688,8 @@ const HANDLERS = {
             ctx.searchChecks.push(record);
             if (held) ctx.conditionals.push({ seq: c.seq, kind: 'search', condition: 'arrive', at: place, events: held });
             // §5.8: only a search the engine resolved with success seeks a population or a contract's target
-            if (check.success && ctx.pulse) for (const x of searchSought(s, content, focus)) pulseSought(ctx, x);
+            if (check.success && ctx.pulse) for (const x of searchSought(s, content, focus, place))
+                pulseSought(ctx, x, there ? { at: place, search: c.seq } : null);
             const result = anchored
                 ? `SUCCESS — he finds ${anchored.name} (${anchored.ref}), the thing of the contract "${anchored.contract.title}": tell plainly what it is and where it lies here; he knows it now (taking it is his own decision)`
                 : way

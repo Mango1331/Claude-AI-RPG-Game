@@ -538,18 +538,18 @@ export function applyEvent(state, e) {
             state.last.rejected.push(clone(d));
             break;
         case 'search.outcome': {
-            const row = (state.searches || []).find((x) => !x.result && !x.open && x.turn === d.turn && x.at === d.at
+            const row = (state.searches || []).find((x) => x.success && !x.found && !x.result && !x.open && (x.seq == null || x.seq === d.seq) && x.turn === d.turn && x.at === d.at
                 && x.focus.length === d.focus.length && x.focus.every((w) => d.focus.includes(w)));
             if (row) {
                 if (d.open) row.open = clone(d.open);
-                else row.result = { kind: d.kind, ref: d.ref };
+                else row.result = { kind: d.kind, ...(d.refs ? { refs: d.refs.slice() } : { ref: d.ref }) };
             }
             break;
         }
         case 'check.recorded':
             state.last.check = clone(d);
             // Patch 6: what he searched for where, so the same search is not rolled again (src/v4/features.js)
-            if (d.search) state.searches = [...(state.searches || []), { at: d.at, focus: d.focus || [], tool: d.tool || null, success: d.success, turn: state.turn, minute: state.clock.minute, found: d.found || null, sig: d.sig ?? null, ...(d.hunt_population ? { hunt_population: d.hunt_population } : {}) }].slice(-40);
+            if (d.search) state.searches = [...(state.searches || []), { ...(d.seq != null ? { seq: d.seq } : {}), at: d.at, focus: d.focus || [], tool: d.tool || null, success: d.success, turn: state.turn, minute: state.clock.minute, found: d.found || null, sig: d.sig ?? null, ...(d.hunt_population ? { hunt_population: d.hunt_population } : {}) }].slice(-40);
             // 9C completion (src/v4/passive_growth.js deedEvidence): a check of his core stat the engine itself rolled and he
             // passed, on a feature (one made harmless, a hidden one found, a hazard avoided): the last few, ruleset 2 only
             if (Number(state.meta?.ruleset) >= 2 && d.by === 'engine' && d.success && DEED_STATS.has(d.stat) && (d.feature || d.found) && d.difficulty !== 'trivial') {

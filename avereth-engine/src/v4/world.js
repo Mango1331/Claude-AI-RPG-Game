@@ -432,7 +432,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     let companyMove = null;
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
-        if (searchTrace && step.kind === 'delta') searchTrace.origins.set(e, { seq: step.seq, at: s.scene.at });
+        const origin = searchTrace && step.kind === 'delta' ? { seq: step.seq, at: s.scene.at } : null;
         const checked = OWNERSHIP_ASSERT && step.kind === 'delta';
         const before = checked ? stateRegions(s) : null;
         if (OWNERSHIP_ASSERT) {
@@ -441,6 +441,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         const entering = e.t === 'scene.entered' && knownAbsentAtStart.has(e.d.id) && !s.scene.present.includes(e.d.id);
         applyEvent(s, e);
+        if (origin) searchTrace.origins.set(e, { ...origin, present: s.scene.present.includes(e.d.id) });
         if (checked) {
             const why = effectViolation(step, e, before, stateRegions(s));
             if (why) throw new Error(`Decision Ownership: ${why}`);

@@ -4,7 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
-| .287 · User26-Korrekturen (QUEST-06, lokale Szene, Jagdsuche); Produkt `0f3ef322`, GPT-Gegenreview ausstehend | [Abnahme und Installation](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) · [Engineprotokoll](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/fc7a5c4de777ec8a6fe5b204ed33a6a07fd175b8/avereth-engine/docs/BUILD_287_USER26_KORREKTUREN.md) · ENT-406–408 |
+| .287 · User26-Korrekturen (QUEST-06, lokale Szene, Jagdsuche) mit GPT-Restkorrekturen GPT-287-01–04; Produkt `b4abc8ab` (zuvor `0f3ef322`), GPT-Restreview ausstehend | [Abnahme und Installation](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) (§17 GPT-287) · [Engineprotokoll](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/851f6278268222d7be73aa454c069f900884486c/avereth-engine/docs/BUILD_287_USER26_KORREKTUREN.md) · ENT-406–408 |
 | User26 .286 · Gildenbrett und Such-Szenenkontinuität | [Originale, GPT-Review, Claude-Gegenreview](testrun_10b/user-20261207-020724-286/README.md) |
 | .286 · Konsolidierung und GPT-GO User26; Restpatch `bcfd7a58` | [Abnahme, GPT-Gegenreviews, Installation](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md) · [Engineprotokoll](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/bcfd7a58ceea147e98042579f993fde5d3c99a9f/avereth-engine/docs/BUILD_286_REISEKONSOLIDIERUNG.md) · ENT-402–405 |
 | Reise/Ort/Szene .285–.286 · Planung, ABC, ABC2, OPT abgeschlossen; E4b weiterhin gesperrt | [Zusammengeführter historischer Quellenindex](recherche/archiv/README.md#reise-ort-szene-285286) |

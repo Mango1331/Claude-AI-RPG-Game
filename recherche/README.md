@@ -6,7 +6,7 @@ Aktuelle Quellen zuerst. Dieser Index enthält keine zweite Aufgabenliste. Abges
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
-| .287 · User26-Korrekturen: Gildenbrett, lokale Szene, Jagdsuche; technisch abgenommen, GPT-Gegenreview ausstehend | [Umsetzung, Abnahme und Installation](AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) |
+| .287 · User26-Korrekturen: Gildenbrett, lokale Szene, Jagdsuche; GPT-Restkorrekturen GPT-287-01–04 (§17); technisch abgenommen, GPT-Restreview ausstehend | [Umsetzung, Abnahme und Installation](AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) |
 | .286 · Abschluss der Reisekonsolidierung; GPT-GO User26 auf `bcfd7a58` | [Umsetzung, Abnahme, GPT-Gegenreviews und Installation](AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md) |
 | Lorebook v0.15 · Endkandidat auf `experiment/211…` `d847e975` nach GPT-Gegenreview, nicht installiert (erst nach User26 und abschließendem GPT-Gegenreview) | [Abschlussbericht Weltlore v0.15](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md) (§11 Endfassung) · [Belege](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/README.md) |
 | Persönliche Spielbeobachtung | [Letzter Originalrun User26](../testrun_10b/user-20261207-020724-286/README.md) · [Runindex](../testrun_10b/README.md) |

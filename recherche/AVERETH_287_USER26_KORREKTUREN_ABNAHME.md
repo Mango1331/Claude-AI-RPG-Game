@@ -1,8 +1,10 @@
 # Avereth .287 · User26: Gildenbrett, lokale Szenenkontinuität und Jagdsuche – Umsetzung und technische Abnahme (07.12.2026)
 
-**Technische Abnahme des Implementierers, keine persönliche Spielfreigabe.** Nächster Schritt: unabhängiger GPT-Gegenreview des vollständigen .287-Abschlussstands. E4b bleibt gesperrt. Keine OpenRouter-Läufe, keine Providerkosten, keine Änderung des persönlichen ST-Profils, keine neuen Remote-Branches.
+**Technische Abnahme des Implementierers, keine persönliche Spielfreigabe.** Nächster Schritt: abschließender gezielter GPT-Restreview der GPT-Restkorrekturen (§17). E4b bleibt gesperrt. Keine OpenRouter-Läufe, keine Providerkosten, keine Änderung des persönlichen ST-Profils, keine neuen Remote-Branches.
 
 **Produktstand: [`0f3ef322`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0f3ef322f27c564376176ebaa9c7a9d671284f9a)** auf `experiment/211-openrouter-helper-single-runner`, Engine `4.3.0-c.6.6.287`. Planner `plan-c0.6` und Erzählerkarte .282 unverändert, Extractor `extract-5.33`, Brettgenerator `board-5.8`. Lorebook v0.15 und IMM unverändert. Abschlusscommit des Branches mit Referenzen, Smoke-Skript und Protokoll: [`fc7a5c4d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fc7a5c4de777ec8a6fe5b204ed33a6a07fd175b8) (seit `0f3ef322` nur Tests, Referenzen, Smoke-Skript und Dokumentation).
+
+**GPT-Restkorrekturen GPT-287-01–04 (07.12.2026, §17):** neuer Produktstand **[`b4abc8ab`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b4abc8abb76923c8e0ed48a9bd0db388770a26eb)**, Engine weiterhin `4.3.0-c.6.6.287`, Verträge unverändert. Neuer Abschlusscommit des Branches: **[`851f6278`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/851f6278268222d7be73aa454c069f900884486c)** (Replay-Referenzen und Protokoll). Die Abschnitte 1–16 beschreiben den Stand `fc7a5c4d`; wo §17 sie ändert, ist das dort vermerkt.
 
 Grundlage:
 - [GPT-Review User26](../testrun_10b/user-20261207-020724-286/REVIEW.md)
@@ -19,6 +21,7 @@ Ausgangsstand ist `.286` plus Lorebook v0.15 = `d847e975`; User26 spielte `bcfd7
 - **Lokaler Weg zu einem Zeichen (GPT-U26-07):** Ein `reach` zu einem Zeichen seiner eigenen offenen Szene braucht kein `arrive`. U26 M18: ein Extraktoraufruf statt zwei, kein neuer Ort.
 - **Jagdsuche (S2 revidiert, GPT-U26-06):** Die Suchsperre bleibt für statische Orte. Eine Suche nach lebenden Wesen einer genannten Population (oder dem Vertragsziel) geht nach vergangener Spielzeit weiter; sie findet nur, was sie sucht. Ein behaupteter, nicht gebuchter Fund ist nicht verbraucht.
 - **Prompt und Panel:** „Search began at“ steht nur noch bei anderswo begonnener Suche. „Arrive is still required.“ entfällt (V1, extract-5.33). Eine harmlose Ablehnung am Zeichen-Thread zählt nicht mehr im Panel; `#audit` behält sie (V4).
+- **GPT-Restkorrekturen (§17):** Das Tagesbrett entsteht auch dort, wo der Ankunftstag vorher nicht feststeht: vor der nächsten Erzählung in der Halle nach der bestätigten Ankunft, ohne Lesung. „Zur Gilde und Brett lesen“ über Mitternacht zeigt keine Aushänge des Abreisetags. Ein gescheiterter eigener Versuch gilt einmal je Tag. Eine Jagdsuche kostet Zeit, auch ohne gemeldete Minuten, und findet ab dem ersten Versuch nur das Gesuchte. Die User26-Kette läuft durchgehend auf eigenem Zustand.
 - **Abnahme:** `test:release` 4211/4211 mit beiden Korpusvergleichen ohne Abweichung gegen die neue Referenz. ST isoliert 72/72; der erste Lauf scheiterte an einer Brettantwort des Smoke-Skripts, die noch bei der Lesung lag (§12). Replay beider Korpora 0 offen mit jeder Abweichung begründet, danach Rebase auf `0f3ef322` (§11, §12).
 
 ## 2. Umsetzung in Commits
@@ -30,7 +33,9 @@ Ausgangsstand ist `.286` plus Lorebook v0.15 = `d847e975`; User26 spielte `bcfd7
 | [`4bd8a936`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/4bd8a9368289bbf71586174e12fcac52d5b595d8) | A | Gildenbrett vor der Ankunft, ehrlicher Brettzustand, READS, A2–A4, board-5.8; Replay-Abnahmelisten |
 | **[`0f3ef322`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0f3ef322f27c564376176ebaa9c7a9d671284f9a)** | D1 | Version `4.3.0-c.6.6.287` – **Produktstand** |
 | [`ceb8e3c3`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ceb8e3c3b0eab1cabd5fbf16ac1b85334a215aed) | D2 | Rebase beider Replay-Referenzen auf `0f3ef322`, Listen leer, Referenztest/README/TESTS.md |
-| [`fc7a5c4d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fc7a5c4de777ec8a6fe5b204ed33a6a07fd175b8) | D3 | ST-Smoke an die Brettankunft angepasst, Abschlussabnahme im Protokoll – **Abschlusscommit des Branches** |
+| [`fc7a5c4d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fc7a5c4de777ec8a6fe5b204ed33a6a07fd175b8) | D3 | ST-Smoke an die Brettankunft angepasst, Abschlussabnahme im Protokoll (Abschlusscommit bis zu den GPT-Restkorrekturen) |
+| **[`b4abc8ab`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b4abc8abb76923c8e0ed48a9bd0db388770a26eb)** | GPT-287 | GPT-287-01–04 mit Tests und Replay-Abnahmelisten – **Produktstand** (§17) |
+| [`851f6278`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/851f6278268222d7be73aa454c069f900884486c) | GPT-287 | Rebase beider Replay-Referenzen auf `b4abc8ab`, Listen leer; Referenztest, README, TESTS.md, Build-Protokoll – **Abschlusscommit des Branches** |
 
 Reihenfolge B → C → A: Die Pakete sind unabhängig; A berührt die meisten Testerwartungen und kam deshalb zuletzt. Jedes Paket wurde einzeln gepusht und am Remote geprüft.
 
@@ -53,6 +58,10 @@ Reihenfolge B → C → A: Die Pakete sind unabhängig; A berührt die meisten T
 | **GPT-U26-05** | gemeinsame Grundlage `nearHere`/`sceneMatches`, Verbraucher prüfen, Schutzgrenzen | **umgesetzt:** `sceneRelation`; `sceneMatches` und seine übrigen Verbraucher bleiben exakt (§6.1) | `r287_scene` 2, 3 |
 | **GPT-U26-06** | Jagd ≠ statische Suche, ohne Wortliste, keine freien Würfe | **umgesetzt:** `pulse.js searchGoesOn` über die vorhandene Artlesung `searchSought` | `r287_hunt` 1–7 |
 | **GPT-U26-07** | M18-Reparatur entfernen, keine Ankunft aus `expected.arrived` | **umgesetzt:** `movement.js standsAtMark` | `r287_scene` 5, 6 |
+| **GPT-287-01** | Brett bei jeder regulären Ankunft, kein Brett vom falschen Tag, keine Wiederholung | **umgesetzt** (§17.1): Hallenzug nach bestätigter Ankunft, `boardFor`/`board.read` über Mitternacht, `guild.tried` | `r287_board` 13–17 |
+| **GPT-287-02** | ausgeführte Jagdsuche kostet Zeit, auch ohne Extraktorminuten | **umgesetzt** (§17.2): Mindestmaß in `world.js` | `r287_hunt` 3, 4, 9 |
+| **GPT-287-03** | Jagdsuche ab dem ersten Versuch einheitlich | **umgesetzt** (§17.3): `huntSearch`, `besidesSought` | `r287_hunt` 7; `r281_contract_v2` 7 |
+| **GPT-287-04** | durchgehende User26-Kette | **umgesetzt** (§17.4) | `r287_user26_chain` |
 
 ## 4. Entscheidungen
 
@@ -68,7 +77,7 @@ Offene Nutzerentscheidungen des Claude-Gegenreviews §8.5, durch den Auftrag .28
 | 6 Ankunft aus `expected.arrived` | nein | ENT-407 |
 
 Fachliche Entscheidungen des Implementierers im Auftrag:
-- **Mitternacht (GPT-U26-04):** Das Zeitlimit des Zugs (`auth.timeCap`, sonst `rules.time.default_cap_min`) muss am selben Tag enden. Eine Reise von außerhalb (Limit 10.080 min) erzeugt deshalb nie vorab; die Lesung am Ankunftstag erzeugt einmal. Lieber eine Lesung mit Wartezeit als ein Brett vom falschen Tag.
+- **Mitternacht (GPT-U26-04):** Das Zeitlimit des Zugs (`auth.timeCap`, sonst `rules.time.default_cap_min`) muss am selben Tag enden. Eine Reise von außerhalb (Limit 10.080 min) erzeugt deshalb nie vorab; die Lesung am Ankunftstag erzeugt einmal. Lieber eine Lesung mit Wartezeit als ein Brett vom falschen Tag. *Seit GPT-287-01 (§17.1) entsteht dieses Brett schon vor der nächsten Erzählung in der Halle, ohne Lesung.*
 - **Gescheiterte Ankunftserzeugung:** `board.failed`, Kontext „not confirmed“. Swipe und Regenerate fragen nicht erneut (kein zusätzlicher Standardaufruf), die Lesung fragt erneut. `retryBoard` schließt Ankunftsbretter aus.
 - **Alte Kampagnen ohne Planner-Autorität:** unverändert, kein Ankunftsbrett.
 - **A2 nur für exakte Kopien:** Habitat-`place`/`where` gleich dem Jagdort, `species_id` leer oder gleich. Ein anderer Ort, eine andere Art oder ein anderes Feld wird weiter abgewiesen.
@@ -84,7 +93,7 @@ Keine Kanonänderung außerhalb dieser Entscheidungen. Der Kanon erhält drei ku
 
 1. P gewährt den Weg (`outcome.auth.gos`, letzter Eintrag mit aufgelöster Halle).
 2. Die Engine führt die Befehle aus und prüft danach `arrivalBoard`. Ausgelöst wird nichts, wenn:
-   - er schon in der Halle ist;
+   - er schon in der Halle ist (seit GPT-287-01: dann gilt die Halle, in der er steht, §17.1);
    - das Zeitlimit über Mitternacht reichen kann;
    - `boardNeed` nichts verlangt (Tagesbrett seines Rangs steht, Rang ohne Brett);
    - der Zug ein Befehl ist oder eine Lesung schon ein Brett erzeugt.
@@ -322,11 +331,11 @@ Nicht ausgeführt, mit Grund:
 
 - **Wartezeit im Ankunftszug:** Der erste gewährte Weg zur Halle eines Tages trägt jetzt einen seriellen Generatoraufruf (vorher die erste Lesung). Er fällt auch an, wenn Alaric das Brett nie liest: ein Aufruf je Halle, Rang und Tag. Bei User26 sinkt die Summe trotzdem (ein Aufruf statt zwei). Parallele Erzeugung ist nicht umgesetzt (Nutzerentscheidung 3).
 - **Arten im Erzählerkontext:** N darf „überwiegend Jagden“ erzählen. Die Zeile verbietet Titel, Auftraggeber, Ziel und Belohnung; ob Modelle das einhalten, ist natürlich nicht gemessen.
-- **Mitternachtsregel konservativ:** Reisen von außerhalb erzeugen nie vorab, dort bleibt die Wartezeit beim Lesen.
+- **Mitternachtsregel konservativ:** Reisen von außerhalb erzeugen nie vorab. Seit GPT-287-01 liegt die Wartezeit dort beim ersten Hallenzug, nicht mehr beim Lesen (§17.7).
 - **Speicher:** Neue Brettdatensätze tragen ihre Antworten, etwa 5 KB je erzeugtem Brett. Keine Migration.
 - **Offener Grund als Szene:** Auf einem großen offenen Ort (Rand, Feld) kann X eine Kreatur oder Person am Elternort buchen, die Alaric erzählerisch nur von weitem sieht. Band und `present:false` bleiben die Mittel dafür. Im Korpus kam das nur in den zwei Fällen von §6.3 vor, beide plausibel.
 - **Jagd mit Zeit:** Jede fortgesetzte Jagd ist ein Wurf nach vergangener Zeit. Ein Spieler kann in kurzen Abständen weitersuchen; jede Suche kostet Spielzeit, PULSE bleibt unabhängig. Kein Habitatverbrauch (Kanon).
-- **Replay-Artefakt:** 12 Batch-Fälle zeigen `board.failed`, weil der Korpus für den neuen Ankunftsaufruf keine Antwort hat. In echten Läufen antwortet der Generator.
+- **Replay-Artefakt:** 12 Batch-Fälle zeigen `board.failed`, weil der Korpus für den neuen Ankunftsaufruf keine Antwort hat. In echten Läufen antwortet der Generator. Seit GPT-287-01 sind es 54 Batch- und 5 Modern-Fälle (§17.5).
 
 Beobachtung im nächsten persönlichen Test: Gildenankunft per Freitext und HUD, erste Lesung, Jagd nach mehreren Tieren am selben Ort, Wartezeit des Ankunftszugs.
 
@@ -334,18 +343,18 @@ Beobachtung im nächsten persönlichen Test: Gildenankunft per Freitext und HUD,
 
 | | Stand |
 |---|---|
-| Produktcommit | `0f3ef322` (Engine `4.3.0-c.6.6.287`) |
-| Abschlusscommit Branch | [`fc7a5c4d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fc7a5c4de777ec8a6fe5b204ed33a6a07fd175b8) |
+| Produktcommit | **[`b4abc8ab`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b4abc8abb76923c8e0ed48a9bd0db388770a26eb)** (Engine `4.3.0-c.6.6.287` mit GPT-287-01–04); zuvor `0f3ef322` |
+| Abschlusscommit Branch | **[`851f6278`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/851f6278268222d7be73aa454c069f900884486c)**; zuvor `fc7a5c4d` |
 | Planner | `plan-c0.6` (unverändert) |
 | Extractor | `extract-5.33` (B3/V1, GPT-U26-07) |
 | Brettgenerator | `board-5.8` (A2/A3) |
 | Erzählerkarte | `4.3.0-c.6.6.282` (unverändert) |
 | Lorebook | v0.15 unverändert (`d847e975`) |
 | IMM | unverändert |
-| Replay-Referenz | `0f3ef322`, 2.235 Batch- / 298 Modern-Fälle |
+| Replay-Referenz | `b4abc8ab` (zuvor `0f3ef322`), 2.235 Batch- / 298 Modern-Fälle |
 
-**Installation:** normales Erweiterungsupdate. Den Engine-Ordner vollständig durch den Stand des Abschlusscommits ersetzen ([ZIP](https://github.com/Mango1331/Claude-AI-RPG-Game/archive/fc7a5c4de777ec8a6fe5b204ed33a6a07fd175b8.zip), erst nach Freigabe).
-- Geändert sind nur Dateien unter `src/` (`context.js`, `display.js`, `v4/commands.js`, `v4/extract.js`, `v4/guild.js`, `v4/movement.js`, `v4/pulse.js`, `v4/runtime.js`, `v4/world.js`), dazu Version und Manifest.
+**Installation:** normales Erweiterungsupdate. Den Engine-Ordner vollständig durch den Stand des Abschlusscommits ersetzen ([ZIP](https://github.com/Mango1331/Claude-AI-RPG-Game/archive/851f6278268222d7be73aa454c069f900884486c.zip), erst nach Freigabe; Stand GPT-287, §17.7).
+- Geändert sind nur Dateien unter `src/` (`context.js`, `display.js`, `v4/commands.js`, `v4/domain.js`, `v4/extract.js`, `v4/features.js`, `v4/guild.js`, `v4/movement.js`, `v4/pulse.js`, `v4/runtime.js`, `v4/world.js`), dazu Version und Manifest.
 - Keine Spielstandmigration.
 - Karte, Preset, Regex, Lorebook v0.15 und Medien bleiben.
 - Das persönliche ST-Profil wird nicht berührt.
@@ -368,3 +377,186 @@ Beobachtung im nächsten persönlichen Test: Gildenankunft per Freitext und HUD,
 - `pulse.js searchGoesOn` und die `huntOn`-Ausschlüsse in `commands.js`.
 - Die geänderten Testerwartungen (§10), das angepasste Smoke-Skript (§12) und die beiden plausiblen Neubuchungen aus §6.3.
 - Grenzen: keine natürlichen Läufe auf .287; die Generatorlatenz nach A3 ist abgeleitet, nicht gemessen.
+- Für den abschließenden GPT-Restreview der GPT-287-Korrekturen: §17.8.
+
+## 17. GPT-Restkorrekturen (GPT-287-01–04)
+
+Auftrag „Avereth .287 – GPT-Restkorrekturen und gezielte Abschlussprüfung“ (07.12.2026) zum Stand `fc7a5c4d`. Bearbeitet sind nur die vier Restpunkte.
+
+Nicht geändert:
+- keine neue Reise-, Hintergrundjob-, Quest-, Kampf-, Gruppen- oder Wirtschaftsarchitektur;
+- keine Wortliste, kein zusätzlicher Validator, kein zusätzlicher Modellaufruf außer dem Tagesbrett selbst;
+- keine Save-Migration;
+- ENT-351, ENT-402–405, PULSE, D2 und Patch 6 bleiben; keine Ankunft aus `expected.arrived`;
+- E4b bleibt gesperrt.
+
+| Commit | Inhalt |
+|---|---|
+| **[`b4abc8ab`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b4abc8abb76923c8e0ed48a9bd0db388770a26eb)** | GPT-287-01–04 mit Tests und den begründeten Replay-Abnahmelisten – **Produktstand** |
+| [`851f6278`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/851f6278268222d7be73aa454c069f900884486c) | Rebase beider Replay-Referenzen auf `b4abc8ab`, Listen leer; Referenztest, README, `docs/TESTS.md`, Build-Protokoll – **Abschlusscommit des Branches** |
+
+- **Versionen:** Die Version bleibt `4.3.0-c.6.6.287`. Planner `plan-c0.6`, Extractor `extract-5.33`, Brettgenerator `board-5.8` und Erzählerkarte .282 sind unverändert. Lorebook v0.15 und IMM sind unverändert.
+- **Geänderte Dateien:** nur `src/v4/commands.js`, `domain.js`, `features.js`, `pulse.js`, `runtime.js` und `world.js`.
+- **Remote-Abgleich vor dem Schreiben:**
+  - Der Entwicklungsbranch stand unverändert auf `fc7a5c4d`.
+  - Auf main lag ein fremder Commit `788b3179` (Codex-Untersuchung Reise, Ort und Szene). Er ist unverändert übernommen.
+
+### 17.1 GPT-287-01 · Gildenbrett bei jeder regulären Ankunft
+
+**Befund an `fc7a5c4d`:** Ohne Lesung entstand das Tagesbrett nur, wenn der Weg zur Halle am selben Tag enden musste. In drei Fällen fehlte es bis zur Lesung:
+- bei einer Ankunft über Mitternacht;
+- bei der Halle einer anderen Siedlung (Reiselimit 10.080 min);
+- bei einem Tageswechsel in der Halle.
+
+Die kombinierte Handlung „zur Gilde reisen und das Brett lesen“ über Mitternacht erzeugte und zeigte am Abreisetag dessen Aushänge. Der Spieler erhielt also Angebote eines Tages, der bei seiner Ankunft schon abgelaufen war.
+
+**Lösung:**
+- **Ziel und Tag stehen vor der Erzählung fest** (gewährter Weg zur Halle, das Zeitlimit des Zugs überschreitet Mitternacht nicht): unverändert. Das Brett entsteht vor der Ankunftserzählung (§5.1).
+- **Sonst entscheidet die bestätigte Ankunft.** `runtime.js arrivalBoard` prüft auch die Halle, in der er bei diesem Zug steht, sofern kein Weg dieses Zugs aus ihr hinausführt. Fehlt dort das Tagesbrett seines Rangs, entsteht es nach den Befehlen und vor der Erzählung dieses Zugs (im Brettdatensatz `standing`). Es gibt keine Lesung, kein `board.shown`, kein Wissen und keine Annahme; die Jagdorte bleiben unbekannt.
+  - Das gilt nach einer Ankunft über Mitternacht, für eine Halle, die erst bei der Ankunft feststand (andere Siedlung, Weg ohne Hallenziel), und nach einem Tageswechsel in der Halle (Rast).
+  - Eine Rast, die die Engine im Zug selbst auflöst, ist schon eingerechnet: Das erzeugte Brett ist das des Folgetags.
+- **„Zur Gilde reisen und das Brett lesen“ über Mitternacht:**
+  - `boardFor` sagt das Zeitlimit des Wegs mit denselben Kappen voraus wie der GO-Handler (gewöhnlich, unbekannter Ort, Reise). Bei möglichem Tageswechsel fragt es keinen Generator.
+  - `board.read` antwortet „NOT CONFIRMED“: keine Aushänge, Titel, Auftraggeber, Ziele, Belohnungen oder Anzahl, und keine Beschreibung als leer, dünn, abgegrast oder geschlossen.
+  - Nach der Ankunft entsteht das Brett des Ankunftstags. Die Lesung dort zeigt es, und die ungelesenen Aushänge des Vortags werden wie bisher abgehängt.
+- **Keine Wiederholung:**
+  - Scheitert ein eigener Versuch der Engine (auf dem Weg oder im Hallenzug), bucht er `board.failed` mit `arrival` und `day`. Der Fold merkt ihn in `state.guild.tried` (Zweig und Rang → Tag). Am selben Tag fragt die Engine nicht von sich aus erneut.
+  - Die Lesung fragt erneut. Swipe und Regenerate behalten den Zug, denn `retryBoard` schließt Ankunftsbretter weiter aus.
+- **Kein Aufruf** bei stehendem Tagesbrett, für eine Halle, die er in diesem Zug verlässt, für einen unaufgelösten Gildenkandidaten, für einen Rang ohne Brett und in Ruleset 1.
+
+**Kosten:** wie bisher höchstens ein Generatoraufruf je Halle, Rang und Tag. Er verlagert sich in diesen Fällen von der Lesung auf den ersten Hallenzug. Es gibt keinen Hintergrundjob und keinen zusätzlichen Spielerzug.
+
+**Grenze:** Ein Hallenzug kurz vor Mitternacht, dessen Erzählung in den nächsten Tag reicht, erzeugt das Brett des laufenden Tages. Der nächste Hallenzug erzeugt dann das neue. Gezeigt wird dabei nichts, und eine Lesung am neuen Tag sieht nur dessen Brett.
+
+| Prüffall | Ergebnis | Test `r287_board` |
+|---|---|---|
+| Ankunft über Mitternacht, nächster Hallenzug ohne Lesung | Brett des Ankunftstags vor der Erzählung, ungelesen; weitere Züge und die Lesung erzeugen nichts | 13 |
+| „go to the Guild hall and read the board“ über Mitternacht | NOT CONFIRMED, keine Aushänge des Abreisetags; die Lesung an Tag 2 zeigt das Brett von Tag 2, die Aushänge von Tag 1 werden abgehängt | 14 |
+| Halle einer anderen Siedlung (Ashbridge vom Rand) | kein Brett unterwegs, keins mit einer Lesung; Ankunft nach 420 min; der erste Zug dort erzeugt (U26-Antwort 15, mindestens 4 Aushänge) | 15 |
+| Scheitern beim ersten Hallenzug | „not confirmed“, nie leer; Swipe und Regenerate ohne Aufruf; der nächste Zug ohne Aufruf (`tried`); die Lesung fragt erneut; ein Zug hinaus ohne Aufruf, der Rückweg am nächsten Tag erzeugt | 16 |
+| Einheit `arrivalBoard` | Halle, in der er steht (`standing`); Schritte in der Halle; Wege hinaus; neuer Ort; `tried`/heute; Kandidat | 17 |
+
+### 17.2 GPT-287-02 · Jagdsuche mit eigener Zeit
+
+**Befund an `fc7a5c4d`:** Die Folgejagd (`searchGoesOn`) setzt vergangene Spielzeit voraus. Meldete der Extraktor für eine Jagdsuche keine Minuten, blieb die Uhr stehen. Die nächste gleiche Suche war dann „SEARCHED ALREADY“, und der Spieler musste warten oder umformulieren. In der User26-Kette (§17.4) betraf das die dritte Suche.
+
+**Lösung:** `world.js applyWorld` nach dem Reiseboden. Hat er in diesem Zug eine Jagdsuche ausgeführt und ist seit ihr keine Zeit vergangen, bucht die Engine das bestehende Mindestmaß nebensächlicher Handlungen: `engine_clock.go_min_same_settlement`, 15 min, im Rest des Zeitlimits, als `time.advanced` mit `why: 'search'`.
+- **Als ausgeführt gilt** ein Eintrag des Suchgedächtnisses `state.searches` aus diesem Zug, gewürfelt oder bei der Ankunft gebucht, Erfolg wie Fehlschlag.
+- **Keine Doppelbuchung:** Meldet die Antwort nach der Suche eigene Minuten, kommt nichts hinzu.
+- **Nicht ausgeführt:** keine Zeit und kein Fund für eine abgelehnte Suche, für „SEARCHED ALREADY“ und für eine nach D2 zurückgehaltene Suche ohne Ankunft (sie hat keinen Eintrag).
+- **Keine Freiwürfe:** Dieselbe Suche zweimal in einer Nachricht ergibt einen Wurf. Die zweite ist „SEARCHED ALREADY“, und das Mindestmaß fällt einmal an.
+- **Unverändert:** kein Wartezug, keine Umformulierung; PULSE, die Zeitlimits, D2 und der Schutz statischer Orte bleiben.
+
+Tests: `r287_hunt` 3 (umgestellt, §17.6), 4 (neu, Schutzfall), 9 (umgestellt).
+
+### 17.3 GPT-287-03 · Einheitliche Semantik der Jagdsuche
+
+**Befund an `fc7a5c4d`:** „Findet nur das Gesuchte“ galt nur für die fortgesetzte Jagd (`huntOn`). Der erste Versuch einer Jagdsuche fand bei Erfolg das erste verborgene Merkmal des Orts oder ein Vertragsding, auch wenn er nur Tieren galt:
+- im Batch-Korpus `b18-rogue#243`: die Schildkrötensuche fand „the hidden cut below the sandbar“;
+- im Test: die Grabenschlangen am Durchlass fanden die Schlinge;
+- am Vertragsort: das Siegel.
+
+**Lösung:**
+- **Ab dem ersten Versuch:** `pulse.js huntSearch` entscheidet, ob es eine Jagdsuche ist. Es nutzt dieselbe Artlesung `searchSought` und gilt nie in einem wahren Dungeon.
+- **Was daneben gesucht wird:** `besidesSought` liefert die Fokuswörter ohne die gesuchte Art, also ohne die eigenen Wörter der Art und ohne Wörter, die sie nach der vorhandenen Artlesung `focusNames` benennen.
+- **Was die Jagd findet** (`commands.js`):
+  - ein verborgenes Merkmal nur, wenn diese übrigen Worte es nennen (`features.js searchFinds` mit `only`);
+  - einen verborgenen Weg nur, wenn er genannt ist;
+  - ein Vertragsding nur, wenn es genannt ist;
+  - sonst nichts außer den gesuchten Wesen.
+- **Kombinierte Suche:** „the ditch serpents and the old snare“ findet die Schlinge.
+- **Unverändert:** die statische Suche, natürliche Wahrnehmung, Weltereignisse sowie Populations- und Questregeln. Keine Wortliste, kein Modellaufruf.
+
+Tests: `r287_hunt` 7 (Durchlass: Jagd, kombinierte und statische Suche), `r281_contract_v2` 7 (Vertragsort: die Jagd findet die Schlangen, nicht das Siegel; die kombinierte Suche findet es).
+
+### 17.4 GPT-287-04 · Durchgehende User26-Kette
+
+`tests/v4/r287_user26_chain.test.js` spielt die Kette in einem Test, auf eigenem Zustand und ohne Rückkehr zu archivierten Zwischenzuständen. Die Würfe sind die der Engine auf dieser Kette, kein erzwungener Check.
+
+Kennzeichnung der Antworten:
+- **ORIGINAL:** archivierte Antwort des ST-Logs (Fixture `user26_286_originals`).
+- **REUSED:** dieselbe Originalantwort für dieselben Worte erneut.
+- **SCRIPTED:** eine Antwort, die das Archiv nach M24 nicht hat.
+
+| Schritt | Antworten | Geprüft |
+|---|---|---|
+| Start vor M17 | – | am Rand, Vertrag aktiv 0/3, keine Kreatur, kein Suchgedächtnis |
+| 1. Suche M17/M18 | ORIGINAL Planner 23, **erste** Extraktorantwort 25 | genau `plan` und `extract`, keine Reparatur, kein neuer Ort; Ziel `Ditch Serpent A@SHORT` |
+| 1. Kampf M19–M22 | ORIGINAL HUD-Angriffe, Extraktor 28/30 | A tot, kein Kampf mehr, Zählung 1 |
+| 2. Suche M23/M24 | ORIGINAL Planner 31, Extraktor 33 | SUCCESS, +10 min (die eigenen Minuten der Antwort, nichts dazu), B aus der Population des Rands in seiner Szene |
+| 2. Kampf | SCRIPTED (HUD-Angriffe) | Zählung 2 |
+| 3. Suche | REUSED Planner 31, SCRIPTED Kreatur ohne Minuten | kein „SEARCHED ALREADY“, ein Wurf, +15 min (GPT-287-02; an `fc7a5c4d` rot: 0 min), C am Rand |
+| 3. Kampf | SCRIPTED | 3/3, `contractReady`, Vertrag aktiv bis zum Schalter; zwei erfolgreiche Suchen am Rand |
+| Speichern/Laden | – | Fold nach JSON-Rundreise gleich |
+| Rückweg und Abgabe | SCRIPTED Planner (`go` Halle, `quest.turn_in`), Zeit 40 min und `arrive` | nur `plan` und `extract` (das Tagesbrett der Halle steht, kein Brettaufruf), abgeschlossen, +70 cp, alles am selben Tag; Fold nach Rundreise gleich |
+
+### 17.5 Prüfung
+
+**Rot/Grün** (die neuen und umgestellten Testdateien auf einem Arbeitsbaum an `fc7a5c4d`):
+- 10 Zieltests sind dort rot:
+  - GPT-287-01: 5 (`r287_board` 13–17);
+  - GPT-287-02: 2 (`r287_hunt` 3, 9);
+  - GPT-287-03: 2 (`r287_hunt` 7, `r281_contract_v2` 7);
+  - GPT-287-04: 1 (die Kette).
+- Die übrigen 25 Tests dieser Dateien sind auf beiden Ständen grün, darunter die Schutzfälle `r287_hunt` 4, 5, 6 und 8.
+- Am Produktstand sind alle grün. Der Arbeitsbaum ist danach entfernt.
+
+**`npm test`** (core, ui, replay; 410 Dateien, 4.212 Tests) am Kandidaten:
+- 4.206 grün, 6 rot, alle in `tests/replay/movement_chain.test.js` (§17.6).
+- Nach der Anpassung: `movement_chain` 126/126, `replay.test.js` 10/10.
+
+**Replay gegen die Referenz `0f3ef322`:**
+
+| Korpus | Abweichend | Einordnung |
+|---|---|---|
+| Batch, 2.235 Fälle | 55, alle mit exaktem Fingerabdruck und Begründung, 0 offen | 54 `state:mechanical`, nur `guild.tried`: ein `board.failed` mehr beim Tagesbrett der Halle, für das der Korpus keine Antwort hat. 42 sind neue Hallenzüge: Er steht in einer Halle, und das aufgezeichnete Präfix hat kein Brett des Tages, an dem der Zug spielt (bei `b17-mage#55` nach der Rast bis zum Morgen, die die Engine im Zug auflöst). 12 sind die bekannten Ankunftszüge, deren `board.failed` nun `arrival`/`day` trägt. Jeder Fall ist am Ereignisstrom geprüft: Ohne `board.failed` sind die Ereignisse gleich der Referenz. Jeder der 42 ist zusätzlich am Vorzustand geprüft. |
+| | | 1 `state:narrative`, semantisch: `b18-rogue#243` (GPT-287-03). Derselbe Wurf (PER 18 vs 6, d100 44, SUCCESS) findet „the hidden cut below the sandbar“ nicht mehr; weg sind `feature.set`, Tat, `last` und Suchfund. |
+| Modern, 298 Fälle | 5 mit exaktem Eintrag, 0 offen | `sage-248#97/#99/#101/#105/#109`: Hallenzüge an Tag 2 und 3 (nach Rast bis zum Morgen, `#rest 480`), Brettaufruf ohne Korpusantwort. Bei #109 verschiebt er zusätzlich die Antwort der Fertigkeitsschmiede im Harness, der nach Index antwortet (Replay-Artefakt; der Schmiedeprompt ist gleich der Referenz). |
+
+In echten Läufen antwortet der Generator einmal je Tag, und die folgenden Züge fragen nicht. Jeder Replay-Fall läuft aber auf seinem Originalpräfix, das dieses Brett nie enthält.
+
+**Rebase:** Mit 0 offenen und 0 veralteten Einträgen sind beide Referenzen auf `b4abc8ab` neu geschrieben.
+- `accepted.json` und `modern_accepted.json` sind wieder leer (`reference_sha b4abc8ab`). Die Listen mit allen Begründungen liegen an `b4abc8ab`.
+- In `modern.json` stehen die fünf sage-248-Fälle seither unter `notes.incomplete_physical_paths` (jetzt 11), mit Begründung.
+- Danach `replay:check` 2.235 Fälle, 0 abweichend; `replay:modern` 298 Fälle, 0 offen.
+
+**ST isoliert** (`npm run smoke:st:isolated`, Standardkampagne, SillyTavern 1.19.1, Mockprovider, Sandbox) am Produktstand: **OK 72/72**, 0 Seitenfehler, Smoke-Skript unverändert.
+- Im ganzen Lauf gibt es genau einen Brettaufruf, bei der Ankunft (`arrivalPostsBoardOnce`). Lesung und folgende Hallenzüge fragen nicht (`readingWithoutBoardCall`).
+- Reload mit gleichem Zustand, Fortsetzung, Swipe, Regenerate, Edit und gespeicherte Revisionen sind grün.
+- Grund für den Lauf: Brettgenerierung und Speichern (`guild.tried`) sind betroffen.
+
+**Nicht ausgeführt, mit Grund:**
+- erneute pauschale Release-Vollprüfung: nicht beauftragt. Die betroffenen Klassen (core, ui, replay), beide Korpora und der Host sind einzeln geprüft.
+- `test:tools`, `test:legacy`: keine Änderung dort.
+- Reise-Smoke `travel271`: keine Reiseänderung.
+- Historische ST-Modi mit Brettlesung: wie §12.
+- Natürliche Modellläufe: keine Providerkosten.
+
+### 17.6 Geänderte Testerwartungen
+
+- **`r287_hunt` 3:** Bis `fc7a5c4d` hieß es: „nach einem Fehlschlag ohne Antwortminuten SEARCHED ALREADY“. Jetzt bekommt die Suche ohne Minuten das Mindestmaß (15 min, `search`), und die nächste würfelt. Neu sind zwei gleiche Suchen in einer Nachricht: ein Wurf, die zweite „SEARCHED ALREADY“, ein Mindestmaß.
+- **`r287_hunt` 9 (Speichern und Revision):** Das Mindestmaß wird gespeichert und faltet nach der Rundreise gleich. Eine Revision des Jagdzugs nimmt Suche und Minuten mit.
+- **Nummern in §7:** Sie beziehen sich auf `fc7a5c4d`. Seither gilt: neue Tests 4 (GPT-287-02) und 7 (GPT-287-03); die alten 4–8 sind jetzt 5, 6, 8, 9, 10.
+- **`tests/replay/movement_chain.test.js`, sechs Bewegungstests:** Der User22-Präfix stammt von vor .287 und steht in der Ashbridge-Halle ohne Tagesbrett. In Ruleset 2 kommt jetzt der beabsichtigte eine Brettaufruf vor der Erzählung hinzu. Er ist dort nicht skriptiert, scheitert, wird „not confirmed“ genannt und an diesem Tag nicht wiederholt. Angepasst ist nur die erwartete Aufrufliste (`HALL_CALL`, Ruleset 1 unverändert). Die geprüfte Bewegung ist gleich.
+- **`tests/replay/replay.test.js`:** Referenzanker `b4abc8ab`, Vorgänger `0f3ef322` (55/55/0 bzw. 0/5), unvollständige physische Pfade 11.
+
+### 17.7 Installation und Risiken
+
+- **Installation:** den Engine-Ordner vollständig durch `851f6278` ersetzen ([ZIP](https://github.com/Mango1331/Claude-AI-RPG-Game/archive/851f6278268222d7be73aa454c069f900884486c.zip), erst nach Freigabe).
+  - Die Versionsnummer bleibt `4.3.0-c.6.6.287`. Ein schon eingespielter Stand `0f3ef322` ist daran nicht zu erkennen und muss ebenfalls ersetzt werden.
+  - Karte, Preset, Regex, Lorebook v0.15, Medien und das persönliche ST-Profil bleiben.
+- **Spielstände:** keine Migration. Das optionale Feld `guild.tried` entsteht erst mit einem gescheiterten eigenen Brettversuch der Engine. Ohne das Feld verhält sich ein Spielstand wie vorher. Alte Spielstände ohne Tagesbrett in der Halle erzeugen es beim ersten Hallenzug.
+- **Risiken und Beobachtung:**
+  - Die Wartezeit des Brettaufrufs liegt nach einer Ankunft über Mitternacht oder aus einer anderen Siedlung beim ersten Hallenzug, nicht beim Lesen.
+  - Eine Jagdsuche ohne gemeldete Minuten kostet 15 Minuten Spielzeit.
+  - Eine Jagd findet nebenbei keine Falle und kein verborgenes Merkmal mehr. Wer beides will, nennt es; natürliche Wahrnehmung und Weltereignisse bleiben.
+  - Im Modern-Korpus sind fünf weitere Fälle physisch unvollständig (Replay-Artefakt, §17.5).
+
+### 17.8 Für den GPT-Restreview
+
+- `runtime.js arrivalBoard` (Zweig `standing`, Bedingung „kein Weg hinaus“), `boardNeed` (`auto`, `tried`), `boardFor` (vorausgesagtes Zeitlimit), `postArrival` (`board.failed` mit `arrival`/`day`).
+- `commands.js board.read` (Ankunftstag unbestätigt) und der Fold `domain.js board.failed` → `guild.tried`, `sameDay`.
+- `world.js` Mindestmaß der Jagdsuche: welche Einträge von `state.searches` zählen, und die Bedingung „keine Zeit seit der Suche“.
+- `pulse.js huntSearch`/`besidesSought`, `features.js searchFinds` (`only`), die Fundauswahl in `commands.js` (Merkmal, Weg, Vertragsding).
+- Die Replay-Einordnung (§17.5) und die sechs angepassten Bewegungstests (§17.6).
+- Grenzen: keine natürlichen Läufe; die Fälle „Hallenzug kurz vor Mitternacht“ (§17.1 Grenze) und „Weg ohne Hallenziel, Halle erst in der Erzählung“ sind nur synthetisch geprüft.

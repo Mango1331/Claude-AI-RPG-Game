@@ -57,3 +57,50 @@ test('a search at a later destination never cancels the independent window and m
         assert.equal(visit.auth.pulse.sought, undefined);
     }
 });
+
+const original = (i) => JSON.parse(F.answers[i].content);
+const playSearch = (report, chat = base, story = F.chat[24].mes) => playTurn(chat, F.chat[23].mes, story, {
+    plan: [F.answers[31]], extract: [EXTRACT(report)],
+});
+const result = (turn) => rec(turn.chat[turn.x]).events.find((e) => e.t === 'search.outcome')?.d;
+const onlyTime = () => ({ ...original(33), deltas: original(33).deltas.filter((d) => d.type === 'time') });
+
+test('a free find needs a playable result; an open success survives reload and can be completed using the same die', async () => {
+    const empty = await playSearch(onlyTime());
+    const open = result(empty);
+    assert.equal(open?.kind, 'open');
+    assert.equal(open.at, culvert);
+    assert.deepEqual(empty.asked.extract, ['extract']);
+    assert.match(rec(empty.chat[empty.x]).panel, /SEARCH RESULT OPEN/);
+    const resumed = await playSearch(original(33), JSON.parse(JSON.stringify(empty.chat)));
+    const after = result(resumed);
+    assert.equal(after?.kind, 'contact');
+    assert.ok(foldChat(resumed.chat).state.scene.present.includes(after.ref));
+    const check = rec(resumed.chat[resumed.u]).events.find((e) => e.t === 'check.recorded');
+    assert.equal(check.d.resumed, open.turn);
+    assert.equal(check.d.roll, 6);
+    assert.equal(result(await playSearch(original(33))).kind, 'contact');
+    assert.equal(foldChat(empty.chat.slice(0, empty.x)).state.searches.at(-1).open, undefined, 'removing the answer removes its pending result');
+});
+
+test('a grounded sign and remote sighting can carry the next action without an attackable animal', async () => {
+    const sign = original(33).deltas.find((d) => d.type === 'thread');
+    const led = await playSearch({ ...onlyTime(), deltas: [onlyTime().deltas[0], { ...sign, seq: 2 }] });
+    assert.equal(result(led)?.kind, 'lead');
+    const creature = original(33).deltas.find((d) => d.type === 'creature.new');
+    const distant = await playSearch({ ...onlyTime(), deltas: [onlyTime().deltas[0], { ...creature, present: false, across: "It lay in the shallows at the pool's edge" }] });
+    const sight = result(distant);
+    assert.equal(sight?.kind, 'sighting');
+    assert.ok(!foldChat(distant.chat).state.scene.present.includes(sight.ref));
+    const wronglyBound = await playSearch({ ...onlyTime(), expected: { 1: { minutes: 10, done: true, result_delta: 1 } } });
+    assert.equal(result(wronglyBound)?.kind, 'open', 'time alone cannot establish a find even when explicitly referenced');
+});
+
+test('no extractor answer leaves only the already executed free success open, without materialising a target', async () => {
+    const t = await playTurn(base, F.chat[23].mes, F.chat[24].mes, { plan: [F.answers[31]], extract: [] });
+    const record = rec(t.chat[t.x]);
+    assert.equal(record.extraction.status, 'failed');
+    assert.equal(result(t)?.kind, 'open');
+    assert.equal(foldChat(t.chat).state.searches.at(-1).open.roll, 6);
+    assert.equal(record.events.some((e) => e.t === 'entity.created'), false);
+});

@@ -532,6 +532,15 @@ export function applyEvent(state, e) {
         case 'delta.rejected':
             state.last.rejected.push(clone(d));
             break;
+        case 'search.outcome': {
+            const row = (state.searches || []).find((x) => !x.result && !x.open && x.turn === d.turn && x.at === d.at
+                && x.focus.length === d.focus.length && x.focus.every((w) => d.focus.includes(w)));
+            if (row) {
+                if (d.open) row.open = clone(d.open);
+                else row.result = { kind: d.kind, ref: d.ref };
+            }
+            break;
+        }
         case 'check.recorded':
             state.last.check = clone(d);
             // Patch 6: what he searched for where, so the same search is not rolled again (src/v4/features.js)

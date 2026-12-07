@@ -18,6 +18,7 @@ export const STATE_KINDS = {
     // Patch 9B-1: the campaign's dynamic Skill definitions (skill.defined), the engine's alone
     skills: { owner: 'progression', engine: true, about: 'dynamic Skill and Passive definitions of this campaign (src/skills.js, src/passives.js)' },
     party: { owner:'party', engine:true, about:'voluntary party agreements and membership' },
+    search: { owner: 'engine', engine: true, about: 'a successful search and its confirmed or outstanding result' },
     'pc.location': { owner: 'movement', engine: false, about: 'where Alaric is (his go, or an arrival the story shows)' },
     'quest.delivery': { owner: 'guild', engine: true, about: 'authorised physical deliveries' },
     'quest.status': { owner: 'guild', engine: true, about: "a Guild contract's formal status (accepted, completed, failed)" },
@@ -77,6 +78,7 @@ export function eventKind(e, s = null) {
         case 'xp.changed': case 'level.up': case 'stat.assigned': case 'skill.learned':
         case 'creation.class_selected': case 'creation.completed':
             return 'pc.progress';
+        case 'search.outcome': return 'search';
         case 'scene.moved': return 'pc.location';
         case 'scene.focus': case 'scene.entered': case 'scene.left': case 'scene.position': case 'scene.awareness': case 'scene.tactical': case 'scene.concealed': case 'journey.party':
             return 'scene';

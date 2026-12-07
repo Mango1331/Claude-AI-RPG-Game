@@ -28,7 +28,7 @@ function replies(recorded, ledger) {
     const used = new Map();
     return async ({ purpose, messages }) => {
         const role = purpose.replace(/_(repair|recovery)$/, '');
-        const matching = recorded.filter(a => a.purpose === role);
+        const matching = recorded.filter(a => a.purpose.replace(/_(repair|recovery)$/, '') === role);
         const index = used.get(role) || 0;
         used.set(role, index + 1);
         // Controlled comparison: reuse the same last answer on schema repair. If a
@@ -65,6 +65,7 @@ async function turn(prefix, player, narrator, plan, extraction, storedPlayer = f
     const loaded = foldChat(JSON.parse(JSON.stringify(persistView(chat))));
     assert.deepEqual(loaded.errors,[]);
     assert.deepEqual(loaded.state,state,'Save/Reload');
+    assert.deepEqual(loaded.failures,foldChat(chat).failures,'Save/Reload input receipts');
     const record = rec(chat[x]);
     return {chat,state,row:{ input:textOf(player), phase: storedPlayer ? 'original player record -> X' : 'P -> N context -> X',
         at:state.scene.at, present:sceneHandles(state,content), clock:state.clock.minute,
@@ -84,7 +85,7 @@ for (const [m,plan,x] of [[17,P(O(23)),[...X(O(25)),...X(O(26))]],[19,[],X(O(28)
 }
 const original = JSON.parse(O(33));
 const reduced = {...original, deltas:original.deltas.filter(d=>d.type==='time')};
-for (const [name,report] of [['original',X(original)],['only_time',X(reduced)],['missing_response',[]]]) {
+for (const [name,report] of [['original',X(O(33))],['only_time',X(reduced)],['missing_response',[]]]) {
     const out = await turn(prefix,F.chat[23],F.chat[24],P(O(31)),report);
     const target = out.row.targets.find(([,label]) => label === 'Ditch Serpent B');
     const attack = target && { ...F.chat[19].extra.avereth_action_input.selection,target:target[0] };
@@ -123,7 +124,7 @@ for (const [series,run,t,id,expected] of specs) {
         : {'local addressee from prose':local};
     const next=await turn(out.chat,ch[x+1],ch[x+2],archivedAnswers(ch[x+1]),X(archivedReport(ch[x+2])));
     rows.push({case:run+'-T'+t,...out.row,checks,next:{input:next.row.input,at:next.row.at,present:next.row.present,
-        status:next.row.status,denied:next.row.denied,actions:rec(next.chat.at(-2))?.events?.findLast(e=>e.t==='outcome.recorded')?.d?.outcome?.actions || []}});
+        status:next.row.status,denied:next.row.denied,corrections:next.row.corrections,calls:next.row.costs.calls,actions:rec(next.chat.at(-2))?.events?.findLast(e=>e.t==='outcome.recorded')?.d?.outcome?.actions || []}});
 }
 const commit=execFileSync('git',['-C',engine,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
 console.log(JSON.stringify({commit,units:'UTF-8 bytes, message contents only; no provider',rows},null,2));

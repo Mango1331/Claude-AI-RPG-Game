@@ -1,0 +1,456 @@
+{
+ "control": "851f6278268222d7be73aa454c069f900884486c",
+ "control_product": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
+ "candidate": "ad70cfce5681384ebac2dfb72e8f3fea127d6567",
+ "cases": 298,
+ "entry_fields_changed": {
+  "prompts": 112,
+  "output,world": 3,
+  "world": 15,
+  "world,prompts": 10,
+  "output,world,prompts": 6
+ },
+ "identical_all_entry_fields": 152,
+ "identical_normalized_output": 289,
+ "identical_world": 264,
+ "exactly_refolded_different_worlds": 34,
+ "pure_key_order_changes": 0,
+ "world_difference_groups": {
+  "Suchort im PULSE-Auftrag": [
+   "cypress-250#61",
+   "heron-250#119",
+   "moss-242#59"
+  ],
+  "historische Suchsequenz im Fold": [
+   "flint-243#45",
+   "flint-243#46",
+   "heron-250#123",
+   "heron-250#124",
+   "heron-250#125",
+   "heron-250#126",
+   "martin-251#13",
+   "martin-251#15",
+   "martin-251#16",
+   "reed-251#17",
+   "reed-251#18",
+   "reed-251#19",
+   "reed-251#20",
+   "reed-251#21",
+   "reed-251#22",
+   "rook-250#13",
+   "rook-250#15",
+   "s-232#109",
+   "s-232#111",
+   "s-232#113",
+   "s-232#114",
+   "s-232#115",
+   "s-232#116",
+   "s-232#117",
+   "s-232#118"
+  ],
+  "genauere Zuordnung bereits verweigerter Subjektfolgen": [
+   "hearth-243#84",
+   "rook-250#8",
+   "rook-250#16"
+  ],
+  "abgewiesener Gegenstand am anderen Ort": [
+   "lantern-244#84"
+  ],
+  "belegte Spur als Suchergebnis": [
+   "martin-251#14",
+   "rook-250#14"
+  ]
+ },
+ "audit_list": {
+  "exact_cases": 146,
+  "general_rules": 0,
+  "sha256": "60abfe8de43fe8eb6915c39afa3075b5276d9c91ea750ea22c9c46ba1cfb831a"
+ },
+ "known_errors": {
+  "vale-242#24": {
+   "classification": "bekannter_fehler_akzeptiert",
+   "world_unchanged": true,
+   "normalized_output_unchanged": true,
+   "rejections": [
+    [
+     "party",
+     "schema"
+    ],
+    [
+     "party",
+     "schema"
+    ]
+   ],
+   "audit": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Bekannter Einzelfall: die Halle sowie Ossen, Garrick und der Schreiber werden erreicht. Beiden archivierten Partei-Deltas fehlt act; deren Ablehnung bleibt bestehen."
+  },
+  "vale-242#34": {
+   "classification": "bekannter_fehler_akzeptiert",
+   "world_unchanged": true,
+   "normalized_output_unchanged": true,
+   "rejections": [
+    [
+     "fact",
+     "engine_owned_fact"
+    ],
+    [
+     "creature.new",
+     "schema"
+    ],
+    [
+     "aware",
+     "creature_continuity"
+    ],
+    [
+     "party",
+     "party_decision"
+    ]
+   ],
+   "audit": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Bekannter Einzelfall: L1/S2, Ossen und zwei Engine-Skelette sind gebucht. Geschützte Vertragsangabe, unzulässiges aware im Spawn, abhängige Wahrnehmung und unpassende Parteivereinbarung bleiben abgewiesen."
+  }
+ },
+ "quill_244_86": {
+  "outcome": "Schreiberin, Angebot und Fakt bleiben am bestätigten Gildenort buchbar.",
+  "world_unchanged": true,
+  "normalized_output_unchanged": true
+ },
+ "incomplete_physical_paths": [
+  "aa-234#43",
+  "ai-235#15",
+  "ember-241#15",
+  "quill-244#86",
+  "rook-250#7",
+  "rook-250#15",
+  "sage-248#97",
+  "sage-248#99",
+  "sage-248#101",
+  "sage-248#105",
+  "sage-248#109"
+ ],
+ "unused_recorded_replies": 31,
+ "measurement_unit": "JavaScript UTF-16 code units in JSON.stringify(messages). Recorded response bodies measured as supplied strings. No provider/token/latency measurement, no freshly generated prose.",
+ "requests_by_purpose": {
+  "plan": {
+   "control": {
+    "calls": 126,
+    "chars": 7312261,
+    "min": 29330,
+    "median": 60204.5,
+    "max": 64811
+   },
+   "candidate": {
+    "calls": 126,
+    "chars": 7312261,
+    "min": 29330,
+    "median": 60204.5,
+    "max": 64811
+   },
+   "difference": 0
+  },
+  "narrator": {
+   "control": {
+    "calls": 118,
+    "chars": 7267429,
+    "min": 52511,
+    "median": 61308.5,
+    "max": 70775
+   },
+   "candidate": {
+    "calls": 118,
+    "chars": 7267429,
+    "min": 52511,
+    "median": 61308.5,
+    "max": 70775
+   },
+   "difference": 0
+  },
+  "extract": {
+   "control": {
+    "calls": 128,
+    "chars": 9073442,
+    "min": 64207,
+    "median": 70834.0,
+    "max": 77206
+   },
+   "candidate": {
+    "calls": 128,
+    "chars": 9069052,
+    "min": 64170,
+    "median": 70797.0,
+    "max": 77169
+   },
+   "difference": -4390
+  },
+  "extract_repair": {
+   "control": {
+    "calls": 10,
+    "chars": 725926,
+    "min": 68395,
+    "median": 72957.0,
+    "max": 77149
+   },
+   "candidate": {
+    "calls": 10,
+    "chars": 725556,
+    "min": 68358,
+    "median": 72920.0,
+    "max": 77112
+   },
+   "difference": -370
+  },
+  "party_decision": {
+   "control": {
+    "calls": 6,
+    "chars": 8048,
+    "min": 1286,
+    "median": 1344.5,
+    "max": 1425
+   },
+   "candidate": {
+    "calls": 6,
+    "chars": 8048,
+    "min": 1286,
+    "median": 1344.5,
+    "max": 1425
+   },
+   "difference": 0
+  },
+  "plan_repair": {
+   "control": {
+    "calls": 10,
+    "chars": 610676,
+    "min": 55854,
+    "median": 62242.5,
+    "max": 63368
+   },
+   "candidate": {
+    "calls": 10,
+    "chars": 610676,
+    "min": 55854,
+    "median": 62242.5,
+    "max": 63368
+   },
+   "difference": 0
+  },
+  "board": {
+   "control": {
+    "calls": 6,
+    "chars": 91470,
+    "min": 15245,
+    "median": 15245.0,
+    "max": 15245
+   },
+   "candidate": {
+    "calls": 6,
+    "chars": 91470,
+    "min": 15245,
+    "median": 15245.0,
+    "max": 15245
+   },
+   "difference": 0
+  },
+  "forge": {
+   "control": {
+    "calls": 1,
+    "chars": 1573,
+    "min": 1573,
+    "median": 1573,
+    "max": 1573
+   },
+   "candidate": {
+    "calls": 1,
+    "chars": 1573,
+    "min": 1573,
+    "median": 1573,
+    "max": 1573
+   },
+   "difference": 0
+  },
+  "forge_repair": {
+   "control": {
+    "calls": 1,
+    "chars": 1745,
+    "min": 1745,
+    "median": 1745,
+    "max": 1745
+   },
+   "candidate": {
+    "calls": 1,
+    "chars": 1745,
+    "min": 1745,
+    "median": 1745,
+    "max": 1745
+   },
+   "difference": 0
+  }
+ },
+ "recorded_responses_by_purpose": {
+  "plan": {
+   "control": {
+    "calls": 126,
+    "chars": 24548,
+    "min": 15,
+    "median": 175.5,
+    "max": 474
+   },
+   "candidate": {
+    "calls": 126,
+    "chars": 24548,
+    "min": 15,
+    "median": 175.5,
+    "max": 474
+   },
+   "difference": 0
+  },
+  "extract": {
+   "control": {
+    "calls": 128,
+    "chars": 119157,
+    "min": 42,
+    "median": 829.0,
+    "max": 3763
+   },
+   "candidate": {
+    "calls": 128,
+    "chars": 119157,
+    "min": 42,
+    "median": 829.0,
+    "max": 3763
+   },
+   "difference": 0
+  },
+  "plan_repair": {
+   "control": {
+    "calls": 8,
+    "chars": 2151,
+    "min": 151,
+    "median": 284.0,
+    "max": 387
+   },
+   "candidate": {
+    "calls": 8,
+    "chars": 2151,
+    "min": 151,
+    "median": 284.0,
+    "max": 387
+   },
+   "difference": 0
+  },
+  "party_decision": {
+   "control": {
+    "calls": 4,
+    "chars": 340,
+    "min": 79,
+    "median": 85.0,
+    "max": 91
+   },
+   "candidate": {
+    "calls": 4,
+    "chars": 340,
+    "min": 79,
+    "median": 85.0,
+    "max": 91
+   },
+   "difference": 0
+  },
+  "extract_repair": {
+   "control": {
+    "calls": 8,
+    "chars": 10368,
+    "min": 392,
+    "median": 1266.5,
+    "max": 2220
+   },
+   "candidate": {
+    "calls": 8,
+    "chars": 10368,
+    "min": 392,
+    "median": 1266.5,
+    "max": 2220
+   },
+   "difference": 0
+  },
+  "board": {
+   "control": {
+    "calls": 1,
+    "chars": 3974,
+    "min": 3974,
+    "median": 3974,
+    "max": 3974
+   },
+   "candidate": {
+    "calls": 1,
+    "chars": 3974,
+    "min": 3974,
+    "median": 3974,
+    "max": 3974
+   },
+   "difference": 0
+  }
+ },
+ "total_requests_including_reconstructed_narrators": 406,
+ "physically_reused_replies": 275,
+ "request_characters": {
+  "control": 25092570,
+  "candidate": 25087810
+ },
+ "recorded_response_characters": {
+  "control": 160538,
+  "candidate": 160538
+ },
+ "verified_prompt_patterns": [
+  {
+   "occurrences": 136,
+   "purposes": {
+    "extract": 126,
+    "extract_repair": 10
+   },
+   "additional_case_ids_if_conditional": [],
+   "exact_substitutions": [
+    {
+     "role": "system",
+     "slot": 0,
+     "old": "use the existing per-delta scene explicitly for events before the last arrival. Example: enter known npc.giver at the starting place; create bread on that giver there; move {new:\"bread\"} to pc there; arrive at the authorized destination. present means co-presence at that step. Known return: enter with catalog ID/evidence. leave means the NPC departs, not Alaric",
+     "new": "bind local effects to their actual visit: stop:0 for departure or stop:<arrive.seq> for that visit (not the PLAYER ACTION number). Use scene for a different place. A person and their aware/position share the visit. Keep transactions in order. present means co-presence there; enter for a known return, leave for an NPC departure"
+    }
+   ]
+  },
+  {
+   "occurrences": 2,
+   "purposes": {
+    "extract": 2
+   },
+   "additional_case_ids_if_conditional": [
+    "martin-251#14",
+    "rook-250#14"
+   ],
+   "exact_substitutions": [
+    {
+     "role": "system",
+     "slot": 0,
+     "old": "use the existing per-delta scene explicitly for events before the last arrival. Example: enter known npc.giver at the starting place; create bread on that giver there; move {new:\"bread\"} to pc there; arrive at the authorized destination. present means co-presence at that step. Known return: enter with catalog ID/evidence. leave means the NPC departs, not Alaric",
+     "new": "bind local effects to their actual visit: stop:0 for departure or stop:<arrive.seq> for that visit (not the PLAYER ACTION number). Use scene for a different place. A person and their aware/position share the visit. Keep transactions in order. present means co-presence there; enter for a known return, leave for an NPC departure"
+    },
+    {
+     "role": "user",
+     "slot": 1,
+     "old": "",
+     "new": "For a free search result, its activity receipt may cite result_delta (the seq of its contact, sighting, ground find or followable sign). Time alone leaves the result open.\n"
+    }
+   ]
+  }
+ ],
+ "reproduction": [
+  "Check out the pinned control and candidate in separate directories.",
+  "node av287-modern-prompts.mjs /path/to/control/avereth-engine control.jsonl.gz",
+  "node av287-modern-prompts.mjs /path/to/candidate/avereth-engine candidate.jsonl.gz",
+  "python3 av287-modern-prompt-diff.py control.jsonl.gz candidate.jsonl.gz",
+  "The ordered id, purpose, SHA256(JSON.stringify(messages)) and length of each capture were compared against modern.mjs audit fingerprints and the independently generated request-size records for all 298 cases."
+ ],
+ "independent_fold_audit_commit": "26eab334db03d8ef150e387917f94d160afbf46e",
+ "final_verification": {
+  "records_with_identical_normalized_output_world_and_prompt_hashes_to_audited_build": 298,
+  "identical_full_prompt_lists": 406,
+  "full_prompt_capture_uncompressed_sha256": "99b1019b85194dd7f8ba17ddf54258d27b1b7a0db05dc35116f6565020834c2a",
+  "final_unreviewed_differences_against_the_existing_individual_allowlist": 0
+ }
+}

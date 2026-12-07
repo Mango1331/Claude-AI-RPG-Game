@@ -1,0 +1,195 @@
+{
+  "commit": "d3c9f8db9bce64e3e89736009623937da6c66c27",
+  "basis": "User24 archived prefix plus scripted two-leg route; stop points to the reported arrival sequence",
+  "results": [
+    {
+      "mode": "complete",
+      "at": "loc.glassmere.physikers_shop_on_tanners_row",
+      "brenAt": "loc.glassmere.lantern_stone_sellers_shop",
+      "brenPresent": false,
+      "bowl": "loc.glassmere.physikers_shop_on_tanners_row",
+      "afterTake": {
+        "entity": "pc"
+      },
+      "missed": [],
+      "denied": [],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "nextCalls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      }
+    },
+    {
+      "mode": "missing",
+      "at": "loc.glassmere.lantern_stone_sellers_shop",
+      "brenAt": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "brenPresent": true,
+      "bowl": "loc.glassmere.lantern_stone_sellers_shop",
+      "afterTake": {
+        "entity": "pc"
+      },
+      "missed": [
+        {
+          "to": "loc.glassmere.physikers_shop_on_tanners_row",
+          "name": "physiker's shop on Tanner's Row",
+          "cls": "unconfirmed",
+          "told": true
+        }
+      ],
+      "denied": [
+        {
+          "seq": 4,
+          "type": "person.new",
+          "rule": "ambient",
+          "why": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+        },
+        {
+          "seq": 2,
+          "type": "expected",
+          "rule": "arrival_evidence",
+          "why": "reported arrival has no corresponding arrive delta; movement was not booked"
+        }
+      ],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract",
+          "extract_repair"
+        ]
+      },
+      "nextCalls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      }
+    },
+    {
+      "mode": "missing_explicit",
+      "at": "loc.glassmere.lantern_stone_sellers_shop",
+      "brenAt": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "brenPresent": true,
+      "bowl": null,
+      "afterTake": null,
+      "missed": [
+        {
+          "to": "loc.glassmere.physikers_shop_on_tanners_row",
+          "name": "physiker's shop on Tanner's Row",
+          "cls": "unconfirmed",
+          "told": true
+        }
+      ],
+      "denied": [
+        {
+          "seq": 4,
+          "type": "person.new",
+          "rule": "scene_context",
+          "why": "the narrative setting is not the location reached at this step"
+        },
+        {
+          "seq": 5,
+          "type": "object.new",
+          "rule": "scene_context",
+          "why": "the narrative setting is not the location reached at this step"
+        },
+        {
+          "seq": 2,
+          "type": "expected",
+          "rule": "arrival_evidence",
+          "why": "reported arrival has no corresponding arrive delta; movement was not booked"
+        }
+      ],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract",
+          "extract_repair"
+        ]
+      },
+      "nextCalls": {
+        "plan": [
+          "plan",
+          "plan_repair"
+        ],
+        "extract": [
+          "extract",
+          "extract_repair",
+          "extract_repair"
+        ]
+      }
+    },
+    {
+      "mode": "missing_stop",
+      "at": "loc.glassmere.lantern_stone_sellers_shop",
+      "brenAt": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+      "brenPresent": true,
+      "bowl": null,
+      "afterTake": null,
+      "missed": [
+        {
+          "to": "loc.glassmere.physikers_shop_on_tanners_row",
+          "name": "physiker's shop on Tanner's Row",
+          "cls": "unconfirmed",
+          "told": true
+        }
+      ],
+      "denied": [
+        {
+          "seq": 4,
+          "type": "person.new",
+          "rule": "schema",
+          "why": "$.deltas[2] (person.new): : unexpected property \"stop\""
+        },
+        {
+          "seq": 5,
+          "type": "object.new",
+          "rule": "schema",
+          "why": "$.deltas[3] (object.new): : unexpected property \"stop\""
+        },
+        {
+          "seq": 2,
+          "type": "expected",
+          "rule": "arrival_evidence",
+          "why": "reported arrival has no corresponding arrive delta; movement was not booked"
+        }
+      ],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract",
+          "extract_repair"
+        ]
+      },
+      "nextCalls": {
+        "plan": [
+          "plan",
+          "plan_repair"
+        ],
+        "extract": [
+          "extract",
+          "extract_repair",
+          "extract_repair"
+        ]
+      }
+    }
+  ]
+}

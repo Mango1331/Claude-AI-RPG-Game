@@ -1,0 +1,522 @@
+{
+ "b17-mage#34": {
+  "asked": "the shallows for the next fen adder",
+  "record": {
+   "seq": 1,
+   "turn": 15,
+   "at": "realm.duskreach.reed_banks_of_the_eel_weirs_south_of_ashbridge",
+   "focus": [
+    "shallows",
+    "next",
+    "fen",
+    "adder"
+   ],
+   "kind": "contact",
+   "ref": "mon.monadder2"
+  },
+  "actual": "realm.duskreach.reed_banks_of_the_eel_weirs_south_of_ashbridge",
+  "handles": [
+   {
+    "ref": "mon.monadder2",
+    "kind": "creature",
+    "species": "fen adder",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I stay hidden behind the reeds and cast Arcane Bolt at the resting adder's head."
+ },
+ "b17-mage#130": {
+  "asked": "the remaining osier stools for the fourth adder",
+  "record": {
+   "seq": 1,
+   "turn": 57,
+   "at": "loc.osier_beds_at_the_channel_fork",
+   "focus": [
+    "remaining",
+    "osier",
+    "stools",
+    "fourth",
+    "adder"
+   ],
+   "kind": "contact",
+   "ref": "mon.monadder_stool4"
+  },
+  "actual": "loc.osier_beds_at_the_channel_fork",
+  "handles": [
+   {
+    "ref": "mon.monadder_stool4",
+    "kind": "creature",
+    "species": "fen adder",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I cast Arcane Bolt at the raised head of the large adder before it can strike."
+ },
+ "b17-mage#134": {
+  "asked": "the remaining willow stools along the channel for a fifth adder",
+  "record": {
+   "seq": 1,
+   "turn": 59,
+   "at": "loc.osier_beds_at_the_channel_fork",
+   "focus": [
+    "remaining",
+    "willow",
+    "stools",
+    "along",
+    "channel",
+    "fifth",
+    "adder"
+   ],
+   "kind": "contact",
+   "ref": "mon.monadder_fifth"
+  },
+  "actual": "loc.osier_beds_at_the_channel_fork",
+  "handles": [
+   {
+    "ref": "mon.monadder_fifth",
+    "kind": "creature",
+    "species": "fen adder",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I cast Arcane Bolt at the basking adder's head before it can slip into the hollow's core."
+ },
+ "b17-mage#172": {
+  "asked": "the last two quarry gnolls in the quarry cut and nearby track",
+  "record": {
+   "seq": 1,
+   "turn": 73,
+   "at": "realm.duskreach.old_quarry_cut_on_the_quarry_track_east_of_ashbridge",
+   "focus": [
+    "last",
+    "two",
+    "quarry",
+    "gnolls",
+    "cut",
+    "nearby",
+    "track"
+   ],
+   "kind": "contact",
+   "refs": [
+    "mon.monquarry_gnoll_limping",
+    "mon.monquarry_gnoll_watcher"
+   ]
+  },
+  "actual": "realm.duskreach.old_quarry_cut_on_the_quarry_track_east_of_ashbridge",
+  "handles": [
+   {
+    "ref": "mon.monquarry_gnoll_limping",
+    "kind": "creature",
+    "species": "quarry gnoll",
+    "present": true,
+    "status": "alive"
+   },
+   {
+    "ref": "mon.monquarry_gnoll_watcher",
+    "kind": "creature",
+    "species": "quarry gnoll",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I slip back the way I came before they mark me, and make for Ashbridge to recover — I'm too hurt to fight two more."
+ },
+ "b17-mage#186": {
+  "asked": "watching for movement from cover on the quarry lip overlooking the deep working",
+  "record": {
+   "seq": 1,
+   "turn": 80,
+   "at": "realm.duskreach.old_quarry_cut_on_the_quarry_track_east_of_ashbridge",
+   "focus": [
+    "watching",
+    "movement",
+    "from",
+    "cover",
+    "quarry",
+    "lip",
+    "overlooking",
+    "deep",
+    "working"
+   ],
+   "kind": "contact",
+   "refs": [
+    "mon.monquarry_gnoll_den_pair_1",
+    "mon.monquarry_gnoll_den_pair_2"
+   ]
+  },
+  "actual": "realm.duskreach.old_quarry_cut_on_the_quarry_track_east_of_ashbridge",
+  "handles": [
+   {
+    "ref": "mon.monquarry_gnoll_den_pair_1",
+    "kind": "creature",
+    "species": "quarry gnoll",
+    "present": true,
+    "status": "alive"
+   },
+   {
+    "ref": "mon.monquarry_gnoll_den_pair_2",
+    "kind": "creature",
+    "species": "quarry gnoll",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I step out from cover and cast Arcane Wave at the two gnolls by the block pile, then keep open ground between us and retreat toward the quarry lip if they charge."
+ },
+ "b17-warrior#152": {
+  "asked": "the deep channels around the widest pool for signs of the Marsh Adder",
+  "record": {
+   "seq": 1,
+   "turn": 62,
+   "at": "realm.valedorn_crown.the_eel_weirs_of_the_reed_flats",
+   "focus": [
+    "deep",
+    "channels",
+    "around",
+    "widest",
+    "pool",
+    "signs",
+    "marsh",
+    "adder"
+   ],
+   "kind": "contact",
+   "ref": "mon.creaturemarsh_adder"
+  },
+  "actual": "realm.valedorn_crown.the_eel_weirs_of_the_reed_flats",
+  "handles": [
+   {
+    "ref": "mon.creaturemarsh_adder",
+    "kind": "creature",
+    "species": "marsh adder",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I strike at the Marsh Adder with my longsword from the planks, keeping my footing away from the waterline."
+ },
+ "b17-warrior#196": {
+  "asked": "warm holes on the far face of the log, low near the waterline",
+  "record": {
+   "seq": 2,
+   "turn": 81,
+   "at": "realm.valedorn_crown.the_timber_wharves_of_crownheart",
+   "focus": [
+    "warm",
+    "holes",
+    "far",
+    "face",
+    "log",
+    "low",
+    "near",
+    "waterline"
+   ],
+   "kind": "lead",
+   "ref": "thread.t79.1"
+  },
+  "actual": "realm.valedorn_crown.the_timber_wharves_of_crownheart",
+  "handles": [
+   {
+    "ref": "thread.t79.1",
+    "kind": "threat",
+    "text": "A dry papery scraping — mandibles chewing — came from the middle warm hole, stopping when covered, starting again when uncovered; a wasp is inside",
+    "at": "realm.valedorn_crown.the_timber_wharves_of_crownheart",
+    "status": "open"
+   }
+  ],
+  "next": "\"Three warm holes, all low on the far face. Stand ready with the wedges and a net if you have one — I'll take them as they come out.\" I take position beside the lowest hole, sword ready, and wait for Pimm and the clerk to get clear."
+ },
+ "b17-warrior#284": {
+  "asked": "the frost around the hollow for the fourth wolf's tracks",
+  "record": {
+   "seq": 1,
+   "turn": 119,
+   "at": "loc.hollow_with_the_wolf_den_under_the_fallen_slab",
+   "focus": [
+    "frost",
+    "around",
+    "hollow",
+    "fourth",
+    "wolf",
+    "tracks"
+   ],
+   "kind": "lead",
+   "ref": "thread.t119.1"
+  },
+  "actual": "loc.clearing_under_the_rise",
+  "handles": [
+   {
+    "ref": "thread.t119.1",
+    "kind": "sign",
+    "text": "The fourth Barrowfield wolf's trail runs north through the briar toward the low rise, doubled back twice through thorns but never wavering; old blood and offal smell of a kill cache ahead",
+    "at": "loc.hollow_with_the_wolf_den_under_the_fallen_slab",
+    "status": "open"
+   }
+  ],
+  "next": "I charge the fourth wolf and swing my longsword in a Basic Attack at it as I close the twenty feet."
+ },
+ "b18-rogue#66": {
+  "asked": "the next snapping turtle in the darkening pond",
+  "record": {
+   "seq": 1,
+   "turn": 31,
+   "at": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+   "focus": [
+    "next",
+    "snapping",
+    "turtle",
+    "darkening",
+    "pond"
+   ],
+   "kind": "contact",
+   "ref": "mon.monturtle3"
+  },
+  "actual": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+  "handles": [
+   {
+    "ref": "mon.monturtle3",
+    "kind": "creature",
+    "species": "giant snapping turtle",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I strike turtle C with Piercing Thrust as it charges."
+ },
+ "b18-rogue#72": {
+  "asked": "the fourth snapping turtle in the shallows",
+  "record": {
+   "seq": 1,
+   "turn": 34,
+   "at": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+   "focus": [
+    "fourth",
+    "snapping",
+    "turtle",
+    "shallows"
+   ],
+   "kind": "contact",
+   "ref": "mon.monturtle4"
+  },
+  "actual": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+  "handles": [
+   {
+    "ref": "mon.monturtle4",
+    "kind": "creature",
+    "species": "giant snapping turtle",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I step back toward the shallows and ready my blade, trying to bait the turtle into following me onto the mud shelf."
+ },
+ "b18-rogue#210": {
+  "asked": "the next snapping turtle",
+  "record": {
+   "seq": 1,
+   "turn": 98,
+   "at": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+   "focus": [
+    "next",
+    "snapping",
+    "turtle"
+   ],
+   "kind": "contact",
+   "refs": [
+    "mon.monturtlewake",
+    "mon.monturtleinlet"
+   ]
+  },
+  "actual": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+  "handles": [
+   {
+    "ref": "mon.monturtlewake",
+    "kind": "creature",
+    "species": "giant snapping turtle",
+    "present": true,
+    "status": "alive"
+   },
+   {
+    "ref": "mon.monturtleinlet",
+    "kind": "creature",
+    "species": "giant snapping turtle",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I retreat onto the gravel bank out of reach and rest until my stamina recovers, watching the two turtles."
+ },
+ "b18-rogue#292": {
+  "asked": "the reed beds for the next turtle",
+  "record": {
+   "seq": 1,
+   "turn": 135,
+   "at": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+   "focus": [
+    "reed",
+    "beds",
+    "next",
+    "turtle"
+   ],
+   "kind": "contact",
+   "ref": "mon.creatureturtle2"
+  },
+  "actual": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+  "handles": [
+   {
+    "ref": "mon.creatureturtle2",
+    "kind": "creature",
+    "species": "giant snapping turtle",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I close the ten paces quickly and drive a Piercing Thrust into the turtle's exposed neck before it can react."
+ },
+ "b18-rogue#296": {
+  "asked": "the dark water beyond the race gates for the next turtle",
+  "record": {
+   "seq": 2,
+   "turn": 137,
+   "at": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+   "focus": [
+    "dark",
+    "water",
+    "beyond",
+    "race",
+    "gates",
+    "next",
+    "turtle"
+   ],
+   "kind": "contact",
+   "ref": "mon.moncreatureturtle3"
+  },
+  "actual": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+  "handles": [
+   {
+    "ref": "mon.moncreatureturtle3",
+    "kind": "creature",
+    "species": "giant snapping turtle",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I take a breath and dive down onto the turtle from directly above, driving a Piercing Thrust into its neck as an ambush strike, then surface immediately."
+ },
+ "b18-rogue#306": {
+  "asked": "the fourth and last turtle in the pond",
+  "record": {
+   "seq": 1,
+   "turn": 142,
+   "at": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+   "focus": [
+    "fourth",
+    "last",
+    "turtle",
+    "pond"
+   ],
+   "kind": "contact",
+   "ref": "mon.monturtle4_2"
+  },
+  "actual": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+  "handles": [
+   {
+    "ref": "mon.monturtle4_2",
+    "kind": "creature",
+    "species": "giant snapping turtle",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I swim along the near bank, out of the main current, and work my way around toward the turtle wedged at the gate bars."
+ },
+ "b19-mage#72": {
+  "asked": "the third otterhound",
+  "record": {
+   "seq": 2,
+   "turn": 31,
+   "at": "loc.farthest_weir",
+   "focus": [
+    "third",
+    "otterhound"
+   ],
+   "kind": "contact",
+   "ref": "mon.monottersleekdark"
+  },
+  "actual": "loc.reed_island_hummock",
+  "handles": [
+   {
+    "ref": "mon.monottersleekdark",
+    "kind": "creature",
+    "species": "otterhound",
+    "present": true,
+    "status": "alive"
+   }
+  ],
+  "next": "I cast Arcane Bolt at the feeding Otterhound C from my cover in the reeds."
+ },
+ "b19-warrior#268": {
+  "asked": "the wallow and whatever lies in it, parting the bramble",
+  "record": {
+   "seq": 2,
+   "turn": 115,
+   "at": "loc.the_churned_patch_under_the_leaning_pear_tree",
+   "focus": [
+    "wallow",
+    "whatever",
+    "lies",
+    "parting",
+    "bramble"
+   ],
+   "kind": "lead",
+   "ref": "f.t115.m268.d2.1"
+  },
+  "actual": "loc.the_dense_broom_stand_hollow",
+  "handles": [
+   {
+    "ref": "f.t115.m268.d2.1",
+    "kind": "fact",
+    "p": "wallow",
+    "o": "a fresh, wet boar wallow in the scrape under the severed broom, hours old at most, stinking of musk with flies working over it",
+    "s": "loc.the_dense_broom_stand_hollow",
+    "until": null
+   }
+  ],
+  "next": "I follow the pressed lane down-slope toward the orchard terraces, longsword ready, watching for the boar that made this track."
+ },
+ "b19-warrior#368": {
+  "asked": "the upper terrace near the scratching post and the old orchard rows, after the b",
+  "record": {
+   "seq": 1,
+   "turn": 157,
+   "at": "loc.the_brush_slope_thicket",
+   "focus": [
+    "upper",
+    "terrace",
+    "near",
+    "scratching",
+    "post",
+    "orchard",
+    "rows",
+    "after",
+    "big",
+    "boar"
+   ],
+   "kind": "lead",
+   "ref": "thread.t157.1"
+  },
+  "actual": "loc.the_brush_slope_thicket",
+  "handles": [
+   {
+    "ref": "thread.t157.1",
+    "kind": "sign",
+    "text": "A fresh wallow at the top of the old orchard rows, still wet, with the deep belly-print of a heavy animal: the big boar bedded there this morning before coming down to root.",
+    "at": "loc.the_brush_slope_thicket",
+    "status": "open"
+   }
+  ],
+  "next": "I move up the orchard rows toward the old gnarled trees, longsword ready, and attack the big boar there with a Basic Attack."
+ }
+}

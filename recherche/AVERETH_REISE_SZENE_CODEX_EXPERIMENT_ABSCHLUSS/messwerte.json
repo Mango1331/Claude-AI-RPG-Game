@@ -1,0 +1,167 @@
+{
+  "ergebnisse-a-plus": {
+    "sha": "d3c9f8db9bce64e3e89736009623937da6c66c27",
+    "rows": 23,
+    "calls": {
+      "plan": 6,
+      "extract": 23,
+      "extract_recovery": 1
+    },
+    "input_bytes": {
+      "plan": 337875,
+      "extract": 1587891,
+      "extract_recovery": 66641
+    },
+    "physical_output_bytes": {
+      "plan": 1301,
+      "extract": 39306,
+      "extract_recovery": 0
+    },
+    "missing_answers": {
+      "extract": 1,
+      "extract_recovery": 1
+    },
+    "narrator_blocks": 8,
+    "narrator_context_bytes": 73533,
+    "replayed_narration_bytes": 39890,
+    "next_turn_requests": {
+      "plan": 17,
+      "plan_repair": 2,
+      "board": 1,
+      "extract": 17,
+      "extract_repair": 1
+    }
+  },
+  "ergebnisse-b-kern": {
+    "sha": "39eb455157a72f711b1a7147289372fddf9612b6",
+    "rows": 23,
+    "calls": {
+      "plan": 6,
+      "extract": 23,
+      "extract_recovery": 1
+    },
+    "input_bytes": {
+      "plan": 337875,
+      "extract": 1586398,
+      "extract_recovery": 66434
+    },
+    "physical_output_bytes": {
+      "plan": 1301,
+      "extract": 39306,
+      "extract_recovery": 0
+    },
+    "missing_answers": {
+      "extract": 1,
+      "extract_recovery": 1
+    },
+    "narrator_blocks": 8,
+    "narrator_context_bytes": 73533,
+    "replayed_narration_bytes": 39890,
+    "next_turn_requests": {
+      "plan": 17,
+      "plan_repair": 2,
+      "board": 1,
+      "extract": 17,
+      "extract_repair": 1
+    }
+  },
+  "ergebnisse-integriert-vor-haertung": {
+    "sha": "0d19c04433883ca5136daac9e5d2a4cd4245837b",
+    "rows": 23,
+    "calls": {
+      "plan": 6,
+      "extract": 23,
+      "extract_recovery": 1
+    },
+    "input_bytes": {
+      "plan": 337875,
+      "extract": 1586951,
+      "extract_recovery": 66561
+    },
+    "physical_output_bytes": {
+      "plan": 1301,
+      "extract": 39306,
+      "extract_recovery": 0
+    },
+    "missing_answers": {
+      "extract": 1,
+      "extract_recovery": 1
+    },
+    "narrator_blocks": 8,
+    "narrator_context_bytes": 74391,
+    "replayed_narration_bytes": 39890,
+    "next_turn_requests": {
+      "plan": 17,
+      "plan_repair": 3,
+      "board": 1,
+      "extract": 17,
+      "extract_repair": 2
+    }
+  },
+  "ergebnisse-kandidat": {
+    "sha": "ad70cfce5681384ebac2dfb72e8f3fea127d6567",
+    "rows": 23,
+    "calls": {
+      "plan": 6,
+      "extract": 23,
+      "extract_recovery": 1
+    },
+    "input_bytes": {
+      "plan": 337875,
+      "extract": 1586951,
+      "extract_recovery": 66561
+    },
+    "physical_output_bytes": {
+      "plan": 1301,
+      "extract": 39306,
+      "extract_recovery": 0
+    },
+    "missing_answers": {
+      "extract": 1,
+      "extract_recovery": 1
+    },
+    "narrator_blocks": 8,
+    "narrator_context_bytes": 74391,
+    "replayed_narration_bytes": 39890,
+    "next_turn_requests": {
+      "plan": 17,
+      "plan_repair": 3,
+      "board": 1,
+      "extract": 17,
+      "extract_repair": 2
+    }
+  },
+  "ergebnisse-kontrolle": {
+    "sha": "851f6278268222d7be73aa454c069f900884486c",
+    "rows": 23,
+    "calls": {
+      "plan": 6,
+      "extract": 23,
+      "extract_recovery": 1
+    },
+    "input_bytes": {
+      "plan": 337875,
+      "extract": 1587203,
+      "extract_recovery": 66469
+    },
+    "physical_output_bytes": {
+      "plan": 1301,
+      "extract": 39306,
+      "extract_recovery": 0
+    },
+    "missing_answers": {
+      "extract": 1,
+      "extract_recovery": 1
+    },
+    "narrator_blocks": 8,
+    "narrator_context_bytes": 73533,
+    "replayed_narration_bytes": 39890,
+    "next_turn_requests": {
+      "plan": 17,
+      "plan_repair": 2,
+      "board": 1,
+      "extract": 17,
+      "extract_repair": 1
+    }
+  }
+}

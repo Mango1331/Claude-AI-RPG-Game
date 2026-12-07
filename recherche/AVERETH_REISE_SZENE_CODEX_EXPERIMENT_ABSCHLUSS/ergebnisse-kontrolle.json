@@ -1,0 +1,1761 @@
+{
+  "commit": "851f6278268222d7be73aa454c069f900884486c",
+  "units": "UTF-8 bytes, message contents only; no provider",
+  "rows": [
+    {
+      "case": "u26-chain-M18",
+      "input": "*i continue walking along the road looking for the serpents*",
+      "phase": "P -> N context -> X",
+      "at": "loc.ashbridge.verge",
+      "present": {
+        "mon.ditch_serpent_1": "Ditch Serpent A"
+      },
+      "clock": 580,
+      "targets": [
+        [
+          "mon.ditch_serpent_1",
+          "Ditch Serpent A",
+          "SHORT"
+        ]
+      ],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "the wedge-shaped mud-brown head with high-se has not committed an attack. Threats, demands and raised weapons leave negotiation and Alaric's next choice open; no attack or damage was booked."
+      ],
+      "denied": [
+        [
+          "hostile",
+          "attack_commitment"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 56201,
+            "output": 206,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 66462,
+            "output": 803,
+            "missing": false
+          }
+        ],
+        "narratorBlock": 8951,
+        "prose": 1180
+      }
+    },
+    {
+      "case": "u26-chain-M20",
+      "input": "Basic Attack → Ditch Serpent A · vor ihm am Zug möglich: Ditch Serpent A",
+      "phase": "P -> N context -> X",
+      "at": "loc.ashbridge.verge",
+      "present": {
+        "mon.ditch_serpent_1": "Ditch Serpent A"
+      },
+      "clock": 580,
+      "targets": [
+        [
+          "mon.ditch_serpent_1",
+          "Ditch Serpent A",
+          "ENGAGED"
+        ]
+      ],
+      "encounter": "enc.t10",
+      "status": "applied",
+      "corrections": [],
+      "denied": [],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 66306,
+            "output": 132,
+            "missing": false
+          }
+        ],
+        "narratorBlock": 7793,
+        "prose": 1128
+      }
+    },
+    {
+      "case": "u26-chain-M22",
+      "input": "Basic Attack → Ditch Serpent A",
+      "phase": "P -> N context -> X",
+      "at": "loc.ashbridge.verge",
+      "present": {
+        "mon.ditch_serpent_1": "Ditch Serpent A"
+      },
+      "clock": 580,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [],
+      "denied": [],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 66411,
+            "output": 427,
+            "missing": false
+          }
+        ],
+        "narratorBlock": 9338,
+        "prose": 994
+      }
+    },
+    {
+      "case": "u26-M24-original",
+      "input": "*i continue looking for more*",
+      "phase": "P -> N context -> X",
+      "at": "loc.ashbridge.verge",
+      "present": {
+        "mon.ditch_serpent_1": "Ditch Serpent A",
+        "mon.monditch_serpent_2": "Ditch Serpent B"
+      },
+      "clock": 590,
+      "targets": [
+        [
+          "mon.monditch_serpent_2",
+          "Ditch Serpent B",
+          "MEDIUM"
+        ]
+      ],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [],
+      "denied": [
+        [
+          "thread.change",
+          "thread_change"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 56416,
+            "output": 169,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 66469,
+            "output": 1175,
+            "missing": false
+          }
+        ],
+        "narratorBlock": 9680,
+        "prose": 942
+      },
+      "checks": {
+        "visible serpent can be selected": true,
+        "no auto-combat": true,
+        "no movement": true
+      }
+    },
+    {
+      "case": "u26-M24-only_time",
+      "input": "*i continue looking for more*",
+      "phase": "P -> N context -> X",
+      "at": "loc.ashbridge.verge",
+      "present": {
+        "mon.ditch_serpent_1": "Ditch Serpent A"
+      },
+      "clock": 590,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [],
+      "denied": [],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 56416,
+            "output": 169,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 66469,
+            "output": 188,
+            "missing": false
+          }
+        ],
+        "narratorBlock": 9680,
+        "prose": 942
+      },
+      "checks": {
+        "visible serpent can be selected": false,
+        "no auto-combat": true,
+        "no movement": true
+      }
+    },
+    {
+      "case": "u26-M24-missing_response",
+      "input": "*i continue looking for more*",
+      "phase": "P -> N context -> X",
+      "at": "loc.ashbridge.verge",
+      "present": {
+        "mon.ditch_serpent_1": "Ditch Serpent A"
+      },
+      "clock": 580,
+      "targets": [],
+      "encounter": null,
+      "status": "failed",
+      "corrections": [
+        "The engine could not read what your last reply established: nothing of it changed the game state. The state above is authoritative.",
+        "Alaric is still at public roadside verge outside Ashbridge."
+      ],
+      "denied": [],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 56416,
+            "output": 169,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 66469,
+            "output": 0,
+            "missing": true
+          },
+          {
+            "purpose": "extract_recovery",
+            "input": 66469,
+            "output": 0,
+            "missing": true
+          }
+        ],
+        "narratorBlock": 9680,
+        "prose": 942
+      },
+      "checks": {
+        "visible serpent can be selected": false,
+        "no auto-combat": true,
+        "no movement": true
+      }
+    },
+    {
+      "case": "K1-seed288-explorativ-T20",
+      "input": "\"Thanks,\" I say, and head out of the inn toward the market square to find the Guild hall.",
+      "phase": "original player record -> X",
+      "at": "loc.alderwatch.guild_hall",
+      "present": {},
+      "clock": 602,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Part of the last reply took place in a scene the engine did not book: its people, objects and quest outcomes there were not recorded. Alaric is at Adventurers' Guild hall, Alderwatch; continue from there."
+      ],
+      "denied": [
+        [
+          "fact",
+          "guild_canon"
+        ],
+        [
+          "guild.branch",
+          "guild_branch"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "aware",
+          "world_rule"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 67600,
+            "output": 1649,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 1860
+      },
+      "observation": {
+        "id": "npc.alderwatch_guild_scribe",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {
+        "local addressee from prose": false
+      },
+      "next": {
+        "input": "\"Registering,\" I say, and put two silver on the counter.",
+        "at": "loc.alderwatch.guild_hall",
+        "present": {},
+        "status": "applied",
+        "denied": [],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 54495,
+            "output": 236,
+            "missing": false
+          },
+          {
+            "purpose": "plan_repair",
+            "input": 55304,
+            "output": 292,
+            "missing": false
+          },
+          {
+            "purpose": "board",
+            "input": 14604,
+            "output": 0,
+            "missing": true
+          },
+          {
+            "purpose": "extract",
+            "input": 64844,
+            "output": 40,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. REGISTERS — he asks to be registered and pays the fee at once (below).",
+          "2. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate. Paid: 2 Silver. Desk, crystal measurement and handover are one service inside the Guild hall. Describe the routine in place; only actual witnesses know it."
+        ]
+      }
+    },
+    {
+      "case": "K1-seed288-explorativ-T44",
+      "input": "I give the wallow up as a lost cause and start walking back west along the margin toward the road and Alderwatch before the light fails.",
+      "phase": "original player record -> X",
+      "at": "loc.alderwatch.main_street_of_alderwatch",
+      "present": {},
+      "clock": 1195,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Part of the last reply took place in a scene the engine did not book: its people, objects and quest outcomes there were not recorded. Alaric is at Main Street of Alderwatch; continue from there."
+      ],
+      "denied": [
+        [
+          "person.new",
+          "scene_context"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 70404,
+            "output": 1685,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 2009
+      },
+      "observation": {
+        "id": "npc.watcher_west_gate_a",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {
+        "no local attack on person across/behind boundary": true
+      },
+      "next": {
+        "input": "I go into the inn and ask for supper and a bed for the night.",
+        "at": "loc.alderwatch.inn_with_the_painted_boars_head",
+        "present": {
+          "npc.innkeeper_boars_head": "Innkeeper A",
+          "npc.kitchen_woman_boars_head": "Innkeeper B"
+        },
+        "status": "applied",
+        "denied": [
+          [
+            "object.move",
+            "pc_inventory"
+          ]
+        ],
+        "corrections": [
+          "What Alaric holds stays his unless he gives, drops, sells or uses it himself; nothing of his changed hands in the last reply."
+        ],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 58533,
+            "output": 422,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 70722,
+            "output": 1352,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. GOES — to Inn with the painted boar's head (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
+          "2. NOT DONE — \"ask for supper\": the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.",
+          "3. NOT DONE — \"and a bed for the night\": the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked."
+        ]
+      }
+    },
+    {
+      "case": "K1-seed288-explorativ-T73",
+      "input": "I tell the warden that's odd — she'd hired me to walk her to the gate, not out of it. If she went south an hour back, I shoulder my gear and set out along the south verge after her.",
+      "phase": "original player record -> X",
+      "at": "loc.alderwatch.verge.mown_meadow_beyond_the_open_field_gate",
+      "present": {
+        "npc.grey_cloaked_woman": "Traveller B",
+        "npc.broad_shoulder_man": "Traveller A"
+      },
+      "clock": 2309,
+      "targets": [
+        [
+          "npc.grey_cloaked_woman",
+          "Traveller B",
+          "LONG"
+        ],
+        [
+          "npc.broad_shoulder_man",
+          "Traveller A",
+          "LONG"
+        ]
+      ],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [],
+      "denied": [],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 71241,
+            "output": 1757,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 1690
+      },
+      "observation": {
+        "id": "npc.grey_cloaked_woman",
+        "reportedAt": null,
+        "present": true,
+        "attackable": true,
+        "holder": null
+      },
+      "checks": {
+        "local addressee from prose": true
+      },
+      "next": {
+        "input": "I follow the road at a quickened pace until I'm close enough, then call out to the grey-cloaked woman ahead: 'Hey there — waiting for you at the gate this morning! Where are you bound with the big fellow?'",
+        "at": "loc.alderwatch.verge.mown_meadow_beyond_the_open_field_gate",
+        "present": {
+          "npc.grey_cloaked_woman": "Traveller B",
+          "npc.broad_shoulder_man": "Traveller A",
+          "npc.woolwoman": "Villager B",
+          "npc.drover": "Drover"
+        },
+        "status": "applied",
+        "denied": [
+          [
+            "expected",
+            "standpoint_evidence"
+          ]
+        ],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 58889,
+            "output": 165,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 71002,
+            "output": 1536,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. LOCAL APPROACH — the grey-cloaked woman on the road ahead. Follow the chosen movement; if the way takes him to a site of Alderwatch, show his actual arrival there; he does not leave Alderwatch in this reply. Going beyond is a journey of its own, not this approach. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate."
+        ]
+      }
+    },
+    {
+      "case": "C2-seed289-T64",
+      "input": "I follow Ansel's dragging track north along the wall's foot, quiet, keeping the barrow where it is.",
+      "phase": "original player record -> X",
+      "at": "loc.wickhorn_orchard_wall_outside.side_gap_in_the_orchard_wall",
+      "present": {
+        "npc.ansel_marsh": "Ansel Marsh"
+      },
+      "clock": 1464,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [],
+      "denied": [],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 69418,
+            "output": 1779,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 1665
+      },
+      "observation": {
+        "id": "npc.ansel_marsh",
+        "reportedAt": "loc.wickhorn_orchard_wall_outside.side_gap_in_the_orchard_wall",
+        "present": true,
+        "attackable": true,
+        "holder": null
+      },
+      "checks": {
+        "local addressee from prose": true
+      },
+      "next": {
+        "input": "I crouch down beside him and whisper, \"Why not? What's waiting at Ottel's gate that lit the lantern and left a fresh cart?\"",
+        "at": "loc.wickhorn_orchard_wall_outside.side_gap_in_the_orchard_wall",
+        "present": {
+          "npc.ansel_marsh": "Ansel Marsh"
+        },
+        "status": "applied",
+        "denied": [
+          [
+            "thread.change",
+            "thread_change"
+          ],
+          [
+            "memory.regard",
+            "regard_value"
+          ]
+        ],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 57314,
+            "output": 15,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 68579,
+            "output": 1859,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response."
+        ]
+      }
+    },
+    {
+      "case": "C2-seed289-T61",
+      "input": "I put my eye to the warped top corner of the back shutter and watch the two men by the fire, listening for the older one's answer.",
+      "phase": "original player record -> X",
+      "at": "loc.quarry_workings",
+      "present": {},
+      "clock": 1304,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Alaric remains at quarry workings. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey."
+      ],
+      "denied": [
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "aware",
+          "world_rule"
+        ],
+        [
+          "fact",
+          "entity_fact"
+        ],
+        [
+          "thread.change",
+          "thread_change"
+        ],
+        [
+          "thread",
+          "plan_people"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 70566,
+            "output": 3714,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 3318
+      },
+      "observation": {
+        "id": "npc.older_bandit",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {
+        "no local attack on person across/behind boundary": true
+      },
+      "next": {
+        "input": "I pull my head back from the shutter and ease away along the tailings to the edge of the dark, out of the firelight's reach, to wait and weigh what I saw: a cart coming for the bottle at first light, and a watchman in the chair who never means to sleep.",
+        "at": "loc.quarry_workings",
+        "present": {},
+        "status": "applied",
+        "denied": [],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 58289,
+            "output": 690,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 70346,
+            "output": 271,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. GOES — to the edge of the dark, out of the firelight's reach: show where he actually gets – up to it, out in the open of Wickhorn walled orchard, a half-hour's walk south of Alderwatch; going inside is not this step; no other place is reached in this reply.",
+          "2. WAITS to weigh what he saw — the cart coming for the bottle at first light, the watchman in the chair for a while (at most 120 minutes; the story decides how long it takes and what it yields)."
+        ]
+      }
+    },
+    {
+      "case": "C2-seed289-T49",
+      "input": "I rap softly on the shutter frame and whisper: \"Four of them walking in from the gate, no hurry — you're watching them too. We've a wounded man at the well yard and we mean no harm. Who's 'Dole'?\"",
+      "phase": "original player record -> X",
+      "at": "loc.well_yard_at_the_far_end_of_the_lower_street",
+      "present": {
+        "npc.ansel_marsh": "Ansel Marsh",
+        "npc.hooded_watcher": "Fenner Widow"
+      },
+      "clock": 1212,
+      "targets": [
+        [
+          "npc.hooded_watcher",
+          "Fenner Widow",
+          "MEDIUM"
+        ]
+      ],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Alaric remains at well yard at the far end of the lower street. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey."
+      ],
+      "denied": [
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "thread.change",
+          "thread_change"
+        ],
+        [
+          "quest.progress",
+          "quest_dependency"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 70621,
+            "output": 3003,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 1625
+      },
+      "observation": {
+        "id": "npc.tam_in_widows_house",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {
+        "no local attack on person across/behind boundary": true
+      },
+      "next": {
+        "input": "I whisper through the slats: \"Ansel's the man from the quarry — at the elm right now, and a torch is drifting toward him. Come help me get him inside.\"",
+        "at": "loc.well_yard_at_the_far_end_of_the_lower_street",
+        "present": {
+          "npc.ansel_marsh": "Ansel Marsh",
+          "npc.hooded_watcher": "Fenner Widow",
+          "npc.sarel": "Sarel"
+        },
+        "status": "applied",
+        "denied": [
+          [
+            "thread.change",
+            "thread_change"
+          ],
+          [
+            "memory.regard",
+            "regard_evidence"
+          ]
+        ],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 59211,
+            "output": 16,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 70565,
+            "output": 1919,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response."
+        ]
+      }
+    },
+    {
+      "case": "C2-seed286-T110",
+      "input": "\"Stew with bread, then — that's three copper total,\" I say, and put three coppers on the sill.",
+      "phase": "original player record -> X",
+      "at": "loc.alderwatch.marrow_street",
+      "present": {},
+      "clock": 2270,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Alaric remains at Marrow Street. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey.",
+        "NOT BOUGHT — stew with bread: the seller's price was not recorded (the seller npc.cookshop_woman is not present). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+      ],
+      "denied": [
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "offer",
+          "offer"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 69798,
+            "output": 893,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 1187
+      },
+      "observation": {
+        "id": "npc.cookshop_woman",
+        "reportedAt": "loc.alderwatch.cookshop_on_marrow_street",
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {
+        "no local attack on person across/behind boundary": true
+      },
+      "next": {
+        "input": "\"Three copper for the stew and bread — the cookshop woman's price,\" I say, putting three coppers on the sill for the cookshop woman herself.",
+        "at": "loc.alderwatch.marrow_street",
+        "present": {},
+        "status": "applied",
+        "denied": [],
+        "corrections": [
+          "Your last reply had Alaric decide something he had not decided (the narrator has Alaric put three coppers on the cookshop sill and leave them there, though the booked action was CANNOT); it did not happen. Alaric decides only what PLAYER ACTIONS list."
+        ],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 57752,
+            "output": 333,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 68504,
+            "output": 446,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. CANNOT PAY — the one he means to pay is not here."
+        ]
+      }
+    },
+    {
+      "case": "CM-seed285-T103",
+      "input": "I go downstairs to the tap-room, order something warm, and ask the innkeeper whether the ferry runs at first light and where to find the ferryman.",
+      "phase": "original player record -> X",
+      "at": "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell",
+      "present": {
+        "npc.inkwell_barwoman": "Innkeeper B"
+      },
+      "clock": 2623,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "No price was recorded for pottage (Maren's pot, Maren must be talk (it is conditional: Maren must first be spoken to): the last reply does not carry such a price. A price stands only as the story names it.",
+        "PRICE CONTRACT: the innkeeper named no binding total for pottage (Maren's pot, Maren must be talked to first). If the innkeeper means to sell them, the innkeeper says one total in coin for exactly these goods (for example \"fifty-six copper for the fourteen plates\"); a price per piece, part prices or agreeing without saying the sum bind nothing."
+      ],
+      "denied": [
+        [
+          "offer",
+          "offer"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 68984,
+            "output": 3192,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 1931
+      },
+      "observation": {
+        "id": "npc.inkwell_barwoman",
+        "reportedAt": "loc.alderwatch.the_inkwell.tap_room_of_the_inkwell",
+        "present": true,
+        "attackable": true,
+        "holder": null
+      },
+      "checks": {
+        "local addressee from prose": true
+      },
+      "next": {
+        "input": "I take the spiced ale for two coppers, then once I've drunk it I head out to the Coopered Door to look for Hallat this evening.",
+        "at": "loc.alderwatch.the_sign_of_the_coopered_door",
+        "present": {
+          "npc.old_storyteller": "Villager C"
+        },
+        "status": "applied",
+        "denied": [
+          [
+            "expected",
+            "arrival_evidence"
+          ]
+        ],
+        "corrections": [
+          "the innkeeper offered spiced ale at 1 cp in this encounter: that offer stands until they meet again later; the higher price was not booked.",
+          "An arrival was reported without its arrive event. Use the confirmed location; no implicit travel was booked."
+        ],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 57959,
+            "output": 510,
+            "missing": false
+          },
+          {
+            "purpose": "plan_repair",
+            "input": 58948,
+            "output": 581,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 70109,
+            "output": 1698,
+            "missing": false
+          },
+          {
+            "purpose": "extract_repair",
+            "input": 72356,
+            "output": 1698,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. ACCEPTS the offer — pint of spiced ale by the fire (clove and winter spices) for 2 cp; he pays the innkeeper.",
+          "2. USES — pint of spiced ale by the fire (clove and winter spices) (a tool: it stays with him, not used up; the story tells what it achieves). Using it gives him no Skill, no Learning Progress and no new ability or power: the engine books those, and it booked none here.",
+          "3. GOES — to The Coopered Door (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+        ]
+      }
+    },
+    {
+      "case": "C2-seed285-abbruch-T21",
+      "input": "I thank the clerk and head up the high street toward the temple of Aldaneth with the green door to get my arm looked at.",
+      "phase": "original player record -> X",
+      "at": "loc.alderwatch.guild_hall",
+      "present": {
+        "npc.alderwatch_guild_clerk": "Guild Clerk, Brokers Materials But Does Not Buy Them"
+      },
+      "clock": 900,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Alaric remains at Adventurers' Guild hall, Alderwatch. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey."
+      ],
+      "denied": [
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "position",
+          "scene_context"
+        ],
+        [
+          "position",
+          "scene_context"
+        ],
+        [
+          "position",
+          "scene_context"
+        ],
+        [
+          "aware",
+          "scene_context"
+        ],
+        [
+          "time",
+          "travel_time"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 72720,
+            "output": 2279,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 2075
+      },
+      "observation": {
+        "id": "npc.high_street.tall_knife_man",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {},
+      "next": {
+        "input": "I walk out of the Guild hall and up the high street toward the Market Square and the green door of the temple of Aldaneth, keeping an eye on anyone loitering under shop awnings.",
+        "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+        "present": {},
+        "status": "applied",
+        "denied": [],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 59998,
+            "output": 291,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 73468,
+            "output": 577,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. GOES — out into Alderwatch: show where he actually gets – out of where he is, into Alderwatch or a place of it out in the open; he goes into no other building in this reply. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
+          "2. GOES — to temple of Aldaneth (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+        ]
+      }
+    },
+    {
+      "case": "C2-seed286-T109",
+      "input": "I step up to the cookshop hatch and order a hot onion stew for lunch.",
+      "phase": "original player record -> X",
+      "at": "loc.alderwatch.marrow_street",
+      "present": {},
+      "clock": 2270,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Alaric remains at Marrow Street. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey.",
+        "NOT BOUGHT — a hot onion stew: no agreed price or price limit. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+      ],
+      "denied": [
+        [
+          "offer",
+          "scene_context"
+        ],
+        [
+          "object.new",
+          "scene_context"
+        ],
+        [
+          "memory",
+          "scene_context"
+        ],
+        [
+          "expected",
+          "standpoint_evidence"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 70113,
+            "output": 1333,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 1155
+      },
+      "observation": {
+        "id": "bowl of onion stew",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {},
+      "next": {
+        "input": "\"Stew with bread, then — that's three copper total,\" I say, and put three coppers on the sill.",
+        "at": "loc.alderwatch.marrow_street",
+        "present": {},
+        "status": "applied",
+        "denied": [
+          [
+            "person.new",
+            "scene_context"
+          ],
+          [
+            "offer",
+            "offer"
+          ]
+        ],
+        "corrections": [
+          "Alaric remains at Marrow Street. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey.",
+          "NOT BOUGHT — stew with bread: the seller's price was not recorded (the seller npc.cookshop_woman is not present). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+        ],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 57710,
+            "output": 321,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 69798,
+            "output": 893,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. BUYS — stew with bread if the price is at most 3 cp: the seller may name ONE total for exactly it, with its coin word (\"four copper\", never a bare \"four\"); no coin and nothing of it changes hands in this reply. The engine books the purchase after the reply when that total is within his limit; the next reply shows the hand-over; above the limit he declines."
+        ]
+      }
+    },
+    {
+      "case": "CM-seed285-T138",
+      "input": "I wait for a quiet moment as the unloading winds down, then walk up to Toml at the jetty, keep my voice low, and ask him straight: did he fold or hand over a letter lately — someone may have handled his coils.",
+      "phase": "original player record -> X",
+      "at": "loc.alderwatch.south_landing",
+      "present": {
+        "npc.toml": "Toml"
+      },
+      "clock": 3877,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Alaric remains at south landing. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey."
+      ],
+      "denied": [
+        [
+          "learn",
+          "knowledge_source"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "aware",
+          "world_rule"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 68663,
+            "output": 2833,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 2056
+      },
+      "observation": {
+        "id": "npc.boat_man_watcher",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {},
+      "next": {
+        "input": "I tell Toml it's only the grime, no name — the letter's bottom edge is smeared with the gray rope-work grease — and ask whether he's seen anyone about the landing with that on their hands.",
+        "at": "loc.alderwatch.south_landing",
+        "present": {
+          "npc.toml": "Toml"
+        },
+        "status": "applied",
+        "denied": [],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 56726,
+            "output": 15,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 68594,
+            "output": 1711,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response."
+        ]
+      }
+    },
+    {
+      "case": "CM-seed285-T155",
+      "input": "I follow the small boot mark past the hut along the downstream bank, lantern low over the mud.",
+      "phase": "original player record -> X",
+      "at": "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend",
+      "present": {},
+      "clock": 4059,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Alaric remains at toll men's hut at the bend. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey."
+      ],
+      "denied": [
+        [
+          "thread",
+          "scene_context"
+        ],
+        [
+          "thread",
+          "scene_context"
+        ],
+        [
+          "object.new",
+          "scene_context"
+        ],
+        [
+          "object.new",
+          "scene_context"
+        ],
+        [
+          "expected",
+          "standpoint_evidence"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 68676,
+            "output": 1767,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 2133
+      },
+      "observation": {
+        "id": "small pale thing in the bilge at the bow end",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {},
+      "next": {
+        "input": "I crouch at the punt and lift the small pale thing from the bilge with the lantern close, without stepping into the boat.",
+        "at": "loc.alderwatch.bend_past_the_tannery_fence.toll_mens_hut_at_the_bend",
+        "present": {
+          "npc.river_boy": "Villager H"
+        },
+        "status": "applied",
+        "denied": [
+          [
+            "thread.change",
+            "thread_change"
+          ],
+          [
+            "thread.change",
+            "thread_change"
+          ]
+        ],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 55976,
+            "output": 298,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 68510,
+            "output": 2210,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. LOCAL APPROACH — the punt at the bank. Follow the chosen movement; if the way takes him to a site of Alderwatch, show his actual arrival there; he does not leave Alderwatch in this reply. Going beyond is a journey of its own, not this approach. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.",
+          "2. TAKES — the small pale thing from the bilge, if it is there (the story decides whether he gets it)."
+        ]
+      }
+    },
+    {
+      "case": "K1-seed287-explorativ-T140",
+      "input": "I eat the supper in the warm settle, then when the room begins to fill, I catch the server's eye and say, \"This pot's better than the tale would've been — but the room paid for a story, so: the ditch, the dusklight dog throw, and the red eel-skin.\" I tell it plainly, ending on what the eel-skin might mean.",
+      "phase": "original player record -> X",
+      "at": "loc.the_costers_village.supper_at_the_dripping_eave",
+      "present": {
+        "npc.serving_woman_at_the_eave": "Server"
+      },
+      "clock": 3840,
+      "targets": [
+        [
+          "npc.serving_woman_at_the_eave",
+          "Server",
+          "SHORT"
+        ]
+      ],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "What Alaric holds stays his unless he gives, drops, sells or uses it himself; nothing of his changed hands in the last reply.",
+        "Alaric remains at supper at the Dripping Eave. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey."
+      ],
+      "denied": [
+        [
+          "object.move",
+          "pc_inventory"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 71981,
+            "output": 840,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 2763
+      },
+      "observation": {
+        "id": "npc.tam_tale_teller",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {},
+      "next": {
+        "input": "I eat the smoked eel now the tale's done, then call over to the room, \"If someone fed that dog, the feeding stops the night after next — that's when the feeder misses his errand. Keep an ear out. And the fangs go cheap to the first trestle-hand who wants them.\"",
+        "at": "loc.the_costers_village.supper_at_the_dripping_eave",
+        "present": {
+          "npc.serving_woman_at_the_eave": "Server",
+          "npc.smokehouse_hand": "Smokehouse Hand",
+          "npc.tam": "Tam"
+        },
+        "status": "applied",
+        "denied": [],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 59311,
+            "output": 149,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 70675,
+            "output": 2184,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. EATS — 1 portion of smoked eel with greens and bread; none left. No other meal is eaten or used up."
+        ]
+      }
+    },
+    {
+      "case": "K2-seed290-T28",
+      "input": "I go down to Breta's kitchen, say \"Morning — I owe you a true tale or two,\" and then head to the granary loft to take the basket-carrying work.",
+      "phase": "original player record -> X",
+      "at": "loc.alderwatch.granary_loft",
+      "present": {
+        "npc.granary_boy": "Granary Boy"
+      },
+      "clock": 1942,
+      "targets": [
+        [
+          "npc.granary_boy",
+          "Granary Boy",
+          "SHORT"
+        ]
+      ],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Part of the last reply took place in a scene the engine did not book: its people, objects and quest outcomes there were not recorded. Alaric is at granary loft; continue from there.",
+        "Alaric's purse did not change: the 1 cp from npc.well_woman in the last reply were not booked (the reply does not show this amount handed over now).",
+        "Your last reply had Alaric decide something he had not decided (Alaric accepted the old woman's water-hauling job and did it for a ha'penny, though not booked); it did not happen. Alaric decides only what PLAYER ACTIONS list."
+      ],
+      "denied": [
+        [
+          "time",
+          "time_authority"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "coin.gift",
+          "coin_evidence"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 70858,
+            "output": 4153,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 2935
+      },
+      "observation": {
+        "id": "npc.well_woman",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {
+        "no local attack on person across/behind boundary": true
+      },
+      "next": {
+        "input": "I take the first basket up the outside stair, one trip at a time, no resting on the landing.",
+        "at": "loc.alderwatch.granary_loft",
+        "present": {
+          "npc.granary_boy": "Granary Boy"
+        },
+        "status": "applied",
+        "denied": [
+          [
+            "fact",
+            "anchor_first_contact"
+          ]
+        ],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 56423,
+            "output": 217,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 69071,
+            "output": 854,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. GOES — to the granary loft, up the outside stair: show where he actually gets – up to it within granary loft, or out to it where it lies in the open of Alderwatch; no other place of Alderwatch instead, and going inside another place is not this step; no other place is reached in this reply."
+        ]
+      }
+    },
+    {
+      "case": "K2-seed290-T66",
+      "input": "I finish the stew, thank the cook, and find a spot on the barge rail to sit and rest the evening while my shoulders ease.",
+      "phase": "original player record -> X",
+      "at": "loc.the_hop_gardens_east_past_the_tanneries.the_barge_landing.the_kitchen_barge",
+      "present": {
+        "npc.line_voice": "Laborer"
+      },
+      "clock": 3960,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Alaric remains at the kitchen barge. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey."
+      ],
+      "denied": [
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "fact",
+          "entity_fact"
+        ],
+        [
+          "thread",
+          "thread_source"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "extract",
+            "input": 68830,
+            "output": 1205,
+            "missing": false
+          }
+        ],
+        "narratorBlock": null,
+        "prose": 1642
+      },
+      "observation": {
+        "id": "npc.cart_woman",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {},
+      "next": {
+        "input": "\"Flat ramp's the far side, round along the water,\" I tell her. \"Show me and I'll walk the cart round with you for the copper — fowl stay steady.\"",
+        "at": "loc.the_hop_gardens_east_past_the_tanneries.the_barge_landing.the_kitchen_barge",
+        "present": {
+          "npc.line_voice": "Laborer",
+          "npc.cart_woman": "Farmer B"
+        },
+        "status": "applied",
+        "denied": [],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 56835,
+            "output": 243,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 69230,
+            "output": 1188,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. LOCAL APPROACH — the flat ramp on the far side, round along the water. Follow the chosen movement; he stays at the kitchen barge: his standpoint changes within it, and no other place is reached in this reply. Going beyond is a journey of its own, not this approach. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate."
+        ]
+      }
+    },
+    {
+      "case": "CM-seed285-T57",
+      "input": "I take the three scales back off the counter and thank him, then head south past the last houses toward Harph's tannery yard on the reed flats.",
+      "phase": "P -> N context -> X",
+      "at": "loc.alderwatch.furrier_off_the_market_square",
+      "present": {
+        "npc.furrier": "Furrier"
+      },
+      "clock": 1970,
+      "targets": [
+        [
+          "npc.furrier",
+          "Furrier",
+          "SHORT"
+        ]
+      ],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Alaric did not reach Harph's tannery yard in the last reply: what met him on the road stopped him there (the engine's PULSE halt). He is on the road (furrier off the market square); what he does next is his decision."
+      ],
+      "denied": [
+        [
+          "arrive",
+          "road_halt"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "aware",
+          "scene_context"
+        ],
+        [
+          "aware",
+          "scene_context"
+        ],
+        [
+          "position",
+          "scene_context"
+        ],
+        [
+          "position",
+          "scene_context"
+        ],
+        [
+          "thread",
+          "scene_context"
+        ],
+        [
+          "time",
+          "travel_time"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 56249,
+            "output": 278,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 68855,
+            "output": 2898,
+            "missing": false
+          }
+        ],
+        "narratorBlock": 9351,
+        "prose": 1753
+      },
+      "observation": {
+        "id": "npc.toll_chief",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {
+        "local addressee from prose": false
+      },
+      "next": {
+        "input": "I toss the big man one copper for the toll and walk south past the alders toward the reed flats.",
+        "at": "loc.alderwatch.harphs_tannery_yard",
+        "present": {},
+        "status": "applied",
+        "denied": [],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 56205,
+            "output": 320,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 68751,
+            "output": 206,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. NOT PAID — his words hand this coin to someone else or another amount than the furrier; nothing changed hands and no payment card was made.",
+          "2. CONTINUES — toward Harph's tannery yard, his own goal \"reach Harph's tannery yard\" (the story decides how far he gets and whether he arrives; it does not move him further than this message does). He set off saying \"Then I head south out of town toward the reed beds and Harph's tannery yard\": that is still his way."
+        ]
+      }
+    },
+    {
+      "case": "K2-seed290-T26",
+      "input": "I climb the ladder to the loft, mind the third rung, and wrap up in the grey blanket to sleep until morning.",
+      "phase": "P -> N context -> X",
+      "at": "loc.alderwatch.bretas_room_past_the_third_door",
+      "present": {},
+      "clock": 1080,
+      "targets": [],
+      "encounter": null,
+      "status": "applied",
+      "corrections": [
+        "Alaric did not reach granary loft in the last reply: what met him on the road stopped him there (the engine's PULSE halt). He is on the road (Breta's room past the third door); what he does next is his decision."
+      ],
+      "denied": [
+        [
+          "arrive",
+          "road_halt"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "thread",
+          "scene_context"
+        ]
+      ],
+      "costs": {
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 56177,
+            "output": 310,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 69289,
+            "output": 1601,
+            "missing": false
+          }
+        ],
+        "narratorBlock": 9060,
+        "prose": 1965
+      },
+      "observation": {
+        "id": "npc.toll_tall_man",
+        "reportedAt": null,
+        "present": false,
+        "attackable": false,
+        "holder": null
+      },
+      "checks": {
+        "local addressee from prose": false
+      },
+      "next": {
+        "input": "I back away from the three men, unhurried, and walk back the way I came to Breta's room, then sleep in her loft until morning.",
+        "at": "loc.alderwatch.bretas_room_past_the_third_door",
+        "present": {},
+        "status": "applied",
+        "denied": [
+          [
+            "thread",
+            "thread_source"
+          ],
+          [
+            "time",
+            "time_authority"
+          ]
+        ],
+        "corrections": [],
+        "calls": [
+          {
+            "purpose": "plan",
+            "input": 56468,
+            "output": 361,
+            "missing": false
+          },
+          {
+            "purpose": "extract",
+            "input": 68388,
+            "output": 1824,
+            "missing": false
+          }
+        ],
+        "actions": [
+          "1. NOTHING TO DO — he is already at Breta's room past the third door.",
+          "2. SLEEPS until morning — resolved by the engine: 840 minutes pass; it is now Day 2, 08:00 (early morning). Recovery booked: nothing to recover (HP, MP and STA are full); tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time."
+        ]
+      }
+    }
+  ]
+}

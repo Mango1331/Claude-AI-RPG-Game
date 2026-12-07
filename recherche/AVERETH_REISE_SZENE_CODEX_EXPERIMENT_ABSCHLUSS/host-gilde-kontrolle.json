@@ -1,0 +1,37 @@
+{
+  "archive": "testrun_10b/openrouter-20261205-opt-reise/K1-seed288-explorativ/chat.jsonl.xz",
+  "arrival": {
+    "at": "loc.alderwatch.guild_hall",
+    "inScene": false,
+    "nameSource": null,
+    "end": "applied",
+    "lastPlayer": "\"Thanks,\" I say, and head out of the inn toward the market square to find the Guild hall.",
+    "moves": [
+      "loc.alderwatch.main_street_of_alderwatch",
+      "loc.alderwatch.guild_hall"
+    ],
+    "errors": 0
+  },
+  "loaded": {
+    "at": "loc.alderwatch.guild_hall",
+    "inScene": false,
+    "nameSource": null,
+    "end": "applied",
+    "lastPlayer": "\"Thanks,\" I say, and head out of the inn toward the market square to find the Guild hall.",
+    "moves": [
+      "loc.alderwatch.main_street_of_alderwatch",
+      "loc.alderwatch.guild_hall"
+    ],
+    "errors": 0
+  },
+  "checks": {
+    "originalOrder": true,
+    "twoMoves": true,
+    "originalExtraction": true,
+    "clerkAtDestination": false,
+    "reloadBeforeMeeting": false,
+    "addressableAfterReload": false,
+    "correctTarget": false,
+    "introductionReachedClerk": false
+  }
+}

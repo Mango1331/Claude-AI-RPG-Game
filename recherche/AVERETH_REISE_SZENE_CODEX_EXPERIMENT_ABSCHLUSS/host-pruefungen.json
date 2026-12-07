@@ -1,0 +1,811 @@
+{
+  "art": "Auszug aus bestehenden isolierten SillyTavern-Hostläufen",
+  "methode": [
+    "Ergebnisse aus report.json, result.json und beim Gildenfall guild_step.json gelesen. Jeder angegebene SHA-256-Wert bezieht sich auf die unveränderte lokale Quelldatei.",
+    "Der isolierte Browser spielt die vorgesehenen Rollen lokal aus. calls zählt protokollierte Anfragen des Prüfhosts. Laufzeit bezeichnet den gesamten Hostlauf. Daraus folgen keine natürlichen Modellantworten, Tokenkosten oder Providerlatenzen.",
+    "Bei einem als dirty gemeldeten Checkout identifiziert der Git-Commit die Basis. Das Hostprotokoll weist die exakte Zusammensetzung uncommitteter Änderungen nicht aus.",
+    "Die erste Gildenfassung der Kontrolle weist 33 Prüfungen aus, die spätere 34. Für den Vergleich mit dem Kandidaten dient die zweite Fassung. Der B-Kern zeigte in der ersten Fassung trotz erreichbarem Schreiber einen fehlschlagenden Selbstvorstellungs-Check. Die zweite Fassung ergibt 34/34.",
+    "In der ersten Standardkampagne der Kontrolle war noPageErrors als einzige Prüfung rot. Der Browser meldete beim JSON-Parsen „Unexpected token I“ und den Anfang „Internal S“. Die Ursache des Serverinhalts bleibt offen.",
+    "prüfkatalog enthält die Vereinigungsmenge je Modus. Ausgeführt und bestanden sind alle Katalognamen außer den je Lauf angegebenen fehlenden bzw. fehlgeschlagenen. Die zugrunde liegenden JSON-Dateien enthalten einen Booleschen Wert je tatsächlich gemessenem Prüfnamen.",
+    "26eab334 ist die grüne Vorprüfung. Die zwei isolierten Hostläufe der Endabnahme verwenden ad70cfce nach der Korrektur von ENT-311. Der Prüfnamenkatalog beider Modi ist auf Vor- und Endstand identisch."
+  ],
+  "prüfkatalog": {
+    "campaign_current": [
+      "capacityAtMostFour",
+      "campaign_current_freshCampaign",
+      "campaign_current_arrivalPostsBoardOnce",
+      "campaign_current_atGuildHall",
+      "campaign_current_k1NameFromHimself",
+      "campaign_current_k1NoProxy",
+      "campaign_current_narratedTurnThreeCalls",
+      "campaign_current_readingWithoutBoardCall",
+      "campaign_current_contractTaken",
+      "campaign_current_v2OnTheBoard",
+      "campaign_current_v2OneBoardCall",
+      "campaign_current_v2TakenByBoardCard",
+      "campaign_current_v2InContractPane",
+      "campaign_current_s14AnswerWithoutIntro",
+      "campaign_current_s14IntroHuntOnTheStartBoard",
+      "campaign_current_e3cStartCityOnce",
+      "campaign_current_k2SixtyIsTalk",
+      "campaign_current_k2TurnNote",
+      "campaign_current_k2FiftyIsInvitation",
+      "campaign_current_gpt02ApprenticeStaysAtHall",
+      "campaign_current_arrivedPastThePassingEvent",
+      "campaign_current_travelTurnThreeCalls",
+      "campaign_current_enteredWithHer",
+      "campaign_current_fightOpened",
+      "campaign_current_k4LineInPanel",
+      "campaign_current_k4TacticInDraft",
+      "campaign_current_hudTurnNoPlan",
+      "campaign_current_s2SprintOffered",
+      "campaign_current_s2SprintThroughPanel",
+      "campaign_current_s2SprintNoPlannerCall",
+      "campaign_current_fightEnded",
+      "campaign_current_fightRecorded",
+      "campaign_current_playedConsistent",
+      "campaign_current_reloadSameState",
+      "campaign_current_continuedAfterReload",
+      "campaign_current_swipeNewVersion",
+      "campaign_current_swipeNoNewPurpose",
+      "campaign_current_swipeBackSameState",
+      "campaign_current_revisionSavedAndReloaded",
+      "campaign_current_compactSwipeReceipt",
+      "campaign_current_regenerateNewReply",
+      "campaign_current_regenerateNoPlannerCall",
+      "campaign_current_regenerateSameState",
+      "campaign_current_editTakesTheMessageBack",
+      "campaign_current_editedMessagePlayedOnce",
+      "campaign_current_editSavedAndReloaded",
+      "campaign_current_seedPinned",
+      "startStatsFive",
+      "campaignV4AtGreeting",
+      "plannerOnByDefault",
+      "campaignPinnedToC",
+      "creationWithoutPlanner",
+      "runnerSeparatesVisibleEngine",
+      "onePlanPerMessage",
+      "extractPerReply",
+      "planCallParams",
+      "fightPromptInFight",
+      "keyAddedBySillyTavern",
+      "keyNeverInBrowser",
+      "keyNotInChatFile",
+      "areaWindowCommitted",
+      "fightOpened",
+      "aliasBooksFlameLance",
+      "aliasA0WasBasicAttack",
+      "typoAsks",
+      "worldUseBooked",
+      "swipeReusesPlan",
+      "searchNotTaken",
+      "bandAreaOnce",
+      "proseOnlyRequests",
+      "statusLine",
+      "noPageErrors"
+    ],
+    "guild_step": [
+      "capacityAtMostFour",
+      "guildStep_originalOrder",
+      "guildStep_twoMoves",
+      "guildStep_originalExtraction",
+      "guildStep_clerkAtDestination",
+      "guildStep_reloadBeforeMeeting",
+      "guildStep_addressableAfterReload",
+      "guildStep_introductionReachedClerk",
+      "startStatsFive",
+      "campaignV4AtGreeting",
+      "plannerOnByDefault",
+      "campaignPinnedToC",
+      "creationWithoutPlanner",
+      "runnerSeparatesVisibleEngine",
+      "onePlanPerMessage",
+      "extractPerReply",
+      "planCallParams",
+      "fightPromptInFight",
+      "keyAddedBySillyTavern",
+      "keyNeverInBrowser",
+      "keyNotInChatFile",
+      "areaWindowCommitted",
+      "fightOpened",
+      "aliasBooksFlameLance",
+      "aliasA0WasBasicAttack",
+      "typoAsks",
+      "worldUseBooked",
+      "swipeReusesPlan",
+      "searchNotTaken",
+      "bandAreaOnce",
+      "proseOnlyRequests",
+      "statusLine",
+      "noPageErrors",
+      "guildStep_correctTarget"
+    ]
+  },
+  "läufe": [
+    {
+      "bezeichnung": "Kontrolle, Standardkampagne 1",
+      "modus": "campaign_current",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "851f6278268222d7be73aa454c069f900884486c",
+        "branch": "HEAD",
+        "dirty": false
+      },
+      "start_utc": "2026-12-07T06:52:23.422Z",
+      "ende_utc": "2026-12-07T06:54:55.763Z",
+      "sekunden": 113,
+      "ok": false,
+      "exit": 1,
+      "prüfungen": 72,
+      "bestanden": 71,
+      "fehlgeschlagen": [
+        "noPageErrors"
+      ],
+      "nicht_ausgeführt": [],
+      "browserfehler": 1,
+      "lokale_calls": 58,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T06-52-23-422Z/report.json",
+          "sha256": "6721f2df10cf4b6555f344f8fee25ac4ad8b8ed582366b9969220599f4a4b72f"
+        },
+        "result": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T06-52-23-422Z/campaign_current/result.json",
+          "sha256": "098d969b968b0dcf5c6fae3a48e4c12ef8ffcab99749bf82967bd17d00df9ef5"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T06-52-23-422Z/campaign_current/run.log",
+          "sha256": "32b6966afdbc6acac76983b28ef80baa8c946db4aaa01f47c1bff544b0bb93fb"
+        }
+      }
+    },
+    {
+      "bezeichnung": "Kontrolle, Standardkampagne 2",
+      "modus": "campaign_current",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "851f6278268222d7be73aa454c069f900884486c",
+        "branch": "HEAD",
+        "dirty": false
+      },
+      "start_utc": "2026-12-07T06:55:33.207Z",
+      "ende_utc": "2026-12-07T06:57:24.587Z",
+      "sekunden": 111,
+      "ok": true,
+      "exit": 0,
+      "prüfungen": 72,
+      "bestanden": 72,
+      "fehlgeschlagen": [],
+      "nicht_ausgeführt": [],
+      "browserfehler": 0,
+      "lokale_calls": 58,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T06-55-33-207Z/report.json",
+          "sha256": "357c7f507ec9cb6db3357a0545eccec06983223746bcf0c531965ab7e1b30852"
+        },
+        "result": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T06-55-33-207Z/campaign_current/result.json",
+          "sha256": "410c945f79e307fd18e94a70ec903998a05d2294bca8f6a4b7625692fd53d56f"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T06-55-33-207Z/campaign_current/run.log",
+          "sha256": "314af8d2f06cfb6cd79340c02f6d46f80127fa3209b0ca06283f6ac01cc472e9"
+        }
+      }
+    },
+    {
+      "bezeichnung": "Kontrolle, Gilde erste Prüffassung",
+      "modus": "guild_step",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "851f6278268222d7be73aa454c069f900884486c",
+        "branch": "HEAD",
+        "dirty": true
+      },
+      "start_utc": "2026-12-07T07:04:49.140Z",
+      "ende_utc": "2026-12-07T07:05:36.605Z",
+      "sekunden": 47,
+      "ok": false,
+      "exit": 1,
+      "prüfungen": 33,
+      "bestanden": 29,
+      "fehlgeschlagen": [
+        "guildStep_clerkAtDestination",
+        "guildStep_reloadBeforeMeeting",
+        "guildStep_addressableAfterReload",
+        "guildStep_introductionReachedClerk"
+      ],
+      "nicht_ausgeführt": [
+        "guildStep_correctTarget"
+      ],
+      "browserfehler": 0,
+      "lokale_calls": 22,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-red-probe-host/out/2026-12-07T07-04-49-140Z/report.json",
+          "sha256": "0925f5d7ff33bf27904fa39f5eba8234d39908b149774ba7d649dd85070124b0"
+        },
+        "result": {
+          "pfad": "/workspace/av287-red-probe-host/out/2026-12-07T07-04-49-140Z/guild_step/result.json",
+          "sha256": "59b8fddca1abee58de63aa753ba88ab50bb08375e2508064c0821ba278feee35"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-red-probe-host/out/2026-12-07T07-04-49-140Z/guild_step/run.log",
+          "sha256": "8d23a33398715c56257d0284b2f7b5efa6d1818ff45ed29b81580b061b951642"
+        },
+        "gildenzustand": {
+          "pfad": "/workspace/av287-red-probe-host/out/2026-12-07T07-04-49-140Z/guild_step/guild_step.json",
+          "sha256": "76b5f436b98e5da86ccf50a010062cb741ec9fd2fe0701d028bc6b32b05aaa6d"
+        }
+      },
+      "gildenarchiv": "testrun_10b/openrouter-20261205-opt-reise/K1-seed288-explorativ/chat.jsonl.xz",
+      "schreiber": {
+        "arrival": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": false,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "loaded": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": false,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        }
+      }
+    },
+    {
+      "bezeichnung": "Kontrolle, Gilde zweite Prüffassung",
+      "modus": "guild_step",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "851f6278268222d7be73aa454c069f900884486c",
+        "branch": "HEAD",
+        "dirty": true
+      },
+      "start_utc": "2026-12-07T07:06:13.462Z",
+      "ende_utc": "2026-12-07T07:07:16.220Z",
+      "sekunden": 62,
+      "ok": false,
+      "exit": 1,
+      "prüfungen": 34,
+      "bestanden": 29,
+      "fehlgeschlagen": [
+        "guildStep_clerkAtDestination",
+        "guildStep_reloadBeforeMeeting",
+        "guildStep_addressableAfterReload",
+        "guildStep_correctTarget",
+        "guildStep_introductionReachedClerk"
+      ],
+      "nicht_ausgeführt": [],
+      "browserfehler": 0,
+      "lokale_calls": 22,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-red-probe-host/out/2026-12-07T07-06-13-462Z/report.json",
+          "sha256": "28cddf266efced8202c0f2086ada8a59c841ec12c1935a0564a34e86561039c9"
+        },
+        "result": {
+          "pfad": "/workspace/av287-red-probe-host/out/2026-12-07T07-06-13-462Z/guild_step/result.json",
+          "sha256": "5b51b7cc715edc9a9cb994bcc86d29f75abd03410656a304107f874133d75236"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-red-probe-host/out/2026-12-07T07-06-13-462Z/guild_step/run.log",
+          "sha256": "bb9a36c1df0d57816cf62f3ddc5c18e1f9dd2d79a376b8605afe7c272eff7cb6"
+        },
+        "gildenzustand": {
+          "pfad": "/workspace/av287-red-probe-host/out/2026-12-07T07-06-13-462Z/guild_step/guild_step.json",
+          "sha256": "77afc972579656c248eea9c58d0caf8f196321fdb50bd1c7fdde2368005b4972"
+        }
+      },
+      "gildenarchiv": "testrun_10b/openrouter-20261205-opt-reise/K1-seed288-explorativ/chat.jsonl.xz",
+      "schreiber": {
+        "arrival": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": false,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "loaded": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": false,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        }
+      }
+    },
+    {
+      "bezeichnung": "B-Kern, Gilde erste Prüffassung",
+      "modus": "guild_step",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "dd5c769227e8ad1f7f2f0a5c950252c15f1e1187",
+        "branch": "HEAD",
+        "dirty": true
+      },
+      "start_utc": "2026-12-07T07:04:24.626Z",
+      "ende_utc": "2026-12-07T07:05:21.496Z",
+      "sekunden": 56,
+      "ok": false,
+      "exit": 1,
+      "prüfungen": 34,
+      "bestanden": 33,
+      "fehlgeschlagen": [
+        "guildStep_introductionReachedClerk"
+      ],
+      "nicht_ausgeführt": [],
+      "browserfehler": 0,
+      "lokale_calls": 25,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-04-24-626Z/report.json",
+          "sha256": "0e9c39989448f455cadacfae6b6c265ececbfea8ff803f8e6163e32fddb65201"
+        },
+        "result": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-04-24-626Z/guild_step/result.json",
+          "sha256": "ee1617bac2764cff67c3e977e2c11413629d4e4ee9da877ccd7167886b1e8353"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-04-24-626Z/guild_step/run.log",
+          "sha256": "f8e9ac674754873fe2a183b1ee11bbfde4dc7440732429c65d055739ae10e0aa"
+        },
+        "gildenzustand": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-04-24-626Z/guild_step/guild_step.json",
+          "sha256": "c459c0a86f02e0eadab6b15b720136c52e046672b929e8a7617dafd7e9a33262"
+        }
+      },
+      "gildenarchiv": "testrun_10b/openrouter-20261205-opt-reise/K1-seed288-explorativ/chat.jsonl.xz",
+      "schreiber": {
+        "arrival": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "loaded": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "after": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": null,
+          "moves": [],
+          "errors": 0
+        }
+      }
+    },
+    {
+      "bezeichnung": "B-Kern, Gilde zweite Prüffassung",
+      "modus": "guild_step",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "dd5c769227e8ad1f7f2f0a5c950252c15f1e1187",
+        "branch": "HEAD",
+        "dirty": true
+      },
+      "start_utc": "2026-12-07T07:06:06.882Z",
+      "ende_utc": "2026-12-07T07:07:11.214Z",
+      "sekunden": 64,
+      "ok": true,
+      "exit": 0,
+      "prüfungen": 34,
+      "bestanden": 34,
+      "fehlgeschlagen": [],
+      "nicht_ausgeführt": [],
+      "browserfehler": 0,
+      "lokale_calls": 25,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-06-06-882Z/report.json",
+          "sha256": "2757913e8c60124c0b3f5732ce7e72b05873a89683ad44272067125a8a04a7f7"
+        },
+        "result": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-06-06-882Z/guild_step/result.json",
+          "sha256": "7a0b5b84ab9356619d97fa95100eabc9bc5ac70e0cf5c9f249dd1240de4fa22d"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-06-06-882Z/guild_step/run.log",
+          "sha256": "065db0d155d0b62eb05c856e492971c515f93894656697376ca38aec1375f1cc"
+        },
+        "gildenzustand": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-06-06-882Z/guild_step/guild_step.json",
+          "sha256": "a2ced55f353e9a04b0ad2c8d4f1f251927e046a24270bcca865f0b50c7d219ed"
+        }
+      },
+      "gildenarchiv": "testrun_10b/openrouter-20261205-opt-reise/K1-seed288-explorativ/chat.jsonl.xz",
+      "schreiber": {
+        "arrival": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "loaded": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "after": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": "told:pc",
+          "moves": [],
+          "errors": 0
+        }
+      }
+    },
+    {
+      "bezeichnung": "Zwischenstand, Standardkampagne",
+      "modus": "campaign_current",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "8783f35cab1af61328e8709da232f2218f93acda",
+        "branch": "HEAD",
+        "dirty": false
+      },
+      "start_utc": "2026-12-07T07:19:35.624Z",
+      "ende_utc": "2026-12-07T07:21:31.588Z",
+      "sekunden": 114,
+      "ok": true,
+      "exit": 0,
+      "prüfungen": 72,
+      "bestanden": 72,
+      "fehlgeschlagen": [],
+      "nicht_ausgeführt": [],
+      "browserfehler": 0,
+      "lokale_calls": 58,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T07-19-35-624Z/report.json",
+          "sha256": "4078495d7722cc278c25ca44c2a39b94eb92f8bcef9d693c28c8f0439b49c469"
+        },
+        "result": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T07-19-35-624Z/campaign_current/result.json",
+          "sha256": "9fa18d23f9db6a74e76af14e8e57002097703220f4fea458a3bf1441efb1d766"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T07-19-35-624Z/campaign_current/run.log",
+          "sha256": "a005349721a09f084bdeb27b783222e782d44e66519c771ce1e400982250aeee"
+        }
+      }
+    },
+    {
+      "bezeichnung": "Zwischenstand, Gilde",
+      "modus": "guild_step",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "8783f35cab1af61328e8709da232f2218f93acda",
+        "branch": "HEAD",
+        "dirty": false
+      },
+      "start_utc": "2026-12-07T07:19:43.672Z",
+      "ende_utc": "2026-12-07T07:20:38.162Z",
+      "sekunden": 54,
+      "ok": true,
+      "exit": 0,
+      "prüfungen": 34,
+      "bestanden": 34,
+      "fehlgeschlagen": [],
+      "nicht_ausgeführt": [],
+      "browserfehler": 0,
+      "lokale_calls": 25,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-19-43-672Z/report.json",
+          "sha256": "1d983c5165d58ee2667e7ee367870adcb154ce8aa708f90849ee1cb29456a723"
+        },
+        "result": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-19-43-672Z/guild_step/result.json",
+          "sha256": "772122923594e57f83afcb72ebf03e8bc8fc7720f5d7797bcb98aad8cffd4ded"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-19-43-672Z/guild_step/run.log",
+          "sha256": "29b8e57a9d7c40d2c3b0e54a81bf14b2dcbfdedcb1baa174eee80d4022ac24d1"
+        },
+        "gildenzustand": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-19-43-672Z/guild_step/guild_step.json",
+          "sha256": "a2ced55f353e9a04b0ad2c8d4f1f251927e046a24270bcca865f0b50c7d219ed"
+        }
+      },
+      "gildenarchiv": "testrun_10b/openrouter-20261205-opt-reise/K1-seed288-explorativ/chat.jsonl.xz",
+      "schreiber": {
+        "arrival": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "loaded": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "after": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": "told:pc",
+          "moves": [],
+          "errors": 0
+        }
+      }
+    },
+    {
+      "bezeichnung": "Grüne Vorprüfung, Standardkampagne",
+      "modus": "campaign_current",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "26eab334db03d8ef150e387917f94d160afbf46e",
+        "branch": "HEAD",
+        "dirty": false
+      },
+      "start_utc": "2026-12-07T07:28:15.751Z",
+      "ende_utc": "2026-12-07T07:30:15.185Z",
+      "sekunden": 118,
+      "ok": true,
+      "exit": 0,
+      "prüfungen": 72,
+      "bestanden": 72,
+      "fehlgeschlagen": [],
+      "nicht_ausgeführt": [],
+      "browserfehler": 0,
+      "lokale_calls": 58,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T07-28-15-750Z/report.json",
+          "sha256": "b07db98c7ccae443f2b7a1bb3b87c9f7ae95c5bcf4e51bd61e3d90fe1f90353d"
+        },
+        "result": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T07-28-15-750Z/campaign_current/result.json",
+          "sha256": "588a7bec207171c4492e6538d479a27a3dcf524d327992068205c9a5fe173ffd"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T07-28-15-750Z/campaign_current/run.log",
+          "sha256": "43a4aa823f2512651f0417417de82f02b12bc0dd03324e80020fa686842a5f2d"
+        },
+        "aufruf_log": {
+          "pfad": "/tmp/av287-accept-host.log",
+          "sha256": "bf5613d3a4980363036c86f3170dcb738d9990c50c114b3aae624c7b31670b7d"
+        }
+      }
+    },
+    {
+      "bezeichnung": "Grüne Vorprüfung, Gilde",
+      "modus": "guild_step",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "26eab334db03d8ef150e387917f94d160afbf46e",
+        "branch": "HEAD",
+        "dirty": false
+      },
+      "start_utc": "2026-12-07T07:28:15.837Z",
+      "ende_utc": "2026-12-07T07:29:16.885Z",
+      "sekunden": 59,
+      "ok": true,
+      "exit": 0,
+      "prüfungen": 34,
+      "bestanden": 34,
+      "fehlgeschlagen": [],
+      "nicht_ausgeführt": [],
+      "browserfehler": 0,
+      "lokale_calls": 25,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-28-15-837Z/report.json",
+          "sha256": "a2098bb08291fffd90929d54c178f563a7b469ae3f5aca098dc22ed843e85af7"
+        },
+        "result": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-28-15-837Z/guild_step/result.json",
+          "sha256": "ed24cbabe3847429c49e793e61a18a00ae684c534926a591c5c81a69dd145eb5"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-28-15-837Z/guild_step/run.log",
+          "sha256": "e4c04f6f4b92c38a892afa838803519c1e0a8acf6d6795f3c3903d5dc36d9fd6"
+        },
+        "aufruf_log": {
+          "pfad": "/tmp/av287-accept-guild.log",
+          "sha256": "2b791ae6ac7ed6af28551d62ee3f9c815d873ef3cdaa7f1e2ca3da65c81315c3"
+        },
+        "gildenzustand": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-28-15-837Z/guild_step/guild_step.json",
+          "sha256": "a2ced55f353e9a04b0ad2c8d4f1f251927e046a24270bcca865f0b50c7d219ed"
+        }
+      },
+      "gildenarchiv": "testrun_10b/openrouter-20261205-opt-reise/K1-seed288-explorativ/chat.jsonl.xz",
+      "schreiber": {
+        "arrival": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "loaded": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "after": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": "told:pc",
+          "moves": [],
+          "errors": 0
+        }
+      }
+    },
+    {
+      "bezeichnung": "Endabnahme nach ENT-311, Standardkampagne",
+      "modus": "campaign_current",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "ad70cfce5681384ebac2dfb72e8f3fea127d6567",
+        "branch": "experiment/287-codex-step-bound-world-effects",
+        "dirty": false
+      },
+      "start_utc": "2026-12-07T07:35:27.133Z",
+      "ende_utc": "2026-12-07T07:37:52.342Z",
+      "sekunden": 144,
+      "ok": true,
+      "exit": 0,
+      "prüfungen": 72,
+      "bestanden": 72,
+      "fehlgeschlagen": [],
+      "nicht_ausgeführt": [],
+      "browserfehler": 0,
+      "lokale_calls": 58,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T07-35-27-132Z/report.json",
+          "sha256": "16f228eb3ef7b89d43f4cf1a98e2f526abc5f15d9ddf63dcf87c9b695d4b632a"
+        },
+        "result": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T07-35-27-132Z/campaign_current/result.json",
+          "sha256": "d749aaa81e9218979747c0017ffb5b6ba47af9b62b0fe143a2e3e8665e9fef11"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-host/out/2026-12-07T07-35-27-132Z/campaign_current/run.log",
+          "sha256": "a005349721a09f084bdeb27b783222e782d44e66519c771ce1e400982250aeee"
+        },
+        "aufruf_log": {
+          "pfad": "/tmp/av287-green-host.log",
+          "sha256": "49e4f08fbc29f7225d72ea64a363ab4507dbb7c49c368b2f8356c7dccc5268d3"
+        }
+      }
+    },
+    {
+      "bezeichnung": "Endabnahme nach ENT-311, Gilde",
+      "modus": "guild_step",
+      "produkt": {
+        "version": "4.3.0-c.6.6.287",
+        "commit": "ad70cfce5681384ebac2dfb72e8f3fea127d6567",
+        "branch": "experiment/287-codex-step-bound-world-effects",
+        "dirty": false
+      },
+      "start_utc": "2026-12-07T07:35:27.214Z",
+      "ende_utc": "2026-12-07T07:36:42.990Z",
+      "sekunden": 74,
+      "ok": true,
+      "exit": 0,
+      "prüfungen": 34,
+      "bestanden": 34,
+      "fehlgeschlagen": [],
+      "nicht_ausgeführt": [],
+      "browserfehler": 0,
+      "lokale_calls": 25,
+      "quellen": {
+        "report": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-35-27-213Z/report.json",
+          "sha256": "ee156c41f3f2163ced2f49fd92655abb068251d0492f7059f75d19e6bd7040b4"
+        },
+        "result": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-35-27-213Z/guild_step/result.json",
+          "sha256": "900e35825920c6c4e126f25d3e54afe3c27817ee181a5f7644123ca40d12c7c6"
+        },
+        "run_log": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-35-27-213Z/guild_step/run.log",
+          "sha256": "59047e366e016a300ed5bfeab1078d25fc40a92ae7f64f5f940d8aeaf4f32435"
+        },
+        "aufruf_log": {
+          "pfad": "/tmp/av287-green-guild.log",
+          "sha256": "81629963ffd3475ed52d780ec246a590eb7adb5cab8d360de353232caf0f3b13"
+        },
+        "gildenzustand": {
+          "pfad": "/workspace/av287-b-probe-host/out/2026-12-07T07-35-27-213Z/guild_step/guild_step.json",
+          "sha256": "a2ced55f353e9a04b0ad2c8d4f1f251927e046a24270bcca865f0b50c7d219ed"
+        }
+      },
+      "gildenarchiv": "testrun_10b/openrouter-20261205-opt-reise/K1-seed288-explorativ/chat.jsonl.xz",
+      "schreiber": {
+        "arrival": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "loaded": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": null,
+          "moves": [
+            "loc.alderwatch.main_street_of_alderwatch",
+            "loc.alderwatch.guild_hall"
+          ],
+          "errors": 0
+        },
+        "after": {
+          "at": "loc.alderwatch.guild_hall",
+          "inScene": true,
+          "nameSource": "told:pc",
+          "moves": [],
+          "errors": 0
+        }
+      }
+    }
+  ],
+  "gemeinsamer_host": {
+    "st": {
+      "version": "1.19.1",
+      "commit": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17"
+    },
+    "chromium": "156.0.8078.79",
+    "node": "24.22.1"
+  }
+}

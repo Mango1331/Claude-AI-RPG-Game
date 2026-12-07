@@ -1,0 +1,40 @@
+Stand 32f990b860fe6c73991cb69b803516d73e64ddf8
+Erster Abnahmeversuch auf dem sauberen Kandidaten mit beiden exakten Replay-Listen.
+
+ℹ tests 4254
+ℹ pass 4253
+ℹ fail 1
+ℹ skipped 0
+baseline b4abc8abb76923c8e0ed48a9bd0db388770a26eb (4.3.0-c.6.6.287): 2235 cases compared, 96 differing, 96 of them accepted with their exact output, 0 by a protocol rule, 0 not accepted {}, 0 accepted but equal
+reference b4abc8abb76923c8e0ed48a9bd0db388770a26eb (4.3.0-c.6.6.287): 298 cases, 0 open {}, 0 accepted by a prompt rule, 144 accepted with their exact entry, 0 accepted but equal, known-error cases changed [], known-error cases accepted one by one ["vale-242#24","vale-242#34"]
+[test:release] 416 Testdateien + 2 Korpusvergleiche · 153.9 s · FEHLER
+[test:release] Hostintegration zusätzlich und gezielt: npm run smoke:st:isolated
+
+✖ failing tests:
+
+test at tests/v4/r281_gr1_state.test.js:128:1
+✖ ENT-311 the leg is the step PULSE decided: a passing event after the arrival at a wild place on the way is on the way to Blackgate, its person there; with no arrival nobody is put on the way to the watchtower; an older record keeps the rule before (22.605823ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(peddler && g.state().scene.present.includes(peddler) && g.state().scene.at === DUSK)
+
+      at TestContext.<anonymous> (file:///workspace/av287-candidate/avereth-engine/tests/v4/r281_gr1_state.test.js:136:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+
+Die anschließenden gezielten Gegenproben umfassen das Händlerereignis mit und ohne eine zweite, ungebundene Schale.
+Nach Korrektur (enthält unveränderte frühere Assertion):
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2252.005294

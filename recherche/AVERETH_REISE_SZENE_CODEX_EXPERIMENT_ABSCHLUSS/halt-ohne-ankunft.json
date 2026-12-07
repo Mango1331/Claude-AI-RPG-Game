@@ -1,0 +1,389 @@
+{
+  "source": "C2-seed285-abbruch / T21, T22 on reprocessed prefix",
+  "goal": "loc.alderwatch.market_square.temple_of_aldaneth",
+  "quoteChecks": [
+    {
+      "seq": 1,
+      "type": "time",
+      "quote": "found"
+    },
+    {
+      "seq": 5,
+      "type": "position",
+      "quote": "found"
+    },
+    {
+      "seq": 6,
+      "type": "position",
+      "quote": "missing"
+    },
+    {
+      "seq": 7,
+      "type": "position",
+      "quote": "found"
+    },
+    {
+      "seq": 8,
+      "type": "aware",
+      "quote": "missing"
+    }
+  ],
+  "reports": [
+    {
+      "variant": "original",
+      "scene": {
+        "new": {
+          "name": "high street under the dyer's overhang",
+          "kind": "site",
+          "parent": "loc.alderwatch"
+        }
+      },
+      "at": "loc.alderwatch",
+      "bandits": [],
+      "places_added": [],
+      "rejected": [
+        [
+          2,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          3,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          4,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          5,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          6,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          7,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          8,
+          "aware",
+          "npc_continuity"
+        ]
+      ],
+      "next": {
+        "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+        "present": [
+          "pc"
+        ],
+        "x": [
+          "extract"
+        ]
+      },
+      "status": "applied",
+      "x": [
+        "extract"
+      ]
+    },
+    {
+      "variant": "unreached_goal",
+      "scene": "loc.alderwatch.market_square.temple_of_aldaneth",
+      "at": "loc.alderwatch",
+      "bandits": [],
+      "places_added": [],
+      "rejected": [
+        [
+          2,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          3,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          4,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          5,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          6,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          7,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          8,
+          "aware",
+          "npc_continuity"
+        ]
+      ],
+      "next": {
+        "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+        "present": [
+          "pc"
+        ],
+        "x": [
+          "extract"
+        ]
+      },
+      "status": "applied",
+      "x": [
+        "extract"
+      ]
+    },
+    {
+      "variant": "known_interior",
+      "scene": "loc.alderwatch.green_kettle_inn",
+      "at": "loc.alderwatch",
+      "bandits": [],
+      "places_added": [],
+      "rejected": [
+        [
+          2,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          3,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          4,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          5,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          6,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          7,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          8,
+          "aware",
+          "npc_continuity"
+        ]
+      ],
+      "next": {
+        "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+        "present": [
+          "pc"
+        ],
+        "x": [
+          "extract"
+        ]
+      },
+      "status": "applied",
+      "x": [
+        "extract"
+      ]
+    },
+    {
+      "variant": "new_interior_same_kind_parent",
+      "scene": {
+        "new": {
+          "name": "locked cellar beneath the cooper’s house",
+          "kind": "site",
+          "parent": "loc.alderwatch"
+        }
+      },
+      "at": "loc.alderwatch",
+      "bandits": [],
+      "places_added": [],
+      "rejected": [
+        [
+          2,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          3,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          4,
+          "person.new",
+          "scene_context"
+        ],
+        [
+          5,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          6,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          7,
+          "position",
+          "npc_continuity"
+        ],
+        [
+          8,
+          "aware",
+          "npc_continuity"
+        ]
+      ],
+      "next": {
+        "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+        "present": [
+          "pc"
+        ],
+        "x": [
+          "extract"
+        ]
+      },
+      "status": "applied",
+      "x": [
+        "extract"
+      ]
+    },
+    {
+      "variant": "remote_known",
+      "scene": "loc.glassmere.guild_hall",
+      "at": "loc.alderwatch.guild_hall",
+      "bandits": [],
+      "places_added": [],
+      "next": {
+        "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+        "present": [
+          "pc"
+        ],
+        "x": [
+          "extract"
+        ]
+      },
+      "status": "failed",
+      "x": [
+        "extract",
+        "extract_repair"
+      ]
+    },
+    {
+      "variant": "other_town",
+      "scene": {
+        "new": {
+          "name": "high street under the dyer's overhang",
+          "kind": "site",
+          "parent": "loc.glassmere"
+        }
+      },
+      "at": "loc.alderwatch.guild_hall",
+      "bandits": [],
+      "places_added": [],
+      "next": {
+        "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+        "present": [
+          "pc"
+        ],
+        "x": [
+          "extract"
+        ]
+      },
+      "status": "failed",
+      "x": [
+        "extract",
+        "extract_repair"
+      ]
+    },
+    {
+      "variant": "canonical_halt",
+      "scene": "loc.alderwatch",
+      "at": "loc.alderwatch",
+      "bandits": [
+        {
+          "id": "npc.high_streettall_knife_man",
+          "band": "SHORT",
+          "aware": "aware"
+        },
+        {
+          "id": "npc.high_streetknife_man_wall",
+          "band": "SHORT"
+        },
+        {
+          "id": "npc.high_streetknife_man_gutter",
+          "band": "SHORT"
+        }
+      ],
+      "places_added": [],
+      "next": {
+        "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+        "present": [
+          "pc"
+        ],
+        "x": [
+          "extract"
+        ]
+      },
+      "status": "applied",
+      "x": [
+        "extract"
+      ]
+    },
+    {
+      "variant": "no_scene",
+      "scene": null,
+      "at": "loc.alderwatch",
+      "bandits": [
+        {
+          "id": "npc.high_streettall_knife_man",
+          "band": "SHORT",
+          "aware": "aware"
+        },
+        {
+          "id": "npc.high_streetknife_man_wall",
+          "band": "SHORT"
+        },
+        {
+          "id": "npc.high_streetknife_man_gutter",
+          "band": "SHORT"
+        }
+      ],
+      "places_added": [],
+      "next": {
+        "at": "loc.alderwatch.market_square.temple_of_aldaneth",
+        "present": [
+          "pc"
+        ],
+        "x": [
+          "extract"
+        ]
+      },
+      "status": "applied",
+      "x": [
+        "extract"
+      ]
+    }
+  ]
+}

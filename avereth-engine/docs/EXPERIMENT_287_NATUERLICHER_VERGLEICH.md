@@ -93,3 +93,36 @@ node "$H/digest2.mjs" "$run" "$tree/avereth-engine" > "$run/digest.md"
 node "$B/avereth-engine/tools/st_live/live/blind_playability.mjs" \
   "$RUNS/blind" "$RUNS"/[AB]*/20*/digest.json
 ```
+
+## Jagdsuchen und erzählerische Vielfalt (GPT-CX-02)
+
+**Vor der Entblindung.** Beide Arme erhalten denselben Erhebungsbogen. Pro Spielerentscheidung vergibt die Story-Leserin aus Spielertext und bisheriger Geschichte zuerst `geeignet`, `andere Jagdsuche` oder `unklar`. Geeignet ist die freiwillige Fortsetzung einer noch offenen Jagd auf erwachsene Individuen einer bestimmten bekannten Population im selben Gebiet nach einem örtlichen Abschuss oder einem unmittelbar fortgeführten bezahlten Fehlversuch dieser Serie. Auch eine sinngleiche Umschreibung zählt. Eine Suche nach einem Nest oder nach Spuren hat ein anderes Ziel. Allein die passende Art, der Ort oder der Besitz eines Auftrags belegen keine Fortsetzung. Vor der Prüfung des Würfels und der neuen Prosa das Urteil zur Gelegenheit festschreiben. Mit dem Vorzustand des jeweiligen Zugs anschließend Voraussetzungen prüfen und notwendige Korrekturen am Ersturteil begründen. Liegt der Vorzustand nicht vor, bleibt der Fall unklar. Spielerentscheidungen und gezählte Suchschritte separat ausweisen, falls eine Eingabe mehrere Schritte enthält.
+
+Nach der Erzählung je Gelegenheit das erzählte Ergebnis (direkte Sichtung, Fernsicht, Spur, anderer Fund, kein Fund), Zahl und erkennbare Merkmale der Tiere, Ausgangsdistanz, Verhalten, angebotene Wahl und tatsächliche nächste Spielerhandlung erfassen. Wiederholt sich die Kombination „ein erwachsenes Tier bei MEDIUM“? Variieren trotz gleicher Ausgangslage Beschreibung, Distanzentwicklung, Tierverhalten oder Spielerentscheidung? Pro Seedpaar ähnliche Absichten anhand der einzelnen Züge gegenüberstellen. Vor Kenntnis der technischen Herkunft je ein konkretes Beispiel für erkennbare Wiederholung oder Variation zitieren, sofern vorhanden. Fehlende Gelegenheiten und abgebrochene Erzählungen gesondert kennzeichnen. Dieses Urteil vor Freigabe von IDs aus `state` festschreiben, da sprechende Entitäts-IDs den Arm verraten können.
+
+**Nach der Entblindung.** Der Koordinator prüft den aktiven Spielerrecord und erst danach den zugehörigen Antwortrecord. Als technischer Nachweis zählt der auf diesem Schritt gespeicherte `check.recorded`. In B weist `hunt_population` die erfüllte enge Jagderkennung aus, auch bei einem Fehlwurf. Eine tatsächliche Vorabbuchung erfordert einen erfolgreichen Check mit `contact`, dieselbe neu erzeugte Kreatur mit `source.kind = engine` und `source.why = hunt` sowie deren `scene.entered` im Spielerrecord vor N. Ein von X gemeldetes Tier hat eine andere Herkunft. Der Orts-Digest allein enthält diese Spielerereignisse nicht.
+
+| Je Arm, Lauf und Seedpaar zählen | Auswertung |
+|---|---|
+| Geeignete Gelegenheiten | Alle fachlich geeigneten Suchschritte sowie unklare Fälle gesondert. Aufschlüsseln in ausgeführte Erfolge, ausgeführte Fehlwürfe und Schritte ohne ausgeführte Prüfung. Ein nur vorbereiteter Wurf hinter einer verfehlten Ankunft ist kein ausgeführter Fund. |
+| Erkannter enger Pfad und tatsächliche Aktivierungen | In B erkannte Versuche nach Erfolg/Fehlwurf, anschließend tatsächlich vor N gebuchte Kontakte. Abdeckung als Aktivierungen geteilt durch geeignete ausgeführte Erfolge angeben. Zusätzlich absolute Zahlen nennen. Bei Nenner null bleibt die Quote offen. Eine Aktivierung außerhalb der fachlich geeigneten Fälle einzeln prüfen. Für A ist dieser Pfad bauartbedingt nicht verfügbar. Ob einer A-Suche ein gleichartiger bezahlter Fehlversuch vorausging, anhand des vorhergehenden Spielertexts, Checks und Standorts rekonstruieren. Dafür sind die zusätzlichen B-Felder entbehrlich. |
+| Rückfälle in die freie Suche | In B die geeigneten tatsächlich ausgeführten Suchchecks ohne engen Pfad und ohne anderweitig vorbestimmtes Resultat zählen, getrennt nach Erfolg/Fehlwurf. Für A dieselben freien Suchausgänge als Kontrollwert erfassen. Ein Fehlwurf **innerhalb** des erkannten Pfads, ein anderweitiger mechanischer Fund, eine Sperre ohne Wurf und ein unvollständiges Archiv erhalten eigene Kategorien. Ein wiederverwendeter offener Erfolg wird als Fortsetzung markiert und einmal pro neu gewürfeltem Erfolg in der Wurfstatistik gezählt. |
+| Erkennbare Ursachen | Pro Rückfall Originalzitat, gewählten Plannerschritt und vorliegende Weltbelege angeben. Mögliche Befunde sind eine enge Sprachform, ein abweichender Plannerfokus, ein zusammengesetzter oder bedingter Schritt sowie eine Zustandsgrenze etwa durch ein noch lebendes Tier, eine Bedrohung oder fehlende unmittelbare Kontinuität. Als Ursache nur werten, was der Fall belegt. Bei mehreren möglichen Gründen diese erhalten, andernfalls „ungeklärt“. |
+| Spielbare Fortsetzung und Vielfalt | Bei Aktivierung, freier Suche und in A je festhalten, ob das erzählte Ziel danach vorhanden und die gewählte nächste Handlung zulässig war. Die vorher festgeschriebenen Vielfaltsurteile gegenüberstellen. Ein ausgefallener Extractor kann den vorbereiteten Jagdkontakt bestehen lassen. Ein dadurch geretteter Anschluss und ein wiederholtes Erzählmuster können im selben Fall vorliegen. |
+
+Die folgende lokale Abfrage liefert pro Eingabe die **Spielerrecord-Belege** aus dem unveränderten ST-Export. `eingabe` zählt wie der Digest ab 1. Leere Listen lösen keine fachliche Einstufung aus. Eine am Ziel bedingte Suche zusätzlich im Antwortrecord auf den tatsächlich gebuchten Check prüfen. Das Ergebnis bleibt beim Koordinator bis zum Abschluss der blinden Urteile.
+
+```sh
+jq -sc '
+  map(select(.is_user == true)) | to_entries[] |
+  .value.extra.avereth.events as $ev |
+  {eingabe: (.key + 1), spielerrecord: ($ev != null),
+   suchchecks: [$ev[]? | select(.t == "check.recorded" and .d.search) | .d |
+     {seq, at, what, focus, success, roll, resumed, hunt_population, contact, found}],
+   jagdtiere: [$ev[]? | select(.t == "entity.created") | .d.entity |
+     select(.source.kind == "engine" and .source.why == "hunt") | .id],
+   eingetreten: [$ev[]? | select(.t == "scene.entered") | .d.id]}
+' "$run/chat.jsonl"
+```
+
+Ein vollständiger Fallbogen enthält Lauf, Eingabe, Schritt, Eignung samt Beleg, tatsächlichen Wurf, mechanischen Pfad und Quelle, Rückfallgrund, Erzählurteil und beobachtete Anschlussaktion. Summen werden mit ihren jeweiligen Nennern und den ungeklärten Fällen veröffentlicht.

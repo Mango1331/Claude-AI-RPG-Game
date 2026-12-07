@@ -413,7 +413,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const grant = (gate) => step.granted?.add(gate);
     // .286 (GPT-OPT-05, C2-s286 T132: "leave wrote memory"): the engine's perception – who sees him first, its knowledge and the
     // meeting memory (engine.js perceiveAll) – is the engine's own bookkeeping, never a write of the delta at whose step it runs
-    const perceive = () => { const was = step; step = { kind: 'engine' }; try { perceiveAll(s, emit, seeing()); } finally { step = was; } };
+    const perceive = (leaving = null) => {
+        const was = step;
+        step = { kind: 'engine' };
+        try {
+            // Awareness already booked at this visit is in the scene. The pending engine
+            // stealth roll at its actual destination owns perception there until it settles.
+            const unaware = !stealthSettled && stealthGo && stealthAt === s.scene.at ? new Set(s.scene.present) : null;
+            perceiveAll(s, emit, { unaware, leaving });
+        } finally { step = was; }
+    };
     const settledAt = []; // .282 K3: the contracts settled on arriving at a hall in this reply (their report, below)
     // .282 K4: who goes and who comes in this reply as a whole (the plan's hearing reads them, not the delta order)
     const leavesInReply = new Set((answer?.deltas || []).filter((x) => x?.type === 'leave' && typeof x.who === 'string').map((x) => x.who));
@@ -954,13 +963,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const correction = `The attack of "${String(ref).slice(0, 60)}" in the last reply was not booked: ${why}. Only those the engine has fighting attack and deal damage; name each attacker by its handle, or show the whole group attacking together.`;
         if (!corrections.includes(correction)) corrections.push(correction);
     };
-    // whom this reply establishes as not having noticed Alaric (aware: unaware), whatever step of it reports that: they do
-    // not see him at an earlier step either (perceiveAll)
     let stealthSettled = false;
-    const seeing = () => ({ unaware: new Set([
-        ...(!stealthSettled && stealthGo && stealthAt === s.scene.at ? s.scene.present : []),
-        ...(!stealthSettled ? fw.accept || [] : []).filter((d) => d?.type === 'aware' && d.level === 'unaware').flatMap((d) => resolveRef(s, content, d.who, { scope: d.scope ?? null, evidence: d.evidence ?? null, prose, groups, refs, single: mapRef }).ids).filter((x) => typeof x === 'string'),
-    ]) });
     // the World Envelope at this step (docs/ARCHITECTURE_GEN35.md §2.3): may this actor turn on Alaric of its own accord?
     const envelopeAllows = (id, d) => {
         if (typeof id !== 'string' || !s.entities[id] || !['npc', 'creature'].includes(s.entities[id].kind)) { grant('envelope.fight'); return true; } // the V3 rules refuse unknown attackers
@@ -2533,7 +2536,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             }
             case 'leave': {
                 const who = mapRef(d.who);
-                perceive();
+                if (who) perceive(who);
                 v3({ leave: [who] }, d);
                 // who walks off is not waiting at this place when Alaric comes back
                 if (s.entities[who]?.at && !s.scene.present.includes(who)) emit({ t: 'entity.updated', d: { id: who, set: { at: null } } });

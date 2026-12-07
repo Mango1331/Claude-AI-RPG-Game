@@ -10,7 +10,7 @@ const resumable = (s, ctx, known, to) => !!known && !ctx.auth.journey && !!s.pla
 import { following, partyDecision, hasPartyTerms } from '../party.js';
 import { applyEvent } from '../state.js';
 import { tradeDraft } from '../trade_input.js';
-import { LEMMAS } from './agency.js';
+import { evidenceSentences, LEMMAS } from './agency.js';
 import { campInspection, campLine, ordinarySupply, looksDownOnCamp } from './camp.js';
 import { floorRefusal, namedLevel } from './dungeon.js';
 import { privateQuestsOf, questVisible } from '../content.js';
@@ -335,7 +335,8 @@ function guildHallMeant(s) {
 
 // A named board choice can be checked against the actual titles. Work on the player's
 // complete clause, never just a truncated model quote. A HUD choice has its own typed ID.
-function chosenNotice(s, c, input) {
+function chosenNotice(s, c, env) {
+    const input = env?.text;
     if (!c.quote || !input) return null;
     const words = text => normText(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     const quote = words(c.quote);
@@ -343,8 +344,18 @@ function chosenNotice(s, c, input) {
     const titles = Object.values(s.quests).filter(q => q.kind === 'guild_contract').map(q => ({ q, title: words(q.title) }));
     const includesWords = (text, phrase) => Boolean(phrase) && (' ' + text + ' ').includes(' ' + phrase + ' ');
     const wholeQuote = includesWords(words(input), quote);
-    const clauses = normText(input).split(/(?<=[.!?;])(?:\s+|$)|[\n*]+/).flatMap(text => {
-        const part = words(text);
+    const multiple = env.commands?.some(cmd => cmd.type === 'quest.accept' && cmd.seq !== c.seq);
+    // Use the agency guard's boundary between an affirmative deed and a question after a dash.
+    // Keep quotes around a written title together with the act that names it.
+    const sentences = normText(input).split(';').flatMap(text => evidenceSentences(text, { splitQuotes: false }));
+    const clauses = sentences.flatMap(({text}) => {
+        let part = words(text);
+        if (multiple && !/\b(?:if|unless|whether|except|not|instead|rather than|compar\w*|consider\w*)\b/.test(part)) {
+            // In a list of selections, each ACCEPT owns its quoted conjunct. A full title in a different
+            // conjunct cannot replace the ID selected by a short reference such as "the skeletons contract".
+            const own = part.split(/\b(?:and then|and|then)\b/).filter(group => includesWords(group.trim(), quote));
+            if (own.length === 1) part = own[0].trim();
+        }
         if (!includesWords(part, quote) && !(wholeQuote && includesWords(quote, part))) return [];
         const matches = titles.filter(x => includesWords(part, x.title));
         return matches.length ? [{text, part, matches}] : [];
@@ -368,7 +379,7 @@ function noticeInClause({text, part, matches}, ref) {
     const clarify = { clarify: [...new Set(matches.map(x => x.q.title))] };
     const verbs = LEMMAS['quest.accept'].join('|');
     const choice = '(?:the |this )?(?:(?:notice|contract|job|posting) (?:for |titled |called |named )?)?';
-    const chosen = new RegExp('^(?:i(?: will| ll)? )?(?:' + verbs + ') (?:on |up for )?' + choice +
+    const chosen = new RegExp('^(?:i(?: will| ll| d like to| would like to)? )?(?:' + verbs + ') (?:on |up for )?' + choice +
         '(@[0-9]+(?: (?:and )?@[0-9]+)*)(?= (?:contract|notice|slip|at|from|and|then|please|not|rather than|instead of)\\b|$)').exec(form.trim());
     // Qualifications of the choice still govern it when the planner quotes only the title.
     // A second deed (e.g. asking whether a dispatch is needed) has its own qualifications.
@@ -2260,7 +2271,7 @@ const HANDLERS = {
         return { status: 'resolved', line: `DECLINES — ${o.canon ? 'the Guild registration' : `${who(s, o.seller)}'s offer`}.` };
     },
     'quest.accept'(s, content, c, ctx, emit, envx) {
-        const pick = chosenNotice(s, c, ctx.env?.text) || pickQuest(s, c.quest, ['listed', 'offered']);
+        const pick = chosenNotice(s, c, ctx.env) || pickQuest(s, c.quest, ['listed', 'offered']);
         if (pick.clarify) return pick.clarify.length ? { status: 'clarify', reason: 'which contract?', line: `CLARIFY — which one does he take: ${pick.clarify.join(' or ')}?` } : { status: 'refused', reason: 'nothing to accept', line: 'CANNOT ACCEPT — nothing is on offer.' };
         const q = pick.q;
         if (!q) return { status: 'refused', reason: 'no such contract', line: `CANNOT ACCEPT — no such contract${pick.unknown ? ` ("${pick.unknown}")` : ''} is on offer.` };

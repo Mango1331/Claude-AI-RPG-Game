@@ -136,7 +136,7 @@ function flat(text) {
  * The sentences of a message with their spans in the flattened text. Sentence ends: . ! ? a line break, an asterisk
  * (the switch between narration and speech) and quotation marks.
  */
-function sentences(message) {
+export function evidenceSentences(message, { splitQuotes = true } = {}) {
     const src = normText(String(message ?? '')).replace(/\s+/g, ' ');
     const out = [];
     let start = 0;
@@ -152,7 +152,7 @@ function sentences(message) {
             const bare = rest.replace(/^(?:and also|and|but|also|so),?\s+/, '');
             return bare === rest || !HEDGE.test(flat(src.slice(start, i))) ? bare : rest;
         };
-        const end = i === src.length || '.!?*"\n'.includes(ch)
+        const end = i === src.length || '.!?*\n'.includes(ch) || (splitQuotes && ch === '"')
             || (ch === '-' && /^(?:i|we)\b/.test(flat(src.slice(start, i)))
                 && (QUESTION_START.test(after()) || /^(?:what|where|who|how)'s\b/.test(after())));
         if (!end) continue;
@@ -199,7 +199,7 @@ function touched(message, quote) {
         q = anchorQuote(message, quote);
         if (!q) return null;
     }
-    const parts = sentences(message);
+    const parts = evidenceSentences(message);
     const words = q.split(' ').filter((w) => w.length > 2 || /^(?:i|go|do|ok)$/.test(w));
     const hit = parts.filter((p) => words.some((w) => p.text.includes(w)) && (q.includes(p.text.replace(/[.!?]+$/, '')) || p.text.includes(q) || overlap(p.text, q)));
     return { parts: hit.length ? hit : parts.filter((p) => p.text.includes(q.split(' ')[0])), evidence: q };

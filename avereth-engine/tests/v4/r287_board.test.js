@@ -476,7 +476,7 @@ test('A direct full title binds the chosen board notice even when P selects anot
     async function choose(text, refs, quote = text) {
         const c = structuredClone(prefix);
         c.push({is_user:true,is_system:false,mes:text,extra:{}});
-        const commands = refs.map((quest,i)=>({seq:i+1,type:'quest.accept',quest,quote}));
+        const commands = refs.map((quest,i)=>({seq:i+1,type:'quest.accept',quest,quote:Array.isArray(quote) ? quote[i] : quote}));
         const role = scripted([{purpose:'plan',content:JSON.stringify({commands})}]);
         await prepareGenerationAsync(c,content,{llm:role.llm});
         const active = s => Object.values(s.quests).filter(q=>q.status==='active').map(q=>q.id);
@@ -508,6 +508,16 @@ test('A direct full title binds the chosen board notice even when P selects anot
     assert.deepEqual(await choose(slip+'. Ossen and I will keep travelling together.',[serpents.id]),[boars.id]);
     const twoSentences = 'I read the notice for '+serpents.title+'. I accept '+boars.title+' at the desk.';
     assert.deepEqual(await choose(twoSentences,[serpents.id]),[boars.id]);
+    const request = "I'd like to accept the "+boars.title+' contract';
+    const afterthought = request+' — and what does '+serpents.title+' pay?';
+    assert.deepEqual(await choose(afterthought,[serpents.id],request),[boars.id]);
+    assert.deepEqual(await choose(afterthought,[serpents.id]),[boars.id]);
+    assert.deepEqual(await choose('Could I accept '+boars.title+' — and what does it pay?',[boars.id]),[]);
+    assert.deepEqual(await choose('I wonder whether to accept '+boars.title+' — or should I take '+serpents.title+'?',[boars.id]),[]);
+    const first = 'I take '+boars.title+' contract', second = 'the serpents contract';
+    const refs = [boars.id,serpents.id], quotes = [first,second];
+    assert.deepEqual((await choose(first+' and '+second+'.',refs,quotes)).sort(),[...refs].sort());
+    assert.deepEqual(await choose(first+' and not '+second+'.',refs,quotes),[boars.id]);
     const both = 'I accept '+serpents.title+' and '+boars.title+'.';
     assert.deepEqual((await choose(both,[serpents.id,boars.id])).sort(),[serpents.id,boars.id].sort());
 });

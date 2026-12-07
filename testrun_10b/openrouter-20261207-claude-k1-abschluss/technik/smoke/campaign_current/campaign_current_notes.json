@@ -1,0 +1,617 @@
+{
+  "checks": {
+    "freshCampaign": true,
+    "arrivalPostsBoardOnce": true,
+    "atGuildHall": true,
+    "k1NameFromHimself": true,
+    "k1NoProxy": true,
+    "narratedTurnThreeCalls": true,
+    "readingWithoutBoardCall": true,
+    "contractTaken": true,
+    "v2OnTheBoard": true,
+    "v2OneBoardCall": true,
+    "v2TakenByBoardCard": true,
+    "v2InContractPane": true,
+    "s14AnswerWithoutIntro": true,
+    "s14IntroHuntOnTheStartBoard": true,
+    "e3cStartCityOnce": true,
+    "k2SixtyIsTalk": true,
+    "k2TurnNote": true,
+    "k2FiftyIsInvitation": true,
+    "gpt02ApprenticeStaysAtHall": true,
+    "arrivedPastThePassingEvent": true,
+    "travelTurnThreeCalls": true,
+    "enteredWithHer": true,
+    "fightOpened": true,
+    "k4LineInPanel": true,
+    "k4TacticInDraft": true,
+    "hudTurnNoPlan": true,
+    "s2SprintOffered": true,
+    "s2SprintThroughPanel": true,
+    "s2SprintNoPlannerCall": true,
+    "fightEnded": true,
+    "fightRecorded": true,
+    "playedConsistent": true,
+    "reloadSameState": true,
+    "continuedAfterReload": true,
+    "swipeNewVersion": true,
+    "swipeNoNewPurpose": true,
+    "swipeBackSameState": true,
+    "revisionSavedAndReloaded": true,
+    "compactSwipeReceipt": true,
+    "regenerateNewReply": true,
+    "regenerateNoPlannerCall": true,
+    "regenerateSameState": true,
+    "editTakesTheMessageBack": true,
+    "editedMessagePlayedOnce": true,
+    "editSavedAndReloaded": true
+  },
+  "notes": {
+    "arrivalCalls": [
+      "board",
+      "narrator",
+      "extract"
+    ],
+    "hall": {
+      "at": "loc.alderwatch.guild_hall",
+      "clerk": "npc.pclerk",
+      "hild": "npc.hild"
+    },
+    "named": {
+      "clerk": {
+        "who": "npc.pclerk",
+        "about": "f.pc.name",
+        "stance": "knows",
+        "source": "told:pc",
+        "turn": 4,
+        "minute": 555,
+        "previous": null
+      },
+      "hild": {
+        "who": "npc.hild",
+        "about": "f.pc.name",
+        "stance": "knows",
+        "source": "told:pc",
+        "turn": 4,
+        "minute": 555,
+        "previous": null
+      },
+      "member": "Novice",
+      "calls": [
+        "plan",
+        "narrator",
+        "extract"
+      ]
+    },
+    "readingCalls": [
+      "plan",
+      "narrator",
+      "extract"
+    ],
+    "listed": {
+      "quest": "quest.clear_old_crown_catacombs",
+      "title": "Clear Old Crown Catacombs"
+    },
+    "v2Offer": {
+      "offered": {
+        "id": "quest.is_the_boundary_stone_still_standing",
+        "status": "listed",
+        "family": "reach",
+        "site": "realm.valedorn_crown.the_old_boundary_stone"
+      },
+      "card": {
+        "cards": 5,
+        "text": "Is the boundary stone still standing?AnnehmenNovice · quest level 2 · reward: 2 SilverREACH the old boundary stoneContract detailsWalk out to the old boundary stone and see whether it still stands.Client: Alderwatch Survey Office"
+      },
+      "boardCalls": 1
+    },
+    "v2Taken": {
+      "status": "active",
+      "terms_v": 2,
+      "mes": "Annehmen: Is the boundary stone still standing?",
+      "calls": [
+        "narrator",
+        "extract"
+      ]
+    },
+    "v2Pane": {
+      "goals": [
+        "○ Aufsuchen: the old boundary stone"
+      ],
+      "badges": [
+        "aktiv"
+      ],
+      "text": "Is the boundary stone still standing?aktivNovice · 20 cp○ Aufsuchen: the old boundary stoneNOT READY FOR TURN-IN: he has not arrived at the old boundary stone since he took the contractNoch nicht abgabebereit.Abgeben Zum Ziel: the old boundary stone Aufgeben…"
+    },
+    "s14": {
+      "board": "without introductory hunt",
+      "own": [],
+      "intro": [
+        {
+          "id": "quest.cull_one_wolf_at_the_west_pasture",
+          "title": "Cull one wolf at the west pasture",
+          "status": "listed",
+          "levels": [
+            1,
+            1
+          ]
+        }
+      ],
+      "card": {
+        "cards": 5,
+        "text": "Cull one wolf at the west pastureAnnehmenNovice · quest level 1 · reward: 3 Silver (1) · 1 kills total · reported individuals L1–1 · kills are a total contract goal, not encounter group size; groups may be dangerousContract detailsKill 1 wolf at the west pasture. Only engine-recorded kills of this population count. Return to the Guild to claim payment.Client: local residents"
+      },
+      "boardCalls": 1
+    },
+    "e3c": {
+      "narrated": 5,
+      "line": "SETTLEMENT — Alderwatch, where his story begins: known for alder-wood joinery for mill wheels and river piles, and cloth dyed dark with alder bark. Landmark: the old west watchtower, older than the walls, facing the road to the ruined chapel. Custom: at dusk the temple wardens ring the west gate shut; latecomers name their business at the wardens' lodge. Use where the story has not already shown otherwise.",
+      "with": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "sixty": {
+      "rejected": [
+        "party_share"
+      ],
+      "corrections": [
+        "PARTY DISCUSSION — \"Sixty-forty\" is a share the engine cannot book (only ordinary equal shares, half the contract's payout or a fixed fee); nothing was agreed or booked, the talk stays open and they can agree other terms"
+      ],
+      "open": 0,
+      "card": "Was hat sich geändert?! Partyabsprache: Anteil wie 60:40 ist nicht buchbar – nichts vereinbart, das Gespräch bleibt offenDetails (1)party abgelehnt (party_share)"
+    },
+    "fifty": {
+      "mode": "follow",
+      "half": false,
+      "cp": null,
+      "calls": [
+        "plan",
+        "party_decision"
+      ]
+    },
+    "passing": {
+      "at": "loc.old_crown_catacombs",
+      "apprentice": {
+        "id": "npc.papprentice",
+        "at": "loc.alderwatch.guild_hall"
+      },
+      "calls": [
+        "plan",
+        "narrator",
+        "extract"
+      ]
+    },
+    "inside": {
+      "first": "loc.old_crown_catacombs.l1_s1",
+      "foes": [
+        "mon.old_crown_catacombs_c1_l1_e1_1",
+        "mon.old_crown_catacombs_c1_l1_e1_2",
+        "mon.old_crown_catacombs_c1_l1_e1_3"
+      ]
+    },
+    "fight": {
+      "opened": true,
+      "line": {
+        "cells": 7,
+        "figures": [
+          "Hild",
+          "Restless Skeleton B"
+        ],
+        "bands": {
+          "pc": {
+            "npc.hild": "MEDIUM",
+            "mon.old_crown_catacombs_c1_l1_e1_2": "MEDIUM"
+          },
+          "npc.hild": {
+            "pc": "MEDIUM",
+            "mon.old_crown_catacombs_c1_l1_e1_2": "ENGAGED"
+          },
+          "mon.old_crown_catacombs_c1_l1_e1_2": {
+            "pc": "MEDIUM",
+            "npc.hild": "ENGAGED"
+          }
+        },
+        "ask": "Taktik an Hild …"
+      },
+      "calls": [
+        "narrator",
+        "extract"
+      ],
+      "log": [
+        [
+          1,
+          "npc.hild",
+          "move",
+          "1 → 2",
+          ""
+        ],
+        [
+          1,
+          "npc.hild",
+          "attack",
+          null,
+          "mon.old_crown_catacombs_c1_l1_e1_1:42->14"
+        ],
+        [
+          1,
+          "mon.old_crown_catacombs_c1_l1_e1_1",
+          "attack",
+          null,
+          "npc.hild:115->108"
+        ],
+        [
+          1,
+          "mon.old_crown_catacombs_c1_l1_e1_2",
+          "attack",
+          null,
+          "npc.hild:108->104"
+        ],
+        [
+          1,
+          "mon.old_crown_catacombs_c1_l1_e1_3",
+          "attack",
+          null,
+          "npc.hild:104->102"
+        ],
+        [
+          1,
+          "pc",
+          "attack",
+          null,
+          "mon.old_crown_catacombs_c1_l1_e1_1:14->0"
+        ],
+        [
+          2,
+          "npc.hild",
+          "attack",
+          null,
+          "mon.old_crown_catacombs_c1_l1_e1_3:30->0"
+        ],
+        [
+          2,
+          "mon.old_crown_catacombs_c1_l1_e1_2",
+          "attack",
+          null,
+          "npc.hild:102->98"
+        ]
+      ]
+    },
+    "sprint": {
+      "offered": [
+        {
+          "key": "sprint:closer",
+          "label": "Sprint heran (ganzer Zug, zwei Bänder)"
+        },
+        {
+          "key": "sprint:away",
+          "label": "Sprint weg (ganzer Zug, zwei Bänder)"
+        }
+      ],
+      "before": {
+        "pc": 0,
+        "lo": -3
+      },
+      "after": {
+        "mine": {
+          "kind": "sprint",
+          "dir": "away",
+          "from": 0,
+          "to": -2,
+          "strikes": 0
+        },
+        "errors": 0,
+        "failures": 0,
+        "pc": -2,
+        "verify": true,
+        "mes": "Sprint weg (ganzer Zug, zwei Bänder)"
+      },
+      "calls": [
+        "narrator",
+        "extract"
+      ]
+    },
+    "afterFight": {
+      "encounter": false,
+      "pc": "alive",
+      "record": {
+        "fates": {
+          "npc.hild": "survived",
+          "mon.old_crown_catacombs_c1_l1_e1_1": "died",
+          "mon.old_crown_catacombs_c1_l1_e1_2": "died",
+          "mon.old_crown_catacombs_c1_l1_e1_3": "died"
+        },
+        "allies": [
+          "npc.hild"
+        ],
+        "hasSpans": true
+      }
+    },
+    "played": {
+      "length": 29,
+      "events": 238,
+      "errors": 0,
+      "failures": 0,
+      "turn": 13,
+      "minute": 630,
+      "at": "loc.old_crown_catacombs.l1_s1",
+      "hp": 80,
+      "mp": 40,
+      "coin": 30,
+      "members": {
+        "npc.hild": "follow"
+      },
+      "present": [
+        "pc",
+        "npc.hild",
+        "mon.old_crown_catacombs_c1_l1_e1_1",
+        "mon.old_crown_catacombs_c1_l1_e1_2",
+        "mon.old_crown_catacombs_c1_l1_e1_3"
+      ],
+      "memories": 12,
+      "encounter": false,
+      "pcStatus": "alive",
+      "verify": true,
+      "status": "Alaric Stufe 2 · Mage · Rang F · Gilde Novice HP 80/85 MP 40/72 STA 100/100 XP 80/200 3 Silver part 1 of level 1 Day 1, 10:30 · Tag 5 freie Attributpunkte Hild 94/115",
+      "cards": 9,
+      "last": {
+        "swipe": 0,
+        "swipes": 1
+      }
+    },
+    "cont": {
+      "length": 31,
+      "events": 246,
+      "errors": 0,
+      "failures": 0,
+      "turn": 14,
+      "minute": 630,
+      "at": "loc.old_crown_catacombs.l1_s1",
+      "hp": 80,
+      "mp": 40,
+      "coin": 30,
+      "members": {
+        "npc.hild": "follow"
+      },
+      "present": [
+        "pc",
+        "npc.hild",
+        "mon.old_crown_catacombs_c1_l1_e1_1",
+        "mon.old_crown_catacombs_c1_l1_e1_2",
+        "mon.old_crown_catacombs_c1_l1_e1_3"
+      ],
+      "memories": 13,
+      "encounter": false,
+      "pcStatus": "alive",
+      "verify": true,
+      "status": "Alaric Stufe 2 · Mage · Rang F · Gilde Novice HP 80/85 MP 40/72 STA 100/100 XP 80/200 3 Silver part 1 of level 1 Day 1, 10:30 · Tag 5 freie Attributpunkte Hild 94/115",
+      "cards": 8,
+      "last": {
+        "swipe": 0,
+        "swipes": 1
+      }
+    },
+    "swiped": {
+      "length": 31,
+      "events": 246,
+      "errors": 0,
+      "failures": 0,
+      "turn": 14,
+      "minute": 630,
+      "at": "loc.old_crown_catacombs.l1_s1",
+      "hp": 80,
+      "mp": 40,
+      "coin": 30,
+      "members": {
+        "npc.hild": "follow"
+      },
+      "present": [
+        "pc",
+        "npc.hild",
+        "mon.old_crown_catacombs_c1_l1_e1_1",
+        "mon.old_crown_catacombs_c1_l1_e1_2",
+        "mon.old_crown_catacombs_c1_l1_e1_3"
+      ],
+      "memories": 13,
+      "encounter": false,
+      "pcStatus": "alive",
+      "verify": true,
+      "status": "Alaric Stufe 2 · Mage · Rang F · Gilde Novice HP 80/85 MP 40/72 STA 100/100 XP 80/200 3 Silver part 1 of level 1 Day 1, 10:30 · Tag 5 freie Attributpunkte Hild 94/115",
+      "cards": 8,
+      "last": {
+        "swipe": 1,
+        "swipes": 2
+      },
+      "calls": [
+        "narrator",
+        "extract"
+      ]
+    },
+    "regenerate": {
+      "before": {
+        "length": 31,
+        "events": 246,
+        "errors": 0,
+        "failures": 0,
+        "turn": 14,
+        "minute": 630,
+        "at": "loc.old_crown_catacombs.l1_s1",
+        "hp": 80,
+        "mp": 40,
+        "coin": 30,
+        "xp": 80,
+        "memories": 13,
+        "members": "{\"npc.hild\":\"follow\"}",
+        "quests": "quest.clear_old_crown_catacombs,quest.is_the_boundary_stone_still_standing",
+        "verify": true,
+        "input": {
+          "u": 29,
+          "mes": "I thank Hild for holding the niches.",
+          "record": "[{\"t\":\"turn.begun\",\"d\":{\"turn\":14,\"input_hash\":\"f90000dc\",\"input\":\"I thank Hild for holding the niches.\"}},{\"t\":\"cmd.interpreted\",\"d\":{\"version\":\"plan-c0.6\",\"source\":\"json\",\"ms\":35,\"failed\":false,\"commands\":[{\"seq\":1,\"type\":\"other\",\"what\":\"talk with Hild\",\"quote\":\"I thank Hild for holding the niches.\"}],\"dropped\":[]}},{\"t\":\"cmd.resolved\",\"d\":{\"seq\":1,\"type\":\"other\",\"status\":\"resolved\",\"quote\":\"I thank Hild for holding the niches.\"}},{\"t\":\"pulse.rolled\",\"d\":{\"v\":2,\"turn\":14,\"at\":\"loc.old_crown_catacombs.l1_s1\",\"exposure\":\"scene\",\"frame\":\"dungeon\",\"phase\":\"day\",\"base\":15,\"region\":\"dungeon\",\"misses_before\":0,\"p\":15,\"roll\":45.45,\"open\":false,\"kind\":null,\"leg\":null,\"floor\":1}},{\"t\":\"outcome.recorded\",\"d\":{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. DOES — \\\"I thank Hild for holding the niches.\\\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it.\"],\"extra\":[],\"resolutions\":[{\"seq\":1,\"type\":\"other\",\"status\":\"resolved\",\"quote\":\"I thank Hild for holding the niches.\"}],\"expected_keys\":{},\"auth\":{\"go\":null,\"gos\":[],\"roam\":false,\"take\":[],\"takeNames\":{},\"gather\":false,\"rest\":false,\"timeCap\":120,\"pulse\":{\"v\":2,\"governs\":false,\"rolled\":true,\"exposure\":\"scene\",\"eligible\":true,\"frame\":\"dungeon\",\"phase\":\"day\",\"p\":15,\"roll\":45.45,\"misses\":0,\"open\":false,\"kind\":null},\"c\":true,\"booked_min\":0,\"recovered\":false},\"conditionals\":[],\"booked\":{\"registration\":false,\"grants\":[],\"turnIns\":[],\"accepted\":[],\"sellers\":[],\"goods\":[]},\"board\":null,\"search_checks\":[],\"check_die\":null,\"interp_failed\":false,\"dropped\":[]},\"situations\":[]}}]",
+          "unplayed": false,
+          "begun": 1
+        },
+        "last": {
+          "user": false,
+          "mes": "Hild wipes her blade. \"Bones are slow. Mostly.\"",
+          "inactive": false,
+          "extraction": "applied",
+          "swipe": 0,
+          "swipes": 2
+        }
+      },
+      "regen": {
+        "length": 31,
+        "events": 246,
+        "errors": 0,
+        "failures": 0,
+        "turn": 14,
+        "minute": 630,
+        "at": "loc.old_crown_catacombs.l1_s1",
+        "hp": 80,
+        "mp": 40,
+        "coin": 30,
+        "xp": 80,
+        "memories": 13,
+        "members": "{\"npc.hild\":\"follow\"}",
+        "quests": "quest.clear_old_crown_catacombs,quest.is_the_boundary_stone_still_standing",
+        "verify": true,
+        "input": {
+          "u": 29,
+          "mes": "I thank Hild for holding the niches.",
+          "record": "[{\"t\":\"turn.begun\",\"d\":{\"turn\":14,\"input_hash\":\"f90000dc\",\"input\":\"I thank Hild for holding the niches.\"}},{\"t\":\"cmd.interpreted\",\"d\":{\"version\":\"plan-c0.6\",\"source\":\"json\",\"ms\":35,\"failed\":false,\"commands\":[{\"seq\":1,\"type\":\"other\",\"what\":\"talk with Hild\",\"quote\":\"I thank Hild for holding the niches.\"}],\"dropped\":[]}},{\"t\":\"cmd.resolved\",\"d\":{\"seq\":1,\"type\":\"other\",\"status\":\"resolved\",\"quote\":\"I thank Hild for holding the niches.\"}},{\"t\":\"pulse.rolled\",\"d\":{\"v\":2,\"turn\":14,\"at\":\"loc.old_crown_catacombs.l1_s1\",\"exposure\":\"scene\",\"frame\":\"dungeon\",\"phase\":\"day\",\"base\":15,\"region\":\"dungeon\",\"misses_before\":0,\"p\":15,\"roll\":45.45,\"open\":false,\"kind\":null,\"leg\":null,\"floor\":1}},{\"t\":\"outcome.recorded\",\"d\":{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. DOES — \\\"I thank Hild for holding the niches.\\\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it.\"],\"extra\":[],\"resolutions\":[{\"seq\":1,\"type\":\"other\",\"status\":\"resolved\",\"quote\":\"I thank Hild for holding the niches.\"}],\"expected_keys\":{},\"auth\":{\"go\":null,\"gos\":[],\"roam\":false,\"take\":[],\"takeNames\":{},\"gather\":false,\"rest\":false,\"timeCap\":120,\"pulse\":{\"v\":2,\"governs\":false,\"rolled\":true,\"exposure\":\"scene\",\"eligible\":true,\"frame\":\"dungeon\",\"phase\":\"day\",\"p\":15,\"roll\":45.45,\"misses\":0,\"open\":false,\"kind\":null},\"c\":true,\"booked_min\":0,\"recovered\":false},\"conditionals\":[],\"booked\":{\"registration\":false,\"grants\":[],\"turnIns\":[],\"accepted\":[],\"sellers\":[],\"goods\":[]},\"board\":null,\"search_checks\":[],\"check_die\":null,\"interp_failed\":false,\"dropped\":[]},\"situations\":[]}}]",
+          "unplayed": false,
+          "begun": 1
+        },
+        "last": {
+          "user": false,
+          "mes": "Hild sheathes her blade and says the bones were slow tonight.",
+          "inactive": false,
+          "extraction": "applied",
+          "swipe": 0,
+          "swipes": 1
+        }
+      },
+      "calls": [
+        "narrator",
+        "extract"
+      ]
+    },
+    "edit": {
+      "edited": {
+        "length": 31,
+        "events": 238,
+        "errors": 0,
+        "failures": 0,
+        "turn": 13,
+        "minute": 630,
+        "at": "loc.old_crown_catacombs.l1_s1",
+        "hp": 80,
+        "mp": 40,
+        "coin": 30,
+        "xp": 80,
+        "memories": 12,
+        "members": "{\"npc.hild\":\"follow\"}",
+        "quests": "quest.clear_old_crown_catacombs,quest.is_the_boundary_stone_still_standing",
+        "verify": true,
+        "input": {
+          "u": 29,
+          "mes": "I thank Hild for holding the gallery.",
+          "record": "[{\"t\":\"turn.begun\",\"d\":{\"turn\":14,\"input_hash\":\"f90000dc\",\"input\":\"I thank Hild for holding the niches.\"}},{\"t\":\"cmd.interpreted\",\"d\":{\"version\":\"plan-c0.6\",\"source\":\"json\",\"ms\":35,\"failed\":false,\"commands\":[{\"seq\":1,\"type\":\"other\",\"what\":\"talk with Hild\",\"quote\":\"I thank Hild for holding the niches.\"}],\"dropped\":[]}},{\"t\":\"cmd.resolved\",\"d\":{\"seq\":1,\"type\":\"other\",\"status\":\"resolved\",\"quote\":\"I thank Hild for holding the niches.\"}},{\"t\":\"pulse.rolled\",\"d\":{\"v\":2,\"turn\":14,\"at\":\"loc.old_crown_catacombs.l1_s1\",\"exposure\":\"scene\",\"frame\":\"dungeon\",\"phase\":\"day\",\"base\":15,\"region\":\"dungeon\",\"misses_before\":0,\"p\":15,\"roll\":45.45,\"open\":false,\"kind\":null,\"leg\":null,\"floor\":1}},{\"t\":\"outcome.recorded\",\"d\":{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. DOES — \\\"I thank Hild for holding the niches.\\\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it.\"],\"extra\":[],\"resolutions\":[{\"seq\":1,\"type\":\"other\",\"status\":\"resolved\",\"quote\":\"I thank Hild for holding the niches.\"}],\"expected_keys\":{},\"auth\":{\"go\":null,\"gos\":[],\"roam\":false,\"take\":[],\"takeNames\":{},\"gather\":false,\"rest\":false,\"timeCap\":120,\"pulse\":{\"v\":2,\"governs\":false,\"rolled\":true,\"exposure\":\"scene\",\"eligible\":true,\"frame\":\"dungeon\",\"phase\":\"day\",\"p\":15,\"roll\":45.45,\"misses\":0,\"open\":false,\"kind\":null},\"c\":true,\"booked_min\":0,\"recovered\":false},\"conditionals\":[],\"booked\":{\"registration\":false,\"grants\":[],\"turnIns\":[],\"accepted\":[],\"sellers\":[],\"goods\":[]},\"board\":null,\"search_checks\":[],\"check_die\":null,\"interp_failed\":false,\"dropped\":[]},\"situations\":[]}}]",
+          "unplayed": true,
+          "begun": 0
+        },
+        "last": {
+          "user": false,
+          "mes": "Hild sheathes her blade and says the bones were slow tonight.",
+          "inactive": true,
+          "extraction": "applied",
+          "swipe": 0,
+          "swipes": 1
+        }
+      },
+      "calls": []
+    },
+    "editPlayed": {
+      "played": {
+        "length": 31,
+        "events": 246,
+        "errors": 0,
+        "failures": 0,
+        "turn": 14,
+        "minute": 630,
+        "at": "loc.old_crown_catacombs.l1_s1",
+        "hp": 80,
+        "mp": 40,
+        "coin": 30,
+        "xp": 80,
+        "memories": 13,
+        "members": "{\"npc.hild\":\"follow\"}",
+        "quests": "quest.clear_old_crown_catacombs,quest.is_the_boundary_stone_still_standing",
+        "verify": true,
+        "input": {
+          "u": 29,
+          "mes": "I thank Hild for holding the gallery.",
+          "record": "[{\"t\":\"turn.begun\",\"d\":{\"turn\":14,\"input_hash\":\"e2527448\",\"input\":\"I thank Hild for holding the gallery.\"}},{\"t\":\"cmd.interpreted\",\"d\":{\"version\":\"plan-c0.6\",\"source\":\"json\",\"ms\":28,\"failed\":false,\"commands\":[{\"seq\":1,\"type\":\"other\",\"what\":\"talk with Hild\",\"quote\":\"I thank Hild for holding the gallery\"}],\"dropped\":[]}},{\"t\":\"cmd.resolved\",\"d\":{\"seq\":1,\"type\":\"other\",\"status\":\"resolved\",\"quote\":\"I thank Hild for holding the gallery\"}},{\"t\":\"pulse.rolled\",\"d\":{\"v\":2,\"turn\":14,\"at\":\"loc.old_crown_catacombs.l1_s1\",\"exposure\":\"scene\",\"frame\":\"dungeon\",\"phase\":\"day\",\"base\":15,\"region\":\"dungeon\",\"misses_before\":0,\"p\":15,\"roll\":45.45,\"open\":false,\"kind\":null,\"leg\":null,\"floor\":1,\"forced\":true}},{\"t\":\"outcome.recorded\",\"d\":{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. DOES — \\\"I thank Hild for holding the gallery\\\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it.\"],\"extra\":[],\"resolutions\":[{\"seq\":1,\"type\":\"other\",\"status\":\"resolved\",\"quote\":\"I thank Hild for holding the gallery\"}],\"expected_keys\":{},\"auth\":{\"go\":null,\"gos\":[],\"roam\":false,\"take\":[],\"takeNames\":{},\"gather\":false,\"rest\":false,\"timeCap\":120,\"pulse\":{\"v\":2,\"governs\":false,\"rolled\":true,\"exposure\":\"scene\",\"eligible\":true,\"frame\":\"dungeon\",\"phase\":\"day\",\"p\":15,\"roll\":45.45,\"misses\":0,\"open\":false,\"kind\":null},\"c\":true,\"booked_min\":0,\"recovered\":false},\"conditionals\":[],\"booked\":{\"registration\":false,\"grants\":[],\"turnIns\":[],\"accepted\":[],\"sellers\":[],\"goods\":[]},\"board\":null,\"search_checks\":[],\"check_die\":null,\"interp_failed\":false,\"dropped\":[]},\"situations\":[]}}]",
+          "unplayed": false,
+          "begun": 1
+        },
+        "last": {
+          "user": false,
+          "mes": "Hild shrugs. \"The gallery held because you burned it clear.\"",
+          "inactive": false,
+          "extraction": "applied",
+          "swipe": 1,
+          "swipes": 2
+        }
+      },
+      "calls": [
+        "plan",
+        "narrator",
+        "extract"
+      ]
+    },
+    "editReloaded": {
+      "length": 31,
+      "events": 246,
+      "errors": 0,
+      "failures": 0,
+      "turn": 14,
+      "minute": 630,
+      "at": "loc.old_crown_catacombs.l1_s1",
+      "hp": 80,
+      "mp": 40,
+      "coin": 30,
+      "xp": 80,
+      "memories": 13,
+      "members": "{\"npc.hild\":\"follow\"}",
+      "quests": "quest.clear_old_crown_catacombs,quest.is_the_boundary_stone_still_standing",
+      "verify": true,
+      "input": {
+        "u": 29,
+        "mes": "I thank Hild for holding the gallery.",
+        "record": "[{\"t\":\"turn.begun\",\"d\":{\"turn\":14,\"input_hash\":\"e2527448\",\"input\":\"I thank Hild for holding the gallery.\"}},{\"t\":\"cmd.interpreted\",\"d\":{\"version\":\"plan-c0.6\",\"source\":\"json\",\"ms\":28,\"failed\":false,\"commands\":[{\"seq\":1,\"type\":\"other\",\"what\":\"talk with Hild\",\"quote\":\"I thank Hild for holding the gallery\"}],\"dropped\":[]}},{\"t\":\"cmd.resolved\",\"d\":{\"seq\":1,\"type\":\"other\",\"status\":\"resolved\",\"quote\":\"I thank Hild for holding the gallery\"}},{\"t\":\"pulse.rolled\",\"d\":{\"v\":2,\"turn\":14,\"at\":\"loc.old_crown_catacombs.l1_s1\",\"exposure\":\"scene\",\"frame\":\"dungeon\",\"phase\":\"day\",\"base\":15,\"region\":\"dungeon\",\"misses_before\":0,\"p\":15,\"roll\":45.45,\"open\":false,\"kind\":null,\"leg\":null,\"floor\":1,\"forced\":true}},{\"t\":\"outcome.recorded\",\"d\":{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. DOES — \\\"I thank Hild for holding the gallery\\\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it.\"],\"extra\":[],\"resolutions\":[{\"seq\":1,\"type\":\"other\",\"status\":\"resolved\",\"quote\":\"I thank Hild for holding the gallery\"}],\"expected_keys\":{},\"auth\":{\"go\":null,\"gos\":[],\"roam\":false,\"take\":[],\"takeNames\":{},\"gather\":false,\"rest\":false,\"timeCap\":120,\"pulse\":{\"v\":2,\"governs\":false,\"rolled\":true,\"exposure\":\"scene\",\"eligible\":true,\"frame\":\"dungeon\",\"phase\":\"day\",\"p\":15,\"roll\":45.45,\"misses\":0,\"open\":false,\"kind\":null},\"c\":true,\"booked_min\":0,\"recovered\":false},\"conditionals\":[],\"booked\":{\"registration\":false,\"grants\":[],\"turnIns\":[],\"accepted\":[],\"sellers\":[],\"goods\":[]},\"board\":null,\"search_checks\":[],\"check_die\":null,\"interp_failed\":false,\"dropped\":[]},\"situations\":[]}}]",
+        "unplayed": false,
+        "begun": 1
+      },
+      "last": {
+        "user": false,
+        "mes": "Hild shrugs. \"The gallery held because you burned it clear.\"",
+        "inactive": false,
+        "extraction": "applied",
+        "swipe": 1,
+        "swipes": 2
+      }
+    },
+    "purposes": [
+      "board",
+      "narrator",
+      "extract",
+      "plan",
+      "party_decision"
+    ]
+  }
+}

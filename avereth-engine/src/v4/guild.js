@@ -608,14 +608,15 @@ function progressText(s, content, q, o, st) {
 export function contractShortLine(s, content, q) {
     const g = goalState(s, content, q);
     const part = q.tiers?.partial;
+    const areas = [];
     const goal = (q.objectives || []).map(o => {
         const progress = progressText(s, content, q, o, g.objectives[o.id]);
-        const area = o.block === 'RECOVER' && progress === 'not yet found' && o.where
-            ? ` First discovery belongs at ${o.where} or within it. Treat claims elsewhere as leads until the contract item is identified there.` : '';
-        return `${o.block} ${o.what || 'the objective'} (${progress})${area}`;
+        if (o.block === 'RECOVER' && progress === 'not yet found' && o.where) areas.push(`First discovery of ${o.what} belongs at ${o.where} or within it.`);
+        return `${o.block} ${o.what || 'the objective'} (${progress})`;
     }).join('; ');
+    const find = areas.length ? ` ${areas.join(' ')} Claims elsewhere are leads.` : '';
     const mark = g.ready ? ' | READY for turn-in' : g.impossible ? ` | UNFULFILLABLE: ${Object.values(g.objectives).find((x) => x.impossible)?.why || 'the goal can no longer be met'}` : '';
-    return `- CONTRACT "${q.title}" (ACTIVE): ${goal} — partial tier: ${part ? `${part.name}${g.partial ? ' (reached)' : ''}` : 'none'} | payout ${q.settle?.full?.pay_cp ?? 0} cp for the full goal${part ? `, ${q.settle?.partial?.pay_cp ?? 0} cp for its partial tier only at his explicit choice or with the full goal impossible` : ''}; paid only by the Guild at his turn-in${mark}`;
+    return `- CONTRACT "${q.title}" (ACTIVE): ${goal} — partial tier: ${part ? `${part.name}${g.partial ? ' (reached)' : ''}` : 'none'} | payout ${q.settle?.full?.pay_cp ?? 0} cp for the full goal${part ? `, ${q.settle?.partial?.pay_cp ?? 0} cp for its partial tier only at his explicit choice or with the full goal impossible` : ''}; paid only by the Guild at his turn-in${mark}${find}`;
 }
 /**
  * The data of a contract v2 the scene pursues (Fachplan D §7.2): the outcome its client wants, the objectives' progress,

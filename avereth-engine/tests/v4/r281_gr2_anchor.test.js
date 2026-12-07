@@ -264,3 +264,89 @@ test('Nr. 7 (ENT-351, §4, §6.2): a listing he takes without having read it is 
         whole(g, 'r281_gr2_unread');
     });
 });
+
+test('A recovery report identifies the contract objective and its physical source; a trace or namesake stays separate', async () => {
+    await withForce(QUIET, async () => {
+        const g = await member(board(SEAL));
+        const { q, at, ref } = await takenAndThere(g, SEAL.title);
+        const object = (name, more = {}) => ({ seq: 1, type: 'object.new', ...OBJ, name, holder: 'here', for_quest: q.id, ...more });
+        const show = async (delta) => {
+            await say(g, '*I examine what has come to light*');
+            await g.reply('Among the stones is the thing he examines.', { expected: {}, deltas: [delta] });
+        };
+        await show(object('brass measuring rod'));
+        await show(object('brass survey seal', { holder: HALL }));
+        await show(object('brass survey seal', { qty: 2 }));
+        assert.equal(g.state().anchors[q.anchors.a2].bound.self, undefined);
+        assert.equal(Object.values(g.state().objects).filter(o => o.name === 'brass survey seal').length, 0);
+        assert.ok(Object.values(g.state().objects).some(o => o.name === 'brass measuring rod'), 'a helper of this quest is its own item');
+
+        await show(object('survey seal', { holder: 'here', anchor: 'obj.q.some_other_contract.a2' }));
+        assert.equal(g.state().objects[ref], undefined, 'conflicting IDs do not choose either piece');
+        await show(object('survey seal', { holder: 'here' }));
+        assert.deepEqual(g.state().objects[ref].holder, {loc:at});
+        assert.equal(g.state().anchors[q.anchors.a2].bound.self.ref, ref);
+        assert.equal(Guild.contractReady(g.state(), content, g.state().quests[q.id]).ok, false);
+        await show(object('brass survey seal', { holder: HALL }));
+        assert.deepEqual(g.state().objects[ref].holder, {loc:at});
+        const carried = {...foldChat(JSON.parse(JSON.stringify(g.chat))).state.objects[ref]};
+        assert.deepEqual(carried, g.state().objects[ref]);
+        await say(g, '*I pick up the seal*', {type:'take',object:ref,quote:'I pick up the seal'});
+        await g.reply('He picks up the seal.');
+        assert.deepEqual(g.state().objects[ref].holder, {entity:'pc'});
+        await show(object('brass survey seal'));
+        assert.equal(Object.values(g.state().objects).filter(o => o.name === 'brass survey seal').length, 1);
+        assert.ok(Guild.contractReady(g.state(), content, g.state().quests[q.id]).ok);
+    });
+});
+
+test('A visible recovery object blocked by a booked obstacle cannot be taken or duplicated by a receipt', async () => {
+    await withForce(QUIET, async () => {
+        const g = await member(board(SWORD));
+        const { q, at, ref } = await takenAndThere(g, SWORD.title);
+        await say(g, '*I look towards the chamber*');
+        await g.reply('Beyond the iron bars lies the heirloom sword. The grille keeps it out of reach.', {expected:{},deltas:[
+            {seq:1,type:'object.new',...OBJ,holder:'here',name:'heirloom sword',for_quest:q.id,in:'beyond the iron bars'},
+            {seq:2,type:'feature',feature:'grille',name:'iron grille blocking the sword',kind:'obstacle',hidden:false,trigger:'cross',stat:null,difficulty:'moderate'}
+        ]});
+        const s=g.state();
+        assert.equal(s.objects[ref].holder.loc,at);
+        assert.ok(s.features[s.objects[ref].in]?.status === 'active');
+        await say(g,'*I pick up the sword*',{type:'take',object:ref,quote:'I pick up the sword'});
+        assert.equal(outcomeOf(g).resolutions[0].status,'refused');
+        await g.reply('He lifts the sword.',{expected:{1:{taken:true}},deltas:[{seq:1,type:'object.move',object:ref,to:'pc',qty:null}]});
+        assert.deepEqual(g.state().objects[ref].holder,{loc:at});
+        await say(g,'*I take the heirloom sword*',{type:'take',object:{new:'the heirloom sword'},quote:'I take the heirloom sword'});
+        await g.reply('He puts the sword away.',{expected:{1:{taken:true}},deltas:[]});
+        assert.deepEqual(g.state().objects[ref].holder,{loc:at});
+        assert.equal(Object.values(g.state().objects).filter(o=>o.name.includes('heirloom sword') && o.holder?.entity==='pc').length,0);
+        assert.equal(Guild.contractReady(g.state(),content,g.state().quests[q.id]).ok,false);
+    });
+});
+
+test('A missed search and a physically separate namesake cannot identify an unbound objective', async () => {
+    await withForce(QUIET, async () => {
+        const g = await member(board(SEAL));
+        const { q, at, ref } = await takenAndThere(g, SEAL.title);
+        const delta = {seq:1,type:'object.new',...OBJ,holder:'here',name:'brass survey seal',for_quest:q.id};
+        const scores = content.rules.checks.difficulty_scores;
+        const old = scores.moderate;
+        try {
+            scores.moderate = 1e9;
+            await say(g,'*I search the floor for the survey seal*',{type:'activity',kind:'search',what:'the brass survey seal',quote:'I search the floor for the survey seal'});
+            assert.equal(outcomeOf(g).search_checks[0].success,false);
+            await g.reply('Under the bench he finds the brass survey seal.',{expected:{},deltas:[delta]});
+        } finally { scores.moderate = old; }
+        assert.equal(g.state().objects[ref],undefined);
+        await say(g,'*I examine the bench*');
+        await g.reply('A different brass survey seal was left on the bench.',{expected:{},deltas:[{...delta,for_quest:null}]});
+        const other = Object.values(g.state().objects).find(o => o.name==='brass survey seal');
+        assert.ok(other && other.id!==ref);
+        await say(g,'*I examine its marks*');
+        await g.reply('The brass survey seal is there.',{expected:{},deltas:[delta]});
+        assert.equal(g.state().objects[ref],undefined);
+        assert.equal(g.state().anchors[q.anchors.a2].bound.self,undefined);
+        assert.deepEqual(g.state().objects[other.id].holder,{loc:at});
+        assert.equal(Guild.contractReady(g.state(),content,g.state().quests[q.id]).ok,false);
+    });
+});

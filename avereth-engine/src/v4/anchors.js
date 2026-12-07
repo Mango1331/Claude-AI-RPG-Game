@@ -264,7 +264,7 @@ export function establishAnchorEvents(s, anchor, { by = 'engine', existing = nul
  * A binding again of what is bound is no error and books nothing (idempotent).
  * @returns {{events: object[], ref?: string, error?: string, already?: boolean}}
  */
-export function bindAnchorEvents(s, id, { how, ref = null, at = s?.scene?.at, turn = s?.turn, seq = null, evidence = null, halted = false, holder = null, contract = null } = {}) {
+export function bindAnchorEvents(s, id, { how, ref = null, at = s?.scene?.at, turn = s?.turn, seq = null, evidence = null, halted = false, holder = null, container = null, contract = null } = {}) {
     const a = s.anchors?.[id];
     if (!a) return { events: [], error: `no anchor ${id}` };
     if (a.kind !== 'object') return { events: [], error: `${anchorName(s, a)} is a place of the world: nothing to bind` };
@@ -283,6 +283,8 @@ export function bindAnchorEvents(s, id, { how, ref = null, at = s?.scene?.at, tu
             return { events: [], error: `${anchorName(s, a)} is found where he searches for it, not at ${s.places?.[where.loc]?.name || where.loc}` };
     } else if (where?.entity !== 'pc' && !(where?.entity && (s.scene?.present || []).includes(where.entity)))
         return { events: [], error: `${anchorName(s, a)} is found only with him or with someone here with him` };
+    if (container && (!where?.loc || s.features?.[container]?.at !== where.loc || s.features[container].kind !== 'obstacle'))
+        return { events: [], error: 'the object needs a physical obstacle at its reported location' };
     const other = known && anchorOfObject(s, known);
     if (other && other !== id) return { events: [], error: `${known} is already ${anchorName(s, s.anchors[other])}` };
     const target = known || a.reserved;
@@ -293,7 +295,7 @@ export function bindAnchorEvents(s, id, { how, ref = null, at = s?.scene?.at, tu
         events.push({ t: 'object.created', d: { object: {
             id: target, name: String(a.spec.name).slice(0, 80), kind: a.spec.kind || 'item', stack: false, qty: 1, unit: null,
             ...(a.spec.desc ? { appearance: String(a.spec.desc).slice(0, 200) } : {}),
-            holder: holder || { loc: at }, marks: [], for_quests: quest ? [quest] : [],
+            holder: holder || { loc: at }, ...(container ? { in: container } : {}), marks: [], for_quests: quest ? [quest] : [],
             source: { turn, how: 'anchor', anchor: id, at },
         } } });
     }

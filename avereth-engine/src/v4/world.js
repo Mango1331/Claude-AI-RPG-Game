@@ -50,7 +50,7 @@ import { creatureContract } from './population.js';
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
 import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
-import { isV2 } from './contract_terms.js';
+import { isV2, objectiveAnchor } from './contract_terms.js';
 import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, countedReceipt, clauseOf } from './finance_evidence.js';
 import { reportPlace, knownByName, reportedTarget, visitEvents, boardPlaceEvents } from './known.js';
@@ -737,6 +737,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         emit(e);
     };
     const boughtNames = new Set(); // a refused object.new's name: its object.move {new: name} goes with it
+    const claimedSources = new Map(); // an identified find awaiting its physical obstacle in this reply
     const deferred = []; // the hand-overs waiting for the offer of this answer that his purchase decision may take
     const purchaseOf = (name, from, units) => bought.find((g) => g.left > 0 && g.seller === from && g.left === units && sameGoods(name, g.what)) || null;
     const awaitsPurchase = (name, from, units, seq) => cPath
@@ -3178,8 +3179,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // A bare confirmation cannot override a refused duplicate declaration. A genuinely new find
             // with no catalog conflict still uses the established fallback (e.g. the boards from the woodpile).
             // .281 Etappe 9 (U5): what he already holds is no source of a TAKE of a new thing (takeSources)
-            if (name && cPath && rulesetOf(s) >= 2 && (refusedDuplicateTake.has(k) || (s.scene.at === state.scene.at && takeSources(state, name).length))) {
-                if (!refusedDuplicateTake.has(k)) reject({ seq: Number(k), type: 'expected' }, 'object_identity', 'TAKE needs the existing object ID; no second copy was established');
+            if (name && cPath && rulesetOf(s) >= 2 && (refusedDuplicateTake.has(k) || (s.scene.at === state.scene.at && takeSources(state, name).length) || recoverClaims(name).length)) {
+                if (!refusedDuplicateTake.has(k)) reject({ seq: Number(k), type: 'expected' }, 'object_identity', 'TAKE needs a physical source for this identified object; the receipt establishes no new copy');
             } else if (name && !isLooseCoin(name)) {
                 // .281 Etappe 5 (B15, ENT-358): as many as his TAKE step took (commands.js take: auth.takeQty), and the
                 // object is that step's own (the USE that waits for it reads it, below)
@@ -4826,12 +4827,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (camp && holder.entity === 'pc' && !(camp.gather || []).some(n => sameGoods(n, d.name))) {
             reject(d, 'pc_inventory', 'a look cannot take an item from the camp'); return;
         }
-        // .281 Etappe 12 Teil B (D1a; Fachplan D §6.3, §7.3; ENT-118 O2-B): a thing the reply brings into the story as a
-        // contract's thing (its typed field anchor: the reserved id the CATALOG's ANCHORS HERE names) is bound only by the
-        // shared check (anchors.js bindAnchorEvents): a contract of his active, in its search area where he is, this world
-        // event, no halt before it in this reply, one identity. Refused, it stays an ordinary thing of the story and the
-        // narrator hears why; a thing of the same name without the field is never the contract's thing
-        if (cPath && rulesetOf(s) >= 2 && typeof d.anchor === 'string' && d.anchor.trim() && !settling && bindReported(d, holder)) return;
+        const q = d.for_quest ? questRef(d.for_quest) : null;
+        if (cPath && rulesetOf(s) >= 2 && (!settling || claimedSources.has(d))) {
+            const typed = typeof d.anchor === 'string' && d.anchor.trim();
+            // The objective and its report together identify the reserved object. A tool,
+            // fragment or other supporting prop can still belong to the same contract.
+            const claims = q ? recoverClaims(d.name, [q]) : [];
+            if (claims.length) {
+                if (claims.length !== 1 || (typed && anchorRefOf(typed) !== claims[0].id))
+                    refuseClaim(d, 'the report identifies conflicting recovery objects');
+                else bindReported(d, holder, claims[0].id, q, settling);
+                return;
+            }
+            if (typed && bindReported(d, holder, anchorRefOf(typed))) return;
+        }
         // A real source (featureKey) can distinguish another item from an NPC's or PC's possession.
         // Two articles at the same source still need their own physical receipt.
         if (holder.entity === 'pc' && cPath && rulesetOf(s) >= 2 && auth.take?.length) {
@@ -4867,7 +4876,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (g) { boughtNames.add(normText(d.name)); handedBought(d, g); return; }
             if (!settling && awaitsPurchase(d.name, holder.entity, units, d.seq)) { pendingSteps.add(d); deferred.push(d); return; }
         }
-        const q = d.for_quest ? questRef(d.for_quest) : null;
         // .281 Etappe 9 (F5b Teil A; Fachplan F §3.4 2., ENT-267, ENT-333): a new report of a thing that is already here at
         // this very possession or spot (the same holder with Alaric, or the same place here in the same container) is
         // that thing, never a second one by its name: refused, and its name means that thing for the rest of this reply.
@@ -4928,9 +4936,28 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const keyed = [...new Set(Object.values(s.quests).filter((q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc' && q.anchors?.[x]).map((q) => q.anchors[x]))];
         return keyed.length === 1 ? keyed[0] : null;
     }
-    /** .281 D1a: bind the thing an object.new reports as an anchor's; true when handled (bound, or that thing already). */
-    function bindReported(d, holder) {
-        const id = anchorRefOf(d.anchor);
+    function recoverClaims(name, quests = Object.values(s.quests).filter(q => q.status === 'active' && (q.taker || 'pc') === 'pc')) {
+        const ids = new Set(quests.filter(isV2).flatMap(q => (q.objectives || [])
+            .filter(o => o.block === 'RECOVER').map(o => objectiveAnchor(q, o))));
+        return [...ids].map(id => s.anchors?.[id]).filter(a =>
+            a?.kind === 'object' && namesRecoveryObject(name, a.spec?.name));
+    }
+
+    function refuseClaim(d, why) {
+        objectsNew.set(normText(d.name), null);
+        const keys = takeStepsFor(d.name);
+        // Where X describes only one receipt into the player's hands, refusing its identity
+        // also refuses that single TAKE's bare receipt, even if P had called it a dark shape.
+        const takes = Object.keys(auth.takeNames || {});
+        if (!keys.length && d.holder === 'pc' && takes.length === 1 &&
+            answer.deltas.filter(x => x.type === 'object.new' && x.holder === 'pc').length === 1) keys.push(takes[0]);
+        for (const k of keys) refusedDuplicateTake.add(k);
+        reject(d, 'object_identity', why);
+        return true;
+    }
+
+    /** Resolve an anchor ID or the recovery objective already identified by the report. */
+    function bindReported(d, holder, id, claim = null, settling = false) {
         const a = id ? s.anchors[id] : null;
         const label = String(d.name || '').slice(0, 60);
         if (!a || a.kind !== 'object') {
@@ -4938,7 +4965,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!corrections.includes(fix)) corrections.push(fix);
             return false;
         }
+        if (claim && (claim.status !== 'active' || (claim.taker || 'pc') !== 'pc' || (d.qty ?? 1) !== 1 || d.kind !== (a.spec.kind || 'item'))) {
+            return refuseClaim(d, 'this report cannot create the unique object of that contract');
+        }
         if (a.bound?.self) {
+            const object = s.objects[a.bound.self.ref];
+            if (claim && !(object && (holder.loc ? object.holder?.loc === holder.loc && holder.loc === s.scene.at :
+                object.holder?.entity === holder.entity && s.scene.present.includes(holder.entity)))) {
+                return refuseClaim(d, 'the identified object already has a different holder or location');
+            }
             // the thing was found before: this report is that thing, never a second one
             const key = normText(d.name);
             objectsNew.set(key, objectsNew.has(key) ? null : a.bound.self.ref);
@@ -4966,11 +5001,39 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!corrections.includes(fix)) corrections.push(fix);
             return false;
         }
+        if (claim && outcome.search_checks?.some(c => c.at === s.scene.at && !c.success)) {
+            return refuseClaim(d, 'the search did not establish this recovery object');
+        }
         const takes = holder.entity === 'pc' && takeStepsFor(a.spec?.name, d.name).some((k) => takeStepsFor(a.spec?.name).includes(k));
         const where = holder.entity === 'pc' && !takes ? { loc: s.scene.at } : holder;
-        const contract = Object.values(s.quests).find((q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc' && Object.values(q.anchors || {}).includes(id)) || null;
-        const r = bindAnchorEvents(s, id, { how: 'object.new', at: s.scene.at, turn: s.turn, seq: events.length, evidence: d.name, halted: haltedNow(), holder: where, contract });
+        if (claim && Object.values(s.objects).some(o => normText(o.name) === normText(d.name) &&
+            (where.loc ? o.holder?.loc === where.loc : o.holder?.entity === where.entity))) {
+            return refuseClaim(d, 'a physical namesake already occupies this source; its identity needs separate evidence');
+        }
+        let barrier = null;
+        if (claim && d.in && !box && !takes && !outcome.search_checks?.some(c => c.success && c.at === s.scene.at)) {
+            // A visible find may be beyond an obstacle. Its physical source and the obstacle's
+            // own description must both identify it. Wait for the actual feature booking before
+            // the object can be presented as a local physical piece. Never carry it to a later stop.
+            if (!settling && holder.loc === s.scene.at && !answer.deltas.some(x => x.seq > d.seq && x.type === 'arrive')) {
+                claimedSources.set(d, s.scene.at);
+                pendingSteps.add(d);
+                deferred.push(d);
+                return true;
+            }
+            const sources = claimedSources.get(d) === s.scene.at ? featuresAt(s, s.scene.at).filter(f =>
+                f.kind === 'obstacle' && keyWords(f.name).includes(head) && sameWant(f.name, d.in)) : [];
+            if (sources.length !== 1) return refuseClaim(d, 'the reported source is not established as accessible here');
+            [barrier] = sources;
+        }
+        if (claim && where.loc && !barrier && !box && auth.gos?.length &&
+            !takeStepsFor(a.spec.name, d.name).length && !outcome.search_checks?.some(c => c.at === where.loc && c.success)) {
+            return refuseClaim(d, 'arrival alone does not establish that the recovery object is within reach');
+        }
+        const contract = claim || Object.values(s.quests).find((q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc' && Object.values(q.anchors || {}).includes(id)) || null;
+        const r = bindAnchorEvents(s, id, { how: 'object.new', at: s.scene.at, turn: s.turn, seq: events.length, evidence: d.name, halted: haltedNow(), holder: where, container: barrier?.id || null, contract });
         if (r.error) {
+            if (claim) return refuseClaim(d, r.error);
             const fix = `"${label}" is not ${anchorName(s, a)} of the contract (${r.error}): it stays an ordinary thing of the story.`;
             if (!corrections.includes(fix)) corrections.push(fix);
             return false;
@@ -5690,6 +5753,14 @@ export const keyWords = (t) => normText(t).split(/[^a-z0-9]+/).map((w) => w.repl
 // .282 GPT-282-R1: a pledge in the speaker's own first-person words (a commitment, also to prevent something)
 const STANCE_PLEDGE = /\b(?:i|we)\s+(?:will|shall|am going to|are going to|won'?t)\b|\b(?:i|we)'ll\b|\b(?:i|we)(?:\s+am|\s+are|'m|'re)\s+with\b|\brefus(?:es|ed|e)?\s+to\s+(?:let|allow)\b/i;
 export const sameWant = (want, what) => { const k = keyWords(what); return keyWords(want).some((w) => k.includes(w)); };
+/** A recovery target's name or a distinctive shorter form. Its generic noun alone, a
+ * fragment, a tool or a differently qualified namesake does not identify a reserved object. */
+export function namesRecoveryObject(reportedName, canonicalName) {
+    const words = keyWords(reportedName);
+    const full = keyWords(canonicalName);
+    return words.includes(full.at(-1)) && words.every(w => full.includes(w)) &&
+        (words.length > 1 || full.length === 1);
+}
 /** The same goods: one name's key words are all the other's ("Lesser Spark Stone" ~ "Lesser Spark Stone (minor …)"). */
 export const sameGoods = (a, b) => { const x = keyWords(a); const y = keyWords(b); return x.length > 0 && y.length > 0 && (x.every((w) => y.includes(w)) || y.every((w) => x.includes(w))); };
 /**

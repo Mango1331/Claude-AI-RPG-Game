@@ -1,4 +1,4 @@
-import { searchWitnesses, finishSearches } from './search_result.js';
+import { searchWitnesses, arrivedSearch, finishSearches } from './search_result.js';
 import { formatCoin } from '../economy.js';
 import { recordWork, vestQuest } from '../party_rewards.js';
 import { following, partyDecision, bindPartyEquipment } from '../party.js';
@@ -432,7 +432,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     let companyMove = null;
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
-        const origin = searchTrace && step.kind === 'delta' ? { seq: step.seq, at: s.scene.at } : null;
+        if (searchTrace && e.t === 'scene.moved') searchTrace.atSearch = null;
+        const origin = searchTrace && step.kind === 'delta'
+            ? { seq: step.seq, at: s.scene.at, search: searchTrace.atSearch } : null;
         const checked = OWNERSHIP_ASSERT && step.kind === 'delta';
         const before = checked ? stateRegions(s) : null;
         if (OWNERSHIP_ASSERT) {
@@ -2240,7 +2242,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 } else party = companions(d.with, d, ends != null ? [...(auth.gos || []).filter((g) => String(g.seq) === String(ends)), ...along] : leg.go && !localStep ? [leg.go] : [], at.id);
                 perceive();
                 localRoute = localOwner;
+                const fromSearch = s.scene.at;
                 arriveThrough(at.id, party, !forcedHere);
+                if (searchTrace && s.scene.at === at.id)
+                    searchTrace.atSearch = arrivedSearch(searchTrace, s, content, fromSearch, localOwner, auth, d);
                 // .286 (OPT A3): who was already at this place comes into the scene with his arrival, as the recorded state allows
                 // (only where he actually is now: an arrival cut short of their place leaves them there, the claim refused as before)
                 for (const id of [...metAtArrival]) {

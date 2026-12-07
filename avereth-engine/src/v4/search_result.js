@@ -1,6 +1,6 @@
 import { truth } from '../knowledge.js';
 import { keyOf } from './features.js';
-import { sceneRelation } from './movement.js';
+import { sceneRelation, scopeOf } from './movement.js';
 import { searchSought, focusNames } from './pulse.js';
 import { narratedEvent } from './narration_evidence.js';
 
@@ -10,6 +10,20 @@ export function searchWitnesses(state) {
     const checks = (state.last?.outcome?.search_checks || []).filter((c) => c.search && c.success && !c.found);
     if (!checks.length) return null;
     return { checks, origins: new WeakMap() };
+}
+
+// World supplies the owner only after its arrival gates and only for the endpoint actually reached.
+// Older records have a roam bit instead of local steps. A single authorized search confined to
+// its original habitat is the only historical shape with a recoverable, unambiguous owner.
+export function arrivedSearch(trace, state, content, from, local, auth, delta) {
+    if (delta.forced_by || state.scene.at === from) return null;
+    if (local) return local.relation === 'search' ? local.seq : null;
+    if (auth.local || !auth.roam || auth.go || auth.gos?.length || delta.step != null) return null;
+    const actions = (state.last?.outcome?.resolutions || []).filter(r => r.status === 'authorized');
+    const check = trace.checks.find(c => c.seq === actions[0]?.seq && c.at === from);
+    if (actions.length !== 1 || actions[0].type !== 'activity' || !check) return null;
+    const area = scopeOf(state, content, from);
+    return area.kind === 'habitat' && scopeOf(state, content, state.scene.at).id === area.id ? check.seq : null;
 }
 
 const openRoll = (check) => ({ actor_score: check.actor, opposition: check.opposition, chance: check.chance, roll: check.roll, success: true });
@@ -38,9 +52,17 @@ function candidate(e, delta, state, before, content, observer, prose, present) {
     }
     if (e.t === 'thread.set') {
         const t = d.thread;
-        if (t.kind === 'sign' && t.status === 'open' && t.text && before.threads?.[t.id]?.text !== t.text
+        if (['sign', 'threat'].includes(t.kind) && t.status === 'open' && t.text && before.threads?.[t.id]?.text !== t.text
+            && state.threads[t.id]?.status === 'open' && state.threads[t.id].text === t.text
             && sceneRelation(state, content, t.at, observer)?.scene)
-            return { kind: 'lead', ref: t.id, names: [t.text] };
+            return { kind: 'lead', ref: t.id, names: [t.text], threat: t.kind === 'threat' };
+    }
+    if (e.t === 'fact.asserted' && delta.type === 'fact') {
+        const f = state.facts[d.fact.id];
+        const place = state.places[f?.s];
+        if (place && f.visibility === 'public' && !f.until && !before.facts[f.id] && typeof f.o === 'string' && f.o.trim()
+            && (place.id === observer || place.parent === observer))
+            return { kind: 'lead', ref: f.id, names: [f.o], predicate: keyOf(f.p), below: place.id !== observer, place: place.name };
     }
     if (e.t === 'object.created') {
         const o = d.object;
@@ -71,8 +93,16 @@ export function finishSearches(trace, before, state, content, answer, conditiona
             : (state.quests?.[q.contract]?.objectives || []).filter((o) => o.what).map((o) => o.what));
         const want = keyOf(c.what);
         const people = Object.values(before.entities).filter(e => e.kind === 'npc' && want.includes(keyOf(e.known_name ?? e.name ?? '')[0]));
+        const inStep = (w) => w.index > since && (w.search === c.seq || sceneRelation(state, content, c.at, w.at)?.scene);
+        const facts = witnessed.filter(w => w.predicate?.length && inStep(w) && w.predicate.every(k => want.includes(k)));
         const matches = witnessed.filter((w) => {
-            if (w.index <= since || !sceneRelation(state, content, c.at, w.at)?.scene || (cited != null && cited !== w.seq)) return false;
+            if (!inStep(w) || (cited != null && cited !== w.seq)) return false;
+            // A public property answering the question at his feet is a playable lead. A
+            // property of a child site cannot put him there. It can corroborate an actual
+            // local threat report, when he named that site and both reports share the focus.
+            if (w.predicate) return !w.below && facts.includes(w);
+            if (w.threat) return facts.some(f => f.at === w.at && (!f.below || keyOf(f.place).some(k => want.includes(k)))
+                && f.predicate.some(k => keyOf(w.names[0]).includes(k)));
             const words = w.names.filter(Boolean).join(' ');
             if (people.length && (w.kind === 'contact' || w.kind === 'sighting')) return people.some(e => e.id === w.ref);
             if (quarry.length && (w.creature || w.kind === 'lead')) return quarry.some((q) => focusNames(content, words, q));

@@ -4839,6 +4839,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 else bindReported(d, holder, claims[0].id, q, settling);
                 return;
             }
+            if (!typed && !d.for_quest && holder.entity === 'pc' && !featureKey(d.in) &&
+                takeStepsFor(d.name).some(k => recoverClaims(auth.takeNames[k]).some(a => namesRecoveryObject(d.name, a.spec.name)))) {
+                // Both model steps could omit the ID: "take a new <target>" followed by a
+                // like-named thing in his hands still gives no physical source for that piece.
+                refuseClaim(d, 'taking a recovery target needs an identified physical source');
+                return;
+            }
             if (typed && bindReported(d, holder, anchorRefOf(typed))) return;
         }
         // A real source (featureKey) can distinguish another item from an NPC's or PC's possession.

@@ -338,6 +338,9 @@ test('A missed search and a physically separate namesake cannot identify an unbo
             await g.reply('Under the bench he finds the brass survey seal.',{expected:{},deltas:[delta]});
         } finally { scores.moderate = old; }
         assert.equal(g.state().objects[ref],undefined);
+        await say(g,'*I take the survey seal*',{type:'take',object:{new:'the survey seal'},quote:'I take the survey seal'});
+        await g.reply('He carries off the survey seal.',{expected:{1:{taken:true}},deltas:[{...delta,holder:'pc',for_quest:null}]});
+        assert.ok(!Object.values(g.state().objects).some(o=>o.name==='brass survey seal'));
         await say(g,'*I examine the bench*');
         await g.reply('A different brass survey seal was left on the bench.',{expected:{},deltas:[{...delta,for_quest:null}]});
         const other = Object.values(g.state().objects).find(o => o.name==='brass survey seal');

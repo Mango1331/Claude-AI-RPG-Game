@@ -192,6 +192,44 @@ test('K finance binds offer, goods, seller, quantity and exclusions to the actua
     run(rope, 'I already have a bone needle, but I buy the hemp rope.', [['l1',1]], true);
     run(rope, 'I buy the hemp rope, without the waxed thread.', [['l1',1]], true);
     run(rope, 'I buy the hemp rope, without the waxed thread.', [['l1',1],['l2',1]], false);
+    run(rope, 'I buy from Mira the hemp rope for two copper and the waxed thread for two.', [['l1',1],['l2',1]], true);
+    run(rope, 'I buy from Mira the hemp rope for two copper and the waxed thread for one.', [['l1',1],['l2',1]], false);
+    run(rope, 'I buy from Mira the hemp rope and waxed thread, but only for at most three copper.', [['l1',1],['l2',1]], false);
+    run(rope, 'I buy the hemp rope and waxed thread for four copper from Mira.', [['l1',1],['l2',1]], true);
+    run(rope, 'I buy the hemp rope, and the waxed thread from Mira.', [['l1',1]], false);
+    run(rope, 'I buy the hemp rope, and pass on the waxed thread.', [['l1',1]], true);
+    run(rope, 'I buy the hemp rope, and pass on the waxed thread.', [['l1',1],['l2',1]], false);
+});
+
+test('A named price distinguishes compatible variants without choosing extra articles, rough limits or quantities', async () => {
+    const {acceptanceWhy} = await import('../../src/v4/trade.js');
+    const offer = {id:'offer.bench', seller:'npc.artisan', lines:[
+        {id:'a',what:'riveted brass lantern',qty:1,price_cp:4},
+        {id:'b',what:'a folding lantern',qty:1,price_cp:6},
+        {id:'c',what:'a folding lantern and mirror',qty:1,price_cp:8},
+    ]};
+    const why = (quote, lines, qty = null) => acceptanceWhy({quote,lines,qty},offer,'Odo',content.rules.currency);
+    assert.equal(why('I take the lantern at four copper, and have it fitted to my folding bracket.', ['a']), null);
+    assert.ok(why('I take the lantern at four copper.', ['b']));
+    assert.ok(why('I take the lantern at most six copper.', ['b']));
+    assert.ok(why('I take the folding lantern for eight copper.', ['c']), 'unrequested mirror');
+    assert.equal(why('I take the folding lantern and mirror for eight copper.', ['c']), null);
+    assert.ok(why('I take the lantern.', ['a','b','c']));
+    assert.equal(why('I take all the lanterns.', ['a','b','c']), null);
+    assert.ok(why('I take three lanterns for eight copper.', ['a'], 2));
+    assert.equal(why('I take two lanterns for eight copper.', ['a'], 2), null);
+    offer.lines[1].price_cp = 4;
+    assert.ok(why('I take the lantern at four copper.', ['a']), 'two variants still match the exact price');
+    offer.lines = [
+        {id:'h',what:'hook',qty:1,price_cp:10},
+        {id:'s',what:'spool',qty:1,price_cp:1},
+        {id:'p',what:'press',qty:1,price_cp:20},
+    ];
+    const all = ['h','s','p'];
+    assert.match(why('I take the hook for one silver and the spool for one copper and the press for two.', all), /currency/);
+    assert.equal(why('I take the hook for one silver and the spool for one copper and the press for two silver.', all), null);
+    assert.equal(why('I take the hook for ten copper and the spool for one and the press for twenty five.', all), null);
+    assert.match(why('I take the hook for ten copper and the spool for one and the press for nineteen.', all), /price limit/);
 });
 
 test('K finance settles just the separately priced service he paid; later sessions, packages, different scope and ambiguous duplicates remain payable', async () => {

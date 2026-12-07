@@ -2173,7 +2173,7 @@ const HANDLERS = {
         const booked = bookPurchase(s, emit, { offer: o, picks: pick.picks, cp: price, objectId: (what) => `obj.t${env(ctx).msg}.${slug(what)}`, content, consent: c, source: env(ctx).text,
             otherOrders: (env(ctx).commands || []).filter(step => step.seq !== c.seq && ['buy','offer.accept'].includes(step.type)).map(step => step.quote).filter(Boolean) });
         if (booked.error) {
-            const why = booked.error === 'above his price limit' ? `${picksText(pick.picks)} costs ${cpText(price, content)}, more than the ${c.max_cp} cp he allows`
+            const why = booked.error === 'above his price limit' && Number.isInteger(c.max_cp) ? `${picksText(pick.picks)} costs ${cpText(price, content)}, more than the ${c.max_cp} cp he allows`
                 : booked.error === 'not enough coin' ? `${picksText(pick.picks)}: ${shortfallText(price, s.entities.pc.sheet.coin_cp, content)}` : booked.error;
             if (booked.clarify) return { status: 'clarify', reason: 'paid already', line: `CLARIFY — NOT BOUGHT: ${why}. Nothing changes hands.` };
             return { status: 'refused', reason: booked.error, line: `NOT BOUGHT — ${why}. Nothing changes hands.` };

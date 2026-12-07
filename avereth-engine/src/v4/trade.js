@@ -17,7 +17,7 @@ import { hallOf } from './domain.js';
 import { rulesetOf } from '../content.js';
 import { trainingOfferWhy } from './growth.js';
 import { numbersIn, numberRuns, coinEvidence, formatCoin } from '../economy.js';
-import { commercialAnchor, findQuote, sentenceOf, playerPrice } from './finance_evidence.js';
+import { commercialAnchor, findQuote, sentenceOf, moneyLiteral, priceEvidence } from './finance_evidence.js';
 
 const flat = text => normText(text || '').replace(/[^a-z0-9]+/g, ' ').trim();
 const contains = (text, part) => !!flat(part) && ` ${flat(text)} `.includes(` ${flat(part)} `);
@@ -42,10 +42,43 @@ export function saleOfferLines(state, seller, lines) {
         && !current.some(d => d.kind === 'purchase' && purchaseLines(d.what, [l]).length));
 }
 
+const ALL_OPEN = /\b(?:both|all|everything|the lot|each of them)\b/i;
+
+// An amount binds the articles immediately before its price, up to the preceding price.
+// A bare second amount may inherit the single currency of the same sentence through the currency reader.
+function orderPrices(order, currency, picks) {
+    if (!currency) return [];
+    const content = {rules: {currency}}, sums = coinEvidence(order, content).sums || [];
+    const prices = [];
+    let after = 0;
+    for (const m of order.matchAll(/\b(?:for(?:\s+at\s+most)?|at(?:\s+most)?)\s+/gi)) {
+        const start = m.index + m[0].length;
+        const sum = sums.find(s => s.raw_start === start);
+        // The entire bare number must stand on its own. Never read a prefix of "twenty five"
+        // or interpret a number of people/units ("for two guests") as another price.
+        const bare = !sum && prices.length && order.slice(start).split(/[,.;!?]|\s+and\s+(?=(?:the|a|an)\s)/i)[0].trim();
+        if (!sum && (!bare || !bare.split(/[\s-]+/).every(w => w === 'and' || numbersIn(w).size))) continue;
+        const end = sum ? sum.raw_end : start + bare.length;
+        const scope = sentenceOf(order, start, end), quote = order.slice(start, end);
+        const previousUnit = !sum && order.slice(scope.start, start).match(/\b(?:coppers?|silvers?|golds?|cp)\b/i)?.[0];
+        const within = {start, end};
+        const proof = sum ? priceEvidence({basis: 'total', quote}, {source: order, content, within,
+            units: picks.reduce((n, p) => n + p.units, 0), goods: picks.map(p => p.line.what)})
+            : moneyLiteral(order, quote, {content, currencyQuote: previousUnit, within, scope});
+        if (proof.state !== 'verified') {
+            if (!sum && previousUnit) return [{error: 'the currency of a named item price is unclear'}];
+            continue;
+        }
+        prices.push({articles: order.slice(Math.max(after, scope.start), m.index), cp: proof.cp, limit: /most/i.test(m[0])});
+        after = end;
+    }
+    return prices;
+}
+
 /** Explicit product words constrain a selection; a generic "deal" remains valid.
  * Use distinguishing words from this actual offer, not a dictionary of room/product special cases.
  */
-function selectionWhy(quote, offer, selected, alternatives = [], quantities = null) {
+function selectionWhy(quote, offer, selected, alternatives = [], picks = null, currency = null) {
     const ignored = new Set(['the', 'for', 'and', 'with', 'night', 'one', 'per', 'pair']);
     const currencyWords = new Set(['copper', 'cp', 'silver', 'gold']);
     const tokens = text => flat(String(text).replace(/\b[a-z][ -]rank\b/gi, '')).split(' ').map(w => w.replace(/s$/, ''));
@@ -80,28 +113,54 @@ function selectionWhy(quote, offer, selected, alternatives = [], quantities = nu
     const exclusions = [...quote.replace(/n['’]t\b/gi, ' not').matchAll(/\b(?:not|without|except)\s+([^,.;!?]*?)(?=\bbut\b|[,.;!?]|$)/gi)].map(m => m[1]);
     if (selected.some(line => exclusions.some(text => names(text, line)))) return 'selected goods include a position he explicitly excluded';
     // Separate buying clauses from comments; bare article orders keep the original matching.
-    const clauses = quote.split(/[.!?;]+|,(?=\s*(?:but\s+)?(?:i|we)\b)/i);
+    const parts = quote.split(/((?<!\d)[,.]|[,.](?!\d)|[!?;\n]+)/);
+    const clauses = parts.filter((_, i) => i % 2 === 0);
     const buying = clauses.filter(text => /\b(?:buy|take|accept|purchase|order)\b/i.test(text)
         || /^\s*(?:please\s+)?add\b/i.test(text));
-    const articleWords = new Set(catalogue.flatMap(line => requestWords(line.what)));
-    const bareOrder = text => catalogue.some(line => names(text, line))
-        && requestWords(text).every(word => articleWords.has(word) || ['too', 'also'].includes(word));
-    const order = buying.length ? clauses.filter(text => buying.includes(text) || bareOrder(text)).join(' ') : quote;
+    const bareOrder = text => references(text).some(g =>
+        requestWords(tokens(text).slice(0, g.start).join(' ')).every(w => !w || numbersIn(w).size || w === 'also'))
+        || /^\s*(?:(?:and|but|only)\s+)*(?:for|at)\s+/i.test(text);
+    const order = buying.length ? parts.filter((text, i) => i % 2 || buying.includes(text) || bareOrder(text)).join('') : quote;
     const groups = references(order).filter(group => !exclusions.some(text => references(text).some(g =>
         [...group.ids].every(line => g.ids.has(line)))));
-    if (!groups.length || !selected.length) return null;
+    if (!selected.length) return null;
+    let pricedLine = null;
+    for (const price of orderPrices(order, currency, picks || [])) {
+        if (price.error) return price.error;
+        const spans = references(price.articles);
+        const candidates = catalogue.filter(line => spans.length && spans.every(g => g.ids.has(line)));
+        if (!price.limit && candidates.length > 1 && candidates.every(line => offer.lines.includes(line)) && selected.length === 1) {
+            // Nested variants can share all the spoken words. A unique matching *stored* price
+            // distinguishes them only among the lines already compatible with all those words.
+            const priced = candidates.filter(line => linePrice(line, picks?.[0]?.units ?? 1).cp === price.cp);
+            // A more inclusive bundle cannot be chosen by its price alone when the words
+            // also match the same base bundle and leave its appended item entirely unmentioned.
+            if (priced.length === 1 && priced[0] === selected[0] && !candidates.some(base =>
+                base !== priced[0] && flat(priced[0].what).startsWith(flat(base.what) + ' '))) pricedLine = priced[0];
+        }
+        if (picks) {
+            // No article before a price (e.g. "both for at most …") constrains the selection as a whole.
+            const named = picks.filter(p => spans.some(g => g.ids.has(p.line)));
+            const bound = spans.length ? named : picks;
+            if (bound.reduce((n,p) => n + p.cp, 0) > price.cp) return 'above his price limit';
+        }
+    }
+    if (!groups.length) return null;
     const precise = groups.filter(g => g.ids.size === 1);
-    if (!precise.length && groups.some(g => g.ids.size > 1 && selected.some(line => g.ids.has(line)) && [...g.ids].some(line => !selected.includes(line))))
+    if (pricedLine) precise.push({ids: new Set([pricedLine])});
+    const collective = selected.length === offer.lines.length && ALL_OPEN.test(order);
+    if (!precise.length && !collective && groups.some(g => g.ids.size > 1 && selected.some(line => g.ids.has(line))))
         return 'more than one offer position matches his words; clarify which he wants';
     const choices = precise.length ? precise : groups;
     if (selected.some(line => !choices.some(g => g.ids.has(line))))
         return 'selected goods differ from his explicit order; clarify the offer positions';
     if (choices.some(g => [...g.ids].some(line => offer.lines.includes(line)) && !selected.some(line => g.ids.has(line))))
         return 'selected goods omit a position in his explicit order; clarify the offer positions';
-    if (quantities) {
+    if (picks) {
+        const quantities = new Map(picks.map(p => [p.line, p.units]));
         const words = tokens(order);
-        for (const g of groups.filter(g => g.ids.size === 1)) {
-            const [line] = g.ids;
+        for (const g of groups) {
+            const line = g.ids.size === 1 ? [...g.ids][0] : pricedLine && g.ids.has(pricedLine) ? pricedLine : null;
             if (!quantities.has(line)) continue;
             let start = g.start;
             while (start && numbersIn(words[start - 1]).size) start--;
@@ -124,7 +183,7 @@ export function wordsChoose(quote, offer, selected) {
     const open = offer.lines || [];
     if (Number.isInteger(offer.price_cp) && selected.length === open.length) return true;
     const text = String(quote || '');
-    if (selected.length === open.length && /\b(?:both|all|everything|the lot|each of them)\b/i.test(text)) return true;
+    if (selected.length === open.length && ALL_OPEN.test(text)) return true;
     const words = new Set(requestWords(text));
     return selected.some((l) => requestWords(l.what).some((w) => words.has(w)));
 }
@@ -146,8 +205,6 @@ export function acceptanceWhy(c, offer, party, currency = null, units = null) {
     if (/^\s*[^.!?;]+\?\s*$/.test(quote)) return 'a price or availability question does not accept an offer';
     const lines = (offer.lines || []).filter(l => !c.lines?.length || c.lines.includes(l.id));
     const picked = offer.bid ? null : pickLines(offer, c.lines, c.qty ?? null);
-    const selection = !offer.bid && selectionWhy(quote, offer, lines);
-    if (selection) return selection;
     // Build .144 (S2): the quantity check stays – one number for several positions is a selection to clarify, never a
     // price guessed from his words (an unknown or unsplittable position is the handler's own refusal)
     if (!offer.bid && picked.clarify) return 'one quantity for several positions; clarify which position and how many';
@@ -162,7 +219,7 @@ export function acceptanceWhy(c, offer, party, currency = null, units = null) {
         return `agreed price ${c.agreed_cp} cp differs from this offer's ${total} cp`;
     if (Number.isInteger(c.max_cp) && total > c.max_cp && !c.any_price) return 'the offer is above his price limit';
     if (Number.isInteger(c.min_cp) && total < c.min_cp) return 'the bid is below his price limit';
-    return null;
+    return offer.bid ? null : selectionWhy(quote, offer, lines, [], picked?.picks, currency);
 }
 
 /**
@@ -609,15 +666,6 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
             if (range.start >= anchor.end) scope.end = Math.min(scope.end, range.start);
         }
         const words = scope ? source.slice(scope.start, scope.end) : consent.quote;
-        // An explicit total in this purchasing clause limits the debit even if the
-        // planner omitted the price field. Rates, descriptions and incidental purse amounts do not.
-        const sums = content && coinEvidence(words, content).sums;
-        if (sums?.length === 1 && /\b(?:for|at most)\s*$/i.test(words.slice(0, sums[0].start))) {
-            const amount = sums[0];
-            const proof = playerPrice(words, { basis: 'total', quote: words.slice(amount.start, amount.end) },
-                { content, units: picks.reduce((n, p) => n + p.units, 0), goods: picks.map(p => p.line.what) });
-            if (proof.state === 'verified' && cp > proof.cp) return { error: 'above his price limit' };
-        }
         const local = Object.values(s.offers).filter(o => o.status === 'open' && !o.bid && !o.gate
             && o.at === offer.at && !offerLocationWhy(s, o));
         // A seller actually named as the source constrains the offer even when the planner omitted party_words.
@@ -628,7 +676,7 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
         if (sources.length && !sources.includes(offer.seller)) return { error: 'selected seller differs from his explicit order' };
         const alternatives = local.filter(o => o !== offer && (!sources.length || sources.includes(o.seller)))
             .flatMap(o => (o.lines || []).filter(l => lotLeft(o, l) !== 0));
-        const why = selectionWhy(words, offer, picks.map(p => p.line), alternatives, new Map(picks.map(p => [p.line, p.units])));
+        const why = selectionWhy(words, offer, picks.map(p => p.line), alternatives, picks, content?.rules.currency);
         if (why) return { error: why };
     }
     if (consent?.kind === 'purchase' && rulesetOf(s) >= 2 && (consent.turn !== s.turn || !purchaseDecisionMatches(consent, offer, picks))) return { error: 'purchase consent is stale or mismatched' };

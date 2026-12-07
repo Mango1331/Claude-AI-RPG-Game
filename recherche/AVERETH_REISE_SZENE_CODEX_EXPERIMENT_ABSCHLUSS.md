@@ -6,7 +6,7 @@ Der experimentelle Kandidat verbindet bestätigte Besuche mit ihren örtlichen F
 
 Für die erste natürliche Vergleichsrunde ist die reguläre .287 mit Claudes letzten Korrekturen die Kontrolle. Der Kandidat hat denselben Weltinhalt und dieselben regulären Kampf-, Handels- und Questregeln. Das Experiment lässt sich als eigener Build spielen. Die Produktentscheidung und die Beurteilung der freien Erzählqualität stehen aus.
 
-Die beiden Vergleichsstände sind [reguläre .287 · 851f6278](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/851f6278268222d7be73aa454c069f900884486c) und [Experiment B · ad70cfce](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/ad70cfce5681384ebac2dfb72e8f3fea127d6567). [Alle Varianten, Messdaten und Reproduktion](AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS/README.md)
+**Verbindliche Stände für den natürlichen Paarvergleich nach GPT-CX-01–04** sind [A · reguläre .287 · 851f6278](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/851f6278268222d7be73aa454c069f900884486c) und [B · Experiment · e195a1cf](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/e195a1cf73070fa38433683a8bc0754a00ff9c6f). Die ursprüngliche vollständige Abnahme und ihre Vergleichsmessungen wurden auf `ad70cfce` abgeschlossen. [Restreview und ergänzende Prüfungen](#gpt-restreview-vor-dem-natürlichen-paarvergleich) · [Daten und Reproduktion der ursprünglichen Abnahme](AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS/README.md)
 
 ## Ausgangslage und Versuchsaufbau
 
@@ -165,3 +165,54 @@ Die Korrektur nutzt die bereits gebuchte PULSE-Begegnung als Beleg für die einz
 Am festen Commit `ad70cfce5681384ebac2dfb72e8f3fea127d6567` lief `npm run test:release` in 210,8 Sekunden erfolgreich durch. **4.255 von 4.255 Tests** aus 416 Dateien bestanden, ohne übersprungene oder abgebrochene Tests. Anschließend bestanden im selben Befehl Batch (2.235) und Modern (298) mit null offenen Abweichungen. Die fokussierten und die Standard-Hostprüfungen liefen auf demselben veröffentlichten Commit erneut vollständig grün. Während der Entwicklung wurden Teilpakete gezielt geprüft. Der rote Abnahmeanlauf auf dem Vorgänger und der vollständige grüne Lauf nach der Reparatur sind getrennt dokumentiert. [Vollständiges Release-Protokoll](AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS/release.log.gz) · [Nachweise und Reproduktion](AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS/README.md)
 
 Damit ist der Kandidat für den gesondert freizugebenden natürlichen A/B-Vergleich technisch abgenommen. Die Modellantworten dieser Untersuchung kamen aus Archiven oder dem lokalen Testprovider. Das persönliche SillyTavern-Profil wurde nicht verwendet. Hauptprodukt, Versionsnummer und die Sperre von E4b folgen weiterhin dem regulären Projektstand.
+
+## GPT-Restreview vor dem natürlichen Paarvergleich
+
+Der Restreview setzt auf dem experimentellen Ausgangscommit `ad70cfce5681384ebac2dfb72e8f3fea127d6567` auf. Die ursprünglichen Variantenmessungen, Browserläufe und die vollständige Release-Abnahme oben beziehen sich auf ihre jeweils angegebenen Commits. Für die vier Restbefunde wurden gezielte Gegenproben und die betroffenen Replay-Vergleiche verwendet.
+
+### GPT-CX-01 · Jagdsichtung und passive Wahrnehmung
+
+Auf dem Ausgangsstand legte die Engine den ID-Verweis auf das zweite Jagdtier sowohl in `contact` als auch in `found` desselben erfolgreichen PER-Checks ab. Der Fold verbuchte die Sichtung als Tat für die passive Attributentwicklung. Drei verschiedene solche Kontakte auf zwei Spieltagen erzeugten tatsächlich einen PER-Entwicklungsbeleg. Der korrigierte Fold erkennt die Übereinstimmung der beiden Referenzen. Das Tier, der Wurf und die gespeicherte Fundreferenz bleiben erhalten. Ein bestehender Merkmalsbeleg im selben Check und die regulären Funde von Merkmalen, verborgenen Wegen und Vertragsobjekten behalten ihre Wirkung.
+
+Die Gegenprobe spielt User26 mit ursprünglicher, unvollständiger und fehlender Extractorantwort. Nach Speichern und Laden ist das zweite Tier anwählbar, der Questzähler steht bei 1/3 und beim Spieler wurde für diese Sichtung keine passive PER-Tat gebucht. Drei reguläre Funde erreichen weiterhin die bisherige Entwicklungsschwelle. Beide Regressionstests waren vor dem Fix rot, das gezielte Schutzpaket bestand anschließend 77/77. Das erneute Falten früherer Records mit der Kontaktmarkierung korrigiert deren Belegwirkung. Eine bereits als eigenes Ereignis gespeicherte und erworbene Fähigkeit wird dadurch nicht rückwirkend entzogen. [Korrektur und Tests](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/9733dc1fb7d8678f94796ed483f8186e83f158e4)
+
+### GPT-CX-02 · Wann der enge Jagdpfad tatsächlich greift
+
+Die englische Eingabeerkennung bleibt auf dem untersuchten Stand. Die Auswertung erfasst geeignete Fortsetzungssuchen unabhängig von deren Formulierung, technische Erkennung einschließlich Fehlwürfen, vor der Erzählung gebuchte Tiere, freie Suchen und belegbare Rückfallgründe. Sperren, andere mechanische Funde und unvollständige Records erhalten eine eigene Kennzeichnung. Im Kontrollarm lassen sich unmittelbar fortgesetzte Fehlversuche aus den tatsächlichen Eingaben, Würfen und Orten rekonstruieren. Die erzählerische Vielfalt wird blind anhand von Ergebnisart, Anzahl, Distanz, Verhalten und Folgeentscheidung beurteilt, bevor technische IDs den Arm verraten können.
+
+Die neue lokale Auswertungsabfrage wurde auf demselben User26-Präfix mit beiden Engines geprüft. Für Eingabe 12 (M23/M24) zeigte sie in beiden Armen den Erfolgswurf 6, ausschließlich in B eine bestätigende Spielerrecord-Buchung des Tiers vor der Prosa. Ein gesonderter Offline-Kontrollfall unterscheidet einen erkannten Fehlwurf von einem fehlenden Spielerrecord. Diese Proben validieren die Messmethode. Natürliche Häufigkeiten oder Vielfaltsurteile liegen noch nicht vor. [Auswertungsbogen, Nenner und Abfrage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/fa1a5e5aad4d0c8652f8a8af8678d539f858cc9e/avereth-engine/docs/EXPERIMENT_287_NATUERLICHER_VERGLEICH.md#jagdsuchen-und-erzählerische-vielfalt-gpt-cx-02)
+
+### GPT-CX-03 · Genau eine unmittelbare Suchfortsetzung
+
+Auf demselben gespeicherten Präfix blieb eine unbelegte Suche nach Spähern fünfmal hintereinander beim Erfolgswurf 6. Nach dem ersten Zug bewegten sich weder Uhr noch Zufallszustand. Ein anderer Fokus oder eine ausgeführte Hin- und Rückreise konnte der alten, statischen Suche stattdessen einen weiteren Gratiswurf verschaffen. Bei der Jagd konnte die Kette den Erfolgswurf trotz verstrichener Jagdzeit weiterreichen.
+
+Die unmittelbare gleichartige Fortsetzung an derselben Stelle darf den bereits erwürfelten Erfolg einmal nutzen. Erhält sie einen tatsächlich belegten Kontakt, ist dieser danach auswählbar. Bleibt auch ihr Bericht leer oder fällt X aus, speichert die Engine den Ausgang als unbelegt. Eine weitere identische statische Suche bei unverändertem Zustand verbraucht weder Zeit noch Würfel. Ein neuer Fokus ermöglicht eine neue Prüfung. Eine erneute Suche nach lebender Beute folgt mit verstrichener Jagdzeit der normalen Jagdregel und erhält einen frischen Wurf. Fällt X zweimal aus, zählt die gewöhnliche Mindestdauer auch bei einer tatsächlich ausgeführten freien Jagd. Ein nur für eine verfehlte Ankunft vorgesehener Suchschritt kostet dabei keine Jagdzeit. Bereits verstrichene Zeit wird nicht erneut berechnet.
+
+Die Gegenproben umfassen einen Ortswechsel mit Rückkehr innerhalb eines Zustandsverlaufs und innerhalb eines einzigen Zuges. Bereits ausgeführtes Warten beendet die unmittelbare Fortsetzung, ein abgelehnter Rastversuch und eine unerfüllte Reiseanforderung lassen sie zu. Auf der Speicherprojektion werden dieselben Würfe, Kosten und Folds geprüft. Eine Revision der ursprünglichen Spielersuche oder der aktiven Erzählantwort entfernt ihre abhängigen Folgen. Nach Wiederherstellung faltet sich derselbe Zustand. Auch ein älterer Spielstand, dessen Antwort einen bereits wiederverwendeten Wurf als offen gespeichert hatte, gewährt dafür keinen dritten Versuch. Der gezielte Verbund bestand 51/51 Prüfungen, darunter zwölf neue Fälle. [Korrektur, Fehlerpfad und Revisionsproben](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/afb01fad0a75b1f871c5a8dae3b0d06c6c3a88e3)
+
+### GPT-CX-04 · Erstsichtung und Besuch
+
+Im Ausgangsstand las die Erstsichtung alle vorläufig schema- und regelkonformen `aware:unaware`-Meldungen der Antwort im Voraus. Ob sich Mira überhaupt am späteren Halt befand und ob World die Meldung dort annehmen würde, stand zu diesem Zeitpunkt noch aus. Vier Fälle waren auf `ad70cfce` rot. Sogar eine Meldung mit korrektem `stop:0`, die wegen der tatsächlich wachsamen Person später abgewiesen wurde, konnte ihr Wissen über Alarics Aussehen und ihre Erstsichtung unterdrücken.
+
+Der Fold richtet die Sichtung jetzt an der am jeweiligen Besuch gebuchten Wahrnehmung aus. Ein legitimer, noch ausstehender Ziel-Schleichwurf schützt seine eigene Szene weiterhin. Verlässt nur eine Person die Szene, wird ihre Wahrnehmung beim Abschied abgeschlossen. Andere Anwesende können innerhalb desselben Besuchs noch wirksam als unaufmerksam gemeldet werden. Eine zweite bestätigte Ankunft am unveränderten Ort erzeugt in der Gegenprobe genau eine tatsächliche Ortsbewegung. Die gültige Wahrnehmungsmeldung zum zweiten Ankunftsbeleg bleibt wirksam.
+
+Acht Host-Testfälle nutzen einen archivierten User24-Ausgangszustand mit gekennzeichneten synthetischen Beobachtern und Antworten. Sie prüfen korrekte, fehlende und widersprüchliche Besuchsangaben, mehrere Ankünfte, eine tatsächlich verweigerte Ankunft, gebundene neue Personen, den Abgang eines anderen NPC und den echten Schleichen-Wurf am Ziel. Der gezielte Verbund mit bestehenden Schutztests bestand 106/106. [Wahrnehmungspfad und ausführbare Gegenproben](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/96fb35aa6cfadc12c35ea4ec1b1f482fca49ef12/avereth-engine/tests/v4/perception_visits.test.js)
+
+### Zusammengeführte Prüfung und Freigabegrenze
+
+Der neue verbindliche Vergleichscommit B ist `e195a1cf73070fa38433683a8bc0754a00ff9c6f`. A bleibt auf `851f6278268222d7be73aa454c069f900884486c`. Der gemeinsame Stand bestand **74/74 gezielte Tests aus neun Dateien**. Darunter sind alle drei geänderten Produktpfade, die bestehende User26-Questkette, die Besuchs- und Suchreplays, die Schleichen-Prüfungen sowie die beiden Offline-Prüfungen des Paarvergleichs. Die oben angegebenen Teilpaketzahlen enthalten gemeinsame Tests und werden nicht addiert. [Gesamtdiff des Restreviews](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/ad70cfce5681384ebac2dfb72e8f3fea127d6567...e195a1cf73070fa38433683a8bc0754a00ff9c6f)
+
+Im **Batch-Korpus** liefen 2.235 Fälle mit derselben Referenz und denselben 96 exakt akzeptierten Fingerprints wie auf `ad70cfce` durch. Es gab null offene und null gegenstandslos gewordene Einträge. Im **Modern-Korpus** wurden die 298 Ergebnisrecords zusätzlich direkt mit dem Audit des Ausgangscommits verglichen. Alle normalisierten Outputs, Welt- und Prompt-Hashes sowie Angaben zu fehlenden oder ungenutzten Antworten waren identisch. Das Gate bestätigte dieselben 144 regulären Einzelentscheidungen und die zwei gekennzeichneten Vale-Fehlerfälle. Die Altfehler sind weiterhin separat sichtbar. Keine Referenz und keine Abnahmeliste wurde neu geschrieben. Die neu belegten Randfälle werden von den gezielten Regressionstests abgedeckt.
+
+Für die Reproduktion im Verzeichnis `avereth-engine` des neuen B-Commits:
+
+```sh
+node --test tests/v4/experiment_hunt_contact.test.js tests/v4/step_bound_search.test.js \
+  tests/v4/perception_visits.test.js tests/v4/r287_hunt.test.js tests/v4/r287_user26_chain.test.js \
+  tests/v4/search_evidence_replay.test.js tests/v4/codex_step_effects.test.js \
+  tests/v4/fix156_stealth_manner.test.js tests/live_runner/paired_opening.test.js
+npm run replay:check
+npm run replay:modern
+```
+
+Der Restreview verwendete gespeicherte Antworten und lokale Testeingaben. Es gab keine neue vollständige Release- oder SillyTavern-Abnahmeserie und keine kostenpflichtige Anfrage. Der natürliche Vergleich einschließlich der empirischen Jagdquote und der erzählerischen Vielfalt steht weiter unter gesonderter Freigabe. [A/B-Protokoll des verbindlichen B-Stands](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/e195a1cf73070fa38433683a8bc0754a00ff9c6f/avereth-engine/docs/EXPERIMENT_287_NATUERLICHER_VERGLEICH.md)

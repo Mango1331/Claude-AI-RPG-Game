@@ -2,6 +2,8 @@
 
 [Entwicklungs- und Abnahmebericht](../AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS.md) · [Voruntersuchung mit ursprünglichen Gegenproben](../AVERETH_REISE_ORT_SZENE_ARCHITEKTUR_CODEX_VERTIEFUNG.md)
 
+Dieser Belegordner reproduziert die ursprüngliche Abnahme bis `ad70cfce`. Der für den natürlichen Paarvergleich verbindliche B-Commit und die nachfolgenden Prüfungen stehen im [GPT-Restreview](../AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS.md#gpt-restreview-vor-dem-natürlichen-paarvergleich).
+
 ## Ausführbare Stände
 
 | Zweck | Git-Commit |

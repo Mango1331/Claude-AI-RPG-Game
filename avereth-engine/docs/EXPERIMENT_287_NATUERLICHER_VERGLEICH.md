@@ -2,6 +2,15 @@
 
 **Vorregistrierter Vorschlag.** Dieser Teil bereitet acht natürliche Kampagnen vor. Der bezahlte Versuch erfordert einen gesonderten Auftrag. Die Vorprüfung bis zur Quellenkontrolle, die Node-Tests und der isolierte ST-Smoke nutzen keinen Live-Provider.
 
+## Kurze Host-Gegenprobe ohne Provider
+
+Der Modus lädt die im Dokumentationscheckout archivierte OPT-Kampagne K1-288 bis unmittelbar vor Eingabe 20 in den isolierten Testchat. ST verarbeitet diese Eingabe mit dem aufgezeichneten Planner sowie der originalen Erzählung und ihrer sechs Extraktordeltas. Bei Ankunft müssen beide Wegabschnitte gebucht sein. Nach Speichern und Laden ist „Ansprechen“ für den Schreiber verfügbar. Der Test sendet mit dieser Zielreferenz eine neue, vorgegebene Selbstvorstellung; nach erneutem Laden muss der Schreiber den Namen von Alaric selbst kennen. Originalreise und synthetischer Folgeturn sind im Export getrennt. Die Erwartung bleibt für beide Architekturvarianten identisch. Der Standardmodus behält seine eigenständige Kampagne.
+
+```sh
+AVERETH_RESEARCH_ROOT="$DOCS" AVERETH_ST_SANDBOX="$SANDBOX" \
+  node tools/st_live/isolated.mjs --mode guild_step
+```
+
 ## Vergleich und Rollen
 
 A ist der reguläre .287-Abschluss `851f6278268222d7be73aa454c069f900884486c` mit Produkt `b4abc8ab`. B ist der im Abschlussbericht veröffentlichte und technisch abgenommene Kandidatencommit auf derselben regulären Grundlage. Den genauen B-SHA bei Freigabe aus dem Bericht übernehmen und im Laufmanifest festhalten. Der frühere Pin `0f3ef322` bleibt Referenz der Forschung. Für Messungen an einem neueren A wäre ein eigener kontrollierter Abgleich mit B nötig. Optional lässt sich der im Bericht separat ausgewiesene kleine Suchfix als dritte Vergleichsgruppe verwenden, wenn der isolierte Effekt der Schrittbindung entscheidend wird. Der Hauptvergleich umfasst nur A und B.

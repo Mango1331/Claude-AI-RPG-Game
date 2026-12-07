@@ -36,6 +36,7 @@ const MODES = {
     host_contract: { AVERETH_SMOKE_HOST_CONTRACT: '1' },
     // UI-1 (E1, .271): "Wege & Ziele", typed travel, D9, #go, R1 (tools/st_live/travel271_smoke.mjs)
     travel271: { AVERETH_SMOKE_TRAVEL271: '1' },
+    guild_step: { AVERETH_SMOKE_GUILD_STEP: '1' },
     // E3/M2 (.272): the central action area (tools/st_live/hub272_smoke.mjs)
     hub272: { AVERETH_SMOKE_HUB272: '1' },
     // E5/M2 (.272): the scene background with artificial test images (tools/st_live/bg272_smoke.mjs)

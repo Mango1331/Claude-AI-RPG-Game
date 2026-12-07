@@ -60,7 +60,7 @@ import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './ski
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
 import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose } from './trade.js';
 import { approachedBy, sceneHandle } from './scene_handles.js';
-import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved } from './pulse.js';
+import { pulseBegin, pulseFinish, pulseLeg, heldThreats, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
@@ -2755,7 +2755,11 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // (a step it builds on that is not settled yet keeps it waiting too – a bed bought only on arrival, its price still to be
         // named, as the hammock in Marrow's drying loft of b18-rogue#267; a room he only asks about does not hold up a sleep he
         // places elsewhere himself, .51 review 7)
-        const settled = !Number.isInteger(c.needs) || ['resolved', 'authorized'].includes(ctx.resolutions.find((r) => r.seq === c.needs)?.status);
+        // A threat still facing him at departure has not let him reach the bed. When the
+        // player made rest depend on that walk, use the existing arrival-pending path.
+        const neededWay = RESTING.has(c.kind) && Number.isInteger(c.needs) && ctx.auth.gos.find(g => g.seq === c.needs);
+        const settled = !Number.isInteger(c.needs) || (['resolved', 'authorized'].includes(ctx.resolutions.find((r) => r.seq === c.needs)?.status)
+            && !(neededWay && neededWay.to !== s.scene.at && heldThreats(s, neededWay).length));
         const restInTown = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && RESTING.has(c.kind) && !!town && ctx.auth.gos.length > 0 && ctx.auth.gos.every(inTown) && settled;
         // .286 (OPT D2; K1-s287 T29–T40): his search after his ways to known places of the settlement he stands in (or, out of one,
         // to a known place next to where he stands: a part of it, the place it is part of, a sibling) is the search of the place

@@ -10,6 +10,7 @@ import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import { applyEvent } from '../../src/state.js';
+import { statusOf } from '../../src/knowledge.js';
 import { applyWorldLegacy as applyWorld } from './finance_legacy.js'; // Build .142: pre-delta-1.13 scripted answers
 import { resolveCommandsLegacy as resolveCommands } from './finance_legacy.js'; // Build .142: pre-cmd-1.8 scripted commands
 import { buildCatalog, journeyReady } from '../../src/v4/catalog.js';
@@ -91,11 +92,43 @@ test('coin: loot is his when he takes it (a TAKE the reply carried out, or a sea
     assert.equal(pick.ctx.resolutions[0].status, 'resolved');
     const emptied = applyWorld(pick.after(), content, { expected: {}, deltas: [gift('the purse', 6, 'six copper inside')] }, { msg: 9 });
     assert.equal(coin(emptied.state), coin(purse) + 6, 'a take the engine booked at once counts as his taking');
-    // a man the story killed (his status a fact) hands nobody anything
-    const slain = person(structuredClone(base), 'npc.thug', 'thug');
-    const dead = applyWorld(after(slain), content, { expected: {}, deltas: [{ seq: 1, type: 'fact', s: 'npc.thug', p: 'status', o: 'dead' }, { ...gift('npc.thug', 5), seq: 2 }] }, { msg: 9 });
-    assert.equal(coin(dead.state), coin(slain), 'the dead man\'s coin is loot, not a gift');
-    assert.deepEqual(rules(dead), ['pc_inventory'], 'the fact made him dead; the coin was refused as untaken loot');
+    // This current report calls its giver dead first. It establishes neither his death nor his voluntary gift.
+    const witness = person(structuredClone(base), 'npc.thug', 'thug');
+    const death = { seq: 1, type: 'fact', s: 'npc.thug', p: 'status', o: 'dead' };
+    const disputed = applyWorld(after(witness), content, { expected: {}, deltas: [death, { ...gift('npc.thug', 5), seq: 2 }] }, { msg: 9 });
+    assert.equal(coin(disputed.state), coin(witness), 'no untaken coin from the reported body');
+    assert.equal(statusOf(disputed.state, 'npc.thug'), 'alive');
+    assert.deepEqual(rules(disputed), ['entity_life', 'pc_inventory']);
+});
+
+test('a disputed death only prevents that person giving coins after the claim in this report', () => {
+    const farmer = 'npc.farmer', tanner = 'npc.tanner';
+    const s = person(person(structuredClone(base), farmer, 'farmer'), tanner, 'tanner');
+    const death = { seq: 2, type: 'fact', s: farmer, p: 'condition', o: 'dead' };
+    const report = applyWorld(after(s), content, { expected: {}, deltas: [
+        gift(farmer, 2), death, { ...gift(tanner, 3), seq: 3 }, { ...gift(farmer, 11), seq: 4 },
+    ] }, { msg: 9 });
+    assert.equal(coin(report.state), coin(s) + 2 + 3);
+    assert.equal(statusOf(report.state, farmer), 'alive');
+    const next = applyWorld(after(report.state), content, { expected: {}, deltas: [gift(farmer, 7)] }, { msg: 11 });
+    assert.equal(coin(next.state), coin(report.state) + 7);
+});
+
+test('previously recorded death survives a legacy status fact or entity event, and a new contradictory gift', () => {
+    const giver = 'npc.bandit';
+    const records = [
+        { t: 'fact.asserted', d: { fact: { id: 'f.saved', s: giver, p: 'status', o: 'dead', since: { turn: 1, minute: 0 }, visibility: 'public' } } },
+        { t: 'entity.status', d: { id: giver, status: 'dead' } },
+    ];
+    for (const saved of records) {
+        const s = person(structuredClone(base), giver, 'bandit');
+        applyEvent(s, JSON.parse(JSON.stringify(saved)));
+        assert.equal(statusOf(s, giver), 'dead');
+        const claim = { seq: 1, type: 'fact', s: giver, p: 'status', o: 'alive' };
+        const reported = applyWorld(after(s), content, { expected: {}, deltas: [claim, { ...gift(giver, 5), seq: 2 }] }, { msg: 11 });
+        assert.equal(statusOf(reported.state, giver), 'dead', saved.t);
+        assert.equal(coin(reported.state), coin(s), saved.t);
+    }
 });
 
 test('coin: the payout the Guild just booked is counted out on the counter; pocketing it is the same coin, the next turn too', () => {

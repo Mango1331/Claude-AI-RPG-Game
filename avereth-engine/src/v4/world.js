@@ -2612,10 +2612,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const subject = mapRef(d.s);
                 const individual = s.entities[subject];
                 const life = normText(d.o);
-                if (['npc', 'creature'].includes(individual?.kind) && normPredicate(d.p) === 'status'
-                    && ['dead', 'alive'].includes(life) && individual.status !== life) {
-                    reject(d, 'entity_life', 'a free status fact cannot kill or revive an existing individual');
-                    break;
+                if (['npc', 'creature'].includes(individual?.kind) && normPredicate(d.p) === 'status' && ['dead', 'alive'].includes(life)) {
+                    // Historical saves can carry death in the status fact alone. Preserve either booked form.
+                    const recordedLife = statusOf(s, subject) === 'dead' ? 'dead' : individual.status;
+                    if (recordedLife !== life) {
+                        reject(d, 'entity_life', 'a free status fact cannot kill or revive an existing individual');
+                        break;
+                    }
                 }
                 if (d.p === 'share_terms' && s.entities[subject]?.kind==='npc' && s.party?.members[subject]) {
                     reject(d,'party_agreement','Only a booked party agreement establishes binding shares.'); break;
@@ -4236,6 +4239,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 && keyWords(o.name).filter((w) => purpose.includes(w)).length >= Math.min(2, keyWords(o.name).length) && forSale(o));
         if (unsold) return { rule: 'engine_booked', why: `coin for ${String(unsold.name).slice(0, 80)}, which Alaric still holds, is the price of a sale: it pays only through an accepted bid`, fix: `${String(unsold.name).slice(0, 80)} was not sold and stays his; a sale pays only when Alaric accepts a matching bid` };
         if (giver?.kind === 'npc' && statusOf(s, from) !== 'dead' && s.scene.present.includes(from)) {
+            // The same reply cannot use a death the engine refused as the source of a voluntary handover.
+            // The firewall can reject a later step before World reaches it; only prior claims concern this gift.
+            const disputed = events.some(event => {
+                if (event.t !== 'delta.rejected' || !['entity_life', 'engine_owned_fact'].includes(event.d.rule)) return false;
+                const claim = event.d.item;
+                return claim?.type === 'fact' && claim.seq < d.seq && normPredicate(claim.p) === 'status'
+                    && normText(claim.o) === 'dead' && idOf(claim.s) === from;
+            });
+            if (disputed) return { rule: 'pc_inventory', why: 'the report identifies this giver as dead and cannot establish their voluntary handover', fix: 'this report did not establish a handover by that living person' };
             // … and does not say a trade was booked when only an offer or an open sale exists this turn
             if (legacy && (counterparts.has(from) || counterparts.has('*'))) {
                 const booked = events.some((e) => e.t === 'transaction.completed' && [e.d.from, e.d.to, e.d.seller].includes(from));

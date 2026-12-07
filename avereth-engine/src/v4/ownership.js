@@ -78,7 +78,7 @@ export function eventKind(e, s = null) {
         case 'creation.class_selected': case 'creation.completed':
             return 'pc.progress';
         case 'scene.moved': return 'pc.location';
-        case 'scene.focus': case 'scene.entered': case 'scene.left': case 'scene.position': case 'scene.awareness': case 'scene.tactical': case 'scene.concealed': case 'journey.party':
+        case 'scene.unplaced_objects': case 'scene.focus': case 'scene.entered': case 'scene.left': case 'scene.position': case 'scene.awareness': case 'scene.tactical': case 'scene.concealed': case 'journey.party':
             return 'scene';
         case 'entity.created': case 'entity.updated': case 'entity.sheet_set': return 'entities';
         case 'combat.negotiation': case 'encounter.started': case 'encounter.updated': case 'encounter.ended':
@@ -183,7 +183,7 @@ export function stateRegions(s) {
         skills: j([s.skill_defs, s.passive_defs]),
         'pc.location': j([s.scene?.location, s.scene?.place, s.scene?.at, location, at]),
         entities: j([Object.entries(s.entities || {}).filter(([id]) => id !== 'pc'), pcRest]),
-        scene: j([s.scene?.present, s.scene?.positions, s.scene?.awareness, s.scene?.concealed, s.scene?.relevant, s.scene?.threats, s.scene?.since, s.social ?? null,Object.values(s.party?.members || {}).filter(m=>m.lastSeen).map(m=>[m.who,m.lastSeen])]),
+        scene: j([s.scene?.present, s.scene?.positions, s.scene?.awareness, s.scene?.concealed, s.scene?.relevant, s.scene?.threats, s.scene?.unplaced_objects, s.scene?.since, s.social ?? null,Object.values(s.party?.members || {}).filter(m=>m.lastSeen).map(m=>[m.who,m.lastSeen])]),
         combat: j([s.encounter, s.pending_combat, s.pending_intents, s.mode]),
         'quest.delivery': j(contracts.map(q => [q.id, q.deliveries || []])),
         'quest.status': j(contracts.map((q) => [q.id, q.status, q.history])),

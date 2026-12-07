@@ -18,6 +18,7 @@
         "entity.updated",
         "entity.sheet_set",
         "scene.moved",
+        "scene.unplaced_objects",
         "scene.entered",
         "scene.left",
         "scene.position",

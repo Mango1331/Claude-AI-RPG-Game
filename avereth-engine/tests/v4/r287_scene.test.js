@@ -36,7 +36,7 @@ const m24 = (change = (d) => d, extra = []) => {
     return a;
 };
 /** M23/M24 played again from the chat as saved up to M22 (Alaric at the culvert, serpent A dead). */
-const playM24 = (report = answer(33)) => playTurn(F.chat.slice(0, 23), F.chat[23], F.chat[24], { plan: [{ purpose: 'plan', content: answer(31) }], extract: [EXTRACT(report)] });
+const playM24 = (report = answer(33), plan = answer(31)) => playTurn(F.chat.slice(0, 23), F.chat[23], F.chat[24], { plan: [{ purpose: 'plan', content: plan }], extract: [EXTRACT(report)] });
 
 test('B1 as played (U26 M24): the second serpent at the open verge around the culvert is booked where he stands; nobody moves (until d847e975)', async () => {
     const before = foldChat(F.chat, 23).state;
@@ -60,8 +60,13 @@ test('B1 as played (U26 M24): the second serpent at the open verge around the cu
 });
 
 test('B1 protections: dungeon, Guild hall and settlement stay refused, a remote sighting stays remote, a place below him is no scene (the equivalence line until d847e975)', async () => {
+    // Keep these probes about a NEW reported animal. Looking for the signs leaves the outcome free.
+    // The corresponding exact hunt now has a mechanically established contact before any of these reports.
+    const signs = JSON.parse(answer(31));
+    signs.commands[0].what = 'signs of ditch serpents along the ditch';
+    const freeSearch = (report) => playM24(report, JSON.stringify(signs));
     for (const scene of ['loc.mossback_warrens', 'loc.ashbridge.guild_hall', 'loc.ashbridge']) {
-        const t = await playM24(m24((d) => ({ ...d, scene })));
+        const t = await freeSearch(m24((d) => ({ ...d, scene })));
         const o = await observe(t.chat, t.x);
         assert.ok(rejected(o).includes('creature.new:scene_context'), `${scene}: ${rejected(o).join(', ')}`);
         assert.ok(!serpents(o.state).some((e) => e.status !== 'dead' && o.state.scene.present.includes(e.id)), scene);
@@ -70,7 +75,7 @@ test('B1 protections: dungeon, Guild hall and settlement stay refused, a remote 
     // around him exactly as at the culvert itself (src/delta.js: a report that places someone here brings them in, as
     // before .287), never at another place
     const presentAfter = async (scene, aware) => {
-        const t = await playM24(m24((d) => d.type === 'creature.new' ? { ...d, present: false, scene } : aware ? { ...d, scene } : { ...d, who: 'nobody' }));
+        const t = await freeSearch(m24((d) => d.type === 'creature.new' ? { ...d, present: false, scene } : aware ? { ...d, scene } : { ...d, who: 'nobody' }));
         const o = await observe(t.chat, t.x);
         return serpents(o.state).some((e) => e.status !== 'dead' && o.state.scene.present.includes(e.id));
     };

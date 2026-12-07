@@ -44,7 +44,7 @@ import { soughtMatch, CAUSE_SHORT, motifOf, huntSearch } from './pulse.js';
 import { hintUsed } from './hint_slot.js';
 import {
     PLACE_PARENTS, HALL_NAME, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
-    progressKey, sameKinds, kindOf, populationAt, validEncounterLevels, realmOf, encounterArea,
+    progressKey, sameSpecies, sameKinds, kindOf, populationAt, validEncounterLevels, realmOf, encounterArea,
 } from './domain.js';
 import { creatureContract } from './population.js';
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
@@ -2375,6 +2375,27 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 break;
             }
             case 'creature.new': {
+                // A fixed hunt result was booked before the narration. An archived description of that individual
+                // names the existing contact in this reply. Its canonical population, profile and distance are fixed.
+                const sight = outcome.search_checks?.find(c => c.contact && c.at === s.scene.at);
+                const animal = sight && s.entities[sight.contact];
+                if (animal && s.scene.present.includes(animal.id) && d.present !== false &&
+                    (sameSpecies(d.species, animal.species) || d.population === animal.population_at || d.ref === animal.id)) {
+                    const contract = creatureContract(s, content, s.scene.at, d);
+                    const referred = idOf(d.ref);
+                    if (contract.why || contract.population !== animal.population_at || !sameSpecies(d.species, animal.species) ||
+                        d.count !== 1 || d.more === true || d.life_stage !== animal.life_stage ||
+                        (s.entities[referred] && referred !== animal.id)) {
+                        reject(d, 'hunt_contact', 'the resolved hunt found one particular individual');
+                        blockCreature(d);
+                    } else {
+                        refs.set(normText(d.ref), animal.id);
+                        namedHere.add(animal.id);
+                        if (d.desc?.length && !animal.traits) emit({ t: 'entity.updated',
+                            d: { id: animal.id, set: { traits: d.desc.join(', ').slice(0, 240), descriptors: d.desc } } });
+                    }
+                    break;
+                }
                 const interior = trueDungeonOf(s,s.scene.at);
                 const reserved = thresholdSlot(s);
                 // An across report can identify the reserved group by its ref, or

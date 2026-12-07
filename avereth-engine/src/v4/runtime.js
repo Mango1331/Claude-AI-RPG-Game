@@ -1424,6 +1424,13 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
     const { state } = fold;
     if (!parsed?.valid) {
         const events = extractionFailedEvents(error || 'no valid answer', ms);
+        // The mechanically completed search still took its ordinary minimum when the report supplied no time.
+        // Its contact belongs to the player record; this duration follows the active reply (including a retry).
+        const contact = state.last?.outcome?.search_checks?.find(c => c.contact);
+        const searched = contact && state.searches?.find(x => x.turn === state.turn && x.at === contact.at);
+        if (errorKind === 'model' && searched && state.clock.minute === searched.minute) {
+            events.unshift({ t: 'time.advanced', d: { minutes: content.rules.time.engine_clock.go_min_same_settlement, why: 'search' } });
+        }
         const view = errorKind === 'engine' ? {} : display(msg, content, state, { failed: `the extractor gave no valid answer (${String(error || 'no answer').slice(0, 80)})`, state }, hud);
         setRec(msg, { ...r, events, ...(errorKind === 'model' ? {continuation:{kind:'world_not_applied', reason: 'model'}} : {}), extraction: { status: 'failed', error_kind:errorKind, version: EXTRACTOR_VERSION, ms, repaired, ...(recovery ? { recovery } : {}), error: String(error || '').slice(0, 200), ...(calls.length ? { llm: calls } : {}) }, corrections: [FAILED_CORRECTION, ...(stillAt(state) ? [stillAt(state)] : [])], ...view });
         return { changed: true, applied: false, failed: error || 'no valid answer' };

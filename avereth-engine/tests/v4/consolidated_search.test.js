@@ -92,3 +92,52 @@ test('a later search has no right at the departure: the same winning destination
     assert.ok(targets(yes).includes(row(yes).result.ref));
     assert.ok(yes.last.outcome.auth.pulse.sought_at.some(x=>x.search===2&&x.at===culvert && x.population===verge));
 });
+
+test('an unrelated local sign remains a real thread and is never the requested population trail', async () => {
+    const sign = { seq:2, type:'thread', kind:'sign', status:'open', text:"Fresh badger tracks wind along the culvert edge." };
+    const t = await trySearch('tracks of the ditch serpent', 'I examine the ditch serpent tracks',
+        { ...clock, deltas:[...clock.deltas,sign] }, prefix, sign.text);
+    const s = saved(t.chat);
+    assert.ok(Object.values(s.threads).some(x => x.text === sign.text));
+    assert.equal(row(s).quarry.goal, 'evidence');
+    assert.equal(row(s).result, undefined);
+    assert.deepEqual(targets(s), []);
+});
+
+test('one GO to a hunt habitat tells the narrator its precise arrival condition, even without a search', async () => {
+    const back = await playTurn(prefix, 'I go to the guild hall', 'I walked into the guild hall.',
+        { plan:[PLAN([go(hall,'I go to the guild hall')])], extract:[EXTRACT({scene:hall, expected:{1:{arrived:true}}, deltas:[arrive(hall,'walked into the guild hall')]})] });
+    const text = 'I go to the culvert';
+    const onlyGo = [PLAN([go(culvert,text)])];
+    for (const reached of [false, true]) {
+        const t = await playTurn(back.chat,text,reached ? 'I walked to the culvert.' : 'I remain at the hall.',
+            {plan:onlyGo, extract:[EXTRACT({ scene:reached ? culvert : null, expected:{1:{arrived:reached}}, deltas:reached ? [arrive(culvert,'walked to the culvert')] : [] })]});
+        const s = saved(t.chat);
+        assert.equal(s.scene.at,reached ? culvert : hall);
+        assert.ok(s.last.outcome.auth.pulse.sought_at.some(x=>x.go === 1 && x.at === culvert && x.population === verge));
+        assert.match(t.prep.context.text, /ditch serpent[^\n]*only once he has actually reached[^\n]*culvert[^\n]*never on the way there/i);
+        assert.equal(row(s), undefined);
+        assert.deepEqual(targets(s), []);
+    }
+});
+
+test('a failed hunt rejects the same reported population by its accepted species alias as by its canonical place ID', async () => {
+    const was = content.rules.checks.difficulty_scores.moderate;
+    const pulse = content.rules.pulse.force;
+    content.rules.pulse.force = { open:false };
+    content.rules.checks.difficulty_scores.moderate = 100000;
+    try {
+        for (const population of [verge, 'ditch serpent']) {
+            const animal = { ...full.deltas.find(d=>d.type === 'creature.new'), population, seq:2 };
+            const t = await trySearch('the ditch serpent','I search out the ditch serpent',
+                {...clock, deltas:[...clock.deltas,animal]});
+            const s = saved(t.chat);
+            assert.equal(row(s).success,false);
+            assert.equal(row(s).quarry.population,verge);
+            assert.equal(row(s).result,undefined);
+            assert.deepEqual(targets(s),[],population);
+            assert.equal(s.encounter,null);
+            assert.ok(rec(t.chat[t.x]).rejected.some(d=>d.rule === 'hunt_contact'),population);
+        }
+    } finally { content.rules.checks.difficulty_scores.moderate = was; content.rules.pulse.force = pulse; }
+});

@@ -353,3 +353,45 @@ test('A missed search and a physically separate namesake cannot identify an unbo
         assert.equal(Guild.contractReady(g.state(),content,g.state().quests[q.id]).ok,false);
     });
 });
+
+test('search resolves only the uniquely named recovery object at the site, even when two accepted contracts share it', async () => {
+    await withForce(QUIET, async () => {
+        const g = await member(board(SEAL));
+        const { q, at } = await takenAndThere(g, SEAL.title);
+        const first = g.state().anchors[q.anchors.a2];
+        const id = 'quest.the_lost_iron_seal';
+        const second = { ...first, id: A.questAnchorId(id, 'a2'), owner: { ...first.owner, quest: id },
+            spec: { ...first.spec, name: 'iron survey seal' } };
+        second.reserved = A.reservedObjectId(second.id);
+        inject(g, [
+            { t: 'anchor.established', d: { anchor: second, by: 'guild' } },
+            { t: 'quest.created', d: { quest: { ...q, id, title: 'The Lost Iron Seal', anchors: { ...q.anchors, a2: second.id } } } }
+        ]);
+        const prefix = g.chat.length;
+        const was = content.rules.checks.difficulty_scores.moderate;
+        content.rules.checks.difficulty_scores.moderate = 0.0001;
+        try {
+            for (const [spoken, planned, expected] of [
+                ['a brass buckle', 'a brass buckle', null],
+                ['the survey seal', 'the survey seal', null],
+                ['the seal', 'the seal', null],
+                ['a brass buckle', 'the brass survey seal', null],
+                ['the iron survey seal', 'the iron survey seal', second.reserved],
+                ['the brass survey seal', 'the brass survey seal', first.reserved]
+            ]) {
+                g.chat.splice(prefix);
+                const quote = 'I search the floor for ' + spoken;
+                await say(g, '*' + quote + '*', { type: 'activity', kind: 'search', what: 'the floor for ' + planned, quote });
+                await g.reply('He searches the floor.', { expected: { 1: { minutes: 20, done: true } }, deltas: [] });
+                const s = foldChat(structuredClone(g.chat)).state;
+                assert.deepEqual(s, g.state());
+                const check = s.searches.at(-1);
+                assert.equal(check.success, true);
+                assert.equal(check.found, expected, spoken);
+                const bound = [first, second].map(a => s.anchors[a.id].bound?.self?.ref).filter(Boolean);
+                assert.deepEqual(bound, expected ? [expected] : []);
+                if (expected) assert.deepEqual(s.objects[expected].holder, { loc: at });
+            }
+        } finally { content.rules.checks.difficulty_scores.moderate = was; }
+    });
+});

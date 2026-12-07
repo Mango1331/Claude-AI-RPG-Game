@@ -41,7 +41,7 @@ import {
     lineage, placeName, hallOf, hallOfSettlement, guildDestination, guildJourney, settlementOf, sameSettlement, heldBy, membership, today, sameDay, contracts, listingsOf, boardKey, isLooseCoin, listedToday,
     approachingHere,
 } from './domain.js';
-import { sameGoods, sameWant, keyWords, wantedLines } from './world.js';
+import { sameGoods, sameWant, keyWords, wantedLines, namesRecoveryObject } from './world.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
 import { shopSearch, findTrades } from './settlement.js';
 import { journeyReady, knownAt, personLabel } from './catalog.js';
@@ -954,6 +954,20 @@ function searchAnchors(s, place) {
         .filter((x) => x.contract);
 }
 
+/** The chosen object must resolve to one eligible identity in both the planner focus and
+ * the player's words. A definite short name can refer to the sole thing at its disclosed site. */
+function chosenSearchAnchor(things, focus, quote, input, site) {
+    if (!things.length || !quote || !normText(input).includes(normText(quote))) return null;
+    const phrases = text => normText(text).split(/\bfor\s+/).at(-1)
+        .replace(/^(?:i\s+)?search\s+/,'').split(/\s+and\s+/).map(p=>p.trim());
+    const names = (p,name) => namesRecoveryObject(p,name) || (things.length === 1 && /^the\s+/.test(p)
+        && keyWords(p).length === 1 && keyWords(p)[0] === keyWords(name).at(-1));
+    const candidates = text => things.filter(x => phrases(text).some(p => names(p,x.name)
+        || (things.length === 1 && site && names(p,site))));
+    const plan = candidates(focus), spoken = candidates(quote);
+    return plan.length === 1 && spoken.length === 1 && plan[0] === spoken[0] ? plan[0] : null;
+}
+
 const HANDLERS = {
     party(s, content, command, ctx, emit, env) {
         if (!env.c || rulesetOf(s) < 2) return {status:'refused',line:'Party requires the current campaign rules.'};
@@ -1696,14 +1710,12 @@ const HANDLERS = {
             const way0 = envx.c && check.success && !huntOn ? hiddenWayFinds(s, place, besides || keyOf(focus)) : null;
             const hiddenWay = way0 && (!besides || way0.named) ? way0 : null;
             const wayFirst = !!hiddenWay && (!pick || (hiddenWay.named && !keyOf(`${pick.name} ${pick.kind}`).some((w) => keyOf(focus).includes(w))));
-            // .281 Etappe 12 Teil B (D1a; Fachplan D §6.3 4.): or the thing of a contract of his active that may be found in
-            // this place's area and is not found yet (an object anchor): the one his search names first (the same rule as
-            // the hidden features: what the focus names, else what is there), never behind a halt; bound by the shared
-            // check (anchors.js bindAnchorEvents, how 'search'), it lies here from now on, his to take
+            // A successful search can bind the chosen contract object in its area. Incidental
+            // similarity and the order in which the Guild posted contracts do not choose it.
             const things = envx.c && check.success && !huntOn ? searchAnchors(s, place) : [];
             const named = (x) => keyOf(x).some((w) => (besides || keyOf(focus)).includes(w));
-            const thing = things.find((x) => named(x.name)) && !(pick && named(`${pick.name} ${pick.kind}`)) && !(hiddenWay?.named)
-                ? things.find((x) => named(x.name)) : !besides && !pick && !hiddenWay ? things[0] || null : null;
+            const thing = !(pick && named(`${pick.name} ${pick.kind}`)) && !hiddenWay?.named
+                ? chosenSearchAnchor(things, focus, c.quote, envx.text, s.places[place]?.name) : null;
             const bound = thing ? bindAnchorEvents(s, thing.id, { how: 'search', at: place, turn: s.turn, seq: c.seq ?? null, evidence: focus, contract: thing.contract,
                 halted: ctx.pulse?.haltedAt != null && ctx.pulse.haltedAt <= (c.seq ?? 0) }) : null;
             const anchored = bound && !bound.error && bound.events.length ? { ...thing, ref: bound.ref } : null;

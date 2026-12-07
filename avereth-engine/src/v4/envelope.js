@@ -162,20 +162,22 @@ function soughtException(state, pulse) {
     const travel = pulse.exposure === 'travel';
     const parts = [];
     const seeking = new Set((pulse.sought || []).map((x) => x.population).filter(Boolean));
-    for (const x of [...(pulse.sought || []), ...(pulse.hunts || [])]) {
+    for (const x of [...(pulse.sought || []), ...(pulse.sought_at || []), ...(pulse.hunts || [])]) {
         if (x.hunt && seeking.has(x.population)) continue; // the same population: named once, as what he seeks now
+        const destination = x.at && (state.places?.[x.at]?.name || x.at);
+        const arrival = destination && `, only once he has actually reached ${destination}${x.search != null ? ' and carried out his search there' : ''} (never on the way there)`;
         if (x.population) {
             const p = state.places?.[x.population];
             if (!p?.population) continue;
             const where = p.name || x.population;
             const text = x.hunt
                 ? `the ${p.population.species} of his hunt in ${where}, while he is in their habitat`
-                : `the ${p.population.species} of ${where} he is seeking${travel ? `, only once he has actually reached ${where} (never on the way there)` : ', where he actually is'}`;
+                : `the ${p.population.species} of ${where} he is seeking${arrival || (travel ? `, only once he has actually reached ${where} (never on the way there)` : ', where he actually is')}`;
             if (!parts.includes(text)) parts.push(text);
         } else if (x.contract) {
             const q = state.quests?.[x.contract];
             const what = (q?.objectives || []).find((o) => o.what)?.what;
-            if (what) parts.push(`the ${what} of his contract "${q.title || q.id}" he is seeking, where he actually is`);
+            if (what) parts.push(`the ${what} of his contract "${q.title || q.id}" he is seeking${arrival || ', where he actually is'}`);
         }
     }
     return parts.length ? ` Exception he sought himself: ${parts.join('; ')} may meet him and turn on him; they take nothing of his either.` : '';

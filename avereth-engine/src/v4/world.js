@@ -2454,7 +2454,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             }
             case 'creature.new': {
                 const failed = (s.searches || []).find(c => c.turn === s.turn && c.at === s.scene.at && !c.success && c.quarry?.goal === 'individual');
-                if (failed && !pulse?.open && d.present !== false && d.population === failed.quarry.population && !s.scene.present.includes(idOf(d.ref))) {
+                if (failed && !pulse?.open && d.present !== false && !s.scene.present.includes(idOf(d.ref))
+                    && creatureContract(s, content, s.scene.at, d).population === failed.quarry.population) {
                     reject(d, 'hunt_contact', 'the failed search did not bring a new animal here');
                     blockCreature(d);
                     break;

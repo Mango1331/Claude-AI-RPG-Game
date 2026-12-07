@@ -468,3 +468,30 @@ test('GPT-287-01: the hall he stands in decides, however he got there (a hall kn
     way.scene.at = 'loc.ashbridge.guild_hall';
     assert.equal(arrivalBoard(way, content, none).standing, true);
 });
+
+test('A direct full title binds the chosen board notice even when P selects another valid ID', async () => {
+    const prefix = F.chat.slice(0, 13);
+    const listed = Object.values(foldChat(prefix).state.quests).filter(q=>q.status === 'listed');
+    const [serpents, boars] = listed;
+    async function choose(text, refs, quote = text) {
+        const c = structuredClone(prefix);
+        c.push({is_user:true,is_system:false,mes:text,extra:{}});
+        const commands = refs.map((quest,i)=>({seq:i+1,type:'quest.accept',quest,quote}));
+        const role = scripted([{purpose:'plan',content:JSON.stringify({commands})}]);
+        await prepareGenerationAsync(c,content,{llm:role.llm});
+        const active = s => Object.values(s.quests).filter(q=>q.status==='active').map(q=>q.id);
+        const ids = active(foldChat(c).state);
+        assert.deepEqual(active(foldChat(JSON.parse(JSON.stringify(c))).state),ids);
+        return ids;
+    }
+    const explicit = 'I take the notice titled "'+boars.title+'".';
+    assert.deepEqual(await choose(explicit,[serpents.id]),[boars.id]);
+    assert.deepEqual(await choose(explicit,[null]),[boars.id]);
+    assert.deepEqual(await choose('I accept '+boars.title+', not '+serpents.title+'.',[serpents.id]),[boars.id]);
+    assert.deepEqual(await choose('I want to compare '+boars.title+' with '+serpents.title+'.',[serpents.id]),[]);
+    assert.deepEqual(await choose('I take any job except '+boars.title+'.',[boars.id]),[]);
+    assert.deepEqual(await choose('Should I take '+boars.title+'?',[serpents.id]),[]);
+    assert.deepEqual(await choose('If we can reach the millpond, I take '+boars.title+'.',[serpents.id]),[]);
+    const both = 'I accept '+serpents.title+' and '+boars.title+'.';
+    assert.deepEqual((await choose(both,[serpents.id,boars.id])).sort(),[serpents.id,boars.id].sort());
+});

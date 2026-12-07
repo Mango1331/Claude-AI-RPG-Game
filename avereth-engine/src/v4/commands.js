@@ -10,6 +10,7 @@ const resumable = (s, ctx, known, to) => !!known && !ctx.auth.journey && !!s.pla
 import { following, partyDecision, hasPartyTerms } from '../party.js';
 import { applyEvent } from '../state.js';
 import { tradeDraft } from '../trade_input.js';
+import { LEMMAS } from './agency.js';
 import { campInspection, campLine, ordinarySupply, looksDownOnCamp } from './camp.js';
 import { floorRefusal, namedLevel } from './dungeon.js';
 import { privateQuestsOf, questVisible } from '../content.js';
@@ -330,6 +331,38 @@ function guildHallMeant(s) {
     const branches = [...new Set(contracts(s).filter((q) => q.status === 'active').map((q) => q.source?.branch).filter(Boolean))];
     const town = branches.length === 1 ? branches[0] : membership(s)?.branch || null;
     return town ? hallOfSettlement(s, town) : null;
+}
+
+// A named board choice can be checked against the actual titles. Work on the player's
+// complete clause, never just a truncated model quote. A HUD choice has its own typed ID.
+function chosenNotice(s, c, input) {
+    if (!c.quote || !input) return null;
+    const words = text => normText(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const quote = words(c.quote);
+    if (!quote) return null;
+    const clauses = normText(input).split(/(?<=[.!?;])(?:\s+|$)|[\n*]+/).filter(text => {
+        const part = words(text);
+        return part && (' ' + part + ' ').includes(' ' + quote + ' ');
+    });
+    if (clauses.length !== 1) return null;
+    const text = clauses[0];
+    const clause = ' ' + words(text) + ' ';
+    const matches = Object.values(s.quests).filter(q => q.kind === 'guild_contract')
+        .map(q => ({ q, title: words(q.title) })).filter(x => x.title && clause.includes(' ' + x.title + ' '));
+    if (!matches.length) return null;
+    // Prefer a whole longer title over a title that is merely a substring at the same
+    // occurrence. Other full titles and exclusions are references, not an automatic choice.
+    const distinct = [...new Set(matches.map(x => x.title))].sort((a, b) => b.length - a.length);
+    let form = clause;
+    for (const [i, title] of distinct.entries()) form = form.replaceAll(' ' + title + ' ', ' @' + i + ' ');
+    const verbs = LEMMAS['quest.accept'].join('|');
+    const chosen = new RegExp('^(?:i(?: will| ll)? )?(?:' + verbs + ') (?:on |up for )?(?:(?:the |this )?(?:notice|contract|job|posting)(?: titled| called| named)? )?(@[0-9]+(?: (?:and )?@[0-9]+)*)(?: (?:not|rather than|instead of) @[0-9]+)?$').exec(form.trim());
+    if (!chosen || text.includes('?')) return { clarify: [...new Set(matches.map(x => x.q.title))] };
+    const selected = chosen[1].match(/@[0-9]+/g).map(tag => matches.filter(x => x.title === distinct[Number(tag.slice(1))]));
+    if (selected.some(group => group.length !== 1)) return { clarify: matches.map(x => x.q.title) };
+    if (selected.length === 1) return { q: selected[0][0].q };
+    const own = selected.flat().find(x => x.q.id === c.quest);
+    return own ? { q: own.q } : { clarify: selected.flat().map(x => x.q.title) };
 }
 
 /** The one contract a turn-in or acceptance without a name can mean, or a question. */
@@ -2190,7 +2223,7 @@ const HANDLERS = {
         return { status: 'resolved', line: `DECLINES — ${o.canon ? 'the Guild registration' : `${who(s, o.seller)}'s offer`}.` };
     },
     'quest.accept'(s, content, c, ctx, emit, envx) {
-        const pick = pickQuest(s, c.quest, ['listed', 'offered']);
+        const pick = chosenNotice(s, c, ctx.env?.text) || pickQuest(s, c.quest, ['listed', 'offered']);
         if (pick.clarify) return pick.clarify.length ? { status: 'clarify', reason: 'which contract?', line: `CLARIFY — which one does he take: ${pick.clarify.join(' or ')}?` } : { status: 'refused', reason: 'nothing to accept', line: 'CANNOT ACCEPT — nothing is on offer.' };
         const q = pick.q;
         if (!q) return { status: 'refused', reason: 'no such contract', line: `CANNOT ACCEPT — no such contract${pick.unknown ? ` ("${pick.unknown}")` : ''} is on offer.` };

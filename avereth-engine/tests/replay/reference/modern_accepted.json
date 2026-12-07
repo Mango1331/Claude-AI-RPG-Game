@@ -2,5 +2,592 @@
  "format": "avereth-modern-accepted-1",
  "reference_sha": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
  "rules": [],
- "cases": {}
+ "cases": {
+  "aa-234#43": {
+   "entry": "31af8ecb15cb7af53cbf8d1edbb7bc65c74ba50745aa9fbb13d9443e3371065c",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "aa-234#45": {
+   "entry": "783eee57621622344fcd69ef87bac2e1e3b036ac82d990d49ab168e649c00515",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "ai-235#16": {
+   "entry": "e589788a3e4e7156352996ab554eaa12be0e8ac21423c8e48dcf56fbefd93a8c",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "aj-235#20": {
+   "entry": "a880c4e114ba1e02840b168509bf6523e872e93d4933b0495b6cc636da271ef6",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "aj-235#22": {
+   "entry": "8bfd059275cc7192001937c9ef60702436c00d68942f042f6cf077d0e14ffefe",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "ak-235#71": {
+   "entry": "e771c826e45aac4d14032320cbf5234d666fdd5a945f8451806562887a228736",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "ak-235#73": {
+   "entry": "8a1e5a5fd504854d184ded362870df01f31357b21255a207ff2e88cc1de3eab3",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "ak-235#75": {
+   "entry": "7ada4bc6b5810ef13354312dca60383fb4aaf7e6ad7d36686e9ab13589a9e973",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "birch-247#78": {
+   "entry": "35710bb16c221494b778b348e460c56d7779286dd750437f18a02a14ff69502d",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "birch-247#82": {
+   "entry": "c5a25fb6ad3500c77077b64dbc0d807933f70f96c64216043c0740dccf4a6d66",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "birch-247#84": {
+   "entry": "86e7a7cd4c2cf306e5069c988cbe8604bf370d0a7c45517ad59103e96732bb5c",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "birch-247#86": {
+   "entry": "230f5d2c8a72b9d3ff9205008a4d8f10a4f5b5045ae9c6cdc59c4d2b8b814cf4",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "birch-247#88": {
+   "entry": "8bc10a98d67d45af253783068bd10dee9724674a9d3348f016bb20d32f0b3bff",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "cypress-250#60": {
+   "entry": "241a65b746961d21ed60909b470cf0db4ca74c012f1ea38beba734a7c2f31145",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "cypress-250#61": {
+   "entry": "0c142d63693678caf4047be25a9e5adc9d171a22612e0462b069c41b7fe4c218",
+   "reason": "Die Schildkrötenpopulation der gewählten Mühlteichreise wird im PULSE-Auftrag zusätzlich an den Jagdort und Wegschritt 1 gebunden. Der Weltzustand ändert sich nur in dieser Autorisierung."
+  },
+  "cypress-250#62": {
+   "entry": "5e08c59b35cb575949bfd326b7ce77bb5de6d9485a9079a26a9f5b0bc839ef5a",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "cypress-250#64": {
+   "entry": "a8a71b7ec3a98375cd193e0905d2ee83fd42c710e280624133aaf7618bc7c514",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "cypress-250#66": {
+   "entry": "d88d6828e438dd71dae596c1209c682b0608c66b555f94989385e6c82fd374ea",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "cypress-250#68": {
+   "entry": "c7805f71b8c35de027bef82110e94ed8d090aec21d016ecd2e6d8a89f4d661bd",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "cypress-250#70": {
+   "entry": "706e9e74e8a9308b054bbeb70621d866b49af5bf41061a105a4a7ebdd10eb2f2",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "elm-250#82": {
+   "entry": "a701c9128e3d47d0ab9f3e49633141bb77bf0ecb1b477480251227afa0697728",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "elm-250#84": {
+   "entry": "bfba1dbcac8623b3353d70ac5e29369b6e9193f4819d91219ced74ae2cc3a8cd",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "elm-250#86": {
+   "entry": "574d2d11d934c9b2ca6e3d4b33a4d49e054c3e13084845e6284a05c893d4e6b3",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "fern-250#24": {
+   "entry": "53159e69e239a5c79b39aabe06c174aa5cc485b77160321c9b5018818b834ce6",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "flint-243#44": {
+   "entry": "57ca99a4f3b336edc932a15db9b30e4fb3ead79bbd0a769593f9ff0ed2f42972",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "flint-243#45": {
+   "entry": "fb50093512357e452034a1b48084835c6e8e2afa5f49b55953f737d980f4eb8b",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "flint-243#46": {
+   "entry": "79565fe1f9a2b7c44376adea13b10c44f64e05addc2ec97839c301534dbe84c6",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "hazel-248#16": {
+   "entry": "371364c43d6a68f7e0c0768db222382d6c982ab38168b806b72558680b5078c7",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hazel-248#18": {
+   "entry": "1bcf957092cded71474ffdbc7c2054cf3bd7e8074396c9c2989502d06aaa6d18",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hazel-248#20": {
+   "entry": "18081b63bb609d0ca901465f6a00c6a45986b00f8e5ec2df84dd50caf5c9d804",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hazel-248#22": {
+   "entry": "a4b30c39b3e947a7b2f117b500914f80b3e0f519289b20a1a0677c9cb8dcf199",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hazel-248#24": {
+   "entry": "339f112c905ab2e5125dce3076afeddc4973108a2c9cb4da0f4f3cd9205ed4ff",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hearth-243#54": {
+   "entry": "d98d830af98ec35d37a83eddaa5eb67bbd38a808d47d5b4c9c27550aef41e82a",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hearth-243#58": {
+   "entry": "87fcee2fc4da9b2b3150609388442937105c2ad948c15ce70397053277813388",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hearth-243#60": {
+   "entry": "9a37baae721062f67e22024f065eb53914d12841c63b22865ea9df79d9adee5e",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hearth-243#64": {
+   "entry": "4cafebfe7216568401280acf437ffe142cc1eea544cdccd89715878cceca6b3d",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hearth-243#72": {
+   "entry": "1978e58663b2b8633d78d3bd274bfaf38cf17a30f020ea2386e34af6ae741ee0",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hearth-243#74": {
+   "entry": "3fd831856545c39b54438d355df0141a189d58455248e29412b01574e2312669",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hearth-243#76": {
+   "entry": "c5a91fc5270469651dc58a3b49bb987135373d9534770d0fb757310a7b0a3fd9",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hearth-243#78": {
+   "entry": "9c04ad829a322d48fd909b6c6e953c3dead304c7394a68da584cdd243a5305f4",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hearth-243#82": {
+   "entry": "f7adac34bc190ec308f03d716055d21b1b66bc985c928a8bd96cd8390f94464c",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "hearth-243#84": {
+   "entry": "b1f35409e5a757b00587cf1fd77aa4e71226bfe5486b42aabedd05204bfa1f18",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Die Begegnungsfolgen waren bereits abgewiesen. Die neue Ablehnung verweist präzise auf das nicht platzierte Gegenüber; außerhalb der Ablehnungsdiagnose bleibt die Szene gleich."
+  },
+  "hearth-243#86": {
+   "entry": "df50527eaf5f4f2b4847a27515aa9cc1f097d778d6862f21079e31217be8755e",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "heron-250#114": {
+   "entry": "ad3d5bcdea51594b17af68ed4e514e18beeb81bdb208df666fa65c0ec91d7d4f",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "heron-250#116": {
+   "entry": "942327b92c7aa07bee81731f6175503c8e903100263942d1fee4d161432f4147",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "heron-250#118": {
+   "entry": "420aff23366b1f3243caec6dfc5c6c3826d96bdf8989cd3de9e191fe7bc83af6",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "heron-250#119": {
+   "entry": "878420d0e3dd4fe855687601b5f6ac9124b5fee540497dced7bd06a460c5a5fa",
+   "reason": "Die Schildkrötenpopulation der gewählten Mühlteichreise wird im PULSE-Auftrag zusätzlich an den Jagdort und Wegschritt 1 gebunden. Der Weltzustand ändert sich nur in dieser Autorisierung."
+  },
+  "heron-250#120": {
+   "entry": "68f42c11ad27eb0229a4345898ba2c6c18d5628f1438203ae688e1bdec490824",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "heron-250#122": {
+   "entry": "5b8e0b27d2579a7cf9521d0ba7379ef2d9089810c4b5f0c726808f6b3e60b006",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "heron-250#123": {
+   "entry": "c3df325d2d6844e6a5eabd942feb4b3e0771e23a0de2766221c4b2ac20662647",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "heron-250#124": {
+   "entry": "edb976c8bd000b0acfe35d03999da3a4a1aa7f3c0d35a18958aca160dadd5427",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "heron-250#125": {
+   "entry": "8d3f45a8af631d6293f7332ef867b883110b35dd9d6cd779fac827f16cbc661a",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "heron-250#126": {
+   "entry": "ca40e1ac502e9b5c91217eccf4248010a958e1920ec851d17ae00f49dda872cc",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "juniper-249#78": {
+   "entry": "cea8a8cf594acc8d8dfba62e6462608c3769333aae72f994df7858155bc79580",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "juniper-249#82": {
+   "entry": "1c0153567a9697a8328dc3193130b15889927bca5257962ff3280013ac8db063",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "juniper-249#84": {
+   "entry": "cdba74a787fdee6d082fbb91dd5a6f7ee74db542b43c77964dc757e7c87aa97c",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "juniper-249#86": {
+   "entry": "fe3d20661d11d24b60cdff607ec77517bc0ba1c91aa6376a364583ee6bd4cfb1",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "juniper-249#88": {
+   "entry": "c6d7b9d80cfca7657c225bd4ee7e55857c5d476e31c991c4b3b131d92173a242",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "lantern-244#80": {
+   "entry": "2635b92326cfa98993c7683be5f523d234e3330b3a7838618545ba3aba6fca8c",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "lantern-244#82": {
+   "entry": "886353b36273aa205cd858c5308e8d726b1430cdfc6bd116e99ea8f2ff5a5aa4",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "lantern-244#84": {
+   "entry": "630e95beaa4df0b066e1c76dc5705a683fe341af2bea1de37da3d88b49187257",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Spieler ist im Obergeschoss; die Suppe im anderen Raum ist dort weiter kein gebuchtes Objekt. Der abgelegte Name verhindert im Folgeturn eine ungeprüfte Aufnahme."
+  },
+  "lantern-244#86": {
+   "entry": "ff325d2587163f2576982e976424d7a44fbacc04ef71bf5c1cf0ee80eba07777",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "linden-246#78": {
+   "entry": "809a9ad1a56f71a554325ec69ae5ba308abc3ad987315309ac2666a590ed7eaf",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "martin-251#8": {
+   "entry": "6ae634977b6a7903f424ce380affaf9369856316aebf83b746e99148b4ec01b3",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "martin-251#10": {
+   "entry": "aec7067fff0954836b09eef740277d4b8bb46bc904615af3dfb40c7ad076b18d",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "martin-251#12": {
+   "entry": "3c734ab599d083d29d30d6f0b3a1d3ba0b8a57a8e2dbbc7afd3ce05c8f853589",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "martin-251#13": {
+   "entry": "5662afb5105e3ad618a1f9409765ccbea8b3802228f71e9448c5e5196393c1ba",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "martin-251#14": {
+   "entry": "410ca8e295a0886e4b63517dc262241c22c41c3f17c1c882cd352c3b45e25b8d",
+   "reason": "X-Systemvertrag für stop:0/arrive.seq; beim erfolgreichen freien Suchschritt zusätzlich genau eine optionale Zeile zur Belegsequenz result_delta. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu. Der neue search.outcome verweist auf f.t7.m14.d1.1, die tatsächlich gesuchten und am Brückenstandort gebuchten Stiefelspuren; weitere Beifunde bleiben unabhängig."
+  },
+  "martin-251#15": {
+   "entry": "e9233fac3af57cfdda5e727c0839b1c92df05a5144d5b7c2d2478b0623db98ec",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "martin-251#16": {
+   "entry": "2ab45a891d73c033ae9d3f5c6a477cd4bc38a0ec9335d75c6d13cde3976a6512",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "moss-242#48": {
+   "entry": "bfc8690325c64f36e472f6dc6fbfe8439e5876a0532d636d2b61e2c35655d48f",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "moss-242#50": {
+   "entry": "e269bc3d8f0dafc7896b5e91280a75865d3af14f2c18ed21c239a66ecc6c154a",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "moss-242#52": {
+   "entry": "adeb4b0df83444cbb3ed7d2a9baf6b6f77a4b353c0a9e54476197d138ccd47ea",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "moss-242#54": {
+   "entry": "cc70e228ef474501935bf3000fae9e1a75a48921d6685dbefae66e4a128d9e63",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "moss-242#56": {
+   "entry": "e8949ec9b7d477a865e19fc175a12341e64ea75aff96fb70ce227877dd73c48b",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "moss-242#59": {
+   "entry": "af49bf4dd625f0192ad89073b5204602893591a0a10e6ba60659f76faddc8e56",
+   "reason": "Die Schildkrötenpopulation der gewählten Mühlteichreise wird im PULSE-Auftrag zusätzlich an den Jagdort und Wegschritt 1 gebunden. Der Weltzustand ändert sich nur in dieser Autorisierung."
+  },
+  "moss-242#60": {
+   "entry": "0d07bd903ba9d0fc3182a86c14037d64c13edfc707f76c1db1f6ab37b4f2c7cd",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "moss-242#68": {
+   "entry": "c7af073db2938703d85807c7fe8fe41410a872e94ed3a545f818e513930b16ef",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "moss-242#70": {
+   "entry": "f9f79676160755c66a2087c0e0426dd6565aaf0d81e09c74bbbff8917d47555b",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "moss-242#72": {
+   "entry": "4d12fb7a914fa83cd0673eedb72ed5b6f0f11f087de15458b4776c403c5504c4",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "moss-242#74": {
+   "entry": "fffdb5bd6eac9c3ef0844a438352821679cd67629e2a7dc4ab3deaed8dc8cc96",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "moss-242#76": {
+   "entry": "751b5485df5e1a514a1c84a05a49c1d1f846e1691e258e6a8d9114114bb9dfbd",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "oriole-251#72": {
+   "entry": "bff5e3f826b88e03c131d7cc88f258f73e3cae248edc8942ad85dd0d60821aca",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "oriole-251#74": {
+   "entry": "1c5716f1a32623de5139095aac1385644a6e6ef02a4221ace028a1d8caaec397",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "oriole-251#76": {
+   "entry": "904bdf1eaf3c793ef8f1f371b8e35cbdcbd1989e896a0939837b76dfa91e71ff",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "oriole-251#78": {
+   "entry": "86bb5dfa64da93f9b0ebcc4c38f1ce1e347a06299471b35fcc249de05a565122",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "oriole-251#84": {
+   "entry": "b36d5bd18445ccf86f8661b61a71ab9a1d78b0f9a92f16cf785090b851200754",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "quill-244#84": {
+   "entry": "5b35f554e7bafe25776bc324627efd50a2fcc009f2a794fa7c1831f92f0a0fdc",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "quill-244#86": {
+   "entry": "15f14d59355e002cf4434d6e6d2420c4ab22c937c78cb0d77d81a3d064f59036",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "quill-244#88": {
+   "entry": "c37eff435cb80f38b902aeaae422b9f22add36b86d1d10994cbe7bae1e6db980",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "quill-244#92": {
+   "entry": "89376d661c9fafa5cc12c379f845783eb3485b7734bc6bd0d86a69133a41272f",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "reed-251#17": {
+   "entry": "aabd8db8ee775803c97d50c851408fdb96ead6ffdcef4c53b1e2952364068393",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "reed-251#18": {
+   "entry": "6de032103290b2235e2d8f0b708eca67e817cd2c41efe1887cd8e5ee07090e10",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "reed-251#19": {
+   "entry": "59acc3ce66e7f53dfbd2f5e55e0c00910fbe69a7477731cf18cf3d9149c90388",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "reed-251#20": {
+   "entry": "f2bff7c3ecbe02138245b1fd2949ca7d4f460f44e17a56d99b68e8bf50466e58",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "reed-251#21": {
+   "entry": "6c89b55c803a44eda700c7379ec2f7475defe15efce9118e2b3c069db05a6c61",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "reed-251#22": {
+   "entry": "a3d1e201d0273f6384b9eb7732d4653050cc61307eaf00d597a1a260bebcb190",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "rook-250#8": {
+   "entry": "d60ee1d096801e69cc8f1bad8787e3a168ae85e1716624d973aefb172d4363c9",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Die Begegnungsfolgen waren bereits abgewiesen. Die neue Ablehnung verweist präzise auf das nicht platzierte Gegenüber; außerhalb der Ablehnungsdiagnose bleibt die Szene gleich."
+  },
+  "rook-250#10": {
+   "entry": "6bc53756143afad47347b078b03401cbea9df232ad7494f09ffb68d2463fbfe7",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "rook-250#12": {
+   "entry": "438881c5ce0ea4545229fad54057cbe976d3bf7082e679dea46221e67fcfeef3",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "rook-250#13": {
+   "entry": "4460613c2b05fa0a86ab686bb07ead2e359fbfd6a5a99d3fc7e878ff877597cf",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "rook-250#14": {
+   "entry": "66c73739676af4f48dc639e00b3429a2116d54fe6ca32372f6904146d0a29d83",
+   "reason": "X-Systemvertrag für stop:0/arrive.seq; beim erfolgreichen freien Suchschritt zusätzlich genau eine optionale Zeile zur Belegsequenz result_delta. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu. Der neue search.outcome verweist auf f.t7.m14.d1.1, die tatsächlich gesuchten und am Brückenstandort gebuchten Stiefelspuren; weitere Beifunde bleiben unabhängig."
+  },
+  "rook-250#15": {
+   "entry": "f84f999c61cb99e832755de9ef47413e47b5fbc2c1766d0a8a789a60ca492c2f",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "rook-250#16": {
+   "entry": "404e80f3e2d384e7728fbc65f9c9695cccfb1b3ecfcbdaca6e7da42a138db074",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu. Die Begegnungsfolgen waren bereits abgewiesen. Die neue Ablehnung verweist präzise auf das nicht platzierte Gegenüber; außerhalb der Ablehnungsdiagnose bleibt die Szene gleich."
+  },
+  "rowan-244#62": {
+   "entry": "cd06031fbc2468d3778ac88d396387a0e6de59f9ef994b754f8d22323c019a25",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "rowan-244#68": {
+   "entry": "3bab843b8a48d5b20f71573251274298d71de531f9e46b15545ed3ef7729cc10",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "rowan-244#70": {
+   "entry": "2366429d372d69fb9d7a0ae334c80d614f0fb0c921f6ad87e8ca3b3f5aa3f2fd",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "rowan-244#74": {
+   "entry": "5972b36f4f912d1388d8c38033250ccdbe7dce658ec78c3c498c6ac516d7d63f",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "rowan-244#76": {
+   "entry": "417bb29b03ea0b3023fe51ca0b45ec1a18b20b347b97987c2116966893bc8b3c",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "rowan-244#78": {
+   "entry": "e5edd162853c4fcdc6b15ad7a18b5735fab550d95ec3fd0786a10a9a7483a082",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "rowan-244#80": {
+   "entry": "dfa34d6b23541bd4a32058ffbf808a89fb28be4348bf104c30897ffbb8dba0ca",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "rowan-244#82": {
+   "entry": "0def65d9b117d84fa23709f70894f77af50421872d17b59fb233b7fabfeeb943",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "rowan-244#86": {
+   "entry": "fde7de52bd668bf02011439ab99adbd84696ec9b554e9ee00ea1bb9965dc4513",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "s-232#109": {
+   "entry": "2f6019f1e634e5b027bbee5d70ac471b9d18a167a9f71ca1fcee161a6d4831a0",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "s-232#111": {
+   "entry": "2f6019f1e634e5b027bbee5d70ac471b9d18a167a9f71ca1fcee161a6d4831a0",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "s-232#113": {
+   "entry": "fe2a6ea2e716d478368a7a11eb81e36060a822b7074b131b87dd23cca812e335",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "s-232#114": {
+   "entry": "494054a6b7ce24ea14311c07eb1d53da61d1075e64230408a4763e2f9ea638ad",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "s-232#115": {
+   "entry": "1a7af7017e168410184bef2aaee36aa9ff2f6e2cc6716b4e6b0d85dde2502a53",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "s-232#116": {
+   "entry": "dc64559fd314c266549227a3b6dd003cbdfa593e5ec80d6f1dd54453289409aa",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "s-232#117": {
+   "entry": "2f3c2964e7baf88553319571e72e28d4ffd31b10280c9d54b201acbf0591ccf7",
+   "reason": "Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "s-232#118": {
+   "entry": "6e9959e6e68a2f05f053509610c9c3391c54be2c48702412dd5365b5d686c9e4",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Der Fold ordnet die gespeicherte Suche ihrem ursprünglichen Handlungsschritt 1 zu."
+  },
+  "sage-248#94": {
+   "entry": "ba6f005dd98645933d61fa9550bb4c85b099950abbed2bfd7ca7158d3e7f7410",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "sage-248#96": {
+   "entry": "c4ead380d53f0ccaf50a246c5dbd5bf671c26da9b1a4f97e9ecc130cc8780efc",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "sage-248#98": {
+   "entry": "7f6b0072d72c8fac61d9d0501d7c26248c77790212f363450e61c74bc034718c",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "sage-248#100": {
+   "entry": "90bd5e53206e711778efd507fd1fc016994805d5561370a368532f3e122e7a78",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "sage-248#102": {
+   "entry": "23d5200a8887b3781d5d100a8f2a084e20ba9a6be8a50ec3d25c0e52725dbe74",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "sage-248#106": {
+   "entry": "95f99b5abe916a50a2ddfc67f47ef46bc7307b8409aac9ddc9d748323fa8d5a3",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "sage-248#110": {
+   "entry": "89bc3b3a11fc94bb3b8068dbd78cc6a2fa305d7f1c8ab6371f4ca44e04ccd0f0",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "slate-242#44": {
+   "entry": "d3d4556a988b029cd6030e66cf62711a96cc14860d106c24e2f84d9269eb82de",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "vale-242#20": {
+   "entry": "4abce656f01b34af042c1f6d2e329095bf6a6c920ebc2df53d4b92307303e894",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "vale-242#22": {
+   "entry": "807b8d463dba801fffa90239a354625b559c9d46c9cae648a2b9caab58cb3895",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "vale-242#28": {
+   "entry": "e0c53dacda3e26e28d063c224067190297a8eaedf9260a2ebea267798779211b",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "vale-242#30": {
+   "entry": "4a140e00d3d82bd029b4de2c1a2eb61607720c108e74311339423553b3f8f4bf",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "vale-242#32": {
+   "entry": "7d481d7c7d946182a159b36a4a42b1485487a105cc2b2ee5a827100ee5f52fa8",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "vale-242#36": {
+   "entry": "aed0fe2ef6af5c172f40e8d695f989aeabf39e5e739a58bef435e540d30584aa",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "vale-242#38": {
+   "entry": "3386b068a5cbe525805b79185fddaf2303ee57062248d677750897ae4ab083d0",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "vale-242#40": {
+   "entry": "05586907aed59b1bb49c0c651101ef9001cb0f00150950b5d32ca13cb193186c",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "vale-242#42": {
+   "entry": "b14e7cb54da8e389e252151b9944b73d2ec4857f08b251b55d4235b61de4945c",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "vale-242#44": {
+   "entry": "5e900f468b607c6c6fd9bd57f05c631bc54ceaaeee24fc8fdf0c6bafba3bcee5",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "willow-247#80": {
+   "entry": "82611894ddb428e8523c733edbda50031946b4292a5afdb35fc9252ecfb937a2",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "willow-247#82": {
+   "entry": "427433ae1efeb8f31c66989e55f95fa53607b407101cf1c8a7817c031b6d2f83",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "willow-247#84": {
+   "entry": "dcafc9b59567d6bbb85f5e48b64175e6c9f9440a07aa7e9910f14530606f827c",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "y-234#40": {
+   "entry": "14e382e5067a0fce0f204d5c91c670cfcc900e879325c90064b49a319ad913df",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "y-234#42": {
+   "entry": "1f13e5c772b34f495e8c561590deb5cd7c2bee6992fd084872b42b6c4ad15db1",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene."
+  },
+  "vale-242#24": {
+   "entry": "f5ae2d11417c99ef0c3cfffeea194a4028c42983374f77d1c5bc48336ff4e75a",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Bekannter Einzelfall: die Halle sowie Ossen, Garrick und der Schreiber werden erreicht. Beiden archivierten Partei-Deltas fehlt act; deren Ablehnung bleibt bestehen.",
+   "known_error": true
+  },
+  "vale-242#34": {
+   "entry": "5bfd92ffcf48892026e08cdccb9238902c32bb0bf3342976520b3a7a4a000b84",
+   "reason": "Volltextvergleich: im X-Systemauftrag ersetzt der Vertrag für stop:0/arrive.seq den früheren Satz zur Deltaszene. Bekannter Einzelfall: L1/S2, Ossen und zwei Engine-Skelette sind gebucht. Geschützte Vertragsangabe, unzulässiges aware im Spawn, abhängige Wahrnehmung und unpassende Parteivereinbarung bleiben abgewiesen.",
+   "known_error": true
+  }
+ }
 }

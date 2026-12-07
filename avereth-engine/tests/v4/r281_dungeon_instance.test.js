@@ -19,6 +19,7 @@ import { loadProductContent } from '../helpers.js';
 import { campaign, say, walk, delve, hero, fightAll, living, inject, linesOf, lastUser, slotDelta, GO, CATA } from './patch8_lib.js';
 import { catalogLines, occupancy, applyLivingEvent } from '../../src/v4/living.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
+import { availableActions, validateActionSelection } from '../../src/action_input.js';
 import * as Validate from '../../src/validate.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
@@ -170,6 +171,66 @@ test('ENT-346 B1: a wandering minion he got away from stays at the place it met 
     });
 });
 
+test('a confirmed return needs no new sighting of the known living roster; a refused trip, absence and another room do not restore targets', async () => {
+    await withForce(QUIET, async () => {
+        const g = await delver();
+        await walk(g, CATA, { text: '*I go to the Old Crown Catacombs*', prose: 'The chapel.' });
+        await delve(g, 'First gallery');
+        const originals = [...slotOf(g, 'bones').entities];
+        const survivors = await killOneAndFlee(g, originals);
+        const observer = survivors[0];
+        await walk(g, CATA, { text: '*I go back to the chapel*', prose: 'The chapel.' });
+        const atGate = structuredClone(g.chat);
+        const hp = g.state().entities[observer].profile.hp;
+        const choice = { id: 'target', kind: 'attack', skill: 'mage.flame_lance', target: observer };
+        for (const [label, change, expected] of [
+            ['standing', null, true],
+            ['departed', { left: { at: S1, standing: false } }, false],
+            ['in a different room', { left: { at: CATA, standing: true } }, false],
+            ['expired', { expired: { dungeon: CATA, instance: 'l1c1', cycle: 2 } }, false],
+            ['surrendered', { surrendered_to: 'pc' }, false],
+            ['fled', { fled: { encounter: 'earlier' } }, false],
+            ['only seen across a threshold', { sight_at: CATA }, false],
+        ]) {
+            g.chat = structuredClone(atGate);
+            if (change) inject(g, [{ t: 'entity.updated', d: { id: observer, set: change } }]);
+            const before = g.state();
+            assert.equal(availableActions(before, content).targets.some(t => t.id === observer), false, label);
+            const back = await walk(g, S1, { text: '*I go back into the first gallery*', prose: 'He enters the first gallery.' });
+            const state = foldChat(JSON.parse(JSON.stringify(g.chat))).state;
+            assert.equal(state.scene.at, S1);
+            assert.equal(state.scene.present.includes(observer), expected, label);
+            assert.equal(availableActions(state, content).targets.some(t => t.id === observer), expected, label);
+            assert.equal(validateActionSelection(choice, state, content).ok, expected, label);
+            assert.equal(state.entities[observer].profile.hp, hp);
+            assert.ok(!state.scene.present.includes(originals[0]), 'the killed skeleton stays dead');
+            assert.deepEqual(['entity.created', 'xp.changed', 'object.created', 'encounter.started'].flatMap(type => of(back, type)), []);
+            assert.equal(foldChat(g.chat, atGate.length).state.scene.at, CATA);
+        }
+        // A visible group can still receive its narrated range. Walking away or being hidden
+        // when he leaves removes the authority for a later automatic return, without killing it.
+        for (const hidden of [false, true]) {
+            g.chat = structuredClone(atGate);
+            const farther = { ...byKind(slotOf(g, 'bones'), survivors.length), band: 'LONG' };
+            await walk(g, S1, { text: '*I go back into the first gallery*', deltas: [farther], prose: 'He enters the first gallery. Skeletons stand far away.' });
+            assert.equal(g.state().scene.positions[observer].band, 'LONG');
+            if (hidden) inject(g, [{ t: 'scene.concealed', d: { ids: [observer] } }]);
+            else {
+                await say(g, '*I watch the skeleton*');
+                await g.reply('The skeleton leaves.', { expected: {}, deltas: [{ seq: 1, type: 'leave', who: observer }] });
+            }
+            await walk(g, CATA, { text: '*I go back to the chapel*', prose: 'The chapel.' });
+            assert.equal(g.state().entities[observer].left.standing, false);
+            await walk(g, S1, { text: '*I go back into the first gallery*', prose: 'He enters the first gallery.' });
+            assert.ok(!g.state().scene.present.includes(observer));
+        }
+        g.chat = structuredClone(atGate);
+        await walk(g, S1, { text: '*I go back into the first gallery*', arrived: false, prose: 'He stays at the chapel.' });
+        assert.equal(g.state().scene.at, CATA);
+        assert.ok(!g.state().scene.present.includes(observer));
+    });
+});
+
 test('ENT-347 B2: the reset expires the survivor of the renewed level: one note, no death, flight, surrender, loot, XP or clear; no danger on the way through its room, no roster, no return by its kind', async () => {
     await withForce(QUIET, async () => {
         const g = await delver();
@@ -177,8 +238,7 @@ test('ENT-347 B2: the reset expires the survivor of the renewed level: one note,
         await delve(g, 'First gallery');
         const bones = structuredClone(slotOf(g, 'bones'));
         const [survivor] = await killOneAndFlee(g, bones.entities);
-        const before = structuredClone(g.state().entities[survivor]);
-        // on into the second part and its encounter, then back past the first gallery and out (the story leaves it unseen)
+        // Walk back past the witnessed survivors in the first gallery and out before the reset.
         await delve(g, 'Second gallery');
         await fightAll(g);
         assert.equal(g.state().scene.at, S2);
@@ -186,6 +246,7 @@ test('ENT-347 B2: the reset expires the survivor of the renewed level: one note,
         await arrive(g, S1, 'He crosses the first gallery quickly.');
         await walk(g, CATA, { text: '*I go out to the chapel*', prose: 'The chapel.' });
         await walk(g, 'loc.alderwatch', { text: '*I go back to Alderwatch*', prose: 'Alderwatch.' });
+        const before = structuredClone(g.state().entities[survivor]);
         days(g, 4);
         const i = g.chat.length;
         await walk(g, CATA, { text: '*I go to the catacombs again*', prose: 'The chapel again.' });

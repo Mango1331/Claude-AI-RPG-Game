@@ -359,18 +359,35 @@ export function standsAt(s, id, sl = null) {
  * remaining individuals (not dead, fled, surrendered or expired) stand at this place, apart from him: [{root, floor,
  * slot, ids}]. Nothing is placed or rolled; these are the same individuals with their HP, wherever he left them.
  */
-export function openEncountersAt(s, root, place) {
+export function openEncountersAt(s, root, place, includePresent = null) {
     const x = livingOf(s, root);
     if (!x || !place) return [];
     const out = [];
     for (const [n, run] of Object.entries(x.run.floors)) {
         for (const sl of run.slots) {
             if (!slotMet(sl) || sl.taken || resolved(s, sl)) continue;
-            const ids = sl.entities.filter((id) => !DONE(s, id) && !expiredOf(s, id) && !s.scene.present.includes(id) && standsAt(s, id, sl) === place);
+            const ids = sl.entities.filter(id => !DONE(s, id) && !expiredOf(s, id)
+                && (!s.scene.present.includes(id) || includePresent?.has(id))
+                && s.entities[id].left?.standing !== false && standsAt(s, id, sl) === place);
             if (ids.length) out.push({ root, floor: Number(n), slot: sl, ids });
         }
     }
     return out;
+}
+/** A known individual can be placed without a new sighting only when it was actually left
+ * standing in this room. Older fight records also identify exactly whom he left alive. */
+export function witnessedOccupants(s, root, place) {
+    if (!insideOf(s, root) || s.scene.at !== place) return [];
+    const floor = floorAt(s, place);
+    return openEncountersAt(s, root, place).filter(encounter => encounter.floor === floor)
+        .flatMap(encounter => encounter.ids).filter(id => {
+            const foe = s.entities[id];
+            if (foe.sight_at || foe.left?.at !== place || s.scene.concealed?.includes(id)) return false;
+            if (foe.left.standing != null) return foe.left.standing;
+            // Legacy flight saved both separation and the combat witnesses, but no explicit standing flag.
+            return foe.wary?.minute === foe.left.minute && !!foe.wary.encounter && s.memories.some(memory =>
+                memory.id === `m.${foe.wary.encounter}` && memory.fight?.fates?.[id] === 'survived');
+        });
 }
 /** The next encounter of a level nobody has met (in order; a guard or boss only once the rest of its level is resolved). */
 function nextWaiting(s, run) {
@@ -477,7 +494,7 @@ export function nextSlot(s, d, floor, section = null) {
 }
 
 /** The slot a creature the reply brings in fills: the one the engine placed ahead (by its ref, else by its kind there). */
-export function slotForNew(s, content, d, arrivedAt, prose = '') {
+export function slotForNew(s, content, d, arrivedAt, prose = '', returned = null) {
     const root = trueDungeonOf(s, arrivedAt || s.scene.at);
     const x = livingOf(s, root);
     if (!x) return null;
@@ -490,7 +507,7 @@ export function slotForNew(s, content, d, arrivedAt, prose = '') {
     // HP and status, by the roster alone; never new ones beside them (until .280 only the exact ref, which no catalog
     // named, reached them; their kind was refused as dungeon_foe). Newcomers (more) and a creature shown as no foe are not them.
     if (d.present !== false && d.more !== true && d.threat !== false) {
-        const open = openEncountersAt(s, root, arrivedAt || s.scene.at)
+        const open = openEncountersAt(s, root, arrivedAt || s.scene.at, returned)
             .filter((o) => o.floor === floor && (o.slot.anchor === d.anchor || (!!d.species && normText(o.slot.species) === normText(d.species))));
         const named = open.filter((o) => normText(d.ref) === normText(o.slot.ref) || (o.slot.name && normText(d.ref) === normText(o.slot.name)));
         const one = named.length === 1 ? named[0] : open.length === 1 ? open[0] : null;

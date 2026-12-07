@@ -998,6 +998,8 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
             const companion=enc.line && !!enc.participation[c.id];
             const lost=companion && (!!pcC.current.escaped !== !!c.current.escaped);
             if (lost || !companion && (c.current.escaped || (cPath && pcC.current.escaped && c.side === 'hostile' && s.scene.present.includes(c.id)))) {
+                const leftStanding = cPath && s.entities[c.id]?.slot && pcC.current.escaped && !c.current.escaped
+                    && !s.scene.concealed.includes(c.id);
                 emit({ t: 'scene.left', d: { id: c.id } });
                 // 4.3.0-c.6.6.6: one that fled the fight itself is driven off, as the engine saw it (src/v4/guild.js defeatTally)
                 if (cPath && c.current.escaped && !companion) {
@@ -1010,7 +1012,11 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
                 }
                 // Patch 5 (review): where it got away, or where he got away from it, is where it may be met again
                 // (src/v4/world.js nearby)
-                if (s.entities[c.id]?.kind === 'creature') emit({ t: 'entity.updated', d: { id: c.id, set: { left: { at: s.scene.at, minute: s.clock.minute, turn: s.turn, leg: false } } } });
+                if (s.entities[c.id]?.kind === 'creature') {
+                    const left = { at: s.scene.at, minute: s.clock.minute, turn: s.turn, leg: false };
+                    if (s.entities[c.id].slot) left.standing = !!leftStanding;
+                    emit({ t: 'entity.updated', d: { id: c.id, set: { left } } });
+                }
             } else if (s.scene.present.includes(c.id)) emit({ t: 'scene.position', d: { id: c.id, band: c.current.band, cover: c.current.cover } });
             if (c.current.surrendered) emit({ t: 'entity.updated', d: { id: c.id, set: { surrendered_to: 'pc' } } });
         }

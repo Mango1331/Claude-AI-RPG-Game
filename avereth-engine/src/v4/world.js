@@ -61,7 +61,7 @@ import { freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gea
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
 import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
-import { entranceOf, sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
+import { entranceOf, sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, witnessedOccupants, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
 import { refusedCreatureInThread, unbookedDungeonThreat } from './run9_evidence.js';
 import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
 import { forcedRelocation, visualDetail, narratedEvent, narratedSummary } from './narration_evidence.js';
@@ -780,6 +780,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         unseenGroup = { ids: [...ids], ambush: !seen };
         if (!seen) emit({ t: 'scene.concealed', d: { ids: [...new Set([...(s.scene.concealed || []), ...ids])] } });
     };
+    const returnedFoes = new Set(); // the existing occupants admitted on this visit
     const namedHere = new Set(); // Patch 4: the creatures an entry of this answer named (new, returning or named again)
     const cap = s.encounter ? content.rules.time.combat_cap_min : auth.timeCap ?? content.rules.time.default_cap_min;
     // Prototype C (auth.c): the minutes the engine already booked for this turn's activities count as used; the
@@ -1160,7 +1161,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (!corrections.includes(fix)) corrections.push(fix);
                 return [];
             }
-            hit = slotForNew(s, content, d, s.scene.at, prose);
+            hit = slotForNew(s, content, d, s.scene.at, prose, returnedFoes);
         }
         if (hit?.existing) {
             // .281 (ENT-346): by its roster at this place (hit.ids), else the whole encounter's
@@ -1175,7 +1176,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 return ids;
             }
             const here = ids.filter((id) => {
-                if (s.scene.present.includes(id)) return true; // an explicit enter/arrival already moved it
+                if (s.scene.present.includes(id)) {
+                    if (returnedFoes.has(id) && d.band && d.band !== s.scene.positions[id]?.band)
+                        emit({ t: 'scene.position', d: { id, band: d.band } });
+                    return true;
+                }
                 const e = s.entities[id];
                 const at = e.left?.at || e.at || hit.slot.at;
                 const meetingReserved = !sightAt && !hit.slot.at && e.sight_at === hit.root && aheadSlot(hit);
@@ -2482,7 +2487,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // who walks off is not waiting at this place when Alaric comes back
                 if (s.entities[who]?.at && !s.scene.present.includes(who)) emit({ t: 'entity.updated', d: { id: who, set: { at: null } } });
                 // Patch 5: a creature that goes off stays in the area it left for a while (newEntity: the same one again)
-                if (s.entities[who]?.kind === 'creature' && !s.scene.present.includes(who)) emit({ t: 'entity.updated', d: { id: who, set: { left: { at: s.entities[who].sight_at || s.scene.at, minute: s.clock.minute, turn: s.turn, leg: false } } } });
+                const creature = s.entities[who];
+                if (creature?.kind === 'creature' && !s.scene.present.includes(who)) {
+                    const left = { at: creature.sight_at || s.scene.at, minute: s.clock.minute, turn: s.turn, leg: false };
+                    if (creature.slot) left.standing = false; // it walked away; this is only its last sighting
+                    emit({ t: 'entity.updated', d: { id: who, set: { left } } });
+                }
                 break;
             }
             case 'position': {
@@ -4552,7 +4562,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (who === 'pc' || party.includes(who) || e?.status === 'dead') continue;
             // Patch 5: a living creature he leaves behind stays where it was (entity.left): the story may show the same
             // ones again there, never unhurt copies of them (newEntity)
-            if (e?.kind === 'creature') emit({ t: 'entity.updated', d: { id: who, set: { left: { at: e.sight_at || from, minute: s.clock.minute, turn: s.turn, leg: id === from } } } });
+            if (e?.kind === 'creature') {
+                const left = { at: e.sight_at || from, minute: s.clock.minute, turn: s.turn, leg: id === from };
+                if (e.slot) left.standing = !s.scene.concealed.includes(who) && !e.sight_at;
+                emit({ t: 'entity.updated', d: { id: who, set: { left } } });
+            }
             if (e?.kind !== 'npc' || e.at === from) continue;
             emit({ t: 'entity.updated', d: { id: who, set: { at: from } } });
         }
@@ -4592,6 +4606,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // .282 K8 (GPT-281-E3-04): a part he knew before the level renewed, where the engine placed its encounter of this
             // turn for the instance that stands: the encounter is there when the story does not bring it (as in a new part)
             freshPart = id;
+        }
+        // The known roster tells the narrator exactly who remains here. The same receipt
+        // supplies local targets at the ordinary encounter distance until the report places them.
+        returnedFoes.clear();
+        if (explicitTravel && id !== from && dun && !s.encounter) {
+            for (const who of witnessedOccupants(s, dun, id)) {
+                returnedFoes.add(who);
+                emit({ t: 'scene.entered', d: { id: who, band: 'MEDIUM' } });
+            }
         }
         // who travelled with him arrives with him
         for (const who of party) emit({ t: 'scene.entered', d: { id: who, band: 'SHORT' } });

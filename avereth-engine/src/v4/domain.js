@@ -449,7 +449,8 @@ export function applyDomainEvent(state, e) {
                 if (open.turn !== state.turn || open.at !== state.scene.at || !state.scene.present.includes(open.seller) || state.entities[open.seller]?.status === 'dead')
                     throw new Error(`payment card ${d.id} is no longer payable here`);
                 const quote = d.status === 'accepted' && paidServiceQuote(state, open);
-                if (quote) quote.status = 'accepted';
+                if (quote) applyDomainEvent(state, { t: 'offer.closed', d: { id: quote.offer.id, status: 'accepted',
+                    ...(quote.offer.lines.length > 1 ? { lines: [quote.line.id] } : {}) } });
             }
             state.decisions = state.decisions.filter((x) => x.id !== d.id);
             break;

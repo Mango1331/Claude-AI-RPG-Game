@@ -7,7 +7,7 @@
 // (P0/S0: json_schema is accepted but not enforced by the provider; plain JSON was 30/30 valid).
 import { O, S, B, I, E, A, N, REF, validate } from './schema.js';
 import { extractJsonObject } from './json.js';
-import { payArgument, playerPrice } from './finance_evidence.js';
+import { payArgument, playerPrice, findQuote, sentenceOf } from './finance_evidence.js';
 import { coinEvidence } from '../economy.js';
 
 export function commandVocabFor(vocab, privateQuests = true) {
@@ -275,6 +275,36 @@ export function interpreterSchema(vocab, catalog, { toless = false } = {}) {
 // incomplete amount goes back to the one repair with both readings; missing evidence is no error here: the handler then
 // treats the number as unproven (no payment, no limit, no price consent), never as given.
 const PRICE_FIELDS = { buy: 'max_cp', sell: 'min_cp', 'offer.accept': 'agreed_cp' };
+// A model may repeat the price in the wrong denomination or omit the redundant action quote.
+export function resolvePayment(c, message, currency, catalog) {
+    if (c?.type !== 'pay' || !message || !currency || !Number.isInteger(c.amount_cp) || !c.money?.quote) return;
+    let quote = c.quote;
+    if (quote == null) {
+        const at = findQuote(message, c.money.quote);
+        if (at.state !== 'found') return;
+        const span = sentenceOf(message, at.start, at.end);
+        quote = message.slice(span.start, span.end).trim();
+    }
+    const present = (catalog?.present || []).map(p => ({id:p.id, names:[p.handle,p.label,p.name].filter(Boolean)}));
+    const exact = payArgument(message, { ...c, quote, amount_cp: null }, { content: { rules: { currency } }, present, directOnly: true });
+    if (exact.state === 'verified' && exact.act === 'outgoing' && Number.isSafeInteger(exact.cp) && exact.cp > 0) {
+        // A corrected amount cannot validate a model-invented purpose (notably a canonical fee).
+        // Keep the player's actual purpose or let the existing decision/offer supply its own.
+        if (c.for && exact.source) {
+            const scope = sentenceOf(message, exact.source.start, exact.source.end);
+            const tail = message.slice(exact.source.end, scope.end).split(/[,;—–]/)[0];
+            const named = tail.match(/\bfor\s+(.+)/i)?.[1].trim();
+            const payee = [c.recipient_quote, ...(present.find(p => p.id === c.to)?.names || [])].some(name =>
+                named && name && named.toLowerCase() === name.toLowerCase());
+            const purpose = payee ? null : named;
+            if ((purpose || c.amount_cp !== exact.cp || !c.quote) && findQuote(purpose || message, c.for).state !== 'found')
+                c.for = purpose || null;
+        }
+        c.quote = quote;
+        c.amount_cp = exact.cp;
+    }
+}
+
 export function amountErrors(commands, currency, catalog = {}, message = null) {
     const errors = [];
     if (!currency) return errors;
@@ -345,6 +375,7 @@ export function parseInterpretation(answer, vocab, catalog, { currency = null, t
             // it is read as the plain pay it also is
             if (c.type === 'pay') delete c.confirmation;
             softMoney(c);
+            resolvePayment(c, text, currency, catalog);
         }
     }
     const errors = validate(value, interpreterSchema(vocab, catalog));

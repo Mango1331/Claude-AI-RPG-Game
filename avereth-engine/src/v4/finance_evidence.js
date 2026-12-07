@@ -397,7 +397,7 @@ const label = (n) => String(n || '').toLowerCase().split(',')[0].replace(/^the\s
  * someone else or another amount. A payment verb alone without money ("I pay for the room") is `act: will` with
  * state missing: a known obligation may give its price, never an invented one.
  */
-export function payArgument(message, c, { content, present = [] } = {}) {
+export function payArgument(message, c, { content, present = [], directOnly = false } = {}) {
     const raw = String(message ?? '');
     const quoteAt = typeof c?.quote === 'string' ? findQuote(raw, c.quote) : { state: 'missing' };
     const within = quoteAt.state === 'found' ? quoteAt : null;
@@ -405,7 +405,10 @@ export function payArgument(message, c, { content, present = [] } = {}) {
     const others = present.filter((p) => p.id !== c?.to).flatMap((p) => p.names.map(label)).filter((n) => n.length >= 3 && !payee.includes(n));
     const recipientWords = String.raw`(?:him|her|them|you|it|${[...payee, ...others].map((n) => escape(n).replace(/\s+/g, '\\s+')).join('|') || 'x^'}|the\s+[a-z'-]+(?:\s+[a-z'-]+)?)`;
     // the particles of the same verbs ("hand over", "pay back", "give back") belong to them; no further verbs
-    const CORE = new RegExp(String.raw`${LEAD}${GIVING}\s+(?:(?:back|over)\s+)?(?:${recipientWords}\s+)?(?:(?:back|over)\s+)?${DET}$`, 'i');
+    // When replacing a model's amount, the complete source sentence must itself start
+    // with an affirmative payment. A quoted fragment inside a question or refusal cannot authorize it.
+    const start = directOnly ? String.raw`^[\s"'“”*]*` : '';
+    const CORE = new RegExp(String.raw`${start}${LEAD}${GIVING}\s+(?:(?:back|over)\s+)?(?:${recipientWords}\s+)?(?:(?:back|over)\s+)?${DET}$`, 'i');
     const money = c?.money && typeof c.money === 'object' ? c.money : null;
     const actText = within ? raw.slice(within.start, within.end) : String(c?.quote || '');
     if (!within) return { state: EVIDENCE.MISSING, act: 'unclear', cp: null, reason: 'no_action_anchor' };
@@ -441,13 +444,14 @@ export function payArgument(message, c, { content, present = [] } = {}) {
         // .180 (P2-1, batch 12./13.11.2026 Rogue T5) also coin counted out and laid down there in the same clause: "I count
         // out two silver and slide them across the counter", "count out two silver onto the desk"
         const SURFACE = String.raw`(?:down\s+)?(?:on|onto|across|over)\s+(?:the|his|her|their)\s+(?:counter|desk|table|bar|board|ledger|tray)\b`;
-        const layBefore = new RegExp(String.raw`${LEAD}(?:put|puts|putting|place|places|placing|lay|lays|laying|set|sets|setting|push|pushes|pushing|slide|slides|sliding)\s+${DET}$`, 'i').test(before);
+        const layBefore = new RegExp(String.raw`${start}${LEAD}(?:put|puts|putting|place|places|placing|lay|lays|laying|set|sets|setting|push|pushes|pushing|slide|slides|sliding)\s+${DET}$`, 'i').test(before);
         // his own counting, never someone he asks to count ("I ask her to count out …")
-        const countBefore = new RegExp(String.raw`(?:^|["“*(]|\b(?:i|we|then|and)\s)\s*(?:(?:'ll|will|now|then|just|quickly|carefully|slowly)\s+)*(?:count|counts|counting)\s+out\s+${DET}$`, 'i').test(before);
+        const countBefore = new RegExp(String.raw`${start}(?:^|["“*(]|\b(?:i|we|then|and)\s)\s*(?:(?:'ll|will|now|then|just|quickly|carefully|slowly)\s+)*(?:count|counts|counting)\s+out\s+${DET}$`, 'i').test(before);
         const onSurface = new RegExp(String.raw`^\s*${SURFACE}`).test(after);
         const thenLaid = new RegExp(String.raw`^\s*,?\s*(?:and\s+(?:then\s+)?|then\s+)(?:put|puts|place|places|lay|lays|set|sets|push|pushes|slide|slides)\s+(?:them|it)\s+${SURFACE}`).test(after);
         const laid = ((layBefore || countBefore) && onSurface) || (countBefore && thenLaid);
-        let kind = CORE.test(before) || HANDING.test(before) || laid ? 'outgoing' : 'unclear';
+        const hands = directOnly ? new RegExp(start + HANDING.source, 'i') : HANDING;
+        let kind = CORE.test(before) || hands.test(before) || laid ? 'outgoing' : 'unclear';
         // Positive argument boundary, not a blacklist of goods/material names. OR282-A01: the payment's own purpose, as
         // the command names it, may stand right after the money ("pay the two silver registration fee" for the
         // registration fee): it is what the coin is for, no other goods
@@ -468,6 +472,8 @@ export function payArgument(message, c, { content, present = [] } = {}) {
         // the act pays someone else who is present and named, not the payee
         const actLow = act.toLowerCase();
         if (kind === 'outgoing' && others.some((n) => new RegExp(`\\b${escape(n)}\\b`).test(actLow)) && !payee.some((n) => new RegExp(`\\b${escape(n)}\\b`).test(actLow))) kind = 'other';
+        if (directOnly && (raw[sentence.end] === '?' || openConditionNear(raw, at.start, at.end)
+            || coinEvidence(raw.slice(sentence.start, sentence.end), content).sums?.some(s => s.cp !== lit.cp))) kind = 'unclear';
         if (lit.state !== EVIDENCE.VERIFIED) return { state: lit.state, act: kind, cp: null, reason: lit.reason };
         if (Number.isInteger(c?.amount_cp) && lit.cp !== c.amount_cp) return { state: EVIDENCE.CONTRADICTED, act: kind === 'outgoing' ? 'other' : kind, cp: lit.cp, reason: 'amount_differs' };
         return { state: EVIDENCE.VERIFIED, act: kind, cp: lit.cp, reason: lit.reason, source: { start: at.start, end: at.end } };

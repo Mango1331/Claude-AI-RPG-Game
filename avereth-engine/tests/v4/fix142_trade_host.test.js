@@ -122,6 +122,7 @@ test('A confirmed payment closes only its own contemporaneous plain service quot
     const {nativePay} = await import('../../src/v4/native_pay.js');
     const {applyEvent} = await import('../../src/state.js');
     const g = await shop(), base = g.state(), seller = ODO(g), at = base.scene.at, turn = base.turn;
+    base.places[at].name += ' on the Aldwater';
     const card = {id:'dec.pay.test', kind:'payment', route:'free', state:'needs_confirmation', seller, at, turn, amount_cp:2, what:'the return crossing', source:{message:49,seq:1,input_hash:'consent'}};
     const service = {id:'l1', what:'return crossing of the Aldwater', kind:'service', service:'other', qty:1, price_cp:2, terms:'firm', evidence:{source_reference:{message:50}}};
     const quote = {id:'offer.ferry.test', seller, at, turn, status:'open', lines:[service]};
@@ -150,4 +151,94 @@ test('An unreadable quoted amount identifies the supported currency in the faile
     const {notExecutedCause} = await import('../../src/v4/runtime.js');
     assert.match(notExecutedCause({plan:{error:'pay seq 1: the money "twopence" is no single amount in his message (no_amount); quote his exact coin words, or null when he names none'}}) || '', /copper, silver or gold/i);
     assert.equal(notExecutedCause({plan:{error:'no target'}}), null);
+});
+
+test('K finance binds offer, goods, seller, quantity and exclusions to the actual order at a shared counter', async () => {
+    const {bookPurchase, pricePositions} = await import('../../src/v4/trade.js');
+    const {applyEvent} = await import('../../src/state.js');
+    const g = await shop(), base = g.state(), odo = ODO(g), mira = 'npc.mira';
+    base.entities[mira] = { ...base.entities[odo], id: mira, name: 'Mira', known_name: 'Mira' };
+    base.scene.present.push(mira);
+    const line = (id, what) => ({ id, what, kind: 'goods', qty: 1, price_cp: 2, terms: 'firm' });
+    const offer = (id, seller, lines) => ({ id, seller, at: base.scene.at, turn: base.turn, status: 'open', lines });
+    const cloth = offer('offer.odo', odo, [line('l1','waxed thread'), { ...line('l2','bone needle'), qty: 6, price_cp: 12 }]);
+    const rope = offer('offer.mira', mira, [line('l1', 'hemp rope'), line('l2','waxed thread')]);
+    cloth.lines.push(line('l3','copper ring'), line('l4','silver ring'));
+    for (const o of [cloth, rope]) applyEvent(base, {t:'offer.created',d:{offer:o}});
+    const run = (selected, quote, rows, ok, source = quote) => {
+        const s = structuredClone(base), o = s.offers[selected.id], events = [];
+        const pick = pricePositions(o, rows.map(([id, units]) => ({id,units})));
+        assert.ok(!pick.error, pick.error);
+        const r = bookPurchase(s, e => { events.push(e); applyEvent(s,e); }, {offer:o, ...pick, content,
+            objectId: what => 'obj.' + what.replaceAll(' ', '_'), consent:{ type:'offer.accept', quote }, source });
+        assert.equal(!r.error, ok, quote + ' (' + r.error + ')');
+        assert.equal(s.entities.pc.sheet.coin_cp, base.entities.pc.sheet.coin_cp - (ok ? pick.cp : 0));
+        if (!ok) assert.deepEqual(events, []);
+    };
+    run(cloth, 'I buy the hemp rope.', [['l1',1]], false);
+    run(cloth, 'I buy the waxed thread from Mira.', [['l1',1]], false);
+    run(rope, 'I buy the waxed thread from Mira.', [['l2',1]], true);
+    run(cloth, 'I buy waxed thread and rope from Mira.', [['l1',1],['l2',1]], false);
+    run(cloth, 'I buy the bone needle and waxed thread from Odo.', [['l1',1],['l2',1]], true);
+    run(cloth, 'I buy the waxed thread.', [['l1',1]], false);
+    run(cloth, 'I buy three bone needles from Odo.', [['l2',1]], false);
+    run(cloth, 'I buy three bone needles from Odo.', [['l2',3]], true);
+    run(cloth, 'I buy the copper ring.', [['l4',1]], false);
+    run(cloth, 'I buy the copper ring.', [['l3',1]], true);
+    run(cloth, 'I buy three bone needles for at most five copper.', [['l2',3]], false);
+    run(cloth, 'I buy three bone needles for at most six copper.', [['l2',3]], true);
+    run(cloth, 'I buy the thread', [['l1',1]], false, 'I buy the thread from Mira, not Odo.');
+    run(rope, "I don't buy the hemp rope.", [['l1',1]], false);
+    run(rope, 'I already have a bone needle, but I buy the hemp rope.', [['l1',1]], true);
+    run(rope, 'I buy the hemp rope, without the waxed thread.', [['l1',1]], true);
+    run(rope, 'I buy the hemp rope, without the waxed thread.', [['l1',1],['l2',1]], false);
+});
+
+test('K finance settles just the separately priced service he paid; later sessions, packages, different scope and ambiguous duplicates remain payable', async () => {
+    const {nativePay} = await import('../../src/v4/native_pay.js');
+    const {applyEvent} = await import('../../src/state.js');
+    const g = await shop(), base = g.state(), seller = ODO(g), at = base.scene.at, turn = base.turn;
+    const card = {id:'dec.pay.engrave',kind:'payment',route:'free',state:'needs_confirmation',seller,at,turn,
+        amount_cp:3,what:'engraving my seal',source:{message:39,seq:1,input_hash:'consent'}};
+    const service = {id:'l1',what:'engraving my seal',kind:'service',service:'other',qty:1,price_cp:3,terms:'firm',
+        evidence:{source_reference:{message:40}}};
+    const paper = {...service,id:'l2',what:'waxed paper',kind:'goods',service:null};
+    const offer = (lines, fields = {}) => ({id:'offer.press',seller,at,turn,status:'open',lines,...fields});
+    const pay = (...offers) => {
+        const s = structuredClone(base);
+        for (const o of offers) applyEvent(s,{t:'offer.created',d:{offer:o}});
+        applyEvent(s,{t:'decision.opened',d:{decision:card}});
+        const paid = nativePay(s,content,'#pay '+card.id);
+        assert.equal(paid.paid,true);
+        paid.events.forEach(e=>applyEvent(s,e));
+        assert.equal(s.entities.pc.sheet.coin_cp,base.entities.pc.sheet.coin_cp-3);
+        assert.equal(nativePay(s,content,'#pay '+card.id).paid,false);
+        return s.offers['offer.press'];
+    };
+    const separate = pay(offer([service,paper]));
+    assert.equal(separate.status,'open');
+    assert.deepEqual(separate.lines.map(l=>l.id),['l2']);
+    assert.deepEqual(separate.settled.map(l=>[l.id,l.status]),[['l1','accepted']]);
+    for (const other of [offer([service,paper],{price_cp:3}), offer([{...service,what:'another engraving of my seal'}]),
+        offer([{...service,what:'my seal engraving'}]), offer([{...service,what:'engraving my seal tomorrow'}]), offer([{...service,condition:'after he brings the seal'}]),
+        offer([{...service,what:'engraving my brass seal'}]), offer([{...service,qty:2}]), offer([{...service,price_cp:4}])]) {
+        assert.equal(pay(other).status,'open');
+    }
+    assert.equal(pay(offer([service]),offer([service],{id:'offer.other'})).status,'open');
+    assert.equal(pay(offer([service])).status,'accepted');
+});
+
+test('K finance a compound cash amount authorizes exactly a payment card at that amount, once', async () => {
+    const { nativePay } = await import('../../src/v4/native_pay.js');
+    const { applyEvent } = await import('../../src/state.js');
+    const g = await shop(), before = coin(g), text = 'I hand Odo one silver and three copper for the engraving.';
+    await say(g,text,{seq:1,type:'pay',to:ODO(g),for:'the engraving',quote:text,amount_cp:103,
+        money:{quote:'one silver and three copper',currency_quote:null},recipient_quote:'Odo'});
+    const s = reloaded(g), card = s.decisions.find(d=>d.kind==='payment');
+    assert.equal(card?.amount_cp,13);
+    assert.equal(coin(g),before);
+    const paid = nativePay(s,content,'#pay '+card.id);
+    paid.events.forEach(e=>applyEvent(s,e));
+    assert.equal(s.entities.pc.sheet.coin_cp,before-13);
+    assert.equal(nativePay(s,content,'#pay '+card.id).paid,false);
 });

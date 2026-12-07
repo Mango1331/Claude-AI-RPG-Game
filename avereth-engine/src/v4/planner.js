@@ -34,7 +34,7 @@ import { dungeonOf, roomKnown } from './dungeon.js';
 import { settlementArea } from './movement.js';
 import { extractJsonObject } from './json.js';
 import { validate } from './schema.js';
-import { interpreterSystem, vocabularyText, catalogText, interpreterSchema, PLAIN_FORMAT, amountErrors, softMoney, financeHints, optionalArgs } from './interpret.js';
+import { interpreterSystem, vocabularyText, catalogText, interpreterSchema, PLAIN_FORMAT, amountErrors, resolvePayment, softMoney, financeHints, optionalArgs } from './interpret.js';
 import { travelFrame } from './travel_continuation.js';
 import { anchorQuote } from './agency.js';
 import { openGoals, goalText, inFight } from './growth.js';
@@ -660,6 +660,7 @@ export function parsePlan(answer, vocab, ctx, message) {
             Object.assign(c, { seq, type: 'other', what: quote, quote, ...(needs !== undefined ? { needs } : {}) });
         }
         const type = String(c.type ?? '');
+        resolvePayment(c, message, ctx.currency, ctx.catalog);
         if (type==='surrender' || type==='negotiation_answer') {
             const keys=type==='surrender'?['seq','type','target','terms','quote']:['seq','type','accept','quote'];
             if (!ctx.fight || !ctx.negotiationText || Object.keys(c).some(k=>!keys.includes(k)) ||

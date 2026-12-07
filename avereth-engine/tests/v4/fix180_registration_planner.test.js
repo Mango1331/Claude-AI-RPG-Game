@@ -372,3 +372,33 @@ test('.180 P2-3 failsoft: invalid planner answers (the ST smoke probe "{bad", a 
         assert.equal(g.state().scene.at, before.scene.at, bad);
     }
 });
+
+test('K finance reads a single outgoing payment from his actual sentence despite a wrong model conversion', async () => {
+    const g = hall();
+    const text = '"Please register me." I set two silver on the counter.';
+    await say(g, text, REGISTER('Please register me.'), PAY('I set two silver on the counter.', 'two silver', 200));
+    assert.deepEqual(g.requests, ['plan']);
+    assert.equal(member(g), true);
+    assert.deepEqual(debits(g), [-20]);
+    assert.equal(coin(g), 30);
+});
+
+test('K finance leaves questions, alternatives, conditions, third-party and negated payments unexecuted', async () => {
+    const texts = ['Do I pay two silver?', 'I pay two silver if the form is ready.', 'I do not pay two silver.',
+        'She pays two silver.', 'I pay two silver or three silver.', 'You pay me two silver.'];
+    for (const text of texts) {
+        const g = hall();
+        await say(g, text, PAY(text, 'two silver', 200));
+        assert.deepEqual(debits(g), [], text);
+        assert.equal(member(g), false, text);
+    }
+});
+
+test('K finance converting the number does not create consent to a different purpose at the canonical desk', async () => {
+    for (const text of ['I pay two silver for the coat.', 'I hand two silver across the counter.']) {
+        const g = hall();
+        await say(g,text,PAY(text,'two silver',200)); // planner named the registration fee in both cases
+        assert.deepEqual(debits(g), [], text);
+        assert.equal(member(g),false,text);
+    }
+});

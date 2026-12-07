@@ -14,4 +14,6 @@ Zentrale Befunde: U26-01 Gildenbrett erst beim Lesen initialisiert, falsche leer
 
 Claude-Gegenreview (07.12.2026): U26-01/02 bestätigt, Ursache U26-02 korrigiert (Szenenbindung der Engine strenger als ihre Verträge, kein X-Fehler), neu U26-03 Suchsperre im Folgezug, zweiter Brettgeneratoraufruf vermeidbar; Korrekturplan B1/B2/S1/S2 mit lokalen Gegenproben, siehe [Gegenreview](CLAUDE_GEGENREVIEW.md). Nächster Schritt: Nutzerentscheidung zum Patch. GPT empfiehlt, keinen weiteren persönlichen Neustart auf unverändertem .286 zu verlangen. Keine Produktänderung aus dem Upload.
 
+Korrektur .287 (07.12.2026, Nutzerauftrag mit GPT-Gegenreview GPT-U26-01–07): Gildenbrett vor der Ankunftserzählung (U26-01), offener Grund als Szene (U26-02), Jagdsuche mit Zeit (U26-03). Die Originalantworten dieses Runs sind Testfixture (`avereth-engine/tests/v4/fixtures/user26_286_originals.json.gz`). [Abnahme .287](../../recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md); technisch abgenommen, GPT-Gegenreview ausstehend.
+
 [Arbeitsweise](../../01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) · [User25](../user-20261203-033638-284/README.md).

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-12-06",
+  "stand": "2026-12-07",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
@@ -3176,7 +3176,9 @@
     "ENT-402",
     "ENT-403",
     "ENT-404",
-    "ENT-405"
+    "ENT-405",
+    "ENT-407",
+    "ENT-408"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3265,6 +3267,10 @@
     [
      "Abschließender GPT-Gegenreview .286 und User26-Installation",
      "recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#15-abschließender-gpt-gegenreview-und-vorbereitung-user26-06122026"
+    ],
+    [
+     "Abnahme .287 (lokale Szene, Jagdsuche)",
+     "recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md"
     ]
    ],
    "quellen_d": "K10, U05C–U20, O1/O2",
@@ -9310,27 +9316,31 @@
    "id": "QUEST-06",
    "domaene": "QUEST",
    "titel": "Board bei Ankunft erzeugen; Gerüchte als Auftragsinspiration",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
-    "stand": "gewünscht",
-    "durch": "Nutzer (spontanes Feedback User23, 02.12.2026)",
-    "hinweis": "Frühere Erzeugung beim Betreten erneut gewünscht; kein neuer Implementierungsauftrag, Spielerwissen erst mit legitimer Quelle/Lesen bleibt erhalten."
+    "stand": "beschlossen",
+    "durch": "Nutzer (Auftrag .287 nach User26-Review und GPT-Gegenreview GPT-U26-01–04, 07.12.2026)",
+    "hinweis": "Tagesbrett beim gewährten Weg zur Gildenhalle vor der Ankunftserzählung, als Weltbestand ohne Wissen und ohne Annahme; Lesen macht bekannt. Seriell; der Erzähler kennt Zahl und allgemeine Arten, nie Inhalte. ENT-406."
    },
-   "besitzstand": "",
-   "rest": "Board früher erzeugen Frühere Boarderzeugung bleibt eigener Vorschlag; kausale Folgeaufträge aus nachweisbarem Gildenwissen sind nach N10 beschlossen, siehe QUEST-10.",
+   "besitzstand": ".287 (Produkt 0f3ef322): runtime.js arrivalBoard erzeugt das fehlende Tagesbrett seines Rangs beim gewährten Weg zur Halle (Freitext, HUD, #go, Ziel), vor N; guild.js postBoard bucht nur den Weltbestand (kein board.shown, Jagdorte unbekannt); context.js boardState nennt Zielgilde, Zahl und Arten oder „not confirmed“; READS: Lesen macht bekannt, nicht verfügbar. Kein Aufruf über Mitternacht, bei stehendem Brett, für einen Gildenkandidaten oder bei weiteren Gildenzügen.",
+   "rest": "Gerüchte als Auftragsinspiration und kausale Folgeaufträge aus Gildenwissen: QUEST-10. Parallele Erzeugung zur Erzählung nicht umgesetzt (Nutzerentscheidung seriell).",
    "bedingung": "",
    "leitplanke": "Boardlesen erzeugt keine Monster/Ortswechsel",
    "einwaende": [],
    "spielerwunsch": "User18; User23: Board schon beim Gildenbetreten erzeugen, damit Erzählung und andere Abenteurer keine unpassenden Aufträge vorwegnehmen.",
    "forschung": "D",
    "codebelege": [
-    "src/v4/runtime.js:751–757 (Board nur beim Lesen)"
+    "src/v4/runtime.js arrivalBoard/postArrival (.287)",
+    "src/v4/guild.js postBoard (.287)",
+    "src/context.js boardState (.287)",
+    "src/v4/runtime.js:751–757 (Board nur beim Lesen, bis .286)"
    ],
    "siehe": [
     "QUEST-10",
     "WELT-05",
     "ENT-82",
-    "ENT-351"
+    "ENT-351",
+    "ENT-406"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9369,10 +9379,18 @@
     [
      "User23: Wunsch nach früherem Board, Entscheidungslage",
      "testrun_10b/user-20261202-141141-283/USER_FEEDBACK_REVIEW.md"
+    ],
+    [
+     "Abnahme .287 (Gildenbrett, GPT-U26-01–04)",
+     "recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md"
+    ],
+    [
+     "User26: Brett vor dem Lesen falsch leer, Claude-Gegenreview §3",
+     "testrun_10b/user-20261207-020724-286/CLAUDE_GEGENREVIEW.md"
     ]
    ],
    "quellen_d": "04 „Gildenboard“, U18 Z11",
-   "beobachtung": "R1: tatsächliches Spielerwissen erst mit bestätigtem Lesen oder legitimer Quelle; vorherige Weltbestandsanlage ist nicht dasselbe wie Kenntnis. Keine allgemeine Vorverlagerung der Boarderzeugung beschlossen. User23: tatsächlicher Auslöser weiterhin Boardlesen; erster Read benötigt zwei Generatorantworten (112,8 s). Vorverlegung verlagert zunächst Wartezeit und spart nicht automatisch Aufrufe. In M6 keine falsche Behauptung eines leeren Boards nachgewiesen."
+   "beobachtung": "R1: tatsächliches Spielerwissen erst mit bestätigtem Lesen oder legitimer Quelle; vorherige Weltbestandsanlage ist nicht dasselbe wie Kenntnis. Keine allgemeine Vorverlagerung der Boarderzeugung beschlossen. User23: tatsächlicher Auslöser weiterhin Boardlesen; erster Read benötigt zwei Generatorantworten (112,8 s). Vorverlegung verlagert zunächst Wartezeit und spart nicht automatisch Aufrufe. In M6 keine falsche Behauptung eines leeren Boards nachgewiesen. User26 (.286): Erzähler beschrieb das noch nicht erzeugte Brett als leer; erste Lesung zwei Generatoraufrufe (167,5 s). .287: ein Aufruf im Ankunftszug, Wartezeit dorthin verlagert; natürliche Bewährung offen."
   },
   {
    "id": "QUEST-07",
@@ -25505,6 +25523,87 @@
     [
      "GPT-Gegenreview OPT §15.4",
      "recherche/AVERETH_OPT_REISEKONTINUITAET.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-406",
+   "titel": "Gildenbrett beim gewährten Weg zur Halle als Weltbestand; ehrlicher Brettzustand für den Erzähler (QUEST-06)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag .287 nach User26-Review, Claude-Gegenreview §8.5 Fragen 1–3 und GPT-Gegenreview GPT-U26-01–04, 07.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Fehlt das Tagesbrett seines Rangs, erzeugt der in diesem Zug gewährte Weg zur Gildenhalle es vor der Ankunftserzählung, seriell und auf jedem Ankunftspfad (Freitext, HUD, #go, Ziel). Gebucht wird nur der Weltbestand: kein Lesen, keine Annahme, unbekannte Jagdorte bleiben unbekannt (ENT-351). Der Erzähler kennt Zielgilde, Zahl und allgemeine Arten der Aushänge, nie Titel, Auftraggeber, Ziel, Ort oder Belohnung; ohne bestätigtes Brett „not confirmed“, nie leer. Lesen macht bereits veröffentlichte Aushänge bekannt, nicht verfügbar. Kein Aufruf bei stehendem Brett, für einen unaufgelösten Gildenkandidaten, bei weiteren Gildenzügen oder wenn das Zeitlimit des Zugs Mitternacht überschreiten kann (dann erzeugt die Lesung am Ankunftstag). Gescheiterte Erzeugung: board.failed, Swipe/Regenerate ohne neuen Aufruf, die Lesung fragt erneut. Habitatkopien kosten keine Reparatur, gezählte Bretter fragen task/desired_end_state nicht ab (board-5.8), Edit liest das gespeicherte Brett bei gleicher Anfrage. Umgesetzt in .287 (0f3ef322).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "07.12.2026 (.287)",
+   "reaktivierung": "Parallele Erzeugung zur Erzählung nur mit eigener Nutzerentscheidung.",
+   "siehe": [
+    "QUEST-06",
+    "QUEST-10",
+    "ENT-351"
+   ],
+   "belege": [
+    [
+     "Abnahme .287 §3–§5",
+     "recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md"
+    ],
+    [
+     "Claude-Gegenreview User26 §3, §8",
+     "testrun_10b/user-20261207-020724-286/CLAUDE_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-407",
+   "titel": "Eine Ortsbeziehung „wo er ist“: offener Grund um ihn ist seine Szene; Weg zu einem Zeichen der eigenen Szene ohne arrive",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag .287, Claude-Gegenreview §8.5 Fragen 4 und 6, GPT-Gegenreview GPT-U26-05/07, 07.12.2026)",
+   "gueltig": "gilt",
+   "grund": "movement.js sceneRelation trägt nearHere und die Szenenprüfung: der offene Grund um seinen Standort ist seine Szene, wenn kein Innenraum, Viertel, keine Siedlung, Region, kein Reich und kein wahrer Dungeon dazwischen liegt; nie Geschwister, Ort unter ihm, ferne Sichtung und nie nach einer unbestätigten Ankunft derselben Antwort (dann exakt wie bisher). sceneMatches und seine übrigen Verbraucher bleiben exakt. Ein lokaler reach zu einem Zeichen dieser Szene braucht kein arrive (standsAtMark); Zeichen anderswo, enter und echte Wege verlangen es weiter. Keine Ankunft aus expected.arrived, keine neue Bewegungsautorität, keine Ortsgleichsetzung; Innenräume bleiben getrennt (ENT-404). Umgesetzt in .287 (0f3ef322, extract-5.33).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "07.12.2026 (.287)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-09",
+    "ENT-402",
+    "ENT-403",
+    "ENT-404"
+   ],
+   "belege": [
+    [
+     "Abnahme .287 §6",
+     "recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md"
+    ],
+    [
+     "Claude-Gegenreview User26 §4, §8 (S1)",
+     "testrun_10b/user-20261207-020724-286/CLAUDE_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-408",
+   "titel": "Jagdsuche geht mit Zeit weiter; statische Suche bleibt gesperrt (Patch 6)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag .287, GPT-Gegenreview GPT-U26-06 statt Claude-Vorschlag S2, 07.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Dieselbe Suche am unveränderten Ort würfelt erneut, wenn sie lebende Wesen sucht (eine Population des Orts oder darüber, die die vorhandene Artlesung searchSought im Wortlaut erkennt, oder ein Vertragsziel) und seither Spielzeit vergangen ist; nie in einem wahren Dungeon. Eine solche Wiederholung findet nur, was sie sucht: kein verborgenes Merkmal, keinen verborgenen Weg, kein Vertragsding. Ein behaupteter, nicht gebuchter Fund verbraucht die Jagd nicht. Statische Suchen (Merkmale, Fallen, Wege), Suchen ohne Population und Wiederholungen ohne Zeit bleiben gesperrt. Verworfen: alle anwesenden Wesen in die Ortssignatur. Keine Wortliste, kein Habitatverbrauch. Umgesetzt in .287 (0f3ef322).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "07.12.2026 (.287)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-09",
+    "ENT-403"
+   ],
+   "belege": [
+    [
+     "Abnahme .287 §7",
+     "recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md"
+    ],
+    [
+     "Claude-Gegenreview User26 §4.4, §8 (S2)",
+     "testrun_10b/user-20261207-020724-286/CLAUDE_GEGENREVIEW.md"
     ]
    ]
   }

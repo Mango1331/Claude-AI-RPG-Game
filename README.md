@@ -2,7 +2,7 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen.
 
-**Aktuelle persönliche Testphase:** .286 · GPT-GO für User26 auf [`bcfd7a58`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/bcfd7a58ceea147e98042579f993fde5d3c99a9f). [Installation und abschließender Review](recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#15-abschließender-gpt-gegenreview-und-vorbereitung-user26-06122026) – bei bestehendem .283/.284-Setup nur Engine ersetzen, neue Kampagne. Letzter archivierter Run: [User25 .284](testrun_10b/user-20261203-033638-284/README.md). Lokale Installation und Start von User26 sind noch nicht belegt.
+**Aktuelle Phase:** .287 technisch abgenommen (Produkt [`0f3ef322`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0f3ef322f27c564376176ebaa9c7a9d671284f9a), Abschlusscommit [`fc7a5c4d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fc7a5c4de777ec8a6fe5b204ed33a6a07fd175b8)), GPT-Gegenreview ausstehend, keine persönliche Spielfreigabe. [Abnahme .287](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md). Letzter archivierter Run: [User26 .286](testrun_10b/user-20261207-020724-286/README.md) auf `bcfd7a58`.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|

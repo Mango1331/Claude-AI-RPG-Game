@@ -362,10 +362,10 @@ export function focusNames(content, focus, kind, anchor = null) {
 }
 
 /** What a successful search seeks: a population of this place (or above) its words name, a contract's target kind. */
-export function searchSought(s, content, focus) {
+export function searchSought(s, content, focus, at = s.scene.at) {
     const out = [];
     if (!normText(focus)) return out;
-    for (const id of lineage(s, s.scene.at)) {
+    for (const id of lineage(s, at)) {
         const pop = s.places[id]?.population;
         if (pop && focusNames(content, focus, pop.species, content.anchors.get(pop.anchor))) out.push({ population: id });
     }
@@ -374,6 +374,17 @@ export function searchSought(s, content, focus) {
         if ((q.objectives || []).some((o) => KILL.has(o.verb) && o.what && focusNames(content, focus, o.what))) out.push({ contract: q.id });
     }
     return out;
+}
+
+/**
+ * .287 (GPT-U26-06): the same search again at an unchanged place (features.js searchedBefore) goes on when it seeks living
+ * beings – a population of the place or above that its words name, or a contract's target (searchSought, the engine's kind
+ * reading) – and time has passed since it: the animals of a habitat come and go, its features, traps and ways do not. Never
+ * inside a true Dungeon (its foes are the engine's). Such a repeat finds only what it seeks, no hidden feature, way or
+ * thing (commands.js); everything else stays Patch 6's: no dice until something there has changed.
+ */
+export function searchGoesOn(s, content, prior, place, focus) {
+    return !!prior && (prior.minute ?? s.clock.minute) < s.clock.minute && !trueDungeonOf(s, place) && searchSought(s, content, focus, place).length > 0;
 }
 
 /**

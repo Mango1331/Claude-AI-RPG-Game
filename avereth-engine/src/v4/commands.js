@@ -60,7 +60,7 @@ import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './ski
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
 import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose } from './trade.js';
 import { approachedBy, sceneHandle } from './scene_handles.js';
-import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, aheadReserved } from './pulse.js';
+import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, aheadReserved } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
@@ -1539,7 +1539,9 @@ const HANDLERS = {
         // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second roll
         // and nothing more to find (src/v4/features.js); another focus or method is a new search
         const before = envx?.c && envx.dice && c.kind === 'search' ? searchedBefore(s, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')) : null;
-        if (before) {
+        // .287 (GPT-U26-06): a hunt goes on – the same search for living beings, some time later (pulse.js searchGoesOn)
+        const huntOn = !!before && searchGoesOn(s, content, before, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area'));
+        if (before && !huntOn) {
             return { status: 'resolved', reason: 'searched already', done: true, line: `SEARCHED ALREADY — he searched ${c.what || 'here'} here before (turn ${before.turn}: ${before.success ? 'found what there was to find' : 'found nothing'}), and nothing here has changed since: the same search yields nothing new, no roll, nothing more to take. Looking elsewhere, another way or with a tool is a new search; say plainly that this one is done.` };
         }
         // Patch 9C-1 (ruleset 2, the planner path): training or study with a learning target. The engine decides what
@@ -1649,16 +1651,17 @@ const HANDLERS = {
             const actor = s.entities.pc?.sheet ? effectiveStats(s.entities.pc.sheet, content).PER ?? 5 : 5;
             const opposition = content.rules.checks?.difficulty_scores?.moderate ?? 6;
             const check = resolveCheck(envx.dice, { label: `Search: ${c.what || 'the area'}`, actor, opposition });
-            // Patch 6: a hidden feature of this place the search finds is found, by the engine (what it is, not a hint)
-            const pick = envx.c && check.success ? searchFinds(s, place, focus) : null;
+            // Patch 6: a hidden feature of this place the search finds is found, by the engine (what it is, not a hint);
+            // .287: never by a hunt that goes on (huntOn: only what it seeks, the place itself is unchanged)
+            const pick = envx.c && check.success && !huntOn ? searchFinds(s, place, focus) : null;
             // Patch 7: or a hidden way from here (src/v4/dungeon.js): the one his search names first
-            const hiddenWay = envx.c && check.success ? hiddenWayFinds(s, place, keyOf(focus)) : null;
+            const hiddenWay = envx.c && check.success && !huntOn ? hiddenWayFinds(s, place, keyOf(focus)) : null;
             const wayFirst = !!hiddenWay && (!pick || (hiddenWay.named && !keyOf(`${pick.name} ${pick.kind}`).some((w) => keyOf(focus).includes(w))));
             // .281 Etappe 12 Teil B (D1a; Fachplan D §6.3 4.): or the thing of a contract of his active that may be found in
             // this place's area and is not found yet (an object anchor): the one his search names first (the same rule as
             // the hidden features: what the focus names, else what is there), never behind a halt; bound by the shared
             // check (anchors.js bindAnchorEvents, how 'search'), it lies here from now on, his to take
-            const things = envx.c && check.success ? searchAnchors(s, place) : [];
+            const things = envx.c && check.success && !huntOn ? searchAnchors(s, place) : [];
             const named = (x) => keyOf(x).some((w) => keyOf(focus).includes(w));
             const thing = things.find((x) => named(x.name)) && !(pick && named(`${pick.name} ${pick.kind}`)) && !(hiddenWay?.named)
                 ? things.find((x) => named(x.name)) : !pick && !hiddenWay ? things[0] || null : null;

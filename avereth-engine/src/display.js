@@ -301,7 +301,16 @@ export function worldPanel(state, content, reply = {}) {
         if (arrivalStealth) lines.push(checkLine(arrivalStealth.d));
     }
     for (const x of reply.system || []) lines.push(sys(String(x).replace(/[<>`]/g, '')));
-    if (reply.rejected?.length) lines.push(sys(`ENGINE REFUSED ${reply.rejected.length} reported change${reply.rejected.length > 1 ? 's' : ''} (${[...new Set(reply.rejected.map((r) => r.rule))].join(', ')}): see #audit or the event export`));
+    // .287 (V4): a refusal without consequence stays out of the count – the changed flag of a thread that is no request or plan
+    // (a sign, a rumour: only those change), whose own update stands; #audit and the event export keep it
+    const flagOnly = (r) => {
+        if (r.type !== 'thread.change' || r.rule !== 'thread_change') return false;
+        const id = (reply.events || []).find((e) => e.t === 'delta.rejected' && e.d.rule === 'thread_change' && e.d.item?.seq === r.seq)?.d.item?.id;
+        const t = id ? reply.state?.threads?.[id] : null;
+        return !!t && !['request', 'plan'].includes(t.kind);
+    };
+    const refused = (reply.rejected || []).filter((r) => !flagOnly(r));
+    if (refused.length) lines.push(sys(`ENGINE REFUSED ${refused.length} reported change${refused.length > 1 ? 's' : ''} (${[...new Set(refused.map((r) => r.rule))].join(', ')}): see #audit or the event export`));
     // .190 (N2): the player sees in plain words that a told arrival did not happen (the ENGINE REFUSED line above is
     // bookkeeping and stays out of his panel): where Alaric is, and the place the reply claimed
     // Fachplan Reise/Ort/Szene §4.9 (E1): from the reply's turn end, whatever refused or left out the arrival (src/v4/turn_end.js)

@@ -147,6 +147,24 @@ test('ENT-311 the leg is the step PULSE decided: a passing event after the arriv
     assert.deepEqual(moves(o), [DUSK, 'On the way to Old watchtower']);
 });
 
+test('a passing meeting binds its peddler without placing goods from the unreached second destination beside him', async () => {
+    const g = await fromFord('meeting');
+    const r = await g.reply('He reaches the watchtower. A peddler hails him on the road to Blackgate. The blue bowl is still at the shop in Blackgate.', {
+        expected: { 1: { arrived: true, at: W2, with: null }, 2: { arrived: false, at: null, with: null } },
+        deltas: [
+            { seq: 1, type: 'arrive', at: W2, with: null, forced_by: null },
+            { seq: 2, ...PEDDLER },
+            { seq: 3, type: 'object.new', name: 'blue bowl', kind: 'resource', qty: 1, holder: 'here' },
+        ],
+    });
+    const state = g.state();
+    const peddler = r.record.events.find(e => e.t === 'entity.created' && e.d.entity.kind === 'npc')?.d.entity;
+    assert.equal(state.scene.at, DUSK);
+    assert.ok(peddler && state.scene.present.includes(peddler.id));
+    assert.deepEqual(rejectedOf(r), ['scene_context#3']);
+    assert.ok(!Object.values(state.objects).some(o => o.name === 'blue bowl'));
+});
+
 // ------------------------------------------------------------------------------------------------ ENT-347 expiry
 test('ENT-347 an expired individual is brought into no scene: enter or aware naming it by id is refused, it stays out; the Prüfer passes the chat', async () => {
     await withForce(QUIET, async () => {

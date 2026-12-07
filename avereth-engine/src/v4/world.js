@@ -1767,12 +1767,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 'its reported subject was not admitted at this stop');
             continue;
         }
+        let openedPassingVisit = false;
         const nextScene = d.scene ?? globalScene;
         // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
         // sighting told with another place names none)
         // .280 (Fable F5): whom the report places at the start (at, scene) is met there before he left, halt or not
         if (!explicitStop && leg.pending.stop && localSceneDelta(d) && !atStart(d)) bookLegPoint('stop', ['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === globalScene ? sceneOf(d) : null);
-        else if (!explicitStop && leg.pending.passing && s.scene.at === leg.start && passingEvidence(d)) bookLegPoint('passing', ['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === globalScene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
+        else if (!explicitStop && leg.pending.passing && s.scene.at === leg.start && passingEvidence(d)) {
+            bookLegPoint('passing', ['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === globalScene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
+            // The observation that established this passing encounter belongs here. It cannot place later goods here.
+            openedPassingVisit = !!leg.booked.passing && leg.booked.passing === s.scene.at;
+        }
         if (implicitArrivals.length && d.type !== 'arrive' && nextScene != null && nextScene !== 'here') {
             const next = implicitArrivals[0];
             const ref = next?.e.at || (auth.gos || []).find(g => String(g.seq) === String(next?.k))?.to;
@@ -1811,7 +1816,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const confirmedSubject = subjectRef && s.scene.present.includes(refs.get(subjectRef));
         const unresolved = missingArrival || lastTravel?.ok === false || lastTravel?.cut;
         if (explicitTravel && localSceneDelta(d) && unplaced && !explicitStop && !confirmedSubject
-            && (unresolved || (implicitGap(d.seq, travel, s) && !(leg.booked.stop && leg.booked.stop === s.scene.at)))) {
+            && (unresolved || (!openedPassingVisit && implicitGap(d.seq, travel, s) && !(leg.booked.stop && leg.booked.stop === s.scene.at)))) {
             // Quill #86: a missing subsequent way does not invalidate contact with a known
             // person already at the exact visit both the arrival and the report identify.
             const who = {enter:d.who, offer:d.seller, fact:d.s}[d.type];

@@ -218,16 +218,20 @@ export async function check(o) {
         for (const w of imp.warnings) ok(true, 'Hinweis', w);
         for (const d of imp.dropped) ok(true, 'nicht übernommen', `${d.key}: ${d.why}`);
     }
-    const key = process.env[o.keyEnv];
-    ok(!!key, `API-Schlüssel in ${o.keyEnv}`, key ? `gesetzt (${key.length} Zeichen)` : `nicht gesetzt: PowerShell  $env:${o.keyEnv}="…"`);
-    if (o.player.type === 'llm' && o.player.keyEnv && o.player.keyEnv !== o.keyEnv) ok(!!process.env[o.player.keyEnv], `Spieler-Schlüssel in ${o.player.keyEnv}`, process.env[o.player.keyEnv] ? 'gesetzt' : 'nicht gesetzt');
+    if (o.stub) {
+        ok(true, 'Lokaler Testprovider', 'Der Runner startet seinen eigenen Stub.');
+    } else {
+        const key = process.env[o.keyEnv];
+        ok(!!key, `API-Schlüssel in ${o.keyEnv}`, key ? `gesetzt (${key.length} Zeichen)` : `nicht gesetzt: PowerShell  $env:${o.keyEnv}="…"`);
+        if (o.player.type === 'llm' && o.player.keyEnv && o.player.keyEnv !== o.keyEnv) ok(!!process.env[o.player.keyEnv], `Spieler-Schlüssel in ${o.player.keyEnv}`, process.env[o.player.keyEnv] ? 'gesetzt' : 'nicht gesetzt');
+    }
     try { const g = loadGuide(o.guide); ok(true, 'Leitfaden', `${g.chain.join(' → ')} (${g.milestones.length} Etappen)`); } catch (e) { ok(false, 'Leitfaden', e.message); }
     try { const p = await freePort(o.port); ok(true, 'Port', p === o.port ? `${p} frei` : `${o.port} belegt, nehme ${p}`); } catch (e) { ok(false, 'Port', String(e.message)); }
     if (imp) { try { const d = runsDirFor(o, imp); ok(true, 'Laufordner', d); } catch (e) { ok(false, 'Laufordner', e.message); } }
-    if (o.ping && imp) for (const r of await preflight(o, imp, key)) ok(r.good, r.what, r.detail);
+    if (o.ping && imp && !o.stub) for (const r of await preflight(o, imp, process.env[o.keyEnv])) ok(r.good, r.what, r.detail);
     for (const r of rows) console.log(`${r.good ? '✔' : '✖'} ${r.what}${r.detail ? ` — ${r.detail}` : ''}`);
     const bad = rows.filter((r) => !r.good);
-    console.log(bad.length ? `\n${bad.length} Voraussetzung(en) fehlen.` : '\nAlles bereit für einen Live-Lauf.');
+    console.log(bad.length ? `\n${bad.length} Voraussetzung(en) fehlen.` : o.stub ? '\nLokaler Testlauf bereit.' : '\nAlles bereit für einen Live-Lauf.');
     return bad.length ? 1 : 0;
 }
 

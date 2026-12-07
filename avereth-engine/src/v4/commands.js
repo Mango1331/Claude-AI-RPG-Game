@@ -61,6 +61,7 @@ import { classOffer, classSelection, acceptClass } from './class_growth.js';
 import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose } from './trade.js';
 import { approachedBy, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved } from './pulse.js';
+import { bookHuntContact } from './hunt_contact.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
@@ -1678,11 +1679,13 @@ const HANDLERS = {
             if (way) out(linkEvent({ ...way, hidden: false, found: { turn: s.turn, minute: s.clock.minute, how: 'search' } }));
             // what it found is found before the search is remembered: the place as this search left it (placeState)
             if (found) out(featureEvent({ ...found, hidden: false, found: { turn: s.turn, minute: s.clock.minute, how: 'search' }, history: [...(found.history || []), { turn: s.turn, minute: s.clock.minute, what: 'found by his search' }] }));
+            const contact = envx.c && check.success && !there && !anchored && !found && !way
+                ? bookHuntContact(s, content, c, ctx, focus, envx.dice, emit) : null;
             const record = {
                 what: String(c.what || 'search the area').slice(0, 80), stat: 'PER', actor: check.actor_score,
                 opposition: check.opposition, chance: check.chance, roll: check.roll, success: check.success,
                 claimed: check.success, by: 'engine', seq: c.seq,
-                ...(envx.c ? { search: true, at: place, focus: keyOf(focus), found: found?.id || way?.id || anchored?.ref || null, sig: placeState(s, place) } : {}),
+                ...(envx.c ? { search: true, at: place, focus: keyOf(focus), found: found?.id || way?.id || anchored?.ref || contact || null, ...(contact ? { contact } : {}), sig: placeState(s, place) } : {}),
             };
             out({ t: 'check.recorded', d: record });
             ctx.searchChecks.push(record);
@@ -1696,6 +1699,8 @@ const HANDLERS = {
                 ? `SUCCESS — he finds ${way.name || 'a hidden way'} (${way.id}), leading to ${placeName(s, otherEnd(way, place))}: tell plainly where it is and where it leads as far as he can see; he knows it now (going through it is his own decision)`
                 : found
                 ? `SUCCESS — he finds ${found.name} (${found.id}, a ${found.kind}${found.trigger ? ` that springs on ${found.trigger}` : ''}): tell plainly what it is and where; he knows it now`
+                : contact
+                ? `SUCCESS — he sees one ${s.entities[contact].species} (${contact}) here at MEDIUM. It is already present. Describe its appearance and situation; he has not attacked, approached or moved. Stop at his choice.`
                 : check.success
                     // Patch 8.4.1 (live 22.10.2026 05:43, turn 16): in a Living Dungeon a found foe would be the story's, not
                     // the engine's; there the search finds a thing, a way or a lead, never a foe

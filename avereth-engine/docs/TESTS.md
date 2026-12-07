@@ -1,6 +1,6 @@
 # Tests der Avereth Engine: Profile und Abnahmeumfang
 
-Stand: Repository-Konsolidierung 02.12.2026, Build 4.3.0-c.6.6.282; Atmosphäre-Modus und IMM-Tests seit Build .283. Verbindliche Regeln dazu, welche Prüfung zu welcher Änderung gehört, stehen in der Arbeitsweise auf `main` (`01_ARBEITSWEISE_GPT_CODEX.md`, Abschnitt „Abnahmestrategie“). Diese Datei beschreibt die Befehle.
+Stand: Repository-Konsolidierung 02.12.2026, Build 4.3.0-c.6.6.282; Atmosphäre-Modus und IMM-Tests seit Build .283; Dateizahlen und aktive Replay-Referenz Stand Build .287. Verbindliche Regeln dazu, welche Prüfung zu welcher Änderung gehört, stehen in der Arbeitsweise auf `main` (`01_ARBEITSWEISE_GPT_CODEX.md`, Abschnitt „Abnahmestrategie“). Diese Datei beschreibt die Befehle.
 
 ## Profile
 
@@ -9,21 +9,21 @@ Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `t
 | Befehl | Inhalt | Dateien | Zweck |
 |---|---|---|---|
 | `npm run test:quick -- <Filter> …` | Dateien aus core, ui, replay und host, deren Pfad einen Filter enthält | nach Filter | gezielte Tests der geänderten Funktion, Rot/Grün |
-| `npm test` | core + ui + replay | 399 | aktueller Produktbestand, ohne Korpusvergleiche, Werkzeuge und Legacy |
-| `npm run test:core` | mechanische Produktregressionen, Node-Hostkampagnen | 355 | Mechanik, Zustand, Fold, Save, Revision |
+| `npm test` | core + ui + replay | 409 | aktueller Produktbestand, ohne Korpusvergleiche, Werkzeuge und Legacy |
+| `npm run test:core` | mechanische Produktregressionen, Node-Hostkampagnen | 361 | Mechanik, Zustand, Fold, Save, Revision |
 | `npm run test:ui` | HUD, Darstellung, Bedienung, Projektionen | 36 | kosmetische und UI-Änderungen |
-| `npm run test:replay` | Replay-Tests, dann Batch- und Modern-Korpus gegen die aktive Referenz | 8 + 2 Vergleiche | Modellvertrag, Fold, Extraktion, Planner |
+| `npm run test:replay` | Replay-Tests, dann Batch- und Modern-Korpus gegen die aktive Referenz | 12 + 2 Vergleiche | Modellvertrag, Fold, Extraktion, Planner |
 | `npm run test:host` | Sandbox-Schutztests | 1 | danach gezielt `npm run smoke:st:isolated` |
-| `npm run test:release` | core + ui + replay + host, danach beide Korpusvergleiche | 400 + 2 Vergleiche | vollständige aktuelle Abnahme am Abschlussstand |
+| `npm run test:release` | core + ui + replay + host, danach beide Korpusvergleiche | 410 + 2 Vergleiche | vollständige aktuelle Abnahme am Abschlussstand |
 | `npm run test:tools` | Live-Runner, Simulator, P0-Werkzeuge, Berichts- und Benchmarkwerkzeuge | 37 | nur bei Änderungen an diesen Werkzeugen |
 | `npm run test:legacy` | historische V3-Testrun-Fixtures (Testruns 1–11, Runtime V3) | 12 | nur bei Änderungen am V3-Hostpfad (`src/host.js` `prepareGeneration`/`processReply`, `src/engine.js`, `src/intent.js`, `src/commands.js`) |
-| `npm run test:all` | alle Klassen | 449 | nur bei konkretem Bedarf |
+| `npm run test:all` | alle Klassen | 459 | nur bei konkretem Bedarf |
 
 `npm run test:… -- --list` zeigt die Dateien eines Profils, ohne sie auszuführen. Der Ausgangsstand vor der Konsolidierung: `npm test` führte alle 437 Dateien mit 4.301 Einzeltests in rund 95 s Wandzeit aus (4 Kerne). Korpusvergleiche und Hostläufe kamen jeweils als eigene, oft wiederholte Läufe hinzu.
 
 ## Replay
 
-- Aktive Referenz: `tests/replay/reference/` (Produkt .286, `851cb84a`; zuvor .282, `920d1d7b`); Herkunft, Einordnung der Abweichungen (`state:mechanical`, `state:narrative`, `diagnostic`, `protocol`, `structure`), Regeln und `--rebase`: [README](../tests/replay/reference/README.md).
+- Aktive Referenz: `tests/replay/reference/` (Produkt .287, `0f3ef322`; zuvor .286, `851cb84a`); Herkunft, Einordnung der Abweichungen (`state:mechanical`, `state:narrative`, `diagnostic`, `protocol`, `structure`), Regeln und `--rebase`: [README](../tests/replay/reference/README.md).
 - `npm run replay:check` vergleicht den Batch-Korpus (2.235 Fälle, rund 75 s); `npm run replay:modern` den Modern-Korpus (298 Fälle, rund 15 s).
 - Nach einem Patch mit beabsichtigten Änderungen schreibt `--rebase` am Abschlussstand die nächste Referenz. Das geht nur, wenn nichts offen oder veraltet ist. Danach beginnt die Abnahmeliste leer; es entsteht keine Kette.
 - Die historische Vollprüfung gegen .126 mit allen Abnahmelisten bleibt am Commit `920d1d7b` verfügbar (Befehl in der README) und ist keine reguläre Pflicht.

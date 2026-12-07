@@ -1,65 +1,6 @@
 {
  "format": "avereth-modern-accepted-1",
- "reference_sha": "851cb84aa6415250316eb94f26fe902821a4330a",
- "rules": [
-  {
-   "prompts": [
-    "extract",
-    "extract_repair"
-   ],
-   "reason": ".287 Paket B (extract-5.33; GPT-U26-07, V1): the FORMAT rule LOCAL HUNT EXPLORATION without its last sentence \"Arrive is still required.\" (rule 38 of the vocabulary says when an arrive is needed: a spot within his place is a standpoint), and the line \"Search began at <place>. …\" only for a search begun at another place than where he stands. Checked prompt by prompt against d847e975 (product equal to bcfd7a58) with a full prompt dump of this corpus: 282 prompts, 138 differ (128 extract, 10 extract_repair) in 126 cases; in all 138 the only changed line is that FORMAT rule (−26 characters); in 2 of them (martin-251#14, rook-250#14) also the search line is gone, both searches began where he stood (HERE = the search place). No other line removed, added or moved; output and world equal for all 298 cases."
-  }
- ],
- "cases": {
-  "vale-242#24": {
-   "entry": "79846092b30be09e0e72d8de005f851781aa38cfc3532a896b04d099c91bf35b",
-   "reason": ".287 Paket B (extract-5.33): only its extract prompt differs from the reference 851cb84a, by the shortened FORMAT rule LOCAL HUNT EXPLORATION (rule above, prompt dump); output and world equal. Known error case unchanged: the same rejections as on .286.",
-   "known_error": true
-  },
-  "vale-242#34": {
-   "entry": "db6847758378680a2f756f4010d85115a44159f15e5333b3ec57b9ce4fe326f1",
-   "reason": ".287 Paket B (extract-5.33): only its extract prompt differs from the reference 851cb84a, by the shortened FORMAT rule LOCAL HUNT EXPLORATION (rule above, prompt dump); output and world equal. Known error case unchanged: the same rejections as on .286.",
-   "known_error": true
-  },
-  "cypress-250#69": {
-   "entry": "c5e489f10ea1719d6e610b8ca0e30d23b27c8d911b481c6dde5e239e8b76d376",
-   "reason": ".287 Paket A (QUEST-06, GPT-U26-02): only the narrator prompt differs from the reference 851cb84a, checked line by line against 6fe0d44a: the way back to the Alderwatch hall from the millpond sluice (20:05, travel cap 10080 min) now shows the guild block of that hall (until .287 the branch of his place outside town: none). Added the three notices of today he has read there ([listed], q.shown, listed today) and \"- Novice BOARD at Adventurers' Guild hall, Alderwatch on the day he gets there: not confirmed by the engine (the notices listed above are of today and may be down by a later day). …\" (no generation on the way: the midnight rule). Output and world equal."
-  },
-  "heron-250#113": {
-   "entry": "11b9db2d125390f42dab51fd5f54cc42cfaeb2a204840eb6e634091c09dd5c2d",
-   "reason": ".287 Paket A (QUEST-06, GPT-U26-02): only the narrator prompt differs from the reference 851cb84a, by one new line of the guild block, checked line by line against 6fe0d44a (prompt diff of the engine context): he is in the Alderwatch hall on day 3 before any reading that day; added \"- TODAY'S Novice BOARD at Adventurers' Guild hall, Alderwatch: not confirmed by the engine. Do not describe it as empty, thin, cleared, picked over or closed, and invent no notice on it; he can read it.\" (no board of day 3 is posted). Output and world equal."
-  },
-  "heron-250#115": {
-   "entry": "5447fcc3e4526a4eb79f4c250927dfb1ddb5f0bb26781703bd25f19d1a7e7674",
-   "reason": ".287 Paket A (GPT-U26-03, A3): the reading of the Novice board in the Alderwatch hall. Output and world differ only by the READS line of outcome.actions (also in state.last): \"these listings now become canonical because Alaric actually reads them; … these official listings have JUST become available\" replaced by \"these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up, arriving or appearing while he reads\" (event diff against 6fe0d44a: only outcome.recorded d.outcome.actions[0]). Its board prompt is board-5.8 (A3: no task or end state asked of a counted board; the variable contract keeps its own); the recorded answer of board-5.7 books the same five quests, field by field. The narrator prompt differs by the same READS line."
-  },
-  "moss-242#53": {
-   "entry": "abd2c4c35d4359c63b74421c753dd763142bda0e62cba9d3795e973ff79d7cda",
-   "reason": ".287 Paket A (QUEST-06, GPT-U26-02): only the narrator prompt differs from the reference 851cb84a, checked line by line against 6fe0d44a: the way back to the Alderwatch hall from the Old Crown Catacombs (14:05, travel cap 10080 min) now shows the guild block of that hall (until .287 the branch of his place: none). Added the four notices of today he has read there ([listed]) and the line \"Novice BOARD … on the day he gets there: not confirmed by the engine (the notices listed above are of today and may be down by a later day). …\". Output and world equal."
-  },
-  "quill-244#85": {
-   "entry": "f411676782b1ee100a9ea6f73d8a5a8a89a7bef674f32855b7fefe686940c03e",
-   "reason": ".287 Paket A (QUEST-06, GPT-U26-02): only the narrator prompt differs from the reference 851cb84a, by one new line of the guild block, checked line by line against 6fe0d44a (prompt diff of the engine context): \"I walk back to the Adventurers' Guild hall\" from the market square at 18:00 with a time cap of 720 min that passes midnight: added \"- Novice BOARD at Adventurers' Guild hall, Alderwatch on the day he gets there: not confirmed by the engine. …\" (no generation on the way: the midnight rule). Output and world equal."
-  },
-  "sage-248#97": {
-   "entry": "bc1ec925ab508883667c25f1afb11c9b9fd94db166ff7ce57906c80dc40f77a3",
-   "reason": ".287 Paket A (QUEST-06, GPT-U26-02): only the narrator prompt differs from the reference 851cb84a, by one new line of the guild block, checked line by line against 6fe0d44a (prompt diff of the engine context): he rests in the Alderwatch hall (21:45, day 1) before any reading of the day; added the TODAY'S Novice BOARD … not confirmed line (no board of the day is posted). Output and world equal."
-  },
-  "sage-248#99": {
-   "entry": "4d5a42ad44aeb593118e4c75952152f7526ca2edb56c057c26d079c52cc52303",
-   "reason": ".287 Paket A (QUEST-06, GPT-U26-02): only the narrator prompt differs from the reference 851cb84a, by one new line of the guild block, checked line by line against 6fe0d44a (prompt diff of the engine context): in the Alderwatch hall, no board of the day posted; added the TODAY'S Novice BOARD … not confirmed line. Output and world equal."
-  },
-  "sage-248#101": {
-   "entry": "d9e4024431933bf1d999675d048f7cc5f0a95e865e51a522ffb49f78a7ba3b1f",
-   "reason": ".287 Paket A (QUEST-06, GPT-U26-02): only the narrator prompt differs from the reference 851cb84a, by one new line of the guild block, checked line by line against 6fe0d44a (prompt diff of the engine context): in the Alderwatch hall, no board of the day posted; added the TODAY'S Novice BOARD … not confirmed line. Output and world equal."
-  },
-  "sage-248#105": {
-   "entry": "82504381fa240c07cced4b260a7463a71765db558db904cf5291bf316710bc1d",
-   "reason": ".287 Paket A (QUEST-06, GPT-U26-02): only the narrator prompt differs from the reference 851cb84a, by one new line of the guild block, checked line by line against 6fe0d44a (prompt diff of the engine context): in the Alderwatch hall, no board of the day posted; added the TODAY'S Novice BOARD … not confirmed line. Output and world equal."
-  },
-  "sage-248#109": {
-   "entry": "15e6d6fe7952da1a9b96dc3dcef29867c5598f43e2df9724270bf04501bacbf2",
-   "reason": ".287 Paket A (QUEST-06, GPT-U26-02): only the narrator prompt differs from the reference 851cb84a, by one new line of the guild block, checked line by line against 6fe0d44a (prompt diff of the engine context): in the Alderwatch hall, no board of the day posted; added the TODAY'S Novice BOARD … not confirmed line. Output and world equal."
-  }
- }
+ "reference_sha": "0f3ef322f27c564376176ebaa9c7a9d671284f9a",
+ "rules": [],
+ "cases": {}
 }

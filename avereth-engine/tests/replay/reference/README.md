@@ -4,12 +4,18 @@ Seit der Repository-Konsolidierung vom 02.12.2026 vergleichen die Replays gegen 
 
 | Datei | Inhalt |
 |---|---|
-| `batch.json.gz` | Ausgaben aller 2.235 Fälle des Batch-Korpus (`tests/replay/corpus`, Batch16–19) am Produkt .286, Commit `851cb84a`; Feld `previous` nennt die abgelöste Referenz .282 (`920d1d7b`) |
+| `batch.json.gz` | Ausgaben aller 2.235 Fälle des Batch-Korpus (`tests/replay/corpus`, Batch16–19) am Produkt .287, Commit `0f3ef322`; Feld `previous` nennt die abgelöste Referenz .286 (`851cb84a`) |
 | `accepted.json` | geprüfte Abweichungen des laufenden Patches gegen `batch.json.gz`: je Fall mit exaktem Fingerabdruck und Begründung, oder begründete Regeln nur für Protokoll-/Diagnoseabweichungen |
 | `modern.json` | Einträge (Ausgabe, Welt, Prompt-Fingerabdrücke) der 298 Fälle des Modern-Korpus (`tests/replay/modern`, natürliche OpenRouter-Läufe .232–.251) am selben Commit |
 | `modern_accepted.json` | geprüfte Änderungen gegen `modern.json`: je Fall mit exaktem Eintrag oder Regel nur für geänderte Prompt-Fingerabdrücke eines Zwecks |
 
-## Herkunft der Referenz .286
+## Herkunft der Referenz .287
+
+- **Batch:** `node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json --rebase tests/replay/reference/batch.json.gz --sha 0f3ef322…` am unveränderten Produktstand .287. Gegen die Referenz .286: 2.235 Fälle, 37 abweichend, 25 mit exaktem Fingerabdruck (nur READS-Text) und 12 über eine Protokollregel (ein `board.failed` mehr bei der Ankunft an der Gildenhalle, für den neuen Aufruf liegt im Korpus keine Antwort) abgenommen, 0 offen, 0 veraltet. Die Liste mit allen Begründungen liegt am Commit `4bd8a936` (`tests/replay/reference/accepted.json`).
+- **Modern:** `node tools/replay/modern.mjs --rebase --sha 0f3ef322…`. Gegen .286: 298 Fälle, 0 offen; 126 über die Promptregel `extract` (B3, extract-5.33), 10 mit exaktem Eintrag (9 nur Narratorprompt mit der Brettzeile, 1 nur READS-Text), die bekannten Fehlerfälle `vale-242#24/#34` einzeln (`modern_accepted.json` am Commit `4bd8a936`).
+- Abnahmebericht: `recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md` auf main.
+
+## Herkunft der Referenz .286 (abgelöst)
 
 - **Batch:** `node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json --rebase tests/replay/reference/batch.json.gz --sha 851cb84a…` am unveränderten Produktstand .286. Gegen die Referenz .282: 2.235 Fälle, 83 abweichend, 58 mit exaktem Fingerabdruck und 25 über Protokollregeln abgenommen, 0 offen, 0 veraltet. Die Liste mit allen Begründungen aus .283–.286 liegt am Commit `634ad0cd` (`tests/replay/reference/accepted.json`).
 - **Modern:** `node tools/replay/modern.mjs --rebase --sha 851cb84a…`. Gegen .282: 298 Fälle, 0 offen; 219 über Promptregeln, 37 mit exaktem Eintrag, die bekannten Fehlerfälle `vale-242#24/#34` einzeln (`modern_accepted.json` am Commit `634ad0cd`). Die Anmerkungen zu den 293 nicht einzeln geprüften Fällen aus .276–.281 gelten weiter.

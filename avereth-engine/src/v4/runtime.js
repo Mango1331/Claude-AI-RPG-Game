@@ -1139,6 +1139,8 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
  */
 export function notExecutedCause(r) {
     const text = String(r?.plan?.error || r?.interp?.error || '');
+    if (/the money .* is no single amount in his message \((?:no_amount|currency_missing|currency_not_unique)\)/.test(text))
+        return 'ask for the price in copper, silver or gold, or name the agreed amount in those coins';
     if (/is not what his words .* say|ambiguous price or quantity/.test(text)) return 'price or quantity unclear';
     if (/quote .* is not in the message|quote must be his exact words|must copy the counterparty/.test(text)) return 'the action could not be matched to the exact words';
     if (/target must be an id|is a creature or person: use use_skill/.test(text)) return 'the target is unclear';

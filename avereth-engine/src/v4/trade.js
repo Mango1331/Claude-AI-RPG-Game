@@ -45,17 +45,18 @@ export function saleOfferLines(state, seller, lines) {
 /** Explicit product words constrain a selection; a generic "deal" remains valid.
  * Use distinguishing words from this actual offer, not a dictionary of room/product special cases.
  */
-function selectionWhy(quote, offer, selected) {
+function selectionWhy(quote, offer, selected, alternatives = []) {
     const ignored = new Set(['the', 'for', 'and', 'with', 'night', 'one', 'per', 'pair', 'copper', 'cp', 'silver', 'gold']);
     const tokens = text => flat(String(text).replace(/\b[a-z][ -]rank\b/gi, '')).split(' ').map(w => w.replace(/s$/, ''));
     // Catalog identities, never price/dialogue prose. A compound is one name component: "hand-axe" may be
     // written "hand axe", but its fragment "hand" is not an article. Prefer a longer actual name at the same
     // position ("common dagger") over its shared parts ("common", "dagger"); equal names remain alternatives.
-    const phrases = offer.lines.flatMap(line => [line.what, line.service].filter(Boolean).flatMap(label => {
+    const catalogue = [...offer.lines, ...alternatives];
+    const phrases = catalogue.flatMap(line => [line.what, line.service].filter(Boolean).flatMap(label => {
         const parts = (String(label).toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) || [])
             .filter(w => !/^[a-z]-rank$/.test(w) && w.length > 2 && !ignored.has(w) && !numbersIn(w).length)
             .map(tokens);
-        return parts.flatMap((_, i) => parts.slice(i).map((_, n) => ({ id: line.id, words: parts.slice(i, i + n + 1).flat() })));
+        return parts.flatMap((_, i) => parts.slice(i).map((_, n) => ({ line, words: parts.slice(i, i + n + 1).flat() })));
     }));
     const cache = new Map();
     const references = text => {
@@ -65,7 +66,7 @@ function selectionWhy(quote, offer, selected) {
             if (!phrase.words.every((w, n) => words[i + n] === w)) continue;
             const end = i + phrase.words.length, key = `${i}:${end}`;
             if (!spans.has(key)) spans.set(key, { start: i, end, ids: new Set() });
-            spans.get(key).ids.add(phrase.id);
+            spans.get(key).ids.add(phrase.line);
         }
         const all = [...spans.values()];
         const groups = all.filter(a => !all.some(b => b.start <= a.start && b.end >= a.end
@@ -73,23 +74,27 @@ function selectionWhy(quote, offer, selected) {
         cache.set(text, groups);
         return groups;
     };
-    const names = (text, line) => references(text).some(ids => ids.has(line.id));
+    const names = (text, line) => references(text).some(ids => ids.has(line));
     const exclusions = [...quote.matchAll(/\b(?:not|without|except)\s+([^,.;!?]*?)(?=\bbut\b|[,.;!?]|$)/gi)].map(m => m[1]);
     if (selected.some(line => exclusions.some(text => names(text, line)))) return 'selected goods include a position he explicitly excluded';
     // Separate buying clauses from comments; bare article orders keep the original matching.
     const clauses = quote.split(/[.!?;]+/);
     const buying = clauses.filter(text => /\b(?:buy|take|accept|purchase|order)\b/i.test(text)
         || /^\s*(?:please\s+)?add\b/i.test(text));
-    const articleWords = new Set(offer.lines.flatMap(line => requestWords(line.what)));
-    const bareOrder = text => offer.lines.some(line => names(text, line))
+    const articleWords = new Set(catalogue.flatMap(line => requestWords(line.what)));
+    const bareOrder = text => catalogue.some(line => names(text, line))
         && requestWords(text).every(word => articleWords.has(word) || ['too', 'also'].includes(word));
     const order = buying.length ? clauses.filter(text => buying.includes(text) || bareOrder(text)).join(' ') : quote;
     const requested = references(order).map(ids => [...ids].filter(id => !exclusions.some(text => references(text).some(group => group.has(id)))))
         .filter(ids => ids.length === 1); // an ambiguous shared name never orders every alternative
-    if (selected.length && requested.some(ids => !selected.some(p => ids.includes(p.id))))
+    // Separate offers can reuse line IDs. A named alternative at this counter cannot be substituted;
+    // if his words also name the selected article, its independent order can still go through.
+    if (alternatives.length) return requested.length && !selected.some(line => requested.some(ids => ids.includes(line)))
+        ? 'the order names another article at this counter; clarify its terms' : null;
+    if (selected.length && requested.some(ids => !selected.some(p => ids.includes(p))))
         return 'selected goods omit a position in his explicit order; clarify the offer positions';
     if (!requested.length) return null;
-    return selected.some(line => !requested.some(ids => ids.includes(line.id)))
+    return selected.some(line => !requested.some(ids => ids.includes(line)))
         ? 'selected goods differ from his explicit order; clarify the offer positions' : null;
 }
 
@@ -329,6 +334,22 @@ export function purchaseLines(want, lines) {
     const picks = parts.map(part => purchaseLines(part, lines));
     return picks.every(p => p.length === 1) ? [...new Set(picks.flat())] : [];
 }
+// A native payment and its immediate reply can describe the same fee. Goods and services with
+// entitlements still need their own booking paths. Ambiguous offers stay open.
+export function paidServiceQuote(state, card) {
+    if (card.route !== 'free' || !card.what || !Number.isInteger(card.source?.message)) return null;
+    const matches = Object.values(state.offers || {}).filter(o => {
+        if (o.status !== 'open' || o.bid || o.gate || o.canon || o.turn !== card.turn || o.seller !== card.seller
+            || o.at !== card.at || o.lines?.length !== 1 || (o.price_cp != null && o.price_cp !== card.amount_cp)) return false;
+        const line = o.lines[0];
+        return line.evidence?.source_reference?.message === card.source.message + 1
+            && line.kind === 'service' && line.service === 'other' && !line.effect && !line.teaches && !line.object
+            && (line.qty ?? 1) === 1 && !line.sold && line.price_cp === card.amount_cp && line.terms === 'firm'
+            && purchaseLines(card.what, [line]).length === 1;
+    });
+    return matches.length === 1 ? matches[0] : null;
+}
+
 export function samePurchaseRequest(a, b, seller = null) {
     return a.kind === 'purchase' && b.kind === 'purchase' && a.at === b.at
         && (a.seller || seller) === (b.seller || seller) && (a.qty ?? null) === (b.qty ?? null)
@@ -545,6 +566,14 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
     // Build .142 (§6.2): the last boundary checks the binding of exactly these positions, whoever called
     const terms = tradeTermsWhy(offer, picks.map((p) => p.line.id));
     if (terms) return { error: terms };
+    if (consent?.type === 'offer.accept' && consent.quote && !consent.hudTrade && rulesetOf(s) >= 2) {
+        const alternatives = Object.values(s.offers).filter(o => o.id !== offer.id && o.status === 'open' && !o.bid && !o.gate
+            && o.at === offer.at && o.seller === offer.seller).flatMap(o => (o.lines || []).filter(l => lotLeft(o, l) !== 0));
+        if (alternatives.length) {
+            const why = selectionWhy(consent.quote, offer, picks.map(p => p.line), alternatives);
+            if (why) return { error: why };
+        }
+    }
     if (consent?.kind === 'purchase' && rulesetOf(s) >= 2 && (consent.turn !== s.turn || !purchaseDecisionMatches(consent, offer, picks))) return { error: 'purchase consent is stale or mismatched' };
     if (consent && Number.isInteger(consent.max_cp) && cp > consent.max_cp) return { error: 'above his price limit' };
     // .281 Etappe 5 (Wirtschaftsreview B16; ENT-360): the confirmed supply binds every path here (his words, the HUD,

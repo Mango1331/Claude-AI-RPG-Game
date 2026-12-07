@@ -99,3 +99,55 @@ test('.142 host: a sale through its bid pays once; a thanks beside it pays, the 
     assert.equal(coin(g), before + 7, 'the same acceptance again sells nothing');
     assert.equal(reloaded(g).entities.pc.sheet.coin_cp, before + 7);
 });
+
+test('The requested article at the same counter is a different offer, even when both lines are l1', async () => {
+    const g = await shop([LINE('bread to go with the ale', 1, 'one copper')]);
+    const bread = open(g)[0], before = coin(g);
+    const cup = {id:'offer.test.cup', seller:ODO(g), at:g.state().scene.at, turn:g.state().turn, status:'open',
+        lines:[{id:'l1', what:'cup of dark ale', kind:'goods', qty:1, price_cp:1, terms:'conditional', condition:'if you stay'}]};
+    inject(g, [{t:'offer.created', d:{offer:cup}}]);
+    const accept = (quote, offer) => say(g, quote, {type:'offer.accept', offer:offer.id, lines:['l1'], qty:null,
+        party_words:null, agreed_cp:null, price_evidence:null, quote});
+    await accept('I buy a cup of that ale.', bread);
+    assert.equal(coin(g), before);
+    assert.equal(g.state().offers[bread.id].status, 'open');
+    assert.equal(g.state().offers[cup.id].status, 'open');
+    assert.equal(Object.values(g.state().objects).filter(o => o.name === 'bread to go with the ale' && o.holder?.entity === 'pc').length, 0);
+    await accept('I buy the bread.', bread);
+    assert.equal(coin(g), before - 1);
+    reloaded(g);
+});
+
+test('A confirmed payment closes only its own contemporaneous plain service quote', async () => {
+    const {nativePay} = await import('../../src/v4/native_pay.js');
+    const {applyEvent} = await import('../../src/state.js');
+    const g = await shop(), base = g.state(), seller = ODO(g), at = base.scene.at, turn = base.turn;
+    const card = {id:'dec.pay.test', kind:'payment', route:'free', state:'needs_confirmation', seller, at, turn, amount_cp:2, what:'the return crossing', source:{message:49,seq:1,input_hash:'consent'}};
+    const service = {id:'l1', what:'return crossing of the Aldwater', kind:'service', service:'other', qty:1, price_cp:2, terms:'firm', evidence:{source_reference:{message:50}}};
+    const quote = {id:'offer.ferry.test', seller, at, turn, status:'open', lines:[service]};
+    const run = (offers) => {
+        const s = structuredClone(base);
+        applyEvent(s,{t:'decision.opened',d:{decision:card}});
+        for (const offer of offers) applyEvent(s,{t:'offer.created',d:{offer}});
+        const pay = nativePay(s, content, '#pay dec.pay.test');
+        assert.equal(pay.paid,true);
+        for (const e of pay.events) applyEvent(s,e);
+        assert.equal(s.entities.pc.sheet.coin_cp,base.entities.pc.sheet.coin_cp-2);
+        assert.equal(nativePay(s,content,'#pay dec.pay.test').paid,false);
+        return s.offers[quote.id].status;
+    };
+    assert.equal(run([quote]), 'accepted');
+    for (const variation of [{at:'loc.other'},{seller:'npc.someone'},{turn:turn-1},{gate:at},
+            ...[{kind:'goods'},{service:'lodging'},{qty:2},{price_cp:3},{what:'outbound crossing'},{terms:'conditional'},{effect:'heal'},{evidence:null},{evidence:{source_reference:{message:48}}}]
+                .map(line=>({lines:[{...service,...line}]}))]) {
+        assert.equal(run([{...quote,...variation}]), 'open', JSON.stringify(variation));
+    }
+    assert.equal(run([quote,{...quote,id:'offer.ambiguous'}]), 'open');
+    assert.equal(coin(g),base.entities.pc.sheet.coin_cp);
+});
+
+test('An unreadable quoted amount identifies the supported currency in the failed input panel', async () => {
+    const {notExecutedCause} = await import('../../src/v4/runtime.js');
+    assert.match(notExecutedCause({plan:{error:'pay seq 1: the money "twopence" is no single amount in his message (no_amount); quote his exact coin words, or null when he names none'}}) || '', /copper, silver or gold/i);
+    assert.equal(notExecutedCause({plan:{error:'no target'}}), null);
+});

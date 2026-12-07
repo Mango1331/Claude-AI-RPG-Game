@@ -340,28 +340,53 @@ function chosenNotice(s, c, input) {
     const words = text => normText(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     const quote = words(c.quote);
     if (!quote) return null;
-    const clauses = normText(input).split(/(?<=[.!?;])(?:\s+|$)|[\n*]+/).filter(text => {
+    const titles = Object.values(s.quests).filter(q => q.kind === 'guild_contract').map(q => ({ q, title: words(q.title) }));
+    const includesWords = (text, phrase) => Boolean(phrase) && (' ' + text + ' ').includes(' ' + phrase + ' ');
+    const wholeQuote = includesWords(words(input), quote);
+    const clauses = normText(input).split(/(?<=[.!?;])(?:\s+|$)|[\n*]+/).flatMap(text => {
         const part = words(text);
-        return part && (' ' + part + ' ').includes(' ' + quote + ' ');
+        if (!includesWords(part, quote) && !(wholeQuote && includesWords(quote, part))) return [];
+        const matches = titles.filter(x => includesWords(part, x.title));
+        return matches.length ? [{text, part, matches}] : [];
     });
-    if (clauses.length !== 1) return null;
-    const text = clauses[0];
-    const clause = ' ' + words(text) + ' ';
-    const matches = Object.values(s.quests).filter(q => q.kind === 'guild_contract')
-        .map(q => ({ q, title: words(q.title) })).filter(x => x.title && clause.includes(' ' + x.title + ' '));
-    if (!matches.length) return null;
+    if (!clauses.length) return null;
+    const choices = clauses.map(clause => noticeInClause(clause, c.quest));
+    if (choices.length === 1) return choices[0];
+    const selected = choices.filter(choice => choice?.q);
+    const own = selected.find(choice => choice.q.id === c.quest);
+    if (own || selected.length === 1) return own || selected[0];
+    if (!selected.length && choices.includes(null)) return null;
+    return { clarify: [...new Set(clauses.flatMap(clause => clause.matches.map(x => x.q.title)))] };
+}
+
+function noticeInClause({text, part, matches}, ref) {
     // Prefer a whole longer title over a title that is merely a substring at the same
     // occurrence. Other full titles and exclusions are references, not an automatic choice.
     const distinct = [...new Set(matches.map(x => x.title))].sort((a, b) => b.length - a.length);
-    let form = clause;
+    let form = ' ' + part + ' ';
     for (const [i, title] of distinct.entries()) form = form.replaceAll(' ' + title + ' ', ' @' + i + ' ');
+    const clarify = { clarify: [...new Set(matches.map(x => x.q.title))] };
     const verbs = LEMMAS['quest.accept'].join('|');
-    const chosen = new RegExp('^(?:i(?: will| ll)? )?(?:' + verbs + ') (?:on |up for )?(?:(?:the |this )?(?:notice|contract|job|posting)(?: titled| called| named)? )?(@[0-9]+(?: (?:and )?@[0-9]+)*)(?: (?:not|rather than|instead of) @[0-9]+)?$').exec(form.trim());
-    if (!chosen || text.includes('?')) return { clarify: [...new Set(matches.map(x => x.q.title))] };
+    const choice = '(?:the |this )?(?:(?:notice|contract|job|posting) (?:for |titled |called |named )?)?';
+    const chosen = new RegExp('^(?:i(?: will| ll)? )?(?:' + verbs + ') (?:on |up for )?' + choice +
+        '(@[0-9]+(?: (?:and )?@[0-9]+)*)(?= (?:contract|notice|slip|at|from|and|then|please|not|rather than|instead of)\\b|$)').exec(form.trim());
+    // Qualifications of the choice still govern it when the planner quotes only the title.
+    // A second deed (e.g. asking whether a dispatch is needed) has its own qualifications.
+    const scope = chosen ? form.trim().slice(chosen[0].length).split(/\b(?:and|then) (?!only if|if|unless|whether|or)/)[0] : form;
+    if (/\b(?:if|unless|whether|or|compar\w*|consider\w*)\b/.test(scope)) return clarify;
+    if (!chosen) {
+        // A matching plan already carries the agency-checked acceptance. Keep it through free desk dialogue,
+        // unless the title is excluded or ambiguous. A different ID needs a positive title binding.
+        if (/\b(?:not|except|without|instead|rather than)\b/.test(form) || text.includes('?')) return clarify;
+        const mention = /\b(?:read|look at|ask about|mention|examine|inspect)\b/.test(form);
+        if (mention && !new RegExp('\\b(?:' + verbs + '|book|active)\\b').test(form)) return clarify;
+        const mentioned = matches.filter(x => form.includes(' @' + distinct.indexOf(x.title) + ' '));
+        return mentioned.length === 1 && mentioned[0].q.id === ref ? null : clarify;
+    }
     const selected = chosen[1].match(/@[0-9]+/g).map(tag => matches.filter(x => x.title === distinct[Number(tag.slice(1))]));
     if (selected.some(group => group.length !== 1)) return { clarify: matches.map(x => x.q.title) };
     if (selected.length === 1) return { q: selected[0][0].q };
-    const own = selected.flat().find(x => x.q.id === c.quest);
+    const own = selected.flat().find(x => x.q.id === ref);
     return own ? { q: own.q } : { clarify: selected.flat().map(x => x.q.title) };
 }
 

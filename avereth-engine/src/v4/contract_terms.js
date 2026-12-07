@@ -16,7 +16,7 @@ import { normText, slug } from '../util.js';
 import { lineage, realmOf, hallOfSettlement } from './domain.js';
 import { questXp } from '../progression.js';
 import { SITE, findAnchor, anchorAt, questAnchorId, establishAnchorEvents, goneForGood } from './anchors.js';
-import { placeLabel } from './place_book.js';
+import { placesByName } from './place_book.js';
 import { trueDungeonOf } from './dungeon.js';
 import { O, S, I, E, A, N, validate } from './schema.js';
 import { KNOWN } from './known.js';
@@ -66,9 +66,9 @@ export function normalizeVariable(v) {
     return v;
 }
 
-/** The place of the land a name stands for (the place book's comparison), one of several, or none. */
+/** The place of the land a name stands for (the place book's comparison, K3 with its attribute variants), one of several, or none. */
 function placesNamed(s, realm, name) {
-    return Object.values(s.places || {}).filter((p) => placeLabel(p.name) === placeLabel(name) && realmOf(s, p.id) === realm);
+    return placesByName(Object.values(s.places || {}).filter((p) => realmOf(s, p.id) === realm), name);
 }
 
 /**

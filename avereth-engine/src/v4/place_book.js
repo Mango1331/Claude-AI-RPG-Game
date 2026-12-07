@@ -20,6 +20,35 @@ export const placeLabel = label;
 const significant = (l) => l.split(' ').filter((w) => w.length > 2 && !['the', 'and', 'old'].includes(w));
 /** .281 Gegenreview 1: the significant words of a place's name, as this book compares names (label, significant). */
 export const placeWords = (name) => significant(label(name));
+// K3 (natural A0/K comparison, seeds 24042 and 24046 on both arms): the Guild's notice named the start place "public roadside
+// verge outside Glassmere" as "the roadside verge outside Glassmere"; the exact comparison made a second place of that name,
+// the hunt's population lived there, the story hunted at the first and every creature there was refused (K1-24046: 16
+// population refusals, 23 dependent ones). A place's own name with or without leading attribute words is that place. Whole
+// words, at most two such words, none an owner ("the Merchants' guild hall" is another hall), none that sets a place apart
+// from its siblings (north, upper, second, new ...), none that ties the name to a landmark ("the drying sheds of Hartwell
+// Brickworks", "the scrap heap behind the Sleeping Swan" are other places); the name both share keeps three significant
+// words ("the house by the mill" is too generic to be one place).
+const APART = /^(?:north|south|east|west|northern|southern|eastern|western|upper|lower|inner|outer|middle|first|second|third|fourth|fifth|last|new|far|near|little|great|lesser|greater|big|small|other)$/;
+const TIE = /^(?:of|in|on|at|by|near|behind|beside|beyond|below|above|beneath|under|over|outside|inside|past|across|along|opposite|between|off|from|to|toward|towards|for|with|and)$/;
+/** K3: whether two names are one place's name with and without leading attribute words (see above). */
+export function attributeVariant(a, b) {
+    const x = label(a).split(' ').filter(Boolean), y = label(b).split(' ').filter(Boolean);
+    const [long, short] = x.length >= y.length ? [x, y] : [y, x];
+    const extra = long.slice(0, long.length - short.length);
+    if (!extra.length || extra.length > 2 || long.slice(extra.length).join(' ') !== short.join(' ')) return false;
+    if (extra.some((w) => /['\d]/.test(w) || APART.test(w) || TIE.test(w))) return false;
+    return significant(short.join(' ')).length >= 3;
+}
+/**
+ * The places of a pool a name names: those of its exact name, else those it names by an attribute variant (K3; several are
+ * the caller's ambiguity, never a further place of that name). A town or a land is named only exactly.
+ */
+export function placesByName(places, name) {
+    const q = label(name);
+    if (!q) return [];
+    const exact = places.filter((p) => label(p.name) === q);
+    return exact.length ? exact : places.filter((p) => p.kind !== 'settlement' && p.kind !== 'realm' && attributeVariant(p.name, name));
+}
 
 /** May a model name this place, may Alaric choose it: it exists and he knows it (a room only once he knows that room). */
 export function knownPlace(s, id) {

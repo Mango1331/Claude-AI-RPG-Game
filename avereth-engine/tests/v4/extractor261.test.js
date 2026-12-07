@@ -86,3 +86,12 @@ test('a complete person alias enters the scene with the canonical identity', asy
     assert.equal(record.events.filter(e=>e.t==='entity.created' && e.d.entity.name==='Rosa').length,1);
     assert.equal(record.events.filter(e=>e.t==='scene.entered').length,1);
 });
+
+test('an optional empty stop does not alter a legacy schema rejection; a supplied stop keeps its evidence',()=>{
+    const bad = {seq:1,type:'fact',s:'pc',p:'manner',o:42};
+    const rejected = d => parse(JSON.stringify({expected:{},deltas:[d]})).rejected[0];
+    const absent = rejected(bad);
+    assert.ok(absent && !Object.hasOwn(absent.delta,'stop'));
+    assert.deepEqual(rejected({...bad,stop:null}),absent);
+    assert.equal(rejected({...bad,stop:0}).delta.stop,0);
+});

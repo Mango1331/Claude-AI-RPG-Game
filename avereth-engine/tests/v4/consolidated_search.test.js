@@ -141,3 +141,20 @@ test('a failed hunt rejects the same reported population by its accepted species
         }
     } finally { content.rules.checks.difficulty_scores.moderate = was; content.rules.pulse.force = pulse; }
 });
+
+test('after a local kill the whole utterance can select the known next quarry without a verb; an extractor/planner substring cannot choose it', async () => {
+    const target = 'The next ditch serpent.';
+    const positive = saved((await trySearch('the next ditch serpent',target)).chat);
+    assert.equal(row(positive).result?.kind,'contact');
+    assert.deepEqual(targets(positive),[row(positive).result.ref]);
+    assert.equal(positive.encounter,null);
+    assert.equal(defeatTally(positive,content,positive.quests[hunt])[0].done,1);
+    const negative = 'I wait for the next ditch serpent to leave.';
+    for (const quote of [negative, 'for the next ditch serpent', 'the next ditch serpent']) {
+        const t = await playTurn(prefix,negative,'He waits quietly.',{
+            plan:[PLAN([step('the next ditch serpent',quote)])], extract:[EXTRACT(clock)] });
+        const s = saved(t.chat);
+        assert.equal(row(s).result,undefined,quote);
+        assert.deepEqual(targets(s),[]);
+    }
+});

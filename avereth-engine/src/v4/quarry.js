@@ -25,7 +25,12 @@ function individual(phrase, species) {
 export function chosenQuarry(s, content, c, ctx, at) {
     if (!ctx.pulse || !outdoor(s, content, at) || s.encounter || s.pending_combat?.length || s.scene.threats?.length) return null;
     const quote = normText(c.quote || '').trim();
-    if (!quote || !normText(ctx.env.text).includes(quote)) return null;
+    const input = normText(ctx.env.text);
+    const start = input.indexOf(quote);
+    if (!quote || start < 0) return null;
+    const prefix = input.slice(0,start).replace(/^\*+/, '').trimEnd();
+    const clause = !prefix || /[.,;:!?]$|\b(?:and|then)$/u.test(prefix);
+    const whole = s => normText(s).replace(/^\*+|[.!*]+$/g,'').trim();
     const pops = populationsAt(s, at).filter(id => sceneRelation(s, content, id, at)?.scene);
     const matches = [];
     for (const id of pops) {
@@ -40,20 +45,23 @@ export function chosenQuarry(s, content, c, ctx, at) {
         const trail = Object.values(s.threads || {}).some(t => t.kind === 'sign' && t.status === 'open' && t.at === at
             && threadCurrent(s,t) && focusNames(content,t.text,pop.species));
         if (!progress.killed && !seen && !trail) continue;
-        const direct = /\bfor\s+([^,;.!?]+)/i.exec(quote)?.[1];
+        const direct = clause && !/\bnot\b|n't\b/.test(quote) && /\S\s+for\s+([^,;.!?]+)/i.exec(quote)?.[1];
         // An explicitly quoted search with a direct object (“I search out the third
         // reedsnake”) names the activity itself. No dictionary of alternative hunt verbs.
         const words = quote.replace(/^i\s+/,'').split(/\s+/);
         const kinds = content.commandVocab.commands.find(a => a.type === 'activity').args.kind.enum;
         if (words[0] !== c.kind && kinds.includes(words[0])) continue;
-        const object = direct || (words[0] === c.kind ? words.slice(1).join(' ') : null);
+        const object = direct || (clause && words[0] === c.kind ? words.slice(1).join(' ') : null);
         const localKill = Object.values(s.entities).some(e => member(e, id) && e.status === 'dead'
             && s.scene.present.includes(e.id) && truth(s, e.id, 'status')[0]?.since?.turn === s.turn - 1);
         // An elliptical continuation has a referent only directly after the known local kill.
-        const more = direct?.trim() === 'more' && localKill && at === s.scene.at;
+        const recent = localKill && at === s.scene.at;
+        const more = direct === 'more' && recent;
+        const selection = recent && whole(input) === whole(quote)
+            && whole(quote).replace(/^(?:the\s+)?(?:next\s+)?/,'') === normText(pop.species);
         if (!more && !focusNames(content, quote, pop.species, content.anchors.get(pop.anchor))) continue;
         const namesAnimal = individual(c.what || '', pop.species);
-        const aimed = namesAnimal && (more || (object && individual(object, pop.species)));
+        const aimed = namesAnimal && (selection || more || (object && individual(object, pop.species)));
         if (namesAnimal && !aimed) continue;
         const subject = kindOf(String(c.what || '').split(/\bof\b/i)[0]).head;
         matches.push({ population:id, goal:aimed ? 'individual' : 'evidence', ...(!aimed && subject ? { subject } : {}) });

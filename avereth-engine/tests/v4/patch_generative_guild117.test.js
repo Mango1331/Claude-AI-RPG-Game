@@ -21,10 +21,11 @@ function plan(s, commands = original.commands, text = original.input) {
     s.last.outcome = {auth:ctx.auth, conditionals:ctx.conditionals, expected_keys:ctx.expectedKeys, resolutions:ctx.resolutions, booked:ctx.booked};
     return {events, ctx};
 }
-function visit({mark = true, noArrival = false} = {}) {
+function visit({mark = true, noArrival = false, unstaffed = false} = {}) {
     const s = base(); const before = structuredClone(s); const p = plan(s);
     const answer = structuredClone(original.answer);
     if(noArrival) { answer.deltas = answer.deltas.filter(d => d.type !== 'arrive'); answer.expected['1'].arrived = false; }
+    if(unstaffed) answer.deltas = answer.deltas.filter(d => !['person.new', 'aware'].includes(d.type));
     if(mark) answer.deltas.push(branch());
     const r = applyWorld(s, content, answer, {prose:original.prose, msg:28});
     return {...r, before, planned:s, commandEvents:p.events};
@@ -42,9 +43,20 @@ test('117 original Stonebrook GO + READY handover pays only after established br
     for(const key of ['places','quests','guild','objects']) assert.deepEqual(replay[key],s[key]);
     assert.deepEqual(replay.entities.pc.sheet,s.entities.pc.sheet);
 });
+// K2: until K1 this case dropped only the guild.branch delta and kept the original reply, whose clerk the report introduces
+// at the front desk ("Desk's open."): that is operational evidence (Build .119: accepted local staff establish a branch);
+// it stayed unestablished only because its one sentence with "clerk" also holds "as promised" and so read as unreal.
+// Without operational evidence means without the Guild desk's people: no clerk introduced, nobody aware.
 test('117 a new hall without operational evidence never pays',()=>{
-    const r=visit({mark:false}); assert.notEqual(r.state.quests['quest.slay_the_lamb_rending_wolf_of_stonebrook'].status,'completed');
+    const r=visit({mark:false, unstaffed:true}); assert.notEqual(r.state.quests['quest.slay_the_lamb_rending_wolf_of_stonebrook'].status,'completed');
     assert.equal(r.state.entities.pc.sheet.coin_cp,30); assert.equal(hallOf(r.state,r.state.scene.at),null);
+});
+test('K2 117 original without the guild.branch delta: the clerk at the front desk staffs the branch, the handover pays once', () => {
+    const r = visit({mark:false}); const s = r.state; const qid = 'quest.slay_the_lamb_rending_wolf_of_stonebrook';
+    assert.equal(hallOf(s,s.scene.at),hallOfSettlement(s,'loc.stonebrook'));
+    assert.equal(s.quests[qid].status,'completed'); assert.equal(s.entities.pc.sheet.coin_cp,70);
+    assert.equal(r.events.filter(e=>e.t==='transaction.completed'&&e.d.quest===qid).length,1);
+    assert.deepEqual(validateState(s,content),[]);
 });
 test('117 a remote operating branch creates no player arrival or payout',()=>{
     const r=visit({noArrival:true}); assert.ok(hallOfSettlement(r.state,'loc.stonebrook'));

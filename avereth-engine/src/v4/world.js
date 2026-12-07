@@ -45,7 +45,7 @@ import { mayOpenFight, mayTake, attackCommitted } from './envelope.js';
 import { soughtMatch, CAUSE_SHORT, motifOf, huntOwed } from './pulse.js';
 import { hintUsed } from './hint_slot.js';
 import {
-    PLACE_PARENTS, HALL_NAME, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
+    PLACE_PARENTS, HALL_NAME, lineage, guildDestination, hallOf, otherGuildPlace, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
     progressKey, sameKinds, kindOf, populationAt, validEncounterLevels, realmOf, encounterArea,
 } from './domain.js';
 import { creatureContract } from './population.js';
@@ -66,7 +66,7 @@ import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '.
 import { entranceOf, sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, witnessedOccupants, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
 import { refusedCreatureInThread, unbookedDungeonThreat } from './run9_evidence.js';
 import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
-import { overheardWords, forcedRelocation, visualDetail, narratedEvent, narratedSummary } from './narration_evidence.js';
+import { overheardWords, forcedRelocation, visualDetail, narratedEvent, narratedSummary, narratedPresence, namingClauses } from './narration_evidence.js';
 import { threadById, planWindow } from '../threads.js';
 
 // Decision Ownership as an assertion (tests/helpers.js switches it on for the whole suite): every event of an extractor
@@ -484,6 +484,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     };
     // the arrivals of this reply in story order, applied or refused (an escort's readiness, quest.ready below)
     const travel = [];
+    // K2: guild.branch deltas whose evidence names no staff, decided once the reply's people stand
+    const branchesOwed = [];
     // .285 (§3.5/2, V6): the seq of an arrival cut short in this reply – at the gate, at a barred threshold's outside, at the
     // place his approach went up to, out of the inside his trade walk did not end in; what it told behind the cut falls (§5.3)
     let cutAt = null;
@@ -2891,20 +2893,22 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             case 'guild.branch': {
                 // World establishes a staffed institution; its desk mechanics remain engine-owned.
                 const proof = narratedEvent(prose, d.evidence);
-                const staffed = /\b(?:clerk|registrar|receptionist|staffed|operating)\b/i.test(d.evidence || '');
-                if (!cPath || rulesetOf(s) < 2 || !proof.ok || !staffed) {
+                if (!cPath || rulesetOf(s) < 2 || !proof.ok) {
                     reject(d, 'guild_branch', proof.why || 'an operating staffed Guild branch must be established in the narration');
                     break;
                 }
                 const at = resolvePlace(s, d.place, emit, 0, { c: true, reported: true });
                 const town = !at.error && settlementOf(s, at.id);
                 const place = s.places[at.id];
-                if (!town || !['site', 'interior'].includes(place?.kind) || dungeonOf(s, at.id)
+                if (!town || !['site', 'interior'].includes(place?.kind) || dungeonOf(s, at.id) || otherGuildPlace(s, at.id)
                     || !/\bguild\b/i.test(`${place.name} ${d.evidence}`)) {
                     reject(d, 'guild_branch', at.error || 'a branch needs an identified Guild premises in a canonical settlement');
                     break;
                 }
-                establishBranch(at.id);
+                // K2: the evidence names its staff, or the staff are the Guild desk's people the reply has here (decided
+                // once the reply's people stand, below): who staffs a branch is the world's, not a word of the quote
+                if (/\b(?:clerk|registrar|receptionist|staffed|operating)\b/i.test(d.evidence || '')) establishBranch(at.id);
+                else branchesOwed.push({ d, id: at.id });
                 break;
             }
             case 'place.reported': {
@@ -3454,10 +3458,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     step = { kind: 'engine' };
     // The ordinary, accepted local place + present staff data also establish a branch. The optional
     // guild.branch delta remains useful for remote premises; omitting it cannot break a real local visit.
+    // K2: the staff are the present people of the Guild desk (their role is the world's structured role), and the reply
+    // shows one of them as a person here like any other (narratedPresence, Build .107): a narrated clause that names
+    // them by a name, role or look of theirs and tells something besides – judged on that clause, not on a whole sentence
+    // and not only by a job title ("a woman behind a counter was sorting contract slips" is the clerk the report
+    // introduced). Hearsay, a future, a denial or quoted words show nobody. Another guild's premises is never a branch.
     if (cPath && rulesetOf(s) >= 2 && !hallOf(s, s.scene.at)) {
         const premises = lineage(s, s.scene.at).find(id => ['site', 'interior'].includes(s.places[id].kind)
-            && /\bguild\b.*\b(?:hall|house|office|branch|desk|counter|reception)\b/i.test(s.places[id].name || ''));
-        const staffed = s.scene.present.some(id => {
+            && /\bguild\b.*\b(?:hall|house|office|branch|desk|counter|reception)\b/i.test(s.places[id].name || '') && !otherGuildPlace(s, id));
+        const staff = s.scene.present.filter(id => {
             const e = s.entities[id], occupation = truth(s, id, 'occupation')[0]?.o;
             // V3 introductions keep the structured role as their first descriptor. Older occupation
             // deltas sometimes resolved "clerk" to that NPC's own id instead of a literal profession.
@@ -3465,11 +3474,21 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return e?.kind === 'npc' && statusOf(s, id) !== 'dead' && (!e.at || e.at === s.scene.at)
                 && /^(?:(?:adventurers['’]?\s+)?guild\s+)?(?:clerk|registrar|receptionist)$/i.test(String(role || '').trim());
         });
-        const shown = staffed && String(prose).split(/[.!?\n]+/).some(sentence => /\b(?:clerk|registrar|receptionist)\b/i.test(sentence)
-            && !/\bno\s+(?:\w+[ -]){0,2}(?:clerk|registrar|receptionist)\b/i.test(sentence)
-            && narratedEvent(prose, sentence.trim()).ok);
-        if (premises && shown && settlementOf(s, premises) && !dungeonOf(s, premises)) establishBranch(premises);
+        const shown = staff.some((id) => {
+            const e = s.entities[id];
+            const labels = [e.name, e.known_name, truth(s, id, 'occupation')[0]?.o, ...(e.descriptors || [])].filter((x) => typeof x === 'string' && x.trim());
+            return namingClauses(prose, labels).some((clause) => narratedPresence(prose, clause, labels).ok);
+        });
+        // a reply that tells the desk unmanned ("no clerk at the counter") establishes nothing
+        const unmanned = /\bno\s+(?:\w+[ -]){0,2}(?:clerk|registrar|receptionist)\b/i.test(String(prose));
+        // .286: a hall the story put in place of the Guild hall he set out for, in another settlement, stands as a place of
+        // the story only; its people do not make it a branch (the hall of his own step stays the one he goes to)
+        const sought = (auth.gos || []).filter((g) => typeof g.to === 'string' && s.places[g.to] && hallOf(s, g.to)).map((g) => settlementOf(s, g.to));
+        const substitute = premises && sought.length > 0 && !sought.includes(settlementOf(s, premises));
+        if (premises && shown && !unmanned && !substitute && settlementOf(s, premises) && !dungeonOf(s, premises)) establishBranch(premises);
     }
+    // K2: a guild.branch whose evidence did not name its staff stands only if the premises now is a branch
+    for (const { d, id } of branchesOwed) if (!hallOf(s, id)) reject(d, 'guild_branch', 'an operating staffed Guild branch must be established in the narration: its evidence names no staff and no clerk of the Guild desk is here');
     for (const id of readied) {
         const r = contractReady(s, content, s.quests[id], { c: true });
         const correction = `"${s.quests[id].title}" is NOT READY for turn-in yet: ${r.reason}. Its goal and recipient stay as they are: it is done when he hands it over there (no new recipient, address or condition).`;

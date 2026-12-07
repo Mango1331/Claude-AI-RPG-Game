@@ -574,6 +574,17 @@ export const settlementOf = (state, id) => lineage(state, id).find((x) => state.
 export const realmOf = (state, id) => lineage(state, id).find((x) => state.places[x].kind === 'realm') || null;
 /** The Guild hall node that contains a place (the hall itself or anything below it), or null. */
 export const hallOf = (state, id) => lineage(state, id).find((x) => (state.places[x].tags || []).includes('guild_hall')) || null;
+/**
+ * K2: a place named for another guild ("the fullers' guild hall", "Weavers’ Guild house") is that guild's, never a
+ * branch of the Adventurers' Guild. A possessive before "guild" names whose guild it is, unless it is the Adventurers'
+ * or the name of the settlement around the place ("Brenholt's Guild hall").
+ */
+export function otherGuildPlace(state, id) {
+    const name = String(state.places?.[id]?.name || '');
+    const town = normText(state.places?.[settlementOf(state, id)]?.name || '').split(/\s+/).filter(Boolean);
+    return [...name.matchAll(/\b([\p{L}\p{N}-]+)(?:['’]s|s['’]|['’])\s+guild\b/giu)]
+        .some(([, owner]) => !/^adventurers?$/i.test(owner) && !town.includes(normText(owner)));
+}
 /** A GO encoded as the town may explicitly target its Guild hall; it still authorizes no arrival by itself. */
 export function guildJourney(state, go) {
     return state.places?.[go.to]?.kind === 'settlement'

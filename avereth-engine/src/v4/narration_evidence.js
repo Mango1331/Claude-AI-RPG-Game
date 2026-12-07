@@ -201,6 +201,29 @@ export function narratedPresence(prose, quote, labels) {
 }
 
 /**
+ * K2: the short clauses of the reply's narration that begin where it names a person by one of their labels (a name, role
+ * or look of up to three words): the label and the next words up to the end of its clause, at most `max` more. Judging
+ * such a clause, not the whole sentence, keeps an aside before it ("as promised") or a subordinate clause after it
+ * ("watched the count without pretense that she wasn't") out of the verdict on what the person does. A label right after
+ * "no" names nobody present. Spoken words are not narration (narrationOnly).
+ * @param {string[]} labels the person's names, role and short descriptors
+ */
+export function namingClauses(prose, labels, { max = 6 } = {}) {
+    const names = labels.map((l) => flat(l).split(' ').filter(Boolean)).filter((l) => l.length && l.length <= 3);
+    const out = new Set();
+    for (const sentence of narrationOnly(prose).split(/[.!?…\n|]+/)) {
+        const t = tokens(sentence);
+        for (const name of names) for (let i = 0; i + name.length <= t.length; i++) {
+            if (!name.every((w, k) => t[i + k] === w) || t[i - 1] === 'no') continue;
+            const after = [];
+            for (let j = i + name.length; j < t.length && t[j] !== ',' && after.length < max; j++) after.push(t[j]);
+            for (let n = 1; n <= after.length; n++) out.add([...name, ...after.slice(0, n)].join(' '));
+        }
+    }
+    return [...out];
+}
+
+/**
  * .269 (User19 T9): a standpoint the extractor joined from several narrated clauses ("…mud, and the track led …").
  * The whole quote counts as narrated only when it is one narrated clause, or when every part of it (split at ", and",
  * ", then", ";" or a full stop) is itself a narrated clause (narratedEvent: no negation, plan, memory or hearsay) and

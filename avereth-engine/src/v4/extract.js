@@ -78,7 +78,13 @@ const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // delta vocabulary say more – getting into or out of a building, room or yard, or across to another place, is an arrival at
 // that place, a known place is given by its id only when the reply shows that very place; a known person the reply shows at
 // the reached place is entered after the arrive. No field, schema or answer format changed.
-export const EXTRACTOR_VERSION = 'extract-5.33';
+// Experimental label K1 (control branch, GPT-K-05): K0 extended this contract under the unchanged label extract-5.33 –
+// person.new/creature.new found_dead (delta schema), one rule sentence on a newly discovered body, the ANCHORS HERE sentence
+// (an actual find by anchor or by for_quest and its name) and the envelope's seeking line (only once he has reached the
+// place and carried out his search there). K1 changes nothing more in it. Only this label carries the mark: the engine build
+// stays .287 (parseBuild reads only N.N.N-c.N.N.N, a campaign started under a suffixed build would be refused as unreadable)
+// and the delta vocabulary stays delta-1.22 (tools/p0/s2_deltas.mjs reads only delta-1.N); no regular product version.
+export const EXTRACTOR_VERSION = 'extract-5.33-k1';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 

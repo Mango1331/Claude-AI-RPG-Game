@@ -390,8 +390,9 @@ const PRONOUN = /^\W*(?:she|he|they|her|his|their)\b/i;
 // .280: a reading the sentence itself denies ("without reading it", "does not look at it", "never glances at it")
 const READING_DENIED = /\b(?:without|not|never|nor|n't)\s+(?:\w+\s+)?(?:read(?:s|ing)?|look(?:s|ing)?|glanc(?:e|es|ing)|check(?:s|ing)?|examin(?:e|es|ing)|stud(?:y|ies|ying)|inspect(?:s|ing)?)\b/i;
 const STOP = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there', 'about', 'behind', 'before', 'after', 'under', 'between', 'beside', 'through', 'person', 'people', 'someone', 'young', 'older', 'little', 'large', 'small', 'guild', 'alaric']);
-/** The words this reply could name a person by: their name, the name Alaric knows, their role and their look. */
-function personWords(state, id) {
+/** The words this reply could name a person by: their name, the name Alaric knows, their role and their look.
+ *  K1 (GPT-K-04): also the words a player may name a present payee by (finance_evidence.payArgument). */
+export function personWords(state, id) {
     const e = state.entities?.[id];
     if (!e) return [];
     const role = truth(state, id, 'occupation')[0]?.o;

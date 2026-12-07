@@ -1,0 +1,107 @@
+// GPT-K-02 (K1). What a search actually turned up, after an extractor failure as after an applied reply: a hunt takes its
+// time on either path (one rule: pulse.js huntOwed), a successful roll the world never received is taken up by the very next
+// same search without a new roll, and the searched-already line tells the recorded result, never a find nobody booked.
+// User26 as archived up to M22 (Alaric at the culvert of the verge, a ditch serpent contract active); the searches, the
+// stories and the extractor answers are synthetic and local. An empty extractor queue is a total extractor failure.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import { content, playTurn, PLAN, EXTRACT } from '../helpers/movement_chain.js';
+import { foldChat, rec } from '../../src/host.js';
+import { persistView } from '../../src/v4/persist_view.js';
+
+const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user26_286_originals.json.gz', import.meta.url))));
+const base = F.chat.slice(0, 23);
+const CULVERT = 'loc.ashbridge.verge.culvert_where_the_ditch_deepens';
+const HALL = 'loc.ashbridge.guild_hall';
+const state = (chat) => foldChat(chat).state;
+const saved = (chat) => {
+    const reloaded = foldChat(JSON.parse(JSON.stringify(persistView(chat))));
+    assert.deepEqual(reloaded.errors, []);
+    assert.deepEqual(reloaded.state, state(chat));
+    return reloaded.state;
+};
+const outcome = (t) => rec(t.chat[t.u]).events.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
+const actions = (t) => outcome(t).actions.join('\n');
+const checks = (t) => rec(t.chat[t.u]).events.filter((e) => e.t === 'check.recorded' && e.d.search).map((e) => e.d);
+const minutes = (t) => state(t.chat).clock.minute - state(t.chat.slice(0, t.u)).clock.minute;
+const search = (what, quote) => PLAN([{ seq: 1, type: 'activity', kind: 'search', what, quote }]);
+const quiet = EXTRACT({ expected: { 1: { minutes: 0, done: true } }, deltas: [] });
+const MIN = content.rules.time.engine_clock.go_min_same_settlement;
+const turn = (chat, quote, what, extract) => playTurn(chat, quote, 'He searched.', { plan: [search(what, quote)], extract });
+async function scores(moderate, fn) {
+    const was = content.rules.checks.difficulty_scores.moderate;
+    content.rules.checks.difficulty_scores.moderate = moderate;
+    try { return await fn(); } finally { content.rules.checks.difficulty_scores.moderate = was; }
+}
+const SURE = 0.0001;
+const NEVER = 1e9;
+const HUNT = ['i continue looking for more', 'more ditch serpents along the ditch'];
+const AREA = ['I search the area', 'the area'];
+
+test('K1 search: a free hunt takes its time also when its reply was never applied, and goes on later', () => scores(NEVER, async () => {
+    const first = await turn(base, ...HUNT, [quiet]);
+    const failed = await turn(first.chat, ...HUNT, []);
+    assert.equal(rec(failed.chat[failed.x]).extraction.status, 'failed');
+    assert.equal(checks(failed).length, 1);
+    assert.ok(!checks(failed)[0].quarry, 'a hunt without a chosen quarry');
+    assert.equal(minutes(failed), MIN, 'the hunt he rolled took its minimum');
+    const again = await turn(failed.chat, ...HUNT, [quiet]);
+    assert.doesNotMatch(actions(again), /SEARCHED ALREADY/);
+    assert.equal(checks(again).length, 1, 'it goes on with its own roll, time having passed');
+    saved(again.chat);
+}));
+
+test('K1 search: a successful search whose reply was never applied is taken up by the very next same search, without a new roll', () => scores(SURE, async () => {
+    const failed = await turn(base, ...AREA, []);
+    assert.equal(rec(failed.chat[failed.x]).extraction.status, 'failed');
+    const [roll] = checks(failed);
+    assert.equal(roll.success, true);
+    const resumed = await turn(failed.chat, ...AREA, [quiet]);
+    assert.doesNotMatch(actions(resumed), /SEARCHED ALREADY/);
+    assert.doesNotMatch(actions(resumed), /d100/, 'no new roll');
+    assert.match(actions(resumed), /SUCCESS/);
+    assert.equal(checks(resumed).length, 1);
+    assert.equal(checks(resumed)[0].roll, roll.roll, 'the same roll, taken up');
+    assert.equal(checks(resumed)[0].resumed, roll.seq);
+    // once the world received it, the search is done like any other, and says what it was
+    const done = await turn(resumed.chat, ...AREA, [quiet]);
+    assert.match(actions(done), /SEARCHED ALREADY/);
+    assert.doesNotMatch(actions(done), /found what there was to find/);
+    assert.equal(checks(done).length, 0);
+    saved(done.chat);
+}));
+
+test('K1 search: an applied success, a failure or a later different step leave no open roll and claim no find', () => scores(SURE, async () => {
+    const applied = await turn(base, ...AREA, [quiet]);
+    const repeat = await turn(applied.chat, ...AREA, [quiet]);
+    assert.match(actions(repeat), /SEARCHED ALREADY/);
+    assert.doesNotMatch(actions(repeat), /found what there was to find/);
+    assert.equal(checks(repeat).length, 0);
+    // a failed extraction, then another action first: the roll is not kept for later
+    const failed = await turn(base, ...AREA, []);
+    const between = await playTurn(failed.chat, 'I wait a moment', 'He waited.', { plan: [PLAN([])], extract: [EXTRACT({ expected: {}, deltas: [] })] });
+    const later = await turn(between.chat, ...AREA, [quiet]);
+    assert.match(actions(later), /SEARCHED ALREADY/);
+    assert.equal(checks(later).length, 0);
+    await scores(NEVER, async () => {
+        const miss = await turn(base, ...AREA, []);
+        const next = await turn(miss.chat, ...AREA, [quiet]);
+        assert.match(actions(next), /SEARCHED ALREADY[^\n]*found nothing/);
+        assert.equal(checks(next).length, 0, 'a failed roll is never rolled again for free');
+    });
+}));
+
+test('K1 search: a search held for an arrival the failed reply never applied is not done, takes no search time and locks nothing', () => scores(SURE, async () => {
+    const back = await playTurn(base, 'I go to the guild hall', 'I walked into the guild hall.', {
+        plan: [PLAN([{ seq: 1, type: 'go', to: HALL, quote: 'I go to the guild hall' }])],
+        extract: [EXTRACT({ scene: HALL, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: HALL, step: 1, evidence: 'walked into the guild hall' }] })],
+    });
+    const cmd = [{ seq: 1, type: 'go', to: CULVERT, quote: 'I walk to the culvert' }, { seq: 2, type: 'activity', kind: 'search', what: 'the area', quote: 'I search the area' }];
+    const t = await playTurn(back.chat, 'I walk to the culvert, then I search the area', 'He walked to the culvert and searched.', { plan: [PLAN(cmd)], extract: [] });
+    const s = saved(t.chat);
+    assert.equal(s.scene.at, HALL);
+    assert.ok(!(s.searches || []).some((x) => x.turn === s.turn));
+    assert.equal(minutes(t), 0);
+}));

@@ -406,6 +406,18 @@ export function besidesSought(s, content, focus, place) {
  * Such a repeat finds only the beings it seeks, no hidden feature, way or thing (commands.js); everything else stays
  * Patch 6's: no dice until something there has changed. GPT-287-02: every hunt he searched takes time (world.js).
  */
+/**
+ * K1 (GPT-K-02): the incidental minimum a hunt he searched in this turn still owes – a search for living beings (huntSearch)
+ * or one the engine chose a quarry for, rolled here or booked on his arrival – where no time passed after it: one rule for the
+ * applied reply (world.js) and the reply the world never received (runtime.js), so the same hunt goes on later and is never a
+ * free roll. None for a search not done (refused, searched already, held for an arrival that did not come: no record).
+ */
+export function huntOwed(s, content, { used = 0, cap = Infinity } = {}) {
+    const hunt = (s.searches || []).filter((x) => x.turn === s.turn && (x.quarry || huntSearch(s, content, x.at, (x.focus || []).join(' ')))).at(-1);
+    if (!hunt || s.clock.minute > hunt.minute) return 0;
+    return Math.min(content.rules.time.engine_clock.go_min_same_settlement, Math.max(0, cap - used));
+}
+
 export function searchGoesOn(s, content, prior, place, focus) {
     return !!prior && (prior.minute ?? s.clock.minute) < s.clock.minute && huntSearch(s, content, place, focus);
 }

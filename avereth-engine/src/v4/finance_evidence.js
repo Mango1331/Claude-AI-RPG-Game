@@ -10,6 +10,7 @@
 // whether an offer binds – is the model's; this file only says whether its words carry its numbers. A weaker or
 // missing result never falls back to a looser search of the whole text.
 import { coinEvidence, numberRuns, NUMBER_WORDS } from '../economy.js';
+import { normText } from '../util.js';
 
 export const EVIDENCE = Object.freeze({ VERIFIED: 'verified', MISSING: 'missing', INCOMPLETE: 'incomplete', CONTRADICTED: 'contradicted' });
 const result = (state, extra = {}) => ({ state, cp: null, reported_cp: null, reported_mismatch: false, reason: null, source: null, calculation: null, ...extra });
@@ -403,6 +404,11 @@ export function payArgument(message, c, { content, present = [], directOnly = fa
     const within = quoteAt.state === 'found' ? quoteAt : null;
     const payee = (present.find((p) => p.id === c?.to)?.names || []).map(label).filter((n) => n.length >= 2);
     const others = present.filter((p) => p.id !== c?.to).flatMap((p) => p.names.map(label)).filter((n) => n.length >= 3 && !payee.includes(n));
+    // K1 (GPT-K-04, K0-24042 E4: "I pay the clerk two silver" to the payee the engine labels "the guard"): a payee is
+    // also named by a word of their own role or look (knowledge.personWords) that names no one else present; a word
+    // several present people share names none of them
+    const sharedWords = new Set(present.filter((p) => p.id !== c?.to).flatMap((p) => p.words || []));
+    const payeeWords = (present.find((p) => p.id === c?.to)?.words || []).filter((w) => !sharedWords.has(w));
     const recipientWords = String.raw`(?:him|her|them|you|it|${[...payee, ...others].map((n) => escape(n).replace(/\s+/g, '\\s+')).join('|') || 'x^'}|the\s+[a-z'-]+(?:\s+[a-z'-]+)?)`;
     // the particles of the same verbs ("hand over", "pay back", "give back") belong to them; no further verbs
     // When replacing a model's amount, the complete source sentence must itself start
@@ -467,7 +473,8 @@ export function payArgument(message, c, { content, present = [], directOnly = fa
             const inSentence = findQuote(raw, c.recipient_quote, sentence);
             const r = inSentence.state === 'found' ? inSentence : findQuote(raw, c.recipient_quote);
             const words = r.state === 'found' ? label(raw.slice(r.start, r.end)) : null;
-            if (!words || (payee.length && !payee.some((n) => words.includes(n) || n.includes(words)) && !/^(?:him|her|them|you)$/.test(words))) kind = kind === 'claim' ? 'claim' : 'other';
+            const byOwnWord = !!words && normText(words).replace(/[^\p{L}\p{N} ]+/gu, ' ').split(' ').some((w) => payeeWords.includes(w));
+            if (!words || (payee.length && !payee.some((n) => words.includes(n) || n.includes(words)) && !byOwnWord && !/^(?:him|her|them|you)$/.test(words))) kind = kind === 'claim' ? 'claim' : 'other';
         }
         // the act pays someone else who is present and named, not the payee
         const actLow = act.toLowerCase();

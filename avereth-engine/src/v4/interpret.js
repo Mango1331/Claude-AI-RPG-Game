@@ -285,7 +285,7 @@ export function resolvePayment(c, message, currency, catalog) {
         const span = sentenceOf(message, at.start, at.end);
         quote = message.slice(span.start, span.end).trim();
     }
-    const present = (catalog?.present || []).map(p => ({id:p.id, names:[p.handle,p.label,p.name].filter(Boolean)}));
+    const present = (catalog?.present || []).map(p => ({id:p.id, names:[p.handle,p.label,p.name].filter(Boolean), words:p.words||[]}));
     const exact = payArgument(message, { ...c, quote, amount_cp: null }, { content: { rules: { currency } }, present, directOnly: true });
     if (exact.state === 'verified' && exact.act === 'outgoing' && Number.isSafeInteger(exact.cp) && exact.cp > 0) {
         // A corrected amount cannot validate a model-invented purpose (notably a canonical fee).
@@ -313,7 +313,7 @@ export function amountErrors(commands, currency, catalog = {}, message = null) {
         if (!c || typeof c !== 'object') continue;
         const source = typeof message === 'string' && message ? message : String(c.quote || '');
         if (c.type === 'pay' && c.money && Number.isInteger(c.amount_cp)) {
-            const present = (catalog.present || []).map((p) => ({ id: p.id, names: [p.handle, p.label, p.name].filter(Boolean) }));
+            const present = (catalog.present || []).map((p) => ({ id: p.id, names: [p.handle, p.label, p.name].filter(Boolean), words: p.words || [] }));
             const r = payArgument(source, c, { content, present });
             if (r.state === 'contradicted') errors.push(`pay seq ${c.seq}: amount_cp ${c.amount_cp} is not the coin his words "${String(c.money.quote).slice(0, 40)}" hand over${Number.isInteger(r.cp) ? ` (${r.cp} cp)` : ' (several different amounts)'}; set amount_cp to the coin he actually hands over and quote exactly that money (1 silver = ${currency.copper_per_silver} copper, 1 gold = ${currency.copper_per_silver * currency.silver_per_gold} copper)`);
             else if (r.state === 'incomplete') errors.push(`pay seq ${c.seq}: the money "${String(c.money.quote).slice(0, 40)}" continues in his words; quote the complete amount he hands over, or null when he names no complete amount`);

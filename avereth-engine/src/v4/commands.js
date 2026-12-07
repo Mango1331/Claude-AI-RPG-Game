@@ -33,7 +33,7 @@ import { formatCoin, numbersIn } from '../economy.js';
 import { payArgument, playerPrice } from './finance_evidence.js';
 import { spendsStatPoints, assignHint } from '../commands.js';
 import { resolveCheck } from '../checks.js';
-import { entityLabel, setFactEvents, truth } from '../knowledge.js';
+import { entityLabel, setFactEvents, truth, personWords } from '../knowledge.js';
 import { normText, slug, formatClock, hash32, clone } from '../util.js';
 import { settledShares } from '../party_rewards.js';
 import { deriveCharacter, fullMana } from '../derived.js';
@@ -109,9 +109,10 @@ export function newTurnContext(content) {
 // ------------------------------------------------------------------------------------------------ helpers
 // (someone the planner names as new, {new: "the Guild clerk"}, by those words)
 const who = (s, id) => (id === 'guild' ? 'the Guild' : id && typeof id === 'object' ? String(id.new ?? 'someone') : entityLabel(s, id));
-// Build .142: the present people by the words that may name them (finance_evidence.payArgument)
+// Build .142: the present people by the words that may name them (finance_evidence.payArgument); K1: with the words of
+// their role and look (knowledge.personWords), the same the reply's checks name a person by
 const presentNames = (s) => (s.scene.present || []).filter((id) => id !== 'pc' && s.entities[id])
-    .map((id) => ({ id, names: [entityLabel(s, id), s.entities[id].name, s.entities[id].known_name].filter(Boolean) }));
+    .map((id) => ({ id, names: [entityLabel(s, id), s.entities[id].name, s.entities[id].known_name].filter(Boolean), words: personWords(s, id) }));
 /**
  * Build .142 (§4.1): a limit or agreed price of his command as far as his own words carry it (price_evidence).
  * .281 Etappe 5 (Wirtschaftsreview U4; ENT-361): three answers, never "no limit" for one he set: proven {cp} (his words
@@ -1626,8 +1627,18 @@ const HANDLERS = {
         const before = envx?.c && envx.dice && c.kind === 'search' ? searchedBefore(s, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')) : null;
         // .287 (GPT-U26-06): a hunt goes on – the same search for living beings, some time later (pulse.js searchGoesOn)
         const huntOn = !!before && searchGoesOn(s, content, before, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area'));
-        if (before && !huntOn) {
-            return { status: 'resolved', reason: 'searched already', done: true, line: `SEARCHED ALREADY — he searched ${c.what || 'here'} here before (turn ${before.turn}: ${before.success ? 'found what there was to find' : 'found nothing'}), and nothing here has changed since: the same search yields nothing new, no roll, nothing more to take. Looking elsewhere, another way or with a tool is a new search; say plainly that this one is done.` };
+        // K1 (GPT-K-02): his successful search of the turn just before, whose reply the world never received (its report
+        // failed: turn.js unreceived), is taken up by this same search – its roll, no new one, once (below); otherwise the
+        // line tells what the earlier search actually turned up, never a find nobody booked
+        const resumed = before && !huntOn && before.success && !before.found && !before.result && before.turn === s.turn - 1
+            ? (envx?.unreceived || []).find((x) => x.at === before.at && x.success && !x.found && !x.result
+                && x.focus?.length === before.focus.length && x.focus.every((w) => before.focus.includes(w))) || null : null;
+        if (before && !huntOn && !resumed) {
+            const label = before.found ? featuresAt(s, before.at, { hidden: true }).find((f) => f.id === before.found)?.name || s.links?.[before.found]?.name || s.objects?.[before.found]?.name || null : null;
+            const result = !before.success ? 'found nothing' : before.found ? `found ${label || 'what the engine booked then'}`
+                : before.result ? (before.result.kind === 'contact' ? 'came upon what it sought' : 'found its trail')
+                : 'it succeeded; what it turned up was told then';
+            return { status: 'resolved', reason: 'searched already', done: true, line: `SEARCHED ALREADY — he searched ${c.what || 'here'} here before (turn ${before.turn}: ${result}), and nothing here has changed since: the same search yields nothing new, no roll, nothing more to take. Looking elsewhere, another way or with a tool is a new search; say plainly that this one is done.` };
         }
         // Patch 9C-1 (ruleset 2, the planner path): training or study with a learning target. The engine decides what
         // it is (a Skill he knows, a learning goal, a new technique), checks its teacher and books time, the session and
@@ -1735,7 +1746,8 @@ const HANDLERS = {
             const focus = String(c.what || c.quote || 'the area');
             const actor = s.entities.pc?.sheet ? effectiveStats(s.entities.pc.sheet, content).PER ?? 5 : 5;
             const opposition = content.rules.checks?.difficulty_scores?.moderate ?? 6;
-            const check = resolveCheck(envx.dice, { label: `Search: ${c.what || 'the area'}`, actor, opposition });
+            const check = resumed ? { actor_score: resumed.actor, opposition: resumed.opposition, chance: resumed.chance, roll: resumed.roll, success: true }
+                : resolveCheck(envx.dice, { label: `Search: ${c.what || 'the area'}`, actor, opposition });
             // .287 (GPT-287-03): a hunt (pulse.js huntSearch) is one from its first try: besides the beings it seeks it finds
             // only what its own other words name (besides: a combined search, "the serpents and the old snare"), never the
             // first hidden thing of the place; a hunt that goes on (huntOn) finds none of them, the place being unchanged
@@ -1770,7 +1782,7 @@ const HANDLERS = {
             const record = {
                 what: String(c.what || 'search the area').slice(0, 80), stat: 'PER', actor: check.actor_score,
                 opposition: check.opposition, chance: check.chance, roll: check.roll, success: check.success,
-                claimed: check.success, by: 'engine', seq: c.seq,
+                claimed: check.success, by: 'engine', seq: c.seq, ...(resumed ? { resumed: resumed.seq } : {}),
                 ...(quarry ? { quarry, ...(resultHere ? { result: resultHere } : {}) } : {}),
                 ...(envx.c ? { search: true, at: place, focus: keyOf(focus), found: found?.id || way?.id || anchored?.ref || null, sig: placeState(s, place) } : {}),
             };
@@ -1797,7 +1809,8 @@ const HANDLERS = {
                         ? 'FAILURE — he finds nothing new this way: say so plainly (no false lead, nothing he wrongly believes, no interchangeable hint); what is there stays as it is, and another place, method or tool may still find it'
                         : 'FAILURE — resolve it concretely as no relevant find, a false lead, danger/complication, or this avenue being exhausted; do not repeat an interchangeable hint';
             const where = there ? ` at ${placeName(s, there)}, once he is there (his way of this message): if the reply does not take him there, he does not search there and finds nothing of it` : '';
-            return { status: 'authorized', success: check.success, cap, line: `SEARCHES ${c.what ? `${c.what} ` : ''}${span}${where}. SEARCH CHECK (PER ${check.actor_score} vs ${check.opposition}): ${check.chance}% (d100 ${check.roll}) → ${result}.` };
+            const rolled = resumed ? `SEARCH CHECK — his successful search of the last turn, which the world never received, taken up (no new roll)` : `SEARCH CHECK (PER ${check.actor_score} vs ${check.opposition}): ${check.chance}% (d100 ${check.roll})`;
+            return { status: 'authorized', success: check.success, cap, line: `SEARCHES ${c.what ? `${c.what} ` : ''}${span}${where}. ${rolled} → ${result}.` };
         }
         return { status: 'authorized', cap, line: `${VERBS[c.kind] || String(c.kind).toUpperCase()} ${c.what ? `${c.what} ` : ''}${span} (at most ${cap} minutes; the story decides how long it takes and what it yields).` };
     },

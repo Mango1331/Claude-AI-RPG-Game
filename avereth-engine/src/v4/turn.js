@@ -84,6 +84,9 @@ export function* storySequence(state, content, text, { msg = null, commands = []
         events.push(e);
     };
     const input = String(text ?? '');
+    // K1 (GPT-K-02): the successful searches of the last reply the world never received (its report failed); the very next
+    // same search takes one up (commands.js), read before this turn begins
+    const unreceived = c && state.last?.extract_error ? (state.last.outcome?.search_checks || []).filter((x) => x.search && x.success) : [];
     emit({ t: 'turn.begun', d: { turn: s.turn + 1, input_hash: hash32(input), input: input.slice(0, 240) } });
     emit({ t: 'cmd.interpreted', d: {
         version: interp.version || INTERPRETER_VERSION, source: interp.source || 'json', ms: interp.ms ?? null, failed: !!interp.failed,
@@ -95,7 +98,7 @@ export function* storySequence(state, content, text, { msg = null, commands = []
     const freeLook = c && !interp.failed && !commands.length && !dropped.length && /^\s*\*?(?:I (?:look|inspect|survey|examine|search)|what (?:is|lies))\b/i.test(input)
         && !/["“”]|\b(?:and|then)\b/i.test(input) && campInspection(s, input);
     const steps = freeLook ? [{seq:1, type:'activity', kind:'search', quote:input, what:input}] : commands;
-    const ctx = yield* commandSequence(s, content, steps, emit, { msg, dice, board, c, dropped, text, skipPulse, invitations, hintSlot, panelUnlessOpen, frame: c ? interp.travel_frame ?? null : null });
+    const ctx = yield* commandSequence(s, content, steps, emit, { msg, dice, board, c, dropped, text, skipPulse, invitations, hintSlot, panelUnlessOpen, unreceived, frame: c ? interp.travel_frame ?? null : null });
     if (c) syncEvents(s, content, emit);
     // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1): an arrival the engine booked in this phase (a return stone) latches a
     // contract's REACH in event order, never behind a halt (objectives.js); the reply's own arrivals latch in world.js

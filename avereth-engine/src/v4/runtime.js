@@ -58,6 +58,7 @@ import { skillDrafts, offerSkills, skillEvidence } from './skill_growth.js';
 import { classDrafts, offerClass } from './class_growth.js';
 import { developmentFeats } from './feats.js';
 import { classForgeRequest, parseClassForge } from './forge.js';
+import { huntOwed } from './pulse.js';
 import { PLANNER_VERSION, MECH_TYPES, planContext, withContentSkills, plannerRequest, parsePlan, mapPlan, recentText, announcedAbandon, ineffectiveMoves } from './planner.js';
 import { crowdCount, personWords, bystanderEvents } from './settlement.js';
 import { combatChronicle, chronicleLine } from './combat_truth.js';
@@ -1426,11 +1427,11 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
     const { state } = fold;
     if (!parsed?.valid) {
         const events = extractionFailedEvents(error || 'no valid answer', ms);
-        const here = state.searches?.findLast(x => x.turn === state.turn && x.quarry);
+        // K1 (GPT-K-02): a hunt he searched takes its minimum also when the world never received the reply (pulse.js huntOwed,
+        // the applied reply's rule); a search held for an arrival this reply did not apply has no record and takes none
         const auth = state.last?.outcome?.auth;
-        if (errorKind !== 'engine' && here && !auth?.gos?.length && !auth?.local?.some(x => x.relation !== 'search')
-            && here.minute === state.clock.minute)
-            events.unshift({t:'time.advanced', d:{minutes:content.rules.time.engine_clock.go_min_same_settlement, why:'search'}});
+        const owed = errorKind !== 'engine' && auth?.c && !state.encounter ? huntOwed(state, content, { used: auth.booked_min || 0, cap: auth.timeCap ?? content.rules.time.default_cap_min }) : 0;
+        if (owed > 0) events.unshift({t:'time.advanced', d:{minutes:owed, why:'search'}});
         const view = errorKind === 'engine' ? {} : display(msg, content, state, { failed: `the extractor gave no valid answer (${String(error || 'no answer').slice(0, 80)})`, state }, hud);
         setRec(msg, { ...r, events, ...(errorKind === 'model' ? {continuation:{kind:'world_not_applied', reason: 'model'}} : {}), extraction: { status: 'failed', error_kind:errorKind, version: EXTRACTOR_VERSION, ms, repaired, ...(recovery ? { recovery } : {}), error: String(error || '').slice(0, 200), ...(calls.length ? { llm: calls } : {}) }, corrections: [FAILED_CORRECTION, ...(stillAt(state) ? [stillAt(state)] : [])], ...view });
         return { changed: true, applied: false, failed: error || 'no valid answer' };

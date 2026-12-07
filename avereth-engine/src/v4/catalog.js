@@ -8,7 +8,7 @@ import { privateQuestsOf, questVisible } from '../content.js';
 // decisions. It has the shape of tests/eval/scenes.json, the scenes P0/S1 measured the interpreter on, and it lists
 // only ids: every reference in an answer is one of them or {new: …}. guardContext() gives the agency guard
 // (src/v4/agency.js) the same view.
-import { truth, entityLabel, statusOf, npcContinuity, sharedBefore, mentioned, REGARD_FACETS } from '../knowledge.js';
+import { truth, entityLabel, statusOf, npcContinuity, sharedBefore, mentioned, REGARD_FACETS, personWords } from '../knowledge.js';
 import { DIRECTORY_CAPS } from '../context_sources.js';
 import { gearTradeTurn } from './settlement.js';
 import { deriveCharacter } from '../derived.js';
@@ -450,7 +450,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
     const scan = tiered ? normText(mentions || '') : '';
     const placeTiers = tiered ? placeCandidates(state, extraPlaces, { hidden: hiddenFeatures, mentions: namedPlaces(state, validPlaces, scan, at) }) : null;
     const present = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && statusOf(state, id) !== 'dead')
-        .map((id) => ({ id, handle: sceneHandle(state, content, id), label: personLabel(state, content, id) }));
+        .map((id) => ({ id, handle: sceneHandle(state, content, id), label: personLabel(state, content, id), words: personWords(state, id) }));
     const activeRaw = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active' || q.status === 'offered'
         || (rulesetOf(state) >= 2 && q.kind === 'private' && q.status === 'completed' && q.work && q.payout_cp !== 0 && !q.payment));
     const quests = activeRaw.map((q) => ({ id: q.id, title: q.title, info: questInfo(state, content, q, { c }) }));
@@ -657,7 +657,7 @@ export function guardContext(state, content, catalog = buildCatalog(state, conte
         inGuildHall: !!hallOf(state, state.scene.at),
         guildHalls: new Set([catalog.here.id, ...catalog.places.map((p) => p.id)].filter((id) => hallOf(state, id) === id)),
         guildJourney: c => rulesetOf(state) >= 2 && guildJourney(state, c),
-        present: catalog.present.map((p) => ({ id: p.id, names: [p.handle, p.label, state.entities[p.id]?.name].filter(Boolean) })),
+        present: catalog.present.map((p) => ({ id: p.id, names: [p.handle, p.label, state.entities[p.id]?.name].filter(Boolean), words: p.words || [] })),
         objects,
         registrationPending: !!reg,
         registrationOffer: reg ? reg.id : null,

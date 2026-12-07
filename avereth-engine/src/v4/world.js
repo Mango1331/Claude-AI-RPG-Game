@@ -42,7 +42,7 @@ import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
 import { mayOpenFight, mayTake, attackCommitted } from './envelope.js';
-import { soughtMatch, CAUSE_SHORT, motifOf, huntSearch } from './pulse.js';
+import { soughtMatch, CAUSE_SHORT, motifOf, huntOwed } from './pulse.js';
 import { hintUsed } from './hint_slot.js';
 import {
     PLACE_PARENTS, HALL_NAME, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
@@ -413,7 +413,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const grant = (gate) => step.granted?.add(gate);
     // .286 (GPT-OPT-05, C2-s286 T132: "leave wrote memory"): the engine's perception – who sees him first, its knowledge and the
     // meeting memory (engine.js perceiveAll) – is the engine's own bookkeeping, never a write of the delta at whose step it runs
-    const perceive = () => { const was = step; step = { kind: 'engine' }; try { perceiveAll(s, emit, seeing()); } finally { step = was; } };
+    // GPT-K-01 (K1): it settles when an observer's actual visit with him ends (he moves on, the observer walks off, the
+    // reply ends), from what that visit holds: the awareness booked there, a pending engine stealth check at that place,
+    // and for one who walks off, an unaware report of the same stay (seeing). Someone else leaving ends no one's visit.
+    const perceive = (leaving = null) => { const was = step; step = { kind: 'engine' }; try { perceiveAll(s, emit, { ...seeing(leaving), leaving }); } finally { step = was; } };
+    // who parted from Alaric in this reply, and where: left behind at the place he moved on from, or walked off (null: not
+    // waiting anywhere he could come back to) – the steps' own events
+    const parted = new Map();
+    const stayParted = new Set(); // ... during his current stay
+    let cursor = -1; // the step of the reply being applied (steps, below)
     const settledAt = []; // .282 K3: the contracts settled on arriving at a hall in this reply (their report, below)
     // .282 K4: who goes and who comes in this reply as a whole (the plan's hearing reads them, not the delta order)
     const leavesInReply = new Set((answer?.deltas || []).filter((x) => x?.type === 'leave' && typeof x.who === 'string').map((x) => x.who));
@@ -439,6 +447,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (why) throw new Error(`Decision Ownership: ${why}`);
         }
         const entering = e.t === 'scene.entered' && knownAbsentAtStart.has(e.d.id) && !s.scene.present.includes(e.d.id);
+        if (e.t === 'scene.moved' && e.d.reset_present) { for (const id of s.scene.present) if (id !== 'pc') parted.set(id, s.scene.at); stayParted.clear(); }
+        else if (e.t === 'scene.left' && s.scene.present.includes(e.d.id)) { parted.set(e.d.id, null); stayParted.add(e.d.id); }
         applyEvent(s, e);
         if (checked) {
             const why = effectViolation(step, e, before, stateRegions(s));
@@ -941,13 +951,22 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const correction = `The attack of "${String(ref).slice(0, 60)}" in the last reply was not booked: ${why}. Only those the engine has fighting attack and deal damage; name each attacker by its handle, or show the whole group attacking together.`;
         if (!corrections.includes(correction)) corrections.push(correction);
     };
-    // whom this reply establishes as not having noticed Alaric (aware: unaware), whatever step of it reports that: they do
-    // not see him at an earlier step either (perceiveAll)
+    // GPT-K-01 (K1, replaces c.6.6's reply-wide set): who does not see him when a visit ends. A pending engine stealth check
+    // at its actual place holds everyone there until it settles. Who walks off is held by an unaware report of the same stay
+    // (the rest of this stay's steps, up to his next arrival), so their order there does not decide; an awareness the
+    // engine refuses (a wary observer) holds no one, nor does a report of another stay or another place.
     let stealthSettled = false;
-    const seeing = () => ({ unaware: new Set([
-        ...(!stealthSettled && stealthGo && stealthAt === s.scene.at ? s.scene.present : []),
-        ...(!stealthSettled ? fw.accept || [] : []).filter((d) => d?.type === 'aware' && d.level === 'unaware').flatMap((d) => resolveRef(s, content, d.who, { scope: d.scope ?? null, evidence: d.evidence ?? null, prose, groups, refs, single: mapRef }).ids).filter((x) => typeof x === 'string'),
-    ]) });
+    const wary = (who) => { const w = s.entities[who]?.wary; return !!w && s.clock.minute - (w.minute ?? 0) < (content.rules.combat?.wary_min ?? 360); };
+    const seeing = (leaving = null) => {
+        const unaware = new Set(!stealthSettled && stealthGo && stealthAt === s.scene.at ? s.scene.present : []);
+        if (leaving && !wary(leaving)) for (const row of steps.slice(cursor + 1)) {
+            if (row.d?.type === 'arrive' || row.arrival) break;
+            if (row.d?.type !== 'aware' || row.d.level !== 'unaware' || !allowed.has(row.d)) continue;
+            const ids = resolveRef(s, content, row.d.who, { scope: row.d.scope ?? null, evidence: row.d.evidence ?? null, prose, groups, refs, single: mapRef }).ids;
+            if (ids.includes(leaving)) { unaware.add(leaving); break; }
+        }
+        return { unaware };
+    };
     // the World Envelope at this step (docs/ARCHITECTURE_GEN35.md §2.3): may this actor turn on Alaric of its own accord?
     const envelopeAllows = (id, d) => {
         if (typeof id !== 'string' || !s.entities[id] || !['npc', 'creature'].includes(s.entities[id].kind)) { grant('envelope.fight'); return true; } // the V3 rules refuse unknown attackers
@@ -1741,7 +1760,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (delta?.type === 'creature.new' && typeof delta.ref === 'string') blockCreature(delta);
         }
     }
-    for (const {d, arrival, subject} of steps) {
+    for (const [index, {d, arrival, subject}] of steps.entries()) {
+        cursor = index;
         rejectThrough(d.seq);
         if (!allowed.has(d)) continue;
         arrivalWindow = null; arrivalAmbiguous = null;
@@ -2522,7 +2542,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             }
             case 'leave': {
                 const who = mapRef(d.who);
-                perceive();
+                if (typeof who === 'string') perceive(who);
                 v3({ leave: [who] }, d);
                 // who walks off is not waiting at this place when Alaric comes back
                 if (s.entities[who]?.at && !s.scene.present.includes(who)) emit({ t: 'entity.updated', d: { id: who, set: { at: null } } });
@@ -2551,15 +2571,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // unaware reached only the first of the two small kobolds); its own Ambush awareness, not perception's
                 // Patch 4: one that fought him (or watched his fight) a short while ago has not lost track of him because the
                 // story says so: no Ambush from it (rules.combat.wary_min); his own stealth check is the engine's way
-                const whos = whoOf(d, d.who).ids.filter(who => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d)); // Patch 7.2B: a group only with scope all
-                if (!whos.length) break;
-                const wary = d.level === 'unaware' ? whos.filter((who) => { const w = s.entities[who]?.wary; return !!w && s.clock.minute - (w.minute ?? 0) < (content.rules.combat?.wary_min ?? 360); }) : [];
-                if (wary.length) {
-                    reject({ ...d, who: wary.length === whos.length ? d.who : wary }, 'engine_owned', `${wary.map((x) => entityLabel(s, x)).join(', ')} fought Alaric or watched his fight a short while ago and is still aware of him`);
-                    const correction = `${wary.map((x) => entityLabel(s, x)).join(', ')} did not lose track of Alaric: ${wary.length > 1 ? 'they' : 'it'} fought him or watched his fight a short while ago and ${wary.length > 1 ? 'are' : 'is'} still aware of him. Only his own stealth catches ${wary.length > 1 ? 'them' : 'it'} unaware.`;
+                // GPT-K-01 (K1): one who walked off during this stay is spoken of for that stay (their first sight, seeing):
+                // the report brings nobody back
+                const ids = whoOf(d, d.who).ids;
+                const gone = ids.filter((who) => stayParted.has(who) && !s.scene.present.includes(who));
+                const whos = ids.filter(who => !gone.includes(who) && (!explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d))); // Patch 7.2B: a group only with scope all
+                const stillWary = d.level === 'unaware' ? [...whos, ...gone].filter(wary) : [];
+                if (stillWary.length) {
+                    reject({ ...d, who: stillWary.length === whos.length + gone.length ? d.who : stillWary }, 'engine_owned', `${stillWary.map((x) => entityLabel(s, x)).join(', ')} fought Alaric or watched his fight a short while ago and is still aware of him`);
+                    const correction = `${stillWary.map((x) => entityLabel(s, x)).join(', ')} did not lose track of Alaric: ${stillWary.length > 1 ? 'they' : 'it'} fought him or watched his fight a short while ago and ${stillWary.length > 1 ? 'are' : 'is'} still aware of him. Only his own stealth catches ${stillWary.length > 1 ? 'them' : 'it'} unaware.`;
                     if (!corrections.includes(correction)) corrections.push(correction);
                 }
-                const left = whos.filter((who) => !wary.includes(who));
+                if (!whos.length) break;
+                const left = whos.filter((who) => !stillWary.includes(who));
                 if (left.length) v3({ aware: left.map((who) => ({ who, level: d.level })) }, d);
                 break;
             case 'intent': {
@@ -3289,13 +3313,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (travelled < floor) { emit({ t: 'time.advanced', d: { minutes: floor - travelled, why: 'travel' } }); timeUsed += floor - travelled; }
         }
     }
-    // .287 (GPT-287-02): a hunt he searched in this turn (pulse.js huntSearch; rolled here or booked on his arrival, found or
-    // not: the place's search record, features.js) takes time even where the reply told none – the engine's incidental
-    // minimum after it, so the same hunt goes on later (searchGoesOn) and is never a free roll. None where time passed after
-    // it already, none for a search not done (refused, searched already, held for an arrival that did not come)
+    // .287 (GPT-287-02), K1 (GPT-K-02): a hunt he searched in this turn takes time even where the reply told none – the
+    // engine's incidental minimum after it (pulse.js huntOwed, the same rule as for a reply the world never received)
     if (auth.c) {
-        const hunt = (s.searches || []).filter((x) => x.turn === s.turn && huntSearch(s, content, x.at, (x.focus || []).join(' '))).at(-1);
-        const m = hunt && s.clock.minute <= hunt.minute ? Math.min(content.rules.time.engine_clock.go_min_same_settlement, Math.max(0, cap - timeUsed)) : 0;
+        const m = huntOwed(s, content, { used: timeUsed, cap });
         if (m > 0) { emit({ t: 'time.advanced', d: { minutes: m, why: 'search' } }); timeUsed += m; }
     }
 
@@ -3982,9 +4003,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             deniedPresence.add(who);
             return false;
         }
-        if (stealthGo?.manner?.scope === 'destination' && stealthAt === s.scene.at && s.scene.at !== startAt
-            && (d.type === 'aware' || d.type === 'position') && state.scene.present.includes(who) && !s.scene.present.includes(who)) {
-            reject(d, 'npc_presence', 'An observer left at departure needs an arrival or entry at the stealth destination.');
+        // GPT-K-01 (K1; was the destination-stealth case alone): whom he left behind where he moved on from in this reply,
+        // or who walked off in it, an observation of this reply (aware, position) does not bring here: their return is an
+        // arrival or entry the reply reports (enter, met). Back at the very place he left them, they are still there.
+        // Everyone else stays where they were (Patchnote .181, .286).
+        if ((d.type === 'aware' || d.type === 'position') && parted.has(who) && parted.get(who) !== s.scene.at && !s.scene.present.includes(who)) {
+            reject(d, 'npc_presence', `${who} stayed where Alaric parted from them in this reply; an observation does not bring them here, only a reported arrival or entry.`);
+            deniedPresence.add(who);
             return false;
         }
         if (!s.scene.present.includes(who)) enterKnown(who, d);

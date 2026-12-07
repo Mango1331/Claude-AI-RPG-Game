@@ -60,8 +60,15 @@ test('B1 as played (U26 M24): the second serpent at the open verge around the cu
 });
 
 test('B1 protections: dungeon, Guild hall and settlement stay refused, a remote sighting stays remote, a place below him is no scene (the equivalence line until d847e975)', async () => {
+    // Keep the archived prefix, prose and extractor report. Searching for drag marks gives
+    // the extractor a free observation, with no individual already located by the player step.
+    const action = 'I search the bank for drag marks';
+    const freeSearch = report => playTurn(F.chat.slice(0, 23), action, F.chat[24].mes, {
+        plan: [PLAN([{ seq: 1, type: 'activity', kind: 'search', what: 'drag marks on the bank', minutes: null, until: null, quote: action }])],
+        extract: [EXTRACT(report)],
+    });
     for (const scene of ['loc.mossback_warrens', 'loc.ashbridge.guild_hall', 'loc.ashbridge']) {
-        const t = await playM24(m24((d) => ({ ...d, scene })));
+        const t = await freeSearch(m24((d) => ({ ...d, scene })));
         const o = await observe(t.chat, t.x);
         assert.ok(rejected(o).includes('creature.new:scene_context'), `${scene}: ${rejected(o).join(', ')}`);
         assert.ok(!serpents(o.state).some((e) => e.status !== 'dead' && o.state.scene.present.includes(e.id)), scene);
@@ -70,12 +77,13 @@ test('B1 protections: dungeon, Guild hall and settlement stay refused, a remote 
     // around him exactly as at the culvert itself (src/delta.js: a report that places someone here brings them in, as
     // before .287), never at another place
     const presentAfter = async (scene, aware) => {
-        const t = await playM24(m24((d) => d.type === 'creature.new' ? { ...d, present: false, scene } : aware ? { ...d, scene } : { ...d, who: 'nobody' }));
+        const t = await freeSearch(m24((d) => d.type === 'creature.new' ? { ...d, present: false, scene } : aware ? { ...d, scene } : { ...d, who: 'nobody' }));
         const o = await observe(t.chat, t.x);
         return serpents(o.state).some((e) => e.status !== 'dead' && o.state.scene.present.includes(e.id));
     };
     assert.equal(await presentAfter(VERGE, false), false, 'a sighting is not presence');
-    assert.equal(await presentAfter(VERGE, true), await presentAfter(CULVERT, true), 'the open verge around him is his scene, like his own place');
+    assert.equal(await presentAfter(VERGE, true), true, 'the open verge around him is his scene');
+    assert.equal(await presentAfter(CULVERT, true), true, 'he perceives the animal at his own place');
     assert.equal(await presentAfter('loc.mossback_warrens', true), false);
     // seen from the verge, the culvert below is a place of its own, not his scene
     const s = foldChat(F.chat, 17).state;
@@ -84,6 +92,28 @@ test('B1 protections: dungeon, Guild hall and settlement stay refused, a remote 
     below.scene.at = VERGE;
     assert.deepEqual(sceneRelation(below, content, CULVERT), { dir: 'below', scene: false });
     assert.equal(sceneRelation(below, content, 'loc.ashbridge'), null, 'a settlement is never his scene');
+});
+
+test('B1 original follow-up hunt: an extractor report from a separate place cannot add or move the already located individual', async () => {
+    for (const scene of ['loc.mossback_warrens', 'loc.ashbridge.guild_hall', 'loc.ashbridge']) {
+        const t = await playM24(m24(d => ({ ...d, scene })));
+        const beforeReply = foldChat(t.chat, t.x).state;
+        const contact = beforeReply.searches.at(-1).result;
+        assert.equal(contact.kind, 'contact');
+        assert.equal(beforeReply.entities[contact.ref].at, CULVERT);
+        assert.equal(beforeReply.entities[contact.ref].source.why, 'hunt');
+        const o = await observe(t.chat, t.x);
+        assert.ok(rejected(o).includes('creature.new:scene_context'));
+        assert.ok(rejected(o).includes('aware:creature_continuity'));
+        assert.ok(!o.record.events.some(e => e.t === 'entity.created' || e.t === 'scene.entered'));
+        for (const state of [beforeReply, o.state, o.reloaded]) {
+            assert.equal(state.scene.at, CULVERT);
+            const living = serpents(state).filter(e => e.status !== 'dead');
+            assert.deepEqual(living.map(e => e.id), [contact.ref], scene);
+            assert.ok(state.scene.present.includes(contact.ref));
+            assert.equal(living[0].at, CULVERT);
+        }
+    }
 });
 
 test('B1 protection (GPT-U26-05): after a refused arrival the parent named explicitly is not his scene', async () => {

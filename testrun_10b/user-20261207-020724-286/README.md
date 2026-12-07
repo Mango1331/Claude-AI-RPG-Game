@@ -1,0 +1,17 @@
+# User26 · Ashbridge / Straßenrand · persönlicher Build-.286-Test
+
+07.12.2026 · Seed `4140012654` · Mage · neue Kampagne · M0–M24.
+
+[Unabhängiger GPT-Runreview](REVIEW.md) · [Spielerfeedback und Abgrenzung](USER_FEEDBACK_REVIEW.md) · [Quellenmanifest](manifest.json).
+
+**Archivstatus: Teilarchiv.** GPT hat alle vier bereitgestellten Dateien lokal vollständig gelesen und verglichen. Feedback, Review und Manifest liegen auf main. Chat, Eventexport und vollständiges ST-Log sind in einem geprüften ZIP-Importpaket vorbereitet, aber noch nicht remote abgelegt. Direkter Git-Zugriff aus dem Dateicontainer scheitert an DNS. Beim Import ausschließlich die Dateien des Manifests in diesen Runordner übernehmen, Prüfsummen prüfen und diesen Status aktualisieren. Kein zweiter Run; kein erneuter Upload von bereits archivierten Ereignissen als neue Stichprobe.
+
+Produktreferenz `bcfd7a58`, Engine 4.3.0-c.6.6.286 (lokaler exakter SHA nicht nachgewiesen), Planner plan-c0.6, Extractor extract-5.32, Erzählervertrag .282, Lorebook v0.14 nach Inhalt der tatsächlich gesendeten Prompts, ST 1.19.1, GLM-5.3-Flash low. Der separate Lorebook-Endkandidat `d847e975` ist **nicht** der getestete Stand.
+
+25 Nachrichten, 12 Spielereingaben (2 Charaktererstellung, 10 Spielzüge), 23 aktive Eventexport-Datensätze mit 162 Events, vollständig identisch mit den aktiven Chatrecords. Keine alternativen Swipes im vorgelegten Chat. ST-Log enthält auch nicht im aktiven Chat verbliebene Eingaben.
+
+Zentrale Befunde: U26-01 Gildenbrett erst beim Lesen initialisiert, falsche leere Gilde schon M6/M10; U26-02 erfolgreiche Suche M23/M24 erzählt eine zweite Schlange, X meldet sie an übergeordnetem Habitat ohne arrive, Welt verwirft Kreatur und Wahrnehmung. Die erste lokale Ankunft zum culvert M18 und der erste Kampf funktionieren.
+
+Nächster Schritt: unabhängiger Gegenreview, zusammenhängende Patchentscheidung. GPT empfiehlt, keinen weiteren persönlichen Neustart auf unverändertem .286 zu verlangen. Keine Produktänderung aus dem Upload.
+
+[Arbeitsweise](../../01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) · [User25](../user-20261203-033638-284/README.md).

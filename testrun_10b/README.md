@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**User26 .286 – erster vorgelegter Verlauf:** [Teilarchiv und GPT-Review](user-20261207-020724-286/README.md), Ashbridge/Mage, Seed 4140012654. Gildenbrett vor Lesen falsch leer; erfolgreiche Suche M24 verliert erzählte Kreatur. Originalimport aus vorbereitetem Paket noch ausstehend; keine neue Freigabe. GPT empfiehlt Korrektur vor weiterem persönlichen Neustart.
+
 **Nächster persönlicher Test: User26 auf .286 (`bcfd7a58`).** GPT-GO; [Installation](../recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#15-abschließender-gpt-gegenreview-und-vorbereitung-user26-06122026). Neue Kampagne mit bestehender Karte; tatsächlicher lokaler Commit und Testbeginn noch nicht belegt. Kein Runordner ohne Originale anlegen.
 
 **Letzter archivierter persönlicher Run: User25 .284 · Alderwatch/Wolfsbau**, Seed 3285751711, 11 Eingaben (M0–M22), [Originale, GPT-Review und Feedback](user-20261203-033638-284/README.md). Er war der Auslöser der Reise-/Ortsuntersuchung. Kein natürlicher .286-Run vorliegend.

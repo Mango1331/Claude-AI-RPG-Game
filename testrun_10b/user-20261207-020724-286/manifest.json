@@ -1,0 +1,60 @@
+{
+  "run": "User26",
+  "run_id": "user-20261207-020724-286",
+  "build": "4.3.0-c.6.6.286",
+  "product_reference": "bcfd7a58ceea147e98042579f993fde5d3c99a9f",
+  "installed_commit": null,
+  "seed": 4140012654,
+  "location": "Ashbridge, Duskreach",
+  "class": "mage",
+  "lorebook": "v0.14 (aus Log-Inhalt belegt)",
+  "st": "1.19.1 / 82b64a45c",
+  "model": "zai-org/GLM-5.3-Flash",
+  "reasoning_effort": "low",
+  "messages": 25,
+  "user_inputs": 12,
+  "story_inputs": 10,
+  "active_events": 162,
+  "export_records": 23,
+  "raw_log_requests": 34,
+  "raw_log_responses": 34,
+  "note": "Log enthält auch nicht im aktiven Chat verbliebene Eingaben. Keine Gleichsetzung mit aktiven Zügen. Alle 23 Eventexport-Datensätze stimmen mit den aktiven Chat-Events überein. Kein Save-Reload ausgeführt. Lokaler Git-Zugriff scheiterte an DNS; Importpaket vorbereitet, vollständige Originale noch nicht remote bestätigt.",
+  "files": [
+    {
+      "source": "Avereth Engine Test v4 - 2026-12-07@02h07m24s876ms.jsonl",
+      "archive": "originals/chat.jsonl",
+      "source_bytes": 293565,
+      "source_sha256": "f1479c7068d6a4d526be45ba4c6750343641f3f09235adb4deb5fa3e153dc250",
+      "archive_bytes": 293565,
+      "archive_sha256": "f1479c7068d6a4d526be45ba4c6750343641f3f09235adb4deb5fa3e153dc250",
+      "transformation": "byteidentisch"
+    },
+    {
+      "source": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-07@02h07m24s876ms_].json",
+      "archive": "originals/events.json",
+      "source_bytes": 112537,
+      "source_sha256": "347522418ec320af6f8b93420da06c7081da177e1fade177102397baf4dd4c30",
+      "archive_bytes": 112537,
+      "archive_sha256": "347522418ec320af6f8b93420da06c7081da177e1fade177102397baf4dd4c30",
+      "transformation": "byteidentisch"
+    },
+    {
+      "source": "Userfeedback Spielgefühl(20261207-023606).txt",
+      "archive": "originals/feedback.txt",
+      "source_bytes": 174,
+      "source_sha256": "8074bb995ba8dd32b26d8a275dfa360ec26b6ccabaec7d3ae76e2adaf9e753f6",
+      "archive_bytes": 174,
+      "archive_sha256": "8074bb995ba8dd32b26d8a275dfa360ec26b6ccabaec7d3ae76e2adaf9e753f6",
+      "transformation": "byteidentisch"
+    },
+    {
+      "source": "ST_2026-12-07_02-06-48.txt",
+      "archive": "originals/st_log_01.txt",
+      "source_bytes": 4438448,
+      "source_sha256": "cb505f2fdcc95e0ab6b3f6339b1b77ff62dc52bd266877a0346093fcc8ba7a77",
+      "archive_bytes": 2215016,
+      "archive_sha256": "b8205b7f5f9986fac4d8a1bef4aee8182f53cd056961fc637d0427ebbb3e5a8d",
+      "transformation": "UTF-16LE mit BOM zu UTF-8/LF, einmal Windows-Benutzerverzeichnis redigiert; sonst Text unverändert"
+    }
+  ]
+}

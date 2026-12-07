@@ -106,6 +106,13 @@ const specs = [
     [opt,'C2-seed289',49,'npc.tam_in_widows_house','away'],
     [abc,'C2-seed286',110,'npc.cookshop_woman','away'],
     [abc,'CM-seed285',103,'npc.inkwell_barwoman','local'],
+    [abc,'C2-seed285-abbruch',21,'npc.high_street.tall_knife_man','inspect'],
+    [abc,'C2-seed286',109,'bowl of onion stew','object'],
+    [abc,'CM-seed285',138,'npc.boat_man_watcher','inspect'],
+    [abc,'CM-seed285',155,'small pale thing in the bilge at the bow end','object'],
+    [opt,'K1-seed287-explorativ',140,'npc.tam_tale_teller','inspect'],
+    [opt,'K2-seed290',28,'npc.well_woman','away'],
+    [opt,'K2-seed290',66,'npc.cart_woman','inspect'],
     [abc,'CM-seed285',57,'npc.toll_chief','halt'],
     [opt,'K2-seed290',26,'npc.toll_tall_man','halt'],
 ];
@@ -120,10 +127,14 @@ for (const [series,run,t,id,expected] of specs) {
     // Re-evaluate the player on the two halt examples because PULSE is part of the treatment.
     const out=await turn(ch.slice(0,u),ch[u],ch[x],archivedAnswers(ch[u]),X(archivedReport(ch[x])),expected!=='halt');
     const local=out.state.scene.present.includes(id);
-    const checks=expected==='away' ? {'no local attack on person across/behind boundary':!attackTargetHere(out.state,id)}
+    const entity=out.state.entities[id];
+    const object=Object.values(out.state.objects).find(o=>o.name===id);
+    const observation={id,reportedAt:entity?.at || null,present:local,attackable:attackTargetHere(out.state,id),
+        holder:object?.holder || null};
+    const checks=['object','inspect'].includes(expected) ? {} : expected==='away' ? {'no local attack on person across/behind boundary':!attackTargetHere(out.state,id)}
         : {'local addressee from prose':local};
     const next=await turn(out.chat,ch[x+1],ch[x+2],archivedAnswers(ch[x+1]),X(archivedReport(ch[x+2])));
-    rows.push({case:run+'-T'+t,...out.row,checks,next:{input:next.row.input,at:next.row.at,present:next.row.present,
+    rows.push({case:run+'-T'+t,...out.row,observation,checks,next:{input:next.row.input,at:next.row.at,present:next.row.present,
         status:next.row.status,denied:next.row.denied,corrections:next.row.corrections,calls:next.row.costs.calls,actions:rec(next.chat.at(-2))?.events?.findLast(e=>e.t==='outcome.recorded')?.d?.outcome?.actions || []}});
 }
 const commit=execFileSync('git',['-C',engine,'rev-parse','HEAD'],{encoding:'utf8'}).trim();

@@ -7,14 +7,16 @@ Grundlage:
 
 Ausgangsstand ist `.286` plus Lorebook v0.15 = `d847e975`; die User26-Referenz ist `bcfd7a58`. Der Abnahmebericht mit allen Bewertungen liegt auf main: `recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md`.
 
-Produktstand: Engine `4.3.0-c.6.6.287` (Abschluss unten).
+Produktstand: **`0f3ef322`** (Engine `4.3.0-c.6.6.287`). Spätere Commits ändern nur Tests, Referenzen, Smoke-Skripte und Dokumentation.
 
 | Commit | Inhalt |
 |---|---|
 | `6fe0d44a` | B: lokale Szenen- und Bewegungskontinuität (GPT-U26-05/07, V1) |
 | `50f32731` | C: fortgesetzte Jagd trotz Suchsperre (GPT-U26-06), Panelrauschen (V4) |
 | `4bd8a936` | A: Gildenbrett vor der Ankunft, ehrlicher Brettzustand, Wiederverwendung (QUEST-06, GPT-U26-01–04, V2, V3) |
-| folgend | D: Version, Rebase der Replay-Referenzen, Abnahme |
+| `0f3ef322` | D1: Version – **Produktstand** |
+| `ceb8e3c3` | D2: Rebase der Replay-Referenzen auf `0f3ef322`, Listen leer |
+| folgend | D3: ST-Smoke an die Brettankunft angepasst, Abschluss dieses Protokolls |
 
 ## A · Gildenbrett (QUEST-06, GPT-U26-01–04)
 
@@ -87,4 +89,23 @@ Die Suchsperre bleibt für statische Orte. Eine Suche nach lebenden Wesen geht a
 
 ## Abnahme
 
-(Abschluss folgt mit den Zahlen von `test:release`, `smoke:st:isolated` und dem Rebase.)
+Einzelheiten, geänderte Testerwartungen und Zahlen stehen im Abnahmebericht auf main.
+
+- **Rot/Grün:** A 11/12 rot an `50f32731`; B die fünf Zielfälle rot an `d847e975`; C 7/8 rot an `6fe0d44a`. Alle grün am Produktstand, Schutzfälle auf beiden Ständen grün. Neue Tests: `r287_board` (12), `r287_scene` (7), `r287_hunt` (8).
+- **Replay gegen die Referenz `851cb84a`:**
+  - Batch: 2.235 Fälle, 37 abweichend (25 exakter Fingerabdruck, nur READS-Text; 12 Regel `board.failed`, ohne Korpusantwort für den neuen Ankunftsaufruf), 0 offen.
+  - Modern: 298 Fälle, 0 offen (126 Promptregel `extract`, 10 exakter Eintrag, 2 bekannte Fehlerfälle einzeln).
+  - Danach Rebase beider Referenzen auf `0f3ef322` (`ceb8e3c3`).
+- **`npm run test:release` an `ceb8e3c3`** (Produkt `0f3ef322`):
+  - core, ui, replay, host **4211/4211** (410 Dateien);
+  - `replay:check` 2.235 Fälle, 0 abweichend; `replay:modern` 298 Fälle, 0 offen; unvollständige physische Pfade unverändert die sechs der Referenz;
+  - Exit 0.
+- **ST isoliert** (`npm run smoke:st:isolated`, SillyTavern 1.19.1, Mockprovider, Sandbox):
+  - Der erste Lauf scheiterte (0/0, „no reply“ beim Weg zu den Katakomben). Halbierung: `d847e975` und `50f32731` grün 70/70, Ursache Paket A.
+  - Der Mock beantwortete den neuen Brettaufruf bei der HUD-Ankunft in der Halle mit seinem allgemeinen Brett, weil die skriptierte Brettantwort (Katakomben) erst bei der Lesung hinterlegt war. Die Lesung fragte nicht mehr, die Katakomben blieben unbekannt, der Weg dorthin war ungültig.
+  - Korrektur nur im Skript `tools/st_live/campaign_base_smoke.mjs`: Die Brettantwort gehört zum Ankunftszug, wie in `tests/v4/campaign_current.test.js`. Zwei neue Prüfungen: genau ein Brettaufruf bei der Ankunft (`board, narrator, extract`), keiner bei der Lesung (`plan, narrator, extract`).
+  - Danach **OK 72/72**, 0 Seitenfehler; darin Reload, Fortsetzung, Swipe, Regenerate, Edit und gespeicherte Revisionen.
+- **Nicht ausgeführt:**
+  - `test:tools`, `test:legacy`, Reise-Smoke `travel271`;
+  - die gezielten historischen ST-Modi mit Brettlesung (`board159`, `qol160`, `campaign277/278`, `ops273`). Ihre Skripte hinterlegen die Brettantwort ebenfalls bei der Lesung und brauchen bei einem Lauf nach einem Weg zur Halle dieselbe Verschiebung;
+  - natürliche Modellläufe.

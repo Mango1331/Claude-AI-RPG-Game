@@ -79,12 +79,17 @@ export async function campaignBaseSmoke({ page, idle, calls, send, getDriver, se
         const start = await look();
         checks.freshCampaign = start.errors === 0 && start.failures === 0;
         // ------------------------------------------------------------------ the Guild; his name from himself (K1)
-        replies = { narrator: 'He walks into Alderwatch to the Guild hall. A Guild clerk sits behind the counter.', extract: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [
+        // .287 (QUEST-06, ENT-406): his way to the hall posts the board of the day before the story (runtime.js arrivalBoard):
+        // the board's answer belongs to this turn now; the reading below shows it without a call
+        const arriving = calls.length;
+        replies = { board: ext.board ?? BOARD, narrator: 'He walks into Alderwatch to the Guild hall. A Guild clerk sits behind the counter.', extract: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [
             { seq: 1, type: 'arrive', at: HALL, with: null, forced_by: null },
             { seq: 2, type: 'person.new', ref: 'p.clerk', name: null, role: 'Guild clerk', desc: ['Guild clerk behind the counter'], armed: null, present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null },
             { seq: 3, type: 'person.new', ref: 'p.hild', name: 'Hild', role: 'sellsword', desc: ['scarred sellsword leaning on the counter'], armed: 'short sword', present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null }], memory: null }) };
         await travelClick(`go:${HALL}:`);
         replies = null;
+        notes.arrivalCalls = purposesSince(arriving);
+        checks.arrivalPostsBoardOnce = notes.arrivalCalls.filter((p) => p === 'board').length === 1;
         const hall = await state("const hild = Object.values(s.entities).find((e) => e.name === 'Hild')?.id || null; return { at: s.scene.at, clerk: s.scene.present.find((id) => id !== 'pc' && id !== hild && s.entities[id]?.kind === 'npc') || null, hild };");
         notes.hall = hall;
         checks.atGuildHall = hall.at === HALL && !!hall.clerk && !!hall.hild;
@@ -99,10 +104,13 @@ export async function campaignBaseSmoke({ page, idle, calls, send, getDriver, se
         checks.k1NameFromHimself = named.clerk?.source === 'told:pc' && named.member === 'Novice';
         checks.k1NoProxy = !named.hild || named.hild.source !== 'witnessed';
         checks.narratedTurnThreeCalls = JSON.stringify(notes.named.calls) === JSON.stringify(['plan', 'narrator', 'extract']);
-        replies = { plan: JSON.stringify({ commands: [{ seq: 1, type: 'board.read', rank: null, quote: 'I read the board.' }] }), board: ext.board ?? BOARD, narrator: 'He reads the notices pinned to the board.', extract: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) };
+        const reading = calls.length;
+        replies = { plan: JSON.stringify({ commands: [{ seq: 1, type: 'board.read', rank: null, quote: 'I read the board.' }] }), narrator: 'He reads the notices pinned to the board.', extract: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) };
         await send('I read the board.');
         await idle();
         replies = null;
+        notes.readingCalls = purposesSince(reading);
+        checks.readingWithoutBoardCall = JSON.stringify(notes.readingCalls) === JSON.stringify(['plan', 'narrator', 'extract']);
         const listed = await state("const q = Object.values(s.quests).find((x) => x.dungeon === 'loc.old_crown_catacombs' || /Catacombs/.test(x.title)); return { quest: q?.id || null, title: q?.title || null };");
         if (listed.quest) {
             const take = `I take the contract "${listed.title}".`;

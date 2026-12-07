@@ -60,6 +60,11 @@ test('two chosen walks: the actual second stop enables TAKE, an absent second st
     assert.equal(full.output.reloaded.scene.present.includes('npc.bren'), false);
     assert.deepEqual(bowlIn(await take(full.turn)).holder, {entity:'pc'});
 
+    const partial = withoutSecond();
+    partial.expected[2].arrived = false;
+    const acknowledged = await run(partial);
+    assert.equal(acknowledged.output.state.scene.at, lantern);
+    assert.equal(bowlIn(acknowledged.output.state), undefined, 'an honest missed receipt does not place the bowl');
     const {turn, output} = await run(withoutSecond());
     assert.equal(output.reloaded.scene.at, lantern);
     assert.ok(output.reloaded.scene.present.includes('npc.bren'));

@@ -102,13 +102,26 @@ export function sceneSteps(deltas, start, state, content, explicit) {
 /** Later chosen ways with no matching reported transition. A dangling implicit "here" after
  * the last accounted-for leg cannot distinguish an item at that stop from one at the missing
  * next stop. A real independent fact can still identify its own place or actual visit. */
-export function unreportedWays(gos, evidence, expected) {
+export function unreportedWays(gos, evidence) {
     if (gos.length < 2) return () => false;
     const reports = [...evidence].map(([d, e]) => ({
         seq: d.seq, indices: e.steps.map(key => gos.findIndex(g => String(g.seq) === key)),
     }));
-    const missing = gos.map((_, index) => index).filter(index => expected[gos[index].seq]?.arrived !== false
-        && !reports.some(r => r.indices.includes(index)));
-    return seq => missing.some(index => !reports.some(r =>
-        (r.seq < seq && r.indices.every(i => i >= index)) || (r.seq > seq && r.indices.every(i => i < index))));
+    const missing = gos.map((_, index) => index).filter(index => !reports.some(r => r.indices.includes(index)));
+    const name = text => normText(text || '').replace(/^the /, '');
+    return (seq, travel, state) => missing.some(index => {
+        // Old receipts sometimes attribute an arrival at the second named destination to
+        // the first command. The concrete visit can still support local observations there.
+        const goal = gos[index];
+        const here = state.places[state.scene.at];
+        if (goal.to === here?.id || (!goal.to && goal.newName && !goal.within && !goal.journey && !goal.intent
+            && name(goal.newName) === name(here?.name)
+            && Object.values(state.places).filter(p => name(p.name) === name(goal.newName)).length === 1)) return false;
+        // A later destination only becomes ambiguous once an earlier leg actually took him
+        // away. Before that, an independent local action may still happen at the departure.
+        const earlierVisit = reports.some(r => r.seq < seq && r.indices.some(i => i >= 0 && i < index)
+            && travel.some(t => t.seq === r.seq && t.ok && !t.cut));
+        return earlierVisit && !reports.some(r => (r.seq < seq && r.indices.every(i => i >= index))
+            || (r.seq > seq && r.indices.every(i => i < index)));
+    });
 }

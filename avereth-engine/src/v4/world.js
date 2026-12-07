@@ -843,7 +843,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // when every one of them takes it, and credits none of them (no goal, receipt or condition; whom not every one brings
     // stays, named in the turn end)
     const evidence = explicitTravel ? stepEvidence(state, content, answer, stepsOf(state, auth.gos), endpoints) : new Map();
-    const implicitGap = unreportedWays(auth.gos || [], evidence, expected);
+    const implicitGap = unreportedWays(auth.gos || [], evidence);
     // A validated visit expires on the next actual scene change, even on a later visit to the
     // same permanent place. No projected end is ever used to grant a stop or an interaction.
     const visitEpoch = new Map([[0, sceneEpoch]]);
@@ -1794,7 +1794,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const confirmedSubject = subjectRef && s.scene.present.includes(refs.get(subjectRef));
         const unresolved = missingArrival || lastTravel?.ok === false || lastTravel?.cut;
         if (explicitTravel && localSceneDelta(d) && unplaced && !explicitStop && !confirmedSubject
-            && (unresolved || (implicitGap(d.seq) && !(leg.booked.stop && leg.booked.stop === s.scene.at)))) {
+            && (unresolved || (implicitGap(d.seq, travel, s) && !(leg.booked.stop && leg.booked.stop === s.scene.at)))) {
             refusedScene = true;
             reject(d, 'scene_context', 'ambiguous local scene after an unconfirmed arrival');
             continue;

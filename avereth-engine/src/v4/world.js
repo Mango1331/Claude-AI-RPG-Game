@@ -1812,9 +1812,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const unresolved = missingArrival || lastTravel?.ok === false || lastTravel?.cut;
         if (explicitTravel && localSceneDelta(d) && unplaced && !explicitStop && !confirmedSubject
             && (unresolved || (implicitGap(d.seq, travel, s) && !(leg.booked.stop && leg.booked.stop === s.scene.at)))) {
-            refusedScene = true;
-            reject(d, 'scene_context', 'ambiguous local scene after an unconfirmed arrival');
-            continue;
+            // Quill #86: a missing subsequent way does not invalidate contact with a known
+            // person already at the exact visit both the arrival and the report identify.
+            const who = {enter:d.who, offer:d.seller, fact:d.s}[d.type];
+            const localContact = !unresolved && answer.scene === s.scene.at && visitEpoch.get(lastTravel?.seq) === sceneEpoch
+                && s.entities[who]?.kind === 'npc' && s.scene.present.includes(who);
+            if (!localContact) {
+                refusedScene = true;
+                reject(d, 'scene_context', 'ambiguous local scene after an unconfirmed arrival');
+                continue;
+            }
         }
         const origin = sceneOf(d);
         const remote = ['person.new', 'creature.new'].includes(d.type) && d.present === false;

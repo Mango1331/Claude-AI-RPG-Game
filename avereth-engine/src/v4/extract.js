@@ -755,8 +755,11 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
     const invalid = new Map();
     const violations = validate(clean, schema);
     const diagnostics = [];
-    // The optional rank hint has no meaning when empty, including in a rejected receipt.
-    if (Array.isArray(value.deltas)) for (const d of value.deltas) if (d?.individual_rank === null) delete d.individual_rank;
+    // Absent optional evidence has no meaning in either an accepted or a rejected delta.
+    if (Array.isArray(value.deltas)) for (const d of value.deltas) {
+        if (d?.individual_rank === null) delete d.individual_rank;
+        if (d?.stop === null) delete d.stop;
+    }
     for (const reason of violations) {
         const entry = /^\$\.deltas\[(\d+)\]/.exec(reason);
         const step = /^\$\.expected\.(\d+)\b/.exec(reason);
@@ -773,7 +776,6 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
     }
     value.expected = exp;
     if (invalid.size) value.deltas = value.deltas.filter((_,index) => !invalid.has(index));
-    if (Array.isArray(value.deltas)) for (const d of value.deltas) if (d?.stop === null) delete d.stop;
     // Optional receipts participate in strict validation. Keep legacy arrival/event payloads identical afterwards.
     if (!errors.length) for (const d of value.deltas) if (d.type === 'arrive') {
         if (d.evidence === null) delete d.evidence;

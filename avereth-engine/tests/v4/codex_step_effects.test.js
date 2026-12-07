@@ -196,3 +196,49 @@ test('a rejected subject at the reached wharves cannot cancel an independent que
             'the archived objective is already open; a newly reported independent observation is booked');
     }
 });
+
+// Original Quill .244 #86: one confirmed arrival at the Guild hall, then an unconfirmed
+// second GO to its manual counter. The clerk is already present at the confirmed visit.
+test('Quill #86 keeps the known clerk’s price at the reached hall, and keeps the remaining way open', async () => {
+    const E = await engineAt();
+    const archive = file => JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../replay/modern/'+file+'.json.gz',import.meta.url))));
+    const run = archive('openrouter-20261127-quill-244');
+    const messages = archive('messages');
+    const original = JSON.parse(run.cases[86][0].content);
+    const guild = original.scene;
+    const clerk = original.deltas.find(d=>d.type==='offer').seller;
+    async function replay(report) {
+        const chat = run.messages.slice(0,87).map(id=>messages[id]);
+        chat[86] = structuredClone(chat[86]);
+        delete chat[86].extra.avereth;
+        let supplied = false;
+        E.runtime.processReplyAny(chat,86,E.content,{});
+        await E.runtime.runExtraction(chat,86,E.content,async ()=>{
+            if (supplied) throw new Error('there is no recorded repair');
+            supplied = true;
+            return JSON.stringify(report);
+        });
+        const record = E.host.rec(chat[86]);
+        const state = foldChat(chat).state;
+        assert.equal(state.scene.at,guild);
+        assert.ok(state.scene.present.includes(clerk));
+        assert.ok(record.rejected.some(r=>r.rule==='arrival_evidence' && r.seq===2));
+        return record;
+    }
+    const booked = await replay(original);
+    const offered = booked.events.find(e=>e.t==='offer.created')?.d.offer;
+    assert.equal(offered?.seller,clerk);
+    assert.equal(offered?.at,guild);
+    assert.ok(booked.events.some(e=>e.t==='offer.closed' && e.d.status==='repriced'));
+    assert.ok(booked.events.some(e=>e.t==='fact.asserted' && e.d.fact.s===clerk));
+    assert.ok(!booked.rejected.some(r=>['enter','offer','fact'].includes(r.type)));
+    // The global setting alone is not local authority, even when it names a confirmed visit.
+    const withoutSeller = structuredClone(original);
+    withoutSeller.deltas.find(d=>d.type==='offer').seller = 'npc.npcbonetrader'; // known away, at the market square
+    withoutSeller.deltas.push({seq:5,type:'object.new',holder:'here',kind:'resource',name:'blue ceramic bowl',qty:1});
+    const refused = await replay(withoutSeller);
+    assert.ok(refused.rejected.some(r=>r.type==='offer' && r.rule==='scene_context'));
+    assert.ok(refused.rejected.some(r=>r.type==='object.new' && r.rule==='scene_context'));
+    const elsewhere = await replay({...original,scene:'loc.alderwatch'});
+    assert.ok(elsewhere.rejected.some(r=>r.type==='offer' && r.rule==='scene_context'));
+});

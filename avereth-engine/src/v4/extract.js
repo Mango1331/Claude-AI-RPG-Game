@@ -527,44 +527,7 @@ function softSeq(deltas) {
     if (before + 1 < after) missing[0].seq = before + 1;
 }
 
-export const localSceneDelta = d => !['time', 'arrive', 'overreach', 'place.reported', 'dungeon', 'area', 'guild.branch'].includes(d.type)
-    && !(['person.new', 'creature.new'].includes(d.type) && d.present === false);
-// Keep the extractor's sequence numbers as audit and dependency identities. For a single visit,
-// explicitly located observations immediately preceding their own arrival belong after that arrival.
-// A time change, a transaction, an unnamed scene or a second visit makes that inference ambiguous.
-const arrivalObservations = new Set(['enter', 'person.new', 'fact', 'learn', 'memory']);
-export function sceneSteps(deltas, start, state, content, explicit) {
-    const steps = (Array.isArray(deltas) ? deltas : []).map((d, i) => ({d, i}))
-        .filter(x => x.d && typeof x.d === 'object').sort((a, b) => (a.d.seq ?? 0) - (b.d.seq ?? 0));
-    if (!explicit || !steps.some(x => x.d.type === 'arrive') ||
-        steps.some((x, i) => !Number.isInteger(x.d.seq) || (i > 0 && steps[i - 1].d.seq === x.d.seq))) return steps;
-
-    const visits = new Map();
-    for (const {d} of steps) if (d.type === 'arrive') {
-        const at = placeKey(state, d.at, content);
-        visits.set(at, (visits.get(at) || 0) + 1);
-    }
-    for (let i = 1; i < steps.length; i++) {
-        const arrival = steps[i].d;
-        if (arrival.type !== 'arrive') continue;
-        const at = placeKey(state, arrival.at, content);
-        if (!at || at === start || visits.get(at) !== 1) continue;
-        let first = i;
-        while (first > 0) {
-            const d = steps[first - 1].d;
-            // .270 (G3): a new person's place is its at (as the World reads it, sceneOf), else its scene
-            const told = d.type === 'person.new' ? d.at ?? d.scene : d.scene;
-            if (!arrivalObservations.has(d.type) || d.present === false || told == null || told === 'here'
-                || placeKey(state, told, content) !== at) break;
-            first--;
-        }
-        if (first < i) {
-            const [step] = steps.splice(i, 1);
-            steps.splice(first, 0, step);
-        }
-    }
-    return steps;
-}
+export { localSceneDelta, sceneSteps } from './scene_effects.js';
 
 // Repair diagnostics only: never resolve an ID, change the report, or relax its schema.
 function fieldRepairHint(error, d, i, ids = {}, spec) {

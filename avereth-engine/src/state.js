@@ -236,6 +236,7 @@ export function applyEvent(state, e) {
             if (d.track_history && d.at !== undefined && d.at !== from && from) state.scene.history = [...(state.scene.history || []), from].slice(-16);
             state.scene.location = d.location ?? state.scene.location;
             state.scene.place = d.place ?? state.scene.place;
+            if (d.at !== undefined && d.at !== from) delete state.scene.unplaced_objects;
             if (d.at !== undefined) state.scene.at = d.at; // V4: the place node
             if (d.reset_present) {
                 state.scene.present = ['pc'];
@@ -530,6 +531,11 @@ export function applyEvent(state, e) {
             break;
         }
         case 'delta.rejected':
+            // A later bare TAKE at this same visit cannot turn an unplaced prop into possessions.
+            // The original rejection is the evidence; revision and departure remove the constraint.
+            if (d.rule === 'scene_context' && d.item?.type === 'object.new' && typeof d.item.name === 'string') {
+                state.scene.unplaced_objects = uniq([...(state.scene.unplaced_objects || []), d.item.name]);
+            }
             state.last.rejected.push(clone(d));
             break;
         case 'check.recorded':

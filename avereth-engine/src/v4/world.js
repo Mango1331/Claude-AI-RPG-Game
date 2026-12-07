@@ -10,7 +10,7 @@ import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, r
 import { reportedContinuation } from './travel_continuation.js';
 import { placeTrade, businessOf, tradeOpenNow, workOf } from './settlement.js';
 import { sectionsOf, sectionId } from './sections.js';
-import { sceneSteps, localSceneDelta } from './extract.js';
+import { sceneSteps, localSceneDelta, unreportedWays } from './scene_effects.js';
 import { privateQuestsOf, questVisible } from '../content.js';
 // Runtime V4: applying the extractor's world deltas (docs/RUNTIME_V4_PLAN.md §5.2). After the narrator's reply the
 // extractor reported, in story order, what the reply established (src/v4/extract.js); the domain/authority firewall
@@ -454,6 +454,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         else if (['party.member', 'entity.status', 'scene.left'].includes(e.t)) companyMove = null;
         if (companyMove !== null && s.party) companyAt.set(companyMove, following(s).map((m) => m.who));
     };
+    const uncertainObject = name => (s.scene.unplaced_objects || []).some(other => sameGoods(name, other));
     const rejected = [];
     const corrections = [];
     // .269: for a contract Alaric has not taken, the next reply hears its actual state with the converted note
@@ -463,6 +464,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
     const system = [];
     const reject = (d, rule, why) => {
+        if (rule === 'scene_context' && d.type === 'person.new' && d.ref && !s.scene.present.includes(d.ref)) blockedPeople.add(normText(d.ref));
         // .190 (N2): a refused arrival keeps where the reply claimed he got to, for the player's NOT ARRIVED line
         const to = d?.type === 'arrive' ? (typeof d.at === 'string' ? d.at : d.at?.new?.name ? { name: String(d.at.new.name).slice(0, 80) } : null) : null;
         rejected.push({ seq: d?.seq ?? 0, type: d?.type ?? 'expected', rule, why, ...(to ? { to } : {}) });
@@ -846,6 +848,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const ambiguousArrivals = [];
     const missingArrival = explicitTravel && !reportedArrivals.length &&
         (auth.gos || []).some(g => expected[g.seq]?.arrived === true);
+    const implicitGap = unreportedWays(auth.gos || [], evidence);
+    const visits = new Map(); // arrival sequence → scene epoch actually reached, even if a passenger was refused
     const reachedGoals = new Map(); // GO seq → actual accepted place
     const deniedPresence = new Set();
     const arrivals = new Set();
@@ -1726,16 +1730,29 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (delta?.type === 'creature.new' && typeof delta.ref === 'string') blockCreature(delta);
         }
     }
-    for (const {d} of steps) {
+    for (const {d, arrival, subject} of steps) {
         rejectThrough(d.seq);
         if (!allowed.has(d)) continue;
         arrivalWindow = null; arrivalAmbiguous = null;
+        const subjectRef = subject && normText(subject.ref);
+        if (arrival && visits.get(arrival.seq) !== sceneEpoch) {
+            reject(d, 'scene_context', 'the place of this observation was not reached');
+            continue;
+        }
+        if (subjectRef && (!acceptedSteps.has(String(subject.seq)) || !refs.has(subjectRef))) {
+            reject(d, subject.type === 'person.new' ? 'npc_continuity' : 'creature_continuity', 'the reported subject is not available here');
+            continue;
+        }
+        let openedPassingVisit = false;
         const nextScene = d.scene ?? globalScene;
         // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
         // sighting told with another place names none)
         // .280 (Fable F5): whom the report places at the start (at, scene) is met there before he left, halt or not
         if (leg.pending.stop && localSceneDelta(d) && !atStart(d)) bookLegPoint('stop', ['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === globalScene ? sceneOf(d) : null);
-        else if (leg.pending.passing && s.scene.at === leg.start && passingEvidence(d)) bookLegPoint('passing', ['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === globalScene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
+        else if (leg.pending.passing && s.scene.at === leg.start && passingEvidence(d)) {
+            bookLegPoint('passing', ['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === globalScene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
+            openedPassingVisit = !!leg.booked.passing && leg.booked.passing === s.scene.at;
+        }
         if (implicitArrivals.length && d.type !== 'arrive' && nextScene != null && nextScene !== 'here') {
             const next = implicitArrivals[0];
             const ref = next?.e.at || (auth.gos || []).find(g => String(g.seq) === String(next?.k))?.to;
@@ -1754,7 +1771,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             reject(d, 'private_quests_disabled', 'NPC help uses ordinary facts, threads and memories; only Guild contracts are formal quests');
             continue;
         }
-        const people = [d.s, d.who, d.from, d.by, d.holder].flat().filter(x => typeof x === 'string');
+        const people = [d.s, d.who, d.from, d.by, d.holder, d.seller, d.buyer].flat().filter(x => typeof x === 'string');
         // Build .107: a story line naming a present person is that person's (a refused name of theirs blocks no memory)
         const blockedStory = ['memory', 'thread'].includes(d.type) && [...blockedPeople].some(ref => {
             const id = idOf(ref);
@@ -1770,18 +1787,31 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             continue;
         }
         const lastTravel = travel.filter(x => x.seq < d.seq).sort((a,b) => a.seq-b.seq).at(-1);
-        if (cPath && rulesetOf(s) >= 2 && localSceneDelta(d) && (missingArrival || lastTravel?.ok === false || lastTravel?.cut) && (sceneOf(d) == null || sceneOf(d) === 'here')) {
-            refusedScene = true;
-            reject(d, 'scene_context', 'ambiguous local scene after an unconfirmed arrival');
-            continue;
+        const unplaced = sceneOf(d) == null || sceneOf(d) === 'here';
+        const confirmedSubject = subjectRef && s.scene.present.includes(refs.get(subjectRef));
+        const unresolved = missingArrival || lastTravel?.ok === false || lastTravel?.cut;
+        if (explicitTravel && localSceneDelta(d) && unplaced && !arrival && !confirmedSubject
+            && (unresolved || (!openedPassingVisit && implicitGap(d.seq, travel, s) && !(leg.booked.stop && leg.booked.stop === s.scene.at)))) {
+            // Quill #86: a missing subsequent way does not invalidate contact with a known
+            // person already at the exact visit both the arrival and the report identify.
+            const who = {enter:d.who, offer:d.seller, fact:d.s}[d.type];
+            const localContact = !unresolved && answer.scene === s.scene.at && visits.get(lastTravel?.seq) === sceneEpoch
+                && s.entities[who]?.kind === 'npc' && s.scene.present.includes(who);
+            if (!localContact) {
+                refusedScene = true;
+                reject(d, 'scene_context', 'ambiguous local scene after an unconfirmed arrival');
+                continue;
+            }
         }
         const origin = sceneOf(d);
         const remote = ['person.new', 'creature.new'].includes(d.type) && d.present === false;
         // .287 (GPT-U26-05): the open ground around his place is his scene, unless an arrival of this reply before the step is
         // unconfirmed (then the place told is the one he did not reach, as the cascade above)
-        const unconfirmed = missingArrival || lastTravel?.ok === false || !!lastTravel?.cut;
+        const unconfirmed = unresolved && !arrival;
+        const atScene = ref => unconfirmed ? sceneMatches(ref) : inScene(ref);
+        const conflictingPlace = d.type === 'person.new' && d.at != null && d.scene != null && !atScene(d.scene);
         if (cPath && rulesetOf(s) >= 2 && origin != null && !remote
-            && !['time', 'arrive', 'overreach', 'place.reported', 'dungeon', 'guild.branch'].includes(d.type) && !(unconfirmed ? sceneMatches(origin) : inScene(origin))) {
+            && !['time', 'arrive', 'overreach', 'place.reported', 'dungeon', 'guild.branch'].includes(d.type) && (!atScene(origin) || conflictingPlace)) {
             refusedScene = true;
             reject(d, 'scene_context', 'the narrative setting is not the location reached at this step');
             // K6a (pilot 01 B7, .177): the correction names where he is at the end of this reply (written once, below),
@@ -3032,6 +3062,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         acceptStep(d);
         if (acceptedSteps.has(String(d.seq)) && ['arrive', 'enter', 'person.new'].includes(d.type)) settleCanonicalPurchases();
+        if (d.type === 'arrive' && travel.some(t => t.seq === d.seq && t.ok && !t.cut) && sceneMatches(d.at)) visits.set(d.seq, sceneEpoch);
         if (acceptedSteps.has(String(d.seq)) && d.type === 'arrive' && s.scene.at !== atBefore) refusedScene = false;
     }
     rejectThrough(Infinity);
@@ -3130,6 +3161,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const takeArrival = (id, from = id) => (gift(from) ? own(id) : !boughtIds.has(id) || own(id));
         if (!camp && type === 'take' && e.taken === true && !events.some((x) => x.t === 'object.created' && x.d.object.holder?.entity === 'pc' && takeArrival(x.d.object.id)) && !events.some((x) => x.t === 'object.moved' && x.d.to?.entity === 'pc' && takeArrival(x.d.split || x.d.id, x.d.id))) {
             const name = (auth.takeNames || {})[k];
+            if (name && explicitTravel && uncertainObject(name)) {
+                reject({ seq: Number(k), type: 'expected' }, 'object_identity', 'the previous report did not locate this object here; a TAKE receipt needs an actual local source');
+                continue;
+            }
             // A bare confirmation cannot override a refused duplicate declaration. A genuinely new find
             // with no catalog conflict still uses the established fallback (e.g. the boards from the woodpile).
             // .281 Etappe 9 (U5): what he already holds is no source of a TAKE of a new thing (takeSources)
@@ -4753,6 +4788,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         const holder = holderOf(d.holder);
         if (!holder) { reject(d, 'object', `unknown holder ${String(d.holder).slice(0, 40)}`); return; }
+        const localSource = (d.scene != null && d.scene !== 'here' && inScene(d.scene))
+            || d.holder === s.scene.at || (d.in && (s.features[d.in]?.at === s.scene.at || featureNamed(s, s.scene.at, d.in)));
+        if (explicitTravel && uncertainObject(d.name)
+            && (holder.entity === 'pc' || (holder.loc === s.scene.at && !localSource))) {
+            reject(d, 'object_identity', 'this name has an unconfirmed source; establish an object at this actual stop or with its actual local holder before transferring it');
+            return;
+        }
         if (camp && holder.entity === 'pc' && !(camp.gather || []).some(n => sameGoods(n, d.name))) {
             reject(d, 'pc_inventory', 'a look cannot take an item from the camp'); return;
         }

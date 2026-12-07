@@ -1,3 +1,4 @@
+import { searchWitnesses, finishSearches } from './search_result.js';
 import { formatCoin } from '../economy.js';
 import { recordWork, vestQuest } from '../party_rewards.js';
 import { following, partyDecision, bindPartyEquipment } from '../party.js';
@@ -399,6 +400,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (contractNotes.length) answer = { ...answer, deltas };
     }
     const s = clone(state);
+    const searchTrace = searchWitnesses(state);
     const dice = Dice.from(s);
     const events = [];
     // .199: identity creation is not arrival. Keep these observations local to this reply.
@@ -430,6 +432,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     let companyMove = null;
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
+        if (searchTrace && step.kind === 'delta') searchTrace.origins.set(e, { seq: step.seq, at: s.scene.at });
         const checked = OWNERSHIP_ASSERT && step.kind === 'delta';
         const before = checked ? stateRegions(s) : null;
         if (OWNERSHIP_ASSERT) {
@@ -3532,6 +3535,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!s.scene.present.includes(who) && s.entities[who]?.name)
             corrections.push(`${s.entities[who].name} is absent from the confirmed scene.`);
     }
+    const openSearches = finishSearches(searchTrace, state, s, content, answer, conditionals, events, emit, prose);
+    system.push(...openSearches);
+    corrections.push(...openSearches);
     return { events, rejected, corrections, system, opened, state: s, arrivedHall, end: turnEnd(), ...(Object.keys(moves).length ? { moves } : {}), ...(cOpen.length ? { cOpen } : {}) };
 
     // ---------------------------------------------------------------------------------------------- the turn end

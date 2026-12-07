@@ -144,7 +144,7 @@ const EXPECTED_SHAPES = {
     desk: () => O({ handled_by: N(S()) }),
     // .285 (Fachplan Reise/Ort/Szene §3.6): the separate place an approach reached (optional, never required)
     approach: (refs, supplied = {}) => O({ standpoint: N(S()), ...(Object.hasOwn(supplied, 'at') ? { at: N(refs.place) } : {}) }),
-    activity: () => O({ minutes: I(0), done: B() }),
+    activity: (refs, supplied = {}) => O({ minutes: I(0), done: B(), ...(Number.isInteger(supplied?.result_delta) ? { result_delta: I(1) } : {}) }),
     take: () => O({ taken: B() }),
     buy: () => O({ priced: B(), taken_anyway: B() }),
     pay: () => O({ priced: B(), taken_anyway: B() }),
@@ -735,6 +735,11 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
         if (unasked.length) value.expected = Object.fromEntries(Object.entries(value.expected).filter(([k]) => asked.has(k)));
     }
     const exp = value && typeof value.expected === 'object' && value.expected ? value.expected : {};
+    // A free search may identify its result by an existing delta. Its optional citation grants no authority and never needs repair.
+    for (const [seq, receipt] of Object.entries(exp)) {
+        if (expectedKeys?.[seq] === 'activity' && receipt && typeof receipt === 'object'
+            && !(Number.isInteger(receipt.result_delta) && receipt.result_delta > 0)) delete receipt.result_delta;
+    }
     // A voluntary receipt is opt-in. Its omission confirms nothing and must not cost a repair
     // or drop unrelated world facts. Other TAKE steps and all other expected types keep their contract.
     for (const pending of state?.last?.outcome?.conditionals || []) {

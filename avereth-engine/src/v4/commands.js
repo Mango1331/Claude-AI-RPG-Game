@@ -1541,7 +1541,7 @@ const HANDLERS = {
         const before = envx?.c && envx.dice && c.kind === 'search' ? searchedBefore(s, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')) : null;
         // .287 (GPT-U26-06): a hunt goes on – the same search for living beings, some time later (pulse.js searchGoesOn)
         const huntOn = !!before && searchGoesOn(s, content, before, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area'));
-        if (before && !huntOn) {
+        if (before && !before.open && !huntOn) {
             return { status: 'resolved', reason: 'searched already', done: true, line: `SEARCHED ALREADY — he searched ${c.what || 'here'} here before (turn ${before.turn}: ${before.success ? 'found what there was to find' : 'found nothing'}), and nothing here has changed since: the same search yields nothing new, no roll, nothing more to take. Looking elsewhere, another way or with a tool is a new search; say plainly that this one is done.` };
         }
         // Patch 9C-1 (ruleset 2, the planner path): training or study with a learning target. The engine decides what
@@ -1650,22 +1650,23 @@ const HANDLERS = {
             const focus = String(c.what || c.quote || 'the area');
             const actor = s.entities.pc?.sheet ? effectiveStats(s.entities.pc.sheet, content).PER ?? 5 : 5;
             const opposition = content.rules.checks?.difficulty_scores?.moderate ?? 6;
-            const check = resolveCheck(envx.dice, { label: `Search: ${c.what || 'the area'}`, actor, opposition });
+            const check = before?.open || resolveCheck(envx.dice, { label: `Search: ${c.what || 'the area'}`, actor, opposition });
             // .287 (GPT-287-03): a hunt (pulse.js huntSearch) is one from its first try: besides the beings it seeks it finds
             // only what its own other words name (besides: a combined search, "the serpents and the old snare"), never the
             // first hidden thing of the place; a hunt that goes on (huntOn) finds none of them, the place being unchanged
             const besides = envx.c && huntSearch(s, content, place, focus) ? besidesSought(s, content, focus, place) : null;
             // Patch 6: a hidden feature of this place the search finds is found, by the engine (what it is, not a hint)
-            const pick = envx.c && check.success && !huntOn ? searchFinds(s, place, focus, { only: besides }) : null;
+            const freshFind = envx.c && check.success && !huntOn && !before?.open;
+            const pick = freshFind ? searchFinds(s, place, focus, { only: besides }) : null;
             // Patch 7: or a hidden way from here (src/v4/dungeon.js): the one his search names first (a hunt: only that one)
-            const way0 = envx.c && check.success && !huntOn ? hiddenWayFinds(s, place, besides || keyOf(focus)) : null;
+            const way0 = freshFind ? hiddenWayFinds(s, place, besides || keyOf(focus)) : null;
             const hiddenWay = way0 && (!besides || way0.named) ? way0 : null;
             const wayFirst = !!hiddenWay && (!pick || (hiddenWay.named && !keyOf(`${pick.name} ${pick.kind}`).some((w) => keyOf(focus).includes(w))));
             // .281 Etappe 12 Teil B (D1a; Fachplan D §6.3 4.): or the thing of a contract of his active that may be found in
             // this place's area and is not found yet (an object anchor): the one his search names first (the same rule as
             // the hidden features: what the focus names, else what is there), never behind a halt; bound by the shared
             // check (anchors.js bindAnchorEvents, how 'search'), it lies here from now on, his to take
-            const things = envx.c && check.success && !huntOn ? searchAnchors(s, place) : [];
+            const things = freshFind ? searchAnchors(s, place) : [];
             const named = (x) => keyOf(x).some((w) => (besides || keyOf(focus)).includes(w));
             const thing = things.find((x) => named(x.name)) && !(pick && named(`${pick.name} ${pick.kind}`)) && !(hiddenWay?.named)
                 ? things.find((x) => named(x.name)) : !besides && !pick && !hiddenWay ? things[0] || null : null;
@@ -1681,7 +1682,7 @@ const HANDLERS = {
             const record = {
                 what: String(c.what || 'search the area').slice(0, 80), stat: 'PER', actor: check.actor_score,
                 opposition: check.opposition, chance: check.chance, roll: check.roll, success: check.success,
-                claimed: check.success, by: 'engine', seq: c.seq,
+                claimed: check.success, by: 'engine', seq: c.seq, ...(before?.open ? { resumed: before.turn } : {}),
                 ...(envx.c ? { search: true, at: place, focus: keyOf(focus), found: found?.id || way?.id || anchored?.ref || null, sig: placeState(s, place) } : {}),
             };
             out({ t: 'check.recorded', d: record });

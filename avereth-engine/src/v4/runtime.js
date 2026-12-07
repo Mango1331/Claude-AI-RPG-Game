@@ -1,3 +1,4 @@
+import { missingSearchResults } from './search_result.js';
 import { campaignStart, parseBuild, compareBuilds } from './campaign_start.js';
 export { campaignStart, parseBuild, compareBuilds };
 import { knownRouteTarget, explicitJourneyClause } from './known_routes.js';
@@ -1291,6 +1292,7 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
         if (began && began !== state.scene.at) actions += `\nSearch began at ${began}. Set scene on evidence observed there before an arrival. At the sighting, use only a population established there or in its ancestry; otherwise independent.`;
     }
     if (state.encounter || o.kind === 'combat') actions += `\n${chronicleLine(combatChronicle(chat.slice(0, id), messageEvents))}`;
+    if (o.search_checks?.some((c) => c.search && c.success && !c.found)) actions += '\nFor a free search result, its activity receipt may cite result_delta (the seq of its contact, sighting, ground find or followable sign). Time alone leaves the result open.';
     const expectedKeys = o.expected_keys || {};
     const vocab = worldVocab(content.deltaVocab, state);
     const req = extractorRequest(vocab, { catalog: cat.text, actions, player, expectedKeys, reply: msg.mes });
@@ -1423,7 +1425,7 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
     if (blocked) return { changed: false, foldBlocked: blocked };
     const { state } = fold;
     if (!parsed?.valid) {
-        const events = extractionFailedEvents(error || 'no valid answer', ms);
+        const events = [...missingSearchResults(state), ...extractionFailedEvents(error || 'no valid answer', ms)];
         const view = errorKind === 'engine' ? {} : display(msg, content, state, { failed: `the extractor gave no valid answer (${String(error || 'no answer').slice(0, 80)})`, state }, hud);
         setRec(msg, { ...r, events, ...(errorKind === 'model' ? {continuation:{kind:'world_not_applied', reason: 'model'}} : {}), extraction: { status: 'failed', error_kind:errorKind, version: EXTRACTOR_VERSION, ms, repaired, ...(recovery ? { recovery } : {}), error: String(error || '').slice(0, 200), ...(calls.length ? { llm: calls } : {}) }, corrections: [FAILED_CORRECTION, ...(stillAt(state) ? [stillAt(state)] : [])], ...view });
         return { changed: true, applied: false, failed: error || 'no valid answer' };

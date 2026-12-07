@@ -1,6 +1,6 @@
 {
  "format": "avereth-modern-reference-1",
- "sha": "0f3ef322f27c564376176ebaa9c7a9d671284f9a",
+ "sha": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
  "engine": "4.3.0-c.6.6.287",
  "classes": {
   "reed-251#22": "fachlich_bestätigt",
@@ -8,13 +8,13 @@
   "vale-242#34": "bekannter_fehler_akzeptiert"
  },
  "previous": {
-  "sha": "851cb84aa6415250316eb94f26fe902821a4330a",
-  "engine": "4.3.0-c.6.6.286",
-  "accepted_by_rule": 126,
-  "accepted_by_case": 10
+  "sha": "0f3ef322f27c564376176ebaa9c7a9d671284f9a",
+  "engine": "4.3.0-c.6.6.287",
+  "accepted_by_rule": 0,
+  "accepted_by_case": 5
  },
  "notes": {
-  "origin": "Rebase am Abschlussstand .287 (Produkt 0f3ef322, 07.12.2026): Einträge aller 298 Fälle; gegen die vorherige Referenz .286 (851cb84a) waren 0 offen – 126 über Promptregeln (B: extract-5.33), 10 mit exaktem Eintrag (A: Brettzeile des Narrators, READS-Text) und die zwei bekannten Fehlerfälle einzeln abgenommen (Liste modern_accepted.json am Commit 4bd8a936; Begründungen im Abnahmebericht .287). Vorherige Herkunft: Rebase am Abschlussstand .286 (Produkt 851cb84a, 05.12.2026): Einträge aller 298 Fälle; gegen die vorherige Referenz .282 (920d1d7b) waren 0 offen – 219 über Promptregeln, 37 mit exaktem Eintrag und die zwei bekannten Fehlerfälle einzeln abgenommen (Liste modern_accepted.json am Commit 634ad0cd; Begründungen der Änderungen .283–.286 dort). Vorherige Herkunft: Erste aktive Modern-Referenz der Repository-Konsolidierung 02.12.2026: Einträge des Produkts .282 mit GPT-282-R1/R2 (920d1d7b), gleich den Einträgen von c31c7847 (0/298 Abweichungen). Die .282-Änderungen gegenüber .281 sind im Abnahmebericht .282 §5.3 nach Ursache geprüft (19 Ausgaben, Prompt-Fingerabdrücke).",
+  "origin": "Rebase am Abschlussstand .287 mit den GPT-Restkorrekturen (Produkt b4abc8ab, 07.12.2026): Einträge aller 298 Fälle; gegen die vorherige Referenz .287 (0f3ef322) waren 0 offen – 5 mit exaktem Eintrag (GPT-287-01: sage-248#97/#99/#101/#105/#109, das Tagesbrett der Halle, in der er an einem neuen Tag steht, ohne Korpusantwort; Liste modern_accepted.json am Commit b4abc8ab; Begründungen im Abnahmebericht .287, Abschnitt GPT-287). Vorherige Herkunft: Rebase am Abschlussstand .287 (Produkt 0f3ef322, 07.12.2026): Einträge aller 298 Fälle; gegen die vorherige Referenz .286 (851cb84a) waren 0 offen – 126 über Promptregeln (B: extract-5.33), 10 mit exaktem Eintrag (A: Brettzeile des Narrators, READS-Text) und die zwei bekannten Fehlerfälle einzeln abgenommen (Liste modern_accepted.json am Commit 4bd8a936; Begründungen im Abnahmebericht .287). Vorherige Herkunft: Rebase am Abschlussstand .286 (Produkt 851cb84a, 05.12.2026): Einträge aller 298 Fälle; gegen die vorherige Referenz .282 (920d1d7b) waren 0 offen – 219 über Promptregeln, 37 mit exaktem Eintrag und die zwei bekannten Fehlerfälle einzeln abgenommen (Liste modern_accepted.json am Commit 634ad0cd; Begründungen der Änderungen .283–.286 dort). Vorherige Herkunft: Erste aktive Modern-Referenz der Repository-Konsolidierung 02.12.2026: Einträge des Produkts .282 mit GPT-282-R1/R2 (920d1d7b), gleich den Einträgen von c31c7847 (0/298 Abweichungen). Die .282-Änderungen gegenüber .281 sind im Abnahmebericht .282 §5.3 nach Ursache geprüft (19 Ausgaben, Prompt-Fingerabdrücke).",
   "not_individually_reviewed": "Die hier gelisteten Fälle unterscheiden sich von der zuletzt einzeln geprüften Kette (.269; .270/.275 unverändert). Ihre Änderungen aus .276–.281 sind nicht Fall für Fall abgenommen (Modern-Replay lief in .276–.280 nicht als Abnahme, .281 nur teilweise). Diese Referenz ist für sie ein Beobachtungsstand: sie erkennt jede weitere Änderung, bestätigt aber nicht die bisherige.",
   "changed_since_reviewed_chain": [
    "aa-234#42",
@@ -318,8 +318,14 @@
    "ember-241#15",
    "quill-244#86",
    "rook-250#7",
-   "rook-250#15"
-  ]
+   "rook-250#15",
+   "sage-248#97",
+   "sage-248#99",
+   "sage-248#101",
+   "sage-248#105",
+   "sage-248#109"
+  ],
+  "incomplete_physical_paths_287": "Seit b4abc8ab (GPT-287-01) fragen sage-248#97/#99/#101/#105/#109 das Tagesbrett der Alderwatch-Halle, in der er an Tag 2 bzw. 3 steht; der Korpus hat dafür keine Antwort (der Lauf stammt von .248). Der Brettaufruf scheitert im Replay, bei #109 verschiebt er zusätzlich die Antwort der Fertigkeitsschmiede (forge, forge_repair unerwartet). Kein Produktfehler; die Einträge erkennen jede weitere Änderung."
  },
  "cases": {
   "aa-234#42": {
@@ -3597,12 +3603,16 @@
    "unexpected": []
   },
   "sage-248#97": {
-   "output": "5587386762c0be17a72a04a422c50d3dbb23e8a8c173c231a8a719c8d380bae3",
-   "world": "d69b9727503b781020480c6c21f599b96475c8766e742433f1ec0e54c7a4fb08",
+   "output": "5dc0cf2e0d52fcb3e80520774368331f22792a7383b58307ff16c3a9044d5829",
+   "world": "c5a7c742e6298af02f696073a4399d4eb8e4fabf78598ff0ec4796f574de88e3",
    "prompts": [
     [
      "plan",
      "1bf7f83cadc722c9635bb2f3d78cc74b611a95fcf6e0a126822bc0ca6ba43e82"
+    ],
+    [
+     "board",
+     "98356caf4c50b43267d31c7b109409f4f1d5e19ed389b552a9f3c0d14dff2ade"
     ],
     [
      "narrator",
@@ -3610,7 +3620,9 @@
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [
+    "board"
+   ]
   },
   "sage-248#98": {
    "output": "8e125be7f467dad390d439489b70ba87ffb39eea3d7c8eab328e40f9a34646d0",
@@ -3625,12 +3637,16 @@
    "unexpected": []
   },
   "sage-248#99": {
-   "output": "257eb75a49059a0cd9390780941695eb28055566c9e5ed98cbdab889342cc2c5",
-   "world": "9555d9961cd939d251e98c36d9b216b3b4e75752d98ee1a74019e4a7ad008985",
+   "output": "494c09879cdfcab8b1d42d49a7106bf37a53cf48fc44a9976aa1907f5168db0b",
+   "world": "b133f3e66b8ce9625b0f5ab4eb6cbb7b6edba7d8bb7ef9a65df2fe781e72225b",
    "prompts": [
     [
      "plan",
      "e488cf0e4973c9e6a2292ef64ffafd581a1f0d55fc05b1b2f334f6b3a2d100dd"
+    ],
+    [
+     "board",
+     "98356caf4c50b43267d31c7b109409f4f1d5e19ed389b552a9f3c0d14dff2ade"
     ],
     [
      "narrator",
@@ -3638,7 +3654,9 @@
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [
+    "board"
+   ]
   },
   "sage-248#100": {
    "output": "ade4ae45375ded9d87f60c04da1f26f0be91d8588dde6df205f2ea3cc588e48f",
@@ -3653,12 +3671,16 @@
    "unexpected": []
   },
   "sage-248#101": {
-   "output": "b137cd9bfa25db70c80400516d66be72fe0ae76d464122360aa4c9183cd1e53a",
-   "world": "c58eb94e8bb8d7b03fae4628df0b621afcadd4ecec1f9e008d5f7b74e1d163d4",
+   "output": "776545abb07c1a3fae003cbeda8dcf199931152f52d83d4e2d20faa92b7eef26",
+   "world": "4cb6a43d72ec6b05182f8fd652703a9ac6a404426dca5ab0f9069ea50ca1fe2e",
    "prompts": [
     [
      "plan",
      "35e30e6dfe314060629f7a94d7d757a197e4a7101827951697f6d415f931f7e8"
+    ],
+    [
+     "board",
+     "98356caf4c50b43267d31c7b109409f4f1d5e19ed389b552a9f3c0d14dff2ade"
     ],
     [
      "narrator",
@@ -3666,7 +3688,9 @@
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [
+    "board"
+   ]
   },
   "sage-248#102": {
    "output": "fd2c4814ae6dddcda5c13e5f12647a8d639d2dbe6a06a3a884afd9fb27f48c2a",
@@ -3688,12 +3712,16 @@
    "unexpected": []
   },
   "sage-248#105": {
-   "output": "aeadbad246a40276c8bde7c996875249cbe6a8945376cdf792d46fdbe42d2f00",
-   "world": "0feae7b9c3ff5c16066123772149e76eeddd71c44f8d2c44ca14db2462abca48",
+   "output": "6d2cf6b9b956f71cb192f8d3eb3f73a921d3f8e0d50642a328ef1fa685076eb6",
+   "world": "58f70725da4d7b4c2339d5391a183d9293298dc1d6ba5f3b877f8337591dd0e9",
    "prompts": [
     [
      "plan",
      "ad782dc0f347ab2e11752c5bdb2890874739a7123326627d37d76cf9875e5eae"
+    ],
+    [
+     "board",
+     "98356caf4c50b43267d31c7b109409f4f1d5e19ed389b552a9f3c0d14dff2ade"
     ],
     [
      "narrator",
@@ -3701,7 +3729,9 @@
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [
+    "board"
+   ]
   },
   "sage-248#106": {
    "output": "1fa77998f0b89ac3376d62db03eabaff85a224b967a250bf4105c2dd501356df",
@@ -3723,24 +3753,36 @@
    "unexpected": []
   },
   "sage-248#109": {
-   "output": "1216676de3bf4d741eb869089ebb789644c94029401e9c9688583b6f7ae96a93",
-   "world": "b0a4edd6987c743d34324d518f12ee0abaed886af9ff399494b13d054ca79500",
+   "output": "98515f9e8658faadc1393e7e28ca26acad7f9ccd21c366d3df0b731000a89d25",
+   "world": "087a0be40b097f2891f8c300b82eef5215ad1405dcd7ff5988e70271f6031437",
    "prompts": [
     [
      "plan",
      "46cfb28d026e6856a0fb11b1eb7e97d5a2b39a1b8b2d052e82ce5554f2c3a44d"
     ],
     [
+     "board",
+     "e3eb9bddcfed2d04bf78c38bf2c6fd62011ddb01413b229a51d22f06bb4a2b93"
+    ],
+    [
      "forge",
      "38ae055d216a4c19b10cde393380586ec0ded04b9df83c237e9c6be8447b8b69"
     ],
     [
+     "forge_repair",
+     "30d02102efcc918c5f087b5f0ab96540d4f4f57378a7f9ca35673860dfdd9447"
+    ],
+    [
      "narrator",
-     "06706230eda18b5bdcf767d08ee995840a2583417e7b1102c7f7339504338233"
+     "4d4bfa4f961629ea49ae60e8ecc4790d8600e91ef67a71123a2f00395cfa6b66"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [
+    "board",
+    "forge",
+    "forge_repair"
+   ]
   },
   "sage-248#110": {
    "output": "bcc33fb7fd3d6fd80334f70b78887bfaec11fe4beffc5921927a00f7979a4e6d",

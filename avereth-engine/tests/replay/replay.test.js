@@ -6,7 +6,9 @@
 // .286 (05.12.2026): rebased at product .286 (851cb84a) after the reviewed list of .283–.286 against .282 showed 0 open and
 // 0 stale (83 differing records: 58 with their exact output, 25 by a protocol rule; the list stays at 634ad0cd).
 // .287 (07.12.2026): rebased at product .287 (0f3ef322) after the reviewed list of .287 against .286 showed 0 open and
-// 0 stale (37 differing records: 25 with their exact output, 12 by a protocol rule; the list stays at 4bd8a936). The full corpus (~75 s) is checked by
+// 0 stale (37 differing records: 25 with their exact output, 12 by a protocol rule; the list stays at 4bd8a936).
+// .287 GPT-287 (07.12.2026): rebased at product .287 with the GPT corrections (b4abc8ab) after the reviewed list against
+// 0f3ef322 showed 0 open and 0 stale (55 differing records, each with its exact output; the list stays at b4abc8ab). The full corpus (~75 s) is checked by
 // `npm run replay:check`; this suite replays four small runs: Batch19 Mage (the integration chain), Batch19 Rogue,
 // Batch18 Mage (with a failed extraction) and the Batch16 Rogue sale (record 78, a money case).
 import test from 'node:test';
@@ -31,10 +33,10 @@ test('reference: the corpus holds every recorded engine call; the reference name
     const runs = loadCorpus();
     assert.deepEqual(runs.map((r) => r.source.label).sort(), Object.keys(reference.runs).sort());
     assert.equal(reference.format, 'avereth-replay-baseline-1');
-    assert.equal(reference.sha, '0f3ef322f27c564376176ebaa9c7a9d671284f9a');
+    assert.equal(reference.sha, 'b4abc8abb76923c8e0ed48a9bd0db388770a26eb');
     assert.equal(reference.engine, '4.3.0-c.6.6.287');
     assert.deepEqual(reference.ignored, IGNORED);
-    assert.deepEqual(reference.previous, { sha: '851cb84aa6415250316eb94f26fe902821a4330a', engine: '4.3.0-c.6.6.286', differing: 37, accepted: 25, by_rule: 12 });
+    assert.deepEqual(reference.previous, { sha: '0f3ef322f27c564376176ebaa9c7a9d671284f9a', engine: '4.3.0-c.6.6.287', differing: 55, accepted: 55, by_rule: 0 });
     assert.equal(Object.values(reference.runs).reduce((n, r) => n + Object.keys(r.cases).length, 0), 2235);
     // the accepted list belongs to this reference and starts empty after each rebase
     assert.equal(ACCEPTED.reference_sha, reference.sha);
@@ -164,13 +166,14 @@ test('rules: a reasoned rule accepts only protocol and diagnostic differences, n
     assert.equal(left[0].class, 'state', 'the class on the real prior state keeps it open');
 });
 
-test('modern: the reference names its product commit, the six incomplete physical paths and the cases not reviewed one by one', () => {
+test('modern: the reference names its product commit, the incomplete physical paths and the cases not reviewed one by one', () => {
     assert.equal(MODERN.format, 'avereth-modern-reference-1');
-    assert.equal(MODERN.sha, '0f3ef322f27c564376176ebaa9c7a9d671284f9a');
+    assert.equal(MODERN.sha, 'b4abc8abb76923c8e0ed48a9bd0db388770a26eb');
     assert.equal(MODERN.engine, '4.3.0-c.6.6.287');
-    assert.deepEqual(MODERN.previous, { sha: '851cb84aa6415250316eb94f26fe902821a4330a', engine: '4.3.0-c.6.6.286', accepted_by_rule: 126, accepted_by_case: 10 });
+    assert.deepEqual(MODERN.previous, { sha: '0f3ef322f27c564376176ebaa9c7a9d671284f9a', engine: '4.3.0-c.6.6.287', accepted_by_rule: 0, accepted_by_case: 5 });
     assert.equal(Object.keys(MODERN.cases).length, 298);
-    assert.deepEqual(MODERN.notes.incomplete_physical_paths, ['aa-234#43', 'ai-235#15', 'ember-241#15', 'quill-244#86', 'rook-250#7', 'rook-250#15']);
+    // .287 GPT-287-01: five sage-248 turns in the hall on a new day ask the day's board, the corpus (.248) has no answer for it
+    assert.deepEqual(MODERN.notes.incomplete_physical_paths, ['aa-234#43', 'ai-235#15', 'ember-241#15', 'quill-244#86', 'rook-250#7', 'rook-250#15', 'sage-248#97', 'sage-248#99', 'sage-248#101', 'sage-248#105', 'sage-248#109']);
     assert.equal(MODERN.notes.changed_since_reviewed_chain.length, 293, 'a Beobachtungsstand, no silent acceptance');
     assert.deepEqual(MODERN.classes, { 'reed-251#22': 'fachlich_bestätigt', 'vale-242#24': 'bekannter_fehler_akzeptiert', 'vale-242#34': 'bekannter_fehler_akzeptiert' });
 });

@@ -4,12 +4,18 @@ Seit der Repository-Konsolidierung vom 02.12.2026 vergleichen die Replays gegen 
 
 | Datei | Inhalt |
 |---|---|
-| `batch.json.gz` | Ausgaben aller 2.235 Fälle des Batch-Korpus (`tests/replay/corpus`, Batch16–19) am Produkt .287, Commit `0f3ef322`; Feld `previous` nennt die abgelöste Referenz .286 (`851cb84a`) |
+| `batch.json.gz` | Ausgaben aller 2.235 Fälle des Batch-Korpus (`tests/replay/corpus`, Batch16–19) am Produkt .287 mit den GPT-Restkorrekturen, Commit `b4abc8ab`; Feld `previous` nennt die abgelöste Referenz .287 (`0f3ef322`) |
 | `accepted.json` | geprüfte Abweichungen des laufenden Patches gegen `batch.json.gz`: je Fall mit exaktem Fingerabdruck und Begründung, oder begründete Regeln nur für Protokoll-/Diagnoseabweichungen |
 | `modern.json` | Einträge (Ausgabe, Welt, Prompt-Fingerabdrücke) der 298 Fälle des Modern-Korpus (`tests/replay/modern`, natürliche OpenRouter-Läufe .232–.251) am selben Commit |
 | `modern_accepted.json` | geprüfte Änderungen gegen `modern.json`: je Fall mit exaktem Eintrag oder Regel nur für geänderte Prompt-Fingerabdrücke eines Zwecks |
 
-## Herkunft der Referenz .287
+## Herkunft der Referenz .287 mit den GPT-Restkorrekturen
+
+- **Batch:** `node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json --rebase tests/replay/reference/batch.json.gz --sha b4abc8ab…` am Produktstand `b4abc8ab`. Gegen die Referenz `0f3ef322`: 2.235 Fälle, 55 abweichend, alle 55 mit exaktem Fingerabdruck und Begründung abgenommen, 0 offen, 0 veraltet. 54 Fälle tragen ein `board.failed` mehr, das in `guild.tried` gefaltet wird (GPT-287-01, Tagesbrett der Halle ohne Korpusantwort); ein Fall ist semantisch (`b18-rogue#243`, GPT-287-03: die Schildkrötenjagd findet die verborgene Untiefe nicht mehr). Die Liste liegt am Commit `b4abc8ab` (`tests/replay/reference/accepted.json`).
+- **Modern:** `node tools/replay/modern.mjs --rebase --sha b4abc8ab…`. Gegen `0f3ef322`: 298 Fälle, 0 offen; 5 mit exaktem Eintrag (`sage-248#97/#99/#101/#105/#109`, Tagesbrett der Halle an einem neuen Tag ohne Korpusantwort; `modern_accepted.json` am Commit `b4abc8ab`). Diese fünf Fälle stehen seither unter `notes.incomplete_physical_paths`.
+- Abnahmebericht: `recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md` auf main, Abschnitt GPT-287.
+
+## Herkunft der Referenz .287 (abgelöst)
 
 - **Batch:** `node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json --rebase tests/replay/reference/batch.json.gz --sha 0f3ef322…` am unveränderten Produktstand .287. Gegen die Referenz .286: 2.235 Fälle, 37 abweichend, 25 mit exaktem Fingerabdruck (nur READS-Text) und 12 über eine Protokollregel (ein `board.failed` mehr bei der Ankunft an der Gildenhalle, für den neuen Aufruf liegt im Korpus keine Antwort) abgenommen, 0 offen, 0 veraltet. Die Liste mit allen Begründungen liegt am Commit `4bd8a936` (`tests/replay/reference/accepted.json`).
 - **Modern:** `node tools/replay/modern.mjs --rebase --sha 0f3ef322…`. Gegen .286: 298 Fälle, 0 offen; 126 über die Promptregel `extract` (B3, extract-5.33), 10 mit exaktem Eintrag (9 nur Narratorprompt mit der Brettzeile, 1 nur READS-Text), die bekannten Fehlerfälle `vale-242#24/#34` einzeln (`modern_accepted.json` am Commit `4bd8a936`).

@@ -1,3 +1,5 @@
+import { acceptsStop } from './scene_effects.js';
+export { sceneSteps, localSceneDelta } from './scene_effects.js';
 import { tokenize, normText } from '../util.js';
 import { movementEvidence, visualDetail } from './narration_evidence.js';
 import { thresholdSlot } from './living.js';
@@ -78,7 +80,7 @@ const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // delta vocabulary say more – getting into or out of a building, room or yard, or across to another place, is an arrival at
 // that place, a known place is given by its id only when the reply shows that very place; a known person the reply shows at
 // the reached place is entered after the arrive. No field, schema or answer format changed.
-export const EXTRACTOR_VERSION = 'extract-5.33';
+export const EXTRACTOR_VERSION = 'extract-5.33-codex-stops.1';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -169,6 +171,7 @@ export function deltaSchema(vocab, ids = {}, expectedKeys = {}, supplied = {}) {
     for (const [k, t] of Object.entries(expectedKeys)) expected[k] = (EXPECTED_SHAPES[t] || (() => O({ done: B() })))(refs, supplied[k]);
     const variants = vocab.deltas.map((d) => {
         const props = { seq: I(1), type: E([d.type]), scene: N(refs.scene) };
+        if (acceptsStop(d.type)) props.stop = N(I(0));
         for (const [k, spec] of Object.entries(d.fields)) props[k] = fieldSchema(spec, refs);
         return O(props);
     });
@@ -213,7 +216,7 @@ const FORMAT_RULES = [
     'When the CATALOG already contains the place, quest or object, copy its id exactly. Never rewrite an id, invent another id for it, or substitute its title/name.',
     'quest-ref and object-ref mean the exact matching CATALOG id; use {"new":"..."} only when the thing is genuinely new and that reference type permits it.',
     'A real handover or return of an existing item uses object.move with its catalog ID at the transfer scene, even for a loan or a shorter spoken name. For a requested loan or gift set expected.taken true only on receipt and move that ID. For an offer alone omit the receipt or report false, and no move. Record voluntary receipt, actual quantity and holder; identify a different source for a second namesake. A TAKE boolean alone does not identify a loan. For a newly created object use object.new {name:"bread",holder:"npc.giver",...} then object.move {object:{new:"bread"},to:"pc",...}. object.new has no ref field. Never invent an obj.* id. The new-name reference must identify exactly one earlier created object; otherwise distinguish the actual objects by their established descriptions.',
-    'In a multi-place reply use the existing per-delta scene explicitly for events before the last arrival. Example: enter known npc.giver at the starting place; create bread on that giver there; move {new:"bread"} to pc there; arrive at the authorized destination. present means co-presence at that step. Known return: enter with catalog ID/evidence. leave means the NPC departs, not Alaric.',
+    'In a multi-place reply bind local effects to their actual visit: stop:0 for departure or stop:<arrive.seq> for that visit (not the PLAYER ACTION number). Use scene for a different place. A person and their aware/position share the visit. Keep transactions in order. present means co-presence there; enter for a known return, leave for an NPC departure.',
     'person-ref is a person id from PRESENT or the CATALOG, or the ref of a person.new/creature.new earlier in the same answer.',
     'offer_line is {"what":string,"kind":"goods"|"service","service":"lodging"|"bath"|"laundry"|"meal"|"healing"|"training"|"other"|null,"qty":integer>=1,"price_cp":integer>=0,"said":string|null (the reply\'s words for the price),"effect":"heal"|"restore_mp"|"restore_sta"|null (only for a potion, draught or tonic that restores HP, MP or STA; the engine fixes how much),"teaches":teaches|null,"equipment":boolean|null,"base":string|null,"quality":string|null,"phase":"firm"|"conditional"|"unclear","condition":string|null,"pricing":pricing}.',
     'pricing names the reply\'s words that carry a price: {"basis":"total","quote":"the exact money words that are the price of the whole line or bid"} or {"basis":"unknown"} when the reply names no such total (only a price per piece for several pieces, only part prices, no price). Quote only money words that carry their own coin word ("fifty-six copper", "one hundred fifty copper", "eight silver and four"); currency_quote is null. A bare number ("fifty-six the lot") or an added part ("two more") is no binding total: unknown. A price per piece is the total only of one piece (qty 1). An explicit price for everything ("one hundred fifty for the lot") is the total even after line prices.',
@@ -420,6 +423,7 @@ function normalizeSoftFields(value, vocab) {
             && wrapped && typeof wrapped === 'object' && !Array.isArray(wrapped)
             && Object.keys(wrapped).every(k => Object.hasOwn(spec.fields || {}, k));
         const x = objectEnvelope ? { scene: null, seq: d.seq, type: d.type, ...wrapped } : { scene: null, ...d };
+        if (acceptsStop(d.type) && x.stop === undefined) x.stop = null;
         for (const [k, f] of Object.entries(spec.fields || {})) if (x[k] === undefined && f.nullable) x[k] = null;
         if (d.type === 'arrive') for (const key of ['evidence','after']) {
             if (Object.hasOwn(spec.fields, key) && typeof x[key] !== 'string') x[key] = null;
@@ -525,45 +529,6 @@ function softSeq(deltas) {
     const before = objects.slice(0, i).at(-1)?.seq ?? 0;
     const after = objects.slice(i + 1)[0]?.seq ?? Infinity;
     if (before + 1 < after) missing[0].seq = before + 1;
-}
-
-export const localSceneDelta = d => !['time', 'arrive', 'overreach', 'place.reported', 'dungeon', 'area', 'guild.branch'].includes(d.type)
-    && !(['person.new', 'creature.new'].includes(d.type) && d.present === false);
-// Keep the extractor's sequence numbers as audit and dependency identities. For a single visit,
-// explicitly located observations immediately preceding their own arrival belong after that arrival.
-// A time change, a transaction, an unnamed scene or a second visit makes that inference ambiguous.
-const arrivalObservations = new Set(['enter', 'person.new', 'fact', 'learn', 'memory']);
-export function sceneSteps(deltas, start, state, content, explicit) {
-    const steps = (Array.isArray(deltas) ? deltas : []).map((d, i) => ({d, i}))
-        .filter(x => x.d && typeof x.d === 'object').sort((a, b) => (a.d.seq ?? 0) - (b.d.seq ?? 0));
-    if (!explicit || !steps.some(x => x.d.type === 'arrive') ||
-        steps.some((x, i) => !Number.isInteger(x.d.seq) || (i > 0 && steps[i - 1].d.seq === x.d.seq))) return steps;
-
-    const visits = new Map();
-    for (const {d} of steps) if (d.type === 'arrive') {
-        const at = placeKey(state, d.at, content);
-        visits.set(at, (visits.get(at) || 0) + 1);
-    }
-    for (let i = 1; i < steps.length; i++) {
-        const arrival = steps[i].d;
-        if (arrival.type !== 'arrive') continue;
-        const at = placeKey(state, arrival.at, content);
-        if (!at || at === start || visits.get(at) !== 1) continue;
-        let first = i;
-        while (first > 0) {
-            const d = steps[first - 1].d;
-            // .270 (G3): a new person's place is its at (as the World reads it, sceneOf), else its scene
-            const told = d.type === 'person.new' ? d.at ?? d.scene : d.scene;
-            if (!arrivalObservations.has(d.type) || d.present === false || told == null || told === 'here'
-                || placeKey(state, told, content) !== at) break;
-            first--;
-        }
-        if (first < i) {
-            const [step] = steps.splice(i, 1);
-            steps.splice(first, 0, step);
-        }
-    }
-    return steps;
 }
 
 // Repair diagnostics only: never resolve an ID, change the report, or relax its schema.
@@ -803,6 +768,7 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
     }
     value.expected = exp;
     if (invalid.size) value.deltas = value.deltas.filter((_,index) => !invalid.has(index));
+    if (Array.isArray(value.deltas)) for (const d of value.deltas) if (d?.stop === null) delete d.stop;
     // Optional receipts participate in strict validation. Keep legacy arrival/event payloads identical afterwards.
     if (!errors.length) for (const d of value.deltas) if (d.type === 'arrive') {
         if (d.evidence === null) delete d.evidence;

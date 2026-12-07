@@ -50,6 +50,32 @@ const corrected = (r) => r.events.filter((e) => e.t === 'note' && e.d.kind === '
 const TOTAL = (quote) => ({ basis: 'total', quote, currency_quote: null });
 const GIFT = (cp, said, money, more = {}) => ({ seq: 1, type: 'coin.gift', from: TAM, cp, why: 'thanks', said, repeat_of: null, phase: 'transferred', relation: 'independent', money: { quote: money, currency_quote: null }, ...more });
 
+test('a chosen coin receipt can establish the same single denomination and count in separate parts of the handover', () => {
+    function receive(story, amount, wanted, more = {}, state = hall()) {
+        state.last.outcome.auth.takeNames = { 1: wanted };
+        state.last.outcome.resolutions = [{ seq: 1, type: 'take', status: 'authorized', quote: `I take ${wanted} from Tam.` }];
+        const said = story.replace(/^[“"]|[”"]$/g, '');
+        return coin(world(state, [GIFT(amount, said, said, more)], story));
+    }
+    const received = 'The silver coins landed in his hand — three';
+    assert.deepEqual(receive(received, 30, 'three silver'), [30]);
+    assert.deepEqual(receive('The golds dropped into the pouch, two of them', 200, 'two gold'), [200]);
+    assert.deepEqual(receive('The coppers came out of his pouch, seven of them', 7, 'seven copper'), [7]);
+    assert.deepEqual(receive(received, 30, 'fifty silver'), []);
+    assert.deepEqual(receive(received, 30, 'thirty copper'), []);
+    assert.deepEqual(receive(received, 30, 'three silver', { phase: 'promised' }), []);
+    assert.deepEqual(receive(received, 30, 'three silver', { relation: 'trade_settlement' }), []);
+    assert.deepEqual(receive(received, 30, 'three silver', { relation: 'recount', repeat_of: 'gift.previous' }), []);
+    assert.deepEqual(receive('“' + received + '”', 30, 'three silver'), []);
+    assert.deepEqual(receive('The silvers never left his hand, three of them', 30, 'three silver'), []);
+    assert.deepEqual(receive('The silvers fell beside the nails, three of them', 30, 'three silver'), []);
+    assert.deepEqual(receive('The silvers and the golds landed in the pouch, three of them', 30, 'three silver'), []);
+    assert.deepEqual(receive('The silvers came out of his pouch, two or three of them', 30, 'three silver'), []);
+    const absent = hall();
+    absent.scene.present = absent.scene.present.filter(id => id !== TAM);
+    assert.deepEqual(receive(received, 30, 'three silver', {}, absent), []);
+});
+
 test('MUENZLESER_MEHRFACH: one exact reader – whole Copper or incomplete, for offer, bid, gift and his payment (until .280: 10, 100, 201, 50)', () => {
     // the reader itself: what the text says, and what it reads in the sentence it stands in
     const read = (t) => { const r = moneyLiteral(`He says: ${t}.`, t, { content }); return r.state === 'verified' ? r.cp : r.state; };

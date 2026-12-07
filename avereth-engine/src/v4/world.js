@@ -52,7 +52,7 @@ import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { isV2 } from './contract_terms.js';
 import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
-import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
+import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, countedReceipt, clauseOf } from './finance_evidence.js';
 import { reportPlace, knownByName, reportedTarget, visitEvents, boardPlaceEvents } from './known.js';
 import { reachedEvents, setIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
@@ -4047,7 +4047,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const within = saidAt.state === 'found' ? saidAt : null;
         const literal = (w) => moneyLiteral(prose, money.quote, { content, currencyQuote: money.currency_quote ?? null, within: w });
         const near = money && within ? literal(within) : null;
-        const ev = near || { state: 'missing', reason: 'no_action_anchor', source: null };
+        let ev = near || { state: 'missing', reason: 'no_action_anchor', source: null };
+        if (ev.state === 'incomplete' && within && narratedEvent(prose, money.quote).ok) {
+            const takes = (outcome.resolutions || []).filter(r => r.type === 'take' && r.status === 'authorized' && auth.takeNames?.[r.seq]);
+            if (takes.length === 1) ev = countedReceipt(prose, money, within, content,
+                { quote: takes[0].quote, object: auth.takeNames[takes[0].seq] }) || ev;
+        }
         const at = ev.source?.ranges?.[0] || null;
         // the record identity of a gift stays its reported handover (said), as before: the same money words or the same
         // amount from the same giver alone are no repetition (§7.2)

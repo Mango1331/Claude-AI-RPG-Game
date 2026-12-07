@@ -163,6 +163,32 @@ const RANGE_AFTER = new RegExp(String.raw`^\s*(?:(?:or|to)\s+${NUMBER_WORD}\b|[-
 const RANGE_BEFORE = new RegExp(String.raw`(?:\b${NUMBER_WORD}\s+(?:or|to)\s+|\d\s*[-–]\s*)$`, 'i');
 const CONTINUES = /^\s*,?\s*(?:and|plus|with|then)\s+(?:(?:the|some|a|an|his|her|my|your|that|this|those|these|few|couple|another|more)\s+)*(?:gold|silver|copper|coins?|coppers|silvers|golds|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|more)\b/i;
 
+/** When the player takes a named sum, a reply can name its currency first, then its count
+ * ("the silvers ..., three of them"). Both witnesses must independently specify the same sum.
+ * Nothing here establishes a handover, its source, or consent to pay. */
+export function countedReceipt(source, money, within, content, take) {
+    if (!take || !within) return null;
+    const claimed = findQuote(source, money.quote, within);
+    if (claimed.state !== 'found') return null;
+    const body = source.slice(claimed.start, claimed.end);
+    const counted = /^(?:the\s+)?([a-z]+)(\s+coins?)?\b([^,;:.!?—–]*?)[,—–]\s*([^,;:.!?—–]+?)(?:\s+of\s+them)?$/i.exec(body);
+    if (!counted || (!counted[2] && !counted[1].endsWith('s')) || !KIND[counted[1].toLowerCase()]) return null;
+    const sentence = sentenceOf(source, claimed.start, claimed.end);
+    // The count must have only one possible coin group. Do not select one unit of a mixed
+    // handover, a quantity for another plural, a range, or the quantity of a separate offer.
+    if (kindsIn(source.slice(sentence.start, sentence.end)).size !== 1 || kindsIn(counted[3]).size || /\b[a-z]{3,}s\b(?!['’])/i.test(counted[3])
+        || numberRuns(counted[3]).length || CONTINUES.test(source.slice(claimed.end, sentence.end))) return null;
+    const amount = counted[4];
+    const readCount = coinEvidence(`${amount} ${counted[1]}`, content);
+    const group = readCount.sums[0];
+    if (!readCount.complete || readCount.sums.length !== 1 || group.raw_start !== 0 || !Number.isSafeInteger(group.cp) || group.cp <= 0) return null;
+    const chosen = moneyLiteral(take.quote, take.object, { content });
+    if (chosen.state !== EVIDENCE.VERIFIED || chosen.cp !== group.cp || !kindsIn(take.object).has(KIND[counted[1].toLowerCase()])) return null;
+    const endOfAct = claimed.start + body.search(/[,—–]/);
+    return result(EVIDENCE.VERIFIED, { cp: group.cp, reason: 'chosen_counted_receipt',
+        source: { ranges: [claimed], money: [{ start: endOfAct, end: endOfAct }, claimed] }, calculation: { basis: 'literal', amounts: [group.cp] } });
+}
+
 /**
  * The complete money group a claim quotes. `currencyQuote` may name the coin of a bare number ("two") when the same
  * sentence names exactly one coin ("I have three silver—I'll give two"): the coin is inherited, never the number.

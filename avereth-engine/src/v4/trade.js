@@ -117,14 +117,21 @@ function selectionWhy(quote, offer, selected, alternatives = [], picks = null, c
     const clauses = parts.filter((_, i) => i % 2 === 0);
     const buying = clauses.filter(text => /\b(?:buy|take|accept|purchase|order)\b/i.test(text)
         || /^\s*(?:please\s+)?add\b/i.test(text));
-    const bareOrder = text => references(text).some(g =>
-        requestWords(tokens(text).slice(0, g.start).join(' ')).every(w => !w || numbersIn(w).size || w === 'also'))
-        || /^\s*(?:(?:and|but|only)\s+)*(?:for|at)\s+/i.test(text);
+    const bareOrder = text => {
+        if (/^\s*(?:(?:and|but|only)\s+)*(?:for|at)\s+/i.test(text)) return true;
+        // A bare continuation is a list of articles, amounts and an optional named seller.
+        // Consume the entire phrase: a sentence starting with an article can describe it.
+        const article = text.replace(/\s+from\s+\p{Lu}[\p{L}'-]*(?:\s+\p{Lu}[\p{L}'-]*)*\s*$/u, '');
+        const words = tokens(article), spans = references(article);
+        return spans.length && words.every((word, i) => spans.some(g => g.start <= i && i < g.end)
+            || !requestWords(word).filter(Boolean).length || numbersIn(word).size || currencyWords.has(word) || ['also','too'].includes(word));
+    };
     const order = buying.length ? parts.filter((text, i) => i % 2 || buying.includes(text) || bareOrder(text)).join('') : quote;
     const groups = references(order).filter(group => !exclusions.some(text => references(text).some(g =>
         [...group.ids].every(line => g.ids.has(line)))));
     if (!selected.length) return null;
     let pricedLine = null;
+    const constraints = [];
     for (const price of orderPrices(order, currency, picks || [])) {
         if (price.error) return price.error;
         const spans = references(price.articles);
@@ -142,9 +149,17 @@ function selectionWhy(quote, offer, selected, alternatives = [], picks = null, c
             // No article before a price (e.g. "both for at most …") constrains the selection as a whole.
             const named = picks.filter(p => spans.some(g => g.ids.has(p.line)));
             const bound = spans.length ? named : picks;
-            if (bound.reduce((n,p) => n + p.cp, 0) > price.cp) return 'above his price limit';
+            if (bound.length) constraints.push({bound, limit: price.limit, cp: price.cp});
         }
     }
+    // A fully itemized basket accepts the stored line prices at the named total. An explicit
+    // per-line ceiling still applies to its own line, even when some other article is cheaper.
+    const pricedSeparately = constraints.length > 1 && constraints.length === picks?.length
+        && constraints.every(c => !c.limit && c.bound.length === 1)
+        && new Set(constraints.map(c => c.bound[0])).size === picks.length;
+    const cost = positions => positions.reduce((n, p) => n + p.cp, 0);
+    if (pricedSeparately ? cost(picks) > cost(constraints) : constraints.some(c => cost(c.bound) > c.cp))
+        return 'above his price limit';
     if (!groups.length) return null;
     const precise = groups.filter(g => g.ids.size === 1);
     if (pricedLine) precise.push({ids: new Set([pricedLine])});

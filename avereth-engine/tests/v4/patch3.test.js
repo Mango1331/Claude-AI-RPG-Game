@@ -275,15 +275,20 @@ test('mechanical facts: Alaric\'s HP and gear are no free facts; a wound at full
     assert.ok(!/claw raked/.test(buildContext(s, content, { input: 'my ribs', lastReply: '' }).text.split('RELEVANT')[1]?.split('\n\n')[0] || ''));
 });
 
-test('amounts in his own words: a pay whose number differs from "two silver" goes back to the planner\'s repair; the right number passes', () => {
+test('an immediate payment uses his unambiguous coin words even if the planner supplied the wrong equivalent', () => {
     const s = foldChat(fx.messages, 18).state;
     const ctx = withContentSkills(planContext(s, content, buildCatalog(s, content, { c: true })), content);
     const msg = '*i pay her two silver*';
     // Build .142 (cmd-1.8): the planner names the coin of his act (money); its amount is checked against those words
     const money = { money: { quote: 'two silver', currency_quote: null }, recipient_quote: null };
     const bad = parsePlan(JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.npcfletcher', amount_cp: 200, for: null, quote: 'i pay her two silver', ...money }] }), content.commandVocab, ctx, msg);
-    assert.equal(bad.commands, null);
-    assert.match(bad.errors.join('\n'), /amount_cp 200.*"two silver".*20 cp/);
+    assert.deepEqual(bad.errors, []);
+    assert.equal(bad.commands[0].amount_cp, 20);
+    const unclear = 'i pay her two silver or three silver';
+    const ambiguous = parsePlan(JSON.stringify({commands:[{seq:1,type:'pay',to:'npc.npcfletcher',amount_cp:200,
+        for:null,quote:unclear,...money}]}), content.commandVocab, ctx, unclear);
+    assert.equal(ambiguous.commands, null);
+    assert.ok(ambiguous.errors.length);
     const ok = parsePlan(JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.npcfletcher', amount_cp: 20, for: null, quote: 'i pay her two silver', ...money }] }), content.commandVocab, ctx, msg);
     assert.equal(ok.errors.length, 0, ok.errors.join('; '));
 });

@@ -199,6 +199,10 @@ test('K finance binds offer, goods, seller, quantity and exclusions to the actua
     run(rope, 'I buy the hemp rope, and the waxed thread from Mira.', [['l1',1]], false);
     run(rope, 'I buy the hemp rope, and pass on the waxed thread.', [['l1',1]], true);
     run(rope, 'I buy the hemp rope, and pass on the waxed thread.', [['l1',1],['l2',1]], false);
+    run(cloth, 'I buy the copper ring. The silver ring from Odo would fit my sister.', [['l3',1]], true);
+    run(cloth, 'I buy the copper ring. The silver ring from Odo would fit my sister.', [['l3',1],['l4',1]], false);
+    run(rope, 'I buy from Mira the hemp rope for one copper and the waxed thread for three copper.', [['l1',1],['l2',1]], true);
+    run(rope, 'I buy from Mira the hemp rope for at most one copper and the waxed thread for three copper.', [['l1',1],['l2',1]], false);
 });
 
 test('A named price distinguishes compatible variants without choosing extra articles, rough limits or quantities', async () => {

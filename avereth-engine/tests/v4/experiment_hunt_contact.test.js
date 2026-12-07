@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { availableActions, validateActionSelection } from '../../src/action_input.js';
 import { foldChat, rec } from '../../src/host.js';
+import { applyEvent } from '../../src/state.js';
 import { defeatTally } from '../../src/v4/guild.js';
+import { deedEvidence, passiveDrafts } from '../../src/v4/passive_growth.js';
 import { onEditedV4, prepareGenerationAsync, runExtraction } from '../../src/v4/runtime.js';
 import { persistView } from '../../src/v4/persist_view.js';
 import { content, playTurn, EXTRACT, PLAN } from '../helpers/movement_chain.js';
@@ -50,6 +52,7 @@ test('one engine sighting across archived, incomplete and missing reports, witho
         assert.deepEqual(s, state(t.chat));
         assert.equal(check(t).roll, 6);
         assert.equal(check(t).found, id);
+        assert.equal((s.deeds || []).some(d => d.thing === id), false, 'a hunt sighting does not train passive PER on reload');
         assert.equal(typeof id, 'string');
         assert.equal(check(t).success, true);
         assert.equal(s.scene.at, start.scene.at);
@@ -64,6 +67,36 @@ test('one engine sighting across archived, incomplete and missing reports, witho
         assert.equal(rec(t.chat[t.u]).events.filter(e => e.t === 'entity.created').length, 1);
         assert.equal(rec(t.chat[t.x]).events.filter(e => e.t === 'entity.created').length, 0);
     }
+});
+
+test('three hunt contacts across two days do not earn passive PER; three ordinary finds still do', async () => {
+    const t = await hunt(prefix, onlyTime);
+    const actual = check(t);
+    const s = state(prefix);
+    const record = d => applyEvent(s, { t: 'check.recorded', d });
+    const nextDay = () => applyEvent(s, { t: 'time.advanced', d: { minutes: 1440, why: 'test day boundary' } });
+    // Replay the User26 receipt shape with three different individuals, over the two
+    // game days required for an Ordinary passive. The original turn's HUD is tested above.
+    for (const id of [actual.contact, 'mon.serpent.two', 'mon.serpent.three']) {
+        record({ ...actual, found: id, contact: id });
+        if (id === actual.contact) nextDay();
+    }
+    const evidence = () => deedEvidence(s, content).filter(e => e.d.evidence.focus === 'PER');
+    assert.deepEqual(evidence(), [], 'three different animals cannot earn a development');
+    // Earlier saves use found alone for a hidden feature, a hidden way, or a contract object.
+    // Two qualifying finds plus the earlier hunt contacts still do not reach the threshold.
+    const { contact, hunt_population, ...legacy } = actual;
+    const finds = ['feat.snare', 'link.hidden_gate', 'obj.contract_relic'];
+    record({ ...legacy, found: finds[0] });
+    nextDay();
+    record({ ...legacy, found: finds[1] });
+    assert.deepEqual(evidence(), []);
+    record({ ...legacy, found: finds[2] });
+    const deeds = evidence();
+    assert.equal(deeds.length, 1);
+    assert.deepEqual(deeds[0].d.evidence.things, finds);
+    applyEvent(s, deeds[0]);
+    assert.ok(passiveDrafts(s, content).some(d => d.evidence === deeds[0].d.evidence.key));
 });
 
 test('wrong species binding, strength, number and past identity cannot introduce duplicates or transfer awareness', async () => {

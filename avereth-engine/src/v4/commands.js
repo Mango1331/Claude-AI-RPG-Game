@@ -1542,8 +1542,11 @@ const HANDLERS = {
         const before = envx?.c && envx.dice && c.kind === 'search' ? searchedBefore(s, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')) : null;
         // .287 (GPT-U26-06): a hunt goes on – the same search for living beings, some time later (pulse.js searchGoesOn)
         const huntOn = !!before && searchGoesOn(s, content, before, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area'));
-        if (before && !before.open && !huntOn) {
-            return { status: 'resolved', reason: 'searched already', done: true, line: `SEARCHED ALREADY — he searched ${c.what || 'here'} here before (turn ${before.turn}: ${before.success ? 'found what there was to find' : 'found nothing'}), and nothing here has changed since: the same search yields nothing new, no roll, nothing more to take. Looking elsewhere, another way or with a tool is a new search; say plainly that this one is done.` };
+        const resumed = before?.open && before.turn === s.turn - 1
+            && ctx.resolutions.every(r => r.status === 'refused' || r.status === 'clarify') ? before : null;
+        if (before && !resumed && !huntOn) {
+            const previous = before.open || before.result?.kind === 'unconfirmed' ? 'no concrete find was confirmed' : before.success ? 'found what there was to find' : 'found nothing';
+            return { status: 'resolved', reason: 'searched already', done: true, line: `SEARCHED ALREADY — he searched ${c.what || 'here'} here before (turn ${before.turn}: ${previous}), and nothing here has changed since: the same search yields nothing new, no roll, nothing more to take. Looking elsewhere, another way or with a tool is a new search; say plainly that this one is done.` };
         }
         // Patch 9C-1 (ruleset 2, the planner path): training or study with a learning target. The engine decides what
         // it is (a Skill he knows, a learning goal, a new technique), checks its teacher and books time, the session and
@@ -1651,7 +1654,6 @@ const HANDLERS = {
             const focus = String(c.what || c.quote || 'the area');
             const actor = s.entities.pc?.sheet ? effectiveStats(s.entities.pc.sheet, content).PER ?? 5 : 5;
             const opposition = content.rules.checks?.difficulty_scores?.moderate ?? 6;
-            const resumed = before?.open && before.turn === s.turn - 1 && !ctx.resolutions.length ? before : null;
             const check = resumed?.open || resolveCheck(envx.dice, { label: `Search: ${c.what || 'the area'}`, actor, opposition });
             // .287 (GPT-287-03): a hunt (pulse.js huntSearch) is one from its first try: besides the beings it seeks it finds
             // only what its own other words name (besides: a combined search, "the serpents and the old snare"), never the

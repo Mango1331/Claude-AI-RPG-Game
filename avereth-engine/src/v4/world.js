@@ -3649,7 +3649,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!s.scene.present.includes(who) && s.entities[who]?.name)
             corrections.push(`${s.entities[who].name} is absent from the confirmed scene.`);
     }
-    const openSearches = finishSearches(searchTrace, state, s, content, answer, conditionals, events, emit, prose);
+    const openSearches = finishSearches(searchTrace, state, s, content, answer, conditionals, events, emit, prose, reachedGoals);
     system.push(...openSearches);
     corrections.push(...openSearches);
     const notHere = [...(unplacedObjects.get(sceneEpoch) || [])].filter(name => !(s.scene.unplaced_objects || []).includes(name));

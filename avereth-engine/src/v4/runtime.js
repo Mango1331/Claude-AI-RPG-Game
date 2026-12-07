@@ -1,3 +1,4 @@
+import { huntSearch } from './pulse.js';
 import { missingSearchResults } from './search_result.js';
 import { campaignStart, parseBuild, compareBuilds } from './campaign_start.js';
 export { campaignStart, parseBuild, compareBuilds };
@@ -1426,9 +1427,10 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
     const { state } = fold;
     if (!parsed?.valid) {
         const events = [...(errorKind === 'engine' ? [] : missingSearchResults(state)), ...extractionFailedEvents(error || 'no valid answer', ms)];
-        // An attempted hunt with a mechanically fixed result still took its ordinary minimum when the report supplied no time.
-        // Its contact belongs to the player record; this duration follows the active reply (including a retry).
-        const searched = state.searches?.find(x => x.turn === state.turn && x.hunt_population);
+        // Only searches already booked on the player's turn count here. A search held for
+        // arrival never ran, and a hunt followed by elapsed time needs no extra charge.
+        const searched = state.searches?.findLast(x => x.turn === state.turn && (x.hunt_population ||
+            (state.last?.outcome?.auth?.c && huntSearch(state, content, x.at, (x.focus || []).join(' ')))));
         if (errorKind !== 'engine' && searched && state.clock.minute === searched.minute) {
             events.unshift({ t: 'time.advanced', d: { minutes: content.rules.time.engine_clock.go_min_same_settlement, why: 'search' } });
         }

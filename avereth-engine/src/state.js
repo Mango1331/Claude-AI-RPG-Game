@@ -541,8 +541,10 @@ export function applyEvent(state, e) {
             const row = (state.searches || []).find((x) => x.success && !x.found && !x.result && !x.open && (x.seq == null || x.seq === d.seq) && x.turn === d.turn && x.at === d.at
                 && x.focus.length === d.focus.length && x.focus.every((w) => d.focus.includes(w)));
             if (row) {
-                if (d.open) row.open = clone(d.open);
-                else row.result = { kind: d.kind, ...(d.refs ? { refs: d.refs.slice() } : { ref: d.ref }) };
+                // Older replies could reopen the very check their player record had already resumed.
+                if (d.open && state.last.outcome?.search_checks?.some(c => c.seq === d.seq && c.resumed != null)) row.result = { kind: 'unconfirmed' };
+                else if (d.open) row.open = clone(d.open);
+                else row.result = { kind: d.kind, ...(d.refs ? { refs: d.refs.slice() } : d.ref ? { ref: d.ref } : {}) };
             }
             break;
         }

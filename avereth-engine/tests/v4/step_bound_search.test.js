@@ -5,6 +5,8 @@ import { gunzipSync } from 'node:zlib';
 import { content, playTurn, PLAN, EXTRACT } from '../helpers/movement_chain.js';
 import { foldChat, rec } from '../../src/host.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
+import { onEditedV4, onSwipedV4, refreshRevisionDisplay } from '../../src/v4/runtime.js';
+import { persistView } from '../../src/v4/persist_view.js';
 
 const F = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/user26_286_originals.json.gz', import.meta.url))));
 const base = F.chat.slice(0, 23);
@@ -160,4 +162,206 @@ test('an open success belongs to its next explicit continuation; another interve
     const check = rec(resumed.chat[resumed.u]).events.find(e => e.t === 'check.recorded' && e.d.search);
     assert.ok(check);
     assert.equal(check.d.resumed, undefined);
+});
+
+const searchCheck = t => rec(t.chat[t.u]).events.find(e => e.t === 'check.recorded' && e.d.search);
+const playerOutcome = t => rec(t.chat[t.u]).events.find(e => e.t === 'outcome.recorded').d.outcome;
+const blank = (chat, what = 'scouts') => lookup(chat, what, 'Alaric searches along the bank.', []);
+const disk = chat => JSON.parse(JSON.stringify(persistView(chat)));
+const roundTrip = [
+    { ...go(verge), quote: 'I walk to the verge' },
+    { ...go(culvert), seq: 2, quote: 'I return to the culvert' },
+];
+const routeReport = { expected: { 1: { arrived: true, at: verge }, 2: { arrived: true, at: culvert } }, deltas: [
+    { ...arrival(verge, 'Alaric arrived at the verge'), seq: 1, step: 1 },
+    { ...arrival(culvert, 'Alaric walked back to the culvert'), seq: 2, step: 2 },
+] };
+const routeProse = 'Alaric arrived at the verge. Alaric walked back to the culvert.';
+
+test('CX03 a static search carries its success once, including a failed second extraction; later repeats cost no time and roll no dice', async () => {
+    const first = await blank(base);
+    assert.equal(result(first).kind, 'open');
+    for (const failed of [false, true]) {
+        const second = failed ? await playTurn(disk(first.chat), search(1, 'scouts').quote, 'Alaric looks again.',
+            { plan: [PLAN([search(1, 'scouts')])], extract: [] }) : await blank(disk(first.chat));
+        if (failed) assert.equal(rec(second.chat[second.x]).extraction.status, 'failed');
+        assert.equal(searchCheck(second).d.resumed, result(first).turn);
+        assert.equal(searchCheck(second).d.roll, searchCheck(first).d.roll);
+        assert.equal(result(second).kind, 'unconfirmed');
+        const end = foldChat(disk(second.chat)).state;
+        assert.deepEqual(end.searches.at(-1).result, { kind: 'unconfirmed' });
+        let chat = second.chat;
+        for (let n = 0; n < 3; n++) {
+            const retry = await blank(chat);
+            assert.equal(searchCheck(retry), undefined);
+            assert.match(playerOutcome(retry).actions[0], /no concrete find/i);
+            chat = retry.chat;
+        }
+        const after = foldChat(disk(chat)).state;
+        assert.equal(after.clock.minute, end.clock.minute);
+        assert.equal(after.rng.n, end.rng.n);
+        const changed = await blank(chat, 'boot prints by the water');
+        assert.equal(searchCheck(changed).d.resumed, undefined);
+        assert.ok(foldChat(changed.chat).state.rng.n > end.rng.n);
+    }
+});
+
+test('CX03 an open static search does not bypass the ordinary same-place rule after a real round trip or earlier steps this turn', async () => {
+    const first = await blank(base);
+    const trip = await playTurn(first.chat, commandText(roundTrip), routeProse, { plan: [PLAN(roundTrip)], extract: [EXTRACT(routeReport)] });
+    assert.deepEqual(rec(trip.chat[trip.x]).events.filter(e => e.t === 'scene.moved').map(e => e.d.at), [verge, culvert]);
+    const next = await blank(disk(trip.chat));
+    assert.equal(searchCheck(next), undefined);
+    const steps = [...roundTrip, search(3, 'scouts')];
+    const sameTurn = await playTurn(first.chat, commandText(steps), routeProse, { plan: [PLAN(steps)], extract: [EXTRACT(routeReport)] });
+    assert.deepEqual(rec(sameTurn.chat[sameTurn.x]).events.filter(e => e.t === 'scene.moved').map(e => e.d.at), [verge, culvert]);
+    assert.equal(searchCheck(sameTurn), undefined);
+    assert.equal(playerOutcome(sameTurn).resolutions.at(-1).reason, 'searched already');
+    const changed = await blank(disk(trip.chat), 'boot prints');
+    assert.equal(searchCheck(changed).d.resumed, undefined);
+});
+
+test('CX03 a different intervening focus gives no free reroll of the old static focus', async () => {
+    const first = await blank(base);
+    const changed = await blank(first.chat, 'boot prints');
+    assert.equal(searchCheck(changed).d.resumed, undefined);
+    const repeated = await blank(disk(changed.chat));
+    assert.equal(searchCheck(repeated), undefined);
+    assert.equal(foldChat(repeated.chat).state.rng.n, foldChat(changed.chat).state.rng.n);
+});
+
+test('CX03 a living quarry can be hunted again at normal time and RNG cost after its open result has been continued', async () => {
+    const first = await blank(base, free.what);
+    const second = await blank(disk(first.chat), free.what);
+    assert.equal(searchCheck(second).d.resumed, result(first).turn);
+    const next = await blank(disk(second.chat), free.what);
+    assert.equal(searchCheck(next).d.resumed, undefined);
+    assert.ok(searchCheck(next).rng_to != null);
+    const clocks = [base, first.chat, second.chat, next.chat].map(chat => foldChat(chat).state.clock.minute);
+    assert.ok(clocks.slice(1).every((minute, i) => minute >= clocks[i] + 15));
+});
+
+test('CX03 a later action in the very turn that first searched leaves no immediately reusable die', async () => {
+    const steps = [search(1, 'scouts'), { seq: 2, type: 'activity', kind: 'wait', minutes: 15, quote: 'I wait fifteen minutes' }];
+    const first = await playTurn(base, commandText(steps), 'Alaric searched and then waited a quarter hour.',
+        { plan: [PLAN(steps)], extract: [EXTRACT({ expected: { 1: { done: true }, 2: { done: true } }, deltas: [] })] });
+    assert.ok(searchCheck(first).d.success);
+    assert.ok(playerOutcome(first).resolutions.some(r => r.seq === 2 && r.status !== 'refused'));
+    const next = await blank(disk(first.chat));
+    assert.equal(searchCheck(next), undefined);
+});
+
+test('CX03 two failed extractions during an actual hunt still allow another timed fresh hunt', async () => {
+    const fail = chat => playTurn(chat, free.quote, F.chat[24].mes, { plan: [PLAN([free])], extract: [] });
+    const first = await fail(base);
+    const second = await fail(disk(first.chat));
+    assert.equal(result(first).kind, 'open');
+    assert.equal(result(second).kind, 'unconfirmed');
+    const next = await blank(disk(second.chat), free.what);
+    assert.ok(searchCheck(next), 'a new hunt is still available');
+    assert.equal(searchCheck(next).d.resumed, undefined);
+    const clocks = [base, first.chat, second.chat, next.chat].map(chat => foldChat(chat).state.clock.minute);
+    assert.ok(clocks.slice(1).every((minute, i) => minute >= clocks[i] + 15), clocks.join(', '));
+    assert.ok(searchCheck(next).rng_to != null);
+});
+
+test('CX03 editing the original player search or switching its narrator swipe drops its open result and successors; restoration recovers the exact fold', async () => {
+    const first = await blank(base);
+    const continued = await lookup(disk(first.chat), 'scouts', meeting, scouts);
+    const original = foldChat(continued.chat).state;
+    assert.equal(original.searches.at(-1).result.kind, 'contact');
+    for (const id of [first.u, first.x]) {
+        let chat = disk(continued.chat);
+        const m = chat[id];
+        const text = m.mes;
+        if (id === first.x) {
+            m.swipes = [text, 'Alaric waits quietly.'];
+            m.swipe_info = [{ extra: structuredClone(m.extra) }, { extra: structuredClone(m.extra) }];
+            m.swipe_id = 0;
+        }
+        refreshRevisionDisplay(chat);
+        const extra = structuredClone(m.extra);
+        m.mes = 'Alaric waits quietly.';
+        if (id === first.x) { m.swipe_id = 1; onSwipedV4(chat, id); }
+        else onEditedV4(chat, id, content);
+        assert.ok(chat[continued.u].avereth_inactive);
+        const state = foldChat(disk(chat)).state;
+        assert.ok(!state.searches?.some(s => s.open || s.result?.refs?.includes('npc.ansel')));
+        assert.ok(!state.entities['npc.ansel']);
+        chat = disk(chat);
+        refreshRevisionDisplay(chat);
+        chat[id].mes = text;
+        if (id === first.x) { Object.assign(chat[id], { swipe_id: 0, extra }); onSwipedV4(chat, id); }
+        else onEditedV4(chat, id, content);
+        assert.deepEqual(foldChat(disk(chat)).state, original);
+    }
+});
+
+test('CX03 a refused rest or an unfulfilled request to travel after the search still allows its immediate completion', async () => {
+    const rest = { seq: 2, type: 'activity', kind: 'rest', quote: 'I rest' };
+    const away = { ...go(verge), seq: 2, quote: 'I walk to the verge' };
+    for (const later of [rest, away]) {
+        const steps = [search(1, 'scouts'), later];
+        const first = await playTurn(base, commandText(steps), 'Alaric searches along the bank and stays there.',
+            { plan: [PLAN(steps)], extract: [EXTRACT({ expected: { 1: { done: true }, 2: { arrived: false } }, deltas: [] })] });
+        assert.ok(searchCheck(first).d.success);
+        assert.equal(foldChat(first.chat).state.scene.at, culvert);
+        assert.equal(result(first).kind, 'open', later.type);
+        const next = await lookup(disk(first.chat), 'scouts', meeting, scouts);
+        assert.equal(searchCheck(next).d.resumed, result(first).turn);
+        assert.equal(result(next).kind, 'contact');
+    }
+});
+
+test('CX03 failed extraction charges only a hunt that was actually executed and still lacks time', async () => {
+    const fail = steps => playTurn(base, commandText(steps), 'Alaric looks along the bank.',
+        { plan: [PLAN(steps)], extract: [] });
+    const move = { ...go(verge), quote: 'I walk to the verge' };
+    const held = await fail([move, search(2, free.what)]);
+    assert.ok(playerOutcome(held).conditionals.some(c => c.kind === 'search' && c.seq === 2));
+    assert.equal(result(held), undefined);
+    assert.deepEqual(rec(held.chat[held.x]).events.filter(e => e.t === 'time.advanced'), []);
+    const wait = { seq: 2, type: 'activity', kind: 'wait', minutes: 15, quote: 'I wait fifteen minutes' };
+    const already = await fail([free, wait]);
+    assert.ok(rec(already.chat[already.u]).events.some(e => e.t === 'time.advanced' && e.d.minutes === 15));
+    assert.deepEqual(rec(already.chat[already.x]).events.filter(e => e.t === 'time.advanced'), []);
+    const multiple = await fail([free, { ...search(2, 'ditch serpents and tracks in the mud') }]);
+    assert.equal(playerOutcome(multiple).search_checks.length, 2);
+    assert.deepEqual(rec(multiple.chat[multiple.x]).events.filter(e => e.t === 'time.advanced').map(e => e.d), [{ minutes: 15, why: 'search' }]);
+    assert.ok(!rec(multiple.chat[multiple.x]).events.some(e => e.t === 'entity.created' || e.t === 'scene.moved' || e.rng_to != null));
+});
+
+test('CX03 a saved legacy reply that reopened a previously resumed check cannot give it a third use', async () => {
+    const first = await blank(base);
+    const second = await blank(first.chat);
+    const chat = disk(second.chat);
+    const old = rec(chat[second.x]).events.find(e => e.t === 'search.outcome');
+    old.d = { ...old.d, kind: 'open', open: result(first).open }; // the pre-CX03 persisted event
+    assert.equal(searchCheck(second).d.resumed, result(first).turn);
+    const next = await blank(disk(chat));
+    assert.equal(searchCheck(next), undefined);
+    assert.deepEqual(foldChat(chat).state.searches.at(-1).result, { kind: 'unconfirmed' });
+    assert.equal(foldChat(next.chat).state.rng.n, foldChat(chat).state.rng.n);
+});
+
+test('CX03 a clarification before the direct continuation does not consume the old check', async () => {
+    const first = await blank(base);
+    const rest = { seq: 1, type: 'activity', kind: 'rest', quote: 'I rest' };
+    const steps = [rest, search(2, 'scouts')];
+    const next = await playTurn(disk(first.chat), commandText(steps), meeting,
+        { plan: [PLAN(steps)], extract: [EXTRACT({ expected: { 2: { done: true } }, deltas: scouts })] });
+    assert.equal(playerOutcome(next).resolutions[0].status, 'clarify');
+    assert.equal(searchCheck(next)?.d.resumed, result(first).turn);
+    assert.equal(result(next).kind, 'contact');
+});
+
+test('CX03 a real round trip after the original search in the same reply consumes its continuation', async () => {
+    const steps = [search(1, 'scouts'), ...roundTrip.map(s => ({ ...s, seq: s.seq + 1 }))];
+    const deltas = routeReport.deltas.map(d => ({ ...d, step: d.step + 1 }));
+    const first = await playTurn(base, commandText(steps), routeProse, { plan: [PLAN(steps)],
+        extract: [EXTRACT({ expected: { 2: routeReport.expected[1], 3: routeReport.expected[2] }, deltas })] });
+    assert.deepEqual(rec(first.chat[first.x]).events.filter(e => e.t === 'scene.moved').map(e => e.d.at), [verge, culvert]);
+    assert.equal(result(first).kind, 'unconfirmed');
+    const next = await blank(disk(first.chat));
+    assert.equal(searchCheck(next), undefined);
 });

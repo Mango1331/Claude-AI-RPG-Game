@@ -465,7 +465,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (q && ['listed', 'offered'].includes(q.status) && !corrections.includes(statusCorrection(q))) corrections.push(statusCorrection(q));
     }
     const system = [];
+    // A name mentioned only in an unconfirmed scene is not a local object source. Remember the
+    // uncertainty at this visit, so a later TAKE boolean cannot manufacture it in his hands.
+    const unplacedObjects = new Map();
+    const uncertainObject = name => [...(s.scene.unplaced_objects || []), ...(unplacedObjects.get(sceneEpoch) || [])]
+        .some(other => sameGoods(name, other));
     const reject = (d, rule, why) => {
+        if (rule === 'scene_context' && d.type === 'object.new' && typeof d.name === 'string') {
+            if (!unplacedObjects.has(sceneEpoch)) unplacedObjects.set(sceneEpoch, new Set());
+            unplacedObjects.get(sceneEpoch).add(d.name);
+        }
+        if (rule === 'scene_context' && d.type === 'person.new' && d.ref && !s.scene.present.includes(d.ref))
+            blockedPeople.add(normText(d.ref));
         // .190 (N2): a refused arrival keeps where the reply claimed he got to, for the player's NOT ARRIVED line
         const to = d?.type === 'arrive' ? (typeof d.at === 'string' ? d.at : d.at?.new?.name ? { name: String(d.at.new.name).slice(0, 80) } : null) : null;
         rejected.push({ seq: d?.seq ?? 0, type: d?.type ?? 'expected', rule, why, ...(to ? { to } : {}) });
@@ -1743,11 +1754,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         arrivalWindow = null; arrivalAmbiguous = null;
         const explicitStop = row.stop != null;
         const subjectRef = row.subject && normText(row.subject.ref);
-        if (row.error || (explicitStop && visitEpoch.get(row.stop) !== sceneEpoch)
-            || (subjectRef && (!acceptedSteps.has(String(row.subject.seq)) || !refs.has(subjectRef)))) {
+        if (row.error || (explicitStop && visitEpoch.get(row.stop) !== sceneEpoch)) {
             refusedScene = true;
-            reject(d, 'scene_context', row.error || (explicitStop && visitEpoch.get(row.stop) !== sceneEpoch
-                ? 'its reported stop was not reached on this visit' : 'its reported subject was not admitted at this stop'));
+            reject(d, 'scene_context', row.error || 'its reported stop was not reached on this visit');
+            continue;
+        }
+        if (subjectRef && (!acceptedSteps.has(String(row.subject.seq)) || !refs.has(subjectRef))) {
+            reject(d, row.subject.type === 'person.new' ? 'npc_continuity' : 'creature_continuity',
+                'its reported subject was not admitted at this stop');
             continue;
         }
         const nextScene = d.scene ?? globalScene;
@@ -1774,7 +1788,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             reject(d, 'private_quests_disabled', 'NPC help uses ordinary facts, threads and memories; only Guild contracts are formal quests');
             continue;
         }
-        const people = [d.s, d.who, d.from, d.by, d.holder].flat().filter(x => typeof x === 'string');
+        const people = [d.s, d.who, d.from, d.by, d.holder, d.seller, d.buyer].flat().filter(x => typeof x === 'string');
         // Build .107: a story line naming a present person is that person's (a refused name of theirs blocks no memory)
         const blockedStory = ['memory', 'thread'].includes(d.type) && [...blockedPeople].some(ref => {
             const id = idOf(ref);
@@ -1804,8 +1818,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // .287 (GPT-U26-05): the open ground around his place is his scene, unless an arrival of this reply before the step is
         // unconfirmed (then the place told is the one he did not reach, as the cascade above)
         const unconfirmed = unresolved && !explicitStop;
+        const atScene = ref => unconfirmed ? sceneMatches(ref) : inScene(ref);
+        const conflictingPlace = d.type === 'person.new' && d.at != null && d.scene != null && !atScene(d.scene);
         if (cPath && rulesetOf(s) >= 2 && origin != null && !remote
-            && !['time', 'arrive', 'overreach', 'place.reported', 'dungeon', 'guild.branch'].includes(d.type) && !(unconfirmed ? sceneMatches(origin) : inScene(origin))) {
+            && !['time', 'arrive', 'overreach', 'place.reported', 'dungeon', 'guild.branch'].includes(d.type) && (!atScene(origin) || conflictingPlace)) {
             refusedScene = true;
             reject(d, 'scene_context', 'the narrative setting is not the location reached at this step');
             // K6a (pilot 01 B7, .177): the correction names where he is at the end of this reply (written once, below),
@@ -3185,6 +3201,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const takeArrival = (id, from = id) => (gift(from) ? own(id) : !boughtIds.has(id) || own(id));
         if (!camp && type === 'take' && e.taken === true && !events.some((x) => x.t === 'object.created' && x.d.object.holder?.entity === 'pc' && takeArrival(x.d.object.id)) && !events.some((x) => x.t === 'object.moved' && x.d.to?.entity === 'pc' && takeArrival(x.d.split || x.d.id, x.d.id))) {
             const name = (auth.takeNames || {})[k];
+            if (name && explicitTravel && uncertainObject(name)) {
+                reject({ seq: Number(k), type: 'expected' }, 'object_identity', 'the previous report did not locate this object here; a TAKE receipt needs an actual local source');
+                continue;
+            }
             // A bare confirmation cannot override a refused duplicate declaration. A genuinely new find
             // with no catalog conflict still uses the established fallback (e.g. the boards from the woodpile).
             // .281 Etappe 9 (U5): what he already holds is no source of a TAKE of a new thing (takeSources)
@@ -3614,6 +3634,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const openSearches = finishSearches(searchTrace, state, s, content, answer, conditionals, events, emit, prose);
     system.push(...openSearches);
     corrections.push(...openSearches);
+    const notHere = [...(unplacedObjects.get(sceneEpoch) || [])].filter(name => !(s.scene.unplaced_objects || []).includes(name));
+    if (notHere.length) emit({ t: 'scene.unplaced_objects', d: { at: s.scene.at, names: notHere } });
     return { events, rejected, corrections, system, opened, state: s, arrivedHall, end: turnEnd(), ...(Object.keys(moves).length ? { moves } : {}), ...(cOpen.length ? { cOpen } : {}) };
 
     // ---------------------------------------------------------------------------------------------- the turn end
@@ -4811,6 +4833,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         const holder = holderOf(d.holder);
         if (!holder) { reject(d, 'object', `unknown holder ${String(d.holder).slice(0, 40)}`); return; }
+        const localSource = d.stop != null || (d.scene != null && d.scene !== 'here' && inScene(d.scene))
+            || d.holder === s.scene.at || (d.in && (s.features[d.in]?.at === s.scene.at || featureNamed(s, s.scene.at, d.in)));
+        if (explicitTravel && uncertainObject(d.name)
+            && (holder.entity === 'pc' || (holder.loc === s.scene.at && !localSource))) {
+            reject(d, 'object_identity', 'this name has an unconfirmed source; establish an object at this actual stop or with its actual local holder before transferring it');
+            return;
+        }
         if (camp && holder.entity === 'pc' && !(camp.gather || []).some(n => sameGoods(n, d.name))) {
             reject(d, 'pc_inventory', 'a look cannot take an item from the camp'); return;
         }

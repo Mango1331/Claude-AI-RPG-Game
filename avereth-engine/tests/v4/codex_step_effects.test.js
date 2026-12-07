@@ -7,6 +7,7 @@ import zlib from 'node:zlib';
 import { playTurn, observe, PLAN, EXTRACT, assertAK1, assertAK2 } from '../helpers/movement_chain.js';
 import { sceneSteps } from '../../src/v4/scene_effects.js';
 import { foldChat } from '../../src/host.js';
+import { engineAt, loadRun } from '../../tools/replay/replay.mjs';
 
 const fixture = new URL('./fixtures/user24_originals.json.gz', import.meta.url);
 const prefix = JSON.parse(zlib.gunzipSync(fs.readFileSync(fixture))).chat.slice(1, 62);
@@ -72,8 +73,7 @@ test('two chosen walks: the actual second stop enables TAKE, an absent second st
     assert.equal(output.record.end.dropped['object.new'], 1);
     assert.deepEqual(output.record.end.missed.map(m => m.to), [physiker]);
     assert.deepEqual(turn.asked.extract, ['extract', 'extract_repair']);
-    // The attempted same TAKE by id is absent from the planner's catalogue and can't transfer
-    // the missing prop. Its planner may request its ordinary repair on the now-invalid id.
+    assert.equal(bowlIn(await take(turn)), undefined, 'the guessed original object ID cannot be taken');
     const follow = await playTurn(turn.chat, '*i take the blue ceramic bowl*', 'He found nothing to pick up.', {
         plan: [PLAN([{seq:1,type:'take',object:{new:bowl},quote:'i take the blue ceramic bowl'}])],
         extract: [EXTRACT({scene:null,expected:{1:{taken:false}},deltas:[]})]
@@ -111,4 +111,88 @@ test('observations follow the subject across its one reported visit; ambiguous r
     assert.match(wrong.find(row=>row.d.seq===3).error,/different stops/);
     const duplicated = sceneSteps([{...person,stop:4},at,{...at}],'a',s,null,true);
     assert.match(duplicated[0].error,/unique sequence/);
+});
+
+test('a later bare TAKE receipt cannot recreate the rejected second-stop prop; an actual local namesake and unrelated new goods remain available', async () => {
+    const report = withoutSecond();
+    report.deltas.at(-1).scene = physiker;
+    const { turn } = await run(report);
+    const bareTake = async (chat, name, deltas = []) => {
+        const words = 'i take the ' + name;
+        const t = await playTurn(chat, '*' + words + '*', 'Alaric reaches down to pick it up.', {
+            plan: [PLAN([{seq:1,type:'take',object:{new:name},quote:words}])],
+            extract: [EXTRACT({scene:null,expected:{1:{taken:true}},deltas})]
+        });
+        return { t, state: foldChat(t.chat).state };
+    };
+    const again = await bareTake(turn.chat, bowl);
+    assert.equal(bowlIn(again.state), undefined, 'an unsupported yes cannot grant the second-stop object');
+    const unrelated = await bareTake(again.t.chat, 'broken stave');
+    assert.ok(Object.values(unrelated.state.objects).some(o=>o.name==='broken stave' && o.holder.entity==='pc'));
+    assert.equal(bowlIn((await bareTake(unrelated.t.chat, bowl)).state), undefined, 'an intervening turn is no new source');
+    const physical = await bareTake(turn.chat, bowl, [
+        {seq:1,type:'object.new',holder:'here',stop:0,kind:'resource',name:bowl,qty:1},
+        {seq:2,type:'object.move',object:{new:bowl},to:'pc',qty:1}
+    ]);
+    assert.deepEqual(bowlIn(physical.state)?.holder,{entity:'pc'}, 'a separate object actually recorded here');
+    const found = await playTurn(turn.chat, '*i look around the counter*', 'Another blue ceramic bowl rests on this counter.', {
+        plan: [PLAN([{seq:1,type:'look',quote:'i look around the counter'}])],
+        extract: [EXTRACT({scene:lantern,expected:{},deltas:[{seq:1,type:'object.new',holder:'here',scene:lantern,name:bowl,qty:1,kind:'resource'}]})]
+    });
+    const local = bowlIn(foldChat(found.chat).state);
+    assert.deepEqual(local?.holder,{loc:lantern});
+    const held = await playTurn(found.chat, '*i take the blue ceramic bowl*', 'Alaric takes the bowl from this counter.', {
+        plan: [PLAN([{seq:1,type:'take',object:local.id,quote:'i take the blue ceramic bowl'}])],
+        extract: [EXTRACT({scene:null,expected:{},deltas:[]})]
+    });
+    assert.deepEqual(foldChat(held.chat).state.objects[local.id].holder,{entity:'pc'});
+    const before = turn.chat.slice(0,turn.u);
+    const clean = await bareTake(before, bowl);
+    assert.deepEqual(bowlIn(clean.state)?.holder,{entity:'pc'}, 'removing the rejected reply also removes its constraint');
+});
+
+test('conflicting co-presence fields cannot place a merchant or make its offer available, including a marked departure', async () => {
+    for (const departure of [true,false]) {
+        const report = structuredClone(original);
+        const actor = report.deltas.find(d=>d.type==='person.new');
+        const id = 'npc.the_physiker';
+        const offer = {type:'offer',seller:actor.ref,lines:[{what:'blue ink',kind:'goods',qty:1,price_cp:4,said:'four coppers'}]};
+        if (departure) {
+            report.deltas = [{...actor,at:bath,scene:physiker,stop:0},offer,...report.deltas.filter(d=>d!==actor)];
+            report.deltas.forEach((d,i)=>{d.seq=i+1;});
+        } else {
+            actor.at=physiker;
+            actor.scene=lantern;
+            actor.stop=3;
+            report.deltas.push({...offer,seq:6});
+        }
+        const {output}=await run(report);
+        assert.equal(output.reloaded.scene.at,physiker);
+        assert.equal(output.reloaded.entities[id],undefined);
+        assert.ok(output.record.rejected.some(r=>r.type==='person.new' && r.rule==='scene_context'));
+        assert.ok(output.record.rejected.some(r=>r.type==='offer' && r.rule==='npc_continuity'),
+            JSON.stringify(output.record.rejected));
+        assert.ok(!Object.values(output.reloaded.offers).some(o=>o.seller===id));
+    }
+});
+
+// Original Batch 17 #192. His journey succeeded; a failed introduction of Pimm can only
+// block Pimm's perception. Independent evidence in the timber yard remains available.
+test('a rejected subject at the reached wharves cannot cancel an independent quest report', async () => {
+    const E = await engineAt();
+    const run = loadRun('b17-warrior');
+    for (const freshEvidence of [false,true]) {
+        const chat = run.chat.slice(0,193);
+        chat[192] = structuredClone(chat[192]);
+        delete chat[192].extra.avereth;
+        const report = JSON.parse(run.answers[192][0].content);
+        if (freshEvidence) report.deltas.find(d=>d.type==='quest.progress').objective = 'Fresh chewings visible on the far face of the log';
+        E.runtime.processReplyAny(chat,192,E.content,{});
+        await E.runtime.runExtraction(chat,192,E.content,async () => JSON.stringify(report));
+        const record = E.host.rec(chat[192]);
+        assert.ok(record.rejected.some(r=>r.type==='aware' && r.rule==='npc_continuity'));
+        assert.ok(!record.rejected.some(r=>r.type==='quest.progress'),JSON.stringify(record.rejected));
+        assert.equal(record.events.some(e=>e.t==='quest.progressed' && e.d.id==='quest.wharf_wasp_cull_at_the_timber_yards'),freshEvidence,
+            'the archived objective is already open; a newly reported independent observation is booked');
+    }
 });

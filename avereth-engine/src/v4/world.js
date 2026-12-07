@@ -2377,13 +2377,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             case 'creature.new': {
                 // A fixed hunt result was booked before the narration. An archived description of that individual
                 // names the existing contact in this reply. Its canonical population, profile and distance are fixed.
-                const sight = outcome.search_checks?.find(c => c.contact && c.at === s.scene.at);
+                const sight = outcome.search_checks?.find(c => c.hunt_population && c.at === s.scene.at);
                 const animal = sight && s.entities[sight.contact];
-                if (animal && s.scene.present.includes(animal.id) && d.present !== false &&
+                const local = d.present !== false || d.scene == null || d.scene === 'here' || inScene(d.scene);
+                if (sight && !sight.success && !pulse?.open && local &&
+                    (d.population === sight.hunt_population || sameSpecies(d.species, s.places[sight.hunt_population]?.population?.species))) {
+                    reject(d, 'hunt_contact', 'the resolved hunt found no individual; no independent event brought one here');
+                    blockCreature(d);
+                    break;
+                }
+                if (animal && local && s.scene.present.includes(animal.id) &&
                     (sameSpecies(d.species, animal.species) || d.population === animal.population_at || d.ref === animal.id)) {
                     const contract = creatureContract(s, content, s.scene.at, d);
                     const referred = idOf(d.ref);
-                    if (contract.why || contract.population !== animal.population_at || !sameSpecies(d.species, animal.species) ||
+                    if (d.present === false || contract.why || contract.population !== animal.population_at || !sameSpecies(d.species, animal.species) ||
                         d.count !== 1 || d.more === true || d.life_stage !== animal.life_stage ||
                         (s.entities[referred] && referred !== animal.id)) {
                         reject(d, 'hunt_contact', 'the resolved hunt found one particular individual');

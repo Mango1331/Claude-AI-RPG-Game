@@ -250,12 +250,16 @@ export function placeState(s, place) {
     return [...featuresAt(s, place, { hidden: true }).map((f) => `${f.id}:${f.status}:${f.hidden ? 'h' : 'v'}`), ...ways].sort().join('|');
 }
 
-/** The hidden features of this place a successful search finds (the one the focus names first, else one). */
-export function searchFinds(s, place, what) {
+/**
+ * The hidden features of this place a successful search finds (the one the focus names first, else one). .287
+ * (GPT-287-03): only, the words of a hunt besides what it seeks (pulse.js besidesSought): the one they name, else none.
+ */
+export function searchFinds(s, place, what, { only = null } = {}) {
     const hidden = featuresAt(s, place, { hidden: true }).filter((f) => f.hidden && f.status === 'active');
     if (!hidden.length) return null;
-    const want = keyOf(what);
-    return hidden.find((f) => keyOf(`${f.name} ${f.kind}`).some((w) => want.includes(w))) || hidden[0];
+    const want = only || keyOf(what);
+    const named = hidden.find((f) => keyOf(`${f.name} ${f.kind}`).some((w) => want.includes(w)));
+    return only ? named || null : named || hidden[0];
 }
 
 /** Same free-ground reachability for TAKE and the HUD; this never grants ownership or reveals contents. */

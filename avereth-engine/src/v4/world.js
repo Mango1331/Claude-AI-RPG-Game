@@ -40,7 +40,7 @@ import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
 import { mayOpenFight, mayTake, attackCommitted } from './envelope.js';
-import { soughtMatch, CAUSE_SHORT, motifOf } from './pulse.js';
+import { soughtMatch, CAUSE_SHORT, motifOf, huntSearch } from './pulse.js';
 import { hintUsed } from './hint_slot.js';
 import {
     PLACE_PARENTS, HALL_NAME, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
@@ -3166,6 +3166,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const travelled = timeUsed - booked;
             if (travelled < floor) { emit({ t: 'time.advanced', d: { minutes: floor - travelled, why: 'travel' } }); timeUsed += floor - travelled; }
         }
+    }
+    // .287 (GPT-287-02): a hunt he searched in this turn (pulse.js huntSearch; rolled here or booked on his arrival, found or
+    // not: the place's search record, features.js) takes time even where the reply told none – the engine's incidental
+    // minimum after it, so the same hunt goes on later (searchGoesOn) and is never a free roll. None where time passed after
+    // it already, none for a search not done (refused, searched already, held for an arrival that did not come)
+    if (auth.c) {
+        const hunt = (s.searches || []).filter((x) => x.turn === s.turn && huntSearch(s, content, x.at, (x.focus || []).join(' '))).at(-1);
+        const m = hunt && s.clock.minute <= hunt.minute ? Math.min(content.rules.time.engine_clock.go_min_same_settlement, Math.max(0, cap - timeUsed)) : 0;
+        if (m > 0) { emit({ t: 'time.advanced', d: { minutes: m, why: 'search' } }); timeUsed += m; }
     }
 
     function giveReceiver(k) {

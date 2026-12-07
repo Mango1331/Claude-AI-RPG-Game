@@ -35,7 +35,7 @@ import { dayPart, townExposure, headNoun, settlementSize } from './settlement.js
 import { trueDungeonOf } from './dungeon.js';
 import { livingOf, floorAt, wanderSlot, companiesHere, encounterRoster, slotSay } from './living.js';
 import { sceneHandle } from './scene_handles.js';
-import { featuresAt } from './features.js';
+import { featuresAt, keyOf } from './features.js';
 import { following } from '../party.js';
 import { detectionScore, resolveCheck } from '../checks.js';
 import { anchorFor } from './hint_slot.js';
@@ -377,14 +377,34 @@ export function searchSought(s, content, focus, at = s.scene.at) {
 }
 
 /**
- * .287 (GPT-U26-06): the same search again at an unchanged place (features.js searchedBefore) goes on when it seeks living
- * beings – a population of the place or above that its words name, or a contract's target (searchSought, the engine's kind
- * reading) – and time has passed since it: the animals of a habitat come and go, its features, traps and ways do not. Never
- * inside a true Dungeon (its foes are the engine's). Such a repeat finds only what it seeks, no hidden feature, way or
- * thing (commands.js); everything else stays Patch 6's: no dice until something there has changed.
+ * .287 (GPT-287-03): a hunt – a search for living beings, a population of the place or above that its words name or a
+ * contract's target (searchSought, the engine's kind reading), never inside a true Dungeon (its foes are the engine's).
+ * Decided from its first try: it finds only what it seeks (commands.js), and it takes time (world.js, GPT-287-02).
+ */
+export const huntSearch = (s, content, place, focus) => !trueDungeonOf(s, place) && searchSought(s, content, focus, place).length > 0;
+
+/**
+ * .287 (GPT-287-03): the words of a hunt's focus besides what it seeks (keyOf words that are no word of a kind it seeks and
+ * do not name that kind by the engine's kind reading): a combined search names its other thing by them ("the serpents and
+ * the old snare"); "more ditch serpents along the ditch" names nothing else.
+ */
+export function besidesSought(s, content, focus, place) {
+    const kinds = searchSought(s, content, focus, place).flatMap((x) => {
+        if (x.population) { const pop = s.places[x.population].population; return [{ kind: pop.species, anchor: content.anchors.get(pop.anchor) }]; }
+        return (s.quests[x.contract]?.objectives || []).filter((o) => KILL.has(o.verb) && o.what).map((o) => ({ kind: o.what, anchor: null }));
+    });
+    const own = new Set(kinds.flatMap((k) => keyOf(k.kind)));
+    return keyOf(focus).filter((w) => !own.has(w) && !kinds.some((k) => focusNames(content, w, k.kind, k.anchor)));
+}
+
+/**
+ * .287 (GPT-U26-06): the same search again at an unchanged place (features.js searchedBefore) goes on when it is a hunt
+ * (huntSearch) and time has passed since it: the animals of a habitat come and go, its features, traps and ways do not.
+ * Such a repeat finds only the beings it seeks, no hidden feature, way or thing (commands.js); everything else stays
+ * Patch 6's: no dice until something there has changed. GPT-287-02: every hunt he searched takes time (world.js).
  */
 export function searchGoesOn(s, content, prior, place, focus) {
-    return !!prior && (prior.minute ?? s.clock.minute) < s.clock.minute && !trueDungeonOf(s, place) && searchSought(s, content, focus, place).length > 0;
+    return !!prior && (prior.minute ?? s.clock.minute) < s.clock.minute && huntSearch(s, content, place, focus);
 }
 
 /**

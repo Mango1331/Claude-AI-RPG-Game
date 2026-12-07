@@ -1040,6 +1040,10 @@ test('E2 review: a blocked inner passage bars only the room behind it – from t
 const DEN_MOUTH = { new: { name: 'wolf den mouth in the hillside', kind: 'site', parent: HABITAT } };
 const REACH_DEN = (extra = {}) => [PLAN([{ seq: 1, type: 'go', to: { scene: 'the den mouth upslope' }, relation: 'reach', mark: DEN_SIGN, quote: 'i walk into the den', ...extra }])];
 const ONE_CALL = { plan: ['plan'], extract: ['extract'] };
+// .287 GPT-287-01: the User22 prefix (built before .287) has him in the Ashbridge hall without the board of the day; on
+// Ruleset 2 the engine asks for it once before the story there (runtime.js arrivalBoard, standing), here unscripted: it
+// fails, is told not confirmed and is not asked again that day – the movement under test is the same
+const HALL_CALL = { plan: ['plan', 'board'], extract: ['extract'] };
 const blockOf = (t) => t.prep?.context?.text || '';
 
 test('A1b contract: P reach + mark, X realizes / arrived:false / at – the den mouth with its slab and way in, a GOES line, no repeat call (synthetic P/X)', async () => {
@@ -1336,7 +1340,7 @@ test('E3 an approach the planner chose stays a standpoint in the building (his o
     const m = await playTurn(U22.slice(0, 7), '*i go to the counter*', 'Alaric did not stop at the counter; he went out to the market square, where a stout stall-keeper was laying out his wares.',
         { plan: [PLAN([{ seq: 1, type: 'go', to: { scene: 'the counter' }, relation: 'reach', quote: 'i go to the counter' }])], extract: [EXTRACT(sub)] });
     const om = await observe(m.chat, m.x);
-    assert.deepEqual(m.asked, ONE_CALL);
+    assert.deepEqual(m.asked, HALL_CALL);
     // .285: no substitute place out in the town (refused, 'area'); .286: his own way (reach) ends where the story has him, on the
     // square with the stall-keeper – the area check is the diagnosis
     assert.equal(om.state.places[om.state.scene.at].name, 'the market square');
@@ -1462,7 +1466,7 @@ test('A5 contract P – the counter as a way he chose (reach {scene}): reached w
     report.expected = { ...report.expected, 1: { arrived: true } };
     const t = await playTurn(U22.slice(0, 7), U22[7], U22[8].mes, { plan: [PLAN(commands)], extract: [EXTRACT(report)] });
     const o = await observe(t.chat, t.x);
-    assert.deepEqual(t.asked, ONE_CALL, 'AK5: the receipt of a step to a focus he reached where he is asks no repair');
+    assert.deepEqual(t.asked, HALL_CALL, 'AK5: the receipt of a step to a focus he reached where he is asks no repair');
     assert.deepEqual(outcomeOf(t).auth.local.map((x) => [x.relation, x.focus]), [['reach', 'the counter']]);
     assert.equal(o.state.scene.at, before.scene.at, 'no place of its own for the counter');
     assert.deepEqual(o.record.end?.missed ?? [], []);
@@ -2036,7 +2040,7 @@ test('E3 review round 2 (F2, C5): every local reach of a message is answered whe
     const reach = (seq, focus, quote = `i walk over to ${focus}`) => ({ seq, type: 'go', to: { scene: focus }, relation: 'reach', quote });
     const boards = { scene: null, expected: { 1: { arrived: true }, 2: { arrived: true } }, deltas: [] };
     const a = await ways(U22.slice(0, 7), '*i walk over to the counter and then to the notice board*', 'Alaric walked over to the counter and handed the clerk his slip. Then he crossed the hall to the notice board by the far wall.', [reach(1, 'the counter'), reach(2, 'the notice board', 'then to the notice board')], boards);
-    assert.deepEqual(a.t.asked, ONE_CALL);
+    assert.deepEqual(a.t.asked, HALL_CALL);
     assert.deepEqual(rejectedRules(a.o), [], 'until round 2: arrival_evidence for the counter');
     assert.equal(a.o.state.scene.focus, 'the notice board', 'the last one\'s standpoint');
     assert.ok(!a.o.corrections.some((l) => /arrival was reported without its arrive event/.test(l)));
@@ -2571,7 +2575,7 @@ test('E4a global scene (§5.1 strictly): in a reply of the planner path that rep
         report.deltas = [{ scene: null, seq: 1, type: 'arrive', at: before.scene.at, evidence: 'Ink first' }, ...report.deltas.map((d) => ({ ...d, seq: d.seq + 1 }))];
         const t = await playTurn(chat, U22[7], U22[8].mes, { extract: [EXTRACT(report)] });
         const o = await observe(t.chat, t.x);
-        assert.deepEqual(t.asked, ONE_CALL);
+        assert.deepEqual(t.asked, ruleset === 2 ? HALL_CALL : ONE_CALL);
         assert.equal(o.state.scene.at, before.scene.at);
         assert.equal(o.state.scene.focus ?? null, ruleset === 2 ? STAND : null, `Ruleset ${ruleset} (until E4a: refused on both)`);
         assert.equal(rejectedRules(o).includes('expected:standpoint_evidence'), ruleset === 1);
@@ -2679,7 +2683,7 @@ test('E4a approachOf (§3.1): on the planner path of Ruleset 2 the approach is o
         const t = await playTurn(chat, '*i walk up to the counter*', prose, { plan: [PLAN([{ seq: 1, type: 'go', to: { scene: 'the counter' }, quote: 'i walk up to the counter' }])], extract: [EXTRACT(report)] });
         const o = await observe(t.chat, t.x);
         const auth = outcomeOf(t).auth, label = `Ruleset ${ruleset}, ${report === mill ? 'a walk to the mill' : 'the counter'}`;
-        assert.deepEqual(t.asked, ONE_CALL, label);
+        assert.deepEqual(t.asked, ruleset === 2 ? HALL_CALL : ONE_CALL, label);
         if (ruleset === 2) {
             assert.equal(auth.approach, undefined, `${label}: until E4a the same step also as auth.approach`);
             assert.deepEqual(auth.local.map((x) => [x.relation, x.focus]), [['approach', 'the counter']], label);
@@ -2712,7 +2716,7 @@ test('E4a an approach of the form of before ends at the place of his settlement 
     for (const [label, prose, evidence] of [['his arrival told', undefined, undefined], ['no word of arriving in its clause', 'Alaric went out through the back door. The old well behind the hall was cold and mossy, its rope frayed.', 'The old well behind the hall was cold and mossy']]) {
         const report = well(WELL, evidence);
         const { t, o } = await play(go(), report, prose);
-        assert.deepEqual(t.asked, ONE_CALL, label);
+        assert.deepEqual(t.asked, HALL_CALL, label);
         assert.equal(o.state.scene.at, 'loc.ashbridge.the_old_well_behind_the_hall', `${label}${evidence ? ' (until E4a: refused, the adapter\'s words of arriving)' : ''}`);
         hard(o, report);
     }

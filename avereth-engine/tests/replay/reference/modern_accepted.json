@@ -2,5 +2,26 @@
  "format": "avereth-modern-accepted-1",
  "reference_sha": "0f3ef322f27c564376176ebaa9c7a9d671284f9a",
  "rules": [],
- "cases": {}
+ "cases": {
+  "sage-248#97": {
+   "entry": "342d29c00165fdaa63d3d849a66c7356845849449d00bdd6d74a71ef7013cf32",
+   "reason": ".287 GPT-287-01: he stands in the Guild hall on a day whose Novice board is not posted (day 1, 21:45, \"rest until the next morning\": the rest resolved by the engine brings him into day 2 in the Alderwatch hall before the narration, the board of day 1 is the day before), so the day's board is asked for before the narration of this turn in the hall (runtime.js arrivalBoard, standing). The corpus has no answer for that new call: the harness refuses the unexpected board request, the engine books board.failed (arrival, day; folded into guild.tried) and the narrator is told the board is not confirmed. That alone changes output, world (guild.tried) and the narrator prompt (the board line); every other recorded call keeps its answer. In play the generator answers once per hall, rank and day and the later turns of that day ask nothing; each case replays on its original prefix, which never holds that board."
+  },
+  "sage-248#99": {
+   "entry": "679576bb8ecdb2f2efbbb809d239069525b8eebd1c5fc1e4e39f0118ba527986",
+   "reason": ".287 GPT-287-01: he stands in the Guild hall on a day whose Novice board is not posted (day 2 in the Alderwatch hall (rest until morning before), only the board of day 1 in the recorded prefix), so the day's board is asked for before the narration of this turn in the hall (runtime.js arrivalBoard, standing). The corpus has no answer for that new call: the harness refuses the unexpected board request, the engine books board.failed (arrival, day; folded into guild.tried) and the narrator is told the board is not confirmed. That alone changes output, world (guild.tried) and the narrator prompt (the board line); every other recorded call keeps its answer. In play the generator answers once per hall, rank and day and the later turns of that day ask nothing; each case replays on its original prefix, which never holds that board."
+  },
+  "sage-248#101": {
+   "entry": "d44184688a3a48cdce870515961b1ce6eb5c0749d87c3a67521732afcef69575",
+   "reason": ".287 GPT-287-01: he stands in the Guild hall on a day whose Novice board is not posted (day 2 in the Alderwatch hall at the counter, only the board of day 1 in the recorded prefix), so the day's board is asked for before the narration of this turn in the hall (runtime.js arrivalBoard, standing). The corpus has no answer for that new call: the harness refuses the unexpected board request, the engine books board.failed (arrival, day; folded into guild.tried) and the narrator is told the board is not confirmed. That alone changes output, world (guild.tried) and the narrator prompt (the board line); every other recorded call keeps its answer. In play the generator answers once per hall, rank and day and the later turns of that day ask nothing; each case replays on its original prefix, which never holds that board."
+  },
+  "sage-248#105": {
+   "entry": "4e8b9dbbdf410560f56db957b000623f9cbf7fb8e8065fca5007ec73645dfd32",
+   "reason": ".287 GPT-287-01: he stands in the Guild hall on a day whose Novice board is not posted (day 2 in the Alderwatch hall after \"#rest 480\", only the board of day 1 in the recorded prefix), so the day's board is asked for before the narration of this turn in the hall (runtime.js arrivalBoard, standing). The corpus has no answer for that new call: the harness refuses the unexpected board request, the engine books board.failed (arrival, day; folded into guild.tried) and the narrator is told the board is not confirmed. That alone changes output, world (guild.tried) and the narrator prompt (the board line); every other recorded call keeps its answer. In play the generator answers once per hall, rank and day and the later turns of that day ask nothing; each case replays on its original prefix, which never holds that board."
+  },
+  "sage-248#109": {
+   "entry": "9e3457453fe105a570c84a30d8378cf162e98415cff18958106ca9a459d790cf",
+   "reason": ".287 GPT-287-01: he stands in the Guild hall on a day whose Novice board is not posted (day 3 in the Alderwatch hall after the second \"#rest 480\", only the board of day 1 in the recorded prefix), so the day's board is asked for before the narration of this turn in the hall (runtime.js arrivalBoard, standing). The corpus has no answer for that new call: the harness refuses the unexpected board request, the engine books board.failed (arrival, day; folded into guild.tried) and the narrator is told the board is not confirmed. That alone changes output, world (guild.tried) and the narrator prompt (the board line); every other recorded call keeps its answer. Here the harness serves the recorded answers by their index, so after the extra board call the skill forge of this study turn (the Primer of Mend's skill, recorded forge answer \"Binding Mend Reknit\") finds no answer at its place either: forge and forge_repair unexpected, the skill not forged in the replay. The forge prompt itself is equal to the reference (38ae055d…); a replay artifact of the missing board answer, not a product change. In play the generator answers once per hall, rank and day and the later turns of that day ask nothing; each case replays on its original prefix, which never holds that board."
+  }
+ }
 }

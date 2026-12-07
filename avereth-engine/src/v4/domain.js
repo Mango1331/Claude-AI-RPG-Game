@@ -482,8 +482,12 @@ export function applyDomainEvent(state, e) {
             }
             break;
         // audit only: the record of what was interpreted, resolved, applied or refused
-        case 'proof.checked':
+        // .287 (GPT-287-01): a board the engine tried on its own (on his way to the hall or at his first turn there) and
+        // failed is tried once that day: the reading asks again (runtime.js boardNeed); a reading's failure stays audit only
         case 'board.failed':
+            if (d.arrival && Number.isInteger(d.day)) state.guild.tried = { ...(state.guild.tried || {}), [boardKey(d.branch, d.rank)]: d.day };
+            break;
+        case 'proof.checked':
         case 'cmd.interpreted':
         case 'cmd.resolved':
         case 'cmd.completed':
@@ -732,6 +736,8 @@ export const openOffers = (state) => Object.values(state.offers || {}).filter((o
 export const contracts = (state) => Object.values(state.quests || {}).filter((q) => q.kind === 'guild_contract');
 export const membership = (state) => state.guild?.membership || null;
 export const today = (state) => Math.floor((state.clock?.minute ?? 0) / 1440) + 1;
+/** .287 (GPT-287-01): whether a turn whose time cap is cap minutes ends on the day it begins (the cap cannot pass midnight). */
+export const sameDay = (state, cap) => today({ clock: { minute: (state.clock?.minute ?? 0) + cap } }) === today(state);
 export const boardKey = (branch, rank) => `${branch}|${rank}`;
 
 /** The listed contracts of a branch's board for one rank. */

@@ -12,7 +12,10 @@
 //   A3 (V3) a counted board is not asked for task and end state (the engine writes them): the same quests.
 //   A4 (V2) an edited message reads its board's recorded answers again where the request is the very same; swipe and
 //      regenerate keep the record, also of a failed arrival board (the reading asks again).
-// "until d847e975" marks a case red on the development head before .287.
+//   GPT-287-01 where the day of his arrival is not certain, his confirmed arrival decides: the hall he stands in gets the
+//      day's board before the story goes on there (no reading needed, none shown); a way and a reading in one message that
+//      may pass midnight show no notice of the day he set out (section at the end).
+// "until d847e975" marks a case red on the development head before .287, "until fc7a5c4d" one red on the .287 head.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -315,3 +318,153 @@ test('A4: an edited message reads its board\'s answers again where the request i
     await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm }));
     await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'swipe', settings: { planner: true }, llm: g.llm }));
 }));
+
+// ------------------------------------------------------------------------------------------------ GPT-287-01
+// The board at every regular arrival: before the story of the arrival where its day is certain (above), otherwise on his
+// confirmed arrival, before the story goes on in the hall (runtime.js arrivalBoard); a way and a reading in one message
+// that may pass midnight show no notice of the day he set out (runtime.js boardFor, commands.js board.read).
+// "until fc7a5c4d" marks a case red on the .287 head before these corrections.
+const ASHBRIDGE_HALL = 'loc.ashbridge.guild_hall';
+const SECOND_DAY = [hunt(5), hunt(6), hunt(7), hunt(8), { ...CLEAR, title: 'Skeletons Again' }];
+/** Half an hour before midnight of his day. */
+function lateEvening(g) {
+    const s = g.state();
+    inject(g, [{ t: 'time.advanced', d: { minutes: (today(s) * 1440 - 30) - s.clock.minute, why: 'test: half an hour before midnight' } }]);
+    return today(s);
+}
+/** The story has him reach the hall an hour later, past midnight (the extractor books the hour). */
+const arriveLate = (g, at = HALL, prose = 'Past midnight he walks into the Guild hall.') => g.reply(prose, { expected: { 1: { arrived: true, at, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 60 }] });
+
+test('GPT-287-01: over midnight his confirmed arrival decides: his next turn in the hall posts that day\'s board before its story, without a reading and unread; later turns and the reading generate nothing (until fc7a5c4d)', () => quiet(async () => {
+    const g = await verge();
+    const day1 = lateEvening(g);
+    const way = await only(g, ['plan'], () => goHall(g));
+    assert.match(boardLine(way.context.text), /on the day he gets there: not confirmed by the engine\./);
+    await arriveLate(g);
+    let s = g.state();
+    assert.deepEqual([s.scene.at, today(s)], [HALL, day1 + 1]);
+    assert.equal(Object.keys(s.quests).length, 0, 'nothing posted on the way');
+    // whatever he does there next: the day's board first, as world stock
+    const next = await only(g, ['plan', 'board'], () => say(g, '*I look around the hall*'));
+    const r = rec(g.chat.at(-1));
+    assert.deepEqual([r.board.arrival, r.board.standing, r.board.listings], [true, true, 5]);
+    assert.ok(kinds(r).includes('board.refreshed') && !kinds(r).includes('board.shown'), 'world stock, not his reading');
+    assert.ok(kinds(r).indexOf('board.refreshed') < kinds(r).indexOf('outcome.recorded'), 'before the story');
+    s = g.state();
+    const listed = Object.values(s.quests).filter((q) => q.status === 'listed');
+    assert.equal(listed.length, 5);
+    assert.ok(listed.every((q) => q.source.listed.day === day1 + 1 && !q.shown), 'the day he is there, unread');
+    assert.ok(Object.values(s.places).filter((p) => p.by === 'guild').every((p) => p.known === 'unknown'), 'ENT-351');
+    assert.match(boardLine(next.context.text), /^- TODAY'S Novice BOARD at .*: 5 notices posted today \(4 hunts, 1 Dungeon clearance\); Alaric has read none of them yet\./);
+    await g.reply('He looks around the hall.');
+    // the board stands: no other call that day, the reading shows it
+    await only(g, ['plan'], () => say(g, '*I nod to the clerk*'));
+    await g.reply('He nods to the clerk.');
+    await only(g, ['plan'], () => readBoard(g));
+    assert.equal(Object.values(g.state().quests).filter((q) => q.shown).length, 5);
+}));
+
+test('GPT-287-01: "go to the Guild hall and read the board" over midnight shows no notice of the day he set out; at the hall the reading shows that day\'s board (until fc7a5c4d: the notices of the day before)', () => quiet(async () => {
+    const g = await verge();
+    // the day's board is up from an earlier way there he did not finish (unread)
+    await only(g, ['plan', 'board'], () => goHall(g));
+    await g.reply('He lingers on the verge, watching the carts go by.');
+    const day1 = lateEvening(g);
+    const both = await only(g, ['plan'], () => say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' }));
+    const o = outcomeOf(g);
+    assert.match(o.actions[1], /READS the board, when he reaches the Guild hall — NOT CONFIRMED: his way may end on a later day/);
+    assert.ok(!(o.conditionals || []).some((k) => k.kind === 'board'), 'nothing to show on his arrival');
+    assert.match(boardLine(both.context.text), /on the day he gets there: not confirmed by the engine/);
+    assert.doesNotMatch(both.context.text, /Cull the wolf at Farm|Skeletons in the Upper Galleries/, 'no notice of the day he set out');
+    await arriveLate(g, HALL, 'Past midnight he walks into the Guild hall and steps up to the board.');
+    let s = g.state();
+    assert.equal(today(s), day1 + 1);
+    assert.equal(Object.values(s.quests).filter((q) => q.shown).length, 0, 'none of the day before became his');
+    // at the hall: the reading of that day generates its board and shows it; the notices of the day before come down
+    g.listings = SECOND_DAY;
+    await only(g, ['plan', 'board'], () => readBoard(g));
+    s = g.state();
+    const shown = Object.values(s.quests).filter((q) => q.shown);
+    assert.deepEqual(shown.map((q) => q.title).sort(), SECOND_DAY.map((l) => l.title).sort());
+    assert.ok(shown.every((q) => q.source.listed.day === day1 + 1));
+    assert.equal(Object.values(s.quests).filter((q) => q.status === 'expired' && !q.shown).length, 5);
+}));
+
+test('GPT-287-01: the hall of another settlement – its way may last days: no board on the way, none shown with a reading; his first turn there posts that day\'s (until fc7a5c4d)', () => quiet(async () => {
+    const at = (g) => g.state();
+    const read = { seq: 2, type: 'board.read', rank: null };
+    const g = await verge();
+    const s = at(g);
+    // the prediction of the reading's own call (runtime.js boardFor): the GO handler's caps
+    assert.equal(boardFor(s, content, [{ seq: 1, type: 'go', to: ASHBRIDGE_HALL }, read], { c: true }), null, 'until fc7a5c4d: the board of the day he sets out');
+    assert.equal(boardFor(s, content, [{ seq: 1, type: 'go', to: HALL }, read], { c: true }).day, today(s), 'in his own settlement by day: as before');
+    const late = structuredClone(s);
+    late.clock.minute = today(s) * 1440 - 30;
+    assert.equal(boardFor(late, content, [{ seq: 1, type: 'go', to: HALL }, read], { c: true }), null);
+    // played: the way and the reading in one message
+    await only(g, ['plan'], () => say(g, '*I travel to the Guild hall in Ashbridge and read the board*', GO(ASHBRIDGE_HALL, 'I travel to the Guild hall in Ashbridge'), { type: 'board.read', rank: null, quote: 'read the board' }));
+    assert.match(outcomeOf(g).actions[1], /NOT CONFIRMED/);
+    await g.reply('By late afternoon he walks into the Guild hall of Ashbridge.', { expected: { 1: { arrived: true, at: ASHBRIDGE_HALL, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 420 }] });
+    assert.equal(at(g).scene.at, ASHBRIDGE_HALL);
+    assert.equal(Object.keys(at(g).quests).length, 0);
+    g.listings = json(answer(15)).listings; // U26 M5's board of Ashbridge
+    await only(g, ['plan', 'board'], () => say(g, '*I look for the clerk*'));
+    const listed = Object.values(at(g).quests).filter((q) => q.status === 'listed');
+    assert.ok(listed.length >= 4 && listed.length === rec(g.chat.at(-1)).board.listings, 'a board of the day (four at least)');
+    assert.ok(listed.every((q) => q.source.branch === 'loc.ashbridge' && q.source.listed.day === today(at(g)) && !q.shown));
+}));
+
+test('GPT-287-01: a failed board at his first turn there is not confirmed, never empty; swipe and regenerate keep the turn; the engine tries once that day, the reading asks again; a turn that leads him out of the hall asks for none (until fc7a5c4d)', () => quiet(async () => {
+    const g = await verge();
+    lateEvening(g);
+    await only(g, ['plan'], () => goHall(g));
+    await arriveLate(g);
+    g.boardFails = true;
+    const failed = await only(g, ['plan', 'board', 'board'], () => say(g, '*I look around the hall*'));
+    const r = rec(g.chat.at(-1));
+    assert.ok(r.board.failed && r.board.standing);
+    assert.ok(kinds(r).includes('board.failed') && !kinds(r).includes('quest.created'));
+    assert.match(boardLine(failed.context.text), /^- TODAY'S Novice BOARD at .*: not confirmed by the engine\. Do not describe it as empty/);
+    await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm }));
+    await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'swipe', settings: { planner: true }, llm: g.llm }));
+    await g.reply('He looks around the hall.');
+    g.boardFails = false;
+    // tried once that day: no other call of the engine's own; his reading asks again and shows it
+    await only(g, ['plan'], () => say(g, '*I nod to the clerk*'));
+    await g.reply('He nods to the clerk.');
+    await only(g, ['plan', 'board'], () => readBoard(g));
+    await g.reply('He reads the notices.');
+    assert.equal(Object.values(g.state().quests).filter((q) => q.status === 'listed' && q.shown).length, 5);
+    // a day turns while he is there; this turn leads him out: no board of a hall he leaves
+    inject(g, [{ t: 'time.advanced', d: { minutes: 1440, why: 'test: a day' } }]);
+    await only(g, ['plan'], () => say(g, '*I step out onto the verge*', GO(VERGE, 'I step out onto the verge')));
+    await g.reply('He steps out.', { expected: { 1: { arrived: true, at: VERGE, with: null } }, deltas: [] });
+    // the way back by day posts it before the story of his arrival, as before
+    g.listings = SECOND_DAY;
+    await only(g, ['plan', 'board'], () => goHall(g, '*I go back into the Guild hall*'));
+    assert.equal(rec(g.chat.at(-1)).board.standing, undefined);
+}));
+
+test('GPT-287-01: the hall he stands in decides, however he got there (a hall known only on his arrival, a day turning there): its board once a day, none for a hall he leaves (until fc7a5c4d)', async () => {
+    // U26 M6: in the hall at Ashbridge before any board of the day
+    const hall = foldChat(F.chat, 7).state;
+    assert.equal(hall.scene.at, 'loc.ashbridge.guild_hall');
+    const none = { auth: { gos: [], timeCap: 120 } };
+    const need = arrivalBoard(hall, content, none);
+    assert.deepEqual([need.branch, need.rank, need.day, need.standing, need.arrival], ['loc.ashbridge', 'Novice', today(hall), true, true]);
+    // a step within the hall keeps him there; a way out of it, or to a place not yet known, does not
+    assert.equal(arrivalBoard(hall, content, { auth: { gos: [{ seq: 1, to: 'loc.ashbridge.guild_hall', hall: true }], timeCap: 120 } }).standing, true);
+    assert.equal(arrivalBoard(hall, content, { auth: { gos: [{ seq: 1, to: 'loc.ashbridge', hall: false }], timeCap: 120 } }), null);
+    assert.equal(arrivalBoard(hall, content, { auth: { gos: [{ seq: 1, to: null, hall: false, newName: 'the back yard' }], timeCap: 120 } }), null);
+    // today's stands: none; the next day: that day's
+    hall.guild.boards[boardKey('loc.ashbridge', 'Novice')] = { branch: 'loc.ashbridge', rank: 'Novice', day: today(hall), listings: [] };
+    assert.equal(arrivalBoard(hall, content, none), null);
+    hall.clock.minute += 1440;
+    assert.equal(arrivalBoard(hall, content, none).day, today(hall));
+    // a premises the GO handler could not resolve yet (a candidate): nothing on the way; once he stands in it as a hall, its board
+    const way = foldChat(F.chat, 5).state;
+    assert.notEqual(way.scene.at, 'loc.ashbridge.guild_hall');
+    assert.equal(arrivalBoard(way, content, { auth: { gos: [{ seq: 1, to: null, hall: true, guild_candidate: true }], timeCap: 120 } }), null);
+    way.scene.at = 'loc.ashbridge.guild_hall';
+    assert.equal(arrivalBoard(way, content, none).standing, true);
+});

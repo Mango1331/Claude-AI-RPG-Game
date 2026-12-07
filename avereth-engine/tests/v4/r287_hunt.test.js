@@ -4,8 +4,12 @@
 // place or above that its words name, or a contract's target: pulse.js searchSought, the engine's kind reading) and time
 // has passed since it (pulse.js searchGoesOn, GPT-U26-06). Such a repeat finds only what it seeks: no hidden feature, way
 // or contract thing (commands.js). Never in a true Dungeon. Over the full data path with the archived answers.
+//   GPT-287-02: every hunt he searched takes time – the engine's incidental minimum after it where the reply told none
+//      (world.js); none for a search not done (refused, searched already, held for an arrival that did not come).
+//   GPT-287-03: a hunt is one from its first try (pulse.js huntSearch): besides the beings it seeks it finds only what its
+//      other words name (besidesSought), never the place's first hidden thing; a repeat finds none of them.
 //   V4: the panel counts no refusal without consequence (the changed flag of a sign thread); #audit keeps it.
-// "until d847e975" marks a case red on the development head before .287.
+// "until d847e975" marks a case red on the development head before .287, "until fc7a5c4d" one red on the .287 head.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -100,18 +104,52 @@ test('C2 several animals of the population one after another: B found and killed
     assert.deepEqual(Object.keys(after.quests).sort(), Object.keys(q0 && state(F.chat.slice(0, 25)).quests).sort(), 'no new contract');
 });
 
-test('C1 after a failure the hunt goes on with its time; a repeat with no time since the last search is no free roll', async () => {
+test('C1 after a failure the hunt goes on with its time; GPT-287-02: a hunt searched without minutes in the reply takes the engine\'s minimum, so the next goes on; the same search twice in one message is no free roll (until fc7a5c4d: the second without minutes locked the third)', async () => {
     const base = F.chat.slice(0, 25);
     const t1 = await scores(NEVER, () => more(base, 15));
     assert.match(actions(t1), /→ FAILURE/);
-    assert.equal(state(t1.chat).clock.minute, state(base).clock.minute + 15, 'the failed search took its time');
+    assert.equal(state(t1.chat).clock.minute, state(base).clock.minute + 15, 'the failed search took its time, nothing on top');
     const t2 = await scores(NEVER, () => more(t1.chat, 0));
     assert.match(actions(t2), /→ FAILURE/, 'the hunt goes on after the failure');
     assert.equal(checks(t2).length, 1);
-    // t2 booked no minutes: nothing has passed since it, the same search is no new roll
+    // the reply told no minutes: the engine's incidental minimum after the search (rules.time.engine_clock)
+    const minimum = content.rules.time.engine_clock.go_min_same_settlement;
+    assert.equal(state(t2.chat).clock.minute, state(t1.chat).clock.minute + minimum);
+    assert.deepEqual(rec(t2.chat[t2.u + 1]).events.filter((e) => e.t === 'time.advanced').map((e) => e.d), [{ minutes: minimum, why: 'search' }]);
+    // so the next goes on, without a wait turn or other words
     const t3 = await scores(SURE, () => more(t2.chat, 10));
-    assert.match(actions(t3), /SEARCHED ALREADY/);
-    assert.deepEqual(checks(t3), []);
+    assert.doesNotMatch(actions(t3), /SEARCHED ALREADY/);
+    assert.match(actions(t3), /→ SUCCESS/);
+    // the same search twice in one message: one roll, one minimum
+    const twice = JSON.stringify({ commands: [1, 2].map((seq) => ({ seq, type: 'activity', kind: 'search', what: FOCUS, minutes: null, until: null, quote: 'i continue looking for more' })) });
+    const t4 = await scores(NEVER, () => playTurn(t3.chat, '*i continue looking for more, and look again*', 'He keeps searching the bank.', { plan: [{ purpose: 'plan', content: twice }], extract: [EXTRACT({ expected: {}, deltas: [] })] }));
+    assert.equal(checks(t4).length, 1);
+    assert.match(actions(t4), /^2\. SEARCHED ALREADY/m);
+    assert.equal(state(t4.chat).clock.minute, state(t3.chat).clock.minute + minimum);
+});
+
+test('GPT-287-02: no minutes for a search not done – a static search again (searched already), a search held for an arrival the reply does not bring; the minimum is never on top of the reply\'s own minutes', async () => {
+    const base = F.chat.slice(0, 25);
+    const look = (chat, minutes) => playTurn(chat, '*i search the culvert for anything hidden*', 'He searches the culvert.', { plan: [{ purpose: 'plan', content: search('the culvert for anything hidden', 'i search the culvert for anything hidden') }], extract: [EXTRACT(report(minutes))] });
+    // a static search is no hunt: no minimum of the engine for it (the reply's minutes as before)
+    const t1 = await look(base, 0);
+    assert.equal(checks(t1).length, 1);
+    assert.equal(state(t1.chat).clock.minute, state(base).clock.minute);
+    const t2 = await look(t1.chat, 0);
+    assert.match(actions(t2), /SEARCHED ALREADY/);
+    assert.equal(state(t2.chat).clock.minute, state(t1.chat).clock.minute);
+    // a hunt the reply gives five minutes: those five, nothing more
+    const t3 = await scores(NEVER, () => more(t2.chat, 5));
+    assert.equal(state(t3.chat).clock.minute, state(t2.chat).clock.minute + 5);
+    // OPT D2: his way to a known place nearby and a hunt there; the reply does not take him there: no search, no minutes
+    const s = state(t3.chat);
+    const away = Object.keys(s.places).find((id) => id === VERGE);
+    const held = JSON.stringify({ commands: [{ seq: 1, type: 'go', to: away, quote: 'i go back up to the verge' }, { seq: 2, type: 'activity', kind: 'search', what: 'ditch serpents along the verge', minutes: null, until: null, quote: 'look for ditch serpents there' }] });
+    const t4 = await scores(SURE, () => playTurn(t3.chat, '*i go back up to the verge and look for ditch serpents there*', 'He lingers at the culvert.', { plan: [{ purpose: 'plan', content: held }], extract: [EXTRACT({ expected: { 1: { arrived: false, at: null, with: null } }, deltas: [] })] }));
+    assert.match(actions(t4), /SEARCHES ditch serpents along the verge .* at .*, once he is there/);
+    assert.equal(state(t4.chat).scene.at, CULVERT);
+    assert.equal(state(t4.chat).searches.length, s.searches.length, 'nothing searched');
+    assert.equal(state(t4.chat).clock.minute, s.clock.minute, 'no minutes for it');
 });
 
 test('C1 a static search stays Patch 6\'s: a carter coming by changes nothing at the culvert – the same search for something hidden there is no new roll; the hunt is no way round it', async () => {
@@ -150,6 +188,27 @@ test('C1 a hunt that goes on finds only what it seeks: a hidden snare at the cul
     assert.equal(state(t3.chat).features[wire.id].hidden, false);
 });
 
+test('GPT-287-03: a hunt is one from its first try – a new search for the serpents at the changed culvert finds no hidden snare; one that names the snare beside them finds it; a search for what is hidden there finds it (until fc7a5c4d: the first try found the snare)', async () => {
+    const base = F.chat.slice(0, 25);
+    const snare = { seq: 1, type: 'feature', feature: 'old wire snare in the reeds', name: 'old wire snare in the reeds', kind: 'hazard', hidden: true, status: null, trigger: 'touch', stat: 'AGI', difficulty: null, harm: null };
+    const t0 = await playTurn(base, '*i look around*', 'Reeds, mud and the culvert; he does not see the old wire snare in the reeds.', { plan: [{ purpose: 'plan', content: JSON.stringify({ commands: [] }) }], extract: [EXTRACT({ expected: {}, deltas: [snare] })] });
+    const wire = Object.values(state(t0.chat).features || {}).find((f) => /snare/.test(f.name));
+    // the place has changed since M24: no earlier search counts, the hunt's first try – and it succeeds
+    const t1 = await scores(SURE, () => more(t0.chat, 10));
+    assert.doesNotMatch(actions(t1), /SEARCHED ALREADY/);
+    assert.match(actions(t1), /→ SUCCESS — reveal a concrete discovery/);
+    assert.doesNotMatch(actions(t1), /snare/);
+    assert.equal(state(t1.chat).features[wire.id].hidden, true);
+    assert.equal(checks(t1)[0].found, null);
+    // a combined search names the snare beside the serpents: a new search, and it finds it
+    const both = await scores(SURE, () => playTurn(t1.chat, '*i search for the ditch serpents and the old snare*', 'He searches the reeds.', { plan: [{ purpose: 'plan', content: search('the ditch serpents and the old snare', 'i search for the ditch serpents and the old snare') }], extract: [EXTRACT(report(10))] }));
+    assert.match(actions(both), /SUCCESS — he finds old wire snare/);
+    assert.equal(state(both.chat).features[wire.id].hidden, false);
+    // the static search finds it as before (another chat: the snare still hidden)
+    const look = await scores(SURE, () => playTurn(t1.chat, '*i search the culvert for anything hidden*', 'He searches the culvert.', { plan: [{ purpose: 'plan', content: search('the culvert for anything hidden', 'i search the culvert for anything hidden') }], extract: [EXTRACT(report(10))] }));
+    assert.match(actions(look), /SUCCESS — he finds old wire snare/);
+});
+
 test('C1 the rule itself: a population its words name and time since; never in a true Dungeon, never for what no population or contract is, never without time', async () => {
     const t = await more(F.chat.slice(0, 25), 10);
     const s = state(t.chat.slice(0, t.u)); // before the follow-up: the archived M24 search, ten minutes ago
@@ -165,18 +224,20 @@ test('C1 the rule itself: a population its words name and time since; never in a
     assert.equal(searchGoesOn(dungeon, content, prior, CULVERT, FOCUS), false, 'a true Dungeon keeps its own foes');
 });
 
-test('C1 save and revision: the search memory folds the same after a save round trip; a revision of the hunt turn takes its search with it', async () => {
+test('C1 save and revision: the search memory and its minutes fold the same after a save round trip; a revision of the hunt turn takes its search and its minutes with it', async () => {
     const base = F.chat.slice(0, 25);
     const t1 = await scores(NEVER, () => more(base, 10));
     const t2 = await scores(NEVER, () => more(t1.chat, 0));
     const saved = JSON.parse(JSON.stringify(t2.chat));
     assert.deepEqual(state(saved).searches, state(t2.chat).searches);
     assert.deepEqual(state(saved).clock, state(t2.chat).clock);
-    // the save round trip keeps the lock where it was (no time since t2's search)
-    const again = await more(saved, 10);
-    assert.match(actions(again), /SEARCHED ALREADY/);
-    // a revision (swipe, regenerate, edit) of t2 removes its search: the follow-up of t1 rolls again
+    assert.ok(state(saved).clock.minute > state(saved).searches.at(-1).minute, 'GPT-287-02: the minimum after t2\'s search is saved with it');
+    // after the round trip the hunt goes on as before it
+    const again = await scores(SURE, () => more(saved, 10));
+    assert.match(actions(again), /→ SUCCESS/);
+    // a revision (swipe, regenerate, edit) of t2 removes its search and its minutes: the follow-up of t1 rolls again
     assert.deepEqual(state(t1.chat).searches, state(t2.chat.slice(0, t2.u)).searches);
+    assert.deepEqual(state(t1.chat).clock, state(t2.chat.slice(0, t2.u)).clock);
     const redo = await scores(SURE, () => more(t2.chat.slice(0, t2.u), 10));
     assert.match(actions(redo), /→ SUCCESS/);
 });

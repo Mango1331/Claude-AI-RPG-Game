@@ -516,3 +516,28 @@ test('The board profile switch only for new offers: a contract v2 published with
         whole(g, 'r281_v2_switch');
     });
 });
+
+// ------------------------------------------------------------------------------------------------ .287 GPT-287-03
+test('.287 GPT-287-03: a hunt at the place of a contract thing finds the beings it seeks, not the thing, from its first try; a search that names the thing beside them still finds it (until fc7a5c4d: the hunt found the seal)', async () => {
+    built();
+    await withForce(QUIET, async () => {
+        const g = await member(board(SEAL));
+        const { q, at } = await takenAndThere(g);
+        // ditch serpents live in the ruin of the hut (a population of this place)
+        inject(g, [{ t: 'place.updated', d: { id: at, set: { population: { anchor: 'serpent', species: 'ditch serpent', levels: [1, 3] } } } }]);
+        const was = content.rules.checks.difficulty_scores.moderate;
+        content.rules.checks.difficulty_scores.moderate = 0.0001; // every search succeeds
+        try {
+            await say(g, '*I search the hut for ditch serpents*', { type: 'activity', kind: 'search', what: 'the hut for ditch serpents', quote: 'I search the hut for ditch serpents' });
+            assert.match(outcomeOf(g).actions[0], /→ SUCCESS — reveal a concrete discovery, encounter or actionable lead/);
+            assert.doesNotMatch(outcomeOf(g).actions[0], /seal/);
+            await g.reply('He searches the rubble for serpents.', { expected: { 1: { minutes: 20, done: true } }, deltas: [] });
+            assert.ok(!g.state().anchors[q.anchors.a2].bound?.self, 'the seal stays unfound');
+            // the combined search names it beside them: found, the thing of the contract
+            await say(g, '*I search the hut for ditch serpents and the seal*', { type: 'activity', kind: 'search', what: 'the hut for ditch serpents and the seal', quote: 'I search the hut for ditch serpents and the seal' });
+            assert.match(outcomeOf(g).actions[0], /SUCCESS — he finds brass survey seal \(obj\.q\.the_lost_survey_seal\.a2\), the thing of the contract "The Lost Survey Seal"/);
+            await g.reply('Under a beam lies the brass seal.', { expected: { 1: { minutes: 20, done: true } }, deltas: [] });
+            assert.ok(g.state().anchors[q.anchors.a2].bound?.self);
+        } finally { content.rules.checks.difficulty_scores.moderate = was; }
+    });
+});

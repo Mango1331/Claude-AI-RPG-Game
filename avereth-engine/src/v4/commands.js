@@ -36,7 +36,7 @@ import { normText, slug, formatClock, hash32, clone } from '../util.js';
 import { settledShares } from '../party_rewards.js';
 import { deriveCharacter, fullMana } from '../derived.js';
 import {
-    lineage, placeName, hallOf, hallOfSettlement, guildDestination, guildJourney, settlementOf, sameSettlement, heldBy, membership, today, contracts, listingsOf, boardKey, isLooseCoin, listedToday,
+    lineage, placeName, hallOf, hallOfSettlement, guildDestination, guildJourney, settlementOf, sameSettlement, heldBy, membership, today, sameDay, contracts, listingsOf, boardKey, isLooseCoin, listedToday,
     approachingHere,
 } from './domain.js';
 import { sameGoods, sameWant, keyWords, wantedLines } from './world.js';
@@ -60,7 +60,7 @@ import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './ski
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
 import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose } from './trade.js';
 import { approachedBy, sceneHandle } from './scene_handles.js';
-import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, aheadReserved } from './pulse.js';
+import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
@@ -1651,20 +1651,24 @@ const HANDLERS = {
             const actor = s.entities.pc?.sheet ? effectiveStats(s.entities.pc.sheet, content).PER ?? 5 : 5;
             const opposition = content.rules.checks?.difficulty_scores?.moderate ?? 6;
             const check = resolveCheck(envx.dice, { label: `Search: ${c.what || 'the area'}`, actor, opposition });
-            // Patch 6: a hidden feature of this place the search finds is found, by the engine (what it is, not a hint);
-            // .287: never by a hunt that goes on (huntOn: only what it seeks, the place itself is unchanged)
-            const pick = envx.c && check.success && !huntOn ? searchFinds(s, place, focus) : null;
-            // Patch 7: or a hidden way from here (src/v4/dungeon.js): the one his search names first
-            const hiddenWay = envx.c && check.success && !huntOn ? hiddenWayFinds(s, place, keyOf(focus)) : null;
+            // .287 (GPT-287-03): a hunt (pulse.js huntSearch) is one from its first try: besides the beings it seeks it finds
+            // only what its own other words name (besides: a combined search, "the serpents and the old snare"), never the
+            // first hidden thing of the place; a hunt that goes on (huntOn) finds none of them, the place being unchanged
+            const besides = envx.c && huntSearch(s, content, place, focus) ? besidesSought(s, content, focus, place) : null;
+            // Patch 6: a hidden feature of this place the search finds is found, by the engine (what it is, not a hint)
+            const pick = envx.c && check.success && !huntOn ? searchFinds(s, place, focus, { only: besides }) : null;
+            // Patch 7: or a hidden way from here (src/v4/dungeon.js): the one his search names first (a hunt: only that one)
+            const way0 = envx.c && check.success && !huntOn ? hiddenWayFinds(s, place, besides || keyOf(focus)) : null;
+            const hiddenWay = way0 && (!besides || way0.named) ? way0 : null;
             const wayFirst = !!hiddenWay && (!pick || (hiddenWay.named && !keyOf(`${pick.name} ${pick.kind}`).some((w) => keyOf(focus).includes(w))));
             // .281 Etappe 12 Teil B (D1a; Fachplan D §6.3 4.): or the thing of a contract of his active that may be found in
             // this place's area and is not found yet (an object anchor): the one his search names first (the same rule as
             // the hidden features: what the focus names, else what is there), never behind a halt; bound by the shared
             // check (anchors.js bindAnchorEvents, how 'search'), it lies here from now on, his to take
             const things = envx.c && check.success && !huntOn ? searchAnchors(s, place) : [];
-            const named = (x) => keyOf(x).some((w) => keyOf(focus).includes(w));
+            const named = (x) => keyOf(x).some((w) => (besides || keyOf(focus)).includes(w));
             const thing = things.find((x) => named(x.name)) && !(pick && named(`${pick.name} ${pick.kind}`)) && !(hiddenWay?.named)
-                ? things.find((x) => named(x.name)) : !pick && !hiddenWay ? things[0] || null : null;
+                ? things.find((x) => named(x.name)) : !besides && !pick && !hiddenWay ? things[0] || null : null;
             const bound = thing ? bindAnchorEvents(s, thing.id, { how: 'search', at: place, turn: s.turn, seq: c.seq ?? null, evidence: focus, contract: thing.contract,
                 halted: ctx.pulse?.haltedAt != null && ctx.pulse.haltedAt <= (c.seq ?? 0) }) : null;
             const anchored = bound && !bound.error && bound.events.length ? { ...thing, ref: bound.ref } : null;
@@ -2317,6 +2321,13 @@ const HANDLERS = {
         if (envx.dice && !envx.c) takenByOthers(s, content, branch, rank, envx.dice, emit);
         // the generator's listings for this board (host.js ran it before this turn, canonical first)
         const gen = envx.board && envx.board.branch === branch && envx.board.rank === rank ? envx.board : null;
+        // .287 (GPT-287-01): on a way that may pass midnight the notices he would read there are those of the day he gets
+        // there, unknown before his arrival is confirmed (runtime.js boardFor asks the generator for none): no notice of the
+        // day he set out, no empty board; that day's board goes up at his first turn in the hall (runtime.js arrivalBoard)
+        if (ahead && !sameDay(s, ctx.auth.timeCap)) {
+            if (gen?.listings?.length) postBoard(s, content, gen, emit, { expire: true }); // today's, world stock only
+            return { status: 'refused', reason: 'arrival day unconfirmed', line: 'READS the board, when he reaches the Guild hall — NOT CONFIRMED: his way may end on a later day, and the notices of the day he gets there are not confirmed before his arrival is. Tell no notice, title, client, goal, reward or number of notices, and do not describe the board as empty, thin, cleared or closed; he can read it once he is there.' };
+        }
         if (gen?.listings?.length) {
             // Prototype C (4.3.0-c.6): the first reading of a new day finds a new board; the notices nobody took came
             // down (expired: remembered, no longer to be taken). A board that could not be renewed is not taken down

@@ -49,7 +49,7 @@ import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION } from './extract.js';
 import { boardRequest, parseBoard, bookBoard, postBoard, startBoard, BOARD_VERSION, COUNT_BOARD_PROFILE, VARIABLE_BOARD_PROFILE } from './guild.js';
 import { extractionFailedEvents } from './world.js';
-import { hallOf, settlementOf, membership, boardKey, today, listingsOf, supportedRanks, placeName, approachingHere } from './domain.js';
+import { hallOf, settlementOf, sameSettlement, membership, boardKey, today, sameDay, listingsOf, supportedRanks, placeName, approachingHere } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
 import { finalizeGrowth, growthDrafts, activationsOf, after } from './growth.js';
 import { FORGE_VERSION, forgeRequest, parseForge, passiveForgeRequest, parsePassiveForge } from './forge.js';
@@ -581,7 +581,8 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
         step = sequence.next(receipt);
     }
     const t = step.value;
-    // .287 (QUEST-06): the day's board of the hall his way leads to is up before the story tells his arrival (arrivalBoard)
+    // .287 (QUEST-06): the day's board of the hall his way leads to is up before the story tells his arrival; GPT-287-01:
+    // where that day was not certain, before the story goes on in the hall he reached (arrivalBoard)
     const arrival = !board && !t.command && t.state ? arrivalBoard(t.state, content, t.outcome, { variable: boardVariable }) : null;
     const posted = arrival ? await generateBoard(llm, t.state, content, arrival, boardPrior) : null;
     if (!isCurrent()) return actionRefused(inputHash,'Die Eingabe wurde geändert.');
@@ -758,8 +759,14 @@ export function boardFor(state, content, commands, { c = false, variable = true 
     if (!read) return null;
     let hall = hallOf(state, state.scene.at);
     if (!hall) {
-        const go = commands.filter((c) => c.type === 'go' && c.seq < read.seq && typeof c.to === 'string').map((c) => hallOf(state, c.to)).filter(Boolean).at(-1);
-        hall = go || null;
+        const gos = commands.filter((x) => x.type === 'go' && x.seq < read.seq && typeof x.to === 'string');
+        hall = gos.map((x) => hallOf(state, x.to)).filter(Boolean).at(-1) || null;
+        // .287 (GPT-287-01): a way there that may pass midnight (the caps its GO handler gives these ways) reads the board
+        // of the day he gets there, unknown before his arrival is confirmed: none of the day he sets out (commands.js
+        // board.read), no call for it
+        const t = content.rules.time;
+        const cap = Math.max(t.default_cap_min, ...gos.map((x) => !state.places?.[x.to] ? t.unknown_place_cap_min : sameSettlement(state, x.to, state.scene.at) ? t.default_cap_min : t.travel_cap_min));
+        if (hall && c && !sameDay(state, cap)) return null;
     }
     if (!hall) return null;
     return boardNeed(state, content, hall, read.rank || membership(state)?.rank || 'Novice', { c, variable });
@@ -768,28 +775,42 @@ export function boardFor(state, content, commands, { c = false, variable = true 
 /**
  * .287 (QUEST-06, GPT-U26-01/04): the day's board of the Guild hall this turn's authorized way leads to, posted before
  * the arrival is told – whatever way he goes there (his words, the HUD, #go, a goal he continues: the GO handler's own
- * resolution, outcome.auth.gos), never for a hall he is in already or a premises not yet a branch (guild_candidate).
- * The day is the day he arrives: only where nothing this reply may tell (its time cap) passes midnight; otherwise his
- * reading on the day he is there posts it, once. One generation at most, and none where this turn posts a board anyway.
+ * resolution, outcome.auth.gos), never for a premises not yet a branch (guild_candidate). The day is the day he arrives:
+ * only where nothing this reply may tell (its time cap) passes midnight.
+ * .287 (GPT-287-01): otherwise his confirmed arrival decides – the hall he stands in at this turn (an arrival an earlier
+ * reply confirmed, over midnight or at a hall known only once he got there, or a day that turned while he was there)
+ * gets the board of the day before the story goes on there, unless this turn's way leads him out of it. No reading needed,
+ * none shown. One generation at most, and none where this turn posts a board anyway or today's stands.
  * @param s the state after this turn's engine steps (a registration in the same message counts)
  */
 export function arrivalBoard(s, content, outcome, { variable = true } = {}) {
     if (!outcome || rulesetOf(s) < 2) return null;
-    const go = (outcome.auth?.gos || []).filter((g) => g.hall && typeof g.to === 'string' && hallOf(s, g.to)).at(-1);
+    const rank = membership(s)?.rank || 'Novice';
+    const here = hallOf(s, s.scene.at);
+    const gos = outcome.auth?.gos || [];
+    const go = gos.filter((g) => g.hall && typeof g.to === 'string' && hallOf(s, g.to)).at(-1);
     const hall = go ? hallOf(s, go.to) : null;
-    if (!hall || hallOf(s, s.scene.at) === hall) return null;
-    const cap = Number.isFinite(outcome.auth?.timeCap) ? outcome.auth.timeCap : content.rules.time.default_cap_min;
-    if (today({ clock: { minute: s.clock.minute + cap } }) !== today(s)) return null;
-    const need = boardNeed(s, content, hall, membership(s)?.rank || 'Novice', { c: true, variable });
-    return need ? { ...need, arrival: true } : null;
+    if (hall && hall !== here) {
+        const cap = Number.isFinite(outcome.auth?.timeCap) ? outcome.auth.timeCap : content.rules.time.default_cap_min;
+        const need = sameDay(s, cap) ? boardNeed(s, content, hall, rank, { c: true, variable, auto: true }) : null;
+        return need ? { ...need, arrival: true } : null;
+    }
+    if (!here || gos.some((g) => typeof g.to !== 'string' || hallOf(s, g.to) !== here)) return null;
+    const need = boardNeed(s, content, here, rank, { c: true, variable, auto: true });
+    return need ? { ...need, arrival: true, standing: true } : null;
 }
 
-/** The generator's need for a hall's board of one rank, or null where today's is posted (or the rank has none here). */
-function boardNeed(state, content, hall, rank, { c = false, variable = true } = {}) {
+/**
+ * The generator's need for a hall's board of one rank, or null where today's is posted (or the rank has none here).
+ * auto (.287 GPT-287-01): the engine's own try (arrivalBoard) – none where it failed today already (domain.js
+ * guild.tried); a reading asks again.
+ */
+function boardNeed(state, content, hall, rank, { c = false, variable = true, auto = false } = {}) {
     const branch = settlementOf(state, hall);
     if (!supportedRanks(state, content, branch).includes(rank)) return null;
     const board = state.guild.boards[boardKey(branch, rank)];
     if (board && board.day >= today(state)) return null;
+    if (auto && (state.guild.tried?.[boardKey(branch, rank)] ?? 0) >= today(state)) return null;
     const size = content.rules.guild.board?.size ?? 5;
     // Prototype C (4.3.0-c.6): a new day's board is a new board: five notices, none of yesterday's (src/v4/commands.js
     // board.read retires those), booked whole or not at all (generateBoard)
@@ -876,7 +897,7 @@ export async function generateBoard(llm, state, content, need, prior = null) {
 function boardRecord(board) {
     if (!board) return undefined;
     return { branch: board.branch, rank: board.rank, ms: board.ms, failed: board.failed || undefined, ...(board.failed && board.minimum ? {manualRetry:true} : {}), listings: board.listings.length, ...(board.calls?.length ? { llm: board.calls } : {}),
-        ...(board.arrival ? { arrival: true } : {}), ...(board.reused ? { reused: true } : {}), ...(!board.failed && board.answers?.length ? { req: board.req, answers: board.answers } : {}) };
+        ...(board.arrival ? { arrival: true } : {}), ...(board.standing ? { standing: true } : {}), ...(board.reused ? { reused: true } : {}), ...(!board.failed && board.answers?.length ? { req: board.req, answers: board.answers } : {}) };
 }
 
 /** .287 (QUEST-06): the board posted on his way to its hall joins this turn's record before its outcome (postBoard). */
@@ -884,7 +905,8 @@ function postArrival(t, content, board) {
     const events = [];
     const emit = (e) => { applyEvent(t.state, e); events.push(e); };
     if (board.listings?.length) postBoard(t.state, content, board, emit);
-    else emit({ t: 'board.failed', d: { branch: board.branch, rank: board.rank, error: board.failed } }); // on record for #audit
+    // on record for #audit; GPT-287-01: tried once that day (domain.js), the reading asks again
+    else emit({ t: 'board.failed', d: { branch: board.branch, rank: board.rank, error: board.failed, arrival: true, day: board.day } });
     const at = t.events.findLastIndex((e) => e.t === 'outcome.recorded');
     t.events.splice(at < 0 ? t.events.length : at, 0, ...events);
 }

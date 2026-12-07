@@ -1651,13 +1651,14 @@ const HANDLERS = {
             const focus = String(c.what || c.quote || 'the area');
             const actor = s.entities.pc?.sheet ? effectiveStats(s.entities.pc.sheet, content).PER ?? 5 : 5;
             const opposition = content.rules.checks?.difficulty_scores?.moderate ?? 6;
-            const check = before?.open || resolveCheck(envx.dice, { label: `Search: ${c.what || 'the area'}`, actor, opposition });
+            const resumed = before?.open && before.turn === s.turn - 1 && !ctx.resolutions.length ? before : null;
+            const check = resumed?.open || resolveCheck(envx.dice, { label: `Search: ${c.what || 'the area'}`, actor, opposition });
             // .287 (GPT-287-03): a hunt (pulse.js huntSearch) is one from its first try: besides the beings it seeks it finds
             // only what its own other words name (besides: a combined search, "the serpents and the old snare"), never the
             // first hidden thing of the place; a hunt that goes on (huntOn) finds none of them, the place being unchanged
             const besides = envx.c && huntSearch(s, content, place, focus) ? besidesSought(s, content, focus, place) : null;
             // Patch 6: a hidden feature of this place the search finds is found, by the engine (what it is, not a hint)
-            const freshFind = envx.c && check.success && !huntOn && !before?.open;
+            const freshFind = envx.c && check.success && !huntOn && !resumed;
             const pick = freshFind ? searchFinds(s, place, focus, { only: besides }) : null;
             // Patch 7: or a hidden way from here (src/v4/dungeon.js): the one his search names first (a hunt: only that one)
             const way0 = freshFind ? hiddenWayFinds(s, place, besides || keyOf(focus)) : null;
@@ -1685,7 +1686,7 @@ const HANDLERS = {
             const record = {
                 what: String(c.what || 'search the area').slice(0, 80), stat: 'PER', actor: check.actor_score,
                 opposition: check.opposition, chance: check.chance, roll: check.roll, success: check.success,
-                claimed: check.success, by: 'engine', seq: c.seq, ...(before?.open ? { resumed: before.turn } : {}),
+                claimed: check.success, by: 'engine', seq: c.seq, ...(resumed ? { resumed: resumed.turn } : {}),
                 ...(envx.c ? { search: true, at: place, focus: keyOf(focus), found: found?.id || way?.id || anchored?.ref || contact || null, ...(hunting ? { hunt_population: hunting } : {}), ...(contact ? { contact } : {}), sig: placeState(s, place) } : {}),
             };
             out({ t: 'check.recorded', d: record });

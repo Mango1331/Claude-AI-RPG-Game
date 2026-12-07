@@ -59,8 +59,11 @@ test('a search at a later destination never cancels the independent window and m
 });
 
 const original = (i) => JSON.parse(F.answers[i].content);
-const playSearch = (report, chat = base, story = F.chat[24].mes) => playTurn(chat, F.chat[23].mes, story, {
-    plan: [F.answers[31]], extract: [EXTRACT(report)],
+// The unmodified M23 is the strict prebooked hunt in variant D. The alternative below
+// deliberately searches for either the live animal or its tracks and still allows both outcomes.
+const free = search(1, 'ditch serpents or their tracks');
+const playSearch = (report, chat = base, story = F.chat[24].mes) => playTurn(chat, free.quote, story, {
+    plan: [PLAN([free])], extract: [EXTRACT(report)],
 });
 const result = (turn) => rec(turn.chat[turn.x]).events.find((e) => e.t === 'search.outcome')?.d;
 const onlyTime = () => ({ ...original(33), deltas: original(33).deltas.filter((d) => d.type === 'time') });
@@ -97,10 +100,64 @@ test('a grounded sign and remote sighting can carry the next action without an a
 });
 
 test('no extractor answer leaves only the already executed free success open, without materialising a target', async () => {
-    const t = await playTurn(base, F.chat[23].mes, F.chat[24].mes, { plan: [F.answers[31]], extract: [] });
+    const t = await playTurn(base, free.quote, F.chat[24].mes, { plan: [PLAN([free])], extract: [] });
     const record = rec(t.chat[t.x]);
     assert.equal(record.extraction.status, 'failed');
     assert.equal(result(t)?.kind, 'open');
     assert.equal(foldChat(t.chat).state.searches.at(-1).open.roll, 6);
     assert.equal(record.events.some((e) => e.t === 'entity.created'), false);
+});
+
+
+test('the original one-object hunt has its prebooked result even when extraction fails', async () => {
+    const t = await playTurn(base, F.chat[23].mes, F.chat[24].mes, { plan: [F.answers[31]], extract: [] });
+    const check = rec(t.chat[t.u]).events.find(e => e.t === 'check.recorded' && e.d.search).d;
+    assert.ok(check.contact && check.found === check.contact);
+    assert.ok(foldChat(t.chat).state.scene.present.includes(check.contact));
+    assert.equal(result(t), undefined);
+});
+
+const scout = (seq, name) => ({ seq, type: 'person.new', ref: name.toLowerCase(), name, role: 'scout', desc: ['a scout in grey'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' });
+const scouts = [scout(1, 'Ansel'), scout(2, 'Merrin')];
+const meeting = 'Two scouts stand at the edge of the pool. The first says, "I am Ansel." The second says, "I am Merrin."';
+const lookup = (chat, what, story, deltas, link = {}) => {
+    const step = search(1, what);
+    return playTurn(chat, step.quote, story, { plan: [PLAN([step])], extract: [EXTRACT({ expected: { 1: { minutes: 0, done: true, ...link } }, deltas })] });
+};
+
+test('a search for scouts can find both; an explicit receipt for one can identify just that one', async () => {
+    const group = await lookup(base, 'scouts', meeting, scouts);
+    assert.deepEqual(result(group), { seq: 1, turn: 12, at: culvert, focus: ['scouts'], kind: 'contact', refs: ['npc.ansel', 'npc.merrin'] });
+    assert.deepEqual(foldChat(group.chat).state.searches.at(-1).result, { kind: 'contact', refs: ['npc.ansel', 'npc.merrin'] });
+    const one = await lookup(base, 'scouts', meeting, scouts, { result_delta: 2 });
+    assert.equal(result(one)?.ref, 'npc.merrin');
+});
+
+test('an accepted encounter with a different scout cannot answer a search for a known individual', async () => {
+    const group = await playTurn(base, 'I say hello to the scouts.', meeting,
+        { plan: [PLAN([])], extract: [EXTRACT({ expected: {}, deltas: scouts })] });
+    assert.ok(foldChat(group.chat).state.scene.present.includes('npc.ansel'));
+    const wrong = await lookup(group.chat, 'Ansel', 'Merrin looks up and greets Alaric.',
+        [{ seq: 1, type: 'aware', who: 'npc.merrin', level: 'aware', evidence: 'Merrin looks up and greets Alaric.' }], { result_delta: 1 });
+    assert.ok(rec(wrong.chat[wrong.x]).events.some(e => e.t === 'scene.awareness' && e.d.id === 'npc.merrin'));
+    assert.equal(result(wrong)?.kind, 'open');
+});
+
+test('a scout met and seen leaving is a historical sighting; the next scene cannot act on her as present', async () => {
+    const story = 'Merrin, the scout, stands by the trail and raises her hand. She says her name is Merrin. Merrin leaves for home.';
+    const t = await lookup(base, 'Merrin', story, [scout(1, 'Merrin'), { seq: 2, type: 'leave', who: 'npc.merrin', evidence: 'Merrin leaves for home.' }]);
+    assert.ok(rec(t.chat[t.x]).events.some(e => e.t === 'scene.left' && e.d.id === 'npc.merrin'));
+    assert.ok(!foldChat(t.chat).state.scene.present.includes('npc.merrin'));
+    assert.equal(result(t)?.kind, 'sighting');
+    assert.equal(result(t)?.ref, 'npc.merrin');
+});
+
+test('an open success belongs to its next explicit continuation; another intervening decision does not carry its die forward', async () => {
+    const first = await playSearch(onlyTime());
+    assert.equal(result(first)?.kind, 'open');
+    const other = await lookup(first.chat, 'a bronze button', 'Alaric searches the bank again.', []);
+    const resumed = await playSearch(onlyTime(), other.chat);
+    const check = rec(resumed.chat[resumed.u]).events.find(e => e.t === 'check.recorded' && e.d.search);
+    assert.ok(check);
+    assert.equal(check.d.resumed, undefined);
 });

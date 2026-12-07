@@ -1,3 +1,4 @@
+import { truth } from '../knowledge.js';
 import { keyOf } from './features.js';
 import { sceneRelation } from './movement.js';
 import { searchSought, focusNames } from './pulse.js';
@@ -20,17 +21,20 @@ export function missingSearchResults(state) {
         .map((c) => ({ t: 'search.outcome', d: { seq: c.seq, turn: state.turn, at: c.at, focus: c.focus || keyOf(c.what), kind: 'open', open: openRoll(c) } }));
 }
 
-function candidate(e, delta, state, before, content, observer, prose) {
+function candidate(e, delta, state, before, content, observer, prose, present) {
     const d = e.d;
     if (e.t === 'scene.entered' || e.t === 'scene.awareness' || e.t === 'scene.position' || e.t === 'entity.created') {
         const ref = e.t === 'entity.created' ? d.entity.id : d.id;
         const person = state.entities[ref];
-        if (ref === 'pc' || !person || !['npc', 'creature'].includes(person.kind) || person.status === 'dead') return null;
+        if (ref === 'pc' || !person || !['npc', 'creature'].includes(person.kind)) return null;
         const seen = delta.present === false;
         if (seen) {
             if (!narratedEvent(prose, delta.across || delta.evidence).ok) return null;
-        } else if (e.t === 'entity.created' || !state.scene.present.includes(ref)) return null;
-        return { kind: seen ? 'sighting' : 'contact', ref, names: [person.species, person.known_name ?? person.name, person.role], creature: person.kind === 'creature' };
+        } else if (e.t === 'entity.created' || !present) return null;
+        // Someone seen here may then leave or die. Preserve the sighting without promising a live contact for the next turn.
+        const here = !seen && person.status !== 'dead' && state.scene.present.includes(ref);
+        const role = person.kind === 'npc' ? truth(state, ref, 'occupation').find(f => (f.visibility || 'public') === 'public')?.o : null;
+        return { kind: here ? 'contact' : 'sighting', ref, names: [person.species, person.known_name ?? person.name, role], role, creature: person.kind === 'creature' };
     }
     if (e.t === 'thread.set') {
         const t = d.thread;
@@ -54,7 +58,7 @@ export function finishSearches(trace, before, state, content, answer, conditiona
     for (const [index, e] of events.entries()) {
         const origin = trace.origins.get(e);
         if (!origin || !reports.get(origin.seq)) continue;
-        const item = candidate(e, reports.get(origin.seq), state, before, content, origin.at, prose);
+        const item = candidate(e, reports.get(origin.seq), state, before, content, origin.at, prose, origin.present);
         if (item) witnessed.push({ ...item, ...origin, index });
     }
     const possible = [];
@@ -66,12 +70,14 @@ export function finishSearches(trace, before, state, content, answer, conditiona
         const quarry = searchSought(before, content, c.what, c.at).flatMap((q) => q.population ? [state.places[q.population].population.species]
             : (state.quests?.[q.contract]?.objectives || []).filter((o) => o.what).map((o) => o.what));
         const want = keyOf(c.what);
+        const people = Object.values(before.entities).filter(e => e.kind === 'npc' && want.includes(keyOf(e.known_name ?? e.name ?? '')[0]));
         const matches = witnessed.filter((w) => {
             if (w.index <= since || !sceneRelation(state, content, c.at, w.at)?.scene || (cited != null && cited !== w.seq)) return false;
             const words = w.names.filter(Boolean).join(' ');
+            if (people.length && (w.kind === 'contact' || w.kind === 'sighting')) return people.some(e => e.id === w.ref);
             if (quarry.length && (w.creature || w.kind === 'lead')) return quarry.some((q) => focusNames(content, words, q));
             // A time receipt, a bystander, an unrelated earlier search or merely having someone in the catalog is insufficient.
-            return (!quarry.length && cited === w.seq) || keyOf(words).some((key) => want.includes(key));
+            return (!quarry.length && cited === w.seq) || (w.role && focusNames(content, c.what, w.role)) || keyOf(words).some((key) => want.includes(key));
         });
         possible.push({ c, matches });
     }
@@ -80,10 +86,14 @@ export function finishSearches(trace, before, state, content, answer, conditiona
         const distinct = matches.filter((w) => !possible.some((other) => other.c !== c && other.matches.some((x) => x.ref === w.ref)));
         const result = distinct.find((w) => w.kind === 'contact') || distinct[0];
         const d = { seq: c.seq, turn: state.turn, at: c.at, focus: c.focus || keyOf(c.what), kind: result?.kind || 'open' };
-        if (result) d.ref = result.ref;
-        else {
+        if (result) {
+            // One search may genuinely turn up several people. Keep all equally actionable handles without choosing for the player.
+            const refs = [...new Set(distinct.filter(w => w.kind === result.kind).map(w => w.ref))];
+            if (refs.length === 1) d.ref = result.ref;
+            else d.refs = refs;
+        } else {
             d.open = openRoll(c);
-            notices.push(`SEARCH RESULT OPEN — ${c.what}: the search succeeded, but its concrete result is unconfirmed. Keep the existing scene; following up this same search here keeps its successful roll.`);
+            notices.push(`SEARCH RESULT OPEN — ${c.what}: the search succeeded, but its concrete result is unconfirmed. Keep the existing scene; following up this same search here as the next action keeps its successful roll.`);
         }
         emit({ t: 'search.outcome', d });
     }

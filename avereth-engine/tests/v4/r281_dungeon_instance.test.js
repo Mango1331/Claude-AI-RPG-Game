@@ -104,6 +104,8 @@ test('ENT-346 B1/V5: after a flight the survivor stays where he left it: named i
         for (const id of survivors) { assert.ok(!s.scene.present.includes(id)); assert.equal(s.entities[id].left.at, S1); }
         // the same room: the extractor's catalog names the roster here (until .280: only in the turn of a placement)
         const here = catalogLines(s, { extractor: true }).join('\n');
+        assert.match(here, /enter.{0,90}existing ID/i);
+        assert.match(here, /position.{0,90}distance/i);
         assert.ok(survivors.every((id) => here.includes(id)) && here.includes(`ENGINE ENCOUNTER ${bones.ref}`), `until .280: the survivor is not in the catalog where he left it\n${here}`);
         // out to the gate and back into that room: the walk goes to the encounter (until .280: "holds no foe")
         await walk(g, CATA, { text: '*I go back out to the chapel*', prose: 'The chapel.' });

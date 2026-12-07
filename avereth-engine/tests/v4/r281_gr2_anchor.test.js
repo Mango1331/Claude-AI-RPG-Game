@@ -108,6 +108,9 @@ test('Nr. 2/18 (§3.3, N12, GPT-D-02): the thing to recover he wears is his: the
     await withForce(QUIET, async () => {
         const g = await member(board(SWORD));
         const { q, ref } = await takenAndThere(g, SWORD.title);
+        const beforeFind = Guild.contractShortLine(g.state(), content, q);
+        assert.match(beforeFind, /first discovery.*the old mill ruin/i);
+        assert.ok(!beforeFind.includes(ref));
         await foundAndTaken(g, 'the miller\'s heirloom sword', ref);
         // he puts it on: the equip handler holds it as consumed 'equipped'
         await say(g, '*I strap the heirloom sword on*', { type: 'equip', object: ref, slot: null, quote: 'I strap the heirloom sword on' });

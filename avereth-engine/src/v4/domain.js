@@ -25,6 +25,7 @@
 import { clone, normText, hash32 } from '../util.js';
 import { applyLivingEvent, clearTarget } from './living.js';
 import { applyAnchorEvent } from './anchors.js';
+import { paidServiceQuote } from './trade.js';
 
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 /** Which parent a place may have (plan §6.1). */
@@ -447,6 +448,8 @@ export function applyDomainEvent(state, e) {
                     throw new Error(`payment card ${d.id} is no longer the one that was paid`);
                 if (open.turn !== state.turn || open.at !== state.scene.at || !state.scene.present.includes(open.seller) || state.entities[open.seller]?.status === 'dead')
                     throw new Error(`payment card ${d.id} is no longer payable here`);
+                const quote = d.status === 'accepted' && paidServiceQuote(state, open);
+                if (quote) quote.status = 'accepted';
             }
             state.decisions = state.decisions.filter((x) => x.id !== d.id);
             break;

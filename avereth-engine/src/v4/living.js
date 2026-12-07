@@ -1353,12 +1353,14 @@ export function catalogLines(s, { extractor = false } = {}) {
     } else {
         L.push('Entering the first chamber from the threshold or walking onward on this level is go with to:{new:"on"}. Descending to a LOWER level requires the actual stairs.');
     }
+    const knownRoster = (slot, only) => 'ENGINE ENCOUNTER '+slot.ref+': '+encounterRoster(s,slot,only)
+        + '. For each living member the reply shows with Alaric here, report enter with its existing ID if absent, and position when the reply establishes its distance. Use no new group.';
     const listed = new Set();
     if (extractor && x.ahead?.turn === s.turn) {
         for (const a of [x.ahead, x.ahead.next].filter(Boolean)) {
             const sl = x.run.floors[a.floor]?.slots.find((y) => y.id === a.slot);
             // PULSE package B: a wandering minion comes to him where he is, it is not met where he arrives
-            if (sl?.entities.length && encounterRoster(s, sl)) { listed.add(sl.ref); L.push('ENGINE ENCOUNTER '+sl.ref+': '+encounterRoster(s,sl)+'. Use existing IDs; no new group.'); }
+            if (sl?.entities.length && encounterRoster(s, sl)) { listed.add(sl.ref); L.push(knownRoster(sl)); }
             else if (sl && !slotMet(sl) && !resolved(s, sl)) L.push(`ENGINE ENCOUNTER (level ${a.floor}): when the reply shows ${sl.name ? titled(sl.name) : `the ${sl.species}${sl.count > 1 ? 's' : ''}`} ${a.wander ? 'coming to him here' : 'where he arrives'}, report creature.new ref "${sl.ref}", species "${sl.species}", anchor "${sl.anchor}", count ${sl.count}`);
         }
     }
@@ -1370,7 +1372,7 @@ export function catalogLines(s, { extractor = false } = {}) {
             for (const o of openEncountersAt(s, root, place)) {
                 if (listed.has(o.slot.ref)) continue;
                 listed.add(o.slot.ref);
-                L.push('ENGINE ENCOUNTER '+o.slot.ref+': '+encounterRoster(s,o.slot)+'. Use existing IDs; no new group.');
+                L.push(knownRoster(o.slot, o.ids));
             }
         }
     }

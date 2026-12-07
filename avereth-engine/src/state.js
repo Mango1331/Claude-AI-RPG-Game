@@ -535,7 +535,7 @@ export function applyEvent(state, e) {
         case 'check.recorded':
             state.last.check = clone(d);
             // Patch 6: what he searched for where, so the same search is not rolled again (src/v4/features.js)
-            if (d.search) state.searches = [...(state.searches || []), { at: d.at, focus: d.focus || [], tool: d.tool || null, success: d.success, turn: state.turn, minute: state.clock.minute, found: d.found || null, sig: d.sig ?? null }].slice(-40);
+            if (d.search) state.searches = [...(state.searches || []), { at: d.at, focus: d.focus || [], tool: d.tool || null, success: d.success, turn: state.turn, minute: state.clock.minute, found: d.found || null, sig: d.sig ?? null, ...(d.hunt_population ? { hunt_population: d.hunt_population } : {}) }].slice(-40);
             // 9C completion (src/v4/passive_growth.js deedEvidence): a check of his core stat the engine itself rolled and he
             // passed, on a feature (one made harmless, a hidden one found, a hazard avoided): the last few, ruleset 2 only
             if (Number(state.meta?.ruleset) >= 2 && d.by === 'engine' && d.success && DEED_STATS.has(d.stat) && (d.feature || d.found) && d.difficulty !== 'trivial') {

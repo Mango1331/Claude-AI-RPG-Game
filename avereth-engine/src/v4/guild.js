@@ -288,7 +288,7 @@ export function proofText(q) {
 export function defeatTally(s, content, q) {
     const since = (q.history || []).find((h) => h.status === 'active')?.turn ?? 0;
     const status = (e) => truth(s, e.id, 'status')[0];
-    const beings = Object.values(s.entities).filter((e) => e.kind === 'creature' || e.kind === 'npc');
+    const beings = Object.values(s.entities).filter((e) => !e.source?.found_dead && (e.kind === 'creature' || e.kind === 'npc'));
     const dead = beings.filter((e) => status(e)?.o === 'dead' && (status(e).since?.turn ?? 0) >= since);
     const fled = (q.count_rule ? q.count_rule === 'killed_or_fled' : drivesOff(content, q)) ? beings.filter((e) => status(e)?.o !== 'dead' && e.fled && (e.fled.turn ?? 0) >= since) : [];
     const same = sameKinds(content);

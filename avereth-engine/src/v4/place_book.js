@@ -86,7 +86,7 @@ export function dungeonByHeadWord(s, name, from) {
     });
     return hits.length === 1 ? hits[0].id : hits.length > 1 ? { ambiguous: hits.map((p) => p.id) } : null;
 }
-const LOCATIVE = /^(?:behind|beside|by|near|at|on|in|off|past|beyond|under|below|above|over|along|across|outside|opposite|between|(?:north|south|east|west)(?:east|west)? of)\b/;
+export const LOCATIVE = /^(?:behind|beside|by|near|at|on|in|off|past|beyond|under|below|above|over|along|across|outside|opposite|between|(?:north|south|east|west)(?:east|west)? of)\b/;
 const GATE_WORDS = new Set(['mouth', 'entrance', 'gate', 'gates', 'door', 'doors', 'opening', 'cleft', 'portal']);
 
 /**

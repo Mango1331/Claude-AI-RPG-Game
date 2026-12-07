@@ -256,7 +256,7 @@ function oneCreature(content, text) {
  * @param {object} [opts] msg = chat index of the reply; prose = the reply's text (names written in it)
  * @returns {{events: object[], accepted: string[], rejected: {item: any, reason: string}[], corrections: string[]}}
  */
-export function reportToEvents(report, state, content, { msg = null, prose = '', idTag = '' } = {}) {
+export function reportToEvents(report, state, content, { msg = null, prose = '', idTag = '', foundBody = false } = {}) {
     const events = [];
     const accepted = [];
     const rejected = [];
@@ -396,6 +396,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         const said = n.name ? normText(n.name) : '';
         const namesake = n.newcomer && bearer && said && (said === bearer || said.startsWith(`${bearer} `) || bearer.split(' ').includes(said));
         const existing = (namesake ? null : byRef) || (n.name && !joins && !n.newcomer ? resolve(n.name) : null);
+        if (foundBody && existing) { reject(n, 'a discovered body cannot replace an existing identity'); continue; }
         if (existing && existing !== 'pc' && state.entities[existing]) {
             newRefs.set(normText(n.ref), existing);
             placed.add(existing);
@@ -431,7 +432,12 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         // characters, as a person's traits), so a body part told after the 40 characters of a descriptor ("…, a heavy rack
         // of antlers") is still its own; the short descriptors stay as they are for its identity
         const look = n.traits ? String(n.traits) : kind === 'creature' && Array.isArray(n.desc) ? n.desc.filter((x) => typeof x === 'string' && x.trim()).join(', ') : '';
-        const entity = { id, kind, name, ...(npcRef ? {source_ref:n.ref} : {}), descriptors: desc, traits: look ? look.slice(0, 240) : '', status: 'alive', location: state.scene.location, created: at, source: src, card: {} };
+        const entity = { id, kind, name, ...(npcRef ? {source_ref:n.ref} : {}), descriptors: desc, traits: look ? look.slice(0, 240) : '', status: foundBody ? 'dead' : 'alive', location: state.scene.location, created: at, source: src, card: {} };
+        if (foundBody) {
+            entity.at = state.scene.at;
+            entity.source_ref = n.ref;
+            entity.source = { ...src, found_dead: true };
+        }
         // Test 5 run: "Sergeant Hobb" and "Wick" came in "new" a reply before the story said their names (Testrun 2:
         // "Bram" was said five turns before "Fenn"); the player's views (combat target labels, HUD) show only the
         // part said so far, or the look (knowledge.js playerLabel). Only a person's proper name: a creature's "name"
@@ -596,7 +602,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         const fact = evs.find((e) => e.t === 'fact.asserted')?.d.fact;
         // a person's or creature's entity status is physical (alive/dead); any other "status" stays an ordinary fact
         // (Testrun 4: "registered Guild member, Rank F / Novice" replaced Alaric's "alive")
-        if (fact && p === 'status' && ent(s) && ent(s).kind !== 'location' && LIFE_STATUS.has(normText(o))) {
+        if (fact && p === 'status' && ent(s) && ent(s).kind !== 'location' && !ent(s).source?.found_dead && LIFE_STATUS.has(normText(o))) {
             events.push({ t: 'entity.status', d: { id: s, status: normText(o) } });
         }
         // a character knows secrets about itself

@@ -214,6 +214,7 @@ const FORMAT_RULES = [
     'quest-ref and object-ref mean the exact matching CATALOG id; use {"new":"..."} only when the thing is genuinely new and that reference type permits it.',
     'A real handover or return of an existing item uses object.move with its catalog ID at the transfer scene, even for a loan or a shorter spoken name. For a requested loan or gift set expected.taken true only on receipt and move that ID. For an offer alone omit the receipt or report false, and no move. Record voluntary receipt, actual quantity and holder; identify a different source for a second namesake. A TAKE boolean alone does not identify a loan. For a newly created object use object.new {name:"bread",holder:"npc.giver",...} then object.move {object:{new:"bread"},to:"pc",...}. object.new has no ref field. Never invent an obj.* id. The new-name reference must identify exactly one earlier created object; otherwise distinguish the actual objects by their established descriptions.',
     'In a multi-place reply use the existing per-delta scene explicitly for events before the last arrival. Example: enter known npc.giver at the starting place; create bread on that giver there; move {new:"bread"} to pc there; arrive at the authorized destination. present means co-presence at that step. Known return: enter with catalog ID/evidence. leave means the NPC departs, not Alaric.',
+    'For a newly discovered body use its ordinary person.new or creature.new with found_dead quoting the observed remains. A body is local scenery, never a kill, opponent or reward. A living, hurt, unconscious, absent or hidden individual is not a found body.',
     'person-ref is a person id from PRESENT or the CATALOG, or the ref of a person.new/creature.new earlier in the same answer.',
     'offer_line is {"what":string,"kind":"goods"|"service","service":"lodging"|"bath"|"laundry"|"meal"|"healing"|"training"|"other"|null,"qty":integer>=1,"price_cp":integer>=0,"said":string|null (the reply\'s words for the price),"effect":"heal"|"restore_mp"|"restore_sta"|null (only for a potion, draught or tonic that restores HP, MP or STA; the engine fixes how much),"teaches":teaches|null,"equipment":boolean|null,"base":string|null,"quality":string|null,"phase":"firm"|"conditional"|"unclear","condition":string|null,"pricing":pricing}.',
     'pricing names the reply\'s words that carry a price: {"basis":"total","quote":"the exact money words that are the price of the whole line or bid"} or {"basis":"unknown"} when the reply names no such total (only a price per piece for several pieces, only part prices, no price). Quote only money words that carry their own coin word ("fifty-six copper", "one hundred fifty copper", "eight silver and four"); currency_quote is null. A bare number ("fifty-six the lot") or an added part ("two more") is no binding total: unknown. A price per piece is the total only of one piece (qty 1). An explicit price for everything ("one hundred fifty for the lot") is the total even after line prices.',
@@ -748,8 +749,11 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
     const invalid = new Map();
     const violations = validate(clean, schema);
     const diagnostics = [];
-    // The optional rank hint has no meaning when empty, including in a rejected receipt.
-    if (Array.isArray(value.deltas)) for (const d of value.deltas) if (d?.individual_rank === null) delete d.individual_rank;
+    // Empty optional introduction details have no meaning, including in a rejected receipt.
+    if (Array.isArray(value.deltas)) for (const d of value.deltas) {
+        if (d?.individual_rank === null) delete d.individual_rank;
+        if (d?.found_dead === null) delete d.found_dead;
+    }
     for (const reason of violations) {
         const entry = /^\$\.deltas\[(\d+)\]/.exec(reason);
         const step = /^\$\.expected\.(\d+)\b/.exec(reason);

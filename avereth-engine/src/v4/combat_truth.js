@@ -56,7 +56,7 @@ export function combatTruth(s, content, chronicle = null, excludedFoes = []) {
     const o = s.last?.outcome;
     const history = chronicle || (o?.kind === 'combat' && o.started ? { records: o.records || [], complete: true } : null);
     const casts = castCounts(history?.records || []);
-    const creatures = Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && e.id !== 'pc');
+    const creatures = Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && e.id !== 'pc' && !e.source?.found_dead);
     const fighters = Object.values(s.entities || {}).filter((e) => e.id !== 'pc' && (e.profile || s.encounter?.combatants?.[e.id]));
     const anchor = (e) => content.anchors.get(e.anchor || e.profile?.anchor);
     const ofKind = (noun) => creatures.filter((e) => namesKind(noun, e.species || e.descriptors?.[0] || '', anchor(e)));

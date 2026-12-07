@@ -134,6 +134,7 @@ export function truth(state, s, p) {
 
 /** Current status of an entity or location: the status fact if one exists, else the entity field, else 'exists'. */
 export function statusOf(state, id) {
+    if (state.entities[id]?.status === 'dead') return 'dead';
     const f = truth(state, id, 'status')[0];
     if (f) return f.o;
     return state.entities[id]?.status || 'exists';

@@ -122,7 +122,8 @@ export const pcActIn = (clause) => PC_ACT_CLAUSE.exec(String(clause || ''))?.[1]
 // "dead" (the extractor gave the dead Wolf A's death to Wolf B), "pc wounded: claw raked deep across his ribs" outlived
 // his full healing, and "pc hunted_and_ate a pair of wood pigeons" made the narrator's meal his decision.
 /** Words that claim life or death. */
-const LIFE_CLAIM = /\b(?:dead|died|dies|killed|slain|slaughtered|lifeless|corpse|carcass|alive|living|survived|unharmed)\b/;
+export const bodyState = text => /\b(?:dead|lifeless|corpse|carcass)\b/.test(words(text));
+const lifeClaim = text => bodyState(text) || /\b(?:died|dies|killed|slain|slaughtered|alive|living|survived|unharmed)\b/.test(text);
 const LIFE_PRED = /^(?:status|alive|dead|is_dead|is_alive|died|killed|slain|health|life|fate)$/;
 /** Alaric's numbers and gear are the engine's (his hit points, mana, stamina, level, what he wears and wields). */
 const PC_MECHANICAL = /^(?:hp|mp|sta|health|hit_points|mana|stamina|level|xp|experience|power_rank|equipped|equips|wears|wearing|is_wearing|wields|wielding|armed_with|dressed_in|clothed_in|naked|unarmed)$/;
@@ -367,7 +368,7 @@ export function firewall(deltas, ctx = {}) {
                 // Patch 3: life and death of whom the engine fights for or against (a creature or person it fixed numbers
                 // for) are the engine's; a claim that contradicts it is refused, one that repeats it is not stored again
                 const life = ctx.lifeOf?.(text(d.s));
-                if (life && (LIFE_PRED.test(p) || LIFE_PRED.test(p.split('_')[0])) && LIFE_CLAIM.test(`${words(d.p)} ${words(d.o)}`)) {
+                if (life && (LIFE_PRED.test(p) || LIFE_PRED.test(p.split('_')[0])) && lifeClaim(`${words(d.p)} ${words(d.o)}`)) {
                     const claim = /\b(?:alive|living|survived|unharmed)\b/.test(`${words(d.p)} ${words(d.o)}`) && !/\b(?:dead|died|killed|slain)\b/.test(words(d.o)) ? 'alive' : 'dead';
                     no(d, 'engine_owned_fact', claim === life ? `${text(d.s)} is ${life} by the engine already; not stored again as a fact` : `${text(d.s)} is ${life} in the engine's state; life and death of a fighter are the engine's`,
                         claim === life ? null : `${ctx.labelOf?.(text(d.s)) || text(d.s)} is ${life}, as the engine has it: the last reply's ${claim === 'dead' ? 'death' : 'survival'} of it did not happen.${life === 'alive' ? ' Only a fight the engine resolves (or a cause the story shows) kills it.' : ''}`);

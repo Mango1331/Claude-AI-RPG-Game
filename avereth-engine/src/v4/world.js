@@ -1,4 +1,5 @@
 import { findIndividual, quarryTrail, reportedQuarry } from './quarry.js';
+import { bodyDiscoveries } from './body_discovery.js';
 import { formatCoin } from '../economy.js';
 import { recordWork, vestQuest } from '../party_rewards.js';
 import { following, partyDecision, bindPartyEquipment } from '../party.js';
@@ -1070,9 +1071,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         return null;
     };
     let calls = 0;
-    const v3 = (report, d) => {
+    const v3 = (report, d, foundBody = false) => {
         calls += 1;
-        const r = reportToEvents(report, s, content, { msg, prose, idTag: `d${d?.seq ?? 0}${calls > 1 ? `_${calls}` : ''}` });
+        const r = reportToEvents(report, s, content, { msg, prose, foundBody, idTag: `d${d?.seq ?? 0}${calls > 1 ? `_${calls}` : ''}` });
         r.events.forEach(emit);
         for (const x of r.rejected) reject(d, 'world_rule', x.reason);
         return r;
@@ -1721,6 +1722,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const mark = boundMark(s, content, step, named);
         return mark ? { id: mark } : null;
     };
+    const bodies = bodyDiscoveries(fw.accept, prose);
     const allowed = new Set(fw.accept);
     // Apply schema rejections at their place in the same chronology as World rejections.
     const rejectedSteps = invalid.slice().sort((a,b) => (a.delta?.seq || 0)-(b.delta?.seq || 0));
@@ -2304,6 +2306,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 break;
             }
             case 'person.new': {
+                if (bodies.has(d)) { discoverBody(d, 'npc'); break; }
                 // NPC E2-A (R3): one person per person.new; a group is scene colour until one of them acts
                 if (cPath && rulesetOf(s) >= 2 && collectivePerson(d.role, d.desc, d.name)) {
                     blockedPeople.add(normText(d.ref || ''));
@@ -2462,7 +2465,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     || normText(d.species) === normText(animal.species))) {
                     const identity = creatureContract(s, content, s.scene.at, d);
                     const referred = idOf(d.ref);
-                    if (d.present === false || identity.why || identity.population !== animal.population_at || d.count !== 1 || d.more
+                    if (bodies.has(d) || d.present === false || identity.why || identity.population !== animal.population_at || d.count !== 1 || d.more
                         || d.life_stage !== animal.life_stage || normText(d.species) !== normText(animal.species)
                         || (s.entities[referred] && referred !== animal.id)) {
                         reject(d, 'hunt_contact', 'the resolved search already identified one particular animal here');
@@ -2473,6 +2476,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     }
                     break;
                 }
+                if (bodies.has(d)) { discoverBody(d, 'creature'); break; }
                 const interior = trueDungeonOf(s,s.scene.at);
                 const reserved = thresholdSlot(s);
                 // An across report can identify the reserved group by its ref, or
@@ -2606,6 +2610,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // such known moment-to-moment predicates, and never a lasting mark ("lost two fingers", a scar): anything
                 // else said during a fight keeps its lifetime, as everything said outside one (review of 4.2.0)
                 const subject = mapRef(d.s);
+                const individual = s.entities[subject];
+                const life = normText(d.o);
+                if (['npc', 'creature'].includes(individual?.kind) && normPredicate(d.p) === 'status'
+                    && ['dead', 'alive'].includes(life) && individual.status !== life) {
+                    reject(d, 'entity_life', 'a free status fact cannot kill or revive an existing individual');
+                    break;
+                }
                 if (d.p === 'share_terms' && s.entities[subject]?.kind==='npc' && s.party?.members[subject]) {
                     reject(d,'party_agreement','Only a booked party agreement establishes binding shares.'); break;
                 }
@@ -3905,6 +3916,43 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      * Prototype C (4.3.0-c.6): the person in this role Alaric met at this place and left there (entity.at): the only one,
      * or of several the one the newcomer's description alone matches (the clerk "with spectacles"); else nobody
      */
+    // A body's first discovery uses the ordinary identity allocator without entering the living
+    // encounter, population, materialisation, kill or loot paths. A later sighting can only
+    // reveal the same body where its own record places it.
+    function discoverBody(d, kind) {
+        const refuse = why => {
+            reject(d, 'body_discovery', why);
+            if (kind === 'creature') blockCreature(d);
+            else if (!s.scene.present.includes(idOf(d.ref))) blockedPeople.add(normText(d.ref));
+        };
+        if (!bodies.get(d) || d.present !== true || s.encounter || d.across || d.unseen || d.threat || (d.count || 1) !== 1) {
+            refuse('the report does not establish one already dead individual at the confirmed scene');
+            return;
+        }
+        const named = kind === 'npc' && d.name ? resolvePersonRef(s, d.name) : null;
+        const byRef = idOf(d.ref) || Object.values(s.entities).find(e => e.source?.found_dead && e.source_ref === d.ref)?.id;
+        if (named?.ambiguous || (byRef && named?.existing && byRef !== named.existing)) {
+            refuse('the reported body has no unique identity');
+            return;
+        }
+        const known = s.entities[byRef || named?.existing];
+        if (known) {
+            if (known.kind !== kind || known.status !== 'dead' || (!s.scene.present.includes(known.id) && known.at !== s.scene.at)) {
+                refuse('an existing individual cannot be killed or relocated by a discovery');
+                return;
+            }
+            refs.set(normText(d.ref), known.id);
+            if (!known.source?.found_dead && !s.scene.present.includes(known.id)) emit({ t:'scene.entered', d:{id:known.id} });
+            return;
+        }
+        const entry = kind === 'npc'
+            ? {ref:d.ref,kind,name:d.name || undefined,anonymous:!d.name,desc:[d.role,...(d.desc || [])],traits:(d.desc || []).join(', ')}
+            : {ref:d.ref,kind,species:d.species,anchor:d.anchor,desc:d.desc || []};
+        const result = v3({new:[{ ...entry, present:false }]}, d, true);
+        const entity = result.events.find(event => event.t === 'entity.created')?.d.entity;
+        if (entity) refs.set(normText(d.ref), entity.id);
+    }
+
     /** A known person's entry into the scene (enter, and E2-A met): the V3 entry, the .158 desk witness, their place. */
     function enterKnown(who, d) {
         v3({ enter: [who] }, d);
@@ -5306,7 +5354,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     function offerLines(d) {
         const seller = idOf(d.seller);
-        if (!seller || seller === 'pc' || !s.scene.present.includes(seller)) { reject(d, 'offer', `the seller ${String(d.seller).slice(0, 40)} is not present`); return; }
+        if (!seller || seller === 'pc' || statusOf(s, seller) === 'dead' || !s.scene.present.includes(seller)) { reject(d, 'offer', `the seller ${String(d.seller).slice(0, 40)} is not present`); return; }
         // Patch 8.1 (live 21.10.2026 10:17: the watchman's own "entry, 10 cp" was paid and no pass followed): at a Living
         // Dungeon's gate, entry is sold only by the gate's own fee, the engine's; his other wares (a torch) stand
         const gateRoot = cPath ? trueDungeonOf(s, s.scene.at) : null;

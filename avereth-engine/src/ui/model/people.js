@@ -21,7 +21,10 @@ export function peopleModel(s, content) {
     const partners = new Set(s.entities?.pc?.sheet ? tradePartners(s) : []);
     const invites = new Set(partyControls(s, content).filter((a) => a.act === 'invite').map((a) => a.ref));
     const carries = s.entities?.pc?.sheet ? carriedObjects(s, content).some((o) => heldUnits(s, o.id) > 0) : false;
-    return (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]).map((id) => {
+    // A body found here has a physical place, but never enters the roster of witnesses and actors.
+    const bodies = Object.values(s.entities || {}).filter(e => e.source?.found_dead && e.at === s.scene?.at);
+    const visible = new Set([...(s.scene?.present || []), ...bodies.map(e => e.id)]);
+    return [...visible].filter((id) => id !== 'pc' && s.entities[id]).map((id) => {
         const e = s.entities[id];
         const dead = statusOf(s, id) === 'dead';
         const hostile = !dead && sideOf(s, id) === 'hostile';

@@ -242,3 +242,14 @@ test('Quill #86 keeps the known clerk’s price at the reached hall, and keeps t
     const elsewhere = await replay({...original,scene:'loc.alderwatch'});
     assert.ok(elsewhere.rejected.some(r=>r.type==='offer' && r.rule==='scene_context'));
 });
+test('The plain extractor catalog and targeted repair advertise the same local stop as the schema', async () => {
+    const {deltaVocabularyText, repairForm} = await import('../../src/v4/extract.js');
+    const {acceptsStop} = await import('../../src/v4/scene_effects.js');
+    const {default:vocab} = await import('../../content/deltas.json',{with:{type:'json'}});
+    const rows = deltaVocabularyText(vocab).split('\n');
+    for (const d of vocab.deltas) {
+        assert.equal(/\bstop:/.test(rows.find(s=>s.startsWith('- '+d.type+' {'))), acceptsStop(d.type), d.type);
+        const repair = repairForm(vocab,{},['$.deltas[0] ('+d.type+'): unexpected property "nonsense"']);
+        assert.equal(/the fields of [^:]+: [^\n;]*"stop"/.test(repair), acceptsStop(d.type), d.type);
+    }
+});

@@ -242,14 +242,22 @@ test('Quill #86 keeps the known clerk’s price at the reached hall, and keeps t
     const elsewhere = await replay({...original,scene:'loc.alderwatch'});
     assert.ok(elsewhere.rejected.some(r=>r.type==='offer' && r.rule==='scene_context'));
 });
-test('The plain extractor catalog and targeted repair advertise the same local stop as the schema', async () => {
-    const {deltaVocabularyText, repairForm} = await import('../../src/v4/extract.js');
-    const {acceptsStop} = await import('../../src/v4/scene_effects.js');
+
+test('The plain extractor requests visit links only for multiple chosen movement steps', async () => {
+    const {extractorRequest, repairForm} = await import('../../src/v4/extract.js');
     const {default:vocab} = await import('../../content/deltas.json',{with:{type:'json'}});
-    const rows = deltaVocabularyText(vocab).split('\n');
-    for (const d of vocab.deltas) {
-        assert.equal(/\bstop:/.test(rows.find(s=>s.startsWith('- '+d.type+' {'))), acceptsStop(d.type), d.type);
-        const repair = repairForm(vocab,{},['$.deltas[0] ('+d.type+'): unexpected property "nonsense"']);
-        assert.equal(/the fields of [^:]+: [^\n;]*"stop"/.test(repair), acceptsStop(d.type), d.type);
+    const request = keys => extractorRequest(vocab, {catalog:'',actions:'',expectedKeys:keys,reply:'They speak at the bank.'}).messages;
+    for (const keys of [{}, {1:'go'}, {1:'go',2:'take'}]) {
+        const [system, user] = request(keys);
+        assert.doesNotMatch(system.content, /stop:integer|"stop":3/);
+        assert.match(user.content, /omit stop/i);
+        assert.doesNotMatch(repairForm(vocab,keys,['$.deltas[0] (aware): unexpected property "bad"']), /"stop"/);
     }
+    const keys = {1:'go',2:'take',3:'go'};
+    const [system,user] = request(keys);
+    assert.equal(system.content, request({})[0].content);
+    assert.match(user.content, /stop.*seq.*arrive|arrive.*seq.*stop/i);
+    assert.match(user.content, /no arrive.*omit stop/i);
+    assert.match(repairForm(vocab,keys,['$.deltas[0] (aware): unexpected property "bad"']), /"stop"/);
+    assert.doesNotMatch(repairForm(vocab,keys,['$.deltas[0] (arrive): unexpected property "bad"']), /"stop"/);
 });

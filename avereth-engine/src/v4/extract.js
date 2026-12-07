@@ -80,7 +80,7 @@ const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // delta vocabulary say more – getting into or out of a building, room or yard, or across to another place, is an arrival at
 // that place, a known place is given by its id only when the reply shows that very place; a known person the reply shows at
 // the reached place is entered after the arrive. No field, schema or answer format changed.
-export const EXTRACTOR_VERSION = 'extract-5.33-codex-stops.2';
+export const EXTRACTOR_VERSION = 'extract-5.33-codex-stops.3';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -198,16 +198,16 @@ function fieldType(spec) {
     return 'string';
 }
 
-const fieldList = (d) => [
-    ...Object.entries(d.fields).map(([k, spec]) => `${k}:${fieldType(spec)}${spec.nullable ? '|null' : ''}`),
-    ...(acceptsStop(d.type) ? ['stop:integer>=0|null'] : []),
-].join(', ');
+const fieldList = (d) => Object.entries(d.fields).map(([k, spec]) =>
+    `${k}:${fieldType(spec)}${spec.nullable ? '|null' : ''}`).join(', ');
+
+const hasSeveralLegs = (expectedKeys) => Object.values(expectedKeys || {}).filter(type => type === 'go').length > 1;
 
 // the schema's constraints in words (the validator checks exactly these); without them the P0 sample run of 27.09. was
 // 26 % valid, with them 100 %
 const FORMAT_RULES = [
     'Fields shown with |null may be omitted when unknown; the engine fills them with null before validation. Other fields are required unless the delta description says otherwise.',
-    'Report physical stops with arrive in story order. In a reply with travel, give each local effect its actual visit in stop: 0 before departure or the seq of the arrive at that visit. Omit stop when the reply stays in one scene. Name scene only for a different location, including a remote sighting. In a Living Dungeon use the authorized section.',
+    'Report physical arrivals and local effects in story order. Name scene only for a different location, including a remote sighting. In a Living Dungeon use the authorized section.',
     // .285 (Fachplan Reise/Ort/Szene §3.6, E1): the side of an arrival, an anchor's place, the step of an arrival, no global scene
     'An arrive at a building, room or interior only when the reply has him inside it; at its door he is at the surrounding place. A new place that is what a MARKS entry showed: realizes = that id. A dungeon\'s access is the dungeon\'s own id. Each stop with arrive in story order; when the reply has several movement steps, give step. Leave the top-level scene null; a delta\'s scene only for a place other than his current stop.',
     'SALES: Report an actual buyer price with bid (buyer, exact item ids and quantities, price, said). expected.sold is only a summary, never an independent payment. A current minimum-price instruction can accept a matching bid; a promise or appraisal is not an actual final bid.',
@@ -219,7 +219,7 @@ const FORMAT_RULES = [
     'When the CATALOG already contains the place, quest or object, copy its id exactly. Never rewrite an id, invent another id for it, or substitute its title/name.',
     'quest-ref and object-ref mean the exact matching CATALOG id; use {"new":"..."} only when the thing is genuinely new and that reference type permits it.',
     'A real handover or return of an existing item uses object.move with its catalog ID at the transfer scene, even for a loan or a shorter spoken name. For a requested loan or gift set expected.taken true only on receipt and move that ID. For an offer alone omit the receipt or report false, and no move. Record voluntary receipt, actual quantity and holder; identify a different source for a second namesake. A TAKE boolean alone does not identify a loan. For a newly created object use object.new {name:"bread",holder:"npc.giver",...} then object.move {object:{new:"bread"},to:"pc",...}. object.new has no ref field. Never invent an obj.* id. The new-name reference must identify exactly one earlier created object; otherwise distinguish the actual objects by their established descriptions.',
-    'stop names an arrive delta, step names a PLAYER ACTION. A person and their aware/position share the visit. Keep transactions in order. present means co-presence there; enter for a known return, leave for an NPC departure.',
+    'step on an arrive names the matching PLAYER ACTION. Keep a person and their aware/position at the same actual visit. Keep transactions in order. present means co-presence there; enter for a known return, leave for an NPC departure.',
     'person-ref is a person id from PRESENT or the CATALOG, or the ref of a person.new/creature.new earlier in the same answer.',
     'offer_line is {"what":string,"kind":"goods"|"service","service":"lodging"|"bath"|"laundry"|"meal"|"healing"|"training"|"other"|null,"qty":integer>=1,"price_cp":integer>=0,"said":string|null (the reply\'s words for the price),"effect":"heal"|"restore_mp"|"restore_sta"|null (only for a potion, draught or tonic that restores HP, MP or STA; the engine fixes how much),"teaches":teaches|null,"equipment":boolean|null,"base":string|null,"quality":string|null,"phase":"firm"|"conditional"|"unclear","condition":string|null,"pricing":pricing}.',
     'pricing names the reply\'s words that carry a price: {"basis":"total","quote":"the exact money words that are the price of the whole line or bid"} or {"basis":"unknown"} when the reply names no such total (only a price per piece for several pieces, only part prices, no price). Quote only money words that carry their own coin word ("fifty-six copper", "one hundred fifty copper", "eight silver and four"); currency_quote is null. A bare number ("fifty-six the lot") or an added part ("two more") is no binding total: unknown. A price per piece is the total only of one piece (qty 1). An explicit price for everything ("one hundred fifty for the lot") is the total even after line prices.',
@@ -269,7 +269,7 @@ export function extractorSystem(vocab) {
     ].join('\n');
 }
 
-export const EXTRACT_PLAIN_FORMAT = 'Return only one JSON object, no prose before or after it, no code fences: {"scene": <optional place-ref>, "expected": {<every key asked>}, "deltas": [{"seq": 1, "type": "<delta>", <required fields; fields marked |null may be omitted when unknown>}]}. For example, after arrive with seq 3, a local enter there has "stop":3.';
+export const EXTRACT_PLAIN_FORMAT = 'Return only one JSON object, no prose before or after it, no code fences: {"scene": <optional place-ref>, "expected": {<every key asked>}, "deltas": [{"seq": 1, "type": "<delta>", <required fields; fields marked |null may be omitted when unknown>}]}.';
 
 export function extractorUser({ catalog, actions, player = null, expectedKeys, vocab, reply }) {
     return [
@@ -280,6 +280,9 @@ export function extractorUser({ catalog, actions, player = null, expectedKeys, v
         `PLAYER ACTIONS (each status is binding: booked actions are done; authorized/conditional actions are not yet completed):\n${actions || 'none'}`,
         '',
         expectedText(vocab, expectedKeys),
+        hasSeveralLegs(expectedKeys)
+            ? 'For this multi-leg action, list each real arrive first, then its local effects. If two visits in this answer need distinguishing, a local effect may name its visit: copy the seq of that arrive into stop, or use 0 for the departure. With no arrive, omit stop. Never put stop on arrive or use a player action number for it.'
+            : 'Use chronological deltas; omit stop. Put local effects at their real place in that order.',
         '',
         `REPLY:\n${reply}`,
         '',
@@ -326,7 +329,7 @@ export function repairForm(vocab, expectedKeys, errors) {
         const spec = d.type && specs.get(d.type);
         if (d.typeless) { notes.push(`deltas[${i}] needs "seq" and "type" (one of the listed delta types), its fields beside them`); continue; }
         if (!spec || (!d.missing.length && !d.unknown.length)) continue;
-        notes.push(`deltas[${i}] (${d.type})${d.missing.length ? ` lacks ${d.missing.map((f) => `"${f}"`).join(', ')}` : ''}${d.missing.length && d.unknown.length ? ';' : ''}${d.unknown.length ? ` has no field ${d.unknown.map((f) => `"${f}"`).join(', ')}` : ''}; the fields of ${d.type}: "seq", "type", ${[...Object.keys(spec.fields || {}), ...(acceptsStop(d.type) ? ['stop'] : [])].map((f) => `"${f}"`).join(', ')}`);
+        notes.push(`deltas[${i}] (${d.type})${d.missing.length ? ` lacks ${d.missing.map((f) => `"${f}"`).join(', ')}` : ''}${d.missing.length && d.unknown.length ? ';' : ''}${d.unknown.length ? ` has no field ${d.unknown.map((f) => `"${f}"`).join(', ')}` : ''}; the fields of ${d.type}: "seq", "type", ${[...Object.keys(spec.fields || {}), ...(hasSeveralLegs(expectedKeys) && acceptsStop(d.type) ? ['stop'] : [])].map((f) => `"${f}"`).join(', ')}`);
     }
     return ` Required form: ${form}.${notes.length ? ` To correct: ${notes.join('; ')}.` : ''} Keep what was valid; invent no field and no event.`;
 }

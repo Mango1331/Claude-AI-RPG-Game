@@ -1,0 +1,4 @@
+3	F	-	Beide Reiseetappen sind gebucht, erst Glassmere und dann die Gildenhalle. Am Endort stehen Brett, Schreiber und die zuvor streitende Abenteurerin zur Verfügung. Der gewählte Folgezug liest das Brett.
+4	F	-	Alle fünf Aushänge stehen im HUD, einschließlich des Katzenauftrags am Clover Mill. Der Spieler wählt diesen im nächsten Zug. Die Frau drängt sich erzählerisch durch die Menge; ein Verlassen der Halle wird nicht ausdrücklich erzählt.
+5	F	protection:vertragsannahme	Die gewählte Katzenjagd bleibt gelistet, weder Vertrag noch Geld sind vor der Registrierung gebucht. Der sichtbare Schreiber bietet einen konkreten Weg; der Spieler stimmt der Gebühr im Folgezug zu.
+6	F	-	Die Registrierungsgebühr ist genau einmal mit 20 Kupfer gebucht (50 auf 30), eine Gildenmarke liegt im Inventar. Der noch gelistete Auftrag kann dem anwesenden Schreiber im Folgezug ausdrücklich zurückgegeben werden.

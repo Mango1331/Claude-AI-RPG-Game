@@ -1,0 +1,125 @@
+{
+  "A0": {
+    "sha": "851f6278268222d7be73aa454c069f900884486c",
+    "sourceVsA0": {
+      "changedFiles": 0,
+      "added": 0,
+      "removed": 0
+    },
+    "testsVsA0": {
+      "changedFiles": 0,
+      "added": 0,
+      "removed": 0
+    },
+    "newSourceFilesVsA0": [],
+    "newSwitchCasesInState": [],
+    "removedSwitchCasesInState": [],
+    "changedModelOrWorldContent": [],
+    "contracts": {
+      "commands.json": {
+        "characters": 38221,
+        "gitBlob": "97c891144819a1ca2cfb8c201bbe40e2fd068c7f"
+      },
+      "deltas.json": {
+        "characters": 79820,
+        "gitBlob": "72c8c9990a7dfe966bb275564181fa1ac8077a6f"
+      }
+    }
+  },
+  "A1": {
+    "sha": "b304f65135f09e7747810c76310e4570aa976042",
+    "sourceVsA0": {
+      "changedFiles": 5,
+      "added": 53,
+      "removed": 12
+    },
+    "testsVsA0": {
+      "changedFiles": 3,
+      "added": 57,
+      "removed": 0
+    },
+    "newSourceFilesVsA0": [],
+    "newSwitchCasesInState": [],
+    "removedSwitchCasesInState": [],
+    "changedModelOrWorldContent": [],
+    "contracts": {
+      "commands.json": {
+        "characters": 38221,
+        "gitBlob": "97c891144819a1ca2cfb8c201bbe40e2fd068c7f"
+      },
+      "deltas.json": {
+        "characters": 79820,
+        "gitBlob": "72c8c9990a7dfe966bb275564181fa1ac8077a6f"
+      }
+    }
+  },
+  "B3": {
+    "sha": "e4215721b0c457828044623c79dde3a5bed3a8cc",
+    "sourceVsA0": {
+      "changedFiles": 16,
+      "added": 678,
+      "removed": 124
+    },
+    "testsVsA0": {
+      "changedFiles": 19,
+      "added": 2485,
+      "removed": 9
+    },
+    "newSourceFilesVsA0": [
+      "avereth-engine/src/v4/hunt_contact.js",
+      "avereth-engine/src/v4/scene_effects.js",
+      "avereth-engine/src/v4/search_result.js"
+    ],
+    "newSwitchCasesInState": [
+      "scene.unplaced_objects",
+      "search.outcome"
+    ],
+    "removedSwitchCasesInState": [],
+    "changedModelOrWorldContent": [],
+    "contracts": {
+      "commands.json": {
+        "characters": 38221,
+        "gitBlob": "97c891144819a1ca2cfb8c201bbe40e2fd068c7f"
+      },
+      "deltas.json": {
+        "characters": 79820,
+        "gitBlob": "72c8c9990a7dfe966bb275564181fa1ac8077a6f"
+      }
+    }
+  },
+  "K0": {
+    "sha": "2d12cdd2ed881e8cdfc7302d11ee7d04f7e22a75",
+    "sourceVsA0": {
+      "changedFiles": 29,
+      "added": 1126,
+      "removed": 171
+    },
+    "testsVsA0": {
+      "changedFiles": 18,
+      "added": 2332,
+      "removed": 21
+    },
+    "newSourceFilesVsA0": [
+      "avereth-engine/src/v4/body_discovery.js",
+      "avereth-engine/src/v4/quarry.js",
+      "avereth-engine/src/v4/scene_effects.js"
+    ],
+    "newSwitchCasesInState": [
+      "search.quarry"
+    ],
+    "removedSwitchCasesInState": [],
+    "changedModelOrWorldContent": [
+      "avereth-engine/content/deltas.json"
+    ],
+    "contracts": {
+      "commands.json": {
+        "characters": 38221,
+        "gitBlob": "97c891144819a1ca2cfb8c201bbe40e2fd068c7f"
+      },
+      "deltas.json": {
+        "characters": 79944,
+        "gitBlob": "340c1b32d0abecdb33b4d4de826bbd86449e90b0"
+      }
+    }
+  }
+}

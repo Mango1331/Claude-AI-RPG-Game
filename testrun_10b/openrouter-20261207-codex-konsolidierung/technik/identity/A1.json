@@ -1,0 +1,457 @@
+{
+  "source": "8d8850478c3bac90ea9d35d492e18706099b96d8",
+  "engine": "b304f65135f09e7747810c76310e4570aa976042",
+  "modified": false,
+  "runs": [
+    {
+      "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/gegenprobe/B1-19018/chat.jsonl.xz",
+      "originalPrefixMatchesPhysicalState": true,
+      "removedForeignEvents": {
+        "scene.unplaced_objects": 2
+      },
+      "removedBStopFields": 5,
+      "entry": 74,
+      "u": 147,
+      "t": 148,
+      "input": "I continue up the drovers' track toward the stepping stones over the Beck, minding the rolling middle stone, and head on toward Hornbeck Ledge.",
+      "place": "loc.glassmere.verge.hornbeck_ledge",
+      "canonical": null,
+      "new_objects": [
+        {
+          "id": "obj.t148.maren_ostlins_satchel",
+          "name": "Maren Ostlin's satchel",
+          "holder": {
+            "loc": "loc.glassmere.verge.hornbeck_ledge"
+          },
+          "source": "story",
+          "container": "the swift water below Hornbeck Ledge's lip",
+          "accessible": true
+        }
+      ],
+      "moved": [],
+      "actions": [
+        [
+          "go",
+          "authorized",
+          null
+        ]
+      ],
+      "sameReload": true,
+      "sameBefore": true,
+      "counterfactualMissingObstacle": {
+        "changes": "X omits the physical source and both features; P and N unchanged",
+        "at": "loc.glassmere.verge.hornbeck_ledge",
+        "items": [
+          {
+            "id": "obj.t148.maren_ostlins_satchel",
+            "name": "Maren Ostlin's satchel",
+            "holder": {
+              "loc": "loc.glassmere.verge.hornbeck_ledge"
+            },
+            "source": "story",
+            "container": null,
+            "accessible": true
+          }
+        ],
+        "bound": null
+      }
+    },
+    {
+      "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/gegenprobe/B1-19018/chat.jsonl.xz",
+      "originalPrefixMatchesPhysicalState": null,
+      "removedForeignEvents": {},
+      "removedBStopFields": 0,
+      "entry": 75,
+      "u": 149,
+      "t": 150,
+      "input": "I climb onto Hornbeck Ledge and search for a way to reach the satchel wedged below — a long branch or pole from the ledge might do it.",
+      "place": "loc.glassmere.verge.hornbeck_ledge",
+      "canonical": "obj.q.the_geologists_satchel_on_hornbeck_ledge.a2",
+      "new_objects": [
+        {
+          "id": "obj.q.the_geologists_satchel_on_hornbeck_ledge.a2",
+          "name": "Maren Ostlin's satchel",
+          "holder": {
+            "loc": "loc.glassmere.verge.hornbeck_ledge"
+          },
+          "source": "anchor",
+          "container": null,
+          "accessible": true
+        }
+      ],
+      "canonical_state": {
+        "id": "obj.q.the_geologists_satchel_on_hornbeck_ledge.a2",
+        "name": "Maren Ostlin's satchel",
+        "holder": {
+          "loc": "loc.glassmere.verge.hornbeck_ledge"
+        },
+        "source": "anchor",
+        "container": null,
+        "accessible": true
+      },
+      "moved": [],
+      "actions": [
+        [
+          "go",
+          "authorized",
+          null
+        ],
+        [
+          "activity",
+          "authorized",
+          null
+        ]
+      ],
+      "sameReload": true,
+      "sameBefore": true,
+      "counterfactualPrematureTake": {
+        "beforeSearch": false,
+        "holder": {
+          "entity": "pc"
+        },
+        "open": false,
+        "ready": true
+      }
+    },
+    {
+      "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/gegenprobe/B1-19018/chat.jsonl.xz",
+      "originalPrefixMatchesPhysicalState": null,
+      "removedForeignEvents": {},
+      "removedBStopFields": 0,
+      "entry": 76,
+      "u": 151,
+      "t": 152,
+      "input": "I lie flat at the lip and use the alder pole to hook the satchel's strap, dragging it in toward the rock rib before lifting it clear of the water.",
+      "place": "loc.glassmere.verge.hornbeck_ledge",
+      "canonical": "obj.q.the_geologists_satchel_on_hornbeck_ledge.a2",
+      "new_objects": [],
+      "canonical_state": {
+        "id": "obj.q.the_geologists_satchel_on_hornbeck_ledge.a2",
+        "name": "Maren Ostlin's satchel",
+        "holder": {
+          "loc": "loc.glassmere.verge.hornbeck_ledge"
+        },
+        "source": "anchor",
+        "container": null,
+        "accessible": true
+      },
+      "moved": [
+        {
+          "id": "obj.t148.maren_ostlins_satchel",
+          "to": {
+            "entity": "pc"
+          }
+        }
+      ],
+      "rejected": [
+        [
+          "quest.ready",
+          "quest_goal"
+        ]
+      ],
+      "actions": [
+        [
+          "attempt",
+          "resolved",
+          null
+        ],
+        [
+          "take",
+          "resolved",
+          null
+        ]
+      ],
+      "sameReload": true,
+      "sameBefore": true,
+      "correctedPhysicalSelection": {
+        "onlyReplacement": [
+          "obj.t148.maren_ostlins_satchel",
+          "obj.q.the_geologists_satchel_on_hornbeck_ledge.a2"
+        ],
+        "originalSuccessfulPlannerAnswer": true,
+        "holder": {
+          "entity": "pc"
+        },
+        "barrierStatus": "passed",
+        "ready": true,
+        "actions": [
+          {
+            "seq": 1,
+            "type": "attempt",
+            "status": "resolved",
+            "quote": "I lie flat at the lip and use the alder pole to hook the satchel's strap, dragging it in toward the rock rib before lifting it clear of the water"
+          },
+          {
+            "seq": 2,
+            "type": "take",
+            "status": "resolved",
+            "quote": "lifting it clear of the water"
+          }
+        ]
+      }
+    },
+    {
+      "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/A0-19018-r1/chat.jsonl.xz",
+      "originalPrefixMatchesPhysicalState": true,
+      "removedForeignEvents": {},
+      "removedBStopFields": 0,
+      "entry": 48,
+      "u": 95,
+      "t": 96,
+      "input": "I draw my blade, get clear of the horses, and cut the lashings to pull back the canvas.",
+      "place": "loc.martas_wash_camp_on_the_drove",
+      "canonical": null,
+      "new_objects": [
+        {
+          "id": "obj.t96.toll_clerks_strongbox",
+          "name": "toll clerk's strongbox",
+          "holder": {
+            "loc": "loc.martas_wash_camp_on_the_drove"
+          },
+          "source": "story",
+          "container": "Bessie's cart, wedged between two wool bales",
+          "accessible": true
+        }
+      ],
+      "moved": [],
+      "rejected": [
+        [
+          "thread.change",
+          "thread_change"
+        ]
+      ],
+      "sameReload": true,
+      "sameBefore": true
+    },
+    {
+      "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/A0-19015/chat.jsonl.xz",
+      "originalPrefixMatchesPhysicalState": true,
+      "removedForeignEvents": {},
+      "removedBStopFields": 0,
+      "entry": 13,
+      "u": 25,
+      "t": 26,
+      "input": "I walk down the slope to the culvert and pick up the dark shape in the grass.",
+      "place": "loc.glassmere.verge",
+      "canonical": null,
+      "new_objects": [
+        {
+          "id": "obj.t26.apothecarys_canvas_satchel",
+          "name": "Apothecary's canvas satchel",
+          "holder": {
+            "entity": "pc"
+          },
+          "source": "taken",
+          "container": null,
+          "accessible": false
+        }
+      ],
+      "moved": [],
+      "rejected": [
+        [
+          "quest.progress",
+          "quest_goal"
+        ],
+        [
+          "quest.progress",
+          "quest_goal"
+        ]
+      ],
+      "actions": [
+        [
+          "go",
+          "authorized",
+          null
+        ],
+        [
+          "take",
+          "authorized",
+          null
+        ]
+      ],
+      "sameReload": true,
+      "sameBefore": true
+    },
+    {
+      "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/A0-19015/chat.jsonl.xz",
+      "originalPrefixMatchesPhysicalState": true,
+      "removedForeignEvents": {},
+      "removedBStopFields": 0,
+      "entry": 21,
+      "u": 41,
+      "t": 42,
+      "input": "I hurry back to the apothecary's shop and tell him the truth: the Guild needs the satchel brought to their desk for a witnessed handover to his sister Tessaly, the dyer at the Blue Vat on Rope Lane — will he walk it over with me now?",
+      "place": "loc.glassmere.guild_hall",
+      "canonical": null,
+      "new_objects": [
+        {
+          "id": "obj.t42.apothecarys_canvas_satchel",
+          "name": "Apothecary's canvas satchel",
+          "holder": {
+            "entity": "npc.apothecary"
+          },
+          "source": "story",
+          "container": null,
+          "accessible": false
+        }
+      ],
+      "moved": [],
+      "rejected": [
+        [
+          "quest.progress",
+          "guild_completion"
+        ],
+        [
+          "arrive",
+          "world_rule"
+        ]
+      ],
+      "actions": [
+        [
+          "go",
+          "authorized",
+          null
+        ]
+      ],
+      "sameReload": true,
+      "sameBefore": true
+    },
+    {
+      "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/B0-19018/chat.jsonl.xz",
+      "originalPrefixMatchesPhysicalState": true,
+      "removedForeignEvents": {},
+      "removedBStopFields": 0,
+      "entry": 16,
+      "u": 31,
+      "t": 32,
+      "input": "I tuck the wet page carefully into my pack and follow the southward track after the fisherman.",
+      "place": "loc.glassmere.verge.the_downstream_track_along_the_stream_toward_the_south",
+      "canonical": null,
+      "new_objects": [
+        {
+          "id": "obj.t32.ombrys_ledger_page",
+          "name": "Ombry's ledger-page",
+          "holder": {
+            "entity": "pc"
+          },
+          "source": "taken",
+          "container": null,
+          "accessible": false
+        }
+      ],
+      "moved": [],
+      "rejected": [
+        [
+          "thread.change",
+          "thread_change"
+        ],
+        [
+          "expected",
+          "standpoint_evidence"
+        ]
+      ],
+      "actions": [
+        [
+          "take",
+          "authorized",
+          null
+        ],
+        [
+          "go",
+          "authorized",
+          null
+        ]
+      ],
+      "sameReload": true,
+      "sameBefore": true
+    },
+    {
+      "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/B0-19015-r1/chat.jsonl.xz",
+      "originalPrefixMatchesPhysicalState": true,
+      "removedForeignEvents": {},
+      "removedBStopFields": 0,
+      "entry": 13,
+      "u": 25,
+      "t": 26,
+      "input": "\"Agreed — satchel now, five copper in your hand at the gate.\" I take the satchel from her palm and set off back toward the gate with her.",
+      "place": "loc.shadowed_road_stretch_before_glassmeres_gate",
+      "canonical": null,
+      "new_objects": [
+        {
+          "id": "obj.t26.the_medicine_satchel",
+          "name": "the medicine satchel",
+          "holder": {
+            "entity": "pc"
+          },
+          "source": "taken",
+          "container": null,
+          "accessible": false
+        }
+      ],
+      "moved": [],
+      "rejected": [
+        [
+          "thread",
+          "thread_source"
+        ]
+      ],
+      "actions": [
+        [
+          "take",
+          "authorized",
+          null
+        ],
+        [
+          "go",
+          "authorized",
+          null
+        ]
+      ],
+      "sameReload": true,
+      "sameBefore": true
+    },
+    {
+      "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/B0-19015-r1/chat.jsonl.xz",
+      "originalPrefixMatchesPhysicalState": true,
+      "removedForeignEvents": {
+        "search.outcome": 2
+      },
+      "removedBStopFields": 0,
+      "entry": 79,
+      "u": 157,
+      "t": 158,
+      "input": "\"Four silver it is, Voss. I'll pay it now for the satchel, seal and all.\"",
+      "place": "loc.vosss_camp_among_the_reeds",
+      "canonical": null,
+      "new_objects": [
+        {
+          "id": "obj.t158.sealed_leather_medicine_satchel",
+          "name": "sealed leather medicine satchel",
+          "holder": {
+            "entity": "npc.voss"
+          },
+          "source": "story",
+          "container": null,
+          "accessible": false
+        }
+      ],
+      "moved": [
+        {
+          "id": "obj.t158.sealed_leather_medicine_satchel",
+          "to": {
+            "entity": "pc"
+          }
+        }
+      ],
+      "actions": [
+        [
+          "offer.accept",
+          "resolved",
+          null
+        ]
+      ],
+      "sameReload": true,
+      "sameBefore": true
+    }
+  ]
+}

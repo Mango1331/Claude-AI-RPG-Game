@@ -1,0 +1,71 @@
+{
+  "scope": "Historical 20261207 Codex A/B archives only; no new run or alias opened",
+  "historical": [
+    {
+      "historicalArchive": "B2-19018-folge",
+      "inputs": 8,
+      "totalDispatched": 33,
+      "playerDispatched": 14,
+      "localPlayerAttempts": 9,
+      "playerTurnsAssigned": 14,
+      "oldPlayerTurnsAssigned": 0,
+      "strategyBefore": {
+        "full": 8,
+        "repair": 1
+      },
+      "strategyMatched": {
+        "player_full": 8,
+        "player_repair": 1
+      },
+      "allRolesAssigned": {
+        "preflight": 1,
+        "player response": 9,
+        "player transport interval": 5,
+        "host response id": 17,
+        "unique host request": 1
+      },
+      "repairs": 5,
+      "recoveries": 0,
+      "empty200": 0,
+      "http200": 27,
+      "recordedCost": 0.011504253999999998,
+      "recomputedCost": 0.011504253999999998,
+      "roleTotal": 0.011504254,
+      "unchangedVisibleTiming": true,
+      "unchangedUsableTiming": true
+    },
+    {
+      "historicalArchive": "A0-19014",
+      "inputs": 80,
+      "totalDispatched": 292,
+      "playerDispatched": 92,
+      "localPlayerAttempts": 89,
+      "playerTurnsAssigned": 92,
+      "oldPlayerTurnsAssigned": 0,
+      "strategyBefore": {
+        "full": 80,
+        "repair": 9
+      },
+      "strategyMatched": {
+        "player_full": 80,
+        "player_repair": 9
+      },
+      "allRolesAssigned": {
+        "preflight": 1,
+        "player response": 89,
+        "host response id": 182,
+        "unique host request": 17,
+        "player transport interval": 3
+      },
+      "repairs": 23,
+      "recoveries": 0,
+      "empty200": 2,
+      "http200": 272,
+      "recordedCost": 0.13486149800000002,
+      "recomputedCost": 0.13486149800000002,
+      "roleTotal": 0.13486149800000002,
+      "unchangedVisibleTiming": true,
+      "unchangedUsableTiming": true
+    }
+  ]
+}

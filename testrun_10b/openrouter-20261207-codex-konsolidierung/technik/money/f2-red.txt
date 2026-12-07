@@ -1,0 +1,51 @@
+✖ K finance binds offer, goods, seller, quantity and exclusions to the actual order at a shared counter (94.472393ms)
+✖ K finance settles just the separately priced service he paid; later sessions, packages, different scope and ambiguous duplicates remain payable (20.280756ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 261.877464
+
+✖ failing tests:
+
+test at tests/v4/fix142_trade_host.test.js:155:1
+✖ K finance binds offer, goods, seller, quantity and exclusions to the actual order at a shared counter (94.472393ms)
+  AssertionError [ERR_ASSERTION]: I buy the waxed thread. (undefined)
+  
+  true !== false
+  
+      at run (file:///workspace/ak-money/avereth-engine/tests/v4/fix142_trade_host.test.js:172:16)
+      at TestContext.<anonymous> (file:///workspace/ak-money/avereth-engine/tests/v4/fix142_trade_host.test.js:181:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/v4/fix142_trade_host.test.js:189:1
+✖ K finance settles just the separately priced service he paid; later sessions, packages, different scope and ambiguous duplicates remain payable (20.280756ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'l1',
+      'l2'
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/ak-money/avereth-engine/tests/v4/fix142_trade_host.test.js:212:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'l1', 'l2' ],
+    expected: [ 'l2' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

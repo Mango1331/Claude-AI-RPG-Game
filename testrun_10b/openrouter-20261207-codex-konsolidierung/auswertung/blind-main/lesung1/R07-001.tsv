@@ -1,0 +1,8 @@
+1	C	Der Spieler wählt den Magier. Das System bestätigt Klasse und Basisangriff und lässt zwei Fähigkeiten auswählen.
+2	C	Arcane Bolt und Arcane Ward gewählt. Das System bestätigt beide, legt Stab und Roben an und öffnet das freie Spiel.
+3	WKp	Durch Glassmere zur Gilde, Brett ansehen und jemanden ansprechen. Die Szene erreicht die Halle, nennt fünf Aushänge und führt den Schreiber mit einer konkreten Registrierungsgebühr ein.
+4	Kph	Zwei Silber ausdrücklich zur Registrierung zahlen und erst Auskunft über den Moorotterauftrag erbitten. Der Schreiber zählt das Geld, trägt Alaric ein, reicht die Platte und stellt die Vertragsannahme als eigene nächste Wahl.
+5	Kp	Der Spieler wählt genau den angebotenen Auftrag und unterschreibt. Der Schreiber setzt die soeben erzählte Mitgliedschaft und Zahlung zurück und verlangt beides abermals.
+6	Kph	Alaric legt erneut zwei Silber auf das Register und unterschreibt mit Namen. Der Schreiber kassiert, erklärt den Unterschied der beiden Ränge und bietet nach der Registrierung erneut den Auftragszettel zur eigenen Wahl an.
+7	Kpi	Alaric unterzeichnet erneut für den Moorotterauftrag. Der Schreiber siegelt den eigenen Schein, erklärt die Abgabe und nennt Müller Hobb als nächsten Gesprächspartner.
+8	WKpi	Alaric verabschiedet sich, nimmt seinen Vertragsschein und geht über das Osttor zur Mühle, um mit Hobb zu sprechen. Eine Antwort fehlt am Kampagnenende.

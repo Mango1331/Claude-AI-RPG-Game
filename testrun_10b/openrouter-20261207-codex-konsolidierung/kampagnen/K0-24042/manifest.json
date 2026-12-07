@@ -1,0 +1,228 @@
+{
+  "key": "K0-24042",
+  "variant": "K0",
+  "cohort": "Hauptvergleich",
+  "runId": "20261207-213646Z-roadside_livelihood",
+  "commit": "2d12cdd2ed881e8cdfc7302d11ee7d04f7e22a75",
+  "productTree": "304cc8928083061694afeb962decbd638210bfab",
+  "worldContentTree": "842d59a936bc77f023cf1f03e5cefc20f898b1ba",
+  "runtime": "4.3.0-c.6.6.287",
+  "seed": 24042,
+  "persona": "Mage: a curious newcomer who listens to witnesses, follows promising leads and prepares for danger.",
+  "campaignStart": {
+    "seed": 24042,
+    "location": "loc.glassmere"
+  },
+  "model": "z-ai/glm-5.3-flash",
+  "providerOrder": [
+    "wafer/us"
+  ],
+  "allowFallbacks": false,
+  "reasoningEffort": "low",
+  "stream": false,
+  "readPauseMs": 2000,
+  "maxInputs": 80,
+  "maxMinutes": 150,
+  "shareUSD": 0.36,
+  "hardCapUSD": 3,
+  "hardReserveUSD": 0.03,
+  "newTurnReserveUSD": 0.028,
+  "ST": "1.19.1",
+  "ST_commit": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17",
+  "hashes": {
+    "card": "cef124a48146d350a2b16a4ef060ccb0358d2e1b6aa263cf041ddb8f270e326f",
+    "lore": "a9be393518334e3a5512b782dca83fab2f909df4d8f49c0f48419287344a39ff",
+    "preset": "50aac6f63f44215d58bc9ec502aced7c57e5e236e88e044c73f2fdce32cfd1b7",
+    "harness": {
+      "run_live.mjs": "aba59399f210f8fc780d0c5fe4b6635da9ccc7285352d1f0c9c6cdde60adb9f9",
+      "driver.mjs": "73dc2dd1f564b0f71653a1d3ad31e7cf27b2eec8fec36f95e53f09f18c918ba1",
+      "openrouter.mjs": "2ce869a72225479018f3582f4f4b1f7dcdb7b661231467543cf5a364ec52f678",
+      "players.mjs": "164af761681d24e4ab7a5d736b21f048c55a13c2c8fa48401a812d3cccc19f7b",
+      "blind_playability.mjs": "232a245f8b6e4d24813de6a002c9f7e45ade629a7f8c6efce38033709fc2e270",
+      "guides/roadside_livelihood.json": "3c0651898912206f5a9d2a4a75eb46cb0b955f7ed7400f60aa509edc23c440f3"
+    }
+  },
+  "inputs": 8,
+  "end": {
+    "kind": "planner_failed",
+    "why": "turn 8: the semantic Planner failed before story generation (Remote completion is unknown. No automatic retry was sent.)",
+    "turn": 8
+  },
+  "billedUSD": 0.011756938000000001,
+  "openReservationUSD": 0,
+  "files": {
+    "affordances.jsonl": {
+      "stored": "affordances.jsonl.xz",
+      "bytes": 7074,
+      "sha256_uncompressed": "f936494d0621f4a9a0f0bd39c4fec7afe9723e7b42c5711f8e35c8452fb414d3",
+      "sha256_stored": "391056c560933fcb436564260a956ef4d8b192e2098e42349476c939d35637d5"
+    },
+    "avereth-events.json": {
+      "stored": "avereth-events.json.xz",
+      "bytes": 67351,
+      "sha256_uncompressed": "7cb6e74d98cc497dc2dcb60702b20d10abc9fb51ab460fe1975af5bf82c584da",
+      "sha256_stored": "9f63141d00e37613e7a5cf46a36afa2f654710a107930143af34a963525e9a2c"
+    },
+    "calls.json": {
+      "stored": "calls.json.xz",
+      "bytes": 14646,
+      "sha256_uncompressed": "cd58435b52c6ebc9daa5a9f8ef6a2dd937620704d91ee9e541ef906f3a82e9e1",
+      "sha256_stored": "eae04c834db159b9c6a8e802b2000bdff6a86aae2a0755b4d0591e539ebbad30"
+    },
+    "campaign-check.json": {
+      "stored": "campaign-check.json.xz",
+      "bytes": 14269,
+      "sha256_uncompressed": "b69e9741c85db33739dbb43e8d8717ff373854e0ae4d85e9a953b6512ac7ad80",
+      "sha256_stored": "9bcafbeb089586c6532238dee9b62dcff266f2741f68e4039ccd8030d58acb31"
+    },
+    "chat-completions.jsonl": {
+      "stored": "chat-completions.jsonl.xz",
+      "bytes": 1086185,
+      "sha256_uncompressed": "d06d3d90a33d19562776ff770a1a3cab494c30e7ee467aec6b9c406225569c08",
+      "sha256_stored": "a54518c0a1d4a35aafa6b7c2e54688c4ee49d58b5baa3407294b6b91209caa91"
+    },
+    "chat.jsonl": {
+      "stored": "chat.jsonl.xz",
+      "bytes": 181607,
+      "sha256_uncompressed": "d62f64f7da1abef66a673034025f7a9c14140b17285e42a93e5bf1a3e5071d5d",
+      "sha256_stored": "9f9430e64693444dfd0b70c63af8cc584af4742e7e28c41f9abfa3e4e0301874"
+    },
+    "digest.json": {
+      "stored": "digest.json.xz",
+      "bytes": 31019,
+      "sha256_uncompressed": "c8ce8f5570cd986ab4846d631bd5bacf05a1c1b324ae390701dd2512a462e86f",
+      "sha256_stored": "6f4d75e46e89db2856e6e5253af653b7c6f8871d6d6353ee537013df6cb4b449"
+    },
+    "digest.md": {
+      "stored": "digest.md.xz",
+      "bytes": 24341,
+      "sha256_uncompressed": "7aee0249304dcf33263cb95ee800972cac1b9b90a3f99f9df6e04794641410c9",
+      "sha256_stored": "176a076478d2a1d5dacf5973b55a47c8c479216c71caac80ae7c6fea8fa10cba"
+    },
+    "domain.jsonl": {
+      "stored": "domain.jsonl.xz",
+      "bytes": 7368,
+      "sha256_uncompressed": "1b7987c159d39bafc90d1f62d6c85019e15ccadc369d511dc78ba432eac15131",
+      "sha256_stored": "1de15ce1f5ac0098a1c05c422603261881a0f868114b71e9a9ec2b733fb0500f"
+    },
+    "evaluation.json": {
+      "stored": "evaluation.json.xz",
+      "bytes": 14173,
+      "sha256_uncompressed": "e60fcf665562a21b9a0344f8bfeb186ecbefa21f5bdf2a5a23af6027f5d43d6c",
+      "sha256_stored": "e3af6618cbb5615cc41365d63a26596441528255aacde6ed9bed6d7c3a683076"
+    },
+    "import.json": {
+      "stored": "import.json.xz",
+      "bytes": 12596,
+      "sha256_uncompressed": "f18f77cf9413bccc2d6e846caa100075a994ea3f26950e9dcac6da07eaf1c4a3",
+      "sha256_stored": "7f2f7679d985fc32b00c546a0f63c3dffd99ddc40766fc5e69dc748e3f18a118"
+    },
+    "mechanics.jsonl": {
+      "stored": "mechanics.jsonl.xz",
+      "bytes": 10604,
+      "sha256_uncompressed": "e1b8a5c26d26596737eb11d34c9048e371efae6dd7fbc3eac51f2206b49c6545",
+      "sha256_stored": "fade955155b4f142f0472212c38267a00c34da8add129b09ba6b9d609aa89820"
+    },
+    "metrics.json": {
+      "stored": "metrics.json",
+      "bytes": 5315,
+      "sha256_uncompressed": "b6edd20892e2684a97edbdcf746df29c9e1d8fd45edd02d752f6aa287e3948e9",
+      "sha256_stored": "b6edd20892e2684a97edbdcf746df29c9e1d8fd45edd02d752f6aa287e3948e9"
+    },
+    "player.jsonl": {
+      "stored": "player.jsonl.xz",
+      "bytes": 45049,
+      "sha256_uncompressed": "42a5da12c583eb71a0d4597e170c244c809f4c6ed96ec978a781f9b370cff432",
+      "sha256_stored": "6967976fcfa6b9d415249434d6b10b467b78b82e8e6426f8fe66f37d78400305"
+    },
+    "provider-attempts.jsonl": {
+      "stored": "provider-attempts.jsonl.xz",
+      "bytes": 10967,
+      "sha256_uncompressed": "37e7b59dfd5a46a0a64b1968dfc3e5392fef360bacd78229b596ca623fdc20cc",
+      "sha256_stored": "4fe789819f613e69150ca59615c7cf03f334baa566ecddd14af6c42f7be30463"
+    },
+    "report.md": {
+      "stored": "report.md",
+      "bytes": 22410,
+      "sha256_uncompressed": "ddb21440a991dbe1ea585b08d8527efccce521e30a5a3969ce01689ced255b1c",
+      "sha256_stored": "ddb21440a991dbe1ea585b08d8527efccce521e30a5a3969ce01689ced255b1c"
+    },
+    "run.json": {
+      "stored": "run.json",
+      "bytes": 20461,
+      "sha256_uncompressed": "f50e0dbf9f2416defd48757aae54ea0b457758495b41ba9ce9b80cd7e81e2ad0",
+      "sha256_stored": "f50e0dbf9f2416defd48757aae54ea0b457758495b41ba9ce9b80cd7e81e2ad0"
+    },
+    "screens/final.png": {
+      "stored": "screens/final.png",
+      "bytes": 205420,
+      "sha256_uncompressed": "020bc96efed3a8a0af7b9497a569022c55be6d3da42e87daa897b16b984d3564",
+      "sha256_stored": "020bc96efed3a8a0af7b9497a569022c55be6d3da42e87daa897b16b984d3564"
+    },
+    "screens/turn-008-planner_failed.png": {
+      "stored": "screens/turn-008-planner_failed.png",
+      "bytes": 205420,
+      "sha256_uncompressed": "020bc96efed3a8a0af7b9497a569022c55be6d3da42e87daa897b16b984d3564",
+      "sha256_stored": "020bc96efed3a8a0af7b9497a569022c55be6d3da42e87daa897b16b984d3564"
+    },
+    "server.log": {
+      "stored": "server.log.xz",
+      "bytes": 1198592,
+      "sha256_uncompressed": "9b416f4b270c5f0a46e1f886a8dfc77546a6b18b35368a388d9a484581084a0a",
+      "sha256_stored": "93e7d2dee6bd4a4cf883da3237d3a71e388bb88e45ce3b49737ff5443928eb92"
+    },
+    "server.timed.log": {
+      "stored": "server.timed.log.xz",
+      "bytes": 1309427,
+      "sha256_uncompressed": "ae542ffffebf63a003b02eee392631abe14f7685ea5e39fa98d31c29dc4f0490",
+      "sha256_stored": "1082e3d9dea04aa395591d272c5c48dd3d10b7ee0d36a87c9b923848c4b7bba2"
+    },
+    "tactics.jsonl": {
+      "stored": "tactics.jsonl.xz",
+      "bytes": 5201,
+      "sha256_uncompressed": "161c1ce2603b6c67d484074ad650fb3e8ae7595a9e0db2d45c7f215c64b6cdbf",
+      "sha256_stored": "51f645370e7647ff32d229df1c56588f193f6cbaf9e42adc4093de32062aee96"
+    },
+    "visits.json": {
+      "stored": "visits.json.xz",
+      "bytes": 4341,
+      "sha256_uncompressed": "937a7a799b13beed098b6462c669f549d42717f68561feb764d98512b0c78d79",
+      "sha256_stored": "9bc6f9856daf13db5ffdc02f8b04d84c2ef6f18f7c058cb7eafaabcb2e5a2b9b"
+    },
+    "provider-exchange.jsonl": {
+      "stored": "provider-exchange.jsonl.xz",
+      "bytes": 1153616,
+      "sha256_uncompressed": "411767f98fc12c3206776620a77e587986402956098fd3a7c47dcaf08e4f1978",
+      "sha256_stored": "61735ff5af4b973a7bdc159469c85f39154d769803156e69ce2313648976c22f"
+    },
+    "budget-ledger.jsonl": {
+      "stored": "budget-ledger.jsonl.xz",
+      "bytes": 10657,
+      "sha256_uncompressed": "b5909dc42916d213a3e249916fa953a60146e1ba816919e988a6239104736f6f",
+      "sha256_stored": "98e9e9c0fd7f56c5209c7f82902deb70917189a5b630f581b6d93ac6f0950af8"
+    },
+    "transport.jsonl": {
+      "stored": "transport.jsonl.xz",
+      "bytes": 3618,
+      "sha256_uncompressed": "9165dcaaef1caf9ee594fa4886f8bf1d115754b8ff4227d9b9bb5a7c4c603d67",
+      "sha256_stored": "ff817fcc71f15cf6b1d43286f1c73b65a924e4ed29922b53f09abe25d2daa296"
+    },
+    "runner.log": {
+      "stored": "runner.log",
+      "bytes": 59,
+      "sha256_uncompressed": "2be21ca32ba8b1b0fc6c364fe5c110133a5ccb83a8da8f8fff69829971f32714",
+      "sha256_stored": "2be21ca32ba8b1b0fc6c364fe5c110133a5ccb83a8da8f8fff69829971f32714"
+    },
+    "runner.exit": {
+      "stored": "runner.exit",
+      "bytes": 4,
+      "sha256_uncompressed": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe",
+      "sha256_stored": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe"
+    }
+  },
+  "worldDataDigest": "b771cb82acc36fc33193bc5918605451ce1e8c16bd8374db475632a94d602edd",
+  "contentContracts": {
+    "avereth-engine/content/commands.json": "97c891144819a1ca2cfb8c201bbe40e2fd068c7f",
+    "avereth-engine/content/deltas.json": "340c1b32d0abecdb33b4d4de826bbd86449e90b0"
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "results": {
+    "full": {
+      "input": "*i continue looking for more*",
+      "before": {
+        "errors": [],
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "quest": "Thin the Ditch Serpents by the Verge",
+        "tally": {
+          "what": "ditch serpents",
+          "qty": 3,
+          "done": 1,
+          "killed": 1,
+          "driven": 0
+        },
+        "targets": [],
+        "search": null,
+        "target": null,
+        "encounter": null,
+        "extractState": "applied"
+      },
+      "after": {
+        "errors": [],
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "quest": "Thin the Ditch Serpents by the Verge",
+        "tally": {
+          "what": "ditch serpents",
+          "qty": 3,
+          "done": 1,
+          "killed": 1,
+          "driven": 0
+        },
+        "targets": [
+          "mon.ditch_serpent.hunt.12"
+        ],
+        "search": {
+          "kind": "contact",
+          "ref": "mon.ditch_serpent.hunt.12"
+        },
+        "target": {
+          "id": "mon.ditch_serpent.hunt.12",
+          "status": "alive",
+          "source": "hunt"
+        },
+        "encounter": null,
+        "extractState": "applied",
+        "visibleAttacks": [
+          {
+            "target": "mon.ditch_serpent.hunt.12",
+            "label": "Angreifen…",
+            "card": "Ditch Serpent B\nFEINDLICH\nMEDIUM · ahnungslos\nAngreifen…"
+          }
+        ],
+        "questPane": "Thin the Ditch Serpents by the Verge\nAKTIV\nNovice · 70 cp\n\n1/3 defeated · 3 kills total · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous\n\nAbgeben nur in einer Gildenhalle.\n\nAbgeben\nZum Ziel: public roadside verge outside Ashbridge\nAufgeben…\nAbgeben und Aufgeben sind Spielzüge mit Erzählung; die Engine prüft Nachweis und Ort beim Senden erneut."
+      },
+      "loaded": {
+        "errors": [],
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "quest": "Thin the Ditch Serpents by the Verge",
+        "tally": {
+          "what": "ditch serpents",
+          "qty": 3,
+          "done": 1,
+          "killed": 1,
+          "driven": 0
+        },
+        "targets": [
+          "mon.ditch_serpent.hunt.12"
+        ],
+        "search": {
+          "kind": "contact",
+          "ref": "mon.ditch_serpent.hunt.12"
+        },
+        "target": {
+          "id": "mon.ditch_serpent.hunt.12",
+          "status": "alive",
+          "source": "hunt"
+        },
+        "encounter": null,
+        "extractState": "applied",
+        "visibleAttacks": [
+          {
+            "target": "mon.ditch_serpent.hunt.12",
+            "label": "Angreifen…",
+            "card": "Ditch Serpent B\nFEINDLICH\nMEDIUM · ahnungslos\nAngreifen…"
+          }
+        ],
+        "questPane": "Thin the Ditch Serpents by the Verge\nAKTIV\nNovice · 70 cp\n\n1/3 defeated · 3 kills total · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous\n\nAbgeben nur in einer Gildenhalle.\n\nAbgeben\nZum Ziel: public roadside verge outside Ashbridge\nAufgeben…\nAbgeben und Aufgeben sind Spielzüge mit Erzählung; die Engine prüft Nachweis und Ort beim Senden erneut."
+      },
+      "remaining": []
+    },
+    "timeOnly": {
+      "input": "*i continue looking for more*",
+      "before": {
+        "errors": [],
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "quest": "Thin the Ditch Serpents by the Verge",
+        "tally": {
+          "what": "ditch serpents",
+          "qty": 3,
+          "done": 1,
+          "killed": 1,
+          "driven": 0
+        },
+        "targets": [],
+        "search": null,
+        "target": null,
+        "encounter": null,
+        "extractState": "applied"
+      },
+      "after": {
+        "errors": [],
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "quest": "Thin the Ditch Serpents by the Verge",
+        "tally": {
+          "what": "ditch serpents",
+          "qty": 3,
+          "done": 1,
+          "killed": 1,
+          "driven": 0
+        },
+        "targets": [
+          "mon.ditch_serpent.hunt.12"
+        ],
+        "search": {
+          "kind": "contact",
+          "ref": "mon.ditch_serpent.hunt.12"
+        },
+        "target": {
+          "id": "mon.ditch_serpent.hunt.12",
+          "status": "alive",
+          "source": "hunt"
+        },
+        "encounter": null,
+        "extractState": "applied",
+        "visibleAttacks": [
+          {
+            "target": "mon.ditch_serpent.hunt.12",
+            "label": "Angreifen…",
+            "card": "Ditch Serpent B\nFEINDLICH\nMEDIUM\nAngreifen…"
+          }
+        ],
+        "questPane": "Thin the Ditch Serpents by the Verge\nAKTIV\nNovice · 70 cp\n\n1/3 defeated · 3 kills total · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous\n\nAbgeben nur in einer Gildenhalle.\n\nAbgeben\nZum Ziel: public roadside verge outside Ashbridge\nAufgeben…\nAbgeben und Aufgeben sind Spielzüge mit Erzählung; die Engine prüft Nachweis und Ort beim Senden erneut."
+      },
+      "loaded": {
+        "errors": [],
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "quest": "Thin the Ditch Serpents by the Verge",
+        "tally": {
+          "what": "ditch serpents",
+          "qty": 3,
+          "done": 1,
+          "killed": 1,
+          "driven": 0
+        },
+        "targets": [
+          "mon.ditch_serpent.hunt.12"
+        ],
+        "search": {
+          "kind": "contact",
+          "ref": "mon.ditch_serpent.hunt.12"
+        },
+        "target": {
+          "id": "mon.ditch_serpent.hunt.12",
+          "status": "alive",
+          "source": "hunt"
+        },
+        "encounter": null,
+        "extractState": "applied",
+        "visibleAttacks": [
+          {
+            "target": "mon.ditch_serpent.hunt.12",
+            "label": "Angreifen…",
+            "card": "Ditch Serpent B\nFEINDLICH\nMEDIUM\nAngreifen…"
+          }
+        ],
+        "questPane": "Thin the Ditch Serpents by the Verge\nAKTIV\nNovice · 70 cp\n\n1/3 defeated · 3 kills total · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous\n\nAbgeben nur in einer Gildenhalle.\n\nAbgeben\nZum Ziel: public roadside verge outside Ashbridge\nAufgeben…\nAbgeben und Aufgeben sind Spielzüge mit Erzählung; die Engine prüft Nachweis und Ort beim Senden erneut."
+      },
+      "remaining": []
+    },
+    "satchel": {
+      "input": "I continue up the drovers' track toward the stepping stones over the Beck, minding the rolling middle stone, and head on toward Hornbeck Ledge.",
+      "redactions": {
+        "droppedForeignEvents": 2,
+        "droppedStopFields": 5
+      },
+      "before": {
+        "errors": [],
+        "at": "loc.glassmere.guild_hall",
+        "canonical": "obj.q.the_geologists_satchel_on_hornbeck_ledge.a2",
+        "copies": [],
+        "reached": true,
+        "extractState": "applied"
+      },
+      "after": {
+        "errors": [],
+        "at": "loc.glassmere.verge.hornbeck_ledge",
+        "canonical": "obj.q.the_geologists_satchel_on_hornbeck_ledge.a2",
+        "copies": [
+          {
+            "id": "obj.q.the_geologists_satchel_on_hornbeck_ledge.a2",
+            "holder": {
+              "loc": "loc.glassmere.verge.hornbeck_ledge"
+            },
+            "container": "feat.1",
+            "source": "anchor",
+            "accessible": false
+          }
+        ],
+        "reached": true,
+        "extractState": "applied"
+      },
+      "loaded": {
+        "errors": [],
+        "at": "loc.glassmere.verge.hornbeck_ledge",
+        "canonical": "obj.q.the_geologists_satchel_on_hornbeck_ledge.a2",
+        "copies": [
+          {
+            "id": "obj.q.the_geologists_satchel_on_hornbeck_ledge.a2",
+            "holder": {
+              "loc": "loc.glassmere.verge.hornbeck_ledge"
+            },
+            "container": "feat.1",
+            "source": "anchor",
+            "accessible": false
+          }
+        ],
+        "reached": true,
+        "extractState": "applied"
+      },
+      "remaining": []
+    }
+  },
+  "checks": {
+    "fullReload": true,
+    "fullReplies": true,
+    "fullIndividual": true,
+    "fullVisibleAttack": true,
+    "fullTally": true,
+    "timeOnlyReload": true,
+    "timeOnlyReplies": true,
+    "timeOnlyIndividual": true,
+    "timeOnlyVisibleAttack": true,
+    "timeOnlyTally": true,
+    "satchelReload": true,
+    "satchelReplies": true,
+    "satchelBound": true
+  }
+}

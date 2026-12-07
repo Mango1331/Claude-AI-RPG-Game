@@ -1,0 +1,48 @@
+✔ E2-B B1: User01 I61 – the GO back to the Guild hall (authorized) brings Brenna's card NOT YET SHOWN before the reply; no entry; full KNOWN AT for the extractor (100.566974ms)
+✔ E2-B B1a: a person addressed before leaving keeps a slot (Marda named), the arrival card fills the other (16.774181ms)
+✔ E2-B B1a2: one arrival card leaves the other slot to the person here (Marda, not addressed) (34.183144ms)
+✔ E2-B B1b: no arrival card for a GO with a stop on the way, a GO on elsewhere after it, a refused GO, or a place nobody is known at (78.625464ms)
+✔ E2-B B2/D4: Tam's drink promise is bound to {pc, Tam} through thread.set, kept on resolution without who, shown open then settled (29.117056ms)
+✔ E2-B B2a: two people promising alike keep two threads; a resolution by words with its parties closes only that one (28.939434ms)
+✔ E2-B B2c/B2d/B5: a promise between two NPCs is no "between you"; pc only with a party here; #npc shows only Alaric's open agreements (22.518914ms)
+✔ E2-B B2e: an old thread without parties gets them only for its exact words; a rewording with parties is a new thread (13.082469ms)
+✔ E2-B D6: Brenna's explicitly deferred invitation is an open thread of asking again – no acceptance, no attitude, no booking (8.31716ms)
+✔ E2-B B2b: the bound and the settled agreement fold to the same state (9.750468ms)
+✔ E2-B B3: attitude + open agreement + meaningful memory + knows – all four on the compact card, each line ≤ 170 (7.486376ms)
+✔ E2-B B4: Tam's farewell survives its stamp (User02 I14 memory), the stamp does not (9.48406ms)
+✔ E2-B B4a–B4d: a short rest, a quote, a choice he did not make and an unbooked death are never kept (11.326098ms)
+✔ E2-B B4e: the replay corpus memories – engine words keep a part out, a noun pair is no split, a pronoun part has no subject; the clerk's own advice is kept (1.255431ms)
+✔ KONTEXT_PERSONENAUSWAHL: one selection, one representation per person: named while elsewhere = the NAMED card with the NOT HERE guard, no KNOWN PEOPLE line; the freed slots go to the next people; the old packing keeps its channels (89.455808ms)
+✔ KONTEXT_PERSONENAUSWAHL: a companion who waits elsewhere has the AWAY line and no NOT HERE besides; a word of their name in his message is enough for it (51.801592ms)
+✔ KONTEXT_PERSONENAUSWAHL: the cards of a scene come in the selection's order (the addressed and acting first, then by relevance), the same cards as the old packing (51.018646ms)
+✔ KONTEXT_PERSONENAUSWAHL (V6): first ranked by cheap features, then the lines of the kept only: the same people and lines as before; the cost is the candidates' (until .280: a history for every named absent person) (96.778514ms)
+✔ PERSPEKTIVE (§3.5): people only by the name Alaric knows; one he never got a name of is in no channel; nothing secret or unattributable shows (28.541396ms)
+✔ PFLICHTANGABEN (GPT-DQ-07, ENT-346, ENT-352): in a Dungeon the encounter standing here (its roster, HP), the level's instance and the ways are mandatory, never displaced; an expired individual is no part of them (223.309683ms)
+✔ PFLICHTANGABEN (Wirtschaft B1, B15, U4, U5, U6; ENT-354, ENT-360, ENT-361): the trade here now is mandatory: each current position with what is left of it and its price, the counterparty, his limit; a bought-up position or a closed offer is no purchase option (83.667664ms)
+✔ PFLICHTANGABEN (ENT-356, ENT-362): the learning source of a manual on offer and the arrows he carries (each unit once) are mandatory data (25.806454ms)
+✔ PFLICHTANGABEN: the register carries the situational fields in mandatory sources; the person sources render one level each (0.36697ms)
+✔ ENT-346 B1/V5: after a flight the survivor stays where he left it: named in the catalog there, the walk back in goes to it, its kind means it (same individual, same HP, no new creature, no XP or loot for the return); the level is cleared to its guardian (528.868058ms)
+✔ ENT-346 B1: a wandering minion he got away from stays at the place it met him: the line ahead says where, the walk back there goes to it, and its kind there means it (202.474083ms)
+✔ a confirmed return needs no new sighting of the known living roster; a refused trip, absence and another room do not restore targets (436.978389ms)
+✔ ENT-347 B2: the reset expires the survivor of the renewed level: one note, no death, flight, surrender, loot, XP or clear; no danger on the way through its room, no roster, no return by its kind (259.087283ms)
+✔ ENT-348 B5: the level he stands on at its reset keeps its instance: what is met and cleared there is of that instance; leaving it renews it as a new instance, and its second clear is a clear of another instance (426.971492ms)
+✔ ENT-347/348 R8: the forced renewal of the level he stands on brings a new instance; a foe before his eyes stays while he sees it and expires once he is apart from it; a waiting companion stays as she is (118.813029ms)
+✔ ENT-348: every level instance is drawn once; the reducer reads an older save's run and event from the calendar cycle (nothing rewritten) (0.529283ms)
+✔ ENT-350 party work: an encounter his party resolved before he took the contract adds nobody's work to it; what they resolve while it is his counts, the clear's credit with it; one share at the turn-in (603.805604ms)
+✔ ENT-311 the leg is the step PULSE decided: a passing event after the arrival at a wild place on the way is on the way to Blackgate, its person there; with no arrival nobody is put on the way to the watchtower; an older record keeps the rule before (72.034084ms)
+✔ ENT-347 an expired individual is brought into no scene: enter or aware naming it by id is refused, it stays out; the Prüfer passes the chat (201.963688ms)
+✔ B1 as played (U26 M24): the second serpent at the open verge around the culvert is booked where he stands; nobody moves (until d847e975) (175.921937ms)
+✔ B1 protections: dungeon, Guild hall and settlement stay refused, a remote sighting stays remote, a place below him is no scene (the equivalence line until d847e975) (434.547543ms)
+✔ B1 protection (GPT-U26-05): after a refused arrival the parent named explicitly is not his scene (66.786261ms)
+✔ B1 people and things: a person and a thing told at the open verge around him are booked here (until d847e975) (44.509997ms)
+✔ B2 as played (U26 M18): the reach to the sign at his own verge needs no arrive – one extractor call, no new place (until d847e975) (41.977532ms)
+✔ B2 protections: a sign at a place below him and a real GO without an arrive still ask for it (no arrival from expected alone) (76.927346ms)
+✔ B3 (V1): the extractor hears "Search began at" only for a search begun at another place (until d847e975) (41.65581ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2231.376581

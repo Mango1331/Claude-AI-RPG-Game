@@ -1,0 +1,1932 @@
+{
+ "reference": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
+ "cases": 298,
+ "unchanged": 166,
+ "fields": {
+  "output,world,prompts": 5,
+  "prompts": 121,
+  "output,world": 3,
+  "output,prompts": 1,
+  "world,prompts": 1,
+  "world": 1
+ },
+ "non_prompt": {
+  "aa-234#43": {
+   "output": [
+    "2ff2a6d401380fa1e3f285dc8e5cad2edeb0955c1c4ec8912d215143907412e3",
+    "96895554f30ab0b9b6b95b745e614802603ee1e1d60d227d97c45852b6d62d44"
+   ],
+   "world": [
+    "c3d33fcae99219474c849f746c52b572873dc10ccaaa588e1050f0253104058b",
+    "a04c2ac5bb03a0e48af68b89a8dbaa2968a380fc2496d495ff704e3ddb9bbb5b"
+   ]
+  },
+  "cypress-250#61": {
+   "output": [
+    "cf41a7edc78da9c217ba9e7be9778dcc171bd14067af7a02f6842e404e24fead",
+    "a05e1306213a2d904d21560641146fc56d9c66739cecc6be06388121cf95a0e2"
+   ],
+   "world": [
+    "74cccdd85e15bf735af4c5f056aeb175fe97a759ba921afa44ae9d64a48ff879",
+    "7110fb442c7f5308a7a71d58aefcaa2a92008ebb3b58327ab7b2e5997923ce8f"
+   ]
+  },
+  "flint-243#44": {
+   "output": [
+    "ec7b202e8e93c1ddffb3318f4a866143ff233873f142b92104d70df35a39d9c6",
+    "e54626c0fe2fff5c5ba4aa3051b9d286c225f77ecbe12f5b27ad35b357d09390"
+   ]
+  },
+  "hearth-243#84": {
+   "output": [
+    "33a2c720b14a6fc3725ed529e7dcfee369cbe3ccd07a23e5f8a0bf1f66124a3d",
+    "ed93d3ece819a698ecf61e15b73c00e7ebbc6f5eb366db9f38fda59c7390d29b"
+   ],
+   "world": [
+    "df10866fb1f47c00d82f66b88129f106b3e1c9c926cd7a6878bd85f2e94a3b2b",
+    "0422be869f010ae87221375d70c153b95470c3ae2ca781fd2a557d9affd821b6"
+   ]
+  },
+  "heron-250#119": {
+   "output": [
+    "a26bf7dc710bea461bb900d41431c7f26f7381fdc95f61db7196340ebee01988",
+    "deb13d3c43b737313c8937aabfa6a69b75da5abbc32cc00956de9ef146e74429"
+   ],
+   "world": [
+    "588c5fbf7c1165ac8386ca89e8c7d16af71d0c23b989c8b1ffe716dc1688cdc4",
+    "0e977177b21429ee19ac2857d572683dad5eb3407d24caf7fa9ea5c51a3e9378"
+   ]
+  },
+  "lantern-244#84": {
+   "world": [
+    "f9fc71af6d5af0b75e8232284144f2d11ab5ab82137ed184b5527c44642fd816",
+    "c7052019218a8e3740787cf89250dbd9a3d3056692890eff2f1cec87a00844ac"
+   ]
+  },
+  "lantern-244#85": {
+   "world": [
+    "14ca3a5b62f02a599ab72103c063e90bb4e0353b0273321c887f1f1769ccb79f",
+    "090074a79d1351aa392d4bfd844e22748d592c711943525f541b12ee62ee7b61"
+   ]
+  },
+  "moss-242#59": {
+   "output": [
+    "0e55c4e4658b01bb2a1afaa7528b0ef34e4ff81ac5e6ba75aceb3899effce33d",
+    "01261c39b632a4fc61cc84697ec535be9d07f16b346aea963eb7b5a844fdd5b2"
+   ],
+   "world": [
+    "533972e0f167c24961c0088abc6f92194a1720196981477c1af0baedd78d421c",
+    "6a8960fcd700c7378d6bf341218d56ce1e0842993777af89ed69d6f57117d828"
+   ]
+  },
+  "rook-250#8": {
+   "output": [
+    "f571e3b1080cd32c6fe506426770a183bcb9776d6e3990d4bcabf7bf15d53b26",
+    "e8210535d22ef89317a049f0ca6ef99db701d97ff27223c37dde01eefd2ed3d2"
+   ],
+   "world": [
+    "437865d944a5c4302f13230212f60b4b6e9700b7c295ee9ab5ccdc6862e7b672",
+    "7948831a7c9dd3068dc37e7a2d69415a55e3cbc22fe48865aa94686c29a326d7"
+   ]
+  },
+  "rook-250#16": {
+   "output": [
+    "c4ecd91ce4f7f8f15294181cea596eccf2ef86854be4558eb3f717b77e092f26",
+    "c64fa1938a6c87dcc8ac123f16b94f87a95690a2713d4789b142707e91f9c205"
+   ],
+   "world": [
+    "57105f60ef02b71ad90c5e5a16e4feb3ae68890a31a2a0b270dd0cac80c9eb41",
+    "1c0c7f6c9ce67d0599a22fa5220f716affc43e8290629d020f0961b73b6ca2e1"
+   ]
+  },
+  "slate-242#44": {
+   "output": [
+    "86f642103f2ce3ec3a83f0120009b49e72c894cec96c76128cb619075faca899",
+    "17a6fb3d023c98a48cd2d12a890e38cddd18d00021a0f0d2d8526f5f715af559"
+   ],
+   "world": [
+    "3b9712d04904efb0f3968e49a217e920954c61c1f35a5b14eb8e136d3f26dba1",
+    "1cf860233f08d90e0369af5c2d53de9e9fe842311dc93dd7c3f0d08d40917860"
+   ]
+  }
+ },
+ "changes": {
+  "aa-234#43": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ],
+   [
+    "extract_repair",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "aa-234#45": [
+   [
+    "extract",
+    "9bbd7325d6db1b7605",
+    448
+   ]
+  ],
+  "ai-235#16": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "aj-235#20": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "aj-235#22": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "ak-235#71": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "ak-235#73": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "ak-235#75": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "birch-247#78": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "birch-247#82": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "birch-247#84": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "birch-247#86": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "birch-247#88": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "cypress-250#60": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "cypress-250#61": [],
+  "cypress-250#62": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "cypress-250#64": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "cypress-250#66": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "cypress-250#68": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "cypress-250#70": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "elm-250#82": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "elm-250#84": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "elm-250#86": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ],
+   [
+    "extract_repair",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "fern-250#24": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "flint-243#44": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ],
+   [
+    "extract_repair",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "flint-243#46": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hazel-248#16": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hazel-248#18": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hazel-248#20": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hazel-248#22": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hazel-248#24": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hearth-243#54": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ],
+   [
+    "extract_repair",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hearth-243#58": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hearth-243#60": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hearth-243#64": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hearth-243#72": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hearth-243#74": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hearth-243#76": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hearth-243#78": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hearth-243#82": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ],
+   [
+    "extract_repair",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hearth-243#84": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "hearth-243#86": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "heron-250#114": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "heron-250#116": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "heron-250#118": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "heron-250#119": [],
+  "heron-250#120": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "heron-250#122": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "heron-250#124": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "heron-250#126": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "juniper-249#78": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "juniper-249#82": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ],
+   [
+    "extract_repair",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "juniper-249#84": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "juniper-249#86": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "juniper-249#88": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ],
+   [
+    "extract_repair",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "lantern-244#80": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "lantern-244#82": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "lantern-244#84": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "lantern-244#85": [],
+  "lantern-244#86": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "linden-246#78": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "martin-251#8": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "martin-251#10": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "martin-251#12": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "martin-251#14": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "martin-251#16": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "moss-242#48": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "moss-242#50": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "moss-242#52": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "moss-242#54": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "moss-242#56": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "moss-242#59": [],
+  "moss-242#60": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "moss-242#68": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "moss-242#70": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "moss-242#72": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "moss-242#74": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "moss-242#76": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "oriole-251#72": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "oriole-251#74": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "oriole-251#76": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "oriole-251#78": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "oriole-251#84": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "quill-244#84": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "quill-244#86": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ],
+   [
+    "extract_repair",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "quill-244#88": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "quill-244#92": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "reed-251#18": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "reed-251#20": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "reed-251#22": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rook-250#8": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rook-250#10": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rook-250#12": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rook-250#14": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rook-250#16": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ],
+   [
+    "extract_repair",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rowan-244#62": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rowan-244#68": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rowan-244#70": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rowan-244#74": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rowan-244#76": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rowan-244#78": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rowan-244#80": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rowan-244#82": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "rowan-244#86": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "s-232#114": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "s-232#116": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "s-232#118": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "sage-248#94": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "sage-248#96": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "sage-248#98": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "sage-248#100": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "sage-248#102": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "sage-248#106": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "sage-248#110": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "slate-242#44": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#20": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#22": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#24": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#28": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#30": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#32": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#34": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#36": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#38": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#40": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#42": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "vale-242#44": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ],
+   [
+    "extract_repair",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "willow-247#80": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "willow-247#82": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "willow-247#84": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "y-234#40": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ],
+  "y-234#42": [
+   [
+    "extract",
+    "93379ed731747b22bd",
+    306
+   ]
+  ]
+ },
+ "patterns": {
+  "93379ed731747b22bd": {
+   "cases": [
+    [
+     "aa-234#43",
+     "extract"
+    ],
+    [
+     "aa-234#43",
+     "extract_repair"
+    ],
+    [
+     "ai-235#16",
+     "extract"
+    ],
+    [
+     "aj-235#20",
+     "extract"
+    ],
+    [
+     "aj-235#22",
+     "extract"
+    ],
+    [
+     "ak-235#71",
+     "extract"
+    ],
+    [
+     "ak-235#73",
+     "extract"
+    ],
+    [
+     "ak-235#75",
+     "extract"
+    ],
+    [
+     "birch-247#78",
+     "extract"
+    ],
+    [
+     "birch-247#82",
+     "extract"
+    ],
+    [
+     "birch-247#84",
+     "extract"
+    ],
+    [
+     "birch-247#86",
+     "extract"
+    ],
+    [
+     "birch-247#88",
+     "extract"
+    ],
+    [
+     "cypress-250#60",
+     "extract"
+    ],
+    [
+     "cypress-250#62",
+     "extract"
+    ],
+    [
+     "cypress-250#64",
+     "extract"
+    ],
+    [
+     "cypress-250#66",
+     "extract"
+    ],
+    [
+     "cypress-250#68",
+     "extract"
+    ],
+    [
+     "cypress-250#70",
+     "extract"
+    ],
+    [
+     "elm-250#82",
+     "extract"
+    ],
+    [
+     "elm-250#84",
+     "extract"
+    ],
+    [
+     "elm-250#86",
+     "extract"
+    ],
+    [
+     "elm-250#86",
+     "extract_repair"
+    ],
+    [
+     "fern-250#24",
+     "extract"
+    ],
+    [
+     "flint-243#44",
+     "extract"
+    ],
+    [
+     "flint-243#44",
+     "extract_repair"
+    ],
+    [
+     "flint-243#46",
+     "extract"
+    ],
+    [
+     "hazel-248#16",
+     "extract"
+    ],
+    [
+     "hazel-248#18",
+     "extract"
+    ],
+    [
+     "hazel-248#20",
+     "extract"
+    ],
+    [
+     "hazel-248#22",
+     "extract"
+    ],
+    [
+     "hazel-248#24",
+     "extract"
+    ],
+    [
+     "hearth-243#54",
+     "extract"
+    ],
+    [
+     "hearth-243#54",
+     "extract_repair"
+    ],
+    [
+     "hearth-243#58",
+     "extract"
+    ],
+    [
+     "hearth-243#60",
+     "extract"
+    ],
+    [
+     "hearth-243#64",
+     "extract"
+    ],
+    [
+     "hearth-243#72",
+     "extract"
+    ],
+    [
+     "hearth-243#74",
+     "extract"
+    ],
+    [
+     "hearth-243#76",
+     "extract"
+    ],
+    [
+     "hearth-243#78",
+     "extract"
+    ],
+    [
+     "hearth-243#82",
+     "extract"
+    ],
+    [
+     "hearth-243#82",
+     "extract_repair"
+    ],
+    [
+     "hearth-243#84",
+     "extract"
+    ],
+    [
+     "hearth-243#86",
+     "extract"
+    ],
+    [
+     "heron-250#114",
+     "extract"
+    ],
+    [
+     "heron-250#116",
+     "extract"
+    ],
+    [
+     "heron-250#118",
+     "extract"
+    ],
+    [
+     "heron-250#120",
+     "extract"
+    ],
+    [
+     "heron-250#122",
+     "extract"
+    ],
+    [
+     "heron-250#124",
+     "extract"
+    ],
+    [
+     "heron-250#126",
+     "extract"
+    ],
+    [
+     "juniper-249#78",
+     "extract"
+    ],
+    [
+     "juniper-249#82",
+     "extract"
+    ],
+    [
+     "juniper-249#82",
+     "extract_repair"
+    ],
+    [
+     "juniper-249#84",
+     "extract"
+    ],
+    [
+     "juniper-249#86",
+     "extract"
+    ],
+    [
+     "juniper-249#88",
+     "extract"
+    ],
+    [
+     "juniper-249#88",
+     "extract_repair"
+    ],
+    [
+     "lantern-244#80",
+     "extract"
+    ],
+    [
+     "lantern-244#82",
+     "extract"
+    ],
+    [
+     "lantern-244#84",
+     "extract"
+    ],
+    [
+     "lantern-244#86",
+     "extract"
+    ],
+    [
+     "linden-246#78",
+     "extract"
+    ],
+    [
+     "martin-251#8",
+     "extract"
+    ],
+    [
+     "martin-251#10",
+     "extract"
+    ],
+    [
+     "martin-251#12",
+     "extract"
+    ],
+    [
+     "martin-251#14",
+     "extract"
+    ],
+    [
+     "martin-251#16",
+     "extract"
+    ],
+    [
+     "moss-242#48",
+     "extract"
+    ],
+    [
+     "moss-242#50",
+     "extract"
+    ],
+    [
+     "moss-242#52",
+     "extract"
+    ],
+    [
+     "moss-242#54",
+     "extract"
+    ],
+    [
+     "moss-242#56",
+     "extract"
+    ],
+    [
+     "moss-242#60",
+     "extract"
+    ],
+    [
+     "moss-242#68",
+     "extract"
+    ],
+    [
+     "moss-242#70",
+     "extract"
+    ],
+    [
+     "moss-242#72",
+     "extract"
+    ],
+    [
+     "moss-242#74",
+     "extract"
+    ],
+    [
+     "moss-242#76",
+     "extract"
+    ],
+    [
+     "oriole-251#72",
+     "extract"
+    ],
+    [
+     "oriole-251#74",
+     "extract"
+    ],
+    [
+     "oriole-251#76",
+     "extract"
+    ],
+    [
+     "oriole-251#78",
+     "extract"
+    ],
+    [
+     "oriole-251#84",
+     "extract"
+    ],
+    [
+     "quill-244#84",
+     "extract"
+    ],
+    [
+     "quill-244#86",
+     "extract"
+    ],
+    [
+     "quill-244#86",
+     "extract_repair"
+    ],
+    [
+     "quill-244#88",
+     "extract"
+    ],
+    [
+     "quill-244#92",
+     "extract"
+    ],
+    [
+     "reed-251#18",
+     "extract"
+    ],
+    [
+     "reed-251#20",
+     "extract"
+    ],
+    [
+     "reed-251#22",
+     "extract"
+    ],
+    [
+     "rook-250#8",
+     "extract"
+    ],
+    [
+     "rook-250#10",
+     "extract"
+    ],
+    [
+     "rook-250#12",
+     "extract"
+    ],
+    [
+     "rook-250#14",
+     "extract"
+    ],
+    [
+     "rook-250#16",
+     "extract"
+    ],
+    [
+     "rook-250#16",
+     "extract_repair"
+    ],
+    [
+     "rowan-244#62",
+     "extract"
+    ],
+    [
+     "rowan-244#68",
+     "extract"
+    ],
+    [
+     "rowan-244#70",
+     "extract"
+    ],
+    [
+     "rowan-244#74",
+     "extract"
+    ],
+    [
+     "rowan-244#76",
+     "extract"
+    ],
+    [
+     "rowan-244#78",
+     "extract"
+    ],
+    [
+     "rowan-244#80",
+     "extract"
+    ],
+    [
+     "rowan-244#82",
+     "extract"
+    ],
+    [
+     "rowan-244#86",
+     "extract"
+    ],
+    [
+     "s-232#114",
+     "extract"
+    ],
+    [
+     "s-232#116",
+     "extract"
+    ],
+    [
+     "s-232#118",
+     "extract"
+    ],
+    [
+     "sage-248#94",
+     "extract"
+    ],
+    [
+     "sage-248#96",
+     "extract"
+    ],
+    [
+     "sage-248#98",
+     "extract"
+    ],
+    [
+     "sage-248#100",
+     "extract"
+    ],
+    [
+     "sage-248#102",
+     "extract"
+    ],
+    [
+     "sage-248#106",
+     "extract"
+    ],
+    [
+     "sage-248#110",
+     "extract"
+    ],
+    [
+     "slate-242#44",
+     "extract"
+    ],
+    [
+     "vale-242#20",
+     "extract"
+    ],
+    [
+     "vale-242#22",
+     "extract"
+    ],
+    [
+     "vale-242#24",
+     "extract"
+    ],
+    [
+     "vale-242#28",
+     "extract"
+    ],
+    [
+     "vale-242#30",
+     "extract"
+    ],
+    [
+     "vale-242#32",
+     "extract"
+    ],
+    [
+     "vale-242#34",
+     "extract"
+    ],
+    [
+     "vale-242#36",
+     "extract"
+    ],
+    [
+     "vale-242#38",
+     "extract"
+    ],
+    [
+     "vale-242#40",
+     "extract"
+    ],
+    [
+     "vale-242#42",
+     "extract"
+    ],
+    [
+     "vale-242#44",
+     "extract"
+    ],
+    [
+     "vale-242#44",
+     "extract_repair"
+    ],
+    [
+     "willow-247#80",
+     "extract"
+    ],
+    [
+     "willow-247#82",
+     "extract"
+    ],
+    [
+     "willow-247#84",
+     "extract"
+    ],
+    [
+     "y-234#40",
+     "extract"
+    ],
+    [
+     "y-234#42",
+     "extract"
+    ]
+   ],
+   "operations": [
+    {
+     "role": "system",
+     "slot": 0,
+     "old": "",
+     "new": "- For a newly discovered body use its ordinary person.new or creature.new with found_dead quoting the observed remains. A body is local scenery, never a kill, opponent or reward. A living, hurt, unconscious, absent or hidden individual is not a found body.\n"
+    },
+    {
+     "role": "system",
+     "slot": 0,
+     "old": "",
+     "new": "found_dead:string|null, "
+    },
+    {
+     "role": "system",
+     "slot": 0,
+     "old": "",
+     "new": "found_dead:string|null, "
+    }
+   ]
+  },
+  "9bbd7325d6db1b7605": {
+   "cases": [
+    [
+     "aa-234#45",
+     "extract"
+    ]
+   ],
+   "operations": [
+    {
+     "role": "system",
+     "slot": 0,
+     "old": "",
+     "new": "- For a newly discovered body use its ordinary person.new or creature.new with found_dead quoting the observed remains. A body is local scenery, never a kill, opponent or reward. A living, hurt, unconscious, absent or hidden individual is not a found body.\n"
+    },
+    {
+     "role": "system",
+     "slot": 0,
+     "old": "",
+     "new": "found_dead:string|null, "
+    },
+    {
+     "role": "system",
+     "slot": 0,
+     "old": "",
+     "new": "found_dead:string|null, "
+    },
+    {
+     "role": "user",
+     "slot": 1,
+     "old": "Use existing IDs;",
+     "new": "For each living member the reply shows with Alaric here, report enter with its existing ID if absent, and position when the reply establishes its distance. Use"
+    }
+   ]
+  }
+ },
+ "captured_requests": {
+  "plan": {
+   "control": {
+    "calls": 126,
+    "chars": 7312261,
+    "min": 29330,
+    "median": 60204.5,
+    "max": 64811
+   },
+   "candidate": {
+    "calls": 126,
+    "chars": 7312261,
+    "min": 29330,
+    "median": 60204.5,
+    "max": 64811
+   },
+   "difference": 0
+  },
+  "narrator": {
+   "control": {
+    "calls": 118,
+    "chars": 7267429,
+    "min": 52511,
+    "median": 61308.5,
+    "max": 70775
+   },
+   "candidate": {
+    "calls": 118,
+    "chars": 7267429,
+    "min": 52511,
+    "median": 61308.5,
+    "max": 70775
+   },
+   "difference": 0
+  },
+  "extract": {
+   "control": {
+    "calls": 128,
+    "chars": 9073442,
+    "min": 64207,
+    "median": 70834.0,
+    "max": 77206
+   },
+   "candidate": {
+    "calls": 128,
+    "chars": 9112752,
+    "min": 64513,
+    "median": 71140.0,
+    "max": 77512
+   },
+   "difference": 39310
+  },
+  "extract_repair": {
+   "control": {
+    "calls": 10,
+    "chars": 725926,
+    "min": 68395,
+    "median": 72957.0,
+    "max": 77149
+   },
+   "candidate": {
+    "calls": 10,
+    "chars": 728986,
+    "min": 68701,
+    "median": 73263.0,
+    "max": 77455
+   },
+   "difference": 3060
+  },
+  "party_decision": {
+   "control": {
+    "calls": 6,
+    "chars": 8048,
+    "min": 1286,
+    "median": 1344.5,
+    "max": 1425
+   },
+   "candidate": {
+    "calls": 6,
+    "chars": 8048,
+    "min": 1286,
+    "median": 1344.5,
+    "max": 1425
+   },
+   "difference": 0
+  },
+  "plan_repair": {
+   "control": {
+    "calls": 10,
+    "chars": 610676,
+    "min": 55854,
+    "median": 62242.5,
+    "max": 63368
+   },
+   "candidate": {
+    "calls": 10,
+    "chars": 610676,
+    "min": 55854,
+    "median": 62242.5,
+    "max": 63368
+   },
+   "difference": 0
+  },
+  "board": {
+   "control": {
+    "calls": 6,
+    "chars": 91470,
+    "min": 15245,
+    "median": 15245.0,
+    "max": 15245
+   },
+   "candidate": {
+    "calls": 6,
+    "chars": 91470,
+    "min": 15245,
+    "median": 15245.0,
+    "max": 15245
+   },
+   "difference": 0
+  },
+  "forge": {
+   "control": {
+    "calls": 1,
+    "chars": 1573,
+    "min": 1573,
+    "median": 1573,
+    "max": 1573
+   },
+   "candidate": {
+    "calls": 1,
+    "chars": 1573,
+    "min": 1573,
+    "median": 1573,
+    "max": 1573
+   },
+   "difference": 0
+  },
+  "forge_repair": {
+   "control": {
+    "calls": 1,
+    "chars": 1745,
+    "min": 1745,
+    "median": 1745,
+    "max": 1745
+   },
+   "candidate": {
+    "calls": 1,
+    "chars": 1745,
+    "min": 1745,
+    "median": 1745,
+    "max": 1745
+   },
+   "difference": 0
+  }
+ },
+ "captured_physical_responses": {
+  "plan": {
+   "control": {
+    "calls": 126,
+    "chars": 24548,
+    "min": 15,
+    "median": 175.5,
+    "max": 474
+   },
+   "candidate": {
+    "calls": 126,
+    "chars": 24548,
+    "min": 15,
+    "median": 175.5,
+    "max": 474
+   },
+   "difference": 0
+  },
+  "extract": {
+   "control": {
+    "calls": 128,
+    "chars": 119157,
+    "min": 42,
+    "median": 829.0,
+    "max": 3763
+   },
+   "candidate": {
+    "calls": 128,
+    "chars": 119157,
+    "min": 42,
+    "median": 829.0,
+    "max": 3763
+   },
+   "difference": 0
+  },
+  "plan_repair": {
+   "control": {
+    "calls": 8,
+    "chars": 2151,
+    "min": 151,
+    "median": 284.0,
+    "max": 387
+   },
+   "candidate": {
+    "calls": 8,
+    "chars": 2151,
+    "min": 151,
+    "median": 284.0,
+    "max": 387
+   },
+   "difference": 0
+  },
+  "party_decision": {
+   "control": {
+    "calls": 4,
+    "chars": 340,
+    "min": 79,
+    "median": 85.0,
+    "max": 91
+   },
+   "candidate": {
+    "calls": 4,
+    "chars": 340,
+    "min": 79,
+    "median": 85.0,
+    "max": 91
+   },
+   "difference": 0
+  },
+  "extract_repair": {
+   "control": {
+    "calls": 8,
+    "chars": 10368,
+    "min": 392,
+    "median": 1266.5,
+    "max": 2220
+   },
+   "candidate": {
+    "calls": 8,
+    "chars": 10368,
+    "min": 392,
+    "median": 1266.5,
+    "max": 2220
+   },
+   "difference": 0
+  },
+  "board": {
+   "control": {
+    "calls": 1,
+    "chars": 3974,
+    "min": 3974,
+    "median": 3974,
+    "max": 3974
+   },
+   "candidate": {
+    "calls": 1,
+    "chars": 3974,
+    "min": 3974,
+    "median": 3974,
+    "max": 3974
+   },
+   "difference": 0
+  }
+ }
+}

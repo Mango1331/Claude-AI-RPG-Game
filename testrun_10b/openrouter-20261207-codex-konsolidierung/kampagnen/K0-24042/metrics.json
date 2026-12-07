@@ -1,0 +1,257 @@
+{
+  "key": "K0-24042",
+  "run": "20261207-213646Z-roadside_livelihood",
+  "seed": 24042,
+  "end": {
+    "kind": "planner_failed",
+    "why": "turn 8: the semantic Planner failed before story generation (Remote completion is unknown. No automatic retry was sent.)",
+    "turn": 8
+  },
+  "inputs": 8,
+  "roles": {
+    "preflight": {
+      "attempts": 1,
+      "http200": 1,
+      "successful": 1,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 19,
+      "cached": 0,
+      "completion": 3,
+      "reasoning": 0,
+      "cost": 0.00000135,
+      "missing": {}
+    },
+    "player": {
+      "attempts": 8,
+      "http200": 8,
+      "successful": 8,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 22296,
+      "cached": 3840,
+      "completion": 504,
+      "reasoning": 25,
+      "cost": 0.0010253279999999998,
+      "missing": {}
+    },
+    "plan": {
+      "attempts": 5,
+      "http200": 5,
+      "successful": 5,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 70898,
+      "cached": 50816,
+      "completion": 646,
+      "reasoning": 297,
+      "cost": 0.003045764,
+      "missing": {}
+    },
+    "board": {
+      "attempts": 2,
+      "http200": 2,
+      "successful": 2,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 1,
+      "recovery": 0,
+      "prompt": 7927,
+      "cached": 3072,
+      "completion": 2715,
+      "reasoning": 613,
+      "cost": 0.000829422,
+      "missing": {}
+    },
+    "narrator": {
+      "attempts": 5,
+      "http200": 5,
+      "successful": 5,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 62348,
+      "cached": 15360,
+      "completion": 2399,
+      "reasoning": 623,
+      "cost": 0.003044672,
+      "missing": {}
+    },
+    "extract": {
+      "attempts": 5,
+      "http200": 5,
+      "successful": 5,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 80385,
+      "cached": 39936,
+      "completion": 2577,
+      "reasoning": 1410,
+      "cost": 0.003810402,
+      "missing": {}
+    }
+  },
+  "gameHostCalls": 18,
+  "payableIdentified": 26,
+  "unpriced": 0,
+  "billed": 0.011756938000000001,
+  "stillReserved": 0,
+  "sample": {
+    "visible": {
+      "n": 5,
+      "median": 8192,
+      "p90": 50236,
+      "max": 50236
+    },
+    "usable": {
+      "n": 7,
+      "median": 12798,
+      "p90": 56846,
+      "max": 56846
+    },
+    "usableNarrator": {
+      "n": 5,
+      "median": 13043,
+      "p90": 56846,
+      "max": 56846
+    },
+    "player": {
+      "n": 8,
+      "median": 1344,
+      "p90": 3214,
+      "max": 3214
+    },
+    "longest": [
+      {
+        "turn": 3,
+        "reply": "narrator",
+        "submit": 1796679466857,
+        "visible": 50236,
+        "usable": 56846,
+        "runner": 59000,
+        "player": 1345
+      },
+      {
+        "turn": 4,
+        "reply": "narrator",
+        "submit": 1796679529685,
+        "visible": 9840,
+        "usable": 16468,
+        "runner": 18340,
+        "player": 1781
+      },
+      {
+        "turn": 6,
+        "reply": "narrator",
+        "submit": 1796679564995,
+        "visible": 8192,
+        "usable": 13043,
+        "runner": 15162,
+        "player": 1330
+      }
+    ]
+  },
+  "times": [
+    {
+      "turn": 1,
+      "reply": "system",
+      "submit": 1796679455171,
+      "visible": null,
+      "usable": 690,
+      "runner": 2836,
+      "player": 1343
+    },
+    {
+      "turn": 2,
+      "reply": "system",
+      "submit": 1796679460840,
+      "visible": null,
+      "usable": 534,
+      "runner": 2657,
+      "player": 813
+    },
+    {
+      "turn": 3,
+      "reply": "narrator",
+      "submit": 1796679466857,
+      "visible": 50236,
+      "usable": 56846,
+      "runner": 59000,
+      "player": 1345
+    },
+    {
+      "turn": 4,
+      "reply": "narrator",
+      "submit": 1796679529685,
+      "visible": 9840,
+      "usable": 16468,
+      "runner": 18340,
+      "player": 1781
+    },
+    {
+      "turn": 5,
+      "reply": "narrator",
+      "submit": 1796679550945,
+      "visible": 6215,
+      "usable": 8754,
+      "runner": 10631,
+      "player": 870
+    },
+    {
+      "turn": 6,
+      "reply": "narrator",
+      "submit": 1796679564995,
+      "visible": 8192,
+      "usable": 13043,
+      "runner": 15162,
+      "player": 1330
+    },
+    {
+      "turn": 7,
+      "reply": "narrator",
+      "submit": 1796679584591,
+      "visible": 7709,
+      "usable": 12798,
+      "runner": 14934,
+      "player": 2349
+    },
+    {
+      "turn": 8,
+      "reply": "none",
+      "submit": 1796679604814,
+      "visible": null,
+      "usable": null,
+      "runner": 20611,
+      "player": 3214
+    }
+  ],
+  "host": {
+    "pageErrors": [],
+    "serverErrors": [
+      {
+        "at": 1796679605101,
+        "which": "err",
+        "line": "Chat completion request error:  Payment Required {\"error\":{\"message\":\"budget guard refused the call (billing or route audit requires review)\",\"code\":402}}"
+      }
+    ],
+    "saveNotes": [
+      "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+    ],
+    "safeContinuations": 0
+  }
+}

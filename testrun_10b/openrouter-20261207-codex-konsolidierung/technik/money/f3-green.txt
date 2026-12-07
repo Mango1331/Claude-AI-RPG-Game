@@ -1,0 +1,10 @@
+✔ K finance reads a single outgoing payment from his actual sentence despite a wrong model conversion (86.614551ms)
+✔ K finance leaves questions, alternatives, conditions, third-party and negated payments unexecuted (27.284799ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 359.703674

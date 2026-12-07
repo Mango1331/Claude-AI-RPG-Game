@@ -1,0 +1,78 @@
+[
+  {
+    "name": "original",
+    "at": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+    "habitat": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+    "present": [
+      "mon.cremillpond_turtles_1",
+      "mon.cremillpond_turtles_2",
+      "mon.cremillpond_turtles_3"
+    ],
+    "bookedAttack": false,
+    "envelope": [
+      "- Nobody new in this reply attacks Alaric or takes his coin or things (they may threaten or demand; his answer is his own)."
+    ],
+    "rejection": [
+      {
+        "type": "person.new",
+        "rule": "ambient"
+      }
+    ],
+    "calls": {
+      "plan": [
+        "plan"
+      ],
+      "extract": [
+        "extract"
+      ]
+    }
+  },
+  {
+    "name": "arrival_and_attack",
+    "at": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+    "habitat": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+    "present": [
+      "mon.marshsnapper"
+    ],
+    "bookedAttack": true,
+    "envelope": [
+      "- Nobody new in this reply attacks Alaric or takes his coin or things (they may threaten or demand; his answer is his own)."
+    ],
+    "calls": {
+      "plan": [
+        "plan"
+      ],
+      "extract": [
+        "extract"
+      ]
+    }
+  },
+  {
+    "name": "no_arrival",
+    "at": "loc.alderwatch.guild_hall",
+    "habitat": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+    "present": [],
+    "bookedAttack": false,
+    "envelope": [
+      "- Nobody new in this reply attacks Alaric or takes his coin or things (they may threaten or demand; his answer is his own)."
+    ],
+    "rejection": [
+      {
+        "type": "creature.new",
+        "rule": "population"
+      },
+      {
+        "type": "hostile",
+        "rule": "creature_continuity"
+      }
+    ],
+    "calls": {
+      "plan": [
+        "plan"
+      ],
+      "extract": [
+        "extract"
+      ]
+    }
+  }
+]

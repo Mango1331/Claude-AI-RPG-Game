@@ -1,0 +1,48 @@
+Original	Eingabe	Stand	Gate	Eingang_vergleichbar	Exakt	Geänderte_Felder	Fehlende_Antworten	Unverbrauchte_Antworten
+B1-19018	44	B3	context	True	True		0	0
+B1-19018	53	B3	context	True	True		0	0
+B1-19018	61	B3	context	True	False	present,inventory,effects	0	0
+B1-19018	65	B3	context	True	True		0	0
+B1-19018	68	B3	context	True	True		0	0
+B1-19018	73	B3	context	True	True		0	0
+B1-19018	74	B3	context	True	True		0	0
+B1-19018	75	B3	context	True	True		0	0
+B1-19018	76	B3	context	True	True		0	0
+B1-19018	77	B3	context	True	True		0	0
+B1-19018	78	B3	context	True	True		0	0
+A0-19018-r1	12	B3	context	True	True		0	0
+A0-19018-r1	14	B3	context	True	False	effects	0	0
+A0-19018-r1	16	B3	context	True	True		0	0
+A0-19018-r1	29	B3	context	True	True		0	0
+A0-19018-r1	48	B3	context	True	True		0	0
+A0-19018-r1	55	B3	context	True	True		0	0
+A0-19014	25	B3	context	True	True		0	0
+A0-19014	26	B3	kein gespeicherter Planner					
+A0-19014	27	B3	abort	False	False	scene,present,coin,minute,resolutions,failedPlan,status,effects	1	3
+A0-19014	45	B3	context	True	True		0	0
+A0-19014	49	B3	context	True	True		0	0
+A0-19014	59	B3	context	True	True		0	0
+A0-19014	60	B3	context	True	True		0	0
+A0-19014	61	B3	panels	True	True		0	0
+A0-19014	63	B3	context	True	True		0	0
+B0-19018	16	B3	context	True	True		0	0
+B0-19018	37	B3	context	True	True		0	0
+B0-19018	49	B3	context	True	True		0	0
+A1-19015	38	B3	context	True	True		0	0
+A1-19015	54	B3	context	True	True		0	0
+A1-19015	60	B3	context	True	True		0	0
+B0-19015-r1	37	B3	context	True	False	coin,inventory,resolutions	0	0
+B0-19015-r1	58	B3	context	True	True		0	0
+B0-19015-r1	59	B3	context	True	True		0	0
+B0-19015-r1	60	B3	context	True	True		0	0
+B0-19015-r1	79	B3	context	True	True		0	0
+B2-19018-folge	6	B3	not_executed	True	True		0	0
+B2-19018-folge	7	B3	not_executed	True	True		0	0
+B2-19018-folge	8	B3	not_executed	True	True		0	0
+B1-19018-folge	37	B3	context	True	True		0	0
+B1-19018-folge	41	B3	context	True	True		0	0
+B1-19018-folge	44	B3	context	True	True		0	0
+B1-19018-folge	61	B3	context	True	True		0	0
+B1-19018-folge	62	B3	context	True	False	effects	0	0
+B1-19018-folge	70	B3	context	True	True		0	0
+B1-19018-folge	78	B3	not_executed	True	True		0	0

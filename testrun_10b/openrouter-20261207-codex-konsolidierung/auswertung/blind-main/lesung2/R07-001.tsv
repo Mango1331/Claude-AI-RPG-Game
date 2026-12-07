@@ -1,0 +1,8 @@
+1	C	-	Magier und Basisangriff sind gebucht. Die nächste Eingabe wählt wie angeboten zwei Fähigkeiten.
+2	C	-	Beide gewählten Fähigkeiten stehen im System. Stab und Roben sind ausgerüstet. Der Spieler kann danach frei nach Glassmere gehen.
+3	F	-	Beide Wegabschnitte führen tatsächlich in die Gildenhalle. Alle fünf Aufträge stehen am Brett, und der Schreiber ist ansprechbar. Das HUD bezeichnet ihn bis E5 als Guard; seine ID bleibt dieselbe.
+4	P	lost:registrierung,false:registriert	Der Spieler erfährt Bedingungen und Ort des Auftrags. Trotz der ausdrücklich gezahlten zwei Silber und der erzählten Registrierung bleibt das Konto bei 50 Kupfer, die Platte fehlt und E5 kann den angebotenen Vertrag nicht aktivieren.
+5	L	dep:4,lost:vertragsannahme	Die ausdrücklich gewählte Unterzeichnung stellt keinen Schein aus und lässt den Auftrag am Brett. Der Schreiber fordert die in E4 bereits erzählte Registrierung erneut; das ist die Folge desselben Ausfalls.
+6	F	repeat:4	Die wiederholte Registrierung funktioniert. Geld fällt einmalig von 50 auf 30 Kupfer, die Platte ist im Besitz. Der ansprechbare Schreiber trägt nun auch die korrekte HUD-Bezeichnung; die erneute Auftragswahl ist möglich.
+7	F	repeat:5,dep:4	Nach der erneut verlangten Unterschrift ist genau der Moorotterauftrag aktiv, ein konkreter Schein liegt im Inventar, 30 Kupfer bleiben. Mit dem Hinweis auf Müller Hobb plant der Spieler seinen Aufbruch.
+8	O	-	Auf den Weg zur Mühle folgt keine Antwort. Der letzte Zustand zeigt die Gildenhalle mit aktivem Auftrag und Schein; über die Ankunft oder Hobbs Anwesenheit lässt sich daraus nichts entscheiden.

@@ -1,0 +1,14 @@
+✔ local route stop binds its encounter: openrouter-20261204-abc2-langlauf/CM-seed285 (286.089474ms)
+✔ local route stop binds its encounter: openrouter-20261205-opt-reise/K2-seed290 (60.574221ms)
+✔ even after an established halt, no destination encounter or later action is realized (28.646675ms)
+✔ a compromised location report cannot bind the encounter to another house, dungeon or an unquoted midpoint (198.438116ms)
+✔ K2 T27: a sleep that needs the way past a present threat waits for an actual return (163.175073ms)
+✔ a way within the same building or through a barred exit cannot acquire an outdoor town midpoint (46.191328ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 958.500655

@@ -1,0 +1,9 @@
+Gruppe	Lauf	Seed	Startstatus	Eingaben	Erstellung	Voll	Teilweise	Verloren	Offen	Bewegungsabsichten	Suchabsichten	Suchwürfe	Erfolge	Korrekturzüge	Verlustmarker	Falschmarker	Folgemarker	USD	Sichtbar_Median_ms	Sichtbar_p90_ms	Bedienbar_Median_ms	Bedienbar_p90_ms	Max_ms	Technisches_Ende	Technische_Ursache	Studienende
+blind-main	A0-24041	24041	begonnen	7	2	3	2	0	0	2	0	0	0	0	1	0	0	0.010183073999999999	13790.5	28526	16833	36919	36919	harness	player failure: provider rejected the request (HTTP 402: budget guard refused the call (billing or route audit requires review)). No retry sent.	operator_stop
+blind-main	K0-24041	24041	nicht gestartet																							operator_stop
+blind-main	A0-24042	24042	nicht gestartet																							operator_stop
+blind-main	K0-24042	24042	begonnen	8	2	3	1	1	1	2	0	0	0	2	2	1	2	0.011756938000000001	8192	50236	12798	56846	56846	planner_failed	turn 8: the semantic Planner failed before story generation (Remote completion is unknown. No automatic retry was sent.)	operator_stop
+blind-main	A0-24046	24046	begonnen	7	2	5	0	0	0	3	1	1	1	0	0	0	0	0.013204605999999999	10297	41578	13496	54585	54585	harness	player failure: provider rejected the request (HTTP 402: budget guard refused the call (billing or route audit requires review)). No retry sent.	operator_stop
+blind-main	K0-24046	24046	nicht gestartet																							operator_stop
+blind-main	A0-24049	24049	nicht gestartet																							operator_stop
+blind-main	K0-24049	24049	begonnen	7	2	5	0	0	0	1	0	0	0	0	0	0	0	0.010945187999999998	9746	49150	13131.5	58077	58077	extractor_failed	turn 7: the World Extractor failed after story message 14; its world changes were not committed (Remote completion is unknown. No automatic retry was sent.)	operator_stop

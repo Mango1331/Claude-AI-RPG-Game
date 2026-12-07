@@ -1,0 +1,17 @@
+✔ .142 host: a clear purchase is booked at once and stays booked after reload (159.363684ms)
+✔ .142 host: a false pay report beside a goods price moves no coin; the open decision is stored (61.104608ms)
+✔ .142 host: a conditional offer is stored but cannot be bought; a later firm offer can (115.20952ms)
+✔ .142 host: a sale through its bid pays once; a thanks beside it pays, the narrated proceeds do not; the same acceptance twice sells once (58.397403ms)
+✔ The requested article at the same counter is a different offer, even when both lines are l1 (47.650161ms)
+✔ A confirmed payment closes only its own contemporaneous plain service quote (12.819176ms)
+✔ An unreadable quoted amount identifies the supported currency in the failed input panel (0.421411ms)
+✔ K finance binds offer, goods, seller, quantity and exclusions to the actual order at a shared counter (11.983884ms)
+✔ K finance settles just the separately priced service he paid; later sessions, packages, different scope and ambiguous duplicates remain payable (11.573641ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 668.100778

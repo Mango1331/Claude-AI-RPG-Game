@@ -1,0 +1,113 @@
+{
+  "canonical": {
+    "extractorRef": "mon.ditch_serpent.hunt.12",
+    "quarry": "mon.ditch_serpent.hunt.12",
+    "rawStatus": "alive",
+    "bornTo": "hunt",
+    "actorTargets": [
+      "mon.ditch_serpent.hunt.12"
+    ],
+    "localNewBodies": [],
+    "previousTally": {
+      "what": "ditch serpents",
+      "qty": 3,
+      "done": 1,
+      "killed": 1,
+      "driven": 0
+    },
+    "finalTally": {
+      "what": "ditch serpents",
+      "qty": 3,
+      "done": 1,
+      "killed": 1,
+      "driven": 0
+    },
+    "createdByPlayer": 1,
+    "createdByReply": 0,
+    "rejected": [
+      {
+        "seq": 3,
+        "type": "fact",
+        "rule": "engine_owned_fact",
+        "why": "mon.ditch_serpent.hunt.12 is alive in the engine's state; life and death of a fighter are the engine's"
+      },
+      {
+        "seq": 2,
+        "type": "creature.new",
+        "rule": "hunt_contact",
+        "why": "the resolved search already identified one particular animal here"
+      }
+    ],
+    "encounter": null,
+    "persisted": true
+  },
+  "extracted_alias": {
+    "extractorRef": "mon.unfamiliar_river_snake",
+    "quarry": "mon.ditch_serpent.hunt.12",
+    "rawStatus": "alive",
+    "bornTo": "hunt",
+    "actorTargets": [
+      "mon.ditch_serpent.hunt.12"
+    ],
+    "localNewBodies": [],
+    "previousTally": {
+      "what": "ditch serpents",
+      "qty": 3,
+      "done": 1,
+      "killed": 1,
+      "driven": 0
+    },
+    "finalTally": {
+      "what": "ditch serpents",
+      "qty": 3,
+      "done": 1,
+      "killed": 1,
+      "driven": 0
+    },
+    "createdByPlayer": 1,
+    "createdByReply": 0,
+    "rejected": [
+      {
+        "seq": 2,
+        "type": "creature.new",
+        "rule": "hunt_contact",
+        "why": "the resolved search already identified one particular animal here"
+      },
+      {
+        "seq": 3,
+        "type": "fact",
+        "rule": "creature_continuity",
+        "why": "dependent claim about a creature this reply could not book"
+      }
+    ],
+    "encounter": null,
+    "persisted": true
+  },
+  "outsideHunt": {
+    "id": "mon.monseparate_ditch_serpent",
+    "status": "dead",
+    "place": "loc.glassmere.bathhouse_by_the_old_laundry_weir",
+    "card": {
+      "id": "mon.monseparate_ditch_serpent",
+      "label": "Ditch Serpent A",
+      "kind": "creature",
+      "role": null,
+      "band": null,
+      "awareness": null,
+      "dead": true,
+      "hostile": false,
+      "party": null,
+      "agreements": [],
+      "history": null,
+      "moments": [],
+      "actions": {
+        "talk": false,
+        "trade": false,
+        "give": false,
+        "attack": false,
+        "invite": false
+      }
+    },
+    "persisted": true
+  }
+}

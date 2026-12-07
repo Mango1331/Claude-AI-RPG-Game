@@ -1,0 +1,102 @@
+{
+  "injured": {
+    "entityStatus": "alive",
+    "condition": [
+      "injured"
+    ],
+    "card": {
+      "id": "npc.fenn",
+      "label": "Courier",
+      "kind": "npc",
+      "role": "courier",
+      "band": null,
+      "awareness": "unknown",
+      "dead": false,
+      "hostile": false,
+      "party": null,
+      "agreements": [],
+      "history": "met D1 at bathhouse by the old laundry weir",
+      "moments": [
+        {
+          "when": "Day 1, 17:23",
+          "text": "first saw Alaric at bathhouse by the old laundry weir"
+        }
+      ],
+      "actions": {
+        "talk": true,
+        "trade": true,
+        "give": true,
+        "attack": true,
+        "invite": true
+      }
+    },
+    "encounter": null,
+    "errors": [],
+    "rejected": []
+  },
+  "unconscious": {
+    "entityStatus": "alive",
+    "condition": [
+      "unconscious"
+    ],
+    "card": {
+      "id": "npc.fenn",
+      "label": "Courier",
+      "kind": "npc",
+      "role": "courier",
+      "band": null,
+      "awareness": "unknown",
+      "dead": false,
+      "hostile": false,
+      "party": null,
+      "agreements": [],
+      "history": "met D1 at bathhouse by the old laundry weir",
+      "moments": [
+        {
+          "when": "Day 1, 17:23",
+          "text": "first saw Alaric at bathhouse by the old laundry weir"
+        }
+      ],
+      "actions": {
+        "talk": true,
+        "trade": true,
+        "give": true,
+        "attack": true,
+        "invite": true
+      }
+    },
+    "encounter": null,
+    "errors": [],
+    "rejected": []
+  },
+  "dead": {
+    "entityStatus": "dead",
+    "condition": [
+      "dead"
+    ],
+    "card": {
+      "id": "npc.fenn",
+      "label": "Courier",
+      "kind": "npc",
+      "role": null,
+      "band": null,
+      "awareness": null,
+      "dead": true,
+      "hostile": false,
+      "party": null,
+      "agreements": [],
+      "history": null,
+      "moments": [],
+      "actions": {
+        "talk": false,
+        "trade": false,
+        "give": false,
+        "attack": false,
+        "invite": false
+      }
+    },
+    "encounter": null,
+    "errors": [],
+    "rejected": []
+  }
+}

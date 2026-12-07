@@ -1,0 +1,14 @@
+b17-mage#204 diagnostic last.rejected delta.rejected rejected 
+b17-mage#206 diagnostic last.rejected delta.rejected rejected ==B3
+b17-rogue#200 diagnostic last.rejected delta.rejected rejected 
+b17-warrior#192 diagnostic last.rejected delta.rejected rejected 
+b17-warrior#266 diagnostic last.rejected delta.rejected rejected ==B3
+b18-rogue#268 diagnostic last.rejected delta.rejected corrections,rejected,system ==B3
+b18-warrior#158 diagnostic last.rejected delta.rejected rejected ==B3
+b18-warrior#164 diagnostic last.rejected delta.rejected rejected ==B3
+b18-warrior#202 diagnostic last.rejected delta.rejected rejected 
+b18-warrior#334 diagnostic last.rejected delta.rejected rejected 
+b19-warrior#74 state entities.npc.npcthornhollow_water_woman,facts.f.npc_npcthornhollow_water.occupation.5c7abec1.t33,knowledge.npc.npcthornhollow_water_woman,last.rejected,memories,scene.awareness,scene.positions,scene.present,scene.since,social.from,social.since,threads.thread.t33.1 delta.rejected,entity.created,extract.applied,fact.asserted,knowledge.gained,memory.recorded,scene.awareness,scene.entered,thread.set rejected 
+b19-warrior#294 diagnostic last.rejected delta.rejected rejected 
+b19-warrior#314 diagnostic last.rejected delta.rejected rejected ==B3
+b19-warrior#316 diagnostic last.rejected delta.rejected rejected ==B3

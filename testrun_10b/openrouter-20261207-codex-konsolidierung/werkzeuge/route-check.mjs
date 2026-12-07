@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+const model='z-ai/glm-5.3-flash', url='https://openrouter.ai/api/v1/models/'+model+'/endpoints';
+const response=await fetch(url);
+if (!response.ok) throw Error('Route listing unavailable ('+response.status+')');
+const body=await response.json();
+const route=body.data?.endpoints?.filter(e=>e.tag==='wafer/us') || [];
+if (route.length!==1 || route[0].status!==0 || !route[0].supported_parameters?.includes('reasoning_effort')) throw Error('Model route not available with the selected reasoning control');
+const price=route[0].pricing;
+if (!(Number(price.prompt)>0 && Number(price.prompt)<=0.042e-6 && Number(price.completion)>0 && Number(price.completion)<=0.184e-6)) throw Error('Route price exceeds budget meter estimate');
+fs.writeFileSync('meter/route.json',JSON.stringify({checked:new Date().toISOString(),model,route},null,2)+'\n');
+console.log(route[0].tag,price.prompt,price.input_cache_read,price.completion);

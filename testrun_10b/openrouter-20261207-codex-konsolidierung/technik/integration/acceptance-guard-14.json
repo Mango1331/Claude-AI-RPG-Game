@@ -1,0 +1,226 @@
+[
+  {
+    "id": "heron-250#117",
+    "input": "I accept Cull Snapping Turtles at the Millpond Sluice at the guild counter and take any dispatch the job requires.",
+    "selected": "quest.cull_snapping_turtles_at_the_millpond_sluice",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.cull_snapping_turtles_at_the_millpond_sluice"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "moss-242#55",
+    "input": "I take the notice for Cull the Millpond Snapping Turtles at the counter. Ossen and I will keep travelling together.",
+    "selected": "quest.cull_the_millpond_snapping_turtles",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.cull_the_millpond_snapping_turtles"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b16-rogue-sale#11",
+    "input": "I confirm I'll take the 'Thin the Stranglewillow Sprouts' contract now that I'm registered.",
+    "selected": "quest.thin_the_stranglewillow_sprouts",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.thin_the_stranglewillow_sprouts"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b16-rogue-sale#25",
+    "input": "I'll take the 'Cull the Gravel-Bar Otterhounds' contract, please.",
+    "selected": "quest.cull_the_gravel_bar_otterhounds",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.cull_the_gravel_bar_otterhounds"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b17-mage#85",
+    "input": "I take the Clear the Fen Adders from the Eel-Weirs (5) contract from the board and ask the clerk to accept it.",
+    "selected": "quest.clear_the_fen_adders_from_the_eel_weirs",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.clear_the_fen_adders_from_the_eel_weirs"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b17-rogue#99",
+    "input": "I take the Snake at the Washing Stones slip to the counter and ask the woman to register it as active.",
+    "selected": "quest.snake_at_the_washing_stones",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.snake_at_the_washing_stones"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b17-warrior#27",
+    "input": "I take the Thin the Barrowfield Wolves notice to the clerk and ask her to book it for me.",
+    "selected": "quest.thin_the_barrowfield_wolves",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.thin_the_barrowfield_wolves"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b17-warrior#219",
+    "input": "I take the Boar Hunt at Thornhollow contract at the counter.",
+    "selected": "quest.boar_hunt_at_thornhollow",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.boar_hunt_at_thornhollow"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b18-warrior#9",
+    "input": "I take the serpent slip to the clerk and ask her to make 'A Serpent at the Millrace' active for me.",
+    "selected": "quest.a_serpent_at_the_millrace",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.a_serpent_at_the_millrace"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b18-warrior#61",
+    "input": "\"The quarry boars, please — book Thin the Quarry Boars out for me.\"",
+    "selected": "quest.thin_the_quarry_boars",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.thin_the_quarry_boars"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b18-warrior#193",
+    "input": "I take the Boars on the Quarry Road contract and ask the clerk to mark it active.",
+    "selected": "quest.boars_on_the_quarry_road",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.boars_on_the_quarry_road"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b18-warrior#237",
+    "input": "I tell the clerk I'll take the Serpent at the Sluice contract and ask her to record it as accepted.",
+    "selected": "quest.serpent_at_the_sluice",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.serpent_at_the_sluice"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b18-warrior#327",
+    "input": "I take the Cull the Tusked Quarry Boars contract and ask the clerk to mark it active.",
+    "selected": "quest.cull_the_tusked_quarry_boars",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.cull_the_tusked_quarry_boars"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  },
+  {
+    "id": "b19-rogue#53",
+    "input": "\"The heron cull — Thin the Reedmire Herons, 140 copper.\" I slide my Guild plate across the counter to accept it.",
+    "selected": "quest.thin_the_reedmire_herons",
+    "active": true,
+    "accepted": true,
+    "slip": [
+      "obj.slip.thin_the_reedmire_herons"
+    ],
+    "context": true,
+    "action": "context",
+    "calls": [
+      "plan"
+    ],
+    "reload": true
+  }
+]

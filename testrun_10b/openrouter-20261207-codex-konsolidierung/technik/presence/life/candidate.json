@@ -1,0 +1,63 @@
+{
+  "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/A0-19018-r1/chat.jsonl.xz",
+  "variant": "original",
+  "player": "I hurry to the crossroads fingerpost and examine the unmoving man on its arm — is he breathing, is he the thin wool-capped clerk, and is he hurt?",
+  "reply_index": 58,
+  "at": "loc.millwards_cross",
+  "status": null,
+  "id": null,
+  "card": null,
+  "rejected": [
+    {
+      "seq": 3,
+      "type": "person.new",
+      "rule": "body_discovery",
+      "why": "the report does not establish one already dead individual at the confirmed scene"
+    },
+    {
+      "seq": 4,
+      "type": "fact",
+      "rule": "npc_continuity",
+      "why": "dependent claim about a rejected person reintroduction"
+    },
+    {
+      "seq": 5,
+      "type": "fact",
+      "rule": "npc_continuity",
+      "why": "dependent claim about a rejected person reintroduction"
+    },
+    {
+      "seq": 6,
+      "type": "quest.progress",
+      "rule": "quest_dependency",
+      "why": "a cited supporting step was not accepted before this quest claim"
+    }
+  ],
+  "attackTarget": false,
+  "events": [
+    "time.advanced",
+    "entity.updated",
+    "entity.updated",
+    "scene.moved",
+    "scene.entered",
+    "delta.rejected",
+    "delta.rejected",
+    "delta.rejected",
+    "delta.rejected",
+    "thread.set",
+    "memory.recorded",
+    "time.advanced",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+  ],
+  "errors": [],
+  "calls": {
+    "plan": [
+      "plan"
+    ],
+    "extract": [
+      "extract"
+    ]
+  }
+}

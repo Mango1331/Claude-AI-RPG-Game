@@ -1,0 +1,30 @@
+✖ Thornhollow #74: keep only the words actually heard in the village while the lodging remains unreached (98.355243ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 259.006085
+
+✖ failing tests:
+
+test at avereth-engine/tests/v4/consolidated_scene_effects.test.js:258:1
+✖ Thornhollow #74: keep only the words actually heard in the village while the lodging remains unreached (98.355243ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'rumor'
+  
+      at TestContext.<anonymous> (file:///workspace/ak-scene/avereth-engine/tests/v4/consolidated_scene_effects.test.js:279:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'rumor',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

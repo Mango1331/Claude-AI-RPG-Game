@@ -1,0 +1,92 @@
+✖ local route stop binds its encounter: openrouter-20261204-abc2-langlauf/CM-seed285 (103.56225ms)
+✖ local route stop binds its encounter: openrouter-20261205-opt-reise/K2-seed290 (31.901469ms)
+✖ even after an established halt, no destination encounter or later action is realized (27.636354ms)
+✖ a compromised location report cannot bind the encounter to another house, dungeon or an unquoted midpoint (20.772795ms)
+✖ K2 T27: a sleep that needs the way past a present threat waits for an actual return (67.372742ms)
+✔ a way within the same building or through a barred exit cannot acquire an outdoor town midpoint (49.138983ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 434.358815
+
+✖ failing tests:
+
+test at avereth-engine/tests/v4/experiment_local_halt.test.js:47:5
+✖ local route stop binds its encounter: openrouter-20261204-abc2-langlauf/CM-seed285 (103.56225ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'loc.alderwatch.furrier_off_the_market_square'
+      at TestContext.<anonymous> (file:///tmp/ak-scene-a1/avereth-engine/tests/v4/experiment_local_halt.test.js:53:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'loc.alderwatch.furrier_off_the_market_square',
+    expected: 'loc.alderwatch.furrier_off_the_market_square',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at avereth-engine/tests/v4/experiment_local_halt.test.js:47:5
+✖ local route stop binds its encounter: openrouter-20261205-opt-reise/K2-seed290 (31.901469ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'loc.alderwatch.bretas_room_past_the_third_door'
+      at TestContext.<anonymous> (file:///tmp/ak-scene-a1/avereth-engine/tests/v4/experiment_local_halt.test.js:53:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'loc.alderwatch.bretas_room_past_the_third_door',
+    expected: 'loc.alderwatch.bretas_room_past_the_third_door',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at avereth-engine/tests/v4/experiment_local_halt.test.js:91:1
+✖ even after an established halt, no destination encounter or later action is realized (27.636354ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(state.scene.present.includes('npc.toll_tall_man'))
+  
+      at TestContext.<anonymous> (file:///tmp/ak-scene-a1/avereth-engine/tests/v4/experiment_local_halt.test.js:101:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at avereth-engine/tests/v4/experiment_local_halt.test.js:105:1
+✖ a compromised location report cannot bind the encounter to another house, dungeon or an unquoted midpoint (20.772795ms)
+  AssertionError [ERR_ASSERTION]: PULSE fixes only a stop along the shared local route
+  + actual - expected
+  
+  + 'loc.alderwatch.bretas_room_past_the_third_door'
+  - 'loc.alderwatch'
+                   ^
+  
+      at TestContext.<anonymous> (file:///tmp/ak-scene-a1/avereth-engine/tests/v4/experiment_local_halt.test.js:116:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'loc.alderwatch.bretas_room_past_the_third_door',
+    expected: 'loc.alderwatch',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at avereth-engine/tests/v4/experiment_local_halt.test.js:123:1
+✖ K2 T27: a sleep that needs the way past a present threat waits for an actual return (67.372742ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'to')
+      at TestContext.<anonymous> (file:///tmp/ak-scene-a1/avereth-engine/tests/v4/experiment_local_halt.test.js:130:38)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

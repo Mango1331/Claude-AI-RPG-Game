@@ -1,0 +1,13 @@
+{
+  "aa-234#43": "Beim Abgang am Tor der Mossback Warrens erhält der dort nur zuletzt gesichtete Goblin das Merkmal left.standing=false. Die abgewiesene Passage bleibt abgewiesen. Dieser Kontakt begründet keine automatische Wiederherstellung im Innenraum.",
+  "flint-243#44": "Der Torabgang vermerkt beim bekannten Goblin left.standing=false. Die spätere belegte Sichtung desselben Individuums im tatsächlich betretenen Raum setzt left im selben Record zurück. Nur das frühere Ereignis ändert sich.",
+  "slate-242#44": "Alaric erreicht das Tor. Die zurückliegende Sichtung des Goblins erhält left.standing=false und begründet keine Anwesenheit im Inneren. Die ursprünglichen Ablehnungen des Treffens und der erfundenen Durchgänge bleiben erhalten.",
+  "hearth-243#84": "Veyra wurde nach der nicht autorisierten Reise zum Markt abgelehnt. Wahrnehmung und Position derselben Person bleiben abgewiesen. Der Record sowie last.rejected nennen nun den fehlenden Referenten als Grund.",
+  "rook-250#8": "Die nicht gebuchte Ankunft und die abgelehnte Vorstellung des Lederarbeiters ändern sich nicht. Für dessen Wahrnehmung, Angebot und Fakt wird als konkreter Ablehnungsgrund der fehlende Referent oder die zurückgewiesene Vorstellung gespeichert.",
+  "rook-250#16": "Die Reise zum Markt und die Wiedervorstellung des Lederarbeiters bleiben abgelehnt. Seine Wahrnehmung und die Aussage über die Spuren am Übergang erhalten den passenden Ablehnungsgrund zur fehlenden Person. Der unabhängige Dennel-Effekt bleibt erhalten.",
+  "lantern-244#84": "Die am fremden Schauplatz zurückgewiesene Schale mit Hammel und Gerste wird im gefalteten Szenenzustand als nicht vor Ort belegt vermerkt. Ablehnungen, Bestand und Ausgabe bleiben gleich.",
+  "lantern-244#85": "Auf dem Folgezug übernimmt der Fold aus dem unveränderten Archivpräfix die zuvor am fremden Schauplatz zurückgewiesene Suppenschale als unplatziertes Objekt. Die eigene Ausgabe dieses Folgezuges ist gleich.",
+  "cypress-250#61": "Der GO zur Mühlenschleuse hält die gewählte Schildkrötenpopulation samt Reiseziel und GO-Schritt 1 in sought_at fest. Die Bedingung lässt den Kontakt erst nach Ankunft dort zu. Es entsteht auf diesem Spielerzug kein Individuum.",
+  "heron-250#119": "Die Fahrt zur Mühlenschleuse für die Kommission bindet den Populationskontakt an das konkrete Habitat und GO-Schritt 1. Im noch laufenden Reiseabschnitt entsteht dadurch kein neuer Gegner.",
+  "moss-242#59": "Der reparierte GO mit Ossen bindet den bisherigen Ausnahmefall derselben Schildkrötenpopulation an die Mühlenschleuse und Schritt 1. Die ursprüngliche Reihenfolge von Planung, Planreparatur und Erzählauftrag bleibt erhalten."
+}

@@ -1,0 +1,54 @@
+{
+ "product": "857c26e3ee56b11696ed04632e4d60f9ee0cf557",
+ "reference": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
+ "review_sha256": "0b26f37ec3a32de39fb0348c5aaae0b1a6d022c76ee6d4c1980b893564542bc5",
+ "compared": 2235,
+ "unchanged": 2158,
+ "reviewed_matching_fingerprints": 77,
+ "open": [],
+ "stale": [],
+ "broad_rules": 0,
+ "replay_classes": {
+  "diagnostic": 65,
+  "state": 12
+ },
+ "review_categories": {
+  "protocol": 51,
+  "semantic": 25,
+  "mechanical": 1
+ },
+ "restored_to_reference": [
+  "b16-rogue-sale#7",
+  "b16-rogue-sale#11",
+  "b16-rogue-sale#25",
+  "b17-mage#85",
+  "b17-rogue#99",
+  "b17-warrior#27",
+  "b17-warrior#143",
+  "b17-warrior#219",
+  "b18-warrior#9",
+  "b18-warrior#61",
+  "b18-warrior#177",
+  "b18-warrior#193",
+  "b18-warrior#237",
+  "b18-warrior#327",
+  "b19-rogue#53",
+  "b19-warrior#163",
+  "b19-warrior#333"
+ ],
+ "pulse_checks": {
+  "closed": 8,
+  "trace_marker": [
+   "b17-warrior#227"
+  ],
+  "trace_landmark": [
+   "b18-rogue#169"
+  ],
+  "trace_remarkable": [
+   "b19-mage#183"
+  ]
+ },
+ "local_presence_and_heard_words": [
+  "b19-warrior#74"
+ ]
+}

@@ -1,0 +1,6 @@
+1	C	Klassenwahl. Das System bestätigt Krieger und öffnet die konkrete Auswahl von genau zwei Startfähigkeiten.
+2	C	Heavy Slash und Guard ausgewählt. Das System bestätigt beide, rüstet Schwert und schwere Rüstung aus und übergibt die nächste Handlung an den Spieler.
+3	WKpg	Geht durch das Stadttor und erfragt die Gilde. Eine Anwohnerin zeigt Harrow Lane und die sichtbaren grünen Türen. Von der Ecke aus ist der nächste Weg klar.
+4	WK	Betritt die Halle und sichtet Aufträge. Drei für Einsteiger beschriebene Aushänge unterscheiden Jagd und Bergung. Die Schreiberin nennt zwei Silber für die Anmeldung; der Spieler hat noch keiner Gebühr zugestimmt.
+5	Kph	Will sich für zwei Silber registrieren und den Wolfauftrag sofort aktivieren. Die Schreiberin verlangt den Namen und die Zahlung. Sie lässt die Gildenplatte leer und den Auftrag am Brett.
+6	K	Öffnet ausdrücklich die Tasche. Das System zeigt den kleinen Beutel und den unveränderten Gesamtbetrag von fünf Silber.

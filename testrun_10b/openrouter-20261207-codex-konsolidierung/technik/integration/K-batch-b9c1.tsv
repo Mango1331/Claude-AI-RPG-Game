@@ -1,0 +1,94 @@
+b16-rogue-sale#7 diagnostic last.outcome cmd.resolved,outcome.recorded  
+b16-rogue-sale#11 state entities.pc,facts.f.pc.accepted.quest.thin_the_stranglewillow_sprouts,guild.boards,inputs,item_names.obj.slip.thin_the_stranglewillow_sprouts,knowledge.npc.npcglassmere_guild_clerk,last.input,last.outcome,last.rejected,marks,objects.obj.slip.thin_the_stranglewillow_sprouts,pulse board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,knowledge.gained,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b16-rogue-sale#13 diagnostic last.outcome outcome.recorded  ==B3
+b16-rogue-sale#25 state entities.pc,facts.f.pc.accepted.quest.cull_the_gravel_bar_otterhounds,guild.boards,inputs,item_names.obj.slip.cull_the_gravel_bar_otterhounds,last.input,last.outcome,marks,objects.obj.slip.cull_the_gravel_bar_otterhounds,pulse,quests.quest.cull_the_gravel_bar_otterhounds,turn board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b17-mage#11 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#25 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#57 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#75 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#81 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#85 state entities.pc,facts.f.pc.accepted.quest.clear_the_fen_adders_from_the_eel_weirs,guild.boards,inputs,item_names.obj.slip.clear_the_fen_adders_from_the_eel_weirs,knowledge.npc.npcguild_clerk_ashbridge,last.input,last.outcome,marks,objects.obj.slip.clear_the_fen_adders_from_the_eel_weirs,pulse,quests.quest.clear_the_fen_adders_from_the_eel_weirs board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,knowledge.gained,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b17-mage#89 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#119 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b17-mage#121 diagnostic last.outcome outcome.recorded  
+b17-mage#145 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#183 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#204 diagnostic last.rejected delta.rejected rejected 
+b17-mage#206 diagnostic last.rejected delta.rejected rejected ==B3
+b17-rogue#13 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#33 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#89 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b17-rogue#99 state entities.pc,facts.f.pc.accepted.quest.snake_at_the_washing_stones,guild.boards,inputs,item_names.obj.slip.snake_at_the_washing_stones,last.input,last.outcome,marks,objects.obj.slip.snake_at_the_washing_stones,pulse,quests.quest.snake_at_the_washing_stones,turn board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b17-rogue#101 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#121 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#155 diagnostic last.outcome outcome.recorded  
+b17-rogue#200 diagnostic last.rejected delta.rejected rejected 
+b17-rogue#227 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#229 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#245 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b17-rogue#275 diagnostic last.outcome outcome.recorded  
+b17-warrior#27 state entities.pc,facts.f.pc.accepted.quest.thin_the_barrowfield_wolves,guild.boards,inputs,item_names.obj.slip.thin_the_barrowfield_wolves,knowledge.npc.npcalderwatch_clerk,last.input,last.outcome,marks,objects.obj.slip.thin_the_barrowfield_wolves,pulse,quests.quest.thin_the_barrowfield_wolves board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,knowledge.gained,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b17-warrior#29 diagnostic last.outcome outcome.recorded  ==B3
+b17-warrior#87 diagnostic last.outcome outcome.recorded  ==B3
+b17-warrior#143 state entities.pc,last.outcome,offers.offer.t142.13,services cmd.resolved,coin.changed,offer.closed,outcome.recorded,service.granted,transaction.completed  
+b17-warrior#149 diagnostic last.outcome outcome.recorded  ==B3
+b17-warrior#191 diagnostic last.outcome outcome.recorded  ==B3
+b17-warrior#192 diagnostic last.rejected delta.rejected rejected 
+b17-warrior#219 state entities.pc,facts.f.pc.accepted.quest.boar_hunt_at_thornhollow,guild.boards,inputs,item_names.obj.slip.boar_hunt_at_thornhollow,knowledge.npc.npccrownheart_clerk,last.input,last.outcome,marks,objects.obj.slip.boar_hunt_at_thornhollow,pulse,quests.quest.boar_hunt_at_thornhollow board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,knowledge.gained,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b17-warrior#227 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b17-warrior#237 diagnostic last.outcome outcome.recorded  
+b17-warrior#243 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b17-warrior#266 diagnostic last.rejected delta.rejected rejected ==B3
+b17-warrior#271 diagnostic last.outcome outcome.recorded  ==B3
+b17-warrior#303 diagnostic last.outcome outcome.recorded  ==B3
+b18-mage#11 diagnostic last.outcome outcome.recorded  ==B3
+b18-mage#27 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#13 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#39 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#97 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#169 state last.outcome,pulse outcome.recorded,pulse.rolled  ==B3
+b18-rogue#201 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#268 diagnostic last.rejected delta.rejected corrections,rejected,system ==B3
+b18-rogue#271 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#381 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#393 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b18-warrior#9 state entities.pc,facts.f.pc.accepted.quest.a_serpent_at_the_millrace,guild.boards,inputs,item_names.obj.slip.a_serpent_at_the_millrace,knowledge.npc.npcguild_clerk,last.input,last.outcome,marks,objects.obj.slip.a_serpent_at_the_millrace,pulse,quests.quest.a_serpent_at_the_millrace board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,knowledge.gained,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b18-warrior#11 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#61 state entities.pc,facts.f.pc.accepted.quest.thin_the_quarry_boars,guild.boards,hint_recent,inputs,item_names.obj.slip.thin_the_quarry_boars,knowledge.npc.npcguild_clerk,last.input,last.outcome,marks,objects.obj.slip.thin_the_quarry_boars,pulse board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,knowledge.gained,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b18-warrior#63 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#113 state last.outcome,pulse outcome.recorded,pulse.rolled  ==B3
+b18-warrior#158 diagnostic last.rejected delta.rejected rejected ==B3
+b18-warrior#164 diagnostic last.rejected delta.rejected rejected ==B3
+b18-warrior#177 state entities.pc,hint_recent,inputs,item_names.obj.t177.padded_gambeson_boiled_linen_quilted_in_the_sleeves,last.input,last.outcome,objects.obj.t177.padded_gambeson_boiled_linen_quilted_in_the_sleeves,offers.offer.t176.10,pulse,turn cmd.interpreted,cmd.resolved,coin.changed,object.created,offer.closed,outcome.recorded,pulse.rolled,transaction.completed,turn.begun action 
+b18-warrior#193 state entities.pc,facts.f.pc.accepted.quest.boars_on_the_quarry_road,guild.boards,hint_recent,inputs,item_names.obj.slip.boars_on_the_quarry_road,knowledge.npc.npcguild_clerk,last.input,last.outcome,marks,objects.obj.slip.boars_on_the_quarry_road,pulse board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,knowledge.gained,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b18-warrior#195 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#202 diagnostic last.rejected delta.rejected rejected 
+b18-warrior#237 state entities.pc,facts.f.pc.accepted.quest.serpent_at_the_sluice,guild.boards,inputs,item_names.obj.slip.serpent_at_the_sluice,last.input,last.outcome,marks,objects.obj.slip.serpent_at_the_sluice,pulse,quests.quest.serpent_at_the_sluice,turn board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b18-warrior#239 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#261 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#281 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#327 state entities.pc,facts.f.pc.accepted.quest.cull_the_tusked_quarry_boars,guild.boards,hint_recent,inputs,item_names.obj.slip.cull_the_tusked_quarry_boars,knowledge.npc.npcguild_clerk,last.input,last.outcome,marks,objects.obj.slip.cull_the_tusked_quarry_boars,pulse board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,knowledge.gained,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b18-warrior#331 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#334 diagnostic last.rejected delta.rejected rejected 
+b19-mage#29 diagnostic last.outcome outcome.recorded  ==B3
+b19-mage#113 diagnostic last.outcome outcome.recorded  ==B3
+b19-mage#177 diagnostic last.outcome outcome.recorded  ==B3
+b19-mage#183 state hint_recent,last.outcome,pulse outcome.recorded,pulse.rolled  
+b19-rogue#17 diagnostic last.outcome outcome.recorded  ==B3
+b19-rogue#53 state entities.pc,facts.f.pc.accepted.quest.thin_the_reedmire_herons,guild.boards,inputs,item_names.obj.slip.thin_the_reedmire_herons,knowledge.npc.npcguild_clerk,last.input,last.outcome,marks,objects.obj.slip.thin_the_reedmire_herons,pulse,quests.quest.thin_the_reedmire_herons board.refreshed,cmd.interpreted,cmd.resolved,fact.asserted,knowledge.gained,object.created,outcome.recorded,pulse.rolled,quest.status,turn.begun action 
+b19-rogue#55 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#13 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#47 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#74 state entities.npc.npcthornhollow_water_woman,facts.f.npc_npcthornhollow_water.occupation.5c7abec1.t33,knowledge.npc.npcthornhollow_water_woman,last.rejected,memories,scene.awareness,scene.positions,scene.present,scene.since,social.from,social.since,threads.thread.t33.1 delta.rejected,entity.created,extract.applied,fact.asserted,knowledge.gained,memory.recorded,scene.awareness,scene.entered,thread.set rejected 
+b19-warrior#91 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#115 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#163 state clock.minute,entities.pc,last.outcome,offers.offer.t162.13,pulse,services cmd.resolved,coin.changed,offer.closed,outcome.recorded,pulse.rolled,resource.changed,service.granted,time.advanced,transaction.completed  
+b19-warrior#175 diagnostic last.outcome outcome.recorded  
+b19-warrior#199 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b19-warrior#255 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#263 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b19-warrior#294 diagnostic last.rejected delta.rejected rejected 
+b19-warrior#314 diagnostic last.rejected delta.rejected rejected ==B3
+b19-warrior#316 diagnostic last.rejected delta.rejected rejected ==B3
+b19-warrior#333 state entities.pc,inputs,last.input,last.outcome,offers.offer.t332.23,pulse,services,turn cmd.interpreted,cmd.resolved,coin.changed,offer.closed,outcome.recorded,pulse.rolled,service.granted,transaction.completed,turn.begun action 
+b19-warrior#355 diagnostic last.outcome outcome.recorded  ==B3

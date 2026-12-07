@@ -1,0 +1,5 @@
+Lauf	Brettanzeigen	Brettfehler	Aufträge_aktiviert	Aufträge_abgeschlossen	Transaktionen	Kämpfe_begonnen	Kämpfe_beendet	Dungeon_Events	party.member	skill.learned	Stufenanstiege	Attributzuweisungen	Abgewiesene_Meldungen	Gründe
+A0-24046	1	0	2	0	1	0	0	0	0	0	0	0	9	"{""guild_canon"": 1, ""no_go"": 1, ""schema"": 3, ""scene_context"": 1, ""engine_owned_fact"": 1, ""engine_owned_memory"": 1, ""quest_dependency"": 1}"
+A0-24041	1	0	0	0	1	0	0	0	0	0	0	0	5	"{""ambient"": 1, ""guild_canon"": 2, ""schema"": 2}"
+K0-24049	1	0	1	0	1	0	0	0	0	0	0	0	2	"{""guild_canon"": 1, ""guild_canon_price"": 1}"
+K0-24042	1	0	1	0	1	0	0	0	0	0	0	0	4	"{""guild_canon_price"": 1, ""knowledge_source"": 1, ""world_rule"": 1, ""engine_booked"": 1}"

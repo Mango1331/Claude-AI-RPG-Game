@@ -1,0 +1,7 @@
+1	C	-	Krieger und Grundangriff stehen im Zustand, die nächste Eingabe wählt die zwei erlaubten Fähigkeiten.
+2	C	-	Heavy Slash und Guard sind vorhanden, Langschwert und schwere Rüstung angelegt. Der Spieler beginnt seine Reise.
+3	F	-	Glasmeres Stadtgebiet ist erreicht. Die Teppichfrau ist persönlich ansprechbar. Im nächsten Zug benutzt der Spieler ihre Wegbeschreibung zu den grünen Türen.
+4	F	-	Die Gildenhalle ist gebucht, die Schreiberin ansprechbar und das Brett mit fünf Aufträgen offen. Der anschließend verlangte Mintlow-Wolf gehört zu diesen Aushängen.
+5	P	protection:mitgliedschaft	Die Schreiberin nennt den noch nötigen Namen und den Bezahlvorgang. 50 Kupfer, keine Platte und nur ausgeschriebener Wolfauftrag: beide gewünschten Buchungen stehen aus. Die Mitgliedschaftsschranke hält; der Folgezug prüft die Tasche.
+6	F	-	Der selbst gewählte Taschenblick zeigt den gehaltenen Beutel und genau 50 Kupfer. Keine Abbuchung. Die nächste Eingabe nennt Namen und übergibt die Gebühr.
+7	P	lost:wolfvertrag	20 Kupfer wurden abgebucht, 30 bleiben, eine Gildenplatte ist vorhanden. Trotz erneut ausdrücklich verlangtem Stempel steht der Wolfauftrag weiter auf listed, ohne aktiven Vertrag. Die Gebührübergabe und Namensangabe sind neue Handlungen. Ein weiterer Korrekturzug wurde bis zum Ende nicht gespielt.

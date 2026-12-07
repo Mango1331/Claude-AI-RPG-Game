@@ -1,0 +1,177 @@
+✖ two chosen walks: the actual second stop enables TAKE, an absent second stop cannot feed TAKE at the first one (363.847864ms)
+✖ observations follow the subject across its one reported visit; ambiguous repetitions, money, time and remote sightings retain their order (0.418036ms)
+✖ a later bare TAKE receipt cannot recreate the rejected second-stop prop; an actual local namesake and unrelated new goods remain available (140.38613ms)
+✖ conflicting co-presence fields cannot place a merchant or make its offer available, including a departure (86.8483ms)
+✔ a rejected subject at the reached wharves cannot cancel an independent quest report (137.472632ms)
+✖ Quill #86 keeps the known clerk’s price at the reached hall, and keeps the remaining way open (275.931481ms)
+✔ a reached visit admits its local effects when an absent companion is refused (185.55472ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 2
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1349.645401
+
+✖ failing tests:
+
+test at avereth-engine/tests/v4/consolidated_scene_effects.test.js:57:1
+✖ two chosen walks: the actual second stop enables TAKE, an absent second stop cannot feed TAKE at the first one (363.847864ms)
+  AssertionError [ERR_ASSERTION]: an honest missed receipt does not place the bowl
+  + actual - expected
+  
+  + {
+  +   for_quests: [],
+  +   holder: {
+  +     loc: 'loc.glassmere.lantern_stone_sellers_shop'
+  +   },
+  +   id: 'obj.t62.blue_ceramic_bowl',
+  +   kind: 'resource',
+  +   marks: [],
+  +   name: 'blue ceramic bowl',
+  +   qty: 1,
+  +   source: {
+  +     how: 'story',
+  +     turn: 27
+  +   },
+  +   stack: true,
+  +   unit: null,
+  +   use: 'consumable'
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///tmp/ak-scene-a1/avereth-engine/tests/v4/consolidated_scene_effects.test.js:68:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { marks: [], for_quests: [], id: 'obj.t62.blue_ceramic_bowl', name: 'blue ceramic bowl', kind: 'resource', stack: true, qty: 1, unit: null, use: 'consumable', holder: { loc: 'loc.glassmere.lantern_stone_sellers_shop' }, source: { turn: 27, how: 'story' } },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at avereth-engine/tests/v4/consolidated_scene_effects.test.js:85:1
+✖ observations follow the subject across its one reported visit; ambiguous repetitions, money, time and remote sightings retain their order (0.418036ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   1,
+  -   4,
+      2,
+  -   1,
+      3,
+  +   4
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/ak-scene-a1/avereth-engine/tests/v4/consolidated_scene_effects.test.js:92:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 1, 2, 3, 4 ],
+    expected: [ 4, 2, 1, 3 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at avereth-engine/tests/v4/consolidated_scene_effects.test.js:100:1
+✖ a later bare TAKE receipt cannot recreate the rejected second-stop prop; an actual local namesake and unrelated new goods remain available (140.38613ms)
+  AssertionError [ERR_ASSERTION]: an unsupported yes cannot grant the second-stop object
+  + actual - expected
+  
+  + {
+  +   for_quests: [],
+  +   holder: {
+  +     entity: 'pc'
+  +   },
+  +   id: 'obj.t64.blue_ceramic_bowl',
+  +   kind: 'item',
+  +   marks: [],
+  +   name: 'blue ceramic bowl',
+  +   qty: 1,
+  +   source: {
+  +     how: 'taken',
+  +     turn: 28
+  +   },
+  +   stack: false,
+  +   unit: null,
+  +   use: 'tool'
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///tmp/ak-scene-a1/avereth-engine/tests/v4/consolidated_scene_effects.test.js:113:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { marks: [], for_quests: [], id: 'obj.t64.blue_ceramic_bowl', name: 'blue ceramic bowl', kind: 'item', stack: false, qty: 1, unit: null, use: 'tool', holder: { entity: 'pc' }, source: { turn: 28, how: 'taken' } },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at avereth-engine/tests/v4/consolidated_scene_effects.test.js:138:1
+✖ conflicting co-presence fields cannot place a merchant or make its offer available, including a departure (86.8483ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   at: 'loc.glassmere.bathhouse_by_the_old_laundry_weir',
+  +   card: {},
+  +   created: {
+  +     minute: 1043,
+  +     turn: 27
+  +   },
+  +   descriptors: [
+  +     'physiker',
+  +     'lean man in spectacles',
+  +     'the physiker'
+  +   ],
+  +   id: 'npc.the_physiker',
+  +   kind: 'npc',
+  +   location: 'loc.glassmere',
+  +   name: null,
+  +   source: {
+  +     kind: 'narration',
+  +     msg: 62
+  +   },
+  +   status: 'alive',
+  +   template: 'commoner',
+  +   traits: 'lean man in spectacles'
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///tmp/ak-scene-a1/avereth-engine/tests/v4/consolidated_scene_effects.test.js:154:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'npc.the_physiker', kind: 'npc', name: null, descriptors: [ 'physiker', 'lean man in spectacles', 'the physiker' ], traits: 'lean man in spectacles', status: 'alive', location: 'loc.glassmere', created: { turn: 27, minute: 1043 }, source: { kind: 'narration', msg: 62 }, card: {}, template: 'commoner', at: 'loc.glassmere.bathhouse_by_the_old_laundry_weir' },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at avereth-engine/tests/v4/consolidated_scene_effects.test.js:185:1
+✖ Quill #86 keeps the known clerk’s price at the reached hall, and keeps the remaining way open (275.931481ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(refused.rejected.some(r=>r.type==='offer' && r.rule==='scene_context'))
+  
+      at TestContext.<anonymous> (file:///tmp/ak-scene-a1/avereth-engine/tests/v4/consolidated_scene_effects.test.js:223:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

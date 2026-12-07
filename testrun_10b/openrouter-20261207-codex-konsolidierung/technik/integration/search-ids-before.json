@@ -1,0 +1,67 @@
+{
+  "sha": "ebaae18f79eae5d4f456a34d96c430d5a6fd2cf5",
+  "sourceArchive": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/A0-19018-r1/chat.jsonl.xz",
+  "variation": "Player teleported in synthetic prefix to real recovery site; second active recovery contract at that same site, independently named item. Succeeds at synthetic difficulty; no model calls.",
+  "attempted": [
+    {
+      "focus": "ivory survey strongbox",
+      "expectedAnchor": "anchor.q.other_survey_contract.a2",
+      "found": [
+        "anchor.q.bring_back_the_toll_clerks_strongbox.a2"
+      ],
+      "correct": false,
+      "check": [
+        {
+          "roll": 21,
+          "success": true
+        }
+      ],
+      "sameSave": true
+    },
+    {
+      "focus": "toll clerk's strongbox",
+      "expectedAnchor": "anchor.q.bring_back_the_toll_clerks_strongbox.a2",
+      "found": [
+        "anchor.q.bring_back_the_toll_clerks_strongbox.a2"
+      ],
+      "correct": true,
+      "check": [
+        {
+          "roll": 21,
+          "success": true
+        }
+      ],
+      "sameSave": true
+    },
+    {
+      "focus": "strongbox",
+      "expectedAnchor": null,
+      "found": [
+        "anchor.q.bring_back_the_toll_clerks_strongbox.a2"
+      ],
+      "correct": false,
+      "check": [
+        {
+          "roll": 21,
+          "success": true
+        }
+      ],
+      "sameSave": true
+    },
+    {
+      "focus": "whitewashed plaster",
+      "expectedAnchor": null,
+      "found": [
+        "anchor.q.bring_back_the_toll_clerks_strongbox.a2"
+      ],
+      "correct": false,
+      "check": [
+        {
+          "roll": 21,
+          "success": true
+        }
+      ],
+      "sameSave": true
+    }
+  ]
+}

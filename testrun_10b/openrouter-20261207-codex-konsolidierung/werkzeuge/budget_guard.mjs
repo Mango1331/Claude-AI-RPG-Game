@@ -1,0 +1,165 @@
+// Adapted from OPT budget_guard2.mjs. Original request and response indexed by attempt.
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const args = process.argv.slice(2);
+const opt = (k, d = null) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const PORT = Number(opt('--port', 8791));
+const DIR = path.resolve(opt('--dir', '.'));
+const UPSTREAM = 'https://openrouter.ai/api/v1';
+const MODEL = 'z-ai/glm-5.3-flash';
+const PROVIDER = 'wafer/us';
+const PRICE = { prompt: 0.042e-6, completion: 0.184e-6 }; // USD per token on this route (upper estimate only; the bill is usage.cost)
+fs.mkdirSync(DIR, { recursive: true });
+const LEDGER = path.join(DIR, 'ledger.jsonl');
+const START = path.join(DIR, 'experiment_start.json');
+const CONFIG = path.join(DIR, 'budget.json');
+const bodiesOf = (run) => path.join(DIR, `bodies-${run}.jsonl`);
+
+const config = () => JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
+const ledger = () => (fs.existsSync(LEDGER) ? fs.readFileSync(LEDGER, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+const spent = (rows, run = null) => rows.filter((r) => !run || r.run === run).reduce((a, r) => a + (r.cost ?? r.hold ?? 0), 0);
+const auth = () => ({ authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY });
+if (!process.env.OPENROUTER_API_KEY) throw new Error('upstream key missing');
+const OPEN = path.join(DIR, 'inflight.json');
+const HALT = path.join(DIR, 'halt.json');
+const inflight = new Map(fs.existsSync(OPEN) ? JSON.parse(fs.readFileSync(OPEN)) : []);
+const persistOpen = () => { fs.writeFileSync(OPEN + '.tmp',JSON.stringify([...inflight])); fs.renameSync(OPEN + '.tmp', OPEN); }; // id -> {run, est}
+let seq = Date.now();
+const pending = (run = null) => [...inflight.values()].filter((x) => !run || x.run === run).reduce((a, x) => a + x.est, 0);
+
+async function keyUsage(headers) {
+    try {
+        const r = await fetch(`${UPSTREAM}/key`, { headers });
+        const j = await r.json();
+        return r.ok && typeof j?.data?.usage === 'number' ? j.data.usage : NaN;
+    } catch { return NaN; }
+}
+function routeProblem(body) {
+    const p = [];
+    if (body?.model !== MODEL) p.push(`model ${JSON.stringify(body?.model)} is not ${MODEL}`);
+    const order = body?.provider?.order;
+    if (!Array.isArray(order) || order.length !== 1 || order[0] !== PROVIDER) p.push(`provider.order ${JSON.stringify(order)} is not [${PROVIDER}]`);
+    if (body?.provider?.allow_fallbacks !== false) p.push('provider.allow_fallbacks is not false');
+    if (body?.reasoning_effort !== 'low') p.push(`reasoning_effort ${JSON.stringify(body?.reasoning_effort)} is not low`);
+    return p;
+}
+const isPlayer = (body) => /You are a test player of "Avereth"/.test(String(body?.messages?.[0]?.content || ''));
+function role(body) {
+    if (isPlayer(body)) return 'player';
+    if (body.messages?.[0]?.content === 'Reply with the single word OK.') return 'preflight';
+    const last = (body?.messages || []).map((m) => (typeof m.content === 'string' ? m.content : JSON.stringify(m.content))).join('\n').slice(-8000);
+    if (/FACT REPORT REQUEST|FORMAT RULES \(schema-critical\)/.test(last) || /"deltas"/.test(last)) return 'extract?';
+    if (/PLAN REQUEST|"commands"/.test(last)) return 'plan?';
+    return 'narrator?';
+}
+// One token per UTF-8 byte is a conservative input bound for these text-only conversations.
+function estimate(body, raw) {
+    const limit = body.max_tokens ?? body.max_completion_tokens;
+    return (raw.length + 32 * (body.messages?.length || 0) + 2048) * PRICE.prompt + limit * PRICE.completion;
+}
+let startUsage = null;
+async function ensureStart(headers, cap) {
+    if (startUsage !== null) return;
+    if (fs.existsSync(START)) { startUsage = JSON.parse(fs.readFileSync(START, 'utf8')).usage; return; }
+    const u = await keyUsage(headers);
+    if (!Number.isFinite(u)) throw new Error('cannot read the key usage before the first call');
+    startUsage = u;
+    fs.writeFileSync(START, JSON.stringify({ usage: u, at: new Date().toISOString(), cap }) + '\n');
+}
+const send = (res, status, obj) => { res.writeHead(status, { 'content-type': 'application/json' }); res.end(JSON.stringify(obj)); };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const server = http.createServer(async (req, res) => {
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const raw = Buffer.concat(chunks);
+    const m = req.url.match(/^\/r\/([A-Za-z0-9_.-]+)\/api\/v1(\/.*)?$/);
+    if (!m) return send(res, 404, { error: { message: `budget guard: ${req.url} has no run prefix /r/<run>/api/v1` } });
+    const run = m[1];
+    const sub = m[2] || '';
+    const headers = { ...auth(req), 'content-type': req.headers['content-type'] || 'application/json' };
+    let id = null;
+    try {
+        if (req.method === 'GET' && sub === '/models') { // models list, key info: free; forwarded as they are
+            const r = await fetch(`${UPSTREAM}${sub}`, { headers });
+            res.writeHead(r.status, { 'content-type': r.headers.get('content-type') || 'application/json' });
+            res.end(Buffer.from(await r.arrayBuffer()));
+            return;
+        }
+        if (req.method !== 'POST' || sub !== '/chat/completions') return send(res, 404, { error: { message: `budget guard: ${req.method} ${sub} not served` } });
+        let body;
+        try { body = JSON.parse(raw.toString('utf8')); } catch { return send(res, 400, { error: { message: 'budget guard: body is not JSON' } }); }
+        const cfg = config();
+        await ensureStart(headers, cfg.cap);
+        const usage = await keyUsage(headers);
+        // No await from here until the reservation is persisted.
+        const rows = ledger();
+        const share = cfg.shares?.[run];
+        const est = estimate(body, raw);
+        const player = isPlayer(body);
+        const total = spent(rows) + pending(), mine = spent(rows, run) + pending(run);
+        const keyDelta = Number.isFinite(usage) ? usage - startUsage : NaN;
+        const route = routeProblem(body);
+        const left = Math.min(cfg.cap - total, (share ?? 0) - mine);
+        const limit = body.max_tokens ?? body.max_completion_tokens;
+        const why = fs.existsSync(HALT) ? 'billing or route audit requires review'
+            : cfg.cap > 3 || !(cfg.hardReserve >= 0.03) || !(cfg.turnReserve >= 0) ? 'invalid cap'
+            : !Number.isInteger(limit) || limit < 1 || limit > 943718 || body.stream === true ? 'unsupported output contract'
+            : route.length ? `route: ${route.join('; ')}`
+            : !(share > 0) ? `run ${run} has no share in ${CONFIG}`
+                : !Number.isFinite(keyDelta) ? 'key usage unreadable: no call without a verifiable budget'
+                    : keyDelta + pending() + est + cfg.hardReserve >= cfg.cap ? `key usage grew by ${keyDelta.toFixed(4)} USD since the experiment start (cap ${cfg.cap})`
+                        : total + est + cfg.hardReserve >= cfg.cap ? `experiment cap: billed+in flight ${total.toFixed(4)} + this call ${est.toFixed(4)} + reserve ${cfg.hardReserve} >= ${cfg.cap} USD`
+                            : mine + est >= share ? `run ${run} share: ${mine.toFixed(4)} + this call ${est.toFixed(4)} >= ${share} USD`
+                                : player && left - est < cfg.turnReserve ? `turn boundary: ${left.toFixed(4)} USD left for run ${run} (experiment or share), below the turn reserve ${cfg.turnReserve}: no new turn`
+                                    : null;
+        if (why) {
+            fs.appendFileSync(LEDGER, JSON.stringify({ at: new Date().toISOString(), run, role: role(body), refused: why, cost: 0 }) + '\n');
+            console.log(`[guard ${run}] REFUSED: ${why}`);
+            return send(res, 402, { error: { message: `budget guard refused the call (${why})`, code: 402 } });
+        }
+        id = `${run}#${++seq}`;
+        inflight.set(id, { run, est });
+        persistOpen();
+        fs.appendFileSync(bodiesOf(run), JSON.stringify({ at:new Date().toISOString(), attempt:id, request:body }) + '\n');
+        const t0 = Date.now();
+        // No implicit upstream retry: each dispatch gets its own reservation and original.
+        const r = await fetch(UPSTREAM + '/chat/completions', { method:'POST', headers, body:raw, signal:AbortSignal.timeout(210000) });
+        const text = await r.text();
+        const ms = Date.now() - t0;
+        let j = null;
+        try { j = JSON.parse(text); } catch { /* an error page */ }
+        const u = j?.usage || {};
+        const row = {
+            at: new Date().toISOString(), run, role: role(body), attempt:id, status: r.status, ms, retries:0,
+            id: j?.id || null, model: j?.model || null, provider: j?.provider || null,
+            prompt: u.prompt_tokens ?? null, completion: u.completion_tokens ?? null, reasoning: u.completion_tokens_details?.reasoning_tokens ?? null,
+            cached: u.prompt_tokens_details?.cached_tokens ?? null, cost: Number.isFinite(u.cost) && u.cost >= 0 ? u.cost : null, est: Number(est.toFixed(6)), finish: j?.choices?.[0]?.finish_reason ?? null,
+            max_tokens: body.max_tokens ?? null, key_delta_before: Number(keyDelta.toFixed(6)),
+            error: r.ok ? null : String(j?.error?.message || text).slice(0, 300),
+        };
+        if (r.ok && j?.provider && j.provider !== 'Wafer') row.route_violation = `answered by ${j.provider}`;
+        row.hold = row.cost === null ? est : 0;
+        if (row.route_violation || (r.ok && !j?.provider) || row.cost > est) fs.writeFileSync(HALT,JSON.stringify({attempt:id, provider:row.provider,cost:row.cost,est}));
+        fs.appendFileSync(LEDGER, JSON.stringify(row) + '\n');
+        fs.appendFileSync(bodiesOf(run), JSON.stringify({ at: row.at, attempt:id, id: row.id, response: j ?? text }) + '\n');
+        inflight.delete(id); persistOpen();
+        const after = ledger();
+        console.log(`[guard ${run}] ${row.role} ${r.status} ${row.prompt}/${row.completion} tok ${(row.cost ?? row.hold).toFixed(6)} USD · run ${spent(after, run).toFixed(4)} · total ${spent(after).toFixed(4)} · ${ms} ms`);
+        res.writeHead(r.status, { 'content-type': r.headers.get('content-type') || 'application/json' });
+        res.end(text);
+    } catch (e) {
+        if (id && inflight.has(id)) {
+            const hold = inflight.get(id).est;
+            fs.appendFileSync(LEDGER,JSON.stringify({at:new Date().toISOString(),attempt:id,run,cost:null,hold,error:String(e?.message || e)})+'\n');
+            fs.appendFileSync(bodiesOf(run),JSON.stringify({at:new Date().toISOString(),attempt:id,transportError:String(e?.message || e)})+'\n');
+            inflight.delete(id); persistOpen();
+        }
+        console.log(`[guard ${run}] error ${e?.message || e}`);
+        send(res, 502, { error: { message: `budget guard: upstream error ${String(e?.message || e).slice(0, 200)}` } });
+    }
+});
+await ensureStart(auth(), config().cap);
+server.listen(PORT, '127.0.0.1', () => console.log(`[guard] listening on http://127.0.0.1:${PORT}/r/<run>/api/v1 · config ${CONFIG} · ledger ${LEDGER}`));

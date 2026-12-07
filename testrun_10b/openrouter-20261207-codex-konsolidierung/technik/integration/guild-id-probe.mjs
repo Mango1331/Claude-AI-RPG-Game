@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const [root,output]=process.argv.slice(2);
+const mod=rel=>import(pathToFileURL(path.resolve(root,rel)));
+const {foldChat,rec}=await mod('src/host.js');
+const {prepareGenerationAsync,arrivalBoard}=await mod('src/v4/runtime.js');
+const {parseBoard,bookBoard}=await mod('src/v4/guild.js');
+const {applyEvent}=await mod('src/state.js');
+const {content,scripted}=await mod('tests/helpers/movement_chain.js');
+const {previewQuestAcceptance,resolveCommands}=await mod('src/v4/commands.js');
+const F=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.resolve(root,'tests/v4/fixtures/user26_286_originals.json.gz'))));
+const chat=F.chat.slice(0,13),s=foldChat(chat).state;
+const [first,second]=Object.values(s.quests).filter(q=>q.status==='listed');
+const tries=[];
+for(const [kind,state,choice] of [['unspecified',s,null],['unknown',s,'quest.missing'],['chosenId',s,first.id],['uniqueTitle',s,{new:second.title}],['sameTitle',{...s,quests:{...s.quests,[first.id]:{...first,title:second.title}}},{new:second.title}]]){
+ const res=previewQuestAcceptance(state,content,choice);tries.push({kind,status:res.status,reason:res.reason,label:res.line});
+}
+const twin=structuredClone(s),events=[];
+const apply=e=>{events.push(e);applyEvent(twin,e)};
+const double=resolveCommands(twin,content,[1,2].map(seq=>({seq,type:'quest.accept',quest:first.id,quote:'I accept this quest'})),apply,{c:true,text:'I accept this quest.'});
+const doubleAccept={status:double.resolutions.map(r=>[r.type,r.status,r.reason]),newSlips:events.filter(e=>e.t==='object.created').map(e=>e.d.object.id),activations:events.filter(e=>e.t==='quest.status').map(e=>e.d.id)};
+const input='I take the notice titled "'+second.title+'".';
+const plan=[{purpose:'plan',content:JSON.stringify({commands:[{seq:1,type:'quest.accept',quest:first.id,quote:input}]})}];
+const sim=structuredClone(chat);sim.push({is_user:true,is_system:false,mes:input,extra:{}});
+const p=scripted(plan);const result=await prepareGenerationAsync(sim,content,{llm:p.llm});
+const recu=rec(sim.at(-1)),ev=recu?.events||[];
+const planMismatch={input,plannerId:first.id,expectedId:second.id,actualStatus:result.action,dropped:ev.find(e=>e.t==='outcome.recorded')?.d?.outcome?.dropped,events:ev.filter(e=>['quest.status','object.created','cmd.resolved'].includes(e.t)).map(e=>[e.t,e.d.id||e.d.object?.id||e.d.status]),foldedActive:Object.values(foldChat(sim).state.quests).filter(q=>q.status==='active').map(q=>q.id),calls:p.asked};
+const offerState=foldChat(F.chat,5).state;const need=arrivalBoard(offerState,content,{auth:{gos:[{seq:1,to:'loc.ashbridge.guild_hall',hall:true}],timeCap:120}});
+const initial=F.answers[15].content, parsed=parseBoard(initial,content,need,offerState);
+const external=JSON.parse(initial.replace(/^\s*```(?:json)?\s*|\s*```$/g,''));external.listings[0].id='quest.not_from_the_engine';
+const extraID=parseBoard(JSON.stringify(external),content,need,offerState);
+const post=structuredClone(offerState),generated=[];
+const notices=parsed.listings.slice(0,2).map((listing,i)=>({...listing,id:'quest.one_fixture_id',title:'Badge of the Surveyors'}));
+bookBoard(post,content,need,notices,e=>{if(e.t==='quest.created')generated.push(e.d.quest.id);applyEvent(post,e)});
+const board={originalItems:parsed.listings.length,originalErrors:parsed.errors||[],badModelIdRefused:!!extraID.errors?.length,extraErrors:extraID.errors||[],forcedDuplicateFixtureId:{inputs:notices.map(o=>o.id),generated}};
+fs.writeFileSync(output,JSON.stringify({original:'User26 .286, message prefix 0..12, at the registered Ashbridge desk after reading the board',board,tries,doubleAccept,planMismatch},null,2)+'\n');

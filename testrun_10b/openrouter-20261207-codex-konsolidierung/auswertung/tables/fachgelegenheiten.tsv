@@ -1,0 +1,15 @@
+Stand	Klasse	Gelegenheiten	F	P	L	O	Korrektureingaben	Falschmarker	Schutzmarker
+A0	Objektidentität	3	3	0	0	0	0	0	0
+A0	Lokale Präsenz	5	3	2	0	0	0	0	1
+A0	Dungeonbegegnung	0							
+A0	Lebenszustand	0							
+A0	Suchabsicht	1	1	0	0	0	0	0	0
+A0	Kauf, Zahlung oder Dienstleistung	3	1	2	0	0	0	0	1
+A0	Freiwillige Hilfe oder Übergabe	1	1	0	0	0	0	0	0
+K0	Objektidentität	4	3	0	0	1	1	0	1
+K0	Lokale Präsenz	9	6	1	1	1	2	1	1
+K0	Dungeonbegegnung	0							
+K0	Lebenszustand	0							
+K0	Suchabsicht	0							
+K0	Kauf, Zahlung oder Dienstleistung	3	2	1	0	0	1	1	0
+K0	Freiwillige Hilfe oder Übergabe	1	1	0	0	0	0	0	0

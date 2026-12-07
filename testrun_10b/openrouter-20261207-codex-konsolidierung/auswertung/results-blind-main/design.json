@@ -1,0 +1,12 @@
+{
+ "planned": 8,
+ "started": 4,
+ "unstarted": [
+  "A0-24042",
+  "A0-24049",
+  "K0-24041",
+  "K0-24046"
+ ],
+ "pairedSeeds": [],
+ "stop": "operator_stop"
+}

@@ -1,0 +1,899 @@
+{
+ "product": "b9c1c4d6cda8169b75a0ea36f5a074ad0c045d0a",
+ "source": "2235 original archived replay records vs b4abc8ab active reference",
+ "excluded_from_acceptance": [
+  {
+   "id": "b16-rogue-sale#7",
+   "input": "I ask the clerk to register me with the Guild and take the 'Thin the Stranglewillow Sprouts' contract.",
+   "before": {
+    "results": [
+     {
+      "seq": 2,
+      "type": "quest.accept",
+      "status": "refused",
+      "reason": "not a Guild member",
+      "quote": "take the 'Thin the Stranglewillow Sprouts' contract"
+     }
+    ],
+    "effects": []
+   },
+   "after": {
+    "results": [
+     {
+      "seq": 2,
+      "type": "quest.accept",
+      "status": "clarify",
+      "reason": "which contract?",
+      "quote": "take the 'Thin the Stranglewillow Sprouts' contract"
+     }
+    ],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:41fde23d325cd24a3106d7426a178c9bc7a0c5714635c0d086273fa99c65a740"
+  },
+  {
+   "id": "b16-rogue-sale#11",
+   "input": "I confirm I'll take the 'Thin the Stranglewillow Sprouts' contract now that I'm registered.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "I confirm I'll take the 'Thin the Stranglewillow Sprouts' contract now that I'm registered."
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.thin_the_stranglewillow_sprouts",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.glassmere.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.thin_the_stranglewillow_sprouts",
+        "name": "Guild contract slip: Thin the Stranglewillow Sprouts",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.thin_the_stranglewillow_sprouts"
+        ],
+        "source": {
+         "turn": 6,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b16-rogue-sale#25",
+   "input": "I'll take the 'Cull the Gravel-Bar Otterhounds' contract, please.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "I'll take the 'Cull the Gravel-Bar Otterhounds' contract, please."
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.cull_the_gravel_bar_otterhounds",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.glassmere.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.cull_the_gravel_bar_otterhounds",
+        "name": "Guild contract slip: Cull the Gravel-Bar Otterhounds",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.cull_the_gravel_bar_otterhounds"
+        ],
+        "source": {
+         "turn": 13,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b17-mage#85",
+   "input": "I take the Clear the Fen Adders from the Eel-Weirs (5) contract from the board and ask the clerk to accept it.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "I take the Clear the Fen Adders from the Eel-Weirs (5) contract from the board and ask the clerk to accept it."
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.clear_the_fen_adders_from_the_eel_weirs",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.ashbridge.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.clear_the_fen_adders_from_the_eel_weirs",
+        "name": "Guild contract slip: Clear the Fen Adders from the Eel-Weirs",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.clear_the_fen_adders_from_the_eel_weirs"
+        ],
+        "source": {
+         "turn": 37,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b17-rogue#99",
+   "input": "I take the Snake at the Washing Stones slip to the counter and ask the woman to register it as active.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "I take the Snake at the Washing Stones slip to the counter and ask the woman to register it as active"
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.snake_at_the_washing_stones",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.glassmere.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.snake_at_the_washing_stones",
+        "name": "Guild contract slip: Snake at the Washing Stones",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.snake_at_the_washing_stones"
+        ],
+        "source": {
+         "turn": 43,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b17-warrior#27",
+   "input": "I take the Thin the Barrowfield Wolves notice to the clerk and ask her to book it for me.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "I take the Thin the Barrowfield Wolves notice to the clerk and ask her to book it for me"
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.thin_the_barrowfield_wolves",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.alderwatch.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.thin_the_barrowfield_wolves",
+        "name": "Guild contract slip: Thin the Barrowfield Wolves",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.thin_the_barrowfield_wolves"
+        ],
+        "source": {
+         "turn": 14,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b17-warrior#143",
+   "input": "I'll take the edge true'd and straps tightened on my own gear for 8 copper, and pass on the longsword and harness for now.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": "I'll take the edge true'd and straps tightened on my own gear for 8 copper"
+     }
+    ],
+    "effects": [
+     {
+      "t": "service.granted",
+      "d": {
+       "service": "other",
+       "what": "edge true'd and straps tightened on his own gear",
+       "by": "npc.npcferro_smith",
+       "at": "loc.alderwatch.forge_row.the_ferro_place",
+       "turn": 58
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "refused",
+      "reason": "selected goods omit a position in his explicit order; clarify the offer positions",
+      "quote": "I'll take the edge true'd and straps tightened on my own gear for 8 copper"
+     }
+    ],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:538b63e4c827746cb5e91a5390281945e34ab538872887ae902297c865fd1262"
+  },
+  {
+   "id": "b17-warrior#219",
+   "input": "I take the Boar Hunt at Thornhollow contract at the counter.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "I take the Boar Hunt at Thornhollow contract at the counter."
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.boar_hunt_at_thornhollow",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.crownheart.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.boar_hunt_at_thornhollow",
+        "name": "Guild contract slip: Boar Hunt at Thornhollow",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.boar_hunt_at_thornhollow"
+        ],
+        "source": {
+         "turn": 91,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b18-warrior#9",
+   "input": "I take the serpent slip to the clerk and ask her to make 'A Serpent at the Millrace' active for me.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "I take the serpent slip to the clerk and ask her to make 'A Serpent at the Millrace' active for me"
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.a_serpent_at_the_millrace",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.alderwatch.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.a_serpent_at_the_millrace",
+        "name": "Guild contract slip: A Serpent at the Millrace",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.a_serpent_at_the_millrace"
+        ],
+        "source": {
+         "turn": 5,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b18-warrior#61",
+   "input": "\"The quarry boars, please — book Thin the Quarry Boars out for me.\"",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "The quarry boars, please — book Thin the Quarry Boars out for me."
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.thin_the_quarry_boars",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.alderwatch.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.thin_the_quarry_boars",
+        "name": "Guild contract slip: Thin the Quarry Boars",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.thin_the_quarry_boars"
+        ],
+        "source": {
+         "turn": 26,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b18-warrior#177",
+   "input": "I take the made-up gambeson at eight silver, pay Bexley, and have him fit it under the plate so I leave wearing the full set with the fine longsword at my hip.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": "I take the made-up gambeson at eight silver, pay Bexley, and have him fit it under the plate"
+     }
+    ],
+    "effects": [
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.t177.padded_gambeson_boiled_linen_quilted_in_the_sleeves",
+        "name": "padded gambeson, boiled linen, quilted in the sleeves",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "use": "tool",
+        "profile": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [],
+        "source": {
+         "turn": 80,
+         "how": "bought",
+         "from": "npc.harl_bexley"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b18-warrior#193",
+   "input": "I take the Boars on the Quarry Road contract and ask the clerk to mark it active.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "I take the Boars on the Quarry Road contract and ask the clerk to mark it active."
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.boars_on_the_quarry_road",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.alderwatch.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.boars_on_the_quarry_road",
+        "name": "Guild contract slip: Boars on the Quarry Road",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.boars_on_the_quarry_road"
+        ],
+        "source": {
+         "turn": 86,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b18-warrior#237",
+   "input": "I tell the clerk I'll take the Serpent at the Sluice contract and ask her to record it as accepted.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "I tell the clerk I'll take the Serpent at the Sluice contract and ask her to record it as accepted."
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.serpent_at_the_sluice",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.alderwatch.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.serpent_at_the_sluice",
+        "name": "Guild contract slip: Serpent at the Sluice",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.serpent_at_the_sluice"
+        ],
+        "source": {
+         "turn": 106,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b18-warrior#327",
+   "input": "I take the Cull the Tusked Quarry Boars contract and ask the clerk to mark it active.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "I take the Cull the Tusked Quarry Boars contract and ask the clerk to mark it active."
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.cull_the_tusked_quarry_boars",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.alderwatch.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.cull_the_tusked_quarry_boars",
+        "name": "Guild contract slip: Cull the Tusked Quarry Boars",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.cull_the_tusked_quarry_boars"
+        ],
+        "source": {
+         "turn": 147,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b19-rogue#53",
+   "input": "\"The heron cull — Thin the Reedmire Herons, 140 copper.\" I slide my Guild plate across the counter to accept it.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "quest.accept",
+      "status": "resolved",
+      "quote": "The heron cull — Thin the Reedmire Herons, 140 copper. I slide my Guild plate across the counter to accept it."
+     }
+    ],
+    "effects": [
+     {
+      "t": "quest.status",
+      "d": {
+       "id": "quest.thin_the_reedmire_herons",
+       "from": "listed",
+       "to": "active",
+       "taker": "pc",
+       "at": "loc.ashbridge.guild_hall",
+       "step": 1
+      }
+     },
+     {
+      "t": "object.created",
+      "d": {
+       "object": {
+        "id": "obj.slip.thin_the_reedmire_herons",
+        "name": "Guild contract slip: Thin the Reedmire Herons",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+         "entity": "pc"
+        },
+        "marks": [],
+        "for_quests": [
+         "quest.thin_the_reedmire_herons"
+        ],
+        "source": {
+         "turn": 26,
+         "how": "guild"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  },
+  {
+   "id": "b19-warrior#163",
+   "input": "I take the room for six coppers and the bath for two, then sleep until morning.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": "I take the room for six coppers and the bath for two"
+     },
+     {
+      "seq": 2,
+      "type": "activity",
+      "status": "resolved",
+      "cap": 652,
+      "quote": "then sleep until morning"
+     }
+    ],
+    "effects": [
+     {
+      "t": "service.granted",
+      "d": {
+       "service": "lodging",
+       "what": "room for the night, with breakfast",
+       "by": "npc.npcwaymeet_innkeeper",
+       "at": "loc.alderwatch.the_waymeet_inn",
+       "turn": 73
+      }
+     },
+     {
+      "t": "service.granted",
+      "d": {
+       "service": "bath",
+       "what": "bath, the tub",
+       "by": "npc.npcwaymeet_innkeeper",
+       "at": "loc.alderwatch.the_waymeet_inn",
+       "turn": 73
+      }
+     },
+     {
+      "t": "time.advanced",
+      "d": {
+       "minutes": 652,
+       "why": "sleep"
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "refused",
+      "reason": "above his price limit",
+      "quote": "I take the room for six coppers and the bath for two"
+     },
+     {
+      "seq": 2,
+      "type": "activity",
+      "status": "refused",
+      "reason": "room not booked",
+      "quote": "then sleep until morning"
+     }
+    ],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:67c3799adf1160efea9f0db0af3d7dad46bdf3f0e41d90d49d2954982d2efb53"
+  },
+  {
+   "id": "b19-warrior#333",
+   "input": "I'll take the porridge and bread with dripping for four copper, then head to the smith to look over the armor set he promised.",
+   "before": {
+    "results": [
+     {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": "I'll take the porridge and bread with dripping for four copper"
+     },
+     {
+      "seq": 2,
+      "type": "go",
+      "status": "authorized",
+      "quote": "then head to the smith to look over the armor set he promised"
+     }
+    ],
+    "effects": [
+     {
+      "t": "service.granted",
+      "d": {
+       "service": "meal",
+       "what": "porridge and bread with honey or dripping",
+       "by": "npc.npclandlady",
+       "at": "loc.thornhollow.the_sow_and_stickle",
+       "turn": 142
+      }
+     }
+    ]
+   },
+   "after": {
+    "results": [],
+    "effects": []
+   },
+   "k_fingerprint": "sha256:f41bac1dfa343a38074b079c82da4649b3203862938354b6e88098deff767890"
+  }
+ ]
+}

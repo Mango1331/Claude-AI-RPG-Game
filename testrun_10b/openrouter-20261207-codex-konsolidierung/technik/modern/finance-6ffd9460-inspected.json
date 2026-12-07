@@ -1,0 +1,315 @@
+{
+ "reference": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
+ "cases": 298,
+ "unchanged": 286,
+ "fields": {
+  "output,world": 5,
+  "prompts": 1,
+  "output,world,prompts": 3,
+  "output": 1,
+  "world": 2
+ },
+ "non_prompt": {
+  "aa-234#43": {
+   "output": [
+    "2ff2a6d401380fa1e3f285dc8e5cad2edeb0955c1c4ec8912d215143907412e3",
+    "96895554f30ab0b9b6b95b745e614802603ee1e1d60d227d97c45852b6d62d44"
+   ],
+   "world": [
+    "c3d33fcae99219474c849f746c52b572873dc10ccaaa588e1050f0253104058b",
+    "a04c2ac5bb03a0e48af68b89a8dbaa2968a380fc2496d495ff704e3ddb9bbb5b"
+   ]
+  },
+  "cypress-250#61": {
+   "output": [
+    "cf41a7edc78da9c217ba9e7be9778dcc171bd14067af7a02f6842e404e24fead",
+    "a05e1306213a2d904d21560641146fc56d9c66739cecc6be06388121cf95a0e2"
+   ],
+   "world": [
+    "74cccdd85e15bf735af4c5f056aeb175fe97a759ba921afa44ae9d64a48ff879",
+    "7110fb442c7f5308a7a71d58aefcaa2a92008ebb3b58327ab7b2e5997923ce8f"
+   ]
+  },
+  "flint-243#44": {
+   "output": [
+    "ec7b202e8e93c1ddffb3318f4a866143ff233873f142b92104d70df35a39d9c6",
+    "e54626c0fe2fff5c5ba4aa3051b9d286c225f77ecbe12f5b27ad35b357d09390"
+   ]
+  },
+  "hearth-243#84": {
+   "output": [
+    "33a2c720b14a6fc3725ed529e7dcfee369cbe3ccd07a23e5f8a0bf1f66124a3d",
+    "ed93d3ece819a698ecf61e15b73c00e7ebbc6f5eb366db9f38fda59c7390d29b"
+   ],
+   "world": [
+    "df10866fb1f47c00d82f66b88129f106b3e1c9c926cd7a6878bd85f2e94a3b2b",
+    "0422be869f010ae87221375d70c153b95470c3ae2ca781fd2a557d9affd821b6"
+   ]
+  },
+  "heron-250#119": {
+   "output": [
+    "a26bf7dc710bea461bb900d41431c7f26f7381fdc95f61db7196340ebee01988",
+    "deb13d3c43b737313c8937aabfa6a69b75da5abbc32cc00956de9ef146e74429"
+   ],
+   "world": [
+    "588c5fbf7c1165ac8386ca89e8c7d16af71d0c23b989c8b1ffe716dc1688cdc4",
+    "0e977177b21429ee19ac2857d572683dad5eb3407d24caf7fa9ea5c51a3e9378"
+   ]
+  },
+  "lantern-244#84": {
+   "world": [
+    "f9fc71af6d5af0b75e8232284144f2d11ab5ab82137ed184b5527c44642fd816",
+    "c7052019218a8e3740787cf89250dbd9a3d3056692890eff2f1cec87a00844ac"
+   ]
+  },
+  "lantern-244#85": {
+   "world": [
+    "14ca3a5b62f02a599ab72103c063e90bb4e0353b0273321c887f1f1769ccb79f",
+    "090074a79d1351aa392d4bfd844e22748d592c711943525f541b12ee62ee7b61"
+   ]
+  },
+  "moss-242#59": {
+   "output": [
+    "0e55c4e4658b01bb2a1afaa7528b0ef34e4ff81ac5e6ba75aceb3899effce33d",
+    "01261c39b632a4fc61cc84697ec535be9d07f16b346aea963eb7b5a844fdd5b2"
+   ],
+   "world": [
+    "533972e0f167c24961c0088abc6f92194a1720196981477c1af0baedd78d421c",
+    "6a8960fcd700c7378d6bf341218d56ce1e0842993777af89ed69d6f57117d828"
+   ]
+  },
+  "rook-250#8": {
+   "output": [
+    "f571e3b1080cd32c6fe506426770a183bcb9776d6e3990d4bcabf7bf15d53b26",
+    "e8210535d22ef89317a049f0ca6ef99db701d97ff27223c37dde01eefd2ed3d2"
+   ],
+   "world": [
+    "437865d944a5c4302f13230212f60b4b6e9700b7c295ee9ab5ccdc6862e7b672",
+    "7948831a7c9dd3068dc37e7a2d69415a55e3cbc22fe48865aa94686c29a326d7"
+   ]
+  },
+  "rook-250#16": {
+   "output": [
+    "c4ecd91ce4f7f8f15294181cea596eccf2ef86854be4558eb3f717b77e092f26",
+    "c64fa1938a6c87dcc8ac123f16b94f87a95690a2713d4789b142707e91f9c205"
+   ],
+   "world": [
+    "57105f60ef02b71ad90c5e5a16e4feb3ae68890a31a2a0b270dd0cac80c9eb41",
+    "1c0c7f6c9ce67d0599a22fa5220f716affc43e8290629d020f0961b73b6ca2e1"
+   ]
+  },
+  "slate-242#44": {
+   "output": [
+    "86f642103f2ce3ec3a83f0120009b49e72c894cec96c76128cb619075faca899",
+    "17a6fb3d023c98a48cd2d12a890e38cddd18d00021a0f0d2d8526f5f715af559"
+   ],
+   "world": [
+    "3b9712d04904efb0f3968e49a217e920954c61c1f35a5b14eb8e136d3f26dba1",
+    "1cf860233f08d90e0369af5c2d53de9e9fe842311dc93dd7c3f0d08d40917860"
+   ]
+  }
+ },
+ "changes": {
+  "aa-234#43": [],
+  "aa-234#45": [
+   [
+    "extract",
+    "a97309e45c2cb4c69c",
+    142
+   ]
+  ],
+  "cypress-250#61": [
+   [
+    "narrator",
+    "a5ac95cf272988c4fd",
+    -303
+   ]
+  ],
+  "flint-243#44": [],
+  "hearth-243#84": [],
+  "heron-250#119": [
+   [
+    "narrator",
+    "a5ac95cf272988c4fd",
+    -303
+   ]
+  ],
+  "lantern-244#84": [],
+  "lantern-244#85": [],
+  "moss-242#59": [
+   [
+    "narrator",
+    "a5ac95cf272988c4fd",
+    -303
+   ]
+  ],
+  "rook-250#8": [],
+  "rook-250#16": [],
+  "slate-242#44": []
+ },
+ "patterns": {
+  "a97309e45c2cb4c69c": {
+   "cases": [
+    [
+     "aa-234#45",
+     "extract"
+    ]
+   ],
+   "operations": [
+    {
+     "role": "user",
+     "slot": 1,
+     "old": "Use existing IDs;",
+     "new": "For each living member the reply shows with Alaric here, report enter with its existing ID if absent, and position when the reply establishes its distance. Use"
+    }
+   ]
+  },
+  "a5ac95cf272988c4fd": {
+   "cases": [
+    [
+     "cypress-250#61",
+     "narrator"
+    ],
+    [
+     "heron-250#119",
+     "narrator"
+    ],
+    [
+     "moss-242#59",
+     "narrator"
+    ]
+   ],
+   "operations": [
+    {
+     "role": "system",
+     "slot": 11,
+     "old": " Exception he sought himself: the snapping turtle of the millpond sluice and shallows below Alderwatch's mill he is seeking, only once he has actually reached the millpond sluice and shallows below Alderwatch's mill (never on the way there) may meet him and turn on him; they take nothing of his either.",
+     "new": ""
+    }
+   ]
+  }
+ },
+ "requests_in_changed_prompt_cases": {
+  "extract": {
+   "control": {
+    "calls": 1,
+    "chars": 68053,
+    "min": 68053,
+    "median": 68053,
+    "max": 68053
+   },
+   "candidate": {
+    "calls": 1,
+    "chars": 68195,
+    "min": 68195,
+    "median": 68195,
+    "max": 68195
+   },
+   "difference": 142
+  },
+  "plan": {
+   "control": {
+    "calls": 3,
+    "chars": 189574,
+    "min": 62670,
+    "median": 62684,
+    "max": 64220
+   },
+   "candidate": {
+    "calls": 3,
+    "chars": 189574,
+    "min": 62670,
+    "median": 62684,
+    "max": 64220
+   },
+   "difference": 0
+  },
+  "narrator": {
+   "control": {
+    "calls": 3,
+    "chars": 204215,
+    "min": 67581,
+    "median": 67608,
+    "max": 69026
+   },
+   "candidate": {
+    "calls": 3,
+    "chars": 203306,
+    "min": 67278,
+    "median": 67305,
+    "max": 68723
+   },
+   "difference": -909
+  },
+  "plan_repair": {
+   "control": {
+    "calls": 1,
+    "chars": 63368,
+    "min": 63368,
+    "median": 63368,
+    "max": 63368
+   },
+   "candidate": {
+    "calls": 1,
+    "chars": 63368,
+    "min": 63368,
+    "median": 63368,
+    "max": 63368
+   },
+   "difference": 0
+  }
+ },
+ "physical_responses_in_changed_prompt_cases": {
+  "extract": {
+   "control": {
+    "calls": 1,
+    "chars": 709,
+    "min": 709,
+    "median": 709,
+    "max": 709
+   },
+   "candidate": {
+    "calls": 1,
+    "chars": 709,
+    "min": 709,
+    "median": 709,
+    "max": 709
+   },
+   "difference": 0
+  },
+  "plan": {
+   "control": {
+    "calls": 3,
+    "chars": 713,
+    "min": 229,
+    "median": 233,
+    "max": 251
+   },
+   "candidate": {
+    "calls": 3,
+    "chars": 713,
+    "min": 229,
+    "median": 233,
+    "max": 251
+   },
+   "difference": 0
+  },
+  "plan_repair": {
+   "control": {
+    "calls": 1,
+    "chars": 214,
+    "min": 214,
+    "median": 214,
+    "max": 214
+   },
+   "candidate": {
+    "calls": 1,
+    "chars": 214,
+    "min": 214,
+    "median": 214,
+    "max": 214
+   },
+   "difference": 0
+  }
+ }
+}

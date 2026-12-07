@@ -1,0 +1,32 @@
+✖ K finance converting the number does not create consent to a different purpose at the canonical desk (67.565673ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.888749
+
+✖ failing tests:
+
+test at tests/v4/fix180_registration_planner.test.js:397:1
+✖ K finance converting the number does not create consent to a different purpose at the canonical desk (67.565673ms)
+  AssertionError [ERR_ASSERTION]: I pay two silver for the coat.
+  + actual - expected
+  
+  + [
+  +   -20
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///workspace/ak-money/avereth-engine/tests/v4/fix180_registration_planner.test.js:401:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ -20 ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

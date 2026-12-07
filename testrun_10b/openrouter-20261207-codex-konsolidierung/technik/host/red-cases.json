@@ -1,0 +1,477 @@
+{
+  "results": {
+    "return": {
+      "source": [
+        "A0-19014",
+        60
+      ],
+      "before": {
+        "errors": [],
+        "at": "loc.glimmerdeep_grotto",
+        "coin": 72,
+        "present": [
+          "pc"
+        ],
+        "entities": {
+          "pc": [
+            "alive",
+            115
+          ],
+          "npc.glassmere_clerk": [
+            "alive",
+            null
+          ],
+          "mon.creaturewolf_hedgerows": [
+            "dead",
+            null
+          ],
+          "npc.villager": [
+            "alive",
+            null
+          ],
+          "mon.creatureheron": [
+            "alive",
+            null
+          ],
+          "npc.kestrel_ferryman": [
+            "alive",
+            null
+          ],
+          "npc.grotto_veteran_woman": [
+            "alive",
+            null
+          ],
+          "npc.grotto_veteran_man": [
+            "alive",
+            null
+          ],
+          "npc.lens_ladle_innkeeper": [
+            "alive",
+            null
+          ],
+          "npc.toothless_drover": [
+            "alive",
+            null
+          ],
+          "npc.lens_ladle_girl": [
+            "alive",
+            null
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_1": [
+            "dead",
+            null
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_2": [
+            "alive",
+            34
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_3": [
+            "alive",
+            29
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_4": [
+            "alive",
+            24
+          ],
+          "npc.healer": [
+            "alive",
+            null
+          ],
+          "npc.grotto_veteran_lean_man": [
+            "alive",
+            null
+          ]
+        }
+      },
+      "after": {
+        "errors": [],
+        "at": "loc.glimmerdeep_grotto.l1_s1",
+        "coin": 72,
+        "present": [
+          "pc"
+        ],
+        "entities": {
+          "pc": [
+            "alive",
+            115
+          ],
+          "npc.glassmere_clerk": [
+            "alive",
+            null
+          ],
+          "mon.creaturewolf_hedgerows": [
+            "dead",
+            null
+          ],
+          "npc.villager": [
+            "alive",
+            null
+          ],
+          "mon.creatureheron": [
+            "alive",
+            null
+          ],
+          "npc.kestrel_ferryman": [
+            "alive",
+            null
+          ],
+          "npc.grotto_veteran_woman": [
+            "alive",
+            null
+          ],
+          "npc.grotto_veteran_man": [
+            "alive",
+            null
+          ],
+          "npc.lens_ladle_innkeeper": [
+            "alive",
+            null
+          ],
+          "npc.toothless_drover": [
+            "alive",
+            null
+          ],
+          "npc.lens_ladle_girl": [
+            "alive",
+            null
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_1": [
+            "dead",
+            null
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_2": [
+            "alive",
+            34
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_3": [
+            "alive",
+            29
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_4": [
+            "alive",
+            24
+          ],
+          "npc.healer": [
+            "alive",
+            null
+          ],
+          "npc.grotto_veteran_lean_man": [
+            "alive",
+            null
+          ]
+        }
+      },
+      "loaded": {
+        "errors": [],
+        "at": "loc.glimmerdeep_grotto.l1_s1",
+        "coin": 72,
+        "present": [
+          "pc"
+        ],
+        "entities": {
+          "pc": [
+            "alive",
+            115
+          ],
+          "npc.glassmere_clerk": [
+            "alive",
+            null
+          ],
+          "mon.creaturewolf_hedgerows": [
+            "dead",
+            null
+          ],
+          "npc.villager": [
+            "alive",
+            null
+          ],
+          "mon.creatureheron": [
+            "alive",
+            null
+          ],
+          "npc.kestrel_ferryman": [
+            "alive",
+            null
+          ],
+          "npc.grotto_veteran_woman": [
+            "alive",
+            null
+          ],
+          "npc.grotto_veteran_man": [
+            "alive",
+            null
+          ],
+          "npc.lens_ladle_innkeeper": [
+            "alive",
+            null
+          ],
+          "npc.toothless_drover": [
+            "alive",
+            null
+          ],
+          "npc.lens_ladle_girl": [
+            "alive",
+            null
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_1": [
+            "dead",
+            null
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_2": [
+            "alive",
+            34
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_3": [
+            "alive",
+            29
+          ],
+          "mon.glimmerdeep_grotto_c1_l1_e1_4": [
+            "alive",
+            24
+          ],
+          "npc.healer": [
+            "alive",
+            null
+          ],
+          "npc.grotto_veteran_lean_man": [
+            "alive",
+            null
+          ]
+        }
+      },
+      "unused": []
+    },
+    "body": {
+      "source": [
+        "A0-19018-r1",
+        29
+      ],
+      "before": {
+        "errors": [],
+        "at": "loc.the_mill_at_millwards_cross",
+        "coin": 30,
+        "present": [
+          "pc",
+          "npc.miller",
+          "npc.miller_woman",
+          "npc.miller_boy"
+        ],
+        "entities": {
+          "pc": [
+            "alive",
+            85
+          ],
+          "npc.glassmere_clerk": [
+            "alive",
+            null
+          ],
+          "npc.glassmere_guild_clerk": [
+            "alive",
+            null
+          ],
+          "npc.toll_road_carter": [
+            "alive",
+            null
+          ],
+          "npc.miller_culvert": [
+            "alive",
+            null
+          ],
+          "npc.miller": [
+            "alive",
+            null
+          ],
+          "npc.miller_woman": [
+            "alive",
+            null
+          ],
+          "npc.miller_boy": [
+            "alive",
+            null
+          ]
+        }
+      },
+      "after": {
+        "errors": [],
+        "at": "loc.millwards_cross",
+        "coin": 30,
+        "present": [
+          "pc",
+          "npc.miller_boy",
+          "npc.toll_clerk"
+        ],
+        "entities": {
+          "pc": [
+            "alive",
+            85
+          ],
+          "npc.glassmere_clerk": [
+            "alive",
+            null
+          ],
+          "npc.glassmere_guild_clerk": [
+            "alive",
+            null
+          ],
+          "npc.toll_road_carter": [
+            "alive",
+            null
+          ],
+          "npc.miller_culvert": [
+            "alive",
+            null
+          ],
+          "npc.miller": [
+            "alive",
+            null
+          ],
+          "npc.miller_woman": [
+            "alive",
+            null
+          ],
+          "npc.miller_boy": [
+            "alive",
+            null
+          ],
+          "npc.toll_clerk": [
+            "alive",
+            null
+          ]
+        }
+      },
+      "loaded": {
+        "errors": [],
+        "at": "loc.millwards_cross",
+        "coin": 30,
+        "present": [
+          "pc",
+          "npc.miller_boy",
+          "npc.toll_clerk"
+        ],
+        "entities": {
+          "pc": [
+            "alive",
+            85
+          ],
+          "npc.glassmere_clerk": [
+            "alive",
+            null
+          ],
+          "npc.glassmere_guild_clerk": [
+            "alive",
+            null
+          ],
+          "npc.toll_road_carter": [
+            "alive",
+            null
+          ],
+          "npc.miller_culvert": [
+            "alive",
+            null
+          ],
+          "npc.miller": [
+            "alive",
+            null
+          ],
+          "npc.miller_woman": [
+            "alive",
+            null
+          ],
+          "npc.miller_boy": [
+            "alive",
+            null
+          ],
+          "npc.toll_clerk": [
+            "alive",
+            null
+          ]
+        }
+      },
+      "unused": []
+    },
+    "registration": {
+      "source": [
+        "B2-19018-folge",
+        6
+      ],
+      "before": {
+        "errors": [],
+        "at": "loc.glassmere.guild_hall",
+        "coin": 50,
+        "present": [
+          "pc",
+          "npc.glassmereclerk_free"
+        ],
+        "entities": {
+          "pc": [
+            "alive",
+            85
+          ],
+          "npc.glassmeresmith": [
+            "alive",
+            null
+          ],
+          "npc.glassmereclerk_free": [
+            "alive",
+            null
+          ]
+        }
+      },
+      "after": {
+        "errors": [],
+        "at": "loc.glassmere.guild_hall",
+        "coin": 50,
+        "present": [
+          "pc",
+          "npc.glassmereclerk_free"
+        ],
+        "entities": {
+          "pc": [
+            "alive",
+            85
+          ],
+          "npc.glassmeresmith": [
+            "alive",
+            null
+          ],
+          "npc.glassmereclerk_free": [
+            "alive",
+            null
+          ]
+        }
+      },
+      "loaded": {
+        "errors": [],
+        "at": "loc.glassmere.guild_hall",
+        "coin": 50,
+        "present": [
+          "pc",
+          "npc.glassmereclerk_free"
+        ],
+        "entities": {
+          "pc": [
+            "alive",
+            85
+          ],
+          "npc.glassmeresmith": [
+            "alive",
+            null
+          ],
+          "npc.glassmereclerk_free": [
+            "alive",
+            null
+          ]
+        }
+      },
+      "unused": []
+    }
+  },
+  "checks": {
+    "returnReload": true,
+    "returnedSurvivors": false,
+    "bodyReload": true,
+    "foundDead": false,
+    "registrationReload": true,
+    "authorizedRegistration": false
+  }
+}

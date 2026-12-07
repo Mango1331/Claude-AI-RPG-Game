@@ -1,0 +1,67 @@
+{
+  "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/A0-19018-r1/chat.jsonl.xz",
+  "variant": "original",
+  "player": "I hurry to the crossroads fingerpost and examine the unmoving man on its arm — is he breathing, is he the thin wool-capped clerk, and is he hurt?",
+  "reply_index": 58,
+  "at": "loc.millwards_cross",
+  "status": "alive",
+  "id": "npc.toll_clerk",
+  "card": {
+    "id": "npc.toll_clerk",
+    "label": "Toll Clerk",
+    "kind": "npc",
+    "role": "toll clerk",
+    "band": "ENGAGED",
+    "awareness": "unknown",
+    "dead": false,
+    "hostile": false,
+    "party": null,
+    "agreements": [],
+    "history": "met D1 at Millward's cross",
+    "moments": [
+      {
+        "when": "Day 1, 18:10",
+        "text": "first saw Alaric at Millward's cross"
+      }
+    ],
+    "actions": {
+      "talk": true,
+      "trade": true,
+      "give": true,
+      "attack": true,
+      "invite": true
+    }
+  },
+  "attackTarget": true,
+  "events": [
+    "time.advanced",
+    "entity.updated",
+    "entity.updated",
+    "scene.moved",
+    "scene.entered",
+    "entity.created",
+    "scene.entered",
+    "scene.tactical",
+    "fact.asserted",
+    "fact.asserted",
+    "fact.asserted",
+    "quest.progressed",
+    "thread.set",
+    "memory.recorded",
+    "time.advanced",
+    "knowledge.gained",
+    "memory.recorded",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+  ],
+  "errors": [],
+  "calls": {
+    "plan": [
+      "plan"
+    ],
+    "extract": [
+      "extract"
+    ]
+  }
+}

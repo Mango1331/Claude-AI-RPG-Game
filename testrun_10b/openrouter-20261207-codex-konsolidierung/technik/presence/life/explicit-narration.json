@@ -1,0 +1,57 @@
+{
+  "archive": "testrun_10b/openrouter-20261207-codex-ab-architektur/ausgang/A0-19018-r1/chat.jsonl.xz",
+  "variant": "explicit",
+  "player": "I hurry to the crossroads fingerpost and examine the unmoving man on its arm — is he breathing, is he the thin wool-capped clerk, and is he hurt?",
+  "reply_index": 58,
+  "at": "loc.millwards_cross",
+  "status": "dead",
+  "id": "npc.toll_clerk",
+  "card": {
+    "id": "npc.toll_clerk",
+    "label": "Toll Clerk",
+    "kind": "npc",
+    "role": null,
+    "band": null,
+    "awareness": null,
+    "dead": true,
+    "hostile": false,
+    "party": null,
+    "agreements": [],
+    "history": null,
+    "moments": [],
+    "actions": {
+      "talk": false,
+      "trade": false,
+      "give": false,
+      "attack": false,
+      "invite": false
+    }
+  },
+  "attackTarget": false,
+  "events": [
+    "time.advanced",
+    "entity.updated",
+    "entity.updated",
+    "scene.moved",
+    "scene.entered",
+    "entity.created",
+    "fact.asserted",
+    "fact.asserted",
+    "quest.progressed",
+    "thread.set",
+    "memory.recorded",
+    "time.advanced",
+    "memory.recorded",
+    "pulse.outcome",
+    "extract.applied"
+  ],
+  "errors": [],
+  "calls": {
+    "plan": [
+      "plan"
+    ],
+    "extract": [
+      "extract"
+    ]
+  }
+}

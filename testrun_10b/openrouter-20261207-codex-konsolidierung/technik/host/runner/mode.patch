@@ -1,0 +1,62 @@
+diff --git a/avereth-engine/tools/st_live/isolated.mjs b/avereth-engine/tools/st_live/isolated.mjs
+index f070d98e..015f32bb 100644
+--- a/avereth-engine/tools/st_live/isolated.mjs
++++ b/avereth-engine/tools/st_live/isolated.mjs
+@@ -36,6 +36,7 @@ const MODES = {
+     host_contract: { AVERETH_SMOKE_HOST_CONTRACT: '1' },
+     // UI-1 (E1, .271): "Wege & Ziele", typed travel, D9, #go, R1 (tools/st_live/travel271_smoke.mjs)
+     travel271: { AVERETH_SMOKE_TRAVEL271: '1' },
++    guild_step: { AVERETH_SMOKE_GUILD_STEP: '1' },
+     // E3/M2 (.272): the central action area (tools/st_live/hub272_smoke.mjs)
+     hub272: { AVERETH_SMOKE_HUB272: '1' },
+     // E5/M2 (.272): the scene background with artificial test images (tools/st_live/bg272_smoke.mjs)
+diff --git a/avereth-engine/tools/st_live/run_c.mjs b/avereth-engine/tools/st_live/run_c.mjs
+index 6f49045e..e09a675c 100644
+--- a/avereth-engine/tools/st_live/run_c.mjs
++++ b/avereth-engine/tools/st_live/run_c.mjs
+@@ -1,5 +1,6 @@
+ import { partySmoke, partyResponse } from './party217_smoke.mjs';
+ import { hostContractStart, hostContractFinish } from './host_contract_smoke.mjs';
++import { guildStepResponse, guildStepSmoke } from './guild_step_smoke.mjs';
+ import { travelSmoke, travelResponse, TRAVEL271_FORCE } from './travel271_smoke.mjs';
+ import { hubSmoke } from './hub272_smoke.mjs';
+ import { bgSmoke } from './bg272_smoke.mjs';
+@@ -221,7 +222,7 @@ const mock = http.createServer(async (req, res) => {
+         narrated.set(t?.key, n);
+         text = t ? (n > 1 && t.swipe ? t.swipe : t.reply || 'The world waits.') : 'The world waits.';
+     }
+-    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? growthResponse(purpose,j) ?? peopleResponse(purpose,j) ?? fixResponse(purpose,j) ?? campaign277Response(purpose,j) ?? campaign278Response(purpose,j) ?? line279Response(purpose,j) ?? campaignBaseResponse(purpose,j) ?? text;
++    text=guildStepResponse(purpose) ?? partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? growthResponse(purpose,j) ?? peopleResponse(purpose,j) ?? fixResponse(purpose,j) ?? campaign277Response(purpose,j) ?? campaign278Response(purpose,j) ?? line279Response(purpose,j) ?? campaignBaseResponse(purpose,j) ?? text;
+     // Lorebook probe (v0.15, tools/lorebook_st_check.mjs): AVERETH_LOREBOOK_PROBE names a JSON list of sentences; the k-th
+     // narrator answer ends with sentence k (round robin), so the next request's World Info scan meets their keys. Only for
+     // that check: the smoke's own text checks may then fail.
+@@ -659,6 +660,12 @@ try {
+         stealthProbeMode=false;
+     }
+     // UI-1 (E1, .271): "Wege & Ziele", the typed travel draft, D9, #go and R1 in the host (tools/st_live/travel271_smoke.mjs)
++    let guildStepChecks;
++    if (process.env.AVERETH_SMOKE_GUILD_STEP === '1') {
++        stealthProbeMode = true;
++        guildStepChecks = await guildStepSmoke({ page, send, idle, calls, out: HERE, onReload: () => { driver = new Driver(page, { turnTimeoutMs: 60000 }); } });
++        stealthProbeMode = false;
++    }
+     let travelChecks;
+     if (process.env.AVERETH_SMOKE_TRAVEL271==='1') {
+         stealthProbeMode=true;
+@@ -728,7 +735,7 @@ try {
+         stealthProbeMode = false;
+     }
+     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
+-    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, atmosphereChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaignCurrentChecks, line279Checks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
++    result = { hostContractChecks, guildStepChecks, travelChecks, hubChecks, bgChecks, atmosphereChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaignCurrentChecks, line279Checks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+ } catch (error) {
+     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
+         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
+@@ -760,6 +767,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
+             S('alias').look.next.extraction.llm.map(c => c.purpose).join() === 'extract,extract_repair',
+     } : {}),
+     ...Object.fromEntries(Object.entries(result.hostContractChecks || {}).map(([k,v]) => [`hostContract_${k}`,v])),
++    ...Object.fromEntries(Object.entries(result.guildStepChecks || {}).map(([k, v]) => ['guildStep_' + k, v])),
+     ...Object.fromEntries(Object.entries(result.travelChecks || {}).map(([k,v]) => [`travel271_${k}`,v])),
+     ...Object.fromEntries(Object.entries(result.hubChecks || {}).map(([k,v]) => [`hub272_${k}`,v])),
+     ...Object.fromEntries(Object.entries(result.bgChecks || {}).map(([k,v]) => [`bg272_${k}`,v])),

@@ -1,0 +1,77 @@
+b16-rogue-sale#13 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#11 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#25 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#57 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#75 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#81 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#89 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#119 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b17-mage#121 diagnostic last.outcome outcome.recorded  
+b17-mage#145 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#183 diagnostic last.outcome outcome.recorded  ==B3
+b17-mage#204 diagnostic last.rejected delta.rejected rejected 
+b17-mage#206 diagnostic last.rejected delta.rejected rejected ==B3
+b17-rogue#13 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#33 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#89 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b17-rogue#101 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#121 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#155 diagnostic last.outcome outcome.recorded  
+b17-rogue#200 diagnostic last.rejected delta.rejected rejected 
+b17-rogue#227 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#229 diagnostic last.outcome outcome.recorded  ==B3
+b17-rogue#245 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b17-rogue#275 diagnostic last.outcome outcome.recorded  
+b17-warrior#29 diagnostic last.outcome outcome.recorded  ==B3
+b17-warrior#87 diagnostic last.outcome outcome.recorded  ==B3
+b17-warrior#149 diagnostic last.outcome outcome.recorded  ==B3
+b17-warrior#191 diagnostic last.outcome outcome.recorded  ==B3
+b17-warrior#192 diagnostic last.rejected delta.rejected rejected 
+b17-warrior#227 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b17-warrior#237 diagnostic last.outcome outcome.recorded  
+b17-warrior#243 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b17-warrior#266 diagnostic last.rejected delta.rejected rejected ==B3
+b17-warrior#271 diagnostic last.outcome outcome.recorded  ==B3
+b17-warrior#303 diagnostic last.outcome outcome.recorded  ==B3
+b18-mage#11 diagnostic last.outcome outcome.recorded  ==B3
+b18-mage#27 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#13 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#39 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#97 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#169 state last.outcome,pulse outcome.recorded,pulse.rolled  ==B3
+b18-rogue#201 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#268 diagnostic last.rejected delta.rejected corrections,rejected,system ==B3
+b18-rogue#271 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#381 diagnostic last.outcome outcome.recorded  ==B3
+b18-rogue#393 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b18-warrior#11 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#63 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#113 state last.outcome,pulse outcome.recorded,pulse.rolled  ==B3
+b18-warrior#158 diagnostic last.rejected delta.rejected rejected ==B3
+b18-warrior#164 diagnostic last.rejected delta.rejected rejected ==B3
+b18-warrior#195 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#202 diagnostic last.rejected delta.rejected rejected 
+b18-warrior#239 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#261 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#281 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#331 diagnostic last.outcome outcome.recorded  ==B3
+b18-warrior#334 diagnostic last.rejected delta.rejected rejected 
+b19-mage#29 diagnostic last.outcome outcome.recorded  ==B3
+b19-mage#113 diagnostic last.outcome outcome.recorded  ==B3
+b19-mage#177 diagnostic last.outcome outcome.recorded  ==B3
+b19-mage#183 state hint_recent,last.outcome,pulse outcome.recorded,pulse.rolled  
+b19-rogue#17 diagnostic last.outcome outcome.recorded  ==B3
+b19-rogue#55 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#13 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#47 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#74 state entities.npc.npcthornhollow_water_woman,facts.f.npc_npcthornhollow_water.occupation.5c7abec1.t33,knowledge.npc.npcthornhollow_water_woman,last.rejected,memories,scene.awareness,scene.positions,scene.present,scene.since,social.from,social.since,threads.thread.t33.1 delta.rejected,entity.created,extract.applied,fact.asserted,knowledge.gained,memory.recorded,scene.awareness,scene.entered,thread.set rejected 
+b19-warrior#91 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#115 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#175 diagnostic last.outcome outcome.recorded  
+b19-warrior#199 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b19-warrior#255 diagnostic last.outcome outcome.recorded  ==B3
+b19-warrior#263 state last.outcome,pulse outcome.recorded,pulse.rolled  
+b19-warrior#294 diagnostic last.rejected delta.rejected rejected 
+b19-warrior#314 diagnostic last.rejected delta.rejected rejected ==B3
+b19-warrior#316 diagnostic last.rejected delta.rejected rejected ==B3
+b19-warrior#355 diagnostic last.outcome outcome.recorded  ==B3

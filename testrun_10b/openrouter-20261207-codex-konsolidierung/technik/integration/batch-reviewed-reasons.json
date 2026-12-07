@@ -1,0 +1,16 @@
+{
+ "b17-mage#204":"Master Verills Einführung am Schalter ist abgewiesen. Die abhängige Wahrnehmung seines Auftretens erhält npc_continuity. Für Belegung, Aushang, Warten und Zeit ändert sich nichts.",
+ "b17-mage#206":"Der als abwesend verweigerte Verill kann keinen entsprechenden Fakt liefern. Die Ablehnung benennt die NPC-Abhängigkeit, der Abgabezustand ist identisch.",
+ "b17-rogue#200":"Die Wahrnehmung der verwehrten Glas-Käfergruppe wird auf die konkrete nicht verfügbare Gruppe zurückgeführt. Kein zusätzliches Individuum oder Kampf springt an.",
+ "b17-warrior#192":"Das zuvor abgewiesene Auftreten von Pimm erklärt das abhängige aware direkt. Die übrigen Beobachtungen am erreichten Kai und die unabhängigen Questbehauptungen werden unverändert behandelt.",
+ "b17-warrior#266":"Die beiden Meldungen des nicht gebuchten Wirts (Angebot, Fakt) werden als Folgen seines abgewiesenen Auftretens gekennzeichnet. Die Route, Ware und Zahlung bleiben identisch.",
+ "b18-rogue#268":"Marrows Auftreten und sein Hängematten-Angebot gehören zusammen. Mit der abgewiesenen Einführung entfällt seine Preisklarstellung. Keine Hängematte, kein Preis und keine Zahlung werden gebucht.",
+ "b18-warrior#158":"Das Gebot des nicht gebuchten Käufers wird dessen fehlender Präsenz zugeordnet. Beute, Besitz, Geld und Questzustand ändern sich nicht.",
+ "b18-warrior#164":"Das Gebot des abgewiesenen Teilekäufers wird als NPC-Abhängigkeit kenntlich. Die angebotenen Häute und Stoßzähne werden nicht automatisch verkauft.",
+ "b18-warrior#202":"Die Sicht der nicht gebuchten Quarry-Boar-Entität erhält den konkreten Ablehnungsgrund an der Einführung. Ort, Kampf und Spielzustand bleiben wie im ursprünglichen Ergebnis.",
+ "b18-warrior#334":"Die beiden Wahrnehmungsmeldungen an abgewiesene Individuen der Rotte hängen von ihren realen Erscheinungen ab. Keine zusätzliche Präsenz, Erkennung oder Kampfbereitschaft.",
+ "b19-warrior#74":"Thornhollow ist erreicht, die zweite, unbestimmte Reise zu einem Quartier nicht. Die laut Erzählung mit dem Eimer fortgegangene Frau bleibt abwesend. Ihre abgeleiteten Anwesenheits-, Wahrnehmungs- und Gedächtnisfolgen entfallen. Beide Unterkunftsberichte bleiben. Die tatsächlich hörbaren Worte aus dem Türrahmen werden allein als anonymes Gerücht festgehalten.",
+ "b19-warrior#294":"Die Wahrnehmung des nicht gebuchten alten Keilers ist von genau diesem Tier abhängig und wird deshalb als creature_continuity zurückgewiesen. Die Pirsch erzeugt keinen Ersatzgegner.",
+ "b19-warrior#314":"Berufsfakt und persönlicher Auftrag von Maren Foss hängen von ihrer verworfenen Einführung ab. Es bleibt bei demselben Weltzustand.",
+ "b19-warrior#316":"Stiche, Angebot und Auskunft über Bram gehören zu Maren Foss. Der neue Ablehnungsgrund ist ihre fehlende Präsenz. Keine Behandlung, kein Preis und kein Besitzübergang entstehen dadurch."
+}

@@ -1,0 +1,877 @@
+{
+ "aa-234#43": {
+  "player": "I enter the Mossback Warrens through the doorway, keeping an eye out for the one that ran.",
+  "reply": "The blackened doorway gave way to a rough-cut passage that smelled of wet earth and old stone. Moss clung in thick green patches along the lower walls, slick under the faint wash of light that seeped from deeper inside. Alaric stepped through the threshold, staff in hand, and the hill swallowed the outside behind him.\n\nAhead, the tunnel bent and split into a wider chamber. The stone floor dipped where water had run through in thin threads, leaving a dark sheen in the grooves. Burn marks from the earlier blast still freckled the air with a bitter, hot-metal tang. The goblin with the maul was nowhere in sight. Only the echo of his own footfalls and the soft drip of water moved through the passage as Alaric entered the Mossback Warrens and looked into the dark beyond the bend.",
+  "fields": [
+   "output",
+   "world"
+  ],
+  "state": [
+   [
+    "/entities/mon.mossback_warrens_c1_l1_e1_2/left/standing",
+    null,
+    false
+   ]
+  ],
+  "output": [
+   [
+    "/events/1/d/set/left/standing",
+    null,
+    false
+   ]
+  ],
+  "before": {
+   "output": "2ff2a6d401380fa1e3f285dc8e5cad2edeb0955c1c4ec8912d215143907412e3",
+   "world": "c3d33fcae99219474c849f746c52b572873dc10ccaaa588e1050f0253104058b",
+   "prompts": [
+    [
+     "extract",
+     "e8c2063acdd77b6e4d119d8b9bdf32faec00a12528b659d6bec077a7012e7cda"
+    ],
+    [
+     "extract_repair",
+     "570b2914f2c772eae8dec0d948488cfaaf33d98fc60f8f15d8f7ede92be4eb6b"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": [
+    "extract_repair"
+   ]
+  },
+  "after": {
+   "output": "96895554f30ab0b9b6b95b745e614802603ee1e1d60d227d97c45852b6d62d44",
+   "world": "a04c2ac5bb03a0e48af68b89a8dbaa2968a380fc2496d495ff704e3ddb9bbb5b",
+   "prompts": [
+    [
+     "extract",
+     "e8c2063acdd77b6e4d119d8b9bdf32faec00a12528b659d6bec077a7012e7cda"
+    ],
+    [
+     "extract_repair",
+     "570b2914f2c772eae8dec0d948488cfaaf33d98fc60f8f15d8f7ede92be4eb6b"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": [
+    "extract_repair"
+   ]
+  },
+  "priorHash": "6ba38d329081bdd5fbc61782e1e61c4e5f6a614c7e816fb8b00142aad5917fc6"
+ },
+ "aa-234#45": {
+  "player": "I follow the gallery deeper along this level to the next chamber.",
+  "reply": "The passage narrowed where old tools had gouged it wide and then pinched again, the stone damp under a skin of moss that dulled his footsteps. Water ticked from a seam in the ceiling. Somewhere ahead, a scrap of light moved and was gone, too brief to be more than a turn in the dark.\n\nAlaric kept on through the rough tunnel into the first part of the level, staff steady in his hand. The air grew warmer by a few degrees and carried the stale bite of smoke under earth. Faint drag-marks crossed the floor in the grime, fresh enough to hold a clean edge.\n\nAt the far end of the stretch, two goblin lookouts waited where the passage opened out. One stood half turned to the wall, spear angled low. The other crouched by the bend, head lifting at the sound of approach. They were there in the gloom, plainly in his way, and the dungeon went still around them.",
+  "fields": [
+   "prompts"
+  ],
+  "state": [],
+  "output": [],
+  "before": {
+   "output": "11843b8a56f25c0a8de189e1cfbd1910c9c1e2a203117dc4f625978c584f8fc4",
+   "world": "df67183711e3ab1b319bad627279f7099580239eb42204b4e74d7035d51a58dc",
+   "prompts": [
+    [
+     "extract",
+     "b32be1c97b99128a32c3ff0787fc24c428bcf64d02f1ac7cb687832fbe168109"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "after": {
+   "output": "11843b8a56f25c0a8de189e1cfbd1910c9c1e2a203117dc4f625978c584f8fc4",
+   "world": "df67183711e3ab1b319bad627279f7099580239eb42204b4e74d7035d51a58dc",
+   "prompts": [
+    [
+     "extract",
+     "21b19d5f2aca9e703c7b48c25becc62f3012ec3547a714f548a7d956705fa83c"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "priorHash": "4be5da881aebf8674f715fb319db9c1e9919d1356fa2af922358af495616cbd5"
+ },
+ "cypress-250#61": {
+  "player": "Ossen and I head to the millpond sluice and shallows below Alderwatch's mill together to hunt the three turtles.",
+  "reply": null,
+  "fields": [
+   "output",
+   "world",
+   "prompts"
+  ],
+  "state": [
+   [
+    "/last/outcome/auth/pulse/sought",
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill"
+     }
+    ],
+    null
+   ],
+   [
+    "/last/outcome/auth/pulse/sought_at",
+    null,
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "at": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "go": 1
+     }
+    ]
+   ]
+  ],
+  "output": [
+   [
+    "/events/5/d/outcome/auth/pulse/sought",
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill"
+     }
+    ],
+    null
+   ],
+   [
+    "/events/5/d/outcome/auth/pulse/sought_at",
+    null,
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "at": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "go": 1
+     }
+    ]
+   ]
+  ],
+  "before": {
+   "output": "cf41a7edc78da9c217ba9e7be9778dcc171bd14067af7a02f6842e404e24fead",
+   "world": "74cccdd85e15bf735af4c5f056aeb175fe97a759ba921afa44ae9d64a48ff879",
+   "prompts": [
+    [
+     "plan",
+     "e4bae477f45133477d94f4fb7576f15cdfb6730c04c0e6057b48607758e09c47"
+    ],
+    [
+     "narrator",
+     "1975677aa4269dcc27b73230123618aac4e1a6976bc75faf606f4f268d002772"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "after": {
+   "output": "a05e1306213a2d904d21560641146fc56d9c66739cecc6be06388121cf95a0e2",
+   "world": "7110fb442c7f5308a7a71d58aefcaa2a92008ebb3b58327ab7b2e5997923ce8f",
+   "prompts": [
+    [
+     "plan",
+     "e4bae477f45133477d94f4fb7576f15cdfb6730c04c0e6057b48607758e09c47"
+    ],
+    [
+     "narrator",
+     "cbb71e798dd6b174697335235c42b70f533a36aaa9c6c7bbb372891241fa00cc"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "priorHash": "e782abed5c740a7f09f80f9203cbdadde33dbe83efdbe41deeccc10ae7edd720"
+ },
+ "flint-243#44": {
+  "player": "I enter the Mossback Warrens through the doorway, keeping an eye out for the one that ran.",
+  "reply": "The tunnel swallowed the daylight behind Alaric in a few steps. The stone underfoot was worn smooth in a narrow track, damp where moss had crept in from the hillside, and the smell changed at the bend—old smoke, animal filth, and under it something greener and colder, like water left standing in the dark.\n\nHe came around the bend with his eyes on the survivor first.\n\nIt was there. Backed against the far wall of a wider hollow where the passage opened out, maul held two-handed now, chest heaving. The crate had tipped; the knucklebone lay in the dirt; the dead goblin still sprawled where the fire had thrown it, smoke wisping off its scorched front. Neither of them had moved far.\n\nThe hollow itself held more of the warren. Three ways out besides the one Alaric had come by: a low crawl on the left choked with moss, a rougher passage straight ahead where the green glow breathed from deeper in—slow, patient, cold as pond light—and a rough stair cut into the rock on the right, climbing into blackness. Rusted iron rings studded one wall, with a heavy chain trailing from them down into a pit at the hollow's center, its links vanishing into dark water. The chain was thick. One link near the top had been recently scraped bright.\n\nThe goblin's eyes jumped from Alaric's staff to his face and back. It spoke—quick, ugly syllables, the same tongue it had barked down the tunnel before—and its voice cracked on the last word. The maul stayed up. It pressed its back harder against the wall, and its heel came within a hand's width of the stair's first step.\n\nThe green glow pulsed on beneath the pit, steady as breathing, and the water at the end of the chain did not stir.",
+  "fields": [
+   "output"
+  ],
+  "state": [],
+  "output": [
+   [
+    "/events/2/d/set/left/standing",
+    null,
+    false
+   ]
+  ],
+  "before": {
+   "output": "ec7b202e8e93c1ddffb3318f4a866143ff233873f142b92104d70df35a39d9c6",
+   "world": "0da89c26e793099ca36e77d4ab1cbdb62f0083438413358905a3da99ce5b7fc1",
+   "prompts": [
+    [
+     "extract",
+     "6855c785ac4ad2c78afb2cfeb5e949a5d72ee23ffccfe4fe0a996b12b2a433de"
+    ],
+    [
+     "extract_repair",
+     "feb36bb79de92a8f73d75e8a3d060a1c04fd15a0db3c3e3b4e9756410984c07d"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "after": {
+   "output": "e54626c0fe2fff5c5ba4aa3051b9d286c225f77ecbe12f5b27ad35b357d09390",
+   "world": "0da89c26e793099ca36e77d4ab1cbdb62f0083438413358905a3da99ce5b7fc1",
+   "prompts": [
+    [
+     "extract",
+     "6855c785ac4ad2c78afb2cfeb5e949a5d72ee23ffccfe4fe0a996b12b2a433de"
+    ],
+    [
+     "extract_repair",
+     "feb36bb79de92a8f73d75e8a3d060a1c04fd15a0db3c3e3b4e9756410984c07d"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "priorHash": "535312a532de6682eb44d00cbb309e93dd034ae2f93221694463622e291adae5"
+ },
+ "hearth-243#84": {
+  "player": "Ossen, let us go back to the market square. I want to sell the bone before the merchant leaves.",
+  "reply": "\"Down in a minute,\" Ossen called through the door, and there came the sound of his boots being felt for, a grunt, the scrape of his stool. He came clattering down the hollow stairs after Alaric with his candle pinched out between finger and thumb, bandaged arm tucked close, and the evening air of Carrow Lane met them at the door with its smell of tallow and river.\n\n\"Market square, is it?\" He settled his staff across his back and squinted at the lamplight. \"Most of the stalls will be struck by now, but old Veyra keeps her awning up till full dark when she's got stock left—buyer's the one with the scales, grey braid, was haggling over the warden's tusk when we came through. She'll want your bone, if it's still bone and not gravel.\" He set off at a walk, then looked back over his shoulder. \"Mind what she opens at. Half of what a buyer does is look disappointed.\"\n\nThe square was half-undressed: canvas folded, a brazier or two still going, carts pulling out with squeaking hubs. Lamplight survived at the far side in a yellow patch under a slanted awning, where a lean woman with grey braid at her temple stood behind a plank table of spread-out goods—teeth, horn scales, a folded wing like oiled leather—and a brass balance hung from a tripod beside her.\n\nShe looked up as they came into the light, and her eyes went at once to the bundle Alaric carried.\n\n\"Evening.\" She didn't smile. \"You've got something for me, or you're lost?\" She tipped her head at his hand. \"Show me the piece first. Whatever it is, I price it dry and I price it whole, and I don't chase men who've walked off offended.\"\n\nOssen, at Alaric's elbow, said nothing, only crossed his arms and waited to see what came out of the wrapping.",
+  "fields": [
+   "output",
+   "world"
+  ],
+  "state": [
+   [
+    "/last/rejected/3/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/last/rejected/3/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ],
+   [
+    "/last/rejected/4/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/last/rejected/4/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ]
+  ],
+  "output": [
+   [
+    "/events/3/d/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/events/3/d/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ],
+   [
+    "/events/4/d/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/events/4/d/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ],
+   [
+    "/rejected/3/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/rejected/3/why",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ],
+   [
+    "/rejected/4/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/rejected/4/why",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ]
+  ],
+  "before": {
+   "output": "33a2c720b14a6fc3725ed529e7dcfee369cbe3ccd07a23e5f8a0bf1f66124a3d",
+   "world": "df10866fb1f47c00d82f66b88129f106b3e1c9c926cd7a6878bd85f2e94a3b2b",
+   "prompts": [
+    [
+     "extract",
+     "b4311064ad02a493cfdefaf2f6232f7147db6a3089f833fe05f17a7613c8ed5d"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "after": {
+   "output": "ed93d3ece819a698ecf61e15b73c00e7ebbc6f5eb366db9f38fda59c7390d29b",
+   "world": "0422be869f010ae87221375d70c153b95470c3ae2ca781fd2a557d9affd821b6",
+   "prompts": [
+    [
+     "extract",
+     "b4311064ad02a493cfdefaf2f6232f7147db6a3089f833fe05f17a7613c8ed5d"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "priorHash": "47f5bb9d976b26281aeb3d42b95bbe7171f25915fd37ddf2d979cfc69e815ab7"
+ },
+ "heron-250#119": {
+  "player": "I set off for the millpond sluice and shallows below Alderwatch's mill to carry out the commission.",
+  "reply": null,
+  "fields": [
+   "output",
+   "world",
+   "prompts"
+  ],
+  "state": [
+   [
+    "/last/outcome/auth/pulse/sought",
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill"
+     }
+    ],
+    null
+   ],
+   [
+    "/last/outcome/auth/pulse/sought_at",
+    null,
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "at": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "go": 1
+     }
+    ]
+   ]
+  ],
+  "output": [
+   [
+    "/events/5/d/outcome/auth/pulse/sought",
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill"
+     }
+    ],
+    null
+   ],
+   [
+    "/events/5/d/outcome/auth/pulse/sought_at",
+    null,
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "at": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "go": 1
+     }
+    ]
+   ]
+  ],
+  "before": {
+   "output": "a26bf7dc710bea461bb900d41431c7f26f7381fdc95f61db7196340ebee01988",
+   "world": "588c5fbf7c1165ac8386ca89e8c7d16af71d0c23b989c8b1ffe716dc1688cdc4",
+   "prompts": [
+    [
+     "plan",
+     "8b41351f6733cf39692e97a6183c03dcbeb2fb927208ecf5b30a370eef2dee8e"
+    ],
+    [
+     "narrator",
+     "30e0fcd3426df3198ccf3fbb2048e333bfdc4b9b2522c542286436d4f9ca9b65"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "after": {
+   "output": "deb13d3c43b737313c8937aabfa6a69b75da5abbc32cc00956de9ef146e74429",
+   "world": "0e977177b21429ee19ac2857d572683dad5eb3407d24caf7fa9ea5c51a3e9378",
+   "prompts": [
+    [
+     "plan",
+     "8b41351f6733cf39692e97a6183c03dcbeb2fb927208ecf5b30a370eef2dee8e"
+    ],
+    [
+     "narrator",
+     "11b88776207ef6d874e6050c126ac6ea0af3eca28637909169698eb59fc15435"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "priorHash": "c4a4c15c9b23caff33ac18d55ec1d1db2622f947d953a93d0789c782a17a6951"
+ },
+ "lantern-244#84": {
+  "player": "At the counter I ask Madge for a firm price for a fresh bowl of supper for me here in the common room.",
+  "reply": "Madge didn't even look up from the barrel. \"Three copper. Same as I said twice now, and the pot's only gone down in quality since.\" She ladled a bowl anyway, full and steaming, and set it on the counter in front of him with a spoon and a heel of dark bread beside it. \"There. Eat first, pay when you're done—it'll keep me honest and you fed.\" She wiped her hands and moved off to the docker's table with his two bowls before anything else could be said.\n\nThe mutton was the consistency the evening promised and the barley carried it. The bread was fresh enough. Around him the common room emptied by degrees: the carters paid and went, the lime-burners argued themselves quiet, the dog followed the last of them hopefully to the door and came back disappointed. Rain started up outside, soft against the shutters.\n\nOssen didn't come back down. At some point the boarders' door overhead creaked once and the house settled into its own sounds—dishes, the fire, Madge humming something tuneless behind the counter while she worked the dough for tomorrow.\n\nWhen the last bowl went out and the serving girl's shawl had gone with her, Madge came back down the counter and stopped across from him, arms folded on the flour-dusted wood.\n\n\"Well?\" she said. \"Three copper when you've it. And whatever else you were standing there all evening to ask me—you never did say what.\"",
+  "fields": [
+   "world"
+  ],
+  "state": [
+   [
+    "/scene/unplaced_objects",
+    null,
+    [
+     "bowl of mutton and barley supper with a heel of dark bread"
+    ]
+   ]
+  ],
+  "output": [],
+  "before": {
+   "output": "ed780d24b4cef9fc753a8dc2c005cc6d8afa31b5c398e78c99d1200a18649b2c",
+   "world": "f9fc71af6d5af0b75e8232284144f2d11ab5ab82137ed184b5527c44642fd816",
+   "prompts": [
+    [
+     "extract",
+     "227c3f0e80a190225442674b88d2f809db26980c6339101a830b9dd7dfa5b934"
+    ]
+   ],
+   "unused": 1,
+   "unexpected": []
+  },
+  "after": {
+   "output": "ed780d24b4cef9fc753a8dc2c005cc6d8afa31b5c398e78c99d1200a18649b2c",
+   "world": "c7052019218a8e3740787cf89250dbd9a3d3056692890eff2f1cec87a00844ac",
+   "prompts": [
+    [
+     "extract",
+     "227c3f0e80a190225442674b88d2f809db26980c6339101a830b9dd7dfa5b934"
+    ]
+   ],
+   "unused": 1,
+   "unexpected": []
+  },
+  "priorHash": "cf8f81e05a7df879a16be82f0eff75b43d37038d79c30e92c5ed3c5ccce5ccd1"
+ },
+ "lantern-244#85": {
+  "player": "After supper I walk alone to Alderwatch market square. I want to see what the evening traders actually have for sale.",
+  "reply": null,
+  "fields": [
+   "world"
+  ],
+  "state": [
+   [
+    "/scene/unplaced_objects",
+    null,
+    [
+     "bowl of mutton and barley supper with a heel of dark bread"
+    ]
+   ]
+  ],
+  "output": [],
+  "before": {
+   "output": "fbcbc3fea8b13424e38e3add8112ce50ae2c36e47051064254ca6da037842e02",
+   "world": "14ca3a5b62f02a599ab72103c063e90bb4e0353b0273321c887f1f1769ccb79f",
+   "prompts": [
+    [
+     "plan",
+     "f166954ea66c89bcdd0f604e77316d924c26d3671731fdbb91b13896a0d03880"
+    ],
+    [
+     "narrator",
+     "b1fb877751860d10ee01e0c6ddd6040be38524ef4e0744377a60081f96d5ee5c"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "after": {
+   "output": "fbcbc3fea8b13424e38e3add8112ce50ae2c36e47051064254ca6da037842e02",
+   "world": "090074a79d1351aa392d4bfd844e22748d592c711943525f541b12ee62ee7b61",
+   "prompts": [
+    [
+     "plan",
+     "f166954ea66c89bcdd0f604e77316d924c26d3671731fdbb91b13896a0d03880"
+    ],
+    [
+     "narrator",
+     "b1fb877751860d10ee01e0c6ddd6040be38524ef4e0744377a60081f96d5ee5c"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "priorHash": "743abf415e02f3c28415c72488e06a70e8d1d18b8c38467c9715a1a4112a02e8"
+ },
+ "moss-242#59": {
+  "player": "I head out with Ossen for the millpond sluice and shallows below Alderwatch's mill.",
+  "reply": null,
+  "fields": [
+   "output",
+   "world",
+   "prompts"
+  ],
+  "state": [
+   [
+    "/last/outcome/auth/pulse/sought",
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill"
+     }
+    ],
+    null
+   ],
+   [
+    "/last/outcome/auth/pulse/sought_at",
+    null,
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "at": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "go": 1
+     }
+    ]
+   ]
+  ],
+  "output": [
+   [
+    "/events/5/d/outcome/auth/pulse/sought",
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill"
+     }
+    ],
+    null
+   ],
+   [
+    "/events/5/d/outcome/auth/pulse/sought_at",
+    null,
+    [
+     {
+      "population": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "at": "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill",
+      "go": 1
+     }
+    ]
+   ]
+  ],
+  "before": {
+   "output": "0e55c4e4658b01bb2a1afaa7528b0ef34e4ff81ac5e6ba75aceb3899effce33d",
+   "world": "533972e0f167c24961c0088abc6f92194a1720196981477c1af0baedd78d421c",
+   "prompts": [
+    [
+     "plan",
+     "8beb07cf48ebce05828fb70efae70a0e135f0c86c7dd556effacf018b37d995c"
+    ],
+    [
+     "plan_repair",
+     "797fa5fd257cd0af2cc2bd80b9d361bfe2cf96d8786bd0b0de7e31eedd3cf4a1"
+    ],
+    [
+     "narrator",
+     "65e57df9d5f29b95b5dfdf564dc6ba18d111a5c52a81c6dc419eb534ad0285ea"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "after": {
+   "output": "01261c39b632a4fc61cc84697ec535be9d07f16b346aea963eb7b5a844fdd5b2",
+   "world": "6a8960fcd700c7378d6bf341218d56ce1e0842993777af89ed69d6f57117d828",
+   "prompts": [
+    [
+     "plan",
+     "8beb07cf48ebce05828fb70efae70a0e135f0c86c7dd556effacf018b37d995c"
+    ],
+    [
+     "plan_repair",
+     "797fa5fd257cd0af2cc2bd80b9d361bfe2cf96d8786bd0b0de7e31eedd3cf4a1"
+    ],
+    [
+     "narrator",
+     "5fb94e4424f199744990376ec61278ce14f6855966126901332e4c43cca29695"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "priorHash": "5d269b5b83ed63f25f5b6eaa4c27018263f4fd86bd9ce21047079756a856f03b"
+ },
+ "rook-250#8": {
+  "player": "I skirt the main road and walk to the town's market to find a leatherworker. I'm interested in a cheap knife sheath or light boots.",
+  "reply": "The road into Alderwatch carries him with the morning traffic — a carter walking beside a sway-backed mule, two women with baskets of turnip greens, a boy chasing a stick along the ditch. The wall is older up close, moss in the mortar joints, and the gate stands open with only a bored guard leaning on the stone. The guard's eyes pass over travelers, cart, and Alaric without lingering; a young man in plain traveler's clothes with a dagger at his belt is no one worth a question.\n\nInside, the city is awake. Shutters clatter up. A chimney somewhere smells of bread. The market street opens a short way past the gate — cloth awnings, a woman arguing cheerfully over the price of cheese, chickens complaining in wicker cages. Following the smell of tanned hide and woodsmoke, he finds the leather side of the market: two stalls and a narrow shopfront with its door propped open, all of them doing morning business.\n\nAt the second stall, a stocky older woman works a waxed thread through a belt without looking up. Rows of goods hang behind her — knife sheaths, sword scabbards, belts, a few pairs of plain boots on a shelf, and better boots with thicker soles below.\n\n**Knife Sheath (plain hide)** — 8 copper · belt-hung, holds a dagger\n**Light Boots (everyday leather)** — 30 copper · thin-soled, unlined\n**Traveler's Boots (sturdy)** — 55 copper · thicker sole, ankle coverage\n\nThe stitcher ties off her thread and glances up at him. \"Morning. Looking at sheaths, or the boots? Either way, try before you pay — copper once, copper twice.\"",
+  "fields": [
+   "output",
+   "world"
+  ],
+  "state": [
+   [
+    "/last/rejected/2/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/last/rejected/2/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ],
+   [
+    "/last/rejected/3/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/last/rejected/3/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "dependent claim about a rejected person reintroduction"
+   ],
+   [
+    "/last/rejected/4/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/last/rejected/4/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "dependent claim about a rejected person reintroduction"
+   ]
+  ],
+  "output": [
+   [
+    "/events/2/d/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/events/2/d/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ],
+   [
+    "/events/3/d/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/events/3/d/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "dependent claim about a rejected person reintroduction"
+   ],
+   [
+    "/events/4/d/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/events/4/d/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "dependent claim about a rejected person reintroduction"
+   ],
+   [
+    "/rejected/2/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/rejected/2/why",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ],
+   [
+    "/rejected/3/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/rejected/3/why",
+    "ambiguous local scene after an unconfirmed arrival",
+    "dependent claim about a rejected person reintroduction"
+   ],
+   [
+    "/rejected/4/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/rejected/4/why",
+    "ambiguous local scene after an unconfirmed arrival",
+    "dependent claim about a rejected person reintroduction"
+   ]
+  ],
+  "before": {
+   "output": "f571e3b1080cd32c6fe506426770a183bcb9776d6e3990d4bcabf7bf15d53b26",
+   "world": "437865d944a5c4302f13230212f60b4b6e9700b7c295ee9ab5ccdc6862e7b672",
+   "prompts": [
+    [
+     "extract",
+     "76ace705c94bef0ce4521e9776e6f304ae4e1e7d3e23c222d37b03bd937d4077"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "after": {
+   "output": "e8210535d22ef89317a049f0ca6ef99db701d97ff27223c37dde01eefd2ed3d2",
+   "world": "7948831a7c9dd3068dc37e7a2d69415a55e3cbc22fe48865aa94686c29a326d7",
+   "prompts": [
+    [
+     "extract",
+     "76ace705c94bef0ce4521e9776e6f304ae4e1e7d3e23c222d37b03bd937d4077"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "priorHash": "532b81aa6f57cfc2f8892c1fe74d5cd5dba1d09f39f1bd8d2aa0151e726af989"
+ },
+ "rook-250#16": {
+  "player": "I return to the market the way I came and tell the leatherworker what I actually saw at the crossing. I ask if anyone local would know more.",
+  "reply": "The walk back is the walk out in reverse, the river's talk falling behind him as the road lifts toward the gate. Mid-morning has thickened the traffic — a second cart, a boy driving geese with a switch, the smell of a bakehouse reaching out from the wall. The gate guard checks nobody, only steps around the geese.\n\nThe market has filled since he passed through it. Stalls crowd the little square by the guildhall front, and the leatherworker's is the one it would be: the smell of tanned hide and neatsfoot oil leading the nose before the eyes find it. The man himself is broad-shouldered with awl-scarred fingers, half-way through cutting a strap, and he looks up with the flat patience of someone interrupted by customers all day.\n\nWhen Alaric tells him — the bank, the boot prints, the heavy heels standing by the water, the red cloth on its stick — the knife stops moving through the strap.\n\n\"Standing by the water and going back,\" the leatherworker says, more to the cutting board than to Alaric. \"That's not fishing. Fishermen stand with rods.\" He ties off the cut, pushes the board aside. \"And a red rag on a stick upstream, that's somebody's mark. Left there so the next one knows the spot. As for who'd know more—\" he rubs his jaw with the back of the awl hand, considering. \"The watch walks the walls, but they walk the walls. What passes under the bridge, they'd hear about secondhand, mostly from him.\" A thumb jerked toward the square's far side, where old men sit their benches by the well regardless of weather. \"Dennel. He's fished that water forty years. If there's a mark or a meaning to it, he's either seen it or been told it and forgotten to be important about it.\" A pause, then, back to business: \"That was the crossing you wanted, then? You after boots, or after whatever's standing in the mud by the river?\"\n\nThe question sits there, price still unasked, awl idle in his hand.",
+  "fields": [
+   "output",
+   "world"
+  ],
+  "state": [
+   [
+    "/last/rejected/3/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/last/rejected/3/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ],
+   [
+    "/last/rejected/4/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/last/rejected/4/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "dependent claim about a rejected person reintroduction"
+   ]
+  ],
+  "output": [
+   [
+    "/events/3/d/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/events/3/d/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ],
+   [
+    "/events/4/d/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/events/4/d/reason",
+    "ambiguous local scene after an unconfirmed arrival",
+    "dependent claim about a rejected person reintroduction"
+   ],
+   [
+    "/rejected/3/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/rejected/3/why",
+    "ambiguous local scene after an unconfirmed arrival",
+    "the reported subject is not available here"
+   ],
+   [
+    "/rejected/4/rule",
+    "scene_context",
+    "npc_continuity"
+   ],
+   [
+    "/rejected/4/why",
+    "ambiguous local scene after an unconfirmed arrival",
+    "dependent claim about a rejected person reintroduction"
+   ]
+  ],
+  "before": {
+   "output": "c4ecd91ce4f7f8f15294181cea596eccf2ef86854be4558eb3f717b77e092f26",
+   "world": "57105f60ef02b71ad90c5e5a16e4feb3ae68890a31a2a0b270dd0cac80c9eb41",
+   "prompts": [
+    [
+     "extract",
+     "73c0592aed03aa29b2a103449d75e2f364067fa298b0d442ea03ccc4d539439a"
+    ],
+    [
+     "extract_repair",
+     "430c152a36d4df8848a32be22423c2f5912cc0b3d5147acee06249423abb5a4f"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "after": {
+   "output": "c64fa1938a6c87dcc8ac123f16b94f87a95690a2713d4789b142707e91f9c205",
+   "world": "1c0c7f6c9ce67d0599a22fa5220f716affc43e8290629d020f0961b73b6ca2e1",
+   "prompts": [
+    [
+     "extract",
+     "73c0592aed03aa29b2a103449d75e2f364067fa298b0d442ea03ccc4d539439a"
+    ],
+    [
+     "extract_repair",
+     "430c152a36d4df8848a32be22423c2f5912cc0b3d5147acee06249423abb5a4f"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "priorHash": "f8629d89fe528bb26e2e37a92a3735f3ce9ef1b94b9e2435f3e6169d7ef92972"
+ },
+ "slate-242#44": {
+  "player": "I enter the Mossback Warrens through the doorway, keeping an eye out for the one that ran.",
+  "reply": "The maul goblin had not run. It stood at the crate when Alaric came through the doorway, and it saw him the moment he filled the entrance—saw him, and backed up two sharp steps to put the dead one between them, maul swung up in both hands. Its lips pulled back from small teeth. It stayed like that, breathing fast through its nose, weight low, ready to swing or ready to bolt down the passage, and it did neither.\n\nAlaric came down the worn steps into the tunnel proper. The air changed at the third step: cooler, wetter, smelling of moss and of something else beneath it, old and mineral. The glow around the bend washed the far wall in green, and in that light every patch of damp stone glistened like scale.\n\nThe passage itself was wider than the doorway suggested, tall enough to stand upright in, with the crate and its scattering of knucklebone, slate and dried meat shoved against one wall. Two dark openings branched off before the bend—low gaps in the left wall, chin-height, breathing cold air out of the hill—and the green light poured past them both from around the corner.\n\nThe goblin watched him from behind its dead companion the whole way. It spat something at him, short and contemptuous, then shifted its feet and held.\n\nDown the passage, past the bend, something rustled. Not much—a drag of weight, a tap, then quiet. The green glow pulsed on, steady, patient.\n\nThe maul goblin took one step toward the nearest chin-high gap in the left wall, eyes never leaving Alaric, and stopped there, half at the threshold of the little opening, maul still raised. Waiting to see what he did.",
+  "fields": [
+   "output",
+   "world"
+  ],
+  "state": [
+   [
+    "/entities/mon.mossback_warrens_c1_l1_e1_2/left/standing",
+    null,
+    false
+   ]
+  ],
+  "output": [
+   [
+    "/events/0/d/set/left/standing",
+    null,
+    false
+   ]
+  ],
+  "before": {
+   "output": "86f642103f2ce3ec3a83f0120009b49e72c894cec96c76128cb619075faca899",
+   "world": "3b9712d04904efb0f3968e49a217e920954c61c1f35a5b14eb8e136d3f26dba1",
+   "prompts": [
+    [
+     "extract",
+     "572ab5b73941df5fed2e012f9f761e16994ea77a2e0fe7dfca1a453d1f3c52ee"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "after": {
+   "output": "17a6fb3d023c98a48cd2d12a890e38cddd18d00021a0f0d2d8526f5f715af559",
+   "world": "1cf860233f08d90e0369af5c2d53de9e9fe842311dc93dd7c3f0d08d40917860",
+   "prompts": [
+    [
+     "extract",
+     "572ab5b73941df5fed2e012f9f761e16994ea77a2e0fe7dfca1a453d1f3c52ee"
+    ]
+   ],
+   "unused": 0,
+   "unexpected": []
+  },
+  "priorHash": "1dc221fa46c9729a67fee1b0d6ca1e42e0c62f774da5db268abb5484ec14bbf4"
+ }
+}

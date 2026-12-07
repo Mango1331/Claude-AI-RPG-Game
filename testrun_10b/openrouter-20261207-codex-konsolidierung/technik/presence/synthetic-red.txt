@@ -1,0 +1,30 @@
+✖ a confirmed return needs no new sighting of the known living roster; a refused trip, absence and another room do not restore targets (209.930677ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 213.655555
+
+✖ failing tests:
+
+test at tests/v4/r281_dungeon_instance.test.js:174:1
+✖ a confirmed return needs no new sighting of the known living roster; a refused trip, absence and another room do not restore targets (209.930677ms)
+  AssertionError [ERR_ASSERTION]: standing
+  
+  false !== true
+  
+      at file:///workspace/ak-presence/avereth-engine/tests/v4/r281_dungeon_instance.test.js:202:20
+      at async withForce (file:///workspace/ak-presence/avereth-engine/tests/v4/r281_dungeon_instance.test.js:32:126)
+      at async TestContext.<anonymous> (file:///workspace/ak-presence/avereth-engine/tests/v4/r281_dungeon_instance.test.js:175:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

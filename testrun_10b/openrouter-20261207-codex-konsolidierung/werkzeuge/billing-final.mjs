@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const records=fs.readFileSync('meter/ledger.jsonl','utf8').trim().split('\n').map(JSON.parse);
+if(read('meter/inflight.json').length)throw Error('Requests still running');
+const hold=records.reduce((s,r)=>s+(r.hold??0),0);
+if(Math.abs(hold)>1e-8)throw Error('Open reservation');
+const initial=read('meter/experiment_start.json').usage;
+const res=await fetch('https://openrouter.ai/api/v1/key',{headers:{authorization:'Bearer '+process.env.OPENROUTER_API_KEY}});
+if(!res.ok)throw Error('Key accounting unavailable: '+res.status);
+const delta=(await res.json()).data.usage-initial;
+const billed=records.reduce((s,r)=>s+(r.cost??0),0);const round=n=>Number(n.toFixed(9));
+if(Math.abs(billed-delta)>0.000002||Math.max(billed,delta)>3)throw Error('Accounting totals differ');
+const attempts=records.filter(r=>r.attempt&&!r.releases);
+const result={atUTC:new Date().toISOString(),limitUSD:3,keyUsageIncreaseUSD:round(delta),requestCostsUSD:round(billed),differenceUSD:round(delta-billed),remainingUSD:round(3-Math.max(delta,billed)),openReservationsUSD:round(hold),inflight:0,attempts:attempts.length,strictRoute:'wafer/us',statusCounts:Object.fromEntries([...new Set(attempts.map(r=>r.status))].map(s=>[s,attempts.filter(r=>r.status===s).length]))};
+fs.writeFileSync('analysis/schlussabrechnung.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

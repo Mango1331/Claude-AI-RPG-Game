@@ -1,0 +1,5 @@
+8d8850478c3bac90ea9d35d492e18706099b96d8	HEAD
+851f6278268222d7be73aa454c069f900884486c	refs/heads/experiment/211-openrouter-helper-single-runner
+b304f65135f09e7747810c76310e4570aa976042	refs/heads/experiment/287-codex-ab-control-optimisation
+e4215721b0c457828044623c79dde3a5bed3a8cc	refs/heads/experiment/287-codex-step-bound-world-effects
+8d8850478c3bac90ea9d35d492e18706099b96d8	refs/heads/main

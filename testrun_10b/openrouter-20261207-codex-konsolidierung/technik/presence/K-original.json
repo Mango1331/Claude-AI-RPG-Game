@@ -1,0 +1,190 @@
+{
+  "mode": "original",
+  "selection": [
+    {
+      "skill": "rogue.basic_attack",
+      "approach": false,
+      "result": {
+        "ok": false,
+        "reason": "Crystal Beetle B is at MEDIUM; Basic Attack reaches ENGAGED at most and no declared movement brings it into range"
+      }
+    },
+    {
+      "skill": "rogue.basic_attack",
+      "approach": true,
+      "result": {
+        "ok": false,
+        "reason": "Crystal Beetle B is at MEDIUM; Basic Attack reaches ENGAGED at most and no declared movement brings it into range"
+      }
+    },
+    {
+      "skill": "rogue.razor_cut",
+      "approach": false,
+      "result": {
+        "ok": false,
+        "reason": "Crystal Beetle B is at MEDIUM; Razor Cut reaches ENGAGED at most and no declared movement brings it into range"
+      }
+    },
+    {
+      "skill": "rogue.razor_cut",
+      "approach": true,
+      "result": {
+        "ok": false,
+        "reason": "Crystal Beetle B is at MEDIUM; Razor Cut reaches ENGAGED at most and no declared movement brings it into range"
+      }
+    }
+  ],
+  "approachControl": {
+    "synthetic": true,
+    "firstStepBand": "SHORT",
+    "otherBands": [
+      "MEDIUM",
+      "MEDIUM"
+    ],
+    "legal": true,
+    "reason": null,
+    "route": "context",
+    "events": [
+      "turn.begun",
+      "encounter.started",
+      "scene.awareness",
+      "scene.awareness",
+      "scene.awareness",
+      "resource.changed",
+      "resource.changed",
+      "outcome.recorded"
+    ],
+    "target": "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "activeEncounter": "enc.t49",
+    "combatants": [
+      "pc",
+      "mon.glimmerdeep_grotto_c1_l1_e1_2",
+      "mon.glimmerdeep_grotto_c1_l1_e1_3",
+      "mon.glimmerdeep_grotto_c1_l1_e1_4"
+    ]
+  },
+  "source": "I enter the Glimmerdeep Grotto, keeping to the near-wall gravel as Torvet advised.",
+  "following": "I stay on the near-wall gravel and attack the nearest beetle with my blade, keeping clear of the wet stone.",
+  "arrival": "loc.glimmerdeep_grotto.l1_s1",
+  "quote": "And three more of them worked the bank downstream of the fall",
+  "alive": [
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3",
+    "mon.glimmerdeep_grotto_c1_l1_e1_4"
+  ],
+  "hp": {
+    "mon.glimmerdeep_grotto_c1_l1_e1_2": 34,
+    "mon.glimmerdeep_grotto_c1_l1_e1_3": 29,
+    "mon.glimmerdeep_grotto_c1_l1_e1_4": 24
+  },
+  "targets": [
+    {
+      "id": "mon.glimmerdeep_grotto_c1_l1_e1_2",
+      "band": "MEDIUM"
+    },
+    {
+      "id": "mon.glimmerdeep_grotto_c1_l1_e1_3",
+      "band": "MEDIUM"
+    },
+    {
+      "id": "mon.glimmerdeep_grotto_c1_l1_e1_4",
+      "band": "MEDIUM"
+    }
+  ],
+  "canonicalWitness": [
+    {
+      "id": "mon.glimmerdeep_grotto_c1_l1_e1_2",
+      "left": {
+        "at": "loc.glimmerdeep_grotto.l1_s1",
+        "minute": 2010,
+        "turn": 36,
+        "leg": false
+      },
+      "slot": {
+        "dungeon": "loc.glimmerdeep_grotto",
+        "cycle": 1,
+        "floor": 1,
+        "id": "beetles",
+        "role": "minion",
+        "instance": "l1c1"
+      }
+    },
+    {
+      "id": "mon.glimmerdeep_grotto_c1_l1_e1_3",
+      "left": {
+        "at": "loc.glimmerdeep_grotto.l1_s1",
+        "minute": 2010,
+        "turn": 36,
+        "leg": false
+      },
+      "slot": {
+        "dungeon": "loc.glimmerdeep_grotto",
+        "cycle": 1,
+        "floor": 1,
+        "id": "beetles",
+        "role": "minion",
+        "instance": "l1c1"
+      }
+    },
+    {
+      "id": "mon.glimmerdeep_grotto_c1_l1_e1_4",
+      "left": {
+        "at": "loc.glimmerdeep_grotto.l1_s1",
+        "minute": 2010,
+        "turn": 36,
+        "leg": false
+      },
+      "slot": {
+        "dungeon": "loc.glimmerdeep_grotto",
+        "cycle": 1,
+        "floor": 1,
+        "id": "beetles",
+        "role": "minion",
+        "instance": "l1c1"
+      }
+    }
+  ],
+  "rng": {
+    "seed": 19014,
+    "n": 15
+  },
+  "fold_agrees": true,
+  "followingRoute": "panels",
+  "explicitTarget": {
+    "route": "context",
+    "eventTypes": [
+      "turn.begun",
+      "outcome.recorded"
+    ],
+    "encounter": null,
+    "targets": []
+  },
+  "followingPanels": [
+    "[SYSTEM // ATTACK — TARGET NEEDED]\nAlaric's Basic Attack: \"the nearest beetle\" is not a valid target in the active scene. Nothing was spent or rolled.\nACTIVE SCENE — Crystal Beetle B · HP 34/34 · MEDIUM | Crystal Beetle C · HP 29/29 · MEDIUM | Crystal Beetle D · HP 24/24 · MEDIUM"
+  ],
+  "sameHP": true,
+  "events": [
+    {
+      "t": "scene.entered",
+      "d": {
+        "id": "mon.glimmerdeep_grotto_c1_l1_e1_2",
+        "band": "MEDIUM"
+      }
+    },
+    {
+      "t": "scene.entered",
+      "d": {
+        "id": "mon.glimmerdeep_grotto_c1_l1_e1_3",
+        "band": "MEDIUM"
+      }
+    },
+    {
+      "t": "scene.entered",
+      "d": {
+        "id": "mon.glimmerdeep_grotto_c1_l1_e1_4",
+        "band": "MEDIUM"
+      }
+    }
+  ],
+  "synthetic": false
+}

@@ -1,0 +1,394 @@
+{
+ "format": "avereth-replay-accepted-2",
+ "reference_sha": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again.",
+ "rules": [],
+ "cases": {
+  "b16-rogue-sale#13": {
+   "fingerprint": "sha256:9fc5b5303db4f8daa82e75c0f5c2ebc9d00005901e907de31e359c4e0a694dfc",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.caelreth.the_tanners_outflow_ditch_below_tanners_row_glassmere. Die Population realm.caelreth.the_tanners_outflow_ditch_below_tanners_row_glassmere ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 52.24 (kein Ereignis)."
+  },
+  "b17-mage#11": {
+   "fingerprint": "sha256:c07e0859531bcbe06eb00c5b4eb754f2e2f32a7b955c06d35d214714ecbc1e92",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.lowfields_crofts_southwest_of_ashbridge. Die Population realm.duskreach.lowfields_crofts_southwest_of_ashbridge ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 16.9 (kein Ereignis)."
+  },
+  "b17-mage#25": {
+   "fingerprint": "sha256:ca65d7e8b5178813b88d2ae4c5be7612e8cefdc330aa915bb6ba4e8b46bc212d",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.reed_banks_of_the_eel_weirs_south_of_ashbridge. Die Population realm.duskreach.reed_banks_of_the_eel_weirs_south_of_ashbridge ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 30.49 (kein Ereignis)."
+  },
+  "b17-mage#57": {
+   "fingerprint": "sha256:469a3f4a3130013ef112d65901fce24ff149beadd1090fde715901d4629022d7",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.reed_banks_of_the_eel_weirs_south_of_ashbridge. Die Population realm.duskreach.reed_banks_of_the_eel_weirs_south_of_ashbridge ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 59.87 (kein Ereignis)."
+  },
+  "b17-mage#75": {
+   "fingerprint": "sha256:e9b8f278b4aa71edb0234451869a9f2dbca830b09ba304b49735a1a39d70462f",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.lowfields_crofts_southwest_of_ashbridge. Die Population realm.duskreach.lowfields_crofts_southwest_of_ashbridge ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 42.47 (kein Ereignis)."
+  },
+  "b17-mage#81": {
+   "fingerprint": "sha256:f1176e73ab7d78556e7f546cc261d676a778ae70f6d5f172bd04ad921d55e1ea",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.lowfields_crofts_southwest_of_ashbridge. Die Population realm.duskreach.lowfields_crofts_southwest_of_ashbridge ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 4.26 (danger)."
+  },
+  "b17-mage#89": {
+   "fingerprint": "sha256:517811b59ef883998761c90a3349a0d253e3176b5fce27686831c028aaa4d9c2",
+   "category": "protocol",
+   "reason": "GO 2 führt Richtung realm.duskreach.reed_banks_of_the_eel_weirs_south_of_ashbridge. Die Population realm.duskreach.reed_banks_of_the_eel_weirs_south_of_ashbridge ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 83.42 (kein Ereignis)."
+  },
+  "b17-mage#119": {
+   "fingerprint": "sha256:c9c38ff241a545f4a627cb7ee02fc5fb21c55fd943a66192fe42ff713b918f8c",
+   "category": "semantic",
+   "reason": "GO 1 führt Richtung loc.eel_fishers_hut. Die Population realm.duskreach.reed_banks_of_the_eel_weirs_south_of_ashbridge ist diesem Zielschritt zugeordnet. Am unabhängigen Ausgangsort loc.far_bank_of_the_eel_weirs steht ein eigener Wurf zu (Wert 51.98, Schwelle 15). Das Fenster bleibt geschlossen. Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b17-mage#121": {
+   "fingerprint": "sha256:eb25a781dce5d7b5df15516a72b9363d9acf3e9a221461800ed1db3bb6a72311",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung loc.osier_beds_at_the_channel_fork. Die Population realm.duskreach.reed_banks_of_the_eel_weirs_south_of_ashbridge ist diesem Zielschritt zugeordnet. Die nachfolgende Suche 2 ist separat am selben Ziel vorgemerkt. Das bisherige PULSE-Ergebnis bleibt bei 54.91 (kein Ereignis). Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b17-mage#145": {
+   "fingerprint": "sha256:18b61913c5f3d0a0477254868f818e8578d15487d03080a4237b6af99d3c73f4",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.old_quarry_cut_on_the_quarry_track_east_of_ashbridge. Die Population realm.duskreach.old_quarry_cut_on_the_quarry_track_east_of_ashbridge ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 73.68 (kein Ereignis)."
+  },
+  "b17-mage#183": {
+   "fingerprint": "sha256:4f7ac4fc8c21c378e9c7a3360b0a812c4bc913e15dbed51266f72c8537f02432",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.old_quarry_cut_on_the_quarry_track_east_of_ashbridge. Die Population realm.duskreach.old_quarry_cut_on_the_quarry_track_east_of_ashbridge ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 74.02 (kein Ereignis)."
+  },
+  "b17-mage#204": {
+   "fingerprint": "sha256:32e9765e079cb2d83756203ccce7578d734849412e985c56e41ddbd9020f13e5",
+   "category": "semantic",
+   "reason": "Master Verills Einführung am Schalter ist abgewiesen. Die abhängige Wahrnehmung seines Auftretens erhält npc_continuity. Für Belegung, Aushang, Warten und Zeit ändert sich nichts."
+  },
+  "b17-mage#206": {
+   "fingerprint": "sha256:0de79e7a19e7b584c147897cd0dd0c1fcba4914ea643ed91da02166ef5ac35f0",
+   "category": "semantic",
+   "reason": "Der als abwesend verweigerte Verill kann keinen entsprechenden Fakt liefern. Die Ablehnung benennt die NPC-Abhängigkeit, der Abgabezustand ist identisch."
+  },
+  "b17-rogue#13": {
+   "fingerprint": "sha256:9e5b8391208561af9f7a38680c333ca0e64eb986da8184d483d0f724815d161e",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.caelreth.the_washing_stones_on_millrace_lane. Die Population realm.caelreth.the_washing_stones_on_millrace_lane ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 70.97 (kein Ereignis)."
+  },
+  "b17-rogue#33": {
+   "fingerprint": "sha256:a718e2c34a73cd562732b0eb52b2bffe1fcc1a1670e405e57f75d3604089c481",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.caelreth.the_eel_weirs_of_the_reed_flats. Die Population realm.caelreth.the_eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 48.13 (kein Ereignis)."
+  },
+  "b17-rogue#89": {
+   "fingerprint": "sha256:57e7b90744ccb3106596aeb072709e350aaedd6deb5c59f4f137c88fb7021445",
+   "category": "semantic",
+   "reason": "GO 1 führt Richtung loc.the_fishers_camp. Die Population realm.caelreth.the_eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Am unabhängigen Ausgangsort realm.caelreth.the_eel_weirs_of_the_reed_flats steht ein eigener Wurf zu (Wert 60.22, Schwelle 15). Das Fenster bleibt geschlossen. Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b17-rogue#101": {
+   "fingerprint": "sha256:6e470b556f3cacf442adc3b00f18bc2ed699a3b9b130faad8c5d9bdcdd94e2a6",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.caelreth.the_washing_stones_on_millrace_lane. Die Population realm.caelreth.the_washing_stones_on_millrace_lane ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 65.74 (kein Ereignis)."
+  },
+  "b17-rogue#121": {
+   "fingerprint": "sha256:cdb929a4588629f3bbe84a1fcf4ebb15cee1121a7c7af69e7b7285b10c0c5f34",
+   "category": "protocol",
+   "reason": "GO 2 führt Richtung realm.caelreth.the_eel_weirs_of_the_reed_flats. Die Population realm.caelreth.the_eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 74.11 (kein Ereignis)."
+  },
+  "b17-rogue#155": {
+   "fingerprint": "sha256:4fdbff24111a17782a3c7acf12f218159cf7e7398fb6d2c88032a6f9a63d073f",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung loc.the_trampled_hollow. Die Population realm.caelreth.the_eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 89.95 (kein Ereignis). Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b17-rogue#200": {
+   "fingerprint": "sha256:fcf1bb93cc2a46433ef89fb55c4dbf0ae68f14277e89a0389023d6583c618b5b",
+   "category": "semantic",
+   "reason": "Die Wahrnehmung der verwehrten Glas-Käfergruppe wird auf die konkrete nicht verfügbare Gruppe zurückgeführt. Kein zusätzliches Individuum oder Kampf springt an."
+  },
+  "b17-rogue#227": {
+   "fingerprint": "sha256:06690a588837887ddbc9097af42cc7da3c17266ef3c5f86e80432c4ce7e8cb07",
+   "category": "protocol",
+   "reason": "GO 3 führt Richtung realm.caelreth.the_eel_weirs_of_the_reed_flats. Die Population realm.caelreth.the_eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 61.76 (kein Ereignis)."
+  },
+  "b17-rogue#229": {
+   "fingerprint": "sha256:3629e33ee0d82d6b2f166e510cb29f43ac8886a0bd05122f7388f371cff8eca1",
+   "category": "protocol",
+   "reason": "GO 3 führt Richtung realm.caelreth.the_eel_weirs_of_the_reed_flats. Die Population realm.caelreth.the_eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 67.81 (kein Ereignis)."
+  },
+  "b17-rogue#245": {
+   "fingerprint": "sha256:dc6e8fb601cd5a86536d6af138f043653362dc8c9882f7f14bbf3edeaf9a13de",
+   "category": "semantic",
+   "reason": "GO 1 führt Richtung loc.the_fishers_camp. Die Population realm.caelreth.the_eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Am unabhängigen Ausgangsort loc.the_shifting_reeds steht ein eigener Wurf zu (Wert 69.75, Schwelle 17). Das Fenster bleibt geschlossen. Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b17-rogue#275": {
+   "fingerprint": "sha256:e3877551cc2e6b9354080f904facba3ff43b56b0080e6898b0b468ecd53d0b71",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung loc.the_fishers_camp. Die Population realm.caelreth.the_eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 95.79 (kein Ereignis)."
+  },
+  "b17-warrior#29": {
+   "fingerprint": "sha256:3af2970c54f5c7dcc2a5c2f2a63352af7fc0413204320ddc2cb2eff620f69c30",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_barrowfield_bramble. Die Population realm.valedorn_crown.the_barrowfield_bramble ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 58.77 (kein Ereignis)."
+  },
+  "b17-warrior#87": {
+   "fingerprint": "sha256:82e5b6a95a2e2213e7b6dd21aab9cd5787fb8fee8336863354da2a25f8b86c1a",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_barrowfield_bramble. Die Population realm.valedorn_crown.the_barrowfield_bramble ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 13.74 (kein Ereignis)."
+  },
+  "b17-warrior#149": {
+   "fingerprint": "sha256:2adb617f6d369972be9bb02a0fb1ad04763193c42d3f7e2f24a3ed35a73e0048",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_eel_weirs_of_the_reed_flats. Die Population realm.valedorn_crown.the_eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 58.94 (kein Ereignis)."
+  },
+  "b17-warrior#191": {
+   "fingerprint": "sha256:a6e279bc2947eeab3b3e0c9c0ca099b4180c2db02d9744d494b4e392fed296aa",
+   "category": "protocol",
+   "reason": "GO 2 führt Richtung realm.valedorn_crown.the_timber_wharves_of_crownheart. Die Population realm.valedorn_crown.the_timber_wharves_of_crownheart ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 31.75 (kein Ereignis)."
+  },
+  "b17-warrior#192": {
+   "fingerprint": "sha256:92d06001621e65ebe68d37dd7876c6b62d621a1d7e2e24f0d006fbca9ee85cab",
+   "category": "semantic",
+   "reason": "Das zuvor abgewiesene Auftreten von Pimm erklärt das abhängige aware direkt. Die übrigen Beobachtungen am erreichten Kai und die unabhängigen Questbehauptungen werden unverändert behandelt."
+  },
+  "b17-warrior#227": {
+   "fingerprint": "sha256:c32bbd18e38c457cebde252e9bbb384f5cdeda5e35a7895d05fa79ab52a07f78",
+   "category": "semantic",
+   "reason": "GO 1 führt Richtung loc.charcoal_burners_camps. Die Population realm.valedorn_crown.thornhollow ist diesem Zielschritt zugeordnet. Am unabhängigen Ausgangsort loc.bramble_gap_on_the_east_side steht ein eigener Wurf zu (Wert 8.61, Schwelle 15). Er öffnet das Fenster trace. Der offene Hinweis ist eine atmosphärische Wegmarke (marker). Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b17-warrior#237": {
+   "fingerprint": "sha256:7c12301045bc76ea089c31bf0fd304fb9c8d8ef780805387f61ce8c5feefd425",
+   "category": "semantic",
+   "reason": "GO 3 führt Richtung loc.charcoal_burners_camps. Die Population realm.valedorn_crown.thornhollow ist diesem Zielschritt zugeordnet. Der tatsächlich noch anwesende Eber mon.boar2 bindet den Spieler bereits. Das Fenster bleibt deshalb mit held geschlossen. Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b17-warrior#243": {
+   "fingerprint": "sha256:b26584726576700762bad560571927c03ac7d4bc4d5c871b3ad7b110c186d9a4",
+   "category": "semantic",
+   "reason": "GO 1 führt Richtung loc.bramble_gap_on_the_east_side. Die Population realm.valedorn_crown.thornhollow ist diesem Zielschritt zugeordnet. Am unabhängigen Ausgangsort loc.charcoal_burners_camps steht ein eigener Wurf zu (Wert 19.61, Schwelle 15). Das Fenster bleibt geschlossen. Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b17-warrior#266": {
+   "fingerprint": "sha256:7597ee2ae0998fdddc775581d244761748afbb4482517eb5a4da7d5baed1d29a",
+   "category": "semantic",
+   "reason": "Die beiden Meldungen des nicht gebuchten Wirts (Angebot, Fakt) werden als Folgen seines abgewiesenen Auftretens gekennzeichnet. Die Route, Ware und Zahlung bleiben identisch."
+  },
+  "b17-warrior#271": {
+   "fingerprint": "sha256:1861fcd4ea4ee82e0a127cc7b6aa047fca55b0c4a8d057783a8c4648459d314d",
+   "category": "protocol",
+   "reason": "GO 2 führt Richtung realm.valedorn_crown.the_barrowfield_bramble. Die Population realm.valedorn_crown.the_barrowfield_bramble ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 80.93 (kein Ereignis)."
+  },
+  "b17-warrior#303": {
+   "fingerprint": "sha256:1ee83991ab1c72ea07f4af3538d753a6969ab0b0e6c3aac0acbcd48e0c806e2b",
+   "category": "protocol",
+   "reason": "GO 2 führt Richtung realm.valedorn_crown.the_eel_weirs_of_the_reed_flats. Die Population realm.valedorn_crown.the_eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 38.02 (kein Ereignis)."
+  },
+  "b18-mage#11": {
+   "fingerprint": "sha256:b52c32d25630c3fecbc21d042fb9a8f59b05262ebac48ac85358e59c0cefe2ba",
+   "category": "protocol",
+   "reason": "GO 2 führt Richtung realm.duskreach.culvert_on_the_old_quarry_track_east_of_ashbridge. Die Population realm.duskreach.culvert_on_the_old_quarry_track_east_of_ashbridge ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 15.7 (kein Ereignis)."
+  },
+  "b18-mage#27": {
+   "fingerprint": "sha256:260039566be5dd11831fbc0db822b5930589498557509e43efc484cd960893f9",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.reed_shallows_of_ashbridge_millpond. Die Population realm.duskreach.reed_shallows_of_ashbridge_millpond ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 76.17 (kein Ereignis)."
+  },
+  "b18-rogue#13": {
+   "fingerprint": "sha256:fb1d8e98dc1b7d17258ae50b3a8f0abf94a7f6c3088dba4cbbc8a7e0d84fc398",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_cider_orchard_rows_south_of_alderwatch. Die Population realm.valedorn_crown.the_cider_orchard_rows_south_of_alderwatch ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 65.16 (kein Ereignis)."
+  },
+  "b18-rogue#39": {
+   "fingerprint": "sha256:d3050d16b167bf4399cf1f7252453670714c2c2c6ce8c081d68848b0e0860936",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates. Die Population realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 37.99 (kein Ereignis)."
+  },
+  "b18-rogue#97": {
+   "fingerprint": "sha256:1f8351b17031caa51feee050b92735bc96e842c61c9b0c6011d5dae7528b6059",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates. Die Population realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 35.36 (kein Ereignis)."
+  },
+  "b18-rogue#169": {
+   "fingerprint": "sha256:155d2ff35eb52e92ac0c58ff577985e25a144cc356a0b37a88737e80cf9a8418",
+   "category": "semantic",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates. Die Population realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates ist diesem Zielschritt zugeordnet. Am unabhängigen Ausgangsort loc.dunmarrows_ford_guildhall.records_room_of_the_dunmarrows_ford_guildhall steht ein eigener Wurf zu (Wert 4.73, Schwelle 15). Er öffnet das Fenster trace. Die neue Umgebungsspur wird als Umgebungshinweis angeboten."
+  },
+  "b18-rogue#201": {
+   "fingerprint": "sha256:ae4446fff5d5c66555fbff223b10c79a05c9570b64f33213e7314a9c79f6684a",
+   "category": "protocol",
+   "reason": "GO 2 führt Richtung realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates. Die Population realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 27 (kein Ereignis)."
+  },
+  "b18-rogue#268": {
+   "fingerprint": "sha256:1e01d10c4f112652fb8d815e162e41c4704092e3deb60d3dfbbea589f062f210",
+   "category": "semantic",
+   "reason": "Marrows Auftreten und sein Hängematten-Angebot gehören zusammen. Mit der abgewiesenen Einführung entfällt seine Preisklarstellung. Keine Hängematte, kein Preis und keine Zahlung werden gebucht."
+  },
+  "b18-rogue#271": {
+   "fingerprint": "sha256:f73d2db0fffd3c42fa9607b26d55fd8e38673462e26123b4835f96f9e5cbbac5",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates. Die Population realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 36.82 (kein Ereignis)."
+  },
+  "b18-rogue#381": {
+   "fingerprint": "sha256:80fa712b31b3439a34bc8c68515913f66d5ee89b1da520070503d883095f35f5",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates. Die Population realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 75.34 (kein Ereignis)."
+  },
+  "b18-rogue#393": {
+   "fingerprint": "sha256:0d091359d4ee70fad1c6818abb0030d679c37d8cef9001c54c3d3b804884f838",
+   "category": "semantic",
+   "reason": "GO 1 führt Richtung loc.the_cut_below_the_gravel_margin. Die Population realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates ist diesem Zielschritt zugeordnet. Am unabhängigen Ausgangsort loc.the_sunken_punt steht ein eigener Wurf zu (Wert 62.45, Schwelle 15). Das Fenster bleibt geschlossen. Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b18-warrior#11": {
+   "fingerprint": "sha256:226781e441d86103330ca2aff562a2978b16274e8a3b6462f538fd9edc4dbb73",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_millrace_grist_mill_sluice_a_short_walk_east_of_alderwatch. Die Population realm.valedorn_crown.the_millrace_grist_mill_sluice_a_short_walk_east_of_alderwatch ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 43.23 (kein Ereignis)."
+  },
+  "b18-warrior#63": {
+   "fingerprint": "sha256:6f0a2c77ba9d9a1fdfcbf3aaa66776744086c76523313bda65c7bcdd6d3a6868",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road. Die Population realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 81.74 (kein Ereignis)."
+  },
+  "b18-warrior#113": {
+   "fingerprint": "sha256:913b1b8a01735610df494878ab56c0378dee5a5659565bcd6a870b0bc8d6f446",
+   "category": "semantic",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road. Die Population realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road ist diesem Zielschritt zugeordnet. Am unabhängigen Ausgangsort loc.the_millrace_millhouse steht ein eigener Wurf zu (Wert 40.2, Schwelle 15). Das Fenster bleibt geschlossen. Der vorhandene Hinweis auf Maren bleibt zusätzlich im Fenster referenziert."
+  },
+  "b18-warrior#158": {
+   "fingerprint": "sha256:bde80fa086ec770b2801ed3df94b0fd8d32e76724ae9dcd0b61e874233fc046a",
+   "category": "semantic",
+   "reason": "Das Gebot des nicht gebuchten Käufers wird dessen fehlender Präsenz zugeordnet. Beute, Besitz, Geld und Questzustand ändern sich nicht."
+  },
+  "b18-warrior#164": {
+   "fingerprint": "sha256:f4796eeae175b17c011f40c20e07823e12d94d4f8d7ac612309846cbff88bc8f",
+   "category": "semantic",
+   "reason": "Das Gebot des abgewiesenen Teilekäufers wird als NPC-Abhängigkeit kenntlich. Die angebotenen Häute und Stoßzähne werden nicht automatisch verkauft."
+  },
+  "b18-warrior#195": {
+   "fingerprint": "sha256:65a8d5ab7b5eaebe1a2f076b3fab30e7fa2df5fa4ff12e08ab4125b844ac2322",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road. Die Population realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 25.64 (kein Ereignis)."
+  },
+  "b18-warrior#202": {
+   "fingerprint": "sha256:dc6d03a758b9db588307cf55ea0518b064ecf34c03f04c5092424eca4a5bcf61",
+   "category": "semantic",
+   "reason": "Die Sicht der nicht gebuchten Quarry-Boar-Entität erhält den konkreten Ablehnungsgrund an der Einführung. Ort, Kampf und Spielzustand bleiben wie im ursprünglichen Ergebnis."
+  },
+  "b18-warrior#239": {
+   "fingerprint": "sha256:a2875ae9ea1182bfbd98c669c77ad1a3593e720740b9c5463e15d5c2a6ac9690",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_millrace_grist_mill_sluice_east_of_alderwatch. Die Population realm.valedorn_crown.the_millrace_grist_mill_sluice_east_of_alderwatch ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 68.27 (kein Ereignis)."
+  },
+  "b18-warrior#261": {
+   "fingerprint": "sha256:76a85812f65669cc211c8fa7d0729a2057abc03ab7b2a60a33e0b05619a8be0c",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road. Die Population realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 29.55 (kein Ereignis)."
+  },
+  "b18-warrior#281": {
+   "fingerprint": "sha256:df14bdc795d374da95da1d9bcd4c2c65e1081c247daade8230a23ec5c43fd0bd",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road. Die Population realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 43.61 (kein Ereignis)."
+  },
+  "b18-warrior#331": {
+   "fingerprint": "sha256:e9e8d85d8f9f2c2aa5a72533df937027d9ecf29ae28fccae2075071fc9858501",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road. Die Population realm.valedorn_crown.the_woods_along_the_greyvein_quarry_forest_road ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 26.26 (kein Ereignis)."
+  },
+  "b18-warrior#334": {
+   "fingerprint": "sha256:fde6f42f203bb9a03fe6e590f72493ac4dfeadeb1a0887abc158818a94ed19e2",
+   "category": "semantic",
+   "reason": "Die beiden Wahrnehmungsmeldungen an abgewiesene Individuen der Rotte hängen von ihren realen Erscheinungen ab. Keine zusätzliche Präsenz, Erkennung oder Kampfbereitschaft."
+  },
+  "b19-mage#29": {
+   "fingerprint": "sha256:3f6402d897408efa2e90bb12b0f87e118aefb618fceb900d15e16456357ee683",
+   "category": "protocol",
+   "reason": "GO 3 führt Richtung realm.duskreach.old_quarry_track_east_of_ashbridge. Die Population realm.duskreach.old_quarry_track_east_of_ashbridge ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 65.06 (kein Ereignis)."
+  },
+  "b19-mage#113": {
+   "fingerprint": "sha256:8e91a3314d3fffaff30714a2a5467d837f049afafa11e60826ca76ad6d67ec73",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.eel_weirs_of_the_reed_flats. Die Population realm.duskreach.eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 67.68 (kein Ereignis)."
+  },
+  "b19-mage#177": {
+   "fingerprint": "sha256:e05adae696ec2f57a806fa45daf883be3307e61379fbe69ab4cced1e59ec04e3",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.eel_weirs_of_the_reed_flats. Die Population realm.duskreach.eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 91.55 (kein Ereignis)."
+  },
+  "b19-mage#183": {
+   "fingerprint": "sha256:a1911859bccb14ce0db1c0fb5f3f839aa426ce725319b0034088e20e21348807",
+   "category": "semantic",
+   "reason": "GO 2 führt Richtung loc.farthest_weir. Die Population realm.duskreach.eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Am unabhängigen Ausgangsort loc.fishermans_stilt_hut steht ein eigener Wurf zu (Wert 4.8, Schwelle 15). Er öffnet das Fenster trace. Der Hinweis auf die dort bekannte Otterhundpopulation belegt den Hinweisspeicher und die Erzählergelegenheit. Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b19-rogue#17": {
+   "fingerprint": "sha256:3ba53cdbf6d3ed7fe0e8bc906b077684b6f1293bf6eff302dfd389e6e610a1ae",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.old_quarry_track_east_of_ashbridge. Die Population realm.duskreach.old_quarry_track_east_of_ashbridge ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 56.11 (kein Ereignis)."
+  },
+  "b19-rogue#55": {
+   "fingerprint": "sha256:75a26ff6ab5b74793f0ab93cca7d152767713b7354db5523d404abd7698992b3",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.duskreach.eel_weirs_of_the_reed_flats. Die Population realm.duskreach.eel_weirs_of_the_reed_flats ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 65.81 (kein Ereignis)."
+  },
+  "b19-warrior#13": {
+   "fingerprint": "sha256:f4f8871ff9aa3f8691bae33df1b3d254b62a8026baa25c31e7775c89467d4934",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_reed_banks_of_the_alderwatch_millpond. Die Population realm.valedorn_crown.the_reed_banks_of_the_alderwatch_millpond ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 1.78 (meeting)."
+  },
+  "b19-warrior#47": {
+   "fingerprint": "sha256:f85160c106eaa5db8877a698e12ab3ab18f6e70700dd10167be1b762fd74a21d",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow. Die Population realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 82.64 (kein Ereignis)."
+  },
+  "b19-warrior#74": {
+   "fingerprint": "sha256:b433cb53e16065362f42c09aec6105fdf072bb88b0b72efefdba1d88ad536725",
+   "category": "mechanical",
+   "reason": "Thornhollow ist erreicht, die zweite, unbestimmte Reise zu einem Quartier nicht. Die laut Erzählung mit dem Eimer fortgegangene Frau bleibt abwesend. Ihre abgeleiteten Anwesenheits-, Wahrnehmungs- und Gedächtnisfolgen entfallen. Beide Unterkunftsberichte bleiben. Die tatsächlich hörbaren Worte aus dem Türrahmen werden allein als anonymes Gerücht festgehalten."
+  },
+  "b19-warrior#91": {
+   "fingerprint": "sha256:32f98fef4d0defde389d89f8fc329e129fba0f9de9e3407c76031e106aff391a",
+   "category": "protocol",
+   "reason": "GO 2 führt Richtung realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow. Die Population realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 63.57 (kein Ereignis)."
+  },
+  "b19-warrior#115": {
+   "fingerprint": "sha256:f41c5267c25e1caf73c0615c2f8c88af4f7b3289aece2ee87cad89cf146350c4",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow. Die Population realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 62.99 (kein Ereignis)."
+  },
+  "b19-warrior#175": {
+   "fingerprint": "sha256:fb06eef9f8b925b90e93ff19e63b2c59a7baf8a371a52c97bb705cba03f53fd7",
+   "category": "protocol",
+   "reason": "GO 2 führt Richtung loc.the_orchard_house_at_thornhollow. Die Population realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 6.92 (meeting)."
+  },
+  "b19-warrior#199": {
+   "fingerprint": "sha256:bef87a67b0ee55bfba79af314977b264aa4a099ccd0e7074ebced42645efb0ed",
+   "category": "semantic",
+   "reason": "GO 1 führt Richtung loc.the_orchard_house_at_thornhollow. Die Population realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow ist diesem Zielschritt zugeordnet. Am unabhängigen Ausgangsort loc.the_churned_patch_under_the_leaning_pear_tree steht ein eigener Wurf zu (Wert 87.17, Schwelle 15). Das Fenster bleibt geschlossen. Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b19-warrior#255": {
+   "fingerprint": "sha256:1fba6e750eb647059459e36d8b16739c6da6fabecbbe16a0b898dd300f449a1a",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow. Die Population realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 54.37 (kein Ereignis)."
+  },
+  "b19-warrior#263": {
+   "fingerprint": "sha256:0c3246b9d23f800bbcad8593c7aee76c5cf2507fabd32b14e0c86892e84b50be",
+   "category": "semantic",
+   "reason": "GO 1 führt Richtung loc.the_churned_patch_under_the_leaning_pear_tree. Die Population realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow ist diesem Zielschritt zugeordnet. Am unabhängigen Ausgangsort loc.the_upper_walls_of_thornhollow steht ein eigener Wurf zu (Wert 75.36, Schwelle 15). Das Fenster bleibt geschlossen. Der zugehörige Auftrag ist vermerkt, ohne die eigene Ausgangsszene zur aktiven Jagd zu machen."
+  },
+  "b19-warrior#294": {
+   "fingerprint": "sha256:3fc31943ebf2cadfa1bfa1e8f9f3ac6d5743f9db3cfa40ab0a780bff6ffb987b",
+   "category": "semantic",
+   "reason": "Die Wahrnehmung des nicht gebuchten alten Keilers ist von genau diesem Tier abhängig und wird deshalb als creature_continuity zurückgewiesen. Die Pirsch erzeugt keinen Ersatzgegner."
+  },
+  "b19-warrior#314": {
+   "fingerprint": "sha256:4a2e8a0e75676ed55446cbb515f390899cc89335549278ed59cf235d4afb3b00",
+   "category": "semantic",
+   "reason": "Berufsfakt und persönlicher Auftrag von Maren Foss hängen von ihrer verworfenen Einführung ab. Es bleibt bei demselben Weltzustand."
+  },
+  "b19-warrior#316": {
+   "fingerprint": "sha256:1bed0705220ead6fd866bd50756967c7ea21ef92462735fa42a54e7bba84c933",
+   "category": "semantic",
+   "reason": "Stiche, Angebot und Auskunft über Bram gehören zu Maren Foss. Der neue Ablehnungsgrund ist ihre fehlende Präsenz. Keine Behandlung, kein Preis und kein Besitzübergang entstehen dadurch."
+  },
+  "b19-warrior#355": {
+   "fingerprint": "sha256:e12344cdf57cb3d3f7eaf94c610d4238a28d61658fac8ddd6e5921d761161df1",
+   "category": "protocol",
+   "reason": "GO 1 führt Richtung realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow. Die Population realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow ist diesem Zielschritt zugeordnet. Das bisherige PULSE-Ergebnis bleibt bei 52.34 (kein Ereignis)."
+  }
+ },
+ "engine": "4.3.0-c.6.6.287"
+}

@@ -1,0 +1,219 @@
+{
+  "geplanteSeeds": 4,
+  "geplanteArme": 8,
+  "begonneneArme": 4,
+  "nichtBegonneneArme": [
+    "A0-24042",
+    "A0-24049",
+    "K0-24041",
+    "K0-24046"
+  ],
+  "anzahlVollstaendigerSeedpaare": 0,
+  "paare": [],
+  "paarweiserProduktvergleichMoeglich": false,
+  "studienende": {
+    "art": "Operator-Stopp",
+    "zeit": "2026-12-07T21:40:04.131407+00:00",
+    "grund": "Nutzerauftrag zum Abschluss und zur Sicherung des Zwischenstands"
+  },
+  "laeufe": [
+    {
+      "lauf": "A0-24041",
+      "arm": "A0",
+      "seed": 24041,
+      "begonnen": true,
+      "eingaben": 7,
+      "initialereignisseSHA256": "20c29bb96b156c958b73e7a20790e87d3f0bbbf8ebdf13e6079e99faf6cc80fc",
+      "commit": "851f6278268222d7be73aa454c069f900884486c",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 3,
+          "prefixEqual": true,
+          "prefixSHA256": "ed1d3bfdfb7c78546e140a6a91c363dfaa08aa19d8d024d689a062ca8288eeff",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 6,
+          "prefixEqual": true,
+          "prefixSHA256": "c94c9615b4bddcaaea906a4bf3805bc405889e56e86154ad660bb37a7f18d655",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "runnerEnde": {
+        "kind": "harness",
+        "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (billing or route audit requires review)). No retry sent."
+      },
+      "lokaleSperreNachOperatorstopp": true
+    },
+    {
+      "lauf": "A0-24046",
+      "arm": "A0",
+      "seed": 24046,
+      "begonnen": true,
+      "eingaben": 7,
+      "initialereignisseSHA256": "5e8837efe37c2046bf05c0d02f8106c1fd9fc8671784daa975040d1806dddc5b",
+      "commit": "851f6278268222d7be73aa454c069f900884486c",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 3,
+          "prefixEqual": true,
+          "prefixSHA256": "a7b678ea10b8717ae601b059336322a07c840a8900cdf19ccb4fec99d0f5f7e0",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 6,
+          "prefixEqual": true,
+          "prefixSHA256": "1327cb5a2c9518cd01ed6af3f4e3426a944e75ca6b6bdd45cef825515af32140",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "runnerEnde": {
+        "kind": "harness",
+        "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (billing or route audit requires review)). No retry sent."
+      },
+      "lokaleSperreNachOperatorstopp": true
+    },
+    {
+      "lauf": "K0-24042",
+      "arm": "K0",
+      "seed": 24042,
+      "begonnen": true,
+      "eingaben": 8,
+      "initialereignisseSHA256": "5cd38970354c25a159fc5fa44084fa602f1a57a2970c0e0603159d3a43859917",
+      "commit": "2d12cdd2ed881e8cdfc7302d11ee7d04f7e22a75",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 4,
+          "prefixEqual": true,
+          "prefixSHA256": "5a5f4270c079b69a9fa0dd799caff28b5c6b3ef428daaa810bf1af43532dd438",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 7,
+          "prefixEqual": true,
+          "prefixSHA256": "157c6eaca34359ab10171b45f0073879ceec3f85584010e2d328585a696de7dd",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [
+          {
+            "at": 1796679605101,
+            "which": "err",
+            "line": "Chat completion request error:  Payment Required {\"error\":{\"message\":\"budget guard refused the call (billing or route audit requires review)\",\"code\":402}}"
+          }
+        ],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "runnerEnde": {
+        "kind": "planner_failed",
+        "why": "turn 8: the semantic Planner failed before story generation (Remote completion is unknown. No automatic retry was sent.)",
+        "turn": 8
+      },
+      "lokaleSperreNachOperatorstopp": true
+    },
+    {
+      "lauf": "K0-24049",
+      "arm": "K0",
+      "seed": 24049,
+      "begonnen": true,
+      "eingaben": 7,
+      "initialereignisseSHA256": "f867364c9be3860960650412c7d740c3b05d3166ab9e777ef73aeef1f96d2121",
+      "commit": "2d12cdd2ed881e8cdfc7302d11ee7d04f7e22a75",
+      "serie": "Hauptvergleich",
+      "foldFehler": [],
+      "speichernNeuladen": true,
+      "revisionen": [
+        {
+          "keepInputs": 3,
+          "prefixEqual": true,
+          "prefixSHA256": "045c461048ba1f1288b085ec12146a0a182168c780c0a95ca8385924d8dc835d",
+          "revisionChanged": true,
+          "restoredEqual": true
+        },
+        {
+          "keepInputs": 6,
+          "prefixEqual": true,
+          "prefixSHA256": "f1a44af244a4da03e29b3d52bee81e36590bed051e926df2d102a2522f759e71",
+          "revisionChanged": true,
+          "restoredEqual": true
+        }
+      ],
+      "host": {
+        "pageErrors": [],
+        "serverErrors": [
+          {
+            "at": 1796679604329,
+            "which": "err",
+            "line": "Chat completion request error:  Payment Required {\"error\":{\"message\":\"budget guard refused the call (billing or route audit requires review)\",\"code\":402}}"
+          }
+        ],
+        "saveNotes": [
+          "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+        ],
+        "safeContinuations": 0
+      },
+      "integritaet": {
+        "foldErrors": [],
+        "problems": [],
+        "ok": true
+      },
+      "runnerEnde": {
+        "kind": "extractor_failed",
+        "why": "turn 7: the World Extractor failed after story message 14; its world changes were not committed (Remote completion is unknown. No automatic retry was sent.)",
+        "turn": 7
+      },
+      "lokaleSperreNachOperatorstopp": true
+    }
+  ]
+}

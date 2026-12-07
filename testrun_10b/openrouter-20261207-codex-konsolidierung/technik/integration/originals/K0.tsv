@@ -1,0 +1,48 @@
+Original	Eingabe	Stand	Gate	Eingang_vergleichbar	Exakt	Geänderte_Felder	Fehlende_Antworten	Unverbrauchte_Antworten
+B1-19018	44	K0	context	True	False	effects	0	0
+B1-19018	53	K0	context	True	False	effects	0	0
+B1-19018	61	K0	context	True	False	effects	0	0
+B1-19018	65	K0	fold_blocked	True	False	resolutions,status,effects	0	4
+B1-19018	68	K0	fold_blocked	True	False	minute,resolutions,status,effects	0	3
+B1-19018	73	K0	fold_blocked	True	False	resolutions,status,effects	0	3
+B1-19018	74	K0	fold_blocked	True	False	scene,present,minute,inventory,resolutions,status,effects	0	3
+B1-19018	75	K0	fold_blocked	True	False	minute,inventory,resolutions,status	0	3
+B1-19018	76	K0	fold_blocked	True	False	inventory,resolutions,status,effects	0	4
+B1-19018	77	K0	fold_blocked	True	False	scene,present,minute,resolutions,status,effects	0	4
+B1-19018	78	K0	fold_blocked	True	False	coin,minute,inventory,quests,resolutions,status,effects	0	3
+A0-19018-r1	12	K0	context	True	True		0	0
+A0-19018-r1	14	K0	context	True	False	effects	0	0
+A0-19018-r1	16	K0	context	True	True		0	0
+A0-19018-r1	29	K0	context	True	False	present,effects	0	0
+A0-19018-r1	48	K0	context	True	False	inventory,effects	0	0
+A0-19018-r1	55	K0	context	True	True		0	0
+A0-19014	25	K0	context	True	True		0	0
+A0-19014	26	K0	kein gespeicherter Planner					
+A0-19014	27	K0	abort	False	False	scene,present,coin,minute,resolutions,failedPlan,status,effects	1	3
+A0-19014	45	K0	context	True	True		0	0
+A0-19014	49	K0	context	True	True		0	0
+A0-19014	59	K0	context	True	True		0	0
+A0-19014	60	K0	context	True	False	present,effects	0	0
+A0-19014	61	K0	panels	True	True		0	0
+A0-19014	63	K0	context	True	True		0	0
+B0-19018	16	K0	context	True	False	inventory,effects	0	0
+B0-19018	37	K0	fold_blocked	True	False	scene,present,minute,inventory,resolutions,status,effects	0	3
+B0-19018	49	K0	fold_blocked	True	False	status,effects	0	3
+A1-19015	38	K0	context	True	True		0	0
+A1-19015	54	K0	context	True	True		0	0
+A1-19015	60	K0	context	True	False	coin,effects	0	0
+B0-19015-r1	37	K0	context	True	False	coin,inventory,resolutions	0	0
+B0-19015-r1	58	K0	fold_blocked	True	False	inventory,status,effects	0	3
+B0-19015-r1	59	K0	fold_blocked	True	False	minute,resolutions,status,effects	0	3
+B0-19015-r1	60	K0	fold_blocked	True	False	present,minute,inventory,resolutions,status,effects	0	3
+B0-19015-r1	79	K0	fold_blocked	True	False	coin,inventory,resolutions,status,effects	0	3
+B2-19018-folge	6	K0	context	True	False	coin,inventory,resolutions,failedPlan	1	1
+B2-19018-folge	7	K0	not_executed	True	True		0	0
+B2-19018-folge	8	K0	not_executed	True	True		0	0
+B1-19018-folge	37	K0	context	True	False	inventory,effects	0	0
+B1-19018-folge	41	K0	context	True	False	effects	0	0
+B1-19018-folge	44	K0	context	True	False	effects	0	0
+B1-19018-folge	61	K0	context	True	False	effects	0	0
+B1-19018-folge	62	K0	context	True	False	effects	0	0
+B1-19018-folge	70	K0	context	True	True		0	0
+B1-19018-folge	78	K0	not_executed	True	True		0	0

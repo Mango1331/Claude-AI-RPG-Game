@@ -1,0 +1,98 @@
+{
+  "original": "User26 .286, message prefix 0..12, at the registered Ashbridge desk after reading the board",
+  "board": {
+    "originalItems": 4,
+    "originalErrors": [],
+    "badModelIdRefused": true,
+    "extraErrors": [
+      "$.listings[0]: unexpected property \"id\""
+    ],
+    "forcedDuplicateFixtureId": {
+      "inputs": [
+        "quest.one_fixture_id",
+        "quest.one_fixture_id"
+      ],
+      "generated": [
+        "quest.one_fixture_id",
+        "quest.badge_of_the_surveyors"
+      ]
+    }
+  },
+  "tries": [
+    {
+      "kind": "unspecified",
+      "status": "clarify",
+      "reason": "which contract?",
+      "label": "CLARIFY — which one does he take: Thin the Ditch Serpents by the Verge or Boar Trouble at the Millpond Coppice or Clear Mossback Warrens, Level 1 or Cull one wolf at old quarry track east of Ashbridge or The Charter Surveyor's Brass Seal?"
+    },
+    {
+      "kind": "unknown",
+      "status": "refused",
+      "reason": "no such contract",
+      "label": "CANNOT ACCEPT — no such contract is on offer."
+    },
+    {
+      "kind": "chosenId",
+      "status": "resolved",
+      "label": "ACCEPTS — \"Thin the Ditch Serpents by the Verge\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 3 ditch serpents killed at public roadside verge outside Ashbridge.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (70 cp), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
+    },
+    {
+      "kind": "uniqueTitle",
+      "status": "resolved",
+      "label": "ACCEPTS — \"Boar Trouble at the Millpond Coppice\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 2 tusked boars killed at coppice by the Ashbridge millpond.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (160 cp), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
+    },
+    {
+      "kind": "sameTitle",
+      "status": "refused",
+      "reason": "no such contract",
+      "label": "CANNOT ACCEPT — no such contract (\"Boar Trouble at the Millpond Coppice\") is on offer."
+    }
+  ],
+  "doubleAccept": {
+    "status": [
+      [
+        "quest.accept",
+        "resolved",
+        null
+      ],
+      [
+        "quest.accept",
+        "refused",
+        "already active"
+      ]
+    ],
+    "newSlips": [
+      "obj.slip.thin_the_ditch_serpents_by_the_verge"
+    ],
+    "activations": [
+      "quest.thin_the_ditch_serpents_by_the_verge"
+    ]
+  },
+  "planMismatch": {
+    "input": "I take the notice titled \"Boar Trouble at the Millpond Coppice\".",
+    "plannerId": "quest.thin_the_ditch_serpents_by_the_verge",
+    "expectedId": "quest.boar_trouble_at_the_millpond_coppice",
+    "actualStatus": "context",
+    "dropped": [],
+    "events": [
+      [
+        "quest.status",
+        "quest.thin_the_ditch_serpents_by_the_verge"
+      ],
+      [
+        "object.created",
+        "obj.slip.thin_the_ditch_serpents_by_the_verge"
+      ],
+      [
+        "cmd.resolved",
+        "resolved"
+      ]
+    ],
+    "foldedActive": [
+      "quest.thin_the_ditch_serpents_by_the_verge"
+    ],
+    "calls": [
+      "plan"
+    ]
+  }
+}

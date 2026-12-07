@@ -1,0 +1,135 @@
+{
+ "cases": {
+  "aa-234#43": {
+   "entry": "3064006c05677702e46ea3d47a1779d6ed519640c59369836d8f2d26191db9a5",
+   "fields": {
+    "output": "96895554f30ab0b9b6b95b745e614802603ee1e1d60d227d97c45852b6d62d44",
+    "world": "a04c2ac5bb03a0e48af68b89a8dbaa2968a380fc2496d495ff704e3ddb9bbb5b"
+   },
+   "reason": null
+  },
+  "aa-234#45": {
+   "entry": "2bb66082b980436811a72e60c86a7b88c94e9e7b5a2dd514901b8074b1e2abee",
+   "fields": {
+    "prompts": [
+     [
+      "extract",
+      "21b19d5f2aca9e703c7b48c25becc62f3012ec3547a714f548a7d956705fa83c"
+     ]
+    ]
+   },
+   "reason": null
+  },
+  "cypress-250#61": {
+   "entry": "120708e4b76bb1c2699d17695a091bbbfe28b5f91e996d310cc3a9c341378ed6",
+   "fields": {
+    "output": "a05e1306213a2d904d21560641146fc56d9c66739cecc6be06388121cf95a0e2",
+    "world": "7110fb442c7f5308a7a71d58aefcaa2a92008ebb3b58327ab7b2e5997923ce8f",
+    "prompts": [
+     [
+      "plan",
+      "e4bae477f45133477d94f4fb7576f15cdfb6730c04c0e6057b48607758e09c47"
+     ],
+     [
+      "narrator",
+      "cbb71e798dd6b174697335235c42b70f533a36aaa9c6c7bbb372891241fa00cc"
+     ]
+    ]
+   },
+   "reason": null
+  },
+  "flint-243#44": {
+   "entry": "221c33914369a568baff568fb0b2d5b80317b624334fbdf4c13ce183d1bad63c",
+   "fields": {
+    "output": "e54626c0fe2fff5c5ba4aa3051b9d286c225f77ecbe12f5b27ad35b357d09390"
+   },
+   "reason": null
+  },
+  "hearth-243#84": {
+   "entry": "1adeb20be2d995b3bb1c1483dd0fb9921e288efb7f0878007bfc076e9ee8f26a",
+   "fields": {
+    "output": "ed93d3ece819a698ecf61e15b73c00e7ebbc6f5eb366db9f38fda59c7390d29b",
+    "world": "0422be869f010ae87221375d70c153b95470c3ae2ca781fd2a557d9affd821b6"
+   },
+   "reason": null
+  },
+  "heron-250#119": {
+   "entry": "02560c22c9bc8077a4b85e3a86d07ff6d72695933589199837abcac287b456c5",
+   "fields": {
+    "output": "deb13d3c43b737313c8937aabfa6a69b75da5abbc32cc00956de9ef146e74429",
+    "world": "0e977177b21429ee19ac2857d572683dad5eb3407d24caf7fa9ea5c51a3e9378",
+    "prompts": [
+     [
+      "plan",
+      "8b41351f6733cf39692e97a6183c03dcbeb2fb927208ecf5b30a370eef2dee8e"
+     ],
+     [
+      "narrator",
+      "11b88776207ef6d874e6050c126ac6ea0af3eca28637909169698eb59fc15435"
+     ]
+    ]
+   },
+   "reason": null
+  },
+  "lantern-244#84": {
+   "entry": "57d3f41ae556fc3ba9584e23413352255981581aad41d908769c87287871d742",
+   "fields": {
+    "world": "c7052019218a8e3740787cf89250dbd9a3d3056692890eff2f1cec87a00844ac"
+   },
+   "reason": null
+  },
+  "lantern-244#85": {
+   "entry": "4b376f63135bd0ff65ab0d31b0cca39c976d9623cf9d8b349977b90d03f3181c",
+   "fields": {
+    "world": "090074a79d1351aa392d4bfd844e22748d592c711943525f541b12ee62ee7b61"
+   },
+   "reason": null
+  },
+  "moss-242#59": {
+   "entry": "67d3354b670d6328bd6affba5ced0d52df44bae62a7be66012e41dd5672caa82",
+   "fields": {
+    "output": "01261c39b632a4fc61cc84697ec535be9d07f16b346aea963eb7b5a844fdd5b2",
+    "world": "6a8960fcd700c7378d6bf341218d56ce1e0842993777af89ed69d6f57117d828",
+    "prompts": [
+     [
+      "plan",
+      "8beb07cf48ebce05828fb70efae70a0e135f0c86c7dd556effacf018b37d995c"
+     ],
+     [
+      "plan_repair",
+      "797fa5fd257cd0af2cc2bd80b9d361bfe2cf96d8786bd0b0de7e31eedd3cf4a1"
+     ],
+     [
+      "narrator",
+      "5fb94e4424f199744990376ec61278ce14f6855966126901332e4c43cca29695"
+     ]
+    ]
+   },
+   "reason": null
+  },
+  "rook-250#8": {
+   "entry": "d86f123b6a96541a3316dd7be2049d5d4c1f94537423e818b91f80eb3f3af039",
+   "fields": {
+    "output": "e8210535d22ef89317a049f0ca6ef99db701d97ff27223c37dde01eefd2ed3d2",
+    "world": "7948831a7c9dd3068dc37e7a2d69415a55e3cbc22fe48865aa94686c29a326d7"
+   },
+   "reason": null
+  },
+  "rook-250#16": {
+   "entry": "5c10cdb59dcc1c4ff81be723ede337728ccbdfccb28ed3bc9eddf31956918819",
+   "fields": {
+    "output": "c64fa1938a6c87dcc8ac123f16b94f87a95690a2713d4789b142707e91f9c205",
+    "world": "1c0c7f6c9ce67d0599a22fa5220f716affc43e8290629d020f0961b73b6ca2e1"
+   },
+   "reason": null
+  },
+  "slate-242#44": {
+   "entry": "09d6c28560e313f0837327be641399f3c0378a490629bccd5357a4842f20d997",
+   "fields": {
+    "output": "17a6fb3d023c98a48cd2d12a890e38cddd18d00021a0f0d2d8526f5f715af559",
+    "world": "1cf860233f08d90e0369af5c2d53de9e9fe842311dc93dd7c3f0d08d40917860"
+   },
+   "reason": null
+  }
+ }
+}

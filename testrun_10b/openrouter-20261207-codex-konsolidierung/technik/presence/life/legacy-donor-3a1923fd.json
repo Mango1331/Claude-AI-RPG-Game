@@ -1,0 +1,126 @@
+{
+  "archivePrefix": "User26 M22",
+  "syntheticSubsequentActions": true,
+  "storedA1Events": [
+    {
+      "t": "fact.asserted",
+      "d": {
+        "fact": {
+          "id": "f.t11.m23.d1.1",
+          "s": "npc.legacy_donor",
+          "p": "status",
+          "o": "dead",
+          "since": {
+            "turn": 11,
+            "minute": 580
+          },
+          "until": null,
+          "visibility": "public",
+          "importance": 0.5,
+          "hard": true,
+          "source": {
+            "kind": "narration",
+            "msg": 23,
+            "because": null
+          }
+        }
+      }
+    },
+    {
+      "t": "entity.status",
+      "d": {
+        "id": "npc.legacy_donor",
+        "status": "dead"
+      }
+    }
+  ],
+  "observations": {
+    "living": [
+      {
+        "startStatus": "alive",
+        "endStatus": "alive",
+        "cp": 5,
+        "rules": []
+      },
+      {
+        "startStatus": "alive",
+        "endStatus": "alive",
+        "cp": 5,
+        "rules": []
+      }
+    ],
+    "historical_pair": [
+      {
+        "startStatus": "dead",
+        "endStatus": "dead",
+        "cp": 0,
+        "rules": [
+          "pc_inventory"
+        ]
+      },
+      {
+        "startStatus": "dead",
+        "endStatus": "dead",
+        "cp": 0,
+        "rules": [
+          "pc_inventory"
+        ]
+      }
+    ],
+    "historical_fact": [
+      {
+        "startStatus": "dead",
+        "endStatus": "dead",
+        "cp": 0,
+        "rules": [
+          "pc_inventory"
+        ]
+      },
+      {
+        "startStatus": "dead",
+        "endStatus": "dead",
+        "cp": 0,
+        "rules": [
+          "pc_inventory"
+        ]
+      }
+    ],
+    "historical_status": [
+      {
+        "startStatus": "dead",
+        "endStatus": "dead",
+        "cp": 0,
+        "rules": [
+          "pc_inventory"
+        ]
+      },
+      {
+        "startStatus": "dead",
+        "endStatus": "dead",
+        "cp": 0,
+        "rules": [
+          "pc_inventory"
+        ]
+      }
+    ],
+    "fresh_conflict": [
+      {
+        "startStatus": "alive",
+        "endStatus": "dead",
+        "cp": 0,
+        "rules": [
+          "pc_inventory"
+        ]
+      },
+      {
+        "startStatus": "alive",
+        "endStatus": "alive",
+        "cp": 0,
+        "rules": [
+          "entity_life",
+          "pc_inventory"
+        ]
+      }
+    ]
+  }
+}

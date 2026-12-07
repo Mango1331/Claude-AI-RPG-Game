@@ -18,7 +18,16 @@
   "export_records": 23,
   "raw_log_requests": 34,
   "raw_log_responses": 34,
-  "note": "Log enthält auch nicht im aktiven Chat verbliebene Eingaben. Keine Gleichsetzung mit aktiven Zügen. Alle 23 Eventexport-Datensätze stimmen mit den aktiven Chat-Events überein. Kein Save-Reload ausgeführt. Lokaler Git-Zugriff scheiterte an DNS; Importpaket vorbereitet, vollständige Originale noch nicht remote bestätigt.",
+  "note": "Log enthält auch nicht im aktiven Chat verbliebene Eingaben. Keine Gleichsetzung mit aktiven Zügen. Alle 23 Eventexport-Datensätze stimmen mit den aktiven Chat-Events überein. Kein Save-Reload ausgeführt. Vollständige Originale am 07.12.2026 durch Claude aus den bereitgestellten Uploads importiert; alle Quell- und Archivprüfsummen nachgerechnet und übereinstimmend.",
+  "archive_status": "vollständig",
+  "archive_import": {
+    "date": "2026-12-07",
+    "by": "Claude (Gegenreview-Auftrag)",
+    "verification": "sha256 und Bytezahl aller vier Quelldateien gegen dieses Manifest geprüft; st_log_01.txt aus dem UTF-16LE-Original reproduzierbar: BOM entfernt, CRLF zu LF, einziges Vorkommen des Windows-Benutzernamens in Zeile 1 (Serverpfad) durch [REDACTED] ersetzt; Ergebnis byteidentisch mit archive_sha256. Suche nach Schlüsseln, Tokens, E-Mail-Adressen und weiteren Benutzerpfaden in allen Dateien ohne Treffer.",
+    "redactions": [
+      "originals/st_log_01.txt Zeile 1: C:\\Users\\<Benutzername> -> C:\\Users\\[REDACTED]"
+    ]
+  },
   "files": [
     {
       "source": "Avereth Engine Test v4 - 2026-12-07@02h07m24s876ms.jsonl",

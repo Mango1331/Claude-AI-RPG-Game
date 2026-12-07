@@ -1,0 +1,4933 @@
+[
+ {
+  "i": 0,
+  "user": false,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "campaign.started",
+    "d": {
+     "seed": 4140012654,
+     "minute": 540,
+     "entities": [
+      {
+       "id": "pc",
+       "kind": "pc",
+       "name": "Alaric",
+       "full_name": "Alaric Red",
+       "race": "Human",
+       "age": 18,
+       "origin": "Earth",
+       "descriptors": [
+        "alaric",
+        "stranger",
+        "traveler"
+       ],
+       "status": "alive",
+       "location": "loc.ashbridge",
+       "sheet": {
+        "level": 1,
+        "class": null,
+        "stats": {
+         "STR": 5,
+         "VIT": 5,
+         "AGI": 5,
+         "INT": 5,
+         "PER": 5,
+         "WIL": 5
+        },
+        "skills": {},
+        "equipment": {
+         "clothing": "simple_travelers_clothes"
+        },
+        "inventory": {
+         "small_pouch": 1
+        },
+        "coin_cp": 50,
+        "xp": 0,
+        "free_points": 0,
+        "hp": 80,
+        "mp": 60,
+        "sta": 100
+       }
+      }
+     ],
+     "location": "loc.ashbridge",
+     "place": "public roadside verge outside Ashbridge",
+     "facts": [
+      {
+       "id": "f.pc.name",
+       "s": "pc",
+       "p": "name",
+       "o": "Alaric",
+       "visibility": "public",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.appearance",
+       "s": "pc",
+       "p": "appearance",
+       "o": "Human, about eighteen; wears simple traveler's clothes",
+       "visibility": "public",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.origin",
+       "s": "pc",
+       "p": "origin",
+       "o": "Earth (transmigrated; memories intact)",
+       "visibility": "secret",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      },
+      {
+       "id": "f.pc.arrival_witnesses",
+       "s": "pc",
+       "p": "arrival_witnesses",
+       "o": "none",
+       "visibility": "secret",
+       "since": {
+        "turn": 0,
+        "minute": 540
+       },
+       "until": null,
+       "importance": 0.9,
+       "hard": false,
+       "source": {
+        "kind": "campaign_start"
+       }
+      }
+     ],
+     "knowledge": [
+      {
+       "who": "pc",
+       "about": "f.pc.name",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.appearance",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.origin",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      },
+      {
+       "who": "pc",
+       "about": "f.pc.arrival_witnesses",
+       "stance": "knows",
+       "source": "self",
+       "turn": 0,
+       "minute": 540
+      }
+     ],
+     "campaign": "avereth",
+     "content_version": "4.2.0",
+     "engine_version": "4.3.0-c.6.6.286",
+     "ruleset": 2,
+     "private_quests": false,
+     "runtime": "v4",
+     "canonical_npc_refs": true,
+     "path": "c",
+     "places": [
+      {
+       "id": "realm.valedorn_crown",
+       "name": "Valedorn Crown",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.caelreth",
+       "name": "Caelreth",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.duskreach",
+       "name": "Duskreach",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content"
+      },
+      {
+       "id": "realm.ashen_scale_dominion",
+       "name": "Ashen Scale Dominion",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.ashen_scale_dominion",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "realm.verdant_fang_court",
+       "name": "Verdant Fang Court",
+       "kind": "realm",
+       "parent": null,
+       "realm": "realm.verdant_fang_court",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.alderwatch",
+       "name": "Alderwatch",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.alderwatch.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.alderwatch",
+       "realm": "realm.valedorn_crown",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glassmere",
+       "name": "Glassmere",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glassmere.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.glassmere",
+       "realm": "realm.caelreth",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.ashbridge",
+       "name": "Ashbridge",
+       "kind": "settlement",
+       "sub": "city",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content"
+      },
+      {
+       "id": "loc.ashbridge.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.ashbridge",
+       "realm": "realm.duskreach",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine"
+      },
+      {
+       "id": "loc.crownheart",
+       "name": "Crownheart",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.crownheart.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.crownheart",
+       "realm": "realm.valedorn_crown",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.asterhall",
+       "name": "Asterhall",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.asterhall.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.asterhall",
+       "realm": "realm.caelreth",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.blackgate",
+       "name": "Blackgate",
+       "kind": "settlement",
+       "sub": "capital",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.blackgate.guild_hall",
+       "name": "Adventurers' Guild hall",
+       "kind": "site",
+       "parent": "loc.blackgate",
+       "realm": "realm.duskreach",
+       "tags": [
+        "guild_hall"
+       ],
+       "by": "engine",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.cinder_throne",
+       "name": "Cinder Throne",
+       "kind": "settlement",
+       "sub": "seat",
+       "parent": "realm.ashen_scale_dominion",
+       "realm": "realm.ashen_scale_dominion",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.thornheart",
+       "name": "Thornheart",
+       "kind": "settlement",
+       "sub": "seat",
+       "parent": "realm.verdant_fang_court",
+       "realm": "realm.verdant_fang_court",
+       "tags": [],
+       "by": "content",
+       "known": "unknown"
+      },
+      {
+       "id": "loc.mossback_warrens",
+       "name": "Mossback Warrens",
+       "kind": "site",
+       "parent": "realm.duskreach",
+       "realm": "realm.duskreach",
+       "tags": [],
+       "by": "content",
+       "near": "loc.ashbridge",
+       "where": "a moss-grown hill half a day's walk east of Ashbridge, off the old quarry track",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "goblin warrens: tunnels dug into a mossy hill, crude palisades, goblin scouts and warriors, a shaman deeper down",
+        "rank": {
+         "min": "F",
+         "max": "E"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         },
+         "2": {
+          "min": "E",
+          "max": "E"
+         }
+        },
+        "control": "the Adventurers' Guild of Ashbridge keeps its entry ledger under a charter of the Duskreach crown",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "level:2",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.glimmerdeep_grotto",
+       "name": "Glimmerdeep Grotto",
+       "kind": "site",
+       "parent": "realm.caelreth",
+       "realm": "realm.caelreth",
+       "tags": [],
+       "by": "content",
+       "near": "loc.glassmere",
+       "where": "a cleft in the hills a morning's walk north of Glassmere, where the stream runs out of the rock",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "crystal caverns: glittering grottos of mana-fed crystal, crystal beetles and mineral slimes",
+        "rank": {
+         "min": "F",
+         "max": "F"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         }
+        },
+        "control": "a Glassmere academy of magic holds the cleft and lets registered adventurers cull its outer grottos; what they kill and the free crystal there is theirs, the deep galleries the academy's",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.old_crown_catacombs",
+       "name": "Old Crown Catacombs",
+       "kind": "site",
+       "parent": "realm.valedorn_crown",
+       "realm": "realm.valedorn_crown",
+       "tags": [],
+       "by": "content",
+       "near": "loc.alderwatch",
+       "where": "beneath a ruined chapel an hour's ride west of Alderwatch",
+       "rooms": true,
+       "dungeon": {
+        "real": true,
+        "theme": "undead catacombs: burial galleries, restless skeletons, ghouls deeper down",
+        "rank": {
+         "min": "F",
+         "max": "E"
+        },
+        "levels": {
+         "1": {
+          "min": "F",
+          "max": "F"
+         },
+         "2": {
+          "min": "E",
+          "max": "E"
+         }
+        },
+        "control": "the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled",
+        "hidden": [],
+        "heard": [],
+        "guild": [
+         "theme",
+         "rank",
+         "level:1",
+         "level:2",
+         "control"
+        ]
+       },
+       "known": "unknown"
+      },
+      {
+       "id": "loc.ashbridge.verge",
+       "name": "public roadside verge outside Ashbridge",
+       "kind": "site",
+       "parent": "loc.ashbridge",
+       "realm": "realm.duskreach",
+       "tags": [
+        "open"
+       ],
+       "by": "content"
+      }
+     ],
+     "at": "loc.ashbridge.verge"
+    }
+   }
+  ]
+ },
+ {
+  "i": 1,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 1,
+     "input_hash": "488a02e3",
+     "input": "Mage"
+    }
+   },
+   {
+    "t": "creation.class_selected",
+    "d": {
+     "class": "mage",
+     "favored": [
+      "INT",
+      "WIL"
+     ],
+     "basic_attack": "mage.basic_attack"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "creation.step2",
+      "class": "mage"
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 2,
+     "input_hash": "b6e3aa01",
+     "input": "Flame Lance + Arcane Wave"
+    }
+   },
+   {
+    "t": "creation.completed",
+    "d": {
+     "skills": [
+      "mage.flame_lance",
+      "mage.arcane_wave"
+     ],
+     "equip": {
+      "weapon": "starter_arcane_staff_r2",
+      "armor": "starter_light_robes"
+     },
+     "items": {},
+     "hp": 80,
+     "mp": 72,
+     "sta": 100
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "creation.complete",
+      "class": "mage",
+      "skills": [
+       "mage.flame_lance",
+       "mage.arcane_wave"
+      ],
+      "kit": [
+       "starter_arcane_staff_r2",
+       "starter_light_robes"
+      ]
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 3,
+     "input_hash": "90d74296",
+     "input": "Reise: Adventurers' Guild hall, Ashbridge"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.6",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": "loc.ashbridge.guild_hall",
+       "relation": "reach",
+       "quote": "I go to Adventurers' Guild hall, Ashbridge"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "authorized",
+     "quote": "I go to Adventurers' Guild hall, Ashbridge"
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 3,
+     "at": "loc.ashbridge.verge",
+     "exposure": "scene",
+     "frame": "street",
+     "phase": "day",
+     "base": 5,
+     "region": "settlement",
+     "misses_before": 0,
+     "p": 5,
+     "roll": 21.96,
+     "open": false,
+     "kind": null,
+     "leg": null
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. GOES — to Adventurers' Guild hall, Ashbridge (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "authorized",
+        "quote": "I go to Adventurers' Guild hall, Ashbridge"
+       }
+      ],
+      "expected_keys": {
+       "1": "go"
+      },
+      "auth": {
+       "go": {
+        "seq": 1,
+        "to": "loc.ashbridge.guild_hall",
+        "name": "Adventurers' Guild hall, Ashbridge",
+        "hall": true,
+        "newName": null,
+        "relation": "reach",
+        "mode": "local",
+        "enter": null,
+        "scope": null
+       },
+       "gos": [
+        {
+         "seq": 1,
+         "to": "loc.ashbridge.guild_hall",
+         "name": "Adventurers' Guild hall, Ashbridge",
+         "hall": true,
+         "newName": null,
+         "relation": "reach",
+         "mode": "local",
+         "enter": null,
+         "scope": null
+        }
+       ],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "scene",
+        "eligible": true,
+        "frame": "street",
+        "phase": "day",
+        "p": 5,
+        "roll": 21.96,
+        "misses": 0,
+        "open": false,
+        "kind": null
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "user": false,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "scene.moved",
+    "d": {
+     "at": "loc.ashbridge.guild_hall",
+     "location": "loc.ashbridge",
+     "place": "Adventurers' Guild hall, Ashbridge",
+     "reset_present": true,
+     "track_history": true
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "npc.ashbridge_clerk",
+      "kind": "npc",
+      "name": null,
+      "source_ref": "npc.ashbridge_clerk",
+      "descriptors": [
+       "clerk",
+       "middle-aged, hair pinned tight",
+       "guild badge of tarnished silver on her c"
+      ],
+      "traits": "middle-aged, hair pinned tight, Guild badge of tarnished silver on her collar",
+      "status": "alive",
+      "location": "loc.ashbridge",
+      "created": {
+       "turn": 3,
+       "minute": 540
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "card": {},
+      "template": "commoner"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.ashbridge_clerk",
+     "band": "SHORT"
+    }
+   },
+   {
+    "t": "scene.tactical",
+    "d": {
+     "id": "npc.ashbridge_clerk",
+     "relevant": true,
+     "threat": false
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.npc_ashbridge_clerk.occupation.d2bcb770.t3",
+      "s": "npc.ashbridge_clerk",
+      "p": "occupation",
+      "o": "clerk",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      }
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 3,
+      "type": "person.new",
+      "ref": "npc.ashbridge_bearded_man",
+      "name": null,
+      "role": "adventurer",
+      "desc": [
+       "bearded man arguing good-naturedly about a bounty tally"
+      ],
+      "armed": null,
+      "present": true,
+      "relevant": false,
+      "threat": false,
+      "at": "loc.ashbridge.guild_hall",
+      "band": "SHORT",
+      "distinct_from": null,
+      "unseen": null
+     },
+     "rule": "ambient",
+     "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 4,
+      "type": "person.new",
+      "ref": "npc.ashbridge_mail_woman",
+      "name": null,
+      "role": "adventurer",
+      "desc": [
+       "woman in a mail shirt cleaning her nails with a knife point near the hearth"
+      ],
+      "armed": null,
+      "present": true,
+      "relevant": false,
+      "threat": false,
+      "at": "loc.ashbridge.guild_hall",
+      "band": "SHORT",
+      "distinct_from": null,
+      "unseen": null
+     },
+     "rule": "ambient",
+     "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "npc.ashbridge_clerk",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 6,
+      "type": "offer",
+      "seller": "npc.ashbridge_clerk",
+      "lines": [
+       {
+        "what": "Guild registration, one time, with measure on the stone and entry on the rolls",
+        "kind": "service",
+        "service": "other",
+        "qty": 1,
+        "price_cp": 20,
+        "said": "If you're here to register, that's two silver, one time",
+        "effect": null,
+        "teaches": null,
+        "equipment": null,
+        "base": null,
+        "quality": null,
+        "phase": "firm",
+        "condition": null,
+        "pricing": {
+         "basis": "total",
+         "quote": "two silver",
+         "currency_quote": null
+        }
+       }
+      ]
+     },
+     "rule": "guild_canon_price",
+     "reason": "the Guild's fees and documents are the engine's canon, not an ordinary offer"
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 15,
+     "why": "travel",
+     "travellers": [
+      "pc"
+     ]
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.ashbridge_clerk",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 3,
+     "minute": 555
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t3.seen.npc.ashbridge_clerk",
+      "turn": 3,
+      "minute": 555,
+      "text": "first saw {pc} at Adventurers' Guild hall, Ashbridge",
+      "who": [
+       "npc.ashbridge_clerk",
+       "pc"
+      ],
+      "witnesses": [
+       "npc.ashbridge_clerk"
+      ],
+      "seen": [
+       "npc.ashbridge_clerk"
+      ],
+      "location": "loc.ashbridge",
+      "place": "Adventurers' Guild hall, Ashbridge",
+      "importance": 4,
+      "kind": "meeting"
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t3.m6.ep",
+      "turn": 3,
+      "minute": 555,
+      "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"Reise: Adventurers' Guild hall, Ashbridge\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.ashbridge_clerk"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "Adventurers' Guild hall, Ashbridge",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 6
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 3,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 1,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.32",
+     "source": "extractor",
+     "ms": 34300,
+     "repaired": false,
+     "deltas": 6,
+     "rejected": 3
+    }
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 4,
+     "input_hash": "629f5020",
+     "input": "Hello my name is alaric Red im here to register *i say and walk up*"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.6",
+     "source": "json",
+     "ms": 3909,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "guild.register",
+       "quote": "im here to register"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.registration",
+      "seller": "guild",
+      "at": "loc.ashbridge.guild_hall",
+      "status": "open",
+      "canon": true,
+      "turn": 4,
+      "lines": [
+       {
+        "id": "l1",
+        "what": "Guild registration fee",
+        "kind": "service",
+        "service": "guild_registration",
+        "qty": 1,
+        "price_cp": 20
+       }
+      ]
+     }
+    }
+   },
+   {
+    "t": "decision.opened",
+    "d": {
+     "decision": {
+      "id": "dec.registration",
+      "kind": "registration",
+      "what": "Guild registration",
+      "offer": "offer.registration",
+      "at": "loc.ashbridge.guild_hall",
+      "turn": 4,
+      "price_cp": 20
+     }
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "guild.register",
+     "status": "pending",
+     "reason": "fee",
+     "quote": "im here to register"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. REGISTERS — pending: the Guild's registration fee is 2 silver (20 cp), one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "guild.register",
+        "status": "pending",
+        "reason": "fee",
+        "quote": "im here to register"
+       }
+      ],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "hard_stop"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "user": false,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.pc.given_full_name",
+      "s": "pc",
+      "p": "given_full_name",
+      "o": "Alaric Red",
+      "since": {
+       "turn": 4,
+       "minute": 555
+      },
+      "until": null,
+      "visibility": "secret",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "name_learned"
+      }
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.ashbridge_clerk",
+     "about": "f.pc.given_full_name",
+     "stance": "knows",
+     "source": "told:pc",
+     "turn": 4,
+     "minute": 555
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.ashbridge_clerk",
+     "about": "f.pc.name",
+     "stance": "knows",
+     "source": "told:pc",
+     "turn": 4,
+     "minute": 555
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 3,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t4.m8.ep",
+      "turn": 4,
+      "minute": 558,
+      "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"Hello my name is alaric Red im here to register *i say and walk up*\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.ashbridge_clerk"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "Adventurers' Guild hall, Ashbridge",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 8
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 4,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.32",
+     "source": "extractor",
+     "ms": 25461,
+     "repaired": false,
+     "deltas": 2,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 5,
+     "input_hash": "0208b8d8",
+     "input": "*i pay and finish the registration*"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.6",
+     "source": "json",
+     "ms": 4211,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "offer.accept",
+       "offer": "offer.registration",
+       "lines": [
+        "l1"
+       ],
+       "qty": null,
+       "party_words": null,
+       "agreed_cp": null,
+       "price_evidence": null,
+       "quote": "i pay and finish the registration"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "offer": "offer.registration",
+     "lines": [
+      "l1"
+     ],
+     "cp": 20,
+     "seller": "guild"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 30,
+     "delta": -20,
+     "why": "Guild registration fee"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.registration",
+     "status": "accepted"
+    }
+   },
+   {
+    "t": "guild.registered",
+    "d": {
+     "registered_name": "Alaric Red",
+     "rank": "Novice",
+     "branch": "loc.ashbridge",
+     "power_rank": "F"
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.guild_plate",
+      "name": "Guild plate",
+      "kind": "document",
+      "stack": false,
+      "qty": 1,
+      "unit": null,
+      "holder": {
+       "entity": "pc"
+      },
+      "marks": [
+       {
+        "text": "Novice stamp",
+        "by": "guild",
+        "turn": 5
+       }
+      ],
+      "for_quests": [],
+      "source": {
+       "turn": 5,
+       "how": "guild"
+      }
+     }
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.pc.guild_rank.d0460f90.t5",
+      "s": "pc",
+      "p": "guild_rank",
+      "o": "Novice",
+      "since": {
+       "turn": 5,
+       "minute": 558
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.7,
+      "hard": false,
+      "source": {
+       "kind": "engine"
+      }
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.ashbridge_clerk",
+     "about": "f.pc.guild_rank.d0460f90.t5",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 5,
+     "minute": 558
+    }
+   },
+   {
+    "t": "decision.closed",
+    "d": {
+     "id": "dec.registration",
+     "status": "accepted"
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "offer.accept",
+     "status": "resolved",
+     "quote": "i pay and finish the registration"
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 5,
+     "at": "loc.ashbridge.guild_hall",
+     "exposure": "scene",
+     "frame": "inside",
+     "phase": "day",
+     "base": 3,
+     "region": "settlement",
+     "misses_before": 1,
+     "p": 4,
+     "roll": 33.02,
+     "open": false,
+     "kind": null,
+     "leg": null
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate. Paid: 2 Silver. Desk, crystal measurement and handover are one service inside the Guild hall. Describe the routine in place; only actual witnesses know it."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "offer.accept",
+        "status": "resolved",
+        "quote": "i pay and finish the registration"
+       }
+      ],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "scene",
+        "eligible": true,
+        "frame": "inside",
+        "phase": "day",
+        "p": 4,
+        "roll": 33.02,
+        "misses": 1,
+        "open": false,
+        "kind": null
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": true,
+       "grants": [
+        "Guild plate"
+       ],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": [],
+      "coin": [
+       {
+        "kind": "purchase",
+        "delta": -20,
+        "before": 50,
+        "after": 30,
+        "why": "Guild registration fee"
+       }
+      ]
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "user": false,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t5.m10.ep",
+      "turn": 5,
+      "minute": 558,
+      "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"*i pay and finish the registration*\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.ashbridge_clerk"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "Adventurers' Guild hall, Ashbridge",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 10
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 5,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.32",
+     "source": "extractor",
+     "ms": 8277,
+     "repaired": false,
+     "deltas": 0,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 6,
+     "input_hash": "7ef84a89",
+     "input": "*i go look a the questbaord*"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.6",
+     "source": "json",
+     "ms": 3339,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "board.read",
+       "rank": null,
+       "quote": "i go look a the questbaord"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "offer.created",
+    "d": {
+     "offer": {
+      "id": "offer.manuals.locashbridgeguild_hall",
+      "seller": "npc.ashbridge_clerk",
+      "at": "loc.ashbridge.guild_hall",
+      "status": "open",
+      "canon": true,
+      "stock": "manuals",
+      "turn": 6,
+      "lines": [
+       {
+        "id": "strike",
+        "what": "Primer of Strike",
+        "kind": "goods",
+        "qty": 1,
+        "price_cp": 80,
+        "profile": {
+         "kind": "skill_source",
+         "source": "manual",
+         "title": "manual",
+         "rank": "F",
+         "fn": "strike",
+         "tags": [],
+         "aspects": [],
+         "value_cp": 120
+        }
+       },
+       {
+        "id": "bolt",
+        "what": "Primer of Bolt",
+        "kind": "goods",
+        "qty": 1,
+        "price_cp": 80,
+        "profile": {
+         "kind": "skill_source",
+         "source": "manual",
+         "title": "manual",
+         "rank": "F",
+         "fn": "bolt",
+         "tags": [],
+         "aspects": [],
+         "value_cp": 120
+        }
+       },
+       {
+        "id": "guard",
+        "what": "Primer of Guard",
+        "kind": "goods",
+        "qty": 1,
+        "price_cp": 80,
+        "profile": {
+         "kind": "skill_source",
+         "source": "manual",
+         "title": "manual",
+         "rank": "F",
+         "fn": "guard",
+         "tags": [],
+         "aspects": [],
+         "value_cp": 120
+        }
+       },
+       {
+        "id": "ward",
+        "what": "Primer of Ward",
+        "kind": "goods",
+        "qty": 1,
+        "price_cp": 80,
+        "profile": {
+         "kind": "skill_source",
+         "source": "manual",
+         "title": "manual",
+         "rank": "F",
+         "fn": "ward",
+         "tags": [],
+         "aspects": [],
+         "value_cp": 120
+        }
+       },
+       {
+        "id": "mend",
+        "what": "Primer of Mend",
+        "kind": "goods",
+        "qty": 1,
+        "price_cp": 80,
+        "profile": {
+         "kind": "skill_source",
+         "source": "manual",
+         "title": "manual",
+         "rank": "F",
+         "fn": "mend",
+         "tags": [],
+         "aspects": [],
+         "value_cp": 120
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.ashbridge.verge",
+     "set": {
+      "population": {
+       "anchor": "serpent",
+       "species": "ditch serpent",
+       "levels": [
+        1,
+        3
+       ]
+      }
+     }
+    }
+   },
+   {
+    "t": "quest.created",
+    "d": {
+     "quest": {
+      "id": "quest.thin_the_ditch_serpents_by_the_verge",
+      "title": "Thin the Ditch Serpents by the Verge",
+      "kind": "guild_contract",
+      "client": "Roadwardens of the Ashbridge stretch",
+      "giver": null,
+      "rank": "Novice",
+      "level": 3,
+      "qtype": "standard",
+      "payout_cp": 70,
+      "reward": "70 cp",
+      "task": "Kill 3 ditch serpents at public roadside verge outside Ashbridge. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
+      "desired_end_state": "3 ditch serpents killed at public roadside verge outside Ashbridge.",
+      "objectives": [
+       {
+        "id": "o1",
+        "verb": "DEFEAT",
+        "what": "ditch serpents",
+        "qty": 3,
+        "unit": "serpents",
+        "where": "public roadside verge outside Ashbridge",
+        "status": "open"
+       }
+      ],
+      "proof": [],
+      "source": {
+       "board": "loc.ashbridge.guild_hall",
+       "branch": "loc.ashbridge",
+       "listed": {
+        "turn": 6,
+        "minute": 558,
+        "day": 1
+       },
+       "profile": "count_hunt_clear"
+      },
+      "schedule": {
+       "starts_at": null,
+       "deadline": null
+      },
+      "status": "listed",
+      "taker": null,
+      "history": [
+       {
+        "turn": 6,
+        "minute": 558,
+        "status": "listed"
+       }
+      ],
+      "details": [],
+      "notes": [],
+      "hunt": {
+       "at": "loc.ashbridge.verge",
+       "age": "adult"
+      },
+      "count_rule": "killed"
+     }
+    }
+   },
+   {
+    "t": "place.created",
+    "d": {
+     "place": {
+      "id": "realm.duskreach.coppice_by_the_ashbridge_millpond",
+      "name": "coppice by the Ashbridge millpond",
+      "kind": "site",
+      "parent": "realm.duskreach",
+      "realm": "realm.duskreach",
+      "tags": [],
+      "known": "unknown",
+      "reports": [],
+      "by": "guild",
+      "created": {
+       "turn": 6,
+       "minute": 558
+      },
+      "population": {
+       "anchor": "boar",
+       "species": "tusked boar",
+       "levels": [
+        4,
+        7
+       ]
+      }
+     }
+    }
+   },
+   {
+    "t": "quest.created",
+    "d": {
+     "quest": {
+      "id": "quest.boar_trouble_at_the_millpond_coppice",
+      "title": "Boar Trouble at the Millpond Coppice",
+      "kind": "guild_contract",
+      "client": "Aldous Merrin, miller of the Ashbridge millpond",
+      "giver": null,
+      "rank": "Novice",
+      "level": 5,
+      "qtype": "dangerous",
+      "payout_cp": 160,
+      "reward": "160 cp",
+      "task": "Kill 2 tusked boars at coppice by the Ashbridge millpond. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
+      "desired_end_state": "2 tusked boars killed at coppice by the Ashbridge millpond.",
+      "objectives": [
+       {
+        "id": "o1",
+        "verb": "DEFEAT",
+        "what": "tusked boars",
+        "qty": 2,
+        "unit": "boars",
+        "where": "coppice by the Ashbridge millpond",
+        "status": "open"
+       }
+      ],
+      "proof": [],
+      "source": {
+       "board": "loc.ashbridge.guild_hall",
+       "branch": "loc.ashbridge",
+       "listed": {
+        "turn": 6,
+        "minute": 558,
+        "day": 1
+       },
+       "profile": "count_hunt_clear"
+      },
+      "schedule": {
+       "starts_at": null,
+       "deadline": null
+      },
+      "status": "listed",
+      "taker": null,
+      "history": [
+       {
+        "turn": 6,
+        "minute": 558,
+        "status": "listed"
+       }
+      ],
+      "details": [],
+      "notes": [],
+      "hunt": {
+       "at": "realm.duskreach.coppice_by_the_ashbridge_millpond",
+       "age": "adult"
+      },
+      "count_rule": "killed"
+     }
+    }
+   },
+   {
+    "t": "quest.created",
+    "d": {
+     "quest": {
+      "id": "quest.clear_mossback_warrens_level_1",
+      "title": "Clear Mossback Warrens, Level 1",
+      "kind": "guild_contract",
+      "client": "Adventurers' Guild of Ashbridge, under crown charter",
+      "giver": null,
+      "rank": "Novice",
+      "level": 5,
+      "qtype": "standard",
+      "payout_cp": 110,
+      "reward": "110 cp",
+      "task": "Clear level 1 of Mossback Warrens. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.",
+      "desired_end_state": "Level 1 of Mossback Warrens is clear.",
+      "objectives": [
+       {
+        "id": "o1",
+        "verb": "DEFEAT",
+        "what": "goblins of Mossback Warrens",
+        "qty": null,
+        "unit": null,
+        "where": "Mossback Warrens, level 1",
+        "status": "open"
+       }
+      ],
+      "proof": [],
+      "source": {
+       "board": "loc.ashbridge.guild_hall",
+       "branch": "loc.ashbridge",
+       "listed": {
+        "turn": 6,
+        "minute": 558,
+        "day": 1
+       }
+      },
+      "schedule": {
+       "starts_at": null,
+       "deadline": null
+      },
+      "status": "listed",
+      "taker": null,
+      "history": [
+       {
+        "turn": 6,
+        "minute": 558,
+        "status": "listed"
+       }
+      ],
+      "details": [],
+      "notes": [],
+      "clear": {
+       "dungeon": "loc.mossback_warrens",
+       "floor": 1
+      },
+      "audit": [
+       "quest level 1 standard set to the level's clearance reference 5 standard"
+      ],
+      "dungeon": "loc.mossback_warrens",
+      "floor": 1
+     }
+    }
+   },
+   {
+    "t": "place.created",
+    "d": {
+     "place": {
+      "id": "realm.duskreach.old_quarry_track_east_of_ashbridge",
+      "name": "old quarry track east of Ashbridge",
+      "kind": "site",
+      "parent": "realm.duskreach",
+      "realm": "realm.duskreach",
+      "tags": [],
+      "known": "unknown",
+      "reports": [],
+      "by": "guild",
+      "created": {
+       "turn": 6,
+       "minute": 558
+      },
+      "population": {
+       "anchor": "wolf",
+       "species": "wolf",
+       "levels": [
+        1,
+        1
+       ]
+      }
+     }
+    }
+   },
+   {
+    "t": "quest.created",
+    "d": {
+     "quest": {
+      "id": "quest.cull_one_wolf_at_old_quarry_track_east_of_ashbridge",
+      "title": "Cull one wolf at old quarry track east of Ashbridge",
+      "kind": "guild_contract",
+      "client": "Hauliers' cart syndicate of Ashbridge",
+      "giver": null,
+      "rank": "Novice",
+      "level": 1,
+      "qtype": "minor",
+      "payout_cp": 30,
+      "reward": "30 cp",
+      "task": "Kill 1 wolf at old quarry track east of Ashbridge. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
+      "desired_end_state": "1 wolf killed at old quarry track east of Ashbridge.",
+      "objectives": [
+       {
+        "id": "o1",
+        "verb": "DEFEAT",
+        "what": "wolf",
+        "qty": 1,
+        "unit": null,
+        "where": "old quarry track east of Ashbridge",
+        "status": "open"
+       }
+      ],
+      "proof": [],
+      "source": {
+       "board": "loc.ashbridge.guild_hall",
+       "branch": "loc.ashbridge",
+       "listed": {
+        "turn": 6,
+        "minute": 558,
+        "day": 1
+       },
+       "profile": "count_hunt_clear"
+      },
+      "schedule": {
+       "starts_at": null,
+       "deadline": null
+      },
+      "status": "listed",
+      "taker": null,
+      "history": [
+       {
+        "turn": 6,
+        "minute": 558,
+        "status": "listed"
+       }
+      ],
+      "details": [],
+      "notes": [],
+      "hunt": {
+       "at": "realm.duskreach.old_quarry_track_east_of_ashbridge",
+       "age": "adult"
+      },
+      "count_rule": "killed"
+     }
+    }
+   },
+   {
+    "t": "anchor.established",
+    "d": {
+     "anchor": {
+      "id": "anchor.q.the_charter_surveyors_brass_seal.a1",
+      "owner": {
+       "kind": "quest",
+       "quest": "quest.the_charter_surveyors_brass_seal",
+       "key": "a1"
+      },
+      "kind": "site",
+      "origin": "guild",
+      "place": "loc.ashbridge.verge"
+     },
+     "by": "guild"
+    }
+   },
+   {
+    "t": "anchor.established",
+    "d": {
+     "anchor": {
+      "id": "anchor.q.the_charter_surveyors_brass_seal.a2",
+      "owner": {
+       "kind": "quest",
+       "quest": "quest.the_charter_surveyors_brass_seal",
+       "key": "a2"
+      },
+      "kind": "object",
+      "origin": "guild",
+      "place": "loc.ashbridge.verge",
+      "spec": {
+       "name": "brass surveyor's seal",
+       "desc": "A palm-sized brass seal stamped with the crown's charter mark, worn smooth at the grip",
+       "kind": "item"
+      },
+      "reserved": "obj.q.the_charter_surveyors_brass_seal.a2"
+     },
+     "by": "guild"
+    }
+   },
+   {
+    "t": "quest.created",
+    "d": {
+     "quest": {
+      "id": "quest.the_charter_surveyors_brass_seal",
+      "title": "The Charter Surveyor's Brass Seal",
+      "kind": "guild_contract",
+      "client": "Corvin Dull, charter clerk of the Ashbridge Guild hall",
+      "giver": null,
+      "rank": "Novice",
+      "level": 2,
+      "qtype": "minor",
+      "payout_cp": 60,
+      "reward": "60 cp",
+      "task": "Find the charter clerk's brass surveyor's seal, dropped on the public roadside verge outside Ashbridge during the last cart mishap, and bring it back to the Guild hall.",
+      "desired_end_state": "The brass surveyor's seal is recovered from the verge and returned to the Guild hall.",
+      "terms_v": 2,
+      "family": "recover",
+      "anchors": {
+       "a1": "anchor.q.the_charter_surveyors_brass_seal.a1",
+       "a2": "anchor.q.the_charter_surveyors_brass_seal.a2"
+      },
+      "anchor_terms": {
+       "a1": {
+        "disclose": "name"
+       },
+       "a2": {
+        "disclose": "spec",
+        "scope": [
+         "a1"
+        ]
+       }
+      },
+      "objectives": [
+       {
+        "id": "o1",
+        "block": "RECOVER",
+        "anchor": "a2",
+        "what": "brass surveyor's seal",
+        "where": "public roadside verge outside Ashbridge",
+        "status": "open"
+       }
+      ],
+      "tiers": {
+       "full": [
+        [
+         "o1"
+        ]
+       ],
+       "partial": null
+      },
+      "settle": {
+       "full": {
+        "pay_cp": 60,
+        "xp": 225
+       },
+       "partial": null,
+       "promotion": "full_only"
+      },
+      "proof": [],
+      "source": {
+       "board": "loc.ashbridge.guild_hall",
+       "branch": "loc.ashbridge",
+       "listed": {
+        "turn": 6,
+        "minute": 558,
+        "day": 1
+       },
+       "profile": "count_hunt_clear_v"
+      },
+      "schedule": {
+       "starts_at": null,
+       "deadline": null
+      },
+      "status": "listed",
+      "taker": null,
+      "history": [
+       {
+        "turn": 6,
+        "minute": 558,
+        "status": "listed"
+       }
+      ],
+      "details": [],
+      "notes": []
+     }
+    }
+   },
+   {
+    "t": "board.refreshed",
+    "d": {
+     "key": "loc.ashbridge|Novice",
+     "branch": "loc.ashbridge",
+     "rank": "Novice",
+     "day": 1,
+     "listings": [
+      "quest.thin_the_ditch_serpents_by_the_verge",
+      "quest.boar_trouble_at_the_millpond_coppice",
+      "quest.clear_mossback_warrens_level_1",
+      "quest.cull_one_wolf_at_old_quarry_track_east_of_ashbridge",
+      "quest.the_charter_surveyors_brass_seal"
+     ]
+    }
+   },
+   {
+    "t": "board.shown",
+    "d": {
+     "branch": "loc.ashbridge",
+     "rank": "Novice",
+     "listings": [
+      "quest.thin_the_ditch_serpents_by_the_verge",
+      "quest.boar_trouble_at_the_millpond_coppice",
+      "quest.clear_mossback_warrens_level_1",
+      "quest.cull_one_wolf_at_old_quarry_track_east_of_ashbridge",
+      "quest.the_charter_surveyors_brass_seal"
+     ]
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "realm.duskreach.coppice_by_the_ashbridge_millpond",
+     "set": {
+      "known": "reported"
+     },
+     "report": {
+      "by": null,
+      "how": "written",
+      "where": "the Guild's notice: Boar Trouble at the Millpond Coppice",
+      "turn": 6,
+      "minute": 558
+     }
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.mossback_warrens",
+     "set": {
+      "known": "reported"
+     },
+     "report": {
+      "by": null,
+      "how": "written",
+      "where": "the Guild's notice: Clear Mossback Warrens, Level 1",
+      "turn": 6,
+      "minute": 558
+     }
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "realm.duskreach.old_quarry_track_east_of_ashbridge",
+     "set": {
+      "known": "reported"
+     },
+     "report": {
+      "by": null,
+      "how": "written",
+      "where": "the Guild's notice: Cull one wolf at old quarry track east of Ashbridge",
+      "turn": 6,
+      "minute": 558
+     }
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "board.read",
+     "status": "resolved",
+     "quote": "i go look a the questbaord"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. READS the Novice board — BOARD (these listings now become canonical because Alaric actually reads them; System cards display the official catalogue once this read is confirmed. Tell the reading briefly, atmosphere and NPC reactions; do not reproduce the catalogue or repeat every title, objective, reward and risk line. Discussing an individual contract or answering requested details is allowed. Invent no other official contract; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\nREFERENCE ONLY — authoritative contract data, not a prose catalogue:\n**Thin the Ditch Serpents by the Verge** (3) · 3 kills total · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous — client: Roadwardens of the Ashbridge stretch · reward: 70 cp · Kill 3 ditch serpents at public roadside verge outside Ashbridge. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Boar Trouble at the Millpond Coppice** (2) · 2 kills total · reported individuals L4–7 · kills are a total contract goal, not encounter group size; groups may be dangerous · reported minimum exceeds your level 1 — client: Aldous Merrin, miller of the Ashbridge millpond · reward: 160 cp · Kill 2 tusked boars at coppice by the Ashbridge millpond. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Clear Mossback Warrens, Level 1** — Clear Mossback Warrens, level 1 — client: Adventurers' Guild of Ashbridge, under crown charter · reward: 110 cp · Clear level 1 of Mossback Warrens. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.\n**Cull one wolf at old quarry track east of Ashbridge** (1) · 1 kills total · reported individuals L1–1 · kills are a total contract goal, not encounter group size; groups may be dangerous — client: Hauliers' cart syndicate of Ashbridge · reward: 30 cp · Kill 1 wolf at old quarry track east of Ashbridge. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**The Charter Surveyor's Brass Seal** — RECOVER brass surveyor's seal (search: public roadside verge outside Ashbridge) — client: Corvin Dull, charter clerk of the Ashbridge Guild hall · reward: 60 cp · Find the charter clerk's brass surveyor's seal, dropped on the public roadside verge outside Ashbridge during the last cart mishap, and bring it back to the Guild hall.\nStored objectives and any verification examples are continuity memory only."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "board.read",
+        "status": "resolved",
+        "quote": "i go look a the questbaord"
+       }
+      ],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "board"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": {
+       "branch": "loc.ashbridge",
+       "rank": "Novice",
+       "listings": [
+        "quest.thin_the_ditch_serpents_by_the_verge",
+        "quest.boar_trouble_at_the_millpond_coppice",
+        "quest.clear_mossback_warrens_level_1",
+        "quest.cull_one_wolf_at_old_quarry_track_east_of_ashbridge",
+        "quest.the_charter_surveyors_brass_seal"
+       ]
+      },
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": [],
+      "engine_lines": [
+       "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+       "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+       "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+       "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+       "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)",
+       "SYSTEM — GUILD BOARD · Novice · Ashbridge",
+       "Thin the Ditch Serpents by the Verge (3) · 3 kills total · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous · Novice · client: Roadwardens of the Ashbridge stretch · reward: 70 cp (7 Silver) · Kill 3 ditch serpents at public roadside verge outside Ashbridge. Only engine-recorded kills of this population count. R",
+       "Boar Trouble at the Millpond Coppice (2) · 2 kills total · reported individuals L4–7 · kills are a total contract goal, not encounter group size; groups may be dangerous · reported minimum exceeds your level 1 · Novice · client: Aldous Merrin, miller of the Ashbridge millpond · reward: 160 cp (1 Gold 6 Silver) · Kill 2 tusked boars at coppice by the Ashbridge millpond. Only engine-recorded kills of this population count. Return to",
+       "Clear Mossback Warrens, Level 1 — Clear Mossback Warrens, level 1 · Novice · quest level 5 · client: Adventurers' Guild of Ashbridge, under crown charter · reward: 110 cp (1 Gold 1 Silver) · Clear level 1 of Mossback Warrens. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedi",
+       "Cull one wolf at old quarry track east of Ashbridge (1) · 1 kills total · reported individuals L1–1 · kills are a total contract goal, not encounter group size; groups may be dangerous · Novice · client: Hauliers' cart syndicate of Ashbridge · reward: 30 cp (3 Silver) · Kill 1 wolf at old quarry track east of Ashbridge. Only engine-recorded kills of this population count. Return to the Gu",
+       "The Charter Surveyor's Brass Seal — RECOVER brass surveyor's seal (search: public roadside verge outside Ashbridge) · Novice · quest level 2 · client: Corvin Dull, charter clerk of the Ashbridge Guild hall · reward: 60 cp (6 Silver) · Find the charter clerk's brass surveyor's seal, dropped on the public roadside verge outside Ashbridge during the last c"
+      ]
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "user": false,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 2,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t6.m12.ep",
+      "turn": 6,
+      "minute": 560,
+      "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"*i go look a the questbaord*\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.ashbridge_clerk"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "Adventurers' Guild hall, Ashbridge",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 12
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 6,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.32",
+     "source": "extractor",
+     "ms": 6234,
+     "repaired": false,
+     "deltas": 1,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 7,
+     "input_hash": "5e64a1b4",
+     "input": "Annehmen: Thin the Ditch Serpents by the Verge"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.6",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "quest.accept",
+       "quest": "quest.thin_the_ditch_serpents_by_the_verge"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "quest.status",
+    "d": {
+     "id": "quest.thin_the_ditch_serpents_by_the_verge",
+     "from": "listed",
+     "to": "active",
+     "taker": "pc",
+     "at": "loc.ashbridge.guild_hall",
+     "step": 1
+    }
+   },
+   {
+    "t": "board.refreshed",
+    "d": {
+     "key": "loc.ashbridge|Novice",
+     "branch": "loc.ashbridge",
+     "rank": "Novice",
+     "day": 1,
+     "listings": [
+      "quest.boar_trouble_at_the_millpond_coppice",
+      "quest.clear_mossback_warrens_level_1",
+      "quest.cull_one_wolf_at_old_quarry_track_east_of_ashbridge",
+      "quest.the_charter_surveyors_brass_seal"
+     ]
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.slip.thin_the_ditch_serpents_by_the_verge",
+      "name": "Guild contract slip: Thin the Ditch Serpents by the Verge",
+      "kind": "document",
+      "stack": false,
+      "qty": 1,
+      "unit": null,
+      "holder": {
+       "entity": "pc"
+      },
+      "marks": [],
+      "for_quests": [
+       "quest.thin_the_ditch_serpents_by_the_verge"
+      ],
+      "source": {
+       "turn": 7,
+       "how": "guild"
+      }
+     }
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.pc.accepted.quest.thin_the_ditch_serpents_by_the_verge",
+      "s": "pc",
+      "p": "accepted_contract",
+      "o": "Thin the Ditch Serpents by the Verge",
+      "since": {
+       "turn": 7,
+       "minute": 560
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.7,
+      "hard": false,
+      "source": {
+       "kind": "engine"
+      }
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.ashbridge_clerk",
+     "about": "f.pc.accepted.quest.thin_the_ditch_serpents_by_the_verge",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 7,
+     "minute": 560
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "quest.accept",
+     "status": "resolved",
+     "quote": null
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 7,
+     "at": "loc.ashbridge.guild_hall",
+     "exposure": "scene",
+     "frame": "inside",
+     "phase": "day",
+     "base": 3,
+     "region": "settlement",
+     "misses_before": 2,
+     "p": 5,
+     "roll": 81.2,
+     "open": false,
+     "kind": null,
+     "leg": null
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. ACCEPTS — \"Thin the Ditch Serpents by the Verge\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 3 ditch serpents killed at public roadside verge outside Ashbridge.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (70 cp), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "quest.accept",
+        "status": "resolved",
+        "quote": null
+       }
+      ],
+      "expected_keys": {
+       "1": "desk"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "scene",
+        "eligible": true,
+        "frame": "inside",
+        "phase": "day",
+        "p": 5,
+        "roll": 81.2,
+        "misses": 2,
+        "open": false,
+        "kind": null
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [
+        "contract slip"
+       ],
+       "turnIns": [],
+       "accepted": [
+        "quest.thin_the_ditch_serpents_by_the_verge"
+       ],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": [],
+      "desk": {
+       "1": {
+        "quest": "quest.thin_the_ditch_serpents_by_the_verge",
+        "kind": "accept"
+       }
+      }
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "user": false,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 2,
+      "type": "fact",
+      "s": "npc.ashbridge_clerk",
+      "p": "payout_note",
+      "o": "seventy copper paid by the Guild at turn-in, not by the Roadwardens"
+     },
+     "rule": "guild_canon",
+     "reason": "the Guild's fees and payouts are the engine's canon, not a fact of the story"
+    }
+   },
+   {
+    "t": "quest.detailed",
+    "d": {
+     "id": "quest.thin_the_ditch_serpents_by_the_verge",
+     "note": "The clerk: the verge starts where the cobbles end, east side of Ashbridge along the cart road, with ditches on both sides; serpents come low and fast, so strike before they are in reach.",
+     "schedule": "morning is a decent time for them — they like the damp"
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t7.m14.ep",
+      "turn": 7,
+      "minute": 560,
+      "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"Annehmen: Thin the Ditch Serpents by the Verge\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.ashbridge_clerk"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "Adventurers' Guild hall, Ashbridge",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 14
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 7,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.32",
+     "source": "extractor",
+     "ms": 15130,
+     "repaired": false,
+     "deltas": 2,
+     "rejected": 1
+    }
+   }
+  ]
+ },
+ {
+  "i": 15,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 8,
+     "input_hash": "05e77286",
+     "input": "Reise: public roadside verge outside Ashbridge"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.6",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": "loc.ashbridge.verge",
+       "relation": "reach",
+       "quote": "I go to public roadside verge outside Ashbridge"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "authorized",
+     "quote": "I go to public roadside verge outside Ashbridge"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. GOES — to public roadside verge outside Ashbridge (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "authorized",
+        "quote": "I go to public roadside verge outside Ashbridge"
+       }
+      ],
+      "expected_keys": {
+       "1": "go"
+      },
+      "auth": {
+       "go": {
+        "seq": 1,
+        "to": "loc.ashbridge.verge",
+        "name": "public roadside verge outside Ashbridge",
+        "hall": false,
+        "newName": null,
+        "relation": "reach",
+        "mode": "local",
+        "enter": null,
+        "scope": null
+       },
+       "gos": [
+        {
+         "seq": 1,
+         "to": "loc.ashbridge.verge",
+         "name": "public roadside verge outside Ashbridge",
+         "hall": false,
+         "newName": null,
+         "relation": "reach",
+         "mode": "local",
+         "enter": null,
+         "scope": null
+        }
+       ],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "sought": [
+         {
+          "population": "loc.ashbridge.verge"
+         }
+        ],
+        "eligible": false,
+        "reason": "sought"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 16,
+  "user": false,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 15,
+     "why": "travel",
+     "travellers": [
+      "pc"
+     ]
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "npc.ashbridge_clerk",
+     "set": {
+      "at": "loc.ashbridge.guild_hall"
+     }
+    }
+   },
+   {
+    "t": "scene.moved",
+    "d": {
+     "at": "loc.ashbridge.verge",
+     "location": "loc.ashbridge",
+     "place": "public roadside verge outside Ashbridge",
+     "reset_present": true,
+     "track_history": true
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t8.m16.d3.1",
+      "s": "loc.ashbridge.verge",
+      "p": "serpent_sign",
+      "o": "long smooth dragging marks in the mud at the culvert mouth, on both banks",
+      "since": {
+       "turn": 8,
+       "minute": 575
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 16,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t8.1",
+      "text": "The dampest stretch of the verge, at the culvert where the ditch deepens, shows fresh serpent drag marks — likely where the ditch serpents lie",
+      "kind": "sign",
+      "status": "open",
+      "since": {
+       "turn": 8,
+       "minute": 575
+      },
+      "updated": {
+       "turn": 8,
+       "minute": 575
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 16
+      },
+      "at": "loc.ashbridge.verge",
+      "recall_at": "loc.ashbridge.verge"
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t8.m16.ep",
+      "turn": 8,
+      "minute": 575,
+      "text": "public roadside verge outside Ashbridge: {pc}: \"Reise: public roadside verge outside Ashbridge\"",
+      "who": [
+       "pc"
+      ],
+      "about": [],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 2,
+      "kind": "episode",
+      "msg": 16
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 8,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 1,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.32",
+     "source": "extractor",
+     "ms": 13284,
+     "repaired": false,
+     "deltas": 4,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 9,
+     "input_hash": "d47078a5",
+     "input": "*i continue walking along the road looking for the serpents*"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.6",
+     "source": "json",
+     "ms": 10256,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": {
+        "scene": "along the road, looking for the serpents"
+       },
+       "quote": "i continue walking along the road looking for the serpents",
+       "within": null,
+       "relation": "continue",
+       "mark": "thread.t8.1"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "authorized",
+     "quote": "i continue walking along the road looking for the serpents"
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 9,
+     "at": "loc.ashbridge.verge",
+     "exposure": "scene",
+     "frame": "street",
+     "phase": "day",
+     "base": 5,
+     "region": "settlement",
+     "misses_before": 3,
+     "p": 8,
+     "roll": 53.86,
+     "open": false,
+     "kind": null,
+     "leg": null
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. GOES — to along the road, looking for the serpents: show where he actually gets – up to what was shown before (The dampest stretch of the verge, at the culvert where the ditch deepens, shows fresh serpent drag marks — likely where ), or in through its way if nothing stops him; no other place is reached in this reply."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "authorized",
+        "quote": "i continue walking along the road looking for the serpents"
+       }
+      ],
+      "expected_keys": {
+       "1": "go"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "local": [
+        {
+         "seq": 1,
+         "relation": "reach",
+         "at": "loc.ashbridge.verge",
+         "focus": "along the road, looking for the serpents",
+         "scope": "loc.ashbridge.verge",
+         "mark": "thread.t8.1",
+         "stealth": false
+        }
+       ],
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "scene",
+        "hunts": [
+         {
+          "population": "loc.ashbridge.verge",
+          "hunt": "quest.thin_the_ditch_serpents_by_the_verge"
+         }
+        ],
+        "eligible": true,
+        "frame": "street",
+        "phase": "day",
+        "p": 8,
+        "roll": 53.86,
+        "misses": 3,
+        "open": false,
+        "kind": null
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 18,
+  "user": false,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "place.created",
+    "d": {
+     "place": {
+      "id": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "name": "culvert where the ditch deepens",
+      "kind": "site",
+      "parent": "loc.ashbridge.verge",
+      "realm": "realm.duskreach",
+      "tags": [],
+      "by": "reply",
+      "created": {
+       "turn": 9,
+       "minute": 575
+      }
+     }
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+     "set": {
+      "realizes": "thread.t8.1"
+     }
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+     "set": {
+      "open": true
+     }
+    }
+   },
+   {
+    "t": "scene.moved",
+    "d": {
+     "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+     "location": "loc.ashbridge",
+     "place": "culvert where the ditch deepens",
+     "reset_present": true,
+     "track_history": true
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 5,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.ditch_serpent_1",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "wedge-shaped mud-brown head with high-se",
+       "ditch_serpent_1"
+      ],
+      "traits": "wedge-shaped mud-brown head with high-set eyes, coiled low at the road's edge",
+      "status": "alive",
+      "location": "loc.ashbridge",
+      "created": {
+       "turn": 9,
+       "minute": 580
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 18
+      },
+      "card": {},
+      "species": "ditch serpent",
+      "anchor": "serpent"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.ditch_serpent_1",
+     "band": "SHORT"
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.ditch_serpent_1",
+     "set": {
+      "life_stage": "adult",
+      "population_at": "loc.ashbridge.verge"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.ditch_serpent_1",
+     "set": {
+      "anchor": "serpent",
+      "profile": {
+       "model": "creature",
+       "anchor": "serpent",
+       "body_plan": "Serpent / snake-like",
+       "level": 1,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 20,
+       "atk": 8,
+       "def": 0,
+       "mdef": 1,
+       "init": 11,
+       "attack": {
+        "name": "Bite",
+        "damage_type": "physical",
+        "range": "ENGAGED"
+       },
+       "temperament": "defensive"
+      }
+     }
+    },
+    "rng_to": 1
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 4,
+      "type": "hostile",
+      "by": [
+       "ditch_serpent_1"
+      ],
+      "scope": null,
+      "evidence": "It gathered itself, low and coiled ... and its jaws began to part."
+     },
+     "rule": "attack_commitment",
+     "reason": "mon.ditch_serpent_1: no immediate attack established in this reply"
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t9.m18.ep",
+      "turn": 9,
+      "minute": 580,
+      "text": "culvert where the ditch deepens: {pc}: \"*i continue walking along the road looking for the serpents*\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "mon.ditch_serpent_1"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "culvert where the ditch deepens",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 18
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 9,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 1,
+      "features": 0,
+      "objects": 0,
+      "places": 1,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.32",
+     "source": "extractor",
+     "ms": 51732,
+     "repaired": true,
+     "deltas": 4,
+     "rejected": 1
+    }
+   }
+  ]
+ },
+ {
+  "i": 19,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 10,
+     "input_hash": "0509f529",
+     "input": "Basic Attack → Ditch Serpent A · vor ihm am Zug möglich: Ditch Serpent A"
+    }
+   },
+   {
+    "t": "encounter.started",
+    "d": {
+     "encounter": {
+      "id": "enc.t10",
+      "phase": "ACTIVE",
+      "round": 2,
+      "order": [
+       "mon.ditch_serpent_1",
+       "pc"
+      ],
+      "turn_index": 1,
+      "current": "pc",
+      "combatants": {
+       "pc": {
+        "id": "pc",
+        "name": "Alaric",
+        "side": "pc",
+        "model": "character",
+        "fixed": {
+         "level": 1,
+         "rank": "F",
+         "class": "mage",
+         "stats": {
+          "STR": 5,
+          "VIT": 5,
+          "AGI": 5,
+          "INT": 6,
+          "PER": 5,
+          "WIL": 6
+         },
+         "max_hp": 80,
+         "max_mp": 72,
+         "max_sta": 100,
+         "atk": 0,
+         "matk": 10,
+         "def": 3,
+         "mdef": 4,
+         "init": 7,
+         "type": "normal",
+         "actions": {
+          "mage.basic_attack": {
+           "prof": 1,
+           "pp": 0
+          },
+          "mage.flame_lance": {
+           "prof": 1,
+           "pp": 0
+          },
+          "mage.arcane_wave": {
+           "prof": 1,
+           "pp": 0
+          }
+         },
+         "weapon_family": "focus",
+         "temperament": null,
+         "sapient": true
+        },
+        "current": {
+         "hp": 70,
+         "mp": 72,
+         "sta": 100,
+         "ammo": {},
+         "band": null,
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        }
+       },
+       "mon.ditch_serpent_1": {
+        "id": "mon.ditch_serpent_1",
+        "name": "Ditch Serpent A",
+        "side": "hostile",
+        "model": "creature",
+        "fixed": {
+         "level": 1,
+         "rank": "F",
+         "type": "normal",
+         "body_plan": "Serpent / snake-like",
+         "max_hp": 20,
+         "atk": 8,
+         "def": 0,
+         "mdef": 1,
+         "init": 11,
+         "attack": {
+          "name": "Bite",
+          "damage_type": "physical",
+          "range": "ENGAGED"
+         },
+         "temperament": "defensive",
+         "sapient": false,
+         "defeat_xp": 60
+        },
+        "current": {
+         "hp": 1,
+         "band": "ENGAGED",
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        },
+        "label": "Ditch Serpent A"
+       }
+      },
+      "pc_rank": "F",
+      "pending_xp": 0,
+      "defeated": [],
+      "escaped": [],
+      "trigger": {
+       "actor": "pc",
+       "target": "mon.ditch_serpent_1",
+       "skill": "mage.basic_attack",
+       "move": null,
+       "move_target": null
+      },
+      "log": [
+       {
+        "round": 1,
+        "actor": "mon.ditch_serpent_1",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "move": {
+         "bands": 1,
+         "from": "SHORT",
+         "to": "ENGAGED"
+        },
+        "skill_name": "Bite",
+        "raw": 8,
+        "raw_text": "natural attack Raw = ATK 8",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 8,
+          "defense": 3,
+          "post_def": 5,
+          "variance": 0.97,
+          "final": 5,
+          "absorbed": 0,
+          "hp_before": 80,
+          "hp_after": 75,
+          "steps": [
+           "Raw 8",
+           "DEF 3: max(8-3, 8×0.10) = 5",
+           "×0.97 variance = 4.85",
+           "round once = 5"
+          ]
+         }
+        ]
+       },
+       {
+        "round": 1,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.ditch_serpent_1",
+        "opening": false,
+        "skill": "mage.basic_attack",
+        "skill_name": "Basic Attack",
+        "raw": 21.5,
+        "raw_text": "4 + INT 6×1.25 + MATK 10 = 21.5",
+        "strikes": [
+         {
+          "target": "mon.ditch_serpent_1",
+          "power": 21.5,
+          "defense": 1,
+          "post_def": 20.5,
+          "variance": 0.94,
+          "final": 19,
+          "absorbed": 0,
+          "hp_before": 20,
+          "hp_after": 1,
+          "steps": [
+           "Raw 21.5",
+           "MDEF 1: max(21.5-1, 21.5×0.10) = 20.5",
+           "×0.94 variance = 19.27",
+           "round once = 19"
+          ]
+         }
+        ]
+       },
+       {
+        "round": 2,
+        "actor": "mon.ditch_serpent_1",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "skill_name": "Bite",
+        "raw": 8,
+        "raw_text": "natural attack Raw = ATK 8",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 8,
+          "defense": 3,
+          "post_def": 5,
+          "variance": 1.02,
+          "final": 5,
+          "absorbed": 0,
+          "hp_before": 75,
+          "hp_after": 70,
+          "steps": [
+           "Raw 8",
+           "DEF 3: max(8-3, 8×0.10) = 5",
+           "×1.02 variance = 5.1",
+           "round once = 5"
+          ]
+         }
+        ]
+       }
+      ],
+      "opening": null,
+      "started": {
+       "turn": 10,
+       "minute": 580
+      },
+      "intents": {},
+      "ambush": false,
+      "ambush_reason": "target awareness: unknown -> no Ambush; the trigger action waits for Alaric's Turn",
+      "round_marker": 2.01,
+      "pp": {
+       "used": {
+        "mage.basic_attack": "an attack on a foe"
+       },
+       "wait": null,
+       "threatened": true,
+       "trial": {
+        "start": 100,
+        "low": 87,
+        "foes": [
+         "mon.ditch_serpent_1"
+        ],
+        "taken": {
+         "physical": 10,
+         "magical": 0
+        }
+       },
+       "guarding": null,
+       "last": "mage.basic_attack",
+       "answer": "mage.basic_attack",
+       "offense": {
+        "mage.basic_attack": true
+       },
+       "marks": {
+        "mage.basic_attack": [
+         "riposte"
+        ]
+       }
+      },
+      "trigger_done": true,
+      "career": {
+       "damage": {
+        "mon.ditch_serpent_1": 19
+       },
+       "personal": {
+        "mon.ditch_serpent_1": 19
+       }
+      }
+     }
+    },
+    "rng_to": 4
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.ditch_serpent_1",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "resource.changed",
+    "d": {
+     "id": "pc",
+     "resource": "hp",
+     "value": 70
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "combat",
+      "started": {
+       "reason": "target awareness: unknown -> no Ambush; the trigger action waits for Alaric's Turn",
+       "order": "Ditch Serpent A > Alaric",
+       "ambush": false
+      },
+      "records": [
+       {
+        "round": 1,
+        "actor": "mon.ditch_serpent_1",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "move": {
+         "bands": 1,
+         "from": "SHORT",
+         "to": "ENGAGED"
+        },
+        "skill_name": "Bite",
+        "raw": 8,
+        "raw_text": "natural attack Raw = ATK 8",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 8,
+          "defense": 3,
+          "post_def": 5,
+          "variance": 0.97,
+          "final": 5,
+          "absorbed": 0,
+          "hp_before": 80,
+          "hp_after": 75,
+          "steps": [
+           "Raw 8",
+           "DEF 3: max(8-3, 8×0.10) = 5",
+           "×0.97 variance = 4.85",
+           "round once = 5"
+          ]
+         }
+        ]
+       },
+       {
+        "round": 1,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.ditch_serpent_1",
+        "opening": false,
+        "skill": "mage.basic_attack",
+        "skill_name": "Basic Attack",
+        "raw": 21.5,
+        "raw_text": "4 + INT 6×1.25 + MATK 10 = 21.5",
+        "strikes": [
+         {
+          "target": "mon.ditch_serpent_1",
+          "power": 21.5,
+          "defense": 1,
+          "post_def": 20.5,
+          "variance": 0.94,
+          "final": 19,
+          "absorbed": 0,
+          "hp_before": 20,
+          "hp_after": 1,
+          "steps": [
+           "Raw 21.5",
+           "MDEF 1: max(21.5-1, 21.5×0.10) = 20.5",
+           "×0.94 variance = 19.27",
+           "round once = 19"
+          ]
+         }
+        ]
+       },
+       {
+        "round": 2,
+        "actor": "mon.ditch_serpent_1",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "skill_name": "Bite",
+        "raw": 8,
+        "raw_text": "natural attack Raw = ATK 8",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 8,
+          "defense": 3,
+          "post_def": 5,
+          "variance": 1.02,
+          "final": 5,
+          "absorbed": 0,
+          "hp_before": 75,
+          "hp_after": 70,
+          "steps": [
+           "Raw 8",
+           "DEF 3: max(8-3, 8×0.10) = 5",
+           "×1.02 variance = 5.1",
+           "round once = 5"
+          ]
+         }
+        ]
+       }
+      ],
+      "illegal": null,
+      "next": "Alaric's Turn (Round 2)",
+      "board": {
+       "round": 2,
+       "order": [
+        {
+         "id": "mon.ditch_serpent_1",
+         "init": 11
+        },
+        {
+         "id": "pc",
+         "init": 7
+        }
+       ],
+       "hp": [
+        {
+         "id": "mon.ditch_serpent_1",
+         "hp": 1,
+         "max": 20,
+         "state": null,
+         "band": "ENGAGED",
+         "cover": "none"
+        },
+        {
+         "id": "pc",
+         "hp": 70,
+         "max": 80,
+         "state": null
+        }
+       ],
+       "labels": {
+        "mon.ditch_serpent_1": "Ditch Serpent A"
+       },
+       "pc": {
+        "mp": 72,
+        "max_mp": 72,
+        "sta": 100,
+        "max_sta": 100,
+        "arrows": 0
+       }
+      },
+      "c": true
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "user": false,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t10.m20.d1.1",
+      "s": "mon.ditch_serpent_1",
+      "p": "venom",
+      "o": "burning venom in its bite",
+      "since": {
+       "turn": 10,
+       "minute": 580
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 20,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.32",
+     "source": "extractor",
+     "ms": 9016,
+     "repaired": false,
+     "deltas": 1,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 21,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 11,
+     "input_hash": "f40ecb87",
+     "input": "Basic Attack → Ditch Serpent A"
+    }
+   },
+   {
+    "t": "encounter.updated",
+    "d": {
+     "encounter": {
+      "id": "enc.t10",
+      "phase": "ACTIVE",
+      "round": 3,
+      "order": [
+       "mon.ditch_serpent_1",
+       "pc"
+      ],
+      "turn_index": 1,
+      "current": "pc",
+      "combatants": {
+       "pc": {
+        "id": "pc",
+        "name": "Alaric",
+        "side": "pc",
+        "model": "character",
+        "fixed": {
+         "level": 1,
+         "rank": "F",
+         "class": "mage",
+         "stats": {
+          "STR": 5,
+          "VIT": 5,
+          "AGI": 5,
+          "INT": 6,
+          "PER": 5,
+          "WIL": 6
+         },
+         "max_hp": 80,
+         "max_mp": 72,
+         "max_sta": 100,
+         "atk": 0,
+         "matk": 10,
+         "def": 3,
+         "mdef": 4,
+         "init": 7,
+         "type": "normal",
+         "actions": {
+          "mage.basic_attack": {
+           "prof": 1,
+           "pp": 0
+          },
+          "mage.flame_lance": {
+           "prof": 1,
+           "pp": 0
+          },
+          "mage.arcane_wave": {
+           "prof": 1,
+           "pp": 0
+          }
+         },
+         "weapon_family": "focus",
+         "temperament": null,
+         "sapient": true
+        },
+        "current": {
+         "hp": 70,
+         "mp": 72,
+         "sta": 100,
+         "ammo": {},
+         "band": null,
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        }
+       },
+       "mon.ditch_serpent_1": {
+        "id": "mon.ditch_serpent_1",
+        "name": "Ditch Serpent A",
+        "side": "hostile",
+        "model": "creature",
+        "fixed": {
+         "level": 1,
+         "rank": "F",
+         "type": "normal",
+         "body_plan": "Serpent / snake-like",
+         "max_hp": 20,
+         "atk": 8,
+         "def": 0,
+         "mdef": 1,
+         "init": 11,
+         "attack": {
+          "name": "Bite",
+          "damage_type": "physical",
+          "range": "ENGAGED"
+         },
+         "temperament": "defensive",
+         "sapient": false,
+         "defeat_xp": 60
+        },
+        "current": {
+         "hp": 0,
+         "band": "ENGAGED",
+         "cover": "none",
+         "effects": [],
+         "defeated": true,
+         "escaped": false,
+         "surrendered": false
+        },
+        "label": "Ditch Serpent A"
+       }
+      },
+      "pc_rank": "F",
+      "pending_xp": 60,
+      "defeated": [
+       "mon.ditch_serpent_1"
+      ],
+      "escaped": [],
+      "trigger": {
+       "actor": "pc",
+       "target": "mon.ditch_serpent_1",
+       "skill": "mage.basic_attack",
+       "move": null,
+       "move_target": null
+      },
+      "log": [
+       {
+        "round": 1,
+        "actor": "mon.ditch_serpent_1",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "move": {
+         "bands": 1,
+         "from": "SHORT",
+         "to": "ENGAGED"
+        },
+        "skill_name": "Bite",
+        "raw": 8,
+        "raw_text": "natural attack Raw = ATK 8",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 8,
+          "defense": 3,
+          "post_def": 5,
+          "variance": 0.97,
+          "final": 5,
+          "absorbed": 0,
+          "hp_before": 80,
+          "hp_after": 75,
+          "steps": [
+           "Raw 8",
+           "DEF 3: max(8-3, 8×0.10) = 5",
+           "×0.97 variance = 4.85",
+           "round once = 5"
+          ]
+         }
+        ]
+       },
+       {
+        "round": 1,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.ditch_serpent_1",
+        "opening": false,
+        "skill": "mage.basic_attack",
+        "skill_name": "Basic Attack",
+        "raw": 21.5,
+        "raw_text": "4 + INT 6×1.25 + MATK 10 = 21.5",
+        "strikes": [
+         {
+          "target": "mon.ditch_serpent_1",
+          "power": 21.5,
+          "defense": 1,
+          "post_def": 20.5,
+          "variance": 0.94,
+          "final": 19,
+          "absorbed": 0,
+          "hp_before": 20,
+          "hp_after": 1,
+          "steps": [
+           "Raw 21.5",
+           "MDEF 1: max(21.5-1, 21.5×0.10) = 20.5",
+           "×0.94 variance = 19.27",
+           "round once = 19"
+          ]
+         }
+        ]
+       },
+       {
+        "round": 2,
+        "actor": "mon.ditch_serpent_1",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "skill_name": "Bite",
+        "raw": 8,
+        "raw_text": "natural attack Raw = ATK 8",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 8,
+          "defense": 3,
+          "post_def": 5,
+          "variance": 1.02,
+          "final": 5,
+          "absorbed": 0,
+          "hp_before": 75,
+          "hp_after": 70,
+          "steps": [
+           "Raw 8",
+           "DEF 3: max(8-3, 8×0.10) = 5",
+           "×1.02 variance = 5.1",
+           "round once = 5"
+          ]
+         }
+        ]
+       },
+       {
+        "round": 2,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.ditch_serpent_1",
+        "opening": false,
+        "skill": "mage.basic_attack",
+        "skill_name": "Basic Attack",
+        "raw": 21.5,
+        "raw_text": "4 + INT 6×1.25 + MATK 10 = 21.5",
+        "strikes": [
+         {
+          "target": "mon.ditch_serpent_1",
+          "power": 21.5,
+          "defense": 1,
+          "post_def": 20.5,
+          "variance": 0.95,
+          "final": 19,
+          "absorbed": 0,
+          "hp_before": 1,
+          "hp_after": 0,
+          "steps": [
+           "Raw 21.5",
+           "MDEF 1: max(21.5-1, 21.5×0.10) = 20.5",
+           "×0.95 variance = 19.475",
+           "round once = 19"
+          ],
+          "defeated": true
+         }
+        ],
+        "pending_xp_added": 60
+       }
+      ],
+      "opening": null,
+      "started": {
+       "turn": 10,
+       "minute": 580
+      },
+      "intents": {},
+      "ambush": false,
+      "ambush_reason": "target awareness: unknown -> no Ambush; the trigger action waits for Alaric's Turn",
+      "round_marker": 3.01,
+      "pp": {
+       "used": {
+        "mage.basic_attack": "an attack on a foe"
+       },
+       "wait": null,
+       "threatened": true,
+       "trial": {
+        "start": 100,
+        "low": 87,
+        "foes": [
+         "mon.ditch_serpent_1"
+        ],
+        "taken": {
+         "physical": 10,
+         "magical": 0
+        }
+       },
+       "guarding": null,
+       "last": "mage.basic_attack",
+       "answer": "mage.basic_attack",
+       "offense": {
+        "mage.basic_attack": true
+       },
+       "marks": {
+        "mage.basic_attack": [
+         "riposte"
+        ]
+       }
+      },
+      "trigger_done": true,
+      "career": {
+       "damage": {
+        "mon.ditch_serpent_1": 20
+       },
+       "personal": {
+        "mon.ditch_serpent_1": 20
+       }
+      }
+     }
+    },
+    "rng_to": 5
+   },
+   {
+    "t": "entity.status",
+    "d": {
+     "id": "mon.ditch_serpent_1",
+     "status": "dead"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.mon.ditch_serpent_1.status.t11",
+      "s": "mon.ditch_serpent_1",
+      "p": "status",
+      "o": "dead",
+      "since": {
+       "turn": 11,
+       "minute": 580
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.9,
+      "hard": true,
+      "source": {
+       "kind": "engine",
+       "encounter": "enc.t10"
+      }
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "pc",
+     "about": "f.mon.ditch_serpent_1.status.t11",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 11,
+     "minute": 580
+    }
+   },
+   {
+    "t": "xp.changed",
+    "d": {
+     "id": "pc",
+     "xp": 60,
+     "amount": 60,
+     "reason": "Combat XP (Ditch Serpent A 60)"
+    }
+   },
+   {
+    "t": "skill.progress",
+    "d": {
+     "id": "pc",
+     "skill": "mage.basic_attack",
+     "name": "Basic Attack",
+     "gained": 18,
+     "from": {
+      "prof": 1,
+      "pp": 0
+     },
+     "to": {
+      "prof": 1,
+      "pp": 18
+     },
+     "need": 50,
+     "why": "an attack on a foe in enc.t10",
+     "key": "fight:enc.t10:mage.basic_attack"
+    }
+   },
+   {
+    "t": "growth.noted",
+    "d": {
+     "fight": "enc.t10",
+     "marks": {
+      "mage.basic_attack": {
+       "prof": 1,
+       "patterns": [
+        "riposte"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "t": "career.recorded",
+    "d": {
+     "source": "fight:enc.t10",
+     "stats": {
+      "fights_won": 1,
+      "foes_defeated": 1,
+      "stronger_defeated": 0,
+      "extraordinary_wins": 0
+     },
+     "feats": [],
+     "style": {
+      "Arcane": 1,
+      "offense": 1
+     }
+    }
+   },
+   {
+    "t": "encounter.ended",
+    "d": {
+     "id": "enc.t10",
+     "summary": {
+      "defeated": [
+       "mon.ditch_serpent_1"
+      ],
+      "escaped": [],
+      "xp_awarded": 60,
+      "pc_dead": false,
+      "pc_escaped": false,
+      "pp": [
+       {
+        "skill": "mage.basic_attack",
+        "gained": 18,
+        "from": {
+         "prof": 1,
+         "pp": 0
+        },
+        "to": {
+         "prof": 1,
+         "pp": 18
+        },
+        "need": 50
+       }
+      ],
+      "noted": {
+       "skills": [
+        "mage.basic_attack"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.enc.t10",
+      "turn": 11,
+      "minute": 580,
+      "text": "Fight at culvert where the ditch deepens: {pc} (Basic Attack) vs the wedge-shaped mud-brown head with high-se — killed.",
+      "who": [
+       "pc",
+       "mon.ditch_serpent_1"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "culvert where the ditch deepens",
+      "importance": 7,
+      "kind": "combat",
+      "fight": {
+       "allies": [],
+       "foes": [
+        "mon.ditch_serpent_1"
+       ],
+       "bosses": [],
+       "fates": {
+        "mon.ditch_serpent_1": "died"
+       },
+       "pc_dead": false,
+       "fate_at": {
+        "mon.ditch_serpent_1": 3
+       }
+      }
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.ditch_serpent_1",
+     "set": {
+      "looted": "enc.t10"
+     }
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.loot.ditch_serpent.skin.f",
+      "name": "F-Rank Ditch Serpent Skin",
+      "kind": "resource",
+      "stack": true,
+      "qty": 1,
+      "unit": null,
+      "holder": {
+       "entity": "pc"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 11,
+       "how": "loot",
+       "encounter": "enc.t10"
+      },
+      "rank": "F",
+      "level": 1,
+      "material": "skin",
+      "species": "Ditch Serpent",
+      "anchor": "serpent",
+      "value_cp": 6
+     }
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.loot.ditch_serpent.fang.f",
+      "name": "F-Rank Ditch Serpent Fang",
+      "kind": "resource",
+      "stack": true,
+      "qty": 1,
+      "unit": null,
+      "holder": {
+       "entity": "pc"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 11,
+       "how": "loot",
+       "encounter": "enc.t10"
+      },
+      "rank": "F",
+      "level": 1,
+      "material": "fang",
+      "species": "Ditch Serpent",
+      "anchor": "serpent",
+      "value_cp": 2
+     }
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "combat",
+      "started": null,
+      "records": [
+       {
+        "round": 2,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.ditch_serpent_1",
+        "opening": false,
+        "skill": "mage.basic_attack",
+        "skill_name": "Basic Attack",
+        "raw": 21.5,
+        "raw_text": "4 + INT 6×1.25 + MATK 10 = 21.5",
+        "strikes": [
+         {
+          "target": "mon.ditch_serpent_1",
+          "power": 21.5,
+          "defense": 1,
+          "post_def": 20.5,
+          "variance": 0.95,
+          "final": 19,
+          "absorbed": 0,
+          "hp_before": 1,
+          "hp_after": 0,
+          "steps": [
+           "Raw 21.5",
+           "MDEF 1: max(21.5-1, 21.5×0.10) = 20.5",
+           "×0.95 variance = 19.475",
+           "round once = 19"
+          ],
+          "defeated": true
+         }
+        ],
+        "pending_xp_added": 60
+       }
+      ],
+      "illegal": null,
+      "next": null,
+      "board": {
+       "round": 3,
+       "order": [
+        {
+         "id": "mon.ditch_serpent_1",
+         "init": 11
+        },
+        {
+         "id": "pc",
+         "init": 7
+        }
+       ],
+       "hp": [
+        {
+         "id": "mon.ditch_serpent_1",
+         "hp": 0,
+         "max": 20,
+         "state": "defeated",
+         "band": "ENGAGED",
+         "cover": "none"
+        },
+        {
+         "id": "pc",
+         "hp": 70,
+         "max": 80,
+         "state": null
+        }
+       ],
+       "labels": {
+        "mon.ditch_serpent_1": "Ditch Serpent A"
+       },
+       "pc": {
+        "mp": 72,
+        "max_mp": 72,
+        "sta": 100,
+        "max_sta": 100,
+        "arrows": 0
+       }
+      },
+      "ended": {
+       "defeated": [
+        "mon.ditch_serpent_1"
+       ],
+       "escaped": [],
+       "xp_awarded": 60,
+       "pc_dead": false,
+       "pc_escaped": false,
+       "pp": [
+        {
+         "skill": "mage.basic_attack",
+         "gained": 18,
+         "from": {
+          "prof": 1,
+          "pp": 0
+         },
+         "to": {
+          "prof": 1,
+          "pp": 18
+         },
+         "need": 50
+        }
+       ],
+       "noted": {
+        "skills": [
+         "mage.basic_attack"
+        ]
+       }
+      },
+      "levelups": [],
+      "loot": [
+       "F-Rank Ditch Serpent Skin ×1",
+       "F-Rank Ditch Serpent Fang ×1"
+      ],
+      "booked": {
+       "registration": false,
+       "grants": [
+        "F-Rank Ditch Serpent Skin",
+        "F-Rank Ditch Serpent Fang"
+       ],
+       "turnIns": [],
+       "accepted": []
+      },
+      "c": true
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 22,
+  "user": false,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t8.1",
+      "text": "Drag marks run both ways along the bank and the churned mud does not stop at the culvert: the ditch serpents live here in numbers.",
+      "kind": "sign",
+      "status": "open",
+      "since": {
+       "turn": 8,
+       "minute": 575
+      },
+      "updated": {
+       "turn": 11,
+       "minute": 580
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 16
+      },
+      "at": "loc.ashbridge.verge",
+      "recall_at": "loc.ashbridge.verge"
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.32",
+     "source": "extractor",
+     "ms": 10996,
+     "repaired": false,
+     "deltas": 1,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 23,
+  "user": true,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 12,
+     "input_hash": "40ae2cd2",
+     "input": "*i continue looking for more*"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.6",
+     "source": "json",
+     "ms": 6018,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "activity",
+       "kind": "search",
+       "what": "more ditch serpents along the ditch",
+       "minutes": null,
+       "until": null,
+       "quote": "i continue looking for more",
+       "learn": null,
+       "teacher": null,
+       "tags": null,
+       "aspects": null,
+       "material": null,
+       "watch": null,
+       "shelter": null
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "check.recorded",
+    "d": {
+     "what": "more ditch serpents along the ditch",
+     "stat": "PER",
+     "actor": 5,
+     "opposition": 6,
+     "chance": 45.45,
+     "roll": 6,
+     "success": true,
+     "claimed": true,
+     "by": "engine",
+     "seq": 1,
+     "search": true,
+     "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+     "focus": [
+      "more",
+      "ditch",
+      "serpents",
+      "along"
+     ],
+     "found": null,
+     "sig": ""
+    },
+    "rng_to": 6
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "activity",
+     "status": "authorized",
+     "cap": 120,
+     "quote": "i continue looking for more"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. SEARCHES more ditch serpents along the ditch for a while. SEARCH CHECK (PER 5 vs 6): 45.45% (d100 6) → SUCCESS — reveal a concrete discovery, encounter or actionable lead; a teaser-only answer is not a resolved search."
+      ],
+      "extra": [
+       "SEARCHES — more ditch serpents along the ditch around public roadside verge outside Ashbridge: it may lead him to one place of it out in the open; no other settlement, Dungeon or known place elsewhere."
+      ],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "activity",
+        "status": "authorized",
+        "cap": 120,
+        "quote": "i continue looking for more"
+       }
+      ],
+      "expected_keys": {
+       "1": "activity"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": true,
+       "take": [],
+       "takeNames": {},
+       "local": [
+        {
+         "seq": 1,
+         "relation": "search",
+         "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+         "scope": "loc.ashbridge.verge",
+         "search": {
+          "seq": 1,
+          "what": "more ditch serpents along the ditch"
+         }
+        }
+       ],
+       "gather": true,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "sought": [
+         {
+          "population": "loc.ashbridge.verge"
+         }
+        ],
+        "hunts": [
+         {
+          "population": "loc.ashbridge.verge",
+          "hunt": "quest.thin_the_ditch_serpents_by_the_verge"
+         }
+        ],
+        "eligible": false,
+        "reason": "sought"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [
+       {
+        "what": "more ditch serpents along the ditch",
+        "stat": "PER",
+        "actor": 5,
+        "opposition": 6,
+        "chance": 45.45,
+        "roll": 6,
+        "success": true,
+        "claimed": true,
+        "by": "engine",
+        "seq": 1,
+        "search": true,
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "focus": [
+         "more",
+         "ditch",
+         "serpents",
+         "along"
+        ],
+        "found": null,
+        "sig": ""
+       }
+      ],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 24,
+  "user": false,
+  "build": "4.3.0-c.6.6.286",
+  "events": [
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 10,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": "loc.ashbridge.verge",
+      "seq": 2,
+      "type": "creature.new",
+      "ref": "mon.ditch_serpent_2",
+      "species": "ditch serpent",
+      "across": "a big mud-brown length of it, coils heaped on the flattened mud, head resting on the bank",
+      "anchor": "serpent",
+      "desc": [
+       "thicker through than the first, sunning in the shallows at the pool's edge"
+      ],
+      "count": 1,
+      "present": true,
+      "band": "MEDIUM",
+      "stronger": true,
+      "threat": null,
+      "population": "loc.ashbridge.verge",
+      "life_stage": "adult",
+      "bands": null,
+      "cluster": null,
+      "more": null,
+      "armed": null,
+      "unseen": null
+     },
+     "rule": "scene_context",
+     "reason": "the narrative setting is not the location reached at this step"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": "loc.ashbridge.verge",
+      "seq": 3,
+      "type": "aware",
+      "who": "mon.ditch_serpent_2",
+      "level": "unaware",
+      "evidence": "It had not yet marked him",
+      "scope": null
+     },
+     "rule": "scene_context",
+     "reason": "the narrative setting is not the location reached at this step"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 4,
+      "type": "thread.change",
+      "id": "thread.t8.1"
+     },
+     "rule": "thread_change",
+     "reason": "only a listed open request or plan changes (by its id)"
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t8.1",
+      "text": "Drag marks run both ways along the bank and show plainly where the serpent's neighbors come and go at the wider pool east of the culvert",
+      "kind": "sign",
+      "status": "open",
+      "since": {
+       "turn": 8,
+       "minute": 575
+      },
+      "updated": {
+       "turn": 12,
+       "minute": 590
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 16
+      },
+      "at": "loc.ashbridge.verge",
+      "recall_at": "loc.ashbridge.verge"
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t12.m24.ep",
+      "turn": 12,
+      "minute": 590,
+      "text": "culvert where the ditch deepens: {pc}: \"*i continue looking for more*\"",
+      "who": [
+       "pc"
+      ],
+      "about": [],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "culvert where the ditch deepens",
+      "importance": 2,
+      "kind": "episode",
+      "msg": 24
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 12,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 1,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.32",
+     "source": "extractor",
+     "ms": 27766,
+     "repaired": false,
+     "deltas": 4,
+     "rejected": 3
+    }
+   }
+  ]
+ }
+]

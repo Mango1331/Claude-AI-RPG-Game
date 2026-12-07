@@ -4,7 +4,7 @@
 
 [Unabhängiger GPT-Runreview](REVIEW.md) · [Spielerfeedback und Abgrenzung](USER_FEEDBACK_REVIEW.md) · [Quellenmanifest](manifest.json).
 
-**Archivstatus: Teilarchiv.** GPT hat alle vier bereitgestellten Dateien lokal vollständig gelesen und verglichen. Feedback, Review und Manifest liegen auf main. Chat, Eventexport und vollständiges ST-Log sind in einem geprüften ZIP-Importpaket vorbereitet, aber noch nicht remote abgelegt. Direkter Git-Zugriff aus dem Dateicontainer scheitert an DNS. Beim Import ausschließlich die Dateien des Manifests in diesen Runordner übernehmen, Prüfsummen prüfen und diesen Status aktualisieren. Kein zweiter Run; kein erneuter Upload von bereits archivierten Ereignissen als neue Stichprobe.
+**Archivstatus: vollständig (07.12.2026).** Alle vier Originale liegen in [`originals/`](originals/): [Chat](originals/chat.jsonl), [Eventexport](originals/events.json), [ST-Log](originals/st_log_01.txt), [Feedback](originals/feedback.txt). Claude hat die Uploads importiert und alle Prüfsummen gegen das [Manifest](manifest.json) nachgerechnet; Chat, Eventexport und Feedback byteidentisch, ST-Log nach UTF-8/LF mit einer offengelegten Redaktion des Windows-Benutzernamens (Zeile 1). Kein zweiter Run, keine doppelte Erfassung.
 
 Produktreferenz `bcfd7a58`, Engine 4.3.0-c.6.6.286 (lokaler exakter SHA nicht nachgewiesen), Planner plan-c0.6, Extractor extract-5.32, Erzählervertrag .282, Lorebook v0.14 nach Inhalt der tatsächlich gesendeten Prompts, ST 1.19.1, GLM-5.3-Flash low. Der separate Lorebook-Endkandidat `d847e975` ist **nicht** der getestete Stand.
 

@@ -170,8 +170,16 @@ test('a consumable is used up, a tool is not; the take of nothing uses nothing',
     let s = g.state();
     const offer = Object.values(s.offers).find((x) => x.status === 'open' && !x.canon);
     assert.deepEqual(offer.lines.map((l) => l.price_cp), [3, 20], 'the words, not the number: two silver is 20 cp');
-    await say(g, '*i buy two flasks and the rope*', { type: 'offer.accept', offer: offer.id, lines: ['l1', 'l2'], qty: null, quote: 'i buy two flasks and the rope' });
+    const purse = s.entities.pc.sheet.coin_cp;
+    const tooMany = await say(g, '*i buy two flasks and the rope*', { type: 'offer.accept', offer: offer.id, lines: ['l1', 'l2'], qty: null, quote: 'i buy two flasks and the rope' });
+    assert.equal(tooMany.action, 'panels');
+    assert.match(tooMany.panels.join(' '), /CLARIFY/);
+    assert.equal(g.state().offers[offer.id].status, 'open');
+    assert.equal(g.state().entities.pc.sheet.coin_cp, purse);
+    assert.equal(pcHeld(g.state(), /oil flask|coil of rope/).length, 0);
+    await say(g, '*i buy one flask and the rope*', { type: 'offer.accept', offer: offer.id, lines: ['l1', 'l2'], qty: null, quote: 'i buy one flask and the rope' });
     await g.reply('He pays.', { expected: {}, deltas: [] });
+    assert.equal(g.state().entities.pc.sheet.coin_cp, purse - 23);
     s = g.state();
     const rope = pcHeld(s, /rope/)[0];
     const oil = pcHeld(s, /\boil\b/)[0];

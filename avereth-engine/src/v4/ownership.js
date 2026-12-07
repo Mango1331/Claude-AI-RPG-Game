@@ -16,6 +16,7 @@ export const STATE_KINDS = {
     'pc.vitals': { owner: 'combat', engine: true, about: "Alaric's HP, MP, STA and life" },
     'pc.progress': { owner: 'progression', engine: true, about: "Alaric's XP, level, stats, Skills, his creation" },
     // Patch 9B-1: the campaign's dynamic Skill definitions (skill.defined), the engine's alone
+    search: { owner: 'world', engine: true, about: 'authorized search checks and their resolved outcomes' },
     skills: { owner: 'progression', engine: true, about: 'dynamic Skill and Passive definitions of this campaign (src/skills.js, src/passives.js)' },
     party: { owner:'party', engine:true, about:'voluntary party agreements and membership' },
     'pc.location': { owner: 'movement', engine: false, about: 'where Alaric is (his go, or an arrival the story shows)' },
@@ -88,6 +89,7 @@ export function eventKind(e, s = null) {
         case 'knowledge.gained': case 'claim.created': return 'knowledge';
         case 'relation.set': case 'relation.changed': return 'relations';
         case 'memory.recorded': return 'memory';
+        case 'check.recorded': return d.search ? 'search' : 'audit';
         case 'search.quarry': return 'search';
         case 'thread.set': return 'threads';
         case 'time.advanced': return 'time';
@@ -182,6 +184,7 @@ export function stateRegions(s) {
         'pc.vitals': j([sh.hp, sh.mp, sh.sta, status]),
         'pc.progress': j([sh.level, sh.class, sh.stats, sh.skills, sh.skill_history ?? null, sh.evolution ?? null, sh.class_history ?? null, s.career ?? null, sh.passives, sh.passive_history ?? null, sh.xp, sh.free_points, s.creation, s.pp_keys, s.growth ?? null]),
         skills: j([s.skill_defs, s.passive_defs]),
+        search: j(s.searches),
         'pc.location': j([s.scene?.location, s.scene?.place, s.scene?.at, location, at]),
         entities: j([Object.entries(s.entities || {}).filter(([id]) => id !== 'pc'), pcRest]),
         scene: j([s.scene?.present, s.scene?.positions, s.scene?.awareness, s.scene?.concealed, s.scene?.relevant, s.scene?.threats, s.scene?.since, s.social ?? null,Object.values(s.party?.members || {}).filter(m=>m.lastSeen).map(m=>[m.who,m.lastSeen])]),
@@ -233,7 +236,7 @@ export const DELTA_WRITES = {
     // Patch 8: and counts a new part of a Living Dungeon toward its level (dungeons)
     // .286 (OPT D2): and books the search of the place his way went to, held for his arrival there (its contract thing's binding:
     // anchors, through the conditional gate)
-    arrive: { writes: ['features', 'pc.location', 'scene', 'entities', 'places', 'quests', 'trade', 'knowledge', 'facts', 'memory', 'objects'], gates: { party:'conditional', 'pc.vitals': 'conditional', dungeons: 'dungeon.part', intents: 'player.goal', 'quest.status': 'conditional', 'pc.coin': 'conditional', 'pc.progress': 'conditional', 'pc.inventory': 'conditional', 'guild.standing': 'conditional', 'guild.board': 'conditional', anchors: 'conditional' } },
+    arrive: { writes: ['features', 'pc.location', 'scene', 'entities', 'places', 'quests', 'trade', 'knowledge', 'facts', 'memory', 'objects'], gates: { search:'conditional', party:'conditional', 'pc.vitals': 'conditional', dungeons: 'dungeon.part', intents: 'player.goal', 'quest.status': 'conditional', 'pc.coin': 'conditional', 'pc.progress': 'conditional', 'pc.inventory': 'conditional', 'guild.standing': 'conditional', 'guild.board': 'conditional', anchors: 'conditional' } },
     'person.new': { writes: ['entities', 'scene', 'facts', 'places', 'knowledge'], gates: { skills: 'npc.signature' } },
     'person.named': { writes: ['entities'] },
     // Patch 8: a creature of the encounter the engine placed ahead is that slot's individual (dungeons)

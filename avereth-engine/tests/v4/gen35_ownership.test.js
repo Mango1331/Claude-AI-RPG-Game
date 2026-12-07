@@ -65,7 +65,7 @@ test('every delta type of the vocabulary declares what it may write; a gate only
     // 9B-1: and the campaign's dynamic Skill definitions; .281 Etappe 12, Fachplan G §2.5 / ENT-174: and the one anchor
     // stock of D and G, written only by the engine's anchor.* events)
     for (const [k, v] of Object.entries(STATE_KINDS)) assert.equal(typeof v.owner, 'string', k);
-    assert.deepEqual(Object.keys(STATE_KINDS).filter(engineOwned).sort(), ['anchors', 'combat','dungeons', 'guild.board', 'guild.standing', 'intents', 'party', 'pc.coin', 'pc.inventory', 'pc.progress', 'pc.vitals', 'quest.delivery', 'quest.status', 'skills']);
+    assert.deepEqual(Object.keys(STATE_KINDS).filter(engineOwned).sort(), ['anchors', 'combat','dungeons', 'guild.board', 'guild.standing', 'intents', 'party', 'pc.coin', 'pc.inventory', 'pc.progress', 'pc.vitals', 'quest.delivery', 'quest.status', 'search', 'skills']);
 });
 
 test('every event the reducers know belongs to exactly one declared kind (no game state hides as "audit")', () => {
@@ -80,6 +80,13 @@ test('every event the reducers know belongs to exactly one declared kind (no gam
     assert.equal(eventKind({ t: 'coin.changed', d: { id: 'pc' } }), 'pc.coin');
     assert.equal(eventKind({ t: 'object.created', d: { object: { holder: { entity: 'pc' } } } }), 'pc.inventory');
     assert.equal(eventKind({ t: 'object.created', d: { object: { holder: { entity: 'npc.bren' } } } }), 'objects');
+    assert.equal(eventKind({ t: 'check.recorded', d: { search:true } }), 'search');
+    assert.equal(eventKind({ t: 'check.recorded', d: {} }), 'audit');
+    const result = { t:'search.quarry', d:{} };
+    assert.equal(eventKind(result), 'search');
+    assert.match(ownershipViolation({kind:'delta', type:'thread'}, result), /does not own/);
+    assert.match(ownershipViolation({kind:'delta', type:'arrive'}, result), /without passing its gate conditional/);
+    assert.equal(ownershipViolation({kind:'delta', type:'arrive', granted:new Set(['conditional'])}, result), null);
     const s = { objects: { 'obj.x': { holder: { entity: 'pc' } } }, quests: { 'quest.g': { kind: 'guild_contract' }, 'quest.p': { kind: 'private' } } };
     assert.equal(eventKind({ t: 'object.moved', d: { id: 'obj.x', to: { entity: 'npc.bren' } } }, s), 'pc.inventory', 'what leaves his hands is his inventory');
     assert.equal(eventKind({ t: 'quest.status', d: { id: 'quest.g' } }, s), 'quest.status');

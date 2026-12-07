@@ -333,12 +333,23 @@ test('PULSE A5: someone present before follows the envelope as ever (no PULSE ru
 });
 
 test('PULSE A6 (§14/§16): sought contact only by an authorized/successful action and only where he actually is; the quiet road no longer blocks it after a confirmed arrival', () => {
-    const SOUGHT = (exposure) => ({ ...QUIET, exposure, sought: [{ population: 'loc.wood' }] });
+    const SOUGHT = exposure => ({ ...QUIET, exposure, ...(exposure === 'travel'
+        ? { sought_at: [{ population:'loc.wood', at:'loc.wood.glade', go:1 }] }
+        : { sought: [{ population:'loc.wood' }] }) });
     // (1) on the way, not arrived: the habitat's boar cannot be booked here at all / is no exception
     const way = apply(withAuth(world(), SOUGHT('travel'), { road: 'quiet' }), [boar('boar'), { type: 'hostile', by: ['boar'] }], 'A boar bursts out and charges him.');
     assert.equal(way.state.encounter, null);
     assert.ok(way.rejected.some((r) => ['population', 'road'].includes(r.rule)), JSON.stringify(way.rejected));
     assert.ok(!Object.values(way.state.entities).some((e) => e.kind === 'creature' && e.population_at === 'loc.wood' && way.state.scene.present.includes(e.id) && way.state.encounter), 'no ambush on the way');
+    // A real member of the same population can already be present elsewhere in the habitat.
+    // The later GO grants no exception for its attack at that earlier place.
+    const short = withAuth(world(), SOUGHT('travel'), {road:'quiet', gos:[{seq:1,to:'loc.wood.glade'}]});
+    short.scene.at = 'loc.wood';
+    const before = apply(short, [boar('boar'), {type:'hostile', by:['boar']}], 'A boar charges before he gets to the glade.');
+    assert.equal(before.state.scene.at, 'loc.wood');
+    assert.ok(Object.values(before.state.entities).some(e=>e.population_at === 'loc.wood'));
+    assert.equal(before.state.encounter, null);
+    assert.ok(before.rejected.some(r=>r.rule === 'road'));
     // (2) arrival confirmed in this reply, then the sought boar: allowed before the road rule
     const s2 = withAuth(world(), SOUGHT('travel'), { road: 'quiet', gos: [{ seq: 1, to: 'loc.wood.glade', name: 'Oak glade' }] });
     const arrive = apply(s2, [{ type: 'arrive', at: 'loc.wood.glade', with: null, forced_by: null }, boar('boar'), { type: 'hostile', by: ['boar'] }],
@@ -391,13 +402,19 @@ test('PULSE A6: the seeking is registered only by what the engine authorized or 
     s.places['loc.wood.glade'] = { id: 'loc.wood.glade', name: 'Oak glade', kind: 'site', parent: 'loc.wood', realm: REALM, tags: [] };
     // a GO to the habitat, authorized: sought (it is the leg as well); a refused GO beside it adds nothing
     const t = turn(s, [GO('loc.nowhere', 'to nowhere'), GO('loc.wood', 'I head into the Hartwood to hunt boar')]);
-    assert.deepEqual(t.pulse.sought, [{ population: 'loc.wood' }]);
+    assert.deepEqual(t.pulse.sought_at, [{ population:'loc.wood', at:'loc.wood', go:2 }]);
+    assert.equal(t.pulse.sought, undefined);
     // a place below the habitat is no hunt by itself; it is within a hunt he has taken on
-    assert.equal(turn(s, [GO('loc.wood.glade', 'I walk to the oak glade')]).pulse.sought, undefined);
+    const walk = turn(s, [GO('loc.wood.glade', 'I walk to the oak glade')]);
+    assert.equal(walk.pulse.sought_at, undefined);
+    assert.equal(walk.pulse.sought, undefined);
     const hunting = clone(s);
     hunting.quests['quest.boar'] = { id: 'quest.boar', status: 'active', taker: 'pc', title: 'Boar cull', hunt: { at: 'loc.wood', age: 'adult' }, objectives: [{ verb: 'DEFEAT', what: 'wild boar', qty: 2 }] };
-    assert.deepEqual(turn(hunting, [GO('loc.wood.glade', 'I walk to the oak glade')]).pulse.sought, [{ population: 'loc.wood' }]);
+    const toHunt = turn(hunting, [GO('loc.wood.glade', 'I walk to the oak glade')]);
+    assert.deepEqual(toHunt.pulse.sought_at, [{population:'loc.wood', at:'loc.wood.glade', go:1}]);
+    assert.equal(toHunt.pulse.sought, undefined);
     const refused = turn(s, [GO('loc.nowhere', 'to the boar wood')]);
+    assert.equal(refused.pulse.sought_at, undefined);
     assert.equal(refused.pulse.sought, undefined);
     // a failed search registers nothing; a successful one at the habitat does (and has no window: his seeking is the event)
     const x = clone(s); x.scene.at = 'loc.wood.glade';

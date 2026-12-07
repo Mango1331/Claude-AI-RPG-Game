@@ -1,3 +1,4 @@
+import { findIndividual, quarryTrail, reportedQuarry } from './quarry.js';
 import { formatCoin } from '../economy.js';
 import { recordWork, vestQuest } from '../party_rewards.js';
 import { following, partyDecision, bindPartyEquipment } from '../party.js';
@@ -954,7 +955,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // actively sought this turn (an authorized GO or a successful search, §5.8), at the place he actually reached:
         // it follows the envelope as ever, before any road or window rule. Whoever was there before is not touched.
         if (pulse?.governs && (bornHere.has(id) || pulseArrivedNpcs.has(id)) && !s.encounter && !aheadBorn.has(id)) {
-            if (!soughtMatch(s, content, [...(pulse.sought || []), ...(pulse.hunts || [])], id)) {
+            const reached = (pulse.sought_at || []).filter(x => lineage(s, s.scene.at).includes(x.at) && (x.search != null
+                ? conditionals.some(k => k.kind === 'search' && k.seq === x.search && k.done) : reachedGoals.has(String(x.go))));
+            if (!soughtMatch(s, content, [...(pulse.sought || []), ...(pulse.hunts || []), ...reached], id)) {
                 const g = s.entities[id].group || (s.entities[id].kind === 'npc' ? 'people' : id);
                 if (!(pulse.open && pulse.kind === 'danger' && (!pulseHostile.size || pulseHostile.has(g)))) {
                     const travel = pulse.exposure === 'travel';
@@ -2438,6 +2441,29 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 break;
             }
             case 'creature.new': {
+                const failed = (s.searches || []).find(c => c.turn === s.turn && c.at === s.scene.at && !c.success && c.quarry?.goal === 'individual');
+                if (failed && !pulse?.open && d.present !== false && d.population === failed.quarry.population && !s.scene.present.includes(idOf(d.ref))) {
+                    reject(d, 'hunt_contact', 'the failed search did not bring a new animal here');
+                    blockCreature(d);
+                    break;
+                }
+                const quarry = outcome.search_checks?.find(c => c.result?.kind === 'contact' && c.at === s.scene.at);
+                const animal = quarry && s.entities[quarry.result.ref];
+                if (animal && s.scene.present.includes(animal.id) && (d.ref === animal.id || d.population === animal.population_at
+                    || normText(d.species) === normText(animal.species))) {
+                    const identity = creatureContract(s, content, s.scene.at, d);
+                    const referred = idOf(d.ref);
+                    if (d.present === false || identity.why || identity.population !== animal.population_at || d.count !== 1 || d.more
+                        || d.life_stage !== animal.life_stage || normText(d.species) !== normText(animal.species)
+                        || (s.entities[referred] && referred !== animal.id)) {
+                        reject(d, 'hunt_contact', 'the resolved search already identified one particular animal here');
+                        blockCreature(d);
+                    } else {
+                        refs.set(normText(d.ref), animal.id);
+                        namedHere.add(animal.id);
+                    }
+                    break;
+                }
                 const interior = trueDungeonOf(s,s.scene.at);
                 const reserved = thresholdSlot(s);
                 // An across report can identify the reserved group by its ref, or
@@ -3492,6 +3518,26 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             emit({t:'scene.left',d:{id}});
         }
     }
+    // Query only the evidence produced at this visit; a separate way or an
+    // unexecuted destination search cannot grant a discovery at the starting place.
+    const quarryChecks = (outcome.search_checks || []).filter(c => c.quarry && c.success && !c.result);
+    if (quarryChecks.length === 1 && outcome.search_checks.length === 1) {
+        const c = quarryChecks[0];
+        const held = conditionals.find(k => k.kind === 'search' && k.seq === c.seq);
+        const here = s.scene.at === c.at && (held ? held.done : !(auth.gos || []).length);
+        if (here && !travel.some(x => !x.ok || x.cut)) {
+            const since = events.findLastIndex(e => e.t === 'scene.moved' && e.d.at);
+            const visit = events.slice(since + 1);
+            const observed = reportedQuarry(s, content, c.quarry, visit);
+            const singleWay = held && (auth.gos || []).length === 1 && reachedGoals.get(String(auth.gos[0].seq)) === c.at;
+            const followed = local && approach?.mark && approach.seq < c.seq && !(auth.gos || []).length
+                && s.threads[approach.mark]?.kind === 'sign' && c.quarry.goal === 'individual';
+            const result = observed || (singleWay ? findIndividual(s, content, c.quarry, dice, emit)
+                : followed ? quarryTrail(s, c.quarry, emit) : null);
+            if (result) emit({ t:'search.quarry', d:{ seq:c.seq, turn:s.turn, at:c.at, result } });
+        }
+    }
+
     const localStealth = !!standStep && standStep.stealth && s.scene.present.some(id => id !== 'pc' && statusOf(s,id) !== 'dead');
     // Fachplan Reise/Ort/Szene §6.1 B (E1): his sneaking approach booked at the place it went to is checked there as a
     // sneaking way is at its end (the opposed Stealth check, observer awareness)

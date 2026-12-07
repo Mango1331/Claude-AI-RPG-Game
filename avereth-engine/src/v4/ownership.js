@@ -88,6 +88,7 @@ export function eventKind(e, s = null) {
         case 'knowledge.gained': case 'claim.created': return 'knowledge';
         case 'relation.set': case 'relation.changed': return 'relations';
         case 'memory.recorded': return 'memory';
+        case 'search.quarry': return 'search';
         case 'thread.set': return 'threads';
         case 'time.advanced': return 'time';
         case 'place.created': case 'place.updated': case 'link.set': return 'places';

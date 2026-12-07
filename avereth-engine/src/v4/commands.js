@@ -1,3 +1,4 @@
+import { chosenQuarry, findIndividual } from './quarry.js';
 import { knownRouteTarget } from './known_routes.js';
 
 /**
@@ -1336,7 +1337,8 @@ const HANDLERS = {
             return { status: 'authorized', line: `GOES — toward ${name}: on the way something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.${only}` };
         }
         // §5.8: what this authorized GO seeks (a local hunt exploration, a habitat, a hunt's place)
-        if (ctx.pulse) for (const x of goSought(s, go, c)) pulseSought(ctx, x);
+        if (ctx.pulse) for (const x of goSought(s, go, c))
+            pulseSought(ctx, x, go.to && go.to !== s.scene.at ? { at: go.to, go: c.seq } : null);
         // Patch 6: a hidden hazard at the place he goes into springs as he enters it (src/v4/features.js), the engine's roll;
         // review of 32c7d2c: booked only where the reply's arrival there is confirmed (a conditional of the arrival)
         // Patch 7: and one across the way he takes there (the tripwire on that doorway); review of a5035f0: a walk
@@ -1678,23 +1680,32 @@ const HANDLERS = {
             if (way) out(linkEvent({ ...way, hidden: false, found: { turn: s.turn, minute: s.clock.minute, how: 'search' } }));
             // what it found is found before the search is remembered: the place as this search left it (placeState)
             if (found) out(featureEvent({ ...found, hidden: false, found: { turn: s.turn, minute: s.clock.minute, how: 'search' }, history: [...(found.history || []), { turn: s.turn, minute: s.clock.minute, what: 'found by his search' }] }));
+            const quarry = !anchored && !found && !way && envx.c ? chosenQuarry(s, content, c, ctx, place) : null;
+            // A movement still to be resolved belongs to World. Nearby scenery is
+            // not a promise of contact at an unconfirmed destination.
+            const stationary = !there && !ctx.env.commands.some(a => a.type === 'go')
+                && ctx.env.commands.filter(a => a.type === 'activity').length === 1;
+            const resultHere = quarry && stationary && check.success ? findIndividual(s, content, quarry, envx.dice, emit) : null;
             const record = {
                 what: String(c.what || 'search the area').slice(0, 80), stat: 'PER', actor: check.actor_score,
                 opposition: check.opposition, chance: check.chance, roll: check.roll, success: check.success,
                 claimed: check.success, by: 'engine', seq: c.seq,
+                ...(quarry ? { quarry, ...(resultHere ? { result: resultHere } : {}) } : {}),
                 ...(envx.c ? { search: true, at: place, focus: keyOf(focus), found: found?.id || way?.id || anchored?.ref || null, sig: placeState(s, place) } : {}),
             };
             out({ t: 'check.recorded', d: record });
             ctx.searchChecks.push(record);
             if (held) ctx.conditionals.push({ seq: c.seq, kind: 'search', condition: 'arrive', at: place, events: held });
             // §5.8: only a search the engine resolved with success seeks a population or a contract's target
-            if (check.success && ctx.pulse) for (const x of searchSought(s, content, focus)) pulseSought(ctx, x);
+            if (check.success && ctx.pulse) for (const x of searchSought(s, content, focus, place))
+                pulseSought(ctx, x, there ? { at: place, search: c.seq } : null);
             const result = anchored
                 ? `SUCCESS — he finds ${anchored.name} (${anchored.ref}), the thing of the contract "${anchored.contract.title}": tell plainly what it is and where it lies here; he knows it now (taking it is his own decision)`
                 : way
                 ? `SUCCESS — he finds ${way.name || 'a hidden way'} (${way.id}), leading to ${placeName(s, otherEnd(way, place))}: tell plainly where it is and where it leads as far as he can see; he knows it now (going through it is his own decision)`
                 : found
                 ? `SUCCESS — he finds ${found.name} (${found.id}, a ${found.kind}${found.trigger ? ` that springs on ${found.trigger}` : ''}): tell plainly what it is and where; he knows it now`
+                : resultHere ? `SUCCESS — the quarry is in sight here (${resultHere.ref}). Its position is fixed; what he does next is his choice.`
                 : check.success
                     // Patch 8.4.1 (live 22.10.2026 05:43, turn 16): in a Living Dungeon a found foe would be the story's, not
                     // the engine's; there the search finds a thing, a way or a lead, never a foe

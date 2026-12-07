@@ -313,10 +313,13 @@ export function pulseReleaseLeg(ctx, go) {
  * §5.8: a contact he actively sought, registered only by a handler that authorized the GO or resolved the search with
  * success: {population: place id} or {contract: quest id}. Raw planner intent registers nothing.
  */
-export function pulseSought(ctx, entry) {
+export function pulseSought(ctx, entry, visit = null) {
     const P = ctx.pulse;
     if (!P || !entry) return;
-    if (!P.sought.some((x) => x.population === entry.population && x.contract === entry.contract)) P.sought.push(entry);
+    const seeks = visit ? (P.soughtAt ||= []) : P.sought;
+    const source = visit ? { ...entry, ...visit } : entry;
+    if (!seeks.some(x => x.population === source.population && x.contract === source.contract && x.go === source.go && x.search === source.search))
+        seeks.push(source);
 }
 
 /** The populations and contracts an authorized GO seeks: a local hunt exploration, a habitat, a hunt's place. */
@@ -826,7 +829,7 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
     // .281 GR1 (ENT-311): a travel window names the step of its leg (leg: its seq, as pulse.rolled does), the one leg of
     // the reply the world reads (world.js leg); until then the world took the message's first step out on the land
     const auth = { v: PULSE_VERSION, governs: P.governs, rolled: false, exposure: exposure.type, ...(exposure.type === 'travel' ? { leg: exposure.seq } : {}),
-        ...(P.sought.length ? { sought: P.sought } : {}), ...(hunts.length ? { hunts } : {}) };
+        ...(P.sought.length ? { sought: P.sought } : {}), ...(P.soughtAt?.length ? { sought_at: P.soughtAt } : {}), ...(hunts.length ? { hunts } : {}) };
     if (d) {
         Object.assign(auth, { rolled: true, eligible: true, frame: d.frame, phase: d.phase, p: d.p, roll: d.roll, misses: d.misses_before, open: d.open, kind: d.kind,
             ...(d.safety ? { safety: d.safety } : {}), ...(d.interrupt ? { interrupt: d.interrupt } : {}),

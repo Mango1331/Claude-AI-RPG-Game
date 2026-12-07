@@ -1426,6 +1426,11 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
     const { state } = fold;
     if (!parsed?.valid) {
         const events = extractionFailedEvents(error || 'no valid answer', ms);
+        const here = state.searches?.findLast(x => x.turn === state.turn && x.quarry);
+        const auth = state.last?.outcome?.auth;
+        if (errorKind !== 'engine' && here && !auth?.gos?.length && !auth?.local?.some(x => x.relation !== 'search')
+            && here.minute === state.clock.minute)
+            events.unshift({t:'time.advanced', d:{minutes:content.rules.time.engine_clock.go_min_same_settlement, why:'search'}});
         const view = errorKind === 'engine' ? {} : display(msg, content, state, { failed: `the extractor gave no valid answer (${String(error || 'no answer').slice(0, 80)})`, state }, hud);
         setRec(msg, { ...r, events, ...(errorKind === 'model' ? {continuation:{kind:'world_not_applied', reason: 'model'}} : {}), extraction: { status: 'failed', error_kind:errorKind, version: EXTRACTOR_VERSION, ms, repaired, ...(recovery ? { recovery } : {}), error: String(error || '').slice(0, 200), ...(calls.length ? { llm: calls } : {}) }, corrections: [FAILED_CORRECTION, ...(stillAt(state) ? [stillAt(state)] : [])], ...view });
         return { changed: true, applied: false, failed: error || 'no valid answer' };

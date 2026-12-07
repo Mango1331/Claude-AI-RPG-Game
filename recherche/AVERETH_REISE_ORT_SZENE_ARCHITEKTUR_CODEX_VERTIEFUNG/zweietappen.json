@@ -1,0 +1,112 @@
+{
+  "product": "0f3ef322",
+  "fixture": "tests/v4/fixtures/user24_originals.json.gz",
+  "basis": "synthetic T4 on archived User24 prefix",
+  "results": [
+    {
+      "mode": "complete",
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "status": "applied",
+      "location": "loc.glassmere.physikers_shop_on_tanners_row",
+      "locationAfterReload": "loc.glassmere.physikers_shop_on_tanners_row",
+      "bowlAt": "loc.glassmere.physikers_shop_on_tanners_row",
+      "bowlAtAfterReload": "loc.glassmere.physikers_shop_on_tanners_row",
+      "brenPresent": false,
+      "missed": [],
+      "rejected": [],
+      "dropped": {}
+    },
+    {
+      "mode": "missing_second_arrival",
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract",
+          "extract_repair"
+        ]
+      },
+      "status": "applied",
+      "location": "loc.glassmere.lantern_stone_sellers_shop",
+      "locationAfterReload": "loc.glassmere.lantern_stone_sellers_shop",
+      "bowlAt": "loc.glassmere.lantern_stone_sellers_shop",
+      "bowlAtAfterReload": "loc.glassmere.lantern_stone_sellers_shop",
+      "brenPresent": true,
+      "missed": [
+        "loc.glassmere.physikers_shop_on_tanners_row"
+      ],
+      "rejected": [
+        [
+          "person.new",
+          "ambient"
+        ],
+        [
+          "expected",
+          "arrival_evidence"
+        ]
+      ],
+      "dropped": {},
+      "nextTake": {
+        "calls": {
+          "plan": [
+            "plan"
+          ],
+          "extract": [
+            "extract"
+          ]
+        },
+        "locationAfterReload": "loc.glassmere.lantern_stone_sellers_shop",
+        "holderAfterReload": {
+          "entity": "pc"
+        }
+      }
+    },
+    {
+      "mode": "missing_with_explicit_scene",
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract",
+          "extract_repair"
+        ]
+      },
+      "status": "applied",
+      "location": "loc.glassmere.lantern_stone_sellers_shop",
+      "locationAfterReload": "loc.glassmere.lantern_stone_sellers_shop",
+      "bowlAt": null,
+      "bowlAtAfterReload": null,
+      "brenPresent": true,
+      "missed": [
+        "loc.glassmere.physikers_shop_on_tanners_row"
+      ],
+      "rejected": [
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "object.new",
+          "scene_context"
+        ],
+        [
+          "expected",
+          "arrival_evidence"
+        ]
+      ],
+      "dropped": {
+        "person.new": 1,
+        "object.new": 1
+      }
+    }
+  ]
+}

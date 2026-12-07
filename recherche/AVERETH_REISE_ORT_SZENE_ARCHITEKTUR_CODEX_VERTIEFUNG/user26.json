@@ -1,0 +1,1371 @@
+{
+  "product": "0f3ef322f27c564376176ebaa9c7a9d671284f9a",
+  "fixture": "testrun_10b/user-20261207-020724-286 (build .286, bcfd7a58): originals/chat.jsonl (M0-M24, without avatar paths) and the answers of originals/st_log_01.txt in request order",
+  "guildCases": {
+    "original": [
+      {
+        "at": "loc.ashbridge.guild_hall",
+        "present": [
+          "pc",
+          "npc.ashbridge_clerk"
+        ],
+        "targets": [
+          {
+            "id": "npc.ashbridge_clerk",
+            "label": "Clerk",
+            "band": "SHORT"
+          }
+        ],
+        "search": [],
+        "calls": {
+          "plan": [
+            "board"
+          ],
+          "extract": [
+            "extract"
+          ]
+        },
+        "rejected": [
+          [
+            "person.new",
+            "ambient"
+          ],
+          [
+            "person.new",
+            "ambient"
+          ],
+          [
+            "offer",
+            "guild_canon_price"
+          ]
+        ],
+        "extracted": "applied",
+        "endOpen": false,
+        "turnEnd": {
+          "at": "loc.ashbridge.guild_hall",
+          "atName": "Adventurers' Guild hall, Ashbridge",
+          "focus": null,
+          "missed": []
+        },
+        "corrections": [],
+        "nextWhere": "WHERE — Adventurers' Guild hall, Ashbridge (Ashbridge).",
+        "savedRoundTrip": true,
+        "membership": null,
+        "offers": [],
+        "actions": [
+          "1. GOES — to Adventurers' Guild hall, Ashbridge (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+        ],
+        "quests": [
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ]
+        ]
+      },
+      {
+        "at": "loc.ashbridge.guild_hall",
+        "present": [
+          "pc",
+          "npc.ashbridge_clerk"
+        ],
+        "targets": [
+          {
+            "id": "npc.ashbridge_clerk",
+            "label": "Clerk",
+            "band": "SHORT"
+          }
+        ],
+        "search": [],
+        "calls": {
+          "plan": [
+            "plan"
+          ],
+          "extract": [
+            "extract"
+          ]
+        },
+        "rejected": [],
+        "extracted": "applied",
+        "endOpen": false,
+        "turnEnd": {
+          "at": "loc.ashbridge.guild_hall",
+          "atName": "Adventurers' Guild hall, Ashbridge",
+          "focus": null,
+          "missed": []
+        },
+        "corrections": [],
+        "nextWhere": "WHERE — Adventurers' Guild hall, Ashbridge (Ashbridge).",
+        "savedRoundTrip": true,
+        "membership": null,
+        "offers": [
+          "offer.registration"
+        ],
+        "actions": [
+          "1. REGISTERS — pending: the Guild's registration fee is 2 silver (20 cp), one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
+        ],
+        "quests": [
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ]
+        ]
+      },
+      {
+        "at": "loc.ashbridge.guild_hall",
+        "present": [
+          "pc",
+          "npc.ashbridge_clerk"
+        ],
+        "targets": [
+          {
+            "id": "npc.ashbridge_clerk",
+            "label": "Clerk",
+            "band": "SHORT"
+          }
+        ],
+        "search": [],
+        "calls": {
+          "plan": [
+            "plan"
+          ],
+          "extract": [
+            "extract"
+          ]
+        },
+        "rejected": [],
+        "extracted": "applied",
+        "endOpen": false,
+        "turnEnd": {
+          "at": "loc.ashbridge.guild_hall",
+          "atName": "Adventurers' Guild hall, Ashbridge",
+          "focus": null,
+          "missed": []
+        },
+        "corrections": [],
+        "nextWhere": "WHERE — Adventurers' Guild hall, Ashbridge (Ashbridge).",
+        "savedRoundTrip": true,
+        "membership": {
+          "registered_name": "Alaric Red",
+          "rank": "Novice",
+          "since": {
+            "turn": 5,
+            "minute": 558
+          },
+          "branch": "loc.ashbridge"
+        },
+        "offers": [
+          "offer.registration"
+        ],
+        "actions": [
+          "1. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate. Paid: 2 Silver. Desk, crystal measurement and handover are one service inside the Guild hall. Describe the routine in place; only actual witnesses know it."
+        ],
+        "quests": [
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ]
+        ]
+      }
+    ],
+    "without_arrive": [
+      {
+        "at": "loc.ashbridge.verge",
+        "present": [
+          "pc"
+        ],
+        "targets": [],
+        "search": [],
+        "calls": {
+          "plan": [
+            "board"
+          ],
+          "extract": [
+            "extract",
+            "extract_repair"
+          ]
+        },
+        "rejected": [
+          [
+            "person.new",
+            "scene_context"
+          ],
+          [
+            "person.new",
+            "scene_context"
+          ],
+          [
+            "person.new",
+            "scene_context"
+          ],
+          [
+            "aware",
+            "scene_context"
+          ],
+          [
+            "offer",
+            "scene_context"
+          ],
+          [
+            "expected",
+            "arrival_evidence"
+          ]
+        ],
+        "extracted": "applied",
+        "endOpen": true,
+        "turnEnd": {
+          "at": "loc.ashbridge.verge",
+          "atName": "public roadside verge outside Ashbridge",
+          "focus": null,
+          "missed": [
+            {
+              "to": "loc.ashbridge.guild_hall",
+              "name": "Adventurers' Guild hall, Ashbridge",
+              "cls": "unconfirmed",
+              "told": true
+            }
+          ],
+          "dropped": {
+            "person.new": 3,
+            "aware": 1,
+            "offer": 1
+          }
+        },
+        "corrections": [
+          "- An arrival was reported without its arrive event. Use the confirmed location; no implicit travel was booked."
+        ],
+        "nextWhere": "WHERE — public roadside verge outside Ashbridge (Ashbridge). He did not get to Adventurers' Guild hall, Ashbridge (his arrival there is not confirmed). Open by showing him where he actually is, in the story's own terms; nothing the last reply told of him at Adventurers' Guild hall, Ashbridge happened. Only established observations from here carry forward.",
+        "savedRoundTrip": true,
+        "membership": null,
+        "offers": [],
+        "actions": [
+          "1. GOES — to Adventurers' Guild hall, Ashbridge (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+        ],
+        "quests": [
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ]
+        ]
+      },
+      {
+        "at": "loc.ashbridge.verge",
+        "present": [
+          "pc"
+        ],
+        "targets": [],
+        "search": [],
+        "calls": {
+          "plan": [
+            "plan"
+          ],
+          "extract": [
+            "extract"
+          ]
+        },
+        "rejected": [
+          [
+            "learn",
+            "entity_fact"
+          ]
+        ],
+        "extracted": "applied",
+        "endOpen": false,
+        "turnEnd": {
+          "at": "loc.ashbridge.verge",
+          "atName": "public roadside verge outside Ashbridge",
+          "focus": null,
+          "missed": []
+        },
+        "corrections": [],
+        "nextWhere": "WHERE — public roadside verge outside Ashbridge (Ashbridge).",
+        "savedRoundTrip": true,
+        "membership": null,
+        "offers": [],
+        "actions": [
+          "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response."
+        ],
+        "quests": [
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ]
+        ]
+      },
+      {
+        "at": "loc.ashbridge.verge",
+        "present": [
+          "pc"
+        ],
+        "targets": [],
+        "search": [],
+        "calls": {
+          "plan": [
+            "plan",
+            "plan_repair"
+          ],
+          "extract": [
+            "extract"
+          ]
+        },
+        "rejected": [],
+        "extracted": "applied",
+        "endOpen": false,
+        "turnEnd": {
+          "at": "loc.ashbridge.verge",
+          "atName": "public roadside verge outside Ashbridge",
+          "focus": null,
+          "missed": []
+        },
+        "corrections": [
+          "- PREVIOUS INPUT NOT EXECUTED: *i pay and finish the registration*. It caused no action, travel, payment or combat round. Resolve only the current input now."
+        ],
+        "nextWhere": "WHERE — public roadside verge outside Ashbridge (Ashbridge).",
+        "savedRoundTrip": true,
+        "membership": null,
+        "offers": [],
+        "actions": [],
+        "quests": [
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ]
+        ]
+      }
+    ],
+    "without_people": [
+      {
+        "at": "loc.ashbridge.guild_hall",
+        "present": [
+          "pc"
+        ],
+        "targets": [],
+        "search": [],
+        "calls": {
+          "plan": [
+            "board"
+          ],
+          "extract": [
+            "extract"
+          ]
+        },
+        "rejected": [
+          [
+            "aware",
+            "world_rule"
+          ],
+          [
+            "offer",
+            "guild_canon_price"
+          ]
+        ],
+        "extracted": "applied",
+        "endOpen": false,
+        "turnEnd": {
+          "at": "loc.ashbridge.guild_hall",
+          "atName": "Adventurers' Guild hall, Ashbridge",
+          "focus": null,
+          "missed": []
+        },
+        "corrections": [],
+        "nextWhere": "WHERE — Adventurers' Guild hall, Ashbridge (Ashbridge).",
+        "savedRoundTrip": true,
+        "membership": null,
+        "offers": [],
+        "actions": [
+          "1. GOES — to Adventurers' Guild hall, Ashbridge (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+        ],
+        "quests": [
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ]
+        ]
+      },
+      {
+        "at": "loc.ashbridge.guild_hall",
+        "present": [
+          "pc"
+        ],
+        "targets": [],
+        "search": [],
+        "calls": {
+          "plan": [
+            "plan"
+          ],
+          "extract": [
+            "extract"
+          ]
+        },
+        "rejected": [
+          [
+            "learn",
+            "entity_fact"
+          ]
+        ],
+        "extracted": "applied",
+        "endOpen": false,
+        "turnEnd": {
+          "at": "loc.ashbridge.guild_hall",
+          "atName": "Adventurers' Guild hall, Ashbridge",
+          "focus": null,
+          "missed": []
+        },
+        "corrections": [],
+        "nextWhere": "WHERE — Adventurers' Guild hall, Ashbridge (Ashbridge).",
+        "savedRoundTrip": true,
+        "membership": null,
+        "offers": [
+          "offer.registration"
+        ],
+        "actions": [
+          "1. REGISTERS — pending: the Guild's registration fee is 2 silver (20 cp), one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
+        ],
+        "quests": [
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ]
+        ]
+      },
+      {
+        "at": "loc.ashbridge.guild_hall",
+        "present": [
+          "pc"
+        ],
+        "targets": [],
+        "search": [],
+        "calls": {
+          "plan": [
+            "plan"
+          ],
+          "extract": [
+            "extract"
+          ]
+        },
+        "rejected": [],
+        "extracted": "applied",
+        "endOpen": false,
+        "turnEnd": {
+          "at": "loc.ashbridge.guild_hall",
+          "atName": "Adventurers' Guild hall, Ashbridge",
+          "focus": null,
+          "missed": []
+        },
+        "corrections": [],
+        "nextWhere": "WHERE — Adventurers' Guild hall, Ashbridge (Ashbridge).",
+        "savedRoundTrip": true,
+        "membership": {
+          "registered_name": "Alaric",
+          "rank": "Novice",
+          "since": {
+            "turn": 5,
+            "minute": 558
+          },
+          "branch": "loc.ashbridge"
+        },
+        "offers": [
+          "offer.registration"
+        ],
+        "actions": [
+          "1. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate. Paid: 2 Silver. Desk, crystal measurement and handover are one service inside the Guild hall. Describe the routine in place; only actual witnesses know it."
+        ],
+        "quests": [
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ],
+          [
+            "listed",
+            false
+          ]
+        ]
+      }
+    ]
+  },
+  "huntCases": {
+    "original": {
+      "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "present": [
+        "pc",
+        "mon.ditch_serpent_1",
+        "mon.monditch_serpent_2"
+      ],
+      "targets": [
+        {
+          "id": "mon.monditch_serpent_2",
+          "label": "Ditch Serpent B",
+          "band": "MEDIUM"
+        }
+      ],
+      "search": [
+        {
+          "what": "more ditch serpents along the ditch",
+          "stat": "PER",
+          "actor": 5,
+          "opposition": 6,
+          "chance": 45.45,
+          "roll": 6,
+          "success": true,
+          "claimed": true,
+          "by": "engine",
+          "seq": 1,
+          "search": true,
+          "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+          "focus": [
+            "more",
+            "ditch",
+            "serpents",
+            "along"
+          ],
+          "found": null,
+          "sig": ""
+        }
+      ],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        [
+          "thread.change",
+          "thread_change"
+        ]
+      ],
+      "extracted": "applied",
+      "endOpen": false,
+      "turnEnd": {
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "atName": "culvert where the ditch deepens",
+        "focus": null,
+        "missed": []
+      },
+      "corrections": [],
+      "nextWhere": "WHERE — culvert where the ditch deepens (Ashbridge).",
+      "savedRoundTrip": true,
+      "followUpAttack": true,
+      "clock": 590,
+      "newPlaces": []
+    },
+    "without_creature": {
+      "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "present": [
+        "pc",
+        "mon.ditch_serpent_1"
+      ],
+      "targets": [],
+      "search": [
+        {
+          "what": "more ditch serpents along the ditch",
+          "stat": "PER",
+          "actor": 5,
+          "opposition": 6,
+          "chance": 45.45,
+          "roll": 6,
+          "success": true,
+          "claimed": true,
+          "by": "engine",
+          "seq": 1,
+          "search": true,
+          "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+          "focus": [
+            "more",
+            "ditch",
+            "serpents",
+            "along"
+          ],
+          "found": null,
+          "sig": ""
+        }
+      ],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        [
+          "aware",
+          "world_rule"
+        ],
+        [
+          "thread.change",
+          "thread_change"
+        ]
+      ],
+      "extracted": "applied",
+      "endOpen": false,
+      "turnEnd": {
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "atName": "culvert where the ditch deepens",
+        "focus": null,
+        "missed": []
+      },
+      "corrections": [],
+      "nextWhere": "WHERE — culvert where the ditch deepens (Ashbridge).",
+      "savedRoundTrip": true,
+      "followUpAttack": false,
+      "clock": 590,
+      "newPlaces": []
+    },
+    "only_time": {
+      "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "present": [
+        "pc",
+        "mon.ditch_serpent_1"
+      ],
+      "targets": [],
+      "search": [
+        {
+          "what": "more ditch serpents along the ditch",
+          "stat": "PER",
+          "actor": 5,
+          "opposition": 6,
+          "chance": 45.45,
+          "roll": 6,
+          "success": true,
+          "claimed": true,
+          "by": "engine",
+          "seq": 1,
+          "search": true,
+          "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+          "focus": [
+            "more",
+            "ditch",
+            "serpents",
+            "along"
+          ],
+          "found": null,
+          "sig": ""
+        }
+      ],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [],
+      "extracted": "applied",
+      "endOpen": false,
+      "turnEnd": {
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "atName": "culvert where the ditch deepens",
+        "focus": null,
+        "missed": []
+      },
+      "corrections": [],
+      "nextWhere": "WHERE — culvert where the ditch deepens (Ashbridge).",
+      "savedRoundTrip": true,
+      "followUpAttack": false,
+      "clock": 590,
+      "newPlaces": []
+    },
+    "no_answer": {
+      "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "present": [
+        "pc",
+        "mon.ditch_serpent_1"
+      ],
+      "targets": [],
+      "search": [
+        {
+          "what": "more ditch serpents along the ditch",
+          "stat": "PER",
+          "actor": 5,
+          "opposition": 6,
+          "chance": 45.45,
+          "roll": 6,
+          "success": true,
+          "claimed": true,
+          "by": "engine",
+          "seq": 1,
+          "search": true,
+          "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+          "focus": [
+            "more",
+            "ditch",
+            "serpents",
+            "along"
+          ],
+          "found": null,
+          "sig": ""
+        }
+      ],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract",
+          "extract_recovery"
+        ]
+      },
+      "rejected": [],
+      "extracted": "failed",
+      "endOpen": false,
+      "turnEnd": null,
+      "corrections": [
+        "- The engine could not read what your last reply established: nothing of it changed the game state. The state above is authoritative."
+      ],
+      "nextWhere": "WHERE — culvert where the ditch deepens (Ashbridge).",
+      "savedRoundTrip": true,
+      "followUpAttack": false,
+      "clock": 580,
+      "newPlaces": []
+    },
+    "refused_before": {
+      "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "present": [
+        "pc",
+        "mon.ditch_serpent_1"
+      ],
+      "targets": [],
+      "search": [
+        {
+          "what": "more ditch serpents along the ditch",
+          "stat": "PER",
+          "actor": 5,
+          "opposition": 6,
+          "chance": 45.45,
+          "roll": 6,
+          "success": true,
+          "claimed": true,
+          "by": "engine",
+          "seq": 1,
+          "search": true,
+          "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+          "focus": [
+            "more",
+            "ditch",
+            "serpents",
+            "along"
+          ],
+          "found": null,
+          "sig": ""
+        }
+      ],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        [
+          "arrive",
+          "passage"
+        ],
+        [
+          "creature.new",
+          "scene_context"
+        ],
+        [
+          "aware",
+          "scene_context"
+        ],
+        [
+          "thread",
+          "scene_context"
+        ]
+      ],
+      "extracted": "applied",
+      "endOpen": true,
+      "turnEnd": {
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "atName": "culvert where the ditch deepens",
+        "focus": null,
+        "missed": [
+          {
+            "to": "loc.mossback_warrens",
+            "name": "Mossback Warrens",
+            "cls": "area",
+            "why": "Mossback Warrens lies beyond public roadside verge outside Ashbridge, which his search does not leave",
+            "told": true
+          }
+        ],
+        "dropped": {
+          "creature.new": 1,
+          "aware": 1,
+          "thread": 1
+        }
+      },
+      "corrections": [],
+      "nextWhere": "WHERE — culvert where the ditch deepens (Ashbridge). He did not get to Mossback Warrens (it lies beyond the area of his way). Open by showing him where he actually is, in the story's own terms; nothing the last reply told of him at Mossback Warrens happened. Only established observations from here carry forward.",
+      "savedRoundTrip": true,
+      "followUpAttack": false,
+      "clock": 590,
+      "newPlaces": []
+    },
+    "refused_after": {
+      "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "present": [
+        "pc",
+        "mon.ditch_serpent_1",
+        "mon.monditch_serpent_2"
+      ],
+      "targets": [
+        {
+          "id": "mon.monditch_serpent_2",
+          "label": "Ditch Serpent B",
+          "band": "MEDIUM"
+        }
+      ],
+      "search": [
+        {
+          "what": "more ditch serpents along the ditch",
+          "stat": "PER",
+          "actor": 5,
+          "opposition": 6,
+          "chance": 45.45,
+          "roll": 6,
+          "success": true,
+          "claimed": true,
+          "by": "engine",
+          "seq": 1,
+          "search": true,
+          "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+          "focus": [
+            "more",
+            "ditch",
+            "serpents",
+            "along"
+          ],
+          "found": null,
+          "sig": ""
+        }
+      ],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        [
+          "arrive",
+          "passage"
+        ],
+        [
+          "thread",
+          "scene_context"
+        ]
+      ],
+      "extracted": "applied",
+      "endOpen": true,
+      "turnEnd": {
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "atName": "culvert where the ditch deepens",
+        "focus": null,
+        "missed": [
+          {
+            "to": "loc.mossback_warrens",
+            "name": "Mossback Warrens",
+            "cls": "area",
+            "why": "Mossback Warrens lies beyond public roadside verge outside Ashbridge, which his search does not leave",
+            "told": true
+          }
+        ],
+        "dropped": {
+          "thread": 1
+        }
+      },
+      "corrections": [],
+      "nextWhere": "WHERE — culvert where the ditch deepens (Ashbridge). He did not get to Mossback Warrens (it lies beyond the area of his way). Open by showing him where he actually is, in the story's own terms; nothing the last reply told of him at Mossback Warrens happened. Only established observations from here carry forward.",
+      "savedRoundTrip": true,
+      "followUpAttack": true,
+      "clock": 590,
+      "newPlaces": []
+    },
+    "refused_before_source": {
+      "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "present": [
+        "pc",
+        "mon.ditch_serpent_1",
+        "mon.monditch_serpent_2"
+      ],
+      "targets": [
+        {
+          "id": "mon.monditch_serpent_2",
+          "label": "Ditch Serpent B",
+          "band": "MEDIUM"
+        }
+      ],
+      "search": [
+        {
+          "what": "more ditch serpents along the ditch",
+          "stat": "PER",
+          "actor": 5,
+          "opposition": 6,
+          "chance": 45.45,
+          "roll": 6,
+          "success": true,
+          "claimed": true,
+          "by": "engine",
+          "seq": 1,
+          "search": true,
+          "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+          "focus": [
+            "more",
+            "ditch",
+            "serpents",
+            "along"
+          ],
+          "found": null,
+          "sig": ""
+        }
+      ],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        [
+          "arrive",
+          "passage"
+        ],
+        [
+          "thread",
+          "scene_context"
+        ]
+      ],
+      "extracted": "applied",
+      "endOpen": true,
+      "turnEnd": {
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "atName": "culvert where the ditch deepens",
+        "focus": null,
+        "missed": [
+          {
+            "to": "loc.mossback_warrens",
+            "name": "Mossback Warrens",
+            "cls": "area",
+            "why": "Mossback Warrens lies beyond public roadside verge outside Ashbridge, which his search does not leave",
+            "told": true
+          }
+        ],
+        "dropped": {
+          "thread": 1
+        }
+      },
+      "corrections": [],
+      "nextWhere": "WHERE — culvert where the ditch deepens (Ashbridge). He did not get to Mossback Warrens (it lies beyond the area of his way). Open by showing him where he actually is, in the story's own terms; nothing the last reply told of him at Mossback Warrens happened. Only established observations from here carry forward.",
+      "savedRoundTrip": true,
+      "followUpAttack": true,
+      "clock": 590,
+      "newPlaces": []
+    },
+    "refused_before_destination": {
+      "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "present": [
+        "pc",
+        "mon.ditch_serpent_1"
+      ],
+      "targets": [],
+      "search": [
+        {
+          "what": "more ditch serpents along the ditch",
+          "stat": "PER",
+          "actor": 5,
+          "opposition": 6,
+          "chance": 45.45,
+          "roll": 6,
+          "success": true,
+          "claimed": true,
+          "by": "engine",
+          "seq": 1,
+          "search": true,
+          "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+          "focus": [
+            "more",
+            "ditch",
+            "serpents",
+            "along"
+          ],
+          "found": null,
+          "sig": ""
+        }
+      ],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        [
+          "arrive",
+          "passage"
+        ],
+        [
+          "creature.new",
+          "scene_context"
+        ],
+        [
+          "aware",
+          "scene_context"
+        ],
+        [
+          "thread",
+          "scene_context"
+        ]
+      ],
+      "extracted": "applied",
+      "endOpen": true,
+      "turnEnd": {
+        "at": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+        "atName": "culvert where the ditch deepens",
+        "focus": null,
+        "missed": [
+          {
+            "to": "loc.mossback_warrens",
+            "name": "Mossback Warrens",
+            "cls": "area",
+            "why": "Mossback Warrens lies beyond public roadside verge outside Ashbridge, which his search does not leave",
+            "told": true
+          }
+        ],
+        "dropped": {
+          "creature.new": 1,
+          "aware": 1,
+          "thread": 1
+        }
+      },
+      "corrections": [],
+      "nextWhere": "WHERE — culvert where the ditch deepens (Ashbridge). He did not get to Mossback Warrens (it lies beyond the area of his way). Open by showing him where he actually is, in the story's own terms; nothing the last reply told of him at Mossback Warrens happened. Only established observations from here carry forward.",
+      "savedRoundTrip": true,
+      "followUpAttack": false,
+      "clock": 590,
+      "newPlaces": []
+    }
+  },
+  "beforeHunt": [
+    {
+      "at": "loc.ashbridge.verge",
+      "present": [
+        "pc",
+        "mon.ditch_serpent_1"
+      ],
+      "targets": [
+        {
+          "id": "mon.ditch_serpent_1",
+          "label": "Ditch Serpent A",
+          "band": "SHORT"
+        }
+      ],
+      "search": [],
+      "calls": {
+        "plan": [
+          "plan"
+        ],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [
+        [
+          "hostile",
+          "attack_commitment"
+        ]
+      ],
+      "extracted": "applied",
+      "endOpen": false,
+      "turnEnd": {
+        "at": "loc.ashbridge.verge",
+        "atName": "public roadside verge outside Ashbridge",
+        "focus": "along the road, looking for the serpents",
+        "missed": []
+      },
+      "corrections": [
+        "- the wedge-shaped mud-brown head with high-se has not committed an attack. Threats, demands and raised weapons leave negotiation and Alaric's next choice open; no attack or damage was booked."
+      ],
+      "nextWhere": "WHERE — public roadside verge outside Ashbridge (Ashbridge).",
+      "savedRoundTrip": true
+    },
+    {
+      "at": "loc.ashbridge.verge",
+      "present": [
+        "pc",
+        "mon.ditch_serpent_1"
+      ],
+      "targets": [
+        {
+          "id": "mon.ditch_serpent_1",
+          "label": "Ditch Serpent A",
+          "band": "ENGAGED"
+        }
+      ],
+      "search": [],
+      "calls": {
+        "plan": [],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [],
+      "extracted": "applied",
+      "endOpen": false,
+      "turnEnd": {
+        "at": "loc.ashbridge.verge",
+        "atName": "public roadside verge outside Ashbridge",
+        "focus": "along the road, looking for the serpents",
+        "missed": []
+      },
+      "corrections": [],
+      "nextWhere": "WHERE — public roadside verge outside Ashbridge (Ashbridge).",
+      "savedRoundTrip": true
+    },
+    {
+      "at": "loc.ashbridge.verge",
+      "present": [
+        "pc",
+        "mon.ditch_serpent_1"
+      ],
+      "targets": [],
+      "search": [],
+      "calls": {
+        "plan": [],
+        "extract": [
+          "extract"
+        ]
+      },
+      "rejected": [],
+      "extracted": "applied",
+      "endOpen": false,
+      "turnEnd": {
+        "at": "loc.ashbridge.verge",
+        "atName": "public roadside verge outside Ashbridge",
+        "focus": "along the road, looking for the serpents",
+        "missed": []
+      },
+      "corrections": [],
+      "nextWhere": "WHERE — public roadside verge outside Ashbridge (Ashbridge).",
+      "savedRoundTrip": true
+    }
+  ],
+  "chained": {
+    "at": "loc.ashbridge.verge",
+    "present": [
+      "pc",
+      "mon.ditch_serpent_1",
+      "mon.monditch_serpent_2"
+    ],
+    "targets": [
+      {
+        "id": "mon.monditch_serpent_2",
+        "label": "Ditch Serpent B",
+        "band": "MEDIUM"
+      }
+    ],
+    "search": [
+      {
+        "what": "more ditch serpents along the ditch",
+        "stat": "PER",
+        "actor": 5,
+        "opposition": 6,
+        "chance": 45.45,
+        "roll": 6,
+        "success": true,
+        "claimed": true,
+        "by": "engine",
+        "seq": 1,
+        "search": true,
+        "at": "loc.ashbridge.verge",
+        "focus": [
+          "more",
+          "ditch",
+          "serpents",
+          "along"
+        ],
+        "found": null,
+        "sig": ""
+      }
+    ],
+    "calls": {
+      "plan": [
+        "plan"
+      ],
+      "extract": [
+        "extract"
+      ]
+    },
+    "rejected": [
+      [
+        "thread.change",
+        "thread_change"
+      ]
+    ],
+    "extracted": "applied",
+    "endOpen": false,
+    "turnEnd": {
+      "at": "loc.ashbridge.verge",
+      "atName": "public roadside verge outside Ashbridge",
+      "focus": "along the road, looking for the serpents",
+      "missed": []
+    },
+    "corrections": [],
+    "nextWhere": "WHERE — public roadside verge outside Ashbridge (Ashbridge).",
+    "savedRoundTrip": true,
+    "followUpAttack": true,
+    "clock": 590,
+    "newPlaces": []
+  }
+}

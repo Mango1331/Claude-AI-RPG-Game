@@ -1,0 +1,220 @@
+{
+  "source": "testrun_10b/openrouter-20261205-opt-reise/K1-seed288-explorativ/chat.jsonl.xz",
+  "product": "0f3ef322",
+  "results": [
+    {
+      "message": 40,
+      "order": "original",
+      "calls": 1,
+      "status": "applied",
+      "location": "loc.alderwatch.guild_hall",
+      "moves": [
+        "loc.alderwatch.main_street_of_alderwatch",
+        "loc.alderwatch.guild_hall"
+      ],
+      "handles": {},
+      "clock": 602,
+      "refused": [
+        [
+          "fact",
+          "guild_canon"
+        ],
+        [
+          "guild.branch",
+          "guild_branch"
+        ],
+        [
+          "person.new",
+          "scene_context"
+        ],
+        [
+          "aware",
+          "world_rule"
+        ]
+      ],
+      "end": {
+        "at": "loc.alderwatch.guild_hall",
+        "atName": "Adventurers' Guild hall, Alderwatch",
+        "focus": null,
+        "missed": [],
+        "dropped": {
+          "person.new": 1
+        }
+      },
+      "reloadSceneEqual": true
+    },
+    {
+      "message": 40,
+      "order": [
+        1,
+        2,
+        6,
+        3,
+        4,
+        5
+      ],
+      "calls": 1,
+      "status": "applied",
+      "location": "loc.alderwatch.guild_hall",
+      "moves": [
+        "loc.alderwatch.main_street_of_alderwatch",
+        "loc.alderwatch.guild_hall"
+      ],
+      "handles": {
+        "npc.alderwatch_guild_scribe": "Clerk"
+      },
+      "clock": 602,
+      "refused": [
+        [
+          "fact",
+          "guild_canon"
+        ],
+        [
+          "guild.branch",
+          "guild_branch"
+        ]
+      ],
+      "end": {
+        "at": "loc.alderwatch.guild_hall",
+        "atName": "Adventurers' Guild hall, Alderwatch",
+        "focus": null,
+        "missed": []
+      },
+      "reloadSceneEqual": true
+    },
+    {
+      "message": 88,
+      "order": "original",
+      "calls": 1,
+      "status": "applied",
+      "location": "loc.alderwatch.main_street_of_alderwatch",
+      "moves": [
+        "loc.alderwatch",
+        "loc.alderwatch.main_street_of_alderwatch"
+      ],
+      "handles": {},
+      "clock": 1195,
+      "refused": [
+        [
+          "person.new",
+          "scene_context"
+        ]
+      ],
+      "end": {
+        "at": "loc.alderwatch.main_street_of_alderwatch",
+        "atName": "Main Street of Alderwatch",
+        "focus": null,
+        "missed": [],
+        "dropped": {
+          "person.new": 1
+        }
+      },
+      "reloadSceneEqual": true
+    },
+    {
+      "message": 88,
+      "order": [
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "calls": 1,
+      "status": "applied",
+      "location": "loc.alderwatch.main_street_of_alderwatch",
+      "moves": [
+        "loc.alderwatch",
+        "loc.alderwatch.main_street_of_alderwatch"
+      ],
+      "handles": {},
+      "clock": 1195,
+      "refused": [
+        [
+          "person.new",
+          "scene_context"
+        ]
+      ],
+      "end": {
+        "at": "loc.alderwatch.main_street_of_alderwatch",
+        "atName": "Main Street of Alderwatch",
+        "focus": null,
+        "missed": [],
+        "dropped": {
+          "person.new": 1
+        }
+      },
+      "reloadSceneEqual": true
+    }
+  ],
+  "paired": [
+    {
+      "message": 40,
+      "order": [
+        1,
+        2,
+        5,
+        6,
+        3,
+        4
+      ],
+      "calls": 1,
+      "status": "applied",
+      "location": "loc.alderwatch.guild_hall",
+      "moves": [
+        "loc.alderwatch.main_street_of_alderwatch",
+        "loc.alderwatch.guild_hall"
+      ],
+      "handles": {
+        "npc.alderwatch_guild_scribe": "Clerk"
+      },
+      "clock": 602,
+      "refused": [
+        [
+          "fact",
+          "guild_canon"
+        ],
+        [
+          "guild.branch",
+          "guild_branch"
+        ]
+      ],
+      "end": {
+        "at": "loc.alderwatch.guild_hall",
+        "atName": "Adventurers' Guild hall, Alderwatch",
+        "focus": null,
+        "missed": []
+      },
+      "reloadSceneEqual": true
+    },
+    {
+      "message": 88,
+      "order": "original",
+      "calls": 1,
+      "status": "applied",
+      "location": "loc.alderwatch.main_street_of_alderwatch",
+      "moves": [
+        "loc.alderwatch",
+        "loc.alderwatch.main_street_of_alderwatch"
+      ],
+      "handles": {},
+      "clock": 1195,
+      "refused": [
+        [
+          "person.new",
+          "scene_context"
+        ]
+      ],
+      "end": {
+        "at": "loc.alderwatch.main_street_of_alderwatch",
+        "atName": "Main Street of Alderwatch",
+        "focus": null,
+        "missed": [],
+        "dropped": {
+          "person.new": 1
+        }
+      },
+      "reloadSceneEqual": true
+    }
+  ]
+}

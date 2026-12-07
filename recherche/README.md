@@ -20,6 +20,7 @@ Nur teilweise umgesetzte bzw. zurückgestellte Pakete; kein automatischer Auftra
 
 | Thema | Fachquelle |
 |---|---|
+| Reise, Ort und Szene · .287 | [Unabhängige Codex-Untersuchung mit Gegenproben und Architekturvergleich](AVERETH_REISE_ORT_SZENE_ARCHITEKTUR_CODEX_VERTIEFUNG.md) |
 | B · Welt/PULSE | [Fachplan B](AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) |
 | C · NPC/Beziehungen | [Fachplan C](AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md) |
 | D · Abenteuer | [Fachplan D](AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) |

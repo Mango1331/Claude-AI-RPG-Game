@@ -1,0 +1,96 @@
+{
+  "product": "0f3ef322",
+  "prefix": "U26 M0–M22",
+  "rows": [
+    {
+      "name": "culvert_to_hall_search_serpents",
+      "from": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "to": "loc.ashbridge.guild_hall",
+      "huntStatus": "active",
+      "roll": 6,
+      "searchAt": "loc.ashbridge.guild_hall",
+      "heldAt": "loc.ashbridge.guild_hall",
+      "populationAtSearch": [],
+      "sought": [
+        "loc.ashbridge.verge"
+      ],
+      "pulseRolled": false,
+      "reason": "sought"
+    },
+    {
+      "name": "culvert_to_hall_only",
+      "from": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "to": "loc.ashbridge.guild_hall",
+      "huntStatus": "active",
+      "roll": null,
+      "searchAt": null,
+      "heldAt": null,
+      "populationAtSearch": [],
+      "sought": [],
+      "pulseRolled": true,
+      "reason": null
+    },
+    {
+      "name": "culvert_to_hall_search_slate",
+      "from": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "to": "loc.ashbridge.guild_hall",
+      "huntStatus": "active",
+      "roll": 6,
+      "searchAt": "loc.ashbridge.guild_hall",
+      "heldAt": "loc.ashbridge.guild_hall",
+      "populationAtSearch": [],
+      "sought": [],
+      "pulseRolled": true,
+      "reason": null
+    },
+    {
+      "name": "culvert_search_here",
+      "from": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "to": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "huntStatus": "active",
+      "roll": 6,
+      "searchAt": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "heldAt": null,
+      "populationAtSearch": [
+        "loc.ashbridge.verge"
+      ],
+      "sought": [
+        "loc.ashbridge.verge"
+      ],
+      "pulseRolled": false,
+      "reason": "sought"
+    },
+    {
+      "name": "hall_to_culvert_active_hunt",
+      "from": "loc.ashbridge.guild_hall",
+      "to": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "huntStatus": "active",
+      "roll": 6,
+      "searchAt": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "heldAt": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "populationAtSearch": [
+        "loc.ashbridge.verge"
+      ],
+      "sought": [
+        "loc.ashbridge.verge"
+      ],
+      "pulseRolled": false,
+      "reason": "sought"
+    },
+    {
+      "name": "hall_to_culvert_abandoned_hunt",
+      "from": "loc.ashbridge.guild_hall",
+      "to": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "huntStatus": "abandoned",
+      "roll": 6,
+      "searchAt": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "heldAt": "loc.ashbridge.verge.culvert_where_the_ditch_deepens",
+      "populationAtSearch": [
+        "loc.ashbridge.verge"
+      ],
+      "sought": [],
+      "pulseRolled": true,
+      "reason": null
+    }
+  ]
+}

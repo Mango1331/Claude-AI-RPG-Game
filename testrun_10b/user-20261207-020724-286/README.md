@@ -2,7 +2,7 @@
 
 07.12.2026 · Seed `4140012654` · Mage · neue Kampagne · M0–M24.
 
-[Unabhängiger GPT-Runreview](REVIEW.md) · [Spielerfeedback und Abgrenzung](USER_FEEDBACK_REVIEW.md) · [Quellenmanifest](manifest.json).
+[Unabhängiger GPT-Runreview](REVIEW.md) · [Claude-Gegenreview und Ursachenanalyse](CLAUDE_GEGENREVIEW.md) · [Spielerfeedback und Abgrenzung](USER_FEEDBACK_REVIEW.md) · [Quellenmanifest](manifest.json).
 
 **Archivstatus: vollständig (07.12.2026).** Alle vier Originale liegen in [`originals/`](originals/): [Chat](originals/chat.jsonl), [Eventexport](originals/events.json), [ST-Log](originals/st_log_01.txt), [Feedback](originals/feedback.txt). Claude hat die Uploads importiert und alle Prüfsummen gegen das [Manifest](manifest.json) nachgerechnet; Chat, Eventexport und Feedback byteidentisch, ST-Log nach UTF-8/LF mit einer offengelegten Redaktion des Windows-Benutzernamens (Zeile 1). Kein zweiter Run, keine doppelte Erfassung.
 
@@ -12,6 +12,6 @@ Produktreferenz `bcfd7a58`, Engine 4.3.0-c.6.6.286 (lokaler exakter SHA nicht na
 
 Zentrale Befunde: U26-01 Gildenbrett erst beim Lesen initialisiert, falsche leere Gilde schon M6/M10; U26-02 erfolgreiche Suche M23/M24 erzählt eine zweite Schlange, X meldet sie an übergeordnetem Habitat ohne arrive, Welt verwirft Kreatur und Wahrnehmung. Die erste lokale Ankunft zum culvert M18 und der erste Kampf funktionieren.
 
-Nächster Schritt: unabhängiger Gegenreview, zusammenhängende Patchentscheidung. GPT empfiehlt, keinen weiteren persönlichen Neustart auf unverändertem .286 zu verlangen. Keine Produktänderung aus dem Upload.
+Claude-Gegenreview (07.12.2026): U26-01/02 bestätigt, Ursache U26-02 korrigiert (Szenenbindung der Engine strenger als ihre Verträge, kein X-Fehler), neu U26-03 Suchsperre im Folgezug, zweiter Brettgeneratoraufruf vermeidbar; Korrekturplan B1/B2/S1/S2 mit lokalen Gegenproben, siehe [Gegenreview](CLAUDE_GEGENREVIEW.md). Nächster Schritt: Nutzerentscheidung zum Patch. GPT empfiehlt, keinen weiteren persönlichen Neustart auf unverändertem .286 zu verlangen. Keine Produktänderung aus dem Upload.
 
 [Arbeitsweise](../../01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) · [User25](../user-20261203-033638-284/README.md).

@@ -3121,9 +3121,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         acceptStep(d);
         if (acceptedSteps.has(String(d.seq)) && ['arrive', 'enter', 'person.new'].includes(d.type)) settleCanonicalPurchases();
-        if (d.type === 'arrive' && acceptedSteps.has(String(d.seq))) {
-            if (travel.some(t => t.seq === d.seq && t.ok && !t.cut) && sceneMatches(d.at)) visitEpoch.set(d.seq, sceneEpoch);
-            if (s.scene.at !== atBefore) refusedScene = false;
+        if (d.type === 'arrive') {
+            const accepted = acceptedSteps.has(String(d.seq));
+            const moved = s.scene.at !== atBefore;
+            // A refused passenger can share a report with a journey that reached its stated destination.
+            if ((accepted || moved) && travel.some(t => t.seq === d.seq && t.ok && !t.cut) && sceneMatches(d.at)) {
+                visitEpoch.set(d.seq, sceneEpoch);
+            }
+            if (accepted && moved) refusedScene = false;
         }
     }
     rejectThrough(Infinity);

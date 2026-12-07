@@ -261,3 +261,34 @@ test('The plain extractor requests visit links only for multiple chosen movement
     assert.match(repairForm(vocab,keys,['$.deltas[0] (aware): unexpected property "bad"']), /"stop"/);
     assert.doesNotMatch(repairForm(vocab,keys,['$.deltas[0] (arrive): unexpected property "bad"']), /"stop"/);
 });
+
+test('a reached visit admits its local effects when an absent companion is refused', async () => {
+    const source = structuredClone(prefix);
+    const potter = 'npc.absent_potter';
+    source.at(-1).extra.avereth.events.push({
+        t: 'entity.created',
+        d: { entity: {
+            id: potter, kind: 'npc', name: 'Potter', descriptors: ['potter'], traits: '',
+            status: 'alive', at: bath, created: { turn: 1, minute: 0 }, card: {}
+        } }
+    });
+    const report = structuredClone(original);
+    report.deltas.find(d => d.seq === 3).with = [potter];
+    report.deltas.find(d => d.type === 'person.new').stop = 3;
+    report.deltas.find(d => d.type === 'object.new').stop = 3;
+
+    const turn = await playTurn(source, player, prose, {
+        plan: [PLAN(plan)],
+        extract: [EXTRACT(report), { ...EXTRACT(report), purpose: 'extract_repair' }]
+    });
+    const output = await observe(turn.chat, turn.x);
+    assertAK1(output);
+    assertAK2(output);
+    const state = output.reloaded;
+    assert.equal(state.scene.at, physiker);
+    assert.ok(output.record.rejected.some(r => r.type === 'arrive' && r.rule === 'world_rule'));
+    assert.ok(!state.scene.present.includes(potter));
+    assert.equal(state.entities[potter].at, bath);
+    assert.equal(bowlIn(state)?.holder.loc, physiker);
+    assert.ok(state.scene.present.some(id => state.entities[id]?.descriptors?.includes('lean man in spectacles')));
+});

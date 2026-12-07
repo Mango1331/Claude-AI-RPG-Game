@@ -155,3 +155,25 @@ test('K2 T27: a sleep that needs the way past a present threat waits for an actu
         }
     }
 });
+
+test('a way within the same building or through a barred exit cannot acquire an outdoor town midpoint', async () => {
+    const start = 'loc.alderwatch.bretas_room_past_the_third_door', town = 'loc.alderwatch';
+    for (const scope of ['same building', 'blocked exit']) {
+        const fixture = structuredClone(alley);
+        const previous = fixture.prefix.at(-2).extra.avereth;
+        if (scope === 'same building') {
+            previous.events.push({ t: 'place.updated', d: { id: 'loc.alderwatch.granary_loft', set: { parent: start, kind: 'interior' } } });
+        } else {
+            const since = { turn: 1, minute: 0 };
+            previous.events.push(
+                { t: 'feature.set', d: { feature: { id: 'feat.bar', at: start, name: 'barred outer door',
+                    kind: 'obstacle', hidden: false, status: 'active', since, history: [] } } },
+                { t: 'link.set', d: { link: { id: 'link.exit', a: start, b: town, name: 'barred outer door',
+                    both: true, hidden: false, feature: 'feat.bar', since, found: { ...since, how: 'seen' }, by: 'reply' } } });
+        }
+        const { state, before } = await replay(fixture);
+        assert.equal(state.scene.at, start, scope);
+        assert.ok(!state.entities['npc.toll_tall_man'], scope);
+        assert.equal(Object.keys(state.places).length, Object.keys(before.places).length, scope);
+    }
+});

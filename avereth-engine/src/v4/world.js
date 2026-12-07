@@ -1557,10 +1557,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const travelWindow = explicitTravel && pulse?.exposure === 'travel' && pulse.open === true;
         // A PULSE stop on a local trip belongs to the town shared by its endpoints. No
         // new window is rolled. Passage, Dungeon steps and a claimed arrival keep their own rules.
-        const localTown = travelWindow && go?.mode === 'local' && go.halt === 'road'
+        const town = travelWindow && go?.mode === 'local' && go.halt === 'road'
             && pulse.halt === true && pulse.leg === go.seq && expected[String(go.seq)]?.arrived === false
             && !dungeonOf(s, start) && !dungeonOf(s, go.to) && sameSettlement(s, start, go.to)
             ? settlementOf(s, start) : null;
+        const origin = town && scopeOf(s, content, start);
+        const staysInside = origin?.kind === 'building' && lineage(s, go.to).includes(origin.id);
+        const localTown = town && !staysInside && !thresholdBar(s, content, start, town) ? town : null;
         const window = localTown || (index >= 0 && outOnLand(goSteps[index], index) && travelWindow ? realmOf(s, start) : null);
         const usable = !!window && window !== start && (!!localTown || s.places[window]?.kind === 'realm') && !auth.gos.some((g) => g.to === window);
         const said = go ? expected[String(go.seq)]?.with : null;

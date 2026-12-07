@@ -119,3 +119,39 @@ test('a compromised location report cannot bind the encounter to another house, 
         assert.ok(record.rejected.some(r => r.type === 'arrive' && ['road_halt', 'schema'].includes(r.rule)), String(change));
     }
 });
+
+test('K2 T27: a sleep that needs the way past a present threat waits for an actual return', async () => {
+    const { chat, state: stopped } = await replay(alley);
+    const user = { mes: alley.next, is_user: true, extra: {} };
+    chat.push(user);
+    await prepareGenerationAsync(chat, content, { type: 'normal', settings: { planner: true },
+        llm: async () => JSON.stringify(alley.nextPlan) });
+    const planned = user.extra.avereth.events.find(e => e.t === 'outcome.recorded').d.outcome;
+    const dest = planned.auth.gos[0].to;
+    assert.equal(planned.resolutions.find(r => r.type === 'activity').reason, 'arrival pending');
+    assert.equal(foldChat(chat).state.clock.minute, stopped.clock.minute, 'no night on the lane');
+    for (const arrived of [false, true]) {
+        const branch = structuredClone(chat);
+        const reply = { mes: alley.nextProse, is_user: false, extra: {} };
+        branch.push(reply);
+        const index = branch.length - 1;
+        const report = structuredClone(alley.nextReport);
+        if (arrived) {
+            report.expected['1'] = { arrived: true };
+            report.deltas.unshift({ type: 'arrive', at: dest, with: null, forced_by: null, evidence: 'the third door\'s bar answered his knock' });
+            report.deltas.forEach((d, i) => { d.seq = i + 1; });
+        }
+        processReplyAny(branch, index, content, {});
+        await runExtraction(branch, index, content, async () => JSON.stringify(report));
+        const after = foldChat(branch);
+        assert.deepEqual(after.errors, []);
+        assert.equal(after.state.scene.at, arrived ? dest : stopped.scene.at);
+        assert.ok(after.state.clock.minute - stopped.clock.minute < 60, 'travel time only');
+        assert.ok(!reply.extra.avereth.events.some(e => e.t === 'time.advanced' && ['sleep', 'rest'].includes(e.d.why)));
+        if (arrived) {
+            const text = 'I sleep here until morning.';
+            const sleep = await nextPlayer(branch, text, { commands: [{ seq: 1, type: 'activity', kind: 'sleep', until: 'morning', quote: text }] });
+            assert.ok(sleep.events.some(e => e.t === 'time.advanced' && e.d.why === 'sleep'), 'the return to the room permits rest');
+        }
+    }
+});

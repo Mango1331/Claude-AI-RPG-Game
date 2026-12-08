@@ -4,7 +4,7 @@
  "fixture": "tests/testrun_v12/fixture.json",
  "initial": {
   "clock": 540,
-  "coin_cp": 50,
+  "gold": 50,
   "xp": 0,
   "level": 1,
   "power_rank": "F",
@@ -20,23 +20,23 @@
   "rank": "Novice",
   "day": 1,
   "listings": [
-   {"id": "quest.millers_run_escort", "title": "Miller's Run Escort", "client": "Harrow's mill", "rank": "Novice", "level": 3, "qtype": "standard", "payout_cp": 80,
+   {"id": "quest.millers_run_escort", "title": "Miller's Run Escort", "client": "Harrow's mill", "rank": "Novice", "level": 3, "qtype": "standard", "payout_gold": 80,
     "desired_end_state": "the flour cart delivered to the south-road waystation",
     "objectives": [{"id": "o1", "verb": "ESCORT", "what": "flour cart", "where": "south-road waystation"}],
     "proof": [{"id": "p1", "kind": "mark", "what": "signed by the waystation master", "on": "Guild plate"}]},
-   {"id": "quest.weasel_fenwick", "title": "Weasel Sign at Fenwick's Coop", "client": "Fenwick", "rank": "Novice", "level": 2, "qtype": "standard", "payout_cp": 150,
+   {"id": "quest.weasel_fenwick", "title": "Weasel Sign at Fenwick's Coop", "client": "Fenwick", "rank": "Novice", "level": 2, "qtype": "standard", "payout_gold": 150,
     "desired_end_state": "the henhouse raider dead",
     "objectives": [{"id": "o1", "verb": "FIND", "what": "the weasel"}, {"id": "o2", "verb": "DEFEAT", "what": "the weasel"}],
     "proof": [{"id": "p1", "kind": "object", "what": "weasel pelt", "qty": 1, "unit": "pelt", "consume": true}]},
-   {"id": "quest.herb_run_marshmint", "title": "Herb Run — Marshmint", "client": "Redmarch apothecaries", "rank": "Novice", "level": 1, "qtype": "minor", "payout_cp": 40,
+   {"id": "quest.herb_run_marshmint", "title": "Herb Run — Marshmint", "client": "Redmarch apothecaries", "rank": "Novice", "level": 1, "qtype": "minor", "payout_gold": 40,
     "desired_end_state": "a full basket of marshmint at the Guild",
     "objectives": [{"id": "o1", "verb": "GATHER", "what": "marshmint", "qty": 1, "unit": "basket", "where": "reedbeds east of the mill leat"}],
     "proof": [{"id": "p1", "kind": "object", "what": "marshmint", "qty": 1, "unit": "basket", "consume": true}]},
-   {"id": "quest.missing_dog", "title": "Missing Dog, Tanner's Row", "client": "a tanner of Tanner's Row", "rank": "Novice", "level": 1, "qtype": "minor", "payout_cp": 20,
+   {"id": "quest.missing_dog", "title": "Missing Dog, Tanner's Row", "client": "a tanner of Tanner's Row", "rank": "Novice", "level": 1, "qtype": "minor", "payout_gold": 20,
     "desired_end_state": "the lame brown bitch back with her owner",
     "objectives": [{"id": "o1", "verb": "FIND", "what": "the missing dog"}, {"id": "o2", "verb": "DELIVER", "what": "the dog", "where": "Tanner's Row"}],
     "proof": [{"id": "p1", "kind": "mark", "what": "signed by the owner", "on": "contract slip"}]},
-   {"id": "quest.fence_repair", "title": "Fence Repair, Widow Marsh", "client": "Widow Marsh", "rank": "Novice", "level": 1, "qtype": "minor", "payout_cp": 50,
+   {"id": "quest.fence_repair", "title": "Fence Repair, Widow Marsh", "client": "Widow Marsh", "rank": "Novice", "level": 1, "qtype": "minor", "payout_gold": 50,
     "desired_end_state": "the north paddock fence whole again",
     "objectives": [{"id": "o1", "verb": "REPAIR", "what": "beast-broken palings", "where": "Widow Marsh's north paddock"}],
     "proof": [{"id": "p1", "kind": "mark", "what": "signed by Widow Marsh", "on": "contract slip"}]}
@@ -63,14 +63,14 @@
    ]},
    "events_player": ["cmd.interpreted", "cmd.resolved"],
    "events_reply": ["time.advanced", "scene.arrived", "entity.created", "scene.entered", "knowledge.gained", "memory.added", "board.generated", "quest.created", "board.refreshed"],
-   "after_reply": {"clock": "Day 1, 09:20", "coin_cp": 50, "scene_at": "loc.redmarch.guild_hall", "present": ["npc.guild_clerk"], "listings": {"quest.millers_run_escort": "listed", "quest.weasel_fenwick": "listed", "quest.herb_run_marshmint": "listed", "quest.missing_dog": "listed", "quest.fence_repair": "listed"}}
+   "after_reply": {"clock": "Day 1, 09:20", "gold": 50, "scene_at": "loc.redmarch.guild_hall", "present": ["npc.guild_clerk"], "listings": {"quest.millers_run_escort": "listed", "quest.weasel_fenwick": "listed", "quest.herb_run_marshmint": "listed", "quest.missing_dog": "listed", "quest.fence_repair": "listed"}}
   },
   {
    "id": "t2", "msg": 7, "reply": 8,
    "player": "Im here to Register *i say politely*",
    "commands": [{"seq": 1, "type": "guild.register", "quote": "Im here to Register"}],
    "resolutions": [{"seq": 1, "status": "pending", "reason": "fee"}],
-   "actions_contains": ["REGISTERS — pending", "20 cp", "stop there"],
+   "actions_contains": ["REGISTERS — pending", "20 gold", "stop there"],
    "expected_keys": {},
    "block": {"expected": {}, "deltas": [
     {"seq": 1, "type": "fact", "s": "Adventurers' Guild", "p": "rule", "o": "Novices take Novice contracts; higher work only with a desk waiver"},
@@ -83,17 +83,17 @@
    ]},
    "events_player": ["cmd.interpreted", "offer.created", "decision.opened", "cmd.resolved"],
    "events_reply": ["fact.added"],
-   "after_reply": {"clock": "Day 1, 09:20", "coin_cp": 50, "member": null, "offers": {"offer.registration": "open"}, "decisions": ["registration"]}
+   "after_reply": {"clock": "Day 1, 09:20", "gold": 50, "member": null, "offers": {"offer.registration": "open"}, "decisions": ["registration"]}
   },
   {
    "id": "t3", "msg": 9, "reply": 10,
-   "player": "*i not and pay the 2 Silver. I then put my hand on the Stone and let it mess my Rank. After all is done i go and look at the Novice Quest Board*",
+   "player": "*i not and pay the 20 gold. I then put my hand on the Stone and let it mess my Rank. After all is done i go and look at the Novice Quest Board*",
    "commands": [
-    {"seq": 1, "type": "offer.accept", "offer": "offer.registration", "lines": null, "quote": "pay the 2 Silver"},
+    {"seq": 1, "type": "offer.accept", "offer": "offer.registration", "lines": null, "quote": "pay the 20 gold"},
     {"seq": 2, "type": "board.read", "rank": "Novice", "quote": "look at the Novice Quest Board"}
    ],
    "resolutions": [{"seq": 1, "status": "resolved"}, {"seq": 2, "status": "resolved"}],
-   "actions_contains": ["PAYS — the Guild registration fee, 20 cp", "Guild Rank Novice", "BOARD", "Miller's Run Escort · 80 cp", "Weasel Sign at Fenwick's Coop · 150 cp"],
+   "actions_contains": ["PAYS — the Guild registration fee, 20 gold", "Guild Rank Novice", "BOARD", "Miller's Run Escort · 80 gold", "Weasel Sign at Fenwick's Coop · 150 gold"],
    "expected_keys": {},
    "block": {"expected": {}, "deltas": [
     {"seq": 1, "type": "time", "minutes": 10},
@@ -108,7 +108,7 @@
    ]},
    "events_player": ["cmd.interpreted", "transaction.completed", "coin.changed", "guild.registered", "object.created", "knowledge.gained", "offer.closed", "decision.closed", "cmd.resolved", "board.shown", "cmd.resolved"],
    "events_reply": ["time.advanced", "entity.created", "scene.entered", "quest.status"],
-   "after_player": {"coin_cp": 30, "member": "Novice", "objects": {"obj.guild_plate": "pc"}, "offers": {"offer.registration": "accepted"}, "decisions": []},
+   "after_player": {"gold": 30, "member": "Novice", "objects": {"obj.guild_plate": "pc"}, "offers": {"offer.registration": "accepted"}, "decisions": []},
    "after_reply": {"clock": "Day 1, 09:30", "listings": {"quest.millers_run_escort": "listed", "quest.weasel_fenwick": "taken_by_other", "quest.herb_run_marshmint": "listed", "quest.missing_dog": "listed", "quest.fence_repair": "listed"}}
   },
   {
@@ -188,7 +188,7 @@
     {"seq": 3, "type": "quest.turn_in", "quest": "quest.herb_run_marshmint", "quote": "to turn it in and the Quest with it"}
    ],
    "resolutions": [{"seq": 1, "status": "resolved"}, {"seq": 2, "status": "authorized"}, {"seq": 3, "status": "conditional", "condition": "arrive_guild_hall"}],
-   "actions_contains": ["TAKES — marshmint (1 basket)", "GOES — to Adventurers' Guild hall", "TURNS IN, when he reaches the Guild hall", "the Guild pays 40 cp", "If the reply does not reach the hall, nothing is turned in"],
+   "actions_contains": ["TAKES — marshmint (1 basket)", "GOES — to Adventurers' Guild hall", "TURNS IN, when he reaches the Guild hall", "the Guild pays 40 gold", "If the reply does not reach the hall, nothing is turned in"],
    "expected_keys": {"2": "go"},
    "block": {"expected": {"2": {"arrived": true, "at": "loc.redmarch.guild_hall"}}, "deltas": [
     {"seq": 1, "type": "time", "minutes": 95},
@@ -204,7 +204,7 @@
    "events_player": ["cmd.interpreted", "object.moved", "cmd.resolved", "cmd.resolved", "cmd.resolved"],
    "events_reply": ["time.advanced", "scene.arrived", "proof.checked", "object.consumed", "coin.changed", "xp.gained", "quest.status", "cmd.completed", "scene.entered"],
    "after_player": {"objects": {"obj.t16.marshmint": "pc"}},
-   "after_reply": {"clock": "Day 1, 17:15", "coin_cp": 70, "xp": 15, "quests": {"quest.herb_run_marshmint": "completed", "quest.millers_run_escort": "active"}, "objects": {"obj.t16.marshmint": "consumed"}, "novice_contracts_done": 1, "scene_at": "loc.redmarch.guild_hall"}
+   "after_reply": {"clock": "Day 1, 17:15", "gold": 70, "xp": 15, "quests": {"quest.herb_run_marshmint": "completed", "quest.millers_run_escort": "active"}, "objects": {"obj.t16.marshmint": "consumed"}, "novice_contracts_done": 1, "scene_at": "loc.redmarch.guild_hall"}
   },
   {
    "id": "t8", "msg": 19, "reply": 20,
@@ -212,7 +212,7 @@
    "commands": [
     {"seq": 1, "type": "quest.turn_in", "quest": "quest.herb_run_marshmint", "quote": "i turn the Quest in at the front desk"},
     {"seq": 2, "type": "go", "to": {"new": "an inn"}, "quote": "i go walk around the City looking for an Inn"},
-    {"seq": 3, "type": "buy", "what": "a room for the night, a bath and laundry", "from": null, "qty": null, "max_cp": null, "any_price": false, "quote": "to sleep and wash my clothes and myself"}
+    {"seq": 3, "type": "buy", "what": "a room for the night, a bath and laundry", "from": null, "qty": null, "max_gold": null, "any_price": false, "quote": "to sleep and wash my clothes and myself"}
    ],
    "resolutions": [{"seq": 1, "status": "refused", "reason": "already_completed"}, {"seq": 2, "status": "authorized"}, {"seq": 3, "status": "pending", "reason": "no_price"}],
    "actions_contains": ["NOTHING TO DO — \"Herb Run — Marshmint\" is already turned in", "GOES — to an inn", "OPEN DECISION", "has not agreed to pay"],
@@ -223,10 +223,10 @@
     {"seq": 3, "type": "arrive", "at": {"new": {"name": "Marsh Bell", "kind": "interior", "parent": {"new": {"name": "lane behind the cooper's yard", "kind": "site", "parent": "loc.redmarch"}}}}},
     {"seq": 4, "type": "person.new", "ref": "innkeeper", "name": null, "role": "innkeeper of the Marsh Bell", "desc": ["broad woman", "flour on her forearms", "carrying voice"], "present": true, "at": null},
     {"seq": 5, "type": "offer", "seller": "innkeeper", "lines": [
-     {"what": "room for the night", "kind": "service", "service": "lodging", "qty": 1, "price_cp": 4},
-     {"what": "hot bath", "kind": "service", "service": "bath", "qty": 1, "price_cp": 2},
-     {"what": "laundry", "kind": "service", "service": "laundry", "qty": 1, "price_cp": 1},
-     {"what": "bowl of stew", "kind": "goods", "service": "meal", "qty": 1, "price_cp": 2}
+     {"what": "room for the night", "kind": "service", "service": "lodging", "qty": 1, "price_gold": 4},
+     {"what": "hot bath", "kind": "service", "service": "bath", "qty": 1, "price_gold": 2},
+     {"what": "laundry", "kind": "service", "service": "laundry", "qty": 1, "price_gold": 1},
+     {"what": "bowl of stew", "kind": "goods", "service": "meal", "qty": 1, "price_gold": 2}
     ]},
     {"seq": 6, "type": "overreach", "kind": "purchase", "what": "the reply has Alaric use the room and the bath although he had not agreed to the prices"}
    ]},
@@ -236,21 +236,21 @@
     {"seq": 3, "type": "arrive", "at": {"new": {"name": "Marsh Bell", "kind": "interior", "parent": {"new": {"name": "lane behind the cooper's yard", "kind": "site", "parent": "loc.redmarch"}}}}},
     {"seq": 4, "type": "person.new", "ref": "innkeeper", "name": null, "role": "innkeeper of the Marsh Bell", "desc": ["broad woman"], "present": true, "at": null},
     {"seq": 5, "type": "offer", "seller": "innkeeper", "lines": [
-     {"what": "room", "kind": "service", "service": "lodging", "qty": 1, "price_cp": 4},
-     {"what": "hot bath", "kind": "service", "service": "bath", "qty": 1, "price_cp": 2},
-     {"what": "wash of the muddy clothes", "kind": "service", "service": "laundry", "qty": 1, "price_cp": 1},
-     {"what": "stew", "kind": "goods", "service": "meal", "qty": 1, "price_cp": 2}
+     {"what": "room", "kind": "service", "service": "lodging", "qty": 1, "price_gold": 4},
+     {"what": "hot bath", "kind": "service", "service": "bath", "qty": 1, "price_gold": 2},
+     {"what": "wash of the muddy clothes", "kind": "service", "service": "laundry", "qty": 1, "price_gold": 1},
+     {"what": "stew", "kind": "goods", "service": "meal", "qty": 1, "price_gold": 2}
     ]},
     {"seq": 6, "type": "overreach", "kind": "payment", "what": "room and bath taken without Alaric agreeing to pay"}
    ]},
    "events_player": ["cmd.interpreted", "cmd.resolved", "cmd.resolved", "decision.opened", "cmd.resolved"],
    "events_reply": ["entity.created", "scene.entered", "time.advanced", "location.created", "location.created", "scene.arrived", "entity.created", "scene.entered", "offer.created", "overreach.noted"],
-   "after_reply": {"clock": "Day 1, 18:45", "coin_cp": 70, "xp": 15, "scene_at": "loc.redmarch.lane_behind_the_coopers_yard.marsh_bell", "scene_path": ["Marsh Bell", "lane behind the cooper's yard", "Redmarch", "Veyrhold"], "offers_open_lines": [4, 2, 1, 2], "decisions": ["purchase"], "corrections": 1}
+   "after_reply": {"clock": "Day 1, 18:45", "gold": 70, "xp": 15, "scene_at": "loc.redmarch.lane_behind_the_coopers_yard.marsh_bell", "scene_path": ["Marsh Bell", "lane behind the cooper's yard", "Redmarch", "Veyrhold"], "offers_open_lines": [4, 2, 1, 2], "decisions": ["purchase"], "corrections": 1}
   }
  ],
  "end_state": {
   "clock": "Day 1, 18:45",
-  "coin_cp": 70,
+  "gold": 70,
   "xp": 15,
   "scene_at": "loc.redmarch.lane_behind_the_coopers_yard.marsh_bell",
   "quests": {"quest.millers_run_escort": "active", "quest.herb_run_marshmint": "completed"},
@@ -262,13 +262,13 @@
    "reply10_recovery": {"expected": {}, "deltas": [
     {"seq": 1, "type": "time", "minutes": 10},
     {"seq": 2, "type": "overreach", "kind": "guild_listing", "what": "the reply shows five official contracts the BOARD does not have: Miller's Run Escort, Weasel Sign at Fenwick's Coop, Herb Run — Marshmint, Missing Dog, Fence Repair"},
-    {"seq": 3, "type": "quest.offer", "title": "Miller's Run Escort", "giver": "Redmarch Guild board", "reward_cp": 80, "objectives": ["escort the flour cart"], "proof": ["waystation master's signature"]}
+    {"seq": 3, "type": "quest.offer", "title": "Miller's Run Escort", "giver": "Redmarch Guild board", "reward_gold": 80, "objectives": ["escort the flour cart"], "proof": ["waystation master's signature"]}
    ]},
    "msg11_commands": [{"seq": 1, "type": "quest.accept", "quest": {"new": "Millers Run Escort"}, "quote": "i take the Millers Run Escort Quest"}]
   },
-  "coerce_by_seller": {"seq": 7, "type": "coerce", "kind": "fine", "by": "innkeeper", "coin_cp": 7, "object": null, "because": "room, bath and laundry"},
-  "old_report_key": {"seq": 7, "type": "coin.gift", "from": "innkeeper", "cp": -7, "why": "room", "taken_by": "innkeeper"},
-  "pay_for_registration": [{"seq": 1, "type": "pay", "to": "npc.guild_clerk", "amount_cp": 20, "for": "registration", "quote": "pay the 2 Silver"}, {"seq": 2, "type": "board.read", "rank": "Novice", "quote": "look at the Novice Quest Board"}],
+  "coerce_by_seller": {"seq": 7, "type": "coerce", "kind": "fine", "by": "innkeeper", "gold": 7, "object": null, "because": "room, bath and laundry"},
+  "old_report_key": {"seq": 7, "type": "coin.gift", "from": "innkeeper", "gold": -7, "why": "room", "taken_by": "innkeeper"},
+  "pay_for_registration": [{"seq": 1, "type": "pay", "to": "npc.guild_clerk", "amount_gold": 20, "for": "registration", "quote": "pay the 20 gold"}, {"seq": 2, "type": "board.read", "rank": "Novice", "quote": "look at the Novice Quest Board"}],
   "turn_in_outside": [{"seq": 1, "type": "quest.turn_in", "quest": "quest.herb_run_marshmint", "quote": "i turn the quest in"}],
   "reply18_not_arrived": {"expected": {"2": {"arrived": false, "at": null}}, "deltas": [{"seq": 1, "type": "time", "minutes": 60}]},
   "reply18_missing_expected": {"expected": {}, "deltas": [{"seq": 1, "type": "time", "minutes": 95}, {"seq": 2, "type": "arrive", "at": "loc.redmarch.guild_hall"}]}

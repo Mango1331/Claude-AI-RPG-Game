@@ -2,7 +2,7 @@
  "source": "SillyTavern chat \"Avereth Engine Test v4 - 2026-10-21 00h53m43s335ms\" under 4.3.0-c.6.6.23, all 53 messages with their texts and the avereth records the extension stored on them (swipes, reasoning and API fields left out). The Old Crown Catacombs: restless skeletons on the rat body plan (#20, #28, #36), the false combat-truth correction at #24, the surrender at #42/#45 that gave Defeat XP and the kill at #47 that gave it again, \"*i Basic Attack D*\" at #45 with D dead and C attacked. No secrets; no request headers.",
  "messages": [
   {
-   "mes": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory\u2014an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding five silver rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 5 Silver`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION \u2014 STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   \u2014 Favored Stats: STR / VIT`\r\n`Mage      \u2014 Favored Stats: INT / WIL`\r\n`Guardian  \u2014 Favored Stats: VIT / WIL`\r\n`Duelist   \u2014 Favored Stats: STR / AGI`\r\n`Ranger    \u2014 Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
+   "mes": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding 50 gold rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 50 gold`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -47,7 +47,7 @@
            "inventory": {
             "small_pouch": 1
            },
-           "coin_cp": 50,
+           "gold": 50,
            "xp": 0,
            "free_points": 0,
            "hp": 80,
@@ -596,7 +596,7 @@
    }
   },
   {
-   "mes": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Arcane Burst (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 6 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 \u00d7 AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 5 Silver\nThe story begins with your next message: write what Alaric does.\n```",
+   "mes": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Arcane Burst (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 6 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.\n```",
    "is_user": false,
    "is_system": true,
    "extra": {
@@ -1023,7 +1023,7 @@
            "kind": "service",
            "service": "guild_registration",
            "qty": 1,
-           "price_cp": 20
+           "price_gold": 20
           }
          ]
         }
@@ -1039,7 +1039,7 @@
          "offer": "offer.registration",
          "at": "loc.alderwatch.guild_hall",
          "turn": 4,
-         "price_cp": 20
+         "price_gold": 20
         }
        }
       },
@@ -1059,7 +1059,7 @@
         "outcome": {
          "kind": "v4",
          "actions": [
-          "1. REGISTERS \u2014 pending: the Guild's registration fee is 2 silver (20 cp), one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
+          "1. REGISTERS — pending: the Guild's registration fee is 20 gold, one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
          ],
          "extra": [],
          "resolutions": [
@@ -1107,7 +1107,7 @@
    }
   },
   {
-   "mes": "\"Red. Right.\" The clerk pulled a ledger across the counter and wet his quill on a stone without looking up. \"Alaric \u2014 spelling?\"\n\nHe wrote it as Alaric said it, the quill scratching in a quick, practiced hand, then set the quill down and looked at him properly. Young, clean, no visible scars, a staff slung on his back. The clerk had seen enough new faces that morning to sort them without much thought.\n\n\"Registration's a one-time fee. Two silver. That covers your entry in the rolls, your Guild slip, and your rank \u2014 you'd start at Novice, same as everyone does.\" He tapped the ledger. \"Separate thing from what you can do, mind. The Guild writes down your rank, it doesn't give it to you. There's a measuring stone for that, if you care to know your standing. Most do.\"\n\nBehind Alaric the shield-wearing woman finished reading the board and went out, boots thudding on the boards.\n\n\"So. Two silver and a signature, and you're in the rolls. You can take contracts the same day \u2014 Novice work only at first, the slips marked for it. Payment's posted on each one and it's guaranteed at the counter; you bring the proof back here and we settle it.\" He turned the ledger toward Alaric and pushed a stub of charcoal across with it.\n\n\"That's the whole of it. Want to go ahead?\"",
+   "mes": "\"Red. Right.\" The clerk pulled a ledger across the counter and wet his quill on a stone without looking up. \"Alaric — spelling?\"\n\nHe wrote it as Alaric said it, the quill scratching in a quick, practiced hand, then set the quill down and looked at him properly. Young, clean, no visible scars, a staff slung on his back. The clerk had seen enough new faces that morning to sort them without much thought.\n\n\"Registration's a one-time fee. 20 gold. That covers your entry in the rolls, your Guild slip, and your rank — you'd start at Novice, same as everyone does.\" He tapped the ledger. \"Separate thing from what you can do, mind. The Guild writes down your rank, it doesn't give it to you. There's a measuring stone for that, if you care to know your standing. Most do.\"\n\nBehind Alaric the shield-wearing woman finished reading the board and went out, boots thudding on the boards.\n\n\"So. 20 gold and a signature, and you're in the rolls. You can take contracts the same day — Novice work only at first, the slips marked for it. Payment's posted on each one and it's guaranteed at the counter; you bring the proof back here and we settle it.\" He turned the ledger toward Alaric and pushed a stub of charcoal across with it.\n\n\"That's the whole of it. Want to go ahead?\"",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -1202,7 +1202,7 @@
    }
   },
   {
-   "mes": "*i nod and pay the 2 silver and finish the registration*",
+   "mes": "*i nod and pay the 20 gold and finish the registration*",
    "is_user": true,
    "is_system": false,
    "extra": {
@@ -1213,8 +1213,8 @@
        "t": "turn.begun",
        "d": {
         "turn": 5,
-        "input_hash": "4d709e52",
-        "input": "*i nod and pay the 2 silver and finish the registration*"
+        "input_hash": "325b3889",
+        "input": "*i nod and pay the 20 gold and finish the registration*"
        }
       },
       {
@@ -1233,7 +1233,7 @@
            "l1"
           ],
           "qty": null,
-          "quote": "i nod and pay the 2 silver and finish the registration"
+          "quote": "i nod and pay the 20 gold and finish the registration"
          }
         ],
         "dropped": []
@@ -1246,7 +1246,7 @@
         "lines": [
          "l1"
         ],
-        "cp": 20,
+        "gold": 20,
         "seller": "guild"
        }
       },
@@ -1337,7 +1337,7 @@
         "seq": 1,
         "type": "offer.accept",
         "status": "resolved",
-        "quote": "i nod and pay the 2 silver and finish the registration"
+        "quote": "i nod and pay the 20 gold and finish the registration"
        }
       },
       {
@@ -1346,7 +1346,7 @@
         "outcome": {
          "kind": "v4",
          "actions": [
-          "1. PAYS \u2014 the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate."
+          "1. PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate."
          ],
          "extra": [],
          "resolutions": [
@@ -1354,7 +1354,7 @@
            "seq": 1,
            "type": "offer.accept",
            "status": "resolved",
-           "quote": "i nod and pay the 2 silver and finish the registration"
+           "quote": "i nod and pay the 20 gold and finish the registration"
           }
          ],
          "expected_keys": {},
@@ -1404,7 +1404,7 @@
    }
   },
   {
-   "mes": "The clerk swept the two silver off the counter, bit one out of habit, and dropped both into a lockbox under the ledger. \"Sign there.\"\n\nThe charcoal dragged rough across the page. The clerk turned the book back, read the name, and reached along the counter to a shelf where a small wooden tray sat full of thin metal plates. He chose one, tapped it twice against the wood, and the metal rippled faintly, words rising in its surface.\n\n\"Your plate. It's keyed to you \u2014 shows your Guild standing when a clerk reads it, and it's how we know whose proof is whose when you bring work in. Lose it, it costs to replace, so don't.\" He set it on the counter. \"Now the stone, if you want your measure.\"\n\nIt stood against the wall past the end of the counter, a waist-high block of pale crystal, its surface worn dull by years of palms. Alaric laid his hand on it at the clerk's nod. The crystal warmed under his fingers and a faint blue glow climbed inside it, steady and shallow, and settled.\n\n\"Rank F,\" the clerk said, reading the depth of the light the way other men read weather. \"Bottom rung, same as everyone starts. It climbs with you \u2014 work, training, surviving. Come back now and again if you care to see it move.\"\n\nHe was already turning back to the ledger, dipping his quill. \"That's you in the rolls, Alaric Red, Novice. Board's on the far wall \u2014 slips marked with the green band are Novice work. Anything else, you ask a clerk at the counter.\"\n\nBehind him the door opened and let in the noise of the morning street, two men in mud-spattered leathers coming in talking over each other about the Catacombs road.",
+   "mes": "The clerk swept the 20 gold off the counter, bit one out of habit, and dropped both into a lockbox under the ledger. \"Sign there.\"\n\nThe charcoal dragged rough across the page. The clerk turned the book back, read the name, and reached along the counter to a shelf where a small wooden tray sat full of thin metal plates. He chose one, tapped it twice against the wood, and the metal rippled faintly, words rising in its surface.\n\n\"Your plate. It's keyed to you — shows your Guild standing when a clerk reads it, and it's how we know whose proof is whose when you bring work in. Lose it, it costs to replace, so don't.\" He set it on the counter. \"Now the stone, if you want your measure.\"\n\nIt stood against the wall past the end of the counter, a waist-high block of pale crystal, its surface worn dull by years of palms. Alaric laid his hand on it at the clerk's nod. The crystal warmed under his fingers and a faint blue glow climbed inside it, steady and shallow, and settled.\n\n\"Rank F,\" the clerk said, reading the depth of the light the way other men read weather. \"Bottom rung, same as everyone starts. It climbs with you — work, training, surviving. Come back now and again if you care to see it move.\"\n\nHe was already turning back to the ledger, dipping his quill. \"That's you in the rolls, Alaric Red, Novice. Board's on the far wall — slips marked with the green band are Novice work. Anything else, you ask a clerk at the counter.\"\n\nBehind him the door opened and let in the noise of the morning street, two men in mud-spattered leathers coming in talking over each other about the Catacombs road.",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -1656,7 +1656,7 @@
          "id": "m.t5.m10.ep",
          "turn": 5,
          "minute": 565,
-         "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"*i nod and pay the 2 silver and finish the registration*\"",
+         "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"*i nod and pay the 20 gold and finish the registration*\"",
          "who": [
           "pc"
          ],
@@ -1738,8 +1738,8 @@
          "rank": "Novice",
          "level": 1,
          "qtype": "standard",
-         "payout_cp": 60,
-         "reward": "60 cp",
+         "payout_gold": 60,
+         "reward": "60 gold",
          "task": "Cull the restless skeletons in the level 1 burial galleries of the Old Crown Catacombs so the wardens can resume interments.",
          "desired_end_state": "The level 1 burial galleries of the Old Crown Catacombs are cleared of restless skeletons and the wardens resume interments.",
          "objectives": [
@@ -1802,8 +1802,8 @@
          "rank": "Novice",
          "level": 2,
          "qtype": "standard",
-         "payout_cp": 80,
-         "reward": "80 cp",
+         "payout_gold": 80,
+         "reward": "80 gold",
          "task": "Hunt down the bog cat that has been killing sheep at Tull's Mill and drive off or kill any of its grown cubs denning nearby.",
          "desired_end_state": "The bog cat and its grown cubs no longer threaten the flocks at Tull's Mill.",
          "objectives": [
@@ -1866,8 +1866,8 @@
          "rank": "Novice",
          "level": 2,
          "qtype": "standard",
-         "payout_cp": 90,
-         "reward": "90 cp",
+         "payout_gold": 90,
+         "reward": "90 gold",
          "task": "Escort Odo Brenn's wool cart and driver along the river road to the Ferry Ford landing, where waylayers have stopped carts twice this month.",
          "desired_end_state": "Odo Brenn's wool cart and driver reach the Ferry Ford landing safely with the wool intact.",
          "objectives": [
@@ -1930,8 +1930,8 @@
          "rank": "Novice",
          "level": 1,
          "qtype": "minor",
-         "payout_cp": 40,
-         "reward": "40 cp",
+         "payout_gold": 40,
+         "reward": "40 gold",
          "task": "Deliver Grelda Ost's crate of fever remedies to the village healer at Hollowbrook before the week is out, as the village's own rider is laid up with the same fever.",
          "desired_end_state": "The crate of fever remedies reaches the village healer at Hollowbrook in usable condition.",
          "objectives": [
@@ -1985,8 +1985,8 @@
          "rank": "Novice",
          "level": 1,
          "qtype": "minor",
-         "payout_cp": 50,
-         "reward": "50 cp",
+         "payout_gold": 50,
+         "reward": "50 gold",
          "task": "Clear the pack of feral dogs that has denned behind the abandoned tanneries on Tannery Row and has been biting scavengers after dark.",
          "desired_end_state": "The feral dog pack is cleared from the abandoned tanneries and scavengers can work Tannery Row safely again.",
          "objectives": [
@@ -2082,7 +2082,7 @@
         "outcome": {
          "kind": "v4",
          "actions": [
-          "1. READS the Novice board \u2014 BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Skeletons in the Upper Burial Galleries** \u2014 client: Temple Wardens of Alderwatch \u00b7 reward: 60 cp \u00b7 Cull the restless skeletons in the level 1 burial galleries of the Old Crown Catacombs so the wardens can resume interments.\n**Bog Cats at the Mill Pond** \u2014 client: Hessa Tull, miller of Tull's Mill \u00b7 reward: 80 cp \u00b7 Hunt down the bog cat that has been killing sheep at Tull's Mill and drive off or kill any of its grown cubs denning nearby.\n**Cart Escort to the Ferry Ford** \u2014 client: Odo Brenn, wool factor \u00b7 reward: 90 cp \u00b7 Escort Odo Brenn's wool cart and driver along the river road to the Ferry Ford landing, where waylayers have stopped carts twice this month.\n**Medicine Run to Hollowbrook** \u2014 client: Grelda Ost, apothecary \u00b7 reward: 40 cp \u00b7 Deliver Grelda Ost's crate of fever remedies to the village healer at Hollowbrook before the week is out, as the village's own rider is laid up with the same fever.\n**Feral Dogs in the Tannery Row** \u2014 client: Alderwatch Nightwatch \u00b7 reward: 50 cp \u00b7 Clear the pack of feral dogs that has denned behind the abandoned tanneries on Tannery Row and has been biting scavengers after dark.\nStored objectives and any verification examples are continuity memory only."
+          "1. READS the Novice board — BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Skeletons in the Upper Burial Galleries** — client: Temple Wardens of Alderwatch · reward: 60 gold · Cull the restless skeletons in the level 1 burial galleries of the Old Crown Catacombs so the wardens can resume interments.\n**Bog Cats at the Mill Pond** — client: Hessa Tull, miller of Tull's Mill · reward: 80 gold · Hunt down the bog cat that has been killing sheep at Tull's Mill and drive off or kill any of its grown cubs denning nearby.\n**Cart Escort to the Ferry Ford** — client: Odo Brenn, wool factor · reward: 90 gold · Escort Odo Brenn's wool cart and driver along the river road to the Ferry Ford landing, where waylayers have stopped carts twice this month.\n**Medicine Run to Hollowbrook** — client: Grelda Ost, apothecary · reward: 40 gold · Deliver Grelda Ost's crate of fever remedies to the village healer at Hollowbrook before the week is out, as the village's own rider is laid up with the same fever.\n**Feral Dogs in the Tannery Row** — client: Alderwatch Nightwatch · reward: 50 gold · Clear the pack of feral dogs that has denned behind the abandoned tanneries on Tannery Row and has been biting scavengers after dark.\nStored objectives and any verification examples are continuity memory only."
          ],
          "extra": [],
          "resolutions": [
@@ -2139,7 +2139,7 @@
    }
   },
   {
-   "mes": "The board stood taller than a man, papered over in layers, the slips held by wax dabs. A green-painted band ran along the bottom edge of the Novice section, and the slips there were fewer and plainer than the rest \u2014 smaller rewards, plainer handwriting.\n\nHe read the green-banded ones.\n\n**Skeletons in the Upper Burial Galleries** \u2014 client: Temple Wardens of Alderwatch \u00b7 reward: 60 cp \u00b7 Cull the restless skeletons in the level 1 burial galleries of the Old Crown Catacombs so the wardens can resume interments.\n\n**Bog Cats at the Mill Pond** \u2014 client: Hessa Tull, miller of Tull's Mill \u00b7 reward: 80 cp \u00b7 Hunt down the bog cat that has been killing sheep at Tull's Mill and drive off or kill any of its grown cubs denning nearby.\n\n**Cart Escort to the Ferry Ford** \u2014 client: Odo Brenn, wool factor \u00b7 reward: 90 cp \u00b7 Escort Odo Brenn's wool cart and driver along the river road to the Ferry Ford landing, where waylayers have stopped carts twice this month.\n\n**Medicine Run to Hollowbrook** \u2014 client: Grelda Ost, apothecary \u00b7 reward: 40 cp \u00b7 Deliver Grelda Ost's crate of fever remedies to the village healer at Hollowbrook before the week is out, as the village's own rider is laid up with the same fever.\n\n**Feral Dogs in the Tannery Row** \u2014 client: Alderwatch Nightwatch \u00b7 reward: 50 cp \u00b7 Clear the pack of feral dogs that has denned behind the abandoned tanneries on Tannery Row and has been biting scavengers after dark.\n\nA few of the slips had small pencil ticks at a corner \u2014 someone else's marks, or a clerk's way of counting interest. The two mud-spattered men from the door had drifted over to the board as well, standing an arm's length down, and one of them was saying, \"\u2014third cart this month, I'm telling you, and the factor's still cheaping out on the escort fee,\" while the other grunted and looked at the Ferry Ford slip.\n\nThe clerk at the counter caught Alaric's eye across the room. \"Take one to the desk when you've picked,\" he called, and went back to his ledger.",
+   "mes": "The board stood taller than a man, papered over in layers, the slips held by wax dabs. A green-painted band ran along the bottom edge of the Novice section, and the slips there were fewer and plainer than the rest — smaller rewards, plainer handwriting.\n\nHe read the green-banded ones.\n\n**Skeletons in the Upper Burial Galleries** — client: Temple Wardens of Alderwatch · reward: 60 gold · Cull the restless skeletons in the level 1 burial galleries of the Old Crown Catacombs so the wardens can resume interments.\n\n**Bog Cats at the Mill Pond** — client: Hessa Tull, miller of Tull's Mill · reward: 80 gold · Hunt down the bog cat that has been killing sheep at Tull's Mill and drive off or kill any of its grown cubs denning nearby.\n\n**Cart Escort to the Ferry Ford** — client: Odo Brenn, wool factor · reward: 90 gold · Escort Odo Brenn's wool cart and driver along the river road to the Ferry Ford landing, where waylayers have stopped carts twice this month.\n\n**Medicine Run to Hollowbrook** — client: Grelda Ost, apothecary · reward: 40 gold · Deliver Grelda Ost's crate of fever remedies to the village healer at Hollowbrook before the week is out, as the village's own rider is laid up with the same fever.\n\n**Feral Dogs in the Tannery Row** — client: Alderwatch Nightwatch · reward: 50 gold · Clear the pack of feral dogs that has denned behind the abandoned tanneries on Tannery Row and has been biting scavengers after dark.\n\nA few of the slips had small pencil ticks at a corner — someone else's marks, or a clerk's way of counting interest. The two mud-spattered men from the door had drifted over to the board as well, standing an arm's length down, and one of them was saying, \"—third cart this month, I'm telling you, and the factor's still cheaping out on the escort fee,\" while the other grunted and looked at the Ferry Ford slip.\n\nThe clerk at the counter caught Alaric's eye across the room. \"Take one to the desk when you've picked,\" he called, and went back to his ledger.",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -2359,7 +2359,7 @@
         "outcome": {
          "kind": "v4",
          "actions": [
-          "1. ACCEPTS \u2014 \"Skeletons in the Upper Burial Galleries\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: The level 1 burial galleries of the Old Crown Catacombs are cleared of restless skeletons and the wardens resume interments.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (60 cp), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
+          "1. ACCEPTS — \"Skeletons in the Upper Burial Galleries\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: The level 1 burial galleries of the Old Crown Catacombs are cleared of restless skeletons and the wardens resume interments.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (60 gold), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
          ],
          "extra": [],
          "resolutions": [
@@ -2410,7 +2410,7 @@
    }
   },
   {
-   "mes": "\"Burial galleries, then.\" The clerk took the slip, glanced at the wax seal, and pulled the ledger toward him. \"Old Crown Catacombs \u2014 you know where the ruined chapel is? Hour west on the west road. There's a stair down under it, and the level one galleries run off it. The wardens keep the entry blessed, so nothing walks up out of there on its own; trouble's all below.\"\n\nHe wrote Alaric's name against the contract, sanded the line, and held the slip out. A small seal at its foot had shifted to read ACTIVE.\n\n\"Slip stays with you. When the work's done, bring it back \u2014 the seal turns READY once we've word or proof the galleries are cleared. Cull work like this, the wardens count what's put down; they'll confirm it at the chapel. Sixty coppers at this counter when it's done, not from the wardens, mind \u2014 the Guild pays, the wardens only confirm.\"\n\nHe closed the ledger. \"Anything happen down there \u2014 anything strange, anything above your weight \u2014 you walk out. Dead Novices don't collect.\"\n\nOne of the mud-spattered men looked over from the board at the word Catacombs, then went back to his arguing.\n\nThe slip was thin, the paper stiff, and it sat in Alaric's hand with the faint warmth of the seal.",
+   "mes": "\"Burial galleries, then.\" The clerk took the slip, glanced at the wax seal, and pulled the ledger toward him. \"Old Crown Catacombs — you know where the ruined chapel is? Hour west on the west road. There's a stair down under it, and the level one galleries run off it. The wardens keep the entry blessed, so nothing walks up out of there on its own; trouble's all below.\"\n\nHe wrote Alaric's name against the contract, sanded the line, and held the slip out. A small seal at its foot had shifted to read ACTIVE.\n\n\"Slip stays with you. When the work's done, bring it back — the seal turns READY once we've word or proof the galleries are cleared. Cull work like this, the wardens count what's put down; they'll confirm it at the chapel. 60 gold at this counter when it's done, not from the wardens, mind — the Guild pays, the wardens only confirm.\"\n\nHe closed the ledger. \"Anything happen down there — anything strange, anything above your weight — you walk out. Dead Novices don't collect.\"\n\nOne of the mud-spattered men looked over from the board at the word Catacombs, then went back to his arguing.\n\nThe slip was thin, the paper stiff, and it sat in Alaric's hand with the faint warmth of the seal.",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -4664,7 +4664,7 @@
          "material": "pelt",
          "species": "Restless Skeleton",
          "anchor": "rat",
-         "value_cp": 1
+         "value_gold": 1
         }
        }
       },
@@ -4693,7 +4693,7 @@
          "material": "tail",
          "species": "Restless Skeleton",
          "anchor": "rat",
-         "value_cp": 1
+         "value_gold": 1
         }
        }
       },
@@ -5105,7 +5105,7 @@
          "name": null,
          "descriptors": [
           "taller and thinner than the wall-hand sk",
-          "ribs bound with loops of greenish copper",
+          "ribs bound with loops of greenish gold",
           "a second skull tucked under one arm",
           "blue pinpoints of light in its eye socke",
           "creature.wired_skeleton"

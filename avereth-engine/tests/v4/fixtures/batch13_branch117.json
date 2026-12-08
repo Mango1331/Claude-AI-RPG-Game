@@ -39,7 +39,7 @@
               "inventory": {
                 "small_pouch": 1
               },
-              "coin_cp": 50,
+              "gold": 50,
               "xp": 0,
               "free_points": 0,
               "hp": 90,
@@ -602,8 +602,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 40,
-          "reward": "40 cp",
+          "payout_gold": 40,
+          "reward": "40 gold",
           "task": "Clear level 1 of Glimmerdeep Grotto. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.",
           "desired_end_state": "Level 1 of Glimmerdeep Grotto is clear.",
           "objectives": [
@@ -691,8 +691,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 40,
-          "reward": "40 cp",
+          "payout_gold": 40,
+          "reward": "40 gold",
           "task": "Kill 1 the lamb-rending wolf at the pastures and pens around Stonebrook. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
           "desired_end_state": "1 the lamb-rending wolf killed at the pastures and pens around Stonebrook.",
           "objectives": [
@@ -779,8 +779,8 @@
           "rank": "Novice",
           "level": 4,
           "qtype": "standard",
-          "payout_cp": 120,
-          "reward": "120 cp",
+          "payout_gold": 120,
+          "reward": "120 gold",
           "task": "Kill 6 bog striders at the eel-weirs of the Reed Flats. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
           "desired_end_state": "6 bog striders killed at the eel-weirs of the Reed Flats.",
           "objectives": [
@@ -867,8 +867,8 @@
           "rank": "Novice",
           "level": 8,
           "qtype": "dangerous",
-          "payout_cp": 260,
-          "reward": "260 cp",
+          "payout_gold": 260,
+          "reward": "260 gold",
           "task": "Kill 1 the marsh serpent at the drowned millpond ruins at Weftbridge. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
           "desired_end_state": "1 the marsh serpent killed at the drowned millpond ruins at Weftbridge.",
           "objectives": [
@@ -955,8 +955,8 @@
           "rank": "Novice",
           "level": 12,
           "qtype": "dangerous",
-          "payout_cp": 450,
-          "reward": "450 cp",
+          "payout_gold": 450,
+          "reward": "450 gold",
           "task": "Kill 1 the gloommane bear at the charcoal-burners' clearing in the Cleft Woods. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
           "desired_end_state": "1 the gloommane bear killed at the charcoal-burners' clearing in the Cleft Woods.",
           "objectives": [
@@ -1045,7 +1045,7 @@
           "kind": "v4",
           "actions": [
             "1. GOES — to Adventurers' Guild hall, Glassmere (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
-            "2. READS the Novice board, when he reaches the Guild hall — BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Clear the Crystal Beetles of Glimmerdeep Grotto, Level 1** — Clear Glimmerdeep Grotto, level 1 — client: Warden Elspeth Vairn, Glassmere Academy of Magic · reward: 40 cp · Clear level 1 of Glimmerdeep Grotto. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.\n**Slay the Lamb-Rending Wolf of Stonebrook** (1) — client: Shepherds' common of the village of Stonebrook · reward: 40 cp · Kill 1 the lamb-rending wolf at the pastures and pens around Stonebrook. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Reed Flats Bog Striders** (6) — client: Marda Otterleigh, mistress of the Reed Flats eel-weirs · reward: 120 cp · Kill 6 bog striders at the eel-weirs of the Reed Flats. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Marsh Serpent of Drowned Mill Pond** (1) — client: Alderman Corvin Hale of the mill hamlet of Weftbridge · reward: 260 cp · Kill 1 the marsh serpent at the drowned millpond ruins at Weftbridge. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Gloommane Bear of the Cleft Woods** (1) — client: Charcoal-burners' camp of the Cleft Woods · reward: 450 cp · Kill 1 the gloommane bear at the charcoal-burners' clearing in the Cleft Woods. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\nStored objectives and any verification examples are continuity memory only.\nIf the reply does not reach the hall, he sees none of it."
+            "2. READS the Novice board, when he reaches the Guild hall — BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Clear the Crystal Beetles of Glimmerdeep Grotto, Level 1** — Clear Glimmerdeep Grotto, level 1 — client: Warden Elspeth Vairn, Glassmere Academy of Magic · reward: 40 gold · Clear level 1 of Glimmerdeep Grotto. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.\n**Slay the Lamb-Rending Wolf of Stonebrook** (1) — client: Shepherds' common of the village of Stonebrook · reward: 40 gold · Kill 1 the lamb-rending wolf at the pastures and pens around Stonebrook. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Reed Flats Bog Striders** (6) — client: Marda Otterleigh, mistress of the Reed Flats eel-weirs · reward: 120 gold · Kill 6 bog striders at the eel-weirs of the Reed Flats. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Marsh Serpent of Drowned Mill Pond** (1) — client: Alderman Corvin Hale of the mill hamlet of Weftbridge · reward: 260 gold · Kill 1 the marsh serpent at the drowned millpond ruins at Weftbridge. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Gloommane Bear of the Cleft Woods** (1) — client: Charcoal-burners' camp of the Cleft Woods · reward: 450 gold · Kill 1 the gloommane bear at the charcoal-burners' clearing in the Cleft Woods. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\nStored objectives and any verification examples are continuity memory only.\nIf the reply does not reach the hall, he sees none of it."
           ],
           "extra": [],
           "resolutions": [
@@ -1366,7 +1366,7 @@
               "kind": "service",
               "service": "guild_registration",
               "qty": 1,
-              "price_cp": 20
+              "price_gold": 20
             }
           ]
         }
@@ -1382,7 +1382,7 @@
           "offer": "offer.registration",
           "at": "loc.glassmere.guild_hall",
           "turn": 4,
-          "price_cp": 20
+          "price_gold": 20
         }
       }
     },
@@ -1402,7 +1402,7 @@
         "outcome": {
           "kind": "v4",
           "actions": [
-            "1. REGISTERS — pending: the Guild's registration fee is 2 silver (20 cp), one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
+            "1. REGISTERS — pending: the Guild's registration fee is 20 gold, one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
           ],
           "extra": [],
           "resolutions": [
@@ -1490,7 +1490,7 @@
       "d": {
         "turn": 5,
         "input_hash": "85b4eca2",
-        "input": "I pay the two silver fee and touch the measuring stone to complete my registration."
+        "input": "I pay the 20 gold fee and touch the measuring stone to complete my registration."
       }
     },
     {
@@ -1509,9 +1509,9 @@
               "l1"
             ],
             "qty": null,
-            "quote": "I pay the two silver fee",
+            "quote": "I pay the 20 gold fee",
             "party_words": null,
-            "agreed_cp": null
+            "agreed_gold": null
           },
           {
             "seq": 2,
@@ -1530,7 +1530,7 @@
         "lines": [
           "l1"
         ],
-        "cp": 20,
+        "gold": 20,
         "seller": "guild"
       }
     },
@@ -1643,7 +1643,7 @@
         "seq": 1,
         "type": "offer.accept",
         "status": "resolved",
-        "quote": "I pay the two silver fee"
+        "quote": "I pay the 20 gold fee"
       }
     },
     {
@@ -1661,7 +1661,7 @@
         "outcome": {
           "kind": "v4",
           "actions": [
-            "1. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate.",
+            "1. PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate.",
             "2. DOES — \"touch the measuring stone to complete my registration\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it."
           ],
           "extra": [],
@@ -1670,7 +1670,7 @@
               "seq": 1,
               "type": "offer.accept",
               "status": "resolved",
-              "quote": "I pay the two silver fee"
+              "quote": "I pay the 20 gold fee"
             },
             {
               "seq": 2,
@@ -1763,7 +1763,7 @@
           "id": "m.t5.m10.ep",
           "turn": 5,
           "minute": 555,
-          "text": "Adventurers' Guild hall, Glassmere: {pc}: \"I pay the two silver fee and touch the measuring stone to complete my registration.\"",
+          "text": "Adventurers' Guild hall, Glassmere: {pc}: \"I pay the 20 gold fee and touch the measuring stone to complete my registration.\"",
           "who": [
             "pc"
           ],
@@ -1919,7 +1919,7 @@
         "outcome": {
           "kind": "v4",
           "actions": [
-            "1. ACCEPTS — \"Slay the Lamb-Rending Wolf of Stonebrook\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 1 the lamb-rending wolf killed at the pastures and pens around Stonebrook.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (40 cp), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
+            "1. ACCEPTS — \"Slay the Lamb-Rending Wolf of Stonebrook\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 1 the lamb-rending wolf killed at the pastures and pens around Stonebrook.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (40 gold), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
           ],
           "extra": [],
           "resolutions": [
@@ -3499,7 +3499,7 @@
           "material": "pelt",
           "species": "Grey Wolf",
           "anchor": "wolf",
-          "value_cp": 8
+          "value_gold": 8
         }
       }
     },
@@ -3528,7 +3528,7 @@
           "material": "fang",
           "species": "Grey Wolf",
           "anchor": "wolf",
-          "value_cp": 2
+          "value_gold": 2
         }
       }
     },

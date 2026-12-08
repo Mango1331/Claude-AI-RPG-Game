@@ -5,7 +5,7 @@
   {
    "user": false,
    "system": false,
-   "mes": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding five silver rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Glassmere, Caelreth`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 5 Silver`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
+   "mes": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding 50 gold rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Glassmere, Caelreth`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 50 gold`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
    "events": [
     {
      "t": "campaign.started",
@@ -45,7 +45,7 @@
          "inventory": {
           "small_pouch": 1
          },
-         "coin_cp": 50,
+         "gold": 50,
          "xp": 0,
          "free_points": 0,
          "hp": 80,
@@ -262,7 +262,7 @@
   {
    "user": false,
    "system": true,
-   "mes": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Quick Slash (P1), Charge (P1)\nSTARTER GEAR EQUIPPED: Starter Longsword [F] (ATK 6), Starter Heavy Armor [F] (DEF 6, MDEF 2)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Warrior\nHP 85/85 | MP 60/60 | STA 100/100\nSTR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Free Stat Points 0\nATK 6 | MATK 0 | DEF 7 (base 1) | MDEF 3 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Longsword [F] (ATK 6), Starter Heavy Armor [F] (DEF 6, MDEF 2)\nCarried: Small Pouch | Coin 5 Silver\nThe story begins with your next message: write what Alaric does.\n```",
+   "mes": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Quick Slash (P1), Charge (P1)\nSTARTER GEAR EQUIPPED: Starter Longsword [F] (ATK 6), Starter Heavy Armor [F] (DEF 6, MDEF 2)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Warrior\nHP 85/85 | MP 60/60 | STA 100/100\nSTR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Free Stat Points 0\nATK 6 | MATK 0 | DEF 7 (base 1) | MDEF 3 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Longsword [F] (ATK 6), Starter Heavy Armor [F] (DEF 6, MDEF 2)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.\n```",
    "events": []
   },
   {
@@ -825,7 +825,7 @@
   {
    "user": false,
    "system": false,
-   "mes": "\"Alaric.\" The counterwoman sets the rack straight and pulls a register toward herself. \"Registration's one silver, and it's blood on the stone — Guild crystal takes a prick from your thumb and that's your mark. Means one registration per person, ever, so don't go losing your tag.\"\n\nShe slides a shallow stone dish across the counter — a grey oval the size of a palm, plain except for an engraved border of swords and lanterns. From under the counter she produces a short iron bodkin with a wooden grip, and a paper form with ruled columns.\n\n\"Name as you want it read out. Age. Class if you've one, or 'untested' if you don't know. Any Guild standing elsewhere — that carries over if it's real.\" She uncaps a small inkwell and dips a nib. \"Where you from, and what's pushed you toward the work? The second part's short, mind. 'Money' is an acceptable answer, I've heard it four times this morning.\"\n\nThe bench behind Alaric creaks as the two mud-caked men shift their pelt aside to give him room. From the notice boards, the woman in the quilted jack glances over — a moment, then back to her reading.\n\nThe counterwoman waits, nib poised, one eyebrow up above her eyepatch.",
+   "mes": "\"Alaric.\" The counterwoman sets the rack straight and pulls a register toward herself. \"Registration's 10 gold, and it's blood on the stone — Guild crystal takes a prick from your thumb and that's your mark. Means one registration per person, ever, so don't go losing your tag.\"\n\nShe slides a shallow stone dish across the counter — a grey oval the size of a palm, plain except for an engraved border of swords and lanterns. From under the counter she produces a short iron bodkin with a wooden grip, and a paper form with ruled columns.\n\n\"Name as you want it read out. Age. Class if you've one, or 'untested' if you don't know. Any Guild standing elsewhere — that carries over if it's real.\" She uncaps a small inkwell and dips a nib. \"Where you from, and what's pushed you toward the work? The second part's short, mind. 'Money' is an acceptable answer, I've heard it four times this morning.\"\n\nThe bench behind Alaric creaks as the two mud-caked men shift their pelt aside to give him room. From the notice boards, the woman in the quilted jack glances over — a moment, then back to her reading.\n\nThe counterwoman waits, nib poised, one eyebrow up above her eyepatch.",
    "events": [
     {
      "t": "time.advanced",
@@ -849,7 +849,7 @@
        "id": "f.t5.m10.1",
        "s": "Guild registration",
        "p": "costs",
-       "o": "one silver",
+       "o": "10 gold",
        "since": {
         "turn": 5,
         "minute": 590
@@ -1009,7 +1009,7 @@
   {
    "user": false,
    "system": false,
-   "mes": "\"'From a village in the Kingdom.'\" She reads it back without inflection. \"That's most of Caelreth, that is.\" The nib scratches through the columns anyway. \"Alaric Red, eighteen, Warrior, no standing. Traveling the world.\" A grunt. \"The road does that to people.\"\n\nShe flips the form around to check his hand, then holds it up to the light for a moment, squinting with her one eye. \"Hand's steady. That's something.\"\n\n\"One silver for the registry.\"\n\nThe coin goes into a locked drawer with a rattle of others. In exchange she sets a thin wooden tag on the counter, blank except for the Guild's crossed sword and lantern burned into one face.\n\n\"Thumb on the crystal, then.\" She turns the stone dish so its engraved border faces him and taps the center of the oval with the bodkin's tip. \"Press hard enough to bleed. The crystal does the rest — you'll feel a pull, don't fight it. And mind it's the one registration. If the tag's lost, a new one costs, but the mark remembers you.\"\n\nThe two mud-caked men have drifted along the counter to watch, pelt folded over the counter's edge between them. The older one spits into a spittoon by the counter's foot and says, to nobody in particular, \"Another one for the meat grinder.\"\n\nThe counterwoman ignores him. She holds the bodkin ready, waiting for Alaric's thumb to touch the stone.",
+   "mes": "\"'From a village in the Kingdom.'\" She reads it back without inflection. \"That's most of Caelreth, that is.\" The nib scratches through the columns anyway. \"Alaric Red, eighteen, Warrior, no standing. Traveling the world.\" A grunt. \"The road does that to people.\"\n\nShe flips the form around to check his hand, then holds it up to the light for a moment, squinting with her one eye. \"Hand's steady. That's something.\"\n\n\"10 gold for the registry.\"\n\nThe coin goes into a locked drawer with a rattle of others. In exchange she sets a thin wooden tag on the counter, blank except for the Guild's crossed sword and lantern burned into one face.\n\n\"Thumb on the crystal, then.\" She turns the stone dish so its engraved border faces him and taps the center of the oval with the bodkin's tip. \"Press hard enough to bleed. The crystal does the rest — you'll feel a pull, don't fight it. And mind it's the one registration. If the tag's lost, a new one costs, but the mark remembers you.\"\n\nThe two mud-caked men have drifted along the counter to watch, pelt folded over the counter's edge between them. The older one spits into a spittoon by the counter's foot and says, to nobody in particular, \"Another one for the meat grinder.\"\n\nThe counterwoman ignores him. She holds the bodkin ready, waiting for Alaric's thumb to touch the stone.",
    "events": [
     {
      "t": "time.advanced",
@@ -1363,7 +1363,7 @@
   {
    "user": false,
    "system": false,
-   "mes": "The needle's bite is quick — a bead of welling red at the thumb's pad. He presses it to the stone.\n\nThe pull is strange, like something drawing along under the skin, and the grey oval drinks the blood without leaving a smear. For a heartbeat the engraved border of swords and lanterns glows dull copper, then fades. In the crystal's center, faint as a watermark, a small mark sits where there was none before.\n\nThe counterwoman lifts the stone, tilts it to the window light, and nods.\n\n\"Takes.\" She sets it back, pulls the wooden tag toward her, and presses the crystal's face against the tag's blank side. The crossed sword and lantern flare briefly, and beside them letters surface in the wood grain, burned dark: *ALARIC RED — F*.\n\n\"There's your tag.\" She pushes it across the counter with two fingers. \"Rank F, Novice board, bottom left as you face the map. F-rank contracts are vermin culls, escorts, herb gathering, digging things out of cellars — posted rates, posted pay, no negotiating. Bring proof of the work back here and it's stamped, and the coin comes same day.\"\n\n\"You rank up on completed contracts and standing, not on what you think you are. Twelve clean F's and you test for E.\" She taps the register shut. \"Don't take anything above your rank without asking me first, because if it goes wrong, the paperwork lands on my desk.\"\n\nThe older mud-caked man snorts and drags his pelt back off the counter. The younger one lingers a moment, looking Alaric over — the sword, the armor, the red eyes — then follows.\n\n\"Questions, ask now,\" the counterwoman says. \"Otherwise the Novice board's that way, and there's a cellar job paying eight silver that's been sitting a week.\"",
+   "mes": "The needle's bite is quick — a bead of welling red at the thumb's pad. He presses it to the stone.\n\nThe pull is strange, like something drawing along under the skin, and the grey oval drinks the blood without leaving a smear. For a heartbeat the engraved border of swords and lanterns glows dull gold, then fades. In the crystal's center, faint as a watermark, a small mark sits where there was none before.\n\nThe counterwoman lifts the stone, tilts it to the window light, and nods.\n\n\"Takes.\" She sets it back, pulls the wooden tag toward her, and presses the crystal's face against the tag's blank side. The crossed sword and lantern flare briefly, and beside them letters surface in the wood grain, burned dark: *ALARIC RED — F*.\n\n\"There's your tag.\" She pushes it across the counter with two fingers. \"Rank F, Novice board, bottom left as you face the map. F-rank contracts are vermin culls, escorts, herb gathering, digging things out of cellars — posted rates, posted pay, no negotiating. Bring proof of the work back here and it's stamped, and the coin comes same day.\"\n\n\"You rank up on completed contracts and standing, not on what you think you are. Twelve clean F's and you test for E.\" She taps the register shut. \"Don't take anything above your rank without asking me first, because if it goes wrong, the paperwork lands on my desk.\"\n\nThe older mud-caked man snorts and drags his pelt back off the counter. The younger one lingers a moment, looking Alaric over — the sword, the armor, the red eyes — then follows.\n\n\"Questions, ask now,\" the counterwoman says. \"Otherwise the Novice board's that way, and there's a cellar job paying 80 gold that's been sitting a week.\"",
    "events": [
     {
      "t": "time.advanced",
@@ -1485,7 +1485,7 @@
   {
    "user": false,
    "system": false,
-   "mes": "The Novice board sits in the hall's corner, a wide slate panel divided into rows of nailed-up sheets. Most are written on cheap paper in several different hands; a few are printed. The bottom-left quarter, as the counterwoman said, carries the F-rank work — the paper there is older, thumbed, some sheets gone brown at the corners.\n\nThe woman in the quilted jack stands near it, arms crossed, reading. She doesn't move aside, but there's room.\n\nThe F-rank postings, roughly in order:\n\n**RATS — THE SALT CELLAR OF THE WOOLSACK TAVERN.** Cull rats in the under-cellar; seven coppers per tail, tavern keeps the cellar sound. Two nights' work at most. *Six silver offered as flat rate if the nest is cleared whole.*\n\n**HERB CONTRACT — NETTLEWORT & REDMOSS.** Gather twelve bundles nettlewort, six redmoss, from the riverbanks east of the walls. One silver ten per full set. Drying shed provided. *Posted by Halloway's Physic, Candle Street.*\n\n**LOST GOAT — ELM ROW.** A brown nanny goat, horn caught in a broke tether, last seen toward the east drainage ditch. One silver on return, alive. *Signed: Wendel Cooper.*\n\n**CELLAR DIG — COLLAPSED ROOT STORE, TANNER'S LANE.** Clear a collapsed root cellar and dig out what's worth saving. Eight silver. *Sitting a week. Note pinned under the nail: \"Take a shovel. Possibly take a friend.\"*\n\n**ESCORT — CART TO HARLOW'S MILL, HALF-DAY.** Wool cart needs two armed escorts, leaves tomorrow dawn, back by dusk. Nine silver each.\n\nSome sheets higher up the board — D-rank, by the color of their header slips — mention things like *east drainage, gnaw marks, do not go alone*, but the paper is dense and at this distance the smaller print doesn't read itself.\n\nThe woman in the quilted jack pulls the herb contract sheet off the board, folds it, and leaves through the side door.\n\nThe eight-silver cellar sheet flutters slightly as the door swings shut behind her.",
+   "mes": "The Novice board sits in the hall's corner, a wide slate panel divided into rows of nailed-up sheets. Most are written on cheap paper in several different hands; a few are printed. The bottom-left quarter, as the counterwoman said, carries the F-rank work — the paper there is older, thumbed, some sheets gone brown at the corners.\n\nThe woman in the quilted jack stands near it, arms crossed, reading. She doesn't move aside, but there's room.\n\nThe F-rank postings, roughly in order:\n\n**RATS — THE SALT CELLAR OF THE WOOLSACK TAVERN.** Cull rats in the under-cellar; 7 gold per tail, tavern keeps the cellar sound. Two nights' work at most. *60 gold offered as flat rate if the nest is cleared whole.*\n\n**HERB CONTRACT — NETTLEWORT & REDMOSS.** Gather twelve bundles nettlewort, six redmoss, from the riverbanks east of the walls. One silver ten per full set. Drying shed provided. *Posted by Halloway's Physic, Candle Street.*\n\n**LOST GOAT — ELM ROW.** A brown nanny goat, horn caught in a broke tether, last seen toward the east drainage ditch. 10 gold on return, alive. *Signed: Wendel Cooper.*\n\n**CELLAR DIG — COLLAPSED ROOT STORE, TANNER'S LANE.** Clear a collapsed root cellar and dig out what's worth saving. 80 gold. *Sitting a week. Note pinned under the nail: \"Take a shovel. Possibly take a friend.\"*\n\n**ESCORT — CART TO HARLOW'S MILL, HALF-DAY.** Wool cart needs two armed escorts, leaves tomorrow dawn, back by dusk. 90 gold each.\n\nSome sheets higher up the board — D-rank, by the color of their header slips — mention things like *east drainage, gnaw marks, do not go alone*, but the paper is dense and at this distance the smaller print doesn't read itself.\n\nThe woman in the quilted jack pulls the herb contract sheet off the board, folds it, and leaves through the side door.\n\nThe 80 gold cellar sheet flutters slightly as the door swings shut behind her.",
    "events": [
     {
      "t": "time.advanced",
@@ -1565,7 +1565,7 @@
        "rec_level": 1,
        "rank": "Novice",
        "qtype": "minor",
-       "reward": "6 silver flat / 7cp per tail",
+       "reward": "60 gold flat / 7 gold per tail",
        "notes": [
         "cull rats, 6sp flat if nest cleared whole"
        ],
@@ -1615,7 +1615,7 @@
        "rec_level": 1,
        "rank": "Novice",
        "qtype": "minor",
-       "reward": "1 silver, alive",
+       "reward": "10 gold, alive",
        "notes": [
         "brown nanny goat, east drainage ditch"
        ],
@@ -1640,7 +1640,7 @@
        "rec_level": 1,
        "rank": "Novice",
        "qtype": "standard",
-       "reward": "8 silver",
+       "reward": "80 gold",
        "notes": [
         "clear collapsed root cellar; sitting a week"
        ],
@@ -1665,7 +1665,7 @@
        "rec_level": 1,
        "rank": "Novice",
        "qtype": "standard",
-       "reward": "9 silver each",
+       "reward": "90 gold each",
        "notes": [
         "leaves tomorrow dawn, back by dusk, two escorts wanted"
        ],
@@ -1739,7 +1739,7 @@
   {
    "user": false,
    "system": false,
-   "mes": "The counterwoman stamps the rat sheet without looking up from her register. \"Woolsack. Down Candle Street, past the physic, follow the smell of the vats. Ask for Osney — he keeps the cellar. Bring the tails back here or to him, either's fine.\" A second stamp. \"Next.\"\n\nCandle Street runs downhill from the Guild square, cobbles greasy with morning drizzle. A knot of students in grey college cloaks crowd the physic's doorway ahead, arguing over a Skill-Stone receipt; Alaric steps around them. The Woolsack announces itself before it's visible — a thick, sour smell of tanning lye and wet wool drifting up the lane. The tavern squats at the bottom, low-beamed, its sign a fat ram on a green field, and beside it a wide cellar door stands open on stone steps going down into lamplight.\n\nInside the common room it's mostly empty: a boy sweeping sawdust, two old men splitting a jug by the window. Behind the counter, a barrel-chested man with forearms dyed blue to the elbow is hauling on a tap wrench. He glances up at the sword and armor.\n\n\"Guild, is it?\" He lets the wrench go. \"You'll be for the rats, then. Osney's down — through there, mind the third step, it's cracked. I'm Brede, this is my house. Seven coppers the tail, or six silver if you clear the nest whole. Osney counts the tails, I pay the coin. Off you go.\"\n\nThe third step gives underfoot, gritty. Below, by lamplight, a wiry old man in a leather apron sits on an upturned barrel beside a sack of salt, whittling a peg. Salt barrels line one wall; gnawed grain sacks and a broken cask litter the rest. Two beady eyes catch the lamplight along the far wall, and vanish into a gap in the stone.\n\nOsney looks up, peg knife still moving. \"Door's been open since dawn. They'll be back in the walls by now. You wanting them out, or just the tails?\"",
+   "mes": "The counterwoman stamps the rat sheet without looking up from her register. \"Woolsack. Down Candle Street, past the physic, follow the smell of the vats. Ask for Osney — he keeps the cellar. Bring the tails back here or to him, either's fine.\" A second stamp. \"Next.\"\n\nCandle Street runs downhill from the Guild square, cobbles greasy with morning drizzle. A knot of students in grey college cloaks crowd the physic's doorway ahead, arguing over a Skill-Stone receipt; Alaric steps around them. The Woolsack announces itself before it's visible — a thick, sour smell of tanning lye and wet wool drifting up the lane. The tavern squats at the bottom, low-beamed, its sign a fat ram on a green field, and beside it a wide cellar door stands open on stone steps going down into lamplight.\n\nInside the common room it's mostly empty: a boy sweeping sawdust, two old men splitting a jug by the window. Behind the counter, a barrel-chested man with forearms dyed blue to the elbow is hauling on a tap wrench. He glances up at the sword and armor.\n\n\"Guild, is it?\" He lets the wrench go. \"You'll be for the rats, then. Osney's down — through there, mind the third step, it's cracked. I'm Brede, this is my house. 7 gold the tail, or 60 gold if you clear the nest whole. Osney counts the tails, I pay the coin. Off you go.\"\n\nThe third step gives underfoot, gritty. Below, by lamplight, a wiry old man in a leather apron sits on an upturned barrel beside a sack of salt, whittling a peg. Salt barrels line one wall; gnawed grain sacks and a broken cask litter the rest. Two beady eyes catch the lamplight along the far wall, and vanish into a gap in the stone.\n\nOsney looks up, peg knife still moving. \"Door's been open since dawn. They'll be back in the walls by now. You wanting them out, or just the tails?\"",
    "events": [
     {
      "t": "time.advanced",
@@ -1967,7 +1967,7 @@
        "rec_level": 1,
        "rank": "Novice",
        "qtype": "minor",
-       "reward": "6 silver flat / 7cp per tail",
+       "reward": "60 gold flat / 7 gold per tail",
        "notes": [
         "cull rats, 6sp flat if nest cleared whole",
         "registered at Guild desk; tails to Osney or Guild, pay from Brede"

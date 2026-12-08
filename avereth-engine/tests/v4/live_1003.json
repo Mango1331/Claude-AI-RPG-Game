@@ -9,7 +9,7 @@
    "rank": "Novice",
    "level": 1,
    "qtype": "standard",
-   "payout_cp": 120,
+   "payout_gold": 120,
    "task": "Hunt and cull the bog strider colony nesting at the eel-weirs of the Reed Flats so the eel boats can launch safely again.",
    "desired_end_state": "The bog strider colony is culled and the eel boats launch from the weirs again.",
    "objectives": [
@@ -61,7 +61,7 @@
    "rank": "Novice",
    "level": 2,
    "qtype": "standard",
-   "payout_cp": 150,
+   "payout_gold": 150,
    "task": "Escort the salt wagon caravan along the Salt Road to the mill at Brackenford and see it through any trouble on the way.",
    "desired_end_state": "The salt wagons arrive intact at Brackenford mill with cargo and drivers unharmed.",
    "objectives": [
@@ -96,7 +96,7 @@
    "rank": "Novice",
    "level": 1,
    "qtype": "minor",
-   "payout_cp": 60,
+   "payout_gold": 60,
    "task": "Deliver this sealed case of fever tonics to the hedge-healer Old Wenna in Thornwick hamlet before week's end.",
    "desired_end_state": "The sealed tonic case is delivered unopened to Old Wenna in Thornwick.",
    "objectives": [
@@ -132,7 +132,7 @@
    "rank": "Novice",
    "level": 1,
    "qtype": "standard",
-   "payout_cp": 100,
+   "payout_gold": 100,
    "task": "Hunt down and cull the feral dog pack denning under the abandoned tanning sheds on Tannery Row before they take another child.",
    "desired_end_state": "The feral dog pack is destroyed and the tanning sheds are safe to work around again.",
    "objectives": [
@@ -169,7 +169,7 @@
    "rank": "Novice",
    "level": 2,
    "qtype": "standard",
-   "payout_cp": 140,
+   "payout_gold": 140,
    "task": "Clear whatever monster is stripping the oyster culls at Tull's lease in the shallows of Merrow Point and make the beds safe to work.",
    "desired_end_state": "The creature preying on the oyster beds is killed or driven off and the lease crews work the culls again.",
    "objectives": [

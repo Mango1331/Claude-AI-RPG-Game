@@ -42,7 +42,7 @@
                   "inventory": {
                     "small_pouch": 1
                   },
-                  "coin_cp": 50,
+                  "gold": 50,
                   "xp": 0,
                   "free_points": 0,
                   "hp": 90,
@@ -632,8 +632,8 @@
               "rank": "Novice",
               "level": 4,
               "qtype": "minor",
-              "payout_cp": 110,
-              "reward": "110 cp",
+              "payout_gold": 110,
+              "reward": "110 gold",
               "task": "Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
               "desired_end_state": "4 snapping turtles killed at the millpond at Gristbeck, upstream of the millrace gates.",
               "objectives": [
@@ -720,8 +720,8 @@
               "rank": "Novice",
               "level": 1,
               "qtype": "minor",
-              "payout_cp": 40,
-              "reward": "40 cp",
+              "payout_gold": 40,
+              "reward": "40 gold",
               "task": "Kill 1 the lone gray wolf at the cider orchard rows south of Alderwatch. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
               "desired_end_state": "1 the lone gray wolf killed at the cider orchard rows south of Alderwatch.",
               "objectives": [
@@ -808,8 +808,8 @@
               "rank": "Novice",
               "level": 9,
               "qtype": "dangerous",
-              "payout_cp": 300,
-              "reward": "300 cp",
+              "payout_gold": 300,
+              "reward": "300 gold",
               "task": "Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
               "desired_end_state": "4 grave ghouls killed at the old barrowfield west of the ruined chapel road.",
               "objectives": [
@@ -896,8 +896,8 @@
               "rank": "Novice",
               "level": 13,
               "qtype": "dangerous",
-              "payout_cp": 520,
-              "reward": "520 cp",
+              "payout_gold": 520,
+              "reward": "520 gold",
               "task": "Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
               "desired_end_state": "1 the great marsh serpent killed at the deep channels of the Ashfen marsh.",
               "objectives": [
@@ -956,8 +956,8 @@
               "rank": "Novice",
               "level": 1,
               "qtype": "standard",
-              "payout_cp": 90,
-              "reward": "90 cp",
+              "payout_gold": 90,
+              "reward": "90 gold",
               "task": "Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.",
               "desired_end_state": "Level 1 of Old Crown Catacombs is clear.",
               "objectives": [
@@ -1047,7 +1047,7 @@
               "kind": "v4",
               "actions": [
                 "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
-                "2. READS the Novice board, when he reaches the Guild hall — BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Cull the Millpond Snapping Turtles** (4) — client: Alderwatch miller's cooperative · reward: 110 cp · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Orchard Prowler** (1) — client: Orchard keepers of the Valedorn Crown orchard rows · reward: 40 cp · Kill 1 the lone gray wolf at the cider orchard rows south of Alderwatch. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Barrowfield Ghouls** (4) — client: Temple wardens of Alderwatch · reward: 300 cp · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Ashfen Marsh Serpent** (1) — client: Reed-cutters' camp of the Ashfen · reward: 520 cp · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Clear the Old Crown Catacombs, Level 1** — Clear Old Crown Catacombs, level 1 — client: Temple wardens of Alderwatch · reward: 90 cp · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.\nStored objectives and any verification examples are continuity memory only.\nIf the reply does not reach the hall, he sees none of it."
+                "2. READS the Novice board, when he reaches the Guild hall — BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Cull the Millpond Snapping Turtles** (4) — client: Alderwatch miller's cooperative · reward: 110 gold · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Orchard Prowler** (1) — client: Orchard keepers of the Valedorn Crown orchard rows · reward: 40 gold · Kill 1 the lone gray wolf at the cider orchard rows south of Alderwatch. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Barrowfield Ghouls** (4) — client: Temple wardens of Alderwatch · reward: 300 gold · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Ashfen Marsh Serpent** (1) — client: Reed-cutters' camp of the Ashfen · reward: 520 gold · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Clear the Old Crown Catacombs, Level 1** — Clear Old Crown Catacombs, level 1 — client: Temple wardens of Alderwatch · reward: 90 gold · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.\nStored objectives and any verification examples are continuity memory only.\nIf the reply does not reach the hall, he sees none of it."
               ],
               "extra": [],
               "resolutions": [
@@ -1148,7 +1148,7 @@
               "type": "fact",
               "s": "loc.alderwatch.guild_hall",
               "p": "board",
-              "o": "Novice board holds five slips: Cull the Millpond Snapping Turtles (110 cp), Cull the Orchard Prowler (40 cp), Cull the Barrowfield Ghouls (300 cp), Cull the Ashfen Marsh Serpent (520 cp), Clear the Old Crown Catacombs, Level 1 (90 cp)"
+              "o": "Novice board holds five slips: Cull the Millpond Snapping Turtles (110 gold), Cull the Orchard Prowler (40 gold), Cull the Barrowfield Ghouls (300 gold), Cull the Ashfen Marsh Serpent (520 gold), Clear the Old Crown Catacombs, Level 1 (90 gold)"
             },
             "rule": "guild_canon",
             "reason": "the Guild's ranks are the engine's canon, not a fact of the story"
@@ -1461,8 +1461,8 @@
                   "kind": "service",
                   "service": "other",
                   "qty": 1,
-                  "price_cp": 20,
-                  "said": "Costs two silver, one time, and it's the same at every branch from here to Crownheart",
+                  "price_gold": 20,
+                  "said": "Costs 20 gold, one time, and it's the same at every branch from here to Crownheart",
                   "effect": null,
                   "teaches": null,
                   "equipment": null
@@ -1541,7 +1541,7 @@
           "d": {
             "turn": 5,
             "input_hash": "3b57cf0f",
-            "input": "\"Yes, I'll register — here's the two silver.\" I place the coins on the desk and sign the book."
+            "input": "\"Yes, I'll register — here's the 20 gold.\" I place the coins on the desk and sign the book."
           }
         },
         {
@@ -1561,9 +1561,9 @@
                 "seq": 2,
                 "type": "pay",
                 "to": "npc.npcguild_clerk",
-                "amount_cp": 20,
+                "amount_gold": 20,
                 "for": "Guild registration fee",
-                "quote": "here's the two silver. I place the coins on the desk and sign the book"
+                "quote": "here's the 20 gold. I place the coins on the desk and sign the book"
               }
             ],
             "dropped": []
@@ -1586,7 +1586,7 @@
                   "kind": "service",
                   "service": "guild_registration",
                   "qty": 1,
-                  "price_cp": 20
+                  "price_gold": 20
                 }
               ]
             }
@@ -1602,7 +1602,7 @@
               "offer": "offer.registration",
               "at": "loc.alderwatch.guild_hall",
               "turn": 5,
-              "price_cp": 20
+              "price_gold": 20
             }
           }
         },
@@ -1613,7 +1613,7 @@
             "lines": [
               "l1"
             ],
-            "cp": 20,
+            "gold": 20,
             "seller": "guild"
           }
         },
@@ -1735,7 +1735,7 @@
             "seq": 2,
             "type": "pay",
             "status": "resolved",
-            "quote": "here's the two silver. I place the coins on the desk and sign the book"
+            "quote": "here's the 20 gold. I place the coins on the desk and sign the book"
           }
         },
         {
@@ -1745,7 +1745,7 @@
               "kind": "v4",
               "actions": [
                 "1. REGISTERS — he asks to be registered and pays the fee at once (below).",
-                "2. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate."
+                "2. PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate."
               ],
               "extra": [],
               "resolutions": [
@@ -1759,7 +1759,7 @@
                   "seq": 2,
                   "type": "pay",
                   "status": "resolved",
-                  "quote": "here's the two silver. I place the coins on the desk and sign the book"
+                  "quote": "here's the 20 gold. I place the coins on the desk and sign the book"
                 }
               ],
               "expected_keys": {},
@@ -1814,7 +1814,7 @@
               "type": "fact",
               "s": "npc.npcguild_clerk",
               "p": "mentioned",
-              "o": "the Orchard Prowler contract is still on the board, forty copper on close, wolf killed at the cider orchard south of the city"
+              "o": "the Orchard Prowler contract is still on the board, 40 gold on close, wolf killed at the cider orchard south of the city"
             },
             "rule": "guild_canon",
             "reason": "the Guild's fees and payouts are the engine's canon, not a fact of the story"
@@ -1927,7 +1927,7 @@
               "id": "m.t5.m10.ep",
               "turn": 5,
               "minute": 570,
-              "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"\"Yes, I'll register — here's the two silver.\" I place the coins on the desk and sign the book.\"",
+              "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"\"Yes, I'll register — here's the 20 gold.\" I place the coins on the desk and sign the book.\"",
               "who": [
                 "pc"
               ],
@@ -2083,7 +2083,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. ACCEPTS — \"Cull the Orchard Prowler\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 1 the lone gray wolf killed at the cider orchard rows south of Alderwatch.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (40 cp), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
+                "1. ACCEPTS — \"Cull the Orchard Prowler\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 1 the lone gray wolf killed at the cider orchard rows south of Alderwatch.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (40 gold), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
               ],
               "extra": [],
               "resolutions": [
@@ -3835,7 +3835,7 @@
               "material": "pelt",
               "species": "Gray Wolf",
               "anchor": "wolf",
-              "value_cp": 8
+              "value_gold": 8
             }
           }
         },
@@ -3864,7 +3864,7 @@
               "material": "fang",
               "species": "Gray Wolf",
               "anchor": "wolf",
-              "value_cp": 2
+              "value_gold": 2
             }
           }
         },
@@ -4162,7 +4162,7 @@
               "kind": "v4",
               "actions": [
                 "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
-                "2. TURNS IN, when he reaches the Guild hall — \"Cull the Orchard Prowler\": the achieved outcome is ready for desk acceptance; the Guild pays 40 cp. The slip's READY seal is the proof: nothing else is handed over, and what he carries stays his unless he gives it away himself. If the reply does not reach the hall, nothing is turned in."
+                "2. TURNS IN, when he reaches the Guild hall — \"Cull the Orchard Prowler\": the achieved outcome is ready for desk acceptance; the Guild pays 40 gold. The slip's READY seal is the proof: nothing else is handed over, and what he carries stays his unless he gives it away himself. If the reply does not reach the hall, nothing is turned in."
               ],
               "extra": [
                 "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.",
@@ -4266,7 +4266,7 @@
               "type": "fact",
               "s": "quest.cull_the_orchard_prowler",
               "p": "payout",
-              "o": "Forty copper — the clerk counted it out onto the counter, four neat little stacks of ten, and slid it across"
+              "o": "40 gold — the clerk counted it out onto the counter, four neat little stacks of ten, and slid it across"
             },
             "rule": "engine_owned_fact",
             "reason": "a known Guild contract keeps payout and formal status/completion in the engine domain; use quest.detail/quest.progress/quest.ready for story progress instead of overriding that state with a free fact"
@@ -4333,7 +4333,7 @@
           "d": {
             "to": "pc",
             "from": "guild",
-            "cp": 40,
+            "gold": 40,
             "for": "Cull the Orchard Prowler",
             "quest": "quest.cull_the_orchard_prowler",
             "at": "loc.alderwatch.guild_hall"
@@ -4527,7 +4527,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. READS the Novice board — BOARD (show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these are the notices posted earlier today, the same as before, nothing new: do not call them new, fresh or just posted, and do not claim, withdraw or remove any of them during this display):\n**Cull the Millpond Snapping Turtles** (4) — client: Alderwatch miller's cooperative · reward: 110 cp · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Barrowfield Ghouls** (4) — client: Temple wardens of Alderwatch · reward: 300 cp · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Ashfen Marsh Serpent** (1) — client: Reed-cutters' camp of the Ashfen · reward: 520 cp · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Clear the Old Crown Catacombs, Level 1** — Clear Old Crown Catacombs, level 1 — client: Temple wardens of Alderwatch · reward: 90 cp · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.\nStored objectives and any verification examples are continuity memory only."
+                "1. READS the Novice board — BOARD (show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these are the notices posted earlier today, the same as before, nothing new: do not call them new, fresh or just posted, and do not claim, withdraw or remove any of them during this display):\n**Cull the Millpond Snapping Turtles** (4) — client: Alderwatch miller's cooperative · reward: 110 gold · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Barrowfield Ghouls** (4) — client: Temple wardens of Alderwatch · reward: 300 gold · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Ashfen Marsh Serpent** (1) — client: Reed-cutters' camp of the Ashfen · reward: 520 gold · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Clear the Old Crown Catacombs, Level 1** — Clear Old Crown Catacombs, level 1 — client: Temple wardens of Alderwatch · reward: 90 gold · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.\nStored objectives and any verification examples are continuity memory only."
               ],
               "extra": [],
               "resolutions": [
@@ -4577,10 +4577,10 @@
               "dropped": [],
               "engine_lines": [
                 "SYSTEM — GUILD BOARD · Novice · Alderwatch",
-                "Cull the Millpond Snapping Turtles (4) · Novice · recommended level 4 · client: Alderwatch miller's cooperative · reward: 110 cp (1 Gold 1 Silver) · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this",
-                "Cull the Barrowfield Ghouls (4) · Novice · recommended level 9 · client: Temple wardens of Alderwatch · reward: 300 cp (3 Gold) · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population",
-                "Cull the Ashfen Marsh Serpent (1) · Novice · recommended level 13 · client: Reed-cutters' camp of the Ashfen · reward: 520 cp (5 Gold 2 Silver) · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population c",
-                "Clear the Old Crown Catacombs, Level 1 — Clear Old Crown Catacombs, level 1 · Novice · recommended level 1 · client: Temple wardens of Alderwatch · reward: 90 cp (9 Silver) · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo exp"
+                "Cull the Millpond Snapping Turtles (4) · Novice · recommended level 4 · client: Alderwatch miller's cooperative · reward: 110 gold · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this",
+                "Cull the Barrowfield Ghouls (4) · Novice · recommended level 9 · client: Temple wardens of Alderwatch · reward: 300 gold · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population",
+                "Cull the Ashfen Marsh Serpent (1) · Novice · recommended level 13 · client: Reed-cutters' camp of the Ashfen · reward: 520 gold · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population c",
+                "Clear the Old Crown Catacombs, Level 1 — Clear Old Crown Catacombs, level 1 · Novice · recommended level 1 · client: Temple wardens of Alderwatch · reward: 90 gold · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo exp"
               ]
             },
             "situations": []
@@ -4757,7 +4757,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. ACCEPTS — \"Cull the Millpond Snapping Turtles\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 4 snapping turtles killed at the millpond at Gristbeck, upstream of the millrace gates.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (110 cp), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
+                "1. ACCEPTS — \"Cull the Millpond Snapping Turtles\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 4 snapping turtles killed at the millpond at Gristbeck, upstream of the millrace gates.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (110 gold), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
               ],
               "extra": [],
               "resolutions": [
@@ -5378,8 +5378,8 @@
                   "kind": "goods",
                   "service": null,
                   "qty": 1,
-                  "price_cp": 80,
-                  "said": "9 silver",
+                  "price_gold": 80,
+                  "said": "90 gold",
                   "equipment": true,
                   "profile": {
                     "kind": "gear",
@@ -5394,7 +5394,7 @@
                     "matk": 0,
                     "def": 0,
                     "mdef": 0,
-                    "value_cp": 80
+                    "value_gold": 80
                   }
                 },
                 {
@@ -5403,8 +5403,8 @@
                   "kind": "goods",
                   "service": null,
                   "qty": 1,
-                  "price_cp": 140,
-                  "said": "15 silver",
+                  "price_gold": 140,
+                  "said": "150 gold",
                   "equipment": true,
                   "profile": {
                     "kind": "gear",
@@ -5419,7 +5419,7 @@
                     "matk": 0,
                     "def": 0,
                     "mdef": 0,
-                    "value_cp": 140
+                    "value_gold": 140
                   }
                 },
                 {
@@ -5428,8 +5428,8 @@
                   "kind": "goods",
                   "service": null,
                   "qty": 1,
-                  "price_cp": 140,
-                  "said": "7 silver",
+                  "price_gold": 140,
+                  "said": "70 gold",
                   "equipment": true,
                   "profile": {
                     "kind": "gear",
@@ -5444,7 +5444,7 @@
                     "matk": 0,
                     "def": 0,
                     "mdef": 0,
-                    "value_cp": 140
+                    "value_gold": 140
                   }
                 },
                 {
@@ -5453,8 +5453,8 @@
                   "kind": "goods",
                   "service": null,
                   "qty": 1,
-                  "price_cp": 48,
-                  "said": "8 silver",
+                  "price_gold": 48,
+                  "said": "80 gold",
                   "equipment": true,
                   "profile": {
                     "kind": "gear",
@@ -5468,7 +5468,7 @@
                     "matk": 0,
                     "def": 3,
                     "mdef": 3,
-                    "value_cp": 48
+                    "value_gold": 48
                   }
                 },
                 {
@@ -5477,8 +5477,8 @@
                   "kind": "goods",
                   "service": null,
                   "qty": 1,
-                  "price_cp": 56,
-                  "said": "14 silver",
+                  "price_gold": 56,
+                  "said": "140 gold",
                   "equipment": true,
                   "profile": {
                     "kind": "gear",
@@ -5492,7 +5492,7 @@
                     "matk": 0,
                     "def": 3,
                     "mdef": 4,
-                    "value_cp": 56
+                    "value_gold": 56
                   }
                 }
               ]
@@ -5610,7 +5610,7 @@
           "d": {
             "turn": 18,
             "input_hash": "f5d088d9",
-            "input": "I'll take the leather-and-cloth jack for 48 copper and wear it now."
+            "input": "I'll take the leather-and-cloth jack for 48 gold and wear it now."
           }
         },
         {
@@ -5630,8 +5630,8 @@
                 ],
                 "qty": null,
                 "party_words": null,
-                "agreed_cp": 48,
-                "quote": "I'll take the leather-and-cloth jack for 48 copper"
+                "agreed_gold": 48,
+                "quote": "I'll take the leather-and-cloth jack for 48 gold"
               },
               {
                 "seq": 2,
@@ -5653,7 +5653,7 @@
             "lines": [
               "l4"
             ],
-            "cp": 48,
+            "gold": 48,
             "seller": "npc.halloran"
           }
         },
@@ -5689,7 +5689,7 @@
                 "matk": 0,
                 "def": 3,
                 "mdef": 3,
-                "value_cp": 48
+                "value_gold": 48
               },
               "holder": {
                 "entity": "pc"
@@ -5752,7 +5752,7 @@
             "seq": 1,
             "type": "offer.accept",
             "status": "resolved",
-            "quote": "I'll take the leather-and-cloth jack for 48 copper"
+            "quote": "I'll take the leather-and-cloth jack for 48 gold"
           }
         },
         {
@@ -5770,7 +5770,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. ACCEPTS the offer — Light Armor (leather-and-cloth jack), common for 48 cp (4 Silver 8 Copper); he pays Halloran.",
+                "1. ACCEPTS the offer — Light Armor (leather-and-cloth jack), common for 48 gold; he pays Halloran.",
                 "2. EQUIPS — Light Armor (leather-and-cloth jack), common (armor; DEF 3, MDEF 3)."
               ],
               "extra": [],
@@ -5779,7 +5779,7 @@
                   "seq": 1,
                   "type": "offer.accept",
                   "status": "resolved",
-                  "quote": "I'll take the leather-and-cloth jack for 48 copper"
+                  "quote": "I'll take the leather-and-cloth jack for 48 gold"
                 },
                 {
                   "seq": 2,
@@ -5844,7 +5844,7 @@
               "id": "m.t18.m38.ep",
               "turn": 18,
               "minute": 1055,
-              "text": "Halloran's forge: {pc}: \"I'll take the leather-and-cloth jack for 48 copper and wear it now.\"",
+              "text": "Halloran's forge: {pc}: \"I'll take the leather-and-cloth jack for 48 gold and wear it now.\"",
               "who": [
                 "pc"
               ],
@@ -6321,7 +6321,7 @@
                   "inventory": {
                     "small_pouch": 1
                   },
-                  "coin_cp": 50,
+                  "gold": 50,
                   "xp": 0,
                   "free_points": 0,
                   "hp": 90,
@@ -6911,8 +6911,8 @@
               "rank": "Novice",
               "level": 4,
               "qtype": "minor",
-              "payout_cp": 110,
-              "reward": "110 cp",
+              "payout_gold": 110,
+              "reward": "110 gold",
               "task": "Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
               "desired_end_state": "4 snapping turtles killed at the millpond at Gristbeck, upstream of the millrace gates.",
               "objectives": [
@@ -6999,8 +6999,8 @@
               "rank": "Novice",
               "level": 1,
               "qtype": "minor",
-              "payout_cp": 40,
-              "reward": "40 cp",
+              "payout_gold": 40,
+              "reward": "40 gold",
               "task": "Kill 1 the lone gray wolf at the cider orchard rows south of Alderwatch. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
               "desired_end_state": "1 the lone gray wolf killed at the cider orchard rows south of Alderwatch.",
               "objectives": [
@@ -7087,8 +7087,8 @@
               "rank": "Novice",
               "level": 9,
               "qtype": "dangerous",
-              "payout_cp": 300,
-              "reward": "300 cp",
+              "payout_gold": 300,
+              "reward": "300 gold",
               "task": "Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
               "desired_end_state": "4 grave ghouls killed at the old barrowfield west of the ruined chapel road.",
               "objectives": [
@@ -7175,8 +7175,8 @@
               "rank": "Novice",
               "level": 13,
               "qtype": "dangerous",
-              "payout_cp": 520,
-              "reward": "520 cp",
+              "payout_gold": 520,
+              "reward": "520 gold",
               "task": "Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population count. Return to the Guild to claim payment.",
               "desired_end_state": "1 the great marsh serpent killed at the deep channels of the Ashfen marsh.",
               "objectives": [
@@ -7235,8 +7235,8 @@
               "rank": "Novice",
               "level": 1,
               "qtype": "standard",
-              "payout_cp": 90,
-              "reward": "90 cp",
+              "payout_gold": 90,
+              "reward": "90 gold",
               "task": "Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.",
               "desired_end_state": "Level 1 of Old Crown Catacombs is clear.",
               "objectives": [
@@ -7326,7 +7326,7 @@
               "kind": "v4",
               "actions": [
                 "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
-                "2. READS the Novice board, when he reaches the Guild hall — BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Cull the Millpond Snapping Turtles** (4) — client: Alderwatch miller's cooperative · reward: 110 cp · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Orchard Prowler** (1) — client: Orchard keepers of the Valedorn Crown orchard rows · reward: 40 cp · Kill 1 the lone gray wolf at the cider orchard rows south of Alderwatch. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Barrowfield Ghouls** (4) — client: Temple wardens of Alderwatch · reward: 300 cp · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Ashfen Marsh Serpent** (1) — client: Reed-cutters' camp of the Ashfen · reward: 520 cp · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Clear the Old Crown Catacombs, Level 1** — Clear Old Crown Catacombs, level 1 — client: Temple wardens of Alderwatch · reward: 90 cp · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.\nStored objectives and any verification examples are continuity memory only.\nIf the reply does not reach the hall, he sees none of it."
+                "2. READS the Novice board, when he reaches the Guild hall — BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Cull the Millpond Snapping Turtles** (4) — client: Alderwatch miller's cooperative · reward: 110 gold · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Orchard Prowler** (1) — client: Orchard keepers of the Valedorn Crown orchard rows · reward: 40 gold · Kill 1 the lone gray wolf at the cider orchard rows south of Alderwatch. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Barrowfield Ghouls** (4) — client: Temple wardens of Alderwatch · reward: 300 gold · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Ashfen Marsh Serpent** (1) — client: Reed-cutters' camp of the Ashfen · reward: 520 gold · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Clear the Old Crown Catacombs, Level 1** — Clear Old Crown Catacombs, level 1 — client: Temple wardens of Alderwatch · reward: 90 gold · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.\nStored objectives and any verification examples are continuity memory only.\nIf the reply does not reach the hall, he sees none of it."
               ],
               "extra": [],
               "resolutions": [
@@ -7427,7 +7427,7 @@
               "type": "fact",
               "s": "loc.alderwatch.guild_hall",
               "p": "board",
-              "o": "Novice board holds five slips: Cull the Millpond Snapping Turtles (110 cp), Cull the Orchard Prowler (40 cp), Cull the Barrowfield Ghouls (300 cp), Cull the Ashfen Marsh Serpent (520 cp), Clear the Old Crown Catacombs, Level 1 (90 cp)"
+              "o": "Novice board holds five slips: Cull the Millpond Snapping Turtles (110 gold), Cull the Orchard Prowler (40 gold), Cull the Barrowfield Ghouls (300 gold), Cull the Ashfen Marsh Serpent (520 gold), Clear the Old Crown Catacombs, Level 1 (90 gold)"
             },
             "rule": "guild_canon",
             "reason": "the Guild's ranks are the engine's canon, not a fact of the story"
@@ -7740,8 +7740,8 @@
                   "kind": "service",
                   "service": "other",
                   "qty": 1,
-                  "price_cp": 20,
-                  "said": "Costs two silver, one time, and it's the same at every branch from here to Crownheart",
+                  "price_gold": 20,
+                  "said": "Costs 20 gold, one time, and it's the same at every branch from here to Crownheart",
                   "effect": null,
                   "teaches": null,
                   "equipment": null
@@ -7820,7 +7820,7 @@
           "d": {
             "turn": 5,
             "input_hash": "3b57cf0f",
-            "input": "\"Yes, I'll register — here's the two silver.\" I place the coins on the desk and sign the book."
+            "input": "\"Yes, I'll register — here's the 20 gold.\" I place the coins on the desk and sign the book."
           }
         },
         {
@@ -7840,9 +7840,9 @@
                 "seq": 2,
                 "type": "pay",
                 "to": "npc.npcguild_clerk",
-                "amount_cp": 20,
+                "amount_gold": 20,
                 "for": "Guild registration fee",
-                "quote": "here's the two silver. I place the coins on the desk and sign the book"
+                "quote": "here's the 20 gold. I place the coins on the desk and sign the book"
               }
             ],
             "dropped": []
@@ -7865,7 +7865,7 @@
                   "kind": "service",
                   "service": "guild_registration",
                   "qty": 1,
-                  "price_cp": 20
+                  "price_gold": 20
                 }
               ]
             }
@@ -7881,7 +7881,7 @@
               "offer": "offer.registration",
               "at": "loc.alderwatch.guild_hall",
               "turn": 5,
-              "price_cp": 20
+              "price_gold": 20
             }
           }
         },
@@ -7892,7 +7892,7 @@
             "lines": [
               "l1"
             ],
-            "cp": 20,
+            "gold": 20,
             "seller": "guild"
           }
         },
@@ -8014,7 +8014,7 @@
             "seq": 2,
             "type": "pay",
             "status": "resolved",
-            "quote": "here's the two silver. I place the coins on the desk and sign the book"
+            "quote": "here's the 20 gold. I place the coins on the desk and sign the book"
           }
         },
         {
@@ -8024,7 +8024,7 @@
               "kind": "v4",
               "actions": [
                 "1. REGISTERS — he asks to be registered and pays the fee at once (below).",
-                "2. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate."
+                "2. PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate."
               ],
               "extra": [],
               "resolutions": [
@@ -8038,7 +8038,7 @@
                   "seq": 2,
                   "type": "pay",
                   "status": "resolved",
-                  "quote": "here's the two silver. I place the coins on the desk and sign the book"
+                  "quote": "here's the 20 gold. I place the coins on the desk and sign the book"
                 }
               ],
               "expected_keys": {},
@@ -8093,7 +8093,7 @@
               "type": "fact",
               "s": "npc.npcguild_clerk",
               "p": "mentioned",
-              "o": "the Orchard Prowler contract is still on the board, forty copper on close, wolf killed at the cider orchard south of the city"
+              "o": "the Orchard Prowler contract is still on the board, 40 gold on close, wolf killed at the cider orchard south of the city"
             },
             "rule": "guild_canon",
             "reason": "the Guild's fees and payouts are the engine's canon, not a fact of the story"
@@ -8206,7 +8206,7 @@
               "id": "m.t5.m10.ep",
               "turn": 5,
               "minute": 570,
-              "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"\"Yes, I'll register — here's the two silver.\" I place the coins on the desk and sign the book.\"",
+              "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"\"Yes, I'll register — here's the 20 gold.\" I place the coins on the desk and sign the book.\"",
               "who": [
                 "pc"
               ],
@@ -8362,7 +8362,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. ACCEPTS — \"Cull the Orchard Prowler\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 1 the lone gray wolf killed at the cider orchard rows south of Alderwatch.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (40 cp), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
+                "1. ACCEPTS — \"Cull the Orchard Prowler\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 1 the lone gray wolf killed at the cider orchard rows south of Alderwatch.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (40 gold), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
               ],
               "extra": [],
               "resolutions": [
@@ -10114,7 +10114,7 @@
               "material": "pelt",
               "species": "Gray Wolf",
               "anchor": "wolf",
-              "value_cp": 8
+              "value_gold": 8
             }
           }
         },
@@ -10143,7 +10143,7 @@
               "material": "fang",
               "species": "Gray Wolf",
               "anchor": "wolf",
-              "value_cp": 2
+              "value_gold": 2
             }
           }
         },
@@ -10441,7 +10441,7 @@
               "kind": "v4",
               "actions": [
                 "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
-                "2. TURNS IN, when he reaches the Guild hall — \"Cull the Orchard Prowler\": the achieved outcome is ready for desk acceptance; the Guild pays 40 cp. The slip's READY seal is the proof: nothing else is handed over, and what he carries stays his unless he gives it away himself. If the reply does not reach the hall, nothing is turned in."
+                "2. TURNS IN, when he reaches the Guild hall — \"Cull the Orchard Prowler\": the achieved outcome is ready for desk acceptance; the Guild pays 40 gold. The slip's READY seal is the proof: nothing else is handed over, and what he carries stays his unless he gives it away himself. If the reply does not reach the hall, nothing is turned in."
               ],
               "extra": [
                 "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.",
@@ -10545,7 +10545,7 @@
               "type": "fact",
               "s": "quest.cull_the_orchard_prowler",
               "p": "payout",
-              "o": "Forty copper — the clerk counted it out onto the counter, four neat little stacks of ten, and slid it across"
+              "o": "40 gold — the clerk counted it out onto the counter, four neat little stacks of ten, and slid it across"
             },
             "rule": "engine_owned_fact",
             "reason": "a known Guild contract keeps payout and formal status/completion in the engine domain; use quest.detail/quest.progress/quest.ready for story progress instead of overriding that state with a free fact"
@@ -10612,7 +10612,7 @@
           "d": {
             "to": "pc",
             "from": "guild",
-            "cp": 40,
+            "gold": 40,
             "for": "Cull the Orchard Prowler",
             "quest": "quest.cull_the_orchard_prowler",
             "at": "loc.alderwatch.guild_hall"
@@ -10806,7 +10806,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. READS the Novice board — BOARD (show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these are the notices posted earlier today, the same as before, nothing new: do not call them new, fresh or just posted, and do not claim, withdraw or remove any of them during this display):\n**Cull the Millpond Snapping Turtles** (4) — client: Alderwatch miller's cooperative · reward: 110 cp · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Barrowfield Ghouls** (4) — client: Temple wardens of Alderwatch · reward: 300 cp · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Ashfen Marsh Serpent** (1) — client: Reed-cutters' camp of the Ashfen · reward: 520 cp · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Clear the Old Crown Catacombs, Level 1** — Clear Old Crown Catacombs, level 1 — client: Temple wardens of Alderwatch · reward: 90 cp · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.\nStored objectives and any verification examples are continuity memory only."
+                "1. READS the Novice board — BOARD (show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these are the notices posted earlier today, the same as before, nothing new: do not call them new, fresh or just posted, and do not claim, withdraw or remove any of them during this display):\n**Cull the Millpond Snapping Turtles** (4) — client: Alderwatch miller's cooperative · reward: 110 gold · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Barrowfield Ghouls** (4) — client: Temple wardens of Alderwatch · reward: 300 gold · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Cull the Ashfen Marsh Serpent** (1) — client: Reed-cutters' camp of the Ashfen · reward: 520 gold · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Clear the Old Crown Catacombs, Level 1** — Clear Old Crown Catacombs, level 1 — client: Temple wardens of Alderwatch · reward: 90 gold · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.\nStored objectives and any verification examples are continuity memory only."
               ],
               "extra": [],
               "resolutions": [
@@ -10856,10 +10856,10 @@
               "dropped": [],
               "engine_lines": [
                 "SYSTEM — GUILD BOARD · Novice · Alderwatch",
-                "Cull the Millpond Snapping Turtles (4) · Novice · recommended level 4 · client: Alderwatch miller's cooperative · reward: 110 cp (1 Gold 1 Silver) · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this",
-                "Cull the Barrowfield Ghouls (4) · Novice · recommended level 9 · client: Temple wardens of Alderwatch · reward: 300 cp (3 Gold) · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population",
-                "Cull the Ashfen Marsh Serpent (1) · Novice · recommended level 13 · client: Reed-cutters' camp of the Ashfen · reward: 520 cp (5 Gold 2 Silver) · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population c",
-                "Clear the Old Crown Catacombs, Level 1 — Clear Old Crown Catacombs, level 1 · Novice · recommended level 1 · client: Temple wardens of Alderwatch · reward: 90 cp (9 Silver) · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo exp"
+                "Cull the Millpond Snapping Turtles (4) · Novice · recommended level 4 · client: Alderwatch miller's cooperative · reward: 110 gold · Kill 4 snapping turtles at the millpond at Gristbeck, upstream of the millrace gates. Only engine-recorded kills of this",
+                "Cull the Barrowfield Ghouls (4) · Novice · recommended level 9 · client: Temple wardens of Alderwatch · reward: 300 gold · Kill 4 grave ghouls at the old barrowfield west of the ruined chapel road. Only engine-recorded kills of this population",
+                "Cull the Ashfen Marsh Serpent (1) · Novice · recommended level 13 · client: Reed-cutters' camp of the Ashfen · reward: 520 gold · Kill 1 the great marsh serpent at the deep channels of the Ashfen marsh. Only engine-recorded kills of this population c",
+                "Clear the Old Crown Catacombs, Level 1 — Clear Old Crown Catacombs, level 1 · Novice · recommended level 1 · client: Temple wardens of Alderwatch · reward: 90 gold · Clear level 1 of Old Crown Catacombs. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo exp"
               ]
             },
             "situations": []
@@ -11036,7 +11036,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. ACCEPTS — \"Cull the Millpond Snapping Turtles\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 4 snapping turtles killed at the millpond at Gristbeck, upstream of the millrace gates.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (110 cp), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
+                "1. ACCEPTS — \"Cull the Millpond Snapping Turtles\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 4 snapping turtles killed at the millpond at Gristbeck, upstream of the millrace gates.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (110 gold), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
               ],
               "extra": [],
               "resolutions": [
@@ -11657,8 +11657,8 @@
                   "kind": "goods",
                   "service": null,
                   "qty": 1,
-                  "price_cp": 80,
-                  "said": "9 silver",
+                  "price_gold": 80,
+                  "said": "90 gold",
                   "equipment": true,
                   "profile": {
                     "kind": "gear",
@@ -11673,7 +11673,7 @@
                     "matk": 0,
                     "def": 0,
                     "mdef": 0,
-                    "value_cp": 80
+                    "value_gold": 80
                   }
                 },
                 {
@@ -11682,8 +11682,8 @@
                   "kind": "goods",
                   "service": null,
                   "qty": 1,
-                  "price_cp": 140,
-                  "said": "15 silver",
+                  "price_gold": 140,
+                  "said": "150 gold",
                   "equipment": true,
                   "profile": {
                     "kind": "gear",
@@ -11698,7 +11698,7 @@
                     "matk": 0,
                     "def": 0,
                     "mdef": 0,
-                    "value_cp": 140
+                    "value_gold": 140
                   }
                 },
                 {
@@ -11707,8 +11707,8 @@
                   "kind": "goods",
                   "service": null,
                   "qty": 1,
-                  "price_cp": 140,
-                  "said": "7 silver",
+                  "price_gold": 140,
+                  "said": "70 gold",
                   "equipment": true,
                   "profile": {
                     "kind": "gear",
@@ -11723,7 +11723,7 @@
                     "matk": 0,
                     "def": 0,
                     "mdef": 0,
-                    "value_cp": 140
+                    "value_gold": 140
                   }
                 },
                 {
@@ -11732,8 +11732,8 @@
                   "kind": "goods",
                   "service": null,
                   "qty": 1,
-                  "price_cp": 48,
-                  "said": "8 silver",
+                  "price_gold": 48,
+                  "said": "80 gold",
                   "equipment": true,
                   "profile": {
                     "kind": "gear",
@@ -11747,7 +11747,7 @@
                     "matk": 0,
                     "def": 3,
                     "mdef": 3,
-                    "value_cp": 48
+                    "value_gold": 48
                   }
                 },
                 {
@@ -11756,8 +11756,8 @@
                   "kind": "goods",
                   "service": null,
                   "qty": 1,
-                  "price_cp": 56,
-                  "said": "14 silver",
+                  "price_gold": 56,
+                  "said": "140 gold",
                   "equipment": true,
                   "profile": {
                     "kind": "gear",
@@ -11771,7 +11771,7 @@
                     "matk": 0,
                     "def": 3,
                     "mdef": 4,
-                    "value_cp": 56
+                    "value_gold": 56
                   }
                 }
               ]
@@ -11889,7 +11889,7 @@
           "d": {
             "turn": 18,
             "input_hash": "f5d088d9",
-            "input": "I'll take the leather-and-cloth jack for 48 copper and wear it now."
+            "input": "I'll take the leather-and-cloth jack for 48 gold and wear it now."
           }
         },
         {
@@ -11909,8 +11909,8 @@
                 ],
                 "qty": null,
                 "party_words": null,
-                "agreed_cp": 48,
-                "quote": "I'll take the leather-and-cloth jack for 48 copper"
+                "agreed_gold": 48,
+                "quote": "I'll take the leather-and-cloth jack for 48 gold"
               },
               {
                 "seq": 2,
@@ -11932,7 +11932,7 @@
             "lines": [
               "l4"
             ],
-            "cp": 48,
+            "gold": 48,
             "seller": "npc.halloran"
           }
         },
@@ -11968,7 +11968,7 @@
                 "matk": 0,
                 "def": 3,
                 "mdef": 3,
-                "value_cp": 48
+                "value_gold": 48
               },
               "holder": {
                 "entity": "pc"
@@ -12031,7 +12031,7 @@
             "seq": 1,
             "type": "offer.accept",
             "status": "resolved",
-            "quote": "I'll take the leather-and-cloth jack for 48 copper"
+            "quote": "I'll take the leather-and-cloth jack for 48 gold"
           }
         },
         {
@@ -12049,7 +12049,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. ACCEPTS the offer — Light Armor (leather-and-cloth jack), common for 48 cp (4 Silver 8 Copper); he pays Halloran.",
+                "1. ACCEPTS the offer — Light Armor (leather-and-cloth jack), common for 48 gold; he pays Halloran.",
                 "2. EQUIPS — Light Armor (leather-and-cloth jack), common (armor; DEF 3, MDEF 3)."
               ],
               "extra": [],
@@ -12058,7 +12058,7 @@
                   "seq": 1,
                   "type": "offer.accept",
                   "status": "resolved",
-                  "quote": "I'll take the leather-and-cloth jack for 48 copper"
+                  "quote": "I'll take the leather-and-cloth jack for 48 gold"
                 },
                 {
                   "seq": 2,
@@ -12123,7 +12123,7 @@
               "id": "m.t18.m38.ep",
               "turn": 18,
               "minute": 1055,
-              "text": "Halloran's forge: {pc}: \"I'll take the leather-and-cloth jack for 48 copper and wear it now.\"",
+              "text": "Halloran's forge: {pc}: \"I'll take the leather-and-cloth jack for 48 gold and wear it now.\"",
               "who": [
                 "pc"
               ],
@@ -13761,7 +13761,7 @@
               "material": "scale",
               "species": "Giant Snapping Turtle",
               "anchor": "armored_beast",
-              "value_cp": 4
+              "value_gold": 4
             }
           }
         },
@@ -13790,7 +13790,7 @@
               "material": "claw",
               "species": "Giant Snapping Turtle",
               "anchor": "armored_beast",
-              "value_cp": 2
+              "value_gold": 2
             }
           }
         },
@@ -18424,7 +18424,7 @@
                   "new": "the innkeep"
                 },
                 "qty": null,
-                "max_cp": null,
+                "max_gold": null,
                 "any_price": false,
                 "quote": "ask the innkeep for a room for the night"
               }
@@ -18911,8 +18911,8 @@
                   "kind": "service",
                   "service": "lodging",
                   "qty": 1,
-                  "price_cp": 2,
-                  "said": "A room's two copper"
+                  "price_gold": 2,
+                  "said": "A room's 2 gold"
                 },
                 {
                   "id": "l2",
@@ -18920,8 +18920,8 @@
                   "kind": "goods",
                   "service": null,
                   "qty": 1,
-                  "price_cp": 1,
-                  "said": "ale's a copper",
+                  "price_gold": 1,
+                  "said": "ale's 1 gold",
                   "equipment": false,
                   "profile": null
                 }
@@ -18974,7 +18974,7 @@
           "d": {
             "turn": 43,
             "input_hash": "a4532135",
-            "input": "I pay the innkeeper two copper for the small room, then go up and sleep until morning."
+            "input": "I pay the innkeeper 2 gold for the small room, then go up and sleep until morning."
           }
         },
         {
@@ -18994,8 +18994,8 @@
                 ],
                 "qty": null,
                 "party_words": null,
-                "agreed_cp": 2,
-                "quote": "I pay the innkeeper two copper for the small room"
+                "agreed_gold": 2,
+                "quote": "I pay the innkeeper 2 gold for the small room"
               },
               {
                 "seq": 2,
@@ -19023,7 +19023,7 @@
             "lines": [
               "l1"
             ],
-            "cp": 2,
+            "gold": 2,
             "seller": "npc.npcgristbeck_innkeep"
           }
         },
@@ -19093,7 +19093,7 @@
             "seq": 1,
             "type": "offer.accept",
             "status": "resolved",
-            "quote": "I pay the innkeeper two copper for the small room"
+            "quote": "I pay the innkeeper 2 gold for the small room"
           }
         },
         {
@@ -19112,7 +19112,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. ACCEPTS the offer — small room upstairs, straw bed, shared pot for 2 cp; he pays the innkeeper.",
+                "1. ACCEPTS the offer — small room upstairs, straw bed, shared pot for 2 gold; he pays the innkeeper.",
                 "2. SLEEPS until morning — resolved by the engine: 643 minutes pass; it is now Day 2, 08:00 (early morning). Recovery booked: HP 62→105/105, MP 84→88/88, STA 34→100/100; tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time."
               ],
               "extra": [],
@@ -19121,7 +19121,7 @@
                   "seq": 1,
                   "type": "offer.accept",
                   "status": "resolved",
-                  "quote": "I pay the innkeeper two copper for the small room"
+                  "quote": "I pay the innkeeper 2 gold for the small room"
                 },
                 {
                   "seq": 2,
@@ -19240,7 +19240,7 @@
               "id": "m.t43.m90.ep",
               "turn": 43,
               "minute": 1920,
-              "text": "Gristbeck inn common room: {pc}: \"I pay the innkeeper two copper for the small room, then go up and sleep until morning.\"",
+              "text": "Gristbeck inn common room: {pc}: \"I pay the innkeeper 2 gold for the small room, then go up and sleep until morning.\"",
               "who": [
                 "pc"
               ],
@@ -19393,8 +19393,8 @@
                   "kind": "goods",
                   "service": "meal",
                   "qty": 1,
-                  "price_cp": 1,
-                  "said": "Bread and dripping's a copper, if you're eating",
+                  "price_gold": 1,
+                  "said": "Bread and dripping's 1 gold, if you're eating",
                   "equipment": false,
                   "profile": null
                 }
@@ -19841,8 +19841,8 @@
                   "kind": "service",
                   "service": "other",
                   "qty": 1,
-                  "price_cp": 1,
-                  "said": "That I'll do for a copper, and it'll shave hair after"
+                  "price_gold": 1,
+                  "said": "That I'll do for 1 gold, and it'll shave hair after"
                 }
               ]
             }
@@ -19993,7 +19993,7 @@
           "d": {
             "turn": 46,
             "input_hash": "17310f39",
-            "input": "\"Hone it, please.\" I hand over a copper and wait while he works the dagger."
+            "input": "\"Hone it, please.\" I hand over 1 gold and wait while he works the dagger."
           }
         },
         {
@@ -20013,8 +20013,8 @@
                 ],
                 "qty": null,
                 "party_words": null,
-                "agreed_cp": 1,
-                "quote": "\"Hone it, please.\" I hand over a copper"
+                "agreed_gold": 1,
+                "quote": "\"Hone it, please.\" I hand over 1 gold"
               }
             ],
             "dropped": []
@@ -20027,7 +20027,7 @@
             "lines": [
               "l1"
             ],
-            "cp": 1,
+            "gold": 1,
             "seller": "npc.tam_weldon"
           }
         },
@@ -20063,7 +20063,7 @@
             "seq": 1,
             "type": "offer.accept",
             "status": "resolved",
-            "quote": "\"Hone it, please.\" I hand over a copper"
+            "quote": "\"Hone it, please.\" I hand over 1 gold"
           }
         },
         {
@@ -20072,7 +20072,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. ACCEPTS the offer — hone Alaric's dagger for 1 cp; he pays Tam Weldon."
+                "1. ACCEPTS the offer — hone Alaric's dagger for 1 gold; he pays Tam Weldon."
               ],
               "extra": [],
               "resolutions": [
@@ -20080,7 +20080,7 @@
                   "seq": 1,
                   "type": "offer.accept",
                   "status": "resolved",
-                  "quote": "\"Hone it, please.\" I hand over a copper"
+                  "quote": "\"Hone it, please.\" I hand over 1 gold"
                 }
               ],
               "expected_keys": {},
@@ -20214,7 +20214,7 @@
               "id": "m.t46.m96.ep",
               "turn": 46,
               "minute": 1945,
-              "text": "Tam Weldon's forge: {pc}: \"\"Hone it, please.\" I hand over a copper and wait while he works the dagger.\"",
+              "text": "Tam Weldon's forge: {pc}: \"\"Hone it, please.\" I hand over 1 gold and wait while he works the dagger.\"",
               "who": [
                 "pc"
               ],
@@ -24146,7 +24146,7 @@
                 "resource": "hp",
                 "amount": 30,
                 "uses": 1,
-                "value_cp": 24
+                "value_gold": 24
               },
               "holder": {
                 "entity": "npc.npcmiller_wife"
@@ -24877,7 +24877,7 @@
               "id": "f.t60.m128.d3.1",
               "s": "npc.npcgristbeck_clerk",
               "p": "advice",
-              "o": "Says a buyer of monster pieces might give copper for the turtle plates and claws if Alaric would rather not carry them home.",
+              "o": "Says a buyer of monster pieces might give gold for the turtle plates and claws if Alaric would rather not carry them home.",
               "since": {
                 "turn": 60,
                 "minute": 2500
@@ -25401,8 +25401,8 @@
                   "kind": "service",
                   "service": "other",
                   "qty": 1,
-                  "price_cp": 6,
-                  "said": "the office charges for the amendment, a copper six, and it comes off before your payout does",
+                  "price_gold": 6,
+                  "said": "the office charges for the amendment, 6 gold, and it comes off before your payout does",
                   "effect": null,
                   "teaches": null,
                   "equipment": null
@@ -25562,7 +25562,7 @@
           "d": {
             "turn": 62,
             "input_hash": "e787648b",
-            "input": "\"I'll pay the copper six,\" I tell Master Hult, and hand over the fee for the slip correction."
+            "input": "\"I'll pay the 6 gold,\" I tell Master Hult, and hand over the fee for the slip correction."
           }
         },
         {
@@ -25577,9 +25577,9 @@
                 "seq": 1,
                 "type": "pay",
                 "to": "npc.master_hult",
-                "amount_cp": 6,
+                "amount_gold": 6,
                 "for": "the slip correction fee",
-                "quote": "\"I'll pay the copper six,\" I tell Master Hult, and hand over the fee for the slip correction."
+                "quote": "\"I'll pay the 6 gold,\" I tell Master Hult, and hand over the fee for the slip correction."
               }
             ],
             "dropped": []
@@ -25598,7 +25598,7 @@
           "t": "transaction.completed",
           "d": {
             "to": "npc.master_hult",
-            "cp": 6,
+            "gold": 6,
             "for": "the slip correction fee"
           }
         },
@@ -25608,7 +25608,7 @@
             "seq": 1,
             "type": "pay",
             "status": "resolved",
-            "quote": "\"I'll pay the copper six,\" I tell Master Hult, and hand over the fee for the slip correction."
+            "quote": "\"I'll pay the 6 gold,\" I tell Master Hult, and hand over the fee for the slip correction."
           }
         },
         {
@@ -25617,7 +25617,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. PAYS — 6 cp to Master Hult for the slip correction fee."
+                "1. PAYS — 6 gold to Master Hult for the slip correction fee."
               ],
               "extra": [],
               "resolutions": [
@@ -25625,7 +25625,7 @@
                   "seq": 1,
                   "type": "pay",
                   "status": "resolved",
-                  "quote": "\"I'll pay the copper six,\" I tell Master Hult, and hand over the fee for the slip correction."
+                  "quote": "\"I'll pay the 6 gold,\" I tell Master Hult, and hand over the fee for the slip correction."
                 }
               ],
               "expected_keys": {},
@@ -25752,7 +25752,7 @@
               "id": "m.t62.m132.ep",
               "turn": 62,
               "minute": 2570,
-              "text": "Dunmarrow's Ford Guildhall: {pc}: \"\"I'll pay the copper six,\" I tell Master Hult, and hand over the fee for the slip correction.\"",
+              "text": "Dunmarrow's Ford Guildhall: {pc}: \"\"I'll pay the 6 gold,\" I tell Master Hult, and hand over the fee for the slip correction.\"",
               "who": [
                 "pc"
               ],
@@ -26120,8 +26120,8 @@
                   "kind": "service",
                   "service": "lodging",
                   "qty": 1,
-                  "price_cp": 1,
-                  "said": "the miller's been known to let contract men sleep in the hayloft for a copper"
+                  "price_gold": 1,
+                  "said": "the miller's been known to let contract men sleep in the hayloft for 1 gold"
                 }
               ]
             }
@@ -26223,7 +26223,7 @@
           "d": {
             "turn": 65,
             "input_hash": "01620005",
-            "input": "I take the miller's hayloft for a copper and sleep until morning."
+            "input": "I take the miller's hayloft for 1 gold and sleep until morning."
           }
         },
         {
@@ -26243,8 +26243,8 @@
                 ],
                 "qty": null,
                 "party_words": null,
-                "agreed_cp": 1,
-                "quote": "I take the miller's hayloft for a copper"
+                "agreed_gold": 1,
+                "quote": "I take the miller's hayloft for 1 gold"
               },
               {
                 "seq": 2,
@@ -26272,7 +26272,7 @@
             "lines": [
               "l1"
             ],
-            "cp": 1,
+            "gold": 1,
             "seller": "npc.npccounterwoman"
           }
         },
@@ -26333,7 +26333,7 @@
             "seq": 1,
             "type": "offer.accept",
             "status": "resolved",
-            "quote": "I take the miller's hayloft for a copper"
+            "quote": "I take the miller's hayloft for 1 gold"
           }
         },
         {
@@ -26352,7 +26352,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. ACCEPTS the offer — night in the mill's hayloft (miller lets contract men sleep there) for 1 cp; he pays the clerk.",
+                "1. ACCEPTS the offer — night in the mill's hayloft (miller lets contract men sleep there) for 1 gold; he pays the clerk.",
                 "2. SLEEPS until morning — resolved by the engine: 785 minutes pass; it is now Day 3, 08:00 (early morning). Recovery booked: HP 91→115/115, STA 68→100/100; tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time."
               ],
               "extra": [],
@@ -26361,7 +26361,7 @@
                   "seq": 1,
                   "type": "offer.accept",
                   "status": "resolved",
-                  "quote": "I take the miller's hayloft for a copper"
+                  "quote": "I take the miller's hayloft for 1 gold"
                 },
                 {
                   "seq": 2,
@@ -26464,7 +26464,7 @@
               "id": "m.t65.m138.ep",
               "turn": 65,
               "minute": 3360,
-              "text": "Dunmarrow's Ford Guildhall: {pc}: \"I take the miller's hayloft for a copper and sleep until morning.\"",
+              "text": "Dunmarrow's Ford Guildhall: {pc}: \"I take the miller's hayloft for 1 gold and sleep until morning.\"",
               "who": [
                 "pc"
               ],

@@ -83,7 +83,7 @@
             "obj.t59.ale": 1,
             "obj.t90.small_loaves_two": 2
           },
-          "coin_cp": 44,
+          "gold": 44,
           "xp": 116,
           "free_points": 0,
           "hp": 90,
@@ -794,7 +794,7 @@
         "id": "f.t4.m8.d3.1",
         "s": "npc.guard_gate_pair",
         "p": "gate_toll",
-        "o": "a two-copper toll is charged at the Glassmere city gates",
+        "o": "3 gold toll is charged at the Glassmere city gates",
         "since": {
           "turn": 4,
           "minute": 565
@@ -983,7 +983,7 @@
         "id": "f.t8.m16.d2_2.1",
         "s": "loc.glimmerdeep_grotto",
         "p": "beetle_crystal_buyer",
-        "o": "Holm the jeweler in town buys beetle crystal by the ounce; clear pieces fetch a few coppers each, cloudy ones less",
+        "o": "Holm the jeweler in town buys beetle crystal by the ounce; clear pieces fetch a few gold each, cloudy ones less",
         "since": {
           "turn": 8,
           "minute": 598
@@ -1134,7 +1134,7 @@
         "id": "f.t12.m24.d3.1",
         "s": "npc.npcmarren_shopkeeper",
         "p": "said",
-        "o": "Holm the jeweler buys beetle crystal by the ounce — clear pieces a few coppers each, cloudy less; he has no use for shells or legs; herb folk on Tanner's Row sometimes want carapace for pennies; the a",
+        "o": "Holm the jeweler buys beetle crystal by the ounce — clear pieces a few gold each, cloudy less; he has no use for shells or legs; herb folk on Tanner's Row sometimes want carapace for pennies; the a",
         "since": {
           "turn": 12,
           "minute": 613
@@ -1302,7 +1302,7 @@
         "id": "f.t24.m54.d4.1",
         "s": "npc.clerk_glassmere",
         "p": "advice",
-        "o": "any of the inns will feed breakfast for a copper more if asked the night before",
+        "o": "any of the inns will feed breakfast for 1 gold more if asked the night before",
         "since": {
           "turn": 24,
           "minute": 1054
@@ -1527,7 +1527,7 @@
         "id": "f.t29.m66.d1.1",
         "s": "quest.something_in_the_college_cold_stores",
         "p": "wages_agreed",
-        "o": "eight silver when the creature is dead and they have seen it",
+        "o": "80 gold when the creature is dead and they have seen it",
         "since": {
           "turn": 29,
           "minute": 1069
@@ -1926,7 +1926,7 @@
         "id": "f.t35.m80.d5_3.1",
         "s": "npc.dace",
         "p": "payment_promise",
-        "o": "will bring Alaric to the Steward at first light to have the eight silver counted out from the Steward's purse",
+        "o": "will bring Alaric to the Steward at first light to have the 80 gold counted out from the Steward's purse",
         "since": {
           "turn": 35,
           "minute": 1273
@@ -2001,7 +2001,7 @@
         "id": "f.t38.m86.d3_3.1",
         "s": "npc.npcsteward",
         "p": "counted_out",
-        "o": "eight silver coins on his desk, lined in a row, held back pending Alaric's account of the crystal Master Holm has been going on about",
+        "o": "80 gold coins on his desk, lined in a row, held back pending Alaric's account of the crystal Master Holm has been going on about",
         "since": {
           "turn": 38,
           "minute": 1800
@@ -2139,7 +2139,7 @@
         "id": "f.t45.m102.d4.1",
         "s": "npc.ovell",
         "p": "agreed_terms",
-        "o": "two silver for the Millbrook letter run, one silver now, one on delivery",
+        "o": "20 gold for the Millbrook letter run, 10 gold now, one on delivery",
         "since": {
           "turn": 45,
           "minute": 1875
@@ -2369,7 +2369,7 @@
         "id": "f.t50.m112.d7_4.1",
         "s": "npc.npccart_man",
         "p": "wage_offer",
-        "o": "has only four coppers on him: take the four now, or the whole silver in Glassmere at the Woolmark sign come market, Thursday, with the wool cart behind it — he'll stand for it either way",
+        "o": "has only 4 gold on him: take the four now, or the whole silver in Glassmere at the Woolmark sign come market, Thursday, with the wool cart behind it — he'll stand for it either way",
         "since": {
           "turn": 50,
           "minute": 2370
@@ -2501,7 +2501,7 @@
         "id": "f.t62.m136.d2.1",
         "s": "npc.ovell",
         "p": "guild_fee_estimate",
-        "o": "posting a private concern at the hall would cost him eight silver or more for a beast-sign investigation with a missing man, plus a day or two's wait and the bursar's authority for the stores' side",
+        "o": "posting a private concern at the hall would cost him 80 gold or more for a beast-sign investigation with a missing man, plus a day or two's wait and the bursar's authority for the stores' side",
         "since": {
           "turn": 62,
           "minute": 3520
@@ -2983,7 +2983,7 @@
         "id": "m.t7.m14.ep",
         "turn": 7,
         "minute": 598,
-        "text": "Adventurers' Guild hall, Glassmere: {pc}: \"I pay the two silver, say \"Alaric Red,\" and touch the measuring stone.\"",
+        "text": "Adventurers' Guild hall, Glassmere: {pc}: \"I pay the 20 gold, say \"Alaric Red,\" and touch the measuring stone.\"",
         "who": [
           "pc"
         ],
@@ -3140,7 +3140,7 @@
         "id": "m.t12.m24.ep",
         "turn": 12,
         "minute": 613,
-        "text": "Marren's General Goods: {pc}: \"I agree and pay the one silver and nine copper, then ask Marren: does anyone in town buy beetle parts and crystal shards?\"",
+        "text": "Marren's General Goods: {pc}: \"I agree and pay the 19 gold, then ask Marren: does anyone in town buy beetle parts and crystal shards?\"",
         "who": [
           "pc"
         ],
@@ -3336,7 +3336,7 @@
         "id": "m.t23.m52.ep",
         "turn": 23,
         "minute": 1054,
-        "text": "Adventurers' Guild hall, Glassmere: {pc}: \"\"Done — I'll take the five silver and eight for the lot.\" I push the goods across the counter to him.\"",
+        "text": "Adventurers' Guild hall, Glassmere: {pc}: \"\"Done — I'll take the 50 gold and eight for the lot.\" I push the goods across the counter to him.\"",
         "who": [
           "pc"
         ],
@@ -3445,7 +3445,7 @@
         "id": "m.t26.m60.ep",
         "turn": 26,
         "minute": 1069,
-        "text": "soup house past the cobbler's row: {pc}: \"\"Bowl and bread, and an ale, please.\" I count out three copper.\"",
+        "text": "soup house past the cobbler's row: {pc}: \"\"Bowl and bread, and an ale, please.\" I count out 3 gold.\"",
         "who": [
           "pc"
         ],
@@ -3561,7 +3561,7 @@
         "id": "m.t29.m66.ep",
         "turn": 29,
         "minute": 1084,
-        "text": "college cold stores: {pc}: \"\"I'll take the job at eight silver,\" I say. \"Show me the stores now — I'd rather see the damage in the light before I sit in the dark for it.\"\"",
+        "text": "college cold stores: {pc}: \"\"I'll take the job at 80 gold,\" I say. \"Show me the stores now — I'd rather see the damage in the light before I sit in the dark for it.\"\"",
         "who": [
           "pc"
         ],
@@ -3825,7 +3825,7 @@
         "id": "m.t38.m86.ep",
         "turn": 38,
         "minute": 1815,
-        "text": "Steward's chamber: {pc}: \"\"Ready,\" I say, and follow Dace up to the Steward's chamber for my eight silver.\"",
+        "text": "Steward's chamber: {pc}: \"\"Ready,\" I say, and follow Dace up to the Steward's chamber for my 80 gold.\"",
         "who": [
           "pc"
         ],
@@ -3872,7 +3872,7 @@
         "id": "m.t40.m90.ep",
         "turn": 40,
         "minute": 1830,
-        "text": "college kitchen: {pc}: \"I take the eight silver, thank him, and follow Dace down for the warm bread.\"",
+        "text": "college kitchen: {pc}: \"I take the 80 gold, thank him, and follow Dace down for the warm bread.\"",
         "who": [
           "pc"
         ],
@@ -4214,7 +4214,7 @@
         "id": "m.t50.m112.d8_5.1",
         "turn": 50,
         "minute": 2370,
-        "text": "Dunn freed the mired cart with {pc}'s shoulder at the tailboard; short of coin, he offered four coppers now or the full silver at the Woolmark sign in Glassmere come market.",
+        "text": "Dunn freed the mired cart with {pc}'s shoulder at the tailboard; short of coin, he offered 4 gold now or the full silver at the Woolmark sign in Glassmere come market.",
         "who": [
           "npc.npccart_man",
           "npc.npccart_cousin"
@@ -4239,7 +4239,7 @@
         "id": "m.t50.m112.ep",
         "turn": 50,
         "minute": 2415,
-        "text": "On the way to Glassmere: {pc}: \"I put my shoulder against the cart beside the working carter. \"A silver, you said — I'll push, but it's yours to pay when she's free.\"\"",
+        "text": "On the way to Glassmere: {pc}: \"I put my shoulder against the cart beside the working carter. \"10 gold, you said — I'll push, but it's yours to pay when she's free.\"\"",
         "who": [
           "pc"
         ],
@@ -4444,7 +4444,7 @@
         "id": "m.t56.m124.ep",
         "turn": 56,
         "minute": 2595,
-        "text": "the Woolmark: {pc}: \"I take Dunn's silver. \"Paid in full, then — good cart, bad axle.\" Then to the innkeeper: \"Stew and a bed, please — nine coppers it is.\"\"",
+        "text": "the Woolmark: {pc}: \"I take Dunn's silver. \"Paid in full, then — good cart, bad axle.\" Then to the innkeeper: \"Stew and a bed, please — 9 gold it is.\"\"",
         "who": [
           "pc"
         ],
@@ -4517,7 +4517,7 @@
         "id": "m.t59.m130.ep",
         "turn": 59,
         "minute": 3430,
-        "text": "stone pit: {pc}: \"\"A silver for a day's walking and plain facts — done. I'll take the mill road and come back to you with what I find.\"\"",
+        "text": "stone pit: {pc}: \"\"10 gold for a day's walking and plain facts — done. I'll take the mill road and come back to you with what I find.\"\"",
         "who": [
           "pc"
         ],
@@ -4561,7 +4561,7 @@
         "id": "m.t61.m134.d5.1",
         "turn": 61,
         "minute": 3520,
-        "text": "Ovell counted out a silver with an unsteady hand for the plain report of the dragged wagon, then asked {pc}, seeing his staff, robes and Guild plate, to go back out and learn whether Brast is alive — a different ask, a different price.",
+        "text": "Ovell counted out 10 gold with an unsteady hand for the plain report of the dragged wagon, then asked {pc}, seeing his staff, robes and Guild plate, to go back out and learn whether Brast is alive — a different ask, a different price.",
         "who": [
           "npc.ovell"
         ],
@@ -4629,7 +4629,7 @@
         "id": "m.t63.m138.ep",
         "turn": 63,
         "minute": 3590,
-        "text": "old quarry mouth: {pc}: \"\"Agreed — four silver, one in hand. I'll take the road now and come back with an answer, one way or the other.\" I pocket the silver and head for the quarry at a\"",
+        "text": "old quarry mouth: {pc}: \"\"Agreed — 40 gold, one in hand. I'll take the road now and come back with an answer, one way or the other.\" I pocket the silver and head for the quarry at a\"",
         "who": [
           "pc"
         ],
@@ -4695,7 +4695,7 @@
         "giver": "npc.dace",
         "client": null,
         "rank": null,
-        "payout_cp": null,
+        "payout_gold": null,
         "reward": null,
         "objectives": [
           {
@@ -4745,7 +4745,7 @@
         ],
         "details": [
           {
-            "note": "Dace offers eight silver from the kitchen's own coin (not the stewards'), plus whatever the creature is worth dead via the college's bounty ledger; the stores are open after last kitchen and the creat",
+            "note": "Dace offers 80 gold from the kitchen's own coin (not the stewards'), plus whatever the creature is worth dead via the college's bounty ledger; the stores are open after last kitchen and the creat",
             "schedule": "the creature comes at night; stores open after last kitchen",
             "turn": 28
           },
@@ -4755,16 +4755,16 @@
             "turn": 29
           },
           {
-            "note": "Wages of eight silver are with the Steward: he set the coins on his desk but will release them only after hearing what the crystal Alaric brought in was about — not to take it, but to know what passes",
+            "note": "Wages of 80 gold are with the Steward: he set the coins on his desk but will release them only after hearing what the crystal Alaric brought in was about — not to take it, but to know what passes",
             "schedule": null,
             "turn": 38
           }
         ],
         "notes": [
-          "Dace offers eight silver from the kitchen's own coin (not the stewards'), plus whatever the creature is worth dead via the college's bounty ledger; the stores are open after last kitchen and the creat",
+          "Dace offers 80 gold from the kitchen's own coin (not the stewards'), plus whatever the creature is worth dead via the college's bounty ledger; the stores are open after last kitchen and the creat",
           "Cold stores are long, low vaulted stone under the college behind the chapel; three barley sacks worried open at the bottom corners, grain scattered and damp; fresh thumb-wide gnaw-grooves in the oak c",
           "Outcome achieved: the grave-borer was driven out of the cold stores by smoke and fled through its tunnel; Dace and Wren confirm it is gone",
-          "Wages of eight silver are with the Steward: he set the coins on his desk but will release them only after hearing what the crystal Alaric brought in was about — not to take it, but to know what passes"
+          "Wages of 80 gold are with the Steward: he set the coins on his desk but will release them only after hearing what the crystal Alaric brought in was about — not to take it, but to know what passes"
         ],
         "schedule": {
           "starts_at": "the creature comes at night; stores open after last kitchen",
@@ -4791,8 +4791,8 @@
         "giver": "npc.ovell",
         "client": null,
         "rank": null,
-        "payout_cp": 200,
-        "reward": "200 cp",
+        "payout_gold": 200,
+        "reward": "200 gold",
         "objectives": [
           {
             "id": "o1",
@@ -4824,13 +4824,13 @@
         ],
         "details": [
           {
-            "note": "Ovell confirms terms: two silver, half now, half when Mistress Harrow has the letter. Deliver it to Mistress Harrow at the mill house in Millbrook, into her hand and nobody else's; don't read, lose or",
+            "note": "Ovell confirms terms: 20 gold, half now, half when Mistress Harrow has the letter. Deliver it to Mistress Harrow at the mill house in Millbrook, into her hand and nobody else's; don't read, lose or",
             "schedule": null,
             "turn": 45
           }
         ],
         "notes": [
-          "Ovell confirms terms: two silver, half now, half when Mistress Harrow has the letter. Deliver it to Mistress Harrow at the mill house in Millbrook, into her hand and nobody else's; don't read, lose or"
+          "Ovell confirms terms: 20 gold, half now, half when Mistress Harrow has the letter. Deliver it to Mistress Harrow at the mill house in Millbrook, into her hand and nobody else's; don't read, lose or"
         ],
         "schedule": {
           "starts_at": null,
@@ -4855,8 +4855,8 @@
         "giver": "npc.npccart_man",
         "client": null,
         "rank": null,
-        "payout_cp": 100,
-        "reward": "100 cp",
+        "payout_gold": 100,
+        "reward": "100 gold",
         "objectives": [
           {
             "id": "o1",
@@ -4920,8 +4920,8 @@
         "giver": "npc.ovell",
         "client": null,
         "rank": null,
-        "payout_cp": 100,
-        "reward": "100 cp",
+        "payout_gold": 100,
+        "reward": "100 gold",
         "objectives": [
           {
             "id": "o1",
@@ -4991,7 +4991,7 @@
         "giver": "npc.ovell",
         "client": null,
         "rank": null,
-        "payout_cp": null,
+        "payout_gold": null,
         "reward": null,
         "objectives": [
           {
@@ -5025,13 +5025,13 @@
         ],
         "details": [
           {
-            "note": "Ovell's terms: four silver total — one silver now, three when Alaric returns with either answer (alive, or plainly not); either answer counts. He names Berta, Brast's wife up at the mill, as one who s",
+            "note": "Ovell's terms: 40 gold total — 10 gold now, three when Alaric returns with either answer (alive, or plainly not); either answer counts. He names Berta, Brast's wife up at the mill, as one who s",
             "schedule": null,
             "turn": 62
           }
         ],
         "notes": [
-          "Ovell's terms: four silver total — one silver now, three when Alaric returns with either answer (alive, or plainly not); either answer counts. He names Berta, Brast's wife up at the mill, as one who s"
+          "Ovell's terms: 40 gold total — 10 gold now, three when Alaric returns with either answer (alive, or plainly not); either answer counts. He names Berta, Brast's wife up at the mill, as one who s"
         ],
         "schedule": {
           "starts_at": null,
@@ -5183,7 +5183,7 @@
       },
       "thread.t38.1": {
         "id": "thread.t38.1",
-        "text": "The Steward wants to know what the crystal Alaric brought in is about before he pays the eight silver; Master Holm has been 'going on about' the crystal since yesterday.",
+        "text": "The Steward wants to know what the crystal Alaric brought in is about before he pays the 80 gold; Master Holm has been 'going on about' the crystal since yesterday.",
         "kind": "debt",
         "status": "open",
         "since": {
@@ -5202,7 +5202,7 @@
       },
       "thread.t45.1": {
         "id": "thread.t45.1",
-        "text": "Ovell confirms the agreed silver and opens the strongbox to pay; the one silver on the counter is not yet handed over",
+        "text": "Ovell confirms the agreed silver and opens the strongbox to pay; the 10 gold on the counter is not yet handed over",
         "kind": "promise",
         "status": "resolved",
         "since": {
@@ -5218,7 +5218,7 @@
           "msg": 102
         },
         "at": "loc.glassmere.ovells_wool_factor_shop",
-        "resolution": "Ovell opened the strongbox and paid the two silver for the Millbrook run"
+        "resolution": "Ovell opened the strongbox and paid the 20 gold for the Millbrook run"
       },
       "thread.t47.1": {
         "id": "thread.t47.1",
@@ -5386,7 +5386,7 @@
       },
       {
         "turn": 56,
-        "input": "I take Dunn's silver. \"Paid in full, then — good cart, bad axle.\" Then to the innkeeper: \"Stew and a bed, please — nine coppers it is.\""
+        "input": "I take Dunn's silver. \"Paid in full, then — good cart, bad axle.\" Then to the innkeeper: \"Stew and a bed, please — 9 gold it is.\""
       },
       {
         "turn": 57,
@@ -5398,7 +5398,7 @@
       },
       {
         "turn": 59,
-        "input": "\"A silver for a day's walking and plain facts — done. I'll take the mill road and come back to you with what I find.\""
+        "input": "\"10 gold for a day's walking and plain facts — done. I'll take the mill road and come back to you with what I find.\""
       },
       {
         "turn": 60,
@@ -5414,7 +5414,7 @@
       },
       {
         "turn": 63,
-        "input": "\"Agreed — four silver, one in hand. I'll take the road now and come back with an answer, one way or the other.\" I pocket the silver and head for the quarry at a good pace."
+        "input": "\"Agreed — 40 gold, one in hand. I'll take the road now and come back with an answer, one way or the other.\" I pocket the silver and head for the quarry at a good pace."
       },
       {
         "turn": 64,
@@ -5929,7 +5929,7 @@
           {
             "by": "npc.clerk_glassmere",
             "how": "told",
-            "where": "by the south gate; cheapest at three copper a night, shared beds, door doesn't lock right",
+            "where": "by the south gate; cheapest at 3 gold a night, shared beds, door doesn't lock right",
             "turn": 24,
             "minute": 1054
           }
@@ -5952,7 +5952,7 @@
           {
             "by": "npc.clerk_glassmere",
             "how": "told",
-            "where": "up near the market square; five copper a bed in a shared loft, landlord locks the gear room at night, numbered peg",
+            "where": "up near the market square; 5 gold a bed in a shared loft, landlord locks the gear room at night, numbered peg",
             "turn": 24,
             "minute": 1054
           }
@@ -6340,7 +6340,7 @@
         "material": "chitin",
         "species": "Crystal Beetle",
         "anchor": "arthropod",
-        "value_cp": 3,
+        "value_gold": 3,
         "had_pc": true
       },
       "obj.loot.crystal_beetle.venom.f": {
@@ -6365,7 +6365,7 @@
         "material": "venom",
         "species": "Crystal Beetle",
         "anchor": "arthropod",
-        "value_cp": 5,
+        "value_gold": 5,
         "had_pc": true
       },
       "obj.t59.bowl_of_soup_and_bread": {
@@ -6507,7 +6507,7 @@
             "kind": "service",
             "service": "guild_registration",
             "qty": 1,
-            "price_cp": 20
+            "price_gold": 20
           }
         ]
       },
@@ -6525,8 +6525,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 1,
-            "said": "a copper each, or five for four"
+            "price_gold": 1,
+            "said": "1 gold each, or five for four"
           },
           {
             "id": "l2",
@@ -6534,8 +6534,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 2,
-            "said": "two coppers the stick"
+            "price_gold": 2,
+            "said": "2 gold the stick"
           },
           {
             "id": "l3",
@@ -6543,7 +6543,7 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 2,
+            "price_gold": 2,
             "said": "the same"
           },
           {
@@ -6552,8 +6552,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 1,
-            "said": "a copper for a fair handful"
+            "price_gold": 1,
+            "said": "1 gold for a fair handful"
           },
           {
             "id": "l5",
@@ -6561,8 +6561,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 40,
-            "said": "four silver"
+            "price_gold": 40,
+            "said": "40 gold"
           },
           {
             "id": "l6",
@@ -6570,7 +6570,7 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 20,
+            "price_gold": 20,
             "said": "twenty feet for a silver, thirty for a silver and two"
           },
           {
@@ -6579,8 +6579,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 3,
-            "said": "Three coppers a flask"
+            "price_gold": 3,
+            "said": "3 gold a flask"
           }
         ]
       },
@@ -6598,8 +6598,8 @@
             "kind": "goods",
             "service": null,
             "qty": 5,
-            "price_cp": 4,
-            "said": "five-for-four, so four copper"
+            "price_gold": 4,
+            "said": "five-for-four, so 4 gold"
           },
           {
             "id": "l2",
@@ -6607,7 +6607,7 @@
             "kind": "goods",
             "service": null,
             "qty": 2,
-            "price_cp": 4,
+            "price_gold": 4,
             "said": "Two sausage, four"
           },
           {
@@ -6616,7 +6616,7 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 1,
+            "price_gold": 1,
             "said": "Biscuits, one"
           },
           {
@@ -6625,8 +6625,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 10,
-            "said": "Rope, a silver"
+            "price_gold": 10,
+            "said": "Rope, 10 gold"
           }
         ]
       },
@@ -6645,7 +6645,7 @@
             "kind": "service",
             "service": "dungeon_entry",
             "qty": 1,
-            "price_cp": 10
+            "price_gold": 10
           }
         ]
       },
@@ -6657,7 +6657,7 @@
         "status": "accepted",
         "canon": false,
         "turn": 22,
-        "price_cp": 50,
+        "price_gold": 50,
         "lines": [
           {
             "id": "l1",
@@ -6666,7 +6666,7 @@
             "service": null,
             "object": "obj.loot.crystal_beetle.chitin.f",
             "qty": 4,
-            "price_cp": null
+            "price_gold": null
           },
           {
             "id": "l2",
@@ -6675,7 +6675,7 @@
             "service": null,
             "object": "obj.loot.crystal_beetle.venom.f",
             "qty": 1,
-            "price_cp": null
+            "price_gold": null
           },
           {
             "id": "l3",
@@ -6684,7 +6684,7 @@
             "service": null,
             "object": "obj.t36.shed_crystal_plates",
             "qty": 1,
-            "price_cp": null
+            "price_gold": null
           }
         ]
       },
@@ -6702,8 +6702,8 @@
             "kind": "goods",
             "service": "meal",
             "qty": 1,
-            "price_cp": 2,
-            "said": "Bowl and bread's two copper"
+            "price_gold": 2,
+            "said": "Bowl and bread's 2 gold"
           },
           {
             "id": "l2",
@@ -6711,7 +6711,7 @@
             "kind": "goods",
             "service": "meal",
             "qty": 1,
-            "price_cp": 1,
+            "price_gold": 1,
             "said": "Ale's one"
           }
         ]
@@ -6730,7 +6730,7 @@
             "kind": "service",
             "service": "other",
             "qty": 1,
-            "price_cp": 0,
+            "price_gold": 0,
             "said": "There's a well cup by the door if you're dry"
           }
         ]
@@ -6749,8 +6749,8 @@
             "kind": "service",
             "service": "lodging",
             "qty": 1,
-            "price_cp": 4,
-            "said": "rooms are four coppers with breakfast"
+            "price_gold": 4,
+            "said": "rooms are 4 gold with breakfast"
           }
         ]
       }
@@ -6983,7 +6983,7 @@
           ],
           "text": "the cleft where the stream runs out of the rock, under the academy's watch",
           "requires": "guild",
-          "fee_cp": 10,
+          "fee_gold": 10,
           "keeper": "the academy's gate-warden",
           "contract_free": true
         },
@@ -7077,7 +7077,7 @@
             "name": "glimmer crystal vein",
             "item": "Glimmer Crystal Shard",
             "qty": 3,
-            "value_cp": 4
+            "value_gold": 4
           }
         ],
         "cycle": 1,
@@ -7235,7 +7235,7 @@
     },
     "credits": [
       {
-        "cp": 50,
+        "gold": 50,
         "at": "loc.glassmere.guild_hall",
         "day": 1
       }
@@ -7984,7 +7984,7 @@
               "material": "pelt",
               "species": "Three-toed Quarry Beast",
               "anchor": "wolf",
-              "value_cp": 8
+              "value_gold": 8
             }
           }
         },
@@ -8013,7 +8013,7 @@
               "material": "fang",
               "species": "Three-toed Quarry Beast",
               "anchor": "wolf",
-              "value_cp": 2
+              "value_gold": 2
             }
           }
         },
@@ -9695,7 +9695,7 @@
           "d": {
             "turn": 71,
             "input_hash": "065bd10b",
-            "input": "\"Two silver for the finding and the bringing both — fair, I'd say, given a second beast is still loose near your wagon.\""
+            "input": "\"20 gold for the finding and the bringing both — fair, I'd say, given a second beast is still loose near your wagon.\""
           }
         },
         {
@@ -9764,9 +9764,9 @@
               "seq": 1,
               "type": "coin.gift",
               "from": "npc.ovell",
-              "cp": 200,
+              "gold": 200,
               "why": "Payment for finding the stores wagon and bringing Brast home alive, both jobs",
-              "said": "Two silver, you said, both jobs",
+              "said": "20 gold, you said, both jobs",
               "job": "quest.find_the_missing_stores_wagon"
             },
             "rule": "pc_inventory",
@@ -9857,7 +9857,7 @@
               "id": "m.t71.m154.d7_4.1",
               "turn": 71,
               "minute": 3725,
-              "text": "Ovell paid two silver for both jobs and says the college will hear it was a Mage who brought the carter's son home — worth more than the grain in this city",
+              "text": "Ovell paid 20 gold for both jobs and says the college will hear it was a Mage who brought the carter's son home — worth more than the grain in this city",
               "who": [
                 "npc.ovell",
                 "npc.brast"
@@ -9908,7 +9908,7 @@
               "id": "m.t71.m154.ep",
               "turn": 71,
               "minute": 3725,
-              "text": "the mill yard: {pc}: \"\"Two silver for the finding and the bringing both — fair, I'd say, given a second beast is still loose near your wagon.\"\"",
+              "text": "the mill yard: {pc}: \"\"20 gold for the finding and the bringing both — fair, I'd say, given a second beast is still loose near your wagon.\"\"",
               "who": [
                 "pc"
               ],
@@ -9956,7 +9956,7 @@
           "d": {
             "turn": 72,
             "input_hash": "eff41c72",
-            "input": "I pocket the two silver and stay to hear Ovell out. \"What else did you have in mind?\""
+            "input": "I pocket the 20 gold and stay to hear Ovell out. \"What else did you have in mind?\""
           }
         },
         {
@@ -10027,7 +10027,7 @@
               "giver": "npc.ovell",
               "client": null,
               "rank": null,
-              "payout_cp": null,
+              "payout_gold": null,
               "reward": null,
               "objectives": [
                 {
@@ -10184,7 +10184,7 @@
               "id": "m.t72.m158.ep",
               "turn": 72,
               "minute": 3725,
-              "text": "the mill yard: {pc}: \"I pocket the two silver and stay to hear Ovell out. \"What else did you have in mind?\"\"",
+              "text": "the mill yard: {pc}: \"I pocket the 20 gold and stay to hear Ovell out. \"What else did you have in mind?\"\"",
               "who": [
                 "pc"
               ],
@@ -10224,7 +10224,7 @@
           "d": {
             "turn": 73,
             "input_hash": "c9641e00",
-            "input": "\"I'll take the beast now, while the light's good. Say two silver for the culling and it's done today.\""
+            "input": "\"I'll take the beast now, while the light's good. Say 20 gold for the culling and it's done today.\""
           }
         },
         {
@@ -10239,7 +10239,7 @@
                 "seq": 1,
                 "type": "quest.accept",
                 "quest": "quest.finish_the_quarry_beast",
-                "quote": "I'll take the beast now, while the light's good. Say two silver for the culling and it's done today."
+                "quote": "I'll take the beast now, while the light's good. Say 20 gold for the culling and it's done today."
               }
             ],
             "dropped": []
@@ -10252,7 +10252,7 @@
             "type": "quest.accept",
             "status": "refused",
             "reason": "the giver is not here",
-            "quote": "I'll take the beast now, while the light's good. Say two silver for the culling and it's done today."
+            "quote": "I'll take the beast now, while the light's good. Say 20 gold for the culling and it's done today."
           }
         },
         {
@@ -10270,7 +10270,7 @@
                   "type": "quest.accept",
                   "status": "refused",
                   "reason": "the giver is not here",
-                  "quote": "I'll take the beast now, while the light's good. Say two silver for the culling and it's done today."
+                  "quote": "I'll take the beast now, while the light's good. Say 20 gold for the culling and it's done today."
                 }
               ],
               "expected_keys": {},
@@ -10355,7 +10355,7 @@
               "id": "m.t73.m160.ep",
               "turn": 73,
               "minute": 3735,
-              "text": "the mill yard: {pc}: \"\"I'll take the beast now, while the light's good. Say two silver for the culling and it's done today.\"\"",
+              "text": "the mill yard: {pc}: \"\"I'll take the beast now, while the light's good. Say 20 gold for the culling and it's done today.\"\"",
               "who": [
                 "pc"
               ],
@@ -10395,7 +10395,7 @@
           "d": {
             "turn": 74,
             "input_hash": "a5419351",
-            "input": "I wait by the open ledger for Ovell to return from the sheds, then say: \"Two silver for the culling, done today — agreed?\""
+            "input": "I wait by the open ledger for Ovell to return from the sheds, then say: \"20 gold for the culling, done today — agreed?\""
           }
         },
         {
@@ -10500,7 +10500,7 @@
               "type": "fact",
               "s": "quest.finish_the_quarry_beast",
               "p": "agreed_wage",
-              "o": "Two silver for the culling, done today, payable when it's done — Ovell: 'I don't pay for beasts still breathing.'"
+              "o": "20 gold for the culling, done today, payable when it's done — Ovell: 'I don't pay for beasts still breathing.'"
             },
             "rule": "scene_context",
             "reason": "the narrative setting is not the location reached at this step"
@@ -10566,7 +10566,7 @@
               "id": "m.t74.m162.ep",
               "turn": 74,
               "minute": 3795,
-              "text": "the mill yard: {pc}: \"I wait by the open ledger for Ovell to return from the sheds, then say: \"Two silver for the culling, done today — agreed?\"\"",
+              "text": "the mill yard: {pc}: \"I wait by the open ledger for Ovell to return from the sheds, then say: \"20 gold for the culling, done today — agreed?\"\"",
               "who": [
                 "pc"
               ],
@@ -12689,7 +12689,7 @@
               "material": "hide",
               "species": "Three-toed Quarry Beast",
               "anchor": "boar",
-              "value_cp": 8
+              "value_gold": 8
             }
           }
         },
@@ -12718,7 +12718,7 @@
               "material": "tusk",
               "species": "Three-toed Quarry Beast",
               "anchor": "boar",
-              "value_cp": 3
+              "value_gold": 3
             }
           }
         },
@@ -14978,8 +14978,8 @@
                   "kind": "service",
                   "service": "other",
                   "qty": 1,
-                  "price_cp": 20,
-                  "said": "two silver"
+                  "price_gold": 20,
+                  "said": "20 gold"
                 }
               ]
             }
@@ -15144,7 +15144,7 @@
           "d": {
             "turn": 89,
             "input_hash": "c0e86bd9",
-            "input": "\"Two silver it is, Joss. I'll dig, you drive — show me where you need the push.\""
+            "input": "\"20 gold it is, Joss. I'll dig, you drive — show me where you need the push.\""
           }
         },
         {
@@ -15163,7 +15163,7 @@
                   "l1"
                 ],
                 "qty": null,
-                "quote": "Two silver it is, Joss."
+                "quote": "20 gold it is, Joss."
               },
               {
                 "seq": 2,
@@ -15191,7 +15191,7 @@
             "lines": [
               "l1"
             ],
-            "cp": 20,
+            "gold": 20,
             "seller": "npc.npcbroad_man_at_cart"
           }
         },
@@ -15227,7 +15227,7 @@
             "seq": 1,
             "type": "offer.accept",
             "status": "resolved",
-            "quote": "Two silver it is, Joss."
+            "quote": "20 gold it is, Joss."
           }
         },
         {
@@ -15247,7 +15247,7 @@
             "outcome": {
               "kind": "v4",
               "actions": [
-                "1. ACCEPTS the offer — hauling Brast out of the quarry cut on his cart with his horse, after dark, and carting him to the village for 20 cp (2 Silver); he pays Joss Hale.",
+                "1. ACCEPTS the offer — hauling Brast out of the quarry cut on his cart with his horse, after dark, and carting him to the village for 20 gold; he pays Joss Hale.",
                 "2. WORKS digging and pushing the mired cart free for a while (at most 120 minutes; the story decides how long it takes and what it yields). For \"A push for the mired cart\": \"I'll dig, you drive — show me where you need the push.\" is his chosen work action, not an automatic success or completion."
               ],
               "extra": [],
@@ -15256,7 +15256,7 @@
                   "seq": 1,
                   "type": "offer.accept",
                   "status": "resolved",
-                  "quote": "Two silver it is, Joss."
+                  "quote": "20 gold it is, Joss."
                 },
                 {
                   "seq": 2,
@@ -15434,7 +15434,7 @@
               "id": "m.t89.m192.ep",
               "turn": 89,
               "minute": 4072,
-              "text": "the mired cart on the mill road: {pc}: \"\"Two silver it is, Joss. I'll dig, you drive — show me where you need the push.\"\"",
+              "text": "the mired cart on the mill road: {pc}: \"\"20 gold it is, Joss. I'll dig, you drive — show me where you need the push.\"\"",
               "who": [
                 "pc"
               ],
@@ -16338,7 +16338,7 @@
       }
     },
     "154": {
-      "prose": "\"Two silver.\" Ovell said it as if testing the weight, and then nodded once and counted it out onto the desk — two coins, then two more copper set apart — and stopped himself. \"No. Two silver, you said, both jobs. That's what's fair.\" He pushed the two silver across. \"The copper's Brast's notion if you ask him, not mine.\"\n\nBrast, leaning in the doorway, grinned for the first time since the quarry. \"It's robbery, Ovell. Take it.\"\n\nOvell took it, in his own fashion: he wrote two silver in the ledger with a steady hand this time, blotted it, and closed the book. Then he was up and moving, the roundness of him suddenly purposeful, calling across the yard. \"Tam! Leave the counting! Take four men and the spare team out the west gate — wagon twenty paces off the road by the old quarry, one wheel canted. Load what grain's whole and leave the torn. And you go round by the road, not the cut, and if anything with three toes shows itself, you leave it be and come home. Understand? Leave it be!\"\n\nThe boy was already running for the stable side.\n\nOvell came back to the desk and stood with his fists on the ledger, and some of the stiffness went out of his shoulders all at once.\n\n\"The college will hear it was a Mage who brought my carter's son home,\" he said. \"That's worth more than the grain, in this city, if you're minded to work for factors and their like. We get beasts on the roads. We get thieves. We get letters that need carrying and cellars that need walking.\" He rubbed his ink-stained cuffs absently. \"But you've a Guild plate on you already, so I expect you know that better than I do.\"\n\nBrast pushed off the doorway. \"I'm for home,\" he said, to Alaric more than to Ovell. \"You told it plain, Master Mage. I'll not forget it.\" And he was gone past the shrine before Ovell could start on him about the horses.\n\nOvell watched him go, then looked back at Alaric, and there was a ledger-open kind of patience in the look, as if he had more to say if Alaric were staying to hear it.",
+      "prose": "\"20 gold.\" Ovell said it as if testing the weight, and then nodded once and counted it out onto the desk — two coins, then two more copper set apart — and stopped himself. \"No. 20 gold, you said, both jobs. That's what's fair.\" He pushed the 20 gold across. \"The gold's Brast's notion if you ask him, not mine.\"\n\nBrast, leaning in the doorway, grinned for the first time since the quarry. \"It's robbery, Ovell. Take it.\"\n\nOvell took it, in his own fashion: he wrote 20 gold in the ledger with a steady hand this time, blotted it, and closed the book. Then he was up and moving, the roundness of him suddenly purposeful, calling across the yard. \"Tam! Leave the counting! Take four men and the spare team out the west gate — wagon twenty paces off the road by the old quarry, one wheel canted. Load what grain's whole and leave the torn. And you go round by the road, not the cut, and if anything with three toes shows itself, you leave it be and come home. Understand? Leave it be!\"\n\nThe boy was already running for the stable side.\n\nOvell came back to the desk and stood with his fists on the ledger, and some of the stiffness went out of his shoulders all at once.\n\n\"The college will hear it was a Mage who brought my carter's son home,\" he said. \"That's worth more than the grain, in this city, if you're minded to work for factors and their like. We get beasts on the roads. We get thieves. We get letters that need carrying and cellars that need walking.\" He rubbed his ink-stained cuffs absently. \"But you've a Guild plate on you already, so I expect you know that better than I do.\"\n\nBrast pushed off the doorway. \"I'm for home,\" he said, to Alaric more than to Ovell. \"You told it plain, Master Mage. I'll not forget it.\" And he was gone past the shrine before Ovell could start on him about the horses.\n\nOvell watched him go, then looked back at Alaric, and there was a ledger-open kind of patience in the look, as if he had more to say if Alaric were staying to hear it.",
       "answer": {
         "scene": "loc.glassmere.the_mill_yard",
         "expected": {},
@@ -16348,9 +16348,9 @@
             "seq": 1,
             "type": "coin.gift",
             "from": "npc.ovell",
-            "cp": 200,
+            "gold": 200,
             "why": "Payment for finding the stores wagon and bringing Brast home alive, both jobs",
-            "said": "Two silver, you said, both jobs",
+            "said": "20 gold, you said, both jobs",
             "job": "quest.find_the_missing_stores_wagon"
           },
           {
@@ -16401,7 +16401,7 @@
             "scene": null,
             "seq": 7,
             "type": "memory",
-            "text": "Ovell paid two silver for both jobs and says the college will hear it was a Mage who brought the carter's son home — worth more than the grain in this city",
+            "text": "Ovell paid 20 gold for both jobs and says the college will hear it was a Mage who brought the carter's son home — worth more than the grain in this city",
             "who": [
               "npc.ovell",
               "npc.brast"

@@ -2,7 +2,7 @@
  "source": "SillyTavern chat \"Avereth Engine Test v4 - 2026-10-21 00h16m24s274ms\" under 4.3.0-c.6.6.22: messages #0-#10 (the state before the first board read at the Alderwatch hall, avereth records only; swipes, reasoning and API fields left out) and the Board generator answers of that read from the request log: the first answer and its retry (both refused for the Old Crown Catacombs job: \"upper galleries\" names no level) and the answer of the swipe (accepted). No secrets; no request headers.",
  "messages": [
   {
-   "mes": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory\u2014an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding five silver rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 5 Silver`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION \u2014 STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   \u2014 Favored Stats: STR / VIT`\r\n`Mage      \u2014 Favored Stats: INT / WIL`\r\n`Guardian  \u2014 Favored Stats: VIT / WIL`\r\n`Duelist   \u2014 Favored Stats: STR / AGI`\r\n`Ranger    \u2014 Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
+   "mes": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding 50 gold rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 50 gold`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -47,7 +47,7 @@
            "inventory": {
             "small_pouch": 1
            },
-           "coin_cp": 50,
+           "gold": 50,
            "xp": 0,
            "free_points": 0,
            "hp": 80,
@@ -596,7 +596,7 @@
    }
   },
   {
-   "mes": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Arcane Burst (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 6 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 \u00d7 AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 5 Silver\nThe story begins with your next message: write what Alaric does.\n```",
+   "mes": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Arcane Burst (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 6 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.\n```",
    "is_user": false,
    "is_system": true,
    "extra": {
@@ -975,7 +975,7 @@
            "kind": "service",
            "service": "guild_registration",
            "qty": 1,
-           "price_cp": 20
+           "price_gold": 20
           }
          ]
         }
@@ -991,7 +991,7 @@
          "offer": "offer.registration",
          "at": "loc.alderwatch.guild_hall",
          "turn": 4,
-         "price_cp": 20
+         "price_gold": 20
         }
        }
       },
@@ -1011,7 +1011,7 @@
         "outcome": {
          "kind": "v4",
          "actions": [
-          "1. REGISTERS \u2014 pending: the Guild's registration fee is 2 silver (20 cp), one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
+          "1. REGISTERS — pending: the Guild's registration fee is 20 gold, one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
          ],
          "extra": [],
          "resolutions": [
@@ -1059,7 +1059,7 @@
    }
   },
   {
-   "mes": "\"Red,\" the clerk repeated, already pulling a ledger across the counter. \"Fresh face, so I'll say the whole thing once.\"\n\nShe flipped the ledger open and dipped a pen. \"Registration is two silver, one time, and it buys you a standing in the rolls and the right to take contracts off that board there.\" A nod toward the papered notice boards. \"You start at Novice. That's your Guild standing, not how strong you are \u2014 that's a separate thing, your Power Rank, and the measuring stone tells us that, not me. Novice work is what it sounds like. Escorts, deliveries, culling rats out of cellars. It gets better from there.\"\n\nThe pen hovered. \"Two silver, and I write your name in. Do you want it?\"",
+   "mes": "\"Red,\" the clerk repeated, already pulling a ledger across the counter. \"Fresh face, so I'll say the whole thing once.\"\n\nShe flipped the ledger open and dipped a pen. \"Registration is 20 gold, one time, and it buys you a standing in the rolls and the right to take contracts off that board there.\" A nod toward the papered notice boards. \"You start at Novice. That's your Guild standing, not how strong you are — that's a separate thing, your Power Rank, and the measuring stone tells us that, not me. Novice work is what it sounds like. Escorts, deliveries, culling rats out of cellars. It gets better from there.\"\n\nThe pen hovered. \"20 gold, and I write your name in. Do you want it?\"",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -1072,9 +1072,9 @@
         "item": {
          "seq": 2,
          "type": "fact",
-         "s": "Guild registration at Alderwatch costs two silver, one time, and grants standing in the rolls and the right to take contracts from the board",
+         "s": "Guild registration at Alderwatch costs 20 gold, one time, and grants standing in the rolls and the right to take contracts from the board",
          "p": "guild_registration",
-         "o": "two silver"
+         "o": "20 gold"
         },
         "rule": "guild_canon",
         "reason": "the Guild's fees and payouts are the engine's canon, not a fact of the story"
@@ -1149,7 +1149,7 @@
    }
   },
   {
-   "mes": "*I nod and pay the 2 silver before i finish the registration*",
+   "mes": "*I nod and pay the 20 gold before i finish the registration*",
    "is_user": true,
    "is_system": false,
    "extra": {
@@ -1160,8 +1160,8 @@
        "t": "turn.begun",
        "d": {
         "turn": 5,
-        "input_hash": "f3b41429",
-        "input": "*I nod and pay the 2 silver before i finish the registration*"
+        "input_hash": "d6cb73b0",
+        "input": "*I nod and pay the 20 gold before i finish the registration*"
        }
       },
       {
@@ -1180,7 +1180,7 @@
            "l1"
           ],
           "qty": null,
-          "quote": "I nod and pay the 2 silver before i finish the registration"
+          "quote": "I nod and pay the 20 gold before i finish the registration"
          }
         ],
         "dropped": []
@@ -1193,7 +1193,7 @@
         "lines": [
          "l1"
         ],
-        "cp": 20,
+        "gold": 20,
         "seller": "guild"
        }
       },
@@ -1295,7 +1295,7 @@
         "seq": 1,
         "type": "offer.accept",
         "status": "resolved",
-        "quote": "I nod and pay the 2 silver before i finish the registration"
+        "quote": "I nod and pay the 20 gold before i finish the registration"
        }
       },
       {
@@ -1304,7 +1304,7 @@
         "outcome": {
          "kind": "v4",
          "actions": [
-          "1. PAYS \u2014 the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate."
+          "1. PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate."
          ],
          "extra": [],
          "resolutions": [
@@ -1312,7 +1312,7 @@
            "seq": 1,
            "type": "offer.accept",
            "status": "resolved",
-           "quote": "I nod and pay the 2 silver before i finish the registration"
+           "quote": "I nod and pay the 20 gold before i finish the registration"
           }
          ],
          "expected_keys": {},
@@ -1362,7 +1362,7 @@
    }
   },
   {
-   "mes": "The coins crossed the counter, two silver into the clerk's hand, and she wrote the name in a careful hand: *Alaric Red*. The ledger line got a flourish of her pen and a dab of sand to dry the ink.\n\n\"Right. This way, and don't touch anything.\"\n\nShe reached beneath the counter and hauled up a faceted crystal the size of a fist, set in a tarnished brass stand, and put it in front of him. \"Hand on the stone. It reads what you are, not what you say you are.\"\n\nThe crystal was cool under his palm. A flicker of light turned inside it, pale and unhurried, and settled.\n\n\"F,\" she said, reading the facet. \"Lowest band, everyone starts somewhere. That's your Power Rank, nothing to be ashamed of \u2014 it moves when you do.\" She pulled a flat wooden case from under the counter, opened it, and slid a small iron plate across the counter to him. It was the size of a coin but thinner, stamped with the Guild's crossed sword and arrow, and it warmed faintly at his touch. \"Your plate. It knows who you are, so don't lose it \u2014 replacing one costs more than registering did. Show it at any branch and the rolls will vouch for you. Contracts, payouts, all of it goes through that.\"\n\nShe wiped her pen and slid the ledger away. \"You're in, Red. Novice rank, board's over there on the left wall. Anything the clerk's desk has to do \u2014 taking a contract, turning one in \u2014 comes back to me.\"",
+   "mes": "The coins crossed the counter, 20 gold into the clerk's hand, and she wrote the name in a careful hand: *Alaric Red*. The ledger line got a flourish of her pen and a dab of sand to dry the ink.\n\n\"Right. This way, and don't touch anything.\"\n\nShe reached beneath the counter and hauled up a faceted crystal the size of a fist, set in a tarnished brass stand, and put it in front of him. \"Hand on the stone. It reads what you are, not what you say you are.\"\n\nThe crystal was cool under his palm. A flicker of light turned inside it, pale and unhurried, and settled.\n\n\"F,\" she said, reading the facet. \"Lowest band, everyone starts somewhere. That's your Power Rank, nothing to be ashamed of — it moves when you do.\" She pulled a flat wooden case from under the counter, opened it, and slid a small iron plate across the counter to him. It was the size of a coin but thinner, stamped with the Guild's crossed sword and arrow, and it warmed faintly at his touch. \"Your plate. It knows who you are, so don't lose it — replacing one costs more than registering did. Show it at any branch and the rolls will vouch for you. Contracts, payouts, all of it goes through that.\"\n\nShe wiped her pen and slid the ledger away. \"You're in, Red. Novice rank, board's over there on the left wall. Anything the clerk's desk has to do — taking a contract, turning one in — comes back to me.\"",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -1428,7 +1428,7 @@
          "id": "m.t5.m10.ep",
          "turn": 5,
          "minute": 555,
-         "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"*I nod and pay the 2 silver before i finish the registration*\"",
+         "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"*I nod and pay the 20 gold before i finish the registration*\"",
          "who": [
           "pc"
          ],
@@ -1474,7 +1474,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "standard",
-     "payout_cp": 60,
+     "payout_gold": 60,
      "task": "Enter the Old Crown Catacombs and cull the restless skeletons haunting the upper burial galleries so the wardens can resume warden patrols.",
      "desired_end_state": "The restless skeletons in the upper burial galleries of the Old Crown Catacombs are culled and the wardens resume their patrols.",
      "objectives": [
@@ -1508,7 +1508,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "minor",
-     "payout_cp": 40,
+     "payout_gold": 40,
      "task": "Hunt down the feral dog pack that has been dragging hides and offal from the tannery drying rows along the riverbank.",
      "desired_end_state": "The feral dog pack is culled and the tannery drying rows along the riverbank are no longer raided.",
      "objectives": [
@@ -1535,7 +1535,7 @@
      "rank": "Novice",
      "level": 2,
      "qtype": "standard",
-     "payout_cp": 80,
+     "payout_gold": 80,
      "task": "Escort Harl Vetch's grain cart and driver across the Reed Flats road to the Ferry Ford, where wolves have been shadowing wagons at dusk.",
      "desired_end_state": "The grain cart and its driver reach the Ferry Ford safely with the load intact.",
      "objectives": [
@@ -1562,7 +1562,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "minor",
-     "payout_cp": 50,
+     "payout_gold": 50,
      "task": "Carry the Weighhouse's sealed tax ledger satchel to the toll clerk at Millbrook village before the quarter's tally is due.",
      "desired_end_state": "The sealed tax ledger satchel is delivered to the Millbrook toll clerk intact and before the tally due date.",
      "objectives": [
@@ -1589,7 +1589,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "standard",
-     "payout_cp": 70,
+     "payout_gold": 70,
      "task": "Hunt and cull the bog strider colony at the eel-weirs of the Reed Flats so the eel boats can launch safely again.",
      "desired_end_state": "The bog strider colony at the eel-weirs is culled and the eel boats launch again.",
      "objectives": [
@@ -1620,7 +1620,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "standard",
-     "payout_cp": 60,
+     "payout_gold": 60,
      "task": "Enter the Old Crown Catacombs and cull the restless skeletons haunting the upper galleries (Rank F) so the wardens can resume their patrols.",
      "desired_end_state": "The restless skeletons in the upper galleries of the Old Crown Catacombs are culled and the wardens resume their patrols.",
      "objectives": [
@@ -1654,7 +1654,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "minor",
-     "payout_cp": 40,
+     "payout_gold": 40,
      "task": "Hunt down the feral dog pack that has been dragging hides and offal from the tannery drying rows along the riverbank.",
      "desired_end_state": "The feral dog pack is culled and the tannery drying rows along the riverbank are no longer raided.",
      "objectives": [
@@ -1681,7 +1681,7 @@
      "rank": "Novice",
      "level": 2,
      "qtype": "standard",
-     "payout_cp": 80,
+     "payout_gold": 80,
      "task": "Escort Harl Vetch's grain cart and driver across the Reed Flats road to the Ferry Ford, where wolves have been shadowing wagons at dusk.",
      "desired_end_state": "The grain cart and its driver reach the Ferry Ford safely with the load intact.",
      "objectives": [
@@ -1708,7 +1708,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "minor",
-     "payout_cp": 50,
+     "payout_gold": 50,
      "task": "Carry the Weighhouse's sealed tax ledger satchel to the toll clerk at Millbrook village before the quarter's tally is due.",
      "desired_end_state": "The sealed tax ledger satchel is delivered to the Millbrook toll clerk intact and before the tally due date.",
      "objectives": [
@@ -1735,7 +1735,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "standard",
-     "payout_cp": 70,
+     "payout_gold": 70,
      "task": "Hunt and cull the bog strider colony at the eel-weirs of the Reed Flats so the eel boats can launch safely again.",
      "desired_end_state": "The bog strider colony at the eel-weirs is culled and the eel boats launch again.",
      "objectives": [
@@ -1766,7 +1766,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "standard",
-     "payout_cp": 120,
+     "payout_gold": 120,
      "task": "Enter the Old Crown Catacombs and cull the restless skeletons in the upper burial galleries so the wardens can resume interments.",
      "desired_end_state": "The restless skeletons in the upper burial galleries of the Old Crown Catacombs are culled and the wardens resume interments.",
      "objectives": [
@@ -1793,7 +1793,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "minor",
-     "payout_cp": 60,
+     "payout_gold": 60,
      "task": "Hunt down or drive off the feral otterhound pack that has been tearing nets and taking catch at the fish weirs upstream of Alderwatch.",
      "desired_end_state": "The feral otterhound pack at the upstream fish weirs is killed or driven off and the weirs are worked without further losses.",
      "objectives": [
@@ -1820,7 +1820,7 @@
      "rank": "Novice",
      "level": 2,
      "qtype": "standard",
-     "payout_cp": 90,
+     "payout_gold": 90,
      "task": "Escort the grain wagon from Alderwatch's south gate to the Millbrook granary, guarding driver and load against the wolves reported on the mill road.",
      "desired_end_state": "The grain wagon and its driver reach the Millbrook granary safely with the load intact.",
      "objectives": [
@@ -1847,7 +1847,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "minor",
-     "payout_cp": 50,
+     "payout_gold": 50,
      "task": "Carry three crates of fever tonic from Sela Vunt's shop in Alderwatch to the shrine keeper at the Waystone Shrine before the week's end.",
      "desired_end_state": "The three crates of fever tonic are delivered intact to the shrine keeper at the Waystone Shrine.",
      "objectives": [
@@ -1874,7 +1874,7 @@
      "rank": "Novice",
      "level": 1,
      "qtype": "minor",
-     "payout_cp": 40,
+     "payout_gold": 40,
      "task": "Clear the giant rats out of the Tanner's Guild curing cellars and block the hole they are using to get in from the drainage ditch.",
      "desired_end_state": "The giant rats are cleared from the curing cellars and the drainage hole is blocked against further entry.",
      "objectives": [

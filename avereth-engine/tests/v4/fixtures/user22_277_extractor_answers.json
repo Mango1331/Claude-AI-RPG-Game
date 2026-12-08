@@ -73,7 +73,7 @@
      "type": "fact",
      "s": "npc.clerk",
      "p": "registration_fee",
-     "o": "two silver, once"
+     "o": "20 gold, once"
     },
     {
      "seq": 5,
@@ -667,7 +667,7 @@
      "type": "fact",
      "s": "npc.dole",
      "p": "loot",
-     "o": "snapped both goblin spears and took two coppers off the dead goblins' belts"
+     "o": "snapped both goblin spears and took 2 gold off the dead goblins' belts"
     },
     {
      "seq": 3,
@@ -875,7 +875,7 @@
     {
      "seq": 2,
      "type": "memory",
-     "text": "The Palisade Chief went down to Alaric's bolt through fire-split scale; Dole split the spoils fair ÔÇö a copper and a healing draught each ÔÇö and the war-drum below fell silent.",
+     "text": "The Palisade Chief went down to Alaric's bolt through fire-split scale; Dole split the spoils fair ÔÇö 1 gold and a healing draught each ÔÇö and the war-drum below fell silent.",
      "who": [
       "npc.dole",
       "pc"

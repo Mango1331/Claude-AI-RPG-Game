@@ -9,8 +9,8 @@
     "rank": "Novice",
     "level": 1,
     "qtype": "minor",
-    "payout_cp": 60,
-    "reward": "60 cp",
+    "payout_gold": 60,
+    "reward": "60 gold",
     "task": "Deliver the physician's sealed satchel of medicines to the midwife Gretha at Thornhollow hamlet before her fevered patients go without, for no carrier will take the forest road alone this week.",
     "desired_end_state": "The sealed satchel of medicines is delivered unopened to the midwife Gretha at Thornhollow hamlet.",
     "objectives": [

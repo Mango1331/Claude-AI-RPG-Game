@@ -92,7 +92,7 @@
               "obj.slip.clear_the_old_crown_catacombs_level_1": 1,
               "obj.t20.consecrated_tallow_crates": 6
             },
-            "coin_cp": 28,
+            "gold": 28,
             "xp": 0,
             "free_points": 0,
             "hp": 80,
@@ -195,8 +195,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 40,
-          "reward": "40 cp",
+          "payout_gold": 40,
+          "reward": "40 gold",
           "task": "Deliver six crates of consecrated tallow candles to the chapel keeper at the ruined chapel west of the city, where the temple wardens need them for the catacomb stair.",
           "desired_end_state": "The six crates of consecrated tallow candles are delivered intact to the chapel keeper at the ruined chapel west of Alderwatch.",
           "objectives": [
@@ -297,7 +297,7 @@
         },
         {
           "turn": 7,
-          "input": "\"I'm paying,\" I say, and count out two silver."
+          "input": "\"I'm paying,\" I say, and count out 20 gold."
         },
         {
           "turn": 8,
@@ -313,7 +313,7 @@
         },
         {
           "turn": 11,
-          "input": "\"I'll take the handcart,\" I say, and hand over the two copper deposit."
+          "input": "\"I'll take the handcart,\" I say, and hand over the 2 gold deposit."
         },
         {
           "turn": 12,
@@ -1045,7 +1045,7 @@
               "obj.slip.carry_the_wardens_tinctures_to_hollowbrook": 1,
               "obj.t22.crate_of_fever_tinctures": 1
             },
-            "coin_cp": 30,
+            "gold": 30,
             "xp": 0,
             "free_points": 0,
             "hp": 80,
@@ -1164,8 +1164,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 60,
-          "reward": "60 cp",
+          "payout_gold": 60,
+          "reward": "60 gold",
           "task": "Deliver Vell's crate of fever tinctures to the Hollowbrook hamlet healer before the fever there spreads further; the hamlet road crosses open heath where a feral dog pack has been worrying travelers.",
           "desired_end_state": "The crate of fever tinctures is delivered intact to the Hollowbrook healer.",
           "objectives": [
@@ -1287,11 +1287,11 @@
         },
         {
           "turn": 7,
-          "input": "\"Alaric Red.\" I place two silver on the counter."
+          "input": "\"Alaric Red.\" I place 20 gold on the counter."
         },
         {
           "turn": 8,
-          "input": "\"Alaric Red.\" I drop two silver into the fee box's slot."
+          "input": "\"Alaric Red.\" I drop 20 gold into the fee box's slot."
         },
         {
           "turn": 9,

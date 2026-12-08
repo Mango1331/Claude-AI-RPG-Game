@@ -8,8 +8,8 @@
     "rank": "Novice",
     "level": 1,
     "qtype": "minor",
-    "payout_cp": 40,
-    "reward": "40 cp",
+    "payout_gold": 40,
+    "reward": "40 gold",
     "task": "Deliver the chirurgeon's locked case of instruments and bandages to the mill hamlet upstream, where a millwright lies with a crushed leg.",
     "desired_end_state": "The chirurgeon's locked case arrives intact at the mill hamlet and is handed to the millwright's household.",
     "objectives": [

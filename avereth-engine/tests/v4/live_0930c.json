@@ -1,7 +1,7 @@
 {
  "note": "Live run 30.09.2026 22:41 (SillyTavern, Runtime V4, build 4.1.4; docs/INTEGRATION_4_1.md §12): the chat JSONL as the chat stores it. Per player message the interpreter commands the record kept (none for V3-routed messages: the quest acceptance of message 15 was misread as stealth, the combat), per reply the narrator prose and the extractor answer the record kept; the Board generator listings from the quest.created events of message 13; the seed from campaign.started. No request data, no provider data.",
  "seed": 973382073,
- "greeting": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding five silver rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 5 Silver`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
+ "greeting": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding 50 gold rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 50 gold`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
  "creation": [
   "Mage",
   "Arcane Bolt + Flame Lance"
@@ -14,7 +14,7 @@
    "rank": "Novice",
    "level": 1,
    "qtype": "minor",
-   "payout_cp": 60,
+   "payout_gold": 60,
    "task": "Hunt down the three tusked boars that have been breaking into the turnip pens off the Mill Road and put them down before the whole autumn crop is rooted up.",
    "desired_end_state": "The pen-breaking boars are dead and Cotter's turnip fields are safe through harvest.",
    "objectives": [
@@ -57,7 +57,7 @@
    "rank": "Novice",
    "level": 2,
    "qtype": "standard",
-   "payout_cp": 110,
+   "payout_gold": 110,
    "task": "Drive off or kill the swollen mire frogs nesting in the eel-weir sheds on the Reed Flats so the wrights can smoke this season's catch without their stores being fouled.",
    "desired_end_state": "The weir sheds are cleared of mire frogs and the eel-wrights resume smoking their catch.",
    "objectives": [
@@ -100,7 +100,7 @@
    "rank": "Novice",
    "level": 2,
    "qtype": "standard",
-   "payout_cp": 140,
+   "payout_gold": 140,
    "task": "Escort Sela Varn's mule wagon of dyed cloth along the river road to Fenwick Landing and see her factor takes delivery untroubled.",
    "desired_end_state": "The wagon and its cloth arrive at Fenwick Landing and the factor accepts delivery.",
    "objectives": [
@@ -127,7 +127,7 @@
    "rank": "Novice",
    "level": 1,
    "qtype": "minor",
-   "payout_cp": 90,
+   "payout_gold": 90,
    "task": "Deliver Martel's sealed satchel of splints and fever draughts to the overseer at the Greyfell quarry camp before the injured there worsen.",
    "desired_end_state": "The satchel reaches the quarry overseer intact and in time to treat the injured.",
    "objectives": [
@@ -154,7 +154,7 @@
    "rank": "Novice",
    "level": 1,
    "qtype": "minor",
-   "payout_cp": 70,
+   "payout_gold": 70,
    "task": "Hunt down the feral dog pack that has been denning behind the tannery curing sheds and cull it before it takes another hide or bites a worker.",
    "desired_end_state": "The feral pack is culled and the tannery yard is safe for the workers again.",
    "objectives": [
@@ -206,7 +206,7 @@
   },
   {
    "i": 6,
-   "reply": "The road took him down a shallow rise, and Alderwatch grew as he walked — first the wall, grey stone patched in places with darker, newer masonry, then the roofs behind it, then the sound: cart wheels on packed dirt, a dog barking somewhere, the cry of a woman selling early apples.\n\nThe gate stood open. Two guards in the city's colors leaned against the stone, watching traffic with the boredom of men halfway through a shift. One glanced at Alaric's staff and robes, weighed them against the absence of any visible blade, and looked away again. Nobody asked him anything. A carter ahead of him paid a copper for his load of turnips; Alaric passed through for nothing at all, into a street that smelled of horses, bread and river water.\n\nInside, the city opened out. Wide cobbled ways branched off the gate square, signs hanging over shopfronts: a smith, a chandler, a moneychanger with a bright brass scale painted above the door. People moved with the purpose of those who had somewhere to be. Nobody gave him a second look beyond the ordinary one.\n\nHe asked the way once, of a woman scrubbing a doorstep, who jerked her chin down a side lane and went back to her work without a word.\n\nThe Guild hall sat where she'd pointed — a broad stone building with a tall door and a wooden board beside it, nailed over with notices: lost livestock, a reward for wolf scalps, a notice about road tolls past someplace called Hemsford. Through the open door came warm air and noise: voices, the clink of mugs this early, boots on floorboards.\n\nThe interior was long and smoke-darkened, lit by windows high on one wall. A long counter ran along the right, behind it shelves of ledgers and two clerks. On the left wall hung a great board thick with pinned contracts. A dozen or so people were scattered through the room — a table of armed men dicing, a hooded figure drinking alone, a pair of travelers arguing over a map near the hearth.\n\nA clerk behind the counter, a thin man with ink-stained fingers, looked up from his ledger as Alaric approached it.\n\n\"Morning. Registering, or taking work?\"",
+   "reply": "The road took him down a shallow rise, and Alderwatch grew as he walked — first the wall, grey stone patched in places with darker, newer masonry, then the roofs behind it, then the sound: cart wheels on packed dirt, a dog barking somewhere, the cry of a woman selling early apples.\n\nThe gate stood open. Two guards in the city's colors leaned against the stone, watching traffic with the boredom of men halfway through a shift. One glanced at Alaric's staff and robes, weighed them against the absence of any visible blade, and looked away again. Nobody asked him anything. A carter ahead of him paid 1 gold for his load of turnips; Alaric passed through for nothing at all, into a street that smelled of horses, bread and river water.\n\nInside, the city opened out. Wide cobbled ways branched off the gate square, signs hanging over shopfronts: a smith, a chandler, a moneychanger with a bright brass scale painted above the door. People moved with the purpose of those who had somewhere to be. Nobody gave him a second look beyond the ordinary one.\n\nHe asked the way once, of a woman scrubbing a doorstep, who jerked her chin down a side lane and went back to her work without a word.\n\nThe Guild hall sat where she'd pointed — a broad stone building with a tall door and a wooden board beside it, nailed over with notices: lost livestock, a reward for wolf scalps, a notice about road tolls past someplace called Hemsford. Through the open door came warm air and noise: voices, the clink of mugs this early, boots on floorboards.\n\nThe interior was long and smoke-darkened, lit by windows high on one wall. A long counter ran along the right, behind it shelves of ledgers and two clerks. On the left wall hung a great board thick with pinned contracts. A dozen or so people were scattered through the room — a table of armed men dicing, a hooded figure drinking alone, a pair of travelers arguing over a map near the hearth.\n\nA clerk behind the counter, a thin man with ink-stained fingers, looked up from his ledger as Alaric approached it.\n\n\"Morning. Registering, or taking work?\"",
    "answer": {
     "expected": {
      "1": {
@@ -277,7 +277,7 @@
   },
   {
    "i": 8,
-   "reply": "\"Alaric Red.\" The clerk said it back flatly, already pulling a ledger toward himself and wetting his pen. \"One moment.\"\n\nHe flipped to a fresh page and began writing — name, date, a column of small ticks. \"Registration's a one-time fee. Two silver. That puts you on the rolls as Novice, gives you access to the contract board, branch access across the kingdoms — any city with a Guild hall honors the registration.\" He glanced up. \"What you're capable of is a separate matter. Power Rank's measured, not granted. Some of it shows on the contracts you're allowed to take, eventually. You start small either way.\"\n\nThe pen scratched on. \"You'll want to state your Class for the record — whatever it is you do. Helps the desk match you to work. And understand the contract terms before you take one: posted reward's fixed, client bonuses are separate, and proof gets checked at turn-in, not before.\"\n\nHe finished writing, blotted it, and looked at Alaric properly for the first time. Behind him, one of the dice players swore over a bad throw; nobody else was paying attention.\n\n\"Two silver and a mark or a thumbprint at the bottom, and you're a member. Paying?\"",
+   "reply": "\"Alaric Red.\" The clerk said it back flatly, already pulling a ledger toward himself and wetting his pen. \"One moment.\"\n\nHe flipped to a fresh page and began writing — name, date, a column of small ticks. \"Registration's a one-time fee. 20 gold. That puts you on the rolls as Novice, gives you access to the contract board, branch access across the kingdoms — any city with a Guild hall honors the registration.\" He glanced up. \"What you're capable of is a separate matter. Power Rank's measured, not granted. Some of it shows on the contracts you're allowed to take, eventually. You start small either way.\"\n\nThe pen scratched on. \"You'll want to state your Class for the record — whatever it is you do. Helps the desk match you to work. And understand the contract terms before you take one: posted reward's fixed, client bonuses are separate, and proof gets checked at turn-in, not before.\"\n\nHe finished writing, blotted it, and looked at Alaric properly for the first time. Behind him, one of the dice players swore over a bad throw; nobody else was paying attention.\n\n\"20 gold and a mark or a thumbprint at the bottom, and you're a member. Paying?\"",
    "answer": {
     "expected": {},
     "deltas": [
@@ -295,7 +295,7 @@
       "type": "fact",
       "s": "Guild registration",
       "p": "terms",
-      "o": "one-time fee of two silver; grants Novice rank, contract board access, and branch access across the kingdoms; Power Rank is measured separately, not granted"
+      "o": "one-time fee of 20 gold; grants Novice rank, contract board access, and branch access across the kingdoms; Power Rank is measured separately, not granted"
      },
      {
       "seq": 3,
@@ -309,7 +309,7 @@
   },
   {
    "i": 11,
-   "player": "*i pay the 2 Silver and then put my thumppront at the bottom* Im a Mage",
+   "player": "*i pay the 20 gold and then put my thumppront at the bottom* Im a Mage",
    "commands": [
     {
      "seq": 1,
@@ -319,13 +319,13 @@
       "l1"
      ],
      "qty": null,
-     "quote": "i pay the 2 Silver and then put my thumppront at the bottom"
+     "quote": "i pay the 20 gold and then put my thumppront at the bottom"
     }
    ]
   },
   {
    "i": 12,
-   "reply": "The two silver crossed the counter, and the clerk counted them without hurry, swept them into a drawer, and turned the ledger around so Alaric could reach the ink pad — a small black cushion, worn shiny in the middle.\n\n\"Mage,\" he repeated, writing it in. \"Fine. Press it here, hard, and roll it a little. Smudges cost everyone time.\"\n\nThe thumbprint went down dark and complete. The clerk blotted it, closed the ledger, and reached beneath the counter for a small wooden case. Inside, on a bed of felt, lay a thin bronze plate the size of a coin, stamped with the Guild's sigil and a fresh-punched mark.\n\n\"Your plate. Don't lose it — replacement's another fee. That goes with you to any branch.\" He set it on the counter between them, then took from his elbow a squat crystal on a brass stand and slid it to Alaric's side. \"Hand on this. Standard part of registration — it reads your Power Rank, that's all, so the desk knows what you actually are rather than what you say you are. Nothing it keeps. Everybody does it.\"\n\nThe crystal was cool and slightly oily to the touch. It lit from within with a dull amber glow, held it for a breath, and faded.\n\n\"F,\" the clerk said, glancing at the reading, and noted it in the ledger with a small tick. \"Novice rank. That's everyone's start — means you can take Quest Rank F contracts off the board.\" He nodded toward the far wall, where the pinned notices hung in ragged rows. \"Board's over there. Anything at your rank, you bring the slip to me and I'll log it active. Proof checked at turn-in, as I said.\"\n\nHe went back to his ledger. Behind Alaric, the dice players were racking up a new game; the hooded figure by the wall had ordered something warmer.\n\nThe clerk paused, pen still moving. \"Anything else, or are you browsing?\"",
+   "reply": "The 20 gold crossed the counter, and the clerk counted them without hurry, swept them into a drawer, and turned the ledger around so Alaric could reach the ink pad — a small black cushion, worn shiny in the middle.\n\n\"Mage,\" he repeated, writing it in. \"Fine. Press it here, hard, and roll it a little. Smudges cost everyone time.\"\n\nThe thumbprint went down dark and complete. The clerk blotted it, closed the ledger, and reached beneath the counter for a small wooden case. Inside, on a bed of felt, lay a thin bronze plate the size of a coin, stamped with the Guild's sigil and a fresh-punched mark.\n\n\"Your plate. Don't lose it — replacement's another fee. That goes with you to any branch.\" He set it on the counter between them, then took from his elbow a squat crystal on a brass stand and slid it to Alaric's side. \"Hand on this. Standard part of registration — it reads your Power Rank, that's all, so the desk knows what you actually are rather than what you say you are. Nothing it keeps. Everybody does it.\"\n\nThe crystal was cool and slightly oily to the touch. It lit from within with a dull amber glow, held it for a breath, and faded.\n\n\"F,\" the clerk said, glancing at the reading, and noted it in the ledger with a small tick. \"Novice rank. That's everyone's start — means you can take Quest Rank F contracts off the board.\" He nodded toward the far wall, where the pinned notices hung in ragged rows. \"Board's over there. Anything at your rank, you bring the slip to me and I'll log it active. Proof checked at turn-in, as I said.\"\n\nHe went back to his ledger. Behind Alaric, the dice players were racking up a new game; the hooded figure by the wall had ordered something warmer.\n\nThe clerk paused, pen still moving. \"Anything else, or are you browsing?\"",
    "answer": {
     "expected": {},
     "deltas": []
@@ -345,7 +345,7 @@
   },
   {
    "i": 14,
-   "reply": "The Novice section took up the lower half of the board, pinned close together on ragged paper. Alaric read down the column.\n\n**Cull the Gnaw-Hide Boars at the Mill Road Turnips** — client: Harl Cotter, turnip farmer of the Mill Road fields · reward: 60 cp · Hunt down the three tusked boars that have been breaking into the turnip pens off the Mill Road and put them down before the whole autumn crop is rooted up.\n\n**Clear the Mire Frogs from the Eel-Weir Sheds** — client: The Reed Flats Eel-Wrights' Guild · reward: 110 cp · Drive off or kill the swollen mire frogs nesting in the eel-weir sheds on the Reed Flats so the wrights can smoke this season's catch without their stores being fouled.\n\n**Escort the Dyer's Wagon to Fenwick Landing** — client: Mistress Sela Varn, dyer of the Clothmarket · reward: 140 cp · Escort Sela Varn's mule wagon of dyed cloth along the river road to Fenwick Landing and see her factor takes delivery untroubled.\n\n**Carry the Chirurgeon's Satchel to the Quarry Camp** — client: Chirurgeon Odd Martel, Alderwatch lowtown surgery · reward: 90 cp · Deliver Martel's sealed satchel of splints and fever draughts to the overseer at the Greyfell quarry camp before the injured there worsen.\n\n**Thin the Feral Dog Pack at the Tannery Rows** — client: Bram Odo, tannery foreman of the Rows · reward: 70 cp · Hunt down the feral dog pack that has been denning behind the tannery curing sheds and cull it before it takes another hide or bites a worker.\n\nSome of the pins had been pulled and replaced so often the paper around the holes was soft and grey. The boar notice was the oldest; the escort contract looked freshest, its ink barely a day dark.\n\nThe clerk's pen kept scratching behind him. Near the hearth, one of the map-arguing travelers said something sharp about river fords and the other snapped back.",
+   "reply": "The Novice section took up the lower half of the board, pinned close together on ragged paper. Alaric read down the column.\n\n**Cull the Gnaw-Hide Boars at the Mill Road Turnips** — client: Harl Cotter, turnip farmer of the Mill Road fields · reward: 60 gold · Hunt down the three tusked boars that have been breaking into the turnip pens off the Mill Road and put them down before the whole autumn crop is rooted up.\n\n**Clear the Mire Frogs from the Eel-Weir Sheds** — client: The Reed Flats Eel-Wrights' Guild · reward: 110 gold · Drive off or kill the swollen mire frogs nesting in the eel-weir sheds on the Reed Flats so the wrights can smoke this season's catch without their stores being fouled.\n\n**Escort the Dyer's Wagon to Fenwick Landing** — client: Mistress Sela Varn, dyer of the Clothmarket · reward: 140 gold · Escort Sela Varn's mule wagon of dyed cloth along the river road to Fenwick Landing and see her factor takes delivery untroubled.\n\n**Carry the Chirurgeon's Satchel to the Quarry Camp** — client: Chirurgeon Odd Martel, Alderwatch lowtown surgery · reward: 90 gold · Deliver Martel's sealed satchel of splints and fever draughts to the overseer at the Greyfell quarry camp before the injured there worsen.\n\n**Thin the Feral Dog Pack at the Tannery Rows** — client: Bram Odo, tannery foreman of the Rows · reward: 70 gold · Hunt down the feral dog pack that has been denning behind the tannery curing sheds and cull it before it takes another hide or bites a worker.\n\nSome of the pins had been pulled and replaced so often the paper around the holes was soft and grey. The boar notice was the oldest; the escort contract looked freshest, its ink barely a day dark.\n\nThe clerk's pen kept scratching behind him. Near the hearth, one of the map-arguing travelers said something sharp about river fords and the other snapped back.",
    "answer": {
     "expected": {},
     "deltas": [
@@ -373,7 +373,7 @@
   },
   {
    "i": 16,
-   "reply": "The notice came off its pin with a dry tug, and Alaric had it in hand and was back across the floor before anyone by the hearth looked up. The clerk, absorbed in his ledger, started slightly when the slip appeared on the counter in front of him.\n\n\"Hm.\" He took it, held it at arm's length, and squinted at the old paper. \"The boars. Harl Cotter's turnip fields, off the Mill Road.\" He opened the ledger to a fresh line and began copying out the details in a small, cramped hand. \"Sixty copper, posted and fixed. Cotter's been through three of you already this season, mind — the boars come back after dark, and he's lost patience with the lot of you. Don't take it as a slight. He's a turnip farmer with rooted-up fields.\"\n\nHe finished the entry, initialed it, and slid the slip back across with the Guild's stamp pressed into its corner.\n\n\"Contract's active as of now. Proof at turn-in — tusks will do, or Cotter's own mark if he'd rather sign for them alive or dead, his words. You close it at a front desk, this one or any other branch, and the payout comes from the drawer here.\" He dipped his pen again. \"Mill Road's the south road out of the walled gate; fields start past the second mile marker, turnip pens on the east side. You'll smell them before you see them.\"\n\nHe looked up once more. \"That's you logged. Good hunting.\"",
+   "reply": "The notice came off its pin with a dry tug, and Alaric had it in hand and was back across the floor before anyone by the hearth looked up. The clerk, absorbed in his ledger, started slightly when the slip appeared on the counter in front of him.\n\n\"Hm.\" He took it, held it at arm's length, and squinted at the old paper. \"The boars. Harl Cotter's turnip fields, off the Mill Road.\" He opened the ledger to a fresh line and began copying out the details in a small, cramped hand. \"60 gold, posted and fixed. Cotter's been through three of you already this season, mind — the boars come back after dark, and he's lost patience with the lot of you. Don't take it as a slight. He's a turnip farmer with rooted-up fields.\"\n\nHe finished the entry, initialed it, and slid the slip back across with the Guild's stamp pressed into its corner.\n\n\"Contract's active as of now. Proof at turn-in — tusks will do, or Cotter's own mark if he'd rather sign for them alive or dead, his words. You close it at a front desk, this one or any other branch, and the payout comes from the drawer here.\" He dipped his pen again. \"Mill Road's the south road out of the walled gate; fields start past the second mile marker, turnip pens on the east side. You'll smell them before you see them.\"\n\nHe looked up once more. \"That's you logged. Good hunting.\"",
    "answer": {
     "expected": {},
     "deltas": [
@@ -381,7 +381,7 @@
       "seq": 1,
       "type": "quest.detail",
       "quest": "quest.cull_the_gnaw_hide_boars_at_the_mill_road_turnips",
-      "note": "Contract registered and active; payout 60 cp from the Alderwatch drawer. Proof at turn-in: boar tusks, or Harl Cotter's own mark signing for them alive or dead. Cotter has already gone through three adventurers this season; the boars return after dark and he has lost patience.",
+      "note": "Contract registered and active; payout 60 gold from the Alderwatch drawer. Proof at turn-in: boar tusks, or Harl Cotter's own mark signing for them alive or dead. Cotter has already gone through three adventurers this season; the boars return after dark and he has lost patience.",
       "schedule": null
      },
      {

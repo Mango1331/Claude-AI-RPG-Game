@@ -1,7 +1,7 @@
 {
  "note": "Live run 30.09.2026 14:56 (SillyTavern, Runtime V4, build 4.1.1; docs/INTEGRATION_4_1.md §9): the chat JSONL as the chat stores it. Per player message the interpreter commands the record kept (none for V3-routed combat), per reply the narrator prose and the extractor answer the record kept; the Board generator listings from the quest.created events of message 11; the seed from campaign.started. No request data, no provider data.",
  "seed": 3669395026,
- "greeting": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding five silver rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Glassmere, Caelreth`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 5 Silver`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
+ "greeting": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding 50 gold rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Glassmere, Caelreth`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 50 gold`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
  "creation": [
   "Warrior",
   "Heavy Slash + Charge"
@@ -13,7 +13,7 @@
    "rank": "Novice",
    "level": 2,
    "qtype": "standard",
-   "payout_cp": 90,
+   "payout_gold": 90,
    "desired_end_state": "The bog strider colony haunting the eel-weirs of the Reed Flats is culled and the eel boats can launch again without crews being dragged into the shallows.",
    "objectives": [
     {
@@ -55,7 +55,7 @@
    "rank": "Novice",
    "level": 1,
    "qtype": "minor",
-   "payout_cp": 50,
+   "payout_gold": 50,
    "desired_end_state": "The feral dog pack scavenging hides and threatening apprentices along the Tannery Road is driven off or destroyed, and the drying yards are safe again.",
    "objectives": [
     {
@@ -90,7 +90,7 @@
    "rank": "Novice",
    "level": 2,
    "qtype": "standard",
-   "payout_cp": 120,
+   "payout_gold": 120,
    "desired_end_state": "Vetch's madder-dye wagon reaches Ferrybridge Landing intact and on schedule for the river barge, with driver and cargo unharmed.",
    "objectives": [
     {
@@ -116,7 +116,7 @@
    "rank": "Novice",
    "level": 2,
    "qtype": "minor",
-   "payout_cp": 80,
+   "payout_gold": 80,
    "desired_end_state": "A case of febrifuge tincture and bandaging stock arrives at Hollowmere Hamlet's hedge-healer before the marsh fever spreads further.",
    "objectives": [
     {
@@ -151,7 +151,7 @@
    "rank": "Novice",
    "level": 3,
    "qtype": "dangerous",
-   "payout_cp": 160,
+   "payout_gold": 160,
    "desired_end_state": "The ruined toll watchpost on the Thorn Causeway is cleared of the giant marsh frog and its brood squatting in the cellar, so the toll-keeper can reoccupy it before the autumn traffic.",
    "objectives": [
     {
@@ -293,7 +293,7 @@
   },
   {
    "i": 8,
-   "reply": "\"Red. Alaric Red.\" The clerk writes it in the ledger in a small, even hand, then sets the pen down. \"Registration's two silver. One-time fee. That buys you a Guild medallion and your name on the rolls—any branch in the kingdom honors it, not just this one.\"\n\nHe taps the ledger with one stained finger. \"You start at Novice. That's your standing with the Guild, nothing else—it's what contracts you're allowed to take, not how strong you are. New registrations get read on a measuring stone before I hand the medallion over, so we'll know your Power Rank too. Most come in F.\"\n\nFrom the counter's edge he slides a wooden tray of medallions across—flat discs of stamped tin, each on a worn cord.\n\n\"You'll be able to take contracts off that board there at Novice level and below. Payment's posted on each listing; the Guild pays it when you turn in your proof here or at any other branch. Lose the medallion, you pay for a replacement. Die with it, we collect it.\" He says the last without any particular weight, like a man reciting a rule he's said a thousand times.\n\n\"So. Two silver, and your hand on the ledger line. Anything unclear?\"",
+   "reply": "\"Red. Alaric Red.\" The clerk writes it in the ledger in a small, even hand, then sets the pen down. \"Registration's 20 gold. One-time fee. That buys you a Guild medallion and your name on the rolls—any branch in the kingdom honors it, not just this one.\"\n\nHe taps the ledger with one stained finger. \"You start at Novice. That's your standing with the Guild, nothing else—it's what contracts you're allowed to take, not how strong you are. New registrations get read on a measuring stone before I hand the medallion over, so we'll know your Power Rank too. Most come in F.\"\n\nFrom the counter's edge he slides a wooden tray of medallions across—flat discs of stamped tin, each on a worn cord.\n\n\"You'll be able to take contracts off that board there at Novice level and below. Payment's posted on each listing; the Guild pays it when you turn in your proof here or at any other branch. Lose the medallion, you pay for a replacement. Die with it, we collect it.\" He says the last without any particular weight, like a man reciting a rule he's said a thousand times.\n\n\"So. 20 gold, and your hand on the ledger line. Anything unclear?\"",
    "answer": {
     "expected": {},
     "deltas": [
@@ -332,7 +332,7 @@
   },
   {
    "i": 9,
-   "player": "*i nod and pay the 2 silver. i then put my hand on the ledger line*",
+   "player": "*i nod and pay the 20 gold. i then put my hand on the ledger line*",
    "commands": [
     {
      "seq": 1,
@@ -342,7 +342,7 @@
       "l1"
      ],
      "qty": null,
-     "quote": "i nod and pay the 2 silver"
+     "quote": "i nod and pay the 20 gold"
     },
     {
      "seq": 2,
@@ -353,7 +353,7 @@
   },
   {
    "i": 10,
-   "reply": "The clerk counts the two silver into a lockbox beneath the counter, then turns the ledger toward Alaric and holds out the pen. The ink is thick and brownish; the line waits beneath the last entry, a farmhand named Dorrit Vane registered three days prior.\n\nAlaric signs. The clerk blots it with a square of sand, reads it back once, and nods.\n\n\"Measuring stone's through there.\" He lifts a hinged flap in the counter and jerks his chin toward a side room, its door standing open.\n\nThe room is small and cold, windowless, lit by an oil lamp. A slab of cloudy crystal the size of a grave marker stands upright in a wooden frame, its base worn smooth by years of palms. \"Flat hand on the stone, hold still. It reads your body's Rank, not your Guild standing—like I said, most come out F. Don't be disappointed if it's nothing dramatic.\"\n\nAlaric presses his palm to the crystal. It is colder than the room, and for a heartbeat the cloudiness inside it stirs, a pale glow gathering beneath the surface before settling into a steady, faint luminescence—dim and even, the color of moonlit frost.\n\nThe clerk glances at the slab, then at a small brass gauge set into the frame's base, and makes a note on a slip of paper.\n\n\"F,\" he says. \"Base stage, ordinary measure. Nothing wrong with that—every S-rank in the kingdom started somewhere on this stone.\"\n\nBack in the main hall, he takes one tin medallion from the tray, threads on its cord, and holds it out across the counter. The stamp is fresh: a sword crossed with a bow, and the letter N beneath.\n\n\"Alaric Red, Novice, Glassmere branch. Congratulations.\" He returns to his ledger, pen already moving. \"Notice board's behind you if you want work. Read the listing and the Quest Rank before you take anything—contract's active the moment I stamp it.\"",
+   "reply": "The clerk counts the 20 gold into a lockbox beneath the counter, then turns the ledger toward Alaric and holds out the pen. The ink is thick and brownish; the line waits beneath the last entry, a farmhand named Dorrit Vane registered three days prior.\n\nAlaric signs. The clerk blots it with a square of sand, reads it back once, and nods.\n\n\"Measuring stone's through there.\" He lifts a hinged flap in the counter and jerks his chin toward a side room, its door standing open.\n\nThe room is small and cold, windowless, lit by an oil lamp. A slab of cloudy crystal the size of a grave marker stands upright in a wooden frame, its base worn smooth by years of palms. \"Flat hand on the stone, hold still. It reads your body's Rank, not your Guild standing—like I said, most come out F. Don't be disappointed if it's nothing dramatic.\"\n\nAlaric presses his palm to the crystal. It is colder than the room, and for a heartbeat the cloudiness inside it stirs, a pale glow gathering beneath the surface before settling into a steady, faint luminescence—dim and even, the color of moonlit frost.\n\nThe clerk glances at the slab, then at a small brass gauge set into the frame's base, and makes a note on a slip of paper.\n\n\"F,\" he says. \"Base stage, ordinary measure. Nothing wrong with that—every S-rank in the kingdom started somewhere on this stone.\"\n\nBack in the main hall, he takes one tin medallion from the tray, threads on its cord, and holds it out across the counter. The stamp is fresh: a sword crossed with a bow, and the letter N beneath.\n\n\"Alaric Red, Novice, Glassmere branch. Congratulations.\" He returns to his ledger, pen already moving. \"Notice board's behind you if you want work. Read the listing and the Quest Rank before you take anything—contract's active the moment I stamp it.\"",
    "answer": {
     "expected": {},
     "deltas": [
@@ -395,7 +395,7 @@
   },
   {
    "i": 12,
-   "reply": "The Novice board is a door-sized expanse of cork and old nail holes, papers pinned two and three deep. Alaric brushes a hanging corner aside and reads what's currently posted.\n\n**Bog Striders in the Reed Flats**\n*Client: Eelmongers' Walk Cooperative · Reward: 90 cp*\nThe bog strider colony haunting the eel-weirs of the Reed Flats is culled and the eel boats can launch again without crews being dragged into the shallows.\n\n**Feral Hounds at the Tannery Road**\n*Client: Marla Ostrow, tanner · Reward: 50 cp*\nThe feral dog pack scavenging hides and threatening apprentices along the Tannery Road is driven off or destroyed, and the drying yards are safe again.\n\n**Wagon Escort to Ferrybridge Landing**\n*Client: Halden Vetch, dyer · Reward: 120 cp*\nVetch's madder-dye wagon reaches Ferrybridge Landing intact and on schedule for the river barge, with driver and cargo unharmed.\n\n**Medicine Run to Hollowmere Hamlet**\n*Client: Physician's Hall of Glassmere · Reward: 80 cp*\nA case of febrifuge tincture and bandaging stock arrives at Hollowmere Hamlet's hedge-healer before the marsh fever spreads further.\n\n**Clear the Old Watchpost at Thorn Causeway**\n*Client: Causeway Toll-Keeper Brant · Reward: 160 cp*\nThe ruined toll watchpost on the Thorn Causeway is cleared of the giant marsh frog and its brood squatting in the cellar, so the toll-keeper can reoccupy it before the autumn traffic.\n\nEach carries a small stamped mark at the bottom: Novice, all five. Behind Alaric, the dice players argue over a throw; the clerk's pen scratches on, unhurried.",
+   "reply": "The Novice board is a door-sized expanse of cork and old nail holes, papers pinned two and three deep. Alaric brushes a hanging corner aside and reads what's currently posted.\n\n**Bog Striders in the Reed Flats**\n*Client: Eelmongers' Walk Cooperative · Reward: 90 gold*\nThe bog strider colony haunting the eel-weirs of the Reed Flats is culled and the eel boats can launch again without crews being dragged into the shallows.\n\n**Feral Hounds at the Tannery Road**\n*Client: Marla Ostrow, tanner · Reward: 50 gold*\nThe feral dog pack scavenging hides and threatening apprentices along the Tannery Road is driven off or destroyed, and the drying yards are safe again.\n\n**Wagon Escort to Ferrybridge Landing**\n*Client: Halden Vetch, dyer · Reward: 120 gold*\nVetch's madder-dye wagon reaches Ferrybridge Landing intact and on schedule for the river barge, with driver and cargo unharmed.\n\n**Medicine Run to Hollowmere Hamlet**\n*Client: Physician's Hall of Glassmere · Reward: 80 gold*\nA case of febrifuge tincture and bandaging stock arrives at Hollowmere Hamlet's hedge-healer before the marsh fever spreads further.\n\n**Clear the Old Watchpost at Thorn Causeway**\n*Client: Causeway Toll-Keeper Brant · Reward: 160 gold*\nThe ruined toll watchpost on the Thorn Causeway is cleared of the giant marsh frog and its brood squatting in the cellar, so the toll-keeper can reoccupy it before the autumn traffic.\n\nEach carries a small stamped mark at the bottom: Novice, all five. Behind Alaric, the dice players argue over a throw; the clerk's pen scratches on, unhurried.",
    "answer": {
     "expected": {},
     "deltas": [
@@ -421,7 +421,7 @@
   },
   {
    "i": 14,
-   "reply": "\"Reed Flats,\" the clerk says, taking the listing from Alaric's hand. He reads it over his spectacles, then pulls a fresh sheet from a drawer and copies out the contract in the same small, even hand: client, reward, the terms as posted. \"Eelmongers' Walk Cooperative. Ninety copper, paid here when you bring proof.\"\n\nThe pen moves down the page. He stamps it, blots it, and holds the slip out. \"Colony means more than one. Locals confirm the work's done before the Guild pays—coop steward at the Walk inspects the site and signs. Don't burn the weirs down to get at them; the client wants eel boats launching, not a rebuild.\"\n\nHe slides the ledger around and logs the entry while Alaric takes the slip. \"South road out of the city, then the causeway track past the saltmeadows. An hour and a half's walk, longer if the mud's wet. Ask for Steward Oss at the Eelmongers' Walk—he'll point you at the worst of the weirs.\"\n\nThe stamp is already back in its ink. \"Contract's active. Good hunting.\"",
+   "reply": "\"Reed Flats,\" the clerk says, taking the listing from Alaric's hand. He reads it over his spectacles, then pulls a fresh sheet from a drawer and copies out the contract in the same small, even hand: client, reward, the terms as posted. \"Eelmongers' Walk Cooperative. 90 gold, paid here when you bring proof.\"\n\nThe pen moves down the page. He stamps it, blots it, and holds the slip out. \"Colony means more than one. Locals confirm the work's done before the Guild pays—coop steward at the Walk inspects the site and signs. Don't burn the weirs down to get at them; the client wants eel boats launching, not a rebuild.\"\n\nHe slides the ledger around and logs the entry while Alaric takes the slip. \"South road out of the city, then the causeway track past the saltmeadows. An hour and a half's walk, longer if the mud's wet. Ask for Steward Oss at the Eelmongers' Walk—he'll point you at the worst of the weirs.\"\n\nThe stamp is already back in its ink. \"Contract's active. Good hunting.\"",
    "answer": {
     "expected": {},
     "deltas": [
@@ -436,7 +436,7 @@
       "seq": 2,
       "type": "quest.detail",
       "quest": "quest.bog_striders_in_the_reed_flats",
-      "note": "Client is the Eelmongers' Walk Cooperative; 90 copper paid at the Guild hall on proof. Locals (coop steward Steward Oss at the Eelmongers' Walk) must confirm the work is done and inspect/sign the site before payment. Do not burn the weirs; the client wants eel boats launching, not a rebuild. Route: south road out of Glassmere, then the causeway track past the saltmeadows, about an hour and a half's walk (longer if the mud is wet). Ask for Steward Oss to find the worst of the weirs.",
+      "note": "Client is the Eelmongers' Walk Cooperative; 90 gold paid at the Guild hall on proof. Locals (coop steward Steward Oss at the Eelmongers' Walk) must confirm the work is done and inspect/sign the site before payment. Do not burn the weirs; the client wants eel boats launching, not a rebuild. Route: south road out of Glassmere, then the causeway track past the saltmeadows, about an hour and a half's walk (longer if the mud is wet). Ask for Steward Oss to find the worst of the weirs.",
       "schedule": null
      },
      {

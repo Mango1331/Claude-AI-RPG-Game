@@ -1,7 +1,7 @@
 {
  "note": "Live run 30.09.2026 06:34 (SillyTavern, Runtime V4, build 4.0.8 of the ChatGPT experiment branch; docs/INTEGRATION_4_1.md): the chat JSONL as the chat stores it (Branch #1, the run the event export belongs to). Per player message the interpreter commands the record kept (none for V3-routed combat), per reply the narrator prose and the extractor answer the record kept; the Board generator listings from the quest.created events of message 13; the seed from campaign.started. No request data, no provider data.",
  "seed": 980955136,
- "greeting": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding five silver rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Tidecross, Solmere`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 5 Silver`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
+ "greeting": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding 50 gold rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Tidecross, Solmere`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 50 gold`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
  "creation": [
   "Warrior",
   "Heavy Slash + Quick Slash"
@@ -13,7 +13,7 @@
    "rank": "Novice",
    "level": 2,
    "qtype": "standard",
-   "payout_cp": 80,
+   "payout_gold": 80,
    "desired_end_state": "The pack of bog hounds that has been dragging fish and mauling dockhands off the eastern reedwalks is killed or driven off, and the docks are safe to work at dawn.",
    "objectives": [
     {
@@ -48,7 +48,7 @@
    "rank": "Novice",
    "level": 3,
    "qtype": "standard",
-   "payout_cp": 120,
+   "payout_gold": 120,
    "desired_end_state": "The old barrow beside the Saltway is cleared of the skeletons stirring within it, so carters stop refusing to camp in its shadow.",
    "objectives": [
     {
@@ -90,7 +90,7 @@
    "rank": "Novice",
    "level": 2,
    "qtype": "standard",
-   "payout_cp": 90,
+   "payout_gold": 90,
    "desired_end_state": "Aldsa's wool cart reaches Millbrook hamlet with her driver and flock-hand unharmed; wolves have been sighted along the river road and she wants armed company for the trip.",
    "objectives": [
     {
@@ -109,7 +109,7 @@
    "rank": "Novice",
    "level": 1,
    "qtype": "minor",
-   "payout_cp": 40,
+   "payout_gold": 40,
    "desired_end_state": "A sealed satchel of feverfew tincture and clean bandages reaches the keeper of the Gullspit light before the week's storm, as his wife lies fevered and the keeper cannot leave the light.",
    "objectives": [
     {
@@ -144,7 +144,7 @@
    "rank": "Novice",
    "level": 2,
    "qtype": "standard",
-   "payout_cp": 70,
+   "payout_gold": 70,
    "desired_end_state": "The marsh cats preying on the cooperative's tending crews are driven off or culled, and the beds can be worked without posting a watch.",
    "objectives": [
     {
@@ -262,7 +262,7 @@
   },
   {
    "i": 8,
-   "reply": "The hall smelled of lamp oil and wet leather. A woman behind the counter looked up from a ledger — mid-forties, grey streaking her braided hair, a quill tucked behind one ear. She set her stylus down in the book's gutter.\n\n\"Registration,\" she repeated. \"Right. This'll take a few minutes.\"\n\nShe pulled a fresh sheet toward her and dipped the quill.\n\n\"Name as you want it written. Alaric Red — spelling?\" She wrote it as he confirmed, narrating as she went in a bored, practised rhythm. \"Human, eighteen. Any prior Guild membership with another branch? No? Fine. First registration is one-time, two silver. That covers your tin tag, your entry in the branch rolls, and the shares of the rolls any Solmere branch keeps with us. You start at Novice. Quest Ranks you can take run Novice and below until you've built a record.\"\n\nShe tapped the ledger with the quill's feather end.\n\n\"Two things people get wrong, so hear me out. Your Guild Rank is paperwork. It's what we trust you with. Your Power Rank is what you actually are — there's a reading stone in the back room, we test every new member before the tag's cut. Don't confuse the two in front of veterans, they'll laugh at you.\"\n\nShe turned the ledger around and slid it across with a stub of charcoal pencil tied to a string.\n\n\"Sign there. And the two silver whenever you're ready — I can't cut the tag before it's paid.\"",
+   "reply": "The hall smelled of lamp oil and wet leather. A woman behind the counter looked up from a ledger — mid-forties, grey streaking her braided hair, a quill tucked behind one ear. She set her stylus down in the book's gutter.\n\n\"Registration,\" she repeated. \"Right. This'll take a few minutes.\"\n\nShe pulled a fresh sheet toward her and dipped the quill.\n\n\"Name as you want it written. Alaric Red — spelling?\" She wrote it as he confirmed, narrating as she went in a bored, practised rhythm. \"Human, eighteen. Any prior Guild membership with another branch? No? Fine. First registration is one-time, 20 gold. That covers your tin tag, your entry in the branch rolls, and the shares of the rolls any Solmere branch keeps with us. You start at Novice. Quest Ranks you can take run Novice and below until you've built a record.\"\n\nShe tapped the ledger with the quill's feather end.\n\n\"Two things people get wrong, so hear me out. Your Guild Rank is paperwork. It's what we trust you with. Your Power Rank is what you actually are — there's a reading stone in the back room, we test every new member before the tag's cut. Don't confuse the two in front of veterans, they'll laugh at you.\"\n\nShe turned the ledger around and slid it across with a stub of charcoal pencil tied to a string.\n\n\"Sign there. And the 20 gold whenever you're ready — I can't cut the tag before it's paid.\"",
    "answer": {
     "expected": {},
     "deltas": [
@@ -295,7 +295,7 @@
       "type": "fact",
       "s": "Tidecross Guild registration",
       "p": "fee",
-      "o": "one-time two silver (20 cp), covering tin tag, branch rolls entry, and roll shares with other Solmere branches"
+      "o": "one-time 20 gold, covering tin tag, branch rolls entry, and roll shares with other Solmere branches"
      },
      {
       "seq": 4,
@@ -316,7 +316,7 @@
   },
   {
    "i": 9,
-   "player": "*I sign and then i pay the 2 silver*",
+   "player": "*I sign and then i pay the 20 gold*",
    "commands": [
     {
      "seq": 1,
@@ -328,13 +328,13 @@
      "type": "offer.accept",
      "offer": "offer.registration",
      "lines": null,
-     "quote": "then i pay the 2 silver"
+     "quote": "then i pay the 20 gold"
     }
    ]
   },
   {
    "i": 10,
-   "reply": "She counted the two silver, bit one out of old habit, and dropped both into a lockbox under the counter.\n\n\"Alaric Red, Novice, paid in full.\" The quill scratched. Then she pushed back from the counter and lifted a hinged flap in its side. \"Back room. Reading stone. I'm not cutting the tag until you've been measured, so you might as well come now.\"\n\nThe back room was smaller, colder, lit by one high window. A floor-standing crystal the height of a man sat on a stone plinth, cloudy at the base and clear toward the top, its surface dusted except for a patch at chest height worn smooth by years of palms.\n\n\"Hand on the flat, hold still, count to five,\" she said, arms crossed. \"It reads what you are. Doesn't hurt, doesn't bite, and no, squeezing harder doesn't change the answer.\"\n\nAlaric pressed his palm to the smooth patch. The cloud at the crystal's base stirred, swirled, and climbed — then settled into a dull, even glow that stopped a hand's width above the plinth's lowest band.\n\n\"F,\" she said. \"Fresh-stone F, too, not a dim one. Common as bread at that stage, so don't let it go to your head.\" She pulled a small tin plate from a drawer and stamped it against a punch block — one hard strike of her heel of hand. \"Alaric Red, Novice. Branch of Tidecross. Keep it on you at any Guild counter; lose it and it's a silver to replace.\"\n\nShe held the plate out across her palm.",
+   "reply": "She counted the 20 gold, bit one out of old habit, and dropped both into a lockbox under the counter.\n\n\"Alaric Red, Novice, paid in full.\" The quill scratched. Then she pushed back from the counter and lifted a hinged flap in its side. \"Back room. Reading stone. I'm not cutting the tag until you've been measured, so you might as well come now.\"\n\nThe back room was smaller, colder, lit by one high window. A floor-standing crystal the height of a man sat on a stone plinth, cloudy at the base and clear toward the top, its surface dusted except for a patch at chest height worn smooth by years of palms.\n\n\"Hand on the flat, hold still, count to five,\" she said, arms crossed. \"It reads what you are. Doesn't hurt, doesn't bite, and no, squeezing harder doesn't change the answer.\"\n\nAlaric pressed his palm to the smooth patch. The cloud at the crystal's base stirred, swirled, and climbed — then settled into a dull, even glow that stopped a hand's width above the plinth's lowest band.\n\n\"F,\" she said. \"Fresh-stone F, too, not a dim one. Common as bread at that stage, so don't let it go to your head.\" She pulled a small tin plate from a drawer and stamped it against a punch block — one hard strike of her heel of hand. \"Alaric Red, Novice. Branch of Tidecross. Keep it on you at any Guild counter; lose it and it's 10 gold to replace.\"\n\nShe held the plate out across her palm.",
    "answer": {
     "expected": {},
     "deltas": [
@@ -371,7 +371,7 @@
       "type": "fact",
       "s": "Guild plate replacement",
       "p": "costs",
-      "o": "1 silver"
+      "o": "10 gold"
      },
      {
       "seq": 5,
@@ -402,7 +402,7 @@
   },
   {
    "i": 14,
-   "reply": "The Novice board hung on the wall beside the great notice board, smaller, its parchment fresher. A few names were chalked in a corner column beside two of the postings — taken, but not yet closed.\n\n**Bog Hounds at the Reed Docks** — client: Harbormaster Ondra Vell, Tidecross Reed Docks · reward: 80 cp\nThe pack of bog hounds that has been dragging fish and mauling dockhands off the eastern reedwalks is killed or driven off, and the docks are safe to work at dawn.\n\n**Clear the Gnawed Barrow** — client: Warden of Ways, Solmere Road Trust · reward: 120 cp\nThe old barrow beside the Saltway is cleared of the skeletons stirring within it, so carters stop refusing to camp in its shadow.\n\n**Shepherd Cart to Millbrook** — client: Aldsa Corren, wool factor · reward: 90 cp\nAldsa's wool cart reaches Millbrook hamlet with her driver and flock-hand unharmed; wolves have been sighted along the river road and she wants armed company for the trip.\n\n**Feverfew to the Lighthouse Keeper** — client: Mistress Ennet, herbalist of Brack Lane · reward: 40 cp\nA sealed satchel of feverfew tincture and clean bandages reaches the keeper of the Gullspit light before the week's storm, as his wife lies fevered and the keeper cannot leave the light.\n\n**Drive the Marsh Cats from the Oyster Beds** — client: Oyster Bed Cooperative of Tidecross · reward: 70 cp\nThe marsh cats preying on the cooperative's tending crews are driven off or culled, and the beds can be worked without posting a watch.\n\nThe chalked corner marked the barrow and the reed docks as spoken for. Behind the counter, the clerk's quill scratched on. At the nearest long table, two weathered men argued over dice, ignoring everything else.",
+   "reply": "The Novice board hung on the wall beside the great notice board, smaller, its parchment fresher. A few names were chalked in a corner column beside two of the postings — taken, but not yet closed.\n\n**Bog Hounds at the Reed Docks** — client: Harbormaster Ondra Vell, Tidecross Reed Docks · reward: 80 gold\nThe pack of bog hounds that has been dragging fish and mauling dockhands off the eastern reedwalks is killed or driven off, and the docks are safe to work at dawn.\n\n**Clear the Gnawed Barrow** — client: Warden of Ways, Solmere Road Trust · reward: 120 gold\nThe old barrow beside the Saltway is cleared of the skeletons stirring within it, so carters stop refusing to camp in its shadow.\n\n**Shepherd Cart to Millbrook** — client: Aldsa Corren, wool factor · reward: 90 gold\nAldsa's wool cart reaches Millbrook hamlet with her driver and flock-hand unharmed; wolves have been sighted along the river road and she wants armed company for the trip.\n\n**Feverfew to the Lighthouse Keeper** — client: Mistress Ennet, herbalist of Brack Lane · reward: 40 gold\nA sealed satchel of feverfew tincture and clean bandages reaches the keeper of the Gullspit light before the week's storm, as his wife lies fevered and the keeper cannot leave the light.\n\n**Drive the Marsh Cats from the Oyster Beds** — client: Oyster Bed Cooperative of Tidecross · reward: 70 gold\nThe marsh cats preying on the cooperative's tending crews are driven off or culled, and the beds can be worked without posting a watch.\n\nThe chalked corner marked the barrow and the reed docks as spoken for. Behind the counter, the clerk's quill scratched on. At the nearest long table, two weathered men argued over dice, ignoring everything else.",
    "answer": {
     "expected": {},
     "deltas": [
@@ -500,7 +500,7 @@
   },
   {
    "i": 18,
-   "reply": "\"The shepherd cart. Fine.\" She took the parchment, dipped the quill, and wrote his name into the ledger with the ease of someone who did forty of these a week. \"Alaric Red, Novice, active on it. Nobody else can chalk it now.\"\n\nShe stamped the bottom edge, tore off a slim contract slip, and held it out with the parchment.\n\n\"Client's Aldsa Corren, wool factor. Her yard's off Cordwainer Row — follow the smell of lanolin, you'll find it. Cart rolls when it's loaded, and she's usually loading by midmorning, so don't dawdle.\" The quill went back behind her ear. \"You'll be walking beside her driver and the flock-hand. They know the road; you're the sword, not the guide. And the ninety copper's the Guild's, not theirs — they don't pay you a thing, so don't stand in her yard with your hand out.\"\n\nShe was already reaching for the next paper in her stack.\n\n\"Proof's simple enough. Driver sees you safe to Millbrook, hamlet confirms you came in with the cart, you bring the slip back here. Any Guild counter closes it.\" A flick of her eyes toward the door. \"Wolves on the river road have been mostly a sighting so far, not a mauling. Keep it that way and it's the easiest ninety copper on that board.\"\n\nBehind him, the dice clattered again, and the one-armed sweeper worked his broom at a fresh drag of mud someone had tracked in.",
+   "reply": "\"The shepherd cart. Fine.\" She took the parchment, dipped the quill, and wrote his name into the ledger with the ease of someone who did forty of these a week. \"Alaric Red, Novice, active on it. Nobody else can chalk it now.\"\n\nShe stamped the bottom edge, tore off a slim contract slip, and held it out with the parchment.\n\n\"Client's Aldsa Corren, wool factor. Her yard's off Cordwainer Row — follow the smell of lanolin, you'll find it. Cart rolls when it's loaded, and she's usually loading by midmorning, so don't dawdle.\" The quill went back behind her ear. \"You'll be walking beside her driver and the flock-hand. They know the road; you're the sword, not the guide. And the ninety gold's the Guild's, not theirs — they don't pay you a thing, so don't stand in her yard with your hand out.\"\n\nShe was already reaching for the next paper in her stack.\n\n\"Proof's simple enough. Driver sees you safe to Millbrook, hamlet confirms you came in with the cart, you bring the slip back here. Any Guild counter closes it.\" A flick of her eyes toward the door. \"Wolves on the river road have been mostly a sighting so far, not a mauling. Keep it that way and it's the easiest 90 gold on that board.\"\n\nBehind him, the dice clattered again, and the one-armed sweeper worked his broom at a fresh drag of mud someone had tracked in.",
    "answer": {
     "expected": {},
     "deltas": [
@@ -517,7 +517,7 @@
       "seq": 2,
       "type": "quest.detail",
       "quest": "quest.shepherd_cart_to_millbrook",
-      "note": "Client is Aldsa Corren, wool factor; her yard is off Cordwainer Row in Tidecross (follow the smell of lanolin). Cart rolls when loaded, usually loading by midmorning. Alaric walks beside her driver and flock-hand as the sword, not the guide. The 90 cp is the Guild's payout, not the client's. Proof: driver sees him safe to Millbrook, hamlet confirms he came in with the cart, return the slip to any Guild counter.",
+      "note": "Client is Aldsa Corren, wool factor; her yard is off Cordwainer Row in Tidecross (follow the smell of lanolin). Cart rolls when loaded, usually loading by midmorning. Alaric walks beside her driver and flock-hand as the sword, not the guide. The 90 gold is the Guild's payout, not the client's. Proof: driver sees him safe to Millbrook, hamlet confirms he came in with the cart, return the slip to any Guild counter.",
       "schedule": "cart usually loading by midmorning"
      },
      {
@@ -1620,7 +1620,7 @@
   },
   {
    "i": 62,
-   "reply": "\"Let's see it, then.\"\n\nShe took the slip across the scarred oak and read it properly — not a glance, but line by line, the way of someone who had caught plenty of creative honesty in her time. The Guild plate. The contract number. Aldsa Corren's heavy ledger hand and the note beneath it: *delivered whole, flock and man both.*\n\n\"Ford Narrows stretch,\" she said. It wasn't quite a question, and her eyes had already answered it by way of the dried blood on his armor. She turned to the ledger on the counter, ran a finger down a column, and set a mark against the contract with two strokes of the quill. \"Shepherd Cart to Millbrook, closed. Wolf activity on that road's been the topic of the board for a fortnight, so you've done somebody a service.\"\n\nShe counted the payout out of the drawer behind her — copper, stacked and pushed across the oak to him. Ninety copper, honest and plain.\n\n\"That's the Guild's portion, all of it. Anything beyond's between you and the client, and the client's a wool farmer, so I'd not hold my breath.\" She set the quill back behind her ear and looked at him properly for the first time, taking in the plate at his belt again. \"First contract closed, is it? The board's got standing work if you're staying in the city tonight — vermin, deliveries, the usual. Nothing worth bleeding over at your standing yet.\"\n\nShe glanced once more at the state of him. \"Though you look like you've been bleeding plenty already today. There's a physicker two doors down, if the wolves got deeper than the armor.\"",
+   "reply": "\"Let's see it, then.\"\n\nShe took the slip across the scarred oak and read it properly — not a glance, but line by line, the way of someone who had caught plenty of creative honesty in her time. The Guild plate. The contract number. Aldsa Corren's heavy ledger hand and the note beneath it: *delivered whole, flock and man both.*\n\n\"Ford Narrows stretch,\" she said. It wasn't quite a question, and her eyes had already answered it by way of the dried blood on his armor. She turned to the ledger on the counter, ran a finger down a column, and set a mark against the contract with two strokes of the quill. \"Shepherd Cart to Millbrook, closed. Wolf activity on that road's been the topic of the board for a fortnight, so you've done somebody a service.\"\n\nShe counted the payout out of the drawer behind her — gold, stacked and pushed across the oak to him. 90 gold, honest and plain.\n\n\"That's the Guild's portion, all of it. Anything beyond's between you and the client, and the client's a wool farmer, so I'd not hold my breath.\" She set the quill back behind her ear and looked at him properly for the first time, taking in the plate at his belt again. \"First contract closed, is it? The board's got standing work if you're staying in the city tonight — vermin, deliveries, the usual. Nothing worth bleeding over at your standing yet.\"\n\nShe glanced once more at the state of him. \"Though you look like you've been bleeding plenty already today. There's a physicker two doors down, if the wolves got deeper than the armor.\"",
    "answer": {
     "expected": {},
     "deltas": [
@@ -1636,7 +1636,7 @@
       "type": "fact",
       "s": "quest.shepherd_cart_to_millbrook",
       "p": "payout",
-      "o": "90 copper counted out and pushed across the counter as the Guild's portion"
+      "o": "90 gold counted out and pushed across the counter as the Guild's portion"
      },
      {
       "seq": 3,
@@ -1661,10 +1661,10 @@
      "seq": 1,
      "type": "take",
      "object": {
-      "new": "copper"
+      "new": "gold"
      },
      "qty": null,
-     "quote": "i nod and take the copper"
+     "quote": "i nod and take the gold"
     },
     {
      "seq": 2,
@@ -1678,7 +1678,7 @@
   },
   {
    "i": 64,
-   "reply": "The copper went into the pouch with the rest, and the door of the Guild hall gave onto the evening street. Two doors down the physicker's lamp was burning, but the wounds could wait; hunger could not.\n\nThe first tavern he found was the Drowned Eel, a low timbered place near the fish market with a painted sign whose eel had drowned convincingly enough. Inside it was warm and thick with cooking smoke and ale breath. Perhaps a dozen people: two rivermen arguing over dice, a pair of porters with their boots off, an old man asleep sitting up in the corner by the fire. Nobody looked at him longer than a stranger warrants — a swordsman with bloody armor was the sort of thing Tidecross saw every week.\n\nHe took a corner table, back to the wall, and the bench creaked under the armor's weight as he sat. The wood was sticky under his forearm. Someone's names and a rude drawing were carved into it, old and softened by hands.\n\nA serving girl came by with a rag over her shoulder and a tankard in each hand, already promised elsewhere. \"What'll it be?\" she asked, looking down at him, her eyes flicking once over the blood. \"Stew's mutton, bread's today's, and the ale's drinkable if you're not particular.\"",
+   "reply": "The gold went into the pouch with the rest, and the door of the Guild hall gave onto the evening street. Two doors down the physicker's lamp was burning, but the wounds could wait; hunger could not.\n\nThe first tavern he found was the Drowned Eel, a low timbered place near the fish market with a painted sign whose eel had drowned convincingly enough. Inside it was warm and thick with cooking smoke and ale breath. Perhaps a dozen people: two rivermen arguing over dice, a pair of porters with their boots off, an old man asleep sitting up in the corner by the fire. Nobody looked at him longer than a stranger warrants — a swordsman with bloody armor was the sort of thing Tidecross saw every week.\n\nHe took a corner table, back to the wall, and the bench creaked under the armor's weight as he sat. The wood was sticky under his forearm. Someone's names and a rude drawing were carved into it, old and softened by hands.\n\nA serving girl came by with a rag over her shoulder and a tankard in each hand, already promised elsewhere. \"What'll it be?\" she asked, looking down at him, her eyes flicking once over the blood. \"Stew's mutton, bread's today's, and the ale's drinkable if you're not particular.\"",
    "answer": {
     "expected": {
      "1": {
@@ -1747,7 +1747,7 @@
      "what": "water",
      "from": "npc.npcdrowned_eel_serving_girl",
      "qty": null,
-     "max_cp": null,
+     "max_gold": null,
      "any_price": false,
      "quote": "Just a water please"
     },
@@ -1764,7 +1764,7 @@
   },
   {
    "i": 66,
-   "reply": "\"Water's a copper,\" she said, and at his nod added, \"Well water, not river, before you ask.\" She fetched it in a clay cup, took the copper, and was gone again into the smoke.\n\nThe water was cold and tasted of the well-iron. He drank slowly and let the tavern wash over him. The dice game turned ugly and then funny again; one of the porters sang three lines of something about a Merrow's daughter before his companion told him to spare the room. The old man by the fire slept on. Steam rose off the mutton stew going past on a tray, and his stomach took note of it whether he did or not.\n\nHe sat and let the hour run out of him. The bench, the sticky table, the fire's warmth on one side and the draft off the door on the other. Under the armor the scratches pulled with every shift of his shoulders, a dull stitched ache that would want cleaning before the day was done. The noise thinned as the rivermen gave up their dice and the porters went out into the dark; a boy came through sweeping, pushing grit along the boards.\n\nBy the time the serving girl came round again with her rag, the rushlights had been trimmed twice and the room was half what it was. She set the rag down and looked at him — still there, still on the same cup, armor bloodied and untouched stew nowhere in front of him.\n\n\"You'll want food at some point,\" she said. \"Or a room. We do both, and neither's dear.\"",
+   "reply": "\"Water's 1 gold,\" she said, and at his nod added, \"Well water, not river, before you ask.\" She fetched it in a clay cup, took the gold, and was gone again into the smoke.\n\nThe water was cold and tasted of the well-iron. He drank slowly and let the tavern wash over him. The dice game turned ugly and then funny again; one of the porters sang three lines of something about a Merrow's daughter before his companion told him to spare the room. The old man by the fire slept on. Steam rose off the mutton stew going past on a tray, and his stomach took note of it whether he did or not.\n\nHe sat and let the hour run out of him. The bench, the sticky table, the fire's warmth on one side and the draft off the door on the other. Under the armor the scratches pulled with every shift of his shoulders, a dull stitched ache that would want cleaning before the day was done. The noise thinned as the rivermen gave up their dice and the porters went out into the dark; a boy came through sweeping, pushing grit along the boards.\n\nBy the time the serving girl came round again with her rag, the rushlights had been trimmed twice and the room was half what it was. She set the rag down and looked at him — still there, still on the same cup, armor bloodied and untouched stew nowhere in front of him.\n\n\"You'll want food at some point,\" she said. \"Or a room. We do both, and neither's dear.\"",
    "answer": {
     "expected": {
      "1": {
@@ -1787,7 +1787,7 @@
       "type": "fact",
       "s": "water",
       "p": "price",
-      "o": "1 copper at the Drowned Eel"
+      "o": "1 gold at the Drowned Eel"
      },
      {
       "seq": 3,
@@ -1808,15 +1808,15 @@
   },
   {
    "i": 67,
-   "player": "*i pay the copper and then say* im fine thank you *i then leave and go find an inn*",
+   "player": "*i pay the gold and then say* im fine thank you *i then leave and go find an inn*",
    "commands": [
     {
      "seq": 1,
      "type": "pay",
      "to": "npc.npcdrowned_eel_serving_girl",
-     "amount_cp": 1,
+     "amount_gold": 1,
      "for": "water",
-     "quote": "i pay the copper"
+     "quote": "i pay the gold"
     },
     {
      "seq": 2,
@@ -1830,7 +1830,7 @@
   },
   {
    "i": 68,
-   "reply": "The copper clicked on the table and he rose; the bench scraped, and the serving girl took the cup with a shrug that had seen plenty of men drink one water for an evening and go.\n\nThe door let him back into the night. Tidecross after dark was lamplight and fish smell and the slap of water somewhere below the street. He walked a few streets inland, following the wider lamps toward the market square, and found the Salt and Ladder Inn on the corner — two storeys, honest stonework below and timber above, a ladder painted on the sign with a saltcellar balanced on the top rung. Light and the smell of bread came through the shutters.\n\nInside, the common room was quieter than the Eel: a merchant closing his ledger, a couple of carter families finishing a late meal, a broad woman behind the counter with keys on a ring at her belt. She looked up as he came in, taking in the armor and the blood the way innkeepers do — pricing him first, worrying second.\n\n\"Room's four copper, stable for the horse another two if you've one, supper's a copper if you want it hot.\" She set the key ring down. \"You'd be wanting the physicker before bed, I'd judge, by the state of that armor. Bandages are a copper extra if you'd rather not bleed on the mattress.\"",
+   "reply": "The copper clicked on the table and he rose; the bench scraped, and the serving girl took the cup with a shrug that had seen plenty of men drink one water for an evening and go.\n\nThe door let him back into the night. Tidecross after dark was lamplight and fish smell and the slap of water somewhere below the street. He walked a few streets inland, following the wider lamps toward the market square, and found the Salt and Ladder Inn on the corner — two storeys, honest stonework below and timber above, a ladder painted on the sign with a saltcellar balanced on the top rung. Light and the smell of bread came through the shutters.\n\nInside, the common room was quieter than the Eel: a merchant closing his ledger, a couple of carter families finishing a late meal, a broad woman behind the counter with keys on a ring at her belt. She looked up as he came in, taking in the armor and the blood the way innkeepers do — pricing him first, worrying second.\n\n\"Room's 4 gold, stable for the horse another two if you've one, supper's 1 gold if you want it hot.\" She set the key ring down. \"You'd be wanting the physicker before bed, I'd judge, by the state of that armor. Bandages are 1 gold extra if you'd rather not bleed on the mattress.\"",
    "answer": {
     "expected": {
      "2": {
@@ -1893,28 +1893,28 @@
         "kind": "service",
         "service": "lodging",
         "qty": 1,
-        "price_cp": 4
+        "price_gold": 4
        },
        {
         "what": "stable for a horse",
         "kind": "service",
         "service": "other",
         "qty": 1,
-        "price_cp": 2
+        "price_gold": 2
        },
        {
         "what": "hot supper",
         "kind": "service",
         "service": "meal",
         "qty": 1,
-        "price_cp": 1
+        "price_gold": 1
        },
        {
         "what": "bandages",
         "kind": "service",
         "service": "healing",
         "qty": 1,
-        "price_cp": 1
+        "price_gold": 1
        }
       ]
      }

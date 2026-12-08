@@ -308,7 +308,7 @@
           "obj.loot.restless_skeleton.bone.f": 5,
           "obj.loot.restless_skeleton.dust.f": 2
         },
-        "coin_cp": 88,
+        "gold": 88,
         "xp": 34,
         "free_points": 0,
         "hp": 74,
@@ -574,7 +574,7 @@
       ],
       "text": "the stair beneath the ruined chapel, watched by the temple wardens",
       "requires": null,
-      "fee_cp": 0,
+      "fee_gold": 0,
       "keeper": "the temple wardens"
     },
     "capacity": 6,

@@ -2,7 +2,7 @@
  "source": "SillyTavern chat \"Avereth Engine Test v4 - 2026-10-20 13h37m17s651ms\" under 4.3.0-c.6.6.21 (export of 20.10.2026), all 21 messages with their texts and the avereth records the extension stored on them (swipes, reasoning and API fields left out). #6/#7: road -> Alderwatch -> Guild hall, both GOs arrived by the extractor, the engine kept him in Alderwatch; #12/#13: the registration the engine refused and the fact registered_alaric the extractor stored. No secrets; no request headers.",
  "messages": [
   {
-   "mes": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory\u2014an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding five silver rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 5 Silver`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION \u2014 STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   \u2014 Favored Stats: STR / VIT`\r\n`Mage      \u2014 Favored Stats: INT / WIL`\r\n`Guardian  \u2014 Favored Stats: VIT / WIL`\r\n`Duelist   \u2014 Favored Stats: STR / AGI`\r\n`Ranger    \u2014 Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
+   "mes": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding 50 gold rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 50 gold`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -47,7 +47,7 @@
            "inventory": {
             "small_pouch": 1
            },
-           "coin_cp": 50,
+           "gold": 50,
            "xp": 0,
            "free_points": 0,
            "hp": 80,
@@ -596,7 +596,7 @@
    }
   },
   {
-   "mes": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Arcane Burst (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 6 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 \u00d7 AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 5 Silver\nThe story begins with your next message: write what Alaric does.\n```",
+   "mes": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Arcane Burst (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 6 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.\n```",
    "is_user": false,
    "is_system": true,
    "extra": {
@@ -1775,8 +1775,8 @@
          "rank": "Novice",
          "level": 1,
          "qtype": "minor",
-         "payout_cp": 60,
-         "reward": "60 cp",
+         "payout_gold": 60,
+         "reward": "60 gold",
          "task": "Cull the restless skeletons in the level 1 (Rank F) upper burial galleries of the Old Crown Catacombs so the wardens can resume interments.",
          "desired_end_state": "The restless skeletons in the level 1 (Rank F) upper galleries of the Old Crown Catacombs are culled and the wardens resume interments.",
          "objectives": [
@@ -1848,8 +1848,8 @@
          "rank": "Novice",
          "level": 1,
          "qtype": "minor",
-         "payout_cp": 45,
-         "reward": "45 cp",
+         "payout_gold": 45,
+         "reward": "45 gold",
          "task": "Hunt the old tusked boar that has gored two cart horses on the Mill Road east of the fords.",
          "desired_end_state": "The old boar is dead or driven off and carts move along the Mill Road without attack.",
          "objectives": [
@@ -1912,8 +1912,8 @@
          "rank": "Novice",
          "level": 2,
          "qtype": "standard",
-         "payout_cp": 90,
-         "reward": "90 cp",
+         "payout_gold": 90,
+         "reward": "90 gold",
          "task": "Escort Anthe Weft's wool wagon and her driver to Ferrow's Cross market, as waylayers have struck that road twice this month.",
          "desired_end_state": "The wool wagon and its driver reach Ferrow's Cross market safely with the wool intact.",
          "objectives": [
@@ -1985,8 +1985,8 @@
          "rank": "Novice",
          "level": 1,
          "qtype": "minor",
-         "payout_cp": 55,
-         "reward": "55 cp",
+         "payout_gold": 55,
+         "reward": "55 gold",
          "task": "Deliver this crate of healing draughts to the quarry camp at Grey Scar before the week's blasting begins, as the quarry foreman's men are hurt and the chapel's own hands cannot spare the road time.",
          "desired_end_state": "The crate of healing draughts is delivered intact to the quarry foreman at Grey Scar.",
          "objectives": [
@@ -2049,8 +2049,8 @@
          "rank": "Novice",
          "level": 1,
          "qtype": "minor",
-         "payout_cp": 40,
-         "reward": "40 cp",
+         "payout_gold": 40,
+         "reward": "40 gold",
          "task": "Clear the hissing marsh lizards out of the reed-cutters' drying barns at the Alderwater shallows so the cutters can store their bundles again.",
          "desired_end_state": "The marsh lizards are killed or driven off and the drying barns are safe for the reed-cutters to use again.",
          "objectives": [
@@ -2143,7 +2143,7 @@
          "kind": "v4",
          "actions": [
           "1. GOES \u2014 to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives).",
-          "2. READS the Novice board, when he reaches the Guild hall \u2014 BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Skeletons in the Level 1 Galleries** \u2014 client: Temple Wardens of Alderwatch \u00b7 reward: 60 cp \u00b7 Cull the restless skeletons in the level 1 (Rank F) upper burial galleries of the Old Crown Catacombs so the wardens can resume interments.\n**Boars Rooting the Mill Road** \u2014 client: Harl the Carter, Mill Road haulage \u00b7 reward: 45 cp \u00b7 Hunt the old tusked boar that has gored two cart horses on the Mill Road east of the fords.\n**Wool Wagon to Ferrow's Cross** \u2014 client: Mistress Anthe Weft, Alderwatch Woolmongers' Row \u00b7 reward: 90 cp \u00b7 Escort Anthe Weft's wool wagon and her driver to Ferrow's Cross market, as waylayers have struck that road twice this month.\n**Healing Draughts to the Quarry Camp** \u2014 client: Sister Yeva, Chapel of the Open Hand \u00b7 reward: 55 cp \u00b7 Deliver this crate of healing draughts to the quarry camp at Grey Scar before the week's blasting begins, as the quarry foreman's men are hurt and the chapel's own hands cannot spare the road time.\n**Something in the Reed Barns** \u2014 client: Odo Marsh, reed-cutter of the Alderwater \u00b7 reward: 40 cp \u00b7 Clear the hissing marsh lizards out of the reed-cutters' drying barns at the Alderwater shallows so the cutters can store their bundles again.\nStored objectives and any verification examples are continuity memory only.\nIf the reply does not reach the hall, he sees none of it."
+          "2. READS the Novice board, when he reaches the Guild hall — BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Skeletons in the Level 1 Galleries** — client: Temple Wardens of Alderwatch · reward: 60 gold · Cull the restless skeletons in the level 1 (Rank F) upper burial galleries of the Old Crown Catacombs so the wardens can resume interments.\n**Boars Rooting the Mill Road** — client: Harl the Carter, Mill Road haulage · reward: 45 gold · Hunt the old tusked boar that has gored two cart horses on the Mill Road east of the fords.\n**Wool Wagon to Ferrow's Cross** — client: Mistress Anthe Weft, Alderwatch Woolmongers' Row · reward: 90 gold · Escort Anthe Weft's wool wagon and her driver to Ferrow's Cross market, as waylayers have struck that road twice this month.\n**Healing Draughts to the Quarry Camp** — client: Sister Yeva, Chapel of the Open Hand · reward: 55 gold · Deliver this crate of healing draughts to the quarry camp at Grey Scar before the week's blasting begins, as the quarry foreman's men are hurt and the chapel's own hands cannot spare the road time.\n**Something in the Reed Barns** — client: Odo Marsh, reed-cutter of the Alderwater · reward: 40 gold · Clear the hissing marsh lizards out of the reed-cutters' drying barns at the Alderwater shallows so the cutters can store their bundles again.\nStored objectives and any verification examples are continuity memory only.\nIf the reply does not reach the hall, he sees none of it."
          ],
          "extra": [],
          "resolutions": [
@@ -2239,7 +2239,7 @@
    }
   },
   {
-   "mes": "The courtyard between the two buildings smelled of wet stone and horse; a pair of porters sat on a bench sharing bread, and a Guild man in a mud-splashed cloak came through the big doors at a jog, passing Alaric without a glance.\n\nInside, the main hall earned its name. The ceiling went up two storeys, morning light falling through high windows onto a floor scuffed by boots. To the left a long counter was working \u2014 three adventurers leaning on it, arguing with a clerk about something written on a slip. To the right, tables, and the smell of spilled ale that never quite leaves a place like this. Ahead, on the far wall, hung the boards: rows of them, ranked by badges painted above each, and the leftmost was the smallest.\n\nAlaric found the F-rank board with five slips on it. Others along the row \u2014 Proven, Veteran, further ranks he wasn't cleared to read closely \u2014 had their own crowds, but here he had the notices to himself.\n\n**Skeletons in the Level 1 Galleries** \u2014 client: Temple Wardens of Alderwatch \u00b7 reward: 60 cp \u00b7 Cull the restless skeletons in the level 1 (Rank F) upper burial galleries of the Old Crown Catacombs so the wardens can resume interments.\n\n**Boars Rooting the Mill Road** \u2014 client: Harl the Carter, Mill Road haulage \u00b7 reward: 45 cp \u00b7 Hunt the old tusked boar that has gored two cart horses on the Mill Road east of the fords.\n\n**Wool Wagon to Ferrow's Cross** \u2014 client: Mistress Anthe Weft, Alderwatch Woolmongers' Row \u00b7 reward: 90 cp \u00b7 Escort Anthe Weft's wool wagon and her driver to Ferrow's Cross market, as waylayers have struck that road twice this month.\n\n**Healing Draughts to the Quarry Camp** \u2014 client: Sister Yeva, Chapel of the Open Hand \u00b7 reward: 55 cp \u00b7 Deliver this crate of healing draughts to the quarry camp at Grey Scar before the week's blasting begins, as the quarry foreman's men are hurt and the chapel's own hands cannot spare the road time.\n\n**Something in the Reed Barns** \u2014 client: Odo Marsh, reed-cutter of the Alderwater \u00b7 reward: 40 cp \u00b7 Clear the hissing marsh lizards out of the reed-cutters' drying barns at the Alderwater shallows so the cutters can store their bundles again.\n\nEach slip ended with the same line: *Bring this slip to the counter to mark it active.*",
+   "mes": "The courtyard between the two buildings smelled of wet stone and horse; a pair of porters sat on a bench sharing bread, and a Guild man in a mud-splashed cloak came through the big doors at a jog, passing Alaric without a glance.\n\nInside, the main hall earned its name. The ceiling went up two storeys, morning light falling through high windows onto a floor scuffed by boots. To the left a long counter was working — three adventurers leaning on it, arguing with a clerk about something written on a slip. To the right, tables, and the smell of spilled ale that never quite leaves a place like this. Ahead, on the far wall, hung the boards: rows of them, ranked by badges painted above each, and the leftmost was the smallest.\n\nAlaric found the F-rank board with five slips on it. Others along the row — Proven, Veteran, further ranks he wasn't cleared to read closely — had their own crowds, but here he had the notices to himself.\n\n**Skeletons in the Level 1 Galleries** — client: Temple Wardens of Alderwatch · reward: 60 gold · Cull the restless skeletons in the level 1 (Rank F) upper burial galleries of the Old Crown Catacombs so the wardens can resume interments.\n\n**Boars Rooting the Mill Road** — client: Harl the Carter, Mill Road haulage · reward: 45 gold · Hunt the old tusked boar that has gored two cart horses on the Mill Road east of the fords.\n\n**Wool Wagon to Ferrow's Cross** — client: Mistress Anthe Weft, Alderwatch Woolmongers' Row · reward: 90 gold · Escort Anthe Weft's wool wagon and her driver to Ferrow's Cross market, as waylayers have struck that road twice this month.\n\n**Healing Draughts to the Quarry Camp** — client: Sister Yeva, Chapel of the Open Hand · reward: 55 gold · Deliver this crate of healing draughts to the quarry camp at Grey Scar before the week's blasting begins, as the quarry foreman's men are hurt and the chapel's own hands cannot spare the road time.\n\n**Something in the Reed Barns** — client: Odo Marsh, reed-cutter of the Alderwater · reward: 40 gold · Clear the hissing marsh lizards out of the reed-cutters' drying barns at the Alderwater shallows so the cutters can store their bundles again.\n\nEach slip ended with the same line: *Bring this slip to the counter to mark it active.*",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -2504,7 +2504,7 @@
    }
   },
   {
-   "mes": "The slip came free of its pin with a creak of the nail, and he carried it back across the hall floor to the long counter, past the three still arguing over their paperwork.\n\nThe clerk there \u2014 a broad woman with ink on her fingers and a badge of her own pinned crooked at her collar \u2014 took the slip, glanced at the heading, and glanced up at him.\n\n\"New face.\" She turned the slip over, then set it down on the counter between them instead of stamping it. \"You're the one the annex stone read this morning \u2014 word travels about ten feet in this building. Mage, F-rank, straight off the street.\" She tapped the slip once. \"Problem is, the stone only reads what you are. It doesn't make you a member. Membership's the two-silver fee \u2014 registration's not done until it's paid, and until it's paid I can't mark a contract active under your name. Guild rule, not mine.\"\n\nShe pushed the slip back toward him an inch, not unkindly.\n\n\"Pay the two silver here, I stamp you in, and this skeletons job is yours before the ink dries. Sixty copper from the temple wardens for the cull, that one \u2014 the galleries are an hour west, under the ruined chapel. Or walk away and think on it; the slip'll still be hanging when you've got coin to spare.\" She folded her hands and waited.",
+   "mes": "The slip came free of its pin with a creak of the nail, and he carried it back across the hall floor to the long counter, past the three still arguing over their paperwork.\n\nThe clerk there — a broad woman with ink on her fingers and a badge of her own pinned crooked at her collar — took the slip, glanced at the heading, and glanced up at him.\n\n\"New face.\" She turned the slip over, then set it down on the counter between them instead of stamping it. \"You're the one the annex stone read this morning — word travels about ten feet in this building. Mage, F-rank, straight off the street.\" She tapped the slip once. \"Problem is, the stone only reads what you are. It doesn't make you a member. Membership's the 20 gold fee — registration's not done until it's paid, and until it's paid I can't mark a contract active under your name. Guild rule, not mine.\"\n\nShe pushed the slip back toward him an inch, not unkindly.\n\n\"Pay the 20 gold here, I stamp you in, and this skeletons job is yours before the ink dries. 60 gold from the temple wardens for the cull, that one — the galleries are an hour west, under the ruined chapel. Or walk away and think on it; the slip'll still be hanging when you've got coin to spare.\" She folded her hands and waited.",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -2519,7 +2519,7 @@
          "type": "fact",
          "s": "Guild membership",
          "p": "requires fee",
-         "o": "two silver, payable at the clerk's counter before any contract can be registered"
+         "o": "20 gold, payable at the clerk's counter before any contract can be registered"
         },
         "rule": "guild_canon",
         "reason": "the Guild's fees and payouts are the engine's canon, not a fact of the story"
@@ -2538,8 +2538,8 @@
            "kind": "service",
            "service": "other",
            "qty": 1,
-           "price_cp": 20,
-           "said": "Membership's the two-silver fee",
+           "price_gold": 20,
+           "said": "Membership's the 20 gold fee",
            "effect": null
           }
          ]
@@ -2639,7 +2639,7 @@
    }
   },
   {
-   "mes": "*i pay the 2 silver and finish the registration*",
+   "mes": "*i pay the 20 gold and finish the registration*",
    "is_user": true,
    "is_system": false,
    "extra": {
@@ -2650,8 +2650,8 @@
        "t": "turn.begun",
        "d": {
         "turn": 10,
-        "input_hash": "8806462e",
-        "input": "*i pay the 2 silver and finish the registration*"
+        "input_hash": "ce69a225",
+        "input": "*i pay the 20 gold and finish the registration*"
        }
       },
       {
@@ -2666,9 +2666,9 @@
           "seq": 1,
           "type": "pay",
           "to": "npc.clerk_alderwatch",
-          "amount_cp": 20,
+          "amount_gold": 20,
           "for": "Guild registration fee",
-          "quote": "i pay the 2 silver"
+          "quote": "i pay the 20 gold"
          },
          {
           "seq": 2,
@@ -2696,7 +2696,7 @@
            "kind": "service",
            "service": "guild_registration",
            "qty": 1,
-           "price_cp": 20
+           "price_gold": 20
           }
          ]
         }
@@ -2712,7 +2712,7 @@
          "offer": "offer.registration",
          "at": "loc.alderwatch.guild_hall",
          "turn": 10,
-         "price_cp": 20
+         "price_gold": 20
         }
        }
       },
@@ -2723,7 +2723,7 @@
         "lines": [
          "l1"
         ],
-        "cp": 20,
+        "gold": 20,
         "seller": "guild"
        }
       },
@@ -2825,7 +2825,7 @@
         "seq": 1,
         "type": "pay",
         "status": "resolved",
-        "quote": "i pay the 2 silver"
+        "quote": "i pay the 20 gold"
        }
       },
       {
@@ -2843,7 +2843,7 @@
         "outcome": {
          "kind": "v4",
          "actions": [
-          "1. PAYS \u2014 the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate.",
+          "1. PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate.",
           "2. REGISTERS \u2014 done: the fee he paid above registered him."
          ],
          "extra": [],
@@ -2852,7 +2852,7 @@
            "seq": 1,
            "type": "pay",
            "status": "resolved",
-           "quote": "i pay the 2 silver"
+           "quote": "i pay the 20 gold"
           },
           {
            "seq": 2,
@@ -2908,7 +2908,7 @@
    }
   },
   {
-   "mes": "Two silver coins crossed the counter, and the clerk swept them into the drawer without ceremony. She opened a ledger, wrote his name in a careful hand, and reached under the counter for a small tin box.\n\n\"Plate,\" she said, and set it before him: a flat rectangle of pale metal, stamped with the Guild's mark and his name, light as a coin. \"Keep it on you. It's your standing at any branch on the continent \u2014 lose it, and replacing it costs a day and a fee. Rank changes get stamped here when you earn them.\"\n\nThen she took the skeleton slip back, inked her stamp, and pressed it to the bottom corner. *ACTIVE.*\n\n\"There. First contract, Novice Red. Skeletons in the level 1 galleries, sixty copper from the temple wardens when it's turned in.\" She slid it across. \"The catacombs sit under the ruined chapel an hour west, out the west gate. Ask the wardens at the chapel when you get there \u2014 they'll point you down. Bring proof the job's done to any Guild desk and they pay out.\"\n\nShe was already reaching for the next paper in her stack.\n\n\"Counter's where you turn in, same as where you take. Good luck down there.\"",
+   "mes": "20 gold coins crossed the counter, and the clerk swept them into the drawer without ceremony. She opened a ledger, wrote his name in a careful hand, and reached under the counter for a small tin box.\n\n\"Plate,\" she said, and set it before him: a flat rectangle of pale metal, stamped with the Guild's mark and his name, light as a coin. \"Keep it on you. It's your standing at any branch on the continent — lose it, and replacing it costs a day and a fee. Rank changes get stamped here when you earn them.\"\n\nThen she took the skeleton slip back, inked her stamp, and pressed it to the bottom corner. *ACTIVE.*\n\n\"There. First contract, Novice Red. Skeletons in the level 1 galleries, 60 gold from the temple wardens when it's turned in.\" She slid it across. \"The catacombs sit under the ruined chapel an hour west, out the west gate. Ask the wardens at the chapel when you get there — they'll point you down. Bring proof the job's done to any Guild desk and they pay out.\"\n\nShe was already reaching for the next paper in her stack.\n\n\"Counter's where you turn in, same as where you take. Good luck down there.\"",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -2955,7 +2955,7 @@
          "id": "m.t10.m20.ep",
          "turn": 10,
          "minute": 580,
-         "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"*i pay the 2 silver and finish the registration*\"",
+         "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"*i pay the 20 gold and finish the registration*\"",
          "who": [
           "pc"
          ],

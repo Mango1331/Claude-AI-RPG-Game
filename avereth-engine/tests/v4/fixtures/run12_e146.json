@@ -98,7 +98,7 @@
             "obj.t80.folded_blanket_on_the_tack_chest": 1,
             "obj.t77.hunting_knife_on_the_rack_finished_but_for_the_edge_a_drover_never_came_back_to_collect_the_smith_will_put_a_true_edge_on_it": 1
           },
-          "coin_cp": 2,
+          "gold": 2,
           "xp": 32,
           "free_points": 0,
           "hp": 80,
@@ -1021,7 +1021,7 @@
         "id": "f.t7.m14.d3_3.1",
         "s": "loc.mossback_warrens",
         "p": "goblin_ear_rate",
-        "o": "Dried goblin ears are the standard proof of a kill and fetch two coppers each through the Guild broker, the standing rate",
+        "o": "Dried goblin ears are the standard proof of a kill and fetch 2 gold each through the Guild broker, the standing rate",
         "since": {
           "turn": 7,
           "minute": 565
@@ -1040,7 +1040,7 @@
         "id": "f.t7.m14.d4_4.1",
         "s": "loc.mossback_warrens",
         "p": "shaman_ear_rate",
-        "o": "A shaman's ear is worth roughly five silver by the clerk's uncertain memory; the exact price list hangs on the Guild board",
+        "o": "A shaman's ear is worth roughly 50 gold by the clerk's uncertain memory; the exact price list hangs on the Guild board",
         "since": {
           "turn": 7,
           "minute": 565
@@ -1229,7 +1229,7 @@
         "id": "f.t10.m20.d2.1",
         "s": "npc.npcstorekeeper_ashbridge",
         "p": "mentions",
-        "o": "the fish stall outside the market sells smoked herring, three for a copper",
+        "o": "the fish stall outside the market sells smoked herring, three for 1 gold",
         "since": {
           "turn": 10,
           "minute": 580
@@ -1475,7 +1475,7 @@
         "id": "f.t22.m44.d5_5.1",
         "s": "obj.t36.sling_bag",
         "p": "contents",
-        "o": "eleven copper with foreign faces, a brooch, a resin lump, meat, and the dented locket",
+        "o": "11 gold with foreign faces, a brooch, a resin lump, meat, and the dented locket",
         "since": {
           "turn": 22,
           "minute": 1052
@@ -1819,7 +1819,7 @@
         "id": "f.t28.m56.d3_2.1",
         "s": "loc.ashbridge.pawnbroker_by_the_bridge",
         "p": "buys_goblin_teeth",
-        "o": "goblin teeth pay a copper apiece at the broker",
+        "o": "goblin teeth pay 1 gold apiece at the broker",
         "since": {
           "turn": 28,
           "minute": 1127
@@ -1949,7 +1949,7 @@
         "id": "f.t31.m62.d3.1",
         "s": "loc.ashbridge.the_wethers_head",
         "p": "lodging_taken",
-        "o": "pottage and bread plus a loft bed for two coppers",
+        "o": "pottage and bread plus a loft bed for 2 gold",
         "since": {
           "turn": 31,
           "minute": 1197
@@ -2198,7 +2198,7 @@
         "id": "f.t38.m76.d1.1",
         "s": "npc.smith_brant",
         "p": "promised_wages",
-        "o": "two silver from his own purse for going back into the Mossback Warrens, plus whatever Guild bounty comes for goblin heads, and a third silver if Alaric brings Trud's remains home",
+        "o": "20 gold from his own purse for going back into the Mossback Warrens, plus whatever Guild bounty comes for goblin heads, and a third silver if Alaric brings Trud's remains home",
         "since": {
           "turn": 38,
           "minute": 2100
@@ -3415,7 +3415,7 @@
         "id": "m.t5.m10.ep",
         "turn": 5,
         "minute": 555,
-        "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"I count out two silver and slide them across the counter. \"Yes, please register me.\"\"",
+        "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"I count out 20 gold and slide them across the counter. \"Yes, please register me.\"\"",
         "who": [
           "pc"
         ],
@@ -4170,7 +4170,7 @@
         "id": "m.t31.m62.ep",
         "turn": 31,
         "minute": 1197,
-        "text": "The Wether's Head loft: {pc}: \"I take the pottage and bread and a loft bed, and pay her the two copper.\"",
+        "text": "The Wether's Head loft: {pc}: \"I take the pottage and bread and a loft bed, and pay her the 2 gold.\"",
         "who": [
           "pc"
         ],
@@ -4212,7 +4212,7 @@
         "id": "m.t33.m66.ep",
         "turn": 33,
         "minute": 1905,
-        "text": "the fork under the thorn tree: {pc}: \"I take the bread and dripping and pay her the copper, then eat and set out for the south gate.\"",
+        "text": "the fork under the thorn tree: {pc}: \"I take the bread and dripping and pay her the gold, then eat and set out for the south gate.\"",
         "who": [
           "pc"
         ],
@@ -4461,7 +4461,7 @@
         "id": "m.t39.m78.ep",
         "turn": 39,
         "minute": 2140,
-        "text": "the Brant place: {pc}: \"\"Yes to the knife—edge it and I'll pay your eight copper. And I'll go at first light, not today—I want full daylight and fresh legs for the low passage.\"\"",
+        "text": "the Brant place: {pc}: \"\"Yes to the knife—edge it and I'll pay your 8 gold. And I'll go at first light, not today—I want full daylight and fresh legs for the low passage.\"\"",
         "who": [
           "pc"
         ],
@@ -5136,7 +5136,7 @@
         "giver": "npc.smith_brant",
         "client": null,
         "rank": null,
-        "payout_cp": null,
+        "payout_gold": null,
         "reward": null,
         "objectives": [
           {
@@ -5175,7 +5175,7 @@
         ],
         "details": [
           {
-            "note": "The smith promises two silver from his own purse for the going back, whatever Guild bounty Alaric claims for goblin heads besides, and a third silver plus a place at his hearth if Alaric brings Trud's",
+            "note": "The smith promises 20 gold from his own purse for the going back, whatever Guild bounty Alaric claims for goblin heads besides, and a third silver plus a place at his hearth if Alaric brings Trud's",
             "schedule": null,
             "turn": 38
           },
@@ -5253,7 +5253,7 @@
         "giver": "npc.smith_brant",
         "client": null,
         "rank": null,
-        "payout_cp": null,
+        "payout_gold": null,
         "reward": null,
         "objectives": [
           {
@@ -6257,7 +6257,7 @@
           {
             "by": "npc.carter",
             "how": "told",
-            "where": "down a side lane; copper a night, straw over the stable cheaper",
+            "where": "down a side lane; gold a night, straw over the stable cheaper",
             "turn": 30,
             "minute": 1137
           }
@@ -6589,7 +6589,7 @@
           "matk": 0,
           "def": 0,
           "mdef": 0,
-          "value_cp": 16
+          "value_gold": 16
         }
       },
       "obj.t36.sling_bag": {
@@ -6688,7 +6688,7 @@
           "matk": 0,
           "def": 0,
           "mdef": 0,
-          "value_cp": 48
+          "value_gold": 48
         },
         "holder": {
           "entity": "pc"
@@ -6805,7 +6805,7 @@
           "matk": 0,
           "def": 4,
           "mdef": 3,
-          "value_cp": 56
+          "value_gold": 56
         },
         "holder": {
           "entity": "npc.marta"
@@ -6837,7 +6837,7 @@
           "matk": 0,
           "def": 0,
           "mdef": 0,
-          "value_cp": 48
+          "value_gold": 48
         },
         "holder": {
           "entity": "npc.marta"
@@ -6905,7 +6905,7 @@
           "matk": 0,
           "def": 0,
           "mdef": 0,
-          "value_cp": 32
+          "value_gold": 32
         },
         "holder": {
           "consumed": "equipped"
@@ -6949,7 +6949,7 @@
             "kind": "service",
             "service": "guild_registration",
             "qty": 1,
-            "price_cp": 20
+            "price_gold": 20
           }
         ]
       },
@@ -6967,8 +6967,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 10,
-            "said": "Waterskin's a silver"
+            "price_gold": 10,
+            "said": "Waterskin's 10 gold"
           },
           {
             "id": "l2",
@@ -6976,8 +6976,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 3,
-            "said": "Rope's three coppers the length"
+            "price_gold": 3,
+            "said": "Rope's 3 gold the length"
           },
           {
             "id": "l3",
@@ -6985,8 +6985,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 10,
-            "said": "Axe is a silver and four",
+            "price_gold": 10,
+            "said": "Axe is 14 gold",
             "profile": {
               "kind": "gear",
               "base": "martial_weapon",
@@ -6999,9 +6999,9 @@
               "matk": 0,
               "def": 0,
               "mdef": 0,
-              "value_cp": 48
+              "value_gold": 48
             },
-            "audit": "10 cp for a common F-Rank weapon (ATK 6) is far below the guideline of about 48 cp"
+            "audit": "10 gold for a common F-Rank weapon (ATK 6) is far below the guideline of about 48 gold"
           },
           {
             "id": "l4",
@@ -7009,8 +7009,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 8,
-            "said": "knife's eight coppers",
+            "price_gold": 8,
+            "said": "knife's 8 gold",
             "profile": {
               "kind": "gear",
               "base": "martial_weapon",
@@ -7023,9 +7023,9 @@
               "matk": 0,
               "def": 0,
               "mdef": 0,
-              "value_cp": 32
+              "value_gold": 32
             },
-            "audit": "8 cp for a crude F-Rank weapon (ATK 4) is far below the guideline of about 32 cp"
+            "audit": "8 gold for a crude F-Rank weapon (ATK 4) is far below the guideline of about 32 gold"
           }
         ]
       },
@@ -7043,8 +7043,8 @@
             "kind": "goods",
             "service": null,
             "qty": 4,
-            "price_cp": 1,
-            "said": "a copper for four pieces"
+            "price_gold": 1,
+            "said": "1 gold for four pieces"
           },
           {
             "id": "l2",
@@ -7052,8 +7052,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 2,
-            "said": "Two coppers the bundle"
+            "price_gold": 2,
+            "said": "2 gold the bundle"
           },
           {
             "id": "l3",
@@ -7061,8 +7061,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 1,
-            "said": "a copper the flask"
+            "price_gold": 1,
+            "said": "1 gold the flask"
           }
         ]
       },
@@ -7080,8 +7080,8 @@
             "kind": "service",
             "service": "other",
             "qty": 1,
-            "price_cp": 2,
-            "said": "Two copper for the easing, whether it comes or cuts"
+            "price_gold": 2,
+            "said": "2 gold for the easing, whether it comes or cuts"
           }
         ]
       },
@@ -7099,8 +7099,8 @@
             "kind": "goods",
             "service": "meal",
             "qty": 1,
-            "price_cp": 1,
-            "said": "a copper"
+            "price_gold": 1,
+            "said": "1 gold"
           },
           {
             "id": "l2",
@@ -7108,8 +7108,8 @@
             "kind": "service",
             "service": "lodging",
             "qty": 1,
-            "price_cp": 1,
-            "said": "a copper"
+            "price_gold": 1,
+            "said": "1 gold"
           },
           {
             "id": "l3",
@@ -7117,8 +7117,8 @@
             "kind": "service",
             "service": "lodging",
             "qty": 1,
-            "price_cp": 1,
-            "said": "half a copper"
+            "price_gold": 1,
+            "said": "half a gold"
           }
         ]
       },
@@ -7136,8 +7136,8 @@
             "kind": "goods",
             "service": null,
             "qty": 1,
-            "price_cp": 8,
-            "said": "eight copper—cost, no more",
+            "price_gold": 8,
+            "said": "8 gold—cost, no more",
             "profile": {
               "kind": "gear",
               "base": "martial_weapon",
@@ -7150,9 +7150,9 @@
               "matk": 0,
               "def": 0,
               "mdef": 0,
-              "value_cp": 48
+              "value_gold": 48
             },
-            "audit": "8 cp for a common F-Rank weapon (ATK 6) is far below the guideline of about 48 cp"
+            "audit": "8 gold for a common F-Rank weapon (ATK 6) is far below the guideline of about 48 gold"
           }
         ]
       },
@@ -7170,7 +7170,7 @@
             "kind": "service",
             "service": "meal",
             "qty": 1,
-            "price_cp": 0,
+            "price_gold": 0,
             "said": null
           }
         ]
@@ -7189,7 +7189,7 @@
             "kind": "service",
             "service": "meal",
             "qty": 1,
-            "price_cp": 0,
+            "price_gold": 0,
             "said": null
           }
         ]
@@ -7480,7 +7480,7 @@
           ],
           "text": "the palisaded mouth of the warrens in the hillside",
           "requires": "guild",
-          "fee_cp": 0,
+          "fee_gold": 0,
           "keeper": "the Guild's ledger-keeper at the palisade"
         },
         "capacity": 8,

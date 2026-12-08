@@ -2,7 +2,7 @@
  "source": "Live test 21.10.2026 02:22 (build 4.3.0-c.6.6.24): Old Crown Catacombs, chapel arrival refused, stair to level 2 left behind, ghoul on the skeleton body plan (Patch 8)",
  "messages": [
   {
-   "mes": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding five silver rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 5 Silver`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
+   "mes": "*Cool wind moves through the rough grass around Alaric Red's boots.*\r\n\r\n*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*\r\n\r\n*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*\r\n\r\n*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding 50 gold rests at the belt. The memories are still from Earth.*\r\n\r\n*A translucent interface opens across Alaric Red's vision.*\r\n\r\n`SYSTEM INITIALIZATION COMPLETE`\r\n`Origin: Earth`\r\n`World: Avereth`\r\n`Race: Human`\r\n`Age: 18`\r\n`Level: 1 | Rank: F`\r\n\r\n`BASE STATS`\r\n`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`\r\n\r\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`\r\n`Arrival Witnesses: NONE`\r\n`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 50 gold`\r\n`Local Common Language: Integrated`\r\n`Mandatory Quest: NONE`\r\n\r\n`CHARACTER CREATION — STEP 1/2`\r\n`Choose your Base Class:`\r\n\r\n`Warrior   — Favored Stats: STR / VIT`\r\n`Mage      — Favored Stats: INT / WIL`\r\n`Guardian  — Favored Stats: VIT / WIL`\r\n`Duelist   — Favored Stats: STR / AGI`\r\n`Ranger    — Favored Stats: AGI / PER`\r\n\r\n`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`\r\n`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`\r\n\r\n`Reply with your Class choice.`\r\n\r\n*The System waits. Story time does not move during Character Creation.*\r\n",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -47,7 +47,7 @@
            "inventory": {
             "small_pouch": 1
            },
-           "coin_cp": 50,
+           "gold": 50,
            "xp": 0,
            "free_points": 0,
            "hp": 80,
@@ -488,7 +488,7 @@
        }
       }
      ],
-     "text_hash": "c4c3b02e",
+     "text_hash": "fb7aaf15",
      "build": "4.3.0-c.6.6.24"
     }
    }
@@ -635,7 +635,7 @@
      ],
      "command": {
       "panels": [
-       "[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Focused Ward (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 6 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 5 Silver\nThe story begins with your next message: write what Alaric does."
+       "[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Focused Ward (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 6 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does."
       ],
       "llm": null,
       "posted": true
@@ -645,7 +645,7 @@
    }
   },
   {
-   "mes": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Focused Ward (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 6 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 5 Silver\nThe story begins with your next message: write what Alaric does.\n```",
+   "mes": "```\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Focused Ward (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 6 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 6), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.\n```",
    "is_user": false,
    "is_system": true,
    "extra": {}
@@ -1204,7 +1204,7 @@
       }
      ],
      "panel": "`ACTIVE SCENE — Guild Hall Clerk · ENGAGED`\n`UNDERSTOOD — \"i walk into the city ahead\" → go (allowed)`\n`UNDERSTOOD — \"make my way over to the adventureres guild\" → go (allowed)`\n`ENGINE REFUSED 1 reported change (ambient): see #audit or the event export`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 5 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank — (not registered)<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch<br><b>Coin</b>: 5 Silver<br><b>Quests</b>: —<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 09:15 · Alderwatch — Adventurers' Guild hall, Alderwatch · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 09:15 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Guild Hall Clerk (Guild hall clerk, ENGAGED)</div></details>",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 5 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank — (not registered)<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch<br><b>Coin</b>: 50 gold<br><b>Quests</b>: —<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 09:15 · Alderwatch — Adventurers' Guild hall, Alderwatch · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 09:15 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Guild Hall Clerk (Guild hall clerk, ENGAGED)</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }
@@ -1307,7 +1307,7 @@
            "kind": "service",
            "service": "guild_registration",
            "qty": 1,
-           "price_cp": 20
+           "price_gold": 20
           }
          ]
         }
@@ -1323,7 +1323,7 @@
          "offer": "offer.registration",
          "at": "loc.alderwatch.guild_hall",
          "turn": 4,
-         "price_cp": 20
+         "price_gold": 20
         }
        }
       },
@@ -1343,7 +1343,7 @@
         "outcome": {
          "kind": "v4",
          "actions": [
-          "1. REGISTERS — pending: the Guild's registration fee is 2 silver (20 cp), one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
+          "1. REGISTERS — pending: the Guild's registration fee is 20 gold, one-time; a new member starts at Guild Rank Novice (the Guild's ranks run Novice to Legend); Power Rank (F to S) is a person's measured strength, a separate scale the Guild reads but never grants. Let the clerk name the fee and explain; stop there: he has not agreed to pay."
          ],
          "extra": [],
          "resolutions": [
@@ -1393,7 +1393,7 @@
    }
   },
   {
-   "mes": "\"Alaric Red.\" The clerk set the pen down in the ledger's groove and pulled a fresh sheet toward herself. \"Maren. Welcome to the Alderwatch branch.\"\n\nShe reached under the counter and produced a slate-backed tablet, thin as a plank, its surface dark and faintly glossy. Her palm flattened on it for a moment and the surface shimmered.\n\n\"Registration's simple. Name, age — you look of age, so I'll not ask for proof — and a reading off the stone.\" She nodded toward a squat pillar of grey crystal standing at the counter's end, worn smooth where thousands of hands had rested. \"You touch it, it tells us your Power Rank. That's your strength — F through S — and the Guild can't give it to you or take it away. What we do grant is Guild Rank. You'd start at Novice, and you climb by doing contracts, not by killing anything impressive in an alley.\"\n\nShe turned the tablet around and slid a small brass dish across the counter beside it.\n\n\"Fee is two silver, once, and it's yours for life — any branch in any kingdom honors the mark. Pays for the record, the slip enchantment, the medallion.\" She tapped the dish. \"Coin first, then the stone, then I write you in.\"\n\nBehind him, one of the dozing men coughed and pulled his cup closer without waking.\n\n\"Questions before you pay, or shall we go on?\"",
+   "mes": "\"Alaric Red.\" The clerk set the pen down in the ledger's groove and pulled a fresh sheet toward herself. \"Maren. Welcome to the Alderwatch branch.\"\n\nShe reached under the counter and produced a slate-backed tablet, thin as a plank, its surface dark and faintly glossy. Her palm flattened on it for a moment and the surface shimmered.\n\n\"Registration's simple. Name, age — you look of age, so I'll not ask for proof — and a reading off the stone.\" She nodded toward a squat pillar of grey crystal standing at the counter's end, worn smooth where thousands of hands had rested. \"You touch it, it tells us your Power Rank. That's your strength — F through S — and the Guild can't give it to you or take it away. What we do grant is Guild Rank. You'd start at Novice, and you climb by doing contracts, not by killing anything impressive in an alley.\"\n\nShe turned the tablet around and slid a small brass dish across the counter beside it.\n\n\"Fee is 20 gold, once, and it's yours for life — any branch in any kingdom honors the mark. Pays for the record, the slip enchantment, the medallion.\" She tapped the dish. \"Coin first, then the stone, then I write you in.\"\n\nBehind him, one of the dozing men coughed and pulled his cup closer without waking.\n\n\"Questions before you pay, or shall we go on?\"",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -1408,7 +1408,7 @@
          "type": "fact",
          "s": "Guild registration fee",
          "p": "costs",
-         "o": "two silver, once, for life"
+         "o": "20 gold, once, for life"
         },
         "rule": "guild_canon",
         "reason": "the Guild's fees and payouts are the engine's canon, not a fact of the story"
@@ -1506,7 +1506,7 @@
        }
       }
      ],
-     "text_hash": "d870d853",
+     "text_hash": "dcf56cb2",
      "corrections": [],
      "extraction": {
       "status": "applied",
@@ -1528,7 +1528,7 @@
          "type": "fact",
          "s": "Guild registration fee",
          "p": "costs",
-         "o": "two silver, once, for life"
+         "o": "20 gold, once, for life"
         },
         {
          "seq": 3,
@@ -1568,19 +1568,19 @@
       }
      ],
      "panel": "`UNDERSTOOD — \"my name is Alaric Red and im here to register\" → guild.register (open: fee)`\n`ENGINE REFUSED 3 reported changes (guild_canon): see #audit or the event export`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 5 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank — (not registered)<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch<br><b>Coin</b>: 5 Silver<br><b>Quests</b>: —<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 09:15 · Alderwatch — Adventurers' Guild hall, Alderwatch · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 09:15 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Maren (Guild hall clerk, ENGAGED)</div></details>",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 5 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank — (not registered)<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch<br><b>Coin</b>: 50 gold<br><b>Quests</b>: —<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 09:15 · Alderwatch — Adventurers' Guild hall, Alderwatch · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 09:15 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Maren (Guild hall clerk, ENGAGED)</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }
   },
   {
-   "mes": "*i pay the 2 silver and finisht the registration saying* im 18",
+   "mes": "*i pay the 20 gold and finisht the registration saying* im 18",
    "is_user": true,
    "is_system": false,
    "extra": {
     "avereth": {
      "v": 3,
-     "input_hash": "567bbb12",
+     "input_hash": "d71249d9",
      "route": "v4",
      "ir": {
       "v": "ir-1",
@@ -1595,7 +1595,7 @@
          "l1"
         ],
         "qty": null,
-        "quote": "i pay the 2 silver and finisht the registration",
+        "quote": "i pay the 20 gold and finisht the registration",
         "act": "offer.accept",
         "source": "planner"
        }
@@ -1608,7 +1608,7 @@
       "repaired": false,
       "failed": false,
       "raw": [
-       "{\"commands\":[{\"seq\":1,\"type\":\"offer.accept\",\"offer\":\"offer.registration\",\"lines\":[\"l1\"],\"qty\":null,\"quote\":\"i pay the 2 silver and finisht the registration\"}]}"
+       "{\"commands\":[{\"seq\":1,\"type\":\"offer.accept\",\"offer\":\"offer.registration\",\"lines\":[\"l1\"],\"qty\":null,\"quote\":\"i pay the 20 gold and finisht the registration\"}]}"
       ],
       "a0": {
        "route": "v4",
@@ -1634,7 +1634,7 @@
          "l1"
         ],
         "qty": null,
-        "quote": "i pay the 2 silver and finisht the registration"
+        "quote": "i pay the 20 gold and finisht the registration"
        }
       ]
      },
@@ -1643,8 +1643,8 @@
        "t": "turn.begun",
        "d": {
         "turn": 5,
-        "input_hash": "567bbb12",
-        "input": "*i pay the 2 silver and finisht the registration saying* im 18"
+        "input_hash": "d71249d9",
+        "input": "*i pay the 20 gold and finisht the registration saying* im 18"
        }
       },
       {
@@ -1663,7 +1663,7 @@
            "l1"
           ],
           "qty": null,
-          "quote": "i pay the 2 silver and finisht the registration"
+          "quote": "i pay the 20 gold and finisht the registration"
          }
         ],
         "dropped": []
@@ -1676,7 +1676,7 @@
         "lines": [
          "l1"
         ],
-        "cp": 20,
+        "gold": 20,
         "seller": "guild"
        }
       },
@@ -1778,7 +1778,7 @@
         "seq": 1,
         "type": "offer.accept",
         "status": "resolved",
-        "quote": "i pay the 2 silver and finisht the registration"
+        "quote": "i pay the 20 gold and finisht the registration"
        }
       },
       {
@@ -1787,7 +1787,7 @@
         "outcome": {
          "kind": "v4",
          "actions": [
-          "1. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate."
+          "1. PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate."
          ],
          "extra": [],
          "resolutions": [
@@ -1795,7 +1795,7 @@
            "seq": 1,
            "type": "offer.accept",
            "status": "resolved",
-           "quote": "i pay the 2 silver and finisht the registration"
+           "quote": "i pay the 20 gold and finisht the registration"
           }
          ],
          "expected_keys": {},
@@ -1847,7 +1847,7 @@
    }
   },
   {
-   "mes": "\"Eighteen.\" Maren wrote it down and swept the two silver from the dish into a lockbox under the counter. \"Right. Hand on the stone, flat, just a few heartbeats.\"\n\nThe crystal was cool under Alaric's palm, then not — a faint hum ran up through his fingers, and a thread of pale light climbed inside the pillar before settling. Maren leaned over and read the marking.\n\n\"F-rank. Fresh, but everyone starts somewhere.\" She said it without judgment, already writing again. \"Power Rank's what you are; Guild Rank's what you've proven. Yours is Novice as of today.\"\n\nShe pressed a small metal plate into his hands — palm-sized, dull pewter, the Guild's crossed sword-and-arrow stamped into it, his name etched beneath in thin, careful lines. The metal warmed faintly against his skin, alive in some small way.\n\n\"That's your mark. The enchantment keeps it tied to the rolls, so don't lose it — replacing one costs more than you'd think. Show it at any branch and you're you.\" She pulled the ledger back toward herself. \"Contracts at your rank are on the board, the left-hand wall, lower rows. Novice work, mostly. Take what you like to the counter, I log it active, you do the work, and you bring the proof back here to any desk like this one to get paid. Nothing pays out until you turn it in — not to the client, not anywhere else. Just the Guild.\"\n\nShe glanced past him at the board, then back.\n\n\"That's you registered, Alaric Red. The board's all yours.\"",
+   "mes": "\"Eighteen.\" Maren wrote it down and swept the 20 gold from the dish into a lockbox under the counter. \"Right. Hand on the stone, flat, just a few heartbeats.\"\n\nThe crystal was cool under Alaric's palm, then not — a faint hum ran up through his fingers, and a thread of pale light climbed inside the pillar before settling. Maren leaned over and read the marking.\n\n\"F-rank. Fresh, but everyone starts somewhere.\" She said it without judgment, already writing again. \"Power Rank's what you are; Guild Rank's what you've proven. Yours is Novice as of today.\"\n\nShe pressed a small metal plate into his hands — palm-sized, dull pewter, the Guild's crossed sword-and-arrow stamped into it, his name etched beneath in thin, careful lines. The metal warmed faintly against his skin, alive in some small way.\n\n\"That's your mark. The enchantment keeps it tied to the rolls, so don't lose it — replacing one costs more than you'd think. Show it at any branch and you're you.\" She pulled the ledger back toward herself. \"Contracts at your rank are on the board, the left-hand wall, lower rows. Novice work, mostly. Take what you like to the counter, I log it active, you do the work, and you bring the proof back here to any desk like this one to get paid. Nothing pays out until you turn it in — not to the client, not anywhere else. Just the Guild.\"\n\nShe glanced past him at the board, then back.\n\n\"That's you registered, Alaric Red. The board's all yours.\"",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -1861,7 +1861,7 @@
          "id": "m.t5.m10.ep",
          "turn": 5,
          "minute": 555,
-         "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"*i pay the 2 silver and finisht the registration saying* im 18\"",
+         "text": "Adventurers' Guild hall, Alderwatch: {pc}: \"*i pay the 20 gold and finisht the registration saying* im 18\"",
          "who": [
           "pc"
          ],
@@ -1894,7 +1894,7 @@
        }
       }
      ],
-     "text_hash": "ef9e6546",
+     "text_hash": "0945c701",
      "corrections": [],
      "extraction": {
       "status": "applied",
@@ -1907,8 +1907,8 @@
        "deltas": []
       }
      },
-     "panel": "`UNDERSTOOD — \"i pay the 2 silver and finisht the registration\" → offer.accept (booked)`\n`PURCHASE COMPLETE · -20 copper · Guild registration fee`\n`COIN: 50 → 30 copper`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate<br><b>Coin</b>: 3 Silver<br><b>Quests</b>: —<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 09:15 · Alderwatch — Adventurers' Guild hall, Alderwatch · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 09:15 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Maren (Guild hall clerk, ENGAGED)</div></details>",
+     "panel": "`UNDERSTOOD — \"i pay the 20 gold and finisht the registration\" → offer.accept (booked)`\n`PURCHASE COMPLETE · -20 gold · Guild registration fee`\n`COIN: 50 → 30 gold`",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate<br><b>Coin</b>: 30 gold<br><b>Quests</b>: —<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 09:15 · Alderwatch — Adventurers' Guild hall, Alderwatch · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 09:15 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Maren (Guild hall clerk, ENGAGED)</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }
@@ -2015,8 +2015,8 @@
          "rank": "Novice",
          "level": 1,
          "qtype": "minor",
-         "payout_cp": 60,
-         "reward": "60 cp",
+         "payout_gold": 60,
+         "reward": "60 gold",
          "task": "Cull the restless skeletons haunting level 1 of the Old Crown Catacombs beneath the ruined chapel west of the city so the wardens can resume walled burials there.",
          "desired_end_state": "Level 1 of the Old Crown Catacombs is cleared of restless skeletons and the temple wardens resume burials in the upper galleries.",
          "objectives": [
@@ -2088,8 +2088,8 @@
          "rank": "Novice",
          "level": 2,
          "qtype": "standard",
-         "payout_cp": 110,
-         "reward": "110 cp",
+         "payout_gold": 110,
+         "reward": "110 gold",
          "task": "Hunt down the bog striders nesting among the eel-weirs of the Reed Flats so the fishers' boats can launch at dawn again.",
          "desired_end_state": "The bog striders are driven off or killed and the eel boats of the Reed Flats launch safely again.",
          "objectives": [
@@ -2152,8 +2152,8 @@
          "rank": "Novice",
          "level": 2,
          "qtype": "standard",
-         "payout_cp": 90,
-         "reward": "90 cp",
+         "payout_gold": 90,
+         "reward": "90 gold",
          "task": "Escort Hetta Rollander's wool cart and her driver to Ferrow's Ford market, where feral dogs have been harrying carts along the river road.",
          "desired_end_state": "The wool cart and its driver arrive safely at Ferrow's Ford market.",
          "objectives": [
@@ -2216,8 +2216,8 @@
          "rank": "Novice",
          "level": 1,
          "qtype": "minor",
-         "payout_cp": 45,
-         "reward": "45 cp",
+         "payout_gold": 45,
+         "reward": "45 gold",
          "task": "Deliver Sela Vunn's crate of healing draughts to the foreman of the Greybar quarry camp before the stone-cutters' shift ends, as bandit rumors on the moor road make her regular runner unwilling to go.",
          "desired_end_state": "The crate of healing draughts is delivered intact to the foreman at the Greybar quarry camp.",
          "objectives": [
@@ -2290,8 +2290,8 @@
          "rank": "Novice",
          "level": 2,
          "qtype": "standard",
-         "payout_cp": 100,
-         "reward": "100 cp",
+         "payout_gold": 100,
+         "reward": "100 gold",
          "task": "Hunt the old tusked boar that has been trampling the mill ponds and goring a carter in the Mill Woods, and put a stop to its raids.",
          "desired_end_state": "The tusked boar is killed or driven from the Mill Woods and the mill ponds and cart track are safe again.",
          "objectives": [
@@ -2387,7 +2387,7 @@
         "outcome": {
          "kind": "v4",
          "actions": [
-          "1. READS the Novice board — BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Skeletons in the Upper Burial Galleries** — client: Temple Wardens of Alderwatch · reward: 60 cp · Cull the restless skeletons haunting level 1 of the Old Crown Catacombs beneath the ruined chapel west of the city so the wardens can resume walled burials there.\n**Bog Striders at the Eel-Weirs** — client: Reed Flats Eel-Fishers' Cooperative · reward: 110 cp · Hunt down the bog striders nesting among the eel-weirs of the Reed Flats so the fishers' boats can launch at dawn again.\n**Wool Cart to Ferrow's Ford** — client: Mistress Hetta Rollander, wool factor · reward: 90 cp · Escort Hetta Rollander's wool cart and her driver to Ferrow's Ford market, where feral dogs have been harrying carts along the river road.\n**Healing Draughts to the Quarry Camp** — client: Apothecary Sela Vunn · reward: 45 cp · Deliver Sela Vunn's crate of healing draughts to the foreman of the Greybar quarry camp before the stone-cutters' shift ends, as bandit rumors on the moor road make her regular runner unwilling to go.\n**Wild Boar in the Mill Woods** — client: Alderwatch Miller's Guild · reward: 100 cp · Hunt the old tusked boar that has been trampling the mill ponds and goring a carter in the Mill Woods, and put a stop to its raids.\nStored objectives and any verification examples are continuity memory only."
+          "1. READS the Novice board — BOARD (these listings now become canonical because Alaric actually reads them; show exactly these, invent no other official contract; present the notices in the existing title-first readable format; these official listings have JUST become available: do not claim, withdraw or retroactively remove any of them during this first display):\n**Skeletons in the Upper Burial Galleries** — client: Temple Wardens of Alderwatch · reward: 60 gold · Cull the restless skeletons haunting level 1 of the Old Crown Catacombs beneath the ruined chapel west of the city so the wardens can resume walled burials there.\n**Bog Striders at the Eel-Weirs** — client: Reed Flats Eel-Fishers' Cooperative · reward: 110 gold · Hunt down the bog striders nesting among the eel-weirs of the Reed Flats so the fishers' boats can launch at dawn again.\n**Wool Cart to Ferrow's Ford** — client: Mistress Hetta Rollander, wool factor · reward: 90 gold · Escort Hetta Rollander's wool cart and her driver to Ferrow's Ford market, where feral dogs have been harrying carts along the river road.\n**Healing Draughts to the Quarry Camp** — client: Apothecary Sela Vunn · reward: 45 gold · Deliver Sela Vunn's crate of healing draughts to the foreman of the Greybar quarry camp before the stone-cutters' shift ends, as bandit rumors on the moor road make her regular runner unwilling to go.\n**Wild Boar in the Mill Woods** — client: Alderwatch Miller's Guild · reward: 100 gold · Hunt the old tusked boar that has been trampling the mill ponds and goring a carter in the Mill Woods, and put a stop to its raids.\nStored objectives and any verification examples are continuity memory only."
          ],
          "extra": [],
          "resolutions": [
@@ -2446,7 +2446,7 @@
    }
   },
   {
-   "mes": "The lower rows of the board held the Novice slips, each written in a tidy clerk's hand and stamped with the Guild's seal at the foot. Alaric read them over.\n\n**Skeletons in the Upper Burial Galleries** — client: Temple Wardens of Alderwatch · reward: 60 cp · Cull the restless skeletons haunting level 1 of the Old Crown Catacombs beneath the ruined chapel west of the city so the wardens can resume walled burials there.\n\n**Bog Striders at the Eel-Weirs** — client: Reed Flats Eel-Fishers' Cooperative · reward: 110 cp · Hunt down the bog striders nesting among the eel-weirs of the Reed Flats so the fishers' boats can launch at dawn again.\n\n**Wool Cart to Ferrow's Ford** — client: Mistress Hetta Rollander, wool factor · reward: 90 cp · Escort Hetta Rollander's wool cart and her driver to Ferrow's Ford market, where feral dogs have been harrying carts along the river road.\n\n**Healing Draughts to the Quarry Camp** — client: Apothecary Sela Vunn · reward: 45 cp · Deliver Sela Vunn's crate of healing draughts to the foreman of the Greybar quarry camp before the stone-cutters' shift ends, as bandit rumors on the moor road make her regular runner unwilling to go.\n\n**Wild Boar in the Mill Woods** — client: Alderwatch Miller's Guild · reward: 100 cp · Hunt the old tusked boar that has been trampling the mill ponds and goring a carter in the Mill Woods, and put a stop to its raids.\n\nBehind him, Maren's pen scratched on. One of the sleeping men snored, shifted, and went quiet again.",
+   "mes": "The lower rows of the board held the Novice slips, each written in a tidy clerk's hand and stamped with the Guild's seal at the foot. Alaric read them over.\n\n**Skeletons in the Upper Burial Galleries** — client: Temple Wardens of Alderwatch · reward: 60 gold · Cull the restless skeletons haunting level 1 of the Old Crown Catacombs beneath the ruined chapel west of the city so the wardens can resume walled burials there.\n\n**Bog Striders at the Eel-Weirs** — client: Reed Flats Eel-Fishers' Cooperative · reward: 110 gold · Hunt down the bog striders nesting among the eel-weirs of the Reed Flats so the fishers' boats can launch at dawn again.\n\n**Wool Cart to Ferrow's Ford** — client: Mistress Hetta Rollander, wool factor · reward: 90 gold · Escort Hetta Rollander's wool cart and her driver to Ferrow's Ford market, where feral dogs have been harrying carts along the river road.\n\n**Healing Draughts to the Quarry Camp** — client: Apothecary Sela Vunn · reward: 45 gold · Deliver Sela Vunn's crate of healing draughts to the foreman of the Greybar quarry camp before the stone-cutters' shift ends, as bandit rumors on the moor road make her regular runner unwilling to go.\n\n**Wild Boar in the Mill Woods** — client: Alderwatch Miller's Guild · reward: 100 gold · Hunt the old tusked boar that has been trampling the mill ponds and goring a carter in the Mill Woods, and put a stop to its raids.\n\nBehind him, Maren's pen scratched on. One of the sleeping men snored, shifted, and went quiet again.",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -2500,7 +2500,7 @@
        }
       }
      ],
-     "text_hash": "85c730ee",
+     "text_hash": "b1e8279b",
      "corrections": [],
      "extraction": {
       "status": "applied",
@@ -2520,7 +2520,7 @@
       }
      },
      "panel": "`UNDERSTOOD — \"i walk over to the quest board looking at it\" → board.read (booked)`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate<br><b>Coin</b>: 3 Silver<br><b>Quests</b>: —<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 09:18 · Alderwatch — Adventurers' Guild hall, Alderwatch · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 09:18 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Maren (Guild hall clerk, ENGAGED)</div></details>",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate<br><b>Coin</b>: 30 gold<br><b>Quests</b>: —<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 09:18 · Alderwatch — Adventurers' Guild hall, Alderwatch · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 09:18 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Maren (Guild hall clerk, ENGAGED)</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }
@@ -2707,7 +2707,7 @@
         "outcome": {
          "kind": "v4",
          "actions": [
-          "1. ACCEPTS — \"Skeletons in the Upper Burial Galleries\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: Level 1 of the Old Crown Catacombs is cleared of restless skeletons and the temple wardens resume burials in the upper galleries.. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (60 cp), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
+          "1. ACCEPTS — \"Skeletons in the Upper Burial Galleries\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: Level 1 of the Old Crown Catacombs is cleared of restless skeletons and the temple wardens resume burials in the upper galleries.. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (60 gold), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
          ],
          "extra": [],
          "resolutions": [
@@ -2760,7 +2760,7 @@
    }
   },
   {
-   "mes": "Alaric laid the slip on the counter. Maren read it, stamped the Guild's seal into the ledger column beside his name, and dipped the pen once more.\n\n\"Skeletons in the Upper Burial Galleries. Active as of now.\" She blew across the wet ink, then held out the slip — the paper carried a faint warmth, like a sun-warmed windowsill, the same enchantment that tied it to the rolls. \"Keep that on you. It's your word the work is yours.\"\n\nShe pulled a thin folder from a drawer and slid out a smaller sheet, handing it over with the slip.\n\n\"The chapel's an hour west by the west road — you'll see it from the road before you reach it, broken tower, yew trees. The temple wardens keep a lodge there; they're the ones who posted the work, so they'll know what you've come for when you walk in. The upper galleries are the first level, under the chapel floor. They can tell you which stair to take.\" She closed the folder. \"When the work's done, you come back here — or any Guild desk anywhere — and turn the slip in with whatever shows it's done. That's when you get paid. Not before, and not from the wardens' own hands. The Guild pays its own.\"\n\nShe straightened the slip's corner where it had curled.\n\n\"Sixty copper on turn-in. Any questions, I'm here most days. Otherwise — the road's that way.\" A nod toward the doors.",
+   "mes": "Alaric laid the slip on the counter. Maren read it, stamped the Guild's seal into the ledger column beside his name, and dipped the pen once more.\n\n\"Skeletons in the Upper Burial Galleries. Active as of now.\" She blew across the wet ink, then held out the slip — the paper carried a faint warmth, like a sun-warmed windowsill, the same enchantment that tied it to the rolls. \"Keep that on you. It's your word the work is yours.\"\n\nShe pulled a thin folder from a drawer and slid out a smaller sheet, handing it over with the slip.\n\n\"The chapel's an hour west by the west road — you'll see it from the road before you reach it, broken tower, yew trees. The temple wardens keep a lodge there; they're the ones who posted the work, so they'll know what you've come for when you walk in. The upper galleries are the first level, under the chapel floor. They can tell you which stair to take.\" She closed the folder. \"When the work's done, you come back here — or any Guild desk anywhere — and turn the slip in with whatever shows it's done. That's when you get paid. Not before, and not from the wardens' own hands. The Guild pays its own.\"\n\nShe straightened the slip's corner where it had curled.\n\n\"60 gold on turn-in. Any questions, I'm here most days. Otherwise — the road's that way.\" A nod toward the doors.",
    "is_user": false,
    "is_system": false,
    "extra": {
@@ -2789,7 +2789,7 @@
          "type": "fact",
          "s": "Guild payout",
          "p": "stated",
-         "o": "sixty copper on turn-in for the Skeletons contract"
+         "o": "60 gold on turn-in for the Skeletons contract"
         },
         "rule": "engine_owned_fact",
         "reason": "a known Guild contract keeps payout and formal status/completion in the engine domain; use quest.detail/quest.progress/quest.ready for story progress instead of overriding that state with a free fact"
@@ -2910,7 +2910,7 @@
        }
       }
      ],
-     "text_hash": "9fcb3f3f",
+     "text_hash": "a6eb3459",
      "corrections": [],
      "extraction": {
       "status": "applied",
@@ -2962,7 +2962,7 @@
          "type": "fact",
          "s": "Guild payout",
          "p": "stated",
-         "o": "sixty copper on turn-in for the Skeletons contract"
+         "o": "60 gold on turn-in for the Skeletons contract"
         }
        ]
       }
@@ -2982,7 +2982,7 @@
       }
      ],
      "panel": "`UNDERSTOOD — \"i take the Skeletons in ther Upper Burial Galleries Quest and register\" → quest.accept (booked)`\n`ENGINE REFUSED 2 reported changes (engine_owned_fact): see #audit or the event export`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries<br><b>Coin</b>: 3 Silver<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 cp)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 09:18 · Alderwatch — Adventurers' Guild hall, Alderwatch · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 09:18 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Maren (Guild hall clerk, ENGAGED)<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries</div></details>",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries<br><b>Coin</b>: 30 gold<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 gold)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 09:18 · Alderwatch — Adventurers' Guild hall, Alderwatch · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 09:18 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Maren (Guild hall clerk, ENGAGED)<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }
@@ -3605,7 +3605,7 @@
       }
      ],
      "panel": "`ACTIVE SCENE — Temple Warden Of The Ruined Chapel · SHORT`\n`UNDERSTOOD — \"i travel to the Quest location\" → go (allowed)`\n`ENGINE REFUSED 2 reported changes (passage): see #audit or the event export`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries<br><b>Coin</b>: 3 Silver<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 cp)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 10:28 · Alderwatch — Adventurers' Guild hall, Alderwatch · 2 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 10:28 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Maren (Guild hall clerk, ENGAGED) · Temple Warden Of The Ruined Chapel (temple warden of the ruined chapel, SHORT)<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries</div></details>",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 0/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries<br><b>Coin</b>: 30 gold<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 gold)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 10:28 · Alderwatch — Adventurers' Guild hall, Alderwatch · 2 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 10:28 (morning)<br><b>Location</b>: Alderwatch, Valedorn Crown — Adventurers' Guild hall, Alderwatch<br><b>Present</b>: Maren (Guild hall clerk, ENGAGED) · Temple Warden Of The Ruined Chapel (temple warden of the ruined chapel, SHORT)<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }
@@ -5795,7 +5795,7 @@
          "material": "bone",
          "species": "Restless Skeleton",
          "anchor": "skeleton",
-         "value_cp": 1
+         "value_gold": 1
         }
        }
       },
@@ -5824,7 +5824,7 @@
          "material": "dust",
          "species": "Restless Skeleton",
          "anchor": "skeleton",
-         "value_cp": 2
+         "value_gold": 2
         }
        }
       },
@@ -6011,7 +6011,7 @@
       }
      },
      "panel": "`— Round 3 —`\n`Alaric: Basic Attack → Restless Skeleton A`\n`  14 damage → Restless Skeleton A HP 14 - 14 = 0 DEFEATED`\n`HP: Restless Skeleton A 0/84 (defeated) · Alaric 55/80`\n`Alaric: MP 40/72 · STA 100/100`\n`COMBAT END — Restless Skeleton A defeated · +120 XP → XP 20/200`\n`LOOT ACQUIRED:`\n`  F-Rank Restless Skeleton Bone ×2`\n`  F-Rank Restless Skeleton Grave Dust ×1`\n`LEVEL UP → Level 2 (+5 free Stat Points)`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 55/85 · MP 40/84 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 55/85 (wounded) · MP 40/84 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 7 · PER 5 · WIL 7 · Free Stat Points 5<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 3 Silver<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 cp)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 11:28 · Valedorn Crown — Old Crown Catacombs</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 11:28 (morning)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: none known yet (#map)<br><b>Present</b>: Restless Skeleton A (dead, LONG)<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Here</b>: a dry clicking and slow dragging sound comes from deeper below the corridor (sign)</div></details>",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 55/85 · MP 40/84 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 55/85 (wounded) · MP 40/84 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 7 · PER 5 · WIL 7 · Free Stat Points 5<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 30 gold<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 gold)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 11:28 · Valedorn Crown — Old Crown Catacombs</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 11:28 (morning)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: none known yet (#map)<br><b>Present</b>: Restless Skeleton A (dead, LONG)<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Here</b>: a dry clicking and slow dragging sound comes from deeper below the corridor (sign)</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }
@@ -6550,7 +6550,7 @@
       }
      },
      "panel": "`UNDERSTOOD — \"i continue deeper down the corridor\" → go (allowed)`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 55/85 · MP 40/124 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 55/85 (wounded) · MP 40/124 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 12 · PER 5 · WIL 7<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 3 Silver<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 cp)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 11:43 · Valedorn Crown — Old Crown Catacombs › Bier Chamber</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 11:43 (morning)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs › Bier Chamber<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: out to Old Crown Catacombs · far doorway with steps leading down → Stairway Down from the Bier Chamber, down<br><b>Present</b>: nobody besides Alaric<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Here</b>: drag furrows on the chamber floor and a sour, wrong-smelling draft from the stairway down point to whatever dragged itself deeper below (sign)</div></details>",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 55/85 · MP 40/124 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 55/85 (wounded) · MP 40/124 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 12 · PER 5 · WIL 7<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 30 gold<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 gold)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 11:43 · Valedorn Crown — Old Crown Catacombs › Bier Chamber</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 11:43 (morning)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs › Bier Chamber<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: out to Old Crown Catacombs · far doorway with steps leading down → Stairway Down from the Bier Chamber, down<br><b>Present</b>: nobody besides Alaric<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Here</b>: drag furrows on the chamber floor and a sour, wrong-smelling draft from the stairway down point to whatever dragged itself deeper below (sign)</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }
@@ -6809,7 +6809,7 @@
       }
      },
      "panel": "`UNDERSTOOD — \"i sit down and meditate for 2 hours\" → activity (booked)`\n`TIME — rest for 120 minutes: 120 min (now Day 1, 13:43 (midday))`\n`RECOVERY — HP 55→72/85, MP 40→77/124`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 72/85 · MP 77/124 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 72/85 (lightly wounded) · MP 77/124 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 12 · PER 5 · WIL 7<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 3 Silver<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 cp)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 13:43 · Valedorn Crown — Old Crown Catacombs › Bier Chamber</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 13:43 (midday)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs › Bier Chamber<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: out to Old Crown Catacombs · far doorway with steps leading down → Stairway Down from the Bier Chamber, down<br><b>Present</b>: nobody besides Alaric<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Here</b>: drag furrows on the chamber floor and a sour, wrong-smelling draft from the stairway down point to whatever dragged itself deeper below (sign)</div></details>",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 72/85 · MP 77/124 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 72/85 (lightly wounded) · MP 77/124 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 12 · PER 5 · WIL 7<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 30 gold<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 gold)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 13:43 · Valedorn Crown — Old Crown Catacombs › Bier Chamber</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 13:43 (midday)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs › Bier Chamber<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: out to Old Crown Catacombs · far doorway with steps leading down → Stairway Down from the Bier Chamber, down<br><b>Present</b>: nobody besides Alaric<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Here</b>: drag furrows on the chamber floor and a sour, wrong-smelling draft from the stairway down point to whatever dragged itself deeper below (sign)</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }
@@ -7243,7 +7243,7 @@
       }
      },
      "panel": "`UNDERSTOOD — \"i walk down the stairs\" → go (allowed)`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 72/85 · MP 77/124 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 72/85 (lightly wounded) · MP 77/124 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 12 · PER 5 · WIL 7<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 3 Silver<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 cp)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 13:58 · Valedorn Crown — Old Crown Catacombs › Black Corridor below the Bier Chamber</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 13:58 (midday)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs › Black Corridor below the Bier Chamber<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: Bier Chamber<br><b>Present</b>: nobody besides Alaric<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Here</b>: A wet, rhythmic sound of something working at something comes from far down the black corridor; it pauses and resumes, and the reply says it has heard Alaric (sign)</div></details>",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 72/85 · MP 77/124 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 72/85 (lightly wounded) · MP 77/124 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 12 · PER 5 · WIL 7<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 30 gold<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 gold)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 13:58 · Valedorn Crown — Old Crown Catacombs › Black Corridor below the Bier Chamber</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 13:58 (midday)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs › Black Corridor below the Bier Chamber<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: Bier Chamber<br><b>Present</b>: nobody besides Alaric<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Here</b>: A wet, rhythmic sound of something working at something comes from far down the black corridor; it pauses and resumes, and the reply says it has heard Alaric (sign)</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }
@@ -7723,7 +7723,7 @@
       }
      },
      "panel": "`ACTIVE SCENE — Ghoul A · HP 108/108 · SHORT`\n`UNDERSTOOD — \"i walk further slower now to not draw attention\" → go (allowed)`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 72/85 · MP 77/124 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 72/85 (lightly wounded) · MP 77/124 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 12 · PER 5 · WIL 7<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 3 Silver<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 cp)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 14:13 · Valedorn Crown — Old Crown Catacombs › Sagging Hollow in the Black Corridor · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 14:13 (afternoon)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs › Sagging Hollow in the Black Corridor<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: Black Corridor below the Bier Chamber<br><b>Present</b>: Ghoul A (SHORT)<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Journal</b>: 1 more (older or settled): #journal</div></details>",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 72/85 · MP 77/124 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 72/85 (lightly wounded) · MP 77/124 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 12 · PER 5 · WIL 7<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 30 gold<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 gold)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 14:13 · Valedorn Crown — Old Crown Catacombs › Sagging Hollow in the Black Corridor · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 14:13 (afternoon)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs › Sagging Hollow in the Black Corridor<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: Black Corridor below the Bier Chamber<br><b>Present</b>: Ghoul A (SHORT)<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Journal</b>: 1 more (older or settled): #journal</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }
@@ -9739,7 +9739,7 @@
       }
      ],
      "panel": "`— Round 3 —`\n`Alaric: Flame Lance → Ghoul A · MP 47 - 16 = 31 · then steps back (Ghoul A ENGAGED → SHORT)`\n`  48 damage → Ghoul A HP 60 - 48 = 12`\n`— Round 4 —`\n`Ghoul A (moves SHORT → ENGAGED): Bony strike → Alaric`\n`  37 damage → Alaric HP 21 - 37 → 0 DEFEATED`\n`HP: Ghoul A 12/108 · Alaric 0/85 (defeated)`\n`Range: Ghoul A ENGAGED`\n`Alaric: MP 31/124 · STA 100/100`\n`COMBAT END — Alaric is dead`\n`ENGINE REFUSED 1 reported change (object): see #audit or the event export`",
-     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 0/85 · MP 31/124 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice · DEAD<br><b>Resources</b>: HP 0/85 (dead) · MP 31/124 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 12 · PER 5 · WIL 7<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 3 Silver<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 cp)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 14:13 · Valedorn Crown — Old Crown Catacombs › Sagging Hollow in the Black Corridor · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 14:13 (afternoon)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs › Sagging Hollow in the Black Corridor<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: Black Corridor below the Bier Chamber<br><b>Present</b>: Ghoul A (ENGAGED)<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Journal</b>: 1 more (older or settled): #journal</div></details>",
+     "hud": "<details class=\"avereth-hud\"><summary>Alaric — L2 Mage · HP 0/85 · MP 31/124 · STA 100/100 · 3 Silver</summary><div class=\"avereth-hud-body\"><b>Level</b>: 2 Mage · Power Rank F · Guild Rank Novice · DEAD<br><b>Resources</b>: HP 0/85 (dead) · MP 31/124 · STA 100/100 · XP 20/200<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 12 · PER 5 · WIL 7<br><b>Combat</b>: ATK 0 · MATK 6 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Flame Lance P1 · Focused Ward P1<br><b>Equipped</b>: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · Guild contract slip: Skeletons in the Upper Burial Galleries · F-Rank Restless Skeleton Bone ×2 · F-Rank Restless Skeleton Grave Dust<br><b>Coin</b>: 30 gold<br><b>Quests</b>: Skeletons in the Upper Burial Galleries (active · Novice · reward 60 gold)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 1, 14:13 · Valedorn Crown — Old Crown Catacombs › Sagging Hollow in the Black Corridor · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 1, 14:13 (afternoon)<br><b>Location</b>: Valedorn Crown — Old Crown Catacombs › Sagging Hollow in the Black Corridor<br><b>Dungeon</b>: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled<br><b>Exits</b>: Black Corridor below the Bier Chamber<br><b>Present</b>: Ghoul A (ENGAGED)<br><b>Active quests</b>: Skeletons in the Upper Burial Galleries<br><b>Journal</b>: 1 more (older or settled): #journal</div></details>",
      "build": "4.3.0-c.6.6.24"
     }
    }

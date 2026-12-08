@@ -4,7 +4,7 @@
   "user": 97,
   "reply": 98,
   "input": "I accept the hour of pushing the cart to market.",
-  "prose": "\"Good man.\" She put his shoulder to the shaft with hers, told the boy to grab the turnips, and on three they heaved. The wheel came out of the rut with a sucking sound, the cart lurched level, and after that it was just the long slow shove up the last stretch of road, her boots slipping, the boy steering the front, turnips rolling off and being chased back twice.\n\nShe talked the whole way, unasked. Dagny, she was called—turnips and late cabbage out of a holding west of the city, husband bad with his back, the boy called Pip and talked about by name at least a dozen times. The bell for market began tolling as they came through the west gate, and they rolled into the square with the stalls already unfolding around them.\n\n\"Made it.\" She straightened, rubbing her shoulder, and dug in her apron. \"Said bread money, so it's bread money.\" She pressed three copper into his palm, still warm from her apron, then paused, squinting at him. \"You're the one who burned the vines off Maretta's south terraces, aren't you? Kessa's cousin's girl saw the smoke from the high rows.\" She didn't wait for confirmation. \"Well. If you've more honest work in you, the Guild's up Copper Street, past the fountain. Everyone knows it.\"\n\nShe turned to her cart and began unloading turnips, and Pip waved once, shy, before hauling a basket after her.",
+  "prose": "\"Good man.\" She put his shoulder to the shaft with hers, told the boy to grab the turnips, and on three they heaved. The wheel came out of the rut with a sucking sound, the cart lurched level, and after that it was just the long slow shove up the last stretch of road, her boots slipping, the boy steering the front, turnips rolling off and being chased back twice.\n\nShe talked the whole way, unasked. Dagny, she was called—turnips and late cabbage out of a holding west of the city, husband bad with his back, the boy called Pip and talked about by name at least a dozen times. The bell for market began tolling as they came through the west gate, and they rolled into the square with the stalls already unfolding around them.\n\n\"Made it.\" She straightened, rubbing her shoulder, and dug in her apron. \"Said bread money, so it's bread money.\" She pressed 3 gold into his palm, still warm from her apron, then paused, squinting at him. \"You're the one who burned the vines off Maretta's south terraces, aren't you? Kessa's cousin's girl saw the smoke from the high rows.\" She didn't wait for confirmation. \"Well. If you've more honest work in you, the Guild's up Copper Street, past the fountain. Everyone knows it.\"\n\nShe turned to her cart and began unloading turnips, and Pip waved once, shy, before hauling a basket after her.",
   "quest": {
     "id": "quest.an_hour_of_pushing_the_stuck_cart_to_market",
     "title": "An hour of pushing the stuck cart to market",
@@ -12,7 +12,7 @@
     "giver": "npc.npccartwoman",
     "client": null,
     "rank": null,
-    "payout_cp": null,
+    "payout_gold": null,
     "reward": null,
     "objectives": [
       {
@@ -263,9 +263,9 @@
         "seq": 6,
         "type": "coin.gift",
         "from": "npc.npccartwoman",
-        "cp": 3,
+        "gold": 3,
         "why": "promised bread money for pushing the cart to market",
-        "said": "three copper"
+        "said": "3 gold"
       },
       {
         "seq": 7,
@@ -307,7 +307,7 @@
         "text": "The stuck cart was freed and pushed to market; Dagny paid the promised bread money.",
         "kind": "promise",
         "status": "resolved",
-        "resolution": "Cart freed, hauled through the west gate into the market square; Dagny paid three copper."
+        "resolution": "Cart freed, hauled through the west gate into the market square; Dagny paid 3 gold."
       }
     ]
   }

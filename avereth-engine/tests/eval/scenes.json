@@ -5,7 +5,7 @@
   "verge": {
    "here": {"id": "loc.redmarch.verge", "path": "Veyrhold › public roadside verge outside Redmarch"},
    "time": "day 1, 07:40",
-   "alaric": "not a Guild member · 50 cp",
+   "alaric": "not a Guild member · 50 gold",
    "present": [],
    "places": [
     {"id": "loc.redmarch", "name": "Redmarch, city"},
@@ -21,7 +21,7 @@
   "gate": {
    "here": {"id": "loc.redmarch.west_gate", "path": "Veyrhold › Redmarch › west gate"},
    "time": "day 1, 08:00",
-   "alaric": "not a Guild member · 50 cp",
+   "alaric": "not a Guild member · 50 gold",
    "present": [{"id": "npc.gate_guard", "label": "gate guard"}],
    "places": [
     {"id": "loc.redmarch", "name": "Redmarch, city"},
@@ -29,7 +29,7 @@
     {"id": "loc.redmarch.guild_hall", "name": "Adventurers' Guild hall, Redmarch"}
    ],
    "offers": [
-    {"id": "offer.gate_toll", "seller": "gate guard", "lines": [{"id": "l1", "what": "entry toll", "price_cp": 1}]}
+    {"id": "offer.gate_toll", "seller": "gate guard", "lines": [{"id": "l1", "what": "entry toll", "price_gold": 1}]}
    ],
    "objects": [
     {"id": "obj.pouch", "name": "small coin pouch"},
@@ -39,7 +39,7 @@
   "hall_new": {
    "here": {"id": "loc.redmarch.guild_hall", "path": "Veyrhold › Redmarch › Adventurers' Guild hall"},
    "time": "day 1, 08:20",
-   "alaric": "not a Guild member · 50 cp",
+   "alaric": "not a Guild member · 50 gold",
    "present": [{"id": "npc.guild_clerk", "label": "Guild clerk"}],
    "places": [{"id": "loc.redmarch", "name": "Redmarch, city"}],
    "objects": [{"id": "obj.pouch", "name": "small coin pouch"}]
@@ -47,28 +47,28 @@
   "hall_fee": {
    "here": {"id": "loc.redmarch.guild_hall", "path": "Veyrhold › Redmarch › Adventurers' Guild hall"},
    "time": "day 1, 08:25",
-   "alaric": "not a Guild member · 50 cp",
+   "alaric": "not a Guild member · 50 gold",
    "present": [{"id": "npc.guild_clerk", "label": "Guild clerk"}],
    "places": [{"id": "loc.redmarch", "name": "Redmarch, city"}],
    "offers": [
-    {"id": "offer.registration", "seller": "Guild clerk", "lines": [{"id": "l1", "what": "Guild registration fee", "price_cp": 20}]}
+    {"id": "offer.registration", "seller": "Guild clerk", "lines": [{"id": "l1", "what": "Guild registration fee", "price_gold": 20}]}
    ],
    "objects": [
     {"id": "obj.pouch", "name": "small coin pouch"},
     {"id": "obj.registration_form", "name": "blank registration form", "holder": "here"}
    ],
-   "open": ["the registration fee (20 cp) waits for Alaric's consent"]
+   "open": ["the registration fee (20 gold) waits for Alaric's consent"]
   },
   "hall_plate": {
    "here": {"id": "loc.redmarch.guild_hall", "path": "Veyrhold › Redmarch › Adventurers' Guild hall"},
    "time": "day 1, 08:40",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.guild_clerk", "label": "Guild clerk"}],
    "places": [{"id": "loc.redmarch", "name": "Redmarch, city"}],
    "board_label": "Novice board, on the far wall",
    "board": [
-    {"id": "quest.millers_run_escort", "title": "Miller's Run Escort", "info": "Novice · 80 cp"},
-    {"id": "quest.herb_run_marshmint", "title": "Herb Run — Marshmint", "info": "Novice · 40 cp"}
+    {"id": "quest.millers_run_escort", "title": "Miller's Run Escort", "info": "Novice · 80 gold"},
+    {"id": "quest.herb_run_marshmint", "title": "Herb Run — Marshmint", "info": "Novice · 40 gold"}
    ],
    "objects": [
     {"id": "obj.guild_plate", "name": "Guild registration plate with Alaric's name", "holder": "here"},
@@ -78,7 +78,7 @@
   "hall_board": {
    "here": {"id": "loc.redmarch.guild_hall", "path": "Veyrhold › Redmarch › Adventurers' Guild hall"},
    "time": "day 1, 08:50",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.guild_clerk", "label": "Guild clerk"}],
    "places": [
     {"id": "loc.redmarch", "name": "Redmarch, city"},
@@ -86,11 +86,11 @@
    ],
    "board_label": "Novice board, on the far wall",
    "board": [
-    {"id": "quest.millers_run_escort", "title": "Miller's Run Escort", "info": "Novice · 80 cp · cart to the south-road waystation"},
-    {"id": "quest.weasel_fenwick", "title": "Weasel Sign at Fenwick's Coop", "info": "Novice · 150 cp"},
-    {"id": "quest.herb_run_marshmint", "title": "Herb Run — Marshmint", "info": "Novice · 40 cp · reedbeds east of the mill leat"},
-    {"id": "quest.missing_dog", "title": "Missing Dog, Tanner's Row", "info": "Novice · 20 cp"},
-    {"id": "quest.fence_repair", "title": "Fence Repair, Widow Marsh", "info": "Novice · 50 cp"}
+    {"id": "quest.millers_run_escort", "title": "Miller's Run Escort", "info": "Novice · 80 gold · cart to the south-road waystation"},
+    {"id": "quest.weasel_fenwick", "title": "Weasel Sign at Fenwick's Coop", "info": "Novice · 150 gold"},
+    {"id": "quest.herb_run_marshmint", "title": "Herb Run — Marshmint", "info": "Novice · 40 gold · reedbeds east of the mill leat"},
+    {"id": "quest.missing_dog", "title": "Missing Dog, Tanner's Row", "info": "Novice · 20 gold"},
+    {"id": "quest.fence_repair", "title": "Fence Repair, Widow Marsh", "info": "Novice · 50 gold"}
    ],
    "objects": [
     {"id": "obj.guild_plate", "name": "Guild registration plate"},
@@ -100,20 +100,20 @@
   "hall_board_nonmember": {
    "here": {"id": "loc.redmarch.guild_hall", "path": "Veyrhold › Redmarch › Adventurers' Guild hall"},
    "time": "day 1, 08:30",
-   "alaric": "not a Guild member · 50 cp",
+   "alaric": "not a Guild member · 50 gold",
    "present": [{"id": "npc.guild_clerk", "label": "Guild clerk"}],
    "places": [{"id": "loc.redmarch", "name": "Redmarch, city"}],
    "board_label": "Novice board, on the far wall",
    "board": [
-    {"id": "quest.missing_dog", "title": "Missing Dog, Tanner's Row", "info": "Novice · 20 cp"},
-    {"id": "quest.fence_repair", "title": "Fence Repair, Widow Marsh", "info": "Novice · 50 cp"}
+    {"id": "quest.missing_dog", "title": "Missing Dog, Tanner's Row", "info": "Novice · 20 gold"},
+    {"id": "quest.fence_repair", "title": "Fence Repair, Widow Marsh", "info": "Novice · 50 gold"}
    ],
    "objects": [{"id": "obj.pouch", "name": "small coin pouch"}]
   },
   "hall_board_b": {
    "here": {"id": "loc.redmarch.guild_hall", "path": "Veyrhold › Redmarch › Adventurers' Guild hall"},
    "time": "day 1, 09:00",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.guild_clerk", "label": "Guild clerk"}],
    "places": [
     {"id": "loc.redmarch", "name": "Redmarch, city"},
@@ -126,12 +126,12 @@
    ],
    "board_label": "Novice board, on the far wall",
    "board": [
-    {"id": "quest.rats_woolsack", "title": "Rats in the Woolsack Tavern cellar", "info": "Novice · 30 cp"},
-    {"id": "quest.wolf_problem", "title": "Wolf Problem — Millbrook Hamlet", "info": "Novice · 150 cp"},
-    {"id": "quest.sealed_satchel", "title": "Delivery: Sealed Satchel to the Salt Gate customshouse", "info": "Novice · 40 cp"},
-    {"id": "quest.boletus_tannery", "title": "Boletus Clearing — Tannery Row", "info": "Novice · 50 cp"},
-    {"id": "quest.granary_vermin", "title": "Granary Vermin Control", "info": "Novice · 60 cp"},
-    {"id": "quest.vermin_malthouse", "title": "Vermin in the Malthouse Cellar", "info": "Novice · 50 cp"}
+    {"id": "quest.rats_woolsack", "title": "Rats in the Woolsack Tavern cellar", "info": "Novice · 30 gold"},
+    {"id": "quest.wolf_problem", "title": "Wolf Problem — Millbrook Hamlet", "info": "Novice · 150 gold"},
+    {"id": "quest.sealed_satchel", "title": "Delivery: Sealed Satchel to the Salt Gate customshouse", "info": "Novice · 40 gold"},
+    {"id": "quest.boletus_tannery", "title": "Boletus Clearing — Tannery Row", "info": "Novice · 50 gold"},
+    {"id": "quest.granary_vermin", "title": "Granary Vermin Control", "info": "Novice · 60 gold"},
+    {"id": "quest.vermin_malthouse", "title": "Vermin in the Malthouse Cellar", "info": "Novice · 50 gold"}
    ],
    "objects": [
     {"id": "obj.guild_plate", "name": "Guild registration plate"},
@@ -141,7 +141,7 @@
   "hall_board_c": {
    "here": {"id": "loc.redmarch.guild_hall", "path": "Veyrhold › Redmarch › Adventurers' Guild hall"},
    "time": "day 1, 09:00",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.guild_clerk", "label": "Guild clerk"}],
    "places": [
     {"id": "loc.redmarch", "name": "Redmarch, city"},
@@ -150,9 +150,9 @@
    ],
    "board_label": "Novice board, on the far wall",
    "board": [
-    {"id": "quest.rats_salt_cellar", "title": "Rats in the Salt Cellar", "info": "Novice · 30 cp"},
-    {"id": "quest.rats_blue_ox", "title": "Rats at the Blue Ox Tavern", "info": "Novice · 30 cp"},
-    {"id": "quest.rats_rennick", "title": "Rats in the cellars of Rennick's yard", "info": "Novice · 30 cp"}
+    {"id": "quest.rats_salt_cellar", "title": "Rats in the Salt Cellar", "info": "Novice · 30 gold"},
+    {"id": "quest.rats_blue_ox", "title": "Rats at the Blue Ox Tavern", "info": "Novice · 30 gold"},
+    {"id": "quest.rats_rennick", "title": "Rats in the cellars of Rennick's yard", "info": "Novice · 30 gold"}
    ],
    "objects": [
     {"id": "obj.guild_plate", "name": "Guild registration plate"},
@@ -162,7 +162,7 @@
   "hall_active_one": {
    "here": {"id": "loc.redmarch.guild_hall", "path": "Veyrhold › Redmarch › Adventurers' Guild hall"},
    "time": "day 1, 09:20",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.guild_clerk", "label": "Guild clerk"}],
    "places": [
     {"id": "loc.redmarch", "name": "Redmarch, city"},
@@ -174,10 +174,10 @@
    ],
    "board_label": "Novice board, on the far wall",
    "board": [
-    {"id": "quest.weasel_fenwick", "title": "Weasel Sign at Fenwick's Coop", "info": "Novice · 150 cp"},
-    {"id": "quest.herb_run_marshmint", "title": "Herb Run — Marshmint", "info": "Novice · 40 cp · reedbeds east of the mill leat"},
-    {"id": "quest.missing_dog", "title": "Missing Dog, Tanner's Row", "info": "Novice · 20 cp"},
-    {"id": "quest.fence_repair", "title": "Fence Repair, Widow Marsh", "info": "Novice · 50 cp"}
+    {"id": "quest.weasel_fenwick", "title": "Weasel Sign at Fenwick's Coop", "info": "Novice · 150 gold"},
+    {"id": "quest.herb_run_marshmint", "title": "Herb Run — Marshmint", "info": "Novice · 40 gold · reedbeds east of the mill leat"},
+    {"id": "quest.missing_dog", "title": "Missing Dog, Tanner's Row", "info": "Novice · 20 gold"},
+    {"id": "quest.fence_repair", "title": "Fence Repair, Widow Marsh", "info": "Novice · 50 gold"}
    ],
    "objects": [
     {"id": "obj.guild_plate", "name": "Guild registration plate"},
@@ -187,7 +187,7 @@
   "hall_active_two": {
    "here": {"id": "loc.redmarch.guild_hall", "path": "Veyrhold › Redmarch › Adventurers' Guild hall"},
    "time": "day 1, 17:30",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.guild_clerk", "label": "Guild clerk"}],
    "places": [
     {"id": "loc.redmarch", "name": "Redmarch, city"},
@@ -200,8 +200,8 @@
    ],
    "board_label": "Novice board, on the far wall",
    "board": [
-    {"id": "quest.missing_dog", "title": "Missing Dog, Tanner's Row", "info": "Novice · 20 cp"},
-    {"id": "quest.fence_repair", "title": "Fence Repair, Widow Marsh", "info": "Novice · 50 cp"}
+    {"id": "quest.missing_dog", "title": "Missing Dog, Tanner's Row", "info": "Novice · 20 gold"},
+    {"id": "quest.fence_repair", "title": "Fence Repair, Widow Marsh", "info": "Novice · 50 gold"}
    ],
    "objects": [
     {"id": "obj.marshmint", "name": "marshmint", "qty": 1, "unit": "basket"},
@@ -212,7 +212,7 @@
   "hall_turnin_ready": {
    "here": {"id": "loc.redmarch.guild_hall", "path": "Veyrhold › Redmarch › Adventurers' Guild hall"},
    "time": "day 1, 17:30",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.guild_clerk", "label": "Guild clerk"}],
    "places": [
     {"id": "loc.redmarch", "name": "Redmarch, city"},
@@ -229,7 +229,7 @@
   "hall_turnin_done": {
    "here": {"id": "loc.redmarch.guild_hall", "path": "Veyrhold › Redmarch › Adventurers' Guild hall"},
    "time": "day 1, 18:00",
-   "alaric": "Guild member, Novice · 70 cp",
+   "alaric": "Guild member, Novice · 70 gold",
    "present": [{"id": "npc.guild_clerk", "label": "Guild clerk"}],
    "places": [
     {"id": "loc.redmarch", "name": "Redmarch, city"},
@@ -249,7 +249,7 @@
   "street": {
    "here": {"id": "loc.redmarch.grainmarket_row", "path": "Veyrhold › Redmarch › Grainmarket Row"},
    "time": "day 1, 16:40",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [],
    "places": [
     {"id": "loc.redmarch", "name": "Redmarch, city"},
@@ -275,7 +275,7 @@
   "reedbeds": {
    "here": {"id": "loc.redmarch.reedbeds", "path": "Veyrhold › Redmarch › eastern mill leat › reedbeds"},
    "time": "day 1, 10:40",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [],
    "places": [
     {"id": "loc.redmarch.mill_leat", "name": "eastern mill leat"},
@@ -290,7 +290,7 @@
   "reedbeds_pile": {
    "here": {"id": "loc.redmarch.reedbeds", "path": "Veyrhold › Redmarch › eastern mill leat › reedbeds"},
    "time": "day 1, 16:10",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [],
    "places": [
     {"id": "loc.redmarch.mill_leat", "name": "eastern mill leat"},
@@ -309,7 +309,7 @@
   "inn_no_offer": {
    "here": {"id": "loc.redmarch.marsh_bell", "path": "Veyrhold › Redmarch › lane behind the cooper's yard › Marsh Bell, common room"},
    "time": "day 1, 18:40",
-   "alaric": "Guild member, Novice · 70 cp",
+   "alaric": "Guild member, Novice · 70 gold",
    "present": [{"id": "npc.innkeeper", "label": "innkeeper"}],
    "places": [{"id": "loc.redmarch", "name": "Redmarch, city"}, {"id": "loc.redmarch.guild_hall", "name": "Adventurers' Guild hall"}],
    "objects": [{"id": "obj.pouch", "name": "coin pouch"}]
@@ -317,15 +317,15 @@
   "inn_offer": {
    "here": {"id": "loc.redmarch.marsh_bell", "path": "Veyrhold › Redmarch › lane behind the cooper's yard › Marsh Bell, common room"},
    "time": "day 1, 18:45",
-   "alaric": "Guild member, Novice · 70 cp",
+   "alaric": "Guild member, Novice · 70 gold",
    "present": [{"id": "npc.innkeeper", "label": "innkeeper"}],
    "places": [{"id": "loc.redmarch", "name": "Redmarch, city"}, {"id": "loc.redmarch.guild_hall", "name": "Adventurers' Guild hall"}],
    "offers": [
     {"id": "offer.inn_services", "seller": "innkeeper", "lines": [
-     {"id": "l1", "what": "room for the night", "price_cp": 4},
-     {"id": "l2", "what": "hot bath", "price_cp": 2},
-     {"id": "l3", "what": "laundry", "price_cp": 1},
-     {"id": "l4", "what": "bowl of stew", "price_cp": 2}
+     {"id": "l1", "what": "room for the night", "price_gold": 4},
+     {"id": "l2", "what": "hot bath", "price_gold": 2},
+     {"id": "l3", "what": "laundry", "price_gold": 1},
+     {"id": "l4", "what": "bowl of stew", "price_gold": 2}
     ]}
    ],
    "objects": [{"id": "obj.pouch", "name": "coin pouch"}]
@@ -333,7 +333,7 @@
   "inn_room": {
    "here": {"id": "loc.redmarch.marsh_bell.room", "path": "Veyrhold › Redmarch › Marsh Bell › rented room upstairs"},
    "time": "day 1, 20:10",
-   "alaric": "Guild member, Novice · 63 cp · lodging here tonight",
+   "alaric": "Guild member, Novice · 63 gold · lodging here tonight",
    "present": [],
    "places": [{"id": "loc.redmarch.marsh_bell", "name": "Marsh Bell, common room"}, {"id": "loc.redmarch", "name": "Redmarch, city"}],
    "objects": [
@@ -345,14 +345,14 @@
   "market": {
    "here": {"id": "loc.redmarch.market", "path": "Veyrhold › Redmarch › market square"},
    "time": "day 3, 11:00",
-   "alaric": "Guild member, Novice · 45 cp",
+   "alaric": "Guild member, Novice · 45 gold",
    "present": [{"id": "npc.stallkeeper", "label": "hardware stallkeeper"}, {"id": "npc.furrier", "label": "fur trader"}],
    "places": [{"id": "loc.redmarch", "name": "Redmarch, city"}, {"id": "loc.redmarch.guild_hall", "name": "Adventurers' Guild hall"}],
    "offers": [
     {"id": "offer.stall", "seller": "hardware stallkeeper", "lines": [
-     {"id": "l1", "what": "whetstone", "price_cp": 3},
-     {"id": "l2", "what": "coil of rope", "price_cp": 5},
-     {"id": "l3", "what": "flask of lantern oil", "price_cp": 2}
+     {"id": "l1", "what": "whetstone", "price_gold": 3},
+     {"id": "l2", "what": "coil of rope", "price_gold": 5},
+     {"id": "l3", "what": "flask of lantern oil", "price_gold": 2}
     ]}
    ],
    "objects": [
@@ -363,7 +363,7 @@
   "village_reeve": {
    "here": {"id": "loc.millbrook", "path": "Veyrhold › Millbrook Hamlet › village green"},
    "time": "day 2, 15:20",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.reeve_aldous", "label": "Reeve Aldous"}],
    "places": [
     {"id": "loc.redmarch", "name": "Redmarch, city"},
@@ -372,7 +372,7 @@
    ],
    "quests": [
     {"id": "quest.wolf_problem", "title": "Wolf Problem — Millbrook Hamlet", "info": "Guild contract · active · proof: 3 wolf heads and the reeve's signature on the contract slip"},
-    {"id": "quest.old_well", "title": "Clear the old well", "info": "private job offered by Reeve Aldous · 30 cp · not accepted"}
+    {"id": "quest.old_well", "title": "Clear the old well", "info": "private job offered by Reeve Aldous · 30 gold · not accepted"}
    ],
    "objects": [
     {"id": "obj.wolf_heads", "name": "wolf heads", "qty": 3, "unit": "heads"},
@@ -383,7 +383,7 @@
   "wolves_dead": {
    "here": {"id": "loc.millbrook.woods", "path": "Veyrhold › woods north of Millbrook"},
    "time": "day 2, 13:40",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [],
    "places": [
     {"id": "loc.millbrook", "name": "Millbrook Hamlet"},
@@ -401,7 +401,7 @@
   "forest": {
    "here": {"id": "loc.greenfold", "path": "Veyrhold › Greenfold forest › game trail"},
    "time": "day 1, 10:30",
-   "alaric": "not a Guild member · 50 cp",
+   "alaric": "not a Guild member · 50 gold",
    "present": [],
    "places": [{"id": "loc.redmarch", "name": "Redmarch, city"}, {"id": "loc.greenfold.river", "name": "river bank"}],
    "objects": [{"id": "obj.bow", "name": "hunting bow", "state": "equipped"}, {"id": "obj.pouch", "name": "coin pouch"}]
@@ -409,7 +409,7 @@
   "camp": {
    "here": {"id": "loc.greenfold.camp", "path": "Veyrhold › Greenfold forest › camp by the stream"},
    "time": "day 4, 19:30",
-   "alaric": "Guild member, Novice · 40 cp · HP 52/80",
+   "alaric": "Guild member, Novice · 40 gold · HP 52/80",
    "present": [],
    "places": [{"id": "loc.greenfold", "name": "Greenfold forest"}, {"id": "loc.redmarch", "name": "Redmarch, city"}],
    "objects": [
@@ -424,7 +424,7 @@
   "cellar_after": {
    "here": {"id": "loc.redmarch.rennicks_yard.cellar", "path": "Veyrhold › Redmarch › Rennick's yard › cellar"},
    "time": "day 1, 13:10",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.rennick", "label": "Rennick, yard owner"}],
    "places": [
     {"id": "loc.redmarch.rennicks_yard", "name": "Rennick's yard"},
@@ -442,7 +442,7 @@
   "river_stranger": {
    "here": {"id": "loc.greenfold.river", "path": "Veyrhold › Greenfold forest › river bank"},
    "time": "day 1, 11:20",
-   "alaric": "not a Guild member · 50 cp",
+   "alaric": "not a Guild member · 50 gold",
    "present": [{"id": "npc.stranger", "label": "poacher across the water"}],
    "places": [{"id": "loc.greenfold", "name": "Greenfold forest"}, {"id": "loc.redmarch", "name": "Redmarch, city"}],
    "objects": [
@@ -454,7 +454,7 @@
   "tavern_client": {
    "here": {"id": "loc.redmarch.woolsack", "path": "Veyrhold › Redmarch › Woolsack Tavern, taproom"},
    "time": "day 1, 10:10",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.tavern_owner", "label": "tavern owner, the client"}],
    "places": [
     {"id": "loc.redmarch.woolsack.cellar", "name": "Woolsack cellar, down the stairs"},
@@ -469,7 +469,7 @@
   "malthouse_cellar": {
    "here": {"id": "loc.redmarch.malthouse.cellar", "path": "Veyrhold › Redmarch › Malthouse › cellar"},
    "time": "day 1, 12:30",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.maltster", "label": "maltster, the client"}],
    "places": [
     {"id": "loc.redmarch.malthouse", "name": "Malthouse yard"},
@@ -486,7 +486,7 @@
   "customshouse": {
    "here": {"id": "loc.redmarch.salt_gate", "path": "Veyrhold › Redmarch › Salt Gate customshouse, front door"},
    "time": "day 1, 11:00",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [],
    "places": [{"id": "loc.redmarch", "name": "Redmarch, city"}, {"id": "loc.redmarch.guild_hall", "name": "Adventurers' Guild hall"}],
    "quests": [
@@ -497,7 +497,7 @@
   "street_receipt": {
    "here": {"id": "loc.redmarch.salt_gate", "path": "Veyrhold › Redmarch › Salt Gate customshouse, outside"},
    "time": "day 1, 11:40",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [],
    "places": [{"id": "loc.redmarch", "name": "Redmarch, city"}, {"id": "loc.redmarch.guild_hall", "name": "Adventurers' Guild hall"}],
    "quests": [
@@ -508,7 +508,7 @@
   "granary_yard": {
    "here": {"id": "loc.redmarch.granary", "path": "Veyrhold › Redmarch › east granary, yard"},
    "time": "day 1, 10:00",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.granary_keeper", "label": "granary keeper"}],
    "places": [
     {"id": "loc.redmarch.granary.cellars", "name": "granary cellars, down the stairs"},
@@ -522,7 +522,7 @@
   "blue_ox_cellar": {
    "here": {"id": "loc.redmarch.blue_ox.cellar", "path": "Veyrhold › Redmarch › Blue Ox Tavern › cellar"},
    "time": "day 1, 11:30",
-   "alaric": "Guild member, Novice · 30 cp",
+   "alaric": "Guild member, Novice · 30 gold",
    "present": [{"id": "npc.bren", "label": "Bren, the tavern's cellarman"}],
    "places": [{"id": "loc.redmarch.blue_ox", "name": "Blue Ox Tavern"}, {"id": "loc.redmarch", "name": "Redmarch, city"}],
    "quests": [

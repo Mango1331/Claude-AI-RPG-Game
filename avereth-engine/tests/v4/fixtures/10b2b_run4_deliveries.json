@@ -82,7 +82,7 @@
               "obj.slip.courier_the_wardens_sealed_ledger_to_the_chapel_priory": 1,
               "obj.t16.wardens_sealed_ledger": 1
             },
-            "coin_cp": 30,
+            "gold": 30,
             "xp": 0,
             "free_points": 0,
             "hp": 80,
@@ -327,8 +327,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 60,
-          "reward": "60 cp",
+          "payout_gold": 60,
+          "reward": "60 gold",
           "task": "Hunt and cull the gnasher lizards nesting in the reed banks of the Alderwatch millpond so the mill's waterwheel intake runs clear again.",
           "desired_end_state": "Four gnasher lizards are culled at the millpond and the mill's waterwheel intake runs clear.",
           "objectives": [
@@ -386,8 +386,8 @@
           "rank": "Novice",
           "level": 2,
           "qtype": "standard",
-          "payout_cp": 120,
-          "reward": "120 cp",
+          "payout_gold": 120,
+          "reward": "120 gold",
           "task": "Clear level 1 of the Old Crown Catacombs beneath the ruined chapel west of Alderwatch, putting down the restless skeletons in the burial galleries so the wardens can resume warden patrols.",
           "desired_end_state": "Level 1 of the Old Crown Catacombs is cleared of its restless dead and the temple wardens resume their patrols.",
           "objectives": [
@@ -451,8 +451,8 @@
           "rank": "Novice",
           "level": 2,
           "qtype": "standard",
-          "payout_cp": 90,
-          "reward": "90 cp",
+          "payout_gold": 90,
+          "reward": "90 gold",
           "task": "Escort the dyehouse's wagon of finished cloth and its driver to Fennwick Crossing along the river road, where waylayers have been stopping carts after dusk.",
           "desired_end_state": "The dyehouse wagon and its driver reach Fennwick Crossing safely with the cloth undamaged.",
           "objectives": [
@@ -510,8 +510,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 40,
-          "reward": "40 cp",
+          "payout_gold": 40,
+          "reward": "40 gold",
           "task": "Deliver the warden's sealed ledger to the priory at Chapel Hollow before the week's burial rites are read, taking the forest cut where the wagon road is washed out.",
           "desired_end_state": "The warden's sealed ledger is delivered unopened to the priory at Chapel Hollow.",
           "objectives": [
@@ -596,8 +596,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 70,
-          "reward": "70 cp",
+          "payout_gold": 70,
+          "reward": "70 gold",
           "task": "Clear the stone marten den out of the quarry tool sheds at the Splitrock workings so the cutters can store their tools and lamp oil safely again.",
           "desired_end_state": "The stone marten den is driven off or destroyed and the quarry tool sheds are safe to use again.",
           "objectives": [
@@ -1084,7 +1084,7 @@
               "kind": "service",
               "service": "guild_registration",
               "qty": 1,
-              "price_cp": 20
+              "price_gold": 20
             }
           ]
         }
@@ -1300,7 +1300,7 @@
               "obj.slip.carry_medicine_to_the_hollow_bridge_tollhouse": 1,
               "obj.t46.parcel_of_fever_medicine": 1
             },
-            "coin_cp": 65,
+            "gold": 65,
             "xp": 23,
             "free_points": 0,
             "hp": 80,
@@ -1815,8 +1815,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 60,
-          "reward": "60 cp",
+          "payout_gold": 60,
+          "reward": "60 gold",
           "task": "Hunt and cull the gnasher lizards nesting in the reed banks of the Alderwatch millpond so the mill's waterwheel intake runs clear again.",
           "desired_end_state": "Four gnasher lizards are culled at the millpond and the mill's waterwheel intake runs clear.",
           "objectives": [
@@ -1880,8 +1880,8 @@
           "rank": "Novice",
           "level": 2,
           "qtype": "standard",
-          "payout_cp": 120,
-          "reward": "120 cp",
+          "payout_gold": 120,
+          "reward": "120 gold",
           "task": "Clear level 1 of the Old Crown Catacombs beneath the ruined chapel west of Alderwatch, putting down the restless skeletons in the burial galleries so the wardens can resume warden patrols.",
           "desired_end_state": "Level 1 of the Old Crown Catacombs is cleared of its restless dead and the temple wardens resume their patrols.",
           "objectives": [
@@ -1951,8 +1951,8 @@
           "rank": "Novice",
           "level": 2,
           "qtype": "standard",
-          "payout_cp": 90,
-          "reward": "90 cp",
+          "payout_gold": 90,
+          "reward": "90 gold",
           "task": "Escort the dyehouse's wagon of finished cloth and its driver to Fennwick Crossing along the river road, where waylayers have been stopping carts after dusk.",
           "desired_end_state": "The dyehouse wagon and its driver reach Fennwick Crossing safely with the cloth undamaged.",
           "objectives": [
@@ -2016,8 +2016,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 40,
-          "reward": "40 cp",
+          "payout_gold": 40,
+          "reward": "40 gold",
           "task": "Deliver the warden's sealed ledger to the priory at Chapel Hollow before the week's burial rites are read, taking the forest cut where the wagon road is washed out.",
           "desired_end_state": "The warden's sealed ledger is delivered unopened to the priory at Chapel Hollow.",
           "objectives": [
@@ -2112,8 +2112,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 70,
-          "reward": "70 cp",
+          "payout_gold": 70,
+          "reward": "70 gold",
           "task": "Clear the stone marten den out of the quarry tool sheds at the Splitrock workings so the cutters can store their tools and lamp oil safely again.",
           "desired_end_state": "The stone marten den is driven off or destroyed and the quarry tool sheds are safe to use again.",
           "objectives": [
@@ -2177,8 +2177,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 80,
-          "reward": "80 cp",
+          "payout_gold": 80,
+          "reward": "80 gold",
           "task": "Hunt and cull the bog strider colony at the eel-weirs of the Reed Flats so the eel boats can launch safely again.",
           "desired_end_state": "The bog strider colony is culled and the eel boats launch again.",
           "objectives": [
@@ -2236,8 +2236,8 @@
           "rank": "Novice",
           "level": 2,
           "qtype": "standard",
-          "payout_cp": 150,
-          "reward": "150 cp",
+          "payout_gold": 150,
+          "reward": "150 gold",
           "task": "Clear level 1 of the Old Crown Catacombs beneath the ruined chapel, driving out or destroying the restless skeletons in the burial galleries.",
           "desired_end_state": "2 restless skeletons of level 1 of Old Crown Catacombs defeated or driven off (a cull: done at that count, whatever else is left on the level)",
           "objectives": [
@@ -2297,8 +2297,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 60,
-          "reward": "60 cp",
+          "payout_gold": 60,
+          "reward": "60 gold",
           "task": "Escort Sela Vard's cart of dyed wool to the Millbrook trading yard; waylayers have been reported on the ford road and she will not travel alone.",
           "desired_end_state": "The cart and its driver reach the Millbrook trading yard safely with the dyed wool intact.",
           "objectives": [
@@ -2364,8 +2364,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 40,
-          "reward": "40 cp",
+          "payout_gold": 40,
+          "reward": "40 gold",
           "task": "Deliver the warden's parcel of fever medicine from the Alderwatch physick hall to the tollhouse at Hollow Bridge before the tollkeeper's daughter worsens.",
           "desired_end_state": "The fever medicine reaches the tollkeeper at Hollow Bridge in usable condition.",
           "objectives": [
@@ -2450,8 +2450,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 50,
-          "reward": "50 cp",
+          "payout_gold": 50,
+          "reward": "50 gold",
           "task": "Hunt and cull the feral dog pack that has been breaking into the curing sheds behind the tannery rows and destroying hides.",
           "desired_end_state": "The feral dog pack is culled and the curing sheds are safe from further break-ins.",
           "objectives": [
@@ -3111,7 +3111,7 @@
               "kind": "service",
               "service": "guild_registration",
               "qty": 1,
-              "price_cp": 20
+              "price_gold": 20
             }
           ]
         },
@@ -3129,8 +3129,8 @@
               "kind": "service",
               "service": "meal",
               "qty": 1,
-              "price_cp": 2,
-              "said": "two coppers with bread"
+              "price_gold": 2,
+              "said": "2 gold with bread"
             },
             {
               "id": "l2",
@@ -3138,7 +3138,7 @@
               "kind": "service",
               "service": "lodging",
               "qty": 1,
-              "price_cp": 3,
+              "price_gold": 3,
               "said": "Room's three"
             }
           ]
@@ -3231,7 +3231,7 @@
       },
       "credits": [
         {
-          "cp": 40,
+          "gold": 40,
           "at": "loc.alderwatch.guild_hall",
           "day": 2
         }
@@ -3294,7 +3294,7 @@
               "kind": "service",
               "service": "meal",
               "qty": 1,
-              "price_cp": 0,
+              "price_gold": 0,
               "said": null,
               "effect": null,
               "teaches": null
@@ -3397,7 +3397,7 @@
               "obj.loot.feral_dog.fang.f": 6,
               "obj.t102.visitors_day_book": 1
             },
-            "coin_cp": 147,
+            "gold": 147,
             "xp": 8,
             "free_points": 0,
             "hp": 80,
@@ -4469,8 +4469,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 60,
-          "reward": "60 cp",
+          "payout_gold": 60,
+          "reward": "60 gold",
           "task": "Hunt and cull the gnasher lizards nesting in the reed banks of the Alderwatch millpond so the mill's waterwheel intake runs clear again.",
           "desired_end_state": "Four gnasher lizards are culled at the millpond and the mill's waterwheel intake runs clear.",
           "objectives": [
@@ -4534,8 +4534,8 @@
           "rank": "Novice",
           "level": 2,
           "qtype": "standard",
-          "payout_cp": 120,
-          "reward": "120 cp",
+          "payout_gold": 120,
+          "reward": "120 gold",
           "task": "Clear level 1 of the Old Crown Catacombs beneath the ruined chapel west of Alderwatch, putting down the restless skeletons in the burial galleries so the wardens can resume warden patrols.",
           "desired_end_state": "Level 1 of the Old Crown Catacombs is cleared of its restless dead and the temple wardens resume their patrols.",
           "objectives": [
@@ -4605,8 +4605,8 @@
           "rank": "Novice",
           "level": 2,
           "qtype": "standard",
-          "payout_cp": 90,
-          "reward": "90 cp",
+          "payout_gold": 90,
+          "reward": "90 gold",
           "task": "Escort the dyehouse's wagon of finished cloth and its driver to Fennwick Crossing along the river road, where waylayers have been stopping carts after dusk.",
           "desired_end_state": "The dyehouse wagon and its driver reach Fennwick Crossing safely with the cloth undamaged.",
           "objectives": [
@@ -4670,8 +4670,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 40,
-          "reward": "40 cp",
+          "payout_gold": 40,
+          "reward": "40 gold",
           "task": "Deliver the warden's sealed ledger to the priory at Chapel Hollow before the week's burial rites are read, taking the forest cut where the wagon road is washed out.",
           "desired_end_state": "The warden's sealed ledger is delivered unopened to the priory at Chapel Hollow.",
           "objectives": [
@@ -4766,8 +4766,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 70,
-          "reward": "70 cp",
+          "payout_gold": 70,
+          "reward": "70 gold",
           "task": "Clear the stone marten den out of the quarry tool sheds at the Splitrock workings so the cutters can store their tools and lamp oil safely again.",
           "desired_end_state": "The stone marten den is driven off or destroyed and the quarry tool sheds are safe to use again.",
           "objectives": [
@@ -4831,8 +4831,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 80,
-          "reward": "80 cp",
+          "payout_gold": 80,
+          "reward": "80 gold",
           "task": "Hunt and cull the bog strider colony at the eel-weirs of the Reed Flats so the eel boats can launch safely again.",
           "desired_end_state": "The bog strider colony is culled and the eel boats launch again.",
           "objectives": [
@@ -4890,8 +4890,8 @@
           "rank": "Novice",
           "level": 2,
           "qtype": "standard",
-          "payout_cp": 150,
-          "reward": "150 cp",
+          "payout_gold": 150,
+          "reward": "150 gold",
           "task": "Clear level 1 of the Old Crown Catacombs beneath the ruined chapel, driving out or destroying the restless skeletons in the burial galleries.",
           "desired_end_state": "2 restless skeletons of level 1 of Old Crown Catacombs defeated or driven off (a cull: done at that count, whatever else is left on the level)",
           "objectives": [
@@ -4951,8 +4951,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 60,
-          "reward": "60 cp",
+          "payout_gold": 60,
+          "reward": "60 gold",
           "task": "Escort Sela Vard's cart of dyed wool to the Millbrook trading yard; waylayers have been reported on the ford road and she will not travel alone.",
           "desired_end_state": "The cart and its driver reach the Millbrook trading yard safely with the dyed wool intact.",
           "objectives": [
@@ -5018,8 +5018,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 40,
-          "reward": "40 cp",
+          "payout_gold": 40,
+          "reward": "40 gold",
           "task": "Deliver the warden's parcel of fever medicine from the Alderwatch physick hall to the tollhouse at Hollow Bridge before the tollkeeper's daughter worsens.",
           "desired_end_state": "The fever medicine reaches the tollkeeper at Hollow Bridge in usable condition.",
           "objectives": [
@@ -5114,8 +5114,8 @@
           "rank": "Novice",
           "level": 1,
           "qtype": "minor",
-          "payout_cp": 50,
-          "reward": "50 cp",
+          "payout_gold": 50,
+          "reward": "50 gold",
           "task": "Hunt and cull the feral dog pack that has been breaking into the curing sheds behind the tannery rows and destroying hides.",
           "desired_end_state": "The feral dog pack is culled and the curing sheds are safe from further break-ins.",
           "objectives": [
@@ -5947,7 +5947,7 @@
           "material": "pelt",
           "species": "Feral Dog",
           "anchor": "wolf",
-          "value_cp": 8
+          "value_gold": 8
         },
         "obj.loot.feral_dog.fang.f": {
           "marks": [],
@@ -5971,7 +5971,7 @@
           "material": "fang",
           "species": "Feral Dog",
           "anchor": "wolf",
-          "value_cp": 2
+          "value_gold": 2
         },
         "obj.t102.visitors_day_book": {
           "marks": [],
@@ -6007,7 +6007,7 @@
               "kind": "service",
               "service": "guild_registration",
               "qty": 1,
-              "price_cp": 20
+              "price_gold": 20
             }
           ]
         },
@@ -6025,8 +6025,8 @@
               "kind": "service",
               "service": "meal",
               "qty": 1,
-              "price_cp": 2,
-              "said": "two coppers with bread"
+              "price_gold": 2,
+              "said": "2 gold with bread"
             },
             {
               "id": "l2",
@@ -6034,7 +6034,7 @@
               "kind": "service",
               "service": "lodging",
               "qty": 1,
-              "price_cp": 3,
+              "price_gold": 3,
               "said": "Room's three"
             }
           ]
@@ -6053,7 +6053,7 @@
               "kind": "service",
               "service": "meal",
               "qty": 1,
-              "price_cp": 0,
+              "price_gold": 0,
               "said": null
             }
           ]
@@ -6072,8 +6072,8 @@
               "kind": "service",
               "service": "meal",
               "qty": 1,
-              "price_cp": 3,
-              "said": "Stew and bread's three copper"
+              "price_gold": 3,
+              "said": "Stew and bread's 3 gold"
             },
             {
               "id": "l2",
@@ -6081,8 +6081,8 @@
               "kind": "service",
               "service": "lodging",
               "qty": 1,
-              "price_cp": 5,
-              "said": "A bed's five copper a night"
+              "price_gold": 5,
+              "said": "A bed's 5 gold a night"
             },
             {
               "id": "l3",
@@ -6090,8 +6090,8 @@
               "kind": "service",
               "service": "lodging",
               "qty": 1,
-              "price_cp": 10,
-              "said": "the good room's a silver"
+              "price_gold": 10,
+              "said": "the good room's 10 gold"
             }
           ]
         }
@@ -6223,17 +6223,17 @@
       },
       "credits": [
         {
-          "cp": 40,
+          "gold": 40,
           "at": "loc.alderwatch.guild_hall",
           "day": 2
         },
         {
-          "cp": 40,
+          "gold": 40,
           "at": "loc.alderwatch.guild_hall",
           "day": 2
         },
         {
-          "cp": 50,
+          "gold": 50,
           "at": "loc.alderwatch.guild_hall",
           "day": 3
         }
@@ -6319,7 +6319,7 @@
       }
     ],
     "input": "\"Thank you, Hall master.\" I finish my tea and head back to the counter. \"Maren — Greve said to leave word where I'm lodging with you. And I believe this day-book is yours to file.\" I hand it over. \"Is there anywhere decent and cheap to sleep in Alderwatch?\"",
-    "reply": "The door clicked shut behind him, and the hall took him back with its ordinary noise — boots on boards, a dog scratching itself by the hearth. Maren was at the counter with her ledger open, and she looked up as he came.\n\nShe took the day-book in both hands, checked something on the cover, and set it on the shelf behind her with the others.\n\n\"That's filed, then.\" She pulled a fresh slip toward her and dipped her pen. \"Lodging. Where are you staying? I'll write it down plain, and if anything turns up from the rider or the yard, that's where you'll hear of it.\"\n\nThe pen waited over the paper.\n\n\"As for decent and cheap.\" She counted on her fingers. \"The Wethered Ox, down past the grain market — clean straw, a lock on the door, eight copper a night, and the ale won't kill you. The Sleeping Bear near the east gate is a copper cheaper and a good deal less clean. And there's Widow Sarra's rooms on Cooper's Lane — she lets to Guild folk at six, and she feeds you porridge whether you want it or not. Me, I'd take the Ox if I wanted my own door, and Sarra's if I wanted hot food and someone who'd notice if I didn't come home.\" She said the last part flatly, without looking up from the slip, and scratched the pen's nib dry on the wood.\n\n\"Your pick. Tell me which, and I'll write it down.\"",
+    "reply": "The door clicked shut behind him, and the hall took him back with its ordinary noise — boots on boards, a dog scratching itself by the hearth. Maren was at the counter with her ledger open, and she looked up as he came.\n\nShe took the day-book in both hands, checked something on the cover, and set it on the shelf behind her with the others.\n\n\"That's filed, then.\" She pulled a fresh slip toward her and dipped her pen. \"Lodging. Where are you staying? I'll write it down plain, and if anything turns up from the rider or the yard, that's where you'll hear of it.\"\n\nThe pen waited over the paper.\n\n\"As for decent and cheap.\" She counted on her fingers. \"The Wethered Ox, down past the grain market — clean straw, a lock on the door, 8 gold a night, and the ale won't kill you. The Sleeping Bear near the east gate is a copper cheaper and a good deal less clean. And there's Widow Sarra's rooms on Cooper's Lane — she lets to Guild folk at six, and she feeds you porridge whether you want it or not. Me, I'd take the Ox if I wanted my own door, and Sarra's if I wanted hot food and someone who'd notice if I didn't come home.\" She said the last part flatly, without looking up from the slip, and scratched the pen's nib dry on the wood.\n\n\"Your pick. Tell me which, and I'll write it down.\"",
     "report": {
       "expected": {
         "1": {
@@ -6398,8 +6398,8 @@
               "kind": "service",
               "service": "lodging",
               "qty": 1,
-              "price_cp": 8,
-              "said": "eight copper a night",
+              "price_gold": 8,
+              "said": "8 gold a night",
               "effect": null,
               "teaches": null
             },
@@ -6408,7 +6408,7 @@
               "kind": "service",
               "service": "lodging",
               "qty": 1,
-              "price_cp": 7,
+              "price_gold": 7,
               "said": "a copper cheaper",
               "effect": null,
               "teaches": null
@@ -6418,7 +6418,7 @@
               "kind": "service",
               "service": "lodging",
               "qty": 1,
-              "price_cp": 6,
+              "price_gold": 6,
               "said": "she lets to Guild folk at six",
               "effect": null,
               "teaches": null

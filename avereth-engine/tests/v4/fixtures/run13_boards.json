@@ -78,7 +78,7 @@
               "small_pouch": 1,
               "obj.guild_plate": 1
             },
-            "coin_cp": 30,
+            "gold": 30,
             "xp": 0,
             "free_points": 0,
             "hp": 80,
@@ -272,7 +272,7 @@
           "id": "f.t4.m8.d3.1",
           "s": "npc.guard_gate_pair",
           "p": "gate_toll",
-          "o": "a two-copper toll is charged at the Glassmere city gates",
+          "o": "3 gold toll is charged at the Glassmere city gates",
           "since": {
             "turn": 4,
             "minute": 565
@@ -655,7 +655,7 @@
           "id": "m.t7.m14.ep",
           "turn": 7,
           "minute": 598,
-          "text": "Adventurers' Guild hall, Glassmere: {pc}: \"I pay the two silver, say \"Alaric Red,\" and touch the measuring stone.\"",
+          "text": "Adventurers' Guild hall, Glassmere: {pc}: \"I pay the 20 gold, say \"Alaric Red,\" and touch the measuring stone.\"",
           "who": [
             "pc"
           ],
@@ -780,7 +780,7 @@
         },
         {
           "turn": 7,
-          "input": "I pay the two silver, say \"Alaric Red,\" and touch the measuring stone."
+          "input": "I pay the 20 gold, say \"Alaric Red,\" and touch the measuring stone."
         },
         {
           "turn": 8,
@@ -1161,7 +1161,7 @@
               "kind": "service",
               "service": "guild_registration",
               "qty": 1,
-              "price_cp": 20
+              "price_gold": 20
             }
           ]
         }
@@ -1269,7 +1269,7 @@
               "obj.t59.ale": 1,
               "obj.t90.small_loaves_two": 2
             },
-            "coin_cp": 48,
+            "gold": 48,
             "xp": 116,
             "free_points": 0,
             "hp": 90,
@@ -1802,7 +1802,7 @@
           "id": "f.t4.m8.d3.1",
           "s": "npc.guard_gate_pair",
           "p": "gate_toll",
-          "o": "a two-copper toll is charged at the Glassmere city gates",
+          "o": "3 gold toll is charged at the Glassmere city gates",
           "since": {
             "turn": 4,
             "minute": 565
@@ -1991,7 +1991,7 @@
           "id": "f.t8.m16.d2_2.1",
           "s": "loc.glimmerdeep_grotto",
           "p": "beetle_crystal_buyer",
-          "o": "Holm the jeweler in town buys beetle crystal by the ounce; clear pieces fetch a few coppers each, cloudy ones less",
+          "o": "Holm the jeweler in town buys beetle crystal by the ounce; clear pieces fetch a few gold each, cloudy ones less",
           "since": {
             "turn": 8,
             "minute": 598
@@ -2142,7 +2142,7 @@
           "id": "f.t12.m24.d3.1",
           "s": "npc.npcmarren_shopkeeper",
           "p": "said",
-          "o": "Holm the jeweler buys beetle crystal by the ounce — clear pieces a few coppers each, cloudy less; he has no use for shells or legs; herb folk on Tanner's Row sometimes want carapace for pennies; the a",
+          "o": "Holm the jeweler buys beetle crystal by the ounce — clear pieces a few gold each, cloudy less; he has no use for shells or legs; herb folk on Tanner's Row sometimes want carapace for pennies; the a",
           "since": {
             "turn": 12,
             "minute": 613
@@ -2310,7 +2310,7 @@
           "id": "f.t24.m54.d4.1",
           "s": "npc.clerk_glassmere",
           "p": "advice",
-          "o": "any of the inns will feed breakfast for a copper more if asked the night before",
+          "o": "any of the inns will feed breakfast for 1 gold more if asked the night before",
           "since": {
             "turn": 24,
             "minute": 1054
@@ -2535,7 +2535,7 @@
           "id": "f.t29.m66.d1.1",
           "s": "quest.something_in_the_college_cold_stores",
           "p": "wages_agreed",
-          "o": "eight silver when the creature is dead and they have seen it",
+          "o": "80 gold when the creature is dead and they have seen it",
           "since": {
             "turn": 29,
             "minute": 1069
@@ -2934,7 +2934,7 @@
           "id": "f.t35.m80.d5_3.1",
           "s": "npc.dace",
           "p": "payment_promise",
-          "o": "will bring Alaric to the Steward at first light to have the eight silver counted out from the Steward's purse",
+          "o": "will bring Alaric to the Steward at first light to have the 80 gold counted out from the Steward's purse",
           "since": {
             "turn": 35,
             "minute": 1273
@@ -3009,7 +3009,7 @@
           "id": "f.t38.m86.d3_3.1",
           "s": "npc.npcsteward",
           "p": "counted_out",
-          "o": "eight silver coins on his desk, lined in a row, held back pending Alaric's account of the crystal Master Holm has been going on about",
+          "o": "80 gold coins on his desk, lined in a row, held back pending Alaric's account of the crystal Master Holm has been going on about",
           "since": {
             "turn": 38,
             "minute": 1800
@@ -3388,7 +3388,7 @@
           "id": "m.t7.m14.ep",
           "turn": 7,
           "minute": 598,
-          "text": "Adventurers' Guild hall, Glassmere: {pc}: \"I pay the two silver, say \"Alaric Red,\" and touch the measuring stone.\"",
+          "text": "Adventurers' Guild hall, Glassmere: {pc}: \"I pay the 20 gold, say \"Alaric Red,\" and touch the measuring stone.\"",
           "who": [
             "pc"
           ],
@@ -3545,7 +3545,7 @@
           "id": "m.t12.m24.ep",
           "turn": 12,
           "minute": 613,
-          "text": "Marren's General Goods: {pc}: \"I agree and pay the one silver and nine copper, then ask Marren: does anyone in town buy beetle parts and crystal shards?\"",
+          "text": "Marren's General Goods: {pc}: \"I agree and pay the 19 gold, then ask Marren: does anyone in town buy beetle parts and crystal shards?\"",
           "who": [
             "pc"
           ],
@@ -3741,7 +3741,7 @@
           "id": "m.t23.m52.ep",
           "turn": 23,
           "minute": 1054,
-          "text": "Adventurers' Guild hall, Glassmere: {pc}: \"\"Done — I'll take the five silver and eight for the lot.\" I push the goods across the counter to him.\"",
+          "text": "Adventurers' Guild hall, Glassmere: {pc}: \"\"Done — I'll take the 50 gold and eight for the lot.\" I push the goods across the counter to him.\"",
           "who": [
             "pc"
           ],
@@ -3850,7 +3850,7 @@
           "id": "m.t26.m60.ep",
           "turn": 26,
           "minute": 1069,
-          "text": "soup house past the cobbler's row: {pc}: \"\"Bowl and bread, and an ale, please.\" I count out three copper.\"",
+          "text": "soup house past the cobbler's row: {pc}: \"\"Bowl and bread, and an ale, please.\" I count out 3 gold.\"",
           "who": [
             "pc"
           ],
@@ -3966,7 +3966,7 @@
           "id": "m.t29.m66.ep",
           "turn": 29,
           "minute": 1084,
-          "text": "college cold stores: {pc}: \"\"I'll take the job at eight silver,\" I say. \"Show me the stores now — I'd rather see the damage in the light before I sit in the dark for it.\"\"",
+          "text": "college cold stores: {pc}: \"\"I'll take the job at 80 gold,\" I say. \"Show me the stores now — I'd rather see the damage in the light before I sit in the dark for it.\"\"",
           "who": [
             "pc"
           ],
@@ -4230,7 +4230,7 @@
           "id": "m.t38.m86.ep",
           "turn": 38,
           "minute": 1815,
-          "text": "Steward's chamber: {pc}: \"\"Ready,\" I say, and follow Dace up to the Steward's chamber for my eight silver.\"",
+          "text": "Steward's chamber: {pc}: \"\"Ready,\" I say, and follow Dace up to the Steward's chamber for my 80 gold.\"",
           "who": [
             "pc"
           ],
@@ -4277,7 +4277,7 @@
           "id": "m.t40.m90.ep",
           "turn": 40,
           "minute": 1830,
-          "text": "college kitchen: {pc}: \"I take the eight silver, thank him, and follow Dace down for the warm bread.\"",
+          "text": "college kitchen: {pc}: \"I take the 80 gold, thank him, and follow Dace down for the warm bread.\"",
           "who": [
             "pc"
           ],
@@ -4304,7 +4304,7 @@
           "giver": "npc.dace",
           "client": null,
           "rank": null,
-          "payout_cp": null,
+          "payout_gold": null,
           "reward": null,
           "objectives": [
             {
@@ -4354,7 +4354,7 @@
           ],
           "details": [
             {
-              "note": "Dace offers eight silver from the kitchen's own coin (not the stewards'), plus whatever the creature is worth dead via the college's bounty ledger; the stores are open after last kitchen and the creat",
+              "note": "Dace offers 80 gold from the kitchen's own coin (not the stewards'), plus whatever the creature is worth dead via the college's bounty ledger; the stores are open after last kitchen and the creat",
               "schedule": "the creature comes at night; stores open after last kitchen",
               "turn": 28
             },
@@ -4364,16 +4364,16 @@
               "turn": 29
             },
             {
-              "note": "Wages of eight silver are with the Steward: he set the coins on his desk but will release them only after hearing what the crystal Alaric brought in was about — not to take it, but to know what passes",
+              "note": "Wages of 80 gold are with the Steward: he set the coins on his desk but will release them only after hearing what the crystal Alaric brought in was about — not to take it, but to know what passes",
               "schedule": null,
               "turn": 38
             }
           ],
           "notes": [
-            "Dace offers eight silver from the kitchen's own coin (not the stewards'), plus whatever the creature is worth dead via the college's bounty ledger; the stores are open after last kitchen and the creat",
+            "Dace offers 80 gold from the kitchen's own coin (not the stewards'), plus whatever the creature is worth dead via the college's bounty ledger; the stores are open after last kitchen and the creat",
             "Cold stores are long, low vaulted stone under the college behind the chapel; three barley sacks worried open at the bottom corners, grain scattered and damp; fresh thumb-wide gnaw-grooves in the oak c",
             "Outcome achieved: the grave-borer was driven out of the cold stores by smoke and fled through its tunnel; Dace and Wren confirm it is gone",
-            "Wages of eight silver are with the Steward: he set the coins on his desk but will release them only after hearing what the crystal Alaric brought in was about — not to take it, but to know what passes"
+            "Wages of 80 gold are with the Steward: he set the coins on his desk but will release them only after hearing what the crystal Alaric brought in was about — not to take it, but to know what passes"
           ],
           "schedule": {
             "starts_at": "the creature comes at night; stores open after last kitchen",
@@ -4416,7 +4416,7 @@
         },
         "thread.t8.1": {
           "id": "thread.t8.1",
-          "text": "The board held no work Alaric could take: a delivery slip already torn away, a one-copper lost-goat bill, and Guild housekeeping notices.",
+          "text": "The board held no work Alaric could take: a delivery slip already torn away, 2 gold lost-goat bill, and Guild housekeeping notices.",
           "kind": "other",
           "status": "open",
           "since": {
@@ -4534,7 +4534,7 @@
         },
         "thread.t38.1": {
           "id": "thread.t38.1",
-          "text": "The Steward wants to know what the crystal Alaric brought in is about before he pays the eight silver; Master Holm has been 'going on about' the crystal since yesterday.",
+          "text": "The Steward wants to know what the crystal Alaric brought in is about before he pays the 80 gold; Master Holm has been 'going on about' the crystal since yesterday.",
           "kind": "debt",
           "status": "open",
           "since": {
@@ -4643,7 +4643,7 @@
         },
         {
           "turn": 32,
-          "input": "\"It doesn't want a fight, and neither do I at full strength,\" I say without turning. \"Wren — how did your uncle clear his? Smoke, noise, digging it a way out? I'd rather chase it off than bleed for eight silver.\""
+          "input": "\"It doesn't want a fight, and neither do I at full strength,\" I say without turning. \"Wren — how did your uncle clear his? Smoke, noise, digging it a way out? I'd rather chase it off than bleed for 80 gold.\""
         },
         {
           "turn": 33,
@@ -4667,7 +4667,7 @@
         },
         {
           "turn": 38,
-          "input": "\"Ready,\" I say, and follow Dace up to the Steward's chamber for my eight silver."
+          "input": "\"Ready,\" I say, and follow Dace up to the Steward's chamber for my 80 gold."
         },
         {
           "turn": 39,
@@ -4675,7 +4675,7 @@
         },
         {
           "turn": 40,
-          "input": "I take the eight silver, thank him, and follow Dace down for the warm bread."
+          "input": "I take the 80 gold, thank him, and follow Dace down for the warm bread."
         },
         {
           "turn": 41,
@@ -5190,7 +5190,7 @@
             {
               "by": "npc.clerk_glassmere",
               "how": "told",
-              "where": "by the south gate; cheapest at three copper a night, shared beds, door doesn't lock right",
+              "where": "by the south gate; cheapest at 3 gold a night, shared beds, door doesn't lock right",
               "turn": 24,
               "minute": 1054
             }
@@ -5213,7 +5213,7 @@
             {
               "by": "npc.clerk_glassmere",
               "how": "told",
-              "where": "up near the market square; five copper a bed in a shared loft, landlord locks the gear room at night, numbered peg",
+              "where": "up near the market square; 5 gold a bed in a shared loft, landlord locks the gear room at night, numbered peg",
               "turn": 24,
               "minute": 1054
             }
@@ -5478,7 +5478,7 @@
           "material": "chitin",
           "species": "Crystal Beetle",
           "anchor": "arthropod",
-          "value_cp": 3,
+          "value_gold": 3,
           "had_pc": true
         },
         "obj.loot.crystal_beetle.venom.f": {
@@ -5503,7 +5503,7 @@
           "material": "venom",
           "species": "Crystal Beetle",
           "anchor": "arthropod",
-          "value_cp": 5,
+          "value_gold": 5,
           "had_pc": true
         },
         "obj.t59.bowl_of_soup_and_bread": {
@@ -5602,7 +5602,7 @@
               "kind": "service",
               "service": "guild_registration",
               "qty": 1,
-              "price_cp": 20
+              "price_gold": 20
             }
           ]
         },
@@ -5620,8 +5620,8 @@
               "kind": "goods",
               "service": null,
               "qty": 1,
-              "price_cp": 1,
-              "said": "a copper each, or five for four"
+              "price_gold": 1,
+              "said": "1 gold each, or five for four"
             },
             {
               "id": "l2",
@@ -5629,8 +5629,8 @@
               "kind": "goods",
               "service": null,
               "qty": 1,
-              "price_cp": 2,
-              "said": "two coppers the stick"
+              "price_gold": 2,
+              "said": "2 gold the stick"
             },
             {
               "id": "l3",
@@ -5638,7 +5638,7 @@
               "kind": "goods",
               "service": null,
               "qty": 1,
-              "price_cp": 2,
+              "price_gold": 2,
               "said": "the same"
             },
             {
@@ -5647,8 +5647,8 @@
               "kind": "goods",
               "service": null,
               "qty": 1,
-              "price_cp": 1,
-              "said": "a copper for a fair handful"
+              "price_gold": 1,
+              "said": "1 gold for a fair handful"
             },
             {
               "id": "l5",
@@ -5656,8 +5656,8 @@
               "kind": "goods",
               "service": null,
               "qty": 1,
-              "price_cp": 40,
-              "said": "four silver"
+              "price_gold": 40,
+              "said": "40 gold"
             },
             {
               "id": "l6",
@@ -5665,7 +5665,7 @@
               "kind": "goods",
               "service": null,
               "qty": 1,
-              "price_cp": 20,
+              "price_gold": 20,
               "said": "twenty feet for a silver, thirty for a silver and two"
             },
             {
@@ -5674,8 +5674,8 @@
               "kind": "goods",
               "service": null,
               "qty": 1,
-              "price_cp": 3,
-              "said": "Three coppers a flask"
+              "price_gold": 3,
+              "said": "3 gold a flask"
             }
           ]
         },
@@ -5693,8 +5693,8 @@
               "kind": "goods",
               "service": null,
               "qty": 5,
-              "price_cp": 4,
-              "said": "five-for-four, so four copper"
+              "price_gold": 4,
+              "said": "five-for-four, so 4 gold"
             },
             {
               "id": "l2",
@@ -5702,7 +5702,7 @@
               "kind": "goods",
               "service": null,
               "qty": 2,
-              "price_cp": 4,
+              "price_gold": 4,
               "said": "Two sausage, four"
             },
             {
@@ -5711,7 +5711,7 @@
               "kind": "goods",
               "service": null,
               "qty": 1,
-              "price_cp": 1,
+              "price_gold": 1,
               "said": "Biscuits, one"
             },
             {
@@ -5720,8 +5720,8 @@
               "kind": "goods",
               "service": null,
               "qty": 1,
-              "price_cp": 10,
-              "said": "Rope, a silver"
+              "price_gold": 10,
+              "said": "Rope, 10 gold"
             }
           ]
         },
@@ -5740,7 +5740,7 @@
               "kind": "service",
               "service": "dungeon_entry",
               "qty": 1,
-              "price_cp": 10
+              "price_gold": 10
             }
           ]
         },
@@ -5752,7 +5752,7 @@
           "status": "accepted",
           "canon": false,
           "turn": 22,
-          "price_cp": 50,
+          "price_gold": 50,
           "lines": [
             {
               "id": "l1",
@@ -5761,7 +5761,7 @@
               "service": null,
               "object": "obj.loot.crystal_beetle.chitin.f",
               "qty": 4,
-              "price_cp": null
+              "price_gold": null
             },
             {
               "id": "l2",
@@ -5770,7 +5770,7 @@
               "service": null,
               "object": "obj.loot.crystal_beetle.venom.f",
               "qty": 1,
-              "price_cp": null
+              "price_gold": null
             },
             {
               "id": "l3",
@@ -5779,7 +5779,7 @@
               "service": null,
               "object": "obj.t36.shed_crystal_plates",
               "qty": 1,
-              "price_cp": null
+              "price_gold": null
             }
           ]
         },
@@ -5797,8 +5797,8 @@
               "kind": "goods",
               "service": "meal",
               "qty": 1,
-              "price_cp": 2,
-              "said": "Bowl and bread's two copper"
+              "price_gold": 2,
+              "said": "Bowl and bread's 2 gold"
             },
             {
               "id": "l2",
@@ -5806,7 +5806,7 @@
               "kind": "goods",
               "service": "meal",
               "qty": 1,
-              "price_cp": 1,
+              "price_gold": 1,
               "said": "Ale's one"
             }
           ]
@@ -5993,7 +5993,7 @@
             ],
             "text": "the cleft where the stream runs out of the rock, under the academy's watch",
             "requires": "guild",
-            "fee_cp": 10,
+            "fee_gold": 10,
             "keeper": "the academy's gate-warden",
             "contract_free": true
           },
@@ -6087,7 +6087,7 @@
               "name": "glimmer crystal vein",
               "item": "Glimmer Crystal Shard",
               "qty": 3,
-              "value_cp": 4
+              "value_gold": 4
             }
           ],
           "cycle": 1,
@@ -6245,7 +6245,7 @@
       },
       "credits": [
         {
-          "cp": 50,
+          "gold": 50,
           "at": "loc.glassmere.guild_hall",
           "day": 1
         }
@@ -6257,25 +6257,25 @@
       "call": 17,
       "turn": 8,
       "repair": false,
-      "answer": "{\"listings\":[{\"title\":\"Cull the Crystal Beetles of the Outer Grottos\",\"client\":\"Warden Ellas, Glimmerdeep Academy of Magic\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_cp\":40,\"task\":\"Hunt and cull 6 crystal beetles gnawing the mana-veins in the outer grottos of Glimmerdeep Grotto, level 1, so the academy's crystal cutters can work the near galleries again.\",\"desired_end_state\":\"6 crystal beetles are culled from the outer grottos of Glimmerdeep Grotto and the academy's crystal cutters work the near galleries again.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"crystal beetles\",\"qty\":6,\"unit\":\"beetles\",\"where\":\"outer grottos of Glimmerdeep Grotto, level 1\",\"delivery\":null},{\"verb\":\"FIND\",\"what\":\"the mana-vein seams where the beetles feed, to track them\",\"qty\":null,\"unit\":null,\"where\":\"near galleries past the cleft mouth\",\"delivery\":null}],\"proof\":[]},{\"title\":\"Thin the Slime Bloom at the Millrace Weir\",\"client\":\"Oddmilla the fuller, Glassmere clothworks\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_cp\":30,\"task\":\"Hunt and destroy the mineral slime bloom clogging the millrace weir upstream of Glassmere so the fulling vats get clean water again.\",\"desired_end_state\":\"The mineral slime bloom at the millrace weir is destroyed and clean water flows to the fulling vats again.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"mineral slime bloom\",\"qty\":1,\"unit\":\"bloom\",\"where\":\"millrace weir on the stream below the cleft\",\"delivery\":null},{\"verb\":\"FIND\",\"what\":\"the source seep washing mineral grit into the weir pool\",\"qty\":null,\"unit\":null,\"where\":\"streambank above the weir\",\"delivery\":null}],\"proof\":[]},{\"title\":\"Deliver Sealed Pigments to the Chapel Glazier\",\"client\":\"Master Verrin, Glassmere glaziers' row\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_cp\":25,\"task\":\"Deliver the sealed crate of ground cobalt pigment to Hesta the chapel glazier at the Saint-Mirror workshop in Glassmere's lower terrace before the glass cools in the annealing kiln.\",\"desired_end_state\":\"The sealed crate of ground cobalt pigment is delivered to Hesta the chapel glazier at the Saint-Mirror workshop.\",\"objectives\":[{\"verb\":\"DELIVER\",\"what\":\"sealed crate of ground cobalt pigment\",\"qty\":1,\"unit\":\"crate\",\"where\":\"Saint-Mirror workshop, lower terrace of Glassmere\",\"delivery\":{\"v\":1,\"mode\":\"give\",\"recipient_kind\":\"name\",\"recipient\":\"Hesta\",\"place\":\"Saint-Mirror workshop, lower terrace of Glassmere\"}}],\"proof\":[]},{\"title\":\"Deliver a Crated Lens to the Watch Beacon Keeper\",\"client\":\"Beacon keeper Sorrel, Glassmere hill watch\",\"rank\":\"Novice\",\"level\":2,\"qtype\":\"standard\",\"payout_cp\":60,\"task\":\"Deliver the crated polished lens to the beacon keeper at the Hillward Beacon station above Glassmere's north road so the warning fire can be reassembled.\",\"desired_end_state\":\"The crated polished lens is delivered to the beacon keeper at the Hillward Beacon station.\",\"objectives\":[{\"verb\":\"DELIVER\",\"what\":\"crated polished lens for the warning beacon\",\"qty\":1,\"unit\":\"crate\",\"where\":\"Hillward Beacon station above the north road\",\"delivery\":{\"v\":1,\"mode\":\"give\",\"recipient_kind\":\"role\",\"recipient\":\"beacon keeper\",\"place\":\"Hillward Beacon station\"}}],\"proof\":[]},{\"title\":\"Clear the Outer Grottos of Glimmerdeep Grotto\",\"client\":\"Warden Ellas, Glimmerdeep Academy of Magic\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"standard\",\"payout_cp\":80,\"task\":\"Clear level 1 of Glimmerdeep Grotto of its crystal beetles and mineral slimes so the academy's cutters can reopen the outer galleries. Beware: even the outer grottos hold swarms in tight crystal pockets, and the floor glitters treacherously near the deep galleries — a fresh solo adventurer should not press past the marked cairns.\",\"desired_end_state\":\"Level 1 of Glimmerdeep Grotto is cleared of its crystal beetles and mineral slimes and the academy's cutters reopen the outer galleries.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"crystal beetles and mineral slimes infesting the level\",\"qty\":null,\"unit\":null,\"where\":\"Glimmerdeep Grotto, level 1\",\"delivery\":null}],\"proof\":[]}]}"
+      "answer": "{\"listings\":[{\"title\":\"Cull the Crystal Beetles of the Outer Grottos\",\"client\":\"Warden Ellas, Glimmerdeep Academy of Magic\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_gold\":40,\"task\":\"Hunt and cull 6 crystal beetles gnawing the mana-veins in the outer grottos of Glimmerdeep Grotto, level 1, so the academy's crystal cutters can work the near galleries again.\",\"desired_end_state\":\"6 crystal beetles are culled from the outer grottos of Glimmerdeep Grotto and the academy's crystal cutters work the near galleries again.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"crystal beetles\",\"qty\":6,\"unit\":\"beetles\",\"where\":\"outer grottos of Glimmerdeep Grotto, level 1\",\"delivery\":null},{\"verb\":\"FIND\",\"what\":\"the mana-vein seams where the beetles feed, to track them\",\"qty\":null,\"unit\":null,\"where\":\"near galleries past the cleft mouth\",\"delivery\":null}],\"proof\":[]},{\"title\":\"Thin the Slime Bloom at the Millrace Weir\",\"client\":\"Oddmilla the fuller, Glassmere clothworks\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_gold\":30,\"task\":\"Hunt and destroy the mineral slime bloom clogging the millrace weir upstream of Glassmere so the fulling vats get clean water again.\",\"desired_end_state\":\"The mineral slime bloom at the millrace weir is destroyed and clean water flows to the fulling vats again.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"mineral slime bloom\",\"qty\":1,\"unit\":\"bloom\",\"where\":\"millrace weir on the stream below the cleft\",\"delivery\":null},{\"verb\":\"FIND\",\"what\":\"the source seep washing mineral grit into the weir pool\",\"qty\":null,\"unit\":null,\"where\":\"streambank above the weir\",\"delivery\":null}],\"proof\":[]},{\"title\":\"Deliver Sealed Pigments to the Chapel Glazier\",\"client\":\"Master Verrin, Glassmere glaziers' row\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_gold\":25,\"task\":\"Deliver the sealed crate of ground cobalt pigment to Hesta the chapel glazier at the Saint-Mirror workshop in Glassmere's lower terrace before the glass cools in the annealing kiln.\",\"desired_end_state\":\"The sealed crate of ground cobalt pigment is delivered to Hesta the chapel glazier at the Saint-Mirror workshop.\",\"objectives\":[{\"verb\":\"DELIVER\",\"what\":\"sealed crate of ground cobalt pigment\",\"qty\":1,\"unit\":\"crate\",\"where\":\"Saint-Mirror workshop, lower terrace of Glassmere\",\"delivery\":{\"v\":1,\"mode\":\"give\",\"recipient_kind\":\"name\",\"recipient\":\"Hesta\",\"place\":\"Saint-Mirror workshop, lower terrace of Glassmere\"}}],\"proof\":[]},{\"title\":\"Deliver a Crated Lens to the Watch Beacon Keeper\",\"client\":\"Beacon keeper Sorrel, Glassmere hill watch\",\"rank\":\"Novice\",\"level\":2,\"qtype\":\"standard\",\"payout_gold\":60,\"task\":\"Deliver the crated polished lens to the beacon keeper at the Hillward Beacon station above Glassmere's north road so the warning fire can be reassembled.\",\"desired_end_state\":\"The crated polished lens is delivered to the beacon keeper at the Hillward Beacon station.\",\"objectives\":[{\"verb\":\"DELIVER\",\"what\":\"crated polished lens for the warning beacon\",\"qty\":1,\"unit\":\"crate\",\"where\":\"Hillward Beacon station above the north road\",\"delivery\":{\"v\":1,\"mode\":\"give\",\"recipient_kind\":\"role\",\"recipient\":\"beacon keeper\",\"place\":\"Hillward Beacon station\"}}],\"proof\":[]},{\"title\":\"Clear the Outer Grottos of Glimmerdeep Grotto\",\"client\":\"Warden Ellas, Glimmerdeep Academy of Magic\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"standard\",\"payout_gold\":80,\"task\":\"Clear level 1 of Glimmerdeep Grotto of its crystal beetles and mineral slimes so the academy's cutters can reopen the outer galleries. Beware: even the outer grottos hold swarms in tight crystal pockets, and the floor glitters treacherously near the deep galleries — a fresh solo adventurer should not press past the marked cairns.\",\"desired_end_state\":\"Level 1 of Glimmerdeep Grotto is cleared of its crystal beetles and mineral slimes and the academy's cutters reopen the outer galleries.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"crystal beetles and mineral slimes infesting the level\",\"qty\":null,\"unit\":null,\"where\":\"Glimmerdeep Grotto, level 1\",\"delivery\":null}],\"proof\":[]}]}"
     },
     {
       "call": 18,
       "turn": 8,
       "repair": true,
-      "answer": "{\"listings\":[{\"title\":\"Cull the Crystal Beetles of the Outer Grottos\",\"client\":\"Warden Ellas, Glimmerdeep Academy of Magic\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_cp\":40,\"task\":\"Hunt and cull 6 crystal beetles gnawing the mana-veins in the outer grottos of Glimmerdeep Grotto, level 1, so the academy's crystal cutters can work the near galleries again.\",\"desired_end_state\":\"6 crystal beetles are culled from the outer grottos of Glimmerdeep Grotto and the academy's crystal cutters work the near galleries again.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"crystal beetles\",\"qty\":6,\"unit\":\"beetles\",\"where\":\"outer grottos of Glimmerdeep Grotto, level 1\",\"delivery\":null},{\"verb\":\"FIND\",\"what\":\"the mana-vein seams where the beetles feed, to track them\",\"qty\":null,\"unit\":null,\"where\":\"near galleries past the cleft mouth\",\"delivery\":null}],\"proof\":[]},{\"title\":\"Thin the Slime Bloom at the Millrace Weir\",\"client\":\"Oddmilla the fuller, Glassmere clothworks\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_cp\":30,\"task\":\"Hunt and destroy the mineral slime bloom clogging the millrace weir upstream of Glassmere so the fulling vats get clean water again.\",\"desired_end_state\":\"The mineral slime bloom at the millrace weir is destroyed and clean water flows to the fulling vats again.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"mineral slime bloom\",\"qty\":1,\"unit\":\"bloom\",\"where\":\"millrace weir on the stream below the cleft\",\"delivery\":null},{\"verb\":\"FIND\",\"what\":\"the source seep washing mineral grit into the weir pool\",\"qty\":null,\"unit\":null,\"where\":\"streambank above the weir\",\"delivery\":null}],\"proof\":[]},{\"title\":\"Deliver Sealed Pigments to the Chapel Glazier\",\"client\":\"Master Verrin, Glassmere glaziers' row\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_cp\":25,\"task\":\"Deliver the sealed crate of ground cobalt pigment to Hesta the chapel glazier at the Saint-Mirror workshop in Glassmere's lower terrace before the glass cools in the annealing kiln.\",\"desired_end_state\":\"The sealed crate of ground cobalt pigment is delivered to Hesta the chapel glazier at the Saint-Mirror workshop.\",\"objectives\":[{\"verb\":\"DELIVER\",\"what\":\"sealed crate of ground cobalt pigment\",\"qty\":1,\"unit\":\"crate\",\"where\":\"Saint-Mirror workshop, lower terrace of Glassmere\",\"delivery\":{\"v\":1,\"mode\":\"give\",\"recipient_kind\":\"name\",\"recipient\":\"Hesta\",\"place\":\"Saint-Mirror workshop, lower terrace of Glassmere\"}}],\"proof\":[]},{\"title\":\"Deliver a Crated Lens to the Watch Beacon Keeper\",\"client\":\"Beacon keeper Sorrel, Glassmere hill watch\",\"rank\":\"Novice\",\"level\":2,\"qtype\":\"standard\",\"payout_cp\":60,\"task\":\"Deliver the crated polished lens to the beacon keeper at the Hillward Beacon station above Glassmere's north road so the warning fire can be reassembled.\",\"desired_end_state\":\"The crated polished lens is delivered to the beacon keeper at the Hillward Beacon station.\",\"objectives\":[{\"verb\":\"DELIVER\",\"what\":\"crated polished lens for the warning beacon\",\"qty\":1,\"unit\":\"crate\",\"where\":\"Hillward Beacon station above the north road\",\"delivery\":{\"v\":1,\"mode\":\"give\",\"recipient_kind\":\"role\",\"recipient\":\"beacon keeper\",\"place\":\"Hillward Beacon station\"}}],\"proof\":[]},{\"title\":\"Cull the Stranglevine on the North Hedgerows\",\"client\":\"Hedger wardens of the Glassmere orchard commons\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_cp\":35,\"task\":\"Hunt and destroy the stranglevine growth choking the hedgerows along the north orchard commons before it takes root in the fruit trees.\",\"desired_end_state\":\"The stranglevine growth choking the north orchard hedgerows is destroyed and the fruit trees are free of it.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"stranglevine growths\",\"qty\":4,\"unit\":\"growths\",\"where\":\"hedgerows of the north orchard commons\",\"delivery\":null},{\"verb\":\"FIND\",\"what\":\"the root clumps where the vine regrows, so the wardens can burn them\",\"qty\":null,\"unit\":null,\"where\":\"ditch line along the commons\",\"delivery\":null}],\"proof\":[]}]}"
+      "answer": "{\"listings\":[{\"title\":\"Cull the Crystal Beetles of the Outer Grottos\",\"client\":\"Warden Ellas, Glimmerdeep Academy of Magic\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_gold\":40,\"task\":\"Hunt and cull 6 crystal beetles gnawing the mana-veins in the outer grottos of Glimmerdeep Grotto, level 1, so the academy's crystal cutters can work the near galleries again.\",\"desired_end_state\":\"6 crystal beetles are culled from the outer grottos of Glimmerdeep Grotto and the academy's crystal cutters work the near galleries again.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"crystal beetles\",\"qty\":6,\"unit\":\"beetles\",\"where\":\"outer grottos of Glimmerdeep Grotto, level 1\",\"delivery\":null},{\"verb\":\"FIND\",\"what\":\"the mana-vein seams where the beetles feed, to track them\",\"qty\":null,\"unit\":null,\"where\":\"near galleries past the cleft mouth\",\"delivery\":null}],\"proof\":[]},{\"title\":\"Thin the Slime Bloom at the Millrace Weir\",\"client\":\"Oddmilla the fuller, Glassmere clothworks\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_gold\":30,\"task\":\"Hunt and destroy the mineral slime bloom clogging the millrace weir upstream of Glassmere so the fulling vats get clean water again.\",\"desired_end_state\":\"The mineral slime bloom at the millrace weir is destroyed and clean water flows to the fulling vats again.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"mineral slime bloom\",\"qty\":1,\"unit\":\"bloom\",\"where\":\"millrace weir on the stream below the cleft\",\"delivery\":null},{\"verb\":\"FIND\",\"what\":\"the source seep washing mineral grit into the weir pool\",\"qty\":null,\"unit\":null,\"where\":\"streambank above the weir\",\"delivery\":null}],\"proof\":[]},{\"title\":\"Deliver Sealed Pigments to the Chapel Glazier\",\"client\":\"Master Verrin, Glassmere glaziers' row\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_gold\":25,\"task\":\"Deliver the sealed crate of ground cobalt pigment to Hesta the chapel glazier at the Saint-Mirror workshop in Glassmere's lower terrace before the glass cools in the annealing kiln.\",\"desired_end_state\":\"The sealed crate of ground cobalt pigment is delivered to Hesta the chapel glazier at the Saint-Mirror workshop.\",\"objectives\":[{\"verb\":\"DELIVER\",\"what\":\"sealed crate of ground cobalt pigment\",\"qty\":1,\"unit\":\"crate\",\"where\":\"Saint-Mirror workshop, lower terrace of Glassmere\",\"delivery\":{\"v\":1,\"mode\":\"give\",\"recipient_kind\":\"name\",\"recipient\":\"Hesta\",\"place\":\"Saint-Mirror workshop, lower terrace of Glassmere\"}}],\"proof\":[]},{\"title\":\"Deliver a Crated Lens to the Watch Beacon Keeper\",\"client\":\"Beacon keeper Sorrel, Glassmere hill watch\",\"rank\":\"Novice\",\"level\":2,\"qtype\":\"standard\",\"payout_gold\":60,\"task\":\"Deliver the crated polished lens to the beacon keeper at the Hillward Beacon station above Glassmere's north road so the warning fire can be reassembled.\",\"desired_end_state\":\"The crated polished lens is delivered to the beacon keeper at the Hillward Beacon station.\",\"objectives\":[{\"verb\":\"DELIVER\",\"what\":\"crated polished lens for the warning beacon\",\"qty\":1,\"unit\":\"crate\",\"where\":\"Hillward Beacon station above the north road\",\"delivery\":{\"v\":1,\"mode\":\"give\",\"recipient_kind\":\"role\",\"recipient\":\"beacon keeper\",\"place\":\"Hillward Beacon station\"}}],\"proof\":[]},{\"title\":\"Cull the Stranglevine on the North Hedgerows\",\"client\":\"Hedger wardens of the Glassmere orchard commons\",\"rank\":\"Novice\",\"level\":1,\"qtype\":\"minor\",\"payout_gold\":35,\"task\":\"Hunt and destroy the stranglevine growth choking the hedgerows along the north orchard commons before it takes root in the fruit trees.\",\"desired_end_state\":\"The stranglevine growth choking the north orchard hedgerows is destroyed and the fruit trees are free of it.\",\"objectives\":[{\"verb\":\"DEFEAT\",\"what\":\"stranglevine growths\",\"qty\":4,\"unit\":\"growths\",\"where\":\"hedgerows of the north orchard commons\",\"delivery\":null},{\"verb\":\"FIND\",\"what\":\"the root clumps where the vine regrows, so the wardens can burn them\",\"qty\":null,\"unit\":null,\"where\":\"ditch line along the commons\",\"delivery\":null}],\"proof\":[]}]}"
     },
     {
       "call": 128,
       "turn": 47,
       "repair": false,
-      "answer": "{\"listings\": [{\"title\": \"Cull the Crystal Beetles in the Academy's Cleft\", \"client\": \"Warden's Office, Glassmere Academy of Magic\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_cp\": 40, \"task\": \"Hunt and kill 5 crystal beetles gnawing the mana-fed crystal in the outer grottos of Glimmerdeep Grotto so the academy's crystal beds stop shrinking.\", \"desired_end_state\": \"5 crystal beetles are killed in the outer grottos and the academy's crystal beds stop shrinking.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the cleft where the stream runs out of the rock\", \"qty\": null, \"unit\": null, \"where\": \"Glimmerdeep Grotto, outer grottos\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"crystal beetles\", \"qty\": 5, \"unit\": null, \"where\": \"Glimmerdeep Grotto, level 1, outer grottos\", \"delivery\": null}], \"proof\": []}, {\"title\": \"Put Down the Eel-Weir Snapper\", \"client\": \"Odo Ferrin, eel-boat captain at the Reed Flats\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_cp\": 60, \"task\": \"Hunt and kill the 1 big mud snapper sunning at the eel-weirs of the Reed Flats so the eel boats can launch safely again.\", \"desired_end_state\": \"The mud snapper at the eel-weirs is killed and the eel boats launch again.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the eel-weirs\", \"qty\": null, \"unit\": null, \"where\": \"Reed Flats\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"mud snapper\", \"qty\": 1, \"unit\": null, \"where\": \"Reed Flats, the eel-weirs\", \"delivery\": null}], \"proof\": []}, {\"title\": \"Carry Tonic Jars to the Hillside Sheepstead\", \"client\": \"Healer Marla of the Lowmarket Physic Hall\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_cp\": 30, \"task\": \"Deliver 3 jars of hoof-and-lung tonic from the Lowmarket Physic Hall to Healer Marla's cousin Gretha at the hillside sheepstead above the north road.\", \"desired_end_state\": \"3 jars of hoof-and-lung tonic are delivered to Gretha at the hillside sheepstead above the north road.\", \"objectives\": [{\"verb\": \"DELIVER\", \"what\": \"jars of hoof-and-lung tonic\", \"qty\": 3, \"unit\": \"jars\", \"where\": \"hillside sheepstead above the north road\", \"delivery\": {\"v\": 1, \"mode\": \"give\", \"recipient_kind\": \"name\", \"recipient\": \"Gretha\", \"place\": \"Hillside Sheepstead Above the North Road\"}}], \"proof\": []}, {\"title\": \"Fresh Rope for the Quarry Gate Toll Station\", \"client\": \"Quarry Gate Toll Clerk\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_cp\": 25, \"task\": \"Deliver the coil of new hoist rope from Binder Hessel's rope-walk to the toll clerk at Quarry Gate Toll Station before the old hoist rope parts.\", \"desired_end_state\": \"The coil of new hoist rope is delivered to the toll clerk at Quarry Gate Toll Station.\", \"objectives\": [{\"verb\": \"DELIVER\", \"what\": \"coil of new hoist rope\", \"qty\": 1, \"unit\": \"coil\", \"where\": \"Quarry Gate Toll Station\", \"delivery\": {\"v\": 1, \"mode\": \"give\", \"recipient_kind\": \"role\", \"recipient\": \"toll clerk\", \"place\": \"Quarry Gate Toll Station\"}}], \"proof\": []}, {\"title\": \"Clear the Outer Grottos of Glimmerdeep\", \"client\": \"Warden's Office, Glassmere Academy of Magic\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"standard\", \"payout_cp\": 120, \"task\": \"Clear level 1 of Glimmerdeep Grotto of its crystal beetles and mineral slimes so the academy's apprentices can resume their survey of the glittering galleries; beware slippery crystal floors and slimes that spatter corrosive fluid — a fresh solo adventurer should carry a lamp and a stout cudgel.\", \"desired_end_state\": \"Level 1 of Glimmerdeep Grotto is cleared of crystal beetles and mineral slimes and the apprentices resume their survey.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the cleft where the stream runs out of the rock\", \"qty\": null, \"unit\": null, \"where\": \"Glimmerdeep Grotto\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"crystal beetles and mineral slimes infesting level 1\", \"qty\": null, \"unit\": null, \"where\": \"Glimmerdeep Grotto, level 1\", \"delivery\": null}], \"proof\": []}]}"
+      "answer": "{\"listings\": [{\"title\": \"Cull the Crystal Beetles in the Academy's Cleft\", \"client\": \"Warden's Office, Glassmere Academy of Magic\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_gold\": 40, \"task\": \"Hunt and kill 5 crystal beetles gnawing the mana-fed crystal in the outer grottos of Glimmerdeep Grotto so the academy's crystal beds stop shrinking.\", \"desired_end_state\": \"5 crystal beetles are killed in the outer grottos and the academy's crystal beds stop shrinking.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the cleft where the stream runs out of the rock\", \"qty\": null, \"unit\": null, \"where\": \"Glimmerdeep Grotto, outer grottos\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"crystal beetles\", \"qty\": 5, \"unit\": null, \"where\": \"Glimmerdeep Grotto, level 1, outer grottos\", \"delivery\": null}], \"proof\": []}, {\"title\": \"Put Down the Eel-Weir Snapper\", \"client\": \"Odo Ferrin, eel-boat captain at the Reed Flats\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_gold\": 60, \"task\": \"Hunt and kill the 1 big mud snapper sunning at the eel-weirs of the Reed Flats so the eel boats can launch safely again.\", \"desired_end_state\": \"The mud snapper at the eel-weirs is killed and the eel boats launch again.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the eel-weirs\", \"qty\": null, \"unit\": null, \"where\": \"Reed Flats\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"mud snapper\", \"qty\": 1, \"unit\": null, \"where\": \"Reed Flats, the eel-weirs\", \"delivery\": null}], \"proof\": []}, {\"title\": \"Carry Tonic Jars to the Hillside Sheepstead\", \"client\": \"Healer Marla of the Lowmarket Physic Hall\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_gold\": 30, \"task\": \"Deliver 3 jars of hoof-and-lung tonic from the Lowmarket Physic Hall to Healer Marla's cousin Gretha at the hillside sheepstead above the north road.\", \"desired_end_state\": \"3 jars of hoof-and-lung tonic are delivered to Gretha at the hillside sheepstead above the north road.\", \"objectives\": [{\"verb\": \"DELIVER\", \"what\": \"jars of hoof-and-lung tonic\", \"qty\": 3, \"unit\": \"jars\", \"where\": \"hillside sheepstead above the north road\", \"delivery\": {\"v\": 1, \"mode\": \"give\", \"recipient_kind\": \"name\", \"recipient\": \"Gretha\", \"place\": \"Hillside Sheepstead Above the North Road\"}}], \"proof\": []}, {\"title\": \"Fresh Rope for the Quarry Gate Toll Station\", \"client\": \"Quarry Gate Toll Clerk\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_gold\": 25, \"task\": \"Deliver the coil of new hoist rope from Binder Hessel's rope-walk to the toll clerk at Quarry Gate Toll Station before the old hoist rope parts.\", \"desired_end_state\": \"The coil of new hoist rope is delivered to the toll clerk at Quarry Gate Toll Station.\", \"objectives\": [{\"verb\": \"DELIVER\", \"what\": \"coil of new hoist rope\", \"qty\": 1, \"unit\": \"coil\", \"where\": \"Quarry Gate Toll Station\", \"delivery\": {\"v\": 1, \"mode\": \"give\", \"recipient_kind\": \"role\", \"recipient\": \"toll clerk\", \"place\": \"Quarry Gate Toll Station\"}}], \"proof\": []}, {\"title\": \"Clear the Outer Grottos of Glimmerdeep\", \"client\": \"Warden's Office, Glassmere Academy of Magic\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"standard\", \"payout_gold\": 120, \"task\": \"Clear level 1 of Glimmerdeep Grotto of its crystal beetles and mineral slimes so the academy's apprentices can resume their survey of the glittering galleries; beware slippery crystal floors and slimes that spatter corrosive fluid — a fresh solo adventurer should carry a lamp and a stout cudgel.\", \"desired_end_state\": \"Level 1 of Glimmerdeep Grotto is cleared of crystal beetles and mineral slimes and the apprentices resume their survey.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the cleft where the stream runs out of the rock\", \"qty\": null, \"unit\": null, \"where\": \"Glimmerdeep Grotto\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"crystal beetles and mineral slimes infesting level 1\", \"qty\": null, \"unit\": null, \"where\": \"Glimmerdeep Grotto, level 1\", \"delivery\": null}], \"proof\": []}]}"
     },
     {
       "call": 129,
       "turn": 47,
       "repair": true,
-      "answer": "{\"listings\": [{\"title\": \"Cull the Crystal Beetles in the Academy's Cleft\", \"client\": \"Warden's Office, Glassmere Academy of Magic\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_cp\": 40, \"task\": \"Hunt and kill 5 crystal beetles gnawing the mana-fed crystal in the outer grottos of Glimmerdeep Grotto so the academy's crystal beds stop shrinking.\", \"desired_end_state\": \"5 crystal beetles are killed in the outer grottos and the academy's crystal beds stop shrinking.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the cleft where the stream runs out of the rock\", \"qty\": null, \"unit\": null, \"where\": \"Glimmerdeep Grotto, outer grottos\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"crystal beetles\", \"qty\": 5, \"unit\": null, \"where\": \"Glimmerdeep Grotto, level 1, outer grottos\", \"delivery\": null}], \"proof\": []}, {\"title\": \"Put Down the Eel-Weir Snapper\", \"client\": \"Odo Ferrin, eel-boat captain at the Reed Flats\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_cp\": 60, \"task\": \"Hunt and kill the 1 big mud snapper sunning at the eel-weirs of the Reed Flats so the eel boats can launch safely again.\", \"desired_end_state\": \"The mud snapper at the eel-weirs is killed and the eel boats launch again.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the eel-weirs\", \"qty\": null, \"unit\": null, \"where\": \"Reed Flats\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"mud snapper\", \"qty\": 1, \"unit\": null, \"where\": \"Reed Flats, the eel-weirs\", \"delivery\": null}], \"proof\": []}, {\"title\": \"Cull the Feral Dogs at the Tannery Middens\", \"client\": \"Bramholt Tannery, by its foreman\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_cp\": 70, \"task\": \"Hunt and cull 4 feral dogs denning in the tannery middens so the tanners' apprentices can cross the yard without being bitten.\", \"desired_end_state\": \"4 feral dogs are culled from the tannery middens and the apprentices cross the yard safely again.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the tannery middens\", \"qty\": null, \"unit\": null, \"where\": \"Bramholt Tannery, the yard behind the lime pits\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"feral dogs\", \"qty\": 4, \"unit\": null, \"where\": \"Bramholt Tannery, the middens\", \"delivery\": null}], \"proof\": []}, {\"title\": \"Carry Tonic Jars to the Hillside Sheepstead\", \"client\": \"Healer Marla of the Lowmarket Physic Hall\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_cp\": 30, \"task\": \"Deliver 3 jars of hoof-and-lung tonic from the Lowmarket Physic Hall to Healer Marla's cousin Gretha at the hillside sheepstead above the north road.\", \"desired_end_state\": \"3 jars of hoof-and-lung tonic are delivered to Gretha at the hillside sheepstead above the north road.\", \"objectives\": [{\"verb\": \"DELIVER\", \"what\": \"jars of hoof-and-lung tonic\", \"qty\": 3, \"unit\": \"jars\", \"where\": \"hillside sheepstead above the north road\", \"delivery\": {\"v\": 1, \"mode\": \"give\", \"recipient_kind\": \"name\", \"recipient\": \"Gretha\", \"place\": \"Hillside Sheepstead Above the North Road\"}}], \"proof\": []}, {\"title\": \"Fresh Rope for the Quarry Gate Toll Station\", \"client\": \"Quarry Gate Toll Clerk\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_cp\": 25, \"task\": \"Deliver the coil of new hoist rope from Binder Hessel's rope-walk to the toll clerk at Quarry Gate Toll Station before the old hoist rope parts.\", \"desired_end_state\": \"The coil of new hoist rope is delivered to the toll clerk at Quarry Gate Toll Station.\", \"objectives\": [{\"verb\": \"DELIVER\", \"what\": \"coil of new hoist rope\", \"qty\": 1, \"unit\": \"coil\", \"where\": \"Quarry Gate Toll Station\", \"delivery\": {\"v\": 1, \"mode\": \"give\", \"recipient_kind\": \"role\", \"recipient\": \"toll clerk\", \"place\": \"Quarry Gate Toll Station\"}}], \"proof\": []}]}"
+      "answer": "{\"listings\": [{\"title\": \"Cull the Crystal Beetles in the Academy's Cleft\", \"client\": \"Warden's Office, Glassmere Academy of Magic\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_gold\": 40, \"task\": \"Hunt and kill 5 crystal beetles gnawing the mana-fed crystal in the outer grottos of Glimmerdeep Grotto so the academy's crystal beds stop shrinking.\", \"desired_end_state\": \"5 crystal beetles are killed in the outer grottos and the academy's crystal beds stop shrinking.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the cleft where the stream runs out of the rock\", \"qty\": null, \"unit\": null, \"where\": \"Glimmerdeep Grotto, outer grottos\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"crystal beetles\", \"qty\": 5, \"unit\": null, \"where\": \"Glimmerdeep Grotto, level 1, outer grottos\", \"delivery\": null}], \"proof\": []}, {\"title\": \"Put Down the Eel-Weir Snapper\", \"client\": \"Odo Ferrin, eel-boat captain at the Reed Flats\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_gold\": 60, \"task\": \"Hunt and kill the 1 big mud snapper sunning at the eel-weirs of the Reed Flats so the eel boats can launch safely again.\", \"desired_end_state\": \"The mud snapper at the eel-weirs is killed and the eel boats launch again.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the eel-weirs\", \"qty\": null, \"unit\": null, \"where\": \"Reed Flats\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"mud snapper\", \"qty\": 1, \"unit\": null, \"where\": \"Reed Flats, the eel-weirs\", \"delivery\": null}], \"proof\": []}, {\"title\": \"Cull the Feral Dogs at the Tannery Middens\", \"client\": \"Bramholt Tannery, by its foreman\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_gold\": 70, \"task\": \"Hunt and cull 4 feral dogs denning in the tannery middens so the tanners' apprentices can cross the yard without being bitten.\", \"desired_end_state\": \"4 feral dogs are culled from the tannery middens and the apprentices cross the yard safely again.\", \"objectives\": [{\"verb\": \"GO\", \"what\": \"the tannery middens\", \"qty\": null, \"unit\": null, \"where\": \"Bramholt Tannery, the yard behind the lime pits\", \"delivery\": null}, {\"verb\": \"DEFEAT\", \"what\": \"feral dogs\", \"qty\": 4, \"unit\": null, \"where\": \"Bramholt Tannery, the middens\", \"delivery\": null}], \"proof\": []}, {\"title\": \"Carry Tonic Jars to the Hillside Sheepstead\", \"client\": \"Healer Marla of the Lowmarket Physic Hall\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_gold\": 30, \"task\": \"Deliver 3 jars of hoof-and-lung tonic from the Lowmarket Physic Hall to Healer Marla's cousin Gretha at the hillside sheepstead above the north road.\", \"desired_end_state\": \"3 jars of hoof-and-lung tonic are delivered to Gretha at the hillside sheepstead above the north road.\", \"objectives\": [{\"verb\": \"DELIVER\", \"what\": \"jars of hoof-and-lung tonic\", \"qty\": 3, \"unit\": \"jars\", \"where\": \"hillside sheepstead above the north road\", \"delivery\": {\"v\": 1, \"mode\": \"give\", \"recipient_kind\": \"name\", \"recipient\": \"Gretha\", \"place\": \"Hillside Sheepstead Above the North Road\"}}], \"proof\": []}, {\"title\": \"Fresh Rope for the Quarry Gate Toll Station\", \"client\": \"Quarry Gate Toll Clerk\", \"rank\": \"Novice\", \"level\": 1, \"qtype\": \"minor\", \"payout_gold\": 25, \"task\": \"Deliver the coil of new hoist rope from Binder Hessel's rope-walk to the toll clerk at Quarry Gate Toll Station before the old hoist rope parts.\", \"desired_end_state\": \"The coil of new hoist rope is delivered to the toll clerk at Quarry Gate Toll Station.\", \"objectives\": [{\"verb\": \"DELIVER\", \"what\": \"coil of new hoist rope\", \"qty\": 1, \"unit\": \"coil\", \"where\": \"Quarry Gate Toll Station\", \"delivery\": {\"v\": 1, \"mode\": \"give\", \"recipient_kind\": \"role\", \"recipient\": \"toll clerk\", \"place\": \"Quarry Gate Toll Station\"}}], \"proof\": []}]}"
     }
   ]
 }

@@ -448,7 +448,7 @@
         "ms": 154982
       },
       "panel": "`UNDERSTOOD \u2014 \"I take the knife\" \u2192 take (refused: he holds it already)`\n`UNDERSTOOD \u2014 \"and lantern off the rail\" \u2192 take (booked)`\n`UNDERSTOOD \u2014 \"fall in with Marta. \"Lead the way \u2014 I'm ready.\"\" \u2192 go (allowed)`",
-      "hud": "<details class=\"avereth-hud\"><summary>Alaric \u2014 L1 Mage \u00b7 HP 80/80 \u00b7 MP 72/72 \u00b7 STA 100/100 \u00b7 2 Copper</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage \u00b7 Power Rank F \u00b7 Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) \u00b7 MP 72/72 \u00b7 STA 100/100 \u00b7 XP 32/100<br><b>Stats</b>: STR 5 \u00b7 VIT 5 \u00b7 AGI 5 \u00b7 INT 6 \u00b7 PER 5 \u00b7 WIL 6<br><b>Combat</b>: ATK 4 \u00b7 MATK 0 \u00b7 DEF 3 \u00b7 MDEF 4 \u00b7 Initiative 7<br><b>Skills</b>: Basic Attack P1 \u00b7 Arcane Bolt P1 \u00b7 Flame Lance P1 \u00b7 Weapon Strike (weapon)<br><b>Equipped</b>: Simple Traveler's Clothes \u00b7 leaf-bladed shortsword in a worn scabbard, never blooded \u00b7 Starter Light Robes<br><b>Carried</b>: Small Pouch \u00b7 Guild plate \u00b7 waterskin \u00b7 hemp rope, one length \u00b7 hardtack, four pieces (portion) \u00d74 \u00b7 dried ration bundle (peas and barley), one day's eating (portion) \u00b7 flask of lamp oil \u00b7 F-Rank Crude Grey-green Goblin-like Brute Knife \u00b7 +9 more (#bag)<br><b>Coin</b>: 2 Copper<br><b>Quests</b>: Go back into the Mossback Warrens past the camp, down the drag marks, to find wh (active \u00b7 the smith) \u00b7 Go deeper past the five goblins with gear and Marta to find what keeps Trud (active \u00b7 the smith) \u00b7 Find what was on the shelf \u2014 the smith's sealed lead bars (active \u00b7 Marta) \u00b7 +3 more (#quests)<br><b>Effects</b>: \u2014</div></details>\n<details class=\"avereth-hud\"><summary>World \u2014 Day 3, 19:25 \u00b7 Duskreach \u2014 the smith's yard \u00b7 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 3, 19:25 (evening)<br><b>Location</b>: Duskreach \u2014 the smith's yard<br><b>Present</b>: Marta (has set hinge-pins for eleven years, SHORT)<br><b>Active quests</b>: Go back into the Mossback Warrens past the camp, down the drag marks, to find wh \u00b7 Go deeper past the five goblins with gear and Marta to find what keeps Trud \u00b7 Find what was on the shelf \u2014 the smith's sealed lead bars<br><b>Goals</b>: take the dead man's locket to his kin on the quarry track<br><b>Leads</b>: Brenna takes the crossed arms as a debt she'd already guessed at; the mystery of who laid Trud out decent stays open (mystery) \u00b7 Trud's brother at the quarry will hear of Alaric's visit by tomorrow noon \u2014 Brenna wants Alaric's account to reach her before he hears it wrong (promise) \u00b7 The drag marks confirm the goblins took the shelf's burden down through the low crack, and not for the first time (mystery)<br><b>Journal</b>: 21 more (older or settled): #journal</div></details>",
+      "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 2 Gold</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 32/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 4 · MATK 0 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Arcane Bolt P1 · Flame Lance P1 · Weapon Strike (weapon)<br><b>Equipped</b>: Simple Traveler's Clothes · leaf-bladed shortsword in a worn scabbard, never blooded · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · waterskin · hemp rope, one length · hardtack, four pieces (portion) ×4 · dried ration bundle (peas and barley), one day's eating (portion) · flask of lamp oil · F-Rank Crude Grey-green Goblin-like Brute Knife · +9 more (#bag)<br><b>Coin</b>: 2 gold<br><b>Quests</b>: Go back into the Mossback Warrens past the camp, down the drag marks, to find wh (active · the smith) · Go deeper past the five goblins with gear and Marta to find what keeps Trud (active · the smith) · Find what was on the shelf — the smith's sealed lead bars (active · Marta) · +3 more (#quests)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 3, 19:25 · Duskreach — the smith's yard · 1 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 3, 19:25 (evening)<br><b>Location</b>: Duskreach — the smith's yard<br><b>Present</b>: Marta (has set hinge-pins for eleven years, SHORT)<br><b>Active quests</b>: Go back into the Mossback Warrens past the camp, down the drag marks, to find wh · Go deeper past the five goblins with gear and Marta to find what keeps Trud · Find what was on the shelf — the smith's sealed lead bars<br><b>Goals</b>: take the dead man's locket to his kin on the quarry track<br><b>Leads</b>: Brenna takes the crossed arms as a debt she'd already guessed at; the mystery of who laid Trud out decent stays open (mystery) · Trud's brother at the quarry will hear of Alaric's visit by tomorrow noon — Brenna wants Alaric's account to reach her before he hears it wrong (promise) · The drag marks confirm the goblins took the shelf's burden down through the low crack, and not for the first time (mystery)<br><b>Journal</b>: 21 more (older or settled): #journal</div></details>",
       "build": "4.3.0-c.6.6.78"
     }
   },
@@ -1266,7 +1266,7 @@
         "ms": 12617
       },
       "panel": "`ACTIVE SCENE \u2014 Trud \u00b7 MEDIUM`\n`ACTIVE SCENE \u2014 Goblin F \u00b7 HP 45/45 \u00b7 MEDIUM`\n`ACTIVE SCENE \u2014 Goblin H \u00b7 HP 45/45 \u00b7 MEDIUM`\n`ACTIVE SCENE \u2014 Goblin I \u00b7 HP 45/45 \u00b7 MEDIUM`\n`ACTIVE SCENE \u2014 Goblin G \u00b7 HP 45/45 \u00b7 MEDIUM`\n`QUEST READY FOR TURN-IN \u2014 Go deeper past the five goblins with gear and Marta to find what keeps Trud \u00b7 From the ledge above the camp, Trud is seen alive: goblins keep him, one dragging him by a rope tied to his ankles.`\n`QUEST READY FOR TURN-IN \u2014 Go back into the Mossback Warrens past the camp, down the drag marks, to find wh \u00b7 The drag marks led to the goblin camp where Trud is found alive, a captive on a rope.`",
-      "hud": "<details class=\"avereth-hud\"><summary>Alaric \u2014 L1 Mage \u00b7 HP 80/80 \u00b7 MP 72/72 \u00b7 STA 100/100 \u00b7 2 Copper</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage \u00b7 Power Rank F \u00b7 Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) \u00b7 MP 72/72 \u00b7 STA 100/100 \u00b7 XP 32/100<br><b>Stats</b>: STR 5 \u00b7 VIT 5 \u00b7 AGI 5 \u00b7 INT 6 \u00b7 PER 5 \u00b7 WIL 6<br><b>Combat</b>: ATK 4 \u00b7 MATK 0 \u00b7 DEF 3 \u00b7 MDEF 4 \u00b7 Initiative 7<br><b>Skills</b>: Basic Attack P1 \u00b7 Arcane Bolt P1 \u00b7 Flame Lance P1 \u00b7 Weapon Strike (weapon)<br><b>Equipped</b>: Simple Traveler's Clothes \u00b7 leaf-bladed shortsword in a worn scabbard, never blooded \u00b7 Starter Light Robes<br><b>Carried</b>: Small Pouch \u00b7 Guild plate \u00b7 waterskin \u00b7 hemp rope, one length \u00b7 hardtack, four pieces (portion) \u00d74 \u00b7 dried ration bundle (peas and barley), one day's eating (portion) \u00b7 flask of lamp oil \u00b7 F-Rank Crude Grey-green Goblin-like Brute Knife \u00b7 +9 more (#bag)<br><b>Coin</b>: 2 Copper<br><b>Quests</b>: Go back into the Mossback Warrens past the camp, down the drag marks, to find wh (active \u00b7 the smith) \u00b7 Go deeper past the five goblins with gear and Marta to find what keeps Trud (active \u00b7 the smith) \u00b7 Find what was on the shelf \u2014 the smith's sealed lead bars (active \u00b7 Marta) \u00b7 +3 more (#quests)<br><b>Effects</b>: \u2014</div></details>\n<details class=\"avereth-hud\"><summary>World \u2014 Day 3, 19:40 \u00b7 Duskreach \u2014 the smith's yard \u00b7 6 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 3, 19:40 (evening)<br><b>Location</b>: Duskreach \u2014 the smith's yard<br><b>Present</b>: Marta (has set hinge-pins for eleven years, SHORT) \u00b7 Trud (captive, MEDIUM) \u00b7 Goblin F (MEDIUM) \u00b7 Goblin H (MEDIUM) \u00b7 Goblin I (MEDIUM) \u00b7 Goblin G (MEDIUM)<br><b>Active quests</b>: Go back into the Mossback Warrens past the camp, down the drag marks, to find wh \u00b7 Go deeper past the five goblins with gear and Marta to find what keeps Trud \u00b7 Find what was on the shelf \u2014 the smith's sealed lead bars<br><b>Goals</b>: take the dead man's locket to his kin on the quarry track<br><b>Here</b>: Marta's plan: take the roper quiet and the other two are thirty paces off with backs half turned \u2014 but if Trud cries out or the rope pulls wrong, it's all of it at once. Quiet, or loud? (threat)<br><b>Leads</b>: Brenna takes the crossed arms as a debt she'd already guessed at; the mystery of who laid Trud out decent stays open (mystery) \u00b7 Trud's brother at the quarry will hear of Alaric's visit by tomorrow noon \u2014 Brenna wants Alaric's account to reach her before he hears it wrong (promise) \u00b7 The drag marks confirm the goblins took the shelf's burden down through the low crack, and not for the first time (mystery)<br><b>Journal</b>: 21 more (older or settled): #journal</div></details>",
+      "hud": "<details class=\"avereth-hud\"><summary>Alaric — L1 Mage · HP 80/80 · MP 72/72 · STA 100/100 · 2 Gold</summary><div class=\"avereth-hud-body\"><b>Level</b>: 1 Mage · Power Rank F · Guild Rank Novice<br><b>Resources</b>: HP 80/80 (unhurt) · MP 72/72 · STA 100/100 · XP 32/100<br><b>Stats</b>: STR 5 · VIT 5 · AGI 5 · INT 6 · PER 5 · WIL 6<br><b>Combat</b>: ATK 4 · MATK 0 · DEF 3 · MDEF 4 · Initiative 7<br><b>Skills</b>: Basic Attack P1 · Arcane Bolt P1 · Flame Lance P1 · Weapon Strike (weapon)<br><b>Equipped</b>: Simple Traveler's Clothes · leaf-bladed shortsword in a worn scabbard, never blooded · Starter Light Robes<br><b>Carried</b>: Small Pouch · Guild plate · waterskin · hemp rope, one length · hardtack, four pieces (portion) ×4 · dried ration bundle (peas and barley), one day's eating (portion) · flask of lamp oil · F-Rank Crude Grey-green Goblin-like Brute Knife · +9 more (#bag)<br><b>Coin</b>: 2 gold<br><b>Quests</b>: Go back into the Mossback Warrens past the camp, down the drag marks, to find wh (active · the smith) · Go deeper past the five goblins with gear and Marta to find what keeps Trud (active · the smith) · Find what was on the shelf — the smith's sealed lead bars (active · Marta) · +3 more (#quests)<br><b>Effects</b>: —</div></details>\n<details class=\"avereth-hud\"><summary>World — Day 3, 19:40 · Duskreach — the smith's yard · 6 present</summary><div class=\"avereth-hud-body\"><b>Time</b>: Day 3, 19:40 (evening)<br><b>Location</b>: Duskreach — the smith's yard<br><b>Present</b>: Marta (has set hinge-pins for eleven years, SHORT) · Trud (captive, MEDIUM) · Goblin F (MEDIUM) · Goblin H (MEDIUM) · Goblin I (MEDIUM) · Goblin G (MEDIUM)<br><b>Active quests</b>: Go back into the Mossback Warrens past the camp, down the drag marks, to find wh · Go deeper past the five goblins with gear and Marta to find what keeps Trud · Find what was on the shelf — the smith's sealed lead bars<br><b>Goals</b>: take the dead man's locket to his kin on the quarry track<br><b>Here</b>: Marta's plan: take the roper quiet and the other two are thirty paces off with backs half turned — but if Trud cries out or the rope pulls wrong, it's all of it at once. Quiet, or loud? (threat)<br><b>Leads</b>: Brenna takes the crossed arms as a debt she'd already guessed at; the mystery of who laid Trud out decent stays open (mystery) · Trud's brother at the quarry will hear of Alaric's visit by tomorrow noon — Brenna wants Alaric's account to reach her before he hears it wrong (promise) · The drag marks confirm the goblins took the shelf's burden down through the low crack, and not for the first time (mystery)<br><b>Journal</b>: 21 more (older or settled): #journal</div></details>",
       "build": "4.3.0-c.6.6.78"
     }
   },
@@ -5287,7 +5287,7 @@
           "giver": "npc.marta",
           "client": null,
           "rank": null,
-          "payout_cp": null,
+          "payout_gold": null,
           "reward": null,
           "objectives": [
             {
@@ -6478,8 +6478,8 @@
           "giver": "npc.brenna",
           "client": null,
           "rank": null,
-          "payout_cp": 0,
-          "reward": "0 cp",
+          "payout_gold": 0,
+          "reward": "0 gold",
           "objectives": [
             {
               "id": "o1",
@@ -6916,8 +6916,8 @@
           "giver": "npc.brenna",
           "client": null,
           "rank": null,
-          "payout_cp": 0,
-          "reward": "0 cp",
+          "payout_gold": 0,
+          "reward": "0 gold",
           "objectives": [
             {
               "id": "o1",
@@ -7395,8 +7395,8 @@
           "giver": "npc.brenna",
           "client": null,
           "rank": null,
-          "payout_cp": 0,
-          "reward": "0 cp",
+          "payout_gold": 0,
+          "reward": "0 gold",
           "objectives": [
             {
               "id": "o1",
@@ -7527,7 +7527,7 @@
               "kind": "service",
               "service": "lodging",
               "qty": 1,
-              "price_cp": 0,
+              "price_gold": 0,
               "said": "The byre's yours if you want the bed"
             }
           ]
@@ -7659,7 +7659,7 @@
         "lines": [
           "l1"
         ],
-        "cp": 0,
+        "gold": 0,
         "seller": "npc.brenna"
       }
     },
@@ -7734,7 +7734,7 @@
         "outcome": {
           "kind": "v4",
           "actions": [
-            "1. ACCEPTS the offer \u2014 bed in the byre for the night for 0 cp; he pays Brenna.",
+            "1. ACCEPTS the offer — bed in the byre for the night for 0 gold; he pays Brenna.",
             "2. GOAL NOTED \u2014 \"be at the forge by first light\" (the smith's yard): his own decision, remembered; nothing happens until he acts on it."
           ],
           "extra": [],

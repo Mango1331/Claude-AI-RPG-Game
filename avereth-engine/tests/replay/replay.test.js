@@ -15,10 +15,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { loadCorpus, replayCorpus, compareToBaseline, firstDifference, normalizeEvent, IGNORED, DEFAULT_BASELINE, DEFAULT_ACCEPTED, acceptedDiffs, recordFingerprint, engineAt, classifyDiff, ruleCovers, applyRules, statePaths, DIAGNOSTIC_STATE, RULE_CLASSES } from '../../tools/replay/replay.mjs';
+import { loadCorpus, referenceFor, replayCorpus, compareToBaseline, firstDifference, normalizeEvent, IGNORED, DEFAULT_BASELINE, DEFAULT_ACCEPTED, acceptedDiffs, recordFingerprint, engineAt, classifyDiff, ruleCovers, applyRules, statePaths, DIAGNOSTIC_STATE, RULE_CLASSES } from '../../tools/replay/replay.mjs';
 import { changedFields, changedPurposes, promptRuleCovers } from '../../tools/replay/modern_rules.mjs';
 
-const reference = JSON.parse(zlib.gunzipSync(fs.readFileSync(DEFAULT_BASELINE)).toString('utf8'));
+// Paket 1C: the stored reference as this gold engine reads it, value-equally adapted as the replay check reads it
+const reference = referenceFor(JSON.parse(zlib.gunzipSync(fs.readFileSync(DEFAULT_BASELINE)).toString('utf8')));
 const ACCEPTED = JSON.parse(fs.readFileSync(DEFAULT_ACCEPTED, 'utf8'));
 const MODERN = JSON.parse(fs.readFileSync(new URL('./reference/modern.json', import.meta.url), 'utf8'));
 const QUICK = ['b16-rogue-sale', 'b18-mage', 'b19-mage', 'b19-rogue'];

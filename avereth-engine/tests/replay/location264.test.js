@@ -4,13 +4,17 @@ import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {engineAt, normalizeEvent} from '../../tools/replay/replay.mjs';
+import {engineAt, normalizeEvent, goldEngine} from '../../tools/replay/replay.mjs';
+import {recording} from '../../tools/gold/convert.mjs';
 import {actionPrefix} from '../../src/action_input.js';
 import {reportPlaces} from '../../src/v4/movement.js';
 
 const root = fileURLToPath(new URL('../../',import.meta.url));
-const fixture = JSON.parse(gunzipSync(fs.readFileSync(new URL('./location/user17.json.gz',import.meta.url))));
 const {host,runtime,content} = await engineAt(root);
+// Paket 1C: the archived chain is historical (never rewritten, tools/gold/convert.mjs refuses it); an engine of gold
+// reads it value-equally adapted on load, as the replay check reads its corpus (replay.mjs loadRun)
+const archived = JSON.parse(gunzipSync(fs.readFileSync(new URL('./location/user17.json.gz',import.meta.url))));
+const fixture = goldEngine(content) ? recording(archived) : archived;
 const dungeon = 'loc.old_crown_catacombs';
 const gateReport = JSON.parse(fixture.answers[18][0].content);
 const roadside = 'loc.roadside_west_of_alderwatch';

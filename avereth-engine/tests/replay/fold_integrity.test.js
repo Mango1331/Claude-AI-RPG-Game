@@ -11,11 +11,12 @@ import { loadProductContent, ROOT } from '../helpers.js';
 import { rec, foldChat, foldBlock } from '../../src/host.js';
 import { prepareGenerationAsync, processReplyAny, extractionRequest, runExtraction, applyExtraction } from '../../src/v4/runtime.js';
 import { createWorldJobs } from '../../src/v4/world_jobs.js';
-import { loadRun, recordOutput, recordFingerprint, DEFAULT_BASELINE, DEFAULT_ACCEPTED } from '../../tools/replay/replay.mjs';
+import { loadRun, recordOutput, recordFingerprint, referenceFor, DEFAULT_BASELINE, DEFAULT_ACCEPTED } from '../../tools/replay/replay.mjs';
 
 const content = await loadProductContent();
 const run = loadRun('b19-mage');
-const baseline = JSON.parse(zlib.gunzipSync(fs.readFileSync(DEFAULT_BASELINE)).toString('utf8'));
+// Paket 1C: the stored reference as this gold engine reads it, value-equally adapted as the replay check reads it
+const baseline = referenceFor(JSON.parse(zlib.gunzipSync(fs.readFileSync(DEFAULT_BASELINE)).toString('utf8')));
 const ACCEPTED = JSON.parse(fs.readFileSync(DEFAULT_ACCEPTED, 'utf8'));
 const BOARD_TURN = 13; // "I walk to the board and read the posted …" (planner, board.read)
 const BOARD_REPLY = 14;

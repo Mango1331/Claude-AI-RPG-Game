@@ -6,7 +6,7 @@
    "rank": "Novice",
    "level": 1,
    "qtype": "minor",
-   "payout_cp": 30,
+   "payout_gold": 30,
    "task": "Pasture wolf",
    "desired_end_state": "Pasture wolf",
    "objectives": [
@@ -32,7 +32,7 @@
    "rank": "Novice",
    "level": 4,
    "qtype": "standard",
-   "payout_cp": 30,
+   "payout_gold": 30,
    "task": "Road beasts",
    "desired_end_state": "Road beasts",
    "objectives": [
@@ -58,7 +58,7 @@
    "rank": "Novice",
    "level": 8,
    "qtype": "standard",
-   "payout_cp": 30,
+   "payout_gold": 30,
    "task": "Cull a wolf at pasture 2.",
    "desired_end_state": "The wolf at pasture 2 is defeated.",
    "objectives": [
@@ -84,7 +84,7 @@
    "rank": "Novice",
    "level": 2,
    "qtype": "standard",
-   "payout_cp": 30,
+   "payout_gold": 30,
    "task": "Cull a wolf at pasture 3.",
    "desired_end_state": "The wolf at pasture 3 is defeated.",
    "objectives": [
@@ -110,7 +110,7 @@
    "rank": "Novice",
    "level": 1,
    "qtype": "minor",
-   "payout_cp": 30,
+   "payout_gold": 30,
    "task": "Clear level 1 of Old Crown Catacombs. Danger: groups may overwhelm a solo beginner.",
    "desired_end_state": "Clear Old Crown Catacombs",
    "objectives": [

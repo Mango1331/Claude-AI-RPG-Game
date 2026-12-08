@@ -5,13 +5,17 @@ import test from 'node:test';
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
-import {engineAt} from '../../tools/replay/replay.mjs';
+import {engineAt, goldEngine} from '../../tools/replay/replay.mjs';
+import {recording} from '../../tools/gold/convert.mjs';
 import {actionPrefix} from '../../src/action_input.js';
 import {parseInitialBoard} from '../../src/v4/guild.js';
 import {boardFor} from '../../src/v4/runtime.js';
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const {messages,answers}=JSON.parse(gunzipSync(fs.readFileSync(new URL('user18/original.json.gz',import.meta.url))));
 const {host,runtime,content}=await engineAt(root);
+// Paket 1C: the recorded run is historical (never rewritten, tools/gold/convert.mjs refuses it); an engine of gold reads
+// it value-equally adapted on load, as the replay check reads its corpus (replay.mjs loadRun)
+const archived=JSON.parse(gunzipSync(fs.readFileSync(new URL('user18/original.json.gz',import.meta.url))));
+const {messages,answers}=goldEngine(content)?recording(archived):archived;
 async function player(i,{decide=()=>'accept',plan}={}) {
     const chat=structuredClone(messages.slice(0,i+1)),m=chat[i];
     delete m.extra.avereth; m.is_system=false;

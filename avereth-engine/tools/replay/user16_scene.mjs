@@ -5,15 +5,21 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
-import {engineAt} from './replay.mjs';
+import {engineAt, goldEngine} from './replay.mjs';
+import {recording} from '../gold/convert.mjs';
 import {statusOf} from '../../src/knowledge.js';
 import {actionPrefix} from '../../src/action_input.js';
 
 const [archive, output] = process.argv.slice(2);
 const {host, runtime, content} = await engineAt(fileURLToPath(new URL('../../',import.meta.url)));
 const fixture = !archive && JSON.parse(gunzipSync(fs.readFileSync(new URL('../../tests/replay/location/user16.json.gz',import.meta.url))));
-const original = fixture ? fixture.messages : fs.readFileSync(resolve(archive, 'originals/chat.jsonl'), 'utf8').trim().split('\n').slice(1).map(JSON.parse);
-const answers = fixture ? fixture.answers : JSON.parse(execFileSync('python3', [resolve(archive, 'pruefung/st_antworten.py')], {encoding:'utf8'}));
+const recorded = fixture || {
+    messages: fs.readFileSync(resolve(archive, 'originals/chat.jsonl'), 'utf8').trim().split('\n').slice(1).map(JSON.parse),
+    answers: JSON.parse(execFileSync('python3', [resolve(archive, 'pruefung/st_antworten.py')], {encoding:'utf8'})),
+};
+// Paket 1C: the recorded run is historical (never rewritten); an engine of gold reads it value-equally adapted on load,
+// messages and answers together, as the replay check reads its corpus (replay.mjs loadRun)
+const {messages: original, answers} = goldEngine(content) ? recording(recorded) : recorded;
 const chat = structuredClone(original);
 const state = () => host.foldChat(chat).state;
 const events = i => host.rec(chat[i]).events;

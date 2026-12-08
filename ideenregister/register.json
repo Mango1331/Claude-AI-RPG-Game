@@ -25747,11 +25747,11 @@
   },
   {
    "id": "ENT-413",
-   "titel": "Gegenangebot bei nicht darstellbarem Gebot; institutionelle Gebühren vereinfachen; Währungsdiskussion offen",
+   "titel": "Gegenangebot bei nicht darstellbarem Gebot; institutionelle Gebühren vereinfachen",
    "art": "festgelegt",
    "entscheider": "Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026)",
    "gueltig": "gilt",
-   "grund": "Wahlen 3 A und 4 A: im bisherigen Geldsystem Gegenangebot statt Rundung oder Buchung bei nicht darstellbarem Gebot, Planner-Reparatur erweitert nie den Preiswillen. Institutionelle Gebühren als Leistungen der Einrichtung; persönliche Zahlungen und ausdrücklich gewählte Empfängerbedingungen bleiben bindend. Der Nutzer möchte einfachere videogame-typische Währungs-, Angebots- und Zahlungsmodelle diskutieren. Keine neue Währung, Preis-/Balanceänderung oder weitere Wirtschaftsimplementierung beschlossen; bisherige Regel kann nach gesonderter Nutzerentscheidung ersetzt werden.",
+   "grund": "Wahlen 3 A und 4 A: im bisherigen Geldsystem Gegenangebot statt Rundung oder Buchung bei nicht darstellbarem Gebot, Planner-Reparatur erweitert nie den Preiswillen. Institutionelle Gebühren als Leistungen der Einrichtung; persönliche Zahlungen und ausdrücklich gewählte Empfängerbedingungen bleiben bindend. Die zunächst offene Währungsdiskussion wurde durch ENT-417 abgeschlossen; Gegenangebotsschutz und institutionelle Gebühren bleiben fachlich gültig. Keine Produktimplementierung freigegeben.",
    "aliase": [],
    "kennungen": [],
    "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
@@ -25762,7 +25762,8 @@
     "HANDEL-03",
     "HANDEL-04",
     "HANDEL-05",
-    "HANDEL-07"
+    "HANDEL-07",
+    "ENT-417"
    ],
    "belege": [
     [
@@ -25836,6 +25837,37 @@
     "WELT-28"
    ],
    "belege": [
+    [
+     "Nutzerentscheidungen §14",
+     "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-417",
+   "titel": "Einheitswährung Gold und kreative Angebote im gemeinsamen Handels-HUD",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Wirtschaftsdiskussion zum Architekturfachplan, 08.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Eine einzige erzählte Münzsorte Gold mit abstraktem ganzzahligem Guthaben, keine Stückelung, Umrechnung oder Wechselgeld. Vorhandene Werte wertgleich auf die kleinste bisherige Einheit abbilden, keine Neubalance. Standardwaren mit vorhandenen Engineprofilen/-preisen; kreative Waren und Dienstleistungen frei vom Narrator, einmal durch Extractor als konkretes Angebot erfassen, Engine speichert Identität, Preis, Menge und bucht bei eindeutiger Zustimmung. Gemeinsames Handels-HUD und Freitext; keine erneute Preisinterpretation beim Kauf, Feilschen bleibt. Geschützte Mechanik, Preisgrenzen, Empfänger, atomarer Besitz-/Geldwechsel und Schutz vor Doppelzahlung bleiben; Leistungserbringung nicht mit Zahlung gleichsetzen. Keine separate Shop-/Lagerwirtschaft; HANDEL-01/06 bleiben zurückgestellt. In Paket 1 mit Vertrags-/HUD-Anbindung in Paket 4 geplant, nicht implementiert oder beauftragt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-411",
+    "ENT-413",
+    "HANDEL-01",
+    "HANDEL-03",
+    "HANDEL-04",
+    "HANDEL-06",
+    "HANDEL-07"
+   ],
+   "belege": [
+    [
+     "Fachplan §13.2.3",
+     "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#1323--einheitswährung-und-kreative-handelsangebote"
+    ],
     [
      "Nutzerentscheidungen §14",
      "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"

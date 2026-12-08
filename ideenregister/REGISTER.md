@@ -6264,11 +6264,11 @@
 
 <a name="ent-413"></a>
 
-### ENT-413 · Gegenangebot bei nicht darstellbarem Gebot; institutionelle Gebühren vereinfachen; Währungsdiskussion offen
+### ENT-413 · Gegenangebot bei nicht darstellbarem Gebot; institutionelle Gebühren vereinfachen
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026) · **Gültigkeit:** gilt · **Seit:** 08.12.2026 (Fachplan, noch nicht implementiert)
-- **Inhalt/Grund:** Wahlen 3 A und 4 A: im bisherigen Geldsystem Gegenangebot statt Rundung oder Buchung bei nicht darstellbarem Gebot, Planner-Reparatur erweitert nie den Preiswillen. Institutionelle Gebühren als Leistungen der Einrichtung; persönliche Zahlungen und ausdrücklich gewählte Empfängerbedingungen bleiben bindend. Der Nutzer möchte einfachere videogame-typische Währungs-, Angebots- und Zahlungsmodelle diskutieren. Keine neue Währung, Preis-/Balanceänderung oder weitere Wirtschaftsimplementierung beschlossen; bisherige Regel kann nach gesonderter Nutzerentscheidung ersetzt werden.
-- **Siehe:** [ENT-411](#ent-411), [HANDEL-01](#handel-01), [HANDEL-03](#handel-03), [HANDEL-04](#handel-04), [HANDEL-05](#handel-05), [HANDEL-07](#handel-07)
+- **Inhalt/Grund:** Wahlen 3 A und 4 A: im bisherigen Geldsystem Gegenangebot statt Rundung oder Buchung bei nicht darstellbarem Gebot, Planner-Reparatur erweitert nie den Preiswillen. Institutionelle Gebühren als Leistungen der Einrichtung; persönliche Zahlungen und ausdrücklich gewählte Empfängerbedingungen bleiben bindend. Die zunächst offene Währungsdiskussion wurde durch ENT-417 abgeschlossen; Gegenangebotsschutz und institutionelle Gebühren bleiben fachlich gültig. Keine Produktimplementierung freigegeben.
+- **Siehe:** [ENT-411](#ent-411), [HANDEL-01](#handel-01), [HANDEL-03](#handel-03), [HANDEL-04](#handel-04), [HANDEL-05](#handel-05), [HANDEL-07](#handel-07), [ENT-417](#ent-417)
 - **Belege:** [Nutzerentscheidungen §14](../recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung)
 
 <a name="ent-414"></a>
@@ -6297,3 +6297,12 @@
 - **Inhalt/Grund:** Wahlen 7 C, 8 B und 10 B: Featherless-Spielmodell erst vor natürlicher Abnahme festlegen; Budget nach bestandener technischer Abnahme ausdrücklich entscheiden (1 USD Empfehlung, nicht freigegeben). Schlankes hybrides Gerüst im Umbau, großer Atlas/Namensindex und umfangreiche Welterweiterung erst nach Architekturabnahme gesondert entscheiden. Keine Providerkosten oder Contentarbeit autorisiert.
 - **Siehe:** [ENT-411](#ent-411), [ENT-410](#ent-410), [WELT-13](#welt-13), [WELT-23](#welt-23), [WELT-28](#welt-28)
 - **Belege:** [Nutzerentscheidungen §14](../recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung)
+
+<a name="ent-417"></a>
+
+### ENT-417 · Einheitswährung Gold und kreative Angebote im gemeinsamen Handels-HUD
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Wirtschaftsdiskussion zum Architekturfachplan, 08.12.2026) · **Gültigkeit:** gilt · **Seit:** 08.12.2026 (Fachplan, noch nicht implementiert)
+- **Inhalt/Grund:** Eine einzige erzählte Münzsorte Gold mit abstraktem ganzzahligem Guthaben, keine Stückelung, Umrechnung oder Wechselgeld. Vorhandene Werte wertgleich auf die kleinste bisherige Einheit abbilden, keine Neubalance. Standardwaren mit vorhandenen Engineprofilen/-preisen; kreative Waren und Dienstleistungen frei vom Narrator, einmal durch Extractor als konkretes Angebot erfassen, Engine speichert Identität, Preis, Menge und bucht bei eindeutiger Zustimmung. Gemeinsames Handels-HUD und Freitext; keine erneute Preisinterpretation beim Kauf, Feilschen bleibt. Geschützte Mechanik, Preisgrenzen, Empfänger, atomarer Besitz-/Geldwechsel und Schutz vor Doppelzahlung bleiben; Leistungserbringung nicht mit Zahlung gleichsetzen. Keine separate Shop-/Lagerwirtschaft; HANDEL-01/06 bleiben zurückgestellt. In Paket 1 mit Vertrags-/HUD-Anbindung in Paket 4 geplant, nicht implementiert oder beauftragt.
+- **Siehe:** [ENT-411](#ent-411), [ENT-413](#ent-413), [HANDEL-01](#handel-01), [HANDEL-03](#handel-03), [HANDEL-04](#handel-04), [HANDEL-06](#handel-06), [HANDEL-07](#handel-07)
+- **Belege:** [Fachplan §13.2.3](../recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#1323--einheitswährung-und-kreative-handelsangebote) · [Nutzerentscheidungen §14](../recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung)

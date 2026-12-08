@@ -4,9 +4,9 @@
 
 | Richtung | Entscheidung erst nach / Restvorrat |
 |---|---|
-| **Aktueller Schwerpunkt: neue Architektur und Weltgedächtnis** | ENT-409–416; §13 und [Nutzerfreigabe §14](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) beschlossen, Implementierung gesondert freigeben. Dauerhafte Orte/NPCs, keine gewöhnliche Micro-Geografie, robuste Fortsetzung. |
+| **Aktueller Schwerpunkt: neue Architektur und Weltgedächtnis** | ENT-409–417; §13 und [Nutzerfreigabe §14](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) beschlossen, Implementierung gesondert freigeben. Dauerhafte Orte/NPCs, keine gewöhnliche Micro-Geografie, robuste Fortsetzung. |
 | Größerer Weltbestand | Schlankes hybrides Gerüst im Umbau; großer Atlas, Namensindex und Welterweiterung nach Architekturabnahme. WELT-13/23/25/28, NPC-02. Kein Contentauftrag. |
-| Vereinfachte Wirtschaft | Nutzer möchte einfachere Währungs-, Handelsangebots- und Zahlungsmodelle diskutieren (auch videogame-typisch). Gegenangebotsschutz und institutionelle Gebühren im Plan beschlossen; Währung und weitere Änderungen offen. HANDEL-01/03/04/05/07, ENT-413. |
+| Vereinfachte Wirtschaft | Einheitswährung Gold und gemeinsame HUD-/Freitext-Angebote für Standardwaren, kreative Waren und Dienste beschlossen (§13.2.3, ENT-417); keine Neubalance, keine Lagerwirtschaft. Gegenangebotsschutz und institutionelle Gebühren bleiben. Keine Implementierung freigegeben. |
 | Spielkontinuität | Letzter persönlicher Test User26 archiviert; E4b bleibt gesperrt. Frühere Reiseentscheidungen ENT-402–408 dokumentieren .287, technische Umsetzung für neue Richtung nicht bindend. |
 | E-Spielgefühl und Wirtschaft | Natürliche Spieltests und E-Erfahrung; E2 obere F-Dungeons, E-Kalibrierung, Klassen/Ausrüstung/Wirtschaft. PROG-01/02, HANDEL-*. [E-Fachentscheidungen](recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md). |
 | D–S | E-Erfahrung, gesonderte Rangfreigabe, qualitative Rang- und Fähigkeitsentwicklung (Forschung J). D+ nicht freigegeben. |

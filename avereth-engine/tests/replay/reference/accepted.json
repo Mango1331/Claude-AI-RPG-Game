@@ -3,6 +3,12 @@
  "reference_sha": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
  "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again.",
  "rules": [],
- "cases": {},
+ "cases": {
+  "b18-rogue#339": {
+   "fingerprint": "sha256:80262945daae439db57e2d22aec69669730bd79d7f782e45e13040db672037a2",
+   "category": "protocol",
+   "reason": "Arch P1B (§13.2.2 a): the hint repair dropped the floor of seq 2 (min_cp 2 on his words 'and the two'); narrowConsent keeps the narrower floor of the first answer, since a repair may only narrow his authority. Both sells are refused as before (nobody to sell to); no state differs."
+  }
+ },
  "engine": "4.3.0-c.6.6.287"
 }

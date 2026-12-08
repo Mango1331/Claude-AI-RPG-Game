@@ -112,6 +112,12 @@ function soldUnder(state, d) {
     return hits.length === 1 ? hits[0] : null;
 }
 
+/**
+ * Arch-Paket 2 (GPT-P1-03): a paid service that may still be owed after its encounter (trade.js paidServices): sold
+ * under an offer line and not booked as given, none of those with rules of their own (a bed, a meal, a treatment).
+ */
+export const lastingClaim = (x) => !!x?.offer && !!x.line && !x.fulfilled && !['meal', 'lodging', 'healing'].includes(x.service);
+
 export function emptyDomains() {
     return { places: {}, objects: {}, offers: {}, guild: { membership: null, boards: {} }, decisions: [], services: [], intents: {}, features: {}, links: {} };
 }
@@ -279,7 +285,10 @@ export function applyDomainEvent(state, e) {
             // price and words; fixed here from the event as it is (a purchase grants before it closes its offer), the same
             // on every fold of an old chat; none where the fold cannot tell it apart
             const sold = soldUnder(state, d);
-            state.services = [...(state.services || []), { ...(d.id ? { id: d.id } : {}), ...(d.patient?{patient:d.patient}:{}), service: d.service, by: d.by ?? null, at: d.at ?? null, turn: d.turn ?? state.turn, minute: state.clock.minute, ...(sold || {}) }].slice(-10);
+            // Arch-Paket 2 (GPT-P1-03): the list keeps the last ten services and every claim still owed before them
+            // (lastingClaim); a paid service is not lost because others came after it
+            const all = [...(state.services || []), { ...(d.id ? { id: d.id } : {}), ...(d.patient?{patient:d.patient}:{}), service: d.service, by: d.by ?? null, at: d.at ?? null, turn: d.turn ?? state.turn, minute: state.clock.minute, ...(sold || {}) }];
+            state.services = all.filter((x, i) => i >= all.length - 10 || lastingClaim(x));
             break;
         }
         case 'quest.created': {

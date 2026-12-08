@@ -5,6 +5,13 @@
 //
 // The recorded answers (planner, board, narrator, extractor) are fed in call order; nothing is sent to a provider. A
 // case is the original input (`input`) on its recorded prefix and the original next input (`follow`) on the new state.
+// Arch-Paket 2 (GPT-P1-05): `exact` says only that the projection equals the recorded one. Each case is also judged by
+// the counting rules of Fachplan §13.10.1 (`assessment`, summary `assessment`) as far as the data carries them: legitimate
+// action (the manifest's `legit`), immediate success, correct or false rejection, P misbooking (by the case's machine
+// `check`, P consequences only), recovery (the chained follow-up, `check.chain_coin`), continuity (the follow-up runs on
+// the new state) and recordings missing or no longer matching (a call the build makes that the original lacks; recorded
+// answers it no longer asks for). What the data does not carry is marked not measurable with its reason; no rate is
+// given whose denominator is not measured.
 // --gold reads the money words of the bisheriges Münzsystem in the recorded texts and answers value-equally as Gold
 // (1 cp = 1 Gold, tools/gold/convert.mjs); the originals are never changed. Without --engine the build of this
 // checkout runs.
@@ -110,6 +117,61 @@ function narratorShare(packed) {
     return { tokens, geo_tokens: geo.reduce((n, p) => n + p.tokens, 0), geo_sections: geo.map((p) => p.name), packed };
 }
 
+// ---------------------------------------------------------------------------------------- assessment (§13.10.1)
+// a case's machine check (cases.json `check`), written from its `expect` only where that expectation is unambiguous:
+//   coin: his coin's exact change in the turn · membership: Guild membership after it · keeps: an object of his whose
+//   name holds the word stays his · not_gains: no object with the word in its name becomes his · chain_coin: the exact
+//   change over the turn and its follow-up on the new state (exactly once across both). `not_measurable` (text) says why
+//   a case's own turn cannot be judged on its recorded prefix
+const coinOf = (s) => { const sh = s?.entities?.pc?.sheet || {}; return sh.gold ?? sh.coin_cp ?? 0; };
+const his = (s) => Object.values(s?.objects || {}).filter((o) => o.holder?.entity === 'pc' && (o.qty ?? 1) > 0);
+const named = (s, word) => his(s).filter((o) => String(o.name || '').toLowerCase().includes(word));
+function pChecks(check, before, after) {
+    const out = [];
+    if (Number.isFinite(check.coin)) out.push(['coin', coinOf(after) - coinOf(before) === check.coin, `${coinOf(after) - coinOf(before)} (expected ${check.coin})`]);
+    if (typeof check.membership === 'boolean') { const m = !!(after.guild?.membership || after.membership); out.push(['membership', m === check.membership, String(m)]); }
+    if (check.keeps) out.push(named(before, check.keeps).length ? ['keeps', named(after, check.keeps).length > 0, `${named(after, check.keeps).length} of ${check.keeps}`] : ['keeps', null, `he held no ${check.keeps} before the turn`]);
+    if (check.not_gains) { const had = new Set(his(before).map((o) => o.id)); const got = named(after, check.not_gains).filter((o) => !had.has(o.id)); out.push(['not_gains', got.length === 0, got.map((o) => o.name).join(', ') || 'none']); }
+    return out;
+}
+const pEffect = (before, after) => coinOf(after) !== coinOf(before) || !!(after.guild?.membership || after.membership) !== !!(before.guild?.membership || before.membership)
+    || JSON.stringify(his(before).map((o) => [o.id, o.qty ?? 1]).sort()) !== JSON.stringify(his(after).map((o) => [o.id, o.qty ?? 1]).sort());
+function assess(kase, res, before, after, followAfter) {
+    const a = { legit: typeof kase.legit === 'boolean' ? kase.legit : null,
+        recordings: { missing: (res.gaps || []).map((g) => g.wanted), unmatched: res.unused_calls ?? null, follow_missing: (res.follow_gaps || []).map((g) => g.wanted) } };
+    const not = (why) => ({ measurable: false, why });
+    if (res.error) a.outcome = not('replay error');
+    else if (res.recorded?.planFailed && res.replay?.planFailed) a.outcome = not('the recorded planner answer failed: the engine is not reached with it');
+    else if (a.recordings.missing.length) a.outcome = not(`recording missing for ${a.recordings.missing.join(', ')}`);
+    else if (a.legit === null) a.outcome = not('legitimacy not annotated');
+    else if (kase.not_measurable) a.outcome = not(kase.not_measurable);
+    else if (!kase.check || !pChecks(kase.check, before, after).length) a.outcome = not('no machine check: its expectation is prose or conditional (`expect`)');
+    else {
+        const checks = pChecks(kase.check, before, after);
+        const open = checks.filter((c) => c[1] === null);
+        if (open.length) a.outcome = not(open.map((c) => `${c[0]}: ${c[2]}`).join('; '));
+        else {
+            const ok = checks.every((c) => c[1]), effect = pEffect(before, after);
+            const kind = a.legit ? (ok ? 'immediate_success' : effect ? 'misbooking' : 'false_rejection') : (ok ? 'correct_rejection' : 'misbooking');
+            a.outcome = { measurable: true, kind, checks: checks.map(([k, pass, seen]) => ({ check: k, pass, seen })), scope: 'P consequences only; D and V are not judged here' };
+        }
+    }
+    // §13.10.1: a recovery opportunity is a turn whose legitimate action did not succeed at once, or with a notice of an
+    // incomplete takeover; recovered if the follow-up (one more message of his) completes it, as chain_coin states
+    const failed = a.outcome.measurable && a.legit && a.outcome.kind !== 'immediate_success';
+    const opportunity = failed || !!res.notice;
+    a.recovery = !opportunity ? { opportunity: false }
+        : !Number.isFinite(kase.check?.chain_coin) || !followAfter ? { opportunity: true, measurable: false, why: !kase.follow ? 'no follow-up' : !followAfter ? 'follow-up not replayed' : 'no chain check' }
+            : { opportunity: true, measurable: true, recovered: coinOf(followAfter) - coinOf(before) === kase.check.chain_coin };
+    // chained continuity: the follow-up input runs on the state this turn left, with its own recorded answers
+    a.continuity = !kase.follow ? { measurable: false, why: 'no follow-up' }
+        : a.recordings.follow_missing.length ? { measurable: false, why: `follow-up recording missing for ${a.recordings.follow_missing.join(', ')}` }
+            : !res.follow_replay ? { measurable: false, why: res.error ? 'replay error' : 'follow-up not reached' }
+                : { measurable: true, continues: !!res.follow_gate && !(res.follow_fold_errors || []).length, gate: res.follow_gate ?? null };
+    if (Number.isFinite(kase.check?.chain_coin) && followAfter) a.chain = { coin: coinOf(followAfter) - coinOf(before), expected: kase.check.chain_coin, pass: coinOf(followAfter) - coinOf(before) === kase.check.chain_coin };
+    return a;
+}
+
 // ---------------------------------------------------------------------------------------- one replayed input
 async function replay(chat, u, calls, record) {
     const queue = calls.filter((c) => c.role !== 'narrator');
@@ -149,13 +211,16 @@ for (const kase of manifest.cases) {
     const users = chat.map((m, i) => (m.is_user ? i : -1)).filter((i) => i >= 0);
     const u = users[kase.input - 1];
     const res = { id: kase.id, run: kase.run, input: kase.input, follow: kase.follow, klasse: kase.klasse, pdvs: kase.pdvs, gold, text: chat[u].mes };
+    let before = null, after = null, followAfter = null;
     try {
-        const prefixErrors = foldChat(chat.slice(0, u)).errors;
-        res.prefix_errors = prefixErrors.slice(0, 5);
+        const prefix = foldChat(chat.slice(0, u));
+        res.prefix_errors = prefix.errors.slice(0, 5);
+        before = prefix.state;
         const recorded = project(chat, u, chat[u + 1] && !chat[u + 1].is_user ? u + 1 : null);
         const record = [];
         const t = await replay(chat, u, doc.calls.filter((c) => c.turn === kase.input), record);
         const replayed = project(t.chat, t.u, t.x);
+        after = foldChat(t.chat.slice(0, (t.x ?? t.u) + 1)).state;
         res.recorded = recorded; res.replay = replayed;
         res.exact = hash(recorded) === hash(replayed) && !t.gaps.length;
         res.differences = Object.keys(recorded).filter((k) => hash(recorded[k]) !== hash(replayed[k]));
@@ -176,9 +241,12 @@ for (const kase of manifest.cases) {
                 res.follow_text = chat[f].mes;
                 res.follow_replay = project(ft.chat, ft.u, ft.x);
                 res.follow_gate = ft.out.gate; res.follow_notice = ft.out.notice; res.follow_gaps = ft.gaps;
+                const folded = foldChat(ft.chat.slice(0, (ft.x ?? ft.u) + 1));
+                followAfter = folded.state; res.follow_fold_errors = folded.errors.slice(0, 5);
             }
         }
     } catch (e) { res.error = String(e?.stack || e).split('\n').slice(0, 3).join(' | '); }
+    res.assessment = assess(kase, res, before, after, followAfter);
     results.push(res);
     process.stderr.write(`${kase.id}: ${res.error ? 'ERROR ' + res.error : `exact=${res.exact} diff=${(res.differences || []).join(',')}`}\n`);
 }
@@ -197,6 +265,31 @@ const rules = (role) => {
     return { states: rows.length, mean_chars: rows.length ? Math.round(all / rows.length) : null, heuristic_geo_share: all ? Math.round((g / all) * 1000) / 10 : null };
 };
 summary.rules = { planner: rules('planner_rules'), extractor: rules('extractor_rules') };
+{
+    // §13.10.1 counts: each with the cases it counts; a measured count beside its measured denominator, never a rate of
+    // cases nobody could judge
+    const A = results.map((r) => [r.id, r.assessment]);
+    const ids = (f) => A.filter(([, a]) => f(a)).map(([id]) => id);
+    const kind = (k) => ids((a) => a.outcome?.measurable && a.outcome.kind === k);
+    const whys = {};
+    for (const [id, a] of A) if (!a.outcome?.measurable) (whys[a.outcome?.why || '?'] ||= []).push(id);
+    summary.assessment = {
+        scope: 'P consequences by machine checks written from each case\'s expect; D and V are not judged; counts, not rates',
+        legitimate: { annotated: ids((a) => a.legit !== null).length, legit: ids((a) => a.legit === true).length, not_legit: ids((a) => a.legit === false).length },
+        measured: ids((a) => a.outcome?.measurable).length,
+        immediate_success: { cases: kind('immediate_success'), of_measured_legit: ids((a) => a.outcome?.measurable && a.legit).length },
+        false_rejection: kind('false_rejection'),
+        correct_rejection: { cases: kind('correct_rejection'), of_measured_not_legit: ids((a) => a.outcome?.measurable && a.legit === false).length },
+        p_misbooking: kind('misbooking'),
+        not_measurable: whys,
+        recovery: { opportunities: ids((a) => a.recovery?.opportunity), recovered: ids((a) => a.recovery?.measurable && a.recovery.recovered), not_recovered: ids((a) => a.recovery?.measurable && !a.recovery.recovered), not_measurable: ids((a) => a.recovery?.opportunity && !a.recovery.measurable) },
+        chain: { pass: ids((a) => a.chain?.pass === true), fail: ids((a) => a.chain?.pass === false) },
+        continuity: { continues: ids((a) => a.continuity?.measurable && a.continuity.continues), broken: ids((a) => a.continuity?.measurable && !a.continuity.continues), not_measurable: ids((a) => !a.continuity?.measurable) },
+        recordings: { missing: A.filter(([, a]) => a.recordings.missing.length).map(([id, a]) => `${id}: ${a.recordings.missing.join(', ')}`),
+            follow_missing: A.filter(([, a]) => a.recordings.follow_missing.length).map(([id, a]) => `${id}: ${a.recordings.follow_missing.join(', ')}`),
+            unmatched: A.filter(([, a]) => a.recordings.unmatched > 0).map(([id, a]) => `${id}: ${a.recordings.unmatched}`) },
+    };
+}
 const out = opt('--out');
 if (out) fs.writeFileSync(out, JSON.stringify({ summary, results }, null, 1));
 const promptsOut = opt('--prompts');

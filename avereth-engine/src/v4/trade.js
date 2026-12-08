@@ -13,9 +13,9 @@ import { claim, payClaim } from '../party_rewards.js';
 // both book through here.
 import { itemTraits, equipmentSlotKnown, gearOf, freeObjectId } from './items.js';
 import { normText } from '../util.js';
-import { hallOf } from './domain.js';
+import { hallOf, lastingClaim } from './domain.js';
 import { rulesetOf } from '../content.js';
-import { trainingOfferWhy } from './growth.js';
+import { trainingOfferWhy, usedLessons, lessonKey } from './growth.js';
 import { numbersIn, formatGold } from '../economy.js';
 import { commercialAnchor } from './finance_evidence.js';
 import { socialSince } from '../knowledge.js';
@@ -532,20 +532,75 @@ export function paidAgainWhy(s, offer, picks) {
     return `${was.what || 'a bed here'} is paid already (${was.gold !== null ? `${was.gold} gold, ` : ''}booked by the engine): this purchase of ${picksText(picks)} takes it in again, so nothing was booked and nothing was taken off; the seller names one total in coin for what is still unpaid`;
 }
 
+/** The words that name a want or an offer's line ("a bed for the night" ~ "bed in the Guild dormitory"); world.js keyWords. */
+const FILLER = new Set(['the', 'and', 'for', 'with', 'some', 'any', 'one', 'his', 'her', 'its', 'our', 'your', 'this', 'that', 'what', 'from', 'into']);
+export const keyWords = (t) => normText(t).split(/[^a-z0-9]+/).map((w) => w.replace(/s$/, '')).filter((w) => w.length >= 3 && !FILLER.has(w));
+/** The same thing by name: one name's key words are all the other's (world.js sameGoods). */
+export const sameWords = (a, b) => { const x = keyWords(a); const y = keyWords(b); return x.length > 0 && y.length > 0 && (x.every((w) => y.includes(w)) || y.every((w) => x.includes(w))); };
+
 /**
- * Paket 1D (Fachplan §13.2.3, ENT-417): the services Alaric has paid this seller for and still has a claim to: bought
- * in their current encounter (knowledge.js socialSince), each with the position it was sold under. Paying for one of
- * them again is no new purchase; a different service, or the same one in a later encounter, is. A meal is bought by the
- * serving like goods; a bed keeps its own rule (.185 E-3: paidAgainWhy, PAID HERE; a bed alone may be another night).
- * @returns {{by: string, service: string, offer: string, line: object}[]}
+ * Paket 1D (Fachplan §13.2.3, ENT-417), Arch-Paket 2 (GPT-P1-03): the services Alaric has paid this person for and is
+ * still owed, each with the position it was sold under. A claim is a service the engine booked under its offer line
+ * (domain.js service.granted with offer and line) and lasts as the world does, not as the encounter: across places,
+ * his or their absence, a later meeting, save and reload (it is folded from the events), and the services list keeps
+ * it whatever came after (domain.js lastingClaim). It ends when the engine knows it given: a lesson a goal of his took
+ * up (growth.js usedLessons), a treatment booked as given (service.fulfilled). A bed and a meal keep their own rules
+ * (PAID HERE, paidAgainWhy; a meal is bought by the serving like goods); a treatment is the engine's in the turn it was
+ * paid (world.js recover) and stays a claim of its encounter only. The engine books no other service as given (that
+ * is Paket 4): such a claim stays owed. Paying for it again is no new purchase; a new one of the same kind is bought
+ * only by his own words for another (askedAnew), and an old offer told again is none.
+ * @returns {{by: string, service: string, offer: string, line: object, turn: number|null, earlier: boolean}[]}
+ *   earlier: paid before this encounter
  */
 export function paidServices(s, seller) {
     // the encounter as world.js reads an offer's binding: the social span, or (a state folded before that index) the
     // seller here where the service was sold
     const since = socialSince(s, seller);
     const current = (x) => (since !== null ? (x.turn ?? -1) >= since : (s.scene?.present || []).includes(seller) && x.at === s.scene?.at);
-    return (s.services || []).filter((x) => x.by === seller && x.offer && x.line && !['meal', 'lodging'].includes(x.service) && current(x))
-        .map((x) => ({ by: seller, service: x.service, offer: x.offer, line: offerLine(s.offers?.[x.offer], x.line) })).filter((x) => x.line);
+    const given = usedLessons(s);
+    const owed = (x) => (lastingClaim(x) || (x.service === 'healing' && x.offer && x.line && !x.fulfilled && current(x)))
+        && (x.service !== 'training' || !given.has(lessonKey(x)));
+    return (s.services || []).filter((x) => x.by === seller && owed(x))
+        .map((x) => ({ by: seller, service: x.service, offer: x.offer, line: offerLine(s.offers?.[x.offer], x.line), turn: x.turn ?? null, earlier: !current(x) }))
+        .filter((x) => x.line);
+}
+
+/** The paid service of this person still owed to him that these words name (paidServices), or null. */
+export function claimFor(s, seller, what) {
+    return seller && what ? paidServices(s, seller).find((x) => sameWords(what, x.line.what)) || null : null;
+}
+
+/** How a claim is named to the models: its words, its price, to whom and when it was paid. */
+export function claimText(s, x, who = s.entities?.[x.by]?.name || x.by) {
+    const gold = Number.isInteger(x.line.price_gold) ? `${formatGold(x.line.price_gold)}, ` : '';
+    return `${x.line.what}: paid to ${who} ${x.earlier ? `on an earlier meeting (turn ${x.turn ?? '?'})` : 'in this encounter'} (${gold}booked by the engine) and not yet given`;
+}
+
+/**
+ * Arch-Paket 2 (GPT-P1-03): his own words ask for another one of this service ("another lesson", "the tour again", "a
+ * second crossing"): a part of them (sentence or clause) with such a word that names it. Only then is the same service
+ * of a person he has a claim to bought anew.
+ */
+const ANEW = /\b(?:another|again|anew|once more|one more|second|new|extra|further|fresh)\b/;
+export function askedAnew(text, what) {
+    const own = keyWords(what);
+    return String(text || '').split(/[.!?;\n]+/).some((part) => ANEW.test(normText(part)) && keyWords(part).some((w) => own.includes(w)));
+}
+
+/**
+ * Arch-Paket 2 (GPT-P1-03): the common booking boundary (his words, the HUD, his consent in advance) books no service
+ * he is owed again. A position of the same service of this seller is bought only as the rest of the lot it was paid
+ * from, or where it was offered anew because he asked for another (world.js marks it `anew`); any other is no new
+ * purchase. A bed keeps paidAgainWhy, a meal is bought by the serving.
+ */
+export function claimAgainWhy(s, offer, picks) {
+    const claims = paidServices(s, offer.seller);
+    if (!claims.length) return null;
+    for (const p of picks.filter((x) => x.line.kind === 'service' && !x.line.anew)) {
+        const x = claims.find((c) => sameWords(p.line.what, c.line.what) && !(c.offer === offer.id && c.line.id === p.line.id));
+        if (x) return `${claimText(s, x)}: this purchase of ${picksText(picks)} takes it in again, so nothing was booked; what he is owed is the service itself. A new one is bought when he asks for another`;
+    }
+    return null;
 }
 
 /**
@@ -585,7 +640,7 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
         const why = picks.map(p => trainingOfferWhy(s, content, offer.seller, p.line)).find(Boolean);
         if (why) return { error: why };
     }
-    const again = paidAgainWhy(s, offer, picks);
+    const again = paidAgainWhy(s, offer, picks) || claimAgainWhy(s, offer, picks);
     if (again) return { error: again, clarify: true };
     const coin = s.entities.pc.sheet.gold;
     if (!Number.isInteger(gold) || gold < 0 || coin < gold) return { error: 'not enough coin' };

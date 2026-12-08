@@ -7,7 +7,7 @@
 // (P0/S0: json_schema is accepted but not enforced by the provider; plain JSON was 30/30 valid).
 import { O, S, B, I, E, A, N, REF, validate } from './schema.js';
 import { extractJsonObject } from './json.js';
-import { payArgument, playerPrice } from './finance_evidence.js';
+import { payArgument, playerPrice, findQuote } from './finance_evidence.js';
 import { goldEvidence } from '../economy.js';
 
 export function commandVocabFor(vocab, privateQuests = true) {
@@ -325,38 +325,107 @@ export function financeHints(commands, message = null) {
 /**
  * Architekturtransformation Paket 1B (P-Fehler a; Fachplan §13.2.2 a; K3-24042 E26: "two small loaves for a half-copper"
  * became "at any price" in the repair and was booked): a repair answers the engine's errors about form; it never widens
- * what he agreed to. The bound is the first plan or his own words. Each trade or payment step of the repaired plan is
- * held to the same step of the first answer (same seq and type, else the one step of that type in both):
- *  - a price his words carry in the repair (its price words or coin words stand in his message) is his and stands;
- *  - else a price the first answer read from words of his message bounds it: no higher limit or payment, no lower sale
- *    floor, no other agreed price, and a dropped one comes back with its words (a dropped limit or agreed price would
- *    be consent at the stored price; a fraction stays a fraction and is booked by nobody);
- *  - no consent at any price he did not give in the first answer, no more units, no further offer lines.
- * A step the first answer does not have gets no consent at any price; a first answer without a readable command list
- * holds nothing. Nothing is widened: a plan that repeats the first answer passes unchanged.
+ * what he agreed to. The bound is the first readable answer and his own words. Each trade or payment step of the repaired
+ * plan is the step of the first answer for the same words of his (the quotes overlap in his message), else the one of
+ * the same seq and type, else the one of its type in both.
+ * Paket 2, GPT-P1-01 (review of Paket 1): the bound is what the first answer's own price words say, not any money of his
+ * message, and his choice is protected as well as his price:
+ *  - a limit, payment, floor or agreed price the first answer read from his words bounds the repair: no higher limit or
+ *    payment, no lower floor, no other agreed price, even where the repair quotes other money of his message ("for at
+ *    most five gold … pay Tam twenty gold"); a dropped one comes back with its words (a dropped limit or agreed price
+ *    would be consent at the stored price; a fraction stays a fraction and is booked by nobody). A misread number of the
+ *    first answer is corrected to what those same words give (b17-warrior#269: "one silver and ten copper" read as 12);
+ *  - a price the first answer did not set at all stands in the repair only where his words of this very step carry it;
+ *  - no consent at any price he did not give in the first answer;
+ *  - another seller, buyer, payee, offer or object than the one the first answer named from the catalog, other goods,
+ *    other positions or another number of units: what he chose is not clear from the two readings. The step is marked
+ *    unclear and asks him (commands.js), never narrowed to a part of a purchase (no silent partial purchase, §13.2.3) and
+ *    never widened. An invented target of the first answer (an id the catalog does not hold) binds nothing;
+ *  - a trade or payment step the first answer does not have at all is no choice of his first reading: unclear, asked.
+ * A first answer without a readable command list holds nothing: the repaired plan is then the first plan and passes the
+ * same checks as any (his words, price evidence, payee, funds). Nothing is widened: a plan that repeats the first
+ * answer passes unchanged.
  */
 const PRICE = { buy: ['max_gold', 'price_evidence', 1], pay: ['amount_gold', 'money', 1], sell: ['min_gold', 'price_evidence', -1], 'offer.accept': ['agreed_gold', 'price_evidence', 0] };
-export function narrowConsent(commands, firstAnswer, message = '') {
+// the reference fields of each step: whom it trades with and what (Paket 2, GPT-P1-01)
+const TARGET = { buy: ['from'], pay: ['to'], sell: ['object', 'to'], 'offer.accept': ['offer'] };
+const GOODS = { buy: 'what', pay: 'for' };
+const KEY = { buy: 'from', pay: 'to', sell: 'object', 'offer.accept': 'offer' };
+// the steps that hand his coin over: a repair may read the same words of his as another of them (an offer the first
+// answer named that is not there becomes a payment for it) under the same price bound (Paket 2, GPT-P1-01)
+const OUTGOING = new Set(['buy', 'pay', 'offer.accept']);
+const PARTY = { buy: 'from', pay: 'to' };
+const WORDLESS = new Set(['a', 'an', 'the', 'of', 'for', 'and', 'or', 'to', 'some', 'his', 'her', 'my', 'this', 'that', 'these', 'those', 'one', 'two', 'three', 'four', 'five', 'six', 'all', 'each', 'with']);
+const shares = (a, b) => !a || !b || [...contentWords(a)].some((w) => contentWords(b).has(w));
+const contentWords = (t) => new Set(String(t || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !WORDLESS.has(w)).map((w) => w.replace(/(?:es|s)$/, '')));
+export function narrowConsent(commands, firstAnswer, message = '', catalog = null) {
     const { value } = extractJsonObject(String(firstAnswer ?? ''));
     const before = Array.isArray(value?.commands) ? value.commands.filter((c) => c && typeof c === 'object' && !Array.isArray(c)) : null;
     if (!before || !Array.isArray(commands)) return commands;
     const num = (v) => typeof v === 'number' && Number.isFinite(v);
     const said = String(message || '').toLowerCase();
+    const at = (q) => (typeof q === 'string' && q.trim() ? findQuote(String(message || ''), q) : { state: 'missing' });
+    const overlap = (a, b) => { const x = at(a.quote), y = at(b.quote); return x.state === 'found' && y.state === 'found' && x.start < y.end && y.start < x.end; };
+    // a reference of the first answer counts where the catalog holds it (or a new person he names); without a catalog every
+    // named one counts
+    const refs = catalog ? new Set([...(catalog.present || []), ...(catalog.objects || []), ...(catalog.offers || [])].map((x) => x?.id).filter(Boolean)) : null;
+    const valid = (v) => v != null && (typeof v === 'object' ? typeof v.new === 'string' : !refs || refs.has(v));
+    const same = (a, b) => (a && typeof a === 'object' && b && typeof b === 'object' ? String(a.new ?? '').toLowerCase() === String(b.new ?? '').toLowerCase() : a === b);
     return commands.map((c) => {
         if (!c || !PRICE[c.type]) return c;
-        const same = before.filter((b) => b.type === c.type);
-        const was = same.find((b) => b.seq === c.seq) || (same.length === 1 && commands.filter((x) => x?.type === c.type).length === 1 ? same[0] : null);
+        const kind = before.filter((b) => b.type === c.type);
+        // the step of the first answer for the same thing (several steps may quote the same words: "sell him the lot"),
+        // else for the same words of his, else the same seq, else the one of its type in both
+        const key = KEY[c.type];
+        const sameThing = kind.filter((b) => b[key] != null && same(b[key], c[key]) && (c.type !== 'buy' || shares(b.what, c.what)));
+        const byWords = kind.filter((b) => overlap(b, c));
+        const one = (xs) => xs.find((b) => b.seq === c.seq) || (xs.length === 1 ? xs[0] : null);
+        // the same words of his read as another step that hands his coin over (no step of this type in the first answer)
+        const cross = OUTGOING.has(c.type) ? before.filter((b) => b.type !== c.type && OUTGOING.has(b.type) && overlap(b, c)) : [];
+        const was = one(sameThing.filter((b) => byWords.includes(b))) || one(sameThing) || one(byWords)
+            || kind.find((b) => b.seq === c.seq) || (kind.length === 1 && commands.filter((x) => x?.type === c.type).length === 1 ? kind[0] : null)
+            || (cross.length === 1 ? cross[0] : null);
         const out = { ...c };
         if (out.any_price && !was?.any_price) out.any_price = false;
-        if (!was) return out;
+        if (!was) return { ...out, unclear: 'a trade his first reading did not have' };
         const [field, words, dir] = PRICE[c.type];
-        const his = (x) => num(x[field]) && typeof x[words]?.quote === 'string' && !!x[words].quote.trim() && said.includes(x[words].quote.toLowerCase());
-        const within = num(out[field]) && (dir > 0 ? out[field] <= was[field] : dir < 0 ? out[field] >= was[field] : out[field] === was[field]);
-        if (!his(out) && his(was) && !within) { out[field] = was[field]; out[words] = was[words]; }
-        if (num(was.qty) && !(num(out.qty) && out.qty <= was.qty)) out.qty = was.qty;
-        if (Array.isArray(was.lines) && was.lines.length) {
-            const kept = Array.isArray(out.lines) ? out.lines.filter((l) => was.lines.includes(l)) : [];
-            out.lines = kept.length ? kept : [...was.lines];
+        const [wasField, wasWords] = PRICE[was.type];
+        const goods = (x) => x[GOODS[x.type]];
+        // his choice: the same counterpart, offer or object, the same goods, positions and units (across two kinds of step:
+        // the same person he trades with where both name one, the same goods where both name them, the same units)
+        const changed = was.type === c.type
+            ? (TARGET[c.type] || []).find((f) => valid(was[f]) && !same(was[f], out[f]))
+                || (GOODS[c.type] && was[GOODS[c.type]] && out[GOODS[c.type]] && !shares(was[GOODS[c.type]], out[GOODS[c.type]]) ? GOODS[c.type] : null)
+                || (num(was.qty) && out.qty !== was.qty ? 'qty' : null)
+                || (Array.isArray(was.lines) && was.lines.length && !(Array.isArray(out.lines) && out.lines.length === was.lines.length && out.lines.every((l) => was.lines.includes(l))) ? 'lines' : null)
+            : (PARTY[was.type] && PARTY[c.type] && valid(was[PARTY[was.type]]) && !same(was[PARTY[was.type]], out[PARTY[c.type]]) ? 'counterpart' : null)
+                || (goods(was) && goods(out) && !shares(goods(was), goods(out)) ? 'goods' : null)
+                || (num(was.qty) && num(out.qty) && out.qty !== was.qty ? 'qty' : null);
+        if (changed) out.unclear = `another ${changed} than his first reading`;
+        const his = (x) => num(x[PRICE[x.type][0]]) && typeof x[PRICE[x.type][1]]?.quote === 'string' && !!x[PRICE[x.type][1]].quote.trim() && said.includes(x[PRICE[x.type][1]].quote.toLowerCase());
+        // the gold the first answer's own words give (its number where they give none or no single one)
+        const reading = (x) => {
+            const f = PRICE[x.type][0];
+            if (x.type === 'pay') { const sums = goldEvidence(x.money.quote).sums.filter((m) => !m.other && Number.isInteger(m.gold)); return sums.length === 1 ? sums[0].gold : x[f]; }
+            const r = playerPrice(String(message || ''), x.price_evidence, { units: x.qty || 1, goods: [x.what].filter(Boolean), anchor: x.quote });
+            return r.state === 'verified' ? r.gold : x[f];
+        };
+        // his words as this step carries them (a payment's money, a price's evidence)
+        const carried = (q) => (c.type === 'pay' ? { quote: q.quote } : { basis: q.basis ?? 'total', quote: q.quote });
+        const bound = his(was) ? reading(was) : null;
+        if (bound !== null && was.type !== c.type && c.type === 'offer.accept' && PRICE[was.type][2] > 0) {
+            // a limit of his read as an acceptance: the stored offer is taken only within it, never at a price he did not set
+            out.max_gold = num(out.max_gold) ? Math.min(out.max_gold, bound) : bound;
+            if (num(out.agreed_gold) && out.agreed_gold > bound) { out.agreed_gold = bound; out.price_evidence = carried(was[wasWords]); }
+        } else if (bound !== null) {
+            const within = num(out[field]) && (dir > 0 ? out[field] <= bound : dir < 0 ? out[field] >= bound : out[field] === bound);
+            if (!within) { out[field] = bound; out[words] = was.type === c.type ? was[words] : carried(was[wasWords]); }
+        } else if (dir !== 0 && num(out[field]) && !num(was[wasField]) && out[words] && !out.unclear) {
+            // a limit, floor or payment the first answer did not set: only his words of this very step carry it (an agreed
+            // price only narrows his acceptance of the stored offer; a number without his words is no consent anyway)
+            const q = at(out.quote);
+            const own = q.state === 'found' && typeof out[words]?.quote === 'string' && findQuote(String(message || ''), out[words].quote, q).state === 'found';
+            if (!own) out.unclear = 'a price his first reading did not set';
         }
         return out;
     });

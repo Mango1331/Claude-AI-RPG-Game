@@ -51,7 +51,7 @@ import { completeContract, settlementSplit, contractReady, contractSettlement, r
 import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { isV2 } from './contract_terms.js';
-import { paidWorkLine, paidServices, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
+import { paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
 import { reportPlace, knownByName, reportedTarget, visitEvents, boardPlaceEvents } from './known.js';
 import { reachedEvents, setIntentEvents } from './intents.js';
@@ -5227,16 +5227,21 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return { ...line, profile, ...(audit ? { audit } : {}) };
         }).filter(Boolean);
         if (!lines.length) return;
-        // Paket 1D (Fachplan §13.2.3, ENT-417): a service he has paid this seller for in this encounter (trade.js
+        // Paket 1D (Fachplan §13.2.3, ENT-417): a service he has paid this seller for and is still owed (trade.js
         // paidServices), reported again (the same service: every key word of one name in the other's), is that paid claim,
-        // not a new offer of it: told again it is not bought twice
+        // not a new offer of it: told again it is not bought twice. Arch-Paket 2 (GPT-P1-03): the claim lasts past the
+        // encounter; a line his own words this turn (or his open order of this seller) ask for another one of is a new
+        // position, marked `anew` for the booking boundary (trade.js claimAgainWhy)
         const claims = paidServices(s, seller);
-        const claimed = lines.filter((l) => l.kind === 'service' && claims.some((x) => sameGoods(l.what, x.line.what)));
+        const asked = [s.last?.input || '', ...orders.map((x) => x.what || '')].join('. ');
+        const claimOf = (l) => (l.kind === 'service' ? claims.find((x) => sameGoods(l.what, x.line.what)) : null);
+        const claimed = lines.filter((l) => claimOf(l) && !askedAnew(asked, l.what));
         if (claimed.length) {
-            system.push(`PAID ALREADY — ${claimed.map((l) => l.what).join('; ')}: paid to ${entityLabel(s, seller)} in this encounter (booked by the engine); it is not offered or paid again.`);
+            system.push(`PAID ALREADY — ${claimed.map((l) => claimText(s, claimOf(l), entityLabel(s, seller))).join('; ')}; it is not offered or paid again. A new one is offered when he asks for another.`);
             lines = lines.filter((l) => !claimed.includes(l));
             if (!lines.length) return;
         }
+        lines = lines.map((l) => (claimOf(l) ? { ...l, anew: true } : l));
         // OR282-C01 (GPT §15.2): the answer to his order that takes in a standing service position of this seller (that
         // position's words, read as the same position were it not for his order) is that service and more: "loft, stew
         // and bread for two" takes in the loft. Where the reported line names no service kind of its own (other or none),
@@ -5572,7 +5577,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
 }
 
-const FILLER = new Set(['the', 'and', 'for', 'with', 'some', 'any', 'one', 'his', 'her', 'its', 'our', 'your', 'this', 'that', 'what', 'from', 'into']);
 /** Exact physical names among objects present at this scene, including held articles. */
 function namedLocalObjects(s, name) {
     const label = normText(name);
@@ -5589,12 +5593,13 @@ function takeSources(s, name) {
 }
 
 /** The words that name a want or an offer's line ("a bed for the night" ~ "bed in the Guild dormitory"). */
-export const keyWords = (t) => normText(t).split(/[^a-z0-9]+/).map((w) => w.replace(/s$/, '')).filter((w) => w.length >= 3 && !FILLER.has(w));
+// Arch-Paket 2: defined in trade.js (paid service claims read them there too)
+export { keyWords };
 // .282 GPT-282-R1: a pledge in the speaker's own first-person words (a commitment, also to prevent something)
 const STANCE_PLEDGE = /\b(?:i|we)\s+(?:will|shall|am going to|are going to|won'?t)\b|\b(?:i|we)'ll\b|\b(?:i|we)(?:\s+am|\s+are|'m|'re)\s+with\b|\brefus(?:es|ed|e)?\s+to\s+(?:let|allow)\b/i;
 export const sameWant = (want, what) => { const k = keyWords(what); return keyWords(want).some((w) => k.includes(w)); };
 /** The same goods: one name's key words are all the other's ("Lesser Spark Stone" ~ "Lesser Spark Stone (minor …)"). */
-export const sameGoods = (a, b) => { const x = keyWords(a); const y = keyWords(b); return x.length > 0 && y.length > 0 && (x.every((w) => y.includes(w)) || y.every((w) => x.includes(w))); };
+export const sameGoods = sameWords;
 /**
  * 4.3.0-c.6.6.48 (live 23.10.2026: "Lesser Spark Stone" shares "stone" with every stone of the cabinet): the lines a want
  * means, those that are exactly those goods where any are, else every line sharing a word with it (as before)

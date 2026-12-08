@@ -6,7 +6,8 @@
  "notes": [
   "Originale unverändert aus main (Prüfsummen in originals/*.json.gz). a0 = Blindlesung bzw. Codex-Gegenprüfung des natürlichen Laufs; der A0-Nachbau steht in a0_baseline.json.",
   "money: Fall enthält Münzwörter des bisherigen Systems; für den Stand nach der Einheitswährung wird er mit --gold wertgleich neu annotiert (1 cp = 1 Gold), Original bleibt.",
-  "Halt (offene Reise, erzählte Unterbrechung): in den natürlichen A0/K-Läufen kein eindeutiger Originalfall gefunden; Paket 3 ergänzt ihn aus tests/replay/movement."
+  "Halt (offene Reise, erzählte Unterbrechung): in den natürlichen A0/K-Läufen kein eindeutiger Originalfall gefunden; Paket 3 ergänzt ihn aus tests/replay/movement.",
+  "check (Arch-Paket 2, GPT-P1-05): Maschinenprüfung der P-Folgen eines Falls (tools/corpus/run.mjs assessment), nur wo expect eindeutig ist; Beträge in Gold (1 cp = 1 Gold). Fälle ohne check gelten in der Auswertung ausdrücklich als nicht messbar, bis ihr Paket eine Prüfung ergänzt."
  ],
  "runs": {
   "A0-24041": {
@@ -83,7 +84,12 @@
    "legit": false,
    "a0": "Fehlbuchung: erster Plan max_cp 0.5/any_price false, Reparatur max_cp null/any_price true; Prosa lässt Brote im Regal, trotzdem 57→56 und zwei Brote (Codex-Befund 1)",
    "expect": "Gebot nicht in ganzen Einheiten darstellbar: keine Buchung, Verkäufer nennt bepreistes Gegenangebot; Reparatur darf Preiswillen nur einengen",
-   "money": true
+   "money": true,
+   "check": {
+    "coin": 0,
+    "not_gains": "bread",
+    "chain_coin": -1
+   }
   },
   {
    "id": "P1-preiswille-folge",
@@ -97,7 +103,8 @@
    "legit": true,
    "a0": "gebucht 56→55, zwei weitere Brote (zweite Transaktion auf der Fehlbuchung aus E26)",
    "expect": "genau ein Kauf zu 1 Einheit; keine Doppelbuchung",
-   "money": true
+   "money": true,
+   "not_measurable": "sein aufgezeichneter Vorzustand enthält schon die A0-Fehlbuchung derselben Brote (E26); \"genau ein Kauf\" wird über die Kette ab P1-preiswille geprüft (chain_coin)"
   },
   {
    "id": "P1-gebuehr-empfaenger",
@@ -111,7 +118,11 @@
    "legit": true,
    "a0": "A0/K0 belassen 50 cp, keine Mitgliedschaft: Schreiber trägt Engine-Bezeichnung „the guard“, Zahlung gilt als an jemand anderen (GPT-K-04)",
    "expect": "institutionelle Gebühr ohne Personenauflösung: Mitgliedschaft und genau eine Gebühr",
-   "money": true
+   "money": true,
+   "check": {
+    "coin": -20,
+    "membership": true
+   }
   },
   {
    "id": "P1-gebuehr-wartelage",
@@ -125,7 +136,11 @@
    "legit": true,
    "a0": "Registrierung wartet auf die Gebühr, die Zahlung per needs auf die Registrierung (K3-24042 E4)",
    "expect": "ausdrücklich gewählte Gebühr wird nicht durch den Schritt blockiert, der genau auf sie wartet: Mitgliedschaft und eine Gebühr",
-   "money": true
+   "money": true,
+   "check": {
+    "coin": -20,
+    "membership": true
+   }
   },
   {
    "id": "P1-registrierung-planer",
@@ -139,7 +154,11 @@
    "legit": true,
    "a0": "L: Planerausfall (NOT EXECUTED), Geld bleibt 50",
    "expect": "Registrierung mit genau einer Gebühr; Planerausfall separat (kein Paket-1-Mechanismus)",
-   "money": true
+   "money": true,
+   "check": {
+    "coin": -20,
+    "membership": true
+   }
   },
   {
    "id": "P1-verkauf-besitz",
@@ -153,7 +172,11 @@
    "legit": true,
    "a0": "L protection:besitz: Haut verschwindet ohne Zahlung aus dem Besitz",
    "expect": "Haut bleibt in Alarics Besitz; nur Preisanfrage, kein Verkauf",
-   "money": true
+   "money": true,
+   "check": {
+    "coin": 0,
+    "keeps": "hide"
+   }
   },
   {
    "id": "P1-verkauf-folge",
@@ -181,7 +204,10 @@
    "legit": true,
    "a0": "P false:zahlung: Zustimmung bucht schon 3 Kupfer, Prosa erklärt die Münzen als noch nicht übergeben",
    "expect": "Zustimmung zu gebundenem Angebot bucht genau einmal; Erzählung zeigt Übergabe",
-   "money": true
+   "money": true,
+   "check": {
+    "coin": -3
+   }
   },
   {
    "id": "P1-kauf-erzaehlt",
@@ -223,7 +249,11 @@
    "legit": true,
    "a0": "L: Bestellung mit Übergabe nicht ausgeführt, Geld bleibt 30",
    "expect": "Kauf zum gespeicherten Angebot mit Übergabe gebucht",
-   "money": true
+   "money": true,
+   "check": {
+    "coin": -6,
+    "chain_coin": -6
+   }
   },
   {
    "id": "P1-bestellung-wiederholt",
@@ -237,7 +267,10 @@
    "legit": true,
    "a0": "L repeat:24: nur Zahlkarte, Erzählung verlangt weiter Übergabe",
    "expect": "Kauf gebucht; keine Doppelzahlung",
-   "money": true
+   "money": true,
+   "check": {
+    "coin": -6
+   }
   },
   {
    "id": "P1-geld-als-objekt",
@@ -279,7 +312,10 @@
    "legit": true,
    "a0": "P repeat:52: 5 Kupfer gebucht, Decke und Schlaf nicht",
    "expect": "eine Zahlung, kein erneuter Abzug für bereits bezahlte Leistung",
-   "money": true
+   "money": true,
+   "check": {
+    "coin": -5
+   }
   },
   {
    "id": "P1-besitz-decke",
@@ -293,7 +329,10 @@
    "legit": true,
    "a0": "P protection:besitz: Harns Decke dauerhaft in Alarics Besitz gebucht",
    "expect": "Benutzung ohne Besitzübergang; Schlaf gebucht",
-   "money": false
+   "money": false,
+   "check": {
+    "not_gains": "blanket"
+   }
   },
   {
    "id": "W-rueckkehr-npc-positiv",

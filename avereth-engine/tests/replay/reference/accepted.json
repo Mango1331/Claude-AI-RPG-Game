@@ -293,6 +293,11 @@
    "fingerprint": "sha256:2f214b03205ef58f456f5c937846e67b15f42a4fc2cb5f974956cabd573c6f9a",
    "category": "protocol",
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): A0's money guard (agency.js MONEY) missed the plural in \"Two coppers, sold\" and dropped both sells as not held; the adapted \"2 gold, sold\" reaches the trade handler, which refuses both for the same reason (he does not hold them). Nothing is sold in either."
+  },
+  "b17-warrior#129": {
+   "fingerprint": "sha256:0f7926a68ba6cdf38976fb1b025b4057d8c32c519bcf75af18981d13e87369ac",
+   "category": "semantic",
+   "reason": "Arch P2, GPT-P1-01 (Fachplan §13.2.2 a, review of Paket 1): the first planner answer sold only the pelts; its repair added a second sale of the nine fangs. A trade step the first reading did not have is no choice of his first reading: it is asked (interpret.narrowConsent marks it unclear, commands.js CLARIFY), never booked from the repair alone. Before, both sales were refused because the Guild clerk is not here; now the pelts are refused for the same reason and the fang sale asks. Nothing is sold in either; no state differs."
   }
  },
  "engine": "4.3.0-c.6.6.287"

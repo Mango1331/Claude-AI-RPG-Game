@@ -361,6 +361,33 @@ const namesHead = (words, n) => {
 };
 
 /**
+ * Paket 2, GPT-P1-02 (review of Paket 1; Fachplan §13.2.2 b, ENT-413): the recipient his own payment words name where the
+ * planner gave none (recipient_quote null) – read only in the narrow core of the act, as above: the words between his
+ * paying verb and the coin or the fee ("I pay the guildmaster 20 gold", "hand the porter the fee"), or "to …" right
+ * after them ("20 gold to the clerk's assistant", "the fee only to the guildmaster himself"). No person is resolved
+ * here; the caller decides whether those words are the desk. Null when his words name no recipient.
+ */
+export function namedRecipient(message, c, present = []) {
+    const raw = String(message ?? '');
+    const q = typeof c?.quote === 'string' ? findQuote(raw, c.quote) : { state: 'missing' };
+    if (q.state !== 'found') return null;
+    const sentence = sentenceOf(raw, q.start, q.end);
+    const text = raw.slice(q.start, Math.max(q.end, sentence.end));
+    const low = text.toLowerCase().replace(/[‘’]/g, "'");
+    const names = present.flatMap((p) => (p.names || []).map(label)).filter((n) => n.length >= 2);
+    const NOT_SOMEONE = String.raw`(?:registration|membership|guild\s+fee|fee|fees|coins?|gold|money|payment|sum|amount|rest|full|whole|usual|same|required|price|cost|bill|tab)\b`;
+    const who = String.raw`(?:${names.map((n) => escape(n).replace(/\s+/g, '\\s+')).join('|') || 'x^'}|him|her|them|you|(?:the|a|an)\s+(?!${NOT_SOMEONE})[a-z'-]+(?:\s+(?!(?:fee|gold|coins?)\b)[a-z'-]+){0,3}?)`;
+    const m = c?.money?.quote ? findQuote(text, c.money.quote) : { state: 'missing' };
+    const fee = /\b(?:the|my|his|her|your)\s+(?:(?!(?:the|my|his|her|your)\b)[a-z0-9-]+\s+){0,2}?fee\b/.exec(low);
+    const at = m.state === 'found' ? m : fee ? { start: fee.index, end: fee.index + fee[0].length } : null;
+    if (!at) return null;
+    const before = low.slice(0, at.start), after = low.slice(at.end);
+    const verb = new RegExp(String.raw`${GIVING}\s+(?:(?:back|over)\s+)?(${who})\s+(?:(?:back|over)\s+)?${DET}$`, 'i').exec(before);
+    const to = new RegExp(String.raw`^\s*(?:(?:coins?|pieces?|fee|payment)\b\s*)?(?:(?:only|just|directly|personally|straight)\s+)?(?:in(?:to)?\s+the\s+hands?\s+of|to)\s+(${who})(?:\s+(?:himself|herself|themselves|alone|in person))?\s*(?:$|[,;.!?—–*"”]|\b(?:and|then|for|to|as|so)\b)`, 'i').exec(after);
+    return (verb || to)?.[1] ?? null;
+}
+
+/**
  * Is `money.quote` the coin Alaric hands over in this act, to this payee, and for how much (§5)?
  * names: [{id, names[]}] of present people; payee: the command's `to`. Returns
  *   { state: verified|missing|incomplete|contradicted, act: outgoing|claim|other|unclear, gold, reason }.

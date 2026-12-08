@@ -20,4 +20,23 @@ python3 -I tools/corpus/import_originals.py <main-Checkout>     # Originale erne
 
 Der Runner spielt jede Eingabe mit den aufgezeichneten Modellantworten nach (kein Provider, keine Kosten), hängt die nachgespielte Antwort an und spielt die Folgeeingabe auf dem neuen Zustand. `exact` vergleicht nur die Projektion der Korpuseingabe mit dem aufgezeichneten Original; ob eine Abweichung erwünscht ist, entscheidet `expect` im Manifest.
 
+**Auswertung nach §13.10.1 (`assessment`, seit Arch-Paket 2, GPT-P1-05).** Je Fall und in der Zusammenfassung zählt der Runner, soweit die Daten es tragen:
+
+- legitime Handlung (`legit` im Manifest);
+- unmittelbarer Erfolg, richtige und falsche Ablehnung und P-Fehlbuchung;
+- Wiederherstellungsgelegenheit und Wiederherstellung;
+- Kontinuität (die Folgeeingabe läuft auf dem neuen Zustand);
+- fehlende Aufzeichnung (der Build ruft eine Rolle, die das Original nicht hat) und nicht mehr passende Aufzeichnung (aufgezeichnete Antworten, die der Build nicht mehr abruft).
+
+Grundlage ist die Maschinenprüfung `check` eines Falls. Sie steht nur dort, wo `expect` eindeutig ist, und prüft nur P-Folgen:
+
+- `coin`: genaue Änderung im Zug;
+- `membership`;
+- `keeps` und `not_gains`: Gegenstände nach Namenswort;
+- `chain_coin`: genaue Änderung über Zug und Folgezug.
+
+D- und V-Folgen beurteilt sie nicht. Fälle ohne `check`, mit `not_measurable` (Begründung im Manifest), mit gescheiterter aufgezeichneter Planerantwort oder mit fehlender Aufzeichnung gelten ausdrücklich als nicht messbar, mit Grund. Die Zusammenfassung nennt Fälle und gemessene Nenner, keine Quoten über Nichtgemessenes.
+
+Grenze: Alle Fälle laufen mit den **aufgezeichneten** Modellantworten. Ein Ergebnis zeigt, was der Build aus genau diesen Antworten macht. Eine falsche Ablehnung oder Fehlbuchung kann aus einer alten Planer-, Erzähler- oder Extractorantwort stammen, die ein neuer Vertrag nicht mehr erzeugen würde. Das klärt erst die natürliche Stufe 5.
+
 Der geografische Anteil zählt beim Planner und Extractor die Abschnitte des Zustandskontexts mit Orts-, Wege- und Standortüberschriften (`PLACES`, `HERE`, `RECENT ROUTE`, `EXITS`, `JOURNEY READY`, `PLACE ANCESTRY`), beim Erzähler die gepackten Abschnitte `where`, `world_area`, `world_populations`, `dungeons_near`. Die statischen Regeln (Systemnachricht) sind nur mit einer Wortheuristik grob geschätzt und als Obergrenze zu lesen.

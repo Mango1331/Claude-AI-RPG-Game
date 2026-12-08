@@ -371,7 +371,7 @@ export function openDecisionTexts(state) {
 
 /** .185 (Z1.2; Rogue T40–T42: nobody knew the room was paid; the innkeeper asked for it four times, the planner bought it again). */
 export function paidHereTexts(state, content) {
-    return paidHere(state).map((p) => `${p.what || 'a bed here'}${p.gold !== null ? `, ${p.gold} gold` : ''} to ${sceneHandle(state, content, p.by) || p.by} (${p.by}): paid, booked by the engine; not owed, quoted or charged again`);
+    return paidHere(state).map((p) => `${p.what || 'a bed here'}${p.gold !== null ? `, ${p.gold} gold` : ''} to ${sceneHandle(state, content, p.by) || p.by} (${p.by}): paid, booked by the engine; ${p.service === 'lodging' ? 'not owed, quoted or charged again' : 'the service itself is still owed to him; not quoted or charged again, a new one only when he asks for another'}`);
 }
 
 const TRAVEL_WORDS = /\b(?:escort|journey|travel|road|cart|wagon|caravan|ship|boat|ferry|ride|guide|lead|depart|leave|deliver|destination|route|waystation)\b/i;

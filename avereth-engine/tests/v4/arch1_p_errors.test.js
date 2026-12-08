@@ -104,8 +104,11 @@ test('narrowConsent: a repair may narrow his consent or correct it to his own wo
     assert.equal(n({ ...buy, max_gold: 8, price_evidence: null }, buy).max_gold, 5, 'no higher limit');
     assert.deepEqual(n({ ...buy, max_gold: null, price_evidence: null }, buy).price_evidence, words('five gold'), 'a dropped limit comes back with its words');
     assert.equal(n({ ...buy, max_gold: 3, price_evidence: null }, buy).max_gold, 3, 'a lower limit stands');
-    // a repair that reads his own words stands (b17-warrior#269: "one silver and ten copper", first 12, repaired 20)
-    assert.equal(n({ ...buy, max_gold: 8, price_evidence: words('eight gold') }, buy).max_gold, 8);
+    // a misread number of the first answer is corrected to what its own words give (b17-warrior#269: "one silver and ten
+    // copper", first 12, repaired 20); Paket 2, GPT-P1-01: other money of his message ("eight gold" of the two loaves)
+    // never replaces the first answer's words of this step (until Paket 2 it widened the limit to 8)
+    assert.equal(n({ ...buy, max_gold: 5, price_evidence: words('five gold') }, { ...buy, max_gold: 12 }).max_gold, 5);
+    assert.equal(n({ ...buy, max_gold: 8, price_evidence: words('eight gold') }, buy).max_gold, 5);
     // a number of the first answer his words do not carry bounds nothing (b17-warrior#129, b18-warrior#165)
     assert.equal(n({ ...buy, max_gold: null, price_evidence: null }, { ...buy, max_gold: 400, price_evidence: null }).max_gold, null);
     // the fraction he named stays a fraction (K3-24042 E26), never "any price" and never dropped
@@ -114,15 +117,18 @@ test('narrowConsent: a repair may narrow his consent or correct it to his own wo
     assert.equal(r.max_gold, 0.5); assert.equal(r.any_price, false);
     assert.equal(n({ ...buy, max_gold: null, any_price: true }, { ...buy, max_gold: null, price_evidence: null }).any_price, false, 'no consent at any price');
     assert.equal(n({ ...buy, any_price: true, max_gold: null, price_evidence: null }, { ...buy, any_price: true, max_gold: null, price_evidence: null }).any_price, true, 'his own any price stays');
-    assert.equal(n({ ...buy, qty: 3 }, buy).qty, 2, 'no more units');
+    // no more units; Paket 2, GPT-P1-01: and none cut down from his choice either – another number of units is asked
+    assert.ok(n({ ...buy, qty: 3 }, buy).unclear, 'no more units');
     const sell = { seq: 1, type: 'sell', object: 'obj.skin', to: null, qty: null, min_gold: 10, price_evidence: words('ten gold'), quote: 'q' };
     assert.equal(n({ ...sell, min_gold: 6, price_evidence: null }, sell).min_gold, 10, 'no lower floor');
     assert.equal(n({ ...sell, min_gold: null, price_evidence: null }, sell).min_gold, 10, 'no dropped floor');
     assert.equal(n({ ...sell, min_gold: 12, price_evidence: null }, sell).min_gold, 12);
     const accept = { seq: 1, type: 'offer.accept', offer: 'offer.a', lines: ['l1'], qty: null, agreed_gold: 5, price_evidence: words('five gold'), quote: 'q' };
     assert.equal(n({ ...accept, agreed_gold: null, price_evidence: null }, accept).agreed_gold, 5, 'no acceptance at the stored price instead of his');
-    assert.equal(n({ ...accept, agreed_gold: 8, price_evidence: words('eight gold') }, { ...accept, agreed_gold: 80 }).agreed_gold, 8, 'his words correct a misread number');
-    assert.deepEqual(n({ ...accept, lines: ['l1', 'l2'] }, accept).lines, ['l1'], 'no further lines');
+    // the first answer's words correct its misread number; other money of his message does not (GPT-P1-01)
+    assert.equal(n({ ...accept, agreed_gold: 5, price_evidence: words('five gold') }, { ...accept, agreed_gold: 80 }).agreed_gold, 5, 'his words correct a misread number');
+    assert.equal(n({ ...accept, agreed_gold: 8, price_evidence: words('eight gold') }, { ...accept, agreed_gold: 80 }).agreed_gold, 5, 'other words do not');
+    assert.ok(n({ ...accept, lines: ['l1', 'l2'] }, accept).unclear, 'no further lines (asked, GPT-P1-01)');
     const pay = { seq: 1, type: 'pay', to: 'npc.a', amount_gold: 5, for: 'x', money: { quote: 'five gold' }, recipient_quote: null, quote: 'q' };
     assert.equal(n({ ...pay, amount_gold: 20, money: null }, pay).amount_gold, 5, 'no higher payment');
     assert.equal(n({ ...pay, amount_gold: null, money: null }, pay).amount_gold, 5);

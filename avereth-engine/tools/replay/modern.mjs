@@ -5,6 +5,10 @@
 //   node tools/replay/modern.mjs                                  compare with the reference (exit 1 on any open change)
 //   node tools/replay/modern.mjs --write-review <file>            plus the changed fields of every open case, for a review
 //   node tools/replay/modern.mjs --rebase --sha <commit>          next reference, only when nothing is open
+//   node tools/replay/modern.mjs --rebase --sha <commit> --gold-reference
+//                                                                 Arch-Paket 2 (GPT-P1-04): the first reference of a gold
+//                                                                 engine (full entries, `gold: true`), from a path comparison
+//                                                                 with nothing open; reserved for Paket 5 (docs/TESTS.md)
 // A change of prompt fingerprints alone (same output, same world) may be accepted by a reasoned rule per purpose in
 // tests/replay/reference/modern_accepted.json; every other change only with its exact new entry and a reason.
 import fs from 'node:fs';
@@ -95,8 +99,10 @@ for(const arm of Object.keys(sources)){
     const pathOnly=goldEngine(E.content) && stored && !stored.gold;
     const route=(c)=>c && {prompts:c.prompts.map((p)=>[p[0]]),unused:c.unused,unexpected:c.unexpected};
     const ref=pathOnly?{...stored,cases:Object.fromEntries(Object.entries(stored.cases).map(([id,c])=>[id,route(c)]))}:stored;
+    // Arch-Paket 2 (GPT-P1-04): the full entries stay for a first gold reference; the comparison below reads the paths
+    const full={...results};
     if(pathOnly) for(const id of Object.keys(results)) results[id]=route(results[id]);
-    if(pathOnly) console.log('gold engine, old-coin reference: compared by path (purposes, unused, unexpected); outputs and worlds only by the integrity checks of every case');
+    if(pathOnly) console.log('PATH ONLY — gold engine, old-coin reference: compared by path (purposes, unused, unexpected); outputs and worlds only by the integrity checks of every case. This is no state regression: a changed output or world passes unseen until a gold reference exists (Paket 5, --gold-reference)');
     const accepted=fs.existsSync(acceptedFile)?JSON.parse(fs.readFileSync(acceptedFile)):{cases:{},rules:[]};
     const open=[], byRule=[], byCase=[], knownChanged=[], knownAccepted=[];
     if(ref) for(const id of new Set([...Object.keys(results),...Object.keys(ref.cases)])){
@@ -128,15 +134,17 @@ for(const arm of Object.keys(sources)){
         if(open.length||stale.length||knownChanged.length)process.exitCode=1;
     }
     if(args.includes('--rebase')){
-        if(pathOnly){console.error('--rebase refused: the old-coin reference is compared by path only');process.exit(2);}
+        const first=pathOnly && args.includes('--gold-reference');
+        if(pathOnly && !first){console.error('--rebase refused: the old-coin reference is compared by path only (a first gold reference: --gold-reference)');process.exit(2);}
         if(!sha){console.error('--rebase needs --sha <product commit>');process.exit(2);}
         if(ref && (open.length||stale.length||knownChanged.length)){console.error(`--rebase refused: ${open.length} open, ${stale.length} stale, ${knownChanged.length} known-error cases changed`);process.exit(2);}
         // the reference is written only from a checkout whose product equals the named commit and has no local change
         execFileSync('git',['-C',engine,'diff','--quiet',sha,'--',...product]);
         assert.equal(execFileSync('git',['-C',engine,'status','--porcelain','--',...product]).length,0,'product files changed locally');
-        const next={format:'avereth-modern-reference-1',sha,engine:E.version,classes:ref?.classes||{},
-            ...(ref?{previous:{sha:ref.sha,engine:ref.engine,accepted_by_rule:byRule.length,accepted_by_case:byCase.length}}:{}),
-            notes:ref?.notes||{},cases:results};
+        // a gold engine's reference says so: later runs compare it in full (outputs, worlds, prompts), never by path
+        const next={format:'avereth-modern-reference-1',sha,engine:E.version,...(goldEngine(E.content)?{gold:true}:{}),classes:ref?.classes||{},
+            ...(ref?{previous:{sha:ref.sha,engine:ref.engine,accepted_by_rule:byRule.length,accepted_by_case:byCase.length,...(first?{compared:'path only'}:{})}}:{}),
+            notes:ref?.notes||{},cases:first?full:results};
         fs.writeFileSync(reference,JSON.stringify(next,null,1)+'\n');
         console.log('reference written',reference,sha);
     }

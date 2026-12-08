@@ -175,12 +175,21 @@ export function trainingOfferWhy(state, content, teacher, line) {
 }
 
 /**
+ * The keys of the bought lessons a goal of his has taken up (running or done): given lessons, no longer owed to him.
+ * Arch-Paket 2 (GPT-P1-03): the one reading trade.js paidServices tells a paid lesson still owed by.
+ */
+export function usedLessons(state) {
+    const g = growthOf(state);
+    return new Set([...(g.used_services || []), ...Object.values(g.goals).flatMap((x) => goalSources(x).map((s) => s.key)), ...g.done.flatMap((x) => x.keys || [x.key])].filter(Boolean));
+}
+export const lessonKey = (x) => serviceKey(x);
+
+/**
  * The evidence that a person committed to teaching him: a training service bought from them that no goal used yet,
  * or a current fact of theirs that they teach Alaric. {basis, key, turn, minute} or null.
  */
 export function teachingCommitment(state, id, target = null, content = null) {
-    const g = growthOf(state);
-    const used = new Set([...(g.used_services || []), ...Object.values(g.goals).flatMap((x) => goalSources(x).map((s) => s.key)), ...g.done.flatMap((x) => x.keys || [x.key])].filter(Boolean));
+    const used = usedLessons(state);
     // .282 K10 (E7-01/03): for a technique, a lesson bought of another technique (its words name another one: a Fire Bolt
     // lesson for a Ward) is no lesson of this one; a lesson of no named technique (training, a lesson) is free training
     const other = (x) => !!target && !!content && lessonNamesOther(state, content, x, target);

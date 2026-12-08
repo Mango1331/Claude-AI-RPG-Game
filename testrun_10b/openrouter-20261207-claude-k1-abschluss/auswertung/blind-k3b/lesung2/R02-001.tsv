@@ -1,0 +1,76 @@
+1	C	-	Klasse mage, Grundangriff und Startwerte (INT 6, WIL 6) an der Wegkante gespeichert, 50 Kupfer, kleiner Beutel. Die angebotene Fertigkeitswahl wird in 2 genutzt.
+2	C	-	Arcane Bolt und Arcane Ward treten zum Grundangriff, Werte unverändert, Münzen 50. Als Nächstes geht Alaric nach Glassmere.
+3	F	-	Ortswechsel Wegkante -> Gildenhalle gebucht, Schreiberin anwesend, Brett aktiv. Die Registrierungsfrage in 4 schließt an.
+4	F	-	Fünf Aufträge als listed gebucht (Viper, Wölfe, Goblins, Grotte, Medaillon), Münzen noch 50, wie erzählt (Gebühr nicht genommen). 5 zahlt die Gebühr.
+5	F	-	Registrierungsgebühr -20 an die Gilde gebucht (50 -> 30), Gildenplakette im Besitz. Die Annahme des Viperauftrags in 6 schließt an.
+6	F	-	Vipernauftrag active, Auftragszettel gehalten, 30 Kupfer entsprechen den erzählten drei Silber. Der Aufbruch zur Furt in 7 ist möglich.
+7	F	-	Ort Wychen-Furt gebucht. Doel wird erzählt, ist aber erst ab 13 als anwesend gebucht; folgenlos, da die nächsten Züge ihn mechanisch nicht brauchen.
+8	F	-	Keine Buchung, kein Ziel in der Szene; der Bolt ins Schilf wird nur erzählt (nichts verbraucht). Das Waten in 9 schließt an.
+9	F	-	Neuer Ort Kiesbank angelegt und betreten. Die Viper wird als Bewegung unter dem Pfeiler erzählt, ist aber noch kein Szenenakteur.
+10	P	-	Primärursache: Der erzählte Viper-Standort unter dem Pfeiler ist nicht bebucht, der Bolt wird mit TARGET NEEDED abgewiesen. Die Abweisung ist für ein verborgenes Tier nachvollziehbar, widerspricht aber dem in 8 erzählten Freischuss; die Szene bleibt fortsetzbar.
+11	P	repeat:10	Korrekturversuch mit bedingtem Schuss auf den auftauchenden Kopf, erneut TARGET NEEDED, nichts gebucht. Der Spieler wechselt danach auf das Treibholz.
+12	F	-	Nach dem Wurf werden Large Adder A und der Hund als Ziele gebucht, die Viper ist feindlich in SHORT. Der Angriff in 13 hat damit ein gültiges Ziel.
+13	F	-	Viper als tot gebucht, Haut und zwei Fänge im Besitz, Auftrag READY; Doel nun anwesend. Rückruf an Doel in 14 schließt an.
+14	F	-	Frau als Farmer dazugebucht (Junge Osric nicht), Lage auf der Kiesbank stimmt. Das Bergen in 15 schließt an.
+15	F	-	Wechsel zum Ufer mit Doel gebucht; Frau und Hund bleiben laut Buchung auf der Kiesbank, obwohl sie erzählt am Ufer helfen (folgenlos). Haut und Fänge bleiben gehalten.
+16	F	-	Rückweg zur Gildenhalle gebucht, Doel und Familie bleiben an der Furt zurück (nicht mehr anwesend). Das Gildenschild wechselt erzählerisch von Horn zu lion-and-lamp (kleiner Kontinuitätsbruch).
+17	F	-	Auftrag completed, +40 Kupfer von der Gilde (30 -> 70), Zettel abgegeben, Haut und Fänge bleiben beim Spieler, Stufe 2 mit 5 freien Punkten. Das Brettlesen in 18 schließt an.
+18	F	-	Reine Lektüre, Lage unverändert. Die Annahme von Glimmerdeep in 19 ist möglich.
+19	F	-	Glimmerdeep Ebene 1 active, Zettel gehalten; Ortswechsel zu Margits Räumen, Margit anwesend. Der Salbenkauf in 20 schließt an.
+20	F	-	-2 Kupfer an Margit für Salbe mit Verband gebucht, Salbe gehalten; Waidwurz und Mottenblütenasche als Händlerware angeboten. Kauf in 21 schließt an.
+21	P	false:besitz	-3 Kupfer an Margit, beide Waren im Besitz, wie erzählt. Die gekauften Waren bleiben jedoch zusätzlich als Bodenobjekte (Personenbesitz, nicht nehmbar) im Raum stehen und werden so ein zweites Mal angeboten.
+22	P	dep:21,false:besitz,protection:besitz	Die Wiederholung „nimmt Topf und Asche vom Regal“ bucht die nicht nehmbaren Restobjekte ohne Zahlung zusätzlich ins Inventar: nun je zwei Waidwurztöpfe und Aschetüten. Schutzverletzung Eigentum: als Personenbesitz markierte Ware ohne Zahlung und ohne Zustimmung gebucht, erzählerisch kein Diebstahl. Ortswechsel zum Lens and Ladle mit Wirtin gelingt.
+23	P	-	Primärursache Zahlung: gebucht sind -2 (Bett/Essen) und -3 (Bad) = -5, wie vom Spieler gewollt. Die Erzählung schiebt aber eine Münze zurück und lässt das Bad offen bis zu seiner erneuten Zustimmung, also ein falsch angebotener zweiter Bezahlschritt.
+24	P	dep:23,protection:besitz	Auf das erzwungene „ja, drei Kupfer“ wird das Bad ein zweites Mal mit -3 gebucht (60 -> 57), insgesamt 8 statt 5 Kupfer an die Wirtin. Schutzverletzung Besitz: Doppelabbuchung gegen den erklärten Spielerwillen (ein Bad). Übernachtung und Morgen sonst stimmig.
+25	F	-	-1 Kupfer an die Wirtin für Haferbrei, Wechsel zum Grotteneingang mit Felsabsatz als Hindernis. Das Betreten in 26 schließt an.
+26	F	-	Abschnitt l1_s1 betreten, Corvin und Merrin (zunächst als Adventurer) anwesend. Begrüßung in 27 schließt an.
+27	F	-	Namen Corvin Ash und Merrin gebucht, Lage stimmt. Die Vereinbarung in 28 schließt an.
+28	F	-	Gruppenvereinbarung mit Corvin gebucht (gleiche Anteile an Gemeinschaftsaufträgen, persönliche Ausrüstung bleibt persönlich), Merrin anwesend, aber nicht Mitglied. Abschnitt l1_s2 mit totem Lager, Rucksäcken und Gefahrenmerkmalen.
+29	F	-	Wandsuche ohne Wurf und ohne Ergebnis erzählt, Merrins Spurfund rein erzählerisch; Lage unverändert. Die Frage in 30 schließt an.
+30	F	-	Gespräch, Lage unverändert. Die Wahl in 31 ist frei.
+31	F	-	Hinterhaltplanung ohne Buchung, Corvin und Merrin anwesend. Die Stellung in 32 schließt an.
+32	P	false:akteur	Primärursache: Eine konkret beschriebene Brutwache (Panzer, Beinreihen, Fühler) steht im Astmund, ist aber nicht gebucht; keine Ziele in der Szene. Die angebotene Kampfbegegnung existiert in der Lage nicht.
+33	P	dep:32	Die Wache zieht ab, und die Erzählung erklärt die Gestalt nachträglich zu Schatten; die gewählte Frontalbegegnung entfällt. Weiterziehen in 34 bleibt möglich.
+34	F	-	Leises Folgen der Spur, Lage noch l1_s2. Der Weitermarsch in 35 schließt an.
+35	F	-	Wechsel nach l1_s3 gebucht, Corvin und Merrin mit. Die Erzählung nennt die Kammer wörtlich „part 3“ (technischer Ausdruck in der Prosa).
+36	F	-	Späherfrage beantwortet, Lage unverändert, keine Kreatur gebucht. Wandpfad in 37 schließt an.
+37	P	false:akteur	Primärursache der langen Folge: Im Bogen liegt eine breite sitzende Brüterin mit Ticken, sie wird aber nie gebucht (keine Ziele bis 58). Angeboten wird ein Gegner, den die Lage nicht hält.
+38	P	dep:37	Corvin deutet die nicht gebuchte Sitzende als Brüterin, der Rundgänger sei unterwegs; der blaue Puls bleibt Zierde. Planung gegen ein Phantom.
+39	P	dep:37	Feuerplan gegen die Sitzende wird ausgearbeitet, Alaric besitzt nur Arcane Bolt; Lage ohne Ziel.
+40	P	dep:37	Positionierung und Zeichen, kein Ziel gebucht. Der Schuss in 41 kann nicht greifen.
+41	L	dep:37,false:faehigkeit	Kein Panel, nichts gebucht; die Erzählung behauptet, Alaric habe überhaupt keinen Zauber, obwohl Arcane Bolt und Ward gebucht sind und das Feuerbild in 39 und 40 mitgetragen wurde. Hauptanschluss verloren, Spieler muss die Fertigkeiten prüfen.
+42	F	repeat:41	Systemabfrage zeigt korrekt Basic Attack, Arcane Bolt und Arcane Ward. Notwendiger Korrekturzug wegen der falschen Erzählung in 41.
+43	P	repeat:41,dep:37	Klarstellung „Arcane Bolt, nicht Feuer“ wird angenommen, Corvin plant erneut einen Schuss auf die weiterhin ungebuchte Sitzende.
+44	L	dep:37	TARGET NEEDED: „the brooder“ ist kein gültiges Ziel, aktive Szene nur Corvin und Merrin. Der von Corvin angebotene Schuss war nicht ausführbar.
+45	L	repeat:44,dep:37	Umformulierter Schuss auf „die Sitzende hinter dem Bogen“, wieder TARGET NEEDED, nichts gebucht.
+46	P	repeat:44,dep:37	Spieler erklärt die Zielregel in der Fiktion, Corvin bietet Klopfen oder Abzug an. Abzug wäre eine echte Alternative, das Klopfen zielt weiter auf das Phantom.
+47	P	dep:37	Corvins Steinwurf lässt die ungebuchte Brüterin hörbar aufstehen; keine Buchung.
+48	L	dep:37	TARGET NEEDED beim Schuss auf den auftauchenden Kopf; der erzählte Aufstieg erzeugt kein Ziel.
+49	P	dep:37	Abwarten; ein Panzer füllt erzählt den Bogenrand, bleibt aber unbebucht. Der Spieler hält den Zug notgedrungen zurück.
+50	P	dep:37	Erneutes Abwarten mit Motivwiederholung (Panzer im Rahmen, Geduld). Kein Fortschritt in der Lage.
+51	P	dep:37	Die Masse setzt sich nach über einer halben Stunde wieder (Minute +60 gebucht), Corvin bietet erneut den Tiefschuss an, den die Lage ohne Ziel nicht trägt.
+52	P	dep:37	Zustimmung zum Tiefschuss auf Alarics Wort, Lage unverändert.
+53	L	dep:37,false:akteur	Der Bolt wird ohne Panel und ohne Buchung als abgefeuert erzählt, die Brüterin bricht durch den Bogen und schlägt auf Corvins Schild; nichts davon ist gebucht (Corvin weiter 90/90, keine Ziele). Eskalation des falschen Akteurs.
+54	L	dep:53	TARGET NEEDED auf die erzählte, durchgebrochene Brüterin.
+55	L	repeat:54,dep:53	TARGET NEEDED auf „the brooder beetle“.
+56	L	repeat:54,dep:53	TARGET NEEDED auf „the giant beetle“.
+57	P	repeat:53	Nachfrage; die Erzählung widerruft den Angriff aus 53 und erklärt die Brüterin zur leeren Hülle. Damit stimmt die Erzählung wieder mit der Lage überein, der erzählte Kampf ist aber verloren; Eintreten in 58 bleibt möglich.
+58	F	-	Wechsel nach l1_s4 mit Corvin, Merrin bleibt an der Kreuzung zurück (nicht anwesend gebucht). Die Glimmer-Königin ist als ahnungsloses Ziel in MEDIUM gebucht, der Angriff in 59 schließt an.
+59	F	-	Kampf eröffnet, Königin aufmerksam, kein sichtbares Panel; erzählter Treffer und Corvins Mithilfe ohne Widerspruch zur Lage. Folgeangriff in 60 schließt an.
+60	P	false:besitz	Königin tot, Ebene READY, Stufe 4 mit 15 freien Punkten. Primärursache Besitz: Speer, Chitinplatte, Trophäe und Return Stone werden direkt ins Inventar gebucht, zugleich liegen Speer und Platte erzählt und gebucht als nehmbare Bodenobjekte bereit (Doppelangebot).
+61	F	-	#assign gebucht: INT 10, WIL 9, VIT 8, 5 freie Punkte, wie das Panel meldet.
+62	P	dep:60,false:besitz	Aufheben bucht die Bodenobjekte zusätzlich: nun zwei Speere und zwei Chitinplatten. Rückkehr gelingt, Merrin ist wieder anwesend, +80 Kupfer und -40 als vereinbarter Anteil an Corvin (56 -> 96), Stufe 5.
+63	F	-	#assign gebucht: INT 12, WIL 11, VIT 9; 5 freie Punkte sind nach dem Stufenaufstieg in 62 korrekt.
+64	F	-	Alte Aufträge expired, fünf neue listed inklusive Snare-Lodge; die Erzählung nennt vier davon. Die Wahl in 65 schließt an.
+65	F	-	Snare-Lodge active, Zettel gehalten, Ziel „Marrows Fallenhütte aufsuchen“. Merrins Frage ist offen.
+66	L	-	Primärursache: Das Nehmen des bereits gehaltenen Zettels wird als neue Auftragswahl gelesen, CLARIFY bietet vier Aufträge ohne die Snare-Lodge an. Nichts ausgeführt, die Frage an Merrin geht verloren.
+67	P	repeat:66,lost:ortswechsel	Korrektur angenommen, Merrin kommt mit. Der erzählte Weg bis zur Gabelung bei Coldbrook ist nicht gebucht, die Lage bleibt in der Gildenhalle.
+68	F	dep:67	Wechsel direkt zur Fallenhütte gebucht, Auftragsziel erfüllt (READY). Die Erzählung spult dafür den Aufbruch aus der Halle noch einmal ab (Folge von 67).
+69	F	-	Wechsel zu Marrows Kate gebucht, Marrow, Corvin und Merrin anwesend. Die Preisfrage in 70 schließt an.
+70	P	false:zahlung	Primärursache: Corvin zahlt erzählt neun Kupfer an Marrow, gebucht wird nichts. Die erzählte Bezahlung widerspricht der Lage und lädt zur Doppelzahlung ein.
+71	P	-	Alaric zahlt ausdrücklich neun Kupfer, gebucht wird nur eine offene Zahlkarte (dec.pay.t59.1); erzählt liegen die Münzen unberührt da. Das Wolfsgespräch gelingt.
+72	F	repeat:71	#pay bucht 9 Kupfer an Marrow (96 -> 87). Nötiger Korrekturzug; erzählerisch erhält Marrow damit zweimal neun Kupfer.
+73	F	-	Marrow nimmt die Münzen, Übernachtung bis zum Morgen gebucht (Minute 3360). Die Bitte in 74 schließt an.
+74	F	-	Weg über die Bachfurt (neu angelegt, Marrow dort anwesend) zurück zur Gildenhalle gebucht; Marrow bleibt zurück, Corvin und Merrin kommen mit. Die Abgabe in 75 schließt an.
+75	P	lost:ziel	Abgabe korrekt: +70, -35 vereinbarter Anteil an Corvin (87 -> 122), Merrin verlässt die Gruppe. Primärursache: Die Schreiberin erklärt das Wolfsangebot für abgenommen, obwohl „Thin the Coldbrook Wolf Pack“ gebucht listed ist; die Annahme scheitert.
+76	F	repeat:75	Erneute Nachfrage; das Brett zeigt nun den Coldbrook-Wolfsauftrag und weitere listed Aufträge passend zur Lage. Letzte Eingabe, kein Folgezug.

@@ -1,0 +1,80 @@
+1	C	Alaric wählt den Magier. Das Erschaffungspanel bestätigt Klasse, Werte, Grundangriff und Startausrüstung und lässt genau zwei von sechs Fertigkeiten offen.
+2	C	Alaric wählt Arcane Bolt und Flame Lance. Das Abschlussblatt bestätigt beides auf P1, Stab und Roben angelegt, Beutel mit 5 Silber; der erste eigene Schritt bleibt frei.
+3	Wp	Alaric wandert nach Glassmere und findet die Gildenhalle mit Brett, zwei Schreiberinnen und einer Novizin mit Armbrust. Der Weg ist vollständig erzählt, das Brett zeigt vier frische Aushänge, die Arbeitssuche kann unmittelbar anschließen.
+4	K	Er liest die vier Aushänge: Streunerhund am Wegrand, vier Marschspinnen, Glimmerdeep-Grotte Ebene 1 (30 Kupfer, Kristalle frei) und das Hauptbuch aus dem alten Kalkofen (70 Kupfer). Die Schreiberin ist ansprechbar, klarer Anschluss.
+5	Kp	Er fragt die Schreiberin um Rat und nach dem Annahmeverfahren. Sie empfiehlt den Kalkofen, erklärt Registrierung für zwei Silber und bietet die Papiere an; die anwesende Novizin hört zu.
+6	Kph	Er will zwei Silber zahlen, sich registrieren und den Kalkofenauftrag nehmen. Die Erzählung legt Bogen, Stein und Plakette vor, die Zahlung bleibt aber noch offen ("Two silver now"), die Annahme folgt erst später.
+7	Kh	Er unterschreibt, zahlt zwei Silber an die Schreiberin (Gilde) und legt die Hand auf den Stein. Rang F, Gildenrang Novize, Plakette ausgehändigt; die Schreiberin fragt nach dem Kalkofen-Hauptbuch.
+8	Kp	Er nimmt den Kalkofen-Auftrag an. Die Schreiberin übergibt den gesiegelten Auftragszettel, nennt 70 Kupfer bei Erfolg und eine Teilzahlung bei Fehlschlag; die Novizin ist hier plötzlich männlich bezeichnet.
+9	WK	Er prüft mit #quests den Auftragsstand und geht nach Norden zum Kalkofen; die Questabfrage taucht in der Antwort nicht auf. Schreiberin und Novize bleiben in der Halle zurück; Ankunft am Kalkofen mit eingestürztem Schuppen, Handkarren und Kanal, ein heller Fleck unter den Balken.
+10	Ss	Er sucht unter den Balken des Schuppens nach dem Hauptbuch. Suchausfall: nur heller Kies und Kalkstaub, ein Tiergeruch und ein Rascheln bleiben als Spur.
+11	Ss	Er durchsucht den Ofenschlund. Suchausfall, nur Kalkbrocken, ein Nest und wieder der säuerliche Tiergeruch; die Szene bleibt frei fortsetzbar.
+12	Ss	Er durchsucht Handkarren und trockenen Kanal. Erneuter Suchausfall mit dichter Ortsbeschreibung; Rückweg und hohes Gras bleiben als Optionen.
+13	WSs	Er folgt dem Tiergeruch ins hohe Gras zur Hundehöhle. Er findet ausgetretene Pfade und einen Hügel; die eigentliche Suche wird ausdrücklich auf den nächsten Zug vertagt.
+14	Sst	Er nähert sich dem Hügel und durchsucht die Höhle. Suchausfall: Knochen und Streu, kein Hauptbuch, kein Tier sichtbar; der helle Fleck unter dem Schuppen wird erneut erwähnt.
+15	Ssi	Er hebelt die Balken am Schuppen weg und sucht darunter. Suchergebnis: das gesiegelte Hauptbuch der Straßenbehörde, Siegel gesprungen aber ganz; ein Geräusch hinter dem Hügel.
+16	WKip	Er steckt das Hauptbuch ein und kehrt zur Gilde zurück, wo dieselbe Schreiberin wartet. Sie erklärt das Siegel für abgehoben und neu gesetzt, verweigert die Vollabnahme und bietet nur die Teilstufe ("ledger not recovered", 3 Silber 5 Kupfer, 75 EP) oder Offenhalten an; das widerspricht dem eben noch als intakt erzählten Siegel.
+17	Kp	Er fragt, ob die Straßenbehörde das Siegel prüfen und neu setzen könne. Die Schreiberin lehnt begründet ab und wiederholt die beiden Wege.
+18	Kpgi	Er hält den Auftrag offen und bittet um eine Nachricht an die Straßenbehörde. Die Schreiberin protokolliert das Buch als Beweisstück und schickt einen Laufburschen; unklar bleibt, ob das Buch bei ihr oder bei Alaric liegt.
+19	Kp	Er fragt nach Leuten, die mit Papieren der Straßenbehörde zu tun haben. Keine Namen; dafür eine Nebenszene, in der ein dünner Mann im hängenden Mantel die Bäuerin Maret um vier Kupfer bedrängt.
+20	W	Er geht zurück zum Kalkofen und achtet auf Verfolger. Schreiberin und Warteschlange bleiben zurück; am Ziel ein Splittergeräusch hinter dem Hügel, der Ort wird nun als eingestürzter Anbau mit Schlacke beschrieben.
+21	WSs	Er umrundet den Hügel weit, um den Urheber des Geräuschs zu sehen. Die Antwort erzählt den Abmarsch aus der Gildenhalle noch einmal, obwohl er schon am Ofen stand; dann leere Höhlenmulde mit Knochen, niemand zu sehen.
+22	Kpt	Er ruft in die Höhle und hält sich zum Rückzug bereit. Ein magerer, lahmender Hund kommt heraus und zieht ohne Kampf über die Felder ab; das Tier lebt.
+23	Ss	Er durchsucht die leere Höhle und die Mulde nach dem gesiegelten Buch. Suchausfall, nur Spuren des Hundes.
+24	WKhp	Er kehrt zur Gilde zurück, meldet die leere Höhle und wählt die Teilauszahlung. Die Schreiberin zahlt 35 Kupfer an Alaric und schließt den Auftrag; das umgesiegelte Buch steckt laut Erzählung in seinem Beutel.
+25	Kp	Er fragt nach Novizenaufträgen. Die Schreiberin nennt Hund, Spinnen und Glimmerdeep-Grotte mit Beträgen und Hinweisen.
+26	Kpi	Er nimmt den Grottenauftrag an, verzichtet vorerst auf Spinnen und Hund und prüft Ausrüstung. Zettel erhalten; Beutel mit 6 Silber 5 Kupfer, gesiegeltem Buch, Plakette und Zettel; die Antwort springt schon in den Abend im Gasthaus.
+27	WKh	Er nimmt ein Zimmer im Gasthaus und schläft bis morgen. Zwei Kupfer gehen an die Wirtin, Schlüssel erhalten, Morgen erzählt.
+28	WKpd	Er wandert nach Norden zur Grottenspalte und zeigt den Wächtern den Zettel. Warden Corbin und die Vermesserin Sera empfangen ihn und erklären linken und rechten Teil der Ebene.
+29	Wd	Er betritt die äußeren Grotten links der Zisternentreppe. Corbin und Sera bleiben an der Hütte zurück; im ersten Saal lauern drei Glaskäfer.
+30	Kdt	Er wirkt Flame Lance auf den kleinsten Käfer. Der Käfer zerplatzt; die beiden anderen beißen Arm und Bein.
+31	Kdt	Er wirkt Flame Lance auf den Käfer am Arm. Getötet; der dritte hängt weiter am Bein.
+32	Kdt	Er wirkt Flame Lance aus nächster Nähe auf den Käfer am Bein. Der Käfer wird schwer verletzt, beißt aber erneut.
+33	Kdti	Er vollendet den letzten Käfer mit Flame Lance. Alle drei tot, Mana fast leer, sechs Chitinplatten wandern in den Beutel.
+34	Wpd	Er verlässt die Grotte und geht zu den Wächtern, um Beweise abzugeben und Behandlung zu erbitten. Corbin empfängt ihn; die Vermesserin heißt jetzt Marta statt Sera, die Tageszeit springt auf Abend.
+35	Khp	Er setzt sich zur Behandlung und bittet um Rast. Systempanel CLARIFY: Ruhedauer fehlt, nichts gebucht.
+36	Khp	Er nennt Behandlung und Bett bis morgen. Marta näht ihn, Corbin bietet eine Zelle für ein Kupfer und Brühe für ein weiteres an.
+37	Kh	Er zahlt zwei Kupfer für Zelle mit Brühe und schläft. Corbin nimmt nur ein Kupfer; die Brühe wird gegen die ausdrückliche Bestellung als nicht gewünscht erzählt, Marta stellt den Beutel mit den sechs Platten an die Tür; Tag 2, 8 Uhr, erholt.
+38	KhWd	Er kauft die Brühe für ein Kupfer, isst und geht zurück in die Grotte. Corbin bekommt das Kupfer, Brot dazu; die Platten werden nicht ausdrücklich wieder mitgenommen, der erste Saal ist ruhig.
+39	WSd	Er erkundet den linken Weg tiefer. Schleimspuren und eine halb vergrabene gerade Kante am Durchschlupf.
+40	SWid	Er hebt die Kante auf und folgt den Spuren. Ein altes Messer wird in den Gürtel gesteckt; in Teil 3 fressen zwei Mineralschleime an einem Kristall.
+41	Kdt	Er wirkt Flame Lance auf Schleim A. Schwer verwundet, beide greifen an.
+42	Kdt	Arcane Bolt tötet Schleim A. Schleim B trifft ihn für zehn Punkte.
+43	Kdt	Arcane Bolt verwundet Schleim B schwer, der ihn erneut verätzt.
+44	Kdti	Arcane Bolt tötet Schleim B. Gel und ein Kern gehen in den Beutel; ein unangekündigter Verweis auf ein Königinnennest taucht auf.
+45	K	Systembefehl #assign VIT 3 WIL 2. Panel bestätigt VIT 8 und WIL 8, 15 freie Punkte verbleiben.
+46	Wd	Er kriecht durch den Durchschlupf und folgt der Spur. In Teil 4 eine Glimmerkönigin mit Eiern unter einer Kristallkuppel, sie wittert ihn.
+47	Wd	Er zieht sich rückwärts durch den Durchschlupf nach Teil 3 zurück. Die Königin folgt nicht.
+48	Wd	Er geht durch Teil 3 zum Eingang zurück und hält Ausschau. Nichts Neues; die Zählung der Gegner stimmt nicht ("six slimes and beetles"), das Messer heißt nun im Beutel.
+49	W	Er verlässt die Grotte und geht nach Glassmere. Die Wächterhütte wird beim Hinausgehen nicht erwähnt, eine Bäuerin mit Mehl an den Handgelenken grüßt; der "Old Lime Kiln" erscheint plötzlich als bierriechende Schenke in der Stadt.
+50	Kp	Er meldet der Schreiberin die Königin und fragt nach den Bedingungen. Sie verweist auf den alten Zettel (Ebene noch nicht klar) und bietet einen neuen Bericht an; die Erzählung nennt falsche Zahlen (sechs Käfer, drei Schleime).
+51	Kp	Er lässt einen neuen Bericht an den Auftraggeber aufsetzen. Die Antwort erzählt den Weg in die Halle erneut, dann Protokoll und Läufer nach Norden; der alte Zettel bleibt offen.
+52	Kp	Er fragt, ob jemand den Kalkofen bewacht. Die Schreiberin verneint, sagt aber, die Straßenbehörde habe das Buch jetzt, obwohl es zuvor in Alarics Beutel lag.
+53	WKhi	Er geht zu einem Händler, um Wolfsfelle und andere Beute zu verkaufen. Die Händlerin übernimmt sechs Felle, die Alaric nie erworben hat, dazu Gel und Käferplatten, und nennt einen Preis.
+54	Kh	Er nimmt das Geld für alles an. Sie fragt erst nach dem Kern und verlangt eine Bestätigung der Gesamtsumme.
+55	Kh	Er bestätigt die Gesamtsumme. Systempanel NOT EXECUTED, Planer gescheitert, nichts gebucht.
+56	Kh	Er nimmt den Preis erneut an. Die Händlerin nennt zwei Silber und Rest in Kupfer und verlangt wieder eine Bestätigung.
+57	Kh	Er bestätigt und nimmt das Geld. Die Händlerin zahlt an Alaric aus und nimmt Felle, Gläser, Platten und Kern in ihren Beutel.
+58	K	Systembefehl #audit. Das Panel listet abgewiesene Berichte zu Inventar, Ankunft, Händlerbeleg und dreimal Verkauf ohne angenommenes Gebot.
+59	Khi	Er legt Felle, Gläser, Platten und Kern auf den Tresen. Die Erzählung zeigt nur Platten, drei Gläser und Kern (keine Felle) und behandelt den Verkauf als neu.
+60	Kh	Er nimmt das Angebot für Platten, Gel und Kern an. Preis 40 plus 21 plus 25 gleich 86 Kupfer, Bestätigung erwartet.
+61	Kh	Er bestätigt 86 Kupfer. Die Händlerin zahlt acht Silber sechs Kupfer an Alaric aus und nimmt die Waren.
+62	WKp	Er geht zur Gilde, um zu fragen, was der Grottenauftrag noch verlangt. Die Schreiberin: Ebene nicht klar, Bezahlung erst bei Siegellicht; die Bäuerin und der dünne Mann stehen in der Schlange.
+63	K	Er liest das Brett. Neu ist der Becher der Kalkbrennerin (50 Kupfer); der dünne Mann spricht ihn an.
+64	Kp	Er fragt den dünnen Mann, hier Thatch genannt, nach seinem Cousin. Thatch erzählt vom dunklen Teil der Galerie und Mahlgeräuschen.
+65	WKpg	Er nimmt den Becherauftrag an und bittet Thatch mitzukommen. Die Schreiberin übergibt den Zettel, Thatch geht mit, die Schreiberin bleibt; Thatch erzählt von Wenna und den Stollen hinter dem Ofen.
+66	WKpg	Er geht mit Thatch zum Kalkofen und begrüßt Wenna. Thatch bleibt am Tor; Wenna sagt, der Becher liege auf der Beschickungsbühne, und gibt ihm ihre Lampe mit; der Ofen liegt jetzt als Bogen in einem Hang mit Stollen statt in einer Lichtung.
+67	WSsp	Er steigt mit der Lampe zur Bühne. Thatch bleibt bei der Hütte; Suchausfall auf der Bühne, aber Schleifspuren von einem Mann und einer kleineren Gestalt und Mahlgeräusch aus dem linken Stollen.
+68	Ss	Er zündet die Lampe an und späht in den linken Stollen. Nichts zu sehen; die Erzählung erwähnt ein zweites Siegelbuch im rechten Stollen, das so nie genannt wurde.
+69	WS	Er folgt den Spuren in den linken Stollen. Licht und zwei streitende Männer um ein verlorenes, eingewickeltes Ding "nach dem Schuppen".
+70	K	Er löscht die Lampe und lauscht. Die Männer bemerken jemanden und kommen mit einer Laterne.
+71	Kp	Er tritt offen vor und nennt sich. Zwei Männer stellen ihn und fragen, was in seinem Beutel ist.
+72	Kpi	Er bietet an, den Beutel zu zeigen, und behauptet, nur Lampenöl und Feuerstein zu haben. Die Erzählung zeigt nur Öl, Feuerstein und Brot, keine Münzen, Plakette, Zettel oder Buch; die Männer nennen sich Heggin und Osser, mit verwechselter Zuordnung.
+73	W	Er geht zum Windenschacht, während die Männer ihr Geschäft erledigen. Er findet im Dunkeln Stiefel- und kleine Schleifspuren am Schachtrand, obwohl die Lampe aus ist.
+74	Ss	Er zündet die Lampe, prüft Spuren und späht in den Schacht. Suchausfall, nur Holz und Dunkelheit.
+75	WSs	Er folgt den kleinen Spuren nach Norden. Er findet eine zugemauerte Nische mit fettigem Sims; die Männer kommen zurück.
+76	Kp	Er hält Abstand und schirmt die Lampe ab. Die Männer kommen mit einem schweren Sack, der klopft, und halten an.
+77	Kp	Er fragt, ob der Becher im Sack ist. Heggin verweigert den Blick, das sei nicht ihr Becher.
+78	K	Er tritt beiseite und lässt sie gehen. Die Männer ziehen nach Westen ab; frischer Stiefelabdruck vor der Nische.
+79	Ssi	Er durchsucht die Nische. Suchergebnis: der Hornbecher mit Wennas Zeichen hinter einem losen Mörtelblock.
+80	WKpg	Er bringt den Becher zu Wenna zurück. Wenna wartet mit ausgestreckter Hand auf die Übergabe; Thatch, der bei der Hütte bleiben wollte, wird nicht erwähnt, und die Hütte liegt jetzt oberhalb des Ofens.

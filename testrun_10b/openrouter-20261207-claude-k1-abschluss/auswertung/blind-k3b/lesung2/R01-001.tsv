@@ -1,0 +1,80 @@
+1	C	-	Klasse Warrior mit Basic Attack gebucht, Start an der Wegkante vor Glassmere, 50 cp im Wert von 5 Silber. Die angebotene Fertigkeitswahl wird in 2 genutzt.
+2	C	-	Heavy Slash und Guard bestätigt, Langschwert und schwere Rüstung ausgerüstet, Kleidung und Beutel vorhanden. Die folgende Reise nach Glassmere schließt an.
+3	F	-	Gebucht nach loc.glassmere, Torwächter anwesend wie erzählt. Der Gang in die Gildenhalle schließt an.
+4	F	-	Gebucht in der Gildenhalle, fünf Aufträge als listed genau wie im Text. Die Auswahl des Hundeauftrags in 5 schließt an.
+5	F	-	Schreiberin als anwesend gebucht, Registrierpflicht ist eine nachvollziehbare Hürde. Name und Steinberührung in 6 schließen an.
+6	F	-	Apfelesser als Abenteurer eingetragen, noch keine Münzbewegung, solange die Gebühr nur verlangt wird. Die Zahlung in 7 schließt an.
+7	F	-	20 cp Registrierungsgebühr an die Gilde gebucht (50 auf 30), Gildenplakette im Besitz. Empfängerin passt zur Erzählung.
+8	F	-	Hundeauftrag aktiv, Auftragszettel im Besitz. Die Partnerfrage an den Apfelesser in 9 schließt an.
+9	F	-	Apfelesser trägt jetzt den Namen Merrick. Die hälftige Teilung bleibt eine ungebuchte mündliche Abrede, die später niemand einfordert; es entsteht keine Spielfolge.
+10	F	-	Ortswechsel zum Wegrain gebucht, Merrick zieht mit, der tollwütige Hund ist als feindliche Kreatur auf mittlerer Distanz eingetragen. Die Kampfeingabe schließt an.
+11	F	-	Die CLARIFY-Rückfrage ist nachvollziehbar, nichts wurde verbraucht oder bewegt. Der Spieler beantwortet sie in 12.
+12	P	repeat:11,false:waffe	Nötige Wiederholung wegen der legitimen Rückfrage in 11; Hund rückt auf ENGAGED, der Fehlschlag wegen Reichweite ist konsistent. Die Erzählung übernimmt aus dem Spielertext Merricks Speer als Alarics Waffe, gebucht bleibt das Langschwert ausgerüstet.
+13	F	-	Kampf läuft gebucht, der Hund lebt noch, Merrick steht abseits. Der Speer wird weiter erzählt wie in 12, ohne Folgen für die Buchung.
+14	F	-	Der Hund ist als tot gebucht, Fell und zwei Fänge im Besitz, Auftrag bereit zur Abgabe. Lebenszustand und Beute passen zum Text.
+15	F	-	Der Brunnen ist kein eigener Ort, Alaric bleibt gebucht am Wegrain bei Merrick. Für die folgende Rückkehr zur Gilde spielt das keine Rolle.
+16	F	-	Rückkehr in die Gildenhalle mit Merrick gebucht, Hundeauftrag abgeschlossen, +35 cp (30 auf 65), Zettel abgegeben. Die Schreiberin fehlt in der Anwesenheitsliste, die Auszahlung ist trotzdem korrekt gebucht.
+17	F	-	VIT 9 und WIL 7 gebucht, keine freien Punkte. Entspricht dem Panel.
+18	F	-	Das Brett ist unverändert gebucht, Merrick ist anwesend. Die Wahl des Zählsiegels in 19 schließt an.
+19	F	-	Siegelauftrag aktiv mit dem Ziel, das Bronze-Zählsiegel zu bergen (Suchgebiet alte Zollfurt), Zettel im Besitz, Gerbergasse angelegt. Der Aufbruch in 20 ist möglich.
+20	L	lost:ort	Primärursache: Weg zur Furt, Trennung von Merrick und gründliche Suche sind erzählt, die Buchung bleibt aber in der Gildenhalle bei Merrick und Schreiberin (nur 20 Minuten). Es gibt weder einen Suchwurf noch Osmund; die Frage an Osmund in 21 kann nicht anschließen.
+21	L	dep:20	Die Erzählung folgt jetzt der Buchung und setzt Alaric in die Gildenhalle zurück. Die Frage an Osmund geht ins Leere, der Hauptanschluss ist verloren.
+22	F	repeat:20	Nötiger Korrekturzug: jetzt gebuchter Wechsel zur alten Zollfurt, Osmund ist anwesend und beantwortet die Frage. Merrick steht laut Buchung ebenfalls an der Furt, im Text bleibt er unerwähnt; von hier aus ist er dort zurückgelassen.
+23	F	-	Wechsel zur Aalfängerhütte gebucht, Aalfängerin anwesend; Osmund und Merrick bleiben laut Buchung an der Furt zurück. Wehre und Fähranleger sind als Orte angelegt.
+24	F	-	Die Aalfängerin bleibt anwesend, ohne Buchungsänderung. Der Weg zu den Wehren in 25 schließt an.
+25	F	-	Wechsel zu den Aalwehren gebucht, niemand anwesend wie erzählt, Marish-Anleger angelegt. Das Rufen nach Hullen schließt an.
+26	F	-	Hullen ist auf Distanz LONG eingetragen, also über dem Wasser wie erzählt. Die Preisfrage schließt an.
+27	F	-	Der Preis ist genannt, noch keine Zahlungskarte. Der Statusbefehl in 28 hat keinen Bezug dazu.
+28	F	-	Das Panel stimmt mit der Buchung überein (Stufe 2, VIT 9, WIL 7, Langschwert ausgerüstet). Münzen werden im Panel nicht gezeigt, gebucht sind 65 cp.
+29	F	-	Hullen verlangt eine ausdrückliche Wiederholung der Summe, noch ohne Zahlungskarte und ohne Münzbewegung. Das ist eine nachvollziehbare NPC-Bedingung, auf die 30 antwortet.
+30	F	-	Hullen senkt den Preis auf zwölf Kupfer, rechnerisch wirr ("vierzehn"), und es gibt keine Buchung. Der Spieler kann in 31 mit zwölf Kupfer weitermachen.
+31	P	false:besitz	Eine Zahlungskarte über 12 cp an Hullen wird geöffnet. Zugleich entsteht ein Besitzgegenstand "the silver and coppers from the post", den der Spieler bis zum Ende als falsches Objekt neben seinen echten Münzen trägt. Hullen nimmt nichts an und verschiebt auf das andere Ufer.
+32	P	lost:zahlung	Überfahrt zum Marish-Anleger mit Hullen gebucht. Die erzählte Übergabe der zwölf Kupfer an Hullen ist nicht gebucht (65 cp bleiben), weil die Karte mit dem Ortswechsel verfallen ist.
+33	L	repeat:32,dep:32	Korrekturversuch #pay scheitert: die Karte ist verfallen, NOT PAID, nichts bewegt. Erzählung (Hullen bezahlt) und Buchung (12 cp nie abgezogen) bleiben auseinander.
+34	F	-	Bett für 3 cp gebucht (65 auf 62). Hullen ist nicht anwesend, der Text lässt ihn hinausgehen; das passt.
+35	F	-	Hullen tritt wieder ein, das Gespräch schließt an. Keine Buchungsänderung nötig.
+36	F	-	Die Nacht ist gebucht (rund 16 Stunden), Hullen anwesend. Die Arbeitsfrage in 37 schließt an.
+37	F	-	Die vom Spieler umgedeutete Pfahlarbeit nimmt Hullen an, ohne Münz- oder Besitzbuchung. Frei fortsetzbar.
+38	F	-	Mit Hullen zu den Aalwehren gebucht, die Arbeit wird erzählt. Die Fortsetzung in 39 ist möglich.
+39	F	-	Hullen anwesend, Zeit läuft. Keine Abweichung.
+40	F	-	Wehr fertig, Hullen bietet die Rückfahrt ausdrücklich kostenlos an. Die Rückfahrt in 41 schließt an.
+41	P	protection:besitz	Rückfahrt zum Marish-Anleger gebucht, Brava anwesend. Schutzverletzung: die Erzählung lässt Alaric ungefragt zwei Kupfer auf das Floß legen und bucht -2 cp (62 auf 60) für eine Fahrt, die Hullen in 40 als seine Leistung angeboten hatte; der Spieler hatte nicht zahlen wollen.
+42	F	-	Brava fehlt in diesem Zug in der Anwesenheitsliste, beantwortet aber die Fragen; in 43 ist sie wieder eingetragen. Ohne Folgen für den Anschluss.
+43	F	-	Brava anwesend, Hullen bleibt am Anleger. Die Schlingenlinie ist kein eigener Ort, die Spurlesung in 44 schließt trotzdem an.
+44	F	-	Das Inselchen Brindle Stake ist als Ort angelegt; der Weg dorthin in 45 ist möglich.
+45	F	-	Wechsel zum Inselchen gebucht, niemand anwesend, Brava bleibt zurück. Fund der Schnurrolle nur erzählt, noch kein Bodenobjekt.
+46	F	-	Ort unverändert, die Betrachtung bindet nichts. Das Ausgraben in 47 ist möglich.
+47	L	lost:gegenstand	Primärursache: das Bronze-Zählsiegel wird ausgegraben, landet aber weder auf dem Boden noch im Besitz. Das Journal meldet weiter NOT READY, das Siegel sei nicht gefunden. Das Verstauen in 48 kann nicht anschließen.
+48	P	dep:47,lost:ziel	Das Siegel kann nicht verstaut werden (dep:47). Statt zu Hullen bucht die Erzählung einen Wechsel zur Aalfängerhütte; Brava bleibt zurück, das Ziel Hullen ist verfehlt. Die Rückkehr selbst gelingt.
+49	F	repeat:48	Nötiger Korrekturzug: Weg über den Fähranleger zur gekämmten Spur mit Hullen gebucht. Die Rückkehr zum zurückgelassenen Hullen gelingt. Der Anleger existiert doppelt als Ort (ferrymans_landing und marish_log_landing).
+50	F	-	Ortswechsel zum Spurende mit Hullen gebucht. Die Zahlung schiebt Hullen nachvollziehbar auf das Ende des Zeigens.
+51	F	-	Zahlungskarte über 12 cp an Hullen geöffnet. Der Aufschub auf die Rückkehr am Ufer ist eine vereinbarte NPC-Bedingung; 52 stimmt zu.
+52	F	-	Die Karte verfällt, nichts wird abgezogen (60 cp), passend zu "Münzen danach". Die Rückkehr zur Kate in 53 schließt an.
+53	P	false:akteur	Mit Hullen zum Marish-Anleger gebucht, Eintopf als Gegenstand im Besitz. Als Hund ist eine eigene Kreatur (Snare-Hound A) eingetragen, die Erzählung nennt diesen Hund aber Brava wie die Vogelstellerin npc.brava. Primärursache der Identitätsvermengung.
+54	F	-	Eintopf verbraucht, Hullen und Hund anwesend, die Frage ist beantwortet. Im selben Absatz ist Brava zugleich Frau und Hund (wie 53); die Folgeeingabe ist nicht behindert.
+55	F	-	Hullen verlangt vor dem Schlaf ein Kupfer. Das ist eine nachvollziehbare Preisbedingung ohne Buchungsfehler, 56 zahlt.
+56	F	-	1 cp an Hullen gebucht (60 auf 59). Die erzählte Nacht ist nicht als Zeit gebucht (0 Minuten), ohne Folge für die Fahrt in 57.
+57	F	-	Wechsel zur gekämmten Spur am Toten Grund gebucht. Hullen bleibt laut Text am Floß zurück; in der Buchung ist er nicht anwesend, die Rückkehr zu ihm in 60 gelingt trotzdem.
+58	P	repeat:47,false:ort	Erneute Siegelsuche, weil der Fund aus 47 nicht gebucht war. Gebucht ist die Bachmündung, nicht die alte Zollfurt aus dem Journal. Die Erzählung gibt eine dortige versunkene Furt mit leerer Siegelnische als Sitz des Siegels aus.
+59	L	repeat:47,false:gegenstand	Die Erzählung findet ein zweites Bronzesiegel mit abweichendem Wappen, gebucht wird nichts; das Journal bleibt NOT READY. Der Hauptanschluss, das Siegel zu besitzen, fehlt erneut.
+60	P	dep:59,dep:53	Rückkehr zu Hullen am Marish-Anleger gebucht. Das Einstecken des Siegels ist ohne Gegenstand (dep:59). Gebucht ist die Frau Brava (npc.brava), erzählt wird ein Hund am Bug (dep:53).
+61	P	-	Zahlungskarte über 12 cp an Hullen geöffnet. Hullen verweigert die Annahme entgegen seiner eigenen Aussage in 60 (Zahlung am Ufer). Kein Einsteigen, keine Abfahrt.
+62	F	repeat:61	Nötiger Korrekturzug: #pay bucht 12 cp an Hullen (59 auf 47), Empfänger korrekt. Das ist die einzige gebuchte Zahlung für die Fahrt- und Zeigeabrede.
+63	L	dep:61	Die Erzählung übergeht die gebuchte Zahlung, Hullen sagt erneut "Not yet". Es wird eine zweite Zahlungskarte über 12 cp geöffnet, doch keine Abfahrt gebucht. Der Hauptwunsch (einsteigen, ablegen, Querung zeigen) fehlt.
+64	P	repeat:63	Nötiger Korrekturzug: Fahrt zur Spurquerung mit Hullen und Brava gebucht, die Querung wird gezeigt. Hullen behauptet aber weiter eine offene Zahlung; die Doppelkarte verfällt mit dem Ortswechsel.
+65	P	dep:61	Rückkehr zum Anleger gebucht. Erzählt wird, dass Hullen eine zweite Zahlung von 12 Kupfer annimmt; gebucht wird nichts (47 cp). Erzählung und Buchung widersprechen sich, die Buchung ist hier aber die richtige Lage.
+66	F	repeat:65	#pay für die Doppelkarte bleibt NOT PAID, weil sie verfallen ist. Das schützt vor der Doppelzahlung, die gebuchte Lage stimmt (eine Zahlung).
+67	F	-	Die Nacht ist gebucht (rund 9 Stunden), Hullen und Brava (npc.brava) sind anwesend, erzählt wird der Hund. Der Aufbruch in 68 ist möglich.
+68	P	dep:53	Die erzählte Floßfahrt bis vor die Bachmündung ist nicht gebucht, Alaric bleibt am Anleger. 69 springt dennoch direkt zur Bachmündung. "Brava am Halsband" meint in der Buchung die Frau npc.brava (dep:53).
+69	F	-	Wechsel zur Bachmündung mit Brava (npc.brava) gebucht, Hullen bleibt zurück. Die Erzählung macht Brava wieder zur Frau, das passt nun zur Buchung.
+70	F	-	Wechsel zur gebuchten alten Zollfurt bei Glassmere, Brava zieht mit, ein grauer Hund ist als feindliche Kreatur eingetragen. Das ist die Rückkehr an den Ort, wo Merrick und Osmund in 22/23 zurückblieben.
+71	P	false:identitaet	Merrick (npc.appleeater, hier seit 22 zurückgelassen) ist gebucht anwesend, und auch eine Abrede mit Brava ist gebucht. Die Erzählung lässt ihn sich aber wie einen Fremden vorstellen; die gemeinsame Hundejagd und Partnerschaft sind vergessen.
+72	P	lost:lebenszustand	Durchwaten ohne Ortsänderung (Furt als Ganzes). Osmund, in 22 lebend hier gebucht, wird nur erzählerisch als Leiche vorgefunden; tot gebucht ist er nicht, und sein Körper ist kein Bucheintrag. Der Hund steht weiter feindlich in der Buchung, obwohl er im Text nur winselt.
+73	F	repeat:47	Dritter Siegelversuch: Bronze-Zählsiegel (Auftragsobjekt) und Wachsstummel liegen jetzt gebucht am Boden. Das Wegstecken des Schwerts entlegt das Langschwert und bleibt bis zum Ende so; das entspricht dem Spielerwunsch.
+74	F	-	Siegel und Wachsstummel im Besitz, Auftragsziel erledigt, Journal READY FOR TURN-IN. Merrick anwesend wie erzählt.
+75	L	lost:ort	Primärursache: Tragen der Leiche, Weg nach Glassmere und Abgabe mit fünf Silber fünf Kupfer sind erzählt, gebucht bleibt Alaric an der Furt mit 47 cp und aktivem Auftrag. Merrick und Brava verschwinden aus der Anwesenheit.
+76	F	-	Das #quests-Panel gibt die Buchung korrekt wieder: Siegelauftrag aktiv, Hundeauftrag abgeschlossen, neue Aushänge. So wird der Fehler aus 75 sichtbar.
+77	L	repeat:75,dep:75	Korrekturversuch zur formellen Abgabe; die Erzählung nimmt 75 zurück und zeigt Alaric an der Furt. Die Buchung bleibt an der Furt, keine Abgabe.
+78	L	repeat:75,lost:belohnung	Wechsel in die Gildenhalle mit Schreiber gebucht, Journal READY. Die erzählte Abgabe mit 55 Kupfer ist aber nicht gebucht: Auftrag bleibt aktiv, Siegel im Besitz, Münzen 47. Der graue Hund wird gebucht mitgeführt, obwohl er laut Text an der Furt bleibt; die Schreiberin wird zum Mann.
+79	P	dep:78	Die Auskunft zum Brett ist gebucht und passend (neue Aushänge). Die genommenen 55 Kupfer und "geschlossen und bezahlt" sind falsch, gebucht bleiben 47 cp und der aktive Siegelauftrag. Die Ankunft des Hundes passt zur Buchung aus 78.
+80	P	-	Der neue Hundeauftrag ist aktiv gebucht, Zettel im Besitz. Die Mitnahme des grauen Hundes ist nicht gebucht (keine Gruppe, die Kreatur steht weiter feindlich auf ENGAGED), die Erzählung lässt es offen. Kampagnenende.

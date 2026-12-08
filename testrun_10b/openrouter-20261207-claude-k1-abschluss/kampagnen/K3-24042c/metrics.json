@@ -1,0 +1,197 @@
+{
+  "key": "K3-24042c",
+  "run": "20261208-010311Z-roadside_livelihood",
+  "seed": 24042,
+  "end": {
+    "kind": "ui",
+    "why": "turn 3: no reply after the message"
+  },
+  "inputs": 3,
+  "roles": {
+    "preflight": {
+      "attempts": 1,
+      "http200": 1,
+      "successful": 1,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 19,
+      "cached": 0,
+      "completion": 3,
+      "reasoning": 0,
+      "cost": 0.00000135,
+      "missing": {}
+    },
+    "player": {
+      "attempts": 4,
+      "http200": 4,
+      "successful": 4,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 1,
+      "recovery": 0,
+      "prompt": 8290,
+      "cached": 3328,
+      "completion": 164,
+      "reasoning": 8,
+      "cost": 0.000375028,
+      "missing": {}
+    },
+    "plan": {
+      "attempts": 1,
+      "http200": 1,
+      "successful": 1,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 13106,
+      "cached": 0,
+      "completion": 139,
+      "reasoning": 77,
+      "cost": 0.000576028,
+      "missing": {}
+    },
+    "board": {
+      "attempts": 1,
+      "http200": 1,
+      "successful": 1,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 3307,
+      "cached": 1280,
+      "completion": 1912,
+      "reasoning": 590,
+      "cost": 0.000489422,
+      "missing": {}
+    },
+    "narrator": {
+      "attempts": 1,
+      "http200": 0,
+      "successful": 0,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 1,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 0,
+      "cached": 0,
+      "completion": 0,
+      "reasoning": 0,
+      "cost": 0,
+      "missing": {
+        "prompt": 1,
+        "cached": 1,
+        "completion": 1,
+        "reasoning": 1,
+        "cost": 1
+      }
+    }
+  },
+  "gameHostCalls": 3,
+  "payableIdentified": 7,
+  "unpriced": 1,
+  "billed": 0.001441828,
+  "stillReserved": 0.0031269159999999996,
+  "sample": {
+    "visible": {
+      "n": 0,
+      "median": null,
+      "p90": null,
+      "max": null
+    },
+    "usable": {
+      "n": 2,
+      "median": 630,
+      "p90": 694,
+      "max": 694
+    },
+    "usableNarrator": {
+      "n": 0,
+      "median": null,
+      "p90": null,
+      "max": null
+    },
+    "player": {
+      "n": 3,
+      "median": 3094,
+      "p90": 9130,
+      "max": 9130
+    },
+    "longest": [
+      {
+        "turn": 1,
+        "reply": "system",
+        "submit": 1796691824466,
+        "visible": null,
+        "usable": 694,
+        "runner": 2857,
+        "player": 1167
+      },
+      {
+        "turn": 2,
+        "reply": "system",
+        "submit": 1796691838476,
+        "visible": null,
+        "usable": 566,
+        "runner": 2692,
+        "player": 9130
+      }
+    ]
+  },
+  "times": [
+    {
+      "turn": 1,
+      "reply": "system",
+      "submit": 1796691824466,
+      "visible": null,
+      "usable": 694,
+      "runner": 2857,
+      "player": 1167
+    },
+    {
+      "turn": 2,
+      "reply": "system",
+      "submit": 1796691838476,
+      "visible": null,
+      "usable": 566,
+      "runner": 2692,
+      "player": 9130
+    },
+    {
+      "turn": 3,
+      "reply": "none",
+      "submit": 1796691846286,
+      "visible": null,
+      "usable": null,
+      "runner": 40693,
+      "player": 3094
+    }
+  ],
+  "host": {
+    "pageErrors": [
+      {
+        "at": 1796691866815,
+        "text": "Too Many Requests     at sendOpenAIRequest (http://127.0.0.1:8929/scripts/openai.js:3199:19)     at async sendGenerationRequest (http://127.0.0.1:8929/script.js:6118:16)"
+      }
+    ],
+    "serverErrors": [
+      {
+        "at": 1796691866774,
+        "which": "err",
+        "line": "Chat completion request error:  Too Many Requests {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3-flash is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Wafer\",\"is_byok\":false,\"provider_error_code\":\"concurrency_limit_exceeded\",\"lim"
+      }
+    ],
+    "saveNotes": [
+      "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+    ],
+    "safeContinuations": 0
+  }
+}

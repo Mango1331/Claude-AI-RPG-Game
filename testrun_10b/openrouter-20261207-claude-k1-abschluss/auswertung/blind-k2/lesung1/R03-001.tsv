@@ -1,0 +1,80 @@
+1	C	Alaric wählt den Krieger. Das Panel bestätigt STR/VIT-Bonus und Grundangriff und verlangt genau zwei von sechs Fertigkeiten.
+2	C	Heavy Slash und Guard werden gewählt. Das Abschlussblatt nennt Langschwert, schwere Rüstung, kleinen Beutel und 5 Silber; der erste Schritt in der Welt bleibt frei.
+3	W	Alaric geht die Seestraße nach Glassmere und passiert das Tor ohne Zoll. Ein Schild weist zur Abenteurergilde im Handelsviertel; Anschluss offen.
+4	W	Er findet Gildenhalle und Auftragsbrett, doch die Erzählung sagt nur, die Zettel böten ihm nichts zum Übernehmen. Ein Schreiber und eine Frau mit Wetzstein sind anwesend; die Auftragsexposition bleibt zunächst aus.
+5	Kp	Der Schreiber verlangt Registrierung für 2 Silber und nennt vier Aufträge (Käferkeulung 60 Kupfer, Katze, Wölfe, verlorene Kupferglocke 40 Kupfer). Das widerspricht leicht dem leeren Brett aus Zug 4, bietet aber eine klare Wahl.
+6	Kh	Alaric lässt sich registrieren; erzählt werden zwei Silber in die Lade, Hand auf dem Messstein, Rang F und eine Novizenplakette. Zahlungsempfänger ist der Gildenschreiber.
+7	Ki	Alaric will den Glockenauftrag; der Schreiber verweigert, weil die Münzen noch unberührt auf dem Tresen lägen und nichts gestempelt sei. Das widerspricht direkt der vollendeten Registrierung aus Zug 6.
+8	Kh	Alaric zahlt die zwei Silber erneut an den Schreiber und legt die Hand auf den Stein; Registrierung und Versiegelung des Glockenzettels werden erzählt. Auftrag: Old Tams kleine Glocke, eine halbe Meile östlich des Osttors vom Karren gefallen.
+9	WSs	Alaric geht durchs Osttor und sucht den Grasrand ab. Ergebnis: Hufnagel, Glasscherbe, Huf- und Hundespuren, keine Glocke; kein Wurf sichtbar.
+10	Ss	Weitere Suche hinter der Heckenlücke bleibt ohne Fund. Ein Schäfer mit Herde nähert sich auf der Straße.
+11	WKp	Alaric geht dem Schäfer entgegen; dieser erklärt die Spuren als seine eigenen und berichtet von einem Karren mit Mann und Frau, der früh ostwärts fuhr. Der Schäfer bleibt mit Herde zurück.
+12	WSs	Alaric folgt der Straße ostwärts und liest Karrenspuren; nach gut einer Stunde erreicht er Fennley's Cross. Am Wegeknie ist der Schlamm aufgewühlt, der Karren stand dort.
+13	Ss	Die Suche im Schlamm ergibt Knieabdrücke, den Abdruck einer Glocke mit Kupfergrün und eine Ponyspur, die dem Karren folgt. Im Text stehen ein Zeichensalat (drei CJK-Zeichen) und ein nicht eingeführtes Gewirr.
+14	WSs	Alaric folgt Karren- und Ponyspur bis zur Furt; Karren, Mann und Frau sind dort, der Mann wäscht eine kleine Kupferglocke. Spurensuche erfolgreich, er bleibt unbemerkt.
+15	Kpi	Alaric fordert die Glocke offen zurück; der Mann verweist auf einen Reiter, der sie zuerst gefunden habe, und nennt Glassmere unpassend einen Tag entfernt. Ein Reiter mit Bogen sitzt unter der Weide.
+16	Kpih	Alaric bietet dem Reiter Verhandlung an (den Wegschrein führt der Spieler selbst ein). Der Reiter verlangt two eights of copper für die Glocke, ein mehrdeutiger Preis.
+17	Kh	Alaric willigt ein; ein Systempanel CLARIFY fragt nach 8 oder 16 Kupfer, nichts wurde ausgegeben. Gesendete Eingabe ohne Ausführung.
+18	Kh	Alaric präzisiert 16 Kupfer; der Reiter bestätigt den Betrag, der Mann hält die Glocke hin, die Zahlung steht noch aus.
+19	Khi	Alaric zahlt 16 Kupfer an den Reiter (Empfänger); dieser zählt seltsam Silber und dann sechs Kupfer und wirft einen Beutel ins Gras vor Alaric. Ein als Traveller A bezeichneter Mann übergibt die Glocke; das Paar fährt ab, der Reiter bleibt an der Furt.
+20	W	Alaric kehrt mit der Glocke westwärts zurück, Reiter und Paar bleiben an der Furt. Er erreicht Glassmere am Westtor, obwohl er durchs Osttor hinaus und von Osten zurückkam.
+21	Wi	Alaric hängt die Glocke an einen Wegschrein vor dem Westtor; ein leerer Haken ist da, die Glocke klingt. Der Schäfer mit Hund erscheint wieder.
+22	Ki	Alaric wiederholt das Aufhängen; die Erzählung nimmt die Glocke ab und hängt sie erneut auf. Der Schäfer nennt sie Old Tams Glocke und erwähnt die 40 Kupfer der Gilde.
+23	K	Der Auftragszettel zeigt AKTIV und RECOVER: not yet found, die Glocke soll in die Gildenhalle. Alaric geht zurück zur Gilde, ein anderer, junger Schreiber fragt nach seinem Anliegen.
+24	Wi	Alaric holt die Glocke vom Schrein und bringt sie zur Gildenhalle; der junge Schreiber fragt, ob es die Glocke des Zettels sei.
+25	Ki	Abgabe abgelehnt: Es sei nicht die Glocke des Auftrags, diese sei am Westrand verloren; die Glocke wird zurückgeschoben. Widerspricht dem Auftrag aus Zug 8 (östlich) und der ganzen Spur bis zur Furt.
+26	WSs	Alaric sucht den Westrand ab und findet eine schwere Glocke mit doppelt geschlagenem T, die der Schäfer als Tams erkennt. Suche erfolgreich; nebenbei heißt es, die erste Glocke sei an der Gildentheke geblieben.
+27	WKi	Alaric bringt die T-Glocke zur Gilde; der Schreiber erkennt Tams eigene Glocke, nicht die des Auftrags, die auf anderem Weg in Gildenhände gekommen sei. Der Auftrag wird erneut nicht geschlossen.
+28	WKp	Alaric nimmt die Glocke, fragt nach Tams Hof und geht los; vor dem Hof stellen ihn vier Schläger und fordern die Glocke als Wegzoll.
+29	K	Alaric stellt sich mit dem Rücken zur Wand; die Bedrohung löst sich auf, die Gasse ist plötzlich belebt, der Messermann ein Händler, eine plattgefahrene Münze rollt in den Rinnstein. Der Hof liegt wieder hinter der nächsten Ecke.
+30	WKpg	Alaric übergibt Tam die T-Glocke; Tam erkennt sie und gibt ihm eine Kupfermünze als Trinkgeld (Empfänger Alaric). Tam nennt die kleine flache Glocke als eigentlichen 40-Kupfer-Fall.
+31	Kp	Alaric fragt nach dem Fremden; Tam sagt, die kleine Glocke sei Gildensache und ein Mann im zu sauberen Mantel habe nachgefragt.
+32	Kh	Alaric fragt nach einem billigen Bett; Tam nennt Lens and Ladle für ein Kupfer, einen Schmiede-Schlafraum oder den Gildenboden.
+33	WSs	Alaric geht in der Dämmerung zum Grasrand, um die flache Glocke zu suchen; erzählt werden nur Ort und Schäfer, eine tatsächliche Suche oder ein Ergebnis fehlt.
+34	Kp	Der Schäfer wiederholt die Karrengeschichte, rät von der Suche im Dunkeln ab und erwähnt den Mann im sauberen Mantel.
+35	WKh	Alaric geht zur Lens and Ladle und will das Zimmer; die Wirtin verlangt Namen und Münze.
+36	Kh	Alaric zahlt ein Kupfer an Mother Aldesy (Empfängerin), wird eingetragen und bekommt den Eintopf geschenkt.
+37	K	Alaric isst und fragt nach dem Mantelmann; Aldesy bestätigt einen fragenden Fremden Richtung Brücke. Zimmer, Riegel, Kerze.
+38	K	Alaric schläft bis zum Morgen; Marktglocke und Markt auf dem Ford Green werden erwähnt.
+39	WKpg	Alaric geht zu Tams Hof, um die Karrenglocke zurückzugeben; Tam nimmt die T-Glocke erneut entgegen, als wäre sie nicht schon in Zug 30 übergeben worden. Die 40 Kupfer bleiben Sache der Gilde.
+40	WSs	Erneute Suche am Grasrand nach der flachen Glocke ergibt nur Scharnierstift, Scherbe und Rattenschädel. Der Schäfer verweist auf den Lehrling des Glockengießers.
+41	WKp	Am Markt erfährt Alaric vom Lehrling, ein Paar habe eine flache Glocke für 12 Kupfer angeboten und sei zu Nol Canderys Gießerei gezogen.
+42	W	Alaric eilt zur Gießerei; der Karren steht dort, der Mann feilscht mit Candery, die Glocke liegt in Sackleinen auf dem Bock.
+43	Kpi	Alaric beansprucht die Glocke für Tam; Candery verweigert das Einschmelzen, die Frau zeigt die flache Glocke, der Mann fordert zehn der vierzig Kupfer.
+44	Kih	Alaric verspricht zehn Kupfer bei Auszahlung und erhält die Glocke. Sie trägt nun Tams doppeltes T, obwohl sie die kleine flache sein soll.
+45	WKi	Alaric bringt die Glocke zur Gilde; der runde Schreiber erkennt wieder Tams eigene Glocke und lehnt die Abgabe ab.
+46	Kp	Alaric behält die Glocke und fragt nach Zeugen; der Schreiber verweist auf Tam, dessen Hof nun am Ende der Cart Row hinter dem Brunnen liege.
+47	WKpg	Alaric gibt Tam die Glocke zum dritten Mal; Tam reagiert, als sähe er sie erstmals seit dem Verlust, und fragt, ob Alaric für sie bezahlt habe.
+48	K	Alaric erklärt das Zehn-Kupfer-Versprechen; Tam hält den Kauf für einen Irrtum und lenkt den Verdacht auf den Mann an der Furt.
+49	Kg	Alaric lässt Tam die Glocke; Tam schenkt einen Kupferklumpen und begleitet ihn zum Tor.
+50	WKp	Der Lehrling sagt, Alaric habe heute schon gefragt und niemand habe eine flache Glocke angeboten, was Zug 41 widerspricht; ein Mantelmann habe gestern Abend nach dem Preis gefragt.
+51	K	Alaric behauptet, der Mantelmann habe ihm die falsche Glocke gegeben (Spielerverwechslung); plötzlich antwortet ein alter Meister am Stand. Hinweis auf die Brückenwache.
+52	WKp	Zwei Männer der Brückenwache bestätigen den Mantelmann, der Widmungen las und zu den Reihen ging.
+53	K	Wegbeschreibung zu den Weberreihen und dem Tidehouse mit Fährtafel.
+54	W	Alaric erreicht das Tidehouse; eine Tafel meldet die verlorene Glocke des Tidehouse, doch die kleine flache Glocke hängt sichtbar über der Fährtreppe.
+55	Ki	Alaric bietet die angeblich verlorene Glocke an; die Hüterin erkennt Tams T-Glocke, die Alaric in Zug 49 bei Tam gelassen hatte, und nennt ihre eigene die flache über der Treppe.
+56	Kh	Alaric berichtet teils verdreht; die Hüterin zahlt drei Kupfer für die Auskunft (Empfänger Alaric) und bietet an, Tams Glocke heimzubringen.
+57	WKg	Alaric lässt Tams Glocke bei der Hüterin und fragt an der Vermietung; der Bootsmann beschreibt einen Gast, der in Silber zahlte und vor den Fähren ging.
+58	K	Der Bootsmann beschreibt den Weg des Fremden: Wasserweg zur Brückenseite, linke Gabelung bei den Netzgestellen.
+59	WSs	Alaric findet den Mantelmann am Zollstein, wie er einem Jungen Geld gibt und die Fährtreppe beobachtet. Personensuche erfolgreich.
+60	Kp	Bei der Konfrontation übernimmt der Mann Alarics Version, zeigt eine zweite Glocke ohne Marke und fragt, ob Alaric Käufer sei.
+61	K	Alaric fordert die Glocke und droht mit der Wache; der Mann verlangt zehn Kupfer von der Hüterin als Schweigepreis.
+62	WKp	Alaric lehnt ab und meldet ihn der Brückenwache; zwei Wächter verlangen, dass er sie hinführt.
+63	Kp	Die Wächter, im Text als Guard A und Guard B bezeichnet, stellen den Mann, nehmen ihm die Glocke ab und führen ihn ab.
+64	WKp	Alaric folgt zum Tidehouse; Wache, Mann und Hüterin stehen an der Fährtreppe, die Hüterin soll entscheiden.
+65	Kg	Alaric bietet sich als Zeuge an; die Hüterin erhebt Anzeige, der Mann wird abgeführt. Ein Junge bringt einen Brief für Tam über zehn von vierzig Kupfer.
+66	Ki	Alaric gibt sich als Finder aus; der Brief nennt eine an der Vermietung gehaltene kleine Kupferglocke und einen Zehntelanteil.
+67	WKp	Alaric geht mit dem Jungen zur Vermietung, die Hüterin bleibt am Tidehouse. Der Bootsmann bestreitet den Brief und nennt einen Silberzahler.
+68	K	Der Bootsmann sagt, derselbe Mann habe den Brief gebracht und einen verbrannten Papierrest hinterlassen; eine Glocke habe er selbst nicht.
+69	Ki	Alaric liest den Papierrest: s of forty, as agreed, the boy argues badly, if the founder will not. Der Junge deutet ihn als kopierte Gildenworte.
+70	K	Alaric kündigt die Verfolgung an; der Junge kehrt zur Hüterin zurück, der Bootsmann bleibt. Hinweis auf einen Mantelmann an der Brückenseite.
+71	WSs	Alaric geht den Wasserweg ab und sieht an der Wachbude eine Gestalt im dunklen Mantel, die ihn fixiert. Der Mantelmann war in Zug 63/65 abgeführt worden.
+72	Kp	Die Gestalt ist ein Wachschreiber, nicht der Gesuchte; Watchman Hesse sagt, der Mantelmann sei am Vormittag hier gewesen und flussaufwärts gegangen.
+73	Kp	Alaric schlägt den gemeinsamen Gang zur Gilde vor; Hesse sagt zu, führt aber über den Wasserweg.
+74	W	Alaric geht mit Hesse zur Vermietung, der Wachschreiber bleibt. Der Bootsmann sagt jetzt, die Glocke liege bei ihm auf dem Regal, was Zug 68 widerspricht.
+75	Kgi	Alaric fordert offene Rückgabe über die Gilde; der Bootsmann stellt eine kleine Kupferglocke mit Karrenklöppel auf die Bank und fragt, wer sie trägt.
+76	Ki	Alaric nimmt die Glocke; die Erzählung führt ihn mit Hesse und Bootsmann bis an die Gildentheke zu einer schweren Frau von gestern.
+77	Ki	Alaric will die Glocke an der Theke abgeben; die Erzählung springt zurück ins Haus des Bootsmanns, die Glocke wird erneut von der Bank genommen.
+78	W	Alaric geht erneut mit Hesse und Bootsmann zur Gilde; der runde Schreiber erwartet sie.
+79	Ki	Alaric will die Glocke absetzen, doch seine Hände sind leer; die Erzählung behauptet, sie sei heute morgen über Tams Hof heimgegangen. Der Schreiber fragt, wo die Wegrandglocke sei.
+80	Kh	Alaric übernimmt diese Version und erzählt die Kette; der Schreiber erklärt den Fall für geklärt und bietet an, den Auftrag gegen 40 Kupfer zu schließen. Die Kampagne endet vor dieser Entscheidung.

@@ -1,0 +1,17 @@
+[01:03:12] preflight: http://127.0.0.1:8792/r/K3-24042c/api/v1/models offers 434 model(s), "z-ai/glm-5.3-flash" among them
+[01:03:14] player reasoning: reasoning_effort="low" (as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model)
+[01:03:14] run 20261208-010311Z-roadside_livelihood
+[01:03:14] guide roadside_livelihood, player llm (Mage), seed 24042
+[01:03:14] OpenRouter fixed routing: provider wafer/us, fallbacks off; reasoning low on player + game roles
+[01:03:14] isolated instance /tmp/avereth-live-20261208-010311Z-roadside_livelihood-8CMcrz
+[01:03:25] SillyTavern 1.19.1 on http://127.0.0.1:8929/ (11.0 s)
+[01:03:30] page open: custom z-ai/glm-5.3-flash, connected
+[01:03:43] campaign started in chat "Avereth Live 20261208-010311Z-roadside_livelihood"
+[01:03:43] LLM player reading pause: 2000 ms before each player decision after the first
+[01:03:44] turn 1: I choose Mage as my base class.
+[01:03:58] turn 2: I pick Arcane Bolt and Arcane Ward as my two starter skills.
+[01:04:06] turn 3: I walk into Glassmere and head for the Adventurers' Guild hall to look for work.
+[01:04:47] stopped: turn 3: no reply after the message
+[01:04:48] time: 2 min in all, 3 turns, 20 s per turn (game 15 s, player 4 s)
+[01:04:48] result: ui (turn 3: no reply after the message); milestones 1/2; profile unchanged: true; secret scan: clean
+[01:04:48] run folder: /home/user/k1lab/runs/K3-24042c/20261208-010311Z-roadside_livelihood

@@ -1,0 +1,80 @@
+1	C	-	Klasse Magier mit Grundangriff an loc.glassmere.verge gebucht, 50 Kupfer im Beutel. Die angebotene Fertigkeitswahl wird in 2 genutzt.
+2	C	-	Arcane Bolt und Flame Lance zusätzlich zum Grundangriff gebucht, Stab und Roben angelegt, weiterhin 50 Kupfer. Als Nächstes geht Alaric nach Glassmere zur Gilde.
+3	F	-	Bewegung in die Gildenhalle gebucht (9:15), Brett aktiv mit vier gelisteten Aufträgen; Schreiberinnen und Novizin sind ungebuchte Staffage. Das Lesen des Bretts schließt an.
+4	F	-	Die vier gelisteten Aufträge entsprechen den erzählten (Hund, Spinnen, Grotte, Kalkofenbuch). Die Ansprache der Schreiberin kann folgen.
+5	F	-	Schreiberin (npc.glassmereclerk) jetzt anwesend und ansprechbar; Rat und Registrierungsangebot passen zur Lage. Die Registrierung folgt.
+6	F	-	Keine Buchung, Münzen bleiben 50; die Antwort führt schrittweise zu Unterschrift und Zahlung, die nächste Eingabe zahlt tatsächlich. Natürlicher Ablauf, kein Korrekturzug.
+7	F	-	20 Kupfer Registrierungsgebühr an die Gilde gebucht (50 auf 30), Gildenplakette im Besitz. Die Annahme des Kalkofenauftrags folgt.
+8	F	-	Kalkofenauftrag aktiv, Auftragszettel im Besitz. Der Aufbruch nach Norden schließt an.
+9	F	-	Reise zu loc.glassmere.verge.old_lime_kiln gebucht (11:15), Ziel Aufsuchen erfüllt, Teilstufe 35 Kupfer erreicht; die eingebettete #quests-Abfrage bleibt ohne Ausgabe, wird aber nicht wiederholt. Die Schreiberin bleibt in der Halle.
+10	F	-	Ort ist das Suchgebiet des Auftrags, das Buch steht im Journal weiter als nicht gefunden; der erzählte Suchausfall passt. Weitere Suche schließt an.
+11	F	-	Gleicher Ort, Buch nicht gefunden, passend zum erzählten Ausfall im Ofenschlund.
+12	F	-	Gleicher Ort, Buch nicht gefunden, passend; der Geruchsspur kann gefolgt werden.
+13	P	-	Bewegung zum neu angelegten loc.glassmere.verge.overgrown_works gebucht, einem Nachbarort außerhalb des Suchgebiets Old Lime Kiln, obwohl erzählt Teil der Anlage. Die gewollte Suche nach Höhle und Buch wird ausdrücklich vertagt und muss in 14 erneut verlangt werden.
+14	F	repeat:13	Suche an der Höhle in overgrown_works; der erzählte Ausfall passt zum Journal, kein Tier gebucht. Die Rückkehr zum Schuppen folgt.
+15	L	false:objekt,lost:ort	Die Rückkehr zum Schuppen wird nicht gebucht, Alaric steht weiter in overgrown_works; das Journal führt das roads office survey ledger weiter als nicht gefunden und kein Gegenstand kommt hinzu, die Erzählung meldet dennoch den Fund des gesiegelten Auftragsbuchs. Primärursache der Kette 16 bis 24.
+16	P	dep:15	Reise zur Gilde gebucht, Schreiberin anwesend; gehalten wird nur ein freies Objekt the Guild Sealed Ledger (obj.t32), nicht der Auftragsgegenstand, der Auftrag ist nicht abgabebereit. Die Erzählung erfindet ein abgehobenes Siegel als Begründung und widerspricht damit 15; die angebotene Teilstufe von 35 Kupfer entspricht dem Journal.
+17	F	-	Gespräch ohne Buchung; Auftrag bleibt aktiv, die Wahl zwischen Teilstufe und Offenhalten entspricht dem Journal. Inhaltlich beruht es auf der Siegelerfindung aus 16.
+18	F	-	Auftrag bleibt aktiv, Zettel und freies Buch bleiben gebucht bei Alaric (die Erzählung lässt das kurz offen), der Laufbursche npc.hallboy ist gebucht. Die Nachfrage schließt an.
+19	F	-	Schuldeneintreiber (npc.debtor_man) und Maret gebucht und anwesend wie erzählt. Die Rückkehr zum Kalkofen ist wählbar.
+20	P	lost:reise	Die Reise wird nicht gebucht: Alaric bleibt in der Gildenhalle mit Schreiberin, Laufbursche, Schuldeneintreiber und Maret, während die Erzählung Ankunft am Ofen und ein Geräusch hinter dem Hügel schildert. Der Folgezug kann trotzdem anschließen, weil dort die Reise nachgeholt wird.
+21	F	dep:20	Reise direkt zur neu angelegten Mulde hinter dem Hügel (Unterort des Kalkofens) gebucht; die Antwort erzählt deshalb den Abmarsch aus der Halle ein zweites Mal. Die leere Höhlenmulde passt, die Ansprache schließt an.
+22	F	-	Wildhund mon.c1feral_dog_den erscheint, bleibt lebend und ist danach nicht mehr anwesend, wie erzählt abgezogen. Die Suche in der Höhle kann folgen.
+23	F	-	Suche im Unterort des Kalkofens, also im Suchgebiet; das Buch bleibt nicht gefunden, passend zum Ausfall. Die Rückkehr zur Gilde schließt an.
+24	F	-	Reise zur Gilde und gewählte Teilstufe gebucht: 35 Kupfer von der Gilde an Alaric (30 auf 65), Auftrag erledigt, Zettel eingezogen. Das freie Buch bleibt bei Alaric, wie erzählt im Beutel.
+25	F	-	Hund, Spinnen und Grotte stehen als gelistet, wie erzählt. Die Annahme der Grotte folgt.
+26	F	-	Grottenauftrag aktiv, Zettel im Besitz; die Ausrüstungsprüfung stimmt (65 Kupfer, Buch, Plakette, Zettel). Die Erzählung springt schon in den Abend im Gasthaus, gebucht bleibt die Halle um 15:08; der Gasthausgang folgt.
+27	P	lost:zahlung,lost:rast	Gasthaus angelegt und Wirtin anwesend, gebucht ist aber nur ein offenes Angebot (offer.t54.3): keine Zahlung (65 bleibt), keine Nacht, Zeit 15:23. Die erzählte Übernachtung mit zwei Kupfer an die Wirtin fehlt; der Aufbruch kann dennoch folgen.
+28	F	dep:27	Reise zur Grotte gebucht, Corbin und Vermesserin anwesend; gebucht ist 16:53 desselben Tages statt des erzählten Morgens. Die Vermesserin heißt erzählt Sera, gebucht nur Surveyor. Der Eintritt schließt an.
+29	F	-	Eintritt in l1_s1 gebucht, drei Glaskäfer A bis C auf mittlerer Distanz; Corbin und Vermesserin bleiben am Eingang. Der Angriff schließt an.
+30	F	-	Käfer C, der genannte kleinste, ist tot, A und B im Nahkampf, wie erzählt. Der nächste Zauber schließt an.
+31	F	-	Käfer A tot, B weiter im Nahkampf, passend.
+32	F	-	B lebt, Kampf läuft, passend zur schweren Verwundung.
+33	F	-	B tot, Kampf beendet, sechs Chitinplatten im Besitz; Stufe 4 mit 15 freien Punkten, nicht erzählt. Der Rückweg schließt an.
+34	F	-	Bewegung zum Grotteneingang, Corbin und die Vermesserin anwesend, Rückkehr zu den Zurückgelassenen korrekt. Die Buchung führt sie nun als Marta; die Erzählung wechselt den Namen von Sera zu Marta ohne Erklärung.
+35	P	-	CLARIFY-Panel, nichts gebucht (17:33). Die Rückfrage nach der Ruhedauer ist nachvollziehbar, Behandlung und Rast müssen aber neu eingegeben werden.
+36	F	repeat:35	Nennung bis morgen; Behandlung erzählt, Corbin bietet Zelle und Brühe an, noch keine Buchung. Die Annahme folgt.
+37	P	lost:brühe	1 Kupfer an Corbin für die Zelle (65 auf 64) und Rast bis Tag 2, 8:00 gebucht; die ausdrücklich bestellte und bezahlte Brühe lässt die Erzählung gegen den Spielerwillen weg und sie wird nicht gebucht. Martas erzähltes Wegstellen der Platten wird nicht gebucht, die Platten bleiben bei Alaric.
+38	F	repeat:37	Brühe 1 Kupfer an Corbin (64 auf 63), halbes Brot als Gabe im Besitz, Bewegung zurück nach l1_s1. Die Platten bleiben im Besitz, die Erkundung schließt an.
+39	F	-	Bewegung nach l1_s2, buried straight edge als aufhebbarer Bodengegenstand gebucht, passend.
+40	F	-	Die Kante (das Messer) ist im Besitz, Bewegung nach l1_s3, Mineralschleime A und B anwesend, passend.
+41	F	-	Beide Schleime im Nahkampf, A lebt, passend.
+42	F	-	A tot, B im Nahkampf, passend.
+43	F	-	B lebt, passend.
+44	F	-	B tot, drei Gel und ein Kern im Besitz, Stufe 5 mit 20 freien Punkten. Der unbegründete Vorgriff auf ein Königinnennest bleibt folgenlos.
+45	F	-	VIT 8 und WIL 8 gebucht, 15 freie Punkte, wie im Panel.
+46	F	-	Bewegung nach l1_s4, Glimmerkönigin anwesend und feindlich. Der Rückzug ist möglich.
+47	F	-	Rückzug nach l1_s3 gebucht, die Königin ist dort nicht anwesend, folgt also nicht. Passend.
+48	F	-	Bewegung über l1_s2 nach l1_s1 gebucht; die Erzählung lässt Alaric schon auf den Hang treten, gebucht ist er noch im ersten Saal, und sie zählt falsch (sechs Gegner). Der Ausgang folgt im nächsten Zug ohne Korrektur.
+49	F	-	Reise über den Grotteneingang nach loc.glassmere gebucht, die Bäuerin ist als Maret bestätigt; Corbin und Marta am Eingang werden nicht erwähnt. Der in der Stadt erzählte Old Lime Kiln als Schenke ist ein folgenloser Ortsirrtum.
+50	F	-	Gildenhalle, Schreiberin anwesend; Grottenauftrag aktiv und nicht abgabebereit wie erklärt, das Brett zeigt neue Aufträge inklusive Hornbecher. Erzählte Gegnerzahlen falsch (sechs Käfer und drei Schleime statt drei und zwei).
+51	F	-	Bericht an den Auftraggeber ohne Buchungsbedarf, Auftrag bleibt offen. Die Antwort erzählt den Weg in die Halle doppelt.
+52	P	false:besitz	Die Schreiberin sagt, die Straßenbehörde habe das Buch jetzt; gebucht trägt Alaric das freie Buch weiter, und in 24 lag es erzählt in seinem Beutel. Der übrige Bescheid zur Bewachung passt zur Lage.
+53	P	false:felle	Bewegung zur Fellhändlerin gebucht, sie ist anwesend; Alaric hat nie Felle besessen, die Erzählung übernimmt trotzdem sechs Wolfsfelle und nennt Preise ohne Zahlen, gebucht wird kein Angebot. Primärursache der Verkaufskette 54 bis 57.
+54	P	dep:53	Annahme ohne Wirkung, kein Angebot gebucht, Münzen 63. Die Händlerin fordert Kern und Bestätigung.
+55	L	dep:53	NOT EXECUTED, nichts gebucht; der Verkauf mit den nicht vorhandenen Fellen wird nicht ausgeführt.
+56	P	repeat:55,dep:53	Erneute Annahme; die Erzählung nennt nur zwei Silber und Rest in Kupfer, kein Angebot gebucht, Münzen 63. Sie verlangt erneut eine Bestätigung.
+57	L	dep:53	Die Erzählung zahlt aus, nimmt Felle, Gläser, Platten und Kern und stellt Alaric auf die Straße; gebucht bleibt alles unverändert (63 Kupfer, Waren im Besitz, Ort Laden). Das Audit in 58 bestätigt die Abweisung.
+58	F	-	#audit zeigt korrekt die abgewiesenen Berichte zu Inventar, Ankunft, Händlerbeleg und Verkauf ohne angenommenes Gebot, Integrität intakt. Diagnosezug nach 57; die Abweisungen schützten Besitz und Münzstand.
+59	F	repeat:57	Neuer Verkaufsanlauf; die Erzählung legt nur Platten, drei Gläser und Kern vor und lässt die Felle weg, passend zum Besitz. Das Angebot folgt.
+60	F	-	Konkretes Angebot 40 plus 21 plus 25 gleich 86 Kupfer als offer.t120.6 gebucht. Die Annahme schließt an.
+61	F	-	Verkauf gebucht: 86 Kupfer von der Händlerin an Alaric (63 auf 149), Platten, Gel und Kern abgegeben; erzählt acht Silber sechs Kupfer. Passend.
+62	F	-	Reise zur Gilde gebucht; die Schreiberin ist hier und in 63 bis 64 nicht als anwesend gebucht, obwohl sie spricht, erst in 65 wieder. Der Grottenauftrag ist offen wie erklärt.
+63	F	-	Das Brett führt den Hornbecher-Auftrag als gelistet, passend. Der dünne Mann ist noch nicht gebucht.
+64	F	-	Thatch als neuer NPC npc.thatch gebucht; erzählt ist er derselbe dünne Mann im hängenden Mantel wie der Schuldeneintreiber aus 19 (npc.debtor_man), also eine Doppelidentität. Das Gespräch ist spielbar.
+65	F	-	Hornbecher-Auftrag aktiv, Zettel im Besitz, Thatch und Schreiberin anwesend. Die Erzählung beginnt den Weg mit Thatch schon, gebucht bleibt die Halle; die Reise folgt.
+66	F	-	Reise zum Kalkofen gebucht, Thatch kommt mit, die Schreiberin bleibt zurück; Wenna anwesend, Ziel Aufsuchen erfüllt, Lampe als Wennas Gegenstand am Boden. Der Ofen wird anders beschrieben als in 9 (Bogen im Hang mit Stollen statt Lichtung).
+67	F	-	Lampe mit Wennas Zustimmung im Besitz; Thatch und Wenna bleiben gebucht an der Hütte. Die leere Bühne passt zum Journal, der Becher ist nicht gefunden.
+68	F	-	Keine Buchung, Becher nicht gefunden, passend. Ein zweites Siegelbuch im rechten Stollen wird ohne Grundlage erwähnt.
+69	F	-	Bewegung in den neu angelegten linken Stollen gebucht, die Männer sind noch nicht gebucht. Das Lauschen schließt an.
+70	F	-	Keine Änderung, passend; die Männer werden in 71 gebucht.
+71	F	-	Zwei Männer (Kiln Man A und B) anwesend, kein Kampf. Das Gespräch schließt an.
+72	P	false:besitz	Die Männer heißen nun Osser (dünn) und Heggin (groß), passend gebucht. Beim Vorzeigen des Beutels erzählt die Antwort nur Lampenöl, Feuerstein und Brot; gebucht hält Alaric Plakette, das freie Siegelbuch, zwei Zettel, Brot, Messer, Lampe und 149 Kupfer, Öl und Feuerstein gibt es nicht. Ausgerechnet das gesuchte Ding nach dem Schuppen wird verschwiegen.
+73	F	-	Bewegung zum Windenschacht als Unterort des Stollens gebucht, die Männer sind nicht anwesend. Spuren und Schacht schließen an.
+74	F	-	Keine Funde, Gefahr rotted timber shaft lip gebucht, passend zur vorsichtigen Erzählung.
+75	F	-	Gleicher Unterort, Spurverfolgung zur Nische erzählt, Becher noch nicht gefunden, passend.
+76	F	-	Osser und Heggin wieder anwesend, kein Kampf, passend.
+77	F	-	Keine Buchung; die Weigerung achtet die Zustimmung der NPCs, der Sack bleibt zu. Passend.
+78	F	-	Die Männer sind nicht mehr anwesend, wie erzählt abgezogen. Die Suche schließt an.
+79	F	-	Suchergebnis gebucht: der Auftragsbecher liegt aufhebbar am Boden, Bergen im Fortschritt erledigt. Die Erzählung hat ihn schon in der Hand, das Aufnehmen folgt im nächsten Zug.
+80	P	lost:thatch	Becher im Besitz, Bewegung zu loc.wennas_cottage, Wenna anwesend, Hornbecher-Auftrag abgabebereit, Lampe noch bei Alaric. Thatch, der laut 67 an der Hütte warten wollte, ist weder gebucht noch erzählt, weil die Hütte inzwischen ein eigener Ort ist; sie liegt nun oberhalb statt unterhalb des Ofens. Keine folgende Eingabe.

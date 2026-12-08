@@ -1,0 +1,32 @@
+openrouter-20261205-opt-reise/K1-seed287-explorativ/chat-completions.jsonl.xz	101	first	truncated	no-repair	stop
+openrouter-20261205-opt-reise/K1-seed287-explorativ/chat-completions.jsonl.xz	108	first	other	repair-ok	stop
+openrouter-20261205-opt-reise/K1-seed288-explorativ/chat-completions.jsonl.xz	16	first	other	repair-ok	stop
+openrouter-20261205-opt-reise/C2-seed290-abbruch145/chat-completions.jsonl.xz	139	first	truncated	repair-ok	stop
+openrouter-20261205-opt-reise/C2-seed289/chat-completions.jsonl.xz	99	first	other	repair-ok	stop
+openrouter-20261205-opt-reise/C2-seed289/chat-completions.jsonl.xz	115	first	truncated	no-repair	length
+openrouter-20261205-opt-reise/C2-seed289/chat-completions.jsonl.xz	154	first	truncated	repair-ok	stop
+openrouter-20261205-opt-reise/K2-seed289/chat-completions.jsonl.xz	50	first	other	repair-ok	stop
+openrouter-20261205-opt-reise/K2-seed289/chat-completions.jsonl.xz	121	repair	missing-closer-before-next-delta x1	no-repair	stop
+openrouter-20261204-abc-reisearchitektur/B-284-seed285/chat-completions.jsonl.gz	10	first	other	repair-ok	stop
+openrouter-20261204-abc-reisearchitektur/C-open-seed286/chat-completions.jsonl.gz	9	first	truncated	no-repair	stop
+openrouter-20261207-codex-ab-architektur/gegenprobe/A1-19015/chat-completions.jsonl.xz	16	first	missing-closer-before-next-delta x1	repair-ok	stop
+openrouter-20261207-codex-ab-architektur/folgeprobe/B1-19018-folge/chat-completions.jsonl.xz	46	first	other	repair-ok	stop
+openrouter-20261207-codex-ab-architektur/ausgang/B0-19014-r1/chat-completions.jsonl.xz	58	first	truncated	no-repair	stop
+openrouter-20261207-codex-ab-architektur/ausgang/B0-19015-r1/chat-completions.jsonl.xz	20	first	truncated	no-repair	stop
+openrouter-20261207-codex-ab-architektur/ausgang/A0-19014/chat-completions.jsonl.xz	63	first	other	repair-ok	stop
+openrouter-20261204-abc2-langlauf/A2-seed285/chat-completions.jsonl.xz	42	first	other	repair-ok	stop
+openrouter-20261204-abc2-langlauf/C2-seed286/chat-completions.jsonl.xz	18	first	other	repair-ok	stop
+openrouter-20261204-abc2-langlauf/CM-seed285/chat-completions.jsonl.xz	5	first	other	repair-ok	length
+openrouter-20261204-abc2-langlauf/CM-seed286/chat-completions.jsonl.xz	55	first	other	repair-ok	stop
+openrouter-20261204-abc2-langlauf/A2-seed286/chat-completions.jsonl.xz	72	first	other	repair-ok	stop
+lokal:A0-24041/chat-completions.jsonl.xz	3	first	other	repair-ok	stop
+lokal:A0-24041/chat-completions.jsonl.xz	16	first	missing-closer-before-next-delta x2	repair-identical-invalid	stop
+lokal:A0-24041/chat-completions.jsonl.xz	16	repair	missing-closer-before-next-delta x2	no-repair	stop
+lokal:A0-24042/chat-completions.jsonl.xz	59	first	missing-closer-before-next-delta x1	repair-ok	stop
+lokal:A0-24046/chat-completions.jsonl.xz	77	first	missing-closer-before-next-delta x2	repair-ok	stop
+lokal:K1-24041b/chat-completions.jsonl.xz	68	first	truncated	no-repair	length
+lokal:K2-24041/chat-completions.jsonl.xz	53	first	missing-closer-before-next-delta x1	repair-ok	stop
+lokal:K2-24049/chat-completions.jsonl.xz	64	first	truncated	no-repair	length
+lokal:K3-24049/chat-completions.jsonl.xz	8	first	other	repair-ok	stop
+lokal:K3-24049b/chat-completions.jsonl.xz	5	first	missing-closer-before-next-delta x1	repair-invalid	stop
+lokal:K3-24049b/chat-completions.jsonl.xz	5	repair	missing-closer-before-next-delta x1	no-repair	stop

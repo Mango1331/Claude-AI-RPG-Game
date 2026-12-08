@@ -1,0 +1,80 @@
+1	C	Alaric wählt den Krieger. Das Systempanel bestätigt die Klasse mit Basic Attack, nennt STR und VIT 6 und lässt genau zwei von sechs Kriegerfertigkeiten offen.
+2	C	Er wählt Heavy Slash und Guard. Das Abschlussblatt bestätigt beides auf P1, legt Langschwert und schwere Rüstung an und nennt einen kleinen Beutel mit 5 Silber; der erste Schritt in der Welt bleibt frei.
+3	W	Er geht die Straße nach Glassmere hinab und findet über eine Garküchenfrau die Gildenhalle in einer Seitengasse mit blauem Schild. Am Brett mit fünf Aushängen greift ein etwa zehnjähriger Junge nach seinem Münzbeutel, ein größerer Jugendlicher beobachtet von der Tür aus.
+4	Kp	Alaric hält die Hand über den Beutel und schickt den Jungen mit einer Warnung fort. Der Junge verschwindet zwischen den Jägern am Herd, der Jugendliche geht ohne Eile auf die Straße; der Beutel bleibt unberührt und das Brett ist frei.
+5	K	Er liest die fünf Aushänge: Goblins im Köhlerlager westlich (70 Kupfer), sechs Dock-Serpents in den Reusen südlich (75), ein einzelner Wolf an den Bleichwiesen unter den Wassertoren (30), Glimmerdeep Ebene 1 (50) und den Warden-Zettel zum Grenzstein an der Willowgate Ford, einen halben Tagesmarsch östlich (40). Der Schreiber zeigt zwei Finger: zwei Silber für den Eintrag ins Gildenbuch.
+6	Khp	Alaric zahlt dem Schreiber zwei Silber, unterschreibt und legt die Hand auf den Messkristall. Er wird als Novize mit Rang F eingetragen und erhält eine Eisenplakette, dazu den Rat, die Grotte zu meiden und den Warden-Zettel zweimal zu lesen.
+7	Kpi	Er nimmt den Wolfsauftrag an; der Schreiber stempelt ihn zweimal, nennt 30 Kupfer bei Abgabe und den Weg den Tuchgeruch entlang. Alaric steckt den noch leeren Auftragszettel ein.
+8	WSs	Er verlässt die Stadt durch die Wassertore und erreicht unterhalb des dritten Wehrs die Bleichwiesen. Drei Arbeiter (ältere Frau, breiter Mann mit Rührpaddel, Junge mit Stein) erwarten ihn; die Spurensuche selbst wird noch nicht ausgeführt, die Frau meldet den nächtlichen Raub eines Tuchballens in die Erlen.
+9	Kp	Die Frau nennt sich Marta und beschreibt den Pfad hinter der letzten Rahmenreihe; der Junge Ollin schildert den geduckten Gang des Tiers, der Paddelmann vermutet einen Bau hinter der Biegung. Marta bemerkt, dass man ihm als Novize allein schickt.
+10	WSs	Er folgt der Schleifspur in die Erlen, findet Pfotenabdrücke, den durchgekauten Tuchballen zwischen zwei Wurzeln und an der Biegung einen benutzten Bau unter einem Wurzelhügel. Suchergebnis: Spur und Bau gefunden, drinnen bewegt sich etwas.
+11	WKi	Er legt den Ballen auf eine Wurzel, zieht das Schwert und nähert sich langsam dem Baueingang. Er hört Atem, sieht graues Fell und schließlich zwei bernsteinfarbene Augen in Kniehöhe, die ihn fixieren.
+12	Wi	Die Eingabe wiederholt Annäherung und Schwertziehen fast wörtlich. Die Antwort setzt erneut an den Bleichwiesen an (Marta, Paddelmann und Ollin sehen ihn gehen), lässt ihn Spur und den noch unter einer Wurzel verkeilten Ballen erneut finden und endet stumm am Bau, ohne die Augen aus der vorigen Antwort.
+13	Kt	Er ruft den Wolf leise heraus. Ein sehr großer grau-brauner Wolf verlässt den Bau, stellt sich quer auf den Pfad und sammelt sich zum Sprung.
+14	Kt	Sein Hieb auf die Schulter geht ins Leere; der Wolf schnappt knapp an seinem Oberschenkel vorbei, landet hinter ihm und wendet.
+15	Kt	Er dreht sich und trifft die Flanke mit einer tiefen Wunde; der Wolf beißt ihm in Unterarm und Oberschenkel. Beide bluten, der Wolf steht noch.
+16	Kti	Heavy Slash trifft den Kopf, der Wolf stirbt halb im Bach. Fell und Fänge erscheinen ohne Handarbeit in seinem Gepäck, der Kadaver bleibt liegen, und das Siegel des Auftragszettels zeigt READY.
+17	WKhi	Er zieht den verkeilten Ballen unter der Wurzel hervor, schultert ihn und will zur Gildenhalle zurück. Auf halbem Weg versperren drei offenbar abgerichtete Wölfe die Straße, einer kaut an einem gleichen Tuchfetzen, der Leitwolf heult; Rückweg und Abgabe sind unterbrochen.
+18	W	Er weicht langsam mit erhobenem Schwert zurück zu den Bleichrahmen; die Wölfe folgen nicht. Vom Hang sieht er etwa ein Dutzend Arbeiter, eine Wachhütte mit Horn, und eine Frau ruft ihn an.
+19	Kpg	Er warnt vor den drei Wölfen, zeigt den Ballen und bittet um Hilfe oder einen Umweg. Marta erkennt das Tuch, ein Mann mit Schürze ordnet den Hof, und Marta bietet an, ihn über die Torstraße innerhalb der Mauer zu den Wächtern zu bringen; sie will den Bericht an die Gilde.
+20	WKgp	Er steigt zu Marta hinab, die ihn begleitet; die Wölfe treten auf der Straße zur Seite. Ortswechsel mit Person: Marta bringt ihn bis zum Torbogen, übergibt ihn einem alten Torwächter mit Hippe und kehrt zum Hof zurück; die Wölfe bleiben an der Straße zurück.
+21	Wp	Er geht die Torstraße zum Markt und betritt die Gildenhalle, nun als Schieferturm mit grüner Tür beschrieben. Eine grauhaarige Schreiberin mit Brille erkennt ihn als Wolfsauftragnehmer von heute Morgen und fragt nach Abgabe oder Papierkram.
+22	Khi	Er legt den Ballen auf den Tresen und gibt den READY-Zettel ab; die Schreiberin zahlt 30 Kupfer als drei Silberstücke aus und schließt den Auftrag. Seine Meldung über die drei Wölfe nimmt sie mit Martas Wort ins Register auf und verlangt seine Unterschrift.
+23	K	Er unterschreibt die Meldung; die Schreiberin erklärt die Weitergabe an die Wardens und wendet sich einem Bauern zu. Am Brett hängen vier Zettel unter der F-Schiene, einer schief.
+24	Ki	Er will einen verkeilten Ballen vom Boden nehmen und zu seinem legen; die Erzählung zieht einen zweiten Ballen hinter dem Schultergurt hervor, sodass er zwei Ballen trägt. Er liest Goblins (70), Serpents (75), Glimmerdeep (50) und Willowgate Ford (40).
+25	Ki	Er nimmt den Willowgate-Ford-Auftrag; die Schreiberin stempelt ihn, beschreibt die Furt nun als west- und südlich der Mauern und gibt Zettel und Abschrift. Nur Augenschein ist verlangt, umgestürzte Steine nicht aufrichten.
+26	W	Er geht durch die Wassertore, folgt der Furtstraße und erreicht Willowgate Ford. Der Grenzstein steht, neigt sich aber; am Fuß ist auf der Flussseite gegraben, ringsum Hufmatsch.
+27	SWKsh	Er untersucht Stein und Boden und findet eine Hebelkerbe, Abdrücke von mindestens zwei beschlagenen Pferden und ein leeres, sauber ausgestochenes Viereck im Boden. Suchergebnis positiv; er kehrt am selben Tag zurück, berichtet und erhält vier Silber für 40 Kupfer.
+28	K	Systembefehl #assign: WIL +2, INT +2, VIT +1 auf je 7; das Panel nennt noch 5 freie Punkte.
+29	Wh	Er dankt und sucht vor Einbruch der Dunkelheit eine günstige Herberge. Drei Angebote: Crooked Oar (Herdboden 1 Kupfer, Pritsche im Dachboden 6), Lens and Ladle (Bett mit Frühstück 2 Silber) und ein Kosthaus ohne Preis.
+30	Whp	Er nimmt im Crooked Oar eine Pritsche im Dachboden für sechs Kupfer, zahlt dem Wirt und schläft bis zum Morgen. Zahlungsempfänger ist der breite Wirt; die Erzählung führt bis zum Morgengrauen.
+31	Kh	Die Eingabe bittet erneut um die Pritsche für sechs Kupfer und Schlaf bis zum Morgen. Systempanel NOT EXECUTED: Planer gescheitert, keine Handlung, keine Zeit gebucht.
+32	WKh	Er steht auf, will an der Theke essen und zur Gildenhalle gehen. Der Wirt nennt Porridge mit Brot für drei Kupfer, Speck mit Ei für fünf, und wartet auf seine Wahl; kein Weg wird erzählt.
+33	WKh	Er bestellt Porridge und Brot für drei Kupfer und will danach zur Gilde. Der Wirt serviert und hält die Hand auf; Bezahlung, Essen und Weg bleiben offen.
+34	Kh	Er zahlt dem Wirt drei Kupfer und isst am Thekenende. Ein Engine-Hinweis hält fest, dass er im Crooked Oar bleibt und die Gilde nicht erreicht hat.
+35	Wp	Er gibt Brett und Krug zurück und geht zur Gildenhalle. Die Erzählung springt in den Abend (Lampen werden entzündet), und der Schreiber ist nun der graue, geduldige Mann von gestern mit Brille im Haar; ein Engine-Hinweis bestätigt die Ankunft.
+36	Kp	Er fragt nach geeigneten Aufträgen für einen Einzelnen. Der Schreiber erinnert sich an Wolf und Grenzstein und erklärt Goblins (70), Serpents (75) und Glimmerdeep (50) mit Risiken.
+37	Kpi	Er wählt die Dock-Serpents; der Schreiber erklärt Gelände, Ködermethode und Zahlung nur an der Gilde (75 Kupfer, sechs Tote) und übergibt den Zettel. Ein Engine-Hinweis bestätigt den angenommenen Auftrag.
+38	K	Er fragt nach einer Unterkunft nahe den Südflachen. Der Schreiber empfiehlt den Drowned Eel an den südlichen Wassertoren (Dachboden zwei Kupfer) und nennt das Lens and Ladle nur einen Kupfer teurer; er bleibt laut Engine an der Gilde.
+39	Whp	Er geht zum Drowned Eel und bittet die Wirtin um die Pritsche für zwei Kupfer. Die Wirtin lässt sich zwei Kupfer in die Hand zählen, weist auf die Leiter und fragt nach Eintopf.
+40	Kh	Er sagt ja zum Eintopf und nennt drei Kupfer insgesamt. Er zahlt einen Kupfer für die Schüssel; die Wirtin sagt, die Pritsche koste zwei, zahlbar jetzt oder morgen, und ein Engine-Hinweis meldet die Pritsche als gebucht, aber noch unbezahlt.
+41	Kph	Die zwei Kupfer für die Pritsche gehen nun über den Tresen. Er setzt sich zur Häuterin (Osric) und fragt nach Köder; sie empfiehlt frische Aalinnereien, die Wirtin ruft, die Reste seien für Gäste umsonst.
+42	Kh	Er fragt die Wirtin direkt nach dem Preis; sie bestätigt: umsonst, ein warmer Eimer am Morgen. Sie bietet an, ihm später die Häute abzukaufen.
+43	K	Er isst auf und schläft im Dachboden. Ein Ausrufer meldet, die Wardens würden die Rinne am dritten Markierungspfahl neu ausloten; bei Tagesanbruch steht der halbe Eimer Innereien bereit.
+44	K	Systembefehl #status: Stufe 3, HP 77/100, MP 64/84, STA 88/100, 5 freie Punkte, Ausrüstung unverändert.
+45	WKgi	Er holt den Eimer bei der Wirtin ab (sie gibt eine Schnur dazu und erinnert an das Horn) und geht durch die südlichen Wassertore auf die Flachen. Er erreicht Reusenlinie und dritten Pfahl; im Schilf gluckert etwas.
+46	WJs	Er bindet den Eimer an den Gürtel, watet zur ersten Reuse, streut Innereien und wartet. Ein grünlicher Schein zieht in der Tiefe vorbei, dann hebt sich sechs Schritt entfernt ein Serpent-Kopf aus dem Wasser.
+47	Kt	Sein Hieb trifft nur Wasser, weil der Kopf sechs Schritt entfernt ist; der Serpent taucht ab. Die Spielerabsicht scheitert an der Reichweite, die Lage bleibt offen.
+48	Js	Er streut Innereien vor die Stiefel und wartet still. Ein Serpent kommt von der Seite bis in Reichweite und spannt sich zum Biss.
+49	Kt	Der Serpent beißt in den Oberschenkel, gleichzeitig trennt sein Hieb den Kopf ab. Erstes von sechs Tieren tot.
+50	WHs	Er watet zur nächsten Reuse, streut Köder und wartet. Ein zweiter, längerer Serpent schwimmt zielstrebig auf ihn zu.
+51	Kt	Er hält den Schlag zurück, weil der Kopf außer Reichweite bleibt; der Serpent kreist im Abstand und liest den Köder.
+52	Hs	Er streut den Rest der Innereien vor die Stiefel und wartet. Der Serpent kreist enger, kommt in Reichweite und schlägt zu.
+53	Kt	Sein Hieb trifft tief am Kieferansatz, die Zähne reißen seinen Oberschenkel; der Serpent liegt sterbend, atmet aber noch.
+54	Kt	Er tötet Dock Serpent B mit Basic Attack. Die Erzählung spricht nun von Regen und Nacht, die Zählung zwei von sechs liegt ungefragt im Gepäck.
+55	KSHsi	Er zieht sechs Fänge (drei je Tier) und packt sie ein, Häute bleiben laut Text im Flachwasser, laut anderem Satz im Pack. Er durchkämmt lange das Schilf nach dem Gluckern; Suchergebnis: nichts gefunden.
+56	Hs	Er stellt sich neben die toten Tiere und wartet fast eine Stunde. Ein dritter Serpent kommt genau aus dem durchsuchten Schilf.
+57	Kt	Sein Hieb geht ins Leere, die Gezeitenrinne trennt ihn vom Kopf; der Serpent wartet am Schilfrand.
+58	WKt	Er watet heran; der Serpent beißt Unterarm und Hüfte, er schlägt ihm eine Halswunde. Beide bluten, der Serpent sammelt sich.
+59	Kti	Heavy Slash durch die Halswunde tötet Serpent C. Haut und ein Fang landen von selbst im Beutel; es heißt, eine Stunde vor Tagesanbruch, drei Tote liegen um ihn.
+60	K	Systembefehl #assign: STR +3 auf 9, VIT +2 auf 9; noch 5 freie Punkte.
+61	WKpi	Er zieht die drei Kadaver über die Flutlinie und geht zur Wirtin zurück, um die Innereien für den Morgen zu holen. Er erreicht ein Gehöft mit Stall und Hund; eine Frau mit Laterne empfängt ihn, bietet Kessel und Verband an und verweist auf Innereifässer im Stall.
+62	Kg	Er dankt, nimmt Verband und Stuhl am Kessel an. Sie verbindet den Arm, näht die Hüfte, gibt Kräutersud, Brot und Schmalz und bietet die Pritsche über dem Ofen an.
+63	Kg	Er isst, trinkt und schläft auf der Pritsche. Am Morgen sind die Wunden erstaunlich verheilt; sie gibt einen halben Eimer Innereien, bietet einen Kahn am Anleger an und will Häute ehrlich kaufen.
+64	WHsgi	Er nimmt den Eimer und fährt mit dem Kahn hinaus, die Frau stößt ab und bleibt zurück. Er streut Köder, sieht die drei Kadaver auf der Bank und entdeckt den verlassenen Warden-Kahn mit Hellem im Schilf.
+65	WSs	Er rudert zum Warden-Kahn: zerrissener Wardenumhang, eingeklemmte Tasche, straffe Leine in die Tiefe, Blutgeruch und vier Kratzspuren. Suchergebnis positiv; in der tiefen Rinne zieht eine V-Welle heran und verschwindet.
+66	WHs	Er stakt leise zurück in die Schilfreihen und zieht weiter nordwärts. Hinter der fünften Reuse taucht ein schiefergrauer Serpent mit Hechtaugen auf und schlägt nach dem Heck.
+67	Kt	Er schlägt mit dem Ruder auf den Kiefer; der Serpent taucht ab, kommt am Bug wieder hoch und wartet. Fern ertönt ein einzelnes Horn.
+68	Kt	Er wartet mit erhobenem Ruder, doch der Serpent kommt nicht in Reichweite und verschwindet. Ein zweites einzelnes Horn ertönt.
+69	Hs	Er schüttet die gesamten Innereien vom Heck; der Serpent frisst bis an die Bordwand und liegt in Reichweite.
+70	Kti	Das Ruderblatt zerschmettert den Schädel; er zieht den Kadaver in den Kahn. Vier von sechs; Wardenhörner und ein nahendes Boot sind zu hören.
+71	Kp	Er duckt sich und wartet. Ein Wardenskiff mit zwei Männern (graubärtiger Bugmann, Ruderer Birt) kommt; sie sehen angeblich zwei Kadaver mittschiffs und warnen vor einem fünften, großen Tier.
+72	Kp	Er fragt, wo sich die Große zeigt und was sie von ihm wollen. Die Wardens beschreiben ihr Revier und bieten an, dass er als vierte Besatzung mitmacht, weil Harl verletzt ist.
+73	Kgp	Er sagt zu. Treffpunkt mittags an den Wehrtoren in Harls Boot; Hornsignal zweimal, die Wirtin fährt ein drittes Boot.
+74	Whi	Er rudert zum Anleger des Gehöfts, um der Wirtin die zwei toten Serpents zu übergeben. Sie sagt zwei mehr, bietet acht Kupfer für das Paar ohne Fleisch oder zwölf in anderer Aufteilung und verspricht einen Aal für die Große.
+75	Khi	Er nimmt acht Kupfer, sie häutet beide und hängt die Häute an ihren Trockenrahmen. Zahlungsempfänger ist Alaric: sie zahlt ihm acht Kupfer.
+76	K	Er frühstückt, während sie die Kadaver salzt; sie spricht seine verheilten Wunden an und bietet Gänsefett an.
+77	K	Er fettet Hände und Ruder und fragt, was zu tun sei, wenn die Große vor Mittag ausbricht. Sie rät abzuwarten und notfalls zweimal kurz zu rufen.
+78	W	Er rudert nordwärts an der sechsten Reuse vorbei zum Wehr und wartet im Flachen. Drei Boote liegen am rechten Ufer, niemand ist da, das Horn schweigt.
+79	Kp	Er wartet; ein Arbeitsboot mit vier Männern und das vorher umgedrehte Flachboot mit Altem und Jungen kommen. Ein wettergegerbter Warden bietet ihm erneut einen Platz an, weil Harl ausfällt.
+80	Kgp	Er übernimmt das dritte Ruder; der Warden weist ihn an, quer zur Bugwelle zu rudern und auf sein Wort zu warten. Die oberen Boote blasen, das Treiben beginnt; Kampagnenende vor dem Ausgang.

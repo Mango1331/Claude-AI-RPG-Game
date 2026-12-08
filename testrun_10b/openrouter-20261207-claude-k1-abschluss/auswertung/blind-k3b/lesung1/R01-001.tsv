@@ -1,0 +1,80 @@
+1	C	Alaric wählt den Krieger. Das Systempanel bestätigt Klasse, Werte und Grundangriff und verlangt genau zwei von sechs Fertigkeiten; Langschwert und schwere Rüstung werden für den Abschluss angekündigt.
+2	C	Wahl von Heavy Slash und Guard; das Abschlussblatt bestätigt beides auf P1, Langschwert und schwere Rüstung ausgerüstet, Beutel mit 5 Silber. Der erste Schritt in der Welt bleibt frei.
+3	W	Alaric geht die Straße nach Glassmere, wird vom Torwächter durchgelassen und erreicht die Marktstraße. Die Gildenhalle wird natürlich sichtbar, die Szene bleibt offen.
+4	WK	Er betritt die Gildenhalle und liest das Brett: tollwütiger Hund 35 cp, Mühlenspinnen 140 cp, Wölfe an der Fährfurt 150 cp, Glimmerdeep-Grotte Ebene 1 60 cp, Bronze-Zählsiegel des Wardens 55 cp. Ein Apfelesser auf der Bank beobachtet ihn; der Dungeon ist nur ausgehängt, nicht gewählt.
+5	Kh	Er will den Hundeauftrag aktiv schalten lassen; die Schreiberin verlangt zuerst eine Registrierung für zwei Silber und fragt nach Name und Herkunft. Plausible Hürde, Auftrag noch nicht aktiv.
+6	Kh	Name genannt, Blatt unterschrieben, Hand auf den Registrierstein, der blau pulsiert. Die Schreiberin hält die Hand für die zwei Silber auf; der Apfelesser rät zum Hundeauftrag.
+7	Kh	Alaric zahlt zwei Silber an die Gildenschreiberin (Empfängerin) und erhält eine Gildenplakette Rang F mit Registriernummer. Die Aktivierung des Hundeauftrags wird noch einmal ausdrücklich angefragt.
+8	Ki	Der Hundeauftrag wird unter seinem Namen aktiv, Zettel mit grauem Siegel geht in seine Hand. Der Apfelesser beschreibt Weg und Hund (lahm am Vorderlauf) und bietet indirekt an, als Partner mitzukommen.
+9	Kgp	Alaric bietet dem Apfelesser an, die 35 cp zu teilen und sofort aufzubrechen; dieser schlägt ein, stellt sich als Merrick vor und nimmt seinen Speer. Teilungsabrede: hälftig.
+10	Wp	Mit Merrick durchs Westtor an der Mauer entlang zum Wegrain, niemand bleibt zurück. Der kranke, wolfsartige Hund erhebt sich im Distelgras; Merrick warnt, nicht zu laufen.
+11	Kit	Der Spieler schreibt, er richte "seine" Speerspitze auf den Hund, obwohl Alaric ein Langschwert trägt und der Speer Merrick gehört. Systempanel CLARIFY fragt nach der Fertigkeit, nichts ausgeführt oder verbraucht.
+12	Kit	Antwort Basic Attack; der Stoß geht ins Leere, weil der Hund noch außer Reichweite ist, und der Hund schließt auf. Die Erzählung übernimmt den Speer als Alarics Waffe statt des Langschwerts.
+13	Kt	Basic Attack: der Hund beißt Alaric zweimal über dem Knie, der Speer dringt in die Brust, der Hund lebt aber noch. Merrick hält sich auf der Straße bereit.
+14	Kt	Der zweite Stoß tötet den Hund; Alarics Bein ist zweifach gebissen. Fell und Fänge liegen bereits im Beutel; Merrick drängt zu Abgabe und Wundwäsche.
+15	Wp	Mit Merrick zum Viehbrunnen hinter dem dritten Feld; Wunde gewaschen und verbunden. Merrick bleibt dabei und erzählt, er habe den Auftrag schon dreimal angenommen.
+16	Wh	Mit Merrick zurück zur Gildenhalle; die Schreiberin prüft das Siegel und zahlt 35 Kupfer an Alaric aus. Die in 9 vereinbarte Teilung mit Merrick wird weder vom Spieler noch von der Erzählung aufgegriffen.
+17	K	Systembefehl #assign VIT 3 WIL 2: Panel bestätigt VIT 9 und WIL 7, keine freien Punkte mehr. Implizit ist ein Stufenaufstieg vorausgegangen.
+18	K	Frage nach kleiner, naher Arbeit; die Schreiberin nennt Glimmerdeep, das Zählsiegel als Suchauftrag, Mühle und Wölfe als zu gefährlich. Merrick empfiehlt das Zählsiegel; Dungeon nur angeboten.
+19	Ki	Alaric nimmt "The Warden's Bronze Tally" an, Siegel aktiv, 55 Kupfer bei Abgabe. Die Schreiberin beschreibt Osmund an der alten Zollfurt zwei Meilen östlich; Merrick will bis zur Gerbergasse mitgehen.
+20	WSsp	Mit Merrick bis zur Gerbergasse, dort trennt er sich; Alaric allein zur Furt, wo Osmund am Kohlebecken fischt. Gründliche Suche in Zollhausruine, Furt und Osmunds Stiefeln: Ergebnis negativ, nur ein leerer Haken unter dem Bogen.
+21	Kp	Alaric fragt Osmund nach dem letzten Sehen und nach anderen Fragern; die Erzählung versetzt ihn jedoch zurück in die Gildenhalle vor die Schreiberin, Merrick ist wieder da. Die Frage bleibt unbeantwortet, der Ort an der Furt ist verloren.
+22	WKp	Erneuter Weg zur Furt (Korrekturzug wegen 21); Osmund ist da und antwortet: zuletzt beim ersten Frost gesehen, ein Mann im langen grauen Mantel kam den Uferweg herauf und ging flussabwärts. Anschluss hergestellt.
+23	WSs	Abrede mit Osmund (fair), Osmund bleibt an der Furt zurück; Alaric folgt dem Ufer flussabwärts, findet ältere lange Hufspuren. An einer Aalfängerhütte sitzt eine grauzöpfige Frau, die den Grau-Mantel gesehen hat.
+24	Kp	Gespräch mit der Aalfängerin: Grau-Mantel vor zwei Tagen, gelöste Weidenreuse am mittleren Wehr, nasses Schilf am Marish-Anleger; sie nennt den Fährmann Hullen. Ihr Kahn wird ausdrücklich nicht angeboten.
+25	WSsp	Weiter flussabwärts zu den Aalwehren, die Aalfängerin bleibt zurück. Spuren am verschobenen Mittelwehr und Schleifspur ans andere Ufer gefunden; Hullens Anleger mit Floß und Kate liegt dreißig Schritt über dem Wasser, niemand zu sehen.
+26	Kp	Alaric ruft Hullen; dieser tritt auf seinen Anleger, berichtet von der Nacht, einer Schleifspur ins Marschland und dem Grau-Mantel, der flussabwärts ging. Er setzt nur gegen Fährgeld über.
+27	Kh	Frage nach dem Fährpreis: zwei Kupfer zur Landestelle, ein Silber für das Absetzen an den Marschpfählen, zusammen ein Silber zwei Kupfer, nicht verhandelbar.
+28	K	Systembefehl #status: Stufe 2, XP 75/200, HP 81/105, VIT 9, WIL 7; Ausrüstung Langschwert und schwere Rüstung. Münzen werden in diesem Panel nicht angezeigt.
+29	Kh	Alaric willigt ein und will zahlen; Hullen stoppt ihn, verlangt die Summe in Worten und die Münzen auf dem Seilpfosten. Räumlich unklar, da Hullen jenseits des Wassers steht; noch keine Zahlung.
+30	Kh	Alaric wiederholt die Abrede und legt die Münzen auf den Pfosten; Hullen schiebt sie zurück und will stattdessen zwölf Kupfer ("vierzehn war mein erstes Wort", rechnerisch verworren). Hullen zeigt eine frische Schleifspur mit Gänsefedern; Zahlung weiter offen.
+31	Kh	Alaric zählt zwölf Kupfer auf den Pfosten; Hullen nimmt sie nicht, will erst am anderen Ufer kassieren, und holt das Floß heran. Zahlung erneut aufgeschoben.
+32	Wh	Floßfahrt mit Hullen über den Fluss; am fernen Anleger nimmt Hullen die zwölf Kupfer vom Pfosten, die "mitgereist" sind (Empfänger Hullen). Er bietet ein Bett für drei Kupfer an.
+33	Kh	Systembefehl #pay für eine Karte aus Zug 28: NOT PAID, keine offene Karte, nichts hat den Besitzer gewechselt. Gesendete Eingabe ohne Ausführung.
+34	Kh	Alaric nimmt Feuer und Bett für drei Kupfer (Empfänger Hullen). Allein in der Kate sieht er bei Dämmerung ein kaltes grünes Licht flussabwärts.
+35	K	Frage an Hullen nach dem Licht und dem Spurverlauf; Hullen kommt später herein, erklärt Irrlichter und den Spurverlauf bis zur Bachmündung, in die er nicht hineinfährt.
+36	K	Alaric schläft in der bezahlten Bettstatt bis zum Morgen; Erholung wird erzählt, Hullen arbeitet draußen an den Aalbottichen.
+37	Kg	Der Spieler deutet das Pfahl-Angebot als Arbeit um und bietet Hilfe an; Hullen nimmt an: drei (später acht) abgebrochene Wehrpfähle müssen ersetzt werden, die zwölf Kupfer decken Fähre und Begleitung.
+38	WKg	Floßfahrt mit Hullen zur Toten-Grund-Biegung, Alaric hält Pfähle, drei werden eingeschlagen. Die gekämmte Spur im Schilf ist sichtbar.
+39	Kg	Weiterarbeit bis zum siebten Pfahl, kurzer Blick auf das stille Schilf; ein Plätschern im Takt ist fern zu hören.
+40	Kg	Alaric hält die Weidenflechtung straff, das Wehr wird fertig; das Plätschern verstummt. Hullen bietet die Rückfahrt als seine Leistung an.
+41	Wh	Rückfahrt mit Hullen; die Erzählung lässt Alaric ungefragt zwei Kupfer auf das Floß legen, die Hullen nimmt, obwohl die Rückfahrt frei angeboten war. Am Anleger steht Brava, eine Vogelstellerin mit ertrunkenem Reiher.
+42	Kp	Gespräch mit Brava: Reiher im dritten Schlingenplatz, Hals sauber umgedreht, nicht gefressen; die Spur läuft neben ihrer Schlingenlinie.
+43	WKpg	Alaric geht mit Brava die Schlingenlinie ab, Hullen bleibt am Anleger und bestätigt "zwölf gilt", obwohl schon bezahlt wurde. Am dritten Schlingenplatz biegt die Spur ins offene Watt ab.
+44	Ss	Spurlesung: frisch, schmal, fünfzehige lange Barfußabdrücke; in Blickweite das Inselchen mit dem Brindle Stake. Brava will ihre Linie fertig machen.
+45	WSs	Alaric watet allein zum Inselchen, Brava bleibt zurück. Die Spur verliert sich im Wasser, ein frischer Abdruck am Ufer, am Pfahlfuß liegt eine Schnurrolle mit Bronzeschimmer: Suchergebnis positiv.
+46	Ssi	Vorsichtige Betrachtung der Schnurrolle: Bronze, flach, mit abgegriffener Prägung, kürzlich bewegt; Siegel oder Glocke noch offen.
+47	Ssi	Er gräbt das Stück aus: ein flaches Bronze-Zählsiegel mit abgebrochenem Griffstumpf. Keine weiteren Spuren oder Gegenstände.
+48	Wip	Siegel in den Packen, Rückweg durchs Watt; statt zu Hullen führt die Erzählung zwei Stunden lang zur Hütte der Aalfängerin, die auf Hullens nächste Abfahrt verweist. Brava arbeitet weiter an ihrer Linie, Hullen nicht erreicht.
+49	Whp	Weg zum Fähranleger; Hullen führt ihn den Damm hinauf zur gekämmten Spur, die im Toten Grund endet, und verlangt zwölf Kupfer.
+50	Kh	Alaric hält zwölf Kupfer hin; Hullen will erst nach dem Zeigen kassieren, geht zum Spurende und erklärt, das Wesen wate. Er wartet erneut auf das Geld.
+51	Kh	Alaric reicht die zwölf Kupfer erneut; Hullen lehnt wieder ab und bietet eine Fahrt zur Bachmündung im Morgengrauen an, Wartezeit eine Stunde, Bezahlung danach.
+52	Kh	Alaric stimmt zu; Hullen drückt ihm die Münzen zurück in die Hand. Gemeinsamer Rückweg zur Landestelle.
+53	WK	Mit Hullen zur Kate, Fischeintopf; die Erzählung macht Brava plötzlich zu einem Spürhund am Herd. Identität der Vogelstellerin unklar geworden.
+54	Kp	Frage nach dem Grau-Mantel; Hullen beschreibt eine graue watende Gestalt. Im selben Absatz ist Brava zugleich die Frau mit der Schlingenlinie und der Hund am Herd.
+55	K	Alaric will schlafen; Hullen verlangt zuvor ein Kupfer für Bett und Dach. Schlaf noch nicht erzählt.
+56	Kh	Ein Kupfer an Hullen gezahlt (Empfänger Hullen), Schlaf, nächtliches Plätschern, Wecken im Morgengrauen.
+57	Wp	Porridge, Floßfahrt mit Hullen zur Bachmündung; Hullen bleibt am Ufer zurück und wartet eine Stunde. Die Wehrlinie wird als niedergedrückt beschrieben, obwohl sie repariert war.
+58	WSsi	Der Spieler will an der alten Zollfurt erneut nach dem Siegel suchen, obwohl es seit 47 im Packen liegt. Die Erzählung zeigt eine versunkene Furt an der Bachmündung mit leerer Aussparung am Pfosten.
+59	Ssi	Suche an der versunkenen Furt; am fernen Ufer findet er eine zweite Bronzescheibe mit Turm- oder Torwappen und frischem Kratzer. Suchergebnis positiv, aber das Siegel ist damit gedoppelt.
+60	Wp	Rückkehr zu Hullen, der am Ufer gewartet hat; er nennt die zwölf Kupfer und will die Spurquerung zeigen, obwohl er das Spurende schon in 50 zeigte. Brava ist als Hund an Bord.
+61	Kh	Alaric will die zwölf zahlen und mit Brava an Bord gehen; Hullen lehnt die Zahlung vom Ufer aus ab, erst wenn er an Bord ist.
+62	Kh	Systembefehl #pay: PAID, 12 cp an Hullen, Börse 59 cp auf 47 cp.
+63	WKh	Der Spieler meldet den Lohn als bezahlt und will an Bord; Hullen ignoriert die Zahlung, Alaric hält erneut Münzen hin, Hullen sagt "Not yet". Noch nicht abgelegt.
+64	WKh	Der Spieler beharrt, es sei schon bezahlt, und steigt ein; Hullen will erst zurück am Ufer Geld, fährt los und zeigt die Spurquerung zur Marish-Seite.
+65	WKh	Spurstudie, Rückfahrt; am Ufer nimmt Hullen die hingehaltenen Münzen erneut an (Empfänger Hullen), obwohl in 62 bezahlt. Für morgen wird die Fahrt zur Bachmündung wiederholt angekündigt.
+66	Kh	Systembefehl #pay für eine weitere Karte: NOT PAID, keine offene Karte. Gesendete Eingabe ohne Ausführung.
+67	K	Kaltes Abendessen, Schlaf in der Kate; morgens belädt Hullen das Floß mit Aalpfählen, Hund Brava streift draußen.
+68	Wp	Alaric nimmt die Hündin Brava am Halsband und steigt mit Hullen aufs Floß; vor der Bachmündung zeigen sich frische Abdrücke und Schleifspur.
+69	WSsp	Alaric steigt aus und folgt der Spur; Hullen bleibt mit dem Floß zurück. Die Erzählung lässt Brava nun wieder als Frau mit dem toten Reiher folgen; die Spur führt zur "alten Zollfurt".
+70	WSp	Mit Brava weiter zur Furt; Verwesungsgeruch, auf dem nahen Ufer sitzt ein Mann mit Apfel und Speer, das Kohlebecken des Wärters ist kalt, ein grauer Hund zerrt drüben an etwas.
+71	Kp	Alaric bittet den Speermann, das Ufer zu halten; dieser stellt sich wie ein Fremder als Merrick vor und kennt Osmund. Brava will mit über die Furt.
+72	Wt	Mit Brava durch die Furt, Merrick bleibt am nahen Ufer; Osmund liegt seit zwei Tagen tot im Wasser, ein grauer, ausgehungerter Hund bewacht ihn.
+73	Ssit	Schwert weggesteckt, Brava beruhigt den Hund, Alaric durchsucht Osmunds Mantel: im Futter ein Bronze-Zählsiegel und ein Kerzenwachsstummel. Drittes Siegelfundstück der Geschichte.
+74	Kgp	Siegel und Wachs in den Beutel, Ruf an Merrick; Merrick kommt herüber, untersucht den Toten und bietet an, ihn tragen zu helfen.
+75	WKgh	Gemeinsam tragen sie Osmund ans nahe Ufer, Merrick will einen Handkarren holen, Brava führt den Hund; Alaric geht allein nach Glassmere und erhält für das Siegel fünf Silber fünf Kupfer. Merrick, Brava, Hund und Leiche bleiben an der Furt zurück.
+76	K	Systembefehl #quests: Hundeauftrag abgeschlossen, Zählsiegel noch aktiv mit Merricks Leichenbefund; andere Aufträge abgelaufen und neu ausgehängt, darunter ein Aalfänger-Hauptbuch.
+77	Kh	Alaric will das Siegel an der Gilde formell abgeben; die Erzählung nimmt den Gang aus 75 zurück: er steht noch an der Furt bei Leiche und Hund. Keine Abgabe.
+78	Wh	Alaric lässt Osmund mit dem Hund zurück und geht nach Glassmere (Korrekturzug wegen 75/77); der nun männliche Schreiber zahlt 55 Kupfer, Auftrag geschlossen. Merrick und Brava bleiben unerwähnt.
+79	K	Alaric nimmt die 55 Kupfer und fragt nach dem Brett: Hund 45 cp, Glimmerdeep, Mühle, Wölfe, Aalfänger-Hauptbuch 50 cp. Der graue Hund ist ihm bis in die Halle gefolgt.
+80	Kgt	Alaric nimmt erneut den Hundeauftrag (45 cp, aktiv) und will den herrenlosen grauen Hund mitnehmen; dieser wirkt mit Augenfilm und süßlichem Geruch selbst krank. Ende der Kampagne bei offener Szene.

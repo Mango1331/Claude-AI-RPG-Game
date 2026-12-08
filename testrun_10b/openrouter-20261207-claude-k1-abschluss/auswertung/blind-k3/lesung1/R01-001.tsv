@@ -1,0 +1,28 @@
+1	C	Alaric wählt den Magier. Das Systempanel bestätigt die Klasse mit INT und WIL je 6, Grundangriff P1, und verlangt genau zwei von sechs Fertigkeiten.
+2	C	Alaric wählt Arcane Bolt und Arcane Ward. Das Abschlussblatt bestätigt beide auf P1, Stab und Roben ausgerüstet, Beutel mit 5 Silber; der erste Schritt bleibt frei.
+3	W	Alaric geht durch das Tor nach Glassmere und zur Abenteurergilde. Die Halle mit Brett (vier frische rot markierte Aushänge) wird erzählt, die Schreiberin nennt die Registrierung für zwei Silber.
+4	Kh	Alaric will sich registrieren und die zwei Silber zahlen. Die Schreiberin legt das Buch vor und erklärt den Novizenrang, verlangt aber erneut die Zahlung, bevor sie einträgt; die Zahlung selbst ist noch nicht erzählt.
+5	Kh	Alaric zahlt der Schreiberin zwei Silber und unterschreibt als Alaric von Glassmere. Messstein ergibt Stärkerang F, er erhält die Novizenplakette; Zahlungsempfänger ist die Schreiberin bzw. Gildenkasse.
+6	K	Alaric liest die vier rot markierten Aushänge: Glasflügelmotten in Wethers Mill (30 Kupfer), vier Wölfe bei Northmead (70 Kupfer), Glimmerdeep-Grotte Ebene 1 (60 Kupfer, Warnung vor Solo) und die Messlampe des Vermessers Bren Dossiter am schiefen Meilenstein (60 Kupfer). Die Schreiberin erklärt, dass ein Auftrag erst an der Theke gebucht wird.
+7	Ki	Alaric lässt den Mottenauftrag auf seinen Namen buchen. Er erhält einen gesiegelten Auftragsschein, der bei Erledigung READY zeigen soll, Weg zur Mühle über das Südtor.
+8	Kp	Alaric fragt die anwesende Schreiberin nach Gefahren. Sie warnt vor Flügelstaub, Schlingen und Ködern der Mühlenleute; klarer, frei fortsetzbarer Anschluss.
+9	W	Alaric verlässt die Gilde durch das Südtor und folgt der Mühlenstraße. Ankunft auf dem Kamm über Wethers Mill mit STAY-OUT-Schild, Ködergetreide, Motten über dem Hof und zwei Gestalten (Frau in Lederschürze, Jüngerer mit Sack) am Schuppen.
+10	WKp	Alaric geht zum Hoftor und ruft der Frau zu, wo er jagen soll. Sie verlangt den Schein, nennt die Ostgestelle hinter der Scheune als bestes Revier und warnt vor Schlingen.
+11	WKip	Alaric betritt den Hof, zeigt den Schein und bittet um den sicheren Weg. Die Frau liest das Siegel bereits als READY (vor jeder Tötung, merkwürdig), führt ihn mit dem Jungen im Gefolge zu den Ostgestellen; zwei große Motten auf dem Futterhaufen, eine dritte treibt umher.
+12	Kt	Alaric will seinen Starter-Angriffszauber auf Motte A wirken. Ein Systempanel CLARIFY fragt zwischen Basic Attack und Arcane Bolt, nichts verbraucht oder gewürfelt; die Eingabe muss neu gesendet werden.
+13	Kt	Alaric wirkt Arcane Bolt auf Motte A, die sofort stirbt. Motte B greift an und beißt ihn in den Arm, schwebt vor ihm; Frau und Junge bleiben am Schattenrand.
+14	Kt	Alaric tötet Motte B mit einem zweiten Arcane Bolt. Die dritte Motte treibt Richtung Gasse davon; die Frau lobt, der Junge kümmert sich um die Kadaver.
+15	Kp	Alaric fragt die Frau, ob die Keulung mit zwei großen Motten erledigt ist oder er der dritten folgen soll. Sie erklärt den Auftrag für erledigt und rät von der Verfolgung ab; keine Such- oder Jagdprobe.
+16	W	Alaric lässt den Nachzügler der Frau, verabschiedet sich und geht zurück zur Gildenhalle (er sagt Caelreth, erzählt wird Glassmere). Frau und Junge bleiben in der Mühle zurück; an der Theke steht nun ein junger männlicher Schreiber.
+17	Khi	Alaric übergibt den Schein und meldet beide Motten tot. Die Schreibkraft (jetzt wieder als sie erzählt) schließt den Auftrag und zahlt drei Silber statt der ausgeschriebenen 30 Kupfer (gleichwertig nur bei 10 Kupfer je Silber); Empfänger ist Alaric.
+18	Kp	Alaric nimmt die Münzen und fragt nach einer Behandlung des Bisses. Die Schreiberin empfiehlt Mother Anney hinter der blauen Tür am Fischeck oder den Apotheker Wexler.
+19	Wp	Alaric geht zur blauen Tür und klopft. Mother Anney öffnet, erkennt einen Glasflügelbiss und verlangt zwei Kupfer für Waschen und Salbe.
+20	Kp	Alaric nennt die Gilde und die Schreiberin als Empfehlung und zeigt den Arm. Anney bittet ihn herein, verlangt die zwei Kupfer vorab; draußen streitet ein hohlwangiger Mann um Schulden mit Bess' Mann.
+21	Kh	Alaric gibt Anney zwei Kupfer und legt den Arm in die Schale. Sie reinigt und salbt die Wunde, keine Fäulnis; Zahlungsempfängerin ist Anney.
+22	K	Alaric erzählt von der Mühle und fragt nach dem hohlwangigen Mann. Anney nennt ihn Dannel, der nie Geld nimmt, und rät ab, sich einzumischen; sie empfiehlt Lens and Ladle zum Essen.
+23	W	Alaric geht zur Lens and Ladle. Anney bleibt an ihrer Tür zurück; im Schankraum Fuhrleute, Studenten, eine Frau im Regenmantel, der Wirt nennt Eintopf einen Kupfer, Brot einen halben.
+24	Kh	Alaric bestellt Eintopf und Brot für anderthalb Kupfer und fragt nach Gerüchten. Erzählt wird nur ein Kupfer, der Eintopf kommt, das Brot bleibt offen; Gerüchte über Wölfe bei Northmead und einen Mann, der nach der Lampe des Vermessers am Mile Stone der Ostroute fragt (Brett nannte Verge-Straße).
+25	Kh	Alaric legt einen halben Kupfer für die zwei Brote hin und setzt sich. Systempanel NOT EXECUTED (Planer gescheitert): gesendete Eingabe ohne Ausführung, nichts gebucht.
+26	Kh	Alaric wiederholt den Brotkauf für einen halben Kupfer. Der Wirt verlangt einen Kupfer für das Paar, die Brote bleiben auf dem Regal, Alaric isst nur den Eintopf; die Szene bleibt fortsetzbar.
+27	Kh	Alaric zahlt einen Kupfer und erhält die zwei Brote; Empfänger ist der Wirt. Der Fuhrmann Tam kommt herein und erzählt von kühnen Wölfen bei Northmead.
+28	Kp	Alaric geht zu Tam und fragt, wo sich die Wölfe sammeln. Keine Antwort, die Eingabe bleibt ohne erzählten Anschluss.

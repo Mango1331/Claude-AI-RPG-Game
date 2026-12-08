@@ -1,0 +1,13 @@
+run	arm	seed	code	klasse	n	F	P	L	O	repeat	false	protection
+K3-24042c	K3	24042	i	Objekt/Identität	0	0	0	0	0	0	0	0
+K3-24042c	K3	24042	p	Örtliche Präsenz	1	0	0	0	1	0	0	0
+K3-24042c	K3	24042	d	Dungeon	0	0	0	0	0	0	0	0
+K3-24042c	K3	24042	t	Lebenszustand	0	0	0	0	0	0	0	0
+K3-24042c	K3	24042	s	Suchabsicht	0	0	0	0	0	0	0	0
+K3-24042c	K3	24042	h	Kauf/Zahlung/Dienst	0	0	0	0	0	0	0	0
+K3-24042c	K3	24042	g	Hilfe/Übergabe	0	0	0	0	0	0	0	0
+K3-24042c	K3	24042	W	Bewegung	1	0	0	0	1	0	0	0
+K3-24042c	K3	24042	S	Suche	0	0	0	0	0	0	0	0
+K3-24042c	K3	24042	K	Interaktion	1	0	0	0	1	0	0	0
+K3-24042c	K3	24042	J	Jagd	0	0	0	0	0	0	0	0
+K3-24042c	K3	24042	H	Folgesuche	0	0	0	0	0	0	0	0

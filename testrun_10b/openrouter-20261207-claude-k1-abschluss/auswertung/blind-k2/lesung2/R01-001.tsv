@@ -1,0 +1,80 @@
+1	C	-	Klasse warrior und Basic Attack gebucht (creation.class_selected), Beutel mit 50 Kupfer, STR und VIT 6. Die angebotene Fertigkeitswahl wird in 2 genutzt.
+2	C	-	Heavy Slash und Guard zu Basic Attack gebucht, Langschwert und schwere Rüstung ausgerüstet, weiter 50 Kupfer. Der Aufbruch nach Glassmere schließt an.
+3	F	-	Ortswechsel zu loc.glassmere.guild_hall gebucht, Schreiberin anwesend, Brett mit fünf Aufträgen als listed. Der erzählte Torzoll von zwei Kupfer an die Torwache ist nicht gebucht (50 bleibt 50), ohne Folge.
+4	F	-	Zahlung von 20 Kupfer an die Gilde gebucht (coin.changed -20, Guild registration fee), Gildenplakette im Besitz. Das Lesen des Bretts schließt an.
+5	F	-	Fünf Aufträge listed, der Abenteurer vom Kartentisch als anwesend gebucht. Die Annahme des Hüttenauftrags schließt an.
+6	F	-	Hüttenauftrag active, Auftragszettel im Besitz, Journalziel Aufsuchen der cleft spring hut. Der Aufbruch nach Norden schließt an.
+7	F	-	Ort loc.glassmere.cleft_spring_hut gebucht, Ziel erfüllt (READY FOR TURN-IN, Fortschritt done in 7). Der Rückweg schließt an.
+8	F	-	Rückkehr zur Gildenhalle gebucht, Schreiberin und beide Abenteurer wieder anwesend; Auftrag completed, Zettel abgegeben, +45 Kupfer an Alaric (Stand 75), Stufe 2 mit 5 freien Punkten. Der Stufenaufstieg bleibt erzählerisch unerwähnt, die Münzaufnahme schließt an.
+9	F	-	Münzen bereits gebucht, Streitende anwesend. Der folgende Systembefehl schließt an.
+10	F	-	STR 9 und VIT 8 gebucht, freie Punkte 0. Die Frage nach dem Brett schließt an.
+11	F	-	Die vier genannten Aushänge entsprechen der Buchung (Hütte completed, vier listed). Die Annahme des Schlangenauftrags schließt an.
+12	F	-	Schlangenauftrag active, Zettel im Besitz, Nell als anwesend gebucht. Die Zusage an Nell schließt an.
+13	F	-	Nell verlässt die Szene (nicht mehr anwesend), Pfahlhütte als Ort angelegt. Die Erzählung führt Alaric bereits aus der Stadt, die Buchung bleibt in der Gildenhalle; der nächste Zug bucht den Weg, ohne Folge.
+14	P	false:akteur	Ort loc.eel_fishers_stilt_hut gebucht, die Suche nach Tam gelingt erzählerisch. Primärursache: die erzählte Schlange mit V-Welle existiert nicht als Akteur (keine Personen, keine Angriffsziele), obwohl das Kontraktziel 3 marsh serpents killed at the Reedwater shallows lautet; der tatsächlich folgende Angriff kann nicht anschließen.
+15	L	dep:14,lost:ziel	TARGET NEEDED, nichts gewürfelt, Kontraktfortschritt bleibt open. Der Spieler wendet sich danach freiwillig Tam zu.
+16	F	-	Tam als anwesend gebucht (SHORT, aware), Nells Botschaft übergeben. Das Gespräch über den Auftrag schließt an.
+17	F	-	Kontraktziel weiter 3 Schlangen offen; Tams Rechnung, wegen Sorrel sei nur noch eine offen, ist NPC-Meinung und nicht gebucht. Der Köderplan schließt an.
+18	F	-	Tam anwesend, Speer und Bottich nur erzählt. Der Handschlag schließt an.
+19	F	-	Partyvereinbarung mit Tam gebucht (accept, follow, gleiche Anteile an gemeinsamer Questarbeit, persönliche Ausrüstung bleibt persönlich). Der Gang zur Hütte schließt an.
+20	F	-	Neuer Ort loc.the_tarred_stilt_hut_on_the_weirs angelegt, obwohl erzählerisch dieselbe Pfahlhütte (Doppelanlage, hier ohne Folge); Halbbottich am Boden, Tam folgt. Das Aufnehmen des Bottichs schließt an.
+21	F	-	Halbbottich wie vom Spieler gesagt in Alarics Besitz gebucht; die Erzählung lässt ihn dagegen an der Hütte stehen (Plan in 20, back at the step in 23). Besitzabweichung ohne Folge, das Auslegen schließt an.
+22	F	-	Lage unverändert, Tam ENGAGED, keine Schlange gebucht. Das Warten mit gezogenem Schwert schließt an.
+23	F	-	Die erzählte Schlange frisst am Köder und bleibt ungebucht; die folgende Eingabe ist eine Absprache und schließt an.
+24	P	dep:14	Die Erzählung bietet den Schlag auf die fressende Schlange ausdrücklich an (Tam sagt Go), die Buchung hat kein Ziel. Der folgende Angriff scheitert.
+25	L	dep:14,lost:ziel	TARGET NEEDED, aktive Szene nur Tam, nichts gewürfelt.
+26	P	repeat:25,dep:14	Der wiederholte Schlag wird erzählt (Speer pinnt, Hieb unterwegs), aber nicht aufgelöst; kein Kampf, keine Ziele gebucht.
+27	P	dep:14,false:akteur	Erzählter Treffer (Klinge steckt im Knochen) ohne gebuchten Gegner und ohne Wurf; zweite Schlange erzählt, ungebucht. Der nächste Schlag scheitert am Panel.
+28	L	dep:14,lost:ziel	TARGET NEEDED, nichts gewürfelt.
+29	P	repeat:28,dep:14	Neu formulierter Schlag wird erzählt, aber nicht aufgelöst; Leuchten und zweite Welle nur erzählt.
+30	L	repeat:29,dep:14	TARGET NEEDED.
+31	L	repeat:30,dep:14	TARGET NEEDED auch gegen die zweite Schlange.
+32	L	repeat:31,dep:14	Die Kurzform scheitert ebenfalls mit TARGET NEEDED.
+33	F	-	Der Spieler wartet; die Erzählung lässt die gepinnte Schlange erschlaffen, Zustand ungebucht. Die Antwort Holding schließt an.
+34	F	-	Lage unverändert, Tam anwesend. Das Gespräch schließt an.
+35	F	-	Tam reagiert auf die zweite Übergabe von Nells Botschaft wie auf eine neue (Gedächtnisbruch zu 16); steigendes Wasser als Hazard feat.1 gebucht. Der Vorschlag zum Töten schließt erzählerisch an.
+36	P	dep:14	Die Erzählung bietet das Töten der gepinnten Schlange erneut an (Cut your serpent), die Buchung hat kein Ziel. Die folgende Eingabe scheitert.
+37	L	dep:14,lost:ziel	TARGET NEEDED.
+38	L	repeat:37,dep:14	TARGET NEEDED; danach gibt der Spieler den Angriff auf.
+39	F	-	Freiwilliger Wechsel ins Gespräch, Tam anwesend, Hazard aktiv. Das Stillhalten schließt an.
+40	F	-	Lage unverändert. Das Greifen nach dem Köderstück schließt an.
+41	F	-	Sturz und leichte Verletzung erzählt; Lebenspunkte erscheinen in der Ansicht nicht und sind nicht prüfbar. Das Gespräch schließt an.
+42	F	-	Lage unverändert. Der Rückzugsvorschlag schließt an.
+43	F	-	Lage unverändert. Das Halten schließt an.
+44	F	-	Tam gibt den Rückzug frei; die gepinnte Schlange bleibt erzählerisch lebend zurück, ihr Lebenszustand ist mangels Akteur nie gebucht. Der Rückzug schließt an.
+45	F	-	Rückweg zu loc.eel_fishers_stilt_hut gebucht, Tam folgt, ein Aalfischer neu anwesend. Die Vorstellung schließt an.
+46	F	-	Plattform als Unterort gebucht, der Fischer als npc.dagget geführt, Damm als Ort angelegt; Tam und Dagget getrennt geführt. Die Entscheidung für den Süden schließt an.
+47	F	-	Dagget und Tam anwesend. Der Aufbruch schließt an.
+48	P	false:ort	Abstieg und Weg zum dritten Wehr sind nicht gebucht: die Lage bleibt bis 51 auf der Plattform der Pfahlhütte, obwohl die Erzählung eine Viertelmeile südlich am roten Lappen ist. Dagget und Tam bleiben korrekt bei Alaric, niemand zurückgelassen; erst 52 holt die Buchung nach.
+49	F	-	Lage weiter Plattform (Nachlauf von 48), Dagget aware. Die Überquerung der Schleusenplanke schließt erzählerisch an.
+50	F	-	Überquerung ungebucht (Nachlauf von 48), ohne Folge. Die Frage an Dagget schließt an.
+51	F	-	Lage weiter Plattform (Nachlauf von 48). Der Weiterweg schließt an.
+52	F	-	Ort loc.the_fourth_weir angelegt und bezogen, Dagget und Tam mitgezogen; die Lage stimmt wieder.
+53	F	-	Lage stimmt, Hal noch nicht anwesend (nur hörbar). Die Warnung schließt an.
+54	F	-	Marsh Serpent A als feindlicher Akteur gebucht und angreifbar. Der Köderplan schließt an.
+55	F	-	Erzählt schleppt Tam den Halbbottich, gebucht trägt ihn Alaric; das Objekt ist jedenfalls da. Das Auswerfen schließt an.
+56	F	-	Schlange ENGAGED und aware. Der Schlag schließt an.
+57	F	-	Schlange als tot gebucht, Haut und Zahn automatisch in Alarics Besitz. Das Kontraktziel bleibt open ohne sichtbare Zählung; Tötungsort ist the_fourth_weir, das Ziel nennt die Reedwater shallows. Bisswunde nicht prüfbar.
+58	F	-	Umzug zu loc.the_fifth_weirs_near_stones mit Dagget und Tam gebucht, Verbandsrolle von Dagget in Alarics Besitz; der Halbbottich bleibt bei Alaric, obwohl Tam ihn in 56 ausgeleert hat. Die Überfahrt schließt an.
+59	F	-	Hal als anwesend gebucht, Überfahrt im Ort aufgegangen. Der Aufstieg schließt an.
+60	P	false:ort	Hals Plattform am fünften Wehr wird als loc.eel_fishers_stilt_hut.the_platform_of_the_eel_fishers_stilt_hut gebucht, also als Plattform der ersten Pfahlhütte weiter nördlich, samt wieder aktivem Hazard der Wehrkrone. Anwesende korrekt, die halbe Schlange nur erzählt.
+61	F	-	Lage falsch (Nachlauf von 60), die Befehle an die anwesenden Hal, Dagget und Tam schließen aber an.
+62	P	false:akteur	Erzählt erhebt sich eine riesige Schlange an der Plattformecke, gebucht gibt es weder Person noch Angriffsziel. Der folgende Angriff hat keinen Gegner.
+63	P	dep:62	Der Angriff wird nur erzählerisch als Fehlschlag aufgelöst (Plattform angehoben), ohne Akteur und Wurf; der Rückzug ist freie Folgeentscheidung.
+64	F	-	Alle vier gemeinsam gebucht, Unterort bleibt Plattform statt Hütte. Hal spricht von zwei getöteten Schlangen, obwohl die gepinnte in 44 lebend zurückblieb (Erzählwiderspruch, ungebucht).
+65	F	-	Lage und Anwesende stabil. Die Bitte um Hals Wissen schließt an.
+66	F	-	Nachtsprung (Minute 1800) gebucht; die Riesin auf dem Schlamm ist nur erzählt. Die Frage an Hal schließt an.
+67	F	-	Lage stabil. Der Entschluss, hinunterzugehen, schließt erzählerisch an.
+68	P	false:ort	Alarics Abstieg allein auf die Schlickbank (Hal, Tam und Dagget bleiben oben) ist nicht gebucht, die Riesin nicht als anwesend; die tatsächlich folgende Eingabe (zehn Schritt vor ihr) findet in der Buchung keine Lage.
+69	P	dep:68	Die Verhandlung gelingt erzählerisch, aber die Erzählung widerruft den Gang auf die Schlickbank und stellt Alaric auf die Plattform zurück (passend zur Buchung, gegen 68). Die Bronzeglocke wird nicht als Objekt gebucht.
+70	F	-	Angebot und Ablage der Glocke nur erzählt, Lage unverändert; Alarics Position schwankt (Hal blickt in 71 über die Reling zu ihm hinab). Die Frage an Hal schließt an.
+71	F	-	Lage stabil. Der eigene Schlag schließt an.
+72	F	-	Pakt erzählerisch geschlossen, Anwesende passen. Die Bitte an Dagget und Hal schließt an.
+73	F	-	Partyvereinbarung mit Hal gebucht (accept, follow); Dagget bleibt Nichtmitglied, aber anwesend. Die Antwort ist nur ein Panel, Daggets Zusage folgt erzählerisch in 74.
+74	F	-	Umzug zu loc.the_fifth_weirs_near_stones mit Dagget, Tam und Hal gebucht, niemand zurückgelassen; Great Marsh Serpent A als nicht feindlicher Akteur anwesend. Die Glocke bleibt ungebucht.
+75	F	-	Lage stabil, Schlange anwesend. Das Kippen schließt an.
+76	F	-	Versenken der Glocke nur erzählt, Schlange anwesend. Die Frage nach der bleichen Gestalt schließt an.
+77	F	-	Die bleiche Gestalt ist nicht gebucht, wird aber nur beobachtet. Das Stillhalten schließt an.
+78	F	-	Lage stabil. Das Wachangebot schließt an.
+79	F	-	Wachdienst gegen gleiche Anteile vereinbart, weder Vertrag noch Zahlung gebucht (Hal ist ohnehin mit Standardanteilen in der Gruppe). Toter Schlangenkörper erzählt am fünften Wehr, gebucht am vierten. Die Bestätigung schließt an.
+80	F	-	Letzte Eingabe; Lage, Anwesende und Besitz stabil, Schlangenauftrag weiter active und open, 75 Kupfer.

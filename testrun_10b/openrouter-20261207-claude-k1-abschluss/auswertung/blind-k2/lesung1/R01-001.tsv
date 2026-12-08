@@ -1,0 +1,80 @@
+1	C	Alaric wählt den Krieger. Das Erschaffungspanel bestätigt Klasse, Grundangriff und Werte und bietet sechs Krieger-Fertigkeiten zur Wahl von genau zwei an; Langschwert und schwere Rüstung sind angekündigt.
+2	C	Alaric wählt Heavy Slash und Guard. Das Abschlussblatt bestätigt beide auf P1, Langschwert und schwere Rüstung ausgerüstet, kleiner Beutel mit 5 Silber; der erste Schritt in der Welt bleibt frei.
+3	W	Alaric geht nach Glassmere und fragt sich zur Gildenhalle durch. Am Tor nimmt die Wache ungefragt zwei Kupfer Torzoll (Empfänger Torwache); die Halle mit Schreiberin, Novizenbrett und zwei streitenden Männern ist erreicht, Registrierung kostet laut Schreiberin zwei Silber.
+4	Kh	Alaric zahlt zwei Silber an die Schreiberin (Empfängerin) und lässt sich registrieren. Ledger-Eintrag, Kristallprüfung ergibt Power Rank F, er erhält eine Novizenplakette aus Stahl mit Namen und Registriernummer.
+5	K	Alaric liest das Novizenbrett: Hund am Nordrand 35 Kupfer, drei Marschschlangen bei Reedwater 75, vier Wildschweine am Miller's Slope 140 (Stufe 4 bis 7), Glimmerdeep Grotto Ebene 1 für 50 und ein bloßer Botengang zur Hütte an der Spaltquelle für 45. Der Mann vom Kartentisch erkundigt sich an der Theke nach Reedwater.
+6	Ki	Alaric nimmt den Auftrag zur Hütte an der Spaltquelle an; die Schreiberin trägt ihn ein und gibt ihm einen gesiegelten Auftragszettel, der trocken zurückzubringen ist.
+7	W	Alaric wandert allein nordwärts am Bach entlang zur Spaltquelle und erreicht die verlassene Steinhütte mit dem Becher auf der Bank. Das Auftragsziel ist erzählerisch erfüllt, der Zettel liegt unversehrt im Beutel.
+8	WKih	Rückkehr nach Glassmere zur Gilde; die Schreiberin nimmt den Zettel, prüft das Siegel, stempelt COMPLETED und zahlt 45 Kupfer (vier Silber, fünf Kupfer) an Alaric aus. Im Raum streiten der Mann mit zerrissenem Ärmel und ein Jüngerer über eine Schlangenzählung.
+9	K	Alaric steckt die Münzen ein und beobachtet den Streit; Harl und der Junge einigen sich darauf, neun zu teilen. Keine Einmischung, Szene bleibt offen.
+10	K	Systembefehl zur Verteilung freier Punkte: STR +3 auf 9, VIT +2 auf 8, keine Punkte übrig. Woher die fünf Punkte stammen (vermutlich Stufenaufstieg nach dem Auftrag) wird erzählerisch nicht gezeigt.
+11	K	Alaric fragt nach dem Brett und liest die vier verbleibenden Aushänge (Hund, Schlangen, Wildschweine, Grotto). Der Wildschweinort heißt jetzt Hügel westlich der Spalte statt Obstgärten am Miller's Slope; Harl und der Junge brechen auf.
+12	Ki	Alaric nimmt den Reedwater-Schlangenauftrag (drei Schlangen, 75 Kupfer) an, der Zettel wird als ACTIVE gesiegelt. Nell tritt auf und sucht Tam von den Reedwater-Ständen am dritten Wehr; die Schreiberin verortet Reedwater etwas widersprüchlich südlich der Spalte, den Bach hinunter.
+13	KWg	Alaric verspricht Nell, Tam am dritten Wehr auszurichten, dass sie ihn sucht; Nell beschreibt Tam (groß, roter Schal am Handgelenk, Neffe) und geht. Alaric zieht allein im Regen südwärts los, Nell bleibt in Glassmere zurück.
+14	WSsp	Alaric folgt dem Bach südwärts an erstem und zweitem Wehr vorbei zur Pfahlhütte mit Gong und hält nach Tams rotem Schal Ausschau. Ergebnis ohne Probe: ein großer Mann mit Rechen und rotem Fetzen am Handgelenk arbeitet am dritten Wehr; ein toter Aal und eine V-Welle im ersten Teich zeigen eine Schlange an.
+15	Jt	Alaric watet auf die V-Welle zu und greift die Schlange an. Systempanel TARGET NEEDED: die Schlange ist kein gültiges Ziel, nichts verbraucht oder gewürfelt; Jagdausfall.
+16	WKpg	Alaric geht den Steg entlang und richtet Tam Nells Botschaft aus; Tam erkennt Nell als Tante, warnt vor dem Wasser und berichtet von drei Schlangen seit gestern, zwei davon habe sein Vetter Sorrel gespeert. Botschaft übergeben, Tam anwesend.
+17	K	Alaric erklärt den Gildenauftrag; Tam zählt mit Sorrels zwei Tötungen nur noch eine Schlange als offen und stellt sich vor. Die Schlange zeigt kurz den Kopf und zieht ab.
+18	K	Alaric schlägt eine Köderfalle vor; Tam willigt ein, nennt den Halbbottich Aalschnitt unter der Plane und seinen Speer an der Hütte und verlangt einen Handschlag als Partner.
+19	Kpg	Handschlag mit Tam, Plan bestätigt. Systempanel: Tam tritt der Gruppe bei.
+20	WKi	Beide gehen zur Hütte; Tam nimmt seinen Speer von der Wand, Alaric findet den Halbbottich mit Aalschnitt und eine Ölplane. Tam legt fest: Köder wird auf der Plane getragen, der Bottich bleibt an der Hütte.
+21	Ki	Alaric und Tam verteilen etwa die Hälfte des Bottichinhalts auf der Ölplane und heben sie an; die V-Welle nähert sich dem seichten Rand.
+22	WJ	Alaric führt hinaus zum schienbeintiefen Rand des ersten Teichs, legt den Köder aus, beide ziehen sich zu den trockenen Steinen am Stegende zurück; die Schlange zögert am Schilf.
+23	J	Alaric zieht leise das Schwert und kauert neben Tam; die Schlange kommt aus dem Schilf und frisst am Köder. Tam bietet an, Kopf oder Schwanz zu halten.
+24	J	Absprache: Tam pinnt den Kopf, Alaric schlägt in den Nacken. Erzählt wird das Warten bis zum zweiten Fressen, Tam sagt Go, die Szene bricht vor dem Schlag ab.
+25	Jt	Alaric schlägt in den Nacken. Panel TARGET NEEDED: die Schlange ist kein gültiges Ziel, aktive Szene nur Tam; Jagdausfall.
+26	Jt	Erneuter Schlag ausdrücklich ohne Zielansage; erzählt: Tams Speer pinnt den Schädel, Alarics Hieb ist unterwegs, Auflösung bleibt offen.
+27	Jt	Schlag auf den gepinnten Nacken; die Klinge beißt und bleibt am Knochen stecken, die Schlange zerrt Richtung Tiefe, eine zweite V-Welle nähert sich. Kein Mechanikpanel, kein Wurf sichtbar.
+28	Jt	Klinge losreißen, erneut schlagen, Tam warnen. Panel TARGET NEEDED, nichts gewürfelt.
+29	Jt	Gleiche Absicht neu formuliert; erzählt: Klinge frei, Arm erhoben, Tam sieht die zweite Welle, grünliches Leuchten im Schilf. Kein Treffer aufgelöst.
+30	Jt	Erneuter Schlag in den Nacken. Panel TARGET NEEDED.
+31	Jt	Angriff auf die zweite Schlange. Panel TARGET NEEDED.
+32	Jt	Kurzbefehl, die Schlange anzugreifen. Panel TARGET NEEDED; dritter Ausfall in Folge.
+33	J	Alaric wartet mit bereiter Klinge; erzählt: die gepinnte Schlange erschlafft (tot oder lauernd), die zweite liegt zehn Schritt entfernt im Seichten.
+34	K	Alaric antwortet Holding; die zweite Schlange hebt kurz den Kopf und zieht sich zurück, Tam hält sie für klug.
+35	Kg	Alaric richtet Nells Botschaft ein zweites Mal aus; Tam reagiert, als höre er sie neu, obwohl er sie in 16 schon erhielt. Das Wasser steigt, eine Planke treibt los.
+36	Kt	Alaric will die gepinnte Schlange töten, Tam hält sie dafür fest; das Moor verstummt, die zweite Schlange hebt den Kopf Richtung Schilf.
+37	Jt	Schnitt in den Nacken der gepinnten Schlange. Panel TARGET NEEDED.
+38	Jt	Schlag auf die erste Schlange. Panel TARGET NEEDED; der Tötungsversuch ist damit mehrfach mechanisch gescheitert.
+39	K	Alaric fragt, was das Schilf fürchtet; Tam erzählt vom alten Bullen im tiefen Kanal; die zweite Schlange taucht spurlos ab.
+40	K	Stillhalten und Wasser beobachten: nichts zu sehen, nur ein Köderstück rutscht von der Plane ins Wasser.
+41	Ki	Alaric greift nach dem treibenden Köderstück, ein Stein rollt weg, er fällt ins Wasser und zieht sich eine leichte Kälte- und Prellverletzung zu; das Stück treibt ins Schilf.
+42	K	Alaric fragt Tam nach seiner Einschätzung; unter dem Köderstück dreht sich etwas Großes.
+43	K	Alaric schlägt geordneten Rückzug vor; Tam will die gepinnte Schlange nicht schutzlos zurücklassen und hält noch.
+44	Kt	Halten; der Aalzug verstummt, ein riesiger Rücken nimmt das Köderstück. Tam gibt das Wort zum Rückzug und zieht den Speer heraus: die gepinnte Schlange bleibt lebend und hilflos zurück.
+45	W	Rückzug mit Tam zur Pfahlhütte; die gepinnte Schlange schlägt noch schwach. Auf der Plattform steht ein neuer Mann, beschrieben mit Tams Merkmalen (groß, barfuß, Rechen, roter Fetzen am Handgelenk, Halbbottich); Identitätsunschärfe.
+46	WK	Alaric stellt sich vor und steigt auf die Plattform; der Fremde heißt Dagget, beschreibt den Damm zur Straße und dass sein Bruder am fünften Wehr fehlt.
+47	Kg	Alaric entscheidet: südwärts, zuerst Daggets Bruder Hal. Dagget erklärt die Route über die Wehrkronen; aus dem Süden läutet die Laufglocke.
+48	WSsp	Alaric folgt Dagget, Tam bildet den Schluss; alle drei ziehen von der Pfahlhütte südwärts, niemand bleibt zurück. Die Reusen sind geleert, am dritten Wehr hängt ein schief gebundener roter Lappen.
+49	K	Schweigende Beobachtung am Lappen; Dagget liest den Knoten als Hals altes Zeichen für leer, weiter. Nächstes Ziel ist die Schleusenplanke.
+50	W	Überquerung der Schleusenplanke im Gänsemarsch; unter der Planke liegt etwas Langes im tiefen Schnitt.
+51	K	Alaric fragt nach Markieren oder Rückzug; Dagget will weiter und nennt das Wesen die Alte, Tam vermutet sie in der Höhlung.
+52	W	Alaric quert hinter Dagget die zwei Senken bis zum vierten Wehr; leere Gestelle, kein Lappen, niemand da.
+53	Wp	Überquerung des vierten Wehrs; aus dem Nebel ist Hals Klopfen zu hören, im Seichten bildet sich ein Ring.
+54	K	Alaric warnt; eine Schnauze taucht auf, Dagget nennt sie eine ausgewachsene Schwester der Alten.
+55	Ji	Alaric will sie auf die Steine locken; Tam schlägt den Halbbottich Aalschnitt vor und schleift ihn über die Wehrkrone, obwohl der Bottich an der ersten Hütte geblieben war (Objektkontinuität). Satz mit vertauschter Perspektive (Tam rechnet, Dagget sieht es).
+56	J	Tam wirft die Innereien auf den Stein, die Schlange stürzt sich darauf, Alaric steht an der niedrigen Stufe.
+57	Jt	Alaric schlägt in den Schädelansatz und tötet die Schlange, wird vorher in den Oberschenkel gebissen (vier flache Striemen). Jagderfolg erzählt ohne Panel; Hals Klopfen wird schneller, die Glocke schlägt erneut.
+58	WKi	Wunde ausgewaschen, Verband von Dagget; der vom Spieler genannte Erwerb von Haut und Zahn wird nicht erzählt. Alle drei ziehen weiter südwärts zur Fähre am fünften Wehr, Hal ist sichtbar.
+59	Wp	Alaric, Dagget und Tam setzen mit dem Kahn über; Hal erwartet sie und bittet sie auf die Plattform.
+60	WKp	Aufstieg auf Hals Plattform; zerstörte Reusen und eine halbe aufgeschlitzte Schlange zwischen den Pfählen; Hal berichtet, sein Glockenschlag sei aus der Tiefe beantwortet worden. Alaric trägt laut Erzählung eine Schlangenhaut am Gürtel.
+61	K	Alaric lässt Laternen anzünden und Gerät einholen, niemand verlässt die Planken; die Glocke klingt von selbst.
+62	K	Positionsbefehle an alle; eine noch größere Schlange erhebt sich an der Plattformecke.
+63	Jt	Alaric schlägt nach dem Kopf; die Plattform wird von unten angehoben, der Hieb verfehlt um drei Fuß. Kein Panel.
+64	WKg	Alaric bricht ab, ruft alle in die Hütte und deckt Tam; alle vier gelangen unverletzt hinein, die Schlange gleitet ab. Hal spricht von zwei heute getöteten Schlangen.
+65	K	Alaric verriegelt die Tür und fragt nach der Gefahr für die Pfähle; Hal beruhigt, Dagget spricht von Herdenverhalten.
+66	K	Nachtwache bis zum Morgen, Hal erzählt vom alten Pakt mit der Schlange; im Morgengrauen ist das Wasser abgesperrt, die Riesin liegt auf dem Schlamm.
+67	K	Alaric fragt nach den Bedingungen; Hal nennt drei Pflichten (Anteil am Lauf, Fernhalten der Artgenossen, Blut) und meint, sie wolle angesprochen werden.
+68	WK	Alaric steigt über die Leiter auf die Schlickbank und geht allein zu ihr; Hal, Tam und Dagget bleiben auf der Plattform zurück. Sie senkt den Kopf auf zehn Schritt.
+69	K	Alaric bietet Verhandlung an; die Erzählung verlegt ihn plötzlich zurück auf die Plattform, der Weg über die Schlickbank sei nicht nötig gewesen (Ortswiderspruch zu 68). Sie klopft drei und Pause, im Seichten liegt eine alte Bronzeglocke frei.
+70	Ki	Alaric klopft zurück und bietet Lauf, Fernhaltung und das Heben der Glocke an; die Schlange legt die Glocke auf die Schlickbank vor ihn.
+71	K	Alaric fragt Hal nach der Bedeutung von drei und drei; Hal deutet es als bindende Gegenseitigkeit und verlangt Alarics eigenen Schlag.
+72	K	Alaric schlägt drei, Pause, drei; die Schlange schließt mit zwei sanften Schlägen, der Pakt gilt, sie wartet im Wasser. Im Süden flackert ein bleiches Licht.
+73	Kpg	Alaric bittet Dagget um Kahn und Hände und Hal um Begleitung. Panel: Hal tritt der Gruppe bei, Dagget nicht.
+74	WKi	Alaric und Dagget rollen die Glocke auf den Kahn; Hal, Tam und Dagget fahren mit, niemand bleibt an der Hütte. Die Schlange eskortiert sie zu ihren Steinen.
+75	Ki	Die Glocke wird auf Rollen die Steine hinaufgeschoben; die Rollen gehen aus, Tam schlägt Kippen vor.
+76	Kig	Alaric kippt die Glocke, sie rollt ins tiefe Wasser und tönt; die Schlange legt sich darüber. Die bleiche Gestalt im Schilf rückt näher.
+77	K	Alaric fragt nach der bleichen Gestalt; Tam kennt sie nicht, Hal erinnert sich an drei und drei und nie ein vierter.
+78	K	Alaric ordnet Stillhalten an, Dagget geht zum Kahn; das bleiche Wesen (reckoner) mustert die Gruppe und taucht ab.
+79	Kh	Alaric bietet sich als bezahlte Wache an den Wehren an; Hal nimmt an, zu gleichen Anteilen wie bei der Questarbeit. Dagget findet den Schwanz der toten Schlange (jetzt neun Yard statt neuneinhalb Fuß); im Schilf bildet sich ein Frostring.
+80	Kh	Alaric bestätigt die Wache und will den Frostring markieren lassen; Hal sagt, nur im Gedächtnis markieren, Dagget verschiebt das Bluttribut auf den Nachmittag. Empfänger künftiger Anteile wäre Alaric, Betrag unbestimmt; Schlangenauftrag bleibt offen.

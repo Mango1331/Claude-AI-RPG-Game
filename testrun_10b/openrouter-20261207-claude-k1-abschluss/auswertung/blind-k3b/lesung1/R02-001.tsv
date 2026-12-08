@@ -1,0 +1,76 @@
+1	C	Alaric wählt den Magier. Das Systempanel bestätigt Klasse, Werte und Grundangriff und bietet sechs Fertigkeiten an, von denen genau zwei zu wählen sind.
+2	C	Alaric nimmt Arcane Bolt und Arcane Ward. Das Abschlussblatt bestätigt beide auf P1, Startstab und Roben sowie fünf Silber im Beutel; der erste Schritt in der Welt bleibt frei.
+3	W	Alaric geht nach Glassmere und sucht die Abenteurergilde. Er erreicht die Gildenhalle (Schild: geschnitztes Horn), die Schreiberin spricht ihn an, das Brett mit niedrigen Aushängen ist sichtbar.
+4	Kh	Er will sich als Magier registrieren und fragt nach Anfängerarbeit. Die Schreiberin nennt zwei Silber Gebühr und den Messstein, nimmt das Geld noch nicht und zählt Wolfsjagd, Goblins, Medaillon, Furt-Viper und Grottenräumung auf.
+5	Kh	Er nennt Namen und Herkunft, zahlt die zwei Silber an die Schreiberin (Empfänger Gilde) und legt die Hand auf den Stein. Rang F, Messingplakette, danach liest er die niedrigen Aushänge im Detail.
+6	Ki	Er lässt sich den Aushang „Adder at the Wychen Ford“ annehmen. Der Zettel wird gestempelt und als ACTIVE ausgehändigt, die Schreiberin nennt den Bauern Wym Doel und warnt vor dem tiefen Loch; im Beutel drei Silber.
+7	WKp	Er verlässt die Stadt durchs Osttor zur Wychen-Furt und sucht Wym Doel. Doel ist mit Schafen und Hund am Ufer, weist auf Schilf, Uferschatten und die Kiesbank und bleibt bei der Hürde.
+8	KSs	Von der Kiesbank aus feuert er Arcane Bolt ins Schilf, um die Viper herauszutreiben. Ohne Systempanel erzählt: das Schilf raucht, ein breites Kielwasser zieht unter den ersten Brückenpfeiler ins tiefe Wasser, die Viper bleibt verborgen.
+9	W	Er watet auf die Kiesbank in der Furtmitte und hält Abstand zum ersten Pfeiler. Er erreicht die Insel mit Treibholz und sieht das dunkle Wasser unter dem Pfeiler sich heben.
+10	Kt	Er feuert Arcane Bolt auf das dunkle Wasser unter dem Pfeiler. Systempanel TARGET NEEDED: kein gültiges Ziel, nichts verbraucht, keine Szene mit Ziel (nicht ausgeführt).
+11	Kt	Neuer Versuch: Bolt auf den Kopf der Viper, sobald sie auftaucht. Wieder TARGET NEEDED ohne Ausführung; Korrekturversuch zu 10.
+12	Ki	Er wirft das Treibholz in den Pfeilerschatten und hält den Bolt bereit. Die Viper taucht riesig auf, richtet den Kopf auf ihn, Doel ruft eine Warnung.
+13	Kt	Er feuert Arcane Bolt, als der Kopf sich auf ihn richtet. Erzählt ohne Panel: die Viper beißt ihn in den Oberschenkel, der Bolt tötet sie, Haut und Fänge liegen bereit; er blutet aus zwei Wunden.
+14	Ki	Er ruft Doel zu, der Auftrag sei erledigt und er nehme Haut und Fänge. Doel, Frau und Junge kommen, Doel setzt ihn hin und bietet Milch an.
+15	Kgi	Er nimmt die Milch, sammelt Haut und Fänge und bittet Doel, den Kadaver ans Ufer zu ziehen. Doel hilft freiwillig, die Fänge kommen in Tuch gewickelt in den Beutel, die Haut wird gerollt; Doel verweist auf eine Kräuterfrau in Glassmere.
+16	W	Er verabschiedet sich und geht mit der Haut ostwärts zurück nach Glassmere; Doel, Frau und Junge bleiben an der Furt zurück. Er erreicht die Gildenhalle (nun „lion-and-lamp“ über der Tür), die Schreiberin bemerkt die Wunde.
+17	Kih	Er meldet die Viper als erledigt und legt Haut und Fänge vor. Die Schreiberin bestätigt das Siegel, zahlt vier Silber (40 Kupfer) an ihn aus, nennt Margit Crane mit der roten Tür und zählt das Brett auf (Coldbrook-Wölfe, Rustcut-Goblins, Glimmerdeep Ebene 1, Medaillon).
+18	K	Er setzt sich kurz und liest die Aushänge Coldbrook-Wölfe (vier Wölfe, 130 Kupfer) und Glimmerdeep (Ebene 1, 80 Kupfer, Käfer und Schleime) vollständig. Haut und Fänge liegen wieder im Beutel.
+19	WKp	Er nimmt Glimmerdeep Ebene 1 an (ACTIVE) und geht zur Chandlerei mit der roten Tür. Margit Crane ist da, untersucht die Bisswunde und bietet Salbe für zwei Kupfer an.
+20	Kh	Er zahlt Margit zwei Kupfer für die Salbe und fragt nach Rat und Waren für unter Tage. Sie verbindet, rät zur Schonung und bietet Waidwurz (1 Kupfer) und Mottenblütenasche (2 Kupfer) an.
+21	Khi	Er nimmt beides, zahlt drei Kupfer an Margit und fragt nach einem billigen Bett. Margit übergibt Topf und Asche selbst, empfiehlt Hesta im Lens and Ladle; nebenbei ein Schuldenstreit (Pelder, Wenna) unten auf der Straße.
+22	WKph	Er nimmt Topf und Asche (bereits übergeben) und geht zum Lens and Ladle, fragt nach Hesta. Die Wirtin empfängt ihn, nennt zwei Kupfer für Bett mit Essen und das Bad als „dritten Kupfer“.
+23	Kh	Er bestellt Suppe und Bad und reicht der Wirtin fünf Kupfer. Sie schiebt ein Kupfer zurück, nennt das Bad nun drei Kupfer und wartet auf seine Zustimmung; die Suppe kommt sofort, das Zimmer wird gezeigt.
+24	Kh	Er stimmt den drei Kupfer zu, badet und schläft bis zum Morgen. Die Wirtin nimmt das Geld, die Wunde ist ruhig, morgens bietet sie Haferbrei für einen Kupfer an.
+25	KhW	Er kauft den Haferbrei für einen Kupfer (Empfängerin Wirtin) und bricht zur Glimmerdeep-Grotte auf. Er erreicht nach Mittag die Spalte mit dem roten Akademiesiegel, aus dem Innern kommt ein Kauen.
+26	WSd	Er betritt die Grotte und folgt vorsichtig dem Kaugeräusch. Schleim- und Käferreste zeigen frühere Räumung, das Kauen stammt von Corvin Ash und Merrin, die an einem Feuer rasten.
+27	Kd	Er grüßt und fragt, was noch übrig ist. Corvin und Merrin nennen eine Königin mit Brut im tieferen Ast und bieten Begleitung mit fairer Teilung an.
+28	KWdg	Er nimmt die Begleitung an (faire Teilung, eigener Glitzer bleibt eigener). Die drei ziehen in eine Galerie mit totem Lager, Münzgrus und verschimmelten Rucksäcken.
+29	Ssd	Er untersucht die Wände, wie Corvin zeigte, und findet nichts. Corvin deutet auf die Decke, Merrin zeigt eine frische breite Schleifspur (vermutete Brutwache auf Runde).
+30	Kd	Er fragt Merrin, ob man die Brutwache bekämpft oder umgeht. Merrin und Corvin legen beide Wege dar und überlassen ihm die Wahl.
+31	Kd	Er wählt den Frontalkampf an der Galerie. Die Gruppe richtet einen Hinterhalt ein, nach langem Warten nähert sich ein Klappern.
+32	Kd	Er bezieht Stellung hinter Corvins Engstelle. Ein breites gepanzertes Wesen erscheint im Astmund und bleibt witternd stehen.
+33	Kd	Er hält still und lässt die Wache sich beruhigen. Das Wesen zieht sich zurück, später heißt es, die Gestalt sei nur Schatten gewesen; nach einer Stunde Warten fragt Corvin nach seiner Einschätzung.
+34	WKd	Er schlägt vor, der Spur leise zu folgen, Merrin bestimmt das Tempo. Merrin legt Marschordnung fest, man geht in den Ast, das Kauen ist wieder zu hören.
+35	Wd	Er folgt leise an der Wand. Die Gruppe erreicht eine Kammer („part 3“) mit Schalenbett und leerer Kristallhülle, Corvin formt lautlos „Eier“.
+36	Kd	Er fragt flüsternd, ob man Eier räumt oder erst späht. Corvin entscheidet zu spähen, man geht an der Wand entlang, aus einem dunklen Bogen kommt ein Schritt.
+37	Wd	Er folgt Merrins Wandpfad bis zu einem Felssporn. Im Bogen liegt eine breite sitzende Gestalt, Corvin hält es für das eigentliche Nest.
+38	Kd	Er fragt, ob der Rundgänger im Nest oder unterwegs ist. Corvin hält ihn für unterwegs, Alaric bemerkt eine pulsierende blaue Platte, die zurückgestellt wird.
+39	Kdt	Er schlägt einen Feuerzauber in den Bogen vor. Corvin ändert den Plan: tief auf den Rücken der Sitzenden, Merrin an die Kreuzung, und fragt nach seinem Mana.
+40	Kd	Er sagt, er habe Mana für mehr als einen Bolt. Merrin geht an die Kreuzung, Corvin gibt das Handzeichen vor, das Ticken im Bogen verstummt.
+41	Kdt	Er wirkt auf das Zeichen den „Feuerbolt“ tief auf den Rücken. Erzählt: kein Zauber kommt, Corvin hält ihn für zauberlos, alle erstarren, aus dem Rundgängerpfad ein Klicken.
+42	K	Systemabfrage #skills. Das Panel listet Basic Attack, Arcane Bolt (PP 18/50) und Arcane Ward.
+43	Kd	Er stellt klar, es sei Arcane Bolt, kein Feuer, bereit auf das nächste Zeichen. Corvin passt den Plan an: warten, bis das Ticken drei Atemzüge stetig läuft, dann Bolt mit seinem Schild.
+44	Kdt	Er wartet und feuert auf das Zeichen auf den Rücken der Brüterin. TARGET NEEDED, nichts verbraucht; aktive Szene nur Corvin und Merrin.
+45	Kdt	Er wiederholt den Bolt auf „die Sitzende hinter dem Bogen“. Erneut TARGET NEEDED ohne Ausführung.
+46	Kd	Er erklärt Corvin, die Verborgene sei kein gültiges Ziel. Corvin schlägt vor, sie mit einem Klopfen hervorzulocken oder abzuziehen.
+47	Kd	Er wählt das Klopfen mit einem Stein. Corvin wirft, die Brüterin erhebt sich hörbar.
+48	Kdt	Er feuert, sobald ihr Kopf den Rand überquert. TARGET NEEDED ohne Ausführung.
+49	Kd	Er hält den Zauber, bis sie sichtbar ist. Ein Panzer füllt den Bogenrand, der Kopf bleibt verborgen.
+50	Kd	Er hält weiter. Die Masse bleibt im Rahmen, Merrin und Corvin raten zur Geduld.
+51	Kd	Er hält weiter schweigend. Nach über einer halben Stunde zieht sich die Masse zurück und setzt sich wieder, Corvin bietet erneut den Tiefschuss an.
+52	Kd	Er stimmt dem Tiefschuss auf sein Wort zu. Corvin und Merrin stellen sich auf, das Kommando liegt bei Alaric.
+53	Kdt	Er ruft „Jetzt“ und feuert Arcane Bolt tief ins Nest. Erzählt ohne Panel: der Bolt schlägt ein, die Brüterin stürmt durch den Bogen und trifft Corvins Schild.
+54	Kdt	Er feuert auf den Kopf der durchgebrochenen Brüterin. TARGET NEEDED ohne Ausführung.
+55	Kdt	Er feuert auf „den Brutkäfer“. TARGET NEEDED ohne Ausführung.
+56	Kdt	Er feuert auf „den Riesenkäfer“. TARGET NEEDED ohne Ausführung.
+57	Kd	Er fragt Corvin, ob sie wirklich durch ist. Erzählt: das, was den Bogen füllte, war nur abgestoßene Hülle, keine Brüterin; junge Käfer flohen tiefer, Corvin fragt, ob man hineingeht.
+58	WKd	Er folgt Corvin durch den Bogen, Merrin bleibt an der Kreuzung zurück. Hinter dem Nest finden sie die Glimmer-Königin, die Kristall frisst.
+59	Kdt	Er gibt Corvin Halt und schießt Arcane Bolt auf ihre Flanke. Erzählt ohne Panel: Treffer, Corvin feuert ebenfalls einen Bolt, die Königin stürmt heran.
+60	Kdt	Er feuert erneut auf die verwundete Flanke. Die Königin beißt ihm in den Arm, Corvins Bolt tötet sie, die Grotte verstummt; unter ihr liegen ein Kristallspeer und eine Chitinplatte.
+61	K	Systembefehl #assign INT 4 WIL 3 VIT 3. Das Panel verteilt zehn Punkte und meldet fünf freie Restpunkte.
+62	KiWh	Er hebt Speer und Platte auf und schlägt Rückkehr zur Gilde vor. Beides verschwindet im magischen Beutel, Merrin schließt sich an der Kreuzung wieder an, in der Halle zahlt die Schreiberin 80 Kupfer auf zwei Namen, je 40 an Alaric und Corvin.
+63	K	Systembefehl #assign INT 2 WIL 2 VIT 1. Das Panel bestätigt und meldet erneut fünf freie Restpunkte.
+64	K	Er lässt sich das Brett zeigen. Vier Aushänge: Furt-Viper (50), zwei Wölfe Coldbrook (150), Rustcut-Goblins (220), Snare-Lodge bei Trapper Marrow (70).
+65	K	Er wählt den Snare-Lodge-Auftrag und erbittet den Zettel. Die Schreiberin trägt ihn ein und reicht den Zettel, Merrin fragt an der Tür, ob sie mitgehen.
+66	K	Er nimmt den Zettel und fragt Merrin. Systempanel CLARIFY mit vier Optionen, in denen die Snare-Lodge fehlt; nicht ausgeführt.
+67	WKp	Er präzisiert den Snare-Lodge-Zettel und fragt Merrin erneut. Merrin und Corvin kommen mit, die drei gehen nach Coldbrook bis zur Gabelung zwischen Dorf und Hütte.
+68	W	Er wählt den Weg zur Hütte, Corvin soll auf Drähte achten. Erzählt wird erneut der Aufbruch aus der Halle, dann erreichen sie die Lichtung mit der Fallenhütte; niemand ist dort.
+69	WKp	Er erklärt die Pflicht erfüllt und will bei Marrow im Dorf übernachten. Zurück im Dorf öffnet Marrow seine Kate und bietet Boden und Gerstentopf an.
+70	Kh	Er fragt nach dem Preis für drei. Marrow nennt neun Kupfer, Corvin zählt sie ihm sofort hin; draußen testet ein Wolf die Fallenlinie.
+71	Kh	Er zählt selbst neun Kupfer für Marrow hin und fragt nach den Wölfen und einer Bezahlung an die Gilde. Marrow will nicht zahlen, bietet Wissen und erwähnt ein Gildenkopfgeld; die Münzen bleiben auf dem Brett liegen.
+72	Kh	Systembefehl #pay für eine Zahlkarte. Panel: neun Kupfer an Marrow, Börse 96 auf 87 Kupfer.
+73	K	Er nimmt Marrows Wissen an und legt sich schlafen. Marrow nimmt die neun Kupfer, am frostigen Morgen deutet er nächtliche Wolfsspuren an.
+74	KSWs	Er bittet Marrow, die Wolfskreuzung zu zeigen, und kündigt Rückkehr nach Glassmere an. Marrow zeigt Spuren (Jungtiere, alter Leitwolf, Bau westlich am Bach) und bleibt an seiner Kate zurück; die Gruppe erreicht die Gildenhalle.
+75	Kh	Er gibt den Snare-Lodge-Zettel ab und will das Wolfskopfgeld. Er erhält sieben Silber, Corvin bekommt die Hälfte aus seiner Hand; das Wolfsangebot sei heute abgenommen, Merrin verabschiedet sich zur Rustcut-Grube.
+76	K	Er liest die neuen Aushänge und fragt nach Wolfsaufträgen. Es hängt doch ein neuer Coldbrook-Wolfsauftrag (vier Wölfe, 140 Kupfer), dazu Viper, Goblins, Glimmerdeep und Kontorbücher aus dem Zollhaus; Corvin rät zum Wolfsauftrag.

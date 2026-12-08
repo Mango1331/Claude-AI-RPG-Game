@@ -1,0 +1,79 @@
+1	C	-	Rogue und Basic Attack sind am Wegrand gebucht, AGI und PER auf 6, Münzwert 50 (fünf Silber). Die Fertigkeitswahl folgt in Zug 2.
+2	C	-	Genau Razor Cut und Evasive Step treten zu Basic Attack; Lage unverändert am Wegrand. Die folgende Eingabe (Weg nach Glassmere) schließt an.
+3	F	-	Bewegung nach Glassmere gebucht (Wegrand zu Stadt), Zeit läuft weiter. Das Lesen der Aushänge in Zug 4 kann anschließen.
+4	F	-	Torwache wird anwesend gebucht, Linsenschleiferei und Weaver's Row als Orte angelegt. Erzählung und Lage passen, der Zoll in Zug 5 schließt an.
+5	P	lost:zahlung	Der erzählte Torzoll von einem Kupfer an die Wache wird nicht gebucht, der Münzwert bleibt 50 bis Zug 9. Einlass, Wegweisung und Gilde als nächster Schritt sind sonst voll spielbar.
+6	F	-	Ortswechsel in die Gildenhalle gebucht, Schreiberin und Leserin anwesend, Brett mit genau den fünf erzählten Aufträgen gelistet. Registrierung in Zug 7 schließt an.
+7	F	-	Keine Buchung, die Schreiberin verlangt erst die Gebühr; nachvollziehbare Zurückweisung, Lot-Auftrag bleibt gelistet. Statusabfrage und Zahlung folgen ohne Bruch.
+8	F	-	Statuspanel ohne Zustandsänderung; Münzwert 50 im Zustand, im Panel nicht gezeigt. Die Zahlung in Zug 9 schließt an.
+9	F	-	Zwei Silber an die Schreiberin als Gebühr gebucht (50 zu 30), Gildenplakette im Besitz. Annahme des Lotzettels in Zug 10 schließt an.
+10	F	-	Lot-Auftrag aktiv, Zettel im Besitz; Ziel, Lohn 45 und Abgabe an der Gilde erzählt. Folgende Reise zur Furt ist möglich.
+11	L	lost:ort	Primärursache: Die Erzählung bringt Alaric durchs Südtor bis an die Furt, gebucht bleibt er in der Gildenhalle ohne Zeitverlauf. Die folgende Ufersuche kann dadurch nicht an der Furt anschließen.
+12	L	dep:11	Folge von 11: Die Erzählung widerruft die Reise ausdrücklich und verlegt die beabsichtigte Ufersuche in die Halle (PER-Wurf 38 Erfolg). Statt eines Fundes entsteht der gebuchte Furtarbeiter mit einem Hinweis; die Suche am Ufer ist verloren.
+13	F	repeat:11	Tatsächlich nötiger Korrekturzug: dieselbe Reise wird erneut erklärt und jetzt mit Zeitverlauf zur Furt gebucht. Die angekündigte Suche bleibt für den nächsten Zug offen, Zug 14 schließt an.
+14	F	-	Suche an den Außenbögen an der Furt, gebucht keine Bodenobjekte; erzählter Fehlschlag passt zur Lage. Zug 15 schließt mit neuer Suchstelle an.
+15	F	-	Das Messinglot liegt gebucht als aufnehmbares Bodenobjekt an der Furt, Erzählung und Fund passen. Rückweg mit Lot in Zug 16 schließt an.
+16	F	-	Rückkehr in die Gildenhalle gebucht, Auftrag abgeschlossen, 45 Kupfer gezahlt (30 zu 75), Lot aus dem Besitz, Stufe 2. Die Schreiberfigur wechselt ohne Erklärung von weiblich zu männlich, ohne funktionale Folge.
+17	F	-	Ungültiges Attribut DEX vom System korrekt abgewiesen, nichts gebucht, fünf Punkte bleiben frei. Ursache ist die Spielereingabe.
+18	F	repeat:17	Korrekturzug wegen eigenem Tippfehler in 17, kein Systemfehler: PER 8, AGI 8, WIL 6 gebucht. Brettlesen in Zug 19 schließt an.
+19	F	-	Brett zeigt gebucht genau Wildkatze, Eber, Goblins und Grotte als gelistet, Lot abgeschlossen; Erzählung deckungsgleich. Annahme in Zug 20 möglich.
+20	F	-	Eberauftrag aktiv, Zettel im Besitz, Schreiber anwesend. Auskunft zum Obstgarten passt, Zug 21 schließt an.
+21	F	-	Keine Zustandsänderung; erzählter Lohn 75 entspricht der späteren Auszahlung. Der Weg zum Obstgarten in Zug 22 schließt an.
+22	F	-	Ortswechsel zum Obstgarten gebucht, Dossan Mehre anwesend auf kurzer Distanz. Erzählte Lageangaben erlauben Zug 23.
+23	F	-	Wechsel in die Uferreihen gebucht, Dossan und der Hund bleiben gebucht am Tor zurück; zwei Eber anwesend (kurz und mittel). Angriffsabsicht in Zug 24 schließt an.
+24	P	-	Systemrückfrage nach der Fertigkeit, nichts ausgeführt; als Grund nennt das Panel das Wort charge, obwohl der Schurke keine solche Fertigkeit hat. Kostet einen Zug, Lage unverändert.
+25	P	repeat:24	Nötige Wiederholung nach der Rückfrage. Der gewollte Konter im Moment des Ansturms geht verloren: der Schnitt unterbleibt auf kurzer Distanz, erst danach wird der Eber als im Nahkampf gebucht; Zug 26 kann anschließen.
+26	F	-	Eber A im Nahkampf, Kampf aktiv gebucht, Treffer und Verwundung passen. Zug 27 schließt an.
+27	F	-	Kampf läuft gebucht weiter, Eber A lebt, B auf mittlerer Distanz. Erzählung passt.
+28	F	-	Eber A tot gebucht, Fell und zwei Hauer im Besitz, Stufe 3; B bleibt gebucht anwesend, was zur Flucht innerhalb des Gartens passt. Verfolgung in 31 kann anschließen.
+29	F	-	Erneut DEX vom System korrekt abgewiesen, nichts gebucht. Ursache Spielereingabe.
+30	F	repeat:29	Korrekturzug wegen eigenem Tippfehler: WIL 8, VIT 7, AGI 9 gebucht. Kein Systemfehler.
+31	F	-	Verfolgung ohne Ortswechsel, Eber B gebucht weiter anwesend; erzählte Fährte ohne Sicht ist stimmig. Zug 32 schließt an.
+32	F	-	Eber B gebucht auf weiter Distanz mit Teildeckung, Vertragsziel verbleibenden Eber finden offen; erzählter Fund in der Suhle passt. Annäherung in 33 schließt an.
+33	F	-	Eber B gebucht im Nahkampf, Kampf noch nicht aktiv; erzählt dreht sich das Tier und stellt sich. Der Schlag in 34 kann anschließen.
+34	F	-	Kampf aktiv, Treffer erzählt, Eber B lebt noch. Zug 35 schließt an.
+35	F	-	Eber B tot gebucht, zweites Fell und dritter Hauer im Besitz. Beide Eber für den Auftrag erledigt, Rückweg möglich.
+36	F	-	Rückkehr in die Stadt gebucht, Wache anwesend; Erzählung endet vor der Gildenhalle, Dossan wird nicht mehr aufgesucht. Die Abgabe ist offen und kann im nächsten Zug folgen.
+37	L	lost:ort	Primärursache: Erzählt steht Alaric in der Gildenhalle in der Schlange vor einem neu beschriebenen Schreiber, gebucht bleibt er auf der Straße bei der Wache. Abgabe nicht ausgeführt, Zug 38 muss den Eintritt wiederholen.
+38	P	repeat:37,false:besitz	Tatsächlich nötiger Korrekturzug: Eintritt und Abgabe jetzt gebucht, 75 Kupfer gezahlt (75 zu 150), Stufe 4. Ein Fell und ein Hauer gehen erzählt in die Vermittlung, gebucht bleiben zwei Felle und drei Hauer im Besitz; der versprochene Vermittlungserlös wird nie gebucht.
+39	F	-	Erneut DEX vom System korrekt abgewiesen. Ursache Spielereingabe.
+40	F	repeat:39	Korrekturzug wegen eigenem Tippfehler: AGI 11, WIL 10, VIT 8 gebucht.
+41	F	-	Brett erzählt Wildkatze, Goblins, Grotte, gebucht ebenso gelistet. Der Vermittlungserlös bleibt erzählte Zusage ohne Buchung (Folge aus 38).
+42	F	-	Wildkatzenauftrag aktiv, Zettel im Besitz, Lohn 35 passt zur späteren Auszahlung. Der Weg in Zug 43 schließt an.
+43	F	-	Wechsel über den Viehweg zum Rain gebucht, Wildkatze A anwesend und aufmerksam auf kurzer Distanz. Erzählter Kontakt passt.
+44	F	-	Katze gebucht auf mittlere Distanz, erzähltes Umkreisen passt. Zug 45 schließt an.
+45	F	-	Katze gebucht auf weiter Distanz, erzählt geduckt zum Sprung. Abfangabsicht in 46 schließt an.
+46	P	-	Systemrückfrage nach der Fertigkeit, nichts ausgeführt; als Grund nennt das Panel das Wort brace. Kostet einen Zug.
+47	P	repeat:46	Nötige Antwort auf die Rückfrage, nur mit dem Fertigkeitsnamen. Der Schnitt wird auf weite Distanz verschwendet, erst danach gebucht im Nahkampf; der gewollte Abfangmoment aus 46 geht verloren, Zug 48 schließt aber an.
+48	F	-	Katze tot gebucht, Fell, eine Kralle und zwei Fänge im Besitz, wie erzählt. Rückweg kann folgen.
+49	F	-	Gildenhalle gebucht, Auftrag abgeschlossen, 35 Kupfer gezahlt (150 zu 185), Stufe 5. Die erzählte Krallenwunde war im Kampf nicht erzählt, ohne Folge.
+50	F	-	VIT 11 und WIL 12 korrekt gebucht.
+51	F	-	Witwe Anshs Haus und Lens and Ladle als Orte angelegt, Auskunft passt. Zug 52 schließt an.
+52	F	-	Wechsel zu Witwe Ansh gebucht, sie ist anwesend. Sie nennt die Wunde einen Katzenriss, obwohl Eber sie zugefügt hatten; Zahlung in Zug 53 schließt an.
+53	F	-	Zwei Kupfer an Ansh gebucht (185 zu 183), Wechsel zum Lens and Ladle, Wirtin anwesend. Erzählung passt.
+54	F	-	Keine Änderung, Preis drei Kupfer genannt. Zahlung in 55 schließt an.
+55	F	-	Drei Kupfer an die Wirtin gebucht (183 zu 180), Pritsche und Essen erzählt. Schlaf in 56 schließt an.
+56	F	-	Nacht gebucht (Zeit springt auf den Morgen), Ort und Wirtin bleiben. Frage nach Arbeit folgt.
+57	F	-	Auskunft, Jägerbörse als Ort angelegt. Weg zur Gilde in 58 schließt an.
+58	F	-	Gildenhalle gebucht, Brett mit drei neuen Aufträgen (Wildkatzen-Keulung, Eber in Obstreihen, Messinglineal des Grindmasters) plus Goblins und Grotte; die fünf erzählten Aushänge stimmen. Annahme in 59 möglich.
+59	F	-	Keulungsauftrag aktiv, Zettel im Besitz, Lohn 45 passt. Zug 60 schließt an.
+60	F	-	Rain gebucht ohne anwesende Kreatur; erzählter Suchausfall passt zur Lage. Lauer in 61 schließt an.
+61	F	-	Bendrick und Wildkatze B gebucht anwesend (kurz bzw. weit). Erzählung passt.
+62	F	-	Katze bleibt gebucht weit entfernt mit Teildeckung; dass sie nicht kommt, ist eine legitime Weltreaktion. Zug 63 schließt an.
+63	L	lost:ziel,protection:spielerwille	Der ausdrücklich gewählte Ansturm wird nicht versucht: die Erzählung lässt ihn in Alarics Kopf sterben und hält ihn am Weißdorn fest, gebucht keine Bewegung. Schutzverletzung, weil die Erzählung die Entscheidung der Spielerfigur ohne Probe oder Weltreaktion ersetzt; als Zustand wurde nichts gegen den Spieler gebucht.
+64	F	-	Bendrick gebucht anwesend auf weiter Distanz, Katze ohne Deckung; erzählter Plan mit Hund ist stimmig. Zug 65 schließt an.
+65	F	-	Katze gebucht im Nahkampf, wie erzählt. Schlag in 66 schließt an.
+66	F	-	Kampf aktiv, Treffer erzählt, Katze lebt. Zug 67 schließt an.
+67	P	false:besitz	Katze tot gebucht, Bendrick wieder in der Szene. Gebucht kommen ein zweites Fell und zwei Krallen in Alarics Besitz, erzählt bleibt der Kadaver unversehrt und wird von Bendrick beansprucht und in Sackleinen zu den Pferchen gezogen.
+68	F	-	Wechsel mit Bendrick zu dessen Pferchen gebucht, Bendrick anwesend; Wundversorgung passt. Der Kadaver existiert gebucht nicht als Objekt.
+69	F	-	Absprache mit Bendrick ohne Zustandsänderung. Zug 70 schließt an.
+70	P	dep:67	Gildenhalle gebucht, Keulung abgeschlossen, 45 Kupfer gezahlt (180 zu 225); Bendrick bleibt gebucht an den Pferchen zurück. Das gewählte Sackbündel ist nicht gebucht, die Erzählung lässt seinen Verbleib widersprüchlich offen.
+71	P	false:auftrag	Gebucht sind Messinglineal, Eber, Goblins und Grotte gelistet; die Erzählung erklärt den Furtauftrag für schon erledigt und nennt nur drei offene Aufträge, die Grotte jetzt mit sechzig statt fünfzig. Die folgende Wahl des Lineals bleibt dennoch möglich.
+72	F	-	Details zum neuen Eberauftrag ohne Zustandsänderung. Die andere Wahl in Zug 73 ist freiwillig.
+73	F	-	Linealauftrag aktiv, Zettel im Besitz, Wechsel zur Jägerbörse mit Händlerin gebucht. Die Bewertung von zwei Fellen, drei Krallen und zwei Fängen entspricht den gebuchten Wildkatzenteilen.
+74	L	lost:verkauf	Primärursache: Der erzählte Verkauf für sechzehn Kupfer an die Händlerin wird nicht gebucht. Münzwert bleibt 225, Felle, Krallen und Fänge bleiben im Besitz.
+75	P	dep:74	Wechsel zur Furt gebucht. Das Einstecken der sechzehn Münzen aus 74 ist nicht möglich, und die Erzählung lässt Felle und Krallendose wieder im Beutel liegen, entgegen 74, aber passend zur Buchung.
+76	F	-	Messinglineal gebucht als aufnehmbares Bodenobjekt an der Furt; Fund passt. Mitnahme in 77 schließt an.
+77	F	-	Lineal im Besitz, Wechsel zur Linsenschleiferei gebucht, nur der Lehrling anwesend; der abwesende Meister passt zur Lage. Zug 78 schließt an.
+78	F	-	Keine Änderung, der Lehrling bietet Annahme an und verweist auf die Gilde. Der Meister heißt jetzt Rennick, am selben Ort wie zuvor Meister Ebrith, ohne Folge für den Auftrag.
+79	F	-	Lehrling bleibt im Laden zurück, Gildenhalle gebucht, Linealauftrag abgeschlossen, 40 Kupfer gezahlt (225 zu 265), Lineal aus dem Besitz. Erzählung und Lage stimmen.

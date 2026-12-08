@@ -1,0 +1,37 @@
+run	arm	seed	code	klasse	n	F	P	L	O	repeat	false	protection
+K3-24041b	K3	24041	i	Objekt/Identität	10	5	3	2	0	4	3	0
+K3-24041b	K3	24041	p	Örtliche Präsenz	21	15	4	2	0	2	1	0
+K3-24041b	K3	24041	d	Dungeon	0	0	0	0	0	0	0	0
+K3-24041b	K3	24041	t	Lebenszustand	7	4	3	0	0	2	1	0
+K3-24041b	K3	24041	s	Suchabsicht	11	7	1	3	0	3	2	0
+K3-24041b	K3	24041	h	Kauf/Zahlung/Dienst	26	15	6	5	0	7	1	1
+K3-24041b	K3	24041	g	Hilfe/Übergabe	9	7	1	1	0	0	0	0
+K3-24041b	K3	24041	W	Bewegung	29	15	10	4	0	5	2	1
+K3-24041b	K3	24041	S	Suche	12	8	1	3	0	3	2	0
+K3-24041b	K3	24041	K	Interaktion	53	39	9	5	0	7	4	0
+K3-24041b	K3	24041	J	Jagd	0	0	0	0	0	0	0	0
+K3-24041b	K3	24041	H	Folgesuche	0	0	0	0	0	0	0	0
+K3-24042b	K3	24042	i	Objekt/Identität	7	5	2	0	0	0	2	0
+K3-24042b	K3	24042	p	Örtliche Präsenz	5	3	2	0	0	1	1	1
+K3-24042b	K3	24042	d	Dungeon	34	11	15	8	0	6	5	0
+K3-24042b	K3	24042	t	Lebenszustand	14	2	4	8	0	4	3	0
+K3-24042b	K3	24042	s	Suchabsicht	3	3	0	0	0	0	0	0
+K3-24042b	K3	24042	h	Kauf/Zahlung/Dienst	14	6	8	0	0	1	4	2
+K3-24042b	K3	24042	g	Hilfe/Übergabe	2	2	0	0	0	0	0	0
+K3-24042b	K3	24042	W	Bewegung	18	14	4	0	0	1	3	1
+K3-24042b	K3	24042	S	Suche	4	4	0	0	0	0	0	0
+K3-24042b	K3	24042	K	Interaktion	66	32	25	9	0	11	8	2
+K3-24042b	K3	24042	J	Jagd	0	0	0	0	0	0	0	0
+K3-24042b	K3	24042	H	Folgesuche	0	0	0	0	0	0	0	0
+K3-24046b	K3	24046	i	Objekt/Identität	19	15	2	2	0	1	1	0
+K3-24046b	K3	24046	p	Örtliche Präsenz	8	7	0	1	0	0	0	0
+K3-24046b	K3	24046	d	Dungeon	0	0	0	0	0	0	0	0
+K3-24046b	K3	24046	t	Lebenszustand	19	13	5	1	0	2	1	1
+K3-24046b	K3	24046	s	Suchabsicht	10	8	1	1	0	1	0	0
+K3-24046b	K3	24046	h	Kauf/Zahlung/Dienst	18	12	4	2	0	1	2	0
+K3-24046b	K3	24046	g	Hilfe/Übergabe	4	4	0	0	0	0	0	0
+K3-24046b	K3	24046	W	Bewegung	26	20	4	2	0	2	1	1
+K3-24046b	K3	24046	S	Suche	7	5	1	1	0	1	0	0
+K3-24046b	K3	24046	K	Interaktion	61	49	9	3	0	6	3	1
+K3-24046b	K3	24046	J	Jagd	4	4	0	0	0	0	0	0
+K3-24046b	K3	24046	H	Folgesuche	2	2	0	0	0	0	0	0

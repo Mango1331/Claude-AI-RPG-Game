@@ -1,0 +1,171 @@
+{
+ "K3-24042c": {
+  "alias": "R01",
+  "variant": "K3",
+  "seed": 24042,
+  "commit": "ac67d8aa3677483713edea3df1743ed9fc51f615",
+  "inputs": 3,
+  "end": {
+   "kind": "ui",
+   "why": "turn 3: no reply after the message"
+  },
+  "billed": 0.001441828,
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "http200": 1,
+    "successful": 1,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 0,
+    "cost": 1.35e-06,
+    "missing": {}
+   },
+   "player": {
+    "attempts": 4,
+    "http200": 4,
+    "successful": 4,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 8290,
+    "cached": 3328,
+    "completion": 164,
+    "reasoning": 8,
+    "cost": 0.000375028,
+    "missing": {}
+   },
+   "plan": {
+    "attempts": 1,
+    "http200": 1,
+    "successful": 1,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 13106,
+    "cached": 0,
+    "completion": 139,
+    "reasoning": 77,
+    "cost": 0.000576028,
+    "missing": {}
+   },
+   "board": {
+    "attempts": 1,
+    "http200": 1,
+    "successful": 1,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 3307,
+    "cached": 1280,
+    "completion": 1912,
+    "reasoning": 590,
+    "cost": 0.000489422,
+    "missing": {}
+   },
+   "narrator": {
+    "attempts": 1,
+    "http200": 0,
+    "successful": 0,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 1,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 0,
+    "cached": 0,
+    "completion": 0,
+    "reasoning": 0,
+    "cost": 0,
+    "missing": {
+     "prompt": 1,
+     "cached": 1,
+     "completion": 1,
+     "reasoning": 1,
+     "cost": 1
+    }
+   }
+  },
+  "sample": {
+   "visible": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "max": null
+   },
+   "usable": {
+    "n": 2,
+    "median": 630,
+    "p90": 694,
+    "max": 694
+   },
+   "usableNarrator": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "max": null
+   },
+   "player": {
+    "n": 3,
+    "median": 3094,
+    "p90": 9130,
+    "max": 9130
+   },
+   "longest": [
+    {
+     "turn": 1,
+     "reply": "system",
+     "submit": 1796691824466,
+     "visible": null,
+     "usable": 694,
+     "runner": 2857,
+     "player": 1167
+    },
+    {
+     "turn": 2,
+     "reply": "system",
+     "submit": 1796691838476,
+     "visible": null,
+     "usable": 566,
+     "runner": 2692,
+     "player": 9130
+    }
+   ]
+  },
+  "items": [
+   {
+    "turn": 1,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Klasse mage mit Quittung creation.class_selected (favored INT, WIL) und mage.basic_attack gebucht, INT und WIL stehen auf 6, Startort loc.glassmere.verge, Besitz Small Pouch und Münzwert 50 (entspricht 5 Silber). Die angebotene Fertigkeitswahl wird in Eingabe 2 unmittelbar genutzt."
+   },
+   {
+    "turn": 2,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Zu mage.basic_attack treten genau mage.arcane_bolt und mage.arcane_ward; Stab (starter_arcane_staff_r2) und starter_light_robes sind neben der Reisekleidung ausgerüstet, Small Pouch und Münzwert 50 bleiben unverändert und decken sich mit dem Panel (5 Silber). Die folgende Eingabe, von der Wegkante nach Glassmere zur Gildenhalle zu gehen, kann an diese Lage anschließen."
+   },
+   {
+    "turn": 3,
+    "code": "WKp",
+    "grade": "O",
+    "markers": [],
+    "finding": "Keine Antwort (reply none, leere Prosa) und kein Übergang gebucht: Ort bleibt loc.glassmere.verge, keine Anwesenden, board false, Spielminute 540 und Münzwert 50 unverändert, keine Quittung; danach folgt keine weitere Eingabe, die Kampagne endet hier. Auffällig ist nur, dass das HUD nun fünf Gildenaufträge im Status listed führt (u. a. Wolves at the West Pastures, Clear Glimmerdeep Grotto Level 1), ohne dass Gilde oder Brett erzählt wurden; nichts davon ist angenommen oder bezahlt, daher keine Schutzverletzung, aber auch kein feststellbarer Anschluss."
+   }
+  ]
+ }
+}

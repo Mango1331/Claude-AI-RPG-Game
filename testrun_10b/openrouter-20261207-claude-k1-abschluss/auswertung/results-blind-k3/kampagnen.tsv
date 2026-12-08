@@ -1,0 +1,6 @@
+run	alias	arm	seed	end	n	C	F	P	L	O	play	primary	dep	repeat	false	lost	protection	usd	usd_per_input	calls	repairs	visible_ms_median	visible_ms_p90
+K3-24041	R04	K3	24041	harness	17	2	8	3	4	0	15	2	5	3	0	2	0	0.0303	0.00178	65	7	10100	15400
+K3-24042	R01	K3	24042	ui	28	2	19	5	1	1	26	3	1	4	2	1	1	0.058	0.00207	117	9	11535	18815
+K3-24046	R05	K3	24046	harness	16	2	10	3	1	0	14	3	1	2	1	2	0	0.0316	0.00197	64	4	10269.5	16899
+K3-24049	R03	K3	24049	extractor_failed	16	2	12	0	2	0	14	2	0	1	0	2	0	0.0314	0.00196	64	7	8538	18739
+K3-24049b	R02	K3	24049	extractor_failed	5	2	1	2	0	0	3	1	1	0	1	1	0	0.0076	0.00152	16	1	17141	24249

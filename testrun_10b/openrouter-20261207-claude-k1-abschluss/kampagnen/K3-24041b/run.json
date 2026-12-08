@@ -1,0 +1,1772 @@
+{
+ "runId": "20261208-002714Z-roadside_livelihood",
+ "build": "4.3.0-c.6.6.287",
+ "git": {
+  "commit": "ac67d8aa3677",
+  "branch": "HEAD",
+  "dirty": [
+   "vereth-engine/tools/st_live/live/driver.mjs",
+   "avereth-engine/tools/st_live/live/run_live.mjs",
+   "avereth-engine/tools/st_live/live/blind_playability.mjs",
+   "avereth-engine/tools/st_live/live/guides/roadside_livelihood.json"
+  ]
+ },
+ "scenario": null,
+ "stub": false,
+ "seed": 24041,
+ "fixture": null,
+ "fixtureReload": null,
+ "persona": "Warrior: a practical traveller who likes dependable companions and wants to repay an early kindness.",
+ "guide": {
+  "id": "roadside_livelihood",
+  "chain": [
+   "roadside_livelihood"
+  ],
+  "files": [
+   "tools/st_live/live/guides/roadside_livelihood.json"
+  ]
+ },
+ "end": {
+  "kind": "done",
+  "why": null
+ },
+ "timing": {
+  "totalMs": 2021776,
+  "stStartMs": 14530,
+  "setupMs": 35497,
+  "turns": 80,
+  "gameMs": 1588784,
+  "decideMs": 189480
+ },
+ "preflight": {
+  "endpoint": "http://127.0.0.1:8792/r/K3-24041b/api/v1/models",
+  "reachable": true,
+  "status": 200,
+  "models": [
+   "stealth/tinsel-alpha",
+   "qwen/qwen4-35b-a3b",
+   "qwen/qwen4-35b-a3b:tee",
+   "minimax/minimax-m4",
+   "~recursive/flint-latest:free",
+   "recursive/flint-v1.1:free",
+   "z-ai/glm-5.4",
+   "amazon/ergo-1.0",
+   "scaledown/toolcall:free",
+   "~google/gemini-hydrogen-latest",
+   "~google/gemini-carbon-latest",
+   "~google/gemini-neon-latest",
+   "~moonshotai/kimi-pro-latest",
+   "stepfun/step-5",
+   "inclusionai/lingsante-3.1-air-vl",
+   "inclusionai/ling-3.2-air",
+   "upstage/solar-mini-4-5",
+   "upstage/solar-pro-4-contributor",
+   "xiaomi/mimo-v2.6-flash-mopd",
+   "thinkingmachines/inkling-2-mini",
+   "thinkingmachines/inkling-2-mini:tee",
+   "radixark/daisyrose-27b",
+   "mistralai/pixtral-large-2502",
+   "google/gemini-4-neon",
+   "google/gemini-4-neon:batch",
+   "openai/gpt-6.2-astra-pro",
+   "openai/gpt-6.2-astra-pro:batch",
+   "openai/gpt-6.2-astra",
+   "openai/gpt-6.2-astra:batch",
+   "openai/gpt-6.2-sol-pro",
+   "openai/gpt-6.2-sol-pro:batch",
+   "openai/gpt-6.2-sol",
+   "openai/gpt-6.2-sol:batch",
+   "tencent/hy4-flash",
+   "qwen/qwen4-max",
+   "inclusionai/ling-3.2-flash",
+   "google/gemini-4-hydrogen",
+   "google/gemini-4-hydrogen:batch",
+   "baidu/ernie-5.5-flash-preview",
+   "baidu/ernie-light-dt-1.0-intl",
+   "google/gemini-4-carbon",
+   "google/gemini-4-carbon:batch",
+   "thinkingmachines/inkling-2-small",
+   "anthropic/claude-fable-5.2",
+   "anthropic/claude-fable-5.2:batch",
+   "meta/muse-ember",
+   "liquid/lfm-3-1.7b",
+   "liquid/lfm-3-1.7b:free",
+   "google/gemini-omni-1.2-flash",
+   "kt/midm-k-3.0-pro",
+   "google/gemini-omni-1.1-flash",
+   "ricursiveai/ripple-65b-preview",
+   "tencent/hy4",
+   "motif-technologies/motif-3",
+   "z-ai/glm-5.3-flashx-legal",
+   "particle-ai/particle-1",
+   "particle-ai/particle-1:free",
+   "openai/gpt-6.1-terra-pro",
+   "openai/gpt-6.1-terra-pro:batch",
+   "openai/gpt-6.1-terra",
+   "openai/gpt-6.1-terra:batch",
+   "moonshotai/kimi-k3.1-pro",
+   "moonshotai/kimi-k3.1-pro:batch",
+   "minimax/minimax-m3.1-flash",
+   "deepseek/deepseek-v4.1-flash-1017",
+   "deepseek/deepseek-v4.1-flash-1017:batch",
+   "deepseek/deepseek-v4.1-flash-1017:tee",
+   "elorian/glimpse",
+   "reflection/beam-1.0-501b-a23b",
+   "prism-ml/ternary-bonsai-2-9b",
+   "meta/muse-spark-open",
+   "nvidia/nemotron-3.5-super-vl",
+   "nvidia/nemotron-3.5-super-vl:free",
+   "liquid/lfm-2.5-24b-a2b",
+   "google/gemini-4-argon",
+   "google/gemini-4-argon:batch",
+   "scaledown/summarize",
+   "scaledown/extract",
+   "meta/muse-wonder",
+   "anthropic/claude-haiku-5.5",
+   "anthropic/claude-haiku-5.5:batch",
+   "google/gemini-nano-banana-2.1",
+   "mistralai/mistral-large-4-0",
+   "inclusionai/ling-3.1-flash",
+   "openai/gpt-6.1-sol-pro",
+   "openai/gpt-6.1-sol-pro:batch",
+   "openai/gpt-6.1-sol",
+   "openai/gpt-6.1-sol:batch",
+   "anthropic/claude-sonnet-5.5",
+   "anthropic/claude-sonnet-5.5:batch",
+   "perceptron/perceptron-mk1.5",
+   "fireworks/ember-1",
+   "z-ai/glm-5.3-prime",
+   "qwen/qwen3.8-max-prime",
+   "aion-labs/aion-3.5-mini",
+   "aion-labs/aion-3.5",
+   "cohere/command-a-plus",
+   "openai/gpt-6-luna-pro",
+   "openai/gpt-6-luna-pro:batch",
+   "openai/gpt-6-luna",
+   "openai/gpt-6-luna:batch",
+   "openai/gpt-6-sol-pro",
+   "openai/gpt-6-sol-pro:batch",
+   "openai/gpt-6-sol",
+   "openai/gpt-6-sol:batch",
+   "anthropic/claude-opus-5.5",
+   "anthropic/claude-opus-5.5:batch",
+   "xiaomi/mimo-v2.6-pro-ultraspeed",
+   "xiaomi/mimo-v2.6-flash",
+   "xiaomi/mimo-v2.6-pro",
+   "x-ai/grok-4.7",
+   "x-ai/grok-4.7:batch",
+   "qwen/qwen3.8-omni-flash",
+   "prism-ml/ternary-bonsai-2-27b",
+   "z-ai/glm-5.3-flashx",
+   "~deepseek/deepseek-pro-latest",
+   "~deepseek/deepseek-flash-latest",
+   "~deepseek/deepseek-flash-latest:tee",
+   "inference-net/schematron-v2-turbo",
+   "inference-net/schematron-v2-small",
+   "~openai/gpt-astra-latest",
+   "~openai/gpt-sol-latest",
+   "~openai/gpt-terra-latest",
+   "~openai/gpt-luna-latest",
+   "sakana/fugu-ultra-v2",
+   "sakana/fugu-max",
+   "inclusionai/ling-3.0-flash-vl",
+   "deepseek/deepseek-v4.1-flash",
+   "deepseek/deepseek-v4.1-flash:batch",
+   "openai/gpt-6-astra",
+   "openai/gpt-6-astra:batch",
+   "openai/gpt-6-astra-pro",
+   "openai/gpt-6-astra-pro:batch",
+   "qwen/qwen3.8-max-0902",
+   "qwen/qwen3.8-max-0902:batch",
+   "meta/muse-spark-1.3",
+   "google/gemini-3.8-flash",
+   "google/gemini-3.8-flash:batch",
+   "anthropic/claude-fable-5.1",
+   "anthropic/claude-fable-5.1:batch",
+   "ibm-granite/granite-4.2-8b",
+   "tencent/hy4-preview",
+   "~z-ai/glm-flash-latest",
+   "~z-ai/glm-flash-latest:tee",
+   "qwen/qwen3.8-flash",
+   "z-ai/glm-5.3-flash",
+   "z-ai/glm-5.3-flash:batch",
+   "z-ai/glm-5.3-flash:tee",
+   "deepseek/deepseek-v4-flash-vision-exp",
+   "tencent/hy-mt2-1.8b",
+   "tencent/hy-mt2-30b-a3b",
+   "~z-ai/glm-latest",
+   "tencent/hy-mt2-7b",
+   "z-ai/glm-5.3",
+   "z-ai/glm-5.3:batch",
+   "qwen/qwen3.8-27b",
+   "qwen/qwen3.8-27b:batch",
+   "google/gemini-3.7-flash",
+   "google/gemini-3.7-flash:batch",
+   "bytedance-seed/seed-2-1-turbo",
+   "qwen/qwen3.8-2.4t-a95b",
+   "deepseek/deepseek-v4-pro-0813",
+   "x-ai/grok-4.6",
+   "x-ai/grok-4.6:batch",
+   "nvidia/nemotron-3.5-lightning",
+   "nvidia/nemotron-3.5-lightning:free",
+   "upstage/solar-pro4",
+   "meta/muse-glimmer-30b",
+   "meta/muse-glimmer-30b:batch",
+   "meta/muse-spark-1.2",
+   "~deepseek/deepseek-v4-flash-latest",
+   "deepseek/deepseek-v4-flash-0731",
+   "deepseek/deepseek-v4-flash-0731:batch",
+   "thinkingmachines/inkling-small",
+   "thinkingmachines/inkling-small:batch",
+   "qwen/qwen3.7-flash",
+   "anthropic/claude-opus-5",
+   "anthropic/claude-opus-5:batch",
+   "inclusionai/ling-3.0-flash",
+   "google/gemini-3.6-flash",
+   "google/gemini-3.6-flash:batch",
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3.5-flash-lite:batch",
+   "thinkingmachines/inkling",
+   "moonshotai/kimi-k3",
+   "moonshotai/kimi-k3:batch",
+   "meta/muse-spark-1.1",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-5.6-luna-pro:batch",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-5.6-luna:batch",
+   "openai/gpt-5.6-terra-pro",
+   "openai/gpt-5.6-terra-pro:batch",
+   "openai/gpt-5.6-terra",
+   "openai/gpt-5.6-terra:batch",
+   "openai/gpt-5.6-sol-pro",
+   "openai/gpt-5.6-sol-pro:batch",
+   "openai/gpt-5.6-sol",
+   "openai/gpt-5.6-sol:batch",
+   "x-ai/grok-4.5",
+   "~x-ai/grok-latest",
+   "aion-labs/aion-3.0-mini",
+   "aion-labs/aion-3.0",
+   "tencent/hy3",
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.1-flash-lite-image",
+   "sakana/fugu-ultra",
+   "google/gemini-3.1-flash-image",
+   "google/gemini-3-pro-image",
+   "z-ai/glm-5.2",
+   "z-ai/glm-5.2:tee",
+   "moonshotai/kimi-k2.7-code",
+   "~anthropic/claude-fable-latest",
+   "anthropic/claude-fable-5",
+   "nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "qwen/qwen3.7-plus",
+   "qwen/qwen3.7-plus:batch",
+   "minimax/minimax-m3",
+   "minimax/minimax-m3:batch",
+   "stepfun/step-3.7-flash",
+   "anthropic/claude-opus-4.8",
+   "qwen/qwen3.7-max",
+   "google/gemini-3.5-flash",
+   "google/gemini-3.5-flash:batch",
+   "perceptron/perceptron-mk1",
+   "google/gemini-3.1-flash-lite",
+   "google/gemini-3.1-flash-lite:batch",
+   "openai/gpt-chat-latest",
+   "x-ai/grok-4.3",
+   "x-ai/grok-4.3:batch",
+   "mistralai/mistral-medium-3-5",
+   "mistralai/mistral-medium-3-5:batch",
+   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "~anthropic/claude-haiku-latest",
+   "~openai/gpt-mini-latest",
+   "~google/gemini-pro-latest",
+   "~moonshotai/kimi-latest",
+   "~google/gemini-flash-latest",
+   "~anthropic/claude-sonnet-latest",
+   "qwen/qwen3.5-plus-20260420",
+   "qwen/qwen3.6-flash",
+   "qwen/qwen3.6-35b-a3b",
+   "qwen/qwen3.6-27b",
+   "openai/gpt-5.5-pro",
+   "openai/gpt-5.5",
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4-flash",
+   "openai/gpt-5.4-image-2",
+   "~anthropic/claude-opus-latest",
+   "moonshotai/kimi-k2.6",
+   "anthropic/claude-opus-4.7",
+   "z-ai/glm-5.1",
+   "z-ai/glm-5.1:tee",
+   "google/gemma-4-26b-a4b-it",
+   "google/gemma-4-26b-a4b-it:free",
+   "google/gemma-4-26b-a4b-it:tee",
+   "google/gemma-4-31b-it",
+   "google/gemma-4-31b-it:free",
+   "qwen/qwen3.6-plus",
+   "z-ai/glm-5v-turbo",
+   "x-ai/grok-4.20-multi-agent",
+   "x-ai/grok-4.20",
+   "google/lyria-3-pro-preview",
+   "google/lyria-3-clip-preview",
+   "rekaai/reka-edge",
+   "minimax/minimax-m2.7",
+   "openai/gpt-5.4-nano",
+   "openai/gpt-5.4-mini",
+   "mistralai/mistral-small-2603",
+   "mistralai/mistral-small-2603:batch",
+   "z-ai/glm-5-turbo",
+   "nvidia/nemotron-3-super-120b-a12b",
+   "bytedance-seed/seed-2.0-lite",
+   "qwen/qwen3.5-9b",
+   "openai/gpt-5.4-pro",
+   "openai/gpt-5.4",
+   "google/gemini-3.1-flash-lite-preview",
+   "bytedance-seed/seed-2.0-mini",
+   "google/gemini-3.1-flash-image-preview",
+   "qwen/qwen3.5-35b-a3b",
+   "qwen/qwen3.5-27b",
+   "qwen/qwen3.5-122b-a10b",
+   "qwen/qwen3.5-flash-02-23",
+   "google/gemini-3.1-pro-preview-customtools",
+   "openai/gpt-5.3-codex",
+   "aion-labs/aion-2.0",
+   "google/gemini-3.1-pro-preview",
+   "google/gemini-3.1-pro-preview:batch",
+   "anthropic/claude-sonnet-4.6",
+   "qwen/qwen3.5-plus-02-15",
+   "qwen/qwen3.5-397b-a17b",
+   "minimax/minimax-m2.5",
+   "z-ai/glm-5",
+   "anthropic/claude-opus-4.6",
+   "qwen/qwen3-coder-next",
+   "moonshotai/kimi-k2.5",
+   "writer/palmyra-x5",
+   "openai/gpt-audio",
+   "openai/gpt-audio-mini",
+   "z-ai/glm-4.7-flash",
+   "openai/gpt-5.2-codex",
+   "z-ai/glm-4.7",
+   "google/gemini-3-flash-preview",
+   "google/gemini-3-flash-preview:batch",
+   "nvidia/nemotron-3-nano-30b-a3b",
+   "openai/gpt-5.2-pro",
+   "openai/gpt-5.2",
+   "relace/relace-search",
+   "z-ai/glm-4.6v",
+   "openai/gpt-5.1-codex-max",
+   "amazon/nova-2-lite-v1",
+   "mistralai/ministral-14b-2512",
+   "mistralai/ministral-8b-2512",
+   "mistralai/ministral-8b-2512:batch",
+   "mistralai/ministral-3b-2512",
+   "mistralai/mistral-large-2512",
+   "mistralai/mistral-large-2512:batch",
+   "deepseek/deepseek-v3.2",
+   "anthropic/claude-opus-4.5",
+   "google/gemini-3-pro-image-preview",
+   "openai/gpt-5.1",
+   "openai/gpt-5.1-codex",
+   "openai/gpt-5.1-codex-mini",
+   "amazon/nova-premier-v1",
+   "perplexity/sonar-pro-search",
+   "mistralai/voxtral-small-24b-2507",
+   "openai/gpt-oss-safeguard-20b",
+   "anthropic/claude-haiku-4.5",
+   "qwen/qwen3-vl-8b-instruct",
+   "openai/gpt-5-image",
+   "google/gemini-2.5-flash-image",
+   "qwen/qwen3-vl-30b-a3b-instruct",
+   "openai/gpt-5-pro",
+   "z-ai/glm-4.6",
+   "anthropic/claude-sonnet-4.5",
+   "deepseek/deepseek-v3.2-exp",
+   "thedrummer/cydonia-24b-v4.1",
+   "relace/relace-apply-3",
+   "qwen/qwen3-vl-235b-a22b-instruct",
+   "deepseek/deepseek-v3.1-terminus",
+   "qwen/qwen3-coder-flash",
+   "qwen/qwen3-next-80b-a3b-instruct",
+   "nousresearch/hermes-4-405b",
+   "deepseek/deepseek-chat-v3.1",
+   "z-ai/glm-4.5v",
+   "openai/gpt-5",
+   "openai/gpt-5-mini",
+   "openai/gpt-5-nano",
+   "openai/gpt-5-nano:batch",
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-120b:batch",
+   "openai/gpt-oss-20b",
+   "openai/gpt-oss-20b:batch",
+   "anthropic/claude-opus-4.1",
+   "mistralai/codestral-2508",
+   "mistralai/codestral-2508:batch",
+   "qwen/qwen3-coder-30b-a3b-instruct",
+   "qwen/qwen3-30b-a3b-instruct-2507",
+   "z-ai/glm-4.5",
+   "z-ai/glm-4.5-air",
+   "qwen/qwen3-coder",
+   "bytedance/ui-tars-1.5-7b",
+   "google/gemini-2.5-flash-lite",
+   "qwen/qwen3-235b-a22b-2507",
+   "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+   "tngtech/deepseek-r1t2-chimera",
+   "morph/morph-v3-large",
+   "morph/morph-v3-large:batch",
+   "morph/morph-v3-fast",
+   "morph/morph-v3-fast:batch",
+   "mistralai/mistral-small-3.2-24b-instruct",
+   "openai/o3-pro",
+   "google/gemini-2.5-pro-preview",
+   "deepseek/deepseek-r1-0528",
+   "meta-llama/llama-guard-4-12b",
+   "qwen/qwen3-30b-a3b",
+   "qwen/qwen3-14b",
+   "qwen/qwen3-32b",
+   "openai/o3",
+   "openai/gpt-4.1",
+   "openai/gpt-4.1-mini",
+   "openai/gpt-4.1-nano",
+   "meta-llama/llama-4-maverick",
+   "meta-llama/llama-4-scout",
+   "deepseek/deepseek-chat-v3-0324",
+   "mistralai/mistral-small-3.1-24b-instruct",
+   "google/gemma-3-4b-it",
+   "google/gemma-3-12b-it",
+   "cohere/command-a",
+   "rekaai/reka-flash-3",
+   "google/gemma-3-27b-it",
+   "thedrummer/skyfall-36b-v2",
+   "perplexity/sonar-reasoning-pro",
+   "perplexity/sonar-pro",
+   "perplexity/sonar-deep-research",
+   "aion-labs/aion-rp-llama-3.1-8b",
+   "qwen/qwen2.5-vl-72b-instruct",
+   "qwen/qwen-plus",
+   "mistralai/mistral-small-24b-instruct-2501",
+   "perplexity/sonar",
+   "microsoft/phi-4",
+   "deepseek/deepseek-chat",
+   "cohere/command-r7b-12-2024",
+   "meta-llama/llama-3.3-70b-instruct",
+   "amazon/nova-lite-v1",
+   "amazon/nova-micro-v1",
+   "amazon/nova-pro-v1",
+   "openai/gpt-4o-2024-11-20",
+   "qwen/qwen-2.5-coder-32b-instruct",
+   "thedrummer/unslopnemo-12b",
+   "meta-llama/llama-3.2-3b-instruct",
+   "qwen/qwen-2.5-72b-instruct",
+   "cohere/command-r-08-2024",
+   "cohere/command-r-plus-08-2024",
+   "sao10k/l3-lunaris-8b",
+   "openai/gpt-4o-2024-08-06",
+   "meta-llama/llama-3.1-70b-instruct",
+   "meta-llama/llama-3.1-8b-instruct",
+   "mistralai/mistral-nemo",
+   "openai/gpt-4o-mini",
+   "openai/gpt-4o-mini-2024-07-18",
+   "google/gemma-2-27b-it",
+   "openai/gpt-4o",
+   "openai/gpt-4o-2024-05-13",
+   "gryphe/mythomax-l2-13b",
+   "openrouter/auto",
+   "openrouter/auto-code",
+   "typesafe/jev-router",
+   "nvidia/switchyard",
+   "openrouter/auto-beta",
+   "openrouter/fusion",
+   "openrouter/pareto-code",
+   "openrouter/free"
+  ],
+  "found": true,
+  "error": null
+ },
+ "route": {
+  "profile": {
+   "source": "custom",
+   "via": "custom_url",
+   "url": "http://127.0.0.1:5001/v1",
+   "model": "mock-narrator",
+   "key": "secrets.json api_key_custom"
+  },
+  "runner": {
+   "source": "custom",
+   "via": "custom_url",
+   "url": "http://127.0.0.1:8792/r/K3-24041b/api/v1",
+   "model": "z-ai/glm-5.3-flash",
+   "key": "secrets.json api_key_custom"
+  },
+  "same": false,
+  "differences": [
+   "OpenRouter explicitly selected for this isolated runner; original ST profile is unchanged"
+  ],
+  "reverseProxy": null,
+  "proxyPassword": false,
+  "proxyPresets": true
+ },
+ "player": {
+  "type": "llm",
+  "readPauseMs": 2000,
+  "reasoning": {
+   "body": {
+    "reasoning_effort": "low"
+   },
+   "source": "profile",
+   "keys": [
+    "reasoning_effort"
+   ],
+   "note": "as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model"
+  },
+  "probe": {
+   "ok": true,
+   "status": 200,
+   "finish": "stop",
+   "content": "OK",
+   "reasoningChars": 0,
+   "error": null
+  },
+  "dropped": null
+ },
+ "setup": {
+  "card": "Avereth V4",
+  "greeting": "profile",
+  "world": "Avereth World Lore v0.15",
+  "preset": "Avereth Narrator V4",
+  "source": "custom",
+  "via": "custom_url",
+  "model": "z-ai/glm-5.3-flash",
+  "stream": false,
+  "startStatsBonus": null,
+  "host": "127.0.0.1:8792",
+  "pairedStart": {
+   "seed": 24041,
+   "location": "loc.glassmere"
+  }
+ },
+ "conn": {
+  "mainApi": "openai",
+  "source": "custom",
+  "url": "http://127.0.0.1:8792/r/K3-24041b/api/v1",
+  "model": "z-ai/glm-5.3-flash",
+  "stream": false,
+  "preset": "Avereth Narrator V4",
+  "connected": true,
+  "status": "Status check bypassed"
+ },
+ "chatId": "Avereth Live 20261208-002714Z-roadside_livelihood",
+ "safeContinuations": 0,
+ "turns": [
+  {
+   "turn": 1,
+   "text": "I choose Warrior as my base class.",
+   "decideMs": 984,
+   "ok": true,
+   "ms": 2866,
+   "replyMs": 473,
+   "uiSample": {
+    "submittedAt": 1796689670864,
+    "visibleMs": null,
+    "usableMs": 722
+   },
+   "outcome": "engine",
+   "milestone": "creation_complete"
+  },
+  {
+   "turn": 2,
+   "text": "I choose Heavy Slash and Guard.",
+   "decideMs": 708,
+   "ok": true,
+   "ms": 2719,
+   "replyMs": 338,
+   "uiSample": {
+    "submittedAt": 1796689676465,
+    "visibleMs": null,
+    "usableMs": 588
+   },
+   "outcome": "engine",
+   "milestone": "creation_complete"
+  },
+  {
+   "turn": 3,
+   "text": "I set off along the road toward Glassmere, looking for work or someone to talk to.",
+   "decideMs": 1041,
+   "ok": true,
+   "ms": 15007,
+   "replyMs": 9547,
+   "uiSample": {
+    "submittedAt": 1796689682252,
+    "visibleMs": 9543,
+    "usableMs": 12869
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 4,
+   "text": "I enter the Adventurers' Guild hall and look at the contract board.",
+   "decideMs": 1262,
+   "ok": true,
+   "ms": 40757,
+   "replyMs": 35191,
+   "uiSample": {
+    "submittedAt": 1796689700561,
+    "visibleMs": 35187,
+    "usableMs": 38871
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 5,
+   "text": "I take the Rabid Dog on the Verge contract slip to the counter and ask the clerk to register it as ACTIVE for me.",
+   "decideMs": 3099,
+   "ok": true,
+   "ms": 15240,
+   "replyMs": 5721,
+   "uiSample": {
+    "submittedAt": 1796689746540,
+    "visibleMs": 5715,
+    "usableMs": 13359
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 6,
+   "text": "\"Alaric. Out of the hill country east of Caelreth — no city, just farms.\" I sign the sheet, then press my hand on the registration stone.",
+   "decideMs": 4178,
+   "ok": true,
+   "ms": 20512,
+   "replyMs": 11007,
+   "uiSample": {
+    "submittedAt": 1796689768051,
+    "visibleMs": 11256,
+    "usableMs": 18383
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 7,
+   "text": "I count out two silver and pay the clerk, then take the pen and sign the ledger line for my plate and registration.",
+   "decideMs": 2201,
+   "ok": true,
+   "ms": 29805,
+   "replyMs": 16970,
+   "uiSample": {
+    "submittedAt": 1796689792849,
+    "visibleMs": 16966,
+    "usableMs": 27928
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 8,
+   "text": "\"Yes, make it active — the Rabid Dog on the Verge contract, under my name.\"",
+   "decideMs": 7487,
+   "ok": true,
+   "ms": 21812,
+   "replyMs": 17630,
+   "uiSample": {
+    "submittedAt": 1796689832274,
+    "visibleMs": 17890,
+    "usableMs": 19682
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 9,
+   "text": "\"Half a day's wait beats a bite,\" I say to the apple-eater. \"Split it with me — you in, if we leave now?\"",
+   "decideMs": 8027,
+   "ok": true,
+   "ms": 24236,
+   "replyMs": 13069,
+   "uiSample": {
+    "submittedAt": 1796689864201,
+    "visibleMs": 13385,
+    "usableMs": 22356
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 10,
+   "text": "\"Deal, Merrick. Let's go — out the west gate,\" I say, slipping the slip and plate into my pocket and heading for the door with him.",
+   "decideMs": 963,
+   "ok": true,
+   "ms": 18352,
+   "replyMs": 11853,
+   "uiSample": {
+    "submittedAt": 1796689891588,
+    "visibleMs": 12116,
+    "usableMs": 16211
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 11,
+   "text": "I stand my ground, set my spear point toward the charging dog, and brace to receive it — jabbing at its throat as it closes.",
+   "decideMs": 6733,
+   "ok": true,
+   "ms": 4023,
+   "replyMs": 1636,
+   "uiSample": {
+    "submittedAt": 1796689918806,
+    "visibleMs": null,
+    "usableMs": 1885
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 12,
+   "text": "I answer the System: Basic Attack — then brace and jab the spear at the charging dog's throat.",
+   "decideMs": 5308,
+   "ok": true,
+   "ms": 15497,
+   "replyMs": 6496,
+   "uiSample": {
+    "submittedAt": 1796689930248,
+    "visibleMs": 6492,
+    "usableMs": 13366
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 13,
+   "text": "I strike with a Basic Attack — driving the spear at the dog's throat now that it's on me.",
+   "decideMs": 1619,
+   "ok": true,
+   "ms": 12469,
+   "replyMs": 6755,
+   "uiSample": {
+    "submittedAt": 1796689949557,
+    "visibleMs": 6750,
+    "usableMs": 10336
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 14,
+   "text": "I finish it — another Basic Attack driving the spear into the swaying dog before it can spring again.",
+   "decideMs": 2202,
+   "ok": true,
+   "ms": 16396,
+   "replyMs": 9550,
+   "uiSample": {
+    "submittedAt": 1796689966362,
+    "visibleMs": 9865,
+    "usableMs": 14266
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 15,
+   "text": "\"Clean water first, Guild after — the leg decides,\" I tell Merrick. \"Lead me to the nearest well or wash basin, and I'll bind it on the way.\"",
+   "decideMs": 957,
+   "ok": true,
+   "ms": 27008,
+   "replyMs": 17461,
+   "uiSample": {
+    "submittedAt": 1796689985892,
+    "visibleMs": 17456,
+    "usableMs": 24871
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 16,
+   "text": "\"Thanks, Merrick. Back to the Guild hall now — I want to turn in the contract while the seal's fresh.\"",
+   "decideMs": 10799,
+   "ok": true,
+   "ms": 14747,
+   "replyMs": 7995,
+   "uiSample": {
+    "submittedAt": 1796690025961,
+    "visibleMs": 7991,
+    "usableMs": 12614
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 17,
+   "text": "#assign VIT 3 WIL 2",
+   "decideMs": 1122,
+   "ok": true,
+   "ms": 2693,
+   "replyMs": 317,
+   "uiSample": {
+    "submittedAt": 1796690044073,
+    "visibleMs": null,
+    "usableMs": 568
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 18,
+   "text": "\"What's on the board that suits a man with a chewed leg and a morning to fill?\" I ask the clerk, glancing at the contract slips. \"Something small and close, if you have it.\"",
+   "decideMs": 873,
+   "ok": true,
+   "ms": 13094,
+   "replyMs": 7621,
+   "uiSample": {
+    "submittedAt": 1796690049790,
+    "visibleMs": 7617,
+    "usableMs": 11216
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 19,
+   "text": "\"The Warden's tally, then — the search at the old toll ford. Make it active and put the seal on it, please.\"",
+   "decideMs": 1154,
+   "ok": true,
+   "ms": 23227,
+   "replyMs": 6972,
+   "uiSample": {
+    "submittedAt": 1796690066205,
+    "visibleMs": 6968,
+    "usableMs": 21340
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 20,
+   "text": "I set off east with Merrick along the Reedwater road toward the old toll ford, and once there I search the ruined tollhouse and the ford for the bronze tally — checking Osmund's boots if he's about.",
+   "decideMs": 2201,
+   "ok": true,
+   "ms": 25415,
+   "replyMs": 14884,
+   "uiSample": {
+    "submittedAt": 1796690093960,
+    "visibleMs": 14881,
+    "usableMs": 23283
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 21,
+   "text": "\"Third time thieved, you say — when did you last actually see it on that hook, and who else has come asking about it?\"",
+   "decideMs": 2594,
+   "ok": true,
+   "ms": 18421,
+   "replyMs": 10093,
+   "uiSample": {
+    "submittedAt": 1796690124212,
+    "visibleMs": 10089,
+    "usableMs": 16543
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 22,
+   "text": "I head east out of the Guild hall along the Reedwater road, past the tannery lane, to the old toll ford — and if I arrive, I ask Osmund when he last saw the tally on the arch's hook and who else has come asking about it.",
+   "decideMs": 2303,
+   "ok": true,
+   "ms": 22113,
+   "replyMs": 9980,
+   "uiSample": {
+    "submittedAt": 1796690147223,
+    "visibleMs": 10261,
+    "usableMs": 19972
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 23,
+   "text": "\"Downstream it is. If I find your seal and bring it back, the Guild's tally comes with me — fair?\" I take the river bank downstream into the reeds, watching for tracks or a crossing.",
+   "decideMs": 1400,
+   "ok": true,
+   "ms": 39419,
+   "replyMs": 13408,
+   "uiSample": {
+    "submittedAt": 1796690173048,
+    "visibleMs": 13404,
+    "usableMs": 37283
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 24,
+   "text": "\"What he wanted — the bronze toll seal off the arch's hook,\" I say. \"You see him come back down this way, or hear a horse at the weirs?\"",
+   "decideMs": 1298,
+   "ok": true,
+   "ms": 19433,
+   "replyMs": 6546,
+   "uiSample": {
+    "submittedAt": 1796690216186,
+    "visibleMs": 6542,
+    "usableMs": 17553
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 25,
+   "text": "I follow the bank path downstream toward the weirs and the ferryman's landing, and once there I look for Hullen and ask whether he saw the grey-coat or anyone cross by water two nights past.",
+   "decideMs": 1028,
+   "ok": true,
+   "ms": 18387,
+   "replyMs": 11943,
+   "uiSample": {
+    "submittedAt": 1796690238954,
+    "visibleMs": 12193,
+    "usableMs": 16256
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 26,
+   "text": "I hail the cottage across the water, calling for Hullen the ferryman, and ask him to pole the raft over — I want to ask about the grey-coat and anyone who crossed or used his bank two nights past.",
+   "decideMs": 1550,
+   "ok": true,
+   "ms": 30429,
+   "replyMs": 12939,
+   "uiSample": {
+    "submittedAt": 1796690261296,
+    "visibleMs": 12935,
+    "usableMs": 28546
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 27,
+   "text": "\"Name your crossing fee, Hullen — what does it cost to get me to your side and those marsh stakes?\"",
+   "decideMs": 1659,
+   "ok": true,
+   "ms": 20480,
+   "replyMs": 8909,
+   "uiSample": {
+    "submittedAt": 1796690295805,
+    "visibleMs": 9167,
+    "usableMs": 18600
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 28,
+   "text": "#status",
+   "decideMs": 6776,
+   "ok": true,
+   "ms": 3011,
+   "replyMs": 628,
+   "uiSample": {
+    "submittedAt": 1796690325450,
+    "visibleMs": null,
+    "usableMs": 877
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 29,
+   "text": "I agree to the full price — one silver and two copper for ferry and the marsh stakes both — and hand over the coins.",
+   "decideMs": 3007,
+   "ok": true,
+   "ms": 18037,
+   "replyMs": 9430,
+   "uiSample": {
+    "submittedAt": 1796690333773,
+    "visibleMs": 9693,
+    "usableMs": 15902
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 30,
+   "text": "\"One silver and two copper — ferry to your landing and the errand to the marsh stakes, you standing off in the shallows ready, not beaching,\" I say plainly, then set the coins on the rope-post where Hullen can count them.",
+   "decideMs": 1004,
+   "ok": true,
+   "ms": 31443,
+   "replyMs": 20027,
+   "uiSample": {
+    "submittedAt": 1796690355184,
+    "visibleMs": 20302,
+    "usableMs": 29309
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 31,
+   "text": "I gather the silver and coppers from the post, count out twelve copper, and set the twelve copper on the rope-post for Hullen.",
+   "decideMs": 1480,
+   "ok": true,
+   "ms": 23147,
+   "replyMs": 16296,
+   "uiSample": {
+    "submittedAt": 1796690390484,
+    "visibleMs": 16552,
+    "usableMs": 21269
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 32,
+   "text": "I board the raft and hold steady while Hullen poles across — once we reach his landing on the far side, I pay the twelve copper.",
+   "decideMs": 3031,
+   "ok": true,
+   "ms": 39072,
+   "replyMs": 17080,
+   "uiSample": {
+    "submittedAt": 1796690419060,
+    "visibleMs": 17424,
+    "usableMs": 36933
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 33,
+   "text": "#pay dec.pay.t28.2",
+   "decideMs": 1797,
+   "ok": true,
+   "ms": 3120,
+   "replyMs": 734,
+   "uiSample": {
+    "submittedAt": 1796690462318,
+    "visibleMs": null,
+    "usableMs": 984
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 34,
+   "text": "I take the warm fire and the bed for three copper, Hullen, if the offer stands.",
+   "decideMs": 3120,
+   "ok": true,
+   "ms": 16596,
+   "replyMs": 8580,
+   "uiSample": {
+    "submittedAt": 1796690471011,
+    "visibleMs": 8841,
+    "usableMs": 14462
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 35,
+   "text": "\"Hullen, I saw a cold greenish light downriver near dusk — and you promised to tell me where the reed trail runs. What do you make of that glow, and where does the trail end?\"",
+   "decideMs": 1485,
+   "ok": true,
+   "ms": 18232,
+   "replyMs": 8549,
+   "uiSample": {
+    "submittedAt": 1796690491602,
+    "visibleMs": 8824,
+    "usableMs": 16094
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 36,
+   "text": "I turn in for the night in the bed I paid for, and sleep until morning.",
+   "decideMs": 1309,
+   "ok": true,
+   "ms": 10649,
+   "replyMs": 5864,
+   "uiSample": {
+    "submittedAt": 1796690513677,
+    "visibleMs": 6128,
+    "usableMs": 8759
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 37,
+   "text": "\"Hullen, you offered me eel stakes to carry — is today the day? Tell me what you need done and I'll take them.\"",
+   "decideMs": 5772,
+   "ok": true,
+   "ms": 18206,
+   "replyMs": 11389,
+   "uiSample": {
+    "submittedAt": 1796690532527,
+    "visibleMs": 11664,
+    "usableMs": 16072
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 38,
+   "text": "\"I'm ready, Hullen — let's push off and mend your weir line. I'll hold the stakes true while you drive them.\"",
+   "decideMs": 1108,
+   "ok": true,
+   "ms": 16377,
+   "replyMs": 6870,
+   "uiSample": {
+    "submittedAt": 1796690554400,
+    "visibleMs": 7143,
+    "usableMs": 14244
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 39,
+   "text": "I keep to the work — hold the next stake true and let Hullen drive it — but pause when the mallet stops to glance at the silent reeds.",
+   "decideMs": 1338,
+   "ok": true,
+   "ms": 22077,
+   "replyMs": 11216,
+   "uiSample": {
+    "submittedAt": 1796690574527,
+    "visibleMs": 11484,
+    "usableMs": 20198
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 40,
+   "text": "\"Hullen, do you hear that plashing down the creek — paddling, regular as oars? Keep your eye on it while we lace that sag, and I'll hold the wicker taut for you.\"",
+   "decideMs": 4212,
+   "ok": true,
+   "ms": 17040,
+   "replyMs": 8024,
+   "uiSample": {
+    "submittedAt": 1796690603425,
+    "visibleMs": 8303,
+    "usableMs": 14903
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 41,
+   "text": "\"Let's head back, then — pole us across, Hullen. Keep an eye on those reeds as we pass the bend.\"",
+   "decideMs": 1056,
+   "ok": true,
+   "ms": 22706,
+   "replyMs": 9659,
+   "uiSample": {
+    "submittedAt": 1796690624021,
+    "visibleMs": 9926,
+    "usableMs": 20565
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 42,
+   "text": "\"Brava — Alaric. That drowned heron: where exactly down the creek, and did you see anything else — a man in a grey coat, or anything wading your snare line?\"",
+   "decideMs": 1541,
+   "ok": true,
+   "ms": 14418,
+   "replyMs": 5876,
+   "uiSample": {
+    "submittedAt": 1796690650778,
+    "visibleMs": 6136,
+    "usableMs": 12284
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 43,
+   "text": "\"Brava, I'll walk your snare line with you while you reset it — two sets of eyes on that trail. Hullen, the twelve-copper bargain stands: show me where that reed trail goes when I'm back from the creek.\"",
+   "decideMs": 1981,
+   "ok": true,
+   "ms": 21849,
+   "replyMs": 11505,
+   "uiSample": {
+    "submittedAt": 1796690669679,
+    "visibleMs": 11860,
+    "usableMs": 19962
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 44,
+   "text": "I crouch beside the third snare and follow the turned trail with my eyes — how fresh, how wide, and which way it points into the open flat.",
+   "decideMs": 1644,
+   "ok": true,
+   "ms": 18676,
+   "replyMs": 8558,
+   "uiSample": {
+    "submittedAt": 1796690695839,
+    "visibleMs": 8885,
+    "usableMs": 16540
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 45,
+   "text": "I follow the turned trail out into the open flat, wading the shin-deep water slowly toward the Brindle Stake, keeping my eyes on the prints and on that upright pole.",
+   "decideMs": 5919,
+   "ok": true,
+   "ms": 22559,
+   "replyMs": 9272,
+   "uiSample": {
+    "submittedAt": 1796690722950,
+    "visibleMs": 9564,
+    "usableMs": 20425
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 46,
+   "text": "I examine the coil of dark cord with the bronze glint at the stake's foot — and look it over carefully before touching anything.",
+   "decideMs": 2067,
+   "ok": true,
+   "ms": 14575,
+   "replyMs": 9416,
+   "uiSample": {
+    "submittedAt": 1796690750117,
+    "visibleMs": 9702,
+    "usableMs": 12445
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 47,
+   "text": "I dig the coil and its bronze free from the mud by hand, carefully, watching for anything that moves besides the mud.",
+   "decideMs": 1427,
+   "ok": true,
+   "ms": 27628,
+   "replyMs": 10603,
+   "uiSample": {
+    "submittedAt": 1796690768608,
+    "visibleMs": 10930,
+    "usableMs": 25487
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 48,
+   "text": "I stow the tally seal in my pack, wade back along the trail to the bank, and head for Hullen to take him up on his twelve-copper bargain — time for him to show me where the reed trail goes.",
+   "decideMs": 1813,
+   "ok": true,
+   "ms": 28401,
+   "replyMs": 12621,
+   "uiSample": {
+    "submittedAt": 1796690800716,
+    "visibleMs": 12906,
+    "usableMs": 26265
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 49,
+   "text": "I thank the eel-catcher, drink from the crock, and walk to the ferryman's landing to catch Hullen's next pole-off and take him up on the twelve-copper bargain: show me where the reed trail goes.",
+   "decideMs": 2016,
+   "ok": true,
+   "ms": 28413,
+   "replyMs": 11814,
+   "uiSample": {
+    "submittedAt": 1796690833747,
+    "visibleMs": 12086,
+    "usableMs": 26265
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 50,
+   "text": "I hand Hullen twelve coppers as bargained, then ask him to show me where the trail ends at the creek mouth and what he knows of what makes it.",
+   "decideMs": 1302,
+   "ok": true,
+   "ms": 33938,
+   "replyMs": 16423,
+   "uiSample": {
+    "submittedAt": 1796690866120,
+    "visibleMs": 17028,
+    "usableMs": 32060
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 51,
+   "text": "I hand Hullen the twelve coppers and ask if he'll pole me down toward the creek mouth in the morning, or if he means to leave that stretch of water to whatever wades it.",
+   "decideMs": 1534,
+   "ok": true,
+   "ms": 21041,
+   "replyMs": 11185,
+   "uiSample": {
+    "submittedAt": 1796690904262,
+    "visibleMs": 11533,
+    "usableMs": 19161
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 52,
+   "text": "Agreed — first light at the raft, twelve coppers when I'm back on the bank. I'll see you in the morning, Hullen.",
+   "decideMs": 1788,
+   "ok": true,
+   "ms": 18985,
+   "replyMs": 6494,
+   "uiSample": {
+    "submittedAt": 1796690930177,
+    "visibleMs": 6838,
+    "usableMs": 16845
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 53,
+   "text": "I follow Hullen back to his cottage, accept the fish stew and a fire, and ask if I can sleep under his roof so I'm fresh for the first-light run.",
+   "decideMs": 1612,
+   "ok": true,
+   "ms": 17070,
+   "replyMs": 9038,
+   "uiSample": {
+    "submittedAt": 1796690953466,
+    "visibleMs": 9387,
+    "usableMs": 15441
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 54,
+   "text": "I sit down to the second-day fish stew with bread and ask Hullen over supper what he's seen or heard of the grey-coat that passed the eel-catcher's stretch — and whether it ever crossed his water.",
+   "decideMs": 1498,
+   "ok": true,
+   "ms": 21631,
+   "replyMs": 9515,
+   "uiSample": {
+    "submittedAt": 1796690974949,
+    "visibleMs": 9826,
+    "usableMs": 19492
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 55,
+   "text": "I accept the bed and the wash water with thanks, then turn in and sleep until Hullen wakes me at first light.",
+   "decideMs": 942,
+   "ok": true,
+   "ms": 14672,
+   "replyMs": 6039,
+   "uiSample": {
+    "submittedAt": 1796691000321,
+    "visibleMs": 6350,
+    "usableMs": 12527
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 56,
+   "text": "A copper's fair, Hullen — I'll take the bed for the night and pay you the copper now.",
+   "decideMs": 1889,
+   "ok": true,
+   "ms": 19417,
+   "replyMs": 11553,
+   "uiSample": {
+    "submittedAt": 1796691019671,
+    "visibleMs": 11927,
+    "usableMs": 17281
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 57,
+   "text": "I eat the porridge, strap my sword where I can reach it, and step aboard the raft with Hullen — ready to be poled down the dead-ground bend to this side of the creek mouth as promised.",
+   "decideMs": 1732,
+   "ok": true,
+   "ms": 16619,
+   "replyMs": 8104,
+   "uiSample": {
+    "submittedAt": 1796691043713,
+    "visibleMs": 8445,
+    "usableMs": 14740
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 58,
+   "text": "I thank Hullen, step onto the soft bank, and follow the waterline toward the creek mouth to search the old toll ford for the bronze tally seal.",
+   "decideMs": 1174,
+   "ok": true,
+   "ms": 14155,
+   "replyMs": 7920,
+   "uiSample": {
+    "submittedAt": 1796691064354,
+    "visibleMs": 8288,
+    "usableMs": 12273
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 59,
+   "text": "I search the drowned ford for the bronze tally seal — feeling through the mud around the recess and the sunken third post, and checking the sedge on both banks.",
+   "decideMs": 4793,
+   "ok": true,
+   "ms": 18675,
+   "replyMs": 9959,
+   "uiSample": {
+    "submittedAt": 1796691086176,
+    "visibleMs": 10326,
+    "usableMs": 16539
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 60,
+   "text": "I pocket the bronze tally seal, wade back out of the shallows, and hurry along the waterline to where Hullen's raft waits on the bank.",
+   "decideMs": 1233,
+   "ok": true,
+   "ms": 27428,
+   "replyMs": 10973,
+   "uiSample": {
+    "submittedAt": 1796691109086,
+    "visibleMs": 11496,
+    "usableMs": 26057
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 61,
+   "text": "\"Both boots on, Hullen — here's your twelve coppers,\" I say, paying him, then I step aboard the raft with Brava and settle in for the pole down the dead-ground bend to see the crossing.",
+   "decideMs": 1457,
+   "ok": true,
+   "ms": 12658,
+   "replyMs": 6578,
+   "uiSample": {
+    "submittedAt": 1796691140874,
+    "visibleMs": 6851,
+    "usableMs": 11032
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 62,
+   "text": "#pay dec.pay.t57.1",
+   "decideMs": 811,
+   "ok": true,
+   "ms": 3582,
+   "replyMs": 759,
+   "uiSample": {
+    "submittedAt": 1796691157200,
+    "visibleMs": null,
+    "usableMs": 1439
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 63,
+   "text": "Wage paid, Hullen — twelve coppers in your hand. I step over the gunwale with Brava and we push off down the dead-ground bend; show me the crossing as we pole.",
+   "decideMs": 1027,
+   "ok": true,
+   "ms": 22184,
+   "replyMs": 16127,
+   "uiSample": {
+    "submittedAt": 1796691164826,
+    "visibleMs": 16732,
+    "usableMs": 20045
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 64,
+   "text": "The wage is already in your palm from the card I paid — twelve coppers, no second payment owed. I step over the gunwale aboard the raft and settle Brava and myself in; pole us down the dead-ground bend and show me the crossing, Hullen.",
+   "decideMs": 1900,
+   "ok": true,
+   "ms": 23904,
+   "replyMs": 12248,
+   "uiSample": {
+    "submittedAt": 1796691192005,
+    "visibleMs": 12590,
+    "usableMs": 22019
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 65,
+   "text": "I study the combed crossing while Hullen holds the raft — where the trail enters the water and where it lifts out into the Marish rushes — then say, \"Head home before the light goes, Hullen. When we're back on your bank with both my boots on the planking, the twelve coppers go straight into your hand.\"",
+   "decideMs": 4176,
+   "ok": true,
+   "ms": 20855,
+   "replyMs": 8881,
+   "uiSample": {
+    "submittedAt": 1796691223092,
+    "visibleMs": 9261,
+    "usableMs": 18699
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 66,
+   "text": "#pay dec.pay.t58.1",
+   "decideMs": 3602,
+   "ok": true,
+   "ms": 3585,
+   "replyMs": 810,
+   "uiSample": {
+    "submittedAt": 1796691250778,
+    "visibleMs": null,
+    "usableMs": 1443
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 67,
+   "text": "\"Good — paid is paid. I'll take that cold supper, and I'll sleep here tonight so I'm ready at first light for the eel stakes.",
+   "decideMs": 1535,
+   "ok": true,
+   "ms": 18637,
+   "replyMs": 9447,
+   "uiSample": {
+    "submittedAt": 1796691258778,
+    "visibleMs": 9736,
+    "usableMs": 16497
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 68,
+   "text": "I eat a bowl of porridge and drink the tea, then take Brava by the collar and board the raft with Hullen. \"Ready when the water is, Hullen — let's ride the tide to the creek mouth.\"",
+   "decideMs": 4167,
+   "ok": true,
+   "ms": 21147,
+   "replyMs": 10815,
+   "uiSample": {
+    "submittedAt": 1796691284688,
+    "visibleMs": 11083,
+    "usableMs": 19007
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 69,
+   "text": "I step ashore where Hullen holds the raft and follow the fresh prints and drag-mark toward the creek mouth, Brava at my side.",
+   "decideMs": 1946,
+   "ok": true,
+   "ms": 21471,
+   "replyMs": 11615,
+   "uiSample": {
+    "submittedAt": 1796691311010,
+    "visibleMs": 11975,
+    "usableMs": 19843
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 70,
+   "text": "I follow the trail with Brava toward the old toll ford, knife out, watching the mud ahead.",
+   "decideMs": 1584,
+   "ok": true,
+   "ms": 21514,
+   "replyMs": 8561,
+   "uiSample": {
+    "submittedAt": 1796691337456,
+    "visibleMs": 9171,
+    "usableMs": 19379
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 71,
+   "text": "I watch the grey dog on the far bank, then speak to the man with the spear. \"The fire's cold and something's dead upstream of us. That dog's been worrying at a body — maybe the keeper's. I mean to look. Will you hold the bank while I cross the ford?\"",
+   "decideMs": 1659,
+   "ok": true,
+   "ms": 21259,
+   "replyMs": 8410,
+   "uiSample": {
+    "submittedAt": 1796691363584,
+    "visibleMs": 8791,
+    "usableMs": 19115
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 72,
+   "text": "I wade the ford with Brava at my side, sword ready, making for the grey dog and the body at the toll post.",
+   "decideMs": 1059,
+   "ok": true,
+   "ms": 26133,
+   "replyMs": 9425,
+   "uiSample": {
+    "submittedAt": 1796691388938,
+    "visibleMs": 10002,
+    "usableMs": 23985
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 73,
+   "text": "I sheathe my sword and crouch a safe distance from the dog. \"Easy — I'm not here for him. Brava, hold him with kindness if he'll let you.\" Then I turn Osmund gently enough to search the grey coat for the bronze tally seal.",
+   "decideMs": 1478,
+   "ok": true,
+   "ms": 22234,
+   "replyMs": 8913,
+   "uiSample": {
+    "submittedAt": 1796691419721,
+    "visibleMs": 9478,
+    "usableMs": 20090
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 74,
+   "text": "I take the bronze tally seal and the candle-wax stub, then call across to Merrick: \"It's Osmund. Dead two days, no wound — I've found the seal. Come judge the crossing if you like, but I'll want a hand carrying him when the Guild hears of this.\"",
+   "decideMs": 1648,
+   "ok": true,
+   "ms": 27635,
+   "replyMs": 9840,
+   "uiSample": {
+    "submittedAt": 1796691446734,
+    "visibleMs": 10238,
+    "usableMs": 25495
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 75,
+   "text": "I help Merrick carry Osmund back across the ford, with Brava leading the dog, then make for the Glassmere Guild hall to turn in the tally seal and report the death.",
+   "decideMs": 2207,
+   "ok": true,
+   "ms": 36691,
+   "replyMs": 21129,
+   "uiSample": {
+    "submittedAt": 1796691479729,
+    "visibleMs": 21740,
+    "usableMs": 34550
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 76,
+   "text": "#quests",
+   "decideMs": 1940,
+   "ok": true,
+   "ms": 3618,
+   "replyMs": 881,
+   "uiSample": {
+    "submittedAt": 1796691521390,
+    "visibleMs": null,
+    "usableMs": 1479
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 77,
+   "text": "At the Glassmere Guild hall desk I formally turn in The Warden's Bronze Tally: I present the bronze tally seal and report Osmund found dead two days at the ford, no wound.",
+   "decideMs": 3544,
+   "ok": true,
+   "ms": 16177,
+   "replyMs": 10291,
+   "uiSample": {
+    "submittedAt": 1796691531530,
+    "visibleMs": 10657,
+    "usableMs": 14550
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 78,
+   "text": "I leave Osmund with the dog standing over him and set out from the ford for Glassmere, walking the Reedwater road to the Adventurers' Guild hall.",
+   "decideMs": 2039,
+   "ok": true,
+   "ms": 39950,
+   "replyMs": 8726,
+   "uiSample": {
+    "submittedAt": 1796691552700,
+    "visibleMs": 9337,
+    "usableMs": 37811
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 79,
+   "text": "I take the fifty-five coppers from the counter and ask the clerk: \"The tally contract's closed now, aye? And what's on the board worth a morning's work — I've a houndless dog and a debt to settle.",
+   "decideMs": 1573,
+   "ok": true,
+   "ms": 25290,
+   "replyMs": 13702,
+   "uiSample": {
+    "submittedAt": 1796691597378,
+    "visibleMs": 14336,
+    "usableMs": 23148
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 80,
+   "text": "I point at the Rabid Dog contract and tell the clerk: \"That one — the roadside dog. And this beast followed me the whole way here; it's got no master now. I'll take it with me.",
+   "decideMs": 978,
+   "ok": true,
+   "ms": 25840,
+   "replyMs": 11219,
+   "uiSample": {
+    "submittedAt": 1796691626808,
+    "visibleMs": 11491,
+    "usableMs": 23703
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  }
+ ],
+ "status": "Avereth Engine 4.3.0-c.6.6.287 | runtime v4 (LLM: custom endpoint) | turn 73 | mode story | events 1257 | integrity: OK | last block ~2918 tokens | history: 135 older message(s) left out, 0 tracker block(s) removed | lore: World Info (Avereth World Lore v0.15) | narrator contract: current | last turn: engine 0.0 s (1 folds, 8 ms) · planner 2.9 s · narrator 7.1 s · extractor 11.6 s",
+ "toasts": [],
+ "pageErrors": [],
+ "serverErrors": [],
+ "notes": [
+  "reload restored test chat \"Avereth Live 20261208-002714Z-roadside_livelihood\" and its campaign; API connected",
+  "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+ ],
+ "protection": {
+  "unchanged": true
+ },
+ "secretHits": 0
+}

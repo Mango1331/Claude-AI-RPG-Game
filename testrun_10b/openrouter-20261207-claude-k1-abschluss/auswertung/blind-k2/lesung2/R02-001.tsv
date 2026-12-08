@@ -1,0 +1,80 @@
+1	C	-	Krieger und Basic Attack sind gebucht, Startort ist der Wegrand vor Glassmere, Beutel mit 50 Kupfer (5 Silber). Die angebotene Fertigkeitswahl wird in Zug 2 genutzt.
+2	C	-	Heavy Slash und Guard ergänzen Basic Attack, Langschwert und schwere Rüstung sind ausgerüstet, weiterhin 50 Kupfer. Als Nächstes geht Alaric nach Glassmere.
+3	F	-	Wechsel vom Wegrand in die Gildenhalle (25 Min.), Brett mit fünf Aufträgen als listed, Taschendieb-Junge anwesend; der Jugendliche an der Tür ist nur erzählt. Die Ermahnung in Zug 4 schließt an.
+4	F	-	Der Taschendieb verlässt gebucht die Szene, Beutel und 50 Kupfer bleiben unberührt. Das Lesen des Bretts in Zug 5 ist möglich.
+5	F	-	Die fünf erzählten Aushänge entsprechen den fünf listed-Aufträgen (der Ford-Zettel nennt hier Osten). Die Zahlung in Zug 6 schließt an.
+6	F	-	20 Kupfer an die Gilde gebucht (50 auf 30, Grund Registrierung), Schreiber anwesend, Gildenplakette im Besitz. Zug 7 schließt an.
+7	F	-	Wolfsauftrag active, Auftragszettel gehalten. Zug 8 bricht zu den Bleichwiesen auf.
+8	F	-	Wechsel zu den Bleichwiesen (60 Min.) mit drei gebuchten Bleichern. Die gewollte Spurensuche wird durch das Gespräch aufgeschoben, Zug 9 wählt freiwillig das Gespräch.
+9	F	-	Marta und Ollin werden als Namen gebucht, alle drei Bleicher bleiben anwesend. Zug 10 folgt der Spur.
+10	L	-	Die Erzählung führt ihn durch die Erlen bis an den Baueingang, gebucht bleibt er an den Bleichwiesen mit Marta, Ollin und dem Paddelmann. Der Bau wird nur als Ort angelegt, der Ballen liegt nicht nehmbar am Hof. Primärursache: erzählte Ankunft ohne Ortsbuchung.
+11	L	dep:10	Die Annäherung an den Bau wird nicht gebucht (Ort weiter Bleichwiesen, kein Wolf anwesend), obwohl die Erzählung schon die Bernsteinaugen am Eingang zeigt. Diese Szene geht im folgenden Zug verloren.
+12	F	repeat:10	Korrekturzug mit fast wörtlicher Wiederholung: erst jetzt Wechsel zum Bau (15 Min.), die Bleicher bleiben zurück, der verkeilte Ballen liegt nehmbar am Bau. Die Erzählung setzt neu an den Bleichwiesen an und lässt die Augen aus Zug 11 fallen; die Herausforderung in Zug 13 schließt an.
+13	F	-	Der große Wolf erscheint gebucht (SHORT, feindlich). Der Angriff in Zug 14 ist möglich.
+14	F	-	Fehlschlag, Wolf lebt, Lage konsistent. Zug 15 setzt den Kampf fort.
+15	F	-	Kampf gebucht (ENGAGED), der Wolf lebt verletzt. Heavy Slash in Zug 16 schließt an.
+16	F	-	Wolf tot, Fell und drei Fänge automatisch im Besitz, Auftrag READY, wie erzählt. Der Ballen ist nehmbar, Zug 17 nimmt ihn.
+17	F	-	Ballen im Besitz, Wechsel auf die Straße nach Glassmere mit drei gebuchten Wölfen; die erzählte Unterbrechung der Rückreise ist gebucht. Die Abgabe bleibt offen, der Rückzug in Zug 18 ist möglich.
+18	F	-	Gebucht bleibt er auf der Straße, Marta tritt hinzu, die Wölfe bleiben anwesend; die Erzählung setzt ihn an den Hang über dem Hof. Kleine Ortsunschärfe, der Ruf an Marta in Zug 19 schließt an.
+19	F	-	Die Torstraße wird als Ort angelegt, Marta bleibt anwesend. Zug 20 nimmt ihr Geleit an.
+20	F	-	Wechsel zur Torstraße (35 Min.): Marta geht mit, ist danach nicht mehr in der Szene, nur der Torwächter ist anwesend, die Wölfe bleiben an der Straße zurück. Gebucht wie erzählt, der Weg in Zug 21 schließt an.
+21	F	-	Wechsel in die Gildenhalle (60 Min.), dieselbe Schreiber-ID wie in Zug 6. Die Erzählung macht aus dem Schreiber eine Schreiberin und beschreibt das Gebäude anders (Schieferturm, grüne Tür); die Abgabe in Zug 22 ist möglich.
+22	F	-	Auszahlung 30 Kupfer gebucht (30 auf 60), Auftrag completed, Zettel entfernt, Stufe 2. Der auf den Tresen gelegte Ballen liegt gebucht als Bodenobjekt in der Halle, die Wolfsmeldung ist nur erzählt.
+23	F	-	Unterschrift ohne Zustandsänderung, Halle und Schreiber unverändert. Zug 24 schließt an.
+24	P	false:objekt	Gebucht nimmt er den einen eigenen Ballen (obj.t24) zurück, die Erzählung zieht aber einen zweiten Ballen hinter dem Gurt hervor und lässt ihn zwei tragen. Die Eingabe ging von einem zweiten Ballen aus, weil sein abgelegter Ballen als Bodenobjekt erschien; das Lesen des Bretts gelingt.
+25	F	-	Ford-Auftrag active, Zettel gehalten, Ziel Willowgate Ford aufsuchen. Die Erzählung verlegt die Furt nach West/Süd (Zug 5: Osten), ohne Folgen für den Weg in Zug 26.
+26	F	-	Wechsel über die Torstraße zur Furt (240 Min.), Ziel erfüllt, Auftrag READY. Die Untersuchung in Zug 27 ist möglich.
+27	F	-	Rückweg zur Gilde, Auszahlung 40 Kupfer (60 auf 100), Auftrag completed, Stufe 3. Die Befunde am Stein sind nur erzählt; der halbtägige Rückweg ist nur mit 50 Minuten gebucht.
+28	F	-	WIL, INT und VIT auf 7, fünf Restpunkte, wie im Panel.
+29	F	-	Wechsel in die Stadt, Crooked Oar und Lens and Ladle werden angelegt. Zug 30 wählt den Crooked Oar.
+30	L	-	Der Wechsel in den Crooked Oar ist gebucht, aber weder die erzählte Zahlung von 6 Kupfer an den Wirt (Münzen bleiben 100) noch ein anwesender Wirt noch die Nacht (18:22 Uhr). Primärursache für den Korrekturzug 31 und den verlorenen Tag.
+31	L	repeat:30	Korrekturzug mit erneuter Bitte um Pritsche, Zahlung und Schlaf; das Systempanel NOT EXECUTED meldet einen Planerfehler bei klarer Eingabe. Zahlung und Nacht bleiben ungebucht.
+32	P	dep:30	Die Erzählung beginnt mit dem Morgen, gebucht ist 18:27 Uhr desselben Abends, der Wirt ist noch nicht anwesend. Das Frühstücksangebot selbst ist ein legitimer Haltepunkt, die Bestellung in Zug 33 schließt an.
+33	F	-	Wirt anwesend mit gebuchtem Angebot über 3 Kupfer. Die Bezahlung in Zug 34 schließt an.
+34	F	-	3 Kupfer an den Wirt gebucht (100 auf 97), der Engine-Hinweis ist korrekt (noch im Crooked Oar). Der Weg zur Gilde in Zug 35 ist möglich.
+35	F	-	Wechsel in die Gildenhalle gebucht, Schreiber anwesend. Die Erzählung springt passend zur gebuchten Uhr (19:07) wieder in den Abend, was der erzählten Morgenszene widerspricht (Folge von Zug 30); der Schreiber ist wieder ein Mann.
+36	F	-	Schreiber und Brett anwesend, drei erklärte Aufträge entsprechen den listed-Einträgen. Sein Satz von gestern widerspricht der Buchung desselben Tages (Folge von Zug 30); die Wahl in Zug 37 ist möglich.
+37	F	-	Serpent-Auftrag active, Zettel gehalten. Die Frage in Zug 38 schließt an.
+38	F	-	Drowned Eel als Ort angelegt, keine Bewegung. Die Erzählung nennt das Lens and Ladle nur einen Kupfer teurer (Zug 29: zwei Silber).
+39	F	-	Wechsel in den Drowned Eel, Wirtin und Hund anwesend, Angebot gebucht. Die Erzählung lässt ihn hier schon zwei Kupfer zahlen, gebucht noch nicht; Zug 40 schließt an.
+40	F	-	1 Kupfer Eintopf und 2 Kupfer Pritsche gebucht (97 auf 94), Häuterin anwesend; die Buchung entspricht genau den vereinbarten drei Kupfer an die Wirtin.
+41	F	-	Häuterin als Osric benannt, keine weitere Zahlung gebucht. Die Erzählung zahlt die Pritsche ein zweites Mal (nach Zug 39) und vergibt den Namen Osric zuvor an den gebissenen Fischer; die Rückfrage in Zug 42 schließt an.
+42	F	-	Keine Zustandsänderung, die versprochenen Innereien bleiben bis zum Morgen nur zugesagt.
+43	P	-	Schlaf bis zum Morgengrauen erzählt, die gebuchte Uhr bleibt bei 19:32 Uhr (0 Min.); durch den Wechsel Dachboden und zurück verschwinden Wirtin, Hund und Osric aus der Anwesenheit. Primärursache der späteren Zeit- und Präsenzunschärfe.
+44	F	-	Das Statuspanel deckt sich mit den gebuchten Werten (VIT, INT, WIL 7, fünf freie Punkte).
+45	P	dep:43	Wechsel auf die Flachen gebucht (60 Min., 20:32 Uhr statt erzähltem Morgengrauen). Die Übergabe des Eimers durch die Wirtin ist nur erzählt: die Wirtin ist nicht anwesend, der Eimer nicht im Besitz; die Köderung in Zug 46 funktioniert dennoch.
+46	F	-	Die Köderung erzeugt Dock Serpent A (SHORT, als baited angelegt). Der Angriff in Zug 47 ist möglich.
+47	F	-	Reichweite SHORT stimmt mit dem erzählten Fehlschlag überein, der Serpent lebt.
+48	F	-	Nach weiterem Köder ENGAGED gebucht, wie erzählt. Der Hieb in Zug 49 schließt an.
+49	F	-	Serpent A tot, Haut und zwei Fänge automatisch im Besitz. Das Weiterziehen in Zug 50 ist möglich.
+50	F	-	Serpent B erscheint (SHORT). Zug 51 schließt an.
+51	F	-	B auf MEDIUM gebucht, passend zum erzählten Kreisen außer Reichweite.
+52	F	-	B auf ENGAGED, der Angriff ist erzählt. Zug 53 schließt an.
+53	F	-	Kampf gebucht, B lebt schwer verletzt. Basic Attack in Zug 54 ist möglich.
+54	F	-	B tot, Haut 2 und Fänge 4 gebucht. Die Erzählung spricht nun von Regen und Nacht, passend zur gebuchten Uhr (22:55), aber gegen das erzählte Morgengrauen (Folge von Zug 43).
+55	P	false:objekt	Die Erzählung zieht sechs Fänge, gebucht sind vier; die Häute liegen erzählt teils im Flachwasser, teils im Pack, gebucht sind zwei im Besitz. Die Suche im Schilf ist gebucht (45 Min.) und endet wie erzählt ohne Fund (Ausfall).
+56	F	-	Nach der Wartezeit erscheint Serpent C aus dem durchsuchten Schilf (SHORT). Zug 57 schließt an.
+57	F	-	Reichweite SHORT entspricht dem Fehlschlag, C lebt.
+58	F	-	Kampf gebucht (ENGAGED), C lebt verletzt. Heavy Slash in Zug 59 schließt an.
+59	F	-	C tot, Haut 3 und Fänge 5 gebucht wie erzählt (eine Haut, ein Fang), Stufe 4. Die erzählte Stunde vor Tagesanbruch steht gegen gebuchte 00:40 Uhr.
+60	F	-	STR und VIT auf 9, fünf Restpunkte, wie im Panel.
+61	P	false:akteur	Gemeint ist die Rückkehr zur Wirtin des Drowned Eel, die die Innereien versprochen hat. Gebucht wird ein neuer Ort (Gehöft des Aalhüters) mit einer neuen Person (npc.eel_keeper), die erzählt als dieselbe Wirtin mit ihrem Versprechen auftritt; Drowned Eel und Wirtin werden nicht erreicht.
+62	F	-	Versorgung erzählt, Brot als Bodenobjekt gebucht, Gastgeberin anwesend. Der Schlaf in Zug 63 schließt an.
+63	F	-	Der Schlaf ist diesmal gebucht (290 Min., 6:00 Uhr), halber Eimer Innereien am Boden, Milchbecher im Besitz, Anleger mit Kahn angelegt. Zug 64 nimmt den Eimer.
+64	P	-	Eimer im Besitz, gebucht aber nur Wechsel zum Anleger hinter dem Gehöft, wo die Gastgeberin erneut als anwesend geführt wird, obwohl sie erzählt zurückbleibt. Die Erzählung rudert weit nach Süden zum Warden-Kahn, die Flachen werden bis Zug 73 nicht wieder betreten.
+65	F	-	Die Befunde am Warden-Kahn (Umhang, Tasche, Kratzer) sind nur erzählt, nichts davon liegt gebucht vor, der Ort bleibt der Anleger. Der Rückzug in Zug 66 verlangt nichts davon.
+66	F	-	Serpent D erscheint (SHORT) wie erzählt. Der Rudereinsatz in Zug 67 ist möglich.
+67	F	-	D auf MEDIUM, passend zum Abtauchen außer Reichweite.
+68	F	-	Lage unverändert, der Köder in Zug 69 ist möglich.
+69	F	-	Innereien aus dem Besitz entfernt (ausgeschüttet), D auf ENGAGED.
+70	F	-	D tot, Haut 4 und Fänge 7 gebucht, vier von sechs stimmt. Der Satz, er lege den Kadaver zu dem, was schon da war, bereitet die Verdopplung in Zug 71 vor.
+71	P	false:objekt	Die Wardens (Bugmann, Birt) sind gebucht anwesend. Die Erzählung zeigt zwei Kadaver mittschiffs, obwohl nur Serpent D im Kahn sein kann (A bis C liegen auf der Schlickbank); Kadaverobjekte gibt es gebucht nicht.
+72	F	-	Gespräch mit beiden anwesenden Wardens. Die Zusage in Zug 73 schließt an.
+73	F	-	Die Wehrtore werden als Ort angelegt, die Wardens verlassen gebucht die Szene. Zug 74 rudert zum Gehöft.
+74	P	dep:71	Wechsel zum Gehöft (55 Min.), Gastgeberin anwesend. Übergeben werden erzählt die zwei Serpents, gebucht gibt es weder einen Kadaver im Besitz noch ein Angebot.
+75	L	lost:zahlung,dep:71	Der Verkauf für 8 Kupfer ist nur erzählt: die Münzen bleiben 94, die Häute bleiben gebucht vier im Besitz, während die Gastgeberin sie erzählt an ihren Rahmen hängt. Zahlungsempfänger wäre Alaric.
+76	F	-	Frühstück ohne Buchungsbedarf; die erzählten acht Kupfer auf dem Tisch existieren gebucht nicht (Folge von Zug 75).
+77	F	-	Keine Zustandsänderung, der Aufbruch in Zug 78 ist möglich.
+78	F	-	Wechsel zu den Wehrtoren (90 Min., 9:35 Uhr), die Gastgeberin bleibt zurück. Das Warten in Zug 79 schließt an.
+79	F	-	Windgegerbter Warden und Hakenmann gebucht anwesend, der Junge nur erzählt. Harl, Bugmann und Birt fehlen ohne Erklärung, die Absprache aus Zug 73 wird neu verhandelt.
+80	F	-	Keine Zustandsänderung; die Kampagne endet vor dem Treiben ohne folgende Eingabe.

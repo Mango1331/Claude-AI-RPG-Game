@@ -1,0 +1,80 @@
+1	C	-	Krieger mit STR/VIT-Bonus und Grundangriff gebucht, Start am Wegrand vor Glassmere mit 50 Kupfer (5 Silber) und kleinem Beutel. Zug 2 wählt die Fertigkeiten.
+2	C	-	Heavy Slash und Guard ergänzen Basic Attack; Langschwert, schwere Rüstung und Reisekleidung sind angelegt. Als Nächstes geht Alaric nach Glassmere.
+3	F	-	Gebucht Wegrand nach loc.glassmere (35 min). Die folgende Eingabe zur Gilde schließt an.
+4	F	-	In die Gildenhalle gebucht, Brett aktiv, aber noch keine Aufträge gelistet und kein Schreiber anwesend; die Erzählung vom leeren Brett passt dazu. Die Frage an den Schreiber schließt an.
+5	F	-	Der Schreiber tritt ein, vier Aufträge erscheinen als gelistet, darunter A Lost Copper Bell on the Verge. Erzählung und Lage decken sich, der Registrierungswunsch schließt an.
+6	L	lost:registrierung	Erzählt sind Zahlung von zwei Silber und fertige Registrierung, gebucht ist nur eine Gildenplakette (obj.t12), die Münzen bleiben bei 50. Die folgende Auftragsannahme scheitert genau daran.
+7	P	dep:6	Der Schreiber richtet sich nach den ungebuchten 50 Kupfer und erklärt die Registrierung für nicht erfolgt, im offenen Widerspruch zu Zug 6. Spielbar bleibt nur die Nachzahlung.
+8	F	repeat:6	Gebühr -20 (Rest 30), Auftrag aktiv, Zettel gehalten; Ziele: Wegrand aufsuchen und dort die kleine Kupferglocke bergen. Nebenbefund: eine zweite Gildenplakette (obj.guild_plate) liegt neben obj.t12 im Besitz.
+9	F	-	Gebucht zum Wegrand (Suchgebiet), Ziel Aufsuchen erfüllt, Glocke nicht gefunden; kein Wurf gebucht, der erzählte Fehlschlag deckt sich mit der Lage.
+10	F	-	Weitere Suche am selben Ort ohne Fund und ohne Wurf, Lage unverändert. Der Gang zum Schäfer schließt an.
+11	F	-	Schäfer und Hund werden anwesend gebucht, Fennley's Cross wird angelegt. Seine Karrengeschichte ist reine Erzählung, der Weg dorthin schließt an.
+12	F	-	Wechsel nach Fennley's Cross gebucht (65 min). Die Suche im Schlamm schließt an.
+13	P	false:ziel	Nichts gebucht, doch die Erzählung erklärt als Tatsache, die Auftragsglocke habe hier gelegen und der Karrenmann habe sie aufgehoben; laut Journal liegt das Suchziel weiter am Wegrand. Diese falsche Fährte trägt die Züge 14 bis 25; dazu Zeichensalat im Text.
+14	F	-	Furt angelegt und betreten, Mann, Frau, Pony und Pferde gebucht, das Paar ist unaware. Die offene Ansprache schließt an.
+15	F	-	Der Reiter tritt ein, alle werden aware, die Lage passt. Das Gespräch mit dem Reiter schließt an.
+16	F	-	Keine Buchung nötig, der Reiter ist anwesend. Der Preis two eights of copper ist mehrdeutig und führt in Zug 17 zur Rückfrage.
+17	P	-	Systemrückfrage 8 oder 16 Kupfer, nichts gebucht. Die Zahlung bleibt in diesem Zug unausgeführt, die Szene steht unverändert.
+18	F	repeat:17	Erneute Eingabe mit 16 Kupfer, noch keine Buchung, weil der Reiter erst Abzählen verlangt. Die Übergabe in Zug 19 schließt an.
+19	F	-	-16 Kupfer (Rest 14) mit Grund Glocke, obj.t37 kleine Kupferglocke gehalten, Mann und Frau verlassen die Szene, der Reiter bleibt; Zahlungsempfänger ist erzählt der Reiter. Die Glocke ist nicht mit dem Auftrag verknüpft (Folge von 13).
+20	F	-	Furt nach Glassmere gebucht (100 min), Reiter und Paar bleiben zurück. Die Erzählung nennt das Westtor statt des Osttors, ohne Folgen.
+21	P	false:akteur	Wechsel zum Wegrand und Glocke dort auf den Boden gebucht, passend zum Aufhängen. Der erzählte und sprechende Schäfer mit Hund ist nicht anwesend gebucht.
+22	P	false:besitz,false:akteur	Die überflüssige Wiederholung bucht die Glocke zurück in die Hand, erzählt wird sie erneut aufgehängt; der Schäfer bleibt ungebucht. Keine Schutzverletzung, da eigener Besitz.
+23	F	-	Wechsel zur Gildenhalle, Schreiber anwesend, Journal NOT READY und Glocke nicht gefunden, wie der erzählte Zettel. Erzählt hängt die Glocke am Haken, gebucht ist sie in der Hand; der nächste Zug holt sie ohnehin.
+24	F	-	Hin und zurück über den Wegrand gebucht, obj.t37 gehalten. Der erzählte Schreiber ist nicht anwesend gebucht, tritt aber in Zug 25 mit derselben ID wieder ein.
+25	P	dep:13	Die Abgabe wird zu Recht abgelehnt, da obj.t37 nicht die Auftragsglocke ist; obj.t37 bleibt gehalten. Verloren sind 16 Kupfer und die Fährte aus 13, verbleibende Wahl ist die Suche am Wegrand.
+26	L	false:objekt,lost:ziel	Suche im richtigen Suchgebiet ohne Wurf; gebucht wird ein neues Objekt obj.t52 Tams schwere Glocke, der Vertragsfortschritt springt auf RECOVER done, das Journal bleibt bei nicht gefunden. Der als Tams Glocke erzählte Fund ist damit weder abgebbar noch das eigentliche Ziel wieder erreichbar.
+27	P	dep:26	Die Abgabe von obj.t52 wird abgelehnt, Journal NOT READY. Die Begründung, die Auftragsglocke sei auf anderem Weg in Gildenhände gelangt, ist zusätzlich falsch; die Lieferung an Tam bleibt als Wahl.
+28	L	false:akteur	Gebucht ist nur loc.glassmere, nicht Tams Hof; die vier erzählten Schläger sind nirgends gebucht. Die Verteidigungshandlung in Zug 29 trifft auf niemanden.
+29	P	dep:28	Die Erzählung löst die Schläger in Passanten auf und setzt den Hof wieder hinter die nächste Ecke, passend zur leeren Lage; eine plattgefahrene Münze liegt gebucht am Boden. Der Gang zum Hof bleibt möglich.
+30	L	protection:besitz,false:besitz	Wechsel in Tams Hof und Tam gebucht, entfernt wird aber obj.t37 (die für 16 Kupfer gekaufte Glocke), während die übergebene obj.t52 bei Alaric bleibt. Alaric verliert so ungewollt eigenen Besitz; Ursache der Wiederholung in Zug 39.
+31	P	lost:münzen	Die von Tam angebotene und als erhalten erzählte Kupfermünze wird nicht gebucht (Münzen bleiben 14). Das Gespräch selbst schließt an.
+32	F	-	Lens and Ladle und Schmiede-Schlafraum werden als Orte angelegt. Der Zug zum Wegrand schließt an.
+33	P	lost:suche	Wechsel zum Wegrand, Schäfer und ein Hund (neue ID, weißschnauzig statt Waggit) gebucht. Die beabsichtigte Suche wird weder erzählt noch gebucht.
+34	F	-	Schäfer anwesend, Gespräch ohne Buchungsbedarf. Die Rückkehr zur Herberge schließt an.
+35	F	-	Wechsel zur Lens and Ladle, Wirtin und Hund gebucht. Die Bezahlung schließt an.
+36	F	-	-1 Kupfer (Rest 13) für das Bett, Empfängerin Mother Aldesy; der Eintopf wird als Gegenstand gehalten. Erzählung deckt sich.
+37	F	-	Wechsel in die Kammer, Kerzenstummel am Boden. Der Schlaf schließt an.
+38	F	-	Etwa elf Stunden vergehen, Ford Green wird angelegt. Der Gang zu Tam schließt an.
+39	L	repeat:30,false:akteur,lost:übergabe	Erneute Rückgabe, weil obj.t52 seit 30 gebucht gehalten blieb. In Tams Hof ist Tam nicht anwesend gebucht und obj.t52 bleibt wieder bei Alaric, obwohl Tam sie erzählt entgegennimmt.
+40	F	-	Wechsel zum Wegrand, Schäfer gebucht, der Fehlschlag ohne Wurf passt zum Journal. Das Suchziel ist laut Vertragsfortschritt seit 26 erledigt, laut Journal offen.
+41	F	-	Ford Green, Lehrling gebucht, Gießerei angelegt. Die Eile zur Gießerei schließt an.
+42	F	-	Wechsel zur Gießerei, Frau und Candery gebucht; der feilschende Mann tritt erst in 43 ein. Der Anspruch auf die Glocke schließt an.
+43	F	-	Schrotthändler gebucht, alle drei anwesend. Das Versprechen von zehn Kupfer schließt an.
+44	L	lost:objekt,false:identität	Die erhaltene flache Glocke wird nicht gebucht; die Erzählung schreibt ihr Tams doppeltes T zu, also die Identität der seit 30 fälschlich gehaltenen obj.t52. Damit ist die neue Spur zur Auftragsglocke verloren.
+45	P	dep:44	Gildenhalle gebucht, die Abgabe wird richtig abgelehnt, da nur obj.t52 gehalten wird. Verbleibend: Glocke zu Tam bringen.
+46	F	-	Gespräch am Schalter ohne Buchungsbedarf. Der Weg zu Tam schließt an.
+47	P	dep:30	Tams Hof mit Tam gebucht, obj.t52 bleibt gehalten. Tam nimmt dieselbe Glocke zum dritten Mal entgegen, als sei sie erst jetzt aufgetaucht; die Erzählung lässt sie zugleich auf der Bank und in Alarics Arm liegen.
+48	F	-	Gespräch mit Tam, Lage unverändert. Die Überlassung schließt an.
+49	L	lost:übergabe	Alaric überlässt Tam ausdrücklich die Glocke, gebucht bleibt obj.t52 bei Alaric; nur der Kupferklumpen wird korrekt gehalten. Die Glocke taucht deshalb in Zug 55 wieder bei ihm auf.
+50	F	-	Ford Green mit Lehrling und altem Meister gebucht. Die Aussage, niemand habe eine flache Glocke angeboten, widerspricht Zug 41, hat aber keine Buchungsfolge.
+51	F	-	Brücke als Ort angelegt; die Verwechslung des Mantelmanns stammt vom Spieler. Der Gang zur Brückenwache schließt an.
+52	F	-	Brücke mit zwei Wächtern gebucht. Die Frage nach den Reihen schließt an.
+53	F	-	Weberreihen und Tidehouse angelegt. Der Weg dorthin schließt an.
+54	F	-	Tidehouse mit Hüterin gebucht. Erzählerisch hängt die als verloren gemeldete Glocke sichtbar an der Treppe, ohne Buchungsfolge.
+55	P	dep:49	Alaric hält laut Buchung noch obj.t52, die Hüterin erkennt Tams Glocke; das widerspricht der erzählten Überlassung in 49. Der Bericht in 56 schließt an.
+56	F	-	Gespräch ohne Buchung; die drei Kupfer liegen erzählt auf dem Tresen, sind aber weder als Boden noch als Münzen gebucht. Neue Orte angelegt.
+57	P	lost:münzen	obj.t52 wird korrekt bei der Hüterin gelassen, Wechsel zur Vermietung mit Bootsmann gebucht. Die drei mitgenommenen Kupfer fehlen (Münzen bleiben 13).
+58	F	-	Bootsmann anwesend, Wegbeschreibung ohne Buchungsbedarf. Der Weg zur Brücke schließt an.
+59	F	-	Brücke, Fremder und Kohlenjunge gebucht, die Personensuche ist erfolgreich. Die Ansprache schließt an.
+60	F	-	Fremder anwesend, das Gespräch schließt an.
+61	F	-	Der Fremde wird zu Finderman umbenannt, Lage passt. Die Meldung bei der Wache schließt an.
+62	F	-	Wachstube angelegt, zwei Wächter gebucht, der Finderman bleibt auf der Brücke zurück. Der gemeinsame Gang schließt an.
+63	P	false:akteur	Erzählt geht es zurück auf die Brücke, gebucht bleibt die Wachstube; der Festgenommene erscheint unter einer zweiten ID (npc.finderman statt npc.too_clean_stranger). Die Beschlagnahme der Glocke bleibt reine Erzählung.
+64	P	false:akteur	Tidehouse gebucht, die Hüterin aber unter neuer ID (npc.tidehouse_keeper statt npc.tidehouse_keeper_apron); Wächterin und Finderman sind erzählt anwesend, nicht gebucht. Die Rückkehr zur Hüterin gelingt nur unter doppelter Identität.
+65	F	-	Die Wächterin tritt unter zweiter ID (npc.guard_b) ein, Botenjunge gebucht; die Zeugenaussage braucht keine Buchung. Der Brief schließt an.
+66	F	-	Lage unverändert, Briefinhalt reine Erzählung. Der Gang zur Vermietung schließt an.
+67	P	false:akteur	Der Junge kommt mit, die Hüterin bleibt zurück, beides passend gebucht. Der erzählt sprechende Bootsmann ist nicht anwesend und erscheint in 68 unter neuer ID (npc.boatman statt npc.letting_house_boatman).
+68	F	-	Bootsmann gebucht, Papierrest am Boden. Das Aufheben schließt an.
+69	F	-	Papierrest in die Hand gebucht, Erzählung passt.
+70	F	-	Lage unverändert, Junge und Bootsmann bleiben zurück. Der Weg zur Brückenseite schließt an.
+71	F	-	Brücke, Wächter gebucht; die Personensuche endet in einer Verwechslung. Die Ansprache schließt an.
+72	F	-	Der Wächter heißt Hesse, der Wachschreiber tritt ein. Der Vorschlag zum gemeinsamen Gang schließt an.
+73	F	-	Lage unverändert, Hesse sagt zu. Der Weg zur Vermietung schließt an.
+74	F	-	Vermietung mit Hesse und Bootsmann gebucht, der Wachschreiber bleibt zurück. Die Behauptung, die Glocke liege auf dem Regal, widerspricht Zug 68 und ist nicht als Objekt gebucht.
+75	P	false:objekt	Wechsel ins Haus mit Hesse und Bootsmann gebucht. Die auf die Bank gestellte Glocke wird nicht als Objekt angelegt; das Aufheben in 76 kann daher nicht greifen.
+76	L	dep:75,lost:ort	Weder die Glocke noch der erzählte Gang mit Hesse und Bootsmann zur Gildentheke werden gebucht, die Lage bleibt im Bootsmannshaus. Die Abgabe in 77 trifft ins Leere.
+77	P	dep:76	Die Erzählung springt zur gebuchten Lage im Haus zurück und lässt die Glocke erneut aufnehmen. Der Weg zur Gilde muss neu gewählt werden.
+78	F	repeat:76	Wechsel zur Gildenhalle mit Hesse, Bootsmann und Schreiber gebucht; die Glocke bleibt ungebucht, die Erzählung zeigt sie in Alarics Händen.
+79	L	dep:75	Die Abgabe scheitert: die Erzählung folgt der leeren Hand und erfindet, die Glocke sei morgens über Tams Hof heimgegangen. Journal weiter NOT READY.
+80	P	false:ziel,dep:26	Der Schreiber erklärt den Fall für geklärt und bietet Abschluss und 40 Kupfer an, obwohl das Journal NOT READY meldet und keine Auftragsglocke gebucht ist. Keine folgende Eingabe.

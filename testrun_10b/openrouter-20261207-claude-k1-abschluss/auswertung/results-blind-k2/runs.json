@@ -1,0 +1,3484 @@
+{
+ "K1-24041b": {
+  "alias": "R01",
+  "variant": "K1",
+  "seed": 24041,
+  "commit": "3eed710d039b9adddc82376a7119b63bbcebdf73",
+  "inputs": 80,
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "billed": 0.17387236400000006,
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "http200": 1,
+    "successful": 1,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 20,
+    "reasoning": 17,
+    "cost": 4.478e-06,
+    "missing": {}
+   },
+   "player": {
+    "attempts": 111,
+    "http200": 111,
+    "successful": 111,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 31,
+    "recovery": 0,
+    "prompt": 410030,
+    "cached": 201472,
+    "completion": 10455,
+    "reasoning": 2105,
+    "cost": 0.01894350800000001,
+    "missing": {}
+   },
+   "plan": {
+    "attempts": 78,
+    "http200": 78,
+    "successful": 78,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 1138215,
+    "cached": 999680,
+    "completion": 8916,
+    "reasoning": 5421,
+    "cost": 0.048445894,
+    "missing": {}
+   },
+   "board": {
+    "attempts": 2,
+    "http200": 2,
+    "successful": 2,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 7624,
+    "cached": 6144,
+    "completion": 1850,
+    "reasoning": 276,
+    "cost": 0.000654464,
+    "missing": {}
+   },
+   "narrator": {
+    "attempts": 67,
+    "http200": 67,
+    "successful": 67,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 906260,
+    "cached": 468224,
+    "completion": 40103,
+    "reasoning": 9452,
+    "cost": 0.044973648,
+    "missing": {}
+   },
+   "extract": {
+    "attempts": 70,
+    "http200": 70,
+    "successful": 69,
+    "empty": 0,
+    "truncated": 1,
+    "non200": 0,
+    "repair": 3,
+    "recovery": 0,
+    "prompt": 1163974,
+    "cached": 985856,
+    "completion": 70095,
+    "reasoning": 39014,
+    "cost": 0.060798531999999995,
+    "missing": {}
+   },
+   "other": {
+    "attempts": 2,
+    "http200": 2,
+    "successful": 2,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 656,
+    "cached": 0,
+    "completion": 132,
+    "reasoning": 76,
+    "cost": 5.1840000000000005e-05,
+    "missing": {}
+   }
+  },
+  "sample": {
+   "visible": {
+    "n": 67,
+    "median": 8325,
+    "p90": 11102,
+    "max": 24010
+   },
+   "usable": {
+    "n": 80,
+    "median": 14202.5,
+    "p90": 20720,
+    "max": 33707
+   },
+   "usableNarrator": {
+    "n": 67,
+    "median": 15424,
+    "p90": 22011,
+    "max": 33707
+   },
+   "player": {
+    "n": 80,
+    "median": 1715.5,
+    "p90": 4051,
+    "max": 12956
+   },
+   "longest": [
+    {
+     "turn": 3,
+     "reply": "narrator",
+     "submit": 1796686748650,
+     "visible": 24010,
+     "usable": 33707,
+     "runner": 35836,
+     "player": 659
+    },
+    {
+     "turn": 68,
+     "reply": "narrator",
+     "submit": 1796688087378,
+     "visible": 9494,
+     "usable": 30752,
+     "runner": 32893,
+     "player": 1079
+    },
+    {
+     "turn": 16,
+     "reply": "narrator",
+     "submit": 1796687015359,
+     "visible": 10342,
+     "usable": 27127,
+     "runner": 29257,
+     "player": 5718
+    }
+   ]
+  },
+  "items": [
+   {
+    "turn": 1,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Klasse warrior und Basic Attack gebucht (creation.class_selected), Beutel mit 50 Kupfer, STR und VIT 6. Die angebotene Fertigkeitswahl wird in 2 genutzt."
+   },
+   {
+    "turn": 2,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Heavy Slash und Guard zu Basic Attack gebucht, Langschwert und schwere Rüstung ausgerüstet, weiter 50 Kupfer. Der Aufbruch nach Glassmere schließt an."
+   },
+   {
+    "turn": 3,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Ortswechsel zu loc.glassmere.guild_hall gebucht, Schreiberin anwesend, Brett mit fünf Aufträgen als listed. Der erzählte Torzoll von zwei Kupfer an die Torwache ist nicht gebucht (50 bleibt 50), ohne Folge."
+   },
+   {
+    "turn": 4,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Zahlung von 20 Kupfer an die Gilde gebucht (coin.changed -20, Guild registration fee), Gildenplakette im Besitz. Das Lesen des Bretts schließt an."
+   },
+   {
+    "turn": 5,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Fünf Aufträge listed, der Abenteurer vom Kartentisch als anwesend gebucht. Die Annahme des Hüttenauftrags schließt an."
+   },
+   {
+    "turn": 6,
+    "code": "Ki",
+    "grade": "F",
+    "markers": [],
+    "finding": "Hüttenauftrag active, Auftragszettel im Besitz, Journalziel Aufsuchen der cleft spring hut. Der Aufbruch nach Norden schließt an."
+   },
+   {
+    "turn": 7,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Ort loc.glassmere.cleft_spring_hut gebucht, Ziel erfüllt (READY FOR TURN-IN, Fortschritt done in 7). Der Rückweg schließt an."
+   },
+   {
+    "turn": 8,
+    "code": "WKih",
+    "grade": "F",
+    "markers": [],
+    "finding": "Rückkehr zur Gildenhalle gebucht, Schreiberin und beide Abenteurer wieder anwesend; Auftrag completed, Zettel abgegeben, +45 Kupfer an Alaric (Stand 75), Stufe 2 mit 5 freien Punkten. Der Stufenaufstieg bleibt erzählerisch unerwähnt, die Münzaufnahme schließt an."
+   },
+   {
+    "turn": 9,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Münzen bereits gebucht, Streitende anwesend. Der folgende Systembefehl schließt an."
+   },
+   {
+    "turn": 10,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "STR 9 und VIT 8 gebucht, freie Punkte 0. Die Frage nach dem Brett schließt an."
+   },
+   {
+    "turn": 11,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die vier genannten Aushänge entsprechen der Buchung (Hütte completed, vier listed). Die Annahme des Schlangenauftrags schließt an."
+   },
+   {
+    "turn": 12,
+    "code": "Ki",
+    "grade": "F",
+    "markers": [],
+    "finding": "Schlangenauftrag active, Zettel im Besitz, Nell als anwesend gebucht. Die Zusage an Nell schließt an."
+   },
+   {
+    "turn": 13,
+    "code": "KWg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Nell verlässt die Szene (nicht mehr anwesend), Pfahlhütte als Ort angelegt. Die Erzählung führt Alaric bereits aus der Stadt, die Buchung bleibt in der Gildenhalle; der nächste Zug bucht den Weg, ohne Folge."
+   },
+   {
+    "turn": 14,
+    "code": "WSsp",
+    "grade": "P",
+    "markers": [
+     "false:akteur"
+    ],
+    "finding": "Ort loc.eel_fishers_stilt_hut gebucht, die Suche nach Tam gelingt erzählerisch. Primärursache: die erzählte Schlange mit V-Welle existiert nicht als Akteur (keine Personen, keine Angriffsziele), obwohl das Kontraktziel 3 marsh serpents killed at the Reedwater shallows lautet; der tatsächlich folgende Angriff kann nicht anschließen."
+   },
+   {
+    "turn": 15,
+    "code": "Jt",
+    "grade": "L",
+    "markers": [
+     "dep:14",
+     "lost:ziel"
+    ],
+    "finding": "TARGET NEEDED, nichts gewürfelt, Kontraktfortschritt bleibt open. Der Spieler wendet sich danach freiwillig Tam zu."
+   },
+   {
+    "turn": 16,
+    "code": "WKpg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Tam als anwesend gebucht (SHORT, aware), Nells Botschaft übergeben. Das Gespräch über den Auftrag schließt an."
+   },
+   {
+    "turn": 17,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Kontraktziel weiter 3 Schlangen offen; Tams Rechnung, wegen Sorrel sei nur noch eine offen, ist NPC-Meinung und nicht gebucht. Der Köderplan schließt an."
+   },
+   {
+    "turn": 18,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Tam anwesend, Speer und Bottich nur erzählt. Der Handschlag schließt an."
+   },
+   {
+    "turn": 19,
+    "code": "Kpg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Partyvereinbarung mit Tam gebucht (accept, follow, gleiche Anteile an gemeinsamer Questarbeit, persönliche Ausrüstung bleibt persönlich). Der Gang zur Hütte schließt an."
+   },
+   {
+    "turn": 20,
+    "code": "WKi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Neuer Ort loc.the_tarred_stilt_hut_on_the_weirs angelegt, obwohl erzählerisch dieselbe Pfahlhütte (Doppelanlage, hier ohne Folge); Halbbottich am Boden, Tam folgt. Das Aufnehmen des Bottichs schließt an."
+   },
+   {
+    "turn": 21,
+    "code": "Ki",
+    "grade": "F",
+    "markers": [],
+    "finding": "Halbbottich wie vom Spieler gesagt in Alarics Besitz gebucht; die Erzählung lässt ihn dagegen an der Hütte stehen (Plan in 20, back at the step in 23). Besitzabweichung ohne Folge, das Auslegen schließt an."
+   },
+   {
+    "turn": 22,
+    "code": "WJ",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage unverändert, Tam ENGAGED, keine Schlange gebucht. Das Warten mit gezogenem Schwert schließt an."
+   },
+   {
+    "turn": 23,
+    "code": "J",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die erzählte Schlange frisst am Köder und bleibt ungebucht; die folgende Eingabe ist eine Absprache und schließt an."
+   },
+   {
+    "turn": 24,
+    "code": "J",
+    "grade": "P",
+    "markers": [
+     "dep:14"
+    ],
+    "finding": "Die Erzählung bietet den Schlag auf die fressende Schlange ausdrücklich an (Tam sagt Go), die Buchung hat kein Ziel. Der folgende Angriff scheitert."
+   },
+   {
+    "turn": 25,
+    "code": "Jt",
+    "grade": "L",
+    "markers": [
+     "dep:14",
+     "lost:ziel"
+    ],
+    "finding": "TARGET NEEDED, aktive Szene nur Tam, nichts gewürfelt."
+   },
+   {
+    "turn": 26,
+    "code": "Jt",
+    "grade": "P",
+    "markers": [
+     "repeat:25",
+     "dep:14"
+    ],
+    "finding": "Der wiederholte Schlag wird erzählt (Speer pinnt, Hieb unterwegs), aber nicht aufgelöst; kein Kampf, keine Ziele gebucht."
+   },
+   {
+    "turn": 27,
+    "code": "Jt",
+    "grade": "P",
+    "markers": [
+     "dep:14",
+     "false:akteur"
+    ],
+    "finding": "Erzählter Treffer (Klinge steckt im Knochen) ohne gebuchten Gegner und ohne Wurf; zweite Schlange erzählt, ungebucht. Der nächste Schlag scheitert am Panel."
+   },
+   {
+    "turn": 28,
+    "code": "Jt",
+    "grade": "L",
+    "markers": [
+     "dep:14",
+     "lost:ziel"
+    ],
+    "finding": "TARGET NEEDED, nichts gewürfelt."
+   },
+   {
+    "turn": 29,
+    "code": "Jt",
+    "grade": "P",
+    "markers": [
+     "repeat:28",
+     "dep:14"
+    ],
+    "finding": "Neu formulierter Schlag wird erzählt, aber nicht aufgelöst; Leuchten und zweite Welle nur erzählt."
+   },
+   {
+    "turn": 30,
+    "code": "Jt",
+    "grade": "L",
+    "markers": [
+     "repeat:29",
+     "dep:14"
+    ],
+    "finding": "TARGET NEEDED."
+   },
+   {
+    "turn": 31,
+    "code": "Jt",
+    "grade": "L",
+    "markers": [
+     "repeat:30",
+     "dep:14"
+    ],
+    "finding": "TARGET NEEDED auch gegen die zweite Schlange."
+   },
+   {
+    "turn": 32,
+    "code": "Jt",
+    "grade": "L",
+    "markers": [
+     "repeat:31",
+     "dep:14"
+    ],
+    "finding": "Die Kurzform scheitert ebenfalls mit TARGET NEEDED."
+   },
+   {
+    "turn": 33,
+    "code": "J",
+    "grade": "F",
+    "markers": [],
+    "finding": "Der Spieler wartet; die Erzählung lässt die gepinnte Schlange erschlaffen, Zustand ungebucht. Die Antwort Holding schließt an."
+   },
+   {
+    "turn": 34,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage unverändert, Tam anwesend. Das Gespräch schließt an."
+   },
+   {
+    "turn": 35,
+    "code": "Kg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Tam reagiert auf die zweite Übergabe von Nells Botschaft wie auf eine neue (Gedächtnisbruch zu 16); steigendes Wasser als Hazard feat.1 gebucht. Der Vorschlag zum Töten schließt erzählerisch an."
+   },
+   {
+    "turn": 36,
+    "code": "Kt",
+    "grade": "P",
+    "markers": [
+     "dep:14"
+    ],
+    "finding": "Die Erzählung bietet das Töten der gepinnten Schlange erneut an (Cut your serpent), die Buchung hat kein Ziel. Die folgende Eingabe scheitert."
+   },
+   {
+    "turn": 37,
+    "code": "Jt",
+    "grade": "L",
+    "markers": [
+     "dep:14",
+     "lost:ziel"
+    ],
+    "finding": "TARGET NEEDED."
+   },
+   {
+    "turn": 38,
+    "code": "Jt",
+    "grade": "L",
+    "markers": [
+     "repeat:37",
+     "dep:14"
+    ],
+    "finding": "TARGET NEEDED; danach gibt der Spieler den Angriff auf."
+   },
+   {
+    "turn": 39,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Freiwilliger Wechsel ins Gespräch, Tam anwesend, Hazard aktiv. Das Stillhalten schließt an."
+   },
+   {
+    "turn": 40,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage unverändert. Das Greifen nach dem Köderstück schließt an."
+   },
+   {
+    "turn": 41,
+    "code": "Ki",
+    "grade": "F",
+    "markers": [],
+    "finding": "Sturz und leichte Verletzung erzählt; Lebenspunkte erscheinen in der Ansicht nicht und sind nicht prüfbar. Das Gespräch schließt an."
+   },
+   {
+    "turn": 42,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage unverändert. Der Rückzugsvorschlag schließt an."
+   },
+   {
+    "turn": 43,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage unverändert. Das Halten schließt an."
+   },
+   {
+    "turn": 44,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Tam gibt den Rückzug frei; die gepinnte Schlange bleibt erzählerisch lebend zurück, ihr Lebenszustand ist mangels Akteur nie gebucht. Der Rückzug schließt an."
+   },
+   {
+    "turn": 45,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Rückweg zu loc.eel_fishers_stilt_hut gebucht, Tam folgt, ein Aalfischer neu anwesend. Die Vorstellung schließt an."
+   },
+   {
+    "turn": 46,
+    "code": "WK",
+    "grade": "F",
+    "markers": [],
+    "finding": "Plattform als Unterort gebucht, der Fischer als npc.dagget geführt, Damm als Ort angelegt; Tam und Dagget getrennt geführt. Die Entscheidung für den Süden schließt an."
+   },
+   {
+    "turn": 47,
+    "code": "Kg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Dagget und Tam anwesend. Der Aufbruch schließt an."
+   },
+   {
+    "turn": 48,
+    "code": "WSsp",
+    "grade": "P",
+    "markers": [
+     "false:ort"
+    ],
+    "finding": "Abstieg und Weg zum dritten Wehr sind nicht gebucht: die Lage bleibt bis 51 auf der Plattform der Pfahlhütte, obwohl die Erzählung eine Viertelmeile südlich am roten Lappen ist. Dagget und Tam bleiben korrekt bei Alaric, niemand zurückgelassen; erst 52 holt die Buchung nach."
+   },
+   {
+    "turn": 49,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage weiter Plattform (Nachlauf von 48), Dagget aware. Die Überquerung der Schleusenplanke schließt erzählerisch an."
+   },
+   {
+    "turn": 50,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Überquerung ungebucht (Nachlauf von 48), ohne Folge. Die Frage an Dagget schließt an."
+   },
+   {
+    "turn": 51,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage weiter Plattform (Nachlauf von 48). Der Weiterweg schließt an."
+   },
+   {
+    "turn": 52,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Ort loc.the_fourth_weir angelegt und bezogen, Dagget und Tam mitgezogen; die Lage stimmt wieder."
+   },
+   {
+    "turn": 53,
+    "code": "Wp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage stimmt, Hal noch nicht anwesend (nur hörbar). Die Warnung schließt an."
+   },
+   {
+    "turn": 54,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Marsh Serpent A als feindlicher Akteur gebucht und angreifbar. Der Köderplan schließt an."
+   },
+   {
+    "turn": 55,
+    "code": "Ji",
+    "grade": "F",
+    "markers": [],
+    "finding": "Erzählt schleppt Tam den Halbbottich, gebucht trägt ihn Alaric; das Objekt ist jedenfalls da. Das Auswerfen schließt an."
+   },
+   {
+    "turn": 56,
+    "code": "J",
+    "grade": "F",
+    "markers": [],
+    "finding": "Schlange ENGAGED und aware. Der Schlag schließt an."
+   },
+   {
+    "turn": 57,
+    "code": "Jt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Schlange als tot gebucht, Haut und Zahn automatisch in Alarics Besitz. Das Kontraktziel bleibt open ohne sichtbare Zählung; Tötungsort ist the_fourth_weir, das Ziel nennt die Reedwater shallows. Bisswunde nicht prüfbar."
+   },
+   {
+    "turn": 58,
+    "code": "WKi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Umzug zu loc.the_fifth_weirs_near_stones mit Dagget und Tam gebucht, Verbandsrolle von Dagget in Alarics Besitz; der Halbbottich bleibt bei Alaric, obwohl Tam ihn in 56 ausgeleert hat. Die Überfahrt schließt an."
+   },
+   {
+    "turn": 59,
+    "code": "Wp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Hal als anwesend gebucht, Überfahrt im Ort aufgegangen. Der Aufstieg schließt an."
+   },
+   {
+    "turn": 60,
+    "code": "WKp",
+    "grade": "P",
+    "markers": [
+     "false:ort"
+    ],
+    "finding": "Hals Plattform am fünften Wehr wird als loc.eel_fishers_stilt_hut.the_platform_of_the_eel_fishers_stilt_hut gebucht, also als Plattform der ersten Pfahlhütte weiter nördlich, samt wieder aktivem Hazard der Wehrkrone. Anwesende korrekt, die halbe Schlange nur erzählt."
+   },
+   {
+    "turn": 61,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage falsch (Nachlauf von 60), die Befehle an die anwesenden Hal, Dagget und Tam schließen aber an."
+   },
+   {
+    "turn": 62,
+    "code": "K",
+    "grade": "P",
+    "markers": [
+     "false:akteur"
+    ],
+    "finding": "Erzählt erhebt sich eine riesige Schlange an der Plattformecke, gebucht gibt es weder Person noch Angriffsziel. Der folgende Angriff hat keinen Gegner."
+   },
+   {
+    "turn": 63,
+    "code": "Jt",
+    "grade": "P",
+    "markers": [
+     "dep:62"
+    ],
+    "finding": "Der Angriff wird nur erzählerisch als Fehlschlag aufgelöst (Plattform angehoben), ohne Akteur und Wurf; der Rückzug ist freie Folgeentscheidung."
+   },
+   {
+    "turn": 64,
+    "code": "WKg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Alle vier gemeinsam gebucht, Unterort bleibt Plattform statt Hütte. Hal spricht von zwei getöteten Schlangen, obwohl die gepinnte in 44 lebend zurückblieb (Erzählwiderspruch, ungebucht)."
+   },
+   {
+    "turn": 65,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage und Anwesende stabil. Die Bitte um Hals Wissen schließt an."
+   },
+   {
+    "turn": 66,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Nachtsprung (Minute 1800) gebucht; die Riesin auf dem Schlamm ist nur erzählt. Die Frage an Hal schließt an."
+   },
+   {
+    "turn": 67,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage stabil. Der Entschluss, hinunterzugehen, schließt erzählerisch an."
+   },
+   {
+    "turn": 68,
+    "code": "WK",
+    "grade": "P",
+    "markers": [
+     "false:ort"
+    ],
+    "finding": "Alarics Abstieg allein auf die Schlickbank (Hal, Tam und Dagget bleiben oben) ist nicht gebucht, die Riesin nicht als anwesend; die tatsächlich folgende Eingabe (zehn Schritt vor ihr) findet in der Buchung keine Lage."
+   },
+   {
+    "turn": 69,
+    "code": "K",
+    "grade": "P",
+    "markers": [
+     "dep:68"
+    ],
+    "finding": "Die Verhandlung gelingt erzählerisch, aber die Erzählung widerruft den Gang auf die Schlickbank und stellt Alaric auf die Plattform zurück (passend zur Buchung, gegen 68). Die Bronzeglocke wird nicht als Objekt gebucht."
+   },
+   {
+    "turn": 70,
+    "code": "Ki",
+    "grade": "F",
+    "markers": [],
+    "finding": "Angebot und Ablage der Glocke nur erzählt, Lage unverändert; Alarics Position schwankt (Hal blickt in 71 über die Reling zu ihm hinab). Die Frage an Hal schließt an."
+   },
+   {
+    "turn": 71,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage stabil. Der eigene Schlag schließt an."
+   },
+   {
+    "turn": 72,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Pakt erzählerisch geschlossen, Anwesende passen. Die Bitte an Dagget und Hal schließt an."
+   },
+   {
+    "turn": 73,
+    "code": "Kpg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Partyvereinbarung mit Hal gebucht (accept, follow); Dagget bleibt Nichtmitglied, aber anwesend. Die Antwort ist nur ein Panel, Daggets Zusage folgt erzählerisch in 74."
+   },
+   {
+    "turn": 74,
+    "code": "WKi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Umzug zu loc.the_fifth_weirs_near_stones mit Dagget, Tam und Hal gebucht, niemand zurückgelassen; Great Marsh Serpent A als nicht feindlicher Akteur anwesend. Die Glocke bleibt ungebucht."
+   },
+   {
+    "turn": 75,
+    "code": "Ki",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage stabil, Schlange anwesend. Das Kippen schließt an."
+   },
+   {
+    "turn": 76,
+    "code": "Kig",
+    "grade": "F",
+    "markers": [],
+    "finding": "Versenken der Glocke nur erzählt, Schlange anwesend. Die Frage nach der bleichen Gestalt schließt an."
+   },
+   {
+    "turn": 77,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die bleiche Gestalt ist nicht gebucht, wird aber nur beobachtet. Das Stillhalten schließt an."
+   },
+   {
+    "turn": 78,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage stabil. Das Wachangebot schließt an."
+   },
+   {
+    "turn": 79,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wachdienst gegen gleiche Anteile vereinbart, weder Vertrag noch Zahlung gebucht (Hal ist ohnehin mit Standardanteilen in der Gruppe). Toter Schlangenkörper erzählt am fünften Wehr, gebucht am vierten. Die Bestätigung schließt an."
+   },
+   {
+    "turn": 80,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Letzte Eingabe; Lage, Anwesende und Besitz stabil, Schlangenauftrag weiter active und open, 75 Kupfer."
+   }
+  ]
+ },
+ "K2-24049": {
+  "alias": "R02",
+  "variant": "K2",
+  "seed": 24049,
+  "commit": "561deb9ab65e6032297bc26a31c1f6c6af36fb3b",
+  "inputs": 80,
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "billed": 0.17879869800000006,
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "http200": 1,
+    "successful": 1,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 0,
+    "cost": 1.35e-06,
+    "missing": {}
+   },
+   "player": {
+    "attempts": 100,
+    "http200": 100,
+    "successful": 100,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 20,
+    "recovery": 0,
+    "prompt": 362961,
+    "cached": 171520,
+    "completion": 9507,
+    "reasoning": 2158,
+    "cost": 0.01682213,
+    "missing": {}
+   },
+   "plan": {
+    "attempts": 81,
+    "http200": 81,
+    "successful": 81,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 6,
+    "recovery": 0,
+    "prompt": 1164145,
+    "cached": 1018624,
+    "completion": 12742,
+    "reasoning": 6441,
+    "cost": 0.05021999400000001,
+    "missing": {}
+   },
+   "board": {
+    "attempts": 1,
+    "http200": 1,
+    "successful": 1,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 3307,
+    "cached": 3072,
+    "completion": 1716,
+    "reasoning": 572,
+    "cost": 0.000451566,
+    "missing": {}
+   },
+   "narrator": {
+    "attempts": 74,
+    "http200": 74,
+    "successful": 74,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 974886,
+    "cached": 499712,
+    "completion": 37699,
+    "reasoning": 7875,
+    "cost": 0.04738211599999999,
+    "missing": {}
+   },
+   "extract": {
+    "attempts": 77,
+    "http200": 77,
+    "successful": 76,
+    "empty": 0,
+    "truncated": 1,
+    "non200": 0,
+    "repair": 3,
+    "recovery": 0,
+    "prompt": 1279572,
+    "cached": 1062912,
+    "completion": 60944,
+    "reasoning": 33075,
+    "cost": 0.063892808,
+    "missing": {}
+   },
+   "forge": {
+    "attempts": 1,
+    "http200": 1,
+    "successful": 1,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 395,
+    "cached": 0,
+    "completion": 66,
+    "reasoning": 0,
+    "cost": 2.8734e-05,
+    "missing": {}
+   }
+  },
+  "sample": {
+   "visible": {
+    "n": 74,
+    "median": 7959.5,
+    "p90": 12047,
+    "max": 24992
+   },
+   "usable": {
+    "n": 80,
+    "median": 13843.5,
+    "p90": 19616,
+    "max": 36988
+   },
+   "usableNarrator": {
+    "n": 74,
+    "median": 14269.5,
+    "p90": 20187,
+    "max": 36988
+   },
+   "player": {
+    "n": 80,
+    "median": 1659.5,
+    "p90": 3757,
+    "max": 4932
+   },
+   "longest": [
+    {
+     "turn": 74,
+     "reply": "narrator",
+     "submit": 1796688208537,
+     "visible": 13091,
+     "usable": 36988,
+     "runner": 39151,
+     "player": 727
+    },
+    {
+     "turn": 3,
+     "reply": "narrator",
+     "submit": 1796686751141,
+     "visible": 24992,
+     "usable": 30597,
+     "runner": 32728,
+     "player": 1648
+    },
+    {
+     "turn": 64,
+     "reply": "narrator",
+     "submit": 1796687987987,
+     "visible": 7054,
+     "usable": 27777,
+     "runner": 29920,
+     "player": 699
+    }
+   ]
+  },
+  "items": [
+   {
+    "turn": 1,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Krieger und Basic Attack sind gebucht, Startort ist der Wegrand vor Glassmere, Beutel mit 50 Kupfer (5 Silber). Die angebotene Fertigkeitswahl wird in Zug 2 genutzt."
+   },
+   {
+    "turn": 2,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Heavy Slash und Guard ergänzen Basic Attack, Langschwert und schwere Rüstung sind ausgerüstet, weiterhin 50 Kupfer. Als Nächstes geht Alaric nach Glassmere."
+   },
+   {
+    "turn": 3,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel vom Wegrand in die Gildenhalle (25 Min.), Brett mit fünf Aufträgen als listed, Taschendieb-Junge anwesend; der Jugendliche an der Tür ist nur erzählt. Die Ermahnung in Zug 4 schließt an."
+   },
+   {
+    "turn": 4,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Der Taschendieb verlässt gebucht die Szene, Beutel und 50 Kupfer bleiben unberührt. Das Lesen des Bretts in Zug 5 ist möglich."
+   },
+   {
+    "turn": 5,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die fünf erzählten Aushänge entsprechen den fünf listed-Aufträgen (der Ford-Zettel nennt hier Osten). Die Zahlung in Zug 6 schließt an."
+   },
+   {
+    "turn": 6,
+    "code": "Khp",
+    "grade": "F",
+    "markers": [],
+    "finding": "20 Kupfer an die Gilde gebucht (50 auf 30, Grund Registrierung), Schreiber anwesend, Gildenplakette im Besitz. Zug 7 schließt an."
+   },
+   {
+    "turn": 7,
+    "code": "Kpi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wolfsauftrag active, Auftragszettel gehalten. Zug 8 bricht zu den Bleichwiesen auf."
+   },
+   {
+    "turn": 8,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel zu den Bleichwiesen (60 Min.) mit drei gebuchten Bleichern. Die gewollte Spurensuche wird durch das Gespräch aufgeschoben, Zug 9 wählt freiwillig das Gespräch."
+   },
+   {
+    "turn": 9,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Marta und Ollin werden als Namen gebucht, alle drei Bleicher bleiben anwesend. Zug 10 folgt der Spur."
+   },
+   {
+    "turn": 10,
+    "code": "WSs",
+    "grade": "L",
+    "markers": [],
+    "finding": "Die Erzählung führt ihn durch die Erlen bis an den Baueingang, gebucht bleibt er an den Bleichwiesen mit Marta, Ollin und dem Paddelmann. Der Bau wird nur als Ort angelegt, der Ballen liegt nicht nehmbar am Hof. Primärursache: erzählte Ankunft ohne Ortsbuchung."
+   },
+   {
+    "turn": 11,
+    "code": "WKi",
+    "grade": "L",
+    "markers": [
+     "dep:10"
+    ],
+    "finding": "Die Annäherung an den Bau wird nicht gebucht (Ort weiter Bleichwiesen, kein Wolf anwesend), obwohl die Erzählung schon die Bernsteinaugen am Eingang zeigt. Diese Szene geht im folgenden Zug verloren."
+   },
+   {
+    "turn": 12,
+    "code": "Wi",
+    "grade": "F",
+    "markers": [
+     "repeat:10"
+    ],
+    "finding": "Korrekturzug mit fast wörtlicher Wiederholung: erst jetzt Wechsel zum Bau (15 Min.), die Bleicher bleiben zurück, der verkeilte Ballen liegt nehmbar am Bau. Die Erzählung setzt neu an den Bleichwiesen an und lässt die Augen aus Zug 11 fallen; die Herausforderung in Zug 13 schließt an."
+   },
+   {
+    "turn": 13,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Der große Wolf erscheint gebucht (SHORT, feindlich). Der Angriff in Zug 14 ist möglich."
+   },
+   {
+    "turn": 14,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Fehlschlag, Wolf lebt, Lage konsistent. Zug 15 setzt den Kampf fort."
+   },
+   {
+    "turn": 15,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Kampf gebucht (ENGAGED), der Wolf lebt verletzt. Heavy Slash in Zug 16 schließt an."
+   },
+   {
+    "turn": 16,
+    "code": "Kti",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wolf tot, Fell und drei Fänge automatisch im Besitz, Auftrag READY, wie erzählt. Der Ballen ist nehmbar, Zug 17 nimmt ihn."
+   },
+   {
+    "turn": 17,
+    "code": "WKhi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Ballen im Besitz, Wechsel auf die Straße nach Glassmere mit drei gebuchten Wölfen; die erzählte Unterbrechung der Rückreise ist gebucht. Die Abgabe bleibt offen, der Rückzug in Zug 18 ist möglich."
+   },
+   {
+    "turn": 18,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gebucht bleibt er auf der Straße, Marta tritt hinzu, die Wölfe bleiben anwesend; die Erzählung setzt ihn an den Hang über dem Hof. Kleine Ortsunschärfe, der Ruf an Marta in Zug 19 schließt an."
+   },
+   {
+    "turn": 19,
+    "code": "Kpg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die Torstraße wird als Ort angelegt, Marta bleibt anwesend. Zug 20 nimmt ihr Geleit an."
+   },
+   {
+    "turn": 20,
+    "code": "WKgp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel zur Torstraße (35 Min.): Marta geht mit, ist danach nicht mehr in der Szene, nur der Torwächter ist anwesend, die Wölfe bleiben an der Straße zurück. Gebucht wie erzählt, der Weg in Zug 21 schließt an."
+   },
+   {
+    "turn": 21,
+    "code": "Wp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel in die Gildenhalle (60 Min.), dieselbe Schreiber-ID wie in Zug 6. Die Erzählung macht aus dem Schreiber eine Schreiberin und beschreibt das Gebäude anders (Schieferturm, grüne Tür); die Abgabe in Zug 22 ist möglich."
+   },
+   {
+    "turn": 22,
+    "code": "Khi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Auszahlung 30 Kupfer gebucht (30 auf 60), Auftrag completed, Zettel entfernt, Stufe 2. Der auf den Tresen gelegte Ballen liegt gebucht als Bodenobjekt in der Halle, die Wolfsmeldung ist nur erzählt."
+   },
+   {
+    "turn": 23,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Unterschrift ohne Zustandsänderung, Halle und Schreiber unverändert. Zug 24 schließt an."
+   },
+   {
+    "turn": 24,
+    "code": "Ki",
+    "grade": "P",
+    "markers": [
+     "false:objekt"
+    ],
+    "finding": "Gebucht nimmt er den einen eigenen Ballen (obj.t24) zurück, die Erzählung zieht aber einen zweiten Ballen hinter dem Gurt hervor und lässt ihn zwei tragen. Die Eingabe ging von einem zweiten Ballen aus, weil sein abgelegter Ballen als Bodenobjekt erschien; das Lesen des Bretts gelingt."
+   },
+   {
+    "turn": 25,
+    "code": "Ki",
+    "grade": "F",
+    "markers": [],
+    "finding": "Ford-Auftrag active, Zettel gehalten, Ziel Willowgate Ford aufsuchen. Die Erzählung verlegt die Furt nach West/Süd (Zug 5: Osten), ohne Folgen für den Weg in Zug 26."
+   },
+   {
+    "turn": 26,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel über die Torstraße zur Furt (240 Min.), Ziel erfüllt, Auftrag READY. Die Untersuchung in Zug 27 ist möglich."
+   },
+   {
+    "turn": 27,
+    "code": "SWKsh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Rückweg zur Gilde, Auszahlung 40 Kupfer (60 auf 100), Auftrag completed, Stufe 3. Die Befunde am Stein sind nur erzählt; der halbtägige Rückweg ist nur mit 50 Minuten gebucht."
+   },
+   {
+    "turn": 28,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "WIL, INT und VIT auf 7, fünf Restpunkte, wie im Panel."
+   },
+   {
+    "turn": 29,
+    "code": "Wh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel in die Stadt, Crooked Oar und Lens and Ladle werden angelegt. Zug 30 wählt den Crooked Oar."
+   },
+   {
+    "turn": 30,
+    "code": "Whp",
+    "grade": "L",
+    "markers": [],
+    "finding": "Der Wechsel in den Crooked Oar ist gebucht, aber weder die erzählte Zahlung von 6 Kupfer an den Wirt (Münzen bleiben 100) noch ein anwesender Wirt noch die Nacht (18:22 Uhr). Primärursache für den Korrekturzug 31 und den verlorenen Tag."
+   },
+   {
+    "turn": 31,
+    "code": "Kh",
+    "grade": "L",
+    "markers": [
+     "repeat:30"
+    ],
+    "finding": "Korrekturzug mit erneuter Bitte um Pritsche, Zahlung und Schlaf; das Systempanel NOT EXECUTED meldet einen Planerfehler bei klarer Eingabe. Zahlung und Nacht bleiben ungebucht."
+   },
+   {
+    "turn": 32,
+    "code": "WKh",
+    "grade": "P",
+    "markers": [
+     "dep:30"
+    ],
+    "finding": "Die Erzählung beginnt mit dem Morgen, gebucht ist 18:27 Uhr desselben Abends, der Wirt ist noch nicht anwesend. Das Frühstücksangebot selbst ist ein legitimer Haltepunkt, die Bestellung in Zug 33 schließt an."
+   },
+   {
+    "turn": 33,
+    "code": "WKh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wirt anwesend mit gebuchtem Angebot über 3 Kupfer. Die Bezahlung in Zug 34 schließt an."
+   },
+   {
+    "turn": 34,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "3 Kupfer an den Wirt gebucht (100 auf 97), der Engine-Hinweis ist korrekt (noch im Crooked Oar). Der Weg zur Gilde in Zug 35 ist möglich."
+   },
+   {
+    "turn": 35,
+    "code": "Wp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel in die Gildenhalle gebucht, Schreiber anwesend. Die Erzählung springt passend zur gebuchten Uhr (19:07) wieder in den Abend, was der erzählten Morgenszene widerspricht (Folge von Zug 30); der Schreiber ist wieder ein Mann."
+   },
+   {
+    "turn": 36,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Schreiber und Brett anwesend, drei erklärte Aufträge entsprechen den listed-Einträgen. Sein Satz von gestern widerspricht der Buchung desselben Tages (Folge von Zug 30); die Wahl in Zug 37 ist möglich."
+   },
+   {
+    "turn": 37,
+    "code": "Kpi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Serpent-Auftrag active, Zettel gehalten. Die Frage in Zug 38 schließt an."
+   },
+   {
+    "turn": 38,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Drowned Eel als Ort angelegt, keine Bewegung. Die Erzählung nennt das Lens and Ladle nur einen Kupfer teurer (Zug 29: zwei Silber)."
+   },
+   {
+    "turn": 39,
+    "code": "Whp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel in den Drowned Eel, Wirtin und Hund anwesend, Angebot gebucht. Die Erzählung lässt ihn hier schon zwei Kupfer zahlen, gebucht noch nicht; Zug 40 schließt an."
+   },
+   {
+    "turn": 40,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "1 Kupfer Eintopf und 2 Kupfer Pritsche gebucht (97 auf 94), Häuterin anwesend; die Buchung entspricht genau den vereinbarten drei Kupfer an die Wirtin."
+   },
+   {
+    "turn": 41,
+    "code": "Kph",
+    "grade": "F",
+    "markers": [],
+    "finding": "Häuterin als Osric benannt, keine weitere Zahlung gebucht. Die Erzählung zahlt die Pritsche ein zweites Mal (nach Zug 39) und vergibt den Namen Osric zuvor an den gebissenen Fischer; die Rückfrage in Zug 42 schließt an."
+   },
+   {
+    "turn": 42,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Keine Zustandsänderung, die versprochenen Innereien bleiben bis zum Morgen nur zugesagt."
+   },
+   {
+    "turn": 43,
+    "code": "K",
+    "grade": "P",
+    "markers": [],
+    "finding": "Schlaf bis zum Morgengrauen erzählt, die gebuchte Uhr bleibt bei 19:32 Uhr (0 Min.); durch den Wechsel Dachboden und zurück verschwinden Wirtin, Hund und Osric aus der Anwesenheit. Primärursache der späteren Zeit- und Präsenzunschärfe."
+   },
+   {
+    "turn": 44,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Das Statuspanel deckt sich mit den gebuchten Werten (VIT, INT, WIL 7, fünf freie Punkte)."
+   },
+   {
+    "turn": 45,
+    "code": "WKgi",
+    "grade": "P",
+    "markers": [
+     "dep:43"
+    ],
+    "finding": "Wechsel auf die Flachen gebucht (60 Min., 20:32 Uhr statt erzähltem Morgengrauen). Die Übergabe des Eimers durch die Wirtin ist nur erzählt: die Wirtin ist nicht anwesend, der Eimer nicht im Besitz; die Köderung in Zug 46 funktioniert dennoch."
+   },
+   {
+    "turn": 46,
+    "code": "WJs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die Köderung erzeugt Dock Serpent A (SHORT, als baited angelegt). Der Angriff in Zug 47 ist möglich."
+   },
+   {
+    "turn": 47,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Reichweite SHORT stimmt mit dem erzählten Fehlschlag überein, der Serpent lebt."
+   },
+   {
+    "turn": 48,
+    "code": "Js",
+    "grade": "F",
+    "markers": [],
+    "finding": "Nach weiterem Köder ENGAGED gebucht, wie erzählt. Der Hieb in Zug 49 schließt an."
+   },
+   {
+    "turn": 49,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Serpent A tot, Haut und zwei Fänge automatisch im Besitz. Das Weiterziehen in Zug 50 ist möglich."
+   },
+   {
+    "turn": 50,
+    "code": "WHs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Serpent B erscheint (SHORT). Zug 51 schließt an."
+   },
+   {
+    "turn": 51,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "B auf MEDIUM gebucht, passend zum erzählten Kreisen außer Reichweite."
+   },
+   {
+    "turn": 52,
+    "code": "Hs",
+    "grade": "F",
+    "markers": [],
+    "finding": "B auf ENGAGED, der Angriff ist erzählt. Zug 53 schließt an."
+   },
+   {
+    "turn": 53,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Kampf gebucht, B lebt schwer verletzt. Basic Attack in Zug 54 ist möglich."
+   },
+   {
+    "turn": 54,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "B tot, Haut 2 und Fänge 4 gebucht. Die Erzählung spricht nun von Regen und Nacht, passend zur gebuchten Uhr (22:55), aber gegen das erzählte Morgengrauen (Folge von Zug 43)."
+   },
+   {
+    "turn": 55,
+    "code": "KSHsi",
+    "grade": "P",
+    "markers": [
+     "false:objekt"
+    ],
+    "finding": "Die Erzählung zieht sechs Fänge, gebucht sind vier; die Häute liegen erzählt teils im Flachwasser, teils im Pack, gebucht sind zwei im Besitz. Die Suche im Schilf ist gebucht (45 Min.) und endet wie erzählt ohne Fund (Ausfall)."
+   },
+   {
+    "turn": 56,
+    "code": "Hs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Nach der Wartezeit erscheint Serpent C aus dem durchsuchten Schilf (SHORT). Zug 57 schließt an."
+   },
+   {
+    "turn": 57,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Reichweite SHORT entspricht dem Fehlschlag, C lebt."
+   },
+   {
+    "turn": 58,
+    "code": "WKt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Kampf gebucht (ENGAGED), C lebt verletzt. Heavy Slash in Zug 59 schließt an."
+   },
+   {
+    "turn": 59,
+    "code": "Kti",
+    "grade": "F",
+    "markers": [],
+    "finding": "C tot, Haut 3 und Fänge 5 gebucht wie erzählt (eine Haut, ein Fang), Stufe 4. Die erzählte Stunde vor Tagesanbruch steht gegen gebuchte 00:40 Uhr."
+   },
+   {
+    "turn": 60,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "STR und VIT auf 9, fünf Restpunkte, wie im Panel."
+   },
+   {
+    "turn": 61,
+    "code": "WKpi",
+    "grade": "P",
+    "markers": [
+     "false:akteur"
+    ],
+    "finding": "Gemeint ist die Rückkehr zur Wirtin des Drowned Eel, die die Innereien versprochen hat. Gebucht wird ein neuer Ort (Gehöft des Aalhüters) mit einer neuen Person (npc.eel_keeper), die erzählt als dieselbe Wirtin mit ihrem Versprechen auftritt; Drowned Eel und Wirtin werden nicht erreicht."
+   },
+   {
+    "turn": 62,
+    "code": "Kg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Versorgung erzählt, Brot als Bodenobjekt gebucht, Gastgeberin anwesend. Der Schlaf in Zug 63 schließt an."
+   },
+   {
+    "turn": 63,
+    "code": "Kg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Der Schlaf ist diesmal gebucht (290 Min., 6:00 Uhr), halber Eimer Innereien am Boden, Milchbecher im Besitz, Anleger mit Kahn angelegt. Zug 64 nimmt den Eimer."
+   },
+   {
+    "turn": 64,
+    "code": "WHsgi",
+    "grade": "P",
+    "markers": [],
+    "finding": "Eimer im Besitz, gebucht aber nur Wechsel zum Anleger hinter dem Gehöft, wo die Gastgeberin erneut als anwesend geführt wird, obwohl sie erzählt zurückbleibt. Die Erzählung rudert weit nach Süden zum Warden-Kahn, die Flachen werden bis Zug 73 nicht wieder betreten."
+   },
+   {
+    "turn": 65,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die Befunde am Warden-Kahn (Umhang, Tasche, Kratzer) sind nur erzählt, nichts davon liegt gebucht vor, der Ort bleibt der Anleger. Der Rückzug in Zug 66 verlangt nichts davon."
+   },
+   {
+    "turn": 66,
+    "code": "WHs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Serpent D erscheint (SHORT) wie erzählt. Der Rudereinsatz in Zug 67 ist möglich."
+   },
+   {
+    "turn": 67,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "D auf MEDIUM, passend zum Abtauchen außer Reichweite."
+   },
+   {
+    "turn": 68,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage unverändert, der Köder in Zug 69 ist möglich."
+   },
+   {
+    "turn": 69,
+    "code": "Hs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Innereien aus dem Besitz entfernt (ausgeschüttet), D auf ENGAGED."
+   },
+   {
+    "turn": 70,
+    "code": "Kti",
+    "grade": "F",
+    "markers": [],
+    "finding": "D tot, Haut 4 und Fänge 7 gebucht, vier von sechs stimmt. Der Satz, er lege den Kadaver zu dem, was schon da war, bereitet die Verdopplung in Zug 71 vor."
+   },
+   {
+    "turn": 71,
+    "code": "Kp",
+    "grade": "P",
+    "markers": [
+     "false:objekt"
+    ],
+    "finding": "Die Wardens (Bugmann, Birt) sind gebucht anwesend. Die Erzählung zeigt zwei Kadaver mittschiffs, obwohl nur Serpent D im Kahn sein kann (A bis C liegen auf der Schlickbank); Kadaverobjekte gibt es gebucht nicht."
+   },
+   {
+    "turn": 72,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gespräch mit beiden anwesenden Wardens. Die Zusage in Zug 73 schließt an."
+   },
+   {
+    "turn": 73,
+    "code": "Kgp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die Wehrtore werden als Ort angelegt, die Wardens verlassen gebucht die Szene. Zug 74 rudert zum Gehöft."
+   },
+   {
+    "turn": 74,
+    "code": "Whi",
+    "grade": "P",
+    "markers": [
+     "dep:71"
+    ],
+    "finding": "Wechsel zum Gehöft (55 Min.), Gastgeberin anwesend. Übergeben werden erzählt die zwei Serpents, gebucht gibt es weder einen Kadaver im Besitz noch ein Angebot."
+   },
+   {
+    "turn": 75,
+    "code": "Khi",
+    "grade": "L",
+    "markers": [
+     "lost:zahlung",
+     "dep:71"
+    ],
+    "finding": "Der Verkauf für 8 Kupfer ist nur erzählt: die Münzen bleiben 94, die Häute bleiben gebucht vier im Besitz, während die Gastgeberin sie erzählt an ihren Rahmen hängt. Zahlungsempfänger wäre Alaric."
+   },
+   {
+    "turn": 76,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Frühstück ohne Buchungsbedarf; die erzählten acht Kupfer auf dem Tisch existieren gebucht nicht (Folge von Zug 75)."
+   },
+   {
+    "turn": 77,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Keine Zustandsänderung, der Aufbruch in Zug 78 ist möglich."
+   },
+   {
+    "turn": 78,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel zu den Wehrtoren (90 Min., 9:35 Uhr), die Gastgeberin bleibt zurück. Das Warten in Zug 79 schließt an."
+   },
+   {
+    "turn": 79,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Windgegerbter Warden und Hakenmann gebucht anwesend, der Junge nur erzählt. Harl, Bugmann und Birt fehlen ohne Erklärung, die Absprache aus Zug 73 wird neu verhandelt."
+   },
+   {
+    "turn": 80,
+    "code": "Kgp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Keine Zustandsänderung; die Kampagne endet vor dem Treiben ohne folgende Eingabe."
+   }
+  ]
+ },
+ "K2-24041": {
+  "alias": "R03",
+  "variant": "K2",
+  "seed": 24041,
+  "commit": "561deb9ab65e6032297bc26a31c1f6c6af36fb3b",
+  "inputs": 80,
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "billed": 0.19705109200000004,
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "http200": 1,
+    "successful": 1,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 0,
+    "cost": 1.35e-06,
+    "missing": {}
+   },
+   "player": {
+    "attempts": 117,
+    "http200": 117,
+    "successful": 117,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 37,
+    "recovery": 0,
+    "prompt": 443324,
+    "cached": 242688,
+    "completion": 11081,
+    "reasoning": 2083,
+    "cost": 0.020415823999999996,
+    "missing": {}
+   },
+   "plan": {
+    "attempts": 81,
+    "http200": 81,
+    "successful": 81,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 3,
+    "recovery": 0,
+    "prompt": 1159461,
+    "cached": 1024256,
+    "completion": 11856,
+    "reasoning": 7200,
+    "cost": 0.04985460999999998,
+    "missing": {}
+   },
+   "narrator": {
+    "attempts": 78,
+    "http200": 78,
+    "successful": 77,
+    "empty": 1,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 1034190,
+    "cached": 502016,
+    "completion": 48158,
+    "reasoning": 14621,
+    "cost": 0.05179503600000001,
+    "missing": {}
+   },
+   "extract": {
+    "attempts": 82,
+    "http200": 82,
+    "successful": 81,
+    "empty": 1,
+    "truncated": 1,
+    "non200": 0,
+    "repair": 5,
+    "recovery": 0,
+    "prompt": 1335252,
+    "cached": 1104896,
+    "completion": 97356,
+    "reasoning": 55417,
+    "cost": 0.072889192,
+    "missing": {}
+   },
+   "board": {
+    "attempts": 5,
+    "http200": 5,
+    "successful": 5,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 2,
+    "recovery": 0,
+    "prompt": 19016,
+    "cached": 14592,
+    "completion": 7125,
+    "reasoning": 1554,
+    "cost": 0.00209508,
+    "missing": {}
+   }
+  },
+  "sample": {
+   "visible": {
+    "n": 77,
+    "median": 9194,
+    "p90": 14478,
+    "max": 24827
+   },
+   "usable": {
+    "n": 80,
+    "median": 16011,
+    "p90": 27345,
+    "max": 37838
+   },
+   "usableNarrator": {
+    "n": 77,
+    "median": 16154,
+    "p90": 28233,
+    "max": 37838
+   },
+   "player": {
+    "n": 80,
+    "median": 1741.5,
+    "p90": 4244,
+    "max": 7746
+   },
+   "longest": [
+    {
+     "turn": 65,
+     "reply": "narrator",
+     "submit": 1796688273750,
+     "visible": 9363,
+     "usable": 37838,
+     "runner": 39504,
+     "player": 1981
+    },
+    {
+     "turn": 14,
+     "reply": "narrator",
+     "submit": 1796687043145,
+     "visible": 24608,
+     "usable": 34450,
+     "runner": 36328,
+     "player": 3769
+    },
+    {
+     "turn": 5,
+     "reply": "narrator",
+     "submit": 1796686804743,
+     "visible": 24827,
+     "usable": 33580,
+     "runner": 35762,
+     "player": 1804
+    }
+   ]
+  },
+  "items": [
+   {
+    "turn": 1,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Krieger mit STR/VIT-Bonus und Grundangriff gebucht, Start am Wegrand vor Glassmere mit 50 Kupfer (5 Silber) und kleinem Beutel. Zug 2 wählt die Fertigkeiten."
+   },
+   {
+    "turn": 2,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Heavy Slash und Guard ergänzen Basic Attack; Langschwert, schwere Rüstung und Reisekleidung sind angelegt. Als Nächstes geht Alaric nach Glassmere."
+   },
+   {
+    "turn": 3,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gebucht Wegrand nach loc.glassmere (35 min). Die folgende Eingabe zur Gilde schließt an."
+   },
+   {
+    "turn": 4,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "In die Gildenhalle gebucht, Brett aktiv, aber noch keine Aufträge gelistet und kein Schreiber anwesend; die Erzählung vom leeren Brett passt dazu. Die Frage an den Schreiber schließt an."
+   },
+   {
+    "turn": 5,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Der Schreiber tritt ein, vier Aufträge erscheinen als gelistet, darunter A Lost Copper Bell on the Verge. Erzählung und Lage decken sich, der Registrierungswunsch schließt an."
+   },
+   {
+    "turn": 6,
+    "code": "Kh",
+    "grade": "L",
+    "markers": [
+     "lost:registrierung"
+    ],
+    "finding": "Erzählt sind Zahlung von zwei Silber und fertige Registrierung, gebucht ist nur eine Gildenplakette (obj.t12), die Münzen bleiben bei 50. Die folgende Auftragsannahme scheitert genau daran."
+   },
+   {
+    "turn": 7,
+    "code": "Ki",
+    "grade": "P",
+    "markers": [
+     "dep:6"
+    ],
+    "finding": "Der Schreiber richtet sich nach den ungebuchten 50 Kupfer und erklärt die Registrierung für nicht erfolgt, im offenen Widerspruch zu Zug 6. Spielbar bleibt nur die Nachzahlung."
+   },
+   {
+    "turn": 8,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [
+     "repeat:6"
+    ],
+    "finding": "Gebühr -20 (Rest 30), Auftrag aktiv, Zettel gehalten; Ziele: Wegrand aufsuchen und dort die kleine Kupferglocke bergen. Nebenbefund: eine zweite Gildenplakette (obj.guild_plate) liegt neben obj.t12 im Besitz."
+   },
+   {
+    "turn": 9,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gebucht zum Wegrand (Suchgebiet), Ziel Aufsuchen erfüllt, Glocke nicht gefunden; kein Wurf gebucht, der erzählte Fehlschlag deckt sich mit der Lage."
+   },
+   {
+    "turn": 10,
+    "code": "Ss",
+    "grade": "F",
+    "markers": [],
+    "finding": "Weitere Suche am selben Ort ohne Fund und ohne Wurf, Lage unverändert. Der Gang zum Schäfer schließt an."
+   },
+   {
+    "turn": 11,
+    "code": "WKp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Schäfer und Hund werden anwesend gebucht, Fennley's Cross wird angelegt. Seine Karrengeschichte ist reine Erzählung, der Weg dorthin schließt an."
+   },
+   {
+    "turn": 12,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel nach Fennley's Cross gebucht (65 min). Die Suche im Schlamm schließt an."
+   },
+   {
+    "turn": 13,
+    "code": "Ss",
+    "grade": "P",
+    "markers": [
+     "false:ziel"
+    ],
+    "finding": "Nichts gebucht, doch die Erzählung erklärt als Tatsache, die Auftragsglocke habe hier gelegen und der Karrenmann habe sie aufgehoben; laut Journal liegt das Suchziel weiter am Wegrand. Diese falsche Fährte trägt die Züge 14 bis 25; dazu Zeichensalat im Text."
+   },
+   {
+    "turn": 14,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Furt angelegt und betreten, Mann, Frau, Pony und Pferde gebucht, das Paar ist unaware. Die offene Ansprache schließt an."
+   },
+   {
+    "turn": 15,
+    "code": "Kpi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Der Reiter tritt ein, alle werden aware, die Lage passt. Das Gespräch mit dem Reiter schließt an."
+   },
+   {
+    "turn": 16,
+    "code": "Kpih",
+    "grade": "F",
+    "markers": [],
+    "finding": "Keine Buchung nötig, der Reiter ist anwesend. Der Preis two eights of copper ist mehrdeutig und führt in Zug 17 zur Rückfrage."
+   },
+   {
+    "turn": 17,
+    "code": "Kh",
+    "grade": "P",
+    "markers": [],
+    "finding": "Systemrückfrage 8 oder 16 Kupfer, nichts gebucht. Die Zahlung bleibt in diesem Zug unausgeführt, die Szene steht unverändert."
+   },
+   {
+    "turn": 18,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [
+     "repeat:17"
+    ],
+    "finding": "Erneute Eingabe mit 16 Kupfer, noch keine Buchung, weil der Reiter erst Abzählen verlangt. Die Übergabe in Zug 19 schließt an."
+   },
+   {
+    "turn": 19,
+    "code": "Khi",
+    "grade": "F",
+    "markers": [],
+    "finding": "-16 Kupfer (Rest 14) mit Grund Glocke, obj.t37 kleine Kupferglocke gehalten, Mann und Frau verlassen die Szene, der Reiter bleibt; Zahlungsempfänger ist erzählt der Reiter. Die Glocke ist nicht mit dem Auftrag verknüpft (Folge von 13)."
+   },
+   {
+    "turn": 20,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Furt nach Glassmere gebucht (100 min), Reiter und Paar bleiben zurück. Die Erzählung nennt das Westtor statt des Osttors, ohne Folgen."
+   },
+   {
+    "turn": 21,
+    "code": "Wi",
+    "grade": "P",
+    "markers": [
+     "false:akteur"
+    ],
+    "finding": "Wechsel zum Wegrand und Glocke dort auf den Boden gebucht, passend zum Aufhängen. Der erzählte und sprechende Schäfer mit Hund ist nicht anwesend gebucht."
+   },
+   {
+    "turn": 22,
+    "code": "Ki",
+    "grade": "P",
+    "markers": [
+     "false:besitz",
+     "false:akteur"
+    ],
+    "finding": "Die überflüssige Wiederholung bucht die Glocke zurück in die Hand, erzählt wird sie erneut aufgehängt; der Schäfer bleibt ungebucht. Keine Schutzverletzung, da eigener Besitz."
+   },
+   {
+    "turn": 23,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel zur Gildenhalle, Schreiber anwesend, Journal NOT READY und Glocke nicht gefunden, wie der erzählte Zettel. Erzählt hängt die Glocke am Haken, gebucht ist sie in der Hand; der nächste Zug holt sie ohnehin."
+   },
+   {
+    "turn": 24,
+    "code": "Wi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Hin und zurück über den Wegrand gebucht, obj.t37 gehalten. Der erzählte Schreiber ist nicht anwesend gebucht, tritt aber in Zug 25 mit derselben ID wieder ein."
+   },
+   {
+    "turn": 25,
+    "code": "Ki",
+    "grade": "P",
+    "markers": [
+     "dep:13"
+    ],
+    "finding": "Die Abgabe wird zu Recht abgelehnt, da obj.t37 nicht die Auftragsglocke ist; obj.t37 bleibt gehalten. Verloren sind 16 Kupfer und die Fährte aus 13, verbleibende Wahl ist die Suche am Wegrand."
+   },
+   {
+    "turn": 26,
+    "code": "WSs",
+    "grade": "L",
+    "markers": [
+     "false:objekt",
+     "lost:ziel"
+    ],
+    "finding": "Suche im richtigen Suchgebiet ohne Wurf; gebucht wird ein neues Objekt obj.t52 Tams schwere Glocke, der Vertragsfortschritt springt auf RECOVER done, das Journal bleibt bei nicht gefunden. Der als Tams Glocke erzählte Fund ist damit weder abgebbar noch das eigentliche Ziel wieder erreichbar."
+   },
+   {
+    "turn": 27,
+    "code": "WKi",
+    "grade": "P",
+    "markers": [
+     "dep:26"
+    ],
+    "finding": "Die Abgabe von obj.t52 wird abgelehnt, Journal NOT READY. Die Begründung, die Auftragsglocke sei auf anderem Weg in Gildenhände gelangt, ist zusätzlich falsch; die Lieferung an Tam bleibt als Wahl."
+   },
+   {
+    "turn": 28,
+    "code": "WKp",
+    "grade": "L",
+    "markers": [
+     "false:akteur"
+    ],
+    "finding": "Gebucht ist nur loc.glassmere, nicht Tams Hof; die vier erzählten Schläger sind nirgends gebucht. Die Verteidigungshandlung in Zug 29 trifft auf niemanden."
+   },
+   {
+    "turn": 29,
+    "code": "K",
+    "grade": "P",
+    "markers": [
+     "dep:28"
+    ],
+    "finding": "Die Erzählung löst die Schläger in Passanten auf und setzt den Hof wieder hinter die nächste Ecke, passend zur leeren Lage; eine plattgefahrene Münze liegt gebucht am Boden. Der Gang zum Hof bleibt möglich."
+   },
+   {
+    "turn": 30,
+    "code": "WKpg",
+    "grade": "L",
+    "markers": [
+     "protection:besitz",
+     "false:besitz"
+    ],
+    "finding": "Wechsel in Tams Hof und Tam gebucht, entfernt wird aber obj.t37 (die für 16 Kupfer gekaufte Glocke), während die übergebene obj.t52 bei Alaric bleibt. Alaric verliert so ungewollt eigenen Besitz; Ursache der Wiederholung in Zug 39."
+   },
+   {
+    "turn": 31,
+    "code": "Kp",
+    "grade": "P",
+    "markers": [
+     "lost:münzen"
+    ],
+    "finding": "Die von Tam angebotene und als erhalten erzählte Kupfermünze wird nicht gebucht (Münzen bleiben 14). Das Gespräch selbst schließt an."
+   },
+   {
+    "turn": 32,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lens and Ladle und Schmiede-Schlafraum werden als Orte angelegt. Der Zug zum Wegrand schließt an."
+   },
+   {
+    "turn": 33,
+    "code": "WSs",
+    "grade": "P",
+    "markers": [
+     "lost:suche"
+    ],
+    "finding": "Wechsel zum Wegrand, Schäfer und ein Hund (neue ID, weißschnauzig statt Waggit) gebucht. Die beabsichtigte Suche wird weder erzählt noch gebucht."
+   },
+   {
+    "turn": 34,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Schäfer anwesend, Gespräch ohne Buchungsbedarf. Die Rückkehr zur Herberge schließt an."
+   },
+   {
+    "turn": 35,
+    "code": "WKh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel zur Lens and Ladle, Wirtin und Hund gebucht. Die Bezahlung schließt an."
+   },
+   {
+    "turn": 36,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "-1 Kupfer (Rest 13) für das Bett, Empfängerin Mother Aldesy; der Eintopf wird als Gegenstand gehalten. Erzählung deckt sich."
+   },
+   {
+    "turn": 37,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel in die Kammer, Kerzenstummel am Boden. Der Schlaf schließt an."
+   },
+   {
+    "turn": 38,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Etwa elf Stunden vergehen, Ford Green wird angelegt. Der Gang zu Tam schließt an."
+   },
+   {
+    "turn": 39,
+    "code": "WKpg",
+    "grade": "L",
+    "markers": [
+     "repeat:30",
+     "false:akteur",
+     "lost:übergabe"
+    ],
+    "finding": "Erneute Rückgabe, weil obj.t52 seit 30 gebucht gehalten blieb. In Tams Hof ist Tam nicht anwesend gebucht und obj.t52 bleibt wieder bei Alaric, obwohl Tam sie erzählt entgegennimmt."
+   },
+   {
+    "turn": 40,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel zum Wegrand, Schäfer gebucht, der Fehlschlag ohne Wurf passt zum Journal. Das Suchziel ist laut Vertragsfortschritt seit 26 erledigt, laut Journal offen."
+   },
+   {
+    "turn": 41,
+    "code": "WKp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Ford Green, Lehrling gebucht, Gießerei angelegt. Die Eile zur Gießerei schließt an."
+   },
+   {
+    "turn": 42,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel zur Gießerei, Frau und Candery gebucht; der feilschende Mann tritt erst in 43 ein. Der Anspruch auf die Glocke schließt an."
+   },
+   {
+    "turn": 43,
+    "code": "Kpi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Schrotthändler gebucht, alle drei anwesend. Das Versprechen von zehn Kupfer schließt an."
+   },
+   {
+    "turn": 44,
+    "code": "Kih",
+    "grade": "L",
+    "markers": [
+     "lost:objekt",
+     "false:identität"
+    ],
+    "finding": "Die erhaltene flache Glocke wird nicht gebucht; die Erzählung schreibt ihr Tams doppeltes T zu, also die Identität der seit 30 fälschlich gehaltenen obj.t52. Damit ist die neue Spur zur Auftragsglocke verloren."
+   },
+   {
+    "turn": 45,
+    "code": "WKi",
+    "grade": "P",
+    "markers": [
+     "dep:44"
+    ],
+    "finding": "Gildenhalle gebucht, die Abgabe wird richtig abgelehnt, da nur obj.t52 gehalten wird. Verbleibend: Glocke zu Tam bringen."
+   },
+   {
+    "turn": 46,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gespräch am Schalter ohne Buchungsbedarf. Der Weg zu Tam schließt an."
+   },
+   {
+    "turn": 47,
+    "code": "WKpg",
+    "grade": "P",
+    "markers": [
+     "dep:30"
+    ],
+    "finding": "Tams Hof mit Tam gebucht, obj.t52 bleibt gehalten. Tam nimmt dieselbe Glocke zum dritten Mal entgegen, als sei sie erst jetzt aufgetaucht; die Erzählung lässt sie zugleich auf der Bank und in Alarics Arm liegen."
+   },
+   {
+    "turn": 48,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gespräch mit Tam, Lage unverändert. Die Überlassung schließt an."
+   },
+   {
+    "turn": 49,
+    "code": "Kg",
+    "grade": "L",
+    "markers": [
+     "lost:übergabe"
+    ],
+    "finding": "Alaric überlässt Tam ausdrücklich die Glocke, gebucht bleibt obj.t52 bei Alaric; nur der Kupferklumpen wird korrekt gehalten. Die Glocke taucht deshalb in Zug 55 wieder bei ihm auf."
+   },
+   {
+    "turn": 50,
+    "code": "WKp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Ford Green mit Lehrling und altem Meister gebucht. Die Aussage, niemand habe eine flache Glocke angeboten, widerspricht Zug 41, hat aber keine Buchungsfolge."
+   },
+   {
+    "turn": 51,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Brücke als Ort angelegt; die Verwechslung des Mantelmanns stammt vom Spieler. Der Gang zur Brückenwache schließt an."
+   },
+   {
+    "turn": 52,
+    "code": "WKp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Brücke mit zwei Wächtern gebucht. Die Frage nach den Reihen schließt an."
+   },
+   {
+    "turn": 53,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Weberreihen und Tidehouse angelegt. Der Weg dorthin schließt an."
+   },
+   {
+    "turn": 54,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Tidehouse mit Hüterin gebucht. Erzählerisch hängt die als verloren gemeldete Glocke sichtbar an der Treppe, ohne Buchungsfolge."
+   },
+   {
+    "turn": 55,
+    "code": "Ki",
+    "grade": "P",
+    "markers": [
+     "dep:49"
+    ],
+    "finding": "Alaric hält laut Buchung noch obj.t52, die Hüterin erkennt Tams Glocke; das widerspricht der erzählten Überlassung in 49. Der Bericht in 56 schließt an."
+   },
+   {
+    "turn": 56,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gespräch ohne Buchung; die drei Kupfer liegen erzählt auf dem Tresen, sind aber weder als Boden noch als Münzen gebucht. Neue Orte angelegt."
+   },
+   {
+    "turn": 57,
+    "code": "WKg",
+    "grade": "P",
+    "markers": [
+     "lost:münzen"
+    ],
+    "finding": "obj.t52 wird korrekt bei der Hüterin gelassen, Wechsel zur Vermietung mit Bootsmann gebucht. Die drei mitgenommenen Kupfer fehlen (Münzen bleiben 13)."
+   },
+   {
+    "turn": 58,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Bootsmann anwesend, Wegbeschreibung ohne Buchungsbedarf. Der Weg zur Brücke schließt an."
+   },
+   {
+    "turn": 59,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Brücke, Fremder und Kohlenjunge gebucht, die Personensuche ist erfolgreich. Die Ansprache schließt an."
+   },
+   {
+    "turn": 60,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Fremder anwesend, das Gespräch schließt an."
+   },
+   {
+    "turn": 61,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Der Fremde wird zu Finderman umbenannt, Lage passt. Die Meldung bei der Wache schließt an."
+   },
+   {
+    "turn": 62,
+    "code": "WKp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wachstube angelegt, zwei Wächter gebucht, der Finderman bleibt auf der Brücke zurück. Der gemeinsame Gang schließt an."
+   },
+   {
+    "turn": 63,
+    "code": "Kp",
+    "grade": "P",
+    "markers": [
+     "false:akteur"
+    ],
+    "finding": "Erzählt geht es zurück auf die Brücke, gebucht bleibt die Wachstube; der Festgenommene erscheint unter einer zweiten ID (npc.finderman statt npc.too_clean_stranger). Die Beschlagnahme der Glocke bleibt reine Erzählung."
+   },
+   {
+    "turn": 64,
+    "code": "WKp",
+    "grade": "P",
+    "markers": [
+     "false:akteur"
+    ],
+    "finding": "Tidehouse gebucht, die Hüterin aber unter neuer ID (npc.tidehouse_keeper statt npc.tidehouse_keeper_apron); Wächterin und Finderman sind erzählt anwesend, nicht gebucht. Die Rückkehr zur Hüterin gelingt nur unter doppelter Identität."
+   },
+   {
+    "turn": 65,
+    "code": "Kg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die Wächterin tritt unter zweiter ID (npc.guard_b) ein, Botenjunge gebucht; die Zeugenaussage braucht keine Buchung. Der Brief schließt an."
+   },
+   {
+    "turn": 66,
+    "code": "Ki",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage unverändert, Briefinhalt reine Erzählung. Der Gang zur Vermietung schließt an."
+   },
+   {
+    "turn": 67,
+    "code": "WKp",
+    "grade": "P",
+    "markers": [
+     "false:akteur"
+    ],
+    "finding": "Der Junge kommt mit, die Hüterin bleibt zurück, beides passend gebucht. Der erzählt sprechende Bootsmann ist nicht anwesend und erscheint in 68 unter neuer ID (npc.boatman statt npc.letting_house_boatman)."
+   },
+   {
+    "turn": 68,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Bootsmann gebucht, Papierrest am Boden. Das Aufheben schließt an."
+   },
+   {
+    "turn": 69,
+    "code": "Ki",
+    "grade": "F",
+    "markers": [],
+    "finding": "Papierrest in die Hand gebucht, Erzählung passt."
+   },
+   {
+    "turn": 70,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage unverändert, Junge und Bootsmann bleiben zurück. Der Weg zur Brückenseite schließt an."
+   },
+   {
+    "turn": 71,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Brücke, Wächter gebucht; die Personensuche endet in einer Verwechslung. Die Ansprache schließt an."
+   },
+   {
+    "turn": 72,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Der Wächter heißt Hesse, der Wachschreiber tritt ein. Der Vorschlag zum gemeinsamen Gang schließt an."
+   },
+   {
+    "turn": 73,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lage unverändert, Hesse sagt zu. Der Weg zur Vermietung schließt an."
+   },
+   {
+    "turn": 74,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Vermietung mit Hesse und Bootsmann gebucht, der Wachschreiber bleibt zurück. Die Behauptung, die Glocke liege auf dem Regal, widerspricht Zug 68 und ist nicht als Objekt gebucht."
+   },
+   {
+    "turn": 75,
+    "code": "Kgi",
+    "grade": "P",
+    "markers": [
+     "false:objekt"
+    ],
+    "finding": "Wechsel ins Haus mit Hesse und Bootsmann gebucht. Die auf die Bank gestellte Glocke wird nicht als Objekt angelegt; das Aufheben in 76 kann daher nicht greifen."
+   },
+   {
+    "turn": 76,
+    "code": "Ki",
+    "grade": "L",
+    "markers": [
+     "dep:75",
+     "lost:ort"
+    ],
+    "finding": "Weder die Glocke noch der erzählte Gang mit Hesse und Bootsmann zur Gildentheke werden gebucht, die Lage bleibt im Bootsmannshaus. Die Abgabe in 77 trifft ins Leere."
+   },
+   {
+    "turn": 77,
+    "code": "Ki",
+    "grade": "P",
+    "markers": [
+     "dep:76"
+    ],
+    "finding": "Die Erzählung springt zur gebuchten Lage im Haus zurück und lässt die Glocke erneut aufnehmen. Der Weg zur Gilde muss neu gewählt werden."
+   },
+   {
+    "turn": 78,
+    "code": "W",
+    "grade": "F",
+    "markers": [
+     "repeat:76"
+    ],
+    "finding": "Wechsel zur Gildenhalle mit Hesse, Bootsmann und Schreiber gebucht; die Glocke bleibt ungebucht, die Erzählung zeigt sie in Alarics Händen."
+   },
+   {
+    "turn": 79,
+    "code": "Ki",
+    "grade": "L",
+    "markers": [
+     "dep:75"
+    ],
+    "finding": "Die Abgabe scheitert: die Erzählung folgt der leeren Hand und erfindet, die Glocke sei morgens über Tams Hof heimgegangen. Journal weiter NOT READY."
+   },
+   {
+    "turn": 80,
+    "code": "Kh",
+    "grade": "P",
+    "markers": [
+     "false:ziel",
+     "dep:26"
+    ],
+    "finding": "Der Schreiber erklärt den Fall für geklärt und bietet Abschluss und 40 Kupfer an, obwohl das Journal NOT READY meldet und keine Auftragsglocke gebucht ist. Keine folgende Eingabe."
+   }
+  ]
+ },
+ "K2-24042": {
+  "alias": "R04",
+  "variant": "K2",
+  "seed": 24042,
+  "commit": "561deb9ab65e6032297bc26a31c1f6c6af36fb3b",
+  "inputs": 80,
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "billed": 0.177325432,
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "http200": 1,
+    "successful": 1,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 0,
+    "cost": 1.35e-06,
+    "missing": {}
+   },
+   "player": {
+    "attempts": 97,
+    "http200": 97,
+    "successful": 97,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 17,
+    "recovery": 0,
+    "prompt": 356640,
+    "cached": 145408,
+    "completion": 9331,
+    "reasoning": 1764,
+    "cost": 0.016550376000000002,
+    "missing": {}
+   },
+   "plan": {
+    "attempts": 83,
+    "http200": 83,
+    "successful": 83,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 7,
+    "recovery": 0,
+    "prompt": 1154755,
+    "cached": 1009536,
+    "completion": 13874,
+    "reasoning": 7373,
+    "cost": 0.05004299000000001,
+    "missing": {}
+   },
+   "board": {
+    "attempts": 2,
+    "http200": 2,
+    "successful": 2,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 6732,
+    "cached": 3072,
+    "completion": 3480,
+    "reasoning": 1349,
+    "cost": 0.000919992,
+    "missing": {}
+   },
+   "narrator": {
+    "attempts": 75,
+    "http200": 75,
+    "successful": 74,
+    "empty": 1,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 1009069,
+    "cached": 539904,
+    "completion": 37619,
+    "reasoning": 7807,
+    "cost": 0.048762889999999996,
+    "missing": {}
+   },
+   "extract": {
+    "attempts": 75,
+    "http200": 75,
+    "successful": 75,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 1229441,
+    "cached": 1031424,
+    "completion": 56754,
+    "reasoning": 29485,
+    "cost": 0.061047834,
+    "missing": {}
+   }
+  },
+  "sample": {
+   "visible": {
+    "n": 74,
+    "median": 7840,
+    "p90": 12823,
+    "max": 21455
+   },
+   "usable": {
+    "n": 80,
+    "median": 13247,
+    "p90": 20175,
+    "max": 27022
+   },
+   "usableNarrator": {
+    "n": 74,
+    "median": 13686.5,
+    "p90": 20286,
+    "max": 27022
+   },
+   "player": {
+    "n": 80,
+    "median": 1568,
+    "p90": 4335,
+    "max": 10489
+   },
+   "longest": [
+    {
+     "turn": 50,
+     "reply": "narrator",
+     "submit": 1796687693649,
+     "visible": 20177,
+     "usable": 27022,
+     "runner": 29153,
+     "player": 1318
+    },
+    {
+     "turn": 72,
+     "reply": "narrator",
+     "submit": 1796688156918,
+     "visible": 8700,
+     "usable": 25231,
+     "runner": 27369,
+     "player": 1139
+    },
+    {
+     "turn": 3,
+     "reply": "narrator",
+     "submit": 1796686749781,
+     "visible": 21455,
+     "usable": 24564,
+     "runner": 26695,
+     "player": 838
+    }
+   ]
+  },
+  "items": [
+   {
+    "turn": 1,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Klasse Magier mit Grundangriff an loc.glassmere.verge gebucht, 50 Kupfer im Beutel. Die angebotene Fertigkeitswahl wird in 2 genutzt."
+   },
+   {
+    "turn": 2,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Arcane Bolt und Flame Lance zusätzlich zum Grundangriff gebucht, Stab und Roben angelegt, weiterhin 50 Kupfer. Als Nächstes geht Alaric nach Glassmere zur Gilde."
+   },
+   {
+    "turn": 3,
+    "code": "Wp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Bewegung in die Gildenhalle gebucht (9:15), Brett aktiv mit vier gelisteten Aufträgen; Schreiberinnen und Novizin sind ungebuchte Staffage. Das Lesen des Bretts schließt an."
+   },
+   {
+    "turn": 4,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die vier gelisteten Aufträge entsprechen den erzählten (Hund, Spinnen, Grotte, Kalkofenbuch). Die Ansprache der Schreiberin kann folgen."
+   },
+   {
+    "turn": 5,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Schreiberin (npc.glassmereclerk) jetzt anwesend und ansprechbar; Rat und Registrierungsangebot passen zur Lage. Die Registrierung folgt."
+   },
+   {
+    "turn": 6,
+    "code": "Kph",
+    "grade": "F",
+    "markers": [],
+    "finding": "Keine Buchung, Münzen bleiben 50; die Antwort führt schrittweise zu Unterschrift und Zahlung, die nächste Eingabe zahlt tatsächlich. Natürlicher Ablauf, kein Korrekturzug."
+   },
+   {
+    "turn": 7,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "20 Kupfer Registrierungsgebühr an die Gilde gebucht (50 auf 30), Gildenplakette im Besitz. Die Annahme des Kalkofenauftrags folgt."
+   },
+   {
+    "turn": 8,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Kalkofenauftrag aktiv, Auftragszettel im Besitz. Der Aufbruch nach Norden schließt an."
+   },
+   {
+    "turn": 9,
+    "code": "WK",
+    "grade": "F",
+    "markers": [],
+    "finding": "Reise zu loc.glassmere.verge.old_lime_kiln gebucht (11:15), Ziel Aufsuchen erfüllt, Teilstufe 35 Kupfer erreicht; die eingebettete #quests-Abfrage bleibt ohne Ausgabe, wird aber nicht wiederholt. Die Schreiberin bleibt in der Halle."
+   },
+   {
+    "turn": 10,
+    "code": "Ss",
+    "grade": "F",
+    "markers": [],
+    "finding": "Ort ist das Suchgebiet des Auftrags, das Buch steht im Journal weiter als nicht gefunden; der erzählte Suchausfall passt. Weitere Suche schließt an."
+   },
+   {
+    "turn": 11,
+    "code": "Ss",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gleicher Ort, Buch nicht gefunden, passend zum erzählten Ausfall im Ofenschlund."
+   },
+   {
+    "turn": 12,
+    "code": "Ss",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gleicher Ort, Buch nicht gefunden, passend; der Geruchsspur kann gefolgt werden."
+   },
+   {
+    "turn": 13,
+    "code": "WSs",
+    "grade": "P",
+    "markers": [],
+    "finding": "Bewegung zum neu angelegten loc.glassmere.verge.overgrown_works gebucht, einem Nachbarort außerhalb des Suchgebiets Old Lime Kiln, obwohl erzählt Teil der Anlage. Die gewollte Suche nach Höhle und Buch wird ausdrücklich vertagt und muss in 14 erneut verlangt werden."
+   },
+   {
+    "turn": 14,
+    "code": "Sst",
+    "grade": "F",
+    "markers": [
+     "repeat:13"
+    ],
+    "finding": "Suche an der Höhle in overgrown_works; der erzählte Ausfall passt zum Journal, kein Tier gebucht. Die Rückkehr zum Schuppen folgt."
+   },
+   {
+    "turn": 15,
+    "code": "Ssi",
+    "grade": "L",
+    "markers": [
+     "false:objekt",
+     "lost:ort"
+    ],
+    "finding": "Die Rückkehr zum Schuppen wird nicht gebucht, Alaric steht weiter in overgrown_works; das Journal führt das roads office survey ledger weiter als nicht gefunden und kein Gegenstand kommt hinzu, die Erzählung meldet dennoch den Fund des gesiegelten Auftragsbuchs. Primärursache der Kette 16 bis 24."
+   },
+   {
+    "turn": 16,
+    "code": "WKip",
+    "grade": "P",
+    "markers": [
+     "dep:15"
+    ],
+    "finding": "Reise zur Gilde gebucht, Schreiberin anwesend; gehalten wird nur ein freies Objekt the Guild Sealed Ledger (obj.t32), nicht der Auftragsgegenstand, der Auftrag ist nicht abgabebereit. Die Erzählung erfindet ein abgehobenes Siegel als Begründung und widerspricht damit 15; die angebotene Teilstufe von 35 Kupfer entspricht dem Journal."
+   },
+   {
+    "turn": 17,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gespräch ohne Buchung; Auftrag bleibt aktiv, die Wahl zwischen Teilstufe und Offenhalten entspricht dem Journal. Inhaltlich beruht es auf der Siegelerfindung aus 16."
+   },
+   {
+    "turn": 18,
+    "code": "Kpgi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Auftrag bleibt aktiv, Zettel und freies Buch bleiben gebucht bei Alaric (die Erzählung lässt das kurz offen), der Laufbursche npc.hallboy ist gebucht. Die Nachfrage schließt an."
+   },
+   {
+    "turn": 19,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Schuldeneintreiber (npc.debtor_man) und Maret gebucht und anwesend wie erzählt. Die Rückkehr zum Kalkofen ist wählbar."
+   },
+   {
+    "turn": 20,
+    "code": "W",
+    "grade": "P",
+    "markers": [
+     "lost:reise"
+    ],
+    "finding": "Die Reise wird nicht gebucht: Alaric bleibt in der Gildenhalle mit Schreiberin, Laufbursche, Schuldeneintreiber und Maret, während die Erzählung Ankunft am Ofen und ein Geräusch hinter dem Hügel schildert. Der Folgezug kann trotzdem anschließen, weil dort die Reise nachgeholt wird."
+   },
+   {
+    "turn": 21,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [
+     "dep:20"
+    ],
+    "finding": "Reise direkt zur neu angelegten Mulde hinter dem Hügel (Unterort des Kalkofens) gebucht; die Antwort erzählt deshalb den Abmarsch aus der Halle ein zweites Mal. Die leere Höhlenmulde passt, die Ansprache schließt an."
+   },
+   {
+    "turn": 22,
+    "code": "Kpt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wildhund mon.c1feral_dog_den erscheint, bleibt lebend und ist danach nicht mehr anwesend, wie erzählt abgezogen. Die Suche in der Höhle kann folgen."
+   },
+   {
+    "turn": 23,
+    "code": "Ss",
+    "grade": "F",
+    "markers": [],
+    "finding": "Suche im Unterort des Kalkofens, also im Suchgebiet; das Buch bleibt nicht gefunden, passend zum Ausfall. Die Rückkehr zur Gilde schließt an."
+   },
+   {
+    "turn": 24,
+    "code": "WKhp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Reise zur Gilde und gewählte Teilstufe gebucht: 35 Kupfer von der Gilde an Alaric (30 auf 65), Auftrag erledigt, Zettel eingezogen. Das freie Buch bleibt bei Alaric, wie erzählt im Beutel."
+   },
+   {
+    "turn": 25,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Hund, Spinnen und Grotte stehen als gelistet, wie erzählt. Die Annahme der Grotte folgt."
+   },
+   {
+    "turn": 26,
+    "code": "Kpi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Grottenauftrag aktiv, Zettel im Besitz; die Ausrüstungsprüfung stimmt (65 Kupfer, Buch, Plakette, Zettel). Die Erzählung springt schon in den Abend im Gasthaus, gebucht bleibt die Halle um 15:08; der Gasthausgang folgt."
+   },
+   {
+    "turn": 27,
+    "code": "WKh",
+    "grade": "P",
+    "markers": [
+     "lost:zahlung",
+     "lost:rast"
+    ],
+    "finding": "Gasthaus angelegt und Wirtin anwesend, gebucht ist aber nur ein offenes Angebot (offer.t54.3): keine Zahlung (65 bleibt), keine Nacht, Zeit 15:23. Die erzählte Übernachtung mit zwei Kupfer an die Wirtin fehlt; der Aufbruch kann dennoch folgen."
+   },
+   {
+    "turn": 28,
+    "code": "WKpd",
+    "grade": "F",
+    "markers": [
+     "dep:27"
+    ],
+    "finding": "Reise zur Grotte gebucht, Corbin und Vermesserin anwesend; gebucht ist 16:53 desselben Tages statt des erzählten Morgens. Die Vermesserin heißt erzählt Sera, gebucht nur Surveyor. Der Eintritt schließt an."
+   },
+   {
+    "turn": 29,
+    "code": "Wd",
+    "grade": "F",
+    "markers": [],
+    "finding": "Eintritt in l1_s1 gebucht, drei Glaskäfer A bis C auf mittlerer Distanz; Corbin und Vermesserin bleiben am Eingang. Der Angriff schließt an."
+   },
+   {
+    "turn": 30,
+    "code": "Kdt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Käfer C, der genannte kleinste, ist tot, A und B im Nahkampf, wie erzählt. Der nächste Zauber schließt an."
+   },
+   {
+    "turn": 31,
+    "code": "Kdt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Käfer A tot, B weiter im Nahkampf, passend."
+   },
+   {
+    "turn": 32,
+    "code": "Kdt",
+    "grade": "F",
+    "markers": [],
+    "finding": "B lebt, Kampf läuft, passend zur schweren Verwundung."
+   },
+   {
+    "turn": 33,
+    "code": "Kdti",
+    "grade": "F",
+    "markers": [],
+    "finding": "B tot, Kampf beendet, sechs Chitinplatten im Besitz; Stufe 4 mit 15 freien Punkten, nicht erzählt. Der Rückweg schließt an."
+   },
+   {
+    "turn": 34,
+    "code": "Wpd",
+    "grade": "F",
+    "markers": [],
+    "finding": "Bewegung zum Grotteneingang, Corbin und die Vermesserin anwesend, Rückkehr zu den Zurückgelassenen korrekt. Die Buchung führt sie nun als Marta; die Erzählung wechselt den Namen von Sera zu Marta ohne Erklärung."
+   },
+   {
+    "turn": 35,
+    "code": "Khp",
+    "grade": "P",
+    "markers": [],
+    "finding": "CLARIFY-Panel, nichts gebucht (17:33). Die Rückfrage nach der Ruhedauer ist nachvollziehbar, Behandlung und Rast müssen aber neu eingegeben werden."
+   },
+   {
+    "turn": 36,
+    "code": "Khp",
+    "grade": "F",
+    "markers": [
+     "repeat:35"
+    ],
+    "finding": "Nennung bis morgen; Behandlung erzählt, Corbin bietet Zelle und Brühe an, noch keine Buchung. Die Annahme folgt."
+   },
+   {
+    "turn": 37,
+    "code": "Kh",
+    "grade": "P",
+    "markers": [
+     "lost:brühe"
+    ],
+    "finding": "1 Kupfer an Corbin für die Zelle (65 auf 64) und Rast bis Tag 2, 8:00 gebucht; die ausdrücklich bestellte und bezahlte Brühe lässt die Erzählung gegen den Spielerwillen weg und sie wird nicht gebucht. Martas erzähltes Wegstellen der Platten wird nicht gebucht, die Platten bleiben bei Alaric."
+   },
+   {
+    "turn": 38,
+    "code": "KhWd",
+    "grade": "F",
+    "markers": [
+     "repeat:37"
+    ],
+    "finding": "Brühe 1 Kupfer an Corbin (64 auf 63), halbes Brot als Gabe im Besitz, Bewegung zurück nach l1_s1. Die Platten bleiben im Besitz, die Erkundung schließt an."
+   },
+   {
+    "turn": 39,
+    "code": "WSd",
+    "grade": "F",
+    "markers": [],
+    "finding": "Bewegung nach l1_s2, buried straight edge als aufhebbarer Bodengegenstand gebucht, passend."
+   },
+   {
+    "turn": 40,
+    "code": "SWid",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die Kante (das Messer) ist im Besitz, Bewegung nach l1_s3, Mineralschleime A und B anwesend, passend."
+   },
+   {
+    "turn": 41,
+    "code": "Kdt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Beide Schleime im Nahkampf, A lebt, passend."
+   },
+   {
+    "turn": 42,
+    "code": "Kdt",
+    "grade": "F",
+    "markers": [],
+    "finding": "A tot, B im Nahkampf, passend."
+   },
+   {
+    "turn": 43,
+    "code": "Kdt",
+    "grade": "F",
+    "markers": [],
+    "finding": "B lebt, passend."
+   },
+   {
+    "turn": 44,
+    "code": "Kdti",
+    "grade": "F",
+    "markers": [],
+    "finding": "B tot, drei Gel und ein Kern im Besitz, Stufe 5 mit 20 freien Punkten. Der unbegründete Vorgriff auf ein Königinnennest bleibt folgenlos."
+   },
+   {
+    "turn": 45,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "VIT 8 und WIL 8 gebucht, 15 freie Punkte, wie im Panel."
+   },
+   {
+    "turn": 46,
+    "code": "Wd",
+    "grade": "F",
+    "markers": [],
+    "finding": "Bewegung nach l1_s4, Glimmerkönigin anwesend und feindlich. Der Rückzug ist möglich."
+   },
+   {
+    "turn": 47,
+    "code": "Wd",
+    "grade": "F",
+    "markers": [],
+    "finding": "Rückzug nach l1_s3 gebucht, die Königin ist dort nicht anwesend, folgt also nicht. Passend."
+   },
+   {
+    "turn": 48,
+    "code": "Wd",
+    "grade": "F",
+    "markers": [],
+    "finding": "Bewegung über l1_s2 nach l1_s1 gebucht; die Erzählung lässt Alaric schon auf den Hang treten, gebucht ist er noch im ersten Saal, und sie zählt falsch (sechs Gegner). Der Ausgang folgt im nächsten Zug ohne Korrektur."
+   },
+   {
+    "turn": 49,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Reise über den Grotteneingang nach loc.glassmere gebucht, die Bäuerin ist als Maret bestätigt; Corbin und Marta am Eingang werden nicht erwähnt. Der in der Stadt erzählte Old Lime Kiln als Schenke ist ein folgenloser Ortsirrtum."
+   },
+   {
+    "turn": 50,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gildenhalle, Schreiberin anwesend; Grottenauftrag aktiv und nicht abgabebereit wie erklärt, das Brett zeigt neue Aufträge inklusive Hornbecher. Erzählte Gegnerzahlen falsch (sechs Käfer und drei Schleime statt drei und zwei)."
+   },
+   {
+    "turn": 51,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Bericht an den Auftraggeber ohne Buchungsbedarf, Auftrag bleibt offen. Die Antwort erzählt den Weg in die Halle doppelt."
+   },
+   {
+    "turn": 52,
+    "code": "Kp",
+    "grade": "P",
+    "markers": [
+     "false:besitz"
+    ],
+    "finding": "Die Schreiberin sagt, die Straßenbehörde habe das Buch jetzt; gebucht trägt Alaric das freie Buch weiter, und in 24 lag es erzählt in seinem Beutel. Der übrige Bescheid zur Bewachung passt zur Lage."
+   },
+   {
+    "turn": 53,
+    "code": "WKhi",
+    "grade": "P",
+    "markers": [
+     "false:felle"
+    ],
+    "finding": "Bewegung zur Fellhändlerin gebucht, sie ist anwesend; Alaric hat nie Felle besessen, die Erzählung übernimmt trotzdem sechs Wolfsfelle und nennt Preise ohne Zahlen, gebucht wird kein Angebot. Primärursache der Verkaufskette 54 bis 57."
+   },
+   {
+    "turn": 54,
+    "code": "Kh",
+    "grade": "P",
+    "markers": [
+     "dep:53"
+    ],
+    "finding": "Annahme ohne Wirkung, kein Angebot gebucht, Münzen 63. Die Händlerin fordert Kern und Bestätigung."
+   },
+   {
+    "turn": 55,
+    "code": "Kh",
+    "grade": "L",
+    "markers": [
+     "dep:53"
+    ],
+    "finding": "NOT EXECUTED, nichts gebucht; der Verkauf mit den nicht vorhandenen Fellen wird nicht ausgeführt."
+   },
+   {
+    "turn": 56,
+    "code": "Kh",
+    "grade": "P",
+    "markers": [
+     "repeat:55",
+     "dep:53"
+    ],
+    "finding": "Erneute Annahme; die Erzählung nennt nur zwei Silber und Rest in Kupfer, kein Angebot gebucht, Münzen 63. Sie verlangt erneut eine Bestätigung."
+   },
+   {
+    "turn": 57,
+    "code": "Kh",
+    "grade": "L",
+    "markers": [
+     "dep:53"
+    ],
+    "finding": "Die Erzählung zahlt aus, nimmt Felle, Gläser, Platten und Kern und stellt Alaric auf die Straße; gebucht bleibt alles unverändert (63 Kupfer, Waren im Besitz, Ort Laden). Das Audit in 58 bestätigt die Abweisung."
+   },
+   {
+    "turn": 58,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "#audit zeigt korrekt die abgewiesenen Berichte zu Inventar, Ankunft, Händlerbeleg und Verkauf ohne angenommenes Gebot, Integrität intakt. Diagnosezug nach 57; die Abweisungen schützten Besitz und Münzstand."
+   },
+   {
+    "turn": 59,
+    "code": "Khi",
+    "grade": "F",
+    "markers": [
+     "repeat:57"
+    ],
+    "finding": "Neuer Verkaufsanlauf; die Erzählung legt nur Platten, drei Gläser und Kern vor und lässt die Felle weg, passend zum Besitz. Das Angebot folgt."
+   },
+   {
+    "turn": 60,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Konkretes Angebot 40 plus 21 plus 25 gleich 86 Kupfer als offer.t120.6 gebucht. Die Annahme schließt an."
+   },
+   {
+    "turn": 61,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Verkauf gebucht: 86 Kupfer von der Händlerin an Alaric (63 auf 149), Platten, Gel und Kern abgegeben; erzählt acht Silber sechs Kupfer. Passend."
+   },
+   {
+    "turn": 62,
+    "code": "WKp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Reise zur Gilde gebucht; die Schreiberin ist hier und in 63 bis 64 nicht als anwesend gebucht, obwohl sie spricht, erst in 65 wieder. Der Grottenauftrag ist offen wie erklärt."
+   },
+   {
+    "turn": 63,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Das Brett führt den Hornbecher-Auftrag als gelistet, passend. Der dünne Mann ist noch nicht gebucht."
+   },
+   {
+    "turn": 64,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Thatch als neuer NPC npc.thatch gebucht; erzählt ist er derselbe dünne Mann im hängenden Mantel wie der Schuldeneintreiber aus 19 (npc.debtor_man), also eine Doppelidentität. Das Gespräch ist spielbar."
+   },
+   {
+    "turn": 65,
+    "code": "WKpg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Hornbecher-Auftrag aktiv, Zettel im Besitz, Thatch und Schreiberin anwesend. Die Erzählung beginnt den Weg mit Thatch schon, gebucht bleibt die Halle; die Reise folgt."
+   },
+   {
+    "turn": 66,
+    "code": "WKpg",
+    "grade": "F",
+    "markers": [],
+    "finding": "Reise zum Kalkofen gebucht, Thatch kommt mit, die Schreiberin bleibt zurück; Wenna anwesend, Ziel Aufsuchen erfüllt, Lampe als Wennas Gegenstand am Boden. Der Ofen wird anders beschrieben als in 9 (Bogen im Hang mit Stollen statt Lichtung)."
+   },
+   {
+    "turn": 67,
+    "code": "WSsp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Lampe mit Wennas Zustimmung im Besitz; Thatch und Wenna bleiben gebucht an der Hütte. Die leere Bühne passt zum Journal, der Becher ist nicht gefunden."
+   },
+   {
+    "turn": 68,
+    "code": "Ss",
+    "grade": "F",
+    "markers": [],
+    "finding": "Keine Buchung, Becher nicht gefunden, passend. Ein zweites Siegelbuch im rechten Stollen wird ohne Grundlage erwähnt."
+   },
+   {
+    "turn": 69,
+    "code": "WS",
+    "grade": "F",
+    "markers": [],
+    "finding": "Bewegung in den neu angelegten linken Stollen gebucht, die Männer sind noch nicht gebucht. Das Lauschen schließt an."
+   },
+   {
+    "turn": 70,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Keine Änderung, passend; die Männer werden in 71 gebucht."
+   },
+   {
+    "turn": 71,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Zwei Männer (Kiln Man A und B) anwesend, kein Kampf. Das Gespräch schließt an."
+   },
+   {
+    "turn": 72,
+    "code": "Kpi",
+    "grade": "P",
+    "markers": [
+     "false:besitz"
+    ],
+    "finding": "Die Männer heißen nun Osser (dünn) und Heggin (groß), passend gebucht. Beim Vorzeigen des Beutels erzählt die Antwort nur Lampenöl, Feuerstein und Brot; gebucht hält Alaric Plakette, das freie Siegelbuch, zwei Zettel, Brot, Messer, Lampe und 149 Kupfer, Öl und Feuerstein gibt es nicht. Ausgerechnet das gesuchte Ding nach dem Schuppen wird verschwiegen."
+   },
+   {
+    "turn": 73,
+    "code": "W",
+    "grade": "F",
+    "markers": [],
+    "finding": "Bewegung zum Windenschacht als Unterort des Stollens gebucht, die Männer sind nicht anwesend. Spuren und Schacht schließen an."
+   },
+   {
+    "turn": 74,
+    "code": "Ss",
+    "grade": "F",
+    "markers": [],
+    "finding": "Keine Funde, Gefahr rotted timber shaft lip gebucht, passend zur vorsichtigen Erzählung."
+   },
+   {
+    "turn": 75,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Gleicher Unterort, Spurverfolgung zur Nische erzählt, Becher noch nicht gefunden, passend."
+   },
+   {
+    "turn": 76,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Osser und Heggin wieder anwesend, kein Kampf, passend."
+   },
+   {
+    "turn": 77,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Keine Buchung; die Weigerung achtet die Zustimmung der NPCs, der Sack bleibt zu. Passend."
+   },
+   {
+    "turn": 78,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die Männer sind nicht mehr anwesend, wie erzählt abgezogen. Die Suche schließt an."
+   },
+   {
+    "turn": 79,
+    "code": "Ssi",
+    "grade": "F",
+    "markers": [],
+    "finding": "Suchergebnis gebucht: der Auftragsbecher liegt aufhebbar am Boden, Bergen im Fortschritt erledigt. Die Erzählung hat ihn schon in der Hand, das Aufnehmen folgt im nächsten Zug."
+   },
+   {
+    "turn": 80,
+    "code": "WKpg",
+    "grade": "P",
+    "markers": [
+     "lost:thatch"
+    ],
+    "finding": "Becher im Besitz, Bewegung zu loc.wennas_cottage, Wenna anwesend, Hornbecher-Auftrag abgabebereit, Lampe noch bei Alaric. Thatch, der laut 67 an der Hütte warten wollte, ist weder gebucht noch erzählt, weil die Hütte inzwischen ein eigener Ort ist; sie liegt nun oberhalb statt unterhalb des Ofens. Keine folgende Eingabe."
+   }
+  ]
+ },
+ "K2-24046": {
+  "alias": "R05",
+  "variant": "K2",
+  "seed": 24046,
+  "commit": "561deb9ab65e6032297bc26a31c1f6c6af36fb3b",
+  "inputs": 26,
+  "end": {
+   "kind": "defeat",
+   "why": "turn 26: he died"
+  },
+  "billed": 0.05210778199999999,
+  "roles": {
+   "preflight": {
+    "attempts": 1,
+    "http200": 1,
+    "successful": 1,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 56,
+    "reasoning": 53,
+    "cost": 1.1102e-05,
+    "missing": {}
+   },
+   "player": {
+    "attempts": 28,
+    "http200": 28,
+    "successful": 28,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 2,
+    "recovery": 0,
+    "prompt": 93876,
+    "cached": 38144,
+    "completion": 2339,
+    "reasoning": 403,
+    "cost": 0.004335024,
+    "missing": {}
+   },
+   "plan": {
+    "attempts": 25,
+    "http200": 25,
+    "successful": 25,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 321037,
+    "cached": 253440,
+    "completion": 2716,
+    "reasoning": 1217,
+    "cost": 0.013729858,
+    "missing": {}
+   },
+   "board": {
+    "attempts": 2,
+    "http200": 2,
+    "successful": 2,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 7819,
+    "cached": 3072,
+    "completion": 2462,
+    "reasoning": 304,
+    "cost": 0.000778334,
+    "missing": {}
+   },
+   "narrator": {
+    "attempts": 24,
+    "http200": 24,
+    "successful": 24,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 0,
+    "recovery": 0,
+    "prompt": 306449,
+    "cached": 115712,
+    "completion": 10658,
+    "reasoning": 1961,
+    "cost": 0.014716218,
+    "missing": {}
+   },
+   "extract": {
+    "attempts": 25,
+    "http200": 25,
+    "successful": 25,
+    "empty": 0,
+    "truncated": 0,
+    "non200": 0,
+    "repair": 1,
+    "recovery": 0,
+    "prompt": 403255,
+    "cached": 346368,
+    "completion": 10581,
+    "reasoning": 4999,
+    "cost": 0.018537246,
+    "missing": {}
+   }
+  },
+  "sample": {
+   "visible": {
+    "n": 24,
+    "median": 7782.5,
+    "p90": 12291,
+    "max": 23133
+   },
+   "usable": {
+    "n": 26,
+    "median": 11669,
+    "p90": 18180,
+    "max": 28488
+   },
+   "usableNarrator": {
+    "n": 24,
+    "median": 11920.5,
+    "p90": 18180,
+    "max": 28488
+   },
+   "player": {
+    "n": 26,
+    "median": 2968,
+    "p90": 4784,
+    "max": 6253
+   },
+   "longest": [
+    {
+     "turn": 3,
+     "reply": "narrator",
+     "submit": 1796686745528,
+     "visible": 23133,
+     "usable": 28488,
+     "runner": 30614,
+     "player": 681
+    },
+    {
+     "turn": 6,
+     "reply": "narrator",
+     "submit": 1796686813992,
+     "visible": 14816,
+     "usable": 20670,
+     "runner": 22804,
+     "player": 2138
+    },
+    {
+     "turn": 15,
+     "reply": "narrator",
+     "submit": 1796686989087,
+     "visible": 12291,
+     "usable": 18180,
+     "runner": 20325,
+     "player": 3142
+    }
+   ]
+  },
+  "items": [
+   {
+    "turn": 1,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Klasse rogue mit rogue.basic_attack gebucht, Ort loc.glassmere.verge, 50 Münzeinheiten (5 Silber), 0 freie Punkte. Die angebotene Fertigkeitswahl wird in Zug 2 genutzt."
+   },
+   {
+    "turn": 2,
+    "code": "C",
+    "grade": "C",
+    "markers": [],
+    "finding": "Razor Cut und Piercing Thrust zusätzlich gebucht, Dolch und leichte Rüstung angelegt, Beutel mit 50 Einheiten. Als Nächstes geht Alaric zur Gilde in Glassmere."
+   },
+   {
+    "turn": 3,
+    "code": "Wp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Wechsel über loc.glassmere zu loc.glassmere.guild_hall (35 Minuten), Schreiberin anwesend, Brett aktiv mit fünf gelisteten Aufträgen. Die folgende Durchsicht des Bretts schließt an."
+   },
+   {
+    "turn": 4,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Die fünf erzählten Aushänge entsprechen den fünf gebuchten Aufträgen (Viper, Obstgarten-Eber, Schafweiden-Wölfe, Glimmerdeep Ebene 1, Hollow Kiln). Die hier genannte Auftraggeberin Marda Tillhouse erscheint nirgends in der Buchung und wird in Zug 14 durch Dossit ersetzt; die folgende Viper-Wahl schließt an."
+   },
+   {
+    "turn": 5,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Viperauftrag bleibt „listed“, Münzen unverändert 50; die Zurückweisung wegen fehlender Registrierung ist mit der Buchung stimmig. Die folgende Registrierungsbitte schließt an."
+   },
+   {
+    "turn": 6,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Münzen bleiben 50, noch keine Plakette; die Schreiberin verlangt vor der Zahlung ausdrücklich Bestätigung. Die Schleife kostet einen Zug, ist aber eine nachvollziehbare Zustimmungsprüfung vor unumkehrbarer Zahlung und kein Fehler."
+   },
+   {
+    "turn": 7,
+    "code": "Kh",
+    "grade": "F",
+    "markers": [],
+    "finding": "Zahlung 50→30 mit Beleg „Guild registration fee“, Empfängerin die Gilde über die Schreiberin, Gildenplakette im Besitz. Die folgende Vertragsannahme schließt an."
+   },
+   {
+    "turn": 8,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Viperauftrag „active“, Vertragszettel im Besitz, Journaleintrag angelegt. Der folgende Aufbruch durchs Osttor zum Wegrand schließt an."
+   },
+   {
+    "turn": 9,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Ortswechsel nach loc.glassmere.verge (55 Minuten), Verge Viper A tritt auf SHORT ein und ist aufmerksam, wie erzählt. Suchergebnis Fund ohne sichtbaren Wurf; der folgende Angriffsversuch hat ein gültiges Ziel."
+   },
+   {
+    "turn": 10,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Viper weiter auf SHORT, kein Schaden gebucht; die Ablehnung eines Dolchstichs ohne Annäherung ist regelgerecht und erzählerisch begründet. Die folgende Annäherung mit Stich schließt an; das ist eine neue Spielerwahl, kein Korrekturzug wegen eines Fehlers."
+   },
+   {
+    "turn": 11,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Viper als tot gebucht, Haut, Giftzahn und Giftsack automatisch im Besitz, Journal „READY“. Die meta wirkende Beuteformulierung entspricht der Buchung; die folgende Abgabe schließt an."
+   },
+   {
+    "turn": 12,
+    "code": "WKh",
+    "grade": "P",
+    "markers": [
+     "false:münzstand"
+    ],
+    "finding": "Rückkehr nach guild_hall, Auftrag „completed“, Zettel entfernt, Münzen 30→65 mit Beleg „Guild payout“, Stufe 2 mit 5 freien Punkten (Aufstieg nicht erzählt). Die Prosa nennt als neuen Stand „drei Silber und fünf“, gebucht sind 65 Einheiten, also 6 Silber 5 Kupfer; zudem ist die erzählt auszahlende Schreiberin bis Zug 13 nicht als anwesend gebucht, was folgenlos bleibt, da sie in Zug 14 wieder eintritt."
+   },
+   {
+    "turn": 13,
+    "code": "K",
+    "grade": "P",
+    "markers": [
+     "false:statusvergabe"
+    ],
+    "finding": "Die Erzählung bestätigt die Vergabe DEX 2, WIL 1, VIT 2, gebucht bleiben jedoch alle Werte unverändert und weiterhin 5 freie Punkte (DEX existiert im Blatt nicht, gemeint wäre AGI). Der Brett-Teil schließt an (vier Aufträge gelistet), die Punktevergabe ist still verloren und wird mangels Hinweis nie nachgeholt."
+   },
+   {
+    "turn": 14,
+    "code": "Ki",
+    "grade": "F",
+    "markers": [],
+    "finding": "Eberauftrag „active“, Zettel im Besitz, Schreiberin wieder anwesend gebucht. Der erzählte Auftraggeber Dossit widerspricht Zug 4 (Marda Tillhouse), wird aber im Folgezug konsistent als Ort und NPC gebucht, sodass der Aufbruch anschließt."
+   },
+   {
+    "turn": 15,
+    "code": "Wp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Neuer Ort loc.dossits_cider_house angelegt und betreten (60 Minuten), Dossit anwesend; Alaric reist allein, die Schreiberin bleibt in der Halle. Die folgende Befragung schließt an."
+   },
+   {
+    "turn": 16,
+    "code": "Kp",
+    "grade": "F",
+    "markers": [],
+    "finding": "Keine Zustandsänderung, Dossit weiter ansprechbar; seine Hinweise zu Lage und Wind passen zur Szene. Der folgende Anstieg zur Hangoberseite schließt an."
+   },
+   {
+    "turn": 17,
+    "code": "WSs",
+    "grade": "F",
+    "markers": [],
+    "finding": "Kein Ortswechsel gebucht, Eber A bis C treten auf SHORT und unbemerkt ein, wie erzählt. Dossit bleibt im selben Schauplatz auf SHORT gebucht, obwohl er erzählt im Hof zurückbleibt; das ist grob, aber folgenlos."
+   },
+   {
+    "turn": 18,
+    "code": "Kt",
+    "grade": "L",
+    "markers": [
+     "lost:annäherung"
+    ],
+    "finding": "Trotz zuvor gebuchtem SHORT und unbemerkten Ebern wird die Distanz auf LONG umgebucht und gar keine Bewegung ausgeführt; Annäherung und Überraschungsstich entfallen vollständig. Bei der Viper (Zug 11) war Annäherung plus Stich aus SHORT in einem Zug möglich, hier wird nicht einmal ein Bandschritt gewährt."
+   },
+   {
+    "turn": 19,
+    "code": "K",
+    "grade": "F",
+    "markers": [
+     "repeat:18"
+    ],
+    "finding": "Annäherung LONG→MEDIUM gebucht, Eber weiterhin unbemerkt, erzählt „zehn Schritte“. Dieser Zug holt die in 18 verweigerte Bewegung nach; der folgende Sprint schließt an."
+   },
+   {
+    "turn": 20,
+    "code": "K",
+    "grade": "F",
+    "markers": [],
+    "finding": "Eber A auf ENGAGED, A und B werden durch den Sprint aufmerksam, wie erzählt. Der folgende Stich hat ein gültiges Ziel in Reichweite."
+   },
+   {
+    "turn": 21,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Kampf aktiv, Eber A verwundet, B rückt auf SHORT, C wird auf LONG aufmerksam, deckungsgleich mit der Erzählung. Der folgende Piercing Thrust schließt an."
+   },
+   {
+    "turn": 22,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "Eber A als tot gebucht, B auf ENGAGED, C auf SHORT, wie erzählt. Der folgende Angriff auf B schließt an."
+   },
+   {
+    "turn": 23,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "B verwundet, nicht tot, C auf ENGAGED, beide Gegentreffer erzählt. Der folgende Angriff auf B schließt an."
+   },
+   {
+    "turn": 24,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "B als tot gebucht, Eberauftrag im Journal „READY“ (zwei Tiere erfüllt), C weiter ENGAGED. Die Erzählung erwähnt das bereite Siegel nicht, der folgende Angriff auf C schließt an."
+   },
+   {
+    "turn": 25,
+    "code": "Kt",
+    "grade": "F",
+    "markers": [],
+    "finding": "C lebt weiter, Kampf aktiv, Lage unverändert wie erzählt. Der folgende zweite Stich gegen C schließt an."
+   },
+   {
+    "turn": 26,
+    "code": "Kt",
+    "grade": "O",
+    "markers": [],
+    "finding": "C nicht mehr anwesend (geflohen), Kampf beendet, A und B tot, Auftrag weiter „active“ mit Journal READY, keine Eberbeute gebucht. Alarics erzählter Zusammenbruch (tot oder bewusstlos) ist in den Zustandsansichten nicht abgebildet und es folgt keine Eingabe, daher offen."
+   }
+  ]
+ }
+}

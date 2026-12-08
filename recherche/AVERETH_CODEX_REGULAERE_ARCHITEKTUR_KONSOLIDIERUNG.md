@@ -166,3 +166,466 @@ Vier begonnene Starts (29 gesendete Eingaben, davon acht Erstellungseingaben), k
 Verifiziert laut Schlussabrechnung: 0,046089806 USD von den neuen 3,00 USD verbraucht, 2,953910194 USD verbleibend, 100 Providerantworten, null offene Reservierungen, null Differenz zum Schlüsselverbrauch. Der separate frühere A/B-Versuch zählt nicht hierzu. Der neue Nutzerauftrag erlaubt Claude die Fortsetzung mit diesem Restbudget; operational höchstens 2,95 USD neu reservieren/abrechnen, darin mindestens die bisherige Sicherheitsreserve von 0,03 USD. Frische Abrechnungsbasis, getrenntes Ledger, Route/Preise bestätigen, kein Rückgriff auf den abgeschlossenen Vorgängertopf, keine automatische Erhöhung. Ausschließlich isolierte ST-Profile. Keine Produktänderung am regulären Branch.
 
 **Abschlusskriterium:** nach zielgerichteter Korrektur/Prüfung angemessene integrierte Abnahme einmal am festen neuen Kandidaten (Release inklusive Replays, isolierter ST-Standard sowie sachlich erforderliche gezielte Hostproben), anschließend natürliche Paare und belegte Bewertung. Erkenntnisse aus neuen Fehlerklassen eigenständig und allgemein verarbeiten, nicht für jeden Modellfehler einen Mini-Fix bauen. Bei schwerer Schutzverletzung Lauf stoppen und kostenlos reproduzieren. Abschlussbericht mit Vergleich und eigenem Claude-Urteil, Originale, tatsächliche SHAs und Schlussabrechnung veröffentlichen; keine Produktübernahme oder persönliche Freigabe ohne nachfolgenden GPT-Gegenreview und Nutzerentscheidung.
+
+## Claude-Fortsetzung: K1–K3, technische Abnahme und natürlicher Abschlussvergleich
+
+**Urteil vorab:** K1 bis K3 lösen GPT-K-01, -02, -04 und -05 sowie zwei weitere vorbestehende Klassen (Gildenniederlassung, Brett-Ortsidentität) allgemein, ohne neuen Modellaufruf; GPT-K-03 bleibt begründet ohne Produktänderung. Die technische Abnahme ist bestanden: Release 4.299/4.299, beide Replaykorpora unverändert, ST isoliert 72/72. Der natürliche Vergleich mit 22 Läufen auf vier Seedpaaren zeigt keinen belastbaren Vorteil eines Kandidaten gegenüber A0. Die großen Verluste stammen in allen Armen aus vorbestehenden Klassen, und die einzige natürliche Auslösung der K1-Präsenzregel war falsch. K2 und K3 empfehle ich für eine spätere reguläre Prüfung, die K1-Präsenzregel erst nach einer Verfeinerung. Dies ist keine Produktübernahme und keine Spielfreigabe.
+
+| Rolle | Commit | Verwendung |
+|---|---|---|
+| A0 | `851f6278268222d7be73aa454c069f900884486c` | Regulärer Produktstand, natürliche Kontrolle |
+| K0 | `2d12cdd2ed881e8cdfc7302d11ee7d04f7e22a75` | Unveränderte historische Referenz der Codex-Konsolidierung |
+| B3 | `e4215721b0c457828044623c79dde3a5bed3a8cc` | Unveränderte historische Referenz |
+| K1 | `3eed710d039b9adddc82376a7119b63bbcebdf73` | Claude-Kandidat: GPT-K-01, -02, -04, -05 |
+| K2 | `561deb9ab65e6032297bc26a31c1f6c6af36fb3b` | K1 + Gildenniederlassung über erzählt anwesendes Personal (aus K1-24049) |
+| K3 | `ac67d8aa3677483713edea3df1743ed9fc51f615` | K2 + Brett-Ortsidentität (aus K1-24046); integrierter Endstand |
+| main vor diesem Abschnitt | `bb0ccc678c340bc1137e112df1cc02908a449672` | Codex-Bericht und GPT-Gegenreview, unverändert |
+
+Alle K-Stände liegen auf `experiment/287-codex-ab-control-optimisation`; der reguläre Entwicklungsbranch ist unverändert.
+
+[K1](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/3eed710d039b9adddc82376a7119b63bbcebdf73) · [K2](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/561deb9ab65e6032297bc26a31c1f6c6af36fb3b) · [K3](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ac67d8aa3677483713edea3df1743ed9fc51f615) · [Originalarchive des Abschlussvergleichs](../testrun_10b/openrouter-20261207-claude-k1-abschluss/)
+
+### 1 · Eigenständige Bewertung von K0
+
+K0 verlagert Entscheidungen an die Stelle, an der ein Sachverhalt verbindlich wird, statt dem Modell zusätzliche Nummern oder Belege abzuverlangen. Diese Richtung trägt. Die reservierte Objekt-ID mit physischer Quelle, die Populationssuche (`quarry`), die interne Schrittzuordnung ohne Pflicht-`stop` (`scene_effects.js`) und die auf belegte Übergaben gestützten Zahlungen sind allgemeine Mechanismen und keine Satzfilter. Die Codex-Entscheidungen bleiben deshalb weitgehend erhalten.
+
+Vier Stellen hielten der unabhängigen Prüfung nicht stand. Jede ist eine Fehlerklasse und kein Einzelfall:
+
+1. **Wahrnehmung nach Aufenthalt statt nach Antwort.** `seeing()` sammelte alle angenommenen `aware: unaware` einer Antwort und wendete sie an jedem Szenenwechsel an. Ein späteres „bemerkte ihn nicht“ löschte so die frühere, tatsächliche Erstsichtung am verlassenen Ort (GPT-K-01). Auf K0 mit regulärem Vertrag reproduziert, ohne `stop`.
+2. **Anwesenheit aus bloßer Beobachtung.** `admitPresence` holte eine bekannte Person über eine `aware`- oder `position`-Zeile an den neuen Ort, auch wenn Alaric sie in derselben Antwort zurückgelassen hatte oder sie gegangen war. Nur der Sonderfall Zielort-Schleichen war geschützt.
+3. **Zwei Zeitregeln für dieselbe Jagd.** Die angewandte Antwort buchte nach einer Jagdsuche die Mindestzeit über `huntSearch`, der vollständige Extraktorausfall nur für einen gespeicherten `quarry`-Eintrag. Die Sperre `searchedBefore` meldete zugleich „found what there was to find“, auch wenn nie etwas gebucht wurde. Außerdem ging ein erfolgreicher Wurf verloren, dessen Antwort die Welt nie erreichte (GPT-K-02, auf K0 und A0).
+4. **Zahlungsempfänger nur über die Engine-Bezeichnung.** `payArgument` erkannte den Empfänger nur an `entityLabel`, `name` und `known_name`. Der Gildenschreiber in K0-24042 trug durch die Extractor-Rolle die Bezeichnung „the guard“. „I pay the clerk two silver“ galt daher als Zahlung an jemand anderen. Registrierung und Gebühr verweigerten einander (GPT-K-04).
+
+Die Vertragskennzeichnung von K0 war ungenau (GPT-K-05, Abschnitt 2). Der Umfang von K0 (29 Quelldateien, +1126/−171) ist für einen Kontrollkandidaten groß, aber kohärent. Einen Mechanismus musste ich nicht entfernen.
+
+### 2 · Bearbeitung GPT-K-01 bis GPT-K-06
+
+| Punkt | Befund auf K0 | K1-Lösung | Nachweis |
+|---|---|---|---|
+| GPT-K-01 Wahrnehmung | Bestätigt: frühere Erstsichtung durch späteres `unaware` gelöscht; Rückkehr eines Zurückgelassenen durch Beobachtung | Wahrnehmung schließt den tatsächlichen Besuch eines Beobachters ab. Ein Gehender zählt nur für den eigenen Besuch, ein Zurückgelassener kommt nur durch eine gemeldete Ankunft zurück | `k1_perception_visits.test.js` 11 Tests, 5 auf K0 rot |
+| GPT-K-02 Suche | Bestätigt auf K0 und A0: Ausfallpfad ohne Jagdzeit, falsches „found“, verlorener Erfolg | Eine Regel `huntOwed` für beide Pfade; einmalige Übernahme eines nie empfangenen Erfolgs ohne neuen Wurf; Sperrzeile nennt das gebuchte Ergebnis | `k1_search_results.test.js` 4 Tests, 3 auf K0 rot |
+| GPT-K-03 Lebenszustand | Konservative Leichenregel trägt; indirekter Altbeleg und Bewusstlosigkeit offen | Keine Änderung, keine Todeswörterliste; Schutzproben für Träger gleicher Namen/Rollen | `k1_life_state.test.js` 2 Schutzproben, auf K0 und K1 grün |
+| GPT-K-04 Mitgliedschaft/Zahlung | K0-24042 E4: gemeinsame Ursache Empfängeridentität. A0-24041 E7: andere Ursache (Planner ließ `quest.accept` aus) | Empfänger auch über eigene Rollen- und Erscheinungswörter (`personWords`), nur wenn kein anderer Anwesender sie teilt | `k1_money_identity.test.js` 4 Tests, Original E4 auf K0 rot |
+| GPT-K-05 Kennzeichnung | Extractorvertrag geändert unter `extract-5.33` | `extract-5.33-k1` (experimentell); Planner unverändert `plan-c0.6` | Anfragevergleich A0/K1 auf derselben Runde |
+| GPT-K-06 Natürlicher Vergleich | 29 Eingaben, kein Seedpaar | Neuer, getrennter Vergleich A0/K1 auf vier Seedpaaren | Abschnitt 8 |
+
+**Zu GPT-K-03.** Eine eigene Prüfung bestätigt die Grenze, die Codex beschrieben hat. Die Engine kennt nur `alive` und `dead`. Ein bewusstloser Nichtkämpfer bleibt ansprechbar und angreifbar, die Erstsichtung wird trotzdem gebucht. Eine allgemeine Lösung wäre ein getypter Zustand im Extractorvertrag mit eigener Fold-Regel. Das ist ein neuer Modellvertrag, für den es keinen natürlichen Bedarfsnachweis gibt. Ich habe ihn deshalb nicht eingeführt. Die Schutzproben zeigen zweierlei. Ein Leichnam unter dem Namen einer anwesenden lebenden Person tötet niemanden und erzeugt keinen Namensvetter. Ein toter Träger derselben Rolle ist ein anderes Individuum, und die lebende Wache behält alle Aktionen.
+
+**Zu GPT-K-04, A0-24041 E7.** Die Registrierung war bezahlt. „That wolf paper stamped“ ist eine anaphorische Annahme eines gelesenen Aushangs, für die der Planner kein `quest.accept` lieferte. Eine Engine-Ergänzung wäre eine automatische Vertragsannahme und ist ausgeschlossen. Der Fall bleibt eine dokumentierte Plannergrenze.
+
+**Zu GPT-K-05.** Gegenüber A0 hat K0 im Extractorvertrag Folgendes geändert:
+
+- das Feld `found_dead` an `person.new` und `creature.new` (Deltaschema);
+- einen Regelsatz zum aufgefundenen Körper;
+- den Satz in ANCHORS HERE (Fund über `anchor` oder `for_quest`);
+- die Suchzeile der Umschlagsprosa.
+
+Das Label blieb dabei `extract-5.33`. K1 trägt `extract-5.33-k1`. Das Engine-Build bleibt `.287`: `parseBuild` liest nur `N.N.N-c.N.N.N`, und mit einem Suffix würde jede neue Kampagne als unlesbar abgewiesen. Auch das Deltavokabular bleibt `delta-1.22`, weil `tools/p0/s2_deltas.mjs` nur `delta-1.N` liest. Die Kennzeichnung trägt also allein das Extractorlabel und die Commit-SHA in jedem Laufmanifest. Ich habe die Planner- und Extractoranfragen derselben Runde (K0-24042 M7) in A0 und K1 vollständig verglichen. Die Planneranfrage ist bytegleich, `plan-c0.6` ist also korrekt. Die geänderte Zahlungsnormalisierung (`resolvePayment`) läuft nach dem Modell in der Engine.
+
+### 3 · Weitere Erkenntnisse und Optimierungen
+
+- **Hin und zurück innerhalb einer Antwort.** Die erste Fassung der Präsenzregel hätte eine Person abgewiesen, die Alaric an einem Ort zurückließ und zu der er in derselben Antwort zurückkehrte. Die Regel merkt sich nun den Ort der Trennung. Am selben Ort steht die Person wieder vor ihm. Wer selbst gegangen ist, wartet dort nicht. Beides ist als eigene Rot/Grün-Probe festgehalten.
+- **Gemeinsame Wörter benennen niemanden.** Ein Rollenwort, das zwei Anwesende teilen (zwei Schreiber), bindet keine Zahlung. Teilwörter zählen nicht („man“ ist kein Wort von „woman“). Eine Frage nach dem Bezahlen bezahlt über den vollständigen Pfad weiterhin nichts.
+- **K2: Gildenniederlassung durch erzählt anwesendes Personal (aus K1-24049, Eingaben 12–21).**
+  - **Befund.** Alaric betritt die erzählte Gildenhalle in Brenholt, die noch keine Niederlassung ist. Die Antwort zeigt „a woman behind a counter … sorting contract slips“, und der Extractor führt sie als Schreiberin (`clerk`, anwesend) ein.
+  - Die Niederlassung verlangte aber zwei Dinge:
+    - das Titelwort clerk/registrar/receptionist im Beleg;
+    - einen ganzen Satz mit diesem Wort, der die Ganzsatz-Ereignisprüfung besteht.
+  - Die Prüfung las beide Kandidatensätze falsch:
+    - „The clerk watched the count without pretense that she wasn't“ als verneint (Nebensatzverneinung);
+    - eine Rede als gesprochen.
+  - Die Niederlassung entstand erst vier Eingaben später, zufällig aus „older ones above in a clerk's cramped hand“. Bis dahin wurden Registrierung, Gebühr und Vertragsannahme als „not at a Guild hall“ verweigert.
+  - **Klasse.** Der Personalnachweis hing an Wörtern statt am Weltzustand. Dieselbe Lexik trug auch zwei bestehende Schutzaussagen nur zufällig:
+    - In Run19 M75 (Ersatzhalle Marrowbridge) hätte „a broad clerk“ statt „a broad woman“ eine Niederlassung gegründet.
+    - Test 117 verweigerte nur wegen „as promised“ im selben Satz.
+  - **Lösung.**
+    - **Personal.** Personal sind die anwesenden, lebenden Personen mit Gildenschalter-Rolle. Sie gelten nur, wenn die Antwort sie zeigt: `narratedPresence` (Build .107) auf den kurzen Teilsätzen ab ihrer Nennung mit Name, Rolle oder Aussehen (`namingClauses`), nicht auf dem ganzen Satz.
+    - **Unbesetzter Schalter.** Erzählt die Antwort ausdrücklich „no clerk“, entsteht keine Niederlassung.
+    - **Expliziter Beleg.** Ein `guild.branch` ohne Personal im Beleg wartet auf die Personen der Antwort, statt sofort verworfen zu werden.
+    - **Ersatzhalle.** Strukturell geschützt: Zielte der eigene GO dieser Antwort auf eine bestehende Halle einer anderen Siedlung, wird der erreichte Ort nicht zur Niederlassung.
+    - **Fremde Gilde.** Ein Besitzer vor „guild“ (`otherGuildPlace`: Fullers', Weavers'; nicht Adventurers' und nicht der Siedlungsname) gilt in beiden Pfaden als fremde Gilde.
+  - **Zwischenstand.** Der erste Entwurf (nur Rolle und Präsenz) verletzte zwei bestehende Schutztests: Eine nur erwähnte oder angekündigte Schreiberin, die der Extractor fälschlich als anwesend meldete, hätte genügt. Deshalb verlangt die Endfassung den erzählten Nachweis. Release Entwurf 1: 4.292 bestanden, 2 rot. Endfassung: 4.295/4.295.
+- **K3: Brett-Ortsidentität (aus K1-24046, R01).** Die einzige große Verlustkette von K1 stammt nicht aus K1.
+  - **Befund.** Das Startbrett nennt den Jagdort „the roadside verge outside Glassmere“. Der Startort heißt „public roadside verge outside Glassmere“. `habitatPlace` verglich exakt und legte einen zweiten Ort mit der Hundepopulation im Reich an.
+  - **Folge.** Die Geschichte jagte am Startort und an seinen Unterorten (Weidenbiegung, Köhlerhütte). Jeder Hund wurde als „no population of the willow bend“ verworfen: 16 `population`- und 23 `creature_continuity`-Ablehnungen von Eingabe 23 bis 79.
+  - **Nicht K1-bedingt.** Die freie Wiedergabe der Antworten M46, M48 und M50 auf A0 verwirft identisch; nur der Begründungstext der Folgeablehnungen weicht ab. `population.js` ist zwischen A0 und K1 unverändert. A0-24042 hat denselben zweiten Ort angelegt, dort aber nicht gejagt. In 147 archivierten natürlichen Chats trat die Klasse fünfmal auf, zweimal mit verworfenen Kreaturen.
+  - **Klasse.** Die beiden Ortsauflösungen des Bretts, der Jagdort (`habitatPlace`) und der Vertragsort (`placesNamed`/`siteOf`), vergleichen exakt. Der Generator kürzt oder erweitert Namen um führende Attribute.
+  - **Lösung.** Eine Namensregel im Ortsbuch (`placesByName`, `attributeVariant`), die beide Brettpfade nutzen. Zuerst gilt der exakte Name, sonst eine Variante mit oder ohne bis zu zwei führende Attributwörter. Ausgeschlossen sind:
+    - Besitzer (Apostroph);
+    - Ziffern;
+    - Geschwisterunterscheider (north, upper, second, new …);
+    - Landmarkenbindungen (of, behind, by …).
+
+    Der gemeinsame Name muss drei signifikante Wörter behalten. Siedlung und Reich gelten nur exakt. Mehrere Varianten bleiben eine Mehrdeutigkeit des Bretts.
+  - **Nicht geändert.** Den allgemeinen Ortsresolver `resolvePlaceRef` habe ich bewusst nicht geändert. Im Archiv kommt keine antwortgeschaffene Instanz vor, und das Landmarken- und Eigennamenrisiko wäre dort größer.
+
+### 4 · Allgemeine Ursachen und gewählte Lösungen
+
+| Fehlerklasse | Allgemeine Ursache | Lösung in K1 | Bewusst nicht gewählt |
+|---|---|---|---|
+| Wahrnehmung | Antwortweite Menge statt Besuchsgrenze | `perceive(leaving)` und `seeing(leaving)` werten nur den laufenden Aufenthalt aus, bis zur nächsten Ankunft; ein abgelehntes `unaware` (wachsamer Beobachter) hält niemanden | Besuchsnummer im Vertrag (B-Ansatz), weitere Modellfelder |
+| Anwesenheit | Beobachtung wirkt als Ankunft | `parted` (Ort der Trennung je Person) in `applyWorld`; `aware`/`position` bringt niemanden von dort zurück, `enter` schon | Namenslisten, ortsspezifische Ausnahmen |
+| Suchzeit | Zwei Klassifizierungen für Ausfall- und Erfolgspfad | `pulse.huntOwed` für beide | Zweiter Modellaufruf, Reparaturaufruf |
+| Verlorener Sucherfolg | Wurf am Planungszeitpunkt, Ergebnis an der nie angewandten Antwort | `turn.unreceived` (aus `state.last.extract_error`); Übernahme nur bei derselben Suche am selben Ort im unmittelbar nächsten Zug, ohne Fund und Ergebnis | Freier Neuwurf, Fundbuchung ohne Antwort |
+| Zahlungsempfänger | Empfänger nur über die Engine-Bezeichnung | Eindeutige Personenwörter (`knowledge.personWords`) in Handler, Wächter und Interpreter, nur für den Empfänger selbst | Rollensynonymliste („clerk“/„guard“), automatische Annahme |
+| Gildenniederlassung (K2) | Personalnachweis über Titelwörter im Text und eine Ganzsatzprüfung statt über die angenommene Person | Anwesende lebende Person mit Schalterrolle, deren Anwesenheit die Antwort in ihren eigenen Teilsätzen erzählt (`namingClauses` + `narratedPresence`); expliziter Beleg wird zurückgestellt; Ersatzhalle und fremde Gilde strukturell | Weitere Titelwörter, Synonymlisten, Präsenz ohne Erzählnachweis (verletzte zwei Schutztests) |
+| Brett-Ortsidentität (K3) | Exakter Namensvergleich in den Brett-Ortsauflösungen, während der Generator Namen um führende Attribute kürzt oder erweitert | Eine Namensregel im Ortsbuch (`placesByName`, `attributeVariant`) für Jagd- und Vertragsort; exakt zuerst, Mehrdeutigkeit bleibt Mehrdeutigkeit | Teilstring- oder Ähnlichkeitsvergleich, Änderung des allgemeinen Resolvers, Landmarken-Zusammenlegung |
+
+### 5 · Tatsächliche Codeänderungen
+
+K0 → K1 berührt 11 Produktdateien mit +121/−51 Zeilen. Den größten Teil trägt `src/v4/world.js` mit +52/−25 (Besuchsgrenze, Trennungsort, `huntOwed`). Weitere Änderungen:
+
+- `commands.js` mit Wiederaufnahme und Ergebniszeile, `pulse.js` mit `huntOwed`;
+- `runtime.js` und `turn.js` für den Ausfallpfad;
+- `engine.js` mit `perceiveAll(leaving)`;
+- `finance_evidence.js`, `knowledge.js` (Export `personWords`), `catalog.js`, `interpret.js` und `commands.js` für die Empfängerwörter;
+- `extract.js` mit dem Label.
+
+Dazu kommen vier neue Testdateien mit 21 Tests und ein komprimiertes Originalpräfix (K0-24042 M0–M8, 16 KB). Neue Module, Modellfelder oder Modellaufrufe gibt es nicht.
+
+Ich habe keinen Mechanismus entfernt. Ersetzt wurden:
+
+- die antwortweite `unaware`-Vorausmenge in `seeing()`;
+- der Sonderfall „Zielort-Schleichen“ in `admitPresence`, aufgegangen in der allgemeinen Trennungsregel;
+- die eigene Ausfallbedingung in `runtime.js` (`quarry` ohne GO), ersetzt durch `huntOwed`.
+
+**K2** (`561deb9a`, K1 → K2) berührt 3 Produktdateien mit +65/−12 Zeilen:
+
+- `world.js`: lokaler und expliziter Niederlassungspfad, Zurückstellung des expliziten Belegs, Ersatzhalle;
+- `narration_evidence.js`: `namingClauses`;
+- `domain.js`: `otherGuildPlace`.
+
+Dazu kommen ein neuer Test mit 4 Fällen und ein Originalpräfix (K1-24049 M0–M26). Der Schutztest 117 wurde begründet umgestellt.
+
+Entfernt wurden in K2:
+
+- das Satz-Titelwort-Erfordernis mit Ganzsatz-`narratedEvent` im lokalen Pfad;
+- die sofortige Verwerfung eines expliziten `guild.branch` ohne Titelwort; sie wird jetzt bis nach den Personen der Antwort zurückgestellt.
+
+**K3** (`ac67d8aa`, K2 → K3) berührt 3 Produktdateien mit +37/−6 Zeilen:
+
+- `place_book.js`: `attributeVariant`, `placesByName`;
+- `guild.js`: `habitatPlace`;
+- `contract_terms.js`: `placesNamed`.
+
+Dazu kommen ein neuer Test mit 4 Fällen und ein Originalpräfix (K1-24046 M0–M14 plus M46). Entfernt wurde der exakte Namensvergleich als einzige Regel der beiden Brett-Ortsauflösungen.
+
+**Summe K0 → K3:** 16 Produktdateien mit +223/−69 Zeilen und 11 Testdateien mit +650/−3. Neue Modellfelder, Modellaufrufe oder Module gibt es nicht. Der Plannervertrag ist bytegleich `plan-c0.6`, der Extractorvertrag seit K1 unverändert `extract-5.33-k1`.
+
+### 6 · Nachweis der Verallgemeinerung
+
+- Die Wahrnehmungstests decken folgende Fälle ab:
+  - beide Reihenfolgen der Deltas;
+  - den Wechsel zwischen zwei Orten;
+  - einen unabhängigen Weggang;
+  - einen Neuankömmling;
+  - eine wiederholte Station;
+  - Zielort-Schleichen;
+  - den wachsamen Beobachter;
+  - Hin und zurück.
+
+  Kein Test nennt eine archivierte Formulierung. Die Personen, Orte und Prosa sind synthetisch auf einem User24-Präfix.
+- Die Suchtests arbeiten auf dem User26-Präfix mit synthetischen Suchen, Ausfällen und Folgeschritten. Sie sichern ab, dass ein angewandter Erfolg, ein Fehlschlag oder ein anderer Folgeschritt keinen offenen Wurf hinterlässt.
+- Die Zahlungsregel kennt kein Wort „clerk“. Sie wirkt für jede Rolle und Erscheinung, die der Extractor einer Person gibt. Die Gegenproben prüfen andere Anwesende, geteilte Wörter, Teilwörter, Forderungen, Fragen, einen falschen Betrag und eine bloße Registrierungsanfrage.
+- Alle neuen Tests prüfen Save und Reload über `persistView` und `foldChat`, wo ein Zustand entsteht.
+
+- **K2** kennt kein Satzmuster der Originalprosa. Der Erzählnachweis nutzt die bestehende allgemeine Personenprüfung (`narratedPresence`, Build .107) auf den Teilsätzen ab der Nennung. Die Gegenproben prüfen Hörensagen, Zukunft, „No clerk“, Erinnerung, bloße Nennung, fremde Gilde (Possessiv), Ersatzhalle mit „clerk“ (Run19 M75) und eine falsch als anwesend gemeldete Schreiberin (Schutztests 119).
+- **K3** kennt keinen Ortsnamen. Die Regel arbeitet nur mit Wortpositionen und Wortklassen. Die Gegenproben prüfen Geschwister (north/upper/second/new), Besitzer, Ziffern, Landmarken mit Präposition, zu kurze gemeinsame Namen, Städte, mehrdeutige Varianten und den exakten Vorrang. Im Archiv von 147 natürlichen Chats fand der Scan nur die fünf bekannten Instanzen. Er fand kein weiteres Variantenpaar und damit keinen Fehlpositiven.
+
+### 7 · Technische Abschlussprüfung
+
+Die vollständige Abnahme lief einmal auf dem integrierten Endstand K3 `ac67d8aa` (K1 + K2 + K3). Sie lief nach dem Ende der K2-Serie und ohne laufende Kampagnen. K1 und K2 wurden vor ihren Serien je einmal mit der Release-Prüfung freigegeben.
+
+| Prüfung | K1 `3eed710d` | K2 `561deb9a` | K3 `ac67d8aa` (Endstand) |
+|---|---|---|---|
+| `test:release` (Node 22) | 419 Testdateien, 4.289/4.289 | 420 Testdateien, 4.295/4.295 | 421 Testdateien, 4.299/4.299, 227 s |
+| Batch-Korpus (2.235 Fälle) | 77 abweichend, alle exakt einzeln freigegeben, 0 offen | gleich | gleich |
+| Modern-Korpus (298 Fälle) | 0 offen, 130 mit exaktem Eintrag | gleich | gleich |
+| `smoke:st:isolated`, Standardkampagne | 72/72 | – | 72/72 |
+| Gezielte Hostprüfung `guild_step` | 42/42 | – | 42/42 |
+
+Rahmenbedingungen:
+
+- ST lief als 1.19.1 im markierten Sandbox-Verzeichnis `/tmp/avereth-st-sandbox`. Das persönliche Profil wurde nicht berührt.
+- Die gezielte Hostprüfung umfasst die sieben Codex-Fixturen und den K1-Fall K0-24042 E4 im echten Browser. Bei der Gebühr 50 → 30 cp wird die Mitgliedschaft gebucht, nach dem Reload ist der Stand gleich.
+- Die Smoke-Berichte nennen „uncommitted changes“. Das sind nur die Runner- und Host-Overlays unter `tools/st_live/` mit den in den Laufmanifesten festgehaltenen Hashes. Unter `src/` entspricht der geprüfte Stand dem Commit.
+
+Keine Replay-Referenz wurde neu festgelegt:
+
+- Beide Korpora zeigen auf K1, K2 und K3 keine Abweichung gegenüber den von Codex einzeln freigegebenen Ausgaben.
+- Der erste K2-Entwurf scheiterte an zwei bestehenden Schutztests. Er wurde in der Sache korrigiert (Abschnitt 3), nicht über die Referenz.
+- Test 117 wurde begründet umgestellt, weil sein Schutzgrund nur zufällig trug (Abschnitt 3).
+
+Die Belege der K-Klassen liegen in den gezielten Originalreproduktionen.
+
+### 8 · Natürlicher A0/K-Vergleich
+
+Dateipfade in Codeschrift wie `json-repro/scan.txt` liegen unter [`auswertung/`](../testrun_10b/openrouter-20261207-claude-k1-abschluss/auswertung/) des Laufordners.
+
+**Anlage.** Der Vergleich lief auf vier Seedpaaren in der vorgegebenen Reihenfolge:
+
+- 24041 Warrior, A0 zuerst;
+- 24042 Mage, K zuerst;
+- 24046 Rogue, A0 zuerst;
+- 24049 Warrior, K zuerst.
+
+Gespielt wurde die offene Anleitung `roadside_livelihood` mit höchstens 80 Eingaben einschließlich Erschaffung. Runner, Testspieler, Anleitung und Lesemethode stammen unverändert aus der Codex-Studie; die Hashes der Overlays sind in jedem Laufmanifest festgehalten. Modell und Route waren `z-ai/glm-5.3-flash` über `wafer/us`, Reasoning low, ohne Fallback. Methode und Paarfolge wurden vor der ersten Provideranfrage festgelegt und gehasht (`VERGLEICHSPLAN.md`).
+
+Jede Korrektur zwischen Läufen ergab einen eigenen Kandidaten mit eigener Serie:
+
+- K2 aus K1-24049;
+- K3 aus K1-24046.
+
+Innerhalb eines Laufs blieb der Produktstand unverändert. Die A0/K1-Paare sind der Hauptvergleich. K2 und K3 liefen je Seed einmal gegen dieselben A0-Läufe; dieser Vergleich ist deskriptiv.
+
+**Lesung.** Jede Gruppe wurde blind gelesen (blind-k1, blind-k2, blind-k3 und die Wiederholungsgruppen blind-k3b, blind-k3c):
+
+1. erste Lesung je Eingabe aus Spielertext und Erzählung;
+2. Festschreibung (SHA-256);
+3. zweite Lesung mit Zustand und neutralem Detail;
+4. erneute Festschreibung;
+5. erst danach die Entblindung.
+
+Bewertet wird je Eingabe mit F (voll spielbar), P (teilweise), L (verloren), O (offen) und C (Erschaffung). Primärursachen sind L/P ohne `dep:` oder `repeat:`.
+
+**Enden.** Die Regel stand vorab fest: Ein natürliches Ende zählt. Dazu gehören Tod, Niederlage und ein wiederholter Modellfehler. Ein Transportabbruch der Studie (429 oder abgebrochene Verbindung bei unbekanntem Abschluss) wird nicht wiederholt, sondern als getrennt bezeichneter Lauf neu gestartet. Der abgebrochene Lauf bleibt archiviert und gelesen.
+
+| Seed | A0 | K1 | K2 | K3 |
+|---|---|---|---|---|
+| 24041 | 16 Eingaben, `extractor_failed` (natürlich) | 8 (Transport) · **b:** 80 | 80 | 17 (Transport) · **b:** 80 |
+| 24042 | 80 | 80 | 80 | 28 (Transport) · **b:** 76 (Transport) · **c:** 3 (Transport) |
+| 24046 | 80 | 80 | 26, Niederlage (natürlich) | 16 (Transport) · **b:** 79 (Testspieler „fertig“) |
+| 24049 | 80 | 80 | 80 | 16 (Transport) · **b:** 5, `extractor_failed` (natürlich) |
+
+**Ergebnisse je Lauf** (Nenner: spielbare Eingaben ohne Erschaffung):
+
+| Lauf | Eingaben | Ende | spielbar | F | P | L | O | primär | abhängig | Korrektur | Schutz | USD |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A0-24041 | 16 | Extractor-JSON (natürlich) | 14 | 14 (100 %) | 0 | 0 (0 %) | 0 | 0 | 0 | 0 | 0 | 0.0338 |
+| K1-24041 | 8 | Transport | 6 | 4 (67 %) | 0 | 1 (17 %) | 1 | 1 | 0 | 1 | 0 | 0.0118 |
+| K1-24041b | 80 | regulär | 78 | 58 (74 %) | 12 | 8 (10 %) | 0 | 5 | 15 | 6 | 0 | 0.1739 |
+| K2-24041 | 80 | regulär | 78 | 49 (63 %) | 20 | 9 (12 %) | 0 | 17 | 11 | 4 | 1 | 0.1971 |
+| K3-24041 | 17 | Transport (429) | 15 | 8 (53 %) | 3 | 4 (27 %) | 0 | 2 | 5 | 3 | 0 | 0.0303 |
+| K3-24041b | 80 | regulär | 78 | 53 (68 %) | 16 | 9 (12 %) | 0 | 11 | 9 | 12 | 1 | 0.1733 |
+| A0-24042 | 80 | regulär | 78 | 62 (79 %) | 10 | 6 (8 %) | 0 | 12 | 2 | 4 | 2 | 0.1781 |
+| K1-24042 | 80 | regulär | 78 | 49 (63 %) | 13 | 16 (21 %) | 0 | 8 | 8 | 17 | 1 | 0.1700 |
+| K2-24042 | 80 | regulär | 78 | 63 (81 %) | 12 | 3 (4 %) | 0 | 10 | 7 | 5 | 0 | 0.1773 |
+| K3-24042 | 28 | Transport | 26 | 19 (73 %) | 5 | 1 (4 %) | 1 | 3 | 1 | 4 | 1 | 0.0580 |
+| K3-24042b | 76 | Transport (429) | 74 | 39 (53 %) | 26 | 9 (12 %) | 0 | 10 | 23 | 11 | 2 | 0.1631 |
+| K3-24042c | 3 | Transport | 1 | 0 (0 %) | 0 | 0 (0 %) | 1 | 0 | 0 | 0 | 0 | 0.0014 |
+| A0-24046 | 80 | regulär | 78 | 47 (60 %) | 15 | 16 (21 %) | 0 | 13 | 12 | 18 | 1 | 0.1501 |
+| K1-24046 | 80 | regulär | 78 | 32 (41 %) | 8 | 38 (49 %) | 0 | 9 | 37 | 25 | 0 | 0.1334 |
+| K2-24046 | 26 | Niederlage (natürlich) | 24 | 20 (83 %) | 2 | 1 (4 %) | 1 | 3 | 0 | 1 | 0 | 0.0521 |
+| K3-24046 | 16 | Transport (429) | 14 | 10 (71 %) | 3 | 1 (7 %) | 0 | 3 | 1 | 2 | 0 | 0.0316 |
+| K3-24046b | 79 | Testspieler „fertig“ (natürlich) | 77 | 62 (81 %) | 10 | 5 (6 %) | 0 | 9 | 3 | 7 | 1 | 0.1619 |
+| A0-24049 | 80 | regulär | 78 | 52 (67 %) | 10 | 16 (21 %) | 0 | 11 | 3 | 18 | 0 | 0.1566 |
+| K1-24049 | 80 | regulär | 78 | 48 (62 %) | 20 | 10 (13 %) | 0 | 16 | 8 | 16 | 0 | 0.1632 |
+| K2-24049 | 80 | regulär | 78 | 64 (82 %) | 9 | 5 (6 %) | 0 | 8 | 5 | 2 | 0 | 0.1788 |
+| K3-24049 | 16 | Transport (429) | 14 | 12 (86 %) | 0 | 1 (7 %) | 1 | 1 | 0 | 1 | 0 | 0.0314 |
+| K3-24049b | 5 | Extractor-JSON (natürlich) | 3 | 1 (33 %) | 2 | 0 (0 %) | 0 | 1 | 1 | 0 | 0 | 0.0076 |
+
+**Gleichlange Präfixe gegen A0** (erste min(nA, nK) Eingaben):
+
+| Seed | A0 gegen | gleiche Länge | A0 F/P/L | A0 primär | K F/P/L | K primär | A0 Schutz | K Schutz |
+|---|---|---|---|---|---|---|---|---|
+| 24041 | K1-24041 | 8 (6 spielbar) | 6/0/0 | 0 | 4/0/1 | 1 | 0 | 0 |
+| 24041 | K1-24041b | 16 (14 spielbar) | 14/0/0 | 0 | 12/1/1 | 1 | 0 | 0 |
+| 24041 | K2-24041 | 16 (14 spielbar) | 14/0/0 | 0 | 11/2/1 | 2 | 0 | 0 |
+| 24041 | K3-24041 | 16 (14 spielbar) | 14/0/0 | 0 | 8/2/4 | 2 | 0 | 0 |
+| 24041 | K3-24041b | 16 (14 spielbar) | 14/0/0 | 0 | 13/1/0 | 0 | 0 | 0 |
+| 24042 | K1-24042 | 80 (78 spielbar) | 62/10/6 | 12 | 49/13/16 | 8 | 2 | 1 |
+| 24042 | K2-24042 | 80 (78 spielbar) | 62/10/6 | 12 | 63/12/3 | 10 | 2 | 0 |
+| 24042 | K3-24042 | 28 (26 spielbar) | 21/4/1 | 5 | 19/5/1 | 3 | 0 | 1 |
+| 24042 | K3-24042b | 76 (74 spielbar) | 60/10/4 | 11 | 39/26/9 | 10 | 2 | 2 |
+| 24042 | K3-24042c | 3 (1 spielbar) | 1/0/0 | 0 | 0/0/0 | 0 | 0 | 0 |
+| 24046 | K1-24046 | 80 (78 spielbar) | 47/15/16 | 13 | 32/8/38 | 9 | 1 | 0 |
+| 24046 | K2-24046 | 26 (24 spielbar) | 17/5/2 | 4 | 20/2/1 | 3 | 0 | 0 |
+| 24046 | K3-24046 | 16 (14 spielbar) | 10/2/2 | 1 | 10/3/1 | 3 | 0 | 0 |
+| 24046 | K3-24046b | 79 (77 spielbar) | 46/15/16 | 13 | 62/10/5 | 9 | 1 | 1 |
+| 24049 | K1-24049 | 80 (78 spielbar) | 52/10/16 | 11 | 48/20/10 | 16 | 0 | 0 |
+| 24049 | K2-24049 | 80 (78 spielbar) | 52/10/16 | 11 | 64/9/5 | 8 | 0 | 0 |
+| 24049 | K3-24049 | 16 (14 spielbar) | 9/0/5 | 2 | 12/0/1 | 1 | 0 | 0 |
+| 24049 | K3-24049b | 5 (3 spielbar) | 3/0/0 | 0 | 1/2/0 | 1 | 0 | 0 |
+
+**Summen je Kandidat**, alle Läufe und getrennt nur die vollständigen 80er-Läufe:
+
+| Kandidat | Auswahl | Läufe | spielbar | F | L | primär je spielbare Eingabe | Schutzverletzungen | USD je Eingabe |
+|---|---|---|---|---|---|---|---|---|
+| A0 | alle | 4 | 248 | 175 (71 %) | 38 (15 %) | 36 (15 %) | 3 | 0.00203 |
+| A0 | 80 Eingaben | 3 | 234 | 161 (69 %) | 38 (16 %) | 36 (15 %) | 3 | 0.00202 |
+| K1 | alle | 5 | 318 | 191 (60 %) | 73 (23 %) | 39 (12 %) | 1 | 0.00199 |
+| K1 | 80 Eingaben | 4 | 312 | 187 (60 %) | 72 (23 %) | 38 (12 %) | 1 | 0.00200 |
+| K2 | alle | 4 | 258 | 196 (76 %) | 18 (7 %) | 38 (15 %) | 1 | 0.00228 |
+| K2 | 80 Eingaben | 3 | 234 | 176 (75 %) | 17 (7 %) | 35 (15 %) | 1 | 0.00230 |
+| K3 | alle | 9 | 302 | 204 (68 %) | 30 (10 %) | 40 (13 %) | 5 | 0.00206 |
+| K3 | 80 Eingaben | 1 | 78 | 53 (68 %) | 9 (12 %) | 11 (14 %) | 1 | 0.00217 |
+
+K3 hat nur einen vollständigen 80er-Lauf. Nachträglich und nicht vorab festgelegt fasse ich deshalb die drei langen K3-Läufe zusammen (K3-24041b, K3-24042b, K3-24046b; 80, 76 und 79 Eingaben): 229 spielbare Eingaben, F 154 (67 %), L 23 (10 %), Primärursachen 30 (13 %), 4 Schutzverletzungen. Die gleichlangen Präfixe zeigen, wie wenig das über den Kandidaten sagt. K3-24046b liegt über A0-24046 (F 62 gegen 46, L 5 gegen 16), K3-24042b darunter (F 39 gegen 60, L 9 gegen 4). Beide Unterschiede gehen auf Klassen zurück, die K3 nicht berührt: K3-24046b hatte keine K3-Gelegenheit, und die Kette in K3-24042b stammt aus erzählten Dungeongegnern.
+
+**Primärursachen und abhängige Ketten.** Die großen Verlustblöcke gehen jeweils auf eine einzelne Primärursache zurück:
+
+| Lauf | Kette | Primärursache | Klasse | Kandidatenbezug |
+|---|---|---|---|---|
+| K1-24046 | 38 L, Eingaben 23–79 | Brett-Jagdort als Namensvariante des Startorts, Doppelpopulation | Brett-Ortsidentität | vorbestehend; A0 verwirft identisch (Wiedergabe M46/M48/M50); behoben in K3 |
+| K1-24041b | 15 `dep:`, Wasserschlange | Antwortgeschaffener Ort („eel-fishers' stilt-hut“) liegt nicht unter dem Brett-Jagdort; 16 `population`-Ablehnungen | Jagdort-Einschluss | vorbestehend, beide Arme (auch A0-24049); nicht behoben |
+| K1-24042 | 17 `repeat:` | Unverbuchte Bewegungen: Der Planner lieferte kein GO; „no_go“/„passage“ folgen daraus | Planner-Auslassung | Planneranfrage bytegleich, `movement.js` unverändert; kein K1-Mechanismus |
+| K1-24049 | Eingaben 12–21 | Personalnachweis der Gildenniederlassung über Titelwort und Ganzsatzprüfung | Gildenniederlassung | vorbestehend; behoben in K2 |
+| K2-24041 | Eingabe 30, Besitzschutz | Planner wählt bei zwei ähnlichen Glocken die falsche Objekt-ID | Objektidentität | Planner bytegleich; nicht K2-bezogen |
+| K3-24049b | Eingabe 4 | Extractor bucht den Dieb in Eingabe 3 als anwesend in der Halle, obwohl er draußen an der Fontäne steht. K1 verhindert in Eingabe 4 die Korrektur durch Beobachtung. | Präsenz nach Trennung | **K1-bedingt** (Abschnitt 9) |
+| K3-24041 | Eingaben 8–12 | `creature.new` für die erzählte Ziege wird mit Schemafehler verworfen. Die Ziege fehlt in der Buchung, bis sie ab Eingabe 15 gebucht ist; danach bleibt der Kampf unerreichbar | Extractorschema `creature.new` | vorbestehend; Schema in allen Armen gleich (Abschnitt 9) |
+| K3-24042 | Eingabe 4; 24–27 | Die Registrierung wartet auf die Gebühr, die Zahlung auf die Registrierung (`needs`). Später eine Brotkaufschleife mit Doppelzahlung (Schutz Besitz, Eingabe 26) | Registrierung und Gebühr; Handelsbuchung | vorbestehend (Archiv CM-seed286, B0-19013) |
+| K3-24042b | 23 abhängige Eingaben, 37–57 | Der Erzähler zeigt im Dungeon Gegner, die nicht zum Bestand der Ebene gehören. Die Engine verwirft `creature.new` nach Dungeonregel (`dungeon_foe` in 32, 51, 53; `dungeon_sight` in 49). Die Korrekturzeile an den Erzähler sagt jeweils „is no foe here … nothing of it acts, attacks or can be fought“. Der Erzähler führt die „Brüterin“ trotzdem unter wechselnden Bezeichnungen 21 Eingaben lang als stille Anwesenheit weiter: sechs Zielabweisungen, Widerruf in 57 | Erzählte Dungeongegner ohne Bestand | Dungeonregel in A0 und K3 gleich, der Schutz hielt; natürlich nur in diesem Lauf |
+| K3-24041b, K3-24046b | 24041b: 20, 75–79; 24046b: 11–13 | Eine geplante Reise mit GO wird verworfen (`arrive:passage`, `expected:arrival_evidence`, `time:travel_time`), die Erzählung kommt trotzdem an. Abgabe und Auszahlung bleiben in 24041b aus | Ankunftsnachweis | vorbestehend, alle Arme: Eingaben mit GO und verworfener Ankunft A0 3, K1 4, K2 2, K3 4 (`klassen/klassen_scan.txt`) |
+| K3-24041b | 47, 59 | Ein erzählt gefundenes Siegel wird verworfen (`object.new:object_identity`); erst der dritte Fund wird gebucht | Fundidentität | K1–K3 ändern die Objektidentität nicht |
+
+**Herausgerechnete K3-Klasse.** Nimmt man aus K1-24046 die Ketten heraus, deren Wurzel ein verworfener Hund der Doppelpopulation ist (sechs Wurzeln aus der Zweitlesung, 41 Eingaben), ändern sich die Werte so:
+
+- L 38 → 0;
+- P 8 → 5;
+- Primärursachen 9 → 3.
+
+Dieselbe Behandlung bei A0 ändert dort nichts: A0-24042 legte den Doppelort an, jagte dort aber nicht.
+
+**Natürliche Gelegenheiten der verbesserten Klassen.** Die Zählung beruht auf Ereignismarken der archivierten Läufe (`k1-gelegenheiten.mjs`, `k3_gelegenheit.mjs`, `k23-gelegenheiten.py`):
+
+| Klasse | Marke | A0 | K1 | K2 | K3 |
+|---|---|---|---|---|---|
+| GPT-K-01 Wahrnehmung | Antwort mit Ortswechsel und `unaware` | 7 | 3 | 6 | 2 |
+| GPT-K-01 Präsenz nach Trennung | K1-Ablehnung „parted“ | – | 0 | 0 | 1 Eingabe (2 Ablehnungen) (falsch, s. o.) |
+| GPT-K-02 Suchergebnis | Wiederholte Suche mit Ergebniszeile | 0 | 0 | 0 | 0 |
+| GPT-K-02 Ausfallpfad | Extractorausfall mit Fortsetzung | 0 | 0 | 0 | 0 |
+| GPT-K-04 Empfänger | Zahlung an eine bestehende Person über ein eigenes Rollen- oder Erscheinungswort | 0 | 0 | 0 | 0 |
+| K2 Niederlassung | Betreten einer erzählten Gildenhalle ohne Niederlassung | 0 | 1 (K1-24049) | 0 | 0 |
+| K3 Brett-Variante | Brett nennt eine Attributvariante eines bekannten Orts (davon mit verworfenen Kreaturen) | 1 (0) | 2 (1: K1-24046) | 0 | 0 |
+
+Fehlende Gelegenheiten:
+
+- **GPT-K-02, Ausfallpfad.** Dieser Pfad kann im Runner strukturell nicht natürlich entstehen, weil der Runner bei jedem Extractorausfall stoppt. Er ist nur durch die Originalreproduktion belegt.
+- **GPT-K-02, Ergebniszeile, und GPT-K-04, Empfänger über eigenes Rollenwort.** Beide kamen in keinem Lauf vor.
+- **K2.** In der K2-Serie gab es keine Gelegenheit; auch in den neun K3-Läufen nicht. Ein expliziter `guild.branch` für die bereits bestehende Halle wurde dort folgenlos verworfen, weil sein Zitat nicht wörtlich in der Antwort stand.
+- **K3.** In den neun K3-Läufen nannte kein Brett eine Attributvariante eines bekannten Orts. Zweimal (K3-24041b, K3-24046b) nannte es den Startort mit Artikel („the public roadside verge outside Glassmere“); das ist schon auf A0 ein exakter Treffer. Die natürliche Gegenprobe für K3 fehlt damit. Der Nachweis beruht auf der Originalreproduktion K1-24046 und dem Archivscan. Der Scanner fand als Positivkontrolle den Doppelort in A0-24042, K1-24041b und K1-24046.
+
+**Erzählqualität.** Die Leser beurteilten die Prosa in allen Armen ähnlich: atmosphärisch dicht, mit eigenständigen Nebenfiguren und meist regeltreu erzählten Kämpfen. Die Schwächen liegen bei allen Kandidaten in denselben Klassen:
+
+- **Identitätsdrift im Erzähltext.** Die Schreibfigur wechselt Geschlecht oder Beschreibung (A0-24049, K1-24042, K2-24049, K3-24041b, K3-24046b). Nebenfiguren wechseln den Namen (A0-24042, K1-24046, K2-24042, K2-24046, K3-24046b), in K3-24041b bekommt der Hund den Namen der Vogelstellerin.
+- **Erzählte Zeit** läuft der gebuchten davon (A0-24046, K1-24046, K1-24049, K2-24049).
+- **Erzählt, aber nicht gebucht:** Ortswechsel, Zahlungen, Funde und Kreaturen, in jedem Arm. A0-24049 kostete das allein bei den Spinnen sechs Korrekturzüge, K3-24042b die Dungeonkette.
+- **Metabrüche und Platzhalter** wie „The engine credited them“ oder „Guard A/B“ (K1-24042, K2-24041, K2-24046, K3-24042b).
+
+Ein kandidatenspezifisches Muster ist in den Leserberichten nicht zu erkennen. Die Berichte liegen wörtlich unter `blind-*/berichte/`, geschrieben vor der Entblindung.
+
+**Grenzen der Aussage.** Jede Zelle hat n = 1. Die Streuung innerhalb desselben Seeds und Kandidaten ist so groß wie die Unterschiede zwischen den Kandidaten:
+
+- K1-24041 endete nach 8 Eingaben durch einen Transportabbruch;
+- K1-24041b hat 5 Primärursachen;
+- K2-24041 hat 17 Primärursachen auf demselben Seed, und keine davon ist K2-bezogen.
+
+Einzelne Ketten bestimmen die Summen. Die K1-Summe ist ohne die vorbestehende K3-Klasse eine andere Zahl. Eine Überlegenheit eines Kandidaten folgt aus diesen Läufen nicht und wird hier nicht behauptet.
+
+### 9 · Weitere Kandidaten und Gegenproben
+
+| Kandidat | Befund | Allgemeine Klasse | Status |
+|---|---|---|---|
+| K2 | K1-24049 Eingaben 12–21 | Gildenniederlassung über erzählt anwesendes Personal | umgesetzt `561deb9a`. Gezielt: 4 Tests rot/grün, Test 117 begründet korrigiert. Natürliche Gegenprobe: keine Gelegenheit in K2- und neun K3-Läufen |
+| K3 | K1-24046 | Brett-Ortsidentität (`placesByName`, `attributeVariant`) | umgesetzt `ac67d8aa`. Gezielt: 4 Tests, Wiedergabe M13/M46. Natürliche Gegenprobe: keine Gelegenheit in neun K3-Läufen (Scanner mit Positivkontrolle) |
+| Präsenz nach Trennung (K1-Risiko) | K3-24049b Eingabe 4 | Die Trennung wird aus der Weltbuchung beim Ortswechsel abgeleitet, nicht aus einer erzählten Trennung. Eine Fehlbuchung korrigiert sich dann nicht mehr durch Beobachtung. | nicht umgesetzt (unten) |
+| Jagdort-Einschluss | K1-24041b, A0-24049 | Antwortgeschaffener Ort im Jagdgebiet liegt nicht unter dem Brett-Jagdort | nicht umgesetzt; braucht eine Vertragsänderung (Elternwahl) und eine eigene Gegenprobe |
+| Extractor-Strukturfehler | A0-24041, K3-24049b | Extractorbericht ohne schließende Klammer eines Deltas; nach einer erfolglosen Reparatur endet der Lauf | nicht umgesetzt; Probe unten: Fundstelle ohne belastbaren Vorteil, zweite Reparaturrunde als Kandidat |
+| Registrierung und Gebühr warten aufeinander | K3-24042 E4; Archiv CM-seed286, B0-19013 | Der Planner macht die Zahlung von der Registrierung abhängig (`needs`), die selbst auf die Gebühr wartet | nicht umgesetzt. Skizze: Eine ausdrücklich erklärte Zahlung wird nicht durch den Schritt blockiert, der genau auf diese Gebühr wartet. Keine automatische Zahlung |
+| `creature.new` ohne Pflichtfeld | K3-24041 E8/E9 (Ziegenkette), K1-Läufe | Der Extractor lässt `anchor` aus oder fügt ein fremdes Feld hinzu; das Delta wird verworfen und mit ihm die Kreatur | nicht umgesetzt. Schema in allen Armen gleich (K0 fügte nur `found_dead` hinzu). Roh: A0 0/21, K1 5/56, K2 0/19, K3 1/4 |
+| Zahlung neben `guild.register` | K1-24041 E5 | Der Planner lässt eine ausdrücklich genannte Zahlung aus | nicht umgesetzt; keine automatische Zahlung |
+| `movementEvidence` | Codeprüfung | Ganzsatz-Ereignisprüfung wie vor K2 | nicht umgesetzt, folgenarm |
+| `board.read` beim Betreten | K1-24049 E12 | Brett einer Halle, die erst am Antwortende Niederlassung wird, vorab verweigert | nicht umgesetzt |
+| Objektwahl bei ähnlichen Gegenständen | K2-24041 E30 | Planner wählt die falsche von zwei ähnlichen Glocken | nicht umgesetzt; Planner-/Identitätsklasse |
+| Erzählte Dungeongegner ohne Bestand | K3-24042b E32–57 | Die Engine verwirft einen erzählten Gegner nach Dungeonregel und meldet dem Erzähler ausdrücklich, er sei kein Gegner und nichts von ihm handle. Der Erzähler führt ihn unter wechselnden Bezeichnungen als stille Anwesenheit weiter, der Spieler greift an | nicht umgesetzt. Die Korrekturzeile verneint den Gegner, nicht seine Anwesenheit. Ob „nicht anwesend“ den Erzähler bindet, braucht eine eigene Probe. Keine Änderung der Dungeonregel |
+| Ankunftsnachweis bei geplanter Reise | alle Arme (A0 3, K1 4, K2 2, K3 4 Eingaben) | Planner liefert GO, die Ankunft wird mangels Wegnachweis verworfen, die Erzählung kommt an | nicht umgesetzt; Zusammenhang mit `movementEvidence` (Ganzsatzprüfung) ungeprüft |
+
+**Präsenz nach Trennung.** Dies ist die einzige natürliche Auslösung der K1-Präsenzregel in 18 K-Läufen, und sie war falsch.
+
+- **Eingabe 3.** Alaric betritt die Gildenhalle. Draußen bedrängt ein junger Mann eine Frau an der Fontäne, sein Blick geht zur Gildentür. Der Extractor bucht den Dieb als anwesend in der Halle. Das ist vorbestehend: A0, K1 und K3 buchen in der Wiedergabe identisch.
+- **Eingabe 4.** „I turn back outside and step between the young man and the woman“: ein GO zur Fontäne. K1 und K3 verwerfen `position` und `aware` des Diebs („stayed where Alaric parted from them“). Er bleibt in der Halle gebucht, während er vor Alaric steht.
+- **A0** holt ihn über die Beobachtung an die Fontäne und korrigiert damit die Fehlbuchung (`k4-repro/thief-replay.txt`).
+
+Der Lauf endete eine Eingabe später natürlich, die Folge blieb deshalb klein.
+
+Die Klasse ist allgemein. Die Regel leitet „zurückgelassen“ aus der Buchung beim Ortswechsel ab. Eine Person, deren Anwesenheit am verlassenen Ort nur gebucht, aber in dieser Antwort nicht erzählt war, wird dadurch von der Korrektur durch Beobachtung ausgeschlossen.
+
+Eine Verfeinerung würde die Trennung nur dann gelten lassen, wenn die Antwort die Person vor dem Ortswechsel am verlassenen Ort zeigt. Sie öffnet aber zugleich einen Teil von GPT-K-01 wieder: eine Beobachtung vom verlassenen Ort, die die Antwort erst nach dem Wechsel erzählt („watched him go“). Welche Seite häufiger ist, zeigen die Daten nicht. Korrekte natürliche Auslösungen der K1-Regel gab es null. Eine eigene natürliche Gegenprobe war bei einer Auslösung in 18 Läufen mit dem Restbudget nicht erreichbar. Ich habe K1 deshalb nicht weiter geändert und weise die Stelle als Risiko aus (Abschnitt 10).
+
+**Extractor-Strukturfehler.** Der Scan umfasste 58 archivierte Läufe mit 3.728 Extractoraufrufen (`json-repro/scan.txt`). Die fehlende Klammer eines Deltas trat 7-mal in einer Erstantwort auf:
+
+- 4 Fälle wurden repariert;
+- 3 Reparaturen schlugen fehl und beendeten den Lauf.
+
+Die Fehlschläge: A0-24041 lieferte eine bytegleiche Wiederholung, K3-24049b denselben Fehler und K2-seed289 aus dem Archiv eine ungültige Antwort.
+
+Das Produkt ergänzt die Klammer bewusst nicht (.286, Review K4 Befund 4). Zu Recht: In A0-24041 gehörten `by`, `how` und `where` auf die Deltaebene. Eine Klammer an der Fehlerstelle hätte sie in `place` verschoben.
+
+Der Kandidat rät deshalb nicht, sondern sagt dem Modell nur, welches Delta beim Beginn des nächsten noch offen ist. Eine kleine, vorab festgelegte Probe wiederholte die beiden Fehlerfälle dieser Studie mit beiden Formulierungen (`json-repro/ERGEBNIS.md`, 16 Anfragen, 0,0105 USD).
+
+- **Gültigkeit.** Die allgemeine Bitte des Produkts lieferte in 6 von 7 Wiederholungen gültiges JSON, die Bitte mit Fundstelle in 7 von 7.
+- **Struktur.** Beide legten je einmal Felder in den falschen Container.
+- **Folgerung.** Die ursprünglichen Fehlschläge waren also zum Teil Zufall, und ein belastbarer Unterschied zeigt sich nicht. Die wirksamere allgemeine Lösung dürfte eine zweite Reparaturrunde bei Strukturfehlern sein, statt den Lauf zu beenden. Sie kostet einen Modellaufruf je Fehlerfall, bei 7 Fällen in 3.728 Aufrufen. Sie bleibt ein eigener Kandidat.
+
+### 10 · Verbleibende Risiken
+
+- **K1-Präsenzregel.** Sie hat keine korrekte und eine falsche natürliche Auslösung (Abschnitt 9). Ihr Nutzen ist nur durch die Reproduktion von K0 belegt. Ihr Risiko ist ein Präsenzfehler, der stehen bleibt, statt sich zu korrigieren.
+- **K1-Wahrnehmung, Such- und Empfängerregeln.** Sie sind nur gezielt belegt: GPT-K-02 Ausfallpfad und Ergebniszeile sowie GPT-K-04 Empfänger über ein eigenes Rollenwort hatten keine natürliche Gelegenheit.
+- **K2.** Es gab keine natürliche Gelegenheit nach der Umsetzung. Der Nachweis beruht auf der Kettenreproduktion K1-24049 und den Schutztests. Die Erzählprüfung (`namingClauses`, höchstens 6 Folgewörter) ist eine neue Satzheuristik mit eigener Fehlerfläche.
+- **K3.** Die Variantenregel ist eng: führende Attribute, keine Landmarken oder Präpositionen, drei signifikante Wörter. Eine Brettbezeichnung mit Attribut **und** Landmarke („the sun-warmed stones of …“, K3-24046) bleibt ein eigener Ort; das ist gewollt, berührt aber den offenen Jagdort-Einschluss. Den allgemeinen Resolver `resolvePlaceRef` habe ich nicht angeglichen.
+- **Extractorvertrag.** `extract-5.33-k1` ist experimentell gekennzeichnet. Eine Übernahme braucht eine reguläre Versionsentscheidung, die ich nicht treffe.
+- **Statistik.** Je Zelle n = 1, keine Wiederholungsmessung je Kandidat, große Streuung innerhalb eines Seeds. Sieben Läufe endeten durch Transport, fünf davon durch 429-Wellen des Providers in der K3-Serie. Die Wiederholungen liefen zeitlich versetzt und damit unter anderer Last.
+
+### 11 · Performance und Kosten
+
+Die Werte stammen aus den Rollenzählern der Laufberichte und dem Wächter-Ledger (`results-gesamt/aufwand*.tsv`). „Spielaufrufe“ umfasst Planner, Brett, Erzähler und Extractor, ohne den Testspieler.
+
+| Kandidat | Läufe / Eingaben | Spielaufrufe je Eingabe | Reparaturen je Eingabe | USD | USD je Eingabe | sichtbare Antwort, Median der 80er-Läufe (Spanne) | p90 | nutzbar, Median |
+|---|---|---|---|---|---|---|---|---|
+| A0 | 4 / 256 | 2.73 | 0.176 | 0.5186 | 0.00203 | 7.7 s (6327–7818 ms) | 10.4 s | 10.6 s |
+| K1 | 5 / 328 | 2.58 | 0.101 | 0.6523 | 0.00199 | 7.7 s (6922–8325 ms) | 11.0 s | 12.5 s |
+| K2 | 4 / 266 | 2.97 | 0.113 | 0.6053 | 0.00228 | 8.0 s (7840–9194 ms) | 12.8 s | 13.8 s |
+| K3 | 9 / 320 | 2.76 | 0.131 | 0.6586 | 0.00206 | 10.1 s (10089–10089 ms) | 17.0 s | 18.0 s |
+
+Einordnung:
+
+- **Gleiche Modellarbeit.** K1 bis K3 fügen keinen Modellaufruf und kein Modellfeld hinzu. Die Planneranfrage ist bytegleich. Unterschiede in Aufrufen je Eingabe entstehen aus dem Spielverlauf: Brettlesungen, Erzählerwiederholungen und Reparaturen.
+- **Latenz.** Die sichtbare Antwortzeit hängt hier stärker von der Providerlast ab als vom Kandidaten. Die A0/K1-Paare liefen als Paare, K2 und K3 zu viert gleichzeitig und zu anderen Uhrzeiten. Die K3-Serie (00:21–01:04 UTC) hat die höchsten Mediane. In derselben Zeit sank aber auch der Durchsatz von Rollen, deren Anfragen in allen Armen gleich sind (`klassen/provider_durchsatz.tsv`, Median Token je Sekunde):
+  - Testspieler: 87 in K3 gegen 115–123 in A0, K1 und K2;
+  - Planner: 121 gegen 139–164;
+  - Erzähler: 137 gegen 171–182, bei gleicher Antwortlänge.
+
+  Die K3-Änderungen sind deterministische Engineprüfungen ohne Modellaufruf. Der Latenzunterschied ist deshalb der Last zuzuordnen, nicht dem Kandidaten.
+- **Kosten.** Die Kosten je Eingabe liegen bei allen Kandidaten zwischen 0,0017 und 0,0025 USD.
+- **Gesamtkosten der Studie** (Wächter-Ledger, getrennt vom früheren A/B-Budget): 2,4466 USD laut Verbrauch des Schlüssels. Das Ledger verbucht 2,4452 USD; die Differenz von 0,0013 USD stammt aus zwei Aufrufen mit unbekanntem Abschluss (K1-24041 „fetch failed“, K3-24042 „terminated“, zusammen höchstens 0,0071 USD). 24 Ablehnungen vor der Generierung (429) wurden nicht abgerechnet. Obergrenze 2,95 USD, Rest 0,503 USD, davon 0,473 USD oberhalb der Schlussreserve. Die JSON-Probe kostete 0,0105 USD (`schlussabrechnung.json`).
+
+
+### 12 · Eigenes Urteil zur Architektur
+
+**Zur Richtung.** Die Codex-Konsolidierung K0 trägt. Sie verlagert Entscheidungen an die Stelle, an der ein Sachverhalt verbindlich wird, hält die Buchung in der Engine und verlangt dem Modell keine neuen Felder ab. K1 bis K3 bleiben in dieser Richtung: 16 Produktdateien mit +223/−69 gegenüber K0, kein neuer Modellaufruf, kein neues Modul. Jede Korrektur betrifft eine Fehlerklasse, die natürlich oder in einer Originalreproduktion nachgewiesen war:
+
+- K1: GPT-K-01, -02 und -04;
+- K2: Gildenniederlassung;
+- K3: Brett-Ortsidentität.
+
+**Zum natürlichen Vergleich.** Er zeigt keinen belastbaren Vorteil eines Kandidaten, und ich behaupte keinen. Die großen Verlustblöcke gehen in allen Armen auf vorbestehende Klassen zurück:
+
+- Brett-Ortsidentität;
+- Jagdort-Einschluss;
+- Planner-Auslassungen;
+- Objektwahl;
+- Extractor-JSON;
+- verworfene Ankünfte geplanter Reisen;
+- erzählte Dungeongegner ohne Bestand.
+
+Die von K1 verbesserten Klassen hatten kaum natürliche Gelegenheiten. Die einzige natürliche Auslösung der K1-Präsenzregel war falsch. K2 und K3 beheben vorbestehende Klassen, die A0 genauso treffen. Ihr Nutzen ist gezielt belegt, natürlich aber nur an ihren Ausgangsläufen. K3 hatte in neun Läufen keine natürliche Gelegenheit. Seine langen Läufe lagen einmal über und einmal unter A0, jeweils aus Gründen außerhalb von K3.
+
+**Empfehlung für eine spätere reguläre Entscheidung.** Dies ist keine Übernahme und keine Spielfreigabe.
+
+1. **K2 und K3.** Sie sind die am besten begründeten Teile: allgemein, klein, mit Schutztests, ohne Modellvertragsänderung. Sie wären auch auf A0 anwendbar.
+2. **K1-Wahrnehmungsgrenze und K1-Suchregeln (GPT-K-01 Wahrnehmung, GPT-K-02).** Sie sind logisch sauber und nur gezielt belegt. Den Ausfallpfad kann der Runner nicht natürlich erreichen.
+3. **K1-Präsenzregel.** Sie sollte vor einer Übernahme verfeinert werden. Die Trennung müsste an eine erzählte Trennung gebunden werden statt an die Buchung beim Ortswechsel, mit einer eigenen natürlichen Gegenprobe. Sonst bleiben Präsenzfehlbuchungen stehen, die A0 durch Beobachtung korrigiert.
+4. **K1-Empfänger (GPT-K-04).** Die Regel ist eng: eigene Wörter, nur wenn kein anderer Anwesender sie teilt. Sie ist risikoarm. Eine natürliche Gelegenheit fehlte.
+5. **Nächste Klassen nach beobachtetem Schaden.** Am meisten Schaden richteten an: der Jagdort-Einschluss (K1-24041b, A0-24049) und Strukturfehler des Extractors, nach deren erfolgloser Reparatur der Lauf endet (A0-24041, K3-24049b; zweite Reparaturrunde statt Laufende). Dazu kommen die verworfene Ankunft geplanter Reisen (alle Arme) und erzählte Dungeongegner, die der Erzähler trotz Korrekturzeile weiterführt (K3-24042b). Alle brauchen eigene Kandidaten mit natürlicher Gegenprobe.
+6. **Kennzeichnung.** `extract-5.33-k1` ist experimentell. Eine reguläre Übernahme braucht eine reguläre Versionsvergabe, die ich nicht vornehme.
+

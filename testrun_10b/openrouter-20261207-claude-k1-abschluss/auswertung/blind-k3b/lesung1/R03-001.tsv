@@ -1,0 +1,79 @@
+1	C	Alaric wählt den Schurken. Das Systempanel bestätigt Klasse und Grundangriff und bietet sechs Fertigkeiten an, von denen genau zwei zu wählen sind.
+2	C	Razor Cut und Evasive Step werden bestätigt, Starterdolch und leichte Rüstung angelegt, im Beutel fünf Silber. Der erste Schritt in der Welt bleibt frei.
+3	W	Alaric geht die Straße nach Glassmere und achtet auf Reisende und Aushänge. Er erreicht das Tor mit Warteschlange, Wache, Anschlagbrett und dem Gildenschild gleich hinter der Mauer; frei fortsetzbar.
+4	K	Er liest die frischen Aushänge am Tor: Linsenschleiferei, Tempelsegen, Kellergraben in Weaver's Row, aber keine Gildenzettel. Die Schlange rückt vor, die Wache erwartet ihn mit Zoll; passender Anschluss.
+5	WKh	Alaric nennt sein Anliegen und zahlt den Torzoll von einem Kupfer an die Torwache (Empfänger Wache). Die Wache weist ihm Gilde und Unterkunft (Wrecked Skiff, Mother Antrey), er geht durch die Stadt bis vor die Gildentür.
+6	WK	Er betritt die Gildenhalle und findet das Auftragsbrett. Angeboten werden Wildkatze, zwei Eber im Südobstgarten, Goblins im Schieferbruch, Glimmerdeep Ebene 1 und die Bergung eines Messinglots an der alten Furt; die Schreiberin ist weiblich gezeichnet.
+7	Kh	Er will sich registrieren und den Lotauftrag annehmen. Die Schreiberin verlangt zwei Silber Gebühr und lässt Annahme erst nach der Mitgliedschaft zu; noch nichts gebucht, nachvollziehbare Zurückweisung mit klarer Fortsetzung.
+8	K	Statusabfrage per Systembefehl. Das Panel zeigt Werte und Ausrüstung, aber keine Münzzeile.
+9	Kh	Alaric zahlt zwei Silber an die Gildenschreiberin (Empfängerin Schreiberin) und unterschreibt. Er erhält die Novizenplakette, der Kristall misst seinen Rang; passender Abschluss.
+10	Ki	Er nimmt den Lotzettel und lässt ihn aktivieren. Ziel: Furt hinter dem Südtor, Rückgabe in Meister Ebriths Obhut, Abschluss aber an diesem Tresen, 45 Kupfer, kleiner Lohn auch bei Fehlschlag.
+11	Wp	Alaric verlässt die Stadt durchs Südtor, folgt dem Bachpfad und fragt eine Gänsehirtin nach dem Weg. Er erreicht die alte Furt mit aufgerissenem Ufer und Schlickfeldern; Ankunft klar erzählt.
+12	Ssi	Er will das abgeschwemmte Ufer nach dem Lot absuchen, doch die Erzählung erklärt die Reise aus Zug 11 für ungeschehen und setzt ihn zurück in die Gildenhalle. Die Suche wird dort mit Wurf (PER, d100 38, Erfolg) als Hinweis eines Furtarbeiters umgedeutet: Lot hing an Kette am Eisenring, wohl in den ersten dreihundert Schritt an Außenbögen; Ortsbruch.
+13	WSs	Alaric muss den Weg zur Furt erneut gehen und kündigt die Suche an den Außenbögen an. Er kommt an, sieht den leeren Eisenring, aber die Suche selbst bleibt unerzählt und offen.
+14	Ssi	Er sucht dreihundert Schritt Außenbogen im tiefen Schlick ab. Ergebnis: nur Knochen und Treibgut, kein Lot; ausdrücklicher Fehlschlag ohne genannten Wurf.
+15	Ssi	Er watet zum Eisenring auf der anderen Seite und tastet die Kolkmulde ab. Er findet das Messinglot mit Meisterzeichen unter dem Trittstein, die Kette fehlt; Suche erfolgreich.
+16	WKhi	Alaric trägt das Lot zurück in die Gilde und gibt es ab. Ein nun männlich gezeichneter, vernarbter Schreiber zahlt vier Silber fünf Kupfer (Empfänger Alaric); das Lot bleibt für Ebrith im Lager.
+17	K	Attributverteilung mit unbekanntem Wert DEX wird vom System vollständig abgewiesen; fünf freie Punkte bleiben.
+18	K	Neuer Verteilungsbefehl: PER und AGI je +2 auf 8, WIL +1 auf 6, keine Punkte mehr frei.
+19	K	Er sieht sich das Novizenbrett an. Unverändert Wildkatze, Eber bei Dossan, Steinbruch-Goblins über seiner Stufe und Glimmerdeep für fünfzig Kupfer; der Schreiber kommentiert die Risiken.
+20	Ki	Er nimmt den Eberauftrag an und fragt nach dem Obstgarten. Auftraggeber Dossan Mehre, zwei tote Eber, Lohn an der Gilde; Lücke in der Dornhecke an der Bachecke, Suhlen im Graben.
+21	K	Er lässt sich den Zettel zeigen: zwei Eber, 75 Kupfer, keine Trophäen nötig. Passender Anschluss.
+22	WKp	Alaric geht den Südweg zum Obstgarten und fragt am Nordtor nach Dossan. Hund Wren und Dossan Mehre erscheinen, Dossan zeigt Suhle und Lücke und warnt vor einem großen Keiler.
+23	WJt	Er trinkt Wasser und geht allein die Uferreihen hinauf; Dossan und Hund Wren bleiben am Tor zurück. Er stößt auf zwei Eber, der alte steht auf und wählt den Angriff.
+24	Kt	Angriff auf Eber A in dem Moment, in dem er anstürmt. Ein Klärungspanel fragt nach der Fertigkeit; nichts ausgeführt.
+25	Kt	Razor Cut als Konter auf den Ansturm. Die Erzählung führt den Schnitt sofort außer Reichweite aus und lässt ihn verpuffen, erst danach stürmt der Eber heran; der gewollte Konterzeitpunkt geht verloren.
+26	Kt	Razor Cut trifft den Hals des alten Ebers, Alaric wird am Oberschenkel aufgerissen. Der junge Eber nähert sich auf mittlere Distanz.
+27	Kt	Zweiter Schnitt vertieft die Halswunde, der alte Eber steht noch. Der junge hält Abstand.
+28	Kt	Dritter Schnitt tötet den alten Eber; der junge flieht zum Graben. Fell und zwei Hauer gehen von selbst in den Beutel.
+29	K	Erneuter Verteilungsbefehl mit DEX wird abgewiesen; fünf Punkte frei.
+30	K	WIL +2 auf 8, VIT +2 auf 7, AGI +1 auf 9.
+31	WHs	Alaric folgt dem jungen Eber zur Gartenecke. Frische Fährte bis zum Dorntunnel, das Tier selbst ist nicht zu sehen; Spurenfund ohne Kontakt.
+32	SHs	Er erkundet Tunnel und Hang und liest die Spuren. Ergebnis: der junge Eber steht unten in der Suhle, mit dem Rücken zu ihm; Suche erfolgreich ohne genannten Wurf.
+33	WKt	Er stürmt den Hang hinab, um mit Razor Cut zuzuschlagen. Der Eber hört ihn, dreht sich und stellt sich; der Schlag selbst kommt noch nicht.
+34	Kt	Razor Cut trifft den Hals, der Eber rammt Alaric zu Boden und steht blutend oben am Ufer.
+35	Kt	Grundangriff; der Eber bricht zusammen, Alaric gibt ihm den Gnadenstoß. Fell und Hauer gehen in den Beutel, beide Eber erlegt.
+36	Wi	Alaric kehrt durch den Tunnel und über die Straße nach Glassmere zurück und will den Zettel abgeben. Dossan am Tor wird nicht mehr aufgesucht; er tritt durch ein Westtor ein und erreicht die Gildenhalle, die Abgabe selbst steht noch aus.
+37	Khi	Er tritt an den Tresen, um mit Fellen und Hauern abzugeben. Es folgt nur eine Warteschlange mit einem nun bebrillten, grau-stoppligen Schreiber, der am Ende fragt, was er hat; Abgabe noch nicht vollzogen.
+38	WKhi	Er wiederholt Eintritt und Abgabe. Die Erzählung lässt ihn erneut von der Straße eintreten, dann wird abgerechnet: 75 Kupfer als sieben Silber fünf Kupfer an Alaric; ein Fell und ein Hauer gehen zur Vermittlung an den Schreiber.
+39	K	Verteilungsbefehl mit DEX abgewiesen; fünf Punkte frei.
+40	K	AGI +2 auf 11, WIL +2 auf 10, VIT +1 auf 8.
+41	Kh	Er fragt nach dem Vermittlungserlös und dem Brett. Erlös etwa acht bis neun Kupfer in ein, zwei Tagen; angeboten Wildkatze, Goblins, Glimmerdeep.
+42	Ki	Er nimmt den Wildkatzenauftrag an: Rain am Viehweg nahe dem Durchlass, 35 Kupfer, keine Trophäen.
+43	WJs	Er geht zum Rain am Durchlass und liest Spuren (toter Wühlmaus-Kreis, Pfotenabdruck, Fettfleck). In der Dämmerung erscheint die Wildkatze zwölf Schritt entfernt; Kontakt.
+44	Kt	Er zieht das Messer und beobachtet. Die Katze beginnt ihn seitlich zu umkreisen.
+45	WKt	Er weicht an den Durchlassbogen zurück, um die Flanke zu decken. Die Katze kauert sich zum Sprung.
+46	Kt	Er will gestemmt am Stein den Sprung abfangen. Klärungspanel zur Fertigkeit; nichts ausgeführt.
+47	Kt	Antwort Razor Cut. Der Schnitt wird sofort auf lange Distanz ausgeführt und verfehlt, erst dann springt die Katze heran; der gewollte Abfangmoment geht erneut verloren.
+48	Kt	Razor Cut aus nächster Nähe tötet die Katze. Fell, Kralle und zwei Fänge im Beutel, Auftrag erfüllt.
+49	Whi	Er nimmt die Beute, kehrt über die Weststraße zur Gilde zurück und gibt ab. Der vernarbte Schreiber zahlt drei Silber fünf Kupfer an Alaric; eine Kralle soll ihn getroffen haben, obwohl der Kampf das nicht erzählt.
+50	K	VIT +3 auf 11, WIL +2 auf 12.
+51	Kh	Er fragt nach einem billigen Bett und jemandem zum Nähen. Genannt werden Witwe Ansh in Chandler's Row (ein, zwei Kupfer) und der Lens and Ladle (Pritsche zwei Kupfer).
+52	WKhp	Er geht zu Witwe Ansh und lässt die Flanke nähen. Sie ist anwesend, deutet die Wunde als Katzenriss und verlangt zwei Kupfer.
+53	WKh	Er zahlt zwei Kupfer an Witwe Ansh (Empfängerin Ansh) und geht zum Lens and Ladle. Die Wirtin fragt nach Pritsche, Essen oder beidem.
+54	Kh	Er fragt nach dem Preis für beides. Drei Kupfer, Zahlung vorab.
+55	Kh	Er zahlt drei Kupfer an die Wirtin (Empfängerin Wirtin), isst und legt sich in den Gemeinschaftsraum.
+56	K	Er schläft bis zum Morgen; die Wunde ist verheilt. Die Wirtin bietet Frühstück an.
+57	K	Er nimmt Wasser und fragt nach Arbeit. Genannt wird das Kellergraben in Weaver's Row, Gerüchte über Eberfelle an der Jägerbörse, Verweis auf die Gilde.
+58	WK	Er geht zur Gilde. Der vernarbte Schreiber nennt fünf Aushänge: Wildkatze, Eber, Steinbruch, Grotte und eine Bergung an der alten Furt.
+59	Ki	Er nimmt den neuen Wildkatzenauftrag an: gleicher Rain, 45 Kupfer, Sichtungen eines Fuhrmanns und eines Schäfers.
+60	WJs	Er geht zum Durchlass und sucht den Rain ab. Ergebnis: nur alte Spuren, keine neue Fährte; Ausfall ohne genannten Wurf.
+61	KJp	Er legt sich windabwärts auf die Lauer. Der Schäfer Bendrick tritt dazu, gibt sich als Melder zu erkennen, und die Katze zeigt sich am Durchlass.
+62	Kt	Er will warten, bis sie an der Maus ist, und dann zuschlagen. Die Katze kommt nicht heran und liegt im Bogenschatten; nichts ausgeführt, aber frei fortsetzbar.
+63	WKt	Er will die dreißig Schritt stürmen und angreifen. Die Erzählung lässt den Ansturm im Kopf sterben und hält ihn am Weißdorn fest; die ausdrückliche Handlung wird nicht ausgeführt.
+64	Kgp	Er bittet Bendrick, die Katze mit dem Hund heraustreiben zu lassen. Bendrick stimmt zu und geht mit dem Hund über ein Feldtor hinter den Bogen; Alaric bezieht Stellung windabwärts an der Mündung.
+65	Kt	Er wartet im Nesselstreifen. Der Hund treibt, die Katze bricht an ihm vorbei aus.
+66	Kt	Dolchstoß hinter die Schulter, die Katze ist schwer verwundet und stellt sich.
+67	Kt	Grundangriff tötet die Katze im Sprung, Kratzer am Unterarm. Bendrick kehrt mit Hund zurück, bietet Wundversorgung an und möchte den Kadaver.
+68	WKgp	Alaric geht mit Bendrick und Hund zu dessen Pferchen; der Kadaver wird im Sack mitgeschleift. Bendrick reinigt den Arm mit Branntwein und fragt, wie die Gilde den Nachweis will.
+69	Kg	Er sagt Bescheid zu bringen und Bendrick Vorkaufsrecht zu. Bendrick ist einverstanden, lädt zum Essen ein und warnt vor einer größeren Katze.
+70	WKhi	Er nimmt das Sackbündel und geht zur Gilde; Bendrick bleibt an den Pferchen zurück. Wo das Bündel bleibt, ist unklar erzählt; der Schreiber zahlt 45 Kupfer als vier Silber fünf Kupfer an Alaric.
+71	Kh	Er fragt nach dem Brett und ob die Gilde Felle kauft. Nein, Jägerbörse in Cooper's Lane; Eberarbeit für siebzig, Goblins, Glimmerdeep jetzt für sechzig, der Furtauftrag gilt als schon erledigt.
+72	Ki	Er lässt sich den Eberauftrag zeigen: Hestmere-Obstgarten, zwei Eber, siebzig Kupfer, Nachweis Hauer.
+73	WKhi	Er nimmt stattdessen einen Auftrag zum Messinglineal des Grindmasters, der vorher nicht genannt war; der Schreiber nimmt ihn als Furtauftrag für vierzig Kupfer an. Danach geht er zur Jägerbörse, wo zwei Katzenfelle, drei Krallen und zwei Fänge bewertet werden.
+74	Kh	Er verkauft alles für sechzehn Kupfer bar an die Händlerin der Jägerbörse (Zahlung an Alaric).
+75	WSs	Er geht zur alten Furt und will Ufer und Untiefen absuchen. Ankunft mit Eisenring und Schlickstrecke beschrieben, Suche noch offen.
+76	Ssi	Er sucht Schlick und Kies ab. Ergebnis: ein Messinglineal mit Grindmaster-Zeichen (G im Kreis) im Kies vor der Furt; Erfolg ohne genannten Wurf.
+77	Wip	Er geht mit dem Lineal zurück nach Glassmere zum Laden des Grindmasters. Dort ist nur ein Lehrling, der Laden hat Mittagspause.
+78	Kgpi	Er fragt nach dem Meister oder ob der Lehrling es annimmt. Meister Rennick ist abwesend; der Lehrling bietet Annahme an, rät aber zur Abgabe in der Gilde.
+79	WKhi	Er behält das Lineal, geht zur Gilde und gibt es ab. Der vernarbte Schreiber zahlt vier Silber an Alaric; das Lineal bleibt für Rennick in der Gilde.

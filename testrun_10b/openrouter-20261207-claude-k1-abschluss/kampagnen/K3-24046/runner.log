@@ -1,0 +1,30 @@
+[00:20:34] preflight: http://127.0.0.1:8792/r/K3-24046/api/v1/models offers 434 model(s), "z-ai/glm-5.3-flash" among them
+[00:20:35] player reasoning: reasoning_effort="low" (as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model)
+[00:20:35] run 20261208-002033Z-roadside_livelihood
+[00:20:35] guide roadside_livelihood, player llm (Rogue), seed 24046
+[00:20:35] OpenRouter fixed routing: provider wafer/us, fallbacks off; reasoning low on player + game roles
+[00:20:35] isolated instance /tmp/avereth-live-20261208-002033Z-roadside_livelihood-lSCEJ7
+[00:20:56] SillyTavern 1.19.1 on http://127.0.0.1:8923/ (21.6 s)
+[00:21:14] page open: custom z-ai/glm-5.3-flash, connected
+[00:21:30] campaign started in chat "Avereth Live 20261208-002033Z-roadside_livelihood"
+[00:21:30] LLM player reading pause: 2000 ms before each player decision after the first
+[00:21:31] turn 1: I choose the Rogue base class from the creation menu.
+[00:21:37] turn 2: I pick Razor Cut and Evasive Step from the Rogue pool.
+[00:21:43] turn 3: I set out along the road toward Glassmere and look for the Guild hall or any notice board as I enter…
+[00:22:03] turn 4: I walk downhill toward the market, watching for a Guild banner or notice board among the shopfronts.
+[00:22:18] turn 5: I approach the notice board on the Guild step and read the posted contracts.
+[00:22:42] turn 6: I go inside to the registration desk and pay the two silver to register with the Guild.
+[00:23:18] turn 7: "Yes — two silver for the registration," and I place the coins on the desk.
+[00:23:35] turn 8: I take the plate and walk over to the members' board on the near wall to read the contracts.
+[00:23:58] turn 9: I take the 'Adder on the Mill Road Verge' slip to the main counter and tell the clerk I want to acce…
+[00:24:18] turn 10: "Nothing else — I'm off to earn my thirty-five." I tuck the slip away and head east along the mill r…
+[00:24:45] turn 11: I search the tussock grass in the hollows near the scuffed patch and blackish smear for the adder, k…
+[00:25:11] turn 12: I keep my eyes on the adder and drive my blade into it from a full stride away, aiming just behind t…
+[00:25:31] turn 13: I move in carefully toward the adder, closing the gap to engaged range while it's still unaware.
+[00:25:55] turn 14: I strike now, driving my blade down just behind the adder's head while it's still unaware.
+[00:26:15] turn 15: I step up to the adder and drive my blade down just behind its head while it's still unaware.
+[00:26:36] turn 16: I collect the adder's loot and head back to the Guild hall in Glassmere to turn in the Adder on the …
+[00:26:59] player stops: player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent.
+[00:27:01] time: 6 min in all, 16 turns, 18 s per turn (game 16 s, player 2 s)
+[00:27:01] result: harness (player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent.); milestones 1/2; profile unchanged: true; secret scan: clean
+[00:27:01] run folder: /home/user/k1lab/runs/K3-24046/20261208-002033Z-roadside_livelihood

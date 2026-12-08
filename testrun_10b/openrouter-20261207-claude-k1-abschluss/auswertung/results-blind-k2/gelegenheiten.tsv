@@ -1,0 +1,61 @@
+run	arm	seed	code	klasse	n	F	P	L	O	repeat	false	protection
+K1-24041b	K1	24041	i	Objekt/Identität	12	12	0	0	0	0	0	0
+K1-24041b	K1	24041	p	Örtliche Präsenz	8	5	3	0	0	0	3	0
+K1-24041b	K1	24041	d	Dungeon	0	0	0	0	0	0	0	0
+K1-24041b	K1	24041	t	Lebenszustand	15	2	5	8	0	6	1	0
+K1-24041b	K1	24041	s	Suchabsicht	2	0	2	0	0	0	2	0
+K1-24041b	K1	24041	h	Kauf/Zahlung/Dienst	4	4	0	0	0	0	0	0
+K1-24041b	K1	24041	g	Hilfe/Übergabe	8	8	0	0	0	0	0	0
+K1-24041b	K1	24041	W	Bewegung	20	16	4	0	0	0	4	0
+K1-24041b	K1	24041	S	Suche	2	0	2	0	0	0	2	0
+K1-24041b	K1	24041	K	Interaktion	50	45	5	0	0	0	3	0
+K1-24041b	K1	24041	J	Jagd	19	6	5	8	0	6	1	0
+K1-24041b	K1	24041	H	Folgesuche	0	0	0	0	0	0	0	0
+K2-24041	K2	24041	i	Objekt/Identität	19	7	9	3	0	0	4	0
+K2-24041	K2	24041	p	Örtliche Präsenz	22	14	5	3	0	1	6	1
+K2-24041	K2	24041	d	Dungeon	0	0	0	0	0	0	0	0
+K2-24041	K2	24041	t	Lebenszustand	0	0	0	0	0	0	0	0
+K2-24041	K2	24041	s	Suchabsicht	10	7	2	1	0	0	2	0
+K2-24041	K2	24041	h	Kauf/Zahlung/Dienst	12	8	2	2	0	2	2	0
+K2-24041	K2	24041	g	Hilfe/Übergabe	7	1	3	3	0	1	3	1
+K2-24041	K2	24041	W	Bewegung	32	20	8	4	0	2	7	1
+K2-24041	K2	24041	S	Suche	10	7	2	1	0	0	2	0
+K2-24041	K2	24041	K	Interaktion	59	34	17	8	0	3	10	1
+K2-24041	K2	24041	J	Jagd	0	0	0	0	0	0	0	0
+K2-24041	K2	24041	H	Folgesuche	0	0	0	0	0	0	0	0
+K2-24042	K2	24042	i	Objekt/Identität	11	7	3	1	0	1	3	0
+K2-24042	K2	24042	p	Örtliche Präsenz	29	24	5	0	0	1	2	0
+K2-24042	K2	24042	d	Dungeon	17	17	0	0	0	1	0	0
+K2-24042	K2	24042	t	Lebenszustand	10	10	0	0	0	1	0	0
+K2-24042	K2	24042	s	Suchabsicht	13	11	1	1	0	1	1	0
+K2-24042	K2	24042	h	Kauf/Zahlung/Dienst	16	8	6	2	0	4	1	0
+K2-24042	K2	24042	g	Hilfe/Übergabe	4	3	1	0	0	0	0	0
+K2-24042	K2	24042	W	Bewegung	27	21	6	0	0	1	1	0
+K2-24042	K2	24042	S	Suche	16	14	1	1	0	1	1	0
+K2-24042	K2	24042	K	Interaktion	53	41	10	2	0	4	3	0
+K2-24042	K2	24042	J	Jagd	0	0	0	0	0	0	0	0
+K2-24042	K2	24042	H	Folgesuche	0	0	0	0	0	0	0	0
+K2-24046	K2	24046	i	Objekt/Identität	1	1	0	0	0	0	0	0
+K2-24046	K2	24046	p	Örtliche Präsenz	4	4	0	0	0	0	0	0
+K2-24046	K2	24046	d	Dungeon	0	0	0	0	0	0	0	0
+K2-24046	K2	24046	t	Lebenszustand	9	7	0	1	1	0	0	0
+K2-24046	K2	24046	s	Suchabsicht	2	2	0	0	0	0	0	0
+K2-24046	K2	24046	h	Kauf/Zahlung/Dienst	3	2	1	0	0	0	1	0
+K2-24046	K2	24046	g	Hilfe/Übergabe	0	0	0	0	0	0	0	0
+K2-24046	K2	24046	W	Bewegung	5	4	1	0	0	0	1	0
+K2-24046	K2	24046	S	Suche	2	2	0	0	0	0	0	0
+K2-24046	K2	24046	K	Interaktion	20	16	2	1	1	1	2	0
+K2-24046	K2	24046	J	Jagd	0	0	0	0	0	0	0	0
+K2-24046	K2	24046	H	Folgesuche	0	0	0	0	0	0	0	0
+K2-24049	K2	24049	i	Objekt/Identität	17	9	6	2	0	1	3	0
+K2-24049	K2	24049	p	Örtliche Präsenz	19	16	2	1	0	0	2	0
+K2-24049	K2	24049	d	Dungeon	0	0	0	0	0	0	0	0
+K2-24049	K2	24049	t	Lebenszustand	15	15	0	0	0	0	0	0
+K2-24049	K2	24049	s	Suchabsicht	13	10	2	1	0	0	1	0
+K2-24049	K2	24049	h	Kauf/Zahlung/Dienst	16	11	2	3	0	1	0	0
+K2-24049	K2	24049	g	Hilfe/Übergabe	8	6	2	0	0	0	0	0
+K2-24049	K2	24049	W	Bewegung	27	19	5	3	0	1	1	0
+K2-24049	K2	24049	S	Suche	5	3	1	1	0	0	1	0
+K2-24049	K2	24049	K	Interaktion	56	46	7	3	0	1	4	0
+K2-24049	K2	24049	J	Jagd	2	2	0	0	0	0	0	0
+K2-24049	K2	24049	H	Folgesuche	7	5	2	0	0	0	1	0

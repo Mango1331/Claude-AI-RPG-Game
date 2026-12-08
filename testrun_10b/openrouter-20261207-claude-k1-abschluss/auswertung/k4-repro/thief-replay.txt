@@ -1,0 +1,28 @@
+# Freie Wiedergabe K3-24049b Eingaben 3 (M6) und 4 (M8) mit den archivierten Antworten, ohne Modellaufrufe
+== A0 851f6278
+M6 scene=loc.glassmere.guild_hall · npc.thief@loc.glassmere.guild_hall (present)
+  scene.entered {"id":"npc.thief","band":null}
+  entity.updated {"id":"npc.thief","set":{"at":"loc.glassmere.guild_hall"}}
+M8 scene=loc.glassmere.fountain_square_glassmere · npc.thief@loc.glassmere.fountain_square_glassmere (present) · npc.woman_satchel@? (present)
+  scene.entered {"id":"npc.woman_satchel","band":"ENGAGED"}
+  scene.entered {"id":"npc.carter","band":"SHORT"}
+  scene.entered {"id":"npc.thief","band":null}
+  entity.updated {"id":"npc.thief","set":{"at":"loc.glassmere.fountain_square_glassmere"}}
+== K1 3eed710d
+M6 scene=loc.glassmere.guild_hall · npc.thief@loc.glassmere.guild_hall (present)
+  scene.entered {"id":"npc.thief","band":null}
+  entity.updated {"id":"npc.thief","set":{"at":"loc.glassmere.guild_hall"}}
+M8 scene=loc.glassmere.fountain_square_glassmere · npc.thief@loc.glassmere.guild_hall · npc.woman_satchel@? (present)
+  REJ npc_presence position npc.thief npc.thief stayed where Alaric parted from them in this reply; an observation does not bring them here, only a reported arrival or entry.
+  REJ npc_presence aware npc.thief npc.thief stayed where Alaric parted from them in this reply; an observation does not bring them here, only a reported arrival or entry.
+  scene.entered {"id":"npc.woman_satchel","band":"ENGAGED"}
+  scene.entered {"id":"npc.carter","band":"SHORT"}
+== K3 ac67d8aa
+M6 scene=loc.glassmere.guild_hall · npc.thief@loc.glassmere.guild_hall (present)
+  scene.entered {"id":"npc.thief","band":null}
+  entity.updated {"id":"npc.thief","set":{"at":"loc.glassmere.guild_hall"}}
+M8 scene=loc.glassmere.fountain_square_glassmere · npc.thief@loc.glassmere.guild_hall · npc.woman_satchel@? (present)
+  REJ npc_presence position npc.thief npc.thief stayed where Alaric parted from them in this reply; an observation does not bring them here, only a reported arrival or entry.
+  REJ npc_presence aware npc.thief npc.thief stayed where Alaric parted from them in this reply; an observation does not bring them here, only a reported arrival or entry.
+  scene.entered {"id":"npc.woman_satchel","band":"ENGAGED"}
+  scene.entered {"id":"npc.carter","band":"SHORT"}

@@ -1,0 +1,20 @@
+[00:28:33] preflight: http://127.0.0.1:8792/r/K3-24049b/api/v1/models offers 434 model(s), "z-ai/glm-5.3-flash" among them
+[00:28:34] player reasoning: reasoning_effort="low" (as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model)
+[00:28:34] run 20261208-002833Z-roadside_livelihood
+[00:28:34] guide roadside_livelihood, player llm (Warrior), seed 24049
+[00:28:34] OpenRouter fixed routing: provider wafer/us, fallbacks off; reasoning low on player + game roles
+[00:28:34] isolated instance /tmp/avereth-live-20261208-002833Z-roadside_livelihood-6gnl7M
+[00:28:50] SillyTavern 1.19.1 on http://127.0.0.1:8927/ (16.6 s)
+[00:29:00] page open: custom z-ai/glm-5.3-flash, connected
+[00:29:13] campaign started in chat "Avereth Live 20261208-002833Z-roadside_livelihood"
+[00:29:13] LLM player reading pause: 2000 ms before each player decision after the first
+[00:29:14] turn 1: I choose the Warrior base class.
+[00:29:20] turn 2: I pick Heavy Slash and Guard as my two starter skills.
+[00:29:28] turn 3: I walk into Glassmere and head toward the town center, looking for the Adventurers' Guild or anyone …
+[00:30:17] turn 4: I turn back outside and step between the young man and the woman, hand on my sword hilt but not draw…
+[00:30:54] turn 5: I stay between him and the woman, sword hand steady. "Your name's known, boy. Walk away now or the w…
+[00:31:21] turn 5: failed Extractor remains blocked in ST; stopping without another game input
+[00:31:21] stopped: turn 5: the World Extractor failed after story message 10; its world changes were not committed (report is not valid JSON)
+[00:31:23] time: 3 min in all, 5 turns, 24 s per turn (game 21 s, player 3 s)
+[00:31:23] result: extractor_failed (turn 5: the World Extractor failed after story message 10; its world changes were not committed (report is not valid JSON)); milestones 1/2; profile unchanged: true; secret scan: clean
+[00:31:23] run folder: /home/user/k1lab/runs/K3-24049b/20261208-002833Z-roadside_livelihood

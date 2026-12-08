@@ -24,7 +24,8 @@ for key in sys.argv[1:]:
     known = [f'public roadside verge outside {start.group(1)}'] if start else []
     k2 = {'guild_branch_refused': 0, 'not_at_hall_refused': 0, 'branch_established': 0}
     k3 = {'variant_places': [], 'population_refusals_on_variant': 0}
-    t = 0; variants = set()
+    t = 0; variants = set(); places = {}
+    if start: places['loc.' + start.group(1).lower() + '.verge'] = known[0]
     for m in msgs:
         if m.get('is_user'): t += 1
         r = (m.get('extra') or {}).get('avereth') or {}
@@ -34,6 +35,12 @@ for key in sys.argv[1:]:
                 p = d['place']
                 if p.get('by') == 'guild' and any(variant(n, p['name']) for n in known): variants.add(p['id']); k3['variant_places'].append((t, p['name']))
                 known.append(p['name'])
+            if e.get('t') == 'quest.created' and (d.get('quest') or {}).get('hunt'):
+                q = d['quest']; at = q['hunt']['at']
+                where = next((o.get('where') for o in q.get('objectives') or [] if o.get('verb') == 'DEFEAT'), None)
+                pname = places.get(at)
+                if where and pname and lab(pname) != lab(where): k3.setdefault('variant_resolved', []).append((t, where, pname))
+            if e.get('t') == 'place.created': places[d['place']['id']] = d['place']['name']
             if e.get('t') == 'place.updated' and 'guild_hall' in json.dumps(d.get('set', {})): k2['branch_established'] += 1
             if e.get('t') == 'cmd.resolved' and 'not at a Guild hall' in json.dumps(d): k2['not_at_hall_refused'] += 1
             if 'reject' in e.get('t', ''):

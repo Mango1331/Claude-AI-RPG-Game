@@ -13,6 +13,7 @@
 | [User23 .283](user-20261202-141141-283/README.md) | READY-Anzeige und Performance; [Restabnahme](user-20261202-141141-283/KORREKTUR_R1_S14.md#gpt-restabnahme) |
 | [User22 .277](user-20261130-195255-277/README.md) · [User21 .276](user-20261130-143042-276/README.md) | Frühere persönliche Tests |
 | [Codex-Konsolidierung .287 · Zwischenstand](openrouter-20261207-codex-konsolidierung/README.md) | Vier Originalverläufe, 29 Eingaben, technische Abnahme und Übergabe · [Forschungsbericht](../recherche/AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md) |
+| [Claude-Fortsetzung K1–K3 .287 · Abschlussvergleich](openrouter-20261207-claude-k1-abschluss/README.md) | 22 KI-geführte Originalverläufe A0/K1/K2/K3 auf vier Seedpaaren, Blindlesung, technische Abnahme, keine Übernahme · [Forschungsbericht](../recherche/AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md#claude-fortsetzung-k1k3-technische-abnahme-und-natürlicher-abschlussvergleich) |
 | [Codex-A/B-Vergleich .287](openrouter-20261207-codex-ab-architektur/README.md) | KI-geführte Ausgangskampagnen, optimierte Gegenproben und feste Extractorpaare · [Forschungsbericht](../recherche/AVERETH_CODEX_AB_ARCHITEKTURVERGLEICH.md) |
 | [ABC-Pilot](openrouter-20261204-abc-reisearchitektur/README.md) · [ABC2](openrouter-20261204-abc2-langlauf/README.md) · [OPT](openrouter-20261205-opt-reise/README.md) | Abgeschlossene KI-geführte Reiseexperimente, keine persönliche Spielabnahme von .286 |
 | [OR282 Naturserie](openrouter-20261202-282-naturserie/README.md) | Historische KI-geführte Kampagnen und Korrekturbelege |

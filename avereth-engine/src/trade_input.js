@@ -1,7 +1,7 @@
 // A HUD choice is a request against the folded state. It owns no stock, prices or transactions.
 import { personLabel } from './v4/catalog.js';
 import { bidSale, carriedObjects, heldUnits, pricePositions, offerLocationWhy, offerAvailability,
-    tradeTermsWhy, purchaseQuantityLimit } from './v4/trade.js';
+    tradeTermsWhy, purchaseQuantityLimit, paidWorkLine } from './v4/trade.js';
 import { PLATE_ID } from './v4/guild.js';
 import { traderHere } from './v4/planner.js';
 
@@ -29,8 +29,9 @@ export function tradePartnerOrder(s, ids = tradePartners(s)) {
 
 export function selectableLine(offer, line) {
     if ((line.terms ?? 'firm') !== 'firm') return false;
-    return line.kind === 'goods' || (!offer.bid && line.kind === 'service'
-        && ['lodging', 'meal'].includes(line.service) && (line.qty ?? 1) === 1 && !line.condition);
+    // Paket 1D (Fachplan §13.2.3, ENT-417): a service is chosen in the same panel as goods (until 1D only a bed or a meal
+    // was); work Alaric would do for the seller is no purchase (trade.js paidWorkLine), a fee is paid in the chat
+    return line.kind === 'goods' || (!offer.bid && !offer.canon && line.kind === 'service' && !line.condition && paidWorkLine(line) !== 'work');
 }
 
 /**
@@ -89,7 +90,7 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
         const why = offerAvailability(s, o);
         if (why) return fail(why);
         const { lot, rows: open } = offerRows(s, o);
-        if (!lot && !open.length) return fail('Keine direkt wählbare Position: Dienste und Gebühren werden im Gespräch vereinbart. Schreib als normale Chatnachricht, was du davon nehmen willst.');
+        if (!lot && !open.length) return fail('Keine direkt wählbare Position: Gebühren, Arbeit für die Gegenseite und Angebote unter Bedingungen werden im Gespräch vereinbart. Schreib als normale Chatnachricht, was du davon nehmen willst.');
         if (!lot && open.every(r => r.max <= 0)) return fail('Die angebotene Ware ist derzeit in keiner Menge verfügbar.');
         return fail(o.bid ? 'Bei der Ware, die du verkaufen willst, eine Menge eintragen.' : 'Bei der gewünschten Ware eine Menge eintragen.');
     }
@@ -102,7 +103,7 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
     const details = [];
     for (const p of positions) {
         const line = o.lines.find(l => l.id === p.id);
-        if (!selectableLine(o, line)) return fail('Dienste und Gebühren werden im Gespräch vereinbart.');
+        if (!selectableLine(o, line)) return fail('Gebühren, Arbeit für die Gegenseite und Angebote unter Bedingungen werden im Gespräch vereinbart.');
         if (o.bid ? !stock.some(item => item.id === line.object) : p.units > purchaseQuantityLimit(s,o,line))
             return fail('Die ausgewählte Ware ist in dieser Menge nicht verfügbar.');
         const gold = o.bid ? (Number.isSafeInteger(line.price_gold) ? pricePositions(o,[p]).picks?.[0]?.gold ?? null : null)

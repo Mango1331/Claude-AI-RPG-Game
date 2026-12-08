@@ -58,7 +58,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose } from './trade.js';
+import { paidWorkLine, paidServices, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose } from './trade.js';
 import { approachedBy, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
@@ -1982,6 +1982,10 @@ const HANDLERS = {
         if (match?.several) return { status: 'clarify', reason: 'which offer?', line: 'CLARIFY — several sellers or offers match; select the seller and offer before buying.' };
         // an offer lists it: buying is accepting that line, in the number he names and within the limit he set
         if (match) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: match.offer.id, lines: match.lines, qty: c.qty ?? null }, ctx, emit);
+        // Paket 1D (Fachplan §13.2.3, ENT-417): a service he paid this seller for in this encounter is his claim (trade.js
+        // paidServices); buying or paying it again books nothing. A different service, or a later encounter, buys anew
+        const claim = c.from ? paidServices(s, c.from).find((x) => sameGoods(c.what, x.line.what)) : null;
+        if (claim) return { status: 'resolved', done: true, reason: 'paid already', line: `PAID ALREADY — ${claim.line.what}: paid to ${who(s, c.from)} in this encounter (${formatGold(claim.line.price_gold)}, booked by the engine); nothing is paid again and no coin changes hands. What he is owed is the service itself.` };
         // Build .142 (§4.1, §6.3): his limit authorises a purchase in advance only as far as his own words carry it.
         // .281 (U4; ENT-361): a limit he set that his words do not carry is no consent in advance and never "any price"
         const proven = provenNumber(c, 'max_gold', content, ctx, c.qty || 1);
@@ -2077,7 +2081,8 @@ const HANDLERS = {
         if (!o.canon && !o.bid && paidWork.length) {
             return { status: 'refused', reason: 'work is not a purchase', line: `NOT BOUGHT — ${paidWork.map((l) => l.what).join('; ')}: this is work Alaric would do for ${who(s, o.seller)}, who would pay him; accepting it pays nobody and no coin changes hands now. His pay is booked when it is handed over to him.` };
         }
-        const ambiguousWork = o.lines.some(l => l.kind === 'service' && l.service === 'other'
+        // Paket 1D: a service chosen in the trade panel is bought by that choice; the question is for his words alone
+        const ambiguousWork = !c.hudTrade && o.lines.some(l => l.kind === 'service' && l.service === 'other'
             && (/\b(?:keeping|guarding|watching|working|shift)\b/i.test(l.what) || paidWorkLine(l) === 'unclear'))
             && !/\b(?:buy|purchase|hire|pay|rent)\b/i.test(c.quote || '');
         if (!o.canon && (employeeQuote || ambiguousWork) && o.lines.some(l => l.kind === 'service')) {

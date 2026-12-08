@@ -212,18 +212,20 @@ test('R3 counter-checks: an explicit stay and a limit hold; a fixed shop is the 
 });
 
 // ------------------------------------------------------------------------------------------------ H1
-test('H1 M58 bath offer (services only): prices and the chat hint, "Kaufen" does nothing, nothing is booked', () => {
+test('H1 M58 bath offer (services only): since Arch P1D both services are chosen in the panel like goods; opening and choosing book nothing', () => {
     const s = foldChat(chat, 59).state;
     const party = 'npc.bathhouse_worker', offer = 'offer.t58.3';
     const o = localOffers(s, party).find((x) => x.id === offer);
     assert.deepEqual(o.lines.map((l) => [l.id, l.price_gold]), [['l1', 8], ['l2', 5]]);
-    assert.deepEqual(offerRows(s, o), { lot: false, rows: [] });
+    // Arch P1D (Fachplan §13.2.3, ENT-417: "Dasselbe Angebots-HUD unterstützt solche Leistungen"): until P1D the panel
+    // had no row for either service and sent him to the chat ("Dienste und Gebühren werden im Gespräch vereinbart")
+    assert.deepEqual(offerRows(s, o).rows.map((r) => [r.line.id, r.max]), [['l1', 1], ['l2', 1]]);
     const before = structuredClone(s);
     const open = tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [] });
-    assert.deepEqual([open.ok, open.reason], [false, 'Keine direkt wählbare Position: Dienste und Gebühren werden im Gespräch vereinbart. Schreib als normale Chatnachricht, was du davon nehmen willst.'],
-        'until 606540fb: "Zuerst Ware und Menge auswählen."');
-    // a line chosen anyway is no purchase either; "Verhandeln" keeps asking for better terms
-    assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'l1', units: 1 }] }).ok, false);
+    assert.deepEqual([open.ok, open.reason], [false, 'Bei der gewünschten Ware eine Menge eintragen.']);
+    // a chosen service is a purchase draft at its stored price; "Verhandeln" keeps asking for better terms
+    const tub = tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'l1', units: 1 }] });
+    assert.deepEqual([tub.ok, tub.selection?.total_gold, tub.selection?.terms?.[0]?.service], [true, 8, o.lines[0].service]);
     const ask = tradeDraft(s, content, { kind: 'trade.ask', party, offer, rows: [] });
     assert.equal(ask.ok, true);
     assert.match(ask.label, /^I ask bathhouse worker.* for better terms on private tub with hot water, clean linen and a private room at the back, common pool wash, no door\. I have not accepted the deal\.$/);
@@ -266,7 +268,8 @@ test('H2 a mixed offer keeps its goods rows and gives a service its own reason; 
     assert.deepEqual(offerRows(s, o).rows.map((r) => r.line.id), ['strike', 'bolt', 'guard', 'ward', 'mend'].filter((id) => o.lines.some((l) => l.id === id)));
     assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [] }).reason, 'Bei der gewünschten Ware eine Menge eintragen.');
     assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'bolt', units: 1 }] }).selection.total_gold, 80);
-    assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'stamp', units: 1 }] }).reason, 'Dienste und Gebühren werden im Gespräch vereinbart.');
+    // the Guild's own (canon) offer: its fee-like service stays in the chat (Arch P1D: only the wording of the reason changed)
+    assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'stamp', units: 1 }] }).reason, 'Gebühren, Arbeit für die Gegenseite und Angebote unter Bedingungen werden im Gespräch vereinbart.');
     // User08's lot bid: no field to fill, the panel takes the whole lot (ui_trade.js selectedLot) and it is valid
     const u8 = foldChat(JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user08_205_trade.json.gz', import.meta.url)))).chat).state;
     const lot = localOffers(u8, 'npc.npchide_buyer').find((x) => x.id === 'offer.t60.3');

@@ -51,7 +51,7 @@ import { completeContract, settlementSplit, contractReady, contractSettlement, r
 import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { isV2 } from './contract_terms.js';
-import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
+import { paidWorkLine, paidServices, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
 import { reportPlace, knownByName, reportedTarget, visitEvents, boardPlaceEvents } from './known.js';
 import { reachedEvents, setIntentEvents } from './intents.js';
@@ -5227,6 +5227,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return { ...line, profile, ...(audit ? { audit } : {}) };
         }).filter(Boolean);
         if (!lines.length) return;
+        // Paket 1D (Fachplan §13.2.3, ENT-417): a service he has paid this seller for in this encounter (trade.js
+        // paidServices), reported again (the same service: every key word of one name in the other's), is that paid claim,
+        // not a new offer of it: told again it is not bought twice
+        const claims = paidServices(s, seller);
+        const claimed = lines.filter((l) => l.kind === 'service' && claims.some((x) => sameGoods(l.what, x.line.what)));
+        if (claimed.length) {
+            system.push(`PAID ALREADY — ${claimed.map((l) => l.what).join('; ')}: paid to ${entityLabel(s, seller)} in this encounter (booked by the engine); it is not offered or paid again.`);
+            lines = lines.filter((l) => !claimed.includes(l));
+            if (!lines.length) return;
+        }
         // OR282-C01 (GPT §15.2): the answer to his order that takes in a standing service position of this seller (that
         // position's words, read as the same position were it not for his order) is that service and more: "loft, stew
         // and bread for two" takes in the loft. Where the reported line names no service kind of its own (other or none),

@@ -18,6 +18,7 @@ import { rulesetOf } from '../content.js';
 import { trainingOfferWhy } from './growth.js';
 import { numbersIn, formatGold } from '../economy.js';
 import { commercialAnchor } from './finance_evidence.js';
+import { socialSince } from '../knowledge.js';
 
 const flat = text => normText(text || '').replace(/[^a-z0-9]+/g, ' ').trim();
 const contains = (text, part) => !!flat(part) && ` ${flat(text)} `.includes(` ${flat(part)} `);
@@ -529,6 +530,36 @@ export function paidAgainWhy(s, offer, picks) {
     if (!several) return null;
     const was = paid.at(-1);
     return `${was.what || 'a bed here'} is paid already (${was.gold !== null ? `${was.gold} gold, ` : ''}booked by the engine): this purchase of ${picksText(picks)} takes it in again, so nothing was booked and nothing was taken off; the seller names one total in coin for what is still unpaid`;
+}
+
+/**
+ * Paket 1D (Fachplan §13.2.3, ENT-417): the services Alaric has paid this seller for and still has a claim to: bought
+ * in their current encounter (knowledge.js socialSince), each with the position it was sold under. Paying for one of
+ * them again is no new purchase; a different service, or the same one in a later encounter, is. A meal is bought by the
+ * serving like goods; a bed keeps its own rule (.185 E-3: paidAgainWhy, PAID HERE; a bed alone may be another night).
+ * @returns {{by: string, service: string, offer: string, line: object}[]}
+ */
+export function paidServices(s, seller) {
+    // the encounter as world.js reads an offer's binding: the social span, or (a state folded before that index) the
+    // seller here where the service was sold
+    const since = socialSince(s, seller);
+    const current = (x) => (since !== null ? (x.turn ?? -1) >= since : (s.scene?.present || []).includes(seller) && x.at === s.scene?.at);
+    return (s.services || []).filter((x) => x.by === seller && x.offer && x.line && !['meal', 'lodging'].includes(x.service) && current(x))
+        .map((x) => ({ by: seller, service: x.service, offer: x.offer, line: offerLine(s.offers?.[x.offer], x.line) })).filter((x) => x.line);
+}
+
+/**
+ * What is paid here and stays paid, for the narrator's and the planner's PAID HERE (context.js, catalog.js): the beds
+ * paid at this place (paidLodging) and, Paket 1D, every other service claim of a person here (paidServices).
+ * @returns {{by: string, what: string|null, gold: number|null, service: string, offer: string|null, line: string|null}[]}
+ */
+export function paidHere(s) {
+    const beds = paidLodging(s).map((b) => ({ ...b, service: 'lodging' }));
+    const seen = new Set(beds.map((b) => `${b.offer}|${b.line}`));
+    const others = (s.scene?.present || []).filter((id) => id !== 'pc').flatMap((id) => paidServices(s, id))
+        .filter((x) => !seen.has(`${x.offer}|${x.line.id}`))
+        .map((x) => ({ by: x.by, what: x.line.what, gold: Number.isInteger(x.line.price_gold) ? x.line.price_gold : null, service: x.service, offer: x.offer, line: x.line.id }));
+    return [...beds, ...others];
 }
 
 export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = null, consent = null }) {

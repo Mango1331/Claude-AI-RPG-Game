@@ -37,7 +37,7 @@ import { objectiveText, proofText as guildProofText, defeatTally, tallyText, rea
 import { isV2 } from './v4/contract_terms.js';
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
-import { paidLodging, ammoStacks, offerLocationWhy, leftText } from './v4/trade.js';
+import { paidHere, ammoStacks, offerLocationWhy, leftText } from './v4/trade.js';
 import { settlementLife, gearTradeTurn, characterOccasion, characterLine, arrivalChain } from './v4/settlement.js';
 import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, LEGACY_ORDER, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
@@ -1167,14 +1167,15 @@ export function buildContext(state, content, opts = {}) {
 
     // .185 (Z1.2; natural batch 13.11.2026, Rogue T40–T43: the innkeeper asked four times for the room paid in T39):
     // what the engine booked here that stays paid
-    const paid = v4 && (opts.outcome?.c || opts.outcome?.auth?.c) && state.mode !== 'creation' ? paidLodging(state) : [];
+    // Paket 1D: every service paid here and still owed, not only a bed (trade.js paidHere)
+    const paid = v4 && (opts.outcome?.c || opts.outcome?.auth?.c) && state.mode !== 'creation' ? paidHere(state) : [];
     const lastReward=state.credits?.findLast(c=>c.quest && c.at===state.scene.at && state.turn-c.turn<=3 && c.turn<state.turn);
     if (lastReward) {
         const claims=Object.values(state.party?.claims || {}).filter(a=>a.source===lastReward.quest);
         const history=claims.map(a=>`${sceneHandle(state,content,a.who)}: ${formatGold(a.paid)} paid to date${a.amount>a.paid?', '+formatGold(a.amount-a.paid)+' outstanding'+(state.entities[a.who]?.status==='dead'?' (blocked)':''):''}`);
         add('settled_reward',`RECENT GUILD SETTLEMENT: ${lastReward.for}, ${formatGold(lastReward.gold)} already received.${history.length?' '+history.join(' · '):''}`,0);
     }
-    if (paid.length) add('paid_here', `PAID HERE (booked by the engine): ${paid.map((p) => `${p.what || 'a bed here'}${p.gold !== null ? `, ${p.gold} gold` : ''} to ${anyLabel(state, content, p.by)}`).join(' · ')}. Settled: nobody asks for it, quotes it or charges it again; a price named now is for something else.`, 0, true);
+    if (paid.length) add('paid_here', `PAID HERE (booked by the engine): ${paid.map((p) => `${p.what || 'a bed here'}${p.gold !== null ? `, ${p.gold} gold` : ''} to ${anyLabel(state, content, p.by)}${p.service === 'lodging' ? '' : ' (the service itself is still owed)'}`).join(' · ')}. Settled: nobody asks for it, quotes it or charges it again; a price named now is for something else.`, 0, true);
 
     // Prototype C (4.3.0-c.6.6.5): the settlement around Alaric lives (crowd by time of day, everyday trades by size)
     if (v4 && !state.encounter && (opts.outcome?.auth?.c || opts.outcome?.c)) add('settlement', settlementLife(state, content), 1);

@@ -42,6 +42,18 @@ export async function playerCase(content, i, { answers = null, chat = null } = {
     return { chat: c, r: rec(c[i]), res };
 }
 /**
+ * Arch P1C (gesondert gekennzeichnete Anpassung): T82's extractor reported 300 for the Primer's "three silver" (30), a
+ * coin-conversion slip the old engine corrected to the words. With one coin a number other than its price words is no
+ * price (no ladder to slip on), so the chains give T82 the story's own 30, the price A0 booked.
+ */
+export const P1C_ANSWERS = Object.freeze({
+    82: (() => {
+        const a = structuredClone(pilot[82].extra.avereth.extraction.raw);
+        for (const d of a.deltas) if (d.type === 'offer') for (const l of d.lines) if (/primer/i.test(l.what) && l.price_gold === 300) l.price_gold = 30;
+        return JSON.stringify(a);
+    })(),
+});
+/**
  * Reprocess the original messages from..to in order on one chat (each with its original model answers, or the given
  * ones by index), so that what an earlier message now books (an offer, a link) is what the later ones meet.
  */
@@ -55,7 +67,7 @@ export async function chainCase(content, from, to, { chat = null, answers = {}, 
         c.push(m);
         if (!had || (m.is_system && !m.is_user)) { if (had) m.extra.avereth = structuredClone(had); continue; }
         if (m.is_user) await playerCase(content, i, { chat: c, answers: answers[i] || null });
-        else await replyCase(content, i, { chat: c, answer: answers[i] || null });
+        else await replyCase(content, i, { chat: c, answer: answers[i] || P1C_ANSWERS[i] || null });
     }
     return c;
 }

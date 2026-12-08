@@ -6,7 +6,7 @@
 // The recorded answers (planner, board, narrator, extractor) are fed in call order; nothing is sent to a provider. A
 // case is the original input (`input`) on its recorded prefix and the original next input (`follow`) on the new state.
 // --gold reads the money words of the bisheriges Münzsystem in the recorded texts and answers value-equally as Gold
-// (1 cp = 1 Gold, tools/corpus/gold_text.mjs); the originals are never changed. Without --engine the build of this
+// (1 cp = 1 Gold, tools/gold/convert.mjs); the originals are never changed. Without --engine the build of this
 // checkout runs.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,7 +29,7 @@ const { capacityError } = await load('src/v4/request_control.js');
 const { assertOwnership } = await load('src/v4/world.js');
 const { loadProductContent } = await load('tests/helpers.js');
 const { bare } = await load('tests/helpers/movement_chain.js');
-const goldText = gold ? (await import(pathToFileURL(path.join(HERE, 'gold_text.mjs')))) : null;
+const goldText = gold ? (await import(pathToFileURL(path.join(HERE, '..', 'gold', 'convert.mjs')))) : null;
 assertOwnership(false);
 const content = await loadProductContent();
 
@@ -37,7 +37,12 @@ const corpusDir = path.join(HERE, '..', '..', 'tests', 'corpus', 'target');
 const manifest = JSON.parse(fs.readFileSync(path.join(corpusDir, 'cases.json'), 'utf8'));
 const originals = new Map();
 const original = (run) => {
-    if (!originals.has(run)) originals.set(run, JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(corpusDir, 'originals', `${run}.json.gz`)))));
+    if (!originals.has(run)) {
+        const doc = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(corpusDir, 'originals', `${run}.json.gz`))));
+        // --gold: the whole recording at once (messages, their events, the answers), value-equal and exactly once
+        if (gold) { doc.chat = goldText.recording(doc.chat); doc.calls = doc.calls.map(goldText.call); }
+        originals.set(run, doc);
+    }
     return originals.get(run);
 };
 const events = (m) => m?.extra?.avereth?.events || [];
@@ -52,7 +57,7 @@ function project(chat, u, x) {
     const sheet = s.entities?.pc?.sheet || {};
     return {
         scene: s.scene?.at ?? null, present: [...(s.scene?.present || [])].sort(),
-        coin: sheet.coin_cp ?? sheet.gold ?? null, minute: s.clock?.minute ?? null,
+        coin: sheet.gold ?? sheet.coin_cp ?? null, minute: s.clock?.minute ?? null,
         inventory: Object.values(s.objects || {}).filter((o) => o.holder?.entity === 'pc').map((o) => [o.id, o.qty ?? 1]).sort(),
         party: Object.keys(s.party?.members || {}).sort(),
         quests: Object.values(s.quests || {}).map((q) => [q.id, q.status]).sort(),
@@ -107,7 +112,7 @@ function narratorShare(packed) {
 
 // ---------------------------------------------------------------------------------------- one replayed input
 async function replay(chat, u, calls, record) {
-    const queue = calls.filter((c) => c.role !== 'narrator').map((c) => (gold ? goldText.call(c) : c));
+    const queue = calls.filter((c) => c.role !== 'narrator');
     const used = [], gaps = [];
     const llm = async (spec) => {
         const want = String(spec.purpose).replace(/_(?:repair|recovery)$/, '');
@@ -121,7 +126,6 @@ async function replay(chat, u, calls, record) {
         return { content: choice.message.content ?? '', finish_reason: choice.finish_reason, usage: c.response.usage };
     };
     const input = bare(chat[u]); input.is_system = false;
-    if (gold) input.mes = goldText.text(input.mes);
     const c = chat.slice(0, u); c.push(input);
     const prepared = await prepareGenerationAsync(c, content, { llm });
     const out = { gate: prepared?.action ?? null, notice: prepared?.block?.notice ?? prepared?.notice ?? null, context: prepared?.context?.text ?? (typeof prepared?.context === 'string' ? prepared.context : null), sections: prepared?.context?.sections ?? null };
@@ -129,7 +133,6 @@ async function replay(chat, u, calls, record) {
     const reply = chat[u + 1];
     if (out.gate === 'context' && reply && !reply.is_user && !reply.is_system) {
         const r = bare(reply);
-        if (gold) r.mes = goldText.text(r.mes);
         c.push(r); x = c.length - 1;
         processReplyAny(c, x, content, {});
         await runExtraction(c, x, content, llm);
@@ -145,7 +148,7 @@ for (const kase of manifest.cases) {
     const chat = doc.chat.filter((m) => !m.chat_metadata);
     const users = chat.map((m, i) => (m.is_user ? i : -1)).filter((i) => i >= 0);
     const u = users[kase.input - 1];
-    const res = { id: kase.id, run: kase.run, input: kase.input, follow: kase.follow, klasse: kase.klasse, pdvs: kase.pdvs, gold, text: gold ? goldText.text(chat[u].mes) : chat[u].mes };
+    const res = { id: kase.id, run: kase.run, input: kase.input, follow: kase.follow, klasse: kase.klasse, pdvs: kase.pdvs, gold, text: chat[u].mes };
     try {
         const prefixErrors = foldChat(chat.slice(0, u)).errors;
         res.prefix_errors = prefixErrors.slice(0, 5);
@@ -170,7 +173,7 @@ for (const kase of manifest.cases) {
                 const base = t.chat.slice(0, (t.x ?? t.u) + 1);
                 const shifted = [...base, ...chat.slice(f, f + 2)];
                 const ft = await replay(shifted, base.length, doc.calls.filter((c) => c.turn === kase.follow), null);
-                res.follow_text = gold ? goldText.text(chat[f].mes) : chat[f].mes;
+                res.follow_text = chat[f].mes;
                 res.follow_replay = project(ft.chat, ft.u, ft.x);
                 res.follow_gate = ft.out.gate; res.follow_notice = ft.out.notice; res.follow_gaps = ft.gaps;
             }

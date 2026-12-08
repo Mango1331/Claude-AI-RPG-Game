@@ -21,6 +21,7 @@ import { firewallContextFromTurn, goldMatch } from './lib/deltas.mjs';
 import { CORPUS_FILE } from './s1_interpreter.mjs';
 import { scoreCase, aggregate, COMMITMENTS } from './lib/score.mjs';
 import { loadScenes } from './lib/interpreter.mjs';
+import { json as goldAnswer } from '../gold/convert.mjs';
 
 export const TOOL = 'p0_rescore';
 export const TOOL_VERSION = 2;
@@ -56,8 +57,11 @@ export function s2Stats(pairs) {
 export function rescoreS2(dir, turns) {
     const byId = new Map(turns.map((t) => [t.id, t]));
     const out = {};
-    const a = fs.existsSync(path.join(dir, 'a.json')) ? readJson(path.join(dir, 'a.json')) : null;
-    const b = fs.existsSync(path.join(dir, 'b.json')) ? readJson(path.join(dir, 'b.json')) : null;
+    // Paket 1C: the answers were recorded in the old coins (price_cp, "two silver"), the turns' gold is in Gold now; each
+    // answer is adapted value-equally once on load (tools/gold/convert.mjs), the recorded files stay as they are
+    const recorded = (f) => (fs.existsSync(path.join(dir, f)) ? goldAnswer(readJson(path.join(dir, f))) : null);
+    const a = recorded('a.json');
+    const b = recorded('b.json');
     if (a) out.a = { run: a.meta.finished, ...s2Stats(a.records.map((r) => ({ turn: byId.get(r.id), value: r.valid_final ? r.value : null }))) };
     // as measured, B's block was scored whenever it parsed as JSON, schema-valid or not (s2_deltas.mjs runB); the strict
     // reading counts only schema-valid blocks
@@ -139,7 +143,7 @@ export function s1Stats(records) {
 }
 
 export function rescoreS1(file, corpus, layers = []) {
-    const run = readJson(file);
+    const run = goldAnswer(readJson(file)); // recorded in the old coins, adapted once on load like rescoreS2
     const byId = new Map(corpus.map((c) => [c.id, c]));
     const base = run.records.filter((r) => r.predicted);
     const out = { run: run.meta.finished, cases: run.records.length, layers: [] };

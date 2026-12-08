@@ -20,17 +20,17 @@ const run = (s, fn) => { const events = []; fn((e) => { applyEvent(s, e); events
 function turnIn(edit = () => {}) {
     const s = structuredClone(beforeTurnIn);
     edit(s);
-    const coin = s.entities.pc.sheet.coin_cp;
+    const coin = s.entities.pc.sheet.gold;
     const events = run(s, (emit) => assert.ok(completeContract(s, content, s.quests[Q], emit, { c: true }).ok));
     const rows = (who) => Object.values(s.party.claims).filter((r) => r.source === Q && r.who === who);
     const owed = (who) => rows(who).reduce((n, r) => n + r.amount, 0), paid = (who) => rows(who).reduce((n, r) => n + r.paid, 0);
-    return { s, events, owed, paid, kept: s.entities.pc.sheet.coin_cp - coin };
+    return { s, events, owed, paid, kept: s.entities.pc.sheet.gold - coin };
 }
 
 test('R2-01 User21: the even split of the 50 cp includes Doran, 5 × 10 cp, one payment each', () => {
     const a = Object.values(beforeTurnIn.party.agreements).find((x) => x.who === DORAN);
     assert.equal(a.terms.quest, Q);
-    assert.ok(!a.terms.half && !a.terms.cp, 'his agreement names no pay of its own');
+    assert.ok(!a.terms.half && !a.terms.gold, 'his agreement names no pay of its own');
     assert.equal(feeAgreement(beforeTurnIn, DORAN, Q), null);
     const r = turnIn();
     for (const who of [DORAN, ...OTHERS]) { assert.equal(r.owed(who), 10, who); assert.equal(r.paid(who), 10, who); }
@@ -47,7 +47,7 @@ test('R2-01: a real special claim is settled first; the rest is the ordinary eve
     assert.equal(half.paid(DORAN), 25);
     assert.deepEqual(OTHERS.map(half.paid), [6, 6, 6]);
     assert.equal(half.kept, 7);
-    const fee = turnIn(terms({ cp: 10 }));
+    const fee = turnIn(terms({ gold: 10 }));
     assert.equal(fee.paid(DORAN), 10);
     assert.deepEqual(OTHERS.map(fee.paid), [10, 10, 10]);
     assert.equal(fee.kept, 10);

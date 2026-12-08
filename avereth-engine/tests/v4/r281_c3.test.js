@@ -147,7 +147,7 @@ test('C-3 Wiederholungssperre (3.2, B-02, B-03; ENT-146, GPT-C-05): identical st
     // now a contract is their shared venture when she gave it to him or worked it at his side – an unrelated new one of
     // his stays locked (tests/v4/r281_gr2_social.test.js)
     const goal = clone(busy);
-    goal.quests['quest.c3.rats'] = { id: 'quest.c3.rats', title: 'Rats in the cellar', status: 'active', kind: 'guild_contract', payout_cp: 30 };
+    goal.quests['quest.c3.rats'] = { id: 'quest.c3.rats', title: 'Rats in the cellar', status: 'active', kind: 'guild_contract', payout_gold: 30 };
     assert.equal(await asked(goal), false, 'a contract of his that is no venture of hers unlocks nothing');
     goal.quests['quest.c3.rats'].giver = 'npc.brenna';
     assert.equal(await asked(goal), true, 'a new shared goal asks again');

@@ -16,8 +16,8 @@ const vocab = content.deltaVocab;
 const KEYS = { 1: 'buy', 2: 'pay' };
 // T41/T42 form: the answers on top, the offer without type/seq and with its own price words; T43 form: a delta with no
 // type at all and an expected answer in a field the key does not have
-const T41 = JSON.stringify({ 1: { bought: false, priced: true }, 2: { paid: false }, deltas: [{ type: 'offer', seller: 'npc.innkeeper', price: 7, unit: 'cp', phase: 'firm' }] });
-const T43 = JSON.stringify({ scene: 'here', expected: { 1: { bought: false }, 2: { priced: true, taken_anyway: false } }, deltas: [{ offer: { seller: 'npc.innkeeper', price_cp: 7 } }] });
+const T41 = JSON.stringify({ 1: { bought: false, priced: true }, 2: { paid: false }, deltas: [{ type: 'offer', seller: 'npc.innkeeper', price: 7, unit: 'gold', phase: 'firm' }] });
+const T43 = JSON.stringify({ scene: 'here', expected: { 1: { bought: false }, 2: { priced: true, taken_anyway: false } }, deltas: [{ offer: { seller: 'npc.innkeeper', price_gold: 7 } }] });
 const FORM = 'Required form: {"scene": <optional place-ref>, "expected": {"1": {"priced": true|false, "taken_anyway": true|false}, "2": {"priced": true|false, "taken_anyway": true|false}}, "deltas": [{"seq": 1, "type": "<one listed delta type>", <only that type\'s fields>}]}.';
 const errorsOf = (raw, keys = KEYS) => parseExtraction(raw, vocab, {}, keys, { sceneRequired: true }).errors;
 const repairText = (raw, keys = KEYS) => extractorRequest(vocab, { catalog: 'CATALOG: –', actions: 'none', expectedKeys: keys, reply: 'x' }, { previous: raw, errors: errorsOf(raw, keys) }).messages.at(-1).content;
@@ -59,14 +59,14 @@ async function buying(answers) {
         if (req.purpose.startsWith('extract')) { asked.push(req); return answers.shift() ?? null; }
         return ask(req);
     };
-    await say(g, 'I buy a loaf of bread from the baker.', { type: 'buy', what: 'a loaf of bread', from: null, max_cp: null, any_price: false, qty: null, quote: 'I buy a loaf of bread from the baker.' });
+    await say(g, 'I buy a loaf of bread from the baker.', { type: 'buy', what: 'a loaf of bread', from: null, max_gold: null, any_price: false, qty: null, quote: 'I buy a loaf of bread from the baker.' });
     assert.deepEqual(g.state().last.outcome.expected_keys, { 1: 'buy' });
     const r = await g.reply('The baker wipes his hands and says nothing of a price yet.');
     return { g, r, asked };
 }
 
 test('.185 host path: the repair after a T41-form answer carries the form; the corrected answer is applied (one repair)', async () => {
-    const bad = JSON.stringify({ 1: { bought: false, priced: false }, deltas: [{ type: 'offer', seller: 'baker', price: 2, unit: 'cp' }] });
+    const bad = JSON.stringify({ 1: { bought: false, priced: false }, deltas: [{ type: 'offer', seller: 'baker', price: 2, unit: 'gold' }] });
     const good = JSON.stringify({ scene: 'here', expected: { 1: { priced: false, taken_anyway: false } }, deltas: [] });
     const { r, asked } = await buying([bad, good]);
     assert.deepEqual(asked.map((x) => x.purpose), ['extract', 'extract_repair']);

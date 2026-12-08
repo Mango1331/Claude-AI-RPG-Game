@@ -12,7 +12,7 @@ const content = await loadProductContent();
 const SHOP = 'loc.ashbridge.bookshop_with_the_primer';
 const SELLER = 'npc.npcshopkeeper_primer';
 const primers = (s) => Object.values(s.objects).filter((o) => /^primer$/i.test(o.name) && o.holder?.entity === 'pc');
-const coin = (s) => s.entities.pc.sheet.coin_cp;
+const coin = (s) => s.entities.pc.sheet.gold;
 
 test('K2 original T41–T43: the Primer in the case is the one he buys; tucking it away takes nothing more', async () => {
     const chat = await chainCase(content, 81, 85);
@@ -57,14 +57,14 @@ async function shopWith(objects, prose, offerLines, accept, { purse = null } = {
     const offer = Object.values(s.offers).filter((o) => o.seller === SELLER && o.status === 'open').at(-1);
     if (!accept) return { chat, s, offer };
     chat.push({ mes: accept.text, is_user: true, is_system: false, extra: {} });
-    await playerCase(content, 85, { chat, answers: [JSON.stringify({ commands: [{ seq: 1, type: 'offer.accept', offer: offer.id, lines: [offer.lines[0].id], qty: accept.qty ?? null, party_words: null, agreed_cp: null, price_evidence: null, quote: accept.text }] })] });
+    await playerCase(content, 85, { chat, answers: [JSON.stringify({ commands: [{ seq: 1, type: 'offer.accept', offer: offer.id, lines: [offer.lines[0].id], qty: accept.qty ?? null, party_words: null, agreed_gold: null, price_evidence: null, quote: accept.text }] })] });
     return { chat, s: valid(chat, content), offer, r: rec(chat[85]) };
 }
-const line = (what, qty, cp, said) => ({ what, kind: 'goods', service: null, qty, price_cp: cp, said, effect: null, teaches: null, equipment: false, base: null, quality: null, phase: 'firm', condition: null, pricing: { basis: 'total', quote: said, currency_quote: 'copper' } });
+const line = (what, qty, gold, said) => ({ what, kind: 'goods', service: null, qty, price_gold: gold, said, effect: null, teaches: null, equipment: false, base: null, quality: null, phase: 'firm', condition: null, pricing: { basis: 'total', quote: said } });
 
 test('K2 part of a displayed stack: he gets exactly the units he paid for, the rest stays on the shelf, nothing is copied', async () => {
     const { s, offer, r } = await shopWith([{ id: 'obj.test.candles', name: 'tallow candles', qty: 5, holder: { loc: SHOP } }],
-        'The shopkeeper tapped the bundle of tallow candles on the shelf. "Two of those for four copper."', [line('tallow candles', 2, 4, 'Two of those for four copper')],
+        'The shopkeeper tapped the bundle of tallow candles on the shelf. "Two of those for 4 gold."', [line('tallow candles', 2, 4, 'Two of those for 4 gold')],
         { text: 'I take the two candles.', qty: 2 });
     assert.equal(offer.lines[0].object, 'obj.test.candles');
     assert.equal(events(r, 'object.created').length, 0);
@@ -78,12 +78,12 @@ test('K2 part of a displayed stack: he gets exactly the units he paid for, the r
 
 test('K2 a displayed stack smaller than the line, or two equal things: no link, the old purchase (one new object), nothing moved', async () => {
     const few = await shopWith([{ id: 'obj.test.wax', name: 'wax seals', qty: 1, holder: { loc: SHOP } }],
-        'The shopkeeper nodded at the wax seals. "Three wax seals, six copper."', [line('wax seals', 3, 6, 'Three wax seals, six copper')], { text: 'I buy the three wax seals.', qty: 3 });
+        'The shopkeeper nodded at the wax seals. "Three wax seals, 6 gold."', [line('wax seals', 3, 6, 'Three wax seals, 6 gold')], { text: 'I buy the three wax seals.', qty: 3 });
     assert.equal(few.offer.lines[0].object, undefined);
     assert.equal(few.s.objects['obj.test.wax'].holder.loc, SHOP);
     assert.equal(events(few.r, 'object.created').length, 1);
     const two = await shopWith([{ id: 'obj.test.quill_a', name: 'quill', holder: { loc: SHOP } }, { id: 'obj.test.quill_b', name: 'quill', holder: { loc: SHOP } }],
-        'The shopkeeper held up a quill. "A quill, two copper."', [line('quill', 1, 2, 'A quill, two copper')], { text: 'I buy the quill.' });
+        'The shopkeeper held up a quill. "A quill, 2 gold."', [line('quill', 1, 2, 'A quill, 2 gold')], { text: 'I buy the quill.' });
     assert.equal(two.offer.lines[0].object, undefined, 'ambiguous: not linked');
     assert.equal(events(two.r, 'object.created').length, 1);
     assert.deepEqual([two.s.objects['obj.test.quill_a'].holder.loc, two.s.objects['obj.test.quill_b'].holder.loc], [SHOP, SHOP]);
@@ -92,15 +92,15 @@ test('K2 a displayed stack smaller than the line, or two equal things: no link, 
 test('K2 equipment of the same name but another profile is not the offered article: no link', async () => {
     const crude = { kind: 'gear', base: 'dagger', quality: 'crude', slot: 'weapon' };
     const { offer } = await shopWith([{ id: 'obj.test.dagger', name: 'Fine Dagger', profile: crude, use: 'equipment', holder: { loc: SHOP } }],
-        'The shopkeeper laid a fine dagger on the counter. "Fine dagger, fifteen copper."',
-        [{ ...line('dagger', 1, 15, 'Fine dagger, fifteen copper'), equipment: true, base: 'dagger', quality: 'fine' }]);
+        'The shopkeeper laid a fine dagger on the counter. "Fine dagger, 15 gold."',
+        [{ ...line('dagger', 1, 15, 'Fine dagger, 15 gold'), equipment: true, base: 'dagger', quality: 'fine' }]);
     assert.ok(offer, 'the offer stands');
     assert.equal(offer.lines[0].object, undefined, 'a crude dagger object is not the fine dagger on offer');
 });
 
 test('K2 equipment shown with exactly the offered profile is linked and bought as that object', async () => {
-    const proseG = 'The shopkeeper laid a fine dagger on the counter. "Fine dagger, fifteen copper."';
-    const lineG = { ...line('dagger', 1, 15, 'Fine dagger, fifteen copper'), equipment: true, base: 'dagger', quality: 'fine' };
+    const proseG = 'The shopkeeper laid a fine dagger on the counter. "Fine dagger, 15 gold."';
+    const lineG = { ...line('dagger', 1, 15, 'Fine dagger, 15 gold'), equipment: true, base: 'dagger', quality: 'fine' };
     const probe = await shopWith([], proseG, [lineG]);
     const offered = probe.offer.lines[0];
     assert.equal(offered.profile?.kind, 'gear');
@@ -110,7 +110,7 @@ test('K2 equipment shown with exactly the offered profile is linked and bought a
     assert.equal(events(r, 'object.created').length, 0);
     assert.equal(s.objects['obj.test.dagger'].holder.entity, 'pc');
     assert.deepEqual(s.objects['obj.test.dagger'].profile, offered.profile);
-    assert.equal(coin(s), 500 - offered.price_cp);
+    assert.equal(coin(s), 500 - offered.price_gold);
 });
 
 test('D5 does not block what is not on sale: a thing lying in the shop with no offer for it is taken as before', async () => {

@@ -45,7 +45,7 @@ test('GPT-280-07/W3: a share the engine cannot book beside odds, a chance or a t
         ['We meet around 10:30 and split the pay sixty-forty', 'sixty-forty']])
         assert.equal(unsupportedShare(words), odd, `until .280: null or "10:30" (${words})`);
     // the chance or the time alone is no share (F14 protection), also beside an equal share
-    for (const words of ['The odds are 3:1 against us.', "It's a 70 percent chance we make it", 'Meet me around 6:30 at the gate', "I'm 100 percent with you.", 'Ten copper and I fight with you; odds are 3:1 against us'])
+    for (const words of ['The odds are 3:1 against us.', "It's a 70 percent chance we make it", 'Meet me around 6:30 at the gate', "I'm 100 percent with you.", '10 gold and I fight with you; odds are 3:1 against us'])
         assert.equal(unsupportedShare(words), null, words);
     assert.deepEqual(invitationShare('Around 10:30 we split the pay equally and team up', null), { equal: true }, 'until .280: {odd:"10:30", mixed:true} (talk)');
     // different partial offers: the share it cannot book stays talk beside the equal share or half the pay, and the one his
@@ -61,8 +61,8 @@ test('GPT-280-07/W3: a share the engine cannot book beside odds, a chance or a t
     assert.deepEqual(party.shareOf('split it fifty-fifty'), { odd: null, equal: true, half: true });
     assert.deepEqual(party.shareOf('half the pay'), { odd: null, equal: false, half: true });
     assert.deepEqual(party.shareOf('even shares for us'), { odd: null, equal: true, half: false });
-    assert.deepEqual(party.shareOf("It's a fifty-fifty chance, but ten copper and I fight with you"), { odd: null, equal: false, half: false }, 'a fifty-fifty chance is no share');
-    assert.deepEqual(party.shareOf("There's a 50/50 chance we die, but ten copper and I fight with you"), { odd: null, equal: false, half: false }, '50/50 in digits: the same');
+    assert.deepEqual(party.shareOf("It's a fifty-fifty chance, but 10 gold and I fight with you"), { odd: null, equal: false, half: false }, 'a fifty-fifty chance is no share');
+    assert.deepEqual(party.shareOf("There's a 50/50 chance we die, but 10 gold and I fight with you"), { odd: null, equal: false, half: false }, '50/50 in digits: the same');
     assert.deepEqual(party.shareOf("We'd likely split it evenly"), { odd: null, equal: true, half: true }, 'its own share words are nearer than "likely"');
     assert.deepEqual(party.shareOf('Come with me to the Warrens'), { odd: null, equal: false, half: false });
 });
@@ -103,7 +103,7 @@ test('GPT-280-07: the share his offer or invitation names is never replaced by t
     const counter = await invite('60:40? No. 50:50 and we team up', { act: 'invite', quote: '50:50 and we team up' });
     assert.equal(counter.member?.mode, 'follow', 'until .280: talk about "60:40" (the rejected proposal decided)');
     assert.ok(counter.calls.includes('party_decision'));
-    assert.ok(!counter.terms.half && !counter.terms.cp, 'the ordinary equal share');
+    assert.ok(!counter.terms.half && !counter.terms.gold, 'the ordinary equal share');
     const timed = await invite('Around 10:30 we split the pay equally and team up', { act: 'invite' });
     assert.equal(timed.member?.mode, 'follow', 'until .280: talk about "10:30"');
 });
@@ -174,10 +174,10 @@ test('V1: the engine checks the fields: a held tent or tarp of his company, his 
 
 test('V1: the fields are part of the command contract (cmd-1.10, plan-c0.3): planner and interpreter validate them by the vocabulary; through the handlers they decide the pause', async () => {
     const activity = content.commandVocab.commands.find((c) => c.type === 'activity');
-    assert.equal(content.commandVocab.version, 'cmd-1.11'); // .285 E3: cmd-1.11 adds the go's optional relation, mark, after, guide, alone; activity as in cmd-1.10
+    assert.equal(content.commandVocab.version, 'cmd-1.12-exp-arch1'); // Paket 1C: cmd-1.12-exp-arch1 (money fields in whole gold); .285 E3: cmd-1.11 adds the go's optional relation, mark, after, guide, alone; activity as in cmd-1.10
     assert.deepEqual([activity.args.watch, activity.args.shelter], [{ type: 'boolean', nullable: true }, { ref: 'object', nullable: true }]);
     assert.match(content.commandVocab.note, /cmd-1\.10 \(Build \.281, Fable review \.279 V1/);
-    assert.ok(['plan-c0.3', 'plan-c0.4', 'plan-c0.5', 'plan-c0.6'].includes(planner.PLANNER_VERSION), 'plan-c0.3; .282 K9 plan-c0.4 (move sprint), User24 plan-c0.5 (LOCAL REACH way out), .285 E3 plan-c0.6 (the go\'s relation contract) keep the fields');
+    assert.ok(['plan-c0.3', 'plan-c0.4', 'plan-c0.5', 'plan-c0.6', 'plan-c0.7-exp-arch1'].includes(planner.PLANNER_VERSION), 'Paket 1C: plan-c0.7-exp-arch1 (gold); plan-c0.3; .282 K9 plan-c0.4 (move sprint), User24 plan-c0.5 (LOCAL REACH way out), .285 E3 plan-c0.6 (the go\'s relation contract) keep the fields');
     assert.match(planner.plannerSystem(content.commandVocab), /8b\. His camp: watch and shelter are fields of that rest, sleep or wait/);
     const s = await camp();
     const catalog = buildCatalog(s, content, { known: true, c: true });

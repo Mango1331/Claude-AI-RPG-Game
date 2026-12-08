@@ -185,7 +185,7 @@ export function concreteDelta(pattern, seq, vocab, catalog) {
         else if (f.ref === 'person') d[k] = c.$any ? String(c.$any) : 'someone';
         else if (f.nullable) d[k] = null;
         else if (f.enum) d[k] = f.enum[0];
-        else if (f.array === 'offer_line') d[k] = [{ what: 'x', kind: 'goods', service: null, qty: 1, price_cp: 1, ...said }];
+        else if (f.array === 'offer_line') d[k] = [{ what: 'x', kind: 'goods', service: null, qty: 1, price_gold: 1, ...said }];
         else if (f.array) d[k] = [];
         else if (f.type === 'integer') d[k] = f.min ?? 1;
         else if (f.type === 'boolean') d[k] = false;
@@ -197,12 +197,12 @@ export function concreteDelta(pattern, seq, vocab, catalog) {
         const k = TEXT_FIELDS.find((f) => spec.fields[f] && !spec.fields[f].ref);
         if (k) d[k] = String(c.$any);
     }
-    if (pattern.type === 'offer' && c.lines) d.lines = c.lines.map((l) => ({ what: 'item', kind: 'goods', service: null, qty: 1, price_cp: 1, ...said, ...l }));
+    if (pattern.type === 'offer' && c.lines) d.lines = c.lines.map((l) => ({ what: 'item', kind: 'goods', service: null, qty: 1, price_gold: 1, ...said, ...l }));
     // Current offer intent is nullable; the historical P0 vocabulary stays unchanged.
     // (product vocabularies from delta-1.6 on; Build .107 raised it to 1.7)
     // delta-1.12 added base/quality to every offer line; Build .142 (delta-1.13) phase/condition/pricing (all nullable):
     // a gold answer carries no finance evidence, so they stay null (the engine reads that as unproven, never firm)
-    const minor = Number(/^delta-1\.(\d+)$/.exec(vocab.version)?.[1] ?? -1);
+    const minor = Number(/^delta-1\.(\d+)(?:-[a-z0-9-]+)?$/.exec(vocab.version)?.[1] ?? -1);
     if (minor >= 6 && Array.isArray(d.lines)) d.lines = d.lines.map(l => ({ ...l, equipment: l.equipment ?? null, ...(minor >= 12 ? { base: l.base ?? null, quality: l.quality ?? null } : {}),
         ...(minor >= 13 && pattern.type === 'offer' ? { phase: l.phase ?? null, condition: l.condition ?? null, pricing: l.pricing ?? null } : {}) }));
     return d;

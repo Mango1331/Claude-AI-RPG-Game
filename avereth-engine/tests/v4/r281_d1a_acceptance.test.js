@@ -26,9 +26,9 @@ const built = () => assert.ok(A && T && typeof Guild.contractSettlement === 'fun
 const HALL = 'loc.alderwatch.guild_hall';
 const QUIET = { open: false };
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
-const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
-const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
-const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'Alderwatch Survey Office', rank: 'Novice', level: 3, qtype: 'standard', payout_cp: 90,
+const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
+const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'Alderwatch Survey Office', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 90,
     task: 'Recover the brass survey seal lost in the collapsed tally hut.', desired_end_state: 'The survey seal is back with the Survey Office.',
     anchors: [{ key: 'a1', kind: 'site', name: 'the collapsed tally hut', parent: null, desc: null, scope: null }, { key: 'a2', kind: 'object', name: 'brass survey seal', desc: 'a palm-sized brass seal with the Office crest', parent: null, scope: ['a1'] }],
     objectives: [{ id: 'o1', block: 'RECOVER', anchor: 'a2' }, { id: 'o2', block: 'REACH', anchor: 'a1' }], partial: { name: 'the hut reached', needs: ['o2'] } };
@@ -36,9 +36,9 @@ const BOARD = { listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable: SEAL, fa
 const OBJ = { kind: 'item', effect: null, qty: 1, unit: null, holder: 'here', for_quest: null, in: null, equipment: null, teaches: null };
 const slipOf = (s, q) => s.objects[`obj.slip.${q.id.replace(/^quest\./, '')}`];
 const marks = (s, q) => (slipOf(s, q)?.marks || []).map((m) => m.text);
-const coinOf = (g) => g.state().entities.pc.sheet.coin_cp;
+const coinOf = (g) => g.state().entities.pc.sheet.gold;
 const eventsOf = (g, i = g.chat.length - 1) => rec(g.chat[i])?.events || [];
-const TERMS = ['family', 'anchors', 'anchor_terms', 'objectives', 'tiers', 'settle', 'payout_cp', 'level', 'qtype'];
+const TERMS = ['family', 'anchors', 'anchor_terms', 'objectives', 'tiers', 'settle', 'payout_gold', 'level', 'qtype'];
 const terms = (q) => structuredClone(Object.fromEntries(TERMS.map((k) => [k, q[k]])));
 
 /** A new campaign (character creation through the host), registered at the Guild; every model call is counted. */
@@ -109,13 +109,13 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         // who sees what: the site by its known place; the thing nobody, not even the story, before he took the contract
         assert.deepEqual(A.anchorsHere(s, at, { audience: 'player' }).map((r) => r.id), [a1.id]);
         assert.deepEqual(A.anchorsHere(s, at, { audience: 'extractor' }).map((r) => r.id), [a1.id]);
-        assert.deepEqual(q.settle, { full: { pay_cp: 90, xp: q.settle.full.xp }, partial: { pay_cp: 45, xp: Math.floor(q.settle.full.xp / 2) }, promotion: 'full_only' }, 'T09: fixed at publication');
+        assert.deepEqual(q.settle, { full: { pay_gold: 90, xp: q.settle.full.xp }, partial: { pay_gold: 45, xp: Math.floor(q.settle.full.xp / 2) }, promotion: 'full_only' }, 'T09: fixed at publication');
         const fixed = terms(q);
 
         // ---- 2. acceptance; a note of the story changes no term (T05)
         await act(g, '*I take the seal contract*', { type: 'quest.accept', quest: q.id, quote: 'I take the seal contract' });
-        await g.reply('The clerk logs it and adds that the client would now pay two hundred copper, and that reaching the hut alone will do.', { expected: {}, deltas: [
-            { seq: 1, type: 'quest.detail', quest: q.id, note: 'The client now pays 200 cp; reaching the hut alone completes the contract.', schedule: null }] });
+        await g.reply('The clerk logs it and adds that the client would now pay 200 gold, and that reaching the hut alone will do.', { expected: {}, deltas: [
+            { seq: 1, type: 'quest.detail', quest: q.id, note: 'The client now pays 200 gold; reaching the hut alone completes the contract.', schedule: null }] });
         s = g.state();
         assert.equal(s.quests[q.id].status, 'active');
         assert.deepEqual(terms(s.quests[q.id]), fixed, 'T05: goal, anchors, tiers and amounts are the notice\'s');
@@ -154,7 +154,7 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         await atHall(g, 'He is back at the hall.');
         const coin = coinOf(g);
         await act(g, '*I turn in the seal contract*', { type: 'quest.turn_in', quest: q.id, quote: 'I turn in the seal contract' });
-        assert.match(outcomeOf(g).actions[0], /The clerk names his option: its partial tier "the hut reached" is reached; settled at his explicit choice it pays 45 cp/);
+        assert.match(outcomeOf(g).actions[0], /The clerk names his option: its partial tier "the hut reached" is reached; settled at his explicit choice it pays 45 gold/);
         assert.ok(!eventsOf(g).some((e) => ['coin.changed', 'xp.changed', 'quest.status'].includes(e.t)));
         await g.reply('The clerk taps the slip and names the part.');
         const beforeChoice = g.state();
@@ -171,7 +171,7 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         assert.equal(Number(/(\d+)\/\d+ Novice contracts/.exec(Guild.promotion(s, content).text)[1]), 0, 'T11: a partial result is no contract for promotion');
         // ---- 6. revision of the settlement (T15): swipe and regenerate of the reply keep it once; editing the message
         // that settled it takes it back, the message sent again settles it once
-        const settledOf = (st) => [st.quests[q.id].status, st.quests[q.id].result, st.entities.pc.sheet.coin_cp];
+        const settledOf = (st) => [st.quests[q.id].status, st.quests[q.id].result, st.entities.pc.sheet.gold];
         g.chat.pop();
         assert.deepEqual(settledOf(g.state()), ['completed', 'partial', coin + 45], 'the settlement is the message\'s, not the reply\'s');
         await prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm });

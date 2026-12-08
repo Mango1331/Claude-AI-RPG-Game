@@ -63,7 +63,7 @@ test('natural C19 focus: present owner may lend; none of an offer, refusal or ar
     assert.deepEqual(noOwner.s.objects[satchel].holder,{entity:wren});
     const sale=structuredClone(start);
     sale.offers['offer.now']={id:'offer.now',seller:wren,status:'open',at:start.scene.at,
-        lines:[{kind:'goods',what:sale.objects[satchel].name,object:satchel,qty:1,price_cp:100}]};
+        lines:[{kind:'goods',what:sale.objects[satchel].name,object:satchel,qty:1,price_gold:100}]};
     const unpaid=play(sale,[take],{...empty,deltas:[move(1,satchel,'pc')]});
     assert.equal(unpaid.p.outcome.resolutions[0].status,'refused');
     assert.deepEqual(unpaid.s.objects[satchel].holder,{entity:wren});

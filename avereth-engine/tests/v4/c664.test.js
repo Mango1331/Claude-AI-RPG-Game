@@ -61,7 +61,7 @@ test('c.6.6.4 loot: a wolf killed in a fight yields F-Rank pelt and fangs into h
     assert.equal(pelt.name, 'F-Rank Grey Wolf Pelt');
     assert.equal(s.entities.pc.sheet.inventory[pelt.id], 1, 'shown in the pack');
     assert.ok(lootOf(s).find((x) => x.material === 'fang').qty >= 1);
-    assert.equal(s.entities.pc.sheet.coin_cp, before.coin_cp, 'a wolf carries no coin');
+    assert.equal(s.entities.pc.sheet.gold, before.gold, 'a wolf carries no coin');
     assert.deepEqual(s.entities.pc.sheet.equipment, before.equipment, 'nothing is equipped');
     assert.ok(!r.events.some((e) => e.t === 'check.recorded'), 'no SEARCH check');
     assert.equal(s.entities[wolf].looted, s.encounter === null ? r.events.find((e) => e.t === 'encounter.ended').d.id : s.entities[wolf].looted);
@@ -98,7 +98,7 @@ test('c.6.6.4 loot: a second fight stacks the same material of the same Rank; re
 
 /** The state and encounter of a fight just ended, for the loot rules on their own. */
 function ended(foes, { pcEscaped = false, objects = {}, coin = 30 } = {}) {
-    const s = { turn: 9, entities: { pc: { id: 'pc', kind: 'pc', sheet: { coin_cp: coin, inventory: {}, equipment: {} } } }, objects: structuredClone(objects), scene: { present: ['pc'] } };
+    const s = { turn: 9, entities: { pc: { id: 'pc', kind: 'pc', sheet: { gold: coin, inventory: {}, equipment: {} } } }, objects: structuredClone(objects), scene: { present: ['pc'] } };
     const combatants = { pc: { id: 'pc', current: { hp: 20, escaped: pcEscaped } } };
     for (const f of foes) {
         s.entities[f.id] = { status: 'dead', ...f.entity, id: f.id };
@@ -109,20 +109,20 @@ function ended(foes, { pcEscaped = false, objects = {}, coin = 30 } = {}) {
 const wolf = (id, rank, level, extra = {}) => ({ id, entity: { kind: 'creature', species: 'grey wolf', anchor: 'wolf', profile: { anchor: 'wolf', rank, level }, ...extra } });
 
 test('c.6.6.4 loot: an E-Rank wolf yields E-Rank materials worth more; F and E stay separate stacks; the same fight always yields the same', () => {
-    const { s, enc } = ended([wolf('mon.e', 'E', 16)], { objects: { 'obj.loot.grey_wolf.pelt.f': { id: 'obj.loot.grey_wolf.pelt.f', name: 'F-Rank Grey Wolf Pelt', qty: 3, holder: { entity: 'pc' }, rank: 'F', value_cp: 8 } } });
+    const { s, enc } = ended([wolf('mon.e', 'E', 16)], { objects: { 'obj.loot.grey_wolf.pelt.f': { id: 'obj.loot.grey_wolf.pelt.f', name: 'F-Rank Grey Wolf Pelt', qty: 3, holder: { entity: 'pc' }, rank: 'F', value_gold: 8 } } });
     const x = lootEvents(s, content, enc);
     const pelt = x.events.find((e) => e.t === 'object.created' && e.d.object.material === 'pelt').d.object;
     assert.equal(pelt.name, 'E-Rank Grey Wolf Pelt');
     assert.equal(pelt.rank, 'E');
     assert.equal(pelt.id, 'obj.loot.grey_wolf.pelt.e', 'its own stack beside the F-Rank one');
-    assert.ok(pelt.value_cp > 8, 'an E-Rank pelt is worth more than an F-Rank one');
+    assert.ok(pelt.value_gold > 8, 'an E-Rank pelt is worth more than an F-Rank one');
     assert.ok(!x.events.some((e) => e.t === 'object.added'));
     assert.deepEqual(lootEvents(s, content, enc), x, 'deterministic');
     const f = ended([wolf('mon.f', 'F', 2)], { objects: { 'obj.loot.grey_wolf.pelt.f': { id: 'obj.loot.grey_wolf.pelt.f', name: 'F-Rank Grey Wolf Pelt', qty: 3, holder: { entity: 'pc' }, rank: 'F' } } });
     assert.ok(lootEvents(f.s, content, f.enc).events.some((e) => e.t === 'object.added' && e.d.id === 'obj.loot.grey_wolf.pelt.f'));
 });
 
-test('c.6.6.4 loot: a bandit leaves the gear his sheet carries and a purse that fits him; a goblin a few copper; beasts no coin', () => {
+test('c.6.6.4 loot: a bandit leaves the gear his sheet carries and a purse that fits him; a goblin a few gold; beasts no coin', () => {
     const bandit = humanSheet(content.templates.get('bandit'), {}, content);
     const { s, enc } = ended([{ id: 'npc.bandit', entity: { kind: 'npc', name: null, template: 'bandit', sheet: bandit } }, { id: 'mon.gob', entity: { kind: 'creature', species: 'cave goblin', anchor: 'goblin', profile: { anchor: 'goblin', rank: 'F', level: 1 } } }, wolf('mon.w', 'F', 1)]);
     const x = lootEvents(s, content, enc);
@@ -152,7 +152,7 @@ test('c.6.6.4 loot: no corpse loot from a foe that fled or survived, from a figh
 
 // ------------------------------------------------------------------------------------------------ 12, 13 escort
 const QE = 'quest.wagon_guard_test';
-const escort = { id: QE, title: 'Wagon Guard to the Quarry Gate', kind: 'guild_contract', client: 'Ossra Vane', giver: null, rank: 'Novice', level: 1, qtype: 'standard', payout_cp: 140, reward: '140 cp',
+const escort = { id: QE, title: 'Wagon Guard to the Quarry Gate', kind: 'guild_contract', client: 'Ossra Vane', giver: null, rank: 'Novice', level: 1, qtype: 'standard', payout_gold: 140, reward: '140 gold',
     task: 'Escort the pay wagon and its driver to the quarry gate.', desired_end_state: 'The pay wagon and its driver reach the quarry gate.',
     objectives: [{ id: 'o1', verb: 'ESCORT', what: 'the pay wagon and driver', qty: 1, unit: 'wagon', where: 'Quarry Road', status: 'open' }],
     proof: [], source: { board: 'loc.ashbridge.guild_hall', branch: 'loc.ashbridge' }, schedule: { starts_at: null, deadline: null }, status: 'active', taker: 'pc', history: [], details: [], notes: [] };
@@ -200,9 +200,9 @@ test('c.6.6.4 lodging: going up to the room he just paid for is part of the book
     const g = live();
     await say(g, '*i go find the nearest inn*', { type: 'go', to: { new: 'the nearest inn' }, quote: 'i go find the nearest inn' });
     // Build .142 (§3): the keeper's reply now says the price it reports (it once named "prices" and no amount)
-    await g.reply('The Tavern by the Gate has rooms. "A proper room is one silver five," the keeper says.', { expected: { 1: { arrived: true, at: { new: { name: 'Tavern by the Gate', kind: 'site', parent: 'loc.ashbridge' } }, with: null } }, deltas: [
+    await g.reply('The Tavern by the Gate has rooms. "A proper room is 15 gold," the keeper says.', { expected: { 1: { arrived: true, at: { new: { name: 'Tavern by the Gate', kind: 'site', parent: 'loc.ashbridge' } }, with: null } }, deltas: [
         { seq: 1, type: 'person.new', ref: 'keeper', name: null, role: 'tavern keeper', desc: ['broad tavern keeper'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' },
-        { seq: 2, type: 'offer', seller: 'keeper', lines: [{ what: 'a proper room for the night', kind: 'service', service: 'lodging', qty: 1, price_cp: 15, said: 'one silver five' }] }] });
+        { seq: 2, type: 'offer', seller: 'keeper', lines: [{ what: 'a proper room for the night', kind: 'service', service: 'lodging', qty: 1, price_gold: 15, said: '15 gold' }] }] });
     const s0 = g.state();
     const tavern = s0.scene.at;
     const offer = Object.values(s0.offers).find((o) => o.status === 'open' && o.at === tavern && o.lines.some((l) => l.service === 'lodging'));
@@ -226,7 +226,7 @@ test('c.6.6.4 compatibility: the c.6.6.3 campaign of 15.10.2026 loads unchanged 
     const folded = foldChat(g.chat);
     assert.deepEqual(folded.errors || [], []);
     const s = folded.state;
-    assert.equal(s.entities.pc.sheet.coin_cp, 217);
+    assert.equal(s.entities.pc.sheet.gold, 217);
     assert.equal(s.entities.pc.sheet.xp, 47);
     assert.equal(s.quests['quest.wagon_guard_to_the_quarry_gate'].status, 'completed', 'a completed escort stays completed');
     assert.equal(s.quests['quest.tonic_run_to_the_wayshrine'].status, 'completed');

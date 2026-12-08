@@ -94,15 +94,15 @@ test('coin, items, rest, quests and Quest XP a reply changed read like a game lo
     const g = new Game(content).ranger();
     g.input('I look around.');
     g.reply({ new: [{ ref: 'Mara', name: 'Mara', kind: 'npc', desc: ['fletcher'] }], quests: [{ title: 'Rats in the Cellar', status: 'offered', giver: 'Mara', level: 10, type: 'minor' }] }, 'Mara the fletcher has work.');
-    g.input('"Deal." *I buy three arrows from her for 6 copper.*');
+    g.input('"Deal." *I buy three arrows from her for 6 gold.*');
     const before = g.state;
     const r = g.reply({
-        quests: [{ title: 'Rats in the Cellar', status: 'active' }], coin: [{ who: 'pc', cp: -6, why: 'three arrows' }],
+        quests: [{ title: 'Rats in the Cellar', status: 'active' }], coin: [{ who: 'pc', gold: -6, why: 'three arrows' }],
         items: [{ item: 'Standard Arrow', qty: 3, from: 'Mara', to: 'pc', why: 'bought' }],
     });
     assert.deepEqual(turnPanel(before, content, null, r).split('\n'), [
         '`ITEM +3 Standard Arrow → 23 carried · bought`',
-        '`COIN -6 Copper → 4 Silver 4 Copper · three arrows`',
+        '`COIN -6 gold → 44 gold · three arrows`',
         '`QUEST ACCEPTED — Rats in the Cellar (Mara)`',
     ]);
     g.input('I clear out the cellar and rest.');

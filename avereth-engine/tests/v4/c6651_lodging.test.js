@@ -23,8 +23,8 @@ const KEEPER = { seq: 1, type: 'person.new', ref: 'keeper', name: null, role: 'i
 // Build .142 (finance consolidation §3, §6.1): a price stands only as the reply's words carry it. These fixtures once
 // let the innkeeper's reply name no money at all ("He goes.") while the answer reported 4 cp – .141 took any number when a
 // reply named no coin (world.js evidenced) – so the replies now say the price, and the offer line quotes it (`said`).
-const WORDS = { 2: 'two copper', 4: 'four copper', 9: 'nine copper', 80: 'eighty copper', 900: 'nine gold' };
-const ROOM = (price_cp, seller = 'keeper', seq = 2, said = `${WORDS[price_cp]} a night`) => ({ seq, type: 'offer', seller, lines: [{ what: 'a room for the night', kind: 'service', service: 'lodging', qty: 1, price_cp, said }] });
+const WORDS = { 2: '2 gold', 4: '4 gold', 9: '9 gold', 80: '80 gold', 900: '900 gold' };
+const ROOM = (price_gold, seller = 'keeper', seq = 2, said = `${WORDS[price_gold]} a night`) => ({ seq, type: 'offer', seller, lines: [{ what: 'a room for the night', kind: 'service', service: 'lodging', qty: 1, price_gold, said }] });
 const MSG = 'I spend two hours in focused meditation drilling my concentration, then pay for the room and sleep until morning.';
 
 /** Alaric (Mage, ruleset 2) at the Dented Kettle; the innkeeper there, with a room on offer at `price` (none: no offer). */
@@ -44,12 +44,12 @@ const openOffer = (g) => Object.values(g.state().offers).find((o) => o.status ==
 test('.51 (1): two hours of training, then the room paid, then sleep until morning: all three booked; the sleep in the room it paid for, marked or not', async () => {
     for (const needs of [2, null]) {
         const g = await atInn(4);
-        const coin = sheet(g).coin_cp;
+        const coin = sheet(g).gold;
         const minute = g.state().clock.minute;
         const offer = openOffer(g);
         await say(g, MSG, TRAIN, { type: 'offer.accept', offer: offer.id, lines: ['l1'], qty: null, quote: 'pay for the room' }, SLEEP(needs ? { needs } : {}));
         assert.deepEqual(statuses(g), [['activity', 'resolved', null], ['offer.accept', 'resolved', null], ['activity', 'resolved', null]], String(needs));
-        assert.equal(sheet(g).coin_cp, coin - 4);
+        assert.equal(sheet(g).gold, coin - 4);
         assert.equal(lodging(g).length, 1, 'the night he paid for');
         assert.ok(types(g).includes('growth.progress'), 'the training on its own');
         assert.ok(g.state().clock.minute > minute + 120, 'the sleep passes');
@@ -61,40 +61,40 @@ test('.51 (1): two hours of training, then the room paid, then sleep until morni
 test('.51 (2): the room\'s price not known yet ("pay for another night\'s room", no offer): the training is booked, the sleep is not; nothing is paid, no night is granted; the next message sleeps in it', async () => {
     for (const needs of [2, null]) {
         const g = await atInn(null);
-        const coin = sheet(g).coin_cp;
+        const coin = sheet(g).gold;
         const minute = g.state().clock.minute;
-        await say(g, MSG, TRAIN, { type: 'buy', what: "another night's room", from: 'npc.keeper', qty: null, max_cp: null, any_price: false, quote: 'pay for the room' }, SLEEP(needs ? { needs } : {}));
+        await say(g, MSG, TRAIN, { type: 'buy', what: "another night's room", from: 'npc.keeper', qty: null, max_gold: null, any_price: false, quote: 'pay for the room' }, SLEEP(needs ? { needs } : {}));
         assert.deepEqual(statuses(g), [['activity', 'resolved', null], ['buy', 'pending', 'no_price'], ['activity', 'refused', 'room not booked']], String(needs));
         assert.match(outcomeOf(g).actions[2], /^3\. NOT DONE — "sleep until morning": he would sleep in the room or bed of step 2, and it is not his yet: no price is agreed and nothing is paid for it\. He does not sleep in this reply; tell no night in it\./);
         assert.ok(outcomeOf(g).extra.some((x) => /^OPEN DECISION — Alaric wants another night's room; no price is known\./.test(x)));
         assert.ok(types(g).includes('growth.progress'), 'the training stands on its own');
         assert.equal(g.state().clock.minute, minute + 120, 'only the training passes');
-        assert.equal(sheet(g).coin_cp, coin);
+        assert.equal(sheet(g).gold, coin);
         assert.equal(lodging(g).length, 0);
         // the reply names the price; nothing is paid by it
-        await g.reply('"Four copper a night," the innkeeper says.', { expected: { 1: { minutes: 120, done: true }, 2: { priced: true, taken_anyway: false } }, deltas: [ROOM(4, 'npc.keeper', 1, 'Four copper a night')] });
-        assert.equal(sheet(g).coin_cp, coin);
+        await g.reply('"4 gold a night," the innkeeper says.', { expected: { 1: { minutes: 120, done: true }, 2: { priced: true, taken_anyway: false } }, deltas: [ROOM(4, 'npc.keeper', 1, '4 gold a night')] });
+        assert.equal(sheet(g).gold, coin);
         assert.equal(lodging(g).length, 0);
         // he pays and sleeps: now he sleeps in it
-        await say(g, 'I pay the four copper and sleep until morning.', { type: 'offer.accept', offer: openOffer(g).id, lines: ['l1'], qty: null, quote: 'I pay the four copper' }, SLEEP());
+        await say(g, 'I pay the 4 gold and sleep until morning.', { type: 'offer.accept', offer: openOffer(g).id, lines: ['l1'], qty: null, quote: 'I pay the 4 gold' }, SLEEP());
         assert.deepEqual(statuses(g), [['offer.accept', 'resolved', null], ['activity', 'resolved', null]]);
-        assert.equal(sheet(g).coin_cp, coin - 4);
+        assert.equal(sheet(g).gold, coin - 4);
         assert.equal(lodging(g).length, 1);
     }
 });
 
-test('.51 (2b): a room taken only "if it is no more than 6 copper" is not booked yet: no sleep in it in this reply; the price named within it books the room, not the night', async () => {
+test('.51 (2b): a room taken only "if it is no more than 6 gold" is not booked yet: no sleep in it in this reply; the price named within it books the room, not the night', async () => {
     const g = await atInn(null);
-    const coin = sheet(g).coin_cp;
+    const coin = sheet(g).gold;
     const minute = g.state().clock.minute;
-    await say(g, "I'll take a room if it's no more than 6 copper, then sleep till morning.",
-        { type: 'buy', what: 'a room for the night', from: 'npc.keeper', qty: null, max_cp: 6, any_price: false, quote: "I'll take a room if it's no more than 6 copper" },
+    await say(g, "I'll take a room if it's no more than 6 gold, then sleep till morning.",
+        { type: 'buy', what: 'a room for the night', from: 'npc.keeper', qty: null, max_gold: 6, any_price: false, quote: "I'll take a room if it's no more than 6 gold" },
         SLEEP({ needs: 1, quote: 'then sleep till morning' }));
     assert.deepEqual(statuses(g), [['buy', 'conditional', null], ['activity', 'refused', 'room not booked']]);
     assert.match(outcomeOf(g).actions[1], /it is not his yet: its price is still to be named, nothing is paid for it yet\. He does not sleep in this reply/);
     assert.equal(g.state().clock.minute, minute, 'no night passes');
-    await g.reply('"Four copper," the innkeeper says, and he counts it out.', { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [ROOM(4, 'npc.keeper', 1, 'Four copper')] });
-    assert.equal(sheet(g).coin_cp, coin - 4, 'the purchase he agreed to in advance');
+    await g.reply('"4 gold," the innkeeper says, and he counts it out.', { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [ROOM(4, 'npc.keeper', 1, '4 gold')] });
+    assert.equal(sheet(g).gold, coin - 4, 'the purchase he agreed to in advance');
     assert.equal(lodging(g).length, 1);
     assert.equal(g.state().clock.minute < minute + 600, true, 'the night was not booked with it');
 });
@@ -102,21 +102,21 @@ test('.51 (2b): a room taken only "if it is no more than 6 copper" is not booked
 // ------------------------------------------------------------------------------------------------ 3 a booking that fails
 test('.51 (3): a booking that fails makes no paid night: too little coin, or a price above his limit', async () => {
     const g = await atInn(80);
-    const coin = sheet(g).coin_cp;
+    const coin = sheet(g).gold;
     const minute = g.state().clock.minute;
     await say(g, 'I pay for the room and sleep until morning.', { type: 'offer.accept', offer: openOffer(g).id, lines: ['l1'], qty: null, quote: 'I pay for the room' }, SLEEP());
     assert.deepEqual(statuses(g).map((x) => x.slice(0, 2)), [['offer.accept', 'refused'], ['activity', 'refused']]);
     assert.match(outcomeOf(g).actions[1], /it is not his yet: that step did not happen\. He does not sleep in this reply/);
-    assert.equal(sheet(g).coin_cp, coin);
+    assert.equal(sheet(g).gold, coin);
     assert.equal(lodging(g).length, 0);
     assert.equal(g.state().clock.minute, minute);
     // above the limit he named: declined in the reply, nothing paid, no night
     const h = await atInn(null);
-    await say(h, "I'll take a room if it's no more than 3 copper, then sleep till morning.",
-        { type: 'buy', what: 'a room for the night', from: 'npc.keeper', qty: null, max_cp: 3, any_price: false, quote: "I'll take a room if it's no more than 3 copper" }, SLEEP({ quote: 'then sleep till morning' }));
+    await say(h, "I'll take a room if it's no more than 3 gold, then sleep till morning.",
+        { type: 'buy', what: 'a room for the night', from: 'npc.keeper', qty: null, max_gold: 3, any_price: false, quote: "I'll take a room if it's no more than 3 gold" }, SLEEP({ quote: 'then sleep till morning' }));
     assert.deepEqual(statuses(h), [['buy', 'conditional', null], ['activity', 'refused', 'room not booked']]);
-    await h.reply('"Nine copper," the innkeeper says. He shakes his head.', { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [ROOM(9, 'npc.keeper', 1, 'Nine copper')] });
-    assert.equal(sheet(h).coin_cp, coin);
+    await h.reply('"9 gold," the innkeeper says. He shakes his head.', { expected: { 1: { priced: true, taken_anyway: false } }, deltas: [ROOM(9, 'npc.keeper', 1, '9 gold')] });
+    assert.equal(sheet(h).gold, coin);
     assert.equal(lodging(h).length, 0);
 });
 
@@ -125,7 +125,7 @@ test('.51 (4): the other "needs" stay as they were: the ferry (go after the pay,
     const ferry = async (price, buy, text = '*i pay the ferryman and cross to the far bank*') => {
         const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
         await walk(g, 'loc.alderwatch', { text: '*i go down to the ferry*', at: { new: { name: 'Alder Ferry', kind: 'site', parent: 'loc.alderwatch' } }, deltas: [
-            { ...KEEPER, role: 'ferryman', desc: ['old ferryman'] }, ...(price === null ? [] : [{ seq: 2, type: 'offer', seller: 'keeper', lines: [{ what: 'crossing to the far bank', kind: 'service', service: 'other', qty: 1, price_cp: price, said: `${WORDS[price]} for the crossing` }] }])],
+            { ...KEEPER, role: 'ferryman', desc: ['old ferryman'] }, ...(price === null ? [] : [{ seq: 2, type: 'offer', seller: 'keeper', lines: [{ what: 'crossing to the far bank', kind: 'service', service: 'other', qty: 1, price_gold: price, said: `${WORDS[price]} for the crossing` }] }])],
             prose: price === null ? 'He goes.' : `He goes. "${WORDS[price]} for the crossing," the ferryman says.` });
         const offer = Object.values(g.state().offers).find((o) => o.status === 'open');
         await say(g, text, buy ? buy : { type: 'offer.accept', offer: offer.id, lines: ['l1'], qty: null, quote: 'i pay the ferryman' },
@@ -137,9 +137,9 @@ test('.51 (4): the other "needs" stay as they were: the ferry (go after the pay,
     // Build .142: a limit he names in advance is consent, and the story decides the crossing, as before; the same
     // command with a limit his words never named (the old fixture's 5 cp beside "i pay the ferryman") is no consent
     // (I1, gate 4): the purchase waits for a price, and the go that needs it does not happen
-    assert.deepEqual(await ferry(null, { type: 'buy', what: 'the crossing', from: 'npc.keeper', qty: null, max_cp: 5, any_price: false, quote: 'i pay the ferryman up to five copper' },
-        '*i pay the ferryman up to five copper and cross to the far bank*'), [['buy', 'conditional'], ['go', 'authorized']], 'the story decides the crossing, as before');
-    assert.deepEqual(await ferry(null, { type: 'buy', what: 'the crossing', from: 'npc.keeper', qty: null, max_cp: 5, any_price: false, quote: 'i pay the ferryman' }), [['buy', 'pending'], ['go', 'refused']], 'no limit in his words');
+    assert.deepEqual(await ferry(null, { type: 'buy', what: 'the crossing', from: 'npc.keeper', qty: null, max_gold: 5, any_price: false, quote: 'i pay the ferryman up to 5 gold' },
+        '*i pay the ferryman up to 5 gold and cross to the far bank*'), [['buy', 'conditional'], ['go', 'authorized']], 'the story decides the crossing, as before');
+    assert.deepEqual(await ferry(null, { type: 'buy', what: 'the crossing', from: 'npc.keeper', qty: null, max_gold: 5, any_price: false, quote: 'i pay the ferryman' }), [['buy', 'pending'], ['go', 'refused']], 'no limit in his words');
     // a sleep after a go: as ever; a training before a pending room: on its own
     const g = await atInn(null);
     await say(g, '*i go up to the hayloft and sleep until morning*', { type: 'go', to: { new: 'the hayloft' }, quote: 'i go up to the hayloft' }, SLEEP({ needs: 1, quote: 'sleep until morning' }));
@@ -179,7 +179,7 @@ test('.51 (6): one rule for "needs" in the planner\'s prompt: the bed example sl
 
 // ------------------------------------------------------------------------------------------------ 7, 8 review of .51
 test('.51 review (7): a room he asks for does not hold up a sleep he places elsewhere himself: in the hayloft, or after going out to the stable; going up to the room is no elsewhere', async () => {
-    const BUY = { type: 'buy', what: 'a room', from: 'npc.keeper', qty: null, max_cp: null, any_price: false };
+    const BUY = { type: 'buy', what: 'a room', from: 'npc.keeper', qty: null, max_gold: null, any_price: false };
     // his sleep names its own place
     const g = await atInn(null);
     const minute = g.state().clock.minute;
@@ -205,28 +205,28 @@ test('.51 review (7): a room he asks for does not hold up a sleep he places else
 });
 
 test('.51 review (8): only a room or bed booked for him lets him sleep in it: a payment "for the room" that books none, or a part of its price, is no booking', async () => {
-    const PAY = (cp, words) => ({ type: 'pay', to: 'npc.keeper', amount_cp: cp, for: 'the room', quote: `I pay the innkeeper ${words}` });
+    const PAY = (gold, words) => ({ type: 'pay', to: 'npc.keeper', amount_gold: gold, for: 'the room', quote: `I pay the innkeeper ${words}` });
     // No room on offer: purchase consent waits; it is not an independent gift.
     const g = await atInn(null);
-    const coin = sheet(g).coin_cp;
+    const coin = sheet(g).gold;
     const minute = g.state().clock.minute;
-    await say(g, 'I pay the innkeeper four copper for the room and sleep until morning.', PAY(4, 'four copper for the room'), SLEEP());
+    await say(g, 'I pay the innkeeper 4 gold for the room and sleep until morning.', PAY(4, '4 gold for the room'), SLEEP());
     assert.deepEqual(statuses(g), [['pay', 'conditional', null], ['activity', 'refused', 'room not booked']]);
     assert.match(outcomeOf(g).actions[1], /it is not his yet: its price is still to be named, nothing is paid for it yet\. He does not sleep in this reply/);
-    assert.equal(sheet(g).coin_cp, coin, 'no money leaves without the room booking');
+    assert.equal(sheet(g).gold, coin, 'no money leaves without the room booking');
     assert.equal(lodging(g).length, 0);
     assert.equal(g.state().clock.minute, minute);
     // a part of the price of the room on offer (2 of 4 cp)
     const h = await atInn(4);
-    await say(h, 'I pay the innkeeper two copper toward the room and sleep until morning.', PAY(2, 'two copper toward the room'), SLEEP());
+    await say(h, 'I pay the innkeeper 2 gold toward the room and sleep until morning.', PAY(2, '2 gold toward the room'), SLEEP());
     assert.equal(statuses(h)[0][1], 'refused');
-    assert.equal(sheet(h).coin_cp, coin, 'a too-low purchase limit is no free payment');
+    assert.equal(sheet(h).gold, coin, 'a too-low purchase limit is no free payment');
     assert.deepEqual(statuses(h)[1], ['activity', 'refused', 'room not booked']);
     assert.equal(lodging(h).length, 0);
     assert.ok(openOffer(h), 'the room is still on offer');
     // its whole price: the room is booked, he sleeps in it
     const k = await atInn(4);
-    await say(k, 'I pay the innkeeper four copper for the room and sleep until morning.', PAY(4, 'four copper for the room'), SLEEP());
+    await say(k, 'I pay the innkeeper 4 gold for the room and sleep until morning.', PAY(4, '4 gold for the room'), SLEEP());
     assert.deepEqual(statuses(k), [['pay', 'resolved', null], ['activity', 'resolved', null]]);
     assert.equal(lodging(k).length, 1);
 });

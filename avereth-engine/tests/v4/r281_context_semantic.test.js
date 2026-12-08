@@ -48,8 +48,8 @@ const trading = (make, input) => { let base; return (st) => { base ??= make(); r
 const at = (n) => structuredClone(foldChat(user21, n).state);
 const R = JSON.parse(gz('batch20_finance138.json.gz')).records;
 const TAMC = R[99].commands[0].to;
-const TOTAL = (quote) => ({ basis: 'total', quote, currency_quote: null });
-const L = (what, cp, words, qty = 1) => ({ what, kind: 'goods', service: null, qty, price_cp: cp, said: `${words} for the ${what}`, phase: 'firm', condition: null, pricing: TOTAL(words), equipment: false });
+const TOTAL = (quote) => ({ basis: 'total', quote });
+const L = (what, gold, words, qty = 1) => ({ what, kind: 'goods', service: null, qty, price_gold: gold, said: `${words} for the ${what}`, phase: 'firm', condition: null, pricing: TOTAL(words), equipment: false });
 function playTurn(s, message, commands) {
     const g = guardCommands(message, commands, guardContext(s, content, buildCatalog(s, content, { known: true, c: true })));
     const ctx = resolveCommands(s, content, g.kept, (e) => applyEvent(s, e), { c: true, msg: 600, text: message });
@@ -59,13 +59,13 @@ function playTurn(s, message, commands) {
 }
 // the lamp oil at the Guild hall: three bottles offered, two bought (one left), then his limit for the cheese
 function lampOil() {
-    const s = applyWorld(structuredClone(R[99].state), content, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: TAMC, lines: [L('bottles of lamp oil', 9, 'Nine copper', 3)] }] }, { msg: 700, prose: 'Tam sets three bottles on the crate. "Nine copper for the bottles of lamp oil."' }).state;
-    s.entities.pc.sheet.coin_cp = 200;
+    const s = applyWorld(structuredClone(R[99].state), content, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: TAMC, lines: [L('bottles of lamp oil', 9, '9 gold', 3)] }] }, { msg: 700, prose: 'Tam sets three bottles on the crate. "9 gold for the bottles of lamp oil."' }).state;
+    s.entities.pc.sheet.gold = 200;
     s.turn += 1;
     const o = Object.values(s.offers).filter((x) => x.seller === TAMC && !x.bid).at(-1);
     return playTurn(s, 'I buy two of them.', [{ seq: 1, type: 'offer.accept', offer: o.id, lines: ['l1'], qty: 2, quote: 'I buy two of them.' }]);
 }
-const cheese = () => playTurn(lampOil(), 'I buy a wedge of cheese for at most five copper.', [{ seq: 1, type: 'buy', what: 'wedge of cheese', from: TAMC, qty: null, max_cp: 5, any_price: false, quote: 'I buy a wedge of cheese for at most five copper', price_evidence: TOTAL('five copper') }]);
+const cheese = () => playTurn(lampOil(), 'I buy a wedge of cheese for at most 5 gold.', [{ seq: 1, type: 'buy', what: 'wedge of cheese', from: TAMC, qty: null, max_gold: 5, any_price: false, quote: 'I buy a wedge of cheese for at most 5 gold', price_evidence: TOTAL('5 gold') }]);
 const birta = JSON.parse(gz('continuity211_absent_birta_b17.json.gz'));
 let arrowsHeld = 0;
 
@@ -75,7 +75,7 @@ let arrowsHeld = 0;
 const LAGEN = [
     { id: 'gespraech_entschaedigung', art: 'Gespräch', run: turn('b17-rogue', 19), situations: ['possession'], facts: [
         ['S', 'the two he speaks to, by the names he knows', 'names Alaric knows: Bree, Denna'], ['S', 'her card', 'Bree [npc.bree]'], ['S', 'his card', 'Denna [npc.denna]'],
-        ['S', 'the wound he answers for', 'own wounds: badly bruised shoulder'], ['P', 'what he pays', 'PAYS — 30 cp (3 Silver) to Bree'],
+        ['S', 'the wound he answers for', 'own wounds: badly bruised shoulder'], ['P', 'what he pays', 'PAYS — 30 gold to Bree'],
         ['P', 'his contract here, ready', 'Take the Garden Serpent of Millrace Lane'], ['P', 'its state', 'READY FOR TURN-IN']] },
     { id: 'gespraech_begleiterin', art: 'Gespräch', run: scene(() => at(42), 'Sera, what do you see ahead?'), situations: ['dungeon', 'possession'], facts: [
         ['S', 'the companion spoken to, her card', 'Sera [npc.sera] — person, maps and locks'], ['P', 'her companion mechanics', 'Sera [npc.sera] · rogue · Starter Dagger · follow · combat ready'],
@@ -86,20 +86,20 @@ const LAGEN = [
     { id: 'erinnerung_zeugin', art: 'Erinnerung', run: scene(() => structuredClone(birta.state), birta.input), situations: ['possession'], facts: [
         ['K', 'what she remembers, as she can identify it', 'told the stranger flatly that he had killed him'], ['K', 'where he last saw her', 'last witnessed at']] },
     { id: 'handel_restbestand', art: 'Handel', run: trading(lampOil, 'And the last one?'), situations: ['trade', 'possession'], facts: [
-        ['P', 'the position', 'bottles of lamp oil'], ['P', 'what is left and its price', '1 left, 3 cp for them'], ['P', 'the counterparty', `[${TAMC}]`]] },
+        ['P', 'the position', 'bottles of lamp oil'], ['P', 'what is left and its price', '1 left, 3 gold for them'], ['P', 'the counterparty', `[${TAMC}]`]] },
     { id: 'handel_preisgrenze', art: 'Handel', run: trading(cheese, 'Well?'), situations: ['trade', 'possession'], facts: [
-        ['P', 'his open purchase', 'to buy wedge of cheese'], ['P', 'his limit', 'at most 5 cp (his own words)'], ['P', 'the lamp oil still on offer', '1 left, 3 cp for them']] },
+        ['P', 'his open purchase', 'to buy wedge of cheese'], ['P', 'his limit', 'at most 5 gold (his own words)'], ['P', 'the lamp oil still on offer', '1 left, 3 gold for them']] },
     { id: 'handel_preisliste_gebot', art: 'Handel', run: trading(() => structuredClone(R[123].state), 'What do you have?'), situations: ['trade', 'possession'], facts: [
-        ['P', 'the smith\'s price list', 'fine F-Rank longsword'], ['P', 'its price', '1 for 140 cp'], ['P', 'the bid for his things', 'BID FOR HIS THINGS'],
-        ['P', 'one package', '4 cp for all of it, one package'], ['P', 'the counterparty', '[npc.npcsmith]']] },
+        ['P', 'the smith\'s price list', 'fine F-Rank longsword'], ['P', 'its price', '1 for 140 gold'], ['P', 'the bid for his things', 'BID FOR HIS THINGS'],
+        ['P', 'one package', '4 gold for all of it, one package'], ['P', 'the counterparty', '[npc.npcsmith]']] },
     { id: 'handel_gildenbestand', art: 'Handel', run: turn('b17-mage', 87), situations: ['trade', 'possession'], facts: [
-        ['P', 'the Guild\'s stock', 'Primer of Strike'], ['P', 'its price', '1 for 80 cp (Guild stock)'], ['P', 'the counterparty', '[npc.npcguild_clerk_ashbridge]'],
+        ['P', 'the Guild\'s stock', 'Primer of Strike'], ['P', 'its price', '1 for 80 gold (Guild stock)'], ['P', 'the counterparty', '[npc.npcguild_clerk_ashbridge]'],
         ['P', 'where he goes', 'GOES — to Ashbridge\'s market'], ['P', 'his contract count', '0 of 5 fen adder']] },
     { id: 'lernen_handbuch_gekauft', art: 'Lernen', run: turn('b16-rogue-sale', 71), situations: ['trade', 'possession'], facts: [
-        ['P', 'the purchase', 'ACCEPTS the offer — Primer of Mend for 80 cp'], ['P', 'what the manual teaches', 'Primer of Mend (manual · F · teaches mend)'],
-        ['P', 'his coin after it', 'Coin 1 Gold 3 Silver 5 Copper'], ['P', 'his payout already received', 'Cull the Gravel-Bar Otterhounds, 1 Gold 4 Silver already received']] },
+        ['P', 'the purchase', 'ACCEPTS the offer — Primer of Mend for 80 gold'], ['P', 'what the manual teaches', 'Primer of Mend (manual · F · teaches mend)'],
+        ['P', 'his coin after it', 'Coin 135 gold'], ['P', 'his payout already received', 'Cull the Gravel-Bar Otterhounds, 140 gold already received']] },
     { id: 'lernen_lernquelle', art: 'Lernen', run: trading(() => structuredClone(R[382].state), 'What primers do you keep?'), situations: ['trade', 'possession'], facts: [
-        ['P', 'what a primer teaches (until .280 not in the block)', 'Primer of Strike: manual · F · teaches strike'], ['P', 'its price', '1 for 80 cp (Guild stock)']] },
+        ['P', 'what a primer teaches (until .280 not in the block)', 'Primer of Strike: manual · F · teaches strike'], ['P', 'its price', '1 for 80 gold (Guild stock)']] },
     { id: 'besitz_munition', art: 'Besitz', run: scene(() => {
         const s = at(78);
         arrowsHeld = (s.entities.pc.sheet.inventory.standard_arrow ?? 0) + 12;
@@ -120,14 +120,14 @@ const LAGEN = [
         ['P', 'the foe, its HP and band', 'Grave Ghoul A (the grey body the color of dead grass and gr): L5 F Ghoul / flesh-eating undead; HP 25/72, SHORT'],
         ['P', 'the turn order', 'Turn order: Grave Ghoul A > Alaric'], ['P', 'the contract count', '0 of 3 grave ghouls']] },
     { id: 'gilde_anmeldung', art: 'Gilde', run: turn('b16-rogue-sale', 7), situations: ['possession'], facts: [
-        ['P', 'the registration fee', 'the Guild\'s registration fee is 2 silver (20 cp)'], ['P', 'the contract he cannot take yet', 'CANNOT ACCEPT — "Thin the Stranglewillow Sprouts"'],
+        ['P', 'the registration fee', 'the Guild\'s registration fee is 20 gold'], ['P', 'the contract he cannot take yet', 'CANNOT ACCEPT — "Thin the Stranglewillow Sprouts"'],
         ['P', 'the listing', 'quest.cull_the_gravel_bar_otterhounds: Cull the Gravel-Bar Otterhounds [listed]'], ['P', 'the listing (Dungeon)', 'quest.clear_glimmerdeep_grotto_level_1: Clear Glimmerdeep Grotto Level 1 [listed]'],
         ['S', 'the clerk he speaks to', 'Clerk [npc.npcglassmere_guild_clerk]']] },
     { id: 'gilde_brett_nach_abrechnung', art: 'Gilde', run: turn('user21', 49), situations: ['possession'], facts: [
-        ['P', 'the settlement just made', 'RECENT GUILD SETTLEMENT: Clear Glimmerdeep Grotto, Level 1, 5 Silver'], ['P', 'the listing', 'Thin the Barrow Ghouls [listed]'],
+        ['P', 'the settlement just made', 'RECENT GUILD SETTLEMENT: Clear Glimmerdeep Grotto, Level 1, 50 gold'], ['P', 'the listing', 'Thin the Barrow Ghouls [listed]'],
         ['S', 'the clerk he faces', 'Clerk [npc.clerk]']] },
     { id: 'vertrag_suche', art: 'Vertragsverfolgung', run: turn('b17-mage', 33), situations: ['possession'], facts: [
-        ['P', 'the pursued contract', 'Thin the Fen Adders at the Eel-Weirs'], ['P', 'its target and count', 'defeated (engine count): 1 of 5 fen adders'], ['P', 'its payout', 'payout: 140 cp'],
+        ['P', 'the pursued contract', 'Thin the Fen Adders at the Eel-Weirs'], ['P', 'its target and count', 'defeated (engine count): 1 of 5 fen adders'], ['P', 'its payout', 'payout: 140 gold'],
         ['P', 'the search, rolled', 'SEARCH CHECK (PER 7 vs 6)'], ['S', 'the population it hunts', 'fen adder, body-plan serpent, individual levels 4-7'], ['S', 'the adder here', 'Fen Adder A [mon.addernear_bank]']] },
     { id: 'rast_lager', art: 'Rast', run: turn('b17-mage', 109), situations: ['possession'], facts: [
         ['P', 'the sleep, booked', 'SLEEPS until morning'], ['P', 'what came back', 'HP 110→125/125'], ['P', 'the time after it', 'Day 3, 08:00'],

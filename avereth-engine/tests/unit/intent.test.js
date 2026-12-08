@@ -88,7 +88,7 @@ test('player authorization: voluntary PC changes are licensed by what the player
     yes('I take the coast road.', 'move');
     no('I look at the notice board.', 'travel');
     no('Where does the north road lead?', 'travel');
-    yes('"Here, thirty copper for the room."', 'pay');
+    yes('"Here, 30 gold for the room."', 'pay');
     yes('I buy a loaf of bread.', 'pay');
     no('Would you sell me a room?', 'pay');
     no('How much is a room?', 'pay');
@@ -127,9 +127,12 @@ test('taking a quest by name (Testrun 4); a look, a question or a single shared 
     assert.ok(!takesQuest('I take the Vermin in the Malthouse Cellar Quest', 'Wolves Near the Ashbridge Ford'));
 });
 
-test('handing over money is paying ("*i give her one Silver*", Test 5 run); handing over a thing is not', () => {
-    for (const t of ['*i give her one Silver and say* the registration for now', 'I hand him two copper', 'I put a silver on the counter', 'I count out five copper']) assert.ok(authorization(t).pay, t);
+test('handing over money is paying ("*i give her 10 gold*", Test 5 run); handing over a thing is not', () => {
+    for (const t of ['*i give her 10 gold and say* the registration for now', 'I hand him 2 gold', 'I put 10 gold on the counter', 'I count out 5 gold']) assert.ok(authorization(t).pay, t);
     for (const t of ['I give her the letter', 'I hand him my sword']) assert.ok(!authorization(t).pay && authorization(t).give, t);
+    // Paket 1C (Testrun 3, turn 4 in gold): the coin word is no move ("go\w*" read "gold"); going still is one
+    for (const t of ['*i give him 10 gold waiting for my change back*', 'golden light on the wall']) assert.equal(authorization(t).move, false, t);
+    assert.ok(authorization('I go to the gate').move);
 });
 
 test('a step back with the attack is the Turn\'s one-band move away (Core #12/#24)', () => {

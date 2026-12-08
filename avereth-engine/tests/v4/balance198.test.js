@@ -16,19 +16,20 @@ const p=(name,q='fine',rank='F',balance=true)=>itemProfile(c,{name:`${q} ${rank}
 function equip(s,profile){const o={id:'shield',name:'fine shield',kind:'item',qty:1,holder:{entity:'pc'},...itemTraits(c,{name:'fine shield'},s.clock.minute,profile)};applyEvent(s,{t:'object.created',d:{object:o}});const r=playerTurnV4(s,c,'I equip my shield',{c:true,commands:[{seq:1,type:'equip',object:'shield',quote:'I equip my shield'}],msg:20});assert.ok(r.events.some(e=>e.t==='item.equipped'));return r.state;}
 test('198: all F shield names have the complete approved quality sequence and guide/retail prices',()=>{
  for(const name of ['shield','buckler','kite shield','tower shield'])for(const balance of [false,true])for(const [i,q] of qs.entries()){
- const a=p(name,q,'F',balance);assert.deepEqual([a.def,a.mdef,a.value_cp],[[3,2,40],[4,3,56],[5,3,64],[5,4,72],[6,5,88]][i]);assert.equal(a.slot,'offhand');assert.equal(a.atk+a.matk,0);assert.equal(gearRetailPrice(c,a),a.value_cp);
+ const a=p(name,q,'F',balance);assert.deepEqual([a.def,a.mdef,a.value_gold],[[3,2,40],[4,3,56],[5,3,64],[5,4,72],[6,5,88]][i]);assert.equal(a.slot,'offhand');assert.equal(a.atk+a.matk,0);assert.equal(gearRetailPrice(c,a),a.value_gold);
  }
 });
 test('198: every other shield rank and every armor profile remains byte-identical to .197',()=>{
  const profiles=[];for(const rank of c.rules.ranks.order)for(const q of qs)for(const name of ['shield','heavy armor','robes'])if(!(rank==='F'&&name==='shield'))profiles.push(p(name,q,rank));
- assert.equal(createHash('sha256').update(JSON.stringify(profiles)).digest('hex'),'e479ed308443409c3f7fa81702a13e9710abad8ca5aaf213516ff2661e7cee29');
+ // Paket 1C (1 cp = 1 Gold): the same bytes but the name of the price field (until A0 value_cp); every number is the same
+ assert.equal(createHash('sha256').update(JSON.stringify(profiles).replaceAll('"value_gold":','"value_cp":')).digest('hex'),'e479ed308443409c3f7fa81702a13e9710abad8ca5aaf213516ff2661e7cee29');
 });
 test('198: shop and real bossloot book the same fine shield, with no extra effect',()=>{
  const expected=p('shield');assert.deepEqual(gearOfferProfile(c,{base:'shield',quality:'fine'}),{...expected,title:'shield'});
  const cc=structuredClone(c),cfg=cc.monsters.loot.special;cfg.class_chance=1;cfg.class_pool.warrior=['shield'];Object.assign(cfg.tiers.boss.first,{stone:0,types:{gear:100},quality:{fine:100}});
  const s=new Game(cc,{ruleset:2}).state;s.entities.pc.sheet.class='warrior';s.entities.foe={id:'foe',kind:'creature',name:'Warden',status:'dead',profile:{anchor:'goblin',rank:'F',level:9,type:'boss'},slot:{dungeon:'d',floor:1,cycle:1,id:'boss',role:'boss'}};
  const enc={id:'enc.shield',combatants:{pc:{id:'pc',side:'pc',current:{hp:20}},foe:{id:'foe',side:'hostile',current:{hp:0}}}};
- const r=lootEvents(s,cc,enc),o=r.events.find(e=>e.t==='object.created'&&e.d.object.profile?.kind==='gear').d.object;assert.deepEqual(o.profile,expected);assert.equal(o.profile.def,5);assert.equal(o.profile.value_cp,64);
+ const r=lootEvents(s,cc,enc),o=r.events.find(e=>e.t==='object.created'&&e.d.object.profile?.kind==='gear').d.object;assert.deepEqual(o.profile,expected);assert.equal(o.profile.def,5);assert.equal(o.profile.value_gold,64);
 });
 test('198: the actual offhand equip event adds exactly DEF5/MDEF3 and preserves the weapon',()=>{
  const s=new Game(c,{ruleset:2}).state,before=deriveCharacter(s.entities.pc.sheet,c),weapon=structuredClone(s.entities.pc.sheet.equipment.weapon),after=equip(s,p('shield')),sh=after.entities.pc.sheet,d=deriveCharacter(sh,c);

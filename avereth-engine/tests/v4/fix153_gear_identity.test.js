@@ -26,7 +26,7 @@ const HISTORIC_S1 = [
 ];
 const problems = (s) => validateState(s, content).filter((p) => !HISTORIC_S1.includes(p));
 const assertValid = chat => { const f = foldChat(chat); assert.deepEqual(f.errors, []); assert.deepEqual(problems(f.state), []); return f.state; };
-const coin = s => s.entities.pc.sheet.coin_cp;
+const coin = s => s.entities.pc.sheet.gold;
 function commands(s, list) {
     const events = [];
     const result = resolveCommands(s, content, list.map((c, i) => ({ seq: i + 1, ...c })), e => { events.push(e); applyEvent(s, e); }, { c: true, msg: 479, text: f.player });
@@ -44,14 +44,14 @@ async function start() {
     return chat;
 }
 test('153 original I479→I481: accepted catalog alias preserves one coat through equip/give, persisted reply and refused resale', async () => {
-    const chat = await start(), s = assertValid(chat), cp = coin(before());
+    const chat = await start(), s = assertValid(chat), gold = coin(before());
     assert.equal(s.objects[OLD].holder.entity, SELLER);
     assert.deepEqual(s.objects[OLD].profile, before().objects[OLD].profile);
     assert.equal(s.entities.pc.sheet.inventory[OLD], undefined);
     assert.equal(rec(chat[479]).events.some(e => e.t === 'object.created'), false);
     assert.equal(s.entities.pc.sheet.equipment.armor.object, 'obj.t251.superior_f_rank_chain_mail');
     assert.equal(s.objects['obj.t475.superior_f_rank_chain_mail'].holder.entity, 'pc', 'the separately bought second Superior coat remains a real spare');
-    assert.equal(coin(s), cp);
+    assert.equal(coin(s), gold);
     chat.push({ mes: f.reply, is_user: false, extra: {} }); processReplyAny(chat, 480, content);
     await runExtraction(chat, 480, content, async () => JSON.stringify(f.answer));
     assert.equal(rec(chat[480]).extraction.status, 'applied');
@@ -59,7 +59,7 @@ test('153 original I479→I481: accepted catalog alias preserves one coat throug
     chat.push({ mes: f.sale_player, is_user: true, extra: {} });
     await prepareGenerationAsync(chat, content, { settings: { planner: true }, llm: async () => JSON.stringify(f.sale_plan) });
     const final = assertValid(chat);
-    assert.equal(coin(final), cp, 'no sale of the already transferred coat');
+    assert.equal(coin(final), gold, 'no sale of the already transferred coat');
     assert.equal(Object.values(final.objects).filter(o => o.id === OLD || o.source?.item === OLD).length, 1);
     assert.deepEqual(assertValid(JSON.parse(JSON.stringify(chat))), final);
 });
@@ -85,7 +85,7 @@ test('153 worn aliases grant no transferable units; intentional DROP still perfo
     assert.equal(heldUnits(s, ALIAS), 0);
     assert.equal(commands(s, [{ type: 'give', object: ALIAS, qty: 1, to: SELLER }]).resolutions[0].status, 'refused');
     const events = [];
-    assert.ok(bookSale(s, e => events.push(e), { ref: ALIAS, units: 1, buyer: SELLER, cp: 4, what: 'mail' }).error);
+    assert.ok(bookSale(s, e => events.push(e), { ref: ALIAS, units: 1, buyer: SELLER, gold: 4, what: 'mail' }).error);
     assert.equal(events.length, 0);
     const dropped = commands(s, [{ type: 'drop', object: ALIAS, qty: 1 }]);
     assert.equal(dropped.resolutions[0].status, 'resolved');
@@ -110,23 +110,23 @@ test('153 physical alias stack sales keep quantities/profile and reject alias+ra
     assert.deepEqual(saleUnits(s, `item.${id}`), { units: 3 });
     let events = [];
     const emit = e => { events.push(e); applyEvent(s, e); };
-    const cp = coin(s);
-    assert.ok(bookSale(s, emit, { items: [{ ref: id, units: 1 }, { ref: `item.${id}`, units: 1 }], buyer: SELLER, cp: 8, what: 'two coats' }).error);
+    const gold = coin(s);
+    assert.ok(bookSale(s, emit, { items: [{ ref: id, units: 1 }, { ref: `item.${id}`, units: 1 }], buyer: SELLER, gold: 8, what: 'two coats' }).error);
     assert.equal(events.length, 0);
-    assert.equal(bookSale(s, emit, { ref: `item.${id}`, units: 1, splitId: `${id}_sold`, buyer: SELLER, cp: 4, what: 'one coat' }).ok, true);
-    assert.equal(coin(s), cp + 4); assert.equal(s.objects[id].qty, 2);
+    assert.equal(bookSale(s, emit, { ref: `item.${id}`, units: 1, splitId: `${id}_sold`, buyer: SELLER, gold: 4, what: 'one coat' }).ok, true);
+    assert.equal(coin(s), gold + 4); assert.equal(s.objects[id].qty, 2);
     assert.equal(s.objects[`${id}_sold`].holder.entity, SELLER);
     assert.deepEqual(s.objects[`${id}_sold`].profile, o.profile);
     assert.deepEqual(problems(s), []);
     // Stored bids and current commands may use either spelling of the same physical ID.
     const offer = { id: 'offer.test.alias', seller: SELLER, at: s.scene.at, status: 'open', bid: true,
-        price_cp: 8, lines: [{ id: 'l1', object: `item.${id}`, what: 'coats', qty: 2, price_cp: 8 }] };
+        price_gold: 8, lines: [{ id: 'l1', object: `item.${id}`, what: 'coats', qty: 2, price_gold: 8 }] };
     s.offers[offer.id] = offer;
-    assert.equal(bookSale(s, emit, { ref: id, units: 2, buyer: SELLER, cp: 8, what: 'remaining coats', offer }).ok, true);
+    assert.equal(bookSale(s, emit, { ref: id, units: 2, buyer: SELLER, gold: 8, what: 'remaining coats', offer }).ok, true);
     assert.deepEqual(s.objects[id].holder, { entity: SELLER });
-    assert.equal(coin(s), cp + 12);
-    assert.equal(bookSale(s, emit, { ref: `item.${id}`, units: 2, buyer: SELLER, cp: 8, what: 'resale', offer }).ok, undefined);
-    assert.equal(coin(s), cp + 12);
+    assert.equal(coin(s), gold + 12);
+    assert.equal(bookSale(s, emit, { ref: `item.${id}`, units: 2, buyer: SELLER, gold: 8, what: 'resale', offer }).ok, undefined);
+    assert.equal(coin(s), gold + 12);
     assert.deepEqual(problems(s), []);
 });
 test('153 ordinary item templates still materialize only the explicitly transferred units', () => {

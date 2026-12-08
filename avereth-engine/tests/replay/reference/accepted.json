@@ -5,9 +5,294 @@
  "rules": [],
  "cases": {
   "b18-rogue#339": {
-   "fingerprint": "sha256:80262945daae439db57e2d22aec69669730bd79d7f782e45e13040db672037a2",
+   "fingerprint": "sha256:22c9f9e7d48b8100b3316b2385629b2e530a8d160fda43853e3e6529e5b1a9ab",
    "category": "protocol",
-   "reason": "Arch P1B (§13.2.2 a): the hint repair dropped the floor of seq 2 (min_cp 2 on his words 'and the two'); narrowConsent keeps the narrower floor of the first answer, since a repair may only narrow his authority. Both sells are refused as before (nobody to sell to); no state differs."
+   "reason": "Arch P1B (§13.2.2 a), accepted before; Arch P1C: the same output in gold keys (min_gold instead of min_cp). The hint repair dropped the floor of seq 2 (2 on his words \"and the two\"); narrowConsent keeps the narrower floor of the first answer, since a repair may only narrow his authority. Both sells are refused as before (nobody to sell to); no state differs."
+  },
+  "b16-rogue-sale#78": {
+   "fingerprint": "sha256:5bc34e58e2af8f6f64da7dbba06d7df990cef99f083b3bec5eb3a514009d01b6",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b16-rogue-sale#80": {
+   "fingerprint": "sha256:1c8af2fc69f69a71a6a933b0480f4f71ff3caba3fb1565d78f7bb130c2ba3ed5",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b17-rogue#26": {
+   "fingerprint": "sha256:3900bda8bec11295d16bb0435d84c39af6db6dd4ee2db49a52c1d7e5a13fd9d9",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b17-rogue#246": {
+   "fingerprint": "sha256:b62384b697b25078f34921397a06b55bd79d20992239c48e4ef0b426f57eed7e",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b17-warrior#65": {
+   "fingerprint": "sha256:5503d94123650ef0056957c20eb8451c5748493fc71bdaf4c8239d3832616553",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b17-warrior#66": {
+   "fingerprint": "sha256:b355ebcc48925b0bea9033e076d8262307b2eceb02729c733ad7afd8de912f9a",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b17-warrior#269": {
+   "fingerprint": "sha256:df8c4e13fe3d8734509c93d4059b8224813730c33073f92fcb86b58760f61132",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b18-rogue#192": {
+   "fingerprint": "sha256:27ab8cf5048cc5f2f7cf228e4c2b22470264006c442bad04cb50d04fa108c859",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b18-warrior#44": {
+   "fingerprint": "sha256:6b82c90c22f6617513c43bdf0b311ab81f4f6e8f417b9993f1848fda6b508c5f",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b18-warrior#52": {
+   "fingerprint": "sha256:6d6535ef17b7356ad8fcc1d24ffb2e76c8274987ec3659b71a3e84bf30654218",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b18-warrior#166": {
+   "fingerprint": "sha256:be8b3fbb61670a68bc87ccc1dc6441ec7fab0852e06ae95dd39890fb472ba643",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b18-warrior#174": {
+   "fingerprint": "sha256:8606928a47aff8bfdc875be81c24d6992aef127a2d61ade26a9c8882d8fa90c0",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b18-warrior#233": {
+   "fingerprint": "sha256:fea4db4778d49550fad43c7ce82810ef5ce6282ca2aa9718e3b963274496eebd",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b18-warrior#234": {
+   "fingerprint": "sha256:3e764f072fc44d60d9f2b207887d0550ae8aebaa1cfb8b6d89241f4846899b0e",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b18-warrior#260": {
+   "fingerprint": "sha256:dd74a2fd907fdd92907bdd06c3838b3b177170e16ea23c4334c7bf2f797231d3",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b18-warrior#320": {
+   "fingerprint": "sha256:e85e6a3a61dcd72777535c298fa46716e905ceb77ecedd9c396d1c0765e95b6b",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b19-mage#132": {
+   "fingerprint": "sha256:a64389a00d41501273afb67ff06c9b15a462c471b0d8296ba4544dc11fce9744",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b19-mage#141": {
+   "fingerprint": "sha256:c76ba14339489f46fbc54a2252cb71bef4382b0b6ecd22a33232f2f67bdfae4f",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b19-mage#146": {
+   "fingerprint": "sha256:f5603eb2e6a32074e6f88fbff24ca5a6556921b786e7a36ea26aa9a10a973cb5",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b19-mage#152": {
+   "fingerprint": "sha256:c6183fd18228cf099709ee3a29174f2c0c2cec4799e55175092eab60fc7ceabe",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b19-warrior#78": {
+   "fingerprint": "sha256:a86e8dccff5b42a55b7a53fad23566d60eabe9da153ddadfa35bd5a0d43707d4",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b19-warrior#162": {
+   "fingerprint": "sha256:1660d4b7eb34cb7c544b17513e387c1c9c03acbab83094d6892f957474b253fa",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b19-warrior#202": {
+   "fingerprint": "sha256:a951e06156ea6d7d22309139b3c0271c2bcdf0a94d6e479022f5fa1570f44436",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b19-warrior#244": {
+   "fingerprint": "sha256:33e098110850c43efa9b63967c80d616f7222ba6b430bf5fc07bdac52b25763f",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b19-warrior#332": {
+   "fingerprint": "sha256:33060d8f27fe918ad6ea3c7d0a54eb77ac13bee06d261a8c90914085137749e4",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+  },
+  "b17-mage#90": {
+   "fingerprint": "sha256:e31419b5a627c9bcd0fb01d932ecc15362a769e52395e3563bf06d62d68eaff7",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b17-mage#212": {
+   "fingerprint": "sha256:0c5aee2829248df490cc3c0614b9cafc82daa1be5f6aa6dffb5e607d73d4f0f0",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b17-rogue#230": {
+   "fingerprint": "sha256:54f5e63b9f1ff4a55b75566977041bc34b7d65b4b0a9e0df2d137581f0a93d86",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b17-warrior#295": {
+   "fingerprint": "sha256:af71bec62a91c687321e847e7ad6e9dda2c9bf5f738c2196ab129aa83bad2c30",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b18-rogue#266": {
+   "fingerprint": "sha256:1804f1133405ac4216674ed5e057dcfa8be1b1738b0e06178ab5aa98b19ed5c9",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b18-rogue#338": {
+   "fingerprint": "sha256:eabc80ae42bd7c2f56097011894729e9e9182828823d4dc69553facdedfaf97c",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b18-warrior#318": {
+   "fingerprint": "sha256:8246cffe5ba4fe22388939f6b6258e843f9fd04ce0c6247f41e2fb107b141899",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-mage#46": {
+   "fingerprint": "sha256:b444d0dd1534b333d1e68f1ad4a1ec93ddd997f2f183554d157977ff82e2333b",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-rogue#46": {
+   "fingerprint": "sha256:69f21bb401b51db9ebf56eb26b8950a6f4153ec5d46e1ada7d1c609613e1d2a9",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-warrior#92": {
+   "fingerprint": "sha256:7bd68b3362f9f131cdc6abd5286f503b1d6707513cb416fe8939bae1609ea7a0",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-warrior#325": {
+   "fingerprint": "sha256:69a5a2ede1170ae2d44e8226e4376fb76bdb3201c28b73cafe327ace492da990",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-warrior#327": {
+   "fingerprint": "sha256:d04e4b2877ff0364e7b8df7ec1f2d17ebb771f583b17393b4e205dac3ea17a61",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-warrior#335": {
+   "fingerprint": "sha256:df48b1a986537899cc0d06f749d4754c4c239ef5acd9da56f5832d2457e59f7c",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-warrior#336": {
+   "fingerprint": "sha256:abc00886e963384b666a463de3b37962a32b5f0d1a40b54e8e89870eb8a4e6a2",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-warrior#339": {
+   "fingerprint": "sha256:0369166f58915d07d9ec42553665861f47dfb23280063f5c51100a4b837c2551",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-warrior#343": {
+   "fingerprint": "sha256:3820d8a523031c9f91a7c1ee2328c6349182dace154a091e701429f175de1830",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-warrior#345": {
+   "fingerprint": "sha256:0a7c8286b94b03f523794002baf216194fcdde06585855cc5ec86f69025f0328",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-warrior#346": {
+   "fingerprint": "sha256:0db01439540398dac0f39f7ed507c7a007ad3273efd394ba9e29afbde47f027e",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-warrior#347": {
+   "fingerprint": "sha256:81654a5ea7e9da60640bb296a7f2442cca03f14c0f77870498a20315574aeda9",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b19-warrior#349": {
+   "fingerprint": "sha256:a0b480b20e0bcdc4af63616c2e183a36ca33eedbd9d1b9700b7f50b238c67ce1",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+  },
+  "b17-warrior#258": {
+   "fingerprint": "sha256:e063c6ea926be9312ab0ba4916bee83bc7fc4a38269e1d043bef9eadb21b1dad",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): an engine-priced line's evidence range ends one character earlier: the reference's range on the old coin words is moved onto the adapted text by token alignment and keeps a trailing character; the engine's own range covers exactly \"<n> gold\". Price, lines, profile and terms are equal."
+  },
+  "b18-warrior#170": {
+   "fingerprint": "sha256:3b50a407882eff38a3d4fddd57a795d6ac4deee1c3cb5d308fe387c550196f9c",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): an engine-priced line's evidence range ends one character earlier: the reference's range on the old coin words is moved onto the adapted text by token alignment and keeps a trailing character; the engine's own range covers exactly \"<n> gold\". Price, lines, profile and terms are equal."
+  },
+  "b19-mage#38": {
+   "fingerprint": "sha256:f85afdc43043bce33256e6658400dcd5b5bbd0be804d6836a5ec6804852c20d0",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): an engine-priced line's evidence range ends one character earlier: the reference's range on the old coin words is moved onto the adapted text by token alignment and keeps a trailing character; the engine's own range covers exactly \"<n> gold\". Price, lines, profile and terms are equal."
+  },
+  "b17-warrior#184": {
+   "fingerprint": "sha256:c88ae1243715b95e9f55f31d5a1151ef664bdd7458ddb1581496b2c2c1d9af43",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): intended (no conversion of coin words with one coin): a reported number that differs from its price words is no price, A0's rule for a plain sum. The recorded extractor answer keeps an old-system conversion slip (400 for \"four silver\", 25 for \"two silver, ten copper\", 110 for \"one gold ten silver\"); A0 corrected it to the words (amount.corrected), the gold engine records no offer line or bid and says so in a correction. A gold reply has no such conversion to slip on."
+  },
+  "b18-rogue#260": {
+   "fingerprint": "sha256:20b83f658891d524ea879893701a38d3dc4954c327f574b19f714bf93e113ae9",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): intended (no conversion of coin words with one coin): a reported number that differs from its price words is no price, A0's rule for a plain sum. The recorded extractor answer keeps an old-system conversion slip (400 for \"four silver\", 25 for \"two silver, ten copper\", 110 for \"one gold ten silver\"); A0 corrected it to the words (amount.corrected), the gold engine records no offer line or bid and says so in a correction. A gold reply has no such conversion to slip on."
+  },
+  "b19-warrior#340": {
+   "fingerprint": "sha256:b4612632a525a8a03aaf9af5d94537b35f46c580c9e8cf95e0b889c1bafb71d0",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): intended (no conversion of coin words with one coin): a reported number that differs from its price words is no price, A0's rule for a plain sum. The recorded extractor answer keeps an old-system conversion slip (400 for \"four silver\", 25 for \"two silver, ten copper\", 110 for \"one gold ten silver\"); A0 corrected it to the words (amount.corrected), the gold engine records no offer line or bid and says so in a correction. A gold reply has no such conversion to slip on."
+  },
+  "b17-rogue#19": {
+   "fingerprint": "sha256:f40d96e27b839af51ef739656c640363de0cd08696b64fcd2320d85a0c0dd719",
+   "category": "semantic",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): converter limit: \"I have three silver—I'll give two to Bree\" meant two silver; the converter adapts an amount with its coin word only, so the adapted message reads \"I have 30 gold—I'll give two\", and the gold reader takes the elided \"two\" as 2 gold. The recorded first answer (20) no longer matches its words and the recorded repair answer (30, quoting \"30 gold\") is used. It stays an unconfirmed payment card (needs_confirmation): nothing is paid in either."
+  },
+  "b17-rogue#138": {
+   "fingerprint": "sha256:bf37ae57b6deb58949e291552526fb8f63751434d1ef0433c17ab53c1b9b4ee0",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the found coins \"the spilled copper coins from the den hoard\" are \"the spilled gold coins …\" in the adapted extraction; the engine derives the object id from that name, the reference keeps the id of the old name (obj.t138.the_spilled_copper_coins_…). Same object, name, holder and quantity."
+  },
+  "b18-rogue#130": {
+   "fingerprint": "sha256:4d1bff7c99ccc51faf8c726dc86165189772c79a4e0cb87af13e3e838f9e2455",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): A0 read the inverted \"a copper six\" from the sentence (reason coin_from_sentence); the adapted \"6 gold\" is read literally (reason literal, its range). Same price 6, same offer."
+  },
+  "b18-rogue#131": {
+   "fingerprint": "sha256:a42b0004aeb7416d2aadcf1b4f4549f8fb840ada27e25e70c574ae38b280dd9d",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the money quote of the payment: the reference keeps the planner's \"six\" (of \"the copper six\"), the engine now quotes the adapted literal \"6 gold\". Same payment of 6 to Master Hult."
+  },
+  "b18-rogue#196": {
+   "fingerprint": "sha256:5e145da9f31ae5e66e02e7be767cd2b3f0148645e2b79699df0b2cf635b345e9",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the rejected coin relation is unchanged; its money quote \"One silver\" was adapted to \"10 gold\" in the reference, while the message's \"One silver, fifty-three\" has no value-equal reading (the old reader could not read it) and stays as it was. Rejected in both."
+  },
+  "b19-rogue#45": {
+   "fingerprint": "sha256:2f214b03205ef58f456f5c937846e67b15f42a4fc2cb5f974956cabd573c6f9a",
+   "category": "protocol",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): A0's money guard (agency.js MONEY) missed the plural in \"Two coppers, sold\" and dropped both sells as not held; the adapted \"2 gold, sold\" reaches the trade handler, which refuses both for the same reason (he does not hold them). Nothing is sold in either."
   }
  },
  "engine": "4.3.0-c.6.6.287"

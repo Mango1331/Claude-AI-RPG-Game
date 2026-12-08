@@ -75,7 +75,7 @@ test('P2-R1 unchanged: a party present settles; the id and a copy of the parties
 });
 
 test('D1 neighbouring limit: a promise reported as a debt under its id is judged by its parties like any report', async () => {
-    const other = JSON.stringify({ scene: 'here', expected: {}, deltas: [{ scene: null, seq: 1, type: 'thread', id: 'thread.test.anna', kind: 'debt', status: 'resolved', text: 'Bess paid back the two silver she owed', resolution: 'paid', who: ['npc.test.bess', 'pc'] }] });
+    const other = JSON.stringify({ scene: 'here', expected: {}, deltas: [{ scene: null, seq: 1, type: 'thread', id: 'thread.test.anna', kind: 'debt', status: 'resolved', text: 'Bess paid back the 20 gold she owed', resolution: 'paid', who: ['npc.test.bess', 'pc'] }] });
     const a = await replyCase(content, 124, { chat: cairnWith({ bess: 'clerk' }), answer: other });
     assert.equal(identity(a.r).length, 1, 'another party: another matter');
     assert.equal(valid(a.chat, content).threads['thread.test.anna'].status, 'open');
@@ -92,8 +92,8 @@ test('D1 neighbouring limit: a promise reported as a debt under its id is judged
 // ---------------------------------------------------------------------------------------------------------- P2-R2
 const SHOP = 'loc.ashbridge.bookshop_with_the_primer';
 const SELLER = 'npc.npcshopkeeper_primer';
-const coin = (s) => s.entities.pc.sheet.coin_cp;
-const line = (what, qty, cp, said) => ({ what, kind: 'goods', service: null, qty, price_cp: cp, said, effect: null, teaches: null, equipment: false, base: null, quality: null, phase: 'firm', condition: null, pricing: { basis: 'total', quote: said, currency_quote: 'copper' } });
+const coin = (s) => s.entities.pc.sheet.gold;
+const line = (what, qty, gold, said) => ({ what, kind: 'goods', service: null, qty, price_gold: gold, said, effect: null, teaches: null, equipment: false, base: null, quality: null, phase: 'firm', condition: null, pricing: { basis: 'total', quote: said } });
 /** The bookshop after T41 with extra things on display and a reply offering lines of them (bought when asked). */
 async function shop(objects, prose, lines, accept = null) {
     const chat = await chainCase(content, 81, 82);
@@ -105,7 +105,7 @@ async function shop(objects, prose, lines, accept = null) {
     const offer = Object.values(valid(chat, content).offers).filter((o) => o.seller === SELLER && o.status === 'open').at(-1);
     if (accept) {
         chat.push({ mes: accept.text, is_user: true, is_system: false, extra: {} });
-        await playerCase(content, chat.length - 1, { chat, answers: [JSON.stringify({ commands: [{ seq: 1, type: 'offer.accept', offer: offer.id, lines: [offer.lines[0].id], qty: accept.qty ?? null, party_words: null, agreed_cp: null, price_evidence: null, quote: accept.text }] })] });
+        await playerCase(content, chat.length - 1, { chat, answers: [JSON.stringify({ commands: [{ seq: 1, type: 'offer.accept', offer: offer.id, lines: [offer.lines[0].id], qty: accept.qty ?? null, party_words: null, agreed_gold: null, price_evidence: null, quote: accept.text }] })] });
     }
     return { chat, offer };
 }
@@ -118,7 +118,7 @@ async function command(chat, mes, cmd) {
 const QUILLS = [{ id: 'obj.test.quill_a', name: 'quill', holder: { loc: SHOP } }, { id: 'obj.test.quill_b', name: 'quill', holder: { loc: SHOP } }];
 
 test('P2-R2: one of two equal quills bought (no link, a new quill); the two on display are still bought, not taken', async () => {
-    const { chat, offer } = await shop(QUILLS, 'The shopkeeper held up a quill. "A quill, two copper."', [line('quill', 1, 2, 'A quill, two copper')], { text: 'I buy the quill.' });
+    const { chat, offer } = await shop(QUILLS, 'The shopkeeper held up a quill. "A quill, 2 gold."', [line('quill', 1, 2, 'A quill, 2 gold')], { text: 'I buy the quill.' });
     assert.equal(offer.lines[0].object, undefined, 'ambiguous: not linked (K2)');
     const before = valid(chat, content);
     assert.equal(before.offers[offer.id].status, 'accepted');
@@ -136,7 +136,7 @@ test('P2-R2: one of two equal quills bought (no link, a new quill); the two on d
 
 test('P2-R2: the rest of a displayed stack after he bought part of it stays the seller\'s', async () => {
     const { chat } = await shop([{ id: 'obj.test.candles', name: 'tallow candles', qty: 5, holder: { loc: SHOP } }],
-        'The shopkeeper tapped the bundle of tallow candles on the shelf. "Two of those for four copper."', [line('tallow candles', 2, 4, 'Two of those for four copper')], { text: 'I take the two candles.', qty: 2 });
+        'The shopkeeper tapped the bundle of tallow candles on the shelf. "Two of those for 4 gold."', [line('tallow candles', 2, 4, 'Two of those for 4 gold')], { text: 'I take the two candles.', qty: 2 });
     assert.equal(valid(chat, content).objects['obj.test.candles'].qty, 3);
     const res = await command(chat, 'I take the rest of the candles from the shelf.', { type: 'take', object: 'obj.test.candles', qty: 3 });
     assert.equal(res.status, 'refused');
@@ -144,19 +144,19 @@ test('P2-R2: the rest of a displayed stack after he bought part of it stays the 
 });
 
 test('P2-R2 positive: what he bought and laid down is his to take back, also beside an open offer of the same', async () => {
-    const { chat } = await shop(QUILLS, 'The shopkeeper held up a quill. "A quill, two copper."', [line('quill', 1, 2, 'A quill, two copper')], { text: 'I buy the quill.' });
+    const { chat } = await shop(QUILLS, 'The shopkeeper held up a quill. "A quill, 2 gold."', [line('quill', 1, 2, 'A quill, 2 gold')], { text: 'I buy the quill.' });
     const mine = Object.values(valid(chat, content).objects).find((o) => o.name === 'quill' && o.holder?.entity === 'pc').id;
     assert.equal((await command(chat, 'I set my quill down on the counter.', { type: 'drop', object: mine, qty: 1 })).status, 'resolved');
     // a new offer of quills while his own lies there
-    chat.push({ mes: 'The shopkeeper nodded at the quills. "Another, two copper, if you like."', is_user: false, is_system: false, extra: {} });
-    await replyCase(content, chat.length - 1, { chat, answer: JSON.stringify({ scene: 'here', expected: {}, deltas: [{ scene: null, seq: 1, type: 'offer', seller: SELLER, lines: [line('quill', 1, 2, 'Another, two copper')] }] }) });
+    chat.push({ mes: 'The shopkeeper nodded at the quills. "Another, 2 gold, if you like."', is_user: false, is_system: false, extra: {} });
+    await replyCase(content, chat.length - 1, { chat, answer: JSON.stringify({ scene: 'here', expected: {}, deltas: [{ scene: null, seq: 1, type: 'offer', seller: SELLER, lines: [line('quill', 1, 2, 'Another, 2 gold')] }] }) });
     const res = await command(chat, 'I pick my quill back up.', { type: 'take', object: mine, qty: 1 });
     assert.equal(res.status, 'resolved', JSON.stringify(res));
     assert.equal(valid(chat, content).objects[mine].holder.entity, 'pc');
 });
 
 test('P2-R2 positive: a thing no offer ever named stays free to take in the same shop', async () => {
-    const { chat } = await shop([...QUILLS, { id: 'obj.test.scrap', name: 'scrap of paper', holder: { loc: SHOP } }], 'The shopkeeper held up a quill. "A quill, two copper."', [line('quill', 1, 2, 'A quill, two copper')], { text: 'I buy the quill.' });
+    const { chat } = await shop([...QUILLS, { id: 'obj.test.scrap', name: 'scrap of paper', holder: { loc: SHOP } }], 'The shopkeeper held up a quill. "A quill, 2 gold."', [line('quill', 1, 2, 'A quill, 2 gold')], { text: 'I buy the quill.' });
     const res = await command(chat, 'I pick up the scrap of paper from the floor.', { type: 'take', object: 'obj.test.scrap', qty: 1 });
     assert.equal(res.status, 'resolved');
     assert.equal(valid(chat, content).objects['obj.test.scrap'].holder.entity, 'pc');
@@ -164,7 +164,7 @@ test('P2-R2 positive: a thing no offer ever named stays free to take in the same
 
 // ---------------------------------------------------------------------------------------------------------- P3
 test('P3: two lines of one new offer never name the same displayed quill; the first one does', async () => {
-    const { offer } = await shop([QUILLS[0]], 'The shopkeeper held up a quill. "This quill, two copper. A second quill, three copper."', [line('quill', 1, 2, 'This quill, two copper'), line('quill', 1, 3, 'A second quill, three copper')]);
+    const { offer } = await shop([QUILLS[0]], 'The shopkeeper held up a quill. "This quill, 2 gold. A second quill, 3 gold."', [line('quill', 1, 2, 'This quill, 2 gold'), line('quill', 1, 3, 'A second quill, 3 gold')]);
     assert.deepEqual(offer.lines.map((l) => l.object ?? null), ['obj.test.quill_a', null]);
     assert.ok(pilot.length === 141);
 });

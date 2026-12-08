@@ -34,12 +34,12 @@ test('User12 first bids bind to the buyer’s own statement for the actual goods
         const offer = result.events.find(e => e.t === 'offer.created' && e.d.offer.bid)?.d.offer;
         assert.ok(offer, JSON.stringify(result.events.filter(e => e.t === 'delta.rejected')));
         assert.equal(offer.terms,'firm');
-        assert.equal(offer.price_cp,price);
+        assert.equal(offer.price_gold,price);
         assert.ok(!result.events.some(e => e.t === 'coin.changed'));
         const state = result.state;
         const events = [];
         const send = (quote, msg) => resolveCommands(state,content,[
-            {seq:1,type:'offer.accept',offer:offer.id,lines:null,qty:null,agreed_cp:null,quote}
+            {seq:1,type:'offer.accept',offer:offer.id,lines:null,qty:null,agreed_gold:null,quote}
         ],e => {events.push(e); applyEvent(state,e);},{c:true,msg});
         send('Is that the price?', index + 1);
         assert.equal(events.filter(e => e.t === 'transaction.completed').length,0);
@@ -51,10 +51,10 @@ test('User12 first bids bind to the buyer’s own statement for the actual goods
 });
 
 test('a price reason is distinct from an unfulfilled prerequisite', () => {
-    const quote = 'Four copper';
-    for (const text of ['Four copper, because I can hardly resell it.', 'Four copper. I mostly see them only when someone is desperate.'])
+    const quote = '4 gold';
+    for (const text of ['4 gold, because I can hardly resell it.', '4 gold. I mostly see them only when someone is desperate.'])
         assert.equal(openConditionNear(text,0,quote.length),null,text);
-    for (const text of ['Four copper, if the clasp is intact.', 'Four copper. The appraiser must approve it first.', 'Four copper, only if the clasp is intact.'])
+    for (const text of ['4 gold, if the clasp is intact.', '4 gold. The appraiser must approve it first.', '4 gold, only if the clasp is intact.'])
         assert.ok(openConditionNear(text,0,quote.length),text);
 });
 
@@ -72,28 +72,28 @@ function robeBid(prose, said, { buyer = 'npc.marta', condition = null } = {}) {
 }
 
 test('R1: the price and goods must come from the named buyer’s own commercial clause', () => {
-    const prose = 'Marta said, “I can give you two copper for the robe.” Tomas said, “I can give you four copper for the robe.”';
-    for (const said of ['I can give you two copper for the robe … I can give you four copper for the robe',
-        'I can give you four copper for the robe']) {
+    const prose = 'Marta said, “I can give you 2 gold for the robe.” Tomas said, “I can give you 4 gold for the robe.”';
+    for (const said of ['I can give you 2 gold for the robe … I can give you 4 gold for the robe',
+        'I can give you 4 gold for the robe']) {
         const { issues, offer } = robeBid(prose, said);
         assert.notEqual(offer?.terms, 'firm', said);
         assert.deepEqual(issues, [], said);
     }
-    const { issues, offer } = robeBid(prose, 'I can give you four copper for the robe', { buyer: 'npc.npcemporium_clerk' });
+    const { issues, offer } = robeBid(prose, 'I can give you 4 gold for the robe', { buyer: 'npc.npcemporium_clerk' });
     assert.deepEqual(issues, []);
-    assert.deepEqual([offer?.seller, offer?.terms, offer?.price_cp, offer?.lines[0].object],
+    assert.deepEqual([offer?.seller, offer?.terms, offer?.price_gold, offer?.lines[0].object],
         ['npc.npcemporium_clerk', 'firm', 4, 'item.starter_light_robes']);
-    const mixedGoods = robeBid('Marta said, “The robe looks sound. Four copper for the staff.”', 'The robe looks sound … Four copper for the staff');
+    const mixedGoods = robeBid('Marta said, “The robe looks sound. 4 gold for the staff.”', 'The robe looks sound … 4 gold for the staff');
     assert.notEqual(mixedGoods.offer?.terms, 'firm');
     assert.deepEqual(mixedGoods.issues, []);
 
-    const incompatibleTotals = robeBid('“Two copper.” “Four copper for the robe.”', 'Two copper … Four copper for the robe');
+    const incompatibleTotals = robeBid('“2 gold.” “4 gold for the robe.”', '2 gold … 4 gold for the robe');
     assert.notEqual(incompatibleTotals.offer?.terms, 'firm');
     assert.deepEqual(incompatibleTotals.issues, []);
 });
 
 test('R2: a required return defers the bid, a separate appointment leaves it firm', () => {
-    const said = 'Four copper for the robe';
+    const said = '4 gold for the robe';
     for (const prose of [
         `Marta said, “${said}. Bring it back tomorrow.”`,
         `Marta said, “${said}. Come back tomorrow with the robe.”`,
@@ -108,9 +108,9 @@ test('R2: a required return defers the bid, a separate appointment leaves it fir
     assert.deepEqual(repaired.issues, []);
     assert.deepEqual([repaired.offer?.terms, repaired.offer?.condition], ['conditional', condition]);
     for (const prose of [
-        'Marta said, “Four copper for the robe. Tomorrow we can discuss the staff.”',
-        '“Four copper for the robe,” said Marta, who was meeting Tomas tomorrow.',
-        'Marta said, “Four copper for the robe. Bring the staff back tomorrow for a fitting.”',
+        'Marta said, “4 gold for the robe. Tomorrow we can discuss the staff.”',
+        '“4 gold for the robe,” said Marta, who was meeting Tomas tomorrow.',
+        'Marta said, “4 gold for the robe. Bring the staff back tomorrow for a fitting.”',
     ]) {
         const { issues, offer } = robeBid(prose, said);
         assert.deepEqual(issues, [], prose);

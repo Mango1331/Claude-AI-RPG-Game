@@ -38,7 +38,7 @@ test('the schema stays strict internally while the parser fills harmless soft om
         deltas: [
             { seq: 1, type: 'time', minutes: 20 },
             { seq: 2, type: 'arrive', at: 'loc.redmarch.guild_hall' },
-            { seq: 3, type: 'offer', seller: 'innkeeper', lines: [{ what: 'room', kind: 'service', service: 'lodging', qty: 1, price_cp: 4 }] },
+            { seq: 3, type: 'offer', seller: 'innkeeper', lines: [{ what: 'room', kind: 'service', service: 'lodging', qty: 1, price_gold: 4 }] },
         ],
     }), vocab, ids, { 1: 'go', 2: 'buy' });
     assert.equal(ok.valid, true, ok.errors.join('; '));

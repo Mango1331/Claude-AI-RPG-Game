@@ -40,7 +40,7 @@ function play(state, commands) {
     return { s, ctx };
 }
 function contract(s, objectives, proof = []) {
-    s.quests['quest.x'] = { id: 'quest.x', title: 'The Job', kind: 'guild_contract', status: 'active', rank: 'Novice', level: 1, qtype: 'standard', payout_cp: 90, client: 'the reeve',
+    s.quests['quest.x'] = { id: 'quest.x', title: 'The Job', kind: 'guild_contract', status: 'active', rank: 'Novice', level: 1, qtype: 'standard', payout_gold: 90, client: 'the reeve',
         desired_end_state: 'the road is safe', details: [], notes: [], proof, objectives: objectives.map((o, i) => ({ id: `o${i + 1}`, qty: null, unit: null, where: null, status: 'open', ...o })),
         history: [{ turn: s.turn, minute: s.clock.minute, status: 'active' }], source: { board: HALL, branch: 'loc.redmarch' } };
     s.guild.membership = { rank: 'Novice', since: { turn: 1, minute: 0 }, branch: 'loc.redmarch' };

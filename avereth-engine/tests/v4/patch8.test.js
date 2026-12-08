@@ -161,7 +161,7 @@ test('patch 8 (3): companies use the Glimmerdeep Grotto on their own days: they 
     let x = living(g, GROTTO);
     assert.ok(x.parties.length >= 1);
     // a contract to clear its level, taken before (an ordinary Guild contract of the board)
-    const q = { id: 'quest.glimmer', title: 'Clear the Outer Grottos', kind: 'guild_contract', status: 'active', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'crystal beetles', qty: null, unit: null, where: 'Glimmerdeep Grotto, level 1', status: 'open' }], proof: [], history: [{ turn: 1, minute: 0, status: 'active' }], source: { branch: 'loc.glassmere' }, taker: 'pc', details: [], notes: [] };
+    const q = { id: 'quest.glimmer', title: 'Clear the Outer Grottos', kind: 'guild_contract', status: 'active', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'crystal beetles', qty: null, unit: null, where: 'Glimmerdeep Grotto, level 1', status: 'open' }], proof: [], history: [{ turn: 1, minute: 0, status: 'active' }], source: { branch: 'loc.glassmere' }, taker: 'pc', details: [], notes: [] };
     inject(g, [{ t: 'quest.created', d: { quest: q } }]);
     // he waits nearby, day after day, while the companies come and go
     await walk(g, 'loc.glassmere', { text: '*I go back to Glassmere*', prose: 'Glassmere.' });
@@ -203,7 +203,7 @@ test('patch 8 (4): a cull shows its number on the board ("(4)"), counts "2/4 def
     const g = await campaign(content);
     register(g);
     const need = { branch: 'loc.alderwatch', rank: 'Novice', missing: 1, day: 1, have: [], c: true };
-    const answer = JSON.stringify({ listings: [{ title: 'Cull the Wolves', client: 'Hollin farmstead', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 50, task: 'Cull the wolves taking sheep at Hollin.', desired_end_state: 'The wolves at Hollin are culled.', objectives: [{ verb: 'DEFEAT', what: 'grey wolves', qty: null, unit: null, where: 'Hollin farmstead' }], proof: [] }] });
+    const answer = JSON.stringify({ listings: [{ title: 'Cull the Wolves', client: 'Hollin farmstead', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 50, task: 'Cull the wolves taking sheep at Hollin.', desired_end_state: 'The wolves at Hollin are culled.', objectives: [{ verb: 'DEFEAT', what: 'grey wolves', qty: null, unit: null, where: 'Hollin farmstead' }], proof: [] }] });
     const s0 = g.state();
     // A historical listing with no quantity still uses the original booking defaults.
     const p = { listings: JSON.parse(answer).listings };
@@ -234,7 +234,7 @@ test('patch 8 (5): "Clear Old Crown Catacombs — level 1": the level\'s state d
     register(g);
     hero(g);
     const need = { branch: 'loc.alderwatch', rank: 'Novice', missing: 1, day: 1, have: [], c: true };
-    const answer = JSON.stringify({ listings: [{ title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] }] });
+    const answer = JSON.stringify({ listings: [{ title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] }] });
     inject(g, []);
     const s0 = g.state();
     const p = parseBoard(answer, content, need, s0);
@@ -255,11 +255,11 @@ test('patch 8 (5): "Clear Old Crown Catacombs — level 1": the level\'s state d
     // turned in at the Guild desk: paid once, by the level he cleared (no trophy, no count)
     await walk(g, CATA, { text: '*I go back up to the chapel*', prose: 'The chapel.' });
     await walk(g, 'loc.alderwatch.guild_hall', { text: '*I go back to the Guild hall*', prose: 'The Guild hall.' });
-    const coin = g.state().entities.pc.sheet.coin_cp;
+    const coin = g.state().entities.pc.sheet.gold;
     await say(g, '*I turn in the contract*', { type: 'quest.turn_in', quest: q.id, quote: 'I turn in the contract' });
     const done = g.state();
     assert.equal(done.quests[q.id].status, 'completed');
-    assert.equal(done.entities.pc.sheet.coin_cp, coin + 60);
+    assert.equal(done.entities.pc.sheet.gold, coin + 60);
     assert.equal(lastUser(g).events.find((e) => e.t === 'proof.checked').d.mode, 'dungeon_clear');
 });
 
@@ -389,8 +389,8 @@ test('patch 8 (gate): the Glimmerdeep cleft asks its fee: entry waits for his co
     assert.match(linesOf(g), /CANNOT ENTER — the academy's gate-warden lets only registered Guild members into Glimmerdeep Grotto/);
     register(g, 'loc.glassmere');
     await say(g, '*I go in*', GO(GROTTO, 'I go in'));
-    assert.match(linesOf(g), /ENTRY FEE — the academy's gate-warden asks 10 cp/);
-    const coin = g.state().entities.pc.sheet.coin_cp;
+    assert.match(linesOf(g), /ENTRY FEE — the academy's gate-warden asks 10 gold/);
+    const coin = g.state().entities.pc.sheet.gold;
     const offer = Object.values(g.state().offers).find((o) => o.gate === GROTTO && o.status === 'open');
     assert.ok(offer);
     // the story walking him in anyway is refused: the fee is not paid
@@ -398,8 +398,8 @@ test('patch 8 (gate): the Glimmerdeep cleft asks its fee: entry waits for his co
     assert.equal(g.state().scene.at, GROTTO, 'he is still at the gate');
     assert.ok(r.record.events.some((e) => e.t === 'delta.rejected' && e.d.item?.type === 'arrive'));
     await say(g, '*I pay the fee*', { type: 'offer.accept', offer: offer.id, lines: ['l1'], qty: null, quote: 'I pay the fee' });
-    assert.match(linesOf(g), /PAYS — the entry fee of Glimmerdeep Grotto, 10 cp/);
-    assert.equal(g.state().entities.pc.sheet.coin_cp, coin - 10);
+    assert.match(linesOf(g), /PAYS — the entry fee of Glimmerdeep Grotto, 10 gold/);
+    assert.equal(g.state().entities.pc.sheet.gold, coin - 10);
     assert.ok(living(g, GROTTO).pass);
     await g.reply('He pays.', { expected: {}, deltas: [] });
     const into = await delve(g, 'Outer grotto', { root: GROTTO });
@@ -412,7 +412,7 @@ test('patch 8 (return stone): a guardian\'s or boss\'s Return Stone, crushed ins
     hero(g);
     await walk(g, CATA, { text: '*I go to the Old Crown Catacombs*', prose: 'The chapel.' });
     await delve(g, 'First gallery');
-    const stone = { id: 'obj.loot.return_stone.test', name: 'Return Stone', kind: 'item', stack: false, qty: 1, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: 1, how: 'loot' }, return_stone: true, use: 'consumable', value_cp: 60 };
+    const stone = { id: 'obj.loot.return_stone.test', name: 'Return Stone', kind: 'item', stack: false, qty: 1, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: 1, how: 'loot' }, return_stone: true, use: 'consumable', value_gold: 60 };
     inject(g, [{ t: 'object.created', d: { object: stone } }]);
     if (g.state().scene.present.some((id) => g.state().entities[id]?.kind === 'creature')) await fightAll(g);
     await say(g, '*I crush the return stone*', { type: 'use', object: stone.id, qty: null, quote: 'I crush the return stone' });
@@ -466,7 +466,7 @@ test('patch 8 (resources): the crystal vein of Glimmerdeep yields its shards onc
     register(g, 'loc.glassmere');
     hero(g);
     await walk(g, GROTTO, { text: '*I go to the Glimmerdeep Grotto*', prose: 'The cleft.' });
-    inject(g, [{ t: 'dungeon.pass', d: { id: GROTTO, pass: { turn: g.state().turn, cp: 0 } } }]);
+    inject(g, [{ t: 'dungeon.pass', d: { id: GROTTO, pass: { turn: g.state().turn, gold: 0 } } }]);
     await delve(g, 'Crystal hall', { root: GROTTO });
     if (g.state().scene.present.some((id) => g.state().entities[id]?.kind === 'creature')) await fightAll(g);
     const gather = { type: 'activity', kind: 'gather', what: 'crystal shards', minutes: 30, until: null, quote: 'I chip crystal shards from the vein' };

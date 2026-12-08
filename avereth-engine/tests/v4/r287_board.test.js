@@ -39,8 +39,8 @@ const VERGE = 'loc.alderwatch.verge';
 const kinds = (r) => (r?.events || []).map((e) => e.t);
 const titles = (r) => (r?.events || []).filter((e) => e.t === 'quest.created').map((e) => e.d.quest.title);
 const boardLine = (text) => (text.match(/^- (?:TODAY'S )?\w+ BOARD at .*$/m) || [null])[0];
-const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
-const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
+const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
 
 async function quiet(fn) { const was = content.rules.pulse.force; content.rules.pulse.force = QUIET; try { return await fn(); } finally { content.rules.pulse.force = was; } }
 /** A fresh campaign on the verge outside Alderwatch; every board answer the five notices below. */
@@ -147,7 +147,7 @@ test('A3: a counted board is not asked for task and end state; an answer without
     const req = boardRequest(s, content, need).messages.map((m) => m.content).join('\n');
     assert.match(req, /- The engine writes the task and end state of each listing in "listings" and of the fallback hunt from its objectives: write neither there/);
     assert.match(req, /- The variable contract keeps its own task and desired_end_state \(its shape below\)\./);
-    assert.match(req, /\{"listings": \[\{"title": "\.\.\.", "client": "\.\.\.", "rank": "\.\.\.", "level": 1, "qtype": "\.\.\.", "payout_cp": 0, "objectives": \[\.\.\.\]/, 'until d847e975: task and desired_end_state asked of every listing');
+    assert.match(req, /\{"listings": \[\{"title": "\.\.\.", "client": "\.\.\.", "rank": "\.\.\.", "level": 1, "qtype": "\.\.\.", "payout_gold": 0, "objectives": \[\.\.\.\]/, 'until d847e975: task and desired_end_state asked of every listing');
     assert.doesNotMatch(req, /desired_end_state is the single semantic completion gate/);
     assert.match(req, /"variable": \{"family": .*"task": "\.\.\.", "desired_end_state": "\.\.\."/, 'the variable contract keeps its own');
     // the archived answer with and without the listings' task and end state: the same quests

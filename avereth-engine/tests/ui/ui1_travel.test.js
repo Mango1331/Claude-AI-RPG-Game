@@ -69,7 +69,7 @@ const text = (o) => [...(o.actions || []), ...(o.extra || [])].join('\n');
 const evs = (chat, i, t) => (rec(chat[i])?.events || []).filter((e) => e.t === t);
 
 // ------------------------------------------------------------------------------------------------ part C: R3 with D9
-test('UI-1 case 13 (User20 M48–M50, archived answers): the avoided trap no longer stops the walk; no copied trap; arrival, turn-in and 90 cp', async () => {
+test('UI-1 case 13 (User20 M48–M50, archived answers): the avoided trap no longer stops the walk; no copied trap; arrival, turn-in and 90 gold', async () => {
     const chat = upTo(50);
     await playerAgain(chat, 49, FX.answers['49']);
     const o = outcomeOf(chat, 49);

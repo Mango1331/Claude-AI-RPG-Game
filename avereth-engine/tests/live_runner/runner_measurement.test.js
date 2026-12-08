@@ -109,11 +109,11 @@ test('coverage counts committed visits, sales and growth rather than narrative o
         { t: 'scene.moved', d: { at: 'loc.alderwatch', location: 'Alderwatch', place: 'Guild hall' } },
         { t: 'coin.changed', d: { id: 'pc', delta: 40, why: 'quest payout' } },
         { t: 'coin.changed', d: { id: 'pc', delta: 30, why: 'gift' } },
-        { t: 'transaction.completed', d: { to: 'pc', from: 'guild', cp: 40, for: 'A contract' } },
-        { t: 'transaction.completed', d: { to: 'pc', from: 'npc.friend', cp: 30, gift: { id: 'gift.1' } } },
-        { t: 'transaction.completed', d: { to: 'pc', from: 'npc.employer', cp: 10, job: 'quest.old_job' } },
-        { t: 'transaction.completed', d: { to: 'pc', from: 'npc.buyer', cp: 7, for: 'two pelts', at: 'loc.alderwatch' } },
-        { t: 'transaction.completed', d: { seller: 'npc.buyer', cp: 5, lines: ['bread'] } },
+        { t: 'transaction.completed', d: { to: 'pc', from: 'guild', gold: 40, for: 'A contract' } },
+        { t: 'transaction.completed', d: { to: 'pc', from: 'npc.friend', gold: 30, gift: { id: 'gift.1' } } },
+        { t: 'transaction.completed', d: { to: 'pc', from: 'npc.employer', gold: 10, job: 'quest.old_job' } },
+        { t: 'transaction.completed', d: { to: 'pc', from: 'npc.buyer', gold: 7, for: 'two pelts', at: 'loc.alderwatch' } },
+        { t: 'transaction.completed', d: { seller: 'npc.buyer', gold: 5, lines: ['bread'] } },
         { t: 'item.equipped', d: { id: 'pc', slot: 'body', item: 'travel_clothes' } },
         { t: 'skill.progress', d: { id: 'pc', skill: 'mage.flame_lance', from: { prof: 1, pp: 0 }, to: { prof: 2, pp: 0 } } },
     ];
@@ -123,7 +123,7 @@ test('coverage counts committed visits, sales and growth rather than narrative o
     const ev = evaluate(g.chat), coverage = ev.coverage;
     assert.equal(coverage.visitedPlaces.length, 1);
     assert.equal(coverage.sales.length, 1);
-    assert.equal(coverage.sales[0].cp, 7);
+    assert.equal(coverage.sales[0].gold, 7);
     assert.equal(coverage.equipmentChanges.length, 1);
     assert.equal(coverage.skillChanges.length, 1);
     assert.equal(coverage.skillChanges[0].kind, 'proficiency');

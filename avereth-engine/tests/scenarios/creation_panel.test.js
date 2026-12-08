@@ -92,7 +92,7 @@ test('a chat left stuck in creation by an older version recovers: the next messa
     const chat = [ai(GREETING)];
     processReply(chat, 0, content, { seed: 820931032 });
     const old = [['Warrior', 'BASE CLASS: WARRIOR — CONFIRMED. Choose 2: Cleave, Iron Guard, War Step, Shield Bash, Battle Cry.'],
-        ['Cleave + Iron Guard', 'CHARACTER CREATION COMPLETE. Skills: Cleave | Iron Guard. Five silver. No weapon.'],
+        ['Cleave + Iron Guard', 'CHARACTER CREATION COMPLETE. Skills: Cleave | Iron Guard. 50 gold. No weapon.'],
         ['*i Walk towards the gate of the city*', 'The road holds. A guard with a stylus waits at the gate.']];
     for (const [input, reply] of old) {
         chat.push(user(input));

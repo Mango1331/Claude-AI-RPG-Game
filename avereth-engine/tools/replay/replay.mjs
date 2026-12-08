@@ -31,6 +31,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
 import { hasContract, contractText } from './contract_c.mjs';
 import { hasFinanceContract, financeText } from './contract_f.mjs';
+import { recording, adaptedTo } from '../gold/convert.mjs';
 
 export const DEFAULT_CORPUS = path.join(ROOT, 'tests/replay/corpus');
 // The active reference (Repository-Konsolidierung 02.12.2026): the outputs of product .282 (920d1d7b), written after the
@@ -63,12 +64,31 @@ export function recordOutput(r, extra = {}) {
     };
 }
 
-export function loadCorpus(dir = DEFAULT_CORPUS) {
-    return fs.readdirSync(dir).filter((f) => f.endsWith('.json.gz')).sort().map((f) => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, f))).toString('utf8')));
+// Architekturtransformation Paket 1C (ENT-417): corpus and reference were recorded in the bisheriges Münzsystem. An
+// engine whose content knows gold as its only coin (no rules.currency) replays them value-equally adapted on load
+// (tools/gold/convert.mjs, 1 cp = 1 Gold, the records' hashes kept true); the files themselves are never changed.
+export const goldEngine = (content) => !!content?.rules && !content.rules.currency;
+const GOLD_HERE = goldEngine({ rules: JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'rules.json'), 'utf8')) });
+const adapted = (run, gold) => (gold && !run.gold ? { ...recording(run), gold: true } : run);
+
+export function loadCorpus(dir = DEFAULT_CORPUS, { gold = GOLD_HERE } = {}) {
+    return fs.readdirSync(dir).filter((f) => f.endsWith('.json.gz')).sort().map((f) => adapted(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, f))).toString('utf8')), gold));
 }
 
-export function loadRun(label, dir = DEFAULT_CORPUS) {
-    return JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, `${label}.json.gz`))).toString('utf8'));
+export function loadRun(label, dir = DEFAULT_CORPUS, { gold = GOLD_HERE } = {}) {
+    return adapted(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, `${label}.json.gz`))).toString('utf8')), gold);
+}
+
+/** A stored reference as an engine of gold reads it: its outputs value-equally adapted, once (Paket 1C), their text
+ * hashes and evidence ranges moved to the adapted texts of the corpus they were recorded on. */
+export function referenceFor(reference, gold = GOLD_HERE, dir = DEFAULT_CORPUS) {
+    if (!gold || reference.gold) return reference;
+    const runs = Object.fromEntries(Object.entries(reference.runs).map(([label, run]) => {
+        const file = path.join(dir, `${label}.json.gz`);
+        const chat = fs.existsSync(file) ? JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString('utf8')).chat : [];
+        return [label, adaptedTo(run, chat)];
+    }));
+    return { ...reference, runs, gold: true };
 }
 
 export async function engineAt(root = ROOT) {
@@ -224,8 +244,8 @@ export function firstDifference(a, b) {
 
 export async function replayCorpus(root = ROOT, corpusDir = DEFAULT_CORPUS, { labels = null } = {}) {
     const E = await engineAt(root);
-    const runs = loadCorpus(corpusDir).filter((r) => !labels || labels.includes(r.source.label));
-    const result = { engine: E.version, runs: {} };
+    const runs = loadCorpus(corpusDir, { gold: goldEngine(E.content) }).filter((r) => !labels || labels.includes(r.source.label));
+    const result = { engine: E.version, ...(goldEngine(E.content) ? { gold: true } : {}), runs: {} };
     for (const run of runs) {
         const { cases, coverage } = await replayRun(E, run);
         result.runs[run.source.label] = { source: run.source, coverage, fold: foldCheck(E, run), cases, drift: originalDrift(run, cases) };
@@ -416,14 +436,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (write) {
         const sha = opt('--sha');
         if (!sha) { console.error('--write-baseline needs --sha <commit of --engine>'); process.exit(2); }
-        const baseline = { format: 'avereth-replay-baseline-1', sha, engine: result.engine, ignored: IGNORED,
+        const baseline = { format: 'avereth-replay-baseline-1', sha, engine: result.engine, ignored: IGNORED, ...(result.gold ? { gold: true } : {}),
             runs: Object.fromEntries(Object.entries(result.runs).map(([k, v]) => [k, { source: v.source, coverage: v.coverage, cases: v.cases }])) };
         fs.writeFileSync(write, zlib.gzipSync(JSON.stringify(baseline), { level: 9 }));
         console.log(`baseline written: ${write} (${sha})`);
     }
     const check = opt('--check');
     if (check) {
-        const baseline = JSON.parse(zlib.gunzipSync(fs.readFileSync(check)).toString('utf8'));
+        const E = await engineAt(root);
+        const gold = goldEngine(E.content);
+        const baseline = referenceFor(JSON.parse(zlib.gunzipSync(fs.readFileSync(check)).toString('utf8')), gold, corpus);
         const { compared, diffs: all } = compareToBaseline(baseline, result);
         // --accepted <file>: the reasoned list of the records an intended change makes differ (package C:
         // tests/replay/accepted_c132_vs_126.json), each accepted only with the exact output it was checked with
@@ -441,8 +463,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         const fingerprinted = acceptedDiffs(all, list?.cases || {}, result);
         const { accepted, stale } = fingerprinted;
         // every difference left open is classified on its real prior state (state or protocol); rules accept protocol ones
-        const E = await engineAt(root);
-        const runsByLabel = Object.fromEntries(loadCorpus(corpus).map((r) => [r.source.label, r]));
+        const runsByLabel = Object.fromEntries(loadCorpus(corpus, { gold }).map((r) => [r.source.label, r]));
         const { open: ruled, byRule } = applyRules(E, runsByLabel, baseline, result, fingerprinted.open, list?.rules || []);
         const open = ruled.map((d) => (d.class ? d : { ...d, ...classifyDiff(E, runsByLabel, baseline, result, d) }));
         const kinds = open.reduce((n, d) => { const k = d.class === 'state' ? (d.mechanical ? 'state:mechanical' : 'state:narrative') : d.class; return { ...n, [k]: (n[k] || 0) + 1 }; }, {});
@@ -470,7 +491,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             const sha = opt('--sha');
             if (!sha) { console.error('--rebase needs --sha <commit of --engine>'); process.exit(2); }
             if (open.length || stale.length) { console.error(`--rebase refused: ${open.length} open, ${stale.length} stale`); process.exit(2); }
-            const reference = { format: 'avereth-replay-baseline-1', sha, engine: result.engine, ignored: IGNORED,
+            const reference = { format: 'avereth-replay-baseline-1', sha, engine: result.engine, ignored: IGNORED, ...(result.gold ? { gold: true } : {}),
                 previous: { sha: baseline.sha, engine: baseline.engine, differing: all.length, accepted: accepted.length, by_rule: byRule.length },
                 runs: Object.fromEntries(Object.entries(result.runs).map(([k, v]) => [k, { source: v.source, coverage: v.coverage, cases: v.cases }])) };
             fs.writeFileSync(next, zlib.gzipSync(JSON.stringify(reference), { level: 9 }));

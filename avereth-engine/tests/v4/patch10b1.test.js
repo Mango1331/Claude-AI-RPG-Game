@@ -62,7 +62,7 @@ async function registration() {
     inject(g, [
         ...(s.places[at] ? [] : [{ t: 'place.created', d: { place: { id: at, name: 'Guild hall', kind: 'guild_hall', parent: s.scene.location, realm: 'realm.valedorn_crown', tags: ['guild'] } } }]),
         { t: 'scene.moved', d: { at, location: s.scene.location, place: 'Guild hall', reset_present: true } },
-        { t: 'offer.created', d: { offer: { id: 'offer.registration', seller: 'guild', at, status: 'open', canon: true, lines: [{ id: 'l1', what: 'Guild registration fee', kind: 'service', service: 'guild_registration', qty: 1, price_cp: 20 }] } } },
+        { t: 'offer.created', d: { offer: { id: 'offer.registration', seller: 'guild', at, status: 'open', canon: true, lines: [{ id: 'l1', what: 'Guild registration fee', kind: 'service', service: 'guild_registration', qty: 1, price_gold: 20 }] } } },
     ]);
     return g;
 }
@@ -71,11 +71,11 @@ const accept = { seq: 2, type: 'offer.accept', offer: 'offer.registration', line
 test('10B-1 original pending registration executes dependent payment once through planner and guard', async () => {
     const g = await registration();
     await say(g, 'I register as Alaric Red. I pay the fee.', register, accept);
-    assert.equal(g.state().entities.pc.sheet.coin_cp, 30);
+    assert.equal(g.state().entities.pc.sheet.gold, 30);
     assert.equal(g.state().guild.membership?.rank, 'Novice');
     assert.equal(lastUser(g).events.filter(e => e.t === 'guild.registered').length, 1);
     await say(g, 'I pay the fee.', { ...accept, seq: 1, needs: undefined });
-    assert.equal(g.state().entities.pc.sheet.coin_cp, 30);
+    assert.equal(g.state().entities.pc.sheet.gold, 30);
 });
 test('10B-1 genuine guard refusals never fulfill dependencies, even for a member', async () => {
     for (const rule of ['no_evidence', 'npc_actor', 'negation', 'plan']) {
@@ -93,7 +93,7 @@ test('10B-1 pending, failed and absent predecessors stay blocked; closed offer i
         const s = g.state(), events = []; if (closed) s.offers['offer.registration'].status = 'closed';
         resolveCommands(s, content, [accept], e => { events.push(e); applyEvent(s, e); }, { c: true });
         assert.equal(events.find(e => e.t === 'cmd.resolved')?.d.reason, 'needs step 1');
-        assert.equal(s.entities.pc.sheet.coin_cp, 50);
+        assert.equal(s.entities.pc.sheet.gold, 50);
     }
 });
 test('10B-1 guard still removes only the redundant registration', () => {
@@ -129,9 +129,9 @@ test('10B-1 replacement cannot pay a closed offer or spend missing funds; V4-A d
     const g = await registration();
     for (const mode of ['closed', 'poor', 'a']) {
         const s = g.state(), events = []; if (mode === 'closed') s.offers[accept.offer].status = 'closed';
-        if (mode === 'poor') s.entities.pc.sheet.coin_cp = 0;
+        if (mode === 'poor') s.entities.pc.sheet.gold = 0;
         resolveCommands(s, content, [accept], e => { events.push(e); applyEvent(s, e); }, { c: mode !== 'a', dropped: [{ command: register, rule: 'redundant' }] });
         if (mode !== 'a') { assert.equal(events.filter(e => e.t === 'coin.changed').length, 0); assert.ok(!s.guild.membership); }
-        else assert.equal(s.entities.pc.sheet.coin_cp, 30, 'A keeps its existing no-needs semantics');
+        else assert.equal(s.entities.pc.sheet.gold, 30, 'A keeps its existing no-needs semantics');
     }
 });

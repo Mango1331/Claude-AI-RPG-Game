@@ -47,15 +47,15 @@ test('GPT-279-01: "Sixty-forty and we team up" planned as invite is no ordinary 
 test('GPT-279-01 protection: the ordinary invitation, fifty-fifty, half the payout and a fixed fee stay as they were; his counter of the equal share is his', async () => {
     const plain = await invite('come with me to the Warrens', { act: 'invite' });
     assert.equal(plain.member?.mode, 'follow');
-    assert.ok(!plain.terms.half && !plain.terms.cp);
+    assert.ok(!plain.terms.half && !plain.terms.gold);
     const fifty = await invite('split fifty-fifty and we can team up', { act: 'invite' });
     assert.equal(fifty.member?.mode, 'follow');
     const half = await invite('half the pay for clearing the Warrens if you fight with me', { act: 'offer', quest: Q, combat: true, share: 'half' });
     assert.equal(half.member?.mode, 'follow');
     assert.equal(half.terms.half, true);
-    const fee = await invite('ten copper from the Warrens reward if you fight with me', { act: 'offer', quest: Q, combat: true, amount: 10, money: 'ten copper' });
+    const fee = await invite('10 gold from the Warrens reward if you fight with me', { act: 'offer', quest: Q, combat: true, amount: 10, money: '10 gold' });
     assert.equal(fee.member?.mode, 'follow');
-    assert.equal(fee.terms.cp, 10);
+    assert.equal(fee.terms.gold, 10);
     // his counter to her sixty-forty: his own quote names the equal share; the message's other words do not decide
     // (until fd1772a7 refused too: the whole message was judged, so the rejected "Sixty-forty?" counted as his offer)
     const counter = await invite('Sixty-forty? No. Fifty-fifty and we team up', { act: 'invite', quote: 'Fifty-fifty and we team up' });

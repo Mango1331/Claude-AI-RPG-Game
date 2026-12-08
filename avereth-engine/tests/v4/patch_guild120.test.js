@@ -38,7 +38,7 @@ test('120 original T141 completed Viper handover pays 40 once at the established
     const r = visit('turnin');
     assert.equal(contractReady(r.planned, content, r.planned.quests[VIPER], { c: true }).ok, true);
     assert.equal(r.state.scene.at, HALL); assert.equal(r.state.quests[VIPER].status, 'completed');
-    assert.equal(r.state.entities.pc.sheet.coin_cp, 749);
+    assert.equal(r.state.entities.pc.sheet.gold, 749);
     assert.equal(r.events.filter(e => e.t === 'transaction.completed' && e.d.quest === VIPER).length, 1);
     assert.deepEqual(validateState(r.state, content), []);
     assert.deepEqual(fold(JSON.parse(JSON.stringify(r.events)), r.planned), r.state);
@@ -52,27 +52,27 @@ for (const name of ["the stilt village Guild hall", "the stilt village's Guild h
 test('120 original T127 first founding reaches the desk check and explicitly refuses 5/6, rather than expiring', () => {
     const r = visit('founding');
     assert.equal(hallOfSettlement(r.state, TOWN), HALL);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, 414);
+    assert.equal(r.state.entities.pc.sheet.gold, 414);
     assert.equal(r.events.filter(e => e.t === 'cmd.completed' && e.d.ok === false && /5 of 6/.test(e.d.reason)).length, 2);
     assert.ok(!r.events.some(e => e.t === 'cmd.expired'));
 });
 test('120 a READY control on the first founding can complete at the same canonical desk', () => {
     const r = visit('founding', s => { s.quests[A].objectives[0].qty = 5; s.quests[B].objectives[0].qty = 5; });
-    assert.equal(r.state.entities.pc.sheet.coin_cp, 714);
+    assert.equal(r.state.entities.pc.sheet.gold, 714);
     assert.equal(r.state.quests[A].status, 'completed'); assert.equal(r.state.quests[B].status, 'completed');
 });
 test('120 an explicit canonical town mismatch still blocks conditional payout', () => {
     const c = fx.cases.founding, s = structuredClone(bases.founding); plan(s, c.commands, c.input);
     s.last.outcome.auth.gos[0].guild_settlement = 'loc.glassmere';
     const r = applyWorld(s, content, c.answer, { prose: c.prose, msg: c.msg });
-    assert.equal(r.state.entities.pc.sheet.coin_cp, 414); assert.equal(r.state.quests[A].status, 'active');
+    assert.equal(r.state.entities.pc.sheet.gold, 414); assert.equal(r.state.quests[A].status, 'active');
 });
 test('120 a false arrival and no functional hall never pay', () => {
     const r = visit('turnin', (s, a) => {
         for (const v of Object.values(a.expected)) if ('arrived' in v) v.arrived = false;
         a.deltas = a.deltas.filter(d => !['arrive', 'guild.branch', 'enter', 'person.new'].includes(d.type));
     });
-    assert.equal(r.state.entities.pc.sheet.coin_cp, 709); assert.equal(r.state.quests[VIPER].status, 'active');
+    assert.equal(r.state.entities.pc.sheet.gold, 709); assert.equal(r.state.quests[VIPER].status, 'active');
 });
 test('120 ambiguous equally named premises in different settlements are not arbitrarily selected', () => {
     const s = structuredClone(bases.turnin), other = 'loc.other_village';
@@ -171,12 +171,12 @@ test('120 original T141 through Planner, Runtime, extraction, Reload and Swipe p
     processReplyAny(chat, 2, content); await runExtraction(chat, 2, content, llm);
     assert.equal(rec(chat[2]).extraction.status, 'applied');
     const reload = JSON.parse(JSON.stringify(chat)), saved = foldChat(reload);
-    assert.deepEqual(saved.errors, []); assert.equal(saved.state.entities.pc.sheet.coin_cp, 749);
+    assert.deepEqual(saved.errors, []); assert.equal(saved.state.entities.pc.sheet.gold, 749);
     assert.equal(saved.state.quests[VIPER].status, 'completed'); assert.deepEqual(validateState(saved.state, content), []);
     await runExtraction(chat, 2, content, llm); assert.equal(calls.filter(x => x === 'extract').length, 1);
     reload[2].mes = 'Alaric has not arrived at the Guild hall yet.';
-    assert.equal(foldChat(reload).state.entities.pc.sheet.coin_cp, 709);
-    reload[2].mes = c.prose; assert.equal(foldChat(reload).state.entities.pc.sheet.coin_cp, 749);
+    assert.equal(foldChat(reload).state.entities.pc.sheet.gold, 709);
+    reload[2].mes = c.prose; assert.equal(foldChat(reload).state.entities.pc.sheet.gold, 749);
 });
 for (const status of ['completed', 'abandoned']) test('120 a ' + status + ' hunt allows fresh work, without reusing its old kills', () => {
     const s = fold(fx.events), q = { ...structuredClone(s.quests[B]), id: 'quest.new_hunt', status: 'listed', history: [], taker: null };

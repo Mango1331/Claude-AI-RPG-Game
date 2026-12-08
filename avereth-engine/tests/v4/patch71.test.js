@@ -116,17 +116,17 @@ test('patch 7.1 (2, 4, 5): Marrec offers a fine and a crude scorchburst scroll: 
     const g = live(23);
     assert.ok(g.state().scene.present.includes(MARREC));
     await say(g, '*i ask what other scrolls he has*');
-    await g.reply('"Two more," Marrec said. "A fine one, forty copper. A crude one, fifteen copper. And a superior one, but that\'s three copper, I want it gone."', { expected: {}, deltas: [
+    await g.reply('"Two more," Marrec said. "A fine one, 40 gold. A crude one, 15 gold. And a superior one, but that\'s 3 gold, I want it gone."', { expected: {}, deltas: [
         { seq: 1, type: 'offer', seller: MARREC, lines: [
-            { what: 'fine scorchburst scroll', kind: 'goods', service: null, qty: 1, price_cp: 40, said: 'forty copper' },
-            { what: 'crude scorchburst scroll', kind: 'goods', service: null, qty: 1, price_cp: 15, said: 'fifteen copper' },
-            { what: 'superior scorchburst scroll', kind: 'goods', service: null, qty: 1, price_cp: 3, said: 'three copper' },
+            { what: 'fine scorchburst scroll', kind: 'goods', service: null, qty: 1, price_gold: 40, said: '40 gold' },
+            { what: 'crude scorchburst scroll', kind: 'goods', service: null, qty: 1, price_gold: 15, said: '15 gold' },
+            { what: 'superior scorchburst scroll', kind: 'goods', service: null, qty: 1, price_gold: 3, said: '3 gold' },
         ] },
     ] });
     const offer = Object.values(g.state().offers).find((o) => o.status === 'open' && o.seller === MARREC);
     const [fine, crude, sup] = offer.lines;
     assert.deepEqual([fine.profile.power, crude.profile.power, sup.profile.power], [40, 24, 48], 'each variant its own power, fixed with the offer');
-    assert.ok(fine.profile.value_cp > crude.profile.value_cp, 'the stronger worth more');
+    assert.ok(fine.profile.value_gold > crude.profile.value_gold, 'the stronger worth more');
     assert.equal(fine.audit, undefined);
     assert.equal(crude.audit, undefined);
     assert.match(sup.audit, /far below the guideline/);
@@ -134,7 +134,7 @@ test('patch 7.1 (2, 4, 5): Marrec offers a fine and a crude scorchburst scroll: 
     // the story cannot set an item's values: a profile in an offer line is no part of the extractor's vocabulary
     const k = live(23);
     await say(k, '*i ask what other scrolls he has*');
-    const forged = await k.reply('"A fine one, forty copper."', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: MARREC, lines: [{ what: 'fine scorchburst scroll', kind: 'goods', service: null, qty: 1, price_cp: 40, said: 'forty copper', profile: { kind: 'attack', power: 999 } }] }] });
+    const forged = await k.reply('"A fine one, 40 gold."', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: MARREC, lines: [{ what: 'fine scorchburst scroll', kind: 'goods', service: null, qty: 1, price_gold: 40, said: '40 gold', profile: { kind: 'attack', power: 999 } }] }] });
     assert.match(forged.record.rejected.map(x=>x.why).join(' '), /unexpected property "profile"/);
     assert.ok(!Object.values(k.state().offers).some((o) => o.status === 'open' && o.seller === MARREC && o.lines.some((l) => l.profile?.power === 999)));
     // bought (with coin he did not have in the live run): exactly the line's variant; no roll, the same on a regenerate
@@ -149,7 +149,7 @@ test('patch 7.1 (2, 4, 5): Marrec offers a fine and a crude scorchburst scroll: 
     // the variant offered is the variant bought, even when the content's standard changed in between
     const h = live(23);
     await say(h, '*i ask what other scrolls he has*');
-    await h.reply('"A fine one, forty copper."', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: MARREC, lines: [{ what: 'fine scorchburst scroll', kind: 'goods', service: null, qty: 1, price_cp: 40, said: 'forty copper' }] }] });
+    await h.reply('"A fine one, 40 gold."', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: MARREC, lines: [{ what: 'fine scorchburst scroll', kind: 'goods', service: null, qty: 1, price_gold: 40, said: '40 gold' }] }] });
     inject(h, [{ t: 'coin.changed', d: { id: 'pc', value: 100, delta: 95, why: 'test purse' } }]);
     const o2 = Object.values(h.state().offers).find((o) => o.status === 'open' && o.seller === MARREC);
     const tpl = content.skills.get('item.scorchburst');
@@ -162,7 +162,7 @@ test('patch 7.1 (2, 4, 5): Marrec offers a fine and a crude scorchburst scroll: 
     // sold back to Marrec: it leaves with its own values
     await g.reply('Marrec counted the coins.', { expected: {}, deltas: [] });
     await say(g, '*i offer the fine scroll back to him*');
-    await g.reply('"Thirty copper for it," he said.', { expected: {}, deltas: [{ seq: 1, type: 'bid', buyer: MARREC, lines: [{ object: bought.id, qty: 1 }], price_cp: 30, said: 'Thirty copper' }] });
+    await g.reply('"30 gold for it," he said.', { expected: {}, deltas: [{ seq: 1, type: 'bid', buyer: MARREC, lines: [{ object: bought.id, qty: 1 }], price_gold: 30, said: '30 gold' }] });
     const bid = Object.values(g.state().offers).find((o) => o.status === 'open' && o.bid);
     await say(g, 'deal *i sell it*', { type: 'offer.accept', offer: bid.id, lines: null, qty: null, quote: 'deal' });
     const sold = g.state().objects[bought.id];
@@ -354,10 +354,10 @@ test('patch 7.1: the guideline grows with quality and Rank; ordinary things get 
     const p = (n) => itemProfile(content, { name: n });
     assert.deepEqual(['rusty sword', 'iron sword', 'fine longsword', 'masterwork longsword', 'enchanted longsword'].map((n) => p(n).atk), [4, 6, 8, 10, 12]);
     assert.deepEqual(['crude scorchburst scroll', 'scorchburst scroll', 'fine scorchburst scroll', 'superior scorchburst scroll', 'enchanted scorchburst scroll'].map((n) => p(n).power), [24, 32, 40, 48, 59]);
-    const values = ['crude scorchburst scroll', 'scorchburst scroll', 'fine scorchburst scroll'].map((n) => p(n).value_cp);
+    const values = ['crude scorchburst scroll', 'scorchburst scroll', 'fine scorchburst scroll'].map((n) => p(n).value_gold);
     assert.ok(values[0] < values[1] && values[1] < values[2], values.join());
     assert.equal(p('E-Rank longsword').rank, 'E');
-    assert.ok(p('E-Rank longsword').value_cp > p('fine longsword').value_cp);
+    assert.ok(p('E-Rank longsword').value_gold > p('fine longsword').value_gold);
     for (const n of ['heel of bread', 'flint and steel', 'Guild plate']) assert.equal(p(n), null, n);
     assert.equal(p('minor healing potion').kind, 'restore', 'Patch 7.2: a healing potion restores HP');
     assert.equal(p('Starter Arcane Staff').matk, 6, 'a content template keeps its values');

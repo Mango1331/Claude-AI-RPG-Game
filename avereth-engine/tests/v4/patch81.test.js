@@ -35,9 +35,9 @@ function live(n) {
     g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
     return g;
 }
-const coin = (g) => g.state().entities.pc.sheet.coin_cp;
+const coin = (g) => g.state().entities.pc.sheet.gold;
 const allEvents = (g) => g.chat.flatMap((m) => rec(m)?.events || []);
-const PAY = { type: 'offer.accept', offer: GATE_OFFER, lines: ['l1'], qty: null, quote: 'i pay 10 copper' };
+const PAY = { type: 'offer.accept', offer: GATE_OFFER, lines: ['l1'], qty: null, quote: 'i pay 10 gold' };
 const ENTER = { type: 'go', to: { new: 'into the dungeon' }, quote: 'walk into the dungeon' };
 const into = (name = 'First Gallery of Glimmerdeep') => ({ 1: { arrived: true, at: { new: { name, kind: 'interior', parent: GROTTO } }, with: null } });
 
@@ -58,45 +58,45 @@ test('8.1 gate 1: at the gate the gate\'s own fee is on offer at once (before he
     await say(g, fx.messages[17].mes);
     const ev = lastUser(g).events;
     assert.equal(ev.filter((e) => e.t === 'offer.created' && e.d.offer.id === GATE_OFFER).length, 1);
-    assert.equal(ev.find((e) => e.t === 'offer.created').d.offer.lines[0].price_cp, 10);
+    assert.equal(ev.find((e) => e.t === 'offer.created').d.offer.lines[0].price_gold, 10);
     const cat = extractorCatalog(g.state(), content, { c: true });
-    assert.match(cat.text, /OFFERS: offer\.gate\.glimmerdeep_grotto \(the gate: line_id="l1"; item="Entry to Glimmerdeep Grotto"; 10 cp\)/);
+    assert.match(cat.text, /OFFERS: offer\.gate\.glimmerdeep_grotto \(the gate: line_id="l1"; item="Entry to Glimmerdeep Grotto"; 10 gold\)/);
     // idempotent: the next turn at the gate creates none
     await g.reply('The watchman waits.', { expected: {}, deltas: [] });
     await say(g, '*i wait*');
     assert.equal(lastUser(g).events.filter((e) => e.t === 'offer.created').length, 0);
 });
 
-test('8.1 gate 2: the watchman\'s own "entry, 10 cp" (live #18) is refused as the gate\'s; his torch is his to sell; the narrator hears the one price', async () => {
+test('8.1 gate 2: the watchman\'s own "entry, 10 gold" (live #18) is refused as the gate\'s; his torch is his to sell; the narrator hears the one price', async () => {
     const g = live(17);
     await say(g, fx.messages[17].mes);
     // Build .142 (§3): the torch line's price stands only on words of its own; the recorded reply has none for it (its said
     // copied the entry's), so the reply gets the watchman's torch sentence and the line quotes it
-    const r = await g.reply(`${fx.messages[18].mes}\n\n"A pitch torch is two copper, if you want one."`, { expected: {}, deltas: [
-        { seq: 1, type: 'offer', seller: WATCHMAN, lines: [{ what: 'entry to Glimmerdeep Grotto, marked down by the watchman', kind: 'service', service: 'other', qty: 1, price_cp: 10, said: 'Ten copper to walk in' }, { what: 'a pitch torch', kind: 'goods', service: null, qty: 1, price_cp: 2, said: 'A pitch torch is two copper' }] },
+    const r = await g.reply(`${fx.messages[18].mes}\n\n"A pitch torch is 2 gold, if you want one."`, { expected: {}, deltas: [
+        { seq: 1, type: 'offer', seller: WATCHMAN, lines: [{ what: 'entry to Glimmerdeep Grotto, marked down by the watchman', kind: 'service', service: 'other', qty: 1, price_gold: 10, said: '10 gold to walk in' }, { what: 'a pitch torch', kind: 'goods', service: null, qty: 1, price_gold: 2, said: 'A pitch torch is 2 gold' }] },
     ] });
     assert.ok(r.record.rejected.some((x) => x.rule === 'gate_fee'));
     const s = g.state();
     const own = Object.values(s.offers).filter((o) => o.seller === WATCHMAN && o.status === 'open');
     assert.deepEqual(own.flatMap((o) => o.lines.map((l) => l.what)), ['a pitch torch'], 'the torch stands, the entry does not');
-    assert.ok(r.record.corrections.some((c) => /Entry to Glimmerdeep Grotto is fixed by the engine at its gate: its fee is 10 cp, the gate's own offer \(offer\.gate\.glimmerdeep_grotto\)/.test(c)));
+    assert.ok(r.record.corrections.some((c) => /Entry to Glimmerdeep Grotto is fixed by the engine at its gate: its fee is 10 gold, the gate's own offer \(offer\.gate\.glimmerdeep_grotto\)/.test(c)));
     // the narrator's GATE line: the fee is the engine's
     const u = g.chat.length;
     g.chat.push({ mes: '*i look around*', is_user: true, is_system: false, extra: {} });
     g.plans = [JSON.stringify({ commands: [] })];
     await prepareGenerationAsync(g.chat, content, { type: 'normal', settings: { planner: true }, llm: g.llm });
-    assert.match(turnBlock(g.chat, u, content, {}).context.text, /GATE — .*entry fee 10 cp, the engine's one fixed price \(only when he agrees; nobody asks it twice or sells entry\)/);
+    assert.match(turnBlock(g.chat, u, content, {}).context.text, /GATE — .*entry fee 10 gold, the engine's one fixed price \(only when he agrees; nobody asks it twice or sells entry\)/);
 });
 
-test('8.1 gate 3: "pay the fee" pays only (he stays at the gate); "enter" afterwards needs no second price; 10 cp in all', async () => {
+test('8.1 gate 3: "pay the fee" pays only (he stays at the gate); "enter" afterwards needs no second price; 10 gold in all', async () => {
     const g = live(17);
     await say(g, fx.messages[17].mes);
     await g.reply('The watchman names the toll.', { expected: {}, deltas: [] });
     const before = coin(g);
-    await say(g, '*i nod and pay the 10 copper*', PAY);
-    assert.match(linesOf(g), /PAYS — the entry fee of Glimmerdeep Grotto, 10 cp/);
+    await say(g, '*i nod and pay the 10 gold*', PAY);
+    assert.match(linesOf(g), /PAYS — the entry fee of Glimmerdeep Grotto, 10 gold/);
     assert.equal(coin(g), before - 10);
-    assert.equal(g.state().dungeons[GROTTO].pass.cp, 10);
+    assert.equal(g.state().dungeons[GROTTO].pass.gold, 10);
     await g.reply('The copper changes hands.', { expected: {}, deltas: [] });
     assert.equal(g.state().scene.at, GROTTO, 'paying is no step through the gate');
     await say(g, '*i walk into the gate*', ENTER);
@@ -114,7 +114,7 @@ test('8.1 gate 4: "pay and enter" does both in order; "enter" with the fee open 
     await g.reply('The watchman names the toll.', { expected: {}, deltas: [] });
     const before = coin(g);
     await say(g, '*i walk in*', { type: 'go', to: { new: 'into the grotto' }, quote: 'i walk in' });
-    assert.match(linesOf(g), /ENTRY FEE — .*10 cp.*offer\.gate\.glimmerdeep_grotto/);
+    assert.match(linesOf(g), /ENTRY FEE — .*10 gold.*offer\.gate\.glimmerdeep_grotto/);
     assert.equal(lastUser(g).events.filter((e) => e.t === 'offer.created').length, 0, 'the offer made at the gate stands');
     assert.equal(coin(g), before);
     await g.reply('The watchman holds up a hand.', { expected: {}, deltas: [] });
@@ -130,12 +130,12 @@ test('8.1 gate 5: a free gate asks nothing; a valid pass asks no new price; a cl
     const s = g.state();
     // the pass he paid: no fee
     const paid = structuredClone(s);
-    paid.dungeons[GROTTO].pass = { turn: 9, cp: 10 };
+    paid.dungeons[GROTTO].pass = { turn: 9, gold: 10 };
     assert.equal(gateCheck(paid, content, GROTTO), null);
-    assert.match(gateCard(paid, content, GROTTO).join('\n'), /Fee: 10 cp, paid \(valid until he comes out\)/);
+    assert.match(gateCard(paid, content, GROTTO).join('\n'), /Fee: 10 gold, paid \(valid until he comes out\)/);
     // a gate without a fee
     const free = structuredClone(s);
-    free.dungeons[GROTTO].gate.fee_cp = 0;
+    free.dungeons[GROTTO].gate.fee_gold = 0;
     assert.equal(gateCheck(free, content, GROTTO), null);
     assert.match(gateCard(free, content, GROTTO).join('\n'), /Fee: none/);
     // not registered: refused, no fee asked
@@ -197,7 +197,7 @@ test('8.1 gate 8: replay, swipe and regenerate of the paying turn pay once; the 
     const g = live(17);
     await say(g, fx.messages[17].mes);
     await g.reply('The watchman names the toll.', { expected: {}, deltas: [] });
-    await say(g, '*i pay 10 copper*', PAY);
+    await say(g, '*i pay 10 gold*', PAY);
     const first = JSON.stringify(lastUser(g).events);
     const c1 = coin(g);
     for (const type of ['swipe', 'regenerate']) {
@@ -210,7 +210,7 @@ test('8.1 gate 8: replay, swipe and regenerate of the paying turn pay once; the 
     const s = foldChat(fx.messages).state;
     assert.equal(s.entities[B].status, 'dead');
     assert.equal(s.entities[A].status, 'alive');
-    assert.equal(s.entities.pc.sheet.coin_cp, 10, 'the live run paid twice (20 cp)');
+    assert.equal(s.entities.pc.sheet.gold, 10, 'the live run paid twice (20 gold)');
 });
 
 // ------------------------------------------------------------------------------------------------ B. gate display (§4, §5)
@@ -222,7 +222,7 @@ test('8.1 display 1: the gate card on arrival (the live arrival #16), and only t
     assert.match(panel, /SYSTEM — DUNGEON GATE · Glimmerdeep Grotto/);
     assert.match(panel, /Status: OPEN · Inside: \d+\/6 · His party: 1 · Cycle 1: renews in 2d 23h/);
     assert.match(panel, /Known levels: level 1: Rank F/);
-    assert.match(panel, /Access: registered Guild members · Fee: 10 cp \(the gate's own offer; paid only when he agrees\)/);
+    assert.match(panel, /Access: registered Guild members · Fee: 10 gold \(the gate's own offer; paid only when he agrees\)/);
     assert.match(panel, /ENTER DUNGEON\? — he goes in when he says so \(this card books nothing\)/);
     // not on an ordinary reply at the gate
     const later = worldPanel(foldChat(chat, 18).state, content, { events: rec(chat[18]).events, state: foldChat(chat, 19).state });
@@ -452,7 +452,7 @@ test('8.1 truth 5 (§9, live #24): an awareness quote joining two clauses of the
 // ------------------------------------------------------------------------------------------------ E. Guild board (§10-12)
 const listing = () => {
     const q = foldChat(fx.messages, 12).state.quests[QUEST];
-    return { title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_cp: q.payout_cp, task: q.task, desired_end_state: q.desired_end_state, objectives: q.objectives.map(({ id, status, ...o }) => o), proof: [] };
+    return { title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_gold: q.payout_gold, task: q.task, desired_end_state: q.desired_end_state, objectives: q.objectives.map(({ id, status, ...o }) => o), proof: [] };
 };
 const NEED = { branch: 'loc.glassmere', rank: 'Novice', missing: 1, day: 1, have: [], c: true };
 function book(l) {
@@ -494,7 +494,7 @@ test('8.1 board 2: the boss counts only for a contract that names it; a cull of 
 test('8.1 board 3 (§11): reading the board shows the official listings in the System card: title, count, Rank, client, reward, goal', async () => {
     // the live board's five listings as the generator wrote them (#11)
     const live11 = rec(fx.messages[11]).events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest);
-    const listings = live11.map((q, i) => ({ id: `quest.l${i}`, title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_cp: q.payout_cp, task: q.task, desired_end_state: q.desired_end_state, objectives: q.objectives.map(({ id, status, ...o }) => o), proof: q.proof.map(({ id, ...p }) => p) }));
+    const listings = live11.map((q, i) => ({ id: `quest.l${i}`, title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_gold: q.payout_gold, task: q.task, desired_end_state: q.desired_end_state, objectives: q.objectives.map(({ id, status, ...o }) => o), proof: q.proof.map(({ id, ...p }) => p) }));
     const g = new Chat4(content, { listings, greeting: fx.messages[0].mes });
     g.chat = fx.messages.slice(0, 11).map((m) => structuredClone(m));
     g.listings = listings;
@@ -504,12 +504,12 @@ test('8.1 board 3 (§11): reading the board shows the official listings in the S
     const card = outcomeOf(g).engine_lines || [];
     assert.equal(card[0], 'SYSTEM — GUILD BOARD · Novice · Glassmere');
     // B1 (.130): the card's quest level is the current board line (no population at a Dungeon level)
-    assert.match(card[1], /^Cull the Crystal Beetles of Glimmerdeep's Outer Grottos \(2\) · 2 kills total · kills are a total contract goal, not encounter group size; groups may be dangerous · Novice · quest level 1 · client: Warden Ellas Vane, Glimmerdeep Cleft Warden for the Amberveil Academy · reward: 60 cp \(6 Silver\) · Enter Glimmerdeep Grotto level 1/);
+    assert.match(card[1], /^Cull the Crystal Beetles of Glimmerdeep's Outer Grottos \(2\) · 2 kills total · kills are a total contract goal, not encounter group size; groups may be dangerous · Novice · quest level 1 · client: Warden Ellas Vane, Glimmerdeep Cleft Warden for the Amberveil Academy · reward: 60 gold · Enter Glimmerdeep Grotto level 1/);
 });
 
 test('8.1 board 4 (§12, live #12): "wool cart notice — taken" while the board lists it is refused, with the board\'s truth; a story clause adds no term', () => {
     const s = foldChat(fx.messages, 12).state;
-    const contracts = Object.values(s.quests).filter((q) => q.kind === 'guild_contract').map((q) => ({ id: q.id, title: q.title, payout_cp: q.payout_cp, client: q.client, status: q.status }));
+    const contracts = Object.values(s.quests).filter((q) => q.kind === 'guild_contract').map((q) => ({ id: q.id, title: q.title, payout_gold: q.payout_gold, client: q.client, status: q.status }));
     const r = firewall([{ seq: 1, type: 'fact', s: 'wool cart notice', p: 'taken', o: 'the stocky adventurer plucked the wool cart notice off the board and carried it toward the counter' }], { contracts, c: true, inGuildHall: true });
     assert.equal(r.reject[0]?.rule, 'engine_owned_fact');
     assert.match(r.corrections[0], /"Escort a Wool Cart to the Millbridge Ford" is still LISTED on the Guild board/);
@@ -522,7 +522,7 @@ test('8.1 board 5: the contract\'s memory says its goal, count, payout and statu
     amendContract(g, QUEST, { dungeon: GROTTO, objectives: g.state().quests[QUEST].objectives.map((o) => (o.verb === 'DEFEAT' ? { ...o, qty: 2 } : o)) });
     await say(g, '*i look around*');
     const u = g.chat.findLastIndex((m) => m.is_user);
-    assert.match(turnBlock(g.chat, u, content, {}).context.text, /payout: 60 cp \(paid only by the Guild on explicit accepted turn-in\) \| these are its whole terms: no clause the story adds binds it/);
+    assert.match(turnBlock(g.chat, u, content, {}).context.text, /payout: 60 gold \(paid only by the Guild on explicit accepted turn-in\) \| these are its whole terms: no clause the story adds binds it/);
     assert.equal(goalText(g.state(), content, g.state().quests[QUEST]), ' — 0/2 defeated');
 });
 

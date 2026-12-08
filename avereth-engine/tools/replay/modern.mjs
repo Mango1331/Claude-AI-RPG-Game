@@ -15,7 +15,8 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {checkEvents} from './mechanical_invariants.mjs';
-import {engineAt,recordOutput} from './replay.mjs';
+import {engineAt,recordOutput,goldEngine} from './replay.mjs';
+import {recording,json as goldJson} from '../gold/convert.mjs';
 import {changedFields,changedPurposes,promptRuleCovers} from './modern_rules.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
@@ -33,7 +34,12 @@ assertOwnership(true);
 const pool=gz('messages'), results={}, issues=[];
 const lengths=[];
 for(const arm of Object.keys(sources)){
-    const run=gz(arm), chat=run.messages.map(k=>pool[k]);
+    // Arch P1C: recorded in the old coins; an engine of gold reads chat and answers value-equally adapted (convert.mjs).
+    // The reference's hashes are of the old-coin outputs, so under gold every case compares as changed: what this run
+    // shows then are its integrity checks (fold, validateState, persisted state, invariants)
+    const raw=gz(arm), gold=goldEngine(E.content);
+    const run=gold?{...raw,cases:goldJson(raw.cases),narrators:goldJson(raw.narrators)}:raw;
+    const chat=gold?recording(raw.messages.map(k=>pool[k])):raw.messages.map(k=>pool[k]);
     for(const [index,answers] of Object.entries(run.cases)){
         const i=Number(index), id=arm.split('20261127-')[1]+'#'+i;
         const copy=structuredClone(chat.slice(0,i+1)), msg=copy[i];
@@ -83,7 +89,14 @@ for(const arm of Object.keys(sources)){
 {
     const sha=opt('--sha');
     const product=['src','content','index.js','lorebook','schemas','manifest.json'];
-    const ref=fs.existsSync(reference)?JSON.parse(fs.readFileSync(reference)):null;
+    const stored=fs.existsSync(reference)?JSON.parse(fs.readFileSync(reference)):null;
+    // Arch P1C: a reference of old-coin outputs holds them only as hashes; an engine of gold is compared with it on what it
+    // holds in the open, each case's path through the recorded answers (purposes, unused follow-ups, unexpected calls)
+    const pathOnly=goldEngine(E.content) && stored && !stored.gold;
+    const route=(c)=>c && {prompts:c.prompts.map((p)=>[p[0]]),unused:c.unused,unexpected:c.unexpected};
+    const ref=pathOnly?{...stored,cases:Object.fromEntries(Object.entries(stored.cases).map(([id,c])=>[id,route(c)]))}:stored;
+    if(pathOnly) for(const id of Object.keys(results)) results[id]=route(results[id]);
+    if(pathOnly) console.log('gold engine, old-coin reference: compared by path (purposes, unused, unexpected); outputs and worlds only by the integrity checks of every case');
     const accepted=fs.existsSync(acceptedFile)?JSON.parse(fs.readFileSync(acceptedFile)):{cases:{},rules:[]};
     const open=[], byRule=[], byCase=[], knownChanged=[], knownAccepted=[];
     if(ref) for(const id of new Set([...Object.keys(results),...Object.keys(ref.cases)])){
@@ -115,6 +128,7 @@ for(const arm of Object.keys(sources)){
         if(open.length||stale.length||knownChanged.length)process.exitCode=1;
     }
     if(args.includes('--rebase')){
+        if(pathOnly){console.error('--rebase refused: the old-coin reference is compared by path only');process.exit(2);}
         if(!sha){console.error('--rebase needs --sha <product commit>');process.exit(2);}
         if(ref && (open.length||stale.length||knownChanged.length)){console.error(`--rebase refused: ${open.length} open, ${stale.length} stale, ${knownChanged.length} known-error cases changed`);process.exit(2);}
         // the reference is written only from a checkout whose product equals the named commit and has no local change

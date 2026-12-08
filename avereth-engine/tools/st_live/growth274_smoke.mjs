@@ -32,7 +32,7 @@ export async function growthSmoke({ page, idle, calls, onReload, out }) {
     const snap = () => page.evaluate(async (base) => {
         const c = SillyTavern.getContext(), { foldChat } = await import(base + 'src/host.js'), f = foldChat(c.chat), s = f.state, sh = s.entities.pc.sheet;
         const last = c.chat.findLast((m) => m.is_user);
-        return { length: c.chat.length, errors: f.errors.length, stats: sh.stats, free: sh.free_points || 0, coin: sh.coin_cp,
+        return { length: c.chat.length, errors: f.errors.length, stats: sh.stats, free: sh.free_points || 0, coin: sh.gold,
             skills: Object.keys(sh.skills || {}), decisions: (s.decisions || []).map((d) => d.id), evolution: sh.evolution?.id || null,
             input: last?.extra?.avereth_action_input ? { kind: last.extra.avereth_action_input.selection?.kind, mode: last.extra.avereth_action_input.mode } : null,
             events: c.chat.reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0) };
@@ -111,8 +111,8 @@ export async function growthSmoke({ page, idle, calls, onReload, out }) {
             const id = s.scene.present.find((x) => x !== 'pc' && s.entities[x]?.kind === 'npc' && s.entities[x]?.name);
             return { id, name: s.entities[id]?.name };
         }, base);
-        const words = `I leave five copper on the counter for ${shop.name}.`;
-        replies = { plan: JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: shop.id, amount_cp: 5, for: null, quote: words, money: { quote: 'five copper', currency_quote: null }, recipient_quote: shop.name }] }),
+        const words = `I leave 5 gold on the counter for ${shop.name}.`;
+        replies = { plan: JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: shop.id, amount_gold: 5, for: null, quote: words, money: { quote: '5 gold' }, recipient_quote: shop.name }] }),
             narrator: `${shop.name} looks at the coins on the counter.`, extract: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) };
         await page.fill('#send_textarea', words);
         await page.click('#send_but');

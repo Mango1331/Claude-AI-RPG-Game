@@ -150,7 +150,7 @@ test('a local stop before crossing and a direct entry from the original roadside
     const road=host.foldChat(fixture.messages.slice(0,17)).state;
     for (const restriction of ['fee','full','unregistered',null]) {
         const s=structuredClone(road);
-        if(restriction==='fee') { s.quests={}; s.dungeons[dungeon].gate.fee_cp=20; }
+        if(restriction==='fee') { s.quests={}; s.dungeons[dungeon].gate.fee_gold=20; }
         if(restriction==='full') s.dungeons[dungeon].capacity=0;
         if(restriction==='unregistered') { s.guild.membership=null; s.dungeons[dungeon].gate.requires='guild'; }
         const c=choose(s,'I enter the dungeon',dungeon);
@@ -178,7 +178,7 @@ test('a local stop before crossing and a direct entry from the original roadside
     assert.deepEqual(claim.issues,[]);
     for (const barrier of ['unpaid','full']) {
         const blocked=structuredClone(s);
-        if (barrier==='unpaid') { blocked.quests={}; blocked.dungeons[dungeon].gate.fee_cp=20; }
+        if (barrier==='unpaid') { blocked.quests={}; blocked.dungeons[dungeon].gate.fee_gold=20; }
         else blocked.dungeons[dungeon].capacity=0;
         const stopped=world(blocked,true,sectionId);
         assert(!stopped.state.places[sectionId]);

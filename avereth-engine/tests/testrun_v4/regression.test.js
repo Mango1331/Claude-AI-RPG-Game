@@ -120,10 +120,10 @@ test('turn 8, discarded first attempt: the player took the vermin bill, so the r
 });
 
 test('turn 14: money is coin, never an item — Fennick\'s three silver and six copper count once', () => {
-    assert.ok(reasons(14).includes('money is not an item: report it once in "coin" (Copper; + received, - paid)'));
+    assert.ok(reasons(14).includes('money is not an item: report it once in "coin" (gold; + received, - paid)'));
     assert.equal(T(14).state.entities.pc.sheet.inventory.silver, undefined);
-    assert.equal(T(14).state.entities.pc.sheet.coin_cp, 66);
-    assert.equal(T(15).state.entities.pc.sheet.coin_cp, 62, 'less the Guild\'s ten percent');
+    assert.equal(T(14).state.entities.pc.sheet.gold, 66);
+    assert.equal(T(15).state.entities.pc.sheet.gold, 62, 'less the Guild\'s ten percent');
 });
 
 test('turn 14: from the malthouse cellar to the Guild hall, the dead vermin stays behind ("location" named the same city)', () => {

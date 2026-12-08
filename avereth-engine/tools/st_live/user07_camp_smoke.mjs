@@ -10,7 +10,7 @@ const again = 'I inspect the camp equipment once more.';
 const pot = {seq:2,type:'object.new',name:'dented copper cooking pot',kind:'item',qty:1,unit:null,holder:'here',for_quest:null};
 export const campTurns = [
     {key:'u07campview',player:inspect,plan:{commands:[{seq:1,type:'activity',kind:'search',what:'camp equipment',quote:inspect}]},
-        reply:'Alaric walks down to the goblin camp. A cooking pot of dented copper, worth little but real.',
+        reply:'Alaric walks down to the goblin camp. A cooking pot of dented gold, worth little but real.',
         answer:{scene:target,expected:{1:{arrived:true,at:target}},deltas:[{seq:1,type:'arrive',at:target},pot]}},
     {key:'u07camptake',player:take,plan:{commands:[{seq:1,type:'take',object:{new:'dented cooking pot'},quote:take}]},
         reply:'Alaric lifts the dented cooking pot from beside the cold hearth and puts it in his pack.',
@@ -34,7 +34,7 @@ export async function campSmoke({page,send,onReload,calls,worldTimings,out}) {
         const c = SillyTavern.getContext(), {state:s,errors} = foldChat(c.chat);
         const last=c.chat.at(-1).extra?.avereth;
         return {at:s.scene.at, stock:s.places[s.scene.at]?.camp_stock, pots:Object.values(s.objects).filter(o=>/cooking (pot|kettle)/.test(o.name)).map(o=>({id:o.id,holder:o.holder,qty:o.qty})),
-            coin:s.entities.pc.sheet.coin_cp, checks:s.last.outcome?.search_checks, quests:s.quests, errors,
+            coin:s.entities.pc.sheet.gold, checks:s.last.outcome?.search_checks, quests:s.quests, errors,
             rejected:(last?.rejected||[]).map(r=>r.rule), applied:last?.extraction?.status};
     });
     const start=await snapshot(), rows=[];

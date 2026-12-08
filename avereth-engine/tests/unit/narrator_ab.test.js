@@ -115,7 +115,7 @@ test('reply metrics: one report, its form, text after it; the engine judges the 
     // the engine's verdict at the gate turn of run 1: coin spent without the player's decision, a subject nobody knows,
     // a new named NPC
     const snapshot = gate.chat;
-    const r = JSON.stringify({ time: 10, coin: [{ cp: -10, why: 'bribe' }], new: [{ ref: 'Hobb', name: 'Hobb', kind: 'npc', desc: ['gate sergeant'], band: 'SHORT' }], facts: [{ s: 'gate_warden_x', p: 'occupation', o: 'warden' }] });
+    const r = JSON.stringify({ time: 10, coin: [{ gold: -10, why: 'bribe' }], new: [{ ref: 'Hobb', name: 'Hobb', kind: 'npc', desc: ['gate sergeant'], band: 'SHORT' }], facts: [{ s: 'gate_warden_x', p: 'occupation', o: 'warden' }] });
     const m = replyMetrics(reply(`The sergeant looks up.\n<avereth>${r}</avereth>`), { snapshot, content });
     assert.equal(m.engine.ownership, 1, m.engine.reasons.join(' | '));
     assert.deepEqual(m.engine.newNamedNpcs, ['Hobb']);

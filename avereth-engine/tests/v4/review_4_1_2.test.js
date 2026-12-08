@@ -41,7 +41,7 @@ function play(state, commands) {
 }
 /** A Guild contract he took this turn: `objectives` with their verbs, `proof` as the generator lists it. */
 function contract(s, objectives, proof = []) {
-    s.quests['quest.x'] = { id: 'quest.x', title: 'Wolves at the Fold', kind: 'guild_contract', status: 'active', rank: 'Novice', level: 1, qtype: 'standard', payout_cp: 90, client: 'a shepherd',
+    s.quests['quest.x'] = { id: 'quest.x', title: 'Wolves at the Fold', kind: 'guild_contract', status: 'active', rank: 'Novice', level: 1, qtype: 'standard', payout_gold: 90, client: 'a shepherd',
         desired_end_state: 'the fold is safe', details: [], notes: [], proof, objectives: objectives.map((o, i) => ({ id: `o${i + 1}`, qty: null, unit: null, where: null, status: 'open', ...o })),
         history: [{ turn: s.turn, minute: s.clock.minute, status: 'active' }], source: { board: HALL, branch: 'loc.redmarch' } };
     s.guild.membership = { rank: 'Novice', since: { turn: 1, minute: 0 }, branch: 'loc.redmarch' };
@@ -59,14 +59,14 @@ const ears = (s, qty) => { s.objects['obj.ears'] = { id: 'obj.ears', name: 'wolf
 /** Four pairs of ears in hand, `kills` wolves dead; a hunt for four wolves whose listed proof is the four pairs. */
 const hunt = (kills) => ears(killed(contract(structuredClone(base), [{ verb: 'FIND', what: 'the wolf pack' }, { verb: 'DEFEAT', what: 'wolves', qty: 4 }], [{ id: 'p1', kind: 'object', what: 'wolf ears', qty: 4, unit: 'pair' }]), kills), 4);
 const TURN_IN = [{ seq: 1, type: 'quest.turn_in', quest: 'quest.x', quote: 'I turn in the wolf contract' }];
-const coin = (s) => s.entities.pc.sheet.coin_cp;
+const coin = (s) => s.entities.pc.sheet.gold;
 const ready = (s, alternative) => applyWorld(after(s), content, { expected: {}, deltas: [{ seq: 1, type: 'quest.ready', quest: 'quest.x', note: 'four wolves dead, the fold is safe', alternative }] }, { msg: 9 });
 
 // ------------------------------------------------------------------------------------------------ 1. the second way
 test('the desk does not pay a hunt on the trophies in hand when the engine counts fewer kills (3 of 4, four pairs of ears)', () => {
     const s = at(hunt(3), HALL, 'loc.redmarch');
     const r = play(s, TURN_IN);
-    assert.equal(r.ctx.resolutions[0].status, 'refused', '4.1.2 completed it by the proof and paid 90 cp');
+    assert.equal(r.ctx.resolutions[0].status, 'refused', '4.1.2 completed it by the proof and paid 90 gold');
     assert.match(r.ctx.resolutions[0].reason, /engine counts 3 of 4 wolves defeated/);
     assert.deepEqual([coin(r.s), r.s.quests['quest.x'].status, r.s.entities.pc.sheet.xp], [coin(s), 'active', s.entities.pc.sheet.xp]);
     assert.deepEqual(r.events.filter((e) => e.t === 'proof.checked').map((e) => e.d.mode), ['count_short']);

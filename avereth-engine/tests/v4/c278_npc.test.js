@@ -174,7 +174,7 @@ test('C-0 K-07, G-09: the Guild clerk saw both of his turn-ins; Doran and Sera o
         assert.equal(h.party.now, null, `${id} left his party`);
         assert.match(K.historyText(s, id), /^travelled in his party D1; 3 fights at his side/, id);
     }
-    assert.match(K.historyText(s, SERA), /own share 12 cp/);
+    assert.match(K.historyText(s, SERA), /own share 12 gold/);
     assert.equal(K.salience(s, SERA), 3, 'once in his party');
 });
 
@@ -187,7 +187,7 @@ test('C-0 G-04: a companion away at the settlement knows only their own payment;
     assert.equal(doran.ownShare, null, 'his share stays owed, nothing paid to him');
     assert.equal(sera.ownShare, 10);
     assert.doesNotMatch(K.historyText(s, DORAN), /share/);
-    assert.match(K.historyText(s, SERA), /own share 10 cp/);
+    assert.match(K.historyText(s, SERA), /own share 10 gold/);
     for (const id of [SERA, BRENNA, TAM]) assert.doesNotMatch(K.historyText(s, id), /Doran/, id);
 });
 

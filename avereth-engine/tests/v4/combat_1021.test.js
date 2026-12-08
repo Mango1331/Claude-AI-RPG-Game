@@ -47,7 +47,7 @@ test('combat 21.10: a restless skeleton is a skeleton, not a rat, even where the
     assert.equal(p.attack.name, 'Bony strike');
     assert.ok(record.events.some((e) => e.t === 'entity.updated' && e.d.id === id && e.d.set.profile?.anchor === 'skeleton'));
     // what a slain one leaves: bones and grave dust, never a pelt or a tail
-    const s = { turn: 12, entities: { pc: { id: 'pc', kind: 'pc', sheet: { coin_cp: 0, inventory: {}, equipment: {} } }, [id]: { id, status: 'dead', kind: 'creature', species: 'restless skeleton', descriptors: [], profile: { ...p } } }, objects: {}, scene: { present: ['pc'] } };
+    const s = { turn: 12, entities: { pc: { id: 'pc', kind: 'pc', sheet: { gold: 0, inventory: {}, equipment: {} } }, [id]: { id, status: 'dead', kind: 'creature', species: 'restless skeleton', descriptors: [], profile: { ...p } } }, objects: {}, scene: { present: ['pc'] } };
     const loot = lootEvents(s, content, { id: 'enc.t11', combatants: { pc: { id: 'pc', current: { hp: 80 } }, [id]: { id, current: { hp: 0 } } } }).lines.join(' ');
     assert.match(loot, /Restless Skeleton Bone/);
     assert.doesNotMatch(loot, /Pelt|Tail/);

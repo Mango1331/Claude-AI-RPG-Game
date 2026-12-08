@@ -17,14 +17,14 @@ test('corrupted receipts, ownership and revisions are detected',()=>{
     const id='pc', sh=s.entities.pc.sheet, who='npc.test';
     s.objects.test={qty:1}; s.entities[who]={status:'dead'};s.quests.test={status:'completed'};
     for(const [t,d] of [
-        ['coin.changed',{id,delta:1,value:sh.coin_cp+10}],
+        ['coin.changed',{id,delta:1,value:sh.gold+10}],
         ['xp.changed',{id,amount:1,xp:sh.xp+10}],
         ['level.up',{id,level:sh.level+2,xp_after:0}],
         ['xp.changed',{id,amount:20,xp:sh.xp+20,quest:'test'}],
-        ['transaction.completed',{from:'guild',cp:20,quest:'test'}],
+        ['transaction.completed',{from:'guild',gold:20,quest:'test'}],
         ['object.moved',{id:'test',qty:1,split:'test'}],
         ['object.moved',{id:'test',to:{entity:'pc',loc:s.scene.at}}],
-        ['transaction.completed',{offer:'test',seller:who,cp:5}],
+        ['transaction.completed',{offer:'test',seller:who,gold:5}],
         ['object.moved',{id:'test',qty:2}],['quest.status',{id:'test',to:'completed'}],
         ['party.claim',{who,id:'test',paid:20}],['party.member',{who,mode:'wait',at:'absent'}],
         ['scene.moved',{at:'unknown'}],

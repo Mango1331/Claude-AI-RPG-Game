@@ -516,14 +516,14 @@ test('9C-1 review: two training lines bought together fund two goals with stable
         { t: 'coin.changed', d: { id: 'pc', value: 50, delta: 0, why: 'test precondition' } },
         ...Array.from({ length: 8 }, (_, i) => ({ t: 'service.granted', d: { service: 'lodging', by: 'npc.inn', at: g.state().scene.at, turn: i } })),
         { t: 'offer.created', d: { offer: { id: 'offer.mira.lessons', seller: 'npc.mira', at: g.state().scene.at, status: 'open', canon: false, turn: g.state().turn, lines: [
-            { id: 'l1', what: 'bolt lesson', kind: 'service', service: 'training', qty: 1, price_cp: 5 },
-            { id: 'l2', what: 'ward lesson', kind: 'service', service: 'training', qty: 1, price_cp: 7 },
+            { id: 'l1', what: 'bolt lesson', kind: 'service', service: 'training', qty: 1, price_gold: 5 },
+            { id: 'l2', what: 'ward lesson', kind: 'service', service: 'training', qty: 1, price_gold: 7 },
         ] } } },
     ]);
     // .281 Etappe 5 (Wirtschaftsreview B3; ENT-354, cmd-1.10): both positions he takes are named by their ids; an
     // acceptance that names none of several positions is a question, never a purchase of the whole list
     await say(g, '*i buy both lessons from Mira*', { type: 'offer.accept', offer: 'offer.mira.lessons', lines: ['l1', 'l2'], qty: null });
-    assert.equal(sheetOf(g).coin_cp, 38);
+    assert.equal(sheetOf(g).gold, 38);
     assert.equal(lastUser(g).events.filter((e) => e.t === 'service.granted').length, 2);
     await reply(g);
     await train(g, '*i train the bolt with Mira for an hour*', { minutes: 60, learn: 'bolt', teacher: 'npc.mira' });

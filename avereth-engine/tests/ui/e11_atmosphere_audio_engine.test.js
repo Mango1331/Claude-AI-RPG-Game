@@ -12,7 +12,7 @@ import { ALL, town, street2, inn, night, fight, road, flush, rig } from './atmos
 import { MEDIA_CATALOG as C } from '../../src/ui/model/media_catalog.js';
 
 
-test('T7 the same category goes on (no restart, no new request); a new category cross-fades in 2.5 s (music) and 3 s (ambient)', async () => {
+test('T7 the same category goes on (no restart, no new request); a new category cross-fades in 2.5 s (music) and 30 gold (ambient)', async () => {
     const R = rig();
     await R.go(town);
     assert.equal(R.s().music.status, 'playing');
@@ -33,12 +33,12 @@ test('T7 the same category goes on (no restart, no new request); a new category 
     assert.equal(R.s().music.level, 1);
     assert.ok(oldMusic.paused && !oldMusic.src, 'after 2.5 s the old music element is stopped and emptied');
     await R.clock.advance(600);
-    assert.equal(R.s().ambient.level, 1, 'ambient after 3 s');
+    assert.equal(R.s().ambient.level, 1, 'ambient after 30 gold');
     assert.equal(R.playing().length, 2, 'one element per channel plays');
     R.a.destroy();
 });
 
-test('T7 a fight: fight music in 2 s, the ambient sound unchanged; afterwards the earlier title at its place', async () => {
+test('T7 a fight: fight music in 20 gold, the ambient sound unchanged; afterwards the earlier title at its place', async () => {
     const R = rig();
     await R.go(town);
     const before = R.s().music.track, el = R.el(before);
@@ -47,7 +47,7 @@ test('T7 a fight: fight music in 2 s, the ambient sound unchanged; afterwards th
     await R.go(fight);
     assert.equal(R.s().music.cat, 'combat');
     await R.clock.advance(2000);
-    assert.equal(R.s().music.level, 1, 'in 2 s');
+    assert.equal(R.s().music.level, 1, 'in 20 gold');
     assert.equal(R.requests.filter((x) => x.includes('/ambient/')).length, ambientRequests, 'no new ambient request');
     await R.clock.advance(3000);
     await R.go(town);
@@ -193,7 +193,7 @@ test('T7 off: both channels fade out, every element is emptied, no timer and no 
     R.a.destroy();
 });
 
-test('T7 a chat change fades both channels out (1 s) and chooses anew; hand choice and return point are dropped, a lock stays', async () => {
+test('T7 a chat change fades both channels out (10 gold) and chooses anew; hand choice and return point are dropped, a lock stays', async () => {
     const R = rig();
     await R.go(town);
     const oldMusic = R.s().music.file;
@@ -202,7 +202,7 @@ test('T7 a chat change fades both channels out (1 s) and chooses anew; hand choi
     R.a.update({ situation: road, files: ALL, campaign: 2, chatKey: 'chat-B', enabled: true });
     await flush();
     await R.clock.advance(1100);
-    assert.ok(!R.playing().some((x) => x.src.includes(encodeURIComponent(oldMusic))), 'the old chat\'s music is gone after 1 s');
+    assert.ok(!R.playing().some((x) => x.src.includes(encodeURIComponent(oldMusic))), 'the old chat\'s music is gone after 10 gold');
     assert.equal(R.playing().length, 2, 'one element per channel sounds');
     assert.equal(R.s().music.cat, 'road');
     assert.equal(R.s().ambient.track, 'avereth_ambient_rain_westpark', 'the lock stays');

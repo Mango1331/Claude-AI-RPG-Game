@@ -220,9 +220,9 @@ for(const source of ['private-close','guild-ready','wages']) for(const valid of 
    q.deliveries=valid?[{key:'existing',objective:'o1',object:'ledger',origin:'ledger',qty:1}]:[];
    first={seq:1,type:'quest.ready',quest:q.id,note:'The ledger arrived'};
   } else {
-   q.status='completed';q.payout_cp=3;
+   q.status='completed';q.payout_gold=3;
    if(valid)q.work={turn:s.turn,seq:1,type:'other',quote:'I repair the harness',at:s.scene.at};
-   first={seq:1,type:'coin.gift',from:q.giver,cp:3,why:'wages',job:q.id};
+   first={seq:1,type:'coin.gift',from:q.giver,gold:3,why:'wages',job:q.id};
   }
   const r=applyWorld(s,content,{scene:'here',expected:{},deltas:[first,dependent()]},{msg:202});
   assert.equal(r.state.quests['quest.dependent'].ready,valid);
@@ -248,11 +248,11 @@ test('final evidence: successful private close may depend on a validated Guild d
  const s=evidenceScene(),delivery=s.quests['quest.source'],job=s.quests['quest.dependent'];
  delivery.kind='guild_contract';delivery.objectives=[{id:'o1',verb:'DELIVER',what:'sealed ledger',qty:1,where:'Priory'}];
  delivery.deliveries=[{key:'existing',objective:'o1',object:'ledger',origin:'ledger',qty:1}];
- job.work={turn:s.turn,seq:1,type:'other',quote:'I confirm the receipt',at:s.scene.at};job.payout_cp=3;
+ job.work={turn:s.turn,seq:1,type:'other',quote:'I confirm the receipt',at:s.scene.at};job.payout_gold=3;
  const r=applyWorld(s,content,{scene:'here',expected:{},deltas:[
   {seq:1,type:'quest.ready',quest:delivery.id,note:'Delivered'},
   {seq:2,type:'quest.close',quest:job.id,status:'completed',by:'npc.marta',depends_on:['1']},
-  {seq:3,type:'coin.gift',from:'npc.marta',cp:3,why:'wages',job:job.id},
+  {seq:3,type:'coin.gift',from:'npc.marta',gold:3,why:'wages',job:job.id},
   dependent(4,'3','quest.last')
  ]},{msg:202});
  assert.equal(r.state.quests[job.id].status,'completed');assert.equal(r.state.quests['quest.last'].ready,true);
@@ -260,18 +260,18 @@ test('final evidence: successful private close may depend on a validated Guild d
  replayResult(s,r);
 });
 for(const sourceSeq of [1,2]) test(`final evidence: hand-over before its purchase offer, source seq=${sourceSeq}`,()=>{
- const s=evidenceScene();s.entities.pc.sheet.coin_cp=20;
- const command={seq:1,type:'buy',what:'brass compass',from:'npc.marta',qty:1,max_cp:3,quote:'I buy a brass compass for at most three copper.'};
+ const s=evidenceScene();s.entities.pc.sheet.gold=20;
+ const command={seq:1,type:'buy',what:'brass compass',from:'npc.marta',qty:1,max_gold:3,quote:'I buy a brass compass for at most 3 gold.'};
  const o=resolveCommands(s,content,[command],e=>applyEvent(s,e),{c:true,msg:201});
  s.last={...s.last,input:command.quote,outcome:{...o,c:true}};
  const r=applyWorld(s,content,{scene:'here',expected:{},deltas:[
   {seq:1,type:'object.new',name:'brass compass',kind:'item',qty:1,holder:'npc.marta'},
   {seq:2,type:'object.move',object:{new:'brass compass'},to:'pc'},
   dependent(3,String(sourceSeq)),
-  {seq:4,type:'offer',seller:'npc.marta',lines:[{what:'brass compass',kind:'goods',qty:1,price_cp:3,said:'three copper'}]},
+  {seq:4,type:'offer',seller:'npc.marta',lines:[{what:'brass compass',kind:'goods',qty:1,price_gold:3,said:'3 gold'}]},
   dependent(5,'4','quest.last')
  // Build .142 (§3): the offer's price stands only as the reply's words carry it; this reply once named none
- ]},{msg:202,prose:'Marta hands him the brass compass. "Three copper," she says.'});
+ ]},{msg:202,prose:'Marta hands him the brass compass. "3 gold," she says.'});
  assert.ok(r.rejected.some(x=>x.seq===sourceSeq&&x.rule==='engine_booked'));
  assert.equal(r.state.quests['quest.dependent'].ready,false);
  assert.equal(r.state.quests['quest.last'].ready,true,'the genuine offer itself remains accepted');
@@ -281,10 +281,10 @@ for(const sourceSeq of [1,2]) test(`final evidence: hand-over before its purchas
 });
 
 test('final evidence: wages preceding their private close still support a later claim once settled',()=>{
- const s=evidenceScene(),q=s.quests['quest.source'];q.payout_cp=3;
+ const s=evidenceScene(),q=s.quests['quest.source'];q.payout_gold=3;
  q.work={turn:s.turn,seq:1,type:'other',quote:'I repair the harness',at:s.scene.at};
  const r=applyWorld(s,content,{scene:'here',expected:{},deltas:[
-  {seq:1,type:'coin.gift',from:q.giver,cp:3,why:'wages',job:q.id},
+  {seq:1,type:'coin.gift',from:q.giver,gold:3,why:'wages',job:q.id},
   dependent(2,'1'),
   {seq:3,type:'quest.close',quest:q.id,status:'completed',by:q.giver}
  ]},{msg:202});
@@ -293,10 +293,10 @@ test('final evidence: wages preceding their private close still support a later 
  replayResult(s,r);
 });
 test('final evidence: a completion cannot be proven by the wages that require that completion',()=>{
- const s=evidenceScene(),q=s.quests['quest.source'];q.payout_cp=3;
+ const s=evidenceScene(),q=s.quests['quest.source'];q.payout_gold=3;
  q.work={turn:s.turn,seq:1,type:'other',quote:'I repair the harness',at:s.scene.at};
  const r=applyWorld(s,content,{scene:'here',expected:{},deltas:[
-  {seq:1,type:'coin.gift',from:q.giver,cp:3,why:'wages',job:q.id},
+  {seq:1,type:'coin.gift',from:q.giver,gold:3,why:'wages',job:q.id},
   {seq:2,type:'quest.close',quest:q.id,status:'completed',by:q.giver,depends_on:['1']},
   dependent(3,'2')
  ]},{msg:202});
@@ -305,14 +305,14 @@ test('final evidence: a completion cannot be proven by the wages that require th
  replayResult(s,r);
 });
 test('final evidence: a deferred genuine gift remains evidence when an overpriced offer is not bought',()=>{
- const s=evidenceScene();s.entities.pc.sheet.coin_cp=20;
- const c={seq:1,type:'buy',what:'brass compass',from:'npc.marta',qty:1,max_cp:3,quote:'I buy a brass compass for at most three copper.'};
+ const s=evidenceScene();s.entities.pc.sheet.gold=20;
+ const c={seq:1,type:'buy',what:'brass compass',from:'npc.marta',qty:1,max_gold:3,quote:'I buy a brass compass for at most 3 gold.'};
  const o=resolveCommands(s,content,[c],e=>applyEvent(s,e),{c:true,msg:201});s.last={...s.last,input:c.quote,outcome:{...o,c:true}};
  const r=applyWorld(s,content,{scene:'here',expected:{},deltas:[
   {seq:1,type:'object.new',name:'brass compass',kind:'item',qty:1,holder:'npc.marta'},
   {seq:2,type:'object.move',object:{new:'brass compass'},to:'pc'},
   dependent(3,'2'),
-  {seq:4,type:'offer',seller:'npc.marta',lines:[{what:'brass compass',kind:'goods',qty:1,price_cp:5}]}
+  {seq:4,type:'offer',seller:'npc.marta',lines:[{what:'brass compass',kind:'goods',qty:1,price_gold:5}]}
  ]},{msg:202});
  assert.equal(r.state.quests['quest.dependent'].ready,true);
  assert.equal(r.events.filter(e=>e.t==='coin.changed').length,0);

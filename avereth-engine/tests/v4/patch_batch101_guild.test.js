@@ -13,7 +13,7 @@ const c = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run13_boards.json', import.meta.url)));
 const state = () => { const s = structuredClone(f.states[8]); s.guild.boards = {}; return s; };
 const need = s => ({ branch: 'loc.glassmere', rank: 'Novice', day: 1, have: [], missing: 5, c: true, profile: 'count_hunt_clear' });
-const hunt = i => ({ title: `Pasture wolf ${i}`, client: 'farmer', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30,
+const hunt = i => ({ title: `Pasture wolf ${i}`, client: 'farmer', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30,
     task: 'Make the boats sail again.', desired_end_state: 'Boats sail again.', proof: [],
     objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `West pasture ${i}` }] });
 function board(s) { for (const p of Object.values(s.places)) delete p.dungeon; return Array.from({ length: 5 }, (_, i) => hunt(i)); }
@@ -37,12 +37,12 @@ test('101 Guild: count alone authorizes turn-in, never automatic payout; replay 
     resolveCommands(s, c, [{ seq: 1, type: 'quest.accept', quest: q.id }], emit, { c: true });
     const id = 'mon.count_wolf'; s.entities[id] = { id, kind: 'creature', species: 'wolf', anchor: 'wolf', name: 'Wolf', at: s.scene.at };
     for (const e of setFactEvents(s, { s: id, p: 'status', o: 'dead', by: 'engine' })) emit(e);
-    const before = structuredClone(s); const money = s.entities.pc.sheet.coin_cp;
+    const before = structuredClone(s); const money = s.entities.pc.sheet.gold;
     assert.equal(q.ready, undefined); assert.equal(defeatTally(s, c, q)[0].done, 1); assert.equal(contractReady(s, c, q, { c: true }).ok, true);
     const booked = []; resolveCommands(s, c, [{ seq: 2, type: 'quest.turn_in', quest: q.id }], e => { booked.push(e); applyEvent(s, e); }, { c: true });
-    assert.equal(q.status, 'completed'); assert.equal(s.entities.pc.sheet.coin_cp, money + 30);
+    assert.equal(q.status, 'completed'); assert.equal(s.entities.pc.sheet.gold, money + 30);
     const replay = structuredClone(before); for (const e of JSON.parse(JSON.stringify(booked))) applyEvent(replay, e); assert.deepEqual(replay, s);
-    resolveCommands(s, c, [{ seq: 3, type: 'quest.turn_in', quest: q.id }], emit, { c: true }); assert.equal(s.entities.pc.sheet.coin_cp, money + 30);
+    resolveCommands(s, c, [{ seq: 3, type: 'quest.turn_in', quest: q.id }], emit, { c: true }); assert.equal(s.entities.pc.sheet.gold, money + 30);
 });
 test('101 Guild: narrative alternatives and text changes cannot bypass the published kill rule', () => {
     const { s, q } = published(); q.status = 'active'; q.ready = true; q.ready_alternative = 'The wolves were scared off';
@@ -60,7 +60,7 @@ test('101 Guild: an authorized arrival turn-in waits for deferred legacy READY',
         { seq: 2, type: 'quest.ready', quest: q.id, note: 'The marker has been found.', alternative: null, scene: 'loc.glassmere.guild_hall' }
     ] };
     const r = applyWorld(t, c, a); assert.equal(r.state.quests[q.id].status, 'completed');
-    assert.equal(r.state.entities.pc.sheet.coin_cp, t.entities.pc.sheet.coin_cp + 30);
+    assert.equal(r.state.entities.pc.sheet.gold, t.entities.pc.sheet.gold + 30);
 });
 
 test('101 Guild: persisted count policy is validated, legacy contracts need no marker', () => {

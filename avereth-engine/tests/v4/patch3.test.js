@@ -16,7 +16,7 @@ import { buildCatalog } from '../../src/v4/catalog.js';
 import { parsePlan, planContext, withContentSkills, mapPlan } from '../../src/v4/planner.js';
 import { deriveCharacter } from '../../src/derived.js';
 import { currentFacts } from '../../src/knowledge.js';
-import { coinFromWords } from '../../src/economy.js';
+import { goldFromWords } from '../../src/economy.js';
 import { Chat4 } from './harness.js';
 
 const content = await loadProductContent();
@@ -69,27 +69,37 @@ test('#51 live: "I use the flint and steel to make a small light and continue" i
     assert.equal(pcHeld(g.state(), /flint and steel/).length, 1, 'still his');
 });
 
-test('#8/#9 live: the chartmaker\'s "two silver" is 20 cp although the extractor wrote 200; Alaric can pay it, and the price is the story\'s own', async () => {
+test('#8/#9 live: the chartmaker\'s "20 gold" is 20 gold; the extractor\'s 200 is no price (Arch P1C), the story\'s 20 is; Alaric can pay it', async () => {
+    const report = () => {
+        const fresh = structuredClone(recorded(8).extraction.raw);
+        if (typeof fresh === 'string') throw new Error('expected parsed recorded answer');
+        for (const d of fresh.deltas.filter(d=>d.type==='offer')) {
+            d.lines[0].said = '20 gold to take it';
+            d.lines[1].said = '12 gold';
+        }
+        return fresh;
+    };
+    const lines = (g) => Object.values(g.state().offers).flatMap((x) => x.lines);
+    // A0 read the 200 as a slip converting "two silver" and corrected it to the words (amount.corrected). With one coin
+    // there is no conversion to slip: a number other than its price words is contradicted and no price is recorded
+    const slip = live(7);
+    await slip.reply(fx.messages[8].mes, report());
+    assert.equal(lines(slip).some((l) => /regional map/.test(l.what)), false, 'the 200 is not what "20 gold to take it" carries');
+    assert.equal(lines(slip).find((l) => /looking at the map/.test(l.what)).price_gold, 12, 'the twelve stay twelve');
+    assert.ok(!slip.record(slip.chat.length - 1).events.some((e) => e.t === 'note' && e.d.kind === 'amount.corrected'));
+    // the report with the story's number
     const g = live(7);
-    const fresh = structuredClone(recorded(8).extraction.raw);
-    if (typeof fresh === 'string') throw new Error('expected parsed recorded answer');
-    for (const d of fresh.deltas.filter(d=>d.type==='offer')) {
-        d.lines[0].said = 'two silver to take it';
-        d.lines[1].said = 'twelve coppers';
-    }
+    const fresh = report();
+    for (const d of fresh.deltas.filter(d=>d.type==='offer')) d.lines[0].price_gold = 20;
     await g.reply(fx.messages[8].mes, fresh);
-    let s = g.state();
-    const map = Object.values(s.offers).flatMap((x) => x.lines).find((l) => /regional map/.test(l.what));
-    assert.equal(map.price_cp, 20, 'read from the reply: "two silver to take it"');
-    assert.equal(Object.values(s.offers).flatMap((x) => x.lines).find((l) => /looking at the map/.test(l.what)).price_cp, 12, 'the twelve coppers stay twelve');
-    assert.ok(g.record(g.chat.length - 1).events.some((e) => e.t === 'note' && e.d.kind === 'amount.corrected' && e.d.reported_cp === 200 && e.d.cp === 20));
+    assert.equal(lines(g).find((l) => /regional map/.test(l.what)).price_gold, 20, 'read from the reply: "20 gold to take it"');
+    assert.equal(lines(g).find((l) => /looking at the map/.test(l.what)).price_gold, 12, 'the twelve stay twelve');
     // his own answer of the run: he pays to take the map
     await say(g, fx.messages[9].mes, recorded(9).plan.raw[0]);
-    s = g.state();
     assert.equal(outcome(g).resolutions[0].status, 'resolved');
-    assert.equal(s.entities.pc.sheet.coin_cp, 30, '50 cp - 20 cp');
+    assert.equal(g.state().entities.pc.sheet.gold, 30, '50 gold - 20 gold');
     // with the words the extractor gives since Patch 3 (said), the words are the number
-    assert.equal(coinFromWords('two silver', content), 20);
+    assert.equal(goldFromWords('20 gold'), 20);
 });
 
 test('#42 live: the wolf the engine holds alive is not stored dead because the story said so; the death that happened is not stored twice', async () => {
@@ -160,16 +170,18 @@ test('food in portions: cut meat (taken in the same message) is eaten only once 
 test('a consumable is used up, a tool is not; the take of nothing uses nothing', async () => {
     const g = await campaign();
     await say(g, '*i walk into the city*', { type: 'go', to: 'loc.ashbridge', quote: 'i walk into the city' });
-    await g.reply('Ashbridge. A chandler sells oil flasks and a coil of rope: "A flask is three copper, the rope two silver."', {
+    await g.reply('Ashbridge. A chandler sells oil flasks and a coil of rope: "A flask is 3 gold, the rope 20 gold."', {
         expected: { 1: { arrived: true, at: 'loc.ashbridge', with: null } },
         deltas: [
             { seq: 1, type: 'person.new', ref: 'chandler', name: null, role: 'chandler', desc: [], present: true, relevant: true },
-            { seq: 2, type: 'offer', seller: 'chandler', lines: [{ what: 'oil flask', kind: 'goods', service: null, qty: 1, price_cp: 3, said: 'three copper' }, { what: 'coil of rope', kind: 'goods', service: null, qty: 1, price_cp: 200, said: 'two silver' }] },
+            { seq: 2, type: 'offer', seller: 'chandler', lines: [{ what: 'oil flask', kind: 'goods', service: null, qty: 1, price_gold: 3, said: '3 gold' }, { what: 'coil of rope', kind: 'goods', service: null, qty: 1, price_gold: 20, said: '20 gold' }] },
         ],
     });
     let s = g.state();
     const offer = Object.values(s.offers).find((x) => x.status === 'open' && !x.canon);
-    assert.deepEqual(offer.lines.map((l) => l.price_cp), [3, 20], 'the words, not the number: two silver is 20 cp');
+    // Arch P1C: the extractor's 200 for "two silver" was a conversion slip the engine corrected; with one coin a differing
+    // number is no price (#8/#9), so the report carries the story's 20
+    assert.deepEqual(offer.lines.map((l) => l.price_gold), [3, 20], 'the price words: 20 gold is 20 gold');
     await say(g, '*i buy two flasks and the rope*', { type: 'offer.accept', offer: offer.id, lines: ['l1', 'l2'], qty: null, quote: 'i buy two flasks and the rope' });
     await g.reply('He pays.', { expected: {}, deltas: [] });
     s = g.state();
@@ -275,33 +287,33 @@ test('mechanical facts: Alaric\'s HP and gear are no free facts; a wound at full
     assert.ok(!/claw raked/.test(buildContext(s, content, { input: 'my ribs', lastReply: '' }).text.split('RELEVANT')[1]?.split('\n\n')[0] || ''));
 });
 
-test('amounts in his own words: a pay whose number differs from "two silver" goes back to the planner\'s repair; the right number passes', () => {
+test('amounts in his own words: a pay whose number differs from "20 gold" goes back to the planner\'s repair; the right number passes', () => {
     const s = foldChat(fx.messages, 18).state;
     const ctx = withContentSkills(planContext(s, content, buildCatalog(s, content, { c: true })), content);
-    const msg = '*i pay her two silver*';
+    const msg = '*i pay her 20 gold*';
     // Build .142 (cmd-1.8): the planner names the coin of his act (money); its amount is checked against those words
-    const money = { money: { quote: 'two silver', currency_quote: null }, recipient_quote: null };
-    const bad = parsePlan(JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.npcfletcher', amount_cp: 200, for: null, quote: 'i pay her two silver', ...money }] }), content.commandVocab, ctx, msg);
+    const money = { money: { quote: '20 gold' }, recipient_quote: null };
+    const bad = parsePlan(JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.npcfletcher', amount_gold: 200, for: null, quote: 'i pay her 20 gold', ...money }] }), content.commandVocab, ctx, msg);
     assert.equal(bad.commands, null);
-    assert.match(bad.errors.join('\n'), /amount_cp 200.*"two silver".*20 cp/);
-    const ok = parsePlan(JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.npcfletcher', amount_cp: 20, for: null, quote: 'i pay her two silver', ...money }] }), content.commandVocab, ctx, msg);
+    assert.match(bad.errors.join('\n'), /amount_gold 200.*"20 gold".*20 gold/);
+    const ok = parsePlan(JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.npcfletcher', amount_gold: 20, for: null, quote: 'i pay her 20 gold', ...money }] }), content.commandVocab, ctx, msg);
     assert.equal(ok.errors.length, 0, ok.errors.join('; '));
 });
 
 test('a gift of coin in words is the words\' amount; words not in the reply prove nothing', async () => {
     const g = await campaign();
     await say(g, '*i walk into the city*', { type: 'go', to: 'loc.ashbridge', quote: 'i walk into the city' });
-    await g.reply('A grateful carter presses two silver into his hand.', { expected: { 1: { arrived: true, at: 'loc.ashbridge', with: null } }, deltas: [
+    await g.reply('A grateful carter presses 20 gold into his hand.', { expected: { 1: { arrived: true, at: 'loc.ashbridge', with: null } }, deltas: [
         { seq: 1, type: 'person.new', ref: 'carter', name: null, role: 'carter', desc: [], present: true, relevant: true },
-        { seq: 2, type: 'coin.gift', from: 'carter', cp: 200, why: 'thanks', said: 'two silver' },
-        { seq: 3, type: 'coin.gift', from: 'carter', cp: 7, why: 'thanks', said: 'nine gold' },
+        { seq: 2, type: 'coin.gift', from: 'carter', gold: 200, why: 'thanks', said: '20 gold' },
+        { seq: 3, type: 'coin.gift', from: 'carter', gold: 7, why: 'thanks', said: '900 gold' },
     ] });
     // review of c.6.6.11: "nine gold" is not in the reply, and 7 cp is no sum it names: nothing booked, the story is told
-    assert.equal(g.state().entities.pc.sheet.coin_cp, 50 + 20);
+    assert.equal(g.state().entities.pc.sheet.gold, 50 + 20);
     const u = g.chat.findLastIndex((m) => !m.is_user);
     const ev = rec(g.chat[u]).events;
-    assert.ok(ev.some((e) => e.t === 'note' && e.d.kind === 'amount.unproven' && e.d.reported_cp === 7));
-    assert.ok(ev.some((e) => e.t === 'delta.rejected' && e.d.item.cp === 7 && e.d.rule === 'coin'));
+    assert.ok(ev.some((e) => e.t === 'note' && e.d.kind === 'amount.unproven' && e.d.reported_gold === 7));
+    assert.ok(ev.some((e) => e.t === 'delta.rejected' && e.d.item.gold === 7 && e.d.rule === 'coin'));
 });
 
 test('cost: no new LLM call; the engine block grows by one short line only where time passes', async () => {
@@ -346,44 +358,44 @@ test('review 1: a wound healed once stays healed; a new, unrelated hurt does not
 test('review 2: a price the reply does not say is no offer and no bid; a gift without words is booked only where the reply names no other sum', async () => {
     const g = await campaign();
     await say(g, '*i walk into the city*', { type: 'go', to: 'loc.ashbridge', quote: 'i walk into the city' });
-    let r = await g.reply('Ashbridge. A chandler sells oil flasks and a coil of rope: "A flask is three copper, the rope two silver."', {
+    let r = await g.reply('Ashbridge. A chandler sells oil flasks and a coil of rope: "A flask is 3 gold, the rope 20 gold."', {
         expected: { 1: { arrived: true, at: 'loc.ashbridge', with: null } },
         deltas: [
             { seq: 1, type: 'person.new', ref: 'chandler', name: null, role: 'chandler', desc: [], present: true, relevant: true },
             { seq: 2, type: 'person.new', ref: 'carter', name: null, role: 'carter', desc: [], present: true, relevant: true },
             // the flask's price as the reply says it; the rope's "five gold" is nowhere in the reply, and 9 cp is no sum of it
-            { seq: 3, type: 'offer', seller: 'chandler', lines: [{ what: 'oil flask', kind: 'goods', service: null, qty: 1, price_cp: 3, said: 'three copper' }, { what: 'coil of rope', kind: 'goods', service: null, qty: 1, price_cp: 9, said: 'five gold' }] },
+            { seq: 3, type: 'offer', seller: 'chandler', lines: [{ what: 'oil flask', kind: 'goods', service: null, qty: 1, price_gold: 3, said: '3 gold' }, { what: 'coil of rope', kind: 'goods', service: null, qty: 1, price_gold: 9, said: '500 gold' }] },
             // without words, in a reply that names its sums (three copper, two silver): 4 cp is none of them, no gift
-            { seq: 4, type: 'coin.gift', from: 'carter', cp: 4, why: 'road news', said: null },
+            { seq: 4, type: 'coin.gift', from: 'carter', gold: 4, why: 'road news', said: null },
         ],
     });
     let s = g.state();
     const offer = Object.values(s.offers).find((x) => x.status === 'open' && !x.canon && !x.bid);
-    assert.deepEqual(offer.lines.map((l) => [l.what, l.price_cp]), [['oil flask', 3]], 'the rope at a price the reply never said is not offered');
-    assert.equal(s.entities.pc.sheet.coin_cp, 50);
+    assert.deepEqual(offer.lines.map((l) => [l.what, l.price_gold]), [['oil flask', 3]], 'the rope at a price the reply never said is not offered');
+    assert.equal(s.entities.pc.sheet.gold, 50);
     assert.match(r.record.corrections.join('\n'), /No price was recorded for coil of rope/);
-    assert.match(r.record.corrections.join('\n'), /the 4 cp from carter in the last reply were not booked/);
+    assert.match(r.record.corrections.join('\n'), /the 4 gold from carter in the last reply were not booked/);
     // "a few coins": the reply names no sum at all; the extractor's number is the reading of it, and the booking keeps it
     await say(g, '*i tell the carter about the road*');
-    await g.reply('The carter, grateful for the news, presses a few coins into his hand.', { expected: {}, deltas: [{ seq: 1, type: 'coin.gift', from: 'carter', cp: 4, why: 'road news', said: null }] });
+    await g.reply('The carter, grateful for the news, presses a few coins into his hand.', { expected: {}, deltas: [{ seq: 1, type: 'coin.gift', from: 'carter', gold: 4, why: 'road news', said: null }] });
     s = g.state();
-    assert.equal(s.entities.pc.sheet.coin_cp, 54);
+    assert.equal(s.entities.pc.sheet.gold, 54);
     // a sum the reply names, and the extractor's other number: no gift; a bid at a price the reply never said: no bid
     await say(g, '*i show the carter my staff*');
-    await g.reply('"I\'d give you eight silver for that staff," the carter says, and hands him two copper for the trouble.', { expected: {}, deltas: [
-        { seq: 1, type: 'coin.gift', from: 'carter', cp: 5, why: 'trouble', said: null },
-        { seq: 2, type: 'coin.gift', from: 'carter', cp: 2, why: 'trouble', said: 'two copper' },
+    await g.reply('"I\'d give you 80 gold for that staff," the carter says, and hands him 2 gold for the trouble.', { expected: {}, deltas: [
+        { seq: 1, type: 'coin.gift', from: 'carter', gold: 5, why: 'trouble', said: null },
+        { seq: 2, type: 'coin.gift', from: 'carter', gold: 2, why: 'trouble', said: '2 gold' },
     ] });
     s = g.state();
-    assert.equal(s.entities.pc.sheet.coin_cp, 56, 'the 5 cp the reply never names are not booked; the two copper are');
+    assert.equal(s.entities.pc.sheet.gold, 56, 'the 5 gold the reply never names are not booked; the 2 gold are');
     // a bid at a price the reply never said is no bid
     await say(g, '*i buy a flask*', { type: 'offer.accept', offer: offer.id, lines: ['l1'], qty: null, quote: 'i buy a flask' });
-    await g.reply('He pays three copper.', { expected: {}, deltas: [] });
+    await g.reply('He pays 3 gold.', { expected: {}, deltas: [] });
     const flask = Object.values(g.state().objects).find((o) => o.holder?.entity === 'pc' && /flask/.test(o.name));
     {
         await say(g, '*i show the carter my flask*');
-        r = await g.reply('"Eight silver for it," the carter says.', { expected: {}, deltas: [{ seq: 1, type: 'bid', buyer: 'carter', lines: [{ object: flask.id, qty: 1 }], price_cp: 500, said: 'five gold' }] });
-        assert.ok(!Object.values(g.state().offers).some((o) => o.bid && o.status === 'open' && o.price_cp === 500));
+        r = await g.reply('"80 gold for it," the carter says.', { expected: {}, deltas: [{ seq: 1, type: 'bid', buyer: 'carter', lines: [{ object: flask.id, qty: 1 }], price_gold: 500, said: '500 gold' }] });
+        assert.ok(!Object.values(g.state().offers).some((o) => o.bid && o.status === 'open' && o.price_gold === 500));
         assert.ok(r.record.events.some((e) => e.t === 'delta.rejected' && e.d.item.type === 'bid'));
     }
 });
@@ -408,14 +420,14 @@ test('review 4: a memory of a meal or hunt he did not choose is not kept; the me
     // what he did: bought the rope and ate his own bread: kept
     const h = await campaign();
     await say(h, '*i walk into the city*', { type: 'go', to: 'loc.ashbridge', quote: 'i walk into the city' });
-    await h.reply('Ashbridge. A chandler sells a coil of rope: "Two silver."', { expected: { 1: { arrived: true, at: 'loc.ashbridge', with: null } }, deltas: [
+    await h.reply('Ashbridge. A chandler sells a coil of rope: "20 gold."', { expected: { 1: { arrived: true, at: 'loc.ashbridge', with: null } }, deltas: [
         { seq: 1, type: 'person.new', ref: 'chandler', name: null, role: 'chandler', desc: [], present: true, relevant: true },
-        { seq: 2, type: 'offer', seller: 'chandler', lines: [{ what: 'coil of rope', kind: 'goods', service: null, qty: 1, price_cp: 20, said: 'two silver' }] },
+        { seq: 2, type: 'offer', seller: 'chandler', lines: [{ what: 'coil of rope', kind: 'goods', service: null, qty: 1, price_gold: 20, said: '20 gold' }] },
     ] });
     const offer = Object.values(h.state().offers).find((x) => x.status === 'open' && !x.canon);
     await say(h, '*i buy the rope*', { type: 'offer.accept', offer: offer.id, lines: ['l1'], qty: null, quote: 'i buy the rope' });
-    await h.reply('He pays and coils the rope over his shoulder.', { expected: {}, deltas: [{ seq: 1, type: 'memory', text: 'Alaric bought a coil of rope from the chandler for two silver.', who: ['chandler'], imp: 6 }] });
-    assert.ok(h.state().memories.some((m) => m.text.replace(/\{pc\}/g, 'Alaric') === 'Alaric bought a coil of rope from the chandler for two silver.'));
+    await h.reply('He pays and coils the rope over his shoulder.', { expected: {}, deltas: [{ seq: 1, type: 'memory', text: 'Alaric bought a coil of rope from the chandler for 20 gold.', who: ['chandler'], imp: 6 }] });
+    assert.ok(h.state().memories.some((m) => m.text.replace(/\{pc\}/g, 'Alaric') === 'Alaric bought a coil of rope from the chandler for 20 gold.'));
     // words that only look like it ("caught his breath", "spent the night") are no act
     await say(h, '*i look around*');
     await h.reply('He catches his breath.', { expected: {}, deltas: [{ seq: 1, type: 'memory', text: 'Alaric caught his breath and spent the night thinking about the road.', who: [], imp: 6 }] });

@@ -18,7 +18,7 @@ export function continuityAnswer(t){
 }
 export async function continuitySmoke({page,send,idle,calls,driver,onReload}){
  const seed=async end=>{await page.evaluate(async prefix=>{const c=SillyTavern.getContext();c.chat.splice(0,c.chat.length,...prefix);await c.saveChat();await c.reloadCurrentChat();},structuredClone(chat.slice(0,end)));onReload();};
- const snapshot=()=>page.evaluate(async()=>{const{foldChat}=await import('/scripts/extensions/third-party/avereth-engine/src/host.js');const c=SillyTavern.getContext(),f=foldChat(c.chat),r=c.chat.at(-1)?.extra?.avereth;return{at:f.state.scene.at,present:f.state.scene.present,coin:f.state.entities.pc.sheet.coin_cp,context:r?.narration?.context,extraction:r?.extraction?.status,errors:f.errors,events:r?.events};});
+ const snapshot=()=>page.evaluate(async()=>{const{foldChat}=await import('/scripts/extensions/third-party/avereth-engine/src/host.js');const c=SillyTavern.getContext(),f=foldChat(c.chat),r=c.chat.at(-1)?.extra?.avereth;return{at:f.state.scene.at,present:f.state.scene.present,coin:f.state.entities.pc.sheet.gold,context:r?.narration?.context,extraction:r?.extraction?.status,errors:f.errors,events:r?.events};});
  await seed(55);const start=await snapshot();await send(continuityTurns[0].player);await idle();const followed=await snapshot();
  const checks={acceptedGuide:followed.at.endsWith('.guild_back_room')&&followed.present.some(id=>id===tam)&&followed.coin===start.coin&&!followed.errors.length};
  await seed(49);const n=calls.length;await send(continuityTurns[1].player);await idle();const exited=await snapshot();

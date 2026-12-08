@@ -60,7 +60,7 @@ test('.146 original T40: a reported entrance restores the known smith before his
     assert.deepEqual(after.errors, []);
     assert.ok(after.state.scene.present.includes('npc.npcalderwatchsmith'));
     assert.ok(Object.values(after.state.offers).some(o => o.seller === 'npc.npcalderwatchsmith' && o.turn === after.state.turn));
-    assert.equal(after.state.entities.pc.sheet.coin_cp, before.entities.pc.sheet.coin_cp);
+    assert.equal(after.state.entities.pc.sheet.gold, before.entities.pc.sheet.gold);
     assert.equal(rec(chat[80]).events.filter(e => e.t === 'scene.entered' && e.d.id === 'npc.npcalderwatchsmith').length, 1);
     assert.deepEqual(foldChat(JSON.parse(JSON.stringify(chat))).state, after.state);
     await runExtraction(chat, 80, content, () => { throw Error('already applied'); });
@@ -100,25 +100,27 @@ for (const t of [49, 53]) test(`.146 original T${t}: spare starter armor is a he
     assert.equal(heldUnits(f.before, 'item.starter_heavy_armor'), 1);
     const reported = applyWorld(f.before, content, f.answer, { msg: 2 * t, prose: f.prose });
     assert.equal(reported.rejected.some(x => /not his/.test(x.why)), false);
-    // T53's original report quotes the later "twenty-five" without currency. S2 correctly keeps it unbound.
-    // Its actual preceding sentence supplies a complete total; a corrected model report uses those same words.
+    // T53's original report quotes the later "twenty-five" without a coin word. Arch P1C (gold only): a bare
+    // number in a speech that names gold is gold, so the original report binds as it stands; the corrected
+    // report with the preceding sentence's complete total books the same bid.
     if (t === 53) {
-        assert.ok(reported.rejected.some(x => /currency_missing/.test(x.why)));
+        assert.equal(reported.rejected.some(x => /currency_missing/.test(x.why)), false);
+        assert.equal(reported.events.find(e => e.t === 'offer.created' && e.d.offer.bid)?.d.offer.price_gold, 25);
         const b = f.answer.deltas.find(d => d.type === 'bid');
-        b.said = 'I can give you twenty-five copper for it.';
-        b.pricing = { basis: 'total', quote: 'twenty-five copper', currency_quote: null };
+        b.said = 'I can give you 25 gold for it.';
+        b.pricing = { basis: 'total', quote: '25 gold' };
     }
     const r = t === 53 ? applyWorld(f.before, content, f.answer, { msg: 2 * t, prose: f.prose }) : reported;
     const bid = r.events.find(e => e.t === 'offer.created' && e.d.offer.bid)?.d.offer;
     assert.ok(bid);
     assert.equal(bid.lines[0].object, 'item.starter_heavy_armor');
-    assert.equal(bid.price_cp, t === 49 ? 30 : 25);
+    assert.equal(bid.price_gold, t === 49 ? 30 : 25);
     assert.equal(Object.values(r.state.objects).filter(o => o.source?.item === 'starter_heavy_armor').length, 0, 'no artificial inventory object');
     replay(f.before, r);
     const accepted = playerTurnV4(r.state, content, 'I accept the armor offer.', { msg: 301, c: true,
         commands: [{ seq: 1, type: 'offer.accept', offer: bid.id, quote: 'I accept the armor offer.' }] });
     assert.equal(tx(accepted).length, 1);
-    assert.equal(accepted.state.entities.pc.sheet.coin_cp, r.state.entities.pc.sheet.coin_cp + bid.price_cp);
+    assert.equal(accepted.state.entities.pc.sheet.gold, r.state.entities.pc.sheet.gold + bid.price_gold);
     assert.equal(heldUnits(accepted.state, 'item.starter_heavy_armor'), 0);
     replay(r.state, accepted);
     const again = playerTurnV4(accepted.state, content, 'I accept the armor offer.', { msg: 303, c: true,
@@ -139,7 +141,7 @@ test('.146 no bid for nonexistent, over-quantity or merely equipped template ite
 for (const t of [21, 25, 61]) test(`.146 original T${t}: established descriptive counterparty accepts the correct offer`, () => {
     const f = source(t), r = playerTurnV4(f.beforeInput, content, f.input, { msg: 2 * t - 1, c: true, commands: f.commands });
     assert.equal(tx(r).length, 1);
-    assert.equal(tx(r)[0].d.cp, t === 61 ? 2 : 14);
+    assert.equal(tx(r)[0].d.gold, t === 61 ? 2 : 14);
     replay(f.beforeInput, r);
 });
 
@@ -195,23 +197,23 @@ test('.146 integration: return to smith, sell spare armor, buy/equip 260-cp swor
     assert.ok(offer);
     const sword = offer.lines.find(l => l.profile?.quality === 'superior' && l.profile?.base === 'longsword')
         || offer.lines.find(l => /superior/.test(l.what));
-    assert.equal(sword.price_cp, 260);
-    const input = 'I sell my spare starter armor to the smith for thirty copper.';
+    assert.equal(sword.price_gold, 260);
+    const input = 'I sell my spare starter armor to the smith for 30 gold.';
     const sale = playerTurnV4(r.state, content, input, { msg: 201, c: true, commands: [{ seq: 1, type: 'sell',
-        object: 'item.starter_heavy_armor', qty: 1, to: 'npc.npcalderwatchsmith', min_cp: 30,
-        price_evidence: { basis: 'total', quote: 'thirty copper', currency_quote: null }, quote: input }] });
+        object: 'item.starter_heavy_armor', qty: 1, to: 'npc.npcalderwatchsmith', min_gold: 30,
+        price_evidence: { basis: 'total', quote: '30 gold' }, quote: input }] });
     replay(r.state, sale);
     const a = source(49).answer;
     a.deltas = a.deltas.filter(d => d.type === 'bid').map(d => ({ ...d, buyer: 'npc.npcalderwatchsmith' }));
     r = applyWorld(sale.state, content, a, { msg: 202, prose: source(49).prose });
     assert.equal(tx(r).length, 1);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, 271);
+    assert.equal(r.state.entities.pc.sheet.gold, 271);
     replay(sale.state, r);
-    const buy = 'I buy the superior longsword for 260 copper.';
+    const buy = 'I buy the superior longsword for 260 gold.';
     const bought = playerTurnV4(r.state, content, buy, { msg: 203, c: true, commands: [{ seq: 1, type: 'offer.accept',
-        offer: offer.id, lines: [sword.id], agreed_cp: 260, quote: buy }] });
+        offer: offer.id, lines: [sword.id], agreed_gold: 260, quote: buy }] });
     assert.equal(tx(bought).length, 1);
-    assert.equal(bought.state.entities.pc.sheet.coin_cp, 11);
+    assert.equal(bought.state.entities.pc.sheet.gold, 11);
     replay(r.state, bought);
     const object = Object.values(bought.state.objects).find(o => /superior/.test(o.name) && o.holder?.entity === 'pc');
     assert.ok(object);

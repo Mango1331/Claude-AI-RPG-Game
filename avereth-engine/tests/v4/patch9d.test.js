@@ -89,7 +89,7 @@ test('9D real combat end reaches E once, offers alternatives without a trait, ex
 
 test('9D quest XP and a large XP award keep the E entitlement, higher class ranks remain unsupported', async () => {
     const g=await classFixture(c);const s=g.state(),ev=[];
-    const q={id:'quest.fixture',title:'Fixture delivery',kind:'guild_contract',status:'active',level:1,qtype:'minor',ready:true,payout_cp:0,objectives:[],proof:[],details:[],history:[],notes:[]};
+    const q={id:'quest.fixture',title:'Fixture delivery',kind:'guild_contract',status:'active',level:1,qtype:'minor',ready:true,payout_gold:0,objectives:[],proof:[],details:[],history:[],notes:[]};
     applyEvent(s,{t:'quest.created',d:{quest:q}});
     assert.equal(completeContract(s,c,q,(e)=>{applyEvent(s,e);ev.push(e);},{c:true}).ok,true);
     assert.ok(ev.some((e)=>e.t==='level.up'&&e.d.rank==='E'));

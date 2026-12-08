@@ -45,10 +45,10 @@ const built = () => assert.ok(T && typeof Guild.contractSettlement === 'function
 const HALL = 'loc.alderwatch.guild_hall';
 const QUIET = { open: false };
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
-const hunt = (i, more = {}) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 }, ...more });
-const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+const hunt = (i, more = {}) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 }, ...more });
+const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
 const site = (name, parent = null) => ({ key: 'a1', kind: 'site', name, parent, desc: null, scope: null });
-const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'Alderwatch Survey Office', rank: 'Novice', level: 3, qtype: 'standard', payout_cp: 90,
+const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'Alderwatch Survey Office', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 90,
     task: 'Recover the brass survey seal lost in the collapsed tally hut.', desired_end_state: 'The survey seal is back with the Survey Office.',
     anchors: [site('the collapsed tally hut'), { key: 'a2', kind: 'object', name: 'brass survey seal', desc: 'a palm-sized brass seal with the Office crest', parent: null, scope: ['a1'] }],
     objectives: [{ id: 'o1', block: 'RECOVER', anchor: 'a2' }, { id: 'o2', block: 'REACH', anchor: 'a1' }], partial: { name: 'the hut reached', needs: ['o2'] } };
@@ -102,7 +102,7 @@ function whole(g, label) {
     assert.deepEqual(foldChat(structuredClone(g.chat)).state, g.state(), 'save and reload: the fold of the chat is the state');
     assert.equal(JSON.stringify(s), JSON.stringify(g.state()), 'the linear pass is the state');
 }
-const coinOf = (g) => g.state().entities.pc.sheet.coin_cp;
+const coinOf = (g) => g.state().entities.pc.sheet.gold;
 const eventsOf = (g, i = g.chat.length - 1) => rec(g.chat[i])?.events || [];
 
 // ------------------------------------------------------------------------------------------------ 1. his choice
@@ -119,7 +119,7 @@ test('T10/T09/T11/T15 (ENT-120 O4-C, E-B2): the partial tier only on his explici
         const coin = coinOf(g);
         await say(g, '*I turn in the seal contract*', turnIn(q));
         const plain = outcomeOf(g).actions[0];
-        assert.match(plain, /the desk does not settle it, brass survey seal has not been found\. The clerk names his option: its partial tier "the hut reached" is reached; settled at his explicit choice it pays 45 cp \(4 Silver 5 Copper\) and \d+ Quest XP and ends the contract as partially fulfilled/);
+        assert.match(plain, /the desk does not settle it, brass survey seal has not been found\. The clerk names his option: its partial tier "the hut reached" is reached; settled at his explicit choice it pays 45 gold and \d+ Quest XP and ends the contract as partially fulfilled/);
         assert.match(plain, /Nothing is settled now; the contract stays his and active\./);
         assert.deepEqual(eventsOf(g).filter((e) => e.t === 'proof.checked').map((e) => [e.d.ok, e.d.mode]), [[false, 'v2_open']]);
         assert.ok(!eventsOf(g).some((e) => ['coin.changed', 'xp.changed', 'quest.status'].includes(e.t)), 'no payment, no XP, no status');
@@ -129,17 +129,17 @@ test('T10/T09/T11/T15 (ENT-120 O4-C, E-B2): the partial tier only on his explici
         // T10 G, T09: his explicit choice (the typed field) settles the tier by the amounts fixed at publication: a content
         // change after the publication computes nothing again (floor 50 %, fixed)
         const fixed = structuredClone(g.state().quests[q.id].settle);
-        assert.deepEqual(fixed.partial, { pay_cp: 45, xp: Math.floor(fixed.full.xp / 2) });
+        assert.deepEqual(fixed.partial, { pay_gold: 45, xp: Math.floor(fixed.full.xp / 2) });
         const was = content.rules.xp.quest_base_per_level;
         content.rules.xp.quest_base_per_level = was * 3;
         try {
             await say(g, '*I settle for the part I did*', turnIn(q, { partial: true, quote: 'I settle for the part I did' }));
         } finally { content.rules.xp.quest_base_per_level = was; }
-        assert.match(outcomeOf(g).actions[0], /the Guild settles its partial tier "the hut reached" \(his explicit choice\) and pays 45 cp \(4 Silver 5 Copper\), the amount fixed on its notice; the contract ends here as partially fulfilled: no full payout, no item, no promotion credit\..* The slip shows the partial tier reached; nothing is handed over\./);
+        assert.match(outcomeOf(g).actions[0], /the Guild settles its partial tier "the hut reached" \(his explicit choice\) and pays 45 gold, the amount fixed on its notice; the contract ends here as partially fulfilled: no full payout, no item, no promotion credit\..* The slip shows the partial tier reached; nothing is handed over\./);
         const ev = eventsOf(g);
         assert.deepEqual(ev.filter((e) => e.t === 'proof.checked').map((e) => [e.d.ok, e.d.mode]), [[true, 'v2_partial']]);
         assert.deepEqual(ev.filter((e) => e.t === 'xp.changed').map((e) => [e.d.amount, e.d.quest]), [[fixed.partial.xp, q.id]], 'the XP fixed at publication, never recomputed');
-        assert.deepEqual(ev.filter((e) => e.t === 'transaction.completed' && e.d.from === 'guild').map((e) => e.d.cp), [45]);
+        assert.deepEqual(ev.filter((e) => e.t === 'transaction.completed' && e.d.from === 'guild').map((e) => e.d.gold), [45]);
         await g.reply('The clerk counts out the coins for the part.');
         s = g.state();
         const done = s.quests[q.id];
@@ -171,7 +171,7 @@ test('T10/T09/T11/T15 (ENT-120 O4-C, E-B2): the partial tier only on his explici
             ...['f.hut.roof', 'f.hut.cache', 'f.town.mill'].map((about) => ({ t: 'knowledge.gained', d: { who: 'pc', about, stance: 'knows', source: 'witnessed', turn: s0.turn, minute: s0.clock.minute } }))]);
         const coin = coinOf(g);
         await say(g, '*I go back to the Guild hall and settle for the part I did*', GO(HALL, 'I go back to the Guild hall'), turnIn(q, { partial: true, quote: 'settle for the part I did' }));
-        assert.match(outcomeOf(g).actions[1], /TURNS IN, when he reaches the Guild hall — "The Lost Survey Seal": its partial tier "the hut reached" is ready for settlement \(his explicit choice\); on actual arrival the Guild pays 45 cp/);
+        assert.match(outcomeOf(g).actions[1], /TURNS IN, when he reaches the Guild hall — "The Lost Survey Seal": its partial tier "the hut reached" is ready for settlement \(his explicit choice\); on actual arrival the Guild pays 45 gold/);
         const clerk = { seq: 1, type: 'person.new', ref: 'hall_clerk', name: 'Hessa', role: 'clerk', desc: ['grey-haired clerk'], armed: null, present: true, relevant: true, threat: false, at: HALL, band: 'SHORT', distinct_from: null };
         const settle = () => g.reply('Hessa the clerk notes his report and pays the part.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [clerk] });
         await settle();
@@ -223,7 +223,7 @@ test('T12/T10 (N12, ENT-120): an impossible goal pays nothing by itself; with th
         assert.ok(marks(s, q).includes(Guild.SLIP_UNFULFILLABLE('brass survey seal is gone for good (fire)')));
         // his turn-in without the field: the authorized hand-over of the reached tier (N3)
         await say(g, '*I go back to the Guild hall and turn in the seal contract*', GO(HALL, 'I go back to the Guild hall'), turnIn(q));
-        assert.match(outcomeOf(g).actions[1], /its partial tier "the hut reached" is ready for settlement \(the full goal can no longer be met\); on actual arrival the Guild pays 45 cp/);
+        assert.match(outcomeOf(g).actions[1], /its partial tier "the hut reached" is ready for settlement \(the full goal can no longer be met\); on actual arrival the Guild pays 45 gold/);
         await atHall(g, 'He reports the loss at the desk.');
         s = g.state();
         assert.deepEqual([s.quests[q.id].status, s.quests[q.id].result, s.quests[q.id].tier], ['completed', 'partial', 'the hut reached']);
@@ -330,11 +330,11 @@ test('T14 (K1.1, ENT-121 O5-C): a half agreement takes half of what the Guild ac
     const settle = (t, pool) => {
         const s = structuredClone(base);
         terms(s, t);
-        const coin = s.entities.pc.sheet.coin_cp;
-        s.entities.pc.sheet.coin_cp = coin + pool; // what the Guild paid him
+        const coin = s.entities.pc.sheet.gold;
+        s.entities.pc.sheet.gold = coin + pool; // what the Guild paid him
         Party.settleQuest(s, (e) => applyEvent(s, e), s.quests[Q], pool);
         const paid = (who) => Object.values(s.party.claims).filter((r) => r.source === Q && r.who === who).reduce((n, r) => n + r.paid, 0);
-        return { paid, kept: s.entities.pc.sheet.coin_cp - coin };
+        return { paid, kept: s.entities.pc.sheet.gold - coin };
     };
     // T14 R/G: half of the paid 25 cp (the partial tier of a 50 cp contract), never half of the notice's 50
     const half = settle({ half: true }, 25);
@@ -345,7 +345,7 @@ test('T14 (K1.1, ENT-121 O5-C): a half agreement takes half of what the Guild ac
     // the full payout: as before (.277 K1.1)
     assert.equal(settle({ half: true }, 50).paid(DORAN), 25);
     // O5-C: a fixed fee stays as agreed, also above the partial amount; nothing is cut afterwards
-    const fee = settle({ cp: 20 }, 25);
+    const fee = settle({ gold: 20 }, 25);
     assert.equal(fee.paid(DORAN), 20);
     assert.equal(OTHERS.map(fee.paid).reduce((a, b) => a + b, 0) + fee.kept, 5);
     // the product path: a partial settlement of a contract v2 shares out its paid partial amount (completeContract)
@@ -355,7 +355,7 @@ test('T14 (K1.1, ENT-121 O5-C): a half agreement takes half of what the Guild ac
     s.anchors = { 'anchor.q.clear_glimmerdeep_grotto_level_1.a1': { id: 'anchor.q.clear_glimmerdeep_grotto_level_1.a1', kind: 'site', origin: 'guild', place: s.scene.at, owner: { kind: 'quest', quest: Q, key: 'a1' } } };
     Object.assign(q, { terms_v: 2, family: 'reach', clear: undefined, anchors: { a1: 'anchor.q.clear_glimmerdeep_grotto_level_1.a1' },
         objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1', what: 'x', status: 'open' }, { id: 'o2', block: 'REACH', anchor: 'a1', what: 'y', status: 'open' }],
-        tiers: { full: [['o1', 'o2']], partial: { name: 'part', needs: ['o1'], share: 50 } }, settle: { full: { pay_cp: 50, xp: 100 }, partial: { pay_cp: 25, xp: 50 }, promotion: 'full_only' },
+        tiers: { full: [['o1', 'o2']], partial: { name: 'part', needs: ['o1'], share: 50 } }, settle: { full: { pay_gold: 50, xp: 100 }, partial: { pay_gold: 25, xp: 50 }, promotion: 'full_only' },
         latched: { o1: { turn: s.turn, perf: 'reach:x:1.0' } } });
     const out = [];
     const r = Guild.completeContract(s, content, q, (e) => { applyEvent(s, e); out.push(e); }, { c: true, partial: true });
@@ -365,7 +365,7 @@ test('T14 (K1.1, ENT-121 O5-C): a half agreement takes half of what the Guild ac
 
 test('§10.1 (K1.1, GPT-D-03): a latched objective is work of Alaric and of the members actually with him; the payout shares by that work', async () => {
     built();
-    const STONE = { family: 'reach', title: 'The Boundary Stone', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_cp: 40,
+    const STONE = { family: 'reach', title: 'The Boundary Stone', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_gold: 40,
         task: 'Go to the boundary stone and see whether it still stands.', desired_end_state: 'Someone of the Guild has been at the boundary stone.',
         anchors: [site('the boundary stone')], objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1' }], partial: null };
     await withForce(QUIET, async () => {
@@ -389,7 +389,7 @@ test('§10.1 (K1.1, GPT-D-03): a latched objective is work of Alaric and of the 
         await g.reply('The clerk pays out.', { expected: { 1: { arrived: true, at: HALL, with: [brenna] } }, deltas: [] });
         const done = g.state();
         assert.equal(done.quests[q.id].result, 'full');
-        assert.deepEqual(Object.values(done.party.claims).filter((x) => x.source === q.id).map((x) => [x.who, x.amount]), [[brenna, 20]], 'her ordinary share of the 40 cp');
+        assert.deepEqual(Object.values(done.party.claims).filter((x) => x.source === q.id).map((x) => [x.who, x.amount]), [[brenna, 20]], 'her ordinary share of the 40 gold');
         whole(g, 'r281_settle_party_work');
     });
 });
@@ -407,7 +407,7 @@ test('Context register (Fachplan D §7.2): the pursued contract\'s data in the s
         const farm = Object.values(s.places).find((p) => p.name === 'Farm 1');
         s.anchors['anchor.q.the_boundary_stone.a1'] = { ...structuredClone(s.anchors[q.anchors.a1]), id: 'anchor.q.the_boundary_stone.a1', place: farm.id, owner: { kind: 'quest', quest: 'quest.the_boundary_stone', key: 'a1' } };
         s.quests['quest.the_boundary_stone'] = { ...structuredClone(s.quests[q.id]), id: 'quest.the_boundary_stone', title: 'The Boundary Stone', family: 'reach', anchors: { a1: 'anchor.q.the_boundary_stone.a1' },
-            objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1', what: 'Farm 1', status: 'open' }], tiers: { full: [['o1']], partial: null }, settle: { full: { pay_cp: 40, xp: 10 }, partial: null, promotion: 'full_only' }, latched: undefined };
+            objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1', what: 'Farm 1', status: 'open' }], tiers: { full: [['o1']], partial: null }, settle: { full: { pay_gold: 40, xp: 10 }, partial: null, promotion: 'full_only' }, latched: undefined };
         for (const plan of [true, false]) {
             const c = buildContext(s, content, { input: 'I look around the hut.', outcome: null, contextPlan: plan });
             const scene = c.sections.find((x) => x.name === 'contract_scene');
@@ -415,8 +415,8 @@ test('Context register (Fachplan D §7.2): the pursued contract\'s data in the s
             assert.match(c.text, /CONTRACT "The Lost Survey Seal" \(ACTIVE, pursued in this scene\): its client wants: The survey seal is back with the Survey Office\. RECOVER brass survey seal \(search area: the collapsed tally hut\): not yet found; REACH the collapsed tally hut: reached\. Partial tier "the hut reached": reached\./);
             assert.match(c.text, /SEARCH AREA here: brass survey seal \(a palm-sized brass seal with the Office crest\) of this contract may be found here; where and in what state is open\./);
             assert.ok(!/CONTRACT "The Boundary Stone" \(ACTIVE, pursued/.test(c.text), 'the other contract: no scene data');
-            assert.match(c.text, /- CONTRACT "The Boundary Stone" \(ACTIVE\): REACH Farm 1 \(not yet reached since he took the contract\) — partial tier: none \| payout 40 cp for the full goal; paid only by the Guild at his turn-in/);
-            assert.match(c.text, /- CONTRACT "The Lost Survey Seal" \(ACTIVE\): RECOVER brass survey seal \(not yet found\); REACH the collapsed tally hut \(reached\) — partial tier: the hut reached \(reached\) \| payout 90 cp for the full goal, 45 cp for its partial tier only at his explicit choice or with the full goal impossible/);
+            assert.match(c.text, /- CONTRACT "The Boundary Stone" \(ACTIVE\): REACH Farm 1 \(not yet reached since he took the contract\) — partial tier: none \| payout 40 gold for the full goal; paid only by the Guild at his turn-in/);
+            assert.match(c.text, /- CONTRACT "The Lost Survey Seal" \(ACTIVE\): RECOVER brass survey seal \(not yet found\); REACH the collapsed tally hut \(reached\) — partial tier: the hut reached \(reached\) \| payout 90 gold for the full goal, 45 gold for its partial tier only at his explicit choice or with the full goal impossible/);
             assert.equal(c.text.split('CONTRACTS (engine):').length - 1, 1, 'the rules once');
             assert.ok(scene.tokens <= REGISTER.get('contract_scene').kappe.tokens, `scene core within its cap (${scene.tokens})`);
         }
@@ -433,8 +433,8 @@ test('Context register (Fachplan D §7.2): the pursued contract\'s data in the s
         assert.deepEqual(pane.partial, { name: 'the hut reached', reached: true, pay: 45 });
         const html = questsHtml([pane]);
         assert.match(html, /<li>✓ Aufsuchen: the collapsed tally hut<\/li>/);
-        assert.match(html, /Teilstufe: the hut reached — erreicht; auf ausdrücklichen Wunsch abrechenbar \(45 cp\)/);
-        assert.match(Guild.goalText(g.state(), content, g.state().quests[q.id]), /REACH the collapsed tally hut: done ✓ \(part: the hut reached ✓ reached — settles for 45 cp if he chooses\)/);
+        assert.match(html, /Teilstufe: the hut reached — erreicht; auf ausdrücklichen Wunsch abrechenbar \(45 gold\)/);
+        assert.match(Guild.goalText(g.state(), content, g.state().quests[q.id]), /REACH the collapsed tally hut: done ✓ \(part: the hut reached ✓ reached — settles for 45 gold if he chooses\)/);
         assert.ok(at);
     });
 });

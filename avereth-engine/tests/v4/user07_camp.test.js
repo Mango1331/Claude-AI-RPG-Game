@@ -22,7 +22,7 @@ const search = (quote=view, what=quote) => ({seq:1,type:'activity',kind:'search'
 const player = (s,text=view,commands=[search(text)]) => playerTurnV4(s,content,text,{c:true,commands});
 const reply = (s,deltas=[],words=prose) => replyTurnV4(s,content,{scene:'here',expected:{},deltas},{prose:words});
 const local = s => Object.values(s.objects).filter(o=>o.holder?.loc===site);
-const money = s => s.entities.pc.sheet.coin_cp;
+const money = s => s.entities.pc.sheet.gold;
 const take = (s, object,qty=null) => player(s,'I take the clay bowl.',[{seq:1,type:'take',object,qty,quote:'I take the clay bowl.'}]);
 
 test('Camp inspection observes ordinary ground stock without PER, take, travel or automatic currency', () => {

@@ -22,7 +22,7 @@ function scene({ interior = false, where = recipient, role = 'healer' } = {}) {
     s.entities['npc.marta'] = { id: 'npc.marta', kind: 'npc', name: 'Marta', status: 'alive',
         descriptors: [role], at: s.scene.at, location: s.scene.location };
     s.quests[Q] = { id: Q, title: 'Quarry bandages', kind: 'guild_contract',
-        status: 'active', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 20,
+        status: 'active', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 20,
         task: 'Deliver the bandages.', desired_end_state: 'Bandages delivered to ' + where + '.',
         objectives: [{ id: 'o1', verb: 'DELIVER', what: 'bundle of linen bandages', qty: 1, unit: null, where }],
         deliveries: [], history: [], proof: [], progress: [] };
@@ -38,7 +38,7 @@ function give(s, object = 'bandages') {
 }
 const obj = (verb, what, qty, where) => ({ verb, what, qty, unit: null, where });
 const listing = (title, objectives) => ({ title, client: 'locals', rank: 'Novice', level: 1,
-    qtype: 'minor', payout_cp: 30, task: null, desired_end_state: title, proof: [], objectives });
+    qtype: 'minor', payout_gold: 30, task: null, desired_end_state: title, proof: [], objectives });
 const board = to => [
     listing('Wolf pasture', [obj('DEFEAT', 'wolf', 1, 'the west pasture')]),
     listing('Road wolves', [obj('DEFEAT', 'wolf', 2, 'the old road')]),

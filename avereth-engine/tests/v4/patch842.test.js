@@ -30,27 +30,27 @@ function live(n) {
 }
 /** The player message n as the live planner read it (its commands). */
 const planned = (n) => (rec(fx.messages[n]).interp?.commands || []).map(({ seq, ...c }) => c);
-const coin = (g) => g.state().entities.pc.sheet.coin_cp;
+const coin = (g) => g.state().entities.pc.sheet.gold;
 const userEvents = (g) => rec(g.chat.findLast((m) => m.is_user)).events;
 const paid = (g) => g.chat.flatMap((m) => rec(m)?.events || []).filter((e) => e.t === 'coin.changed' && e.d.delta < 0);
 const playerPanel = (g, id) => String(g.chat[id].extra?.display_text || '').replace(/<[^>]+>/g, '\n').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const here = (g) => Object.fromEntries(worldRows(g.state(), content)).Here || '';
 
 // ------------------------------------------------------------------------------------------------ A1. Registration fee
-test('8.4.2 fee 1 (live #9/#11, turns 5 and 6): one silver for the 2 silver fee is NOT PAID, the registration stays open at 20 cp; the fee paid next registers him once: 30 cp left', async () => {
+test('8.4.2 fee 1 (live #9/#11, turns 5 and 6): 10 gold for the 2 silver fee is NOT PAID, the registration stays open at 20 gold; the fee paid next registers him once: 30 cp left', async () => {
     const g = live(9);
     assert.equal(coin(g), 50);
-    assert.deepEqual(planned(9), [{ type: 'pay', to: CLERK, amount_cp: 10, for: 'Guild registration', quote: 'I put one silver on the counter' }, { type: 'guild.register', quote: 'give her my name as Alaric, and place my hand on the measuring stone' }]);
+    assert.deepEqual(planned(9), [{ type: 'pay', to: CLERK, amount_gold: 10, for: 'Guild registration', quote: 'I put 10 gold on the counter' }, { type: 'guild.register', quote: 'give her my name as Alaric, and place my hand on the measuring stone' }]);
     await say(g, fx.messages[9].mes, ...planned(9));
     assert.ok(!userEvents(g).some((e) => e.t === 'coin.changed' || e.t === 'transaction.completed'), 'the .30 run: coin.changed −10 "paid the guild registration clerk", transaction.completed');
     assert.equal(coin(g), 50);
     const lines = linesOf(g);
-    assert.match(lines, /^1\. NOT PAID — 10 cp \(1 Silver\) is not the Guild's registration fee \(2 silver \(20 cp\), one-time\): nothing is paid, his coin stays 50 cp \(5 Silver\)\. Let the clerk name the fee; he has not paid it\./m);
-    assert.match(lines, /^2\. REGISTERS — pending: the Guild's registration fee is 2 silver \(20 cp\), one-time/m);
+    assert.match(lines, /^1\. NOT PAID — 10 gold is not the Guild's registration fee \(20 gold, one-time\): nothing is paid, his coin stays 50 gold\. Let the clerk name the fee; he has not paid it\./m);
+    assert.match(lines, /^2\. REGISTERS — pending: the Guild's registration fee is 20 gold, one-time/m);
     assert.equal(g.state().offers[REGISTRATION_OFFER].status, 'open');
-    assert.equal(g.state().offers[REGISTRATION_OFFER].lines[0].price_cp, 20);
+    assert.equal(g.state().offers[REGISTRATION_OFFER].lines[0].price_gold, 20);
     const r = await g.reply(fx.messages[10].mes, { expected: {}, deltas: [] });
-    assert.match(playerPanel(g, r.id), /ACTION NOT POSSIBLE — .*the Guild's registration fee is 2 silver \(20 cp\), not 10 cp \(1 Silver\); nothing was paid/);
+    assert.match(playerPanel(g, r.id), /ACTION NOT POSSIBLE — .*the Guild's registration fee is 20 gold, not 10 gold; nothing was paid/);
     // turn 6 as live: the fee
     await say(g, fx.messages[11].mes, ...planned(11));
     assert.equal(userEvents(g).find((e) => e.t === 'guild.registered')?.d.rank, 'Novice');
@@ -60,11 +60,11 @@ test('8.4.2 fee 1 (live #9/#11, turns 5 and 6): one silver for the 2 silver fee 
 
 test('8.4.2 fee 2: a higher amount for the registration is no payment either; the fee then registers him once', async () => {
     const g = live(9);
-    await say(g, '*I put three silver on the counter to register*', { type: 'pay', to: CLERK, amount_cp: 30, for: 'Guild registration', quote: 'I put three silver on the counter' }, { type: 'guild.register', quote: 'to register' });
+    await say(g, '*I put 30 gold on the counter to register*', { type: 'pay', to: CLERK, amount_gold: 30, for: 'Guild registration', quote: 'I put 30 gold on the counter' }, { type: 'guild.register', quote: 'to register' });
     assert.equal(coin(g), 50);
-    assert.match(linesOf(g), /NOT PAID — 30 cp \(3 Silver\) is not the Guild's registration fee \(2 silver \(20 cp\)/);
-    await g.reply('"Two silver," she says, and pushes one coin back.', { expected: {}, deltas: [] });
-    await say(g, '*I pay the two silver fee*', { type: 'pay', to: CLERK, amount_cp: 20, for: 'Guild registration fee', quote: 'I pay the two silver fee' });
+    assert.match(linesOf(g), /NOT PAID — 30 gold is not the Guild's registration fee \(20 gold/);
+    await g.reply('"20 gold," she says, and pushes one coin back.', { expected: {}, deltas: [] });
+    await say(g, '*I pay the two silver fee*', { type: 'pay', to: CLERK, amount_gold: 20, for: 'Guild registration fee', quote: 'I pay the two silver fee' });
     assert.ok(userEvents(g).some((e) => e.t === 'guild.registered'));
     assert.equal(coin(g), 30);
     assert.deepEqual(paid(g).map((e) => e.d.delta), [-20]);
@@ -74,26 +74,26 @@ test('8.4.2 fee 3: the fee itself registers at once (unchanged); a tip that name
     // Build .142 (§5.2): "leave her five copper" is outside the narrow core of outgoing acts (the .141 verb catalog is
     // gone): the fee registers, the tip is a concrete proposal to confirm – never the fee, never lost
     const k = live(9);
-    await say(k, '*I pay the two silver and register, and leave her five copper for her trouble*', { type: 'pay', to: CLERK, amount_cp: 20, for: 'Guild registration', quote: 'I pay the two silver' }, { type: 'guild.register', quote: 'and register' }, { type: 'pay', to: CLERK, amount_cp: 5, for: 'a tip for her trouble', quote: 'leave her five copper for her trouble' });
+    await say(k, '*I pay the 20 gold and register, and leave her 5 gold for her trouble*', { type: 'pay', to: CLERK, amount_gold: 20, for: 'Guild registration', quote: 'I pay the 20 gold' }, { type: 'guild.register', quote: 'and register' }, { type: 'pay', to: CLERK, amount_gold: 5, for: 'a tip for her trouble', quote: 'leave her 5 gold for her trouble' });
     assert.ok(userEvents(k).some((e) => e.t === 'guild.registered'));
     assert.deepEqual(paid(k).map((e) => e.d.delta), [-20]);
-    assert.ok(userEvents(k).some((e) => e.t === 'decision.opened' && e.d.decision.kind === 'payment' && e.d.decision.amount_cp === 5));
+    assert.ok(userEvents(k).some((e) => e.t === 'decision.opened' && e.d.decision.kind === 'payment' && e.d.decision.amount_gold === 5));
     // Build .144 (S1): the tip beside the fee is its own payment card; his "#pay <id>" pays it, never the fee path
     const card = (g) => g.state().decisions.find((d) => d.kind === 'payment' && d.state === 'needs_confirmation')?.id;
     const g = live(9);
-    await say(g, '*I pay the two silver and register, and give her five copper for her trouble*', { type: 'pay', to: CLERK, amount_cp: 20, for: 'Guild registration', quote: 'I pay the two silver' }, { type: 'guild.register', quote: 'and register' }, { type: 'pay', to: CLERK, amount_cp: 5, for: 'a tip for her trouble', quote: 'give her five copper for her trouble' });
+    await say(g, '*I pay the 20 gold and register, and give her 5 gold for her trouble*', { type: 'pay', to: CLERK, amount_gold: 20, for: 'Guild registration', quote: 'I pay the 20 gold' }, { type: 'guild.register', quote: 'and register' }, { type: 'pay', to: CLERK, amount_gold: 5, for: 'a tip for her trouble', quote: 'give her 5 gold for her trouble' });
     assert.ok(userEvents(g).some((e) => e.t === 'guild.registered'));
     assert.deepEqual(paid(g).map((e) => [e.d.delta, e.d.why]), [[-20, 'Guild registration fee']]);
     await say(g, `#pay ${card(g)}`);
     assert.deepEqual(paid(g).map((e) => [e.d.delta, e.d.why]), [[-20, 'Guild registration fee'], [-5, 'paid the guild registration clerk for a tip for her trouble']]);
     assert.equal(coin(g), 25);
     // a member pays the clerk for something else: an ordinary payment card
-    await say(g, '*I give her two copper for the directions*', { type: 'pay', to: CLERK, amount_cp: 2, for: 'the directions', quote: 'I give her two copper' });
+    await say(g, '*I give her 2 gold for the directions*', { type: 'pay', to: CLERK, amount_gold: 2, for: 'the directions', quote: 'I give her 2 gold' });
     await say(g, `#pay ${card(g)}`);
     assert.equal(coin(g), 23);
     // before he registers, a tip without a registration in the message is ordinary as well
     const h = live(9);
-    await say(h, '*I slide her a copper for the help*', { type: 'pay', to: CLERK, amount_cp: 1, for: 'her help', quote: 'I slide her a copper' });
+    await say(h, '*I slide her 1 gold for the help*', { type: 'pay', to: CLERK, amount_gold: 1, for: 'her help', quote: 'I slide her 1 gold' });
     await say(h, `#pay ${card(h)}`);
     assert.equal(coin(h), 49);
 });

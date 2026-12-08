@@ -179,7 +179,7 @@ test('E2-A A3a/A3d/A3e: not reached, refused, and the .158 literal fallback', ()
     const refused = play(done, 73, [{ seq: 1, type: 'quest.turn_in', quest: CATA, quote: 'turn it in' }], 'I turn in the catacombs contract');
     assert.ok(!refused.state.last.outcome.desk?.['1']);
     // the .158 literal fallback, with and without handled_by: one knowledge row
-    const literal = prose64.replace('She counted the coins', 'The clerk counted out ninety copper onto the counter for the contract. She counted the coins');
+    const literal = prose64.replace('She counted the coins', 'The clerk counted out 90 gold onto the counter for the contract. She counted the coins');
     for (const h of [null, { who: CLERKS, evidence: 'she said, and took the slip' }]) assert.equal(learned(reply(p63, ans64(h), literal, 64), CLERKS, completed), 1);
 });
 test('E2-A A3c: GO + conditional acceptance – the clerk who logs it knows, only once it was accepted on arrival', () => {

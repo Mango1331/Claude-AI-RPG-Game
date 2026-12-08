@@ -13,7 +13,7 @@ const old=()=>JSON.parse(f.boards[0].answer).listings;
 function state(){const s=clone(f.states[8]);s.guild.boards={};return s;}
 const legacyNeed=s=>({branch:'loc.glassmere',rank:'Novice',day:Math.floor(s.clock.minute/1440)+1,have:[],missing:5,c:true});
 const need=s=>({...legacyNeed(s),profile:'hunt_clear'});
-const hunt=(title,qty=1)=>({title,client:'local farmer',rank:'Novice',level:1,qtype:'minor',payout_cp:30,task:'Cull a feral wolf at the western pasture.',desired_end_state:'The feral wolf at the western pasture is defeated.',objectives:[{verb:'DEFEAT',what:'feral wolf',qty,unit:null,where:'western pasture'}],proof:[]});
+const hunt=(title,qty=1)=>({title,client:'local farmer',rank:'Novice',level:1,qtype:'minor',payout_gold:30,task:'Cull a feral wolf at the western pasture.',desired_end_state:'The feral wolf at the western pasture is defeated.',objectives:[{verb:'DEFEAT',what:'feral wolf',qty,unit:null,where:'western pasture'}],proof:[]});
 function board(){const ls=old();ls[2]=hunt('Wolf near the mill');ls[3]=hunt('Wolf by the western pasture',2);return ls;}
 const parse=(s,ls,n=need(s))=>parseBoard(JSON.stringify({listings:ls}),c,n,s);
 
@@ -53,7 +53,7 @@ test('Run14 board: generator and one repair obey the same profile',async()=>{
  // world-bound hunts in its level windows, on a branch without a suitable known dungeon
  const s=state();for(const p of Object.values(s.places))delete p.dungeon;
  const n=boardFor(s,c,[{seq:1,type:'board.read',rank:'Novice'}],{c:true}),calls=[];
- const repair=[[1,1],[4,7],[8,11],[12,14],[1,3]].map(([min,max],i)=>({...hunt('Cull the mire wolves '+i,i?2:1),level:min,qtype:i?'standard':'minor',payout_cp:50+i*25,
+ const repair=[[1,1],[4,7],[8,11],[12,14],[1,3]].map(([min,max],i)=>({...hunt('Cull the mire wolves '+i,i?2:1),level:min,qtype:i?'standard':'minor',payout_gold:50+i*25,
   task:`Cull ${i?2:1} feral wolves at Mire Pasture ${i}.`,desired_end_state:`The ${i?2:1} feral wolves at Mire Pasture ${i} are defeated.`,
   objectives:[{verb:'DEFEAT',what:'feral wolves',qty:i?2:1,unit:null,where:`Mire Pasture ${i}`}],proof:[],habitat:{species:'feral wolf',anchor:'wolf',min_level:min,max_level:max}}));
  const r=await generateBoard(async req=>{calls.push(req);return calls.length===1?'invalid':JSON.stringify({listings:repair});},s,c,n);
@@ -97,10 +97,10 @@ test('Run14 board: a published delivery still accepts, transfers real cargo, rea
  s.last.outcome={c:true,auth:{c:true,gos:[]},expected_keys:{}};
  const r=applyWorld(s,c,{scene:dest,expected:{},deltas:[{seq:1,type:'quest.ready',quest:q.id,note:'The agreed cargo was handed over.',depends_on:[]}]},{msg:48});
  s=r.state;events.push(...r.events);assert.equal(s.quests[q.id].ready,true);
- s.scene.at=hall;const money=s.entities.pc.sheet.coin_cp;
+ s.scene.at=hall;const money=s.entities.pc.sheet.gold;
  resolveCommands(s,c,[{seq:3,type:'quest.turn_in',quest:q.id,quote:'I turn in the contract.'}],emit,{c:true});
- assert.equal(s.quests[q.id].status,'completed');assert.equal(s.entities.pc.sheet.coin_cp,money+q.payout_cp);assert.ok(events.some(e=>e.t==='xp.changed'));
- resolveCommands(s,c,[{seq:4,type:'quest.turn_in',quest:q.id,quote:'I turn it in again.'}],emit,{c:true});assert.equal(s.entities.pc.sheet.coin_cp,money+q.payout_cp);
+ assert.equal(s.quests[q.id].status,'completed');assert.equal(s.entities.pc.sheet.gold,money+q.payout_gold);assert.ok(events.some(e=>e.t==='xp.changed'));
+ resolveCommands(s,c,[{seq:4,type:'quest.turn_in',quest:q.id,quote:'I turn it in again.'}],emit,{c:true});assert.equal(s.entities.pc.sheet.gold,money+q.payout_gold);
  const replay=clone(before);for(const e of JSON.parse(JSON.stringify(events)))applyEvent(replay,e);
  for(const key of ['quests','objects','guild'])assert.deepEqual(JSON.parse(JSON.stringify(replay[key])),JSON.parse(JSON.stringify(s[key])));
  assert.deepEqual(replay.entities.pc.sheet,s.entities.pc.sheet);

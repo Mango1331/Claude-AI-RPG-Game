@@ -6,15 +6,15 @@ import { foldChat, foldBlock, rec, turnBlock } from '../../src/host.js';
 import { onEditedV4, prepareGenerationAsync } from '../../src/v4/runtime.js';
 
 const content = await loadProductContent();
-const coin = s => s.entities.pc.sheet.coin_cp;
+const coin = s => s.entities.pc.sheet.gold;
 async function payment() {
     const g = await campaign(content, { skills: 'Arcane Bolt + Arcane Ward' });
     g.contract = false;
     await walk(g, 'loc.alderwatch', { text: 'I enter the shop.', at: { new: { name: 'Odo shop', kind: 'site', parent: 'loc.alderwatch' } },
         deltas: [{ seq: 1, type: 'person.new', ref: 'odo', name: 'Odo', role: 'shopkeeper', desc: ['shopkeeper'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' }], prose: 'He enters. Odo looks up.' });
     const before = coin(g.state()), odo = Object.values(g.state().entities).find(e => e.name === 'Odo').id;
-    const text = 'I leave five copper on the counter for Odo.';
-    await say(g, text, { type: 'pay', to: odo, amount_cp: 5, for: null, quote: text, money: { quote: 'five copper', currency_quote: null }, recipient_quote: null });
+    const text = 'I leave 5 gold on the counter for Odo.';
+    await say(g, text, { type: 'pay', to: odo, amount_gold: 5, for: null, quote: text, money: { quote: '5 gold' }, recipient_quote: null });
     const source = g.chat.findLastIndex(m => m.is_user), card = g.state().decisions.find(d => d.route === 'free');
     await g.reply('Odo waits.', { expected: {}, deltas: [] });
     await say(g, `#pay ${card.id}`);
@@ -66,7 +66,7 @@ test('.145 deleting a source or snapshot failure never applies the later debit o
     for (const mode of ['delete', 'snapshot']) {
         const chat = structuredClone(g.chat);
         if (mode === 'delete') chat.splice(source, 2);
-        else rec(chat[source]).events.find(e => e.t === 'decision.opened' && e.d.decision.route === 'free').d.decision.amount_cp = 6;
+        else rec(chat[source]).events.find(e => e.t === 'decision.opened' && e.d.decision.route === 'free').d.decision.amount_gold = 6;
         const folded = foldChat(chat);
         assert.ok(foldBlock(folded));
         assert.equal(coin(folded.state), before, mode);
@@ -77,7 +77,7 @@ test('.145 deleting a source or snapshot failure never applies the later debit o
 test('.145 edit before confirmation is checked against actual text even without an edit notification', async () => {
     const { g, before, source, confirm } = await payment();
     g.chat.splice(confirm);
-    g.chat[source].mes = 'I offer Odo fifty copper.';
+    g.chat[source].mes = 'I offer Odo 50 gold.';
     const cardId = rec(g.chat[source]).events.find(e => e.t === 'decision.opened' && e.d.decision.route === 'free').d.decision.id;
     const r = await say(g, `#pay ${cardId}`);
     assert.equal(r.action, 'fold_blocked');

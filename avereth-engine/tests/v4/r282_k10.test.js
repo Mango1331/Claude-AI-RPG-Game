@@ -38,7 +38,7 @@ function teacherSold(g, id, name, what) {
     inject(g, [
         { t: 'entity.created', d: { entity: { id, kind: 'npc', name, descriptors: ['guard'], status: 'alive', location: s.scene.location, at: s.scene.at, template: 'guard' } } },
         { t: 'scene.entered', d: { id, band: 'SHORT', cover: 'none' } },
-        { t: 'offer.created', d: { offer: { id: offer, seller: id, at: s.scene.at, status: 'open', turn: s.turn, lines: [{ id: 'l1', what, kind: 'service', service: 'training', qty: 1, price_cp: 10 }] } } },
+        { t: 'offer.created', d: { offer: { id: offer, seller: id, at: s.scene.at, status: 'open', turn: s.turn, lines: [{ id: 'l1', what, kind: 'service', service: 'training', qty: 1, price_gold: 10 }] } } },
         { t: 'service.granted', d: { service: 'training', what, by: id, at: s.scene.at, turn: s.turn, offer, line: 'l1' } },
     ]);
 }

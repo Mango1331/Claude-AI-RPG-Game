@@ -58,7 +58,7 @@ test('160 GO plus Board read assigns the catalogue to cards and preserves author
     assert.match(a, /individual contract/i);
     assert.doesNotMatch(a, /show exactly these|present the notices in the existing title-first/);
     for (const id of r.outcome.board.listings) {
-        const q = r.state.quests[id]; assert.ok(a.includes(q.title)); assert.ok(a.includes(String(q.payout_cp)));
+        const q = r.state.quests[id]; assert.ok(a.includes(q.title)); assert.ok(a.includes(String(q.payout_gold)));
     }
     assert.equal(r.outcome.board.listings.length, 5);
     assert.ok(r.outcome.conditionals.some(c => c.kind === 'board'));

@@ -74,7 +74,7 @@ test('chain: regenerating the purchase turn reuses its record: no model call, no
     const u = END - 1;
     assert.ok(rec(chat[u]).events.some((e) => e.t === 'transaction.completed'));
     const before = JSON.stringify(rec(chat[u]).events);
-    const coin = foldChat(chat).state.entities.pc.sheet.coin_cp;
+    const coin = foldChat(chat).state.entities.pc.sheet.gold;
     const calls = [];
     for (const type of ['regenerate', 'swipe']) {
         const r = await prepareGenerationAsync(chat, content, { type, settings: {}, llm: async ({ purpose }) => { calls.push(purpose); return null; } });
@@ -82,5 +82,5 @@ test('chain: regenerating the purchase turn reuses its record: no model call, no
     }
     assert.deepEqual(calls, []);
     assert.equal(JSON.stringify(rec(chat[u]).events), before);
-    assert.equal(foldChat(chat).state.entities.pc.sheet.coin_cp, coin);
+    assert.equal(foldChat(chat).state.entities.pc.sheet.gold, coin);
 });

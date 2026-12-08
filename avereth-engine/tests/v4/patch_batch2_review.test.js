@@ -31,7 +31,7 @@ test('Batch2 review A: sale without a named buyer rejects a reversed offer for t
     const r = run(x);
     assert.ok(r.rejected.some(d => d.rule === 'trade_direction'));
     assert.ok(!r.events.some(e => e.t === 'offer.created'));
-    assert.equal(r.state.entities.pc.sheet.coin_cp, x.state.entities.pc.sheet.coin_cp);
+    assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold);
     assert.deepEqual(r.state.objects, x.state.objects);
 });
 
@@ -52,8 +52,8 @@ test('Batch2 review A: different present buyers retain their own bids for the sa
     x.state.scene.present.push(other);
     x.answer.expected = {};
     x.answer.deltas = ['npc.corr', other].map((buyer, i) => ({ seq: i + 1, type: 'bid', buyer,
-        lines: [{ object, qty: 1 }], price_cp: 20 + i, said: `${20 + i} copper for the tooth.` }));
-    x.prose = 'Corr offers 20 copper for the tooth. Other buyer offers 21 copper for the tooth.';
+        lines: [{ object, qty: 1 }], price_gold: 20 + i, said: `${20 + i} gold for the tooth.` }));
+    x.prose = 'Corr offers 20 gold for the tooth. Other buyer offers 21 gold for the tooth.';
     const r = run(x);
     assert.ok(Object.values(r.state.offers).some(o => o.bid && o.status === 'open' && o.seller === 'npc.corr'));
     assert.ok(Object.values(r.state.offers).some(o => o.bid && o.status === 'open' && o.seller === other));

@@ -58,14 +58,14 @@ test('Run20 actual repricing closes the old offer; accepting the new price pays 
  let s=structuredClone(f.state203);s.last.outcome={c:true,auth:{c:true,gos:[]},expected_keys:{}};
  s.entities['npc.vendor']={id:'npc.vendor',kind:'npc',name:'Alda',descriptors:['merchant'],status:'alive',location:s.scene.location};s.scene.present.push('npc.vendor');
  const initial=structuredClone(s),events=[];
- const offer=price=>({scene:'here',expected:{},deltas:[{seq:1,type:'offer',seller:'npc.vendor',lines:[{what:'rope',kind:'goods',qty:1,price_cp:price,said:`${price} copper`,equipment:false}]}]});
+ const offer=price=>({scene:'here',expected:{},deltas:[{seq:1,type:'offer',seller:'npc.vendor',lines:[{what:'rope',kind:'goods',qty:1,price_gold:price,said:`${price} gold`,equipment:false}]}]});
  // .282 K6 (S13, ENT-376): a raised price in the same encounter is not booked; a lower one replaces it (until .281 10 → 12)
- for(const price of [10,8,8]){const r=applyWorld(s,c,offer(price),{msg:600+price,prose:`Alda says, "Rope, ${price} copper."`});events.push(...r.events);s=r.state;}
- assert.equal(applyWorld(s,c,offer(12),{msg:699,prose:'Alda says, "Rope, 12 copper."'}).state.offers[Object.values(s.offers).find(o=>o.status==='open'&&o.seller==='npc.vendor').id].lines[0].price_cp,8,'the raise in the same encounter is not booked');
+ for(const price of [10,8,8]){const r=applyWorld(s,c,offer(price),{msg:600+price,prose:`Alda says, "Rope, ${price} gold."`});events.push(...r.events);s=r.state;}
+ assert.equal(applyWorld(s,c,offer(12),{msg:699,prose:'Alda says, "Rope, 12 gold."'}).state.offers[Object.values(s.offers).find(o=>o.status==='open'&&o.seller==='npc.vendor').id].lines[0].price_gold,8,'the raise in the same encounter is not booked');
  const old=Object.values(s.offers).find(o=>o.seller==='npc.vendor'&&o.status==='repriced'),fresh=Object.values(s.offers).find(o=>o.seller==='npc.vendor'&&o.status==='open');assert.ok(old&&fresh);
  assert.equal(events.filter(e=>e.t==='offer.created').length,2);assert.deepEqual(validateState(s,c),[]);
- const cp=s.entities.pc.sheet.coin_cp;
- let r=run([{seq:1,type:'offer.accept',offer:fresh.id,lines:null,quote:'I buy the rope for 8 copper.'}],s);events.push(...r.events);assert.equal(r.s.entities.pc.sheet.coin_cp,cp-8);
+ const gold=s.entities.pc.sheet.gold;
+ let r=run([{seq:1,type:'offer.accept',offer:fresh.id,lines:null,quote:'I buy the rope for 8 gold.'}],s);events.push(...r.events);assert.equal(r.s.entities.pc.sheet.gold,gold-8);
  const again=run([{seq:1,type:'offer.accept',offer:fresh.id,lines:null,quote:'I buy it again.'}],r.s);assert.equal(again.events.some(e=>e.t==='transaction.completed'),false);
  for(const e of JSON.parse(JSON.stringify(events)))applyEvent(initial,e);assert.deepEqual(initial.offers,r.s.offers);assert.deepEqual(initial.entities.pc.sheet,r.s.entities.pc.sheet);
 });

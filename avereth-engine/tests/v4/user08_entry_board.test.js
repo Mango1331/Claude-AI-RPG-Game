@@ -94,12 +94,12 @@ test('entry still requires a free place and consent to a nonwaived fee', () => {
         const s = folded(f.chat.slice(0, 19));
         if (obstacle === 'fee') {
             s.dungeons[root].gate.contract_free = false;
-            s.dungeons[root].gate.fee_cp = 25;
+            s.dungeons[root].gate.fee_gold = 25;
         } else s.dungeons[root].capacity = 0;
         const r = step(s);
         assert.equal(r.outcome.resolutions[0].reason, obstacle === 'fee' ? 'fee' : 'gate');
         assert.equal(r.outcome.auth.gos.length, 0);
-        assert.equal(r.state.entities.pc.sheet.coin_cp, s.entities.pc.sheet.coin_cp);
+        assert.equal(r.state.entities.pc.sheet.gold, s.entities.pc.sheet.gold);
         assert.equal(r.state.scene.at, root);
     }
 });
@@ -146,7 +146,7 @@ test('User08 first board answer books the original five contracts and ten events
     const other = (e) => !(e.t === 'quest.created' && /wolf/.test(e.d.quest.id)) && !(e.t === 'place.created' && e.d.place.id === FERRY) && e.t !== 'board.refreshed';
     assert.deepEqual(now.filter(other), expected.filter(other));
     const intro = now.find((e) => e.t === 'quest.created' && e.d.quest.level === 1).d.quest;
-    assert.deepEqual([intro.qtype, intro.objectives[0].what, intro.objectives[0].qty, intro.objectives[0].where, intro.payout_cp], ['minor', 'wolf', 1, 'the south ferry road and its verges', 30]);
+    assert.deepEqual([intro.qtype, intro.objectives[0].what, intro.objectives[0].qty, intro.objectives[0].where, intro.payout_gold], ['minor', 'wolf', 1, 'the south ferry road and its verges', 30]);
     assert.ok(!now.some((e) => e.t === 'quest.created' && e.d.quest.id === PACK));
     assert.deepEqual(now.find((e) => e.t === 'place.created' && e.d.place.id === FERRY).d.place.population, { species: 'wolf', anchor: 'wolf', levels: [1, 1] });
     assert.equal(Object.keys(folded(replay.chat).quests).length, 5);

@@ -79,7 +79,7 @@ test('turn 8: "Hesta Gault" finds Hesta and becomes her full name; her side of t
     assert.ok(r.accepted.some((a) => a.startsWith('npc.hesta learns')), 'the learn entry is no longer an "unknown character"');
     assert.ok(r.accepted.includes('fact npc.hesta sponsors pc'));
     assert.deepEqual(r.rejected.map((x) => x.reason), [
-        'coin: only Alaric\'s purse is tracked; report his side of it ({"who":"pc","cp":-10} if the coin went between him and Hesta)',
+        'coin: only Alaric\'s purse is tracked; report his side of it ({"who":"pc","gold":-10} if the coin went between him and Hesta)',
         // the rat quest came without a recommended Level: it could never have paid Quest XP (external review after Testrun 3)
         'new quest "Rats in the cellars of Rennick\'s yard" needs level (its hidden XP basis: the Level the task suits, a whole number from 1) and type (minor|standard|dangerous|major), which fix its Quest XP; missing: level. Report the quest again with both',
     ]);
@@ -187,7 +187,7 @@ test('during the fight the narrator is told who is not fighting, and that nobody
 });
 
 test('coin and quests the reports changed are shown like a game log', () => {
-    assert.equal(T(4).panel, '`COIN -2 Copper → 4 Silver 8 Copper · city entry toll`');
+    assert.equal(T(4).panel, '`COIN -2 gold → 48 gold · city entry toll`');
     assert.equal(T(8).panel, '`QUEST OFFERED — Marsh-hag near Southwash (reeve of Southwash)`');
 });
 

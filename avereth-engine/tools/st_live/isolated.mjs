@@ -167,7 +167,7 @@ async function initSillyTavern(st, logFile) {
     child.kill('SIGTERM'); // our own child only
     await new Promise((r) => { if (child.exitCode !== null) r(); else { child.once('exit', r); setTimeout(() => { child.kill('SIGKILL'); r(); }, 10000); } });
     fs.appendFileSync(logFile, `\n$ node server.js (first start)\n${out}`);
-    if (!ok) throw new SandboxError('st-start', `SillyTavern did not start within 180 s${child.exitCode !== null ? ` (exit ${child.exitCode})` : ''}; see ${logFile}`);
+    if (!ok) throw new SandboxError('st-start', `SillyTavern did not start within 1800 gold${child.exitCode !== null ? ` (exit ${child.exitCode})` : ''}; see ${logFile}`);
 }
 function ensureBrowser(root, logFile) {
     const nodePath = path.join(root, 'tools', 'node_modules');

@@ -14,8 +14,8 @@ function recordContext(events, id) {
     // Other legitimate changes (e.g. an involuntary loss) have their own product paths.
     const booked = events.filter(e => e.t === 'coin.changed' && e.d.id === 'pc').map(e => e.d.delta);
     for (const {t,d} of events) {
-        if (t !== 'transaction.completed' || !(d.cp > 0)) continue;
-        const signed = d.to === 'pc' ? d.cp : d.offer && d.seller ? -d.cp : null;
+        if (t !== 'transaction.completed' || !(d.gold > 0)) continue;
+        const signed = d.to === 'pc' ? d.gold : d.offer && d.seller ? -d.gold : null;
         if (signed === null) continue;
         const index = booked.indexOf(signed);
         assert.ok(index >= 0, id+' transaction debit/credit');
@@ -27,12 +27,12 @@ function recordContext(events, id) {
 /** One event against the state right before it. Reads only. */
 function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
     const d=e.d||{}, sheet=s.entities[d.id]?.sheet;
-    if(e.t==='coin.changed' && Number.isInteger(d.delta))assert.equal(d.value,sheet.coin_cp+d.delta,id+' money');
-    // .281 Etappe 5 (Wirtschaftsreview B2/U1/U2, ENT-359, ENT-365): money moves in whole Copper (no fraction, nothing
+    if(e.t==='coin.changed' && Number.isInteger(d.delta))assert.equal(d.value,sheet.gold+d.delta,id+' money');
+    // .281 Etappe 5 (Wirtschaftsreview B2/U1/U2, ENT-359, ENT-365): money moves in whole gold (no fraction, nothing
     // rounded), and a handover the story tells is credited once
-    if(e.t==='coin.changed')assert.ok(Number.isInteger(d.value) && (d.delta==null || Number.isInteger(d.delta)),id+' whole Copper');
+    if(e.t==='coin.changed')assert.ok(Number.isInteger(d.value) && (d.delta==null || Number.isInteger(d.delta)),id+' whole gold');
     if(e.t==='transaction.completed'){
-        assert.ok(Number.isInteger(d.cp) && d.cp>=0,id+' transaction in whole Copper');
+        assert.ok(Number.isInteger(d.gold) && d.gold>=0,id+' transaction in whole gold');
         if(d.gift?.id)assert.ok(!(s.credits||[]).some(c=>c.gift?.id===d.gift.id),id+' handover credited twice');
     }
     // .281 Etappe 5 (Wirtschaftsreview B5, S4; ENT-354, ENT-360): what is bought, and what is settled of an offer, are
@@ -48,7 +48,7 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
         // .281 Etappe 12 Teil C (D1a; Fachplan D §3.4): a contract v2 pays the amount of the tier it is settled by, fixed at
         // its publication (the full one is the notice's payout; the partial one T1); every other contract its payout
         const q = s.quests[d.quest], tier = closures.get(d.quest)?.result || 'full';
-        assert.equal(d.cp, q?.terms_v === 2 ? q.settle?.[tier]?.pay_cp : q?.payout_cp, id+' amount of guild payout');
+        assert.equal(d.gold, q?.terms_v === 2 ? q.settle?.[tier]?.pay_gold : q?.payout_gold, id+' amount of guild payout');
         guildPaid.add(d.quest);
     }
     if(e.t === 'xp.changed' && d.quest) {

@@ -54,9 +54,9 @@ test('waiting and dead companions do not go in; a charge travelling along does; 
 
 test('a gate with a fee offers it only to a group it would let in', () => {
     const fee = structuredClone(atGate);
-    fee.dungeons[ROOT].gate.fee_cp = 10;
+    fee.dungeons[ROOT].gate.fee_gold = 10;
     fee.quests['quest.clear_glimmerdeep_grotto_level_1'].status = 'completed'; // no contract waives it
-    assert.equal(gateOfferEvents(fee, content, ROOT).find((e) => e.t === 'offer.created')?.d.offer.lines[0].price_cp, 10);
+    assert.equal(gateOfferEvents(fee, content, ROOT).find((e) => e.t === 'offer.created')?.d.offer.lines[0].price_gold, 10);
     company(fee, 2);
     assert.deepEqual(gateOfferEvents(fee, content, ROOT), [], 'the five would be turned back: no fee is asked');
 });

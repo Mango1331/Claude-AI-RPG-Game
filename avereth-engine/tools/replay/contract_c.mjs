@@ -24,7 +24,7 @@ import { trueDungeonOf } from '../../src/v4/dungeon.js';
 import { hasFinanceContract, financeAnswer } from './contract_f.mjs';
 
 // package D's gear contract holds from delta-1.12 on (Build .142: also in delta-1.13)
-const gearVocab = (vocab) => /^delta-1\.(?:1[2-9]|[2-9]\d)$/.test(vocab?.version || '');
+const gearVocab = (vocab) => /^delta-1\.(?:1[2-9]|[2-9]\d)(?:-[a-z0-9-]+)?$/.test(vocab?.version || '');
 
 /** Does this vocabulary hold the contract (the engine under test is from .132 on)? */
 export const hasContract = (vocab) => !!vocab?.deltas?.find((d) => d.type === 'creature.new')?.fields?.population;

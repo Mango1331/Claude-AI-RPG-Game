@@ -54,8 +54,8 @@ function hard(o, report) {
 }
 
 test('P1 the prompt: one relation rule where travel_frame stood; the go lists relation, mark, after, guide, alone and no longer within; 7b no longer ties {scene} to an approach; V4-A keeps its prompt', () => {
-    assert.equal(PLANNER_VERSION, 'plan-c0.6');
-    assert.equal(vocab.version, 'cmd-1.11');
+    assert.equal(PLANNER_VERSION, 'plan-c0.7-exp-arch1'); // Paket 1C (gold); .285 E3: plan-c0.6
+    assert.equal(vocab.version, 'cmd-1.12-exp-arch1'); // Paket 1C (gold); .285 E3: cmd-1.11
     const sys = plannerSystem(vocab);
     assert.ok(sys.includes(`\n\n${RELATION_RULE}\n\n`), 'a rule of its own in the story prompt');
     // review of E3 (contract-4): exit is the way out of a building, a room or a Dungeon's part; search the one search of the
@@ -95,7 +95,7 @@ test('P1 the prompt: one relation rule where travel_frame stood; the go lists re
     assert.match(a, /\n- journey\.continue: Alaric clearly agrees/);
     assert.doesNotMatch(a, /relation|MARKS id he goes to|what must happen first|guide:|alone:|travel_frame/);
     assert.equal(interpreterSystem(vocab), interpreterSystem(vocab, { plan: false }));
-    assert.deepEqual([a.length, interpreterRequest(vocab, { ...catalog, privateQuests: false }, 'x').system.length], [20127, 19960], 'E2: 20127 and 19960 characters (with and without private quests)');
+    assert.deepEqual([a.length, interpreterRequest(vocab, { ...catalog, privateQuests: false }, 'x').system.length], [19855, 19688], 'E2 with its money in gold (Paket 1C; until A0 20127 and 19960): 19855 and 19688 characters (with and without private quests)');
     // §8 E3 "Promptzuwachs kompensiert": no planner prompt is longer than with plan-c0.5 (E2: story 51004, without private
     // quests 50441, fight 21344 and 20948 characters). .286: plus the one sentence block of the shared prompt patch A2 in the
     // relation rule (every message in which he himself changes where he is has its go; measured in the ABC2 and OPT runs),
@@ -188,7 +188,7 @@ test('P4 the whole turn: a plan with the new fields, valid or not, is one planne
         await prepareGenerationAsync(chat, content, { llm: async (req) => { calls.push(req.purpose); return answer; } });
         assert.deepEqual(calls, ['plan'], 'no planner repetition for the new fields');
         const r = rec(chat[61]);
-        assert.equal(r.plan.version, 'plan-c0.6');
+        assert.equal(r.plan.version, 'plan-c0.7-exp-arch1');
         // the commands the engine receives (cmd.interpreted lists the commands the turn resolves)
         return r.events.find((e) => e.t === 'cmd.interpreted').d.commands;
     };
@@ -332,7 +332,9 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
         assert.ok(before.includes('\n\ntravel_frame: "stay" for directions only, refusal, postponement or an unaccepted proposal; "local" if ordinary scene details are unrestricted. For a chosen or requested continuation without unconditional GO: {"choice":"literal player words","to":"destination in choice","with":"present guide ID","after":"short literal subject of the prerequisite"}; use null for absent details. This books no departure. An actual walk to someone or to trade at a visible nearby business is GO to its established place; moving up to someone already present is ordinary scene action.\n\n'));
         assert.equal(is[1], RELATION_RULE);
     }
-    assert.deepEqual(sizes, [51004, 50441, 21344, 20948], 'E2: story and fight, with and without private quests (P1)');
+    // Paket 1C: the same prompt but its money in gold (rule 11, the max/min/amount/agreed field names, the bed and ferry examples):
+    // until A0 [51004, 50441, 21344, 20948]
+    assert.deepEqual(sizes, [50744, 50181, 21346, 20950], 'E2: story and fight, with and without private quests (P1)');
     // the user message: the catalog lines of plan-c0.5, as they were worked out (OR282-B03/C05, User24); Ruleset 2 has none (P2)
     const r1 = (st) => { st.meta.ruleset = 1; return st; };
     const HABITAT = 'realm.valedorn_crown.the_wooded_bends_of_the_millbrook_road_east_of_alderwatch';

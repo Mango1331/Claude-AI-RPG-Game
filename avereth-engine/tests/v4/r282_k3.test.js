@@ -22,13 +22,13 @@ const content = await loadProductContent();
 const HALL = 'loc.alderwatch.guild_hall';
 const QUIET = { open: false };
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
-const hunt = (i, more = {}) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 }, ...more });
-const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
-const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'The Miller of Alderwatch', rank: 'Novice', level: 3, qtype: 'standard', payout_cp: 90,
+const hunt = (i, more = {}) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 }, ...more });
+const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'The Miller of Alderwatch', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 90,
     task: 'Recover brass survey seal from the collapsed tally hut.', desired_end_state: 'brass survey seal is back with its owner.',
     anchors: [{ key: 'a1', kind: 'site', name: 'the collapsed tally hut', parent: null, desc: null, scope: null }, { key: 'a2', kind: 'object', name: 'brass survey seal', desc: 'an heirloom of the family', parent: null, scope: ['a1'] }],
     objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1' }, { id: 'o2', block: 'RECOVER', anchor: 'a2' }], partial: { name: 'the hut reached', needs: ['o1'] } };
-const STONE = { family: 'reach', title: 'The Boundary Stone', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_cp: 40,
+const STONE = { family: 'reach', title: 'The Boundary Stone', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_gold: 40,
     task: 'Go to the boundary stone.', desired_end_state: 'Someone of the Guild has been at the boundary stone.',
     anchors: [{ key: 'a1', kind: 'site', name: 'the boundary stone', parent: null, desc: null, scope: null }], objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1' }], partial: null };
 const OBJ = (name, holder, more = {}) => ({ seq: 1, type: 'object.new', name, kind: 'item', qty: 1, unit: null, holder, for_quest: null, in: null, effect: null, equipment: null, teaches: null, ...more });
@@ -107,14 +107,14 @@ test('(4) E12-06/C.5: the partial tier he chose is settled on arriving at the ha
         await say(g, '*I go to the hut*', GO(at, 'I go to the hut'));
         await g.reply('He reaches the hut.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
         assert.ok(g.state().quests[q.id].latched?.o1);
-        const coin = g.state().entities.pc.sheet.coin_cp;
+        const coin = g.state().entities.pc.sheet.gold;
         await say(g, '*I go to the Guild hall, settle the part I did, then walk on to the town square*', GO(HALL, 'I go to the Guild hall'),
             { type: 'quest.turn_in', quest: q.id, partial: true, quote: 'settle the part I did' }, GO('loc.alderwatch', 'walk on to the town square'));
         await g.reply('He settles at the desk and walks on to the square.', { expected: { 1: { arrived: true, at: HALL, with: null }, 3: { arrived: true, at: 'loc.alderwatch', with: null } }, deltas: [] });
         const s = g.state();
         assert.equal(s.quests[q.id].status, 'completed', `until .281: the settlement waited for the end of the reply in the hall and lapsed (${s.quests[q.id].status})`);
         assert.equal(s.quests[q.id].result, 'partial');
-        assert.ok(s.entities.pc.sheet.coin_cp > coin);
+        assert.ok(s.entities.pc.sheet.gold > coin);
     });
 });
 
@@ -145,7 +145,7 @@ test('(5) E12-07: the seal shows READY while the goal is met, and the state it h
 });
 
 // ------------------------------------------------------------------------------------------------ (6) S14 start board
-const BOAR = (i) => ({ title: `Thin the boar sounder ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 5, qtype: 'standard', payout_cp: 120, task: `Cull three boars at Oak Wood ${i}.`, desired_end_state: `Three boars at Oak Wood ${i} are defeated.`, objectives: [{ verb: 'DEFEAT', what: 'boar', qty: 3, unit: null, where: `Oak Wood ${i}` }], proof: [], habitat: { species: 'boar', anchor: 'boar', min_level: 4, max_level: 7 } });
+const BOAR = (i) => ({ title: `Thin the boar sounder ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 5, qtype: 'standard', payout_gold: 120, task: `Cull three boars at Oak Wood ${i}.`, desired_end_state: `Three boars at Oak Wood ${i} are defeated.`, objectives: [{ verb: 'DEFEAT', what: 'boar', qty: 3, unit: null, where: `Oak Wood ${i}` }], proof: [], habitat: { species: 'boar', anchor: 'boar', min_level: 4, max_level: 7 } });
 
 test('(6) S14/GPT-282-04: the start board carries an introductory hunt where the answer and its fallback have none, in one call; a later board is the generator\'s', async () => {
     const g = await campaign(content);

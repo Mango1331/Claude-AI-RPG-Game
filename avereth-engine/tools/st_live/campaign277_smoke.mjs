@@ -32,8 +32,8 @@ export async function campaign277Smoke({ page, idle, calls, send, getDriver, set
         const f = foldChat(c.chat), s = f.state, sh = s.entities.pc.sheet;
         const events = c.chat.reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0);
         const members = Object.fromEntries(Object.entries(s.party?.members || {}).map(([id, m]) => [id, m.mode]));
-        const agreements = Object.values(s.party?.agreements || {}).map((a) => ({ who: a.who, phase: a.phase, cp: a.terms?.cp ?? null, half: !!a.terms?.half }));
-        return { length: c.chat.length, events, errors: (f.errors || []).length, failures: (f.failures || []).length, turn: s.turn, minute: s.clock.minute, at: s.scene.at, hp: sh.hp, mp: sh.mp, coin: sh.coin_cp,
+        const agreements = Object.values(s.party?.agreements || {}).map((a) => ({ who: a.who, phase: a.phase, gold: a.terms?.gold ?? null, half: !!a.terms?.half }));
+        return { length: c.chat.length, events, errors: (f.errors || []).length, failures: (f.failures || []).length, turn: s.turn, minute: s.clock.minute, at: s.scene.at, hp: sh.hp, mp: sh.mp, coin: sh.gold,
             known: Object.keys(s.places).filter((id) => knownPlace(s, id)).sort(), cata: s.places['loc.old_crown_catacombs']?.known ?? null,
             members, agreements, present: s.scene.present.slice(),
             verify: globalThis.averethProjection?.verify?.() ?? null, legacy: document.body.classList.contains('av-legacy-hud'),
@@ -119,8 +119,8 @@ export async function campaign277Smoke({ page, idle, calls, send, getDriver, set
         }, base);
         notes.hall = hall;
         checks.atGuildHall = hall.at === HALL && !!hall.clerk;
-        const register = 'Register me, please; here are the 2 silver.';
-        reply([{ seq: 1, type: 'guild.register', quote: 'Register me' }, { seq: 2, type: 'pay', to: hall.clerk, amount_cp: 20, for: 'the fee', quote: 'here are the 2 silver', money: { quote: '2 silver', currency_quote: null }, recipient_quote: null }],
+        const register = 'Register me, please; here are the 20 gold.';
+        reply([{ seq: 1, type: 'guild.register', quote: 'Register me' }, { seq: 2, type: 'pay', to: hall.clerk, amount_gold: 20, for: 'the fee', quote: 'here are the 20 gold', money: { quote: '20 gold' }, recipient_quote: null }],
             'The clerk writes him into the ledger and hands him a Guild plate.');
         await send(register);
         await idle();
@@ -143,12 +143,12 @@ export async function campaign277Smoke({ page, idle, calls, send, getDriver, set
         }
         // ------------------------------------------------------------------ K1.1: a mixed party
         const meet = 'I nod to the two adventurers by the counter.';
-        const fee = 'I will fight with you for ten copper.';
+        const fee = 'I will fight with you for 10 gold.';
         reply([{ seq: 1, type: 'other', what: 'greet', quote: meet }],
             `A scarred sellsword named Hild leans on the counter. Beside her a lean hunter named Brann shoulders his bow. Brann says, "${fee}"`,
             [{ seq: 1, type: 'person.new', ref: 'p.hild', name: 'Hild', role: 'sellsword', desc: ['scarred sellsword'], armed: 'short sword', present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null },
                 { seq: 2, type: 'person.new', ref: 'p.brann', name: 'Brann', role: 'hunter', desc: ['lean hunter with a bow'], armed: 'hunting bow', present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null },
-                { seq: 3, type: 'party', act: 'offer', who: 'p.brann', object: null, qty: null, loot: null, goods: null, claim: null, due: null, priority: null, target: null, agreement: null, quest: listed.quest, combat: true, share: null, amount: 10, money: 'ten copper', quote: fee }]);
+                { seq: 3, type: 'party', act: 'offer', who: 'p.brann', object: null, qty: null, loot: null, goods: null, claim: null, due: null, priority: null, target: null, agreement: null, quest: listed.quest, combat: true, share: null, amount: 10, money: '10 gold', quote: fee }]);
         await send(meet);
         await idle();
         const met = await page.evaluate(async (base) => {
@@ -162,7 +162,7 @@ export async function campaign277Smoke({ page, idle, calls, send, getDriver, set
         checks.travellersMet = !!met.hild && !!met.brann;
         checks.feeOffered = !!met.offer;
         if (met.offer) {
-            const yes = 'Yes, Brann, I accept: ten copper.';
+            const yes = 'Yes, Brann, I accept: 10 gold.';
             reply([{ seq: 1, type: 'party', act: 'accept', who: met.brann, agreement: met.offer, quote: yes }], 'Brann nods and falls in beside him.');
             await send(yes);
             await idle();
@@ -182,7 +182,7 @@ export async function campaign277Smoke({ page, idle, calls, send, getDriver, set
         const party = await look();
         notes.party = { members: party.members, agreements: party.agreements };
         checks.mixedParty = party.members[met.hild] === 'follow' && party.members[met.brann] === 'follow'
-            && party.agreements.some((a) => a.who === met.brann && a.phase === 'accepted' && a.cp === 10) && !party.agreements.some((a) => a.who === met.hild && a.cp > 0);
+            && party.agreements.some((a) => a.who === met.brann && a.phase === 'accepted' && a.gold === 10) && !party.agreements.some((a) => a.who === met.hild && a.gold > 0);
         // ------------------------------------------------------------------ K1.4: the trip to the Dungeon with both
         replies = { narrator: 'The three of them walk west and reach the ruined chapel by noon.', extract: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: CATA, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: CATA, with: null, forced_by: null }], memory: null }) };
         await openPane(page, 'travel');

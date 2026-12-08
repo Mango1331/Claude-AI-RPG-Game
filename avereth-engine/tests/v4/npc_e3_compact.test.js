@@ -63,6 +63,15 @@ function c0Back(state, ctx, block) {
     flush();
     return out.join('\n');
 }
+// Arch P1C: the coin texts as the .199 capture has them (A0: formatCoin "8 Silver 7 Copper", rewards in cp, the V3 fact
+// report's cp key); every other text of a block stays as it is
+const oldCoin = (n) => [[Math.floor(n / 100), 'Gold'], [Math.floor(n / 10) % 10, 'Silver'], [n % 10, 'Copper']]
+    .filter(([v, w], i, all) => v || (w === 'Copper' && !all.slice(0, 2).some(([u]) => u))).map(([v, w]) => `${v} ${w}`).join(' ');
+const goldBack = (t) => t
+    .replace(/\| Coin (\d+) gold$/m, (m, n) => `| Coin ${oldCoin(Number(n))}`)
+    .replace(/· reward: (\d+) gold ·/g, '· reward: $1 cp ·')
+    .replace(/\| payout: (\d+) gold \(/g, '| payout: $1 cp (')
+    .replace("coin: [{who?:'pc', gold, taken_by?, why}] Alaric's purse in gold:", "coin: [{who?:'pc', cp, taken_by?, why}] Alaric's purse in Copper:");
 function measure(x) {
     // The .199 byte capture includes the Guild block. Exercise that same packing
     // scenario with an explicit Guild interaction; User18 tests cover outdoor omission.
@@ -107,6 +116,12 @@ function measure(x) {
         } else if (block.split('\n').includes('PLAYER ACTIONS (resolved choices in order; routine details here allowed, no extra decisions or mechanics):')) {
             historical = block.replace(/^PLAYER ACTIONS [^\n]+/m, old);
             if (block.startsWith('PLAYER ACTIONS')) section = 'resolved';
+        }
+        // Arch P1C (Einheitswährung Gold): the money words of the .199 capture (A0 coins), value-equal
+        const back = goldBack(historical);
+        if (back !== historical) {
+            historical = back;
+            section ??= block.startsWith('Alaric — ') ? 'pc' : block.startsWith('FACT REPORT') ? 'report' : block.startsWith('ACTIVE QUEST') ? 'quests' : undefined;
         }
         if (section && historical !== block) {
             const actual = ctx.sections.find(s => s.name === section);

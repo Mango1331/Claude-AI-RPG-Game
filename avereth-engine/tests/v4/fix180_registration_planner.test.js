@@ -43,52 +43,52 @@ function hall() {
     };
     return g;
 }
-const coin = (g) => g.state().entities.pc.sheet.coin_cp;
+const coin = (g) => g.state().entities.pc.sheet.gold;
 const member = (g) => !!g.state().guild.membership;
 const debits = (g) => g.chat.flatMap((m) => rec(m)?.events || []).filter((e) => e.t === 'coin.changed' && e.d.delta < 0).map((e) => e.d.delta);
 const registered = (g) => g.chat.flatMap((m) => rec(m)?.events || []).filter((e) => e.t === 'guild.registered').length;
-const PAY = (quote, money, amount_cp = 20, more = {}) => ({ type: 'pay', to: CLERK, amount_cp, for: 'Guild registration fee', quote,
-    money: money ? { quote: money, currency_quote: null } : null, recipient_quote: null, ...more });
+const PAY = (quote, money, amount_gold = 20, more = {}) => ({ type: 'pay', to: CLERK, amount_gold, for: 'Guild registration fee', quote,
+    money: money ? { quote: money } : null, recipient_quote: null, ...more });
 const REGISTER = (quote) => ({ type: 'guild.register', quote });
 
-const WARRIOR_T5 = 'I slide two silver across the counter. "Here\'s the two silver — let\'s do the roll and the stone."';
-const ROGUE_T5 = '"I\'ll register. Two silver, was it?" I count out two silver and slide them across the counter.';
+const WARRIOR_T5 = 'I slide 20 gold across the counter. "Here\'s the 20 gold — let\'s do the roll and the stone."';
+const ROGUE_T5 = '"I\'ll register. 20 gold, was it?" I count out 20 gold and slide them across the counter.';
 
 test('.180 P2-1 Warrior T5: two silver slid across and named again in the same act register him once, without a repair (.179: money_ambiguous, repair to null, NOT REGISTERED)', async () => {
     const g = hall();
     // the repair of .179 dropped the money: if it is asked again, it would answer as it did then
     g.repair = JSON.stringify({ commands: [{ seq: 1, ...PAY(WARRIOR_T5.split(' — ')[0], null) }, { seq: 2, ...REGISTER("let's do the roll and the stone") }] });
-    await say(g, WARRIOR_T5, PAY(WARRIOR_T5.split(' — ')[0], 'two silver'), REGISTER("let's do the roll and the stone"));
-    assert.deepEqual(g.requests, ['plan'], 'no repair for the twice-said two silver');
+    await say(g, WARRIOR_T5, PAY(WARRIOR_T5.split(' — ')[0], '20 gold'), REGISTER("let's do the roll and the stone"));
+    assert.deepEqual(g.requests, ['plan'], 'no repair for the twice-said 20 gold');
     assert.equal(member(g), true);
     assert.equal(coin(g), 30);
     assert.deepEqual(debits(g), [-20]);
     assert.equal(registered(g), 1);
     const lines = linesOf(g);
-    assert.match(lines, /^1\. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice/m);
+    assert.match(lines, /^1\. PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice/m);
     assert.match(lines, /^2\. REGISTERS — done: the fee he paid above registered him\./m);
     assert.doesNotMatch(lines, /NOT REGISTERED|has not agreed to pay/);
 });
 
-test('.180 P2-1 Rogue T5: "I count out two silver and slide them across the counter" beside "I\'ll register" registers him once (.179: NOT REGISTERED)', async () => {
-    for (const quote of ['I count out two silver and slide them across the counter', ROGUE_T5]) {
+test('.180 P2-1 Rogue T5: "I count out 20 gold and slide them across the counter" beside "I\'ll register" registers him once (.179: NOT REGISTERED)', async () => {
+    for (const quote of ['I count out 20 gold and slide them across the counter', ROGUE_T5]) {
         // the second: the planner quotes the whole message, so "two silver" stands twice (the question and the act)
         const g = hall();
-        await say(g, ROGUE_T5, REGISTER("I'll register."), PAY(quote, 'two silver'));
+        await say(g, ROGUE_T5, REGISTER("I'll register."), PAY(quote, '20 gold'));
         assert.deepEqual(g.requests, ['plan'], quote);
         assert.equal(member(g), true, quote);
         assert.deepEqual(debits(g), [-20], quote);
         assert.equal(registered(g), 1, quote);
         const lines = linesOf(g);
         assert.match(lines, /^1\. REGISTERS — he asks to be registered and pays the fee at once \(below\)\./m, quote);
-        assert.match(lines, /^2\. PAYS — the Guild registration fee, 20 cp/m, quote);
+        assert.match(lines, /^2\. PAYS — the Guild registration fee, 20 gold/m, quote);
     }
 });
 
 test('.180 P2-1 against: a question about the fee pays nothing, also beside an explicit registration', async () => {
     for (const [text, cmds] of [
-        ['"I\'ll register. Two silver, was it?"', [REGISTER("I'll register."), PAY('Two silver, was it?', 'Two silver')]],
-        ['"Two silver, was it? Two silver for the registration?"', [PAY('Two silver, was it? Two silver for the registration?', 'Two silver')]],
+        ['"I\'ll register. 20 gold, was it?"', [REGISTER("I'll register."), PAY('20 gold, was it?', '20 gold')]],
+        ['"20 gold, was it? 20 gold for the registration?"', [PAY('20 gold, was it? 20 gold for the registration?', '20 gold')]],
     ]) {
         const g = hall();
         await say(g, text, ...cmds);
@@ -100,11 +100,11 @@ test('.180 P2-1 against: a question about the fee pays nothing, also beside an e
 });
 
 test('.180 P2-1 against: unclear consent pays nothing – coin counted out but not laid down, or only shown', async () => {
-    for (const [text, quote] of [['"I\'ll register." I count out two silver.', 'I count out two silver'],
-        ['"I\'ll register." I have two silver in my purse.', 'I have two silver in my purse'],
-        ['"I\'ll register." I count out two silver and keep them in my hand.', 'I count out two silver and keep them in my hand']]) {
+    for (const [text, quote] of [['"I\'ll register." I count out 20 gold.', 'I count out 20 gold'],
+        ['"I\'ll register." I have 20 gold in my purse.', 'I have 20 gold in my purse'],
+        ['"I\'ll register." I count out 20 gold and keep them in my hand.', 'I count out 20 gold and keep them in my hand']]) {
         const g = hall();
-        await say(g, text, REGISTER("I'll register."), PAY(quote, 'two silver'));
+        await say(g, text, REGISTER("I'll register."), PAY(quote, '20 gold'));
         assert.equal(member(g), false, text);
         assert.equal(coin(g), 50, text);
         assert.deepEqual(debits(g), [], text);
@@ -114,16 +114,16 @@ test('.180 P2-1 against: unclear consent pays nothing – coin counted out but n
 
 test('.180 P2-1 against: another amount counted out for the registration stays NOT PAID (8.4.2)', async () => {
     const g = hall();
-    const text = '"I\'ll register." I count out one silver and slide it across the counter.';
-    await say(g, text, REGISTER("I'll register."), PAY('I count out one silver and slide it across the counter', 'one silver', 10));
+    const text = '"I\'ll register." I count out 10 gold and slide it across the counter.';
+    await say(g, text, REGISTER("I'll register."), PAY('I count out 10 gold and slide it across the counter', '10 gold', 10));
     assert.equal(member(g), false);
     assert.equal(coin(g), 50);
-    assert.match(linesOf(g), /NOT PAID — 10 cp \(1 Silver\) is not the Guild's registration fee \(2 silver \(20 cp\), one-time\)/);
+    assert.match(linesOf(g), /NOT PAID — 10 gold is not the Guild's registration fee \(20 gold, one-time\)/);
 });
 
 test('.180 P2-1 against: no second fee – one pay per place of the same two silver books the fee once (ruleset 1 live chat: the second stays a card)', async () => {
     const g = hall();
-    await say(g, WARRIOR_T5, PAY('I slide two silver across the counter', 'two silver'), PAY("Here's the two silver", 'two silver'), REGISTER("let's do the roll and the stone"));
+    await say(g, WARRIOR_T5, PAY('I slide 20 gold across the counter', '20 gold'), PAY("Here's the 20 gold", '20 gold'), REGISTER("let's do the roll and the stone"));
     assert.equal(member(g), true);
     assert.deepEqual(debits(g), [-20]);
     assert.equal(registered(g), 1);
@@ -132,18 +132,18 @@ test('.180 P2-1 against: no second fee – one pay per place of the same two sil
 
 test('.180 P2-1 against: a tip beside the counted-out fee stays its own payment card, never the fee (B15)', async () => {
     const g = hall();
-    const text = '"I\'ll register." I count out two silver and slide them across the counter, and leave her five copper as a tip for her trouble.';
-    await say(g, text, REGISTER("I'll register."), PAY('I count out two silver and slide them across the counter', 'two silver'),
-        { type: 'pay', to: CLERK, amount_cp: 5, for: 'a tip for her trouble', quote: 'leave her five copper as a tip for her trouble', money: { quote: 'five copper', currency_quote: null }, recipient_quote: null });
+    const text = '"I\'ll register." I count out 20 gold and slide them across the counter, and leave her 5 gold as a tip for her trouble.';
+    await say(g, text, REGISTER("I'll register."), PAY('I count out 20 gold and slide them across the counter', '20 gold'),
+        { type: 'pay', to: CLERK, amount_gold: 5, for: 'a tip for her trouble', quote: 'leave her 5 gold as a tip for her trouble', money: { quote: '5 gold' }, recipient_quote: null });
     assert.equal(member(g), true);
     assert.deepEqual(debits(g), [-20]);
     const opened = rec(g.chat.findLast((m) => m.is_user)).events.filter((e) => e.t === 'decision.opened' && e.d.decision.kind === 'payment');
-    assert.deepEqual(opened.map((e) => e.d.decision.amount_cp), [5]);
+    assert.deepEqual(opened.map((e) => e.d.decision.amount_gold), [5]);
 });
 
 test('.180 P2-1 against: counted-out coin with no registration asked and no fee open is no registration', async () => {
     const g = hall();
-    await say(g, 'I count out two silver and slide them across the counter.', { ...PAY('I count out two silver and slide them across the counter', 'two silver'), for: null });
+    await say(g, 'I count out 20 gold and slide them across the counter.', { ...PAY('I count out 20 gold and slide them across the counter', '20 gold'), for: null });
     assert.equal(member(g), false);
     assert.equal(registered(g), 0);
     assert.deepEqual(debits(g), [], 'a free payment is only ever a card');
@@ -151,45 +151,45 @@ test('.180 P2-1 against: counted-out coin with no registration asked and no fee 
 
 // payArgument directly: the repeated money words of one act (S1 for pay.money) – the same coin only where every place
 // reads the same amount and none asks for his own money or pays someone else
-const P = (quote, money, amount_cp = 20) => ({ type: 'pay', to: 'npc.clerk', amount_cp, quote, money: { quote: money, currency_quote: null }, recipient_quote: null });
+const P = (quote, money, amount_gold = 20) => ({ type: 'pay', to: 'npc.clerk', amount_gold, quote, money: { quote: money }, recipient_quote: null });
 const present = [{ id: 'npc.clerk', names: ['the clerk', 'Mira'] }, { id: 'npc.tam', names: ['Tam'] }];
 const arg = (text, c) => payArgument(text, c, { content, present });
 
 test('.180 P2-1 payArgument: the same two silver twice in one act is that coin once; a question beside his act does not make it two', () => {
-    const r = arg(WARRIOR_T5, P(WARRIOR_T5, 'two silver'));
+    const r = arg(WARRIOR_T5, P(WARRIOR_T5, '20 gold'));
     assert.equal(r.state, 'verified');
     assert.equal(r.act, 'outgoing');
-    assert.equal(r.cp, 20);
+    assert.equal(r.gold, 20);
     assert.equal(r.places.length, 2);
-    const q = arg(ROGUE_T5, P(ROGUE_T5, 'two silver'));
-    assert.deepEqual([q.state, q.act, q.cp], ['verified', 'outgoing', 20]);
+    const q = arg(ROGUE_T5, P(ROGUE_T5, '20 gold'));
+    assert.deepEqual([q.state, q.act, q.gold], ['verified', 'outgoing', 20]);
     // only the question, twice: an amount, no act of paying
-    const ask = '"Two silver, was it? Two silver?"';
-    assert.deepEqual([arg(ask, P(ask, 'Two silver')).state, arg(ask, P(ask, 'Two silver')).act], ['verified', 'unclear']);
+    const ask = '"20 gold, was it? 20 gold?"';
+    assert.deepEqual([arg(ask, P(ask, '20 gold')).state, arg(ask, P(ask, '20 gold')).act], ['verified', 'unclear']);
 });
 
 test('.180 P2-1 payArgument against: repeated money words of a claim, of another payee or of another amount stay ambiguous or contradicted', () => {
-    for (const text of ['I slide two silver across the counter. "You owe me two silver anyway."',
-        'I hand Tam two silver. I slide two silver across the counter.']) {
-        const r = arg(text, P(text, 'two silver'));
+    for (const text of ['I slide 20 gold across the counter. "You owe me 20 gold anyway."',
+        'I hand Tam 20 gold. I slide 20 gold across the counter.']) {
+        const r = arg(text, P(text, '20 gold'));
         assert.equal(r.state, 'missing', text);
         assert.equal(r.reason, 'money_ambiguous', text);
     }
-    const r = arg(WARRIOR_T5, P(WARRIOR_T5, 'two silver', 30));
+    const r = arg(WARRIOR_T5, P(WARRIOR_T5, '20 gold', 30));
     assert.equal(r.state, 'contradicted');
     assert.equal(r.reason, 'amount_differs');
-    assert.equal(r.cp, 20);
+    assert.equal(r.gold, 20);
 });
 
 test('.180 P2-1 payArgument: counted out and laid down is his outgoing coin; counted out alone, kept or claimed is not', () => {
-    for (const text of ['I count out two silver and slide them across the counter.', 'I count out two silver onto the desk.',
-        'I count out two silver, then push them across the counter.']) {
-        const r = arg(text, P(text, 'two silver'));
+    for (const text of ['I count out 20 gold and slide them across the counter.', 'I count out 20 gold onto the desk.',
+        'I count out 20 gold, then push them across the counter.']) {
+        const r = arg(text, P(text, '20 gold'));
         assert.deepEqual([r.state, r.act], ['verified', 'outgoing'], text);
     }
-    for (const text of ['I count out two silver.', 'I count out two silver and keep them in my hand.', 'I count out two silver and slide them into my purse.',
-        'I take out two silver and look at them.', 'I ask her to count out two silver and slide them across the counter.']) {
-        const r = arg(text, P(text, 'two silver'));
+    for (const text of ['I count out 20 gold.', 'I count out 20 gold and keep them in my hand.', 'I count out 20 gold and slide them into my purse.',
+        'I take out 20 gold and look at them.', 'I ask her to count out 20 gold and slide them across the counter.']) {
+        const r = arg(text, P(text, '20 gold'));
         assert.notEqual(r.act, 'outgoing', text);
     }
 });
@@ -216,34 +216,34 @@ function r2turn(s, text, cs) {
     const ctx = resolveCommands(s, content, g.kept, (e) => { events.push(e); applyEvent(s, e); }, { c: true, msg: 30, text });
     return { events, lines: ctx.actions.join('\n') };
 }
-const R2PAY = (quote, money, amount_cp = 20) => ({ ...PAY(quote, money, amount_cp), to: GCLERK });
+const R2PAY = (quote, money, amount_gold = 20) => ({ ...PAY(quote, money, amount_gold), to: GCLERK });
 
 test('.180 P2-1 ruleset 2: Warrior T5 and Rogue T5 pass the planner check without a repair and register him once', () => {
-    for (const [text, cs] of [[WARRIOR_T5, [R2PAY(WARRIOR_T5.split(' — ')[0], 'two silver'), REGISTER("let's do the roll and the stone")]],
-        [ROGUE_T5, [REGISTER("I'll register."), R2PAY('I count out two silver and slide them across the counter', 'two silver')]],
-        [ROGUE_T5, [REGISTER("I'll register."), R2PAY(ROGUE_T5, 'two silver')]]]) {
+    for (const [text, cs] of [[WARRIOR_T5, [R2PAY(WARRIOR_T5.split(' — ')[0], '20 gold'), REGISTER("let's do the roll and the stone")]],
+        [ROGUE_T5, [REGISTER("I'll register."), R2PAY('I count out 20 gold and slide them across the counter', '20 gold')]],
+        [ROGUE_T5, [REGISTER("I'll register."), R2PAY(ROGUE_T5, '20 gold')]]]) {
         const s = r2hall();
         const r = r2turn(s, text, cs);
-        assert.equal(s.entities.pc.sheet.coin_cp, 30, text);
+        assert.equal(s.entities.pc.sheet.gold, 30, text);
         assert.ok(s.guild.membership, text);
         assert.equal(r.events.filter((e) => e.t === 'guild.registered').length, 1, text);
-        assert.match(r.lines, /PAYS — the Guild registration fee, 20 cp/, text);
+        assert.match(r.lines, /PAYS — the Guild registration fee, 20 gold/, text);
         assert.doesNotMatch(r.lines, /NOT REGISTERED|has not agreed to pay/, text);
     }
 });
 
-test('.180 P2-1 ruleset 2 against: one pay per place of the two silver – the second is refused as a second fee; a question or an unclear act pays nothing', () => {
+test('.180 P2-1 ruleset 2 against: one pay per place of the 20 gold – the second is refused as a second fee; a question or an unclear act pays nothing', () => {
     const s = r2hall();
-    const r = r2turn(s, WARRIOR_T5, [R2PAY('I slide two silver across the counter', 'two silver'), R2PAY("Here's the two silver", 'two silver'), REGISTER("let's do the roll and the stone")]);
-    assert.equal(s.entities.pc.sheet.coin_cp, 30);
+    const r = r2turn(s, WARRIOR_T5, [R2PAY('I slide 20 gold across the counter', '20 gold'), R2PAY("Here's the 20 gold", '20 gold'), REGISTER("let's do the roll and the stone")]);
+    assert.equal(s.entities.pc.sheet.gold, 30);
     assert.deepEqual(r.events.filter((e) => e.t === 'coin.changed').map((e) => e.d.delta), [-20]);
     assert.match(r.lines, /^2\. NOT PAID — already registered; no second registration fee\./m);
-    for (const [text, cs] of [['"I\'ll register. Two silver, was it?"', [REGISTER("I'll register."), R2PAY('Two silver, was it?', 'Two silver')]],
-        ['"I\'ll register." I count out two silver.', [REGISTER("I'll register."), R2PAY('I count out two silver', 'two silver')]],
-        ['"I\'ll register." I count out one silver and slide it across the counter.', [REGISTER("I'll register."), R2PAY('I count out one silver and slide it across the counter', 'one silver', 10)]]]) {
+    for (const [text, cs] of [['"I\'ll register. 20 gold, was it?"', [REGISTER("I'll register."), R2PAY('20 gold, was it?', '20 gold')]],
+        ['"I\'ll register." I count out 20 gold.', [REGISTER("I'll register."), R2PAY('I count out 20 gold', '20 gold')]],
+        ['"I\'ll register." I count out 10 gold and slide it across the counter.', [REGISTER("I'll register."), R2PAY('I count out 10 gold and slide it across the counter', '10 gold', 10)]]]) {
         const t = r2hall();
         const x = r2turn(t, text, cs);
-        assert.equal(t.entities.pc.sheet.coin_cp, 50, text);
+        assert.equal(t.entities.pc.sheet.gold, 50, text);
         assert.equal(t.guild.membership, null, text);
         assert.ok(!x.events.some((e) => e.t === 'coin.changed'), text);
     }

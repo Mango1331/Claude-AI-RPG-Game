@@ -80,7 +80,7 @@ test('an anonymous Drowned Gull innkeeper is not named from the inn title', asyn
 });
 
 test('Guild contract status/payout and Guild clearance marks cannot be smuggled through free world deltas', () => {
-    const q = { id: 'quest.escort', title: 'Escort a Fish Cart', payout_cp: 50, status: 'active' };
+    const q = { id: 'quest.escort', title: 'Escort a Fish Cart', payout_gold: 50, status: 'active' };
     const ctx = {
         inGuildHall: true,
         contracts: [q],
@@ -92,7 +92,7 @@ test('Guild contract status/payout and Guild clearance marks cannot be smuggled 
         guildContractForObject: (x) => x === 'obj.escort_slip' ? q : null,
     };
     const bad = firewall([
-        { seq: 1, type: 'fact', s: q.id, p: 'payout', o: '5 copper' },
+        { seq: 1, type: 'fact', s: q.id, p: 'payout', o: '5 gold' },
         { seq: 2, type: 'fact', s: q.id, p: 'status', o: 'done on Guild rolls' },
         { seq: 3, type: 'fact', s: 'obj.escort_slip', p: 'mark', o: 'CLEARED' },
         { seq: 4, type: 'object.mark', object: 'obj.escort_slip', mark: 'CLEARED', by: 'npc.guild_clerk' },
@@ -135,7 +135,7 @@ test('active Guild quest catalog is continuity memory; V4 contract keeps quest f
     const s = structuredClone(g.state());
     s.quests['quest.escort'] = {
         id: 'quest.escort', title: 'Escort a Fish Cart', kind: 'guild_contract', status: 'active', rank: 'Novice',
-        payout_cp: 50, client: 'Old Hew', giver: null, notes: ['Cart has reached the market road'], history: [],
+        payout_gold: 50, client: 'Old Hew', giver: null, notes: ['Cart has reached the market road'], history: [],
         desired_end_state: "Old Hew's fish cart safely reaches the market",
         objectives: [{ id: 'o1', verb: 'ESCORT', what: "Old Hew's fish cart", qty: null, unit: null, where: 'Market Gate', status: 'open' }],
         proof: [{ id: 'p1', kind: 'mark', what: 'delivery confirmed by Old Hew', on: 'Guild contract slip', consume: false }],
@@ -179,7 +179,7 @@ test('extractor contract treats tracks as evidence and never re-reports engine s
 });
 
 test('Guild quest.detail protects payout/completion mechanics but allows operational verification fiction', () => {
-    const q = { id: 'quest.watch', title: 'Night Watch', payout_cp: 90, status: 'active' };
+    const q = { id: 'quest.watch', title: 'Night Watch', payout_gold: 90, status: 'active' };
     const ctx = {
         inGuildHall: true, contracts: [q],
         booked: { registration: false, grants: [], turnIns: [], accepted: [] },
@@ -363,7 +363,7 @@ test('invented Guild plate replacement fee is engine-owned canon and is rejected
         booked: { registration: false, grants: [], turnIns: [], accepted: [] },
         auth: {}, isGuildPerson: () => true,
     };
-    const r = firewall([{ seq: 1, type: 'fact', s: 'Guild plate', p: 'replacement_fee', o: '1 silver (10 cp)' }], ctx);
+    const r = firewall([{ seq: 1, type: 'fact', s: 'Guild plate', p: 'replacement_fee', o: '10 gold' }], ctx);
     assert.equal(r.accept.length, 0);
     assert.equal(r.reject[0].rule, 'guild_canon');
 });
@@ -406,7 +406,7 @@ test('quest.ready stores achieved story outcome and allows flexible Guild turn-i
     const st = structuredClone(g.state());
     st.quests['quest.lamp'] = {
         id:'quest.lamp', title:'Missing Lamplighter', kind:'guild_contract', client:'Ward', rank:'Novice', level:1, qtype:'standard',
-        payout_cp:120, desired_end_state:'Ossry is found and his fate is credibly resolved for the Ward',
+        payout_gold:120, desired_end_state:'Ossry is found and his fate is credibly resolved for the Ward',
         objectives:[{id:'o1',verb:'FIND',what:'Ossry',qty:1,unit:null,where:'Weeping Stair',status:'open'}],
         proof:[{id:'p1',kind:'object',what:"Ossry's brass ladder-hook",qty:1,unit:null,consume:true}],
         source:{branch:'loc.test'}, schedule:{starts_at:null,deadline:null}, status:'active', taker:'pc', history:[], details:[], notes:[],
@@ -429,7 +429,7 @@ test('Guild turn-in still refuses an untouched contract with neither readiness n
     const g = await created();
     const st = structuredClone(g.state());
     const q = {
-        id:'quest.untouched', title:'Untouched Job', kind:'guild_contract', rank:'Novice', level:1, qtype:'standard', payout_cp:50,
+        id:'quest.untouched', title:'Untouched Job', kind:'guild_contract', rank:'Novice', level:1, qtype:'standard', payout_gold:50,
         desired_end_state:'the work is actually done', objectives:[{id:'o1',verb:'REPAIR',what:'bridge',status:'open'}],
         proof:[{id:'p1',kind:'mark',what:'signed by foreman',on:'slip'}], status:'active', history:[], notes:[], details:[],
     };
@@ -456,7 +456,7 @@ test('active quest narrator context treats objectives/proof as memory and verifi
     const g=await created();
     const st=structuredClone(g.state());
     st.quests['quest.soft']={
-        id:'quest.soft', title:'Find the Carter', kind:'guild_contract', rank:'Novice', level:1, qtype:'standard', payout_cp:80,
+        id:'quest.soft', title:'Find the Carter', kind:'guild_contract', rank:'Novice', level:1, qtype:'standard', payout_gold:80,
         desired_end_state:'the missing carter is found and the client learns what happened',
         objectives:[{id:'o1',verb:'FIND',what:'missing carter',status:'open'}],
         proof:[{id:'p1',kind:'object',what:'carter badge',qty:1,unit:null,consume:false}],
@@ -499,7 +499,7 @@ test('journey.continue can use stored non-ESCORT travel context with a present p
     st.scene.present.push('npc.noll');
     st.quests['quest.packet'] = {
         id:'quest.packet', title:'Packet Across the River', kind:'guild_contract', status:'active', rank:'Novice',
-        client:'Noll', payout_cp:30, desired_end_state:'Noll ferries Alaric across and the packet reaches the far-bank waystation',
+        client:'Noll', payout_gold:30, desired_end_state:'Noll ferries Alaric across and the packet reaches the far-bank waystation',
         objectives:[{id:'o1',verb:'DELIVER',what:'sealed packet',qty:1,unit:null,where:'far-bank waystation',status:'open'}],
         proof:[], details:['Noll says his ferry leaves when Alaric is ready'], notes:[], history:[],
     };
@@ -525,7 +525,7 @@ test('journey.continue is not inferred from generated objectives alone', async (
     st.scene.present.push('npc.noll');
     st.quests['quest.packet'] = {
         id:'quest.packet', title:'Packet Across the River', kind:'guild_contract', status:'active', rank:'Novice',
-        client:'Noll', payout_cp:30, desired_end_state:'Noll ferries Alaric across and the packet reaches the far-bank waystation',
+        client:'Noll', payout_gold:30, desired_end_state:'Noll ferries Alaric across and the packet reaches the far-bank waystation',
         objectives:[{id:'o1',verb:'DELIVER',what:'sealed packet',qty:1,unit:null,where:'far-bank waystation',status:'open'}],
         proof:[], details:[], notes:[], history:[],
     };
@@ -542,7 +542,7 @@ test('journey.continue is not inferred from generated objectives alone', async (
 
 test('Board generator may return no verification token when the outcome can be established naturally', () => {
     const raw = JSON.stringify({listings:[{
-        title:'Find the Missing Carter', client:'East Gate carters', rank:'Novice', level:1, qtype:'standard', payout_cp:40,
+        title:'Find the Missing Carter', client:'East Gate carters', rank:'Novice', level:1, qtype:'standard', payout_gold:40,
         desired_end_state:'the missing carter is found and the carters learn what happened',
         objectives:[{verb:'FIND',what:'the missing carter',qty:null,unit:null,where:'the east road'}],
         proof:[]
@@ -557,7 +557,7 @@ test('an empty verification-hint list does not make an untouched Guild contract 
     const g = await created();
     const st = structuredClone(g.state());
     const q = {
-        id:'quest.no_proof', title:'Find the Carter', kind:'guild_contract', rank:'Novice', level:1, qtype:'standard', payout_cp:40,
+        id:'quest.no_proof', title:'Find the Carter', kind:'guild_contract', rank:'Novice', level:1, qtype:'standard', payout_gold:40,
         desired_end_state:'the missing carter is found', objectives:[{id:'o1',verb:'FIND',what:'carter',status:'open'}],
         proof:[], status:'active', history:[], notes:[], details:[],
     };

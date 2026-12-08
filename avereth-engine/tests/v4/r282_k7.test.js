@@ -39,7 +39,7 @@ function weapon(m) {
 test('(1) S6/E6-01: the weapon a person holds keeps rank, quality and value, of the one table', () => {
     const e = meet({ ...KAEL, armed: 'a fine E-Rank long sword' });
     const w = weapon(e);
-    assert.deepEqual([w.profile?.rank, w.profile?.quality, w.atk, w.profile?.value_cp], ['E', 'fine', 20, 350], `until .281: ${JSON.stringify(w)}`);
+    assert.deepEqual([w.profile?.rank, w.profile?.quality, w.atk, w.profile?.value_gold], ['E', 'fine', 20, 350], `until .281: ${JSON.stringify(w)}`);
     // an F fighter's "fine sword" has the market's values (until .281 ATK 8 against 14)
     const f = meet({ ref: 'bandit', name: 'Rook', role: 'bandit', desc: ['scarred'], armed: 'fine sword', individual_rank: null });
     assert.equal(weapon(f).atk, Items.itemProfile(content, { name: 'fine sword', balance: true }).atk);
@@ -87,14 +87,14 @@ test('(4) E6-02/05: a concrete starter piece keeps its id worn and taken off; a 
 test('(5) E6-03: a piece a companion wears is not sold out of their hands; (6) E6-04: moved loot carries its proceeds', () => {
     const s = structuredClone(fixture.states[8]);
     const comp = 'npc.k7.brenna';
-    s.entities[comp] = { id: comp, kind: 'npc', name: 'Brenna', status: 'alive', at: s.scene.at, sheet: { coin_cp: 0, inventory: {}, equipment: { weapon: { id: 'obj.k7.sword', object: 'obj.k7.sword', name: 'Brenna\'s sword', slot: 'weapon', atk: 10 } } } };
+    s.entities[comp] = { id: comp, kind: 'npc', name: 'Brenna', status: 'alive', at: s.scene.at, sheet: { gold: 0, inventory: {}, equipment: { weapon: { id: 'obj.k7.sword', object: 'obj.k7.sword', name: 'Brenna\'s sword', slot: 'weapon', atk: 10 } } } };
     s.scene.present.push(comp);
     s.party = { members: { [comp]: { who: comp, mode: 'follow', combat: true } }, agreements: {}, claims: {} };
     s.objects['obj.k7.sword'] = { id: 'obj.k7.sword', name: 'Brenna\'s sword', kind: 'item', qty: 1, holder: { entity: comp }, marks: [], for_quests: [], source: { turn: 1, how: 'story' } };
-    s.entities.pc.sheet.coin_cp = 200;
-    const offer = { id: 'offer.k7', seller: comp, at: s.scene.at, status: 'open', canon: false, turn: s.turn, lines: [{ id: 'l1', what: 'Brenna\'s sword', kind: 'goods', service: null, qty: 1, price_cp: 80, object: 'obj.k7.sword', terms: 'firm' }] };
+    s.entities.pc.sheet.gold = 200;
+    const offer = { id: 'offer.k7', seller: comp, at: s.scene.at, status: 'open', canon: false, turn: s.turn, lines: [{ id: 'l1', what: 'Brenna\'s sword', kind: 'goods', service: null, qty: 1, price_gold: 80, object: 'obj.k7.sword', terms: 'firm' }] };
     s.offers[offer.id] = offer;
-    const r = bookPurchase(s, (e) => applyEvent(s, e), { offer, picks: [{ line: offer.lines[0], units: 1, cp: 80 }], cp: 80, objectId: (w) => `obj.k7.${w}`, content });
+    const r = bookPurchase(s, (e) => applyEvent(s, e), { offer, picks: [{ line: offer.lines[0], units: 1, gold: 80 }], gold: 80, objectId: (w) => `obj.k7.${w}`, content });
     assert.match(r.error || '', /still wears/, 'until .281: bought while she wore it');
     // (6) the reducer: a moved piece under a proceeds agreement carries it
     applyEvent(s, { t: 'object.moved', d: { id: 'obj.k7.sword', to: { entity: 'pc' }, proceeds: 'party.agreement.k7' } });

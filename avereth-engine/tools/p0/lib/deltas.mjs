@@ -22,7 +22,7 @@ export function placeRef(placeIds) {
     return { anyOf: [...known, O({ new: O({ name: S(), kind: E(PLACE_KINDS), parent }) })] };
 }
 
-const OFFER_LINE = O({ what: S(), kind: E(['goods', 'service']), service: N(E(SERVICES)), qty: I(1), price_cp: I(0) });
+const OFFER_LINE = O({ what: S(), kind: E(['goods', 'service']), service: N(E(SERVICES)), qty: I(1), price_gold: I(0) });
 
 function fieldSchema(spec, refs) {
     let s;
@@ -106,7 +106,7 @@ const FORMAT_RULES = [
     `place-ref is an exact known place id from the CATALOG, or {"new":{"name":"...","kind":"...","parent":...}}. For a new place, kind must be exactly one of: ${PLACE_KINDS.join(', ')}. Use settlement for a city, town, village or hamlet; site for a building, inn or Guild hall; interior for a room; wilderness for natural outdoor terrain.`,
     'When the CATALOG already contains the place, quest or object, copy its id exactly. Never rewrite an id, invent another id for it, or substitute its title/name.',
     'quest-ref and object-ref mean the exact matching CATALOG id; use {"new":"..."} only when the thing is genuinely new and that reference type permits it.',
-    'offer_line is {"what":string,"kind":"goods"|"service","service":"lodging"|"bath"|"laundry"|"meal"|"healing"|"training"|"other"|null,"qty":integer>=1,"price_cp":integer>=0}.',
+    'offer_line is {"what":string,"kind":"goods"|"service","service":"lodging"|"bath"|"laundry"|"meal"|"healing"|"training"|"other"|null,"qty":integer>=1,"price_gold":integer>=0}.',
     'expected must contain exactly the keys requested below, no other keys.',
 ];
 
@@ -287,7 +287,7 @@ export function scoreDeltas(gold, value) {
 const CATALOG_ENTRY = /\b([a-z]+\.[\w.]+) \(((?:[^()]|\([^()]*\))*)\)/g;
 const GUILD_LABEL = /\b(?:guild|clerk|registrar|receptionist|desk)\b/i;
 
-/** The id (label) entries of one CATALOG line (labels may hold one level of parentheses: "Lost Dog (Pip) · 10 cp"). */
+/** The id (label) entries of one CATALOG line (labels may hold one level of parentheses: "Lost Dog (Pip) · 10 gold"). */
 export function catalogEntries(catalogText, key) {
     const line = (String(catalogText || '').match(new RegExp(`^${key}: (.*)$`, 'm')) || [])[1] || '';
     return [...line.matchAll(CATALOG_ENTRY)].map((m) => ({ id: m[1], label: m[2] }));
@@ -311,14 +311,14 @@ export function firewallContextFromTurn(turn) {
     const contract = (id, title, patch) => {
         const key = id || `title:${title.toLowerCase()}`;
         const found = [...contracts.values()].find((q) => (id && q.id === id) || q.title.toLowerCase() === title.toLowerCase());
-        const q = found || { id: id || key, title, payout_cp: null, client: null, status: 'listed' };
+        const q = found || { id: id || key, title, payout_gold: null, client: null, status: 'listed' };
         Object.assign(q, Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== null && v !== undefined)));
         contracts.set(q.id, q);
         return q;
     };
     for (const q of catalogEntries(cat, 'BOARD')) {
         const [title, pay] = q.label.split(' · ');
-        contract(q.id, title, { payout_cp: Number((pay || '').match(/(\d+)\s*cp/)?.[1]) || null, status: 'listed' });
+        contract(q.id, title, { payout_gold: Number((pay || '').match(/(\d+)\s*gold/)?.[1]) || null, status: 'listed' });
     }
     for (const q of catalogEntries(cat, 'QUESTS')) {
         const parts = q.label.split(' · ');
@@ -326,9 +326,9 @@ export function firewallContextFromTurn(turn) {
         contract(q.id, parts[0], { status: parts[2] || 'active' });
     }
     const accepted = [];
-    for (const m of actions.matchAll(/^\d+\. ACCEPTS — "([^"]+)"[^\n]*?the Guild pays (\d+) cp/gm)) accepted.push(contract(null, m[1], { payout_cp: Number(m[2]), status: 'active' }).id);
+    for (const m of actions.matchAll(/^\d+\. ACCEPTS — "([^"]+)"[^\n]*?the Guild pays (\d+) gold/gm)) accepted.push(contract(null, m[1], { payout_gold: Number(m[2]), status: 'active' }).id);
     const turnIns = [];
-    for (const m of actions.matchAll(/^\d+\. TURNS IN[^"\n]*"([^"]+)"[^\n]*?the Guild pays (\d+) cp/gm)) turnIns.push(contract(null, m[1], { payout_cp: Number(m[2]) }).id);
+    for (const m of actions.matchAll(/^\d+\. TURNS IN[^"\n]*"([^"]+)"[^\n]*?the Guild pays (\d+) gold/gm)) turnIns.push(contract(null, m[1], { payout_gold: Number(m[2]) }).id);
     const paid = actions.match(/^\d+\. PAYS — the Guild registration fee[^\n]*?registered[^\n]*?receives his ([^.;\n]+)/m);
     return {
         isGuildPerson: (ref) => guildPeople.has(String(ref)) || guildPeople.has(String(ref).trim().toLowerCase()),

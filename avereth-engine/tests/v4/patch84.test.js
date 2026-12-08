@@ -162,7 +162,7 @@ const NEED = { branch: 'loc.glassmere', rank: 'Novice', missing: 5, day: 1, have
 /** The live board of #11 as the generator wrote it (its server log: the beetle cull's DEFEAT 6; its task as written). */
 function generated() {
     return rec(fx.messages[11]).events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest).map((q) => ({
-        title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_cp: q.payout_cp, task: q.task,
+        title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_gold: q.payout_gold, task: q.task,
         desired_end_state: q.id === BEETLES ? 'At least six crystal beetles of the outer galleries are dead and the apprentices resume their gathering lessons.' : q.desired_end_state,
         objectives: q.objectives.map(({ id, status, ...o }) => (q.id === BEETLES && o.verb === 'DEFEAT' ? { ...o, qty: 6 } : o)),
         proof: q.proof.map(({ id, ...p }) => p),

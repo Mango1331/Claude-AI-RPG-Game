@@ -33,7 +33,7 @@ export const DEFAULT_TURNS = [
     { kind: 'arrival', input: '*i walk to the Gate of the City in front of me*' },
     { kind: 'dialogue', input: 'Hello im Alaric and im newly awakend' },
     { kind: 'dialogue, name given', input: 'I dont have a family name but if you need one' },
-    { kind: 'payment', input: '*i give her one Silver and say*' },
+    { kind: 'payment', input: '*i give her 10 gold and say*' },
     { kind: 'registration', input: 'Alaric Red 18 no prior membershit' },
     { kind: 'quest', input: '*i take the Boletus Clearing Tannery Row Quest' },
     { kind: 'quiet follow-up', input: '*i nod at her and walk to the door' },

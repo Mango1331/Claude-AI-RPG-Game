@@ -24,17 +24,17 @@ function replay(before, result) {
 test('batch16: original own 17-cp bid, same recorded acceptance: one payment and one transfer per lot', () => {
     const f = structuredClone(original.sale);
     // Fresh .143 answer: complete located commercial anchor, no ellipsis recovery.
-    f.answer.deltas.find(d=>d.type==='bid').said = "Seventeen copper for everything. That's desk price, same as I'd pay the next man.";
+    f.answer.deltas.find(d=>d.type==='bid').said = "17 gold for everything. That's desk price, same as I'd pay the next man.";
     const r = applyWorld(f.state, content, f.answer, { prose: f.prose, msg: 78 });
     const bid = r.events.find(e => e.t === 'offer.created' && e.d.offer.bid)?.d.offer;
-    assert.ok(bid, 'the buyer herself offers seventeen copper, not third-party advice');
-    assert.equal(bid.price_cp, 17);
+    assert.ok(bid, 'the buyer herself offers 17 gold, not third-party advice');
+    assert.equal(bid.price_gold, 17);
     assert.equal(bid.lines.length, 2);
     replay(f.state, r);
     const accepted = playerTurnV4(r.state, content, f.accept, { msg: 79, c: true, commands: f.commands });
     assert.equal(tx(accepted).length, 1);
-    assert.equal(tx(accepted)[0].d.cp, 17);
-    assert.equal(accepted.state.entities.pc.sheet.coin_cp, r.state.entities.pc.sheet.coin_cp + 17);
+    assert.equal(tx(accepted)[0].d.gold, 17);
+    assert.equal(accepted.state.entities.pc.sheet.gold, r.state.entities.pc.sheet.gold + 17);
     for (const line of bid.lines) assert.deepEqual(accepted.state.objects[line.object].holder, { entity: bid.seller });
     replay(r.state, accepted);
     const repeat = playerTurnV4(accepted.state, content, 'I accept the same bid again.', { msg: 800, c: true,
@@ -43,12 +43,12 @@ test('batch16: original own 17-cp bid, same recorded acceptance: one payment and
     assert.deepEqual(applyWorld(f.state, content, f.answer, { prose: f.prose, msg: 78 }).events, r.events, 'swipe from the same prior state is deterministic');
 });
 
-for (const said of ["I'd pay seventeen copper.", "I'll pay seventeen copper.", "We'd pay seventeen copper.", "We'll pay seventeen copper.", 'I’d pay seventeen copper.']) {
+for (const said of ["I'd pay 17 gold.", "I'll pay 17 gold.", "We'd pay 17 gold.", "We'll pay 17 gold.", 'I’d pay 17 gold.']) {
     test(`batch16: first-person bid is not another person's price: ${said}`, () => {
         assert.equal(offerAdvice('', said, 'Guild clerk', [], 'loc.glassmere.guild_hall'), false);
     });
 }
-for (const said of ['He will pay seventeen copper.', "He'd pay seventeen copper.", 'Halvard pays seventeen copper.', "I'd pay seventeen copper, but Halvard pays twenty."]) {
+for (const said of ['He will pay 17 gold.', "He'd pay 17 gold.", 'Halvard pays 17 gold.', "I'd pay 17 gold, but Halvard pays twenty."]) {
     test(`batch16: real third-party price advice remains advice: ${said}`, () => {
         assert.equal(offerAdvice('', said, 'Guild clerk', [], 'loc.glassmere.guild_hall'), true);
     });

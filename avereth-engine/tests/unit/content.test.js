@@ -87,8 +87,11 @@ test('every numeric rule constant is stated in the verbatim Core text it came fr
     assert.deepEqual(Object.values(r.proficiency.levels).map((l) => l.power), [1, 1, 1.05, 1.15, 1.2]);
     assert.ok(Object.values(r.proficiency.levels).every((l) => !('hit_pp' in l)));
     for (const pct of Object.values(r.checks.modifier_pct)) has('core.8', `±${pct}%`);
-    has('core.22', `${r.currency.copper_per_silver} Copper = 1 Silver`);
-    has('core.22', `${r.currency.silver_per_gold} Silver = 1 Gold`);
+    // Paket 1C (ENT-417): gold is the only coin; no denomination ratio is left to state (until A0: 10 Copper = 1 Silver,
+    // 10 Silver = 1 Gold from rules.currency)
+    assert.equal(r.currency, undefined);
+    has('core.22', 'Avereth has one coin: gold. Every price, fee, wage, bounty, reward and purse is a whole number of gold');
+    has('core.22', 'There are no other coins, no exchange rates, no fractions of a coin and no change; copper and silver are metals, never money.');
     assert.equal(r.checks.difficulty_scores.status, 'proposed');
     assert.equal(r.checks.creature_detection.status, 'proposed');
 });

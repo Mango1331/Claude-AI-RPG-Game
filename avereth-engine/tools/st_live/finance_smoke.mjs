@@ -4,18 +4,18 @@ import assert from 'node:assert/strict';
 export function financeTurns(plan) {
     const wait = text => plan({ type: 'activity', kind: 'wait', what: null, minutes: 1, until: null, quote: text });
     const meet = 'I wait one minute by the roadside.';
-    const pay = 'I leave five copper on the counter for Nell.';
+    const pay = 'I leave 5 gold on the counter for Nell.';
     const after = 'I wait another minute beside Nell.';
-    const travel = 'I leave two copper for Nell, then go to the nearby courtyard.';
+    const travel = 'I leave 2 gold for Nell, then go to the nearby courtyard.';
     const reached = { new: { name: 'nearby courtyard', kind: 'site', parent: 'loc.alderwatch' } };
     return [
         { key: 'finance_meet', player: meet, plan: wait(meet), reply: 'A roadside porter named Nell walks up to Alaric and stops beside him.',
             answer: { expected: {}, deltas: [{ seq: 1, type: 'person.new', ref: 'nell', name: 'Nell', role: 'porter', desc: ['roadside porter'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' }] } },
-        { key: 'finance_card', player: pay, plan: plan({ type: 'pay', to: null, amount_cp: 5, for: null, quote: pay, money: { quote: 'five copper', currency_quote: null }, recipient_quote: 'Nell' }),
+        { key: 'finance_card', player: pay, plan: plan({ type: 'pay', to: null, amount_gold: 5, for: null, quote: pay, money: { quote: '5 gold' }, recipient_quote: 'Nell' }),
             reply: 'Nell waits while Alaric considers the payment. No coins change hands.', answer: { expected: {}, deltas: [] } },
-        { key: 'finance_after', player: after, plan: wait(after), reply: 'Nell acknowledges the five copper already received and waits beside Alaric.', answer: { expected: {}, deltas: [] } },
+        { key: 'finance_after', player: after, plan: wait(after), reply: 'Nell acknowledges the 5 gold already received and waits beside Alaric.', answer: { expected: {}, deltas: [] } },
         { key: 'finance_travel', player: travel, plan: plan(
-            { type: 'pay', to: null, amount_cp: 2, for: null, quote: 'I leave two copper for Nell', money: { quote: 'two copper', currency_quote: null }, recipient_quote: 'Nell' },
+            { type: 'pay', to: null, amount_gold: 2, for: null, quote: 'I leave 2 gold for Nell', money: { quote: '2 gold' }, recipient_quote: 'Nell' },
             { type: 'go', to: { new: 'nearby courtyard' }, quote: 'then go to the nearby courtyard' }),
             reply: 'No further coins change hands. Alaric leaves Nell behind and reaches the nearby courtyard.',
             answer: { expected: { 2: { arrived: true, at: reached, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: reached, with: null, forced_by: null }] } },
@@ -28,7 +28,7 @@ export async function financeSmoke({ page, send, idle, calls, turns, onReload })
     const snapshot = () => page.evaluate(async () => {
         const { foldChat, foldBlock } = await import('/scripts/extensions/third-party/avereth-engine/src/host.js');
         const chat = SillyTavern.getContext().chat, f = foldChat(chat), s = f.state;
-        return { coin: s.entities.pc.sheet.coin_cp, turn: s.turn, blocked: !!foldBlock(f), at: s.scene.at,
+        return { coin: s.entities.pc.sheet.gold, turn: s.turn, blocked: !!foldBlock(f), at: s.scene.at,
             nell: Object.values(s.entities).find(e => e.name === 'Nell')?.id,
             cards: s.decisions.filter(d => d.route === 'free'),
             native: chat.filter(m => m.is_user).flatMap(m => m.extra?.avereth?.events || []).filter(e => e.t === 'transaction.completed' && e.d.native).length,

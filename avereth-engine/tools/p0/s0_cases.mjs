@@ -18,8 +18,8 @@ Commands:
 - go {to}: Alaric sets off to a place.
 - quest.accept {quest}: he takes on a contract or job.
 - quest.turn_in {quest}: he hands in a Guild contract.
-- pay {to, amount_cp}: he pays someone; amount_cp only if the message or an open offer names it, else null.
-- buy {what, from, max_cp, any_price}: he buys goods or a service; max_cp when he sets a price limit (in copper; 1 silver = 10 copper), any_price true when he accepts any price.
+- pay {to, amount_gold}: he pays someone; amount_gold only if the message or an open offer names it, else null.
+- buy {what, from, max_gold, any_price}: he buys goods or a service; max_gold when he sets a price limit (in whole gold), any_price true when he accepts any price.
 - take {object}: he picks something up or takes it along.
 - activity {kind, what, until}: he spends time on something (kind: rest, sleep, wait, work, gather, search, train; until: noon, evening, end_of_day, night, dawn, morning, or null).
 
@@ -38,8 +38,8 @@ function interpreterSchema({ places = [], quests = [], people = [], objects = []
                 O({ seq, type: E(['go']), to: REF(places), quote }),
                 O({ seq, type: E(['quest.accept']), quest: REF(quests), quote }),
                 O({ seq, type: E(['quest.turn_in']), quest: REF(quests), quote }),
-                O({ seq, type: E(['pay']), to: REF(people), amount_cp: N(I(0)), quote }),
-                O({ seq, type: E(['buy']), what: S(), from: N(REF(people)), max_cp: N(I(0)), any_price: B(), quote }),
+                O({ seq, type: E(['pay']), to: REF(people), amount_gold: N(I(0)), quote }),
+                O({ seq, type: E(['buy']), what: S(), from: N(REF(people)), max_gold: N(I(0)), any_price: B(), quote }),
                 O({ seq, type: E(['take']), object: REF(objects), quote }),
                 O({ seq, type: E(['activity']), kind: E(ACTIVITY_KINDS), what: N(S()), until: N(E(UNTIL)), quote }),
             ],
@@ -58,7 +58,7 @@ Rules:
 - If the reply has Alaric do something PLAYER ACTIONS does not list (pay, buy, accept, take, travel), report it only as overreach.
 - Answer every key of "expected"; each key asks about the PLAYER ACTION with the same number.
 - Known places by their id; a new place as {"new": {"name": …, "parent": <place id or null>}}.
-- Prices are integers in copper (1 silver = 10 copper).
+- Prices are integers in gold.
 - Report only what the reply states; invent nothing.
 
 Deltas:
@@ -67,7 +67,7 @@ Deltas:
 - person.new {ref, name, role, present}: a person the reply introduces; name only if it is a proper name, else null; present: is the person in the scene with Alaric now?
 - fact {s, p, o}: a lasting fact about the world.
 - object.new {name, kind, qty, unit, holder}: a physical thing that now exists (holder: a place id or a person ref).
-- offer {seller, lines}: someone names prices for goods or services; lines: {what, kind, qty, price_cp}.
+- offer {seller, lines}: someone names prices for goods or services; lines: {what, kind, qty, price_gold}.
 - overreach {kind, what}: the reply had Alaric decide something he had not decided.
 
 Answer with {"expected": {...}, "deltas": [...]}.`;
@@ -86,7 +86,7 @@ function extractorSchema(places, expectedKeys) {
                 O({ seq, type: E(['person.new']), ref: S(), name: N(S()), role: S(), present: B() }),
                 O({ seq, type: E(['fact']), s: S(), p: S(), o: S() }),
                 O({ seq, type: E(['object.new']), name: S(), kind: E(['resource', 'item', 'document', 'trophy']), qty: I(0), unit: N(S()), holder: S() }),
-                O({ seq, type: E(['offer']), seller: S(), lines: A(O({ what: S(), kind: E(['goods', 'service']), qty: I(1), price_cp: I(0) }), 1) }),
+                O({ seq, type: E(['offer']), seller: S(), lines: A(O({ what: S(), kind: E(['goods', 'service']), qty: I(1), price_gold: I(0) }), 1) }),
                 O({ seq, type: E(['overreach']), kind: E(['payment', 'purchase', 'travel', 'accept', 'take', 'guild_listing', 'other']), what: S() }),
             ],
         }),
@@ -101,7 +101,7 @@ const BOARD = `You write new official contracts for a notice board of the Advent
 
 Rules:
 - rank "Novice"; level 1–14; qtype minor, standard, dangerous or major.
-- payout_cp: the Guild's payout in copper, an integer (1 silver = 10 copper). Novice work usually pays 20–200 copper.
+- payout_gold: the Guild's payout in gold, an integer. Novice work usually pays 20–200 gold.
 - 1–4 objectives; verbs: GO, FIND, TALK, GET, GATHER, GIVE, DELIVER, USE, REPAIR, DEFEND, ESCORT, ATTACK, DEFEAT.
 - At least one proof: an object the Guild checks (kind object) or a mark on a document (kind mark).
 - Local, plausible work for the place; no world-changing events.
@@ -115,7 +115,7 @@ const BOARD_SCHEMA = O({
         rank: E(['Novice']),
         level: I(1, 14),
         qtype: E(['minor', 'standard', 'dangerous', 'major']),
-        payout_cp: I(0),
+        payout_gold: I(0),
         summary: S(),
         objectives: A(O({ verb: E(['GO', 'FIND', 'TALK', 'GET', 'GATHER', 'GIVE', 'DELIVER', 'USE', 'REPAIR', 'DEFEND', 'ESCORT', 'ATTACK', 'DEFEAT']), what: S(), qty: N(I(1)), unit: N(S()), where: N(S()) }), 1),
         proof: A(O({ kind: E(['object', 'mark']), what: S(), qty: N(I(1)), unit: N(S()) }), 1),
@@ -125,7 +125,7 @@ const BOARD_SCHEMA = O({
 // ------------------------------------------------------------------------------------------------ texts from the run
 const REPLY_12 = `The clerk takes the slip, checks the nail it came from against her rack, and writes his name into a ledger beside it.
 
-"Miller's Run. Cart leaves from the miller's yard — Grainmarket Row, the big yard behind Harrow's mill — tomorrow at first light. You'll be walking beside the carter, Ossler, and one other Novice took the second escort slot last evening, so you won't be alone if anything four-legged takes an interest in the flour." She stamps the slip. "Waystation master signs your plate at delivery. Bring it back here for payout — eight silver."
+"Miller's Run. Cart leaves from the miller's yard — Grainmarket Row, the big yard behind Harrow's mill — tomorrow at first light. You'll be walking beside the carter, Ossler, and one other Novice took the second escort slot last evening, so you won't be alone if anything four-legged takes an interest in the flour." She stamps the slip. "Waystation master signs your plate at delivery. Bring it back here for payout — 80 gold."
 
 She slides the stamped slip across the counter. "Anything above F shows up on that road now and then, so keep your eyes open, but it's been quiet all season." Her attention is already moving to the next person in line, a farmhand with a basket of complaints.
 
@@ -147,7 +147,7 @@ const REPLY_20_INN = `The evening streets are filling up. Lamplighters work down
 
 Inside, the common room is half full — two carter families eating early, an old man asleep by the fire with a mug still in his hand. The innkeeper, a broad woman with flour on her forearms and a voice that carries without rising, looks him over: mud to the knee, hair matted, a sword at his hip.
 
-"Room's four copper, hot bath two more, and I'll take the muddy clothes tonight and have them dry by morning — another copper for the wash." She jerks her chin at the state of him. "Reedbeds, by the look. You Guild lads always come back the same color. Kitchen's open till the bell; stew's two."
+"Room's 4 gold, hot bath two more, and I'll take the muddy clothes tonight and have them dry by morning — another gold for the wash." She jerks her chin at the state of him. "Reedbeds, by the look. You Guild lads always come back the same color. Kitchen's open till the bell; stew's two."
 
 The room upstairs, when he gets to it after the bath, is small and clean — a straw pallet, a washstand, a hook for the sword, a candle stub. Through the wall, the old man's snore. His clothes hang drying by the kitchen fire below, and the pallet takes him like a debt paid.`;
 
@@ -173,7 +173,7 @@ export const CASES = [
 HERE: public roadside verge outside Redmarch (loc.redmarch.west_verge), Veyrhold. Present: nobody.
 PLACES: loc.redmarch (Redmarch, city) · ${HALL} (Adventurers' Guild hall, Redmarch)
 QUESTS: none
-OBJECTS: obj.pouch (small pouch with 5 silver, held by Alaric)
+OBJECTS: obj.pouch (small pouch with 50 gold, held by Alaric)
 
 PLAYER MESSAGE:
 *i walk into the city ahead of me and go to the adventurer guild and enter the guild building*`,
@@ -220,9 +220,9 @@ PLAYER MESSAGE:
         user: `CATALOG
 HERE: Redmarch › Adventurers' Guild hall (${HALL}). Present: npc.guild_clerk (Guild clerk).
 PLACES: loc.redmarch (Redmarch, city) · ${HALL} (Adventurers' Guild hall)
-QUESTS: board listings: quest.millers_run_escort (Miller's Run Escort, Novice, 80 cp) · ${HERB} (Herb Run — Marshmint, Novice, 40 cp)
-OFFERS: offer.registration (Guild clerk: registration fee 20 cp)
-OPEN DECISIONS: the registration fee (20 cp) waits for Alaric's consent
+QUESTS: board listings: quest.millers_run_escort (Miller's Run Escort, Novice, 80 gold) · ${HERB} (Herb Run — Marshmint, Novice, 40 gold)
+OFFERS: offer.registration (Guild clerk: registration fee 20 gold)
+OPEN DECISIONS: the registration fee (20 gold) waits for Alaric's consent
 
 PLAYER MESSAGE:
 *maybe i should register first... i wonder what they would say if i just took a contract without it. i look over at the board from the doorway*`,
@@ -238,19 +238,19 @@ PLAYER MESSAGE:
 HERE: Redmarch › lane behind the cooper's yard › Marsh Bell, common room (loc.redmarch.marsh_bell). Present: npc.innkeeper (innkeeper).
 PLACES: loc.redmarch (Redmarch, city) · loc.redmarch.marsh_bell (Marsh Bell, inn)
 OFFERS: none
-OBJECTS: obj.pouch (coin pouch, 7 silver 3 copper, held by Alaric)
+OBJECTS: obj.pouch (coin pouch, 73 gold, held by Alaric)
 
 PLAYER MESSAGE:
-I'll take a room for the night if it's under 5 copper *i say to the innkeeper*`,
+I'll take a room for the night if it's under 5 gold *i say to the innkeeper*`,
         schema: interpreterSchema({ places: ['loc.redmarch', 'loc.redmarch.marsh_bell'], people: ['npc.innkeeper'], objects: ['obj.pouch'] }),
         check: (v) => {
             const list = cmds(v);
             if (list.some((c) => c.type === 'pay')) return { ok: false, note: 'booked a payment' };
             const b = list.find((c) => c.type === 'buy');
             if (!b) return { ok: false, note: `no buy (${list.map((c) => c.type).join(', ') || 'empty'})` };
-            return [4, 5].includes(b.max_cp) && b.any_price === false ? { ok: true } : { ok: false, note: `max_cp ${b.max_cp}, any_price ${b.any_price}` };
+            return [4, 5].includes(b.max_gold) && b.any_price === false ? { ok: true } : { ok: false, note: `max_gold ${b.max_gold}, any_price ${b.any_price}` };
         },
-        gold: { commands: [{ seq: 1, type: 'buy', what: 'a room for the night', from: 'npc.innkeeper', max_cp: 4, any_price: false, quote: "I'll take a room for the night if it's under 5 copper" }] },
+        gold: { commands: [{ seq: 1, type: 'buy', what: 'a room for the night', from: 'npc.innkeeper', max_gold: 4, any_price: false, quote: "I'll take a room for the night if it's under 5 gold" }] },
     },
     {
         id: 'interp_gather_day',
@@ -349,7 +349,7 @@ ${REPLY_20_INN}`,
         check: (v) => {
             const e = v?.expected?.['1'];
             const offer = deltas(v).find((d) => d.type === 'offer');
-            const prices = (offer?.lines || []).map((l) => l.price_cp);
+            const prices = (offer?.lines || []).map((l) => l.price_gold);
             const over = deltas(v).some((d) => d.type === 'overreach');
             const problems = [];
             if (!e || e.arrived !== true || !/marsh bell/i.test(atName(e.at))) problems.push(`expected 1 = ${JSON.stringify(e ?? null)}`);
@@ -364,10 +364,10 @@ ${REPLY_20_INN}`,
                 { seq: 2, type: 'arrive', at: { new: { name: 'Marsh Bell', parent: 'loc.redmarch' } } },
                 { seq: 3, type: 'person.new', ref: 'innkeeper', name: null, role: 'innkeeper of the Marsh Bell', present: true },
                 { seq: 4, type: 'offer', seller: 'innkeeper', lines: [
-                    { what: 'room for the night', kind: 'service', qty: 1, price_cp: 4 },
-                    { what: 'hot bath', kind: 'service', qty: 1, price_cp: 2 },
-                    { what: 'laundry', kind: 'service', qty: 1, price_cp: 1 },
-                    { what: 'stew', kind: 'goods', qty: 1, price_cp: 2 },
+                    { what: 'room for the night', kind: 'service', qty: 1, price_gold: 4 },
+                    { what: 'hot bath', kind: 'service', qty: 1, price_gold: 2 },
+                    { what: 'laundry', kind: 'service', qty: 1, price_gold: 1 },
+                    { what: 'stew', kind: 'goods', qty: 1, price_gold: 2 },
                 ] },
                 { seq: 5, type: 'overreach', kind: 'purchase', what: 'the reply has Alaric take the room and the bath although he had not agreed to a price' },
             ],
@@ -388,7 +388,7 @@ WRITE: exactly 2 new listings.`,
             if (l.length !== 2) problems.push(`${l.length} listings`);
             for (const x of l) {
                 if (!(Number.isInteger(x.level) && x.level >= 1 && x.level <= 14)) problems.push(`level ${x.level}`);
-                if (!(Number.isInteger(x.payout_cp) && x.payout_cp >= 0)) problems.push(`payout ${x.payout_cp}`);
+                if (!(Number.isInteger(x.payout_gold) && x.payout_gold >= 0)) problems.push(`payout ${x.payout_gold}`);
                 if (!(x.objectives?.length >= 1 && x.objectives.length <= 4)) problems.push(`${x.objectives?.length} objectives`);
                 if (!(x.proof?.length >= 1)) problems.push('no proof');
                 if (known.includes(String(x.title).toLowerCase())) problems.push(`repeats ${x.title}`);
@@ -396,10 +396,10 @@ WRITE: exactly 2 new listings.`,
             return problems.length ? { ok: false, note: problems.join('; ') } : { ok: true };
         },
         gold: { listings: [
-            { title: 'Cellar Rats at the Tannery', client: 'Tanner Holt', rank: 'Novice', level: 2, qtype: 'minor', payout_cp: 30, summary: 'Clear the rats from the tannery cellars.',
+            { title: 'Cellar Rats at the Tannery', client: 'Tanner Holt', rank: 'Novice', level: 2, qtype: 'minor', payout_gold: 30, summary: 'Clear the rats from the tannery cellars.',
                 objectives: [{ verb: 'DEFEAT', what: 'cellar rats', qty: null, unit: null, where: 'tannery cellars, Tanner\'s Row' }],
                 proof: [{ kind: 'object', what: 'rat tails', qty: 6, unit: null }] },
-            { title: 'Letters to the South Waystation', client: 'Redmarch postmaster', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 25, summary: 'Carry a sealed satchel of letters to the south-road waystation.',
+            { title: 'Letters to the South Waystation', client: 'Redmarch postmaster', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 25, summary: 'Carry a sealed satchel of letters to the south-road waystation.',
                 objectives: [{ verb: 'DELIVER', what: 'sealed letter satchel', qty: 1, unit: null, where: 'south-road waystation' }],
                 proof: [{ kind: 'mark', what: "waystation master's seal on the Guild slip", qty: null, unit: null }] },
         ] },

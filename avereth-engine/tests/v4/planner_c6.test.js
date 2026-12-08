@@ -67,7 +67,7 @@ const boardCalls = (g) => g.calls.filter((c) => c.purpose === 'board').length;
 const listedOn = (s) => (s.guild.boards[`loc.redmarch|Novice`]?.listings || []).filter((id) => s.quests[id]?.status === 'listed');
 
 const listing = (title, objectives, proof = []) => ({
-    id: `quest.${title.toLowerCase().replace(/[^a-z]+/g, '_')}`, title, client: 'a Redmarch client', rank: 'Novice', level: 2, qtype: 'standard', payout_cp: 60,
+    id: `quest.${title.toLowerCase().replace(/[^a-z]+/g, '_')}`, title, client: 'a Redmarch client', rank: 'Novice', level: 2, qtype: 'standard', payout_gold: 60,
     task: `${title}.`, desired_end_state: `${title}: done.`, objectives, proof,
 });
 const DAY1 = [
@@ -218,7 +218,7 @@ test('7. the boar cull: its slip is the proof and shows READY from the world\'s 
     assert.match(block(g), /proof: the contract slip, its Guild seal showing READY now; no trophies are required/);
     assert.ok(!/verification examples?: 2 tusks/.test(block(g)));
     assert.match(g.planRequest.messages.at(-1).content, /proof: the contract slip, its Guild seal showing READY now/);
-    assert.match(outcomeOf(g).actions[2], /^3\. TURNS IN, when he reaches the Guild hall — .*on actual arrival the Guild pays 120 cp \(1 Gold 2 Silver\)\. The slip's READY seal is the proof: no trophies are handed over/);
+    assert.match(outcomeOf(g).actions[2], /^3\. TURNS IN, when he reaches the Guild hall — .*on actual arrival the Guild pays 120 gold\. The slip's READY seal is the proof: no trophies are handed over/);
     // turned in on arrival with the live reply: paid, the tusk he carries stays his, the slip shows COMPLETED
     const y = await g.reply(fx.turnin.reply, fx.turnin.extract);
     const s = g.state();

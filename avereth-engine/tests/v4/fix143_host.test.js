@@ -8,9 +8,9 @@ import { validateState } from '../../src/validate.js';
 
 const content = await loadProductContent();
 const KEEPER = { seq: 1, type: 'person.new', ref: 'keeper', name: 'Odo', role: 'shopkeeper', desc: ['lean shopkeeper'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' };
-const LINE = (what, price_cp, said, more = {}) => ({ what, kind: 'goods', service: null, qty: 1, price_cp, said, effect: null, teaches: null, equipment: false,
-    phase: 'firm', condition: null, pricing: { basis: 'total', quote: said, currency_quote: null }, ...more });
-const coin = (g) => g.state().entities.pc.sheet.coin_cp;
+const LINE = (what, price_gold, said, more = {}) => ({ what, kind: 'goods', service: null, qty: 1, price_gold, said, effect: null, teaches: null, equipment: false,
+    phase: 'firm', condition: null, pricing: { basis: 'total', quote: said }, ...more });
+const coin = (g) => g.state().entities.pc.sheet.gold;
 const ODO = (g) => Object.keys(g.state().entities).find((id) => g.state().entities[id].name === 'Odo');
 const statuses = (g) => outcomeOf(g).resolutions.map((r) => [r.type, r.status]);
 const open = (g, pred = () => true) => Object.values(g.state().offers).filter((o) => o.status === 'open' && pred(o));
@@ -33,18 +33,18 @@ function reloaded(g) {
 
 // Build .144 (S1): a "yes" in words pays nothing; only his own "#pay <id>" message does, once, and the reload agrees
 test('.143 host proposal (.144): words lapse the card, #pay pays it once; reload is financially exact',async()=>{
- for(const [reply,cp] of [['No, keep it.',0],['Yes.',0],['#pay',5]]){
- const g=await shop();g.contract=false;const before=coin(g),to=ODO(g),m='I leave five copper on the crate for Odo.';
- await say(g,m,{type:'pay',to,amount_cp:5,for:null,quote:m,money:{quote:'five copper',currency_quote:null},recipient_quote:'Odo'});
+ for(const [reply,gold] of [['No, keep it.',0],['Yes.',0],['#pay',5]]){
+ const g=await shop();g.contract=false;const before=coin(g),to=ODO(g),m='I leave 5 gold on the crate for Odo.';
+ await say(g,m,{type:'pay',to,amount_gold:5,for:null,quote:m,money:{quote:'5 gold'},recipient_quote:'Odo'});
  const dec=g.state().decisions.find(d=>d.state==='needs_confirmation');assert.ok(dec);assert.equal(coin(g),before);
  await g.reply('Odo waits.',{expected:{},deltas:[]});
  if(reply==='#pay'){await say(g,`#pay ${dec.id}`);await say(g,`#pay ${dec.id}`);}
- else await say(g,reply,{type:'pay',to,amount_cp:5,for:null,quote:reply,money:null,recipient_quote:null});
- assert.equal(coin(g),before-cp,reply);reloaded(g);
+ else await say(g,reply,{type:'pay',to,amount_gold:5,for:null,quote:reply,money:null,recipient_quote:null});
+ assert.equal(coin(g),before-gold,reply);reloaded(g);
  }
 });
 test('.143 host registration outside the hall creates no cash proposal',async()=>{
- const g=await shop();g.contract=false;const before=coin(g),m='I offer Odo twenty copper for Guild registration.';
- await say(g,m,{type:'pay',to:ODO(g),amount_cp:20,for:'Guild registration',quote:m,money:{quote:'twenty copper',currency_quote:null},recipient_quote:'Odo'});
+ const g=await shop();g.contract=false;const before=coin(g),m='I offer Odo 20 gold for Guild registration.';
+ await say(g,m,{type:'pay',to:ODO(g),amount_gold:20,for:'Guild registration',quote:m,money:{quote:'20 gold'},recipient_quote:'Odo'});
  assert.equal(coin(g),before);assert.equal(g.state().guild.membership,null);assert.equal(g.state().decisions.some(d=>d.kind==='payment'),false);reloaded(g);
 });

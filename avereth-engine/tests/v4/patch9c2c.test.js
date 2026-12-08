@@ -404,7 +404,7 @@ test('9C-2c (7, 8): a Legendary Passive only from an authorized engine source wi
         { t: 'scene.entered', d: { id: npc, band: 'SHORT', cover: 'none' } },
     ]);
     await say(g, '*i ask Velka what the glowing stone is*');
-    await reply(g, '"A Passive Stone, the real thing," Velka says. "Three silver."', [{ seq: 1, type: 'offer', seller: npc, lines: [{ what: 'Passive Stone of Iron Will', kind: 'goods', service: null, qty: 1, price_cp: 30, said: 'Three silver', effect: null, teaches: { source: 'stone', fn: 'guard', tags: ['Defense'], aspects: null } }] }]);
+    await reply(g, '"A Passive Stone, the real thing," Velka says. "30 gold."', [{ seq: 1, type: 'offer', seller: npc, lines: [{ what: 'Passive Stone of Iron Will', kind: 'goods', service: null, qty: 1, price_gold: 30, said: '30 gold', effect: null, teaches: { source: 'stone', fn: 'guard', tags: ['Defense'], aspects: null } }] }]);
     const o = Object.values(g.state().offers).find((x) => x.status === 'open');
     assert.equal(o.lines[0].profile ?? null, null, 'the offer fixes no source');
     await say(g, '*i buy the stone*', { type: 'offer.accept', offer: o.id, lines: null, qty: null, quote: 'i buy the stone' });

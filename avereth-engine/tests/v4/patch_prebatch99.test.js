@@ -44,7 +44,7 @@ const command = (s, cs) => {
 };
 const offerState = () => {
     const s = world(f.purchase).state;
-    s.entities.pc.sheet.coin_cp = 50;
+    s.entities.pc.sheet.gold = 50;
     s.offers['offer.t112.4'].status = 'open';
     // .281 Etappe 5 (ENT-354/360): the fixture's reply bought l2 (room and supper), which is settled now while its other
     // position stays open. The stock re-opened here is fresh, as the engine opens stock (offer.created): both positions
@@ -62,7 +62,7 @@ const accept = {
     type: 'offer.accept',
     offer: 'offer.t112.4',
     lines: ['l2'],
-    quote: 'I buy the corner room for six copper.'
+    quote: 'I buy the corner room for 6 gold.'
 };
 const parse = (s, a) => {
     const cat = extractorCatalog(s, content, {
@@ -80,7 +80,7 @@ const parse = (s, a) => {
 
 test('99 original Run22 i112: one accommodation purchase, with identical event replay', () => {
     const r = world(f.purchase);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, 44);
+    assert.equal(r.state.entities.pc.sheet.gold, 44);
     assert.equal(events(r, 'transaction.completed').length, 1);
     assert.equal(events(r, 'service.granted').length, 1);
     const s = copy(f.purchase.state);
@@ -90,10 +90,10 @@ test('99 original Run22 i112: one accommodation purchase, with identical event r
 });
 test('99 the latest lower limit supersedes an older affordable consent', () => {
     const s = copy(f.purchase.state);
-    s.decisions.find(d => d.id === 'dec.t48.1').max_cp = 4;
+    s.decisions.find(d => d.id === 'dec.t48.1').max_gold = 4;
     const r = world(f.purchase, f.purchase.answers[0], s);
     assert.equal(events(r, 'transaction.completed').length, 0);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, 50);
+    assert.equal(r.state.entities.pc.sheet.gold, 50);
 });
 test('99 manual acceptance does not close a different purchase wish', () => {
     const s = offerState();
@@ -104,7 +104,7 @@ test('99 manual acceptance does not close a different purchase wish', () => {
         seller: s.offers[accept.offer].seller,
         at: s.scene.at,
         turn: 47,
-        max_cp: 100,
+        max_gold: 100,
         qty: null
     });
     const r = command(s, [accept]);
@@ -134,15 +134,15 @@ test('99 a shared word stone is not authority to buy a different stone', () => {
         what: 'Return Stone',
         kind: 'goods',
         qty: 1,
-        price_cp: 6
+        price_gold: 6
     }];
     const r = command(s, [{
         seq: 1,
         type: 'buy',
         what: 'Skill Stone',
         from: o.seller,
-        max_cp: 6,
-        quote: 'I buy a Skill Stone for at most six copper.'
+        max_gold: 6,
+        quote: 'I buy a Skill Stone for at most 6 gold.'
     }]);
     assert.equal(events(r, 'transaction.completed').length, 0);
 });
@@ -155,7 +155,7 @@ test('99 two distinct room services do not consume one another\'s decisions', ()
         seller: s.offers[accept.offer].seller,
         at: s.scene.at,
         turn: 47,
-        max_cp: 8,
+        max_gold: 8,
         qty: null
     }, {
         id: 'suite',
@@ -164,7 +164,7 @@ test('99 two distinct room services do not consume one another\'s decisions', ()
         seller: s.offers[accept.offer].seller,
         at: s.scene.at,
         turn: 48,
-        max_cp: 9,
+        max_gold: 9,
         qty: null
     }];
     s.offers[accept.offer].lines = [{
@@ -173,7 +173,7 @@ test('99 two distinct room services do not consume one another\'s decisions', ()
         kind: 'service',
         service: 'lodging',
         qty: 1,
-        price_cp: 6
+        price_gold: 6
     }];
     const r = command(s, [{
         ...accept,
@@ -624,7 +624,7 @@ test('99 a new explicit buy limit cancels an old pending consent even when the p
         seller: s.offers[accept.offer].seller,
         at: s.scene.at,
         turn: 47,
-        max_cp: 6,
+        max_gold: 6,
         qty: null
     }];
     const r = command(s, [{
@@ -632,8 +632,8 @@ test('99 a new explicit buy limit cancels an old pending consent even when the p
         type: 'buy',
         what: 'corner room for the night and supper',
         from: s.offers[accept.offer].seller,
-        max_cp: 4,
-        quote: 'I buy the corner room for the night and supper only if it costs at most four copper.'
+        max_gold: 4,
+        quote: 'I buy the corner room for the night and supper only if it costs at most 4 gold.'
     }]);
     assert.equal(events(r, 'transaction.completed').length, 0);
     assert.ok(!r.state.decisions.some(d => d.id === 'old'));
@@ -647,7 +647,7 @@ test('99 matching merchandise at two sellers needs a party selection', () => {
         what: 'rope',
         kind: 'goods',
         qty: 1,
-        price_cp: 2
+        price_gold: 2
     }];
     s.entities['npc.other'] = {
         id: 'npc.other',
@@ -665,8 +665,8 @@ test('99 matching merchandise at two sellers needs a party selection', () => {
         seq: 1,
         type: 'buy',
         what: 'rope',
-        max_cp: 3,
-        quote: 'I buy rope for at most three copper.'
+        max_gold: 3,
+        quote: 'I buy rope for at most 3 gold.'
     }]);
     assert.equal(events(r, 'transaction.completed').length, 0);
     assert.equal(r.ctx.resolutions[0].status, 'clarify');

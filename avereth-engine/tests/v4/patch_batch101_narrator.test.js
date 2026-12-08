@@ -4,7 +4,7 @@ import { createNarratorRecovery } from '../../src/v4/narrator_recovery.js';
 import { rec, setRec } from '../../src/host.js';
 function setup() {
     const chat = [{ is_user: true, mes: 'I buy the room.', extra: {} }, { mes: '', extra: {} }];
-    setRec(chat[0], { events: [{ t: 'transaction.completed', d: { cp: 6 } }] });
+    setRec(chat[0], { events: [{ t: 'transaction.completed', d: { gold: 6 } }] });
     setRec(chat[1], { narration: { empty: true }, events: [] });
     const state = { chat, chatId: 'a', epoch: 1, busy: true }, queued = [], calls = [];
     const recovery = createNarratorRecovery({ active: () => state, save: async () => calls.push('save'), generate: async type => calls.push(type), schedule: fn => queued.push(fn) });

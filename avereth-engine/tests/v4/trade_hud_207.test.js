@@ -39,14 +39,14 @@ test('User08 Guild primers use the same panel and prices as local merchant goods
     const manuals=localOffers(hall,clerk).find(o=>o.stock==='manuals');
     assert.equal(manuals.lines.length,5);
     const line=manuals.lines[0], spec={kind:'trade.accept',party:clerk,offer:manuals.id,rows:[{id:line.id,units:1}]};
-    hall.entities.pc.sheet.coin_cp=line.price_cp;
-    assert.equal(tradeDraft(hall,content,spec).selection.total_cp,line.price_cp);
+    hall.entities.pc.sheet.gold=line.price_gold;
+    assert.equal(tradeDraft(hall,content,spec).selection.total_gold,line.price_gold);
     assert.deepEqual(localOffers(state(original),clerk),[]);
     const s=state(original);
     const stock=saleStock(s,content);
     assert.ok(stock.some(o=>o.id==='item.small_pouch'));
     assert.ok(!stock.some(o=>o.id==='obj.guild_plate'));
-    assert.equal(purchaseQuantityLimit(s,{},{qty:2,price_cp:10,evidence:{basis:'unit'}}),2);
+    assert.equal(purchaseQuantityLimit(s,{},{qty:2,price_gold:10,evidence:{basis:'unit'}}),2);
 });
 
 test('an inventory price enquiry cannot turn the same carried template into goods offered for purchase',async()=>{
@@ -72,8 +72,8 @@ test('User08 M61 direct acceptance reproduces the physical sale, purse and origi
     assert.deepEqual(ref,f.expectedEvents.filter(money));
     assert.deepEqual(rec(chat.at(-1)).events.filter(money),ref);
     const after=state(chat);
-    assert.equal(after.entities.pc.sheet.coin_cp,472);
-    assert.equal(before.entities.pc.sheet.coin_cp,120);
+    assert.equal(after.entities.pc.sheet.gold,472);
+    assert.equal(before.entities.pc.sheet.gold,120);
     assert.equal(after.offers[offer].status,'accepted');
     assert.deepEqual(after.objects,state(reference).objects);
     assert.deepEqual(after.rng,state(reference).rng);
@@ -110,7 +110,7 @@ test('M59 mixed price request with the Skill Stone question preserves the actual
     const after=state(chat),reference=state(original);
     assert.deepEqual(after.offers[offer],reference.offers[offer]);
     assert.deepEqual(after.places,reference.places);
-    assert.equal(after.entities.pc.sheet.coin_cp,120);
+    assert.equal(after.entities.pc.sheet.gold,120);
 });
 test('a pure enquiry against the existing 352 cp bid never accepts it, including an Extractor sale claim',async()=>{
     const chat=structuredClone(original);append(chat,ask,'What would you pay for these materials?');
@@ -118,26 +118,26 @@ test('a pure enquiry against the existing 352 cp bid never accepts it, including
     assert.deepEqual(rec(chat[61]).events.filter(money),[]);
     chat.push({mes:'The buyer offers to take the materials for the same price.',is_user:false,extra:{}});
     processReplyAny(chat,62,content,{});
-    const expected=Object.fromEntries(items.map((_,i)=>[i+1,{sold:true,price_cp:352}]));
+    const expected=Object.fromEntries(items.map((_,i)=>[i+1,{sold:true,price_gold:352}]));
     await runExtraction(chat,62,content,async()=>JSON.stringify({scene:'here',expected,deltas:[]}));
     assert.equal(rec(chat[62]).extraction.status,'applied');
-    assert.equal(state(chat).entities.pc.sheet.coin_cp,120);
+    assert.equal(state(chat).entities.pc.sheet.gold,120);
     assert.deepEqual(state(chat).objects,state(original).objects);
     assert.equal(state(chat).offers[offer].status,'open');
 });
 test('a settlement disguised as a gift does not pay for the retained stock; an independent tip can coexist',async()=>{
     const chat=structuredClone(original);append(chat,ask,'Please give me a quote on these.');
     await prepareGenerationAsync(chat,content,{llm:noPlanner});
-    const settlement='The buyer hands him six copper for the risen bones', tip='and adds one copper as a tip for his directions';
+    const settlement='The buyer hands him 6 gold for the risen bones', tip='and adds 1 gold as a tip for his directions';
     chat.push({mes:settlement+', '+tip+'.',is_user:false,extra:{}});
     processReplyAny(chat,62,content,{});
-    const expected=Object.fromEntries(items.map((_,i)=>[i+1,{sold:false,price_cp:null}]));
-    const deltas=[[settlement,6,'six copper','sale price of F-Rank Risen Bones Bone'],[tip,1,'one copper','thanks for directions']].map(([said,cp,quote,why],i)=>({
-        seq:i+1,type:'coin.gift',from:party,cp,why,said,repeat_of:null,phase:'transferred',relation:'independent',money:{quote,currency_quote:null},
+    const expected=Object.fromEntries(items.map((_,i)=>[i+1,{sold:false,price_gold:null}]));
+    const deltas=[[settlement,6,'6 gold','sale price of F-Rank Risen Bones Bone'],[tip,1,'1 gold','thanks for directions']].map(([said,gold,quote,why],i)=>({
+        seq:i+1,type:'coin.gift',from:party,gold,why,said,repeat_of:null,phase:'transferred',relation:'independent',money:{quote},
     }));
     await runExtraction(chat,62,content,async()=>JSON.stringify({scene:'here',expected,deltas}));
     assert.equal(rec(chat[62]).extraction.status,'applied');
-    assert.equal(state(chat).entities.pc.sheet.coin_cp,121);
+    assert.equal(state(chat).entities.pc.sheet.gold,121);
     assert.deepEqual(state(chat).objects,state(original).objects);
     assert.equal(state(chat).offers[offer].status,'open');
 });
@@ -147,19 +147,19 @@ test('renegotiating an existing bid leaves both sides free until a separate expl
     append(chat,{kind:'trade.ask',party,offer},'Can you offer better terms?');
     await prepareGenerationAsync(chat,content,{llm:noPlanner});
     assert.deepEqual(rec(chat[61]).events.filter(money),[]);
-    const said='I offer thirty-six silver for the whole lot.';
+    const said='I offer 360 gold for the whole lot.';
     chat.push({is_user:false,mes:'The hide buyer looks up. “'+said+'”',extra:{}});
     processReplyAny(chat,62,content,{});
-    const bid={...f.bidReport.deltas[0],seq:1,said,price_cp:360,pricing:{basis:'total',quote:'thirty-six silver',currency_quote:null}};
+    const bid={...f.bidReport.deltas[0],seq:1,said,price_gold:360,pricing:{basis:'total',quote:'360 gold'}};
     await runExtraction(chat,62,content,async()=>JSON.stringify({scene:'here',expected:{},deltas:[bid]}));
     assert.equal(rec(chat[62]).extraction.status,'applied');
-    const s=state(chat),counter=localOffers(s,party).find(o=>o.bid && o.price_cp===360);
+    const s=state(chat),counter=localOffers(s,party).find(o=>o.bid && o.price_gold===360);
     assert.ok(counter);
     assert.equal(s.offers[offer].status,'expired');
-    assert.equal(s.entities.pc.sheet.coin_cp,120);assert.deepEqual(s.objects,state(original).objects);
+    assert.equal(s.entities.pc.sheet.gold,120);assert.deepEqual(s.objects,state(original).objects);
     append(chat,{kind:'trade.accept',party,offer:counter.id,rows:counter.lines.map(l=>({id:l.id,units:l.qty}))},'I accept her new bid.');
     await prepareGenerationAsync(chat,content,{llm:noPlanner});
-    assert.equal(state(chat).entities.pc.sheet.coin_cp,480);
+    assert.equal(state(chat).entities.pc.sheet.gold,480);
     assert.equal(state(chat).offers[counter.id].status,'accepted');
 });
 
@@ -172,7 +172,7 @@ test('an extra acceptance from a mixed enquiry planner is refused before any act
 });
 test('stale, ill-priced, wrong-location and incomplete HUD terms have no authority',async()=>{
     const s=state(original),draft=tradeDraft(s,content,accept),sel={id:'a',...draft.selection};
-    for(const change of [{total_cp:351},{direction:'buy'},{party:'pc'},{at:'elsewhere'},{rows:rows.slice(1)},{terms:[]}]) {
+    for(const change of [{total_gold:351},{direction:'buy'},{party:'pc'},{at:'elsewhere'},{rows:rows.slice(1)},{terms:[]}]) {
         assert.equal(validateActionSelection({...sel,...change},s,content).ok,false);
     }
     const other=structuredClone(s);other.scene.at='elsewhere';

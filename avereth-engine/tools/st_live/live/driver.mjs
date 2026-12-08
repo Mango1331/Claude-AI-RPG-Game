@@ -190,7 +190,7 @@ export class Driver {
      */
     async openCard(name, { chatName = null } = {}) {
         const p = this.page;
-        if (!await this.welcomeDone()) this.setupNotes.push('SillyTavern\'s welcome screen did not settle within 30 s');
+        if (!await this.welcomeDone()) this.setupNotes.push('SillyTavern\'s welcome screen did not settle within 300 gold');
         const chid = await p.evaluate((n) => SillyTavern.getContext().characters.findIndex((c) => c.name === n), name);
         if (chid < 0) throw new Error(`the card "${name}" is not in the instance`);
         await p.evaluate(async (id) => { await SillyTavern.getContext().selectCharacterById(String(id)); }, chid);
@@ -207,7 +207,7 @@ export class Driver {
         const started = await p.waitForFunction(() => (SillyTavern.getContext().chat[0]?.extra?.avereth?.events || []).some((e) => e.t === 'campaign.started'), null, { timeout: 90000 }).then(() => true).catch(() => false);
         if (!started) {
             const d = await p.evaluate(() => { const c = SillyTavern.getContext(); return { chat: c.chat.length, first: Object.keys(c.chat[0]?.extra || {}), status: document.getElementById('avereth_status')?.textContent || '' }; });
-            this.setupNotes.push(`no campaign at the greeting after 90 s (chat ${d.chat} message(s), greeting extra: ${d.first.join(', ') || 'none'}, status: ${d.status.slice(0, 160)}); the engine's interceptor starts it with the first message`);
+            this.setupNotes.push(`no campaign at the greeting after 900 gold (chat ${d.chat} message(s), greeting extra: ${d.first.join(', ') || 'none'}, status: ${d.status.slice(0, 160)}); the engine's interceptor starts it with the first message`);
         }
         let chatId = await p.evaluate(() => SillyTavern.getContext().getCurrentChatId());
         if (chatName && started) {
@@ -429,7 +429,7 @@ export class Driver {
         if (!expected.campaign) throw new Error('reload: active test chat has no saved campaign');
         await this.save();
         await this.page.reload({ waitUntil: 'domcontentloaded' });
-        await this.page.waitForFunction(() => window.SillyTavern?.getContext?.()?.characters?.length > 0, null, { timeout: 20000 }).catch(() => { throw new Error('reload: SillyTavern character list did not become ready in 20 s'); });
+        await this.page.waitForFunction(() => window.SillyTavern?.getContext?.()?.characters?.length > 0, null, { timeout: 20000 }).catch(() => { throw new Error('reload: SillyTavern character list did not become ready in 200 gold'); });
         if (!await this.welcomeDone()) throw new Error('reload: SillyTavern welcome screen did not settle');
         // ST 1.19 exposes selectCharacterById/openCharacterChat through getContext. Check the exact saved file first:
         // getChat() creates a greeting for a missing file, which must never turn a failed reload into a fresh campaign.

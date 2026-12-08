@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { fold, applyEvent } from '../../src/state.js';
 import { setRec, rec, foldChat } from '../../src/host.js';
-import { coinFromWords, coinMentions } from '../../src/economy.js';
+import { goldFromWords, goldMentions } from '../../src/economy.js';
 import { applyWorldLegacy as applyWorld } from './finance_legacy.js'; // Build .142: pre-delta-1.13 scripted answers
 import { resolveCommandsLegacy as resolveCommands } from './finance_legacy.js'; // Build .142: pre-cmd-1.8 scripted commands
 import { guardCommands } from '../../src/v4/agency.js';
@@ -32,9 +32,9 @@ function quote(s, lines) {
         { seq: 1, type: 'offer', seller: teacher, lines },
     ] }, s, content), { msg: 90, prose });
 }
-const lesson = { what: 'arcane bolt lesson', kind: 'service', service: 'training', qty: 1, price_cp: 40, said: 'four silver', teaches: null };
-function purchaseState(cp = 50) {
-    const s = before(113); s.offers[offer].lines[0].price_cp = cp;
+const lesson = { what: 'arcane bolt lesson', kind: 'service', service: 'training', qty: 1, price_gold: 40, said: '40 gold', teaches: null };
+function purchaseState(gold = 50) {
+    const s = before(113); s.offers[offer].lines[0].price_gold = gold;
     return s;
 }
 async function act(commands, text, mutate = () => {}) {
@@ -43,48 +43,50 @@ async function act(commands, text, mutate = () => {}) {
     const price = f.cases.price;
     setRec(chat[112], { events: applyWorld(before(112), content, contractValue(price.answer, before(112), content), { msg: 112, prose: price.text }).events });
     // Isolate consumer regressions on the agreed price; the original T56 publication is tested separately.
-    rec(chat[112]).events.find(e => e.t === 'offer.created').d.offer.lines[0].price_cp = 50;
+    rec(chat[112]).events.find(e => e.t === 'offer.created').d.offer.lines[0].price_gold = 50;
     mutate(rec(chat[112]));
     chat[113] = { mes: text, is_user: true, is_system: false, extra: {} };
     const result = await prepareGenerationAsync(chat, content, { type: 'normal', settings: { planner: true }, llm: async () => JSON.stringify({ commands }) });
     return { result, record: rec(chat[113]), state: foldChat(chat).state, chat };
 }
 
-test('Run17 original price evidence reads 50, not 60 copper', () => {
+test('Run17 original price evidence reads 50, not 60 gold', () => {
     const said = f.cases.price.answer.deltas.find(d => d.type === 'offer').lines[0].said;
-    assert.equal(coinFromWords(said, content), 50);
-    assert.deepEqual(coinMentions(said, content), [50]);
+    assert.equal(goldFromWords(said), 50);
+    assert.deepEqual(goldMentions(said), [50]);
 });
 test('Run17 apostrophes inside words never create currency or hide a real price', () => {
     for (const text of ["one's", 'one’s', "1's", "merchant's", "it's"])
-        assert.equal(coinFromWords(text, content), null, text);
-    for (const text of ["It's five silver", 'This one’s five silver', "A merchant's vial costs five silver"])
-        assert.equal(coinFromWords(text, content), 50, text);
+        assert.equal(goldFromWords(text), null, text);
+    for (const text of ["It's 50 gold", 'This one’s 50 gold', "A merchant's vial costs 50 gold"])
+        assert.equal(goldFromWords(text), 50, text);
 });
 test('Run17 numeric currency abbreviations stay supported consistently', () => {
-    for (const text of ['1s', '1 s', 'one silver']) {
-        assert.equal(coinFromWords(text, content), 10);
-        assert.deepEqual(coinMentions(text, content), [10]);
+    for (const text of ['10 gold', '10g', 'ten gold']) {
+        assert.equal(goldFromWords(text), 10);
+        assert.deepEqual(goldMentions(text), [10]);
     }
-    assert.equal(coinFromWords('1g 2s 3cp', content), 123);
+    // Paket 1C (GPT-W-03): the short forms of silver and copper are no gold, and never converted
+    for (const text of ['1s', '1 s', 'one silver', '3cp', '1g 2s 3cp']) assert.equal(goldFromWords(text), null, text);
+    assert.equal(goldFromWords('123 gold'), 123);
 });
 // Build .144 (S2): tradePrice, the second price reader of his acceptance words, is removed (finance simplification
-// §4.2); compound and mixed coin groups stay covered by coinFromWords/coinMentions above and finance_evidence.
+// §4.2); compound and mixed coin groups stay covered by goldFromWords/goldMentions above and finance_evidence.
 test('Run17 original T56 creates the two actual 50/30 prices without a false correction', () => {
     const c = f.cases.price, r = applyWorld(before(c.i), content, contractValue(c.answer, before(c.i), content), { msg: c.i, prose: c.text });
-    assert.deepEqual(r.events.find(e => e.t === 'offer.created').d.offer.lines.map(l => l.price_cp), [50, 30]);
+    assert.deepEqual(r.events.find(e => e.t === 'offer.created').d.offer.lines.map(l => l.price_gold), [50, 30]);
     assert.ok(!r.events.some(e => e.t === 'note' && e.d.kind === 'amount.corrected'));
 });
-// Build .144 (S2): his named price is his explicit agreed_cp (the planner carries it, asked by a hint when it is left
+// Build .144 (S2): his named price is his explicit agreed_gold (the planner carries it, asked by a hint when it is left
 // out); the engine compares it with the stored total and reads no second price from the quote
 test('Run17 (.144) explicit compound consent: an agreed total other than the posted price pays nothing', () => {
-    const c = { ...f.cases.accept.commands[0], quote: "I'll take it for one silver and five copper.", agreed_cp: 15, price_evidence: { basis: 'total', quote: 'one silver and five copper', currency_quote: null } };
+    const c = { ...f.cases.accept.commands[0], quote: "I'll take it for 15 gold.", agreed_gold: 15, price_evidence: { basis: 'total', quote: '15 gold' } };
     assert.equal(money(run(purchaseState(50), [c])).length, 0);
     assert.equal(money(run(purchaseState(15), [c]))[0].d.delta, -15);
-    assert.ok(financeHints([{ ...c, agreed_cp: null, price_evidence: null }], content.rules.currency).length, 'left out, the planner is asked for it');
+    assert.ok(financeHints([{ ...c, agreed_gold: null, price_evidence: null }]).length, 'left out, the planner is asked for it');
 });
-test('Run17 (.144) short-unit consent: the agreed 10 cp is not the posted 50 cp', () => {
-    assert.equal(money(run(purchaseState(50), [{ ...f.cases.accept.commands[0], quote: "I'll take it for 1s.", agreed_cp: 10, price_evidence: { basis: 'total', quote: '1s', currency_quote: null } }])).length, 0);
+test('Run17 (.144) short-unit consent: the agreed 10 gold is not the posted 50 gold', () => {
+    assert.equal(money(run(purchaseState(50), [{ ...f.cases.accept.commands[0], quote: "I'll take it for 10 gold.", agreed_gold: 10, price_evidence: { basis: 'total', quote: '10 gold' } }])).length, 0);
 });
 test('Run17 original purchase then drink resolves after ownership exists, exactly once', async () => {
     const r = await act(f.cases.accept.commands, f.cases.accept.text);
@@ -123,16 +125,16 @@ test('Run17 unrelated, premature and ambiguous new-item uses remain unowned', as
     const use = { seq: 1, type: 'use', object: { new: 'small mana draught vial' }, qty: 1, quote: 'I drink the vial' };
     const alone = await act([use], use.quote);
     assert.equal(alone.state.entities.pc.sheet.mp, 49);
-    const backwards = await act([use, { ...f.cases.accept.commands[0], seq: 2, quote: 'I buy the brew', agreed_cp: null }], 'I drink the vial, then I buy the brew.');
+    const backwards = await act([use, { ...f.cases.accept.commands[0], seq: 2, quote: 'I buy the brew', agreed_gold: null }], 'I drink the vial, then I buy the brew.');
     assert.equal(backwards.state.entities.pc.sheet.mp, 49);
-    const both = await act([{ ...f.cases.accept.commands[0], lines: null, qty: null, agreed_cp: null, quote: 'I buy both brews' }, { ...use, seq: 2 }], 'I buy both brews. I drink the vial.');
+    const both = await act([{ ...f.cases.accept.commands[0], lines: null, qty: null, agreed_gold: null, quote: 'I buy both brews' }, { ...use, seq: 2 }], 'I buy both brews. I drink the vial.');
     assert.equal(both.state.entities.pc.sheet.mp, 49);
     assert.ok(!both.record.events.some(e => e.t === 'object.consumed'));
 });
 test('Run17 guards do not mistake a wish to use the newly bought item for activation', async () => {
     const c = structuredClone(f.cases.accept.commands);
     c[1].quote = "I'd like to use the vial";
-    const r = await act(c, "I'll take your own brew at five silver. I'd like to use the vial.");
+    const r = await act(c, "I'll take your own brew at 50 gold. I'd like to use the vial.");
     assert.equal(r.state.entities.pc.sheet.mp, 49);
 });
 test('Run17 original bundled training is not published as an executable paid lesson', () => {
@@ -152,7 +154,7 @@ test('Run17 a previously published unqualified lesson is refused before payment'
 });
 test('Run17 qualified lessons and separately priced stones remain valid without automatic skill gains', () => {
     const s = before(91); s.entities[teacher].template = 'hedge_mage';
-    const stone = { what: 'Arcane Bolt Skill Stone', kind: 'goods', service: null, qty: 1, price_cp: 10, said: 'one silver',
+    const stone = { what: 'Arcane Bolt Skill Stone', kind: 'goods', service: null, qty: 1, price_gold: 10, said: '10 gold',
         teaches: { source: 'stone', fn: 'bolt', tags: ['Arcane'], aspects: [] } };
     const quoted = quote(s, [lesson, stone]);
     const o = quoted.events.find(e => e.t === 'offer.created').d.offer;

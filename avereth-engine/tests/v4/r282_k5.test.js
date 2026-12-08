@@ -72,7 +72,7 @@ test('NAMENSVETTERN (E9-01/02): two Dole Merrow alike stay one open question unt
 
 test('E1-B (ENT-378, delta-1.21): distinct_from names one or several known people; a new person only when every bearer of the name is excluded, else the question with all of them', async () => {
     // .285 delta-1.22 (Fachplan Reise/Ort/Szene §3.6: optional arrive.realizes/step, expected.approach.at) keeps distinct_from as a list
-    assert.ok(['delta-1.21', 'delta-1.22'].includes(content.deltaVocab.version));
+    assert.ok(['delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1'].includes(content.deltaVocab.version));
     const both = () => world([['npc.tam_weldon', 'Tam Weldon', { at: null }], ['npc.tam_breech', 'Tam Breech', { at: null }]]);
     const TAM = 'A young carter called Tam unhitched his mule by the well.';
     // one of the two excluded: no new person, the correction names both and the one not yet excluded (until .282 the

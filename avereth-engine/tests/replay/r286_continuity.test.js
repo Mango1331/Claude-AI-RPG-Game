@@ -224,9 +224,9 @@ test('D1: a rest or sleep after his granted way to a place of the town is booked
     assert.ok(resolved(waits).includes('activity:refused(arrival pending)'), resolved(waits).join(' '));
     assert.ok(!rested(waits, 'rest'), 'no rest before the arrival');
     // a bed of this message not settled yet (b18-rogue#267: a hammock bought on arrival, its price to be named) keeps it waiting
-    const hammock = await playTurn(before, "*i walk to the east gate and pay one copper for a hammock in the gatehouse loft, then sleep until morning*", 'Alaric went.',
+    const hammock = await playTurn(before, "*i walk to the east gate and pay 1 gold for a hammock in the gatehouse loft, then sleep until morning*", 'Alaric went.',
         { plan: [PLAN([{ seq: 1, type: 'go', to: GATE, quote: 'i walk to the east gate' },
-            { seq: 2, type: 'buy', what: 'a hammock in the gatehouse loft', from: null, qty: null, max_cp: 1, any_price: false, quote: 'pay one copper for a hammock in the gatehouse loft' },
+            { seq: 2, type: 'buy', what: 'a hammock in the gatehouse loft', from: null, qty: null, max_gold: 1, any_price: false, quote: 'pay 1 gold for a hammock in the gatehouse loft' },
             { ...sleep, seq: 3, needs: 2, quote: 'then sleep until morning' }])], extract: [EXTRACT({ scene: null, expected: {}, deltas: [] })] });
     assert.ok(resolved(hammock).some((x) => /^activity:refused/.test(x)), resolved(hammock).join(' '));
     assert.ok(!rested(hammock, 'sleep'), 'no night on an unsettled bed');

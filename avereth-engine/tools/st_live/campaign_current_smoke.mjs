@@ -45,7 +45,7 @@ import { openPane, closePane } from './hub_helpers.mjs';
 // ------------------------------------------------------------------ .281: contract v2 on the board, Regenerate and Edit
 const BOARD277 = JSON.parse(fs.readFileSync(new URL('./campaign277_board.json', import.meta.url), 'utf8'));
 const STONE = 'the old boundary stone';
-const VARIABLE = { family: 'reach', title: 'Is the boundary stone still standing?', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_cp: 20,
+const VARIABLE = { family: 'reach', title: 'Is the boundary stone still standing?', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_gold: 20,
     task: `Walk out to ${STONE} and see whether it still stands.`, desired_end_state: `Someone has been at ${STONE} since the storm.`,
     anchors: [{ key: 'a1', kind: 'site', name: STONE, parent: null, desc: null, scope: null }], objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1' }], partial: null };
 const SPARE = 'Cull the pasture wolves 3';
@@ -61,7 +61,7 @@ const mech = (page, base) => page.evaluate(async (base) => {
     const f = foldChat(c.chat), s = f.state, sh = s.entities.pc.sheet;
     const u = c.chat.findLastIndex((m) => m.is_user), last = c.chat.at(-1);
     return { length: c.chat.length, events: c.chat.reduce((n, m) => n + messageEvents(m).length, 0), errors: (f.errors || []).length, failures: (f.failures || []).length,
-        turn: s.turn, minute: s.clock.minute, at: s.scene.at, hp: sh.hp, mp: sh.mp, coin: sh.coin_cp, xp: sh.xp, memories: (s.memories || []).length,
+        turn: s.turn, minute: s.clock.minute, at: s.scene.at, hp: sh.hp, mp: sh.mp, coin: sh.gold, xp: sh.xp, memories: (s.memories || []).length,
         members: JSON.stringify(Object.fromEntries(Object.entries(s.party?.members || {}).map(([id, m]) => [id, m.mode]))),
         quests: Object.values(s.quests || {}).filter((q) => q.status === 'active').map((q) => q.id).sort().join(),
         verify: globalThis.averethProjection?.verify?.() ?? null,

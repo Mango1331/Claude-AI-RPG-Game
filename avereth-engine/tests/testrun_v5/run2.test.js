@@ -66,8 +66,8 @@ test('turn 8: "Alaric Red" is Alaric: the Guild Rank Novice is his, the assessor
     assert.equal(s.entities.pc.name, 'Alaric');
     assert.ok(knows(s, 'npc.assessor', truth(s, 'pc', 'guild_rank')[0].id), 'learn: the assessor was told');
     assert.match(renderHud(s, content, 'open'), /Guild Rank Novice/);
-    assert.equal(s.entities.pc.sheet.coin_cp, 40);
-    assert.match(T(8).panel, /COIN -1 Silver → 4 Silver · registration fee/);
+    assert.equal(s.entities.pc.sheet.gold, 40);
+    assert.match(T(8).panel, /COIN -10 gold → 40 gold · registration fee/);
 });
 
 test('turn 3: the fact about "lean_guard" is about the Lean Guard, and the next block names him', () => {
@@ -84,7 +84,7 @@ test('without a request, turns 4-7 show NO FACT REPORT and the engine stays at t
 // ------------------------------------------------------------------------------------------------ report requests
 const ANSWERS = {
     // tagged, as asked
-    4: '<avereth>{"coin":[{"cp":-1,"why":"gate toll"}],"learn":[{"who":"Berold","s":"pc","p":"name","o":"Alaric","how":"told","from":"pc"}]}</avereth>',
+    4: '<avereth>{"coin":[{"gold":-1,"why":"gate toll"}],"learn":[{"who":"Berold","s":"pc","p":"name","o":"Alaric","how":"told","from":"pc"}]}</avereth>',
     // no report in the answer: the reply keeps NO FACT REPORT, now saying the request brought none
     5: 'Alaric Red walks on through the arch.',
     // a bare JSON object in a code fence
@@ -109,15 +109,15 @@ test('a reply without a report is marked for a request; the request carries the 
     assert.doesNotMatch(block, /\nLORE:\n/);
     const withoutLore = R(4).context.text.replace(/\n\nLORE:\n[\s\S]*?(?=\n\n(?:RULES \(situational\):|CORRECTIONS \(|RESOLVED THIS TURN|FACT REPORT:))/, '');
     assert.equal(block, withoutLore, 'the same block as the narrator\'s, without lore');
-    assert.match(q.prompt, /^PLAYER'S MESSAGE:\n\*Once its my turn i hand over a copper to pay/);
-    assert.match(q.prompt, /NARRATOR'S REPLY:\n"One copper, one name, one book entry\."/);
+    assert.match(q.prompt, /^PLAYER'S MESSAGE:\n\*Once its my turn i hand over 1 gold to pay/);
+    assert.match(q.prompt, /NARRATOR'S REPLY:\n"1 gold, one name, one book entry\."/);
     assert.doesNotMatch(q.prompt, /<avereth>\{"/);
 });
 
 test('turn 4 answered: the toll and the name count as if the narrator had reported them', () => {
     const t = R(4);
     assert.equal(t.applied.applied, true);
-    assert.equal(t.state.entities.pc.sheet.coin_cp, 49);
+    assert.equal(t.state.entities.pc.sheet.gold, 49);
     assert.ok(knows(t.state, 'npc.berold', PC_NAME_FACT));
     assert.match(t.panel, /REPORT RECOVERED: the reply had no fact report, a separate request supplied it \(9\.0 s\)\./);
     assert.doesNotMatch(t.panel, /NO FACT REPORT/);
@@ -150,7 +150,7 @@ test('turns 6-8 with answers: the Guild hall, the clerk, then the assessor; the 
     const s = R(8).state;
     assert.equal(s.scene.place, "Tidecross guildhall, assessor's room");
     assert.equal(truth(s, 'pc', 'guild_rank')[0]?.o, 'Novice');
-    assert.equal(s.entities.pc.sheet.coin_cp, 39, 'the toll and the fee');
+    assert.equal(s.entities.pc.sheet.gold, 39, 'the toll and the fee');
     assert.deepEqual(foldChat(rec.chat).errors, []);
     for (const t of rec.turns) assert.deepEqual(validateState(t.state, content), [], t.input);
 });

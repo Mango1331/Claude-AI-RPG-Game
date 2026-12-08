@@ -9,8 +9,8 @@ import { prepareGeneration, processReply, foldChat, reportRequest, reportFromAns
 const content = await loadContent();
 const ai = (mes) => ({ is_user: false, is_system: false, mes, swipe_id: 0, swipes: [mes], swipe_info: [{ extra: {} }], extra: {} });
 const user = (mes) => ({ is_user: true, is_system: false, mes, extra: {} });
-const REPORT = { time: 10, place: 'Tidecross fish market', new: [{ ref: 'fishwife', kind: 'npc', desc: ['fishwife'], band: 'SHORT' }], coin: [{ cp: -2, why: 'a skewer of grilled fish' }] };
-const PROSE = 'The fishwife takes two coppers and hands over a skewer, still hissing from the grill.';
+const REPORT = { time: 10, place: 'Tidecross fish market', new: [{ ref: 'fishwife', kind: 'npc', desc: ['fishwife'], band: 'SHORT' }], coin: [{ gold: -2, why: 'a skewer of grilled fish' }] };
+const PROSE = 'The fishwife takes 2 gold and hands over a skewer, still hissing from the grill.';
 
 /** Greeting, a Warrior, and one story message. */
 function started() {
@@ -58,9 +58,9 @@ test('a recovered report counts exactly as if the narrator had written it (same 
     assert.deepEqual(events.slice(0, -1), direct.at(-1).extra.avereth.events);
     assert.deepEqual(foldChat(chat).state, foldChat(direct).state);
     assert.equal(chat[id].mes, PROSE, 'the visible text stays');
-    assert.equal(foldChat(chat).state.entities.pc.sheet.coin_cp, 48);
+    assert.equal(foldChat(chat).state.entities.pc.sheet.gold, 48);
     assert.match(chat[id].extra.display_text, /REPORT RECOVERED: the reply had no fact report, a separate request supplied it \(7\.4 s\)\./);
-    assert.match(chat[id].extra.display_text, /COIN -2 Copper → 4 Silver 8 Copper/);
+    assert.match(chat[id].extra.display_text, /COIN -2 gold → 48 gold/);
     assert.match(chat[id].extra.display_text, /Tidecross fish market/, 'the HUD below the reply follows');
     assert.equal(reportRequest(chat, id, content), null, 'nothing left to ask');
 });
@@ -81,7 +81,7 @@ test('refused: the reply changed meanwhile (swipe, edit, continue); too late onc
     assert.equal(b.chat[b.id].extra.avereth.recovery.late, true);
     assert.match(b.chat[b.id].extra.display_text, /NO FACT REPORT, and the separate request came too late \(75\.0 s\): the next turn had started without it\./);
     assert.doesNotMatch(b.chat[b.id].extra.display_text, /asking for it separately/);
-    assert.equal(foldChat(b.chat).state.entities.pc.sheet.coin_cp, 50);
+    assert.equal(foldChat(b.chat).state.entities.pc.sheet.gold, 50);
 });
 
 test('a reply that wrote tracker blocks keeps the note about them after its report was recovered', () => {
@@ -103,9 +103,9 @@ test('no request for a reply that has its report or answers #system; no answer a
     const r = processReply(chat, chat.length - 1, content, { recover: true });
     assert.equal(r.recover, false);
     assert.equal(reportRequest(chat, chat.length - 1, content), null);
-    chat.push(user('#system how much is a Silver in Copper?'));
+    chat.push(user('#system how much is 10 gold in Gold?'));
     prepareGeneration(chat, content, { type: 'normal' });
-    chat.push(ai('10 Copper.'));
+    chat.push(ai('10 gold.'));
     assert.equal(processReply(chat, chat.length - 1, content, { recover: true }).recover, undefined);
     assert.equal(reportRequest(chat, chat.length - 1, content), null);
     const m = missing();

@@ -66,7 +66,7 @@ test('E10 Party pane (D3): paying a claim asks again in the same row; only "Ja, 
     const s = structuredClone(paid);
     s.party.claims[CLAIM].paid = 0;
     const p = pane(s), pay = p.find(/^Anspruch bezahlen/);
-    assert.match(pay.textContent, /165 cp/);
+    assert.match(pay.textContent, /165 gold/);
     pay.onclick();
     const row = pay.nextElementSibling;
     assert.equal(row?.dataset.partyConfirm, '1');

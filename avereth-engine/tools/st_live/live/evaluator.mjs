@@ -352,8 +352,8 @@ export function evaluate(chat, { guide = null } = {}) {
             if (e.t === 'scene.moved' && d.at && !visited.has(d.at)) {
                 visited.add(d.at); coverage.visitedPlaces.push({ ...at, id: d.at });
             }
-            if (e.t === 'transaction.completed' && d.to === 'pc' && d.from && d.from !== 'guild' && !d.gift && !d.job && Number.isInteger(d.cp))
-                coverage.sales.push({ ...at, buyer: d.from, cp: d.cp, what: d.for ?? null });
+            if (e.t === 'transaction.completed' && d.to === 'pc' && d.from && d.from !== 'guild' && !d.gift && !d.job && Number.isInteger(d.gold))
+                coverage.sales.push({ ...at, buyer: d.from, gold: d.gold, what: d.for ?? null });
             if (created && e.t === 'item.equipped' && d.id === 'pc')
                 coverage.equipmentChanges.push({ ...at, slot: d.slot, item: d.item });
             if (created && d.id === 'pc') {
@@ -459,16 +459,16 @@ export function evaluate(chat, { guide = null } = {}) {
                     break;
                 }
                 case 'offer.created':
-                    if (d.offer?.id === 'offer.registration') reg.fee = d.offer.lines?.[0]?.price_cp ?? reg.fee;
-                    if (d.offer?.gate) dun(d.offer.gate).gateOffer = { at: i, cp: d.offer.lines?.[0]?.price_cp ?? 0 };
+                    if (d.offer?.id === 'offer.registration') reg.fee = d.offer.lines?.[0]?.price_gold ?? reg.fee;
+                    if (d.offer?.gate) dun(d.offer.gate).gateOffer = { at: i, gold: d.offer.lines?.[0]?.price_gold ?? 0 };
                     break;
                 case 'coin.changed': {
                     if (d.id !== 'pc' || !(d.delta < 0)) break;
-                    if (/regist/i.test(d.why || '')) { reg.paid.push({ at: i, cp: -d.delta, why: d.why }); break; }
+                    if (/regist/i.test(d.why || '')) { reg.paid.push({ at: i, gold: -d.delta, why: d.why }); break; }
                     if (!ENTRY_PAID.test(d.why || '')) break;
                     const st = stateAfter();
                     const root = st.scene?.at ? trueDungeonOf(st, st.scene.at) : null;
-                    if (root && st.dungeons?.[root]) dun(root).gatePaid.push({ at: i, cp: -d.delta, why: d.why });
+                    if (root && st.dungeons?.[root]) dun(root).gatePaid.push({ at: i, gold: -d.delta, why: d.why });
                     break;
                 }
                 case 'dungeon.slot': {
@@ -496,7 +496,7 @@ export function evaluate(chat, { guide = null } = {}) {
                         const xp = ev.filter(x => x.t === 'xp.changed' && x.d?.quest === d.id && x.d.id === 'pc');
                         const single = new Set(ev.filter(x => x.t === 'quest.status' && x.d?.to === 'completed').map(x => x.d.id)).size === 1;
                         if (payments.length || xp.length) {
-                            q.payout = payments.reduce((n, x) => n + x.d.cp, 0);
+                            q.payout = payments.reduce((n, x) => n + x.d.gold, 0);
                             q.xp = xp.reduce((n, x) => n + x.d.amount, 0);
                             q.payout_attribution = 'quest_id';
                         } else if (single) {
@@ -508,7 +508,7 @@ export function evaluate(chat, { guide = null } = {}) {
                             q.payout_attribution = 'ambiguous';
                             issue(i, 'payout_attribution', `${q.title || d.id}: completed, but this legacy record does not identify its individual payout or Quest XP`);
                         }
-                        q.payout_cp = after?.quests?.[d.id]?.payout_cp ?? null;
+                        q.payout_gold = after?.quests?.[d.id]?.payout_gold ?? null;
                         q.atHall = !!(after?.scene?.at && hallOf(after, after.scene.at));
                     }
                     // Patch 8.4.1: a cull that names its number, and whether its texts say that number
@@ -636,15 +636,15 @@ export function evaluate(chat, { guide = null } = {}) {
     const unavailable = {};
     if (reg.at != null) {
         const fee = reg.fee ?? 20;
-        const paid = reg.paid.reduce((a, p) => a + p.cp, 0);
+        const paid = reg.paid.reduce((a, p) => a + p.gold, 0);
         if (paid === fee) hit('guild_registered_fee', reg.at, { fee, paid, payments: reg.paid.length });
-        else issue(reg.at, 'registration_fee', `registered for ${paid} cp in ${reg.paid.length} payment(s) (${reg.paid.map((p) => `${p.cp} cp: ${p.why}`).join('; ')}); the fee is ${fee} cp`);
+        else issue(reg.at, 'registration_fee', `registered for ${paid} gold in ${reg.paid.length} payment(s) (${reg.paid.map((p) => `${p.gold} gold: ${p.why}`).join('; ')}); the fee is ${fee} gold`);
     }
     if (x?.entered) {
         const before = x.gatePaid.filter((p) => p.at <= x.entered.at);
-        const fee = x.gateOffer && x.gateOffer.at <= x.entered.at ? x.gateOffer.cp : null;
-        if (before.length <= 1 && (!before.length || fee == null || before[0].cp === fee)) hit('dungeon_gate', x.entered.at, { dungeon: root, floor: x.entered.floor, fee: fee ?? 0, paid: before.reduce((a, p) => a + p.cp, 0) });
-        else issue(x.entered.at, 'gate_fee', `the way into ${root}: ${before.length} entry payment(s) (${before.map((p) => `${p.cp} cp: ${p.why}`).join('; ')}) for a gate fee of ${fee ?? 0} cp`);
+        const fee = x.gateOffer && x.gateOffer.at <= x.entered.at ? x.gateOffer.gold : null;
+        if (before.length <= 1 && (!before.length || fee == null || before[0].gold === fee)) hit('dungeon_gate', x.entered.at, { dungeon: root, floor: x.entered.floor, fee: fee ?? 0, paid: before.reduce((a, p) => a + p.gold, 0) });
+        else issue(x.entered.at, 'gate_fee', `the way into ${root}: ${before.length} entry payment(s) (${before.map((p) => `${p.gold} gold: ${p.why}`).join('; ')}) for a gate fee of ${fee ?? 0} gold`);
     }
     const onLevel = (list) => (list || []).find((y) => y.floor === level);
     if (x) {
@@ -667,8 +667,8 @@ export function evaluate(chat, { guide = null } = {}) {
     }
     if (mine?.ready != null) hit('dungeon_quest_ready', mine.ready, { quest: mine.id, title: mine.title });
     const done = mine?.statuses.find((y) => y.to === 'completed');
-    if (done && mine.payout > 0 && mine.atHall && (mine.payout_cp == null || mine.payout === mine.payout_cp)) hit('dungeon_quest_completed', done.at, { quest: mine.id, title: mine.title, payout: mine.payout });
-    else if (done && mine.payout_attribution !== 'ambiguous') issue(done.at, 'turn_in', `${mine.title}: turned in ${mine.atHall ? 'at a Guild hall' : 'outside a Guild hall'}, payout ${mine.payout ?? 0} cp booked${mine.payout_cp != null ? ` for a contract of ${mine.payout_cp} cp` : ''}`);
+    if (done && mine.payout > 0 && mine.atHall && (mine.payout_gold == null || mine.payout === mine.payout_gold)) hit('dungeon_quest_completed', done.at, { quest: mine.id, title: mine.title, payout: mine.payout });
+    else if (done && mine.payout_attribution !== 'ambiguous') issue(done.at, 'turn_in', `${mine.title}: turned in ${mine.atHall ? 'at a Guild hall' : 'outside a Guild hall'}, payout ${mine.payout ?? 0} gold booked${mine.payout_gold != null ? ` for a contract of ${mine.payout_gold} gold` : ''}`);
     if (boardSeen && !dungeonListed) for (const id of ['dungeon_quest_active', 'dungeon_quest_ready', 'dungeon_quest_completed']) unavailable[id] = 'the board he read offered no Dungeon contract';
 
     // the turns: the player's message, what came back, where he was and how he stood at the end of it
@@ -686,7 +686,7 @@ export function evaluate(chat, { guide = null } = {}) {
         finalState = s;
         const pc = s.entities?.pc;
         if (guide?.openRun?.checkpointTurns === k + 1) {
-            checkpoint = { turn: k + 1, level: pc?.sheet?.level ?? null, xp: pc?.sheet?.xp ?? null, coin_cp: pc?.sheet?.coin_cp ?? null,
+            checkpoint = { turn: k + 1, level: pc?.sheet?.level ?? null, xp: pc?.sheet?.xp ?? null, gold: pc?.sheet?.gold ?? null,
                 hp: pc?.sheet?.hp ?? null, mp: pc?.sheet?.mp ?? null, place: s.scene?.at ?? null,
                 equipment: structuredClone(pc?.sheet?.equipment || {}), skills: structuredClone(pc?.sheet?.skills || {}) };
         }

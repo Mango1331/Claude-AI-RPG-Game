@@ -5,7 +5,7 @@ import { scenarioGuide } from '../../tools/st_live/live/scenarios.mjs';
 import { playerSystemPrompt, llmPlayer } from '../../tools/st_live/live/players.mjs';
 for(const cls of ['warrior','mage','rogue'])test(`${cls} checks both gear types with reserve and no shopping loops`,()=>{
  const text=playerSystemPrompt(scenarioGuide(loadGuide('current_test'),`guild-${cls}`),{username:'Alaric'});
- assert.match(text,/required preparation/);assert.match(text,/100 copper/);assert.match(text,/20 copper/);assert.match(text,/never loop/);
+ assert.match(text,/required preparation/);assert.match(text,/100 gold/);assert.match(text,/20 gold/);assert.match(text,/never loop/);
  if(cls==='mage'){assert.match(text,/staffmaker|wandmaker/);assert.match(text,/light armour|light armor/);assert.match(text,/separate/);}
  if(cls==='rogue'){assert.match(text,/light weapons/);assert.match(text,/light armour|light armor/);}
  assert.ok(text.length<8500);
@@ -29,11 +29,11 @@ for (const cls of ['mage', 'rogue']) test(`${cls} preparation survives full, sho
             }] }) };
         },
     });
-    assert.equal((await player.decide({ messages: [], hud: 'Town; 200 cp', toasts: [] }, { turn: 10, maxTurns: 1000 })).message, message);
+    assert.equal((await player.decide({ messages: [], hud: 'Town; 200 gold', toasts: [] }, { turn: 10, maxTurns: 1000 })).message, message);
     assert.equal(requests.length, 3);
     for (const r of requests) {
         assert.match(r.messages[0].content, /required preparation/);
-        assert.match(r.messages.at(-1).content, /GEAR PRIORITY.*20 cp/);
+        assert.match(r.messages.at(-1).content, /GEAR PRIORITY.*20 gold/);
         assert.match(r.messages.at(-1).content, cls === 'mage' ? /focus\/staff/ : /light weapons/);
     }
 });

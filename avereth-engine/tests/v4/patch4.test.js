@@ -229,7 +229,7 @@ test('patch 4 (16, 17, 18): his flight from two wolves in melee is one escape ro
 // ------------------------------------------------------------------------------------------------ rewards
 test('patch 4 (21, 22, 23): a group fight pays each kill once, loots each body once, and the contract counts the kills, not the one that ran', async () => {
     const g = await pack();
-    inject(g, [{ t: 'quest.set', d: { quest: { id: 'quest.wolves', title: 'Wolves at the Quarry', kind: 'guild_contract', status: 'active', rank: 'Novice', level: 1, payout_cp: 120, objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'wolves', qty: 4, status: 'open' }], proof: [], details: [], notes: [], history: [{ turn: 1, minute: 0, status: 'active' }], source: {} } } }]);
+    inject(g, [{ t: 'quest.set', d: { quest: { id: 'quest.wolves', title: 'Wolves at the Quarry', kind: 'guild_contract', status: 'active', rank: 'Novice', level: 1, payout_gold: 120, objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'wolves', qty: 4, status: 'open' }], proof: [], details: [], notes: [], history: [{ turn: 1, minute: 0, status: 'active' }], source: {} } } }]);
     const xp0 = cumulativeXp(g.state().entities.pc.sheet, content);
     await say(g, '*i wait and watch*');
     await g.reply('Three wolves come at him; the fourth hangs back.', rush({ [W[0]]: 'ENGAGED', [W[1]]: 'SHORT', [W[2]]: 'LONG' }, [W[0], W[1], W[2]]));

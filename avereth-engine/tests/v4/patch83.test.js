@@ -49,7 +49,7 @@ const NEED = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, day: 1, hav
 /** The live board of #11 (its five listings as the generator wrote them, numbers as booked) booked again on its state. */
 function liveBoard(s = structuredClone(foldChat(fx.messages, 11).state)) {
     const listings = rec(fx.messages[11]).events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest)
-        .map((q) => ({ title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_cp: q.payout_cp, task: q.task, desired_end_state: q.desired_end_state, objectives: q.objectives.map(({ id, status, ...o }) => o), proof: q.proof.map(({ id, ...p }) => p) }));
+        .map((q) => ({ title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_gold: q.payout_gold, task: q.task, desired_end_state: q.desired_end_state, objectives: q.objectives.map(({ id, status, ...o }) => o), proof: q.proof.map(({ id, ...p }) => p) }));
     return book(s, listings);
 }
 function book(s, listings) {
@@ -226,7 +226,7 @@ test('8.3 cull 2: one rule for the number asked and the kills counted: every foe
     assert.equal(goalText(s, content, q), ' — 2/2 defeated');
     // the guardian, by its own name: asked twice, the level holds him once (a cull of its level 1, named in the task;
     // an objective of one on "level 1" would be a clearance)
-    const warden = { title: 'Put Down the Gallery Warden', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 2, qtype: 'standard', payout_cp: 120, task: 'Put down the Gallery Warden on level 1 of the Old Crown Catacombs.', desired_end_state: 'The Gallery Warden of the Old Crown Catacombs is destroyed.', objectives: [{ verb: 'DEFEAT', what: 'the Gallery Warden', qty: 2, unit: null, where: 'the Old Crown Catacombs' }], proof: [] };
+    const warden = { title: 'Put Down the Gallery Warden', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 2, qtype: 'standard', payout_gold: 120, task: 'Put down the Gallery Warden on level 1 of the Old Crown Catacombs.', desired_end_state: 'The Gallery Warden of the Old Crown Catacombs is destroyed.', objectives: [{ verb: 'DEFEAT', what: 'the Gallery Warden', qty: 2, unit: null, where: 'the Old Crown Catacombs' }], proof: [] };
     const w = book(structuredClone(foldChat(fx.messages, 11).state), [warden]).quests[0];
     assert.equal(w.objectives[0].qty, 1, 'one guardian on level 1');
     assert.equal(w.clear, undefined);
@@ -274,7 +274,7 @@ test('8.3 cull 4: the board reads the cycle the Dungeon holds at the time: after
 // ------------------------------------------------------------------------------------------------ C. cull or clear
 test('8.3 clear 1: a clearance of level 1 (no number) stays a Floor-Clear (quest.clear, its own end state, "Clear … level 1", turn-in by the level\'s state); a cull of the same level keeps its number and is turned in by its count; the generator is told one or the other', () => {
     const s = structuredClone(foldChat(fx.messages, 11).state);
-    const base = { client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 2, qtype: 'standard', payout_cp: 120, proof: [] };
+    const base = { client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 2, qtype: 'standard', payout_gold: 120, proof: [] };
     const clearL = { ...base, title: 'Clear the Upper Galleries', task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is cleared of the restless dead.', objectives: [{ verb: 'DEFEAT', what: 'the restless dead', qty: null, unit: null, where: 'level 1 of the Old Crown Catacombs' }] };
     const cullL = { ...base, title: 'Thin the Restless Skeletons', task: 'Cull the restless skeletons of level 1 of the Old Crown Catacombs.', desired_end_state: 'Three restless skeletons destroyed.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: 3, unit: null, where: 'level 1 of the Old Crown Catacombs' }] };
     // one Dungeon job on a board (Patch 7): each on its own board. "The restless dead" names no kind the level holds:

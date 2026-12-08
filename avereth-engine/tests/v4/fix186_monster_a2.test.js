@@ -19,7 +19,7 @@ const FIGHTS = Array.from({ length: 16 }, (_, i) => `enc.t${i + 1}`);
 const gearOf = (species, anchor, more = {}, s = { entities: {}, dungeons: {} }) => creatureGear(s, content, { id: more.id || 'mon.x', species, ...more }, A(anchor));
 /** A dead foe with this profile, looted in one fight. */
 function loot(foeProfile, { enc = 'enc.t9', species = 'goblin scout', anchor = 'goblin', id = 'mon.x' } = {}) {
-    const s = { turn: 9, entities: { pc: { id: 'pc', kind: 'pc', sheet: { coin_cp: 0, inventory: {}, equipment: {} } },
+    const s = { turn: 9, entities: { pc: { id: 'pc', kind: 'pc', sheet: { gold: 0, inventory: {}, equipment: {} } },
         [id]: { id, status: 'dead', kind: 'creature', species, descriptors: [], traits: '', anchor, profile: { anchor, rank: 'F', level: 1, attack: { name: 'x' }, ...foeProfile } } }, objects: {}, scene: { present: ['pc'] } };
     return lootEvents(s, content, { id: enc, combatants: { pc: { id: 'pc', current: { hp: 20 } }, [id]: { id, current: { hp: 0 } } } });
 }

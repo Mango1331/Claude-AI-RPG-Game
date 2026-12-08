@@ -95,13 +95,13 @@ test('hard facts (destroyed, dead) change only with a stated cause', () => {
 test('coin, items and quests stay consistent', () => {
     const g = ready();
     g.input('"Here is your coin for the room, and take these arrows."');
-    const r = g.reply({ coin: [{ who: 'pc', cp: -60, why: 'room' }], items: [{ from: 'pc', to: 'innkeeper', item: 'standard_arrow', qty: 25 }], quests: [{ title: 'Lost Ring', status: 'completed' }] });
-    assert.match(reasons(r), /insufficient coin/);
+    const r = g.reply({ coin: [{ who: 'pc', gold: -60, why: 'room' }], items: [{ from: 'pc', to: 'innkeeper', item: 'standard_arrow', qty: 25 }], quests: [{ title: 'Lost Ring', status: 'completed' }] });
+    assert.match(reasons(r), /insufficient gold \(50 gold, needs 60 gold\)/); // Paket 1C: whole gold (until A0: insufficient coin)
     assert.match(reasons(r), /does not carry 25/);
     assert.match(reasons(r), /never offered/);
     g.input('"Fine, I pay the toll. And I\'ll take the job."');
-    g.reply({ coin: [{ cp: -10, why: 'toll' }], quests: [{ title: 'Lost Ring', status: 'active', giver: 'Mara', level: 1, type: 'minor' }] });
-    assert.equal(g.state.entities.pc.sheet.coin_cp, 40);
+    g.reply({ coin: [{ gold: -10, why: 'toll' }], quests: [{ title: 'Lost Ring', status: 'active', giver: 'Mara', level: 1, type: 'minor' }] });
+    assert.equal(g.state.entities.pc.sheet.gold, 40);
     g.reply({ quests: [{ title: 'Lost Ring', status: 'failed' }] });
     const r2 = g.reply({ quests: [{ title: 'Lost Ring', status: 'completed' }] });
     assert.match(reasons(r2), /already failed/);
@@ -143,14 +143,14 @@ test('combat commitment by an NPC is fixed at once (Initiative, Turn order); the
 
 test('Quest XP (Core #25): locked when offered, awarded once on completion through the Level-up loop', () => {
     const g = ready();
-    g.reply({ quests: [{ title: 'Rats in the Cellar', status: 'offered', giver: 'innkeeper', level: 3, type: 'minor', reward: '5 silver' }] });
+    g.reply({ quests: [{ title: 'Rats in the Cellar', status: 'offered', giver: 'innkeeper', level: 3, type: 'minor', reward: '50 gold' }] });
     g.input('"Deal, I\'ll do it."');
-    g.reply({ quests: [{ title: 'Rats in the Cellar', status: 'active', level: 9, type: 'major', reward: '4 silver' }] });
+    g.reply({ quests: [{ title: 'Rats in the Cellar', status: 'active', level: 9, type: 'major', reward: '40 gold' }] });
     const q = g.state.quests['quest.rats_in_the_cellar'];
     assert.deepEqual([q.rec_level, q.qtype], [3, 'minor'], 'rewards cannot be inflated after the offer');
     // the posted reward stays as posted (live run 24.09. 23:23: 5 silver on the board, "four" at the hand-in)
-    assert.equal(q.reward, '5 silver');
-    assert.match(g.context().text, /Quest \(active\): Rats in the Cellar — from [^\n]* — reward: 5 silver/);
+    assert.equal(q.reward, '50 gold');
+    assert.match(g.context().text, /Quest \(active\): Rats in the Cellar — from [^\n]* — reward: 50 gold/);
     // Quest Base XP = Recommended Level × quest_base_per_level (10 until 4.0.8, 15 since the live test 30.09.)
     const Q = content.rules.xp.quest_base_per_level;
     const rats = Math.round(3 * Q * 1.5) * content.rules.xp.reward_multiplier; // minor x1.5: 45 then, 68 now
@@ -176,16 +176,16 @@ test('Quest XP (Core #25): locked when offered, awarded once on completion throu
 test('a reply without a report: the next report may still record what the player decided in that turn (Testrun 3)', () => {
     const g = ready();
     g.reply({ quests: [{ title: 'Cellar Rats', status: 'offered', giver: 'innkeeper', level: 1, type: 'minor' }] });
-    g.input('"I\'ll take the job." *I pay the innkeeper two copper for a candle.*');
+    g.input('"I\'ll take the job." *I pay the innkeeper 2 gold for a candle.*');
     const miss = g.reply('The innkeeper nods and hands over a stub of candle.'); // no fact report
     assert.equal(miss.report_error, 'no <avereth> report');
     assert.match(miss.corrections.join(' '), /Write it right after the story text;/);
     g.input('I head for the cellar door.');
-    const r = g.reply({ quests: [{ title: 'Cellar Rats', status: 'active' }], coin: [{ who: 'pc', cp: -2, why: 'candle' }] });
+    const r = g.reply({ quests: [{ title: 'Cellar Rats', status: 'active' }], coin: [{ who: 'pc', gold: -2, why: 'candle' }] });
     assert.deepEqual(r.rejected, [], 'accepting and paying were the player\'s decisions one message earlier');
     assert.equal(g.state.quests['quest.cellar_rats'].status, 'active');
     g.input('I look around the cellar.');
-    assert.match(reasons(g.reply({ coin: [{ who: 'pc', cp: -3, why: 'more candles' }] })), /PLAYER OWNERSHIP: spending coin/, 'only the turn without a report carries over');
+    assert.match(reasons(g.reply({ coin: [{ who: 'pc', gold: -3, why: 'more candles' }] })), /PLAYER OWNERSHIP: spending coin/, 'only the turn without a report carries over');
 });
 
 test('names in refs, full names, bare combat names and people placed again (Testrun 3 report shapes)', () => {
@@ -217,7 +217,7 @@ test('Guild contracts carry a Quest Rank; the hidden XP level must lie in that r
     assert.equal(g.state.quests['quest.cellar_rats'].rank, 'Novice');
     assert.match(reasons(g.reply({ quests: [{ title: 'Wyvern Nest', status: 'offered', level: 20, type: 'dangerous', rank: 'Novice' }] })),
         /^quest "Wyvern Nest": a Novice contract's level lies in 1-14 \(Power Rank F\); reported level 20/);
-    assert.match(reasons(g.reply({ quests: [{ title: 'Odd Job', status: 'offered', level: 2, type: 'minor', rank: 'Copper' }] })), /is not a Guild Quest Rank/);
+    assert.match(reasons(g.reply({ quests: [{ title: 'Odd Job', status: 'offered', level: 2, type: 'minor', rank: 'Gold' }] })), /is not a Guild Quest Rank/);
     assert.deepEqual(g.reply({ quests: [{ title: 'Border Patrol', status: 'offered', level: 17, type: 'standard', rank: 'Proven' }] }).rejected, []);
     assert.deepEqual(g.reply({ quests: [{ title: 'Private Errand', status: 'offered', level: 1, type: 'minor' }] }).rejected, [], 'work outside the Guild has no rank');
     g.input('"I\'ll take the rat job."');
@@ -231,7 +231,7 @@ test('Guild contracts carry a Quest Rank; the hidden XP level must lie in that r
 
 test('money is never an item (Testrun 4: three silver came as an item and as coin); unknown items keep their name', () => {
     const g = ready();
-    for (const item of ['silver', '3 silver', 'copper coins', 'gold', 'coins']) {
+    for (const item of ['silver', '30 gold', 'gold coins', 'gold', 'coins']) {
         assert.match(reasons(g.reply({ items: [{ item, qty: 3, from: 'guard', to: 'pc' }] })), /money is not an item/, item);
     }
     g.reply({ items: [{ item: 'Guild registration tag (lead, stamped, numbered)', qty: 1, to: 'pc', why: 'registration' }] });
@@ -385,7 +385,7 @@ test('a place that is only the city names no spot: the spot a report names is wh
 test('a quest rank given as a number is the Quest Rank of the quest\'s level; the quest is kept and taken later offered → active (live run 27.09. 02:30)', () => {
     const g = ready();
     const r = g.reply({ quests: [
-        { title: 'Rats — Cellar of the Blue Ox Tavern', status: 'offered', giver: 'Blue Ox Tavern', reward: '4 silver and a hot meal', level: 1, type: 'minor', rank: 1 },
+        { title: 'Rats — Cellar of the Blue Ox Tavern', status: 'offered', giver: 'Blue Ox Tavern', reward: '40 gold and a hot meal', level: 1, type: 'minor', rank: 1 },
         { title: 'Wormhole Delve', status: 'offered', level: 2, type: 'standard', rank: '1' },
         { title: 'Border Patrol', status: 'offered', level: 17, type: 'standard', rank: 2 },
     ] });
@@ -393,11 +393,11 @@ test('a quest rank given as a number is the Quest Rank of the quest\'s level; th
     assert.deepEqual(Object.values(g.state.quests).map((q) => [q.title, q.rank]), [['Rats — Cellar of the Blue Ox Tavern', 'Novice'], ['Wormhole Delve', 'Novice'], ['Border Patrol', 'Proven']]);
     assert.ok(r.accepted.includes('quest Border Patrol: offered (rank 2: Proven, by its level)'));
     // a rank that is neither a rank name nor a number is still refused
-    assert.match(reasons(g.reply({ quests: [{ title: 'Odd Job', status: 'offered', level: 2, type: 'minor', rank: 'Copper' }] })), /is not a Guild Quest Rank/);
+    assert.match(reasons(g.reply({ quests: [{ title: 'Odd Job', status: 'offered', level: 2, type: 'minor', rank: 'Gold' }] })), /is not a Guild Quest Rank/);
     g.input('*I take the Rats quest and go to the front desk*');
     g.reply({ quests: [{ title: 'Rats — Cellar of the Blue Ox Tavern', status: 'active', rank: 'Novice', level: 1, type: 'minor' }] });
     const q = g.state.quests['quest.rats_cellar_of_the_blue_ox_tavern'];
-    assert.deepEqual([q.status, q.history.map((h) => h.status), q.reward], ['active', ['offered', 'active'], '4 silver and a hot meal']);
+    assert.deepEqual([q.status, q.history.map((h) => h.status), q.reward], ['active', ['offered', 'active'], '40 gold and a hot meal']);
 });
 
 test('a creature the report could not create names nothing: a fact about it keeps its words (live run 27.09. 02:30: mon.cellar_gnawer_pups)', () => {
@@ -412,7 +412,7 @@ test('a creature the report could not create names nothing: a fact about it keep
 // Live run 27.09.2026 04:11: the wolf contract of Millbrook Hamlet was reported completed in the hamlet, the reeve's
 // signature still to come, and its "8 silver" were paid there as 800 Copper. A Guild contract (a quest with a Quest Rank)
 // is taken at the Guild and completed only at a Guild front desk, where the engine pays its posted reward.
-const WOLF_BOARD = { title: 'Wolf Problem — Millbrook Hamlet', status: 'offered', giver: 'Millbrook Hamlet', reward: '8 silver on proof of at least two wolves', level: 1, type: 'standard', rank: 'Novice' };
+const WOLF_BOARD = { title: 'Wolf Problem — Millbrook Hamlet', status: 'offered', giver: 'Millbrook Hamlet', reward: '80 gold on proof of at least two wolves', level: 1, type: 'standard', rank: 'Novice' };
 const WOLF_XP = questXp(WOLF_BOARD.level, WOLF_BOARD.type, content); // Core #25: 20 until 4.0.8, 30 since the live test 30.09.
 const MINOR_XP = questXp(1, 'minor', content); // a Level-1 minor contract: 15 until 4.0.8, 23 since
 
@@ -426,28 +426,28 @@ test('a Guild contract is completed only at a Guild front desk, where the engine
     g.reply({ location: 'Millbrook Hamlet' });
     // in the hamlet: reported completed, the reeve pays; the contract stays active, the proof is kept, the coin is not booked
     g.input('*I show the reeve the heads and ask for his signature*');
-    const r = g.reply({ quests: [{ title: 'Wolf Problem', status: 'completed', note: 'the reeve signed the proof' }], coin: [{ cp: 800, why: 'the reeve pays out' }], items: [{ item: 'signed proof', qty: 1, to: 'pc', why: 'the reeve signed it' }] });
+    const r = g.reply({ quests: [{ title: 'Wolf Problem', status: 'completed', note: 'the reeve signed the proof' }], coin: [{ gold: 800, why: 'the reeve pays out' }], items: [{ item: 'signed proof', qty: 1, to: 'pc', why: 'the reeve signed it' }] });
     assert.ok(r.accepted.includes('quest Wolf Problem — Millbrook Hamlet: active (turned in only at a Guild front desk)'));
     assert.ok(r.accepted.includes('item signed proof ×1 to pc'));
-    assert.equal(reasons(r), 'the reward of the Guild contract "Wolf Problem — Millbrook Hamlet" is paid by the Guild when Alaric turns it in at a Guild front desk: the engine books the posted 8 Silver then, so no coin is reported for it');
+    assert.equal(reasons(r), 'the reward of the Guild contract "Wolf Problem — Millbrook Hamlet" is paid by the Guild when Alaric turns it in at a Guild front desk: the engine books the posted 80 gold then, so no coin is reported for it');
     assert.match(r.corrections.join('\n'), /quest "Wolf Problem — Millbrook Hamlet" stays active: a Guild contract is completed only when Alaric turns it in at a Guild front desk/);
     const wolf = () => g.state.quests['quest.wolf_problem_millbrook_hamlet'];
     const pc = () => g.state.entities.pc.sheet;
-    assert.deepEqual([wolf().status, wolf().notes.at(-1), cumulativeXp(pc(), content), pc().coin_cp], ['active', 'the reeve signed the proof', 0, 50]);
+    assert.deepEqual([wolf().status, wolf().notes.at(-1), cumulativeXp(pc(), content), pc().gold], ['active', 'the reeve signed the proof', 0, 50]);
     // what he earns otherwise is his; coin that names the contract is its reward, whenever it comes
     g.input('*I sell a wolf pelt to the tanner*');
-    assert.deepEqual(g.reply({ coin: [{ cp: 30, why: 'wolf pelt sold to the tanner' }] }).rejected, []);
-    assert.match(reasons(g.reply({ coin: [{ cp: 80, why: 'bounty for the Wolf Problem, as posted' }] })), /^the reward of the Guild contract "Wolf Problem — Millbrook Hamlet" is paid by the Guild/);
-    // turned in at the Guild of Tidecross: completed, the posted 8 silver instead of the report's coin, its Quest XP
+    assert.deepEqual(g.reply({ coin: [{ gold: 30, why: 'wolf pelt sold to the tanner' }] }).rejected, []);
+    assert.match(reasons(g.reply({ coin: [{ gold: 80, why: 'bounty for the Wolf Problem, as posted' }] })), /^the reward of the Guild contract "Wolf Problem — Millbrook Hamlet" is paid by the Guild/);
+    // turned in at the Guild of Tidecross: completed, the posted 80 gold instead of the report's coin, its Quest XP
     g.input('*I walk back to Tidecross and turn in the Wolf Problem quest at the Guild front desk*');
-    const t = g.reply({ location: 'Tidecross', place: "Adventurers' Guild hall, front desk", quests: [{ title: 'Wolf Problem', status: 'completed' }], coin: [{ cp: 80, why: 'payout from the clerk' }] });
-    assert.deepEqual(t.accepted.filter((a) => /^(?:location|quest|Guild reward|Quest XP|coin)/.test(a)), ['location -> Tidecross', 'quest Wolf Problem — Millbrook Hamlet: completed', 'Guild reward +80 cp', `Quest XP +${WOLF_XP}`]);
-    assert.equal(reasons(t), 'the Guild pays the posted 8 Silver of the Guild contract "Wolf Problem — Millbrook Hamlet" with this turn-in, and the engine books it: no coin is reported for it');
-    assert.deepEqual([wolf().status, pc().coin_cp, cumulativeXp(pc(), content)], ['completed', 50 + 30 + 80, WOLF_XP]);
+    const t = g.reply({ location: 'Tidecross', place: "Adventurers' Guild hall, front desk", quests: [{ title: 'Wolf Problem', status: 'completed' }], coin: [{ gold: 80, why: 'payout from the clerk' }] });
+    assert.deepEqual(t.accepted.filter((a) => /^(?:location|quest|Guild reward|Quest XP|coin)/.test(a)), ['location -> Tidecross', 'quest Wolf Problem — Millbrook Hamlet: completed', 'Guild reward +80 gold', `Quest XP +${WOLF_XP}`]);
+    assert.equal(reasons(t), 'the Guild pays the posted 80 gold of the Guild contract "Wolf Problem — Millbrook Hamlet" with this turn-in, and the engine books it: no coin is reported for it');
+    assert.deepEqual([wolf().status, pc().gold, cumulativeXp(pc(), content)], ['completed', 50 + 30 + 80, WOLF_XP]);
     // reported completed again, and its reward: nothing is paid twice
-    const again = g.reply({ quests: [{ title: 'Wolf Problem — Millbrook Hamlet', status: 'completed' }], coin: [{ cp: 80, why: 'Wolf Problem reward' }] });
-    assert.equal(reasons(again), 'the Guild paid the posted 8 Silver of the Guild contract "Wolf Problem — Millbrook Hamlet" when it was turned in, and the engine booked it: no coin is reported for it');
-    assert.deepEqual([pc().coin_cp, cumulativeXp(pc(), content)], [160, WOLF_XP]);
+    const again = g.reply({ quests: [{ title: 'Wolf Problem — Millbrook Hamlet', status: 'completed' }], coin: [{ gold: 80, why: 'Wolf Problem reward' }] });
+    assert.equal(reasons(again), 'the Guild paid the posted 80 gold of the Guild contract "Wolf Problem — Millbrook Hamlet" when it was turned in, and the engine booked it: no coin is reported for it');
+    assert.deepEqual([pc().gold, cumulativeXp(pc(), content)], [160, WOLF_XP]);
 });
 
 // Review of 3.1.5: a city has a Guild branch, but Alaric in a cellar of Alderwatch is not at its front desk. Turning a
@@ -455,7 +455,7 @@ test('a Guild contract is completed only at a Guild front desk, where the engine
 test('a Guild contract is completed only when the player turns it in, in a city with a Guild branch: not in a cellar of the city, not by walking back (review of 3.1.5)', () => {
     const g = new Game(content, { firstMessage: 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`' }).ranger();
     g.input('I look around.');
-    g.reply({ quests: [{ title: 'Rats in the Grain Cellars', status: 'offered', giver: 'tally-house', reward: '3 silver', level: 1, type: 'minor', rank: 'Novice' }, WOLF_BOARD] });
+    g.reply({ quests: [{ title: 'Rats in the Grain Cellars', status: 'offered', giver: 'tally-house', reward: '30 gold', level: 1, type: 'minor', rank: 'Novice' }, WOLF_BOARD] });
     g.input('*I take the Rats in the Grain Cellars quest and the Wolf Problem quest*');
     g.reply({ quests: [{ title: 'Rats in the Grain Cellars', status: 'active' }, { title: 'Wolf Problem', status: 'active' }] });
     const pc = () => g.state.entities.pc.sheet;
@@ -465,8 +465,8 @@ test('a Guild contract is completed only when the player turns it in, in a city 
     g.input('*I walk down into the grain cellars*');
     g.reply({ place: 'grain cellars under the tally-house' });
     g.input('*I stamp on the last rat and look around the cellar*');
-    const a = g.reply({ quests: [{ title: 'Rats in the Grain Cellars', status: 'completed' }], coin: [{ cp: 30, why: 'the tally-house pays for the rats' }] });
-    assert.deepEqual([g.state.scene.location, status('quest.rats_in_the_grain_cellars'), pc().coin_cp, cumulativeXp(pc(), content)], ['loc.alderwatch', 'active', 50, 0]);
+    const a = g.reply({ quests: [{ title: 'Rats in the Grain Cellars', status: 'completed' }], coin: [{ gold: 30, why: 'the tally-house pays for the rats' }] });
+    assert.deepEqual([g.state.scene.location, status('quest.rats_in_the_grain_cellars'), pc().gold, cumulativeXp(pc(), content)], ['loc.alderwatch', 'active', 50, 0]);
     assert.ok(a.accepted.includes('quest Rats in the Grain Cellars: active (turned in only at a Guild front desk)'));
     assert.ok(a.corrections.includes(HOLD('Rats in the Grain Cellars')));
     assert.match(reasons(a), /^the reward of the Guild contract "Rats in the Grain Cellars" is paid by the Guild when Alaric turns it in at a Guild front desk/);
@@ -476,30 +476,30 @@ test('a Guild contract is completed only when the player turns it in, in a city 
     g.input('*I walk back to Alderwatch*');
     const b = g.reply({ location: 'Alderwatch', quests: [{ title: 'Wolf Problem', status: 'completed' }] });
     assert.ok(b.accepted.includes('location -> Alderwatch') && b.accepted.includes('quest Wolf Problem — Millbrook Hamlet: active (turned in only at a Guild front desk)'));
-    assert.deepEqual([status('quest.wolf_problem_millbrook_hamlet'), pc().coin_cp, cumulativeXp(pc(), content)], ['active', 50, 0]);
+    assert.deepEqual([status('quest.wolf_problem_millbrook_hamlet'), pc().gold, cumulativeXp(pc(), content)], ['active', 50, 0]);
     // C: the player turns the wolf contract in by name: only that one is completed, paid and worth its Quest XP
     g.input('*I return to the Guild and turn in Wolf Problem*');
-    const c = g.reply({ place: "Adventurers' Guild hall, front desk", quests: [{ title: 'Wolf Problem', status: 'completed' }, { title: 'Rats in the Grain Cellars', status: 'completed' }], coin: [{ cp: 80, why: 'the clerk pays out' }] });
-    assert.deepEqual(c.accepted.filter((x) => /^(?:quest|Guild reward|Quest XP)/.test(x)), ['quest Wolf Problem — Millbrook Hamlet: completed', 'Guild reward +80 cp', `Quest XP +${WOLF_XP}`, 'quest Rats in the Grain Cellars: active (turned in only at a Guild front desk)']);
-    assert.equal(reasons(c), 'the Guild pays the posted 8 Silver of the Guild contract "Wolf Problem — Millbrook Hamlet" with this turn-in, and the engine books it: no coin is reported for it');
-    assert.deepEqual([status('quest.wolf_problem_millbrook_hamlet'), status('quest.rats_in_the_grain_cellars'), pc().coin_cp, cumulativeXp(pc(), content)], ['completed', 'active', 130, WOLF_XP]);
+    const c = g.reply({ place: "Adventurers' Guild hall, front desk", quests: [{ title: 'Wolf Problem', status: 'completed' }, { title: 'Rats in the Grain Cellars', status: 'completed' }], coin: [{ gold: 80, why: 'the clerk pays out' }] });
+    assert.deepEqual(c.accepted.filter((x) => /^(?:quest|Guild reward|Quest XP)/.test(x)), ['quest Wolf Problem — Millbrook Hamlet: completed', 'Guild reward +80 gold', `Quest XP +${WOLF_XP}`, 'quest Rats in the Grain Cellars: active (turned in only at a Guild front desk)']);
+    assert.equal(reasons(c), 'the Guild pays the posted 80 gold of the Guild contract "Wolf Problem — Millbrook Hamlet" with this turn-in, and the engine books it: no coin is reported for it');
+    assert.deepEqual([status('quest.wolf_problem_millbrook_hamlet'), status('quest.rats_in_the_grain_cellars'), pc().gold, cumulativeXp(pc(), content)], ['completed', 'active', 130, WOLF_XP]);
     // D: turned in again: no second reward, no second Quest XP
     g.input('*I turn in the Wolf Problem quest again*');
     const d = g.reply({ quests: [{ title: 'Wolf Problem', status: 'completed' }] });
     assert.ok(!d.accepted.some((x) => /^(?:Guild reward|Quest XP)/.test(x)));
-    assert.deepEqual([pc().coin_cp, cumulativeXp(pc(), content), Object.values(g.state.quests).filter((q) => q.rank && q.status === 'completed').length], [130, WOLF_XP, 1]);
+    assert.deepEqual([pc().gold, cumulativeXp(pc(), content), Object.values(g.state.quests).filter((q) => q.rank && q.status === 'completed').length], [130, WOLF_XP, 1]);
     // "the quest" without a name: the one contract still active
     g.input('*I hand the rat tails over and turn the quest in*');
-    assert.ok(g.reply({ quests: [{ title: 'Rats in the Grain Cellars', status: 'completed' }] }).accepted.includes('Guild reward +30 cp'));
-    assert.deepEqual([status('quest.rats_in_the_grain_cellars'), pc().coin_cp, cumulativeXp(pc(), content)], ['completed', 160, WOLF_XP + MINOR_XP]);
+    assert.ok(g.reply({ quests: [{ title: 'Rats in the Grain Cellars', status: 'completed' }] }).accepted.includes('Guild reward +30 gold'));
+    assert.deepEqual([status('quest.rats_in_the_grain_cellars'), pc().gold, cumulativeXp(pc(), content)], ['completed', 160, WOLF_XP + MINOR_XP]);
 });
 
 // Review of 3.1.6: "I turn the quest in" named no contract and so turned in every one the report completed.
 test('a turn-in without a name ("turn the quest in") turns in the one active Guild contract, never one of several; by name only the named (review of 3.1.6)', () => {
     const g = new Game(content, { firstMessage: 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Alderwatch, Valedorn Crown`' }).ranger();
     g.input('I look around.');
-    const RATS = { title: 'Rats in the Grain Cellars', status: 'offered', giver: 'tally-house', reward: '3 silver', level: 1, type: 'minor', rank: 'Novice' };
-    const HERBS = { title: 'Herb Run', status: 'offered', giver: 'a gatherer', reward: '4 silver', level: 1, type: 'minor', rank: 'Novice' };
+    const RATS = { title: 'Rats in the Grain Cellars', status: 'offered', giver: 'tally-house', reward: '30 gold', level: 1, type: 'minor', rank: 'Novice' };
+    const HERBS = { title: 'Herb Run', status: 'offered', giver: 'a gatherer', reward: '40 gold', level: 1, type: 'minor', rank: 'Novice' };
     g.reply({ quests: [RATS, WOLF_BOARD, HERBS] });
     const pc = () => g.state.entities.pc.sheet;
     const status = () => Object.fromEntries(Object.values(g.state.quests).map((q) => [q.title.split(' — ')[0], q.status]));
@@ -508,14 +508,14 @@ test('a turn-in without a name ("turn the quest in") turns in the one active Gui
     g.input('*I take the Rats in the Grain Cellars quest*');
     g.reply({ quests: [{ title: 'Rats in the Grain Cellars', status: 'active' }] });
     g.input('*I go to the front desk and turn the quest in*');
-    assert.ok(g.reply({ quests: [{ title: 'Rats in the Grain Cellars', status: 'completed' }] }).accepted.includes('Guild reward +30 cp'));
-    assert.deepEqual([status()['Rats in the Grain Cellars'], pc().coin_cp, cumulativeXp(pc(), content)], ['completed', 80, MINOR_XP]);
+    assert.ok(g.reply({ quests: [{ title: 'Rats in the Grain Cellars', status: 'completed' }] }).accepted.includes('Guild reward +30 gold'));
+    assert.deepEqual([status()['Rats in the Grain Cellars'], pc().gold, cumulativeXp(pc(), content)], ['completed', 80, MINOR_XP]);
     // 2: two contracts active, "turn the quest in", the report completes both: neither is, and the player is told to name one
     g.input('*I take the Wolf Problem quest and the Herb Run quest*');
     g.reply({ quests: [{ title: 'Wolf Problem', status: 'active' }, { title: 'Herb Run', status: 'active' }] });
     g.input('*I turn the quest in*');
     const before = g.state;
-    const two = g.reply({ quests: [{ title: 'Wolf Problem', status: 'completed' }, { title: 'Herb Run', status: 'completed' }], coin: [{ cp: 80, why: 'the clerk pays out' }] });
+    const two = g.reply({ quests: [{ title: 'Wolf Problem', status: 'completed' }, { title: 'Herb Run', status: 'completed' }], coin: [{ gold: 80, why: 'the clerk pays out' }] });
     assert.deepEqual(two.accepted.filter((x) => x.startsWith('quest')), ['quest Wolf Problem — Millbrook Hamlet: active (turned in only at a Guild front desk)', 'quest Herb Run: active (turned in only at a Guild front desk)']);
     assert.ok(two.corrections.includes('quest "Wolf Problem — Millbrook Hamlet" stays active: the player\'s message turns in a quest without naming it while 2 Guild contracts are active, so it turns in none of them; he names the one he turns in ("I turn in the Wolf Problem — Millbrook Hamlet quest").'));
     assert.match(reasons(two), /^the reward of the Guild contract "Wolf Problem — Millbrook Hamlet" is paid by the Guild when Alaric turns it in/);
@@ -523,52 +523,52 @@ test('a turn-in without a name ("turn the quest in") turns in the one active Gui
         '`QUEST STILL ACTIVE — Wolf Problem — Millbrook Hamlet: more than one Guild contract is active; one is turned in by its name`',
         '`QUEST STILL ACTIVE — Herb Run: more than one Guild contract is active; one is turned in by its name`',
     ]);
-    assert.deepEqual([status()['Wolf Problem'], status()['Herb Run'], pc().coin_cp, cumulativeXp(pc(), content), completed()], ['active', 'active', 80, MINOR_XP, 1]);
+    assert.deepEqual([status()['Wolf Problem'], status()['Herb Run'], pc().gold, cumulativeXp(pc(), content), completed()], ['active', 'active', 80, MINOR_XP, 1]);
     // 3: two contracts active, "turn in Wolf Problem": only the wolf contract is completed
     g.input('*I turn in Wolf Problem*');
     const named = g.reply({ quests: [{ title: 'Wolf Problem', status: 'completed' }, { title: 'Herb Run', status: 'completed' }] });
-    assert.deepEqual(named.accepted.filter((x) => /^(?:quest|Guild reward|Quest XP)/.test(x)), ['quest Wolf Problem — Millbrook Hamlet: completed', 'Guild reward +80 cp', `Quest XP +${WOLF_XP}`, 'quest Herb Run: active (turned in only at a Guild front desk)']);
-    assert.deepEqual([status()['Wolf Problem'], status()['Herb Run'], pc().coin_cp, cumulativeXp(pc(), content), completed()], ['completed', 'active', 160, MINOR_XP + WOLF_XP, 2]);
+    assert.deepEqual(named.accepted.filter((x) => /^(?:quest|Guild reward|Quest XP)/.test(x)), ['quest Wolf Problem — Millbrook Hamlet: completed', 'Guild reward +80 gold', `Quest XP +${WOLF_XP}`, 'quest Herb Run: active (turned in only at a Guild front desk)']);
+    assert.deepEqual([status()['Wolf Problem'], status()['Herb Run'], pc().gold, cumulativeXp(pc(), content), completed()], ['completed', 'active', 160, MINOR_XP + WOLF_XP, 2]);
     // 4: turned in again: no second reward, no second Quest XP; and a message that names a quest turns in no other, even
     // the one contract still active
     g.input('*I turn in the Wolf Problem quest again*');
     const again = g.reply({ quests: [{ title: 'Wolf Problem', status: 'completed' }, { title: 'Herb Run', status: 'completed' }] });
     assert.ok(!again.accepted.some((x) => /^(?:Guild reward|Quest XP)/.test(x)));
-    assert.deepEqual([status()['Herb Run'], pc().coin_cp, cumulativeXp(pc(), content), completed()], ['active', 160, MINOR_XP + WOLF_XP, 2]);
+    assert.deepEqual([status()['Herb Run'], pc().gold, cumulativeXp(pc(), content), completed()], ['active', 160, MINOR_XP + WOLF_XP, 2]);
 });
 
 test('the Guild pays the first amount its posted reward names; a reward without an amount is paid by nobody; work without a Quest Rank is private and settles where it is done', () => {
     const g = ready();
     g.reply({ quests: [
-        { title: 'Cart Guard', status: 'offered', reward: '6 silver plus a meal', level: 1, type: 'standard', rank: 'Novice' },
-        { title: 'Boar Damage', status: 'offered', reward: '6 silver flat (+2 silver farmer\'s purse)', level: 1, type: 'minor', rank: 'Novice' },
+        { title: 'Cart Guard', status: 'offered', reward: '60 gold plus a meal', level: 1, type: 'standard', rank: 'Novice' },
+        { title: 'Boar Damage', status: 'offered', reward: '60 gold flat (+2 silver farmer\'s purse)', level: 1, type: 'minor', rank: 'Novice' },
         { title: 'Night Watch', status: 'offered', reward: 'a hot meal and a bunk', level: 1, type: 'minor', rank: 'Novice' },
     ] });
     g.input('"I take the Cart Guard and the Boar Damage and the Night Watch quests."');
     g.reply({ quests: ['Cart Guard', 'Boar Damage', 'Night Watch'].map((title) => ({ title, status: 'active' })) });
     g.input('*I turn in the Cart Guard, the Boar Damage and the Night Watch quests at the front desk*');
     const r = g.reply({ quests: ['Cart Guard', 'Boar Damage', 'Night Watch'].map((title) => ({ title, status: 'completed' })) });
-    assert.deepEqual(r.accepted.filter((a) => a.startsWith('Guild reward')), ['Guild reward +60 cp', 'Guild reward +60 cp']);
-    assert.equal(g.state.entities.pc.sheet.coin_cp, 50 + 120);
+    assert.deepEqual(r.accepted.filter((a) => a.startsWith('Guild reward')), ['Guild reward +60 gold', 'Guild reward +60 gold']);
+    assert.equal(g.state.entities.pc.sheet.gold, 50 + 120);
     // private work: completed where it is done, paid by whoever hired him
     g.input('*I walk to Millbrook Hamlet*');
     g.reply({ location: 'Millbrook Hamlet' });
-    g.reply({ quests: [{ title: 'Mend the Mill Fence', status: 'offered', giver: 'miller', reward: '2 silver', level: 1, type: 'minor' }] });
+    g.reply({ quests: [{ title: 'Mend the Mill Fence', status: 'offered', giver: 'miller', reward: '20 gold', level: 1, type: 'minor' }] });
     g.input('"I\'ll do it."');
     g.reply({ quests: [{ title: 'Mend the Mill Fence', status: 'active' }] });
     g.input('*I mend the fence and take the miller\'s coin*');
-    const p = g.reply({ quests: [{ title: 'Mend the Mill Fence', status: 'completed' }], coin: [{ cp: 20, why: 'the miller pays for the mended fence' }] });
+    const p = g.reply({ quests: [{ title: 'Mend the Mill Fence', status: 'completed' }], coin: [{ gold: 20, why: 'the miller pays for the mended fence' }] });
     assert.deepEqual(p.rejected, []);
-    assert.ok(p.accepted.includes('quest Mend the Mill Fence: completed') && p.accepted.includes('coin pc +20 cp'));
+    assert.ok(p.accepted.includes('quest Mend the Mill Fence: completed') && p.accepted.includes('coin pc +20 gold'));
     assert.ok(!p.accepted.some((a) => a.startsWith('Guild reward')));
-    assert.equal(g.state.entities.pc.sheet.coin_cp, 190);
+    assert.equal(g.state.entities.pc.sheet.gold, 190);
 });
 
 test('a quest named by a shorter title is the one open quest whose title holds all its words; otherwise it is a new quest (live run 27.09. 04:11)', () => {
     const g = ready();
-    g.reply({ quests: [WOLF_BOARD, { title: 'Herb Run', status: 'offered', level: 1, type: 'minor', rank: 'Novice', reward: '4 silver' }] });
+    g.reply({ quests: [WOLF_BOARD, { title: 'Herb Run', status: 'offered', level: 1, type: 'minor', rank: 'Novice', reward: '40 gold' }] });
     g.input('*I take the Wolf Problem quest*');
-    const r = g.reply({ quests: [{ title: 'Wolf Problem', status: 'active', reward: '8 silver', level: 1, type: 'minor', rank: 'Novice' }] });
+    const r = g.reply({ quests: [{ title: 'Wolf Problem', status: 'active', reward: '80 gold', level: 1, type: 'minor', rank: 'Novice' }] });
     assert.deepEqual(r.rejected, []);
     assert.ok(r.accepted.includes('quest Wolf Problem — Millbrook Hamlet: active'));
     assert.deepEqual(Object.keys(g.state.quests), ['quest.wolf_problem_millbrook_hamlet', 'quest.herb_run']);
@@ -590,11 +590,11 @@ test('the Guild registration is no quest: no Quest XP, no completed contract; it
     const g = ready();
     const NO = 'the Guild registration is no quest: it is recorded by its facts (guild_rank), coin and items';
     assert.equal(reasons(g.reply({ quests: [{ title: 'Guild registration', status: 'offered', level: 1, type: 'minor' }] })), NO);
-    g.input('"Alaric. I can read and write." *I pay the two silver*');
+    g.input('"Alaric. I can read and write." *I pay the 20 gold*');
     const r = g.reply({ quests: [{ title: 'Guild Registration', status: 'completed', level: 1, type: 'minor' }], facts: [{ s: 'pc', p: 'guild_rank', o: 'Novice' }],
-        coin: [{ cp: -20, why: 'registration fee' }], items: [{ item: 'Novice Guild medallion', qty: 1, to: 'pc', why: 'registration' }] });
+        coin: [{ gold: -20, why: 'registration fee' }], items: [{ item: 'Novice Guild medallion', qty: 1, to: 'pc', why: 'registration' }] });
     assert.equal(reasons(r), NO);
-    assert.deepEqual([Object.keys(g.state.quests), g.state.entities.pc.sheet.xp, g.state.entities.pc.sheet.coin_cp], [[], 0, 30]);
+    assert.deepEqual([Object.keys(g.state.quests), g.state.entities.pc.sheet.xp, g.state.entities.pc.sheet.gold], [[], 0, 30]);
     assert.equal(truth(g.state, 'pc', 'guild_rank')[0].o, 'Novice');
     assert.equal(g.state.entities.pc.sheet.inventory.novice_guild_medallion, 1);
 });

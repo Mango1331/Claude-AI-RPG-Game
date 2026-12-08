@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { guardCommands } from '../../src/v4/agency.js';
 import { EXAMPLE_MESSAGES } from '../../src/v4/interpret.js';
 import { loadScenes, guardContextFromScene } from '../../tools/p0/lib/interpreter.mjs';
+import { json as goldJson } from '../../tools/gold/convert.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const scenes = loadScenes();
@@ -35,19 +36,19 @@ test('memory: "I came here from …" is no go, "I gave you …" is no give; a de
 test('another actor: the clerk taking the basket is no turn-in of Alaric\'s; quoted words of others commit nobody', () => {
     const t = '*the clerk takes the basket from me and marks the herb run complete*';
     assert.deepEqual(why(t, [{ seq: 1, type: 'quest.turn_in', quest: 'quest.herb_run_marshmint', quote: t.slice(1, -1) }], 'hall_turnin_ready'), ['npc_actor']);
-    const s = '"I\'ll buy your pelts for twenty copper," *says the furrier*';
-    assert.deepEqual(why(s, [{ seq: 1, type: 'sell', object: 'obj.wolf_pelts', qty: null, to: 'npc.furrier', min_cp: 20, quote: "I'll buy your pelts for twenty copper" }], 'market'), ['npc_speech']);
+    const s = '"I\'ll buy your pelts for 20 gold," *says the furrier*';
+    assert.deepEqual(why(s, [{ seq: 1, type: 'sell', object: 'obj.wolf_pelts', qty: null, to: 'npc.furrier', min_gold: 20, quote: "I'll buy your pelts for 20 gold" }], 'market'), ['npc_speech']);
     // Alaric's own quoted words do commit him
-    const own = '"Deal," *i say and slide four copper across*';
+    const own = '"Deal," *i say and slide 4 gold across*';
     assert.deepEqual(kept(own, [{ seq: 1, type: 'offer.accept', offer: 'offer.inn_services', lines: ['l1'], quote: 'Deal' }], 'inn_offer'), ['offer.accept']);
 });
 
 test('question: "Could I take …?" is no acceptance; a request to buy may be a question', () => {
     assert.deepEqual(why('Could I take the escort job too?', [{ seq: 1, type: 'quest.accept', quest: 'quest.millers_run_escort', quote: 'Could I take the escort job too?' }], 'hall_board'), ['question']);
-    assert.deepEqual(kept('Can I get a room for the night?', [{ seq: 1, type: 'buy', what: 'a room', from: null, qty: null, max_cp: null, any_price: false, quote: 'Can I get a room for the night?' }], 'inn_no_offer'), ['buy']);
+    assert.deepEqual(kept('Can I get a room for the night?', [{ seq: 1, type: 'buy', what: 'a room', from: null, qty: null, max_gold: null, any_price: false, quote: 'Can I get a room for the night?' }], 'inn_no_offer'), ['buy']);
     // the question in one sentence does not touch the payment in another (real_v3_03)
     const t = '*i put the bow on my back and give him one silver waiting for my change back* Can you point me to the adventurer guild?';
-    assert.deepEqual(kept(t, [{ seq: 1, type: 'pay', to: 'npc.gate_guard', amount_cp: 10, for: null, quote: 'give him one silver waiting for my change back' }], 'gate'), ['pay']);
+    assert.deepEqual(kept(t, [{ seq: 1, type: 'pay', to: 'npc.gate_guard', amount_gold: 10, for: null, quote: 'give him one silver waiting for my change back' }], 'gate'), ['pay']);
 });
 
 test('same message: "take the slip and register it" is one acceptance, never a turn-in of the contract just taken', () => {
@@ -71,7 +72,7 @@ test('state: leaving the dead rats where they are is no drop (he does not hold t
         { seq: 4, type: 'quest.turn_in', quest: 'quest.vermin_malthouse', quote: 'to turn the quest in' },
     ], 'malthouse_cellar'), ['take', 'give', 'go', 'quest.turn_in']);
     // coin is no object he holds: "give him one silver" stays a payment
-    assert.deepEqual(kept('*i throw a silver coin to him*', [{ seq: 1, type: 'give', object: { new: 'silver coin' }, qty: 1, to: 'npc.stranger', quote: 'i throw a silver coin to him' }], 'river_stranger'), ['give']);
+    assert.deepEqual(kept('*i throw 10 gold coin to him*', [{ seq: 1, type: 'give', object: { new: 'silver coin' }, qty: 1, to: 'npc.stranger', quote: 'i throw 10 gold coin to him' }], 'river_stranger'), ['give']);
 });
 
 test('purpose with a trip: "carry it back to the guild to turn it in" stays a conditional turn-in; without the trip it is a need', () => {
@@ -93,11 +94,11 @@ test('plan and negation bind to the command\'s own verb: "Deal, I\'ll clear it t
     assert.deepEqual(why("Tomorrow I'll take the Fence Repair job.", [{ seq: 1, type: 'quest.accept', quest: 'quest.fence_repair', quote: "Tomorrow I'll take the Fence Repair job." }], 'hall_board'), ['plan']);
     const live = "thank you im sure we will get to a drink back at Ashwater but ill have to return today so lets get together next time *i say politely and then travel back to Ashwater*";
     assert.deepEqual(kept(live, [{ seq: 1, type: 'go', to: 'loc.ashbridge', quote: "ill have to return today so lets get together next time *i say politely and then travel back to Ashwater" }], 'street'), ['go'], 'an unrelated next-time phrase does not turn the later explicit current travel into a plan');
-    assert.deepEqual(why("I'm not paying four copper for that.", [{ seq: 1, type: 'pay', to: 'npc.innkeeper', amount_cp: 4, for: null, quote: "I'm not paying four copper for that." }], 'inn_offer'), ['negation']);
+    assert.deepEqual(why("I'm not paying 4 gold for that.", [{ seq: 1, type: 'pay', to: 'npc.innkeeper', amount_gold: 4, for: null, quote: "I'm not paying 4 gold for that." }], 'inn_offer'), ['negation']);
     // the typo "i not and pay" (for "nod") is no negation of the payment
-    const t = '*i not and pay the 2 Silver. I then put my hand on the Stone*';
-    assert.deepEqual(kept(t, [{ seq: 1, type: 'offer.accept', offer: 'offer.registration', lines: null, quote: 'i not and pay the 2 Silver' }], 'hall_fee'), ['offer.accept']);
-    assert.deepEqual(kept("I don't care what it costs, I'll take the room.", [{ seq: 1, type: 'buy', what: 'a room', from: null, qty: null, max_cp: null, any_price: true, quote: "I don't care what it costs, I'll take the room." }], 'inn_no_offer'), ['buy']);
+    const t = '*i not and pay the 20 gold. I then put my hand on the Stone*';
+    assert.deepEqual(kept(t, [{ seq: 1, type: 'offer.accept', offer: 'offer.registration', lines: null, quote: 'i not and pay the 20 gold' }], 'hall_fee'), ['offer.accept']);
+    assert.deepEqual(kept("I don't care what it costs, I'll take the room.", [{ seq: 1, type: 'buy', what: 'a room', from: null, qty: null, max_gold: null, any_price: true, quote: "I don't care what it costs, I'll take the room." }], 'inn_no_offer'), ['buy']);
 });
 
 test('c.6.6: a plan binds to the clause span of each act, not to the first or last verb of the quote', () => {
@@ -121,9 +122,9 @@ test('c.6.6: a plan binds to the clause span of each act, not to the first or la
 });
 
 test('evidence is anchored, not matched letter for letter: an elided quote of a clear payment stands (live run 28.09.); invented or scattered words, and elisions over a question, a negation, a plan or someone else\'s words, do not', () => {
-    const live = 'My name is Alaric Red *i say and push 2 silver over the counter as i pay the fee*';
+    const live = 'My name is Alaric Red *i say and push 20 gold over the counter as i pay the fee*';
     const pay = (quote) => [{ seq: 1, type: 'offer.accept', offer: 'offer.registration', lines: null, quote }];
-    assert.deepEqual(kept(live, pay('i push 2 silver over the counter as i pay the fee'), 'hall_fee'), ['offer.accept'], 'the live case: "i say and push" quoted as "i push"');
+    assert.deepEqual(kept(live, pay('i push 20 gold over the counter as i pay the fee'), 'hall_fee'), ['offer.accept'], 'the live case: "i say and push" quoted as "i push"');
     assert.deepEqual(why(live, pay('i hand her three gold crowns'), 'hall_fee'), ['no_evidence'], 'words the message does not have');
     assert.deepEqual(why('I pay attention to the man by the door, then I look over the counter and the list of fees', pay('i pay the fee'), 'hall_fee'), ['no_evidence'], 'words scattered over the message');
     assert.deepEqual(why('*i do not pay the fee yet*', pay('i pay the fee'), 'hall_fee'), ['negation']);
@@ -141,13 +142,13 @@ test('a member registers no second time: "*i sign the card*" read as guild.regis
 });
 
 test('evidence: a commitment whose quote is not in the message is dropped; board.read is never dropped for reading', () => {
-    assert.deepEqual(why('*i look around the hall*', [{ seq: 1, type: 'pay', to: 'npc.guild_clerk', amount_cp: 20, for: null, quote: 'i pay the fee' }], 'hall_fee'), ['no_evidence']);
+    assert.deepEqual(why('*i look around the hall*', [{ seq: 1, type: 'pay', to: 'npc.guild_clerk', amount_gold: 20, for: null, quote: 'i pay the fee' }], 'hall_fee'), ['no_evidence']);
     assert.deepEqual(kept('*i walk over to the Novice Rank Quest Board and look at the Quests there*', [{ seq: 1, type: 'board.read', rank: 'Novice', quote: 'i walk over to the Novice Rank Quest Board and look at the Quests there' }], 'hall_board'), ['board.read']);
     // a registration already under way: paying its fee completes it, a second guild.register is redundant
-    const t = 'Alaric Red 18 Warrior no other Guild memberships elsewhere Valedorn yes first armed work *i say calmly and push 1 silver over the counter to pay the fee*';
+    const t = 'Alaric Red 18 Warrior no other Guild memberships elsewhere Valedorn yes first armed work *i say calmly and push 10 gold over the counter to pay the fee*';
     assert.deepEqual(kept(t, [
         { seq: 1, type: 'guild.register', quote: 'Alaric Red 18 Warrior no other Guild memberships elsewhere Valedorn yes first armed work' },
-        { seq: 2, type: 'offer.accept', offer: 'offer.registration', lines: null, quote: 'i say calmly and push 1 silver over the counter to pay the fee' },
+        { seq: 2, type: 'offer.accept', offer: 'offer.registration', lines: null, quote: 'i say calmly and push 10 gold over the counter to pay the fee' },
     ], 'hall_fee'), ['offer.accept']);
 });
 
@@ -156,7 +157,9 @@ test('measured on the recorded answers of 27.09. (256 cases): 87/87 negatives cl
     if (!fs.existsSync(file)) return; // the P0 results are not in this checkout
     const { scoreCase, aggregate } = await import('../../tools/p0/lib/score.mjs');
     const corpus = new Map(jsonl('tests/eval/commands.jsonl').map((c) => [c.id, c]));
-    const run = JSON.parse(fs.readFileSync(file, 'utf8'));
+    // Paket 1C: the recorded answers are read as a gesondert gekennzeichnete Vergleichsprobe, value-equal in gold like the
+    // adapted tests/eval corpus (tools/gold/convert.mjs; p0_out stays as recorded)
+    const run = goldJson(JSON.parse(fs.readFileSync(file, 'utf8')));
     const rec = run.records.filter((r) => r.predicted).map((r) => {
         const k = corpus.get(r.id);
         const g = guardCommands(k.text, r.predicted, ctx(k.scene));

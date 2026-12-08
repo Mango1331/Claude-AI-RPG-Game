@@ -53,7 +53,7 @@ export async function npc172Smoke({ page, send, idle, calls, onReload, out }) {
         const { foldChat, rec } = await import('/scripts/extensions/third-party/avereth-engine/src/host.js');
         const chat = SillyTavern.getContext().chat, folded = foldChat(chat), s = folded.state;
         const r = chat.at(-1)?.is_user ? null : rec(chat.at(-1));
-        return { errors: folded.errors, present: s.scene.present, at: s.scene.at, threads: s.threads, coin: s.entities.pc.sheet.coin_cp, since: s.scene.since || null,
+        return { errors: folded.errors, present: s.scene.present, at: s.scene.at, threads: s.threads, coin: s.entities.pc.sheet.gold, since: s.scene.since || null,
             anchors: Object.values(s.facts).filter((f) => ['voice', 'manner', 'interest'].includes(f.p) && !f.until).map((f) => [f.s, f.p, f.o]),
             replyEvents: (r?.events || []).map((e) => ({ t: e.t, d: ['thread.set', 'scene.entered', 'fact.asserted', 'delta.rejected'].includes(e.t) ? e.d : null })),
             context: r?.narration?.context || null, extraction: r?.extraction?.status || null };

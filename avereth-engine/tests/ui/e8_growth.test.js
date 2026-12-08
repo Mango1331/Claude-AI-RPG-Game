@@ -225,8 +225,8 @@ test('E8: a payment card of this turn and place is paid by exactly #pay <id> (as
     // the card as the engine opens it: his own words of a payment without a fixed sale (tests/v4/fix143_host.test.js)
     const chat = structuredClone(SC.s07_kampf.chat.slice(0, 25)), s = foldChat(chat).state;
     const seller = s.scene.present.find((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && s.entities[id]?.name);
-    const name = s.entities[seller].name, m = `I leave five copper on the counter for ${name}.`;
-    await planned(chat, { type: 'pay', to: seller, amount_cp: 5, for: null, money: { quote: 'five copper', currency_quote: null }, recipient_quote: name }, m);
+    const name = s.entities[seller].name, m = `I leave 5 gold on the counter for ${name}.`;
+    await planned(chat, { type: 'pay', to: seller, amount_gold: 5, for: null, money: { quote: '5 gold' }, recipient_quote: name }, m);
     chat.push({ mes: `${name} looks at the coins.`, is_user: false, is_system: false, extra: {} });
     const i = chat.length - 1;
     if (processReplyAny(chat, i, content, {})?.extract) await runExtraction(chat, i, content, scripted([{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) }]));
@@ -237,12 +237,12 @@ test('E8: a payment card of this turn and place is paid by exactly #pay <id> (as
     assert.equal(list[0].amount, 5);
     assert.match(paymentsHtml(list), new RegExp(`data-av-pay="${id.replace(/\./g, '\\.')}"`));
     assert.match(paymentsHtml(list, { confirm: id }), /Wirklich zahlen\?.*data-av-pay-yes/s);
-    const coin = st.entities.pc.sheet.coin_cp;
+    const coin = st.entities.pc.sheet.gold;
     chat.push({ mes: `#pay ${id}`, is_user: true, is_system: false, extra: {} });
     const calls = [];
     await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([], calls) });
     assert.deepEqual(calls, []);
-    assert.equal(foldChat(chat).state.entities.pc.sheet.coin_cp, coin - 5);
+    assert.equal(foldChat(chat).state.entities.pc.sheet.gold, coin - 5);
     assert.equal(paymentsModel(foldChat(chat).state, content).length, 0, 'the card is closed');
 });
 

@@ -38,7 +38,7 @@ test('E4 case User20 M50 (.270 records): place, the interrupted journey, the tur
 
 test('E4: archived turns show damage, recovery, coin, items, level, readiness, completion and new people in plain text', () => {
     assert.deepEqual(texts(model(U20, 19, 20)), ['HP −32 (48/80)', 'MP −14 (58/72)']);
-    assert.deepEqual(texts(model(U20, 9, 10)), ['Münzen −2 Silver', '+ Guild plate']);
+    assert.deepEqual(texts(model(U20, 9, 10)), ['Münzen −20 gold', '+ Guild plate']);
     assert.ok(texts(model(U20, 23, 24)).includes('Stufe 3 erreicht · 10 freie Attributpunkte'));
     assert.ok(texts(model(U20, 23, 24)).includes('XP +540'));
     assert.ok(texts(model(U20, 43, 44)).includes('Abgabebereit: Clear Old Crown Catacombs Level 1'));

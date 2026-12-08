@@ -115,7 +115,7 @@ test('patch 7 (23): the abandoned watchtower: in, a locked armory, its blade tak
     await scores({ moderate: SURE, hard: SURE }, async () => {
         const g = await campaign();
         // a Guild contract for the watchtower's crypt (16): the rats there are its work
-        const quest = { id: 'quest.crypt', title: 'Clear the crypt of the old watchtower', kind: 'guild_contract', client: 'the Ashbridge warden', rank: 'Novice', level: 1, qtype: 'standard', payout_cp: 50, reward: '50 cp',
+        const quest = { id: 'quest.crypt', title: 'Clear the crypt of the old watchtower', kind: 'guild_contract', client: 'the Ashbridge warden', rank: 'Novice', level: 1, qtype: 'standard', payout_gold: 50, reward: '50 gold',
             task: 'Clear the old watchtower of the giant rats in its crypt.', desired_end_state: 'The giant rats of the watchtower crypt are dealt with.',
             objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'giant rat', qty: 2, unit: null, where: 'the old watchtower', status: 'open' }],
             proof: [], source: { board: 'loc.ashbridge.guild_hall', branch: 'loc.ashbridge' }, schedule: { starts_at: null, deadline: null }, status: 'active', taker: 'pc', history: [{ status: 'active', turn: 0, minute: 0 }], details: [], notes: [] };
@@ -123,7 +123,7 @@ test('patch 7 (23): the abandoned watchtower: in, a locked armory, its blade tak
         await watchtower(g);
         let s = g.state();
         const tower = s.scene.at;
-        const coin = s.entities.pc.sheet.coin_cp;
+        const coin = s.entities.pc.sheet.gold;
         assert.equal(s.places[tower].rooms, true, 'the watchtower is explored room by room');
         assert.equal(s.places[tower].dungeon, undefined, 'and is no Dungeon for that (review 9)');
         const hall = idOf(s, 'Entrance hall');
@@ -277,7 +277,7 @@ test('patch 7 (23): the abandoned watchtower: in, a locked armory, its blade tak
         s = g.state();
         assert.equal(contractReady(s, content, s.quests['quest.crypt'], { c: true }).ok, true, `two rats defeated: the outcome is reached (${contractReady(s, content, s.quests['quest.crypt'], { c: true }).reason})`);
         assert.equal(s.quests['quest.crypt'].status, 'active');
-        assert.equal(s.entities.pc.sheet.coin_cp, coin, 'no reward in the dungeon');
+        assert.equal(s.entities.pc.sheet.gold, coin, 'no reward in the dungeon');
 
         // 15. the hidden side chamber: his search finds the slab, the way stays known
         await say(g, '*I search the walls for a hidden way*', { type: 'activity', kind: 'search', what: 'the walls for a hidden passage', minutes: null, until: null, quote: 'I search the walls for a hidden way' });
@@ -912,13 +912,13 @@ test('patch 7 review 11, 14: a Dungeon F–D keeps each level\'s Rank; a Rank th
 test('patch 7 review C3, 15, 16, 17: Ashbridge knows the Mossback Warrens (F–E); the Novice board may put clearance of its F-Rank level there, one listing at most, as an ordinary Guild contract; going there finds the one place, never a copy', async () => {
     // B1 (.130): hunts carry the current F board profile (habitat, introductory 1-1, 4-7 and 8-11 recommendations)
     const listings = [
-        { id: 'L1', title: 'Clear the first level of the Mossback Warrens', client: 'the Ashbridge Guild', rank: 'Novice', level: 4, qtype: 'standard', payout_cp: 60,
+        { id: 'L1', title: 'Clear the first level of the Mossback Warrens', client: 'the Ashbridge Guild', rank: 'Novice', level: 4, qtype: 'standard', payout_gold: 60,
             task: 'Clear level 1 of the Mossback Warrens. Danger: groups may overwhelm solo adventurers.', desired_end_state: 'The goblin scouts of the Mossback Warrens\' first level are dealt with.',
             objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'goblin scout', qty: null, unit: null, where: 'Mossback Warrens, level 1' }], proof: [] },
-        { id: 'L2', title: 'Cull the quarry rats', client: 'the quarry foreman', rank: 'Novice', level: 4, qtype: 'standard', payout_cp: 40, task: 'Cull the giant rats in the old quarry.', desired_end_state: 'The quarry rats are culled.', objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'giant rat', qty: 4, unit: null, where: 'the old quarry' }], proof: [], habitat: { species: 'giant rat', anchor: 'rat', min_level: 4, max_level: 7 } },
-        { id: 'L3', title: 'Cull the Blackgate feral dogs', client: 'a wool merchant', rank: 'Novice', level: 8, qtype: 'standard', payout_cp: 70, task: 'Cull two feral dogs near Blackgate.', desired_end_state: 'The two feral dogs are defeated.', objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'feral dog', qty: 2, unit: null, where: 'Blackgate pasture' }], proof: [], habitat: { species: 'feral dog', anchor: 'wolf', min_level: 8, max_level: 11 } },
-        { id: 'L4', title: 'Cull wolves at the ford', client: 'the Ashbridge post', rank: 'Novice', level: 1, qtype: 'standard', payout_cp: 30, task: 'Cull two wolves at the ford.', desired_end_state: 'The two wolves are defeated.', objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'wolf', qty: 2, unit: null, where: 'the ford' }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 3 } },
-        { id: 'L5', title: 'Drive off the reed wolves', client: 'the reed cutters', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Drive the wolves off the reed beds.', desired_end_state: 'The wolves no longer prowl the reed beds.', objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: 'the reed beds' }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } },
+        { id: 'L2', title: 'Cull the quarry rats', client: 'the quarry foreman', rank: 'Novice', level: 4, qtype: 'standard', payout_gold: 40, task: 'Cull the giant rats in the old quarry.', desired_end_state: 'The quarry rats are culled.', objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'giant rat', qty: 4, unit: null, where: 'the old quarry' }], proof: [], habitat: { species: 'giant rat', anchor: 'rat', min_level: 4, max_level: 7 } },
+        { id: 'L3', title: 'Cull the Blackgate feral dogs', client: 'a wool merchant', rank: 'Novice', level: 8, qtype: 'standard', payout_gold: 70, task: 'Cull two feral dogs near Blackgate.', desired_end_state: 'The two feral dogs are defeated.', objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'feral dog', qty: 2, unit: null, where: 'Blackgate pasture' }], proof: [], habitat: { species: 'feral dog', anchor: 'wolf', min_level: 8, max_level: 11 } },
+        { id: 'L4', title: 'Cull wolves at the ford', client: 'the Ashbridge post', rank: 'Novice', level: 1, qtype: 'standard', payout_gold: 30, task: 'Cull two wolves at the ford.', desired_end_state: 'The two wolves are defeated.', objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'wolf', qty: 2, unit: null, where: 'the ford' }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 3 } },
+        { id: 'L5', title: 'Drive off the reed wolves', client: 'the reed cutters', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Drive the wolves off the reed beds.', desired_end_state: 'The wolves no longer prowl the reed beds.', objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: 'the reed beds' }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } },
     ];
     const g = new Chat4(content, { greeting: GREETING, listings });
     await g.player('Mage');
@@ -1098,7 +1098,7 @@ test('patch 7 final 9, 10, 11: of two Dungeon jobs the board takes one; a part a
     const g = await campaign();
     const s = g.state();
     const need = { branch: 'loc.ashbridge', rank: 'Novice', missing: 5, day: 1, have: [], c: true };
-    const L = (title, where, more = {}) => ({ title, client: 'the Ashbridge Guild', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 50, task: `${title}. Danger: groups threaten solo adventurers.`, desired_end_state: `${title}: done.`, objectives: [{ verb: 'DEFEAT', what: 'goblin', qty: where.includes('Mossback') ? null : 1, unit: null, where }], proof: [], ...more });
+    const L = (title, where, more = {}) => ({ title, client: 'the Ashbridge Guild', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 50, task: `${title}. Danger: groups threaten solo adventurers.`, desired_end_state: `${title}: done.`, objectives: [{ verb: 'DEFEAT', what: 'goblin', qty: where.includes('Mossback') ? null : 1, unit: null, where }], proof: [], ...more });
     const ordinary = [L('Cull the quarry rats', 'the old quarry'), { ...L('Wool delivery to Blackgate', 'Blackgate'), objectives: [{ verb: 'DELIVER', what: 'sealed wool parcel', qty: 1, unit: null, where: 'Merchant at Blackgate' }] }, { ...L('Letters to the ford', 'the ford'), objectives: [{ verb: 'DELIVER', what: 'satchel of letters', qty: 1, unit: null, where: 'Ferryman at the ford' }] }, L('Drive off the reed wolves', 'the reed beds')];
     const answer = (ls) => JSON.stringify({ listings: ls });
     // a regular mix with one Dungeon job: all five

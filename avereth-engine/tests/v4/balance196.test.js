@@ -17,7 +17,7 @@ test('196: all supported martial/bow/focus articles use the approved E values an
     for(const b of weapons)for(const [i,q] of qualities.entries())for(const balance of [false,true]){
         const p=profile(b.name,'E',q,balance);families.add(p.family);
         assert.equal(Math.max(p.atk,p.matk),expected[i],`${b.name} ${q}`);
-        assert.equal(p.rank,'E');assert.equal(p.quality,q);assert.equal(p.value_cp,gearRetailPrice(c,p));
+        assert.equal(p.rank,'E');assert.equal(p.quality,q);assert.equal(p.value_gold,gearRetailPrice(c,p));
         assert.equal(gearRetailPrice(c,p),[120,200,350,650,1200][i],'E guide by quality');
         assert.equal(p.def+p.mdef,0);
         assert.ok(expected[i]>[6,10,14,18,22][i]);
@@ -35,10 +35,10 @@ test('196: F shop generation is unchanged; E offers store the shared profile rat
     for(const name of ['sword','staff'])for(const q of ['fine','superior','exceptional']){
         const s=new Game(c,{ruleset:2}).state;s.scene.at='loc.shop';s.places['loc.shop']={id:'loc.shop',name:'Shop',kind:'interior'};
         s.entities.seller={id:'seller',kind:'npc',name:'Alda',at:s.scene.at,status:'alive'};s.scene.present=['seller'];s.last.outcome={c:true};
-        const what=`${q} E-Rank ${name}`,said='five hundred copper';
-        const r=applyWorld(s,c,{scene:s.scene.at,expected:{},deltas:[{seq:1,type:'offer',seller:'seller',lines:[{what,kind:'goods',equipment:true,qty:1,price_cp:500,said,phase:'firm',pricing:{basis:'total',quote:said,currency_quote:null}}]}]},{msg:20,prose:`Alda offers the ${what} for ${said}.`});
+        const what=`${q} E-Rank ${name}`,said='500 gold';
+        const r=applyWorld(s,c,{scene:s.scene.at,expected:{},deltas:[{seq:1,type:'offer',seller:'seller',lines:[{what,kind:'goods',equipment:true,qty:1,price_gold:500,said,phase:'firm',pricing:{basis:'total',quote:said}}]}]},{msg:20,prose:`Alda offers the ${what} for ${said}.`});
         const line=r.events.find(e=>e.t==='offer.created'&&!e.d.offer.stock)?.d.offer.lines[0];assert.ok(line,JSON.stringify(r.rejected));
-        assert.deepEqual(line.profile,profile(name,'E',q));assert.equal(line.price_cp,500,'guide does not overwrite negotiated E offer');
+        assert.deepEqual(line.profile,profile(name,'E',q));assert.equal(line.price_gold,500,'guide does not overwrite negotiated E offer');
     }
 });
 test('196: actual item event equips on E, contributes to derived power and refuses on F without consumption',()=>{

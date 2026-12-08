@@ -41,14 +41,14 @@ const built = () => { assert.ok(T && OB, 'the contract v2 (src/v4/contract_terms
 const HALL = 'loc.alderwatch.guild_hall';
 const QUIET = { open: false };
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
-const hunt = (i, more = {}) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 }, ...more });
-const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+const hunt = (i, more = {}) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 }, ...more });
+const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
 const site = (name, parent = null) => ({ key: 'a1', kind: 'site', name, parent, desc: null, scope: null });
-const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'Alderwatch Survey Office', rank: 'Novice', level: 3, qtype: 'standard', payout_cp: 90,
+const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'Alderwatch Survey Office', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 90,
     task: 'Recover the brass survey seal lost in the collapsed tally hut.', desired_end_state: 'The survey seal is back with the Survey Office.',
     anchors: [site('the collapsed tally hut'), { key: 'a2', kind: 'object', name: 'brass survey seal', desc: 'a palm-sized brass seal with the Office crest', parent: null, scope: ['a1'] }],
     objectives: [{ id: 'o1', block: 'RECOVER', anchor: 'a2' }, { id: 'o2', block: 'REACH', anchor: 'a1' }], partial: { name: 'the hut reached', needs: ['o2'] } };
-const STONE = { family: 'reach', title: 'The Boundary Stone', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_cp: 40,
+const STONE = { family: 'reach', title: 'The Boundary Stone', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_gold: 40,
     task: 'Go to the boundary stone at the hollow way and see whether it still stands.', desired_end_state: 'Someone of the Guild has been at the boundary stone.',
     anchors: [site('the boundary stone')], objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1' }], partial: null };
 const board = (variable, fallback = hunt(4), listings = [hunt(1), hunt(2), hunt(3), CLEAR]) => ({ listings, variable, fallback_hunt: fallback });
@@ -205,7 +205,7 @@ test('T03/T05 (O2-B, N2, §5.4): the contract v2 is the existing contract object
         assert.equal(s.places[a1.place].known, 'unknown', 'the site is the world\'s until he reads the notice');
         // amounts fixed at publication: T1 floor
         const xp = 3 * content.rules.xp.quest_base_per_level * content.rules.xp.quest_type.standard * (content.rules.xp.reward_multiplier ?? 1);
-        assert.deepEqual(q.settle, { full: { pay_cp: 90, xp }, partial: { pay_cp: 45, xp: Math.floor(xp / 2) }, promotion: 'full_only' });
+        assert.deepEqual(q.settle, { full: { pay_gold: 90, xp }, partial: { pay_gold: 45, xp: Math.floor(xp / 2) }, promotion: 'full_only' });
         assert.deepEqual(q.tiers, { full: [['o1', 'o2']], partial: { name: 'the hut reached', needs: ['o2'], share: 50 } });
         assert.deepEqual(q.proof, []);
         // reading it: the site known by the Guild's written notice, in event order after the reading (§6.2)
@@ -310,16 +310,16 @@ test('T06/T07/T08 (GPT-D-01, O7-A): REACH latches in event order only after acce
         s = g.state();
         assert.deepEqual(s.objects[ref].holder, { entity: 'pc' });
         assert.ok(marks(s, s.quests[q.id]).includes(Guild.SLIP_READY), 'READY once the thing is in his hands');
-        const coin = s.entities.pc.sheet.coin_cp;
+        const coin = s.entities.pc.sheet.gold;
         await say(g, '*I go back to the Guild hall and turn in the seal contract*', GO(HALL, 'I go back to the Guild hall'), { type: 'quest.turn_in', quest: q.id, quote: 'turn in the seal contract' });
-        assert.match(outcomeOf(g).actions[1], /TURNS IN, when he reaches the Guild hall — "The Lost Survey Seal": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp.*He hands over brass survey seal; the Guild takes it for its client/);
+        assert.match(outcomeOf(g).actions[1], /TURNS IN, when he reaches the Guild hall — "The Lost Survey Seal": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 gold.*He hands over brass survey seal; the Guild takes it for its client/);
         await atHall(g, 'He hands over the seal.');
         s = g.state();
         const done = s.quests[q.id];
         assert.equal(done.status, 'completed');
         assert.equal(done.result, 'full');
         assert.deepEqual(done.perf, [`recover:${ref}`, q.latched.o2.perf]);
-        assert.equal(s.entities.pc.sheet.coin_cp, coin + 90, 'the amount fixed at publication');
+        assert.equal(s.entities.pc.sheet.gold, coin + 90, 'the amount fixed at publication');
         assert.deepEqual(s.objects[ref].holder, { consumed: 'guild' }, 'the Guild takes the thing for its client');
         const back = rec(g.chat.at(-1)).events;
         assert.deepEqual(back.filter((e) => e.t === 'xp.changed').map((e) => [e.d.amount, e.d.quest]), [[q.settle.full.xp, q.id]], 'the Quest XP fixed at publication');
@@ -435,7 +435,7 @@ test('§8.2/§8.4 (GPT-D-02, N12): a sale is no impossibility, a thing burnt is 
         // validation: the terms by their formula, latches only after acceptance, a partial result only with a tier
         assert.deepEqual(terms.termsProblems(s, content), []);
         const bad = structuredClone(s);
-        bad.quests[q.id].settle.partial.pay_cp = 46;
+        bad.quests[q.id].settle.partial.pay_gold = 46;
         assert.match(terms.termsProblems(bad, content).join('\n'), /settle is not the formula's/);
         const early = structuredClone(s);
         early.quests[q.id].latched.o2.turn = 0;
@@ -512,7 +512,7 @@ test('The board profile switch only for new offers: a contract v2 published with
         s = g.state();
         assert.equal(s.quests[q.id].status, 'completed');
         assert.equal(s.quests[q.id].result, 'full');
-        assert.equal(s.quests[q.id].settle.full.pay_cp, 40);
+        assert.equal(s.quests[q.id].settle.full.pay_gold, 40);
         whole(g, 'r281_v2_switch');
     });
 });

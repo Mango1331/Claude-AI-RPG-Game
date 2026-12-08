@@ -35,7 +35,7 @@ test('lore is selected by key phrases and the current realm, not by generic word
 
 test('host tracker blocks in the previous reply do not drive retrieval', () => {
     const g = new Game(content).ranger();
-    g.reply({}, 'Quiet road.\n<Blocks><Character_Sheet>Inventory: 5 Silver | Coin: 5 Silver | Dungeon key</Character_Sheet></Blocks>');
+    g.reply({}, 'Quiet road.\n<Blocks><Character_Sheet>Inventory: 50 gold | Coin: 50 gold | Dungeon key</Character_Sheet></Blocks>');
     g.input('I keep walking');
     const c = g.context();
     assert.doesNotMatch(c.text, /CURRENCY|DUNGEONS/i);
@@ -57,7 +57,7 @@ test('command panels are computed from state (no LLM) and #assign is the only st
     assert.equal(r.panels.length, 4);
     assert.match(r.panels[0], /Initiative 9 \(floor\(1\.5 × AGI\)\)/);
     assert.doesNotMatch(r.panels[0], /Base Hit|Crit/);
-    assert.match(r.panels[1], /Standard Arrow ×20[\s\S]*Coin: 5 Silver \(50 Copper\)/);
+    assert.match(r.panels[1], /Standard Arrow ×20[\s\S]*Coin: 50 gold/);
     assert.match(r.panels[2], /16 \+ AGI 6×1\.875 \+ ATK 6 = 33\.25/);
     assert.match(r.panels[2], /A legal attack always lands \(no Hit or Crit roll/);
     assert.match(r.panels[3], /INACTIVE/);

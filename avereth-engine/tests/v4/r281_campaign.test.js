@@ -37,15 +37,15 @@ const S1 = `${CATA}.l1_s1`;
 const QUIET = { open: false };
 const BLOCKED = { open: true, kind: 'obstacle', cue: 'crossing' }; // a washed-out ford: an obstacle that halts the leg
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
-const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
-const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
-const STONE = { family: 'reach', title: 'The Boundary Stone', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_cp: 40,
+const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
+const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+const STONE = { family: 'reach', title: 'The Boundary Stone', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_gold: 40,
     task: 'Go to the boundary stone at the hollow way and see whether it still stands.', desired_end_state: 'Someone of the Guild has been at the boundary stone.',
     anchors: [{ key: 'a1', kind: 'site', name: 'the boundary stone', parent: null, desc: null, scope: null }], objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1' }], partial: null };
 // the generator's answer of board-5.6: four listings, the variable contract and its fallback hunt
 const BOARD = { listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable: STONE, fallback_hunt: hunt(4) };
-const TOTAL = (quote) => ({ basis: 'total', quote, currency_quote: null });
-const LINE = (what, cp, words, qty = 1) => ({ what, kind: 'goods', service: null, qty, price_cp: cp, said: `${words} for the ${what}`, phase: 'firm', condition: null, pricing: TOTAL(words), equipment: false });
+const TOTAL = (quote) => ({ basis: 'total', quote });
+const LINE = (what, gold, words, qty = 1) => ({ what, kind: 'goods', service: null, qty, price_gold: gold, said: `${words} for the ${what}`, phase: 'firm', condition: null, pricing: TOTAL(words), equipment: false });
 const SHOP = { new: { name: 'Alderwatch Chandlery', kind: 'site', parent: 'loc.alderwatch' } };
 
 const who = (g, name) => Object.values(g.state().entities).find((e) => e.name === name)?.id;
@@ -125,17 +125,17 @@ function whole(g, label) {
 test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settlement with swipe and regenerate, a part of a lot with an edit, save and load, a Dungeon instance entered and left; only the expected model calls', async () => {
     await withForce(QUIET, async () => {
         const g = await newCampaign();
-        assert.equal(sheet(g).coin_cp, 50);
+        assert.equal(sheet(g).gold, 50);
 
         // ---- 1. registration at the desk (paid, not injected)
         // .287 (QUEST-06): the day's board goes up before the story tells his arrival (its one generator call, here)
         await only(g, ['plan', 'board', 'extract'], () => walk(g, HALL, { text: 'I walk to the Alderwatch Guild hall.', prose: 'Alaric enters the Guild hall. Maren, the clerk, looks up.',
             deltas: [{ seq: 2, type: 'person.new', ref: 'Maren', name: 'Maren', role: 'guild clerk', desc: ['guild clerk'], present: true, relevant: true, band: 'SHORT', scene: HALL }] }));
         const clerk = who(g, 'Maren');
-        await act(g, 'I pay two silver to register at the Guild.', { type: 'pay', to: clerk, amount_cp: 20, for: 'Guild registration' });
+        await act(g, 'I pay 20 gold to register at the Guild.', { type: 'pay', to: clerk, amount_gold: 20, for: 'Guild registration' });
         await answer(g, 'Maren takes the fee and records the registration.');
         assert.deepEqual(active(g, 'guild.registered').map((e) => [e.d.rank, e.d.power_rank]), [['Novice', 'F']]);
-        assert.equal(sheet(g).coin_cp, 30);
+        assert.equal(sheet(g).gold, 30);
 
         // ---- 2. the board (board-5.6, the switch at its default): one generator call, the contract v2 from the same answer;
         // .287 (QUEST-06): the call of his arrival, the reading asks none
@@ -177,33 +177,33 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         assert.equal(g.state().quests[q.id].latched.o1.at, at);
 
         // ---- 4. back at the desk: arrival and settlement in one reply, the amounts fixed at publication
-        const coin = sheet(g).coin_cp;
+        const coin = sheet(g).gold;
         await act(g, 'I walk back to the Guild hall and turn in the boundary stone contract.', GO(HALL, 'I walk back to the Guild hall'), { type: 'quest.turn_in', quest: q.id, quote: 'turn in the boundary stone contract' });
         assert.match(outcomeOf(g).actions[1], /^2\. TURNS IN, when he reaches the Guild hall — "The Boundary Stone"/);
         const SETTLE = { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [{ seq: 2, type: 'enter', who: clerk, evidence: 'Maren checks the slip', scene: HALL }] };
         const settledOnce = (label) => {
             const st = g.state();
             assert.deepEqual([st.quests[q.id].status, st.quests[q.id].result], ['completed', 'full'], label);
-            assert.equal(st.entities.pc.sheet.coin_cp, coin + terms.full.pay_cp, `${label}: paid once`);
+            assert.equal(st.entities.pc.sheet.gold, coin + terms.full.pay_gold, `${label}: paid once`);
             assert.deepEqual(active(g, 'proof.checked').filter((e) => e.d.ok).length, 1, `${label}: settled once`);
             assert.equal(active(g, 'xp.changed').filter((e) => e.d.quest === q.id).length, 1, `${label}: its XP once`);
         };
-        await answer(g, 'He walks back to the hall; Maren checks the slip and counts out forty copper.', SETTLE);
-        assert.equal(terms.full.pay_cp, 40);
+        await answer(g, 'He walks back to the hall; Maren checks the slip and counts out 40 gold.', SETTLE);
+        assert.equal(terms.full.pay_gold, 40);
         settledOnce('settled');
         const settled = g.state();
         // regenerate: the reply is generated again from the same message; no planner call, the settlement once
         g.chat.pop();
-        assert.deepEqual([g.state().quests[q.id].status, sheet(g).coin_cp], ['active', coin], 'the settlement is the reply\'s');
+        assert.deepEqual([g.state().quests[q.id].status, sheet(g).gold], ['active', coin], 'the settlement is the reply\'s');
         const again = await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm }));
         assert.equal(again.action, 'context');
-        await answer(g, 'Back at the hall, Maren checks the slip and pays him forty copper.', SETTLE);
+        await answer(g, 'Back at the hall, Maren checks the slip and pays him 40 gold.', SETTLE);
         settledOnce('regenerated');
         assert.deepEqual(g.state(), settled);
         // swipe: a new swipe of that reply; no planner call, its extraction once, the settlement once; back to the first swipe
         const reply = g.chat.length - 1;
         await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'swipe', settings: { planner: true }, llm: g.llm }));
-        await swipe(g, reply, 'Maren stamps the slip as he comes in and pays the forty copper.', SETTLE);
+        await swipe(g, reply, 'Maren stamps the slip as he comes in and pays the 40 gold.', SETTLE);
         settledOnce('swiped');
         g.chat[reply].swipe_id = 0;
         g.chat[reply].mes = g.chat[reply].swipes[0];
@@ -216,19 +216,19 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
             deltas: [{ seq: 2, type: 'person.new', ref: 'Tam', name: 'Tam', role: 'chandler', desc: ['chandler'], present: true, relevant: true, band: 'SHORT', scene: SHOP }] });
         const tam = who(g, 'Tam');
         await act(g, 'What do you have for the road?');
-        await answer(g, 'Tam sets three bottles and a coil of rope on the counter. "Nine copper for the bottles of lamp oil. Four copper for the coil of rope."',
-            { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: tam, lines: [LINE('bottles of lamp oil', 9, 'Nine copper', 3), LINE('coil of rope', 4, 'Four copper')] }] });
+        await answer(g, 'Tam sets three bottles and a coil of rope on the counter. "9 gold for the bottles of lamp oil. 4 gold for the coil of rope."',
+            { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: tam, lines: [LINE('bottles of lamp oil', 9, '9 gold', 3), LINE('coil of rope', 4, '4 gold')] }] });
         const offer = Object.values(g.state().offers).find((o) => o.seller === tam && !o.bid);
         const lot = offer.lines.find((l) => /lamp oil/.test(l.what)).id;
-        const purse = sheet(g).coin_cp;
+        const purse = sheet(g).gold;
         const before = g.state();
         const BUY2 = 'I buy two of the bottles of lamp oil.';
         const bought = await act(g, BUY2, { type: 'offer.accept', offer: offer.id, lines: [lot], qty: 2, quote: BUY2 });
-        assert.match(outcomeOf(g).actions[0], /ACCEPTS the offer — 2 bottles of lamp oil for 6 cp/);
-        assert.match(block(bought.context?.text, 'TRADE HERE NOW'), /bottles of lamp oil: [^·]+ · 1 left, 3 cp for them; coil of rope: [^·]+ · 1 for 4 cp/);
-        await answer(g, 'Tam wraps two bottles and takes six copper.');
+        assert.match(outcomeOf(g).actions[0], /ACCEPTS the offer — 2 bottles of lamp oil for 6 gold/);
+        assert.match(block(bought.context?.text, 'TRADE HERE NOW'), /bottles of lamp oil: [^·]+ · 1 left, 3 gold for them; coil of rope: [^·]+ · 1 for 4 gold/);
+        await answer(g, 'Tam wraps two bottles and takes 6 gold.');
         s = g.state();
-        assert.equal(sheet(g).coin_cp, purse - 6);
+        assert.equal(sheet(g).gold, purse - 6);
         assert.deepEqual(oil(s), [[2, 2]], 'his own: two bottles in his possession and on his sheet');
         assert.deepEqual([s.offers[offer.id].status, s.offers[offer.id].lines.find((l) => l.id === lot).sold], ['open', 2], 'the lot stays on offer');
         // the purchase message edited: refolded from its words, the new plan books once, the reply is generated again
@@ -239,18 +239,18 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         assert.deepEqual(g.state(), before, 'the edited message is unplayed: nothing of the first purchase stands');
         nextPlan(g, BUY1, { type: 'offer.accept', offer: offer.id, lines: [lot], qty: 1 });
         const edited = await only(g, ['plan'], () => prepareGenerationAsync(g.chat, content, { type: 'swipe', settings: { planner: true }, llm: g.llm }));
-        assert.match(block(edited.context?.text, 'TRADE HERE NOW'), /bottles of lamp oil: [^·]+ · 2 left, 6 cp for them/);
-        await swipe(g, input + 1, 'Tam wraps one bottle and takes three copper.', { expected: {}, deltas: [] });
+        assert.match(block(edited.context?.text, 'TRADE HERE NOW'), /bottles of lamp oil: [^·]+ · 2 left, 6 gold for them/);
+        await swipe(g, input + 1, 'Tam wraps one bottle and takes 3 gold.', { expected: {}, deltas: [] });
         s = g.state();
-        assert.equal(sheet(g).coin_cp, purse - 3, 'the edited purchase, once');
+        assert.equal(sheet(g).gold, purse - 3, 'the edited purchase, once');
         assert.deepEqual(oil(s), [[1, 1]]);
         assert.equal(s.offers[offer.id].lines.find((l) => l.id === lot).sold, 1);
-        assert.deepEqual(active(g, 'transaction.completed').filter((e) => e.d.offer === offer.id).map((e) => [e.d.units, e.d.cp]), [[[1], 3]], 'one purchase booked: the edited one');
+        assert.deepEqual(active(g, 'transaction.completed').filter((e) => e.d.offer === offer.id).map((e) => [e.d.units, e.d.gold]), [[[1], 3]], 'one purchase booked: the edited one');
         const next = await act(g, 'And the rest of the bottles?');
-        assert.match(offersLine(g.seen.plan), /item="bottles of lamp oil"; 2 left, 6 cp for them/, 'the planner\'s catalog: what is left and its price');
-        assert.match(block(next.context?.text, 'TRADE HERE NOW'), /bottles of lamp oil: [^·]+ · 2 left, 6 cp for them/);
+        assert.match(offersLine(g.seen.plan), /item="bottles of lamp oil"; 2 left, 6 gold for them/, 'the planner\'s catalog: what is left and its price');
+        assert.match(block(next.context?.text, 'TRADE HERE NOW'), /bottles of lamp oil: [^·]+ · 2 left, 6 gold for them/);
         await answer(g, 'Tam taps the two bottles left on the counter.');
-        assert.match(offersLine(g.seen.extract), /item="bottles of lamp oil"; 2 left, 6 cp for them/, 'the extractor\'s catalog: the same rest');
+        assert.match(offersLine(g.seen.extract), /item="bottles of lamp oil"; 2 left, 6 gold for them/, 'the extractor\'s catalog: the same rest');
 
         // ---- 6. save and load: the JSON round trip folds to the same state; play continues from it
         const live = g.state();

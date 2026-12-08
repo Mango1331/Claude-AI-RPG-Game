@@ -12,7 +12,8 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { loadProductContent } from '../helpers.js';
-import { engineAt, loadCorpus } from '../../tools/replay/replay.mjs';
+import { engineAt, loadCorpus, goldEngine } from '../../tools/replay/replay.mjs';
+import { recording } from '../../tools/gold/convert.mjs';
 import * as Prüfer from '../../tools/replay/mechanical_invariants.mjs';
 import * as Validate from '../../src/validate.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
@@ -37,7 +38,9 @@ function corpora() {
     const chats = loadCorpus().map((r) => [`replay:${r.source.label}`, r.chat]);
     const dir = path.join(root, 'tests/replay/modern'), gz = (n) => JSON.parse(gunzipSync(fs.readFileSync(path.join(dir, `${n}.json.gz`))));
     const pool = gz('messages');
-    for (const arm of Object.keys(JSON.parse(fs.readFileSync(path.join(dir, 'sources.json'))))) chats.push([`modern:${arm.split('20261127-')[1]}`, gz(arm).messages.map((k) => pool[k])]);
+    // Arch P1C: the modern corpus is recorded in the old coins; an engine of gold reads it value-equally adapted on load
+    const adapt = goldEngine(E.content) ? recording : (chat) => chat;
+    for (const arm of Object.keys(JSON.parse(fs.readFileSync(path.join(dir, 'sources.json'))))) chats.push([`modern:${arm.split('20261127-')[1]}`, adapt(gz(arm).messages.map((k) => pool[k]))]);
     chats.push(['user22', u22]);
     return chats;
 }
@@ -76,13 +79,13 @@ test('F4a S1–S7: each region names its broken state; the whole state of a figh
         ['inventory mirror', (t) => { t.entities.pc.sheet.inventory['obj.t9.gone'] = 1; }, 'inventory obj.t9.gone names no object'],
         ['S3 identity', (t) => { (t.party ||= { members: {}, agreements: {}, claims: {} }).members['mon.wolf_x'] = { who: 'mon.wolf_x', mode: 'follow' }; }, 'party member mon.wolf_x is no person of the world'],
         ['S4', (t) => { t.party.members['npc.dole'] = { ...t.party.members['npc.dole'], mode: 'wait', at: 'loc.ashbridge' }; }, `party member npc.dole waits at loc.ashbridge and is present at ${s.scene.at}`],
-        ['claim', (t) => { t.party.claims.x = { id: 'x', who: 'npc.dole', amount: 80, paid: 90 }; }, 'party claim x: paid 90 of 80 cp'],
+        ['claim', (t) => { t.party.claims.x = { id: 'x', who: 'npc.dole', amount: 80, paid: 90 }; }, 'party claim x: paid 90 of 80 gold'],
         ['S6 band', (t) => { t.encounter.combatants[foe].current.band = 'CLOSE'; }, `combatant ${foe} band CLOSE`],
         ['S6 line edge', (t) => { t.encounter.line.x[foe] = 9; }, `combat line position ${foe} 9 outside -3..3`],
         ['S6 line identity', (t) => { t.encounter.line.x['npc.ghost'] = 1; }, 'combat line position of missing npc.ghost'],
         ['S6 fighter off the line', (t) => { delete t.encounter.line.x[foe]; }, `combatant ${foe} has no place on the combat line`],
-        ['S7 line', (t) => { t.offers.o9 = { id: 'o9', status: 'open', lines: [{ id: 'l1', what: 'rope', qty: 0, price_cp: -2 }] }; }, 'offer o9 line l1 quantity 0'],
-        ['S7 bid', (t) => { t.offers.o9 = { id: 'o9', status: 'open', bid: true, terms: 'firm', price_cp: -5, lines: [] }; }, 'offer o9 price -5'],
+        ['S7 line', (t) => { t.offers.o9 = { id: 'o9', status: 'open', lines: [{ id: 'l1', what: 'rope', qty: 0, price_gold: -2 }] }; }, 'offer o9 line l1 quantity 0'],
+        ['S7 bid', (t) => { t.offers.o9 = { id: 'o9', status: 'open', bid: true, terms: 'firm', price_gold: -5, lines: [] }; }, 'offer o9 price -5'],
     ];
     for (const [what, change, message] of cases) {
         const found = broken(change);
@@ -98,10 +101,10 @@ test('F4a S1–S7: each region names its broken state; the whole state of a figh
 });
 
 test('F4a log scan: a once-only key in two active messages is a second booking; an identical record in swipe_info is an alternative', () => {
-    const gift = { t: 'transaction.completed', d: { to: 'pc', from: 'npc.x', cp: 5, gift: { id: 'gift.t3.aa' } } };
+    const gift = { t: 'transaction.completed', d: { to: 'pc', from: 'npc.x', gold: 5, gift: { id: 'gift.t3.aa' } } };
     const keys = [
         [{ t: 'quest.created', d: { quest: { id: 'quest.a' } } }, 'contract quest.a created twice'],
-        [{ t: 'transaction.completed', d: { from: 'guild', to: 'pc', quest: 'quest.a', cp: 50 } }, 'Guild payout for quest.a twice'],
+        [{ t: 'transaction.completed', d: { from: 'guild', to: 'pc', quest: 'quest.a', gold: 50 } }, 'Guild payout for quest.a twice'],
         [{ t: 'xp.changed', d: { id: 'npc.dole', quest: 'quest.a', amount: 9, xp: 9 } }, 'quest XP for quest.a to npc.dole twice'],
         [gift, 'gift gift.t3.aa booked twice'],
         [{ t: 'encounter.ended', d: { id: 'enc.t5' } }, 'encounter enc.t5 ended twice'],
@@ -119,7 +122,7 @@ test('F4a log scan: a once-only key in two active messages is a second booking; 
     const order = createLogScan();
     order.events([{ t: 'turn.begun', d: { turn: 4 } }, { t: 'time.advanced', d: { minutes: 10 } }], 'message 1');
     order.events([{ t: 'turn.begun', d: { turn: 4 } }, { t: 'time.advanced', d: { minutes: -5 } }, { t: 'party.claim', d: { id: 'c', paid: 90, amount: 80 } }], 'message 3');
-    assert.deepEqual(order.problems, ['message 3: turn 4 after turn 4', 'message 3: time runs backwards (-5 minutes)', 'message 3: party claim c paid 90 of 80 cp']);
+    assert.deepEqual(order.problems, ['message 3: turn 4 after turn 4', 'message 3: time runs backwards (-5 minutes)', 'message 3: party claim c paid 90 of 80 gold']);
     // §7.3: a reply whose identical record lies in its other swipe (ST's copy of extra) is read once; the same record in
     // a second active message is a second booking; S8: a played player message holds its booked text
     const record = { text_hash: hash32('He takes the coin.'), events: [{ t: 'coin.changed', d: { id: 'pc', value: 5, delta: 5 } }, gift] };
@@ -150,7 +153,7 @@ test('F4a S1 at its producer: a later Guild notice at "the X" hunts at the estab
     s.guild.boards = {};
     for (const p of Object.values(s.places)) delete p.dungeon;
     const need = { branch: 'loc.glassmere', rank: 'Novice', day: 1, have: [], missing: 1, c: true, progression: true };
-    const listing = (where, title) => ({ title, client: 'herders', rank: 'Novice', level: 4, qtype: 'standard', payout_cp: 120, task: 'Cull the wolves.',
+    const listing = (where, title) => ({ title, client: 'herders', rank: 'Novice', level: 4, qtype: 'standard', payout_gold: 120, task: 'Cull the wolves.',
         desired_end_state: 'The wolves are culled.', proof: [], objectives: [{ verb: 'DEFEAT', what: 'grey wolf', qty: 2, unit: null, where }],
         habitat: { species: 'grey wolf', anchor: 'wolf', min_level: 4, max_level: 7 } });
     const book = (l) => {

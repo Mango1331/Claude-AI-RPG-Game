@@ -11,10 +11,10 @@ import { validateState } from '../../src/validate.js';
 const content = await loadProductContent();
 const KEEPER = { seq: 1, type: 'person.new', ref: 'keeper', name: 'Odo', role: 'shopkeeper', desc: ['lean shopkeeper'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' };
 const BOY = { seq: 2, type: 'person.new', ref: 'boy', name: 'Pip', role: 'errand boy', desc: ['errand boy'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' };
-const coin = (g) => g.state().entities.pc.sheet.coin_cp;
+const coin = (g) => g.state().entities.pc.sheet.gold;
 const idOf = (g, name) => Object.keys(g.state().entities).find((id) => g.state().entities[id].name === name);
 const cards = (g) => g.state().decisions.filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation');
-const PAY = (to, cp, quote, money, more = {}) => ({ type: 'pay', to, amount_cp: cp, for: null, quote, money: money ? { quote: money, currency_quote: null } : null, recipient_quote: null, ...more });
+const PAY = (to, gold, quote, money, more = {}) => ({ type: 'pay', to, amount_gold: gold, for: null, quote, money: money ? { quote: money } : null, recipient_quote: null, ...more });
 
 async function shop() {
     const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
@@ -33,10 +33,10 @@ function reloaded(g) {
 test('.144 S1 host: a card is visible and unpaid; #pay pays it once without a story turn; the next narration knows it is done', async () => {
     const g = await shop();
     const before = coin(g), odo = idOf(g, 'Odo');
-    const m = 'I leave five copper on the counter for Odo.';
-    await say(g, m, PAY(odo, 5, m, 'five copper'));
+    const m = 'I leave 5 gold on the counter for Odo.';
+    await say(g, m, PAY(odo, 5, m, '5 gold'));
     const card = cards(g)[0];
-    assert.deepEqual([card.seller, card.amount_cp, card.route], [odo, 5, 'free']);
+    assert.deepEqual([card.seller, card.amount_gold, card.route], [odo, 5, 'free']);
     assert.equal(coin(g), before);
     assert.match(outcomeOf(g).actions[0], new RegExp(`NOT PAID — payment card ${card.id.replace(/\./g, '\\.')}: .*Only the player's own message "#pay ${card.id.replace(/\./g, '\\.')}", sent on its own, pays exactly this`));
     await g.reply('Odo glances at the coins but leaves them lie.', { expected: {}, deltas: [] });
@@ -50,7 +50,7 @@ test('.144 S1 host: a card is visible and unpaid; #pay pays it once without a st
     g.llm = async (req) => { asked.push(req.purpose); return llm(req); };
     const r = await say(g, `#pay ${card.id}`);
     assert.equal(r.action, 'panels');
-    assert.match(r.panels.join('\n'), /PAID — 5 cp to Odo/);
+    assert.match(r.panels.join('\n'), /PAID — 5 gold to Odo/);
     assert.deepEqual(asked, []);
     assert.equal(coin(g), before - 5);
     assert.equal(g.state().turn, turn, 'no story turn');
@@ -62,21 +62,21 @@ test('.144 S1 host: a card is visible and unpaid; #pay pays it once without a st
     // the next story message: the narrator's engine block tells the handover as done, once
     g.chat.push({ mes: 'I nod to Odo and look at the lanterns.', is_user: true, is_system: false, extra: {} });
     const block = JSON.stringify(turnBlock(g.chat, g.chat.length - 1, content).context);
-    assert.match(block, /PAID BEFORE THIS INPUT \(#pay dec\.pay\.t\d+\.1\): Alaric handed Odo 5 cp\. It is done/);
+    assert.match(block, /PAID BEFORE THIS INPUT \(#pay dec\.pay\.t\d+\.1\): Alaric handed Odo 5 gold\. It is done/);
 });
 
 test('.144 S1 host: two people in one message get two cards, each paid by its own #pay; different payments to one person make no card', async () => {
     const g = await shop();
     const before = coin(g), odo = idOf(g, 'Odo'), pip = idOf(g, 'Pip');
-    const m = 'I leave five copper for Odo and two copper for Pip on the counter.';
-    await say(g, m, PAY(odo, 5, 'I leave five copper for Odo', 'five copper'), PAY(pip, 2, 'two copper for Pip on the counter', 'two copper'));
-    assert.deepEqual(cards(g).map((d) => [d.seller, d.amount_cp]), [[odo, 5], [pip, 2]]);
+    const m = 'I leave 5 gold for Odo and 2 gold for Pip on the counter.';
+    await say(g, m, PAY(odo, 5, 'I leave 5 gold for Odo', '5 gold'), PAY(pip, 2, '2 gold for Pip on the counter', '2 gold'));
+    assert.deepEqual(cards(g).map((d) => [d.seller, d.amount_gold]), [[odo, 5], [pip, 2]]);
     for (const d of cards(g)) await say(g, `#pay ${d.id}`);
     assert.equal(coin(g), before - 7);
     reloaded(g);
     await g.reply('They take the coins.', { expected: {}, deltas: [] });
-    const c = 'I leave five copper for Odo, then three copper more for Odo.';
-    await say(g, c, PAY(odo, 5, 'I leave five copper for Odo', 'five copper'), PAY(odo, 3, 'then three copper more for Odo', 'three copper'));
+    const c = 'I leave 5 gold for Odo, then 3 gold more for Odo.';
+    await say(g, c, PAY(odo, 5, 'I leave 5 gold for Odo', '5 gold'), PAY(odo, 3, 'then 3 gold more for Odo', '3 gold'));
     assert.deepEqual(cards(g), []);
     assert.deepEqual(outcomeOf(g).resolutions.map((x) => x.status), ['pending', 'clarify']);
     assert.equal(coin(g), before - 7);
@@ -85,8 +85,8 @@ test('.144 S1 host: two people in one message get two cards, each paid by its ow
 test('.144 S1 host: the card lapses with his next acting message; words never pay it', async () => {
     const g = await shop();
     const before = coin(g), odo = idOf(g, 'Odo');
-    const m = 'I leave five copper on the counter for Odo.';
-    await say(g, m, PAY(odo, 5, m, 'five copper'));
+    const m = 'I leave 5 gold on the counter for Odo.';
+    await say(g, m, PAY(odo, 5, m, '5 gold'));
     const id = cards(g)[0].id;
     await g.reply('Odo waits.', { expected: {}, deltas: [] });
     await say(g, 'Yes, I pay him.', PAY(odo, 5, 'Yes, I pay him.', null));
@@ -99,8 +99,8 @@ test('.144 S1 host: the card lapses with his next acting message; words never pa
 test('.144 S1 host: deleting the card message after #pay stops the fold instead of booking the old coin', async () => {
     const g = await shop();
     const odo = idOf(g, 'Odo');
-    const m = 'I leave five copper on the counter for Odo.';
-    await say(g, m, PAY(odo, 5, m, 'five copper'));
+    const m = 'I leave 5 gold on the counter for Odo.';
+    await say(g, m, PAY(odo, 5, m, '5 gold'));
     const id = cards(g)[0].id;
     const at = g.chat.findLastIndex((x) => x.is_user && x.mes === m);
     await g.reply('Odo waits.', { expected: {}, deltas: [] });
@@ -118,28 +118,28 @@ test('.144 S1 host: deleting the card message after #pay stops the fold instead 
 test('.144 S1 host §6.4: two payments, a panel in between, then a story message: the next narration knows both handovers, once', async () => {
     const g = await shop();
     const odo = idOf(g, 'Odo'), pip = idOf(g, 'Pip');
-    const m = 'I leave five copper for Odo and two copper for Pip on the counter.';
-    await say(g, m, PAY(odo, 5, 'I leave five copper for Odo', 'five copper'), PAY(pip, 2, 'two copper for Pip on the counter', 'two copper'));
+    const m = 'I leave 5 gold for Odo and 2 gold for Pip on the counter.';
+    await say(g, m, PAY(odo, 5, 'I leave 5 gold for Odo', '5 gold'), PAY(pip, 2, '2 gold for Pip on the counter', '2 gold'));
     await g.reply('They look at the coins.', { expected: {}, deltas: [] });
     for (const d of cards(g)) await say(g, `#pay ${d.id}`);
     await say(g, '#bag');
     g.chat.push({ mes: 'I nod to them both.', is_user: true, is_system: false, extra: {} });
     const block = JSON.stringify(turnBlock(g.chat, g.chat.length - 1, content).context);
     assert.equal((block.match(/PAID BEFORE THIS INPUT/g) || []).length, 2);
-    assert.match(block, /Alaric handed Odo 5 cp/);
-    assert.match(block, /Alaric handed Pip 2 cp/);
+    assert.match(block, /Alaric handed Odo 5 gold/);
+    assert.match(block, /Alaric handed Pip 2 gold/);
 });
 
 test('.144 S1 host §6.4: the same card id with other content after an edit (other words or amount) stops the fold before its coin', async () => {
     const g = await shop();
     const odo = idOf(g, 'Odo');
-    const m = 'I leave five copper on the counter for Odo.';
-    await say(g, m, PAY(odo, 5, m, 'five copper'));
+    const m = 'I leave 5 gold on the counter for Odo.';
+    await say(g, m, PAY(odo, 5, m, '5 gold'));
     const id = cards(g)[0].id;
     const at = g.chat.findLastIndex((x) => x.is_user && x.mes === m);
     await g.reply('Odo waits.', { expected: {}, deltas: [] });
     await say(g, `#pay ${id}`);
-    for (const change of [(d) => { d.source.input_hash = 'x0'; }, (d) => { d.amount_cp = 6; }]) {
+    for (const change of [(d) => { d.source.input_hash = 'x0'; }, (d) => { d.amount_gold = 6; }]) {
         const edited = structuredClone(g.chat);
         // the card message as an edit re-resolved it: the same id dec.pay.t<turn>.<seq>, other source words or amount
         change(rec(edited[at]).events.find((e) => e.t === 'decision.opened' && e.d.decision.id === id).d.decision);

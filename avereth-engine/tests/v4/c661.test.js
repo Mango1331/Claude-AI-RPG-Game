@@ -11,7 +11,7 @@ const content = await loadContent();
 const QID = 'quest.lighthouse_test';
 const quest = () => ({
     id: QID, title: 'Letters to the Lighthouse Keeper', kind: 'guild_contract',
-    status: 'active', payout_cp: 60, notes: [], details: [], proof: [],
+    status: 'active', payout_gold: 60, notes: [], details: [], proof: [],
     desired_end_state: 'The sealed satchel and oil requisition are delivered.',
     objectives: [
         { id: 'o1', verb: 'DELIVER', what: 'sealed satchel of harbor letters', qty: 1, status: 'open' },

@@ -9,7 +9,7 @@ import { validateState } from '../../src/validate.js';
 
 const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/batch25_payment_arrival.json', import.meta.url)));
-const money = s => s.entities.pc.sheet.coin_cp;
+const money = s => s.entities.pc.sheet.gold;
 async function original(arrive = true) {
     const chat = structuredClone(f.prefix);
     assert.equal(chat.length, 109);
@@ -70,10 +70,10 @@ async function pair() {
     const ids = ['Odo', 'Nell'].map(name => Object.values(g.state().entities).find(e => e.name === name).id);
     return { g, ids };
 }
-const pay = (to, n) => ({ type: 'pay', to, amount_cp: n, for: null, money: { quote: `${n} copper`, currency_quote: null }, recipient_quote: null });
+const pay = (to, n) => ({ type: 'pay', to, amount_gold: n, for: null, money: { quote: `${n} gold` }, recipient_quote: null });
 test('152 two cards expire on arrival; reload preserves expiry and an unapplied alternate reply never debits', async () => {
     const { g, ids } = await pair(), before = money(g.state());
-    await say(g, 'I give Odo 2 copper and Nell 3 copper, then leave for Alderwatch.', pay(ids[0], 2), pay(ids[1], 3), { type: 'go', to: 'loc.alderwatch' });
+    await say(g, 'I give Odo 2 gold and Nell 3 gold, then leave for Alderwatch.', pay(ids[0], 2), pay(ids[1], 3), { type: 'go', to: 'loc.alderwatch' });
     const cards = g.state().decisions.filter(d => d.route === 'free'); assert.equal(cards.length, 2);
     await g.reply('Alaric leaves the shop and reaches Alderwatch.', { scene: 'loc.alderwatch', expected: { 3: { arrived: true, at: 'loc.alderwatch', with: null } }, deltas: [{ seq: 1, type: 'arrive', at: 'loc.alderwatch', with: null, forced_by: null }] });
     assert.deepEqual(foldChat(g.chat).errors, []);
@@ -94,7 +94,7 @@ test('152 two cards expire on arrival; reload preserves expiry and an unapplied 
 });
 test('152 payment before departure remains once-only and actual source/confirmation edits remain blocked', async () => {
     const { g, ids } = await pair(), before = money(g.state());
-    await say(g, 'I give Odo 2 copper.', pay(ids[0], 2));
+    await say(g, 'I give Odo 2 gold.', pay(ids[0], 2));
     const source = g.chat.length - 1, card = g.state().decisions.find(d => d.route === 'free');
     await g.reply('Odo waits.', { expected: {}, deltas: [] });
     await say(g, `#pay ${card.id}`); const confirm = g.chat.findLastIndex(m => m.is_user);

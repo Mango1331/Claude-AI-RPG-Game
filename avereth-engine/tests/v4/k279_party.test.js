@@ -47,8 +47,8 @@ test('K2.1: an open offer naming such a share (kept from before .279) is never a
     assert.equal(s.party.agreements['party.npc.dole.c279'].phase, 'open');
     assert.ok(!s.party.members[DOLE], 'no member, nothing to pay out as 80/80');
     // a fixed fee and half the payout keep their own terms
-    const fee = world(at(17), '"Ten copper and I fight with you," Dole said.', [offer('Ten copper and I fight with you,', { amount: 10, money: 'Ten copper' })]);
-    assert.deepEqual(agreements(fee.state).map((a) => a.terms.cp), [10]);
+    const fee = world(at(17), '"10 gold and I fight with you," Dole said.', [offer('10 gold and I fight with you,', { amount: 10, money: '10 gold' })]);
+    assert.deepEqual(agreements(fee.state).map((a) => a.terms.gold), [10]);
     const half = world(at(17), '"Half the pay and I fight with you," Dole said.', [offer('Half the pay and I fight with you,', { share: 'half' })]);
     assert.deepEqual(agreements(half.state).map((a) => a.terms.half), [true]);
 });
@@ -77,12 +77,12 @@ test('K2.2 User22 M17: "split fifty-fifty and we can team up" as his invitation 
     const s = foldChat(copy, 18).state;
     assert.equal(s.party.members[DOLE]?.mode, 'follow', 'until .278 the equal split was read as a special term and failed');
     const a = s.party.agreements[s.party.members[DOLE].agreement];
-    assert.ok(!a.terms.half && !a.terms.cp, 'the ordinary equal share');
+    assert.ok(!a.terms.half && !a.terms.gold, 'the ordinary equal share');
     // paid at the real turn-in as the ordinary share (M53: 160 cp, 80 each)
     const s53 = at(53);
-    const before = s53.entities[DOLE].sheet.coin_cp;
+    const before = s53.entities[DOLE].sheet.gold;
     completeContract(s53, content, s53.quests[Q], (e) => applyEvent(s53, e), { c: true });
-    assert.equal(s53.entities[DOLE].sheet.coin_cp - before, 80);
+    assert.equal(s53.entities[DOLE].sheet.gold - before, 80);
 });
 
 test('K2.2: a counter-share in an answer is no acceptance; an answer by someone else or only by a pronoun after the name\'s paragraph accepts nothing', () => {

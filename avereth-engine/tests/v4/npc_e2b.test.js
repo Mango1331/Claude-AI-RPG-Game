@@ -244,7 +244,7 @@ test('E2-B B4a–B4d: a short rest, a quote, a choice he did not make and an unb
 test('E2-B B4e: the replay corpus memories – engine words keep a part out, a noun pair is no split, a pronoun part has no subject; the clerk\'s own advice is kept', () => {
     const kept = (t) => stripOwned(t, { store: 'memory' }).kept;
     // b17-rogue#218: "slip READY" alone is the engine's (no stamp or status kept from a split)
-    assert.deepEqual(kept('The grey-haired Guild clerk in Glassmere stamped his Glimmerdeep slip READY and paid out the posted sixty coppers, calling it fast work for a Novice.'), []);
+    assert.deepEqual(kept('The grey-haired Guild clerk in Glassmere stamped his Glimmerdeep slip READY and paid out the posted 60 gold, calling it fast work for a Novice.'), []);
     // b19-mage#12: the registration and the plate; "he stamped …" has no subject of its own once split
     assert.deepEqual(kept('The clerk registered Alaric Red at the Ashbridge Guild hall: the stone read Power Rank F, and he stamped a NOVICE plate, warning that replacing it costs coin and that contract payouts go against it.'), []);
     // b17-rogue#94: "the fisherwoman and the fishers" is one subject; the bounty part stays out, the next clause stays
@@ -252,8 +252,8 @@ test('E2-B B4e: the replay corpus memories – engine words keep a part out, a n
         ['then the contract comes back to her desk for the Novice board']);
     // b19-mage#130 / b17-warrior#220: a contract closed or sealed, an infinitive or participle fragment: nothing kept
     assert.deepEqual(kept("The Blackgate duty clerk checked the READY-sealed slip against the ledger, paid out the cull and closed the Reed Flat contract, noting the blood and advising the apothecary on Chandler's Row."), []);
-    assert.deepEqual(kept("The clerk sealed the Thornhollow boar contract slip and told Alaric to bring it back to settle up — three silver — and to ask for Ossler at the near charcoal-burners' camp."), []);
+    assert.deepEqual(kept("The clerk sealed the Thornhollow boar contract slip and told Alaric to bring it back to settle up — 30 gold — and to ask for Ossler at the near charcoal-burners' camp."), []);
     // b17-warrior#254: the payout falls, the clerk's own words to him stay
-    assert.deepEqual(kept('The Alderwatch desk clerk checked the READY seal on the boar hunt slip, paid out three silver, and told him not to spend it on drink before noon'),
+    assert.deepEqual(kept('The Alderwatch desk clerk checked the READY seal on the boar hunt slip, paid out 30 gold, and told him not to spend it on drink before noon'),
         ['The Alderwatch desk clerk told him not to spend it on drink before noon.']);
 });

@@ -31,7 +31,7 @@ export async function opsSmoke({ page, idle, calls, onReload, out }) {
     const snap = () => page.evaluate(async (base) => {
         const c = SillyTavern.getContext(), { foldChat } = await import(base + 'src/host.js'), f = foldChat(c.chat), s = f.state;
         const last = c.chat.findLast((m) => m.is_user);
-        return { length: c.chat.length, errors: f.errors.length, minute: s.clock.minute, coin: s.entities.pc.sheet.coin_cp, hp: s.entities.pc.sheet.hp,
+        return { length: c.chat.length, errors: f.errors.length, minute: s.clock.minute, coin: s.entities.pc.sheet.gold, hp: s.entities.pc.sheet.hp,
             quests: Object.fromEntries(Object.entries(s.quests).map(([k, q]) => [k, q.status])),
             holders: Object.fromEntries(Object.entries(s.objects).map(([k, o]) => [k, o.holder?.entity || (o.holder?.loc ? `loc:${o.holder.loc}` : o.holder?.consumed ? `consumed:${o.holder.consumed}` : null)])),
             weapon: s.entities.pc.sheet.equipment?.weapon ?? null, boards: (last?.extra?.avereth?.events || []).filter((e) => e.t === 'board.shown').length,

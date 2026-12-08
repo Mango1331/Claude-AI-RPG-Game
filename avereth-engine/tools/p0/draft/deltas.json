@@ -7,7 +7,7 @@
   "If the reply has Alaric decide something PLAYER ACTIONS does not list, report it only as overreach.",
   "Answer every key of expected; each key asks about the PLAYER ACTION with the same number.",
   "Known places, people, quests and objects by their id; a new place as {\"new\": {\"name\", \"kind\", \"parent\"}} (parent: a place id or one more {\"new\": …}).",
-  "Prices and coin are integers in copper (1 silver = 10 copper). The Guild's contract payout and the registration fee are the engine's; never report them.",
+  "Prices and coin are integers in whole gold. The Guild's contract payout and the registration fee are the engine's; never report them.",
   "Official Guild contracts come only from the engine's BOARD; never report a new one (if the reply shows one the BOARD lacks: overreach guild_listing)."
  ],
  "expected": {
@@ -31,10 +31,10 @@
   {"type": "object.new", "fields": {"name": {"type": "string"}, "kind": {"enum": ["resource", "item", "document", "trophy"]}, "qty": {"type": "integer", "min": 0}, "unit": {"type": "string", "nullable": true}, "holder": {"type": "string"}, "for_quest": {"ref": "quest", "nullable": true}}, "summary": "a physical thing that now exists (holder: a place id, \"here\" or a person); Alaric holds it only after his TAKES or GATHERS action"},
   {"type": "object.move", "fields": {"object": {"ref": "object"}, "qty": {"type": "integer", "min": 1, "nullable": true}, "to": {"type": "string"}}, "summary": "someone else hands or moves an object (to Alaric: \"pc\"); never away from Alaric"},
   {"type": "object.mark", "fields": {"object": {"ref": "object"}, "mark": {"type": "string"}, "by": {"type": "string"}}, "summary": "an object gets a mark (\"signed by the waystation master\")"},
-  {"type": "offer", "fields": {"seller": {"type": "string"}, "lines": {"array": "offer_line"}}, "summary": "someone names prices; lines: what, kind (goods|service), service (lodging, bath, laundry, meal, healing, training, other or null), qty, price_cp"},
-  {"type": "coin.gift", "fields": {"from": {"type": "string"}, "cp": {"type": "integer", "min": 1}, "why": {"type": "string"}}, "summary": "someone gives Alaric coin of their own will (never the Guild's payout)"},
-  {"type": "coerce", "fields": {"kind": {"enum": ["theft", "robbery", "confiscation", "fine"]}, "by": {"type": "string"}, "coin_cp": {"type": "integer", "min": 0, "nullable": true}, "object": {"type": "string", "nullable": true}, "because": {"type": "string"}}, "summary": "something is taken from Alaric against his will (never by the other side of a sale)"},
-  {"type": "quest.offer", "fields": {"title": {"type": "string"}, "giver": {"type": "string"}, "reward_cp": {"type": "integer", "min": 0, "nullable": true}, "objectives": {"array": "string"}, "proof": {"array": "string"}}, "summary": "private work someone offers (never a Guild contract)"},
+  {"type": "offer", "fields": {"seller": {"type": "string"}, "lines": {"array": "offer_line"}}, "summary": "someone names prices; lines: what, kind (goods|service), service (lodging, bath, laundry, meal, healing, training, other or null), qty, price_gold"},
+  {"type": "coin.gift", "fields": {"from": {"type": "string"}, "gold": {"type": "integer", "min": 1}, "why": {"type": "string"}}, "summary": "someone gives Alaric coin of their own will (never the Guild's payout)"},
+  {"type": "coerce", "fields": {"kind": {"enum": ["theft", "robbery", "confiscation", "fine"]}, "by": {"type": "string"}, "gold": {"type": "integer", "min": 0, "nullable": true}, "object": {"type": "string", "nullable": true}, "because": {"type": "string"}}, "summary": "something is taken from Alaric against his will (never by the other side of a sale)"},
+  {"type": "quest.offer", "fields": {"title": {"type": "string"}, "giver": {"type": "string"}, "reward_gold": {"type": "integer", "min": 0, "nullable": true}, "objectives": {"array": "string"}, "proof": {"array": "string"}}, "summary": "private work someone offers (never a Guild contract)"},
   {"type": "quest.detail", "fields": {"quest": {"ref": "quest"}, "note": {"type": "string"}, "schedule": {"type": "string", "nullable": true}}, "summary": "the giver or the Guild desk adds a detail (a start time, a meeting place)"},
   {"type": "quest.progress", "fields": {"quest": {"ref": "quest"}, "objective": {"type": "string"}, "status": {"enum": ["done", "failed", "open"]}}, "summary": "an objective visibly advanced (information only)"},
   {"type": "quest.close", "fields": {"quest": {"ref": "quest"}, "status": {"enum": ["completed", "failed"]}, "by": {"type": "string"}}, "summary": "private work closed by its giver; a Guild contract only as failed (it became impossible): Guild contracts are completed only when Alaric turns them in at a Guild hall"},

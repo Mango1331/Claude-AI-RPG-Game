@@ -25,7 +25,7 @@ const without = (o, k) => Object.fromEntries(Object.entries(o).filter(([x]) => x
 
 // ------------------------------------------------------------------------------------------------ (1) parser
 test('F0 (1): a nested |null field left out reads as null – offer service, a new place\'s parent, approach standpoint, sell price', () => {
-    const line = { what: 'bread', kind: 'goods', service: null, qty: 1, price_cp: 2, said: 'two copper', phase: 'firm', condition: null, pricing: { basis: 'total', quote: 'two copper' } };
+    const line = { what: 'bread', kind: 'goods', service: null, qty: 1, price_gold: 2, said: '2 gold', phase: 'firm', condition: null, pricing: { basis: 'total', quote: '2 gold' } };
     const mill = { new: { name: 'Mill', kind: 'site', parent: null } };
     const room = { new: { name: 'Room', kind: 'interior', parent: { new: { name: 'Inn', kind: 'site', parent: null } } } };
     const strip = (ref) => (ref?.new ? { new: { ...without(ref.new, 'parent'), ...(ref.new.parent?.new ? { parent: strip(ref.new.parent) } : {}) } } : ref);
@@ -38,7 +38,7 @@ test('F0 (1): a nested |null field left out reads as null – offer service, a n
         ['scene of the answer and of a delta', { scene: mill, expected: {}, deltas: [{ seq: 1, type: 'fact', s: 'a', p: 'b', o: 'c', scene: room }] }, (a) => { a.scene = strip(mill); a.deltas[0].scene = strip(room); }],
         ['expected go at', { expected: { 1: { arrived: true, at: mill } }, deltas: [{ seq: 1, type: 'arrive', at: mill }] }, (a) => { a.expected[1].at = strip(mill); a.deltas[0].at = strip(mill); }, { 1: 'go' }],
         ['expected approach standpoint', { expected: { 1: { standpoint: null } }, deltas: [] }, (a) => { a.expected[1] = {}; }, { 1: 'approach' }],
-        ['expected sell price_cp', { expected: { 1: { sold: false, price_cp: null } }, deltas: [] }, (a) => { a.expected[1] = { sold: false }; }, { 1: 'sell' }],
+        ['expected sell price_gold', { expected: { 1: { sold: false, price_gold: null } }, deltas: [] }, (a) => { a.expected[1] = { sold: false }; }, { 1: 'sell' }],
     ];
     for (const [what, explicit, leaveOut, keys = {}] of pairs) {
         const omitted = structuredClone(explicit);
@@ -55,14 +55,14 @@ test('F0 (1): a nested |null field left out reads as null – offer service, a n
     // protection: only fields the schema has as |null – a field that needs a value stays an error for the repair
     assert.equal(read({ expected: {}, deltas: [{ seq: 1, type: 'offer', seller: 'npc.x', lines: [without(line, 'qty')] }] }).rejected.length, 1, 'qty is required');
     assert.equal(read({ expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'Mill', parent: null } } }] }).rejected.length, 1, 'kind is required');
-    assert.equal(read({ expected: { 1: { price_cp: 5 } }, deltas: [] }, { 1: 'sell' }).complete, false, 'sold is required');
+    assert.equal(read({ expected: { 1: { price_gold: 5 } }, deltas: [] }, { 1: 'sell' }).complete, false, 'sold is required');
     assert.equal(read({ expected: {}, deltas: [{ seq: 1, type: 'object.new', name: 'Primer', kind: 'document', qty: 1, holder: 'npc.x', teaches: {} }] }).rejected.length, 1, 'teaches.source is required');
 });
 
 // ------------------------------------------------------------------------------------------------ (2) contract once
 test('F0 (2): a contract created again in a stored history neither stops the fold nor replaces it silently; the Prüfer refuses it', async () => {
     const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
-    const quest = { id: 'quest.r281_twice', title: 'Twice', kind: 'guild_contract', status: 'listed', taker: null, rank: 'Novice', payout_cp: 30, objectives: [], proof: [], history: [], details: [], notes: [], schedule: { starts_at: null, deadline: null } };
+    const quest = { id: 'quest.r281_twice', title: 'Twice', kind: 'guild_contract', status: 'listed', taker: null, rank: 'Novice', payout_gold: 30, objectives: [], proof: [], history: [], details: [], notes: [], schedule: { starts_at: null, deadline: null } };
     inject(g, [{ t: 'quest.created', d: { quest } }, { t: 'quest.status', d: { id: quest.id, from: 'listed', to: 'active', taker: 'pc' } }]);
     const prior = g.state();
     const again = { t: 'quest.created', d: { quest: { ...quest, title: 'Twice (other terms)' } } };
@@ -79,7 +79,7 @@ test('F0 (2): a contract created again in a stored history neither stops the fol
     s.guild.boards = {};
     for (const p of Object.values(s.places)) delete p.dungeon;
     const need = { branch: 'loc.glassmere', rank: 'Novice', day: 1, have: [], missing: 5, c: true, profile: 'count_hunt_clear' };
-    const listing = (i) => ({ title: `Pasture wolf ${i}`, client: 'farmer', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull a wolf at pasture ${i}.`,
+    const listing = (i) => ({ title: `Pasture wolf ${i}`, client: 'farmer', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull a wolf at pasture ${i}.`,
         desired_end_state: `The wolf at pasture ${i} is defeated.`, proof: [], objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `West pasture ${i}` }] });
     const parsed = parseBoard(JSON.stringify({ listings: Array.from({ length: 5 }, (_, i) => listing(i)) }), content, need, s);
     const created = [];

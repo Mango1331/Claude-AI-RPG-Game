@@ -248,9 +248,9 @@ test('PFLICHTANGABEN (GPT-DQ-07, ENT-346, ENT-352): in a Dungeon the encounter s
 // a trade at the Guild hall of the finance fixture (Tam the crateman), as tests/v4/r281_trade.test.js plays it
 const R = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/batch20_finance138.json.gz', import.meta.url)))).records;
 const TAMC = R[99].commands[0].to;
-const TOTAL = (quote) => ({ basis: 'total', quote, currency_quote: null });
-const L = (what, cp, words, qty = 1) => ({ what, kind: 'goods', service: null, qty, price_cp: cp, said: `${words} for the ${what}`, phase: 'firm', condition: null, pricing: TOTAL(words), equipment: false });
-const hallState = () => { const s = structuredClone(R[99].state); s.entities.pc.sheet.coin_cp = 200; return s; };
+const TOTAL = (quote) => ({ basis: 'total', quote });
+const L = (what, gold, words, qty = 1) => ({ what, kind: 'goods', service: null, qty, price_gold: gold, said: `${words} for the ${what}`, phase: 'firm', condition: null, pricing: TOTAL(words), equipment: false });
+const hallState = () => { const s = structuredClone(R[99].state); s.entities.pc.sheet.gold = 200; return s; };
 const next = (s) => { s.turn += 1; return s; };
 function playTurn(s, message, commands) {
     const g = guardCommands(message, commands, guardContext(s, content, buildCatalog(s, content, { known: true, c: true })));
@@ -262,7 +262,7 @@ const tradeCtx = (s, input, settings = NONE) => buildContext(structuredClone(s),
 
 test('PFLICHTANGABEN (Wirtschaft B1, B15, U4, U5, U6; ENT-354, ENT-360, ENT-361): the trade here now is mandatory: each current position with what is left of it and its price, the counterparty, his limit; a bought-up position or a closed offer is no purchase option', () => {
     // a lot of three bottles, two of it bought: one left (until .280 the narrator was told the lot as first offered)
-    const s = next(applyWorld(hallState(), content, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: TAMC, lines: [L('bottles of lamp oil', 9, 'Nine copper', 3)] }] }, { msg: 700, prose: 'Tam sets three bottles on the crate. "Nine copper for the bottles of lamp oil."' }).state);
+    const s = next(applyWorld(hallState(), content, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: TAMC, lines: [L('bottles of lamp oil', 9, '9 gold', 3)] }] }, { msg: 700, prose: 'Tam sets three bottles on the crate. "9 gold for the bottles of lamp oil."' }).state);
     const o = Object.values(s.offers).filter((x) => x.seller === TAMC && !x.bid).at(-1);
     playTurn(s, 'I buy two of them.', [{ seq: 1, type: 'offer.accept', offer: o.id, lines: ['l1'], qty: 2, quote: 'I buy two of them.' }]);
     next(s);
@@ -270,13 +270,13 @@ test('PFLICHTANGABEN (Wirtschaft B1, B15, U4, U5, U6; ENT-354, ENT-360, ENT-361)
     const trade = blockOf(c.text, 'TRADE HERE NOW');
     assert.ok(trade, 'until .280: no record of the trade here for the narrator');
     assert.equal(s.offers[o.id].lines[0].sold, 2);
-    assert.match(trade, /RECORDED GOODS: bottles of lamp oil: [^·]+ · 1 left, 3 cp for them — offered by .+\[npc\.[^\]]+\]/);
+    assert.match(trade, /RECORDED GOODS: bottles of lamp oil: [^·]+ · 1 left, 3 gold for them — offered by .+\[npc\.[^\]]+\]/);
     assert.ok(isP(c, 'trade_open') && isP(c, 'price_contract'), 'mandatory, with a flexible budget and rules allowance of 0');
     // his limit binds also a turn later: the narrator is told it (U4, a repeated limit)
-    playTurn(s, 'I buy a wedge of cheese for at most five copper.', [{ seq: 1, type: 'buy', what: 'wedge of cheese', from: TAMC, qty: null, max_cp: 5, any_price: false, quote: 'I buy a wedge of cheese for at most five copper', price_evidence: TOTAL('five copper') }]);
+    playTurn(s, 'I buy a wedge of cheese for at most 5 gold.', [{ seq: 1, type: 'buy', what: 'wedge of cheese', from: TAMC, qty: null, max_gold: 5, any_price: false, quote: 'I buy a wedge of cheese for at most 5 gold', price_evidence: TOTAL('5 gold') }]);
     next(s);
     c = tradeCtx(s, 'Well?');
-    assert.match(blockOf(c.text, 'TRADE HERE NOW'), /HIS OPEN TRADE DECISIONS HERE \(nothing changed hands yet\): to buy wedge of cheese from .+ · at most 5 cp \(his own words\)/);
+    assert.match(blockOf(c.text, 'TRADE HERE NOW'), /HIS OPEN TRADE DECISIONS HERE \(nothing changed hands yet\): to buy wedge of cheese from .+ · at most 5 gold \(his own words\)/);
     // the last bottle bought: the position is gone (bought up), not a purchase option
     playTurn(s, 'I buy the last bottle.', [{ seq: 1, type: 'offer.accept', offer: o.id, lines: ['l1'], qty: null, quote: 'I buy the last bottle.' }]);
     next(s);
@@ -287,8 +287,8 @@ test('PFLICHTANGABEN (Wirtschaft B1, B15, U4, U5, U6; ENT-354, ENT-360, ENT-361)
     const smith = structuredClone(R[123].state);
     c = tradeCtx(smith, 'What do you have?');
     const t = blockOf(c.text, 'TRADE HERE NOW');
-    assert.match(t, /RECORDED GOODS: fine F-Rank longsword: F weapon: ATK 14 · 1 for 140 cp; .+ — offered by .+\[npc\.npcsmith\]/);
-    assert.match(t, /BID FOR HIS THINGS: 14 F-Rank Crystal Beetle Chitin Plate \(his\) · 4 cp for all of it, one package — bid by .+\[npc\.npcsmith\]/);
+    assert.match(t, /RECORDED GOODS: fine F-Rank longsword: F weapon: ATK 14 · 1 for 140 gold; .+ — offered by .+\[npc\.npcsmith\]/);
+    assert.match(t, /BID FOR HIS THINGS: 14 F-Rank Crystal Beetle Chitin Plate \(his\) · 4 gold for all of it, one package — bid by .+\[npc\.npcsmith\]/);
     applyEvent(smith, { t: 'offer.closed', d: { id: 'offer.t104.6', status: 'declined' } });
     assert.doesNotMatch(tradeCtx(smith, 'What do you have?').text, /fine F-Rank longsword/, 'a closed offer is no current position');
 });
@@ -297,7 +297,7 @@ test('PFLICHTANGABEN (ENT-356, ENT-362): the learning source of a manual on offe
     // the Guild's stock of primers at the Glassmere hall (R[382]): what each teaches
     const guild = structuredClone(R[382].state);
     const t = blockOf(tradeCtx(guild, 'What primers do you keep?').text, 'TRADE HERE NOW');
-    assert.match(t, /Primer of Strike: manual · F · teaches strike · 1 for 80 cp \(Guild stock\) *;/, 'until .280: the primers on offer were not in the block');
+    assert.match(t, /Primer of Strike: manual · F · teaches strike · 1 for 80 gold \(Guild stock\) *;/, 'until .280: the primers on offer were not in the block');
     // a stack of arrows he carries (bought or found): counted in his arrows, not as a second thing
     const s = at(78);
     const before = s.entities.pc.sheet.inventory.standard_arrow ?? 0;

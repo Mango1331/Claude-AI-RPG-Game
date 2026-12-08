@@ -39,7 +39,7 @@ for(const n of ['58','59'])test(`Run14 original ${n}: strict rejection explains 
 test('Run14: unchanged new-name reference is sufficient for the complete original sequence',()=>{
  const a=corrected(),p=parse(a);assert.equal(p.valid,true,JSON.stringify(p.errors));
  const s=before(),r=applyWorld(s,content,p.value,{msg:44,prose:f.messages[44].mes});
- assert.equal(r.state.scene.at,hall);assert.equal(r.state.entities.pc.sheet.coin_cp,70);
+ assert.equal(r.state.scene.at,hall);assert.equal(r.state.entities.pc.sheet.gold,70);
  assert.ok(Object.values(r.state.quests).some(q=>q.status==='completed'));
  assert.equal(Object.values(r.state.objects).filter(o=>o.name==='heel of bread and hard cheese'&&o.holder?.entity==='pc').length,1);
  assert.equal(r.events.filter(e=>e.t==='coin.changed'&&e.d.delta===40).length,1);
@@ -102,7 +102,7 @@ test('Run14: repeated object.move cannot book the same gift twice',()=>{
 test('Run14: false scene cannot authorize a journey or a gift',()=>{
  const s=scene();const a={scene:hall,expected:{},deltas:[{seq:1,type:'arrive',at:hall,with:[]},item(2),move(3)]};
  const r=applyWorld(s,content,a,{msg:44});assert.equal(r.state.scene.at,s.scene.at);assert.equal(gifts(r).length,0);
- assert.equal(r.state.entities.pc.sheet.coin_cp,30);
+ assert.equal(r.state.entities.pc.sheet.gold,30);
 });
 test('Run14: event replay/JSON reload and alternate reply do not duplicate payout, loot or identity',()=>{
  const s=before(),r=applyWorld(s,content,corrected(),{msg:44,prose:f.messages[44].mes}),replay=clone(s);

@@ -148,7 +148,7 @@ test('a name the story has not said is not in the target list, the panels or the
     assert.equal(parseIntent('*I Quick Slash Mercenary Captain A*', g.state, content).target, id);
     // the story says it now: his name from here on in the HUD, while this fight keeps its label
     g.input('*I Quick Slash Mercenary Captain A*');
-    g.reply({}, '"Garrick Voss does not bleed for coppers," the captain spits.');
+    g.reply({}, '"Garrick Voss does not bleed for gold," the captain spits.');
     assert.equal(g.state.entities[id].known_name, null);
     assert.equal(g.state.encounter.combatants[id].label, 'Mercenary Captain A');
     assert.match(Object.fromEntries(worldRows(g.state, content)).Present, /Mercenary Captain A/);

@@ -26,19 +26,19 @@ test('Character HUD: every value comes from the state and changes the moment the
     assert.match(c.Skills, /Power Shot P1.*PP.*Rank F.*12 STA.*Standard Arrow with bow.*Raw Power/);
     assert.equal(c.Equipped, "Simple Traveler's Clothes · Starter Shortbow · Starter Light Armor · Starter Quiver");
     assert.equal(c.Carried, 'Small Pouch · Standard Arrow ×20');
-    assert.equal(c.Coin, '5 Silver');
+    assert.equal(c.Coin, '50 gold');
     assert.equal(c.Quests, '—');
     // coin, items, a quest and the Guild's registration, from one reply's report
-    g.input('"Two silver for the registration, and I\'ll take the vermin bill." *I pay and buy three arrows for 6 copper.*');
+    g.input('"20 gold for the registration, and I\'ll take the vermin bill." *I pay and buy three arrows for 6 gold.*');
     g.reply({
         new: [{ ref: 'clerk', name: 'Serah', kind: 'npc', desc: ['guild clerk'] }],
-        coin: [{ cp: -20, why: 'registration' }, { cp: -6, why: 'three arrows' }],
+        coin: [{ gold: -20, why: 'registration' }, { gold: -6, why: 'three arrows' }],
         items: [{ item: 'Standard Arrow', qty: 3, from: 'Serah', to: 'pc', why: 'bought' }],
         facts: [{ s: 'pc', p: 'guild_rank', o: 'novice' }],
         quests: [{ title: 'Vermin in the Malthouse Cellar', status: 'active', giver: 'Serah', level: 1, type: 'minor', rank: 'Novice' }],
     }, 'Serah, the guild clerk, counts the coin.');
     c = char(g);
-    assert.equal(c.Coin, '2 Silver 4 Copper');
+    assert.equal(c.Coin, '24 gold');
     assert.equal(c.Carried, 'Small Pouch · Standard Arrow ×23');
     assert.equal(c.Level, '1 Ranger · Power Rank F · Guild Rank Novice');
     assert.equal(c.Quests, 'Vermin in the Malthouse Cellar (active · Novice · Serah)');
@@ -144,23 +144,23 @@ test('drift: a narrator that writes wrong coin, HP, STA, quest status or positio
     };
     play('Ranger', 'CLASS SELECTED <avereth>{}</avereth>');
     play('Aimed Shot + Power Shot', 'DONE <avereth>{}</avereth>');
-    play('I pay the 2 silver gate toll.', 'The guard takes it.\n<avereth>{"coin":[{"cp":-20,"why":"gate toll"}],"quests":[{"title":"Rats","status":"offered","level":1,"type":"minor"}]}</avereth>');
+    play('I pay the 20 gold gate toll.', 'The guard takes it.\n<avereth>{"coin":[{"gold":-20,"why":"gate toll"}],"quests":[{"title":"Rats","status":"offered","level":1,"type":"minor"}]}</avereth>');
     const before = foldChat(chat).state;
-    assert.equal(before.entities.pc.sheet.coin_cp, 30);
+    assert.equal(before.entities.pc.sheet.gold, 30);
     // the narrator restates the state wrongly, in prose and in an old-style tracker block
     const r = play('I count my coins.', [
-        'You count 38 copper. Your wounds sting: HP: 50/80, STA 10/100. The Rats quest is completed; you stand in the Guild hall.',
+        'You count 38 gold. Your wounds sting: HP: 50/80, STA 10/100. The Rats quest is completed; you stand in the Guild hall.',
         '<avereth>{}</avereth>',
-        '<World_State>**Loc:** Guild hall | Lumenford</World_State><Character_Sheet>HP: 50/80 | STA: 10/100 | Coin: 3 Silver 8 Copper | Quests: Rats (completed)</Character_Sheet>',
+        '<World_State>**Loc:** Guild hall | Lumenford</World_State><Character_Sheet>HP: 50/80 | STA: 10/100 | Coin: 38 gold | Quests: Rats (completed)</Character_Sheet>',
     ].join('\n'));
     const after = foldChat(chat).state;
-    assert.equal(after.entities.pc.sheet.coin_cp, 30, 'canonical coin stays 30 cp');
+    assert.equal(after.entities.pc.sheet.gold, 30, 'canonical coin stays 30 gold');
     assert.equal(after.entities.pc.sheet.hp, 80);
     assert.equal(after.entities.pc.sheet.sta, 100);
     assert.equal(after.quests['quest.rats'].status, 'offered');
     assert.equal(after.scene.place, before.scene.place);
     const hud = chat.at(-1).extra.avereth.hud;
-    assert.match(hud, /<b>Coin<\/b>: 3 Silver</);
+    assert.match(hud, /<b>Coin<\/b>: 30 gold</);
     assert.match(hud, /HP 80\/80 \(unhurt\) · MP 60\/60 · STA 100\/100/);
     assert.match(hud, /Rats \(offered\)/);
     assert.doesNotMatch(hud, /Guild hall|Lumenford|38|50\/80/);

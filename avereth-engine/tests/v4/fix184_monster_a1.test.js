@@ -18,7 +18,7 @@ function foe(id, species, anchor, { desc = [], traits = '', name = null, attack 
         profile: { anchor, rank: 'F', level: 1, attack: { name: attack ?? content.anchors.get(anchor)?.attack ?? 'Bite' } } };
 }
 function fight(foes, { enc = 'enc.t9', objects = {} } = {}) {
-    const s = { turn: 9, entities: { pc: { id: 'pc', kind: 'pc', sheet: { coin_cp: 0, inventory: {}, equipment: {} } } }, objects, scene: { present: ['pc'] } };
+    const s = { turn: 9, entities: { pc: { id: 'pc', kind: 'pc', sheet: { gold: 0, inventory: {}, equipment: {} } } }, objects, scene: { present: ['pc'] } };
     const combatants = { pc: { id: 'pc', current: { hp: 20 } } };
     for (const f of foes) { s.entities[f.id] = f; combatants[f.id] = { id: f.id, current: { hp: 0 } }; }
     return lootEvents(s, content, { id: enc, combatants });
@@ -98,7 +98,7 @@ test('.184 A1 N1–N8 and the negative cases of GPT §8.4/K1: no organ the creat
 
 test('.184 A1 N9 unchanged: a foe that fled, surrendered or survived, and a fight Alaric fled, leave nothing', () => {
     const base = foe('mon.s', 'red stag', 'deer');
-    const s = { turn: 9, entities: { pc: { id: 'pc', kind: 'pc', sheet: { coin_cp: 0, inventory: {}, equipment: {} } }, 'mon.s': base }, objects: {}, scene: { present: ['pc'] } };
+    const s = { turn: 9, entities: { pc: { id: 'pc', kind: 'pc', sheet: { gold: 0, inventory: {}, equipment: {} } }, 'mon.s': base }, objects: {}, scene: { present: ['pc'] } };
     for (const current of [{ hp: 0, escaped: true }, { hp: 0, surrendered: true }]) assert.deepEqual(lootEvents(s, content, { id: 'enc.t1', combatants: { pc: { id: 'pc', current: { hp: 20 } }, 'mon.s': { id: 'mon.s', current } } }).events, []);
     assert.deepEqual(lootEvents({ ...s, entities: { ...s.entities, 'mon.s': { ...base, status: 'alive' } } }, content, { id: 'enc.t1', combatants: { pc: { id: 'pc', current: { hp: 20 } }, 'mon.s': { id: 'mon.s', current: { hp: 5 } } } }).events, []);
     assert.deepEqual(lootEvents(s, content, { id: 'enc.t1', combatants: { pc: { id: 'pc', current: { hp: 20, escaped: true } }, 'mon.s': { id: 'mon.s', current: { hp: 0 } } } }).events, []);
@@ -112,7 +112,7 @@ test('.184 A1 K2: two kinds "of the millpond" are two stacks; one kind from two 
     const one = fight([foe('mon.d', 'feral dog of the millpond', 'wolf'), foe('mon.e', 'feral dog of the marsh', 'wolf')], { enc: 'enc.t3' });
     const pelts = one.events.filter((e) => e.t === 'object.created' && e.d.object.material === 'pelt').map((e) => e.d.object);
     assert.deepEqual(pelts.map((p) => [p.id, p.qty]), [['obj.loot.feral_dog.pelt.f', 2]]);
-    const old = { 'obj.loot.of_the_millpond.pelt.f': { id: 'obj.loot.of_the_millpond.pelt.f', name: 'F-Rank Of The Millpond Pelt', qty: 2, holder: { entity: 'pc' }, rank: 'F', value_cp: 8 } };
+    const old = { 'obj.loot.of_the_millpond.pelt.f': { id: 'obj.loot.of_the_millpond.pelt.f', name: 'F-Rank Of The Millpond Pelt', qty: 2, holder: { entity: 'pc' }, rank: 'F', value_gold: 8 } };
     const held = fight([foe('mon.d', 'feral dog of the millpond', 'wolf')], { enc: 'enc.t3', objects: old });
     assert.ok(!held.events.some((e) => e.t === 'object.added' && e.d.id === 'obj.loot.of_the_millpond.pelt.f'), 'the old stack is left as it is');
     assert.ok(held.events.some((e) => e.t === 'object.created' && e.d.object.id === 'obj.loot.feral_dog.pelt.f'));

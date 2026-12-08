@@ -109,13 +109,13 @@ test('GPT-287-04: User26 played through on its own state – three searches, thr
     // the desk pays once; the hall's board of the day stands (no generator call)
     const saved = JSON.parse(JSON.stringify(chat));
     assert.deepEqual(state(saved), s);
-    const coin = s.entities.pc.sheet.coin_cp;
+    const coin = s.entities.pc.sheet.gold;
     const plan = JSON.stringify({ commands: [{ seq: 1, type: 'go', to: HALL, quote: 'i head back to the Guild hall' }, { seq: 2, type: 'quest.turn_in', quest: Q, quote: 'turn in the serpent contract' }] });
     const back = await playTurn(saved, '*i head back to the Guild hall and turn in the serpent contract*', 'He walks back into Ashbridge, up to the Guild desk, and the clerk counts the kills against the slip.',
         { plan: [{ purpose: 'plan', content: plan }], extract: [EXTRACT({ expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'He walks back into Ashbridge', minutes: 40 }, { seq: 2, type: 'arrive', at: HALL, with: null, forced_by: null }] })] });
     assert.deepEqual(back.asked, { plan: ['plan'], extract: ['extract'] });
     s = state(back.chat);
-    assert.deepEqual([s.scene.at, s.quests[Q].status, s.entities.pc.sheet.coin_cp], [HALL, 'completed', coin + 70]);
+    assert.deepEqual([s.scene.at, s.quests[Q].status, s.entities.pc.sheet.gold], [HALL, 'completed', coin + 70]);
     assert.equal(Math.floor(s.clock.minute / 1440), day, 'all on the day it began');
     assert.deepEqual(state(JSON.parse(JSON.stringify(back.chat))), s);
 });

@@ -47,10 +47,10 @@ test('Run 13 board: original generation publishes once, accepts a real listing a
  resolveCommands(s,content,[{seq:1,type:'quest.accept',quest:q.id,quote:'I accept this Guild contract.'}],emit,{c:true});assert.equal(q.status,'active');
  // Engine-owned result as precondition: ordinary hunt achieved by a recorded story alternative, no counterfeit kills.
  emit({t:'quest.ready',d:{id:q.id,note:'The colony dispersed permanently',alternative:'The colony dispersed permanently'}});
- assert.equal(contractReady(s,content,q,{c:true}).ok,true);const money=s.entities.pc.sheet.coin_cp;
+ assert.equal(contractReady(s,content,q,{c:true}).ok,true);const money=s.entities.pc.sheet.gold;
  resolveCommands(s,content,[{seq:2,type:'quest.turn_in',quest:q.id,quote:'I turn in this Guild contract.'}],emit,{c:true});
- assert.equal(q.status,'completed');assert.equal(s.entities.pc.sheet.coin_cp,money+q.payout_cp);assert.ok(ev.some(e=>e.t==='xp.changed'));
- resolveCommands(s,content,[{seq:3,type:'quest.turn_in',quest:q.id,quote:'I turn in this Guild contract again.'}],emit,{c:true});assert.equal(s.entities.pc.sheet.coin_cp,money+q.payout_cp);
+ assert.equal(q.status,'completed');assert.equal(s.entities.pc.sheet.gold,money+q.payout_gold);assert.ok(ev.some(e=>e.t==='xp.changed'));
+ resolveCommands(s,content,[{seq:3,type:'quest.turn_in',quest:q.id,quote:'I turn in this Guild contract again.'}],emit,{c:true});assert.equal(s.entities.pc.sheet.gold,money+q.payout_gold);
  const replay=clone(fixture.states[8]);for(const e of JSON.parse(JSON.stringify(ev)))applyEvent(replay,e);assert.deepEqual(JSON.parse(JSON.stringify(replay)),JSON.parse(JSON.stringify(s)));
 });
 test('Run 13 board: rank-incompatible floors and nonexistent cull populations remain invalid', () => {

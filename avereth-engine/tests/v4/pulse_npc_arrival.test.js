@@ -8,32 +8,32 @@ import { emptyState, applyEvent } from '../../src/state.js';
 function base(){
  const s=emptyState();for(const e of startCampaign(E.content,{runtime:'v4',ruleset:2,planner:true,seed:7}))applyEvent(s,e);
  s.places['loc.moor']={id:'loc.moor',name:'Red moor',kind:'wilderness',parent:'realm.valedorn_crown',realm:'realm.valedorn_crown',tags:[]};
- s.scene.at='loc.moor';s.mode='story';s.entities.pc.sheet.coin_cp=100;
+ s.scene.at='loc.moor';s.mode='story';s.entities.pc.sheet.gold=100;
  s.last.outcome={kind:'v4',c:true,auth:{c:true,gos:[],pulse:{v:1,governs:true,rolled:true,open:false,exposure:'scene'}},expected_keys:{}};
  return s;
 }
 const apply=(s,deltas,prose)=>applyWorld(s,E.content,{scene:'here',expected:{},deltas:deltas.map((d,i)=>({seq:i+1,...d}))},{msg:50,prose});
 const newPerson={type:'person.new',ref:'robber',name:'Rask',role:'bandit',desc:['armed bandit'],present:true,relevant:true,at:null,band:'SHORT'};
-const take=(by)=>({type:'coerce',by,kind:'robbery',coin_cp:10,object:null,because:'at knife point'});
+const take=(by)=>({type:'coerce',by,kind:'robbery',gold:10,object:null,because:'at knife point'});
 
 function known(){const s=base();s.entities['npc.rask']={id:'npc.rask',kind:'npc',name:'Rask',status:'alive',descriptors:['bandit'],template:'bandit',at:null,card:{}};s.scene.present=['pc'];return s;}
 const enter={type:'enter',who:'npc.rask',evidence:'Rask stood beside him.'};
-const prose='Rask stood beside him. Rask lunges at him with his knife. The bandit took ten copper from his purse at knife point.';
-test('A01 known arrival cannot take',()=>{const r=apply(known(),[enter,take('npc.rask')],prose);assert.equal(r.state.entities.pc.sheet.coin_cp,100);assert.ok(r.rejected.some(x=>x.rule==='pulse_take'));});
+const prose='Rask stood beside him. Rask lunges at him with his knife. The bandit took 10 gold from his purse at knife point.';
+test('A01 known arrival cannot take',()=>{const r=apply(known(),[enter,take('npc.rask')],prose);assert.equal(r.state.entities.pc.sheet.gold,100);assert.ok(r.rejected.some(x=>x.rule==='pulse_take'));});
 test('A07 known arrival cannot attack in a closed window',()=>{const r=apply(known(),[enter,{type:'hostile',by:['npc.rask']}],prose);assert.ok(r.rejected.some(x=>x.rule==='pulse'));});
 test('A11 original widow',async()=>{const r=await reply191('r191',26);assert.ok(r.state().scene.present.includes('npc.widow_hesse'));});
 test('A15 original sign',async()=>{const r=await reply191('w191',42);const d=eventsOf(r.record,'pulse.outcome')[0].d;assert.equal(d.persisted.threads,1);assert.equal(d.narrated,'likely');});
 const diag=r=>r.events.find(e=>e.t==='pulse.outcome').d;
 test('A02/A06 established actors keep rights, including leave/return and duplicate enter',()=>{
- for(const prefix of [[],[enter],[{type:'leave',who:'npc.rask'},enter]]){const s=known();s.scene.present.push('npc.rask');const r=apply(s,[...prefix,take('npc.rask')],prose);assert.equal(r.state.entities.pc.sheet.coin_cp,90);assert.equal(diag(r).persisted.npc_reentries,0);}
- const r=apply(base(),[newPerson,take('robber')],prose);assert.equal(r.state.entities.pc.sheet.coin_cp,100);
+ for(const prefix of [[],[enter],[{type:'leave',who:'npc.rask'},enter]]){const s=known();s.scene.present.push('npc.rask');const r=apply(s,[...prefix,take('npc.rask')],prose);assert.equal(r.state.entities.pc.sheet.gold,90);assert.equal(diag(r).persisted.npc_reentries,0);}
+ const r=apply(base(),[newPerson,take('robber')],prose);assert.equal(r.state.entities.pc.sheet.gold,100);
 });
 test('A03 guard fine/confiscation; A04 identity reuse; A16 deduplication',()=>{
  for(const kind of ['robbery','fine','confiscation'])for(const route of ['enter','reuse']){
   const s=known();s.entities['npc.rask'].at=s.scene.at;s.entities['npc.rask'].descriptors=['guard'];
   const intro=route==='enter'?enter:{...newPerson,ref:'npc.rask',role:'guard'};
   const r=apply(s,[intro,enter,{...take('npc.rask'),kind}],prose);
-  assert.equal(r.state.entities.pc.sheet.coin_cp,100);assert.ok(r.rejected.some(x=>x.rule==='pulse_take'));assert.equal(diag(r).persisted.npc_reentries,1);
+  assert.equal(r.state.entities.pc.sheet.gold,100);assert.ok(r.rejected.some(x=>x.rule==='pulse_take'));assert.equal(diag(r).persisted.npc_reentries,1);
  }
 });
 test('A05 mention, invalid presence, absent introduction and dead actor are not returns',()=>{
@@ -51,8 +51,8 @@ test('A07/A08 closed and peaceful windows forbid new attack; danger does not gra
  const r=apply(s,[enter,{type:'hostile',by:['npc.rask']}],prose);assert.ok(!r.state.encounter && !r.state.pending_combat.length);
 });
 test('A09 pending actors retain rights, newcomer becomes established next reply',()=>{
- const s=known();s.pending_combat=[{by:'npc.rask'}];const r=apply(s,[enter,take('npc.rask')],prose);assert.equal(r.state.entities.pc.sheet.coin_cp,90);
- const first=apply(known(),[enter,take('npc.rask')],prose);const next=apply(first.state,[take('npc.rask')],prose);assert.equal(next.state.entities.pc.sheet.coin_cp,90);
+ const s=known();s.pending_combat=[{by:'npc.rask'}];const r=apply(s,[enter,take('npc.rask')],prose);assert.equal(r.state.entities.pc.sheet.gold,90);
+ const first=apply(known(),[enter,take('npc.rask')],prose);const next=apply(first.state,[take('npc.rask')],prose);assert.equal(next.state.entities.pc.sheet.gold,90);
 });
 test('A16/A17 accepted threads count, rejected ones and episodes do not; closed window stays null',()=>{
  const d={type:'thread',kind:'sign',text:'Fresh tracks lead into the reeds.',status:'open'};
@@ -75,7 +75,7 @@ test('A18 a thread cannot substitute for missing mechanical rest interruption ca
 test('A03 object confiscation is also blocked before transfer',()=>{
  const s=known();s.entities['npc.rask'].descriptors=['guard'];
  applyEvent(s,{t:'object.created',d:{object:{id:'obj.token',name:'Token',qty:1,holder:{entity:'pc'}}}});
- const r=apply(s,[enter,{...take('npc.rask'),kind:'confiscation',coin_cp:0,object:'obj.token'}],prose);
+ const r=apply(s,[enter,{...take('npc.rask'),kind:'confiscation',gold:0,object:'obj.token'}],prose);
  assert.ok(r.rejected.some(x=>x.rule==='pulse_take'));assert.equal(r.state.objects['obj.token'].holder.entity,'pc');
 });
 test('A09 active combat presence restoration is not a fresh PULSE arrival',()=>{
@@ -94,7 +94,7 @@ test('A09 a new attack in this reply cannot grant a later returnee taking rights
  const s=known();Object.assign(s.last.outcome.auth.pulse,{open:true,kind:'danger'});
  const attack=[{...newPerson,name:'Venn',ref:'venn'},{type:'hostile',by:['venn']}];
  const r=apply(s,first?[...attack,enter,take('npc.rask')]:[enter,...attack,take('npc.rask')],prose+' Venn lunges at him with his knife.');
- assert.ok(r.rejected.some(x=>x.rule==='pulse_take'));assert.equal(r.state.entities.pc.sheet.coin_cp,100);
+ assert.ok(r.rejected.some(x=>x.rule==='pulse_take'));assert.equal(r.state.entities.pc.sheet.gold,100);
  }
 });
 test('A17 thread updates and resolutions are accepted booking signals',()=>{

@@ -71,7 +71,7 @@ test('asking the witnesses where the beasts den is work, not a confirmation erra
 test('a memory is everyday prose: "registered surprise", "the only reward", "promoted to head cook" stay; the Guild\'s own words go', () => {
     for (const x of ['Wenna registered surprise at the news.', "The only reward was Bren's relieved smile.", 'Bren was promoted to head cook last spring.',
         'He logged every boat that came in.', 'The dice game paid out well for Tam.']) assert.equal(ownedClause(x, { store: 'memory' }), null, x);
-    for (const [x, kind] of [['Alaric registered at the Guild desk.', 'guild.standing'], ['The contract is registered and active.', 'quest.status'], ['The bounty was 20 cp.', 'pc.coin'],
+    for (const [x, kind] of [['Alaric registered at the Guild desk.', 'guild.standing'], ['The contract is registered and active.', 'quest.status'], ['The bounty was 20 gold.', 'pc.coin'],
         ['The clerk paid out the 60 cp reward.', 'pc.coin'], ['Alaric was promoted to Guild Rank Iron.', 'guild.standing'], ['He earned 40 XP for the boars.', 'pc.progress']]) assert.equal(ownedClause(x, { store: 'memory' }), kind, x);
     // in a quest note the old verdicts hold (the Guild's money and status words are the engine's there)
     assert.equal(ownedClause('The reward was posted at the hall.', { store: 'note' }), 'pc.coin');

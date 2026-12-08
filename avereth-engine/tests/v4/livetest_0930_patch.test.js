@@ -54,7 +54,7 @@ function escort(state, { objective = 'ESCORT' } = {}) {
     s.scene.present = ['pc', 'npc.wool_driver', 'npc.wool_factor'];
     s.quests['quest.cart'] = {
         id: 'quest.cart', title: 'Shepherd Cart to Millbrook', kind: 'guild_contract', status: 'active', rank: 'Novice', level: 2, qtype: 'standard',
-        payout_cp: 90, client: 'Aldsa Corren, wool factor', desired_end_state: 'the wool cart reaches Millbrook', details: [], notes: [], history: [], proof: [],
+        payout_gold: 90, client: 'Aldsa Corren, wool factor', desired_end_state: 'the wool cart reaches Millbrook', details: [], notes: [], history: [], proof: [],
         objectives: [{ id: 'o1', verb: objective, what: 'the wool cart to Millbrook', qty: 1, unit: 'cart', where: 'Millbrook', status: 'open' }],
         source: { board: 'loc.redmarch.guild_hall', branch: 'loc.redmarch' },
     };
@@ -223,38 +223,38 @@ test('C5: a large passive flock is one background fact; a wolf pack, a hostile h
 test('C6: loose coin is never an item: taking the paid-out copper books nothing more; loot coin is coin.gift; the Guild pays nobody twice', async () => {
     const g = await created();
     const s = g.state();
-    s.entities.pc.sheet.coin_cp = 120;
+    s.entities.pc.sheet.gold = 120;
     const events = [];
-    const ctx = resolveCommands(s, content, [{ seq: 1, type: 'take', object: { new: 'the copper' }, qty: null, quote: 'I take the copper' }], (e) => events.push(e));
+    const ctx = resolveCommands(s, content, [{ seq: 1, type: 'take', object: { new: 'the gold' }, qty: null, quote: 'I take the gold' }], (e) => events.push(e));
     assert.equal(ctx.resolutions[0].status, 'authorized', 'not refused: coin can be his to take');
     assert.match(ctx.actions[0], /coin counts in his purse \(coin the engine already paid him is not counted again\)/);
-    const t = after(s, { auth: { take: [1], takeNames: { 1: 'the copper' } }, expected_keys: { 1: 'take' } });
-    const took = applyWorld(t, content, { expected: { 1: { taken: true } }, deltas: [{ seq: 1, type: 'object.new', name: '90 copper', kind: 'item', qty: 1, unit: null, holder: 'pc', for_quest: null }] }, { msg: 64 });
-    assert.ok(!Object.values(took.state.objects).length, 'no phantom "copper"');
+    const t = after(s, { auth: { take: [1], takeNames: { 1: 'the gold' } }, expected_keys: { 1: 'take' } });
+    const took = applyWorld(t, content, { expected: { 1: { taken: true } }, deltas: [{ seq: 1, type: 'object.new', name: '90 gold', kind: 'item', qty: 1, unit: null, holder: 'pc', for_quest: null }] }, { msg: 64 });
+    assert.ok(!Object.values(took.state.objects).length, 'no phantom "gold"');
     assert.deepEqual(rules(took), ['currency_wallet']);
-    assert.equal(took.state.entities.pc.sheet.coin_cp, 120);
+    assert.equal(took.state.entities.pc.sheet.gold, 120);
     // a pile of coin lying about is no object either; what he takes of it is coin, when he takes it (review of 4.1.0)
     const deltas = [
         { seq: 1, type: 'object.new', name: 'a pile of silver', kind: 'item', qty: 1, unit: null, holder: 'here', for_quest: null },
-        { seq: 2, type: 'coin.gift', from: 'the dead bandit\'s purse', cp: 14, why: 'coins found on the bandit' },
+        { seq: 2, type: 'coin.gift', from: 'the dead bandit\'s purse', gold: 14, why: 'coins found on the bandit' },
         { seq: 3, type: 'object.new', name: 'a coin purse', kind: 'item', qty: 1, unit: null, holder: 'here', for_quest: null },
     ];
     const told = applyWorld(after(s), content, { expected: {}, deltas }, { msg: 70 });
-    assert.equal(told.state.entities.pc.sheet.coin_cp, 120, 'the story alone does not put coin in his purse');
+    assert.equal(told.state.entities.pc.sheet.gold, 120, 'the story alone does not put coin in his purse');
     const loot = applyWorld(after(s, { auth: { take: [1], takeNames: { 1: 'the bandit\'s coins' } }, expected_keys: { 1: 'take' } }), content, { expected: { 1: { taken: true } }, deltas }, { msg: 70 });
-    assert.equal(loot.state.entities.pc.sheet.coin_cp, 134);
+    assert.equal(loot.state.entities.pc.sheet.gold, 134);
     assert.deepEqual(Object.values(loot.state.objects).map((o) => o.name), ['a coin purse'], 'a purse is a thing; the coins he took are no object');
     // the payout of a contract that was just turned in, handed over in the story: refused
-    const fw = firewall([{ seq: 1, type: 'coin.gift', from: 'npc.tidecross_guild_desk_clerk', cp: 90, why: 'Guild payout for the shepherd cart' }],
-        { contracts: [{ id: 'quest.cart', title: 'Shepherd Cart to Millbrook', payout_cp: 90, status: 'completed' }], booked: { ...NOBODY, turnIns: ['quest.cart'] }, inGuildHall: true });
+    const fw = firewall([{ seq: 1, type: 'coin.gift', from: 'npc.tidecross_guild_desk_clerk', gold: 90, why: 'Guild payout for the shepherd cart' }],
+        { contracts: [{ id: 'quest.cart', title: 'Shepherd Cart to Millbrook', payout_gold: 90, status: 'completed' }], booked: { ...NOBODY, turnIns: ['quest.cart'] }, inGuildHall: true });
     assert.deepEqual(fw.reject.map((x) => x.rule), ['guild_payout']);
 });
 
 test('quest.detail may restate the posted payout in any coin and keep route memory; a changed or withheld payout is refused', () => {
-    const ctx = { contracts: [{ id: 'quest.cart', title: 'Shepherd Cart', payout_cp: 90, status: 'active' }] };
+    const ctx = { contracts: [{ id: 'quest.cart', title: 'Shepherd Cart', payout_gold: 90, status: 'active' }] };
     const note = (n) => firewall([{ seq: 1, type: 'quest.detail', quest: 'quest.cart', note: n, schedule: null }], ctx);
-    for (const ok of ['Meet Aldsa by the wool shed; posted reward 90 cp; take the river road.', 'payout nine silver on return to the Guild hall', 'A 5 cp road toll is charged by the ferryman.']) assert.equal(note(ok).accept.length, 1, ok);
-    for (const bad of ['The Guild reward is now 150 cp; the previous posted reward was 90 cp.', 'Aldsa will not pay if the flock loses a sheep.', 'the reward was doubled by the clerk']) assert.equal(note(bad).accept.length, 0, bad);
+    for (const ok of ['Meet Aldsa by the wool shed; posted reward 90 gold; take the river road.', 'payout 90 gold on return to the Guild hall', 'A 5 cp road toll is charged by the ferryman.']) assert.equal(note(ok).accept.length, 1, ok);
+    for (const bad of ['The Guild reward is now 150 gold; the previous posted reward was 90 gold.', 'Aldsa will not pay if the flock loses a sheep.', 'the reward was doubled by the clerk']) assert.equal(note(bad).accept.length, 0, bad);
 });
 
 test('C7: an unpriced purchase is a hard stop before payment, service or consumption; invented consent counts as taken_anyway', () => {

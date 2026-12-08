@@ -40,11 +40,11 @@ async function say(g, text, ...commands) {
 }
 const outcomeOf = (r) => r.events.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
 const held = (s) => Object.fromEntries(Object.values(s.objects).filter((o) => o.holder?.entity === 'pc').map((o) => [o.id, o.qty ?? 1]));
-const coin = (g) => g.state().entities.pc.sheet.coin_cp;
+const coin = (g) => g.state().entities.pc.sheet.gold;
 
 // the live planner's answer to #89 and the live narration of #90, #92
 const LIVE_GIVES = Object.entries(PARTS).map(([object, qty]) => ({ type: 'give', object, qty, to: KEEPER, quote: 'i take out every monster part i carry with me' }));
-const LIVE_BID = { said: 'eight silver for the lot', seq: 1, type: 'bid', buyer: KEEPER, lines: Object.entries(PARTS).map(([object, qty]) => ({ object, qty })), price_cp: 80 };
+const LIVE_BID = { said: '80 gold for the lot', seq: 1, type: 'bid', buyer: KEEPER, lines: Object.entries(PARTS).map(([object, qty]) => ({ object, qty })), price_gold: 80 };
 const SHOW = '*i take out every monster part i carry with me*';
 const SELL = '*i accept and sell all parts to her*';
 
@@ -56,7 +56,7 @@ async function toBid(g, deltas = [LIVE_BID]) {
 }
 
 // ------------------------------------------------------------------------------------------------ P0 trade
-test('c.6.6.5 trade 1-4: from the clean state after #88, laying the parts out gives nothing away; "eight silver for the lot" is her bid; accepting it sells exactly those parts for +80 cp (417), no package, the bid closed', async () => {
+test('c.6.6.5 trade 1-4: from the clean state after #88, laying the parts out gives nothing away; "80 gold for the lot" is her bid; accepting it sells exactly those parts for +80 gold (417), no package, the bid closed', async () => {
     const g = live(89);
     // 1. the last clean state: 337 cp, the four stacks 2/2/2/3, at the shop with its keeper
     assert.equal(coin(g), 337);
@@ -71,12 +71,12 @@ test('c.6.6.5 trade 1-4: from the clean state after #88, laying the parts out gi
     assert.equal(coin(g), 337);
     // 3. her price is a bid for exactly these four stacks and quantities
     assert.equal(bid.bid, true);
-    assert.equal(bid.price_cp, 80);
+    assert.equal(bid.price_gold, 80);
     assert.deepEqual(Object.fromEntries(bid.lines.map((l) => [l.object, l.qty])), PARTS);
     // 4. "i accept and sell all parts to her" (the live planner's offer.accept): a sale, +80
     const before = held(g.state());
     const sold = await say(g, SELL, { type: 'offer.accept', offer: bid.id, lines: ['l1'], qty: null, quote: 'i accept and sell all parts to her' });
-    assert.match(outcomeOf(sold).actions[0], /SELLS — .* for 80 cp/);
+    assert.match(outcomeOf(sold).actions[0], /SELLS — .* for 80 gold/);
     assert.equal(coin(g), 417);
     const s = g.state();
     for (const id of Object.keys(PARTS)) assert.equal(s.objects[id].holder.entity, KEEPER, id);
@@ -85,18 +85,18 @@ test('c.6.6.5 trade 1-4: from the clean state after #88, laying the parts out gi
     assert.ok(!Object.values(s.objects).some((o) => o.source?.how === 'bought'), 'no "lot" package');
     assert.equal(s.offers[bid.id].status, 'accepted');
     // the reply shows her count out the coin: that coin is the sale's, not a gift
-    const y = await g.reply(fx.messages[92].mes, { expected: {}, deltas: [{ seq: 1, type: 'coin.gift', from: KEEPER, cp: 80, why: 'eight silver for the parts' }] });
+    const y = await g.reply(fx.messages[92].mes, { expected: {}, deltas: [{ seq: 1, type: 'coin.gift', from: KEEPER, gold: 80, why: '80 gold for the parts' }] });
     assert.ok(y.record.rejected.some((r) => r.rule === 'engine_booked'));
     assert.equal(coin(g), 417);
     // 10. reload and regenerate book nothing twice
-    assert.equal(foldChat(structuredClone(g.chat)).state.entities.pc.sheet.coin_cp, 417);
+    assert.equal(foldChat(structuredClone(g.chat)).state.entities.pc.sheet.gold, 417);
     g.chat.pop();
     await prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm });
     assert.equal(coin(g), 417);
-    assert.equal(foldChat(structuredClone(g.chat)).state.entities.pc.sheet.coin_cp, 417);
+    assert.equal(foldChat(structuredClone(g.chat)).state.entities.pc.sheet.gold, 417);
 });
 
-test('c.6.6.5 trade 5: a bid declined or left open moves nothing; 337 cp and all four stacks stay his', async () => {
+test('c.6.6.5 trade 5: a bid declined or left open moves nothing; 337 gold and all four stacks stay his', async () => {
     const g = live(89);
     const { bid } = await toBid(g);
     const declined = await say(g, '*i shake my head* No, I will keep them.', { type: 'offer.decline', offer: bid.id, quote: 'No, I will keep them.' });
@@ -113,9 +113,9 @@ test('c.6.6.5 trade 5: a bid declined or left open moves nothing; 337 cp and all
 
 test('c.6.6.5 trade 6: selling part of a stack keeps the rest with its Rank, species, origin and value; a bid for things he no longer holds is void, never a negative stock', async () => {
     const g = live(89);
-    const bid = { said: 'Four copper for one plate', seq: 1, type: 'bid', buyer: KEEPER, lines: [{ object: 'obj.loot.mudwyrm.scale.f', qty: 1 }], price_cp: 4 };
+    const bid = { said: '4 gold for one plate', seq: 1, type: 'bid', buyer: KEEPER, lines: [{ object: 'obj.loot.mudwyrm.scale.f', qty: 1 }], price_gold: 4 };
     await say(g, '*i show her one of the scale plates*');
-    await g.reply('"Four copper for one plate."', { expected: {}, deltas: [bid] });
+    await g.reply('"4 gold for one plate."', { expected: {}, deltas: [bid] });
     const open = Object.values(g.state().offers).find((o) => o.status === 'open' && o.bid);
     const plate = structuredClone(g.state().objects['obj.loot.mudwyrm.scale.f']);
     await say(g, 'Deal.', { type: 'offer.accept', offer: open.id, lines: null, qty: null, quote: 'Deal.' });
@@ -123,13 +123,13 @@ test('c.6.6.5 trade 6: selling part of a stack keeps the rest with its Rank, spe
     assert.equal(coin(g), 341);
     const rest = s.objects['obj.loot.mudwyrm.scale.f'];
     assert.equal(rest.qty, 2);
-    for (const k of ['rank', 'species', 'material', 'anchor', 'value_cp', 'level']) assert.deepEqual(rest[k], plate[k], k);
+    for (const k of ['rank', 'species', 'material', 'anchor', 'value_gold', 'level']) assert.deepEqual(rest[k], plate[k], k);
     const part = Object.values(s.objects).find((o) => o.holder?.entity === KEEPER && o.material === 'scale');
     assert.equal(part.qty, 1);
     assert.equal(part.rank, 'F');
     // a bid for three plates when he holds two: not sold, nothing moves
     // Build .142 (§3.1): a bare "six" in a reply that names no coin is no price; the fixture's reply now says the coin
-    await g.reply('"Then the other plates too - I\'ll give six copper for three."', { expected: {}, deltas: [{ seq: 1, type: 'bid', buyer: KEEPER, lines: [{ object: 'obj.loot.mudwyrm.scale.f', qty: 3 }], said: 'give six copper for three', price_cp: 6 }] });
+    await g.reply('"Then the other plates too - I\'ll give 6 gold for three."', { expected: {}, deltas: [{ seq: 1, type: 'bid', buyer: KEEPER, lines: [{ object: 'obj.loot.mudwyrm.scale.f', qty: 3 }], said: 'give 6 gold for three', price_gold: 6 }] });
     const stale = Object.values(g.state().offers).find((o) => o.status === 'open' && o.bid);
     assert.equal(stale.lines[0].qty, 2, 'a bid is for what he holds');
 });
@@ -137,7 +137,7 @@ test('c.6.6.5 trade 6: selling part of a stack keeps the rest with its Rank, spe
 test('c.6.6.5 trade 7: an offer stored the wrong way round (the c.6.6.4 extractor\'s "mudwyrm parts … the lot") is never paid for: naming his things it is sold, else the System asks', async () => {
     const g = live(89);
     await say(g, SHOW, ...LIVE_GIVES);
-    await g.reply(fx.messages[90].mes, { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: KEEPER, lines: [{ what: 'F-Rank mudwyrm parts: 2 skins, 2 fangs, 2 venom sacs, 3 scale plates — the lot', kind: 'goods', service: null, qty: 1, said: 'eight silver for the lot', price_cp: 80 }] }] });
+    await g.reply(fx.messages[90].mes, { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: KEEPER, lines: [{ what: 'F-Rank mudwyrm parts: 2 skins, 2 fangs, 2 venom sacs, 3 scale plates — the lot', kind: 'goods', service: null, qty: 1, said: '80 gold for the lot', price_gold: 80 }] }] });
     const offer = Object.values(g.state().offers).find((o) => o.status === 'open' && o.seller === KEEPER);
     assert.ok(!offer.bid);
     await say(g, SELL, { type: 'offer.accept', offer: offer.id, lines: ['l1'], qty: null, quote: 'i accept and sell all parts to her' });
@@ -146,7 +146,7 @@ test('c.6.6.5 trade 7: an offer stored the wrong way round (the c.6.6.4 extracto
     // an offer that names none of his things: no purchase, a question
     const h = live(89);
     await say(h, '*i look at her shelves*');
-    await h.reply('"Salted eel skins, three for a silver."', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: KEEPER, lines: [{ what: 'salted eel skins', kind: 'goods', service: null, qty: 3, said: 'three for a silver', price_cp: 10 }] }] });
+    await h.reply('"Salted eel skins, three for 10 gold."', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: KEEPER, lines: [{ what: 'salted eel skins', kind: 'goods', service: null, qty: 3, said: 'three for 10 gold', price_gold: 10 }] }] });
     const eel = Object.values(h.state().offers).find((o) => o.status === 'open' && o.seller === KEEPER);
     h.chat.push({ mes: 'I accept and sell them to her', is_user: true, is_system: false, extra: {} });
     h.plans = [JSON.stringify({ commands: [{ seq: 1, type: 'offer.accept', offer: eel.id, lines: null, qty: null, quote: 'I accept and sell them to her' }] })];
@@ -172,7 +172,7 @@ test('c.6.6.5 trade 8-9: a gift stays a give, showing is none; buying from an of
     assert.ok(r.events.some((e) => e.t === 'object.moved' && e.d.to.entity === KEEPER && e.d.qty === 1));
     assert.equal(g.state().objects['obj.loot.mudwyrm.fang.f'].qty, 1);
     // an ordinary purchase from her offer still pays
-    await g.reply('"A salted eel skin? One copper."', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: KEEPER, lines: [{ what: 'salted eel skin', kind: 'goods', service: null, qty: 1, said: 'One copper', price_cp: 1 }] }] });
+    await g.reply('"A salted eel skin? 1 gold."', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: KEEPER, lines: [{ what: 'salted eel skin', kind: 'goods', service: null, qty: 1, said: '1 gold', price_gold: 1 }] }] });
     const eel = Object.values(g.state().offers).find((o) => o.status === 'open' && !o.bid && o.seller === KEEPER);
     const bought = await say(g, 'I\'ll take it.', { type: 'offer.accept', offer: eel.id, lines: null, qty: null, quote: 'I\'ll take it.' });
     assert.ok(bought.events.some((e) => e.t === 'coin.changed' && e.d.delta === -1));
@@ -215,7 +215,7 @@ test('c.6.6.5 slips 12: the three slips of contracts completed before this build
         assert.ok(!(`obj.slip.${q}` in s.entities.pc.sheet.inventory));
         assert.ok(s.objects[`obj.slip.${q}`].marks.some((m) => /COMPLETED/.test(m.text)), 'its history stays');
     }
-    assert.equal(s.entities.pc.sheet.coin_cp, 337);
+    assert.equal(s.entities.pc.sheet.gold, 337);
     assert.equal(s.entities.pc.sheet.xp, 145);
     assert.ok(s.entities.pc.sheet.inventory['obj.guild_plate']);
     // nothing is written: the stored events are the chat's own
@@ -360,10 +360,10 @@ test('c.6.6.5 narrator 23-24: the Mage\'s Basic Attack is a bolt from where he s
     // the live #84 toll: refused, and the next reply is told it was not paid
     const h = live(83);
     await say(h, fx.messages[83].mes, { type: 'go', to: 'loc.ashbridge.guild_hall', quote: 'i travel back to the guild hall' });
-    const x = await h.reply(fx.messages[84].mes, { expected: { 1: { arrived: true, at: 'loc.ashbridge.guild_hall', with: null } }, deltas: [{ seq: 1, type: 'coerce', kind: 'fine', by: 'Ashbridge south gate', coin_cp: 1, because: "the gate's usual toll from a mud-stained traveler", object: null }] });
+    const x = await h.reply(fx.messages[84].mes, { expected: { 1: { arrived: true, at: 'loc.ashbridge.guild_hall', with: null } }, deltas: [{ seq: 1, type: 'coerce', kind: 'fine', by: 'Ashbridge south gate', gold: 1, because: "the gate's usual toll from a mud-stained traveler", object: null }] });
     assert.ok(x.record.rejected.some((r) => r.rule === 'coerce'));
     assert.ok((x.record.corrections || []).some((c) => /was not paid/.test(c)), JSON.stringify(x.record.corrections));
-    assert.equal(h.state().entities.pc.sheet.coin_cp, 217);
+    assert.equal(h.state().entities.pc.sheet.gold, 217);
 });
 
 test('c.6.6.5 B1-B2: a defensive creature struck in its cover closes to defend itself (planner path; the old path holds); venom only from a creature shown venomous', () => {
@@ -388,7 +388,7 @@ test('c.6.6.5 B1-B2: a defensive creature struck in its cover closes to defend i
     assert.equal(npcDecide({ enc: low, c: true, state: null, content }, 'mon.c').kind, 'flee', 'the story\'s flight stands');
     assert.equal(npcDecide({ enc: structuredClone(quiet), c: false, state: null, content }, 'mon.c').kind, 'hold', 'the old path keeps its cover');
     const loot = (species, desc) => {
-        const s = { turn: 9, entities: { pc: { id: 'pc', kind: 'pc', sheet: { coin_cp: 0, inventory: {}, equipment: {} } }, 'mon.x': { id: 'mon.x', status: 'dead', kind: 'creature', species, descriptors: desc, profile: { anchor: 'serpent', rank: 'F', level: 1, attack: { name: 'Bite' } } } }, objects: {}, scene: { present: ['pc'] } };
+        const s = { turn: 9, entities: { pc: { id: 'pc', kind: 'pc', sheet: { gold: 0, inventory: {}, equipment: {} } }, 'mon.x': { id: 'mon.x', status: 'dead', kind: 'creature', species, descriptors: desc, profile: { anchor: 'serpent', rank: 'F', level: 1, attack: { name: 'Bite' } } } }, objects: {}, scene: { present: ['pc'] } };
         return lootEvents(s, content, { id: 'enc.t9', combatants: { pc: { id: 'pc', current: { hp: 20 } }, 'mon.x': { id: 'mon.x', current: { hp: 0 } } } }).lines.join(' ');
     };
     assert.doesNotMatch(loot('mudwyrm', ['long, low grey-brown hide']), /Venom/);
@@ -398,7 +398,7 @@ test('c.6.6.5 B1-B2: a defensive creature struck in its cover closes to defend i
 // ------------------------------------------------------------------------------------------------ compatibility
 test('c.6.6.5 compatibility 26-27: the live chat to #88 loads with its hard state intact (337 cp, 145 XP, three quests completed, the parts 2/2/2/3, 85 HP max); the broken #89-#92 replay as stored and show why', () => {
     const s = foldChat(structuredClone(fx.messages.slice(0, 89))).state;
-    assert.equal(s.entities.pc.sheet.coin_cp, 337);
+    assert.equal(s.entities.pc.sheet.gold, 337);
     assert.equal(s.entities.pc.sheet.xp, 145);
     assert.equal(s.entities.pc.sheet.level, 2);
     assert.equal(Object.values(s.quests).filter((q) => q.status === 'completed').length, 3);
@@ -407,7 +407,7 @@ test('c.6.6.5 compatibility 26-27: the live chat to #88 loads with its hard stat
     for (const [id, qty] of Object.entries(PARTS)) assert.equal(s.objects[id].qty, qty);
     // the broken turns as c.6.6.4 stored them: four gives, then 80 cp paid for a "lot" of his own parts
     const broken = foldChat(structuredClone(fx.messages)).state;
-    assert.equal(broken.entities.pc.sheet.coin_cp, 257);
+    assert.equal(broken.entities.pc.sheet.gold, 257);
     assert.ok(Object.values(broken.objects).some((o) => o.source?.how === 'bought' && /the lot/.test(o.name)));
     const t89 = fx.messages[89].extra.avereth;
     assert.deepEqual(t89.plan ? t89.interp.commands.map((c) => c.type) : [], ['give', 'give', 'give', 'give'], 'the live planner read laying out as four gives');

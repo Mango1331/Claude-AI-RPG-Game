@@ -43,7 +43,7 @@ function after(s, ctx) {
 }
 const at = (s, place, location) => { s.scene.at = place; s.scene.location = location; s.scene.present = ['pc']; return s; };
 function hunt(s, qty = 4, what = 'wolves') {
-    s.quests['quest.wolves'] = { id: 'quest.wolves', title: 'Wolves at the Fold', kind: 'guild_contract', status: 'active', rank: 'Novice', level: 1, qtype: 'standard', payout_cp: 90, client: 'a shepherd',
+    s.quests['quest.wolves'] = { id: 'quest.wolves', title: 'Wolves at the Fold', kind: 'guild_contract', status: 'active', rank: 'Novice', level: 1, qtype: 'standard', payout_gold: 90, client: 'a shepherd',
         desired_end_state: 'the pack no longer harries the fold', details: [], notes: [], proof: [{ id: 'p1', kind: 'object', what: 'wolf ears', qty, unit: 'pair' }],
         objectives: [{ id: 'o1', verb: 'DEFEAT', what, qty, unit: null, where: null, status: 'open' }],
         history: [{ turn: s.turn, minute: s.clock.minute, status: 'active' }], source: { board: 'loc.redmarch.guild_hall', branch: 'loc.redmarch' } };
@@ -65,7 +65,7 @@ test('the board shows what a notice asks him to do; the desired end state stays 
     await g.reply('Alaric reached the Guild hall.', { expected: { 1: { arrived: true, at: 'loc.redmarch.guild_hall' } }, deltas: [{ seq: 1, type: 'arrive', at: 'loc.redmarch.guild_hall', forced_by: null }] });
     await g.player('I read the Novice Board.', [{ seq: 1, type: 'board.read', rank: 'Novice', quote: 'I read the Novice Board' }]);
     const line = g.state().last.outcome.actions[0];
-    assert.match(line, new RegExp(`\\*\\*Miller's Run Escort\\*\\* — client: Harrow's mill · reward: 80 cp · ${TASK.replace(/\./g, '\\.')}`));
+    assert.match(line, new RegExp(`\\*\\*Miller's Run Escort\\*\\* — client: Harrow's mill · reward: 80 gold · ${TASK.replace(/\./g, '\\.')}`));
     assert.match(line, /\*\*Weasel Sign at Fenwick's Coop\*\* — .* · the henhouse raider dead/, 'a listing without a task shows its end state, as before');
     const q = Object.values(g.state().quests).find((x) => x.title === "Miller's Run Escort");
     assert.equal(q.task, TASK);
@@ -73,7 +73,7 @@ test('the board shows what a notice asks him to do; the desired end state stays 
 });
 
 test('the generator\'s listing may carry task or leave it out; a task that is no string is refused', () => {
-    const one = (extra) => JSON.stringify({ listings: [{ title: 'Wolves at the Fold', client: 'a shepherd', rank: 'Novice', level: 1, qtype: 'standard', payout_cp: 60, ...extra,
+    const one = (extra) => JSON.stringify({ listings: [{ title: 'Wolves at the Fold', client: 'a shepherd', rank: 'Novice', level: 1, qtype: 'standard', payout_gold: 60, ...extra,
         desired_end_state: 'the pack no longer harries the fold', objectives: [{ verb: 'DEFEAT', what: 'wolves', qty: 3, unit: null, where: null }], proof: [{ kind: 'object', what: 'wolf ears', qty: 3, unit: 'pair', on: null, consume: null }] }] });
     const need = { rank: 'Novice', missing: 1 };
     assert.equal(parseBoard(one({ task: 'Hunt down the wolves harrying the fold.' }), content, need).listings[0].task, 'Hunt down the wolves harrying the fold.');

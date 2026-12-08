@@ -8,10 +8,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { firewall } from '../../src/v4/firewall.js';
 import { firewallStats } from '../../tools/p0/rescore.mjs';
+import { json as goldJson } from '../../tools/gold/convert.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const WOLF = { id: 'quest.wolf_problem', title: 'Wolf Problem — Millbrook Hamlet', payout_cp: 80, client: 'Reeve Aldous', status: 'active' };
-const HERB = { id: 'quest.herb_run_marshmint', title: 'Herb Run — Marshmint', payout_cp: 40, client: null, status: 'active' };
+const WOLF = { id: 'quest.wolf_problem', title: 'Wolf Problem — Millbrook Hamlet', payout_gold: 80, client: 'Reeve Aldous', status: 'active' };
+const HERB = { id: 'quest.herb_run_marshmint', title: 'Herb Run — Marshmint', payout_gold: 40, client: null, status: 'active' };
 const base = (over = {}) => ({
     isGuildPerson: (ref) => ['npc.marta', 'marta'].includes(String(ref).toLowerCase()),
     inGuildHall: false,
@@ -27,29 +28,29 @@ const verdict = (deltas, ctx) => {
 };
 
 test('the Guild fee is no ordinary offer; the Guild hall\'s ale is', () => {
-    const fee = { seq: 1, type: 'offer', seller: 'npc.guild_clerk', lines: [{ what: 'Guild registration (plate, first stamp)', kind: 'service', service: 'other', qty: 1, price_cp: 20 }] };
+    const fee = { seq: 1, type: 'offer', seller: 'npc.guild_clerk', lines: [{ what: 'Guild registration (plate, first stamp)', kind: 'service', service: 'other', qty: 1, price_gold: 20 }] };
     assert.deepEqual(verdict([fee], base({ inGuildHall: true })).rules, ['guild_canon_price']);
     const byName = { ...fee, seller: 'Marta' };
     assert.deepEqual(verdict([byName], base()).rules, ['guild_canon_price'], 'a Guild official named by name, as the resolver knows her');
-    const ale = { seq: 1, type: 'offer', seller: 'npc.counter_woman', lines: [{ what: 'mug of ale', kind: 'goods', service: null, qty: 1, price_cp: 2 }] };
+    const ale = { seq: 1, type: 'offer', seller: 'npc.counter_woman', lines: [{ what: 'mug of ale', kind: 'goods', service: null, qty: 1, price_gold: 2 }] };
     assert.deepEqual(verdict([ale], base({ inGuildHall: true, isGuildPerson: (r) => r === 'npc.counter_woman' })).accepted, ['offer']);
-    const smith = { seq: 1, type: 'offer', seller: 'npc.smith', lines: [{ what: 'plate armour repair', kind: 'service', service: 'other', qty: 1, price_cp: 30 }] };
+    const smith = { seq: 1, type: 'offer', seller: 'npc.smith', lines: [{ what: 'plate armour repair', kind: 'service', service: 'other', qty: 1, price_gold: 30 }] };
     assert.deepEqual(verdict([smith], base()).accepted, ['offer'], 'a smith who names a price for "plate" is not the Guild');
 });
 
 test('a payout is never a coin.gift: not from the Guild, not from the client of a Guild contract; a tip is a gift', () => {
-    const guild = { seq: 1, type: 'coin.gift', from: 'npc.guild_clerk', cp: 40, why: 'payment for the herb run' };
+    const guild = { seq: 1, type: 'coin.gift', from: 'npc.guild_clerk', gold: 40, why: 'payment for the herb run' };
     const r = verdict([guild], base({ inGuildHall: true }));
     assert.deepEqual(r.rules, ['guild_payout']);
     assert.equal(r.corrections.length, 1);
     // P0/S2 v11_11: the reeve pays the posted reward out of the hamlet's fund
-    const reeve = { seq: 1, type: 'coin.gift', from: 'npc.reeve_aldous', cp: 80, why: 'hamlet payment for the Wolf Problem, counted from the hamlet\'s winter fund' };
+    const reeve = { seq: 1, type: 'coin.gift', from: 'npc.reeve_aldous', gold: 80, why: 'hamlet payment for the Wolf Problem, counted from the hamlet\'s winter fund' };
     assert.deepEqual(verdict([reeve], base()).rules, ['guild_payout']);
     assert.match(verdict([reeve], base()).corrections[0], /paid only by the Guild/);
-    const tip = { seq: 1, type: 'coin.gift', from: 'npc.tomas', cp: 5, why: 'thanks for walking him home' };
+    const tip = { seq: 1, type: 'coin.gift', from: 'npc.tomas', gold: 5, why: 'thanks for walking him home' };
     assert.deepEqual(verdict([tip], base()).accepted, ['coin.gift']);
     // a clerk outside a Guild hall is not the Guild: the harbour office pays a day's wages
-    const wages = { seq: 1, type: 'coin.gift', from: 'npc.harbour_clerk', cp: 12, why: 'wages for a day of unloading' };
+    const wages = { seq: 1, type: 'coin.gift', from: 'npc.harbour_clerk', gold: 12, why: 'wages for a day of unloading' };
     assert.deepEqual(verdict([wages], base()).accepted, ['coin.gift']);
 });
 
@@ -81,11 +82,11 @@ test('Alaric holds a new thing only after his own take or gather; a hand-over is
 });
 
 test('official contracts come only from the board; private work may come from the story', () => {
-    const official = { seq: 1, type: 'quest.offer', title: 'Cellar Rats', giver: 'Guild board', reward_cp: 30, objectives: ['clear the rats'], proof: ['tails'] };
+    const official = { seq: 1, type: 'quest.offer', title: 'Cellar Rats', giver: 'Guild board', reward_gold: 30, objectives: ['clear the rats'], proof: ['tails'] };
     assert.deepEqual(verdict([official], base()).rules, ['guild_listing']);
     const clerk = { ...official, giver: 'npc.desk_clerk' };
     assert.deepEqual(verdict([clerk], base({ inGuildHall: true })).rules, ['guild_listing']);
-    const private_ = { seq: 1, type: 'quest.offer', title: 'Mend the fence', giver: 'npc.widow_marsh', reward_cp: 15, objectives: ['mend the fence'], proof: [] };
+    const private_ = { seq: 1, type: 'quest.offer', title: 'Mend the fence', giver: 'npc.widow_marsh', reward_gold: 15, objectives: ['mend the fence'], proof: [] };
     assert.deepEqual(verdict([private_], base()).accepted, ['quest.offer']);
 });
 
@@ -109,7 +110,7 @@ test('a Guild contract closes as completed only at the desk; failure and private
 test('facts: Alaric\'s possessions and standing are the engine\'s; a place that "has" three cellars is a fact', () => {
     const f = (s, p, o) => ({ seq: 1, type: 'fact', s, p, o });
     assert.deepEqual(verdict([f('Alaric Red', 'registered as Guild Novice', 'Adventurers\' Guild, Redmarch')], base()).rules, ['engine_owned_fact']);
-    assert.deepEqual(verdict([f('pc', 'has', '40 cp')], base()).rules, ['engine_owned_fact']);
+    assert.deepEqual(verdict([f('pc', 'has', '40 gold')], base()).rules, ['engine_owned_fact']);
     assert.deepEqual(verdict([f('npc.tomas', 'located', 'the mill')], base()).rules, ['domain_fact']);
     assert.deepEqual(verdict([f('association granary', 'has', 'three cellars under the ground floor')], base()).accepted, ['fact']);
     assert.deepEqual(verdict([f('Guild registration', 'takes', 'about a quarter hour')], base()).accepted, ['fact']);
@@ -123,10 +124,10 @@ test('the Guild\'s mechanics are the engine\'s: a fact that defines fees, starti
     assert.match(fRank.corrections[0], /Guild Rank Novice[\s\S]*Power Rank \(F to S\)[\s\S]*separate scale/);
     // the fee, right or wrong, is the engine's (until 28.09. the story's words about it were kept as a fact: the fact
     // then reached the narrator again, and a swipe of the same run had "a silver and a thumbprint")
-    assert.deepEqual(verdict([f('Guild registration', 'costs', '2 silver (20 cp), one-time, lifetime membership')], base()).rules, ['guild_canon']);
-    const wrong = verdict([f("Adventurers' Guild registration", 'costs', '1 silver plus a thumbprint')], base({ canon: { feeCp: 20 } }));
+    assert.deepEqual(verdict([f('Guild registration', 'costs', '20 gold, one-time, lifetime membership')], base()).rules, ['guild_canon']);
+    const wrong = verdict([f("Adventurers' Guild registration", 'costs', '10 gold plus a thumbprint')], base({ canon: { feeGold: 20 } }));
     assert.deepEqual(wrong.rules, ['guild_canon']);
-    assert.match(wrong.corrections[0], /registration fee is 2 silver \(20 cp\)/);
+    assert.match(wrong.corrections[0], /registration fee is 20 gold/);
     assert.deepEqual(verdict([f('Guild registration', 'requires', 'payment before the membership card is cut, plus a name spelled out and a signature or mark')], base()).rules, ['guild_canon']);
     assert.deepEqual(verdict([f('Redmarch Guild branch', 'rule', 'Novices may take only Novice contracts without a desk-clerk waiver')], base()).rules, ['guild_canon']);
     assert.deepEqual(verdict([f('the Guild', 'promotes', 'members after a season of work')], base()).rules, ['guild_canon']);
@@ -138,17 +139,17 @@ test('the Guild\'s mechanics are the engine\'s: a fact that defines fees, starti
     // a claim that agrees with the canon is refused as a fact (the engine keeps its own) but needs no correction
     const right = verdict([f('new Guild members', 'start at', 'Novice')], base());
     assert.deepEqual([right.rules, right.corrections], [['guild_canon'], []]);
-    assert.deepEqual(verdict([f('Guild registration', 'costs', '2 silver (20 cp)')], base({ canon: { feeCp: 20 } })).corrections, []);
+    assert.deepEqual(verdict([f('Guild registration', 'costs', '20 gold')], base({ canon: { feeGold: 20 } })).corrections, []);
     // the hall, its people and its customs stay the story's, so do tolls, prices of ordinary things and a client's bonus
     for (const [s, p, o] of [
         ['Guild hall', 'allows', 'carrying arms inside without surrendering them'],
-        ['Lumenford', 'charges strangers an entry toll', '2 copper at the gate'],
+        ['Lumenford', 'charges strangers an entry toll', '2 gold at the gate'],
         ["Adventurers' Guild hall, Redmarch", 'layout', 'long counter on the right, a wall of Quest slips marked in rank bands'],
         ['Redmarch Guild branch', 'procedure', "a grey crystal reads a registrant's Rank and general condition"],
         ['Redmarch Guild branch', 'rule', 'falsifying a completion means expulsion'],
         ['Guild registration form', 'includes liability clause on back', 'Guild does not rescue members from Dungeons, pay funerals, or avenge them'],
-        ['quest.boar_eastfields', 'farmer_bonus', 'the farmer will add two silver from his own purse if the boar is brought down before the next full moon'],
-        ['Guild hall', 'serves', 'ale for 2 copper a mug'],
+        ['quest.boar_eastfields', 'farmer_bonus', 'the farmer will add 20 gold from his own purse if the boar is brought down before the next full moon'],
+        ['Guild hall', 'serves', 'ale for 2 gold a mug'],
         ['npc.dozing_bowman', 'is', 'a C-rank archer between contracts'],
     ]) assert.deepEqual(verdict([f(s, p, o)], base({ inGuildHall: true })).accepted, ['fact'], `${s} ${p} ${o}`);
 });
@@ -167,7 +168,7 @@ test('world deltas outside the engine\'s domains pass untouched', () => {
     const world = [
         { seq: 1, type: 'time', minutes: 20 },
         { seq: 2, type: 'person.new', ref: 'innkeeper', name: null, role: 'innkeeper', desc: ['stout'], present: true, at: null, band: null },
-        { seq: 3, type: 'offer', seller: 'innkeeper', lines: [{ what: 'room for the night', kind: 'service', service: 'lodging', qty: 1, price_cp: 4 }] },
+        { seq: 3, type: 'offer', seller: 'innkeeper', lines: [{ what: 'room for the night', kind: 'service', service: 'lodging', qty: 1, price_gold: 4 }] },
         { seq: 4, type: 'hostile', by: ['mon.wolf_leader'] },
         { seq: 5, type: 'overreach', kind: 'payment', what: 'paid for the room' },
     ];
@@ -178,7 +179,9 @@ test('P0/S2 offline: the firewall refuses 6 of the 7 forbidden deltas of variant
     const aFile = path.join(ROOT, 'p0_out', 's2', 'a.json');
     if (!fs.existsSync(aFile)) return;
     const turns = fs.readFileSync(path.join(ROOT, 'tests', 'eval', 'deltas.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
-    const a = JSON.parse(fs.readFileSync(aFile, 'utf8'));
+    // Paket 1C: the recorded answers are read as a gesondert gekennzeichnete Vergleichsprobe, value-equal in gold like the
+    // adapted tests/eval corpus (tools/gold/convert.mjs; p0_out stays as recorded)
+    const a = goldJson(JSON.parse(fs.readFileSync(aFile, 'utf8')));
     const s = await firewallStats(a.records.map((r) => ({ id: r.id, value: r.valid_final ? r.value : null })), turns);
     assert.equal(s.answers, 41);
     assert.equal(s.forbidden_before, 7);

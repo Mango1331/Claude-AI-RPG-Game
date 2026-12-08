@@ -31,7 +31,7 @@ test('10A.2: player action failures, uncertainty, serious recording failures and
         '\x60UNDERSTOOD — "I attack the wolf" → use_skill (unclear: which wolf?)\x60',
         '\x60COMBAT — not possible: target out of range. Nothing spent, nothing rolled.\x60',
         '\x60CHECK — Search: 50% · d100 40 → SUCCESS\x60',
-        '\x60COIN +30 Copper → 8 Silver\x60',
+        '\x60COIN +30 gold → 80 gold\x60',
         '\x60WORLD NOT RECORDED — extractor failed. Nothing of this reply changed the game state; swipe to retry, or go on.\x60',
     ].join('\n');
     const msg = { mes: 'The gate does not budge.', extra: {} };
@@ -41,7 +41,7 @@ test('10A.2: player action failures, uncertainty, serious recording failures and
     assert.match(visible, /ACTION NEEDS CLARIFICATION — "I attack the wolf" → use_skill: which wolf\?/);
     assert.match(visible, /target out of range/);
     assert.match(visible, /CHECK — Search/);
-    assert.match(visible, /COIN \+30 Copper/);
+    assert.match(visible, /COIN \+30 gold/);
     assert.match(visible, /WORLD NOT RECORDED/);
     assert.match(visible, /swipe to retry/);
 });

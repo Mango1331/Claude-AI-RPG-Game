@@ -36,6 +36,7 @@ const laterLine = (s, c = true) => extractorCatalog(s, content, { c, known: c })
 
 // the two natural candidates of the batch, rebuilt with their trait and length
 const T33_MANNER = 'brisk and dry at the counter, counts every coin twice and never looks up until the ledger line is done.';
+// (a recorded trait, not money: as written in the batch, 92 characters)
 const T36_VOICE = "low and unhurried, a farm widow's voice that drops each word as if it cost her a copper each";
 
 // ------------------------------------------------------------------------------------------------ the contract
@@ -46,7 +47,7 @@ test('.183 E3-V-1 contract: the fact description names the 80-character limit an
     assert.match(fact.summary, /never this moment's mood, never Alaric's view of them/, 'the earlier rules stay');
     const system = extractorSystem(content.deltaVocab);
     assert.match(system, /at most 80 characters/);
-    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17', 'delta-1.18', 'delta-1.19', 'delta-1.20', 'delta-1.21', 'delta-1.22'].includes(content.deltaVocab.version), 'a precision of the text, no new contract version (delta-1.15 is .186: creature.new armed; delta-1.16 is .277 R2-06: creature.new bands; delta-1.17 is .278 B1: arrive.open, unseen; delta-1.20 is .281 Etappe 5: object.new qty >= 1; delta-1.21 is .282 K5: person.new distinct_from a list)');
+    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17', 'delta-1.18', 'delta-1.19', 'delta-1.20', 'delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1'].includes(content.deltaVocab.version), 'a precision of the text, no new contract version (delta-1.15 is .186: creature.new armed; delta-1.16 is .277 R2-06: creature.new bands; delta-1.17 is .278 B1: arrive.open, unseen; delta-1.20 is .281 Etappe 5: object.new qty >= 1; delta-1.21 is .282 K5: person.new distinct_from a list; delta-1.23-exp-arch1 is Paket 1C: whole gold)');
 });
 
 // ------------------------------------------------------------------------------------------------ the mark

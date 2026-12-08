@@ -138,7 +138,7 @@ test('C2: an explicitly weaker grown member stays a member but earns no credit; 
 test('C2: a hunt states its age at publication; a hunt of the young needs young in its objective, an adult one none', () => {
     const s = world(), branch = REALM;
     const need = { branch, rank: 'Novice', day: 1, have: [], missing: 1, c: true, profile: 'hunt_clear', progression: true };
-    const listing = (what, life_stage) => ({ title: `Cull ${what}`, client: 'farmers', rank: 'Novice', level: 5, qtype: 'standard', payout_cp: 120, task: `Cull ${what}.`, desired_end_state: `The ${what} are culled.`,
+    const listing = (what, life_stage) => ({ title: `Cull ${what}`, client: 'farmers', rank: 'Novice', level: 5, qtype: 'standard', payout_gold: 120, task: `Cull ${what}.`, desired_end_state: `The ${what} are culled.`,
         objectives: [{ verb: 'DEFEAT', what, qty: 2, unit: null, where: 'Hartwood' }], proof: [], habitat: { species: 'wild boar', anchor: 'boar', min_level: 4, max_level: 7, ...(life_stage !== undefined ? { life_stage } : {}) } });
     const refused = (l) => parseBoard(JSON.stringify({ listings: [l] }), c, need, s).refused.map((x) => x.why).join(' ');
     assert.match(refused(listing('wild boar piglets', null)), /a hunt of the young states life_stage "young"/);

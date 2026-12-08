@@ -21,7 +21,7 @@ const reply = (s, deltas, prose, msg) => replyTurnV4(structuredClone(s), content
 const hound = (desc) => ({ seq: 1, type: 'creature.new', ref: 'hound', species: 'black hound', anchor: 'wolf', desc, count: 1, present: true, band: 'SHORT',
     cluster: null, stronger: null, threat: null, more: null, population: 'independent', life_stage: 'adult', scene: null });
 const person = (role, desc, ref = 'watchman', name = 'Orrin') => ({ seq: 1, type: 'person.new', ref, name, role, desc, at: null, present: true, relevant: true, scene: null });
-const take = (by, kind) => ({ seq: 1, type: 'coerce', kind, by, coin_cp: 5, object: null, because: 'he says it is owed at the gate', scene: null });
+const take = (by, kind) => ({ seq: 1, type: 'coerce', kind, by, gold: 5, object: null, because: 'he says it is owed at the gate', scene: null });
 const rejectedRules = (r) => r.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.rule);
 /** Glassmere (User01 #66) with someone a reply before has brought in. */
 function withActor(delta) {
@@ -40,8 +40,8 @@ test('.185 R1 original path: a creature whose full look says "guard" fines nobod
     assert.equal(reactionEnvelope(s, content, { c: true }).actors.find((a) => a.id === id).fine, false);
     for (const kind of ['fine', 'confiscation']) {
         assert.equal(mayTake(s, id, kind).ok, false, kind);
-        const r = reply(s, [take(id, kind)], 'The hound takes five copper from his purse.', 69);
-        assert.equal(r.state.entities.pc.sheet.coin_cp, s.entities.pc.sheet.coin_cp, kind);
+        const r = reply(s, [take(id, kind)], 'The hound takes 5 gold from his purse.', 69);
+        assert.equal(r.state.entities.pc.sheet.gold, s.entities.pc.sheet.gold, kind);
         assert.ok(!r.events.some((e) => e.t === 'coin.changed'), kind);
         assert.ok(rejectedRules(r).includes('coerce'), kind);
     }
@@ -49,8 +49,8 @@ test('.185 R1 original path: a creature whose full look says "guard" fines nobod
 
 test('.185 R1: a creature "kept by a thief" robs nobody; a short descriptor role word ("guard dog", already .183) no longer grants either', () => {
     const t = withActor(hound([THIEF_LOOK]));
-    const r = reply(t.s, [take(t.id, 'robbery')], 'The hound snatches five copper.', 69);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, t.s.entities.pc.sheet.coin_cp);
+    const r = reply(t.s, [take(t.id, 'robbery')], 'The hound snatches 5 gold.', 69);
+    assert.equal(r.state.entities.pc.sheet.gold, t.s.entities.pc.sheet.gold);
     assert.ok(rejectedRules(r).includes('coerce'));
     const g = withActor(hound(['guard dog', 'thief\'s hound']));
     assert.equal(mayTake(g.s, g.id, 'fine').ok, false);
@@ -62,7 +62,7 @@ test('.185 R1 against: a real watchman (person) keeps his authority; a person "t
     assert.equal(w.s.entities[w.id].kind, 'npc');
     assert.equal(reactionEnvelope(w.s, content, { c: true }).actors.find((a) => a.id === w.id).fine, true);
     const r = reply(w.s, [take(w.id, 'fine')], 'The watchman takes a five copper fine.', 69);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, w.s.entities.pc.sheet.coin_cp - 5);
+    assert.equal(r.state.entities.pc.sheet.gold, w.s.entities.pc.sheet.gold - 5);
     const t = withActor(person('thief', ['a wiry cutpurse'], 'cutpurse', 'Nim'));
     assert.equal(mayTake(t.s, t.id, 'robbery').ok, true);
     assert.equal(mayTake(t.s, t.id, 'fine').ok, false, 'a thief is no authority');

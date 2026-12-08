@@ -31,7 +31,7 @@ const base = (await created()).state();
 const HALL = 'loc.redmarch.guild_hall';
 const boarListing = fx.listings.find((l) => /Gnaw-Hide/.test(l.title));
 function contract(s, id, listing, status = 'active') {
-    s.quests[id] = { id, title: listing.title, kind: 'guild_contract', status, rank: 'Novice', level: listing.level, qtype: listing.qtype, payout_cp: listing.payout_cp, client: listing.client,
+    s.quests[id] = { id, title: listing.title, kind: 'guild_contract', status, rank: 'Novice', level: listing.level, qtype: listing.qtype, payout_gold: listing.payout_gold, client: listing.client,
         desired_end_state: listing.desired_end_state, details: [], notes: [], proof: listing.proof.map((p, i) => ({ id: `p${i + 1}`, ...p })),
         objectives: listing.objectives.map((o, i) => ({ id: `o${i + 1}`, ...o, status: 'open' })), history: status === 'active' ? [{ turn: s.turn, minute: 0, status: 'active' }] : [], source: { board: HALL, branch: 'loc.redmarch' } };
     s.guild.membership = { rank: 'Novice', since: { turn: 1, minute: 0 }, branch: 'loc.redmarch' };
@@ -152,7 +152,7 @@ test('the world applier asks the assertion at every event of a delta: a write th
 test('one clause rule for every store: a quest note keeps the old verdicts exactly (the rule moved, it did not change)', () => {
     const OLD_STATUS = /\b(?:registered|logged|turned\s+in|handed\s+in|(?:contract|quest|job|slip)\b[^.;]{0,40}\b(?:active|accepted|listed|complete|completed|closed|failed|finished))\b|^\W*(?:active|accepted|completed|closed|failed)\b/i;
     const OLD_MONEY = /\b(?:payouts?|rewards?|pays?\s+out|paid\s+out|xp|experience\s+points|guild\s+rank|promot\w*)\b/i;
-    const OLD_AMOUNT = /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|a\s+hundred)\s*(?:cp|coppers?|silvers?|golds?)\b/i;
+    const OLD_AMOUNT = /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|a\s+hundred)\s*(?:cp|gold?|silvers?|golds?)\b/i;
     const OLD_TOPIC = /\b(?:pay\w*|reward\w*|fees?|contract|bount(?:y|ies)|drawer|posted)\b/i;
     const OLD_CLIENT = /\b(?:bonus|own\s+purse|from\s+(?:his|her|their)\s+own)\b/i;
     const old = (x) => OLD_STATUS.test(x) || (!OLD_CLIENT.test(x) && (OLD_MONEY.test(x) || (OLD_AMOUNT.test(x) && OLD_TOPIC.test(x))));
@@ -178,19 +178,19 @@ test('a memory keeps the moment, not the engine\'s state: a payout, a contract\'
     assert.deepEqual(rules(r), []);
     assert.deepEqual(stored(r), ['Wenna stamped the boar slip with a heavy hand.']);
     // nothing but the engine's state: refused, the engine keeps its own record
-    const only = world(s, [mem('Alaric turned in the boar contract; payout 60 cp; 15 Quest XP.')]);
+    const only = world(s, [mem('Alaric turned in the boar contract; payout 60 gold; 15 Quest XP.')]);
     assert.deepEqual(rules(only), ['engine_owned_memory']);
     assert.deepEqual(stored(only), []);
     // ordinary moments with money stay whole: a payment for goods or a service is no payout (Patch 3 review: his
     // payment is his act, kept where he paid in this turn; one the story made for him is not kept)
     const paid = (deltas) => { const t = after(s); t.last.outcome.resolutions = [{ seq: 1, type: 'pay', status: 'resolved' }]; return applyWorld(t, content, { expected: {}, deltas }, { msg: 9 }); };
-    for (const keep of ['Alaric paid Wenna 2 silver for a bed in the dormitory and thanked her.', 'Wenna laughed when Alaric dropped his copper on the floor.']) {
+    for (const keep of ['Alaric paid Wenna 20 gold for a bed in the dormitory and thanked her.', 'Wenna laughed when Alaric dropped his gold on the floor.']) {
         assert.deepEqual(stored(paid([mem(keep)])), [keep.replace('Alaric', '{pc}')], keep);
     }
-    assert.deepEqual(rules(world(s, [mem('Alaric paid Wenna 2 silver for a bed in the dormitory and thanked her.')])), ['pc_decision']);
-    assert.equal(ownedClause('Alaric made his payment of 2 copper for the crossing.', { store: 'memory' }), null);
-    assert.equal(ownedClause('Alaric made his payment of 2 copper for the crossing.', { store: 'note' }), 'pc.coin', 'in a contract note every sum with a payment word is the contract\'s (unchanged)');
-    assert.equal(ownedClause('The bounty was 20 cp.', { store: 'memory' }), 'pc.coin', 'the Guild\'s money stays the engine\'s in a memory too');
+    assert.deepEqual(rules(world(s, [mem('Alaric paid Wenna 20 gold for a bed in the dormitory and thanked her.')])), ['pc_decision']);
+    assert.equal(ownedClause('Alaric made his payment of 2 gold for the crossing.', { store: 'memory' }), null);
+    assert.equal(ownedClause('Alaric made his payment of 2 gold for the crossing.', { store: 'note' }), 'pc.coin', 'in a contract note every sum with a payment word is the contract\'s (unchanged)');
+    assert.equal(ownedClause('The bounty was 20 gold.', { store: 'memory' }), 'pc.coin', 'the Guild\'s money stays the engine\'s in a memory too');
 });
 
 test('the readiness note keeps the story; the contract\'s status and payout stay the engine\'s', () => {
@@ -198,14 +198,14 @@ test('the readiness note keeps the story; the contract\'s status and payout stay
     const r = world(s, [{ seq: 1, type: 'quest.ready', quest: 'quest.boars', note: 'The wallow is found and fenced off. Contract complete, 60 cp payout due at the desk.', alternative: null }]);
     assert.deepEqual(rules(r), []);
     assert.equal(r.state.quests['quest.boars'].ready_note, 'The wallow is found and fenced off.');
-    const bare = world(s, [{ seq: 1, type: 'quest.ready', quest: 'quest.boars', note: 'Contract complete; payout 60 cp.', alternative: null }]);
+    const bare = world(s, [{ seq: 1, type: 'quest.ready', quest: 'quest.boars', note: 'Contract complete; payout 60 gold.', alternative: null }]);
     assert.equal(bare.state.quests['quest.boars'].ready_note, s.quests['quest.boars'].desired_end_state, 'nothing of the note was story: the contract\'s own desired outcome');
 });
 
 test('stripOwned reports what it took and why', () => {
-    const cut = stripOwned('The boars den in the beech copse. Contract active; payout 60 cp. Cotter adds a bonus of 10 cp from his own purse.', { store: 'note' });
-    assert.deepEqual(cut.kept, ['The boars den in the beech copse.', 'Cotter adds a bonus of 10 cp from his own purse.']);
-    assert.deepEqual(cut.owned, ['Contract active; payout 60 cp.'].flatMap((x) => x.split(/(?<=;)\s+/)));
+    const cut = stripOwned('The boars den in the beech copse. Contract active; payout 60 gold. Cotter adds a bonus of 10 gold from his own purse.', { store: 'note' });
+    assert.deepEqual(cut.kept, ['The boars den in the beech copse.', 'Cotter adds a bonus of 10 gold from his own purse.']);
+    assert.deepEqual(cut.owned, ['Contract active; payout 60 gold.'].flatMap((x) => x.split(/(?<=;)\s+/)));
     assert.deepEqual(cut.claims, ['active']);
     assert.ok(cut.kinds.includes('quest.status') && cut.kinds.includes('pc.coin'));
 });

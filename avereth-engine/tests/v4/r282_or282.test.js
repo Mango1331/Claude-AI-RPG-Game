@@ -22,7 +22,7 @@ import { pauseSafety } from '../../src/v4/pulse.js';
 const content = await loadProductContent();
 const R = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/or282_originals.json.gz', import.meta.url)))).records;
 const at = (key) => structuredClone(R[key].state);
-const coin = (s) => s.entities.pc.sheet.coin_cp;
+const coin = (s) => s.entities.pc.sheet.gold;
 const player = (s, msg, text, commands) => playerTurnV4(s, content, text, { msg, commands, c: true, skipPulse: true });
 const lines = (t) => (t.outcome.actions || []).join('\n');
 const catalogOf = (s) => catalogText(buildCatalog(s, content, { c: true }));
@@ -31,32 +31,32 @@ const catalogOf = (s) => catalogText(buildCatalog(s, content, { c: true }));
 test('C01: the package he ordered is bought once at its total and is the bed he paid; the same loft named dearer, shorter or reworded keeps its price; a meal alone is its own line', () => {
     const c = R.c236; // M235 "I buy the lot — loft, stew and bread for two — for four coppers total"; M236 Whitlow names 4 cp the lot
     const line = c.raw.deltas[0].lines[0];
-    const reply = (more) => { const said = more.said; return { raw: { ...c.raw, deltas: [{ ...c.raw.deltas[0], lines: [{ ...line, ...more, pricing: { basis: 'total', quote: said.split(' for ')[0], currency_quote: null } }] }] }, prose: `"${said}," Whitlow said.` }; };
+    const reply = (more) => { const said = more.said; return { raw: { ...c.raw, deltas: [{ ...c.raw.deltas[0], lines: [{ ...line, ...more, pricing: { basis: 'total', quote: said.split(' for ')[0] } }] }] }, prose: `"${said}," Whitlow said.` }; };
     const run = ({ raw, prose }) => { const s = at('c236'); const r = applyWorld(s, content, raw, { msg: 236, prose }); return { paid: coin(s) - coin(r.state), system: r.system.join('\n'), r }; };
     const pkg = run({ raw: c.raw, prose: c.mes });
     assert.equal(pkg.paid, 4, `until 6699fb75: PRICE STANDS on the old loft and nothing bought (${pkg.system})`);
-    assert.match(pkg.system, /^BOUGHT — 2 loft above the barn .* and stew with bread for two for 4 cp from Whitlow/m);
+    assert.match(pkg.system, /^BOUGHT — 2 loft above the barn .* and stew with bread for two for 4 gold from Whitlow/m);
     assert.equal(pkg.r.state.offers['offer.t232.17'].status, 'open', 'the loft line of M232 stays its own offer');
     // GPT §15.2: what he bought is a bed – the package takes in the loft position (lodging) and names no kind of its own
     // (the extractor's "other"); the paid bed holds on a fold of the events, at the original place, and the rest there is safe
     assert.deepEqual(pkg.r.events.filter((e) => e.t === 'service.granted').map((e) => e.d.service), ['lodging'], 'until 825860c6: other');
     const folded = fold(pkg.r.events, at('c236'));
     assert.deepEqual(folded, pkg.r.state);
-    assert.deepEqual(paidLodging(folded).map((x) => [x.by, x.cp]), [['npc.whitlow', 4]]);
+    assert.deepEqual(paidLodging(folded).map((x) => [x.by, x.gold]), [['npc.whitlow', 4]]);
     assert.equal(pauseSafety(folded, content), 'safe');
-    assert.match(catalogOf(folded), /4 cp to Whitlow \(npc\.whitlow\): paid, booked by the engine/);
+    assert.match(catalogOf(folded), /4 gold to Whitlow \(npc\.whitlow\): paid, booked by the engine/);
     // another night stays his to buy: Whitlow offers it, he takes it (no general block of a second bed)
-    const night = 'Two copper for the loft above the barn for another night for the two of you';
-    const offered = applyWorld(structuredClone(folded), content, { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: 'npc.whitlow', lines: [{ ...line, what: 'loft above the barn for another night for the two of you', service: 'lodging', price_cp: 2, said: night, pricing: { basis: 'total', quote: 'Two copper', currency_quote: null } }] }] }, { msg: 238, prose: `"${night}," Whitlow said.` });
+    const night = '2 gold for the loft above the barn for another night for the two of you';
+    const offered = applyWorld(structuredClone(folded), content, { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: 'npc.whitlow', lines: [{ ...line, what: 'loft above the barn for another night for the two of you', service: 'lodging', price_gold: 2, said: night, pricing: { basis: 'total', quote: '2 gold' } }] }] }, { msg: 238, prose: `"${night}," Whitlow said.` });
     const second = offered.events.find((e) => e.t === 'offer.created').d.offer;
     const took = player(offered.state, 239, 'I take the loft for another night.', [{ seq: 1, type: 'offer.accept', offer: second.id, quote: 'I take the loft for another night.', lines: ['l1'] }]);
     assert.equal(coin(offered.state) - coin(took.state), 2);
-    const dearer = run(reply({ what: 'loft above the barn for the night, straw and blankets in', service: 'lodging', price_cp: 4, said: 'Four copper for the loft above the barn for the night, straw and blankets in' }));
-    const short = run(reply({ what: 'the loft', service: 'lodging', price_cp: 4, said: 'Four copper for the loft' }));
+    const dearer = run(reply({ what: 'loft above the barn for the night, straw and blankets in', service: 'lodging', price_gold: 4, said: '4 gold for the loft above the barn for the night, straw and blankets in' }));
+    const short = run(reply({ what: 'the loft', service: 'lodging', price_gold: 4, said: '4 gold for the loft' }));
     // a rewording with a word of its own is still the same loft (Mend manual / Primer of Mend, modern quill-244#86)
-    const reworded = run(reply({ what: 'warm loft above the barn for the night', service: 'lodging', price_cp: 4, said: 'Four copper for the warm loft above the barn for the night' }));
-    for (const x of [dearer, short, reworded]) { assert.equal(x.paid, 0); assert.match(x.system, /PRICE STANDS — .*2 cp for 2, as offered in this encounter/); }
-    const meal = run(reply({ what: 'stew with bread for two', service: 'meal', price_cp: 2, said: 'Two copper for the stew with bread for two' }));
+    const reworded = run(reply({ what: 'warm loft above the barn for the night', service: 'lodging', price_gold: 4, said: '4 gold for the warm loft above the barn for the night' }));
+    for (const x of [dearer, short, reworded]) { assert.equal(x.paid, 0); assert.match(x.system, /PRICE STANDS — .*2 gold for 2, as offered in this encounter/); }
+    const meal = run(reply({ what: 'stew with bread for two', service: 'meal', price_gold: 2, said: '2 gold for the stew with bread for two' }));
     assert.doesNotMatch(meal.system, /PRICE STANDS/);
     assert.ok(meal.r.events.some((e) => e.t === 'offer.created' && e.d.offer.lines[0].what === 'stew with bread for two' && e.d.offer.lines[0].service === 'meal'), 'a meal alone is its own line, of its own kind');
 });
@@ -65,13 +65,13 @@ test('C03: a turn-in on arrival names the shares the engine pays; the next turn 
     // M269: back to the hall and turn the contract in there; M270: arrival, the Guild pays 70 cp, Corren's 35 cp at once;
     // M271: "I slide half the stack … across to Corren" (the original planner's free pay card)
     const t269 = player(at('c269'), 269, R.c269.mes, R.c269.commands);
-    assert.match(lines(t269), /on actual arrival the Guild pays 70 cp \(7 Silver\)\. From it the engine pays the shares at once on his arrival: Corren 35 cp \(3 Silver 5 Copper\); Alaric keeps 35 cp/, 'until 6699fb75: only the gross payout');
+    assert.match(lines(t269), /on actual arrival the Guild pays 70 gold\. From it the engine pays the shares at once on his arrival: Corren 35 gold; Alaric keeps 35 gold/, 'until 6699fb75: only the gross payout');
     const w = applyWorld(at('c270'), content, R.c270.raw, { msg: 270, prose: R.c270.mes });
-    assert.deepEqual(w.system.filter((x) => x.startsWith('TURNED IN')), ['TURNED IN — Thin the Downs Wolves: the Guild paid 70 cp. Paid now: Corren 35 cp (3 Silver 5 Copper). Alaric retains 35 cp (3 Silver 5 Copper) from the payout; wallet 109 cp (1 Gold 9 Copper). No outstanding shares.']);
+    assert.deepEqual(w.system.filter((x) => x.startsWith('TURNED IN')), ['TURNED IN — Thin the Downs Wolves: the Guild paid 70 gold. Paid now: Corren 35 gold. Alaric retains 35 gold from the payout; wallet 109 gold. No outstanding shares.']);
     const s271 = at('c271');
-    assert.match(catalogOf(s271), /Already settled: npc\.corren's share of Thin the Downs Wolves \(35 cp\) was paid by the engine at its turn-in; nothing of it is due\./);
+    assert.match(catalogOf(s271), /Already settled: npc\.corren's share of Thin the Downs Wolves \(35 gold\) was paid by the engine at its turn-in; nothing of it is due\./);
     const t271 = player(s271, 271, R.c271.mes, R.c271.commands);
-    assert.match(lines(t271), /NOT PAID — payment card .* Corren's share of "Thin the Downs Wolves" \(35 cp \(3 Silver 5 Copper\)\) was already paid by the engine at its turn-in; this card would be an additional payment\./);
+    assert.match(lines(t271), /NOT PAID — payment card .* Corren's share of "Thin the Downs Wolves" \(35 gold\) was already paid by the engine at its turn-in; this card would be an additional payment\./);
     assert.equal(coin(t271.state), coin(s271), 'words pay nothing');
     const card = Object.values(t271.state.decisions).find((d) => d.kind === 'payment' && d.state === 'needs_confirmation');
     assert.equal(payCard(t271.state, content, card.id).paid, true, 'an explicit additional gift stays possible');
@@ -81,11 +81,11 @@ test('C03: a turn-in on arrival names the shares the engine pays; the next turn 
 test('C03 protection: the direct turn-in keeps its line; an absent member\'s share stays outstanding and is no settled share', () => {
     const desk = at('c269'); desk.scene.at = 'loc.glassmere.guild_hall';
     const direct = player(desk, 269, 'I turn in the wolf contract.', [{ seq: 1, type: 'quest.turn_in', quest: 'quest.thin_the_downs_wolves', quote: 'I turn in the wolf contract.' }]);
-    assert.match(lines(direct), /pays 70 cp \(7 Silver\)\. Paid now: Corren 35 cp \(3 Silver 5 Copper\)\. Alaric retains 35 cp \(3 Silver 5 Copper\) from the payout; wallet 109 cp \(1 Gold 9 Copper\)\. No outstanding shares\./);
+    assert.match(lines(direct), /pays 70 gold\. Paid now: Corren 35 gold\. Alaric retains 35 gold from the payout; wallet 109 gold\. No outstanding shares\./);
     const alone = at('c270'); alone.scene.present = alone.scene.present.filter((x) => x !== 'npc.corren');
     const raw = structuredClone(R.c270.raw); for (const d of raw.deltas) if (d.type === 'arrive') d.with = [];
     const w = applyWorld(alone, content, raw, { msg: 270, prose: R.c270.mes });
-    assert.match(w.system.find((x) => x.startsWith('TURNED IN')), /Paid now: no transfers\. .* Outstanding: Corren 35 cp/);
+    assert.match(w.system.find((x) => x.startsWith('TURNED IN')), /Paid now: no transfers\. .* Outstanding: Corren 35 gold/);
     const back = structuredClone(w.state); back.scene.present.push('npc.corren'); back.turn += 1;
     const cat = catalogOf(back);
     assert.doesNotMatch(cat, /Already settled/);
@@ -95,24 +95,24 @@ test('C03 protection: the direct turn-in keeps its line; an absent member\'s sha
 test('A01/B01: his own canonical registration fee is paid once from his words; a question, a foreign quote or a wrong amount pays nothing', () => {
     for (const k of ['a7', 'b27']) { // "I sign the ledger and pay the two silver registration fee." / "Here is the two-silver registration fee." I hand the clerk …
         const s = at(k); const t = player(s, R[k].msg, R[k].mes, R[k].commands);
-        assert.equal(coin(t.state) - coin(s), -20, `${k} until 6699fb75: 0 cp, consent asked again (${lines(t)})`);
+        assert.equal(coin(t.state) - coin(s), -20, `${k} until 6699fb75: 0 gold, consent asked again (${lines(t)})`);
         assert.ok(t.state.guild?.membership, k);
     }
     const A = R.a7, reg = A.commands.find((c) => c.type === 'guild.register'), pay = A.commands.find((c) => c.type === 'pay');
     const B = R.b27, bpay = B.commands.find((c) => c.type === 'pay');
     const none = (s, msg, text, cmds) => { const t = player(s, msg, text, cmds); assert.equal(coin(t.state), coin(s), text); assert.ok(!t.state.guild?.membership, text); };
-    const q = 'Is the registration fee two silver?';
+    const q = 'Is the registration fee 20 gold?';
     none(at('a7'), 7, q, [{ ...reg, quote: q }, { ...pay, quote: q }]);
-    const f = 'The clerk says, "That will be two silver for the registration fee." I sign the ledger.';
-    none(at('a7'), 7, f, [{ ...reg, quote: 'I sign the ledger.' }, { ...pay, quote: 'That will be two silver for the registration fee.' }]);
-    const w = 'I sign the ledger and pay one silver for the registration fee.';
-    none(at('a7'), 7, w, [{ ...reg, quote: 'I sign the ledger' }, { ...pay, amount_cp: 10, quote: w, money: { quote: 'one silver', currency_quote: null } }]);
+    const f = 'The clerk says, "That will be 20 gold for the registration fee." I sign the ledger.';
+    none(at('a7'), 7, f, [{ ...reg, quote: 'I sign the ledger.' }, { ...pay, quote: 'That will be 20 gold for the registration fee.' }]);
+    const w = 'I sign the ledger and pay 10 gold for the registration fee.';
+    none(at('a7'), 7, w, [{ ...reg, quote: 'I sign the ledger' }, { ...pay, amount_gold: 10, quote: w, money: { quote: '10 gold' } }]);
     // Architekturtransformation Paket 1B (Fachplan §13.2.2 b, ENT-413): until then "an unnamed recipient pays nothing" –
     // the planner's recipient words "the clerk", not in his message, made his handover a payment to somebody else. The
     // Guild's fee is the Guild's: naming nobody, he pays it at the desk once; a recipient he names himself binds
     // (tests/v4/arch1_p_errors.test.js)
-    const n = '"Here is the two-silver registration fee." I set the signed form on the counter.';
-    const u = player(at('b27'), 27, n, [{ ...bpay, quote: 'Here is the two-silver registration fee.' }, { ...B.commands.find((c) => c.type === 'guild.register'), quote: 'I set the signed form on the counter' }]);
+    const n = '"Here is the 20 gold registration fee." I set the signed form on the counter.';
+    const u = player(at('b27'), 27, n, [{ ...bpay, quote: 'Here is the 20 gold registration fee.' }, { ...B.commands.find((c) => c.type === 'guild.register'), quote: 'I set the signed form on the counter' }]);
     assert.equal(coin(u.state) - coin(at('b27')), -20, lines(u));
     assert.ok(u.state.guild?.membership);
 });

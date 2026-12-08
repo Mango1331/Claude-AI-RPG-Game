@@ -37,8 +37,8 @@ const of = (r, t) => (r?.record?.events || r?.events || []).filter((e) => e.t ==
 const since = (g, i) => g.chat.slice(i).flatMap((m) => rec(m)?.events || []);
 const marks = (s) => (s.objects[SLIP]?.marks || []).filter((m) => m.by === 'guild').map((m) => m.text.split(' — ')[0]);
 const ready = (s) => contractReady(s, content, s.quests[Q], { c: true });
-const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
-const hunt = (i, farm = 'Farm') => ({ title: `Cull the wolf at ${farm} ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at ${farm} ${i}.`, desired_end_state: `The wolf at ${farm} ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `${farm} ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
+const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+const hunt = (i, farm = 'Farm') => ({ title: `Cull the wolf at ${farm} ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at ${farm} ${i}.`, desired_end_state: `The wolf at ${farm} ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `${farm} ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
 
 /** The whole chat: log keys (scanChat), the Prüfer from the end of the precondition, validateState at every player boundary, the fold. */
 function whole(g, label) {
@@ -144,17 +144,17 @@ test('ENT-350 B4: the clear he makes under his contract is its credit: READY, th
         // turned in at the desk: paid once by the credit; a second turn-in pays nothing
         await walk(g, CATA, { text: '*I go back up to the chapel*', prose: 'The chapel.' });
         await walk(g, HALL, { text: '*I go back to the Guild hall*', prose: 'The Guild hall.' });
-        const coin = g.state().entities.pc.sheet.coin_cp, xp = g.state().entities.pc.sheet.xp;
+        const coin = g.state().entities.pc.sheet.gold, xp = g.state().entities.pc.sheet.xp;
         await turnIn(g);
         s = g.state();
         const paid = lastUser(g).events;
         assert.deepEqual(paid.filter((e) => e.t === 'proof.checked').map((e) => [e.d.mode, e.d.ok]), [['dungeon_clear', true]], `until .280: ${JSON.stringify(paid.filter((e) => e.t === 'proof.checked').map((e) => e.d.reason))}`);
         assert.equal(s.quests[Q].status, 'completed');
-        assert.equal(s.entities.pc.sheet.coin_cp, coin + 60);
+        assert.equal(s.entities.pc.sheet.gold, coin + 60);
         assert.ok(s.entities.pc.sheet.xp > xp || s.entities.pc.sheet.level > 40);
         assert.equal(paid.filter((e) => e.t === 'transaction.completed' && e.d.from === 'guild').length, 1);
         await turnIn(g);
-        assert.equal(g.state().entities.pc.sheet.coin_cp, coin + 60, 'never twice');
+        assert.equal(g.state().entities.pc.sheet.gold, coin + 60, 'never twice');
         assert.ok(!lastUser(g).events.some((e) => e.t === 'transaction.completed' || e.t === 'xp.changed' || e.t === 'quest.status'));
         whole(g, 'r281_credit');
         // the state region names a seal without its credit and a credit that is not its level's (src/validate.js credits)
@@ -235,9 +235,9 @@ test('ENT-344 B6/V4: another company\'s clear before and after he takes the cont
         assert.ok(!board().listings.some((id) => old.includes(id)) && board().day > 1);
         assert.equal(s.quests[Q].status, 'active');
         // turned in: paid once
-        const coin = s.entities.pc.sheet.coin_cp;
+        const coin = s.entities.pc.sheet.gold;
         await turnIn(g);
-        assert.deepEqual([g.state().quests[Q].status, g.state().entities.pc.sheet.coin_cp], ['completed', coin + 60]);
+        assert.deepEqual([g.state().quests[Q].status, g.state().entities.pc.sheet.gold], ['completed', coin + 60]);
         whole(g, 'r281_offers');
     });
 });
@@ -286,14 +286,14 @@ test('ENT-348/350 party work on the level he stands on at its reset is that inst
         // turned in once: one payout, Mara's share once
         await walk(g, CATA, { text: '*I go back up to the chapel*', prose: 'The chapel.' });
         await walk(g, HALL, { text: '*I go back to the Guild hall*', prose: 'The Guild hall; Mara waits there.' });
-        const coin = g.state().entities.pc.sheet.coin_cp;
+        const coin = g.state().entities.pc.sheet.gold;
         await turnIn(g);
         s = g.state();
         const paid = lastUser(g).events;
         assert.equal(s.quests[Q].status, 'completed');
         assert.equal(paid.filter((e) => e.t === 'transaction.completed' && e.d.from === 'guild').length, 1);
         assert.equal(Object.values(s.party.claims).filter((c) => c.who === 'npc.mara' && c.source === Q).length, 1, 'her share once');
-        assert.ok(s.entities.pc.sheet.coin_cp >= coin && s.entities.pc.sheet.coin_cp <= coin + 60);
+        assert.ok(s.entities.pc.sheet.gold >= coin && s.entities.pc.sheet.gold <= coin + 60);
         whole(g, 'r281_party_work');
     });
 });

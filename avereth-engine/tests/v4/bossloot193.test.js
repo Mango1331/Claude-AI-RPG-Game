@@ -239,7 +239,7 @@ test('193: first boss has exactly one main reward plus an inert trophy', () => {
     const r = lootEvents(s, content, enc);
     const special = r.events.filter(e => e.t === 'object.created' && e.d.object.source.how === 'special_reward').map(e => e.d.object);
     assert.equal(special.length, 2);
-    assert.equal(special.find(o => o.kind === 'resource').value_cp, 60);
+    assert.equal(special.find(o => o.kind === 'resource').value_gold, 60);
     assert.ok(r.grantNames.every(n => !n.includes('SPECIAL REWARD')));
 });
 

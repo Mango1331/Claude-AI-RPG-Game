@@ -15,7 +15,7 @@ const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1007.json'), 'utf8'));
 const QID = 'quest.medicine_run_test';
 const quest = { id: QID, title: 'Medicine Run to Hollow Chapel', kind: 'guild_contract', client: 'Brother Ansel', giver: null, rank: 'Novice', level: 1, qtype: 'minor',
-    payout_cp: 80, reward: '80 cp', task: 'Deliver the sealed basket to the chapel keeper at Hollow Ford.', desired_end_state: 'The sealed medicine basket is in the chapel keeper\'s hands.',
+    payout_gold: 80, reward: '80 gold', task: 'Deliver the sealed basket to the chapel keeper at Hollow Ford.', desired_end_state: 'The sealed medicine basket is in the chapel keeper\'s hands.',
     objectives: [{ id: 'o1', verb: 'GET', what: 'the sealed medicine basket', qty: 1, unit: 'basket', where: 'the chandler', status: 'open' },
         { id: 'o2', verb: 'DELIVER', what: 'the sealed medicine basket', qty: 1, unit: 'basket', where: 'the chapel at Hollow Ford', status: 'open' }],
     proof: [], source: { board: 'loc.ashbridge.guild_hall', branch: 'loc.ashbridge' }, schedule: { starts_at: null, deadline: null },

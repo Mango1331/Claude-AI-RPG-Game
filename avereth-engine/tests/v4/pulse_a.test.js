@@ -315,10 +315,10 @@ test('PULSE A5: quiet scene: a new attacker is refused (rule pulse) with a corre
 
 test('PULSE A5: a newcomer takes nothing in the same reply (robbery, fine, confiscation): a demand; an authority already here keeps the envelope rule', () => {
     const s = withAuth(world(), DANGER);
-    const coin = s.entities.pc.sheet.coin_cp;
-    const r = apply(s, [bandits('robber'), { type: 'coerce', by: 'robber', kind: 'robbery', coin_cp: 10, object: null, because: 'at knife point' }], 'The robber takes his purse.');
+    const coin = s.entities.pc.sheet.gold;
+    const r = apply(s, [bandits('robber'), { type: 'coerce', by: 'robber', kind: 'robbery', gold: 10, object: null, because: 'at knife point' }], 'The robber takes his purse.');
     assert.ok(r.rejected.some((x) => x.rule === 'pulse_take'), JSON.stringify(r.rejected));
-    assert.equal(r.state.entities.pc.sheet.coin_cp, coin);
+    assert.equal(r.state.entities.pc.sheet.gold, coin);
     assert.ok(r.corrections.some((c) => /Nothing was taken from Alaric/.test(c)));
 });
 

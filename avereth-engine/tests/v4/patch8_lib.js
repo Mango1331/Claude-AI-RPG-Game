@@ -12,7 +12,7 @@ export const WARRENS = 'loc.mossback_warrens';
 
 /** A current five-notice mock board; callers still choose all actions independently. */
 export function simpleBoard(dungeon = 'Old Crown Catacombs') {
-    const make = (title, verb, what, qty, where) => ({ title, client: 'local residents', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30,
+    const make = (title, verb, what, qty, where) => ({ title, client: 'local residents', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30,
         task: verb === 'DEFEAT' && qty === null ? `Clear level 1 of ${dungeon}. Danger: groups may overwhelm a solo beginner.` : title,
         desired_end_state: title, objectives: [{ verb, what, qty, unit: null, where }], proof: [] });
     return [make('Pasture wolf', 'DEFEAT', 'wolf', 1, 'the west pasture'), make('Road beasts', 'DEFEAT', 'feral dogs', 2, 'the old road'),

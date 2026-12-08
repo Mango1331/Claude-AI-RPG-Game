@@ -43,7 +43,7 @@ test('E10 (F9) secrecy: hidden facts, his attitude, an NPC\'s values and possess
             for (const id of t.scene.present.filter((x) => x !== 'pc' && t.entities[x]?.kind === 'npc')) {
                 const e = t.entities[id];
                 e.attitude = 'zzhostile'; e.disposition = -99; e.anchor = 'zzagenda'; e.secret = 'zzheir';
-                e.sheet = { ...(e.sheet || {}), hp: 1, coin_cp: 99999, inventory: { zzdragon_egg: 1 } };
+                e.sheet = { ...(e.sheet || {}), hp: 1, gold: 99999, inventory: { zzdragon_egg: 1 } };
                 t.relations[`rel.${id}.attitude.pc`] = { id: `rel.${id}.attitude.pc`, a: id, b: 'pc', kind: 'attitude', value, history: [] };
                 t.objects[`obj.secret.${id}`] = { id: `obj.secret.${id}`, name: 'zzdragon egg', kind: 'item', qty: 1, holder: { entity: id } };
                 for (const [p, o] of [['voice', 'zzcrow voice'], ['manner', 'zzcoin counting'], ['interest', 'zzbells'], ['agenda', 'zzcult plan']])

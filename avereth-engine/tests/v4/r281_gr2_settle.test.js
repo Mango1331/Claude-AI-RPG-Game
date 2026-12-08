@@ -43,9 +43,9 @@ function v2State(latched = ['o1']) {
     Object.assign(Object.values(s.party.agreements).find((x) => x.who === DORAN).terms, { half: true });
     const q = s.quests[Q];
     s.anchors = { 'anchor.q.clear_glimmerdeep_grotto_level_1.a1': { id: 'anchor.q.clear_glimmerdeep_grotto_level_1.a1', kind: 'site', origin: 'guild', place: s.scene.at, owner: { kind: 'quest', quest: Q, key: 'a1' }, established: {}, bound: {}, found: {} } };
-    Object.assign(q, { terms_v: 2, family: 'reach', clear: undefined, payout_cp: 50, anchors: { a1: 'anchor.q.clear_glimmerdeep_grotto_level_1.a1' },
+    Object.assign(q, { terms_v: 2, family: 'reach', clear: undefined, payout_gold: 50, anchors: { a1: 'anchor.q.clear_glimmerdeep_grotto_level_1.a1' },
         objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1', what: 'x', status: 'open' }, { id: 'o2', block: 'REACH', anchor: 'a1', what: 'y', status: 'open' }],
-        tiers: { full: [['o1', 'o2']], partial: { name: 'part', needs: ['o1'], share: 50 } }, settle: { full: { pay_cp: 50, xp: 100 }, partial: { pay_cp: 25, xp: 50 }, promotion: 'full_only' },
+        tiers: { full: [['o1', 'o2']], partial: { name: 'part', needs: ['o1'], share: 50 } }, settle: { full: { pay_gold: 50, xp: 100 }, partial: { pay_gold: 25, xp: 50 }, promotion: 'full_only' },
         latched: Object.fromEntries(latched.map((id) => [id, { turn: s.turn, perf: `reach:${id}:1.0` }])) });
     return s;
 }
@@ -71,7 +71,7 @@ test('Nr. 1 (Fachplan D §3.6, §10.2; ENT-121 O5-C): a story quest.ready of a c
     // the settlement of the partial tier: half of the 25 cp paid (12), never of the notice's 50
     settlePartial(s);
     assert.equal(entitled(s), 12);
-    assert.ok(paidTo(s) <= 12, `Doran paid ${paidTo(s)} cp`);
+    assert.ok(paidTo(s) <= 12, `Doran paid ${paidTo(s)} gold`);
 
     // R/G (vestOnLeave, .280 ENT-305/315): Doran leaves while the full goal is met: his half vests (at the notice's
     // payout); the full goal is lost again (a RECOVER thing is read at the turn-in); the settlement of the partial tier
@@ -107,9 +107,9 @@ test('Nr. 1 (Fachplan D §3.6, §10.2; ENT-121 O5-C): a story quest.ready of a c
 const HALL = 'loc.alderwatch.guild_hall';
 const QUIET = { open: false };
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
-const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
-const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
-const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'Alderwatch Survey Office', rank: 'Novice', level: 3, qtype: 'standard', payout_cp: 90,
+const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
+const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'Alderwatch Survey Office', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 90,
     task: 'Recover the brass survey seal lost in the collapsed tally hut.', desired_end_state: 'The survey seal is back with the Survey Office.',
     anchors: [{ key: 'a1', kind: 'site', name: 'the collapsed tally hut', parent: null, desc: null, scope: null }, { key: 'a2', kind: 'object', name: 'brass survey seal', desc: 'a palm-sized brass seal with the Office crest', parent: null, scope: ['a1'] }],
     objectives: [{ id: 'o1', block: 'RECOVER', anchor: 'a2' }, { id: 'o2', block: 'REACH', anchor: 'a1' }], partial: { name: 'the hut reached', needs: ['o2'] } };
@@ -138,7 +138,7 @@ async function takenAndThere(g) {
     return { q: g.state().quests[q.id], ref: `obj.q.${q.id.replace(/^quest\./, '')}.a2` };
 }
 const turnIn = (q, more = {}) => ({ type: 'quest.turn_in', quest: q.id, quote: 'I turn in the seal contract', ...more });
-const coinOf = (g) => g.state().entities.pc.sheet.coin_cp;
+const coinOf = (g) => g.state().entities.pc.sheet.gold;
 const eventsOf = (g, i = g.chat.length - 1) => rec(g.chat[i])?.events || [];
 /** The whole chat: log keys, the Prüfer from the end of the precondition, validateState, the fold. */
 function whole(g, label) {
@@ -212,8 +212,8 @@ test('Nr. 6 (Fachplan D §8.3 N3, ENT-120 O4-C): the HUD turn-in of a contract v
         assert.equal(pane.ready, false);
         assert.deepEqual(pane.partial, { name: 'the hut reached', reached: true, pay: 45, impossible: true });
         const html = questsHtml([pane]);
-        assert.match(html, /Abgeben \(45 cp\)/);
-        assert.match(html, /Teilstufe: the hut reached — erreicht; Vollziel unerfüllbar, bei der Abgabe abgerechnet \(45 cp\)/);
+        assert.match(html, /Abgeben \(45 gold\)/);
+        assert.match(html, /Teilstufe: the hut reached — erreicht; Vollziel unerfüllbar, bei der Abgabe abgerechnet \(45 gold\)/);
     });
 });
 

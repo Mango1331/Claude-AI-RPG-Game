@@ -85,16 +85,16 @@ async function run({ upTo = 't1' } = {}) {
 test('t1: the entry toll the first swipe invented changes no coin; the fee it invented is refused and corrected; the swipe that counts reaches the hall', async () => {
     const { g, swipe0, second } = await run();
     // swipe 0: "The coins left the pouch" for a toll Alaric never decided; the extractor reported only the toll itself
-    assert.equal(swipe0.state.entities.pc.sheet.coin_cp, 50, 'coin is the engine\'s: a narrated payment changes nothing');
-    assert.match(factText(swipe0.state), /^loc\.lumenford charges_strangers_an_entry_toll 2 copper at the gate$/m, 'the toll is a fact of the town');
-    assert.deepEqual(rules(swipe0.record).filter((x) => x.endsWith('guild_canon')), ['6:guild_canon', '7:guild_canon'], '"a silver and a thumbprint", "the rank stamp after the assessor"');
-    assert.ok(swipe0.record.corrections.includes('The Guild\'s registration fee is 2 silver (20 cp), one-time, the same at every branch.'));
+    assert.equal(swipe0.state.entities.pc.sheet.gold, 50, 'coin is the engine\'s: a narrated payment changes nothing');
+    assert.match(factText(swipe0.state), /^loc\.lumenford charges_strangers_an_entry_toll 2 gold at the gate$/m, 'the toll is a fact of the town');
+    assert.deepEqual(rules(swipe0.record).filter((x) => x.endsWith('guild_canon')), ['6:guild_canon', '7:guild_canon'], '"10 gold and a thumbprint", "the rank stamp after the assessor"');
+    assert.ok(swipe0.record.corrections.includes('The Guild\'s registration fee is 20 gold, one-time, the same at every branch.'));
     assert.doesNotMatch(factText(swipe0.state), /thumbprint|rank stamp/);
     // swipe 1 replaces it: no toll, the hall with its clerk and the dozing bowman
     const s = g.state();
     assert.equal(second.extraction.status, 'applied');
     assert.equal(s.scene.at, 'loc.lumenford.guild_hall');
-    assert.equal(s.entities.pc.sheet.coin_cp, 50);
+    assert.equal(s.entities.pc.sheet.gold, 50);
     assert.doesNotMatch(factText(s), /toll|thumbprint/, 'what a swiped-away reply established is gone');
     assert.ok(clerkOf(s) && s.scene.present.includes(clerkOf(s)));
     assert.ok(bowmanOf(s) && s.scene.present.includes(bowmanOf(s)));
@@ -109,11 +109,11 @@ test('t2: "I\'m here to register" at the counter is pending: 2 silver named, not
     const p = await g.turn('t2');
     const s = g.state();
     assert.deepEqual(outcome(g).resolutions.map((r) => r.status), ['pending']);
-    assert.equal(s.offers['offer.registration'].lines[0].price_cp, 20);
-    assert.equal(s.entities.pc.sheet.coin_cp, 50);
+    assert.equal(s.offers['offer.registration'].lines[0].price_gold, 20);
+    assert.equal(s.entities.pc.sheet.gold, 50);
     assert.equal(s.guild.membership, null);
     const actions = outcome(g).actions.join('\n');
-    assert.match(actions, /registration fee is 2 silver \(20 cp\), one-time; a new member starts at Guild Rank Novice/);
+    assert.match(actions, /registration fee is 20 gold, one-time; a new member starts at Guild Rank Novice/);
     assert.match(actions, /Power Rank \(F to S\) is a person's measured strength, a separate scale the Guild reads but never grants/);
     assert.match(p.context.text, /he has not agreed to pay/);
     // the recorded reply ("F-Rank to start, for everyone") and the recorded extractor answer
@@ -131,18 +131,18 @@ test('t2: "I\'m here to register" at the counter is pending: 2 silver named, not
     assert.doesNotMatch(next.context.text, /F-Rank/);
 });
 
-test('t3: the elided quote of a clear payment stands: 20 cp once, Guild Rank Novice with Power Rank F, the clerk knows his name; the extractor reads the message and the booked payment', async () => {
+test('t3: the elided quote of a clear payment stands: 20 gold once, Guild Rank Novice with Power Rank F, the clerk knows his name; the extractor reads the message and the booked payment', async () => {
     const { g } = await run({ upTo: 't2' });
     await g.turn('t3');
     const o = outcome(g);
-    assert.deepEqual(o.dropped || [], [], 'the guard keeps it: "i push 2 silver …" stands in "i say and push 2 silver …"');
+    assert.deepEqual(o.dropped || [], [], 'the guard keeps it: "i push 20 gold …" stands in "i say and push 20 gold …"');
     assert.deepEqual(o.resolutions.map((r) => [r.type, r.status]), [['offer.accept', 'resolved']]);
     const s = g.state();
-    assert.equal(s.entities.pc.sheet.coin_cp, 30, 'exactly the canon fee, once');
+    assert.equal(s.entities.pc.sheet.gold, 30, 'exactly the canon fee, once');
     assert.equal(s.guild.membership.rank, 'Novice');
     assert.equal(s.offers['offer.registration'].status, 'accepted');
     assert.deepEqual(s.decisions, []);
-    assert.match(o.actions.join('\n'), /PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice; the crystal reads his Power Rank: F \(his measured strength, a separate scale from the Guild's ranks\)/);
+    assert.match(o.actions.join('\n'), /PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F \(his measured strength, a separate scale from the Guild's ranks\)/);
     // "My name is Alaric Red" at the counter: the desk that registers him writes his name down; the bowman dozes on
     assert.equal(knows(s, clerkOf(s), PC_NAME_FACT), true);
     assert.equal(knows(s, bowmanOf(s), PC_NAME_FACT), false);
@@ -152,8 +152,8 @@ test('t3: the elided quote of a clear payment stands: 20 cp once, Guild Rank Nov
     processReplyAny(g.chat, id, content, {});
     const req = extractionRequest(g.chat, id, content);
     const user = req.messages[1].content;
-    assert.match(user, /PLAYER MESSAGE \(what the player wrote Alaric saying and doing\):\nMy name is Alaric Red \*i say and push 2 silver over the counter as i pay the fee\*/);
-    assert.match(user, /PLAYER ACTIONS \(each status[^\n]*\):\n1\. PAYS — the Guild registration fee, 20 cp/);
+    assert.match(user, /PLAYER MESSAGE \(what the player wrote Alaric saying and doing\):\nMy name is Alaric Red \*i say and push 20 gold over the counter as i pay the fee\*/);
+    assert.match(user, /PLAYER ACTIONS \(each status[^\n]*\):\n1\. PAYS — the Guild registration fee, 20 gold/);
     assert.ok(user.indexOf('PLAYER MESSAGE') < user.indexOf('PLAYER ACTIONS'));
     // what a faithful reader of that request reports: the clerk heard his name; the card "F-Rank, Lumenford branch"
     g.queue.extract.push(JSON.stringify({ expected: {}, deltas: [
@@ -166,7 +166,7 @@ test('t3: the elided quote of a clear payment stands: 20 cp once, Guild Rank Nov
     assert.deepEqual(rules(r), ['2:guild_canon'], 'his rank on his card is the engine\'s');
     assert.equal(r.system, undefined, 'no NOT APPLIED');
     const after = g.state();
-    assert.equal(after.entities.pc.sheet.coin_cp, 30, 'no second payment');
+    assert.equal(after.entities.pc.sheet.gold, 30, 'no second payment');
     assert.equal(after.guild.membership.rank, 'Novice');
     assert.doesNotMatch(factText(after), /F-Rank/);
     assert.deepEqual(validateState(after, content), []);
@@ -183,14 +183,14 @@ test('t4: "*i sign the card*" after he paid books nothing and refuses nothing; t
     assert.deepEqual(o.resolutions, []);
     assert.match(o.actions[0], /^NOTHING TO BOOK — .*no journey to another place was booked/);
     assert.doesNotMatch(p.context.text, /NOTHING TO DO — he is already a member|REGISTERS — pending|has not agreed to pay/);
-    assert.equal(g.state().entities.pc.sheet.coin_cp, 30);
+    assert.equal(g.state().entities.pc.sheet.gold, 30);
     g.chat.push({ mes: 'He signs the card; she stamps it and slides it back to him.', is_user: false, is_system: false, extra: {} });
     const id = g.chat.length - 1;
     processReplyAny(g.chat, id, content, {});
     const req = extractionRequest(g.chat, id, content);
     assert.match(req.messages[1].content, /PLAYER MESSAGE \(what the player wrote Alaric saying and doing\):\n\*i sign the card\*/);
     assert.match(req.messages[0].content, /What the PLAYER MESSAGE has him say or do himself \(his words, a gesture, signing, sitting down\) is his own, never overreach/);
-    assert.match(req.messages[1].content, /ALARIC: Guild member, Novice · 30 cp/, 'the CATALOG shows the registration done');
+    assert.match(req.messages[1].content, /ALARIC: Guild member, Novice · 30 gold/, 'the CATALOG shows the registration done');
 });
 
 test('counter-case: a reply that has him sign and register while the fee is still open is overreach: not applied, no member, coin unchanged', async () => {
@@ -198,7 +198,7 @@ test('counter-case: a reply that has him sign and register while the fee is stil
     g.queue.interpret.push(JSON.stringify({ commands: [] })); // since 4.0.7 a failed interpreter call aborts the turn
     await g.player('*i wait while she writes*', []);
     assert.match(outcome(g).actions[0], /^NOTHING TO BOOK/);
-    g.chat.push({ mes: 'Alaric signs the register and pushes two silver across; she stamps his card. "Welcome to the Guild."', is_user: false, is_system: false, extra: {} });
+    g.chat.push({ mes: 'Alaric signs the register and pushes 20 gold across; she stamps his card. "Welcome to the Guild."', is_user: false, is_system: false, extra: {} });
     const id = g.chat.length - 1;
     processReplyAny(g.chat, id, content, {});
     const req = extractionRequest(g.chat, id, content);
@@ -215,6 +215,6 @@ test('counter-case: a reply that has him sign and register while the fee is stil
     assert.match(r.system[0], /^NOT APPLIED — Alaric signed the register/);
     const s = g.state();
     assert.equal(s.guild.membership, null);
-    assert.equal(s.entities.pc.sheet.coin_cp, 50);
+    assert.equal(s.entities.pc.sheet.gold, 50);
     assert.equal(s.offers['offer.registration'].status, 'open');
 });

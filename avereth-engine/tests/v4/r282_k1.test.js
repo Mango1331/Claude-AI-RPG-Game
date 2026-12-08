@@ -28,10 +28,10 @@ const apply = (s, events) => { for (const e of events) State.applyEvent(s, e); r
 function baseState() {
     const s = State.emptyState();
     s.meta = { started: true, runtime: 'v4', ruleset: 2 };
-    s.entities.pc = { id: 'pc', kind: 'pc', name: 'Alaric', status: 'alive', sheet: { level: 1, xp: 0, free_points: 0, stats: { INT: 5 }, coin_cp: 0, skills: {}, equipment: {} } };
+    s.entities.pc = { id: 'pc', kind: 'pc', name: 'Alaric', status: 'alive', sheet: { level: 1, xp: 0, free_points: 0, stats: { INT: 5 }, gold: 0, skills: {}, equipment: {} } };
     return s;
 }
-const CONTRACT = (id, more = {}) => ({ id, title: 'Clear the upper galleries', kind: 'guild_contract', status: 'listed', taker: null, rank: 'Novice', payout_cp: 60, objectives: [], proof: [], history: [], details: [], notes: [], schedule: { starts_at: null, deadline: null }, clear: { dungeon: 'D', floor: 1 }, ...more });
+const CONTRACT = (id, more = {}) => ({ id, title: 'Clear the upper galleries', kind: 'guild_contract', status: 'listed', taker: null, rank: 'Novice', payout_gold: 60, objectives: [], proof: [], history: [], details: [], notes: [], schedule: { starts_at: null, deadline: null }, clear: { dungeon: 'D', floor: 1 }, ...more });
 const dungeon = (cycle) => ({ id: 'D', name: 'D', cycle, cycle_start: 0, clears: [], inside: {}, floors: { 1: {} }, run: { floors: { 1: { cycle, instance: Living.instanceId(1, cycle), slots: [], parts: 0, cleared: null } }, resources: {} } });
 const CLEARED = (cycle, more = {}) => ({ t: 'dungeon.cleared', d: { id: 'D', cycle, instance: Living.instanceId(1, cycle), floor: 1, credit: 'pc', pc: 1, others: 0, total: 1, turn: 5, minute: 50, ...more } });
 
@@ -41,10 +41,10 @@ test('(1) E1-01: a contract created again after it was taken keeps its terms, pr
     const q = CONTRACT('quest.k1');
     apply(s, [{ t: 'quest.created', d: { quest: q } }, { t: 'quest.status', d: { id: q.id, from: 'listed', to: 'active', taker: 'pc' } }, CLEARED(1)]);
     assert.ok(s.quests[q.id].clear_credit, 'the clear earned its credit');
-    apply(s, [{ t: 'quest.created', d: { quest: { ...q, title: 'Other terms', payout_cp: 999 } } }]);
+    apply(s, [{ t: 'quest.created', d: { quest: { ...q, title: 'Other terms', payout_gold: 999 } } }]);
     assert.equal(s.quests[q.id].title, 'Clear the upper galleries', 'until .281: the repetition replaced the active contract');
     assert.equal(s.quests[q.id].status, 'active');
-    assert.equal(s.quests[q.id].payout_cp, 60);
+    assert.equal(s.quests[q.id].payout_gold, 60);
     assert.ok(s.quests[q.id].clear_credit, 'until .281: the earned clear credit was gone');
     assert.match(s.quests[q.id].audit.at(-1), /kept the active contract/);
 });

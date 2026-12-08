@@ -304,7 +304,7 @@ test('patch 6 (19, 20, 21): a rope he holds makes the climb one step easier and 
         assert.equal(g.state().objects['obj.oil'].qty, 1, 'one flask used up, one left');
         await g.reply('The hinges give.', { expected: {}, deltas: [] });
         const plan = parsePlan(JSON.stringify({ commands: [{ seq: 1, ...attempt(hatch.id, 'pass', { tool: 'obj.lantern', quote: 'with my lantern' }) }] }), content.commandVocab,
-            { catalog: buildCatalog(g.state(), content, { c: true }), opponents: [], contentSkills: new Set(), currency: content.rules.currency }, 'with my lantern');
+            { catalog: buildCatalog(g.state(), content, { c: true }), opponents: [], contentSkills: new Set() }, 'with my lantern');
         assert.match(plan.errors.join('\n'), /tool must be the id of a thing Alaric holds/);
     });
 });
@@ -445,7 +445,7 @@ test('patch 6 (37): in a fight an attempt on a feature is not taken; the planner
     const { g } = await tower([STAIRS]);
     const s = g.state();
     const plan = parsePlan(JSON.stringify({ commands: [{ seq: 1, ...attempt('feat.99', 'pass', { quote: 'climb' }) }] }), content.commandVocab,
-        { catalog: buildCatalog(s, content, { c: true }), opponents: [], contentSkills: new Set(), currency: content.rules.currency }, 'climb');
+        { catalog: buildCatalog(s, content, { c: true }), opponents: [], contentSkills: new Set() }, 'climb');
     assert.match(plan.errors.join('\n'), /feature must be an id from FEATURES/);
     await withDanger(() => say(g, '*I wait*'));
     await g.reply('A wolf rushes him from the passage.', { expected: {}, deltas: [{ seq: 1, type: 'creature.new', ref: 'wolf', species: 'wolf', anchor: 'wolf', desc: ['grey'], count: 1, present: true, band: 'SHORT', stronger: null, threat: true, more: null }, { seq: 2, type: 'hostile', by: ['wolf'] }] });

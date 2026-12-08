@@ -263,7 +263,7 @@ try {
         const s = foldChat ? foldChat(ctx.chat).state : null;
         return {
             t1: ctx.chat[i1]?.extra?.avereth?.extraction ? { status: ctx.chat[i1].extra.avereth.extraction.status, board: ctx.chat[i1].extra.avereth.extraction.board || null } : null,
-            state: s ? { at: s.scene.at, coin: s.entities.pc.sheet.coin_cp, member: s.guild.membership?.rank || null, quests: Object.fromEntries(Object.values(s.quests).map((q) => [q.title, q.status])) } : null,
+            state: s ? { at: s.scene.at, coin: s.entities.pc.sheet.gold, member: s.guild.membership?.rank || null, quests: Object.fromEntries(Object.values(s.quests).map((q) => [q.title, q.status])) } : null,
             status: document.getElementById('avereth_status')?.textContent || '',
             chatFile: ctx.getCurrentChatId(),
         };
@@ -308,8 +308,8 @@ const checks = {
         return /PLAYER ACTIONS \(the engine resolved Alaric's message/.test(e) && e.trimEnd().endsWith(V4_OUTPUT_LINE) && !/FACT REPORT|End EVERY reply with <avereth>/.test(e)
             && c.messages.at(-1).content === jailbreak && c.messages.some((m) => String(m.content).startsWith('AVERETH RPG — SANDBOX NARRATOR CONTRACT') && String(m.content).includes('Write only the story. No <avereth> block'));
     }),
-    actionsPerTurn: engineOf(byTurn(0)).includes("GOES — to Adventurers' Guild hall") && engineOf(byTurn(1)).includes('REGISTERS — pending') && engineOf(byTurn(1)).includes('20 cp')
-        && engineOf(byTurn(2)).includes('PAYS — the Guild registration fee, 20 cp') && engineOf(byTurn(2)).includes("**Miller's Run Escort** — client: Harrow's mill · reward: 80 cp"),
+    actionsPerTurn: engineOf(byTurn(0)).includes("GOES — to Adventurers' Guild hall") && engineOf(byTurn(1)).includes('REGISTERS — pending') && engineOf(byTurn(1)).includes('20 gold')
+        && engineOf(byTurn(2)).includes('PAYS — the Guild registration fee, 20 gold') && engineOf(byTurn(2)).includes("**Miller's Run Escort** — client: Harrow's mill · reward: 80 gold"),
     readInBackground: T(TURNS[0].player).pendingAfterReply === 'pending',
     barrier: end.t1?.status === 'applied' && idx(byTurn(1)) > idx(calls.find((c) => c.purpose === 'extract')) && idx(calls.find((c) => c.purpose === 'board')) > idx(byTurn(1)),
     world: end.state?.member === 'Novice' && end.state?.coin === 30 && end.state?.at === 'loc.alderwatch.guild_hall' && end.state?.quests["Weasel Sign at Fenwick's Coop"] === 'listed'

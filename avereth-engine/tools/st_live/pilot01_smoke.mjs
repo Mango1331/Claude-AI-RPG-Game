@@ -52,16 +52,16 @@ export const pilot01Turns = [
         reply: 'The shopkeeper laid a hand on the case. "That one\'s still for sale, friend."', answer: { scene: 'here', expected: {}, deltas: [] } },
 ];
 const WHISTLE = { t: 'object.created', d: { object: { id: 'obj.test.whistle', name: 'tin whistle', kind: 'item', stack: false, qty: 1, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: 30, how: 'story' } } } };
-const whistleLine = { what: 'tin whistle', kind: 'goods', service: null, qty: 1, price_cp: 6, said: 'Six copper', effect: null, teaches: null, equipment: false, base: null, quality: null, phase: 'firm', condition: null, pricing: { basis: 'total', quote: 'Six copper', currency_quote: 'copper' } };
+const whistleLine = { what: 'tin whistle', kind: 'goods', service: null, qty: 1, price_gold: 6, said: '6 gold', effect: null, teaches: null, equipment: false, base: null, quality: null, phase: 'firm', condition: null, pricing: { basis: 'total', quote: '6 gold' } };
 pilot01Turns.push(
     { key: 'p179show', player: '*I show the shopkeeper my tin whistle*', plan: { commands: [] },
-        reply: 'The shopkeeper turned the whistle over in his fingers. "Four copper for it."',
-        answer: { scene: 'here', expected: {}, deltas: [{ scene: null, seq: 1, type: 'bid', buyer: 'npc.npcshopkeeper_primer', lines: [{ object: 'obj.test.whistle', qty: 1 }], price_cp: 4, said: 'Four copper for it', phase: 'firm', condition: null, pricing: { basis: 'total', quote: 'Four copper for it' } }] } },
-    { key: 'p179sell', player: '*I sell him the whistle*', plan: { commands: [{ seq: 1, type: 'sell', object: 'obj.test.whistle', to: 'npc.npcshopkeeper_primer', min_cp: null, quote: 'I sell him the whistle' }] },
-        reply: 'He set the whistle on the shelf by the window. "Six copper, if anyone wants a tune."',
+        reply: 'The shopkeeper turned the whistle over in his fingers. "4 gold for it."',
+        answer: { scene: 'here', expected: {}, deltas: [{ scene: null, seq: 1, type: 'bid', buyer: 'npc.npcshopkeeper_primer', lines: [{ object: 'obj.test.whistle', qty: 1 }], price_gold: 4, said: '4 gold for it', phase: 'firm', condition: null, pricing: { basis: 'total', quote: '4 gold for it' } }] } },
+    { key: 'p179sell', player: '*I sell him the whistle*', plan: { commands: [{ seq: 1, type: 'sell', object: 'obj.test.whistle', to: 'npc.npcshopkeeper_primer', min_gold: null, quote: 'I sell him the whistle' }] },
+        reply: 'He set the whistle on the shelf by the window. "6 gold, if anyone wants a tune."',
         answer: { scene: 'here', expected: {}, deltas: [{ scene: null, seq: 1, type: 'object.move', object: 'obj.test.whistle', qty: null, to: 'loc.ashbridge.bookshop_with_the_primer' }, { scene: null, seq: 2, type: 'offer', seller: 'npc.npcshopkeeper_primer', lines: [whistleLine] }] } },
     { key: 'p179take', player: '*I take the whistle back off the shelf*', plan: { commands: [{ seq: 1, type: 'take', object: 'obj.test.whistle', qty: 1, quote: 'I take the whistle back off the shelf' }] },
-        reply: 'The shopkeeper cleared his throat. "That one is mine now, friend. Six copper."', answer: { scene: 'here', expected: {}, deltas: [] } },
+        reply: 'The shopkeeper cleared his throat. "That one is mine now, friend. 6 gold."', answer: { scene: 'here', expected: {}, deltas: [] } },
 );
 const SECOND_PRIMER = { t: 'object.created', d: { object: { id: 'obj.test.primer_b', name: 'Primer', kind: 'item', stack: false, qty: 1, unit: null, use: 'tool', holder: { loc: 'loc.ashbridge.bookshop_with_the_primer' }, marks: [], for_quests: [], source: { turn: 40, how: 'story' } } } };
 const SCOUTS = ['mon.mossback_warrens_c1_l1_e1_1', 'mon.mossback_warrens_c1_l1_e1_2', 'mon.mossback_warrens_c1_l1_e1_3'];
@@ -79,7 +79,7 @@ export async function pilot01Smoke({ page, send, idle, calls, onReload, out }) {
         const chat = SillyTavern.getContext().chat, folded = foldChat(chat), s = folded.state;
         const last = chat.at(-1), user = [...chat].reverse().find((m) => m.is_user);
         const r = last?.is_user ? null : rec(last);
-        return { errors: folded.errors, present: s.scene.present, at: s.scene.at, coin: s.entities.pc.sheet.coin_cp, encounter: !!s.encounter, pending: (s.pending_combat || []).length,
+        return { errors: folded.errors, present: s.scene.present, at: s.scene.at, coin: s.entities.pc.sheet.gold, encounter: !!s.encounter, pending: (s.pending_combat || []).length,
             primers: Object.values(s.objects).filter((o) => /^primer$/i.test(o.name) && o.holder?.entity === 'pc').map((o) => o.id),
             primerAt: s.objects['obj.t82.primer']?.holder || null, slots: Object.fromEntries(Object.entries(s.entities).filter(([, e]) => e.slot).map(([id, e]) => [id, e.slot.id])),
             replyRejected: (r?.events || []).filter((e) => e.t === 'delta.rejected').map((e) => e.d.rule), corrections: r?.corrections || [],
@@ -136,7 +136,7 @@ export async function pilot01Smoke({ page, send, idle, calls, onReload, out }) {
     n = calls.length;
     const sh = await play('p176short');
     const shortNarr = calls.slice(n).filter((c) => c.purpose === 'narrator').map((c) => (c.messages || []).map((m) => String(m.content)).join('\n')).join('\n');
-    checks.k7ShortfallToNarrator = /80 cp \(8 Silver\) needed; he has 70 cp \(7 Silver\), 10 cp \(1 Silver\) short/.test(shortNarr) && /no coin needs changing/.test(shortNarr) && sh.coin === 70;
+    checks.k7ShortfallToNarrator = /80 gold needed; he has 70 gold, 10 gold short/.test(shortNarr) && /no coin needs changing/.test(shortNarr) && sh.coin === 70;
     // .177 K5: the agreement keeps its words; a second carter id settles nothing of it
     await seed(115);
     const copper = (await snapshot()).threads['thread.t34.1'];

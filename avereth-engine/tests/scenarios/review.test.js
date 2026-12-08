@@ -21,7 +21,7 @@ test('voluntary PC changes need the player\'s own decision; theft and arrest nam
     const g = inn();
     g.input('I look at the notice board.');
     const r = g.reply({
-        location: 'Goldharbor', place: 'cellar', coin: [{ who: 'pc', cp: -30, why: 'room' }],
+        location: 'Goldharbor', place: 'cellar', coin: [{ who: 'pc', gold: -30, why: 'room' }],
         items: [{ from: 'pc', to: 'Mara', item: 'standard_arrow', qty: 5 }], quests: [{ title: 'Caravan escort', status: 'active' }],
     });
     assert.equal(r.accepted.length, 0, r.accepted.join(' | '));
@@ -30,9 +30,9 @@ test('voluntary PC changes need the player\'s own decision; theft and arrest nam
     assert.equal(g.state.entities.pc.sheet.inventory.standard_arrow, 20);
     // a question is not a decision; the same things with the player's consent go through
     g.input('Would you sell me a room?');
-    assert.match(reasons(g.reply({ coin: [{ who: 'pc', cp: -30, why: 'room' }] })), /PLAYER OWNERSHIP/);
-    g.input('"Here, thirty copper for the room." I take the caravan job.');
-    const ok = g.reply({ coin: [{ who: 'pc', cp: -30, why: 'room' }], quests: [{ title: 'Caravan escort', status: 'active', level: 2, type: 'standard' }] });
+    assert.match(reasons(g.reply({ coin: [{ who: 'pc', gold: -30, why: 'room' }] })), /PLAYER OWNERSHIP/);
+    g.input('"Here, 30 gold for the room." I take the caravan job.');
+    const ok = g.reply({ coin: [{ who: 'pc', gold: -30, why: 'room' }], quests: [{ title: 'Caravan escort', status: 'active', level: 2, type: 'standard' }] });
     assert.equal(ok.rejected.length, 0, reasons(ok));
     // taken by force: allowed only when a present NPC does it
     g.input('I sit by the fire.');
@@ -190,7 +190,7 @@ test('a self-introduction reaches only the NPC he speaks to', () => {
 
 test('"Name is Alaric" introduces him too (Test 5 run 2, at the gate toll)', () => {
     const g = inn();
-    g.input('*i hand over a copper as i say* Name is Alaric');
+    g.input('*i hand over 1 gold as i say* Name is Alaric');
     g.reply({});
     assert.ok(knows(g.state, 'npc.mara', PC_NAME_FACT), 'the only NPC who notices him hears it');
 });

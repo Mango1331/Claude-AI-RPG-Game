@@ -87,7 +87,7 @@ test('158 actual accepted following uses existing arrival+companion path, withou
  const go=playerTurnV4(s,content,text,{c:true,commands:[{seq:1,type:'go',to:{new:'Guild back room'},quote:text}]});
  const r=replyTurnV4(go.state,content,rec(chat[56]).extraction.raw,{msg:56,prose:chat[56].mes});
  assert.match(r.state.scene.at,/guild_back_room$/);assert.ok(r.state.scene.present.some(id=>r.state.entities[id]?.name==='Tam Ostler'));
- assert.equal(r.state.entities.pc.sheet.coin_cp,s.entities.pc.sheet.coin_cp);assert.deepEqual(validateState(r.state,content),[]);
+ assert.equal(r.state.entities.pc.sheet.gold,s.entities.pc.sheet.gold);assert.deepEqual(validateState(r.state,content),[]);
 });
 test('158 real multifloor, canonical root, seals and ordinary caves retain their separate rules',()=>{
  const s=before(49),room=Object.values(s.places).find(p=>p.parent===root&&p.level===1),id='loc.testfloor2';
@@ -118,9 +118,9 @@ test('A sole present clerk learns the completed turn-in on this visit',()=>{
  const s=before(51),hall='loc.glassmere.guild_hall',qid='quest.clear_glimmerdeep_grotto_level_1',id=Object.values(s.entities).find(e=>e.name==='Tam Ostler').id;
  const text='I go to the Guild and turn in the quest';
  const go=playerTurnV4(s,content,text,{c:true,commands:[{seq:1,type:'go',to:hall,quote:text},{seq:2,type:'quest.turn_in',quest:qid,quote:text}]});
- const raw={scene:hall,expected:{1:{arrived:true,at:hall,with:null}},deltas:[{seq:1,type:'arrive',at:hall,with:null,forced_by:null,scene:hall},{seq:2,type:'enter',who:id,evidence:'Tam counted ninety copper onto the counter.',scene:hall}]};
+ const raw={scene:hall,expected:{1:{arrived:true,at:hall,with:null}},deltas:[{seq:1,type:'arrive',at:hall,with:null,forced_by:null,scene:hall},{seq:2,type:'enter',who:id,evidence:'Tam counted 90 gold onto the counter.',scene:hall}]};
  for(const participates of [true,false]){
-  const prose=participates?'He entered the Guild hall. Tam counted ninety copper onto the counter.':'He entered the Guild hall. Tam stood behind the counter.';
+  const prose=participates?'He entered the Guild hall. Tam counted 90 gold onto the counter.':'He entered the Guild hall. Tam stood behind the counter.';
   const r=replyTurnV4(go.state,content,raw,{prose});assert.equal(r.state.quests[qid].status,'completed');
   assert.equal(r.events.some(e=>e.t==='knowledge.gained'&&e.d.who===id&&e.d.about===`f.pc.completed.${qid}`),true);
  }

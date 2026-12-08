@@ -103,7 +103,7 @@ async function atHall() {
         { seq: 2, type: 'person.new', ref: 'p.clerk', name: null, role: 'Guild clerk', desc: ['clerk at the counter'], armed: null, present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null },
         { seq: 3, type: 'person.new', ref: 'p.wood', name: null, role: 'woodcutter', desc: ['woodcutter by the door'], armed: null, present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null }] });
     const s = g.state(), clerk = s.scene.present.find((id) => /clerk/.test(id)), wood = s.scene.present.find((id) => /wood/.test(id));
-    await say(g, 'Register me, please; my name is Alaric. Here are the 2 silver.', { type: 'guild.register', quote: 'Register me' }, { type: 'pay', to: clerk, amount_cp: 20, for: 'the fee', quote: 'Here are the 2 silver' });
+    await say(g, 'Register me, please; my name is Alaric. Here are the 20 gold.', { type: 'guild.register', quote: 'Register me' }, { type: 'pay', to: clerk, amount_gold: 20, for: 'the fee', quote: 'Here are the 20 gold' });
     await g.reply('The clerk writes "Alaric" into the ledger and hands him a Guild plate.', { expected: {}, deltas: [{ seq: 1, type: 'learn', who: clerk, s: 'Alaric', p: 'name', o: 'Alaric', how: 'told', from: 'pc' }] });
     return { g, clerk, wood };
 }

@@ -128,24 +128,24 @@ test('C3/C4: at message 51 the catalog shows the journey underway; the arrival a
     assert.equal(S(52).places[S(52).scene.at].name, 'Millbrook');
 });
 
-test('D: the turn-in pays the posted 90 cp once and its Quest XP; four wolves and the escort make Level 3', () => {
+test('D: the turn-in pays the posted 90 gold once and its Quest XP; four wolves and the escort make Level 3', () => {
     const s = S(61);
     assert.equal(s.quests[ESCORT].status, 'completed');
-    assert.equal(s.entities.pc.sheet.coin_cp, 50 - 20 + 90, '120 cp: 1 gold 2 silver, as the run');
+    assert.equal(s.entities.pc.sheet.gold, 50 - 20 + 90, '120 gold: 120 gold, as the run');
     const xp = 4 * defeatXp(1, 'normal', 'F', content) + questXp(2, 'standard', content);
     assert.equal(xp, 540);
     assert.deepEqual([s.entities.pc.sheet.level, s.entities.pc.sheet.xp], [3, xp - 300]);
 });
 
-test('C6: taking the paid-out copper makes no second copper; the water costs its one copper once, after he agrees', () => {
-    assert.ok(!Object.values(S(64).objects).some((o) => /copper/i.test(o.name)), 'the run made an object "copper"');
-    assert.equal(S(64).entities.pc.sheet.coin_cp, 120);
+test('C6: taking the paid-out copper makes no second gold; the water costs its 1 gold once, after he agrees', () => {
+    assert.ok(!Object.values(S(64).objects).some((o) => /gold/i.test(o.name)), 'the run made an object "gold"');
+    assert.equal(S(64).entities.pc.sheet.gold, 120);
     assert.deepEqual(S(65).last.outcome.resolutions.map((r) => [r.type, r.status]), [['buy', 'pending'], ['activity', 'authorized']]);
-    assert.equal(S(66).entities.pc.sheet.coin_cp, 120, 'nothing is paid before he agrees');
+    assert.equal(S(66).entities.pc.sheet.gold, 120, 'nothing is paid before he agrees');
     // Build .142 (§5.1–5.3): the recorded reply of #66 named the price only as a fact, never as an offer, and "i pay the
     // copper" names no complete coin group – the 1 cp was the planner's number alone. That is no payment now but a
     // concrete proposal he can confirm (.141 paid it: 119); with a recorded offer, paying it is accepting it at once.
-    assert.equal(S(68).entities.pc.sheet.coin_cp, 120);
+    assert.equal(S(68).entities.pc.sheet.gold, 120);
     // Build .144 (S1, plan §6.2): the planner's 1 cp without his money words is no payment card either – the amount stays
     // open and nothing can be confirmed
     assert.deepEqual(S(67).last.outcome.resolutions.map((r) => [r.type, r.status, r.reason ?? null]), [['pay', 'pending', 'no_amount'], ['go', 'authorized', null]]);

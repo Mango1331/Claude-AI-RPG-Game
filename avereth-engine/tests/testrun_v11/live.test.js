@@ -29,15 +29,15 @@ const PLACE = '<avereth>{"place":"Adventurers\' Guild hall","present":["clerk_ol
 
 // Synthetic turns after the run: the player walks back to the Guild of Alderwatch and turns the contract in at the front
 // desk (the reply of message 30 had him arrive there, but named the city "town with guild hall"); the report books the
-// reward again as 800 Copper. Then a reply that reports the contract completed and its reward once more.
+// reward again as 800 Copper (Paket 1C: value-equal, 800 gold). Then a reply that reports the contract completed and its reward once more.
 const TURN_IN = [
     "*I walk back to the guild in Alderwatch and turn in the Wolf Problem quest at the front desk with the reeve's sealed paper*",
-    '*Hessa breaks the soot seal, reads the reeve\'s mark twice and stamps the wolf tag. She counts eight silver onto the counter.*\n\n"Wolf Problem, Millbrook Hamlet. Closed and paid."\n\n'
-        + '<avereth>{"time":100,"location":"Alderwatch","place":"Adventurers\' Guild hall, front desk","items":[{"item":"signed and sealed quest completion paper","qty":1,"from":"pc","why":"handed in as proof"}],"coin":[{"who":"pc","cp":800,"why":"Wolf Problem reward, 8 silver"}],"quests":[{"title":"Wolf Problem","status":"completed","note":"reeve\'s sealed paper checked at the front desk"}]}</avereth>',
+    '*Hessa breaks the soot seal, reads the reeve\'s mark twice and stamps the wolf tag. She counts 80 gold onto the counter.*\n\n"Wolf Problem, Millbrook Hamlet. Closed and paid."\n\n'
+        + '<avereth>{"time":100,"location":"Alderwatch","place":"Adventurers\' Guild hall, front desk","items":[{"item":"signed and sealed quest completion paper","qty":1,"from":"pc","why":"handed in as proof"}],"coin":[{"who":"pc","gold":800,"why":"Wolf Problem reward, 80 gold"}],"quests":[{"title":"Wolf Problem","status":"completed","note":"reeve\'s sealed paper checked at the front desk"}]}</avereth>',
 ];
 const AGAIN = [
-    '*I put the silver away and ask Hessa whether the Wolf Problem is settled*',
-    '"Settled and stamped," *Hessa says, and hangs the wolf tag on the done-nail.*\n\n<avereth>{"time":2,"quests":[{"title":"Wolf Problem — Millbrook Hamlet","status":"completed"}],"coin":[{"who":"pc","cp":80,"why":"Wolf Problem reward"}]}</avereth>',
+    '*I put the gold away and ask Hessa whether the Wolf Problem is settled*',
+    '"Settled and stamped," *Hessa says, and hangs the wolf tag on the done-nail.*\n\n<avereth>{"time":2,"quests":[{"title":"Wolf Problem — Millbrook Hamlet","status":"completed"}],"coin":[{"who":"pc","gold":80,"why":"Wolf Problem reward"}]}</avereth>',
 ];
 
 /** The run as the extension plays it; `answers` stand in for requests the run did not make, `more` are turns after it. */
@@ -119,7 +119,7 @@ test('E: the Guild registration is no quest: no Quest XP and no completed contra
     assert.equal(s.entities.pc.sheet.xp, 0);
     assert.equal(completedContracts(s), 0);
     assert.ok(run.at[10].rec.accepted.includes('fact pc guild_rank F Novice'));
-    assert.ok(run.at[10].rec.accepted.includes('coin pc -20 cp'));
+    assert.ok(run.at[10].rec.accepted.includes('coin pc -20 gold'));
     assert.ok(run.at[10].rec.accepted.some((a) => a.startsWith('item Novice Guild medallion')));
 });
 
@@ -129,7 +129,7 @@ test('B: "Wolf Problem" is the board\'s "Wolf Problem — Millbrook Hamlet": one
     const s = run.at[14].state;
     assert.equal(s.quests['quest.wolf_problem'], undefined);
     const wolf = s.quests[WOLF];
-    assert.deepEqual([wolf.status, wolf.history.map((h) => h.status), wolf.rank, wolf.reward], ['active', ['offered', 'active'], 'Novice', '8 silver on proof of at least two wolves']);
+    assert.deepEqual([wolf.status, wolf.history.map((h) => h.status), wolf.rank, wolf.reward], ['active', ['offered', 'active'], 'Novice', '80 gold on proof of at least two wolves']);
     assert.equal(run.at[14].panel, '`QUEST ACCEPTED — Wolf Problem — Millbrook Hamlet (Novice · Millbrook Hamlet)`');
     assert.deepEqual(Object.values(s.quests).filter((q) => q.status === 'offered').length, 4);
 });
@@ -150,18 +150,18 @@ test('C: in Millbrook the contract stays active: the heads and the reeve\'s seal
     assert.equal(cumulativeXp(s.entities.pc.sheet, content), WOLVES_XP); // the two wolves, nothing else
     // the next engine block: the contract, who pays it, and the correction
     const text = run.at[29].gen.context.text;
-    assert.match(text, /- Quest \(active, Novice Guild contract\): Wolf Problem — Millbrook Hamlet — from Millbrook Hamlet — reward: 8 silver on proof of at least two wolves \(paid by the Guild when turned in at a front desk, never by its client or other locals\)/, 'Patch 8.3: the Guild pays; no local is said to confirm it');
+    assert.match(text, /- Quest \(active, Novice Guild contract\): Wolf Problem — Millbrook Hamlet — from Millbrook Hamlet — reward: 80 gold on proof of at least two wolves \(paid by the Guild when turned in at a front desk, never by its client or other locals\)/, 'Patch 8.3: the Guild pays; no local is said to confirm it');
     assert.match(text, /CORRECTIONS[^\n]*\n- quest "Wolf Problem — Millbrook Hamlet" stays active/);
 });
 
 test('A and G: the reeve\'s "8 silver" (as 800 Copper) is not booked, and "town with guild hall" is no new city', () => {
-    assert.ok(fx.recorded.accepted30.includes('coin pc +800 cp') && fx.recorded.accepted30.includes('new location town with guild hall'), 'the run');
+    assert.ok(fx.recorded.accepted30.includes('coin pc +800 gold') && fx.recorded.accepted30.includes('new location town with guild hall'), 'the run');
     assert.deepEqual(reasons(run.at[30].rec), [
         'location "town with guild hall" names no known city or region and no new one: a location is reported by its name; a spot inside the current one is "place"',
-        'the reward of the Guild contract "Wolf Problem — Millbrook Hamlet" is paid by the Guild when Alaric turns it in at a Guild front desk: the engine books the posted 8 Silver then, so no coin is reported for it',
+        'the reward of the Guild contract "Wolf Problem — Millbrook Hamlet" is paid by the Guild when Alaric turns it in at a Guild front desk: the engine books the posted 80 gold then, so no coin is reported for it',
     ]);
     const s = run.at[30].state;
-    assert.equal(s.entities.pc.sheet.coin_cp, 30);
+    assert.equal(s.entities.pc.sheet.gold, 30);
     assert.ok(!Object.values(s.entities).some((e) => e.kind === 'location' && /guild hall/.test(e.name)));
     assert.equal(s.entities[s.scene.location].name, 'Millbrook Hamlet');
 });
@@ -169,19 +169,19 @@ test('A and G: the reeve\'s "8 silver" (as 800 Copper) is not booked, and "town 
 test('D: turned in at the Guild\'s front desk, the contract is completed: the engine pays the posted 8 silver (+80 Copper, not the 800 the report claims) and its Quest XP, once', () => {
     const r = desk.at[32].rec;
     assert.deepEqual(r.accepted.filter((a) => /^(?:location|quest|Guild reward|Quest XP|coin)/.test(a)),
-        ['location -> Alderwatch', 'quest Wolf Problem — Millbrook Hamlet: completed', 'Guild reward +80 cp', `Quest XP +${WOLF_QUEST_XP}`]);
-    assert.deepEqual(reasons(r), ['the Guild pays the posted 8 Silver of the Guild contract "Wolf Problem — Millbrook Hamlet" with this turn-in, and the engine books it: no coin is reported for it']);
+        ['location -> Alderwatch', 'quest Wolf Problem — Millbrook Hamlet: completed', 'Guild reward +80 gold', `Quest XP +${WOLF_QUEST_XP}`]);
+    assert.deepEqual(reasons(r), ['the Guild pays the posted 80 gold of the Guild contract "Wolf Problem — Millbrook Hamlet" with this turn-in, and the engine books it: no coin is reported for it']);
     let s = desk.at[32].state;
-    assert.deepEqual([s.entities.pc.sheet.coin_cp, s.entities.pc.sheet.xp], [30 + 80, WOLVES_XP + WOLF_QUEST_XP - 100]);
-    assert.deepEqual([s.quests[WOLF].status, s.quests[WOLF].reward], ['completed', '8 silver on proof of at least two wolves']);
+    assert.deepEqual([s.entities.pc.sheet.gold, s.entities.pc.sheet.xp], [30 + 80, WOLVES_XP + WOLF_QUEST_XP - 100]);
+    assert.deepEqual([s.quests[WOLF].status, s.quests[WOLF].reward], ['completed', '80 gold on proof of at least two wolves']);
     assert.equal(completedContracts(s), 1);
     assert.match(desk.at[32].panel, /`QUEST COMPLETED — Wolf Problem — Millbrook Hamlet \(Novice · Millbrook Hamlet\)`/);
-    assert.match(desk.at[32].panel, /`COIN \+8 Silver → 1 Gold 1 Silver · Guild reward: Wolf Problem — Millbrook Hamlet`/);
+    assert.match(desk.at[32].panel, /`COIN \+80 gold → 110 gold · Guild reward: Wolf Problem — Millbrook Hamlet`/);
     // reported completed again, with its reward as coin: nothing is paid twice
-    assert.deepEqual(reasons(desk.at[34].rec), ['the Guild paid the posted 8 Silver of the Guild contract "Wolf Problem — Millbrook Hamlet" when it was turned in, and the engine booked it: no coin is reported for it']);
+    assert.deepEqual(reasons(desk.at[34].rec), ['the Guild paid the posted 80 gold of the Guild contract "Wolf Problem — Millbrook Hamlet" when it was turned in, and the engine booked it: no coin is reported for it']);
     assert.ok(!desk.at[34].rec.accepted.some((a) => /^(?:Guild reward|Quest XP|coin)/.test(a)));
     s = desk.at[34].state;
-    assert.deepEqual([s.entities.pc.sheet.coin_cp, s.entities.pc.sheet.xp, completedContracts(s)], [110, WOLVES_XP + WOLF_QUEST_XP - 100, 1]);
+    assert.deepEqual([s.entities.pc.sheet.gold, s.entities.pc.sheet.xp, completedContracts(s)], [110, WOLVES_XP + WOLF_QUEST_XP - 100, 1]);
 });
 
 test('H: the fight with the two wolves is the run\'s: the same events, dice and panels; only the XP total lacks the registration\'s 15', () => {

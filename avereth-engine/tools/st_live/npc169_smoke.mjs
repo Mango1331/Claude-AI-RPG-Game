@@ -46,7 +46,7 @@ export async function npc169Smoke({ page, send, idle, calls, onReload, out }) {
         const chat = SillyTavern.getContext().chat, folded = foldChat(chat), s = folded.state;
         const user = chat.findLast((m) => m.is_user), r = chat.at(-1)?.is_user ? null : rec(chat.at(-1));
         const outcome = rec(user)?.events?.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
-        return { errors: folded.errors, present: s.scene.present, at: s.scene.at, knowledge: s.knowledge, coin: s.entities.pc.sheet.coin_cp, quests: Object.fromEntries(Object.entries(s.quests).map(([k, q]) => [k, q.status])),
+        return { errors: folded.errors, present: s.scene.present, at: s.scene.at, knowledge: s.knowledge, coin: s.entities.pc.sheet.gold, quests: Object.fromEntries(Object.entries(s.quests).map(([k, q]) => [k, q.status])),
             entities: Object.values(s.entities).filter((e) => e.kind === 'npc').map((e) => ({ id: e.id, traits: e.traits || '' })),
             outcome: outcome ? { known_at: outcome.known_at || null, desk: outcome.desk || null, expected_keys: outcome.expected_keys } : null,
             replyEvents: (r?.events || []).map((e) => ({ t: e.t, d: ['scene.entered', 'knowledge.gained', 'delta.rejected', 'cmd.completed', 'entity.created'].includes(e.t) ? (e.t === 'entity.created' ? { id: e.d.entity.id, traits: e.d.entity.traits } : e.d) : null })),

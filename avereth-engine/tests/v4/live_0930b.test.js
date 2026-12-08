@@ -147,11 +147,11 @@ test('review of 4.1.2: at the real Guild hall, four pairs of joints for three ki
     const refused = turnIn(s);
     assert.equal(refused.r.status, 'refused', '4.1.2 paid it by the proof');
     assert.match(refused.r.reason, /engine counts 3 of 4 bog striders defeated/);
-    assert.deepEqual([refused.x.entities.pc.sheet.coin_cp, refused.x.quests[QUEST].status], [30, 'active']);
+    assert.deepEqual([refused.x.entities.pc.sheet.gold, refused.x.quests[QUEST].status], [30, 'active']);
     // the story establishes the rest otherwise
     applyEvent(s, { t: 'quest.ready', d: { id: QUEST, note: 'the colony at the weirs is broken', alternative: 'the last adult fled downriver and the nests are empty' } });
     const paid = turnIn(s);
     assert.equal(paid.r.status, 'resolved');
-    assert.deepEqual([paid.x.entities.pc.sheet.coin_cp, paid.x.quests[QUEST].status], [30 + s.quests[QUEST].payout_cp, 'completed']);
+    assert.deepEqual([paid.x.entities.pc.sheet.gold, paid.x.quests[QUEST].status], [30 + s.quests[QUEST].payout_gold, 'completed']);
     assert.equal(turnIn(paid.x).r.reason, 'already_completed');
 });

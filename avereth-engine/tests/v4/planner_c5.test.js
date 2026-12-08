@@ -110,7 +110,7 @@ test('2. the Bog Strider contract he read that morning: the planner knows its id
     const user = g.planRequest.messages.at(-1).content;
     // identity: known by its id (live: the catalog had only the hounds under QUESTS, so the planner wrote {"new": ...})
     const known = user.split('\n').find((l) => l.startsWith('KNOWN CONTRACTS'));
-    assert.match(known, /^KNOWN CONTRACTS \(listed on a Guild board elsewhere; taken only at that board's Guild hall, if still listed\): quest\.cull_the_bog_striders_at_the_reed_flats_eel_weirs \(Cull the Bog Striders at the Reed Flats Eel-Weirs · Guild contract · Novice · 120 cp · on the board of Adventurers' Guild hall, Alderwatch\)/);
+    assert.match(known, /^KNOWN CONTRACTS \(listed on a Guild board elsewhere; taken only at that board's Guild hall, if still listed\): quest\.cull_the_bog_striders_at_the_reed_flats_eel_weirs \(Cull the Bog Striders at the Reed Flats Eel-Weirs · Guild contract · Novice · 120 gold · on the board of Adventurers' Guild hall, Alderwatch\)/);
     assert.ok(!known.includes(HOUNDS), 'his own contract is under QUESTS');
     const live39 = fx.messages.length;
     assert.equal(fx.take.plan[0].includes('{"new":"Cull the Bog Striders"}'), true, 'the live answer without the id');
@@ -270,9 +270,9 @@ test('6. official listings come only from the engine\'s board: the invented ones
     const h = live();
     await say(h, fx.board.player, fx.board.plan);
     const y = await h.reply('The board.', { ...arrives([1, HALL]), deltas: [
-        { seq: 1, type: 'fact', s: 'Novice board', p: 'lists', o: 'Cull the Bog Striders at the Reed Flats Eel-Weirs, 120 cp' },
+        { seq: 1, type: 'fact', s: 'Novice board', p: 'lists', o: 'Cull the Bog Striders at the Reed Flats Eel-Weirs, 120 gold' },
         { seq: 2, type: 'fact', s: 'Novice quest board', p: 'ranked by', o: 'colored pins' },
-        { seq: 3, type: 'quest.offer', title: 'Rat Cull', giver: 'the Novice board', reward_cp: 40, objectives: ['thin the rats below the granary'], proof: ['rat tails'] },
+        { seq: 3, type: 'quest.offer', title: 'Rat Cull', giver: 'the Novice board', reward_gold: 40, objectives: ['thin the rats below the granary'], proof: ['rat tails'] },
     ] });
     assert.deepEqual((y.record.rejected || []).map((r) => [r.seq, r.rule]), [[3, 'guild_listing']]);
     // not only inside the hall (where any "board" is the Guild's desk): on the verge, a job the Novice board posts is
@@ -280,7 +280,7 @@ test('6. official listings come only from the engine\'s board: the invented ones
     const v = live();
     await say(v, '*i sit on the verge and think about the Novice board*', [{ commands: [] }]);
     const u = await v.reply('He remembered a rat cull on the Novice board.', { expected: {}, deltas: [
-        { seq: 1, type: 'quest.offer', title: 'Rat Cull', giver: 'the Novice board', reward_cp: 40, objectives: ['thin the rats below the granary'], proof: ['rat tails'] },
+        { seq: 1, type: 'quest.offer', title: 'Rat Cull', giver: 'the Novice board', reward_gold: 40, objectives: ['thin the rats below the granary'], proof: ['rat tails'] },
     ] });
     assert.deepEqual((u.record.rejected || []).map((r) => [r.seq, r.rule]), [[1, 'guild_listing']]);
     assert.ok(!Object.values(v.state().quests).some((q) => q.title === 'Rat Cull'));
@@ -304,7 +304,7 @@ test('the same cause, registration: "go to the Guild and register" opens the fee
     await g.player(content.classes.get('warrior').skill_pool.slice(0, 2).map((id) => content.skills.get(id).name).join(' and '));
     const hall = 'loc.redmarch.guild_hall';
     await say(g, '*i walk into Redmarch to the guild and register*', [plan({ type: 'go', to: hall, quote: 'i walk into Redmarch to the guild' }, { type: 'guild.register', quote: 'register' })]);
-    assert.match(outcomeOf(g).actions[1], /^2\. REGISTERS, when he reaches the Guild hall — pending: the Guild's registration fee is 2 silver \(20 cp\)/);
+    assert.match(outcomeOf(g).actions[1], /^2\. REGISTERS, when he reaches the Guild hall — pending: the Guild's registration fee is 20 gold/);
     assert.equal(g.state().offers['offer.registration'].at, hall);
     await g.reply('He reached the Guild hall; the clerk named the fee.', arrives([1, hall]));
     // a step that needs the registration while its fee is still open is not taken
@@ -313,7 +313,7 @@ test('the same cause, registration: "go to the Guild and register" opens the fee
     await g.reply('The clerk waited for the coin.', { expected: {}, deltas: [] });
     await say(g, '*i register, pay the fee and read the board*', [plan({ type: 'guild.register', quote: 'i register' }, { type: 'offer.accept', offer: 'offer.registration', lines: ['l1'], qty: null, quote: 'pay the fee' },
         { type: 'board.read', rank: null, needs: 1, quote: 'read the board' })]);
-    assert.match(outcomeOf(g).actions[0], /^2\. PAYS — the Guild registration fee, 20 cp: registered at Guild Rank Novice/);
+    assert.match(outcomeOf(g).actions[0], /^2\. PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice/);
     // the read that needed the registration: the guard dropped the second "register" (paying completes it), and the fee
     // paid in between registered him
     assert.deepEqual(last(g).plan.dropped.map((x) => [x.type, x.rule]), [['guild.register', 'redundant']]);

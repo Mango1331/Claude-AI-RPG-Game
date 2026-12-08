@@ -14,27 +14,27 @@ const absoluteMismatch = Host.absoluteMismatch || (() => 'not in this build');
 
 const content = await loadProductContent();
 const KEEPER = { seq: 1, type: 'person.new', ref: 'keeper', name: 'Odo', role: 'shopkeeper', desc: ['lean shopkeeper'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' };
-const LINE = (what, price_cp, said) => ({ what, kind: 'goods', service: null, qty: 1, price_cp, said, effect: null, teaches: null, equipment: false,
-    phase: 'firm', condition: null, pricing: { basis: 'total', quote: said, currency_quote: null } });
-const coin = (g) => g.state().entities.pc.sheet.coin_cp;
-const ACCEPT = (offer, line, cp, words, quote) => ({ type: 'offer.accept', offer, lines: [line], qty: null, party_words: null, agreed_cp: cp, quote,
-    price_evidence: { basis: 'total', quote: words, currency_quote: null } });
+const LINE = (what, price_gold, said) => ({ what, kind: 'goods', service: null, qty: 1, price_gold, said, effect: null, teaches: null, equipment: false,
+    phase: 'firm', condition: null, pricing: { basis: 'total', quote: said } });
+const coin = (g) => g.state().entities.pc.sheet.gold;
+const ACCEPT = (offer, line, gold, words, quote) => ({ type: 'offer.accept', offer, lines: [line], qty: null, party_words: null, agreed_gold: gold, quote,
+    price_evidence: { basis: 'total', quote: words } });
 
 
 /** A new campaign at Odo's shop; two purchases, each a player message with its reply (both offered on his arrival). */
 async function twoPurchases() {
     const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
-    const torch = LINE('a torch', 2, 'two copper'), rope = LINE('a coil of rope', 5, 'five copper');
+    const torch = LINE('a torch', 2, '2 gold'), rope = LINE('a coil of rope', 5, '5 gold');
     await walk(g, 'loc.alderwatch', { text: '*i walk into town to the shop*', at: { new: { name: "Odo's Sundries", kind: 'site', parent: 'loc.alderwatch' } },
         deltas: [KEEPER, { seq: 2, type: 'offer', seller: 'keeper', lines: [torch] }, { seq: 3, type: 'offer', seller: 'keeper', lines: [rope] }],
-        prose: 'He goes in. Odo looks up. "A torch, two copper." He taps a coil on the shelf. "A coil of rope, five copper."' });
+        prose: 'He goes in. Odo looks up. "A torch, 2 gold." He taps a coil on the shelf. "A coil of rope, 5 gold."' });
     const [forTorch, forRope] = Object.values(g.state().offers).filter((o) => o.status === 'open').map((o) => o.id);
     const start = coin(g);
     const first = g.chat.length;
-    await say(g, 'I buy the torch for two copper.', ACCEPT(forTorch, 'l1', 2, 'two copper', 'I buy the torch for two copper.'));
+    await say(g, 'I buy the torch for 2 gold.', ACCEPT(forTorch, 'l1', 2, '2 gold', 'I buy the torch for 2 gold.'));
     await g.reply('Odo hands him the torch.');
     assert.equal(coin(g), start - 2);
-    await say(g, 'I buy the rope for five copper.', ACCEPT(forRope, 'l1', 5, 'five copper', 'I buy the rope for five copper.'));
+    await say(g, 'I buy the rope for 5 gold.', ACCEPT(forRope, 'l1', 5, '5 gold', 'I buy the rope for 5 gold.'));
     await g.reply('Odo coils the rope onto the counter.');
     assert.equal(coin(g), start - 7);
     assert.equal(foldBlock(foldChat(g.chat)), null, 'the whole chat folds');
@@ -48,7 +48,7 @@ test('T6: an earlier purchase deleted in mid-chat is a broken record before the 
     refreshRevisionDisplay(g.chat);
     const fold = foldChat(g.chat);
     const block = foldBlock(fold);
-    assert.ok(block, `until .280: the fold took the later absolute purse (${fold.state.entities.pc.sheet.coin_cp} cp: the deleted torch's 2 cp still spent, without the torch) and stayed whole`);
+    assert.ok(block, `until .280: the fold took the later absolute purse (${fold.state.entities.pc.sheet.gold} gold: the deleted torch's 2 gold still spent, without the torch) and stayed whole`);
     assert.equal(block.type, 'coin.changed');
     assert.equal(block.index, first, 'the rope purchase (now in the deleted one\'s place) is the first record that no longer applies');
     assert.match(block.notice, /^BLOCKED — .*coin\.changed.*Nothing was booked, saved or sent to a model/);

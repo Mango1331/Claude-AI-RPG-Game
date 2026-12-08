@@ -22,7 +22,7 @@ import { openPane, closePane } from './hub_helpers.mjs';
 
 const BOARD = fs.readFileSync(new URL('./campaign277_board.json', import.meta.url), 'utf8');
 const HALL = 'loc.alderwatch.guild_hall', CATA = 'loc.old_crown_catacombs';
-const REGISTER = "I'm Alaric. Register me, please; here are the 2 silver.";
+const REGISTER = "I'm Alaric. Register me, please; here are the 20 gold.";
 const ASK_HILD = 'I ask Hild whether she would walk the Catacombs with me.';
 const FIFTY = 'Split fifty-fifty and we team up.';
 const TO_CATA = 'Hild and I set off west for the Old Crown Catacombs.';
@@ -50,7 +50,7 @@ export async function campaignBaseSmoke({ page, idle, calls, send, getDriver, se
         const f = foldChat(c.chat), s = f.state, sh = s.entities.pc.sheet;
         const events = c.chat.reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0);
         const members = Object.fromEntries(Object.entries(s.party?.members || {}).map(([id, m]) => [id, m.mode]));
-        return { length: c.chat.length, events, errors: (f.errors || []).length, failures: (f.failures || []).length, turn: s.turn, minute: s.clock.minute, at: s.scene.at, hp: sh.hp, mp: sh.mp, coin: sh.coin_cp,
+        return { length: c.chat.length, events, errors: (f.errors || []).length, failures: (f.failures || []).length, turn: s.turn, minute: s.clock.minute, at: s.scene.at, hp: sh.hp, mp: sh.mp, coin: sh.gold,
             members, present: s.scene.present.slice(), memories: (s.memories || []).length, encounter: !!s.encounter, pcStatus: s.entities.pc.status,
             verify: globalThis.averethProjection?.verify?.() ?? null,
             status: document.querySelector('#avereth-statusbar')?.innerText.replace(/\s+/g, ' ').trim() || '', cards: document.querySelectorAll('#chat .av-turncard').length,
@@ -94,7 +94,7 @@ export async function campaignBaseSmoke({ page, idle, calls, send, getDriver, se
         notes.hall = hall;
         checks.atGuildHall = hall.at === HALL && !!hall.clerk && !!hall.hild;
         let n = calls.length;
-        reply([{ seq: 1, type: 'guild.register', quote: 'Register me' }, { seq: 2, type: 'pay', to: hall.clerk, amount_cp: 20, for: 'the fee', quote: 'here are the 2 silver', money: { quote: '2 silver', currency_quote: null }, recipient_quote: null }],
+        reply([{ seq: 1, type: 'guild.register', quote: 'Register me' }, { seq: 2, type: 'pay', to: hall.clerk, amount_gold: 20, for: 'the fee', quote: 'here are the 20 gold', money: { quote: '20 gold' }, recipient_quote: null }],
             'The clerk dips his pen. "Alaric, then," he says, writes him into the ledger and slides a Guild plate across the counter.',
             [{ seq: 1, type: 'learn', who: hall.clerk, s: 'Alaric', p: 'name', o: 'Alaric', how: 'told', from: 'pc' }, { seq: 2, type: 'learn', who: hall.hild, s: 'Alaric', p: 'name', o: 'Alaric', how: 'witnessed', from: null }]);
         await send(REGISTER);
@@ -142,7 +142,7 @@ export async function campaignBaseSmoke({ page, idle, calls, send, getDriver, se
         await idle();
         const joined = await state("const m = s.party?.members?.[arg]; const a = m && s.party.agreements[m.agreement]; return { mode: m?.mode || null, half: !!a?.terms?.half, cp: a?.terms?.cp ?? null };", hall.hild);
         notes.fifty = { ...joined, calls: purposesSince(n) };
-        checks.k2FiftyIsInvitation = joined.mode === 'follow' && !joined.half && joined.cp == null && notes.fifty.calls[0] === 'plan' && notes.fifty.calls.includes('party_decision');
+        checks.k2FiftyIsInvitation = joined.mode === 'follow' && !joined.half && joined.gold == null && notes.fifty.calls[0] === 'plan' && notes.fifty.calls.includes('party_decision');
         // ------------------------------------------------------------------ a new clerk before he sets out; a passing event (GPT-278-02, B1 1A)
         n = calls.length;
         // .281 (Etappe 14): since .280 (Fable F5, extractor rule in content/deltas.json: "On a reply with a GO, give each person

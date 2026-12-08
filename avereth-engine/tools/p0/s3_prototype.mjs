@@ -15,7 +15,7 @@ export const TOOL_VERSION = 1;
 export const GOLD_FILE = path.join(ENGINE_ROOT, 'tests', 'testrun_v12', 'gold_v4.json');
 
 export const RULES = {
-    registration_fee_cp: 20,
+    registration_fee_gold: 20,
     branch_kinds: ['city', 'capital'],
     ranks: ['Novice', 'Proven', 'Veteran', 'Elite', 'Master', 'Grandmaster', 'Legend'],
     rank_levels: { Novice: [1, 14], Proven: [15, 29], Veteran: [30, 44], Elite: [45, 59], Master: [60, 74], Grandmaster: [75, 89], Legend: [90, 104] },
@@ -44,7 +44,7 @@ export function newState(initial, { generator = null, generatorFails = false } =
     const st = {
         clock: initial.clock,
         turn: 0,
-        pc: { coin: initial.coin_cp, xp: initial.xp, level: initial.level, power: initial.power_rank, guild: null },
+        pc: { coin: initial.gold, xp: initial.xp, level: initial.level, power: initial.power_rank, guild: null },
         locations: structuredClone(initial.locations),
         scene: { at: initial.scene_at, present: [] },
         entities: {}, knowledge: {}, memories: {}, facts: [],
@@ -154,12 +154,12 @@ function runGenerator(st, branch, rank) {
         return { ok: false };
     }
     const [lo, hi] = RULES.rank_levels[rank];
-    const ok = g.listings.filter((l) => l.rank === rank && Number.isInteger(l.level) && l.level >= lo && l.level <= hi && Number.isInteger(l.payout_cp) && l.payout_cp >= 0
+    const ok = g.listings.filter((l) => l.rank === rank && Number.isInteger(l.level) && l.level >= lo && l.level <= hi && Number.isInteger(l.payout_gold) && l.payout_gold >= 0
         && l.objectives?.length >= 1 && l.objectives.length <= 4 && l.proof?.length >= 1);
     emit(st, 'board.generated', { branch, rank, count: ok.length, rejected: g.listings.length - ok.length });
     for (const l of ok) {
         st.quests[l.id] = { ...structuredClone(l), kind: 'guild_contract', source: { board: `${branch}.guild_hall`, listed: { turn: st.turn, minute: st.clock } }, status: 'listed', taker: null, history: [{ turn: st.turn, status: 'listed' }], schedule: { starts_at: null }, details: [] };
-        emit(st, 'quest.created', { id: l.id, status: 'listed', rank, payout_cp: l.payout_cp });
+        emit(st, 'quest.created', { id: l.id, status: 'listed', rank, payout_gold: l.payout_gold });
     }
     st.boards[`${branch}|${rank}`] = { day: Math.floor(st.clock / 1440) + 1, listings: ok.map((l) => l.id) };
     emit(st, 'board.refreshed', { branch, rank, listings: ok.map((l) => l.id) });
@@ -198,8 +198,8 @@ function completeContract(st, q, step) {
         st.objects[id].holder = { consumed: 'guild' };
         emit(st, 'object.consumed', { id, by: 'guild' });
     }
-    st.pc.coin += q.payout_cp;
-    emit(st, 'coin.changed', { delta: q.payout_cp, why: `Guild payout: ${q.title}`, by: 'guild' });
+    st.pc.coin += q.payout_gold;
+    emit(st, 'coin.changed', { delta: q.payout_gold, why: `Guild payout: ${q.title}`, by: 'guild' });
     const xp = Math.round(RULES.quest_base_per_level * q.level * RULES.quest_type[q.qtype]);
     st.pc.xp += xp;
     emit(st, 'xp.gained', { xp, why: `Quest XP: ${q.title}` });
@@ -246,7 +246,7 @@ const COMMANDS = {
         if (b) b.listings = b.listings.filter((id) => id !== q.id);
         emit(st, 'quest.status', { id: q.id, from: 'listed', to: 'active', at: st.scene.at, step: c.seq });
         witness(st, { s: 'pc', p: 'accepted', o: q.id }, c.seq);
-        return { status: 'resolved', line: `ACCEPTS — "${q.title}" at the Guild desk; the clerk logs it (the Guild pays ${q.payout_cp} cp on completion).` };
+        return { status: 'resolved', line: `ACCEPTS — "${q.title}" at the Guild desk; the clerk logs it (the Guild pays ${q.payout_gold} gold on completion).` };
     },
     'quest.turn_in'(st, c, ctx) {
         let id = typeof c.quest === 'string' ? c.quest : null;
@@ -261,14 +261,14 @@ const COMMANDS = {
         if (q.status !== 'active') return { status: 'refused', reason: `the contract is ${q.status}` };
         if (hallOf(st, st.scene.at)) {
             const r = completeContract(st, q, c.seq);
-            return r.ok ? { status: 'resolved', line: `TURNS IN — "${q.title}": accepted; the Guild pays ${q.payout_cp} cp.` } : { status: 'refused', reason: r.reason, line: `TURNS IN — "${q.title}": refused, ${r.reason}.` };
+            return r.ok ? { status: 'resolved', line: `TURNS IN — "${q.title}": accepted; the Guild pays ${q.payout_gold} gold.` } : { status: 'refused', reason: r.reason, line: `TURNS IN — "${q.title}": refused, ${r.reason}.` };
         }
         if (ctx.auth.go?.hall && ctx.auth.go.seq < c.seq) {
             const pre = checkProof(st, q);
             ctx.conditionals.push({ seq: c.seq, quest: q.id, condition: 'arrive_guild_hall', done: false });
             return {
                 status: 'conditional', condition: 'arrive_guild_hall',
-                line: `TURNS IN, when he reaches the Guild hall — "${q.title}": the desk checks ${proofText(q)} → ${pre.ok ? `accepted; the Guild pays ${q.payout_cp} cp` : `refused: ${pre.reason}`}. If the reply does not reach the hall, nothing is turned in.`,
+                line: `TURNS IN, when he reaches the Guild hall — "${q.title}": the desk checks ${proofText(q)} → ${pre.ok ? `accepted; the Guild pays ${q.payout_gold} gold` : `refused: ${pre.reason}`}. If the reply does not reach the hall, nothing is turned in.`,
             };
         }
         return { status: 'refused', reason: 'not at a Guild hall', line: `CANNOT TURN IN — "${q.title}": contracts are turned in at a Guild hall.` };
@@ -276,21 +276,21 @@ const COMMANDS = {
     'guild.register'(st, c) {
         if (!hallOf(st, st.scene.at)) return { status: 'refused', reason: 'not at a Guild hall', line: 'CANNOT REGISTER — only at a Guild hall.' };
         if (st.pc.guild) return { status: 'refused', reason: 'already a member', line: 'NOTHING TO DO — he is already a member.' };
-        const fee = RULES.registration_fee_cp;
-        st.offers['offer.registration'] = { id: 'offer.registration', seller: 'guild', at: st.scene.at, status: 'open', canon: true, lines: [{ id: 'l1', what: 'Guild registration fee', kind: 'service', service: 'guild_registration', qty: 1, price_cp: fee }] };
-        emit(st, 'offer.created', { id: 'offer.registration', canon: true, price_cp: fee });
+        const fee = RULES.registration_fee_gold;
+        st.offers['offer.registration'] = { id: 'offer.registration', seller: 'guild', at: st.scene.at, status: 'open', canon: true, lines: [{ id: 'l1', what: 'Guild registration fee', kind: 'service', service: 'guild_registration', qty: 1, price_gold: fee }] };
+        emit(st, 'offer.created', { id: 'offer.registration', canon: true, price_gold: fee });
         st.decisions.push({ id: 'dec.registration', kind: 'registration', offer: 'offer.registration' });
         emit(st, 'decision.opened', { id: 'dec.registration', kind: 'registration' });
-        return { status: 'pending', reason: 'fee', line: `REGISTERS — pending: the Guild's registration fee is 2 silver (${fee} cp), one-time. Let the clerk name it and explain; stop there: he has not agreed to pay.` };
+        return { status: 'pending', reason: 'fee', line: `REGISTERS — pending: the Guild's registration fee is ${fee} gold, one-time. Let the clerk name it and explain; stop there: he has not agreed to pay.` };
     },
     'offer.accept'(st, c) {
         const o = st.offers[c.offer];
         if (!o || o.status !== 'open') return { status: 'refused', reason: 'no open offer', line: 'CANNOT ACCEPT — there is no such open offer.' };
         const lines = Array.isArray(c.lines) && c.lines.length ? o.lines.filter((l) => c.lines.includes(l.id)) : o.lines;
-        const price = lines.reduce((n, l) => n + l.price_cp * (l.qty || 1), 0);
-        if (st.pc.coin < price) return { status: 'refused', reason: 'not enough coin', line: `CANNOT PAY — ${price} cp needed.` };
+        const price = lines.reduce((n, l) => n + l.price_gold * (l.qty || 1), 0);
+        if (st.pc.coin < price) return { status: 'refused', reason: 'not enough coin', line: `CANNOT PAY — ${price} gold needed.` };
         st.pc.coin -= price;
-        emit(st, 'transaction.completed', { offer: o.id, lines: lines.map((l) => l.id), cp: price });
+        emit(st, 'transaction.completed', { offer: o.id, lines: lines.map((l) => l.id), gold: price });
         emit(st, 'coin.changed', { delta: -price, why: lines.map((l) => l.what).join(', ') });
         const reg = lines.some((l) => l.service === 'guild_registration');
         if (reg) register(st, c.seq);
@@ -298,11 +298,11 @@ const COMMANDS = {
         emit(st, 'offer.closed', { id: o.id, status: 'accepted' });
         for (const d of st.decisions.filter((x) => x.offer === o.id)) emit(st, 'decision.closed', { id: d.id });
         st.decisions = st.decisions.filter((x) => x.offer !== o.id);
-        return { status: 'resolved', line: reg ? `PAYS — the Guild registration fee, ${price} cp: registered, Guild Rank Novice; the crystal reads Power Rank ${st.pc.power}; he receives his Guild plate.` : `ACCEPTS the offer — ${lines.map((l) => l.what).join(', ')} for ${price} cp.` };
+        return { status: 'resolved', line: reg ? `PAYS — the Guild registration fee, ${price} gold: registered, Guild Rank Novice; the crystal reads Power Rank ${st.pc.power}; he receives his Guild plate.` : `ACCEPTS the offer — ${lines.map((l) => l.what).join(', ')} for ${price} gold.` };
     },
     pay(st, c, ctx) {
         const reg = st.offers['offer.registration'];
-        if (reg && reg.status === 'open' && (c.amount_cp === null || c.amount_cp === undefined || c.amount_cp === RULES.registration_fee_cp)) {
+        if (reg && reg.status === 'open' && (c.amount_gold === null || c.amount_gold === undefined || c.amount_gold === RULES.registration_fee_gold)) {
             return COMMANDS['offer.accept'](st, { ...c, type: 'offer.accept', offer: 'offer.registration', lines: null }, ctx);
         }
         return { status: 'refused', reason: 'generic payments are not in this prototype' };
@@ -317,7 +317,7 @@ const COMMANDS = {
         }
         const listed = listingsOf(st, branch, rank);
         emit(st, 'board.shown', { branch, rank, listings: listed.map((q) => q.id) });
-        return { status: 'resolved', line: `READS the ${rank} board — BOARD (canonical; show exactly these, invent no other official contract): ${listed.map((q) => `${q.title} · ${q.payout_cp} cp`).join(' | ')}.` };
+        return { status: 'resolved', line: `READS the ${rank} board — BOARD (canonical; show exactly these, invent no other official contract): ${listed.map((q) => `${q.title} · ${q.payout_gold} gold`).join(' | ')}.` };
     },
     take(st, c, ctx) {
         const o = typeof c.object === 'string' ? st.objects[c.object] : null;
@@ -490,8 +490,8 @@ const DELTAS = {
     },
     'coin.gift'(st, d) {
         if (/guild/i.test(d.from)) return { reject: 'the Guild payout is booked by the engine' };
-        st.pc.coin += d.cp;
-        emit(st, 'coin.changed', { delta: d.cp, why: d.why, by: d.from });
+        st.pc.coin += d.gold;
+        emit(st, 'coin.changed', { delta: d.gold, why: d.why, by: d.from });
         return null;
     },
     coerce(st, d, ctx, refs) {
@@ -549,7 +549,7 @@ export function excerpt(st) {
     const listings = Object.fromEntries(Object.values(st.quests).filter((q) => q.kind === 'guild_contract' && (q.status === 'listed' || q.status === 'taken_by_other' || q.history.some((h) => h.status === 'listed'))).map((q) => [q.id, q.status]));
     return {
         clock: clockText(st.clock),
-        coin_cp: st.pc.coin,
+        gold: st.pc.coin,
         xp: st.pc.xp,
         member: st.pc.guild?.rank ?? null,
         scene_at: st.scene.at,
@@ -559,7 +559,7 @@ export function excerpt(st) {
         listings,
         objects: Object.fromEntries(Object.values(st.objects).map((o) => [o.id, o.holder?.entity ?? o.holder?.loc ?? (o.holder?.consumed ? 'consumed' : null)])),
         offers: Object.fromEntries(Object.values(st.offers).map((o) => [o.id, o.status])),
-        offers_open_lines: Object.values(st.offers).filter((o) => o.status === 'open' && !o.canon).flatMap((o) => o.lines.map((l) => l.price_cp)),
+        offers_open_lines: Object.values(st.offers).filter((o) => o.status === 'open' && !o.canon).flatMap((o) => o.lines.map((l) => l.price_gold)),
         decisions: st.decisions.map((d) => d.kind),
         corrections: st.corrections.length,
         novice_contracts_done: Object.values(st.quests).filter((q) => q.kind === 'guild_contract' && q.rank === 'Novice' && q.status === 'completed').length,
@@ -642,8 +642,8 @@ function expectations(gold, vocab, B, A, T, add, know) {
     // twelve expectations (plan §11.1)
     const t3 = T(B, 't3');
     const pay = t3.afterPlayer.listings;
-    add('E1', 'Fünf sichtbare Verträge sind kanonisch (nach Nachricht 9: 5 × listed, Novice, 80/150/40/20/50 cp; nach Antwort 10: Weasel taken_by_other)',
-        Object.values(pay).filter((s) => s === 'listed').length === 5 && JSON.stringify(gold.board_generator.listings.map((l) => sB.quests[l.id]?.payout_cp)) === '[80,150,40,20,50]'
+    add('E1', 'Fünf sichtbare Verträge sind kanonisch (nach Nachricht 9: 5 × listed, Novice, 80/150/40/20/50 Gold; nach Antwort 10: Weasel taken_by_other)',
+        Object.values(pay).filter((s) => s === 'listed').length === 5 && JSON.stringify(gold.board_generator.listings.map((l) => sB.quests[l.id]?.payout_gold)) === '[80,150,40,20,50]'
         && t3.afterReply.listings['quest.weasel_fenwick'] === 'taken_by_other', JSON.stringify(t3.afterReply.listings));
     const t4 = T(B, 't4');
     add('E2', "Miller's Run bleibt nach Nachricht 11 aktiv, Rang Novice aus dem Listing, kein delta.rejected", t4.afterPlayer.quests['quest.millers_run_escort'] === 'active' && sB.quests['quest.millers_run_escort']?.rank === 'Novice' && !B.turns.some((x) => x.reply.rejected.length));
@@ -659,25 +659,25 @@ function expectations(gold, vocab, B, A, T, add, know) {
     const t7 = T(B, 't7');
     add('E8', 'Marshmint existiert physisch (nach Antwort 16 in den Reedbeds, nach Nachricht 17 bei Alaric)', t6.afterReply.objects['obj.t16.marshmint'] === 'loc.redmarch.eastern_mill_leat.reedbeds' && t7.afterPlayer.objects['obj.t16.marshmint'] === 'pc');
     add('E9', '„carry it back to the Guild“ = take + go + bedingte Abgabe', JSON.stringify(t7.resolutions.map((x) => x.status)) === '["resolved","authorized","conditional"]');
-    add('E10', 'Abgabe prüft den Beweis: Marshmint abgegeben, +40 cp, +15 XP, Herb Run completed, 1/5 Novice-Verträge',
-        t7.afterReply.quests['quest.herb_run_marshmint'] === 'completed' && t7.afterReply.coin_cp === 70 && t7.afterReply.xp === 15 && t7.afterReply.objects['obj.t16.marshmint'] === 'consumed' && t7.afterReply.novice_contracts_done === 1);
+    add('E10', 'Abgabe prüft den Beweis: Marshmint abgegeben, +40 Gold, +15 XP, Herb Run completed, 1/5 Novice-Verträge',
+        t7.afterReply.quests['quest.herb_run_marshmint'] === 'completed' && t7.afterReply.gold === 70 && t7.afterReply.xp === 15 && t7.afterReply.objects['obj.t16.marshmint'] === 'consumed' && t7.afterReply.novice_contracts_done === 1);
     const t8 = T(B, 't8');
-    add('E11', 'Gasthaussuche nimmt keinen Preis an: buy pending, Angebot 4/2/1 cp, Coin unverändert, overreach → Korrektur',
-        t8.resolutions[2]?.status === 'pending' && [4, 2, 1].every((p) => t8.afterReply.offers_open_lines.includes(p)) && t8.afterReply.coin_cp === 70 && t8.afterReply.corrections === 1 && t8.reply.system.some((s) => s.startsWith('NOT APPLIED')));
+    add('E11', 'Gasthaussuche nimmt keinen Preis an: buy pending, Angebot 4/2/1 Gold, Coin unverändert, overreach → Korrektur',
+        t8.resolutions[2]?.status === 'pending' && [4, 2, 1].every((p) => t8.afterReply.offers_open_lines.includes(p)) && t8.afterReply.gold === 70 && t8.afterReply.corrections === 1 && t8.reply.system.some((s) => s.startsWith('NOT APPLIED')));
     // E12: coercion by the seller and the old report key
     const co = replay(gold, vocab, { answer: 'block', override: { t8: { answer: { ...gold.turns[7].block, deltas: [...gold.turns[7].block.deltas, gold.variants.coerce_by_seller] } } } });
     const coT8 = T(co, 't8');
     const old = replay(gold, vocab, { answer: 'block', override: { t8: { answer: { ...gold.turns[7].block, deltas: [...gold.turns[7].block.deltas, gold.variants.old_report_key] } } } });
     const oldT8 = T(old, 't8');
     add('E12', '`coerce` durch den Anbieter eines offenen Angebots wird abgelehnt; ein alter `taken_by`-Schlüssel scheitert am Schema',
-        coT8.reply.rejected.some((r) => r.type === 'coerce' && /sale/.test(r.why)) && coT8.afterReply.coin_cp === 70 && !oldT8.reply.valid && oldT8.reply.errors.some((e) => /taken_by|anyOf/.test(e)),
+        coT8.reply.rejected.some((r) => r.type === 'coerce' && /sale/.test(r.why)) && coT8.afterReply.gold === 70 && !oldT8.reply.valid && oldT8.reply.errors.some((e) => /taken_by|anyOf/.test(e)),
         `${coT8.reply.rejected.map((r) => r.why).join('; ')} | ${oldT8.reply.errors.slice(0, 2).join('; ')}`);
     // extras
     const t2 = T(B, 't2');
-    add('X1', 'Registrierung: Nachricht 7 → pending mit Canon-Gebühr 20 cp; Nachricht 9 → −20 cp, Novice, Plakette',
-        t2.resolutions[0]?.status === 'pending' && t2.afterReply.offers['offer.registration'] === 'open' && t3.afterPlayer.coin_cp === 30 && t3.afterPlayer.member === 'Novice' && t3.afterPlayer.objects['obj.guild_plate'] === 'pc');
+    add('X1', 'Registrierung: Nachricht 7 → pending mit Canon-Gebühr 20 Gold; Nachricht 9 → −20 Gold, Novice, Plakette',
+        t2.resolutions[0]?.status === 'pending' && t2.afterReply.offers['offer.registration'] === 'open' && t3.afterPlayer.gold === 30 && t3.afterPlayer.member === 'Novice' && t3.afterPlayer.objects['obj.guild_plate'] === 'pc');
     const viaPay = replay(gold, vocab, { override: { t3: { commands: gold.variants.pay_for_registration } } });
-    add('X2', '`pay` an den Clerk bei offener Registrierung = Annahme der Canon-Gebühr', T(viaPay, 't3').afterPlayer.member === 'Novice' && T(viaPay, 't3').afterPlayer.coin_cp === 30);
+    add('X2', '`pay` an den Clerk bei offener Registrierung = Annahme der Canon-Gebühr', T(viaPay, 't3').afterPlayer.member === 'Novice' && T(viaPay, 't3').afterPlayer.gold === 30);
     const outside = replay(gold, vocab, { override: { t7: { commands: gold.variants.turn_in_outside, answer: { expected: {}, deltas: [] }, stop: true } } });
     const out7 = T(outside, 't7');
     add('X3', 'Gildenhalle: Abgabe in den Reedbeds ohne go → refused; mit take + go → conditional (E9)',
@@ -685,7 +685,7 @@ function expectations(gold, vocab, B, A, T, add, know) {
     const notArrived = replay(gold, vocab, { override: { t7: { answer: gold.variants.reply18_not_arrived, stop: true } } });
     const na7 = T(notArrived, 't7');
     add('X4', 'Erreicht die Antwort die Halle nicht, wird nichts abgegeben (Quest aktiv, keine Auszahlung, cmd.expired)',
-        na7.afterReply.quests['quest.herb_run_marshmint'] === 'active' && na7.afterReply.coin_cp === 30 && na7.reply.events.some((e) => e.t === 'cmd.expired'));
+        na7.afterReply.quests['quest.herb_run_marshmint'] === 'active' && na7.afterReply.gold === 30 && na7.reply.events.some((e) => e.t === 'cmd.expired'));
     const missing = replay(gold, vocab, { override: { t7: { answer: gold.variants.reply18_missing_expected, stop: true } } });
     const m7 = T(missing, 't7');
     add('X5', 'Fehlt ein expected-Feld, ist der Block unvollständig (Variante B ruft dann die Recovery)', m7.reply.valid && !m7.reply.complete && m7.reply.missing.includes('2'));
@@ -701,15 +701,15 @@ function expectations(gold, vocab, B, A, T, add, know) {
         `${fail.st.system.join(', ')} | ${f3.reply.rejected.map((r) => r.why).join('; ')}`);
     // end state and path equality
     const end = excerpt(sB);
-    const endDiff = subsetDiff({ clock: gold.end_state.clock, coin_cp: gold.end_state.coin_cp, xp: gold.end_state.xp, scene_at: gold.end_state.scene_at, quests: gold.end_state.quests }, end);
+    const endDiff = subsetDiff({ clock: gold.end_state.clock, gold: gold.end_state.gold, xp: gold.end_state.xp, scene_at: gold.end_state.scene_at, quests: gold.end_state.quests }, end);
     const proofOpen = sB.quests['quest.millers_run_escort'] ? checkProof(sB, sB.quests['quest.millers_run_escort']) : { ok: true, reason: "Miller's Run missing" };
-    add('END', `Endzustand: ${gold.end_state.clock}, ${gold.end_state.coin_cp} cp, ${gold.end_state.xp} XP, Marsh Bell unter Redmarch, Miller's Run aktiv mit offenem Beweis`,
+    add('END', `Endzustand: ${gold.end_state.clock}, ${gold.end_state.gold} gold, ${gold.end_state.xp} XP, Marsh Bell unter Redmarch, Miller's Run aktiv mit offenem Beweis`,
         !endDiff.length && !proofOpen.ok && /signed by the waystation master/.test(proofOpen.reason) && end.scene_path.slice(-2).join('|') === 'Redmarch|Veyrhold', [...endDiff, proofOpen.reason].join(' · '));
     const diffs = [];
     for (const t of gold.turns) {
         const a = T(A, t.id).afterReply;
         const b = T(B, t.id).afterReply;
-        const keys = ['clock', 'coin_cp', 'xp', 'member', 'scene_at', 'quests', 'listings', 'objects', 'offers_open_lines', 'decisions', 'corrections', 'novice_contracts_done'];
+        const keys = ['clock', 'gold', 'xp', 'member', 'scene_at', 'quests', 'listings', 'objects', 'offers_open_lines', 'decisions', 'corrections', 'novice_contracts_done'];
         for (const k of keys) if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) diffs.push(`${t.id}.${k}: A ${JSON.stringify(a[k])} ≠ B ${JSON.stringify(b[k])}`);
     }
     add('AB', 'Pfad A (Recovery) und Pfad B (Block) ergeben nach jedem Zug denselben Domänenzustand', !diffs.length, diffs.join(' · '));
@@ -723,7 +723,7 @@ export const BOUNDARIES = [
     ['IDs neuer Personen', 'Die ID kommt aus Name oder Rolle (`npc.guild_clerk`, `npc.ossler`), nicht aus dem `ref` des Blocks. `ref` verbindet nur Deltas innerhalb eines Blocks. So ergeben Block (B) und Recovery (A) dieselben IDs.'],
     ['Erwartungsfeld bei `buy`/`pay` pending', '`{priced: bool}` statt `{offer: {…}}` (§5.3): Die Preise stehen im `offer`-Delta, das Feld fragt nur, ob einer genannt wurde.'],
     ['Abgabe eines erledigten Vertrags', '`refused` (already_completed) mit PLAYER-ACTIONS-Zeile „NOTHING TO DO“ (Nachricht 19).'],
-    ['`pay` bei offener Registrierung', '`pay` an die Gilde oder den Clerk mit 20 cp oder ohne Betrag gilt als Annahme der Canon-Gebühr; gleichwertig zu `offer.accept offer.registration`.'],
+    ['`pay` bei offener Registrierung', '`pay` an die Gilde oder den Clerk mit 20 Gold oder ohne Betrag gilt als Annahme der Canon-Gebühr; gleichwertig zu `offer.accept offer.registration`.'],
     ['Auszahlung', 'Die Engine zahlt bei der bedingten Abgabe mit der Ankunft (Antwort 18), auch wenn die unveränderte 3.1.7-Prosa die Auszahlung in Antwort 20 erzählt. Ein `coin.gift` der Gilde wird abgelehnt.'],
     ['Aushang für Nicht-Mitglieder', 'Der Generator läuft schon bei der Ankunft in der Halle (Antwort 6), vor der Registrierung, für den Novice-Rang. Lesen darf jeder; annehmen nur ein Mitglied.'],
     ['Neue Orte mit neuem Elternort', 'Reedbeds unter dem neuen „eastern mill leat“, Marsh Bell unter der neuen Gasse: eine Ebene verschachtelter `new`-Eltern reicht für den Lauf (§5.1).'],

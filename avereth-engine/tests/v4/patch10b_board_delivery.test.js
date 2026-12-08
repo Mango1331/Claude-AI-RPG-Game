@@ -14,7 +14,7 @@ const base = (await campaign(content)).state();
 const original = JSON.parse(fs.readFileSync(new URL('./fixtures/run10_satchel.json', import.meta.url)));
 const need = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, have: [], day: 1, c: true };
 const obj = (verb, what, qty, where) => ({ verb, what, qty, unit: null, where });
-const listing = (title, objectives, more = {}) => ({ title, client: 'local residents', task: null, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, desired_end_state: title, objectives, proof: [], ...more });
+const listing = (title, objectives, more = {}) => ({ title, client: 'local residents', task: null, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, desired_end_state: title, objectives, proof: [], ...more });
 const hunt = (name, qty = 1) => listing(name, [obj('DEFEAT', 'feral wolf', qty, 'the west pasture')]);
 const delivery = name => listing(name, [obj('DELIVER', 'sealed medicine parcel', 1, 'Gretha at Thornhollow')]);
 const dungeon = () => listing('Clear Old Crown Catacombs', [obj('DEFEAT', 'restless skeletons', null, 'Old Crown Catacombs, level 1')], { task: 'Clear level 1 of Old Crown Catacombs. Danger: groups of foes; solo entry is risky.' });
@@ -75,7 +75,7 @@ test('board: Legacy still accepts escort listings; spontaneous private escorts r
     s.meta.ruleset = 2;
     s.entities['npc.driver'] = { id: 'npc.driver', kind: 'npc', name: 'Driver', descriptors: ['driver'], status: 'alive', at: s.scene.at };
     s.scene.present.push('npc.driver'); s.last.outcome = { c: true, auth: { c: true } };
-    const r = applyWorld(s, content, { expected: {}, deltas: [{ seq: 1, type: 'quest.offer', giver: 'npc.driver', title: 'Escort my wagon', reward_cp: 10, objectives: ['Escort the wagon safely to River Ford'], proof: [] }] }, { prose: 'The driver offers ten copper to escort his wagon safely to River Ford.' });
+    const r = applyWorld(s, content, { expected: {}, deltas: [{ seq: 1, type: 'quest.offer', giver: 'npc.driver', title: 'Escort my wagon', reward_gold: 10, objectives: ['Escort the wagon safely to River Ford'], proof: [] }] }, { prose: 'The driver offers 10 gold to escort his wagon safely to River Ford.' });
     assert.ok(Object.values(r.state.quests).some(q => q.kind === 'private' && q.title === 'Escort my wagon'));
 });
 test('board: Dungeon notice has an authoritative level-clear outcome and risk warning', () => {
@@ -100,9 +100,9 @@ test('delivery: Run 10 original recorded handover satisfies its redundant DELIVE
     assert.equal(contractReady(s, content, q, { c: true }).ok, true);
     const events = [], emit = e => { events.push(e); applyEvent(s, e); };
     resolveCommands(s, content, [{ seq: 1, type: 'quest.turn_in', quest: q.id, quote: 'I turn in the completed delivery.' }], emit, { c: true, msg: 900 });
-    const money = s.entities.pc.sheet.coin_cp;
+    const money = s.entities.pc.sheet.gold;
     resolveCommands(s, content, [{ seq: 1, type: 'quest.turn_in', quest: q.id, quote: 'I turn it in again.' }], emit, { c: true, msg: 901 });
-    assert.equal(s.entities.pc.sheet.coin_cp, money);
+    assert.equal(s.entities.pc.sheet.gold, money);
     assert.equal(q.deliveries.length, 1, 'no duplicate receipt or capacity credit');
     assert.equal(events.filter(e => e.t === 'transaction.completed').length, 1);
 });

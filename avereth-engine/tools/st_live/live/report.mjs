@@ -74,7 +74,7 @@ export function buildReport(x) {
         const p = ev.progression, c = p.checkpoint;
         L.push(`- **Progressionsziel:** Level ${p.targetLevel}; tatsächlich Level ${p.currentLevel ?? 'unbekannt'}. Sicherheitsgrenzen: ${guide.limits.maxTurns} Eingaben / ${guide.limits.maxMinutes} Minuten. Ein Limitabbruch erfüllt das Ziel nicht.`);
         if (p.checkpointTurns) L.push(c
-            ? `- **Vergleich nach ${c.turn} Eingaben:** Level ${c.level}, ${c.xp} XP seit Levelaufstieg, ${c.coin_cp} cp, HP ${c.hp}, MP ${c.mp}; Ort ${cell(c.place)}. Ausrüstung und Skills stehen in evaluation.json → progression.checkpoint.`
+            ? `- **Vergleich nach ${c.turn} Eingaben:** Level ${c.level}, ${c.xp} XP seit Levelaufstieg, ${c.gold} gold, HP ${c.hp}, MP ${c.mp}; Ort ${cell(c.place)}. Ausrüstung und Skills stehen in evaluation.json → progression.checkpoint.`
             : `- **Vergleich nach ${p.checkpointTurns} Eingaben:** noch nicht erreicht.`);
     }
     // Patch 9A: the campaign's ruleset (2: Warrior, Mage, Rogue; 1: the five legacy classes) and the character it made
@@ -85,7 +85,7 @@ export function buildReport(x) {
     L.push(`- **Züge:** ${turnsLog.length} · **Dauer:** ${dur(endedAt - startedAt)} · **LLM-Aufrufe der Engine/des Erzählers:** ${calls.length}`);
     if (ev.coverage) {
         const c = ev.coverage;
-        L.push(`- **Beobachtete Abdeckung:** ${c.visitedPlaces.length} unterschiedliche gebuchte Reiseziele · ${ev.encounters.length} Kämpfe · ${c.sales.length} Verkäufe (${c.sales.reduce((n, s) => n + s.cp, 0)} cp Umsatz, ohne Questzahlungen/Geschenke) · ${c.equipmentChanges.length} Ausrüstungswechsel · ${c.skillChanges.length} Skill-Erwerbe/Evolutionen/Proficiency-Aufstiege. Keine zusätzlichen Erfolgsbedingungen.`);
+        L.push(`- **Beobachtete Abdeckung:** ${c.visitedPlaces.length} unterschiedliche gebuchte Reiseziele · ${ev.encounters.length} Kämpfe · ${c.sales.length} Verkäufe (${c.sales.reduce((n, s) => n + s.gold, 0)} gold Umsatz, ohne Questzahlungen/Geschenke) · ${c.equipmentChanges.length} Ausrüstungswechsel · ${c.skillChanges.length} Skill-Erwerbe/Evolutionen/Proficiency-Aufstiege. Keine zusätzlichen Erfolgsbedingungen.`);
     }
     const nIssues = ev.issues.length + pageErrors.length + toasts.filter((t) => t.kind === 'error' || t.kind === 'warning').length + turnsLog.filter((t) => !t.ok).length;
     L.push(`- **Auffälligkeiten:** ${nIssues}${ev.defeat ? ` · **Niederlage** in Zug ${ev.defeat.turn}: ${ev.defeat.why}` : ''}`);

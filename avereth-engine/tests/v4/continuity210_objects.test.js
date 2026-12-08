@@ -93,7 +93,7 @@ test('a catalog TAKE cannot strip an owner: only an actual NPC handover moves th
     absent.scene.present=absent.scene.present.filter(id=>id!==keeper);
     assert.deepEqual(play(absent,turn).state.objects[satchel].holder,{entity:keeper});
     start.offers['offer.case']={id:'offer.case',status:'open',seller:keeper,at:start.scene.at,
-        lines:[{kind:'goods',what:start.objects[satchel].name,object:satchel,qty:1,price_cp:50}]};
+        lines:[{kind:'goods',what:start.objects[satchel].name,object:satchel,qty:1,price_gold:50}]};
     assert.deepEqual(play(start,turn).state.objects[satchel].holder,{entity:keeper});
 });
 
@@ -127,7 +127,7 @@ test('accepted delivery with real GIVE and a matching receipt books the known ke
     const receipt=play(start,turn);
     assert.deepEqual(receipt.state.objects[id].holder,{entity:'npc.bren'});
     assert.equal(receipt.x.events.filter(e=>e.t==='object.moved'&&e.d.id===id).length,1);
-    assert.deepEqual(receipt.state.entities.pc.sheet.coin_cp,noReceipt.state.entities.pc.sheet.coin_cp);
+    assert.deepEqual(receipt.state.entities.pc.sheet.gold,noReceipt.state.entities.pc.sheet.gold);
 });
 
 test('an arrival-pending TAKE cannot collect an origin object or an unconfirmed find at the destination', () => {

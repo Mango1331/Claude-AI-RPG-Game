@@ -48,19 +48,20 @@ export function toProduct(answer, expectedKeys = {}) {
     return a;
 }
 // Build .142 (finance contract delta-1.13): the inn's prices of t8 as a fresh answer reports them – each line with the
-// reply's own words for its price; the gold file stays as recorded (it predates the contract)
-const FINANCE_T8 = [['Room\'s four copper', 'four copper', null], ["Room's four copper, hot bath two more", 'two more', 'copper'], ['another copper for the wash', 'another copper', null], ["stew's two", "stew's two", null]];
+// reply's own words for its price; the gold file stays as recorded (it predates the contract; Paket 1C: its money
+// value-equally in gold, tools/gold/convert.mjs)
+const FINANCE_T8 = [['Room\'s 4 gold', '4 gold'], ["Room's 4 gold, hot bath two more", 'two more'], ['another gold for the wash', 'another gold'], ["stew's two", "stew's two"]];
 function answerOf(turn, which = 'recovery') {
     const a = toProduct(turn[which], turn.expected_keys);
     if (turn.id === 't8') for (const d of a.deltas.filter((x) => x.type === 'offer')) d.lines = d.lines.map((l, i) => ({ ...l, said: FINANCE_T8[i][0], phase: 'firm', condition: null,
-        pricing: { basis: 'total', quote: FINANCE_T8[i][1], currency_quote: FINANCE_T8[i][2] } }));
+        pricing: { basis: 'total', quote: FINANCE_T8[i][1] } }));
     return a;
 }
 
 function excerpt(s) {
     return {
         clock: formatClock(s.clock.minute).split(' (')[0],
-        coin_cp: s.entities.pc.sheet.coin_cp,
+        gold: s.entities.pc.sheet.gold,
         // The historical gold's XP is earned XP, now possibly spent across a level threshold.
         xp: cumulativeXp(s.entities.pc.sheet, content),
         member: s.guild.membership?.rank ?? null,
@@ -71,7 +72,7 @@ function excerpt(s) {
         listings: Object.fromEntries(Object.values(s.quests).filter((q) => q.kind === 'guild_contract' && (q.status === 'listed' || q.status === 'taken_by_other' || (q.history || []).some((h) => h.status === 'listed'))).map((q) => [q.id, q.status])),
         objects: Object.fromEntries(Object.values(s.objects).map((o) => [o.id, o.holder?.entity ?? o.holder?.loc ?? (o.holder?.consumed ? 'consumed' : null)])),
         offers: Object.fromEntries(Object.values(s.offers).map((o) => [o.id, o.status])),
-        offers_open_lines: Object.values(s.offers).filter((o) => o.status === 'open' && !o.canon).flatMap((o) => o.lines.map((l) => l.price_cp)),
+        offers_open_lines: Object.values(s.offers).filter((o) => o.status === 'open' && !o.canon).flatMap((o) => o.lines.map((l) => l.price_gold)),
         decisions: s.decisions.map((d) => d.kind),
         novice_contracts_done: Object.values(s.quests).filter((q) => q.kind === 'guild_contract' && q.rank === 'Novice' && q.status === 'completed').length,
     };
@@ -153,9 +154,9 @@ function current(t) {
     if (c.id === 't8' && c.after_reply) Object.assign(c.after_reply, { offers_open_lines: [4,2], corrections: 3 });
     return c;
 }
-/** A board line of the gold ("Title · 80 cp") as the title-first line of the board now. */
+/** A board line of the gold ("Title · 80 gold") as the title-first line of the board now. */
 const boardLine = (text, want) => {
-    const m = /^(.+) · (\d+ cp)$/.exec(want);
+    const m = /^(.+) · (\d+ gold)$/.exec(want);
     return m ? text.split('\n').some((l) => l.includes(`**${m[1]}**`) && l.includes(`reward: ${m[2]}`)) : text.includes(want);
 };
 
@@ -202,7 +203,7 @@ test('E1–E3: the board is canonical before it is shown; Miller\'s Run is Novic
     const t3 = R('t3');
     const listed = Object.values(t3.afterPlayer.quests).filter((q) => q.status === 'listed');
     assert.equal(listed.length, 5);
-    assert.deepEqual(gold.board_generator.listings.map((l) => t3.afterPlayer.quests[main.ids.get(l.id)]?.payout_cp), [80, 150, 40, 20, 50]);
+    assert.deepEqual(gold.board_generator.listings.map((l) => t3.afterPlayer.quests[main.ids.get(l.id)]?.payout_gold), [80, 150, 40, 20, 50]);
     // the recorded reply had the Weasel Sign taken in the very reply that showed it: refused since 4.0.9 (first display)
     assert.equal(t3.afterReply.quests[main.ids.get('quest.weasel_fenwick')].status, 'listed');
     assert.ok(t3.rep.record.corrections.some((c) => /"Weasel Sign at Fenwick's Coop" remains AVAILABLE/.test(c)));
@@ -237,7 +238,7 @@ test('E7–E10: a long gathering is authorised; the marshmint is an object; "car
     assert.deepEqual(t7.outcome.resolutions.map((x) => x.status), ['resolved', 'authorized', 'conditional']);
     const e = excerpt(t7.afterReply);
     assert.equal(e.quests[main.ids.get('quest.herb_run_marshmint')], 'completed');
-    assert.equal(e.coin_cp, 70);
+    assert.equal(e.gold, 70);
     assert.equal(e.xp, questXp(1, 'minor', content));
     assert.deepEqual([t7.afterReply.entities.pc.sheet.level, t7.afterReply.entities.pc.sheet.xp], [2, 15]);
     assert.equal(e.objects['obj.t16.marshmint'], 'consumed');
@@ -254,7 +255,7 @@ test('E11: looking for an inn books no price: buy pending, the inn\'s offer 4/2/
     // Build .142: the room and the bath; the wash and the stew name no price of their own words (EXPECTED_REFUSALS)
     // Build .144 (S2): "hot bath two more" names no coin of its own: only the room binds
     assert.deepEqual(e.offers_open_lines, [4,2]);
-    assert.equal(e.coin_cp, 70);
+    assert.equal(e.gold, 70);
     assert.deepEqual(e.decisions, ['purchase'], 'the wish for a room waits for his agreement, at the inn');
     const rec = t8.rep.record;
     assert.ok(rec.system.some((x) => x.startsWith('NOT APPLIED')));
@@ -274,7 +275,7 @@ test('E12: a coercion by the seller of an open offer is refused; an old report k
     const run2 = await play(g, { override: { t8: { answer: a } } });
     const rec = run2.at(-1).rep.record;
     assert.ok((rec.rejected || []).some((r) => r.type === 'coerce' && /sale/.test(r.why)));
-    assert.equal(excerpt(run2.at(-1).afterReply).coin_cp, 70);
+    assert.equal(excerpt(run2.at(-1).afterReply).gold, 70);
     const bad = { ...answerOf(t8), deltas: [...answerOf(t8).deltas, gold.variants.old_report_key] };
     const p = parseExtraction(JSON.stringify(bad), content.deltaVocab, { places: ['loc.redmarch'], quests: [], objects: [] }, t8.expected_keys);
     assert.ok(p.rejected.length);
@@ -284,13 +285,13 @@ test('X1, X2: the registration is pending with the canon fee, then paid (by acce
     assert.equal(R('t2').outcome.resolutions[0].status, 'pending');
     assert.equal(excerpt(R('t2').afterReply).offers['offer.registration'], 'open');
     const e = excerpt(R('t3').afterPlayer);
-    assert.equal(e.coin_cp, 30);
+    assert.equal(e.gold, 30);
     assert.equal(e.member, 'Novice');
     assert.equal(e.objects['obj.guild_plate'], 'pc');
     const g = await newGame();
     const r2 = await play(g, { stopAt: 't3', override: { t3: { commands: gold.variants.pay_for_registration } } });
     assert.equal(excerpt(r2.at(-1).afterPlayer).member, 'Novice');
-    assert.equal(excerpt(r2.at(-1).afterPlayer).coin_cp, 30);
+    assert.equal(excerpt(r2.at(-1).afterPlayer).gold, 30);
 });
 
 test('X3, X4: a turn-in in the reedbeds without going to a hall is refused; a reply that does not reach the hall turns nothing in', async () => {
@@ -303,7 +304,7 @@ test('X3, X4: a turn-in in the reedbeds without going to a hall is refused; a re
     const r4 = await play(g2, { stopAt: 't7', override: { t7: { answer: toProduct(gold.variants.reply18_not_arrived) } } });
     const last = r4.at(-1);
     assert.equal(excerpt(last.afterReply).quests[g2.ids.get('quest.herb_run_marshmint')], 'active');
-    assert.equal(excerpt(last.afterReply).coin_cp, 30);
+    assert.equal(excerpt(last.afterReply).gold, 30);
     assert.ok(last.rep.record.events.some((x) => x.t === 'cmd.expired'));
 });
 
@@ -344,7 +345,7 @@ test('END: day 1, 18:45, 70 cp, configured Quest XP, at the Marsh Bell under Red
     const s = main.state();
     const e = excerpt(s);
     assert.equal(e.clock, gold.end_state.clock);
-    assert.equal(e.coin_cp, gold.end_state.coin_cp);
+    assert.equal(e.gold, gold.end_state.gold);
     assert.equal(e.xp, questXp(1, 'minor', content));
     assert.equal(e.scene_at, gold.end_state.scene_at);
     assert.deepEqual(e.scene_path.slice(-2), ['Redmarch', 'Veyrhold']);

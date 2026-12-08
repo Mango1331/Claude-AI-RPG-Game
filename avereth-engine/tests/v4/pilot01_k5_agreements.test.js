@@ -21,17 +21,17 @@ const answerWith = (i, thread) => {
     return JSON.stringify(a);
 };
 
-test('K5 original T58: the debt to Hesse reported under thread.t34.1 does not become the words of Muller\'s promised copper', async () => {
+test('K5 original T58: the debt to Hesse reported under thread.t34.1 does not become the words of Muller\'s promised gold', async () => {
     const was = before(116).threads['thread.t34.1'];
     const { chat, r } = await replyCase(content, 116);
     const t = valid(chat, content).threads['thread.t34.1'];
     assert.equal(t.text, was.text, 'the agreement keeps its words');
-    assert.doesNotMatch(t.text, /Hesse|forty silver/);
+    assert.doesNotMatch(t.text, /Hesse|400 gold/);
     assert.equal(t.status, 'open');
     assert.ok(!('latest' in t), 'no unchecked latest wording');
 });
 
-test('K5 original T46: a reworded report of the copper under its id keeps the words of T36', async () => {
+test('K5 original T46: a reworded report of the gold under its id keeps the words of T36', async () => {
     const was = before(88).threads['thread.t34.1'];
     const { chat } = await replyCase(content, 88);
     assert.equal(valid(chat, content).threads['thread.t34.1'].text, was.text);
@@ -69,12 +69,12 @@ test('K5 original T61: the carter under a second id settles nothing of the agree
 test('K5 D1: a settlement by id alone, none of its people here or named, is refused; named, it settles', async () => {
     // at the crossroads cairn (I124) Muller is not present
     assert.deepEqual(before(124).scene.present, ['pc']);
-    const bare = await replyCase(content, 124, { answer: answerWith(124, { id: 'thread.t34.1', kind: 'debt', status: 'resolved', text: 'The copper was paid in full', resolution: 'paid', who: null }) });
+    const bare = await replyCase(content, 124, { answer: answerWith(124, { id: 'thread.t34.1', kind: 'debt', status: 'resolved', text: 'The gold was paid in full', resolution: 'paid', who: null }) });
     assert.equal(identity(bare.r).length, 1);
     assert.equal(valid(bare.chat, content).threads['thread.t34.1'].status, 'open');
-    const copied = await replyCase(content, 124, { answer: answerWith(124, { id: 'thread.t34.1', kind: 'debt', status: 'resolved', text: 'The copper was paid in full', resolution: 'paid', who: ['npc.muller', 'pc'] }) });
+    const copied = await replyCase(content, 124, { answer: answerWith(124, { id: 'thread.t34.1', kind: 'debt', status: 'resolved', text: 'The gold was paid in full', resolution: 'paid', who: ['npc.muller', 'pc'] }) });
     assert.equal(identity(copied.r).length, 1, 'a copy of its parties is no proof');
-    const named = await replyCase(content, 124, { answer: answerWith(124, { id: 'thread.t34.1', kind: 'debt', status: 'resolved', text: 'Muller paid the copper he had put in for the gnasher', resolution: 'Muller paid Alaric', who: null }) });
+    const named = await replyCase(content, 124, { answer: answerWith(124, { id: 'thread.t34.1', kind: 'debt', status: 'resolved', text: 'Muller paid the gold he had put in for the gnasher', resolution: 'Muller paid Alaric', who: null }) });
     assert.equal(identity(named.r).length, 0);
     const t = valid(named.chat, content).threads['thread.t34.1'];
     assert.equal(t.status, 'resolved');
@@ -92,7 +92,7 @@ test('K5 counter: Dodd\'s ride T16→T21→T23 keeps its words, is settled with 
 
 test('K5 counter: the debt to Hesse reported as a new thread (id null, as K5a asks) is its own thread; t34.1 untouched', async () => {
     const was = before(116).threads['thread.t34.1'];
-    const { chat, r } = await replyCase(content, 116, { answer: answerWith(116, { id: null, kind: 'debt', status: 'open', text: "Muller owes forty silver to Garvin Hesse; Hesse's men will seize the mill on a third visit", who: ['npc.muller'] }) });
+    const { chat, r } = await replyCase(content, 116, { answer: answerWith(116, { id: null, kind: 'debt', status: 'open', text: "Muller owes 400 gold to Garvin Hesse; Hesse's men will seize the mill on a third visit", who: ['npc.muller'] }) });
     const s = valid(chat, content);
     const made = events(r, 'thread.set').map((e) => e.d.thread);
     assert.equal(made.length, 1);

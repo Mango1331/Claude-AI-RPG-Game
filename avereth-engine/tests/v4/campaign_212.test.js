@@ -24,7 +24,7 @@ test('a single offline campaign connects creation, guild hunts, combat, recovery
         deltas:[{seq:2,type:'person.new',ref:'Maren',name:'Maren',role:'guild clerk',desc:['guild clerk'],present:true,relevant:true,band:'SHORT',scene:HALL}]});
     const clerk = who(game,'Maren');
     assert.ok(clerk);
-    await say(game,'I pay two silver to register at the Guild.',{type:'pay',to:clerk,amount_cp:20,for:'Guild registration'});
+    await say(game,'I pay 20 gold to register at the Guild.',{type:'pay',to:clerk,amount_gold:20,for:'Guild registration'});
     await game.reply('Maren takes the fee and records the registration.');
     assert.deepEqual(events(game).filter(e => e.t === 'coin.changed').map(e => e.d.delta),[-20]);
     assert.ok(events(game).some(e => e.t === 'guild.registered'));
@@ -88,10 +88,10 @@ test('a single offline campaign connects creation, guild hunts, combat, recovery
     await say(game,'I turn in the giant rat contract.',{type:'quest.turn_in',quest:quest.id});
     await game.reply('Maren recognizes Alaric and closes the completed contract.');
     assert.equal(game.state().quests[quest.id].status,'completed');
-    const paid = sheet(game).coin_cp;
+    const paid = sheet(game).gold;
     await say(game,'I turn in the giant rat contract again.',{type:'quest.turn_in',quest:quest.id});
     await game.reply('Maren points to the closed contract.');
-    assert.equal(sheet(game).coin_cp,paid);
+    assert.equal(sheet(game).gold,paid);
 
     await walk(game,{new:'Alderwatch Smithy'},{text:'I enter the Alderwatch Smithy.',at:SMITHY,prose:'Alaric enters the Alderwatch Smithy. Tom, the smith, looks up.',
         deltas:[{seq:2,type:'person.new',ref:'Tom',name:'Tom',role:'blacksmith',desc:['blacksmith'],present:true,relevant:true,band:'SHORT',scene:SMITHY}]});
@@ -99,21 +99,21 @@ test('a single offline campaign connects creation, guild hunts, combat, recovery
     const stock = Object.values(game.state().objects).filter(o=>o.holder?.entity==='pc' && o.id.startsWith('obj.loot')).slice(0,2);
     assert.equal(stock.length,2);
     await say(game,'I lay out two pieces of loot for a price.');
-    await game.reply('Tom weighs the two pieces. “Fifty copper for the pair,” he offers.',{scene:'here',expected:{},deltas:[
-        {seq:1,type:'bid',buyer:merchant,price_cp:50,lines:stock.map(o=>({object:o.id,qty:o.qty})),said:'Fifty copper for the pair',
-            phase:'firm',condition:null,pricing:{basis:'total',quote:'Fifty copper'}},
+    await game.reply('Tom weighs the two pieces. “50 gold for the pair,” he offers.',{scene:'here',expected:{},deltas:[
+        {seq:1,type:'bid',buyer:merchant,price_gold:50,lines:stock.map(o=>({object:o.id,qty:o.qty})),said:'50 gold for the pair',
+            phase:'firm',condition:null,pricing:{basis:'total',quote:'50 gold'}},
     ]});
     const bid = offer(game,o=>o.bid && o.seller===merchant);
     assert.equal(bid?.terms,'firm');
-    const beforeSell = sheet(game).coin_cp;
+    const beforeSell = sheet(game).gold;
     await say(game,'I accept this price.',accept(bid.id));
     await game.reply('Tom counts out the agreed price.');
-    assert.equal(sheet(game).coin_cp,beforeSell+50);
+    assert.equal(sheet(game).gold,beforeSell+50);
 
     await say(game,'What staffs do you sell?');
-    const gearReply = await game.reply('Tom offers a common staff for eighty copper.',{scene:'here',expected:{},deltas:[
-        {seq:1,type:'offer',seller:merchant,lines:[{kind:'goods',service:null,what:'common staff',qty:1,price_cp:80,said:'a common staff for eighty copper',
-            phase:'firm',pricing:{basis:'total',quote:'eighty copper'},equipment:true,base:'staff',quality:'common'}]},
+    const gearReply = await game.reply('Tom offers a common staff for 80 gold.',{scene:'here',expected:{},deltas:[
+        {seq:1,type:'offer',seller:merchant,lines:[{kind:'goods',service:null,what:'common staff',qty:1,price_gold:80,said:'a common staff for 80 gold',
+            phase:'firm',pricing:{basis:'total',quote:'80 gold'},equipment:true,base:'staff',quality:'common'}]},
     ]});
     const gear = offer(game,o=>!o.bid && o.seller===merchant && o.lines.some(l=>l.profile?.kind==='gear'));
     assert.ok(gear,JSON.stringify(gearReply.record?.rejected || gearReply.record?.extraction));
@@ -127,14 +127,14 @@ test('a single offline campaign connects creation, guild hunts, combat, recovery
     assert.equal(sheet(game).inventory[oldStaff],1);
 
     await say(game,'I ask Tom what he offers for my old staff.');
-    await game.reply('Tom says, “Three copper for the old staff.”',{scene:'here',expected:{},deltas:[
-        {seq:1,type:'bid',buyer:merchant,price_cp:3,lines:[{object:`item.${oldStaff}`,qty:1}],
-            said:'Three copper for the old staff',phase:'firm',pricing:{basis:'total',quote:'Three copper'}},
+    await game.reply('Tom says, “3 gold for the old staff.”',{scene:'here',expected:{},deltas:[
+        {seq:1,type:'bid',buyer:merchant,price_gold:3,lines:[{object:`item.${oldStaff}`,qty:1}],
+            said:'3 gold for the old staff',phase:'firm',pricing:{basis:'total',quote:'3 gold'}},
     ]});
     const starterBid = offer(game,o=>o.bid && o.lines.some(l=>l.object===`item.${oldStaff}`));
     assert.ok(starterBid);
     await say(game,'I accept this price.',accept(starterBid.id));
-    await game.reply('Tom pays the three copper.');
+    await game.reply('Tom pays the 3 gold.');
     assert.equal(sheet(game).inventory[oldStaff]||0,0);
 
     const room = {new:{name:'bench',kind:'interior',parent:game.state().scene.at}};

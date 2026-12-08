@@ -81,8 +81,8 @@ test('hotfix 7.2.1: arrived at the hall, registration and the board work there',
     const g = live();
     await say(g, WALK, ...GOS);
     await g.reply(fx.messages[6].mes, LIVE_ANSWER);
-    const reg = await say(g, '*i pay the 2 silver and finish the registration*',
-        { type: 'pay', to: 'npc.clerk_alderwatch', amount_cp: 20, for: 'Guild registration fee', quote: 'i pay the 2 silver' },
+    const reg = await say(g, '*i pay the 20 gold and finish the registration*',
+        { type: 'pay', to: 'npc.clerk_alderwatch', amount_gold: 20, for: 'Guild registration fee', quote: 'i pay the 20 gold' },
         { type: 'guild.register', quote: 'finish the registration' });
     assert.deepEqual(reg.outcome.resolutions.map((r) => r.status), ['resolved', 'resolved']);
     assert.equal(g.state().guild.membership?.rank, 'Novice');
@@ -118,8 +118,8 @@ test('hotfix 7.2.1: once the engine has registered him, the story may say so (no
     const g = live();
     await say(g, WALK, ...GOS);
     await g.reply(fx.messages[6].mes, LIVE_ANSWER);
-    await say(g, '*i pay the 2 silver and finish the registration*',
-        { type: 'pay', to: 'npc.clerk_alderwatch', amount_cp: 20, for: 'Guild registration fee', quote: 'i pay the 2 silver' },
+    await say(g, '*i pay the 20 gold and finish the registration*',
+        { type: 'pay', to: 'npc.clerk_alderwatch', amount_gold: 20, for: 'Guild registration fee', quote: 'i pay the 20 gold' },
         { type: 'guild.register', quote: 'finish the registration' });
     const { record } = await g.reply('She blots the ledger. "That\'s you on the roll."', { expected: {}, deltas: [
         { seq: 1, type: 'fact', s: 'npc.clerk_alderwatch', p: 'registered_alaric', o: 'registration completed at the Alderwatch Guild hall counter' },

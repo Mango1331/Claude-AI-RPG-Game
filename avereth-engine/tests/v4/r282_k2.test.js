@@ -54,9 +54,9 @@ test('(1) E5-01/02: two USE of one fallback object use it once; a taken thing of
 const HALL = 'loc.alderwatch.guild_hall';
 const QUIET = { open: false };
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
-const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
-const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
-const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'The Miller of Alderwatch', rank: 'Novice', level: 3, qtype: 'standard', payout_cp: 90,
+const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
+const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'The Miller of Alderwatch', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 90,
     task: 'Recover brass survey seal from the collapsed tally hut.', desired_end_state: 'brass survey seal is back with its owner.',
     anchors: [{ key: 'a1', kind: 'site', name: 'the collapsed tally hut', parent: null, desc: null, scope: null }, { key: 'a2', kind: 'object', name: 'brass survey seal', desc: 'an heirloom of the family', parent: null, scope: ['a1'] }],
     objectives: [{ id: 'o1', block: 'RECOVER', anchor: 'a2' }], partial: null };
@@ -81,7 +81,7 @@ test('(2) E12-01/C.4 (P1): a foreign TAKE, another thing under the anchor or a s
     await withForce(QUIET, async () => {
         // a TAKE of a copper coin; the reply puts the seal in his hands: found where he is, never taken by that TAKE
         let { g, a2, ref, at } = await sealThere();
-        await say(g, '*I take a copper coin from the rubble*', TAKE('a copper coin'));
+        await say(g, '*I take 1 gold coin from the rubble*', TAKE('1 gold coin'));
         await g.reply('Among the rubble lies a brass survey seal.', { expected: { 1: { taken: true } }, deltas: [OBJ('brass survey seal', 'pc', { anchor: ref })] });
         let s = g.state();
         assert.equal(s.anchors[a2].bound?.self?.ref, ref, 'found and bound');
@@ -89,8 +89,8 @@ test('(2) E12-01/C.4 (P1): a foreign TAKE, another thing under the anchor or a s
 
         // the reply reports a copper coin under the seal's anchor: no binding, an ordinary coin of the story
         ({ g, a2, ref } = await sealThere());
-        await say(g, '*I take a copper coin from the rubble*', TAKE('a copper coin'));
-        await g.reply('He takes a copper coin.', { expected: { 1: { taken: true } }, deltas: [OBJ('Copper coin', 'pc', { anchor: ref })] });
+        await say(g, '*I take 1 gold coin from the rubble*', TAKE('1 gold coin'));
+        await g.reply('He takes 1 gold coin.', { expected: { 1: { taken: true } }, deltas: [OBJ('Gold coin', 'pc', { anchor: ref })] });
         s = g.state();
         assert.ok(!s.anchors[a2].bound?.self, 'until .281: the coin was bound as the brass survey seal');
         assert.ok(!s.objects[ref]);

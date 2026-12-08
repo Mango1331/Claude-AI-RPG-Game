@@ -173,7 +173,7 @@ test('Nr. 12 (B §2.5, ENT-135, ENT-147): a secret residence or occupation never
     delete here.facts['f.gr2.res'];
     here.facts['f.gr2.job'] = fact('f.gr2.job', 'occupation', 'smuggler', 'secret');
     here.scene.present.push('npc.bren');
-    here.threads.t2 = { id: 't2', kind: 'debt', status: 'open', text: 'Bren owes Alaric two silver', who: ['pc', 'npc.bren'], at: here.scene.at, since: { turn: 1, minute: 0 }, updated: { turn: 1, minute: 0 } };
+    here.threads.t2 = { id: 't2', kind: 'debt', status: 'open', text: 'Bren owes Alaric 20 gold', who: ['pc', 'npc.bren'], at: here.scene.at, since: { turn: 1, minute: 0 }, updated: { turn: 1, minute: 0 } };
     const c = hintSlot(here, content, { window: null, presentIds: ['npc.bren'], place: here.scene.at });
     assert.equal(c?.key, 'agreement:t2@open');
     assert.match(c.line, /open between Alaric and Bren, fence \[npc\.bren\]/);

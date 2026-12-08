@@ -101,10 +101,10 @@ test('the cull is a hunt: the confirmation errand is not booked, the acceptance 
     assert.ok(satchel.objectives.some((o) => o.verb === 'TALK' && /confirm receipt/.test(o.what)));
 });
 
-test('the quest note keeps the story, not "registered and active; payout 60 cp"', () => {
+test('the quest note keeps the story, not "registered and active; payout 60 gold"', () => {
     const notes = S(16).quests[Q].details.map((x) => x.note);
     assert.equal(notes.length, 2);
-    assert.ok(notes.every((n) => !/registered|active|payout|60 cp/i.test(n)), JSON.stringify(notes));
+    assert.ok(notes.every((n) => !/registered|active|payout|60 gold/i.test(n)), JSON.stringify(notes));
     assert.match(notes[0], /^Proof at turn-in: boar tusks, or Harl Cotter's own mark signing for them alive or dead\. Cotter has already gone through three adventurers this season/);
     assert.match(notes[1], /^Route: Mill Road is the south road out of Alderwatch's walled gate/);
     assert.deepEqual(at[16].rec.corrections, [], 'the contract is active now: the claim is true, nothing to correct');
@@ -133,14 +133,14 @@ test('the rest the run could not test, in a controlled continuation: tusks in ha
     await g.player('*I walk back to Alderwatch and the Guild hall*', [{ seq: 1, type: 'go', to: 'loc.alderwatch.guild_hall', quote: 'I walk back to Alderwatch and the Guild hall' }]);
     await g.reply('The walk back takes the rest of the morning.', { expected: { 1: { arrived: true, at: 'loc.alderwatch.guild_hall', with: null } }, deltas: [{ seq: 1, type: 'arrive', at: 'loc.alderwatch.guild_hall', forced_by: null, with: null }] });
     assert.equal(g.state().scene.at, 'loc.alderwatch.guild_hall');
-    const coin = g.state().entities.pc.sheet.coin_cp;
+    const coin = g.state().entities.pc.sheet.gold;
     const xp = g.state().entities.pc.sheet.xp;
     await g.player('*I put the tusks on the counter and turn the contract in*', [{ seq: 1, type: 'quest.turn_in', quest: Q, quote: 'turn the contract in' }]);
     assert.equal(g.state().quests[Q].status, 'completed');
-    assert.equal(g.state().entities.pc.sheet.coin_cp, coin + 60);
+    assert.equal(g.state().entities.pc.sheet.gold, coin + 60);
     assert.ok(g.state().entities.pc.sheet.xp > xp || g.state().entities.pc.sheet.level > 1, 'Quest XP');
-    await g.reply('The clerk counts out sixty copper.', { expected: {}, deltas: [] });
+    await g.reply('The clerk counts out 60 gold.', { expected: {}, deltas: [] });
     await g.player('*I turn the boar contract in again*', [{ seq: 1, type: 'quest.turn_in', quest: Q, quote: 'turn the boar contract in again' }]);
     assert.equal(g.state().last.outcome.resolutions[0].reason, 'already_completed');
-    assert.equal(g.state().entities.pc.sheet.coin_cp, coin + 60, 'paid once');
+    assert.equal(g.state().entities.pc.sheet.gold, coin + 60, 'paid once');
 });

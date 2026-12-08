@@ -58,14 +58,14 @@ for (const [i, f] of fixture.habitats.entries()) {
 test('original purchase: cot plus box bed is not consent for box bed plus stew', () => {
     const f = fixture.purchase;
     const offer = f.state.offers[f.command.offer];
-    assert.match(acceptanceWhy(f.command, offer, 'innkeeper', c.rules.currency), /select|goods|position|order/i);
+    assert.match(acceptanceWhy(f.command, offer, 'innkeeper'), /select|goods|position|order/i);
     const turn = playerTurnV4(f.state, c, f.input, { c: true, commands: [f.command] });
     assert.equal(turn.events.some(e => e.t === 'coin.changed' || e.t === 'service.granted'), false);
 });
 test('original purchase: correct explicit selection and unqualified deal remain valid', () => {
     const f = fixture.purchase, offer = f.state.offers[f.command.offer];
-    assert.equal(acceptanceWhy({ ...f.command, lines: ['l2', 'l4'] }, offer, 'innkeeper', c.rules.currency), null);
-    assert.equal(acceptanceWhy({ ...f.command, quote: 'Deal.', agreed_cp: null }, offer, 'innkeeper', c.rules.currency), null);
+    assert.equal(acceptanceWhy({ ...f.command, lines: ['l2', 'l4'] }, offer, 'innkeeper'), null);
+    assert.equal(acceptanceWhy({ ...f.command, quote: 'Deal.', agreed_gold: null }, offer, 'innkeeper'), null);
 });
 test('ST200 server error status text gets exactly the existing narrator retry', async () => {
     let calls = 0;
@@ -138,16 +138,16 @@ test('explicit independent parent is never silently reassigned by local scope', 
 });
 test('selected products that are explicitly excluded are refused; excluding another product is allowed', () => {
     const f = fixture.purchase, offer = f.state.offers[f.command.offer];
-    assert.match(acceptanceWhy({ ...f.command, quote: 'I take the box bed, not the cot.', lines: ['l3'], agreed_cp: null }, offer, 'innkeeper', c.rules.currency), /excluded/);
-    assert.equal(acceptanceWhy({ ...f.command, quote: 'I take the box bed, not the cot.', lines: ['l4'], agreed_cp: null }, offer, 'innkeeper', c.rules.currency), null);
+    assert.match(acceptanceWhy({ ...f.command, quote: 'I take the box bed, not the cot.', lines: ['l3'], agreed_gold: null }, offer, 'innkeeper'), /excluded/);
+    assert.equal(acceptanceWhy({ ...f.command, quote: 'I take the box bed, not the cot.', lines: ['l4'], agreed_gold: null }, offer, 'innkeeper'), null);
 });
 // Build .144 (S2): separately priced selections book their stored prices; item prices in his words are not read again
-// (the stored total is what he accepts; an explicit other total is agreed_cp and stops it)
+// (the stored total is what he accepts; an explicit other total is agreed_gold and stops it)
 test('separately priced selections book their stored prices; an explicit other total stops them', () => {
     const f = fixture.purchase, offer = f.state.offers[f.command.offer];
-    assert.equal(acceptanceWhy({ ...f.command, quote: 'I take the box bed for four copper and stew for two copper.', lines: ['l2', 'l4'] }, offer, 'innkeeper', c.rules.currency), null);
-    assert.equal(acceptanceWhy({ ...f.command, quote: 'I take the box bed for two copper and stew for four copper.', lines: ['l2', 'l4'] }, offer, 'innkeeper', c.rules.currency), null);
-    assert.ok(acceptanceWhy({ ...f.command, quote: 'I take the box bed and stew for five copper.', lines: ['l2', 'l4'], agreed_cp: 5 }, offer, 'innkeeper', c.rules.currency));
+    assert.equal(acceptanceWhy({ ...f.command, quote: 'I take the box bed for 4 gold and stew for 2 gold.', lines: ['l2', 'l4'] }, offer, 'innkeeper'), null);
+    assert.equal(acceptanceWhy({ ...f.command, quote: 'I take the box bed for 2 gold and stew for 4 gold.', lines: ['l2', 'l4'] }, offer, 'innkeeper'), null);
+    assert.ok(acceptanceWhy({ ...f.command, quote: 'I take the box bed and stew for 5 gold.', lines: ['l2', 'l4'], agreed_gold: 5 }, offer, 'innkeeper'));
 });
 for (const status of [401, 403, 404]) test(`HTTP ${status} is not made transient by a misleading message`, () => {
     assert.equal(recovery.providerResponseError(status, { error: { message: 'Internal Server Error' } }).retryable, false);

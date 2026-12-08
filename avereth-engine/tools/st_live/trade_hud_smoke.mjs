@@ -7,7 +7,7 @@ const f = JSON.parse(gunzipSync(fs.readFileSync(new URL('../../tests/v4/fixtures
 const bid = 'offer.t60.3', seller = 'npc.npchide_buyer', fixed = 'offer.smoke.fixed';
 export const tradeTurns = [
     {key:'hud207sale',player:'I sell 3 × F-Rank Risen Bones Bone',reply:f.reply,answer:f.report},
-    {key:'hud207ask',player:'Who buys Skill Stones nearby?',reply:'The buyer studies the materials. She has not paid Alaric, and he keeps hold of the Skill Stone.',answer:{expected:{1:{sold:false,price_cp:null},2:{sold:false,price_cp:null}},deltas:[]}},
+    {key:'hud207ask',player:'Who buys Skill Stones nearby?',reply:'The buyer studies the materials. She has not paid Alaric, and he keeps hold of the Skill Stone.',answer:{expected:{1:{sold:false,price_gold:null},2:{sold:false,price_gold:null}},deltas:[]}},
     {key:'hud207buy',player:'I buy 2 × Rations, 3 × Bandages',reply:'The merchant counts the rations and bandages into Alaric’s bag and receives the agreed payment.'},
 ];
 import {openPane} from './hub_helpers.mjs';
@@ -17,7 +17,7 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
     const seed=async(length=f.chat.length, campaign=f.chat)=>{
         const chat=structuredClone(campaign.slice(0,length)),m=chat.at(-1);
         if(campaign===f.chat && length===f.chat.length) m.extra.avereth.events.push({t:'offer.created',d:{offer:{id:fixed,status:'open',seller,at:'loc.alderwatch.alderwatch_market_district',lines:[
-            {id:'ration',kind:'goods',what:'Rations',qty:5,price_cp:15},{id:'bandage',kind:'goods',what:'Bandages',qty:5,price_cp:25},
+            {id:'ration',kind:'goods',what:'Rations',qty:5,price_gold:15},{id:'bandage',kind:'goods',what:'Bandages',qty:5,price_gold:25},
         ]}}});
         await page.evaluate(async msgs=>{
             const c=SillyTavern.getContext();
@@ -30,7 +30,7 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
     const world=()=>page.evaluate(async()=>{
         const {foldChat}=await import('/scripts/extensions/third-party/avereth-engine/src/host.js');
         const c=SillyTavern.getContext(), {state:s,errors}=foldChat(c.chat), u=c.chat.findLast(m=>m.is_user);
-        return {clock:s.clock.minute, services:s.services,coin:s.entities.pc.sheet.coin_cp,offers:s.offers,objects:s.objects,errors,events:u.extra.avereth?.events,
+        return {clock:s.clock.minute, services:s.services,coin:s.entities.pc.sheet.gold,offers:s.offers,objects:s.objects,errors,events:u.extra.avereth?.events,
             stats:s.entities.pc.sheet.stats,points:s.entities.pc.sheet.free_points,
             input:u.extra.avereth_action_input,applied:c.chat.at(-1).extra?.avereth?.extraction?.status};
     });
@@ -50,7 +50,7 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
     const start=await world(),n=calls.length;
     await source.selectOption(fixed);
     await panel.locator('[data-row="ration"]').fill('2');await panel.locator('[data-row="bandage"]').fill('3');
-    checks.preview21=(await panel.locator('output').innerText()).includes('21 cp');
+    checks.preview21=(await panel.locator('output').innerText()).includes('21 gold');
     checks.previewFree=JSON.stringify(await world())===JSON.stringify(start) && calls.length===n;
     await page.setViewportSize({width:390,height:844});
     const first=panel.locator('[data-row="ration"]');
@@ -75,13 +75,13 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
     await page.setViewportSize({width:1280,height:900});
     checks.noAllocationPanel=await page.locator('#avereth-assign').count()===0;
     await page.fill('#send_textarea','Only if the bandages are clean.');
-    const buy=panel.getByRole('button',{name:'Kaufen · 21 cp',exact:true});
+    const buy=panel.getByRole('button',{name:'Kaufen · 21 gold',exact:true});
     await buy.click();
     checks.conditionalTextProtected=calls.length===n && JSON.stringify(await world())===JSON.stringify(start)
         && await page.inputValue('#send_textarea')==='Only if the bandages are clean.';
     await panel.getByRole('button',{name:'Als freien Text vorbereiten',exact:true}).click();
     const freeText=await page.inputValue('#send_textarea');
-    checks.freeDraft=freeText.includes('21 cp') && freeText.endsWith('Only if the bandages are clean.') && calls.length===n;
+    checks.freeDraft=freeText.includes('21 gold') && freeText.endsWith('Only if the bandages are clean.') && calls.length===n;
     await page.fill('#send_textarea','');
     const bought=await turn(buy,true);
     const sheet = page.locator('#chat details.avereth-hud, #chat details.custom-avereth-hud');
@@ -136,7 +136,7 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
         && asked.s.offers[bid].status==='open' && JSON.stringify(asked.s.objects)===JSON.stringify(start.objects)
         && asked.s.events.filter(e=>e.t==='decision.opened').length===2;
     await seed();await source.selectOption(bid);
-    const sold=await turn(panel.getByRole('button',{name:'Verkaufen · 352 cp',exact:true}));
+    const sold=await turn(panel.getByRole('button',{name:'Verkaufen · 352 gold',exact:true}));
     checks.originalSale=sold.roles.join(',')==='narrator,extract' && sold.s.coin===472
         && sold.s.events.filter(e=>e.t==='object.moved').length===5 && sold.s.offers[bid].status==='accepted'
         && Object.values(sold.s.objects).some(o=>/skill stone/i.test(o.name) && o.holder?.entity==='pc');
@@ -146,7 +146,7 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
     await seed(13);
     const primers=panel.locator('input[data-row]');
     checks.guildSameView=await primers.count()===5 && (await source.inputValue()).includes('manuals')
-        && (await panel.innerText()).includes('Primer of Strike') && (await panel.innerText()).includes('1 for 80 cp');
+        && (await panel.innerText()).includes('Primer of Strike') && (await panel.innerText()).includes('1 for 80 gold');
     await seed(27);
     const before=await world();
     await page.fill('#send_textarea','#assign INT 3 WIL 2');
@@ -162,7 +162,7 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
         const old = await world();
         await panel.locator('[data-row="l1"]').fill('1');
         await panel.locator('[data-row="l2"]').fill('1');
-        const inn = await turn(panel.getByRole('button',{name:'Kaufen · 5 cp',exact:true}),true);
+        const inn = await turn(panel.getByRole('button',{name:'Kaufen · 5 gold',exact:true}),true);
         checks.user15Inn = inn.roles.join(',') === 'narrator,extract' && inn.s.coin === old.coin-5
             && inn.s.events.filter(e => e.t === 'transaction.completed').length === 1
             && inn.s.events.filter(e => e.t === 'service.granted').map(e=>e.d.service).join(',') === 'lodging,meal'

@@ -112,7 +112,7 @@ test('fingerprint: an unexpected change of money, quest or events inside an acce
     };
     const mutations = {
         money: ['b19-mage#20', (c) => c.events.push({ t: 'coin.changed', d: { id: 'pc', value: 999, delta: 5 } })],
-        quest: ['b19-mage#13', (c) => { c.events.find((e) => e.t === 'quest.created').d.quest.payout_cp += 1; }],
+        quest: ['b19-mage#13', (c) => { c.events.find((e) => e.t === 'quest.created').d.quest.payout_gold += 1; }],
         'quest age': ['b16-rogue-sale#5', (c) => { const q = c.events.find((e) => e.t === 'quest.created').d.quest; if (q.hunt) q.hunt.age = 'young'; else q.reward = 'other'; }],
         'event dropped': ['b19-mage#20', (c) => { c.events.splice(1, 1); }],
         'event reordered': ['b19-mage#20', (c) => { c.events.reverse(); }],

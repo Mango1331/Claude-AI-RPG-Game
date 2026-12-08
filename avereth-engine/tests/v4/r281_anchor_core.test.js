@@ -46,8 +46,8 @@ const QUIET = { open: false };
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
 const days = (g, n) => inject(g, [{ t: 'time.advanced', d: { minutes: n * 1440, why: 'test' } }]);
 const since = (g, i) => g.chat.slice(i).flatMap((m) => rec(m)?.events || []);
-const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
-const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
+const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
 
 /** The whole chat: log keys, the Prüfer from the end of the precondition, validateState at every player boundary, the fold. */
 function whole(g, label) {
@@ -132,7 +132,7 @@ test('ENT-351 (R1): a board booked for a hall the reply never reached is no know
 // ------------------------------------------------------------------------------------------------ 2. R2
 test('R2: the reducer takes only the steps of a status; a contract ends only from active; the same status again changes nothing; the Prüfer refuses any other step', () => {
     const s = emptyState();
-    const q = { id: 'quest.r2', title: 'R2 contract', kind: 'guild_contract', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, objectives: [], proof: [], status: 'listed', taker: null, history: [{ turn: 0, status: 'listed' }], details: [], notes: [], source: { branch: 'loc.alderwatch' } };
+    const q = { id: 'quest.r2', title: 'R2 contract', kind: 'guild_contract', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, objectives: [], proof: [], status: 'listed', taker: null, history: [{ turn: 0, status: 'listed' }], details: [], notes: [], source: { branch: 'loc.alderwatch' } };
     applyEvent(s, { t: 'quest.created', d: { quest: q } });
     const step = (from, to, more = {}) => applyEvent(s, { t: 'quest.status', d: { id: q.id, from, to, ...more } });
     step('listed', 'completed');
@@ -223,7 +223,7 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         // a place of the world he has not learned of (as a Guild hunting ground before its reading) and a contract
         inject(g, [
             { t: 'place.created', d: { place: { id: OW, name: 'the old workings', kind: 'site', parent: 'realm.valedorn_crown', realm: 'realm.valedorn_crown', tags: [], known: 'unknown', reports: [], by: 'guild' } } },
-            { t: 'quest.created', d: { quest: { id: Q, title: 'The Lost Survey Seal', kind: 'guild_contract', client: 'Survey Office', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 40, objectives: [], proof: [], status: 'listed', taker: null, history: [], details: [], notes: [], source: { branch: 'loc.alderwatch' } } } },
+            { t: 'quest.created', d: { quest: { id: Q, title: 'The Lost Survey Seal', kind: 'guild_contract', client: 'Survey Office', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 40, objectives: [], proof: [], status: 'listed', taker: null, history: [], details: [], notes: [], source: { branch: 'loc.alderwatch' } } } },
             { t: 'board.refreshed', d: { key: 'loc.alderwatch|Novice', branch: 'loc.alderwatch', rank: 'Novice', day: 1, listings: [Q] } },
         ]);
         let s = g.state();
@@ -397,7 +397,7 @@ test('G-K4 (TECH-18, ENT-284/295): the one mixed reading of new draws is uniform
 test('V3 and the stable exclusive key: run-time readers read the booked fields only; a contract booked without them gets them once at its booking; the exclusive key is apart from the credit of the clear', async () => {
     const g = await member();
     const s = g.state();
-    const words = { id: 'quest.old_clear', title: 'Clear the upper level', kind: 'guild_contract', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, status: 'active', taker: 'pc', history: [], details: [], notes: [], source: { branch: 'loc.alderwatch' },
+    const words = { id: 'quest.old_clear', title: 'Clear the upper level', kind: 'guild_contract', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, status: 'active', taker: 'pc', history: [], details: [], notes: [], source: { branch: 'loc.alderwatch' },
         objectives: [{ id: 'o1', verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1', status: 'open' }], proof: [] };
     // the reader itself reads no words (until .280 it read the level from them at every call)
     assert.equal(clearOf(s, words), null, 'until .280: the level read from the contract\'s words at run time');

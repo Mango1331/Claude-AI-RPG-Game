@@ -289,15 +289,15 @@ test('patch 5 (10): on an uneventful leg nobody the reply brings onto the road a
 test('patch 5 (11): the engine pays, fights, flees and turns for him never: a toll demanded on the road leaves his coin, his way and the peace as they are', async () => {
     await withRoad(100, async () => {
         const g = await onTheRoad();
-        const coin = g.state().entities.pc.sheet.coin_cp;
+        const coin = g.state().entities.pc.sheet.gold;
         await say(g, '*I continue my journey*', CONTINUE);
-        await g.reply('A bandit blocks the road: "Five silver or you turn back." Alaric pays and takes the marsh path instead.', { expected: NOT_THERE, deltas: [
+        await g.reply('A bandit blocks the road: "50 gold or you turn back." Alaric pays and takes the marsh path instead.', { expected: NOT_THERE, deltas: [
             { seq: 1, type: 'time', minutes: 90 },
             { seq: 2, type: 'person.new', ref: 'bandit', name: null, role: 'bandit', desc: ['armed bandit'], present: true, relevant: true, threat: true, at: null, band: 'SHORT' },
-            { seq: 3, type: 'memory', text: 'Alaric paid five silver to a bandit on the Blackgate road', who: ['bandit'], imp: 6 },
+            { seq: 3, type: 'memory', text: 'Alaric paid 50 gold to a bandit on the Blackgate road', who: ['bandit'], imp: 6 },
         ] });
         const s = g.state();
-        assert.equal(s.entities.pc.sheet.coin_cp, coin, 'no payment he did not make');
+        assert.equal(s.entities.pc.sheet.gold, coin, 'no payment he did not make');
         assert.equal(s.encounter, null);
         assert.equal(goal(s, 'loc.blackgate').status, 'active', 'no new route or destination');
         assert.ok(!Object.values(s.places).some((p) => /marsh/i.test(p.name)));
@@ -539,7 +539,7 @@ test('patch 5 (22): an escort is given up only by him; an interruption or a "con
 test('patch 5 (23, 24, 25): a parcel goes the whole way in his pack: no leg, interruption or wrong arrival delivers it; the hand-over does, once; the way back is no part of it', async () => {
     await withRoad(100, async () => {
         const g = await campaign();
-        const quest = { id: 'quest.parcel', title: 'Sealed Parcel to Blackgate', kind: 'guild_contract', client: 'a Blackgate clerk', rank: 'Novice', level: 1, qtype: 'standard', payout_cp: 60, reward: '60 cp',
+        const quest = { id: 'quest.parcel', title: 'Sealed Parcel to Blackgate', kind: 'guild_contract', client: 'a Blackgate clerk', rank: 'Novice', level: 1, qtype: 'standard', payout_gold: 60, reward: '60 gold',
             task: 'Carry a sealed parcel to the clerk at the Blackgate customs house.', desired_end_state: 'The sealed parcel is in the hands of the Blackgate customs clerk.',
             objectives: [{ id: 'o1', verb: 'DELIVER', what: 'sealed parcel', qty: 1, unit: 'parcel', where: 'Blackgate', status: 'open' }],
             proof: [], source: { board: 'loc.ashbridge.guild_hall', branch: 'loc.ashbridge' }, schedule: { starts_at: null, deadline: null }, status: 'active', taker: 'pc', history: [], details: [], notes: [] };
@@ -664,12 +664,12 @@ test('patch 5 (31): Patch 2 holds: a search and a destination both active make "
 test('patch 5 (32): Patch 3 holds on a multi-day journey: nothing hunted, eaten or bought for him; a night on the road heals only when he sleeps by his own decision', async () => {
     const g = await onTheRoad();
     inject(g, [{ t: 'resource.changed', d: { id: 'pc', resource: 'hp', value: 40 } }]);
-    const coin = g.state().entities.pc.sheet.coin_cp;
+    const coin = g.state().entities.pc.sheet.gold;
     await say(g, '*I continue my journey*', CONTINUE);
     const r = await g.reply('Two days of road; he snares rabbits, roasts them and sleeps under the stars.', { expected: NOT_THERE, deltas: [{ seq: 1, type: 'time', minutes: 2880 }, { seq: 2, type: 'memory', text: 'Alaric hunted rabbits on the Blackgate road and ate them', who: [], imp: 6 }, { seq: 3, type: 'recover', who: 'pc', hp: 40, sta: null }] });
     let s = g.state();
     assert.equal(s.entities.pc.sheet.hp, 40);
-    assert.equal(s.entities.pc.sheet.coin_cp, coin);
+    assert.equal(s.entities.pc.sheet.gold, coin);
     assert.ok(rejectedRules(r).includes('pc_decision'));
     assert.ok(rejectedRules(r).includes('recover'));
     await say(g, '*I sleep for 8 hours*', { type: 'activity', kind: 'sleep', what: null, minutes: 480, until: null, quote: 'I sleep for 8 hours' });

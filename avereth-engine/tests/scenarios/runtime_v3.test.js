@@ -11,7 +11,7 @@ const content = await loadContent();
 
 const ai = (mes) => ({ is_user: false, is_system: false, mes, swipe_id: 0, swipes: [mes], swipe_info: [{ extra: {} }], extra: {} });
 const user = (mes) => ({ is_user: true, is_system: false, mes, extra: {} });
-const MEGUMIN = '\n<Blocks>\n<World_State>**Loc:** somewhere</World_State>\n<Character_Sheet>HP: 71/80 | Coin: 9 Gold</Character_Sheet>\n<New_NPC name="Kest">**Background:** invented</New_NPC>\n</Blocks>';
+const MEGUMIN = '\n<Blocks>\n<World_State>**Loc:** somewhere</World_State>\n<Character_Sheet>HP: 71/80 | Coin: 900 gold</Character_Sheet>\n<New_NPC name="Kest">**Background:** invented</New_NPC>\n</Blocks>';
 
 test('prompt projection: tracker blocks leave every earlier reply, only the last exchanges stay, the saved chat is untouched', () => {
     const chat = [ai(`Greeting.${MEGUMIN}`)];
@@ -38,7 +38,7 @@ test('a new reply that still writes tracker blocks: removed from the text, never
     const r = g.reply(`A quiet road.\n<avereth>{}</avereth>${MEGUMIN}`);
     assert.equal(r.clean, 'A quiet road.');
     assert.equal(g.state.entities.pc.sheet.hp, 80);
-    assert.equal(g.state.entities.pc.sheet.coin_cp, 50);
+    assert.equal(g.state.entities.pc.sheet.gold, 50);
     assert.ok(!g.state.entities['npc.kest'], 'a dossier names no person into the world');
     assert.ok(r.corrections.some((c) => /tracker blocks .* are retired and were removed/.test(c)));
 });
@@ -60,7 +60,7 @@ test('a chat saved before Runtime V3 (replies with Megumin blocks) loads, folds 
     assert.deepEqual(validateState(state, content), []);
     // the blocks said HP 71/80 and "3 Silver"; the engine's state is its own
     assert.equal(state.entities.pc.sheet.hp, 77);
-    assert.equal(state.entities.pc.sheet.coin_cp, 30);
+    assert.equal(state.entities.pc.sheet.gold, 30);
     // a new turn under V3: the prompt copy loses the old blocks, the new reply gets the HUD
     chat.push(user(fx.turns[13].input));
     const gen = prepareGeneration(chat, content, { type: 'normal' });
@@ -104,9 +104,9 @@ test('Alaric\'s line follows the turn: checks and visible gear always, combat va
     assert.match(line, /STR 5 VIT 5 AGI 6 INT 5 PER 6 WIL 5 \| Equipped: .*Starter Shortbow.* \| Arrows 20$/);
     assert.doesNotMatch(line, /Carried|Coin|ATK|Skills/);
     g.reply({});
-    g.input('I buy bread and pay two copper.');
+    g.input('I buy bread and pay 2 gold.');
     line = g.context().text.split('\n\n')[1];
-    assert.match(line, /Carried: Small Pouch \| Coin 5 Silver/);
+    assert.match(line, /Carried: Small Pouch \| Coin 50 gold/);
     g.reply({ facts: [{ s: 'pc', p: 'guild_rank', o: 'Novice' }] });
     g.reply({ new: [{ ref: 'wolf', kind: 'creature', species: 'wolf', band: 'LONG' }] });
     g.input('I Aimed Shot the wolf');

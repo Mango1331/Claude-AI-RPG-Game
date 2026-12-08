@@ -71,7 +71,7 @@ async function sleepTillMorning(g) {
 // ------------------------------------------------------------------------------------------------ profiles
 test('9C-2b: a source profile is fixed only for a recognisable Skill Stone or manual with what the story says it teaches; nothing missing is filled in', () => {
     const p = (name, teaches, kind = 'item') => itemProfile(content, { name, kind, teaches });
-    assert.deepEqual(p('Skill Stone of Embers', STONE), { kind: 'skill_source', source: 'stone', title: 'Skill Stone', rank: 'F', fn: 'bolt', tags: [], aspects: ['Fire'], value_cp: 400 });
+    assert.deepEqual(p('Skill Stone of Embers', STONE), { kind: 'skill_source', source: 'stone', title: 'Skill Stone', rank: 'F', fn: 'bolt', tags: [], aspects: ['Fire'], value_gold: 400 });
     assert.equal(sourceText(p('Skill Stone of Embers', STONE)), 'Skill Stone · F · holds Fire bolt');
     assert.deepEqual(p('Primer of the Steady Guard', { ...PRIMER, tags: ['Defense', 'Arcane'] }, 'document').tags, ['Defense'], 'only what the technique supports');
     assert.equal(p('glowing pebble', STONE), null, 'not named as a Skill Stone');
@@ -89,7 +89,7 @@ test('9C-2b (1): a Skill Stone bought from a seller of the story yields exactly 
     person(g, 'npc.tobin', 'Tobin');
     inject(g, [{ t: 'coin.changed', d: { id: 'pc', value: 500, delta: 450, why: 'test precondition' } }]);
     await say(g, '*i ask Tobin what the glowing stone on his shelf is*');
-    await reply(g, '"A Skill Stone, holds a little fire bolt. Forty silver," Tobin says.', [{ seq: 1, type: 'offer', seller: 'npc.tobin', lines: [{ what: 'Skill Stone of Embers', kind: 'goods', service: null, qty: 1, price_cp: 400, said: 'Forty silver', effect: null, teaches: STONE }] }]);
+    await reply(g, '"A Skill Stone, holds a little fire bolt. 400 gold," Tobin says.', [{ seq: 1, type: 'offer', seller: 'npc.tobin', lines: [{ what: 'Skill Stone of Embers', kind: 'goods', service: null, qty: 1, price_gold: 400, said: '400 gold', effect: null, teaches: STONE }] }]);
     const offer = Object.values(g.state().offers).find((o) => o.seller === 'npc.tobin' && o.status === 'open');
     assert.deepEqual(offer.lines[0].profile, itemProfile(content, { name: 'Skill Stone of Embers', teaches: STONE }), 'fixed with the offer');
     await say(g, '*i buy the skill stone*', { type: 'offer.accept', offer: offer.id, lines: null, qty: null, quote: 'i buy the skill stone' });

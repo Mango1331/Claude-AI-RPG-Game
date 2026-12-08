@@ -150,7 +150,7 @@ test('8.4.1 dungeon 4: outside a Living Dungeon the story still brings creatures
 test('8.4.1 board: a clearance of a level is titled by clearing, never "Cull"; a numbered cull and other work keep their titles', () => {
     const NEED = { branch: 'loc.alderwatch', rank: 'Novice', missing: 5, day: 1, have: [], c: true };
     const listings = rec(fx.messages[9]).events.filter((e) => e.t === 'quest.created').map((e) => e.d.quest).map((q) => ({
-        title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_cp: q.payout_cp, task: q.task, desired_end_state: q.desired_end_state,
+        title: q.title, client: q.client, rank: q.rank, level: q.level, qtype: q.qtype, payout_gold: q.payout_gold, task: q.task, desired_end_state: q.desired_end_state,
         objectives: q.objectives.map(({ id, status, ...o }) => o), proof: q.proof.map(({ id, ...p }) => p),
     }));
     assert.equal(listings[0].title, 'Cull the Burial Gallery Skeletons', 'as the live board wrote it');

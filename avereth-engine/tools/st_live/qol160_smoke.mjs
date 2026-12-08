@@ -21,7 +21,7 @@ export async function qol160Smoke({ page, send, idle, calls, driver, onReload, o
     const snapshot = () => page.evaluate(async () => {
         const { foldChat } = await import('/scripts/extensions/third-party/avereth-engine/src/host.js');
         const chat = SillyTavern.getContext().chat, folded = foldChat(chat), s = folded.state, r = chat.at(-1)?.extra?.avereth;
-        return { at: s.scene.at, awareness: s.scene.awareness, concealed: s.scene.concealed, coin: s.entities.pc.sheet.coin_cp,
+        return { at: s.scene.at, awareness: s.scene.awareness, concealed: s.scene.concealed, coin: s.entities.pc.sheet.gold,
             cards: (chat.at(-1)?.extra?.display_text?.match(/class="avereth-board-card"/g) || []).length,
             context: r?.narration?.context, errors: folded.errors, extraction: r?.extraction?.status,
             boardShown: r?.events?.filter(e => e.t === 'board.shown').length || 0 };

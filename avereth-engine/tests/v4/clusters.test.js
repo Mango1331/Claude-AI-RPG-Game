@@ -55,25 +55,25 @@ test('"I\'m here to register" at the roadside is a purpose, not a registration; 
     const h = await atHall();
     await h.player('Register me, please.', [{ seq: 1, type: 'guild.register', quote: 'Register me, please.' }]);
     assert.deepEqual(statuses(h), ['pending']);
-    assert.equal(h.state().offers['offer.registration'].lines[0].price_cp, 20, 'the canon fee, not a narrated price');
+    assert.equal(h.state().offers['offer.registration'].lines[0].price_gold, 20, 'the canon fee, not a narrated price');
 });
 
-test('"Register me, here are the 2 silver" registers once, in either order: the canon fee, one payment, no "he has not agreed to pay"', async () => {
+test('"Register me, here are the 20 gold" registers once, in either order: the canon fee, one payment, no "he has not agreed to pay"', async () => {
     for (const commands of [
-        [{ seq: 1, type: 'guild.register', quote: 'Register me' }, { seq: 2, type: 'pay', to: 'npc.guild_clerk', amount_cp: 20, for: 'the fee', quote: 'here are the 2 silver' }],
-        [{ seq: 1, type: 'pay', to: 'npc.guild_clerk', amount_cp: 20, for: 'the fee', quote: 'here are the 2 silver' }, { seq: 2, type: 'guild.register', quote: 'register me' }],
+        [{ seq: 1, type: 'guild.register', quote: 'Register me' }, { seq: 2, type: 'pay', to: 'npc.guild_clerk', amount_gold: 20, for: 'the fee', quote: 'here are the 20 gold' }],
+        [{ seq: 1, type: 'pay', to: 'npc.guild_clerk', amount_gold: 20, for: 'the fee', quote: 'here are the 20 gold' }, { seq: 2, type: 'guild.register', quote: 'register me' }],
     ]) {
         const g = await atHall();
-        const coin = g.state().entities.pc.sheet.coin_cp;
-        const p = await g.player('Register me, please; here are the 2 silver.', commands);
+        const coin = g.state().entities.pc.sheet.gold;
+        const p = await g.player('Register me, please; here are the 20 gold.', commands);
         const s = g.state();
         assert.deepEqual(statuses(g), ['resolved', 'resolved']);
         assert.equal(s.guild.membership?.rank, 'Novice');
-        assert.equal(s.entities.pc.sheet.coin_cp, coin - 20, 'one payment of the canon fee');
+        assert.equal(s.entities.pc.sheet.gold, coin - 20, 'one payment of the canon fee');
         assert.equal(s.offers['offer.registration'].status, 'accepted');
         assert.deepEqual(s.decisions, []);
         assert.doesNotMatch(p.context.text, /has not agreed to pay|REGISTERS — pending/);
-        assert.match(p.context.text, /PAYS — the Guild registration fee, 20 cp: registered/);
+        assert.match(p.context.text, /PAYS — the Guild registration fee, 20 gold: registered/);
         assert.deepEqual(validateState(s, content), []);
     }
 });
@@ -132,15 +132,15 @@ test('reading the board shows exactly the canonical listings; the narrator is to
     // which is refused since 4.0.9 (first display), so all five are still listed; lines are title-first since 4.0.8
     const listed = Object.values(g.state().quests).filter((q) => q.status === 'listed');
     assert.equal(listed.length, 5);
-    for (const q of listed) assert.ok(line.split('\n').some((l) => l.startsWith(`**${q.title}**`) && l.includes(`reward: ${q.payout_cp} cp`)), q.title);
+    for (const q of listed) assert.ok(line.split('\n').some((l) => l.startsWith(`**${q.title}**`) && l.includes(`reward: ${q.payout_gold} gold`)), q.title);
     assert.equal(line.split('\n').filter((l) => l.startsWith('**')).length, 5, 'no other listing');
 });
 
 test('the Guild\'s fee is no ordinary offer; the reeve paying the Guild reward is refused and corrected (firewall)', async () => {
     const g = await atHall();
     await g.player('Register me, please.', [{ seq: 1, type: 'guild.register', quote: 'Register me, please.' }]);
-    const r = await g.reply('"Two silver," the clerk says. "The plate is included."', fill({ expected: {}, deltas: [
-        { seq: 1, type: 'offer', seller: 'npc.guild_clerk', lines: [{ what: 'Guild registration with plate', kind: 'service', service: 'other', qty: 1, price_cp: 20 }] },
+    const r = await g.reply('"20 gold," the clerk says. "The plate is included."', fill({ expected: {}, deltas: [
+        { seq: 1, type: 'offer', seller: 'npc.guild_clerk', lines: [{ what: 'Guild registration with plate', kind: 'service', service: 'other', qty: 1, price_gold: 20 }] },
     ] }));
     assert.deepEqual(r.record.rejected.map((x) => x.rule), ['guild_canon_price']);
     assert.deepEqual(Object.values(g.state().offers).map((o) => o.id), ['offer.registration'], 'only the engine\'s canon offer');
@@ -148,68 +148,68 @@ test('the Guild\'s fee is no ordinary offer; the reeve paying the Guild reward i
     const h = await atHall({ register: true });
     const escort = h.ids.get('quest.millers_run_escort');
     await h.player("*I take the Miller's Run slip and have it logged*", [{ seq: 1, type: 'quest.accept', quest: escort, quote: "I take the Miller's Run slip and have it logged" }]);
-    const coin = h.state().entities.pc.sheet.coin_cp;
-    const p = await h.reply('An old miller presses eight silver into his hand for the escort.', fill({ expected: {}, deltas: [
+    const coin = h.state().entities.pc.sheet.gold;
+    const p = await h.reply('An old miller presses 80 gold into his hand for the escort.', fill({ expected: {}, deltas: [
         { seq: 1, type: 'person.new', ref: 'miller', name: 'Harrow', role: 'miller', desc: ['old'], present: true, at: null },
-        { seq: 2, type: 'coin.gift', from: 'miller', cp: 80, why: "payment for the Miller's Run escort" },
+        { seq: 2, type: 'coin.gift', from: 'miller', gold: 80, why: "payment for the Miller's Run escort" },
     ] }));
     assert.deepEqual(p.record.rejected.map((x) => x.rule), ['guild_payout']);
-    assert.equal(h.state().entities.pc.sheet.coin_cp, coin, 'no coin changed hands');
+    assert.equal(h.state().entities.pc.sheet.gold, coin, 'no coin changed hands');
     assert.ok(p.record.corrections.some((c) => /paid only by the Guild/.test(c)));
 });
 
 test('a purchase or payment the reply has Alaric make without his agreement is overreach: not applied, corrected, shown', async () => {
     const g = await atHall({ register: true });
     await g.player('*i ask the woman behind the bar what a meal costs*', []);
-    const coin = g.state().entities.pc.sheet.coin_cp;
-    await g.reply('"Two copper," she says, and pushes a bowl at him. He eats.', fill({ expected: {}, deltas: [
+    const coin = g.state().entities.pc.sheet.gold;
+    await g.reply('"2 gold," she says, and pushes a bowl at him. He eats.', fill({ expected: {}, deltas: [
         { seq: 1, type: 'person.new', ref: 'barwoman', name: null, role: 'woman behind the bar', desc: ['broad'], present: true, at: null },
-        { seq: 2, type: 'offer', seller: 'barwoman', lines: [{ what: 'bowl of stew', kind: 'goods', service: 'meal', qty: 1, price_cp: 2 }] },
+        { seq: 2, type: 'offer', seller: 'barwoman', lines: [{ what: 'bowl of stew', kind: 'goods', service: 'meal', qty: 1, price_gold: 2 }] },
         { seq: 3, type: 'overreach', kind: 'purchase', what: 'ate the stew without agreeing to buy it' },
     ] }));
-    assert.equal(g.state().entities.pc.sheet.coin_cp, coin);
+    assert.equal(g.state().entities.pc.sheet.gold, coin);
     // expected: taken_anyway on an open purchase decision
-    await g.player('I want a bath.', [{ seq: 1, type: 'buy', what: 'a bath', from: null, qty: null, max_cp: null, any_price: false, quote: 'I want a bath.' }]);
+    await g.player('I want a bath.', [{ seq: 1, type: 'buy', what: 'a bath', from: null, qty: null, max_gold: null, any_price: false, quote: 'I want a bath.' }]);
     assert.deepEqual(statuses(g), ['pending']);
     const r = await g.reply('He sinks into the tub she fills.', fill({ expected: { 1: { priced: false, taken_anyway: true } }, deltas: [] }));
     assert.ok(r.record.system.some((x) => x.startsWith('NOT APPLIED')));
     assert.ok(r.record.corrections.some((c) => /had Alaric decide something/.test(c)));
-    assert.equal(g.state().entities.pc.sheet.coin_cp, coin);
+    assert.equal(g.state().entities.pc.sheet.gold, coin);
 });
 
-test('a purchase agreed in advance ("if it\'s no more than 6 copper") is booked when the seller names a price within it', async () => {
+test('a purchase agreed in advance ("if it\'s no more than 6 gold") is booked when the seller names a price within it', async () => {
     const g = await atHall({ register: true });
-    await g.player("I'll take a bed if it's no more than 6 copper.", [{ seq: 1, type: 'buy', what: 'a bed for the night', from: null, qty: null, max_cp: 6, any_price: false, quote: "I'll take a bed if it's no more than 6 copper" }]);
+    await g.player("I'll take a bed if it's no more than 6 gold.", [{ seq: 1, type: 'buy', what: 'a bed for the night', from: null, qty: null, max_gold: 6, any_price: false, quote: "I'll take a bed if it's no more than 6 gold" }]);
     assert.deepEqual(statuses(g), ['conditional']);
-    const coin = g.state().entities.pc.sheet.coin_cp;
-    await g.reply('"A bed? Four copper," says the clerk.', fill({ expected: { 1: { priced: true, taken_anyway: false } }, deltas: [
-        { seq: 1, type: 'offer', seller: 'npc.guild_clerk', lines: [{ what: 'bed in the Guild dormitory', kind: 'service', service: 'lodging', qty: 1, price_cp: 4, said: 'Four copper' }] },
+    const coin = g.state().entities.pc.sheet.gold;
+    await g.reply('"A bed? 4 gold," says the clerk.', fill({ expected: { 1: { priced: true, taken_anyway: false } }, deltas: [
+        { seq: 1, type: 'offer', seller: 'npc.guild_clerk', lines: [{ what: 'bed in the Guild dormitory', kind: 'service', service: 'lodging', qty: 1, price_gold: 4, said: '4 gold' }] },
     ] }));
     const s = g.state();
-    assert.equal(s.entities.pc.sheet.coin_cp, coin - 4);
+    assert.equal(s.entities.pc.sheet.gold, coin - 4);
     assert.ok((s.services || []).some((x) => x.service === 'lodging'));
     assert.deepEqual(s.decisions, []);
 });
 
 test('a sale with a lowest price is booked when the buyer pays at least that; a sale no price was agreed for is overreach', async () => {
     const g = await atHall();
-    await g.player("I'll sell you my pouch, not under 3 copper.", [{ seq: 1, type: 'sell', object: 'item.small_pouch', qty: null, to: 'npc.guild_clerk', min_cp: 3, quote: "I'll sell you my pouch, not under 3 copper." }]);
+    await g.player("I'll sell you my pouch, not under 3 gold.", [{ seq: 1, type: 'sell', object: 'item.small_pouch', qty: null, to: 'npc.guild_clerk', min_gold: 3, quote: "I'll sell you my pouch, not under 3 gold." }]);
     assert.deepEqual(statuses(g), ['conditional']);
-    const coin = g.state().entities.pc.sheet.coin_cp;
-    const r = await g.reply('"Three copper, then," says the clerk, and counts it out.', fill({ expected: { 1: { sold: true, price_cp: 3 } }, deltas: [] }));
+    const coin = g.state().entities.pc.sheet.gold;
+    const r = await g.reply('"3 gold, then," says the clerk, and counts it out.', fill({ expected: { 1: { sold: true, price_gold: 3 } }, deltas: [] }));
     assert.equal(r.record.extraction.status, 'applied', 'the extractor can answer a sale (delta-0.3)');
     let s = g.state();
-    assert.equal(s.entities.pc.sheet.coin_cp, coin + 3);
+    assert.equal(s.entities.pc.sheet.gold, coin + 3);
     assert.ok(!s.entities.pc.sheet.inventory.small_pouch, 'the pouch is gone');
     assert.deepEqual(s.decisions, []);
     const h = await atHall();
-    await h.player('I want to sell my pouch.', [{ seq: 1, type: 'sell', object: 'item.small_pouch', qty: null, to: null, min_cp: null, quote: 'I want to sell my pouch.' }]);
+    await h.player('I want to sell my pouch.', [{ seq: 1, type: 'sell', object: 'item.small_pouch', qty: null, to: null, min_gold: null, quote: 'I want to sell my pouch.' }]);
     assert.deepEqual(statuses(h), ['pending']);
-    const before = h.state().entities.pc.sheet.coin_cp;
-    const x = await h.reply('The clerk pays him two copper for it without a word.', fill({ expected: { 1: { sold: true, price_cp: 2 } }, deltas: [] }));
+    const before = h.state().entities.pc.sheet.gold;
+    const x = await h.reply('The clerk pays him 2 gold for it without a word.', fill({ expected: { 1: { sold: true, price_gold: 2 } }, deltas: [] }));
     assert.ok(x.record.system.some((l) => l.startsWith('NOT APPLIED')), 'shown as not applied');
     s = h.state();
-    assert.equal(s.entities.pc.sheet.coin_cp, before);
+    assert.equal(s.entities.pc.sheet.gold, before);
     assert.equal(s.entities.pc.sheet.inventory.small_pouch, 1);
     assert.deepEqual(validateState(s, content), []);
 });

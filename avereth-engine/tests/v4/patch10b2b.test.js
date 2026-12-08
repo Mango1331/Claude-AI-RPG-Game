@@ -20,7 +20,7 @@ function scene() {
     s.scene.at = 'depot'; s.scene.present = ['pc', 'npc.clerk', 'npc.visitor'];
     s.entities['npc.clerk'] = { id: 'npc.clerk', kind: 'npc', name: 'Brenna', descriptors: ['clerk'], status: 'alive', at: 'depot' };
     s.entities['npc.visitor'] = { id: 'npc.visitor', kind: 'npc', name: 'Vera', descriptors: ['traveler'], status: 'alive', at: 'depot' };
-    s.quests.q = { id: 'q', title: 'Tonic delivery', kind: 'guild_contract', status: 'active', task: 'Deliver tonic crates to the clerk at Quarry Depot.', desired_end_state: 'Tonic crates left with the clerk at Quarry Depot.', objectives: [{ id: 'o1', verb: 'DELIVER', what: 'tonic crates', qty: 2, where: 'Quarry Depot clerk' }], proof: [], notes: [], details: [], history: [], payout_cp: 40, level: 1, rank: 'Novice' };
+    s.quests.q = { id: 'q', title: 'Tonic delivery', kind: 'guild_contract', status: 'active', task: 'Deliver tonic crates to the clerk at Quarry Depot.', desired_end_state: 'Tonic crates left with the clerk at Quarry Depot.', objectives: [{ id: 'o1', verb: 'DELIVER', what: 'tonic crates', qty: 2, where: 'Quarry Depot clerk' }], proof: [], notes: [], details: [], history: [], payout_gold: 40, level: 1, rank: 'Novice' };
     s.objects.cargo = { id: 'cargo', name: 'tonic crates', qty: 2, holder: { entity: 'pc' }, for_quests: ['q'], marks: [] };
     return s;
 }
@@ -43,9 +43,9 @@ test('F60-1 left with a clerk never authorises a floor drop anywhere inside the 
     assert.equal(total(s), 0);
     s.quests.q.ready = true;
     assert.equal(contractReady(s, content, s.quests.q, { c: true }).ok, false);
-    const coin = s.entities.pc.sheet.coin_cp;
+    const coin = s.entities.pc.sheet.gold;
     completeContract(s, content, s.quests.q, e => applyEvent(s, e), { c: true });
-    assert.equal(s.entities.pc.sheet.coin_cp, coin);
+    assert.equal(s.entities.pc.sheet.gold, coin);
 });
 test('F60-1 a named receiving place permits a drop only in that established place', () => {
     for (const [at, expected] of [['shed', 2], ['office', 0], ['depot', 0]]) {
@@ -99,11 +99,11 @@ test('F60-3 Run 4 original E23 physical ledger handover to the present priory br
     const q = Object.values(s.quests).find(q => q.status === 'active' && q.title.includes('Sealed Ledger'));
     assert.equal(q.deliveries?.length, 1);
     assert.equal(contractReady(s, content, q, { c: true }).ok, true);
-    const before = s.entities.pc.sheet.coin_cp;
+    const before = s.entities.pc.sheet.gold;
     run(s, [{ seq: 1, type: 'go', to: 'loc.alderwatch.guild_hall', quote: 'I return to the Guild.' }], 40);
     s.scene.at = 'loc.alderwatch.guild_hall';
     completeContract(s, content, q, e => applyEvent(s, e), { c: true });
-    assert.equal(s.entities.pc.sheet.coin_cp - before, 40);
+    assert.equal(s.entities.pc.sheet.gold - before, 40);
     assert.equal(q.status, 'completed');
 });
 test('F60-3 Run 4 E49 medicine remains deliverable and pays only once', () => {
@@ -113,11 +113,11 @@ test('F60-3 Run 4 E49 medicine remains deliverable and pays only once', () => {
     assert.equal(q.deliveries?.length, 1);
     assert.equal(contractReady(s, content, q, { c: true }).ok, true);
     s.scene.at = 'loc.alderwatch.guild_hall';
-    const coin = s.entities.pc.sheet.coin_cp;
+    const coin = s.entities.pc.sheet.gold;
     const turnIn = { seq: 1, type: 'quest.turn_in', quest: q.id, quote: 'I turn in the medicine contract.' };
     run(s, [turnIn], 54);
     run(s, [turnIn], 55);
-    assert.equal(s.entities.pc.sheet.coin_cp - coin, 40);
+    assert.equal(s.entities.pc.sheet.gold - coin, 40);
 });
 test('F60-3 institution representatives require a fitting role; named recipients stay exclusive', () => {
     for (const kind of ['visitor', 'named', 'absent', 'dead']) {
@@ -143,7 +143,7 @@ test('F60-3 an explicit recipient role is not replaced by another institutional 
     run(s, [c]); assert.equal(q.deliveries?.length || 0, 0);
 });
 
-const listing = what => ({ title: 'Courier test', client: 'Brenna', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 40, task: `Deliver ${what} to Brenna at Quarry Depot.`, desired_end_state: `${what} reaches Brenna at Quarry Depot.`, objectives: [{ verb: 'DELIVER', what, qty: 1, unit: null, where: 'Brenna at Quarry Depot' }], proof: [] });
+const listing = what => ({ title: 'Courier test', client: 'Brenna', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 40, task: `Deliver ${what} to Brenna at Quarry Depot.`, desired_end_state: `${what} reaches Brenna at Quarry Depot.`, objectives: [{ verb: 'DELIVER', what, qty: 1, unit: null, where: 'Brenna at Quarry Depot' }], proof: [] });
 const board = (s, what) => parseBoard(JSON.stringify({ listings: [listing(what)] }), content, { c: true, rank: 'Novice', missing: 1, branch: s.scene.location, have: [] }, s);
 test('F60-4 unsupported spoken warning is refused at board validation; a written warning is physical', () => {
     const s = scene();

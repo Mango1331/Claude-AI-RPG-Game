@@ -45,7 +45,7 @@ test('F4a Stufe 2: every class of double booking is found, also in records witho
         ['encounter ended twice', plus(31, event(29, 'encounter.ended')), /encounter enc\.t12 ended twice/],
         ['loot twice', plus(31, event(29, 'entity.updated', (e) => e.d.set?.looted)), /looted twice \(first at user22#29\)/],
         ['career source twice', plus(31, event(29, 'career.recorded')), /career source fight:enc\.t12 recorded twice/],
-        ['party claim paid beyond its amount', plus(LATE, { t: 'party.claim', d: { ...event(53, 'party.claim', (e) => e.d.paid === 80).d, paid: 95, previous: 2 } }), /party claim quest\.clear_mossback_warrens_level_1\/npc\.dole paid 95 of 80 cp/],
+        ['party claim paid beyond its amount', plus(LATE, { t: 'party.claim', d: { ...event(53, 'party.claim', (e) => e.d.paid === 80).d, paid: 95, previous: 2 } }), /party claim quest\.clear_mossback_warrens_level_1\/npc\.dole paid 95 of 80 gold/],
     ];
     // a record copied whole into a new message (no dice in it: only its keys can tell)
     const copy = structuredClone(u22);
@@ -61,9 +61,9 @@ test('F4a Stufe 2: every class of double booking is found, also in records witho
     // a gift booked again after more than six later credits: the state's credit window no longer knows it (src/v4/domain.js
     // keeps six), the log does
     const gifts = structuredClone(u22);
-    let coin = foldChat(u22).state.entities.pc.sheet.coin_cp;
-    const credit = (cp, d = {}) => [{ t: 'coin.changed', d: { id: 'pc', value: (coin += cp), delta: cp, why: 'test' } }, { t: 'transaction.completed', d: { to: 'pc', from: 'npc.dole', cp, at: 'loc.ashbridge', ...d } }];
-    const gift = { id: 'gift.t40.0badc0de', said: 'five copper for the road', why: 'thanks' };
+    let coin = foldChat(u22).state.entities.pc.sheet.gold;
+    const credit = (gold, d = {}) => [{ t: 'coin.changed', d: { id: 'pc', value: (coin += gold), delta: gold, why: 'test' } }, { t: 'transaction.completed', d: { to: 'pc', from: 'npc.dole', gold, at: 'loc.ashbridge', ...d } }];
+    const gift = { id: 'gift.t40.0badc0de', said: '5 gold for the road', why: 'thanks' };
     gifts.push(player('*i take the coins dole offers*', credit(5, { gift })));
     for (let n = 0; n < 7; n++) gifts.push(player(`*i sell a pelt ${n}*`, credit(1, { for: `pelt ${n}` })));
     assert.ok(!foldChat(gifts).state.credits.some((c) => c.gift?.id === gift.id), 'the credit window has forgotten the gift');

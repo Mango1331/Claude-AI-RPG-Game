@@ -15,7 +15,7 @@
 //  - Learning (Etappe 7, ENT-356): only a bare "I keep training" (no learn, teacher, material, what) goes on with the
 //    open goal; an activity with a thing of its own is the ordinary activity (commands.js activity).
 //  - Coin reader (ENT-359): a trailing "and a half" is the coin's only where it ends the coin's phrase; before a word it
-//    goes on to ("a half loaf", "a half dozen eggs") the amount stays exact without it (src/economy.js coinEvidence).
+//    goes on to ("a half loaf", "a half dozen eggs") the amount stays exact without it (src/economy.js goldEvidence).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -29,7 +29,7 @@ import { guardContext, buildCatalog } from '../../src/v4/catalog.js';
 import { bookSale } from '../../src/v4/trade.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { foldChat } from '../../src/host.js';
-import { coinEvidence } from '../../src/economy.js';
+import { goldEvidence } from '../../src/economy.js';
 import { moneyLiteral } from '../../src/v4/finance_evidence.js';
 import { validateState } from '../../src/validate.js';
 import { applyWorldLegacy } from './finance_legacy.js';
@@ -56,22 +56,22 @@ const reported = (s, ctx, message) => {
 // ------------------------------------------------------------------------------------------------ ENT-358
 test('GR1 ENT-358: the USE after his TAKE uses what that TAKE got him, never what a purchase of the reply handed him', () => {
     const run = (want) => {
-        const s = clone(T50.state); s.entities.pc.sheet.coin_cp = 200;
+        const s = clone(T50.state); s.entities.pc.sheet.gold = 200;
         object(s, 'obj.gr1.loaf', 'loaf of bread', { loc: s.scene.at }); // a ware lying on Tam's crate
         s.turn += 1;
-        const message = `I buy the loaf of bread for at most four copper. I take ${want === 'apple' ? 'an apple from the bowl' : 'the loaf'} and eat it.`;
+        const message = `I buy the loaf of bread for at most 4 gold. I take ${want === 'apple' ? 'an apple from the bowl' : 'the loaf'} and eat it.`;
         const { ctx } = turn(s, message, [
-            { seq: 1, type: 'buy', what: 'loaf of bread', from: TAM, qty: null, max_cp: 4, any_price: false, quote: 'I buy the loaf of bread for at most four copper', price_evidence: { basis: 'total', quote: 'four copper', currency_quote: null } },
+            { seq: 1, type: 'buy', what: 'loaf of bread', from: TAM, qty: null, max_gold: 4, any_price: false, quote: 'I buy the loaf of bread for at most 4 gold', price_evidence: { basis: 'total', quote: '4 gold' } },
             { seq: 2, type: 'take', object: { new: want }, qty: null, quote: `I take ${want === 'apple' ? 'an apple from the bowl' : 'the loaf'}` },
             { seq: 3, type: 'use', object: { new: want }, qty: null, quote: 'and eat it' },
         ]);
         assert.deepEqual(ctx.resolutions.map((r) => r.status), ['conditional', 'authorized', 'conditional']);
         reported(s, ctx, message);
-        const prose = `Tam taps the loaf on the crate. "Two copper for the loaf of bread." Alaric takes ${want === 'apple' ? 'an apple from the bowl' : 'the loaf'} and bites into it.`;
+        const prose = `Tam taps the loaf on the crate. "2 gold for the loaf of bread." Alaric takes ${want === 'apple' ? 'an apple from the bowl' : 'the loaf'} and bites into it.`;
         // the test-mode Decision Ownership check (tests/helpers.js) has no gate yet for an offer that books a ware lying at
         // the place (holder loc), on HEAD as now; the product runs without it. Off for this one reply, as in the review probe
         assertOwnership(false);
-        try { return applyWorld(clone(s), content, { scene: 'here', expected: { 2: { taken: true } }, deltas: [{ seq: 1, type: 'offer', seller: TAM, lines: [{ what: 'loaf of bread', kind: 'goods', service: null, qty: 1, price_cp: 2, said: 'Two copper for the loaf of bread', phase: 'firm', condition: null, pricing: { basis: 'total', quote: 'Two copper', currency_quote: null }, equipment: false }] }] }, { msg: 700, prose }); } finally { assertOwnership(true); }
+        try { return applyWorld(clone(s), content, { scene: 'here', expected: { 2: { taken: true } }, deltas: [{ seq: 1, type: 'offer', seller: TAM, lines: [{ what: 'loaf of bread', kind: 'goods', service: null, qty: 1, price_gold: 2, said: '2 gold for the loaf of bread', phase: 'firm', condition: null, pricing: { basis: 'total', quote: '2 gold' }, equipment: false }] }] }, { msg: 700, prose }); } finally { assertOwnership(true); }
     };
     // until GR1: the bought loaf (holder loc before the purchase) was taken for the TAKE's thing and eaten; no apple existed
     let w = run('apple');
@@ -102,10 +102,10 @@ test('GR1 ENT-355: a companion whose purse is not booked is no trader of the sto
     };
     const buy = (sheet) => {
         const s0 = base(sheet);
-        const w = applyWorld(clone(s0), content, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: DOLE, lines: [{ what: 'whetstone', kind: 'goods', service: null, qty: 1, price_cp: 5, said: 'Five copper for the whetstone', phase: 'firm', condition: null, pricing: { basis: 'total', quote: 'Five copper', currency_quote: null }, equipment: false }] }] }, { msg: 900, prose: 'Dole holds out a spare whetstone. "Five copper for the whetstone."' });
+        const w = applyWorld(clone(s0), content, { scene: 'here', expected: {}, deltas: [{ seq: 1, type: 'offer', seller: DOLE, lines: [{ what: 'whetstone', kind: 'goods', service: null, qty: 1, price_gold: 5, said: '5 gold for the whetstone', phase: 'firm', condition: null, pricing: { basis: 'total', quote: '5 gold' }, equipment: false }] }] }, { msg: 900, prose: 'Dole holds out a spare whetstone. "5 gold for the whetstone."' });
         const s = w.state; s.turn += 1;
         const o = Object.values(s.offers).find((x) => !x.bid && x.status === 'open' && x.seller === DOLE);
-        const coin = s.entities.pc.sheet.coin_cp;
+        const coin = s.entities.pc.sheet.gold;
         const r = turn(s, 'Deal.', [{ seq: 1, type: 'offer.accept', offer: o.id, lines: ['l1'], qty: null, quote: 'Deal.' }]);
         return { s, r, coin };
     };
@@ -113,13 +113,13 @@ test('GR1 ENT-355: a companion whose purse is not booked is no trader of the sto
     const { s, r, coin } = buy(false);
     assert.equal(r.ctx.resolutions[0].status, 'refused', 'until GR1: the purchase from a companion without a purse was booked');
     assert.match(r.ctx.actions[0], /NOT BOUGHT — Dole Merrow has no purse of their own on record\. Nothing changes hands\./);
-    assert.equal(s.entities.pc.sheet.coin_cp, coin);
+    assert.equal(s.entities.pc.sheet.gold, coin);
     assert.ok(!r.events.some((e) => ['coin.changed', 'object.created', 'transaction.completed', 'item.changed'].includes(e.t)));
     // ... and no sale to them: coin made from nothing for Alaric
     const sold = clone(s);
     object(sold, 'obj.gr1.pelt', 'wolf pelt', { entity: 'pc' });
     const events = [];
-    const booked = bookSale(sold, (e) => { events.push(e); applyEvent(sold, e); }, { ref: 'obj.gr1.pelt', units: 1, buyer: DOLE, cp: 4, what: 'wolf pelt' });
+    const booked = bookSale(sold, (e) => { events.push(e); applyEvent(sold, e); }, { ref: 'obj.gr1.pelt', units: 1, buyer: DOLE, gold: 4, what: 'wolf pelt' });
     assert.match(booked.error || '', /no purse of their own/, 'until GR1: a companion without a purse paid him from nothing');
     assert.deepEqual(events, []);
     // protection: a companion with a purse is checked against what they actually carry, as before
@@ -133,43 +133,43 @@ test('GR1 ENT-360/361: a buy at the destination of a GO of the same message bind
     const clerk = 'npc.npclodging_clerk', at = 'loc.alderwatch.test_inn';
     const destination = (text, buy, price) => {
         const s = applyWorldLegacy(clone(f.purchase.state), content, clone(f.purchase.answers[0]), { msg: f.purchase.i, prose: f.purchase.prose }).state;
-        s.offers = {}; s.entities.pc.sheet.coin_cp = 200;
+        s.offers = {}; s.entities.pc.sheet.gold = 200;
         s.places[at] = { id: at, name: 'Test Inn', kind: 'site', parent: 'loc.alderwatch', realm: 'realm.valedorn_crown', tags: [] };
         const p = playerTurnV4(s, content, text, { c: true, msg: 500, commands: [{ seq: 1, type: 'go', to: at, quote: 'I go to the Test Inn' }, { seq: 2, type: 'buy', what: 'a corner room', from: clerk, ...buy }] });
-        const offer = { seq: 3, type: 'offer', seller: clerk, scene: at, lines: [{ what: 'a corner room', kind: 'service', service: 'lodging', qty: buy.qty || 1, price_cp: price, said: `The innkeeper offers a corner room for ${price} copper.`, equipment: false }] };
-        const r = applyWorldLegacy(clone(p.state), content, { scene: at, expected: { 1: { arrived: true, at, with: [] }, 2: { priced: true, taken_anyway: false } }, deltas: [{ seq: 1, type: 'arrive', at, with: [], forced_by: null }, { seq: 2, type: 'enter', who: clerk, scene: at }, offer] }, { msg: 502, prose: `The innkeeper offers a corner room for ${price} copper.` });
+        const offer = { seq: 3, type: 'offer', seller: clerk, scene: at, lines: [{ what: 'a corner room', kind: 'service', service: 'lodging', qty: buy.qty || 1, price_gold: price, said: `The innkeeper offers a corner room for ${price} gold.`, equipment: false }] };
+        const r = applyWorldLegacy(clone(p.state), content, { scene: at, expected: { 1: { arrived: true, at, with: [] }, 2: { priced: true, taken_anyway: false } }, deltas: [{ seq: 1, type: 'arrive', at, with: [], forced_by: null }, { seq: 2, type: 'enter', who: clerk, scene: at }, offer] }, { msg: 502, prose: `The innkeeper offers a corner room for ${price} gold.` });
         return { p, r };
     };
     // until GR1: a limit of 500 cp his words ("fifty copper") do not carry opened a decision of 500 cp; 60 cp were paid
-    let { p, r } = destination('I go to the Test Inn and take a corner room for at most fifty copper.',
-        { max_cp: 500, any_price: false, quote: 'take a corner room for at most fifty copper', price_evidence: { basis: 'total', quote: 'fifty copper', currency_quote: null } }, 60);
+    let { p, r } = destination('I go to the Test Inn and take a corner room for at most 50 gold.',
+        { max_gold: 500, any_price: false, quote: 'take a corner room for at most 50 gold', price_evidence: { basis: 'total', quote: '50 gold' } }, 60);
     const res = p.state.last.outcome.resolutions.find((x) => x.seq === 2);
-    assert.equal(res.status, 'pending', 'until GR1: BUYS AT DESTINATION within 500 cp');
+    assert.equal(res.status, 'pending', 'until GR1: BUYS AT DESTINATION within 500 gold');
     assert.equal(res.reason, 'limit not proven');
     assert.ok(!p.state.decisions.some((d) => d.kind === 'purchase'), 'no consent in advance');
-    assert.ok(!r.events.some((e) => e.t === 'transaction.completed'), 'until GR1: 60 cp paid against his "fifty copper"');
-    assert.equal(r.state.entities.pc.sheet.coin_cp, p.state.entities.pc.sheet.coin_cp);
+    assert.ok(!r.events.some((e) => e.t === 'transaction.completed'), 'until GR1: 60 cp paid against his "50 gold"');
+    assert.equal(r.state.entities.pc.sheet.gold, p.state.entities.pc.sheet.gold);
     // a price per unit for several units is no total, at the destination as here
-    ({ p, r } = destination('I go to the Test Inn and take two corner rooms, at most ten copper each.',
-        { qty: 2, max_cp: 20, any_price: false, quote: 'take two corner rooms, at most ten copper each', price_evidence: { basis: 'unit', quote: 'ten copper', currency_quote: null } }, 20));
+    ({ p, r } = destination('I go to the Test Inn and take two corner rooms, at most 10 gold each.',
+        { qty: 2, max_gold: 20, any_price: false, quote: 'take two corner rooms, at most 10 gold each', price_evidence: { basis: 'unit', quote: '10 gold' } }, 20));
     assert.equal(p.state.last.outcome.resolutions.find((x) => x.seq === 2).status, 'clarify');
     assert.ok(!p.state.decisions.some((d) => d.kind === 'purchase'));
     assert.ok(!r.events.some((e) => e.t === 'transaction.completed'));
     // protection: a limit his words carry is his consent at the destination, booked once after the arrival
-    ({ p, r } = destination('I go to the Test Inn and take a corner room for at most fifty copper.',
-        { max_cp: 50, any_price: false, quote: 'take a corner room for at most fifty copper', price_evidence: { basis: 'total', quote: 'fifty copper', currency_quote: null } }, 40));
+    ({ p, r } = destination('I go to the Test Inn and take a corner room for at most 50 gold.',
+        { max_gold: 50, any_price: false, quote: 'take a corner room for at most 50 gold', price_evidence: { basis: 'total', quote: '50 gold' } }, 40));
     assert.equal(p.state.last.outcome.resolutions.find((x) => x.seq === 2).status, 'conditional');
     assert.equal(r.events.filter((e) => e.t === 'transaction.completed').length, 1);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, p.state.entities.pc.sheet.coin_cp - 40);
+    assert.equal(r.state.entities.pc.sheet.gold, p.state.entities.pc.sheet.gold - 40);
 });
 
 // ------------------------------------------------------------------------------------------------ ENT-354
 test('GR1 ENT-354: a position he sells of a bid priced per line is settled; the others stay open at their own prices', () => {
     const hall = (fangs = 6) => {
-        const s = clone(T50.state); s.entities.pc.sheet.coin_cp = 50;
+        const s = clone(T50.state); s.entities.pc.sheet.gold = 50;
         object(s, 'obj.gr1.pelt', 'wolf pelt', { entity: 'pc' }); object(s, 'obj.gr1.fang', 'wolf fang', { entity: 'pc' }, 2);
-        applyEvent(s, { t: 'offer.created', d: { offer: { id: 'offer.gr1.bid', seller: TAM, at: s.scene.at, status: 'open', canon: false, bid: true, turn: s.turn, price_cp: 21, terms: 'firm',
-            lines: [{ id: 'l1', what: 'wolf pelt', kind: 'goods', object: 'obj.gr1.pelt', qty: 1, price_cp: 15 }, { id: 'l2', what: 'wolf fang', kind: 'goods', object: 'obj.gr1.fang', qty: 2, ...(fangs === null ? {} : { price_cp: fangs }) }] } } });
+        applyEvent(s, { t: 'offer.created', d: { offer: { id: 'offer.gr1.bid', seller: TAM, at: s.scene.at, status: 'open', canon: false, bid: true, turn: s.turn, price_gold: 21, terms: 'firm',
+            lines: [{ id: 'l1', what: 'wolf pelt', kind: 'goods', object: 'obj.gr1.pelt', qty: 1, price_gold: 15 }, { id: 'l2', what: 'wolf fang', kind: 'goods', object: 'obj.gr1.fang', qty: 2, ...(fangs === null ? {} : { price_gold: fangs }) }] } } });
         s.turn += 1;
         return s;
     };
@@ -178,8 +178,8 @@ test('GR1 ENT-354: a position he sells of a bid priced per line is settled; the 
     let s = hall();
     let r = turn(s, 'Deal for the pelt. And the fangs, deal.', [accept(['l1'], 'Deal for the pelt'), accept(['l2'], 'And the fangs, deal', 2)]);
     assert.deepEqual(r.ctx.resolutions.map((x) => x.status), ['resolved', 'resolved']);
-    assert.match(r.ctx.actions[1], /SELLS — wolf fang ×2 to Tam for 6 cp/, 'until GR1: "SOLD — with the lot above." and no booking');
-    assert.equal(s.entities.pc.sheet.coin_cp, 71);
+    assert.match(r.ctx.actions[1], /SELLS — wolf fang ×2 to Tam for 6 gold/, 'until GR1: "SOLD — with the lot above." and no booking');
+    assert.equal(s.entities.pc.sheet.gold, 71);
     assert.equal(s.objects['obj.gr1.fang'].holder.entity, TAM);
     assert.equal(s.offers['offer.gr1.bid'].status, 'accepted');
     assert.deepEqual(validateState(s, content), []);
@@ -191,29 +191,29 @@ test('GR1 ENT-354: a position he sells of a bid priced per line is settled; the 
     assert.deepEqual(r.events.find((e) => e.t === 'offer.closed')?.d, { id: 'offer.gr1.bid', status: 'accepted', lines: ['l1'] });
     s.turn += 1;
     r = turn(s, 'And the fangs, deal.', [accept(['l2'], 'And the fangs, deal')], 601);
-    assert.match(r.ctx.actions[0], /SELLS — wolf fang ×2 to Tam for 6 cp/);
-    assert.equal(s.entities.pc.sheet.coin_cp, 71);
+    assert.match(r.ctx.actions[0], /SELLS — wolf fang ×2 to Tam for 6 gold/);
+    assert.equal(s.entities.pc.sheet.gold, 71);
     assert.equal(s.offers['offer.gr1.bid'].status, 'accepted');
     // what is left of the bid is sold only at a price of its own: never for nothing, never at the lot's price
     s = hall(null);
     turn(s, 'Deal, but only for the pelt.', [accept(['l1'], 'Deal, but only for the pelt')]);
-    assert.equal(s.entities.pc.sheet.coin_cp, 65);
+    assert.equal(s.entities.pc.sheet.gold, 65);
     s.turn += 1;
     r = turn(s, 'And the fangs, deal.', [accept(['l2'], 'And the fangs, deal')], 601);
     assert.equal(r.ctx.resolutions[0].status, 'refused');
     assert.match(r.ctx.actions[0], /for 2 wolf fang the buyer has named no price of its own/);
-    assert.equal(s.entities.pc.sheet.coin_cp, 65);
+    assert.equal(s.entities.pc.sheet.gold, 65);
     assert.deepEqual(s.objects['obj.gr1.fang'].holder, { entity: 'pc' });
     // protection: the whole lot accepted whole is sold at the lot's price and closes the bid as one event, as before
     s = hall();
     r = turn(s, 'Deal.', [accept(null, 'Deal.')]);
-    assert.equal(s.entities.pc.sheet.coin_cp, 71);
+    assert.equal(s.entities.pc.sheet.gold, 71);
     assert.deepEqual(r.events.find((e) => e.t === 'offer.closed')?.d, { id: 'offer.gr1.bid', status: 'accepted' });
     // ... and a second acceptance of what that sale booked is "with the lot above", booking nothing again
     s = hall();
     r = turn(s, 'Deal. The fangs too.', [accept(null, 'Deal.'), accept(['l2'], 'The fangs too', 2)]);
     assert.equal(r.ctx.actions[1], '2. SOLD — with the lot above.');
-    assert.equal(s.entities.pc.sheet.coin_cp, 71);
+    assert.equal(s.entities.pc.sheet.gold, 71);
 });
 
 // ------------------------------------------------------------------------------------------------ Etappe 7 / ENT-356
@@ -243,25 +243,25 @@ test('GR1 Etappe 7: only a bare "I keep training" goes on with the open goal; an
 
 // ------------------------------------------------------------------------------------------------ ENT-359
 test('GR1 ENT-359: a trailing "and a half" is the coin\'s only where it ends the coin\'s phrase', () => {
-    const read = (t) => { const r = coinEvidence(t, content); return [r.cp, r.complete]; };
+    const read = (t) => { const r = goldEvidence(t); return [r.gold, r.complete]; };
     // until GR1: 25 (a half of the eggs' dozen added to the silver) and no amount at all (a half of the loaf)
-    assert.deepEqual(read('two silver and a half dozen eggs'), [20, true], 'until GR1: 25 cp');
-    assert.deepEqual(read('two copper and a half loaf of bread'), [2, true], 'until GR1: incomplete');
-    assert.deepEqual(read('Three silver and a half dozen eggs for the pelt'), [30, true]);
-    for (const [prose, quote, cp] of [['Tam hands him two copper and a half loaf of bread.', 'two copper', 2], ['"Three silver and a half dozen eggs for the pelt," says the farmer.', 'Three silver', 30]]) {
+    assert.deepEqual(read('20 gold and a half dozen eggs'), [20, true], 'until GR1: 25 gold');
+    assert.deepEqual(read('2 gold and a half loaf of bread'), [2, true], 'until GR1: incomplete');
+    assert.deepEqual(read('30 gold and a half dozen eggs for the pelt'), [30, true]);
+    for (const [prose, quote, gold] of [['Tam hands him 2 gold and a half loaf of bread.', '2 gold', 2], ['"30 gold and a half dozen eggs for the pelt," says the farmer.', '30 gold', 30]]) {
         const r = moneyLiteral(prose, quote, { content });
-        assert.deepEqual([r.state, r.cp], ['verified', cp], `until GR1: ${quote} was ${r.reason}`);
+        assert.deepEqual([r.state, r.gold], ['verified', gold], `until GR1: ${quote} was ${r.reason}`);
     }
     // protection: the half that ends the coin's phrase is the coin's (ENT-359: exact, never rounded); one joined to a
     // thing is that thing's; one before another coin is that coin's
-    assert.deepEqual(read('a silver and a half'), [15, true]);
-    assert.deepEqual(read('a silver and a half.'), [15, true]);
-    assert.deepEqual(read('a silver and a half, no less'), [15, true]);
-    assert.deepEqual(read('a silver and a half for the pelt'), [15, true]);
-    assert.deepEqual(read('two silver and a half each'), [25, true]);
-    assert.deepEqual(read('a gold and a half'), [150, true]);
-    assert.deepEqual(read('a silver and a half-loaf'), [10, true]);
-    assert.deepEqual(read('one silver and a half silver'), [15, true]);
-    assert.deepEqual(read('three copper and a half'), [null, false], 'no whole Copper: never rounded');
-    assert.deepEqual(read('half a silver'), [5, true]);
+    assert.deepEqual(read('15 gold'), [15, true]);
+    assert.deepEqual(read('15 gold.'), [15, true]);
+    assert.deepEqual(read('15 gold, no less'), [15, true]);
+    assert.deepEqual(read('15 gold for the pelt'), [15, true]);
+    assert.deepEqual(read('25 gold each'), [25, true]);
+    assert.deepEqual(read('150 gold'), [150, true]);
+    assert.deepEqual(read('10 gold and a half-loaf'), [10, true]);
+    assert.deepEqual(read('10 gold and 5 gold'), [15, true]);
+    assert.deepEqual(read('three gold and a half'), [null, false], 'no whole Gold: never rounded');
+    assert.deepEqual(read('5 gold'), [5, true]);
 });

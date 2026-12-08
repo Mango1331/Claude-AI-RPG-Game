@@ -20,7 +20,7 @@ const content = await loadContent();
 const QID = 'quest.lighthouse_test';
 const lighthouse = () => ({
     id: QID, title: 'Letters to the Lighthouse Keeper', kind: 'guild_contract',
-    status: 'active', payout_cp: 60, notes: [], details: [], proof: [],
+    status: 'active', payout_gold: 60, notes: [], details: [], proof: [],
     desired_end_state: 'The sealed satchel and oil requisition are delivered.',
     objectives: [
         { id: 'o1', verb: 'DELIVER', what: 'sealed satchel of harbor letters', qty: 1, unit: 'satchel', status: 'open' },
@@ -316,5 +316,5 @@ test('c.6.6.2 live lighthouse corrected: he holds out the requisition the keeper
     assert.ok(!seen['21'].record.corrections.some((c) => /NOT READY/.test(c)));
     const s = seen['23'].state;
     assert.equal(s.quests[LQ].status, 'completed');
-    assert.ok(s.entities.pc.sheet.coin_cp > seen['21'].state.entities.pc.sheet.coin_cp, 'paid out');
+    assert.ok(s.entities.pc.sheet.gold > seen['21'].state.entities.pc.sheet.gold, 'paid out');
 });

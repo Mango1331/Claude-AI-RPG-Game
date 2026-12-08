@@ -211,16 +211,16 @@ async function v4Page(DATA) {
     probe.innerHTML = chat[r1].extra.display_text || '';
     result.worldShown = (window.__rerendered || []).includes(r1) && probe.querySelectorAll('details.avereth-hud').length === 2 && probe.textContent.includes('Guild hall');
     const p2 = window.__prompt || '';
-    result.registerPending = p2.includes('REGISTERS — pending') && p2.includes('20 cp') && p2.includes('stop there');
+    result.registerPending = p2.includes('REGISTERS — pending') && p2.includes('20 gold') && p2.includes('stop there');
     const r2 = await reply(DATA.turns[1].reply);
     await until(() => rec(chat[r2]).extraction?.status !== 'pending');
     // t3 with another API (no custom source): the same interpreter, and the Board generator of the board he reads now,
     // through generateRaw, one prompt each
     ctx.mainApi = 'textgenerationwebui';
-    const coin = state().entities.pc.sheet.coin_cp;
+    const coin = state().entities.pc.sheet.gold;
     await send(DATA.turns[2].player);
     const p3 = window.__prompt || '';
-    result.generateRawPath = rawCalls === 1 && status().includes('LLM: generateRaw') && p3.includes('PAYS — the Guild registration fee, 20 cp');
+    result.generateRawPath = rawCalls === 1 && status().includes('LLM: generateRaw') && p3.includes('PAYS — the Guild registration fee, 20 gold');
     ctx.mainApi = 'openai';
     const r3 = await reply(DATA.turns[2].reply);
     await until(() => rec(chat[r3]).extraction?.status !== 'pending');
@@ -228,7 +228,7 @@ async function v4Page(DATA) {
     const x3 = rec(chat[r3]);
     // the recorded reply has the Weasel contract taken in the reply that shows the board: refused since 4.0.9, it stays listed
     result.world = rec(chat[r2]).extraction?.status === 'applied' && x3.extraction?.status === 'applied'
-        && s.guild.membership?.rank === 'Novice' && s.entities.pc.sheet.coin_cp === coin - 20;
+        && s.guild.membership?.rank === 'Novice' && s.entities.pc.sheet.gold === coin - 20;
     result.statusLine = status().includes('runtime v4 (LLM: custom endpoint)') && status().includes('integrity: OK') && status().includes('narrator contract: current');
     result.settingsUi = document.getElementById('avereth_runtime')?.value === 'v4';
     result.log = window.__log.slice();

@@ -381,7 +381,7 @@ test('V3 path: the narrator\'s threads get engine ids; a rewording updates, a re
     assert.equal(Object.keys(g.state.threads).length, 1, 'a rewording is the same thread');
     g.turn('I open the door', { threads: [{ text: 'Someone is scratching behind the cellar door', kind: 'sign', status: 'resolved' }] }, 'A cat bolts out.');
     assert.equal(g.state.threads[t.id].status, 'resolved');
-    g.turn('I ask the innkeeper', { threads: [{ text: 'The innkeeper owes the miller ten silver', kind: 'debt', status: 'open' }, { id: 'thread.t99.9', text: 'nothing', kind: 'other', status: 'resolved' }] });
+    g.turn('I ask the innkeeper', { threads: [{ text: 'The innkeeper owes the miller 100 gold', kind: 'debt', status: 'open' }, { id: 'thread.t99.9', text: 'nothing', kind: 'other', status: 'resolved' }] });
     assert.equal(Object.keys(g.state.threads).length, 2, 'an unknown id makes no thread');
     assert.deepEqual(g.refold().threads, g.state.threads);
 });

@@ -31,7 +31,7 @@ test('E3: the status bar is the fold: resources with their maxima, level, XP, co
     for (const [chat, n] of [[SC.s01_stadt.chat, 74], [SC.s07_kampf.chat, 81], [SC.s10_charakter.chat, 83], [U20, 35], [U20, 53]]) {
         const s = foldChat(chat, n).state, m = statusModel(s, content), sh = s.entities.pc.sheet, dv = deriveCharacter(sh, content);
         assert.deepEqual([m.hp, m.mp, m.sta], [{ v: sh.hp, max: dv.maxHp }, { v: sh.mp, max: dv.maxMp }, { v: sh.sta, max: dv.maxSta }], `${n}`);
-        assert.deepEqual([m.level, m.xp.v, m.coin_cp, m.freePoints, m.combat, m.dead], [sh.level, sh.xp, sh.coin_cp, sh.free_points || 0, !!s.encounter, false], `${n}`);
+        assert.deepEqual([m.level, m.xp.v, m.gold, m.freePoints, m.combat, m.dead], [sh.level, sh.xp, sh.gold, sh.free_points || 0, !!s.encounter, false], `${n}`);
         fights += m.combat ? 1 : 0;
     }
     assert.ok(fights > 0, 'a running fight among the states');

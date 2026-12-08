@@ -147,12 +147,12 @@ test('8.4.3 gate (D2, no waiving contract): the fee once per entry: paid, the pa
     inject(g, [{ t: 'guild.registered', d: { rank: 'Novice', branch: 'loc.glassmere', power_rank: 'F' } }]);
     await walk(g, G, { text: '*I go to the Glimmerdeep Grotto*', prose: 'The cleft.' });
     await say(g, '*I go in*', GO(G, 'I go in'));
-    assert.match(linesOf(g), /ENTRY FEE — the academy's gate-warden asks 10 cp/);
-    const coin = g.state().entities.pc.sheet.coin_cp;
+    assert.match(linesOf(g), /ENTRY FEE — the academy's gate-warden asks 10 gold/);
+    const coin = g.state().entities.pc.sheet.gold;
     const offer = () => Object.values(g.state().offers).find((o) => o.gate === G && o.status === 'open');
     await say(g, '*I pay the fee*', { type: 'offer.accept', offer: offer().id, lines: ['l1'], qty: null, quote: 'I pay the fee' });
     await g.reply('He pays.', { expected: {}, deltas: [] });
-    assert.equal(g.state().entities.pc.sheet.coin_cp, coin - 10);
+    assert.equal(g.state().entities.pc.sheet.gold, coin - 10);
     await delve(g, 'Outer grotto', { root: G });
     assert.equal(living(g, G).pass.inside, true, 'the pass holds while he is inside');
     // out again: the pass is over
@@ -161,11 +161,11 @@ test('8.4.3 gate (D2, no waiving contract): the fee once per entry: paid, the pa
     assert.equal(living(g, G).pass, null);
     // the next entry asks the fee again, and is paid once
     await say(g, '*I go in again*', GO(G, 'I go in again'));
-    assert.match(linesOf(g), /ENTRY FEE — the academy's gate-warden asks 10 cp/);
-    assert.equal(g.state().entities.pc.sheet.coin_cp, coin - 10, 'asking is no payment');
+    assert.match(linesOf(g), /ENTRY FEE — the academy's gate-warden asks 10 gold/);
+    assert.equal(g.state().entities.pc.sheet.gold, coin - 10, 'asking is no payment');
     await say(g, '*I pay the fee*', { type: 'offer.accept', offer: offer().id, lines: ['l1'], qty: null, quote: 'I pay the fee' });
     await g.reply('He pays again.', { expected: {}, deltas: [] });
-    assert.equal(g.state().entities.pc.sheet.coin_cp, coin - 20);
+    assert.equal(g.state().entities.pc.sheet.gold, coin - 20);
     const fees = g.chat.flatMap((m) => rec(m)?.events || []).filter((e) => e.t === 'coin.changed' && e.d.delta < 0).map((e) => e.d.delta);
     assert.deepEqual(fees, [-10, -10], 'one payment per entry');
 });

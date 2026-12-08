@@ -96,7 +96,7 @@ test('Batch3 T196: legacy active duplicates remain payable once, with quest-spec
     const x = structuredClone(f.payout); credited(x.state);
     const t = begin(x), r = finish(x, t), events = [...t.events, ...r.events];
     assert.equal(r.state.quests[A].status, 'completed'); assert.equal(r.state.quests[B].status, 'completed');
-    assert.deepEqual(events.filter(e => e.t === 'transaction.completed' && e.d.from === 'guild').map(e => [e.d.quest, e.d.cp]), [[A, 60], [B, 120]]);
+    assert.deepEqual(events.filter(e => e.t === 'transaction.completed' && e.d.from === 'guild').map(e => [e.d.quest, e.d.gold]), [[A, 60], [B, 120]]);
     assert.deepEqual(events.filter(e => e.t === 'xp.changed' && e.d.reason.startsWith('Quest XP:')).map(e => [e.d.quest, e.d.amount]), [[A, 115], [B, 450]]);
     replay(x.state, events, r.state);
     const again = playerTurnV4(r.state, content, x.player, { c: true, commands: x.commands, msg: 600 });
@@ -108,8 +108,8 @@ function manual(enter = true) {
     // .281 GR1 (ENT-360/361): a purchase at the destination of his GO is consent in advance only as far as his own words
     // carry the limit, as in the buy handler (.142, cmd-1.8 price_evidence). This recorded plan predates the field; his
     // words ("for 120 cp") carry the limit, so the case gets the evidence the current contract asks for. Before GR1 the
-    // destination path took the bare max_cp of the plan.
-    x.commands.find((c) => c.type === 'buy').price_evidence = { basis: 'total', quote: '120 cp', currency_quote: null };
+    // destination path took the bare max_gold of the plan.
+    x.commands.find((c) => c.type === 'buy').price_evidence = { basis: 'total', quote: '120 gold' };
     if (enter) {
         const stock = Object.values(x.state.offers).find(o => o.stock === 'manuals' && o.at === HALL && o.status === 'open');
         assert.ok(stock);
@@ -121,7 +121,7 @@ function manual(enter = true) {
 
 test('Batch3 T153: original missing seller/offer books no purchase and explicitly says what is missing', () => {
     const x = manual(false), r = finish(x);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, x.state.entities.pc.sheet.coin_cp);
+    assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold);
     assert.ok(!r.events.some(e => e.t === 'object.created' && /Primer of Mend/.test(e.d.object.name)));
     assert.match(JSON.stringify(r.system), /NOT BOUGHT.*Primer of Mend/i);
 });
@@ -130,7 +130,7 @@ test('Batch3 arrival plus actual seller presence buys the canonical Primer once 
     const x = manual(), t = begin(x), r = finish(x, t);
     const books = Object.values(r.state.objects).filter(o => o.name === 'Primer of Mend' && o.holder?.entity === 'pc');
     assert.equal(books.length, 1); assert.ok(books[0].profile);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, x.state.entities.pc.sheet.coin_cp - 120);
+    assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold - 120);
     assert.equal(r.events.filter(e => e.t === 'transaction.completed').length, 1);
     replay(x.state, [...t.events, ...r.events], r.state);
     const training = playerTurnV4(r.state, content, 'I study mend for two hours.', { c: true, commands: [
@@ -146,24 +146,24 @@ for (const why of ['no arrival', 'wrong scene', 'too expensive', 'no funds', 'cl
     // .281 GR1: his words carry the lower limit too (otherwise it is no consent at all, ENT-361)
     if (why === 'too expensive') {
         const buy = x.commands.find(c => c.type === 'buy');
-        Object.assign(buy, { max_cp: 119, quote: 'buy the Primer of Mend for 119 cp', price_evidence: { basis: 'total', quote: '119 cp', currency_quote: null } });
-        x.player = x.player.replace('for 120 cp', 'for 119 cp');
+        Object.assign(buy, { max_gold: 119, quote: 'buy the Primer of Mend for 119 gold', price_evidence: { basis: 'total', quote: '119 gold' } });
+        x.player = x.player.replace('for 120 gold', 'for 119 gold');
     }
-    if (why === 'no funds') x.state.entities.pc.sheet.coin_cp = 119;
+    if (why === 'no funds') x.state.entities.pc.sheet.gold = 119;
     if (why === 'closed offer') Object.values(x.state.offers).filter(o => o.stock === 'manuals').forEach(o => { o.status = 'closed'; });
     const r = finish(x);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, x.state.entities.pc.sheet.coin_cp);
+    assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold);
     assert.ok(!r.events.some(e => e.t === 'transaction.completed'));
 });
 
 async function report({ tagged = true, double = true } = {}) {
     const g = await campaign(content), entries = double ? [[A, 60, 46], [B, 120, 180]] : [[A, 60, 46]];
     const events = [];
-    let coin = g.state().entities.pc.sheet.coin_cp;
-    for (const [id, cp, xp] of entries) {
-        events.push({ t: 'quest.created', d: { quest: { id, title: 'Same title', kind: 'guild_contract', status: 'active', payout_cp: cp, objectives: [] } } },
-            { t: 'coin.changed', d: { id: 'pc', value: coin += cp, delta: cp, why: 'Guild payout: Same title' } },
-            { t: 'transaction.completed', d: { to: 'pc', from: 'guild', cp, for: 'Same title', ...(tagged ? { quest: id } : {}) } },
+    let coin = g.state().entities.pc.sheet.gold;
+    for (const [id, gold, xp] of entries) {
+        events.push({ t: 'quest.created', d: { quest: { id, title: 'Same title', kind: 'guild_contract', status: 'active', payout_gold: gold, objectives: [] } } },
+            { t: 'coin.changed', d: { id: 'pc', value: coin += gold, delta: gold, why: 'Guild payout: Same title' } },
+            { t: 'transaction.completed', d: { to: 'pc', from: 'guild', gold, for: 'Same title', ...(tagged ? { quest: id } : {}) } },
             { t: 'xp.changed', d: { id: 'pc', xp, amount: xp, reason: 'Quest XP: Same title', ...(tagged ? { quest: id } : {}) } },
             { t: 'quest.status', d: { id, to: 'completed' } });
     }
@@ -202,7 +202,7 @@ test('Batch3 two conditional acceptances of the same clearance book only the fir
 
 test('Batch3 canonical purchase settles at an intermediate shop before a later authorized departure', () => {
     const x = manual(), inn = x.state.scene.at;
-    x.player = 'I go to the Guild, buy the Primer of Mend for 120 cp, then return to the inn.';
+    x.player = 'I go to the Guild, buy the Primer of Mend for 120 gold, then return to the inn.';
     x.commands = [x.commands[0], x.commands[1], { seq: 3, type: 'go', to: inn, quote: x.player }];
     x.answer.scene = inn;
     for (const d of x.answer.deltas) d.scene = HALL;
@@ -210,14 +210,14 @@ test('Batch3 canonical purchase settles at an intermediate shop before a later a
     x.answer.expected[3] = { arrived: true, at: inn, with: null };
     const t = begin(x), r = finish(x, t);
     assert.equal(r.state.scene.at, inn);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, x.state.entities.pc.sheet.coin_cp - 120);
+    assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold - 120);
     assert.equal(r.events.filter(e => e.t === 'transaction.completed').length, 1);
     replay(x.state, [...t.events, ...r.events], r.state);
 });
 
 test('Batch3 narrated handover after a canonical purchase cannot create a second manual', () => {
     const x = manual(), seller = x.answer.deltas.find(d => d.type === 'enter').who;
-    x.answer.deltas.push({ seq: 5, type: 'object.new', name: 'Primer of Mend', kind: 'document', holder: seller, qty: 1, unit: null, value_cp: 120, desc: [] },
+    x.answer.deltas.push({ seq: 5, type: 'object.new', name: 'Primer of Mend', kind: 'document', holder: seller, qty: 1, unit: null, value_gold: 120, desc: [] },
         { seq: 6, type: 'object.move', object: { new: 'Primer of Mend' }, to: 'pc', qty: 1 });
     const r = finish(x);
     assert.equal(Object.values(r.state.objects).filter(o => o.name === 'Primer of Mend').length, 1);

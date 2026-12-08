@@ -125,7 +125,7 @@ test('live #24 "turn the slip back in": the live raw plans stay invalid (fail-cl
     await g.reply('Down to the Eastgate Yard.', arrived(YARD));
     await g.say(turn(22).player, cmds());
     await g.reply('"Suit yourself," Hessa said to his back.');
-    const coin = g.state().entities.pc.sheet.coin_cp;
+    const coin = g.state().entities.pc.sheet.gold;
     const xp = g.state().entities.pc.sheet.xp;
     // the live answers: the slip as the quest, twice; nothing booked, as before
     const r = await g.live(24);
@@ -145,7 +145,7 @@ test('live #24 "turn the slip back in": the live raw plans stay invalid (fail-cl
     const s = g.state();
     assert.equal(s.quests[QUEST].status, 'abandoned');
     assert.deepEqual(s.objects[SLIP].holder, { consumed: 'guild' });
-    assert.equal(s.entities.pc.sheet.coin_cp, coin, 'no payout');
+    assert.equal(s.entities.pc.sheet.gold, coin, 'no payout');
     assert.equal(s.entities.pc.sheet.xp, xp, 'no Quest XP');
     assert.ok(!Object.values(s.quests).some((q) => q.status === 'completed'));
 });
@@ -165,7 +165,7 @@ test('given up earlier, the slip handed back later never pays: a turn-in is refu
     ] });
     const clerk = g.state().scene.present.find((id) => id !== 'pc');
     assert.ok(clerk);
-    const coin = g.state().entities.pc.sheet.coin_cp;
+    const coin = g.state().entities.pc.sheet.gold;
     const xp = g.state().entities.pc.sheet.xp;
     // a planner that still writes a turn-in: refused, nothing paid
     await g.say('*i turn the slip in*', cmds({ type: 'quest.turn_in', quest: null, quote: 'i turn the slip in' }));
@@ -177,7 +177,7 @@ test('given up earlier, the slip handed back later never pays: a turn-in is refu
     const s = g.state();
     assert.equal(s.objects[SLIP].holder.entity, clerk);
     assert.equal(s.quests[QUEST].status, 'abandoned');
-    assert.equal(s.entities.pc.sheet.coin_cp, coin);
+    assert.equal(s.entities.pc.sheet.gold, coin);
     assert.equal(s.entities.pc.sheet.xp, xp);
     assert.match(CONTRACT_RULES, /give \{object: the slip, to: who takes it\}; never a quest command/);
 });

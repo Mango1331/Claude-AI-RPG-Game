@@ -346,14 +346,14 @@ test('c.6.6.6 quest (tests 5, 6): a hound that flees a fight is driven off where
     const s1 = h.state();
     assert.deepEqual(defeatTally(s1, content, s1.quests[QUEST]), [{ what: 'feral dogs of the pack', qty: 4, done: 4, killed: 2, driven: 2 }]);
     assert.equal(tallyText(defeatTally(s1, content, s1.quests[QUEST])), '4 of 4 feral dogs of the pack (2 killed, 2 driven off)');
-    const coin = s1.entities.pc.sheet.coin_cp;
+    const coin = s1.entities.pc.sheet.gold;
     const xp = s1.entities.pc.sheet.xp;
     await say(h, '*i look over the lane once more*');
     x = await h.reply('The lane is quiet.', { expected: {}, deltas: [{ seq: 1, type: 'quest.ready', quest: QUEST, note: 'The lane is clear.', alternative: null }] });
     assert.ok(x.record.events.some((e) => e.t === 'quest.ready'));
     const s2 = h.state();
     assert.equal(s2.quests[QUEST].status, 'active', 'READY, not completed');
-    assert.equal(s2.entities.pc.sheet.coin_cp, coin, 'no payout before the Guild turn-in');
+    assert.equal(s2.entities.pc.sheet.gold, coin, 'no payout before the Guild turn-in');
     assert.equal(s2.entities.pc.sheet.xp, xp, 'no Quest XP before the Guild turn-in');
     // a contract that does not allow driving off counts only kills
     const strict = structuredClone(s1.quests[QUEST]);
@@ -391,27 +391,27 @@ test('c.6.6.6 the engine records a foe that fled the fight as driven off (fled),
 });
 
 // ------------------------------------------------------------------------------------------------ P1 coin display
-test('c.6.6.6 coin (test 7): the live sale books +280 cp and its System block shows SALE COMPLETE · +280 copper and 337 → 617; the purchase -240; an offer or a bid alone shows none', async () => {
+test('c.6.6.6 coin (test 7): the live sale books +280 gold and its System block shows SALE COMPLETE · +280 gold and 337 → 617; the purchase -240; an offer or a bid alone shows none', async () => {
     const g = live(91);
-    assert.equal(g.state().entities.pc.sheet.coin_cp, 337);
+    assert.equal(g.state().entities.pc.sheet.gold, 337);
     await say(g, fx.messages[91].mes, { type: 'offer.accept', offer: 'offer.t90.5', lines: null, qty: null, quote: 'i accept *i say and sell it all*' });
     assert.deepEqual(outcomeOf(g).coin, [{ kind: 'sale', delta: 280, before: 337, after: 617, why: 'sold F-Rank Mudwyrm Skin ×2, F-Rank Mudwyrm Fang ×2, F-Rank Mudwyrm Venom Sac ×2, F-Rank Mudwyrm Scale Plate ×3' }]);
     const x = await g.reply(fx.messages[92].mes);
-    assert.match(x.record.panel, /`SALE COMPLETE · \+280 copper · sold F-Rank Mudwyrm Skin ×2/);
-    assert.match(x.record.panel, /`COIN: 337 → 617 copper`/);
-    assert.equal(g.state().entities.pc.sheet.coin_cp, 617);
+    assert.match(x.record.panel, /`SALE COMPLETE · \+280 gold · sold F-Rank Mudwyrm Skin ×2/);
+    assert.match(x.record.panel, /`COIN: 337 → 617 gold`/);
+    assert.equal(g.state().entities.pc.sheet.gold, 617);
     // the purchase at #97
     const p = live(97);
     await say(p, fx.messages[97].mes, { type: 'offer.accept', offer: 'offer.t96.6', lines: ['l1', 'l2'], qty: null, quote: 'i nod and pay for both' });
     assert.deepEqual(outcomeOf(p).coin.map((k) => [k.kind, k.delta, k.before, k.after]), [['purchase', -240, 617, 377]]);
     const y = await p.reply(fx.messages[98].mes);
-    assert.match(y.record.panel, /`PURCHASE COMPLETE · -240 copper/);
-    assert.match(y.record.panel, /`COIN: 617 → 377 copper`/);
+    assert.match(y.record.panel, /`PURCHASE COMPLETE · -240 gold/);
+    assert.match(y.record.panel, /`COIN: 617 → 377 gold`/);
     // laying the parts out and her bid: no coin, no line
     const b = live(89);
     await say(b, fx.messages[89].mes);
     assert.equal(outcomeOf(b).coin, undefined);
-    const z = await b.reply(fx.messages[90].mes, { expected: {}, deltas: [{ seq: 1, type: 'bid', buyer: 'npc.npctaxidermist_shopkeeper', lines: [{ object: 'obj.loot.mudwyrm.skin.f', qty: 2 }], price_cp: 280 }] });
+    const z = await b.reply(fx.messages[90].mes, { expected: {}, deltas: [{ seq: 1, type: 'bid', buyer: 'npc.npctaxidermist_shopkeeper', lines: [{ object: 'obj.loot.mudwyrm.skin.f', qty: 2 }], price_gold: 280 }] });
     assert.ok(!/SALE COMPLETE|COIN:/.test(z.record.panel));
-    assert.equal(b.state().entities.pc.sheet.coin_cp, 337);
+    assert.equal(b.state().entities.pc.sheet.gold, 337);
 });

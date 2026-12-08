@@ -38,7 +38,7 @@ const OUTSIDE = INSIDE.split('\n\n').slice(0, 2).join('\n\n'); // he comes out a
 const STANDPOINT = X62.expected['1'].standpoint;
 const SEARCH = { seq: 2, type: 'activity', kind: 'search', what: 'a store to sell my loot at', minutes: null, until: null, quote: 'look for a store to sell my loot at' };
 const GO_TOWN = JSON.stringify({ commands: [{ seq: 1, type: 'go', to: TOWN, quote: 'i leave the Bath' }, SEARCH] });
-const coin = (s) => s.entities.pc.sheet.coin_cp;
+const coin = (s) => s.entities.pc.sheet.gold;
 const carried = (s) => carriedObjects(s, content).map((o) => [o.id, o.qty ?? o.units ?? 1]).sort();
 const s61 = () => foldChat(chat, 61).state;
 
@@ -74,7 +74,7 @@ function scripted(text, commands, raw, prose, { clock = null, frame = null } = {
 }
 
 // ------------------------------------------------------------------------------------------------ R1
-test('R1 M61/M62 as played: one local way out and its search; he ends inside the physiker\'s shop with the merchant, 132 cp, his loot unchanged', async () => {
+test('R1 M61/M62 as played: one local way out and its search; he ends inside the physiker\'s shop with the merchant, 132 gold, his loot unchanged', async () => {
     const before = s61();
     const { base, calls, r, outcome } = await turn61();
     assert.deepEqual(calls, ['plan'], 'one planner call, no repair');
@@ -216,7 +216,7 @@ test('H1 M58 bath offer (services only): prices and the chat hint, "Kaufen" does
     const s = foldChat(chat, 59).state;
     const party = 'npc.bathhouse_worker', offer = 'offer.t58.3';
     const o = localOffers(s, party).find((x) => x.id === offer);
-    assert.deepEqual(o.lines.map((l) => [l.id, l.price_cp]), [['l1', 8], ['l2', 5]]);
+    assert.deepEqual(o.lines.map((l) => [l.id, l.price_gold]), [['l1', 8], ['l2', 5]]);
     assert.deepEqual(offerRows(s, o), { lot: false, rows: [] });
     const before = structuredClone(s);
     const open = tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [] });
@@ -230,13 +230,13 @@ test('H1 M58 bath offer (services only): prices and the chat hint, "Kaufen" does
     assert.deepEqual(s, before, 'opening and choosing book nothing');
 });
 
-test('H1 M52 primers: no quantity asks for one, one primer is "Kaufen · 80 cp"', () => {
+test('H1 M52 primers: no quantity asks for one, one primer is "Kaufen · 80 gold"', () => {
     const s = foldChat(chat, 53).state;
     const party = 'npc.glassmereclerk', offer = 'offer.manuals.locglassmereguild_hall';
     const none = tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [] });
     assert.deepEqual([none.ok, none.reason], [false, 'Bei der gewünschten Ware eine Menge eintragen.'], 'until 606540fb: "Zuerst Ware und Menge auswählen."');
     const one = tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'strike', units: 1 }] });
-    assert.deepEqual([one.ok, one.selection.total_cp], [true, 80]);
+    assert.deepEqual([one.ok, one.selection.total_gold], [true, 80]);
     assert.ok(offerRows(s, localOffers(s, party).find((x) => x.id === offer)).rows.every((r) => r.max >= 1), 'each primer has a quantity field');
 });
 
@@ -252,7 +252,7 @@ test('H1 M59 purchase in the chat: the archived planner answers and the M60 extr
     processReplyAny(c, 60, content);
     await runExtraction(c, 60, content, async () => F.extractor['60'][0]);
     const all = c.slice(59).flatMap((m) => rec(m)?.events || []);
-    assert.deepEqual(all.filter((e) => e.t === 'transaction.completed').map((e) => [e.d.offer, e.d.cp]), [['offer.t58.3', 8]]);
+    assert.deepEqual(all.filter((e) => e.t === 'transaction.completed').map((e) => [e.d.offer, e.d.gold]), [['offer.t58.3', 8]]);
     assert.deepEqual(all.filter((e) => e.t === 'coin.changed').map((e) => e.d.delta), [-8]);
     assert.deepEqual([coin(foldChat(chat, 59).state), coin(foldChat(c).state)], [140, 132]);
 });
@@ -261,11 +261,11 @@ test('H1 M59 purchase in the chat: the archived planner answers and the M60 extr
 test('H2 a mixed offer keeps its goods rows and gives a service its own reason; a lot bid is taken whole without fields', () => {
     const s = foldChat(chat, 53).state;
     const party = 'npc.glassmereclerk', offer = 'offer.manuals.locglassmereguild_hall';
-    s.offers[offer].lines.push({ id: 'stamp', what: 'registration stamp', kind: 'service', service: 'other', qty: 1, price_cp: 5, terms: 'firm', condition: null });
+    s.offers[offer].lines.push({ id: 'stamp', what: 'registration stamp', kind: 'service', service: 'other', qty: 1, price_gold: 5, terms: 'firm', condition: null });
     const o = localOffers(s, party).find((x) => x.id === offer);
     assert.deepEqual(offerRows(s, o).rows.map((r) => r.line.id), ['strike', 'bolt', 'guard', 'ward', 'mend'].filter((id) => o.lines.some((l) => l.id === id)));
     assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [] }).reason, 'Bei der gewünschten Ware eine Menge eintragen.');
-    assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'bolt', units: 1 }] }).selection.total_cp, 80);
+    assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'bolt', units: 1 }] }).selection.total_gold, 80);
     assert.equal(tradeDraft(s, content, { kind: 'trade.accept', party, offer, rows: [{ id: 'stamp', units: 1 }] }).reason, 'Dienste und Gebühren werden im Gespräch vereinbart.');
     // User08's lot bid: no field to fill, the panel takes the whole lot (ui_trade.js selectedLot) and it is valid
     const u8 = foldChat(JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user08_205_trade.json.gz', import.meta.url)))).chat).state;

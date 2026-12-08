@@ -45,9 +45,9 @@ test('ST281-B1: the quest pane leads "Zum Ziel" of a contract v2 to its site anc
     const site = 'loc.alderwatch.r282_hut';
     inject(g, [
         { t: 'place.created', d: { place: { id: site, name: 'the tally hut', kind: 'site', parent: 'loc.alderwatch', realm: 'realm.valedorn_crown', by: 'guild' } } },
-        { t: 'quest.created', d: { quest: { id: 'quest.r282_hut', title: 'The Tally Hut', kind: 'guild_contract', status: 'active', rank: 'F', payout_cp: 40, notes: [], details: [], proof: [], history: [],
+        { t: 'quest.created', d: { quest: { id: 'quest.r282_hut', title: 'The Tally Hut', kind: 'guild_contract', status: 'active', rank: 'F', payout_gold: 40, notes: [], details: [], proof: [], history: [],
             terms_v: TERMS_V, anchors: { a1: 'anchor.q.r282_hut.a1' }, desired_end_state: 'The hut is reached.', objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1', what: 'the tally hut', status: 'open' }],
-            tiers: { full: [['o1']], partial: null }, settle: { full: { pay_cp: 40, xp: 10 }, partial: null, promotion: 'full_only' } } } },
+            tiers: { full: [['o1']], partial: null }, settle: { full: { pay_gold: 40, xp: 10 }, partial: null, promotion: 'full_only' } } } },
     ]);
     const t = structuredClone(g.state());
     t.anchors = { ...(t.anchors || {}), 'anchor.q.r282_hut.a1': { id: 'anchor.q.r282_hut.a1', kind: 'site', place: site, owner: { kind: 'quest', quest: 'quest.r282_hut', key: 'a1' }, bound: {} } };

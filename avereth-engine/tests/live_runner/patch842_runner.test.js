@@ -85,11 +85,11 @@ test('8.4.2 C: the guide patch_8_dungeon_full: eleven required milestones of a L
     assert.equal(loadGuide('patch_8_4').milestones.length, 9);
 });
 
-test('8.4.2 C: the second live test against the dungeon guide: registration paid twice (30 cp) is no registration milestone; a field cull counts for nothing of the dungeon', () => {
+test('8.4.2 C: the second live test against the dungeon guide: registration paid twice (30 gold) is no registration milestone; a field cull counts for nothing of the dungeon', () => {
     const ev = evaluate(run2.messages, { guide: FULL });
     assert.equal(ev.dungeon, null, 'he never went into a Dungeon');
     assert.deepEqual(ev.milestones.filter((m) => m.reached).map((m) => m.id), ['creation_complete']);
-    assert.match(ev.issues.find((i) => i.kind === 'registration_fee').text, /^registered for 30 cp in 2 payment\(s\) \(10 cp: paid the guild registration clerk for Guild registration; 20 cp: Guild registration fee\); the fee is 20 cp$/);
+    assert.match(ev.issues.find((i) => i.kind === 'registration_fee').text, /^registered for 30 gold in 2 payment\(s\) \(10 gold: paid the guild registration clerk for Guild registration; 20 gold: Guild registration fee\); the fee is 20 gold$/);
     assert.equal(at(ev, 'dungeon_quest_active').unavailable, undefined, 'the board had a Dungeon contract (the Upper Galleries clearance)');
     assert.equal(at(ev, 'dungeon_quest_ready').reached, false, 'the cull of the Reed Flats was READY, but outside any Dungeon');
     assert.equal(at(ev, 'dungeon_quest_completed').reached, false);

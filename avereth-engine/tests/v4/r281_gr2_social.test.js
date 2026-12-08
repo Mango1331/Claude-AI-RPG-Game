@@ -89,11 +89,11 @@ test('Nr. 11 Einladungssperre (ENT-146, S9; Fachplan C §4.9, B-02/B-03): the ne
     level.entities['npc.mira'].sheet.level = 4;
     assert.equal(await asked(level), false, 'her level is a count, no change of the invitation');
     const contract = clone(declined);
-    contract.quests['quest.gr2.wolves'] = { id: 'quest.gr2.wolves', title: 'Cull the wolves', status: 'active', kind: 'guild_contract', payout_cp: 40, giver: null };
+    contract.quests['quest.gr2.wolves'] = { id: 'quest.gr2.wolves', title: 'Cull the wolves', status: 'active', kind: 'guild_contract', payout_gold: 40, giver: null };
     assert.equal(await asked(contract), false, 'a contract of his that is no venture of hers unlocks nothing');
     // a shared venture is a relevant change: a job she gives him, a contract she worked at his side
     const hers = clone(contract);
-    hers.quests['quest.gr2.cart'] = { id: 'quest.gr2.cart', title: 'Mend the cart axle', status: 'active', kind: 'private', payout_cp: 10, giver: 'npc.mira' };
+    hers.quests['quest.gr2.cart'] = { id: 'quest.gr2.cart', title: 'Mend the cart axle', status: 'active', kind: 'private', payout_gold: 10, giver: 'npc.mira' };
     assert.equal(await asked(hers), true, 'a job she gave him asks again');
     const worked = clone(contract);
     worked.quests['quest.gr2.wolves'].party_work = { 'turn.3': ['pc', 'npc.mira'] };

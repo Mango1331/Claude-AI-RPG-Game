@@ -201,7 +201,7 @@ test('ENT-345 R7: a Return Stone carries only him, and the option says so before
         let s = g.state();
         assert.equal(s.scene.at, S(1));
         assert.ok(s.scene.present.includes('npc.mara'), 'she came in with him');
-        const stone = { id: 'obj.loot.return_stone.test', name: 'Return Stone', kind: 'item', stack: false, qty: 1, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: 1, how: 'loot' }, return_stone: true, use: 'consumable', value_cp: 60 };
+        const stone = { id: 'obj.loot.return_stone.test', name: 'Return Stone', kind: 'item', stack: false, qty: 1, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: 1, how: 'loot' }, return_stone: true, use: 'consumable', value_gold: 60 };
         inject(g, [{ t: 'object.created', d: { object: stone } }]);
         s = g.state();
         // before he uses it: the option (the action menu, the inventory) says that only he goes

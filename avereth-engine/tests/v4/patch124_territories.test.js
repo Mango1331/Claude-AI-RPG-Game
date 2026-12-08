@@ -104,7 +104,7 @@ test('population span appears on the actual board card, distinct from quest XP l
  const s=state(),hall=Object.values(s.places).find(p=>p.tags?.includes('guild_hall'));s.scene.at=hall.id;
  const branch=hall.parent;s.guild.membership={rank:'Novice'};
  s.places['loc.forest'].population={species:'wolf',anchor:'wolf',levels:[4,7]};
- const q={id:'quest.example',kind:'guild_contract',title:'Forest wolves',status:'listed',rank:'Novice',level:4,payout_cp:50,qtype:'standard',task:'Kill four wolves.',hunt:{at:'loc.forest'},objectives:[{id:'o1',verb:'DEFEAT',what:'wolf',where:'Blackthorn Forest',qty:4}],source:{branch},history:[],proof:[]};
+ const q={id:'quest.example',kind:'guild_contract',title:'Forest wolves',status:'listed',rank:'Novice',level:4,payout_gold:50,qtype:'standard',task:'Kill four wolves.',hunt:{at:'loc.forest'},objectives:[{id:'o1',verb:'DEFEAT',what:'wolf',where:'Blackthorn Forest',qty:4}],source:{branch},history:[],proof:[]};
  s.quests[q.id]=q;s.guild.boards[boardKey(branch,'Novice')]={rank:'Novice',branch,day:today(s),listings:[q.id]};
  const out=resolveCommands(s,c,[{seq:1,type:'board.read',rank:'Novice',quote:'I read the board.'}],e=>applyEvent(s,e),{c:true});
  assert.match(JSON.stringify(out),/reported individuals L4.7/);assert.doesNotMatch(JSON.stringify(out),/recommended level 4/);
@@ -117,7 +117,7 @@ test('narrator and extractor receive the same inherited area span',()=>{
 const oldBoard=JSON.parse(fs.readFileSync(new URL('./fixtures/run13_boards.json',import.meta.url)));
 function board(species,anchor){const s=clone(oldBoard.states[8]);s.guild.boards={};s.meta.f_progression=true;for(const p of Object.values(s.places))delete p.dungeon;
  const ranges=[[1,1],[4,7],[8,11],[12,14],[1,3]];
- const listings=ranges.map(([min,max],i)=>({title:`Hunt ${i}`,client:'herders',rank:'Novice',level:min,qtype:i?'standard':'minor',payout_cp:50,task:'Cull.',desired_end_state:'Targets killed.',proof:[],objectives:[{verb:'DEFEAT',what:i?species:'wolf',qty:i?4:1,unit:null,where:`Site ${i}`}],habitat:{species:i?species:'wolf',anchor:i?anchor:'wolf',min_level:min,max_level:max}}));
+ const listings=ranges.map(([min,max],i)=>({title:`Hunt ${i}`,client:'herders',rank:'Novice',level:min,qtype:i?'standard':'minor',payout_gold:50,task:'Cull.',desired_end_state:'Targets killed.',proof:[],objectives:[{verb:'DEFEAT',what:i?species:'wolf',qty:i?4:1,unit:null,where:`Site ${i}`}],habitat:{species:i?species:'wolf',anchor:i?anchor:'wolf',min_level:min,max_level:max}}));
  return parseBoard(JSON.stringify({listings}),c,{branch:'loc.glassmere',rank:'Novice',day:1,have:[],missing:5,c:true,profile:'count_hunt_clear',progression:true},s);
 }
 for(const species of ['giant snapping turtle','giant snapping turtles'])test(`new ${species} board rejects aquatic consistently`,()=>{assert.ok(board(species,'aquatic').refused.some(x=>/anchor|body plan/i.test(x.why)));assert.equal(board(species,'armored_beast').listings?.length,5);});

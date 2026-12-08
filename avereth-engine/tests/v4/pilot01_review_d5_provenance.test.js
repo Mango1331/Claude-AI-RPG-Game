@@ -12,8 +12,8 @@ const content = await loadProductContent();
 const SHOP = 'loc.ashbridge.bookshop_with_the_primer';
 const SELLER = 'npc.npcshopkeeper_primer';
 const WHISTLE = 'obj.test.whistle';
-const coin = (s) => s.entities.pc.sheet.coin_cp;
-const line = (what, qty, cp, said) => ({ what, kind: 'goods', service: null, qty, price_cp: cp, said, effect: null, teaches: null, equipment: false, base: null, quality: null, phase: 'firm', condition: null, pricing: { basis: 'total', quote: said, currency_quote: 'copper' } });
+const coin = (s) => s.entities.pc.sheet.gold;
+const line = (what, qty, gold, said) => ({ what, kind: 'goods', service: null, qty, price_gold: gold, said, effect: null, teaches: null, equipment: false, base: null, quality: null, phase: 'firm', condition: null, pricing: { basis: 'total', quote: said } });
 
 async function say(chat, mes, commands = []) {
     chat.push({ mes, is_user: true, is_system: false, extra: {} });
@@ -34,14 +34,14 @@ async function shopWithWhistle() {
 /** He sells the whistle to the shopkeeper by the shopkeeper's bid. */
 async function sold(chat) {
     await say(chat, 'I show the shopkeeper my tin whistle.');
-    await reply(chat, 'The shopkeeper turned the whistle over in his fingers. "Four copper for it."',
-        [{ type: 'bid', buyer: SELLER, lines: [{ object: WHISTLE, qty: 1 }], price_cp: 4, said: 'Four copper for it', phase: 'firm', condition: null, pricing: { basis: 'total', quote: 'Four copper for it' } }]);
-    const r = await say(chat, 'I sell him the whistle.', [{ type: 'sell', object: WHISTLE, to: SELLER, min_cp: null }]);
-    assert.ok(events(r, 'transaction.completed').some((e) => e.d.from === SELLER && e.d.cp === 4), JSON.stringify(events(r, 'cmd.resolved')));
+    await reply(chat, 'The shopkeeper turned the whistle over in his fingers. "4 gold for it."',
+        [{ type: 'bid', buyer: SELLER, lines: [{ object: WHISTLE, qty: 1 }], price_gold: 4, said: '4 gold for it', phase: 'firm', condition: null, pricing: { basis: 'total', quote: '4 gold for it' } }]);
+    const r = await say(chat, 'I sell him the whistle.', [{ type: 'sell', object: WHISTLE, to: SELLER, min_gold: null }]);
+    assert.ok(events(r, 'transaction.completed').some((e) => e.d.from === SELLER && e.d.gold === 4), JSON.stringify(events(r, 'cmd.resolved')));
     return chat;
 }
-const shelve = (chat, offer = true) => reply(chat, 'He set the whistle on the shelf by the window. "Six copper, if anyone wants a tune."',
-    [{ type: 'object.move', object: WHISTLE, qty: null, to: SHOP }, ...(offer ? [{ type: 'offer', seller: SELLER, lines: [line('tin whistle', 1, 6, 'Six copper')] }] : [])]);
+const shelve = (chat, offer = true) => reply(chat, 'He set the whistle on the shelf by the window. "6 gold, if anyone wants a tune."',
+    [{ type: 'object.move', object: WHISTLE, qty: null, to: SHOP }, ...(offer ? [{ type: 'offer', seller: SELLER, lines: [line('tin whistle', 1, 6, '6 gold')] }] : [])]);
 
 test('D5 provenance: the whistle he sold, laid out and offered by the shopkeeper, is bought, not taken back', async () => {
     const chat = await sold(await shopWithWhistle());
@@ -72,7 +72,7 @@ test('D5 provenance: the same after the offer for it closed (declined): still th
 
 test('D5 provenance positive: his own whistle, laid down by him beside an open offer of whistles, is his to take back', async () => {
     const chat = await shopWithWhistle();
-    await reply(chat, 'The shopkeeper nodded at a box of tin whistles. "Tin whistle, six copper."', [{ type: 'offer', seller: SELLER, lines: [line('tin whistle', 1, 6, 'Tin whistle, six copper')] }]);
+    await reply(chat, 'The shopkeeper nodded at a box of tin whistles. "Tin whistle, 6 gold."', [{ type: 'offer', seller: SELLER, lines: [line('tin whistle', 1, 6, 'Tin whistle, 6 gold')] }]);
     assert.equal((events(await say(chat, 'I set my whistle down on the counter.', [{ type: 'drop', object: WHISTLE, qty: 1 }]), 'cmd.resolved')[0].d.status), 'resolved');
     const t = await say(chat, 'I pick my whistle back up.', [{ type: 'take', object: WHISTLE, qty: 1 }]);
     assert.equal(events(t, 'cmd.resolved')[0].d.status, 'resolved', JSON.stringify(events(t, 'cmd.resolved')));
@@ -93,7 +93,7 @@ test('D5 provenance positive: a thing he dropped from his pack, beside an open o
     assert.equal(events(r, 'cmd.resolved')[0].d.status, 'resolved', JSON.stringify(events(r, 'cmd.resolved')));
     const pouch = Object.values(valid(chat, content).objects).find((o) => o.source?.how === 'dropped' && o.holder?.loc === SHOP);
     assert.ok(pouch, 'his pouch lies on the counter');
-    await reply(chat, `The shopkeeper pointed at a row of pouches on the wall. "${pouch.name}, five copper."`, [{ type: 'offer', seller: SELLER, lines: [line(pouch.name, 1, 5, `${pouch.name}, five copper`)] }]);
+    await reply(chat, `The shopkeeper pointed at a row of pouches on the wall. "${pouch.name}, 5 gold."`, [{ type: 'offer', seller: SELLER, lines: [line(pouch.name, 1, 5, `${pouch.name}, 5 gold`)] }]);
     const t = await say(chat, 'I pick my pouch back up.', [{ type: 'take', object: pouch.id, qty: 1 }]);
     assert.equal(events(t, 'cmd.resolved')[0].d.status, 'resolved', JSON.stringify(events(t, 'cmd.resolved')));
     const s = valid(JSON.parse(JSON.stringify(chat)), content);

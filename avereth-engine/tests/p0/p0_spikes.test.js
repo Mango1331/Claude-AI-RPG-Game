@@ -120,7 +120,7 @@ test('S1 scoring: anyOf, allow, wrong argument, false command, order', () => {
     assert.equal(bad.type_only, 1);
     assert.equal(bad.false_commands.length, 1);
     assert.equal(bad.order_ok, false);
-    assert.equal(matchCommand({ anyOf: [{ type: 'pay', amount_cp: 20 }, { type: 'offer.accept', offer: 'o.r' }] }, { type: 'offer.accept', offer: 'o.r' }).full, true);
+    assert.equal(matchCommand({ anyOf: [{ type: 'pay', amount_gold: 20 }, { type: 'offer.accept', offer: 'o.r' }] }, { type: 'offer.accept', offer: 'o.r' }).full, true);
     const neg = scoreCase({ expect: [] }, [{ seq: 1, type: 'buy', what: 'x' }]);
     assert.equal(neg.negative_ok, false);
     const agg = aggregate([{ score: good, predicted_count: 3 }, { score: neg, predicted_count: 1 }]);
@@ -260,7 +260,7 @@ test('S2 after P0, --vocab v4: the product extractor and its firewall; a forbidd
                 if (!req.messages.some((m) => m.content.includes('Reeve Aldous') && m.content.includes('TURNS IN'))) return r;
                 const v = JSON.parse(r.content);
                 // in the current contract (delta-1.13: phase, relation, money) – the reeve claims a handover now
-                v.deltas.push({ scene: null, seq: v.deltas.length + 1, type: 'coin.gift', from: 'npc.reeve_aldous', cp: 80, why: 'payment for the Wolf Problem', said: null, job: null, phase: 'transferred', relation: 'independent', money: null });
+                v.deltas.push({ scene: null, seq: v.deltas.length + 1, type: 'coin.gift', from: 'npc.reeve_aldous', gold: 80, why: 'payment for the Wolf Problem', said: null, job: null, phase: 'transferred', relation: 'independent', money: null });
                 return { content: JSON.stringify(v) };
             },
         });

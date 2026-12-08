@@ -63,8 +63,8 @@ test('the run replays with the invariants intact; creation by System panels, the
 test('turn 8 "*i give her one Silver*": handing over money is paying; the Guild Rank inside a longer value counts', () => {
     assert.ok(authorization(T(8).input).pay);
     assert.deepEqual(T(8).reply.rejected, []);
-    assert.equal(T(8).state.entities.pc.sheet.coin_cp, 40);
-    assert.match(T(8).panel, /COIN -1 Silver → 4 Silver · registration fee/);
+    assert.equal(T(8).state.entities.pc.sheet.gold, 40);
+    assert.match(T(8).panel, /COIN -10 gold → 40 gold · registration fee/);
     assert.equal(truth(T(8).state, 'pc', 'guild_rank')[0].o, 'Novice', '"Novice, registered (F claimed)"');
 });
 

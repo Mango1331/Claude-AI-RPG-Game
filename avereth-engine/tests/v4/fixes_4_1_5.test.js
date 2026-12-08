@@ -44,7 +44,7 @@ const play = (state, commands) => { const s = structuredClone(state); const ctx 
 const rules = (r) => r.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.rule);
 const boarListing = fx.listings.find((l) => /Gnaw-Hide/.test(l.title));
 function contract(s, id, listing, status = 'active') {
-    s.quests[id] = { id, title: listing.title, kind: 'guild_contract', status, rank: 'Novice', level: listing.level, qtype: listing.qtype, payout_cp: listing.payout_cp, client: listing.client,
+    s.quests[id] = { id, title: listing.title, kind: 'guild_contract', status, rank: 'Novice', level: listing.level, qtype: listing.qtype, payout_gold: listing.payout_gold, client: listing.client,
         desired_end_state: listing.desired_end_state, details: [], notes: [], proof: listing.proof.map((p, i) => ({ id: `p${i + 1}`, ...p })),
         objectives: listing.objectives.map((o, i) => ({ id: `o${i + 1}`, ...o, status: 'open' })), history: status === 'active' ? [{ turn: s.turn, minute: 0, status: 'active' }] : [], source: { board: HALL, branch: 'loc.redmarch' } };
     s.guild.membership = { rank: 'Novice', since: { turn: 1, minute: 0 }, branch: 'loc.redmarch' };
@@ -97,7 +97,7 @@ test('a cull the generator gave a confirmation errand is still a hunt; the erran
 // ------------------------------------------------------------------------------------------------ 3. quest notes
 test('a quest note drops what is the engine\'s (status, payout, XP, rank) and keeps the story; a false status is corrected', () => {
     const listed = contract(structuredClone(base), 'quest.boars', boarListing, 'listed');
-    const note = "Contract registered and active; payout 60 cp from the Alderwatch drawer. Proof at turn-in: boar tusks, or Harl Cotter's own mark signing for them alive or dead. Cotter has already gone through three adventurers this season; the boars return after dark and he has lost patience.";
+    const note = "Contract registered and active; payout 60 gold from the Alderwatch drawer. Proof at turn-in: boar tusks, or Harl Cotter's own mark signing for them alive or dead. Cotter has already gone through three adventurers this season; the boars return after dark and he has lost patience.";
     const detail = (s, n) => applyWorld(after(s), content, { expected: {}, deltas: [{ seq: 1, type: 'quest.detail', quest: 'quest.boars', note: n, schedule: null }] }, { msg: 9 });
     const r = detail(listed, note);
     assert.deepEqual(r.state.quests['quest.boars'].details.map((x) => x.note), ["Proof at turn-in: boar tusks, or Harl Cotter's own mark signing for them alive or dead. Cotter has already gone through three adventurers this season; the boars return after dark and he has lost patience."], 'the complete remaining story clauses survive');
@@ -106,16 +106,16 @@ test('a quest note drops what is the engine\'s (status, payout, XP, rank) and ke
     const active = contract(structuredClone(base), 'quest.boars', boarListing, 'active');
     assert.deepEqual(detail(active, note).corrections.filter((c) => /LISTED|ACTIVE/.test(c)), []);
     // the story stays: a client's own bonus, a price on the road, the route
-    for (const keep of ['Cotter adds a bonus of 10 cp from his own purse if the fence stays whole.', 'The ferry over the Mill Race costs 2 cp.', 'The boars are most active at dusk near the wallow.']) {
+    for (const keep of ['Cotter adds a bonus of 10 gold from his own purse if the fence stays whole.', 'The ferry over the Mill Race costs 2 gold.', 'The boars are most active at dusk near the wallow.']) {
         assert.equal(engineClause(keep), false, keep);
         assert.deepEqual(detail(active, keep).state.quests['quest.boars'].details.map((x) => x.note), [keep]);
     }
     // only the engine's: refused as a whole
-    assert.deepEqual(rules(detail(active, 'Contract logged and active; payout 60 cp from the drawer.')), ['engine_owned_detail']);
+    assert.deepEqual(rules(detail(active, 'Contract logged and active; payout 60 gold from the drawer.')), ['engine_owned_detail']);
     // a note that also names Quest XP, rank or promotion, or changes the payment: only those clauses go (4.1.4: the
     // firewall refused the whole note, and the story in it with it)
     for (const [n, kept] of [
-        ['Payout 60 cp and 15 Quest XP at the desk. A clean cull counts toward his promotion. The boars sleep in the beech copse by day.', 'The boars sleep in the beech copse by day.'],
+        ['Payout 60 gold and 15 Quest XP at the desk. A clean cull counts toward his promotion. The boars sleep in the beech copse by day.', 'The boars sleep in the beech copse by day.'],
         ['No payment if the fence is broken again. The registration fee is waived for him. Cotter keeps a lantern lit at the gate.', 'Cotter keeps a lantern lit at the gate.'],
     ]) {
         const m = detail(active, n);
@@ -217,7 +217,8 @@ test('the narrator contract carries its revision; the extractor is told about st
     // extractor's version in .281; the format and the rules of the answer are unchanged)
     assert.equal(EXTRACTOR_VERSION, 'extract-5.33'); // .287 (GPT-U26-07, V1): a reach to a sign at his own open ground needs no arrive, the search line only for a search begun elsewhere, LOCAL HUNT EXPLORATION without its arrive sentence // .285 (Fachplan Reise/Ort/Szene §3.6): optional arrive.realizes/step, arrive.open for every new site, expected.approach.at, MARKS, four format sentences // .280: rule 44 a newcomer's place on a GO, thread.said (delta-1.19); .146: bounded repair for missing merchant presence/identity; .186: creature.new armed; .277: name learning (User21 R2-02); .278 B1: arrive.open, creature.new/person.new unseen (delta-1.17); .279 K1: name sources (rule 11), a new person's echoed who and a name learned without p read as meant
     // 4.1.5 introduced delta-0.15; later rounds raise it (c.6.3+). The pin is "this vocabulary or a later one", not the old number
-    assert.ok(Number(content.deltaVocab.version.replace('delta-', '')) >= 0.15, content.deltaVocab.version);
+    // (Paket 1C: an experimental revision carries a suffix, delta-1.23-exp-arch1; its number is the leading one)
+    assert.ok(Number(content.deltaVocab.version.match(/^delta-(\d+\.\d+)/)?.[1]) >= 0.15, content.deltaVocab.version);
     assert.deepEqual(content.deltaVocab.deltas.find((d) => d.type === 'creature.new').fields.stronger, { type: 'boolean', nullable: true });
     assert.ok(content.deltaVocab.rules.some((r) => /stronger: true only when the reply clearly establishes/.test(r) && /Never from a name or label alone/.test(r)));
 });

@@ -16,14 +16,14 @@ import { validateState } from '../../src/validate.js';
 import { paidWorkLine } from '../../src/v4/trade.js';
 
 const content = await loadProductContent();
-const PROSE = 'The cooper looked around the well crowd, and the crowd looked back, and a few hands went to belts and apron strings. Coppers found their way to him in a loose little stream—two here, three there, the fishwife pressing one in last with a look that dared anyone to count cheaper. He held the result out for all to see.\n\n"Fourteen coppers," he said. "That\'s the goose and the gander both, for the village. Bird\'s yours too—feathers, meat, whatever you keep. And my missus\'s loaf, that stands either way."';
-const SAID = '"Fourteen coppers," he said. "That\'s the goose and the gander both, for the village. Bird\'s yours too—feathers, meat, whatever you keep."';
+const PROSE = 'The cooper looked around the well crowd, and the crowd looked back, and a few hands went to belts and apron strings. Coppers found their way to him in a loose little stream—two here, three there, the fishwife pressing one in last with a look that dared anyone to count cheaper. He held the result out for all to see.\n\n"14 gold," he said. "That\'s the goose and the gander both, for the village. Bird\'s yours too—feathers, meat, whatever you keep. And my missus\'s loaf, that stands either way."';
+const SAID = '"14 gold," he said. "That\'s the goose and the gander both, for the village. Bird\'s yours too—feathers, meat, whatever you keep."';
 const COOPER = { seq: 1, type: 'person.new', ref: 'cooper', name: null, role: 'cooper', desc: ['broad cooper with a leather apron'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' };
-const LINE = (what, price_cp, said, more = {}) => ({ what, kind: 'service', service: 'other', qty: 1, price_cp, said, effect: null, teaches: null, equipment: null, base: null, quality: null,
-    phase: 'firm', condition: null, pricing: { basis: 'total', quote: said, currency_quote: null }, ...more });
+const LINE = (what, price_gold, said, more = {}) => ({ what, kind: 'service', service: 'other', qty: 1, price_gold, said, effect: null, teaches: null, equipment: null, base: null, quality: null,
+    phase: 'firm', condition: null, pricing: { basis: 'total', quote: said }, ...more });
 // the original extractor line of n175 (only the seller id is this campaign's)
-const HUNT = LINE("kill the gander on the west road, for the village; the bird's remains stay Alaric's", 14, SAID, { pricing: { basis: 'total', quote: 'Fourteen coppers', currency_quote: null } });
-const coin = (g) => g.state().entities.pc.sheet.coin_cp;
+const HUNT = LINE("kill the gander on the west road, for the village; the bird's remains stay Alaric's", 14, SAID, { pricing: { basis: 'total', quote: '14 gold' } });
+const coin = (g) => g.state().entities.pc.sheet.gold;
 const cooper = (g) => Object.keys(g.state().entities).find((id) => /cooper/.test(id));
 const open = (g) => Object.values(g.state().offers).filter((o) => o.status === 'open' && !o.canon);
 function reloaded(g) {
@@ -38,8 +38,8 @@ async function village(lines = [], prose = 'He goes to the well. The cooper is t
         deltas: [COOPER, ...(lines.length ? [{ seq: 2, type: 'offer', seller: 'cooper', lines }] : [])], prose });
     return g;
 }
-const ACCEPT = (offer, quote = 'I accept the fourteen coppers') => ({ type: 'offer.accept', offer, lines: ['l1'], qty: null, party_words: null, agreed_cp: 14,
-    price_evidence: { basis: 'total', quote: 'fourteen coppers', currency_quote: 'coppers' }, quote });
+const ACCEPT = (offer, quote = 'I accept the 14 gold') => ({ type: 'offer.accept', offer, lines: ['l1'], qty: null, party_words: null, agreed_gold: 14,
+    price_evidence: { basis: 'total', quote: '14 gold' }, quote });
 
 test('.187 P1 Rogue #116 (original line): Alaric\'s hunt for the village is no offer of the cooper; the narrator is told; nothing to accept (.186: stored, −14 cp)', async () => {
     const g = await village();
@@ -49,7 +49,7 @@ test('.187 P1 Rogue #116 (original line): Alaric\'s hunt for the village is no o
     assert.ok((r.record.rejected || []).some((x) => x.rule === 'work_not_purchase'), JSON.stringify(r.record.rejected));
     assert.ok((r.record.corrections || []).some((c) => /offers Alaric pay for work \(kill the gander.*\); it is nothing he buys, and accepting it costs him nothing/.test(c)));
     const before = coin(g);
-    await say(g, 'I accept the fourteen coppers, fetch the barrow and head down the west lane.', ACCEPT('offer.t116.6'));
+    await say(g, 'I accept the 14 gold, fetch the barrow and head down the west lane.', ACCEPT('offer.t116.6'));
     assert.equal(coin(g), before, 'no coin');
     assert.ok(!lastUser(g).events.some((e) => e.t === 'coin.changed' || e.t === 'transaction.completed'));
     reloaded(g);
@@ -62,7 +62,7 @@ test('.187 P1 Rogue #117: an offer of that kind stored before (an older chat) is
     const offer = { id: 'offer.t116.6', seller: id, at: g.state().scene.at, status: 'open', canon: false, turn: g.state().turn, lines: [{ id: 'l1', ...HUNT, terms: 'firm' }] };
     const r = rec(g.chat.at(-1)); r.events.push({ t: 'offer.created', d: { offer } });
     const before = coin(g);
-    await say(g, 'I accept the fourteen coppers, fetch the barrow and head down the west lane.', ACCEPT('offer.t116.6'));
+    await say(g, 'I accept the 14 gold, fetch the barrow and head down the west lane.', ACCEPT('offer.t116.6'));
     assert.equal(coin(g), before);
     assert.match(linesOf(g), /NOT BOUGHT — kill the gander on the west road, for the village; the bird's remains stay Alaric's: this is work Alaric would do for [^,]+, who would pay him; accepting it pays nobody and no coin changes hands now/);
     assert.deepEqual(outcomeOf(g).resolutions.map((x) => [x.type, x.status]), [['offer.accept', 'refused']]);
@@ -72,42 +72,42 @@ test('.187 P1 against: his pay handed to him stays coin.gift (Rogue #114: +8 "th
     const g = await village();
     await say(g, '"whatever the cooper thinks fair."');
     const before = coin(g);
-    await g.reply('The cooper counted into his palm and held it out. "Eight coppers." Eight coppers went into Alaric\'s palm.', { expected: {}, deltas: [{ seq: 1, type: 'coin.gift', from: cooper(g), cp: 8, why: "the cooper's thanks", said: 'Eight coppers went into Alaric\'s palm.', phase: 'transferred', relation: 'independent', money: { quote: 'Eight coppers', currency_quote: null }, repeat_of: null }] });
+    await g.reply('The cooper counted into his palm and held it out. "8 gold." 8 gold went into Alaric\'s palm.', { expected: {}, deltas: [{ seq: 1, type: 'coin.gift', from: cooper(g), gold: 8, why: "the cooper's thanks", said: '8 gold went into Alaric\'s palm.', phase: 'transferred', relation: 'independent', money: { quote: '8 gold' }, repeat_of: null }] });
     assert.equal(coin(g), before + 8);
 });
 
 test('.187 P1 against: services he buys stay purchases – a bath, a healer, a guide, a room and supper', async () => {
     for (const [what, kind, service, price, said] of [
-        ['a hot bath', 'service', 'other', 2, 'two copper'], ['bind and heal your wounds', 'service', 'healing', 5, 'five copper'],
-        ['guide you across the marsh to the ford', 'service', 'other', 6, 'six copper'], ['a room for the night and supper', 'service', 'lodging', 3, 'three copper'],
+        ['a hot bath', 'service', 'other', 2, '2 gold'], ['bind and heal your wounds', 'service', 'healing', 5, '5 gold'],
+        ['guide you across the marsh to the ford', 'service', 'other', 6, '6 gold'], ['a room for the night and supper', 'service', 'lodging', 3, '3 gold'],
     ]) {
         const g = await village([LINE(what, price, said, { kind, service })], `He goes to the well. The cooper is there. "${what}, ${said}."`);
         const o = open(g)[0];
         assert.ok(o, `${what}: stored`);
         const before = coin(g);
-        await say(g, `I take it, ${said}.`, { type: 'offer.accept', offer: o.id, lines: ['l1'], qty: null, party_words: null, agreed_cp: price, price_evidence: { basis: 'total', quote: said, currency_quote: null }, quote: `I take it, ${said}.` });
+        await say(g, `I take it, ${said}.`, { type: 'offer.accept', offer: o.id, lines: ['l1'], qty: null, party_words: null, agreed_gold: price, price_evidence: { basis: 'total', quote: said }, quote: `I take it, ${said}.` });
         assert.equal(coin(g), before - price, what);
     }
 });
 
 test('.187 P1 against: a task with no direction is asked about, unless his own words hire it (no own decision of the engine)', async () => {
-    const g = await village([LINE('clear the rats from your cellar', 4, 'four copper')], 'He goes to the well. The ratcatcher-cooper is there. "clear the rats from your cellar, four copper."');
+    const g = await village([LINE('clear the rats from your cellar', 4, '4 gold')], 'He goes to the well. The ratcatcher-cooper is there. "clear the rats from your cellar, 4 gold."');
     const o = open(g)[0];
     assert.ok(o, 'a task alone is stored (it may be bought)');
     const before = coin(g);
-    await say(g, 'Agreed, four copper.', { type: 'offer.accept', offer: o.id, lines: ['l1'], qty: null, party_words: null, agreed_cp: 4, price_evidence: { basis: 'total', quote: 'four copper', currency_quote: null }, quote: 'Agreed, four copper.' });
+    await say(g, 'Agreed, 4 gold.', { type: 'offer.accept', offer: o.id, lines: ['l1'], qty: null, party_words: null, agreed_gold: 4, price_evidence: { basis: 'total', quote: '4 gold' }, quote: 'Agreed, 4 gold.' });
     assert.equal(coin(g), before, 'asked, not booked');
     assert.equal(lastUser(g).command?.panels?.[0]?.startsWith('[SYSTEM // CLARIFY]'), true, JSON.stringify(lastUser(g).command));
-    const h = await village([LINE('clear the rats from your cellar', 4, 'four copper')], 'He goes to the well. The ratcatcher-cooper is there. "clear the rats from your cellar, four copper."');
+    const h = await village([LINE('clear the rats from your cellar', 4, '4 gold')], 'He goes to the well. The ratcatcher-cooper is there. "clear the rats from your cellar, 4 gold."');
     const hb = coin(h);
-    await say(h, 'I hire you to clear the rats, four copper.', { type: 'offer.accept', offer: open(h)[0].id, lines: ['l1'], qty: null, party_words: null, agreed_cp: 4, price_evidence: { basis: 'total', quote: 'four copper', currency_quote: null }, quote: 'I hire you to clear the rats, four copper.' });
+    await say(h, 'I hire you to clear the rats, 4 gold.', { type: 'offer.accept', offer: open(h)[0].id, lines: ['l1'], qty: null, party_words: null, agreed_gold: 4, price_evidence: { basis: 'total', quote: '4 gold' }, quote: 'I hire you to clear the rats, 4 gold.' });
     assert.equal(coin(h), hb - 4, 'his own words hire it');
 });
 
 test('.187 P1 paidWorkLine: both signs make work; the deed alone is unclear; a bought service or goods are nothing', () => {
     const t = (what, more = {}) => paidWorkLine({ kind: 'service', service: 'other', what, said: null, ...more });
     assert.equal(t("kill the gander on the west road, for the village; the bird's remains stay Alaric's"), 'work');
-    assert.equal(t('hunt the wolf that takes our sheep', { said: 'There is a bounty of ten copper' }), 'work');
+    assert.equal(t('hunt the wolf that takes our sheep', { said: 'There is a bounty of 10 gold' }), 'work');
     assert.equal(t('drive off the boars for the farm'), 'work');
     assert.equal(t('get rid of the rats for us'), 'work');
     assert.equal(t('clear the rats from your cellar'), 'unclear');
@@ -124,30 +124,30 @@ test('.187 P1 paidWorkLine: both signs make work; the deed alone is unclear; a b
 // work Alaric would do. The village's hunt for Alaric (Rogue #116) stays work.
 test('.187 P1 follow-up: a hunter Alaric hires is a service he buys when his words hire it – never refused as his own work', async () => {
     for (const [what, said] of [
-        ['track down and kill the wolf that took your goat', '"Twelve copper for my trouble, and I\'ll have it skinned by dusk."'],
-        ['hunt the boar in the beech wood', '"My wages are twelve copper, paid before I go."'],
-        ['kill the beast troubling his camp for him', '"Twelve copper and I\'ll kill it for you myself."'],
-        ['kill the rats for the village', '"I am the town pest controller. Pay me twelve copper and I\'ll do it."'],
+        ['track down and kill the wolf that took your goat', '"12 gold for my trouble, and I\'ll have it skinned by dusk."'],
+        ['hunt the boar in the beech wood', '"My wages are 12 gold, paid before I go."'],
+        ['kill the beast troubling his camp for him', '"12 gold and I\'ll kill it for you myself."'],
+        ['kill the rats for the village', '"I am the town pest controller. Pay me 12 gold and I\'ll do it."'],
     ]) {
         const g = await village([LINE(what, 12, said)], `He goes to the well. A hunter is there. ${said}`);
         const o = open(g)[0];
         assert.ok(o, `${what}: stored as an offer`);
         assert.equal(paidWorkLine(o.lines[0]), 'unclear', what);
         const before = coin(g);
-        await say(g, 'I hire you, twelve copper.', { type: 'offer.accept', offer: o.id, lines: ['l1'], qty: null, party_words: null, agreed_cp: 12, price_evidence: { basis: 'total', quote: 'twelve copper', currency_quote: 'copper' }, quote: 'I hire you, twelve copper.' });
+        await say(g, 'I hire you, 12 gold.', { type: 'offer.accept', offer: o.id, lines: ['l1'], qty: null, party_words: null, agreed_gold: 12, price_evidence: { basis: 'total', quote: '12 gold' }, quote: 'I hire you, 12 gold.' });
         assert.equal(coin(g), before - 12, `${what}: bought`);
         assert.doesNotMatch(linesOf(g), /NOT BOUGHT/);
         reloaded(g);
     }
-    const h = await village([LINE('track down and kill the wolf that took your goat', 12, '"Twelve copper for my trouble."')], 'He goes to the well. A hunter is there. "Twelve copper for my trouble."');
+    const h = await village([LINE('track down and kill the wolf that took your goat', 12, '"12 gold for my trouble."')], 'He goes to the well. A hunter is there. "12 gold for my trouble."');
     const hb = coin(h);
-    await say(h, 'Agreed, twelve copper.', { type: 'offer.accept', offer: open(h)[0].id, lines: ['l1'], qty: null, party_words: null, agreed_cp: 12, price_evidence: { basis: 'total', quote: 'twelve copper', currency_quote: 'copper' }, quote: 'Agreed, twelve copper.' });
+    await say(h, 'Agreed, 12 gold.', { type: 'offer.accept', offer: open(h)[0].id, lines: ['l1'], qty: null, party_words: null, agreed_gold: 12, price_evidence: { basis: 'total', quote: '12 gold' }, quote: 'Agreed, 12 gold.' });
     assert.equal(coin(h), hb, 'without his hiring words it is asked, not booked');
     assert.equal(lastUser(h).command?.panels?.[0]?.startsWith('[SYSTEM // CLARIFY]'), true);
     const t = (what, said = null) => paidWorkLine({ kind: 'service', service: 'other', what, said });
     // the review's probe (§3.3): a pest controller sells his own work, "for the village" names only who benefits
-    assert.equal(t('kill the rats for the village', "Pay me five copper and I'll do it"), 'unclear');
+    assert.equal(t('kill the rats for the village', "Pay me 5 gold and I'll do it"), 'unclear');
     assert.equal(t("kill the gander on the west road, for the village; the bird's remains stay Alaric's"), 'work', 'Rogue #116 unchanged');
-    assert.equal(t('hunt the wolf that takes our sheep', '"I\'ll pay you ten copper for it."'), 'work', 'he is paid: his work');
-    assert.equal(t('clear the rats for me', '"We\'ll pay you four copper."'), 'work');
+    assert.equal(t('hunt the wolf that takes our sheep', '"I\'ll pay you 10 gold for it."'), 'work', 'he is paid: his work');
+    assert.equal(t('clear the rats for me', '"We\'ll pay you 4 gold."'), 'work');
 });

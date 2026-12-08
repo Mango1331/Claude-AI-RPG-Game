@@ -8,18 +8,19 @@ import { playerCase, events, valid } from './pilot01_lib.js';
 
 const content = await loadProductContent();
 
-test('K7 original T27: the refusal names 80 cp needed, 70 cp (7 Silver) in his purse, 10 cp short, one purse', async () => {
+test('K7 original T27: the refusal names 80 gold needed, 70 gold in his purse, 10 gold short, one coin', async () => {
     const { chat, r } = await playerCase(content, 53);
     const out = events(r, 'outcome.recorded')[0].d.outcome;
     const line = out.actions.join('\n');
     assert.match(line, /NOT BOUGHT/);
-    assert.match(line, /80 cp \(8 Silver\) needed; he has 70 cp \(7 Silver\), 10 cp \(1 Silver\) short/);
-    assert.match(line, /one purse \(1 silver = 10 copper, 1 gold = 100 copper\): no coin needs changing/);
-    assert.equal(valid(chat, content).entities.pc.sheet.coin_cp, 70, 'nothing changes hands');
+    assert.match(line, /80 gold needed; he has 70 gold, 10 gold short/);
+    // Arch P1C: no coin ladder to explain (A0: "one purse (1 silver = 10 copper, 1 gold = 100 copper)")
+    assert.match(line, /Gold is the one coin: nothing needs changing, and changing coin makes up nothing/);
+    assert.equal(valid(chat, content).entities.pc.sheet.gold, 70, 'nothing changes hands');
     assert.equal(events(r, 'transaction.completed').length, 0);
 });
 
-test('K7 unchanged: a purchase he can pay for is booked as before (T42, the Primer for 30 cp)', async () => {
+test('K7 unchanged: a purchase he can pay for is booked as before (T42, the Primer for 30 gold)', async () => {
     const { r } = await playerCase(content, 83);
     assert.equal(events(r, 'transaction.completed').length, 1);
     assert.ok(!events(r, 'outcome.recorded')[0].d.outcome.actions.join(' ').includes('short'));

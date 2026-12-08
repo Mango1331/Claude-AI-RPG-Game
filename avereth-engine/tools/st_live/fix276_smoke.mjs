@@ -361,7 +361,7 @@ export async function campaignSmoke({ page, idle, calls, send, getDriver, setDri
     const look = () => page.evaluate(async (base) => {
         const c = SillyTavern.getContext(), { foldChat } = await import(base + 'src/host.js'), f = foldChat(c.chat), s = f.state, sh = s.entities.pc.sheet;
         const events = c.chat.reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0);
-        return { length: c.chat.length, events, errors: (f.errors || []).length, turn: s.turn, minute: s.clock.minute, at: s.scene.at, hp: sh.hp, mp: sh.mp, coin: sh.coin_cp,
+        return { length: c.chat.length, events, errors: (f.errors || []).length, turn: s.turn, minute: s.clock.minute, at: s.scene.at, hp: sh.hp, mp: sh.mp, coin: sh.gold,
             quests: Object.keys(s.quests || {}).length, verify: globalThis.averethProjection?.verify?.() ?? null,
             status: document.querySelector('#avereth-statusbar')?.innerText.replace(/\s+/g, ' ').trim() || '', cards: document.querySelectorAll('#chat .av-turncard').length,
             last: { swipe: c.chat.at(-1)?.swipe_id ?? 0, swipes: c.chat.at(-1)?.swipes?.length ?? 0 } };

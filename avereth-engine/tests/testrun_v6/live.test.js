@@ -58,7 +58,7 @@ test('the run replays with the invariants intact; every reply has its report, th
 
 test('a name with the family name added is his name: whoever is told "Alaric Red" knows Alaric\'s name, nobody believes a false one', () => {
     // the gate guard ("knows name of": Alaric Red) and the Guild clerk ("name": Alaric Red, from the separate request)
-    const gate = T('*i pay one copper').state;
+    const gate = T('*i pay 1 gold').state;
     assert.ok(knows(gate, 'npc.guard_old', PC_NAME_FACT));
     const desk = T('Hello im Alaric Red').state;
     const clerk = Object.values(desk.entities).find((e) => e.kind === 'npc' && /guild clerk/.test(e.name || ''));
@@ -85,10 +85,10 @@ test('the city named with its realm or with a spot in it is still Alderwatch: no
 
 test('a quest keeps the reward it was posted with, and the engine block and the HUD show it', () => {
     const q = run.turns.at(-1).state.quests['quest.night_watch_tanners_row_storehouse'];
-    assert.equal(q.reward, '25 silver from owner via Guild');
-    assert.match(T('Alaric Red Sir').context.text, /Quest \(offered, Novice Guild contract\): Night Watch, Tanner's Row Storehouse — from [^\n]* — reward: 25 silver from owner via Guild/);
+    assert.equal(q.reward, '250 gold from owner via Guild');
+    assert.match(T('Alaric Red Sir').context.text, /Quest \(offered, Novice Guild contract\): Night Watch, Tanner's Row Storehouse — from [^\n]* — reward: 250 gold from owner via Guild/);
     const hudQuests = characterRows(run.turns.at(-1).state, content).find(([k]) => k === 'Quests')[1];
-    assert.match(hudQuests, /Night Watch, Tanner's Row Storehouse \(offered · Novice · [^)]*reward 25 silver from owner via Guild\)/);
+    assert.match(hudQuests, /Night Watch, Tanner's Row Storehouse \(offered · Novice · [^)]*reward 250 gold from owner via Guild\)/);
 });
 
 test('the separate report request sets no story thread: the registration was never left "fee due" in the engine block', () => {

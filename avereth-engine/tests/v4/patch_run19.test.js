@@ -29,36 +29,36 @@ test('Run19 T82: current bed and soup have separate explicit prices',()=>{
  const s=before(163), p=f.cases[82].plans[0];assert.deepEqual(parsePlan(JSON.stringify(p),content.commandVocab,ctx(s),f.cases[82].input).errors,[]);
  const r=run(s,p.commands);assert.deepEqual(r.events.filter(e=>e.t==='coin.changed').map(e=>e.d.delta),[-3]);
 });
-// Build .144 (S2): the engine reads no second price out of his words; a price he names is agreed_cp (his explicit
+// Build .144 (S2): the engine reads no second price out of his words; a price he names is agreed_gold (his explicit
 // limit, planner-checked against his words) and stops a different stored total. A discount stays no acceptance.
 test('Run19 (.144) a different agreed total or a discount is no acceptance; item prices in his words are no second price reader',()=>{
  const o=before(163).offers['offer.t162.7'];
- for(const [quote,agreed_cp] of [['Two copper for the bed and two copper for the soup. I take both.',4],["I take both for two copper.",2]])
-  assert.ok(acceptanceWhy({lines:['l1','l2'],quote,agreed_cp},o,'Widow Hale',content.rules.currency),quote);
- assert.ok(acceptanceWhy({lines:['l1','l2'],quote:"I want a discount: two copper for the bed and a copper for the soup."},o,'Widow Hale',content.rules.currency));
- assert.equal(acceptanceWhy({lines:['l1','l2'],quote:'Two copper for the soup and a copper for the bed. I take both.'},o,'Widow Hale',content.rules.currency),null,'the stored total is accepted');
- assert.ok(financeHints([{seq:1,type:'offer.accept',offer:o.id,lines:['l1','l2'],agreed_cp:null,quote:"I take both for two copper."}],content.rules.currency).length,'the planner is asked to carry his price as agreed_cp');
+ for(const [quote,agreed_gold] of [['2 gold for the bed and 2 gold for the soup. I take both.',4],["I take both for 2 gold.",2]])
+  assert.ok(acceptanceWhy({lines:['l1','l2'],quote,agreed_gold},o,'Widow Hale'),quote);
+ assert.ok(acceptanceWhy({lines:['l1','l2'],quote:"I want a discount: 2 gold for the bed and 1 gold for the soup."},o,'Widow Hale'));
+ assert.equal(acceptanceWhy({lines:['l1','l2'],quote:'2 gold for the soup and 1 gold for the bed. I take both.'},o,'Widow Hale'),null,'the stored total is accepted');
+ assert.ok(financeHints([{seq:1,type:'offer.accept',offer:o.id,lines:['l1','l2'],agreed_gold:null,quote:"I take both for 2 gold."}]).length,'the planner is asked to carry his price as agreed_gold');
 });
 test('Run19 explicit total and mixed currency remain valid',()=>{
- const o=before(163).offers['offer.t162.7'];assert.equal(acceptanceWhy({lines:['l1','l2'],quote:'I take both for three copper.'},o,'Widow Hale',content.rules.currency),null);
- const x={...o,lines:[{...o.lines[0],price_cp:15}]};assert.equal(acceptanceWhy({lines:['l1'],quote:'I take it for one silver and five copper.'},x,'Widow Hale',content.rules.currency),null);
+ const o=before(163).offers['offer.t162.7'];assert.equal(acceptanceWhy({lines:['l1','l2'],quote:'I take both for 3 gold.'},o,'Widow Hale'),null);
+ const x={...o,lines:[{...o.lines[0],price_gold:15}]};assert.equal(acceptanceWhy({lines:['l1'],quote:'I take it for 15 gold.'},x,'Widow Hale'),null);
 });
 test('Run19 original T89 two invalid scopes become a safe panel, with no booking',async()=>{
- const r=await act(f.cases[89].plans);assert.equal(r.result.action,'panels');assert.equal(r.record.plan.failed,false);assert.equal(r.record.events.length,0);assert.equal(r.state.entities.pc.sheet.coin_cp,289);assert.match(r.result.text||r.result.panel||r.record.command?.panels?.join('')||JSON.stringify(r.result),/CLARIFY/);
+ const r=await act(f.cases[89].plans);assert.equal(r.result.action,'panels');assert.equal(r.record.plan.failed,false);assert.equal(r.record.events.length,0);assert.equal(r.state.entities.pc.sheet.gold,289);assert.match(r.result.text||r.result.panel||r.record.command?.panels?.join('')||JSON.stringify(r.result),/CLARIFY/);
  assert.equal(r.calls,2);assert.deepEqual(foldChat(JSON.parse(JSON.stringify(r.chat))).state,r.state);
 });
 test('Run19 malformed plans still abort rather than becoming a success panel',async()=>{
  const r=await act([{commands:[{type:'made.up'}]}]);assert.equal(r.result.action,'not_executed');assert.equal(r.record.plan.failed,true);assert.equal(r.record.events.length,0);
 });
-test('Run19 bed only now: two copper, no prepaid breakfast, dependent sleep works',async()=>{
- const p=structuredClone(f.cases[89].plans[0]);p.commands[0].lines=['l1'];p.commands[0].agreed_cp=2;
+test('Run19 bed only now: 2 gold, no prepaid breakfast, dependent sleep works',async()=>{
+ const p=structuredClone(f.cases[89].plans[0]);p.commands[0].lines=['l1'];p.commands[0].agreed_gold=2;
  p.commands.splice(1,1);p.commands[1]={seq:2,type:'activity',kind:'sleep',until:'dawn',quote:'sleep until the sixth bell',needs:1};
  const r=await act([p]);assert.equal(r.record.plan.failed,false);assert.deepEqual(r.record.events.filter(e=>e.t==='coin.changed').map(e=>e.d.delta),[-2]);assert.equal(r.record.events.filter(e=>e.t==='service.granted'&&e.d.service==='meal').length,0);assert.equal(r.record.events.some(e=>e.t==='time.advanced'),true);
  assert.deepEqual(foldChat(JSON.parse(JSON.stringify(r.chat))).state,r.state);
  const saved=structuredClone(r.record.events);await prepareGenerationAsync(r.chat,content,{type:'regenerate',settings:{planner:true},llm:()=>{throw Error('must reuse')}});assert.deepEqual(rec(r.chat[177]).events,saved);
  r.chat[177].mes='I ask about the weather.';
  await prepareGenerationAsync(r.chat,content,{type:'regenerate',settings:{planner:true},llm:async()=>JSON.stringify({commands:[]})});
- assert.equal(foldChat(r.chat).state.entities.pc.sheet.coin_cp,289);
+ assert.equal(foldChat(r.chat).state.entities.pc.sheet.gold,289);
 });
 test('Run19 T59 Guild landmark stays an inn, never a foreign Hall',()=>{
  for(const name of ['an inn near the Guild hall','a shop next to the Guild hall','lodging opposite the Guild office','an inn behind the Guild branch in Asterhall']){
@@ -104,8 +104,8 @@ test('Run19 true Guild interiors keep their Hall ancestor and anonymous return s
 });
 test('Run19 positional evidence respects quantities and counterparty',()=>{
  const o=before(163).offers['offer.t162.7'];
- assert.ok(acceptanceWhy({lines:['l1','l2'],quote:'Two copper for the bed and a copper for the soup.',party_words:'someone else'},o,'Widow Hale',content.rules.currency));
- assert.ok(acceptanceWhy({lines:['l1','l2'],qty:2,quote:'Two copper for the bed and a copper for the soup.'},o,'Widow Hale',content.rules.currency));
+ assert.ok(acceptanceWhy({lines:['l1','l2'],quote:'2 gold for the bed and 1 gold for the soup.',party_words:'someone else'},o,'Widow Hale'));
+ assert.ok(acceptanceWhy({lines:['l1','l2'],qty:2,quote:'2 gold for the bed and 1 gold for the soup.'},o,'Widow Hale'));
 });
 
 test('Run19 pure trade conflict survives a repair transport failure without executing the rejected plan',async()=>{

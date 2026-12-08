@@ -44,7 +44,7 @@ export async function campaign278Smoke({ page, idle, calls, send, getDriver, set
         const f = foldChat(c.chat), s = f.state, sh = s.entities.pc.sheet;
         const events = c.chat.reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0);
         const members = Object.fromEntries(Object.entries(s.party?.members || {}).map(([id, m]) => [id, m.mode]));
-        return { length: c.chat.length, events, errors: (f.errors || []).length, failures: (f.failures || []).length, turn: s.turn, minute: s.clock.minute, at: s.scene.at, hp: sh.hp, mp: sh.mp, coin: sh.coin_cp,
+        return { length: c.chat.length, events, errors: (f.errors || []).length, failures: (f.failures || []).length, turn: s.turn, minute: s.clock.minute, at: s.scene.at, hp: sh.hp, mp: sh.mp, coin: sh.gold,
             members, present: s.scene.present.slice(), memories: (s.memories || []).length,
             verify: globalThis.averethProjection?.verify?.() ?? null,
             status: document.querySelector('#avereth-statusbar')?.innerText.replace(/\s+/g, ' ').trim() || '', cards: document.querySelectorAll('#chat .av-turncard').length,
@@ -99,9 +99,9 @@ export async function campaign278Smoke({ page, idle, calls, send, getDriver, set
         }, base);
         notes.hall = hall;
         checks.atGuildHall = hall.at === HALL && !!hall.clerk;
-        reply([{ seq: 1, type: 'guild.register', quote: 'Register me' }, { seq: 2, type: 'pay', to: hall.clerk, amount_cp: 20, for: 'the fee', quote: 'here are the 2 silver', money: { quote: '2 silver', currency_quote: null }, recipient_quote: null }],
+        reply([{ seq: 1, type: 'guild.register', quote: 'Register me' }, { seq: 2, type: 'pay', to: hall.clerk, amount_gold: 20, for: 'the fee', quote: 'here are the 20 gold', money: { quote: '20 gold' }, recipient_quote: null }],
             'The clerk writes him into the ledger and hands him a Guild plate.');
-        await send('Register me, please; here are the 2 silver.');
+        await send('Register me, please; here are the 20 gold.');
         await idle();
         replies = { plan: JSON.stringify({ commands: [{ seq: 1, type: 'board.read', rank: null, quote: 'I read the board.' }] }), board: BOARD, narrator: 'He reads the notices pinned to the board.', extract: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) };
         await send('I read the board.');

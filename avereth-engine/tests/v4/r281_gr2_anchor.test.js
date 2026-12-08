@@ -36,15 +36,15 @@ const OB = await import('../../src/v4/objectives.js');
 const HALL = 'loc.alderwatch.guild_hall';
 const QUIET = { open: false };
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
-const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
-const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
-const recover = (title, thing, where) => ({ family: 'recover', title, client: 'The Miller of Alderwatch', rank: 'Novice', level: 3, qtype: 'standard', payout_cp: 90,
+const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
+const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+const recover = (title, thing, where) => ({ family: 'recover', title, client: 'The Miller of Alderwatch', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 90,
     task: `Recover ${thing} from ${where}.`, desired_end_state: `${thing} is back with its owner.`,
     anchors: [{ key: 'a1', kind: 'site', name: where, parent: null, desc: null, scope: null }, { key: 'a2', kind: 'object', name: thing, desc: 'an heirloom of the family', parent: null, scope: ['a1'] }],
     objectives: [{ id: 'o1', block: 'RECOVER', anchor: 'a2' }], partial: null });
 const SWORD = recover('The Miller\'s Sword', 'the miller\'s heirloom sword', 'the old mill ruin');
 const SEAL = recover('The Lost Survey Seal', 'brass survey seal', 'the collapsed tally hut');
-const STONE = { family: 'reach', title: 'The Boundary Stone', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_cp: 40,
+const STONE = { family: 'reach', title: 'The Boundary Stone', client: 'Alderwatch Survey Office', rank: 'Novice', level: 2, qtype: 'minor', payout_gold: 40,
     task: 'Go to the boundary stone.', desired_end_state: 'Someone of the Guild has been at the boundary stone.',
     anchors: [{ key: 'a1', kind: 'site', name: 'the boundary stone', parent: null, desc: null, scope: null }], objectives: [{ id: 'o1', block: 'REACH', anchor: 'a1' }], partial: null };
 const board = (variable) => ({ listings: [hunt(1), hunt(2), hunt(3), CLEAR], variable, fallback_hunt: hunt(4) });
@@ -127,12 +127,12 @@ test('Nr. 2/18 (§3.3, N12, GPT-D-02): the thing to recover he wears is his: the
         assert.throws(() => Pruefer.checkRecord(E, structuredClone(s), [{ t: 'quest.impossible', d: { id: q.id, objective: 'o1', cause: { t: 'object.consumed', id: ref, by: 'equipped' }, why: 'worn', turn: s.turn } }], 'worn'),
             /impossibility without its cause in the world/);
         // back at the hall: the turn-in takes it off by the one return path, then the Guild takes it; paid as fixed
-        const coin = s.entities.pc.sheet.coin_cp;
+        const coin = s.entities.pc.sheet.gold;
         await say(g, '*I go back to the Guild hall and turn in the sword contract*', GO(HALL, 'I go back to the Guild hall'), { type: 'quest.turn_in', quest: q.id, quote: 'turn in the sword contract' });
         await atHall(g, 'He unbuckles the sword and hands it over.');
         s = g.state();
         assert.deepEqual([s.quests[q.id].status, s.quests[q.id].result], ['completed', 'full']);
-        assert.equal(s.entities.pc.sheet.coin_cp, coin + 90);
+        assert.equal(s.entities.pc.sheet.gold, coin + 90);
         assert.deepEqual(s.objects[ref].holder, { consumed: 'guild' });
         assert.ok(!Object.values(s.entities.pc.sheet.equipment || {}).some((p) => p?.object === ref), 'nothing of it stays worn');
         const ev = eventsOf(g);

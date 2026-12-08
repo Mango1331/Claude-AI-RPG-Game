@@ -16,12 +16,14 @@ const content = await loadProductContent();
 const SPARK = 'Lesser Spark Stone (minor arcana Skill, a small step up from a Mage\'s basic bolt)';
 const TEACHES = { source: 'stone', fn: 'bolt', tags: ['Arcane'], aspects: ['Lightning'] };
 const KEEPER = 'npc.npcdrossell_shopkeeper';
-const CABINET = 'Drossell opens the cabinet. "The Lesser Spark Stone, four silver. The Stone of Steady Hands, five silver. The Lesser Warding Stone, six silver."';
-const LINE = (what, price_cp, said, teaches) => ({ what, kind: 'goods', service: null, qty: 1, price_cp, said, effect: null, teaches });
+const CABINET = 'Drossell opens the cabinet. "The Lesser Spark Stone, 40 gold. The Stone of Steady Hands, 50 gold. The Lesser Warding Stone, 60 gold."';
+const LINE = (what, price_gold, said, teaches) => ({ what, kind: 'goods', service: null, qty: 1, price_gold, said, effect: null, teaches });
+// Arch P1C: the live extractor reported 400/500/600 for "four/five/six silver" (40/50/60), a coin-conversion slip the old
+// engine corrected; with one coin a differing number is no price (patch3 #8/#9), so the lines carry the story's numbers
 const STONES = [
-    LINE(SPARK, 400, 'four silver', TEACHES),
-    LINE('Stone of Steady Hands', 500, 'five silver', { source: 'stone', fn: null, tags: null, aspects: null }),
-    LINE('Lesser Warding Stone', 600, 'six silver', { source: 'stone', fn: 'ward', tags: ['Arcane', 'Defense'], aspects: null }),
+    LINE(SPARK, 40, '40 gold', TEACHES),
+    LINE('Stone of Steady Hands', 50, '50 gold', { source: 'stone', fn: null, tags: null, aspects: null }),
+    LINE('Lesser Warding Stone', 60, '60 gold', { source: 'stone', fn: 'ward', tags: ['Arcane', 'Defense'], aspects: null }),
 ];
 const OFFER = (seq = 1, seller = 'Drossell', lines = STONES) => ({ seq, type: 'offer', seller, lines });
 // the extractor's hand-over of msg 33 (live): the stone named on the seller, then moved to Alaric
@@ -31,12 +33,12 @@ const HANDED = (seq, holder = 'drossell', name = 'Lesser Spark Stone', qty = 1) 
 ];
 const words = (t) => t.replace(/\*/g, '').trim();
 const reply = (g, prose, deltas = []) => g.reply(prose, { expected: {}, deltas });
-const coin = (g) => g.state().entities.pc.sheet.coin_cp;
+const coin = (g) => g.state().entities.pc.sheet.gold;
 const dyn = (g) => Object.keys(g.state().entities.pc.sheet.skills).filter((k) => k.startsWith('dyn.'));
 const held = (g, word) => Object.values(g.state().objects).filter((o) => o.holder?.entity === 'pc' && o.name.includes(word));
 const rules = (y) => (y.record.rejected || []).map((r) => [r.seq, r.rule]);
 const use = (g, text, object) => say(g, text, { type: 'use', object, qty: null, quote: words(text) });
-const buy = (g, text, more = {}) => say(g, text, { type: 'buy', what: 'Lesser Spark Stone', from: null, qty: null, max_cp: null, any_price: false, quote: words(text), ...more });
+const buy = (g, text, more = {}) => say(g, text, { type: 'buy', what: 'Lesser Spark Stone', from: null, qty: null, max_gold: null, any_price: false, quote: words(text), ...more });
 
 /** Someone here as the live test stored them: no name, the story's handle among their descriptors. */
 function npc(g, id, { name = null, descriptors = ['merchant', 'lean man in his fifties, grey at the tem', 'npc.drossell_shopkeeper'] } = {}) {
@@ -97,18 +99,18 @@ async function activateAndCast(g, stone) {
 }
 
 // ------------------------------------------------------------------------------------------------ the live sequence
-test('.48 live sequence (his command): the unnamed shopkeeper offers as "Drossell"; one bought Lesser Spark Stone with its profile for 40 cp; the story\'s hand-over and the name do not make a second stone or a second Drossell', async () => {
+test('.48 live sequence (his command): the unnamed shopkeeper offers as "Drossell"; one bought Lesser Spark Stone with its profile for 40 gold; the story\'s hand-over and the name do not make a second stone or a second Drossell', async () => {
     const g = await shop();
     await say(g, '*i ask the shopkeeper what the stones in the cabinet are*');
     await reply(g, CABINET, [OFFER()]);
     const offer = Object.values(g.state().offers).find((o) => o.status === 'open');
     assert.ok(offer, 'the offer of "Drossell" is the shopkeeper\'s');
     assert.equal(offer.seller, KEEPER);
-    assert.deepEqual(offer.lines.map((l) => [l.price_cp, l.profile?.fn ?? null]), [[40, 'bolt'], [50, null], [60, 'ward']]);
-    assert.deepEqual(offer.lines[0].profile, { kind: 'skill_source', source: 'stone', title: 'Skill Stone', rank: 'F', fn: 'bolt', tags: ['Arcane'], aspects: ['Lightning'], value_cp: 400 });
+    assert.deepEqual(offer.lines.map((l) => [l.price_gold, l.profile?.fn ?? null]), [[40, 'bolt'], [50, null], [60, 'ward']]);
+    assert.deepEqual(offer.lines[0].profile, { kind: 'skill_source', source: 'stone', title: 'Skill Stone', rank: 'F', fn: 'bolt', tags: ['Arcane'], aspects: ['Lightning'], value_gold: 400 });
     // "i buy the spark stone": that line, not every stone of the cabinet
     await buy(g, '*i buy the spark stone*');
-    assert.match(outcomeOf(g).actions[0], /ACCEPTS the offer — Lesser Spark Stone .* for 40 cp/);
+    assert.match(outcomeOf(g).actions[0], /ACCEPTS the offer — Lesser Spark Stone .* for 40 gold/);
     assert.equal(coin(g), 10);
     // msg 33 (live): the extractor introduces him by name and hands the stone over in the story
     const y = await reply(g, 'Drossell pressed the stone into Alaric\'s hand and folded his fingers over it.', [
@@ -129,7 +131,7 @@ test('.48 live sequence (his command): the unnamed shopkeeper offers as "Drossel
 test('.48 live sequence (his purchase decision): the hand-over told before the offer it pays is that purchase; told after it, too', async () => {
     for (const order of ['hand-over first', 'offer first']) {
         const g = await shop();
-        await buy(g, '*if the spark stone is no more than five silver i buy it*', { max_cp: 50 });
+        await buy(g, '*if the spark stone is no more than 50 gold i buy it*', { max_gold: 50 });
         assert.equal(outcomeOf(g).resolutions[0].status, 'conditional', order);
         const deltas = order === 'hand-over first' ? [...HANDED(1, 'Drossell'), OFFER(3)] : [OFFER(1), ...HANDED(2, 'Drossell')];
         const y = await reply(g, `${CABINET} He pressed the Spark into Alaric's hand.`, deltas);
@@ -218,15 +220,15 @@ test('.48 purchase: a gift, another giver, a part of the goods and units beyond 
     for (const [qty, extra] of [[1, 1], [3, 0]]) {
         const h = await shop({ purse: 200 });
         await say(h, '*i ask about arrows*');
-        await reply(h, 'Drossell shows the arrows. "Three iron arrows, three copper."', [OFFER(1, 'Drossell', [{ ...LINE('iron arrows', 3, 'three copper', null), qty: 3 }])]);
-        await say(h, '*i buy the arrows*', { type: 'buy', what: 'iron arrows', from: null, qty: null, max_cp: null, any_price: false, quote: 'i buy the arrows' });
+        await reply(h, 'Drossell shows the arrows. "Three iron arrows, 3 gold."', [OFFER(1, 'Drossell', [{ ...LINE('iron arrows', 3, '3 gold', null), qty: 3 }])]);
+        await say(h, '*i buy the arrows*', { type: 'buy', what: 'iron arrows', from: null, qty: null, max_gold: null, any_price: false, quote: 'i buy the arrows' });
         const z = await reply(h, 'He hands over the arrows.', HANDED(1, 'drossell', 'iron arrows', qty));
         assert.deepEqual(rules(z).length, extra ? 0 : 2, `story qty ${qty}`);
         assert.equal(held(h, 'arrow').reduce((n, o) => n + (o.qty ?? 1), 0), 3 + extra, `story qty ${qty}`);
     }
     // a second purchase of the same goods is a purchase of its own
     await say(g, '*i ask whether he has another*');
-    await reply(g, 'Drossell takes another Spark from the back. "Four silver again."', [OFFER(1, 'Drossell', [STONES[0]])]);
+    await reply(g, 'Drossell takes another Spark from the back. "40 gold again."', [OFFER(1, 'Drossell', [STONES[0]])]);
     await buy(g, '*i buy that one too*');
     await reply(g, 'He hands it over.', HANDED(1));
     const bought = held(g, 'Spark').filter((o) => o.source.how === 'bought');

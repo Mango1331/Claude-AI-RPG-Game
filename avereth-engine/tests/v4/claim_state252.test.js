@@ -54,10 +54,15 @@ for(const row of fixture.routes){
 }
 test('Martin M11 currency ellipse and ambiguity',()=>{
     const {prose,line}=fixture.price;
-    const run=(text,currency_quote)=>priceEvidence({...line.pricing,currency_quote},{
-        source:text,content,within:findQuote(text,line.said),reported:120,ownCurrency:true});
-    assert.equal(run(prose,'eight silver').cp,120);
-    assert.equal(run('One copper or eight silver. '+prose,'One copper or eight silver').cp,null);
+    // Paket 1C: the bare "twelve" of the second pair takes the coin of her offer, gold ("the soft-soled pair runs 80 gold.
+    // Traveler's kind …, twelve."). Until A0 it took "eight silver" and was 120 cp; an ellipsis is not adapted value-equally
+    const run=(text)=>priceEvidence(line.pricing,{source:text,content,within:findQuote(text,line.said),reported:12,ownCurrency:true});
+    assert.equal(run(prose).gold,12);
+    // one coin: amounts before it never make its coin ambiguous (until A0 "One copper or eight silver." did); her offer
+    // in silver (the recorded "eight silver") gives the bare number no gold and is never converted (GPT-W-03)
+    assert.equal(run('1 gold or 80 gold. '+prose).gold,12);
+    const silver=run(prose.replace('runs 80 gold','runs eight silver'));
+    assert.deepEqual([silver.state,silver.gold],['missing',null]);
 });
 test('valid independent information survives an invalid fact',()=>{
     const p=parseExtraction(JSON.stringify({scene:'here',expected:{},deltas:[

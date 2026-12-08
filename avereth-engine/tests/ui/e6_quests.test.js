@@ -52,7 +52,7 @@ test('E6 equality: a typed turn-in at the Guild hall books the planned turn-in: 
     assert.ok(q && SELECTION_TYPES['quest.turn_in'].check({ quest: q.id }, s, content).ok);
     const check = validateActionSelection({ id: 'x', kind: 'quest.turn_in', quest: q.id }, s, content);
     assert.ok(check.ok);
-    assert.equal(check.preview.pay, q.payout_cp);
+    assert.equal(check.preview.pay, q.payout_gold);
     assert.deepEqual(foldChat(base).state, s, 'the preview changes nothing');
     const a = structuredClone(base), b = structuredClone(base), calls = [];
     await typed(a, { kind: 'quest.turn_in', quest: q.id }, { text: `Abgeben: ${q.title}`, calls });
@@ -83,10 +83,10 @@ test('E6 counter-probes of the turn-in: not ready, not at a hall (with the way t
     assert.match(rec(chat.at(-1)).action_error || '', /Welt hat sich/);
     // the turn-in on the road: nothing paid (the handler refuses on sending too)
     const away = upTo(53);
-    const before = foldChat(away).state.entities.pc.sheet.coin_cp;
+    const before = foldChat(away).state.entities.pc.sheet.gold;
     away.push({ mes: 'Abgeben', is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in-1', revision: 1, base_revision: actionPrefix(away), encounter: null, mode: 'hud_roleplay', selection: { id: 's', kind: 'quest.turn_in', quest: q53.id }, text: 'Abgeben', label: 'Abgeben' } } });
     await prepareGenerationAsync(away, content, { type: 'normal', llm: scripted([]) });
-    assert.equal(foldChat(away).state.entities.pc.sheet.coin_cp, before, 'no payout without the hall');
+    assert.equal(foldChat(away).state.entities.pc.sheet.gold, before, 'no payout without the hall');
     assert.equal(foldChat(away).state.quests[q53.id].status, 'active');
 });
 

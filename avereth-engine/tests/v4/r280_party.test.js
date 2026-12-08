@@ -29,7 +29,7 @@ const DOLE = 'npc.dole', DORAN = 'npc.doran', Q21 = 'quest.clear_glimmerdeep_gro
 // ------------------------------------------------------------------------------------------------ F14, R7
 test('F14: "100 percent with you", "a quarter of an hour", "odds are 3:1", "around 6:30" are no share; the share in its clause is', () => {
     for (const words of ["I'm 100 percent with you. Half the pay and I fight with you", 'Give me a quarter of an hour to fetch my gear, then half the pay and I fight with you',
-        'Ten copper and I fight with you; odds are 3:1 against us', 'Meet me around 6:30 at the gate', 'A quarter of the Warrens is flooded. Ten copper and I fight with you'])
+        '10 gold and I fight with you; odds are 3:1 against us', 'Meet me around 6:30 at the gate', 'A quarter of the Warrens is flooded. 10 gold and I fight with you'])
         assert.equal(unsupportedShare(words), null, `until .279: a share (${words})`);
     // protection: a share the engine cannot book stays one
     for (const [words, odd] of [['Sixty-forty and we team up', 'Sixty-forty'], ['60:40 and we team up', '60:40'], ['I take 70 percent of the reward', '70 percent'], ['A third of the loot for me', 'A third of'], ['two-thirds for me', 'two-thirds']])
@@ -96,7 +96,7 @@ test('F18: one who left before the contract was ready keeps the ordinary share o
     const terms = (t) => (s) => Object.assign(Object.values(s.party.agreements).find((x) => x.who === DORAN).terms, t);
     assert.deepEqual(turnIn(leave), [10], 'ordinary: his share stays owed');
     assert.deepEqual(turnIn((s) => { terms({ half: true })(s); leave(s); }), [10], 'until .279: nothing (half agreement)');
-    assert.deepEqual(turnIn((s) => { terms({ cp: 10 })(s); leave(s); }), [10], 'until .279: nothing (fixed fee)');
+    assert.deepEqual(turnIn((s) => { terms({ gold: 10 })(s); leave(s); }), [10], 'until .279: nothing (fixed fee)');
     // protection: present, the half is his; dead, his share is owed and never paid (canon)
     assert.deepEqual(turnIn(terms({ half: true })), [25]);
     const dead = structuredClone(base21); dead.entities[DORAN].status = 'dead';

@@ -166,8 +166,8 @@ test('E1-N1 (ENT-170): no second set and no upgrade: a later meeting, a Level ga
 });
 
 // ------------------------------------------------------------------------------------------------ 3. W3-a
-const CLEAR = (level, qtype, title = 'Skeletons in the Upper Galleries') => ({ title, client: 'Temple Wardens of Alderwatch', rank: 'Novice', level, qtype, payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] });
-const HUNT = { title: 'Rats in the Mill', client: 'the miller', rank: 'Novice', level: 3, qtype: 'standard', payout_cp: 40, task: 'Kill the rats in the mill.', desired_end_state: 'The rats in the mill are dead.', objectives: [{ verb: 'DEFEAT', what: 'giant rats', qty: 3, unit: null, where: 'the old mill' }], proof: [] };
+const CLEAR = (level, qtype, title = 'Skeletons in the Upper Galleries') => ({ title, client: 'Temple Wardens of Alderwatch', rank: 'Novice', level, qtype, payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] });
+const HUNT = { title: 'Rats in the Mill', client: 'the miller', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 40, task: 'Kill the rats in the mill.', desired_end_state: 'The rats in the mill are dead.', objectives: [{ verb: 'DEFEAT', what: 'giant rats', qty: 3, unit: null, where: 'the old mill' }], proof: [] };
 const NEED = { branch: 'loc.alderwatch', rank: 'Novice', missing: 1, day: 1, have: [], c: true };
 function book(s, listings) {
     const events = [];
@@ -191,7 +191,7 @@ test('E1-W3 (W3-a, ENT-169; Dungeonreview R3): a new contract to clear a level i
     assert.deepEqual(q.clear, { dungeon: CATA, floor: 1 });
     assert.deepEqual([q.level, q.qtype], [ref, 'standard'], `until .280: the generator's level 1 minor (${q.level} ${q.qtype})`);
     assert.deepEqual(q.audit, ['quest level 1 minor set to the level\'s clearance reference 5 standard']);
-    assert.equal(q.payout_cp, 60, 'the payout stays the generator\'s');
+    assert.equal(q.payout_gold, 60, 'the payout stays the generator\'s');
     // established: the same reference from the spans dungeon.established fixed; another number of the generator for the
     // same level is set to it, so the same level gives the same quest XP; one at the reference has no audit
     const est = structuredClone(s0);

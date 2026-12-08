@@ -100,11 +100,11 @@ test('review (area 2): a stance needs its aim (the actor\'s own "his" is none) a
 test('review (area 2): a gift whose clause goes on with a refusal pays; a denied handover does not; hearsay of a habit is a possibility', () => {
     const MAREN = npc('npc.maren', 'Maren');
     const s = scene([MAREN]);
-    const gift = (prose) => world(s, [{ seq: 1, type: 'coin.gift', from: 'npc.maren', cp: 5, phase: 'transferred', relation: 'independent', why: 'a gift', said: prose.replace(/\.$/, ''), money: { quote: 'five copper', currency_quote: null } }], prose);
+    const gift = (prose) => world(s, [{ seq: 1, type: 'coin.gift', from: 'npc.maren', gold: 5, phase: 'transferred', relation: 'independent', why: 'a gift', said: prose.replace(/\.$/, ''), money: { quote: '5 gold' } }], prose);
     const paid = (r) => r.events.some((e) => e.t === 'coin.changed');
-    assert.equal(paid(gift('Maren pressed five copper into his hand and would not take them back.')), true, 'until the review refused');
-    assert.equal(paid(gift('Maren pressed five copper into his hand and refused any thanks.')), true);
-    assert.equal(paid(gift('Maren did not give Alaric five copper.')), false);
+    assert.equal(paid(gift('Maren pressed 5 gold into his hand and would not take them back.')), true, 'until the review refused');
+    assert.equal(paid(gift('Maren pressed 5 gold into his hand and refused any thanks.')), true);
+    assert.equal(paid(gift('Maren did not give Alaric 5 gold.')), false);
     const DOLE = npc('npc.dole', 'Dole');
     const t = scene([DOLE]);
     t.entities['npc.maren'] = structuredClone(MAREN); t.entities['npc.maren'].at = null;
@@ -145,15 +145,15 @@ test('review (area 4, GPT-282-03): a raised price stays refused after a rest in 
     const T50 = R[99], TAM = T50.commands[0].to;
     const next = (s) => { s.turn += 1; return s; };
     const run = (s, deltas, prose) => applyWorld(structuredClone(s), content, { scene: 'here', expected: {}, deltas }, { msg: 700, prose });
-    const L = (what, price_cp, said, qty = 1) => ({ what, kind: 'goods', service: null, qty, price_cp, said, effect: null, teaches: null, equipment: false, phase: 'firm', condition: null, pricing: { basis: 'total', quote: said, currency_quote: null } });
-    let s = structuredClone(T50.state); s.entities.pc.sheet.coin_cp = 200;
+    const L = (what, price_gold, said, qty = 1) => ({ what, kind: 'goods', service: null, qty, price_gold, said, effect: null, teaches: null, equipment: false, phase: 'firm', condition: null, pricing: { basis: 'total', quote: said } });
+    let s = structuredClone(T50.state); s.entities.pc.sheet.gold = 200;
     s.scene.since = { ...(s.scene.since || {}), [TAM]: s.turn }; s.social = { since: { [TAM]: s.turn }, from: { [TAM]: s.clock.minute }, apart: {} };
-    s = run(next(s), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('water bottle', 9, 'nine copper', 3)] }], 'Tam sets out three water bottles. "Nine copper for the three."').state;
+    s = run(next(s), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('water bottle', 9, '9 gold', 3)] }], 'Tam sets out three water bottles. "9 gold for the three."').state;
     next(s);
     applyEvent(s, { t: 'time.advanced', d: { minutes: 400, why: 'wait' } });
     applyEvent(s, { t: 'time.advanced', d: { minutes: 60, why: 'rest' } });
-    const raised = run(next(s), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('water bottle', 15, 'fifteen copper', 3)] }], 'Tam grins. "Fifteen copper for the three, now."');
-    assert.ok(raised.system.some((x) => /^PRICE STANDS — water bottle: 9 cp/.test(x)), `until the review: 15 cp booked (${raised.system})`);
+    const raised = run(next(s), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('water bottle', 15, '15 gold', 3)] }], 'Tam grins. "15 gold for the three, now."');
+    assert.ok(raised.system.some((x) => /^PRICE STANDS — water bottle: 9 gold/.test(x)), `until the review: 15 cp booked (${raised.system})`);
 });
 
 // ------------------------------------------------------------------------------------------------ area 3: combat
@@ -202,9 +202,9 @@ test('review (area 1): a TAKE of a piece in someone\'s hands is no new piece by 
 
 test('review (area 1): the start board\'s introductory hunt never shares a site with the fallback hunt that took the variable slot', async () => {
     const HALL = 'loc.alderwatch.guild_hall';
-    const BOAR = (i) => ({ title: `Thin the boar sounder ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 5, qtype: 'standard', payout_cp: 120, task: `Cull three boars at Oak Wood ${i}.`, desired_end_state: `Three boars at Oak Wood ${i} are defeated.`, objectives: [{ verb: 'DEFEAT', what: 'boar', qty: 3, unit: null, where: `Oak Wood ${i}` }], proof: [], habitat: { species: 'boar', anchor: 'boar', min_level: 4, max_level: 7 } });
-    const WOLVES = { title: 'Thin the wolves at Farm 9', client: 'Farmer 9', rank: 'Novice', level: 3, qtype: 'standard', payout_cp: 80, task: 'Cull three wolves at Farm 9.', desired_end_state: 'Three wolves at Farm 9 are defeated.', objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 3, unit: null, where: 'Farm 9' }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 3 } };
-    const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+    const BOAR = (i) => ({ title: `Thin the boar sounder ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 5, qtype: 'standard', payout_gold: 120, task: `Cull three boars at Oak Wood ${i}.`, desired_end_state: `Three boars at Oak Wood ${i} are defeated.`, objectives: [{ verb: 'DEFEAT', what: 'boar', qty: 3, unit: null, where: `Oak Wood ${i}` }], proof: [], habitat: { species: 'boar', anchor: 'boar', min_level: 4, max_level: 7 } });
+    const WOLVES = { title: 'Thin the wolves at Farm 9', client: 'Farmer 9', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 80, task: 'Cull three wolves at Farm 9.', desired_end_state: 'Three wolves at Farm 9 are defeated.', objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 3, unit: null, where: 'Farm 9' }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 3 } };
+    const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
     const RATS = { ...BOAR(3), title: 'Rats in the catacombs', level: 40, objectives: [{ verb: 'DEFEAT', what: 'rat', qty: 3, unit: null, where: 'Old Crown Catacombs, level 1' }] };
     delete RATS.habitat;
     const g = await campaign(content);
@@ -225,9 +225,9 @@ test('review (area 1): the start board\'s introductory hunt never shares a site 
 
 test('review (area 1): a recover anchor binds by the head of its name ("seal"), not by a shared word ("brass buckle") or its description ("family ring")', async () => {
     const HALL = 'loc.alderwatch.guild_hall';
-    const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
-    const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_cp: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
-    const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'The Miller of Alderwatch', rank: 'Novice', level: 3, qtype: 'standard', payout_cp: 90,
+    const hunt = (i) => ({ title: `Cull the wolf at Farm ${i}`, client: `Farmer ${i}`, rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 30, task: `Cull one wolf at Farm ${i}.`, desired_end_state: `The wolf at Farm ${i} is defeated.`, objectives: [{ verb: 'DEFEAT', what: 'wolf', qty: 1, unit: null, where: `Farm ${i}` }], proof: [], habitat: { species: 'wolf', anchor: 'wolf', min_level: 1, max_level: 1 } });
+    const CLEAR = { title: 'Skeletons in the Upper Galleries', client: 'Temple Wardens of Alderwatch', rank: 'Novice', level: 1, qtype: 'minor', payout_gold: 60, task: 'Clear level 1 of the Old Crown Catacombs.', desired_end_state: 'Level 1 of the Old Crown Catacombs is clear.', objectives: [{ verb: 'DEFEAT', what: 'restless skeletons', qty: null, unit: null, where: 'Old Crown Catacombs, level 1' }], proof: [] };
+    const SEAL = { family: 'recover', title: 'The Lost Survey Seal', client: 'The Miller of Alderwatch', rank: 'Novice', level: 3, qtype: 'standard', payout_gold: 90,
         task: 'Recover brass survey seal from the collapsed tally hut.', desired_end_state: 'brass survey seal is back with its owner.',
         anchors: [{ key: 'a1', kind: 'site', name: 'the collapsed tally hut', parent: null, desc: null, scope: null }, { key: 'a2', kind: 'object', name: 'brass survey seal', desc: 'an heirloom of the family', parent: null, scope: ['a1'] }],
         objectives: [{ id: 'o1', block: 'RECOVER', anchor: 'a2' }], partial: null };

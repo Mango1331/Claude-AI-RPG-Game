@@ -131,9 +131,9 @@ test('(5) E4-04, E4-03, E5-06: a share after his quote, a level\'s number, a den
     const went = (prose, statement, said) => spokeBeforeLeaving(s, 'npc.maren', prose, s.scene.present, statement, said);
     assert.equal(went('"I will meet you on level 1," Maren said. Maren walked out.', 'Maren will meet him on level 2', 'I will meet you on level 1'), false, 'until .281: true');
     assert.equal(went('"I will meet you on level 2," Maren said. Maren walked out.', 'Maren will meet him on level 2', 'I will meet you on level 2'), true);
-    const gift = (prose, said) => world(s, [{ seq: 1, type: 'coin.gift', from: 'npc.maren', cp: 5, phase: 'transferred', relation: 'independent', why: 'a gift', said, money: { quote: 'five copper', currency_quote: null } }], prose);
+    const gift = (prose, said) => world(s, [{ seq: 1, type: 'coin.gift', from: 'npc.maren', gold: 5, phase: 'transferred', relation: 'independent', why: 'a gift', said, money: { quote: '5 gold' } }], prose);
     const paid = (r) => r.events.some((e) => e.t === 'coin.changed');
-    assert.equal(paid(gift('Maren did not give Alaric five copper.', 'Maren did not give Alaric five copper')), false, 'until .281: paid');
-    assert.equal(paid(gift('Maren promised: five copper when the job is done.', 'five copper when the job is done')), false, 'until .281: paid');
-    assert.equal(paid(gift('Maren pressed five copper into his hand.', 'Maren pressed five copper into his hand')), true, 'protection');
+    assert.equal(paid(gift('Maren did not give Alaric 5 gold.', 'Maren did not give Alaric 5 gold')), false, 'until .281: paid');
+    assert.equal(paid(gift('Maren promised: 5 gold when the job is done.', '5 gold when the job is done')), false, 'until .281: paid');
+    assert.equal(paid(gift('Maren pressed 5 gold into his hand.', 'Maren pressed 5 gold into his hand')), true, 'protection');
 });

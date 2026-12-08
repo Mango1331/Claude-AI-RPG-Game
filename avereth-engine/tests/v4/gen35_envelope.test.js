@@ -194,13 +194,13 @@ test('a skittish animal fights only when cornered; a defensive one only within r
 
 test('who may take his coin or things is the envelope\'s too (the old coercion rule, unchanged in its verdicts)', () => {
     const s = scene([BREN, HOBB, RASK]);
-    s.entities.pc.sheet.coin_cp = 50;
-    const take = (by, kind) => world(s, [{ seq: 1, type: 'coerce', kind, by, coin_cp: 10, object: null, because: 'he says so' }]);
+    s.entities.pc.sheet.gold = 50;
+    const take = (by, kind) => world(s, [{ seq: 1, type: 'coerce', kind, by, gold: 10, object: null, because: 'he says so' }]);
     assert.deepEqual(rules(take('npc.bren', 'robbery')), ['coerce']);
     assert.deepEqual(rules(take('npc.bren', 'fine')), ['coerce']);
     assert.deepEqual(rules(take('npc.hobb', 'fine')), []);
     assert.deepEqual(rules(take('npc.rask', 'robbery')), []);
-    assert.equal(take('npc.rask', 'robbery').state.entities.pc.sheet.coin_cp, 40);
+    assert.equal(take('npc.rask', 'robbery').state.entities.pc.sheet.gold, 40);
 });
 
 test('one constraint, two uses: whom the block names as restricted is exactly whom the check refuses without a cause', () => {

@@ -219,10 +219,10 @@ test('GPT-278-03: a fight joined under way: what fell before the joining is not 
 test('GPT-278-03 protection: the share in the player\'s view is what Alaric paid Dole in person at the turn-in; an unpaid share is not shown as paid', () => {
     const s = structuredClone(foldChat(u22, 54).state);
     const paid = u22.slice(0, 54).flatMap((m) => m.extra?.avereth?.events || []).filter((e) => e.t === 'transaction.completed' && e.d.to === DOLE);
-    assert.deepEqual(paid.map((e) => [e.d.from, e.d.cp]), [['pc', 80]], 'paid by Alaric himself');
+    assert.deepEqual(paid.map((e) => [e.d.from, e.d.gold]), [['pc', 80]], 'paid by Alaric himself');
     const c = sharedHistory(s, DOLE, { viewer: 'pc' }).contracts.at(-1);
     assert.equal(c.ownShare, 80);
-    assert.match(historyText(s, DOLE, sharedHistory(s, DOLE, { viewer: 'pc' }), { form: 'player' }), /own share 80 cp/);
+    assert.match(historyText(s, DOLE, sharedHistory(s, DOLE, { viewer: 'pc' }), { form: 'player' }), /own share 80 gold/);
     for (const row of Object.values(s.party.claims)) if (row.who === DOLE) row.paid = 0;
     assert.equal(sharedHistory(s, DOLE, { viewer: 'pc' }).contracts.at(-1).ownShare, null);
 });

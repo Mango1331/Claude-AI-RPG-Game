@@ -34,7 +34,7 @@ const WORDS = ['Ashen', 'Birch', 'Cobble', 'Dovecote', 'Elder', 'Fuller', 'Gable
     'Nutmeg', 'Orchard', 'Plover', 'Reed', 'Sorrel', 'Thatcher', 'Vane', 'Weaver'];
 const PERSON = (id, name, at, more = {}) => ({ t: 'entity.created', d: { entity: { id, kind: 'npc', name, descriptors: ['townsfolk'], traits: '', status: 'alive', at, created: { turn: 0, minute: 0 }, source: { kind: 'narration', msg: 1 }, card: {}, template: 'commoner', ...more } } });
 const THING = (id, name, holder, more = {}) => ({ t: 'object.created', d: { object: { id, name, kind: 'item', stack: false, qty: 1, unit: null, holder, marks: [], for_quests: [], source: { turn: 0, how: 'story' }, ...more } } });
-const QUEST = (i, title) => ({ t: 'quest.created', d: { quest: { id: `quest.job_${i}`, title, kind: 'guild_contract', status: 'active', rank: 'F', payout_cp: 40 + i, notes: [], details: [], proof: [], history: [],
+const QUEST = (i, title) => ({ t: 'quest.created', d: { quest: { id: `quest.job_${i}`, title, kind: 'guild_contract', status: 'active', rank: 'F', payout_gold: 40 + i, notes: [], details: [], proof: [], history: [],
     desired_end_state: `${title} is done.`, objectives: [{ id: 'o1', verb: 'DELIVER', what: `parcel ${i}`, qty: 1, status: 'open' }] } } });
 const PLAYER = '*I tell Wenna Hale about the Glass Pier and the Sunken Vault, check my Brass Compass and think of the Lantern Oil for the Shrine, of Corvin Ash and his Silver Key.*';
 const REPLY = 'Wenna Hale shrugs. "The Glass Pier is a long way off," she says, "farther than Ember Yard." Corvin Ash, she adds, keeps a Silver Key.';
@@ -189,7 +189,7 @@ test('GEAR MARKET (F-P7/ENT-325): in full in a trade or an equipment trade of th
     assert.equal(r.x, full);
     assert.match(gm(smith, { player: 'I ask Brannoc about the weather' }).p, /compact/, 'no equipment words of his: compact');
     // a trade here now (an open offer of a present seller), or his own open purchase: in full
-    inject(g, [{ t: 'offer.created', d: { offer: { id: 'offer.bread', seller: 'npc.smith', at: s.scene.at, status: 'open', canon: false, turn: 0, lines: [{ id: 'l1', what: 'loaf of bread', kind: 'goods', qty: 1, price_cp: 2 }] } } }]);
+    inject(g, [{ t: 'offer.created', d: { offer: { id: 'offer.bread', seller: 'npc.smith', at: s.scene.at, status: 'open', canon: false, turn: 0, lines: [{ id: 'l1', what: 'loaf of bread', kind: 'goods', qty: 1, price_gold: 2 }] } } }]);
     assert.equal(gm(g.state()).p, full);
     const g2 = await campaign(content);
     inject(g2, [{ t: 'decision.opened', d: { decision: { id: 'dec.1', kind: 'purchase', what: 'rope', seq: 1 } } }]);

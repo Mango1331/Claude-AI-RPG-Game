@@ -111,20 +111,20 @@ test('B1 host: an unsupported campaign is refused at every entry without money, 
     const previous = Object.fromEntries(keys.map((k) => [k, globalThis[k]]));
     try {
         const g = await variant((d) => { d.path = 'a'; });
-        g.chat.push({ mes: 'I sell the pelts for twenty copper.', is_user: true, is_system: false, extra: {} });
+        g.chat.push({ mes: 'I sell the pelts for 20 gold.', is_user: true, is_system: false, extra: {} });
         const before = structuredClone(g.chat);
         const state = structuredClone(foldChat(g.chat).state);
         const { calls, handlers } = await host(g.chat, 'refused');
         await globalThis.averethInterceptor([], 8000, () => { calls.aborted++; }, 'normal');
         assert.equal(calls.aborted, 1, 'the generation is stopped');
-        g.chat.push({ mes: 'The merchant counts out twenty copper.', is_user: false, is_system: false, extra: {} });
+        g.chat.push({ mes: 'The merchant counts out 20 gold.', is_user: false, is_system: false, extra: {} });
         const withReply = structuredClone(g.chat);
         for (const fn of handlers.received) await fn(g.chat.length - 1);
         for (const fn of handlers.edited) await fn(g.chat.length - 1);
         for (const fn of [...handlers.chat, ...handlers.swiped]) await fn();
         assert.deepEqual(g.chat, withReply, 'no record, no booking');
         assert.deepEqual(before, withReply.slice(0, -1));
-        assert.deepEqual(foldChat(g.chat).state.entities.pc.sheet.coin_cp, state.entities.pc.sheet.coin_cp);
+        assert.deepEqual(foldChat(g.chat).state.entities.pc.sheet.gold, state.entities.pc.sheet.gold);
         assert.equal(foldChat(g.chat).state.clock.minute, state.clock.minute);
         assert.equal(calls.raw, 0, 'no provider call');
         assert.equal(calls.saves, 0, 'nothing saved');

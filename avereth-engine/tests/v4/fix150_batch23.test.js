@@ -102,27 +102,27 @@ test('150 independent explicit cave parent is preserved; ordinary inn rooms stay
 test('150 original I72 firm 60-cp lot creates a bid; explicit acceptance transfers both items exactly once', () => {
     const s = state('mage'), f = fx.mage.reply;
     const r = applyWorld(s, c, f.answer, { msg: f.index, prose: f.text });
-    const bid = Object.values(r.state.offers).find(o => o.bid && o.status === 'open' && o.price_cp === 60);
+    const bid = Object.values(r.state.offers).find(o => o.bid && o.status === 'open' && o.price_gold === 60);
     assert.ok(bid, JSON.stringify(r.rejected));
-    const before = r.state.entities.pc.sheet.coin_cp;
-    const text = 'I accept the six silver for the pair and sell both to him.';
+    const before = r.state.entities.pc.sheet.gold;
+    const text = 'I accept the 60 gold for the pair and sell both to him.';
     const buy = command(r.state, [{ seq: 1, type: 'offer.accept', offer: bid.id, lines: null, qty: null, quote: text }], text);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, before + 60);
+    assert.equal(r.state.entities.pc.sheet.gold, before + 60);
     assert.equal(buy.events.filter(e => e.t === 'transaction.completed').length, 1);
     for (const l of bid.lines) assert.notEqual(r.state.objects[l.object]?.holder?.entity, 'pc');
     const twice = command(r.state, [{ seq: 1, type: 'offer.accept', offer: bid.id, lines: null, qty: null, quote: text }], text);
-    assert.equal(r.state.entities.pc.sheet.coin_cp, before + 60);
+    assert.equal(r.state.entities.pc.sheet.gold, before + 60);
     assert.ok(!twice.events.some(e => e.t === 'coin.changed'));
     assert.deepEqual(validateState(r.state, c), []);
 });
 
 for (const [quote, source, expected] of [
-    ['six silver the pair', 'Six silver the pair, the fang and the sac both, paid now.', true],
-    ['six silver', 'Six silver the pair, the fang and the sac both, paid now.', true],
-    ['Six silver the pair, the fang and the sac both, paid now', 'Six silver the pair, the fang and the sac both, paid now.', true],
-    ['six silver the fang', 'Six silver the fang.', false],
-    ['six silver', 'Six silver the fang.', false],
-    ['six silver each', 'Six silver each.', false],
+    ['60 gold the pair', '60 gold the pair, the fang and the sac both, paid now.', true],
+    ['60 gold', '60 gold the pair, the fang and the sac both, paid now.', true],
+    ['60 gold the pair, the fang and the sac both, paid now', '60 gold the pair, the fang and the sac both, paid now.', true],
+    ['60 gold the fang', '60 gold the fang.', false],
+    ['60 gold', '60 gold the fang.', false],
+    ['60 gold each', '60 gold each.', false],
 ]) test(`150 quote span is not money span: ${quote} / ${expected}`, () => {
     const ev = priceEvidence({ basis: 'total', quote }, { source, content: c, within: findQuote(source, source), units: 2, goods: ['fang', 'sac'], reported: 60, ownCurrency: true });
     assert.equal(ev.state === 'verified', expected, JSON.stringify(ev));
@@ -177,13 +177,13 @@ test('150 original return continues the same slot population through combat, flo
     const was = c.rules.pulse.force;
     c.rules.pulse.force = { open: false };
     try { await walk(g, 'loc.ashbridge.guild_hall', { prose: 'Alaric reaches the Guild hall.' }); } finally { c.rules.pulse.force = was; }
-    const before = g.state().entities.pc.sheet.coin_cp;
+    const before = g.state().entities.pc.sheet.gold;
     await say(g, 'I turn in the Mossback Warrens contract.', { type: 'quest.turn_in', quest: q });
     assert.equal(g.state().quests[q].status, 'completed');
-    assert.equal(g.state().entities.pc.sheet.coin_cp, before + 60);
+    assert.equal(g.state().entities.pc.sheet.gold, before + 60);
     await g.reply('The clerk pays the completed contract.', { expected: {}, deltas: [] });
     g.chat = JSON.parse(JSON.stringify(g.chat));
     await say(g, 'I turn in the Mossback Warrens contract again.', { type: 'quest.turn_in', quest: q });
-    assert.equal(g.state().entities.pc.sheet.coin_cp, before + 60);
+    assert.equal(g.state().entities.pc.sheet.gold, before + 60);
     assert.deepEqual(validateState(g.state(), c), []);
 });

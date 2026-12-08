@@ -188,43 +188,42 @@ test('protect107: a persistence block stays with its chat (A fails -> B unaffect
 });
 
 // ------------------------------------------------------------------------------------------------ 5. prices
-const cur = content.rules.currency;
 // Build .142 (§3.3, §4.1): the price check reads the role the planner assigns to his words (price_evidence: total or
 // unit, quoting exactly the money) instead of guessing a rate from the whole quote; without it the number is simply
 // unproven (no consent in advance), so each control states the evidence a fresh answer gives.
 const held = { objects: [{ id: 'obj.pelts', name: 'wolf pelt', qty: 4 }, { id: 'obj.fangs', name: 'wolf fang', qty: 9 }, { id: 'obj.sword', name: 'old sword', qty: 1 }] };
-const price = (type, c) => amountErrors([{ seq: 1, type, ...c }], cur, held);
-const ev = (basis, quote) => ({ price_evidence: { basis, quote, currency_quote: null } });
+const price = (type, c) => amountErrors([{ seq: 1, type, ...c }], held);
+const ev = (basis, quote) => ({ price_evidence: { basis, quote } });
 
 test('protect107: the three confirmed price misreadings', () => {
-    assert.deepEqual(price('sell', { object: 'obj.sword', min_cp: 50, quote: 'five silver and not a copper less', ...ev('total', 'five silver') }), []);
-    assert.deepEqual(price('buy', { qty: 1, max_cp: 15, quote: 'a room at one silver five a night', ...ev('total', 'one silver five') }), []);
-    assert.deepEqual(price('sell', { object: 'obj.pelts', min_cp: 20, quote: 'the pelts for two silver a fair deal', ...ev('total', 'two silver') }), [], '"a fair deal" is no rate');
+    assert.deepEqual(price('sell', { object: 'obj.sword', min_gold: 50, quote: '50 gold and not a gold less', ...ev('total', '50 gold') }), []);
+    assert.deepEqual(price('buy', { qty: 1, max_gold: 15, quote: 'a room at 15 gold a night', ...ev('total', '15 gold') }), []);
+    assert.deepEqual(price('sell', { object: 'obj.pelts', min_gold: 20, quote: 'the pelts for 20 gold a fair deal', ...ev('total', '20 gold') }), [], '"a fair deal" is no rate');
 });
 
 // Build .144 (S2): his limit binds only as a TOTAL; a price per unit for several units is a wish (no limit, no repair),
 // one unit's price is its total, and the amount itself is still checked
 test('protect107 (.144): price controls keep their meaning as totals', () => {
-    assert.deepEqual(price('sell', { object: 'obj.pelts', min_cp: 8, quote: 'two copper a pelt', ...ev('unit', 'two copper') }), []);
-    assert.deepEqual(price('sell', { object: 'obj.pelts', min_cp: 2, quote: 'two copper a pelt', ...ev('unit', 'two copper') }), []);
+    assert.deepEqual(price('sell', { object: 'obj.pelts', min_gold: 8, quote: '2 gold a pelt', ...ev('unit', '2 gold') }), []);
+    assert.deepEqual(price('sell', { object: 'obj.pelts', min_gold: 2, quote: '2 gold a pelt', ...ev('unit', '2 gold') }), []);
     // the unit price called the total of four pelts: the rate right after it says otherwise (gate 2) – no limit either
-    assert.deepEqual(price('sell', { object: 'obj.pelts', min_cp: 2, quote: 'two copper a pelt', ...ev('total', 'two copper') }), []);
-    assert.deepEqual(price('sell', { object: 'obj.pelts', min_cp: 8, quote: 'eight copper for the four pelts', ...ev('total', 'eight copper') }), []);
-    assert.deepEqual(price('buy', { max_cp: 2, quote: 'a healing potion at two copper each', ...ev('total', 'two copper') }), [], 'one unit stays a normal purchase');
-    assert.deepEqual(price('buy', { max_cp: 2, quote: 'a healing potion at two copper each', ...ev('unit', 'two copper') }), [], 'one unit: its price is the total');
-    assert.equal(price('sell', { object: 'obj.sword', min_cp: 40, quote: 'five silver and not a copper less', ...ev('total', 'five silver') }).length, 1, 'the amount itself is still checked');
-    assert.deepEqual(price('sell', { object: 'obj.sword', min_cp: 40, quote: 'five silver and not a copper less', price_evidence: null }), [], 'no evidence: nothing to check, the number is unproven');
+    assert.deepEqual(price('sell', { object: 'obj.pelts', min_gold: 2, quote: '2 gold a pelt', ...ev('total', '2 gold') }), []);
+    assert.deepEqual(price('sell', { object: 'obj.pelts', min_gold: 8, quote: '8 gold for the four pelts', ...ev('total', '8 gold') }), []);
+    assert.deepEqual(price('buy', { max_gold: 2, quote: 'a healing potion at 2 gold each', ...ev('total', '2 gold') }), [], 'one unit stays a normal purchase');
+    assert.deepEqual(price('buy', { max_gold: 2, quote: 'a healing potion at 2 gold each', ...ev('unit', '2 gold') }), [], 'one unit: its price is the total');
+    assert.equal(price('sell', { object: 'obj.sword', min_gold: 40, quote: '50 gold and not a gold less', ...ev('total', '50 gold') }).length, 1, 'the amount itself is still checked');
+    assert.deepEqual(price('sell', { object: 'obj.sword', min_gold: 40, quote: '50 gold and not a gold less', price_evidence: null }), [], 'no evidence: nothing to check, the number is unproven');
 });
 
 test('protect107 (.144): a unit rate for several torches is no limit, never multiplied or asserted for one unit', () => {
     // without qty the unit price for one torch is its total: the 6 cp the model names are not that total (repair)
-    const [e] = price('buy', { max_cp: 6, quote: 'three torches at two copper each', ...ev('unit', 'two copper') });
+    const [e] = price('buy', { max_gold: 6, quote: 'three torches at 2 gold each', ...ev('unit', '2 gold') });
     assert.ok(e, 'the mismatch is still reported to the one repair');
     assert.match(e, /TOTAL/);
-    assert.deepEqual(price('buy', { qty: 3, max_cp: 6, quote: 'three torches at two copper each', ...ev('unit', 'two copper') }), []);
-    assert.deepEqual(price('buy', { qty: 3, max_cp: 2, quote: 'three torches at two copper each', ...ev('total', 'two copper') }), []);
-    assert.deepEqual(price('buy', { qty: 3, max_cp: 6, quote: 'three torches for six copper', ...ev('total', 'six copper') }), []);
-    assert.ok(price('buy', { qty: 3, max_cp: 7, quote: 'three torches for six copper', ...ev('total', 'six copper') }).length, 'a total is still checked');
+    assert.deepEqual(price('buy', { qty: 3, max_gold: 6, quote: 'three torches at 2 gold each', ...ev('unit', '2 gold') }), []);
+    assert.deepEqual(price('buy', { qty: 3, max_gold: 2, quote: 'three torches at 2 gold each', ...ev('total', '2 gold') }), []);
+    assert.deepEqual(price('buy', { qty: 3, max_gold: 6, quote: 'three torches for 6 gold', ...ev('total', '6 gold') }), []);
+    assert.ok(price('buy', { qty: 3, max_gold: 7, quote: 'three torches for 6 gold', ...ev('total', '6 gold') }).length, 'a total is still checked');
 });
 
 // ------------------------------------------------------------------------------------------------ 6. NOT EXECUTED

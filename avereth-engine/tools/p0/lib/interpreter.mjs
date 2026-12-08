@@ -39,13 +39,13 @@ export function vocabularyText(vocab) {
 }
 
 const EXAMPLES = `Examples (another town, not the current scene):
-CATALOG: PRESENT: npc.ferryman (ferryman) · OFFERS: offer.ferry (ferryman: l1 crossing 2 cp)
+CATALOG: PRESENT: npc.ferryman (ferryman) · OFFERS: offer.ferry (ferryman: l1 crossing 2 gold)
 MESSAGE: *i paid the ferryman and crossed to the far bank* nice weather today
 → {"commands":[{"seq":1,"type":"offer.accept","offer":"offer.ferry","lines":null,"quote":"i paid the ferryman"},{"seq":2,"type":"go","to":{"new":"the far bank"},"quote":"crossed to the far bank"}]}
 MESSAGE: Would the smith buy my old boots? Maybe I'll ask him tomorrow.
 → {"commands":[]}
-MESSAGE: I'll take a bed if it's no more than 6 copper, then sleep till morning.
-→ {"commands":[{"seq":1,"type":"buy","what":"a bed for the night","from":null,"qty":null,"max_cp":6,"any_price":false,"quote":"I'll take a bed if it's no more than 6 copper"},{"seq":2,"type":"activity","kind":"sleep","what":null,"minutes":null,"until":"morning","quote":"then sleep till morning"}]}
+MESSAGE: I'll take a bed if it's no more than 6 gold, then sleep till morning.
+→ {"commands":[{"seq":1,"type":"buy","what":"a bed for the night","from":null,"qty":null,"max_gold":6,"any_price":false,"quote":"I'll take a bed if it's no more than 6 gold"},{"seq":2,"type":"activity","kind":"sleep","what":null,"minutes":null,"until":"morning","quote":"then sleep till morning"}]}
 MESSAGE: *the guard waves me through and i nod to him*
 → {"commands":[]}`;
 
@@ -87,7 +87,7 @@ export function catalogText(scene) {
     if ((scene.completed || []).length) L.push(`COMPLETED TODAY: ${scene.completed.map((q) => `${q.id} (${q.title} · ${q.info})`).join(' · ')}`);
     if ((scene.board || []).length) L.push(`BOARD (${scene.board_label || 'visible here'}): ${scene.board.map((q) => `${q.id} (${q.title} · ${q.info})`).join(' · ')}`);
     if ((scene.offers || []).length) {
-        L.push(`OFFERS: ${scene.offers.map((o) => `${o.id} (${o.seller}: ${o.lines.map((l) => `${l.id} ${l.what} ${l.price_cp} cp`).join(', ')})`).join(' · ')}`);
+        L.push(`OFFERS: ${scene.offers.map((o) => `${o.id} (${o.seller}: ${o.lines.map((l) => `${l.id} ${l.what} ${l.price_gold} gold`).join(', ')})`).join(' · ')}`);
     }
     if ((scene.objects || []).length) L.push(`OBJECTS: ${scene.objects.map((o) => `${o.id} (${o.name}${o.qty ? `, ${o.qty}${o.unit ? ` ${o.unit}` : ''}` : ''}, ${holderText(o)})`).join(' · ')}`);
     if ((scene.open || []).length) L.push(`OPEN DECISIONS: ${scene.open.join(' · ')}`);

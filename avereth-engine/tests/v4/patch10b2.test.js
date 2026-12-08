@@ -19,7 +19,7 @@ function scene() {
  s.scene.at='loc.camp';s.scene.present=['pc','npc.brenna','npc.guard'];
  s.entities['npc.brenna']={id:'npc.brenna',kind:'npc',name:'Brenna',descriptors:['healer'],location:s.scene.location,at:'loc.camp',status:'alive'};
  s.entities['npc.guard']={id:'npc.guard',kind:'npc',name:'Guard',descriptors:['guard'],location:s.scene.location,at:'loc.camp',status:'alive'};
- s.quests.q={id:'q',title:'Tonic delivery',kind:'guild_contract',status:'active',task:'Deliver two crates to the healer at Quarry Camp.',desired_end_state:'The crates reach healer Brenna at Quarry Camp.',objectives:[{id:'o1',verb:'GET',what:'tonic crates',qty:2,where:'Shop'},{id:'o2',verb:'DELIVER',what:'tonic crates',qty:2,where:'Quarry Camp healer Brenna'}],proof:[],notes:[],progress:[],history:[],payout_cp:40,level:1,rank:'Novice'};
+ s.quests.q={id:'q',title:'Tonic delivery',kind:'guild_contract',status:'active',task:'Deliver two crates to the healer at Quarry Camp.',desired_end_state:'The crates reach healer Brenna at Quarry Camp.',objectives:[{id:'o1',verb:'GET',what:'tonic crates',qty:2,where:'Shop'},{id:'o2',verb:'DELIVER',what:'tonic crates',qty:2,where:'Quarry Camp healer Brenna'}],proof:[],notes:[],progress:[],history:[],payout_gold:40,level:1,rank:'Novice'};
  s.objects.cargo={id:'cargo',name:'tonic crates',kind:'resource',qty:2,stack:true,holder:{entity:'pc'},marks:[],for_quests:['q']};
  return s;
 }
@@ -35,7 +35,7 @@ test('10B-2 D1 READY cannot precede late cargo creation or claim a delivery with
 test('10B-2 D2 direct GIVE records evidence and pays once without a second ready claim',()=>{
  const s=scene();run(s,[give()]);assert.equal(receipts(s).length,1);assert.equal(check(s).ok,true);
  const events=[], emit=e=>{events.push(e);applyEvent(s,e);};
- completeContract(s,content,s.quests.q,emit,{c:true});const coin=s.entities.pc.sheet.coin_cp;
+ completeContract(s,content,s.quests.q,emit,{c:true});const coin=s.entities.pc.sheet.gold;
  assert.equal(s.quests.q.status,'completed');assert.equal(coin,90);
  assert.equal(contractReady(s,content,s.quests.q,{c:true}).ok,true);
 });

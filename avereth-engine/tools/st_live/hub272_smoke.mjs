@@ -28,7 +28,7 @@ export async function hubSmoke({ page, idle, calls, onReload, out }) {
     }
     const world = () => page.evaluate(async (base) => {
         const c = SillyTavern.getContext(), { foldChat } = await import(base + 'src/host.js'), f = foldChat(c.chat), sh = f.state.entities.pc.sheet;
-        return { length: c.chat.length, events: c.chat.reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0), hp: sh.hp, mp: sh.mp, coin: sh.coin_cp, minute: f.state.clock.minute };
+        return { length: c.chat.length, events: c.chat.reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0), hp: sh.hp, mp: sh.mp, coin: sh.gold, minute: f.state.clock.minute };
     }, base);
     const shot = async (name, width) => {
         await page.setViewportSize({ width, height: 900 });

@@ -101,7 +101,7 @@ test('the record of every player message keeps one IR form: the parser\'s act on
     // the story path: what the interpreter answered, and what the agency guard removed, in the IR's form
     await g.player('*I walk to the guild. Tomorrow I\'ll pay the clerk.*', [
         { seq: 1, type: 'go', to: { new: 'the guild' }, quote: 'I walk to the guild' },
-        { seq: 2, type: 'pay', to: { new: 'the clerk' }, amount_cp: null, for: null, quote: 'Tomorrow I\'ll pay the clerk' },
+        { seq: 2, type: 'pay', to: { new: 'the clerk' }, amount_gold: null, for: null, quote: 'Tomorrow I\'ll pay the clerk' },
     ]);
     const story = g.record(g.chat.length - 1).ir;
     assert.equal(story.v, IR_VERSION);

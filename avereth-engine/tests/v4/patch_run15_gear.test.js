@@ -18,9 +18,9 @@ const vocab = JSON.parse(fs.readFileSync(new URL('../../content/deltas.json', im
 const base = () => clone(f.cases[96].state), seller = 'npc.npcsmith_woman';
 function answer(s, name, equipment = null) {
     return { scene: s.scene.at, expected: {}, deltas: [{ seq: 1, type: 'offer', seller,
-        lines: [{ what: name, kind: 'goods', service: null, qty: 1, price_cp: 80, said: 'I sell it for eight silver.', equipment }] }] };
+        lines: [{ what: name, kind: 'goods', service: null, qty: 1, price_gold: 80, said: 'I sell it for 80 gold.', equipment }] }] };
 }
-const publish = (s, name, equipment = null) => applyWorld(s, content, answer(s, name, equipment), { msg: 200, prose: 'I sell it for eight silver.' });
+const publish = (s, name, equipment = null) => applyWorld(s, content, answer(s, name, equipment), { msg: 200, prose: 'I sell it for 80 gold.' });
 const offers = r => r.events.filter(e => e.t === 'offer.created').map(e => e.d.offer);
 function run(s, cs, c = content) {
     const state = clone(s), events = [];
@@ -84,7 +84,7 @@ test('a malformed new equipment offer cannot charge coin through a command purch
     const b = run(r.state, [buy(o)]); assert.ok(!b.events.some(e => e.t === 'coin.changed' || e.t === 'object.created'));
 });
 test('an unsupported equipment offer cannot fulfill a preauthorized conditional purchase', () => {
-    const s = base(); s.decisions.push({ id: 'dec.test.gear', kind: 'purchase', what: 'moonshell battle suit', seller, at: s.scene.at, max_cp: 100, any_price: false, qty: 1, seq: 1 });
+    const s = base(); s.decisions.push({ id: 'dec.test.gear', kind: 'purchase', what: 'moonshell battle suit', seller, at: s.scene.at, max_gold: 100, any_price: false, qty: 1, seq: 1 });
     const r = publish(s, 'moonshell battle suit', true);
     assert.ok(!r.events.some(e => e.t === 'coin.changed' || e.t === 'object.created'));
 });
@@ -135,8 +135,8 @@ test('gear acquisition and equipment survive event replay, JSON reload and alter
 
 test('review P2: equip one of two bought armor units, unequip and re-equip without losing the spare', () => {
     const s = base(), wire = answer(s, 'fine chainmail', true);
-    Object.assign(wire.deltas[0].lines[0], { qty: 2, price_cp: 160, said: 'Both for sixteen silver.' });
-    const r = applyWorld(s, content, wire, { msg: 200, prose: 'Both for sixteen silver.' });
+    Object.assign(wire.deltas[0].lines[0], { qty: 2, price_gold: 160, said: 'Both for 160 gold.' });
+    const r = applyWorld(s, content, wire, { msg: 200, prose: 'Both for 160 gold.' });
     const b = run(r.state, [buy(offers(r)[0])]), pile = created(b);
     assert.equal(pile.qty, 2);
     const e = run(b.state, [equip(pile.id)]), worn = e.state.entities.pc.sheet.equipment.armor.object;

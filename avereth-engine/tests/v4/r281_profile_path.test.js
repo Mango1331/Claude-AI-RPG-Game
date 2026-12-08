@@ -101,7 +101,7 @@ test('PROFILPFAD_VERSTREUT (S3, I5; ENT-364): one piece keeps its profile, ident
     await reply(chat, 'He wraps the blade.');
 
     // Handel: sold to Brenna at the one booking boundary (trade.js bookSale; I2: her own purse)
-    const sale = book(chat, (x, emit) => bookSale(x, emit, { ref: BLADE, units: 1, buyer: BRENNA, cp: 10, what: 'fine longsword' }));
+    const sale = book(chat, (x, emit) => bookSale(x, emit, { ref: BLADE, units: 1, buyer: BRENNA, gold: 10, what: 'fine longsword' }));
     assert.equal(sale.r?.error, undefined, sale.r?.error);
     s = state(chat);
     assert.deepEqual(s.objects[BLADE].holder, { entity: BRENNA }, 'sold to Brenna');
@@ -169,7 +169,7 @@ test('PROFILPFAD_VERSTREUT (S3, I5; ENT-364): one piece keeps its profile, ident
     assert.deepEqual(JSON.parse(JSON.stringify(s)).objects[BLADE].profile, PROFILE, 'a save keeps the snapshot');
 });
 
-test('PROFILPFAD_VERSTREUT (B7; ENT-364): loot has the piece\'s own Rank, never its carrier\'s; a companion\'s bound piece is F at Level 16 (until .280: "E-Rank Starter Longsword", 200 cp, an F Alaric may not wield it)', () => {
+test('PROFILPFAD_VERSTREUT (B7; ENT-364): loot has the piece\'s own Rank, never its carrier\'s; a companion\'s bound piece is F at Level 16 (until .280: "E-Rank Starter Longsword", 200 gold, an F Alaric may not wield it)', () => {
     const s = structuredClone(foldChat(u21, 45).state);
     const id = 'npc.sellsword';
     applyEvent(s, { t: 'entity.created', d: { entity: { id, kind: 'npc', name: 'Harl', template: 'adventurer', class: 'warrior', level: 16, descriptors: ['sellsword'], status: 'alive', at: s.scene.at } } });
@@ -185,7 +185,7 @@ test('PROFILPFAD_VERSTREUT (B7; ENT-364): loot has the piece\'s own Rank, never 
     const x = structuredClone(s);
     bindPartyEquipment(x, content, id, (e) => { bound.push(e); applyEvent(x, e); });
     const made = bound.filter((e) => e.t === 'object.created').map((e) => e.d.object.profile);
-    assert.deepEqual(made.map((p) => [p.rank, p.slot, p.value_cp]), [['F', 'weapon', 48], ['F', 'armor', 64]], 'until .280: a profile without a Rank');
+    assert.deepEqual(made.map((p) => [p.rank, p.slot, p.value_gold]), [['F', 'weapon', 48], ['F', 'armor', 64]], 'until .280: a profile without a Rank');
     const region = (st) => validateState(st, content).filter((p) => /wears|worn twice|profile's/.test(p));
     assert.deepEqual(region(x), []);
     // the region's invariant (src/validate.js STATE_REGIONS.equipment) names a piece whose object lies elsewhere, one
@@ -200,7 +200,7 @@ test('PROFILPFAD_VERSTREUT (B7; ENT-364): loot has the piece\'s own Rank, never 
     applyEvent(s, { t: 'entity.status', d: { id, status: 'dead' } });
     const enc = { id: 'enc.t1', combatants: { pc: { id: 'pc', side: 'pc', current: { hp: 10 } }, [id]: { id, side: 'hostile', current: { defeated: true } } }, participation: { pc: { from: 0, qualified: true } }, defeated: [id] };
     const loot = lootEvents(s, content, enc).events.filter((e) => e.t === 'object.created').map((e) => e.d.object);
-    assert.deepEqual(loot.map((o) => [o.name, o.rank, o.profile.rank, o.profile.value_cp]), [['F-Rank Starter Longsword', 'F', 'F', 48], ['F-Rank Starter Heavy Armor', 'F', 'F', 64]], 'until .280: E-Rank, 200 and 112 cp');
+    assert.deepEqual(loot.map((o) => [o.name, o.rank, o.profile.rank, o.profile.value_gold]), [['F-Rank Starter Longsword', 'F', 'F', 48], ['F-Rank Starter Heavy Armor', 'F', 'F', 64]], 'until .280: E-Rank, 200 and 112 cp');
     assert.equal(rankRefusal(content, 5, loot[0].profile), null, 'an F Alaric may wield it');
 });
 
@@ -220,6 +220,6 @@ test('PROFILPFAD_VERSTREUT (I3, I5): a typed property and the real profile go be
     assert.equal(gearOf(reversed, 'Starter Longsword')?.id, 'starter_longsword', 'until .280: the first in the file (here starter_longsword_r2)');
     assert.deepEqual(['Starter Dagger', 'Starter Arcane Staff'].map((n) => gearOf(reversed, n)?.id), ['starter_dagger', 'starter_arcane_staff']);
     // no change of values (protection; I1 only recorded): the name's template and the two F tables stay as they were
-    assert.deepEqual([itemProfile(content, { name: 'Starter Longsword' }).atk, itemProfile(content, { name: 'Starter Longsword' }).value_cp], [6, 48]);
+    assert.deepEqual([itemProfile(content, { name: 'Starter Longsword' }).atk, itemProfile(content, { name: 'Starter Longsword' }).value_gold], [6, 48]);
     assert.deepEqual([itemProfile(content, { name: 'fine sword', balance: true }).atk, itemProfile(content, { name: 'fine sword' }).atk], [14, 8]);
 });

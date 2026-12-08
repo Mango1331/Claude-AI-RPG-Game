@@ -102,7 +102,7 @@ test('the Novice board: a rank given as 1 is Novice by the quest\'s level, so al
     assert.match(run.at[12].panel, /`QUEST OFFERED — Rats — Cellar of the Blue Ox Tavern \(Novice · Blue Ox Tavern\)`/);
     // taken at the front desk: the offered quest becomes active, with its reward as posted; the others stay on the board
     const rats = run.at[14].state.quests[RATS];
-    assert.deepEqual([rats.status, rats.history.map((h) => h.status), rats.reward], ['active', ['offered', 'active'], '4 silver and a hot meal']);
+    assert.deepEqual([rats.status, rats.history.map((h) => h.status), rats.reward], ['active', ['offered', 'active'], '40 gold and a hot meal']);
     assert.deepEqual(Object.values(run.at[14].state.quests).filter((q) => q.status === 'offered').length, 3);
 });
 

@@ -42,3 +42,10 @@ Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `t
 - `tests/replay/corpus` (Batch16–19), `tests/replay/modern` (OpenRouter .232–.251), `tests/replay/{g23,location,user18,user19}` und `tests/v4/fixtures` sind Testquellen mit festen Pfaden.
 - `p0_out/` ist trotz `.gitignore` eingecheckt; `tests/unit/v4_agency.test.js`, `tests/unit/v4_firewall.test.js` und die P0-Werkzeugtests lesen daraus.
 - `tests/eval/` enthält Auswertungsdaten der P0-/S2-Messungen ohne eigene Tests.
+
+## Einheitswährung Gold (Experiment, Architekturtransformation Paket 1C)
+
+- Seit Paket 1C kennt die Engine nur Gold (ganzzahlig, 1 cp des bisherigen Systems = 1 Gold). Historische Aufzeichnungen bleiben unverändert: Batch- und Modern-Korpus, Replay-Referenz, Zielkorpus und `p0_out/` werden beim Laden wertgleich angepasst (`tools/gold/convert.mjs`: `recording()`, `adaptedTo()`, `json()`), nie zurückgeschrieben.
+- Die Testfixtures (138 Dateien unter `tests/v4/fixtures`, `tests/eval`, `tests/testrun_*`, `tests/ui/fixtures` u. a.) sind in einem gesondert gekennzeichneten Commit einmal angepasst. Jede ist genau `fixtureText(<Original am Ausgangsstand A0 851f6278>)`, also aus dem Original reproduzierbar (`node tools/gold/convert.mjs --fixtures <Datei>` nur auf ein Original anwenden; die Anpassung ist nicht idempotent).
+- Regeln des Konverters: Jede Summe mit ihrem Münzwort wird „<n> gold“. Unverändert bleiben Material („a silver ring“, „two copper pots“), Summen ohne ganzes Kupfer und Summen, die schon der alte Leser nicht lesen konnte („one silver ten“). Grenze: Eine elliptische Zahl ohne Münzwort („I have three silver—I'll give two“) behält ihre Zahl.
+- Abweichungen des Replays gegen die Referenz .287 stehen begründet mit Fingerabdruck in `tests/replay/reference/accepted.json`: Beispielwörter, an fester Länge geschnittene Texte, Belegbereiche und beabsichtigte Änderungen. Beabsichtigt ist vor allem: Ohne zweite Münze gibt es keine Umrechnung zu korrigieren; eine gemeldete Zahl, die ihren Preiswörtern widerspricht, ergibt keinen Preis.

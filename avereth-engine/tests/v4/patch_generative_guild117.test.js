@@ -32,7 +32,7 @@ function visit({mark = true, noArrival = false} = {}) {
 test('117 original Stonebrook GO + READY handover pays only after established branch and arrival', () => {
     const r = visit(); const s = r.state; const qid = 'quest.slay_the_lamb_rending_wolf_of_stonebrook';
     assert.ok(hallOfSettlement(s,'loc.stonebrook')); assert.equal(hallOf(s,s.scene.at),hallOfSettlement(s,'loc.stonebrook'));
-    assert.equal(s.quests[qid].status,'completed'); assert.equal(s.entities.pc.sheet.coin_cp,70);
+    assert.equal(s.quests[qid].status,'completed'); assert.equal(s.entities.pc.sheet.gold,70);
     assert.equal(r.events.filter(e=>e.t==='transaction.completed'&&e.d.quest===qid).length,1);
     const tag = r.events.findIndex(e=>e.t==='place.updated'&&e.d.set?.tags?.includes('guild_hall'));
     assert.ok(tag >= 0); assert.ok(r.events.findIndex(e=>e.t==='transaction.completed'&&e.d.quest===qid)>tag);
@@ -44,11 +44,11 @@ test('117 original Stonebrook GO + READY handover pays only after established br
 });
 test('117 a new hall without operational evidence never pays',()=>{
     const r=visit({mark:false}); assert.notEqual(r.state.quests['quest.slay_the_lamb_rending_wolf_of_stonebrook'].status,'completed');
-    assert.equal(r.state.entities.pc.sheet.coin_cp,30); assert.equal(hallOf(r.state,r.state.scene.at),null);
+    assert.equal(r.state.entities.pc.sheet.gold,30); assert.equal(hallOf(r.state,r.state.scene.at),null);
 });
 test('117 a remote operating branch creates no player arrival or payout',()=>{
     const r=visit({noArrival:true}); assert.ok(hallOfSettlement(r.state,'loc.stonebrook'));
-    assert.equal(r.state.scene.at,r.before.scene.at); assert.equal(r.state.entities.pc.sheet.coin_cp,30);
+    assert.equal(r.state.scene.at,r.before.scene.at); assert.equal(r.state.entities.pc.sheet.gold,30);
 });
 for(const quote of ['A sign reads Guild hall.','The villager said, "A Guild clerk receives contracts at the counter."','A Guild clerk will receive contracts at the counter tomorrow.'])
  test('117 sign, hearsay and future service do not establish a branch: '+quote,()=>{
@@ -67,8 +67,8 @@ test('117 existing place id and later reception rooms preserve one functional br
     assert.equal(hallOfSettlement(again.state,'loc.stonebrook'),hall);
     assert.equal(Object.values(again.state.places).filter(p=>p.tags?.includes('guild_hall')&&p.parent==='loc.stonebrook').length,1);
     assert.equal(again.events.filter(e=>e.t==='place.created'&&e.d.place.tags?.includes('guild_hall')).length,0);
-    const paid=again.state.entities.pc.sheet.coin_cp; const p=plan(again.state,[{seq:1,type:'quest.turn_in',quest:'quest.slay_the_lamb_rending_wolf_of_stonebrook',quote:'I turn in the wolf contract'}]);
-    assert.equal(again.state.entities.pc.sheet.coin_cp,paid);assert.ok(!p.events.some(e=>e.t==='transaction.completed'));
+    const paid=again.state.entities.pc.sheet.gold; const p=plan(again.state,[{seq:1,type:'quest.turn_in',quest:'quest.slay_the_lamb_rending_wolf_of_stonebrook',quote:'I turn in the wolf contract'}]);
+    assert.equal(again.state.entities.pc.sheet.gold,paid);assert.ok(!p.events.some(e=>e.t==='transaction.completed'));
 });
 test('117 a pre-existing untagged hall is promoted in place, not replaced',()=>{
     const r=visit({mark:false});const id=r.state.scene.at;plan(r.state,[]);
@@ -77,7 +77,7 @@ test('117 a pre-existing untagged hall is promoted in place, not replaced',()=>{
 });
 test('117 a confirmed arrival without a player GO cannot collect the payout',()=>{
     const s=base();plan(s,[original.commands[1]]);const a=structuredClone(original.answer);a.deltas.push(branch());
-    const r=applyWorld(s,content,a,{prose:original.prose});assert.equal(r.state.scene.at,s.scene.at);assert.equal(r.state.entities.pc.sheet.coin_cp,30);
+    const r=applyWorld(s,content,a,{prose:original.prose});assert.equal(r.state.scene.at,s.scene.at);assert.equal(r.state.entities.pc.sheet.gold,30);
 });
 test('117 canonical Glassmere and Ruleset-1 semantics remain intact',()=>{
     const s=base();assert.equal(guildDestination(s,'Glassmere Guild hall').id,'loc.glassmere.guild_hall');
@@ -108,7 +108,7 @@ test('117 extractor schema accepts explicit branch evidence, never an arbitrary 
 test('117 a different reached Guild branch cannot satisfy a Stonebrook-specific conditional',()=>{
     const s=base();plan(s);const a={scene:'loc.glassmere.guild_hall',expected:{1:{arrived:true,at:'loc.glassmere.guild_hall',with:null}},deltas:[{seq:1,type:'arrive',at:'loc.glassmere.guild_hall',with:null,forced_by:null}]};
     const r=applyWorld(s,content,a,{prose:'Alaric entered the Glassmere Guild hall.'});
-    assert.equal(r.state.entities.pc.sheet.coin_cp,30);assert.notEqual(r.state.quests['quest.slay_the_lamb_rending_wolf_of_stonebrook'].status,'completed');
+    assert.equal(r.state.entities.pc.sheet.gold,30);assert.notEqual(r.state.quests['quest.slay_the_lamb_rending_wolf_of_stonebrook'].status,'completed');
 });
 test('117 an older differently named reception keeps its id under the canonical branch',()=>{
     const r=visit();const s=r.state;const hall=hallOfSettlement(s,'loc.stonebrook');
@@ -124,7 +124,7 @@ test('117 return to an established branch reuses the same id and cannot repay a 
     plan(s,[{seq:1,type:'go',to:{new:'Stonebrook Guild branch hall'},quote:'I return to Stonebrook Guild branch hall'},{seq:2,type:'quest.turn_in',quest:'quest.slay_the_lamb_rending_wolf_of_stonebrook',quote:'I turn in the wolf contract'}]);
     const a={scene:hall,expected:{1:{arrived:true,at:hall,with:null}},deltas:[{seq:1,type:'arrive',at:hall,with:null,forced_by:null}]};
     const p=applyWorld(s,content,a,{prose:'Alaric returned to the Guild counter.'});assert.equal(p.state.scene.at,hall);
-    assert.equal(p.state.entities.pc.sheet.coin_cp,70);assert.equal(p.events.filter(e=>e.t==='place.created').length,0);
+    assert.equal(p.state.entities.pc.sheet.gold,70);assert.equal(p.events.filter(e=>e.t==='place.created').length,0);
 });
 test('117 original input through Planner, guard, World extraction, saved record and swipe books once',async()=>{
     const {prepareGenerationAsync,processReplyAny,runExtraction}=await import('../../src/v4/runtime.js');
@@ -141,14 +141,14 @@ test('117 original input through Planner, guard, World extraction, saved record 
     await runExtraction(chat,2,content,extract);
     assert.equal(rec(chat[2]).extraction.status,'applied');
     const reload=JSON.parse(JSON.stringify(chat)),state=foldChat(reload);
-    assert.deepEqual(state.errors,[]);assert.equal(state.state.entities.pc.sheet.coin_cp,70);
+    assert.deepEqual(state.errors,[]);assert.equal(state.state.entities.pc.sheet.gold,70);
     assert.equal(state.state.quests['quest.slay_the_lamb_rending_wolf_of_stonebrook'].status,'completed');
     assert.deepEqual(validateState(state.state,content),[]);
     await runExtraction(chat,2,content,extract);assert.equal(calls.filter(x=>x==='extract').length,1);
     // An alternative unextracted swipe cannot retain the old payout. Returning restores exactly one.
     reload[2].mes='An alternative reply without confirmed arrival.';
-    assert.equal(foldChat(reload).state.entities.pc.sheet.coin_cp,30);
-    reload[2].mes=original.prose;assert.equal(foldChat(reload).state.entities.pc.sheet.coin_cp,70);
+    assert.equal(foldChat(reload).state.entities.pc.sheet.gold,30);
+    reload[2].mes=original.prose;assert.equal(foldChat(reload).state.entities.pc.sheet.gold,70);
 });
 test('118 a branch first established in a reception never reparents its own ancestor',()=>{
     const s=base(),town='loc.stonebrook',building=town+'.guild_building',reception=building+'.reception';

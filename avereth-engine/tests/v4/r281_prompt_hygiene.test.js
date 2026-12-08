@@ -59,7 +59,7 @@ test('I-P0 (ENT-227/286/287): no world motif of a live run in the static prompts
     // the planner's hand-over: go, then give, to a role
     assert.match(prompts.planner, /\("I go to the healer and hand her the basket", "I'll follow you up to hand it over myself"\): go, then give \{object, to\}/);
     // the interpreter's examples: the same number and commands, smoked fish
-    assert.match(prompts.interpreter, /OFFERS: offer\.ferry \(ferryman: l1 crossing 2 cp, l2 smoked fish 3 for 2 cp\)\nMESSAGE: \*i paid the ferryman/);
+    assert.match(prompts.interpreter, /OFFERS: offer\.ferry \(ferryman: l1 crossing 2 gold, l2 smoked fish 3 for 2 gold\)\nMESSAGE: \*i paid the ferryman/);
     assert.match(prompts.interpreter, /MESSAGE: Six of the fish, please\.\n→ \{"commands":\[\{"seq":1,"type":"offer\.accept","offer":"offer\.ferry","lines":\["l2"\],"qty":6,/);
     assert.equal(EXAMPLE_MESSAGES.length, 15);
     // ENT-286 A: the city's day text names travellers of other realms

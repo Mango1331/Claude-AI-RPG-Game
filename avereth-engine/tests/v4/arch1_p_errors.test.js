@@ -75,32 +75,44 @@ test('a half-copper bid for a stored offer accepts nothing, also when the repair
     assert.equal(resolutions(t)[0].reason, 'no whole amount');
 });
 
-test('narrowConsent: a repair may narrow his consent, never widen it', () => {
+test('narrowConsent: a repair may narrow his consent or correct it to his own words, never widen it', () => {
     const first = (commands) => JSON.stringify({ commands });
-    const buy = { seq: 1, type: 'buy', what: 'bread', from: null, qty: 2, max_cp: 5, any_price: false, price_evidence: null, quote: 'q' };
-    const n = (repaired, before) => interpret.narrowConsent([repaired], first([before]))[0];
-    assert.equal(n({ ...buy, max_cp: 8 }, buy).max_cp, 5, 'no higher limit');
-    assert.equal(n({ ...buy, max_cp: 3 }, buy).max_cp, 3, 'a lower limit stands');
-    assert.equal(n({ ...buy, max_cp: null }, buy).max_cp, 5, 'a dropped limit stays');
-    assert.equal(n({ ...buy, max_cp: null, any_price: true }, { ...buy, max_cp: null }).any_price, false, 'no consent at any price');
-    assert.equal(n({ ...buy, max_cp: null, any_price: true }, { ...buy, max_cp: 0.5 }).max_cp, 0.5, 'a fraction stays a fraction');
+    const words = (quote) => ({ basis: 'total', quote, currency_quote: null });
+    const message = 'I buy the bread for five copper, two loaves at most eight copper, and sell the skin for at least ten copper.';
+    const n = (repaired, before, m = message) => interpret.narrowConsent([repaired], first([before]), m)[0];
+    const buy = { seq: 1, type: 'buy', what: 'bread', from: null, qty: 2, max_cp: 5, any_price: false, price_evidence: words('five copper'), quote: 'q' };
+    // a limit his words carry in the first answer bounds a repair that carries none
+    assert.equal(n({ ...buy, max_cp: 8, price_evidence: null }, buy).max_cp, 5, 'no higher limit');
+    assert.deepEqual(n({ ...buy, max_cp: null, price_evidence: null }, buy).price_evidence, words('five copper'), 'a dropped limit comes back with its words');
+    assert.equal(n({ ...buy, max_cp: 3, price_evidence: null }, buy).max_cp, 3, 'a lower limit stands');
+    // a repair that reads his own words stands (b17-warrior#269: "one silver and ten copper", first 12, repaired 20)
+    assert.equal(n({ ...buy, max_cp: 8, price_evidence: words('eight copper') }, buy).max_cp, 8);
+    // a number of the first answer his words do not carry bounds nothing (b17-warrior#129, b18-warrior#165)
+    assert.equal(n({ ...buy, max_cp: null, price_evidence: null }, { ...buy, max_cp: 400, price_evidence: null }).max_cp, null);
+    // the fraction he named stays a fraction (K3-24042 E26), never "any price" and never dropped
+    const half = 'I buy the two small loaves for a half-copper.';
+    const r = n({ ...buy, max_cp: null, any_price: true, price_evidence: words('for a half-copper') }, { ...buy, max_cp: 0.5, price_evidence: words('a half-copper') }, half);
+    assert.equal(r.max_cp, 0.5); assert.equal(r.any_price, false);
+    assert.equal(n({ ...buy, max_cp: null, any_price: true }, { ...buy, max_cp: null, price_evidence: null }).any_price, false, 'no consent at any price');
+    assert.equal(n({ ...buy, any_price: true, max_cp: null, price_evidence: null }, { ...buy, any_price: true, max_cp: null, price_evidence: null }).any_price, true, 'his own any price stays');
     assert.equal(n({ ...buy, qty: 3 }, buy).qty, 2, 'no more units');
-    assert.equal(n({ ...buy, any_price: true, max_cp: null }, { ...buy, any_price: true, max_cp: null }).any_price, true, 'his own any price stays');
-    const sell = { seq: 1, type: 'sell', object: 'obj.skin', to: null, qty: null, min_cp: 10, quote: 'q' };
-    assert.equal(n({ ...sell, min_cp: 6 }, sell).min_cp, 10, 'no lower floor');
-    assert.equal(n({ ...sell, min_cp: 12 }, sell).min_cp, 12);
-    const accept = { seq: 1, type: 'offer.accept', offer: 'offer.a', lines: ['l1'], qty: null, agreed_cp: 12, quote: 'q' };
-    assert.equal(n({ ...accept, agreed_cp: null }, accept).agreed_cp, 12, 'no acceptance at the stored price instead of his');
+    const sell = { seq: 1, type: 'sell', object: 'obj.skin', to: null, qty: null, min_cp: 10, price_evidence: words('ten copper'), quote: 'q' };
+    assert.equal(n({ ...sell, min_cp: 6, price_evidence: null }, sell).min_cp, 10, 'no lower floor');
+    assert.equal(n({ ...sell, min_cp: null, price_evidence: null }, sell).min_cp, 10, 'no dropped floor');
+    assert.equal(n({ ...sell, min_cp: 12, price_evidence: null }, sell).min_cp, 12);
+    const accept = { seq: 1, type: 'offer.accept', offer: 'offer.a', lines: ['l1'], qty: null, agreed_cp: 5, price_evidence: words('five copper'), quote: 'q' };
+    assert.equal(n({ ...accept, agreed_cp: null, price_evidence: null }, accept).agreed_cp, 5, 'no acceptance at the stored price instead of his');
+    assert.equal(n({ ...accept, agreed_cp: 8, price_evidence: words('eight copper') }, { ...accept, agreed_cp: 80 }).agreed_cp, 8, 'his words correct a misread number');
     assert.deepEqual(n({ ...accept, lines: ['l1', 'l2'] }, accept).lines, ['l1'], 'no further lines');
-    const pay = { seq: 1, type: 'pay', to: 'npc.a', amount_cp: 10, for: 'x', money: null, recipient_quote: null, quote: 'q' };
-    assert.equal(n({ ...pay, amount_cp: 20 }, pay).amount_cp, 10, 'no higher payment');
-    assert.equal(n({ ...pay, amount_cp: null }, pay).amount_cp, 10);
+    const pay = { seq: 1, type: 'pay', to: 'npc.a', amount_cp: 5, for: 'x', money: { quote: 'five copper', currency_quote: null }, recipient_quote: null, quote: 'q' };
+    assert.equal(n({ ...pay, amount_cp: 20, money: null }, pay).amount_cp, 5, 'no higher payment');
+    assert.equal(n({ ...pay, amount_cp: null, money: null }, pay).amount_cp, 5);
     // a step the first answer lacks gets no consent at any price; an unreadable first answer holds nothing
-    assert.equal(interpret.narrowConsent([{ ...buy, seq: 2, what: 'cheese', any_price: true, max_cp: null }], first([buy, { ...buy, seq: 3 }]))[0].any_price, false);
-    assert.equal(interpret.narrowConsent([{ ...buy, max_cp: 8 }], 'no json')[0].max_cp, 8);
+    assert.equal(interpret.narrowConsent([{ ...buy, seq: 2, what: 'cheese', any_price: true, max_cp: null }], first([buy, { ...buy, seq: 3 }]), message)[0].any_price, false);
+    assert.equal(interpret.narrowConsent([{ ...buy, max_cp: 8, price_evidence: null }], 'no json', message)[0].max_cp, 8);
     // nothing else is touched
     const go = { seq: 2, type: 'go', to: { scene: 'a table' }, quote: 'q' };
-    assert.equal(interpret.narrowConsent([go], first([go]))[0], go);
+    assert.equal(interpret.narrowConsent([go], first([go]), message)[0], go);
 });
 
 // ------------------------------------------------------------------------------------------------ (b) fees

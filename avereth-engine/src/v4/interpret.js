@@ -329,32 +329,36 @@ export function financeHints(commands, currency, message = null) {
 }
 
 /**
- * Architekturtransformation Paket 1B (P-Fehler a; K3-24042 E26: "two small loaves for a half-copper" became "at any
- * price" in the repair and was booked): a repair answers the engine's errors about form; it never widens what he agreed
- * to. Each trade or payment step of the repaired plan is held to the same step of the first answer (same seq and type,
- * else the one step of that type in both): no consent at any price he did not give there, no higher price limit or paid
- * amount, no lower sale floor, no other agreed price, no more units, no further offer lines. A number of the first answer
- * that the repair dropped stays (a dropped limit or agreed price would be consent at the offer's price). A step the first
- * answer does not have gets no consent at any price. A first answer with no readable command list gives nothing to hold
- * to. Nothing is widened, so a plan that repeats the first answer passes unchanged.
+ * Architekturtransformation Paket 1B (P-Fehler a; Fachplan §13.2.2 a; K3-24042 E26: "two small loaves for a half-copper"
+ * became "at any price" in the repair and was booked): a repair answers the engine's errors about form; it never widens
+ * what he agreed to. The bound is the first plan or his own words. Each trade or payment step of the repaired plan is
+ * held to the same step of the first answer (same seq and type, else the one step of that type in both):
+ *  - a price his words carry in the repair (its price words or coin words stand in his message) is his and stands;
+ *  - else a price the first answer read from words of his message bounds it: no higher limit or payment, no lower sale
+ *    floor, no other agreed price, and a dropped one comes back with its words (a dropped limit or agreed price would
+ *    be consent at the stored price; a fraction stays a fraction and is booked by nobody);
+ *  - no consent at any price he did not give in the first answer, no more units, no further offer lines.
+ * A step the first answer does not have gets no consent at any price; a first answer without a readable command list
+ * holds nothing. Nothing is widened: a plan that repeats the first answer passes unchanged.
  */
-const CEILING = { buy: 'max_cp', pay: 'amount_cp' };
-export function narrowConsent(commands, firstAnswer) {
+const PRICE = { buy: ['max_cp', 'price_evidence', 1], pay: ['amount_cp', 'money', 1], sell: ['min_cp', 'price_evidence', -1], 'offer.accept': ['agreed_cp', 'price_evidence', 0] };
+export function narrowConsent(commands, firstAnswer, message = '') {
     const { value } = extractJsonObject(String(firstAnswer ?? ''));
     const before = Array.isArray(value?.commands) ? value.commands.filter((c) => c && typeof c === 'object' && !Array.isArray(c)) : null;
     if (!before || !Array.isArray(commands)) return commands;
     const num = (v) => typeof v === 'number' && Number.isFinite(v);
+    const said = String(message || '').toLowerCase();
     return commands.map((c) => {
-        if (!c || !['buy', 'sell', 'pay', 'offer.accept'].includes(c.type)) return c;
+        if (!c || !PRICE[c.type]) return c;
         const same = before.filter((b) => b.type === c.type);
         const was = same.find((b) => b.seq === c.seq) || (same.length === 1 && commands.filter((x) => x?.type === c.type).length === 1 ? same[0] : null);
         const out = { ...c };
         if (out.any_price && !was?.any_price) out.any_price = false;
         if (!was) return out;
-        const up = CEILING[c.type];
-        if (up && num(was[up]) && !(num(out[up]) && out[up] <= was[up])) out[up] = was[up];
-        if (c.type === 'sell' && num(was.min_cp) && !(num(out.min_cp) && out.min_cp >= was.min_cp)) out.min_cp = was.min_cp;
-        if (c.type === 'offer.accept' && num(was.agreed_cp) && out.agreed_cp !== was.agreed_cp) out.agreed_cp = was.agreed_cp;
+        const [field, words, dir] = PRICE[c.type];
+        const his = (x) => num(x[field]) && typeof x[words]?.quote === 'string' && !!x[words].quote.trim() && said.includes(x[words].quote.toLowerCase());
+        const within = num(out[field]) && (dir > 0 ? out[field] <= was[field] : dir < 0 ? out[field] >= was[field] : out[field] === was[field]);
+        if (!his(out) && his(was) && !within) { out[field] = was[field]; out[words] = was[words]; }
         if (num(was.qty) && !(num(out.qty) && out.qty <= was.qty)) out.qty = was.qty;
         if (Array.isArray(was.lines) && was.lines.length) {
             const kept = Array.isArray(out.lines) ? out.lines.filter((l) => was.lines.includes(l)) : [];

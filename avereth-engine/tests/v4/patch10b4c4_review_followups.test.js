@@ -120,9 +120,9 @@ test('10B-4c.4: structured pending status classifies Extractor timeout independe
         { mes: 'He waits.', is_user: false, is_system: false, extra: {} },
     ];
     setRec(chat[1], { events: [], extraction: { status: 'pending' } });
-    const fault = driverFailure(chat, 'the turn did not end within 9000 gold (a different Driver format)', 'pending');
+    const fault = driverFailure(chat, 'the turn did not end within 900 s (a different Driver format)', 'pending');
     assert.equal(fault?.kind, 'extractor_timeout');
-    assert.equal(driverFailure(chat, 'the turn did not end within 9000 gold (extraction pending)', 'applied'), null);
+    assert.equal(driverFailure(chat, 'the turn did not end within 900 s (extraction pending)', 'applied'), null);
     assert.equal(driverFailure(chat, 'unrelated network error', 'pending'), null);
 });
 

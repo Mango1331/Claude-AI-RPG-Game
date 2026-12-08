@@ -108,6 +108,10 @@ function segment(input) {
         if (/^-[A-Za-z]/.test(str.slice(end))) continue;
         if (short && (/[A-Z]$/.test(own0) || /\./.test(own0) || /\d{5,}[a-z]+$/i.test(own0) || (start > 0 && /[0-9.]/.test(str[start - 1])) || /^[-./_]?[A-Za-z0-9]/.test(str.slice(end))
             || (/^\s*$/.test(str.slice(0, start)) && /^\.\s+[A-Z]/.test(str.slice(end))))) continue;
+        // a unit letter set off by a space is a measure, not silver ("in 2 s", "within 900 s"); an age by decade neither
+        // ("| 50s, political", "early 20s"). Copper keeps its spaced shorthand ("bunks 2 c", an A0 recording), a price its
+        // short silver ("for 1s", "common 10s, fine 14s")
+        if (short && (/\d\s+s$/i.test(own0) || (/^[1-9]0s$/i.test(own0) && /(?:\||\b(?:early|mid|late|his|her|their))\s*$/i.test(str.slice(0, start))))) continue;
         const after = str.slice(end).match(/^\s*([a-z]+)/i)?.[1]?.toLowerCase();
         const hyphen = /[a-z0-9]-(?:copper|coppers|silver|silvers|gold)$/i.test(str.slice(start, end));
         const own1 = str.slice(start, end);

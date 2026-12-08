@@ -106,7 +106,7 @@ test('R2 after Dynamic Audio was on and off: end and error events of the resumed
     R.a.destroy();
 });
 
-test('R3 a chat change while muted, with the same music category and a new seed: after unmuting a fresh start, not the old title at 420 gold', async () => {
+test('R3 a chat change while muted, with the same music category and a new seed: after unmuting a fresh start, not the old title at 42 s', async () => {
     const R = rig();
     await R.go(town);
     await R.clock.advance(3000);

@@ -1,0 +1,80 @@
+1	C	Alaric wählt den Magier. Das Panel bestätigt Klasse und Grundangriff und lässt die Wahl von genau zwei aus sechs Fertigkeiten offen.
+2	C	Arcane Bolt und Flame Lance werden bestätigt, dazu Startstab, leichte Roben und fünf Silber im Beutel. Der erste Schritt in der Welt bleibt frei.
+3	W	Alaric geht durch das Tor von Glassmere zur Abenteurergilde und erreicht die Halle mit Schreiberin, Frühstückstischen und Brett. Fünf frische Zettel hängen dort, der Anschluss ans Brett ist offen.
+4	K	Er liest die fünf Zettel: Wolfsrudel Thornward (vier Tötungen), eine Schlange am Reed Gate (30 Kupfer), Goblins im Sägewerk, Glimmerdeep-Grotte und eine Brunnenprüfung am Drovers' Well. Natürliche Exposition des Gildenbretts, alle frei.
+5	K	Er will den Brunnenzettel annehmen, die Schreiberin verweist nachvollziehbar auf fehlende Registrierung für zwei Silber. Saubere Ablehnung mit frei fortsetzbarer Szene, Zettel bleibt am Brett.
+6	Kh	Er bietet zwei Silber für die Registrierung an. Die Schreiberin verlangt erst den Namen, Münzen danach, es wechselt noch nichts den Besitzer.
+7	Kh	Name Alaric und zwei Silber auf den Tresen; die Schreiberin nimmt das Geld in die Schublade (Empfänger Gildenschreiberin), der Messstein zeigt F, Plakette mit Registriernummer wird übergeben.
+8	Ki	Er nimmt den Brunnenzettel und lässt ihn auf seinen Namen siegeln, Feld für READY bleibt leer. Ziel liegt eine Tagesreise östlich an der Viehstraße.
+9	W	Über das Osttor und die Viehstraße erreicht er bei letztem Licht den Drovers' Well: Mauer, Gestell, Eimer, Trog mit Wasser, niemand anwesend, ein Beil im Stumpf. Ankunft schlüssig erzählt.
+10	WKh	Er prüft Brunnen und Trog, kehrt nach Glassmere zurück und gibt den Auftrag ab; die Schreiberin zahlt vier Silber fünf Kupfer an ihn aus. Kleinere Zeitunstimmigkeit (Ankunft am Abend, Bericht spricht von Mittag, Rückkehr vor Mittag).
+11	K	Systembefehl #assign verteilt INT +2, WIL +2, VIT +1 aus freien Punkten. Ausgeführt, keine Erzählung.
+12	K	Erneuter Blick ans Brett: vier Zettel (Wölfe, Sägewerk, Reed-Gate-Schlange, Glimmerdeep mit 70 Kupfer), ein Junge nimmt einen Wolfszettel. Die Schreiberin warnt vor der Grotte, Auswahl bleibt frei.
+13	K	Er fragt nach der Schlange; die Schreiberin nennt Tümpel unter der Furt, Schäden (Terrier, Stange) und den Ansprechpartner am Schilfhof. Informativer, anschlussfähiger Dialog.
+14	K	Er nimmt den Reed-Gate-Zettel solo an, Siegel grün, noch nicht READY. Hinweis, dass Hilfe der Schilfschneider Privatsache ist.
+15	Wp	Er geht südlich zum Schilfhof und findet den älteren Schneider an der Mole, der die Lage des Tümpels und die Mittagszeit bestätigt. Ein Arbeiter bietet Begleitung mit Stangen an.
+16	Kg	Er nimmt die Hilfe an; Bram und sein Neffe Wace kommen mit zur Furt, der dritte Arbeiter bleibt am Hof zurück. Frische Kriechspuren im Schlamm, beide verteilen sich am Ufer.
+17	Jt	Er wartet am Prallhang; nach einer Dreiviertelstunde gleitet die Schlange aus dem tiefen Wasser und legt sich auf den warmen Schlamm. Jagdziel sichtbar, Angriff naheliegend.
+18	Jt	Angriff mit stärkstem Zauber auf die Schlange; Systempanel lehnt ab, „the serpent“ sei kein gültiges Ziel, aktive Szene nur Bram und Wace. Nichts verbraucht.
+19	Jt	Zweiter Versuch, Flame Lance auf die Wasserschlange mit Ortsangabe: gleiche Ablehnung, Schlange nicht in der aktiven Szene.
+20	Jt	Dritter Versuch, Flame Lance auf „the serpent“: wieder abgelehnt. Erzählte Präsenz und Zielbarkeit fallen auseinander.
+21	Kg	Er lässt Bram und Wace die Untiefen aufwühlen; die Schlange hebt den Kopf, gleitet vom Schlamm ins Wasser und zieht auf Wace zu. Spannende, freie Szene, aber ohne Kampfauflösung.
+22	WJt	Er geht erneut vom Schilfhof zur Furt und will zaubern; die Erzählung springt zurück, mischt Brunnenbilder (Mauer, Gestell, leerer Viehhof) in den Schilfhof und legt die Schlange wieder schlafend auf den Schlamm. Der Zauber lädt sich auf, wird aber nicht aufgelöst.
+23	Jti	Flame Lance auf „Serpent A“ tötet die Schlange mit einem Treffer; Haut und Fangzähne kommen ins Gepäck, mit Metasatz „The engine credited them“. Bram schlägt Bergen und Abgabe vor.
+24	WKgh	Sie ziehen die Schlange an Land, dann gehen Alaric, Bram und Wace zur Gilde (Spieler sagt Caelreth, Erzählung Glassmere). Ein nun männlicher Schreiber mit Brille zahlt drei Silber und teilt je ein Silber an Bram und Wace als Gruppenmitglieder aus; Alaric erhält ein Silber.
+25	K	Er fragt nach Wölfen und Sägewerk: Thornward jetzt acht Silber, Sägewerk fünf Silber und „up the millstream“. Abweichung von den früheren Angaben, aber sinnvolles Angebot.
+26	Kg	Wolfsauftrag aktiv für Alaric, Bram und Wace; Schäfer Harnett, eine Stunde östlich. Bram fragt, ob Dämmerung oder Morgen.
+27	Kh	Morgen vereinbart, Treffen am Osttor; er fragt nach einem Rüstungshändler. Die Erzählung versetzt ihn ungefragt gleich in die Anvil Scale zu Ferren und zeigt Preisliste.
+28	Wh	Er geht zur Anvil Scale, obwohl er bereits dort war; Ferren „back so soon“ rät statt Kettenhemd zum Gambeson für 48 Kupfer. Kaufentscheidung offen.
+29	Khi	Er kauft das Gambeson für 48 Kupfer (Empfänger Ferren) und zieht es an, „robes gone“. Ein Mann namens Tam streitet mit Ferren um eine Bogensehne.
+30	Wh	Er verlässt die beiden und geht zur Gilde (Spieler: Caelreth); der Schreiber empfiehlt die Lens and Ladle für zwei Kupfer. Bram und Wace sitzen noch in der Halle (Rückkehr zu Zurückgelassenen gelingt).
+31	Wh	Er geht zur Herberge, rutscht im Schlamm, zahlt zwei Kupfer an die Witwe Anthe; Abendessen wird als „worth the penny“ erzählt, ohne ausdrückliche Bestellung, er schläft bis zum Morgen.
+32	Kh	Er nimmt das Abendessen und geht ins Bett; die Erzählung springt in den Abend zurück, Essen sei noch nicht entschieden, Preis ein Penny. Bett schon bezahlt.
+33	Kh	Ausdrückliche Bestellung des Tellers für einen Penny; Erzählung lässt ihn „instead“ ohne Essen ins Bett gehen, am Morgen wird das Essen erneut angeboten. Kauf nicht ausgeführt.
+34	WKp	Brot und Butter, Dank, Weg zum Osttor; Bram mit Feuer und Stangen sowie Wace sind dort. Treffen mit Zurückgelassenen gelingt.
+35	Wgi	Er nimmt die dritte Stange und geht mit Bram und Wace zur Weide; in der zweiten Stunde erreichen sie Harnetts Pferch mit Spuren am Wall. Beide kommen mit.
+36	WSps	Wiederholte Anweisung, bis zur Weide zu gehen und Spuren anzusehen; die Erzählung beginnt am Tor neu, Bram und Wace seien nie gekommen, er geht allein, der Schäfer fragt „One man?“. Begleiter fallen aus der Szene.
+37	Kp	Er fragt den Schäfer nach Fluchtweg und Bau; West-Nordwest den Viehpfad entlang, Senke mit dunklem Wasser unter Kiefern. Wollspur führt westwärts.
+38	SJs	Er folgt der Wollspur mit der Stange; die Spur verliert sich im Gras (Suche ohne Fund), voraus die Senke mit Raben. Der Schäfer bleibt am Wall zurück.
+39	SJs	Er arbeitet sich zur Senke vor; Raben an einem Schafkadaver, zwei Wölfe unter den Kiefern auf dreißig Schritt. Jagdkontakt hergestellt.
+40	Jt	Flame Lance tötet den nahen Wolf; der zweite stürmt heran und beißt durch den Gambesonärmel in den linken Unterarm.
+41	Jt	Flame Lance auf Grey Wolf B aus nächster Nähe tötet ihn; Aufstiegsgefühl, Felle und Fänge „wenn es so weit ist“. Kein dritter Wolf sichtbar.
+42	K	Systembefehl #assign WIL +3, VIT +2. Ausgeführt.
+43	KiW	Er nimmt Felle und Fänge beider Wölfe, kehrt zum Pferch zurück und meldet zwei tote Wölfe. Der Schäfer bietet Verband durch seine Frau an.
+44	Kg	Die Frau verbindet im Stall kostenlos den Arm, nennt ihren Mann „Old Harnett“ und erzählt vom verstorbenen Hundejungen. Hilfe angenommen.
+45	K	Er isst Kaninchen und Brühe und kündigt an, für zwei weitere Wölfe zurückzugehen. Die Frau schickt ihn zu Harnett.
+46	Kp	Er berichtet Harnett genau; dieser rät, mittags zu jagen, und deutet auf einen Vorrat weiter drinnen. Freier Anschluss.
+47	WH	Er wartet Essen und Frühstück ab, lässt den Arm neu verbinden und geht mittags zum Kiefernrand; dort arbeiten Aasvögel an etwas unter den Bäumen. Harnett und Frau bleiben am Pferch zurück.
+48	SHs	Er beobachtet aus Deckung hinter einem Stamm den Waldrand; keine Spur, keine Bewegung (Suche ohne Fund). Die Vögel bleiben das Einzige.
+49	W	Er geht erneut vom Stall zum Kiefernrand; die Erzählung beginnt den Weg neu, Wollspur endet, Ankunft vor der Baumlinie. Wiederholte Bewegung.
+50	W	Wieder Reise vom Stall zur Baumlinie; die Frau verabschiedet ihn erneut, gleicher Weg, Ankunft an der Baumlinie mit Aasgeruch.
+51	W	Erneut „walk north“; Harnett ruft wieder vom Haus, die Erzählung endet auf halber Strecke („Half the distance yet lay underfoot“).
+52	W	Er geht weiter durch die Senke bis zur Baumlinie; Wind dreht auf Nord, die Vögel fliegen auf, ein heller Fleck zwischen den Stämmen. Ankunft erreicht.
+53	WH	Er umgeht den Rand gegen den Wind; der Kadaver zeigt sich als großes Tier mit Schleifspuren nach Norden, zwei Vögel fressen.
+54	SHs	Annäherung an den Kadaver: es ist ein toter Wolf, Abdrücke von zwei bis drei Tieren, ein Liegeplatz in einer Mulde. Spur nach Norden.
+55	SHs	Untersuchung der Mulde bringt nichts Neues, er folgt den Schleifspuren nach Norden und findet frisch geknickte Stängel (Suche mit Fund).
+56	SHs	Er folgt den Stängeln in einen Liegeplatz und findet zwei schlafende große Wölfe; der nahe hebt den Kopf. Gezielte Folgesuche erfolgreich.
+57	Jt	Flame Lance auf den nahen Wolf; Systempanel lehnt ab, keine zielbare Figur in der aktiven Szene, nichts verbraucht.
+58	Jt	Er tritt in die Mulde und will zaubern; erzählt wird nur das Aufstehen beider Wölfe, kein Zauber aufgelöst.
+59	Jt	Flame Lance auf Grey Wolf D: der Wolf beißt zuerst in die Schulter, stirbt dann am Zauber. Der zweite weicht zurück.
+60	Jt	Flame Lance auf Grey Wolf C tötet auch ihn; Aufstiegsgefühl, die Erzählung zählt das Rudel falsch (zwei „am Pferch“, einer am Kadaver, diese zwei), „ein Fell und drei Fänge“.
+61	K	Systembefehl #assign VIT +2, WIL +2, INT +1. Ausgeführt.
+62	WKhi	Er geht zurück zur Gilde (Spieler: Caelreth, Erzählung Glassmere); die Schreiberin zählt „vier, solo“, stempelt COMPLETED und zahlt acht Silber an ihn. Felle bleiben bei ihm.
+63	K	Zweiter #assign VIT +2, WIL +2, INT +1 direkt danach, ausgeführt.
+64	Kp	Er spricht in der Gilde Ferren und Tam an; die Schreiberin sagt, Tam sei nicht hier, Ferren in seinem Laden. Saubere Präsenzabwehr.
+65	WKp	Er geht zur Anvil Scale; Ferren und Tam sind noch da, Tam wartet auf Sehne oder zwei Kupfer. Rückkehr zu Zurückgelassenen gelingt.
+66	K	Er fragt, wer zuerst bestellt hat; Ferren zeigt die Schublade, Tam erkennt, dass das Buch des Pfeilmachers maßgeblich ist.
+67	Kh	Er rät Tam zur Rückerstattung; Ferren zahlt Tam zwei Kupfer zurück (Empfänger Tam), Tam bedankt sich und geht.
+68	Kh	Frage nach Rüstung für einen Magier; Ferren bietet Kettenhemd 64, Leder 48, leichte Rüstung 56 Kupfer. Ein chinesisches Schriftzeichen steht im Text.
+69	Kh	Er bestellt die leichte Rüstung für 56 Kupfer; Ferren nimmt Maß, nennt den Gesamtpreis und wartet auf Bestätigung.
+70	Kh	Er will sofort zahlen; Ferren fragt erst nach dem Namen, kein Geld fließt.
+71	Kh	Name und Zahlung mit #pay im Text; Ferren schreibt den Namen ein, wiederholt die Bedingungen und wartet erneut. Keine Zahlung.
+72	Kh	Systembefehl #pay mit der alten Karte: NOT PAID, Karte nicht mehr offen.
+73	Kh	Er legt 56 Kupfer auf den Tresen; Ferren nimmt nicht, verlangt die Zahl mündlich über den Münzen.
+74	Kh	#pay mit neuer Karte: System bucht 56 Kupfer an Ferren, Geldbeutel 115 → 59 Kupfer.
+75	Kh	Er erklärt die Zahlung für erledigt und fragt nach der Schlange; Ferren rührt die Münzen nicht an, zählt nur mit den Augen und erzählt Gerüchte über die Schlange.
+76	Kh	Er weist auf die bereits gebuchte Zahlung hin; Ferren besteht, die 56 Kupfer lägen unberührt und gehörten noch Alaric. Widerspruch zwischen Panel und Erzählung offen ausgesprochen.
+77	Kh	Er nimmt die Münzen vom Tresen zurück, die Bestellzeile bleibt im Buch. Eine Schilfschneiderin bringt Häute und berichtet, der Tümpel sei seit dem Tod der Schlange verdorben.
+78	Kp	Er fragt die Schneiderin nach Lohn und Jagdbeute; der Vogt habe vielleicht Geld, Wasserhunde und große Schwimmhautspuren am Ufer.
+79	K	Verabschiedung, er tritt in den nebligen Abend hinaus. Abend frei.
+80	Wh	Er sucht Unterkunft und landet wieder in der Lens and Ladle; eine fremde Frau nennt zwei Silber pro Nacht statt der früheren zwei Kupfer, keine Wiedererkennung. Kaufentscheidung offen.

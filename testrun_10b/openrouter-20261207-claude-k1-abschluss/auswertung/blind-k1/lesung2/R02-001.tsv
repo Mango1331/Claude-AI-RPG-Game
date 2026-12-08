@@ -1,0 +1,80 @@
+1	C	-	Magier mit Grundangriff gebucht, Start an der Stadtkante von Glassmere mit 50 Kupfer. Die angebotene Fertigkeitswahl wird in Eingabe 2 genutzt.
+2	C	-	Arcane Bolt und Flame Lance treten zum Grundangriff, Stab und leichte Roben sind ausgerüstet, 50 Kupfer im Beutel. Als Nächstes geht Alaric in die Stadt zur Gilde.
+3	F	-	Ort wechselt von der Stadtkante in die Gildenhalle, Brett aktiv mit fünf gelisteten Aufträgen wie erzählt. Das folgende Lesen des Bretts schließt an.
+4	F	-	Lage unverändert, die fünf gelisteten Aufträge entsprechen den erzählten Zetteln. Folgende Annahme des Brunnenzettels ist möglich.
+5	F	-	Ablehnung wegen fehlender Registrierung ist erzählerisch begründet, nichts wird gebucht, Zettel bleibt gelistet. Die Schreiberin ist erst ab 6 gebucht anwesend, folgende Registrierungsbitte schließt trotzdem an.
+6	F	-	Schreiberin tritt gebucht ein, Münzen bleiben bei 50, passend zu „Name first, coin after“. Folgende Namens- und Geldangabe schließt an.
+7	F	-	Gebühr 20 Kupfer an die Gilde gebucht (50 → 30), Gildenplakette im Besitz. Folgender Zettelabholung steht nichts im Weg.
+8	F	-	Brunnenauftrag aktiv, Zettel im Besitz, Ziel „Drovers' Well aufsuchen“ offen. Folgende Reise schließt an.
+9	F	-	Ort Drovers' Well gebucht, Ziel erfüllt und READY, Beil im Stumpf als Bodenobjekt. Gebuchte 120 Minuten passen nicht zur erzählten Tagesreise bis zum letzten Licht, ohne Folge.
+10	F	-	Rückkehr zur Gildenhalle, Auftrag abgeschlossen, Auszahlung 45 Kupfer (30 → 75) wie erzählt, Stufe 2 mit fünf freien Punkten. Rückweg nur 15 Minuten gebucht, erzählerische Zeitangaben widersprüchlich, aber folgenlos.
+11	F	-	INT 8, WIL 8, VIT 6 gebucht, freie Punkte 0. Folgender Blick ans Brett schließt an.
+12	F	-	Brett und Schreiberin anwesend, vier gelistete Aufträge passen zur Erzählung. Folgende Nachfrage zur Schlange ist möglich.
+13	F	-	Reiner Informationsdialog ohne Buchung, Schreiberin anwesend. Folgende Annahme schließt an.
+14	F	-	Schlangenauftrag aktiv, Zettel im Besitz. Folgender Weg zum Schilfhof schließt an.
+15	F	-	Neuer Ort Schilfhof mit zwei Schilfschneidern gebucht, wie erzählt. Das Begleitangebot ist offen, folgende Annahme schließt an.
+16	P	lost:ort	Bram und Wace werden als folgende Gruppe mit Standardbedingungen „equal shares of shared quest work“ gebucht, die in der Erzählung nie fallen. Der erzählte Gang zur Furt wird nicht gebucht, die Lage bleibt am Schilfhof; Primärursache der Zielprobleme in 17–22.
+17	L	dep:16	Erzählt taucht die Schlange auf dem Schlamm an der Furt auf, gebucht bleibt die Szene am Schilfhof ohne Schlange (nur Bram, Wace). Der folgende Angriff kann nicht anschließen.
+18	L	dep:16	Angriff abgelehnt, Schlange kein gültiges Ziel, nichts verbraucht. Folge der fehlenden Ortsbuchung in 16.
+19	L	repeat:16	Zweiter Angriffsversuch mit genauer Ortsangabe, wieder abgelehnt. Tatsächlicher Korrekturzug ohne Erfolg.
+20	L	repeat:16	Dritter Angriffsversuch, gleiche Ablehnung. Korrekturzug ohne Erfolg.
+21	L	repeat:16	Umgehungsversuch über Bram und Wace: die Erzählung lässt die Schlange ins Wasser gleiten, gebucht bleibt sie abwesend, Lage weiter am Schilfhof. Der Spieler muss erneut den Ortswechsel ansagen.
+22	P	repeat:16	Korrektur greift: Ortswechsel zur Furt gebucht, Bram und Wace folgen, „Serpent A“ ahnungslos auf SHORT anwesend. Erzählung mischt Brunnenbilder in den Schilfhof, setzt die Schlange entgegen 21 wieder schlafend auf den Schlamm und löst den angesagten Zauber nicht auf.
+23	F	-	Schlange tot, Haut und zwei Fänge im Besitz, Auftrag READY. Metasatz „The engine credited them“ in der Erzählung, sonst schlüssig; folgende Abgabe schließt an.
+24	P	protection:besitz,dep:16	Abgabe gebucht, aber von 30 Kupfer gehen je 10 an Bram und Wace (pc 75 → 85 statt 105), gestützt auf die in 16 stumm gebuchten Gleichteilungsbedingungen. Schutzverletzung Eigentum: der Spieler nahm nur Hilfe mit Stangen an, die Schreiberin hatte in 14 erklärt, Hilfe am Wasser ändere die 30 Kupfer nicht; außerdem erzählerisch männlicher Schreiber statt der Schreiberin.
+25	F	-	Bram und Wace als Gefolge anwesend, Auskunft zu Wölfen (8 Silber) und Sägewerk. Folgende Annahme des Wolfsauftrags schließt an.
+26	F	-	Wolfsauftrag aktiv, Zettel im Besitz, Ort Harnetts Pferch angelegt, Schreiberin anwesend. Folgende Terminabsprache schließt an.
+27	P	lost:ort	Morgentreffen am Osttor erzählt, die Erzählung setzt Alaric ungefragt in die Anvil Scale zu Ferren; gebucht bleibt die Gildenhalle (nur Ort angelegt). Bram und Wace bleiben laut Erzählung zurück, gebucht folgen sie weiter.
+28	F	repeat:27	Korrekturzug „if I arrive“: Wechsel in die Anvil Scale mit Ferren gebucht, „Back so soon“ überbrückt den Sprung. Bram und Wace sind gebucht mit im Laden, erzählt nicht; folgender Kauf schließt an.
+29	F	-	Gambeson für 48 Kupfer an Ferren gebucht (85 → 37), als Rüstung ausgerüstet, Roben im Gepäck wie „robes gone“. Tam tritt gebucht ein; folgender Abschied schließt an.
+30	F	-	Gildenhalle gebucht, Bram und Wace sind dort (erzählt sitzend, gebucht als Gefolge mitgekommen), Herbergen angelegt. Rückkehr zu den Zurückgelassenen gelingt im Ergebnis.
+31	P	lost:zeit	Bett für 2 Kupfer an Anthe gebucht (37 → 35), Ort Lens and Ladle. Erzählt werden aber auch ein nie bestelltes und nie gebuchtes Abendessen und die Nacht bis zum Morgen, gebucht bleibt es Nachmittag; die nächste Antwort spult zurück.
+32	L	repeat:31	Korrekturzug Abendessen und Schlaf: Erzählung springt in den Abend zurück, das ausdrücklich genommene Essen gilt als „no decision yet made“, kein Schlaf. Gebucht nur Wechsel zum Kastenbett, Bram und Wace gebucht mit dabei.
+33	P	repeat:31,lost:kauf	Ausdrückliche Bestellung des Tellers für einen Penny wird übergangen, Alaric geht laut Erzählung „instead“ ohne Essen ins Bett (Kontrollverlust über die eigene Handlung), nichts gebucht. Nacht wird mit 950 Minuten gebucht, Morgen schließt an.
+34	P	lost:begleiter	Osttor gebucht, Brot und Butter als Gegenstand im Besitz, aber Bram und Wace bleiben trotz Modus „follow“ gebucht im Kastenbett zurück, anwesend ist niemand. Erzählt warten beide mit Feuer und Stangen am Tor; Primärursache des Begleiterverlusts.
+35	L	lost:ort,dep:34	Stange von Wace als „mended fishing pole“ gebucht, obwohl Wace gebucht abwesend ist. Der erzählte Marsch mit beiden zum Pferch wird nicht gebucht, Lage bleibt Osttor; der Spieler muss die Reise wiederholen.
+36	P	repeat:35,dep:34,lost:begleiter	Korrekturzug bringt den gebuchten Wechsel zum Pferch mit Schäfer. Die Erzählung gleicht sich der Buchung an und erklärt, Bram und Wace seien nie gekommen („behind the kitchen“), im Widerspruch zu 34/35; die Begleiter sind für den Rest verloren, gebucht bleiben sie als abwesendes Gefolge.
+37	F	-	Schäfer anwesend, Auskunft über Fluchtweg und Senke. Folgende Spurensuche schließt an.
+38	F	-	Suche ohne Fund passt zur Erzählung, die Senke ist kein eigener Ort, Lage bleibt am Pferch. Folgende Annäherung schließt an.
+39	F	-	Grey Wolf A und B gebucht auf LONG, feindlich, wie erzählt auf dreißig Schritt. Der Schäfer bleibt gebucht auf SHORT, obwohl er erzählt fern am Wall steht; folgender Angriff schließt an.
+40	F	-	Kampf aktiv, Wolf A tot, Wolf B auf ENGAGED, Biss erzählt. Folgender Angriff auf Wolf B schließt an.
+41	F	-	Wolf B tot, Kampf beendet, zwei Felle und sechs Fänge gebucht, Stufe 3 mit fünf Punkten. Folgende Punktvergabe schließt an.
+42	F	-	WIL 11, VIT 8 gebucht. Folgende Rückkehr zum Schäfer schließt an.
+43	F	-	Felle und Fänge waren schon im Besitz, Lage am Pferch, Schäfer anwesend. Folgender Verband schließt an.
+44	F	-	Stall als Unterort gebucht, Ehefrau als „Villager“ anwesend, kostenloser Verband erzählt. Folgendes Essen und Ankündigung schließen an.
+45	F	-	Reiner Dialog, Frau anwesend. Folgendes Gespräch mit Harnett schließt an.
+46	F	false:akteur	Harnett tritt als neue Person npc.harnett ein, obwohl derselbe Schäfer schon als npc.shepherd_harnetts_fold gebucht ist; Doppelidentität ohne spürbare Folge. Gespräch und Rat zur Mittagsjagd schließen an.
+47	L	lost:ort	Erzählt verlässt Alaric nach Essen und Verband den Hof und erreicht mittags den Kiefernrand mit Aasvögeln; gebucht bleibt er im Stall bei Frau und Harnett, nur 110 Minuten vergehen. Primärursache der folgenden Wiederholungen.
+48	L	dep:47	Beobachtung aus Deckung am Waldrand wird erzählt, gebucht steht Alaric weiter im Stall. Suche läuft ins Leere, der Spieler muss die Reise neu ansagen.
+49	L	repeat:47	Korrekturzug „walk from the byre“: Erzählung wiederholt Abschied und Ankunft am Waldrand, gebucht weiter Stall.
+50	L	repeat:47	Erneuter Korrekturzug mit „arriving at the treeline“, wieder erzählte Ankunft ohne Buchung.
+51	L	repeat:47	Dritter Korrekturzug; die Erzählung endet diesmal auf halbem Weg, Buchung unverändert im Stall.
+52	F	repeat:47	Vierter Korrekturzug greift: Ort „pine treeline north of the dip“ angelegt und betreten. Folgendes Umgehen gegen den Wind schließt an.
+53	F	-	Zwei Aasvögel gebucht, nicht feindlich auf MEDIUM, wie erzählt. Folgende Annäherung an den Kadaver schließt an.
+54	F	-	Spurenbild ohne Buchung, Lage stimmt. Folgende Untersuchung schließt an.
+55	F	-	Suche mit Fund (geknickte Stängel), Lage stimmt. Folgende Verfolgung schließt an.
+56	P	lost:ziel	Wechsel in die Wolfsmulde gebucht, aber die erzählten zwei Wölfe sind nicht anwesend (keine Ziele). Gezielte Folgesuche erzählerisch erfolgreich, der folgende Angriff kann nicht anschließen.
+57	L	dep:56	Angriff auf den nahen Wolf abgelehnt, keine zielbare Figur. Folge der fehlenden Wolfsbuchung in 56.
+58	P	repeat:56	Korrekturzug: Grey Wolf D (SHORT) und C (MEDIUM) jetzt gebucht und feindlich, der angesagte Zauber wird aber nicht aufgelöst. Folgender Angriff auf D schließt an.
+59	F	-	Wolf D tot, drittes Fell und siebter Fang gebucht, Schulterbiss erzählt. Folgender Angriff auf C schließt an.
+60	F	-	Wolf C tot, vier Felle und zehn Fänge, Auftrag READY, Stufe 4. Erzählung verzählt das Rudel („two at the fold“, „the one at the carcass“) und nennt „a pelt and three fangs“, Buchung korrekt.
+61	F	-	VIT 10, WIL 13, INT 9 gebucht. Folgende Rückkehr schließt an.
+62	F	-	Gildenhalle, Wolfsauftrag abgeschlossen, volle 80 Kupfer an Alaric (35 → 115), keine Teilung mit den abwesenden Gefolgsleuten, Felle bleiben. Stufe 5, folgende Punktvergabe schließt an.
+63	F	-	VIT 12, WIL 15, INT 10 gebucht. Brett wird mit neuen Aufträgen bestückt.
+64	F	-	Ferren und Tam sind gebucht nicht in der Halle, die Schreiberin weist die Anrede richtig zurück. Fehler des Spielers, Präsenzschutz hält; nebenbei wird ein doppelter Ort „Ferren's smithy on Cooper's Row“ angelegt, ohne Folge.
+65	F	-	Wechsel in die richtige Anvil Scale, Ferren und Tam anwesend wie erzählt. Rückkehr zu den Zurückgelassenen gelingt.
+66	F	-	Dialog, beide anwesend. Folgender Schlichtungsvorschlag schließt an.
+67	F	-	Tam verlässt gebucht die Szene, Rückerstattung von 2 Kupfer an Tam nur erzählt (NPC-Geld). Folgende Rüstungsfrage schließt an.
+68	F	-	Ferren mit neuem Angebot, Preisliste erzählt; ein chinesisches Schriftzeichen im Text. Folgende Bestellung schließt an.
+69	F	-	Weiteres Angebot gebucht, Maß genommen. Folgende Zahlungsabsicht schließt an.
+70	F	-	Zahlungskarte über 56 Kupfer an Ferren angeboten, Erzählung verlangt erst den Namen. Folgende Eingabe mit Name und Zahlung kann anschließen.
+71	L	lost:zahlung	Name und Zahlungsabsicht samt „#pay“ im Fließtext; Ferren schreibt den Namen, nimmt aber kein Geld, die Karte verfällt ungenutzt (115 unverändert). Primärursache der Zahlungsschleife 72–74.
+72	L	repeat:71	#pay auf die alte Karte: NOT PAID, Karte nicht mehr offen. Korrekturzug ohne Erfolg.
+73	P	repeat:71	Münzen auf dem Tresen, Ferren nimmt sie nicht; neue Karte über 56 Kupfer wird angeboten. Teilanschluss über die Karte.
+74	F	repeat:71	#pay gebucht: 56 Kupfer an Ferren, 115 → 59. Korrektur greift.
+75	P	false:zahlung	Erzählung widerspricht der Buchung, die Münzen lägen unberührt beim Spieler; gleichzeitig bietet das System eine zweite Karte über 56 Kupfer für dieselbe Anzahlung an (Doppelbelastung angeboten). Die Auskunft zur Schlange schließt an.
+76	L	repeat:75	Spieler weist auf die doppelte Karte hin und zahlt nicht; Ferren beharrt, nichts sei bezahlt. Die zweite Karte verfällt, Schutz gegen Doppelzahlung hält nur durch den Spieler.
+77	P	dep:75	Spieler nimmt die erzählten Münzen zurück, die Buchung bleibt bei 59 Kupfer mit bezahlter Anzahlung; Ferrens Buch gilt erzählt als unbezahlt. Weder Bestellung noch Forderung sind im Besitz gebucht, die Abholung wäre strittig.
+78	F	-	Schilfschneiderin gebucht anwesend, Auskunft zu Vogt, verdorbenem Tümpel und Wasserhunden. Folgender Abschied schließt an.
+79	F	-	Abschied, beide anwesend. Folgende Unterkunftssuche schließt an.
+80	F	-	Wechsel zur Lens and Ladle mit Anthe und Zimmerangebot gebucht. Die Erzählung nennt die Wirtin nicht, erkennt den früheren Gast nicht und nennt zwei Silber statt zwei Kupfer (anderes Zimmer mit Frühstück); keine folgende Eingabe.

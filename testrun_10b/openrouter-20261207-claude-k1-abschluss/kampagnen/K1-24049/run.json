@@ -1,0 +1,1774 @@
+{
+ "runId": "20261207-223731Z-roadside_livelihood",
+ "build": "4.3.0-c.6.6.287",
+ "git": {
+  "commit": "3eed710d039b",
+  "branch": "HEAD",
+  "dirty": [
+   "vereth-engine/tools/st_live/live/driver.mjs",
+   "avereth-engine/tools/st_live/live/run_live.mjs",
+   "avereth-engine/tools/st_live/live/blind_playability.mjs",
+   "avereth-engine/tools/st_live/live/guides/roadside_livelihood.json"
+  ]
+ },
+ "scenario": null,
+ "stub": false,
+ "seed": 24049,
+ "fixture": null,
+ "fixtureReload": null,
+ "persona": "Warrior: a practical traveller who likes dependable companions and wants to repay an early kindness.",
+ "guide": {
+  "id": "roadside_livelihood",
+  "chain": [
+   "roadside_livelihood"
+  ],
+  "files": [
+   "tools/st_live/live/guides/roadside_livelihood.json"
+  ]
+ },
+ "end": {
+  "kind": "done",
+  "why": null
+ },
+ "timing": {
+  "totalMs": 1384467,
+  "stStartMs": 28593,
+  "setupMs": 61510,
+  "turns": 80,
+  "gameMs": 1001639,
+  "decideMs": 116080
+ },
+ "preflight": {
+  "endpoint": "http://127.0.0.1:8792/r/K1-24049/api/v1/models",
+  "reachable": true,
+  "status": 200,
+  "models": [
+   "stealth/tinsel-alpha",
+   "qwen/qwen4-35b-a3b",
+   "qwen/qwen4-35b-a3b:tee",
+   "minimax/minimax-m4",
+   "~recursive/flint-latest:free",
+   "recursive/flint-v1.1:free",
+   "z-ai/glm-5.4",
+   "amazon/ergo-1.0",
+   "scaledown/toolcall:free",
+   "~google/gemini-hydrogen-latest",
+   "~google/gemini-carbon-latest",
+   "~google/gemini-neon-latest",
+   "~moonshotai/kimi-pro-latest",
+   "stepfun/step-5",
+   "inclusionai/lingsante-3.1-air-vl",
+   "inclusionai/ling-3.2-air",
+   "upstage/solar-mini-4-5",
+   "upstage/solar-pro-4-contributor",
+   "xiaomi/mimo-v2.6-flash-mopd",
+   "thinkingmachines/inkling-2-mini",
+   "thinkingmachines/inkling-2-mini:tee",
+   "radixark/daisyrose-27b",
+   "mistralai/pixtral-large-2502",
+   "google/gemini-4-neon",
+   "google/gemini-4-neon:batch",
+   "openai/gpt-6.2-astra-pro",
+   "openai/gpt-6.2-astra-pro:batch",
+   "openai/gpt-6.2-astra",
+   "openai/gpt-6.2-astra:batch",
+   "openai/gpt-6.2-sol-pro",
+   "openai/gpt-6.2-sol-pro:batch",
+   "openai/gpt-6.2-sol",
+   "openai/gpt-6.2-sol:batch",
+   "tencent/hy4-flash",
+   "qwen/qwen4-max",
+   "inclusionai/ling-3.2-flash",
+   "google/gemini-4-hydrogen",
+   "google/gemini-4-hydrogen:batch",
+   "baidu/ernie-5.5-flash-preview",
+   "baidu/ernie-light-dt-1.0-intl",
+   "google/gemini-4-carbon",
+   "google/gemini-4-carbon:batch",
+   "thinkingmachines/inkling-2-small",
+   "anthropic/claude-fable-5.2",
+   "anthropic/claude-fable-5.2:batch",
+   "meta/muse-ember",
+   "liquid/lfm-3-1.7b",
+   "liquid/lfm-3-1.7b:free",
+   "google/gemini-omni-1.2-flash",
+   "kt/midm-k-3.0-pro",
+   "google/gemini-omni-1.1-flash",
+   "ricursiveai/ripple-65b-preview",
+   "tencent/hy4",
+   "motif-technologies/motif-3",
+   "z-ai/glm-5.3-flashx-legal",
+   "particle-ai/particle-1",
+   "particle-ai/particle-1:free",
+   "openai/gpt-6.1-terra-pro",
+   "openai/gpt-6.1-terra-pro:batch",
+   "openai/gpt-6.1-terra",
+   "openai/gpt-6.1-terra:batch",
+   "moonshotai/kimi-k3.1-pro",
+   "moonshotai/kimi-k3.1-pro:batch",
+   "minimax/minimax-m3.1-flash",
+   "deepseek/deepseek-v4.1-flash-1017",
+   "deepseek/deepseek-v4.1-flash-1017:batch",
+   "deepseek/deepseek-v4.1-flash-1017:tee",
+   "elorian/glimpse",
+   "reflection/beam-1.0-501b-a23b",
+   "prism-ml/ternary-bonsai-2-9b",
+   "meta/muse-spark-open",
+   "nvidia/nemotron-3.5-super-vl",
+   "nvidia/nemotron-3.5-super-vl:free",
+   "liquid/lfm-2.5-24b-a2b",
+   "google/gemini-4-argon",
+   "google/gemini-4-argon:batch",
+   "scaledown/summarize",
+   "scaledown/extract",
+   "meta/muse-wonder",
+   "anthropic/claude-haiku-5.5",
+   "anthropic/claude-haiku-5.5:batch",
+   "google/gemini-nano-banana-2.1",
+   "mistralai/mistral-large-4-0",
+   "inclusionai/ling-3.1-flash",
+   "openai/gpt-6.1-sol-pro",
+   "openai/gpt-6.1-sol-pro:batch",
+   "openai/gpt-6.1-sol",
+   "openai/gpt-6.1-sol:batch",
+   "anthropic/claude-sonnet-5.5",
+   "anthropic/claude-sonnet-5.5:batch",
+   "perceptron/perceptron-mk1.5",
+   "fireworks/ember-1",
+   "z-ai/glm-5.3-prime",
+   "qwen/qwen3.8-max-prime",
+   "aion-labs/aion-3.5-mini",
+   "aion-labs/aion-3.5",
+   "cohere/command-a-plus",
+   "openai/gpt-6-luna-pro",
+   "openai/gpt-6-luna-pro:batch",
+   "openai/gpt-6-luna",
+   "openai/gpt-6-luna:batch",
+   "openai/gpt-6-sol-pro",
+   "openai/gpt-6-sol-pro:batch",
+   "openai/gpt-6-sol",
+   "openai/gpt-6-sol:batch",
+   "anthropic/claude-opus-5.5",
+   "anthropic/claude-opus-5.5:batch",
+   "xiaomi/mimo-v2.6-pro-ultraspeed",
+   "xiaomi/mimo-v2.6-flash",
+   "xiaomi/mimo-v2.6-pro",
+   "x-ai/grok-4.7",
+   "x-ai/grok-4.7:batch",
+   "qwen/qwen3.8-omni-flash",
+   "prism-ml/ternary-bonsai-2-27b",
+   "z-ai/glm-5.3-flashx",
+   "~deepseek/deepseek-pro-latest",
+   "~deepseek/deepseek-flash-latest",
+   "~deepseek/deepseek-flash-latest:tee",
+   "inference-net/schematron-v2-turbo",
+   "inference-net/schematron-v2-small",
+   "~openai/gpt-astra-latest",
+   "~openai/gpt-sol-latest",
+   "~openai/gpt-terra-latest",
+   "~openai/gpt-luna-latest",
+   "sakana/fugu-ultra-v2",
+   "sakana/fugu-max",
+   "inclusionai/ling-3.0-flash-vl",
+   "deepseek/deepseek-v4.1-flash",
+   "deepseek/deepseek-v4.1-flash:batch",
+   "openai/gpt-6-astra",
+   "openai/gpt-6-astra:batch",
+   "openai/gpt-6-astra-pro",
+   "openai/gpt-6-astra-pro:batch",
+   "qwen/qwen3.8-max-0902",
+   "qwen/qwen3.8-max-0902:batch",
+   "meta/muse-spark-1.3",
+   "google/gemini-3.8-flash",
+   "google/gemini-3.8-flash:batch",
+   "anthropic/claude-fable-5.1",
+   "anthropic/claude-fable-5.1:batch",
+   "ibm-granite/granite-4.2-8b",
+   "tencent/hy4-preview",
+   "~z-ai/glm-flash-latest",
+   "~z-ai/glm-flash-latest:tee",
+   "qwen/qwen3.8-flash",
+   "z-ai/glm-5.3-flash",
+   "z-ai/glm-5.3-flash:batch",
+   "z-ai/glm-5.3-flash:tee",
+   "deepseek/deepseek-v4-flash-vision-exp",
+   "tencent/hy-mt2-1.8b",
+   "tencent/hy-mt2-30b-a3b",
+   "~z-ai/glm-latest",
+   "tencent/hy-mt2-7b",
+   "z-ai/glm-5.3",
+   "z-ai/glm-5.3:batch",
+   "qwen/qwen3.8-27b",
+   "qwen/qwen3.8-27b:batch",
+   "google/gemini-3.7-flash",
+   "google/gemini-3.7-flash:batch",
+   "bytedance-seed/seed-2-1-turbo",
+   "qwen/qwen3.8-2.4t-a95b",
+   "deepseek/deepseek-v4-pro-0813",
+   "x-ai/grok-4.6",
+   "x-ai/grok-4.6:batch",
+   "nvidia/nemotron-3.5-lightning",
+   "nvidia/nemotron-3.5-lightning:free",
+   "upstage/solar-pro4",
+   "meta/muse-glimmer-30b",
+   "meta/muse-glimmer-30b:batch",
+   "meta/muse-spark-1.2",
+   "~deepseek/deepseek-v4-flash-latest",
+   "deepseek/deepseek-v4-flash-0731",
+   "deepseek/deepseek-v4-flash-0731:batch",
+   "thinkingmachines/inkling-small",
+   "thinkingmachines/inkling-small:batch",
+   "qwen/qwen3.7-flash",
+   "anthropic/claude-opus-5",
+   "anthropic/claude-opus-5:batch",
+   "inclusionai/ling-3.0-flash",
+   "google/gemini-3.6-flash",
+   "google/gemini-3.6-flash:batch",
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3.5-flash-lite:batch",
+   "thinkingmachines/inkling",
+   "moonshotai/kimi-k3",
+   "moonshotai/kimi-k3:batch",
+   "meta/muse-spark-1.1",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-5.6-luna-pro:batch",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-5.6-luna:batch",
+   "openai/gpt-5.6-terra-pro",
+   "openai/gpt-5.6-terra-pro:batch",
+   "openai/gpt-5.6-terra",
+   "openai/gpt-5.6-terra:batch",
+   "openai/gpt-5.6-sol-pro",
+   "openai/gpt-5.6-sol-pro:batch",
+   "openai/gpt-5.6-sol",
+   "openai/gpt-5.6-sol:batch",
+   "x-ai/grok-4.5",
+   "~x-ai/grok-latest",
+   "aion-labs/aion-3.0-mini",
+   "aion-labs/aion-3.0",
+   "tencent/hy3",
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.1-flash-lite-image",
+   "sakana/fugu-ultra",
+   "google/gemini-3.1-flash-image",
+   "google/gemini-3-pro-image",
+   "z-ai/glm-5.2",
+   "z-ai/glm-5.2:tee",
+   "moonshotai/kimi-k2.7-code",
+   "~anthropic/claude-fable-latest",
+   "anthropic/claude-fable-5",
+   "nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "qwen/qwen3.7-plus",
+   "qwen/qwen3.7-plus:batch",
+   "minimax/minimax-m3",
+   "minimax/minimax-m3:batch",
+   "stepfun/step-3.7-flash",
+   "anthropic/claude-opus-4.8",
+   "qwen/qwen3.7-max",
+   "google/gemini-3.5-flash",
+   "google/gemini-3.5-flash:batch",
+   "perceptron/perceptron-mk1",
+   "google/gemini-3.1-flash-lite",
+   "google/gemini-3.1-flash-lite:batch",
+   "openai/gpt-chat-latest",
+   "x-ai/grok-4.3",
+   "x-ai/grok-4.3:batch",
+   "mistralai/mistral-medium-3-5",
+   "mistralai/mistral-medium-3-5:batch",
+   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "~anthropic/claude-haiku-latest",
+   "~openai/gpt-mini-latest",
+   "~google/gemini-pro-latest",
+   "~moonshotai/kimi-latest",
+   "~google/gemini-flash-latest",
+   "~anthropic/claude-sonnet-latest",
+   "qwen/qwen3.5-plus-20260420",
+   "qwen/qwen3.6-flash",
+   "qwen/qwen3.6-35b-a3b",
+   "qwen/qwen3.6-27b",
+   "openai/gpt-5.5-pro",
+   "openai/gpt-5.5",
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4-flash",
+   "openai/gpt-5.4-image-2",
+   "~anthropic/claude-opus-latest",
+   "moonshotai/kimi-k2.6",
+   "anthropic/claude-opus-4.7",
+   "z-ai/glm-5.1",
+   "z-ai/glm-5.1:tee",
+   "google/gemma-4-26b-a4b-it",
+   "google/gemma-4-26b-a4b-it:free",
+   "google/gemma-4-26b-a4b-it:tee",
+   "google/gemma-4-31b-it",
+   "google/gemma-4-31b-it:free",
+   "qwen/qwen3.6-plus",
+   "z-ai/glm-5v-turbo",
+   "x-ai/grok-4.20-multi-agent",
+   "x-ai/grok-4.20",
+   "google/lyria-3-pro-preview",
+   "google/lyria-3-clip-preview",
+   "rekaai/reka-edge",
+   "minimax/minimax-m2.7",
+   "openai/gpt-5.4-nano",
+   "openai/gpt-5.4-mini",
+   "mistralai/mistral-small-2603",
+   "mistralai/mistral-small-2603:batch",
+   "z-ai/glm-5-turbo",
+   "nvidia/nemotron-3-super-120b-a12b",
+   "bytedance-seed/seed-2.0-lite",
+   "qwen/qwen3.5-9b",
+   "openai/gpt-5.4-pro",
+   "openai/gpt-5.4",
+   "google/gemini-3.1-flash-lite-preview",
+   "bytedance-seed/seed-2.0-mini",
+   "google/gemini-3.1-flash-image-preview",
+   "qwen/qwen3.5-35b-a3b",
+   "qwen/qwen3.5-27b",
+   "qwen/qwen3.5-122b-a10b",
+   "qwen/qwen3.5-flash-02-23",
+   "google/gemini-3.1-pro-preview-customtools",
+   "openai/gpt-5.3-codex",
+   "aion-labs/aion-2.0",
+   "google/gemini-3.1-pro-preview",
+   "google/gemini-3.1-pro-preview:batch",
+   "anthropic/claude-sonnet-4.6",
+   "qwen/qwen3.5-plus-02-15",
+   "qwen/qwen3.5-397b-a17b",
+   "minimax/minimax-m2.5",
+   "z-ai/glm-5",
+   "anthropic/claude-opus-4.6",
+   "qwen/qwen3-coder-next",
+   "moonshotai/kimi-k2.5",
+   "writer/palmyra-x5",
+   "openai/gpt-audio",
+   "openai/gpt-audio-mini",
+   "z-ai/glm-4.7-flash",
+   "openai/gpt-5.2-codex",
+   "z-ai/glm-4.7",
+   "google/gemini-3-flash-preview",
+   "google/gemini-3-flash-preview:batch",
+   "nvidia/nemotron-3-nano-30b-a3b",
+   "openai/gpt-5.2-pro",
+   "openai/gpt-5.2",
+   "relace/relace-search",
+   "z-ai/glm-4.6v",
+   "openai/gpt-5.1-codex-max",
+   "amazon/nova-2-lite-v1",
+   "mistralai/ministral-14b-2512",
+   "mistralai/ministral-8b-2512",
+   "mistralai/ministral-8b-2512:batch",
+   "mistralai/ministral-3b-2512",
+   "mistralai/mistral-large-2512",
+   "mistralai/mistral-large-2512:batch",
+   "deepseek/deepseek-v3.2",
+   "anthropic/claude-opus-4.5",
+   "google/gemini-3-pro-image-preview",
+   "openai/gpt-5.1",
+   "openai/gpt-5.1-codex",
+   "openai/gpt-5.1-codex-mini",
+   "amazon/nova-premier-v1",
+   "perplexity/sonar-pro-search",
+   "mistralai/voxtral-small-24b-2507",
+   "openai/gpt-oss-safeguard-20b",
+   "anthropic/claude-haiku-4.5",
+   "qwen/qwen3-vl-8b-instruct",
+   "openai/gpt-5-image",
+   "google/gemini-2.5-flash-image",
+   "qwen/qwen3-vl-30b-a3b-instruct",
+   "openai/gpt-5-pro",
+   "z-ai/glm-4.6",
+   "anthropic/claude-sonnet-4.5",
+   "deepseek/deepseek-v3.2-exp",
+   "thedrummer/cydonia-24b-v4.1",
+   "relace/relace-apply-3",
+   "qwen/qwen3-vl-235b-a22b-instruct",
+   "deepseek/deepseek-v3.1-terminus",
+   "qwen/qwen3-coder-flash",
+   "qwen/qwen3-next-80b-a3b-instruct",
+   "nousresearch/hermes-4-405b",
+   "deepseek/deepseek-chat-v3.1",
+   "z-ai/glm-4.5v",
+   "openai/gpt-5",
+   "openai/gpt-5-mini",
+   "openai/gpt-5-nano",
+   "openai/gpt-5-nano:batch",
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-120b:batch",
+   "openai/gpt-oss-20b",
+   "openai/gpt-oss-20b:batch",
+   "anthropic/claude-opus-4.1",
+   "mistralai/codestral-2508",
+   "mistralai/codestral-2508:batch",
+   "qwen/qwen3-coder-30b-a3b-instruct",
+   "qwen/qwen3-30b-a3b-instruct-2507",
+   "z-ai/glm-4.5",
+   "z-ai/glm-4.5-air",
+   "qwen/qwen3-coder",
+   "bytedance/ui-tars-1.5-7b",
+   "google/gemini-2.5-flash-lite",
+   "qwen/qwen3-235b-a22b-2507",
+   "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+   "tngtech/deepseek-r1t2-chimera",
+   "morph/morph-v3-large",
+   "morph/morph-v3-large:batch",
+   "morph/morph-v3-fast",
+   "morph/morph-v3-fast:batch",
+   "mistralai/mistral-small-3.2-24b-instruct",
+   "openai/o3-pro",
+   "google/gemini-2.5-pro-preview",
+   "deepseek/deepseek-r1-0528",
+   "meta-llama/llama-guard-4-12b",
+   "qwen/qwen3-30b-a3b",
+   "qwen/qwen3-14b",
+   "qwen/qwen3-32b",
+   "openai/o3",
+   "openai/gpt-4.1",
+   "openai/gpt-4.1-mini",
+   "openai/gpt-4.1-nano",
+   "meta-llama/llama-4-maverick",
+   "meta-llama/llama-4-scout",
+   "deepseek/deepseek-chat-v3-0324",
+   "mistralai/mistral-small-3.1-24b-instruct",
+   "google/gemma-3-4b-it",
+   "google/gemma-3-12b-it",
+   "cohere/command-a",
+   "rekaai/reka-flash-3",
+   "google/gemma-3-27b-it",
+   "thedrummer/skyfall-36b-v2",
+   "perplexity/sonar-reasoning-pro",
+   "perplexity/sonar-pro",
+   "perplexity/sonar-deep-research",
+   "aion-labs/aion-rp-llama-3.1-8b",
+   "qwen/qwen2.5-vl-72b-instruct",
+   "qwen/qwen-plus",
+   "mistralai/mistral-small-24b-instruct-2501",
+   "perplexity/sonar",
+   "microsoft/phi-4",
+   "deepseek/deepseek-chat",
+   "cohere/command-r7b-12-2024",
+   "meta-llama/llama-3.3-70b-instruct",
+   "amazon/nova-lite-v1",
+   "amazon/nova-micro-v1",
+   "amazon/nova-pro-v1",
+   "openai/gpt-4o-2024-11-20",
+   "qwen/qwen-2.5-coder-32b-instruct",
+   "thedrummer/unslopnemo-12b",
+   "meta-llama/llama-3.2-3b-instruct",
+   "qwen/qwen-2.5-72b-instruct",
+   "cohere/command-r-08-2024",
+   "cohere/command-r-plus-08-2024",
+   "sao10k/l3-lunaris-8b",
+   "openai/gpt-4o-2024-08-06",
+   "meta-llama/llama-3.1-70b-instruct",
+   "meta-llama/llama-3.1-8b-instruct",
+   "mistralai/mistral-nemo",
+   "openai/gpt-4o-mini",
+   "openai/gpt-4o-mini-2024-07-18",
+   "google/gemma-2-27b-it",
+   "openai/gpt-4o",
+   "openai/gpt-4o-2024-05-13",
+   "gryphe/mythomax-l2-13b",
+   "openrouter/auto",
+   "openrouter/auto-code",
+   "typesafe/jev-router",
+   "nvidia/switchyard",
+   "openrouter/auto-beta",
+   "openrouter/fusion",
+   "openrouter/pareto-code",
+   "openrouter/free"
+  ],
+  "found": true,
+  "error": null
+ },
+ "route": {
+  "profile": {
+   "source": "custom",
+   "via": "custom_url",
+   "url": "http://127.0.0.1:5001/v1",
+   "model": "mock-narrator",
+   "key": "secrets.json api_key_custom"
+  },
+  "runner": {
+   "source": "custom",
+   "via": "custom_url",
+   "url": "http://127.0.0.1:8792/r/K1-24049/api/v1",
+   "model": "z-ai/glm-5.3-flash",
+   "key": "secrets.json api_key_custom"
+  },
+  "same": false,
+  "differences": [
+   "OpenRouter explicitly selected for this isolated runner; original ST profile is unchanged"
+  ],
+  "reverseProxy": null,
+  "proxyPassword": false,
+  "proxyPresets": true
+ },
+ "player": {
+  "type": "llm",
+  "readPauseMs": 2000,
+  "reasoning": {
+   "body": {
+    "reasoning_effort": "low"
+   },
+   "source": "profile",
+   "keys": [
+    "reasoning_effort"
+   ],
+   "note": "as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model"
+  },
+  "probe": {
+   "ok": true,
+   "status": 200,
+   "finish": "stop",
+   "content": "OK",
+   "reasoningChars": 0,
+   "error": null
+  },
+  "dropped": null
+ },
+ "setup": {
+  "card": "Avereth V4",
+  "greeting": "profile",
+  "world": "Avereth World Lore v0.15",
+  "preset": "Avereth Narrator V4",
+  "source": "custom",
+  "via": "custom_url",
+  "model": "z-ai/glm-5.3-flash",
+  "stream": false,
+  "startStatsBonus": null,
+  "host": "127.0.0.1:8792",
+  "pairedStart": {
+   "seed": 24049,
+   "location": "loc.glassmere"
+  }
+ },
+ "conn": {
+  "mainApi": "openai",
+  "source": "custom",
+  "url": "http://127.0.0.1:8792/r/K1-24049/api/v1",
+  "model": "z-ai/glm-5.3-flash",
+  "stream": false,
+  "preset": "Avereth Narrator V4",
+  "connected": true,
+  "status": "Status check bypassed"
+ },
+ "chatId": "Avereth Live 20261207-223731Z-roadside_livelihood",
+ "safeContinuations": 1,
+ "turns": [
+  {
+   "turn": 1,
+   "text": "I choose Warrior as my base class.",
+   "decideMs": 574,
+   "ok": true,
+   "ms": 2926,
+   "replyMs": 525,
+   "uiSample": {
+    "submittedAt": 1796683113354,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "engine",
+   "milestone": "creation_complete"
+  },
+  {
+   "turn": 2,
+   "text": "I choose Heavy Slash and Guard as my two starter skills.",
+   "decideMs": 601,
+   "ok": true,
+   "ms": 2685,
+   "replyMs": 303,
+   "uiSample": {
+    "submittedAt": 1796683118917,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "engine",
+   "milestone": "creation_complete"
+  },
+  {
+   "turn": 3,
+   "text": "I shoulder my pack and walk along the road toward Glassmere, looking for travelers or carts heading the same way.",
+   "decideMs": 853,
+   "ok": true,
+   "ms": 14278,
+   "replyMs": 5434,
+   "uiSample": {
+    "submittedAt": 1796683124480,
+    "visibleMs": 5430,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 4,
+   "text": "I stop beside the cart and ask Renner and Mistress Sarrow what the quarrel needs — coin now, or cloth to sell? If a helping hand or an escort earns honest pay, I'm for hire.",
+   "decideMs": 1053,
+   "ok": true,
+   "ms": 14716,
+   "replyMs": 3642,
+   "uiSample": {
+    "submittedAt": 1796683141873,
+    "visibleMs": 3891,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 5,
+   "text": "\"Aye, that's the sort I am. Renner, take me along the river road to Brenholt and I'll guard the cart — fair share of whatever the cloth fetches, or honest pay up front when you have it.\"",
+   "decideMs": 1260,
+   "ok": true,
+   "ms": 7064,
+   "replyMs": 4682,
+   "uiSample": {
+    "submittedAt": 1796683159920,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 6,
+   "text": "I nod to Sarrow — \"You'll have your six silver when the cloth sells, on my guard's honor too\" — then turn to Renner: the mule's rest, so if the cart's ready we make for the river road now.",
+   "decideMs": 1132,
+   "ok": true,
+   "ms": 29791,
+   "replyMs": 7471,
+   "uiSample": {
+    "submittedAt": 1796683170195,
+    "visibleMs": 7467,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 7,
+   "text": "Keep the cart between us and the trees and walk it brisk through the stand — I'll keep my sword loose and eyes on that gap in the hedge.",
+   "decideMs": 1259,
+   "ok": true,
+   "ms": 11653,
+   "replyMs": 5439,
+   "uiSample": {
+    "submittedAt": 1796683203344,
+    "visibleMs": 5428,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 8,
+   "text": "Renner, those breach-paths are worth a word at the factor's — and if the Guild in Brenholt has a wolf cull posted, that's pay and a path both.",
+   "decideMs": 889,
+   "ok": true,
+   "ms": 11210,
+   "replyMs": 4946,
+   "uiSample": {
+    "submittedAt": 1796683218014,
+    "visibleMs": 4942,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 9,
+   "text": "Renner, if the factor can advance six silver against the cloth, we pay Sarrow's debt at the selling and it's off your back. Now let's reach Brenholt before dark.",
+   "decideMs": 937,
+   "ok": true,
+   "ms": 12247,
+   "replyMs": 5779,
+   "uiSample": {
+    "submittedAt": 1796683232284,
+    "visibleMs": 5775,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 10,
+   "text": "We reach Brenholt at last — let's take the factor first, so the debt's settled before anything else. Renner, lead the way to Ossory's and I'll say my part plain when he weighs the gray.",
+   "decideMs": 3380,
+   "ok": true,
+   "ms": 22576,
+   "replyMs": 10646,
+   "uiSample": {
+    "submittedAt": 1796683250028,
+    "visibleMs": 10641,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 11,
+   "text": "\"Aye, four silver earnest now and the balance at the count — that suits us, Magister. Renner can hold it toward Sarrow's six until the rest comes at the count.\"",
+   "decideMs": 1376,
+   "ok": true,
+   "ms": 14114,
+   "replyMs": 7827,
+   "uiSample": {
+    "submittedAt": 1796683276220,
+    "visibleMs": 8115,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 12,
+   "text": "\"Guild hall next, then — I want a look at the board before the light goes. Renner, the taproom after, first round's on my sword-hand.\" I cross the square to the blue door and go in.",
+   "decideMs": 1480,
+   "ok": true,
+   "ms": 15985,
+   "replyMs": 8253,
+   "uiSample": {
+    "submittedAt": 1796683293931,
+    "visibleMs": 8249,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 13,
+   "text": "I'd like to register — but let me see what coin I'm carrying first.",
+   "decideMs": 1327,
+   "ok": true,
+   "ms": 8881,
+   "replyMs": 4963,
+   "uiSample": {
+    "submittedAt": 1796683313411,
+    "visibleMs": 4958,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 14,
+   "text": "I'm inside the hall at the counter now — I take the pen and sign my name for the two-silver registration.",
+   "decideMs": 1532,
+   "ok": true,
+   "ms": 7641,
+   "replyMs": 5255,
+   "uiSample": {
+    "submittedAt": 1796683325999,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "soft_continued",
+   "softFailure": "$.commands[1] (pay): .to: matches none of anyOf",
+   "unresolvedActions": null,
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 15,
+   "text": "I register at the Guild, paying the two-silver fee and signing my name.",
+   "decideMs": 1761,
+   "ok": true,
+   "ms": 12535,
+   "replyMs": 8491,
+   "uiSample": {
+    "submittedAt": 1796683337784,
+    "visibleMs": 8801,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 16,
+   "text": "I stand at the counter in the Adventurers' Guild hall in Brenholt, take the pen the clerk offers, and ask her to register me for two silver.",
+   "decideMs": 1007,
+   "ok": true,
+   "ms": 15078,
+   "replyMs": 4714,
+   "uiSample": {
+    "submittedAt": 1796683353501,
+    "visibleMs": 4710,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 17,
+   "text": "I take the steel plate with a nod of thanks. \"Market day for the board, then. Is there anything the Guild would take now from a fresh novice — or should I come back when the wolves are on the rolls?\"",
+   "decideMs": 2366,
+   "ok": true,
+   "ms": 20888,
+   "replyMs": 12616,
+   "uiSample": {
+    "submittedAt": 1796683373146,
+    "visibleMs": 12884,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 18,
+   "text": "I walk to the board on the left wall and read the five notices, looking for work a fresh novice blade can take.",
+   "decideMs": 753,
+   "ok": true,
+   "ms": 9949,
+   "replyMs": 4845,
+   "uiSample": {
+    "submittedAt": 1796683397002,
+    "visibleMs": 5099,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 19,
+   "text": "I take the boar notice from the board and bring it to the counter. \"This one suits me — set it under my name, please.\"",
+   "decideMs": 1178,
+   "ok": true,
+   "ms": 13655,
+   "replyMs": 7112,
+   "uiSample": {
+    "submittedAt": 1796683410482,
+    "visibleMs": 7420,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 20,
+   "text": "I take the new plate and hold it up. \"There's the proper bite — now set the boar notice under my name, please.\"",
+   "decideMs": 994,
+   "ok": true,
+   "ms": 13096,
+   "replyMs": 6282,
+   "uiSample": {
+    "submittedAt": 1796683427329,
+    "visibleMs": 6569,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 21,
+   "text": "I put two silver on the counter and sign the roll. \"There's the fee and my name — now the boar notice goes under it.\"",
+   "decideMs": 803,
+   "ok": true,
+   "ms": 13404,
+   "replyMs": 5332,
+   "uiSample": {
+    "submittedAt": 1796683443494,
+    "visibleMs": 5327,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 22,
+   "text": "With the contract active, I check my blade one more time and set out south along the river road toward the tannery's coppice to hunt the boars.",
+   "decideMs": 905,
+   "ok": true,
+   "ms": 11908,
+   "replyMs": 6926,
+   "uiSample": {
+    "submittedAt": 1796683460048,
+    "visibleMs": 6922,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 23,
+   "text": "I draw my longsword and move into the coppice quietly along the wind's edge, scanning for the boars among the young oaks.",
+   "decideMs": 759,
+   "ok": true,
+   "ms": 11475,
+   "replyMs": 5194,
+   "uiSample": {
+    "submittedAt": 1796683475010,
+    "visibleMs": 5446,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 24,
+   "text": "I set my feet and lunge at the nearer boar — the yearling — driving my longsword into its flank before the sow can turn.",
+   "decideMs": 3295,
+   "ok": true,
+   "ms": 3752,
+   "replyMs": 1097,
+   "uiSample": {
+    "submittedAt": 1796683492021,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 25,
+   "text": "Basic Attack: I drive my longsword into the yearling's flank.",
+   "decideMs": 623,
+   "ok": true,
+   "ms": 10047,
+   "replyMs": 5506,
+   "uiSample": {
+    "submittedAt": 1796683498696,
+    "visibleMs": 5799,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 26,
+   "text": "I close the last body-length and engage the yearling, driving my longsword into its flank.",
+   "decideMs": 649,
+   "ok": true,
+   "ms": 8351,
+   "replyMs": 4871,
+   "uiSample": {
+    "submittedAt": 1796683511800,
+    "visibleMs": 4866,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 27,
+   "text": "I wade through the soft ground to close into ENGAGED range of Wild Boar B, then drive my longsword into its flank with a Basic Attack.",
+   "decideMs": 1759,
+   "ok": true,
+   "ms": 8193,
+   "replyMs": 4011,
+   "uiSample": {
+    "submittedAt": 1796683524185,
+    "visibleMs": 4008,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 28,
+   "text": "Basic Attack: I drive my longsword into the wounded yearling's flank before it can turn.",
+   "decideMs": 735,
+   "ok": true,
+   "ms": 11897,
+   "replyMs": 5932,
+   "uiSample": {
+    "submittedAt": 1796683535410,
+    "visibleMs": 6185,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 29,
+   "text": "Basic Attack: I finish the wounded yearling with a thrust to the flank before the sow can shield it.",
+   "decideMs": 703,
+   "ok": true,
+   "ms": 9784,
+   "replyMs": 5057,
+   "uiSample": {
+    "submittedAt": 1796683550287,
+    "visibleMs": 5053,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 30,
+   "text": "I note the quest still reads 0/2 despite my kill, then follow the sow's fresh trail into the oaks, sword ready, keeping to the clearer ground to finish the count.",
+   "decideMs": 1438,
+   "ok": true,
+   "ms": 10320,
+   "replyMs": 6290,
+   "uiSample": {
+    "submittedAt": 1796683563839,
+    "visibleMs": 6643,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 31,
+   "text": "#quests",
+   "decideMs": 1538,
+   "ok": true,
+   "ms": 2778,
+   "replyMs": 388,
+   "uiSample": {
+    "submittedAt": 1796683577996,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 32,
+   "text": "I wipe my blade and head back through the coppice toward the tanner's sheds, to report both boars killed and have the clerk update the contract count.",
+   "decideMs": 1433,
+   "ok": true,
+   "ms": 15807,
+   "replyMs": 8575,
+   "uiSample": {
+    "submittedAt": 1796683584519,
+    "visibleMs": 8826,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 33,
+   "text": "\"Two of theirs so far — a yearling, and I think the old sow is still out there. I lost her trail in the oaks. I'll take that bench and some of Berta's salve, and tell me where the rooting crossed your fence last night if there's more than two.\"",
+   "decideMs": 1452,
+   "ok": true,
+   "ms": 22087,
+   "replyMs": 10961,
+   "uiSample": {
+    "submittedAt": 1796683604257,
+    "visibleMs": 11228,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 34,
+   "text": "For an hour, until the light's low — then I want a look at that rotted gate corner with Hessel before it goes.",
+   "decideMs": 1075,
+   "ok": true,
+   "ms": 17425,
+   "replyMs": 6544,
+   "uiSample": {
+    "submittedAt": 1796683629872,
+    "visibleMs": 6540,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 35,
+   "text": "I tell Hessel and the boy to get behind the fence and keep clear — I'm not taking a big boar in the dark with a bound leg — then I head back into Caelreth to find lodging for the night, and turn my two kills in at the Guild hall in the morning.",
+   "decideMs": 2269,
+   "ok": true,
+   "ms": 18468,
+   "replyMs": 9659,
+   "uiSample": {
+    "submittedAt": 1796683652033,
+    "visibleMs": 9935,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 36,
+   "text": "I follow the river road west into Brenholt and find the nameless inn with the copper kettle over its door. If the room and supper are still three silver, I take it, go up to the pallet, and sleep until morning.",
+   "decideMs": 1991,
+   "ok": true,
+   "ms": 19296,
+   "replyMs": 6400,
+   "uiSample": {
+    "submittedAt": 1796683675024,
+    "visibleMs": 6397,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 37,
+   "text": "#sleep until morning",
+   "decideMs": 1372,
+   "ok": true,
+   "ms": 3061,
+   "replyMs": 669,
+   "uiSample": {
+    "submittedAt": 1796683698322,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 38,
+   "text": "Morning: I strap on my armor, break fast with what's left, and head to the Guild hall in Brenholt to report my two boar kills and update the contract count.",
+   "decideMs": 1941,
+   "ok": true,
+   "ms": 13781,
+   "replyMs": 7763,
+   "uiSample": {
+    "submittedAt": 1796683705684,
+    "visibleMs": 8063,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 39,
+   "text": "I tell the clerk the boars are dead in the coppice whether the rolls show it or no, and ask where the rest of the sounder roots — I'll go back and kill the rest properly.",
+   "decideMs": 2205,
+   "ok": true,
+   "ms": 12544,
+   "replyMs": 5760,
+   "uiSample": {
+    "submittedAt": 1796683724205,
+    "visibleMs": 6014,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 40,
+   "text": "I ask the clerk if any other takers or partners are on the board for the boar notice — I'd sooner split the deep coppice work with a second blade than go alone with this leg.",
+   "decideMs": 1348,
+   "ok": true,
+   "ms": 13729,
+   "replyMs": 5056,
+   "uiSample": {
+    "submittedAt": 1796683740560,
+    "visibleMs": 5401,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 41,
+   "text": "I take the novice contract to cull one wolf on the river road to Brenholt, telling the clerk I'll clear it in the morning before heading into the deep coppice — a wolf by the road suits my leg better tonight's work would. #quests",
+   "decideMs": 3712,
+   "ok": true,
+   "ms": 13099,
+   "replyMs": 8446,
+   "uiSample": {
+    "submittedAt": 1796683760648,
+    "visibleMs": 8710,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 42,
+   "text": "I head back to the copper-kettle inn for the night and sleep until morning, so I'm rested for the wolf cull on the river road at dawn.",
+   "decideMs": 1502,
+   "ok": true,
+   "ms": 17631,
+   "replyMs": 5374,
+   "uiSample": {
+    "submittedAt": 1796683777735,
+    "visibleMs": 5682,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 43,
+   "text": "I finish breakfast and head out the south gate onto the river road toward the ford, keeping an eye on the verges for the wolf.",
+   "decideMs": 3089,
+   "ok": true,
+   "ms": 12573,
+   "replyMs": 7480,
+   "uiSample": {
+    "submittedAt": 1796683801203,
+    "visibleMs": 7795,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 44,
+   "text": "I continue along the road toward the ford, watching the alder edge for the wolf.",
+   "decideMs": 1122,
+   "ok": true,
+   "ms": 14411,
+   "replyMs": 6850,
+   "uiSample": {
+    "submittedAt": 1796683817414,
+    "visibleMs": 7098,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 45,
+   "text": "I draw my sword, step off the road to put the fence at my back, and close on the wolf at the gate, keeping my shield-side toward the alders in case it runs with a pack.",
+   "decideMs": 1016,
+   "ok": true,
+   "ms": 15481,
+   "replyMs": 8692,
+   "uiSample": {
+    "submittedAt": 1796683835346,
+    "visibleMs": 8688,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 46,
+   "text": "I take the closing lean wolf head-on, cutting at it with my sword as it comes past my shield.",
+   "decideMs": 2135,
+   "ok": true,
+   "ms": 4942,
+   "replyMs": 2248,
+   "uiSample": {
+    "submittedAt": 1796683855503,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 47,
+   "text": "I attack Wolf A: I cut at the wolf working through the gate gap before it can pull free.",
+   "decideMs": 1049,
+   "ok": true,
+   "ms": 13193,
+   "replyMs": 6614,
+   "uiSample": {
+    "submittedAt": 1796683864012,
+    "visibleMs": 6906,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 48,
+   "text": "I step the two strides in to Wolf A and cut at it once I am engaged.",
+   "decideMs": 2176,
+   "ok": true,
+   "ms": 13945,
+   "replyMs": 9437,
+   "uiSample": {
+    "submittedAt": 1796683882035,
+    "visibleMs": 9761,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 49,
+   "text": "I finish Wolf A with a Basic Attack, keeping my shield toward the lean wolf closing from my left.",
+   "decideMs": 647,
+   "ok": true,
+   "ms": 4916,
+   "replyMs": 2245,
+   "uiSample": {
+    "submittedAt": 1796683899167,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 50,
+   "text": "I use my major action: Basic Attack on Wolf A. Minor action: Guard toward the lean wolf on my left.",
+   "decideMs": 825,
+   "ok": true,
+   "ms": 4726,
+   "replyMs": 2018,
+   "uiSample": {
+    "submittedAt": 1796683907443,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 51,
+   "text": "My major action is a Basic Attack on Wolf A.",
+   "decideMs": 736,
+   "ok": true,
+   "ms": 14388,
+   "replyMs": 7024,
+   "uiSample": {
+    "submittedAt": 1796683915391,
+    "visibleMs": 7285,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 52,
+   "text": "I collect the lamb by its forelegs and carry it back through the gate to the fold.",
+   "decideMs": 2549,
+   "ok": true,
+   "ms": 13273,
+   "replyMs": 6968,
+   "uiSample": {
+    "submittedAt": 1796683934997,
+    "visibleMs": 7256,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 53,
+   "text": "\"That's the big one dead at the gate — one wolf down. The lamb was already torn; I'm carrying it back to you now.\"",
+   "decideMs": 3140,
+   "ok": true,
+   "ms": 18484,
+   "replyMs": 5377,
+   "uiSample": {
+    "submittedAt": 1796683954022,
+    "visibleMs": 5669,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 54,
+   "text": "\"Scarred jaw, big through the neck — that's him. I'll take that fire and pottage while I bind my leg, then be on my way. Thanks for the word about the boars' track.\"",
+   "decideMs": 1306,
+   "ok": true,
+   "ms": 17741,
+   "replyMs": 8245,
+   "uiSample": {
+    "submittedAt": 1796683976558,
+    "visibleMs": 8579,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 55,
+   "text": "I thank the shepherd for the fire and food, then take the westward track toward Brenholt.",
+   "decideMs": 973,
+   "ok": true,
+   "ms": 17043,
+   "replyMs": 7608,
+   "uiSample": {
+    "submittedAt": 1796683997926,
+    "visibleMs": 7910,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 56,
+   "text": "I enter the Guild hall and ask the clerk to accept my completed wolf cull at the river road, presenting the kill.",
+   "decideMs": 1861,
+   "ok": true,
+   "ms": 26271,
+   "replyMs": 14890,
+   "uiSample": {
+    "submittedAt": 1796684019636,
+    "visibleMs": 15213,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 57,
+   "text": "I ask the clerk to confirm the boar coppice contract is still active and where the tannery's oak coppice lies from here.",
+   "decideMs": 1327,
+   "ok": true,
+   "ms": 10894,
+   "replyMs": 5197,
+   "uiSample": {
+    "submittedAt": 1796684050033,
+    "visibleMs": 5559,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 58,
+   "text": "I thank the clerk and set out along the river road to the burners' turning, then head south into the alders toward the tannery's oak coppice.",
+   "decideMs": 954,
+   "ok": true,
+   "ms": 14076,
+   "replyMs": 6154,
+   "uiSample": {
+    "submittedAt": 1796684064541,
+    "visibleMs": 6586,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 59,
+   "text": "I hold at the fence gap and call out toward the slope: \"Hello there! I'm the Guild hunter for the boars — anyone working close by should clear off up the hill!\"",
+   "decideMs": 2867,
+   "ok": true,
+   "ms": 15866,
+   "replyMs": 5970,
+   "uiSample": {
+    "submittedAt": 1796684084186,
+    "visibleMs": 6320,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 60,
+   "text": "\"You head up the hill and stay clear — I'll manage. Which way is that dip from here, left of the track or right?\" I ready my sword and shield while she answers.",
+   "decideMs": 1098,
+   "ok": true,
+   "ms": 12542,
+   "replyMs": 7280,
+   "uiSample": {
+    "submittedAt": 1796684104110,
+    "visibleMs": 7587,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 61,
+   "text": "I follow the fresh boar prints carefully, keeping left of the soft dip, and stop where I can see downhill to scout before committing closer.",
+   "decideMs": 661,
+   "ok": true,
+   "ms": 19740,
+   "replyMs": 10642,
+   "uiSample": {
+    "submittedAt": 1796684120284,
+    "visibleMs": 10992,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 62,
+   "text": "I shout loudly to spook the four feeding sows downhill, holding my position with sword and shield ready in case any charge back uphill.",
+   "decideMs": 2880,
+   "ok": true,
+   "ms": 12038,
+   "replyMs": 5582,
+   "uiSample": {
+    "submittedAt": 1796684145645,
+    "visibleMs": 5853,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 63,
+   "text": "I brace behind my shield and meet the tusker's charge, thrusting my longsword at him as he closes.",
+   "decideMs": 1294,
+   "ok": true,
+   "ms": 4899,
+   "replyMs": 2232,
+   "uiSample": {
+    "submittedAt": 1796684161858,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 64,
+   "text": "I use Basic Attack. Bracing behind my shield, I thrust my longsword at the charging tusker as he closes.",
+   "decideMs": 996,
+   "ok": true,
+   "ms": 12393,
+   "replyMs": 7324,
+   "uiSample": {
+    "submittedAt": 1796684170512,
+    "visibleMs": 7932,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 65,
+   "text": "I use Basic Attack. Bracing behind my shield, I thrust my longsword at the tusker as he reaches the rim.",
+   "decideMs": 1269,
+   "ok": true,
+   "ms": 12452,
+   "replyMs": 6554,
+   "uiSample": {
+    "submittedAt": 1796684187256,
+    "visibleMs": 7123,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 66,
+   "text": "I step forward past my shield and use Basic Attack, thrusting my longsword into the tusker's shoulder.",
+   "decideMs": 1273,
+   "ok": true,
+   "ms": 21024,
+   "replyMs": 16948,
+   "uiSample": {
+    "submittedAt": 1796684204022,
+    "visibleMs": 17625,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 67,
+   "text": "I use Basic Attack, thrusting again at the wounded tusker's good shoulder before he charges.",
+   "decideMs": 903,
+   "ok": true,
+   "ms": 11508,
+   "replyMs": 7741,
+   "uiSample": {
+    "submittedAt": 1796684228903,
+    "visibleMs": 8342,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 68,
+   "text": "I receive the charge on my shield and thrust my longsword into the tusker's chest as he hits it.",
+   "decideMs": 1592,
+   "ok": true,
+   "ms": 4803,
+   "replyMs": 1971,
+   "uiSample": {
+    "submittedAt": 1796684244979,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 69,
+   "text": "I use Basic Attack. I receive the charge on my shield and thrust my longsword into the tusker's chest as he hits it.",
+   "decideMs": 653,
+   "ok": true,
+   "ms": 10283,
+   "replyMs": 5631,
+   "uiSample": {
+    "submittedAt": 1796684253314,
+    "visibleMs": 6332,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 70,
+   "text": "I shove the carcass off me and drive my longsword through the boar's throat with Basic Attack to finish him.",
+   "decideMs": 983,
+   "ok": true,
+   "ms": 13434,
+   "replyMs": 7770,
+   "uiSample": {
+    "submittedAt": 1796684267748,
+    "visibleMs": 8438,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 71,
+   "text": "#assign STR 3 VIT 2",
+   "decideMs": 1459,
+   "ok": true,
+   "ms": 3752,
+   "replyMs": 973,
+   "uiSample": {
+    "submittedAt": 1796684285686,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 72,
+   "text": "I check my stats with #status, since the points I just assigned do not seem to have registered.",
+   "decideMs": 1750,
+   "ok": true,
+   "ms": 10156,
+   "replyMs": 5548,
+   "uiSample": {
+    "submittedAt": 1796684294104,
+    "visibleMs": 5935,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 73,
+   "text": "I back away uphill toward the river road, shield raised, counting the one confirmed kill as my cue to withdraw before the sounder notices me.",
+   "decideMs": 2530,
+   "ok": true,
+   "ms": 12524,
+   "replyMs": 7348,
+   "uiSample": {
+    "submittedAt": 1796684309688,
+    "visibleMs": 7668,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 74,
+   "text": "I walk east along the river road toward Brenholt and the Guild hall, to report the one boar so far and ask whether half of a two-kill contract can be turned in or held for later.",
+   "decideMs": 1123,
+   "ok": true,
+   "ms": 21567,
+   "replyMs": 9204,
+   "uiSample": {
+    "submittedAt": 1796684326384,
+    "visibleMs": 9736,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 75,
+   "text": "I check my skill offers with #skills before heading back out, since a Riposte Guard offer has been pending.",
+   "decideMs": 1769,
+   "ok": true,
+   "ms": 11374,
+   "replyMs": 7416,
+   "uiSample": {
+    "submittedAt": 1796684352970,
+    "visibleMs": 7740,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 76,
+   "text": "#skill Riposte Guard ACCEPT",
+   "decideMs": 3153,
+   "ok": true,
+   "ms": 3588,
+   "replyMs": 834,
+   "uiSample": {
+    "submittedAt": 1796684370570,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 77,
+   "text": "#skill Riposte Guard",
+   "decideMs": 813,
+   "ok": true,
+   "ms": 3533,
+   "replyMs": 815,
+   "uiSample": {
+    "submittedAt": 1796684378146,
+    "visibleMs": null,
+    "usableMs": null
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 78,
+   "text": "I ask the clerk behind the counter how one accepts a skill offer from the slate — the plain command keeps coming back unknown.",
+   "decideMs": 1103,
+   "ok": true,
+   "ms": 12916,
+   "replyMs": 6260,
+   "uiSample": {
+    "submittedAt": 1796684385724,
+    "visibleMs": 6839,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 79,
+   "text": "Standing in the Guild hall, I turn my plain intent toward the slate: I accept the Riposte Guard offer, and mean yes.",
+   "decideMs": 839,
+   "ok": true,
+   "ms": 10206,
+   "replyMs": 5657,
+   "uiSample": {
+    "submittedAt": 1796684402571,
+    "visibleMs": 6252,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 80,
+   "text": "I thank the clerk and head south to the oak coppice to finish the second boar before dark.",
+   "decideMs": 948,
+   "ok": true,
+   "ms": 14879,
+   "replyMs": 6745,
+   "uiSample": {
+    "submittedAt": 1796684417038,
+    "visibleMs": 7273,
+    "usableMs": null
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  }
+ ],
+ "status": "Avereth Engine 4.3.0-c.6.6.287 | runtime v4 (LLM: custom endpoint) | turn 67 | mode story | events 1068 | integrity: OK | last block ~2997 tokens | history: 126 older message(s) left out, 0 tracker block(s) removed | lore: World Info (Avereth World Lore v0.15) | narrator contract: current | last turn: engine 0.1 s (1 folds, 23 ms) · planner 1.5 s · narrator 4.1 s · extractor 4.9 s",
+ "toasts": [],
+ "pageErrors": [],
+ "serverErrors": [],
+ "notes": [
+  "reload restored test chat \"Avereth Live 20261207-223731Z-roadside_livelihood\" and its campaign; API connected",
+  "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+ ],
+ "protection": {
+  "unchanged": true
+ },
+ "secretHits": 0
+}

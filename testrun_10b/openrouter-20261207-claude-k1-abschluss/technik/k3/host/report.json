@@ -1,0 +1,39 @@
+{
+ "kind": "avereth-st-smoke-isolated",
+ "started": "2026-12-08T00:18:28.871Z",
+ "sandbox": "/tmp/avereth-st-sandbox",
+ "st": {
+  "version": "1.19.1",
+  "commit": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17"
+ },
+ "node": "22.23.5",
+ "chromium": "158.0.8127.88",
+ "engine": {
+  "version": "4.3.0-c.6.6.287",
+  "commit": "ac67d8aa",
+  "branch": "HEAD",
+  "dirty": true
+ },
+ "runs": [
+  {
+   "mode": "guild_step",
+   "ok": true,
+   "exit": 0,
+   "line": "LIVE SILLYTAVERN SMOKE C: OK",
+   "seconds": 111,
+   "checks": 42,
+   "passed": 42,
+   "failed": [],
+   "page_errors": 0,
+   "calls": 42,
+   "out": "/tmp/avereth-st-sandbox/out/2026-12-08T00-18-28-871Z/guild_step",
+   "log": "/tmp/avereth-st-sandbox/out/2026-12-08T00-18-28-871Z/guild_step/run.log"
+  }
+ ],
+ "open": [
+  "natural model behaviour (the mock provider answers scripted plans and reports)",
+  "personal SillyTavern profiles (never used)",
+  "other SillyTavern versions than 1.19.1"
+ ],
+ "finished": "2026-12-08T00:20:20.265Z"
+}

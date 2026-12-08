@@ -1,0 +1,80 @@
+1	C	Alaric wählt die Kriegerklasse. Das Panel bestätigt Klasse, Grundangriff, Werte und Startausrüstung und lässt die Wahl von zwei aus sechs Fertigkeiten offen.
+2	C	Alaric wählt Heavy Slash und Guard. Das Abschlussblatt bestätigt beides, Langschwert und schwere Rüstung sowie fünf Silber im Beutel; der erste Schritt in der Welt bleibt frei.
+3	W	Alaric zieht nach Glassmere und sucht die Gilde; die Erzählung bringt ihn bis kurz vor die Gildentür. Ein etwa dreizehnjähriger Taschendieb taxiert seinen Beutel, wird ertappt und bleibt unentschlossen stehen, eine offene, gut anschlussfähige Szene.
+4	Kp	Alaric hält den Beutel fest und bietet dem Jungen an, ihn zur Gilde zu bringen. Der Junge lehnt Begleitung ab, bleibt aber neugierig stehen; die Szene bleibt frei fortsetzbar.
+5	WKp	Alaric geht mit dem Jungen das letzte Stück zur Gilde und fragt den Schreiber nach Novizenarbeit und einer Läuferstelle für den Jungen. Der Junge bleibt an der Schwelle, später an der Theke; der Schreiber verweist auf das Brett mit fünf Aufträgen (Marschotter an der Mühle, Wölfe, Ziegelei, Grotte, Ring am Schrein).
+6	Kh	Alaric will den Marschotter-Auftrag annehmen. Der Schreiber verweigert die Aktivierung mangels Registrierung (Gebühr zwei Silber) und überlässt die Ausgabe ausdrücklich dem Spieler; zum Jungen gibt er nur einen Rat. Nachvollziehbare Ablehnung mit freiem Anschluss.
+7	Kh	Alaric zahlt die zwei Silber Registrierungsgebühr. Systempanel NOT EXECUTED: gesendete Eingabe ohne Ausführung, Korrekturzug nötig.
+8	Kh	Wiederholte Zahlung von zwei Silber; Messstein, Gildenplakette (Novize, F) und das erneute Angebot des Marschotter-Auftrags folgen. Empfänger der Zahlung ist der Gildenschreiber.
+9	Khp	Alaric nimmt den Auftrag an, der Schreiber stempelt ihn aktiv (Auszahlung 35 Kupfer an der Gilde, nicht beim Müller). Alaric heuert den Jungen für Suppe und ein Kupfer, zahlbar an der Mühle, als Gepäckträger an; der Junge sagt zu und reicht die Hand.
+10	WKp	Handschlag, der Junge nennt sich Petch und kommt mit; Alaric und Petch gehen durch das Nordtor zu Durns Mühle, der Schreiber bleibt zurück. Der schwerhörige Müller Durn empfängt sie und nennt den Ort der Ottern.
+11	Kp	Alaric stellt sich Durn vor und fragt nach Nest und sicherem Kampfboden; Durn zeigt Landzunge und Hügel am Abfluss und warnt vor dem Waten. Petch legt das Gepäck an der Weide ab.
+12	Ss	Alaric beobachtet Landzunge und Hügel vom Kiesufer aus. Die Suche findet Spuren und eine sonnende Otter auf der Landzunge, die ihn noch nicht bemerkt hat.
+13	Kpt	Alaric greift die erzählte Otter auf der Landzunge an. Systempanel: Ziel nicht gültig, aktive Szene nur Petch und Müller; nichts ausgeführt.
+14	Kpt	Wiederholter Angriff auf die Otter auf der Landzunge. Erneut abgelehnt, die Otter ist kein Ziel der aktiven Szene.
+15	WKpt	Dritter Versuch mit Schritt auf den Plankensteg und Angriff. Wieder abgelehnt; die erzählte Otter bleibt unangreifbar, nur Petch und der Müller stehen in der Szene.
+16	WSp	Alaric lässt sich von Petch zu den Schilfufern des Mühlbachs führen, wo dieser die große Otter gesehen hat; Durn bleibt an der Mühle zurück, Petch kommt mit. Die Erzählung zeigt einen Sonnenstein und eine plattgedrückte Gleitbahn als neue Spur.
+17	SJs	Alaric untersucht die Gleitbahn mit gezogenem Schwert. Die Suche findet Ruheplatz und frische Spur, die Otter liegt fünf Schritt entfernt auf einer Kiesbank und schluckt einen Frosch.
+18	Kpt	Alaric greift die Otter auf der Kiesbank an. Die Erzählung hält ihn an der Reichweitengrenze an, ohne Hieb; die Otter bleibt ahnungslos, die Wahl bleibt beim Spieler.
+19	WKt	Alaric tritt auf die Kiesbank und schlägt zu; die Otter stirbt mit einem Hieb, Haut, Zahn und Giftsack landen im Beutel. Petch ruft vom Ufer.
+20	WKp	Alaric meldet den Tod und ruft Petch zurück zur Mühle. Beide gehen den Bach entlang zurück, Petch erinnert an Kupfer und Suppe; Durn erscheint in der Tür.
+21	WKh	Alaric will mit Petch zurückgehen, ihm das Kupfer zahlen und den Auftrag in der Mühle abgeben. Systempanel NOT EXECUTED, Korrekturzug nötig.
+22	Khp	Alaric zahlt Petch das Kupfer und geht in die Mühle. Die Erzählung ist bei der Münze zweideutig (ob sie wirklich übergeht), Petch hat sie aber; die Abgabe kann nur an der Gilde erfolgen, Durn fragt nach dem Ergebnis. Empfänger der Zahlung: Petch.
+23	WKgh	Alaric berichtet Durn und kündigt Abgabe an der Gilde und Suppe in der Stadt an. Durn schenkt einen Sack Mehl und bleibt zurück; Alaric und Petch gehen zur Suppenbude am Mere, die Köchin verlangt Vorkasse.
+24	Kh	Alaric bestellt zwei Fischsuppen zu sechs Kupfer und reicht die Münzen. Die Erzählung hält die Münzen noch zwischen Hand und Handfläche, keine Ausführung.
+25	Kh	Zweiter Versuch, sechs Kupfer zu zahlen. Wieder nur wartende Erzählung ohne Zahlung; erneut Korrekturzug nötig.
+26	Kh	Zahlungsbefehl über die Zahlkarte. Panel: sechs Kupfer an die Händlerin für zwei Fischsuppen, Geldbeutel 30 auf 24 Kupfer. Empfänger: die Suppenhändlerin.
+27	WKgh	Petch erhält seine Schüssel, beide essen; Petch verabschiedet sich an der Ecke und verschwindet. Alaric gibt den Marschotter-Auftrag beim Gildenschreiber ab und erhält 35 Kupfer.
+28	K	Stufenaufstieg: Verteilung WIL+2, VIT+2, INT+1 per Systembefehl, bestätigt.
+29	Kp	Alaric fragt nach Jagd oder Geleit. Der Schreiber nennt vier Aufträge (Grotte, vier Wölfe, Ziegeleispinnen, Ring am Schrein), kein Geleit.
+30	K	Alaric nimmt den Wolfsauftrag in Fold Hollow; der Schreiber stempelt und nennt Schäfer Dredd. Auffällig: das frische Siegel wird bereits als READY beschrieben, dazu ein fremdsprachiges Zeichen im Text.
+31	Wp	Alaric will mit Petch nach Fold Hollow aufbrechen. Petch ist an der Ecke nicht mehr zu finden (Rückkehr zum Zurückgelassenen scheitert erzählt), Alaric geht allein und trifft Dredd am Pferch.
+32	J	Alaric legt sich gegen den Wind mit Dredds Hund auf die Lauer. Die Wölfe erscheinen in der Dämmerung, der Leitwolf bemerkt Mann und Hund auf zwanzig Schritt.
+33	Kt	Angriff mit Ansturm auf Grauwolf A. Systempanel fragt nach der Fertigkeit, nichts ausgeführt.
+34	Kt	Alaric wählt Heavy Slash gegen Wolf A. Die Erzählung verweigert wegen zwanzig Schritt Abstand den Hieb; die Wölfe formieren sich.
+35	WKt	Ansturm über zwanzig Schritt plus Heavy Slash. Systempanel: Wolf A auf MEDIUM, keine erklärte Bewegung bringt ihn in Reichweite; nichts ausgeführt.
+36	W	Alaric sprintet auf Wolf A zu. Er hält auf MEDIUM an, Wolf B schließt zum Leitwolf auf, die kleinen Wölfe warten.
+37	W	Alaric schließt die letzten fünf Schritt in Nahkampfreichweite. Der Leitwolf steht ihm sprungbereit gegenüber.
+38	Kt	Heavy Slash tötet Wolf A. Die übrigen greifen an; ein älterer grauschnauziger Wolf wird wie ein zusätzlich auftauchender beschrieben, die Zählung (vier, dann drei) wirkt verwirrt.
+39	Kt	Heavy Slash tötet Wolf B. Der alte Wolf und der kleine beißen weiter.
+40	Kt	Heavy Slash auf Wolf D (den alten) verwundet ihn schwer.
+41	Kt	Heavy Slash tötet Wolf D; der kleinste Wolf bleibt.
+42	Kt	Grundangriff verwundet Wolf C tief. Dredd läuft heran.
+43	Kt	Heavy Slash tötet Wolf C; Felle und Zähne im Beutel, Wachstum spürbar. Dredd erkennt den Gildenmann.
+44	K	Stufenaufstieg STR+2, VIT+2, WIL+1, bestätigt.
+45	Kp	Alaric meldet Dredd den Erfolg. Dredd bietet als Dank ein Silber und etwas Kupfer an; das Siegel zeigt READY.
+46	WKgh	Alaric nimmt Dredds Münzen an und geht zur Gilde; Dredd und Hund bleiben am Pferch. Abgabe beim Schreiber, Auszahlung sieben Silber; der Schreiber wird anders beschrieben (dünn, Brille) als morgens.
+47	K	Stufenaufstieg STR+2, VIT+2, WIL+1, bestätigt.
+48	K	Alaric liest das Novizenbrett: Grotte, Ziegeleispinnen (140 Kupfer, Stufe 4 bis 7), Ring am Schrein.
+49	Kp	Alaric lässt den Ziegelei-Auftrag registrieren und kündigt Petch als Begleiter an. Der Schreiber stempelt, sagt, dass die Gilde keine Kinder zählt, und nennt den Weg.
+50	WSp	Alaric sucht Petch am Mere-Ufer und fragt nach einem billigen Bett. Petch ist nicht dort (erzählte Abwesenheit), die Lens and Ladle wird als Herberge angedeutet.
+51	Kh	Alaric kauft eine Schale Gerstensuppe für zwei Kupfer bei Breda und fragt nach dem Gasthaus; Breda nennt Preise und Wirt Odo. Empfänger: Breda.
+52	WKh	Alaric geht zur Lens and Ladle, zahlt Odo fünf Kupfer für einen Strohsack und legt sich schlafen. Unterwegs ein frisches magisches Kreidezeichen am Meilenstein.
+53	Kh	Alaric zahlt erneut fünf Kupfer für den Strohsack und nimmt die Decke. Die Erzählung widerspricht 52 (noch nichts habe den Besitzer gewechselt), Odo nennt sechs Kupfer für beides.
+54	Kh	Alaric zahlt sechs Kupfer für Strohsack und Decke und schläft. Die Erzählung nennt nur die fünf für den Strohsack als gezahlt, die Decke wartet; im Morgengrauen schaut Petch kurz herein.
+55	KhWp	Alaric kauft die Decke für ein Kupfer, sucht Petch und will zur Ziegelei. Kauf nicht ausgeführt (Odo wiederholt das Angebot); Petch wird an der Suppenbude gefunden und führt bis zu den Spinnenschuppen.
+56	Wp	Alaric lässt die Decke liegen und bittet Petch um Führung. Die Erzählung wiederholt Begegnung mit Petch und Weg zur Ziegelei fast wörtlich; Petch bleibt vor dem Tor zurück.
+57	Ss	Alaric fragt Petch nach dem meistgenutzten Schuppen und beobachtet die Türen. Petch empfiehlt die mittleren; im dritten Schuppen glänzt etwas.
+58	SJ	Alaric zieht sich zu Petch zurück und wirft einen Ziegel ins Netz. Drei Spinnen regen sich, eine tellergroße erscheint am Sturz des zweiten Schuppens, eine größere im dritten.
+59	Kpt	Ansturm auf die Spinne am Sturz des zweiten Schuppens. Panel bietet nur Petch als Ziel an; nichts ausgeführt.
+60	Kpt	Wiederholung mit genauerer Zielangabe. Panel fragt nach der Fertigkeit.
+61	Kpt	Heavy Slash auf die blasse Spinne am Sturz. Ziel nicht gültig, aktive Szene nur Petch.
+62	Kpt	Heavy Slash auf die blasse Kellerspinne im zweiten Schuppen. Wieder ungültig.
+63	WKpt	Heavy Slash mit Annäherung an die Spinne im zweiten Schuppen. Wieder ungültig; fünfter abgelehnter Angriffszug in Folge.
+64	Wp	Alaric weicht aus und betritt den dritten Schuppen durch das Netz. Eine große Spinne (nicht die vom Sturz) steht zehn Fuß entfernt; Petch bleibt draußen.
+65	Kt	Heavy Slash auf Kellerspinne A. Erzählung: außer Reichweite, kein Hieb.
+66	WKt	Alaric schließt auf und trifft mit Heavy Slash; Spinne A verwundet, Alaric zweimal gebissen.
+67	Kt	Heavy Slash tötet Spinne A; Chitinplatte und Sack im Beutel, Petch schaut herein.
+68	K	Stufenaufstieg VIT+3, WIL+2, bestätigt.
+69	Kp	Alaric fragt Petch nach den übrigen Spinnen; Petch vermutet zwei in den nächsten Schuppen und bietet einen Lappen an.
+70	WKg	Alaric nimmt Petchs Lappen, verbindet die Schulter und dringt in den vierten Schuppen ein. Spinne B steigt vom Balken herab; Petch bleibt draußen.
+71	Kt	Heavy Slash auf Spinne B, Treffer und Gegenbisse.
+72	Kt	Heavy Slash tötet Spinne B; Petch zählt zwei von drei.
+73	K	Alaric schreibt eine Stufenverteilung (VIT 3, WIL 2) in Prosa und tritt zu Petch hinaus. Die Erzählung deutet Wachstum nur an; aus dem fünften Schuppen kommt ein Glockenton.
+74	WSs	Alaric geht zum fünften Schuppen (Brennofen) und durchsucht ihn. Spuren kleiner Spinnen und ein breiter Schleifabdruck führen zur Ofentür.
+75	Ss	Alaric folgt den Spuren und späht in den Ofen. Eine blasse, große Gestalt liegt darin, ein Bein tastet über die Schwelle.
+76	Kpt	Heavy Slash auf das Spinnenbein an der Schwelle. Panel: kein angreifbarer Akteur in der Szene, nichts ausgeführt.
+77	Kt	Alaric wartet bedingt auf das Hervorkommen. Eine riesige Kellerspinne kommt heraus, die Erzählung leitet den Hieb ein.
+78	Kt	Heavy Slash auf Spinne C, tiefer Schnitt, zwei Bisse.
+79	Kt	Zweiter Heavy Slash vertieft die Wunde; weiterer tiefer Biss an der Hüfte.
+80	Kt	Dritter Heavy Slash tötet Spinne C; Chitinplatte im Beutel, Wachstum spürbar. Mit dieser Eingabe endet die Kampagne.

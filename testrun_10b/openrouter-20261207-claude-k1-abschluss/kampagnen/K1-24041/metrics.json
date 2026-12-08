@@ -1,0 +1,267 @@
+{
+  "key": "K1-24041",
+  "run": "20261207-224309Z-roadside_livelihood",
+  "seed": 24041,
+  "end": {
+    "kind": "ui",
+    "why": "turn 8: no reply after the message"
+  },
+  "inputs": 8,
+  "roles": {
+    "preflight": {
+      "attempts": 1,
+      "http200": 1,
+      "successful": 1,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 19,
+      "cached": 0,
+      "completion": 149,
+      "reasoning": 146,
+      "cost": 0.000028214,
+      "missing": {}
+    },
+    "player": {
+      "attempts": 8,
+      "http200": 8,
+      "successful": 8,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 22308,
+      "cached": 10496,
+      "completion": 503,
+      "reasoning": 38,
+      "cost": 0.001018992,
+      "missing": {}
+    },
+    "plan": {
+      "attempts": 6,
+      "http200": 6,
+      "successful": 6,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 85921,
+      "cached": 76800,
+      "completion": 620,
+      "reasoning": 321,
+      "cost": 0.003645962,
+      "missing": {}
+    },
+    "board": {
+      "attempts": 1,
+      "http200": 1,
+      "successful": 1,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 3307,
+      "cached": 3072,
+      "completion": 1524,
+      "reasoning": 612,
+      "cost": 0.000416238,
+      "missing": {}
+    },
+    "narrator": {
+      "attempts": 6,
+      "http200": 5,
+      "successful": 5,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 1,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 62393,
+      "cached": 9984,
+      "completion": 2318,
+      "reasoning": 508,
+      "cost": 0.003037034,
+      "missing": {
+        "prompt": 1,
+        "cached": 1,
+        "completion": 1,
+        "reasoning": 1,
+        "cost": 1
+      }
+    },
+    "extract": {
+      "attempts": 5,
+      "http200": 5,
+      "successful": 5,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 80864,
+      "cached": 68608,
+      "completion": 1677,
+      "reasoning": 846,
+      "cost": 0.003636248,
+      "missing": {}
+    }
+  },
+  "gameHostCalls": 18,
+  "payableIdentified": 26,
+  "unpriced": 1,
+  "billed": 0.011782688000000003,
+  "stillReserved": 0.0035329719999999997,
+  "sample": {
+    "visible": {
+      "n": 5,
+      "median": 4669,
+      "p90": 10047,
+      "max": 10047
+    },
+    "usable": {
+      "n": 7,
+      "median": 7218,
+      "p90": 12922,
+      "max": 12922
+    },
+    "usableNarrator": {
+      "n": 5,
+      "median": 7258,
+      "p90": 12922,
+      "max": 12922
+    },
+    "player": {
+      "n": 8,
+      "median": 742,
+      "p90": 2953,
+      "max": 2953
+    },
+    "longest": [
+      {
+        "turn": 3,
+        "reply": "narrator",
+        "submit": 1796683439401,
+        "visible": 10047,
+        "usable": 12922,
+        "runner": 15058,
+        "player": 616
+      },
+      {
+        "turn": 4,
+        "reply": "narrator",
+        "submit": 1796683458166,
+        "visible": 5939,
+        "usable": 11549,
+        "runner": 13695,
+        "player": 1658
+      },
+      {
+        "turn": 7,
+        "reply": "narrator",
+        "submit": 1796683498058,
+        "visible": 4178,
+        "usable": 7258,
+        "runner": 9398,
+        "player": 772
+      }
+    ]
+  },
+  "times": [
+    {
+      "turn": 1,
+      "reply": "system",
+      "submit": 1796683427898,
+      "visible": null,
+      "usable": 672,
+      "runner": 2805,
+      "player": 2953
+    },
+    {
+      "turn": 2,
+      "reply": "system",
+      "submit": 1796683434031,
+      "visible": null,
+      "usable": 597,
+      "runner": 2732,
+      "player": 1301
+    },
+    {
+      "turn": 3,
+      "reply": "narrator",
+      "submit": 1796683439401,
+      "visible": 10047,
+      "usable": 12922,
+      "runner": 15058,
+      "player": 616
+    },
+    {
+      "turn": 4,
+      "reply": "narrator",
+      "submit": 1796683458166,
+      "visible": 5939,
+      "usable": 11549,
+      "runner": 13695,
+      "player": 1658
+    },
+    {
+      "turn": 5,
+      "reply": "narrator",
+      "submit": 1796683474640,
+      "visible": 4669,
+      "usable": 7218,
+      "runner": 9349,
+      "player": 712
+    },
+    {
+      "turn": 6,
+      "reply": "narrator",
+      "submit": 1796683486639,
+      "visible": 4627,
+      "usable": 6424,
+      "runner": 8558,
+      "player": 589
+    },
+    {
+      "turn": 7,
+      "reply": "narrator",
+      "submit": 1796683498058,
+      "visible": 4178,
+      "usable": 7258,
+      "runner": 9398,
+      "player": 772
+    },
+    {
+      "turn": 8,
+      "reply": "none",
+      "submit": 1796683510254,
+      "visible": null,
+      "usable": null,
+      "runner": 23208,
+      "player": 707
+    }
+  ],
+  "host": {
+    "pageErrors": [
+      {
+        "at": 1796683513263,
+        "text": "Bad Gateway     at sendOpenAIRequest (http://127.0.0.1:8901/scripts/openai.js:3199:19)     at async sendGenerationRequest (http://127.0.0.1:8901/script.js:6118:16)"
+      }
+    ],
+    "serverErrors": [
+      {
+        "at": 1796683513207,
+        "which": "err",
+        "line": "Chat completion request error:  Bad Gateway {\"error\":{\"message\":\"budget guard: upstream error fetch failed\"}}"
+      }
+    ],
+    "saveNotes": [
+      "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+    ],
+    "safeContinuations": 0
+  }
+}

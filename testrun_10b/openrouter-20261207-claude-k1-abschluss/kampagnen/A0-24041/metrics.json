@@ -1,0 +1,323 @@
+{
+  "key": "A0-24041",
+  "run": "20261207-223731Z-roadside_livelihood",
+  "seed": 24041,
+  "end": {
+    "kind": "extractor_failed",
+    "why": "turn 16: the World Extractor failed after story message 32; its world changes were not committed (report is not valid JSON)",
+    "turn": 16
+  },
+  "inputs": 16,
+  "roles": {
+    "preflight": {
+      "attempts": 1,
+      "http200": 1,
+      "successful": 1,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 19,
+      "cached": 0,
+      "completion": 3,
+      "reasoning": 0,
+      "cost": 0.00000135,
+      "missing": {}
+    },
+    "player": {
+      "attempts": 20,
+      "http200": 20,
+      "successful": 20,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 4,
+      "recovery": 0,
+      "prompt": 67626,
+      "cached": 33024,
+      "completion": 1971,
+      "reasoning": 389,
+      "cost": 0.0031699319999999994,
+      "missing": {}
+    },
+    "plan": {
+      "attempts": 14,
+      "http200": 14,
+      "successful": 14,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 197137,
+      "cached": 154880,
+      "completion": 1947,
+      "reasoning": 1173,
+      "cost": 0.008483122000000001,
+      "missing": {}
+    },
+    "narrator": {
+      "attempts": 14,
+      "http200": 14,
+      "successful": 14,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 177996,
+      "cached": 83968,
+      "completion": 7462,
+      "reasoning": 1121,
+      "cost": 0.008764872,
+      "missing": {}
+    },
+    "extract": {
+      "attempts": 16,
+      "http200": 16,
+      "successful": 16,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 2,
+      "recovery": 0,
+      "prompt": 256157,
+      "cached": 207616,
+      "completion": 13225,
+      "reasoning": 6809,
+      "cost": 0.012984378000000001,
+      "missing": {}
+    },
+    "board": {
+      "attempts": 1,
+      "http200": 1,
+      "successful": 1,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 3307,
+      "cached": 3072,
+      "completion": 1675,
+      "reasoning": 569,
+      "cost": 0.000444022,
+      "missing": {}
+    }
+  },
+  "gameHostCalls": 45,
+  "payableIdentified": 66,
+  "unpriced": 0,
+  "billed": 0.03384767599999999,
+  "stillReserved": 0,
+  "sample": {
+    "visible": {
+      "n": 14,
+      "median": 6461,
+      "p90": 8523,
+      "max": 9475
+    },
+    "usable": {
+      "n": 15,
+      "median": 12063,
+      "p90": 17710,
+      "max": 19551
+    },
+    "usableNarrator": {
+      "n": 13,
+      "median": 12333,
+      "p90": 17710,
+      "max": 19551
+    },
+    "player": {
+      "n": 16,
+      "median": 1269,
+      "p90": 3344,
+      "max": 3881
+    },
+    "longest": [
+      {
+        "turn": 15,
+        "reply": "narrator",
+        "submit": 1796683345092,
+        "visible": 8523,
+        "usable": 19551,
+        "runner": 21454,
+        "player": 3344
+      },
+      {
+        "turn": 11,
+        "reply": "narrator",
+        "submit": 1796683259032,
+        "visible": 7961,
+        "usable": 17710,
+        "runner": 19590,
+        "player": 2123
+      },
+      {
+        "turn": 13,
+        "reply": "narrator",
+        "submit": 1796683301300,
+        "visible": 8236,
+        "usable": 17178,
+        "runner": 19311,
+        "player": 2363
+      }
+    ]
+  },
+  "times": [
+    {
+      "turn": 1,
+      "reply": "system",
+      "submit": 1796683112179,
+      "visible": null,
+      "usable": 851,
+      "runner": 2992,
+      "player": 1275
+    },
+    {
+      "turn": 2,
+      "reply": "system",
+      "submit": 1796683117836,
+      "visible": null,
+      "usable": 589,
+      "runner": 2722,
+      "player": 630
+    },
+    {
+      "turn": 3,
+      "reply": "narrator",
+      "submit": 1796683123201,
+      "visible": 5203,
+      "usable": 10051,
+      "runner": 12182,
+      "player": 619
+    },
+    {
+      "turn": 4,
+      "reply": "narrator",
+      "submit": 1796683138238,
+      "visible": 9475,
+      "usable": 16350,
+      "runner": 18489,
+      "player": 813
+    },
+    {
+      "turn": 5,
+      "reply": "narrator",
+      "submit": 1796683159889,
+      "visible": 6207,
+      "usable": 9556,
+      "runner": 11698,
+      "player": 1094
+    },
+    {
+      "turn": 6,
+      "reply": "narrator",
+      "submit": 1796683174752,
+      "visible": 5933,
+      "usable": 12333,
+      "runner": 14217,
+      "player": 1095
+    },
+    {
+      "turn": 7,
+      "reply": "narrator",
+      "submit": 1796683191810,
+      "visible": 6468,
+      "usable": 9266,
+      "runner": 11400,
+      "player": 742
+    },
+    {
+      "turn": 8,
+      "reply": "narrator",
+      "submit": 1796683206146,
+      "visible": 6454,
+      "usable": 13341,
+      "runner": 15223,
+      "player": 822
+    },
+    {
+      "turn": 9,
+      "reply": "narrator",
+      "submit": 1796683225358,
+      "visible": 4666,
+      "usable": 9288,
+      "runner": 11419,
+      "player": 1876
+    },
+    {
+      "turn": 10,
+      "reply": "narrator",
+      "submit": 1796683240608,
+      "visible": 6940,
+      "usable": 12063,
+      "runner": 14198,
+      "player": 1739
+    },
+    {
+      "turn": 11,
+      "reply": "narrator",
+      "submit": 1796683259032,
+      "visible": 7961,
+      "usable": 17710,
+      "runner": 19590,
+      "player": 2123
+    },
+    {
+      "turn": 12,
+      "reply": "narrator",
+      "submit": 1796683284735,
+      "visible": 6752,
+      "usable": 9846,
+      "runner": 11977,
+      "player": 3881
+    },
+    {
+      "turn": 13,
+      "reply": "narrator",
+      "submit": 1796683301300,
+      "visible": 8236,
+      "usable": 17178,
+      "runner": 19311,
+      "player": 2363
+    },
+    {
+      "turn": 14,
+      "reply": "narrator",
+      "submit": 1796683324029,
+      "visible": 5444,
+      "usable": 13379,
+      "runner": 15519,
+      "player": 1263
+    },
+    {
+      "turn": 15,
+      "reply": "narrator",
+      "submit": 1796683345092,
+      "visible": 8523,
+      "usable": 19551,
+      "runner": 21454,
+      "player": 3344
+    },
+    {
+      "turn": 16,
+      "reply": "narrator",
+      "submit": 1796683371399,
+      "visible": 6054,
+      "usable": null,
+      "runner": 15121,
+      "player": 2459
+    }
+  ],
+  "host": {
+    "pageErrors": [],
+    "serverErrors": [],
+    "saveNotes": [
+      "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+    ],
+    "safeContinuations": 0
+  }
+}

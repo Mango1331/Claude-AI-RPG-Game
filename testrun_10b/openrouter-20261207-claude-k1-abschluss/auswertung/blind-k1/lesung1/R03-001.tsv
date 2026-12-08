@@ -1,0 +1,80 @@
+1	C	Alaric wählt den Schurken. Das Systempanel bestätigt Klasse, Basic Attack, AGI und PER 6 und verlangt die Wahl von genau zwei der sechs Grundfertigkeiten.
+2	C	Razor Cut und Piercing Thrust werden bestätigt. Das Abschlussblatt nennt Stufe 1, Dolch und leichte Rüstung angelegt, kleinen Beutel und 5 Silber; der erste Schritt in der Welt bleibt frei.
+3	WKp	Alaric geht nach Glassmere und fragt eine Passantin (Lampenmacherin) nach dem Weg; sie weist ihn zur Gildenhalle mit grünen Türen und Eberschädel. Er steht in der Halle vor Theke, zwei Schreiberinnen und Anschlagbrett, der Anschluss ist offen.
+4	Kph	Die grauhaarige Schreiberin erklärt die Anmeldung: Name, Unterschrift, einmalig 2 Silber, Novizenrang, Plakette, Messstein. Die Gebühr ist angeboten, aber noch nicht gezahlt.
+5	Khi	Alaric nennt seinen Namen und zahlt 2 Silber an die grauhaarige Schreiberin (Schublade). Der Messstein liest Rang F, er erhält eine dunkle Stahlplakette mit Registriernummer und den Hinweis, Aufträge an der Theke aktivieren zu lassen.
+6	K	Am Brett hängen fünf Novizenaufträge: Wölfe am Nordweg, Natter im Steindurchlass, alter Eber auf den Westfeldern, Glimmerdeep-Grotte nördlich der Stadt und eine Nachschau bei einer Köhlerhütte. Die Wahl bleibt frei.
+7	Kpi	Alaric bringt den Natternauftrag zur grauhaarigen Schreiberin, sie siegelt ihn aktiv und gibt den Zettel heraus (40 Kupfer, Durchlass unter dem Nordweg, Frist). Der Zettel ist ausdrücklich der Lohnnachweis.
+8	W	Alaric steckt den Zettel ein und geht durch das Nordtor zum Durchlass. Er findet die Senke mit Durchlass, Schilf, platt gedrücktem Schlick und einem Reiher am anderen Ufer.
+9	SJs	Er untersucht die Spuren am Durchlassrand. Ohne sichtbaren Wurf findet er Schleifspuren zweier Alter und dann die Natter selbst reglos im Flachwasser, ahnungslos, sechs Schritte unter ihm.
+10	Kt	Alaric zieht das Messer und will den Kopf treffen. Erzählt wird nur das Ziehen; der Stoß unterbleibt, weil noch sechs Schritte Ufer dazwischen liegen.
+11	WKt	Er will die sechs Schritte schleichen und zustechen. Das System fragt per CLARIFY, welche der beiden Handlungen gebucht werden soll; nichts wurde verbraucht.
+12	W	Alaric schleicht die sechs Schritte ans Wasser. Er steht nun auf Höhe der Natter, deren Kopf zwei Schritte entfernt liegt; die Antwort endet mit 'The strike was his to give'.
+13	Kt	Der Stich von dieser Stelle trifft nur Wasser, weil der Kopf zwei Schritte jenseits der Reichweite liegt. Die Natter bleibt ungestört, die Kopfrichtung wechselt dabei von flussab zu flussauf.
+14	WKt	Alaric will zwei Schritte ins Wasser waten und zustechen. Weder Waten noch Stich werden ausgeführt, die Antwort beschreibt nur das noch zu durchquerende Wasser, ohne Rückfrage.
+15	W	Er watet bis über die Natter, Wasser bis zum Oberschenkel. Die Natter rührt sich nicht, der Stich ist nun möglich.
+16	Kti	Der Messerstoß tötet die Natter; der Reiher fliegt davon. Haut und beide Giftzähne gehen in den Beutel, die Auftragsarbeit gilt als erledigt.
+17	Wi	Alaric sammelt Haut und Zähne, trocknet sich und kehrt zur Gilde zurück (er nennt sie 'Caelreth', erzählt wird Glassmere). Der Zettel zeigt READY, die grauhaarige Schreiberin sitzt an der Theke.
+18	Kphi	Er legt Zettel, Haut und Zähne vor. Die Schreiberin akzeptiert den Zettel als Nachweis, schiebt Haut und Zähne zurück, verweist auf einen Händler und zahlt 4 Silber an Alaric; der Rückweg wird dabei ein zweites Mal erzählt.
+19	K	Systembefehl '#assign DEX 3 WIL 2'. NOT APPLIED wegen unbekanntem Wert DEX, mit Gebrauchshinweis und 5 freien Punkten.
+20	K	Korrigierter Befehl '#assign AGI 3 WIL 2'. AGI steigt auf 9, WIL auf 7, keine freien Punkte mehr.
+21	Kp	Alaric fragt die Schreiberin nach passenden Aufträgen. Sie erläutert vier Zettel: Wölfe (vier Tiere, 80 Kupfer), Eber (zu stark für Stufe zwei), Glimmerdeep-Grotte nördlich in den Hügeln (60 Kupfer) und die Köhlerhütte der Krämerin Odlyn (50 Kupfer).
+22	Ki	Alaric nimmt den Wolfsauftrag, die Schreiberin siegelt ihn aktiv (80 Kupfer, vier Wölfe). Die Antwort schickt ihn danach ungefragt schon zum Nordtor hinaus bis an den Wegrand bei der Pferch.
+23	WJs	Er zieht den Nordweg hinauf und späht entlang der Mauer nach Spuren oder Riss. Der Aufbruch wird erneut erzählt, nichts wird gefunden, eine sichtbare ENGINE-Notiz sagt, es sei keine Suchprobe aufgelöst worden.
+24	WJs	Entlang der Mauer zur Pferch sucht er den Boden ab. Suchprobe Erfolg: Spuren von mindestens vier Wölfen, Losung, ein gerissenes Mutterschaf 40 Schritt von der Pferchecke und ein ahnungsloser Wolf daneben.
+25	Ss	Er wartet im Mauerschatten und zählt. Nur ein Wolf zeigt sich und legt sich fressend nieder; Notiz: Wolf A mittel entfernt, ahnungslos, Zählung 0 von 4.
+26	WKt	Er will nach dem Warten heranschleichen und zustechen. Nur das Warten und das Ziehen des Dolchs werden erzählt, Anschleichen und Stich bleiben laut Notiz unaufgelöst.
+27	WKt	Er schleicht die Senke entlang und will zustechen. Das Anschleichen bis auf zwei Schritte wird erzählt, der Stich laut Notiz nicht aufgelöst.
+28	Kt	Er richtet sich auf und stößt zu. Die Prosa endet mit 'The blade went down', die Notiz bucht aber keinen Angriff; Wolf A bleibt auf SHORT.
+29	KSts	Er hält den Dolch im Nacken und sucht das Gras nach dem Rudel ab. Die Klinge steckt nun im Hals, der Wolf schreit und tobt weiter; kein weiterer Wolf sichtbar, laut Notiz Suchprobe gescheitert, Zählung 0 von 4.
+30	Kt	Er will die Klinge herausreißen und erneut zustechen. Die Klinge sitzt fest, zugleich liegen angeblich zwei Schritte zwischen ihm und dem Wolf; der Angriff wird als nicht möglich erklärt.
+31	WKt	Er will die zwei Schritte schließen und erneut zustechen. CLARIFY fragt nach der Fertigkeit, nichts verbraucht.
+32	WKti	Mit ausdrücklichem ENGAGED und Basic Attack tötet er Wolf A; er hat einen Kratzer am Unterarm, Fell und Zahn liegen ohne Häuten im Beutel. Die Prosa zählt 'Two of four' und spricht von zwei weiteren Wölfen.
+33	WSJs	Er verbindet den Arm und pirscht den beiden übrigen Wölfen nach. Aufklärung gelingt: zwei Wölfe liegen 80 Schritt entfernt in einer Mulde, ein großer mit Winterfell und ein kleinerer.
+34	WKt	Er pirscht sich an den großen Wolf und will von hinten zustechen. Er kommt bis auf 20 Schritt, das Ohr des Wolfs dreht sich zu ihm, der Stich bleibt aus.
+35	Kt	Der Stich ist auf 20 Schritt nicht möglich und unterbleibt. Beide Wölfe sind nun aufmerksam und liegen auf LONG, kein Kampf.
+36	W	Alaric zieht sich rückwärts zum Hügel zurück. Die Wölfe bleiben liegen, der große heult einmal.
+37	W	Er geht zurück nach Glassmere und lässt die zwei lebenden Wölfe am Wegrand zurück; niemand begleitet ihn. Die Prosa lässt ihn 'nach Norden' heimgehen und beschreibt das Tor wie eine Erstankunft.
+38	WKph	Er fragt einen Passanten nach der Gilde. Eine Brotverkäuferin weist zu einer 'alten Krämerhalle' mit Glaslampen (abweichend von grüner Tür und Eberschädel) und nimmt ungefragt eine Münze für ein Stück Brot.
+39	WKp	In der Halle erkennt ihn die grauhaarige Schreiberin, bestätigt einen Wolf und vier als Ziel. Sie nennt Eber, eine Grotte nun 'zwei Tage westlich' und die Köhlerhütte.
+40	Ki	Alaric lässt sich den Eberauftrag geben; die Schreiberin trägt ein, siegelt und reicht den Zettel. Weg: Westtor, Treiberpfad, Rübenäcker.
+41	WKphi	Er fragt nach dem Fellkäufer und geht in die Seilergasse zum Gerber an der blauen Tür. Der Gerber bietet 6 Kupfer für den Wolfsbalg und 2 für Zähne, offen.
+42	Kh	Auf Nachfrage nennt der Gerber 8 Kupfer für Balg und Zähne zusammen. Noch nichts verkauft.
+43	Khi	Alaric verkauft Wolfsbalg und Zähne für 8 Kupfer an den Gerber. Auf die Eberfrage nennt dieser bis 10 Kupfer und will die Natternhaut sehen.
+44	Khi	Alaric gibt die Natternhaut zur Ansicht; Angebot 1 Silber für die Haut und 2 Kupfer für die Natternzähne. Noch offen.
+45	Khi	Er nimmt Haut und Zähne zusammen für 1 Silber 2 Kupfer an. Systempanel NOT EXECUTED (Planer fehlgeschlagen), nichts gebucht.
+46	Khi	Umformulierter Verkauf von Haut und Zähnen. Erneut NOT EXECUTED.
+47	Khi	Vereinfacht 'I sell the adder skin'. Die Haut geht für 1 Silber an den Gerber, Notiz: Münzen nun 8 Silber 8 Kupfer, die Zähne bleiben bei Alaric.
+48	KWJhis	Er verkauft die Natternzähne für 2 Kupfer und geht durchs Westtor zum zweiten Zauntritt. Auf den Rübenäckern findet er frische Eberspuren, Abdrücke und Scheuerstellen; Zählung Eber 0 von 1.
+49	WSJs	Er folgt der Fährte bis zur Dunkelheit, findet die Fluchtrichtung zur Obstgartenstraße und eine Suhle, und kehrt durchs Westtor zurück. Er landet in einem 'Gasthaus, das er kannte', obwohl keines eingeführt war.
+50	Kh	Er will ein Zimmer und schlafen. Die Wirtin nennt 2 Kupfer, 3 mit Abendessen; nichts gezahlt, kein Schlaf.
+51	Kh	Er nimmt Zimmer mit Essen für 3 Kupfer an. Die Wirtin hält die Hand hin, die Zahlung steht weiterhin aus.
+52	Kh	Er zahlt der Wirtin 3 Kupfer, isst und schläft. Morgen des zweiten Tages, Eber weiter 0 von 1.
+53	K	Systembefehl '#status': Stufe 2, XP 135/200, HP 80/85, STA 90/100, AGI 9, WIL 7.
+54	WKi	Er 'prüft die Karte' (die Prosa holt eine Pergamentkarte aus dem Beutel), fragt die Wirtin nach dem Weg und geht zum Nordwegrand zurück. Dort liegt das Mutterschaf, Wolfsauftrag 1 von 4.
+55	WKpt	Er will im Graben zu den Wölfen am Kadaver schleichen und zustechen. CLARIFY fragt nach der einen Handlung.
+56	WJp	Er schleicht durch den Graben bis zur Viehlücke, 20 Schritt vor dem Kadaver. Dort liegen die beiden Wölfe (der große und ein magerer), weitere sind nicht zu sehen; Entdeckung offen.
+57	WKpt	Er will den näheren Wolf anstürmen und stechen. Laut Notiz weder Sturm noch Stich gebucht, die Szene wird nur wiederholt.
+58	WKpt	Er will den mageren Wolf anstürmen und stechen. Systempanel: kein gültiges Ziel in der aktiven Szene, obwohl zwei Wölfe erzählt sind.
+59	WKpt	Er schließt die 20 Schritt zum Kadaver und stellt sich dem mageren Wolf. Beide Wölfe stehen ihm über dem Mutterschaf gegenüber, ohne Angriff.
+60	Kt	Er sticht Wolf A (nun der große graue). Der Wolf beißt ihn über dem Knie und in den Unterarm, der Dolch trifft unter die Schulter, der Wolf ist schwer verletzt.
+61	Kti	Er tötet den großen grauen Wolf. Der magere zögert seitlich, Balg und Zahn des Toten liegen bereits im Beutel.
+62	WKt	Er stürmt auf den mageren Wolf zu. Der Ansturm wird erzählt, der Stich hängt in der Schwebe.
+63	Kt	Er sticht 'Wolves B'. Der Stich geht ins Leere, weil eine halbe Schrittlänge fehlt; der Wolf springt.
+64	WKt	Mit ausdrücklichem Schließen auf ENGAGED trifft er den mageren Wolf tief in die Schulter und wird durch den Unterarm gebissen. Runde 2, beide bluten.
+65	Kt	Er tötet den mageren Wolf. Die Prosa nennt die Zählung 'einen kurz vor dem Ziel'.
+66	WKt	Er will den 'großen grauen Wolf, der im Gras liegt' angreifen, bevor er aufsteht (der Wolf war in 61 gestorben). Systempanel: kein gültiges Ziel.
+67	K	Systembefehl '#quest' zum Wolfsauftrag: aktiv, Ziel vier gebuchte Kills, Notizen der Schreiberin, aber keine Zählanzeige.
+68	Kt	Er will 'den näheren lebenden Wolf' mit dem Stiefel wecken und angreifen. Systempanel: kein gültiges Ziel.
+69	WSJs	Er zieht sich zur Pferch zurück und wartet auf das Rudel. Nach fast einer Stunde nähert sich ein vierter, ausgemergelter Wolf von der Straße.
+70	Kt	Er greift den vierten Wolf ('Wolves C') an und verwundet ihn zweimal schwer, wird aber zweimal ins Bein gebissen. Der Wolf steht schwankend auf ENGAGED.
+71	Kti	Er tötet den vierten Wolf; die Prosa zählt vier tote Wölfe und lässt Balg und Zähne von selbst in den 'magischen Beutel' gleiten. Der Zettel ist bereit.
+72	K	Systembefehl '#assign VIT 5': VIT 10, noch 5 freie Punkte.
+73	WKph	Er kehrt verwundet nach Glassmere zurück und gibt den Wolfsauftrag ab. Die grauhaarige Schreiberin zahlt 8 Silber an Alaric und verweist auf eine Heilerin in der Glasgasse.
+74	K	Systembefehl '#skills': Basic Attack P2, Razor Cut und Piercing Thrust P1, dazu ein Fertigkeitsangebot 'Guarded Riposte Step' zum Annehmen oder Ablehnen mit sichtbarer interner Kennung.
+75	K	Systembefehl '#skill Guarded Riposte Step'. Antwort: UNKNOWN SKILL.
+76	K	Identische Wiederholung. Erneut UNKNOWN SKILL.
+77	Kp	Er fragt die Schreiberin in der Welt, wie er das Angebot annehmen kann. Sie kennt kein 'System' und verweist auf Lehrer und Übung; die Annahme bleibt ungeklärt.
+78	WKph	Er geht zur Heilerin in der Glasgasse. Sie untersucht Oberschenkel und Unterarm und verlangt 6 Silber im Voraus.
+79	Kh	Er zahlt der Heilerin Maren 6 Silber, sie näht und brennt die Wunden aus. Fäden in acht Tagen für 3 Kupfer.
+80	Kpgi	Er fragt, ob er auf dem Hocker ruhen darf. Maren lehnt ab, empfiehlt das Gasthaus 'Cradle' und leiht ihm ihre Lampe für den Weg; die Nacht bleibt offen.

@@ -1,0 +1,11 @@
+import { loadChat } from '../helpers/movement_chain.js';
+import { foldChat } from '../../src/host.js';
+import { narratedEvent } from '../../src/v4/narration_evidence.js';
+const chat = loadChat(process.argv[2]);
+const x = Number(process.argv[3]);
+const s = foldChat(chat.slice(0, x + 1)).state;
+const id = 'npc.guild_clerk_brenholt';
+const e = s.entities[id];
+console.log('present', s.scene.present, 'at', s.scene.at, 'e.at', e?.at, 'desc0', e?.descriptors?.[0]);
+const prose = chat[x].mes;
+for (const sentence of String(prose).split(/[.!?\n]+/)) if (/\b(?:clerk|registrar|receptionist)\b/i.test(sentence)) console.log(JSON.stringify(sentence.trim()), narratedEvent(prose, sentence.trim()));

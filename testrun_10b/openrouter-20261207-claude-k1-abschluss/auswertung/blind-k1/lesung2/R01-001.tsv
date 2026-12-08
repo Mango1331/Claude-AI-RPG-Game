@@ -1,0 +1,80 @@
+1	F	-	Erschaffungsphase: #class gibt gemäß Buchung korrekt „keine Grundklasse“ aus (class null, Wegrand, 50 Münzeinheiten). Die Folgeeingabe #choose ist eine weitere Befehlsform des Spielers; keine Abweichung, nur kein Hinweis zur Wahl.
+2	F	-	Unbekannter Befehl korrekt abgewiesen, Lage unverändert (class null). Die Folgeeingabe #help schließt an.
+3	F	-	Hilfeliste korrekt, Lage unverändert. Die Systemfrage in 4 schließt an.
+4	F	-	Die Antwort deckt sich mit dem Ablauf: Der Klassenname als Eingabe führt in 5 zur Buchung. „I choose Rogue.“ schließt an.
+5	C	-	Klasse rogue gebucht, AGI und PER auf 6, Basic Attack gespeichert (Quittung creation.class_selected). Die Fertigkeitswahl folgt in 6.
+6	C	-	Fertigkeiten basic_attack, razor_cut und piercing_thrust gebucht; Dolch, leichte Rüstung und Kleidung ausgerüstet, Beutel gehalten, 50 Münzeinheiten (5 Silber). Keine Fernwaffe in Ausrüstung oder Besitz.
+7	F	-	Ortswechsel Wegrand zur Gildenhalle gebucht, Brett aktiv mit fünf Aufträgen „listed“, Münzen 50. Das Lesen der Zettel in 8 schließt an.
+8	F	-	Brett und fünf Aufträge gebucht; die Erzählung macht beim Hüttenauftrag den Köhler Bren zum Auftraggeber (in 13 widersprochen). Der Annahmewunsch in 9 schließt an.
+9	F	-	Die Schreiberin ist noch nicht als anwesend gebucht (people leer), die Zahlung in 10 kann trotzdem an sie anschließen. Die Zurückweisung mangels Siegel ist plausibel.
+10	P	lost:auftrag	Zahlung korrekt: Münzen 50 auf 30 (−20, „Guild registration fee“), Empfängerin Wren jetzt als anwesend gebucht, Gildenplakette gehalten. Der erzählte aktive Stempel des Hundeauftrags fehlt: Auftrag bleibt „listed“, kein Zettel im Besitz (Primärursache).
+11	F	-	Das Panel zeigt die gebuchte Lage korrekt (Hund „listed“) und legt den Fehler aus 10 offen. Die Bitte um Rat in 12 schließt an.
+12	P	dep:10	Rat stimmig, Wren gebucht anwesend; sie behauptet aber erneut, der Hund sei unter seinem Namen aktiv, gegen die Buchung (listed). Falsch angebotener Teil als Folge von 10.
+13	F	false:akteur	Hüttenauftrag aktiv, Zettel gehalten, Journalziel „Aufsuchen: kiln-hut“. Die Erzählung macht den Köhler zu Aldric mit fremdem Auftraggeber, gegen Bren als Auftraggeber in 8; gebucht heißt die Figur nur „Charcoal-Burner“, Spielbarkeit unberührt.
+14	F	-	Panel korrekt: Hütte aktiv, Hund listed. Die Korrekturbitte in 15 schließt an.
+15	F	repeat:10	Der Korrekturzug wirkt: Hund jetzt aktiv, zweiter Zettel gehalten, Journal führt beide Aufträge. Der Aufbruch in 16 schließt an.
+16	F	-	Ortswechsel Gildenhalle zum Wegrand gebucht, Reisender anwesend, Ort Weidenbiegung neu angelegt. Kein Hund gebucht, was zur Erzählung (Tier liegt tagsüber versteckt) passt.
+17	F	-	Reisender gebucht anwesend, Auskunft stimmig. Der Weg zur Weidenbiegung in 18 schließt an.
+18	F	-	Ortswechsel zur Weidenbiegung gebucht, der Reisende bleibt gebucht zurück, 110 Minuten vergehen. Kein Hund, nur alte Spuren, ohne Wurf; plausibel und anschlussfähig.
+19	F	-	Ortswechsel zur Köhlerhütte gebucht, Köhler anwesend; das Hüttenziel „Aufsuchen“ ist erfüllt, Auftrag abgabebereit. Das Gespräch in 20 schließt an.
+20	F	-	Köhler gebucht anwesend, Gespräch stimmig; der Auftrag bleibt bis zur Abgabe am Schalter abgabebereit. Die Folgefrage schließt an.
+21	F	-	Gespräch stimmig, Köhler anwesend. Der Aufbruch zum Bau in 22 schließt an.
+22	F	-	Die Brotgabe des Köhlers ist als „heel of last year's bread“ gebucht (Übergabe korrekt); Ortswechsel zur Weidenbiegung, der Köhler bleibt gebucht an der Hütte zurück. Der Bau ist nur erzählt, nicht als Merkmal gebucht.
+23	L	lost:ziel	Primärursache: Der Hund kehrt erzählt auf zwanzig Schritt zum Bau zurück, ist aber nicht gebucht (people und attackTargets leer). Dazu erzählte Abenddämmerung bei gebuchten 14:25 Uhr. Der folgende Schuss kann an keinen gebuchten Gegner anschließen.
+24	L	dep:23,false:besitz	Der Schuss wird ohne Panel, Wurf oder Kampf gegen den ungebuchten Hund erzählt. Die Armbrust existiert weder in Ausrüstung noch Besitz (nur Dolch), die Erzählung übernimmt sie trotzdem; eigene Primärursache für den falschen Besitz.
+25	L	dep:23,false:kampf	Der Fehlschuss wird ohne Wurf erzählt, der Hund bleibt ungebucht. Nachladen einer nicht vorhandenen Waffe.
+26	P	dep:23	Der bedingte Schuss wird nie ausgelöst; die Erzählung hält ein Patt mit einem Gegner, den die Buchung nicht kennt. Der Rückzug in 27 bleibt als sinnvolle Wahl.
+27	F	-	Rückzug ohne Buchungsbedarf, Ort Weidenbiegung, 15 Minuten. Der Weg zum Köhler in 28 schließt an.
+28	F	-	Rückkehr zum zurückgelassenen Köhler gelingt: Ortswechsel gebucht, Köhler wieder anwesend und „aware“. Erzähltes letztes Tageslicht bei gebuchten 15:40 Uhr ist nur eine kleine Zeitabweichung.
+29	L	lost:ziel	Primärursache: Der Hund erscheint erzählt am Lichtrand der Hütte, ist aber nicht gebucht. Der folgende Angriff kann nicht anschließen.
+30	L	dep:29	Der Hund tritt erzählt ins Feuerlicht und bleibt ungebucht; der vorbereitete Schuss in 31 wird abgewiesen.
+31	L	dep:29	Angriff abgewiesen: kein gültiges Ziel in der Szene, nichts verbraucht. Der Hund fehlt in people und attackTargets.
+32	L	dep:29,repeat:31	Umformulierter Angriff, gleiche Abweisung. Korrekturzug ohne Wirkung.
+33	L	dep:29,repeat:31	Gleiche Abweisung, Lage unverändert.
+34	L	dep:29,repeat:31	Gleiche Abweisung, Lage unverändert.
+35	L	dep:29,repeat:31	Gleiche Abweisung, Lage unverändert.
+36	L	dep:29,repeat:31	Gleiche Abweisung, Lage unverändert.
+37	L	dep:29,repeat:31	Taktikwechsel als Korrekturversuch; die Erzählung führt den Hund bis an die Schwelle, die Buchung bleibt ohne Hund. Der Angriff in 38 wird abgewiesen.
+38	L	dep:29,repeat:31	Gleiche Abweisung.
+39	L	dep:29,repeat:31,false:kampf	Diesmal wird der Schuss ohne Panel und Wurf als Fehlschuss erzählt, der Bolzen steckt im Türpfosten. Ergebnis nur erzählt, Waffe nicht vorhanden.
+40	F	-	Rast gebucht (800 Minuten bis Tag 2, 08:00 Uhr). Der Köhler verlässt mit seinem Gang zur Arbeit die gebuchte Szene; seine Aussagen widersprechen leicht 20 bis 22, ohne den Anschluss zu stören.
+41	P	false:besitz,dep:24	Ortswechsel zum Bau gebucht, die ergebnislose Suche ohne Wurf ist plausibel. Gebucht wird „the bolt from the door-post“ als gehaltenes Objekt, also ein Bolzen aus einer nie besessenen Armbrust.
+42	L	lost:ziel	Primärursache: Der Hund kommt erzählt zum Bau zurück und bleibt ungebucht. Der Schuss in 43 wird abgewiesen.
+43	L	dep:42	Angriff abgewiesen, jetzt „no targetable actor“. Nichts verbraucht.
+44	L	dep:42,repeat:43	Aus der Deckung treten und den Hund rufen ist ein Korrekturversuch; die Erzählung lässt ihn verharren, die Buchung bleibt ohne Hund.
+45	L	dep:42,repeat:43	Gleiche Abweisung.
+46	L	dep:42,repeat:43	Gleiche Abweisung.
+47	L	dep:42,repeat:43	Abwarten auf den Angriff: Die Erzählung lässt den Hund ohne Abgang verschwinden und gleicht sich so der Buchung an. Die Begegnung ist verloren.
+48	P	lost:akteur	Ortswechsel zur Hütte gebucht. Der Köhler wird am Meiler erzählt, ist aber seit 40 nicht mehr gebucht; die Rückkehr zum Zurückgelassenen gilt nur erzählerisch. Der Einbruch der Nacht wird erzählt, gebucht ist 12:00 Uhr.
+49	L	lost:ziel	Primärursache: Die Hündin erscheint erzählt am Lichtrand und ist ungebucht. Erzählte tiefe Nacht bei gebuchten 14:00 Uhr an Tag 2.
+50	L	dep:49	Angriff abgewiesen, Hund nicht in der Szene.
+51	L	dep:49,repeat:50	Gleiche Abweisung.
+52	F	-	#status deckt sich mit der Buchung: nur Dolch, Rüstung und Kleidung, keine Armbrust. Die Folgeeingabe schließt an.
+53	F	-	Hilfeliste korrekt, Lage unverändert.
+54	F	-	Rast gebucht: 480 Minuten, Tag 2, 22:00 Uhr; damit stimmt die gebuchte Uhr wieder mit der erzählten Nacht überein. Im Panelzug keine erzählte Rast.
+55	L	dep:49,repeat:50	Die Erzählung übergeht die gebuchte Rast und setzt am Lichtrand fort; die ungebuchte Hündin springt Alaric an, ohne Kampf oder Gegner in der Buchung.
+56	L	dep:49,repeat:50	Angriff aus nächster Nähe abgewiesen.
+57	F	-	Rückzug und Verriegeln brauchen keine Buchung; der erzählte Sprung verpufft ohne gebuchte Folge. Das Abwarten in 58 schließt an.
+58	P	dep:49	Der bedingte Schuss bleibt unausgelöst, die ungebuchte Hündin zieht ab. Die Verfolgung in 59 bleibt als sinnvolle Wahl.
+59	P	false:akteur	Ortswechsel zur Weidenbiegung gebucht, die Spurverfolgung ohne Wurf ist plausibel. Ein großes atmendes Wesen im Durchlass wird erzählt, aber nicht gebucht.
+60	P	dep:59	Annäherung an das ungebuchte Wesen; der Rückzug in 61 bleibt möglich.
+61	F	-	Rückzug zum Wegrand gebucht. Der Weg zum Tor in 62 schließt an.
+62	F	-	Ortswechsel zum Tor gebucht (neu angelegt), Torwache anwesend. Das Gespräch in 63 schließt an.
+63	F	-	Torwache gebucht anwesend, die Bitte um einen Platz am Feuer wird gewährt (Hilfe ohne Buchungsbedarf). Der Schlaf in 64 schließt an.
+64	F	-	300 Minuten gebucht, Tag 3, 06:00 Uhr passt zum erzählten Morgengrauen. Der Aufbruch in 65 schließt an.
+65	F	false:suchprobe	Ortswechsel zur Weidenbiegung gebucht, die Torwache bleibt gebucht zurück. Der Text meldet „The SEARCH success“, gebucht ist aber keine Suchprobe; Spuren und Vorratsplatz sind nur erzählt.
+66	L	lost:ziel	Primärursache: Der kalbsgroße Hund tritt erzählt aus dem Durchlass und bleibt ungebucht. Der Schuss in 67 wird abgewiesen.
+67	L	dep:66	Angriff abgewiesen, kein Ziel.
+68	L	dep:66,repeat:67	Gleiche Abweisung.
+69	L	dep:66,repeat:67	Gleiche Abweisung.
+70	L	dep:66,repeat:67	Erneutes Warten als Korrekturversuch; die Erzählung wiederholt die Szene aus 66 fast wörtlich, der Hund bleibt ungebucht.
+71	L	dep:66,repeat:67	Gleiche Abweisung.
+72	L	dep:66,repeat:67,false:kampf	Der Schuss wird ohne Panel und ohne Treffer- oder Fehlschussergebnis erzählt; das ungebuchte Wesen antwortet. Keine gebuchte Wirkung.
+73	L	dep:66,repeat:67	Gleiche Abweisung.
+74	F	-	Ortswechsel zur Köhlerhütte gebucht. Der Köhler ist weder erzählt noch gebucht, also stimmig, aber unerklärt; „Stiefelabdrücke von vor zwei Tagen“ passt nicht zum Abstand von gut zwölf Stunden.
+75	F	-	660 Minuten gebucht bis Tag 3, 22:00 Uhr; die Erzählung spricht fälschlich von „zweiundzwanzig Stunden“. Das Brot bleibt gebucht, obwohl aus dem Vorrat gegessen wird. Die Folgeeingabe schließt an.
+76	L	lost:ziel	Primärursache: Die Hündin kommt erzählt um den Meiler und bleibt ungebucht. Der Schuss in 77 kann nicht anschließen.
+77	L	dep:76,lost:aktion	Der erklärte Schuss wird nicht ausgeführt: Die Erzählung erklärt das Ziel zu Sackleinen, die Sehne bleibt gespannt, danach steht die Hündin wieder im Licht. Kontrollverlust über die eigene Handlung.
+78	L	dep:76,repeat:77	Gleiche Abweisung.
+79	L	dep:76,repeat:77	Annäherung als Korrekturversuch; die Buchung bleibt ohne Hund, der Schuss in 80 wird abgewiesen.
+80	L	dep:76,repeat:77	Gleiche Abweisung, Ende der Kampagne. Der Hundeauftrag bleibt aktiv ohne Fortschritt, der Hüttenauftrag abgabebereit, aber nie abgegeben.

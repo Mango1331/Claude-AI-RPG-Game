@@ -1,0 +1,80 @@
+1	C	Alaric wählt den Magier. Das Erschaffungspanel bestätigt Klasse, Werte und Grundangriff und bietet sechs Fertigkeiten an, von denen genau zwei zu wählen sind.
+2	C	Alaric nimmt Arcane Bolt und Arcane Ward. Das Abschlussblatt bestätigt beides auf P1, Anfängerstab und leichte Roben ausgerüstet, einen kleinen Beutel und fünf Silber; der erste Schritt bleibt frei.
+3	W	Alaric geht nach Glassmere hinein und sucht die Gilde. Er findet die Halle ohne Umweg, das Brett mit fünf frischen Aushängen und eine wartende Schreiberin; die Szene ist frei fortsetzbar.
+4	Kp	Er fragt die Schreiberin nach Registrierung und Anfängeraufträgen. Sie nennt zwei Silber Gebühr, Novizenrang und verweist auf das Brett; die Zahlung bleibt offen.
+5	Khi	Alaric zahlt zwei Silber an die Schreiberin (Empfängerin: Gildenschreiberin, Geld in die Schublade). Er wird registriert, der Stein misst Rang F, er erhält eine gestempelte Stahlplakette mit Name und Nummer.
+6	Kp	Er lässt den Aushang zum streunenden Hund am Südrand aktivieren. Die Schreiberin trägt ihn ein, nennt dreißig Kupfer Lohn an der Theke und gibt einen Auftragszettel mit leerem Siegel.
+7	KW	Er fragt nach dem schnellsten Weg und geht zum Südtor hinaus bis zum Straßenrand. Dort liegen ein totes Huhn und frische große Hundespuren, die zum Waldrand führen.
+8	WSJs	Er folgt den Spuren in den Wald. Die Anreise wird dabei nochmals erzählt (Motivwiederholung), dann steht der verwilderte Hund dreißig Schritt entfernt im Haselgebüsch und hustet warnend; Suche erfolgreich.
+9	Kt	Er will Flame Lance wirken, die er nicht gewählt hat. Die Erzählung lehnt plausibel ab (der Zauber gehört ihm nicht), der Hund wird angriffslustiger; Szene bleibt offen.
+10	K	Systembefehl #skills. Das Panel listet Basic Attack, Arcane Bolt und Arcane Ward, alle P1 mit 0/50 PP.
+11	Kt	Arcane Bolt auf den Hund. Die Erzählung verweigert wegen Reichweite (Bolt etwa zwanzig Schritt, Abstand dreißig), nennt im selben Absatz aber schon zwanzig Schritt Abstand; der Zauber bleibt ungewirkt.
+12	WKti	Er geht auf den Hund zu und wirkt Arcane Bolt in Reichweite. Der Hund greift an und stirbt am Bolt; Fell und drei Fänge landen ohne Häuten im Beutel, die Rückkehr zur Gilde wird angeboten.
+13	WKph	Er kehrt zur Gildenhalle zurück und gibt den Hundeauftrag ab. Das Siegel zeigt READY, die Schreiberin zahlt dreißig Kupfer an Alaric, umständlich als drei Silber gerechnet (Zahlungsempfänger: Alaric).
+14	K	Systembefehl #assign INT 3 WIL 2. Das Panel bucht INT 9 und WIL 8, keine freien Punkte mehr.
+15	Kp	Er liest das Brett und fragt nach Novizenarbeit. Die Schreiberin nennt Wolfskeulung (vier Wölfe, achtzig Kupfer), Keiler über seinem Niveau, Glimmerdeep-Grotte (sechzig Kupfer) und Sennas Zinnbecher (siebzig Kupfer); Senna heißt hier Seilmacherin.
+16	Kp	Er nimmt Sennas Zinnbecher-Auftrag. Die Schreiberin aktiviert ihn, beschreibt den Weg zur Brennhütte auf der bewaldeten Anhöhe hinter den Köhlermeilern und rät zu gründlicher Suche.
+17	WK	Er geht zur Brennhütte und versucht die Tür. Weg und Hütte werden stimmig erzählt, die Tür ist durch Nässe verklemmt; mehrere Wege bleiben offen.
+18	K	Er tritt gegen die untere Planke. Die Tür hält, drinnen fällt etwas klappernd um; nachvollziehbarer Misserfolg mit weiteren Optionen.
+19	K	Er hebelt mit einem Holzscheit am oberen Spalt. Der Hebel bricht, die Tür sitzt fester; Erzählung nennt Feuer oder Abhobeln als Möglichkeiten.
+20	K	Systembefehl #skills. Arcane Bolt steht nun auf 18/50 PP, sonst unverändert.
+21	Ki	Er schabt mit einem Messer die gequollene Unterkante ab. Messer und später Feuerstein waren im Startbesitz nicht genannt; der Versuch scheitert, die Klinge wird stumpf.
+22	Ki	Er zündet die Späne mit Feuerstein an, um die Planken zu trocknen. Die Tür öffnet sich mit verkohlter Unterkante, drinnen liegt ein kleines Metallding; unten am Hang streiten ein Mann in Färberschürze und eine dünne Frau.
+23	WKi	Er tritt ein und hebt das Metallding auf. Es ist ein kleiner verbeulter Zinnbecher mit Blattgravur und Kordelgriff, ausdrücklich als der gesuchte Gegenstand gefunden; die Stimmen nähern sich.
+24	Ki	Er hebt Sennas Zinnbecher auf, obwohl er ihn laut voriger Antwort schon in der Hand hält (wohl Absicherung). Der Becher kommt in den Beutel, der Mann und die Frau entdecken ihn in der Hütte.
+25	Kpi	Er zeigt den Becher vor und erklärt den Gildenauftrag. Die Frau erkennt Sennas Becher, der Mann heißt Harn, die Frau wird als Tess angedeutet; Harn akzeptiert die Rückgabe über die Halle.
+26	KWpgh	Er verabschiedet sich und trägt den Becher zur Gildenhalle; Harn und Tess bleiben an der Hütte zurück. In der Halle wartet die ältere Senna und nimmt den Becher, dann nimmt ihn auch die Schreiberin und zahlt sieben Silber an Alaric (Empfang unklar doppelt: Senna und Theke).
+27	K	Er schreibt #assign INT 3 WIL 2 in eine Erzähleingabe. Es erscheint kein Systempanel, die Zuweisung wird nicht ausgeführt; Senna dankt und lädt ihn ins Färberhaus ein.
+28	Kp	Er nimmt die Einladung an und fragt nach dem Wolfsrudel. Die Schreiberin nennt jetzt acht Silber je Wolf (zuvor achtzig Kupfer für vier), Treiber melden einen Schafkadaver am dritten Meilenstein.
+29	Kp	Er nimmt den Wolfsauftrag an. Er wird aktiv gesetzt, acht Silber pro Kopf; Senna gibt Ratschläge und erinnert ans Färberhaus.
+30	WKh	Vor dem Aufbruch geht er auf den Markt nach Reiseproviant und Ausrüstung. Brot, Wurst, Käse und Roben sowie Stäbe werden mit konkreten Preisen angeboten.
+31	Kh	Er kauft je zwei Brote, Würste und Käse für zwölf Kupfer. Bäckerin und Wurstfrau haben nur je eines und erhalten ein bzw. zwei Kupfer (Empfänger: Bäckerin, Wurstfrau); der Käse für fünf Kupfer bleibt als Angebot offen.
+32	Kh	Er kauft die zwei Käselaibe für fünf Kupfer. Die Käsefrau nimmt die Münzen und übergibt die Laibe in Tuch (Empfängerin: Käsefrau).
+33	KhWi	Er kauft die einfache Robe für achtundvierzig Kupfer und zieht sie an, dann geht er zum Nordtor hinaus. Empfänger ist der Waffenhändler; die alten Kleider trägt er unter dem Arm, am dritten Meilenstein liegt der Schafkadaver.
+34	SJs	Er untersucht Kadaver und Spuren und geht weiter. Die Suche bleibt ergebnislos (Regen hat alles verwischt); er hört ein Klopfen und sieht einen Wildpfad nach Osten.
+35	WJs	Er folgt dem Wildpfad zum Klopfen. Er findet einen Wolf, der auf einer Lichtung einen Knochen zerschlägt und ihn nicht bemerkt; Jagdsuche erfolgreich.
+36	KJt	Arcane Bolt auf den abgelenkten Wolf. Der Wolf stirbt, Alaric steigt eine Stufe auf, Fell und zwei Fänge sind bereits im Beutel.
+37	K	Systembefehl #assign WIL 2 INT 2 VIT 1. Das Panel bucht WIL 10, INT 11, VIT 6 und meldet noch fünf freie Punkte.
+38	WJs	Er will vom Platz weiter den Wildpfad entlang nach Wölfen suchen. Die Erzählung dreht ihn um und führt ihn über die Straße ganz zurück nach Glassmere bis vor das Färberhaus; die gewählte Richtung geht verloren, Jagdsuche fällt aus.
+39	Kp	Er ruft am Färberhaus nach Senna. Harn öffnet, erklärt, dass es sein Haus ist und Senna heute am Webstuhl ist; Einladung zum Warten.
+40	Kpi	Er behauptet gegen die eigene Geschichte, nie in der Hütte gewesen zu sein, und meldet einen erlegten Wolf. Harn nennt die Frau nun Marda, eine Sechzehnjährige (zuvor Tess), und berichtet neun verlorene Schafe.
+41	Kpi	Er bestreitet gegenüber Marda, mit dem Becher in der Hütte gestanden zu haben. Die Erzählung gibt nach, Marda wird unsicher und nimmt die Beobachtung halb zurück; die Identität der Frau bleibt verschoben.
+42	Kp	Er fragt nach weiteren Auffälligkeiten an den Wegen. Harn und Marda nennen ein Feuer am Walk, zerschnittene Netze am dritten Zauntritt und eine graue verhüllte Frau.
+43	WKp	Er geht zur Gildenhalle und meldet die neun Schafe. Die Schreiberin vermerkt es zum Keulungsauftrag, das Brett zeigt Keiler und Grotte.
+44	WJ	Er geht wieder nach Norden zum Pine Walk. Die Reise dauert bis zur Dämmerung, er steht am Waldrand.
+45	WSJs	Er geht in den Wald und sucht Wolfszeichen. Am Weg nichts, abseits frische Spuren von mindestens drei Wölfen nach Süden und ein abgenagter Holzschaft; Suche teilweise erfolgreich.
+46	Wh	Er lässt die Spur liegen und kehrt zur Unterkunftssuche nach Glassmere zurück. Er findet den Copper Kettle, die Wirtin nennt zwei Kupfer Zimmer und eins Abendessen.
+47	Kh	Er nimmt Zimmer und Essen für drei Kupfer. Die Wirtin nimmt zwei Kupfer und verlangt das dritte nach dem Servieren (Empfängerin: Wirtin).
+48	Kh	Er zahlt das Kupfer fürs Essen und isst. Wirtin erhält die Münze, Zimmer oben zweite Tür; ein Ankömmling tritt ein.
+49	K	Er isst auf und schläft bis zum Morgen. Nächtliche Geräusche, am Morgen bietet die Wirtin Brot mit Schmalz an.
+50	Khp	Er kauft Brot mit Schmalz für ein Kupfer und fragt nach den Nachtgeräuschen. Wirtin erhält das Kupfer und erzählt vom Treiber Cul.
+51	WJs	Er geht zum Nordtor hinaus zur Wolfsjagd. Unterwegs eine Steinmarke mit Stiefelspur, im Wald Wollreste und frische Spuren zweier Wölfe, einer größer.
+52	WJs	Er folgt den Spuren. Ein Jährling frisst vierzig Schritt unter ihm an einem Schaf, die großen Spuren laufen weiter nach Norden; Jagdsuche erfolgreich.
+53	Kt	Er wirkt wieder Flame Lance. Plausible Ablehnung, der Jährling frisst weiter.
+54	K	Systembefehl #skills. Arcane Bolt steht auf 36/50 PP.
+55	Kt	Arcane Bolt auf den Jährling. Die Erzählung lässt den Zauber wegen vierzig Schritt Abstand verpuffen; Annäherung wird nahegelegt.
+56	WKt	Er schleicht in die Mulde auf mittlere Reichweite und will dann zaubern. Die Erzählung hält ihn auf dem Hang fest, die Mulde sei tiefer, der Abstand bleibe vierzig Schritt; Wiederholungsversuch.
+57	WKt	Er geht offen hinunter bis in Reichweite und zaubert. Die Erzählung verweigert die Bewegung ausdrücklich (seine Füße blieben stehen); zweiter Korrekturversuch ohne Wirkung.
+58	Kt	Arcane Bolt erneut. Jetzt trifft der Bolt vom selben Standort und tötet den Jährling, Fell und Fänge sind im Beutel; die Reichweitenbegründung der drei vorigen Züge fällt damit weg.
+59	Wp	Er kehrt im Dunkeln nach Glassmere zu Harns Lager zurück (vom Spieler benannt). Erzählung legt ein Lager hinter dem Färberhaus an, Harn schläft, eine Decke liegt bereit; Laternen auf dem See.
+60	Kg	Er nimmt die gefaltete Decke und schläft. Am Morgen ist er erholt, Harn verweist ihn zur Gilde.
+61	WKp	Er sagt Harn Bescheid und geht zur Gilde. Die Schreiberin erkennt den Pine-Walk-Zettel und bittet ihn heran.
+62	Kph	Er meldet zwei erlegte Jährlinge und will die Kills abrechnen. Die Schreiberin sagt, das Siegel zeige nur einen Jährling, der Auftrag laute auf vier und zahle nur am Ende (widerspricht acht Silber je Kopf); keine Zahlung.
+63	Kp	Er beschreibt den großen Wolf und nimmt den Zettel für drei weitere. Die Schreiberin vermerkt die Größe und gibt Rat.
+64	Kp	Er fragt nach dem schnellsten Weg zum Pine Walk. Sie beschreibt Treibertor, Gerbereiteiche und linke Gabelung.
+65	W	Er folgt dem Weg über Treibertor und Gerberei zur Gabelung. Alles erscheint wie beschrieben, Wasser am Brunnen.
+66	WSJs	Er folgt links den Hürden und sucht frische Wolfsspuren. Suche ergebnislos (nur Fuchs, Hase), ein alter Schäfer mit fünf Schafen kommt entgegen.
+67	Kp	Er fragt den Schäfer nach dem dritten Meilenstein und Spuren. Der Schäfer beschreibt die Ulme, Spuren entlang der Hürden und zerschnittene Netze Berrins.
+68	WSJs	Er geht über den Zauntritt nach Norden zur Ulme. Er findet zerschnittene Netze, die Rissstelle und dann ein Rudel von vier Wölfen auf sechzig Schritt; Jagdsuche erfolgreich, aber Überzahl.
+69	Wt	Er weicht langsam zur Mauerlücke zurück. Die Wölfe folgen nicht, beobachten ihn nur; Rückzug gelingt.
+70	W	Er geht hinter der Mauer südwärts zurück. Die Erzählung zählt hier nur einen erlegten Wolf (eins von vier) und nennt achtzig Kupfer, obwohl zwei Wölfe erzählt getötet wurden.
+71	WKp	Er will über den Treiberweg zur Gilde, um einen Wolf und drei offene sowie Rudel und Netze zu melden. Die Brücke ist eingestürzt, ein Müllerknecht schickt ihn über die Hügelstraße; erzählter Umweg.
+72	Wi	Er folgt dem Umweg über die Hügelstraße bei den Brennöfen. Die alte Brennhütte steht jetzt bei Kalköfen und Steinbruch und ist abgebrannt (Lage gegenüber Zug 16/17 verschoben).
+73	SWsi	Er untersucht die verbrannte Hütte und geht weiter zur Gilde. Ergebnis: Feuer zwei Tage alt, Tür von außen verpflockt, Fetzen grauer Wolle eingesteckt, Stiefelabdruck; Ankunft an der Theke.
+74	Kp	Er meldet einen Wolf, Rudel von vier, zerschnittene Netze und die verpflockte Hütte. Die Schreiberin notiert, erinnert an Sennas Becher und sieht ein Muster, Auftrag bleibt offen.
+75	Kpi	Er lässt sich die neuen Aushänge vorlesen. Dabei: drei Straßenhunde (45 Kupfer), Keiler (150), Grotte jetzt 95 statt 60 Kupfer und ein Hauptbuch von Mira Senna, nun pensionierte Töpferin, aus der verbrannten Hütte (60 Kupfer).
+76	Kpi	Er nimmt den Hauptbuch-Auftrag. Aktiviert; das Buch soll im Brotofen hinter dem Brennofen in Leinen liegen.
+77	WSsi	Er geht zurück zur Hütte (jetzt durch Kiefern) und durchsucht den Brotofen. Suche zweimal ergebnislos: kein Tuch, kein Buch, nur Asche; jemand hackt unten Holz.
+78	WKp	Er geht zum Holzhacker und fragt nach Passanten. Der Mann sah den Brand, aber keinen Täter, und heute einen dunkel gekleideten Fußgänger bergauf, der nicht zurückkam.
+79	KWpg	Er bittet den Holzhacker, mit zur Hütte zu kommen. Der Mann kommt mit, der Hund bleibt zurück; an der Hütte bleibt er am Rand stehen und hält Wache.
+80	Ss	Er durchsucht Hütteninneres, Asche und Rückwand nach frischen Spuren. Die Erzählung beschreibt stattdessen Hof, Zaun und Schuppen beim Holzhacker, der vom Hackklotz zusieht; Ergebnis leer, Ort der Suche verrutscht.

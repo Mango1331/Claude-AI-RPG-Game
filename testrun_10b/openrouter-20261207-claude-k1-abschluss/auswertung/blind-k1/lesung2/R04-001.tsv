@@ -1,0 +1,80 @@
+1	C	-	Klasse mage gebucht, Grundangriff vorhanden, INT/WIL 6, Beutel und fünfzig Kupfer. Die angebotene Fertigkeitswahl wird in Zug 2 genutzt.
+2	C	-	Arcane Bolt und Arcane Ward treten zu Basic Attack, Stab und Roben sind ausgerüstet, Münzen weiter fünfzig Kupfer. Als Nächstes geht Alaric nach Glassmere.
+3	F	-	Wechsel Wegrand -> Gildenhalle gebucht, Brett mit genau den fünf erzählten Aushängen als listed. Folgeeingabe an die Schreiberin schließt an.
+4	F	-	Schreiberin tritt gebucht ein (Gespräch, Handel). Die genannte Gebühr wird im nächsten Zug gezahlt.
+5	F	-	Minus zwanzig Kupfer mit Grund Registrierungsgebühr, Gildenplakette im Besitz. Empfängerin Schreiberin stimmt mit der Erzählung.
+6	F	-	Hundeauftrag active, Auftragszettel im Besitz. Folgefrage nach dem Weg schließt an.
+7	P	false:ort	Erzählt ist der Marsch zum Südrand mit Hundespuren, gebucht bleibt Alaric in der Gildenhalle mit anwesender Schreiberin, Uhr unverändert. Zug 8 holt den Ortswechsel nach und erzählt die Anreise dabei ein zweites Mal.
+8	F	-	Wechsel zum Wegrand, Feral Dog A auf LONG mit Teildeckung gebucht. Die Spurensuche führt erzählt wie gebucht zum Hund.
+9	F	-	Flame Lance ist nicht unter den gebuchten Fertigkeiten, die Ablehnung ist korrekt. Lage unverändert, Spieler prüft mit #skills nach.
+10	F	-	Panel entspricht den drei gebuchten Fertigkeiten. Folgeangriff mit Arcane Bolt ist zulässig.
+11	F	-	Hund steht bei LONG, die Reichweitenablehnung passt; nach der Antwort ist er auf MEDIUM gebucht, was zur erzählten Annäherung auf zwanzig Schritt passt. Folgezug (heranrücken und zaubern) schließt an.
+12	F	-	Hund tot, Fell und drei Fänge im Besitz, Auftrag gilt als turn-in-bereit. Rückweg zur Gilde ist möglich.
+13	F	-	Wechsel zur Halle, Auftrag completed, plus dreißig Kupfer an Alaric (Erzählung: dreißig Kupfer gleich drei Silber), Stufe 2 mit fünf freien Punkten. Die Schreiberin spricht, ist aber erst ab Zug 16 als anwesend gebucht.
+14	F	-	INT 9 und WIL 8 gebucht, freie Punkte 0. Panel und Lage stimmen.
+15	F	-	Brettauskunft entspricht den vier verbliebenen listed-Aufträgen. Schreiberin nicht als anwesend gebucht, die Annahme im nächsten Zug gelingt dennoch.
+16	F	-	Zinnbecherauftrag active, Zettel im Besitz, Ziele Hütte aufsuchen und Becher bergen. Aufbruch schließt an.
+17	F	-	Wechsel zu Sennas alter Brennhütte, Hindernis verklemmte Tür active, Ziel Hütte aufsuchen erledigt. Weitere Türversuche sind offen.
+18	F	-	Tür bleibt active, erzählter Fehlschlag stimmt. Nächster Versuch schließt an.
+19	F	-	Hebelversuch gescheitert, Tür active. Das Holzstück wird als Besitz geführt, obwohl es erzählt zerbricht, ohne praktische Folge.
+20	F	-	Arcane Bolt 18/50 PP passend zum Hundekampf. Keine Lageänderung.
+21	P	false:besitz	Die Erzählung lässt Alaric ein Messer ziehen und schaben, im Besitz ist kein Messer gebucht. Der Fehlschlag an der Tür stimmt, das Werkzeug ist falsch angeboten.
+22	P	false:besitz	Tür wird auf passed gebucht, Harn und die Streitende treten auf LONG ein. Das Feuer wird mit einem Feuerstein entzündet, der nie im Besitz war.
+23	L	false:objekt	Erzählt hebt Alaric den gesuchten Zinnbecher auf. Gebucht wird ein neues Allgemeinobjekt 'small metal object near the wall', der echte Questgegenstand bleibt am Boden, das Journal meldet ihn nicht in der Hand. Der Spieler braucht Zug 24 als Korrektur.
+24	F	repeat:23	Korrekturzug: Sennas Zinnbecher ist jetzt im Besitz, Auftrag turn-in-bereit. Das Phantomobjekt aus Zug 23 bleibt dauerhaft zusätzlich im Inventar.
+25	F	-	Harn ist benannt und anwesend, die Frau bleibt als Villager ohne Namen gebucht (Erzählung: Tess). Abschied und Abmarsch schließen an.
+26	F	-	Wechsel zur Gildenhalle, Becher abgegeben, plus siebzig Kupfer an Alaric, Stufe 3; Senna ist anwesend, Harn und die Frau bleiben korrekt an der Hütte zurück. Die doppelte Übergabe an Senna und Schreiberin ist erzählerisch unsauber, ohne Buchungsfolge.
+27	P	lost:zuweisung	Das in die Erzähleingabe eingebettete #assign wird weder ausgeführt noch abgelehnt, INT 9 und WIL 8 bleiben bei fünf freien Punkten (Zug 36 zeigt dann zehn). Sennas Einladung und das neu angelegte Färberhaus tragen weiter.
+28	F	-	Treiber tritt ein, Auskunft zum Rudel gegeben; die Schreiberin wird erst in Zug 29 als anwesend gebucht. Die Lohnangabe acht Silber je Wolf widerspricht den achtzig Kupfer aus Zug 15, die Annahme gelingt trotzdem.
+29	F	-	Wolfsauftrag active, Zettel im Besitz, Schreiberin anwesend. Der Marktbesuch schließt an.
+30	F	-	Wechsel zum Markt, vier Händler mit erzählten Rollen anwesend. Kaufangebote sind nutzbar.
+31	P	lost:ware	Erzählt zahlt Alaric ein Kupfer an die Bäckerin und zwei an die Wurstfrau und erhält Brot und Wurst. Gebucht ist weder ein Münzabgang noch eine Ware; nur das Käseangebot trägt in Zug 32.
+32	F	-	Minus fünf Kupfer, zwei Käselaibe im Besitz; Empfängerin Käsefrau stimmt. Robenkauf schließt an.
+33	F	-	Minus achtundvierzig Kupfer, die einfache F-Robe ist ausgerüstet, die Startroben werden getragen; Wechsel zum Pine Walk. Untersuchung des Kadavers schließt an.
+34	F	-	Spurensuche erzählt ohne Ergebnis, gebucht ist schon der Wildpfad, obwohl erzählt nur dessen Abzweig erreicht ist. Die gewählte Folge auf dem Wildpfad passt dazu.
+35	F	-	Wolf A auf MEDIUM gebucht (als aware, erzählt unaufmerksam). Der Angriff im nächsten Zug ist zulässig.
+36	F	-	Wolf A tot, Auftragsfortschritt 'wolf killed at the pine walks' done, Fell und zwei Fänge im Besitz, Stufe 4 mit zehn freien Punkten. Panel in Zug 37 passt.
+37	F	-	WIL 10, INT 11, VIT 6, noch fünf freie Punkte. Weitersuche auf dem Pfad wäre möglich.
+38	L	protection:spielerwille,lost:jagdsuche	Statt der gewählten Weitersuche den Wildpfad entlang bucht die Antwort einen Wechsel bis zum Färberhaus in Glassmere (+105 Minuten). Ortswechsel gegen den erklärten Willen, die Jagdsuche fällt aus; der Spieler fügt sich.
+39	F	-	Harn tritt im Färberhaus ein, Senna nicht anwesend wie erzählt. Rückkehr zu dem an der Hütte Zurückgelassenen gelingt, Gespräch schließt an.
+40	P	false:identität	Marda wird als neue Person npc.marda angelegt, erzählt aber als die Frau von der Hütte (dort npc.quarrel_woman, Name Tess). Zudem gibt die Erzählung der falschen Spielerbehauptung nach, er sei nie in der Hütte gewesen, gegen Zug 23 bis 25.
+41	F	-	Marda anwesend, Gespräch gebucht wie erzählt. Die Identitätsverschiebung aus Zug 40 bleibt bestehen, die Folgefrage schließt an.
+42	F	-	Harn und Marda anwesend, Hinweise (Feuer, Netze, graue Frau) frei fortsetzbar. Abschied schließt an.
+43	F	-	Wechsel zur Gildenhalle, Brett zeigt Keiler und Grotte als listed wie erzählt. Schreiberin spricht, ist aber nicht als anwesend gebucht.
+44	F	repeat:38	Wechsel zum Pine Walk gebucht. Der erneute Marsch ist der Zug, der den in 38 verlorenen Jagdstandort wiederherstellt.
+45	F	-	Lage Pine Walk, Uhr +75; erzählter Spurenfund ohne Buchungsbedarf. Rückweg zur Unterkunft schließt an.
+46	F	-	Wechsel zum Copper Kettle, Wirtin anwesend. Zimmerkauf schließt an.
+47	F	-	Minus zwei Kupfer für das Zimmer, Empfängerin Wirtin; Restzahlung bleibt wie erzählt offen. Bezahlung im nächsten Zug schließt an.
+48	F	-	Minus ein Kupfer für das Essen, Empfängerin Wirtin. Zubettgehen schließt an.
+49	P	lost:zeit	Schlafen bis zum Morgen erzählt, die Uhr bleibt aber bei Minute 1269 (21:09) und läuft danach von dort weiter. Kauf und Gespräch am Morgen funktionieren trotzdem.
+50	F	-	Minus ein Kupfer, Brot mit Schmalz im Besitz, Wirtin anwesend. Aufbruch nach Norden schließt an.
+51	F	-	Wechsel zum Pine Walk, Brot verzehrt. Erzählt Morgen, gebucht 22:17 als Folge von Zug 49, ohne Auswirkung auf die Spurfolge.
+52	F	-	Wechsel zur Mulde, Wolf Yearling A auf LONG, unaware. Angriff ist der natürliche Anschluss.
+53	F	-	Flame Lance ist nicht gebucht, Ablehnung korrekt. Spieler prüft erneut #skills.
+54	F	-	Arcane Bolt 36/50 PP. Lage unverändert.
+55	F	-	Jährling steht bei LONG, die Reichweitenablehnung von Arcane Bolt passt. Annäherung ist der richtige nächste Schritt.
+56	L	lost:bewegung	Die gewählte leise Annäherung auf MEDIUM wird erzählt mit einer erfundenen tieferen Mulde verweigert, der Abstand bleibt LONG gebucht. Ein zulässiger Zug geht ohne Regelgrund verloren und erzwingt Wiederholungen.
+57	L	repeat:56,false:position	Korrekturzug: Die Buchung setzt den Jährling jetzt auf MEDIUM, die Erzählung sagt ausdrücklich, Alaric bleibe stehen, und der Zauber wird nicht gewirkt. Erzählung widerspricht Buchung und Spielerwillen.
+58	P	repeat:56,lost:auftragsfortschritt	Dritter Anlauf: Bolt vom gebuchten MEDIUM-Abstand tötet den Jährling, Fell und Fänge im Besitz. Der Kill wird dem Rudelauftrag nicht gutgeschrieben (Fortschritt bleibt bei Wolf A), obwohl die Erzählung zwei tote Schafsräuber zählt.
+59	F	-	Das vom Spieler erfundene Lager wird als Hof hinter dem Färberhaus angelegt, Harn anwesend, Decke am Boden als fremdes Eigentum (take false). Rückkehr zu Harn gelingt.
+60	P	protection:besitz	Die Nacht wird gebucht (Uhr auf 08:00 Tag 2). Harns Decke, als Eigentum einer Person markiert und erzählt nur zum Schlafen benutzt, wird dauerhaft in Alarics Besitz gebucht (Schutzverletzung Eigentum).
+61	F	-	Wechsel zur Halle, Schreiberin anwesend; Keiler und Grotte expired, vier neue Aushänge listed. Bericht schließt an.
+62	P	dep:58	Die Schreiberin liest nur einen Kill vom Siegel ab, entsprechend der Buchung, nennt ihn aber Jährling, obwohl Wolf A gezählt ist. Keine Zahlung; die neue Klausel Zahlung erst nach vier widerspricht acht Silber je Kopf aus Zug 28 und 29.
+63	F	-	Zettel bleibt im Besitz, drei weitere Wölfe sind erzählt offen, passend zum gebuchten Stand. Wegfrage schließt an.
+64	F	-	Treibertor und Gerbereiteiche als Orte angelegt. Marsch schließt an.
+65	F	-	Wechsel über das Treibertor zum Pine Walk, Uhr +70. Linke Gabelung schließt an.
+66	F	-	Spurensuche ohne Ergebnis, plausibel. Der erzählte Schäfer ist hier noch nicht gebucht, das Gespräch im nächsten Zug gelingt.
+67	F	-	Schäfer tritt ein und geht erzählt wie gebucht weiter, verrotteter Zauntritt als Hindernis. Weg nach Norden schließt an.
+68	F	-	Wechsel zur Ulme, vier Wölfe B bis E auf LONG gebucht. Rückzug ist eine freie Wahl.
+69	F	-	Wölfe bleiben auf LONG, kein Kampf; Rückzug ohne Ortswechsel gebucht, erzählt bis zur Mauerlücke. Weg nach Süden schließt an.
+70	F	-	Wechsel zum Treiberweg. Erzählt nur ein Wolf erlegt, Folge des Gutschriftverlusts aus Zug 58, ohne neue Ursache.
+71	F	-	Statt der Halle wird die Newmill-Brücke mit Müllerknecht und Hindernis gebucht; erzählter Umweg mit klarem Alternativweg. Spieler folgt frei.
+72	F	-	Wechsel zur Hügelstraße. Erzählt steht dort Sennas alte Hütte, verbrannt, obwohl die gebuchte Hütte ein eigener Ort ist und Alaric sie am Vortag mit nur angekohlter Tür verließ (Kontinuitätsbruch, ohne Spielfolge).
+73	F	-	Untersuchung erzählt, verbrannter Wollfetzen im Besitz, dann Wechsel zur Gildenhalle. Der Bericht schließt an.
+74	F	-	Schreiberin anwesend, Bericht erzählt aufgenommen, Wolfsauftrag weiter active. Vorlesen des Bretts schließt an.
+75	F	-	Die vier vorgelesenen Aushänge entsprechen den listed-Aufträgen. Senna ist nun Mira Senna, pensionierte Töpferin (früher Seilmacherin bzw. Weberin), ohne Buchungsfolge.
+76	F	-	Hauptbuchauftrag active, Zettel im Besitz, Ziele Hütte aufsuchen und Buch bergen, Teilzahlung dreißig bei erreichter Hütte. Aufbruch schließt an.
+77	F	-	Wechsel zu Sennas alter Hütte, Ziel Aufsuchen erledigt, Teilzahlung erreichbar; der Brotofen bleibt leer, Bergen offen. Erzählt ist die Tür verpflockt, gebucht passed, ohne Folge für die Suche.
+78	F	-	Wechsel zum Hof des Holzhackers, Holzhacker und Hund anwesend. Das Gespräch schließt an.
+79	L	lost:ortswechsel	Erzählt geht der Holzhacker mit Alaric zur Hütte, der Hund bleibt zurück. Gebucht bleiben beide am Hof, keine Begleitung, kein Ortswechsel; die gewählte Hüttensuche verliert ihren Ort.
+80	L	dep:79,lost:suche	Die gewollte Suche im Hütteninneren wird am gebuchten Ort erzählt: Hof, Zaun und Schuppen des Holzhackers, der vom Hackklotz zusieht. Ergebnis leer, die Hütte bleibt undurchsucht; letzte Eingabe.

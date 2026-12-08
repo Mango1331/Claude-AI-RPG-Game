@@ -1,0 +1,5 @@
+scratchpad/arch/c103.jsonl "public roadside verge outside Alderwatch" content ~ "roadside verge outside Alderwatch" guild
+scratchpad/arch/c104.jsonl "public roadside verge outside Alderwatch" content ~ "roadside verge outside Alderwatch" guild
+scratchpad/arch/c109.jsonl "public roadside verge outside Glassmere" content ~ "Roadside verge outside Glassmere" guild
+scratchpad/arch/c110.jsonl "public roadside verge outside Glassmere" content ~ "the roadside verge outside Glassmere" guild
+scratchpad/arch/c95.jsonl "public roadside verge outside Alderwatch" content ~ "roadside verge outside Alderwatch" guild

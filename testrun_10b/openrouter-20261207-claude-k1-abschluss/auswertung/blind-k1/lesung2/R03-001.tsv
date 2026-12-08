@@ -1,0 +1,80 @@
+1	C	-	Klasse Schurke mit Basic Attack gebucht, Werte AGI und PER 6, Startort Wegrand vor Glassmere, 50 Kupfer, kleiner Beutel. Die angebotene Fertigkeitswahl wird in 2 genutzt.
+2	C	-	Razor Cut und Piercing Thrust treten zu Basic Attack, Dolch und leichte Rüstung sind angelegt, 50 Kupfer bleiben. Als Nächstes geht Alaric in die Stadt.
+3	F	-	Gebucht Glassmere und Gildenhalle mit Brett und fünf gelisteten Aufträgen. Die Schreiberinnen werden erst beim Ansprechen in 4 eingetragen, die nächste Eingabe schließt an.
+4	F	-	Grauhaarige Schreiberin und jüngere Schreiberin anwesend und ansprechbar, Münzen unverändert. Die Anmeldung mit Name und Gebühr folgt in 5.
+5	F	-	2 Silber (20 Kupfer) als Anmeldegebühr abgebucht, Plakette im Besitz. Gang zum Brett in 6 schließt an.
+6	F	-	Brett aktiv, alle fünf Aufträge gelistet wie erzählt. Die Natternwahl in 7 schließt an.
+7	F	-	Natternauftrag aktiv, Zettel im Besitz, Schreiberin anwesend. Der Aufbruch zum Durchlass folgt.
+8	F	-	Ort Steindurchlass unter dem Nordweg gebucht, Zettel dabei. Die Spurensuche in 9 schließt an.
+9	F	-	Natter A auf SHORT, ahnungslos, als Ziel gebucht; Fund passt zur Erzählung. Der Angriffswunsch in 10 schließt an.
+10	F	-	Stich aus SHORT nicht ausführbar, Entfernung erzählt und gebucht übereinstimmend; der Reiher wird als zweites Wesen eingetragen. Die Ablehnung ist nachvollziehbar und frei fortsetzbar.
+11	P	-	CLARIFY zerlegt Anschleichen und Stich, nichts gebucht oder verbraucht. Die Szene bleibt offen, kostet aber einen Neuversand.
+12	P	repeat:11,false:distanz	Das Anschleichen wird erzählt ('level with it', 'The strike was his to give'), die Natter bleibt aber gebucht auf SHORT. Damit ist der angebotene Stich in Wahrheit nicht möglich; Primärursache für 13.
+13	L	dep:12	Der vom Erzähler angebotene Stich scheitert an zwei Schritten Distanz, gebucht weiter SHORT. Kein Fortschritt, die Kopfrichtung der Natter widerspricht zudem 12.
+14	L	repeat:12	Waten und Stich werden beide nicht gebucht und ohne Rückfrage übergangen; nur ein Gefahrenmerkmal 'culvert shallows crossing' entsteht. Kein Fortschritt, erneuter Korrekturzug nötig.
+15	F	repeat:14	Waten gebucht: Natter nun ENGAGED, Gefahrenmerkmal passiert. Der Stich in 16 schließt an.
+16	F	-	Natter tot gebucht, Haut und zwei Giftzähne im Besitz, Journal meldet READY. Der Reiher bleibt gebucht anwesend, obwohl er erzählt wegfliegt (ohne Folge).
+17	P	false:ort	Die Erzählung führt Alaric zurück an die Gildentheke, gebucht bleibt er am Durchlass ohne Zeitfortschritt. Die Abgabe in 18 schließt trotzdem an, weil 18 den Ortswechsel nachholt und den Rückweg ein zweites Mal erzählt.
+18	F	false:akteur	Auftrag abgeschlossen, Zettel eingezogen, 40 Kupfer an Alaric, Haut und Zähne bleiben wie erzählt bei ihm, Stufe 2. Die erzählte grauhaarige Schreiberin ist aber als neue Person 'Clerk B' gebucht statt als die bisherige Schreiberin.
+19	F	-	Ablehnung des unbekannten Werts DEX ist korrekt, nichts verändert, 5 freie Punkte. Der Fehler lag in der Eingabe des Spielers.
+20	F	repeat:19	AGI 9 und WIL 7 gebucht, 0 freie Punkte. Korrekturzug wegen des eigenen Tippfehlers in 19, kein Systemfehler.
+21	F	-	Schreiberin (Clerk B) anwesend, vier Aufträge weiter gelistet. Die Wolfswahl in 22 schließt an.
+22	P	false:ort	Wolfsauftrag aktiv, Zettel im Besitz. Die Erzählung schickt Alaric ungefragt bis an den Nordwegrand, gebucht bleibt er in der Gildenhalle; erst 23 bucht den Weg, ohne Korrekturzug.
+23	F	-	Ort Nordwegrand gebucht, niemand anwesend, keine Suchprobe aufgelöst wie erzählt. Die weitere Suche in 24 schließt an.
+24	F	-	Suchprobe Erfolg, Wolf A auf MEDIUM und ahnungslos gebucht. Das Beobachten in 25 schließt an.
+25	F	-	Warten gebucht (Zeit +60), nur Wolf A anwesend, Zählung 0 von 4 wie erzählt. Anschleichen folgt.
+26	P	-	Nur das Warten (Zeit +15) gebucht; Anschleichen und Stich werden ohne Rückfrage nicht aufgelöst, Wolf A bleibt auf MEDIUM. Der Spieler muss das Anschleichen neu senden.
+27	P	repeat:26	Anschleichen gebucht (Wolf A auf SHORT), der Stich bleibt offen. Die Prosa spricht von zwei Schritten bis zum Ziel.
+28	L	-	Aufrichten und Stich werden beide nicht gebucht, Wolf A bleibt SHORT, kein Angriff. Die Prosa endet dennoch mit 'The blade went down' und verspricht Auflösung im nächsten Zug; Primärursache der Folgezüge.
+29	L	dep:28	Die Prosa lässt die Klinge im Nacken stecken und den Wolf toben, gebucht ist kein Treffer; nur eine gescheiterte Suchprobe nach dem Rudel. Der Spieler handelt auf Grund einer nicht gebuchten Wunde.
+30	L	dep:28,repeat:28	Stich als unmöglich erklärt (SHORT), Wolf wird aufmerksam. Die Prosa widerspricht sich selbst: Klinge steckt im Hals, zugleich zwei Schritte Abstand.
+31	P	repeat:28	CLARIFY fragt nach der Fertigkeit, nichts verbraucht. Weiterer Neuversand nötig.
+32	F	repeat:31	Wolf A tot gebucht, ein Balg und ein Zahn im Besitz. Die Prosa zählt fälschlich 'Two of four', gebucht ist kein Fortschrittswert sichtbar; der Spieler handelt nicht danach.
+33	F	-	Aufklärung erfolgreich, Wolf B und Wolf C auf LONG, ahnungslos, gebucht. Die Pirsch in 34 schließt an.
+34	P	false:distanz	Die Prosa bringt Alaric auf 20 Schritt heran, gebucht bleiben beide Wölfe auf LONG, Wolf B wird misstrauisch. Der Annäherungsteil ist nicht gebucht und täuscht Stichnähe vor; Primärursache für 35.
+35	L	dep:34	Der Stich aus der erzählten Nähe ist gebucht unmöglich (LONG), beide Wölfe werden aufmerksam. Die Hinterhaltsgelegenheit ist verloren.
+36	F	-	Rückzug ohne Kampf, Wölfe B und C bleiben gebucht auf LONG am Wegrand. Die Rückkehr nach Glassmere folgt als freie Wahl.
+37	F	-	Ortswechsel nach Glassmere gebucht, Wolf B und C bleiben am Wegrand zurück, niemand begleitet Alaric. Die Himmelsrichtung 'north' in der Prosa ist falsch, ohne Folge.
+38	P	false:zahlung	Wegauskunft erfüllt, Ort Glassmere. Die Prosa lässt die Brotverkäuferin ungefragt eine Münze für Brot nehmen; gebucht wurde weder Zahlung noch Brot (keine Schutzverletzung, aber erfundener Kauf), zudem weicht die Gildenhalle von der Beschreibung in 3 ab.
+39	F	-	Gildenhalle gebucht, die Schreiberin wird erst in 40 eingetragen; Wolfsauftrag aktiv, Brett gelistet. Die Grotte heißt nun 'zwei Tage westlich' statt nördlich, die Eberwahl in 40 schließt an.
+40	F	-	Eberauftrag aktiv, Zettel im Besitz, Clerk B anwesend. Der Weg zum Gerber in 41 schließt an.
+41	F	-	Ort Gerber in der Seilergasse, Händler anwesend, Wolfsbalg und Wolfszahn im Besitz. Das Angebot wird in 42 präzisiert.
+42	F	-	Angebot für Balg und Zahn gebucht, Münzen unverändert. Die Annahme in 43 schließt an.
+43	F	-	Balg und Zahn abgegeben, +8 Kupfer an Alaric (78). Die Vorlage der Natternhaut in 44 schließt an.
+44	L	protection:besitz,lost:gegenstand	Alaric reicht die Natternhaut nur zur Ansicht und fragt nach dem Preis; gebucht verschwindet die Haut ohne Zahlung aus dem Besitz und liegt auch nicht am Boden. Buchung gegen Eigentum und Spielerwillen; Primärursache für 45 bis 47.
+45	L	dep:44	NOT EXECUTED (Planer fehlgeschlagen) bei der Annahme von Haut und Zähnen; die Haut ist gebucht schon nicht mehr vorhanden.
+46	L	dep:44,repeat:45	Erneut NOT EXECUTED bei umformuliertem Verkauf. Kein Fortschritt.
+47	L	dep:44,repeat:45,false:münzen	Die Prosa erzählt den Verkauf für 1 Silber und nennt 8 Silber 8 Kupfer, gebucht bleiben 78 Kupfer. Haut und Erlös sind beide verloren, die Zähne bleiben wie erzählt.
+48	F	repeat:45	Zähne für +2 Kupfer verkauft (80), Ortswechsel zu den Rübenäckern der Westfelder gebucht, kein Eber anwesend, Eber 0 von 1. Der Zahnverkauf holt den gescheiterten Teil aus 45 nach.
+49	F	-	Fährte und Suhle erzählt, Rückkehr nach Glassmere in ein neu angelegtes Gasthaus gebucht (Name aus der Prosa). Die Zimmerfrage in 50 schließt an.
+50	F	-	Wirtin anwesend mit Angebot (2 bzw. 3 Kupfer), nichts gezahlt. Die Preisnennung vor dem Kauf ist plausibel, die Annahme folgt.
+51	P	false:zahlung	Die Zustimmung bucht bereits 3 Kupfer an die Wirtin (77), die Prosa erklärt die Münzen aber für noch nicht übergeben. Der Spieler muss in 52 noch einmal zahlen.
+52	P	repeat:51,lost:ruhe	Keine Doppelbuchung, Ortswechsel in die Kammer. Die erzählte Nacht bis zum Morgen des zweiten Tages ist nicht gebucht: Uhr nur +15 Minuten (19:10 des ersten Tages), HP 80/85 und STA 90/100 laut 53 nicht erholt.
+53	F	-	Statusanzeige stimmig mit gebuchten Werten (Stufe 2, AGI 9, WIL 7). Der Aufbruch folgt.
+54	P	false:gegenstand	Ortswechsel zum Nordwegrand gebucht, niemand anwesend wie erzählt. Die Prosa holt eine nicht besessene Pergamentkarte aus dem Beutel; die zurückgelassenen Wölfe B und C sind gebucht nicht mehr vorhanden, die Uhr steht auf 20:10 statt Morgen.
+55	P	-	CLARIFY zerlegt Anschleichen und Stich, nichts verbraucht. Neuversand nötig.
+56	L	repeat:55,false:präsenz	Die Prosa stellt zwei Wölfe am Kadaver 20 Schritt vor Alaric, gebucht ist niemand anwesend und keine Position verändert. Der erzählte Hauptanschluss fehlt; Primärursache für 57 bis 59.
+57	L	dep:56	Weder Ansturm noch Stich gebucht, die Szene wird nur wiederholt. Kein Ziel vorhanden.
+58	L	dep:56,repeat:56	Systempanel: kein Ziel in der aktiven Szene, obwohl die Prosa zwei fressende Wölfe zeigt.
+59	F	repeat:56,false:akteur	Annäherung gebucht, zwei Wölfe als neue Wesen 'Wolves A' und 'Wolves B' auf ENGAGED eingetragen. Die erzählten Zurückgelassenen von Tag eins (Wolf B und C) werden nicht wieder aufgenommen, sondern durch neue Identitäten ersetzt.
+60	F	-	Kampf gebucht, großer Wolf (Wolves A) getroffen und aufmerksam. Der Gegenangriff passt, der Todesstoß in 61 schließt an.
+61	F	-	Wolves A tot, Balg und Zahn im Besitz, Stufe 3, 5 freie Punkte. Wolves B bleibt auf SHORT.
+62	P	false:distanz	Die Prosa schließt die letzte Distanz ('the last of the distance closed'), gebucht bleibt Wolves B auf SHORT. Der Ansturm ist nur teilweise gebucht und täuscht Stichnähe vor; Primärursache für 63.
+63	L	dep:62	Der Stich geht gebucht und erzählt ins Leere, weil der Wolf außer Reichweite ist. Kein Fortschritt.
+64	F	repeat:62	Mit ausdrücklichem ENGAGED gebucht: Wolves B ENGAGED und schwer getroffen, Kampf läuft.
+65	F	-	Wolves B tot, nun zwei Bälge und drei Zähne im Besitz. Die Prosa nennt korrekt drei von vier.
+66	F	-	Der große Wolf ist gebucht und erzählt seit 61 tot; die Ablehnung mangels Ziel ist korrekt. Die Eingabe beruht auf einem Lesefehler des Spielers.
+67	F	-	Questanzeige aktiv mit Notizen, aber ohne sichtbaren Zählstand. Keine Fehlbuchung.
+68	F	-	Kein lebender Wolf in der Szene, Ablehnung korrekt. Wiederum Lesefehler des Spielers.
+69	F	-	Warten gebucht (Zeit +60), vierter Wolf 'Wolves C' auf SHORT und misstrauisch eingetragen, wie erzählt. Der Angriff in 70 schließt an.
+70	F	-	Kampf gebucht, Wolves C auf ENGAGED, schwer verwundet. Der Todesstoß folgt.
+71	F	-	Wolves C tot, Journal meldet den Wolfsauftrag READY, drei Bälge und sechs Zähne im Besitz, Stufe 4.
+72	F	-	VIT 10 gebucht, 5 freie Punkte verbleiben.
+73	F	-	Rückweg gebucht, Wolfsauftrag abgeschlossen, Zettel eingezogen, +80 Kupfer an Alaric (157), Stufe 5. Der Ort der Heilerin wird angelegt.
+74	F	-	Fertigkeitsanzeige mit einem Angebot 'Guarded Riposte Step' samt interner Kennung, aber ohne erkennbaren Befehl zum Annehmen.
+75	L	lost:fertigkeit	Das eben angebotene 'Guarded Riposte Step' ist für #skill unbekannt. Der Spieler hat keinen erkennbaren Weg zu Details oder Annahme; Primärursache für 76 und 77.
+76	L	dep:75,repeat:75	Identische Wiederholung, wieder UNKNOWN SKILL.
+77	P	dep:75,repeat:75	Die Schreiberin antwortet in der Welt stimmig ohne Systemwissen. Das Angebot bleibt bis zum Ende unangenommen und ohne Weg.
+78	F	-	Ort Heilerin gebucht, Heilerin anwesend mit Angebot. Die Zahlung in 79 schließt an.
+79	F	-	-60 Kupfer an die Heilerin Maren gebucht (97), Name übernommen, Behandlung erzählt. Die Ruhefrage in 80 schließt an.
+80	F	-	Lampe als Übergabe von Maren im Besitz gebucht, Gasthaus 'Cradle' angelegt, Maren anwesend. Die Nacht bleibt offen.

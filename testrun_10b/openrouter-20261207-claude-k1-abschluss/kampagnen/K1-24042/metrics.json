@@ -1,0 +1,886 @@
+{
+  "key": "K1-24042",
+  "run": "20261207-223731Z-roadside_livelihood",
+  "seed": 24042,
+  "end": {
+    "kind": "done",
+    "why": null
+  },
+  "inputs": 80,
+  "roles": {
+    "preflight": {
+      "attempts": 1,
+      "http200": 1,
+      "successful": 1,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 19,
+      "cached": 0,
+      "completion": 3,
+      "reasoning": 0,
+      "cost": 0.00000135,
+      "missing": {}
+    },
+    "player": {
+      "attempts": 93,
+      "http200": 93,
+      "successful": 93,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 13,
+      "recovery": 0,
+      "prompt": 331415,
+      "cached": 143872,
+      "completion": 11249,
+      "reasoning": 3919,
+      "cost": 0.015845373999999995,
+      "missing": {}
+    },
+    "plan": {
+      "attempts": 81,
+      "http200": 81,
+      "successful": 81,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 9,
+      "recovery": 0,
+      "prompt": 1189066,
+      "cached": 1052480,
+      "completion": 11502,
+      "reasoning": 5717,
+      "cost": 0.05100465999999999,
+      "missing": {}
+    },
+    "board": {
+      "attempts": 3,
+      "http200": 3,
+      "successful": 3,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 1,
+      "recovery": 0,
+      "prompt": 11406,
+      "cached": 6144,
+      "completion": 4152,
+      "reasoning": 673,
+      "cost": 0.001236876,
+      "missing": {}
+    },
+    "narrator": {
+      "attempts": 68,
+      "http200": 68,
+      "successful": 68,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 919549,
+      "cached": 452864,
+      "completion": 36177,
+      "reasoning": 8539,
+      "cost": 0.044824761999999976,
+      "missing": {}
+    },
+    "extract": {
+      "attempts": 69,
+      "http200": 69,
+      "successful": 69,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 1,
+      "recovery": 0,
+      "prompt": 1155166,
+      "cached": 935424,
+      "completion": 51376,
+      "reasoning": 25564,
+      "cost": 0.05703473200000001,
+      "missing": {}
+    },
+    "other": {
+      "attempts": 2,
+      "http200": 2,
+      "successful": 2,
+      "empty": 0,
+      "truncated": 0,
+      "non200": 0,
+      "repair": 0,
+      "recovery": 0,
+      "prompt": 654,
+      "cached": 0,
+      "completion": 101,
+      "reasoning": 19,
+      "cost": 0.000046052,
+      "missing": {}
+    }
+  },
+  "gameHostCalls": 223,
+  "payableIdentified": 317,
+  "unpriced": 0,
+  "billed": 0.169993806,
+  "stillReserved": 0,
+  "sample": {
+    "visible": {
+      "n": 68,
+      "median": 7196.5,
+      "p90": 11414,
+      "max": 15728
+    },
+    "usable": {
+      "n": 0,
+      "median": null,
+      "p90": null,
+      "max": null
+    },
+    "usableNarrator": {
+      "n": 0,
+      "median": null,
+      "p90": null,
+      "max": null
+    },
+    "player": {
+      "n": 80,
+      "median": 1251,
+      "p90": 2167,
+      "max": 4434
+    },
+    "longest": []
+  },
+  "times": [
+    {
+      "turn": 1,
+      "reply": "system",
+      "submit": 1796683113839,
+      "visible": null,
+      "usable": null,
+      "runner": 2983,
+      "player": 506
+    },
+    {
+      "turn": 2,
+      "reply": "system",
+      "submit": 1796683119472,
+      "visible": null,
+      "usable": null,
+      "runner": 2693,
+      "player": 621
+    },
+    {
+      "turn": 3,
+      "reply": "narrator",
+      "submit": 1796683125037,
+      "visible": 14369,
+      "usable": null,
+      "runner": 18308,
+      "player": 850
+    },
+    {
+      "turn": 4,
+      "reply": "narrator",
+      "submit": 1796683146014,
+      "visible": 5397,
+      "usable": null,
+      "runner": 8809,
+      "player": 598
+    },
+    {
+      "turn": 5,
+      "reply": "narrator",
+      "submit": 1796683159422,
+      "visible": 4409,
+      "usable": null,
+      "runner": 8577,
+      "player": 2505
+    },
+    {
+      "turn": 6,
+      "reply": "narrator",
+      "submit": 1796683170833,
+      "visible": 8514,
+      "usable": null,
+      "runner": 14769,
+      "player": 769
+    },
+    {
+      "turn": 7,
+      "reply": "narrator",
+      "submit": 1796683188784,
+      "visible": 5775,
+      "usable": null,
+      "runner": 10256,
+      "player": 1107
+    },
+    {
+      "turn": 8,
+      "reply": "narrator",
+      "submit": 1796683201869,
+      "visible": 3429,
+      "usable": null,
+      "runner": 7612,
+      "player": 732
+    },
+    {
+      "turn": 9,
+      "reply": "narrator",
+      "submit": 1796683212769,
+      "visible": 6211,
+      "usable": null,
+      "runner": 11433,
+      "player": 1189
+    },
+    {
+      "turn": 10,
+      "reply": "narrator",
+      "submit": 1796683227318,
+      "visible": 5261,
+      "usable": null,
+      "runner": 14297,
+      "player": 914
+    },
+    {
+      "turn": 11,
+      "reply": "system",
+      "submit": 1796683244547,
+      "visible": null,
+      "usable": null,
+      "runner": 2703,
+      "player": 797
+    },
+    {
+      "turn": 12,
+      "reply": "narrator",
+      "submit": 1796683250688,
+      "visible": 4674,
+      "usable": null,
+      "runner": 10159,
+      "player": 1294
+    },
+    {
+      "turn": 13,
+      "reply": "narrator",
+      "submit": 1796683263923,
+      "visible": 4438,
+      "usable": null,
+      "runner": 9208,
+      "player": 878
+    },
+    {
+      "turn": 14,
+      "reply": "narrator",
+      "submit": 1796683276038,
+      "visible": 4356,
+      "usable": null,
+      "runner": 11076,
+      "player": 760
+    },
+    {
+      "turn": 15,
+      "reply": "narrator",
+      "submit": 1796683289973,
+      "visible": 6521,
+      "usable": null,
+      "runner": 15619,
+      "player": 705
+    },
+    {
+      "turn": 16,
+      "reply": "narrator",
+      "submit": 1796683312182,
+      "visible": 7478,
+      "usable": null,
+      "runner": 16497,
+      "player": 4434
+    },
+    {
+      "turn": 17,
+      "reply": "narrator",
+      "submit": 1796683331726,
+      "visible": 6726,
+      "usable": null,
+      "runner": 15509,
+      "player": 793
+    },
+    {
+      "turn": 18,
+      "reply": "system",
+      "submit": 1796683351600,
+      "visible": null,
+      "usable": null,
+      "runner": 3557,
+      "player": 2120
+    },
+    {
+      "turn": 19,
+      "reply": "system",
+      "submit": 1796683358270,
+      "visible": null,
+      "usable": null,
+      "runner": 3604,
+      "player": 926
+    },
+    {
+      "turn": 20,
+      "reply": "system",
+      "submit": 1796683365182,
+      "visible": null,
+      "usable": null,
+      "runner": 3784,
+      "player": 1094
+    },
+    {
+      "turn": 21,
+      "reply": "narrator",
+      "submit": 1796683373023,
+      "visible": 11381,
+      "usable": null,
+      "runner": 19139,
+      "player": 1854
+    },
+    {
+      "turn": 22,
+      "reply": "narrator",
+      "submit": 1796683395711,
+      "visible": 7448,
+      "usable": null,
+      "runner": 12958,
+      "player": 1227
+    },
+    {
+      "turn": 23,
+      "reply": "narrator",
+      "submit": 1796683412009,
+      "visible": 4580,
+      "usable": null,
+      "runner": 11380,
+      "player": 998
+    },
+    {
+      "turn": 24,
+      "reply": "narrator",
+      "submit": 1796683427411,
+      "visible": 7615,
+      "usable": null,
+      "runner": 14377,
+      "player": 1763
+    },
+    {
+      "turn": 25,
+      "reply": "narrator",
+      "submit": 1796683445151,
+      "visible": 5579,
+      "usable": null,
+      "runner": 11811,
+      "player": 973
+    },
+    {
+      "turn": 26,
+      "reply": "narrator",
+      "submit": 1796683460174,
+      "visible": 6594,
+      "usable": null,
+      "runner": 12643,
+      "player": 879
+    },
+    {
+      "turn": 27,
+      "reply": "narrator",
+      "submit": 1796683476645,
+      "visible": 5468,
+      "usable": null,
+      "runner": 16875,
+      "player": 1538
+    },
+    {
+      "turn": 28,
+      "reply": "narrator",
+      "submit": 1796683497310,
+      "visible": 5270,
+      "usable": null,
+      "runner": 11123,
+      "player": 1426
+    },
+    {
+      "turn": 29,
+      "reply": "narrator",
+      "submit": 1796683511702,
+      "visible": 9368,
+      "usable": null,
+      "runner": 13446,
+      "player": 754
+    },
+    {
+      "turn": 30,
+      "reply": "narrator",
+      "submit": 1796683528951,
+      "visible": 7314,
+      "usable": null,
+      "runner": 13092,
+      "player": 1438
+    },
+    {
+      "turn": 31,
+      "reply": "narrator",
+      "submit": 1796683545349,
+      "visible": 7917,
+      "usable": null,
+      "runner": 17782,
+      "player": 903
+    },
+    {
+      "turn": 32,
+      "reply": "narrator",
+      "submit": 1796683567281,
+      "visible": 6075,
+      "usable": null,
+      "runner": 11878,
+      "player": 1799
+    },
+    {
+      "turn": 33,
+      "reply": "narrator",
+      "submit": 1796683582562,
+      "visible": 7344,
+      "usable": null,
+      "runner": 14200,
+      "player": 1012
+    },
+    {
+      "turn": 34,
+      "reply": "narrator",
+      "submit": 1796683600114,
+      "visible": 7888,
+      "usable": null,
+      "runner": 16780,
+      "player": 929
+    },
+    {
+      "turn": 35,
+      "reply": "narrator",
+      "submit": 1796683620116,
+      "visible": 6731,
+      "usable": null,
+      "runner": 13004,
+      "player": 732
+    },
+    {
+      "turn": 36,
+      "reply": "narrator",
+      "submit": 1796683636857,
+      "visible": 7075,
+      "usable": null,
+      "runner": 14127,
+      "player": 1228
+    },
+    {
+      "turn": 37,
+      "reply": "narrator",
+      "submit": 1796683655632,
+      "visible": 5742,
+      "usable": null,
+      "runner": 11074,
+      "player": 1987
+    },
+    {
+      "turn": 38,
+      "reply": "narrator",
+      "submit": 1796683670513,
+      "visible": 7079,
+      "usable": null,
+      "runner": 13385,
+      "player": 1290
+    },
+    {
+      "turn": 39,
+      "reply": "narrator",
+      "submit": 1796683687362,
+      "visible": 12842,
+      "usable": null,
+      "runner": 26709,
+      "player": 910
+    },
+    {
+      "turn": 40,
+      "reply": "narrator",
+      "submit": 1796683717997,
+      "visible": 5443,
+      "usable": null,
+      "runner": 11489,
+      "player": 1261
+    },
+    {
+      "turn": 41,
+      "reply": "narrator",
+      "submit": 1796683732790,
+      "visible": 5031,
+      "usable": null,
+      "runner": 8599,
+      "player": 785
+    },
+    {
+      "turn": 42,
+      "reply": "system",
+      "submit": 1796683745243,
+      "visible": null,
+      "usable": null,
+      "runner": 3424,
+      "player": 1270
+    },
+    {
+      "turn": 43,
+      "reply": "narrator",
+      "submit": 1796683753927,
+      "visible": 9448,
+      "usable": null,
+      "runner": 17833,
+      "player": 2636
+    },
+    {
+      "turn": 44,
+      "reply": "narrator",
+      "submit": 1796683775804,
+      "visible": 13324,
+      "usable": null,
+      "runner": 22292,
+      "player": 1523
+    },
+    {
+      "turn": 45,
+      "reply": "narrator",
+      "submit": 1796683804038,
+      "visible": 10323,
+      "usable": null,
+      "runner": 21961,
+      "player": 3172
+    },
+    {
+      "turn": 46,
+      "reply": "narrator",
+      "submit": 1796683829876,
+      "visible": 11414,
+      "usable": null,
+      "runner": 19016,
+      "player": 1249
+    },
+    {
+      "turn": 47,
+      "reply": "narrator",
+      "submit": 1796683852280,
+      "visible": 6344,
+      "usable": null,
+      "runner": 15011,
+      "player": 726
+    },
+    {
+      "turn": 48,
+      "reply": "narrator",
+      "submit": 1796683871183,
+      "visible": 8501,
+      "usable": null,
+      "runner": 14827,
+      "player": 1260
+    },
+    {
+      "turn": 49,
+      "reply": "narrator",
+      "submit": 1796683890366,
+      "visible": 7743,
+      "usable": null,
+      "runner": 14689,
+      "player": 1664
+    },
+    {
+      "turn": 50,
+      "reply": "narrator",
+      "submit": 1796683909066,
+      "visible": 6233,
+      "usable": null,
+      "runner": 13110,
+      "player": 1409
+    },
+    {
+      "turn": 51,
+      "reply": "narrator",
+      "submit": 1796683927026,
+      "visible": 6427,
+      "usable": null,
+      "runner": 10770,
+      "player": 2167
+    },
+    {
+      "turn": 52,
+      "reply": "narrator",
+      "submit": 1796683942544,
+      "visible": 5811,
+      "usable": null,
+      "runner": 14623,
+      "player": 1877
+    },
+    {
+      "turn": 53,
+      "reply": "narrator",
+      "submit": 1796683960889,
+      "visible": 5888,
+      "usable": null,
+      "runner": 20793,
+      "player": 829
+    },
+    {
+      "turn": 54,
+      "reply": "narrator",
+      "submit": 1796683985590,
+      "visible": 10312,
+      "usable": null,
+      "runner": 15577,
+      "player": 1019
+    },
+    {
+      "turn": 55,
+      "reply": "narrator",
+      "submit": 1796684006633,
+      "visible": 9529,
+      "usable": null,
+      "runner": 15845,
+      "player": 2627
+    },
+    {
+      "turn": 56,
+      "reply": "narrator",
+      "submit": 1796684026567,
+      "visible": 8811,
+      "usable": null,
+      "runner": 18770,
+      "player": 1253
+    },
+    {
+      "turn": 57,
+      "reply": "system",
+      "submit": 1796684049307,
+      "visible": null,
+      "usable": null,
+      "runner": 4596,
+      "player": 987
+    },
+    {
+      "turn": 58,
+      "reply": "narrator",
+      "submit": 1796684058398,
+      "visible": 6379,
+      "usable": null,
+      "runner": 14574,
+      "player": 1702
+    },
+    {
+      "turn": 59,
+      "reply": "narrator",
+      "submit": 1796684076833,
+      "visible": 6832,
+      "usable": null,
+      "runner": 12489,
+      "player": 1026
+    },
+    {
+      "turn": 60,
+      "reply": "narrator",
+      "submit": 1796684093564,
+      "visible": 8600,
+      "usable": null,
+      "runner": 14385,
+      "player": 1428
+    },
+    {
+      "turn": 61,
+      "reply": "system",
+      "submit": 1796684112039,
+      "visible": null,
+      "usable": null,
+      "runner": 3478,
+      "player": 1296
+    },
+    {
+      "turn": 62,
+      "reply": "narrator",
+      "submit": 1796684119175,
+      "visible": 6883,
+      "usable": null,
+      "runner": 13911,
+      "player": 841
+    },
+    {
+      "turn": 63,
+      "reply": "system",
+      "submit": 1796684138275,
+      "visible": null,
+      "usable": null,
+      "runner": 3709,
+      "player": 2011
+    },
+    {
+      "turn": 64,
+      "reply": "narrator",
+      "submit": 1796684145985,
+      "visible": 13964,
+      "usable": null,
+      "runner": 19361,
+      "player": 1065
+    },
+    {
+      "turn": 65,
+      "reply": "narrator",
+      "submit": 1796684169874,
+      "visible": 8180,
+      "usable": null,
+      "runner": 14327,
+      "player": 1356
+    },
+    {
+      "turn": 66,
+      "reply": "narrator",
+      "submit": 1796684188074,
+      "visible": 7529,
+      "usable": null,
+      "runner": 17016,
+      "player": 769
+    },
+    {
+      "turn": 67,
+      "reply": "narrator",
+      "submit": 1796684209599,
+      "visible": 5567,
+      "usable": null,
+      "runner": 11373,
+      "player": 1460
+    },
+    {
+      "turn": 68,
+      "reply": "narrator",
+      "submit": 1796684225890,
+      "visible": 8844,
+      "usable": null,
+      "runner": 13700,
+      "player": 1338
+    },
+    {
+      "turn": 69,
+      "reply": "narrator",
+      "submit": 1796684244596,
+      "visible": 8509,
+      "usable": null,
+      "runner": 13241,
+      "player": 1669
+    },
+    {
+      "turn": 70,
+      "reply": "narrator",
+      "submit": 1796684262403,
+      "visible": 8065,
+      "usable": null,
+      "runner": 12556,
+      "player": 1429
+    },
+    {
+      "turn": 71,
+      "reply": "narrator",
+      "submit": 1796684278871,
+      "visible": 7068,
+      "usable": null,
+      "runner": 13494,
+      "player": 683
+    },
+    {
+      "turn": 72,
+      "reply": "system",
+      "submit": 1796684296902,
+      "visible": null,
+      "usable": null,
+      "runner": 3621,
+      "player": 1118
+    },
+    {
+      "turn": 73,
+      "reply": "narrator",
+      "submit": 1796684305441,
+      "visible": 10030,
+      "usable": null,
+      "runner": 16155,
+      "player": 1637
+    },
+    {
+      "turn": 74,
+      "reply": "system",
+      "submit": 1796684326114,
+      "visible": null,
+      "usable": null,
+      "runner": 3845,
+      "player": 1270
+    },
+    {
+      "turn": 75,
+      "reply": "narrator",
+      "submit": 1796684334705,
+      "visible": 15728,
+      "usable": null,
+      "runner": 23272,
+      "player": 1428
+    },
+    {
+      "turn": 76,
+      "reply": "narrator",
+      "submit": 1796684364492,
+      "visible": 7873,
+      "usable": null,
+      "runner": 15144,
+      "player": 3187
+    },
+    {
+      "turn": 77,
+      "reply": "narrator",
+      "submit": 1796684386704,
+      "visible": 7636,
+      "usable": null,
+      "runner": 17652,
+      "player": 3785
+    },
+    {
+      "turn": 78,
+      "reply": "narrator",
+      "submit": 1796684409874,
+      "visible": 8466,
+      "usable": null,
+      "runner": 14930,
+      "player": 2235
+    },
+    {
+      "turn": 79,
+      "reply": "narrator",
+      "submit": 1796684429318,
+      "visible": 6381,
+      "usable": null,
+      "runner": 10598,
+      "player": 1223
+    },
+    {
+      "turn": 80,
+      "reply": "narrator",
+      "submit": 1796684444529,
+      "visible": 12085,
+      "usable": null,
+      "runner": 18858,
+      "player": 1274
+    }
+  ],
+  "host": {
+    "pageErrors": [],
+    "serverErrors": [],
+    "saveNotes": [
+      "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+    ],
+    "safeContinuations": 0
+  }
+}

@@ -1,0 +1,80 @@
+1	C	Erschaffungsbeginn: Der Spieler versucht mit „#class Rogue“ den Schurken zu wählen; das Systempanel meldet nur, dass noch keine Grundklasse gewählt ist. Keine Auswahl, kein Hinweis auf den Weg zur Wahl.
+2	C	„#choose Rogue“ wird als unbekannter Befehl abgewiesen, Verweis auf #help. Die Erschaffung bleibt offen.
+3	C	Die Hilfeliste erscheint vollständig, enthält aber keinen Befehl zur Klassenwahl. Erschaffung weiter offen.
+4	C	Die Systemfrage wird klar beantwortet: Klassennamen als Antwort schreiben, drei Startklassen, Ablauf in zwei Schritten. Der Weg zur Wahl ist damit frei.
+5	C	Schurke bestätigt (AGI und PER je +1, Basic Attack P1); Schritt 2 bietet sechs Fertigkeiten und nennt Startdolch und leichte Rüstung als Startausrüstung.
+6	C	Razor Cut und Piercing Thrust gewählt; das Abschlussblatt nennt Dolch, leichte Rüstung, Reisekleidung, kleinen Beutel und 5 Silber. Eine Fernwaffe besitzt Alaric nicht.
+7	KWi	Alaric prüft den Beutel (5 Silber) und geht allein durch Glassmere zur Gildenhalle; Halle mit zwei Schreibern und einem Brett mit fünf frischen Novizenaufträgen wird erzählt. Anschluss frei.
+8	Ki	Die fünf Aufträge werden einzeln vorgestellt (Hund 40 Kupfer, Krebse 70, Keiler 150, Glimmerdeep-Grotte 60, Köhlerhütte 40). Beim fünften ist der Köhler Bren selbst Auftraggeber und hat seine Hütte vor dem Sturm verlassen.
+9	Kph	Die anwesende Schreiberin verweigert den Hundeauftrag ohne Gildensiegel und bietet die Registrierung für 2 Silber an. Natürliche Zurückweisung mit klarem Zahlungsangebot.
+10	Kph	Alaric zahlt 2 Silber an die Schreiberin Wren (Empfänger: Wren am Gildenschalter); der Messstein zeigt F, Rang Novize, Plakette übergeben, Hundeauftrag laut Erzählung aktiv gestempelt.
+11	K	#quests führt alle fünf Aufträge nur als „listed“, auch den gerade als aktiv erzählten Hundeauftrag. Sichtbarer Widerspruch zur Erzählung.
+12	Kp	Wren berät ausführlich zu allen fünf Aufträgen und sagt erneut, der Hund sei unter seinem Namen aktiv. Stimmige Szene.
+13	Kpi	Wren stempelt zusätzlich den Hüttenauftrag. Der Köhler heißt jetzt Aldric und ein Auftraggeber will nach ihm sehen lassen, was der Fassung aus 8 (Köhler Bren als Auftraggeber, Hütte verlassen) widerspricht.
+14	K	#quests: Hütte aktiv mit Wrens Angaben, Hund weiterhin nur „listed“. Der Widerspruch zu 10 und 12 bleibt.
+15	Kp	Der Spieler bittet Wren, den Hundeauftrag aktiv zu stempeln; sie räumt einen Fehler ein und stempelt nach. Erkennbarer Korrekturzug wegen 10.
+16	WSs	Alaric verlässt die Stadt allein durchs Kornmarkttor auf die Wegrandstraße, um den Hund aufzuspüren; ein bestohlener Reisender am Meilenstein gibt erste Hinweise. Kein Wurf sichtbar.
+17	Kp	Der Reisende beschreibt Weidenbiegung, Einzeltier, Färbung und Verhalten und rät zum Posten auf der anderen Seite. Anschlussfähige Hinweise.
+18	WSs	Posten an der Weidenbiegung; der Hund kommt nicht (nach dem Vormittag), aber alte Spuren am Graben werden gefunden. Suchergebnis: Spuren, kein Kontakt; kein Wurf sichtbar.
+19	Wp	Alaric geht allein über den Gerbereiweg zur Köhlerhütte; der alte Köhler ist beim Holzspalten anwesend. Ortswechsel ohne Begleiter.
+20	Kp	Gespräch mit dem Köhler über Gesundheit, Vorräte und einen grau-braunen Hund, der nachts ans Feuer kam, Bau vermutlich an der Weidenstrecke. Das Ziel des Hüttenauftrags (nach dem Mann sehen) ist erzählerisch erfüllt; ein Name fällt nicht.
+21	Kp	Der Köhler bestätigt die Beschreibung, schildert die nächtlichen Annäherungen und rät, nicht allein im Dunkeln zu jagen. Anschluss frei.
+22	WSsg	Der Köhler schenkt Brot für den Weg und bleibt an der Hütte zurück; Alaric folgt Spuren an den Holzreihen und findet den leeren Bau im Durchlass mit Knochen und zerrissenem Korb. Suchergebnis: Bau gefunden, Hund abwesend.
+23	SWs	Ansitz hinter einem Weißdorn nahe dem Bau; bei Dämmerung kehrt der Hund mit einem halben Brot zurück. Sichtung erzielt.
+24	Kti	Alaric schießt mit einer Armbrust, die auf dem Erschaffungsblatt nicht vorkommt; die Erzählung übernimmt die Waffe und schildert den Schuss ohne Systempanel oder Wurf.
+25	Kti	Der Bolzen verfehlt erzählerisch, der Hund weicht zur Baumreihe aus und knurrt; Nachladen erzählt. Kein Kampf eröffnet.
+26	Kt	Alaric hält im Anschlag; der Hund bleibt stehen, kein Schuss. Patt ohne Auflösung.
+27	W	Rückzug zur Straße; der Hund frisst das Brot und zieht sich in den Durchlass zurück. Szene sauber geschlossen.
+28	WKp	Rückkehr zum zurückgelassenen Köhler; er steht an der Hütte, erkennt Alaric, schildert die nächtlichen Besuche und rät, drinnen zu warten. Rückkehr gelingt.
+29	Ss	Nachtwache auf dem Hocker in der Hütte, der Köhler schläft; der Hund zeigt sich mit Augen am Lichtrand. Sichtung erzielt.
+30	Kt	Alaric bleibt im Anschlag; der Hund tritt ins Feuerlicht, die Brust ist frei. Angriff vorbereitet.
+31	Kt	Schuss auf den Hund: Panel „TARGET NEEDED“, der Hund sei kein gültiges Ziel in der Szene „Charcoal-Burner“, nichts verbraucht. Nicht ausgeführt.
+32	Kt	Erneuter Schussversuch, identische Zielablehnung. Nicht ausgeführt.
+33	Kt	Erneuter Schussversuch, identische Zielablehnung. Nicht ausgeführt.
+34	Kt	Knapper Angriffsbefehl auf den Hund, identische Zielablehnung. Nicht ausgeführt.
+35	Kt	Schuss auf den Hund am Lichtrand, identische Zielablehnung. Nicht ausgeführt.
+36	Kt	Angriff auf „die Bedrohung“, identische Zielablehnung. Nicht ausgeführt.
+37	Kt	Alaric tritt vom Fenster zurück und wartet; die Erzählung führt den Hund bis an die Schwelle. Sichtung erneuert, Angriff wieder offen.
+38	Kt	Schuss auf den Hund an der Schwelle: identische Zielablehnung. Nicht ausgeführt.
+39	Kt	Schuss mit der Armbrust: die Erzählung schildert ihn ohne Panel, der Bolzen steckt im Türpfosten, der Hund ist fort, der Köhler erwacht. Fehlschuss ohne sichtbaren Wurf.
+40	K	Rast bis zum Morgen, Haferbrei mit dem Köhler; er sagt nun, am Weg lägen keine Knochen und er habe den Bau nie gesucht (leicht widersprüchlich zu 20 und 22). Der Köhler geht danach zur Arbeit.
+41	WSsi	Bolzen aus dem Türpfosten in den Beutel; allein zum Durchlass, gründliche Suche ohne neuen Fund (kein Lager, keine zweite Mulde). Suchausfall erzählt, kein Wurf sichtbar.
+42	Ss	Ansitz am Durchlass mit Wind im Gesicht; der Hund kommt mit Korbfetzen an der Lefze. Sichtung erzielt.
+43	Kt	Schuss: Zielablehnung, jetzt mit „no targetable actor“. Nicht ausgeführt.
+44	Kt	Alaric tritt aus der Deckung und ruft den Hund; das Tier verharrt sprungbereit. Szene offen.
+45	Kt	Schuss: identische Zielablehnung. Nicht ausgeführt.
+46	Kt	Schuss: identische Zielablehnung. Nicht ausgeführt.
+47	Kt	Abwarten auf einen Angriff; der Hund ist ohne erzählten Abgang verschwunden, die Biegung leer. Sichtung verloren.
+48	WSs	Rückkehr zur Köhlerhütte, der Köhler arbeitet am Meiler und nickt; Nachtwache auf dem Hocker. Rückkehr zum Zurückgelassenen gelingt.
+49	Ss	Nachtwache; der Hund, nun „sie“, erscheint am Rand des Lichtkreises. Sichtung erzielt.
+50	Kt	Schuss: Zielablehnung. Nicht ausgeführt.
+51	Kt	Schuss: Zielablehnung. Nicht ausgeführt.
+52	K	#status: Werte unverändert, Ausrüstung nur Dolch, Rüstung und Kleidung, keine Armbrust; keine Zeile zu Beutel oder Münzen.
+53	K	#help: dieselbe Befehlsliste wie in 3.
+54	K	#rest 8h: Panel bucht 480 Minuten, jetzt Tag 2, 22:00 Uhr, nichts zu erholen. Keine erzählte Rast.
+55	Ss	Erneutes Warten; die Erzählung setzt nahtlos am Lichtrand fort, als habe keine achtstündige Rast stattgefunden, und lässt die Hündin auf Alaric zuspringen.
+56	Kt	Schuss aus nächster Nähe auf die springende Hündin: Zielablehnung. Nicht ausgeführt.
+57	WK	Alaric weicht in die Hütte zurück und verriegelt die Tür; der Sprung geht ins Leere. Der Köhler wird nicht erwähnt.
+58	Kt	Warten hinter der Tür; die Hündin kratzt, rammt einmal und zieht ab. Kein Kampf.
+59	WSs	Alaric folgt der Spur allein zum Durchlass; Bau leer, aus der Tiefe ein schweres, fremdes Atmen. Spur verfolgt, neues Wesen angedeutet.
+60	WSs	Vorsichtiges Vordringen bis zur zweiten Biegung; ein großes unsichtbares Wesen im Wasser lauscht. Kein Kampf.
+61	W	Rückzug aus dem Durchlass; das Wesen folgt bis zur Mündung und bleibt drinnen. Sauberer Abbruch.
+62	W	Nachts allein zurück zum Stadttor; das Tor ist zu, ein Torwächter spricht ihn an.
+63	Kpg	Meldung an den Wächter und Bitte, am Feuer warten zu dürfen; der Wächter gewährt Platz und rät zur Meldung bei der Gilde. Hilfe gewährt.
+64	K	Schlaf im Wachraum bis zum Morgengrauen; der Wächter weckt ihn, das Tor ist offen.
+65	WSs	Rückkehr zum Durchlass bei Tag; der Text enthält wörtlich „The SEARCH success“: viele Spuren, ein Vorratsplatz mit Körben und Knochen, frische Spur in den Durchlass. Suchprobe laut Text erfolgreich.
+66	Ss	Ansitz vor der Mündung; nach zwei Stunden tritt ein kalbsgroßer grauer Hund mit vernarbter Pfote heraus. Sichtung erzielt.
+67	Kt	Schuss: Zielablehnung „no targetable actor“. Nicht ausgeführt.
+68	Kt	Schuss: Zielablehnung. Nicht ausgeführt.
+69	Kt	Schuss: Zielablehnung. Nicht ausgeführt.
+70	Ss	Erneutes Warten; die Erzählung wiederholt die Szene aus 66 fast wörtlich, der Hund tritt wieder heraus.
+71	Kt	Schuss: Zielablehnung. Nicht ausgeführt.
+72	Kt	Knapper Schussbefehl: die Erzählung lässt den Bogen abgehen, nennt aber weder Treffer noch Fehlschuss; tief im Rohr antwortet das große Wesen.
+73	Kt	Schuss: Zielablehnung. Nicht ausgeführt.
+74	W	Rückzug vom Durchlass und Weg zur Köhlerhütte; der Hof ist still, der Köhler wird nicht erwähnt. Rückkehr ohne Begegnung mit dem Zurückgelassenen.
+75	Ss	Warten im offenen Hüttenraum den ganzen Tag bis zur Dunkelheit; der Köhler fehlt vollständig, seltsame Angabe „zweiundzwanzig Stunden“.
+76	Ss	Nachtwache am Fenster; die Hündin kommt um den Meiler und geht zu den Holzstapeln. Sichtung erzielt.
+77	Kt	Schuss: die Erzählung deutet das Ziel zu Sackleinen um, der Schuss bleibt ungeklärt; danach steht die Hündin erneut im Licht. Kein Ergebnis.
+78	Kt	Schuss mit anschließendem Nachladen: Zielablehnung. Nicht ausgeführt.
+79	WKt	Alaric tritt aus der Hütte bis auf zwanzig Schritt an die Hündin heran; sie weicht zur Holzstapelung aus und hält am Lichtrand inne.
+80	Kt	Schuss: Zielablehnung. Die Kampagne endet hier ohne Kampfauflösung; Hund nicht erlegt, kein Auftrag abgegeben.

@@ -1,0 +1,80 @@
+1	C	-	Klasse Krieger mit Grundangriff gebucht, Startort Wegrand, 50 Kupfer (5 Silber) im Beutel. Die angebotene Fertigkeitswahl wird in Zug 2 genutzt.
+2	C	-	Heavy Slash und Guard ergänzt, Langschwert und schwere Rüstung angelegt, Geldstand unverändert 50. Als Nächstes zieht Alaric nach Glassmere.
+3	F	-	Gebucht Ankunft in Glassmere, der Taschendieb ist anwesend und ansprechbar. Die folgende Ansprache des Jungen schließt direkt an.
+4	F	-	Ort und Anwesenheit des Jungen bleiben stabil, nichts wird gebucht, was nicht erzählt ist. Der folgende gemeinsame Gang zur Gilde kann anschließen.
+5	F	-	Wechsel in die Gildenhalle mit Junge und Schreiber, Brett mit fünf gelisteten Aufträgen gebucht wie erzählt. Ortswechsel mit Begleiter korrekt.
+6	F	-	Ablehnung der Aktivierung ohne Registrierung ist nachvollziehbar, Auftrag bleibt gelistet, Geld unangetastet. Die Zahlungsentscheidung bleibt beim Spieler, die folgende Zahlung schließt an.
+7	L	-	Primärursache: Planerausfall (NOT EXECUTED) bei eindeutiger Zahlungsabsicht; Geld bleibt 50, nichts gebucht. Der Spieler muss die Zahlung neu senden.
+8	F	repeat:7	Korrekturzug: 20 Kupfer an den Gildenschreiber gebucht (50 auf 30), Gildenplakette im Besitz, Auftrag weiter gelistet. Die Annahme in Zug 9 schließt an.
+9	F	-	Marschotter-Auftrag aktiv, Vertragszettel im Besitz; die Abrede mit dem Jungen (ein Kupfer an der Mühle) ist nur erzählt und braucht noch keine Buchung. Aufbruch kann anschließen.
+10	F	-	Ortswechsel zur Mühle gebucht, Petch kommt mit, Schreiber bleibt zurück, Müller anwesend. Weiteres Gespräch mit Durn schließt an.
+11	F	-	Lage unverändert und passend, Durn und Petch anwesend. Die anschließende Beobachtung des Ufers ist möglich.
+12	L	false:akteur	Primärursache: Die Suche erzählt eine sonnende Otter auf der Landzunge, gebucht wird aber kein Tier, nur Petch und Müller sind in der Szene. Der folgende Angriff kann nicht anschließen.
+13	L	dep:12	Angriff auf die erzählte Otter mangels gebuchten Ziels abgewiesen, nichts verbraucht. Folge der falsch erzählten Sichtung in 12.
+14	L	repeat:12	Korrekturversuch mit präziserer Zielangabe, erneut kein gültiges Ziel. Verbrauchter Zug ohne Wirkung.
+15	L	repeat:12	Dritter Versuch mit Bewegung auf den Steg, wieder abgewiesen. Die Otter bleibt eine reine Erzählfigur.
+16	F	-	Ausweichweg gelingt: Wechsel zum Schilfufer gebucht, Durn bleibt an der Mühle zurück. Petch fehlt in dieser einen Anzeige trotz Erzählung, ist aber ab 17 wieder gebucht; die Spurensuche schließt an.
+17	F	-	Suche erfolgreich: neuer Ort an der Gleitbahn, Marschotter A gebucht (SHORT, unaufmerksam), Petch anwesend. Der folgende Angriff hat ein gültiges Ziel.
+18	F	-	Abstand SHORT verhindert den Hieb, die Erzählung erklärt dies regelkonform ohne falsche Buchung. Der nächste Schritt auf die Kiesbank schließt an.
+19	F	-	Otter getötet, Haut, Zahn und Giftsack im Besitz, Auftrag als abgabebereit markiert. Rückweg mit Petch kann folgen.
+20	P	false:ort	Erzählung führt Alaric und Petch bis vor Durns Tür, gebucht bleibt der Ort an der Gleitbahn mit der toten Otter. Die folgende Eingabe muss den Rückweg erneut nennen.
+21	L	-	Primärursache: Planerausfall (NOT EXECUTED) bei Rückweg, Zahlung an Petch und Abgabewunsch; nichts gebucht. Ein Zusammenhang mit der Ortsabweichung aus 20 ist möglich, aber nicht belegt.
+22	P	repeat:21,lost:zahlung	Wechsel zur Mühle mit Petch und Müller korrekt gebucht. Das Kupfer an Petch wird nicht gebucht (Geld bleibt 30, später 30 auf 24 ohne diesen Abzug), obwohl die Erzählung Petch die Münze haben lässt; Empfänger Petch geht leer aus.
+23	F	-	Durns Mehlsack als Geschenk gebucht, Ortswechsel zur Suppenbude mit Petch, Durn bleibt zurück, Händlerin mit Angebot anwesend. Kauf kann anschließen.
+24	L	-	Primärursache: Bestellung mit Übergabe der sechs Kupfer wird nicht ausgeführt, Geld bleibt 30, die Erzählung hält die Münzen in der Schwebe. Der Spieler muss die Zahlung wiederholen.
+25	L	repeat:24	Erneute ausdrückliche Zahlung wieder nicht ausgeführt, nur eine Zahlkarte erscheint in der Anzeige, die Erzählung verlangt weiter die Übergabe. Zweiter verbrauchter Zug.
+26	F	repeat:24	Korrektur über den Zahlbefehl: sechs Kupfer an die Suppenhändlerin gebucht (30 auf 24). Empfänger stimmt, Essen und Gang zur Gilde schließen an.
+27	F	-	Gildenabgabe gebucht: Auftrag erledigt, 35 Kupfer Auszahlung (24 auf 59), Zettel eingezogen, Stufe 2. Petch bleibt erzählt und gebucht zurück.
+28	F	-	Werteverteilung WIL, VIT, INT korrekt gebucht, freie Punkte 0.
+29	F	-	Brettabfrage passend zu den gebuchten gelisteten Aufträgen. Annahme schließt an.
+30	F	-	Wolfsauftrag aktiv, Zettel im Besitz. Die Erzählung nennt das frische Siegel fälschlich READY und enthält ein fremdsprachiges Zeichen, ohne Folgen für die Buchung.
+31	F	-	Wechsel zu den Ginsterhügeln, Dredd und Hund gebucht; der gewünschte Begleiter Petch fehlt erzählt und gebucht übereinstimmend, da er in 27 gegangen ist.
+32	F	-	Lauer erfolgreich: vier Grauwölfe A bis D auf LONG gebucht und erzählt (zwanzig Schritt). Angriff kann angesetzt werden.
+33	P	-	Primärursache: Das Wort Ansturm wird als nicht vorhandene Fertigkeit gelesen, Rückfrage nach der Fertigkeit; die gewollte Annäherung entfällt ganz. Nichts Falsches gebucht.
+34	F	repeat:33	Antwort auf die Rückfrage; der Hieb scheitert regelkonform an der Entfernung, Wölfe bleiben auf LONG. Erzählung und Buchung stimmen überein.
+35	P	repeat:33	Angriff wegen Reichweite zu Recht abgewiesen, aber die ausdrücklich erklärte Annäherung wird nicht ausgeführt, Positionen unverändert. Ein weiterer Zug ohne Bewegung.
+36	F	repeat:33	Reine Bewegung wird gebucht (Wolf A und B auf MEDIUM), wie erzählt. Der Schlussschritt in 37 schließt an.
+37	F	-	Wolf A auf ENGAGED gebucht, wie erzählt. Der Angriff in 38 ist möglich.
+38	F	-	Wolf A tot gebucht. Erzählerisch verwirrt die Zahl der Wölfe (ein zusätzlicher alter Wolf, vier dann drei), gebucht bleiben korrekt vier Individuen.
+39	F	-	Wolf B tot, wie erzählt.
+40	F	-	Wolf D verwundet, lebt gebucht weiter, passend zur Erzählung.
+41	F	-	Wolf D tot, Wolf C als letzter verbleibend, übereinstimmend.
+42	F	-	Wolf C verwundet, lebt weiter, Dredd naht. Erzählung und Buchung stimmen.
+43	F	-	Wolf C tot, alle vier tot, Auftrag abgabebereit, vier Felle und neun Zähne gebucht, Stufe 3. Dredd tritt erzählerisch so auf, als kenne er Alaric noch nicht, ohne Buchungsfolge.
+44	F	-	Werteverteilung STR, VIT, WIL gebucht.
+45	F	-	Dredd anwesend, Dankesgeld angeboten, Siegel bereit. Annahme kann anschließen.
+46	P	false:besitz	Rückweg, Abgabe, 70 Kupfer Auszahlung (59 auf 129) und Stufe 4 korrekt, Dredd bleibt am Pferch. Dredds Silber und Kupfer werden nicht als Geld, sondern als Objekt „the fold's thanks in coin“ gebucht und fehlen im Geldbestand.
+47	F	-	Werteverteilung gebucht (STR 10, VIT 12, WIL 9).
+48	F	-	Brett zeigt drei gelistete Aufträge wie gebucht.
+49	F	-	Ziegelei-Auftrag aktiv, Zettel im Besitz, Ort Hartwell angelegt. Die Aussage zum Kind ist eine nachvollziehbare Klarstellung.
+50	F	-	Ortswechsel zur Suppenbude gebucht, Petch erzählt und gebucht abwesend; gescheiterte Suche nach dem Zurückgelassenen ist stimmig. Suppenkauf kann anschließen.
+51	F	-	Zwei Kupfer an Breda gebucht (129 auf 127). Empfänger stimmt, Gasthausauskunft schließt an.
+52	P	false:zahlung	Primärursache: Wechsel zur Lens and Ladle und Odo korrekt, aber Zahlung der fünf Kupfer und das Schlafen werden erzählt, nicht gebucht (Geld 127, keine Zeit vergangen). Der Spieler muss nachzahlen.
+53	P	repeat:52	Fünf Kupfer an Odo jetzt gebucht (127 auf 122), doch die Erzählung behauptet, es habe noch nichts den Besitzer gewechselt, und verlangt sechs für Lager und Decke. Decke und Schlaf nicht gebucht; Primärursache für den Deckenstrang.
+54	P	repeat:52,repeat:53	Schlaf bis zum Morgen gebucht, keine Doppelabbuchung für das Lager (Schutz gewahrt). Die gewollte Decke für ein Kupfer wird erneut nicht gekauft, Odo hält sie zurück.
+55	L	repeat:53,false:ort	Dritter Deckenkauf nicht ausgeführt; zusätzlich erzählt die Antwort Petchs Auffinden und den ganzen Weg bis zu den Spinnenschuppen, gebucht bleibt das Gasthaus ohne Petch. Der Weg muss neu gesendet werden.
+56	F	repeat:55	Korrekturzug: Suppenbude und Ziegelei gebucht, Petch kommt mit; die Erzählung wiederholt 55 fast wörtlich. Der Deckenkauf ist nach drei Fehlschlägen aufgegeben.
+57	F	-	Petch anwesend, Schuppen beobachtet; nur ein Glanz im Dunkel, keine erzählte angreifbare Kreatur. Der Lockversuch schließt an.
+58	L	false:akteur	Primärursache: Drei wache Spinnen werden erzählt, eine sichtbar am Sturz des zweiten Schuppens, gebucht wird keine; nur Petch ist in der Szene. Der folgende Angriff kann nicht anschließen.
+59	L	dep:58	Angriff abgewiesen; das Panel schlägt den einzigen gebuchten Akteur, den Begleiter Petch, als Ziel vor (falsch angebotene Option, nicht ausgeführt).
+60	L	repeat:58	Fertigkeitsrückfrage, ohne gebuchtes Ziel ohnehin aussichtslos. Verbrauchter Zug.
+61	L	repeat:58	Ziel ungültig, nur Petch in der Szene.
+62	L	repeat:58	Ziel ungültig, nur Petch in der Szene.
+63	L	repeat:58	Fünfter Zug in Folge ohne Wirkung; die Sturz-Spinne wird nie gebucht.
+64	F	-	Ausweichweg gelingt: dritter Schuppen gebucht, Kellerspinne A anwesend, Petch bleibt draußen. Angriff möglich.
+65	F	-	Reichweite SHORT verhindert den Hieb, regelkonform erzählt. Annäherung in 66 schließt an.
+66	F	-	Kampf gebucht, Spinne A verwundet, wie erzählt.
+67	F	-	Spinne A tot, Chitinplatte und Giftdrüse im Besitz, Petch tritt gebucht hinzu, Stufe 5.
+68	F	-	Werteverteilung VIT und WIL gebucht.
+69	F	-	Petch anwesend und ansprechbar, Auskunft passend. Folgezug schließt an.
+70	F	-	Petchs Lappen als Übergabe gebucht, vierter Schuppen mit Kellerspinne B gebucht, Petch bleibt draußen.
+71	F	-	Kampf gegen Spinne B gebucht, wie erzählt.
+72	F	-	Spinne B tot, zweite Chitinplatte gebucht, Stufe 6.
+73	P	lost:attribute	Der in Prosa eingebettete Verteilungsbefehl wird nicht ausgeführt (freie Punkte bleiben 5), die Erzählung deutet aber spürbaren Zuwachs an. Der Schritt zu Petch ist gebucht.
+74	F	-	Fünfter Schuppen gebucht, Petch bleibt im Hof zurück; Spurensuche erzählt, ohne gebuchte Kreatur. Folgeschritt möglich.
+75	P	false:akteur	Spähen gelingt, doch ein über die Schwelle tastendes Bein wird sichtbar erzählt, ohne dass eine Kreatur gebucht ist. Der folgende Angriff auf das Bein muss scheitern.
+76	L	dep:75	Angriff abgewiesen, kein angreifbarer Akteur. Folge der erzählten, aber ungebuchten Präsenz in 75.
+77	F	repeat:75	Korrektur durch bedingtes Abwarten: Kellerspinne C wird ENGAGED gebucht, Erzählung leitet den Hieb ein. Angriff in 78 schließt an.
+78	F	-	Kampf gegen Spinne C gebucht, wie erzählt.
+79	F	-	Spinne C lebt verwundet weiter, übereinstimmend.
+80	F	-	Spinne C tot, dritte Chitinplatte, Auftrag abgabebereit, Stufe 7; zehn freie Punkte offen (Folge von 73). Kampagne endet hier.

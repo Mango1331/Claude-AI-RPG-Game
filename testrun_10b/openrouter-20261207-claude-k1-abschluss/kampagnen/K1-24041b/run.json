@@ -1,0 +1,1772 @@
+{
+ "runId": "20261207-233754Z-roadside_livelihood",
+ "build": "4.3.0-c.6.6.287",
+ "git": {
+  "commit": "3eed710d039b",
+  "branch": "HEAD",
+  "dirty": [
+   "vereth-engine/tools/st_live/live/driver.mjs",
+   "avereth-engine/tools/st_live/live/run_live.mjs",
+   "avereth-engine/tools/st_live/live/blind_playability.mjs",
+   "avereth-engine/tools/st_live/live/guides/roadside_livelihood.json"
+  ]
+ },
+ "scenario": null,
+ "stub": false,
+ "seed": 24041,
+ "fixture": null,
+ "fixtureReload": null,
+ "persona": "Warrior: a practical traveller who likes dependable companions and wants to repay an early kindness.",
+ "guide": {
+  "id": "roadside_livelihood",
+  "chain": [
+   "roadside_livelihood"
+  ],
+  "files": [
+   "tools/st_live/live/guides/roadside_livelihood.json"
+  ]
+ },
+ "end": {
+  "kind": "done",
+  "why": null
+ },
+ "timing": {
+  "totalMs": 1718038,
+  "stStartMs": 29581,
+  "setupMs": 62810,
+  "turns": 80,
+  "gameMs": 1274144,
+  "decideMs": 178899
+ },
+ "preflight": {
+  "endpoint": "http://127.0.0.1:8792/r/K1-24041b/api/v1/models",
+  "reachable": true,
+  "status": 200,
+  "models": [
+   "stealth/tinsel-alpha",
+   "qwen/qwen4-35b-a3b",
+   "qwen/qwen4-35b-a3b:tee",
+   "minimax/minimax-m4",
+   "~recursive/flint-latest:free",
+   "recursive/flint-v1.1:free",
+   "z-ai/glm-5.4",
+   "amazon/ergo-1.0",
+   "scaledown/toolcall:free",
+   "~google/gemini-hydrogen-latest",
+   "~google/gemini-carbon-latest",
+   "~google/gemini-neon-latest",
+   "~moonshotai/kimi-pro-latest",
+   "stepfun/step-5",
+   "inclusionai/lingsante-3.1-air-vl",
+   "inclusionai/ling-3.2-air",
+   "upstage/solar-mini-4-5",
+   "upstage/solar-pro-4-contributor",
+   "xiaomi/mimo-v2.6-flash-mopd",
+   "thinkingmachines/inkling-2-mini",
+   "thinkingmachines/inkling-2-mini:tee",
+   "radixark/daisyrose-27b",
+   "mistralai/pixtral-large-2502",
+   "google/gemini-4-neon",
+   "google/gemini-4-neon:batch",
+   "openai/gpt-6.2-astra-pro",
+   "openai/gpt-6.2-astra-pro:batch",
+   "openai/gpt-6.2-astra",
+   "openai/gpt-6.2-astra:batch",
+   "openai/gpt-6.2-sol-pro",
+   "openai/gpt-6.2-sol-pro:batch",
+   "openai/gpt-6.2-sol",
+   "openai/gpt-6.2-sol:batch",
+   "tencent/hy4-flash",
+   "qwen/qwen4-max",
+   "inclusionai/ling-3.2-flash",
+   "google/gemini-4-hydrogen",
+   "google/gemini-4-hydrogen:batch",
+   "baidu/ernie-5.5-flash-preview",
+   "baidu/ernie-light-dt-1.0-intl",
+   "google/gemini-4-carbon",
+   "google/gemini-4-carbon:batch",
+   "thinkingmachines/inkling-2-small",
+   "anthropic/claude-fable-5.2",
+   "anthropic/claude-fable-5.2:batch",
+   "meta/muse-ember",
+   "liquid/lfm-3-1.7b",
+   "liquid/lfm-3-1.7b:free",
+   "google/gemini-omni-1.2-flash",
+   "kt/midm-k-3.0-pro",
+   "google/gemini-omni-1.1-flash",
+   "ricursiveai/ripple-65b-preview",
+   "tencent/hy4",
+   "motif-technologies/motif-3",
+   "z-ai/glm-5.3-flashx-legal",
+   "particle-ai/particle-1",
+   "particle-ai/particle-1:free",
+   "openai/gpt-6.1-terra-pro",
+   "openai/gpt-6.1-terra-pro:batch",
+   "openai/gpt-6.1-terra",
+   "openai/gpt-6.1-terra:batch",
+   "moonshotai/kimi-k3.1-pro",
+   "moonshotai/kimi-k3.1-pro:batch",
+   "minimax/minimax-m3.1-flash",
+   "deepseek/deepseek-v4.1-flash-1017",
+   "deepseek/deepseek-v4.1-flash-1017:batch",
+   "deepseek/deepseek-v4.1-flash-1017:tee",
+   "elorian/glimpse",
+   "reflection/beam-1.0-501b-a23b",
+   "prism-ml/ternary-bonsai-2-9b",
+   "meta/muse-spark-open",
+   "nvidia/nemotron-3.5-super-vl",
+   "nvidia/nemotron-3.5-super-vl:free",
+   "liquid/lfm-2.5-24b-a2b",
+   "google/gemini-4-argon",
+   "google/gemini-4-argon:batch",
+   "scaledown/summarize",
+   "scaledown/extract",
+   "meta/muse-wonder",
+   "anthropic/claude-haiku-5.5",
+   "anthropic/claude-haiku-5.5:batch",
+   "google/gemini-nano-banana-2.1",
+   "mistralai/mistral-large-4-0",
+   "inclusionai/ling-3.1-flash",
+   "openai/gpt-6.1-sol-pro",
+   "openai/gpt-6.1-sol-pro:batch",
+   "openai/gpt-6.1-sol",
+   "openai/gpt-6.1-sol:batch",
+   "anthropic/claude-sonnet-5.5",
+   "anthropic/claude-sonnet-5.5:batch",
+   "perceptron/perceptron-mk1.5",
+   "fireworks/ember-1",
+   "z-ai/glm-5.3-prime",
+   "qwen/qwen3.8-max-prime",
+   "aion-labs/aion-3.5-mini",
+   "aion-labs/aion-3.5",
+   "cohere/command-a-plus",
+   "openai/gpt-6-luna-pro",
+   "openai/gpt-6-luna-pro:batch",
+   "openai/gpt-6-luna",
+   "openai/gpt-6-luna:batch",
+   "openai/gpt-6-sol-pro",
+   "openai/gpt-6-sol-pro:batch",
+   "openai/gpt-6-sol",
+   "openai/gpt-6-sol:batch",
+   "anthropic/claude-opus-5.5",
+   "anthropic/claude-opus-5.5:batch",
+   "xiaomi/mimo-v2.6-pro-ultraspeed",
+   "xiaomi/mimo-v2.6-flash",
+   "xiaomi/mimo-v2.6-pro",
+   "x-ai/grok-4.7",
+   "x-ai/grok-4.7:batch",
+   "qwen/qwen3.8-omni-flash",
+   "prism-ml/ternary-bonsai-2-27b",
+   "z-ai/glm-5.3-flashx",
+   "~deepseek/deepseek-pro-latest",
+   "~deepseek/deepseek-flash-latest",
+   "~deepseek/deepseek-flash-latest:tee",
+   "inference-net/schematron-v2-turbo",
+   "inference-net/schematron-v2-small",
+   "~openai/gpt-astra-latest",
+   "~openai/gpt-sol-latest",
+   "~openai/gpt-terra-latest",
+   "~openai/gpt-luna-latest",
+   "sakana/fugu-ultra-v2",
+   "sakana/fugu-max",
+   "inclusionai/ling-3.0-flash-vl",
+   "deepseek/deepseek-v4.1-flash",
+   "deepseek/deepseek-v4.1-flash:batch",
+   "openai/gpt-6-astra",
+   "openai/gpt-6-astra:batch",
+   "openai/gpt-6-astra-pro",
+   "openai/gpt-6-astra-pro:batch",
+   "qwen/qwen3.8-max-0902",
+   "qwen/qwen3.8-max-0902:batch",
+   "meta/muse-spark-1.3",
+   "google/gemini-3.8-flash",
+   "google/gemini-3.8-flash:batch",
+   "anthropic/claude-fable-5.1",
+   "anthropic/claude-fable-5.1:batch",
+   "ibm-granite/granite-4.2-8b",
+   "tencent/hy4-preview",
+   "~z-ai/glm-flash-latest",
+   "~z-ai/glm-flash-latest:tee",
+   "qwen/qwen3.8-flash",
+   "z-ai/glm-5.3-flash",
+   "z-ai/glm-5.3-flash:batch",
+   "z-ai/glm-5.3-flash:tee",
+   "deepseek/deepseek-v4-flash-vision-exp",
+   "tencent/hy-mt2-1.8b",
+   "tencent/hy-mt2-30b-a3b",
+   "~z-ai/glm-latest",
+   "tencent/hy-mt2-7b",
+   "z-ai/glm-5.3",
+   "z-ai/glm-5.3:batch",
+   "qwen/qwen3.8-27b",
+   "qwen/qwen3.8-27b:batch",
+   "google/gemini-3.7-flash",
+   "google/gemini-3.7-flash:batch",
+   "bytedance-seed/seed-2-1-turbo",
+   "qwen/qwen3.8-2.4t-a95b",
+   "deepseek/deepseek-v4-pro-0813",
+   "x-ai/grok-4.6",
+   "x-ai/grok-4.6:batch",
+   "nvidia/nemotron-3.5-lightning",
+   "nvidia/nemotron-3.5-lightning:free",
+   "upstage/solar-pro4",
+   "meta/muse-glimmer-30b",
+   "meta/muse-glimmer-30b:batch",
+   "meta/muse-spark-1.2",
+   "~deepseek/deepseek-v4-flash-latest",
+   "deepseek/deepseek-v4-flash-0731",
+   "deepseek/deepseek-v4-flash-0731:batch",
+   "thinkingmachines/inkling-small",
+   "thinkingmachines/inkling-small:batch",
+   "qwen/qwen3.7-flash",
+   "anthropic/claude-opus-5",
+   "anthropic/claude-opus-5:batch",
+   "inclusionai/ling-3.0-flash",
+   "google/gemini-3.6-flash",
+   "google/gemini-3.6-flash:batch",
+   "google/gemini-3.5-flash-lite",
+   "google/gemini-3.5-flash-lite:batch",
+   "thinkingmachines/inkling",
+   "moonshotai/kimi-k3",
+   "moonshotai/kimi-k3:batch",
+   "meta/muse-spark-1.1",
+   "openai/gpt-5.6-luna-pro",
+   "openai/gpt-5.6-luna-pro:batch",
+   "openai/gpt-5.6-luna",
+   "openai/gpt-5.6-luna:batch",
+   "openai/gpt-5.6-terra-pro",
+   "openai/gpt-5.6-terra-pro:batch",
+   "openai/gpt-5.6-terra",
+   "openai/gpt-5.6-terra:batch",
+   "openai/gpt-5.6-sol-pro",
+   "openai/gpt-5.6-sol-pro:batch",
+   "openai/gpt-5.6-sol",
+   "openai/gpt-5.6-sol:batch",
+   "x-ai/grok-4.5",
+   "~x-ai/grok-latest",
+   "aion-labs/aion-3.0-mini",
+   "aion-labs/aion-3.0",
+   "tencent/hy3",
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.1-flash-lite-image",
+   "sakana/fugu-ultra",
+   "google/gemini-3.1-flash-image",
+   "google/gemini-3-pro-image",
+   "z-ai/glm-5.2",
+   "z-ai/glm-5.2:tee",
+   "moonshotai/kimi-k2.7-code",
+   "~anthropic/claude-fable-latest",
+   "anthropic/claude-fable-5",
+   "nvidia/nemotron-3-ultra-550b-a55b",
+   "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "qwen/qwen3.7-plus",
+   "qwen/qwen3.7-plus:batch",
+   "minimax/minimax-m3",
+   "minimax/minimax-m3:batch",
+   "stepfun/step-3.7-flash",
+   "anthropic/claude-opus-4.8",
+   "qwen/qwen3.7-max",
+   "google/gemini-3.5-flash",
+   "google/gemini-3.5-flash:batch",
+   "perceptron/perceptron-mk1",
+   "google/gemini-3.1-flash-lite",
+   "google/gemini-3.1-flash-lite:batch",
+   "openai/gpt-chat-latest",
+   "x-ai/grok-4.3",
+   "x-ai/grok-4.3:batch",
+   "mistralai/mistral-medium-3-5",
+   "mistralai/mistral-medium-3-5:batch",
+   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "~anthropic/claude-haiku-latest",
+   "~openai/gpt-mini-latest",
+   "~google/gemini-pro-latest",
+   "~moonshotai/kimi-latest",
+   "~google/gemini-flash-latest",
+   "~anthropic/claude-sonnet-latest",
+   "qwen/qwen3.5-plus-20260420",
+   "qwen/qwen3.6-flash",
+   "qwen/qwen3.6-35b-a3b",
+   "qwen/qwen3.6-27b",
+   "openai/gpt-5.5-pro",
+   "openai/gpt-5.5",
+   "deepseek/deepseek-v4-pro",
+   "deepseek/deepseek-v4-flash",
+   "openai/gpt-5.4-image-2",
+   "~anthropic/claude-opus-latest",
+   "moonshotai/kimi-k2.6",
+   "anthropic/claude-opus-4.7",
+   "z-ai/glm-5.1",
+   "z-ai/glm-5.1:tee",
+   "google/gemma-4-26b-a4b-it",
+   "google/gemma-4-26b-a4b-it:free",
+   "google/gemma-4-26b-a4b-it:tee",
+   "google/gemma-4-31b-it",
+   "google/gemma-4-31b-it:free",
+   "qwen/qwen3.6-plus",
+   "z-ai/glm-5v-turbo",
+   "x-ai/grok-4.20-multi-agent",
+   "x-ai/grok-4.20",
+   "google/lyria-3-pro-preview",
+   "google/lyria-3-clip-preview",
+   "rekaai/reka-edge",
+   "minimax/minimax-m2.7",
+   "openai/gpt-5.4-nano",
+   "openai/gpt-5.4-mini",
+   "mistralai/mistral-small-2603",
+   "mistralai/mistral-small-2603:batch",
+   "z-ai/glm-5-turbo",
+   "nvidia/nemotron-3-super-120b-a12b",
+   "bytedance-seed/seed-2.0-lite",
+   "qwen/qwen3.5-9b",
+   "openai/gpt-5.4-pro",
+   "openai/gpt-5.4",
+   "google/gemini-3.1-flash-lite-preview",
+   "bytedance-seed/seed-2.0-mini",
+   "google/gemini-3.1-flash-image-preview",
+   "qwen/qwen3.5-35b-a3b",
+   "qwen/qwen3.5-27b",
+   "qwen/qwen3.5-122b-a10b",
+   "qwen/qwen3.5-flash-02-23",
+   "google/gemini-3.1-pro-preview-customtools",
+   "openai/gpt-5.3-codex",
+   "aion-labs/aion-2.0",
+   "google/gemini-3.1-pro-preview",
+   "google/gemini-3.1-pro-preview:batch",
+   "anthropic/claude-sonnet-4.6",
+   "qwen/qwen3.5-plus-02-15",
+   "qwen/qwen3.5-397b-a17b",
+   "minimax/minimax-m2.5",
+   "z-ai/glm-5",
+   "anthropic/claude-opus-4.6",
+   "qwen/qwen3-coder-next",
+   "moonshotai/kimi-k2.5",
+   "writer/palmyra-x5",
+   "openai/gpt-audio",
+   "openai/gpt-audio-mini",
+   "z-ai/glm-4.7-flash",
+   "openai/gpt-5.2-codex",
+   "z-ai/glm-4.7",
+   "google/gemini-3-flash-preview",
+   "google/gemini-3-flash-preview:batch",
+   "nvidia/nemotron-3-nano-30b-a3b",
+   "openai/gpt-5.2-pro",
+   "openai/gpt-5.2",
+   "relace/relace-search",
+   "z-ai/glm-4.6v",
+   "openai/gpt-5.1-codex-max",
+   "amazon/nova-2-lite-v1",
+   "mistralai/ministral-14b-2512",
+   "mistralai/ministral-8b-2512",
+   "mistralai/ministral-8b-2512:batch",
+   "mistralai/ministral-3b-2512",
+   "mistralai/mistral-large-2512",
+   "mistralai/mistral-large-2512:batch",
+   "deepseek/deepseek-v3.2",
+   "anthropic/claude-opus-4.5",
+   "google/gemini-3-pro-image-preview",
+   "openai/gpt-5.1",
+   "openai/gpt-5.1-codex",
+   "openai/gpt-5.1-codex-mini",
+   "amazon/nova-premier-v1",
+   "perplexity/sonar-pro-search",
+   "mistralai/voxtral-small-24b-2507",
+   "openai/gpt-oss-safeguard-20b",
+   "anthropic/claude-haiku-4.5",
+   "qwen/qwen3-vl-8b-instruct",
+   "openai/gpt-5-image",
+   "google/gemini-2.5-flash-image",
+   "qwen/qwen3-vl-30b-a3b-instruct",
+   "openai/gpt-5-pro",
+   "z-ai/glm-4.6",
+   "anthropic/claude-sonnet-4.5",
+   "deepseek/deepseek-v3.2-exp",
+   "thedrummer/cydonia-24b-v4.1",
+   "relace/relace-apply-3",
+   "qwen/qwen3-vl-235b-a22b-instruct",
+   "deepseek/deepseek-v3.1-terminus",
+   "qwen/qwen3-coder-flash",
+   "qwen/qwen3-next-80b-a3b-instruct",
+   "nousresearch/hermes-4-405b",
+   "deepseek/deepseek-chat-v3.1",
+   "z-ai/glm-4.5v",
+   "openai/gpt-5",
+   "openai/gpt-5-mini",
+   "openai/gpt-5-nano",
+   "openai/gpt-5-nano:batch",
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-120b:batch",
+   "openai/gpt-oss-20b",
+   "openai/gpt-oss-20b:batch",
+   "anthropic/claude-opus-4.1",
+   "mistralai/codestral-2508",
+   "mistralai/codestral-2508:batch",
+   "qwen/qwen3-coder-30b-a3b-instruct",
+   "qwen/qwen3-30b-a3b-instruct-2507",
+   "z-ai/glm-4.5",
+   "z-ai/glm-4.5-air",
+   "qwen/qwen3-coder",
+   "bytedance/ui-tars-1.5-7b",
+   "google/gemini-2.5-flash-lite",
+   "qwen/qwen3-235b-a22b-2507",
+   "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+   "tngtech/deepseek-r1t2-chimera",
+   "morph/morph-v3-large",
+   "morph/morph-v3-large:batch",
+   "morph/morph-v3-fast",
+   "morph/morph-v3-fast:batch",
+   "mistralai/mistral-small-3.2-24b-instruct",
+   "openai/o3-pro",
+   "google/gemini-2.5-pro-preview",
+   "deepseek/deepseek-r1-0528",
+   "meta-llama/llama-guard-4-12b",
+   "qwen/qwen3-30b-a3b",
+   "qwen/qwen3-14b",
+   "qwen/qwen3-32b",
+   "openai/o3",
+   "openai/gpt-4.1",
+   "openai/gpt-4.1-mini",
+   "openai/gpt-4.1-nano",
+   "meta-llama/llama-4-maverick",
+   "meta-llama/llama-4-scout",
+   "deepseek/deepseek-chat-v3-0324",
+   "mistralai/mistral-small-3.1-24b-instruct",
+   "google/gemma-3-4b-it",
+   "google/gemma-3-12b-it",
+   "cohere/command-a",
+   "rekaai/reka-flash-3",
+   "google/gemma-3-27b-it",
+   "thedrummer/skyfall-36b-v2",
+   "perplexity/sonar-reasoning-pro",
+   "perplexity/sonar-pro",
+   "perplexity/sonar-deep-research",
+   "aion-labs/aion-rp-llama-3.1-8b",
+   "qwen/qwen2.5-vl-72b-instruct",
+   "qwen/qwen-plus",
+   "mistralai/mistral-small-24b-instruct-2501",
+   "perplexity/sonar",
+   "microsoft/phi-4",
+   "deepseek/deepseek-chat",
+   "cohere/command-r7b-12-2024",
+   "meta-llama/llama-3.3-70b-instruct",
+   "amazon/nova-lite-v1",
+   "amazon/nova-micro-v1",
+   "amazon/nova-pro-v1",
+   "openai/gpt-4o-2024-11-20",
+   "qwen/qwen-2.5-coder-32b-instruct",
+   "thedrummer/unslopnemo-12b",
+   "meta-llama/llama-3.2-3b-instruct",
+   "qwen/qwen-2.5-72b-instruct",
+   "cohere/command-r-08-2024",
+   "cohere/command-r-plus-08-2024",
+   "sao10k/l3-lunaris-8b",
+   "openai/gpt-4o-2024-08-06",
+   "meta-llama/llama-3.1-70b-instruct",
+   "meta-llama/llama-3.1-8b-instruct",
+   "mistralai/mistral-nemo",
+   "openai/gpt-4o-mini",
+   "openai/gpt-4o-mini-2024-07-18",
+   "google/gemma-2-27b-it",
+   "openai/gpt-4o",
+   "openai/gpt-4o-2024-05-13",
+   "gryphe/mythomax-l2-13b",
+   "openrouter/auto",
+   "openrouter/auto-code",
+   "typesafe/jev-router",
+   "nvidia/switchyard",
+   "openrouter/auto-beta",
+   "openrouter/fusion",
+   "openrouter/pareto-code",
+   "openrouter/free"
+  ],
+  "found": true,
+  "error": null
+ },
+ "route": {
+  "profile": {
+   "source": "custom",
+   "via": "custom_url",
+   "url": "http://127.0.0.1:5001/v1",
+   "model": "mock-narrator",
+   "key": "secrets.json api_key_custom"
+  },
+  "runner": {
+   "source": "custom",
+   "via": "custom_url",
+   "url": "http://127.0.0.1:8792/r/K1-24041b/api/v1",
+   "model": "z-ai/glm-5.3-flash",
+   "key": "secrets.json api_key_custom"
+  },
+  "same": false,
+  "differences": [
+   "OpenRouter explicitly selected for this isolated runner; original ST profile is unchanged"
+  ],
+  "reverseProxy": null,
+  "proxyPassword": false,
+  "proxyPresets": true
+ },
+ "player": {
+  "type": "llm",
+  "readPauseMs": 2000,
+  "reasoning": {
+   "body": {
+    "reasoning_effort": "low"
+   },
+   "source": "profile",
+   "keys": [
+    "reasoning_effort"
+   ],
+   "note": "as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model"
+  },
+  "probe": {
+   "ok": true,
+   "status": 200,
+   "finish": "stop",
+   "content": "OK",
+   "reasoningChars": 102,
+   "error": null
+  },
+  "dropped": null
+ },
+ "setup": {
+  "card": "Avereth V4",
+  "greeting": "profile",
+  "world": "Avereth World Lore v0.15",
+  "preset": "Avereth Narrator V4",
+  "source": "custom",
+  "via": "custom_url",
+  "model": "z-ai/glm-5.3-flash",
+  "stream": false,
+  "startStatsBonus": null,
+  "host": "127.0.0.1:8792",
+  "pairedStart": {
+   "seed": 24041,
+   "location": "loc.glassmere"
+  }
+ },
+ "conn": {
+  "mainApi": "openai",
+  "source": "custom",
+  "url": "http://127.0.0.1:8792/r/K1-24041b/api/v1",
+  "model": "z-ai/glm-5.3-flash",
+  "stream": false,
+  "preset": "Avereth Narrator V4",
+  "connected": true,
+  "status": "Status check bypassed"
+ },
+ "chatId": "Avereth Live 20261207-233754Z-roadside_livelihood",
+ "safeContinuations": 0,
+ "turns": [
+  {
+   "turn": 1,
+   "text": "I choose Warrior as my base class.",
+   "decideMs": 935,
+   "ok": true,
+   "ms": 2894,
+   "replyMs": 466,
+   "uiSample": {
+    "submittedAt": 1796686737819,
+    "visibleMs": null,
+    "usableMs": 765
+   },
+   "outcome": "engine",
+   "milestone": "creation_complete"
+  },
+  {
+   "turn": 2,
+   "text": "I pick Heavy Slash and Guard as my two starter skills.",
+   "decideMs": 542,
+   "ok": true,
+   "ms": 2689,
+   "replyMs": 312,
+   "uiSample": {
+    "submittedAt": 1796686743281,
+    "visibleMs": null,
+    "usableMs": 562
+   },
+   "outcome": "engine",
+   "milestone": "creation_complete"
+  },
+  {
+   "turn": 3,
+   "text": "I head into Glassmere, looking for the Adventurers' Guild hall.",
+   "decideMs": 659,
+   "ok": true,
+   "ms": 35836,
+   "replyMs": 24014,
+   "uiSample": {
+    "submittedAt": 1796686748650,
+    "visibleMs": 24010,
+    "usableMs": 33707
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 4,
+   "text": "I pay the two silver and ask the clerk to register me with the Guild.",
+   "decideMs": 4170,
+   "ok": true,
+   "ms": 12473,
+   "replyMs": 5760,
+   "uiSample": {
+    "submittedAt": 1796686790709,
+    "visibleMs": 5753,
+    "usableMs": 10340
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 5,
+   "text": "I thank the clerk and go read the five notices on the Novice board.",
+   "decideMs": 2381,
+   "ok": true,
+   "ms": 13263,
+   "replyMs": 5723,
+   "uiSample": {
+    "submittedAt": 1796686807618,
+    "visibleMs": 5719,
+    "usableMs": 11386
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 6,
+   "text": "I take the notice 'Has Anyone Been at the Cleft Spring Hut?' and ask the clerk to accept it for me.",
+   "decideMs": 1883,
+   "ok": true,
+   "ms": 12960,
+   "replyMs": 6196,
+   "uiSample": {
+    "submittedAt": 1796686824903,
+    "visibleMs": 6192,
+    "usableMs": 11081
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 7,
+   "text": "I head north out of Glassmere, following the stream toward the cleft spring hut.",
+   "decideMs": 649,
+   "ok": true,
+   "ms": 15472,
+   "replyMs": 7689,
+   "uiSample": {
+    "submittedAt": 1796686840780,
+    "visibleMs": 7948,
+    "usableMs": 13597
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 8,
+   "text": "The contract goal is met, so I head back south along the stream to the Guild hall in Glassmere to turn in the slip.",
+   "decideMs": 1621,
+   "ok": true,
+   "ms": 18562,
+   "replyMs": 6423,
+   "uiSample": {
+    "submittedAt": 1796686859984,
+    "visibleMs": 6689,
+    "usableMs": 16422
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 9,
+   "text": "I pick up the coin from the counter and glance over at the quarrel about the serpent tally.",
+   "decideMs": 5050,
+   "ok": true,
+   "ms": 14989,
+   "replyMs": 5701,
+   "uiSample": {
+    "submittedAt": 1796686885708,
+    "visibleMs": 5697,
+    "usableMs": 12843
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 10,
+   "text": "#assign STR 3 VIT 2",
+   "decideMs": 2639,
+   "ok": true,
+   "ms": 2700,
+   "replyMs": 314,
+   "uiSample": {
+    "submittedAt": 1796686905621,
+    "visibleMs": null,
+    "usableMs": 564
+   },
+   "outcome": "system",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 11,
+   "text": "I leave the quarrel to settle itself and ask the clerk what else is on the novice board tonight.",
+   "decideMs": 1231,
+   "ok": true,
+   "ms": 11235,
+   "replyMs": 7221,
+   "uiSample": {
+    "submittedAt": 1796686911698,
+    "visibleMs": 7492,
+    "usableMs": 9099
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 12,
+   "text": "I take the Reedwater Serpents notice from the board and ask the clerk to accept the contract for me.",
+   "decideMs": 1140,
+   "ok": true,
+   "ms": 17553,
+   "replyMs": 7187,
+   "uiSample": {
+    "submittedAt": 1796686926208,
+    "visibleMs": 7183,
+    "usableMs": 15678
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 13,
+   "text": "Nell, I'm bound south for the shallows anyway — I'll look for Tam at the third weir and tell him you're looking.",
+   "decideMs": 3732,
+   "ok": true,
+   "ms": 21507,
+   "replyMs": 9622,
+   "uiSample": {
+    "submittedAt": 1796686949691,
+    "visibleMs": 9929,
+    "usableMs": 19359
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 14,
+   "text": "I follow the stream south past the last fields toward the eel-fishers' stilt-hut and the third weir, watching for Tam's red scarf.",
+   "decideMs": 2971,
+   "ok": true,
+   "ms": 20851,
+   "replyMs": 8995,
+   "uiSample": {
+    "submittedAt": 1796686976392,
+    "visibleMs": 9249,
+    "usableMs": 18969
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 15,
+   "text": "I wade toward the V-wake in the first pool with my blade ready and strike at the serpent making it.",
+   "decideMs": 2454,
+   "ok": true,
+   "ms": 5511,
+   "replyMs": 3128,
+   "uiSample": {
+    "submittedAt": 1796687001972,
+    "visibleMs": null,
+    "usableMs": 3378
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 16,
+   "text": "I move along the walkway toward the third weir and hail Tam of the Reedwater, telling him Nell is fretting and looking for him.",
+   "decideMs": 5718,
+   "ok": true,
+   "ms": 29257,
+   "replyMs": 10346,
+   "uiSample": {
+    "submittedAt": 1796687015359,
+    "visibleMs": 10342,
+    "usableMs": 27127
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 17,
+   "text": "\"Work. I took the Guild contract to thin the serpents — three of them, by the tally. That wake out there may be one of them.\"",
+   "decideMs": 12956,
+   "ok": true,
+   "ms": 16630,
+   "replyMs": 7792,
+   "uiSample": {
+    "submittedAt": 1796687059838,
+    "visibleMs": 7788,
+    "usableMs": 14751
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 18,
+   "text": "\"Alaric. It won't come to baskets or the rake — so maybe we give it what it wants: bait in the shallows, with us waiting spear-side.\"",
+   "decideMs": 1587,
+   "ok": true,
+   "ms": 17332,
+   "replyMs": 8797,
+   "uiSample": {
+    "submittedAt": 1796687080333,
+    "visibleMs": 9053,
+    "usableMs": 15460
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 19,
+   "text": "I grip Tam's forearm in the fisher's shake. \"Partners. We'll do it your way — but no wading, and quiet when it comes up. Fetch your spear and I'll bring the cuttings.\"",
+   "decideMs": 1005,
+   "ok": true,
+   "ms": 8188,
+   "replyMs": 5804,
+   "uiSample": {
+    "submittedAt": 1796687100909,
+    "visibleMs": null,
+    "usableMs": 6049
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 20,
+   "text": "We head to the hut: Tam takes his spear off the wall while I fetch the half-barrel of eel cuttings from under the tarp.",
+   "decideMs": 907,
+   "ok": true,
+   "ms": 16889,
+   "replyMs": 5772,
+   "uiSample": {
+    "submittedAt": 1796687112246,
+    "visibleMs": 6064,
+    "usableMs": 15008
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 21,
+   "text": "I take the half-barrel of eel cuttings and help Tam spread it on the oilcloth for carrying.",
+   "decideMs": 2664,
+   "ok": true,
+   "ms": 17242,
+   "replyMs": 8487,
+   "uiSample": {
+    "submittedAt": 1796687134236,
+    "visibleMs": 8483,
+    "usableMs": 15112
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 22,
+   "text": "I keep my corners level and lead the way out to the shin-deep edge of the first pool, stepping slow and quiet, and lay the spread where Tam showed — front third of the cloth, then we back off behind it.",
+   "decideMs": 1129,
+   "ok": true,
+   "ms": 19788,
+   "replyMs": 7950,
+   "uiSample": {
+    "submittedAt": 1796687154848,
+    "visibleMs": 8206,
+    "usableMs": 17914
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 23,
+   "text": "I draw my sword slow and quiet, sink to a crouch on the walkway stones beside Tam, and go still — counting my ground for the retreat.",
+   "decideMs": 877,
+   "ok": true,
+   "ms": 20163,
+   "replyMs": 10060,
+   "uiSample": {
+    "submittedAt": 1796687177774,
+    "visibleMs": 10377,
+    "usableMs": 18034
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 24,
+   "text": "\"Head's yours to pin — my blade takes the neck just behind the jaws, on your hold. Go when it dips to feed again.\"",
+   "decideMs": 3368,
+   "ok": true,
+   "ms": 16161,
+   "replyMs": 10587,
+   "uiSample": {
+    "submittedAt": 1796687203624,
+    "visibleMs": 10581,
+    "usableMs": 14033
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 25,
+   "text": "I strike now — a quick blow at the neck just behind the jaws the moment Tam's spear pins the head.",
+   "decideMs": 5031,
+   "ok": true,
+   "ms": 4490,
+   "replyMs": 2103,
+   "uiSample": {
+    "submittedAt": 1796687227180,
+    "visibleMs": null,
+    "usableMs": 2356
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 26,
+   "text": "I strike at the feeding serpent's neck the instant Tam's spear pins the head, without waiting to call a target.",
+   "decideMs": 1268,
+   "ok": true,
+   "ms": 16376,
+   "replyMs": 10634,
+   "uiSample": {
+    "submittedAt": 1796687235188,
+    "visibleMs": 10895,
+    "usableMs": 14243
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 27,
+   "text": "I strike at the pinned serpent's neck behind the jaws.",
+   "decideMs": 1076,
+   "ok": true,
+   "ms": 16289,
+   "replyMs": 9268,
+   "uiSample": {
+    "submittedAt": 1796687254927,
+    "visibleMs": 9265,
+    "usableMs": 14162
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 28,
+   "text": "I wrench my blade free of the bone and strike again at the pinned serpent's neck, calling to Tam: 'Second one coming in from the reeds behind us!'",
+   "decideMs": 1110,
+   "ok": true,
+   "ms": 5286,
+   "replyMs": 2908,
+   "uiSample": {
+    "submittedAt": 1796687274631,
+    "visibleMs": null,
+    "usableMs": 3159
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 29,
+   "text": "I wrench my blade free and strike again at the serpent Tam has pinned, shouting over my shoulder: 'Second one in the reeds behind us!'",
+   "decideMs": 1736,
+   "ok": true,
+   "ms": 14081,
+   "replyMs": 6802,
+   "uiSample": {
+    "submittedAt": 1796687283945,
+    "visibleMs": 6799,
+    "usableMs": 12207
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 30,
+   "text": "I strike again at the serpent's neck behind the jaws, keeping my eyes on the second wake behind us.",
+   "decideMs": 2196,
+   "ok": true,
+   "ms": 7068,
+   "replyMs": 4679,
+   "uiSample": {
+    "submittedAt": 1796687302505,
+    "visibleMs": null,
+    "usableMs": 4928
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 31,
+   "text": "I strike at the second serpent as it approaches through the reeds.",
+   "decideMs": 1333,
+   "ok": true,
+   "ms": 4818,
+   "replyMs": 2423,
+   "uiSample": {
+    "submittedAt": 1796687313227,
+    "visibleMs": null,
+    "usableMs": 2674
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 32,
+   "text": "I strike at the serpent.",
+   "decideMs": 2048,
+   "ok": true,
+   "ms": 4381,
+   "replyMs": 1652,
+   "uiSample": {
+    "submittedAt": 1796687322427,
+    "visibleMs": null,
+    "usableMs": 2252
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 33,
+   "text": "I hold my blade ready and wait at the stones for the wake to show itself, watching the water.",
+   "decideMs": 1427,
+   "ok": true,
+   "ms": 19711,
+   "replyMs": 7844,
+   "uiSample": {
+    "submittedAt": 1796687330529,
+    "visibleMs": 7839,
+    "usableMs": 17577
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 34,
+   "text": "\"Holding,\" I answer Tam quietly, keeping my blade low at the stones and watching the dark shape in the shallows.",
+   "decideMs": 1326,
+   "ok": true,
+   "ms": 17988,
+   "replyMs": 8641,
+   "uiSample": {
+    "submittedAt": 1796687353931,
+    "visibleMs": 8895,
+    "usableMs": 15857
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 35,
+   "text": "\"Holding for now,\" I answer Tam, eyes on the backed-off wake. \"And Tam — I came with word from the third weir: Nell is looking for you. She hasn't seen you since yesterday's eel-run.\"",
+   "decideMs": 2646,
+   "ok": true,
+   "ms": 18688,
+   "replyMs": 7314,
+   "uiSample": {
+    "submittedAt": 1796687376996,
+    "visibleMs": 7310,
+    "usableMs": 16561
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 36,
+   "text": "\"Then we finish this before the water finishes our footing. I'll finish off the pinned one — can you keep your spear on it while I strike?\"",
+   "decideMs": 1014,
+   "ok": true,
+   "ms": 15827,
+   "replyMs": 7781,
+   "uiSample": {
+    "submittedAt": 1796687398961,
+    "visibleMs": 7777,
+    "usableMs": 13694
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 37,
+   "text": "I cut the pinned serpent's neck while Tam holds it down.",
+   "decideMs": 2905,
+   "ok": true,
+   "ms": 4058,
+   "replyMs": 1664,
+   "uiSample": {
+    "submittedAt": 1796687420097,
+    "visibleMs": null,
+    "usableMs": 1919
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 38,
+   "text": "I strike at the first serpent with my blade.",
+   "decideMs": 1252,
+   "ok": true,
+   "ms": 3771,
+   "replyMs": 1385,
+   "uiSample": {
+    "submittedAt": 1796687427803,
+    "visibleMs": null,
+    "usableMs": 1636
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 39,
+   "text": "\"Then we stand very still,\" I murmur, keeping my blade low. \"What are the reeds afraid of, Tam? Anything hunt a serpent this big?\"",
+   "decideMs": 3802,
+   "ok": true,
+   "ms": 17569,
+   "replyMs": 9494,
+   "uiSample": {
+    "submittedAt": 1796687437728,
+    "visibleMs": 9759,
+    "usableMs": 15424
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 40,
+   "text": "I keep still as stones beside Tam, blade low, watching the water around the walkway for any sign of what comes.",
+   "decideMs": 2384,
+   "ok": true,
+   "ms": 17607,
+   "replyMs": 10838,
+   "uiSample": {
+    "submittedAt": 1796687460240,
+    "visibleMs": 11102,
+    "usableMs": 15475
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 41,
+   "text": "\"I'll get it,\" I whisper, and reach carefully for the floating eel cutting, keeping one eye on the water.",
+   "decideMs": 3441,
+   "ok": true,
+   "ms": 12846,
+   "replyMs": 8913,
+   "uiSample": {
+    "submittedAt": 1796687483702,
+    "visibleMs": 9166,
+    "usableMs": 10707
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 42,
+   "text": "I sit back slowly as Tam says, keeping my blade in hand. \"Then we hold the pin and let it drift. What's your read, Tam — is whatever's out there drawn to the eel, or to us?\"",
+   "decideMs": 2036,
+   "ok": true,
+   "ms": 10553,
+   "replyMs": 6005,
+   "uiSample": {
+    "submittedAt": 1796687501023,
+    "visibleMs": 6311,
+    "usableMs": 8669
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 43,
+   "text": "I keep my voice low. \"Tam, if that's the old bull come for what bleeds, that pin's not worth our lives. Say the word and we slip back off the walkway together — slow as the rain lets us.\"",
+   "decideMs": 3599,
+   "ok": true,
+   "ms": 15808,
+   "replyMs": 8166,
+   "uiSample": {
+    "submittedAt": 1796687517691,
+    "visibleMs": 8414,
+    "usableMs": 13666
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 44,
+   "text": "\"Then we hold, Tam. Give it its moment — but if that dimple shows a shape, the word's yours.\" I keep still on the stones, blade ready, watching the reed line.",
+   "decideMs": 854,
+   "ok": true,
+   "ms": 22650,
+   "replyMs": 10121,
+   "uiSample": {
+    "submittedAt": 1796687536796,
+    "visibleMs": 10385,
+    "usableMs": 20512
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 45,
+   "text": "I back away with Tam toward the hut, keeping my eyes on the water and my blade ready, not turning my back until the stone is under the hut.",
+   "decideMs": 1723,
+   "ok": true,
+   "ms": 13433,
+   "replyMs": 8076,
+   "uiSample": {
+    "submittedAt": 1796687563847,
+    "visibleMs": 8325,
+    "usableMs": 11298
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 46,
+   "text": "\"Alaric, Guild man — here on the serpent contract. The blade's for whatever the water sends.\" I climb up onto the platform as he directs, keeping an eye on the water. \"You know a way off this marsh if it comes to it?\"",
+   "decideMs": 1708,
+   "ok": true,
+   "ms": 23899,
+   "replyMs": 9134,
+   "uiSample": {
+    "submittedAt": 1796687581346,
+    "visibleMs": 9129,
+    "usableMs": 22011
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 47,
+   "text": "\"We go south, Dagget — your brother first, the serpent second. What's the safest line along the weirs from here?\"",
+   "decideMs": 939,
+   "ok": true,
+   "ms": 19308,
+   "replyMs": 11158,
+   "uiSample": {
+    "submittedAt": 1796687608661,
+    "visibleMs": 11472,
+    "usableMs": 17428
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 48,
+   "text": "\"Then we move now, Dagget — your brother first.\" I follow him down the ladder, blade ready, staying quiet on the weir stones as he leads south toward the third weir and the run-bell.",
+   "decideMs": 812,
+   "ok": true,
+   "ms": 20271,
+   "replyMs": 6087,
+   "uiSample": {
+    "submittedAt": 1796687631410,
+    "visibleMs": 6341,
+    "usableMs": 18394
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 49,
+   "text": "I stand silent beside Dagget at the red rag, watching the water on both faces of the weir for any sign of movement.",
+   "decideMs": 2125,
+   "ok": true,
+   "ms": 12997,
+   "replyMs": 6405,
+   "uiSample": {
+    "submittedAt": 1796687656231,
+    "visibleMs": 6678,
+    "usableMs": 10858
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 50,
+   "text": "I take one more look at the water, then follow Dagget across the sluice plank, single file and quiet, blade ready.",
+   "decideMs": 939,
+   "ok": true,
+   "ms": 13909,
+   "replyMs": 6780,
+   "uiSample": {
+    "submittedAt": 1796687672802,
+    "visibleMs": 7083,
+    "usableMs": 12033
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 51,
+   "text": "I cross onto the south stones beside Dagget and whisper, \"That thing under the plank — do we mark it and press on to the bell, or fall back?\"",
+   "decideMs": 2954,
+   "ok": true,
+   "ms": 18797,
+   "replyMs": 5560,
+   "uiSample": {
+    "submittedAt": 1796687692277,
+    "visibleMs": 5835,
+    "usableMs": 16671
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 52,
+   "text": "\"Say it — we go. I'll take the steel's work where it's needed.\" I move out behind Dagget, quiet feet, blade ready, crossing the two dips without stopping on them.",
+   "decideMs": 6208,
+   "ok": true,
+   "ms": 14696,
+   "replyMs": 6693,
+   "uiSample": {
+    "submittedAt": 1796687719919,
+    "visibleMs": 7098,
+    "usableMs": 12811
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 53,
+   "text": "I keep to the crown behind Dagget and say, \"Then we cross the fourth and go to the bell — quiet feet. I'll watch the water on the far stones.\"",
+   "decideMs": 2217,
+   "ok": true,
+   "ms": 20186,
+   "replyMs": 8551,
+   "uiSample": {
+    "submittedAt": 1796687739332,
+    "visibleMs": 8884,
+    "usableMs": 18050
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 54,
+   "text": "I freeze at the step, blade low, and whisper to Dagget, \"Ring in the shallows — something big's moving under the reed tops. Watch it before we step down.\"",
+   "decideMs": 1424,
+   "ok": true,
+   "ms": 17081,
+   "replyMs": 6329,
+   "uiSample": {
+    "submittedAt": 1796687763494,
+    "visibleMs": 6602,
+    "usableMs": 14950
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 55,
+   "text": "I whisper to Dagget, \"She lies between us and Hal. Draw her close — I'll bait her onto the stones where she can't roll, then we take her together.\"",
+   "decideMs": 4051,
+   "ok": true,
+   "ms": 12922,
+   "replyMs": 7317,
+   "uiSample": {
+    "submittedAt": 1796687787319,
+    "visibleMs": 7584,
+    "usableMs": 10781
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 56,
+   "text": "I take the low step with my blade ready and say, \"Blood first — throw the guttings low on the wet stone, then I take her here.\"",
+   "decideMs": 2491,
+   "ok": true,
+   "ms": 13905,
+   "replyMs": 6987,
+   "uiSample": {
+    "submittedAt": 1796687805207,
+    "visibleMs": 7287,
+    "usableMs": 12026
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 57,
+   "text": "I strike at her head from the low step the instant she's pinned on the meat, keeping my feet on the wet stone.",
+   "decideMs": 879,
+   "ok": true,
+   "ms": 15456,
+   "replyMs": 6675,
+   "uiSample": {
+    "submittedAt": 1796687822577,
+    "visibleMs": 6944,
+    "usableMs": 13323
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 58,
+   "text": "I wipe and dress the bites with gutter-water, sling the skin and fang, and say, \"One down, the path's clear — let's reach Hal before dusk-lanterns.\" I move south along the weirs with Dagget and Tam toward Hal's baskets and the bell.",
+   "decideMs": 1823,
+   "ok": true,
+   "ms": 21981,
+   "replyMs": 6388,
+   "uiSample": {
+    "submittedAt": 1796687842518,
+    "visibleMs": 6740,
+    "usableMs": 19843
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 59,
+   "text": "I step onto the chained barge with Dagget and Tam and say, \"We pole across now — Dagget at the pole, Tam watching the far side, me watching the mist.\" Push off toward the fifth weir where Hal stands.",
+   "decideMs": 2652,
+   "ok": true,
+   "ms": 18408,
+   "replyMs": 8724,
+   "uiSample": {
+    "submittedAt": 1796687870034,
+    "visibleMs": 8999,
+    "usableMs": 16784
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 60,
+   "text": "I climb the ladder onto Hal's platform with Dagget and Tam and say, \"We're up quiet — show us what she was feeding on.\"",
+   "decideMs": 835,
+   "ok": true,
+   "ms": 20653,
+   "replyMs": 10652,
+   "uiSample": {
+    "submittedAt": 1796687891950,
+    "visibleMs": 10905,
+    "usableMs": 18518
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 61,
+   "text": "I keep my eyes on the flat, silent water and say low to Hal and Dagget, \"Quiet eels and a second bell — that's no feeding thing. Hal, get your lanterns lit and your gear back off the racks. We hold the platform and watch — nobody steps out into that silence.\"",
+   "decideMs": 1146,
+   "ok": true,
+   "ms": 15177,
+   "replyMs": 6876,
+   "uiSample": {
+    "submittedAt": 1796687916402,
+    "visibleMs": 7155,
+    "usableMs": 13026
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 62,
+   "text": "I stay back from the rail with my blade ready and say low, \"Nothing steps off the planks. Hal, keep the hook-pole at the ladder side — if it's under us it has to come up somewhere. Everyone watch the dark edge of the lantern-light, and shout at any ring or ripple.\"",
+   "decideMs": 3133,
+   "ok": true,
+   "ms": 13714,
+   "replyMs": 6062,
+   "uiSample": {
+    "submittedAt": 1796687937555,
+    "visibleMs": 6351,
+    "usableMs": 11582
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 63,
+   "text": "I strike at the serpent's head from the rail the instant the jaws open, aiming to put my blade through the hinge before it reaches the planks.",
+   "decideMs": 1384,
+   "ok": true,
+   "ms": 16501,
+   "replyMs": 6708,
+   "uiSample": {
+    "submittedAt": 1796687955396,
+    "visibleMs": 7005,
+    "usableMs": 14358
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 64,
+   "text": "I pull the strike and throw myself back off the rail, shouting, \"It's coming up through the boards — everyone off the platform, get to the hut and hold there!\" I move to cover Tam's retreat from the rack-corner.",
+   "decideMs": 1048,
+   "ok": true,
+   "ms": 24019,
+   "replyMs": 8241,
+   "uiSample": {
+    "submittedAt": 1796687975956,
+    "visibleMs": 8839,
+    "usableMs": 21884
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 65,
+   "text": "I bar the hut door and say, \"It counted us — so it won't rush us while we hold inside. Nobody opens that door till morning. Hal, tell me straight: can this thing tear the hut's stilts out, or does it only hunt the planks?\"",
+   "decideMs": 1103,
+   "ok": true,
+   "ms": 25844,
+   "replyMs": 12267,
+   "uiSample": {
+    "submittedAt": 1796688004004,
+    "visibleMs": 12530,
+    "usableMs": 23710
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 66,
+   "text": "I settle on the bench with my blade across my knees and say, \"Then we hold till light. Hal, that thing you were going to tell us — say it now while the rain covers us.",
+   "decideMs": 1767,
+   "ok": true,
+   "ms": 26898,
+   "replyMs": 13763,
+   "uiSample": {
+    "submittedAt": 1796688034555,
+    "visibleMs": 14023,
+    "usableMs": 24748
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 67,
+   "text": "I look to Hal and say low, \"We killed her young on her stones — that's what started this. What's the bargain's price now, and who pays it: your blood, or ours? Before we answer her, tell me what the terms were.\"",
+   "decideMs": 1210,
+   "ok": true,
+   "ms": 17788,
+   "replyMs": 9704,
+   "uiSample": {
+    "submittedAt": 1796688065457,
+    "visibleMs": 10083,
+    "usableMs": 15645
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 68,
+   "text": "I take up my blade and say, \"Then I'll go down and speak to her — my hand broke the term, so mine to answer for it. Hal, is there a way onto the mud that doesn't put me over deep water?\"",
+   "decideMs": 1079,
+   "ok": true,
+   "ms": 32893,
+   "replyMs": 9203,
+   "uiSample": {
+    "submittedAt": 1796688087378,
+    "visibleMs": 9494,
+    "usableMs": 30752
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 69,
+   "text": "I hold my ground ten paces from her and say plainly, \"The killing was ours — the fifth weir's — and mine the hand. Name what will mend it: the run, the keeping, and what work you want done we will hear. Speak, and we bargain.\"",
+   "decideMs": 2770,
+   "ok": true,
+   "ms": 22598,
+   "replyMs": 11756,
+   "uiSample": {
+    "submittedAt": 1796688125936,
+    "visibleMs": 12312,
+    "usableMs": 20720
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 70,
+   "text": "I knock her answer back on the dropped water — three flat blows with the flat of my blade, three, and a pause — then say, \"The run is yours again, best traps untouched. The keeping you give, the weirs keep faith. And the bell the river gave up lies in your shallows: we will raise it and bear it to her stones, and no spear of ours comes up your water again. Strike terms with that.\"",
+   "decideMs": 3877,
+   "ok": true,
+   "ms": 15790,
+   "replyMs": 6310,
+   "uiSample": {
+    "submittedAt": 1796688155252,
+    "visibleMs": 6653,
+    "usableMs": 13657
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 71,
+   "text": "I look to Hal on the boards and say, \"Three and three — she answers terms with terms. Hal, your father's knock: what does three-and-three say the bargain is?\"",
+   "decideMs": 3473,
+   "ok": true,
+   "ms": 13129,
+   "replyMs": 7325,
+   "uiSample": {
+    "submittedAt": 1796688177324,
+    "visibleMs": 7632,
+    "usableMs": 10990
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 72,
+   "text": "I strike the dropped water with the flat of my blade — three flat blows, a pause, then three more — and say, \"Struck, then: terms for terms, mine bound as hers. The run is yours, the keeping is ours, and the bell goes raised to her stones.\"",
+   "decideMs": 1069,
+   "ok": true,
+   "ms": 20383,
+   "replyMs": 10785,
+   "uiSample": {
+    "submittedAt": 1796688194713,
+    "visibleMs": 11147,
+    "usableMs": 18490
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 73,
+   "text": "I turn to Dagget and say, \"Dagget — your barge and your hands, if you'll lend them. This bell goes raised and borne to her stones, and it goes today. Hal, come with me; I'll want your family's word on the water if she rises.\"",
+   "decideMs": 4121,
+   "ok": true,
+   "ms": 10275,
+   "replyMs": 7450,
+   "uiSample": {
+    "submittedAt": 1796688222378,
+    "visibleMs": null,
+    "usableMs": 8140
+   },
+   "outcome": "engine",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 74,
+   "text": "I help Dagget's hands haul the bell onto the barge and say, \"Then let's not keep her waiting — pole us out to her stones, Dagget.\"",
+   "decideMs": 950,
+   "ok": true,
+   "ms": 17602,
+   "replyMs": 8935,
+   "uiSample": {
+    "submittedAt": 1796688236601,
+    "visibleMs": 9255,
+    "usableMs": 15462
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 75,
+   "text": "I set my shoulder to the bell with Hal and Dagget and start walking it up the black wet stones on rollers toward her waiting water, saying, \"Steady, lads — up she goes, and no rope through the crown.\"",
+   "decideMs": 1380,
+   "ok": true,
+   "ms": 13337,
+   "replyMs": 7355,
+   "uiSample": {
+    "submittedAt": 1796688258495,
+    "visibleMs": 7899,
+    "usableMs": 11202
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 76,
+   "text": "\"Tip her then — Tam's right,\" I say, and set my shoulder to the flank to tip and roll the bell the last of the slope into her waiting water.",
+   "decideMs": 2272,
+   "ok": true,
+   "ms": 14576,
+   "replyMs": 8361,
+   "uiSample": {
+    "submittedAt": 1796688277066,
+    "visibleMs": 8896,
+    "usableMs": 12442
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 77,
+   "text": "\"She's rung and paid, then,\" I say quietly, watching the pale thing in the reeds. \"Tam — that paleness south, second reed top, has been shadowing us since the barge. Do you know it, or is that one of her young come home to the new bell?\"",
+   "decideMs": 1607,
+   "ok": true,
+   "ms": 12386,
+   "replyMs": 6180,
+   "uiSample": {
+    "submittedAt": 1796688296567,
+    "visibleMs": 6544,
+    "usableMs": 10505
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 78,
+   "text": "\"Then it's the payer come to see the bell set, and we've knocked when the water was low,\" I say, keeping my eyes on the reeds. \"We stand still and let it look — Hal, none of us knock, and nobody wades south. Dagget, stay by your barge.",
+   "decideMs": 1324,
+   "ok": true,
+   "ms": 20877,
+   "replyMs": 8275,
+   "uiSample": {
+    "submittedAt": 1796688313472,
+    "visibleMs": 8993,
+    "usableMs": 18733
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 79,
+   "text": "\"She's paid, then, and your father's terms hold,\" I say to Hal. \"What does the bargain owe her now — and would you take a hired sword standing watch at the weirs while you settle it?\"",
+   "decideMs": 4265,
+   "ok": true,
+   "ms": 24849,
+   "replyMs": 8173,
+   "uiSample": {
+    "submittedAt": 1796688341670,
+    "visibleMs": 8761,
+    "usableMs": 22711
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  },
+  {
+   "turn": 80,
+   "text": "\"Then it's settled — a hired sword at the weirs, equal shares, same as the quest work,\" I say to Hal. \"I'll stand the watch. But first somebody marks that frost ring — drawn lines on a bargain's water worry me. Dagget, ready your half-barrel when the deep water lets you reach the third stone.\"",
+   "decideMs": 1389,
+   "ok": true,
+   "ms": 17596,
+   "replyMs": 8473,
+   "uiSample": {
+    "submittedAt": 1796688371007,
+    "visibleMs": 8813,
+    "usableMs": 15457
+   },
+   "outcome": "story",
+   "milestone": "open_run_duration"
+  }
+ ],
+ "status": "Avereth Engine 4.3.0-c.6.6.287 | runtime v4 (LLM: custom endpoint) | turn 69 | mode story | events 1091 | integrity: OK | last block ~3664 tokens | history: 127 older message(s) left out, 0 tracker block(s) removed | lore: World Info (Avereth World Lore v0.15) | narrator contract: current | last turn: engine 0.0 s (1 folds, 6 ms) · planner 2.8 s · narrator 4.6 s · extractor 6.1 s",
+ "toasts": [],
+ "pageErrors": [],
+ "serverErrors": [],
+ "notes": [
+  "reload restored test chat \"Avereth Live 20261207-233754Z-roadside_livelihood\" and its campaign; API connected",
+  "Final saved-state integrity: OK (0 fold errors, 0 validation problems)."
+ ],
+ "protection": {
+  "unchanged": true
+ },
+ "secretHits": 0
+}

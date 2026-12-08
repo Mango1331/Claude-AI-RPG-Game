@@ -1,0 +1,22 @@
+[22:43:09] preflight: http://127.0.0.1:8792/r/K1-24041/api/v1/models offers 434 model(s), "z-ai/glm-5.3-flash" among them
+[22:43:10] player reasoning: reasoning_effort="low" (as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model)
+[22:43:10] run 20261207-224309Z-roadside_livelihood
+[22:43:10] guide roadside_livelihood, player llm (Warrior), seed 24041
+[22:43:10] OpenRouter fixed routing: provider wafer/us, fallbacks off; reasoning low on player + game roles
+[22:43:10] isolated instance /tmp/avereth-live-20261207-224309Z-roadside_livelihood-T3vFWc
+[22:43:25] SillyTavern 1.19.1 on http://127.0.0.1:8901/ (14.5 s)
+[22:43:32] page open: custom z-ai/glm-5.3-flash, connected
+[22:43:44] campaign started in chat "Avereth Live 20261207-224309Z-roadside_livelihood"
+[22:43:44] LLM player reading pause: 2000 ms before each player decision after the first
+[22:43:47] turn 1: I choose Warrior as my base class.
+[22:43:54] turn 2: I pick Heavy Slash and Guard as my two skills.
+[22:43:59] turn 3: I shoulder my pack and head into Glassmere, looking for the Adventurers' Guild.
+[22:44:18] turn 4: I approach the clerk. "I'm new here — looking to take work as an adventurer. What do I need to regis…
+[22:44:34] turn 5: I put two silver on the counter. "Then I'll register — here's the fee." I sign the roll and touch th…
+[22:44:46] turn 6: "I'm joining. Take the two silver — I sign the roll and touch the stone now."
+[22:44:58] turn 7: "Alaric, come up from the southern farms," I say, then take the plate. "I'll take the Warden's Brass…
+[22:45:10] turn 8: I take the slip and head north out of town toward the stream outfall, keeping an eye on the rocks on…
+[22:45:33] stopped: turn 8: no reply after the message
+[22:45:35] time: 2 min in all, 8 turns, 12 s per turn (game 11 s, player 1 s)
+[22:45:35] result: ui (turn 8: no reply after the message); milestones 1/2; profile unchanged: true; secret scan: clean
+[22:45:35] run folder: /home/user/k1lab/runs/K1-24041/20261207-224309Z-roadside_livelihood

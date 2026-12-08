@@ -1,0 +1,80 @@
+1	C	-	Klasse warrior mit Basic Attack gebucht, STR und VIT bevorzugt, 50 Münzwert (5 Silber) und kleiner Beutel. Die angebotene Fertigkeitswahl wird in Zug 2 genutzt.
+2	C	-	Heavy Slash und Guard ergänzen Basic Attack. Langschwert und schwere Rüstung sind ausgerüstet, 5 Silber stimmen; danach geht Alaric los Richtung Glassmere.
+3	F	-	Sarrow und Renner werden am Wegrand vor Glassmere als anwesend gebucht. Der Ort bleibt loc.glassmere.verge ohne Zeitverbrauch, obwohl eine Meile Weg erzählt wird; Eingabe 4 spricht beide an und kann anschließen.
+4	F	-	Beide bleiben anwesend, Brenholt wird als Ort angelegt. Das erzählte Angebot (Begleitschutz gegen Lohn) ist frei wählbar und wird in 5 angenommen.
+5	F	-	Gruppenabsprache mit Renner gebucht, Antwort accept, Modus follow. Gebucht sind Standardbedingungen (gleiche Anteile an gemeinsamer Questarbeit) statt der genannten Anteils- oder Lohnabrede; diese spielt später keine Rolle mehr.
+6	F	-	Weg über Graydons Speicher auf die Flussstraße mit 210 Minuten gebucht. Sarrow bleibt richtig in Glassmere zurück, Renner ist als anwesend mitgekommen; Alarics Bürgschaft über sechs Silber ist nur Erzählung.
+7	F	-	Flussstraße mit Renner, zehn Minuten. Die Spurenbeobachtung ist erzählt, ohne Wurf oder Buchung, was zur reinen Beobachtung passt.
+8	F	-	Gildenhalle und Händlerhaus in Brenholt werden angelegt, Renner bleibt anwesend. Der Rat zum Händler zuerst wird in 10 genutzt.
+9	F	-	Die Erzählung bringt die Gruppe auf den Brückenplatz von Brenholt, gebucht bleibt die Flussstraße ohne Zeitverbrauch. Erst Eingabe 10 bucht die Ankunft mit 70 Minuten, deshalb war kein Korrekturzug nötig.
+10	F	-	Händlerhaus mit Ossory und Renner gebucht. Das Angebot über vier Silber Anzahlung ist frei annehmbar.
+11	F	-	Die Zählstube wird angelegt. Ossorys vier Silber gehen nur erzählt an Renner, es gibt keine Buchung, da Alarics Münzen nicht betroffen sind (Empfänger Renner); 50 Münzwert unverändert.
+12	P	false:gruppe	Alaric ist in der Gildenhalle, die Schreiberin ist anwesend. Renner geht erzählt zur Schankstube und ist richtig nicht mehr anwesend, bleibt aber bis Zug 80 als folgendes Gruppenmitglied (follow) gebucht, ohne irgendwo anwesend zu sein; diese Gruppenanzeige ist falsch.
+13	F	-	Fünf Silber erzählt, 50 Münzwert gebucht. Die Registrierung bleibt offen und wird in 14 versucht.
+14	L	-	NOT EXECUTED: Der Planer scheitert, nichts ist gebucht. Die klare Absicht (unterschreiben, zwei Silber zahlen) geht verloren und muss neu gesendet werden.
+15	L	repeat:14	Korrekturversuch. Die Schreiberin fragt erneut nach Stein oder Namen; weder Zahlung noch Eintrag sind gebucht, die ausdrückliche Zahlungsabsicht wird übergangen.
+16	P	repeat:14,false:zahlung	Dritter Versuch. Gebucht wird nur der Brettzugang (board wird wahr); Gebühr und Plakette, die erzählt werden, fehlen: Münzwert bleibt 50, im Besitz ist keine Plakette. Das ist die Primärursache für 19 bis 21.
+17	F	-	Fünf Aufträge sind jetzt als listed gebucht und passen zur Auskunft der Schreiberin. Erzählerisch widerspricht das dem fast leeren Brett aus 12 und 16; das Lesen in 18 schließt an.
+18	F	-	Die fünf gelesenen Zettel entsprechen genau den fünf gebuchten Aufträgen. Die Wahl des Keilerauftrags in 19 ist möglich.
+19	L	dep:16	Weil 16 nicht gebucht ist, erfindet die Erzählung eine Fehlprägung. Gebucht wird eine Novice Guild plate, der Auftrag bleibt listed; die versprochene Aktivierung beim Vorzeigen der Plakette scheitert in 20.
+20	P	repeat:19,dep:16	Die Erzählung gleicht sich der Buchung an: kein Rolleneintrag, keine Münzen geflossen. Das widerspricht der Zahlung aus 16, bietet aber mit erneuter Gebühr eine sinnvolle Wahl; der Auftrag wird nicht aktiviert.
+21	P	repeat:16,false:besitz	Einmalig gebucht sind −20 (Gildengebühr) auf 30 und der aktive Auftrag mit Zettel. Zusätzlich zur Plakette aus 19 kommt eine zweite Guild plate in den Besitz, die erzählte Hand hält nur eine. Erzählt sind zwei Gebühren, gebucht eine; der Spieler zahlte freiwillig.
+22	F	-	Bewegung zum Eichengehölz mit 60 Minuten gebucht, der Auftrag ist aktiv. Renner ist nicht anwesend, steht aber weiter als Folgender in der Gruppe (dep:12).
+23	F	-	Die Suche gelingt: Bache (Wild Boar A) und Überläufer (Wild Boar B) werden auf SHORT gebucht, die Bache ist misstrauisch. Die Angriffsabsicht in 24 hat ein Ziel.
+24	P	-	CLARIFY verlangt die Fertigkeit wegen des Worts lunge, obwohl Alaric keine solche Fertigkeit hat. Nichts verbraucht, Szene intakt, aber der Zug ist verloren.
+25	F	repeat:24	Basic Attack aus SHORT reicht erzählt nicht, das passt zur gebuchten Distanz SHORT. Der Kampf beginnt nicht, die Szene bleibt offen.
+26	P	-	Die ausdrücklich gewählte Annäherung wird nicht gebucht, beide bleiben SHORT; die Erzählung begründet das mit Schlamm. Annähern und Angreifen muss in 27 erneut gesendet werden.
+27	F	repeat:26	Der Kampf beginnt (combat pc). Der Treffer am Überläufer ist erzählt; die Positionen sind widersprüchlich (Bache ENGAGED, Überläufer SHORT, beide als ENGAGED-Ziele), der Folgeangriff schließt aber an.
+28	F	-	Zweiter Angriff auf Wild Boar B, beide leben. Die Erzählung passt dazu.
+29	P	false:auftrag,lost:fortschritt	Wild Boar B ist tot gebucht, Haut und Hauer sind im Besitz, die Bache verlässt richtig die Szene. Der Auftrag bleibt aber ohne Fortschritt (progress null, nicht bereit), obwohl ein passender Keiler am Auftragsort getötet wurde; die Erzählung behauptet zudem falsch, zwei Keiler und der Auftrag seien erledigt.
+30	P	dep:29	Die gezielte Nachsuche nach der geflohenen Bache scheitert ohne sichtbaren Wurf, gebucht ist die Bache nicht mehr anwesend, was zum Ausfall passt. Die Erzählung spricht erneut falsch von zwei getöteten Keilern.
+31	F	-	Die Questliste zeigt den Keilerauftrag aktiv und vier weitere gelistet, das stimmt mit dem Zustand überein.
+32	F	-	Gerberschuppen mit Hessel und Junge gebucht, 25 Minuten. Die Absicht, beide Keiler zu melden, beruht auf der falschen Zählung aus 29; die Szene selbst ist voll spielbar.
+33	F	-	Berta tritt hinzu und versorgt die Wunde (Hilfe empfangen, kein Besitzwechsel). Hessels Hinweis auf das Tor wird in 34 genutzt.
+34	F	-	Torecke als eigener Ort mit Hessel und Junge gebucht, 80 Minuten. Die Spurenschau ist erzählt und ohne Wurf, was zu einer bloßen Besichtigung passt.
+35	L	false:ort,false:zahlung	Hessel und der Junge bleiben richtig zurück, gebucht endet der Zug auf der Flussstraße. Ankunft in Brenholt, Zimmer und drei Silber an die Wirtin sind nur erzählt (Münzwert 30 unverändert); der Spieler muss Heimweg und Unterkunft in 36 erneut senden.
+36	P	repeat:35,false:zahlung,false:zeit	Ankunft im Zimmer der Kupferkessel-Herberge gebucht. Zwanzig Kupfer an die Wirtin sind erzählt, aber nicht gebucht (30 bleibt), und der Preis widerspricht den drei Silber aus 35. Der erzählte Schlaf ist nicht gebucht, es bleibt 20:40 Uhr.
+37	L	repeat:36	Der Spieler will den nicht gebuchten Schlaf mit #sleep nachholen, der Befehl ist unbekannt. Nichts geschieht, die Zeit bleibt am Abend.
+38	P	dep:36,dep:29	Die Erzählung macht Morgen, gebucht ist 21:05 Uhr desselben Abends. Die Gildenhalle mit der Schreiberin ist gebucht; die Auskunft 0 von 2 entspricht der Buchung, die Tötung aus 29 bleibt verloren.
+39	F	-	Die Auskunft zum tiefen Gehölz ist reine Information. Kein Widerspruch zum Zustand, der Auftrag bleibt aktiv.
+40	F	-	Die Auskunft zu Partnern ist plausibel. Der Spieler wählt danach frei den Wolfsauftrag.
+41	F	-	Der Wolfsauftrag ist aktiv, der Zettel im Besitz, Sleeping Swan wird angelegt. Die Erzählung springt zur gebuchten Nacht zurück und widerspricht damit dem Morgen aus 38 (Folge von 36).
+42	P	false:zahlung	Schlaf gebucht bis 08:15 des nächsten Tages, Wirtin betreten. Die Bezahlung in Kupfer ist erzählt, aber nicht gebucht (30 bleibt); das Zimmer ist über der Küche erzählt und über den Ställen gebucht.
+43	F	-	Flussstraße mit 60 Minuten gebucht, Wolfsauftrag aktiv. Die Spuren sind erzählt, der Anschluss in 44 klappt.
+44	F	-	Die Suche gelingt: Wolf A wird auf MEDIUM gebucht. Die Erzählung über dem gerissenen Lamm passt dazu.
+45	P	false:akteur	Wolf A ist auf SHORT mit teilweiser Deckung gebucht, das passt zum Heckenloch. Der magere zweite Wolf, der auf Alaric zuläuft, und der dritte Heuler sind erzählt, aber nicht gebucht. Primärursache für 46, 49 und 50.
+46	L	dep:45	Der Angriff auf den erzählten mageren Wolf wird abgewiesen, weil das Ziel ungültig ist. Nichts verbraucht, die Absicht ist verloren.
+47	F	repeat:46	Neues Ziel Wolf A. Der Fehlschlag wegen der Reichweite passt zur gebuchten Distanz SHORT.
+48	F	-	Annähern und Treffer, der Kampf beginnt, Wolf A lebt und weiß von Alaric. Der magere Wolf wird weiter als Bedrohung erzählt (dep:45).
+49	L	dep:45	CLARIFY: höchstens eine Haupt- und eine Nebenaktion. Die Eingabe nannte einen Angriff und den nicht gebuchten mageren Wolf als Richtung; nichts wurde ausgeführt.
+50	L	repeat:49,dep:45	Genau eine Haupt- (Basic Attack) und eine Nebenaktion (Guard) im verlangten Format werden mit derselben Meldung erneut abgewiesen. Möglicher Auslöser ist wieder das nicht gebuchte Ziel.
+51	F	repeat:49	Wolf A ist tot gebucht, Fell und Fang sind im Besitz, Wolfsauftrag READY, Stufe 2 mit 5 freien Punkten. Guard fiel weg, um durchzukommen.
+52	F	-	Der Schäfer wird als anwesend gebucht, Wolf A liegt tot am Ort. Das Lamm ist kein Gegenstand, die Rückgabe ist rein erzählt und folgerichtig.
+53	F	-	Die Übergabe des Lamms ist erzählt, der Schäfer zahlt richtigerweise nichts. Das Angebot von Feuer und Brei wird in 54 angenommen.
+54	F	-	Die Bewirtung ist erzählt, ohne Buchung und ohne Zeitverbrauch. Kein Widerspruch.
+55	F	-	Weg nach Brenholt mit 210 Minuten gebucht, der Schäfer bleibt richtig zurück. Brenholt wird jetzt als lange Straße mit Marktkreuz statt mit Brückenplatz beschrieben.
+56	F	-	Wolfsauftrag completed, +30 als Gildenauszahlung an Alaric (60), der Zettel ist abgegeben. Drei Silber entsprechen den dreißig Kupfer; die Schreiberin spricht, ist aber in diesem Zug nicht als anwesend gebucht.
+57	P	false:anwesenheit	Die Schreiberin gibt Auskunft, ist aber nicht als anwesend gebucht (present leer). Sie verlegt das Gehölz an den Köhlerabzweig eine Meile westlich, entgegen der Lage hinter den Gerberschuppen; gebucht führt 58 trotzdem zum selben Gehölz.
+58	F	-	Ankunft im selben Gehölz mit 60 Minuten gebucht, noch keine Tiere anwesend. Die Rufe der Frau führen in 59 zu ihrem Erscheinen.
+59	F	-	Die Weidenschneiderin wird als anwesend gebucht. Ihre Auskunft über vier bis fünf Tiere bestätigt sich in 61.
+60	P	false:besitz	Die Weidenschneiderin geht richtig ab. Alaric besitzt laut Ausrüstung keinen Schild (nur Langschwert, schwere Rüstung, Kleidung), die Erzählung übernimmt aber den Schild vom Spieler; ab hier trägt der Schild die Kampferzählung bis 73.
+61	F	-	Die Suche gelingt: vier Bachen (D bis G) und der alte Keiler (C) werden auf LONG gebucht. Das passt genau zur Erzählung.
+62	F	-	Der Keiler rückt auf MEDIUM vor. Die erzählte Flucht der Bachen ist nicht als Abgang gebucht, sie bleiben auf LONG; die späteren Züge erzählen sie wieder als wühlend am Hang.
+63	P	-	CLARIFY liest charge als Fertigkeitsnamen, gemeint war der Ansturm des Keilers; Alaric hat Charge gar nicht. Nichts verbraucht.
+64	F	repeat:63	Der Keiler ist jetzt SHORT, der Stoß geht erzählt ins Leere. Das passt zur Distanz.
+65	F	-	Gebucht steht der Keiler am Zugende auf ENGAGED, erzählt ist er noch eine halbe Schrittweite außer Reichweite. Der Folgeangriff in 66 schließt trotzdem an.
+66	F	-	Der Kampf läuft, der Treffer in die Schulter ist erzählt, der Keiler lebt und ist ENGAGED. Kein Widerspruch.
+67	P	-	Der Ausgang des gewählten Basic Attack wird nicht erzählt, die Antwort endet im Anlauf des Keilers. Gebucht bleibt der Keiler lebendig; das Ergebnis der Handlung fehlt.
+68	P	-	Erneut CLARIFY, weil charge als Fertigkeit gelesen wird. Nichts verbraucht.
+69	F	repeat:68	Der Keiler lebt gebucht weiter, sterbend erzählt. Der Schild fängt den Stoß ab, obwohl er nicht vorhanden ist (dep:60).
+70	P	lost:fortschritt	Wild Boar C ist tot gebucht, Haut 2 und Hauer 3 im Besitz, Stufe 3 mit 10 freien Punkten. Der Keilerauftrag hat nach zwei passenden Tötungen weiter keinen Fortschritt, die Erzählung zählt widersprüchlich: zwei Keiler, einer gezählt.
+71	F	-	Gebucht wird STR 9 und VIT 8, 5 freie Punkte bleiben; das Panel stimmt damit überein.
+72	P	false:werte	Die Erzählung behauptet, die Zuweisung habe nicht gegriffen. Gebucht sind STR 9 und VIT 8 mit 5 Restpunkten; die Statusauskunft ist falsch, 73 hängt aber nicht davon ab.
+73	F	-	Rückzug auf die Flussstraße mit 20 Minuten gebucht. Die Rotte bleibt richtig im Gehölz zurück.
+74	P	dep:70	Gildenhalle mit der Schreiberin gebucht. Sie hält den Auftrag und verspricht die volle Zahlung nach dem zweiten Keiler; gebucht steht der Auftrag bei null, ob ein weiterer Keiler reicht, ist nicht gedeckt. Die Rede von gestrigen Tötungen passt nicht zur Uhrzeit.
+75	F	-	Die Abfrage im Fließtext wird erzählt beantwortet: 5 freie Punkte stimmen. Das Angebot Riposte Guard ist im Zustand nicht sichtbar.
+76	L	-	#skill Riposte Guard ACCEPT ergibt UNKNOWN SKILL, die Annahme wird nicht ausgeführt. Ob der Name oder die Befehlsform scheiterte, bleibt unklar.
+77	L	repeat:76	#skill Riposte Guard ergibt erneut UNKNOWN SKILL. Nichts gebucht.
+78	F	repeat:76	Die Schreiberin ist anwesend gebucht und gibt in der Spielwelt einen brauchbaren Rat. Er führt in 79 zum Erfolg.
+79	F	repeat:76	Die Fertigkeit wird gebucht, allerdings als guarded_iron_strike, nicht unter dem erzählten Namen Riposte Guard. Die Wirkung als Konter aus der Deckung passt inhaltlich; die Zuordnung des Namens ist nicht prüfbar.
+80	F	-	Rückkehr ins Gehölz mit 60 Minuten gebucht, anwesend ist niemand; die Rotte ist nur zu hören, der tote Keiler wird fälschlich als gestriger erzählt. Es gibt keine Folgeeingabe, der Auftrag steht weiter bei null.

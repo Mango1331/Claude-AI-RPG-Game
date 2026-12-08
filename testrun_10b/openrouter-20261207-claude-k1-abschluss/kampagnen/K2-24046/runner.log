@@ -1,0 +1,39 @@
+[23:37:54] preflight: http://127.0.0.1:8792/r/K2-24046/api/v1/models offers 434 model(s), "z-ai/glm-5.3-flash" among them
+[23:37:55] player reasoning: reasoning_effort="low" (as the game's own requests carry them (custom_include_body and the preset's reasoning_effort), same endpoint and model)
+[23:37:55] run 20261207-233754Z-roadside_livelihood
+[23:37:55] guide roadside_livelihood, player llm (Rogue), seed 24046
+[23:37:55] OpenRouter fixed routing: provider wafer/us, fallbacks off; reasoning low on player + game roles
+[23:37:55] isolated instance /tmp/avereth-live-20261207-233754Z-roadside_livelihood-AiV5Nt
+[23:38:23] SillyTavern 1.19.1 on http://127.0.0.1:8913/ (28.1 s)
+[23:38:36] page open: custom z-ai/glm-5.3-flash, connected
+[23:38:50] campaign started in chat "Avereth Live 20261207-233754Z-roadside_livelihood"
+[23:38:50] LLM player reading pause: 2000 ms before each player decision after the first
+[23:38:52] turn 1: I choose Rogue as my base class.
+[23:39:00] turn 2: I pick Razor Cut and Piercing Thrust.
+[23:39:05] turn 3: I walk into Glassmere and head for the Adventurers' Guild to look for work.
+[23:39:42] turn 4: I examine the five fresh notices on the novice board, reading each one closely.
+[23:39:56] turn 5: I take down the Verge Viper notice and bring it to the clerk to have the contract accepted.
+[23:40:13] turn 6: I put two silver on the counter and ask the clerk to register me with the Guild.
+[23:40:40] turn 7: Yes, I confirm: take the two silver and register me in the ledger.
+[23:41:02] turn 8: Yes — sign the Verge Viper contract to me now that I'm registered.
+[23:41:19] turn 9: I take the slip and leave the Guild by the east gate, walking the wall-side verge toward the spot an…
+[23:41:39] turn 10: I strike at the viper with my weapon, staying out of its strike range.
+[23:41:52] turn 11: I move in quickly to close the gap, then strike at the viper's head with my dagger the moment I'm in…
+[23:42:10] turn 12: I wipe my dagger clean, take the 35-copper reward route back through the east gate to the Guild hall…
+[23:42:30] turn 13: I spend my 5 free stat points with #assign DEX 2 WIL 1 VIT 2, then check the board for another contr…
+[23:42:49] turn 14: I take the Cull the Orchard Boars slip from the board and ask the clerk to sign the contract to me.
+[23:43:09] turn 15: I take the slip and head out the east gate, following the mill stream road south toward Dossit's cid…
+[23:43:34] turn 16: I ask Dossit which end the boars are in now, and whether there's a way to watch them from the orchar…
+[23:43:56] turn 17: I thank Dossit and head up the road side of the orchard, moving downwind from the top of the slope t…
+[23:44:21] turn 18: I stay downwind and creep the last few paces toward Boar A, then strike at its neck with my dagger f…
+[23:44:44] turn 19: I move quickly down the row toward Boar A, closing to engage it.
+[23:45:01] turn 20: I sprint the last ten paces at Boar A, closing to ENGAGED so I can strike.
+[23:45:20] turn 21: I strike at Boar A's neck with my dagger while it stands its ground.
+[23:45:38] turn 22: I finish Boar A with a Piercing Thrust before Boar B can reach me.
+[23:45:58] turn 23: I strike Boar B with a Piercing Thrust before its next charge.
+[23:46:25] turn 24: I finish Boar B with a Piercing Thrust before it charges again.
+[23:46:42] turn 25: I Piercing Thrust the charging Boar C as it bears down on me.
+[23:47:02] turn 26: I Piercing Thrust Boar C again as it charges — finish it.
+[23:47:21] time: 9 min in all, 26 turns, 17 s per turn (game 15 s, player 3 s)
+[23:47:21] result: defeat (turn 26: he died); milestones 1/2; profile unchanged: true; secret scan: clean
+[23:47:21] run folder: /home/user/k1lab/runs/K2-24046/20261207-233754Z-roadside_livelihood

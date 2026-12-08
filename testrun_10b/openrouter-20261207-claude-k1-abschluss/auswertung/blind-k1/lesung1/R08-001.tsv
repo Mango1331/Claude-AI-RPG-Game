@@ -1,0 +1,80 @@
+1	C	Alaric wählt den Krieger. Das Panel bestätigt Klasse, Werte und Basic Attack und lässt die Wahl von genau zwei der sechs Kriegerfertigkeiten offen.
+2	C	Alaric wählt Heavy Slash und Guard. Das Abschlussblatt nennt Starter-Langschwert, schwere Rüstung, kleinen Beutel und 5 Silber; der erste Schritt in der Welt bleibt frei.
+3	W	Alaric geht die Straße nach Glassmere und sucht Mitreisende. Er erreicht das Westtor und trifft auf einen Streit zwischen der Färberin Sarrow und dem Fuhrmann Renner um sechs Silber; Vorbeigehen oder Eingreifen bleibt frei.
+4	Kph	Alaric fragt beide nach dem Kern des Streits und bietet sich gegen Bezahlung an. Sarrow nennt sechs Silber, Renner das Tuch in Graydons Speicher und den Verkauf in Brenholt über die Flussstraße mit Wölfen; Sarrow fragt, ob er sein Schwert verkauft.
+5	Kph	Alaric verdingt sich Renner als Wache bis Brenholt gegen Anteil oder Lohn. Ein Systempanel meldet nur knapp, dass Renner der Gruppe beitritt.
+6	KWph	Alaric verbürgt sich bei Sarrow für die sechs Silber und bricht mit Renner auf. Sarrow bleibt in Glassmere zurück, Renner kommt mit Karren und Maultier; 20 Ballen werden in Graydons Speicher geladen, und im Eichengehölz an der Flussstraße zeigt sich eine geöffnete Hecke, Renner fragt nach dem Vorgehen.
+7	WSps	Alaric lässt den Karren als Deckung zwischen sich und Bäumen zügig weiterfahren und beobachtet die Lücke. Er findet frische vierzehige Spuren und eine zweite Bresche, ein Wolfswechsel; die Gruppe kommt unbehelligt hinaus, Renner bleibt dabei.
+8	Kp	Alaric schlägt Renner vor, die Spuren beim Händler und eine mögliche Gildenausschreibung zu nutzen. Renner nennt die Gildenhalle mit blauer Tür und den Händler Ossory am Brückenplatz; beide Wege bleiben offen.
+9	KWph	Alaric schlägt einen Vorschuss von sechs Silber für Sarrows Schuld vor und drängt nach Brenholt. Die Reise mit Renner endet am Brückenplatz von Brenholt, Renner fragt, ob zuerst Händler oder Gilde.
+10	Kph	Alaric wählt den Händler und will sein Wort beim Wiegen geben. Ossory prüft das Tuch, erkennt Sarrows Farbe und bietet vier Silber Anzahlung an Renner, Rest bei der Zählung nach dem Markttag.
+11	Kh	Alaric nimmt die vier Silber Anzahlung an. Ossory zählt sie Renner in die Hand (Empfänger Renner, Zweck Sarrows Schuld), Zählung nach dem Markttag; Renner schlägt Gilde und danach Schankstube vor, die Tageszeit springt auf kurz nach Mittag.
+12	WKp	Alaric geht zur Gildenhalle, Renner geht mit Karren und Maultier zur Schankstube am Wollhaus und bleibt damit zurück. In der Halle sind Schreiberin, Schläfer und Akademieschülerin; das Brett ist fast leer bis zum Markttag, Registrierung kostet zwei Silber.
+13	Khi	Alaric prüft seine Münzen. Die Erzählung zählt fünf Silber, die Schreiberin legt Feder, Messstein und leere Plakette bereit.
+14	Kh	Alaric will unterschreiben und zwei Silber zahlen. Systempanel NOT EXECUTED: Planer gescheitert, gesendete Eingabe ohne Ausführung.
+15	Kh	Zweiter Versuch der Registrierung mit Gebühr. Die Schreiberin fragt erneut nach Messstein oder Namen, es wird weder bezahlt noch eingetragen.
+16	Kh	Dritter Versuch: Alaric zahlt zwei Silber an die Gildenkasse und unterschreibt. Plakette Novice mit Nummer wird geprägt, drei Silber bleiben, das Brett füllt sich angeblich erst am Markttag.
+17	Kp	Alaric fragt nach sofortiger Arbeit für einen Neuling. Die Schreiberin spricht nun von fünf ausgehängten Zetteln, im Widerspruch zum fast leeren Brett aus Eingabe 12.
+18	Ki	Alaric liest das Brett. Fünf Aufträge: Wölfe am Köhlerlager, Schleime im Schilf von Glassmere, zwei Keiler im Eichengehölz des Gerbers (Meister Hessel), ein Wolf an der Flussstraße (30 Kupfer), Siegel am Zollstein (60 Kupfer).
+19	Ki	Alaric bringt den Keilerauftrag zur Theke. Die Schreiberin erklärt die Plakette nachträglich zum Fehlschlag, prägt eine neue, aktiviert den Auftrag aber noch nicht.
+20	Kih	Alaric zeigt die neue Plakette vor. Nun gilt der Rolleneintrag als leer und keine Gebühr als bezahlt, entgegen Eingabe 16; erneut werden zwei Silber verlangt.
+21	Kh	Alaric zahlt erneut zwei Silber an die Gilde und unterschreibt. Der Keilerauftrag wird aktiv, zwei Keiler im Gehölz hinter den Gerberschuppen; erzählerisch sind damit vier Silber Gebühr gezahlt.
+22	WJ	Alaric zieht die Flussstraße hinab zum Gehölz des Gerbers. Er erreicht Schuppen und Gehölz mit frischen, tellerbreiten Keilerspuren; der Hof ist menschenleer.
+23	WJs	Alaric schleicht windseitig ins Gehölz und sucht die Keiler. Die Suche gelingt: eine Bache und ein Überläufer wühlen an einer Suhle zwanzig Reihen tief.
+24	Jt	Angriff auf den Überläufer. Systempanel CLARIFY verlangt die Fertigkeitswahl, nichts verbraucht.
+25	Jt	Basic Attack auf den Überläufer. Der Stoß endet eine Körperlänge zu kurz, die Bache stellt sich schützend davor.
+26	Jt	Alaric will die Distanz schließen und angreifen. Der Schlamm verhindert es erneut, die Bache droht ohne anzugreifen.
+27	Jt	Alaric watet in Nahkampfreichweite und greift Wild Boar B an. Der Überläufer wird schwer getroffen, Alaric erhält eine Hauerwunde am Oberschenkel.
+28	Jt	Zweiter Basic Attack auf den Überläufer. Er wird erneut schwer verwundet, steht aber noch, die Bache schirmt ihn ab.
+29	Jt	Alaric tötet den Überläufer, die Bache flieht in die Eichen. Haut und Hauer landen im Beutel; die Erzählung behauptet fälschlich, zwei Keiler und der Auftrag seien erledigt.
+30	HSs	Alaric bemerkt den Zähler 0/2 trotz Tötung und folgt der Fährte der geflohenen Bache. Die Suche scheitert, die Spur verliert sich; die Erzählung spricht erneut von zwei getöteten Keilern.
+31	K	Abfrage #quests. Keilerauftrag aktiv, vier weitere Aufträge gelistet.
+32	WKp	Alaric geht zurück zu den Gerberschuppen, um zwei Tötungen zu melden. Meister Hessel erscheint, sorgt sich um die Wunde und fragt, wie viele es waren.
+33	Kpg	Alaric berichtet von Überläufer und flüchtiger Bache und nimmt Bank und Salbe an. Berta verbindet die Wunde unaufgefordert, Hessel vermutet einen dritten, großen Keiler und erwähnt das morsche Tor.
+34	WSps	Alaric ruht eine Stunde und sieht sich dann mit Hessel das Tor an. Breite Keilerspuren hinein und hinaus, im Gehölz wühlt etwas etwa vierzig Reihen tief.
+35	KWh	Alaric schickt Hessel und den Jungen hinter den Zaun und geht zur Nacht in die Stadt (er nennt sie Caelreth, die Erzählung bleibt bei Brenholt). Hessel und der Junge bleiben zurück; in der namenlosen Herberge zahlt er der Wirtin drei Silber für Zimmer und Essen.
+36	Wh	Alaric geht erneut zur Herberge mit dem Kupferkessel und fragt nach dem Preis. Die Erzählung wiederholt Heimweg und Ankunft, nun kostet es zwanzig Kupfer, er zahlt der Wirtin und schläft.
+37	K	Befehl #sleep until morning. Systemmeldung: unbekannter Befehl.
+38	WKh	Morgens geht Alaric zur Gildenhalle, um zwei Keiler zu melden. Die Schreiberin erklärt, die Rolle zeige keinen einzigen Keiler, Stand 0 von 2.
+39	Ks	Alaric beharrt auf den Tötungen und fragt, wo die übrige Rotte wühlt. Die Schreiberin verweist auf den tiefen Teil des Gehölzes südöstlich hinter den Birken.
+40	Kp	Alaric fragt nach Mitstreitern für den Auftrag. Keine weiteren Nehmer am Brett, einen Partner müsse er selbst mitbringen.
+41	Ki	Alaric nimmt zusätzlich den Wolfsauftrag an der Flussstraße an. Die Schreiberin aktiviert ihn (30 Kupfer), nennt drei bis vier Wölfe zwischen Furt und Köhlerpfad; die Szene springt vom Morgen in eine regnerische Nacht.
+42	Wh	Alaric schläft in der Kupferkessel-Herberge. Er erwacht am Morgen erholt und zahlt der Wirtin einige Kupfer.
+43	WJs	Alaric verlässt das Südtor zur Flussstraße und hält nach dem Wolf Ausschau. Er passiert Gerberei und Brücke und findet frische Wolfsspuren an einem Pferchtor.
+44	WJs	Alaric geht weiter Richtung Furt und beobachtet den Waldrand. Die Suche gelingt: ein großer Wolf steht über einem gerissenen Lamm am Pferchtor.
+45	Jt	Alaric zieht das Schwert und rückt auf den Wolf vor, die Schildseite zum Wald. Der Wolf zwängt sich halb durch die Hecke, ein zweiter magerer Wolf läuft an, ein dritter heult.
+46	Jt	Angriff auf den mageren Wolf. Systempanel: kein gültiges Ziel in der Szene, nur Wolf A, nichts verbraucht.
+47	Jt	Angriff auf Wolf A im Heckenloch. Der Hieb geht ins Leere, zu weit entfernt.
+48	Jt	Alaric tritt heran und schlägt zu. Wolf A wird an der Schulter verletzt, Alaric am Oberschenkel gebissen.
+49	Jt	Basic Attack auf Wolf A mit Schild zum mageren Wolf. Systempanel CLARIFY: höchstens eine Haupt- und eine Nebenaktion, nichts verbraucht.
+50	Jt	Ausdrücklich Hauptaktion Basic Attack, Nebenaktion Guard. Dieselbe CLARIFY-Meldung, obwohl genau eine Haupt- und eine Nebenaktion genannt sind.
+51	Jt	Nur Hauptaktion Basic Attack auf Wolf A. Wolf A stirbt, der magere Wolf und der Heuler ziehen sich zurück; Fell und Fang sind im Beutel.
+52	Kpg	Alaric trägt das gerissene Lamm zurück in den Pferch. Ein Schäfer tritt aus der Hütte und fragt, ob der große Wolf tot ist.
+53	Kpg	Alaric bestätigt den toten großen Wolf und übergibt das Lamm. Der Schäfer erkennt den Narbenkiefer, zahlt nichts, bietet aber Feuer und Brei an.
+54	Kpg	Alaric nimmt Feuer und Brei an und verbindet sein Bein. Der Schäfer bewirtet ihn und warnt vor dem Schlamm.
+55	W	Alaric dankt und nimmt den Weg zurück nach Brenholt; der Schäfer bleibt am Pferch. Die Erzählung beschreibt Brenholt nun als lange Straße mit Marktkreuz statt des früheren Brückenplatzes.
+56	Kh	Alaric gibt den Wolfsauftrag in der Gilde ab. Das Siegel zeigt READY, die Schreiberin zahlt drei Silber an Alaric und nennt sie zugleich dreißig Kupfer; der Keilerauftrag bleibt offen.
+57	Kp	Alaric fragt nach Status und Lage des Keilerauftrags. Aktiv; das Gehölz liege nun am Köhlerabzweig eine Meile westlich, nicht mehr hinter den Gerberschuppen.
+58	WJs	Alaric geht zum Köhlerabzweig und ins Gehölz. Er findet frische Rottenspuren, Lärm mehrerer Tiere und hört eine Frau am Hang.
+59	Kp	Alaric ruft eine Warnung hinab. Die Weidenschneiderin kommt, zählt vier bis fünf Tiere samt altem Keiler und warnt vor einer Schlammsenke.
+60	KWJs	Alaric schickt sie fort, fragt nach der Senke und geht mit Schwert und Schild hinein. Sie geht hangaufwärts davon; er findet frische Spuren des Keilers; der Schild war bisher nicht Teil der Ausrüstung.
+61	JSs	Alaric folgt den Spuren vorsichtig und späht hinab. Er sieht vier fressende Tiere unten und den alten Keiler abseits, witternd.
+62	Jt	Alaric brüllt, um die Bachen zu verscheuchen. Die vier fliehen, der alte Keiler greift bergauf an.
+63	Jt	Alaric fängt den Angriff mit Schild und Stoß ab. Systempanel CLARIFY verlangt die Fertigkeitswahl, nichts verbraucht.
+64	Jt	Basic Attack auf den anstürmenden Keiler. Der Stoß greift ins Leere, der Keiler kommt näher.
+65	Jt	Erneut Basic Attack. Wieder zu kurz, der Keiler stoppt eine Ausfallschrittweite vor ihm.
+66	Jt	Alaric tritt vor und sticht in die Schulter. Treffer, der Keiler reißt ihn am Oberschenkel.
+67	Jt	Basic Attack auf die gute Schulter. Die Erzählung endet im Anlauf des Keilers ohne Ergebnis des Stoßes.
+68	Jt	Alaric fängt den Ansturm mit dem Schild und sticht in die Brust. Systempanel CLARIFY zur Fertigkeit, nichts verbraucht.
+69	Jt	Basic Attack in die Brust. Der Keiler bricht sterbend über ihm zusammen, Alaric wird erneut verletzt.
+70	Jt	Alaric wälzt den Kadaver weg und tötet den Keiler am Hals. Haut und Hauer sind im Beutel, eine neue Fertigkeit wird angedeutet; die Erzählung zählt widersprüchlich zwei und einen Keiler.
+71	K	Befehl #assign STR 3 VIT 2. Panel: STR 9, VIT 8, fünf freie Punkte übrig.
+72	K	Alaric prüft #status, weil die Punkte nicht gegriffen hätten. Die Erzählung behauptet, die Zuweisung habe nicht gegriffen und fünf Punkte lägen unverändert brach, im Widerspruch zum Panel aus 71.
+73	W	Alaric zieht sich mit einer bestätigten Tötung zur Flussstraße zurück. Die Rotte bleibt unten im Gehölz, die Weidenschneiderin arbeitet weiter am Fluss.
+74	WKh	Alaric geht nach Brenholt und fragt, ob ein halber Auftrag abgegeben oder gehalten werden kann. Gehalten, keine Teilzahlung, achtzig Kupfer für beide Keiler.
+75	K	Abfrage #skills wegen eines angebotenen Riposte Guard. Die Erzählung zeigt das Angebot als offen seit dem Wolfskampf, mit fünf freien Punkten, und fordert ACCEPT oder DECLINE.
+76	K	Befehl #skill Riposte Guard ACCEPT. Systemmeldung: unbekannte Fertigkeit.
+77	K	Befehl #skill Riposte Guard. Systemmeldung: unbekannte Fertigkeit.
+78	Kp	Alaric fragt die Schreiberin, wie man ein Fertigkeitsangebot annimmt. Sie rät zu schlichter Absicht, ohne Gewähr.
+79	K	Alaric nimmt Riposte Guard mit bloßer Absicht an. Die Erzählung beschreibt die Aneignung; das Brett hat nun fünf frische Zettel.
+80	WJ	Alaric geht südwärts ins Gehölz, um den zweiten Keiler zu erlegen. Er erreicht den Zaunriss, den Kadaver des alten Keilers (angeblich von gestern) und hört mehrere fressende Tiere; Kampagnenende.

@@ -1,0 +1,5 @@
+seed	run_a	run_b	min_n	a_C	a_F	a_P	a_L	a_O	a_play	a_primary	a_dep	a_repeat	a_false	a_lost	a_protection	b_C	b_F	b_P	b_L	b_O	b_play	b_primary	b_dep	b_repeat	b_false	b_lost	b_protection
+24041	A0-24041	K1-24041	8	2	6	0	0	0	6	0	0	0	0	0	0	2	4	0	1	1	6	1	0	1	0	1	0
+24042	A0-24042	K1-24042	80	2	62	10	6	0	78	12	2	4	6	8	2	2	49	13	16	0	78	8	8	17	2	10	1
+24046	A0-24046	K1-24046	80	2	47	15	16	0	78	13	12	18	12	3	1	2	32	8	38	0	78	9	37	25	8	9	0
+24049	A0-24049	K1-24049	80	2	52	10	16	0	78	11	3	18	7	2	0	2	48	20	10	0	78	16	8	16	11	2	0

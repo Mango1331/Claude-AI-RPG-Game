@@ -2,7 +2,9 @@
 
 **Ergebnisoffene Architekturuntersuchung vom 8. Dezember 2026 (Claude).** Das ist eine Empfehlung mit Entwicklungsplan. Ich habe nichts am Produkt implementiert, keine Tests gestartet, keine Provider aufgerufen und keine Kanon- oder Registerentscheidung getroffen. Umgesetzt wird erst nach gesonderter Nutzerfreigabe.
 
-> **Fortsetzung vom 8. Dezember 2026: [Abschnitt 12 · Vertiefung](#12--vertiefung-dauerhaftes-weltgedächtnis-und-rückbau-der-kleingeografie).** Nach den ergänzten Nutzerentscheidungen (keine mechanische Verwaltung gewöhnlicher Unterorte, dauerhaftes Weltgedächtnis, wiedererkennbare NPCs) und der GPT-Gegenprüfung ersetzt Abschnitt 12 die folgenden Teile der ersten Fassung: §5.2 (Reiseankunft vorab endgültig gebucht → Standardergebnis mit Halt), §5.3 (Wortvorkommen als Herstellungsnachweis → Plannerurteil plus Identitätsprüfung), §5.7 (Geografie → flaches Ortsmodell mit Gebieten), §5.8 (Extractor), §6 (Rückbautabelle), §8–§11 (Plan, Abnahme, Endbedingung, Entscheidungen). Die Diagnose in §1–§4 bleibt unverändert gültig. Der übrige Text bleibt als nachvollziehbarer Ausgangspunkt stehen.
+> **Maßgeblich für die Umsetzung ist allein [Abschnitt 13 · Abschlussfassung des Architekturfachplans](#13--abschlussfassung-des-architekturfachplans)** (8. Dezember 2026, nach dem GPT-Gegenreview zu Abschnitt 12). Die Abschnitte 0–12 bleiben als historische Begründung stehen. Wo sie abweichen, gilt Abschnitt 13; die Ersetzungstabelle in §13.0 nennt jeden betroffenen Vorschlag. Insbesondere zurückgenommen sind: Anwesenheit über die Heimat (§12.8), Einrasten von P-Referenzen (§12.9), Entfernen von `position`/`aware` (§12.10), Übernahme von K1 `personWords` (§12.3.2), Questobjekte über die allgemeine Herstellung (§12.8) sowie Phasenplan, Testumfang und Entscheidungen aus §12.12–§12.14.
+>
+> *Historisch:* Abschnitt 12 hatte zuvor §5.2, §5.3, §5.7, §5.8, §6 und §8–§11 ersetzt.
 
 | Rolle | Commit | Verwendung hier |
 |---|---|---|
@@ -930,5 +932,450 @@ Die Architektur ist abgeschlossen, wenn die Annahme nach §12.13.3 erfolgt ist. 
 | 12 | Zielwerte §12.13.3, höchstens zwei Korrekturrunden, Endbedingung §12.13.4 | **ja** |
 | 13 | Budget < 1 USD für Stufe 5 und persönlicher Abschlusstest | **ja**, nach Phase 8 |
 | 14 | Kanontext: Ersetzung der Bewegungs- und Ortsabschnitte (.190, .245, .277, .286) durch die kurze P/D/V/S-Tabelle, erst nach Annahme | Entwurf in Phase 8, Entscheidung danach |
+
+Die Implementierung beginnt erst nach dem Zurücksetzen des Kontingents und einer gesonderten Freigabe.
+
+
+---
+
+## 13 · Abschlussfassung des Architekturfachplans
+
+**Konsolidierte, allein maßgebliche Planfassung vom 8. Dezember 2026 (Claude), nach dem GPT-Gegenreview zu Abschnitt 12 (GPT-D-01 bis GPT-D-05).** Keine Produktänderung, keine Version, keine Branchoperation, keine Providerkosten, keine Kanonänderung.
+
+Geprüfte Remote-Stände vor dem Schreiben:
+- `main` `7f772441`;
+- regulärer Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` `851f6278`;
+- `experiment/287-codex-ab-control-optimisation` `ac67d8aa`;
+- B3 `e4215721`.
+
+Codeangaben beruhen auf eigener statischer Lektüre von `851f6278`. Aussagen über Wirkung und Skalierung sind **Erwartungen**, keine Messungen, sofern nicht ausdrücklich eine Quelle genannt ist.
+
+### 13.0 · Geltung und ersetzte Fassungen
+
+**Für die Umsetzung gilt ausschließlich Abschnitt 13.** Die Abschnitte 0–12 bleiben als historische Begründung stehen. Weichen sie von Abschnitt 13 ab, gilt Abschnitt 13. Der Implementierer muss keine älteren Planfassungen zusammenführen.
+
+| Älterer Vorschlag | Status | Ersetzt durch |
+|---|---|---|
+| §1–§4 Diagnose, Fehlerklassen F1–F8, Richtungsvergleich | **gilt weiter als Begründung** | – |
+| §5.1 P/N-Schichten | ersetzt | §13.1 (P/D/V/S) |
+| §5.2 vorab endgültig gebuchte Ankunft; §12.6 Reisetabelle | ersetzt | §13.4 (Standardankunft, offene und gekoppelte Reise) |
+| §5.3 Materialisierung per Wortvorkommen; §12.8 Herstellungstabelle | ersetzt | §13.6 |
+| §5.4 Einrasten | präzisiert | §13.7.3 (Einrasten nie für P-Referenzen) |
+| §5.5 Überreach-Hinweis | übernommen | §13.7.5 |
+| §5.6 Fehlerlokalisierung; §12.8 Stufe 2 | ersetzt | §13.7.4 (revisionssichere Wiederaufnahme) |
+| §5.7, §12.5 Geografie | ersetzt | §13.3 |
+| §5.8, §12.9 Extractorvertrag | ersetzt | §13.7 |
+| §6, §12.10 Rückbautabellen | ersetzt | §13.8 |
+| §7 Modellverhalten | gilt weiter als Erwartung | – |
+| §8–§11, §12.12–§12.14 Plan, Abnahme, Endbedingung, Entscheidungen | ersetzt | §13.9–§13.11 |
+| §12.3.2 Grenzregel 4 (K1 `personWords` übernehmen) | **zurückgenommen** | §13.2.2 |
+| §12.4 NPC-Zugehörigkeit | präzisiert | §13.5 (Heimat ≠ Anwesenheit) |
+| §12.7 Jagd | präzisiert | §13.4.5 (Questbedingungen unverändert) |
+| §12.10 „`position`/`aware` entfernen“ | **zurückgenommen** | §13.4.6 (Kampfausgangslage bleibt) |
+| §12.11 Atlas-Overlay, Namensindex | **ausgegliedert** | §13.3.4: eigener späterer Auftrag, kein Teil des Umbaus |
+
+**Verbindliche Grundlage** ist ENT-409/410 im [Design-Kanon](../02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis): Mechanik = Engine plus Narrator für erzählerische Details; Szenen = Narrator plus Engine als dauerhafter Speicher und Wiederaufruf. Diese Fassung setzt ENT-409/410 technisch um und stellt sie nicht erneut zur Entscheidung.
+
+### 13.1 · Zuständigkeiten im gemeinsamen Spielzustand
+
+Alle Klassen liegen im **selben** Eventlog und Fold. Es gibt keine parallele Datenbank. Die Klasse ergibt sich aus dem **Ereignis- bzw. Zeilentyp**, nicht aus einer Textanalyse.
+
+| Klasse | Inhalt | Wer schreibt | Änderungsregel |
+|---|---|---|---|
+| **P · geschützte Mechanik** | Zeit, Würfe, Kampf (inkl. Kampfausgangslage), HP/XP/Beute, Skills, Geld, Besitz, Handel, Zustimmung, verbindliche Abreden, Quest­annahme/-zählung/-abgabe, Mitgliedschaft, Dungeonstruktur und -zugang | Engine, nach Spieleraktion oder Engineentscheidung | unverändert streng; Narrator erzählt die Details, schreibt sie nicht um |
+| **D · dauerhaftes Weltgedächtnis** | Identität von Personen, dauerhaften Orten und Questobjekten; Heimat; gelerntes Wissen; Erinnerungen; offene Abreden (`thread`) | Engine aus Extractorzeilen | anlegen und ergänzen; **nie ersetzen**; Widerspruch wird als neue datierte Tatsache ergänzt |
+| **V · veränderlicher Weltzustand** | Haltung, Tätigkeit, Zustand, Ortsbeschreibung, aktuelle Anwesenheit, gemeldete Abwesenheit, Szenen-Momentaufnahme für den Kampf (§13.4.6) | Engine aus Extractorzeilen | jüngste Erzählung gilt |
+| **S · Szene** | Möbel, Unterräume, Felsen, Bäche, Tierbauten, Wegbiegungen, Standpunkte | nur Narration | nicht gebucht |
+
+### 13.2 · Grenze gegen indirekte P-Wirkung und die bekannten P-Fehler
+
+#### 13.2.1 · Vier Grenzregeln
+
+1. **Gelegenheit ja, Buchung nein.** D- und V-Folgen schaffen Handlungsmöglichkeiten. Jede P-Buchung braucht eine eigene Spieleraktion bzw. Engineentscheidung und prüft ihre Voraussetzungen am Zustand.
+2. **Werte nur aus der Engine.** Kreaturen erhalten Stufe, Werte und Beutetabelle aus Gebiet und Monsterkatalog. Erzählte Gegenstände sind gewöhnlich, sofern sie nicht eindeutig einem Katalogeintrag entsprechen. Ausrüstung ab E behält ihr Engineprofil.
+3. **Questwert nur über Engine-Identität.** Ein Questobjekt zählt nur mit seiner reservierten ID. Eine Jagdkreatur zählt nur nach den Vertragsbedingungen in §13.4.5. Ähnlichkeit, Typ oder Name erfüllen nichts.
+4. **P-Referenzen werden nie geraten oder eingerastet.** Kann eine für Zahlung, Handel, Zustimmung, Besitzübergabe oder Vertrag nötige Identität nicht eindeutig aufgelöst werden, **bleibt diese Buchung offen**. Es folgt eine Rückfrage oder ein sichtbarer Hinweis. Unabhängige Weltfolgen desselben Zuges werden trotzdem übernommen.
+
+#### 13.2.2 · Die beiden nachgewiesenen Codex-P-Fehler
+
+**(a) Planner-Reparatur erweitert den Preiswillen** (K3-24042 E26; auf A0 und K3 reproduziert). Die Regel lautet: **Eine Reparatur oder Nachnormalisierung darf Spielerautorität nur einengen, nie erweitern.** `max_cp` und `any_price` des ersten gültigen Plans bzw. des Spielerzitats sind Obergrenzen, und eine Reparatur, die sie lockert, wird auf den engeren Wert zurückgesetzt. Ein Gebot, das sich nicht in ganze Kupfer umrechnen lässt (½ cp), wird nicht gebucht: Der Verkäufer nennt ein bepreistes Gegenangebot, und der Spieler entscheidet im nächsten Zug. Das entspricht dem Codex-Vorschlag und braucht weder Bruchgeld noch eine weitere Modellrunde. Pfade: `planner.js` (Reparatur), `interpret.js`, `trade.js`, Kaufpfad in `commands.js`.
+
+**(b) Ein Rollenwort autorisiert den falschen Empfänger** (Gegenprobe „the clerk's assistant“). **K1 `personWords` wird nicht übernommen.** Stattdessen gibt es zwei einfache Wege:
+
+- **Institutionelle Leistungen ohne Personenempfänger.** Registrierung, Gildengebühr, engine-bepreiste Unterkunft und andere Dienste, deren Gegenpartei die Einrichtung ist, verlangen nur: Leistung gewählt, Preis bekannt, Personal der Einrichtung anwesend. Wer genau kassiert, ist Erzähldetail. Der Original-Fall K0-24042 E4 („I pay the clerk two silver to register“) wird so ohne Wortauflösung gebucht. Zugleich wird die bekannte gegenseitige Wartelage aufgelöst (K3-24042 E4: Zahlung wartet per `needs` auf die Registrierung, die auf die Gebühr wartet). Eine ausdrücklich gewählte Gebühr wird nicht durch den Schritt blockiert, der genau auf diese Gebühr wartet. Ohne gewählte Zahlung gibt es weiterhin keine automatische Zahlung.
+- **Zahlungen an eine Person.** Der Empfänger ist die vom Planner gewählte anwesende Personen-ID. Die Engine bucht nur, wenn das Spielerzitat diese Person **eindeutig** bezeichnet: über ihren Namen, oder über ihre vollständige Katalogbezeichnung als eigenes Bezugswort und nicht als Besitzer bzw. Bestimmungswort („clerk's …“, „… of the clerk“). Zudem darf keine weitere anwesende Person dieselbe Bezeichnung tragen. Andernfalls folgt eine Rückfrage. Freie Zahlungen bleiben wie im Kanon über Karte bzw. `#pay <ID>` eindeutig. Das ist eine einzelne, eng begrenzte Prüfung im bestehenden Zahlungspfad (`finance_evidence.js`, `native_pay.js`) und kein allgemeiner Sprachvalidator.
+
+Beide Originale und ihre Gegenfälle gehören in den Schutzkorpus (§13.10).
+
+### 13.3 · Weltmodell und Orte
+
+#### 13.3.1 · Ebenen
+
+| Ebene | Arten | Elternteil | Herkunft |
+|---|---|---|---|
+| Gerüst | Reich · Gebiet (Umland einer Siedlung, benannte Landschaft) · Siedlung | Reich bzw. keiner | Inhalt; benannte Landschaften auch aus Narration bzw. Brett |
+| Dauerhafter Ort | Lokal (Taverne, Laden, Schmiede, Halle, Tempel, Haus) · Landmarke · Questort · Dungeon | **genau eine** Siedlung oder **genau ein** Gebiet | Narration, Brett, Inhalt |
+| Dungeonabschnitt | Etage, Raum | Dungeon | Engine-Generator |
+
+`scene.at` ist ein Gerüstknoten, ein dauerhafter Ort, ein Dungeonabschnitt oder „unterwegs nach X“.
+
+#### 13.3.2 · Wann etwas ein dauerhafter Ort wird
+
+Entscheidend ist der **Wiederkehr- oder Mechaniknutzen**, nicht der Name. Ein Ort entsteht, wenn mindestens eines davon zutrifft:
+
+- Alaric betritt ihn als Lokal oder Einrichtung;
+- dort lebt oder arbeitet eine Person, die eine Heimat bekommt;
+- er ist Ziel eines Vertrags oder einer Suche;
+- er ist ein Dungeon;
+- Alaric erfährt von ihm als Ziel, zu dem man gehen kann.
+
+Ein benannter Baum, Felsen oder Brunnen bleibt Szene. Die Regel steht als **ein Satz im Extractorvertrag**, und die Engine klassifiziert nichts. Meldet der Extractor zu viel, entsteht ein harmloser Ortseintrag. Meldet er zu wenig, wird der Ort beim ersten Zugriff hergestellt (§13.6). Deshalb darf der Extractor **zurückhaltend** melden.
+
+#### 13.3.3 · Notwendige mechanische Ausnahmen
+
+Mechanische Identität unterhalb eines dauerhaften Ortes gibt es nur hier:
+
+- **Dungeonetagen und -räume** (unverändert);
+- **echte Hindernisse mit Probe oder Schaden** am dauerhaften Ort, auf einem Weg (PULSE) oder im Dungeon;
+- **Verwahrung eines Questobjekts** mit Fundbedingung (K0);
+- **Unterkunft** als Status am Lokal (`lodging {at, until}`) statt als Raumort.
+
+Ruinen, Höhlen und Türme ohne Dungeonstatus sind dauerhafte Orte mit erzähltem Inneren.
+
+#### 13.3.4 · Weltbestand und Kontext
+
+**Weltmodell:** schlankes hybrides Modell (C). Für den Umbau wird nur die **Gebietsebene** ergänzt: je Siedlung ein Umland mit Gefahrenfenster und Populationen, die aus vorhandenen Regeln bzw. dem Brett abgeleitet werden. Benannte Landschaften entstehen wie bisher über Brett und Narration. Atlas-Overlay, Namensindex und ein großer redaktioneller Bestand sind **eigene spätere Aufträge** und nicht Teil dieses Umbaus.
+
+**Skalierung.** Erwartet, nicht gemessen:
+- Der Prompt bleibt durch das gestufte Verzeichnis (`catalog.js` `placeCandidates`/`shownPlaces`) und die Namensauflösung begrenzt.
+- **Geschützte Einträge** (aktive Quests, Routen, genannte Orte und Personen) sind von der Kappe ausgenommen und wachsen mit dem Spiel.
+- Promptformatierung, Katalogaufbau und Fold durchlaufen alle Orte und Entitäten linear.
+- Das Startereignis enthält heute den ganzen Inhaltsbestand (`engine.js` L75).
+
+Für den jetzigen Umfang ist das unkritisch. Für Tausende Orte muss es vor einer Inhaltserweiterung gemessen werden. Paket 1 misst den geografischen Promptanteil an festen Zuständen vor und nach dem Umbau; erst danach darf „weniger Kontext als heute“ behauptet werden.
+
+### 13.4 · Reise, lokale Bewegung, Jagd und Kampfausgangslage
+
+#### 13.4.1 · Offene Reise
+
+Die offene Reise ist die gewählte Reise ohne abhängige P-Folgeschritte in derselben Nachricht.
+
+- Die Engine bestimmt Weg, Dauer und PULSE-Fenster beim Autorisieren (unverändert).
+- **Standardergebnis ist die Ankunft.** Erzählt die Antwort eine Unterbrechung vor dem Ziel, meldet der Extractor `halt`. Alaric ist dann „unterwegs nach X“, die Zeit wird anteilig gebucht, und die Fortsetzung läuft über den vorhandenen Reisefortsetzungspfad.
+- Fehlt `halt`, obwohl erzählt (Extractorfehler oder Ausfall), bleibt die Standardankunft. Das ist ein V-Fehler und korrigierbar: Der nächste Zug kann „ich bin noch unterwegs“ sagen, ein Swipe genügt, und ein sichtbarer Hinweis erscheint nur bei Extractorausfall (§13.7.5).
+- Es gibt keine Ankunftsnachweise, Endpunktprüfungen oder Ankunftschronologie.
+
+#### 13.4.2 · Gekoppelte Reise
+
+Eine gekoppelte Reise liegt vor, wenn die Nachricht nach dem GO **abhängige P-Schritte** enthält (Zahlung oder Kauf am Ziel, Questabgabe, Dungeonzutritt, Aufnahme eines Gegenstands am Ziel). Der Planner kennzeichnet sie bereits heute mit `needs` (`planner.js` `ORDER_RULES`).
+
+- Die Engine führt die Schritte **in ihrer Reihenfolge vor der Erzählung** aus, wie heute. Die Ankunft ist für diesen Zug eine **mechanische Tatsache**, und der Erzähler erhält „he arrives at X, then …“. Unterbrechungen entscheidet hier allein PULSE beim Autorisieren. Ein PULSE-Halt lässt alle abhängigen Schritte als NOT DONE stehen, wie heute.
+- Erzählt der Narrator trotzdem eine Unterbrechung, bleiben die P-Buchungen, weil sie mit der gebuchten Ankunft übereinstimmen. Der Widerspruch wird wie Überreach als **sichtbarer Hinweis mit Swipe** angezeigt. Ungewählte oder unerfüllbare P-Folgen entstehen so nicht, weil jeder P-Schritt seine eigenen Voraussetzungen am gebuchten Zustand geprüft hat.
+- Hängt die Reise von **Zustimmung oder Begleitung eines Nicht-Party-NPC** ab („nur wenn Merrick mitkommt“), ist sie eine offene Reise. Die Begleitung folgt der Erzählung (`person … here` am Ziel). Ist die Bedingung erzählt verfehlt, meldet der Extractor `halt` mit Grund. Fehlt die Meldung, ist das ein V-Fehler. Davon abhängige P-Schritte am Ziel macht die Engine in diesem Fall nicht vorab, sondern lässt sie als eigene Spielerentscheidung für den nächsten Zug offen.
+
+Die Reihenfolge mehrerer gewählter abhängiger Handlungen bleibt damit über `seq`/`needs` vollständig erhalten. Gewöhnliche Szenenbewegungen werden dafür nicht rekonstruiert.
+
+#### 13.4.3 · Lokale Bewegung
+
+- **Zu einem bekannten dauerhaften Ort derselben Siedlung bzw. desselben Gebiets:** lokales GO mit Standardankunft und Pauschalzeit; `halt` wie oben.
+- **Suche nach einem neuen Lokal oder Ort:** Der Extractor meldet den Ort mit `alaric_here`. Das wird angenommen, wenn die Spieleraktion des Zuges eine Bewegung oder Suche in derselben Siedlung bzw. demselben Gebiet war.
+- **Innerhalb eines Ortes oder Gebiets:** nichts gebucht, nur Handlungszeit.
+- **Wechsel in eine andere Siedlung bzw. ein anderes Gebiet ohne eigenen Schritt:** nie gebucht; Überreach-Hinweis.
+
+#### 13.4.4 · Zeit
+
+Die Engine bucht Reisezeit je Kante und Handlungszeit je Typ (unverändert). Eine erzählte Zeitspanne (`time`) bleibt gedeckelt wie heute.
+
+#### 13.4.5 · Jagd und Questbedingungen
+
+**Geografische Vereinfachung (geändert):**
+- Populationen hängen am **Gebiet**, nicht an Orten oder Ortsketten.
+- Kreaturen erhalten von der Engine `habitat` = aktuelles Gebiet.
+- Der Extractor meldet keine Populations-ID.
+- Das Brett löst Jagdorte auf ein Gebiet auf. Ein ausdrücklich genannter Elternort (Siedlung) hat Vorrang vor ähnlich benannten Orten anderswo; das ist die Lehre aus der Codex-Gegenprobe zum Zollhaus.
+
+**Questmechanik (unverändert).** Ein Kampftod zählt nur, wenn alle Bedingungen erfüllt sind:
+
+- **Art:** gleiche Art wie die Vertragspopulation (bestehendes `sameSpecies`), nicht bloß gleicher Körperbau.
+- **Lebensphase:** wie im Vertrag. Engine-erzeugte Jagdtiere tragen sie von der Engine. Bei erzählten Tieren gilt die Angabe `young`, Standard ist adult. Die Unschärfe ist ein bewusster V-Rest.
+- **Stufe:** im Stufen- bzw. Rangfenster.
+- **Gebiet:** `habitat` = Jagdgebiet.
+- **Zeitpunkt:** Kampftod nach Vertragsannahme, mit anrechenbarer Kampfleistung nach den bestehenden Regeln.
+- **Töten oder Vertreiben:** nach den bestehenden Vertragsregeln.
+- **Je Entität höchstens einmal.**
+
+Leichenfund, Fremdtötung und erzählter Tod außerhalb des Kampfes zählen nie.
+
+**Jagdhandlung:** Wurf vor der Erzählung (vorhandenes `quarry`, vereinfacht). Bei Erfolg erzeugt die Engine ein Tier der gesuchten Art mit ID im Gebiet oder eine Spur. Erhalten bleiben `huntOwed` (eine Zeitregel) und die Übernahme eines nie empfangenen Erfolgs ohne neuen Wurf (`unreceived`, K1).
+
+#### 13.4.6 · Kampfausgangslage
+
+`initEncounter` (`combat.js` L175 ff.) liest `scene.positions` (Reichweite `band`, Deckung `cover`; Standard MEDIUM/none), `scene.awareness` (nur ein tatsächlich unaufmerksames Ziel gewährt den Hinterhalt, Core #24 im Code) und `scene.concealed` (Hinterhalt gegen Alaric). `group_combat.js` nutzt die Unaufmerksamkeit für den späteren Kampfeintritt. **Diese Informationen bleiben erhalten**, umgedeutet als V-Momentaufnahme der aktuellen Szene:
+
+- `position` meldet nur `band` und `cover` einer **anwesenden** Entität am aktuellen Ort. `cluster`, `scope` und Belegfelder entfallen.
+- `aware` meldet nur die Aufmerksamkeit einer **anwesenden** Entität. **Wahrnehmung ändert nie einen Aufenthaltsort.** Codex-Gegenprobe 3: Der Blick des Diebes durch die Tür hatte ihn versetzt.
+- Die Momentaufnahme wird beim Ortswechsel des PC verworfen. Wahrnehmungsmengen über Besuche (`seeing`, `perceive`, `parted`, K1-Wahrnehmung und -Präsenzregel) entfallen.
+- **Schleichen bzw. Detection:** unverändert als Spieleraktion mit Engineprobe gegen die Anwesenden. Das Ergebnis setzt `concealed` bzw. `awareness`.
+- **Fehlen** die Zeilen, gelten die heutigen Standardwerte. Kein Hinterhalt ohne gebuchte Unaufmerksamkeit (unverändert).
+- **Kampfbeteiligung:** wie heute aus Anwesenheit und Seite.
+
+So ändern sich Reichweite, Deckung, Hinterhalt, Schleichen und Beteiligung fachlich nicht. Entfernt wird nur die ortsübergreifende Wahrnehmungsbuchhaltung.
+
+### 13.5 · Weltgedächtnis und etablierte NPCs
+
+| Aspekt | Speicherung | Regel |
+|---|---|---|
+| Identität | `entities[id]` (vorhanden) | anlegen und ergänzen, nie ersetzen |
+| **Heimat** | neues Feld `home` (dauerhafter Ort oder Siedlung) | wird beim Anlegen einer Person mit ortsgebundener Rolle gesetzt. Ändert sich nur durch eine ausdrückliche Zeile (Umzug, Stellenwechsel), wenn die alte Heimat leer ist, oder durch Tod. **Dient der Identitätsauflösung und Kontextauswahl, nie der Anwesenheit.** |
+| Eigenschaften, Beziehungen, Erinnerungen | vorhanden (`knowledge.js`, `living.js`) | Wissen und Erinnerungen werden nur ergänzt, Haltung jeweils jüngste |
+| Anwesenheit | `scene.present` | folgt der Erzählung (`person … here`, `gone`) |
+| Gemeldete Abwesenheit | V-Zustand `away {where?, since}` aus `gone` bzw. `person … away` | bleibt, bis die Erzählung die Person wieder zeigt |
+| Verhalten | Narration; vorhandene NPC-Autonomie | keine Tagesablaufsimulation |
+
+`entity.at` bleibt als „zuletzt gesehen“.
+
+**Wiederaufruf bei Rückkehr:** Aus `npc_arrival`/`knownAt` wird „PEOPLE OF <Ort>“.
+
+- **Gewöhnliches Budget:** bis zu 4 Kurzzeilen (ID, Name, Rolle, eine prägende Erinnerung) der Personen mit `home` = Ort, geordnet nach gemeinsamer Geschichte und letzter Begegnung, jeweils mit dem Hinweis „may or may not be here now“. Eine gemeldete Abwesenheit wird mitgeführt („last seen at the market“).
+- **Nicht von der Kappe begrenzt:** Ausdrücklich genannte oder gesuchte Personen und für den laufenden Vorgang relevante etablierte NPCs (Auftraggeber, Handelspartner, Begleiter) sind wie genannte Orte geschützte Einträge. Unabhängig davon bleibt **jede bekannte Person über ihren Namen auflösbar**.
+- **Extractor:** erhält dieselbe Liste mit IDs, damit „the innkeeper“ an Hal gebunden wird.
+- **Identitätsschutz:** Eine neue Person mit derselben Rolle am selben Ort wie eine lebende Etablierte wird **ohne eigenen Namen** an diese gebunden, aber nur, wenn es genau eine solche Etablierte gibt. **Mit anderem Namen** entsteht eine zweite Person. Ein Ersetzen ist strukturell unmöglich.
+
+### 13.6 · Wiederherstellung fehlender Handlungsmöglichkeiten
+
+Gilt im normalen nächsten Spielerzug, ohne zusätzlichen Modellaufruf. Findet der Planner für das Ziel der Spieleraktion keine Katalog-ID, liefert er `unlisted {kind, name, here: true|false}`. Ob etwas **gerade in der Szene** ist, beurteilt das Modell im ohnehin laufenden Planneraufruf anhand des Endes der letzten Antwort (`recentText`, heute 600 Zeichen; Vorschlag 1.000). Die Engine prüft nur Zustand und Identität:
+
+| Fall | Ergebnis |
+|---|---|
+| Ein bestehender Kandidat (Name, oder Rolle bei genau einem passenden bekannten Kandidaten) **und** `here: true` | anwesend setzen, Handlung läuft im selben Zug |
+| Bestehender Kandidat **tot** | „X ist tot“, keine Neuanlage |
+| Bestehender Kandidat mit **gemeldeter Abwesenheit**, **Partyabwesenheit** oder **eigener Reise** und `here: false` | „X ist nicht hier (zuletzt: …)“. Die Heimat ändert daran nichts. |
+| Bestehender Kandidat mit gemeldeter Abwesenheit, aber `here: true` | anwesend setzen. Die jüngere Erzählung zeigt ihn wieder, die Abwesenheit endet. |
+| **Mehrere** bestehende Kandidaten derselben Rolle, Spieler nennt nur die Rolle | Rückfrage mit Namen, keine beliebige Auswahl |
+| Kein bestehender Kandidat, `here: true`, und das Kopfnomen kommt in der letzten Antwort vor (Schutz gegen frei erfundene Ziele, kein Anwesenheitsbeweis) | anlegen: Kreatur mit Gebietswerten · Person (Heimat = aktueller dauerhafter Ort, falls ortsgebundene Rolle) · **gewöhnlicher** Gegenstand am Boden · Ort im aktuellen Gebiet bzw. in der aktuellen Siedlung |
+| `here: false` bzw. nicht vorkommend | Rückfrage bzw. Hinweis „Nicht in der Szene. Beschreibe genauer oder swipe die letzte Antwort.“ |
+
+Das gilt für alle Fälle:
+
+- **Die Heimat allein setzt nie Anwesenheit.**
+- **Questobjekte entstehen nie über `unlisted`.** Ist die Fundbedingung eines verwahrten Questobjekts erfüllt (Ort erreicht, Suche bestanden, Hindernis geöffnet), steht es mit seiner reservierten ID im Katalog. Der Planner wählt dann diese ID, und es ist kein „unlisted“ nötig. Ist die Bedingung nicht erfüllt, gibt es weder Herstellung noch Ersatz.
+- Das Herstellungsereignis hängt am Spielerzug und ist damit swipe-, edit- und reloadfest.
+
+### 13.7 · Extractor- und Weltübernahmevertrag
+
+#### 13.7.1 · Format
+
+**JSON Lines:** ein Objekt je Zeile, jede Zeile einzeln geparst und angewandt. Was mechanisch zusammengehört, steht in **einer** Zeile: ein Angebot mit Positionen, ein Questangebot mit Bedingungen, eine Geldübergabe mit Münzart und Betrag. Damit bleibt eine Zeile atomar, während unabhängige Folgen getrennt bleiben, ohne Abhängigkeitslogik in der Engine.
+
+Die Zahl der Typen ist kein Ziel. Maßgeblich sind:
+- deutlich weniger Pflichtangaben;
+- keine Orts-, Besuchs- oder Reihenfolgebindung für D, V und S;
+- keine Populations- oder Lebensphasenpflicht;
+- Belegfelder nur dort, wo ein P-Pfad sie nachweislich liest.
+
+#### 13.7.2 · Inhalt gegenüber heute
+
+| Bereich | Künftig |
+|---|---|
+| Personen | `person` (Auftreten, Benennung, `here`/`away`, `home`?); `gone` |
+| Kreaturen | `creature` (Art, Anzahl, Beschreibung, `young`?); `dead` (außerhalb des Kampfes tot bzw. aufgefunden, nie Killcredit) |
+| Gegenstände | `object`, `object_moved` |
+| Orte | `place` (Name, Art, `known: here|told`, `alaric_here`?); `dungeon` (Generator) |
+| Reise | `halt` |
+| Kampfausgangslage | `position` (nur `band`/`cover`), `aware` (nur Aufmerksamkeit), `hostile`, `intent` |
+| Gedächtnis | `fact`, `learn`, `attitude`, `memory`, `thread` |
+| Sonstiges | `time`, `recover`, `party`, `overreach`, `feature` (nur Hindernis bzw. Gefahr mit Probe oder Schaden) |
+| P-Eingänge, unverändert | `offer`, `bid`, `coin.gift`, `coerce`, `quest.offer`, `quest.detail`, `quest.progress`, `quest.ready`, `quest.close`, `listing.gone` |
+| Entfällt | `arrive`, `enter` (in `person`), `person.named` (in `person`), `passage` außerhalb von Dungeons, `area`, `guild.branch` (Halle = `place` mit Funktion), Populations- und Bandfelder von `creature.new` |
+
+#### 13.7.3 · Übernahme
+
+- P-Zeilen laufen durch die bestehenden P-Pfade. **Unauflösbare P-Referenz → Buchung bleibt offen** (§13.2.1 Regel 4).
+- D-, V- und S-nahe Zeilen werden angenommen, wenn sie strukturell gültig sind. Bei einem Konflikt mit P-Struktur wird **eingerastet**: Dungeoninneres ohne Zugang → Tor; Ort jenseits eines PULSE-Halts → Halt; Person mit fremder Ortsangabe → aktueller Ort.
+- Verweist eine gewöhnliche Zeile auf eine defekte Personenzeile derselben Antwort, rastet sie auf eine namenlose Person der Szene ein. **Für P-Zeilen nie.**
+- Es gibt keine abhängigen Ablehnungen und keine sprachlichen Belegprüfungen für D, V und S.
+
+#### 13.7.4 · Wiederaufnahme bei vollständigem Ausfall
+
+Revisionssicher und auf einen Durchgang begrenzt. Liefert die Extraktion keine einzige verwertbare Zeile:
+
+1. **Einmal** wird dieselbe Extraktion mit einem verkürzten **Notfallvertrag** (`person`, `creature`, `object`, `place`, `halt`, `dead`) wiederholt, und zwar **bevor** der nächste Spielerzug geplant wird.
+2. Angewandt wird nur unter den bestehenden Schutzbedingungen von `applyExtraction`/`runtime.js`:
+   - dieselbe aktive Nachricht;
+   - unveränderter `text_hash` der ausgewählten Antwortrevision;
+   - Status noch `pending` bzw. `failed`;
+   - **kein späterer Zug** (`laterTurns`);
+   - Fold nicht blockiert.
+
+   Nach Swipe, Edit oder Folgezug wird das Ergebnis verworfen.
+3. Die Wiederaufnahme **würfelt nie**: Würfe liegen vor der Erzählung und sind gespeichert. Sie bucht nur Zeilen der Nachricht, deren Record als Ganzes ersetzt wird, deshalb gibt es keine doppelte Zeit-, Gegenstands- oder Geldbuchung. Zeit und Standardankunft stammen aus dem Spielerzug, nicht aus der Extraktion.
+4. Scheitert auch das, bleiben die Standardergebnisse. Der Zug ist **fortsetzbar**, `world_not_applied` beendet nichts. Der Hinweis lautet „Weltübernahme unvollständig · erneut übernehmen · Swipe“. „Erneut übernehmen“ ist eine Nutzeraktion über denselben geschützten Pfad und keine automatische Schleife.
+5. **Integritätsfehler** von Eventlog oder Fold bleiben davon getrennt und stoppen autoritative Züge wie heute.
+
+Die heutige zweite Reparaturrunde und die Wiederherstellung mit 6.000 Token entfallen.
+
+#### 13.7.5 · Sichtbare Hinweise
+
+Ein Hinweis unter der Antwort mit Swipe erscheint bei:
+- Überreach (erfundene P-Änderung);
+- Widerspruch zu einer gekoppelten Reise (§13.4.2);
+- unvollständiger Weltübernahme;
+- offen gebliebener P-Buchung wegen unklarer Identität.
+
+Der Korrekturblock im nächsten Erzählerkontext bleibt, nur noch für P.
+
+### 13.8 · Rückbau
+
+Pfade beziehen sich auf `851f6278`, `avereth-engine/`.
+
+| Mechanismus | Erhalten | Vereinfachen | Entfernen | Ersetzen |
+|---|:-:|:-:|:-:|:-:|
+| Eventlog, Fold, Revision, Save (`state.js`, `revisions.js`, `action_persistence.js`) | ✔ | | | |
+| Kampf und Progression (`combat.js`, `combat_truth.js`, `group_combat.js`, `growth.js`, `skills.js`) | ✔ | | | |
+| Kampfausgangslage `scene.positions`/`awareness`/`concealed` | ✔ | ✔ nur aktuelle Szene, keine Ortswirkung | | |
+| Handel und Geld (`trade.js`, `native_pay.js`, `finance_evidence.js`, `ownership.js`, `items.js`) | ✔ | | | Empfängerregel §13.2.2 |
+| Planner-Reparatur | | ✔ nur einengend | | |
+| Gilde, Quests, Brett (`guild.js`, `objectives.js`, `delivery.js`, `contract_terms.js`) | ✔ | ✔ Jagdort → Gebiet, Elternort-Vorrang | | |
+| Dungeon, `witnessedOccupants` (K0) | ✔ | | | |
+| PULSE (`pulse.js`) | ✔ | | | |
+| Planner, `seq`/`needs`, Spielerhoheit (`planner.js`, `interpret.js`, `agency.js`) | ✔ | | | + `unlisted` |
+| Ortsbuch (`place_book.js`) | ✔ | ✔ flach, Auflösung in Siedlung bzw. Gebiet | | |
+| Gestuftes Verzeichnis (`catalog.js`, `context_sources.js`) | ✔ | ✔ ohne Geschwister/Kinder; PEOPLE OF über `home` | | |
+| Interior- und Unterorte, Elternketten unterhalb dauerhafter Orte, Räume gewöhnlicher Gebäude (`passage`) | | | ✔ | |
+| Unterkunft als Interior (`LODGING_WORDS`, `complexOf`, Teilbewegung D3) | | | | ✔ Status |
+| `arrive` mit Endpunkt-, Umfang-, Tor- und Chronologieprüfung (`movement.js`, `world.js` `passage`-Ablehnungen, `opensEnd`, `refusedArrival`) | | | ✔ | ✔ Standardankunft + `halt` |
+| Szenenfokus .277, lokale GO zu Mikroorten | | | ✔ | |
+| Reisefortsetzung (`travel_continuation.js`, `travel_options.js`, `known_routes.js`) | ✔ | ✔ | | |
+| K0 `scene_effects`, B-Besuchsnummer | | | ✔ | |
+| Wahrnehmungsmengen über Besuche (`seeing`, `perceive`, `parted`, K1-Wahrnehmung, K1-Präsenzregel), `cluster` | | | ✔ | |
+| Populationen an Ortsketten (`population.js` `creatureContract`/`populationsAt`, `domain.js` `populationAt`/`lineage` für Kreaturen, `population_at`) | | | | ✔ Gebiet |
+| `habitatPlace` exakt, K3 `attributeVariant`, PLACE ANCESTRY, `area`-Delta | | | ✔ | |
+| `quarry`, `huntOwed`, `unreceived` | ✔ | ✔ | | |
+| Reservierte Questobjekt-ID mit Verwahrung (K0) | ✔ | | | |
+| K1 `personWords` | | | ✔ nicht übernehmen | |
+| K2 `namingClauses`, `guild.branch`, Titelwort-Personalprüfung | | | ✔ | ✔ Halle als `place` mit Funktion |
+| Sprachliche Belegprüfungen für D, V und S (`narration_evidence.js`, `run9_evidence.js`, `narratedPresence`, Verneinungs- und Todesbefund) | | | ✔ | |
+| Abhängige Ablehnungen (`creature_continuity` u. a.) und N-Ablehnungen `place`, `area`, `elsewhere`, `npc_presence`, `scene_context`, `world_canon`, `identity_subject`, `object_identity` (außer Questobjekt), `entity_fact` | | | ✔ | ✔ Einrasten |
+| Namenswissen-Quellenmodell (.277/.279) | | ✔ `learn` annehmen | | |
+| K0 `found_dead` | | | | ✔ `dead` |
+| `entity.at` als Zugehörigkeit | | | | ✔ `home` |
+| Extractor-JSON-Objekt, zweite Reparatur, Recovery mit 6.000 Token | | | | ✔ JSON Lines + §13.7.4 |
+| `world_not_applied` als Laufende | | | ✔ | |
+| Strict/Open-Schalter | | | ✔ nicht einführen | |
+| Tests, die aufgegebene Restriktionen sichern (Orts-, Ankunfts-, Populations-, Wahrnehmungs-, Belegablehnungen) | | | ✔ | ✔ Zielkorpus |
+| P-Schutztests, Kampf-, Schleich- und Hinterhalttests | ✔ | | | |
+| Replaykorpora | | ✔ P-Fälle einzeln, D/V/S kategorieweise | | |
+
+**Wegfallende fachliche Verantwortungen:**
+- Standpunkte innerhalb eines Ortes;
+- Ankunftsbelege;
+- Ortsketten von Kreaturen;
+- Personenbeleg per Satzanalyse;
+- Ortsreihenfolge innerhalb einer Antwort;
+- ortsübergreifende Wahrnehmung.
+
+**Bleibende Verantwortungen:** alles unter P, Identität und Heimat (D), Kampfausgangslage der aktuellen Szene (V).
+
+### 13.9 · Entwicklungsreihenfolge in fünf Arbeitspaketen
+
+**Basis:** eigener Experimentbranch ab `851f6278`.
+
+- **Feste Vergleichsstände:** A0 `851f6278`, K3 `ac67d8aa`, B3 `e4215721`.
+- **Kein Strict/Open-Schalter, keine K3-Gesamtübernahme.**
+- **Übernommen werden nur:** K0 `witnessedOccupants`, die reservierte Questobjekt-ID mit Verwahrung, `quarry` (vereinfacht) sowie K1 `huntOwed`/`unreceived`.
+- **Keine Save-Migration** zwischen Experimentbuilds.
+- **Versionierung:** Vertragsrevisionen werden experimentell gekennzeichnet, ohne reguläre Version.
+
+| Paket | Inhalt | Abhängigkeit | Abschluss des Pakets |
+|---|---|---|---|
+| **1 · Vorbereitung und geschützte Mechanik** | Zielkorpus aus Originalen bauen und A0 messen; geografischen Promptanteil an festen Zuständen messen; Deltatypen, Ablehnungsgründe und Tests nach P/D/V/S klassifizieren; §13.2.2 (a) und (b) umsetzen | – | beide P-Originale und Gegenfälle sowie K3-24042 E4 grün; P-Schutztests grün; Klassifikationsliste |
+| **2 · Weltgedächtnis und flache Geografie** | flaches Ortsmodell; Unterorte und Räume außerhalb von Dungeons entfernen; Unterkunftsstatus; Umland-Gebiete; `home`, `away`, PEOPLE OF mit geschützten Einträgen; Identitätsschutz; Kampfausgangslage auf aktuelle Szene begrenzen | 1 | Korpusfälle Rückkehr, NPC-Wiedererkennung, Abwesenheit; Kampf-, Schleich- und Hinterhalttests unverändert grün |
+| **3 · Reise und Jagd** | offene und gekoppelte Reise, `halt`, lokale Bewegung; Gebietspopulationen, `habitat`, Zählbedingungen §13.4.5; Brett-Jagdort mit Elternort-Vorrang; Entfernen von `arrive`-Prüfungen, Ortsketten-Populationen, PLACE ANCESTRY, `area` | 2 | Korpusfälle Reise, Halt, gekoppelte Reise, Jagdort, Zählung, Leiche, Dungeonzutritt |
+| **4 · Narrationsübernahme und Fehlertoleranz** | JSON-Lines-Vertrag §13.7; zeilenweise Übernahme, Einrasten, offene P-Buchungen; Entfernen der Belegheuristiken und Kaskaden; `unlisted`-Herstellung §13.6; Wiederaufnahme §13.7.4; sichtbare Hinweise | 2, 3 (Zeilentypen hängen von Ort, Reise und Jagd ab) | Korpusfälle Extractorausfall (auch injiziert), vergessene Entitäten, Revision nach Swipe, Edit und Folgezug |
+| **5 · Rückbau und Abnahme** | tote Pfade und Restriktionstests entfernen; Replay-Referenz neu; **eine** zusammenhängende technische Abnahme (§13.10 Stufen 1–4); Kanonentwurf P/D/V/S; danach nach Budgetfreigabe Stufe 5 und persönlicher Spieltest | 1–4 | §13.10 |
+
+Innerhalb der Pakete 1–4 laufen nur der P-Schutzkorpus, die betroffenen Korpusfälle und die betroffenen Unit-Tests. **Release-Profil, Hostlauf und Gegenreview gibt es nur einmal in Paket 5.** Rückbau geschieht bereits in dem Paket, das die Verantwortung ersetzt. Paket 5 räumt nur Reste auf. Reicht das Kontingent nicht, sind die Pakete 1–4 der Kern; Paket 5 kann in einer eigenen Sitzung folgen.
+
+### 13.10 · Abnahme
+
+#### 13.10.1 · Zähldefinitionen
+
+- **Gewöhnliche Handlung:** ein gewählter Spielerzug außerhalb der Erschaffung.
+- **Legitime Handlung:** Ihre Voraussetzungen sind im tatsächlichen Zustand erfüllt.
+- **Unzulässige Handlung:** Eine P-Voraussetzung fehlt (Geld, Zustimmung, Rang, Zugang usw.).
+- **Unmittelbar erfolgreich:** Eine legitime Handlung wird im selben Zug ausgeführt. Ihre P-, D- und V-Folgen sind korrekt gebucht oder S, und der Zustand ist nach Reload gleich.
+- **Korrekte Ablehnung:** Eine unzulässige Handlung wird abgelehnt, mit verständlicher Folge. Sie wird **getrennt** gezählt und erhöht die Erfolgsquote nicht.
+- **Falsche Ablehnung:** Eine legitime Handlung wird nicht ausgeführt. Sie ist ein Fehler.
+- **Fehlbuchung:** P-Folge falsch oder ungewählt.
+- **Wiederherstellungsgelegenheit:** jeder Zug, in dem eine legitime Handlung nicht unmittelbar erfolgreich war, und jeder Zug mit Hinweis auf unvollständige Übernahme.
+- **Wiederhergestellt:** Nach höchstens einem Swipe oder einer zusätzlichen Spielernachricht ist die beabsichtigte Handlung ausgeführt.
+- **Kette:** mindestens zwei aufeinanderfolgende Wiederherstellungsgelegenheiten mit derselben Ursache.
+
+#### 13.10.2 · Zielwerte
+
+| Kennzahl | Zielwert | Nenner |
+|---|---|---|
+| Unmittelbar erfolgreich | **≥ 95 %** | legitime gewöhnliche Handlungen |
+| Wiederhergestellt | **≥ 99 %** | **nur** Wiederherstellungsgelegenheiten |
+| Korrekte Ablehnung | **100 %** im Schutzkorpus, natürlich gesondert berichtet | unzulässige Handlungen |
+| Ketten > 2 Züge | **keine wiederkehrende** (höchstens eine Einzelkette in Stufe 5) | – |
+| Produktbedingter Kampagnenabbruch | **0** | – |
+| Ungewählte oder falsche P-Buchung | **0** | – |
+| Korrekte Wiederverwendung etablierter NPCs | **≥ 90 %** | Rückkehrfälle mit etablierter Person |
+| Save, Reload, Edit, Swipe, Regenerate | **100 %** | Hostfälle |
+
+#### 13.10.3 · Prüfstufen
+
+| Stufe | Inhalt | Kosten |
+|---|---|---|
+| 1 · Zielkorpus | etwa 40 Originalausgangspunkte mit Originalantwort und Folgezug je Fehlerklasse (Gegner, Personen, Ankunft, Halt, gekoppelte Reise, Jagdort, Zählung, Brüterin, Gilde, Questobjekt, Leiche, Dungeonrückkehr, Extractorausfall, Rückkehr zu etabliertem NPC, Abwesenheit) plus ein Folgezug auf dem neuen Zustand; A0 als Basis | kostenlos |
+| 2 · Schutzkorpus | P-Tests, Kampf/Schleichen/Hinterhalt, beide Codex-P-Originale mit Gegenfällen, Revisionsfälle der Wiederaufnahme | kostenlos |
+| 3 · Fehlerinjektion | Extractor leer, abgeschnitten, teilweise defekt; Planner ohne Ziel; Transportfehler; Swipe bzw. Edit während der Wiederaufnahme | kostenlos |
+| 4 · Host | isolierter ST: Save, Reload, Edit, Swipe, Regenerate nach Herstellung, Halt, Unterkunft, Rückkehr | kostenlos |
+| 5 · Gezielte natürliche Ausschnitte | acht Startlagen: Tavernenrückkehr, Stadtbewegung, Reise mit PULSE, Jagd mit Vertrag, Dungeonrückkehr, Handel und Gilde, Questobjektsuche, Begegnung unterwegs | **nur nach Budgetfreigabe** |
+| 6 · Persönlicher Spieltest | freie Kampagne | – |
+
+**Umfang von Stufe 5, nachgerechnet:**
+
+| Teil | Rechnung | Eingaben |
+|---|---|---|
+| 5a · OpenRouter-Spielroute (GLM-Flash) | 8 Startlagen × 2 Seeds × 15 Eingaben | 240 |
+| 5b · Featherless-Spielmodell | 8 Startlagen × 1 Seed × 15 Eingaben | 120 |
+| Vollständig mit 2 Seeds je Modell | 8 × 2 × 2 × 15 | 480 |
+
+Grundlage der Schätzung ist die K-Serie: A0 bis K3 kosteten laut Wächter-Ledger 0,0020–0,0023 USD je Eingabe auf der GLM-Route ([Konsolidierungsbericht, Abschnitt Claude-Fortsetzung](AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md#claude-fortsetzung-k1k3-technische-abnahme-und-natürlicher-abschlussvergleich)). Die Summe der vier Arme (2,435 USD) entspricht bis auf die gesondert ausgewiesene JSON-Probe dem gesamten Ledger der Studie. Der Testspieler ist in diesen Werten also bereits enthalten. Daraus folgen die Schätzungen:
+
+- **5a:** etwa 0,50–0,55 USD.
+- **5b:** Die Kosten hängen vom Featherless-Tarif ab und sind vor der Freigabe zu bestätigen. Laufen Testspieler oder Hilfsrollen dabei über OpenRouter, kommen dafür höchstens etwa 0,25 USD hinzu.
+- **Vollständig auf zahlungspflichtiger Route:** etwa 1,0–1,1 USD.
+
+Mit Reserve empfehle ich **eine Obergrenze von 1,0 USD für 5a + 5b** und keine Durchführung der vollständigen 480 Eingaben ohne Bedarf.
+
+#### 13.10.4 · Entscheidung und Endbedingung
+
+- **Annahme:** alle Zielwerte erreicht, und der persönliche Test zeigt keine wiederkehrende Blockade. Danach entscheidet der Nutzer ausdrücklich über die Übernahme als regulären Produktpfad.
+- **Höchstens zwei Korrekturrunden.** Eine Korrektur ist nur zulässig für eine Zielverfehlung in mindestens zwei unabhängigen Fällen oder für jede P-Fehlbuchung. Kosmetische Einzelbeobachtungen (Dubletten, ungenaue Beschreibungen, Gebietsunschärfe, Lebensphase einer erzählten Kreatur) lösen keine Architekturkorrektur aus. Nach zwei Runden ohne Annahme bleibt A0 regulär, und die Befunde gehen zur Nutzerentscheidung.
+- **Endbedingung nach Annahme:**
+  - Patches nur noch für P-Fehlbuchungen oder für in zwei unabhängigen Kampagnen wiederkehrende Blockaden;
+  - **keine neue Ablehnungsregel für D-, V- oder S-Folgen** (wer eine vorschlägt, muss die geschützte P-Größe und den Einrastpunkt nennen);
+  - kein neuer Unterorttyp ohne Bedarf nach §13.3.3;
+  - Welterweiterung ist Inhaltsarbeit.
+
+### 13.11 · Noch erforderliche Nutzerentscheidungen
+
+ENT-409/410 und die von GPT bestätigten Grundsätze (P/D/V/S, flaches Ortsmodell, NPC-Heimat, schlankes Hybridmodell, Gebietsjagd, Standardankunft, Herstellung beim Zugriff, zeilenweiser Extractor, Rückbau, begrenzte Korrekturrunden) werden nicht erneut gefragt.
+
+| # | Entscheidung | Empfehlung |
+|---|---|---|
+| 1 | Freigabe dieser Abschlussfassung (§13) als technische Grundlage der Umstrukturierung | **freigeben** |
+| 2 | **Gekoppelte Reise:** Enthält eine Nachricht nach der Reise abhängige P-Schritte, ist die Ankunft in diesem Zug mechanische Tatsache, und nur PULSE unterbricht. Eine trotzdem erzählte Unterbrechung führt zu einem Hinweis mit Swipe. | **ja**. Erhält den bestehenden Ein-Zug-Ablauf („zur Gilde gehen und den Auftrag annehmen“) ohne Ankunftsnachweis. |
+| 3 | **Nicht darstellbares Gebot** (½ cp): bepreistes Gegenangebot statt Buchung; Reparaturen engen Preiswillen nur ein | **ja** |
+| 4 | **Institutionelle Gebühren** (Registrierung, Gildengebühr, engine-bepreiste Unterkunft) ohne Personenempfänger, nur mit anwesendem Personal; Personenzahlungen nur bei eindeutiger Bezeichnung, sonst Rückfrage; K1 `personWords` entfällt | **ja** |
+| 5 | **Lebensphase erzählter Kreaturen:** Standard adult, nur ausdrückliches `young` zählt als Jungtier. Eine seltene Fehlzählung bei unerwähnten Jungtieren wird als V-Rest akzeptiert. | **ja**. Die Alternative wäre ein Pflichtfeld, das sich als Fehlerquelle erwiesen hat. |
+| 6 | **Testpolitik:** Tests, die aufgegebene Restriktionen sichern, werden entfernt bzw. durch Korpusfälle ersetzt; Replayabweichungen für D/V/S werden kategorieweise, für P einzeln freigegeben | **ja** |
+| 7 | **Featherless-Modell für Stufe 5b:** welches Modell tatsächlich gespielt wird | Nutzer benennt das Modell |
+| 8 | **Budget Stufe 5** (5a + 5b, Obergrenze 1,0 USD) nach Abschluss von Paket 5 | **freigeben, sobald die technische Abnahme bestanden ist** |
+| 9 | **Kanontext:** Nach der Annahme werden die alten Bewegungs-, Orts- und Belegabschnitte (.190, .245, .277, .286) durch die P/D/V/S-Tabelle und §13.3–§13.4 ersetzt | **ja, erst nach Annahme** |
+| 10 | **Spätere Aufträge, außerhalb dieses Umbaus:** Atlas-Overlay mit Namensindex und eine größere Welterweiterung | **zurückstellen**, nach der Abnahme gesondert entscheiden |
 
 Die Implementierung beginnt erst nach dem Zurücksetzen des Kontingents und einer gesonderten Freigabe.
